@@ -20,8 +20,8 @@ Stylesheet[0,38]
 
 ```
 a {
---webpack-light: 1;
---webpack-light: 2;
+  --webpack-light: 1;
+  --webpack-light: 2;
 }
 ```
 
@@ -32,6 +32,12 @@ a{--webpack-light:2}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+a{--webpack-light:1;--webpack-light:2}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--webpack-light:1;--webpack-light:2}

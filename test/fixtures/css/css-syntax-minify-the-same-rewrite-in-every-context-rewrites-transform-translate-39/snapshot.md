@@ -32,9 +32,9 @@ Stylesheet[0,64]
 
 ```
 .p {
-@media (width>=600px) {
-transform: translateX(calc(1rem - 0%));
-}
+  @media (width>=600px) {
+    transform: translateX(calc(1rem - 0%));
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ transform: translateX(calc(1rem - 0%));
 
 ```
 .p{@media (width>=600px){transform:translate(1rem)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@media (width>=600px){transform:translateX(calc(1rem - 0%))}}
 ```

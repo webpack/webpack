@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-counter-reset: INHERIT;
+  counter-reset: INHERIT;
 }
 ```
 
@@ -27,4 +27,10 @@ counter-reset: INHERIT;
 
 ```
 a{counter-reset:INHERIT}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { counter-reset: INHERIT; }
 ```

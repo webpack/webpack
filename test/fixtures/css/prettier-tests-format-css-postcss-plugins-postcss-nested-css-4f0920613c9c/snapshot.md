@@ -48,18 +48,18 @@ Stylesheet[0,225]
 
 ```
 .phone {
-&_title {
-width: 500px;
-@media (max-width: 500px) {
-width: auto;
-}
-body.is_dark & {
-color: white;
-}
-}
-img {
-display: block;
-}
+  &_title {
+    width: 500px;
+    @media (max-width: 500px) {
+      width: auto;
+    }
+    body.is_dark & {
+      color: white;
+    }
+  }
+  img {
+    display: block;
+  }
 }
 ```
 
@@ -67,4 +67,24 @@ display: block;
 
 ```
 .phone{&_title{width:500px;@media (width<=500px){width:auto}body.is_dark &{color:#fff}}img{display:block}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.phone {
+    &_title {
+        width: 500px;
+        @media (max-width: 500px) {
+            width: auto;
+        }
+        body.is_dark & {
+            color: white;
+        }
+    }
+    img {
+        display: block;
+    }
+}
+
 ```

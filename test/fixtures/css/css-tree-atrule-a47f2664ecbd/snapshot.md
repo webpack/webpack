@@ -29,9 +29,9 @@ Stylesheet[0,28]
 
 ```
 @atrule x, y f(1+2) {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }
 ```
 
@@ -39,4 +39,10 @@ p: v;
 
 ```
 @atrule x,y f(1+2){s{p:v}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@atrule x, y f(1+2) {s{p:v}}
 ```

@@ -22,11 +22,17 @@ Stylesheet[0,33]
 
 ```
 a {
-x: steps(calc(1),jump-sideways);
+  x: steps(calc(1),jump-sideways);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:steps(calc(1),jump-sideways)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:steps(calc(1),jump-sideways)}

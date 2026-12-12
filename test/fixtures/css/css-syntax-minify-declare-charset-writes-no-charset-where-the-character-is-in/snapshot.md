@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 a {
-content: "\e900";
+  content: "\e900";
 }
 ```
 
@@ -29,6 +29,12 @@ a{content:"\e900"}
 ```
 
 ## prints {"mode":"minify","declareCharset":true}: code
+
+```
+a{content:"\e900"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{content:"\e900"}

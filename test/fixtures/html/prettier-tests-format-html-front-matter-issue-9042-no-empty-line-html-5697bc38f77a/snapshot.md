@@ -7,7 +7,7 @@ text[0,25] attr[28,32|34,53|33,34|53,54]" open[25,55|26,27] text[55,58] close[58
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,64]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -30,8 +30,7 @@ warning[0,25]:expected-doctype-but-got-chars
 ---
 layout: foo
 ---
-Test <a
-href="https://prettier.io">abc</a>.
+Test <a href="https://prettier.io">abc</a>.
 
 ```
 
@@ -42,5 +41,16 @@ href="https://prettier.io">abc</a>.
 layout: foo
 ---
 Test <a href=https://prettier.io>abc</a>.
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+layout: foo
+---
+Test <a
+href="https://prettier.io">abc</a>.
 
 ```

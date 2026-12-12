@@ -24,8 +24,8 @@ Stylesheet[0,51]
 
 ```
 a {
--o-border-image: url(x) 30;
-border-image: url(x) 30;
+  -o-border-image: url(x) 30;
+  border-image: url(x) 30;
 }
 ```
 
@@ -36,6 +36,12 @@ a{-o-border-image:url(x)30;border-image:url(x)30}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["opera 12.1"]}}: code
+
+```
+a{-o-border-image:url(x) 30;border-image:url(x) 30}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{-o-border-image:url(x) 30;border-image:url(x) 30}

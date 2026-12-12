@@ -27,11 +27,17 @@ Program[0,31] sourceType="module"
 
 ```
 const s = (a, b);
-f(1, [ 2, 3 ]);
+f(1, [2, 3]);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const s=(a,b);f(1,[2,3]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const s = (a, b); f(1, [2, 3]);
 ```

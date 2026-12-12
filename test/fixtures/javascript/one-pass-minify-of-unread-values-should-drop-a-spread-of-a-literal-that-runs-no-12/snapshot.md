@@ -21,7 +21,7 @@ Program[0,23] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ 4, ...[ function() {} ], a ];
+[4, ...[function() {}], a];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -34,4 +34,10 @@ Program[0,23] sourceType="module"
 
 ```
 a;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[4,...[function(){}],a]
 ```

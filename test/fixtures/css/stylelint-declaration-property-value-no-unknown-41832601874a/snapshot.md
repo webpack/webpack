@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-color: -moz-initial;
+  color: -moz-initial;
 }
 ```
 
@@ -27,4 +27,10 @@ color: -moz-initial;
 
 ```
 a{color:-moz-initial}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: -moz-initial; }
 ```

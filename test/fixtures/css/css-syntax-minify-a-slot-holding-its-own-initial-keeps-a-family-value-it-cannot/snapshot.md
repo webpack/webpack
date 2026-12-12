@@ -22,7 +22,7 @@ Stylesheet[0,31]
 
 ```
 a {
-list-style: disc outside none;
+  list-style: disc outside none;
 }
 ```
 
@@ -30,4 +30,10 @@ list-style: disc outside none;
 
 ```
 a{list-style:disc none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{list-style:disc outside none}
 ```

@@ -49,16 +49,16 @@ Program[0,141] sourceType="module"
 
 ```
 function f() {
-var m = function() {};
-h(m);
+  var m = function() {};
+  h(m);
 }
 function i() {
-function k() {}
-h(k);
+  function k() {}
+  h(k);
 }
 function j() {
-var n = function() {};
-for (;;) h(n);
+  var n = function() {};
+  for (;;) h(n);
 }
 ```
 
@@ -72,4 +72,10 @@ function f(){var m=function(){};h(m)}function i(){function k(){}h(k)}function j(
 
 ```
 function f(){var n=/*! lic */function(){};h(n)}function i(){h(function(){})}function j(){for(var n=function(){};;)h(n)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var m = /*! lic */ function(){}; h(m) } function i(){ function k(){} h(k) } function j(){ var n = function(){}; for (;;) h(n) }
 ```

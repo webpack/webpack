@@ -20,12 +20,18 @@ Stylesheet[0,45]
 
 ```
 a {
-list-style: disc;
-list-style-position: inside;
+  list-style: disc;
+  list-style-position: inside;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{list-style:disc;list-style-position:inside}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{list-style:disc;list-style-position:inside}

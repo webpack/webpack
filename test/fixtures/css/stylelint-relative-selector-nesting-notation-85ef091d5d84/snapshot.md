@@ -29,7 +29,12 @@ Stylesheet[0,40]
 
 ```
 a {
-& a, .foo & {
+  & a, .foo & {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { /* bar */ & a, /* baz */ .foo & {} }
 ```

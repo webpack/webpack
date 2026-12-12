@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-display: inline flow;
+  display: inline flow;
 }
 ```
 
@@ -28,4 +28,10 @@ display: inline flow;
 
 ```
 a{display:inline}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:inline flow}
 ```

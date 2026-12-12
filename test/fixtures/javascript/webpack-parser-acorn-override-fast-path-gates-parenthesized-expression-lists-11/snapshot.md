@@ -20,7 +20,7 @@ Program[0,41] sourceType="module"
 
 ```
 function* f() {
-return yield value;
+  return yield value;
 }
 ```
 
@@ -28,4 +28,10 @@ return yield value;
 
 ```
 function*f(){return yield value}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* f() { return (yield (value)); }
 ```

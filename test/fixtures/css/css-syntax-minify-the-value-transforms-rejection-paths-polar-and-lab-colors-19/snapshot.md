@@ -23,11 +23,17 @@ Stylesheet[0,25]
 
 ```
 a {
-x: hsl(.5turn,100%,50%);
+  x: hsl(.5turn,100%,50%);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:hsl(.5turn,100%,50%)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:hsl(.5turn,100%,50%)}

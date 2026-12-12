@@ -21,3 +21,9 @@ error[3,3]:eof-in-qualified-rule
 ```
 Ident[0,3] value="a\ud800b"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a\ud800b"
+```

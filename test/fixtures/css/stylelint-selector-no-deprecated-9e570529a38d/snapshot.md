@@ -30,8 +30,13 @@ Stylesheet[0,54]
 ## prints {"mode":"beautify"}: code
 
 ```
-:matches(a) {
-}:top-layer::backdrop {
-}:drop(valid) {
-}
+:matches(a) {}:top-layer::backdrop {}:drop(valid) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:matches(a) {}
+:top-layer::backdrop {}
+:drop(valid) {}
 ```

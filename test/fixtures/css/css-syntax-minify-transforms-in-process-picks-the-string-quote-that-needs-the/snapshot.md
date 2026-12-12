@@ -18,7 +18,7 @@ Stylesheet[0,23]
 
 ```
 a {
-content: "say \"hi\"";
+  content: "say \"hi\"";
 }
 ```
 
@@ -26,4 +26,10 @@ content: "say \"hi\"";
 
 ```
 a{content:'say "hi"'}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"say \"hi\""}
 ```

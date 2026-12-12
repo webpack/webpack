@@ -36,3 +36,12 @@ export { num };
 ```
 const num=1;function gap(){}debugger;export{num};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const num = 1
+function gap() {}
+debugger;
+export { num };
+```

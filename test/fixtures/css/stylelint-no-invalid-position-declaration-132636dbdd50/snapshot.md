@@ -21,8 +21,8 @@ Stylesheet[0,58]
 
 ```
 @font-face {
-font-family: "foo";
-src: url("bar.woff");
+  font-family: "foo";
+  src: url("bar.woff");
 }
 ```
 
@@ -30,4 +30,13 @@ src: url("bar.woff");
 
 ```
 @font-face{font-family:foo;src:url(bar.woff)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face {
+	font-family: "foo";
+	src: url("bar.woff");
+}
 ```

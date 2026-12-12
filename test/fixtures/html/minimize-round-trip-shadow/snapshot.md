@@ -7,7 +7,7 @@ open[0,8|1,7] attr[18,32|34,38|33,34|38,39]" attr[40,64|66,66|65,66|66,67]" attr
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,337]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -48,7 +48,9 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<host-a><template shadowrootmode="open" shadowrootdelegatesfocus="" shadowrootclonable=""><style>p { color : red }</style><p>in shadow</p><slot name="s"></slot></template><p slot="s">light</p></host-a><host-b><template shadowrootmode="closed"><host-c><template shadowrootmode="open"><i>nested</i></template></host-c></template></host-b>
+<host-a><template
+  shadowrootmode="open" shadowrootdelegatesfocus="" shadowrootclonable=""
+><style>p { color : red }</style><p>in shadow</p><slot name="s"></slot></template><p slot="s">light</p></host-a><host-b><template shadowrootmode="closed"><host-c><template shadowrootmode="open"><i>nested</i></template></host-c></template></host-b>
 
 ```
 
@@ -63,5 +65,12 @@ warning[0,8]:expected-doctype-but-got-start-tag
 
 ```
 <host-a><template shadowrootmode=open shadowrootdelegatesfocus shadowrootclonable><style>p{color:red}</style><p>in shadow</p><slot name=s></slot></template><p slot=s>light</p></host-a><host-b><template shadowrootmode=closed><host-c><template shadowrootmode=open><i>nested</i></template></host-c></template></host-b>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<host-a><template shadowrootmode="open" shadowrootdelegatesfocus="" shadowrootclonable=""><style>p { color : red }</style><p>in shadow</p><slot name="s"></slot></template><p slot="s">light</p></host-a><host-b><template shadowrootmode="closed"><host-c><template shadowrootmode="open"><i>nested</i></template></host-c></template></host-b>
 
 ```

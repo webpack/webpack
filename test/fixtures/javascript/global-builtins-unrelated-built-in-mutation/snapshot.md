@@ -40,9 +40,10 @@ Program[0,102] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-globalThis.Math.abs = function() {
-return 99;
-};
+globalThis.Math.abs =
+  function() {
+    return 99;
+  };
 console.log(Math.abs(-1), String.fromCharCode(65));
 ```
 
@@ -50,4 +51,11 @@ console.log(Math.abs(-1), String.fromCharCode(65));
 
 ```
 globalThis.Math.abs=function(){return 99};console.log(Math.abs(-1),String.fromCharCode(65));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis.Math.abs = function () { return 99; }; console.log(Math.abs(-1), String.fromCharCode(65));
+
 ```

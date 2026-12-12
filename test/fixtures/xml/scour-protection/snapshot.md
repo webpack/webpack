@@ -49,7 +49,9 @@ Document[0,403]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
   <path id="path1" d="m1,1z"/>
   <path id="path2" d="m1,1z"/>
   <path id="path3" d="m1,1z"/>
@@ -85,6 +87,22 @@ Document[0,403]
 ## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <path id="path1" d="m1,1z"/>
+  <path id="path2" d="m1,1z"/>
+  <path id="path3" d="m1,1z"/>
+  <path id="path4" d="m1,1z"/>
+  <path id="p:mypath1" d="m1,1z"/>
+  <path id="p_mypath1" d="m1,1z"/>
+  <path id="otherpath" d="m1,1z"/>
+  <use xlink:href="#path1"/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
   <path id="path1" d="m1,1z"/>
   <path id="path2" d="m1,1z"/>

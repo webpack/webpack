@@ -42,11 +42,17 @@ Program[0,68] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ 1 / 0, -1 / 0, a / (1 / 0), {[1 / 0]: 1}, 1 / 0, NaN, 1 / 0 ];
+x = [1 / 0, -1 / 0, a / (1 / 0), { [1 / 0]: 1 }, 1 / 0, NaN, 1 / 0];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x=[1/0,-1/0,a/(1/0),{[1/0]:1},1/0,NaN,1/0];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = [ 1 / 0, -1 / 0, a / (1 / 0), {[1 / 0]: 1}, 1 / 0, NaN, 1 / 0 ];
 ```

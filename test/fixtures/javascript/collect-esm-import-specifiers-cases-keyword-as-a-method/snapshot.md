@@ -23,7 +23,7 @@ Program[0,40] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const o = {export() {}};
+const o = { export() {} };
 import "./a";
 ```
 
@@ -31,4 +31,10 @@ import "./a";
 
 ```
 const o={export(){}};import"./a";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const o = { export() {} }; import "./a";
 ```

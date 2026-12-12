@@ -7,7 +7,7 @@ attr[3,8|10,32|9,10|32,33]" open[0,34|1,2] text[34,35] end=35
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,35]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -35,6 +35,12 @@ warning[0,34]:expected-doctype-but-got-start-tag
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":{"name":"builtin","options":{"environment":{"browsers":["chrome 100"]}}}}: code
+
+```
+<p style="content:'\'';color:red">x
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 <p style="content:'\'';color:red">x

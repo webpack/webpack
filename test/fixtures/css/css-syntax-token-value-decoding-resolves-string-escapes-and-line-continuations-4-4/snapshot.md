@@ -27,3 +27,9 @@ String[0,7] value="ab" value[1,6]
 ```
 String[0,7] value="ab" value[1,6]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"\"a\\\r\nb\""
+```

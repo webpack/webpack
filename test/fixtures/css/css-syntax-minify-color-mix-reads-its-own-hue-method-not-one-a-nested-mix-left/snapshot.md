@@ -44,7 +44,7 @@ Stylesheet[0,99]
 
 ```
 a {
-color: color-mix(in hsl longer hue,color-mix(in hsl shorter hue,#804d4d 30%,#4d8080) 30%,#804d4d);
+  color: color-mix(in hsl longer hue,color-mix(in hsl shorter hue,#804d4d 30%,#4d8080) 30%,#804d4d);
 }
 ```
 
@@ -52,4 +52,10 @@ color: color-mix(in hsl longer hue,color-mix(in hsl shorter hue,#804d4d 30%,#4d8
 
 ```
 a{color:#774d80}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in hsl longer hue,color-mix(in hsl shorter hue,#804d4d 30%,#4d8080) 30%,#804d4d)}
 ```

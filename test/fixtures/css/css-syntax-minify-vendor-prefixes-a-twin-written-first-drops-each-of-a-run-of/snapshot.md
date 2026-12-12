@@ -42,21 +42,21 @@ Stylesheet[0,124]
 
 ```
 @-webkit-keyframes a {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }@-webkit-keyframes b {
-to {
-opacity: 0;
-}
+  to {
+    opacity: 0;
+  }
 }@keyframes a {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }@keyframes b {
-to {
-opacity: 0;
-}
+  to {
+    opacity: 0;
+  }
 }
 ```
 
@@ -70,4 +70,10 @@ opacity: 0;
 
 ```
 @keyframes a{to{opacity:1}}@keyframes b{to{opacity:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@-webkit-keyframes a{to{opacity:1}}@-webkit-keyframes b{to{opacity:0}}@keyframes a{to{opacity:1}}@keyframes b{to{opacity:0}}
 ```

@@ -32,7 +32,7 @@ Stylesheet[0,47]
 
 ```
 a.class#id[type = "value"]::before {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -40,4 +40,10 @@ top: 0;
 
 ```
 a.class#id[type=value]:before{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a.class#id[ type = "value"]::before { top: 0; }
 ```

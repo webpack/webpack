@@ -28,10 +28,10 @@ warning[32,33]:missing-qualified-rule-block
 
 ```
 A {
-BORDER-RADIUS: 1PX;
+  BORDER-RADIUS: 1PX;
 }A {
-BORDER-RAD;
-IUS: 1PX;
+  BORDER-RAD;
+  IUS: 1PX;
 }
 ```
 
@@ -39,4 +39,10 @@ IUS: 1PX;
 
 ```
 A{border-radius:1px;BORDER-RAD;ius:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+A{BORDER-RADIUS:1PX}A{BORDER-RAD;IUS:1PX}
 ```

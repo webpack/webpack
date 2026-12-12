@@ -20,7 +20,7 @@ Stylesheet[0,28]
 
 ```
 a {
-color: var(--unknown);
+  color: var(--unknown);
 }
 ```
 
@@ -28,4 +28,10 @@ color: var(--unknown);
 
 ```
 a{color:var(--unknown)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: var(--unknown); }
 ```

@@ -25,9 +25,9 @@ Stylesheet[0,27]
 
 ```
 a {
-& [title="&"] {
-color: red;
-}
+  & [title="&"] {
+    color: red;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ a{& [title="&"]{color:red}}
 
 ```
 a [title="&"]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{& [title="&"]{color:red}}
 ```

@@ -21,8 +21,8 @@ Stylesheet[0,27]
 
 ```
 i {
-top: 0px;
-top: 0px;
+  top: 0px;
+  top: 0px;
 }
 ```
 
@@ -30,4 +30,10 @@ top: 0px;
 
 ```
 i{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+i { top : 0px ; top : 0px }
 ```

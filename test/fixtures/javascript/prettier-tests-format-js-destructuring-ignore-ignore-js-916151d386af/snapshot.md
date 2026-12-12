@@ -87,17 +87,65 @@ Program[0,574] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {bar = 1} = foo;
-const {_, bar2 = 1} = foo;
-const {bar3 = 1} = foo;
-const {bar4 = 1} = foo;
-const {bar5 = 1} = foo;
-const {...bar6} = foo;
-const {baz: {foo2 = [ 1, 2, 3 ]}, bar7 = 1} = foo;
+const { bar = 1 } = foo;
+const { _, bar2 = 1 } = foo;
+const { bar3 = 1 } = foo;
+const { bar4 = 1 } = foo;
+const { bar5 = 1 } = foo;
+const { ...bar6 } = foo;
+const { baz: { foo2 = [1, 2, 3] }, bar7 = 1 } = foo;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const{bar=1}=foo;const{_,bar2=1}=foo;const{bar3=1}=foo;const{bar4=1}=foo;const{bar5=1}=foo;const{...bar6}=foo;const{baz:{foo2=[1,2,3]},bar7=1}=foo;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const {
+  // prettier-ignore
+  bar =           1,
+} = foo
+
+const {
+  _,
+  // prettier-ignore
+  bar2 =           1,
+} = foo
+
+/* comments */
+const {
+  // prettier-ignore
+  bar3 =           1,         // comment
+} = foo
+
+const {
+  // prettier-ignore
+  bar4 =           1,         /* comment */
+} = foo
+
+const {
+  // prettier-ignore
+  bar5 =           /* comment */          1,
+} = foo
+
+/* RestElement */
+const {
+  // prettier-ignore
+  ...bar6
+} = foo
+
+// Nested
+const {
+  baz: {
+  // prettier-ignore
+  foo2 = [1, 2,    3]
+},
+  // prettier-ignore
+  bar7 =            1,
+} = foo
+
 ```

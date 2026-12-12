@@ -46,9 +46,9 @@ Program[0,66] sourceType="module"
 x = y + c;
 if (x) y + c; else d();
 function f() {
-x = y + c;
-if (x) return a;
-return b;
+  x = y + c;
+  if (x) return a;
+  return b;
 }
 ```
 
@@ -62,4 +62,10 @@ x=y+c;if(x)y+c;else d();function f(){x=y+c;if(x)return a;return b}
 
 ```
 (x=y+c)?y+c:d();function f(){return(x=y+c)?a:b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=y+c;if(x)y+c;else d();function f(){x=y+c;if(x)return a;return b}
 ```

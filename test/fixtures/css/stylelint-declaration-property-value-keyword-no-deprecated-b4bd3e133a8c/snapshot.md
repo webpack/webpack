@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-overflow-x: overlay;
+  overflow-x: overlay;
 }
 ```
 
@@ -27,4 +27,10 @@ overflow-x: overlay;
 
 ```
 a{overflow-x:overlay}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { overflow-x: overlay; }
 ```

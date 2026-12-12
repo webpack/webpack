@@ -22,9 +22,9 @@ Stylesheet[0,56]
 
 ```
 a {
-display: -webkit-box;
-display: -webkit-flex;
-display: flex;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
 }
 ```
 
@@ -38,4 +38,10 @@ a{display:-webkit-box;display:-webkit-flex;display:flex}
 
 ```
 a{display:flex}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:-webkit-box;display:-webkit-flex;display:flex}
 ```

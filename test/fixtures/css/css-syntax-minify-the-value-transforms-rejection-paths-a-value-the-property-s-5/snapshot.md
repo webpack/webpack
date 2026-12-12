@@ -18,11 +18,17 @@ Stylesheet[0,20]
 
 ```
 a {
-font-size: initial;
+  font-size: initial;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-size:initial}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-size:initial}

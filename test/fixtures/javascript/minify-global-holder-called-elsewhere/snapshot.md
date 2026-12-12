@@ -41,12 +41,12 @@ Program[0,114] sourceType="module"
 
 ```
 {
-const f = function() {};
-function G() {
-return f;
-}
-var first = G();
-console.log(first === this.G());
+  const f = function() {};
+  function G() {
+    return f;
+  }
+  var first = G();
+  console.log(first === this.G());
 }
 ```
 
@@ -66,4 +66,18 @@ console.log(first === this.G());
 
 ```
 {let n=function(){};function G(){return n}var first=G();console.log(first===this.G())}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+	const f = function () {};
+	function G() {
+		return f;
+	}
+	var first = G();
+	console.log(first === this.G());
+}
+
 ```

@@ -43,22 +43,30 @@ Program[0,89] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-static {
-[ 1 ];
-let x;
-const y = 1;
-var z;
-function f() {}
-(function() {});
-() => {};
-class D {}
-}
-});
+(
+  class {
+    static {
+      [1];
+      let x;
+      const y = 1;
+      var z;
+      function f() {}
+      (function() {});
+      () => {};
+      class D {}
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (class{static{[1];let x;const y=1;var z;function f(){}(function(){});()=>{};class D{}}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{static{[1];let x;const y=1;var z;function f(){}(function(){});()=>{};;class D{}}})
 ```

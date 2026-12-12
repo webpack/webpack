@@ -37,7 +37,7 @@ Program[0,79] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (var i = (a in b); i; ) {}
+for (var i = (a in b); i;) {}
 for (const k of (a, b)) ;
 for ((x = 1 in o); ;) {}
 ```
@@ -83,4 +83,10 @@ for(var i=(a in b);i;);for(let o of(a,b));for((x=1 in o);;);
 
 ```
 for(var i=(a in b);i;);for(let o of(a,b));for((x=1 in o);;);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var i = (a in b); i;) {} for (const k of (a, b)) ; for (x = (1 in o);;) {}
 ```

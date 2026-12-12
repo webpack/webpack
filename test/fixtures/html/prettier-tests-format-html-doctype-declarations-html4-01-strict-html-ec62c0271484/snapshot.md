@@ -7,7 +7,7 @@ doctype[0,92|10,14|23,48|53,90] text[92,93] open[93,99|94,98] text[99,102] open[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,258]
   childNodes[0]: Doctype[0,92] name="html" publicId[23,48] systemId[53,90]
   childNodes[1]: Element[93,258] name="html" name[94,98] content[99,258] startTag[93,99]
     childNodes[0]: Element[102,185] name="head" name[103,107] content[108,185] startTag[102,108]
@@ -38,7 +38,7 @@ warning[0,92]:unknown-doctype
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
   "http://www.w3.org/TR/html4/strict.dtd"><html><head>
     <title>An HTML standard template</title>
-    <meta charset="utf-8" />
+    <meta charset="utf-8"/>
   </head>
   <body>
     <p>… Your HTML content here …</p>
@@ -56,4 +56,21 @@ warning[0,92]:unknown-doctype
   
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+  "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+    <title>An HTML standard template</title>
+    <meta charset="utf-8" />
+  </head>
+  <body>
+    <p>… Your HTML content here …</p>
+  </body>
+</html>
+
 ```

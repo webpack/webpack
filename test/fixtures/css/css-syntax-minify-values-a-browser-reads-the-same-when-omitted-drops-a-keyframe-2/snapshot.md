@@ -23,10 +23,10 @@ Stylesheet[0,29]
 
 ```
 @keyframes k {
-0% {
---l: 1;
---l: 2;
-}
+  0% {
+    --l: 1;
+    --l: 2;
+  }
 }
 ```
 
@@ -34,4 +34,10 @@ Stylesheet[0,29]
 
 ```
 @keyframes k{0%{--l:2}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{--l:1;--l:2}}
 ```

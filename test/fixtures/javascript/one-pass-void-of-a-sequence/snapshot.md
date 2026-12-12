@@ -137,17 +137,17 @@ Program[0,513] sourceType="module"
 ```
 var calls = [];
 function run(name) {
-calls.push(name);
-return name;
+  calls.push(name);
+  return name;
 }
-var a = {b: 1};
+var a = { b: 1 };
 var plain = void (run("plain"), 0);
 var guarded = typeof void (a && a.b, 0);
 var many = void (run("first"), run("second"), "last");
 var assigned = void (a = run("assigned"), 1);
 var chosen = void (run("test") ? 1 : run("other"), null);
 function* generate() {
-calls.push(void (yield 1, 2));
+  calls.push(void (yield 1, 2));
 }
 var iterator = generate();
 iterator.next();
@@ -171,4 +171,28 @@ var calls=[];function run(name){return calls.push(name),name}var a={b:1},plain=v
 
 ```
 var calls=[];function run(a){return calls.push(a),a}var a={b:1},plain=void run("plain"),guarded=typeof void(a&&a.b),many=void(run("first"),run("second")),assigned=void(a=run("assigned")),chosen=void(run("test")||run("other"));function*generate(){calls.push(void(yield 1))}var iterator=generate();iterator.next(),iterator.next("sent"),console.log(plain,guarded,many,assigned,a,chosen,calls);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var calls = [];
+function run(name) {
+	calls.push(name);
+	return name;
+}
+var a = { b: 1 };
+var plain = void (run("plain"), 0);
+var guarded = typeof void (a && a.b, 0);
+var many = void (run("first"), run("second"), "last");
+var assigned = void (a = run("assigned"), 1);
+var chosen = void (run("test") ? 1 : run("other"), null);
+function* generate() {
+	calls.push(void (yield 1, 2));
+}
+var iterator = generate();
+iterator.next();
+iterator.next("sent");
+console.log(plain, guarded, many, assigned, a, chosen, calls);
+
 ```

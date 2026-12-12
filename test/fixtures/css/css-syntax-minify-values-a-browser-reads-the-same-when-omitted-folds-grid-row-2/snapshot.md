@@ -20,8 +20,8 @@ Stylesheet[0,29]
 
 ```
 a {
-grid-row: --x;
-grid-column: 1;
+  grid-row: --x;
+  grid-column: 1;
 }
 ```
 
@@ -29,4 +29,10 @@ grid-column: 1;
 
 ```
 a{grid-area:--x/1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-row:--x;grid-column:1}
 ```

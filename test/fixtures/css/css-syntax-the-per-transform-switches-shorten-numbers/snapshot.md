@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 a {
-width: 0.50px;
+  width: 0.50px;
 }
 ```
 
@@ -29,6 +29,12 @@ a{width:.5px}
 ```
 
 ## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
+
+```
+a{width:0.50px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{width:0.50px}

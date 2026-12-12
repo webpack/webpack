@@ -23,9 +23,9 @@ Program[0,54] sourceType="module"
 
 ```
 function fn() {
-class A {
-[arguments]=2;
-}
+  class A {
+    [arguments]=2;
+  }
 }
 ```
 
@@ -33,4 +33,14 @@ class A {
 
 ```
 function fn(){class A{[arguments]=2}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function fn() {
+  class A {
+    [arguments] = 2;
+  }
+}
 ```

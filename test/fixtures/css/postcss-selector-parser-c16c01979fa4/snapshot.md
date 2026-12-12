@@ -26,15 +26,24 @@ Stylesheet[0,6012]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 6017, sha256 575b55a15239a837
+length 6019, sha256 d2be588646cdbf85
 :not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(
 …
-)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) {
-color: red;
+)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) {
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+length 6012, sha256 2b5bd2488a2fcf7e
+:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(
+…
+))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 length 6012, sha256 2b5bd2488a2fcf7e

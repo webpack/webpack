@@ -23,10 +23,10 @@ Stylesheet[0,42]
 
 ```
 @keyframes k {
-0% {
-opacity: 0;
-transform: none;
-}
+  0% {
+    opacity: 0;
+    transform: none;
+  }
 }
 ```
 
@@ -37,6 +37,12 @@ transform: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@keyframes k{0%{opacity:0;transform:none}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes k{0%{opacity:0;transform:none}}

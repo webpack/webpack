@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 a::after {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -30,4 +30,10 @@ color: pink;
 
 ```
 a:after{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::after { color: pink; }
 ```

@@ -25,7 +25,7 @@ Stylesheet[0,45]
 
 ```
 a {
-font-family: "Times", "Arial", fantasy;
+  font-family: "Times", "Arial", fantasy;
 }
 ```
 
@@ -33,4 +33,10 @@ font-family: "Times", "Arial", fantasy;
 
 ```
 a{font-family:Times,Arial,fantasy}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Times", "Arial", fantasy; }
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 a:DIR(RTL) {
-color: red;
+  color: red;
 }
 ```
 
@@ -35,4 +35,10 @@ a:dir(RTL){color:red}
 
 ```
 a[dir=rtl]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:DIR(RTL){color:red}
 ```

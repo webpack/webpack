@@ -41,8 +41,8 @@ Stylesheet[0,70]
 
 ```
 a {
-color: rgba(0, 0, 0, 50%);
-background-color: rgba(0, 0, 0, 70%);
+  color: rgba(0, 0, 0, 50%);
+  background-color: rgba(0, 0, 0, 70%);
 }
 ```
 
@@ -50,4 +50,10 @@ background-color: rgba(0, 0, 0, 70%);
 
 ```
 a{color:#00000080;background-color:#000000b3}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgba(0, 0, 0, 50%); background-color: rgba(0, 0, 0, 70%); }
 ```

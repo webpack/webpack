@@ -25,11 +25,17 @@ Stylesheet[0,31]
 
 ```
 a {
-animation: x 1s ease steps(2);
+  animation: x 1s ease steps(2);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{animation:x 1s ease steps(2)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{animation:x 1s ease steps(2)}

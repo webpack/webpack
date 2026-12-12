@@ -26,3 +26,21 @@ Program[0,104] sourceType="module"
 ```
 `\n${a}\n\n${b}\n\n${c}\n\n${d};\n`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`
+${a // comment
+}
+
+${b /* comment */}
+
+${/* comment */ c /* comment */}
+
+${// comment
+d //comment
+};
+`
+
+```

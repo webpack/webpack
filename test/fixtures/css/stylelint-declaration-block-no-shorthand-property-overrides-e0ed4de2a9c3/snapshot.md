@@ -25,8 +25,8 @@ Stylesheet[0,66]
 
 ```
 a {
-transition-property: opacity;
-transition: opacity 1s linear;
+  transition-property: opacity;
+  transition: opacity 1s linear;
 }
 ```
 
@@ -34,4 +34,10 @@ transition: opacity 1s linear;
 
 ```
 a{transition-property:opacity;transition:opacity 1s linear}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-property: opacity; transition: opacity 1s linear; }
 ```

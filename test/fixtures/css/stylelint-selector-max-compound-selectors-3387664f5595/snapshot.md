@@ -32,7 +32,7 @@ Stylesheet[0,30]
 
 ```
 a b > c:not(d e) {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -40,4 +40,10 @@ top: 0;
 
 ```
 a b>c:not(d e){top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a b > c:not( d e ) { top: 0; }
 ```

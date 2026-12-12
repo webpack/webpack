@@ -24,7 +24,7 @@ e[22,23] value=" "
 
 ```
 a {
-padding: calc(1rem + 1em);
+  padding: calc(1rem + 1em);
 }
 ```
 
@@ -32,4 +32,10 @@ padding: calc(1rem + 1em);
 
 ```
 a{padding:calc(1rem + 1em)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"a { padding: calc(1rem +  \t\r\n  1em); }"
 ```

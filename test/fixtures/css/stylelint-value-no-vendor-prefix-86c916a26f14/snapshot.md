@@ -22,8 +22,8 @@ Stylesheet[0,44]
 
 ```
 .foo {
-color: pink;
-display: -webkit-flex;
+  color: pink;
+  display: -webkit-flex;
 }
 ```
 
@@ -31,4 +31,10 @@ display: -webkit-flex;
 
 ```
 .foo{color:pink;display:-webkit-flex}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { color: pink; display: -webkit-flex; }
 ```

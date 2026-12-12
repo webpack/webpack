@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-padding-inline: 1rem 1rem;
+  padding-inline: 1rem 1rem;
 }
 ```
 
@@ -28,4 +28,10 @@ padding-inline: 1rem 1rem;
 
 ```
 a{padding-inline:1rem}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{padding-inline:1rem 1rem}
 ```

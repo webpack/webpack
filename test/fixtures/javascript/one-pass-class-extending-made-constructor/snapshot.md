@@ -76,23 +76,25 @@ Program[0,309] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-class A extends function() {} {}
-class B extends class {} {}
-class C extends class {
-[console.log("kept")]() {}
-} {}
-try {
-class D extends function*() {} {}
-} catch (e) {
-console.log(e.name);
-}
-try {
-class E extends(() => 1){}
-} catch (e) {
-console.log(e.name);
-}
-})();
+(
+  function() {
+    class A extends function() {} {}
+    class B extends class {} {}
+    class C extends class {
+      [console.log("kept")]() {}
+    } {}
+    try {
+      class D extends function*() {} {}
+    } catch (e) {
+      console.log(e.name);
+    }
+    try {
+      class E extends(() => 1){}
+    } catch (e) {
+      console.log(e.name);
+    }
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -111,4 +113,27 @@ console.log(e.name);
 
 ```
 {(class{[console.log("kept")](){}});try{class D extends function*(){}{}}catch(e){console.log(e.name)}try{class E extends(()=>1){}}catch(e){console.log(e.name)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	class A extends function () {} {}
+	class B extends class {} {}
+	class C extends class {
+		[console.log("kept")]() {}
+	} {}
+	try {
+		class D extends function* () {} {}
+	} catch (e) {
+		console.log(e.name);
+	}
+	try {
+		class E extends (() => 1) {}
+	} catch (e) {
+		console.log(e.name);
+	}
+})();
+
 ```

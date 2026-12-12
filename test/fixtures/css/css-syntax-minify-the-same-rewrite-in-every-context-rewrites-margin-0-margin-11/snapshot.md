@@ -30,11 +30,11 @@ Stylesheet[0,75]
 
 ```
 .p {
-@media (width>=600px) {
-margin: 0;
-margin-inline-start: 2px;
-margin-left: 3px;
-}
+  @media (width>=600px) {
+    margin: 0;
+    margin-inline-start: 2px;
+    margin-left: 3px;
+  }
 }
 ```
 
@@ -45,6 +45,12 @@ margin-left: 3px;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.p{@media (width>=600px){margin:0;margin-inline-start:2px;margin-left:3px}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p{@media (width>=600px){margin:0;margin-inline-start:2px;margin-left:3px}}

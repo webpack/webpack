@@ -32,15 +32,15 @@ Stylesheet[0,69]
 
 ```
 @media screen {
-.aaaaaaaa {
-top: 1px;
-}
-.bbbbbbbb {
-inset: 0;
-}
-.cccccccc {
-top: 1px;
-}
+  .aaaaaaaa {
+    top: 1px;
+  }
+  .bbbbbbbb {
+    inset: 0;
+  }
+  .cccccccc {
+    top: 1px;
+  }
 }
 ```
 
@@ -51,6 +51,12 @@ top: 1px;
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+@media screen{.aaaaaaaa{top:1px}.bbbbbbbb{inset:0}.cccccccc{top:1px}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media screen{.aaaaaaaa{top:1px}.bbbbbbbb{inset:0}.cccccccc{top:1px}}

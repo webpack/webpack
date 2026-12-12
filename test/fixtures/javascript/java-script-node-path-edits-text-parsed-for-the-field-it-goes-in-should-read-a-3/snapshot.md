@@ -21,12 +21,22 @@ Program[0,15] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({get m() {
-a;
-}});
+(
+  {
+    get m() {
+      a;
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+({get m(){a}});
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ({get m(){a}});

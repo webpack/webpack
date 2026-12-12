@@ -59,14 +59,51 @@ Program[0,526] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const blablah = "aldkfkladfskladklsfkladklfkaldfadfkdaf" + "adlfasdklfkldsklfakldsfkladsfkadsfladsfa" + "dflkadfkladsfklkadlfkladlfkadklfjadlfdfdaf";
-const k = {blablah: "aldkfkladfskladklsfkladklfkaldfadfkdaf" + "adlfasdklfkldsklfakldsfkladsfkadsfladsfa" + "dflkadfkladsfklkadlfkladlfkadklfjadlfdfdaf"};
-somethingThatsAReallyLongPropName = this.props.cardType === AwesomizerCardEnum.SEEFIRST;
-const o = {somethingThatsAReallyLongPropName: this.props.cardType === AwesomizerCardEnum.SEEFIRST};
+const blablah =
+  "aldkfkladfskladklsfkladklfkaldfadfkdaf" +
+  "adlfasdklfkldsklfakldsfkladsfkadsfladsfa" +
+  "dflkadfkladsfklkadlfkladlfkadklfjadlfdfdaf";
+const k =
+  {
+    blablah: "aldkfkladfskladklsfkladklfkaldfadfkdaf" +
+      "adlfasdklfkldsklfakldsfkladsfkadsfladsfa" +
+      "dflkadfkladsfklkadlfkladlfkadklfjadlfdfdaf"
+  };
+somethingThatsAReallyLongPropName =
+  this.props.cardType === AwesomizerCardEnum.SEEFIRST;
+const o =
+  {
+    somethingThatsAReallyLongPropName: this.props.cardType ===
+      AwesomizerCardEnum.SEEFIRST
+  };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const blablah="aldkfkladfskladklsfkladklfkaldfadfkdaf"+"adlfasdklfkldsklfakldsfkladsfkadsfladsfa"+"dflkadfkladsfklkadlfkladlfkadklfjadlfdfdaf";const k={blablah:"aldkfkladfskladklsfkladklfkaldfadfkdaf"+"adlfasdklfkldsklfakldsfkladsfkadsfladsfa"+"dflkadfkladsfklkadlfkladlfkadklfjadlfdfdaf"};somethingThatsAReallyLongPropName=this.props.cardType===AwesomizerCardEnum.SEEFIRST;const o={somethingThatsAReallyLongPropName:this.props.cardType===AwesomizerCardEnum.SEEFIRST};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const blablah =
+  "aldkfkladfskladklsfkladklfkaldfadfkdaf" +
+  "adlfasdklfkldsklfakldsfkladsfkadsfladsfa" +
+  "dflkadfkladsfklkadlfkladlfkadklfjadlfdfdaf";
+
+const k = {
+  blablah: "aldkfkladfskladklsfkladklfkaldfadfkdaf" +
+    "adlfasdklfkldsklfakldsfkladsfkadsfladsfa" +
+    "dflkadfkladsfklkadlfkladlfkadklfjadlfdfdaf"
+};
+
+somethingThatsAReallyLongPropName =
+  this.props.cardType === AwesomizerCardEnum.SEEFIRST;
+
+const o = {
+  somethingThatsAReallyLongPropName:
+    this.props.cardType === AwesomizerCardEnum.SEEFIRST,
+};
+
 ```

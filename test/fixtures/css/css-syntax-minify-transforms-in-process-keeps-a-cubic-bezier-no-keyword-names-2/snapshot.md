@@ -27,11 +27,17 @@ Stylesheet[0,53]
 
 ```
 a {
-transition-timing-function: cubic-bezier(0,0,1,1,1);
+  transition-timing-function: cubic-bezier(0,0,1,1,1);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transition-timing-function:cubic-bezier(0,0,1,1,1)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transition-timing-function:cubic-bezier(0,0,1,1,1)}

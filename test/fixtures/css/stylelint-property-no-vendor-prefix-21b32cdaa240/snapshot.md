@@ -19,7 +19,7 @@ Stylesheet[0,36]
 
 ```
 a {
--moz-background-size: contain;
+  -moz-background-size: contain;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-moz-background-size:contain}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -moz-background-size: contain; }
 ```

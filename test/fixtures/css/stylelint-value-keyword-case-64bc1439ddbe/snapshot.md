@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-color: CanvasText;
+  color: CanvasText;
 }
 ```
 
@@ -27,4 +27,10 @@ color: CanvasText;
 
 ```
 a{color:canvastext}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: CanvasText; }
 ```

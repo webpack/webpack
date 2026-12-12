@@ -39,7 +39,7 @@ Stylesheet[0,100]
 
 ```
 a {
-background-image: image-set(url('first.png') calc(1x * 1), url('second.png') calc(1x + 0.5x));
+  background-image: image-set(url('first.png') calc(1x * 1), url('second.png') calc(1x + 0.5x));
 }
 ```
 
@@ -47,4 +47,10 @@ background-image: image-set(url('first.png') calc(1x * 1), url('second.png') cal
 
 ```
 a{background-image:image-set(url(first.png) 1x,url(second.png) 1.5x)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: image-set(url('first.png') calc(1x * 1), url('second.png') calc(1x + 0.5x)); }
 ```

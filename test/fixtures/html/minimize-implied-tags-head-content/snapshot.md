@@ -7,7 +7,7 @@ attr[6,10|12,14|11,12|14,15]" open[0,16|1,5] open[16,22|17,21] open[22,29|23,28]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,100]
   childNodes: Element[0,100] name="html" name[1,5] content[16,100] startTag[0,16]
     attributes: Attribute[6,15] name="lang" value="en" name[6,10] value[12,14]
     childNodes[0]: Element[16,38] name="head" name[17,21] content[22,38] startTag[16,22]
@@ -45,5 +45,12 @@ warning[0,16]:expected-doctype-but-got-start-tag
 
 ```
 <html lang=en><title>H</title><body><noscript>n</noscript><p>after</p>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<html lang="en"><head><title>H</title></head><body><noscript>n</noscript><p>after</p></body></html>
 
 ```

@@ -24,11 +24,17 @@ Stylesheet[0,23]
 
 ```
 a[title="x,y"],b {
-top: 0;
+  top: 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a[title="x,y"],b{top:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a[title="x,y"],b{top:0}

@@ -25,11 +25,17 @@ Stylesheet[0,30]
 
 ```
 h1:not(h2:not(h3))) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+h1:not(h2:not(h3))){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 h1:not(h2:not(h3))){color:red}

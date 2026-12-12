@@ -30,9 +30,9 @@ warning[8,9]:invalid-escape
 ```
 @media a \
  {
-b {
-color: red;
-}
+  b {
+    color: red;
+  }
 }
 ```
 
@@ -40,5 +40,12 @@ color: red;
 
 ```
 @media a \
+{b{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media a\
 {b{color:red}}
 ```

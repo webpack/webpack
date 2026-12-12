@@ -24,8 +24,8 @@ warning[15,16]:missing-qualified-rule-block
 
 ```
 a {
-*zoom:1;
-color: red;
+  *zoom:1;
+  color: red;
 }
 ```
 
@@ -33,4 +33,10 @@ color: red;
 
 ```
 a{*zoom:1;color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{   *zoom:1   ;color:red}
 ```

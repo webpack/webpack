@@ -44,11 +44,14 @@ Document[0,448]
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
 	<defs>
 		<linearGradient id="this-abomination-should-be-shortened-to-a-single-letter">
-			<stop offset="0" stop-color="black" />
-			<stop offset="1" stop-color="white" />
+			<stop offset="0" stop-color="black"/>
+			<stop offset="1" stop-color="white"/>
 		</linearGradient>
 	</defs>
-	<rect fill="url(#this-abomination-should-be-shortened-to-a-single-letter)" x="20" y="20" width="160" height="160" />
+	<rect
+  fill="url(#this-abomination-should-be-shortened-to-a-single-letter)" x="20"
+  y="20" width="160" height="160"
+/>
 </svg>
 ```
 
@@ -84,4 +87,20 @@ Document[0,448]
 	</defs>
 	<rect fill="url(#this-abomination-should-be-shortened-to-a-single-letter)" x="20" y="20" width="160" height="160"/>
 </svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+	<defs>
+		<linearGradient id="this-abomination-should-be-shortened-to-a-single-letter">
+			<stop offset="0" stop-color="black" />
+			<stop offset="1" stop-color="white" />
+		</linearGradient>
+	</defs>
+	<rect fill="url(#this-abomination-should-be-shortened-to-a-single-letter)" x="20" y="20" width="160" height="160" />
+</svg>
+
 ```

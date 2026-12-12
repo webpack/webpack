@@ -61,14 +61,14 @@ Program[0,197] sourceType="module"
 ```
 var calls = 0;
 function step() {
-calls++;
-return true;
+  calls++;
+  return true;
 }
 function run(t) {
-if (t) return; else {
-var left = 2;
-while (step() && --left > 0) calls += 10;
-}
+  if (t) return; else {
+    var left = 2;
+    while (step() && --left > 0) calls += 10;
+  }
 }
 run(true);
 console.log(calls);
@@ -84,4 +84,24 @@ var calls=0;function step(){calls++;return true}function run(t){if(t)return;else
 
 ```
 var calls=0;function step(){calls++;return!0}function run(l){if(!l)for(var e=2;step()&&--e>0;)calls+=10}run(!0),console.log(calls);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var calls = 0;
+function step() {
+	calls++;
+	return true;
+}
+function run(t) {
+	if (t) return;
+	else {
+		var left = 2;
+		while (step() && --left > 0) calls += 10;
+	}
+}
+run(true);
+console.log(calls);
+
 ```

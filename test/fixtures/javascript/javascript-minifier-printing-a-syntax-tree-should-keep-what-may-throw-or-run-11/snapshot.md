@@ -32,12 +32,14 @@ Program[0,68] sourceType="module"
 
 ```
 class C extends B {
-constructor() {
-t(() => {
-this;
-});
-super();
-}
+  constructor() {
+    t(
+      () => {
+        this;
+      }
+    );
+    super();
+  }
 }
 ```
 
@@ -51,4 +53,10 @@ class C extends B{constructor(){t(()=>{this});super()}}
 
 ```
 class C extends B{constructor(){t(()=>{this}),super()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C extends B { constructor() { t(() => { this; }); super(); } }
 ```

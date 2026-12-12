@@ -21,7 +21,7 @@ Stylesheet[0,42]
 
 ```
 a {
-transition-timing-function: steps(3,end);
+  transition-timing-function: steps(3,end);
 }
 ```
 
@@ -29,4 +29,10 @@ transition-timing-function: steps(3,end);
 
 ```
 a{transition-timing-function:steps(3)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition-timing-function:steps(3,end)}
 ```

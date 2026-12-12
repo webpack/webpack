@@ -25,11 +25,17 @@ Stylesheet[0,35]
 
 ```
 a {
-clip-path: circle(50% at 50% 50%);
+  clip-path: circle(50% at 50% 50%);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{clip-path:circle(50% at 50% 50%)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{clip-path:circle(50% at 50% 50%)}

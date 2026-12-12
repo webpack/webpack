@@ -26,11 +26,10 @@ Stylesheet[0,86]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}b {
-color: red;
+a {}b {
+  color: red;
 }c {
-color: red;
+  color: red;
 }
 ```
 
@@ -38,4 +37,13 @@ color: red;
 
 ```
 b,c{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {}
+/* stylelint-disable-next-line color-named */
+b { color: red; }
+c { color: red; }
 ```

@@ -24,9 +24,9 @@ Stylesheet[0,36]
 
 ```
 @media (min-width:9px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -43,4 +43,10 @@ AtRule[0,36] name="media" value=""
 Ident[23,24] name="" value="a"
 Declaration[25,34] name="color" value=""
 Ident[31,34] name="" value="red"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width:9px){a{color:red}}
 ```

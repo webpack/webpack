@@ -23,7 +23,7 @@ Stylesheet[0,27]
 
 ```
 a:hover span {
-color: red;
+  color: red;
 }
 ```
 
@@ -45,4 +45,10 @@ QualifiedRule[0,27] block[13,27]
   prelude[5]: Whitespace[12,13] value=" "
   declarations: Declaration[15,26] name="color" name[15,20] value[22,25]
     value: Ident[22,25] value="red"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover span { color: red }
 ```

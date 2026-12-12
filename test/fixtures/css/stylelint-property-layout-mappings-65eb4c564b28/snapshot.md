@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-overflow-inline: hidden;
+  overflow-inline: hidden;
 }
 ```
 
@@ -27,4 +27,10 @@ overflow-inline: hidden;
 
 ```
 a{overflow-inline:hidden}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { overflow-inline: hidden; }
 ```

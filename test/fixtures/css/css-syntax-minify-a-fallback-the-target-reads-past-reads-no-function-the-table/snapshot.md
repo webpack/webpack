@@ -21,8 +21,8 @@ Stylesheet[0,37]
 
 ```
 a {
-background: red;
-background: paint(x);
+  background: red;
+  background: paint(x);
 }
 ```
 
@@ -33,6 +33,12 @@ a{background:red;background:paint(x)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{background:red;background:paint(x)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:red;background:paint(x)}

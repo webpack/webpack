@@ -30,12 +30,18 @@ Program[0,38] sourceType="module"
 
 ```
 function g(a, b) {
-var r = a + b;
-throw [ r ][0];
+  var r = a + b;
+  throw [r][0];
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function g(a,b){var r=a+b;throw[r][0]}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function g(a,b){var r=a+b;throw[r][0]}

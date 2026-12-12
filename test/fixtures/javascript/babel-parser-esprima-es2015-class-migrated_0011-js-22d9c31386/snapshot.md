@@ -30,9 +30,9 @@ Program[0,59] sourceType="module"
 
 ```
 class A {
-static a() {}
-static get a() {}
-static set a(b) {}
+  static a() {}
+  static get a() {}
+  static set a(b) {}
 }
 ```
 
@@ -40,4 +40,11 @@ static set a(b) {}
 
 ```
 class A{static a(){}static get a(){}static set a(b){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {static a(){} static get a(){} static set a(b){} }
+
 ```

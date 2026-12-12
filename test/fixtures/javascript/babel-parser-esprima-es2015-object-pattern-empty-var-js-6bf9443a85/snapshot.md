@@ -25,3 +25,10 @@ var {} = 0;
 ```
 var{}=0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var {} = 0
+
+```

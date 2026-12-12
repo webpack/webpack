@@ -20,12 +20,18 @@ Stylesheet[0,30]
 
 ```
 a {
-flex-grow: 1;
-flex-basis: auto;
+  flex-grow: 1;
+  flex-basis: auto;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{flex-grow:1;flex-basis:auto}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{flex-grow:1;flex-basis:auto}

@@ -19,11 +19,17 @@ Stylesheet[0,33]
 
 ```
 a {
-overflow-clip-margin: calc(5px);
+  overflow-clip-margin: calc(5px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{overflow-clip-margin:calc(5px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{overflow-clip-margin:calc(5px)}

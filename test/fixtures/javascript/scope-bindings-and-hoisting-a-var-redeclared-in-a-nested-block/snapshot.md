@@ -24,7 +24,7 @@ Program[0,20] sourceType="module"
 ```
 var a;
 {
-var a;
+  var a;
 }
 a;
 ```
@@ -33,4 +33,10 @@ a;
 
 ```
 var a;{var a}a;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var a; { var a; } a;
 ```

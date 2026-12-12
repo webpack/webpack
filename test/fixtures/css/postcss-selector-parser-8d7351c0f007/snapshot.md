@@ -24,7 +24,7 @@ Stylesheet[0,22]
 
 ```
 [foo | =en] {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,4 +32,10 @@ color: red;
 
 ```
 [foo| =en]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[foo | =en]{color:red}
 ```

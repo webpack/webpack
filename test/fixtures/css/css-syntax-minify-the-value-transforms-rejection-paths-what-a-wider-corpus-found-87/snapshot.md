@@ -18,11 +18,17 @@ Stylesheet[0,29]
 
 ```
 a {
-animation-delay: .41666667s;
+  animation-delay: .41666667s;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{animation-delay:.41666667s}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{animation-delay:.41666667s}

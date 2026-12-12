@@ -25,7 +25,7 @@ Stylesheet[0,21]
 
 ```
 a {
-x: rgba(255,0,0,.8);
+  x: rgba(255,0,0,.8);
 }
 ```
 
@@ -36,6 +36,12 @@ a{x:#f00c}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
+
+```
+a{x:rgba(255,0,0,.8)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:rgba(255,0,0,.8)}

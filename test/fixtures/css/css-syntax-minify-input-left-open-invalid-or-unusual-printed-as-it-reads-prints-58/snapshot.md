@@ -22,7 +22,7 @@ error[7,7]:eof-in-qualified-rule
 
 ```
 a {
-b(:1});
+  b(:1});
 }
 ```
 
@@ -30,4 +30,10 @@ b(:1});
 
 ```
 a{b(:1})}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b(:1}
 ```

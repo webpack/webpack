@@ -30,11 +30,32 @@ Program[0,187] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const x = a.b ?? ((c = "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef", d = "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef") => e => 0);
+const x =
+  a.b ??
+  (
+    (
+      c = "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef",
+      d = "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef"
+    ) => e => 0
+  );
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const x=a.b??((c="abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef",d="abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef")=>e=>0);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const x = a.b ?? (
+  (
+    c = "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef",
+    d = "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef"
+  ) =>
+  (e) =>
+    0
+);
+
 ```

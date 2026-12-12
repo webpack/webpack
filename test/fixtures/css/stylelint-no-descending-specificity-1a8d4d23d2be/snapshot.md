@@ -30,11 +30,11 @@ Stylesheet[0,54]
 
 ```
 b a {
-color: red;
+  color: red;
 }@media print {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -42,4 +42,10 @@ color: red;
 
 ```
 b a{color:red}@media print{a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+b a { color: red; } @media print { a { color: red; } }
 ```

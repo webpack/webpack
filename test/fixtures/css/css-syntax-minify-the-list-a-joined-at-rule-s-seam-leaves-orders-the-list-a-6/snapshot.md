@@ -24,65 +24,50 @@ larations: Declaration[181809,181820] name="top" name[181809,181812] value[18181
 ## prints {"mode":"beautify"}: code
 
 ```
-length 243038, sha256 859fc7cbd7113696
+length 324654, sha256 797b36c8f57c7dfa
 @layer a {
-.b {
-top: 0;
-}
+  .b {
+    top: 0;
+  }
 }@layer a {
-.a {
-top: 0;
-}
-.f0 {
-top: 1px;
-}
-.f1 {
-top: 2px;
-}
-.f2 {
-top: 3px;
-}
-.f3 {
-top: 4px;
-}
-.f4 {
-top: 5px;
-}
-.f5 {
-top: 6px;
-}
-.f6 {
-top: 7px;
-}
-.f7 {
-top: 8px;
-}
-.f8
+  .a {
+    top: 0;
+  }
+  .f0 {
+    top: 1px;
+  }
+  .f1 {
+    top: 2px;
+  }
+  .f2 {
+    top: 3px;
+  }
+  .f3 {
+    top: 4px;
+  }
+  .f4 {
+    top: 5px;
+  }
+ 
 …
-
-top: 10193px;
-}
-.f10193 {
-top: 10194px;
-}
-.f10194 {
-top: 10195px;
-}
-.f10195 {
-top: 10196px;
-}
-.f10196 {
-top: 10197px;
-}
-.f10197 {
-top: 10198px;
-}
-.f10198 {
-top: 10199px;
-}
-.f10199 {
-top: 10200px;
-}
+0194 {
+    top: 10195px;
+  }
+  .f10195 {
+    top: 10196px;
+  }
+  .f10196 {
+    top: 10197px;
+  }
+  .f10197 {
+    top: 10198px;
+  }
+  .f10198 {
+    top: 10199px;
+  }
+  .f10199 {
+    top: 10200px;
+  }
 }
 ```
 
@@ -91,6 +76,15 @@ top: 10200px;
 ```
 length 181806, sha256 495d9b681a6b2b9a
 @layer a{.a,.b{top:0}.f0{top:1px}.f1{top:2px}.f2{top:3px}.f3{top:4px}.f4{top:5px}.f5{top:6px}.f6{top:7px}.f7{top:8px}.f8{top:9px}.f9{top:10px}.f10{top:11px}.f11{top:12px}.f12{top:13px}.f13{top:14px}.f
+…
+f10190{top:10191px}.f10191{top:10192px}.f10192{top:10193px}.f10193{top:10194px}.f10194{top:10195px}.f10195{top:10196px}.f10196{top:10197px}.f10197{top:10198px}.f10198{top:10199px}.f10199{top:10200px}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 181822, sha256 e6078b50e1e78a79
+@layer a{.b{top:0}}@layer a{.a{top:0}.f0{top:1px}.f1{top:2px}.f2{top:3px}.f3{top:4px}.f4{top:5px}.f5{top:6px}.f6{top:7px}.f7{top:8px}.f8{top:9px}.f9{top:10px}.f10{top:11px}.f11{top:12px}.f12{top:13px}
 …
 f10190{top:10191px}.f10191{top:10192px}.f10192{top:10193px}.f10193{top:10194px}.f10194{top:10195px}.f10195{top:10196px}.f10196{top:10197px}.f10197{top:10198px}.f10198{top:10199px}.f10199{top:10200px}}
 ```

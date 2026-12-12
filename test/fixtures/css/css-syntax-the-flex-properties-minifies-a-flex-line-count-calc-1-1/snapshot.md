@@ -23,7 +23,7 @@ Stylesheet[0,30]
 
 ```
 a {
-flex-line-count: calc(1 + 1);
+  flex-line-count: calc(1 + 1);
 }
 ```
 
@@ -31,4 +31,10 @@ flex-line-count: calc(1 + 1);
 
 ```
 a{flex-line-count:2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-line-count:calc(1 + 1)}
 ```

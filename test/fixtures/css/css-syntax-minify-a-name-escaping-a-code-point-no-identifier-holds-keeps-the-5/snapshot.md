@@ -18,11 +18,17 @@ Stylesheet[0,9]
 
 ```
 a {
-\31x: 1;
+  \31x: 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{\31x:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{\31x:1}

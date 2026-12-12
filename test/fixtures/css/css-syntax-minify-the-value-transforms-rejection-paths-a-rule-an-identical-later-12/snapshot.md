@@ -24,17 +24,23 @@ Stylesheet[0,40]
 
 ```
 @layer {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }@layer {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@layer{a{color:red}}@layer{a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer{a{color:red}}@layer{a{color:red}}

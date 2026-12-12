@@ -31,7 +31,7 @@ Stylesheet[0,122]
 
 ```
 a {
--ms-filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale');
+  -ms-filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale');
 }
 ```
 
@@ -39,4 +39,10 @@ a {
 
 ```
 a{-ms-filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src="images/transparent-border.png",sizingMethod="scale")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-ms-filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale')}
 ```

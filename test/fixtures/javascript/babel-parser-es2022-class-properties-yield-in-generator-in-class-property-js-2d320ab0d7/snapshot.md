@@ -25,9 +25,9 @@ Program[0,47] sourceType="module"
 
 ```
 class C {
-p=function*() {
-yield +42;
-};
+  p=function*() {
+    yield +42;
+  };
 }
 ```
 
@@ -35,4 +35,13 @@ yield +42;
 
 ```
 class C{p=function*(){yield+42}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  p = function* () { yield + 42 };
+}
+
 ```

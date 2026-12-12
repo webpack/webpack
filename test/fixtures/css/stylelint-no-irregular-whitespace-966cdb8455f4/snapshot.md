@@ -28,7 +28,7 @@ warning[20,21]:newline-in-string error[30,30]:eof-in-string
 
 ```
 a {
-content: "foo 	 
+  content: "foo 	 
  bar"; }";
 }
 ```
@@ -38,4 +38,11 @@ content: "foo
 ```
 a{content:"foo 	 
 bar"; }"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: "foo 	 
+  bar"; }
 ```

@@ -29,3 +29,10 @@ for (let [p, q] of r) ;
 ```
 for(let[p,q]of r);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let [p, q] of r);
+
+```

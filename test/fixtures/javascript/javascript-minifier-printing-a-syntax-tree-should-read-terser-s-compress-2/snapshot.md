@@ -34,3 +34,9 @@ if(a)debugger;f();
 ```
 a,f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(a)debugger;f();
+```

@@ -7,7 +7,7 @@ text[0,6] attr[9,10|12,13|11,12|13,14]" open[6,15|7,8] close[15,19|17,18] attr[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,28]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,4 +34,10 @@ hello <i x="1"></i><p a="1"></p>
 
 ```
 hello <i x=1></i><p a=1>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+hello <i x="1"></i><p a="1">
 ```

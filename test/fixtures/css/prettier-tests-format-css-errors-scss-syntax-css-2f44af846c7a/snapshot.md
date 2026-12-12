@@ -28,9 +28,9 @@ warning[18,19]:unexpected-right-curly-bracket
 
 ```
 a {
-content: # {
-$foo;
-}
+  content: # {
+    $foo;
+  }
 }
 ```
 
@@ -38,4 +38,11 @@ $foo;
 
 ```
 a{content: #{$foo}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {content: #{$foo}}
+
 ```

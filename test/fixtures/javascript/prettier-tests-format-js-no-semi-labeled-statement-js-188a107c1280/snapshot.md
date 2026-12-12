@@ -58,3 +58,25 @@ label: while (1) foo;
 ```
 label:while(1)foo;[];label:while(1)foo;foo;label:while(1)foo();[];label:while(1)foo;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+label: while(1) foo
+
+// 11
+;[]
+
+label: while(1) foo
+
+// 21
+;foo
+
+// prettier-ignore
+label: while   (   1)   foo (   )
+
+;[]
+
+label: while(1) foo /* comment */ ;
+
+```

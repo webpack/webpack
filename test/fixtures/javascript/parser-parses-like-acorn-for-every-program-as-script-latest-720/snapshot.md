@@ -19,7 +19,7 @@ Program[0,35] sourceType="module"
 
 ```
 switch (a) {
-case function() {}:
+  case function() {}:
 }
 ```
 
@@ -27,4 +27,10 @@ case function() {}:
 
 ```
 switch(a){case function(){}:}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a) { case function () {}: }
 ```

@@ -27,11 +27,17 @@ Program[0,35] sourceType="module"
 
 ```
 x = a ? /b/ : /c/;
-x = [ /a/, /=b/ ];
+x = [/a/, /=b/];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x=a?/b/:/c/;x=[/a/,/=b/];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = a ? /b/ : /c/; x = [/a/, /=b/];
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 :fullscreen {
-color: red;
+  color: red;
 }
 ```
 
@@ -33,4 +33,10 @@ color: red;
 
 ```
 :-webkit-full-screen{color:red}:-moz-full-screen{color:red}:fullscreen{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:fullscreen{color:red}
 ```

@@ -7,7 +7,7 @@ open[0,6|1,5] open[6,12|7,11] end=12
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,12]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -35,7 +35,7 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[6,12]:unexpected-start-t
 ## parses {"options":{"fragmentContext":"template","scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,12]
   childNodes: Element[0,0] name="html"
     childNodes: Element[0,12] name="form" name[1,5] content[6,12] startTag[0,6]
       childNodes: Element[6,12] name="form" name[7,11] content[12,12] startTag[6,12]
@@ -44,8 +44,14 @@ Document[0,0]
 ## parses {"options":{"fragmentContext":"template"}}: tree
 
 ```
-Document[0,0]
+Document[0,12]
   childNodes: Element[0,0] name="html"
     childNodes: Element[0,12] name="form" name[1,5] content[6,12] startTag[0,6]
       childNodes: Element[6,12] name="form" name[7,11] content[12,12] startTag[6,12]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<form><form>
 ```

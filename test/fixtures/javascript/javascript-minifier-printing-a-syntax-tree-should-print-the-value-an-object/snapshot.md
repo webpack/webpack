@@ -21,7 +21,7 @@ Program[0,12] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a: g()}).a;
+({ a: g() }).a;
 ```
 
 ## prints {"mode":"minify"}: code
@@ -31,6 +31,12 @@ Program[0,12] sourceType="module"
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+({a:g()}).a;
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ({a:g()}).a;

@@ -28,9 +28,9 @@ Program[0,39] sourceType="module"
 
 ```
 if (a) {
-var b;
+  var b;
 } else {
-var c;
+  var c;
 }
 b;
 c;
@@ -40,4 +40,10 @@ c;
 
 ```
 if(a){var b}else{var c}b;c;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) { var b; } else { var c; } b; c;
 ```

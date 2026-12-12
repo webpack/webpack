@@ -27,10 +27,10 @@ Program[0,49] sourceType="module"
 
 ```
 while (a) {
-let b = a;
+  let b = a;
 }
 do {
-let c;
+  let c;
 } while (c);
 ```
 
@@ -38,4 +38,10 @@ let c;
 
 ```
 while(a){let b=a}do{let c}while(c);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+while (a) { let b = a; } do { let c; } while (c);
 ```

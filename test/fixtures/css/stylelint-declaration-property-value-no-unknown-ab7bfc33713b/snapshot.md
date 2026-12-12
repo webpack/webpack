@@ -19,7 +19,7 @@ Stylesheet[0,31]
 
 ```
 a {
-z-index: sibling-index();
+  z-index: sibling-index();
 }
 ```
 
@@ -27,4 +27,10 @@ z-index: sibling-index();
 
 ```
 a{z-index:sibling-index()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { z-index: sibling-index(); }
 ```

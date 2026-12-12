@@ -38,13 +38,31 @@ Program[0,142] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-({shorthand, key: [a, b, c, d, e], hello: {world}} = object);
-})();
+(
+  function() {
+    ({ shorthand, key: [a, b, c, d, e], hello: { world } } = object);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){({shorthand,key:[a,b,c,d,e],hello:{world}}=object)})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function () {
+					({
+						shorthand,
+						key: [ a, b, c, d, e ],
+						hello: {
+							world
+						}
+					} = object);
+				}());
+			
 ```

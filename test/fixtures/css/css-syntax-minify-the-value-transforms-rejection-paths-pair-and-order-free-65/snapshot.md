@@ -24,10 +24,10 @@ Stylesheet[0,94]
 
 ```
 a {
-column-rule-width: medium;
-color: red;
-column-rule-style: groove;
-column-rule-color: rebeccapurple;
+  column-rule-width: medium;
+  color: red;
+  column-rule-style: groove;
+  column-rule-color: rebeccapurple;
 }
 ```
 
@@ -35,4 +35,10 @@ column-rule-color: rebeccapurple;
 
 ```
 a{column-rule:groove#639;color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{column-rule-width:medium;color:red;column-rule-style:groove;column-rule-color:rebeccapurple}
 ```

@@ -153,16 +153,16 @@ Program[0,604] sourceType="module"
 
 ```
 console.log(1.23.toExponential(...[]));
-console.log(1.23.toExponential(...[ undefined ]));
-console.log(1.23.toPrecision(...[ ...[ undefined ] ]));
-console.log(255..toString(...[ 16 ]));
-console.log(1.5.toString(undefined), 1.5.toString(...[ void 0 ]));
-console.log("abc".indexOf(...[ "c" ], ...[]));
-console.log(Math.max(...[ 1, 2 ], 3));
-console.log(Math.max(...[ 1, , 2 ]));
-var list = [ 4, 5 ];
+console.log(1.23.toExponential(...[undefined]));
+console.log(1.23.toPrecision(...[...[undefined]]));
+console.log(255..toString(...[16]));
+console.log(1.5.toString(undefined), 1.5.toString(...[void 0]));
+console.log("abc".indexOf(...["c"], ...[]));
+console.log(Math.max(...[1, 2], 3));
+console.log(Math.max(...[1, , 2]));
+var list = [4, 5];
 console.log(Math.max(...list));
-console.log(Math.max(...[ 6, 7 ]));
+console.log(Math.max(...[6, 7]));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -181,4 +181,23 @@ console.log("1.23e+0"),console.log("1.23e+0"),console.log("1.23"),console.log("f
 
 ```
 console.log("1.23e+0"),console.log("1.23e+0"),console.log("1.23"),console.log("ff"),console.log("1.5","1.5"),console.log(2),console.log(3),console.log(Math.max(...[1,,2])),console.log(Math.max(4,5)),console.log(Math.max(...[6,7]));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A built-in call folds where its arguments spread an array literal written in place.
+console.log((1.23).toExponential(...[]));
+console.log((1.23).toExponential(...[undefined]));
+console.log((1.23).toPrecision(...[...[undefined]]));
+console.log((255).toString(...[16]));
+console.log((1.5).toString(undefined), (1.5).toString(...[void 0]));
+console.log("abc".indexOf(...["c"], ...[]));
+console.log(Math.max(...[1, 2], 3));
+// A hole, a name or parentheses still spread as written.
+console.log(Math.max(...[1, , 2]));
+var list = [4, 5];
+console.log(Math.max(...list));
+console.log(Math.max(...([6, 7])));
+
 ```

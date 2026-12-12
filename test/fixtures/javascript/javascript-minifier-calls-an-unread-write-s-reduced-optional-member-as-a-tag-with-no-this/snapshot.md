@@ -53,12 +53,12 @@ Program[0,285] sourceType="module"
 
 ```
 export function a(o) {
-var t;
-return (t = (() => o?.f)())`x`;
+  var t;
+  return (t = (() => o?.f)())`x`;
 }
 export function b(f) {
-var t;
-return (t = (() => f?.())())`x`;
+  var t;
+  return (t = (() => f?.())())`x`;
 }
 ```
 
@@ -72,4 +72,14 @@ export function a(o){var t;return(t=(()=>o?.f)())`x`}export function b(f){var t;
 
 ```
 export function a(o){return(0,o?.f)`x`}export function b(f){return(f?.())`x`}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// Parenthesized, an optional member is still called with its object as `this`,
+// so only past `0,` does the template call what the reduced call returned.
+export function a(o) { var t; return (t = (() => o?.f)())`x`; }
+export function b(f) { var t; return (t = (() => f?.())())`x`; }
+
 ```

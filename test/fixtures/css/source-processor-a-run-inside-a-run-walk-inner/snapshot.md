@@ -21,8 +21,8 @@ Stylesheet[0,36]
 
 ```
 ul {
-list-style: none;
-gap: 1px;
+  list-style: none;
+  gap: 1px;
 }
 ```
 
@@ -30,4 +30,10 @@ gap: 1px;
 
 ```
 ul{gap:1px;list-style:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+ul { list-style : none ; gap : 1px }
 ```

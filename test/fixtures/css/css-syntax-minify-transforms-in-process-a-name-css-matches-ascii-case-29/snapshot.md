@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 a {
-transform: SCALEZ(2);
+  transform: SCALEZ(2);
 }
 ```
 
@@ -27,4 +27,10 @@ transform: SCALEZ(2);
 
 ```
 a{transform:scaleZ(2)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:SCALEZ(2)}
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 .foo {
-color: red;
+  color: red;
 }
 ```
 
@@ -30,6 +30,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","unusedSymbols":[]}: code
+
+```
+.foo{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .foo{color:red}

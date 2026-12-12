@@ -9,27 +9,41 @@ enter:paragraph[0,45] enter:chunk-text[0,44] enter:data[0,30] exit:data[0,30] en
 ```
 Root[0,160]
   children[0]: Paragraph[0,45]
-    children[0]: Text[0,30] value="| a | b | c |\n|:--|:-:|--:|\n| "
-    children[1]: Text[30,32] value="|"
-    children[2]: Text[32,35] value=" | "
-    children[3]: Text[35,37] value="|"
-    children[4]: Text[37,40] value=" | "
-    children[5]: Text[40,42] value="|"
-    children[6]: Text[42,44] value=" |"
+    children[0]: Text[0,13] value="| a | b | c |"
+    children[1]: Text[13,14] value="\n"
+    children[2]: Text[14,27] value="|:--|:-:|--:|"
+    children[3]: Text[27,28] value="\n"
+    children[4]: Text[28,30] value="| "
+    children[5]: Text[30,32] value="|"
+    children[6]: Text[32,35] value=" | "
+    children[7]: Text[35,37] value="|"
+    children[8]: Text[37,40] value=" | "
+    children[9]: Text[40,42] value="|"
+    children[10]: Text[42,44] value=" |"
   children[1]: Paragraph[46,106]
-    children[0]: Text[46,68] value="| a | b |\n|:--|:-:|\n| "
-    children[1]: InlineCode[68,72] value="\\|"
-    children[2]: Text[72,75] value=" | "
-    children[3]: InlineCode[75,81] value="\\\\\\|"
-    children[4]: Text[81,86] value=" |\n| "
-    children[5]: InlineCode[86,92] value="\\|\\|"
-    children[6]: Text[92,95] value=" | "
-    children[7]: InlineCode[95,103] value="\\\\\\\\\\|"
-    children[8]: Text[103,105] value=" |"
+    children[0]: Text[46,55] value="| a | b |"
+    children[1]: Text[55,56] value="\n"
+    children[2]: Text[56,65] value="|:--|:-:|"
+    children[3]: Text[65,66] value="\n"
+    children[4]: Text[66,68] value="| "
+    children[5]: InlineCode[68,72] value="\\|"
+    children[6]: Text[72,75] value=" | "
+    children[7]: InlineCode[75,81] value="\\\\\\|"
+    children[8]: Text[81,83] value=" |"
+    children[9]: Text[83,84] value="\n"
+    children[10]: Text[84,86] value="| "
+    children[11]: InlineCode[86,92] value="\\|\\|"
+    children[12]: Text[92,95] value=" | "
+    children[13]: InlineCode[95,103] value="\\\\\\\\\\|"
+    children[14]: Text[103,105] value=" |"
   children[2]: Paragraph[107,160]
-    children[0]: Text[107,137] value="| a   | b   |\n| --- | --- |\n| "
-    children[1]: InlineCode[137,156] value="not | inline code"
-    children[2]: Text[156,159] value="  |"
+    children[0]: Text[107,120] value="| a   | b   |"
+    children[1]: Text[120,121] value="\n"
+    children[2]: Text[121,134] value="| --- | --- |"
+    children[3]: Text[134,135] value="\n"
+    children[4]: Text[135,137] value="| "
+    children[5]: InlineCode[137,156] value="not | inline code"
+    children[6]: Text[156,159] value="  |"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -58,12 +72,12 @@ Root[0,160]
 
 | a | b |
 | :--- | :---: |
-| \`\|\` | \`\\\|\` |
-| \`\|\|\` | \`\\\\\|\` |
+| `\|` | `\\\|` |
+| `\|\|` | `\\\\\|` |
 
 | a | b |
 | --- | --- |
-| \`not | inline code\` |
+| `not | inline code` |
 ```
 
 ## prints {"mode":"minify","dialect":"gfm","frontmatter":true}: code
@@ -75,10 +89,28 @@ Root[0,160]
 
 | a | b |
 | :--- | :---: |
-| \`\|\` | \`\\\|\` |
-| \`\|\|\` | \`\\\\\|\` |
+| `\|` | `\\\|` |
+| `\|\|` | `\\\\\|` |
 
 | a | b |
 | --- | --- |
-| \`not | inline code\` |
+| `not | inline code` |
+```
+
+## prints {"mode":"copy"}: code
+
+```
+| a | b | c |
+|:--|:-:|--:|
+| \| | \| | \| |
+
+| a | b |
+|:--|:-:|
+| `\|` | `\\\|` |
+| `\|\|` | `\\\\\|` |
+
+| a   | b   |
+| --- | --- |
+| `not | inline code`  |
+
 ```

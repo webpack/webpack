@@ -24,13 +24,19 @@ Stylesheet[0,77]
 
 ```
 a {
-border-left: 1px solid;
-border-inline-start-color: red;
-border-left-color: blue;
+  border-left: 1px solid;
+  border-inline-start-color: red;
+  border-left-color: blue;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{border-left:1px solid;border-inline-start-color:red;border-left-color:blue}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{border-left:1px solid;border-inline-start-color:red;border-left-color:blue}

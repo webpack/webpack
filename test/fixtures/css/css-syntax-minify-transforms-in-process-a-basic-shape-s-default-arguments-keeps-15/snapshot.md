@@ -18,11 +18,17 @@ Stylesheet[0,20]
 
 ```
 a {
-clip-path: inset();
+  clip-path: inset();
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{clip-path:inset()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{clip-path:inset()}

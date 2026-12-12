@@ -40,9 +40,15 @@ Program[0,116] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-globalThis["Object"].defineProperty(Math, "abs", {value: function() {
-return 99;
-}});
+globalThis["Object"].defineProperty(
+  Math,
+  "abs",
+  {
+    value: function() {
+      return 99;
+    }
+  }
+);
 console.log(Math.abs(-1));
 ```
 
@@ -50,4 +56,11 @@ console.log(Math.abs(-1));
 
 ```
 globalThis["Object"].defineProperty(Math,"abs",{value:function(){return 99}});console.log(Math.abs(-1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis['Object'].defineProperty(Math, 'abs', { value: function () { return 99; } }); console.log(Math.abs(-1));
+
 ```

@@ -22,7 +22,12 @@ Stylesheet[0,14]
 
 ```
 .cd {
-.de {
+  .de {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.cd { .de {} }
 ```

@@ -23,7 +23,7 @@ error[8,8]:eof-in-qualified-rule
 
 ```
 .f {
-&:is();
+  &:is();
 }
 ```
 
@@ -31,4 +31,10 @@ error[8,8]:eof-in-qualified-rule
 
 ```
 .f{&:is()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.f{&:is(
 ```

@@ -25,7 +25,7 @@ Program[0,29] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a, b: c, ...rest} = obj);
+({ a, b: c, ...rest } = obj);
 ```
 
 ## prints {"mode":"minify"}: code

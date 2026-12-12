@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 a {
-filter: blur(0px);
+  filter: blur(0px);
 }
 ```
 
@@ -27,4 +27,10 @@ filter: blur(0px);
 
 ```
 a{filter:blur()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:blur(0px)}
 ```

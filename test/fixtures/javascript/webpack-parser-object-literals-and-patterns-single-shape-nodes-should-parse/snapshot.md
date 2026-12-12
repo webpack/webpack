@@ -30,7 +30,7 @@ Program[0,40] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {a, b = 1, [c]: d, ...rest} = o;
+const { a, b = 1, [c]: d, ...rest } = o;
 ```
 
 ## prints {"mode":"minify"}: code

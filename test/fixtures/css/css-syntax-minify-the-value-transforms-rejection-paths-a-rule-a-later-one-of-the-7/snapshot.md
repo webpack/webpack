@@ -29,19 +29,25 @@ Stylesheet[0,44]
 
 ```
 @media all {
-a {
-all: unset;
-}
-b {
-x: 1;
-}
-a {
-all: initial;
-}
+  a {
+    all: unset;
+  }
+  b {
+    x: 1;
+  }
+  a {
+    all: initial;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@media all{a{all:unset}b{x:1}a{all:initial}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media all{a{all:unset}b{x:1}a{all:initial}}

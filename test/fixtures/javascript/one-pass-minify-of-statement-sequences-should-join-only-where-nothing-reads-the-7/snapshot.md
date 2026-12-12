@@ -22,8 +22,8 @@ Program[0,31] sourceType="module"
 
 ```
 function f() {
-a();
-return b;
+  a();
+  return b;
 }
 ```
 
@@ -34,6 +34,12 @@ function f(){a();return b}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"format":{"comments":"all"}}: code
+
+```
+function f(){a();/*c*/return b}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(){a();/*c*/return b}

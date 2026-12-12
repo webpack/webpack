@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-height: calc(2);
+  height: calc(2);
 }
 ```
 
@@ -28,4 +28,10 @@ height: calc(2);
 
 ```
 a{height:2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: calc(2); }
 ```

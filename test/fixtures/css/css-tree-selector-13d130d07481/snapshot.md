@@ -22,11 +22,17 @@ Stylesheet[0,20]
 
 ```
 :has(,.b) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:has(,.b){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :has(,.b){color:red}

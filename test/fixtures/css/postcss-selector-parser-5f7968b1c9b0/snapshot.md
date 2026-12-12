@@ -20,11 +20,17 @@ Stylesheet[0,25]
 
 ```
 postcss|button {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+postcss|button{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 postcss|button{color:red}

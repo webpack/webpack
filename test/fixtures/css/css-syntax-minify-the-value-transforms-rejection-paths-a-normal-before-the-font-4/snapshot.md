@@ -30,11 +30,17 @@ Stylesheet[0,49]
 
 ```
 a {
-font: normal normal normal normal normal 12px x;
+  font: normal normal normal normal normal 12px x;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font:normal normal normal normal normal 12px x}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font:normal normal normal normal normal 12px x}

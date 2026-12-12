@@ -26,7 +26,7 @@ Stylesheet[0,52]
 
 ```
 a {
-grid-template-columns: repeat(2,1fr) minmax(0,1fr);
+  grid-template-columns: repeat(2,1fr) minmax(0,1fr);
 }
 ```
 
@@ -34,4 +34,10 @@ grid-template-columns: repeat(2,1fr) minmax(0,1fr);
 
 ```
 a{grid-template-columns:repeat(2,1fr)minmax(0,1fr)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-columns:repeat(2,1fr) minmax(0,1fr)}
 ```

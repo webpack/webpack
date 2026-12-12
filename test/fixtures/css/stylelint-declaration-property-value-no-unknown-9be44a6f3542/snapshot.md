@@ -34,13 +34,13 @@ Stylesheet[0,135]
 
 ```
 a {
---foo: bigger;
+  --foo: bigger;
 }a {
---foo: BIGGER;
+  --foo: BIGGER;
 }@property --foo {
-syntax: "big | bigger | BIGGER";
-inherits: false;
-initial-value: big;
+  syntax: "big | bigger | BIGGER";
+  inherits: false;
+  initial-value: big;
 }
 ```
 
@@ -48,4 +48,17 @@ initial-value: big;
 
 ```
 a{--foo:BIGGER}@property --foo{syntax:"big | bigger | BIGGER";inherits:false;initial-value:big}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: bigger; }
+a { --foo: BIGGER; }
+
+@property --foo {
+	syntax: "big | bigger | BIGGER";
+	inherits: false;
+	initial-value: big;
+}
 ```

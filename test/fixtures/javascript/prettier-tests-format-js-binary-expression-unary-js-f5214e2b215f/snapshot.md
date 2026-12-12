@@ -28,11 +28,25 @@ Program[0,126] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const anyTestFailures = !(aggregatedResults.numFailedTests === 0 && aggregatedResults.numRuntimeErrorTestSuites === 0);
+const anyTestFailures =
+  !(
+      aggregatedResults.numFailedTests ===
+        0 && aggregatedResults.numRuntimeErrorTestSuites === 0
+    );
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const anyTestFailures=!(aggregatedResults.numFailedTests===0&&aggregatedResults.numRuntimeErrorTestSuites===0);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const anyTestFailures = !(
+  aggregatedResults.numFailedTests === 0 &&
+  aggregatedResults.numRuntimeErrorTestSuites === 0
+);
+
 ```

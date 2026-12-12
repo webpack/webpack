@@ -36,3 +36,9 @@ DEBUG=1;g(DEBUG);
 ```
 DEBUG=1,g(DEBUG);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+DEBUG=1;g(DEBUG);
+```

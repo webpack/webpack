@@ -35,11 +35,12 @@ Program[0,63] sourceType="module"
 
 ```
 function f(a) {
-var r = function(x) {
-var v;
-return v;
-}(a);
-return [ r, r ];
+  var r =
+    function(x) {
+      var v;
+      return v;
+    }(a);
+  return [r, r];
 }
 ```
 
@@ -53,4 +54,10 @@ function f(a){var r=function(x){var v;return v}(a);return[r,r]}
 
 ```
 function f(r){var n=void 0;return[n,n]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){var r=function(x){var v;return v}(a);return[r,r]}
 ```

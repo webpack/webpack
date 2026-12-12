@@ -63,13 +63,20 @@ Program[0,186] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.defineProperty(Object.prototype, "b", {get() {
-this.x = 2;
-return 5;
-}, configurable: true});
+Object.defineProperty(
+  Object.prototype,
+  "b",
+  {
+    get() {
+      this.x = 2;
+      return 5;
+    },
+    configurable: true
+  }
+);
 function f() {
-const o = {x: 1};
-return [ o.b, o.x ];
+  const o = { x: 1 };
+  return [o.b, o.x];
 }
 console.log(f());
 ```
@@ -84,4 +91,22 @@ Object.defineProperty(Object.prototype,"b",{get(){this.x=2;return 5},configurabl
 
 ```
 Object.defineProperty(Object.prototype,"b",{get(){return this.x=2,5},configurable:!0});function f(){let o={x:1};return[o.b,o.x]}console.log(f());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.defineProperty(Object.prototype, "b", {
+	get() {
+		this.x = 2;
+		return 5;
+	},
+	configurable: true
+});
+function f() {
+	const o = { x: 1 };
+	return [o.b, o.x];
+}
+console.log(f());
+
 ```

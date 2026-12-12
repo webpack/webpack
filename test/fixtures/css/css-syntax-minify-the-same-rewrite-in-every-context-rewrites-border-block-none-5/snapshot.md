@@ -22,9 +22,9 @@ Stylesheet[0,34]
 
 ```
 @layer base {
-.a {
-border-block: none;
-}
+  .a {
+    border-block: none;
+  }
 }
 ```
 
@@ -35,6 +35,12 @@ border-block: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@layer base{.a{border-block:none}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer base{.a{border-block:none}}

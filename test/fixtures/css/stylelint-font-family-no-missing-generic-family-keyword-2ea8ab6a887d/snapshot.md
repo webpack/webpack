@@ -20,7 +20,7 @@ Stylesheet[0,48]
 
 ```
 @FONT-PALETTE-VALUES --foo {
-font-family: bar;
+  font-family: bar;
 }
 ```
 
@@ -28,4 +28,10 @@ font-family: bar;
 
 ```
 @font-palette-values --foo{font-family:bar}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@FONT-PALETTE-VALUES --foo { font-family: bar; }
 ```

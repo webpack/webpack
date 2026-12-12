@@ -22,7 +22,7 @@ Stylesheet[0,45]
 
 ```
 a {
-font-family: "Latin Modern Math", math;
+  font-family: "Latin Modern Math", math;
 }
 ```
 
@@ -30,4 +30,10 @@ font-family: "Latin Modern Math", math;
 
 ```
 a{font-family:Latin Modern Math,math}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Latin Modern Math", math; }
 ```

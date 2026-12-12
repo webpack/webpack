@@ -30,12 +30,24 @@ Program[0,189] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const pendingIndicators = shield.alarmGeneratorConfiguration.getPendingVersionColumnValues;
-const pendingIndicatorz = shield.alarmGeneratorConfiguration.getPendingVersionColumnValues();
+const pendingIndicators =
+  shield.alarmGeneratorConfiguration.getPendingVersionColumnValues;
+const pendingIndicatorz =
+  shield.alarmGeneratorConfiguration.getPendingVersionColumnValues();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const pendingIndicators=shield.alarmGeneratorConfiguration.getPendingVersionColumnValues;const pendingIndicatorz=shield.alarmGeneratorConfiguration.getPendingVersionColumnValues();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const pendingIndicators = shield.alarmGeneratorConfiguration.getPendingVersionColumnValues;
+
+const pendingIndicatorz =
+  shield.alarmGeneratorConfiguration.getPendingVersionColumnValues();
+
 ```

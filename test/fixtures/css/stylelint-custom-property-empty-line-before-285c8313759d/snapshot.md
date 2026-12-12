@@ -21,8 +21,8 @@ Stylesheet[0,42]
 
 ```
 a {
-top: 15px;
---custom-prop: value;
+  top: 15px;
+  --custom-prop: value;
 }
 ```
 

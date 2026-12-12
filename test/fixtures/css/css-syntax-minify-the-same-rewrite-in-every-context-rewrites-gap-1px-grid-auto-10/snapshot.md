@@ -27,10 +27,10 @@ Stylesheet[0,35]
 
 ```
 .p {
-&:hover {
-gap: 1px;
-grid: auto/auto;
-}
+  &:hover {
+    gap: 1px;
+    grid: auto/auto;
+  }
 }
 ```
 
@@ -41,6 +41,12 @@ grid: auto/auto;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.p{&:hover{gap:1px;grid:auto/auto}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p{&:hover{gap:1px;grid:auto/auto}}

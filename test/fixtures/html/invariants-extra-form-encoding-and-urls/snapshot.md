@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,25] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,297]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,297] name="html" name[17,21] content[22,297] startTag[16,22]
     childNodes[0]: Element[0,0] name="head"
@@ -39,8 +39,8 @@ Document[0,0]
 ```
 <!doctype html><html><body>
     <form action="/search?q=a%2Bb&amp;lang=en" method="get" accept-charset="utf-8">
-      <input name="q" value="a+b &amp; c" />
-      <input type="hidden" name="meta" value='{"a":1,"b":"x"}' />
+      <input name="q" value="a+b &amp; c"/>
+      <input type="hidden" name="meta" value='{"a":1,"b":"x"}'/>
       <button type="submit">Go</button>
     </form>
   
@@ -60,4 +60,20 @@ Document[0,0]
   
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>
+<html>
+  <body>
+    <form action="/search?q=a%2Bb&amp;lang=en" method="get" accept-charset="utf-8">
+      <input name="q" value="a+b &amp; c" />
+      <input type="hidden" name="meta" value='{"a":1,"b":"x"}' />
+      <button type="submit">Go</button>
+    </form>
+  </body>
+</html>
+
 ```

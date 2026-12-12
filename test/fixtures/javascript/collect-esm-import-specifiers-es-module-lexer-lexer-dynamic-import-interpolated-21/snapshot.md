@@ -33,3 +33,9 @@ import(`${globalThis.__templateGlobEvalRan = true, "x"}.js`);
 ```
 import(`${globalThis.__templateGlobEvalRan=true,"x"}.js`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import( `${(globalThis.__templateGlobEvalRan = true, "x")}.js`)
+```

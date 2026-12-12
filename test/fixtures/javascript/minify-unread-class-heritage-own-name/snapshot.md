@@ -70,18 +70,23 @@ Program[0,235] sourceType="module"
 ```
 var log = [];
 function run(C, use) {
-(class C extends class {
-static {
-use(C);
-}
-} {});
+  (
+    class C extends class {
+      static {
+        use(C);
+      }
+    } {}
+  );
 }
 try {
-run(1, function(value) {
-log.push(value);
-});
+  run(
+    1,
+    function(value) {
+      log.push(value);
+    }
+  );
 } catch (error) {
-log.push(error.name);
+  log.push(error.name);
 }
 console.log(log.join());
 ```
@@ -102,4 +107,28 @@ var log=[];function run(C,use){(class C extends class{static{use(C)}}{})}try{run
 
 ```
 var log=[];function run(C,use){(class C extends class{static{use(C)}}{})}try{run(1,function(value){log.push(value)})}catch(error){log.push(error.name)}console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function run(C, use) {
+	(class C extends (
+		class {
+			static {
+				use(C);
+			}
+		}
+	) {});
+}
+try {
+	run(1, function (value) {
+		log.push(value);
+	});
+} catch (error) {
+	log.push(error.name);
+}
+console.log(log.join());
+
 ```

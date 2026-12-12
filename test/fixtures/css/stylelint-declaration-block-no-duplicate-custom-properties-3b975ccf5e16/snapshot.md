@@ -21,8 +21,8 @@ Stylesheet[0,65]
 
 ```
 a {
---custom-ignored-property: 1;
---custom-ignored-property: 1;
+  --custom-ignored-property: 1;
+  --custom-ignored-property: 1;
 }
 ```
 
@@ -30,4 +30,10 @@ a {
 
 ```
 a{--custom-ignored-property:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --custom-ignored-property: 1; --custom-ignored-property: 1; }
 ```

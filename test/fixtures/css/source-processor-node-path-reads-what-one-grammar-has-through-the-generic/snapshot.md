@@ -28,10 +28,10 @@ Stylesheet[0,53]
 
 ```
 #a,a[b] {
-width: 10px;
-margin: 1.5em;
-z-index: 2;
-color: #123;
+  width: 10px;
+  margin: 1.5em;
+  z-index: 2;
+  color: #123;
 }
 ```
 
@@ -39,4 +39,10 @@ color: #123;
 
 ```
 #a,a[b]{z-index:2;color:#123;width:10px;margin:1.5em}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+#a,a[b]{width:10px;margin:1.5em;z-index:2;color:#123}
 ```

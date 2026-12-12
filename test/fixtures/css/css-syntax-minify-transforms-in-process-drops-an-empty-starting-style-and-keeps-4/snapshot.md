@@ -16,11 +16,16 @@ Stylesheet[0,10]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer l {
-}
+@layer l {}
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@layer l{}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer l{}

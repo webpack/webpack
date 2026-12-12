@@ -18,11 +18,17 @@ Stylesheet[0,14]
 
 ```
 path {
-fill: red;
+  fill: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+path{fill:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 path{fill:red}

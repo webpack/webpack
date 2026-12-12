@@ -42,10 +42,10 @@ Program[0,92] sourceType="module"
 init();
 var A = 4;
 export default function() {
-return A;
+  return A;
 }
 function g() {
-return A;
+  return A;
 }
 console.log(g(), g());
 ```
@@ -54,4 +54,10 @@ console.log(g(), g());
 
 ```
 init();var A=4;export default function(){return A}function g(){return A}console.log(g(),g());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+init();var A=4;export default function(){return A}function g(){return A}console.log(g(),g())
 ```

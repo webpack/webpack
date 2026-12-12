@@ -167,48 +167,52 @@ Program[0,590] sourceType="module"
 ```
 var log = [];
 function use(value) {
-log.push(value);
+  log.push(value);
 }
 function joined() {
-var x = 10;
-x + "0";
-++x;
-use(x);
+  var x = 10;
+  x + "0";
+  ++x;
+  use(x);
 }
 function scaled() {
-var x = 10;
-x * 2;
--x;
-x++;
-use(x);
+  var x = 10;
+  x * 2;
+  -x;
+  x++;
+  use(x);
 }
 function after() {
-var x = 1;
-use("call");
-x + "0";
-++x;
-use(x);
+  var x = 1;
+  use("call");
+  x + "0";
+  ++x;
+  use(x);
 }
 function converts(other) {
-var x = 10;
-x + other;
-++x;
-use(x);
+  var x = 10;
+  x + other;
+  ++x;
+  use(x);
 }
 function tests(other) {
-var x = "a";
-x in other;
-x += "b";
-use(x);
+  var x = "a";
+  x in other;
+  x += "b";
+  use(x);
 }
 joined();
 scaled();
 after();
-converts({valueOf() {
-log.push("valueOf");
-return 1;
-}});
-tests({a: 1});
+converts(
+  {
+    valueOf() {
+      log.push("valueOf");
+      return 1;
+    }
+  }
+);
+tests({ a: 1 });
 console.log(log);
 ```
 
@@ -228,4 +232,53 @@ var log=[];function use(value){log.push(value)}function joined(){use(11)}functio
 
 ```
 var log=[];function use(e){log.push(e)}use(11),use(11),use("call"),use(2),function(e){10+e,use(11)}({valueOf:()=>(log.push("valueOf"),1)}),"a"in{a:1},use("ab"),console.log(log);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// An unread operation goes where the locals it reads fold to constants.
+var log = [];
+function use(value) {
+	log.push(value);
+}
+function joined() {
+	var x = 10;
+	x + "0";
+	++x;
+	use(x);
+}
+function scaled() {
+	var x = 10;
+	x * 2;
+	-x;
+	x++;
+	use(x);
+}
+function after() {
+	var x = 1;
+	use("call");
+	x + "0";
+	++x;
+	use(x);
+}
+function converts(other) {
+	var x = 10;
+	x + other;
+	++x;
+	use(x);
+}
+function tests(other) {
+	var x = "a";
+	x in other;
+	x += "b";
+	use(x);
+}
+joined();
+scaled();
+after();
+converts({ valueOf() { log.push("valueOf"); return 1; } });
+tests({ a: 1 });
+console.log(log);
+
 ```

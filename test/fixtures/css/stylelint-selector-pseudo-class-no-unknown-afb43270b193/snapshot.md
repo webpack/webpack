@@ -18,12 +18,17 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-@page :not-my-pseudo {
-}
+@page :not-my-pseudo {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @page :not-my-pseudo{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page :not-my-pseudo { }
 ```

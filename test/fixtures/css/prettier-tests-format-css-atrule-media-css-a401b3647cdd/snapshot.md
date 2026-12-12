@@ -593,98 +593,72 @@ Stylesheet[0,2309]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media screen and (min-width: 480px) {
-}@media screen and (min-width: 480px) {
-}@MEDIA screen and (min-width: 480px) {
-}@MEDIA screen and (min-width: 480px) {
-}@media screen and (min-width: 480px) {
-}@media screen and (min-width: 480px) {
-}@media screen and (min-width :480px) {
-}@media screen and (min-width : 480px) {
-}@media screen and (min-width  :  480px) {
-}@media screen and (min-width
+@media screen and (min-width: 480px) {}@media screen and (min-width: 480px) {}@MEDIA screen and (min-width: 480px) {}@MEDIA screen and (min-width: 480px) {}@media screen and (min-width: 480px) {}@media screen and (min-width: 480px) {}@media screen and (min-width :480px) {}@media screen and (min-width : 480px) {}@media screen and (min-width  :  480px) {}@media screen and (min-width
   :
-  480px) {
-}@media screen and ( min-width: 480px) {
-}@media screen and (min-width: 480px ) {
-}@media screen and ( min-width: 480px ) {
-}@media screen and (  min-width:  480px  ) {
-}@media not screen and (color), print and (color) {
-}@media not screen and (color) , print and (color) {
-}@media not screen and (color),print and (color) {
-}@media not screen and (color) , print and (color) {
-}@media not screen and (color) , print and (color) {
-}@media not screen and ( color), print and (color) {
-}@media not screen and (color ), print and (color) {
-}@media not screen and ( color ), print and (color) {
-}@media not screen and (  color  ), print and (color) {
-}@media (--small-viewport) {
-}@media (
+  480px) {}@media screen and ( min-width: 480px) {}@media screen and (min-width: 480px ) {}@media screen and ( min-width: 480px ) {}@media screen and (  min-width:  480px  ) {}@media not screen and (color), print and (color) {}@media not screen and (color) , print and (color) {}@media not screen and (color),print and (color) {}@media not screen and (color) , print and (color) {}@media not screen and (color) , print and (color) {}@media not screen and ( color), print and (color) {}@media not screen and (color ), print and (color) {}@media not screen and ( color ), print and (color) {}@media not screen and (  color  ), print and (color) {}@media (--small-viewport) {}@media (
 --small-viewport
-) {
-}@media (
+) {}@media (
 
 --small-viewport
 
-) {
+) {}.screen-color {
+  @media screen {
+    color: green;
+    @media (min-width: 768px) {
+      color: red;
+    }
+  }
+  @media tv {
+    color: black;
+  }
 }.screen-color {
-@media screen {
-color: green;
-@media (min-width: 768px) {
-color: red;
-}
-}
-@media tv {
-color: black;
-}
+  @media screen {
+    color: green;
+    @media (min-width: 768px) {
+      color: red;
+    }
+  }
+  @media tv {
+    color: black;
+  }
 }.screen-color {
-@media screen {
-color: green;
-@media (min-width: 768px) {
-color: red;
-}
-}
-@media tv {
-color: black;
-}
+  @media screen {
+    color: green;
+    @media (min-width: 768px) {
+      color: red;
+    }
+  }
+  @media tv {
+    color: black;
+  }
 }.screen-color {
-@media screen {
-color: green;
-@media (min-width: 768px) {
-color: red;
-}
-}
-@media tv {
-color: black;
-}
+  @media screen {
+    color: green;
+    @media (min-width: 768px) {
+      color: red;
+    }
+  }
+  @media tv {
+    color: black;
+  }
 }.screen-color {
-@media screen {
-color: green;
-@media (min-width: 768px) {
-color: red;
-}
-}
-@media tv {
-color: black;
-}
-}.screen-color {
-@media screen {
-color: green;
-@media (
+  @media screen {
+    color: green;
+    @media (
 min-width
 :
 768px
 ) {
-color: red;
-}
-}
-@media tv {
-color: black;
-}
+      color: red;
+    }
+  }
+  @media tv {
+    color: black;
+  }
 }.screen-color {
-@media screen {
-color: green;
-@media (
+  @media screen {
+    color: green;
+    @media (
 
 min-width
 
@@ -693,18 +667,212 @@ min-width
 768px
 
 ) {
-color: red;
-}
-}
-@media tv {
-color: black;
-}
-}@media all and (-webkit-min-device-pixel-ratio: 1.5), all and (-o-min-device-pixel-ratio: 3/2), all and (min--moz-device-pixel-ratio: 1.5), all and (min-device-pixel-ratio: 1.5) {
-}
+      color: red;
+    }
+  }
+  @media tv {
+    color: black;
+  }
+}@media all and (-webkit-min-device-pixel-ratio: 1.5), all and (-o-min-device-pixel-ratio: 3/2), all and (min--moz-device-pixel-ratio: 1.5), all and (min-device-pixel-ratio: 1.5) {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 .screen-color{@media screen{color:green;@media (width>=768px){color:red}}@media tv{color:#000}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen and (min-width: 480px) {}
+@media  screen and (min-width: 480px) {}
+@MEDIA screen and (min-width: 480px) {}
+@MEDIA screen  and (min-width: 480px) {}
+@media screen and  (min-width: 480px) {}
+@media screen and (min-width: 480px) {}
+@media screen and (min-width :480px) {}
+@media screen and (min-width : 480px) {}
+@media screen and (min-width  :  480px) {}
+@media
+  screen
+  and
+  (min-width
+  :
+  480px) {}
+@media screen and ( min-width: 480px) {}
+@media screen and (min-width: 480px ) {}
+@media screen and ( min-width: 480px ) {}
+@media screen and (  min-width:  480px  ) {}
+@media not screen and (color), print and (color) { }
+@media not screen and (color) , print and (color) { }
+@media not screen and (color),print and (color) { }
+@media not screen and (color) , print and (color) { }
+@media not screen and (color)  ,  print and (color) { }
+@media not screen and ( color), print and (color) { }
+@media not screen and (color ), print and (color) { }
+@media not screen and ( color ), print and (color) { }
+@media not screen and (  color  ), print and (color) { }
+@media (--small-viewport) {}
+@media
+(
+--small-viewport
+)
+{
+}
+@media
+
+(
+
+--small-viewport
+
+)
+
+{
+
+}
+
+.screen-color {
+    @media screen {
+        color: green;
+
+        @media (min-width: 768px) {
+            color: red;
+        }
+    }
+    @media tv {
+        color: black;
+    }
+}
+.screen-color {
+@media screen {
+color: green;
+
+@media (min-width: 768px) {
+color: red;
+}
+}
+@media tv {
+color: black;
+}
+}
+.screen-color{
+    @media screen{
+        color: green;
+
+        @media (min-width: 768px){
+            color: red;
+        }
+    }
+    @media tv{
+        color: black;
+    }
+}
+.screen-color  {
+    @media screen  {
+        color: green;
+
+        @media (min-width: 768px)  {
+            color: red;
+        }
+    }
+    @media tv  {
+        color: black;
+    }
+}
+.screen-color
+{
+@media
+screen
+{
+color
+:
+green
+;
+@media
+(
+min-width
+:
+768px
+)
+{
+color
+:
+red
+;
+}
+}
+@media
+tv
+{
+color
+:
+black
+;
+}
+}
+.screen-color
+
+{
+
+@media
+
+screen
+
+{
+
+color
+
+:
+
+green
+
+;
+
+@media
+
+(
+
+min-width
+
+:
+
+768px
+
+)
+
+{
+
+color
+
+:
+
+red
+
+;
+
+}
+
+}
+
+@media
+
+tv
+
+{
+
+color
+
+:
+
+black
+
+;
+
+}
+
+}
+
+@media all and (-webkit-min-device-pixel-ratio: 1.5), all and (-o-min-device-pixel-ratio: 3/2), all and (min--moz-device-pixel-ratio: 1.5), all and (min-device-pixel-ratio: 1.5) {}
+
 ```

@@ -20,7 +20,11 @@ Root[0,61]
     children[1]: ListItem[32,61]
       children[0]: Paragraph[34,36]
         children: Text[34,35] value="c"
-      children[1]: Html[38,61] value="<!-- comment -->\n  - d\n"
+      children[1]: Html[38,55] value="<!-- comment -->\n"
+      children[2]: List[57,61]
+        children: ListItem[57,61]
+          children: Paragraph[59,61]
+            children: Text[59,60] value="d"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -34,5 +38,20 @@ Root[0,61]
 
 - c
   <!-- comment -->
-    - d
+  - d
+```
+
+## prints {"mode":"copy"}: code
+
+```
+- a
+
+  <!-- comment -->
+
+  - b
+
+- c
+  <!-- comment -->
+  - d
+
 ```

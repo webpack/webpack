@@ -7,7 +7,7 @@ open[0,6|1,5] open[6,16|7,15] attr[22,27|29,32|28,29|32,33]" open[16,34|17,21] c
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,55]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,55] name="head" name[1,5] content[6,55] startTag[0,6]
       childNodes: Element[6,44] name="noscript" name[7,15] content[16,44] startTag[6,16]
@@ -26,4 +26,10 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[16,34]:non-html-root
 
 ```
 <head><noscript><html class="foo"><!--foo--></noscript></head>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<head><noscript><html class="foo"><!--foo--></noscript>
 ```

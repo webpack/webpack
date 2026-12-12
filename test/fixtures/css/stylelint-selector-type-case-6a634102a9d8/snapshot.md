@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 html textPath {
-fill: red;
+  fill: red;
 }
 ```
 
@@ -29,4 +29,10 @@ fill: red;
 
 ```
 html textPath{fill:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+html textPath { fill: red; }
 ```

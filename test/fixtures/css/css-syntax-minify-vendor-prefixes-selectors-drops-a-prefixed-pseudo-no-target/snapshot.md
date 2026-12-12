@@ -26,9 +26,9 @@ Stylesheet[0,62]
 
 ```
 ::placeholder {
-color: red;
+  color: red;
 }::-webkit-input-placeholder {
-color: red;
+  color: red;
 }
 ```
 
@@ -42,4 +42,10 @@ color: red;
 
 ```
 ::placeholder{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+::placeholder{color:red}::-webkit-input-placeholder{color:red}
 ```

@@ -22,6 +22,5 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-:is(.ab .ab) {
-}
+:is(.ab .ab) {}
 ```

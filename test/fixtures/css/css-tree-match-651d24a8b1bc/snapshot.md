@@ -18,7 +18,7 @@ Stylesheet[0,8]
 
 ```
 a {
-p: 1VB;
+  p: 1VB;
 }
 ```
 
@@ -26,4 +26,10 @@ p: 1VB;
 
 ```
 a{p:1vb}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1VB}
 ```

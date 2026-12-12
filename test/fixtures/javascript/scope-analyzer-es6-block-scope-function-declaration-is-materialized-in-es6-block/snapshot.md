@@ -21,8 +21,8 @@ Program[0,59] sourceType="module"
 
 ```
 {
-function test() {}
-test();
+  function test() {}
+  test();
 }
 ```
 
@@ -30,4 +30,16 @@ test();
 
 ```
 {function test(){}test()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				{
+					function test() {
+					}
+					test();
+				}
+			
 ```

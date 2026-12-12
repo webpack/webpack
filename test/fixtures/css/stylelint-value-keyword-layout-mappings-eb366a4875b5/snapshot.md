@@ -19,7 +19,7 @@ Stylesheet[0,31]
 
 ```
 a {
-text-align: -webkit-left;
+  text-align: -webkit-left;
 }
 ```
 
@@ -27,4 +27,10 @@ text-align: -webkit-left;
 
 ```
 a{text-align:-webkit-left}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-align: -webkit-left; }
 ```

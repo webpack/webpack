@@ -29,9 +29,9 @@ Program[0,157] sourceType="module"
 
 ```
 class C11 {
-constructor() {}
-method() {}
-get getter() {}
+  constructor() {}
+  method() {}
+  get getter() {}
 }
 ```
 
@@ -39,4 +39,26 @@ get getter() {}
 
 ```
 class C11{constructor(){}method(){}get getter(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C11 {
+    constructor(
+        //a
+        //b
+    ){}
+
+    method(
+        //a
+        //b
+    ){}
+
+    get getter(
+        //a
+        //b
+    ){}
+}
+
 ```

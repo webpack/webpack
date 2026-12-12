@@ -21,7 +21,7 @@ Stylesheet[0,23]
 
 ```
 a {
---x: paint(w,#ffffff);
+  --x: paint(w,#ffffff);
 }
 ```
 
@@ -32,6 +32,12 @@ a{--x:paint(w,#ffffff)}
 ```
 
 ## prints {"mode":"minify","rewriteCustomProperties":true}: code
+
+```
+a{--x:paint(w,#ffffff)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:paint(w,#ffffff)}

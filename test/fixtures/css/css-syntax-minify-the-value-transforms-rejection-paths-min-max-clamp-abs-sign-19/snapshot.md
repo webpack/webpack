@@ -24,7 +24,7 @@ Stylesheet[0,29]
 
 ```
 a {
-x: calc(hypot(1px,1px)*100);
+  x: calc(hypot(1px,1px)*100);
 }
 ```
 
@@ -32,4 +32,10 @@ x: calc(hypot(1px,1px)*100);
 
 ```
 a{x:141.42135624px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(hypot(1px,1px)*100)}
 ```

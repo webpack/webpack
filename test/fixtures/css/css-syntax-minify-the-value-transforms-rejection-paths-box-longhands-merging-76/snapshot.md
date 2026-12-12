@@ -21,7 +21,7 @@ Stylesheet[0,31]
 
 ```
 input::-ms-expand {
-display: none;
+  display: none;
 }
 ```
 
@@ -38,6 +38,12 @@ input::-ms-expand{display:none}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
+
+```
+input::-ms-expand{display:none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 input::-ms-expand{display:none}

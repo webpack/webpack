@@ -25,7 +25,7 @@ Stylesheet[0,28]
 
 ```
 a:before, a:after {
-color: red;
+  color: red;
 }
 ```
 
@@ -33,4 +33,10 @@ color: red;
 
 ```
 a:after,a:before{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:before, a:after{color:red}
 ```

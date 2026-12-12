@@ -22,8 +22,8 @@ Stylesheet[0,36]
 
 ```
 a {
-animation: x 1s;
-animation-delay: 0s;
+  animation: x 1s;
+  animation-delay: 0s;
 }
 ```
 
@@ -31,4 +31,10 @@ animation-delay: 0s;
 
 ```
 a{animation:x 1s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 1s;animation-delay:0s}
 ```

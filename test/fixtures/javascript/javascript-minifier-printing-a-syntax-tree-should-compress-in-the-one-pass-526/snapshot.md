@@ -44,11 +44,12 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-void {a: g()}.b;
+void { a: g() }.b;
 typeof function() {
-return g();
-}().x;
-delete {a: g()}.b.c();
+  return g();
+}()
+  .x;
+delete { a: g() }.b.c();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -61,4 +62,10 @@ void{a:g()}.b;typeof function(){return g()}().x;delete{a:g()}.b.c();
 
 ```
 (void g());g().x;({a:g()}).b.c();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+void {a:g()}.b;typeof function(){return g()}().x;delete {a:g()}.b.c()
 ```

@@ -26,14 +26,21 @@ Program[0,42] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const g = (a = b) => {
-let b;
-return a;
-};
+const g =
+  (a = b) => {
+    let b;
+    return a;
+  };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const g=(a=b)=>{let b;return a};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const g = (a = b) => { let b; return a; };
 ```

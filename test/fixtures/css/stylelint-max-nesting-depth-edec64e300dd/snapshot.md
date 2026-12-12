@@ -29,13 +29,13 @@ Stylesheet[0,40]
 
 ```
 a {
-b {
-top: 0;
-c {
-top: 0;
-}
-}
-top: 0;
+  b {
+    top: 0;
+    c {
+      top: 0;
+    }
+  }
+  top: 0;
 }
 ```
 
@@ -43,4 +43,10 @@ top: 0;
 
 ```
 a{b{top:0;c{top:0}}top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { top: 0; c { top: 0; }} top: 0; }
 ```

@@ -24,3 +24,10 @@ export default class {}
 ```
 export default class{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default class {}
+
+```

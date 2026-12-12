@@ -23,11 +23,18 @@ Program[0,52] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import("./foo.json", {assert: {type: "json"}});
+import("./foo.json", { assert: { type: "json" } });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 import("./foo.json",{assert:{type:"json"}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import("./foo.json", { assert: { type: "json" } });
+
 ```

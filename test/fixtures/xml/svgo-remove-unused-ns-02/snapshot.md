@@ -21,7 +21,10 @@ Document[0,143]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://trololololololololololo.com/">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:test="http://trololololololololololo.com/"
+>
     <g test:attr="val">
         test
     </g>
@@ -34,4 +37,25 @@ Document[0,143]
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://trololololololololololo.com/"><g test:attr="val">
         test
     </g></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://trololololololololololo.com/">
+    <g test:attr="val">
+        test
+    </g>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://trololololololololololo.com/">
+    <g test:attr="val">
+        test
+    </g>
+</svg>
+
 ```

@@ -155,75 +155,75 @@ Program[0,547] sourceType="module"
 
 ```
 function a(x) {
-switch (x) {
-case 1:
-y: break;
-g();
-default:
-z: break;
-h();
-}
+  switch (x) {
+    case 1:
+    y: break;
+    g();
+    default:
+    z: break;
+    h();
+  }
 }
 function b() {
-for (;;) {
-y: break;
-g();
-}
+  for (;;) {
+    y: break;
+    g();
+  }
 }
 function c() {
-y: return 1;
-g();
+  y: return 1;
+  g();
 }
 function d(x) {
-switch (x) {
-case 1:
-p();
-y: break;
-default:
-q();
-}
+  switch (x) {
+    case 1:
+    p();
+    y: break;
+    default:
+    q();
+  }
 }
 function e() {
-switch (1) {
-case 1:
-p();
-y: break;
-q();
-default:
-r();
-}
+  switch (1) {
+    case 1:
+    p();
+    y: break;
+    q();
+    default:
+    r();
+  }
 }
 function k() {
-for (;;) {
-y: break y;
-g();
-}
+  for (;;) {
+    y: break y;
+    g();
+  }
 }
 function m() {
-y: {
-break y;
-g();
-}
-h();
+  y: {
+    break y;
+    g();
+  }
+  h();
 }
 function n(x) {
-switch (x) {
-case 1:
-break;
-g();
-default:
-break;
-h();
-}
+  switch (x) {
+    case 1:
+    break;
+    g();
+    default:
+    break;
+    h();
+  }
 }
 function p(x) {
-switch (x) {
-case 1:
-q();
-y: break;
-default:
-r();
-}
+  switch (x) {
+    case 1:
+    q();
+    y: break;
+    default:
+    r();
+  }
 }
 ```
 
@@ -237,4 +237,19 @@ function a(x){switch(x){case 1:y:break;g();default:z:break;h()}}function b(){for
 
 ```
 function a(e){}function b(){for(;;)break}function c(){return 1}function d(e){e===1?p():q()}function e(){p()}function k(){for(;;)g()}function m(){h()}function n(e){}function p(e){switch(e){case 1:q();/*! c */e:break;default:r()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a(x) { switch (x) { case 1: y: break; g(); default: z: break; h(); } }
+function b() { for (;;) { y: break; g(); } }
+function c() { y: return 1; g(); }
+function d(x) { switch (x) { case 1: p(); y: break; default: q(); } }
+function e() { switch (1) { case 1: p(); y: break; q(); default: r(); } }
+function k() { for (;;) { y: break y; g(); } }
+function m() { y: { break y; g(); } h(); }
+function n(x) { switch (x) { case 1: break; g(); default: break; h(); } }
+function p(x) { switch (x) { case 1: q(); /*! c */ y: break; default: r(); } }
+
 ```

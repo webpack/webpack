@@ -11,9 +11,9 @@ Root[0,110]
   children[0]: Paragraph[0,36]
     children: InlineCode[0,35] value="  three   spaces   everywhere  "
   children[1]: Paragraph[37,73]
-    children: InlineCode[37,72] value="  three   spaces everywhere  "
+    children: InlineCode[37,72] value="  three   spaces   everywhere  "
   children[2]: Paragraph[74,110]
-    children: InlineCode[74,109] value="  three   spaces  everywhere  "
+    children: InlineCode[74,109] value="  three   spaces   everywhere  "
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -21,7 +21,20 @@ Root[0,110]
 ```
 `   three   spaces   everywhere   `
 
-`   three   spaces everywhere   `
+`   three   spaces   everywhere   `
 
-`   three   spaces  everywhere   `
+`   three   spaces   everywhere   `
+```
+
+## prints {"mode":"copy"}: code
+
+```
+`   three   spaces   everywhere   `
+
+`   three   spaces
+  everywhere   `
+
+`   three   spaces 
+ everywhere   `
+
 ```

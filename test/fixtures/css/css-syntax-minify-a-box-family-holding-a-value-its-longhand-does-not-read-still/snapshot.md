@@ -18,7 +18,7 @@ Stylesheet[0,16]
 
 ```
 a {
-inset: inherit;
+  inset: inherit;
 }
 ```
 
@@ -32,4 +32,10 @@ a{inset:inherit}
 
 ```
 a{top:inherit;right:inherit;bottom:inherit;left:inherit}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{inset:inherit}
 ```

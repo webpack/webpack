@@ -24,12 +24,18 @@ warning[7,8]:missing-qualified-rule-block
 
 ```
 a {
-foo\ ;
-color: red;
+  foo\ ;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{foo\ ;color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{foo\ ;color:red}

@@ -21,7 +21,7 @@ Stylesheet[0,48]
 
 ```
 a {
-shape-outside: circle(closest-side) border-box;
+  shape-outside: circle(closest-side) border-box;
 }
 ```
 
@@ -29,4 +29,10 @@ shape-outside: circle(closest-side) border-box;
 
 ```
 a{shape-outside:circle()border-box}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{shape-outside:circle(closest-side) border-box}
 ```

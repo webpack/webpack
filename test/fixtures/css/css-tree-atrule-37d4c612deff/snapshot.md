@@ -17,8 +17,7 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import 'test' {
-}
+@import 'test' {}
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,7 +24,7 @@ Stylesheet[0,46]
 
 ```
 [href |] {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,4 +32,10 @@ color: red;
 
 ```
 [href|]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[href /* name */ | /* operator */ ]{color:red}
 ```

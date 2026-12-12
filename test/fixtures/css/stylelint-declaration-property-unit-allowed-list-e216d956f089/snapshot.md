@@ -29,7 +29,7 @@ Stylesheet[0,48]
 
 ```
 a {
-border-color: hsla(162deg, 51%, 35%, 0.8);
+  border-color: hsla(162deg, 51%, 35%, 0.8);
 }
 ```
 
@@ -37,4 +37,10 @@ border-color: hsla(162deg, 51%, 35%, 0.8);
 
 ```
 a{border-color:#2c876bcc}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-color: hsla(162deg, 51%, 35%, 0.8); }
 ```

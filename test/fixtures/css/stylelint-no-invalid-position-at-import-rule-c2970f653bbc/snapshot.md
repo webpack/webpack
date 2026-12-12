@@ -24,3 +24,10 @@ Stylesheet[18,37]
 ```
 @import "foo.css";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* some comment */
+@import 'foo.css';
+```

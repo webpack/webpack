@@ -20,11 +20,17 @@ Stylesheet[0,20]
 
 ```
 [global]] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+[global]]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 [global]]{color:red}

@@ -37,3 +37,12 @@ export default m330 + 11;
 ```
 const n330=330;const m330=n330*1;export default m330+11;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n330 = 330;
+const m330 = n330 * 1;
+export default m330 + 11;
+
+```

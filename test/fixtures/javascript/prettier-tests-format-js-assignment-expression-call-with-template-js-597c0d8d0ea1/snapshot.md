@@ -41,12 +41,28 @@ Program[0,163] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const result = template(`\n  if (SOME_VAR === "") {}\n`)({SOME_VAR: value});
-const output = template(`function f() %%A%%`)({A: t.blockStatement([])});
+const result = template(`\n  if (SOME_VAR === "") {}\n`)({ SOME_VAR: value });
+const output = template(`function f() %%A%%`)({ A: t.blockStatement([]) });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const result=template(`\n  if (SOME_VAR === "") {}\n`)({SOME_VAR:value});const output=template(`function f() %%A%%`)({A:t.blockStatement([])});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const result = template(`
+  if (SOME_VAR === "") {}
+`)({
+  SOME_VAR: value,
+});
+
+const output =
+ template(`function f() %%A%%`)({
+   A: t.blockStatement([]),
+ });
+
 ```

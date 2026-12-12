@@ -26,7 +26,7 @@ Stylesheet[0,39]
 
 ```
 p[href^="https://"]:before {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -34,4 +34,12 @@ top: 0;
 
 ```
 p[href^="https://"]:before{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p[href^="https://"]:before {
+	top: 0;
+}
 ```

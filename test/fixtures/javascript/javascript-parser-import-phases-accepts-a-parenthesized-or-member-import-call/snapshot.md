@@ -27,3 +27,9 @@ new (import.defer("x").prop);
 ```
 new(import.defer("x").prop);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new (import.defer("x")).prop;
+```

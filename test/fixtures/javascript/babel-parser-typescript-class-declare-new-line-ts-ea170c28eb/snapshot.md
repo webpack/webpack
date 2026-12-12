@@ -27,3 +27,11 @@ class B {}
 ```
 declare;class B{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+declare
+class B {}
+
+```

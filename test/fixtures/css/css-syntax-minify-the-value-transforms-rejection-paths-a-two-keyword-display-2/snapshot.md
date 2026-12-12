@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-display: block table;
+  display: block table;
 }
 ```
 
@@ -28,4 +28,10 @@ display: block table;
 
 ```
 a{display:table}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:block table}
 ```

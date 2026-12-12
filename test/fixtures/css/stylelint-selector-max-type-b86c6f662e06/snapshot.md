@@ -21,8 +21,7 @@ Stylesheet[0,25]
 
 ```
 @keyframes spin {
-0% {
-}
+  0% {}
 }
 ```
 
@@ -30,4 +29,10 @@ Stylesheet[0,25]
 
 ```
 @keyframes spin{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes spin { 0% {} }
 ```

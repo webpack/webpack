@@ -126,38 +126,48 @@ Program[0,470] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-function id(x) {
-return x;
-}
-console.log(id(1), id("two"));
-})();
-(function() {
-function first(x, y = 42) {
-return x;
-}
-console.log(first(1) + first(2));
-})();
-(function() {
-function same(x) {
-return x;
-}
-var o = {};
-console.log(same(o) === o, same());
-})();
-(function() {
-function writes(x) {
-x = 3;
-return x;
-}
-console.log(writes(1));
-})();
-(function() {
-function second(x, y) {
-return y;
-}
-console.log(second(1));
-})();
+(
+  function() {
+    function id(x) {
+      return x;
+    }
+    console.log(id(1), id("two"));
+  }
+)();
+(
+  function() {
+    function first(x, y = 42) {
+      return x;
+    }
+    console.log(first(1) + first(2));
+  }
+)();
+(
+  function() {
+    function same(x) {
+      return x;
+    }
+    var o = {};
+    console.log(same(o) === o, same());
+  }
+)();
+(
+  function() {
+    function writes(x) {
+      x = 3;
+      return x;
+    }
+    console.log(writes(1));
+  }
+)();
+(
+  function() {
+    function second(x, y) {
+      return y;
+    }
+    console.log(second(1));
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -182,4 +192,42 @@ console.log(1,"two"),console.log(3),function(){function same(x){return x}var o={
 
 ```
 !function(){function id(x){return x}console.log(id(1),id("two"))}(),function(){function first(x){return x}console.log(first(1)+first(2))}(),function(){function same(x){return x}var o={};console.log(same(o)===o,same())}(),function(){function writes(x){return 3}console.log(writes())}(),function(){function second(x,y){return y}console.log(second())}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	function id(x) {
+		return x;
+	}
+	console.log(id(1), id("two"));
+})();
+(function () {
+	function first(x, y = 42) {
+		return x;
+	}
+	console.log(first(1) + first(2));
+})();
+(function () {
+	function same(x) {
+		return x;
+	}
+	var o = {};
+	console.log(same(o) === o, same());
+})();
+(function () {
+	function writes(x) {
+		x = 3;
+		return x;
+	}
+	console.log(writes(1));
+})();
+(function () {
+	function second(x, y) {
+		return y;
+	}
+	console.log(second(1));
+})();
+
 ```

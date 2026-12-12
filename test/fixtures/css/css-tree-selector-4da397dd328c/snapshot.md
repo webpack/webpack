@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 :bEfOrE {
-color: red;
+  color: red;
 }
 ```
 
@@ -27,4 +27,10 @@ color: red;
 
 ```
 :before{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:bEfOrE{color:red}
 ```

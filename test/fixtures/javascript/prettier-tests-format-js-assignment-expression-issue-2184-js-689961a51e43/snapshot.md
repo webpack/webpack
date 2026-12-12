@@ -27,11 +27,24 @@ Program[0,134] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const areaPercentageDiff = (topRankedZoneFit.areaPercentageRemaining - previousZoneFitNow.areaPercentageRemaining).toFixed(2);
+const areaPercentageDiff =
+  (
+      topRankedZoneFit.areaPercentageRemaining - previousZoneFitNow.areaPercentageRemaining
+    ).toFixed(2);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const areaPercentageDiff=(topRankedZoneFit.areaPercentageRemaining-previousZoneFitNow.areaPercentageRemaining).toFixed(2);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const areaPercentageDiff = (
+    topRankedZoneFit.areaPercentageRemaining
+  - previousZoneFitNow.areaPercentageRemaining
+).toFixed(2)
+
 ```

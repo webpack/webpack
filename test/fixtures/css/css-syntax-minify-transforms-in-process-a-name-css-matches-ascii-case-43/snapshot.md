@@ -18,11 +18,17 @@ Stylesheet[0,17]
 
 ```
 a {
-will-change: Xy;
+  will-change: Xy;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{will-change:Xy}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{will-change:Xy}

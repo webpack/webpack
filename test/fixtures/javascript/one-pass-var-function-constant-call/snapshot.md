@@ -124,38 +124,39 @@ Program[0,596] sourceType="module"
 
 ```
 function arrow() {
-var h = () => 0;
-return h() + h();
+  var h = () => 0;
+  return h() + h();
 }
 function expression() {
-var h = function() {
-return "x";
-};
-return h() + h();
+  var h =
+    function() {
+      return "x";
+    };
+  return h() + h();
 }
 function branch(c) {
-if (c) {
-var h = () => 0;
-}
-try {
-return h();
-} catch (e) {
-return e.name;
-}
+  if (c) {
+    var h = () => 0;
+  }
+  try {
+    return h();
+  } catch (e) {
+    return e.name;
+  }
 }
 function before() {
-try {
-return h();
-} catch (e) {
-return e.name;
-} finally {
-var h = () => 0;
-}
+  try {
+    return h();
+  } catch (e) {
+    return e.name;
+  } finally {
+    var h = () => 0;
+  }
 }
 function reset() {
-var h = () => 0;
-h = () => 1;
-return h();
+  var h = () => 0;
+  h = () => 1;
+  return h();
 }
 console.log(arrow(), expression(), branch(1), branch(0), before(), reset());
 ```
@@ -176,4 +177,46 @@ function arrow(){return 0}function expression(){return"xx"}function branch(c){if
 
 ```
 function branch(r){if(r)var n=()=>0;try{return n()}catch(r){return r.name}}console.log(0,"xx",branch(1),branch(0),function(){try{return r()}catch(r){return r.name}finally{var r=()=>0}}(),1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A `var` set at its function's top to a function returning a literal folds its calls.
+function arrow() {
+	var h = () => 0;
+	return h() + h();
+}
+function expression() {
+	var h = function () {
+		return "x";
+	};
+	return h() + h();
+}
+function branch(c) {
+	if (c) {
+		var h = () => 0;
+	}
+	try {
+		return h();
+	} catch (e) {
+		return e.name;
+	}
+}
+function before() {
+	try {
+		return h();
+	} catch (e) {
+		return e.name;
+	} finally {
+		var h = () => 0;
+	}
+}
+function reset() {
+	var h = () => 0;
+	h = () => 1;
+	return h();
+}
+console.log(arrow(), expression(), branch(1), branch(0), before(), reset());
+
 ```

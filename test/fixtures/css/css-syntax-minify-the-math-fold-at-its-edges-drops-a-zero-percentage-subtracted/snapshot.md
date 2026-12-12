@@ -31,7 +31,7 @@ Stylesheet[0,55]
 
 ```
 a {
-transform: translate(calc(0% - -5px),calc(0% - +5px));
+  transform: translate(calc(0% - -5px),calc(0% - +5px));
 }
 ```
 
@@ -39,4 +39,10 @@ transform: translate(calc(0% - -5px),calc(0% - +5px));
 
 ```
 a{transform:translate(5px,-5px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:translate(calc(0% - -5px),calc(0% - +5px))}
 ```

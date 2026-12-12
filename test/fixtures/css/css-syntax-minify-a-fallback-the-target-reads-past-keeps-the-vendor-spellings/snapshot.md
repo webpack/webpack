@@ -53,14 +53,14 @@ Stylesheet[0,142]
 
 ```
 a {
--webkit-box-shadow: 0 0 1px red;
-box-shadow: 0 0 1px red;
+  -webkit-box-shadow: 0 0 1px red;
+  box-shadow: 0 0 1px red;
 }e::-moz-selection {
-color: red;
+  color: red;
 }e::selection {
-color: red;
+  color: red;
 }e::-ms-input-placeholder {
-color: red;
+  color: red;
 }
 ```
 
@@ -95,6 +95,12 @@ a{box-shadow:0 0 1px red}e::selection{color:red}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18","unknown 1"]}}: code
+
+```
+a{-webkit-box-shadow:0 0 1px red;box-shadow:0 0 1px red}e::-moz-selection{color:red}e::selection{color:red}e::-ms-input-placeholder{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{-webkit-box-shadow:0 0 1px red;box-shadow:0 0 1px red}e::-moz-selection{color:red}e::selection{color:red}e::-ms-input-placeholder{color:red}

@@ -24,13 +24,19 @@ Stylesheet[0,38]
 
 ```
 @media (font-family:"My Font") {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@media (font-family:"My Font"){a{b:c}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media (font-family:"My Font"){a{b:c}}

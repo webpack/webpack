@@ -17,8 +17,7 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-@position-try --foo {
-}
+@position-try --foo {}
 ```
 
 ## prints {"mode":"minify"}: code

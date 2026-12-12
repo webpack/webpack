@@ -20,11 +20,17 @@ Stylesheet[0,20]
 
 ```
 a {
-aspect-ratio: 2/10;
+  aspect-ratio: 2/10;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{aspect-ratio:2/10}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{aspect-ratio:2/10}

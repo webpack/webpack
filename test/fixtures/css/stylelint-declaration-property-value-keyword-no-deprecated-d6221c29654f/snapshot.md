@@ -34,7 +34,7 @@ Stylesheet[0,62]
 
 ```
 a {
-color: CoLoR(from InactiveCaptionText srgb r g b / 0.5);
+  color: CoLoR(from InactiveCaptionText srgb r g b / 0.5);
 }
 ```
 
@@ -42,4 +42,10 @@ color: CoLoR(from InactiveCaptionText srgb r g b / 0.5);
 
 ```
 a{color:color(from InactiveCaptionText srgb r g b / .5)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: CoLoR(from InactiveCaptionText srgb r g b / 0.5); }
 ```

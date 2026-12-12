@@ -19,11 +19,17 @@ Stylesheet[0,25]
 
 ```
 a {
-background: element(#a);
+  background: element(#a);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background:element(#a)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:element(#a)}

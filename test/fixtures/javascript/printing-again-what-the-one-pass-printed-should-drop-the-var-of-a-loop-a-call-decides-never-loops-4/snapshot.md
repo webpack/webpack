@@ -40,3 +40,11 @@ k();
 ```
 for(var i=0;g(),0;i++)x(i);k();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var i = 0; (g(), 0); i++) x(i);
+k();
+
+```

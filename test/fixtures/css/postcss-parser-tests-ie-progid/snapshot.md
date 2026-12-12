@@ -39,7 +39,7 @@ Stylesheet[0,125]
 
 ```
 a {
-filter: progid:DXImageTransform.Microsoft.Blur(pixelradius=2) progid:DXImageTransform.Microsoft.Wheel(duration=3);
+  filter: progid:DXImageTransform.Microsoft.Blur(pixelradius=2) progid:DXImageTransform.Microsoft.Wheel(duration=3);
 }
 ```
 
@@ -47,4 +47,13 @@ filter: progid:DXImageTransform.Microsoft.Blur(pixelradius=2) progid:DXImageTran
 
 ```
 a{filter:progid:DXImageTransform.Microsoft.Blur(pixelradius=2)progid:DXImageTransform.Microsoft.Wheel(duration=3)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+    filter: progid:DXImageTransform.Microsoft.Blur(pixelradius=2) progid:DXImageTransform.Microsoft.Wheel(duration=3);
+}
+
 ```

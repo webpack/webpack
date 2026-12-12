@@ -26,9 +26,9 @@ Stylesheet[0,43]
 
 ```
 @custom-media --x false;@media (--x) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
@@ -42,4 +42,10 @@ b: c;
 
 ```
 @media not all{a{b:c}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --x false;@media(--x){a{b:c}}
 ```

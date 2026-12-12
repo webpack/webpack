@@ -36,6 +36,16 @@ Stylesheet[58,205]
 ## prints {"mode":"beautify"}: code
 
 ```
-.ab .ab, .ab .ab, .ab .ab {
-}
+.ab .ab, .ab .ab, .ab .ab {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-max-specificity */
+.ab .ab, /* stylelint-disable-next-line selector-max-specificity */
+.ab .ab,
+/* stylelint-disable-next-line selector-max-specificity */
+.ab .ab
+{}
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 |button {
-color: red;
+  color: red;
 }
 ```
 
@@ -28,4 +28,10 @@ color: red;
 
 ```
 |button{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+|button     {color:red}
 ```

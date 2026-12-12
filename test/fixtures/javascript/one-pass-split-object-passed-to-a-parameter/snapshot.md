@@ -96,20 +96,20 @@ Program[0,237] sourceType="module"
 
 ```
 function observe(x) {
-console.log(String(x));
+  console.log(String(x));
 }
 function run() {
-const o = {n: 7, r: /x/};
-observe(o.r);
-return (p => p.n)(o);
+  const o = { n: 7, r: /x/ };
+  observe(o.r);
+  return (p => p.n)(o);
 }
 console.log(run());
 function run2() {
-var o = {n: 7, r: /x/};
-observe(o.r);
-return function(p) {
-return p.n;
-}(o);
+  var o = { n: 7, r: /x/ };
+  observe(o.r);
+  return function(p) {
+    return p.n;
+  }(o);
 }
 console.log(run2());
 ```
@@ -130,4 +130,15 @@ function observe(x){console.log(String(x))}console.log(function(){let o={n:7,r:/
 
 ```
 function observe(x){console.log(String(x))}function run(){let o={n:7,r:/x/};return observe(o.r),o.n}console.log(run());function run2(){var o={n:7,r:/x/};return observe(o.r),o.n}console.log(run2());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function observe(x){console.log(String(x))}
+function run(){const o={n:7,r:/x/};observe(o.r);return (p=>p.n)(o)}
+console.log(run());
+function run2(){var o={n:7,r:/x/};observe(o.r);return (function(p){return p.n})(o)}
+console.log(run2());
+
 ```

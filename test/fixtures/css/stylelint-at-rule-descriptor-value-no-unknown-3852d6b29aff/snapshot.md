@@ -21,7 +21,7 @@ Stylesheet[0,41]
 
 ```
 @function --foo() {
-result: var(--bar);
+  result: var(--bar);
 }
 ```
 
@@ -29,4 +29,10 @@ result: var(--bar);
 
 ```
 @function --foo(){result:var(--bar)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@function --foo() { result: var(--bar); }
 ```

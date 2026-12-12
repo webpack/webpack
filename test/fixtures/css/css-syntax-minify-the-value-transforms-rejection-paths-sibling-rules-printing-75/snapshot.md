@@ -27,13 +27,19 @@ Stylesheet[0,33]
 
 ```
 a {
-top: 0;
+  top: 0;
 }b:nth-child(2n++1) {
-top: 0;
+  top: 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{top:0}b:nth-child(2n++1){top:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{top:0}b:nth-child(2n++1){top:0}

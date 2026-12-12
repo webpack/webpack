@@ -32,10 +32,8 @@ Stylesheet[0,269]
 
 ```
 @keyframes foo {
-from {
-}
-from, from, from {
-}
+  from {}
+  from, from, from {}
 }
 ```
 
@@ -43,4 +41,18 @@ from, from, from {
 
 ```
 @keyframes foo{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {
+	from {}
+	/* stylelint-disable-next-line keyframe-block-no-duplicate-selectors */
+	from, /* stylelint-disable-next-line keyframe-block-no-duplicate-selectors */
+	from,
+	/* stylelint-disable-next-line keyframe-block-no-duplicate-selectors */
+	from
+	{}
+}
 ```

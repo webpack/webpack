@@ -19,7 +19,7 @@ Stylesheet[0,40]
 
 ```
 a {
--moz-border-radius-topright: 40px;
+  -moz-border-radius-topright: 40px;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-moz-border-radius-topright:40px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -moz-border-radius-topright: 40px; }
 ```

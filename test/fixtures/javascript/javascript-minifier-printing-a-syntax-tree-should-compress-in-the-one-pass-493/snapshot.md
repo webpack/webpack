@@ -39,7 +39,7 @@ Program[0,74] sourceType="module"
 
 ```
 function f(o) {
-return [ typeof (0, o), typeof (0, o.x), typeof (0, u), typeof (g(), o) ];
+  return [typeof (0, o), typeof (0, o.x), typeof (0, u), typeof (g(), o)];
 }
 ```
 
@@ -53,4 +53,10 @@ function f(o){return[typeof(0,o),typeof(0,o.x),typeof(0,u),typeof(g(),o)]}
 
 ```
 function f(o){return[typeof o,typeof o.x,typeof(0,u),typeof(g(),o)]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o){return[typeof(0,o),typeof(0,o.x),typeof(0,u),typeof(g(),o)]}
 ```

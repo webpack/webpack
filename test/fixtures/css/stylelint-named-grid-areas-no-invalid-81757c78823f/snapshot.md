@@ -23,7 +23,7 @@ Stylesheet[0,36]
 
 ```
 a {
-grid-template-areas: "" "" "";
+  grid-template-areas: "" "" "";
 }
 ```
 
@@ -31,4 +31,10 @@ grid-template-areas: "" "" "";
 
 ```
 a{grid-template-areas:""""""}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-template-areas: "" "" ""; }
 ```

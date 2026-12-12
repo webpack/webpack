@@ -25,66 +25,49 @@ Stylesheet[0,100980]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 137012, sha256 c940869ff916bf82
+length 185070, sha256 c128558ebb5ff731
 @layer outer {
-.f0 {
-color: red;
-}
-.f1 {
-color: red;
-}
-.f2 {
-color: red;
-}
-.f3 {
-color: red;
-}
-.f4 {
-color: red;
-}
-.f5 {
-color: red;
-}
-.f6 {
-color: red;
-}
-.f7 {
-color: red;
-}
-.f8 {
-color: red;
-}
-.f9 {
+  .f0 {
+    color: red;
+  }
+  .f1 {
+    color: red;
+  }
+  .f2 {
+    color: red;
+  }
+  .f3 {
+    color: red;
+  }
+  .f4 {
+    color: red;
+  }
+  .f5 {
+    color: red;
+  }
+  .f6 {
+    color
 …
-
-.f5996 {
-color: red;
-}
-.f5997 {
-color: red;
-}
-.f5998 {
-color: red;
-}
-.f5999 {
-color: red;
-}
-@layer a {
-.p {
-color: teal;
-}
-.q {
-color: teal;
-}
-}
-.mid {
-margin: 0;
-}
-@layer a {
-.q {
-color: teal;
-}
-}
+  }
+  .f5999 {
+    color: red;
+  }
+  @layer a {
+    .p {
+      color: teal;
+    }
+    .q {
+      color: teal;
+    }
+  }
+  .mid {
+    margin: 0;
+  }
+  @layer a {
+    .q {
+      color: teal;
+    }
+  }
 }
 ```
 
@@ -95,4 +78,13 @@ length 40955, sha256 5a75513d866574e7
 @layer outer{.f0,.f1,.f10,.f100,.f1000,.f1001,.f1002,.f1003,.f1004,.f1005,.f1006,.f1007,.f1008,.f1009,.f101,.f1010,.f1011,.f1012,.f1013,.f1014,.f1015,.f1016,.f1017,.f1018,.f1019,.f102,.f1020,.f1021,.f
 …
 .f977,.f978,.f979,.f98,.f980,.f981,.f982,.f983,.f984,.f985,.f986,.f987,.f988,.f989,.f99,.f990,.f991,.f992,.f993,.f994,.f995,.f996,.f997,.f998,.f999{color:red}@layer a{.p,.q{color:teal}}.mid{margin:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 100980, sha256 6c46a705d0ed54be
+@layer outer{.f0{color:red}.f1{color:red}.f2{color:red}.f3{color:red}.f4{color:red}.f5{color:red}.f6{color:red}.f7{color:red}.f8{color:red}.f9{color:red}.f10{color:red}.f11{color:red}.f12{color:red}.f
+…
+red}.f5993{color:red}.f5994{color:red}.f5995{color:red}.f5996{color:red}.f5997{color:red}.f5998{color:red}.f5999{color:red}@layer a{.p{color:teal}.q{color:teal}}.mid{margin:0}@layer a{.q{color:teal}}}
 ```

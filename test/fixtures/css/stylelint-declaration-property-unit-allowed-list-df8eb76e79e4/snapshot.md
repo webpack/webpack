@@ -23,7 +23,7 @@ Stylesheet[0,43]
 
 ```
 a {
-animation: animation-name 300ms ease;
+  animation: animation-name 300ms ease;
 }
 ```
 
@@ -31,4 +31,10 @@ animation: animation-name 300ms ease;
 
 ```
 a{animation:animation-name.3s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: animation-name 300ms ease; }
 ```

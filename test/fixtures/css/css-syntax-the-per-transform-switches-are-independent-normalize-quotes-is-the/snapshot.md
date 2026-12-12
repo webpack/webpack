@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 .a {
-content: 'x';
+  content: 'x';
 }
 ```
 
@@ -93,4 +93,10 @@ content: 'x';
 
 ```
 .a{content:"x"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{content:'x'}
 ```

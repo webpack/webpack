@@ -21,8 +21,8 @@ Stylesheet[0,61]
 
 ```
 a {
-color: pink;
---custom-prop2: value;
+  color: pink;
+  --custom-prop2: value;
 }
 ```
 
@@ -30,4 +30,12 @@ color: pink;
 
 ```
 a{color:pink;--custom-prop2:value}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+color: pink; /* I am a comment */
+--custom-prop2: value;}
 ```

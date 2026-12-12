@@ -18,7 +18,7 @@ Stylesheet[0,20]
 
 ```
 a {
-content: 'a\'b\"c';
+  content: 'a\'b\"c';
 }
 ```
 
@@ -26,4 +26,10 @@ content: 'a\'b\"c';
 
 ```
 a{content:'a\'b"c'}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:'a\'b\"c'}
 ```

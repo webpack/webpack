@@ -20,12 +20,18 @@ Stylesheet[0,29]
 
 ```
 a {
-color: #fff;
-color: #33333380;
+  color: #fff;
+  color: #33333380;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:#fff;color:#33333380}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:#fff;color:#33333380}

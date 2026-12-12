@@ -26,9 +26,9 @@ Stylesheet[0,75]
 
 ```
 .\5F_WEBPACK_CSS_PUBLIC_PATH_AUTO__ {
-color: red;
+  color: red;
 }.\41 bc {
-color: blue;
+  color: blue;
 }
 ```
 
@@ -36,4 +36,12 @@ color: blue;
 
 ```
 .\5F_WEBPACK_CSS_PUBLIC_PATH_AUTO__{color:red}.Abc{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.\5F_WEBPACK_CSS_PUBLIC_PATH_AUTO__ { color: red }
+.\41 bc { color: blue }
+
 ```

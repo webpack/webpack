@@ -56,26 +56,26 @@ Program[0,119] sourceType="module"
 
 ```
 for (;;) {
-if (b) {
-x();
-continue;
-}
-y();
+  if (b) {
+    x();
+    continue;
+  }
+  y();
 }
 do {
-if (b) {
-x();
-continue;
-}
-y();
+  if (b) {
+    x();
+    continue;
+  }
+  y();
 } while (t);
 for (;;) {
-if (b) continue;
-y();
+  if (b) continue;
+  y();
 }
 while (c) {
-if (b) continue;
-y();
+  if (b) continue;
+  y();
 }
 ```
 
@@ -89,4 +89,10 @@ for(;;){if(b){x();continue}y()}do{if(b){x();continue}y()}while(t);for(;;){if(b)c
 
 ```
 for(;;)b?x():y();do{b?x():y()}while(t);for(;;)b||y();for(;c;)b||y();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;;){if(b){x();continue}y()}do{if(b){x();continue}y()}while(t);for(;;){if(b)continue;y()}while(c){if(b)continue;y()}
 ```

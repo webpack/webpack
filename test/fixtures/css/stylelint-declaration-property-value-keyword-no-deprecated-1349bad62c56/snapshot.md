@@ -19,7 +19,7 @@ Stylesheet[0,52]
 
 ```
 a {
-text-decoration-line: blink;
+  text-decoration-line: blink;
 }
 ```
 
@@ -27,4 +27,10 @@ text-decoration-line: blink;
 
 ```
 a{text-decoration-line:blink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-decoration-line: /* foo */blink/* bar */; }
 ```

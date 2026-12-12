@@ -21,11 +21,17 @@ Stylesheet[0,25]
 
 ```
 [data-foo=bar] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+[data-foo=bar]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 [data-foo=bar]{color:red}

@@ -42,9 +42,10 @@ Program[0,95] sourceType="module"
 
 ```
 globalThis[0] = {};
-globalThis[0].abs = function() {
-return 99;
-};
+globalThis[0].abs =
+  function() {
+    return 99;
+  };
 console.log(Math.abs(-1));
 ```
 
@@ -52,4 +53,11 @@ console.log(Math.abs(-1));
 
 ```
 globalThis[0]={};globalThis[0].abs=function(){return 99};console.log(Math.abs(-1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis[0] = {}; globalThis[0].abs = function () { return 99; }; console.log(Math.abs(-1));
+
 ```

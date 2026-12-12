@@ -79,10 +79,19 @@ Program[0,220] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {zAlpha: 1, zGamma: 3, 4: "four", zNested: {zDeep: 5}};
+var o = { zAlpha: 1, zGamma: 3, 4: "four", zNested: { zDeep: 5 } };
 o.zDelta = o.zAlpha + 1;
 o["zEpsilon"] = 6;
-console.log(o.zAlpha, o.zGamma, o[4], o.zNested.zDeep, o.zDelta, o.zEpsilon, "zDelta" in o, "zZeta" in o);
+console.log(
+  o.zAlpha,
+  o.zGamma,
+  o[4],
+  o.zNested.zDeep,
+  o.zDelta,
+  o.zEpsilon,
+  "zDelta" in o,
+  "zZeta" in o
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -143,4 +152,10 @@ var o={zAlpha:1,zGamma:3,4:"four",zNested:{zDeep:5}};o.zDelta=o.zAlpha+1,o.zEpsi
 
 ```
 var o={o:1,zGamma:3,4:"four",D:{i:5}};o.m=o.o+1,o.zEpsilon=6,console.log(o.o,o.A,o[4],o.D.i,o.m,o.G,"m"in o,"N"in o);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = { zAlpha: 1, "zGamma": 3, 4: "four", zNested: { zDeep: 5 } }; o.zDelta = o.zAlpha + 1; o["zEpsilon"] = 6; console.log(o.zAlpha, o.zGamma, o[4], o.zNested.zDeep, o.zDelta, o.zEpsilon, "zDelta" in o, "zZeta" in o);
 ```

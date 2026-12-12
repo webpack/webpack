@@ -7,7 +7,7 @@ text[0,1] close[1,9|3,8] warning[9,10]:unexpected-null-character text[9,11] end=
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,11]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -27,6 +27,12 @@ ab
 ```
 
 ## prints {"mode":"minify","fragmentContext":"style"}: code
+
+```
+"a</style>\u0000b"
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 "a</style>\u0000b"

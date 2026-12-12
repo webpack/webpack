@@ -19,7 +19,7 @@ Stylesheet[0,41]
 
 ```
 a {
-text-rendering: GEOMETRICPRECISION;
+  text-rendering: GEOMETRICPRECISION;
 }
 ```
 
@@ -27,4 +27,10 @@ text-rendering: GEOMETRICPRECISION;
 
 ```
 a{text-rendering:geometricprecision}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-rendering: GEOMETRICPRECISION; }
 ```

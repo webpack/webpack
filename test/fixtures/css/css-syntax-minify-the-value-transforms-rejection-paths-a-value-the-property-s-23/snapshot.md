@@ -18,11 +18,17 @@ Stylesheet[0,23]
 
 ```
 a {
-stop-opacity: initial;
+  stop-opacity: initial;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{stop-opacity:initial}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{stop-opacity:initial}

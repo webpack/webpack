@@ -23,7 +23,7 @@ Stylesheet[0,33]
 
 ```
 a {
-animation: x.6s linear infinite;
+  animation: x.6s linear infinite;
 }
 ```
 
@@ -34,6 +34,12 @@ a{animation:x.6s linear infinite}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
+
+```
+a{animation:x.6s linear infinite}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{animation:x.6s linear infinite}

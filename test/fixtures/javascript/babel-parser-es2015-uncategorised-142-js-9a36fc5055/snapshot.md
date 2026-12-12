@@ -20,11 +20,17 @@ Program[0,19] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({["x" + "y"]: 10});
+({ ["x" + "y"]: 10 });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({["x"+"y"]:10});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({["x" + "y"]: 10})
 ```

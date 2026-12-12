@@ -7,7 +7,7 @@ warning[22,23]:missing-doctype-public-identifier doctype[0,23|10,14|-1,-1|-1,-1]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,23]
   childNodes[0]: Doctype[0,23] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

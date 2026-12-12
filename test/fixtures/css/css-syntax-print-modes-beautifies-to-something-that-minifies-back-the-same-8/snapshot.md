@@ -32,11 +32,11 @@ Stylesheet[0,50]
 
 ```
 @supports (a:b) {
-.a {
-&:hover {
-color: red;
-}
-}
+  .a {
+    &:hover {
+      color: red;
+    }
+  }
 }
 ```
 
@@ -44,4 +44,16 @@ color: red;
 
 ```
 @supports(a:b){.a{&:hover{color:red}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (a:b) {
+.a {
+&:hover {
+color: red;
+}
+}
+}
 ```

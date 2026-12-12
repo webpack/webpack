@@ -38,9 +38,9 @@ Stylesheet[0,53]
 
 ```
 @supports ((a:b) OR/**/(c:d)) and (e:f) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ color: red;
 
 ```
 @supports((a:b) OR/**/(c:d)) and (e:f){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ((a:b) OR/**/(c:d)) and (e:f){a{color:red}}
 ```

@@ -49,17 +49,17 @@ Stylesheet[0,80]
 
 ```
 .foo {
-& h2 {
-& + p {
-color: red;
-}
-}
+  & h2 {
+    & + p {
+      color: red;
+    }
+  }
 }h1 {
-& h2 {
-& + #baz {
-color: red;
-}
-}
+  & h2 {
+    & + #baz {
+      color: red;
+    }
+  }
 }
 ```
 
@@ -67,4 +67,10 @@ color: red;
 
 ```
 .foo{& h2{&+p{color:red}}}h1{& h2{&+#baz{color:red}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { & h2 { & + p { color: red; } } } h1 { & h2 { & + #baz { color: red; } } }
 ```

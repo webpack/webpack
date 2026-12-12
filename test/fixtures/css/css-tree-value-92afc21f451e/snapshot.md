@@ -21,7 +21,7 @@ Stylesheet[0,13]
 
 ```
 a {
-p: foo(123});
+  p: foo(123});
 }
 ```
 
@@ -29,4 +29,10 @@ p: foo(123});
 
 ```
 a{p:foo(123})}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:foo( 123}
 ```

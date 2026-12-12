@@ -18,7 +18,7 @@ Stylesheet[0,12]
 
 ```
 a {
-inset: 1px;
+  inset: 1px;
 }
 ```
 
@@ -32,4 +32,10 @@ a{inset:1px}
 
 ```
 a{top:1px;right:1px;bottom:1px;left:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{inset:1px}
 ```

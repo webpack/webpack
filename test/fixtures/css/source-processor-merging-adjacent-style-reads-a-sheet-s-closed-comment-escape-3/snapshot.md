@@ -30,14 +30,20 @@ warning[9,10]:unexpected-character-in-url
 
 ```
 a {
-b: url(x(.png);
-color: red;
+  b: url(x(.png);
+  color: red;
 }c {
-color: #00f;
+  color: #00f;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{b:url(x(.png);color:red}c{color:#00f}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{b:url(x(.png);color:red}c{color:#00f}

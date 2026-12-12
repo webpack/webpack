@@ -23,11 +23,17 @@ Stylesheet[0,28]
 
 ```
 a {
-aspect-ratio: var(--a) / 9;
+  aspect-ratio: var(--a) / 9;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{aspect-ratio:var(--a) / 9}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{aspect-ratio:var(--a) / 9}

@@ -26,11 +26,17 @@ Stylesheet[0,15]
 
 ```
 a {
-p: a (b b b)c;
+  p: a (b b b)c;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:a (b b b)c}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:a (b b b)c}

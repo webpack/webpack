@@ -22,9 +22,9 @@ Program[0,23] sourceType="module"
 
 ```
 if (a) {
-b;
+  b;
 } else {
-c;
+  c;
 }
 ```
 
@@ -32,4 +32,10 @@ c;
 
 ```
 if(a){b}else{c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) { b } else { c }
 ```

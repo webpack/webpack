@@ -28,11 +28,17 @@ Program[0,39] sourceType="module"
 
 ```
 function f(o, i) {
-return (o = i = [ 1 ]).length;
+  return (o = i = [1]).length;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(o,i){return(o=i=[1]).length}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(o,i){return(o=i=[1]).length}

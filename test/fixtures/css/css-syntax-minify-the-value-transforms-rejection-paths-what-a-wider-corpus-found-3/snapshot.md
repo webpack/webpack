@@ -20,12 +20,18 @@ Stylesheet[0,48]
 
 ```
 a {
-animation: ease;
-animation-timing-function: ease;
+  animation: ease;
+  animation-timing-function: ease;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{animation:ease;animation-timing-function:ease}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{animation:ease;animation-timing-function:ease}

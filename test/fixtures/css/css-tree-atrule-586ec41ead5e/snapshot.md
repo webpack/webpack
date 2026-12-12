@@ -19,6 +19,11 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (-vendor-name:1) {
-}
+@supports (-vendor-name:1) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (-vendor-name:1){}
 ```

@@ -22,7 +22,7 @@ Stylesheet[0,24]
 
 ```
 a {
-font: bold small Arial;
+  font: bold small Arial;
 }
 ```
 
@@ -30,4 +30,10 @@ font: bold small Arial;
 
 ```
 a{font:700 small Arial}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:bold small Arial}
 ```

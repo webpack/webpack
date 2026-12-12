@@ -22,13 +22,19 @@ Stylesheet[0,41]
 
 ```
 a {
-background: red;
+  background: red;
 }a {
-background-image: none;
+  background-image: none;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background:red}a{background-image:none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:red}a{background-image:none}

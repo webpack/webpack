@@ -29,7 +29,7 @@ Stylesheet[0,39]
 
 ```
 section:not(:has(h1, h2)) {
-color: red;
+  color: red;
 }
 ```
 
@@ -37,4 +37,10 @@ color: red;
 
 ```
 section:not(:has(h1,h2)){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+section:not( :has(h1, h2 ) ){color:red}
 ```

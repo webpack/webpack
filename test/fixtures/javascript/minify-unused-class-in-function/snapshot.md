@@ -34,14 +34,18 @@ Program[0,87] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-someFunction(function f() {
-(class Dead extends Unknown {
-m() {
-Dead.x;
-}
-});
-return 0;
-});
+someFunction(
+  function f() {
+    (
+      class Dead extends Unknown {
+        m() {
+          Dead.x;
+        }
+      }
+    );
+    return 0;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -54,4 +58,11 @@ someFunction(function f(){(class Dead extends Unknown{m(){Dead.x}});return 0});
 
 ```
 someFunction(function(){return class Dead extends Unknown{m(){Dead.x}},0});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+someFunction(function f(){ (class Dead extends Unknown { m(){ Dead.x } }); return 0 })
+
 ```

@@ -24,7 +24,7 @@ Stylesheet[0,45]
 
 ```
 a {
-content: '[' counter(COUNTER-NAME) ']';
+  content: '[' counter(COUNTER-NAME) ']';
 }
 ```
 
@@ -32,4 +32,10 @@ content: '[' counter(COUNTER-NAME) ']';
 
 ```
 a{content:"["counter(COUNTER-NAME)"]"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: '[' counter(COUNTER-NAME) ']'; }
 ```

@@ -21,6 +21,5 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (max-resolution: 150dpi) {
-}
+@media (max-resolution: 150dpi) {}
 ```

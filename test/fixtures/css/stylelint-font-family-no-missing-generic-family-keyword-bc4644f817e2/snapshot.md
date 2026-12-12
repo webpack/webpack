@@ -18,7 +18,7 @@ Stylesheet[0,36]
 
 ```
 @font-face {
-font-family: Gentium;
+  font-family: Gentium;
 }
 ```
 
@@ -26,4 +26,10 @@ font-family: Gentium;
 
 ```
 @font-face{font-family:Gentium}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { font-family: Gentium; }
 ```

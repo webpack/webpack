@@ -21,7 +21,7 @@ Stylesheet[0,12]
 
 ```
 a {
---x: (a) b;
+  --x: (a) b;
 }
 ```
 
@@ -29,4 +29,10 @@ a {
 
 ```
 a{--x:(a)b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:(a) b}
 ```

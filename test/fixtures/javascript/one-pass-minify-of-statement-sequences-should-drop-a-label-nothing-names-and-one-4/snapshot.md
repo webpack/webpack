@@ -43,13 +43,13 @@ Program[0,81] sourceType="module"
 
 ```
 L: for (var i = 0; i < 3; i++) {
-switch (i) {
-case 1:
-continue L;
-case 2:
-break L;
-}
-console.log(i);
+  switch (i) {
+    case 1:
+    continue L;
+    case 2:
+    break L;
+  }
+  console.log(i);
 }
 ```
 
@@ -63,4 +63,10 @@ L:for(var i=0;i<3;i++){switch(i){case 1:continue L;case 2:break L}console.log(i)
 
 ```
 i:for(var i=0;i<3;i++){switch(i){case 1:continue;case 2:break i}console.log(i)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+L:for(var i=0;i<3;i++){switch(i){case 1:continue L;case 2:break L}console.log(i)}
 ```

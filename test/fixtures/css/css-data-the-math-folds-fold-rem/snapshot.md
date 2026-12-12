@@ -21,7 +21,7 @@ Stylesheet[0,27]
 
 ```
 a {
-margin-left: rem(7px,3px);
+  margin-left: rem(7px,3px);
 }
 ```
 
@@ -29,4 +29,10 @@ margin-left: rem(7px,3px);
 
 ```
 a{margin-left:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin-left:rem(7px,3px)}
 ```

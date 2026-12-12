@@ -39,11 +39,23 @@ Program[0,107] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const sel = this.connections.concat(this.activities.concat(this.operators)).filter(x => x.selected);
+const sel =
+  this.connections.concat(this.activities.concat(this.operators)).filter(
+    x => x.selected
+  );
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const sel=this.connections.concat(this.activities.concat(this.operators)).filter(x=>x.selected);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const sel = this.connections
+  .concat(this.activities.concat(this.operators))
+  .filter(x => x.selected);
+
 ```

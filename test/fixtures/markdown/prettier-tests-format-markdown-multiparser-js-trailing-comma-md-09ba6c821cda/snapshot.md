@@ -29,3 +29,21 @@ someFunctionCall(
 );
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+### Some heading
+
+```js
+someFunctionCall(
+  foo,
+  bar,
+  foobar,
+  sometehingReallyLongAndHairy,
+  somethingElse,
+  breakNow,
+);
+```
+
+````

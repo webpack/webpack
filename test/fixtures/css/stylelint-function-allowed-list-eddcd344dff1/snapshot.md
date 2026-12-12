@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 a {
-transform: sCaLe(1);
+  transform: sCaLe(1);
 }
 ```
 
@@ -28,4 +28,10 @@ transform: sCaLe(1);
 
 ```
 a{transform:scale(1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: sCaLe(1); }
 ```

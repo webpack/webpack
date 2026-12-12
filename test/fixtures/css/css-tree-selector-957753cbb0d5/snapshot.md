@@ -22,9 +22,8 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-:nth-child(var(--test)) {
-} {
-color: red;
+:nth-child(var(--test)) {} {
+  color: red;
 }
 ```
 
@@ -32,4 +31,10 @@ color: red;
 
 ```
 {color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-child(var(--test)) {}{color:red}
 ```

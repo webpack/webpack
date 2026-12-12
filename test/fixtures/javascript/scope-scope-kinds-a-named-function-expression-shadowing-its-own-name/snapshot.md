@@ -22,14 +22,22 @@ Program[0,42] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function foo() {
-var foo;
-return foo;
-});
+(
+  function foo() {
+    var foo;
+    return foo;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function foo(){var foo;return foo});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function foo() { var foo; return foo; });
 ```

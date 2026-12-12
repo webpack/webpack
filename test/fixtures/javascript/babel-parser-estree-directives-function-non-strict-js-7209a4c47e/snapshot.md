@@ -23,8 +23,8 @@ Program[0,40] sourceType="module"
 
 ```
 function foo() {
-"use smth";
-1 + 1;
+  "use smth";
+  1 + 1;
 }
 ```
 
@@ -32,4 +32,14 @@ function foo() {
 
 ```
 function foo(){"use smth";1+1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function foo () {
+  "use smth"
+  1+1;
+}
+
 ```

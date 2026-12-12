@@ -7,7 +7,7 @@ attr[3,8|9,10] open[0,11|1,2] open[11,15|12,14] open[15,20|16,19] text[20,55] en
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,55]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -45,7 +45,7 @@ warning[0,11]:expected-doctype-but-got-start-tag warning[15,20]:unexpected-end-t
 ## parses {"options":{"fragmentContext":"svg path","scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,55]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,15] name="p" name[1,2] content[11,15] startTag[0,11]
       attributes: Attribute[3,10] name="class" value="x" name[3,8] value[9,10]
@@ -58,4 +58,10 @@ Document[0,0]
 
 ```
 warning[0,11]:unexpected-html-element-in-foreign-content warning[15,20]:unexpected-end-tag warning[55,55]:expected-named-closing-tag-but-got-eof
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p class=x><mo><xmp><input></i></caption>&amp;<listing>
 ```

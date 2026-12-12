@@ -51,13 +51,20 @@ Document[0,507]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
 <defs>
-  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="blue" />
-    <stop offset="1" stop-color="yellow" />
+  <linearGradient
+  id="g1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"
+>
+    <stop offset="0" stop-color="blue"/>
+    <stop offset="1" stop-color="yellow"/>
   </linearGradient>
-  <radialGradient id="g2" xlink:href="#g1" cx="50%" cy="50%" r="30%" gradientUnits="objectBoundingBox"/>
+  <radialGradient
+  id="g2" xlink:href="#g1" cx="50%" cy="50%" r="30%"
+  gradientUnits="objectBoundingBox"
+/>
 </defs>
 <rect fill="url(#g2)" width="200" height="200"/>
 </svg>
@@ -97,4 +104,21 @@ Document[0,507]
 </defs>
 <rect fill="url(#g2)" width="200" height="200"/>
 </svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="blue" />
+    <stop offset="1" stop-color="yellow" />
+  </linearGradient>
+  <radialGradient id="g2" xlink:href="#g1" cx="50%" cy="50%" r="30%" gradientUnits="objectBoundingBox"/>
+</defs>
+<rect fill="url(#g2)" width="200" height="200"/>
+</svg>
+
 ```

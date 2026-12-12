@@ -22,7 +22,7 @@ Stylesheet[0,29]
 
 ```
 a {
-display: block !import;
+  display: block !import;
 }
 ```
 
@@ -30,4 +30,10 @@ display: block !import;
 
 ```
 a{display:block!import}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: block !import; }
 ```

@@ -37,3 +37,17 @@ Document[0,120]
     </defs>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg>
+    <defs>
+        <path d="..."/>
+        <g>
+            <path d="..." id="a"/>
+        </g>
+    </defs>
+</svg>
+
+```

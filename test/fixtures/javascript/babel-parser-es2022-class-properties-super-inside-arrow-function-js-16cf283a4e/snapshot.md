@@ -25,7 +25,7 @@ Program[0,47] sourceType="module"
 
 ```
 class A extends B {
-foo=() => super.x();
+  foo=() => super.x();
 }
 ```
 
@@ -33,4 +33,13 @@ foo=() => super.x();
 
 ```
 class A extends B{foo=()=>super.x()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B {
+  foo = () => super.x();
+}
+
 ```

@@ -28,7 +28,7 @@ Stylesheet[0,32]
 
 ```
 a {
-color: hwb(0,0%, 0% ,100%);
+  color: hwb(0,0%, 0% ,100%);
 }
 ```
 
@@ -36,4 +36,11 @@ color: hwb(0,0%, 0% ,100%);
 
 ```
 a{color:hwb(0,0%,0%,100%)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: hwb(0,0%, 0%
+,100%) }
 ```

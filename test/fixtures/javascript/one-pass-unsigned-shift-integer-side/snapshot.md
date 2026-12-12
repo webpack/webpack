@@ -131,21 +131,29 @@ Program[0,649] sourceType="module"
 
 ```
 function shift(value, count) {
-return [ (value | 0) >>> count, value >>> (count | 0), (value | 0) >>> (count | 0) ];
+  return [
+    (value | 0) >>> count,
+    value >>> (count | 0),
+    (value | 0) >>> (count | 0)
+  ];
 }
 function kept(value, count) {
-return [ (value | 0) >>> next(count), (value | 0) >> count, (value | 0) & count ];
+  return [
+    (value | 0) >>> next(count),
+    (value | 0) >> count,
+    (value | 0) & count
+  ];
 }
 function next(count) {
-console.log("next", count);
-return count + 1;
+  console.log("next", count);
+  return count + 1;
 }
 console.log(shift(-1, 0), shift(4.7, 1), shift(2 ** 33 + 5, 33));
 console.log(kept(-1, 0), kept(9, 2));
 try {
-shift(1n, 1);
+  shift(1n, 1);
 } catch (error) {
-console.log(error.name);
+  console.log(error.name);
 }
 ```
 
@@ -171,4 +179,30 @@ function shift(t,n){return[t>>>n,t>>>n,t>>>n]}function kept(t,n){return[(t|0)>>>
 
 ```
 function shift(value,count){return[value>>>count,value>>>count,value>>>count]}function kept(value,count){return[(value|0)>>>next(count),(value|0)>>count,(value|0)&count]}function next(count){return console.log("next",count),count+1}console.log(shift(-1,0),shift(4.7,1),shift(2**33+5,33)),console.log(kept(-1,0),kept(9,2));try{shift(1n,1)}catch(error){console.log(error.name)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// `>>>` converts each side to an integer itself: `(v|0)>>>s` is `v>>>s`
+// where the other side runs nothing.
+function shift(value, count) {
+	return [(value | 0) >>> count, value >>> (count | 0), (value | 0) >>> (count | 0)];
+}
+// Beside a call, or beside another operator, the `|0` stays.
+function kept(value, count) {
+	return [(value | 0) >>> next(count), (value | 0) >> count, (value | 0) & count];
+}
+function next(count) {
+	console.log("next", count);
+	return count + 1;
+}
+console.log(shift(-1, 0), shift(4.7, 1), shift(2 ** 33 + 5, 33));
+console.log(kept(-1, 0), kept(9, 2));
+try {
+	shift(1n, 1);
+} catch (error) {
+	console.log(error.name);
+}
+
 ```

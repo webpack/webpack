@@ -26,13 +26,13 @@ Stylesheet[0,22]
 
 ```
 a {
-b: c;
+  b: c;
 }a {
-mara {
-mara {
-b: c;
-}
-}
+  mara {
+    mara {
+      b: c;
+    }
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ b: c;
 
 ```
 a{b:c;mara{mara{b:c}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}a{mara{mara{b:c}
 ```

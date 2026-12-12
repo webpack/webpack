@@ -36,9 +36,11 @@ Program[0,49] sourceType="module"
 
 ```
 function f() {
-(function(o) {
-g(o);
-})({a: [ 1, {b: -1} ]});
+  (
+    function(o) {
+      g(o);
+    }
+  )({ a: [1, { b: -1 }] });
 }
 ```
 
@@ -52,4 +54,10 @@ function f(){(function(o){g(o)})({a:[1,{b:-1}]})}
 
 ```
 function f(){g({a:[1,{b:-1}]})}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(o){g(o)})({a:[1,{b:-1}]})}
 ```

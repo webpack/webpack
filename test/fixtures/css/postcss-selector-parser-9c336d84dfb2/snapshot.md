@@ -19,11 +19,17 @@ Stylesheet[0,16]
 
 ```
 :root {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:root{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :root{color:red}

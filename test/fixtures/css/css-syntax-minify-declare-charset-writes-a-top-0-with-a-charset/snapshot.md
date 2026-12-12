@@ -18,7 +18,7 @@ Stylesheet[8,16]
 
 ```
 /*! 中 */a {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -32,4 +32,10 @@ top: 0;
 
 ```
 @charset "UTF-8";/*! 中 */a{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! 中 */a{top:0}
 ```

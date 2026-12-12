@@ -42,10 +42,12 @@ Document[0,372]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
 <defs>
 	<linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
-		<stop offset="0" stop-color="#0F0" />
+		<stop offset="0" stop-color="#0F0"/>
 		<stop offset="1" stop-color="#00F"/>
 	</linearGradient>
 </defs>
@@ -85,4 +87,20 @@ Document[0,372]
 </defs>
 <rect width="100" height="100" fill='url("#g")'/>
 </svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+	<linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+		<stop offset="0" stop-color="#0F0" />
+		<stop offset="1" stop-color="#00F"/>
+	</linearGradient>
+</defs>
+<rect width="100" height="100" fill="url(&quot;#g&quot;)"/>
+</svg>
+
 ```

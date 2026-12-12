@@ -59,27 +59,27 @@ Program[0,179] sourceType="module"
 
 ```
 function s(x) {
-switch (1) {
-case 1:
-{
-for (;;) break;
-while (x) break;
-do {
-break;
-} while (x);
-for (k in x) break;
-for (k of x) break;
-switch (x) {
-case 2:
-break;
-}
-(function() {});
-() => {};
-class C {}
-x();
-}
-break;
-}
+  switch (1) {
+    case 1:
+    {
+      for (;;) break;
+      while (x) break;
+      do {
+        break;
+      } while (x);
+      for (k in x) break;
+      for (k of x) break;
+      switch (x) {
+        case 2:
+        break;
+      }
+      (function() {});
+      () => {};
+      class C {}
+      x();
+    }
+    break;
+  }
 }
 ```
 
@@ -93,4 +93,10 @@ function s(x){switch(1){case 1:{for(;;)break;while(x)break;do{break}while(x);for
 
 ```
 function s(e){for(k in e)break;for(k of e)break;e()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function s(x){switch(1){case 1:{for(;;)break;while(x)break;do{break}while(x);for(k in x)break;for(k of x)break;switch(x){case 2:break}(function(){});(()=>{});class C{};x()}break}}
 ```

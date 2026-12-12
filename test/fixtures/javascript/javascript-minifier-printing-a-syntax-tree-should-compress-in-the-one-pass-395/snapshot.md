@@ -26,7 +26,7 @@ Program[0,43] sourceType="module"
 
 ```
 function f(n, o) {
-return n ? typeof o : typeof o;
+  return n ? typeof o : typeof o;
 }
 ```
 
@@ -40,4 +40,10 @@ function f(n,o){return n?typeof o:typeof o}
 
 ```
 function f(o,n){return typeof n}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(n,o){return n?typeof o:typeof o}
 ```

@@ -17,9 +17,9 @@ Root[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
----
+***
 
 I     should      stay      as-is   !!
 ```
@@ -40,4 +40,14 @@ I     should      stay      as-is   !!
 ---
 
 I     should      stay      as-is   !!
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+---
+
+I     should      stay      as-is   !!
+
 ```

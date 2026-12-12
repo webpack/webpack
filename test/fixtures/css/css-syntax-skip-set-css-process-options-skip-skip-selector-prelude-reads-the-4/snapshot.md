@@ -27,11 +27,17 @@ Stylesheet[0,25]
 
 ```
 .a .b :not(.x) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a .b :not(.x){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a .b :not(.x){color:red}

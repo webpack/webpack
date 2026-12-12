@@ -28,13 +28,13 @@ Stylesheet[0,30]
 
 ```
 a {
-left: 1px;
-.x {
-top: 0;
-}
-.y {
-top: 0;
-}
+  left: 1px;
+  .x {
+    top: 0;
+  }
+  .y {
+    top: 0;
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ a{left:1px;.x,.y{top:0}}
 
 ```
 a{left:1px}a .x,a .y{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{left:1px;.x{top:0}.y{top:0}}
 ```

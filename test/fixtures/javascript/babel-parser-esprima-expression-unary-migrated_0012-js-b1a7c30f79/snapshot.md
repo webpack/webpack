@@ -18,3 +18,10 @@ Program[0,9] sourceType="module"
 ```
 typeof x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+typeof x
+
+```

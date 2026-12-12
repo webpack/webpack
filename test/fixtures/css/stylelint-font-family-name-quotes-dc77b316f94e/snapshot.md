@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-font-family: Something6;
+  font-family: Something6;
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: Something6;
 
 ```
 a{font-family:Something6}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Something6; }
 ```

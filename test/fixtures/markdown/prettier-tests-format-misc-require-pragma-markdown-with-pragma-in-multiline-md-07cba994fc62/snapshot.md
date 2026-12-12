@@ -8,12 +8,8 @@ enter:html-flow[0,20] exit:html-flow[0,20] enter:line-ending-blank[20,23] exit:l
 
 ```
 Root[0,98]
-  children[0]: Html[0,20] value="<!--\n  MIT LICENSE \n"
-  children[1]: Paragraph[23,37]
-    children: Text[25,36] value="bla bla bla"
-  children[2]: Paragraph[38,52]
-    children: Text[40,51] value="@format\n-->"
-  children[3]: Paragraph[53,98]
+  children[0]: Html[0,52] value="<!--\n  MIT LICENSE \n  \n  bla bla bla\n\n  @format\n-->\n"
+  children[1]: Paragraph[53,98]
     children: Text[53,97] value="I     should      be      formatted       !!"
 ```
 
@@ -22,11 +18,26 @@ Root[0,98]
 ```
 <!--
   MIT LICENSE 
+  
+  bla bla bla
 
-bla bla bla
-
-@format
+  @format
 -->
 
 I     should      be      formatted       !!
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--
+  MIT LICENSE 
+  
+  bla bla bla
+
+  @format
+-->
+
+I     should      be      formatted       !!
+
 ```

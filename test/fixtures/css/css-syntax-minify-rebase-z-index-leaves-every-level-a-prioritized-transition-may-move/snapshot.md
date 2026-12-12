@@ -46,15 +46,15 @@ Stylesheet[0,147]
 
 ```
 .a {
-z-index: 10;
-transition: 1s linear !important;
+  z-index: 10;
+  transition: 1s linear !important;
 }.b {
-z-index: 100;
+  z-index: 100;
 }.c {
-z-index: 1000;
+  z-index: 1000;
 }.d {
-z-index: 20;
-transition: 1s ease !important;
+  z-index: 20;
+  transition: 1s ease !important;
 }
 ```
 
@@ -68,4 +68,14 @@ transition: 1s ease !important;
 
 ```
 .a{z-index:10;transition:1s linear!important}.b{z-index:100}.c{z-index:1000}.d{z-index:20;transition:1s!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a { z-index: 10; transition: 1s linear !important }
+.b { z-index: 100 }
+.c { z-index: 1000 }
+.d { z-index: 20; transition: 1s ease !\69mportant }
+
 ```

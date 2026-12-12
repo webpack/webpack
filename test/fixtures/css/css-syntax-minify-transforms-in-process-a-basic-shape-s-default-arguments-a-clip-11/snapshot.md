@@ -25,7 +25,7 @@ Stylesheet[0,37]
 
 ```
 a {
-clip-path: inset(1px round 5px 5px);
+  clip-path: inset(1px round 5px 5px);
 }
 ```
 
@@ -33,4 +33,10 @@ clip-path: inset(1px round 5px 5px);
 
 ```
 a{clip-path:inset(1px round 5px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:inset(1px round 5px 5px)}
 ```

@@ -71,7 +71,7 @@ Program[0,215] sourceType="module"
 ```
 Array.prototype[1] = 7;
 function merged(y) {
-return [ 1 ].concat(y).concat(2);
+  return [1].concat(y).concat(2);
 }
 var result = merged(Array(1));
 console.log(Object.prototype.hasOwnProperty.call(result, 1), result.length);
@@ -94,4 +94,17 @@ Array.prototype[1]=7;function merged(y){return[1].concat(y).concat(2)}var result
 
 ```
 Array.prototype[1]=7;function merged(y){return[1].concat(y).concat(2)}var result=merged([,]);console.log(Object.prototype.hasOwnProperty.call(result,1),result.length),delete Array.prototype[1];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype[1] = 7;
+function merged(y) {
+	return [1].concat(y).concat(2);
+}
+var result = merged(Array(1));
+console.log(Object.prototype.hasOwnProperty.call(result, 1), result.length);
+delete Array.prototype[1];
+
 ```

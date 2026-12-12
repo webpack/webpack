@@ -22,8 +22,8 @@ Stylesheet[0,27]
 
 ```
 a {
-color: #ff0000;
-margin: 0 0;
+  color: #ff0000;
+  margin: 0 0;
 }
 ```
 
@@ -59,4 +59,10 @@ Declaration[16,26] !skipChildren
 
 ```
 a{color:red;margin:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:#ff0000;margin:0 0}
 ```

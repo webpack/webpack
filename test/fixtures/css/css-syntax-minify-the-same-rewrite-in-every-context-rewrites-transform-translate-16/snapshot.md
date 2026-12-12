@@ -36,9 +36,9 @@ Stylesheet[0,63]
 
 ```
 .p {
-&:hover {
-transform: translate(calc(0% + 1px),calc(0% - 2vw));
-}
+  &:hover {
+    transform: translate(calc(0% + 1px),calc(0% - 2vw));
+  }
 }
 ```
 
@@ -52,4 +52,10 @@ transform: translate(calc(0% + 1px),calc(0% - 2vw));
 
 ```
 .p{&:hover{transform:translate(1px,-2vw)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{transform:translate(calc(0% + 1px),calc(0% - 2vw))}}
 ```

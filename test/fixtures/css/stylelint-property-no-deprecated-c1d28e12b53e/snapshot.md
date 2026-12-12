@@ -21,8 +21,8 @@ Stylesheet[0,52]
 
 ```
 a {
--moz-box-flex: revert;
--moz-box-pack: start;
+  -moz-box-flex: revert;
+  -moz-box-pack: start;
 }
 ```
 
@@ -30,4 +30,13 @@ a {
 
 ```
 a{-moz-box-flex:revert;-moz-box-pack:start}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	-moz-box-flex: revert;
+	-moz-box-pack: start;
+}
 ```

@@ -30,10 +30,9 @@ warning[17,18]:unexpected-right-curly-bracket
 
 ```
 a {
-b: c;
-}b c {
-}a {
-b\:c;
+  b: c;
+}b c {}a {
+  b\:c;
 }
 ```
 
@@ -41,4 +40,10 @@ b\:c;
 
 ```
 a{b:c;b\:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}b c{}a{b\:c}
 ```

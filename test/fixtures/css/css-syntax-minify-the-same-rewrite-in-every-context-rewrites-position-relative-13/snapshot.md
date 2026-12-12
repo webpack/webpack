@@ -26,12 +26,12 @@ Stylesheet[0,81]
 
 ```
 @starting-style {
-.a {
-cursor: pointer;
-line-height: 0;
-display: block;
-position: relative;
-}
+  .a {
+    cursor: pointer;
+    line-height: 0;
+    display: block;
+    position: relative;
+  }
 }
 ```
 
@@ -42,6 +42,12 @@ position: relative;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@starting-style{.a{cursor:pointer;line-height:0;display:block;position:relative}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @starting-style{.a{cursor:pointer;line-height:0;display:block;position:relative}}

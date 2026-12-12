@@ -27,10 +27,10 @@ Program[0,39] sourceType="module"
 
 ```
 class A {
-#p;
-m() {
-return this.#p;
-}
+  #p;
+  m() {
+    return this.#p;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ return this.#p;
 
 ```
 class A{#p;m(){return this.#p}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { #p; m() { return this.#p; } }
 ```

@@ -22,7 +22,7 @@ Stylesheet[0,29]
 
 ```
 a {
-flex-flow: row wrap balance;
+  flex-flow: row wrap balance;
 }
 ```
 
@@ -30,4 +30,10 @@ flex-flow: row wrap balance;
 
 ```
 a{flex-flow:wrap balance}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-flow:row wrap balance}
 ```

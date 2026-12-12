@@ -24,7 +24,7 @@ Stylesheet[0,45]
 
 ```
 .bordered {
-border-bottom: SOLID 2px BLOCK;
+  border-bottom: SOLID 2px BLOCK;
 }
 ```
 
@@ -32,4 +32,10 @@ border-bottom: SOLID 2px BLOCK;
 
 ```
 .bordered{border-bottom:solid 2px block}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.bordered { border-bottom: SOLID 2px BLOCK; }
 ```

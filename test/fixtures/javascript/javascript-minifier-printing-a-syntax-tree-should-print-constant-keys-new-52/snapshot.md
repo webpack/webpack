@@ -132,38 +132,52 @@ Program[0,318] sourceType="module"
 
 ```
 export function u(y, r) {
-(function(x) {
-if (x) return 3;
-r(x);
-})(y);
-(() => {
-if (r(1)) return 4;
-r(2);
-})();
-(function(x) {
-r(x);
-r(1);
-})(y);
-(function() {
-if ({}.a) return;
-r();
-})();
-(function(x) {
-if (x) return;
-r(x, () => x);
-})(y);
+  (
+    function(x) {
+      if (x) return 3;
+      r(x);
+    }
+  )(y);
+  (
+    () => {
+      if (r(1)) return 4;
+      r(2);
+    }
+  )();
+  (
+    function(x) {
+      r(x);
+      r(1);
+    }
+  )(y);
+  (
+    function() {
+      if ({}.a) return;
+      r();
+    }
+  )();
+  (
+    function(x) {
+      if (x) return;
+      r(x, () => x);
+    }
+  )(y);
 }
 export function v(y, r) {
-(function(x) {
-if (x = y) return;
-r(x);
-})(y);
+  (
+    function(x) {
+      if (x = y) return;
+      r(x);
+    }
+  )(y);
 }
 export function w(y, r) {
-(function(x) {
-if (x) return y = 1;
-r(x);
-})(y);
+  (
+    function(x) {
+      if (x) return y = 1;
+      r(x);
+    }
+  )(y);
 }
 ```
 
@@ -177,4 +191,10 @@ export function u(y,r){(function(x){if(x)return 3;r(x)})(y);(()=>{if(r(1))return
 
 ```
 export function u(r,n){r||n(r),n(1)||n(2),n(r),n(1),n(),function(r){r||n(r,()=>r)}(r)}export function v(r,n){!function(t){if(!(t=r))n(t)}(r)}export function w(r,n){!function(t){if(t)return r=1;n(t)}(r)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function u(y,r){(function(x){if(x)return 3;r(x)})(y);(()=>{if(r(1))return 4;r(2)})();(function(x){r(x);r(1)})(y);(function(){if({}.a)return;r()})();(function(x){if(x)return;r(x,()=>x)})(y)}export function v(y,r){(function(x){if(x=y)return;r(x)})(y)}export function w(y,r){(function(x){if(x)return y=1;r(x)})(y)}
 ```

@@ -20,9 +20,9 @@ Stylesheet[0,16]
 
 ```
 @atrule {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }
 ```
 
@@ -30,4 +30,10 @@ p: v;
 
 ```
 @atrule{s{p:v}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@atrule {s{p:v}}
 ```

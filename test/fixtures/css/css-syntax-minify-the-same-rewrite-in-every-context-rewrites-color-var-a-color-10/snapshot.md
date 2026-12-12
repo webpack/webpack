@@ -28,10 +28,10 @@ Stylesheet[0,49]
 
 ```
 @scope (.card) {
-.a {
-color: var(--a);
-color: var(--b);
-}
+  .a {
+    color: var(--a);
+    color: var(--b);
+  }
 }
 ```
 
@@ -45,4 +45,10 @@ color: var(--b);
 
 ```
 @scope(.card){.a{color:var(--b)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (.card){.a{color:var(--a);color:var(--b)}}
 ```

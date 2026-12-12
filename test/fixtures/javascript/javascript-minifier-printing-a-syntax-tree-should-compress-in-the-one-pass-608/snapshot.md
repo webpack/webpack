@@ -78,24 +78,26 @@ Program[0,176] sourceType="module"
 
 ```
 function r() {
-return null;
+  return null;
 }
 function q() {
-return /a/;
+  return /a/;
 }
 x = r().filepath;
 y = q().source;
 function f(a) {
-var b = g(a);
-var n = {a: a, b: b};
-return n;
+  var b = g(a);
+  var n = { a: a, b: b };
+  return n;
 }
-f(() => {
-if (!1) return; else if (!1) {
-return;
-} else {}
-g();
-});
+f(
+  () => {
+    if (!1) return; else if (!1) {
+      return;
+    } else {}
+    g();
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -108,4 +110,10 @@ function r(){return null}function q(){return/a/}x=r().filepath;y=q().source;func
 
 ```
 function r(){return null}function q(){return/a/}x=r().filepath,y=q().source;function f(a){return{a:a,b:g(a)}}f(()=>{g()});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function r(){return null}function q(){return/a/}x=r().filepath;y=q().source;function f(a){var b=g(a);var n={a:a,b:b};return n}f(()=>{if(!1)return;else if(!1){return}else{}g()})
 ```

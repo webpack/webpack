@@ -7,7 +7,7 @@ close[0,6|2,5] open[6,9|7,8] text[9,10] close[10,14|12,13] end=14
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,14]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[0,6]:expected-doctype-but-got-end-tag warning[0,6]:unexpected-end-tag-be
 
 ```
 <p>x
+```
+
+## prints {"mode":"copy"}: code
+
+```
+</div><p>x</p>
 ```

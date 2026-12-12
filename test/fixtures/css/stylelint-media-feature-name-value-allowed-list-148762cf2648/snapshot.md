@@ -42,3 +42,9 @@ Stylesheet[0,59]
 ```
 @media (400px<min-width<500px) and (min-width<1200px);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (400px < min-width < 500px) and (min-width < 1200px)
+```

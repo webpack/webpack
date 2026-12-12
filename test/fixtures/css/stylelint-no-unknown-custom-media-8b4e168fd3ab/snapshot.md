@@ -31,6 +31,11 @@ error[38,38]:eof-in-qualified-rule
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (--bar), (min-width: 40rem) {
-}
+@media (--bar), (min-width: 40rem) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (--bar), (min-width: 40rem) {};
 ```

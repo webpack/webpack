@@ -24,9 +24,9 @@ Stylesheet[0,30]
 
 ```
 .a {
-display: block;
+  display: block;
 }.a {
-color: red;
+  color: red;
 }
 ```
 
@@ -40,4 +40,10 @@ color: red;
 
 ```
 .a{color:red;display:block}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{display:block}.a{color:red}
 ```

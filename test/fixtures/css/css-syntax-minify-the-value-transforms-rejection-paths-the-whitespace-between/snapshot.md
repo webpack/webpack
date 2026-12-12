@@ -22,7 +22,7 @@ Stylesheet[0,39]
 
 ```
 a {
--webkit-filter: blur(2px) saturate(2);
+  -webkit-filter: blur(2px) saturate(2);
 }
 ```
 
@@ -30,4 +30,10 @@ a {
 
 ```
 a{-webkit-filter:blur(2px)saturate(2)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-filter:blur(2px) saturate(2)}
 ```

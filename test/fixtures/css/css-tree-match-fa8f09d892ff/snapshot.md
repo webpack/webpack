@@ -18,7 +18,7 @@ Stylesheet[0,13]
 
 ```
 a {
-p: 'string';
+  p: 'string';
 }
 ```
 
@@ -26,4 +26,10 @@ p: 'string';
 
 ```
 a{p:"string"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:'string'}
 ```

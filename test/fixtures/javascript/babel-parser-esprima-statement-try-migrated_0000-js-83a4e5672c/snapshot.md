@@ -26,3 +26,10 @@ try {} catch (e) {}
 ```
 try{}catch(e){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { } catch (e) { }
+
+```

@@ -19,11 +19,17 @@ Stylesheet[0,22]
 
 ```
 .foo\\\.bar {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.foo\\\.bar{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .foo\\\.bar{color:red}

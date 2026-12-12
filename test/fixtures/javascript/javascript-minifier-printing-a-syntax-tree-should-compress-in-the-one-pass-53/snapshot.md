@@ -31,9 +31,9 @@ Program[0,40] sourceType="module"
 
 ```
 function f(H) {
-var x;
-x = g();
-H(...x);
+  var x;
+  x = g();
+  H(...x);
 }
 ```
 
@@ -47,4 +47,10 @@ function f(H){var x;x=g();H(...x)}
 
 ```
 function f(x){x(...g())}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(H){ var x; x = g(); H(...x) }
 ```

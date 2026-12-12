@@ -29,9 +29,9 @@ Stylesheet[0,31]
 
 ```
 @supports ((a:b) and c) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
@@ -39,4 +39,10 @@ b: c;
 
 ```
 @supports((a:b) and c){a{b:c}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ((a:b) and c){a{b:c}}
 ```

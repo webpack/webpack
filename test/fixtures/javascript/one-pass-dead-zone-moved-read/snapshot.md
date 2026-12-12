@@ -173,46 +173,46 @@ Program[0,703] sourceType="module"
 const f = () => x;
 const g = () => y;
 function h() {
-return z;
+  return z;
 }
 const x = 2, y = 3, z = 4;
 console.log(x, y, z, f(), g(), h());
 function early() {
-const read = () => value;
-console.log(read());
-const value = 1;
+  const read = () => value;
+  console.log(read());
+  const value = 1;
 }
 try {
-early();
+  early();
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 function inInit() {
-function read() {
-return value;
-}
-const value = read();
-return value;
+  function read() {
+    return value;
+  }
+  const value = read();
+  return value;
 }
 try {
-console.log(inInit());
+  console.log(inInit());
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 function afterCall(run) {
-function read() {
-return value;
-}
-run();
-const value = 5;
-return read();
+  function read() {
+    return value;
+  }
+  run();
+  const value = 5;
+  return read();
 }
 console.log(afterCall(function() {}));
 function passed(value) {
-function read() {
-return value;
-}
-return read();
+  function read() {
+    return value;
+  }
+  return read();
 }
 console.log(passed("Hello"));
 ```
@@ -226,7 +226,7 @@ const f=()=>x;const g=()=>y;function h(){return z}const x=2,y=3,z=4;console.log(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(2,3,4,2,3,4);try{!function(){console.log(value);let value=1}()}catch(e){console.log(e.name)}try{console.log(function(){let value=value;return value}())}catch(e){console.log(e.name)}console.log(function(run){run();let value=5;return value}(function(){})),console.log("Hello");
+console.log(2,3,4,2,3,4);try{console.log(value);let value=1}catch(e){console.log(e.name)}try{console.log(function(){let value=value;return value}())}catch(e){console.log(e.name)}console.log(function(run){run();let value=5;return value}(function(){})),console.log("Hello");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -238,5 +238,62 @@ const f=()=>x,g=()=>y;function h(){return z}const x=2,y=3,z=4;console.log(2,3,4,
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code
 
 ```
-console.log(2,3,4,2,3,4);try{!function(){console.log(n);let n=1}()}catch(n){console.log(n.name)}try{console.log(function(){let n=n;return n}())}catch(n){console.log(n.name)}console.log(function(n){n();let e=5;return e}(function(){})),console.log("Hello");
+console.log(2,3,4,2,3,4);try{console.log(n);let n=1}catch(n){console.log(n.name)}try{console.log(function(){let n=n;return n}())}catch(n){console.log(n.name)}console.log(function(n){n();let e=5;return e}(function(){})),console.log("Hello");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const f = () => x;
+const g = () => y;
+function h() {
+	return z;
+}
+const x = 2,
+	y = 3,
+	z = 4;
+console.log(x, y, z, f(), g(), h());
+
+function early() {
+	const read = () => value;
+	console.log(read());
+	const value = 1;
+}
+try {
+	early();
+} catch (e) {
+	console.log(e.name);
+}
+
+function inInit() {
+	function read() {
+		return value;
+	}
+	const value = read();
+	return value;
+}
+try {
+	console.log(inInit());
+} catch (e) {
+	console.log(e.name);
+}
+
+function afterCall(run) {
+	function read() {
+		return value;
+	}
+	run();
+	const value = 5;
+	return read();
+}
+console.log(afterCall(function () {}));
+
+function passed(value) {
+	function read() {
+		return value;
+	}
+	return read();
+}
+console.log(passed("Hello"));
+
 ```

@@ -18,6 +18,11 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:first-letter {
-}
+a:first-letter {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:first-letter { }
 ```

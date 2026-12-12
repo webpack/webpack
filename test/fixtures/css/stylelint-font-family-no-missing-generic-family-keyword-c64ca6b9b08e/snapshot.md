@@ -19,7 +19,7 @@ Stylesheet[0,17]
 
 ```
 a {
-font: menu;
+  font: menu;
 }
 ```
 
@@ -27,4 +27,10 @@ font: menu;
 
 ```
 a{font:menu}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: menu; }
 ```

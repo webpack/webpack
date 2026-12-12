@@ -27,9 +27,9 @@ Stylesheet[0,54]
 
 ```
 @media (max-width: 960px) {
-body {
-font-size: 13px;
-}
+  body {
+    font-size: 13px;
+  }
 }
 ```
 
@@ -37,4 +37,10 @@ font-size: 13px;
 
 ```
 @media (width<=960px){body{font-size:13px}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (max-width: 960px) { body { font-size: 13px } }
 ```

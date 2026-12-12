@@ -26,9 +26,9 @@ Program[0,34] sourceType="module"
 
 ```
 function f() {
-g();
-"a" + "b";
-return h;
+  g();
+  "a" + "b";
+  return h;
 }
 ```
 
@@ -42,4 +42,10 @@ function f(){g();"a"+"b";return h}
 
 ```
 function f(){g();"ab";return h}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){g();"a"+"b";return h}
 ```

@@ -39,9 +39,9 @@ Program[0,96] sourceType="module"
 
 ```
 function f() {
-var value = true;
-middle();
-return value.toString();
+  var value = true;
+  middle();
+  return value.toString();
 }
 function middle() {}
 console.log(f());
@@ -51,4 +51,10 @@ console.log(f());
 
 ```
 function f(){var value=true;middle();return value.toString()}function middle(){}console.log(f());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var value=true;middle();return value.toString()}function middle(){}console.log(f())
 ```

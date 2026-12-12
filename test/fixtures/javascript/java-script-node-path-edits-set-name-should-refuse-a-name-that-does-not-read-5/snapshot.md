@@ -21,11 +21,17 @@ Program[0,24] sourceType="module"
 
 ```
 function f() {
-new.target;
+  new.target;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(){new.target}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(){new.target}

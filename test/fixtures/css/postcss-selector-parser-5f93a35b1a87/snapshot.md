@@ -23,7 +23,7 @@ Stylesheet[0,26]
 
 ```
 a:not(h2) {
-color: red;
+  color: red;
 }
 ```
 
@@ -31,4 +31,10 @@ color: red;
 
 ```
 a:not(h2){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not(   h2   ){color:red}
 ```

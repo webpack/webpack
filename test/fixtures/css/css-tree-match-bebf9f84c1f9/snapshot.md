@@ -23,7 +23,7 @@ Stylesheet[0,18]
 
 ```
 a {
-p: CALC(1% + 2%);
+  p: CALC(1% + 2%);
 }
 ```
 
@@ -31,4 +31,10 @@ p: CALC(1% + 2%);
 
 ```
 a{p:3%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:CALC(1% + 2%)}
 ```

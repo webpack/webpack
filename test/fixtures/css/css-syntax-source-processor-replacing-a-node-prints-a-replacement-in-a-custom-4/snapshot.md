@@ -26,7 +26,7 @@ error[16,16]:eof-in-string
 
 ```
 a {
---x: #f00 "open";
+  --x: #f00 "open";
 }
 ```
 
@@ -46,4 +46,10 @@ a{--x:blue "open
 
 ```
 Hash[6,10] !replace
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:#f00 "open
 ```

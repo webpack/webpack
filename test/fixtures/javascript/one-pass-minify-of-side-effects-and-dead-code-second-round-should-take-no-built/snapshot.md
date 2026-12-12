@@ -50,11 +50,12 @@ Program[0,92] sourceType="module"
 
 ```
 var g = globalThis;
-g.RegExp = class {
-constructor(p) {
-this.p = p;
-}
-};
+g.RegExp =
+  class {
+    constructor(p) {
+      this.p = p;
+    }
+  };
 console.log(new RegExp("a" + g.x).p);
 ```
 
@@ -68,4 +69,10 @@ var g=globalThis;g.RegExp=class{constructor(p){this.p=p}};console.log(new RegExp
 
 ```
 var g=globalThis;g.RegExp=class{constructor(p){this.p=p}},console.log(new RegExp("a"+g.x).p);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var g=globalThis;g.RegExp=class{constructor(p){this.p=p}};console.log(new RegExp("a"+g.x).p)
 ```

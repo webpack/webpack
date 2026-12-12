@@ -15,3 +15,9 @@ Stylesheet[0,48]
 ```
 warning[18,19]:newline-in-string error[48,48]:eof-in-string error[48,48]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a[title=\"irregular\fwhitespace\"] { color: pink; }"
+```

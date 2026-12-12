@@ -22,9 +22,9 @@ Stylesheet[11,42]
 
 ```
 /*! keep */a {
-b: c;
+  b: c;
 }d {
-e: f;
+  e: f;
 }
 ```
 
@@ -32,4 +32,10 @@ e: f;
 
 ```
 /*! keep */a{b:c}d{e:f}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! keep */a{b:c}/* foo */d{e:f}/* drop */
 ```

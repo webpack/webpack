@@ -20,8 +20,8 @@ Stylesheet[0,52]
 
 ```
 a {
---custom-prop: value;
---custom-prop2: value;
+  --custom-prop: value;
+  --custom-prop2: value;
 }
 ```
 
@@ -29,4 +29,13 @@ a {
 
 ```
 a{--custom-prop:value;--custom-prop2:value}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{
+
+ --custom-prop: value; 
+ --custom-prop2: value;}
 ```

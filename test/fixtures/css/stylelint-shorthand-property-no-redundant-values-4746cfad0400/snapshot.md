@@ -23,7 +23,7 @@ Stylesheet[0,52]
 
 ```
 a {
-border-color: #FFFFFF transparent transparent;
+  border-color: #FFFFFF transparent transparent;
 }
 ```
 
@@ -31,4 +31,10 @@ border-color: #FFFFFF transparent transparent;
 
 ```
 a{border-color:#fff#0000#0000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-color: #FFFFFF transparent transparent; }
 ```

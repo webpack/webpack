@@ -29,7 +29,7 @@ Program[0,40] sourceType="module"
 
 ```
 a ? b ? async(x) : c => {
-let x;
+  let x;
 } : e;
 ```
 
@@ -37,4 +37,11 @@ let x;
 
 ```
 a?b?async(x):c=>{let x}:e;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? b ? async(x) : c => { let x; } : e;
+
 ```

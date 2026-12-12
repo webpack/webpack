@@ -22,9 +22,9 @@ Stylesheet[0,38]
 
 ```
 a {
-grid-row: 1;
-grid-row: 2;
-grid-column: 1;
+  grid-row: 1;
+  grid-row: 2;
+  grid-column: 1;
 }
 ```
 
@@ -32,4 +32,10 @@ grid-column: 1;
 
 ```
 a{grid-area:2/1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-row:1;grid-row:2;grid-column:1}
 ```

@@ -25,9 +25,9 @@ Program[0,61] sourceType="module"
 
 ```
 class Hotel {
-async #evil() {
-await notReally();
-}
+  async #evil() {
+    await notReally();
+  }
 }
 ```
 
@@ -35,4 +35,15 @@ await notReally();
 
 ```
 class Hotel{async#evil(){await notReally()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Hotel {
+  async #evil() {
+    await notReally();
+  }
+}
+
 ```

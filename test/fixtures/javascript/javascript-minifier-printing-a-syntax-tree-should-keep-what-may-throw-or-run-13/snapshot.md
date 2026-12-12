@@ -30,10 +30,10 @@ Program[0,88] sourceType="module"
 
 ```
 async function* g() {
-return undefined;
+  return undefined;
 }
 async function h() {
-return void 0;
+  return void 0;
 }
 t(g, h);
 ```
@@ -48,4 +48,10 @@ async function*g(){return undefined}async function h(){return void 0}t(g,h);
 
 ```
 async function*g(){return void 0}async function h(){}t(g,h);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function* g() { return undefined; } async function h() { return void 0; } t(g, h);
 ```

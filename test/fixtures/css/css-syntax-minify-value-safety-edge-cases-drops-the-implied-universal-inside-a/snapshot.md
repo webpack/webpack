@@ -23,7 +23,7 @@ Stylesheet[0,15]
 
 ```
 a:not(*.g) {
-b: c;
+  b: c;
 }
 ```
 
@@ -31,4 +31,10 @@ b: c;
 
 ```
 a:not(.g){b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not(*.g){b:c}
 ```

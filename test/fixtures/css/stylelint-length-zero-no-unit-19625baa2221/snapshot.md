@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-lIne-hEight: 0px;
+  lIne-hEight: 0px;
 }
 ```
 
@@ -27,4 +27,10 @@ lIne-hEight: 0px;
 
 ```
 a{line-height:0px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { lIne-hEight: 0px; }
 ```

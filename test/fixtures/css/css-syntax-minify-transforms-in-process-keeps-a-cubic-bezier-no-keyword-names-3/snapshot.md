@@ -25,11 +25,17 @@ Stylesheet[0,51]
 
 ```
 a {
-transition-timing-function: cubic-bezier(0,0,1,x);
+  transition-timing-function: cubic-bezier(0,0,1,x);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transition-timing-function:cubic-bezier(0,0,1,x)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transition-timing-function:cubic-bezier(0,0,1,x)}

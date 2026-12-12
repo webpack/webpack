@@ -22,7 +22,12 @@ Stylesheet[0,22]
 
 ```
 #id {
-&.class-two {
+  &.class-two {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+#id { &.class-two {} }
 ```

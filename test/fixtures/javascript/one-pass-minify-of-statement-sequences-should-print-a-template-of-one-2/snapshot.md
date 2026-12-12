@@ -44,3 +44,9 @@ var x=1,a=`${x}`;console.log(a);
 ```
 var x=1,a=`${x}`;console.log(a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x=1,a=`${x}`;console.log(a)
+```

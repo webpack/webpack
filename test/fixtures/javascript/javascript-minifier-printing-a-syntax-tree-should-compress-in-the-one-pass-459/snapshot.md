@@ -23,10 +23,10 @@ Program[0,42] sourceType="module"
 
 ```
 function f() {
-switch (g()) {
-case 2:
-debugger;
-}
+  switch (g()) {
+    case 2:
+    debugger;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ function f(){switch(g()){case 2:debugger}}
 
 ```
 function f(){if(g()===2){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(g()){case 2:debugger}}
 ```

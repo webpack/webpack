@@ -265,63 +265,63 @@ Stylesheet[134,1457]
 
 ```
 .c1 {
---l: 90%;
---l: 96%;
+  --l: 90%;
+  --l: 96%;
 }.c2 {
---l: 90% !important;
---l: 96%;
+  --l: 90% !important;
+  --l: 96%;
 }.c3 {
---L: 1;
---l: 2;
+  --L: 1;
+  --l: 2;
 }.t1 {
-translate: -3rem 0;
+  translate: -3rem 0;
 }.t2 {
-translate: 1px 2px 0;
+  translate: 1px 2px 0;
 }.t3 {
-translate: 10% 0%;
+  translate: 10% 0%;
 }.t4 {
-scale: 2 2;
+  scale: 2 2;
 }.t5 {
-scale: 2 3 1;
+  scale: 2 3 1;
 }.p1 {
-background-image: linear-gradient(red, red), linear-gradient(blue, blue);
-background-position: 10% 73%, 90% 50%;
+  background-image: linear-gradient(red, red), linear-gradient(blue, blue);
+  background-position: 10% 73%, 90% 50%;
 }.p2 {
-background-image: linear-gradient(red, red), linear-gradient(blue, blue);
-background-position: top, bottom center;
+  background-image: linear-gradient(red, red), linear-gradient(blue, blue);
+  background-position: top, bottom center;
 }.s1 {
-stroke-dasharray: 1px, 200px;
+  stroke-dasharray: 1px, 200px;
 }.s2 {
-stroke-width: 2px;
+  stroke-width: 2px;
 }.s3 {
-stroke-dashoffset: -124px;
+  stroke-dashoffset: -124px;
 }.s4 {
-stroke-width: 2em;
+  stroke-width: 2em;
 }.g1 {
-display: grid;
-grid-column: 1 / 3;
-grid-row: 2 / 4;
+  display: grid;
+  grid-column: 1 / 3;
+  grid-row: 2 / 4;
 }.g2 {
-grid-row: a;
-grid-column: a;
+  grid-row: a;
+  grid-column: a;
 }.g3 {
-grid-row: a / b;
-grid-column: c;
+  grid-row: a / b;
+  grid-column: c;
 }.g4 {
-grid-row: span 2;
-grid-column: 1 / -1;
+  grid-row: span 2;
+  grid-column: 1 / -1;
 }.g5 {
-grid-row: 1 / 2 !important;
-grid-column: 3 / 4;
+  grid-row: 1 / 2 !important;
+  grid-column: 3 / 4;
 }.g6 {
-grid-row: --x / auto;
-grid-column: 1;
+  grid-row: --x / auto;
+  grid-column: 1;
 }.g7 {
-grid-row: span a;
-grid-column: span 2 / 3;
+  grid-row: span a;
+  grid-column: span 2 / 3;
 }.g8 {
-grid-row: 1 2;
-grid-column: 1;
+  grid-row: 1 2;
+  grid-column: 1;
 }
 ```
 
@@ -329,4 +329,50 @@ grid-column: 1;
 
 ```
 .c1{--l:96%}.c2{--l:90%!important;--l:96%}.c3{--L:1;--l:2}.t1{translate:-3rem}.t2{translate:1px 2px}.t3{translate:10%0%}.t4{scale:2}.t5{scale:2 3}.p1{background-image:linear-gradient(red,red),linear-gradient(blue,blue);background-position:10%73%,90%}.p2{background-image:linear-gradient(red,red),linear-gradient(blue,blue);background-position:top,bottom}.s1{stroke-dasharray:1,200}.s2{stroke-width:2}.s3{stroke-dashoffset:-124}.s4{stroke-width:2em}.g1{grid-area:2/1/4/3;display:grid}.g2{grid-area:a}.g3{grid-area:a/c/b}.g4{grid-area:span 2/1/auto/-1}.g5{grid-row:1/2!important;grid-column:3/4}.g6{grid-area:--x/1/auto}.g7{grid-area:span a/span 2/auto/3}.g8{grid-row:1 2;grid-column:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* Each rewrite below leaves every computed value as it was, which the
+   equivalence suite checks in Chromium, Firefox and WebKit. */
+
+/* A custom property written again: the earlier one is never read */
+.c1 { --l: 90%; --l: 96% }
+.c2 { --l: 90% !important; --l: 96% }
+.c3 { --L: 1; --l: 2 }
+
+/* translate: an omitted axis is 0; scale: an omitted y repeats x, z is 1 */
+.t1 { translate: -3rem 0 }
+.t2 { translate: 1px 2px 0 }
+.t3 { translate: 10% 0% }
+.t4 { scale: 2 2 }
+.t5 { scale: 2 3 1 }
+
+/* <position>: the centre an omitted second value means, in each layer */
+.p1 {
+	background-image: linear-gradient(red, red), linear-gradient(blue, blue);
+	background-position: 10% 73%, 90% 50%;
+}
+.p2 {
+	background-image: linear-gradient(red, red), linear-gradient(blue, blue);
+	background-position: top, bottom center;
+}
+
+/* SVG stroke lengths: a bare number is user units, which are px */
+.s1 { stroke-dasharray: 1px, 200px }
+.s2 { stroke-width: 2px }
+.s3 { stroke-dashoffset: -124px }
+.s4 { stroke-width: 2em }
+
+/* grid-row and grid-column: one grid-area, omitting what an omission means */
+.g1 { display: grid; grid-column: 1 / 3; grid-row: 2 / 4 }
+.g2 { grid-row: a; grid-column: a }
+.g3 { grid-row: a / b; grid-column: c }
+.g4 { grid-row: span 2; grid-column: 1 / -1 }
+.g5 { grid-row: 1 / 2 !important; grid-column: 3 / 4 }
+.g6 { grid-row: --x / auto; grid-column: 1 }
+.g7 { grid-row: span a; grid-column: span 2 / 3 }
+.g8 { grid-row: 1 2; grid-column: 1 }
+
 ```

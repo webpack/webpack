@@ -29,13 +29,23 @@ Program[0,72] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const value = function(r) {
-return -r;
-}(1 && globalThis.a);
+export const value =
+  function(r) {
+    return -r;
+  }(1 && globalThis.a);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 export const value=function(r){return-r}(1&&globalThis.a);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export const value = (function (r) {
+	return -r;
+})(1 && globalThis.a);
+
 ```

@@ -23,13 +23,19 @@ Stylesheet[0,34]
 
 ```
 .a {
-color: red;
-grid-area: a\;b;
-top: 0;
+  color: red;
+  grid-area: a\;b;
+  top: 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{color:red;grid-area:a\;b;top:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{color:red;grid-area:a\;b;top:0}

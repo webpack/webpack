@@ -21,7 +21,7 @@ Program[0,31] sourceType="module"
 
 ```
 function hello(a) {
-sayHi();
+  sayHi();
 }
 ```
 
@@ -29,4 +29,11 @@ sayHi();
 
 ```
 function hello(a){sayHi()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function hello(a) { sayHi(); }
+
 ```

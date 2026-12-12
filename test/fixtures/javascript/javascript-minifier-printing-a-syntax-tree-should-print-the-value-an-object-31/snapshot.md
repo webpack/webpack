@@ -30,7 +30,7 @@ Program[0,46] sourceType="module"
 
 ```
 function f(x, g) {
-return [ {__proto__: {p: 1}}.p ];
+  return [{ __proto__: { p: 1 } }.p];
 }
 ```
 
@@ -44,4 +44,10 @@ function f(x,g){return[{__proto__:{p:1}}.p]}
 
 ```
 function f(x,g){return[{__proto__:{p:1}}.p]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[({__proto__:{p:1}}).p]}
 ```

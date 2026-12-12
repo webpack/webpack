@@ -21,7 +21,7 @@ Stylesheet[0,35]
 
 ```
 a {
-grid-area: span somegridarea;
+  grid-area: span somegridarea;
 }
 ```
 
@@ -29,4 +29,10 @@ grid-area: span somegridarea;
 
 ```
 a{grid-area:span somegridarea}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-area: span somegridarea; }
 ```

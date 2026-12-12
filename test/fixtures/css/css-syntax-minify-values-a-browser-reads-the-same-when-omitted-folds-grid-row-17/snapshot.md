@@ -22,12 +22,18 @@ Stylesheet[0,35]
 
 ```
 a {
-grid-row: span auto;
-grid-column: 1;
+  grid-row: span auto;
+  grid-column: 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-row:span auto;grid-column:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-row:span auto;grid-column:1}

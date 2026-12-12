@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 a {
-mask-repeat: round round;
+  mask-repeat: round round;
 }
 ```
 
@@ -28,4 +28,10 @@ mask-repeat: round round;
 
 ```
 a{mask-repeat:round}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{mask-repeat:round round}
 ```

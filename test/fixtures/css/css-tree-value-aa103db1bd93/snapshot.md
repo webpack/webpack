@@ -18,11 +18,17 @@ Stylesheet[0,12]
 
 ```
 a {
-p: #abc123;
+  p: #abc123;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:#abc123}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:#abc123}

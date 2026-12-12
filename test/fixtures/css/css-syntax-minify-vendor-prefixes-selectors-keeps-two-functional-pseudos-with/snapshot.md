@@ -26,9 +26,9 @@ Stylesheet[0,41]
 
 ```
 :dir(rtl) {
-color: red;
+  color: red;
 }:dir(ltr) {
-color: blue;
+  color: blue;
 }
 ```
 
@@ -42,4 +42,10 @@ color: blue;
 
 ```
 :-moz-dir(rtl){color:red}:dir(rtl){color:red}:-moz-dir(ltr){color:blue}:dir(ltr){color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:dir(rtl){color:red}:dir(ltr){color:blue}
 ```

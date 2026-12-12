@@ -24,9 +24,9 @@ Program[0,33] sourceType="module"
 
 ```
 class A {
-* g() {
-yield /re/g;
-}
+  * g() {
+    yield /re/g;
+  }
 }
 ```
 
@@ -34,4 +34,10 @@ yield /re/g;
 
 ```
 class A{*g(){yield/re/g}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { *g() { yield /re/g; } }
 ```

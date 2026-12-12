@@ -7,7 +7,7 @@ open[0,6|1,5] error[13,13]:eof-in-processing-instruction comment[6,13|7,13|6,7]<
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,13]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,13] name="body" name[1,5] content[6,13] startTag[0,6]
@@ -23,4 +23,10 @@ warning[0,6]:expected-doctype-but-got-start-tag error[13,13]:eof-in-processing-i
 
 ```
 <body></body>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><?start
 ```

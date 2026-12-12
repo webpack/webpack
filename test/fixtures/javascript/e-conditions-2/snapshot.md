@@ -101,11 +101,11 @@ f(y ? 0 : 1);
 x = a || b ? 0 : 1;
 x ? a = 0 : a = 1;
 function g(a, b) {
-a ? b = 0 : b = 1;
-return b;
+  a ? b = 0 : b = 1;
+  return b;
 }
 function h(o, t) {
-t ? o.b = 0 : o.b = 1;
+  t ? o.b = 0 : o.b = 1;
 }
 ```
 
@@ -119,4 +119,23 @@ x=y?0:1;x=!y?1:0;x=y?1:0;f(y?0:1);x=a||b?0:1;x?a=0:a=1;function g(a,b){a?b=0:b=1
 
 ```
 x=+!y,x=+!y,x=y?1:0,f(y?0:1),a=(x=a||b?0:1)?0:1;function g(a,b){return b=+!a,b}function h(o,t){o.b=+!t}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = y ? 0 : 1;
+x = !y ? 1 : 0;
+x = y ? 1 : 0;
+f(y ? 0 : 1);
+x = (a || b) ? 0 : 1;
+x ? a = 0 : a = 1;
+function g(a, b) {
+	a ? b = 0 : b = 1;
+	return b;
+}
+function h(o, t) {
+	t ? o.b = 0 : o.b = 1;
+}
+
 ```

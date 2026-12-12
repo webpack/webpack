@@ -22,7 +22,7 @@ Stylesheet[0,27]
 
 ```
 a {
-x: calc(sin(30deg)*100px);
+  x: calc(sin(30deg)*100px);
 }
 ```
 
@@ -30,4 +30,10 @@ x: calc(sin(30deg)*100px);
 
 ```
 a{x:50px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(sin(30deg)*100px)}
 ```

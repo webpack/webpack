@@ -22,7 +22,7 @@ Stylesheet[0,15]
 
 ```
 :is(div).a {
-x: 1;
+  x: 1;
 }
 ```
 
@@ -30,4 +30,10 @@ x: 1;
 
 ```
 div.a{x:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(div).a{x:1}
 ```

@@ -28,3 +28,10 @@ Program[0,10] sourceType="script"
       callee: Identifier[0,5] name="await"
       arguments: Literal[6,7] value=1 raw="1"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+await(1);
+
+```

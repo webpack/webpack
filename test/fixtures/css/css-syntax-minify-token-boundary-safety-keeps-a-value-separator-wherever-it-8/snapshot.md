@@ -21,7 +21,7 @@ Stylesheet[0,23]
 
 ```
 a {
-margin: var(--y) .5em;
+  margin: var(--y) .5em;
 }
 ```
 
@@ -29,4 +29,10 @@ margin: var(--y) .5em;
 
 ```
 a{margin:var(--y).5em}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin:var(--y) .5em}
 ```

@@ -27,15 +27,21 @@ Stylesheet[0,30]
 
 ```
 .b {
-color: red;
+  color: red;
 }.a {
-.b {
-color: red;
-}
+  .b {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.b{color:red}.a{.b{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .b{color:red}.a{.b{color:red}}

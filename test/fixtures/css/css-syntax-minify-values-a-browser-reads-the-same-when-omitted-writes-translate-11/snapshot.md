@@ -25,7 +25,7 @@ Stylesheet[0,29]
 
 ```
 a {
-translate: calc(1px + 1%) 0;
+  translate: calc(1px + 1%) 0;
 }
 ```
 
@@ -33,4 +33,10 @@ translate: calc(1px + 1%) 0;
 
 ```
 a{translate:calc(1px + 1%)0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{translate:calc(1px + 1%) 0}
 ```

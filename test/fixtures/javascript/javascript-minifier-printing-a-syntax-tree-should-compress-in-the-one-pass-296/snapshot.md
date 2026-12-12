@@ -38,9 +38,9 @@ Program[0,61] sourceType="module"
 
 ```
 function g(s) {
-return !function(s) {
-return s.a && s.b;
-}(s) ? a() : b();
+  return !function(s) {
+    return s.a && s.b;
+  }(s) ? a() : b();
 }
 ```
 
@@ -54,4 +54,10 @@ function g(s){return!function(s){return s.a&&s.b}(s)?a():b()}
 
 ```
 function g(n){return n.a&&n.b?b():a()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(s){return!function(s){return s.a&&s.b}(s)?a():b()}
 ```

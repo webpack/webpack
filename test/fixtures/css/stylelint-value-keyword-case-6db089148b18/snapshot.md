@@ -19,7 +19,7 @@ Stylesheet[0,36]
 
 ```
 a {
-text-rendering: OptimizeSpeed;
+  text-rendering: OptimizeSpeed;
 }
 ```
 
@@ -27,4 +27,10 @@ text-rendering: OptimizeSpeed;
 
 ```
 a{text-rendering:optimizespeed}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-rendering: OptimizeSpeed; }
 ```

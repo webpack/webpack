@@ -33,7 +33,7 @@ Stylesheet[0,68]
 
 ```
 a {
-animation: 3s EASE-IN 1s 2 REVERSE BOTH PAUSED animation-name;
+  animation: 3s EASE-IN 1s 2 REVERSE BOTH PAUSED animation-name;
 }
 ```
 
@@ -41,4 +41,10 @@ animation: 3s EASE-IN 1s 2 REVERSE BOTH PAUSED animation-name;
 
 ```
 a{animation:3s EASE-IN 1s 2 REVERSE BOTH PAUSED animation-name}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: 3s EASE-IN 1s 2 REVERSE BOTH PAUSED animation-name; }
 ```

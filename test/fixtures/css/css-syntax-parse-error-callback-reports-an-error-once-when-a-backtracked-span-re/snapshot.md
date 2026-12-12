@@ -28,8 +28,14 @@ warning[7,8]:newline-in-string
 
 ```
 .x {
-a:"q
- {
+  a:"q
+ {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.x{a:"q
+{}}
 ```

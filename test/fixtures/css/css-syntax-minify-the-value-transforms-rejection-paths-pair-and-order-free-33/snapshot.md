@@ -20,8 +20,8 @@ Stylesheet[0,40]
 
 ```
 a {
-align-items: RIGHT;
-justify-items: RIGHT;
+  align-items: RIGHT;
+  justify-items: RIGHT;
 }
 ```
 
@@ -29,4 +29,10 @@ justify-items: RIGHT;
 
 ```
 a{align-items:right;justify-items:right}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{align-items:RIGHT;justify-items:RIGHT}
 ```

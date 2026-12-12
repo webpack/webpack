@@ -23,12 +23,14 @@ Program[0,30] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-#x;
-static {
-#x in null;
-}
-});
+(
+  class {
+    #x;
+    static {
+      #x in null;
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -41,4 +43,10 @@ static {
 
 ```
 (class{#x;static{#x in null}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{#x;static{#x in null}})
 ```

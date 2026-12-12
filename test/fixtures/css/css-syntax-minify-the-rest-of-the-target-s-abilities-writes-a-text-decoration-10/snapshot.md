@@ -20,7 +20,7 @@ Stylesheet[0,36]
 
 ```
 a {
-text-decoration: underline inherit;
+  text-decoration: underline inherit;
 }
 ```
 
@@ -31,6 +31,12 @@ a{text-decoration:underline inherit}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
+
+```
+a{text-decoration:underline inherit}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{text-decoration:underline inherit}

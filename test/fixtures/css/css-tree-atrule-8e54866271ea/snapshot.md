@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 @page :left {
-margin: 5cm;
+  margin: 5cm;
 }
 ```
 
@@ -29,4 +29,10 @@ margin: 5cm;
 
 ```
 @page :left{margin:5cm}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page :left { margin: 5cm; }
 ```

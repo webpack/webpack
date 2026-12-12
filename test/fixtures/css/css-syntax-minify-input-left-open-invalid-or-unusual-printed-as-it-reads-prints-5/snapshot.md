@@ -23,10 +23,8 @@ Stylesheet[0,24]
 
 ```
 .p {
-@layer l {
-}
-@layer l {
-}
+  @layer l {}
+  @layer l {}
 }
 ```
 
@@ -34,4 +32,10 @@ Stylesheet[0,24]
 
 ```
 .p{@layer l{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@layer l{}@layer l{}}
 ```

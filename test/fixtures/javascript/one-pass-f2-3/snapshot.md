@@ -129,39 +129,39 @@ Program[0,378] sourceType="module"
 ```
 new class {};
 new class {
-m() {}
-#p() {}
-static s=1;
-a=1;
-constructor(x) {}
+  m() {}
+  #p() {}
+  static s=1;
+  a=1;
+  constructor(x) {}
 }(1, 2);
 new class {
-[k()]() {}
+  [k()]() {}
 };
 new class {
-a=g();
+  a=g();
 };
 new class {
-a=this.b;
-get b() {
-return g();
-}
+  a=this.b;
+  get b() {
+    return g();
+  }
 };
 new class {
-a=() => super.x;
+  a=() => super.x;
 };
 new class {
-static {
-g();
-}
+  static {
+    g();
+  }
 };
 new class {
-constructor() {
-g();
-}
+  constructor() {
+    g();
+  }
 };
 new class {
-constructor(x = g()) {}
+  constructor(x = g()) {}
 };
 new class extends Base {};
 new class {}(g());
@@ -177,4 +177,21 @@ new class{};new class{m(){}#p(){}static s=1;a=1;constructor(x){}}(1,2);new class
 
 ```
 new class{[k()](){}},new class{a=g()},new class{a=this.b;get b(){return g()}},new class{a=()=>super.x},new class{static{g()}},new class{constructor(){g()}},new class{constructor(x=g()){}},new class extends Base{},new class{}(g());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+new class {};
+new class { m() {} #p() {} static s = 1; a = 1; constructor(x) {} }(1, 2);
+new class { [k()]() {} };
+new class { a = g(); };
+new class { a = this.b; get b() { return g(); } };
+new class { a = () => super.x; };
+new class { static { g(); } };
+new class { constructor() { g(); } };
+new class { constructor(x = g()) {} };
+new class extends Base {};
+new class {}(g());
+
 ```

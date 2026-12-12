@@ -18,7 +18,7 @@ Stylesheet[0,24]
 
 ```
 a {
-text-size-adjust: none;
+  text-size-adjust: none;
 }
 ```
 
@@ -35,6 +35,12 @@ a{-moz-text-size-adjust:none;text-size-adjust:none}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["firefox 13"]}}: code
+
+```
+a{text-size-adjust:none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{text-size-adjust:none}

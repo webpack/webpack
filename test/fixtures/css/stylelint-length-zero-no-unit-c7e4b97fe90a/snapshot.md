@@ -23,7 +23,7 @@ Stylesheet[0,30]
 
 ```
 a {
-margin: var(--foo, 0px);
+  margin: var(--foo, 0px);
 }
 ```
 
@@ -31,4 +31,10 @@ margin: var(--foo, 0px);
 
 ```
 a{margin:var(--foo,0px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: var(--foo, 0px); }
 ```

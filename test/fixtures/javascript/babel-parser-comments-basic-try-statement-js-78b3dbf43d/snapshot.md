@@ -22,7 +22,7 @@ Program[0,154] sourceType="module"
 
 ```
 try {
-throw "no";
+  throw "no";
 } catch (e) {} finally {}
 ```
 
@@ -30,4 +30,14 @@ throw "no";
 
 ```
 try{throw"no"}catch(e){}finally{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*1*/ try /*2*/ {
+    /*3*/ throw /*4*/ "no" /*5*/;
+/*6*/} /*7*/ catch /*8*/ ( /*9*/ e /*10*/ ) /*11*/ { /*12*/
+} /*13*/ finally /*14*/ { /*15*/ } /*16*/
+
 ```

@@ -24,11 +24,18 @@ Program[0,82] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export { default } from "foo.json"with{type: "json",hasOwnProperty: "true"};
+export { default } from "foo.json"with{ type: "json", hasOwnProperty: "true" };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 export{default}from"foo.json"with{type:"json",hasOwnProperty:"true"};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export { default } from "foo.json" with { type: "json", hasOwnProperty: "true" };
+
 ```

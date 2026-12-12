@@ -23,10 +23,10 @@ Stylesheet[0,44]
 
 ```
 a {
-color: pink;
-@media {
-color: orange;
-}
+  color: pink;
+  @media {
+    color: orange;
+  }
 }
 ```
 
@@ -34,4 +34,10 @@ color: orange;
 
 ```
 a{color:pink;@media{color:orange}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: pink; @media { color: orange; } }
 ```

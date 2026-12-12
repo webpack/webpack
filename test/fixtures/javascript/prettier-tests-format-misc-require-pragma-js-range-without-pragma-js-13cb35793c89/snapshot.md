@@ -25,3 +25,10 @@ var test = true;
 ```
 var test=true;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var test = true
+
+```

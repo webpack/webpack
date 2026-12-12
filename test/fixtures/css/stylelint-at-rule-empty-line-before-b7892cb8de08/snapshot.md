@@ -22,13 +22,23 @@ Stylesheet[0,66]
 
 ```
 @else {
-color: pink;
-}@if true {
-}
+  color: pink;
+}@if true {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @else{color:pink}@if true{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @else {
+        color: pink;
+      }
+      @if true {}
+    
 ```

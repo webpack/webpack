@@ -74,11 +74,11 @@ Program[0,179] sourceType="module"
 ```
 var c = 5;
 function run(k) {
-function f() {}
-return function() {
-k && f({a: (c = k, 0)});
-k || f([ c = -k ]);
-};
+  function f() {}
+  return function() {
+    k && f({ a: (c = k, 0) });
+    k || f([c = -k]);
+  };
 }
 run(0)();
 console.log(c);
@@ -102,4 +102,22 @@ var c=5;function run(k){function f(){}return function(){k&&(c=k),k||(c=-k)}}run(
 
 ```
 var c=5;function run(n){function o(){}return function(){n&&(c=n),n||(c=-n)}}run(0)(),console.log(c),run(2)(),console.log(c);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var c = 5;
+function run(k) {
+	function f() {}
+	return function () {
+		k && f({ a: ((c = k), 0) });
+		k || f([(c = -k)]);
+	};
+}
+run(0)();
+console.log(c);
+run(2)();
+console.log(c);
+
 ```

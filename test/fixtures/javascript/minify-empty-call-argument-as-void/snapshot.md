@@ -232,9 +232,9 @@ Program[0,781] sourceType="module"
 
 ```
 var use = console.log;
-var a = {b: 1}, b = 2, s = "x", y = "y";
+var a = { b: 1 }, b = 2, s = "x", y = "y";
 function f() {
-return [ 3 ];
+  return [3];
 }
 function x() {}
 use((() => {})(a.b));
@@ -253,14 +253,14 @@ use((() => {})("b" in a));
 use((() => {})(b * b));
 use((() => {})(/x/.test(s)));
 function g() {
-return (() => {})(`${a}`);
+  return (() => {})(`${a}`);
 }
 function h() {
-if (a) return (() => {})(/x/.test(s));
-return 1;
+  if (a) return (() => {})(/x/.test(s));
+  return 1;
 }
 function k() {
-var v = (() => {})(f());
+  var v = (() => {})(f());
 }
 use(g(), h(), k());
 ```
@@ -275,4 +275,35 @@ var use=console.log;var a={b:1},b=2,s="x",y="y";function f(){return[3]}function 
 
 ```
 var use=console.log,a={b:1},b=2,s="x",y="y";function f(){return[3]}function x(){}use(void a.b),use(void 0),use(void 0),use(void-a),use(void b++),use(void!f()),use(void(f()!=b)),use(void~a),use(void 0),use(void f()[0]),use(void f()?.b),use(void(f()?b:s)),use(void("b"in a)),use(void 0),use((/x/.test(s),void 0));function g(){`${a}`}function h(){return a?(/x/.test(s),void 0):1}function k(){f()}use(g(),h(),k());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// An empty call's lone argument prints as `void`'s operand, parenthesized
+// only where it binds looser than a unary operand.
+var use = console.log;
+var a = { b: 1 }, b = 2, s = "x", y = "y";
+function f() { return [3]; }
+function x() {}
+use((() => {})(a.b));
+use((() => {})(a + b));
+use((() => {})(a, b));
+use((() => {})(-a));
+use((() => {})(b++));
+use((() => {})(!f()));
+use((() => {})(f() != b));
+use((() => {})(~a));
+use((() => {})('x' + y));
+use((() => {})(f(x)[0]));
+use((() => {})(f()?.b));
+use((() => {})(f() ? b : s));
+use((() => {})("b" in a));
+use((() => {})(b * b));
+use((() => {})(/x/.test(s)));
+function g() { return (() => {})(`${a}`); }
+function h() { if (a) return (() => {})(/x/.test(s)); return 1; }
+function k() { var v = (() => {})(f()); }
+use(g(), h(), k());
+
 ```

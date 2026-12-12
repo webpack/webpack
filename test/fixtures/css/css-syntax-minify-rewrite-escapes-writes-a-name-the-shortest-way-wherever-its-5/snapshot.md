@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 a {
-width: \31 x(1px);
+  width: \31 x(1px);
 }
 ```
 
@@ -33,4 +33,10 @@ a{width:\31x(1px)}
 
 ```
 a{width:\31x(1px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:\31 x(1px)}
 ```

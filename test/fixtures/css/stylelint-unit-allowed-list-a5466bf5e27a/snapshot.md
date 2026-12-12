@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 a {
-background-url: uRl(10vmin);
+  background-url: uRl(10vmin);
 }
 ```
 
@@ -27,4 +27,10 @@ background-url: uRl(10vmin);
 
 ```
 a{background-url:url(10vmin)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-url: uRl(10vmin); }
 ```

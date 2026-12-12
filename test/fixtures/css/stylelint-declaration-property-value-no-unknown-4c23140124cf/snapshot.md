@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 a {
-width: abs(-10px);
+  width: abs(-10px);
 }
 ```
 
@@ -28,4 +28,10 @@ width: abs(-10px);
 
 ```
 a{width:10px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: abs(-10px); }
 ```

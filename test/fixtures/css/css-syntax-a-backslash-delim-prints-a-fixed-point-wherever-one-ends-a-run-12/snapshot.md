@@ -26,12 +26,19 @@ warning[12,13]:invalid-escape
 
 ```
 a {
-color: red \
+  color: red \
  !important;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red \
+!important}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red \

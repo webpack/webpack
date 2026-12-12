@@ -28,26 +28,15 @@ Setext Heading 2
 ## ATX Heading 2
 ```
 
-## prints {"mode":"beautify","dialect":"gfm","frontmatter":true}: code
+## prints {"mode":"copy"}: code
 
 ```
 Setext Heading 1
-===
+================
 
-| Setext Heading 2 |
-| --- |
-
-## ATX Heading 2
-```
-
-## prints {"mode":"minify","dialect":"gfm","frontmatter":true}: code
-
-```
-Setext Heading 1
-===
-
-| Setext Heading 2 |
-| --- |
+Setext Heading 2
+----------------
 
 ## ATX Heading 2
+
 ```

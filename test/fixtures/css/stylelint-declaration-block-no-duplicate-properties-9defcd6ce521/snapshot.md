@@ -23,9 +23,9 @@ Stylesheet[0,60]
 
 ```
 p {
-width: 100vw !important;
-height: 100vh;
-width: 100dvw;
+  width: 100vw !important;
+  height: 100vh;
+  width: 100dvw;
 }
 ```
 
@@ -33,4 +33,10 @@ width: 100dvw;
 
 ```
 p{width:100vw!important;height:100vh;width:100dvw}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: 100vw !important; height: 100vh; width: 100dvw; }
 ```

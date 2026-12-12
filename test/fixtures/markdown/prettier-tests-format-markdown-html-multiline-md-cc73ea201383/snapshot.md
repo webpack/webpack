@@ -11,33 +11,61 @@ Root[0,566]
   children: List[0,566] value=1 ordered
     children: ListItem[0,566] spread
       children[0]: Paragraph[4,213]
-        children: Text[4,212] value="Some test text, the goal is to have the html table below nested within this number. When formating on save Prettier will continue to add an indent each time pushing the table further and further out of sync. "
-      children[1]: Html[218,566] value="<table class=\"table table-striped\">\n    <tr>\n    <th>Test</th>\n    <th>Table</th>\n    </tr>\n    <tbody>\n        <tr>\n        <td>will</td>\n        <td>be</td>\n        </tr>\n        <tr>\n        <td>pushed</td>\n        <td>When</td>\n        </tr>\n        <tr>\n        <td>Format on</td>\n        <td>Save</td>\n        </tr>\n    </tbody>\n    </table>\n"
+        children: Text[4,211] value="Some test text, the goal is to have the html table below nested within this number. When formating on save Prettier will continue to add an indent each time pushing the table further and further out of sync."
+      children[1]: Html[218,566] value="<table class=\"table table-striped\">\n<tr>\n<th>Test</th>\n<th>Table</th>\n</tr>\n<tbody>\n    <tr>\n    <td>will</td>\n    <td>be</td>\n    </tr>\n    <tr>\n    <td>pushed</td>\n    <td>When</td>\n    </tr>\n    <tr>\n    <td>Format on</td>\n    <td>Save</td>\n    </tr>\n</tbody>\n</table>\n"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-1. Some test text, the goal is to have the html table below nested within this number. When formating on save Prettier will continue to add an indent each time pushing the table further and further out of sync. 
+1. Some test text, the goal is to have the html table below nested within this number. When formating on save Prettier will continue to add an indent each time pushing the table further and further out of sync.
    
    <table class="table table-striped">
+   <tr>
+   <th>Test</th>
+   <th>Table</th>
+   </tr>
+   <tbody>
        <tr>
-       <th>Test</th>
-       <th>Table</th>
+       <td>will</td>
+       <td>be</td>
        </tr>
-       <tbody>
-           <tr>
-           <td>will</td>
-           <td>be</td>
-           </tr>
-           <tr>
-           <td>pushed</td>
-           <td>When</td>
-           </tr>
-           <tr>
-           <td>Format on</td>
-           <td>Save</td>
-           </tr>
-       </tbody>
-       </table>
+       <tr>
+       <td>pushed</td>
+       <td>When</td>
+       </tr>
+       <tr>
+       <td>Format on</td>
+       <td>Save</td>
+       </tr>
+   </tbody>
+   </table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+1.  Some test text, the goal is to have the html table below nested within this number. When formating on save Prettier will continue to add an indent each time pushing the table further and further out of sync. 
+
+    <table class="table table-striped">
+    <tr>
+    <th>Test</th>
+    <th>Table</th>
+    </tr>
+    <tbody>
+        <tr>
+        <td>will</td>
+        <td>be</td>
+        </tr>
+        <tr>
+        <td>pushed</td>
+        <td>When</td>
+        </tr>
+        <tr>
+        <td>Format on</td>
+        <td>Save</td>
+        </tr>
+    </tbody>
+    </table>
+
 ```

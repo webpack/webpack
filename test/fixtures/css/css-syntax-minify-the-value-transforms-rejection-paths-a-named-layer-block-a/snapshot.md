@@ -35,17 +35,17 @@ Stylesheet[0,55]
 
 ```
 @layer x {
-a {
-top: 0;
-}
+  a {
+    top: 0;
+  }
 }@layer x {
-b {
-top: 0;
-}
+  b {
+    top: 0;
+  }
 }@layer x {
-c {
-left: 0;
-}
+  c {
+    left: 0;
+  }
 }
 ```
 
@@ -53,4 +53,10 @@ left: 0;
 
 ```
 @layer x{a,b{top:0}c{left:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer x{a{top:0}}@layer x{b{top:0}}@layer x{c{left:0}}
 ```

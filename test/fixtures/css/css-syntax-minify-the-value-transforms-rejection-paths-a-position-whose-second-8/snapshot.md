@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-transform-origin: 50% 50%;
+  transform-origin: 50% 50%;
 }
 ```
 
@@ -28,4 +28,10 @@ transform-origin: 50% 50%;
 
 ```
 a{transform-origin:50%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform-origin:50% 50%}
 ```

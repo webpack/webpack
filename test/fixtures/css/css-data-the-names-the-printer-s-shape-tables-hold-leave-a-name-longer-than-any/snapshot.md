@@ -20,8 +20,8 @@ Stylesheet[0,48]
 
 ```
 a {
-abcdefghijklmnopqrstuvwxyzabcdefgh: 1;
-margin: 0;
+  abcdefghijklmnopqrstuvwxyzabcdefgh: 1;
+  margin: 0;
 }
 ```
 
@@ -32,6 +32,12 @@ a{abcdefghijklmnopqrstuvwxyzabcdefgh:1;margin:0}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
+
+```
+a{abcdefghijklmnopqrstuvwxyzabcdefgh:1;margin:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{abcdefghijklmnopqrstuvwxyzabcdefgh:1;margin:0}

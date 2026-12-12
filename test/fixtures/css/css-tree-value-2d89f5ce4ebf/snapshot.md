@@ -23,7 +23,7 @@ Stylesheet[0,36]
 
 ```
 a {
-p: element(#foo);
+  p: element(#foo);
 }
 ```
 
@@ -31,4 +31,10 @@ p: element(#foo);
 
 ```
 a{p:element(#foo)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:element(  /*1*/  #foo  /*2*/  )}
 ```

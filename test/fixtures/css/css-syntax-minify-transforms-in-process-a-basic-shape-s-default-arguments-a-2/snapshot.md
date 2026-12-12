@@ -23,7 +23,7 @@ Stylesheet[0,43]
 
 ```
 a {
-offset-path: circle(closest-side at 10px);
+  offset-path: circle(closest-side at 10px);
 }
 ```
 
@@ -31,4 +31,10 @@ offset-path: circle(closest-side at 10px);
 
 ```
 a{offset-path:circle(at 10px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{offset-path:circle(closest-side at 10px)}
 ```

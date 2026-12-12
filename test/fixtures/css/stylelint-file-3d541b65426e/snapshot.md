@@ -29,12 +29,10 @@ Stylesheet[38,286]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
+a {}a {}a {
+  color: red;
 }a {
-}a {
-color: red;
-}a {
-color: red;
+  color: red;
 }
 ```
 
@@ -42,4 +40,20 @@ color: red;
 
 ```
 a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable block-no-empty */
+a {}
+/* stylelint-enable */
+
+a {} /* stylelint-disable-line color-named */
+a { color: red; } /* stylelint-disable-line block-no-empty */
+
+/* stylelint-disable block-no-empty */
+a { color: red; } /* stylelint-disable-line */
+/* stylelint-enable */
+
 ```

@@ -25,8 +25,8 @@ Stylesheet[0,63]
 
 ```
 a {
-scrollbar-color: red blue;
-scrollbar-color: green yellow;
+  scrollbar-color: red blue;
+  scrollbar-color: green yellow;
 }
 ```
 
@@ -34,4 +34,10 @@ scrollbar-color: green yellow;
 
 ```
 a{scrollbar-color:red blue;scrollbar-color:green#ff0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { scrollbar-color: red blue; scrollbar-color: green yellow; }
 ```

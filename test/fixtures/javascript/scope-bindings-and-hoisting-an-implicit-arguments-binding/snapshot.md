@@ -24,7 +24,7 @@ Program[0,61] sourceType="module"
 
 ```
 function f() {
-return arguments;
+  return arguments;
 }
 const g = () => arguments;
 ```
@@ -33,4 +33,10 @@ const g = () => arguments;
 
 ```
 function f(){return arguments}const g=()=>arguments;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return arguments; } const g = () => arguments;
 ```

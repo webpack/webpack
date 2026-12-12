@@ -35,11 +35,17 @@ Stylesheet[0,56]
 
 ```
 a {
-color: lab(from rgb(97.8 212.1 167.6) calc(l*1.1) a b);
+  color: lab(from rgb(97.8 212.1 167.6) calc(l*1.1) a b);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:lab(from rgb(97.8 212.1 167.6) calc(l*1.1) a b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:lab(from rgb(97.8 212.1 167.6) calc(l*1.1) a b)}

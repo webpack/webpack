@@ -22,7 +22,7 @@ Stylesheet[0,59]
 
 ```
 [a='b'i] {
-color: red;
+  color: red;
 }
 ```
 
@@ -30,4 +30,10 @@ color: red;
 
 ```
 [a=b i]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[/*test*/a/*test*/=/*test*/'b'/*test*/i/*test*/]{color:red}
 ```

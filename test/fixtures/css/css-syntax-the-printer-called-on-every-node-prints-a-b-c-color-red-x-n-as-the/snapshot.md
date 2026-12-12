@@ -32,8 +32,8 @@ warning[21,22]:invalid-escape
 
 ```
 a b , c {
-color: red;
-x: \
+  color: red;
+  x: \
 ;
 }
 ```
@@ -42,5 +42,12 @@ x: \
 
 ```
 a b,c{color:red;x:\
+}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a  b , c{color:red;x:\
 }
 ```

@@ -29,15 +29,21 @@ Program[0,43] sourceType="module"
 
 ```
 switch (a) {
-case 1:
-f(), g();
-break;
-default:
-h();
+  case 1:
+  f(), g();
+  break;
+  default:
+  h();
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+switch(a){case 1:f(),g();break;default:h()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 switch(a){case 1:f(),g();break;default:h()}

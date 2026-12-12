@@ -25,7 +25,7 @@ Stylesheet[0,39]
 
 ```
 a {
-color: color-mix(in srgb,#f000,#00f0);
+  color: color-mix(in srgb,#f000,#00f0);
 }
 ```
 
@@ -33,4 +33,10 @@ color: color-mix(in srgb,#f000,#00f0);
 
 ```
 a{color:#0000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in srgb,#f000,#00f0)}
 ```

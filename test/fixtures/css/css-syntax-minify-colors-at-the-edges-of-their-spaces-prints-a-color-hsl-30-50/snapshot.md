@@ -23,11 +23,17 @@ Stylesheet[0,25]
 
 ```
 a {
-color: hsl(-30 50% 50%);
+  color: hsl(-30 50% 50%);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:hsl(-30 50% 50%)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:hsl(-30 50% 50%)}

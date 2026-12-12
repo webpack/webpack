@@ -19,7 +19,7 @@ Program[0,23] sourceType="module"
 
 ```
 do {
-that();
+  that();
 } while (true);
 ```
 
@@ -27,4 +27,11 @@ that();
 
 ```
 do{that()}while(true);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+do that();while (true)
+
 ```

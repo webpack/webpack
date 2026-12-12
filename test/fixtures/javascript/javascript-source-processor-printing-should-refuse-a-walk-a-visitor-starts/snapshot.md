@@ -24,3 +24,9 @@ f();
 ```
 (function(exports){f()})(typeof W=="undefined"?W={}:W);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f()
+```

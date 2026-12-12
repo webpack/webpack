@@ -45,21 +45,21 @@ Program[0,67] sourceType="module"
 
 ```
 for (;;) {
+  if (a) {
+    {
+      f();
+    }
+  }
+}
 if (a) {
-{
-f();
-}
-}
-}
-if (a) {
-{
-b();
-}
+  {
+    b();
+  }
 } else d();
 if (a) {
-{
-if (b) c();
-}
+  {
+    if (b) c();
+  }
 } else d();
 ```
 
@@ -73,4 +73,10 @@ for(;;){if(a){{f()}}}if(a){{b()}}else d();if(a){{if(b)c()}}else d();
 
 ```
 for(;;)if(a)f();a?b():d();if(a){if(b)c()}else d();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;;){if(a){{f()}}}if(a){{b()}}else d();if(a){{if(b)c()}}else d()
 ```

@@ -25,14 +25,20 @@ Stylesheet[0,36]
 
 ```
 a {
-one: 1;
-two: 2;
-three: 3;
-last: var(--x);
+  one: 1;
+  two: 2;
+  three: 3;
+  last: var(--x);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{one:1;two:2;three:3;last:var(--x)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{one:1;two:2;three:3;last:var(--x)}

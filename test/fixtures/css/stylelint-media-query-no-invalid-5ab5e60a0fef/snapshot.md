@@ -34,6 +34,5 @@ Stylesheet[0,59]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media screen and (max-weight: 3kg) and (color), (color) {
-}
+@media screen and (max-weight: 3kg) and (color), (color) {}
 ```

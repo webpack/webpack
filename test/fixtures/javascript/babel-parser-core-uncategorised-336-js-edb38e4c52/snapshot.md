@@ -20,7 +20,7 @@ Program[0,11] sourceType="module"
 
 ```
 {
-[ 1 ];
+  [1];
 }
 /foo/;
 ```
@@ -29,4 +29,11 @@ Program[0,11] sourceType="module"
 
 ```
 {[1]}/foo/;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{[1]}
+/foo/
 ```

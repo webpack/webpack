@@ -86,29 +86,29 @@ Stylesheet[124,873]
 
 ```
 .a {
-outline-color: initial;
+  outline-color: initial;
 }.b {
-text-emphasis-position: initial;
+  text-emphasis-position: initial;
 }.c {
-overflow-block: initial;
+  overflow-block: initial;
 }.d {
-overflow-inline: initial;
+  overflow-inline: initial;
 }.e {
-text-autospace: initial;
+  text-autospace: initial;
 }.i {
-font-synthesis-position: initial;
+  font-synthesis-position: initial;
 }.j {
-grid-auto-flow: initial;
+  grid-auto-flow: initial;
 }.k {
-user-select: initial;
+  user-select: initial;
 }.l {
--webkit-user-select: initial;
+  -webkit-user-select: initial;
 }.f {
-text-fit: initial;
+  text-fit: initial;
 }.g {
-caption-side: initial;
+  caption-side: initial;
 }.h {
-empty-cells: initial;
+  empty-cells: initial;
 }
 ```
 
@@ -116,4 +116,31 @@ empty-cells: initial;
 
 ```
 .a{outline-color:initial}.b{text-emphasis-position:initial}.c{overflow-block:initial}.d{overflow-inline:initial}.e{text-autospace:initial}.i{font-synthesis-position:initial}.j{grid-auto-flow:initial}.k{user-select:initial}.l{-webkit-user-select:initial}.f{text-fit:none}.g{caption-side:top}.h{empty-cells:show}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* Each spells an initial the spec gives and an engine reads apart from
+   `initial`, so the keyword is not written back. */
+.a { outline-color: initial }
+.b { text-emphasis-position: initial }
+.c { overflow-block: initial }
+.d { overflow-inline: initial }
+.e { text-autospace: initial }
+
+/* The same, found once Gecko and WebKit were asked as well — each is a
+   property the other two do not implement. The prefixed spelling rides on the
+   standard one, which is where the value rules are read. */
+.i { font-synthesis-position: initial }
+.j { grid-auto-flow: initial }
+.k { user-select: initial }
+.l { -webkit-user-select: initial }
+
+/* A property whose keyword the engine does read as `initial` still takes it.
+   Both are ones this engine implements, so the comparison can see them. */
+.f { text-fit: initial }
+.g { caption-side: initial }
+.h { empty-cells: initial }
+
 ```

@@ -22,7 +22,7 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-A = {a: 42};
+A = { a: 42 };
 B;
 ```
 
@@ -30,4 +30,17 @@ B;
 
 ```
 A={a:42};B;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+A = {
+  a: 42,
+  // One
+}
+
+// Two
+B
+
 ```

@@ -65,25 +65,27 @@ Program[0,197] sourceType="module"
 
 ```
 {
-a;
+  a;
 }
 {
-let b;
-b;
+  let b;
+  b;
 }
 function f(c, d) {
-return c + d;
+  return c + d;
 }
-(function g(h) {
-return h;
-});
+(
+  function g(h) {
+    return h;
+  }
+);
 (async function() {});
 (async function i() {});
 async j => j;
-({k: 1, l: l});
+({ k: 1, l: l });
 switch (m) {
-case 1:
-let n;
+  case 1:
+  let n;
 }
 ```
 
@@ -91,4 +93,19 @@ let n;
 
 ```
 {a}{let b;b}function f(c,d){return c+d}(function g(h){return h});(async function(){});(async function i(){});async j=>j;({k:1,l:l});switch(m){case 1:let n}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{ a; }
+{ let b; b; }
+function f(c, d) { return c + d; }
+(function g(h) { return h; });
+(async function () {});
+(async function i() {});
+(async j => j);
+({ k: 1, l });
+switch (m) { case 1: let n; }
+
 ```

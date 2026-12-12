@@ -22,11 +22,17 @@ Stylesheet[0,21]
 
 ```
 [#{$attr}] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+[#{$attr}]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 [#{$attr}]{color:red}

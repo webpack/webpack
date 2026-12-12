@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 div .foo {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 div .foo{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div /* wtf */.foo{color:red}
 ```

@@ -24,9 +24,9 @@ Stylesheet[0,24]
 
 ```
 a.\31 23 {
-& b {
-color: red;
-}
+  & b {
+    color: red;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ a.\31 23{& b{color:red}}
 
 ```
 :is(a.\31 23) b{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a.\31 23{& b{color:red}}
 ```

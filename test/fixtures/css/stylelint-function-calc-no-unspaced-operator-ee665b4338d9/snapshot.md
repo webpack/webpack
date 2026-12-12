@@ -26,7 +26,7 @@ Stylesheet[0,31]
 
 ```
 a {
-padding: calc(1px + 2/**/-);
+  padding: calc(1px + 2/**/-);
 }
 ```
 
@@ -34,4 +34,10 @@ padding: calc(1px + 2/**/-);
 
 ```
 a{padding:calc(1px + 2/**/-)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: calc(1px + 2- ); }
 ```

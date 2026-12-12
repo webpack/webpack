@@ -41,9 +41,9 @@ Stylesheet[0,92]
 
 ```
 @custom-media --b (--a) and (hover);@custom-media --a (width>1px);@media (--b) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -57,4 +57,10 @@ color: red;
 
 ```
 @media (width>1px) and (hover){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --b (--a) and (hover);@custom-media --a (width>1px);@media (--b){a{color:red}}
 ```

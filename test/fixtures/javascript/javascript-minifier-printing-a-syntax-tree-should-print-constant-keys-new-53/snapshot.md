@@ -66,17 +66,19 @@ Program[0,152] sourceType="module"
 
 ```
 export function t(r) {
-return function(y) {
-let a = function(x) {
-if (x) return 7;
-r(x);
-}(y);
-let c = new function(x) {
-if (x) return {b: 9};
-this.b = 0;
-}(y);
-return [ a, c ];
-}(1);
+  return function(y) {
+    let a =
+      function(x) {
+        if (x) return 7;
+        r(x);
+      }(y);
+    let c =
+      new function(x) {
+        if (x) return { b: 9 };
+        this.b = 0;
+      }(y);
+    return [a, c];
+  }(1);
 }
 ```
 
@@ -90,4 +92,10 @@ export function t(r){return function(y){let a=function(x){if(x)return 7;r(x)}(y)
 
 ```
 export function t(n){return[7,new function(n){if(n)return{b:9};this.b=0}(1)]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function t(r){return(function(y){let a=(function(x){if(x)return 7;r(x)})(y);let c=new function(x){if(x)return{b:9};this.b=0}(y);return[a,c]})(1)}
 ```

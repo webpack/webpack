@@ -21,11 +21,17 @@ Stylesheet[0,29]
 
 ```
 :host(var(--test)) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:host(var(--test)){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :host(var(--test)){color:red}

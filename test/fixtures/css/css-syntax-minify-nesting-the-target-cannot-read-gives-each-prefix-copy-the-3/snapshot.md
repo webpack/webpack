@@ -37,11 +37,11 @@ Stylesheet[0,112]
 
 ```
 a:fullscreen {
-color-scheme: light dark;
+  color-scheme: light dark;
 }a:-webkit-full-screen {
-color-scheme: light dark;
+  color-scheme: light dark;
 }b {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }
 ```
 
@@ -55,4 +55,10 @@ a:fullscreen{color-scheme:light dark}a:-webkit-full-screen{color-scheme:light da
 
 ```
 a:fullscreen{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){a:fullscreen{--webpack-light:;--webpack-dark:initial}}b{color:var(--webpack-light,red)var(--webpack-dark,blue)}:where(:root){--webpack-light:initial;--webpack-dark:}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:fullscreen{color-scheme:light dark}a:-webkit-full-screen{color-scheme:light dark}b{color:light-dark(red,blue)}
 ```

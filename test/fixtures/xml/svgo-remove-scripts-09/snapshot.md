@@ -58,6 +58,39 @@ Document[0,610]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"
+  viewBox="0 0 100 100"
+>
+  <a href="data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==">
+    <text y="10">HTML</text>
+  </a>
+  <a
+  uwu:href="DATA:application/xhtml+xml;charset=utf-8,%3Cscript%3Ealert(1)%3C/script%3E"
+>
+    <text y="20">XHTML</text>
+  </a>
+  <a href="data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9ImFsZXJ0KDEpIi8+">
+    <text y="30">SVG</text>
+  </a>
+  <a href="data:image/png;base64,iVBORw0KGgo=">
+    <text y="40">PNG</text>
+  </a>
+  <a href="vbscript:msgbox(1)">
+    <text y="50">VBScript</text>
+  </a>
+</svg>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"><a href="data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg=="><text y="10">HTML</text></a><a uwu:href="DATA:application/xhtml+xml;charset=utf-8,%3Cscript%3Ealert(1)%3C/script%3E"><text y="20">XHTML</text></a><a href="data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9ImFsZXJ0KDEpIi8+"><text y="30">SVG</text></a><a href="data:image/png;base64,iVBORw0KGgo="><text y="40">PNG</text></a><a href="vbscript:msgbox(1)"><text y="50">VBScript</text></a></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
   <a href="data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==">
     <text y="10">HTML</text>
@@ -77,8 +110,25 @@ Document[0,610]
 </svg>
 ```
 
-## prints {"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
+## prints {"mode":"copy"}: code
 
 ```
-<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"><a href="data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg=="><text y="10">HTML</text></a><a uwu:href="DATA:application/xhtml+xml;charset=utf-8,%3Cscript%3Ealert(1)%3C/script%3E"><text y="20">XHTML</text></a><a href="data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9ImFsZXJ0KDEpIi8+"><text y="30">SVG</text></a><a href="data:image/png;base64,iVBORw0KGgo="><text y="40">PNG</text></a><a href="vbscript:msgbox(1)"><text y="50">VBScript</text></a></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+  <a href="data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==">
+    <text y="10">HTML</text>
+  </a>
+  <a uwu:href="DATA:application/xhtml+xml;charset=utf-8,%3Cscript%3Ealert(1)%3C/script%3E">
+    <text y="20">XHTML</text>
+  </a>
+  <a href="data:image/svg+xml;base64,PHN2ZyBvbmxvYWQ9ImFsZXJ0KDEpIi8+">
+    <text y="30">SVG</text>
+  </a>
+  <a href="data:image/png;base64,iVBORw0KGgo=">
+    <text y="40">PNG</text>
+  </a>
+  <a href="vbscript:msgbox(1)">
+    <text y="50">VBScript</text>
+  </a>
+</svg>
+
 ```

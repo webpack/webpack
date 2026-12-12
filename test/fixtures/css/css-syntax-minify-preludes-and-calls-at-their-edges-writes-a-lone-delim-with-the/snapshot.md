@@ -24,12 +24,19 @@ warning[4,5]:invalid-escape
 
 ```
 a {
-x: \
+  x: \
 ;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:\
+}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:\

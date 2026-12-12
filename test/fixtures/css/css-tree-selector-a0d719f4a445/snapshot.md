@@ -22,11 +22,17 @@ Stylesheet[0,24]
 
 ```
 :dir(foo var) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:dir(foo var){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :dir(foo var){color:red}

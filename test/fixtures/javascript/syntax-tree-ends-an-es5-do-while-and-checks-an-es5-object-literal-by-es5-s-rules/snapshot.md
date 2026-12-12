@@ -20,7 +20,7 @@ Program[0,18] sourceType="module"
 
 ```
 do {
-x;
+  x;
 } while (y);
 z;
 ```
@@ -29,4 +29,11 @@ z;
 
 ```
 do{x}while(y);z;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+do x; while (y)
+z;
 ```

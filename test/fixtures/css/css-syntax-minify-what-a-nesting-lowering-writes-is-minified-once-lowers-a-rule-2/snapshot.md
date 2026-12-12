@@ -25,7 +25,7 @@ Stylesheet[0,15]
 
 ```
 .v,.v .w {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -36,6 +36,12 @@ top: 0;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+.v,.v .w{top:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .v,.v .w{top:0}

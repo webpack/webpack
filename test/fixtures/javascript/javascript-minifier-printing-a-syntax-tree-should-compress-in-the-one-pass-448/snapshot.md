@@ -28,8 +28,8 @@ Program[0,39] sourceType="module"
 
 ```
 switch (a) {
-case 1:
-var x = 1;
+  case 1:
+  var x = 1;
 }
 console.log(x);
 ```
@@ -44,4 +44,10 @@ switch(a){case 1:var x=1}console.log(x);
 
 ```
 if(a===1)var x=1;console.log(x);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(a){case 1:var x=1}console.log(x)
 ```

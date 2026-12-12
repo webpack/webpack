@@ -24,9 +24,9 @@ Stylesheet[0,38]
 
 ```
 .content {
-.link {
-display: block;
-}
+  .link {
+    display: block;
+  }
 }
 ```
 
@@ -34,4 +34,10 @@ display: block;
 
 ```
 .content{.link{display:block}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.content { .link { display: block; } }
 ```

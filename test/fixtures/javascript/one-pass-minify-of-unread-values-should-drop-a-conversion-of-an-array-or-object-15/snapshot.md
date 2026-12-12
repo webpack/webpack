@@ -39,3 +39,9 @@ Object.prototype.toString=f;+{};
 ```
 Object.prototype.toString=f,+{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.prototype.toString=f;+{}
+```

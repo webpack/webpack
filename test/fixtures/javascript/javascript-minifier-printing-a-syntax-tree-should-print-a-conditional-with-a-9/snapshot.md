@@ -33,7 +33,7 @@ Program[0,52] sourceType="module"
 
 ```
 function f(x, y, g) {
-return [ x === y ? !0 : (g(), !0) ];
+  return [x === y ? !0 : (g(), !0)];
 }
 ```
 
@@ -47,4 +47,10 @@ function f(x,y,g){return[x===y?!0:(g(),!0)]}
 
 ```
 function f(x,y,g){return[x===y?!0:(/*! c */g(),!0)]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,y,g){return[x===y?!0:/*! c */(g(),!0)]}
 ```

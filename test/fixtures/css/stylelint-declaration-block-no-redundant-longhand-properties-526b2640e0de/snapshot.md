@@ -24,10 +24,10 @@ Stylesheet[0,110]
 
 ```
 a {
-transition-delay: ;
-transition-duration: 1s;
-transition-timing-function: ease;
-transition-property: top;
+  transition-delay: ;
+  transition-duration: 1s;
+  transition-timing-function: ease;
+  transition-property: top;
 }
 ```
 
@@ -35,4 +35,10 @@ transition-property: top;
 
 ```
 a{transition-duration:1s;transition-timing-function:ease;transition-property:top}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-delay: ; transition-duration: 1s; transition-timing-function: ease; transition-property: top; }
 ```

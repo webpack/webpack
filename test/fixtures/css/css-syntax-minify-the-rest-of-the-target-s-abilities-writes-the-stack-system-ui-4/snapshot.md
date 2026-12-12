@@ -28,7 +28,7 @@ Stylesheet[0,44]
 
 ```
 a {
-font: italic bold 12px/1.2 system-ui,serif;
+  font: italic bold 12px/1.2 system-ui,serif;
 }
 ```
 
@@ -42,4 +42,10 @@ a{font:italic 700 12px/1.2 system-ui,serif}
 
 ```
 a{font:italic 700 12px/1.2 system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:italic bold 12px/1.2 system-ui,serif}
 ```

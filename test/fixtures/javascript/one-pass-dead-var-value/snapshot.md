@@ -81,18 +81,18 @@ Program[0,231] sourceType="module"
 
 ```
 function f() {
-return a;
-var a = 1;
+  return a;
+  var a = 1;
 }
 function g() {
-console.log(b);
-return;
-var b = console.log("never");
+  console.log(b);
+  return;
+  var b = console.log("never");
 }
 function h(c) {
-if (c) return d;
-var d = 2;
-return d;
+  if (c) return d;
+  var d = 2;
+  return d;
 }
 console.log(f(), f());
 g();
@@ -116,4 +116,28 @@ function f(){}function g(){console.log(void 0)}function h(c){if(c)return d;var d
 
 ```
 function f(){}function g(){console.log(void 0)}function h(c){if(c)return d;var d=2;return d}console.log(f(),f()),g(),g(),console.log(h(0),h(1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+	return a;
+	var a = 1;
+}
+function g() {
+	console.log(b);
+	return;
+	var b = console.log("never");
+}
+function h(c) {
+	if (c) return d;
+	var d = 2;
+	return d;
+}
+console.log(f(), f());
+g();
+g();
+console.log(h(0), h(1));
+
 ```

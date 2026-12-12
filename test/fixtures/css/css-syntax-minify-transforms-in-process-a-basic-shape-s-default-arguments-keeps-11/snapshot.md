@@ -21,11 +21,17 @@ Stylesheet[0,39]
 
 ```
 a {
-clip-path: ellipse(closest-side 10px);
+  clip-path: ellipse(closest-side 10px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{clip-path:ellipse(closest-side 10px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{clip-path:ellipse(closest-side 10px)}

@@ -32,50 +32,37 @@ warning[59652,59653]:unexpected-right-curly-bracket
 ## prints {"mode":"beautify"}: code
 
 ```
-length 73276, sha256 82a1ca13b5b16f38
+length 107328, sha256 51c795c3569d033c
 @layer x {
-@media print {
-@LAYER X {
-A {
-COLOR: C\OLOR-MIX(IN SRGB,#123,RED);
-}
-}
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.c3>d3 {
-c
+  @media print {
+    @LAYER X {
+      A {
+        COLOR: C\OLOR-MIX(IN SRGB,#123,RED);
+      }
+    }
+    .c0>d0 {
+      color: red;
+      margin: 1px;
+    }
+    .c1>d1 {
+      color: red;
+ 
 …
-c1696>d1696 {
-color: red;
-margin: 1697px;
-}
-.c1697>d1697 {
-color: red;
-margin: 1698px;
-}
-.c1698>d1698 {
-color: red;
-margin: 1699px;
-}
-.c1699>d1699 {
-color: red;
-margin: 1700px;
-}
-a {
-b: c;
-b\:c;
-}
-}
+     margin: 1698px;
+    }
+    .c1698>d1698 {
+      color: red;
+      margin: 1699px;
+    }
+    .c1699>d1699 {
+      color: red;
+      margin: 1700px;
+    }
+    a {
+      b: c;
+      b\:c;
+    }
+  }
 }
 ```
 
@@ -84,6 +71,15 @@ b\:c;
 ```
 length 59654, sha256 97ef01e1dc58266a
 @layer x{@media print{@layer X{A{color:color-mix(IN SRGB,#123,RED)}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;mar
+…
+x}.c1695>d1695{color:red;margin:1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}a{b:c;b\:c}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 59655, sha256 34ca927b67bd4f20
+@layer x{@media print{@LAYER X{A{COLOR:C\OLOR-MIX(IN SRGB,#123,RED)}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;ma
 …
 x}.c1695>d1695{color:red;margin:1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}a{b:c;b\:c}}}
 ```

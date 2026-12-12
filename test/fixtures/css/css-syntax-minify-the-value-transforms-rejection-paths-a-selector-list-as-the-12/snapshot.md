@@ -24,11 +24,17 @@ Stylesheet[0,23]
 
 ```
 *,:after,:before {
-top: 0;
+  top: 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+*,:after,:before{top:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 *,:after,:before{top:0}

@@ -21,11 +21,17 @@ Stylesheet[0,25]
 
 ```
 a {
-transform: scale3d(1,2);
+  transform: scale3d(1,2);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:scale3d(1,2)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:scale3d(1,2)}

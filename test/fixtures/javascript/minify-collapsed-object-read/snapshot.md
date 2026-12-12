@@ -121,25 +121,25 @@ Program[0,531] sourceType="module"
 
 ```
 function plain() {
-const settings = {size: 42};
-const size = settings.size;
-return [ size, size ];
+  const settings = { size: 42 };
+  const size = settings.size;
+  return [size, size];
 }
 function optional() {
-const settings = {key: 42};
-const value = settings?.[null || "key"];
-return [ value, value ];
+  const settings = { key: 42 };
+  const value = settings?.[null || "key"];
+  return [value, value];
 }
 function nested() {
-const settings = {inner: {depth: 2}};
-const depth = settings?.inner?.depth;
-return [ depth, depth ];
+  const settings = { inner: { depth: 2 } };
+  const depth = settings?.inner?.depth;
+  return [depth, depth];
 }
 function nullish() {
-let settings = {key: 1};
-settings = null;
-const value = settings?.key;
-return [ value, value ];
+  let settings = { key: 1 };
+  settings = null;
+  const value = settings?.key;
+  return [value, value];
 }
 console.log(plain(), optional(), nested(), nullish());
 ```
@@ -160,4 +160,32 @@ function plain(){return[42,42]}function optional(){return[42,42]}function nested
 
 ```
 function plain(){return[42,42]}function optional(){return[42,42]}function nested(){return[2,2]}function nullish(){let value=void 0;return[value,value]}console.log(plain(),optional(),nested(),nullish());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function plain() {
+	const settings = { size: 42 };
+	const size = settings.size;
+	return [size, size];
+}
+function optional() {
+	const settings = { key: 42 };
+	const value = settings?.[null || "key"];
+	return [value, value];
+}
+function nested() {
+	const settings = { inner: { depth: 2 } };
+	const depth = settings?.inner?.depth;
+	return [depth, depth];
+}
+function nullish() {
+	let settings = { key: 1 };
+	settings = null;
+	const value = settings?.key;
+	return [value, value];
+}
+console.log(plain(), optional(), nested(), nullish());
+
 ```

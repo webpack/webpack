@@ -18,11 +18,17 @@ Stylesheet[0,14]
 
 ```
 a {
-p: -moz-flex;
+  p: -moz-flex;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:-moz-flex}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:-moz-flex}

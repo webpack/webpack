@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] attr[22,26|28,30|27,28|30,31]" open[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,366]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,366] name="html" name[17,21] content[32,366] startTag[16,32]
     attributes: Attribute[22,31] name="lang" value="en" name[22,26] value[28,30]
@@ -107,4 +107,27 @@ warning[246,247]:invalid-first-character-of-tag-name
 ```
 <!doctype html><html lang=en><head><title>Collapse test</title></head><body><p>Hello <b>world</b> & friends<pre>  kept
    verbatim</pre><pre><span>also     kept</span></pre> <textarea>  kept  too  </textarea><p><%=   template   %><p>one tab<p>already spaced</p> <svg><text>foreign text</text></svg></body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Collapse   test</title>
+</head>
+<body>
+	<p>Hello     <b>world</b>	 &amp;   friends</p>
+	<pre>  kept
+   verbatim</pre>
+	<pre><span>also     kept</span></pre>
+	<textarea>  kept  too  </textarea>
+	<p><%=   template   %></p>
+	<p>one	tab</p>
+	<p>already spaced</p>
+	<svg><text>foreign     text</text></svg>
+</body>
+</html>
+
 ```

@@ -28,9 +28,9 @@ Stylesheet[0,52]
 
 ```
 a::-webkit-input-placeholder {
-x: 1;
+  x: 1;
 }a::placeholder {
-x: 1;
+  x: 1;
 }
 ```
 
@@ -44,4 +44,10 @@ a::-webkit-input-placeholder{x:1}a::placeholder{x:1}
 
 ```
 a::placeholder{x:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::-webkit-input-placeholder{x:1}a::placeholder{x:1}
 ```

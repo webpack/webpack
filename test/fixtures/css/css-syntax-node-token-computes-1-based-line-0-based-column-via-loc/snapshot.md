@@ -18,7 +18,7 @@ Stylesheet[0,17]
 
 ```
 a {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,4 +32,12 @@ a{color:red}
 
 ```
 Declaration[5,16] loc=[2,2,3,0]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{
+  color: red
+}
 ```

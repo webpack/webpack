@@ -19,11 +19,17 @@ Stylesheet[0,17]
 
 ```
 :hover {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:hover{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :hover{color:red}

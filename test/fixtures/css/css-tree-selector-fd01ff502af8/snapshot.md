@@ -22,9 +22,8 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-:lang(var(--test)) {
-} {
-color: red;
+:lang(var(--test)) {} {
+  color: red;
 }
 ```
 
@@ -32,4 +31,10 @@ color: red;
 
 ```
 {color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:lang(var(--test)) {}{color:red}
 ```

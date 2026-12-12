@@ -31,14 +31,14 @@ Stylesheet[0,54]
 
 ```
 .a {
-color: red;
-.b {
-color: blue;
-}
-color: green;
-.b {
-color: blue;
-}
+  color: red;
+  .b {
+    color: blue;
+  }
+  color: green;
+  .b {
+    color: blue;
+  }
 }
 ```
 
@@ -58,4 +58,10 @@ color: blue;
 
 ```
 .a{color:green}.a .b{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red;.b{color:blue}color:green;.b{color:blue}}
 ```

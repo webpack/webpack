@@ -19,12 +19,18 @@ Stylesheet[0,47]
 
 ```
 @font-face {
-font-family: name;
-src: url(test.woff);
+  font-family: name;
+  src: url(test.woff);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@font-face{font-family:name;src:url(test.woff)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @font-face{font-family:name;src:url(test.woff)}

@@ -110,18 +110,21 @@ Program[0,424] sourceType="module"
 ```
 var LABEL = "label";
 function pass(value, other) {
-return [ value, other ];
+  return [value, other];
 }
 function shadowed(NaN) {
-return !NaN;
+  return !NaN;
 }
-it("should print the value a unary operator on a known value makes", () => {
-expect(pass(!LABEL, -"2")).toEqual([ false, -2 ]);
-expect(pass(~1, !(1 + 1))).toEqual([ -2, false ]);
-expect(pass(!NaN, !Infinity)).toEqual([ true, false ]);
-expect(shadowed(0)).toBe(true);
-expect(shadowed(1)).toBe(false);
-});
+it(
+  "should print the value a unary operator on a known value makes",
+  () => {
+    expect(pass(!LABEL, -"2")).toEqual([false, -2]);
+    expect(pass(~1, !(1 + 1))).toEqual([-2, false]);
+    expect(pass(!NaN, !Infinity)).toEqual([true, false]);
+    expect(shadowed(0)).toBe(true);
+    expect(shadowed(1)).toBe(false);
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -134,4 +137,27 @@ var LABEL="label";function pass(value,other){return[value,other]}function shadow
 
 ```
 function e(e,a){return[e,a]}it("should print the value a unary operator on a known value makes",()=>{expect(e(!1,-2)).toEqual([!1,-2]),expect(e(-2,!1)).toEqual([-2,!1]),expect(e(!0,!1)).toEqual([!0,!1]),expect(!0).toBe(!0),expect(!1).toBe(!1)});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var LABEL = "label";
+
+function pass(value, other) {
+	return [value, other];
+}
+
+function shadowed(NaN) {
+	return !NaN;
+}
+
+it("should print the value a unary operator on a known value makes", () => {
+	expect(pass(!LABEL, -"2")).toEqual([false, -2]);
+	expect(pass(~1, !(1 + 1))).toEqual([-2, false]);
+	expect(pass(!NaN, !Infinity)).toEqual([true, false]);
+	expect(shadowed(0)).toBe(true);
+	expect(shadowed(1)).toBe(false);
+});
+
 ```

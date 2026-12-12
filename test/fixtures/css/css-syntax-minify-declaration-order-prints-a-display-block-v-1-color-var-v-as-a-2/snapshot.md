@@ -23,9 +23,9 @@ Stylesheet[0,37]
 
 ```
 a {
---v: 1;
-color: var(--v);
-display: block;
+  --v: 1;
+  color: var(--v);
+  display: block;
 }
 ```
 
@@ -36,6 +36,12 @@ a{--v:1;color:var(--v);display:block}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{--v:1;color:var(--v);display:block}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--v:1;color:var(--v);display:block}

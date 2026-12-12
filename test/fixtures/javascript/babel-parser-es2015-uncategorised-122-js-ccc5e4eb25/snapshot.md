@@ -25,9 +25,9 @@ Program[0,38] sourceType="module"
 
 ```
 class A {
-static * gen(v) {
-yield v;
-}
+  static * gen(v) {
+    yield v;
+  }
 }
 ```
 
@@ -35,4 +35,10 @@ yield v;
 
 ```
 class A{static*gen(v){yield v}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static *gen(v) { yield v; }}
 ```

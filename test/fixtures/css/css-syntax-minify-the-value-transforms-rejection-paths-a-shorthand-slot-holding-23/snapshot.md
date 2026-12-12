@@ -20,7 +20,7 @@ Stylesheet[0,21]
 
 ```
 a {
-flex-flow: row wrap;
+  flex-flow: row wrap;
 }
 ```
 
@@ -28,4 +28,10 @@ flex-flow: row wrap;
 
 ```
 a{flex-flow:wrap}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-flow:row wrap}
 ```

@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,25] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,1640]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,1640] name="html" name[17,21] content[22,1640] startTag[16,22]
     childNodes[0]: Element[0,0] name="head"
@@ -207,4 +207,80 @@ warning[288,303]:unexpected-doctype warning[353,372]:non-html-root warning[375,3
 
 </body><!--[if lt IE 9]><html class="legacy-ie"><![endif]--><!--[if gte IE 9]><!--><!--<![endif]--></html><!--[if lt IE 9]><html lang="zh-CN"><![endif]--><!--[if lt IE 9]><html lang="zh-CN"><div><![endif]--><!--[if lt IE 9]><html lang="zh-CN"><div></div><![endif]--><!--[if lt IE 9]><html class="legacy-ie"><![endif]--><!--[if gte IE 9]><!--><!--<![endif]--><!--[if lt IE 9]><html class="legacy-ie"><head><![endif]--><!--[if gte IE 9]><!--><!--[if lt IE 9]><html class="legacy-ie"><![endif]--><!--[if gte IE 9
 ]><!--><!--<![endif]-->
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+  <body>
+
+    <!--[if IE 5]>This is IE 5<br><![endif]-->
+    <!--[if IE 6]>This is IE 6<br><![endif]-->
+    <!--[if IE 7]>This is IE 7<br><![endif]-->
+    <!--[if IE 8]>This is IE 8<br><![endif]-->
+    <!--[if IE 9]>This is IE 9<br><![endif]-->
+
+  </body>
+</html>
+
+<!DOCTYPE html>
+<!--[if lt IE 9]><html lang="zh-CN"><![endif]-->
+<html lang="zh-CN">
+  <head></head>
+  <body></body>
+</html>
+
+<!DOCTYPE html>
+<!--[if lt IE 9]><html lang="zh-CN"><div><![endif]-->
+<html lang="zh-CN">
+  <head></head>
+  <body></body>
+</html>
+
+<!DOCTYPE html>
+<!--[if lt IE 9]><html lang="zh-CN"><div></div><![endif]-->
+<html lang="zh-CN">
+  <head></head>
+  <body></body>
+</html>
+
+<body width="100%" align="center">
+  <center  >                                        
+    <!--[if (gte mso 9)|(IE)]><table cellpadding="0" cellspacing="0" border="0" width="600" align="center"><tr><td><![endif]-->
+    <div>  </div>
+    <!--[if (gte mso 9)|(IE)]></td></tr></table><![endif]-->
+  </center  >
+</body>
+
+<!DOCTYPE html>
+<!--[if lt IE 9]><html class="legacy-ie"><![endif]-->
+<!--[if gte IE 9]><!--><html><!--<![endif]-->
+  <head></head>
+  <body></body>
+</html>
+
+<!DOCTYPE html>
+<!--[if lt IE 9]><html class="legacy-ie"><![endif]-->
+<!--[if gte IE 9]><!--><html hello><!--<![endif]-->
+  <head></head>
+  <body></body>
+</html>
+
+<!DOCTYPE html>
+<!--[if lt IE 9]><html class="legacy-ie"><head><![endif]-->
+<!--[if gte IE 9]><!--><html><head><!--<![endif]-->
+  </head>
+  <body></body>
+</html>
+
+<!DOCTYPE html>
+<!--[if lt IE 9]><html class="legacy-ie"><![endif]-->
+<!--[if gte IE 9
+]><!--><html><!--<![endif]-->
+  <head></head>
+  <body></body>
+</html>
+
 ```

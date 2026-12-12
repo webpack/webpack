@@ -196,11 +196,34 @@ Stylesheet[0,718]
 ## prints {"mode":"beautify"}: code
 
 ```
+:where(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {}.foooooooooooooooooooo :where(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {}:is(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {}.foooooooooooooooooooo :is(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {}:not(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {}.foooooooooooooooooooo :not(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :where(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
-}.foooooooooooooooooooo :where(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
-}:is(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
-}.foooooooooooooooooooo :is(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
-}:not(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
-}.foooooooooooooooooooo :not(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
+    /* CSS here */
 }
+
+.foooooooooooooooooooo :where(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
+    /* CSS here */
+}
+
+:is(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
+    /* CSS here */
+}
+
+.foooooooooooooooooooo :is(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
+    /* CSS here */
+}
+
+:not(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
+    /* CSS here */
+}
+
+.foooooooooooooooooooo :not(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
+    /* CSS here */
+}
+
 ```

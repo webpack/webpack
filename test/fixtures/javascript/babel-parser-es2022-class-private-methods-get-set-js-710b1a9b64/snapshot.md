@@ -33,12 +33,12 @@ Program[0,100] sourceType="module"
 
 ```
 class Hotel {
-get #evil() {
-return ohNo();
-}
-set #evil(x) {
-return makeEvil(x);
-}
+  get #evil() {
+    return ohNo();
+  }
+  set #evil(x) {
+    return makeEvil(x);
+  }
 }
 ```
 
@@ -46,4 +46,18 @@ return makeEvil(x);
 
 ```
 class Hotel{get#evil(){return ohNo()}set#evil(x){return makeEvil(x)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Hotel {
+  get #evil() {
+    return ohNo();
+  }
+  set #evil(x) {
+    return makeEvil(x);
+  }
+}
+
 ```

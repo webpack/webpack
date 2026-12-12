@@ -25,7 +25,7 @@ Stylesheet[0,56]
 
 ```
 a {
-transform: scale(.85) translateY(-.5rem) rotate(45deg);
+  transform: scale(.85) translateY(-.5rem) rotate(45deg);
 }
 ```
 
@@ -33,4 +33,10 @@ transform: scale(.85) translateY(-.5rem) rotate(45deg);
 
 ```
 a{transform:scale(.85)translateY(-.5rem)rotate(45deg)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:scale(.85) translateY(-.5rem) rotate(45deg)}
 ```

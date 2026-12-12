@@ -22,11 +22,17 @@ Stylesheet[0,26]
 
 ```
 a:before.\31\ 0 {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a:before.\31\ 0{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:before.\31\ 0{color:red}

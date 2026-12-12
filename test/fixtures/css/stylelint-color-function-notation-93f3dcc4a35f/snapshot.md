@@ -26,7 +26,7 @@ Stylesheet[0,31]
 
 ```
 a {
-color: HSL(270, 60%, 70%);
+  color: HSL(270, 60%, 70%);
 }
 ```
 
@@ -34,4 +34,10 @@ color: HSL(270, 60%, 70%);
 
 ```
 a{color:hsl(270,60%,70%)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: HSL(270, 60%, 70%) }
 ```

@@ -32,8 +32,8 @@ Program[0,78] sourceType="module"
 
 ```
 function h(x) {
-const K = "a long string the printer keeps";
-return [ `a${x}` + K, K, K ];
+  const K = "a long string the printer keeps";
+  return [`a${x}` + K, K, K];
 }
 ```
 
@@ -47,4 +47,10 @@ function h(x){const K="a long string the printer keeps";return[`a${x}`+K,K,K]}
 
 ```
 function h(x){let K="a long string the printer keeps";return[`a${x}`+K,K,K]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function h(x){const K="a long string the printer keeps";return[`a${x}`+K,K,K]}
 ```

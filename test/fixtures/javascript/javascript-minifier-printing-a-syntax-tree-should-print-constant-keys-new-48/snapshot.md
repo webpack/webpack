@@ -117,36 +117,43 @@ Program[0,244] sourceType="module"
 
 ```
 export function a(v) {
-let s, k = function(x) {
-s = x;
-g(x);
-};
-v.forEach(x => {
-s = x;
-});
-v.forEach(k);
+  let s,
+  k =
+    function(x) {
+      s = x;
+      g(x);
+    };
+  v.forEach(
+    x => {
+      s = x;
+    }
+  );
+  v.forEach(k);
 }
 export function b(r) {
-const w = () => {
-p = r;
-};
-w();
-let p;
-w();
+  const w =
+    () => {
+      p = r;
+    };
+  w();
+  let p;
+  w();
 }
 export function c(r) {
-function w() {
-p = r;
-}
-let p;
-w();
+  function w() {
+    p = r;
+  }
+  let p;
+  w();
 }
 export function d(v) {
-let s;
-v.forEach(x => {
-s = x;
-});
-return () => s;
+  let s;
+  v.forEach(
+    x => {
+      s = x;
+    }
+  );
+  return () => s;
 }
 ```
 
@@ -160,4 +167,10 @@ export function a(v){let s,k=function(x){s=x;g(x)};v.forEach(x=>{s=x});v.forEach
 
 ```
 export function a(t){t.forEach(t=>{}),t.forEach(function(t){g(t)})}export function b(t){let n=()=>{o=t};n();let o;n()}export function c(t){let n;n=t}export function d(t){let n;t.forEach(t=>{n=t});return()=>n}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function a(v){let s,k=function(x){s=x;g(x)};v.forEach(x=>{s=x});v.forEach(k)}export function b(r){const w=()=>{p=r};w();let p;w()}export function c(r){function w(){p=r}let p;w()}export function d(v){let s;v.forEach(x=>{s=x});return()=>s}
 ```

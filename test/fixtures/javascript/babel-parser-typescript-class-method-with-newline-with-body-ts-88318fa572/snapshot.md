@@ -21,7 +21,7 @@ Program[0,32] sourceType="module"
 
 ```
 class C {
-m() {}
+  m() {}
 }
 ```
 
@@ -29,4 +29,16 @@ m() {}
 
 ```
 class C{m(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C
+{
+    m()
+    {
+    }
+}
+
 ```

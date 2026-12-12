@@ -24,6 +24,11 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-[type="text"]#id.classname l {
-}
+[type="text"]#id.classname l {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+ [type="text"]#id.classname l {}
 ```

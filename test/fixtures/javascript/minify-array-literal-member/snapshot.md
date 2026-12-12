@@ -97,14 +97,14 @@ Program[0,177] sourceType="module"
 ```
 f([][-1]);
 f([][1]);
-f([ x(), 2, y() ][-1]);
+f([x(), 2, y()][-1]);
 f([].invalid);
 f([]["invalid"]);
 f([].push);
-f([ x(), 1 ].push);
-f([ x(), 1 ].push());
+f([x(), 1].push);
+f([x(), 1].push());
 f([].__proto__);
-f([ g() ].__proto__);
+f([g()].__proto__);
 f([].__lookupGetter__);
 ```
 
@@ -118,4 +118,11 @@ f([][-1]);f([][1]);f([x(),2,y()][-1]);f([].invalid);f([]["invalid"]);f([].push);
 
 ```
 f([][-1]),f([][1]),f((x(),void y())),f(void 0),f(void 0),f([].push),f([x()].push),f([x(),1].push()),f([].__proto__),f([g()].__proto__),f([].__lookupGetter__);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+f([][-1]);f([][1]);f([x(), 2, y()][-1]);f([].invalid);f([]["invalid"]);f([].push);f([x(), 1].push);f([x(), 1].push());f([].__proto__);f([g()].__proto__);f([].__lookupGetter__);
+
 ```

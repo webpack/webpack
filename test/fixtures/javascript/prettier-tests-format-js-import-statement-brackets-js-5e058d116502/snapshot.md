@@ -47,7 +47,16 @@ Program[0,181] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import { runTaskForChanged, description, someOtherLabel, thatMakes, itGo, multiLine, andMore, soWeCanGetItTo80Columns } from ".";
+import {
+  runTaskForChanged,
+  description,
+  someOtherLabel,
+  thatMakes,
+  itGo,
+  multiLine,
+  andMore,
+  soWeCanGetItTo80Columns
+} from ".";
 import { fitsIn, oneLine } from ".";
 ```
 
@@ -55,4 +64,21 @@ import { fitsIn, oneLine } from ".";
 
 ```
 import{runTaskForChanged,description,someOtherLabel,thatMakes,itGo,multiLine,andMore,soWeCanGetItTo80Columns}from".";import{fitsIn,oneLine}from".";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import {
+  runTaskForChanged,
+  description,
+  someOtherLabel,
+  thatMakes,
+  itGo,
+  multiLine,
+  andMore,
+  soWeCanGetItTo80Columns
+} from '.';
+import {fitsIn, oneLine} from '.';
+
 ```

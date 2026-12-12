@@ -26,8 +26,8 @@ Stylesheet[0,39]
 
 ```
 a {
-grid-row: span a;
-grid-column: span 2/3;
+  grid-row: span a;
+  grid-column: span 2/3;
 }
 ```
 
@@ -35,4 +35,10 @@ grid-column: span 2/3;
 
 ```
 a{grid-area:span a/span 2/auto/3}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-row:span a;grid-column:span 2/3}
 ```

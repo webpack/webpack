@@ -21,11 +21,17 @@ Stylesheet[0,37]
 
 ```
 a {
-background-repeat: var(--x)var(--x);
+  background-repeat: var(--x)var(--x);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background-repeat:var(--x)var(--x)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background-repeat:var(--x)var(--x)}

@@ -19,11 +19,17 @@ Stylesheet[0,15]
 
 ```
 a {
-p: sqrt(1rad);
+  p: sqrt(1rad);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:sqrt(1rad)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:sqrt(1rad)}

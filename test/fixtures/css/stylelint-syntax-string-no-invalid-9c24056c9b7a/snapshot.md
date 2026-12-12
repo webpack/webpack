@@ -18,7 +18,7 @@ Stylesheet[0,37]
 
 ```
 @property {
-syntax: "<foo> | <bar>";
+  syntax: "<foo> | <bar>";
 }
 ```
 
@@ -26,4 +26,10 @@ syntax: "<foo> | <bar>";
 
 ```
 @property{syntax:"<foo> | <bar>"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property { syntax: "<foo> | <bar>" }
 ```

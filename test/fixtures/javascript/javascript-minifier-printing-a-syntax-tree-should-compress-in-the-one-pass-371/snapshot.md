@@ -28,11 +28,11 @@ Program[0,35] sourceType="module"
 
 ```
 function f() {
-try {
-g();
-} catch (r) {
-h();
-}
+  try {
+    g();
+  } catch (r) {
+    h();
+  }
 }
 ```
 
@@ -52,4 +52,10 @@ function f(){try{g()}catch{h()}}
 
 ```
 function f(){try{g()}catch(c){h()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){try{g()}catch(r){h()}}
 ```

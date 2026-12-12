@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
--o-background-size: cover;
+  -o-background-size: cover;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-o-background-size:cover}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -o-background-size: cover; }
 ```

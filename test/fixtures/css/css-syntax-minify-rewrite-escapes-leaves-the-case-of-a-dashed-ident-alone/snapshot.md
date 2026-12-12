@@ -18,7 +18,7 @@ Stylesheet[0,14]
 
 ```
 a {
-color: --RED;
+  color: --RED;
 }
 ```
 
@@ -29,6 +29,12 @@ a{color:--RED}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
+
+```
+a{color:--RED}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:--RED}

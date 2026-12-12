@@ -27,7 +27,7 @@ Stylesheet[0,43]
 
 ```
 a {
-color: color-mix(in hwb,#ff0 12%,#808080);
+  color: color-mix(in hwb,#ff0 12%,#808080);
 }
 ```
 
@@ -35,4 +35,10 @@ color: color-mix(in hwb,#ff0 12%,#808080);
 
 ```
 a{color:#8f8f71}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in hwb,#ff0 12%,#808080)}
 ```

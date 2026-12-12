@@ -172,43 +172,43 @@ Program[0,841] sourceType="module"
 
 ```
 function bumped(count) {
-count++;
-console.log(count * 1);
+  count++;
+  console.log(count * 1);
 }
 bumped(2);
 function added(text, more) {
-text = text + "b";
-more += 1;
-console.log(text, more);
+  text = text + "b";
+  more += 1;
+  console.log(text, more);
 }
 added("a", 4);
 function outer() {
-function inner(step) {
-step--;
-return step;
-}
-return inner(10);
+  function inner(step) {
+    step--;
+    return step;
+  }
+  return inner(10);
 }
 console.log(outer());
 function twice(value) {
-value++;
-console.log(value);
+  value++;
+  console.log(value);
 }
 twice(1);
 twice(2);
 function spread(value) {
-value++;
-console.log(value);
+  value++;
+  console.log(value);
 }
-spread.apply(null, [ 5 ]);
+spread.apply(null, [5]);
 function mapped(value) {
-value++;
-console.log(value, arguments[0]);
+  value++;
+  console.log(value, arguments[0]);
 }
 mapped(7);
 function looped(value) {
-value++;
-console.log(value);
+  value++;
+  console.log(value);
 }
 for (var i = 0; i < 2; i++) looped(i);
 ```
@@ -229,4 +229,53 @@ console.log(3),console.log("ab",5),console.log(function(step){return--step}(10))
 
 ```
 function bumped(count){count++,console.log(+count)}bumped(2);function added(text,more){text+="b",more+=1,console.log(text,more)}added("a",4);function outer(){return function(step){return--step}(10)}console.log(outer());function twice(value){value++,console.log(value)}twice(1),twice(2);function spread(value){value++,console.log(value)}spread.apply(null,[5]);function mapped(value){value++,console.log(value,arguments[0])}mapped(7);function looped(value){value++,console.log(value)}for(var i=0;i<2;i++)looped(i);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A declaration whose one read is a call takes what the call passes for a
+// parameter it writes, as a function written at its call does.
+function bumped(count) {
+	count++;
+	console.log(count * 1);
+}
+bumped(2);
+function added(text, more) {
+	text = text + "b";
+	more += 1;
+	console.log(text, more);
+}
+added("a", 4);
+function outer() {
+	function inner(step) {
+		step--;
+		return step;
+	}
+	return inner(10);
+}
+console.log(outer());
+// Each read of its name, a spread or `arguments` keeps the parameter.
+function twice(value) {
+	value++;
+	console.log(value);
+}
+twice(1);
+twice(2);
+function spread(value) {
+	value++;
+	console.log(value);
+}
+spread.apply(null, [5]);
+function mapped(value) {
+	value++;
+	console.log(value, arguments[0]);
+}
+mapped(7);
+function looped(value) {
+	value++;
+	console.log(value);
+}
+for (var i = 0; i < 2; i++) looped(i);
+
 ```

@@ -20,8 +20,8 @@ Stylesheet[0,46]
 
 ```
 a {
-align-items: baseline;
-justify-items: baseline;
+  align-items: baseline;
+  justify-items: baseline;
 }
 ```
 
@@ -29,4 +29,10 @@ justify-items: baseline;
 
 ```
 a{place-items:baseline}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{align-items:baseline;justify-items:baseline}
 ```

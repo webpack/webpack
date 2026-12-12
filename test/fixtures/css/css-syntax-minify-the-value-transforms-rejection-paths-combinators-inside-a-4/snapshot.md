@@ -35,7 +35,7 @@ Stylesheet[0,32]
 
 ```
 :is(.a > .b, .c ~ .d) {
-color: red;
+  color: red;
 }
 ```
 
@@ -43,4 +43,10 @@ color: red;
 
 ```
 :is(.a>.b,.c~.d){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(.a > .b, .c ~ .d){color:red}
 ```

@@ -73,7 +73,18 @@ Program[0,132] sourceType="module"
 
 ```
 function t(g) {
-return [ (g(), {})?.b, [ 1 ]?.x, (void 0)?.x, null?.x, `a`?.length, (1 + a)?.b, (-a)?.b, (void a)?.b, function() {}?.(), (g(), a)?.b ];
+  return [
+    (g(), {})?.b,
+    [1]?.x,
+    (void 0)?.x,
+    null?.x,
+    `a`?.length,
+    (1 + a)?.b,
+    (-a)?.b,
+    (void a)?.b,
+    function() {}?.(),
+    (g(), a)?.b
+  ];
 }
 ```
 
@@ -87,4 +98,10 @@ function t(g){return[(g(),{})?.b,[1]?.x,(void 0)?.x,null?.x,`a`?.length,(1+a)?.b
 
 ```
 function t(n){return[(n(),{}).b,[1].x,void 0,void 0,`a`.length,(1+a).b,(-a).b,(void a)?.b,function(){}(),(n(),a)?.b]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function t(g){return[(g(),{})?.b,[1]?.x,(void 0)?.x,null?.x,`a`?.length,(1+a)?.b,(-a)?.b,(void a)?.b,(function(){})?.(),(g(),a)?.b]}
 ```

@@ -23,8 +23,8 @@ Program[0,13] sourceType="module"
 
 ```
 if (a) {
-a: ;
-b();
+  a: ;
+  b();
 }
 ```
 
@@ -35,6 +35,12 @@ if(a){a:;b()}
 ```
 
 ## prints {"mode":"minify","compress":{"dead_code":false},"mangle":{}}: code
+
+```
+if(a){a:;b()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 if(a){a:;b()}

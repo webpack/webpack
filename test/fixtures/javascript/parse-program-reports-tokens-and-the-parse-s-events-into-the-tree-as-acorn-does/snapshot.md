@@ -25,7 +25,7 @@ Program[0,28] sourceType="module"
 
 ```
 a + b;
-c = [ 1 ];
+c = [1];
 /x/g;
 ```
 
@@ -33,4 +33,11 @@ c = [ 1 ];
 
 ```
 a+b;c=[1];/x/g;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* c */ a + b
+c = [1,]; /x/g
 ```

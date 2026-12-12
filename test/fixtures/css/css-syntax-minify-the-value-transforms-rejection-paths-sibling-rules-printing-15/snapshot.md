@@ -26,9 +26,9 @@ Stylesheet[0,28]
 
 ```
 [href="a:b"] {
-top: 0;
+  top: 0;
 }.b {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -36,4 +36,10 @@ top: 0;
 
 ```
 .b,[href="a:b"]{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[href="a:b"]{top:0}.b{top:0}
 ```

@@ -31,7 +31,7 @@ warning[5,6]:invalid-escape
 ```
 a[x=y/**/\
 ] {
-color: red;
+  color: red;
 }
 ```
 
@@ -39,5 +39,12 @@ color: red;
 
 ```
 a[x=y \
+]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a[x=y\
 ]{color:red}
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-width: min-intrinsic;
+  width: min-intrinsic;
 }
 ```
 
@@ -27,4 +27,10 @@ width: min-intrinsic;
 
 ```
 a{width:min-intrinsic}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: min-intrinsic; }
 ```

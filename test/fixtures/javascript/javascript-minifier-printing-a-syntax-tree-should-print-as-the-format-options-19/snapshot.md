@@ -21,11 +21,17 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ "\n\r\t\b\f\v\u2028\u2029\ufeff\0 \x001\\", "a'", 'b"', '\'""' ];
+x = ["\n\r\t\b\f\v\u2028\u2029\ufeff\0 \x001\\", "a'", 'b"', '\'""'];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x=["\n\r\t\b\f\v\u2028\u2029\ufeff\0 \x001\\","a'",'b"','\'""'];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = ['\n\r\t\b\f\v\u2028\u2029\ufeff\0 \x001\\', "a'", 'b"', "'\"\""]
 ```

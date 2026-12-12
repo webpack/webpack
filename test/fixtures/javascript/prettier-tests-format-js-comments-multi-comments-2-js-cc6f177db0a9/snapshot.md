@@ -24,7 +24,7 @@ Program[0,108] sourceType="module"
 ```
 const x = 0;
 if (true) {
-x;
+  x;
 }
 ```
 
@@ -32,4 +32,16 @@ x;
 
 ```
 const x=0;if(true){x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+  const x = 0;
+  
+  /* istanbul ignore if */ // debug case currently not triggered
+  if (true) {
+    x;
+  }
+
 ```

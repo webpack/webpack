@@ -52,18 +52,22 @@ Program[0,88] sourceType="module"
 
 ```
 function f() {
-return [ x => {
-a();
-return b;
-}, x => {
-a();
-b();
-return {c: 1};
-}, x => {
-a();
-var y;
-return y;
-} ];
+  return [
+    x => {
+      a();
+      return b;
+    },
+    x => {
+      a();
+      b();
+      return { c: 1 };
+    },
+    x => {
+      a();
+      var y;
+      return y;
+    }
+  ];
 }
 ```
 
@@ -77,4 +81,10 @@ function f(){return[x=>{a();return b},x=>{a();b();return{c:1}},x=>{a();var y;ret
 
 ```
 function f(){return[r=>(a(),b),r=>(a(),b(),{c:1}),r=>{a()}]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return[x=>{a();return b},x=>{a();b();return{c:1}},x=>{a();var y;return y}]}
 ```

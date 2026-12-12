@@ -23,8 +23,8 @@ Program[0,30] sourceType="module"
 
 ```
 function f() {
-if (x) return;
-y();
+  if (x) return;
+  y();
 }
 ```
 
@@ -38,4 +38,11 @@ function f(){if(x)return;y()}
 
 ```
 function f(){x||y()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(x)return;y()}
+
 ```

@@ -23,13 +23,24 @@ Program[0,52] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function*() {
-return {* [yield iter]() {}};
-});
+(
+  function*() {
+    return { * [yield iter]() {} };
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function*(){return{*[yield iter](){}}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function*() {
+    return { *[yield iter]() {} }
+})
+
 ```

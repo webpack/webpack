@@ -20,11 +20,17 @@ Program[0,16] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ 1, 2, 3 ];
+x = [1, 2, 3];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x=[1,2,3];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = [ 1, 2, 3, ]
 ```

@@ -19,14 +19,24 @@ Program[0,48] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-return;
-x;
-});
+(
+  function() {
+    return;
+    x;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){return;x});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){ return/* Multiline
+Comment */x; })
+
 ```

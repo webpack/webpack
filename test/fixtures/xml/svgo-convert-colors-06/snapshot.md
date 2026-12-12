@@ -52,7 +52,7 @@ Document[0,400]
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
     <path fill="white"/>
-    <mask id="mask1" fill="white" />
+    <mask id="mask1" fill="white"/>
     <mask id="mask2">
         <path fill="rgba(255,255,255,0.75)"/>
     </mask>
@@ -91,4 +91,25 @@ Document[0,400]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path fill="#fff"/><mask fill="#fff" id="mask1"/><mask id="mask2"><path fill="rgba(255,255,255,0.75)"/></mask><mask id="mask3"><path fill="#fff"/><path stroke="#000"/><mask fill="rgba(0,0,0,.5)" id="inner-mask"/></mask><path fill="red"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <path fill="white"/>
+    <mask id="mask1" fill="white" />
+    <mask id="mask2">
+        <path fill="rgba(255,255,255,0.75)"/>
+    </mask>
+    <mask id="mask3">
+        <g>
+            <path fill="white"/>
+            <path stroke="black"/>
+        </g>
+        <mask id="inner-mask" fill="rgba(0,0,0,.5)"></mask>
+    </mask>
+    <path fill="red"/>
+</svg>
+
 ```

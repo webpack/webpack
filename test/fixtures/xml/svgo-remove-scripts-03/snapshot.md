@@ -38,3 +38,14 @@ Document[0,178]
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><a href="https://yewtu.be/watch?v=dQw4w9WgXcQ"><text onclick="alert('uwu')" y="10">uwu</text></a></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <a href="https://yewtu.be/watch?v=dQw4w9WgXcQ">
+    <text y="10" onclick="alert('uwu')">uwu</text>
+  </a>
+</svg>
+
+```

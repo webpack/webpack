@@ -20,7 +20,7 @@ Program[0,27] sourceType="module"
 
 ```
 class C {
-[fname]=value;
+  [fname]=value;
 }
 ```
 
@@ -28,4 +28,10 @@ class C {
 
 ```
 class C{[fname]=value}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { [fname] = value }
 ```

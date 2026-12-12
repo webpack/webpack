@@ -40,17 +40,27 @@ Program[0,93] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-fn(this);
-})();
+(
+  function() {
+    fn(this);
+  }
+)();
 (() => fn(arguments))();
-(function(a) {
-fn(a);
-}).call(x, 1);
+(
+  function(a) {
+    fn(a);
+  }
+).call(x, 1);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){fn(this)})();(()=>fn(arguments))();(function(a){fn(a)}).call(x,1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { fn(this); })(); (() => fn(arguments))(); (function (a) { fn(a); }).call(x, 1);
 ```

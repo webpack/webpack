@@ -22,7 +22,7 @@ Stylesheet[0,20]
 
 ```
 .bar .baz {
-color: red;
+  color: red;
 }
 ```
 
@@ -30,4 +30,11 @@ color: red;
 
 ```
 .bar .baz{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.bar
+.baz{color:red}
 ```

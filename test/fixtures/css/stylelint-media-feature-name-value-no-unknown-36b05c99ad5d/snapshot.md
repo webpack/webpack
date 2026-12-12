@@ -21,6 +21,5 @@ Stylesheet[0,36]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (hover: /* a comment */15) {
-}
+@media (hover: /* a comment */15) {}
 ```

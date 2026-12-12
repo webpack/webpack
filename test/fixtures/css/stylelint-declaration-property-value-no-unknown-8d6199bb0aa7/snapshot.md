@@ -20,7 +20,7 @@ Stylesheet[0,37]
 
 ```
 a {
-top: env(titlebar-area-height);
+  top: env(titlebar-area-height);
 }
 ```
 
@@ -28,4 +28,10 @@ top: env(titlebar-area-height);
 
 ```
 a{top:env(titlebar-area-height)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: env(titlebar-area-height); }
 ```

@@ -23,10 +23,10 @@ Program[0,40] sourceType="module"
 
 ```
 function f() {
-switch (foo) {
-default:
-baz();
-}
+  switch (foo) {
+    default:
+    baz();
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ function f(){switch(foo){default:baz()}}
 
 ```
 function f(){foo,baz()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(foo){default:baz()}}
 ```

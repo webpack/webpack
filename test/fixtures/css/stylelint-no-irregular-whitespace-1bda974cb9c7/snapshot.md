@@ -23,6 +23,16 @@ Stylesheet[57,186]
 ## prints {"mode":"beautify"}: code
 
 ```
- b, a b   {
-}
+ b, a b   {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line no-irregular-whitespace */
+ b, /* stylelint-disable-next-line no-irregular-whitespace */
+a b
+/* stylelint-disable-next-line no-irregular-whitespace */
+ 
+{}
 ```

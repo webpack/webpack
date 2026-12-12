@@ -46,13 +46,19 @@ Program[0,97] sourceType="module"
 
 ```
 function f(a) {
-var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : x;
-var x = 1;
-return [ b, x ];
+  var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : x;
+  var x = 1;
+  return [b, x];
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:x;var x=1;return[b,x]}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:x;var x=1;return[b,x]}

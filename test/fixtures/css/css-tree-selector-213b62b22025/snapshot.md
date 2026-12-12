@@ -21,11 +21,17 @@ Stylesheet[0,28]
 
 ```
 :has(var(--test)) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:has(var(--test)){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :has(var(--test)){color:red}

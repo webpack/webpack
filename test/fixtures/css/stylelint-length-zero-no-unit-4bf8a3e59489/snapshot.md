@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 a {
-right: .0rem;
+  right: .0rem;
 }
 ```
 
@@ -27,4 +27,10 @@ right: .0rem;
 
 ```
 a{right:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { right: .0rem; }
 ```

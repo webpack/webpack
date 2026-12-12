@@ -24,7 +24,7 @@ error[11,12]:eof-in-escape
 
 ```
 a {
-color: foo�;
+  color: foo�;
 }
 ```
 
@@ -32,4 +32,10 @@ color: foo�;
 
 ```
 a{color:foo�}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:foo\
 ```

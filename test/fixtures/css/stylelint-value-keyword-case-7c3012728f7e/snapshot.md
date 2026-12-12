@@ -26,7 +26,7 @@ Stylesheet[0,34]
 
 ```
 a {
-font: (italic Bold 10px/8PX);
+  font: (italic Bold 10px/8PX);
 }
 ```
 
@@ -34,4 +34,10 @@ font: (italic Bold 10px/8PX);
 
 ```
 a{font:(italic Bold 10px/8px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: (italic Bold 10px/8PX) }
 ```

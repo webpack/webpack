@@ -20,7 +20,7 @@ Stylesheet[0,28]
 
 ```
 a {
-transform: UNKNOWN(4);
+  transform: UNKNOWN(4);
 }
 ```
 
@@ -28,4 +28,10 @@ transform: UNKNOWN(4);
 
 ```
 a{transform:unknown(4)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: UNKNOWN(4); }
 ```

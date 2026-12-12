@@ -45,10 +45,10 @@ Program[0,144] sourceType="module"
 
 ```
 function skipSmall() {
-rows: for (var index = 0; index < 5; ++index) {
-if (index < 3) continue rows;
-console.log(index);
-}
+  rows: for (var index = 0; index < 5; ++index) {
+    if (index < 3) continue rows;
+    console.log(index);
+  }
 }
 skipSmall();
 ```
@@ -63,4 +63,17 @@ function skipSmall(){rows:for(var index=0;index<5;++index){if(index<3)continue r
 
 ```
 function skipSmall(){for(var index=0;index<5;++index)index<3||console.log(index)}skipSmall();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function skipSmall() {
+	rows: for (var index = 0; index < 5; ++index) {
+		if (index < 3) continue rows;
+		console.log(index);
+	}
+}
+skipSmall();
+
 ```

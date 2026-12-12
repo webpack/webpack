@@ -64,26 +64,26 @@ Program[0,160] sourceType="module"
 
 ```
 function m() {
-g();
-return 1;
+  g();
+  return 1;
 }
 function n() {
-h();
-return 0;
+  h();
+  return 0;
 }
 if (m()) {
-x();
-y();
+  x();
+  y();
 } else {
-z();
-w();
+  z();
+  w();
 }
 if (n()) {
-x();
-y();
+  x();
+  y();
 } else {
-z();
-w();
+  z();
+  w();
 }
 ```
 
@@ -91,4 +91,32 @@ w();
 
 ```
 function m(){g();return 1}function n(){h();return 0}if(m()){x();y()}else{z();w()}if(n()){x();y()}else{z();w()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function m() {
+	g();
+	return 1;
+}
+function n() {
+	h();
+	return 0;
+}
+if (m()) {
+	x();
+	y();
+} else {
+	z();
+	w();
+}
+if (n()) {
+	x();
+	y();
+} else {
+	z();
+	w();
+}
+
 ```

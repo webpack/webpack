@@ -43,15 +43,19 @@ Program[0,108] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-[a()]() {}
-static ["prototype"]() {}
-}), class {
-[a()];
-static ["prototype"]=1;
-}, class {
-[a()];
-static [k()]=1;
+(
+  class {
+    [a()]() {}
+    static ["prototype"]() {}
+  }
+),
+class {
+  [a()];
+  static ["prototype"]=1;
+},
+class {
+  [a()];
+  static [k()]=1;
 };
 ```
 
@@ -59,4 +63,10 @@ static [k()]=1;
 
 ```
 (class{[a()](){}static["prototype"](){}}),class{[a()];static["prototype"]=1},class{[a()];static[k()]=1};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{[a()](){}static["prototype"](){}}),(class{[a()];static["prototype"]=1}),(class{[a()];static[k()]=1});
 ```

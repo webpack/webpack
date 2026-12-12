@@ -18,7 +18,7 @@ Stylesheet[0,34]
 
 ```
 a {
-justify-content: unset !important;
+  justify-content: unset !important;
 }
 ```
 
@@ -32,4 +32,10 @@ a{justify-content:unset!important}
 
 ```
 a{-ms-flex-pack:unset!important;justify-content:unset!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{justify-content:unset!important}
 ```

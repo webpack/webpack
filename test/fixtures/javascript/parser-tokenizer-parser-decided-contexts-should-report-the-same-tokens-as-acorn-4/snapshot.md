@@ -27,7 +27,7 @@ Program[0,33] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {a: {} / 2};
+x = { a: {} / 2 };
 label: {}
 /re/;
 ```
@@ -36,4 +36,10 @@ label: {}
 
 ```
 x={a:{}/2};label:{}/re/;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { a: {} / 2 }; label: {} /re/
 ```

@@ -22,11 +22,17 @@ Stylesheet[0,25]
 
 ```
 a {
-stroke-dasharray: 1 0 0;
+  stroke-dasharray: 1 0 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{stroke-dasharray:1 0 0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{stroke-dasharray:1 0 0}

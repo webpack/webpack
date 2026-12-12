@@ -28,8 +28,8 @@ Stylesheet[0,48]
 
 ```
 a {
-font: oblique 10deg 12px/1 serif;
-line-height: 2;
+  font: oblique 10deg 12px/1 serif;
+  line-height: 2;
 }
 ```
 
@@ -43,4 +43,10 @@ a{font:oblique 10deg 12px/2 serif}
 
 ```
 a{font:oblique 10deg 12px/2 serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:oblique 10deg 12px/1 serif;line-height:2}
 ```

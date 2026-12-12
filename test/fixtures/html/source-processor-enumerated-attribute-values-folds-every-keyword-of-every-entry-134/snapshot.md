@@ -7,7 +7,7 @@ attr[8,18|20,30|19,20|30,31]" open[0,32|1,7] end=32
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,32]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[0,32]:expected-doctype-but-got-start-tag warning[32,32]:expected-closing
 
 ```
 <button formmethod=ZzCustomZz></button>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<button formmethod="ZzCustomZz">
 ```

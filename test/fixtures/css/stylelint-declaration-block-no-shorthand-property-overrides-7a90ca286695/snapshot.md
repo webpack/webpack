@@ -21,8 +21,8 @@ Stylesheet[0,58]
 
 ```
 a {
-border-inline-start-color: red;
-border-style: solid;
+  border-inline-start-color: red;
+  border-style: solid;
 }
 ```
 
@@ -30,4 +30,10 @@ border-style: solid;
 
 ```
 a{border-inline-start-color:red;border-style:solid}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-inline-start-color: red; border-style: solid; }
 ```

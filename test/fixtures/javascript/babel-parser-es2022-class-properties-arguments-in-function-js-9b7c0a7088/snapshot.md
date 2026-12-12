@@ -27,11 +27,11 @@ Program[0,71] sourceType="module"
 
 ```
 function fn() {
-class A {
-foo=function f() {
-arguments;
-};
-}
+  class A {
+    foo=function f() {
+      arguments;
+    };
+  }
 }
 ```
 
@@ -39,4 +39,14 @@ arguments;
 
 ```
 function fn(){class A{foo=function f(){arguments}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function fn() {
+  class A {
+    foo = function f() { arguments };
+  }
+}
 ```

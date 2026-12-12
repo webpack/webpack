@@ -26,7 +26,7 @@ Stylesheet[0,38]
 
 ```
 a {
-background: 0% 0%/auto no-repeat red;
+  background: 0% 0%/auto no-repeat red;
 }
 ```
 
@@ -34,4 +34,10 @@ background: 0% 0%/auto no-repeat red;
 
 ```
 a{background:no-repeat red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:0% 0%/auto no-repeat red}
 ```

@@ -19,13 +19,20 @@ Stylesheet[0,42]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes foo {
-}@media {
-}
+@keyframes foo {}@media {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @keyframes foo{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {}
+/* comment */
+
+@media {}
 ```

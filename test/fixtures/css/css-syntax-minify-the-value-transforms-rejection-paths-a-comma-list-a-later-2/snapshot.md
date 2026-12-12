@@ -26,8 +26,8 @@ Stylesheet[0,64]
 
 ```
 a {
-font-family: -webkit-a,"x\",y";
-font-family: a,-webkit-a,"x\",y";
+  font-family: -webkit-a,"x\",y";
+  font-family: a,-webkit-a,"x\",y";
 }
 ```
 
@@ -35,4 +35,10 @@ font-family: a,-webkit-a,"x\",y";
 
 ```
 a{font-family:a,-webkit-a,'x",y'}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:-webkit-a,"x\",y";font-family:a,-webkit-a,"x\",y"}
 ```

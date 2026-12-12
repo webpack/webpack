@@ -36,9 +36,9 @@ Stylesheet[0,72]
 
 ```
 @keyframes k {
-0% {
-transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
-}
+  0% {
+    transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
+  }
 }
 ```
 
@@ -52,4 +52,10 @@ transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
 
 ```
 @keyframes k{0%{transform:translate3d(1px,0,calc(0% + 2px))}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{transform:translate3d(calc(0% + 1px),0,calc(0% + 2px))}}
 ```

@@ -37,3 +37,12 @@ export default m345 + 26;
 ```
 const n345=345;const m345=n345*5;export default m345+26;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n345 = 345;
+const m345 = n345 * 5;
+export default m345 + 26;
+
+```

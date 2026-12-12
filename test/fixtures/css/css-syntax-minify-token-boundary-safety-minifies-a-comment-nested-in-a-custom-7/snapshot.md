@@ -21,7 +21,7 @@ Stylesheet[0,33]
 
 ```
 a {
---x: foo(1px/*c*/2px)/*c*/bar();
+  --x: foo(1px/*c*/2px)/*c*/bar();
 }
 ```
 
@@ -29,4 +29,10 @@ a {
 
 ```
 a{--x:foo(1px 2px)bar()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:foo(1px/*c*/2px)/*c*/bar()}
 ```

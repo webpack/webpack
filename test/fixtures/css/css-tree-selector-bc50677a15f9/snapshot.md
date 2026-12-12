@@ -21,11 +21,17 @@ Stylesheet[0,29]
 
 ```
 :nth-child(3n+2e1) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:nth-child(3n+2e1){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :nth-child(3n+2e1){color:red}

@@ -58,23 +58,29 @@ Program[0,127] sourceType="module"
 
 ```
 function f(n) {
-switch (n) {
-case 0:
-const x = 1;
-case 1:
-const a = x;
-return () => a;
-}
+  switch (n) {
+    case 0:
+    const x = 1;
+    case 1:
+    const a = x;
+    return () => a;
+  }
 }
 try {
-f(1);
-console.log("no");
+  f(1);
+  console.log("no");
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(n){switch(n){case 0:const x=1;case 1:const a=x;return()=>a}}try{f(1);console.log("no")}catch(e){console.log(e.name)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(n){switch(n){case 0:const x=1;case 1:const a=x;return()=>a}}try{f(1);console.log("no")}catch(e){console.log(e.name)}

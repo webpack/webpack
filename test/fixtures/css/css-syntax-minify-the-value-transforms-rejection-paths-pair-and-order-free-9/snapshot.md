@@ -22,9 +22,9 @@ Stylesheet[0,61]
 
 ```
 a {
-outline-width: 3px;
-outline-style: dashed;
-outline-color: #1234;
+  outline-width: 3px;
+  outline-style: dashed;
+  outline-color: #1234;
 }
 ```
 
@@ -32,4 +32,10 @@ outline-color: #1234;
 
 ```
 a{outline:3px dashed#1234}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{outline-width:3px;outline-style:dashed;outline-color:#1234}
 ```

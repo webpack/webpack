@@ -28,12 +28,12 @@ Program[0,49] sourceType="module"
 
 ```
 function f() {
-switch (foo) {
-case 1:
-baz();
-break;
-}
-h();
+  switch (foo) {
+    case 1:
+    baz();
+    break;
+  }
+  h();
 }
 ```
 
@@ -47,4 +47,10 @@ function f(){switch(foo){case 1:baz();break}h()}
 
 ```
 function f(){foo===1&&baz(),h()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(foo){case 1:baz();break;}h()}
 ```

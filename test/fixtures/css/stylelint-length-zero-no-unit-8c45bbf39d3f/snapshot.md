@@ -21,7 +21,7 @@ Stylesheet[0,25]
 
 ```
 a {
-transition: top 0s;
+  transition: top 0s;
 }
 ```
 
@@ -29,4 +29,10 @@ transition: top 0s;
 
 ```
 a{transition:top}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: top 0s; }
 ```

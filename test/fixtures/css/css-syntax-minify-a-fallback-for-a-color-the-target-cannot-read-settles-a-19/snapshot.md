@@ -34,8 +34,8 @@ Stylesheet[0,55]
 
 ```
 a {
-color: #00747a;
-color: rgb(from oklch(.5 .1 200) r g b);
+  color: #00747a;
+  color: rgb(from oklch(.5 .1 200) r g b);
 }
 ```
 
@@ -46,6 +46,12 @@ a{color:#00747a;color:rgb(from oklch(.5 .1 200) r g b)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+a{color:#00747a;color:rgb(from oklch(.5 .1 200) r g b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:#00747a;color:rgb(from oklch(.5 .1 200) r g b)}

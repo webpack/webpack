@@ -25,11 +25,17 @@ error[10,10]:eof-in-string
 
 ```
 a {
---x: f(")");
+  --x: f(")");
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:f(")
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:f(")

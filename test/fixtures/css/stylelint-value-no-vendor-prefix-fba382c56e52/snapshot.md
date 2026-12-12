@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-content: "-webkit-flex";
+  content: "-webkit-flex";
 }
 ```
 
@@ -27,4 +27,10 @@ content: "-webkit-flex";
 
 ```
 a{content:"-webkit-flex"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: "-webkit-flex"; }
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,41]
 
 ```
 .foo {
-image-rendering: -o-crisp-edges;
+  image-rendering: -o-crisp-edges;
 }
 ```
 
@@ -28,4 +28,10 @@ image-rendering: -o-crisp-edges;
 
 ```
 .foo{image-rendering:-o-crisp-edges}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { image-rendering: -o-crisp-edges; }
 ```

@@ -79,7 +79,7 @@ if (c) l: 2;
 +(1, 2n);
 -(1, d());
 function* e() {
-yield (1, f());
+  yield (1, f());
 }
 delete (2, x[y]);
 g(), delete (2, x[z]), h();
@@ -96,4 +96,10 @@ a:1;b();if(c)l:2;+(1,2n);-(1,d());function*e(){yield(1,f())}delete(2,x[y]);g(),d
 
 ```
 b(),c,+2n,-d();function*e(){yield f()}x[y],g(),x[z],h(),x[w];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:1;b();if(c)l:2;+(1,2n);-(1,d());function*e(){yield(1,f())}delete(2,x[y]);g(),delete(2,x[z]),h();!delete(2,x[w])
 ```

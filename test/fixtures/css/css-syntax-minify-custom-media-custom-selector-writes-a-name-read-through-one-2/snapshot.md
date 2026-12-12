@@ -56,9 +56,9 @@ Stylesheet[0,124]
 
 ```
 @custom-media --c (--b) and (x:1);@custom-media --b (--a) and (y:1);@custom-media --a (width>1px);@media (--c) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -72,4 +72,10 @@ color: red;
 
 ```
 @media (width>1px) and (y:1) and (x:1){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --c (--b) and (x:1);@custom-media --b (--a) and (y:1);@custom-media --a (width>1px);@media (--c){a{color:red}}
 ```

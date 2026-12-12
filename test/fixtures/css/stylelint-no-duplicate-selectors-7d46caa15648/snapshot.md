@@ -34,9 +34,13 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
-:is(a, b) c {
-}a, b {
-& c {
+:is(a, b) c {}a, b {
+  & c {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(a, b) c {} a, b { & c {} }
 ```

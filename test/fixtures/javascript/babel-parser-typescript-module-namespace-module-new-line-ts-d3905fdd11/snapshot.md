@@ -36,3 +36,16 @@ module;
 ```
 module;Foo;{}module;"m";{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+module
+Foo
+{}
+
+module
+'m'
+{}
+
+```

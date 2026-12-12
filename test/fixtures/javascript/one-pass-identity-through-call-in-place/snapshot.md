@@ -146,21 +146,22 @@ Program[0,547] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = a => function() {
-return a;
-}();
+const id =
+  a => function() {
+    return a;
+  }();
 const undef = a => (a => a)();
 const five = a => (() => 5)();
 const nothing = a => function() {}();
 function named(a) {
-return function a() {
-return a;
-}();
+  return function a() {
+    return a;
+  }();
 }
 function own(a) {
-return function() {
-return this;
-}();
+  return function() {
+    return this;
+  }();
 }
 var g = 1;
 const global = a => (() => g)();
@@ -192,4 +193,32 @@ const id=a=>a,undef=a=>{},five=a=>5,nothing=a=>{};function named(a){return funct
 
 ```
 function n(n){return function n(){return n}()}function o(n){return function(){return this}()}var t=1;let e=n=>t;t=2,console.log(1,"x",void 0,void 0,5,5),console.log(void 0,void 0,typeof n(),typeof n()),console.log(typeof o(),typeof o(),e(),e());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const id = (a) => (function () {
+	return a;
+})();
+const undef = (a) => ((a) => a)();
+const five = (a) => (() => 5)();
+const nothing = (a) => (function () {})();
+function named(a) {
+	return (function a() {
+		return a;
+	})();
+}
+function own(a) {
+	return (function () {
+		return this;
+	})();
+}
+var g = 1;
+const global = (a) => (() => g)();
+g = 2;
+console.log(id(1), id("x"), undef(3), undef(4), five(1), five(2));
+console.log(nothing(1), nothing(2), typeof named(1), typeof named(2));
+console.log(typeof own(1), typeof own(2), global(1), global(2));
+
 ```

@@ -7,7 +7,7 @@ comment[0,39|4,36|0,4]<!-- text[39,40] open[40,46|41,45] text[46,49] open[49,55|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,143]
   childNodes[0]: Comment[0,39] value=" htmlhint attr-lowercase: false "
   childNodes[1]: Element[40,143] name="html" name[41,45] content[46,143] startTag[40,46]
     childNodes[0]: Element[0,0] name="head"
@@ -50,4 +50,17 @@ warning[40,46]:expected-doctype-but-got-start-tag
   
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- htmlhint attr-lowercase: false -->
+<html>
+  <body>
+    <a href="#">Anchor</a>
+    <div hidden class="foo" id=bar></div>
+  </body>
+</html>
+
 ```

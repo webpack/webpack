@@ -29,3 +29,9 @@ for(;;);
 ```
 for(;;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (;;);
+```

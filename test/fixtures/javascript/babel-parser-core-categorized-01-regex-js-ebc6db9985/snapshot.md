@@ -31,3 +31,10 @@ const x = function foo() {} / 42 / i;
 ```
 const x=function foo(){}/42/i;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const x = function foo() {} /42/i
+
+```

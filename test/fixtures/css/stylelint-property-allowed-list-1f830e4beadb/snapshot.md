@@ -21,7 +21,7 @@ Stylesheet[0,27]
 
 ```
 a {
-text-stroke: 2px red;
+  text-stroke: 2px red;
 }
 ```
 
@@ -29,4 +29,10 @@ text-stroke: 2px red;
 
 ```
 a{text-stroke:2px red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-stroke: 2px red; }
 ```

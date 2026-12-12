@@ -96,8 +96,8 @@ Program[0,183] sourceType="module"
 ```
 (a, b) ? c : d;
 f((a, b));
-[ (a, b) ];
-({a: (a, b)});
+[(a, b)];
+({ a: (a, b) });
 a[b, c];
 (a, b).c;
 void (a, b);
@@ -153,4 +153,10 @@ a,b?c:d,f((a,b)),a,b,a,b,a[b,c],(a,b).c,a,b,x=2;var v=2;for(a,b;c,d;e,f);for(x o
 
 ```
 a,b?c:d,f((a,b)),a,b,a,b,a[b,c],(a,b).c,a,b,x=2;var v=2;for(a,b;c,d;e,f);for(x of(a,b));for(x in a,b);a,b;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(a, b) ? c : d; f((a, b)); [(a, b)]; ({ a: (a, b) }); a[(b, c)]; (a, b).c; void (a, b); x = (1, 2); var v = (1, 2); for (a, b; c, d; e, f); for (x of (a, b)); for (x in a, b); (a, b);
 ```

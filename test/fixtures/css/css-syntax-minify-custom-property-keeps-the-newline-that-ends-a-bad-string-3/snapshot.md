@@ -35,17 +35,24 @@ warning[56,57]:newline-in-string
 
 ```
 @property --x {
-syntax: "*";
-inherits: false;
-initial-value: "a
+  syntax: "*";
+  inherits: false;
+  initial-value: "a
 ;
-color: red;
+  color: red;
 }b {
-c: d;
+  c: d;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@property --x{syntax:"*";inherits:false;initial-value:"a
+;color:red}b{c:d}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @property --x{syntax:"*";inherits:false;initial-value:"a

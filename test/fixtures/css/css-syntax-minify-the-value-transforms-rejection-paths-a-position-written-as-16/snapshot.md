@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 a {
-offset-anchor: left top;
+  offset-anchor: left top;
 }
 ```
 
@@ -28,4 +28,10 @@ offset-anchor: left top;
 
 ```
 a{offset-anchor:0%0%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{offset-anchor:left top}
 ```

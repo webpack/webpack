@@ -21,11 +21,17 @@ Stylesheet[0,39]
 
 ```
 a {
-background: linear-gradient(red,blue);
+  background: linear-gradient(red,blue);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background:linear-gradient(red,blue)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:linear-gradient(red,blue)}

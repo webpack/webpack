@@ -31,15 +31,15 @@ Stylesheet[0,33]
 
 ```
 a {
-b {
-c {
-d {
-e {
-top: 0;
-}
-}
-}
-}
+  b {
+    c {
+      d {
+        e {
+          top: 0;
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -47,4 +47,10 @@ top: 0;
 
 ```
 a{b{c{d{e{top:0}}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { c { d { e { top: 0; }}}}}
 ```

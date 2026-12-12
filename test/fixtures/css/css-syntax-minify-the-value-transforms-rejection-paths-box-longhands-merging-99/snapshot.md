@@ -24,11 +24,17 @@ Stylesheet[0,30]
 
 ```
 ::-ms-expand:is(.b) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+::-ms-expand:is(.b){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ::-ms-expand:is(.b){color:red}

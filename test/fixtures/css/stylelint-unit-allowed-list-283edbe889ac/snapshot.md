@@ -22,7 +22,7 @@ Stylesheet[0,24]
 
 ```
 a {
-top: calc(10em*3);
+  top: calc(10em*3);
 }
 ```
 
@@ -30,4 +30,10 @@ top: calc(10em*3);
 
 ```
 a{top:30em}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(10em*3); }
 ```

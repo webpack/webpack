@@ -28,11 +28,11 @@ Stylesheet[0,89]
 
 ```
 a {
-padding-top: 1px;
-padding-bottom: 1px;
+  padding-top: 1px;
+  padding-bottom: 1px;
 }b {
-padding-left: 1px;
-padding-right: 1px;
+  padding-left: 1px;
+  padding-right: 1px;
 }
 ```
 
@@ -40,4 +40,10 @@ padding-right: 1px;
 
 ```
 a{padding-top:1px;padding-bottom:1px}b{padding-left:1px;padding-right:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding-top: 1px; padding-bottom: 1px; } b { padding-left: 1px; padding-right: 1px; }
 ```

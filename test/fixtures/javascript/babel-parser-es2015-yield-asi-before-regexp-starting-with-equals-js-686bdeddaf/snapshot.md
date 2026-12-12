@@ -33,10 +33,10 @@ Program[0,73] sourceType="module"
 
 ```
 function* g() {
-a ? b : yield () => {};
-/=/;
-a ? b : yield;
-/=/;
+  a ? b : yield () => {};
+  /=/;
+  a ? b : yield;
+  /=/;
 }
 ```
 
@@ -44,4 +44,16 @@ a ? b : yield;
 
 ```
 function*g(){a?b:yield()=>{};/=/;a?b:yield;/=/}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* g() {
+  a ? b : yield () => {}
+  /=/;
+  a ? b : yield
+  /=/;
+}
+
 ```

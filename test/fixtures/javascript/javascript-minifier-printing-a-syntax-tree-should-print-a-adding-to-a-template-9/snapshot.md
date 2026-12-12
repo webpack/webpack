@@ -30,7 +30,7 @@ Program[0,38] sourceType="module"
 
 ```
 function f(x, y, g) {
-return [ 1 + 2 + `a${x}` ];
+  return [1 + 2 + `a${x}`];
 }
 ```
 
@@ -44,4 +44,10 @@ function f(x,y,g){return[1+2+`a${x}`]}
 
 ```
 function f(x,y,g){return[`3a${x}`]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,y,g){return[1+2+`a${x}`]}
 ```

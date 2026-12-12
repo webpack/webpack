@@ -19,7 +19,7 @@ Stylesheet[0,28]
 
 ```
 a {
-timeline-scope: --foo;
+  timeline-scope: --foo;
 }
 ```
 
@@ -27,4 +27,10 @@ timeline-scope: --foo;
 
 ```
 a{timeline-scope:--foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { timeline-scope: --foo; }
 ```

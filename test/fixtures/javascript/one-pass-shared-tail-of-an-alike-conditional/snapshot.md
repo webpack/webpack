@@ -103,16 +103,23 @@ Program[0,341] sourceType="module"
 ```
 var log = [];
 function a(value) {
-log.push(value);
-return value;
+  log.push(value);
+  return value;
 }
 function pick(first, second) {
-return a(first) ? a(9) : a(second) ? a(9) : a(9);
+  return a(first) ? a(9) : a(second) ? a(9) : a(9);
 }
 function nested(first, second) {
-return a(first) ? a(second) ? log.length : log.length : log.length;
+  return a(first) ? a(second) ? log.length : log.length : log.length;
 }
-console.log(pick(1, 0), pick(0, 1), pick(0, 0), nested(1, 0), nested(0, 1), log);
+console.log(
+  pick(1, 0),
+  pick(0, 1),
+  pick(0, 0),
+  nested(1, 0),
+  nested(0, 1),
+  log
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -131,4 +138,22 @@ var log=[];function a(value){return log.push(value),value}function pick(first,se
 
 ```
 var log=[];function a(e){return log.push(e),e}function pick(e,n){return a(e)||a(n),a(9)}function nested(e,n){return a(e)&&a(n),log.length}console.log(pick(1,0),pick(0,1),pick(0,0),nested(1,0),nested(0,1),log);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function a(value) {
+	log.push(value);
+	return value;
+}
+function pick(first, second) {
+	return a(first) ? a(9) : a(second) ? a(9) : a(9);
+}
+function nested(first, second) {
+	return a(first) ? (a(second) ? log.length : log.length) : log.length;
+}
+console.log(pick(1, 0), pick(0, 1), pick(0, 0), nested(1, 0), nested(0, 1), log);
+
 ```

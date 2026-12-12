@@ -21,7 +21,7 @@ Stylesheet[0,34]
 
 ```
 html[data-foo] {
-font-size: 1px;
+  font-size: 1px;
 }
 ```
 
@@ -29,4 +29,10 @@ font-size: 1px;
 
 ```
 html[data-foo]{font-size:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+html[data-foo] { font-size: 1px; }
 ```

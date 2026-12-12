@@ -36,7 +36,7 @@ Stylesheet[0,65]
 
 ```
 a {
-color: HSLA(calc(var(--hue) + 30) 28% 50% / 0.2);
+  color: HSLA(calc(var(--hue) + 30) 28% 50% / 0.2);
 }
 ```
 
@@ -44,4 +44,16 @@ color: HSLA(calc(var(--hue) + 30) 28% 50% / 0.2);
 
 ```
 a{color:HSLA(calc(var(--hue) + 30) 28% 50% / .2)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	color: HSLA(
+		calc(var(--hue) + 30)
+		28% 50% /
+		0.2
+	);
+}
 ```

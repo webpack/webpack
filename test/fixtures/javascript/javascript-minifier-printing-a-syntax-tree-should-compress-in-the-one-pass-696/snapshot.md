@@ -77,11 +77,11 @@ Program[0,171] sourceType="module"
 
 ```
 new Set;
-new Map([ [ 1, 2 ] ]);
-new Map([ 1 ]);
+new Map([[1, 2]]);
+new Map([1]);
 new Map(a);
-new WeakSet([ 1 ]);
-new WeakMap([ [ 1, 1 ] ]);
+new WeakSet([1]);
+new WeakMap([[1, 1]]);
 Symbol();
 new Symbol;
 BigInt(1);
@@ -101,4 +101,10 @@ new Set;new Map([[1,2]]);new Map([1]);new Map(a);new WeakSet([1]);new WeakMap([[
 
 ```
 new Map([1]),new Map(a),new WeakSet([1]),new WeakMap([[1,1]]),new Symbol,x=1;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+new Set;new Map([[1,2]]);new Map([1]);new Map(a);new WeakSet([1]);new WeakMap([[1,1]]);Symbol();new Symbol;BigInt(1);Object.isFrozen(1);Object.keys(42);Number.isNaN(1);x=1
 ```

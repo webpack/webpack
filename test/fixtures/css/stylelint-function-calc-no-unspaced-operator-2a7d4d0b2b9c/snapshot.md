@@ -25,7 +25,7 @@ Stylesheet[0,51]
 
 ```
 a {
-top: calc(100% - --my-custom-function(1rem));
+  top: calc(100% - --my-custom-function(1rem));
 }
 ```
 
@@ -33,4 +33,10 @@ top: calc(100% - --my-custom-function(1rem));
 
 ```
 a{top:calc(100% - --my-custom-function(1rem))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(100% - --my-custom-function(1rem)); }
 ```

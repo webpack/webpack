@@ -23,7 +23,7 @@ Program[0,56] sourceType="module"
 
 ```
 function f() {
-console.log("testing line endings");
+  console.log("testing line endings");
 }
 ```
 
@@ -31,4 +31,13 @@ console.log("testing line endings");
 
 ```
 function f(){console.log("testing line endings")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+  console.log("testing line endings");
+}
+
 ```

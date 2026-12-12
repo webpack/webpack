@@ -7,7 +7,7 @@ open[0,8|1,7] open[8,16|9,15] text[16,17] open[17,25|18,24] open[25,33|26,32] te
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,127]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -47,4 +47,10 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[17,25]:unexpected-select
 
 ```
 <select><option>A</select><option>B<select><option>C</select><option>D<select><option>E</select><option>F<select><option>G</select>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<select><option>A<select><option>B<select><option>C<select><option>D<select><option>E<select><option>F<select><option>G<select>
 ```

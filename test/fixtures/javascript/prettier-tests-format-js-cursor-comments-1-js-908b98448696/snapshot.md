@@ -21,7 +21,7 @@ Program[0,52] sourceType="module"
 
 ```
 function ehllooo() {
-const hi = "hi";
+  const hi = "hi";
 }
 ```
 
@@ -29,4 +29,14 @@ const hi = "hi";
 
 ```
 function ehllooo(){const hi="hi"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// hi lol
+function ehllooo () {
+  const hi = "hi"
+}
+
 ```

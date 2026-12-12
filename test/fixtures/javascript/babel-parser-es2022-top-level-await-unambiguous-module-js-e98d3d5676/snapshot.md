@@ -38,7 +38,7 @@ await 0;
 await +0;
 await -0;
 await 0;
-await ([ 0 ]);
+await ([0]);
 await / 0 /u;
 ```
 
@@ -46,4 +46,17 @@ await / 0 /u;
 
 ```
 await 0;await+0;await-0;await 0;await([0]);await/ 0 /u;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+await 0
+
+await + 0
+await - 0
+await ( 0 )
+await [ 0 ]
+await / 0 /u
+
 ```

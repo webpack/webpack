@@ -40,9 +40,9 @@ Program[0,57] sourceType="module"
 
 ```
 function f(p3) {
-[ , b + 1 ], g();
-({a: h()});
-[ k(), , m() ];
+  [, b + 1], g();
+  ({ a: h() });
+  [k(), , m()];
 }
 ```
 
@@ -56,4 +56,10 @@ function f(p3){[,b+1],g();({a:h()});[k(),,m()]}
 
 ```
 function f(p3){b+1,g(),h(),k(),m()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(p3){([,(b+1)],g());({a:(h())});[(k()),,(m())]}
 ```

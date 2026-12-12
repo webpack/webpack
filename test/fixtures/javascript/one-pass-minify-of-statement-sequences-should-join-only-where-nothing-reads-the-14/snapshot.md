@@ -26,9 +26,9 @@ Program[0,33] sourceType="module"
 
 ```
 function f() {
-if (x) return;
-a();
-b();
+  if (x) return;
+  a();
+  b();
 }
 ```
 
@@ -42,7 +42,14 @@ function f(){if(x)return;a();b()}
 
 ```
 function f() {
-if (x) return;
-a(), b();
+  if (x) return;
+  a(),
+  b();
 }
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(x)return;a();b()}
 ```

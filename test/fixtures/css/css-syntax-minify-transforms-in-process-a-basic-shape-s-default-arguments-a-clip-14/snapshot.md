@@ -22,7 +22,7 @@ Stylesheet[0,38]
 
 ```
 a {
-clip-path: path(NONZERO, 'M0 0L1 1');
+  clip-path: path(NONZERO, 'M0 0L1 1');
 }
 ```
 
@@ -30,4 +30,10 @@ clip-path: path(NONZERO, 'M0 0L1 1');
 
 ```
 a{clip-path:path("M0 0L1 1")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:path(NONZERO, 'M0 0L1 1')}
 ```

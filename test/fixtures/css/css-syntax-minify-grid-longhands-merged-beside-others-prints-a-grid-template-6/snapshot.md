@@ -27,9 +27,9 @@ Stylesheet[0,89]
 
 ```
 a {
-grid-template-rows: repeat(2,1px);
-grid-template-columns: 3px;
-grid-template-areas: "a" "b";
+  grid-template-rows: repeat(2,1px);
+  grid-template-columns: 3px;
+  grid-template-areas: "a" "b";
 }
 ```
 
@@ -37,4 +37,10 @@ grid-template-areas: "a" "b";
 
 ```
 a{grid-template-rows:repeat(2,1px);grid-template-columns:3px;grid-template-areas:"a""b"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-rows:repeat(2,1px);grid-template-columns:3px;grid-template-areas:"a" "b"}
 ```

@@ -7,7 +7,7 @@ open[0,10|1,9] doctype[10,25|20,24|-1,-1|-1,-1] attr[31,35|37,38|36,37|38,39]' o
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,125]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,47] name="frameset" name[1,9] content[10,47] startTag[0,10]
@@ -31,4 +31,10 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[10,25]:unexpected-docty
 
 ```
 <html lang=a><frameset><frame></frameset></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<frameset><!DOCTYPE html><html lang='a'><frame></frameset><!DOCTYPE html><html lang='b'></html><!DOCTYPE html><html lang='c'>
 ```

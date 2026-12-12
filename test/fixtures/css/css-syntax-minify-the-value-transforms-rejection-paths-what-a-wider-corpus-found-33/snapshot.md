@@ -30,11 +30,11 @@ Stylesheet[0,74]
 
 ```
 .a {
-margin-top: 0;
+  margin-top: 0;
 }.a {
-margin-bottom: 1px 2px;
-margin-left: 2px;
-margin-right: 2px;
+  margin-bottom: 1px 2px;
+  margin-left: 2px;
+  margin-right: 2px;
 }
 ```
 
@@ -42,4 +42,10 @@ margin-right: 2px;
 
 ```
 .a{margin-top:0;margin-bottom:1px 2px;margin-left:2px;margin-right:2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{margin-top:0}.a{margin-bottom:1px 2px;margin-left:2px;margin-right:2px}
 ```

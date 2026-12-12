@@ -19,7 +19,7 @@ Stylesheet[0,37]
 
 ```
 a {
--webkit-user-modify: read-only;
+  -webkit-user-modify: read-only;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-webkit-user-modify:read-only}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-user-modify: read-only; }
 ```

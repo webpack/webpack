@@ -17,6 +17,11 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
-:--heading {
-}
+:--heading {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:--heading { }
 ```

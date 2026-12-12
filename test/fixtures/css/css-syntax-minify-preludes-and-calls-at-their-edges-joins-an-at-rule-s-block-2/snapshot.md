@@ -23,9 +23,9 @@ Stylesheet[0,38]
 
 ```
 @media print {
-::placeholder {
-color: red;
-}
+  ::placeholder {
+    color: red;
+  }
 }
 ```
 
@@ -39,4 +39,10 @@ color: red;
 
 ```
 @media print{::-webkit-input-placeholder{color:red}::placeholder{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{::placeholder{color:red}}
 ```

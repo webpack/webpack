@@ -18,7 +18,7 @@ Stylesheet[0,17]
 
 ```
 a {
-opacity: 33.33%;
+  opacity: 33.33%;
 }
 ```
 
@@ -26,4 +26,10 @@ opacity: 33.33%;
 
 ```
 a{opacity:.3333}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{opacity:33.33%}
 ```

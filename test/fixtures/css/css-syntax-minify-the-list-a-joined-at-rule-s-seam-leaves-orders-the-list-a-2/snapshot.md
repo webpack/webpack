@@ -38,19 +38,19 @@ Stylesheet[0,68]
 
 ```
 @media all {
-@layer a {
-.b {
-color: red;
-}
-}
-.q {
-left: 0;
-}
-@layer a {
-.a {
-color: red;
-}
-}
+  @layer a {
+    .b {
+      color: red;
+    }
+  }
+  .q {
+    left: 0;
+  }
+  @layer a {
+    .a {
+      color: red;
+    }
+  }
 }
 ```
 
@@ -58,4 +58,10 @@ color: red;
 
 ```
 @media all{@layer a{.a,.b{color:red}}.q{left:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{@layer a{.b{color:red}}.q{left:0}@layer a{.a{color:red}}}
 ```

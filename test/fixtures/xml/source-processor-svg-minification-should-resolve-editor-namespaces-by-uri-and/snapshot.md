@@ -33,5 +33,21 @@ Document[0,344]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:e="http://www.inkscape.org/namespaces/inkscape"
+  xmlns:inkscape="urn:data" e:version="1" inkscape:version="keep"
+><e:view><g>drop subtree</g></e:view><g e:label="editor" label="keep"><e:view xmlns:e="urn:data">keep</e:view></g><e:view xmlns:e="urn:data" e:flag="keep"/><metadata>keep</metadata></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape" xmlns:inkscape="urn:data" e:version="1" inkscape:version="keep"><e:view><g>drop subtree</g></e:view><g e:label="editor" label="keep"><e:view xmlns:e="urn:data">keep</e:view></g><e:view xmlns:e="urn:data" e:flag="keep"/><metadata>keep</metadata></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape" xmlns:inkscape="urn:data" e:version="1" inkscape:version="keep"><e:view><g>drop subtree</g></e:view><g e:label="editor" label="keep"><e:view xmlns:e="urn:data">keep</e:view></g><e:view xmlns:e="urn:data" e:flag="keep"/><metadata>keep</metadata></svg>
 ```

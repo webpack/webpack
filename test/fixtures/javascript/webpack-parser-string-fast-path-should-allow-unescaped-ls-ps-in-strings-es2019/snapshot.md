@@ -31,3 +31,9 @@ var x="\u2028";
 ```
 throws: Unterminated string constant (1:8)
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = ' '
+```

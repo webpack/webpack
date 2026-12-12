@@ -32,11 +32,11 @@ Stylesheet[0,56]
 
 ```
 .p {
-&:hover {
-margin: 0 0 0-15px;
-padding: 0;
-list-style: none;
-}
+  &:hover {
+    margin: 0 0 0-15px;
+    padding: 0;
+    list-style: none;
+  }
 }
 ```
 
@@ -47,6 +47,12 @@ list-style: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.p{&:hover{margin:0 0 0-15px;padding:0;list-style:none}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p{&:hover{margin:0 0 0-15px;padding:0;list-style:none}}

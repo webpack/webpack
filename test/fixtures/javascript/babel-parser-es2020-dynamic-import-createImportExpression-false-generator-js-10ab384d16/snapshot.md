@@ -21,7 +21,7 @@ Program[0,42] sourceType="module"
 
 ```
 function* a() {
-yield import("http");
+  yield import("http");
 }
 ```
 
@@ -29,4 +29,13 @@ yield import("http");
 
 ```
 function*a(){yield import("http")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* a() {
+  yield import('http');
+}
+
 ```

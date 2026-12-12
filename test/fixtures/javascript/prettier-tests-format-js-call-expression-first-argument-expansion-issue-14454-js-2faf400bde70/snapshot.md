@@ -21,11 +21,21 @@ Program[0,81] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(() => {}, scroller.qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq);
+f(
+  () => {},
+  scroller.qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 f(()=>{},scroller.qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+f(() => {}, scroller.qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq)
+
 ```

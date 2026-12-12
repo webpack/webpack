@@ -22,12 +22,18 @@ Stylesheet[0,56]
 
 ```
 a {
-margin-block-start: var(--x);
-margin-block-end: var(--x);
+  margin-block-start: var(--x);
+  margin-block-end: var(--x);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{margin-block-start:var(--x);margin-block-end:var(--x)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{margin-block-start:var(--x);margin-block-end:var(--x)}

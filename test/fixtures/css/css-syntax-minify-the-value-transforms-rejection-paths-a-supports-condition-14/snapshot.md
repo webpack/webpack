@@ -25,13 +25,19 @@ Stylesheet[0,44]
 
 ```
 @supports selector([href="x"]) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@supports selector([href="x"]){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @supports selector([href="x"]){a{color:red}}

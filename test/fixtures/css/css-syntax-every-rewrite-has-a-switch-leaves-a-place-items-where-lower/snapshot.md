@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-place-items: center start;
+  place-items: center start;
 }
 ```
 
@@ -49,6 +49,12 @@ a{place-items:center start}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 59"]}}: code
+
+```
+a{place-items:center start}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{place-items:center start}

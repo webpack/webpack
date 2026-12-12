@@ -27,9 +27,9 @@ Stylesheet[0,60]
 
 ```
 :root {
---foo-color: #f00;
+  --foo-color: #f00;
 }a {
-color: VAR(--boo-color));
+  color: VAR(--boo-color));
 }
 ```
 
@@ -37,4 +37,10 @@ color: VAR(--boo-color));
 
 ```
 :root{--foo-color:#f00}a{color:VAR(--boo-color))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:root { --foo-color: #f00; } a { color: VAR(--boo-color)); }
 ```

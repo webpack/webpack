@@ -13,7 +13,7 @@ Root[0,119]
       children[0]: Paragraph[3,18]
         children: Text[3,17] value="Enable images:"
       children[1]: Code[22,46] name="json" value="{}\n" lang[26,30]
-      children[2]: Html[50,105] value=" <p align=\"center\">\n      <img alt=\"example\">\n    </p>\n"
+      children[2]: Html[50,105] value=" <p align=\"center\">\n   <img alt=\"example\">\n </p>\n"
     children[1]: ListItem[106,119]
       children: Paragraph[109,119]
         children: Text[109,118] value="Continue."
@@ -29,8 +29,25 @@ Root[0,119]
    ```
    
     <p align="center">
-         <img alt="example">
-       </p>
+      <img alt="example">
+    </p>
 
 2. Continue.
+````
+
+## prints {"mode":"copy"}: code
+
+````
+1. Enable images:
+
+    ```json
+    {}
+    ```
+
+    <p align="center">
+      <img alt="example">
+    </p>
+
+2. Continue.
+
 ````

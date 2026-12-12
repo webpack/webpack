@@ -24,7 +24,7 @@ Stylesheet[0,26]
 
 ```
 :MatcheS(.a,.b) {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,4 +32,10 @@ color: red;
 
 ```
 :matches(.a,.b){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:MatcheS(.a,.b){color:red}
 ```

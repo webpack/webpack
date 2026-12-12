@@ -22,6 +22,5 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-foo bar baz quux {
-}
+foo bar baz quux {}
 ```

@@ -22,7 +22,7 @@ Stylesheet[0,51]
 
 ```
 .test-grid {
-grid-template: "a a a" "b b	b";
+  grid-template: "a a a" "b b	b";
 }
 ```
 
@@ -30,4 +30,14 @@ grid-template: "a a a" "b b	b";
 
 ```
 .test-grid{grid-template:"a a a""b b	b"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.test-grid {
+	grid-template:
+		"a a a"
+		"b b	b";
+}
 ```

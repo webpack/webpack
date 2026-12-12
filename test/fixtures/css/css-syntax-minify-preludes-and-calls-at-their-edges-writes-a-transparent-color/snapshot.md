@@ -25,7 +25,7 @@ Stylesheet[0,22]
 
 ```
 a {
-color: rgba(0,0,0,0);
+  color: rgba(0,0,0,0);
 }
 ```
 
@@ -39,4 +39,10 @@ a{color:#0000}
 
 ```
 a{color:transparent}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgba(0,0,0,0)}
 ```

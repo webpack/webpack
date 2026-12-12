@@ -22,7 +22,7 @@ Stylesheet[0,21]
 
 ```
 a {
-aspect-ratio: 2 / 1;
+  aspect-ratio: 2 / 1;
 }
 ```
 
@@ -30,4 +30,10 @@ aspect-ratio: 2 / 1;
 
 ```
 a{aspect-ratio:2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{aspect-ratio:2 / 1}
 ```

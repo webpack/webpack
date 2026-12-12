@@ -35,7 +35,10 @@ Document[0,374]
     <script>
         /* with usage.force=true script element does not prevent removing unused styles */
     </script>
-    <g class="used" onclick="/* with usage.force=true on* attributes doesn't prevent removing unused styles */">
+    <g
+  class="used"
+  onclick="/* with usage.force=true on* attributes doesn't prevent removing unused styles */"
+>
         test
     </g>
 </svg>
@@ -49,4 +52,39 @@ Document[0,374]
     </script><g class="used" onclick="/* with usage.force=true on* attributes doesn't prevent removing unused styles */">
         test
     </g></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .used { p: 1 }
+        .unused { p: 2 }
+    </style>
+    <script>
+        /* with usage.force=true script element does not prevent removing unused styles */
+    </script>
+    <g class="used" onclick="/* with usage.force=true on* attributes doesn't prevent removing unused styles */">
+        test
+    </g>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .used { p: 1 }
+        .unused { p: 2 }
+    </style>
+    <script>
+        /* with usage.force=true script element does not prevent removing unused styles */
+    </script>
+    <g class="used" onclick="/* with usage.force=true on* attributes doesn't prevent removing unused styles */">
+        test
+    </g>
+</svg>
+
 ```

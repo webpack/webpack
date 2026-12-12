@@ -26,9 +26,9 @@ Stylesheet[0,28]
 
 ```
 a:hover {
-top: 0;
+  top: 0;
 }b:hover {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -36,4 +36,10 @@ top: 0;
 
 ```
 a:hover,b:hover{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover{top:0}b:hover{top:0}
 ```

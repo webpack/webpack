@@ -29,3 +29,9 @@ x++;
 ```
 let x=0;x++;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let x = 0; x++;
+```

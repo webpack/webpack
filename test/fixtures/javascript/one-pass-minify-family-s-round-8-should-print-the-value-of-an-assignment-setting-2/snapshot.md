@@ -30,11 +30,17 @@ Program[0,39] sourceType="module"
 
 ```
 function f(o, i) {
-(o = i = function() {}).x = 1;
+  (o = i = function() {}).x = 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(o,i){(o=i=function(){}).x=1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(o,i){(o=i=function(){}).x=1}

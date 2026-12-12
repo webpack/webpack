@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-animation-delay: 3s;
+  animation-delay: 3s;
 }
 ```
 
@@ -27,4 +27,10 @@ animation-delay: 3s;
 
 ```
 a{animation-delay:3s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-delay: 3s; }
 ```

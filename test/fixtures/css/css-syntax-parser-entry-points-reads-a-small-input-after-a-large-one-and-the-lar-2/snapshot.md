@@ -22,13 +22,19 @@ Stylesheet[0,12]
 
 ```
 d {
-e: f;
+  e: f;
 }g {
-h: i;
+  h: i;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+d{e:f}g{h:i}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 d{e:f}g{h:i}

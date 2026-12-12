@@ -29,12 +29,22 @@ Program[0,166] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const a = someVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeLong.Expression || [];
-const b = someVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeLong.Expression || {};
+const a =
+  someVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeLong.Expression || [];
+const b =
+  someVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeLong.Expression || {};
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const a=someVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeLong.Expression||[];const b=someVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeLong.Expression||{};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = someVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeLong.Expression || [];
+const b = someVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeLong.Expression || {};
+
 ```

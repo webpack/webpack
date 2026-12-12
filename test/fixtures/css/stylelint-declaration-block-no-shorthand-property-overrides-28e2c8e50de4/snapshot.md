@@ -21,8 +21,8 @@ Stylesheet[0,62]
 
 ```
 a {
-background-repeat: no-repeat;
-background: url(lion.png);
+  background-repeat: no-repeat;
+  background: url(lion.png);
 }
 ```
 
@@ -30,4 +30,10 @@ background: url(lion.png);
 
 ```
 a{background-repeat:no-repeat;background:url(lion.png)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-repeat: no-repeat; background: url(lion.png); }
 ```

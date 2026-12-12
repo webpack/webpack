@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-color: GetColor();
+  color: GetColor();
 }
 ```
 
@@ -27,4 +27,10 @@ color: GetColor();
 
 ```
 a{color:getcolor()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: GetColor(); }
 ```

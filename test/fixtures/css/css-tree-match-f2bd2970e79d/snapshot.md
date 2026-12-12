@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 a {
-p: sign(-1px);
+  p: sign(-1px);
 }
 ```
 
@@ -27,4 +27,10 @@ p: sign(-1px);
 
 ```
 a{p:calc(-1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:sign(-1px)}
 ```

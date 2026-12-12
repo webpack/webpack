@@ -36,17 +36,17 @@ Stylesheet[0,106]
 
 ```
 @media screen {
-.aaaaaaaa {
-color: red;
-background: blue;
-}
-.bbbbbbbb {
-margin: 0;
-}
-.aaaaaaaa {
-color: red;
-background: blue;
-}
+  .aaaaaaaa {
+    color: red;
+    background: blue;
+  }
+  .bbbbbbbb {
+    margin: 0;
+  }
+  .aaaaaaaa {
+    color: red;
+    background: blue;
+  }
 }
 ```
 
@@ -60,4 +60,10 @@ background: blue;
 
 ```
 @media screen{.bbbbbbbb{margin:0}.aaaaaaaa{color:red;background:blue}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen{.aaaaaaaa{color:red;background:blue}.bbbbbbbb{margin:0}.aaaaaaaa{color:red;background:blue}}
 ```

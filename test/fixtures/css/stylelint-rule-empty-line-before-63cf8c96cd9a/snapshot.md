@@ -19,7 +19,11 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-b {
-}a {
-}
+b {}a {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"b {}\t\r\n\r\n\ta\r\n{}"
 ```

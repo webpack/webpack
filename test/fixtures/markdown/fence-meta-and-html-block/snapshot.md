@@ -23,3 +23,16 @@ const x = 1;
 hello
 </div>
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+```js meta here
+const x = 1;
+```
+
+<div>
+hello
+</div>
+
+````

@@ -23,7 +23,7 @@ Stylesheet[0,35]
 
 ```
 a {
-overflow: hidden auto scroll;
+  overflow: hidden auto scroll;
 }
 ```
 
@@ -31,4 +31,10 @@ overflow: hidden auto scroll;
 
 ```
 a{overflow:hidden auto scroll}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { overflow: hidden auto scroll; }
 ```

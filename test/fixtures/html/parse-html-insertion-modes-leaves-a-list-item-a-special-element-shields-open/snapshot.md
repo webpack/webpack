@@ -7,7 +7,7 @@ open[0,4|1,3] text[4,5] open[5,14|6,13] open[14,18|15,17] text[18,19] end=19
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,19]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,4 +34,10 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[19,19]:expected-closing-
 
 ```
 <li>a<section><li>b</section>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<li>a<section><li>b
 ```

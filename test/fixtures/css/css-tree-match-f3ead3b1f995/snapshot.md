@@ -19,7 +19,7 @@ Stylesheet[0,14]
 
 ```
 a {
-p: asin(0.5);
+  p: asin(0.5);
 }
 ```
 
@@ -27,4 +27,10 @@ p: asin(0.5);
 
 ```
 a{p:asin(.5)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:asin(0.5)}
 ```

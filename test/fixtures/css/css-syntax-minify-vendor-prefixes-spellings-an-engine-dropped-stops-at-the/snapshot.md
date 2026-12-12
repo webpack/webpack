@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 a {
-outline: none;
+  outline: none;
 }
 ```
 
@@ -35,6 +35,12 @@ a{-moz-outline:none;outline:none}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["firefox 40"]}}: code
+
+```
+a{outline:none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{outline:none}

@@ -27,3 +27,10 @@ for (let of of xyz) ;
 ```
 for(let of of xyz);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let of of xyz);
+
+```

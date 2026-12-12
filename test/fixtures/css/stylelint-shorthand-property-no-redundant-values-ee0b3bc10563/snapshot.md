@@ -25,7 +25,7 @@ Stylesheet[0,31]
 
 ```
 a {
-padding: 1px 1em 1pt 1pc;
+  padding: 1px 1em 1pt 1pc;
 }
 ```
 
@@ -33,4 +33,10 @@ padding: 1px 1em 1pt 1pc;
 
 ```
 a{padding:1px 1em 1pt 1pc}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: 1px 1em 1pt 1pc; }
 ```

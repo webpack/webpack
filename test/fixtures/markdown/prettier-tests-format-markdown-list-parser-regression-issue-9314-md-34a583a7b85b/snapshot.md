@@ -22,5 +22,16 @@ Root[0,23]
 
 - 
 
+***
+```
+
+## prints {"mode":"copy"}: code
+
+```
+# Bibliography
+
+-
+
 ---
+
 ```

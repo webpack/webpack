@@ -67,3 +67,9 @@ g() + "suffix";
 ```
 ""+f(),g()+"",""+h(),`${b}${d}`,a=1,`${b}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"prefix"+f();g()+"suffix";""+h();"a"+1;`a${b}c${d}e`;`${a=1}${b}`
+```

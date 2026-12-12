@@ -73,29 +73,29 @@ Stylesheet[0,190]
 
 ```
 .a {
-color: red;
-.b {
-color: blue;
-}
+  color: red;
+  .b {
+    color: blue;
+  }
 }.c {
-color: light-dark(#fff,#000);
+  color: light-dark(#fff,#000);
 }@layer x {
-.d {
-top: 0;
-}
+  .d {
+    top: 0;
+  }
 }@layer x {
-.e {
-top: 0;
-}
+  .e {
+    top: 0;
+  }
 }.f {
-text-decoration: underline;
-text-decoration: underline dotted;
+  text-decoration: underline;
+  text-decoration: underline dotted;
 }.g {
-inset: 1px 2px;
+  inset: 1px 2px;
 }.h {
->.i {
-top: 0;
-}
+  >.i {
+    top: 0;
+  }
 }
 ```
 
@@ -103,4 +103,10 @@ top: 0;
 
 ```
 .a{color:red;.b{color:blue}}.c{color:light-dark(#fff,#000)}@layer x{.d,.e{top:0}}.f{text-decoration:underline;text-decoration:underline dotted}.g{inset:1px 2px}.h{>.i{top:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red;.b{color:blue}}.c{color:light-dark(#fff,#000)}@layer x{.d{top:0}}@layer x{.e{top:0}}.f{text-decoration:underline;text-decoration:underline dotted}.g{inset:1px 2px}.h{>.i{top:0}}
 ```

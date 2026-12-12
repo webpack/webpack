@@ -26,9 +26,17 @@ Stylesheet[0,190]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}a {
-}a {
-}a {
-}
+a {}a {}a {}a {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {}
+/* stylelint-disable-next-line no-duplicate-selectors */
+a {} /* stylelint-disable-next-line no-duplicate-selectors */
+a
+/* stylelint-disable-next-line no-duplicate-selectors */ {}
+a
+{}
 ```

@@ -58,17 +58,25 @@ Program[0,108] sourceType="module"
 
 ```
 export var c;
-(function f() {
-(a-- && f()).p;
-return {get p() {
-c = 1;
-}};
-})();
-(function() {
-(function(a) {
-a = a && (c = 2);
-})();
-})();
+(
+  function f() {
+    (a-- && f()).p;
+    return {
+      get p() {
+        c = 1;
+      }
+    };
+  }
+)();
+(
+  function() {
+    (
+      function(a) {
+        a = a && (c = 2);
+      }
+    )();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -81,4 +89,10 @@ export var c;(function f(){(a--&&f()).p;return{get p(){c=1}}})();(function(){(fu
 
 ```
 export var c;!function n(){return(a--&&n()).p,{get p(){c=1}}}();!function(n){n=n&&(c=2)}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export var c;(function f(){(a--&&f()).p;return{get p(){c=1}}})();(function(){(function(a){a=a&&(c=2)})()})()
 ```

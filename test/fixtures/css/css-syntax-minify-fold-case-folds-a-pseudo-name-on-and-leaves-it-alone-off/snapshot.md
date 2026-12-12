@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 :NTH-CHILD(2n) {
-color: red;
+  color: red;
 }
 ```
 
@@ -40,4 +40,10 @@ color: red;
 
 ```
 :nth-child(2n){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:NTH-CHILD(2n){color:red}
 ```

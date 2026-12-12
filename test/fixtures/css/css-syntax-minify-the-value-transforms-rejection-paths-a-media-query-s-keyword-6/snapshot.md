@@ -28,9 +28,9 @@ Stylesheet[0,49]
 
 ```
 @media (hover) OR/**/(pointer:fine) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ color: red;
 
 ```
 @media (hover) or/**/(pointer:fine){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (hover) OR/**/(pointer:fine){a{color:red}}
 ```

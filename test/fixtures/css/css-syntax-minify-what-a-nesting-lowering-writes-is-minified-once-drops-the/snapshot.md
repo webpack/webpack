@@ -50,22 +50,22 @@ Stylesheet[0,104]
 
 ```
 .y {
---c: 1;
-color: olive;
+  --c: 1;
+  color: olive;
 }.z {
-top: 1px;
+  top: 1px;
 }.y {
---c: 1;
-.y {
-color: olive;
-}
-color: olive;
+  --c: 1;
+  .y {
+    color: olive;
+  }
+  color: olive;
 }.y {
-.y {
-color: olive;
-}
---c: 1;
-color: olive;
+  .y {
+    color: olive;
+  }
+  --c: 1;
+  color: olive;
 }
 ```
 
@@ -79,4 +79,10 @@ color: olive;
 
 ```
 .z{top:1px}.y{.y{color:olive}--c:1;color:olive}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.y{--c:1;color:olive}.z{top:1px}.y{--c:1;.y{color:olive}color:olive}.y{.y{color:olive}--c:1;color:olive}
 ```

@@ -42,20 +42,6 @@ Document[0,263]
       .a { display: block; }
     </style>
     <g>
-        <rect display="none" x="0" y="0" width="20" height="20" />
-        <rect display="none" class="a" x="0" y="0" width="20" height="20" />
-    </g>
-</svg>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg">
-    <style>
-      .a { display: block; }
-    </style>
-    <g>
         <rect display="none" x="0" y="0" width="20" height="20"/>
         <rect display="none" class="a" x="0" y="0" width="20" height="20"/>
     </g>
@@ -66,4 +52,19 @@ Document[0,263]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.a{display:block}</style><g><rect display="none" height="20" width="20" x="0" y="0"/><rect display="none" height="20" width="20" x="0" y="0" class="a"/></g></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <style>
+      .a { display: block; }
+    </style>
+    <g>
+        <rect display="none" x="0" y="0" width="20" height="20" />
+        <rect display="none" class="a" x="0" y="0" width="20" height="20" />
+    </g>
+</svg>
+
 ```

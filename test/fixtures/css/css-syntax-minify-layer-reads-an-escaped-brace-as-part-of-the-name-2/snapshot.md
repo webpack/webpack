@@ -28,13 +28,13 @@ Stylesheet[0,38]
 
 ```
 @layer a\{b {
-x {
-c: d;
-}
+  x {
+    c: d;
+  }
 }@layer a\{b {
-y {
-e: f;
-}
+  y {
+    e: f;
+  }
 }
 ```
 
@@ -42,4 +42,10 @@ e: f;
 
 ```
 @layer a\{b{x{c:d}y{e:f}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer a\{b{x{c:d}}@layer a\{b{y{e:f}}
 ```

@@ -46,13 +46,22 @@ Program[0,72] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f([ g() ? 1 : 2 ] ? a : b);
-[ h() ? 1 : 2 ];
-f([ (k(), 1) ? 1 : 2 ] ? a : b);
+f([g() ? 1 : 2] ? a : b);
+[h() ? 1 : 2];
+f([(k(), 1) ? 1 : 2] ? a : b);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 f([g()?1:2]?a:b);[h()?1:2];f([(k(),1)?1:2]?a:b);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+f([g() ? 1 : 2] ? a : b);
+[h() ? 1 : 2];
+f([(k(), 1) ? 1 : 2] ? a : b);
+
 ```

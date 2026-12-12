@@ -20,12 +20,18 @@ Stylesheet[0,33]
 
 ```
 a {
-grid-row: inherit;
-grid-column: 1;
+  grid-row: inherit;
+  grid-column: 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-row:inherit;grid-column:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-row:inherit;grid-column:1}

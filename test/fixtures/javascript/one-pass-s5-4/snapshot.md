@@ -49,15 +49,27 @@ Program[0,152] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var made = function() {
-return function() {};
-}();
+var made =
+  function() {
+    return function() {};
+  }();
 var arrow = (() => () => 1)();
-console.log(made.name, arrow.name, [ (() => () => 1)() ][0].name);
+console.log(made.name, arrow.name, [(() => () => 1)()][0].name);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 var made=function(){return function(){}}();var arrow=(()=>()=>1)();console.log(made.name,arrow.name,[(()=>()=>1)()][0].name);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var made = (function () {
+	return function () {};
+})();
+var arrow = (() => () => 1)();
+console.log(made.name, arrow.name, [(() => () => 1)()][0].name);
+
 ```

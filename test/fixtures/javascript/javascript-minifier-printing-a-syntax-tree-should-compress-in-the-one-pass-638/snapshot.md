@@ -68,24 +68,26 @@ Program[0,154] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = () => {
-function nested() {}
-nested();
-};
-y = () => {
-var n = function() {};
-n();
-g();
-};
+x =
+  () => {
+    function nested() {}
+    nested();
+  };
+y =
+  () => {
+    var n = function() {};
+    n();
+    g();
+  };
 function f() {
-function n() {}
-if (a) {
-n();
-} else b();
+  function n() {}
+  if (a) {
+    n();
+  } else b();
 }
 function k() {
-function n() {}
-h(n(g()));
+  function n() {}
+  h(n(g()));
 }
 ```
 
@@ -99,4 +101,10 @@ x=()=>{function nested(){}nested()};y=()=>{var n=function(){};n();g()};function 
 
 ```
 x=()=>{},y=()=>{g()};function f(){a||b()}function k(){h(function(){}(g()))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=()=>{function nested(){}nested()};y=()=>{var n=function(){};n();g()};function f(){function n(){}if(a){n()}else b()}function k(){function n(){}h(n(g()))}
 ```

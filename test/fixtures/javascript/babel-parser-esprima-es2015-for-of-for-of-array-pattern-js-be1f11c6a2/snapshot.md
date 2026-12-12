@@ -27,3 +27,10 @@ for ([p, q] of r) ;
 ```
 for([p,q]of r);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for ([p, q] of r);
+
+```

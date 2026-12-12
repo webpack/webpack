@@ -62,20 +62,31 @@ Program[0,137] sourceType="module"
 
 ```
 function run(o, c) {
-var {cb = read} = o;
-c(cb);
-var v = 1;
-function read() {
-return v;
+  var { cb = read } = o;
+  c(cb);
+  var v = 1;
+  function read() {
+    return v;
+  }
+  return read();
 }
-return read();
-}
-console.log(run({}, function(f) {
-console.log(f());
-}));
+console.log(
+  run(
+    {},
+    function(f) {
+      console.log(f());
+    }
+  )
+);
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function run(o,c){var{cb=read}=o;c(cb);var v=1;function read(){return v}return read()}console.log(run({},function(f){console.log(f())}));
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function run(o,c){var{cb=read}=o;c(cb);var v=1;function read(){return v}return read()}console.log(run({},function(f){console.log(f())}));

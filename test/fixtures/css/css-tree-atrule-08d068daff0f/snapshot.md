@@ -18,7 +18,7 @@ Stylesheet[0,14]
 
 ```
 @atrule {
-a: 1;
+  a: 1;
 }
 ```
 
@@ -26,4 +26,10 @@ a: 1;
 
 ```
 @atrule{a:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@atrule { a: 1
 ```

@@ -116,3 +116,55 @@ _=`\n  line\n                  ${a+b}\n  line\n`;_=String.raw`
 
 `;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+_ = `
+  line
+                  ${
+                    a
+                    // comment
+                    + b}
+  line
+`;
+
+_ = String.raw`
+  line
+                  ${
+                    a
+                    // comment
+                    + b}
+  line
+`;
+
+_ =  css`
+  a{
+    color:
+                  ${
+                    a
+                    // comment
+                    + b}
+    ;
+  }
+`;
+
+_ =  html`
+  <div>
+                  ${
+                    a
+                    // comment
+                    + b}
+  </div>
+`;
+
+_ =  gql`
+
+                  ${
+                    a
+                    // comment
+                    + b}
+
+`;
+
+```

@@ -28,10 +28,10 @@ Program[0,92] sourceType="module"
 
 ```
 class A {
-constructor() {}
+  constructor() {}
 }
 class B {
-constructor() {}
+  constructor() {}
 }
 ```
 
@@ -39,4 +39,19 @@ constructor() {}
 
 ```
 class A{constructor(){}}class B{constructor(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// Literal
+class A {
+  "constructor"() { }
+}
+
+// Identifier
+class B {
+  constructor() { }
+}
+
 ```

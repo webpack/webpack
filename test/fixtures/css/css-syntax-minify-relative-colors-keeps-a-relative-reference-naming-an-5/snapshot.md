@@ -30,11 +30,17 @@ Stylesheet[0,38]
 
 ```
 a {
-color: rgb(from red calc(r*1px) g b);
+  color: rgb(from red calc(r*1px) g b);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:rgb(from red calc(r*1px) g b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:rgb(from red calc(r*1px) g b)}

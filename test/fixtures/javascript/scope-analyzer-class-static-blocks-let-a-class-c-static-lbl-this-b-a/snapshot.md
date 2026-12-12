@@ -31,11 +31,11 @@ Program[0,49] sourceType="module"
 ```
 let a;
 class C {
-static {
-lbl: {
-this.b = a;
-}
-}
+  static {
+    lbl: {
+      this.b = a;
+    }
+  }
 }
 ```
 
@@ -43,4 +43,10 @@ this.b = a;
 
 ```
 let a;class C{static{lbl:{this.b=a}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; class C { static { lbl: { this.b = a } } }
 ```

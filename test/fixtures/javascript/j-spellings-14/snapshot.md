@@ -32,9 +32,11 @@ Program[0,63] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-console.log(1);
-}).call(this);
+(
+  function() {
+    console.log(1);
+  }
+).call(this);
 console.log(2);
 ```
 
@@ -48,4 +50,14 @@ console.log(2);
 
 ```
 (function(){console.log(1)}).call(this);console.log(2);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	console.log(1);
+}).call(this);
+console.log(2);
+
 ```

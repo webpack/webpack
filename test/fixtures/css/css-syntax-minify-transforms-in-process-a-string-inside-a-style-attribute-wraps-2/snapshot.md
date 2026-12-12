@@ -21,3 +21,9 @@ error[14,14]:eof-in-qualified-rule
 ```
 content:'it\'s'
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+content:"it's"
+```

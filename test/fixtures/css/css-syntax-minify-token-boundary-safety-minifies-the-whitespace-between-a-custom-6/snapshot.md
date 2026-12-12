@@ -23,7 +23,7 @@ Stylesheet[0,14]
 
 ```
 a {
---x: a [b] c;
+  --x: a [b] c;
 }
 ```
 
@@ -31,4 +31,10 @@ a {
 
 ```
 a{--x:a[b]c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:a [b] c}
 ```

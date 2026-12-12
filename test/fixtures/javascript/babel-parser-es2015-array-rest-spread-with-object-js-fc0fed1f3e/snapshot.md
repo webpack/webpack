@@ -25,11 +25,18 @@ Program[0,32] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var [...{length}] = [ 1, 2, 3 ];
+var [...{ length }] = [1, 2, 3];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 var[...{length}]=[1,2,3];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var [...{length}] = [ 1, 2, 3];
+
 ```

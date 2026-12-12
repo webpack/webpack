@@ -30,3 +30,16 @@ Document[0,112]
   trailing
 </root>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<root>
+  Leading text
+  <a id="x">inside</a>
+  middle
+  <b><![CDATA[<raw>&text;</raw>]]></b>
+  trailing
+</root>
+
+```

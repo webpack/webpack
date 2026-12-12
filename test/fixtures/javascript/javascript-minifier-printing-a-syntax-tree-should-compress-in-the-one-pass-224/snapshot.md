@@ -76,7 +76,15 @@ Program[0,153] sourceType="module"
 
 ```
 y = "translate(".concat(o.x, ", ").concat(o.y, ")");
-z = [ "".concat(a, 1, !0, null), `a${b}`.concat(c), "a".concat(b, c), "a".concat(...b), a.concat(b), "a".concat?.(b) ];
+z =
+  [
+    "".concat(a, 1, !0, null),
+    `a${b}`.concat(c),
+    "a".concat(b, c),
+    "a".concat(...b),
+    a.concat(b),
+    "a".concat?.(b)
+  ];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -89,4 +97,10 @@ y="translate(".concat(o.x,", ").concat(o.y,")");z=["".concat(a,1,!0,null),`a${b}
 
 ```
 y=`translate(${o.x}, ${o.y})`,z=[`${a}1truenull`,`a${b}${c}`,`a`.concat(b,c),`a`.concat(...b),a.concat(b),`a`.concat?.(b)];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+y="translate(".concat(o.x,", ").concat(o.y,")");z=["".concat(a,1,!0,null),`a${b}`.concat(c),"a".concat(b,c),"a".concat(...b),a.concat(b),"a".concat?.(b)]
 ```

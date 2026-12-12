@@ -35,3 +35,9 @@ e;
 ```
 a;b;c;d;e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"\t\u000b\f  ﻿     　a b c\r\nd\re"
+```

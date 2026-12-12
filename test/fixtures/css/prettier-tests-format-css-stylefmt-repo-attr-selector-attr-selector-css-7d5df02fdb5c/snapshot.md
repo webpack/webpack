@@ -35,9 +35,9 @@ Stylesheet[0,81]
 
 ```
 [data-sizes~="m:0"] {
-color: pink;
+  color: pink;
 }[class*="test"] {
-color: silver;
+  color: silver;
 }
 ```
 
@@ -45,4 +45,16 @@ color: silver;
 
 ```
 [data-sizes~="m:0"]{color:pink}[class*=test]{color:silver}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[  data-sizes~="m:0" ]    {
+  color:pink;
+}
+
+[ class*="test" ]{
+  color: silver}
+
 ```

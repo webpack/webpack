@@ -28,12 +28,18 @@ Program[0,91] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import j from "./j.json"with{type: "json"};
-export { k } from "./k"with{type: "x"};
+import j from "./j.json"with{ type: "json" };
+export { k } from "./k"with{ type: "x" };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 import j from"./j.json"with{type:"json"};export{k}from"./k"with{type:"x"};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import j from "./j.json" with { type: "json" }; export { k } from "./k" with { type: "x" };
 ```

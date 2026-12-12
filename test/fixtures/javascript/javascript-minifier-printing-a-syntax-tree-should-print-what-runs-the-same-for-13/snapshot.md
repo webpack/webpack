@@ -69,14 +69,16 @@ Program[0,112] sourceType="module"
 
 ```
 !function() {
-var x = 1;
-x = x + 2;
-x = x << 1;
-x = x - (1 - 3);
-console.log(x);
-(function(o, p) {
-console.log(p, o.length);
-})([ 1, 2 ], [ 3 ]);
+  var x = 1;
+  x = x + 2;
+  x = x << 1;
+  x = x - (1 - 3);
+  console.log(x);
+  (
+    function(o, p) {
+      console.log(p, o.length);
+    }
+  )([1, 2], [3]);
 }();
 ```
 
@@ -90,4 +92,10 @@ console.log(p, o.length);
 
 ```
 console.log(8),function(x){console.log(x,2)}([3]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+!function(){var x=1;x=x+2;x=x<<1;x=x-(1-3);console.log(x);(function(o,p){console.log(p,o.length)})([1,2],[3])}()
 ```

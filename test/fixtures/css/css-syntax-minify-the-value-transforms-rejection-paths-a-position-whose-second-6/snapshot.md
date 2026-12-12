@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 a {
-object-position: 25% 50%;
+  object-position: 25% 50%;
 }
 ```
 
@@ -28,4 +28,10 @@ object-position: 25% 50%;
 
 ```
 a{object-position:25%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{object-position:25% 50%}
 ```

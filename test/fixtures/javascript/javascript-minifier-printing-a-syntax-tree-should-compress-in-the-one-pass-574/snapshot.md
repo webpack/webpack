@@ -120,39 +120,40 @@ Program[0,345] sourceType="module"
 
 ```
 function f() {
-return void foo();
+  return void foo();
 }
 function g() {
-b;
-return a, void 0;
+  b;
+  return a, void 0;
 }
 function h() {
-if (x) return void g(); else k();
+  if (x) return void g(); else k();
 }
 function i() {
-return void function() {
-g();
-}();
+  return void function() {
+    g();
+  }();
 }
 function j() {
-return void {a: g()}.a;
+  return void { a: g() }.a;
 }
 function k() {
-if (x) return void g();
-return void h();
+  if (x) return void g();
+  return void h();
 }
 function l() {
-return g(), void 0;
+  return g(), void 0;
 }
 f = () => void g();
-f = () => {
-h();
-return void g();
-};
+f =
+  () => {
+    h();
+    return void g();
+  };
 class C {
-m() {
-return void g();
-}
+  m() {
+    return void g();
+  }
 }
 ```
 
@@ -166,4 +167,10 @@ function f(){return void foo()}function g(){b;return a,void 0}function h(){if(x)
 
 ```
 function f(){foo()}function g(){b,a}function h(){if(x)return void g();k()}function i(){g()}function j(){({a:g()}.a)}function k(){return x?void g():void h()}function l(){g()}f=()=>void g(),f=()=>(h(),void g());class C{m(){g()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return void foo()}function g(){b;return a,void 0}function h(){if(x)return void g();else k()}function i(){return void function(){g()}()}function j(){return void {a:g()}.a}function k(){if(x)return void g();return void h()}function l(){return g(),void 0}f=()=>{return void g()};f=()=>{h();return void g()};class C{m(){return void g()}}
 ```

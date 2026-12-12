@@ -149,54 +149,70 @@ Program[0,726] sourceType="module"
 ```
 var t = 1;
 var u = 0;
-(function() {
-if (t) {
-console.log("a");
-return;
-}
-})();
-(function() {
-{
-console.log("b");
-return;
-}
-})();
-(function() {
-if (u) ; else {
-console.log("c");
-return;
-}
-})();
-(function() {
-if (t) {
-if (!u) {
-console.log("d");
-return;
-}
-}
-})();
-(function() {
-if (u) {
-console.log("e");
-return;
-}
-console.log("f");
-})();
-(function() {
-for (var i = 0; i < 2; i++) {
-console.log("g", i);
-return;
-}
-})();
-(function() {
-if (true) {
-const name = "PASS";
-(function(name) {
-console.log(name);
-})(name);
-return;
-}
-})();
+(
+  function() {
+    if (t) {
+      console.log("a");
+      return;
+    }
+  }
+)();
+(
+  function() {
+    {
+      console.log("b");
+      return;
+    }
+  }
+)();
+(
+  function() {
+    if (u) ; else {
+      console.log("c");
+      return;
+    }
+  }
+)();
+(
+  function() {
+    if (t) {
+      if (!u) {
+        console.log("d");
+        return;
+      }
+    }
+  }
+)();
+(
+  function() {
+    if (u) {
+      console.log("e");
+      return;
+    }
+    console.log("f");
+  }
+)();
+(
+  function() {
+    for (var i = 0; i < 2; i++) {
+      console.log("g", i);
+      return;
+    }
+  }
+)();
+(
+  function() {
+    if (true) {
+      const name = "PASS";
+      (
+        function(name) {
+          console.log(name);
+        }
+      )(name);
+      return;
+    }
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -215,4 +231,63 @@ console.log("a"),console.log("b"),console.log("c"),console.log("d"),console.log(
 
 ```
 var t=1,u=0;t&&console.log("a"),console.log("b"),u||console.log("c"),t&&!u&&console.log("d"),function(){u?console.log("e"):console.log("f")}(),function(){for(var i=0;i<2;i++){console.log("g",i);return}}(),console.log("PASS");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A `return` of nothing ending a block that ends a function called in place
+// prints nothing, so its statements stand for the call.
+var t = 1;
+var u = 0;
+(function () {
+	if (t) {
+		console.log("a");
+		return;
+	}
+})();
+(function () {
+	{
+		console.log("b");
+		return;
+	}
+})();
+(function () {
+	if (u);
+	else {
+		console.log("c");
+		return;
+	}
+})();
+(function () {
+	if (t) {
+		if (!u) {
+			console.log("d");
+			return;
+		}
+	}
+})();
+(function () {
+	if (u) {
+		console.log("e");
+		return;
+	}
+	console.log("f");
+})();
+(function () {
+	for (var i = 0; i < 2; i++) {
+		console.log("g", i);
+		return;
+	}
+})();
+(function () {
+	if (true) {
+		const name = "PASS";
+		(function (name) {
+			console.log(name);
+		})(name);
+		return;
+	}
+})();
+
 ```

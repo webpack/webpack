@@ -44,17 +44,35 @@ Program[0,227] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(abc, cde, fgh) {
-abc("test");
-cde.abc("test");
-cde.ddd.abc("test");
-fgh;
-fgh.sub;
-})();
+(
+  function(abc, cde, fgh) {
+    abc("test");
+    cde.abc("test");
+    cde.ddd.abc("test");
+    fgh;
+    fgh.sub;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(abc,cde,fgh){abc("test");cde.abc("test");cde.ddd.abc("test");fgh;fgh.sub})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function (abc, cde, fgh) {
+					// @ts-expect-error
+					abc("test");
+					// @ts-expect-error
+					cde.abc("test");
+					// @ts-expect-error
+					cde.ddd.abc("test");
+					fgh;
+					// @ts-expect-error
+					fgh.sub;
+				})();
 ```

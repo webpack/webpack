@@ -187,43 +187,43 @@ Program[0,882] sourceType="module"
 
 ```
 function loading(props) {
-if (props.pastDelay) return null;
-if (false) {}
-return null;
+  if (props.pastDelay) return null;
+  if (false) {}
+  return null;
 }
-console.log(loading({pastDelay: true}), loading({}));
+console.log(loading({ pastDelay: true }), loading({}));
 function chained(props) {
-if (props.error) return "error";
-if (0) ;
-if (props.timedOut) return "timed out";
-return "loading";
+  if (props.error) return "error";
+  if (0) ;
+  if (props.timedOut) return "timed out";
+  return "loading";
 }
-console.log(chained({error: 1}), chained({timedOut: 1}), chained({}));
+console.log(chained({ error: 1 }), chained({ timedOut: 1 }), chained({}));
 function thrown(props) {
-if (props.error) throw "error";
-if (1) {}
-throw "other";
+  if (props.error) throw "error";
+  if (1) {}
+  throw "other";
 }
 try {
-thrown({});
+  thrown({});
 } catch (error) {
-console.log(error);
+  console.log(error);
 }
 function kept(props) {
-if (props.error) return "error";
-if (props.read) {}
-return "kept";
+  if (props.error) return "error";
+  if (props.read) {}
+  return "kept";
 }
-console.log(kept({read: 1}));
+console.log(kept({ read: 1 }));
 function commented(props) {
-if (props.error) return "error";
-if (0) {}
-return "commented";
+  if (props.error) return "error";
+  if (0) {}
+  return "commented";
 }
 console.log(commented({}));
 function last(props) {
-if (props.error) return "error";
-if (0) {}
+  if (props.error) return "error";
+  if (0) {}
 }
 console.log(last({}));
 ```
@@ -232,4 +232,57 @@ console.log(last({}));
 
 ```
 function loading(props){if(props.pastDelay)return null;if(false){}return null}console.log(loading({pastDelay:true}),loading({}));function chained(props){if(props.error)return"error";if(0);if(props.timedOut)return"timed out";return"loading"}console.log(chained({error:1}),chained({timedOut:1}),chained({}));function thrown(props){if(props.error)throw"error";if(1){}throw"other"}try{thrown({})}catch(error){console.log(error)}function kept(props){if(props.error)return"error";if(props.read){}return"kept"}console.log(kept({read:1}));function commented(props){if(props.error)return"error";if(0){}return"commented"}console.log(commented({}));function last(props){if(props.error)return"error";if(0){}}console.log(last({}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function loading(props) {
+	if (props.pastDelay) return null;
+	if (false) {
+	}
+	return null;
+}
+console.log(loading({ pastDelay: true }), loading({}));
+function chained(props) {
+	if (props.error) return "error";
+	if (0);
+	;
+	if (props.timedOut) return "timed out";
+	return "loading";
+}
+console.log(chained({ error: 1 }), chained({ timedOut: 1 }), chained({}));
+function thrown(props) {
+	if (props.error) throw "error";
+	if (1) {
+	}
+	throw "other";
+}
+try {
+	thrown({});
+} catch (error) {
+	console.log(error);
+}
+function kept(props) {
+	if (props.error) return "error";
+	if (props.read) {
+	}
+	return "kept";
+}
+console.log(kept({ read: 1 }));
+function commented(props) {
+	if (props.error) return "error";
+	if (0) {
+		// a comment keeps it
+	}
+	return "commented";
+}
+console.log(commented({}));
+function last(props) {
+	if (props.error) return "error";
+	if (0) {
+	}
+}
+console.log(last({}));
+
 ```

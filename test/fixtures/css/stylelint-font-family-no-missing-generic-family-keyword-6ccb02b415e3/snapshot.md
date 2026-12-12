@@ -19,7 +19,7 @@ Stylesheet[0,28]
 
 ```
 a {
-font-family: fangsong;
+  font-family: fangsong;
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: fangsong;
 
 ```
 a{font-family:fangsong}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: fangsong; }
 ```

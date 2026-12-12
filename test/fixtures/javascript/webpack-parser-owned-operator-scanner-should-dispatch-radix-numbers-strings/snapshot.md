@@ -23,11 +23,17 @@ Program[0,42] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const a = [ 255, 15, 3, 0, "d", "s" ];
+const a = [255, 15, 3, 0, "d", "s"];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const a=[255,15,3,0,"d","s"];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = [0xff, 0o17, 0b11, 0, "d", 's'];
 ```

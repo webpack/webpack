@@ -27,3 +27,10 @@ if (morning) var x = 0;
 ```
 if(morning)var x=0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (morning) var x = 0;
+
+```

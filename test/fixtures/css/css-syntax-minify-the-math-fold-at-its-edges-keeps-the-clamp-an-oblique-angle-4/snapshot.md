@@ -21,11 +21,17 @@ Stylesheet[0,34]
 
 ```
 a {
-font-style: oblique calc(100deg);
+  font-style: oblique calc(100deg);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-style:oblique calc(100deg)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-style:oblique calc(100deg)}

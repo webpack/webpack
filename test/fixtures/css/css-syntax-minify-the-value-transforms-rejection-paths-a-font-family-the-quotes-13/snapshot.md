@@ -18,11 +18,17 @@ Stylesheet[0,22]
 
 ```
 a {
-font-family: "serif";
+  font-family: "serif";
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-family:"serif"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-family:"serif"}

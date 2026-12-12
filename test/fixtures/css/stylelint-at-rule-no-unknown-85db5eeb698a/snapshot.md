@@ -24,9 +24,9 @@ Stylesheet[0,84]
 
 ```
 @counter-style win-list {
-system: fixed;
-symbols: url(gold-medal.svg);
-suffix: ' ';
+  system: fixed;
+  symbols: url(gold-medal.svg);
+  suffix: ' ';
 }
 ```
 
@@ -34,4 +34,10 @@ suffix: ' ';
 
 ```
 @counter-style win-list{system:fixed;symbols:url(gold-medal.svg);suffix:" "}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@counter-style win-list { system: fixed; symbols: url(gold-medal.svg); suffix: ' ';}
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,17]
 
 ```
 a {
-font: icon;
+  font: icon;
 }
 ```
 
@@ -27,4 +27,10 @@ font: icon;
 
 ```
 a{font:icon}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: icon; }
 ```

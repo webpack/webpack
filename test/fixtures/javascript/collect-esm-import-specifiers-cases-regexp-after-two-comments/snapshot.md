@@ -28,3 +28,10 @@ import "./a";
 ```
 const r=/"/;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const r = /* c */ // d
+/"/; import "./a";
+```

@@ -51,13 +51,13 @@ Stylesheet[0,104]
 
 ```
 g > .b {
-fill: rgba(0,0,255,0.5);
+  fill: rgba(0,0,255,0.5);
 }@media (min-width: 0px) {
-.e {
-fill: red;
-}
+  .e {
+    fill: red;
+  }
 }.p {
-user-select: none;
+  user-select: none;
 }
 ```
 
@@ -65,4 +65,10 @@ user-select: none;
 
 ```
 g>.b{fill:#0000ff80}@media (width>=0px){.e{fill:red}}.p{user-select:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+g > .b { fill: rgba(0,0,255,0.5) } @media (min-width: 0px) { .e { fill: red } } .p { user-select: none }
 ```

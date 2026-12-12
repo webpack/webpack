@@ -29,3 +29,10 @@ var a = (options = {}) => options;
 ```
 var a=(options={})=>options;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = (options = {}) => options;
+
+```

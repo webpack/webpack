@@ -26,12 +26,18 @@ Stylesheet[0,46]
 
 ```
 a {
-transition: a 1s,none;
-transition-delay: 1s,2s;
+  transition: a 1s,none;
+  transition-delay: 1s,2s;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transition:a 1s,none;transition-delay:1s,2s}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transition:a 1s,none;transition-delay:1s,2s}

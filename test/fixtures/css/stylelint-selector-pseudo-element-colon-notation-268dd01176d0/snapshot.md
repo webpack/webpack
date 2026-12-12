@@ -22,7 +22,7 @@ Stylesheet[0,39]
 
 ```
 a\:before-none::before {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -30,4 +30,10 @@ color: pink;
 
 ```
 a\:before-none:before{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a\:before-none::before { color: pink; }
 ```

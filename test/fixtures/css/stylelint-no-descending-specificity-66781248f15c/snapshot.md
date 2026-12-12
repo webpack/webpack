@@ -38,13 +38,13 @@ Stylesheet[0,61]
 
 ```
 a {
-.foo.bar & {
-color: red;
-}
+  .foo.bar & {
+    color: red;
+  }
 }b {
-.foo & {
-color: red;
-}
+  .foo & {
+    color: red;
+  }
 }
 ```
 
@@ -52,4 +52,10 @@ color: red;
 
 ```
 a{.foo.bar &{color:red}}b{.foo &{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { .foo.bar & { color: red; } } b { .foo & { color: red; } }
 ```

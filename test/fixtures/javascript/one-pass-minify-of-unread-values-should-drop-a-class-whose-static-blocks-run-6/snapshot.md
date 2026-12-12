@@ -20,9 +20,11 @@ Program[0,16] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-[a]() {}
-});
+(
+  class {
+    [a]() {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -35,4 +37,10 @@ Program[0,16] sourceType="module"
 
 ```
 a;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{[a](){}})
 ```

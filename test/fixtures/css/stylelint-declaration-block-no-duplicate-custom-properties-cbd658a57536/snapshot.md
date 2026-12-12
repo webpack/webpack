@@ -23,10 +23,10 @@ Stylesheet[0,68]
 
 ```
 a {
---custom-property: pink;
-@media {
---custom-property: orange;
-}
+  --custom-property: pink;
+  @media {
+    --custom-property: orange;
+  }
 }
 ```
 
@@ -34,4 +34,10 @@ a {
 
 ```
 a{--custom-property:pink;@media{--custom-property:orange}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --custom-property: pink; @media { --custom-property: orange; } }
 ```

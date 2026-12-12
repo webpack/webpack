@@ -20,9 +20,9 @@ Program[0,25] sourceType="module"
 
 ```
 class C {
-static {
-x;
-}
+  static {
+    x;
+  }
 }
 ```
 
@@ -30,4 +30,10 @@ x;
 
 ```
 class C{static{x}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { static { x; } }
 ```

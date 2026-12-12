@@ -20,11 +20,17 @@ Stylesheet[0,20]
 
 ```
 :lang(en) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:lang(en){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :lang(en){color:red}

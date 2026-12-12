@@ -33,7 +33,7 @@ Program[0,58] sourceType="module"
 
 ```
 for (let i = 0; i < require("foo").bar; i++) {
-x(i);
+  x(i);
 }
 ```
 
@@ -41,4 +41,12 @@ x(i);
 
 ```
 for(let i=0;i<require("foo").bar;i++){x(i)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let i = 0; i < require('foo').bar; i++) {
+    x(i);
+}
 ```

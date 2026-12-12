@@ -21,8 +21,8 @@ Stylesheet[0,31]
 
 ```
 a {
-color: red;
-opacity: 0.3;
+  color: red;
+  opacity: 0.3;
 }
 ```
 
@@ -30,4 +30,10 @@ opacity: 0.3;
 
 ```
 a{color:red;opacity:.3}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: red; opacity: 0.3; }
 ```

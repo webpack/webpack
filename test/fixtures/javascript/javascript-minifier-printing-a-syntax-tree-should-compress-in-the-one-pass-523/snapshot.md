@@ -121,20 +121,20 @@ Program[0,199] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ a ];
-[ foo() ];
-[ 4, ...c, a ];
-({a: foo()});
-({foo: {foo: foo()}});
-({[bar()]: foo()});
-({a: 1, b: g(), c: h()});
-x = [ a(), b() ];
-({a() {}, b: g()});
-({get a() {}, b: g()});
-[ , a(), , b() ];
-({b: b});
-x = ({a: f()}, 1);
-({a: function() {}()}).x;
+[a];
+[foo()];
+[4, ...c, a];
+({ a: foo() });
+({ foo: { foo: foo() } });
+({ [bar()]: foo() });
+({ a: 1, b: g(), c: h() });
+x = [a(), b()];
+({ a() {}, b: g() });
+({ get a() {}, b: g() });
+[, a(), , b()];
+({ b: b });
+x = ({ a: f() }, 1);
+({ a: function() {}() }).x;
 ```
 
 ## prints {"mode":"minify"}: code
@@ -147,4 +147,10 @@ x = ({a: f()}, 1);
 
 ```
 a,foo(),[...c,a],foo(),foo(),bar(),foo(),g(),h(),x=[a(),b()],g(),g(),a(),b(),b,x=(f(),1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+([a]);([foo()]);[4,...c,a];({a:foo()});({foo:{foo:foo()}});({[bar()]:foo()});({a:1,b:g(),c:h()});x=[a(),b()];({a(){},b:g()});({get a(){},b:g()});[,a(),,b()];({b});x=({a:f()},1);({a:function(){}()}.x)
 ```

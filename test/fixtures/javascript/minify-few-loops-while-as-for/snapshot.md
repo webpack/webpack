@@ -58,10 +58,10 @@ Program[0,187] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var items = [ 3, 2, 1 ];
+var items = [3, 2, 1];
 var total = 0;
 function next() {
-return items.pop();
+  return items.pop();
 }
 var item;
 console.log("counting");
@@ -85,4 +85,19 @@ var items=[3,2,1],total=0,item;function next(){return items.pop()}for(console.lo
 
 ```
 var items=[3,2,1],total=0,item;function next(){return items.pop()}for(console.log(`counting`);(item=next())!==void 0;)total+=item;console.log(total);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var items = [3, 2, 1];
+var total = 0;
+function next() {
+	return items.pop();
+}
+var item;
+console.log("counting");
+while ((item = next()) !== undefined) total += item;
+console.log(total);
+
 ```

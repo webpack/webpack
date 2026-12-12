@@ -21,8 +21,8 @@ Stylesheet[0,51]
 
 ```
 a {
-color: rebeccapurple;
-background-color: none;
+  color: rebeccapurple;
+  background-color: none;
 }
 ```
 
@@ -30,4 +30,10 @@ background-color: none;
 
 ```
 a{color:#639;background-color:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rebeccapurple; background-color: none; }
 ```

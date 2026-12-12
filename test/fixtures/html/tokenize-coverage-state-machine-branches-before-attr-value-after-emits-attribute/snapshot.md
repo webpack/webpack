@@ -7,7 +7,7 @@ warning[7,8]:missing-attribute-value attr[3,6|7,7] open[0,8|1,2] end=8
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,8]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[7,8]:missing-attribute-value warning[0,8]:expected-doctype-but-got-start
 
 ```
 <a foo></a>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<a foo=>
 ```

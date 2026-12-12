@@ -28,7 +28,7 @@ Stylesheet[0,35]
 
 ```
 a {
-color: lch(from red 1 1 1deg);
+  color: lch(from red 1 1 1deg);
 }
 ```
 
@@ -36,4 +36,10 @@ color: lch(from red 1 1 1deg);
 
 ```
 a{color:#060304}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: lch(from red 1 1 1deg) }
 ```

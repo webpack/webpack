@@ -27,7 +27,7 @@ Stylesheet[0,53]
 
 ```
 a {
-font: 1em "Lucida Grande", 'Arial', sans-serif;
+  font: 1em "Lucida Grande", 'Arial', sans-serif;
 }
 ```
 
@@ -35,4 +35,10 @@ font: 1em "Lucida Grande", 'Arial', sans-serif;
 
 ```
 a{font:1em Lucida Grande,Arial,sans-serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: 1em "Lucida Grande", 'Arial', sans-serif; }
 ```

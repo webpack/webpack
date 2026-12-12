@@ -27,9 +27,9 @@ Program[0,47] sourceType="module"
 
 ```
 function f() {
-return !function() {
-return 1;
-}() ? c : d;
+  return !function() {
+    return 1;
+  }() ? c : d;
 }
 ```
 
@@ -43,4 +43,10 @@ function f(){return!function(){return 1}()?c:d}
 
 ```
 function f(){return d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return!function(){return 1}()?c:d}
 ```

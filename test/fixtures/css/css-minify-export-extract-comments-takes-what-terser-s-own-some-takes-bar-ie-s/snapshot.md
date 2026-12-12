@@ -26,11 +26,11 @@ Stylesheet[13,91]
 
 ```
 a {
-color: red;
+  color: red;
 }b {
-color: blue;
+  color: blue;
 }c {
-margin: 0;
+  margin: 0;
 }
 ```
 
@@ -38,4 +38,10 @@ margin: 0;
 
 ```
 a{color:red}b{color:blue}c{margin:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/**! three */a{color:red}/* @licence four */b{color:blue}/* @cc_on */c{margin:0}/* plain */
 ```

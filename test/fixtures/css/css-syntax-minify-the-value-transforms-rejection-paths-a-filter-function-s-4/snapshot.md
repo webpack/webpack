@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 a {
-filter: grayscale(1);
+  filter: grayscale(1);
 }
 ```
 
@@ -27,4 +27,10 @@ filter: grayscale(1);
 
 ```
 a{filter:grayscale()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:grayscale(1)}
 ```

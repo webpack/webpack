@@ -19,8 +19,7 @@ Stylesheet[0,12]
 ## prints {"mode":"beautify"}: code
 
 ```
-@x } y;@z {
-}
+@x } y;@z {}
 ```
 
 ## prints {"mode":"minify"}: code
@@ -38,4 +37,10 @@ AtRule[0,6] name="x" name[1,2]
   prelude[2]: Whitespace[4,5] value=" "
   prelude[3]: Ident[5,6] value="y"
 AtRule[8,12] name="z" name[9,10] block[10,12]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@x } y; @z{}
 ```

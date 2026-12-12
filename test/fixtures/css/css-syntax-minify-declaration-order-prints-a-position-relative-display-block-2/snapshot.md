@@ -24,10 +24,10 @@ Stylesheet[0,63]
 
 ```
 a {
-cursor: pointer;
-line-height: 0;
-display: block;
-position: relative;
+  cursor: pointer;
+  line-height: 0;
+  display: block;
+  position: relative;
 }
 ```
 
@@ -38,6 +38,12 @@ a{cursor:pointer;line-height:0;display:block;position:relative}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{cursor:pointer;line-height:0;display:block;position:relative}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{cursor:pointer;line-height:0;display:block;position:relative}

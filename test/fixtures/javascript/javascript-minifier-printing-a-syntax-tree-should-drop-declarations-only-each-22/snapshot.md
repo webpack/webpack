@@ -34,16 +34,18 @@ Program[0,74] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var a;
-function f() {
-return a;
-}
-function u() {
-return f();
-}
-g();
-})();
+(
+  function() {
+    var a;
+    function f() {
+      return a;
+    }
+    function u() {
+      return f();
+    }
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -56,4 +58,10 @@ g();
 
 ```
 g();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var a; function f(){return a} function u(){return f()} g()})()
 ```

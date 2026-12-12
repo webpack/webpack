@@ -19,7 +19,7 @@ Stylesheet[38,59]
 
 ```
 a {
-color: red;
+  color: red;
 }
 ```
 
@@ -27,4 +27,14 @@ color: red;
 
 ```
 a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable block-no-empty */
+a {
+  color: red;
+}
+
 ```

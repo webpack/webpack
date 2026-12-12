@@ -26,7 +26,7 @@ Program[0,32] sourceType="module"
 
 ```
 function f(e, t) {
-return !!!(e & 6);
+  return !!!(e & 6);
 }
 ```
 
@@ -40,4 +40,10 @@ function f(e,t){return!!!(e&6)}
 
 ```
 function f(e,t){return!(e&6)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(e,t){return !!!(e&6)}
 ```

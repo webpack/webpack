@@ -21,11 +21,17 @@ Stylesheet[0,27]
 
 ```
 a {
-width: round(1.5E1px,1px);
+  width: round(1.5E1px,1px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{width:round(1.5E1px,1px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{width:round(1.5E1px,1px)}

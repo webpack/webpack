@@ -22,8 +22,8 @@ Stylesheet[0,64]
 
 ```
 .class {
--webkit-box-sizing: border-box;
-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
 }
 ```
 
@@ -31,4 +31,15 @@ box-sizing: border-box;
 
 ```
 .class{-webkit-box-sizing:border-box;box-sizing:border-box}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.class
+{-webkit-box-sizing:border-box;box-sizing:border-box
+
+
+}
+
 ```

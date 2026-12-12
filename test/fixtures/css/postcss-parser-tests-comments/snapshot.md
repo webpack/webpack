@@ -43,13 +43,13 @@ Stylesheet[24,267]
 
 ```
 div {
-color: black;
-border-radius: 3px / 7px;
+  color: black;
+  border-radius: 3px / 7px;
 }a {
-color: black;
+  color: black;
 }.in/**/side {
-color: var (--broken);
-font-family: sans-serif,serif;
+  color: var (--broken);
+  font-family: sans-serif,serif;
 }
 ```
 
@@ -57,4 +57,31 @@ font-family: sans-serif,serif;
 
 ```
 div{color:#000;border-radius:3px/7px}a{color:#000}.in/**/side{color:var (--broken);font-family:sans-serif,serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a { color: black } */
+/**/
+/* */
+div {
+    /* inside */
+    color: black;
+    /* between */
+    border-radius: 3px / 7px
+    /* end */
+}
+/* b */
+
+a {
+    color: black;
+    /* c */
+}
+
+.in/**/side {
+  color: var/**/(--broken);
+  font-family: sans-serif,/**/serif;
+}
+
 ```

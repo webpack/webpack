@@ -19,8 +19,8 @@ Stylesheet[0,41]
 
 ```
 @font-face {
-src: url(a.woff);
-font-family: x;
+  src: url(a.woff);
+  font-family: x;
 }
 ```
 
@@ -31,6 +31,12 @@ font-family: x;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@font-face{src:url(a.woff);font-family:x}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @font-face{src:url(a.woff);font-family:x}

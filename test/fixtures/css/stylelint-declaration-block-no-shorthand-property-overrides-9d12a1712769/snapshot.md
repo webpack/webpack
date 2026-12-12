@@ -23,8 +23,8 @@ Stylesheet[0,56]
 
 ```
 a {
-border-start-start-radius: 2px;
-border: 1px solid;
+  border-start-start-radius: 2px;
+  border: 1px solid;
 }
 ```
 
@@ -32,4 +32,10 @@ border: 1px solid;
 
 ```
 a{border-start-start-radius:2px;border:1px solid}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-start-start-radius: 2px; border: 1px solid; }
 ```

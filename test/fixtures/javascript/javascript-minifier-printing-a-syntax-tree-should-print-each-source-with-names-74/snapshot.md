@@ -111,18 +111,18 @@ Program[0,291] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var {a: b} = c;
-({a: b} = c);
-function f({a: b}) {}
-var [{a: b}] = c;
-var {x: {a: b}} = c;
-var {a: b = 1} = c;
-function g([{a: b}] = []) {}
-for (var {a: b} of c) ;
-(function({a: b}) {});
-({a: b}) => b;
-var {...rest} = c;
-f = (a = {b: c}) => a;
+var { a: b } = c;
+({ a: b } = c);
+function f({ a: b }) {}
+var [{ a: b }] = c;
+var { x: { a: b } } = c;
+var { a: b = 1 } = c;
+function g([{ a: b }] = []) {}
+for (var { a: b } of c) ;
+(function({ a: b }) {});
+({ a: b }) => b;
+var { ...rest } = c;
+f = (a = { b: c }) => a;
 ```
 
 ## prints {"mode":"minify"}: code
@@ -170,4 +170,10 @@ var{a:b}=c;({a:b}=c);function f({a}){}var[{a:b}]=c,{x:{a:b}}=c,{a:b=1}=c;functio
 
 ```
 var{a:b}=c;({a:b}=c);function f({a}){}var[{a:b}]=c,{x:{a:b}}=c,{a:b=1}=c;function g([{a}]=[]){}for(var{a:b}of c);var{...rest}=c;f=(a={b:c})=>a;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var { 'a': b } = c; ({ 'a': b } = c); function f({ 'a': b }) {} var [{ 'a': b }] = c; var { x: { 'a': b } } = c; var { 'a': b = 1 } = c; function g([{ 'a': b }] = []) {} for (var { 'a': b } of c); (function ({ 'a': b }) {}); ({ 'a': b }) => b; var { ...rest } = c; f = (a = { 'b': c }) => a;
 ```

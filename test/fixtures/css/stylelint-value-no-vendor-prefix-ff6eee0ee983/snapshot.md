@@ -19,7 +19,7 @@ Stylesheet[0,28]
 
 ```
 a {
-display: -wap-marquee;
+  display: -wap-marquee;
 }
 ```
 
@@ -27,4 +27,10 @@ display: -wap-marquee;
 
 ```
 a{display:-wap-marquee}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: -wap-marquee; }
 ```

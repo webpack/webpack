@@ -49,7 +49,7 @@ Program[0,85] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let o = {a: 1, b: 2};
+let o = { a: 1, b: 2 };
 let k = "b";
 console.log(o.a, o.c);
 console.log(o[k], o[0]);
@@ -65,4 +65,14 @@ let o={a:1,b:2};let k="b";console.log(o.a,o.c);console.log(o[k],o[0]);
 
 ```
 let o={a:1,b:2};console.log(o.a,o.c),console.log(o.b,o[0]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+let o = { a: 1, b: 2 };
+let k = "b";
+console.log(o.a, o.c);
+console.log(o[k], o[0]);
+
 ```

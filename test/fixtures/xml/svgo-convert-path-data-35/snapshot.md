@@ -22,3 +22,12 @@ Document[0,52]
     <path d="m 0 12 C 4 4 8 4 12 12"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg>
+    <path d="m 0 12 C 4 4 8 4 12 12"/>
+</svg>
+
+```

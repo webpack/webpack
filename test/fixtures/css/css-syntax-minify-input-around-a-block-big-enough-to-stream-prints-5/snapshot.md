@@ -31,19 +31,19 @@ warning[64,65]:missing-qualified-rule-block error[59650,59650]:eof-in-qualified-
 ## prints {"mode":"beautify"}: code
 
 ```
-length 59671, sha256 5d1ffc67604c7de3
+length 59719, sha256 bfff2905056e3ae9
 @layer x {
-@media print {
-@scope (.x) {
-A {
-border-radius: 1px;
-BORDER-RAD;
-iu(s:1px}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c
+  @media print {
+    @scope (.x) {
+      A {
+        border-radius: 1px;
+        BORDER-RAD;
+        iu(s:1px}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margi
 …
-px}.c1695>d1695{color:red;margin:1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}}});
-}
-}
-}
+695{color:red;margin:1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}}});
+      }
+    }
+  }
 }
 ```
 
@@ -54,4 +54,13 @@ length 59654, sha256 59d41b1b3534bcc2
 @layer x{@media print{@scope(.x){A{border-radius:1px;BORDER-RAD;iu(s:1px}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:r
 …
 :1695px}.c1695>d1695{color:red;margin:1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}}})}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 59650, sha256 a54c381838d45b39
+@layer x{@media print{@scope (.x){A{border-radius:1px;BORDER-RAD;iu(s:1px}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:
+…
+argin:1695px}.c1695>d1695{color:red;margin:1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}}}
 ```

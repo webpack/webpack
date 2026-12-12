@@ -18,7 +18,7 @@ Stylesheet[0,17]
 
 ```
 a {
-transform: none;
+  transform: none;
 }
 ```
 
@@ -38,4 +38,10 @@ a{-o-transform:none;transform:none}
 
 ```
 a{-webkit-transform:none;transform:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:none}
 ```

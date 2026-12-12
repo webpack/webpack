@@ -24,9 +24,9 @@ Stylesheet[0,27]
 
 ```
 .p {
-&:hover {
-color: var(--c);
-}
+  &:hover {
+    color: var(--c);
+  }
 }
 ```
 
@@ -37,6 +37,12 @@ color: var(--c);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.p{&:hover{color:var(--c)}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p{&:hover{color:var(--c)}}

@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 a {
--webkit-overflow-scrolling: auto;
+  -webkit-overflow-scrolling: auto;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-webkit-overflow-scrolling:auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-overflow-scrolling: auto; }
 ```

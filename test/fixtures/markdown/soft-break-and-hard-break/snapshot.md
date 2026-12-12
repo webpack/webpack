@@ -9,7 +9,9 @@ enter:paragraph[0,12] enter:chunk-text[0,11] enter:data[0,11] exit:data[0,11] ex
 ```
 Root[0,26]
   children[0]: Paragraph[0,12]
-    children: Text[0,11] value="Hello\nworld"
+    children[0]: Text[0,5] value="Hello"
+    children[1]: Text[5,6] value="\n"
+    children[2]: Text[6,11] value="world"
   children[1]: Paragraph[13,26]
     children[0]: Text[13,17] value="Hard"
     children[1]: Break[17,20]
@@ -24,4 +26,15 @@ world
 
 Hard\
 break
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Hello
+world
+
+Hard  
+break
+
 ```

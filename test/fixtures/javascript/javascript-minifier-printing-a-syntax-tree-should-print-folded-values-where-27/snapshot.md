@@ -28,10 +28,12 @@ Program[0,39] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(() => {
-var o = {};
-return o.a + 1;
-});
+f(
+  () => {
+    var o = {};
+    return o.a + 1;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -44,4 +46,10 @@ f(()=>{var o={};return o.a+1});
 
 ```
 f(()=>NaN);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+f(() => { var o = {}; return o.a + 1 })
 ```

@@ -48,13 +48,13 @@ Program[0,150] sourceType="module"
 
 ```
 function read(source, show) {
-var value = source.shift();
-if (false) {
-console.log("never");
+  var value = source.shift();
+  if (false) {
+    console.log("never");
+  }
+  return show(value);
 }
-return show(value);
-}
-read([ 1, 2 ], console.log);
+read([1, 2], console.log);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -67,4 +67,18 @@ function read(source,show){var value=source.shift();if(false){console.log("never
 
 ```
 function read(source,show){return show(source.shift())}read([1,2],console.log);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function read(source, show) {
+	var value = source.shift();
+	if (false) {
+		console.log("never");
+	}
+	return show(value);
+}
+read([1, 2], console.log);
+
 ```

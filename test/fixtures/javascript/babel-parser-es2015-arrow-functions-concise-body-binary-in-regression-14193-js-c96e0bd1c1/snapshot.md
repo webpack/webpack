@@ -26,3 +26,10 @@ Program[0,14] sourceType="module"
 ```
 ()=>[]in x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+() => [] in x
+
+```

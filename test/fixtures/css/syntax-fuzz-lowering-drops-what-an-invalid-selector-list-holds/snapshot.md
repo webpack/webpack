@@ -48,25 +48,25 @@ Stylesheet[0,103]
 
 ```
  {
-a {
-overscroll-behavior-block: none;
-}
+  a {
+    overscroll-behavior-block: none;
+  }
 }[a="\""], {
- {
-border-style: solid ridge;
-}
+   {
+    border-style: solid ridge;
+  }
 }x {
- {
-b: c;
-}
+   {
+    b: c;
+  }
 }x {
-y, {
-b: c;
-}
+  y, {
+    b: c;
+  }
 }x {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
@@ -80,4 +80,10 @@ b: c;
 
 ```
 x a{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{/**/a{overscroll-behavior-block:none}}[a="\""],{{border-style:solid ridge}}x{{b:c}}x{y,{b:c}}x{a{b:c}}
 ```

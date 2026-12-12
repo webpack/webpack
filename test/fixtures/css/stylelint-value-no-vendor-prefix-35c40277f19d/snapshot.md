@@ -22,7 +22,7 @@ Stylesheet[0,49]
 
 ```
 a {
-display: inline -webkit-flex;
+  display: inline -webkit-flex;
 }
 ```
 
@@ -30,4 +30,10 @@ display: inline -webkit-flex;
 
 ```
 a{display:inline -webkit-flex}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: inline /* comment */ -webkit-flex; }
 ```

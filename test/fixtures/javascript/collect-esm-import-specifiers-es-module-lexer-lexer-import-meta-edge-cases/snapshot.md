@@ -32,3 +32,17 @@ a.import.meta;
 ```
 import.meta;a.import.meta;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      // Import meta
+      import.
+       meta
+      // Not import meta
+      a.
+      import.
+        meta
+    
+```

@@ -42,5 +42,24 @@ Program[0,101] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
+client.execute(
+  Post.selectAll().where(Post.id.eq(42)).where(Post.published.eq(true))
+);
+```
+
+## prints {"mode":"minify"}: code
+
+```
 client.execute(Post.selectAll().where(Post.id.eq(42)).where(Post.published.eq(true)));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+client.execute(
+  Post.selectAll()
+    .where(Post.id.eq(42))
+    .where(Post.published.eq(true))
+);
+
 ```

@@ -24,13 +24,19 @@ Stylesheet[0,31]
 
 ```
 @supports selector(*.a) {
-b {
-c: d;
-}
+  b {
+    c: d;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@supports selector(*.a){b{c:d}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @supports selector(*.a){b{c:d}}

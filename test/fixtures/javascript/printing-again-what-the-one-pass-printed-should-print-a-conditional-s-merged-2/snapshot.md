@@ -36,11 +36,17 @@ Program[0,57] sourceType="module"
 
 ```
 function f(i, a) {
-return 3 * (0 !== i ? Math.abs(i) : Math.abs(a));
+  return 3 * (0 !== i ? Math.abs(i) : Math.abs(a));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(i,a){return 3*(0!==i?Math.abs(i):Math.abs(a))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(i,a){return 3*(0!==i?Math.abs(i):Math.abs(a))}

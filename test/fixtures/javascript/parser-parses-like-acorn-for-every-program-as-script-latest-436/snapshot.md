@@ -25,3 +25,9 @@ x = a0;
 ```
 x=a0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = a\u0030;
+```

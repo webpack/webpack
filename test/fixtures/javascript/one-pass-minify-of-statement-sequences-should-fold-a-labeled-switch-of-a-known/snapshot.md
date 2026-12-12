@@ -46,16 +46,16 @@ Program[0,89] sourceType="module"
 
 ```
 function s(x, y) {
-A: switch (1) {
-case 1:
-x();
-for (;;) if (y()) break A;
-y();
-case 2:
-x();
-default:
-y();
-}
+  A: switch (1) {
+    case 1:
+    x();
+    for (;;) if (y()) break A;
+    y();
+    case 2:
+    x();
+    default:
+    y();
+  }
 }
 ```
 
@@ -69,4 +69,10 @@ function s(x,y){A:switch(1){case 1:x();for(;;)if(y())break A;y();case 2:x();defa
 
 ```
 function s(a,c){a:{a();for(;;)if(c())break a;c();a();c()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function s(x,y){A:switch(1){case 1:x();for(;;)if(y())break A;y();case 2:x();default:y()}}
 ```

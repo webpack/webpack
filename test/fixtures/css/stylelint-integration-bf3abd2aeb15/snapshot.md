@@ -19,7 +19,7 @@ Stylesheet[0,132]
 
 ```
 a {
-top: 0.123px;
+  top: 0.123px;
 }
 ```
 
@@ -27,4 +27,14 @@ top: 0.123px;
 
 ```
 a{top:.123px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      /* stylelint-disable number-max-precision */
+      a { top: 0.123px; }
+      /* stylelint-enable number-max-precision */
+    
 ```

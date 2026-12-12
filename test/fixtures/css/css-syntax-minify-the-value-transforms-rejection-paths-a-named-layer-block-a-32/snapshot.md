@@ -25,66 +25,45 @@ elude[1]: Ident[59039,59040] value="y"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 79477, sha256 a8884cbcdcd6d502
+length 127117, sha256 05cfd72115c37c12
 @media all {
-@layer a {
-.x {
-color: red;
-}
-}
-@layer a.b {
-.f0 {
-top: 1px;
-}
-.f1 {
-top: 2px;
-}
-.f2 {
-top: 3px;
-}
-.f3 {
-top: 4px;
-}
-.f4 {
-top: 5px;
-}
-.f5 {
-top: 6px;
-}
-.f6 {
-top: 7px;
-}
-.f7 {
-top: 8px;
+  @layer a {
+    .x {
+      color: red;
+    }
+  }
+  @layer a.b {
+    .f0 {
+      top: 1px;
+    }
+    .f1 {
+      top: 2px;
+    }
+    .f2 {
+      top: 3px;
+    }
+    .f3 {
+      top: 4px;
 
 …
-93 {
-top: 3394px;
-}
-.f3394 {
-top: 3395px;
-}
-.f3395 {
-top: 3396px;
-}
-.f3396 {
-top: 3397px;
-}
-.f3397 {
-top: 3398px;
-}
-.f3398 {
-top: 3399px;
-}
-.f3399 {
-top: 3400px;
-}
-}
-@layer a {
-.y {
-color: #00f;
-}
-}
+96 {
+      top: 3397px;
+    }
+    .f3397 {
+      top: 3398px;
+    }
+    .f3398 {
+      top: 3399px;
+    }
+    .f3399 {
+      top: 3400px;
+    }
+  }
+  @layer a {
+    .y {
+      color: #00f;
+    }
+  }
 }
 ```
 
@@ -95,4 +74,13 @@ length 59044, sha256 acc91a9a0c5fbccd
 @media all{@layer a{.x{color:red}.y{color:#00f}}@layer a.b{.f0{top:1px}.f1{top:2px}.f2{top:3px}.f3{top:4px}.f4{top:5px}.f5{top:6px}.f6{top:7px}.f7{top:8px}.f8{top:9px}.f9{top:10px}.f10{top:11px}.f11{t
 …
 .f3389{top:3390px}.f3390{top:3391px}.f3391{top:3392px}.f3392{top:3393px}.f3393{top:3394px}.f3394{top:3395px}.f3395{top:3396px}.f3396{top:3397px}.f3397{top:3398px}.f3398{top:3399px}.f3399{top:3400px}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 59054, sha256 06138eb0d44206e7
+@media all{@layer a{.x{color:red}}@layer a.b{.f0{top:1px}.f1{top:2px}.f2{top:3px}.f3{top:4px}.f4{top:5px}.f5{top:6px}.f6{top:7px}.f7{top:8px}.f8{top:9px}.f9{top:10px}.f10{top:11px}.f11{top:12px}.f12{t
+…
+{top:3391px}.f3391{top:3392px}.f3392{top:3393px}.f3393{top:3394px}.f3394{top:3395px}.f3395{top:3396px}.f3396{top:3397px}.f3397{top:3398px}.f3398{top:3399px}.f3399{top:3400px}}@layer a{.y{color:#00f}}}
 ```

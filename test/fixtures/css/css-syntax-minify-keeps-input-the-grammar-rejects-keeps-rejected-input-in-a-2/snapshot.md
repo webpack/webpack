@@ -20,11 +20,17 @@ Stylesheet[0,14]
 
 ```
 a {
-color: {{x}};
+  color: {{x}};
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:{{x}}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:{{x}}}

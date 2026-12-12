@@ -24,7 +24,7 @@ error[11,12]:eof-in-escape error[12,12]:eof-in-url
 
 ```
 a {
---u: url(x�);
+  --u: url(x�);
 }
 ```
 
@@ -32,4 +32,10 @@ a {
 
 ```
 a{--u:url(x�)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--u:url(x\
 ```

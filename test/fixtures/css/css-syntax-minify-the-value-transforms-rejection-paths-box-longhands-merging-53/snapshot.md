@@ -22,12 +22,18 @@ Stylesheet[0,37]
 
 ```
 a {
-animation: x 1s;
-animation-delay: red;
+  animation: x 1s;
+  animation-delay: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{animation:x 1s;animation-delay:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{animation:x 1s;animation-delay:red}

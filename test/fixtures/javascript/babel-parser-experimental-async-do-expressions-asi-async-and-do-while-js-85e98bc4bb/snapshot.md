@@ -22,7 +22,7 @@ Program[0,33] sourceType="module"
 ```
 async;
 do {
-42;
+  42;
 } while (false);
 ```
 
@@ -30,4 +30,15 @@ do {
 
 ```
 async;do{42}while(false);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async
+do {
+  42
+}
+while (false);
+
 ```

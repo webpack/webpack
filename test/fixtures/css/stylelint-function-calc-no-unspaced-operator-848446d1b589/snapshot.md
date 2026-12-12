@@ -28,7 +28,7 @@ Stylesheet[0,42]
 
 ```
 a {
-top: clamp(1px +2px, 3px-4px, none);
+  top: clamp(1px +2px, 3px-4px, none);
 }
 ```
 
@@ -36,4 +36,10 @@ top: clamp(1px +2px, 3px-4px, none);
 
 ```
 a{top:clamp(1px 2px,3px-4px,none)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: clamp(1px +2px, 3px-4px, none); }
 ```

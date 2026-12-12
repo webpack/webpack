@@ -24,11 +24,17 @@ Stylesheet[0,29]
 
 ```
 a {
-width: CALC(1PX + var(--x));
+  width: CALC(1PX + var(--x));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{width:CALC(1PX + var(--x))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{width:CALC(1PX + var(--x))}

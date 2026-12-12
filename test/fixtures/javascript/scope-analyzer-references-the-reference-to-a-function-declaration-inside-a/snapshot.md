@@ -26,7 +26,7 @@ Program[0,69] sourceType="module"
 ```
 function a() {}
 function foo() {
-let b = a();
+  let b = a();
 }
 ```
 
@@ -34,4 +34,15 @@ let b = a();
 
 ```
 function a(){}function foo(){let b=a()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				function a() {}
+				function foo() {
+					let b = a();
+				}
+			
 ```

@@ -28,7 +28,7 @@ Stylesheet[0,44]
 
 ```
 a {
-font: 1.2em/1.2 KaTeX_Main,Times New Roman;
+  font: 1.2em/1.2 KaTeX_Main,Times New Roman;
 }
 ```
 
@@ -39,6 +39,12 @@ a{font:1.2em/1.2 KaTeX_Main,Times New Roman}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{font:1.2em/1.2 KaTeX_Main,Times New Roman}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font:1.2em/1.2 KaTeX_Main,Times New Roman}

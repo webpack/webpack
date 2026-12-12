@@ -24,9 +24,9 @@ Program[0,45] sourceType="module"
 
 ```
 class A {
-static async method() {
-await 1;
-}
+  static async method() {
+    await 1;
+  }
 }
 ```
 
@@ -34,4 +34,10 @@ await 1;
 
 ```
 class A{static async method(){await 1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static async method() { await 1 } }
 ```

@@ -7,7 +7,7 @@ open[0,5|1,4] doctype[5,20|15,19|-1,-1|-1,-1] close[20,26|22,25] end=26
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,26]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -24,4 +24,10 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[5,20]:unexpected-doctype
 
 ```
 <svg></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><!DOCTYPE html></svg>
 ```

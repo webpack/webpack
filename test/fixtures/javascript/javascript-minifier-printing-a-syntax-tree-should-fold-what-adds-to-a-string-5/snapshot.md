@@ -35,7 +35,7 @@ Program[0,49] sourceType="module"
 ```
 const p = Object.prototype;
 p.valueOf = () => 7;
-a = [ 1 ] + "";
+a = [1] + "";
 ```
 
 ## prints {"mode":"minify"}: code
@@ -48,4 +48,10 @@ const p=Object.prototype;p.valueOf=()=>7;a=[1]+"";
 
 ```
 const p=Object.prototype;p.valueOf=()=>7,a=[1]+"";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const p=Object.prototype;p.valueOf=()=>7;a=[1]+""
 ```

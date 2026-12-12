@@ -23,10 +23,10 @@ Program[0,44] sourceType="module"
 
 ```
 function f() {
-switch (d) {
-case 1:
-"use strict";
-}
+  switch (d) {
+    case 1:
+    "use strict";
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ function f(){switch(d){case 1:"use strict"}}
 
 ```
 function f(){d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(d){case 1:"use strict"}}
 ```

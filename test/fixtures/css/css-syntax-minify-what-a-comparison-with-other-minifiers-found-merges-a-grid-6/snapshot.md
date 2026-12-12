@@ -23,12 +23,18 @@ Stylesheet[0,37]
 
 ```
 a {
-color: red;
-grid-template: "a"1fr/1fr;
+  color: red;
+  grid-template: "a"1fr/1fr;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red;grid-template:"a"1fr/1fr}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red;grid-template:"a"1fr/1fr}

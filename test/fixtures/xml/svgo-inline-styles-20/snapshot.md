@@ -58,25 +58,6 @@ Document[0,387]
   <style type="">
     .empty { fill: blue; }
   </style>
-  <rect x="0" y="0" width="100" height="100" class="invalid" />
-  <rect x="0" y="0" width="100" height="100" class="css" />
-  <rect x="0" y="0" width="100" height="100" class="empty" />
-</svg>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<svg>
-  <style type="text/invalid">
-    .invalid { fill: red; }
-  </style>
-  <style type="text/css">
-    .css { fill: green; }
-  </style>
-  <style type="">
-    .empty { fill: blue; }
-  </style>
   <rect x="0" y="0" width="100" height="100" class="invalid"/>
   <rect x="0" y="0" width="100" height="100" class="css"/>
   <rect x="0" y="0" width="100" height="100" class="empty"/>
@@ -100,4 +81,24 @@ Document[0,387]
   <rect class="css" height="100" width="100" x="0" y="0"/>
   <rect class="empty" height="100" width="100" x="0" y="0"/>
 </svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg>
+  <style type="text/invalid">
+    .invalid { fill: red; }
+  </style>
+  <style type="text/css">
+    .css { fill: green; }
+  </style>
+  <style type="">
+    .empty { fill: blue; }
+  </style>
+  <rect x="0" y="0" width="100" height="100" class="invalid" />
+  <rect x="0" y="0" width="100" height="100" class="css" />
+  <rect x="0" y="0" width="100" height="100" class="empty" />
+</svg>
+
 ```

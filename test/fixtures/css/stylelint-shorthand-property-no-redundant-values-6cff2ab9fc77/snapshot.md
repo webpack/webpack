@@ -21,7 +21,7 @@ Stylesheet[0,33]
 
 ```
 a {
-list-style: square outside;
+  list-style: square outside;
 }
 ```
 
@@ -29,4 +29,10 @@ list-style: square outside;
 
 ```
 a{list-style:square}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: square outside; }
 ```

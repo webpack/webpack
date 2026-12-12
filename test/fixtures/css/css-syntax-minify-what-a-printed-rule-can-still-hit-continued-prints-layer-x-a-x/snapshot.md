@@ -27,9 +27,8 @@ error[27,27]:eof-in-comment
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer x {
-}.a {
---x: (/*!@layer*/);
+@layer x {}.a {
+  --x: (/*!@layer*/);
 }
 ```
 
@@ -43,4 +42,10 @@ error[27,27]:eof-in-comment
 
 ```
 @layer x{}.a{--x:(/*!@layer}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer x{}.a{--x:(/*!@layer
 ```

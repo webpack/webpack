@@ -59,7 +59,7 @@ x = a ? (b, c) : a;
 x = a ? b || c : a;
 x = a ? function() {}() : a;
 function f(a) {
-return a ? b : a;
+  return a ? b : a;
 }
 ```
 
@@ -73,4 +73,17 @@ a?b:a;x=a?(b,c):a;x=a?b||c:a;x=a?function(){}():a;function f(a){return a?b:a}
 
 ```
 a&&b,x=a&&(b,c),x=a?b||c:a,x=a?function(){}():a;function f(a){return a&&b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? b : a;
+x = a ? (b, c) : a;
+x = a ? b || c : a;
+x = a ? function () {}() : a;
+function f(a) {
+	return a ? b : a;
+}
+
 ```

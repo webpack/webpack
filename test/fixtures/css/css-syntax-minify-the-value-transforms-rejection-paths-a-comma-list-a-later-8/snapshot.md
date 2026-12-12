@@ -28,12 +28,18 @@ Stylesheet[0,67]
 
 ```
 a {
-transition: opacity 1s;
-transition: opacity 1s,-webkit-transform 1s;
+  transition: opacity 1s;
+  transition: opacity 1s,-webkit-transform 1s;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transition:opacity 1s;transition:opacity 1s,-webkit-transform 1s}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transition:opacity 1s;transition:opacity 1s,-webkit-transform 1s}

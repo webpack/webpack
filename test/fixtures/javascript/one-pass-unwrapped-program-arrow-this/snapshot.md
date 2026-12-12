@@ -60,14 +60,18 @@ Program[0,215] sourceType="module"
 
 ```
 "use strict";
-(function() {
-(() => console.log(typeof this))();
-(() => console.log(typeof arguments, arguments.length))();
-(function() {
-(() => console.log(typeof this))();
-})();
-console.log("done");
-})();
+(
+  function() {
+    (() => console.log(typeof this))();
+    (() => console.log(typeof arguments, arguments.length))();
+    (
+      function() {
+        (() => console.log(typeof this))();
+      }
+    )();
+    console.log("done");
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -86,4 +90,19 @@ console.log("done");
 
 ```
 "use strict";!function(){console.log(typeof this),console.log(typeof arguments,arguments.length),function(){console.log(typeof this)}(),console.log("done")}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";
+(function () {
+	(() => console.log(typeof this))();
+	(() => console.log(typeof arguments, arguments.length))();
+	(function () {
+		(() => console.log(typeof this))();
+	})();
+	console.log("done");
+})();
+
 ```

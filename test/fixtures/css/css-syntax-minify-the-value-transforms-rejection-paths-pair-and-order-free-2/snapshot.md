@@ -24,10 +24,10 @@ Stylesheet[0,134]
 
 ```
 a {
-text-decoration-line: line-through;
-text-decoration-style: double;
-text-decoration-color: CanvasText;
-text-decoration-thickness: from-font;
+  text-decoration-line: line-through;
+  text-decoration-style: double;
+  text-decoration-color: CanvasText;
+  text-decoration-thickness: from-font;
 }
 ```
 
@@ -35,4 +35,10 @@ text-decoration-thickness: from-font;
 
 ```
 a{text-decoration:line-through double canvastext from-font}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration-line:line-through;text-decoration-style:double;text-decoration-color:CanvasText;text-decoration-thickness:from-font}
 ```

@@ -7,7 +7,7 @@ attr[8,15|17,35|16,17|35,36]" open[0,37|1,7] text[37,38] close[38,47|40,46] end=
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,47]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -40,14 +40,14 @@ warning[0,37]:expected-doctype-but-got-start-tag
 <button onclick='f("a")'>x</button>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-javascript/event-handler:"f( \"a\" )"
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
 <button onclick='f( "a" )'>x</button>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+javascript/event-handler:"f( \"a\" )"
 ```

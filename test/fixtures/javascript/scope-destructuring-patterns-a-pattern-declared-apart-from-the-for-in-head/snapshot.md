@@ -33,14 +33,22 @@ Program[0,63] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var a, b, c;
-for ([a, b, c = d] in array) ;
-})();
+(
+  function() {
+    var a, b, c;
+    for ([a, b, c = d] in array) ;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){var a,b,c;for([a,b,c=d]in array);})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { var a, b, c; for ([a, b, c = d] in array); }());
 ```

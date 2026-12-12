@@ -25,7 +25,7 @@ Stylesheet[0,35]
 
 ```
 a {
-top: calc(env(--foo) + 10px);
+  top: calc(env(--foo) + 10px);
 }
 ```
 
@@ -33,4 +33,10 @@ top: calc(env(--foo) + 10px);
 
 ```
 a{top:calc(env(--foo) + 10px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(env(--foo) + 10px); }
 ```

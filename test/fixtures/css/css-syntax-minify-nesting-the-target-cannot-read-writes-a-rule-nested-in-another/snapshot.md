@@ -24,10 +24,10 @@ Stylesheet[0,28]
 
 ```
 a {
-color: red;
-& b {
-color: blue;
-}
+  color: red;
+  & b {
+    color: blue;
+  }
 }
 ```
 
@@ -56,6 +56,12 @@ a{color:red;& b{color:blue}}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 60"]}}: code
+
+```
+a{color:red;& b{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red;& b{color:blue}}

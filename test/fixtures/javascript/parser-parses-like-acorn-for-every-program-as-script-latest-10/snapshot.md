@@ -26,9 +26,9 @@ Program[0,36] sourceType="module"
 
 ```
 try {
-a;
+  a;
 } catch (e) {
-b;
+  b;
 }
 catch2: {}
 ```
@@ -37,4 +37,10 @@ catch2: {}
 
 ```
 try{a}catch(e){b}catch2:{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try { a } catch (e) { b } catch2: {}
 ```

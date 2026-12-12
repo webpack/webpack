@@ -28,7 +28,7 @@ Stylesheet[0,35]
 
 ```
 :-moz-any(.a , .b) {
-color: red;
+  color: red;
 }
 ```
 
@@ -36,4 +36,10 @@ color: red;
 
 ```
 :-moz-any(.a,.b){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:-moz-any(  .a  ,  .b  ){color:red}
 ```

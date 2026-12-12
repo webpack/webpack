@@ -41,15 +41,15 @@ Stylesheet[0,87]
 
 ```
 @media (min-width:1px) {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }.b {
-margin: 0;
+  margin: 0;
 }@media (min-width:1px) {
-.c {
-color: blue;
-}
+  .c {
+    color: blue;
+  }
 }
 ```
 
@@ -63,4 +63,10 @@ color: blue;
 
 ```
 @media (width>=1px){.a{color:red}.c{color:blue}}.b{margin:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width:1px){.a{color:red}}.b{margin:0}@media (min-width:1px){.c{color:blue}}
 ```

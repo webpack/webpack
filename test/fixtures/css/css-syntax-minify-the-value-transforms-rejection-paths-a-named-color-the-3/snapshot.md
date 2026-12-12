@@ -24,7 +24,7 @@ Stylesheet[0,42]
 
 ```
 a {
-box-shadow: 0 0 1px lightgoldenrodyellow;
+  box-shadow: 0 0 1px lightgoldenrodyellow;
 }
 ```
 
@@ -32,4 +32,10 @@ box-shadow: 0 0 1px lightgoldenrodyellow;
 
 ```
 a{box-shadow:0 0 1px#fafad2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{box-shadow:0 0 1px lightgoldenrodyellow}
 ```

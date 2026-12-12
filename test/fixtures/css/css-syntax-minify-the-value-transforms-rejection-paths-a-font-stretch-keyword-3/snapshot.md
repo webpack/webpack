@@ -18,11 +18,17 @@ Stylesheet[0,19]
 
 ```
 a {
-font-stretch: 75%;
+  font-stretch: 75%;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-stretch:75%}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-stretch:75%}

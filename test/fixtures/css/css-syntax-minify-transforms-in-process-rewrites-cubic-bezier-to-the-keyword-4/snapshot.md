@@ -25,7 +25,7 @@ Stylesheet[0,53]
 
 ```
 a {
-transition-timing-function: cubic-bezier(0,0,.58,1);
+  transition-timing-function: cubic-bezier(0,0,.58,1);
 }
 ```
 
@@ -33,4 +33,10 @@ transition-timing-function: cubic-bezier(0,0,.58,1);
 
 ```
 a{transition-timing-function:ease-out}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition-timing-function:cubic-bezier(0,0,.58,1)}
 ```

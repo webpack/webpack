@@ -159,44 +159,44 @@ Stylesheet[0,828]
 
 ```
 @value colors: './colors.css';@value first, second, third from colors;.title {
-@nest :global(h1)& {
-background: red;
-}
+  @nest :global(h1)& {
+    background: red;
+  }
 }.className {
-color: green;
-background: red;
+  color: green;
+  background: red;
 }.otherClassName {
-composes: className;
-color: yellow;
+  composes: className;
+  color: yellow;
 }.otherClassName {
-composes: className from "./style.css";
+  composes: className from "./style.css";
 }.otherClassName {
-composes: globalClassName from global;
+  composes: globalClassName from global;
 }:global {
-.global-class-name {
-color: green;
-}
+  .global-class-name {
+    color: green;
+  }
 }.root :global .text {
-color: brown;
-font-size: 24px;
-font-family: helvetica, arial, sans-serif;
-font-weight: 600;
+  color: brown;
+  font-size: 24px;
+  font-family: helvetica, arial, sans-serif;
+  font-weight: 600;
 }:import("path/to/dep.css") {
-localAlias: keyFromDep;
+  localAlias: keyFromDep;
 }:export {
-exportedKey: exportedValue;
+  exportedKey: exportedValue;
 }@keyframes :global(spin) {
-from {
-transform: rotate(0deg);
-}
-to {
-transform: rotate(360deg);
-}
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }:export {
-nest: {
-myColor: blue;
-}
-myColor: red;
+  nest: {
+    myColor: blue;
+  }
+  myColor: red;
 }
 ```
 
@@ -204,4 +204,72 @@ myColor: red;
 
 ```
 @value colors: "./colors.css";@value first,second,third from colors;.title{@nest :global(h1)&{background:red}}.className{color:green;background:red}.otherClassName{composes:className;color:#ff0}.otherClassName{composes:className from"./style.css"}.otherClassName{composes:globalClassName from global}:global{.global-class-name{color:green}}.root :global .text{color:brown;font-size:24px;font-family:helvetica,arial,sans-serif;font-weight:600}:import("path/to/dep.css"){localalias:keyFromDep}:export{exportedkey:exportedValue}@keyframes :global(spin){0%{transform:rotate(0)}to{transform:rotate(360deg)}}:export{nest:{mycolor:blue}mycolor:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@value colors: './colors.css';
+@value first, second, third from colors;
+
+.title {
+  @nest :global(h1)& {
+    background: red;
+  }
+}
+
+.className {
+  color: green;
+  background: red;
+}
+
+.otherClassName {
+  composes: className;
+  color: yellow;
+}
+
+.otherClassName {
+  composes: className from "./style.css";
+}
+
+.otherClassName {
+  composes: globalClassName from global;
+}
+
+:global {
+  .global-class-name {
+    color: green;
+  }
+}
+
+.root :global .text {
+  color: brown;
+  font-size: 24px;
+  font-family: helvetica, arial, sans-serif;
+  font-weight: 600;
+}
+
+:import("path/to/dep.css") {
+  localAlias: keyFromDep;
+}
+:export {
+  exportedKey: exportedValue;
+}
+
+@keyframes :global(spin) {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+:export {
+  nest: {
+    myColor: blue;
+  }
+  myColor: red;
+}
+
 ```

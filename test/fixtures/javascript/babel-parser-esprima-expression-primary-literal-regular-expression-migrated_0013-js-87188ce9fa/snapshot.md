@@ -27,3 +27,9 @@ var x = /42/g.test;
 ```
 var x=/42/g.test;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = /42/g.test
+```

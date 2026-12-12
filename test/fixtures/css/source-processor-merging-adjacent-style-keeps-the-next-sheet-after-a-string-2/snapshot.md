@@ -30,15 +30,22 @@ warning[12,13]:newline-in-string
 
 ```
 a {
-content: "x
+  content: "x
 ;
-color: blue;
+  color: blue;
 }b {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{content:"x
+;color:blue}b{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{content:"x

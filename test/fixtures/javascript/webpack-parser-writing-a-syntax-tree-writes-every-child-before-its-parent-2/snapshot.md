@@ -35,10 +35,10 @@ Program[0,71] sourceType="module"
 
 ```
 import f, { g as h } from "i";
-({j: 1, k: k});
+({ j: 1, k: k });
 switch (l) {
-case 1:
-m;
+  case 1:
+  m;
 }
 ```
 
@@ -46,4 +46,10 @@ m;
 
 ```
 import f,{g as h}from"i";({j:1,k:k});switch(l){case 1:m}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import f, { g as h } from "i"; ({ j: 1, k }); switch (l) { case 1: m; }
 ```

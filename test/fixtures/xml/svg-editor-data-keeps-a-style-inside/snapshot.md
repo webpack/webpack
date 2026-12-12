@@ -23,11 +23,27 @@ Document[0,213]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"><inkscape:data><style>rect{fill:red}</style></inkscape:data><inkscape:other/><rect width="1" height="1"/></svg>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+><inkscape:data><style>rect{fill:red}</style></inkscape:data><inkscape:other/><rect width="1" height="1"/></svg>
 ```
 
 ## prints {"mode":"minify","removeSvgEditorData":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"><inkscape:data><style>rect{fill:red}</style></inkscape:data><rect width="1" height="1"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"><inkscape:data><style>rect{fill:red}</style></inkscape:data><inkscape:other/><rect width="1" height="1"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"><inkscape:data><style>rect{fill:red}</style></inkscape:data><inkscape:other/><rect width="1" height="1"/></svg>
+
 ```

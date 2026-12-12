@@ -135,28 +135,30 @@ Program[0,440] sourceType="module"
 ```
 var log = [];
 function note(value) {
-log.push(value);
-return value;
+  log.push(value);
+  return value;
 }
 function run() {
-note("a");
-if (1 !== 2) note("b"); else note("never");
-note("c");
-if ("x" == "y") note("never");
-if (!0) (function() {
-if (log.length) note("d");
-for (var i = 0; i < 2; i++) note(i);
-})();
-return note("e");
+  note("a");
+  if (1 !== 2) note("b"); else note("never");
+  note("c");
+  if ("x" == "y") note("never");
+  if (!0) (
+    function() {
+      if (log.length) note("d");
+      for (var i = 0; i < 2; i++) note(i);
+    }
+  )();
+  return note("e");
 }
 run();
 run();
 note("f");
 if (2 > 1) note("g");
 for (;;) {
-note("h");
-if (1) note("i");
-break;
+  note("h");
+  if (1) note("i");
+  break;
 }
 console.log(log.join());
 ```
@@ -177,4 +179,38 @@ var log=[];function note(value){return log.push(value),value}function run(){retu
 
 ```
 var log=[];function note(value){return log.push(value),value}function run(){return note("a"),note("b"),note("c"),function(){log.length&&note("d");for(var i=0;i<2;i++)note(i)}(),note("e")}for(run(),run(),note("f"),note("g");;){note("h"),note("i");break}console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function note(value) {
+	log.push(value);
+	return value;
+}
+function run() {
+	note("a");
+	if (1 !== 2) note("b");
+	else note("never");
+	note("c");
+	if ("x" == "y") note("never");
+	if (!0)
+		(function () {
+			if (log.length) note("d");
+			for (var i = 0; i < 2; i++) note(i);
+		})();
+	return note("e");
+}
+run();
+run();
+note("f");
+if (2 > 1) note("g");
+for (;;) {
+	note("h");
+	if (1) note("i");
+	break;
+}
+console.log(log.join());
+
 ```

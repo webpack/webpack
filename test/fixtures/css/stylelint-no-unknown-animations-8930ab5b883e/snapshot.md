@@ -30,9 +30,8 @@ Stylesheet[0,57]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes foo {
-}a {
-animation: steps(12, end) 2s foo;
+@keyframes foo {}a {
+  animation: steps(12, end) 2s foo;
 }
 ```
 
@@ -40,4 +39,10 @@ animation: steps(12, end) 2s foo;
 
 ```
 @keyframes foo{}a{animation:steps(12)2s foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {} a { animation: steps(12, end) 2s foo; }
 ```

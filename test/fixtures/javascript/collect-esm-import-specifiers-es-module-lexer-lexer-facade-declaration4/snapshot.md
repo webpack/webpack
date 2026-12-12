@@ -25,3 +25,9 @@ export class Q {}
 ```
 export class Q{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export class Q{}
+```

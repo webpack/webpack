@@ -26,7 +26,7 @@ Stylesheet[0,47]
 
 ```
 a {
-font: ITALIC 2em fOnT-FaMiLy, sans-serif;
+  font: ITALIC 2em fOnT-FaMiLy, sans-serif;
 }
 ```
 
@@ -34,4 +34,10 @@ font: ITALIC 2em fOnT-FaMiLy, sans-serif;
 
 ```
 a{font:ITALIC 2em fOnT-FaMiLy,sans-serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: ITALIC 2em fOnT-FaMiLy, sans-serif; }
 ```

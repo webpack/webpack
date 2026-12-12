@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 a {
-font: serif;
+  font: serif;
 }
 ```
 
@@ -27,4 +27,10 @@ font: serif;
 
 ```
 a{font:serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: serif; }
 ```

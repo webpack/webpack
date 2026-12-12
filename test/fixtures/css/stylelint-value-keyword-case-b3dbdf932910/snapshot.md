@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-font-size: @fsBLOCK;
+  font-size: @fsBLOCK;
 }
 ```
 
@@ -27,4 +27,10 @@ font-size: @fsBLOCK;
 
 ```
 a{font-size:@fsBLOCK}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: @fsBLOCK; }
 ```

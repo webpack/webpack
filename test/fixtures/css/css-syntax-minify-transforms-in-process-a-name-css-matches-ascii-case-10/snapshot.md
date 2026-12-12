@@ -20,11 +20,17 @@ Stylesheet[0,14]
 
 ```
 #Id.Class {
-a: b;
+  a: b;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+#Id.Class{a:b}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 #Id.Class{a:b}

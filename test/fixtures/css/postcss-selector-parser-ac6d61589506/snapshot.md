@@ -22,7 +22,7 @@ Stylesheet[0,18]
 
 ```
 [ns|*] {
-color: red;
+  color: red;
 }
 ```
 
@@ -30,4 +30,10 @@ color: red;
 
 ```
 [ns|*]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[ns|* ]{color:red}
 ```

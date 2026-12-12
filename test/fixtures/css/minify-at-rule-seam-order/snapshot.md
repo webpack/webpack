@@ -178,61 +178,61 @@ Stylesheet[202,999]
 
 ```
 @media print {
-.b {
-color: red;
-}
+  .b {
+    color: red;
+  }
 }@media print {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }@supports (color: red) {
-.d {
-top: 0;
-}
+  .d {
+    top: 0;
+  }
 }@supports (color: red) {
-.c {
-top: 0;
-}
+  .c {
+    top: 0;
+  }
 }@layer named {
-.f {
-left: 0;
-}
+  .f {
+    left: 0;
+  }
 }@layer named {
-.e {
-left: 0;
-}
+  .e {
+    left: 0;
+  }
 }@starting-style {
-.h {
-opacity: 0;
-}
+  .h {
+    opacity: 0;
+  }
 }@starting-style {
-.g {
-opacity: 0;
-}
+  .g {
+    opacity: 0;
+  }
 }@container (width > 0px) {
-.s4 {
-right: 0;
-}
+  .s4 {
+    right: 0;
+  }
 }@container (width > 0px) {
-.s3 {
-right: 0;
-}
+  .s3 {
+    right: 0;
+  }
 }@container (width > 0px) {
-.s2 {
-right: 0;
-}
+  .s2 {
+    right: 0;
+  }
 }@container (width > 0px) {
-.s1 {
-right: 0;
-}
+  .s1 {
+    right: 0;
+  }
 }@media screen {
-.keep-first {
-color: red;
-}
+  .keep-first {
+    color: red;
+  }
 }@media screen {
-.keep-second {
-color: blue;
-}
+  .keep-second {
+    color: blue;
+  }
 }
 ```
 
@@ -240,4 +240,36 @@ color: blue;
 
 ```
 @media print{.a,.b{color:red}}@supports(color:red){.c,.d{top:0}}@layer named{.e,.f{left:0}}@starting-style{.g,.h{opacity:0}}@container(width>0px){.s1,.s2,.s3,.s4{right:0}}@media screen{.keep-first{color:red}.keep-second{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* Two blocks of one condition join, and the pair meeting at the seam becomes
+   one rule — whose selector list has to be written in the printer's own order,
+   not the order the two were written in. */
+@media print { .b { color: red } }
+@media print { .a { color: red } }
+
+@supports (color: red) { .d { top: 0 } }
+@supports (color: red) { .c { top: 0 } }
+
+@layer named { .f { left: 0 } }
+@layer named { .e { left: 0 } }
+
+@starting-style { .h { opacity: 0 } }
+@starting-style { .g { opacity: 0 } }
+
+/* A run of them: each join settles the list it grew, so the run stays linear
+   and ends in one ordered list. */
+@container (width > 0px) { .s4 { right: 0 } }
+@container (width > 0px) { .s3 { right: 0 } }
+@container (width > 0px) { .s2 { right: 0 } }
+@container (width > 0px) { .s1 { right: 0 } }
+
+/* A seam whose two rules print different blocks joins nothing, and the two
+   stay as they were written. */
+@media screen { .keep-first { color: red } }
+@media screen { .keep-second { color: blue } }
+
 ```

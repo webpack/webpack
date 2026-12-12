@@ -35,7 +35,7 @@ Program[0,47] sourceType="module"
 ```
 const A = Array;
 A.prototype.join = () => "x";
-a = [ 1 ] + "";
+a = [1] + "";
 ```
 
 ## prints {"mode":"minify"}: code
@@ -48,4 +48,10 @@ const A=Array;A.prototype.join=()=>"x";a=[1]+"";
 
 ```
 const A=Array;A.prototype.join=()=>"x",a=[1]+"";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const A=Array;A.prototype.join=()=>"x";a=[1]+""
 ```

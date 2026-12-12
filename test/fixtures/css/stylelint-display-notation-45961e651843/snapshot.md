@@ -21,7 +21,7 @@ Stylesheet[0,31]
 
 ```
 a {
-display: block list-item;
+  display: block list-item;
 }
 ```
 
@@ -29,4 +29,10 @@ display: block list-item;
 
 ```
 a{display:block list-item}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: block list-item; }
 ```

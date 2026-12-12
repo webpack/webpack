@@ -29,8 +29,8 @@ Stylesheet[0,102]
 
 ```
 a {
-grid-column: line-outer-left / line-outer-right;
-grid-row: line-inner-top / line-inner-bottom;
+  grid-column: line-outer-left / line-outer-right;
+  grid-row: line-inner-top / line-inner-bottom;
 }
 ```
 
@@ -38,4 +38,13 @@ grid-row: line-inner-top / line-inner-bottom;
 
 ```
 a{grid-area:line-inner-top/line-outer-left/line-inner-bottom/line-outer-right}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	grid-column: line-outer-left / line-outer-right;
+	grid-row: line-inner-top / line-inner-bottom;
+}
 ```

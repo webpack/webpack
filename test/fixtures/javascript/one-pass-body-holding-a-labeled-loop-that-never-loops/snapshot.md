@@ -51,11 +51,11 @@ Program[0,120] sourceType="module"
 ```
 var c = 0;
 function bump() {
-c++;
-return 0;
+  c++;
+  return 0;
 }
 for (var k in {}) {
-L: for (var b = 5; bump(), 0; ) ;
+  L: for (var b = 5; bump(), 0;) ;
 }
 console.log(c);
 ```
@@ -70,4 +70,19 @@ var c=0;function bump(){c++;return 0}for(var k in{}){L:for(var b=5;bump(),0;);}c
 
 ```
 var c=0;function bump(){return c++,0}for(var k in{}){var b=5;bump()}console.log(c);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var c = 0;
+function bump() {
+	c++;
+	return 0;
+}
+for (var k in {}) {
+	L: for (var b = 5; bump(), 0; );
+}
+console.log(c);
+
 ```

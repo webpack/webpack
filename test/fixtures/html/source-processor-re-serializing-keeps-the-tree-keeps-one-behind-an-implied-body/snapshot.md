@@ -7,7 +7,7 @@ close[0,7|2,6] comment[7,15|11,12|7,11]<!-- attr[21,26|27,28] open[15,29|16,20] 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,29]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[0,7]:expected-doctype-but-got-end-tag warning[15,29]:unexpected-start-ta
 
 ```
 <body class=b></body>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+</body><!--x--><body class=b>
 ```

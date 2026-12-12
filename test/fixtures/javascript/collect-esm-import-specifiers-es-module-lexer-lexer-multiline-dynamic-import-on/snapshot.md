@@ -18,3 +18,9 @@ Program[0,32] sourceType="module"
 ```
 import("./statehashထ.js");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"import(\n\"./statehash\\u1011.js\"\r)"
+```

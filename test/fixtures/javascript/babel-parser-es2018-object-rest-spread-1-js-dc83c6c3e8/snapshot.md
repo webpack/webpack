@@ -19,11 +19,17 @@ Program[0,14] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let {...x} = z;
+let { ...x } = z;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 let{...x}=z;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+let {...x} = z
 ```

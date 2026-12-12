@@ -24,10 +24,10 @@ Stylesheet[0,32]
 
 ```
 a {
-color: red;
-&:hover {
-color: blue;
-}
+  color: red;
+  &:hover {
+    color: blue;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ a{color:red;&:hover{color:blue}}
 
 ```
 a{color:red}a:hover{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;&:hover{color:blue}}
 ```

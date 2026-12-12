@@ -133,42 +133,42 @@ Program[0,300] sourceType="module"
 
 ```
 try {} catch (e) {
-foo();
+  foo();
 }
 a();
 try {} finally {
-foo();
-x();
+  foo();
+  x();
 }
 b();
 try {} catch (e) {
-foo();
+  foo();
 } finally {
-bar();
+  bar();
 }
 try {} finally {}
 try {} catch (e) {
-var v;
+  var v;
 }
 function f() {
-g();
-try {} finally {
-if (a) b();
-}
-c();
+  g();
+  try {} finally {
+    if (a) b();
+  }
+  c();
 }
 if (x) try {} finally {
-y();
+  y();
 }
 try {} finally {
-let q = f();
-g(q, q);
+  let q = f();
+  g(q, q);
 }
-for (;true; ) foo();
+for (;true;) foo();
 for (var i = 0; !0; i++) k();
 while (0) g();
 for (;false; i++) h();
-for (;0; ) var w = 0;
+for (;0;) var w = 0;
 ```
 
 ## prints {"mode":"minify"}: code
@@ -181,4 +181,10 @@ try{}catch(e){foo()}a();try{}finally{foo();x()}b();try{}catch(e){foo()}finally{b
 
 ```
 a(),foo(),x(),b(),bar();var v;function f(){g();if(a)b();c()}if(x)try{}finally{y()}{let r=f();g(r,r)}for(;;)foo();for(var i=0;;i++)k();var w;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try{}catch(e){foo()}a();try{}finally{foo();x()}b();try{}catch(e){foo()}finally{bar()}try{}finally{}try{}catch(e){var v}function f(){g();try{}finally{if(a)b()}c()}if(x)try{}finally{y()}try{}finally{let q=f();g(q,q)}for(;true;)foo();for(var i=0;!0;i++)k();while(0)g();for(;false;i++)h();for(;0;)var w=0
 ```

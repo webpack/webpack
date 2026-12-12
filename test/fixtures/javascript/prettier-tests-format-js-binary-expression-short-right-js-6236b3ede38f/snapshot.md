@@ -80,9 +80,18 @@ Program[0,438] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-this._cumulativeHeights && Math.abs(this._cachedItemHeight(this._firstVisibleIndex + i) - this._provider.fastHeight(i + this._firstVisibleIndex)) > 1;
-foooooooooooooooooooooooooooooooooooooooooooooooooooooooooo(aaaaaaaaaaaaaaaaaaa) + a;
-const isPartOfPackageJSON = dependenciesArray.indexOf(dependencyWithOutRelativePath.split("/")[0]) !== -1;
+this._cumulativeHeights &&
+  Math.abs(
+      this._cachedItemHeight(this._firstVisibleIndex + i) -
+        this._provider.fastHeight(i + this._firstVisibleIndex)
+    ) >
+    1;
+foooooooooooooooooooooooooooooooooooooooooooooooooooooooooo(
+    aaaaaaaaaaaaaaaaaaa
+  ) +
+  a;
+const isPartOfPackageJSON =
+  dependenciesArray.indexOf(dependencyWithOutRelativePath.split("/")[0]) !== -1;
 defaultContent.filter(defaultLocale => {})[0] || null;
 ```
 
@@ -90,4 +99,29 @@ defaultContent.filter(defaultLocale => {})[0] || null;
 
 ```
 this._cumulativeHeights&&Math.abs(this._cachedItemHeight(this._firstVisibleIndex+i)-this._provider.fastHeight(i+this._firstVisibleIndex))>1;foooooooooooooooooooooooooooooooooooooooooooooooooooooooooo(aaaaaaaaaaaaaaaaaaa)+a;const isPartOfPackageJSON=dependenciesArray.indexOf(dependencyWithOutRelativePath.split("/")[0])!==-1;defaultContent.filter(defaultLocale=>{})[0]||null;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+this._cumulativeHeights &&
+ Math.abs(
+   this._cachedItemHeight(this._firstVisibleIndex + i) -
+     this._provider.fastHeight(i + this._firstVisibleIndex),
+ ) >
+   1
+
+foooooooooooooooooooooooooooooooooooooooooooooooooooooooooo(
+  aaaaaaaaaaaaaaaaaaa
+) +
+  a;
+
+const isPartOfPackageJSON = dependenciesArray.indexOf(
+  dependencyWithOutRelativePath.split('/')[0],
+) !== -1;
+
+defaultContent.filter(defaultLocale => {
+  // ...
+})[0] || null;
+
 ```

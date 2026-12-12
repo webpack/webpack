@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-max-width: max-content;
+  max-width: max-content;
 }
 ```
 
@@ -27,4 +27,10 @@ max-width: max-content;
 
 ```
 a{max-width:max-content}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { max-width: max-content; }
 ```

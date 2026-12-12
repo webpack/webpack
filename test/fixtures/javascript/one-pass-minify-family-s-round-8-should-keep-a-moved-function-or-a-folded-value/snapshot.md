@@ -29,12 +29,18 @@ Program[0,43] sourceType="module"
 
 ```
 function g() {
-var m = () => 1;
-return [ m ][0].name;
+  var m = () => 1;
+  return [m][0].name;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function g(){var m=()=>1;return[m][0].name}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function g(){var m=()=>1;return[m][0].name}

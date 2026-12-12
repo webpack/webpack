@@ -28,6 +28,5 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (color) and (hover) or (width) {
-}
+@media (color) and (hover) or (width) {}
 ```

@@ -7,7 +7,7 @@ open[0,8|1,7] text[8,9] close[9,14|11,14] end=14
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,14]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,14] name="script" name[1,7] content[8,14] startTag[0,8]
@@ -25,4 +25,10 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[14,14]:expected-named-cl
 
 ```
 <script>x</scr</script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<script>x</scr
 ```

@@ -20,8 +20,8 @@ Stylesheet[0,53]
 
 ```
 @fontface {
-SRC: url(font.eof);
-SRC: url(font.woff);
+  SRC: url(font.eof);
+  SRC: url(font.woff);
 }
 ```
 
@@ -29,4 +29,10 @@ SRC: url(font.woff);
 
 ```
 @fontface{src:url(font.eof);src:url(font.woff)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@fontface { SRC: url(font.eof); SRC: url(font.woff) }
 ```

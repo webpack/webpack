@@ -23,7 +23,7 @@ Stylesheet[0,34]
 
 ```
 a {
--webkit-perspective: calc(2 + 3);
+  -webkit-perspective: calc(2 + 3);
 }
 ```
 
@@ -31,4 +31,10 @@ a {
 
 ```
 a{-webkit-perspective:calc(5)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-perspective:calc(2 + 3)}
 ```

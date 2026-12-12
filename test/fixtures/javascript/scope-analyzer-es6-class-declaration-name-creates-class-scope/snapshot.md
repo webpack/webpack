@@ -25,7 +25,7 @@ Program[0,90] sourceType="module"
 
 ```
 class Derived extends Base {
-constructor() {}
+  constructor() {}
 }
 new Derived;
 ```
@@ -34,4 +34,16 @@ new Derived;
 
 ```
 class Derived extends Base{constructor(){}}new Derived;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				class Derived extends Base {
+					constructor() {
+					}
+				}
+				new Derived();
+			
 ```

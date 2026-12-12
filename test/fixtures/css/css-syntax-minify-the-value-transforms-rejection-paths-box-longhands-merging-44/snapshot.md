@@ -20,12 +20,18 @@ Stylesheet[0,39]
 
 ```
 a {
-animation: none;
-animation-duration: 1s;
+  animation: none;
+  animation-duration: 1s;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{animation:none;animation-duration:1s}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{animation:none;animation-duration:1s}

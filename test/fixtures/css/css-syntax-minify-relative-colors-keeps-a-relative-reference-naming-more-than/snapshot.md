@@ -31,11 +31,17 @@ Stylesheet[0,32]
 
 ```
 a {
-color: rgb(from red r g b/1 1);
+  color: rgb(from red r g b/1 1);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:rgb(from red r g b/1 1)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:rgb(from red r g b/1 1)}

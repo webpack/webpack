@@ -129,29 +129,38 @@ Program[0,589] sourceType="module"
 
 ```
 function moved(key, obj) {
-var o = {p: function() {
-return key in obj;
-}};
-for (var found = o.p(); found; ) return 1;
-return 0;
+  var o =
+    {
+      p: function() {
+        return key in obj;
+      }
+    };
+  for (var found = o.p(); found;) return 1;
+  return 0;
 }
-console.log(moved("a", {a: 1}));
+console.log(moved("a", { a: 1 }));
 function invoked(key, obj) {
-for (var found = function() {
-return key in obj;
-}(); found; ) return 1;
-return 0;
+  for (
+    var found =
+      function() {
+        return key in obj;
+      }(); found;
+  ) return 1;
+  return 0;
 }
-console.log(invoked("b", {a: 1}));
+console.log(invoked("b", { a: 1 }));
 var seen;
 function prefixed(key, obj) {
-for (var found = function() {
-seen = key in obj;
-return 1;
-}(); found; ) return seen;
-return 0;
+  for (
+    var found =
+      function() {
+        seen = key in obj;
+        return 1;
+      }(); found;
+  ) return seen;
+  return 0;
 }
-console.log(prefixed("a", {a: 1}));
+console.log(prefixed("a", { a: 1 }));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -170,4 +179,28 @@ console.log(function(obj){for(var found=("a"in obj);found;)return 1;return 0}({a
 
 ```
 function moved(key,obj){for(var found=(key in obj);found;)return 1;return 0}console.log(moved("a",{a:1}));function invoked(key,obj){for(var found=(key in obj);found;)return 1;return 0}console.log(invoked("b",{a:1}));var seen;function prefixed(key,obj){for(var found=(seen=key in obj,1);found;)return seen;return 0}console.log(prefixed("a",{a:1}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// An `in` a reduced call returns keeps its parentheses in a `for` head's start.
+function moved(key, obj) {
+	var o = { p: function () { return key in obj; } };
+	for (var found = o.p(); found; ) return 1;
+	return 0;
+}
+console.log(moved("a", { a: 1 }));
+function invoked(key, obj) {
+	for (var found = (function () { return key in obj; })(); found; ) return 1;
+	return 0;
+}
+console.log(invoked("b", { a: 1 }));
+var seen;
+function prefixed(key, obj) {
+	for (var found = (function () { seen = key in obj; return 1; })(); found; ) return seen;
+	return 0;
+}
+console.log(prefixed("a", { a: 1 }));
+
 ```

@@ -25,10 +25,10 @@ Stylesheet[0,20]
 
 ```
 a,b {
-top: 0;
-.x {
-top: 0;
-}
+  top: 0;
+  .x {
+    top: 0;
+  }
 }
 ```
 
@@ -42,4 +42,10 @@ a,b{top:0;.x{top:0}}
 
 ```
 :is(a,b) .x,a,b{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a,b{top:0;.x{top:0}}
 ```

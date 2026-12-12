@@ -33,7 +33,7 @@ Stylesheet[0,67]
 
 ```
 a {
-color: hsla(var(--hue), var(--sat), var(--sat), var(--alpha));
+  color: hsla(var(--hue), var(--sat), var(--sat), var(--alpha));
 }
 ```
 
@@ -41,4 +41,10 @@ color: hsla(var(--hue), var(--sat), var(--sat), var(--alpha));
 
 ```
 a{color:hsla(var(--hue),var(--sat),var(--sat),var(--alpha))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: hsla(var(--hue), var(--sat), var(--sat), var(--alpha)) }
 ```

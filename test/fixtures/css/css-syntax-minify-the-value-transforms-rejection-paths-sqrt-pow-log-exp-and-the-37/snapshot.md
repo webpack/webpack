@@ -22,7 +22,7 @@ Stylesheet[0,21]
 
 ```
 a {
-x: calc(sin(0)*1px);
+  x: calc(sin(0)*1px);
 }
 ```
 
@@ -30,4 +30,10 @@ x: calc(sin(0)*1px);
 
 ```
 a{x:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(sin(0)*1px)}
 ```

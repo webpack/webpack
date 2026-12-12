@@ -24,10 +24,10 @@ Stylesheet[0,44]
 
 ```
 @starting-style {
-.a {
-color: red;
-grid-area: 2/1;
-}
+  .a {
+    color: red;
+    grid-area: 2/1;
+  }
 }
 ```
 
@@ -38,6 +38,12 @@ grid-area: 2/1;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@starting-style{.a{color:red;grid-area:2/1}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @starting-style{.a{color:red;grid-area:2/1}}

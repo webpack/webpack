@@ -17,6 +17,11 @@ Stylesheet[0,10]
 ## prints {"mode":"beautify"}: code
 
 ```
-:first {
-}
+:first {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:first { }
 ```

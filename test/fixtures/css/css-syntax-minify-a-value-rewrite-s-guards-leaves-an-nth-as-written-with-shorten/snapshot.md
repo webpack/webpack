@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 :nth-child(2n+1) {
-a: b;
+  a: b;
 }
 ```
 
@@ -32,6 +32,12 @@ a: b;
 ```
 
 ## prints {"mode":"minify","transforms":{"shortenSelectors":false}}: code
+
+```
+:nth-child(2n+1){a:b}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :nth-child(2n+1){a:b}

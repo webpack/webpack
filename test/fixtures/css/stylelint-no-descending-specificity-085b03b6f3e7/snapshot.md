@@ -48,9 +48,9 @@ Stylesheet[0,59]
 
 ```
 a b {
-color: red;
+  color: red;
 }a b a b a b a b a b a b {
-color: red;
+  color: red;
 }
 ```
 
@@ -58,4 +58,10 @@ color: red;
 
 ```
 a b,a b a b a b a b a b a b{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a b { color: red; } a b a b a b a b a b a b { color: red; }
 ```

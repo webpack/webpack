@@ -31,7 +31,8 @@ Program[0,102] sourceType="module"
 
 ```
 if (something) {
-const otherBrandsWithThisAdjacencyCount123 = Object.values(edge.to.edges).length;
+  const otherBrandsWithThisAdjacencyCount123 =
+    Object.values(edge.to.edges).length;
 }
 ```
 
@@ -39,4 +40,13 @@ const otherBrandsWithThisAdjacencyCount123 = Object.values(edge.to.edges).length
 
 ```
 if(something){const otherBrandsWithThisAdjacencyCount123=Object.values(edge.to.edges).length}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (something) {
+  const otherBrandsWithThisAdjacencyCount123 = Object.values(edge.to.edges).length
+}
+
 ```

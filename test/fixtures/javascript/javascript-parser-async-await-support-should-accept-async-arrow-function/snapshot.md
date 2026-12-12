@@ -24,3 +24,9 @@ async () => {};
 ```
 async()=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async () => {}
+```

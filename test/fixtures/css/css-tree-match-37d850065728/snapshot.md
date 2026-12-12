@@ -23,7 +23,7 @@ Stylesheet[0,19]
 
 ```
 a {
-p: calc(2 * 1deg);
+  p: calc(2 * 1deg);
 }
 ```
 
@@ -31,4 +31,10 @@ p: calc(2 * 1deg);
 
 ```
 a{p:2deg}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:calc(2 * 1deg)}
 ```

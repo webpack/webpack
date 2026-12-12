@@ -21,8 +21,7 @@ Stylesheet[0,29]
 
 ```
 @keyframes fade-in {
-to {
-}
+  to {}
 }
 ```
 
@@ -30,4 +29,12 @@ to {
 
 ```
 @keyframes fade-in{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes fade-in {
+	to {}
+}
 ```

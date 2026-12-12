@@ -22,7 +22,7 @@ Stylesheet[0,22]
 
 ```
 a {
-border: 2px none red;
+  border: 2px none red;
 }
 ```
 
@@ -30,4 +30,10 @@ border: 2px none red;
 
 ```
 a{border:2px red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border:2px none red}
 ```

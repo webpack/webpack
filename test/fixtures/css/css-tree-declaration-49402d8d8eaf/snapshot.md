@@ -17,7 +17,7 @@ Stylesheet[0,20]
 
 ```
 a {
---var:  !important;
+  --var:  !important;
 }
 ```
 
@@ -25,4 +25,10 @@ a {
 
 ```
 a{--var:!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--var: !important}
 ```

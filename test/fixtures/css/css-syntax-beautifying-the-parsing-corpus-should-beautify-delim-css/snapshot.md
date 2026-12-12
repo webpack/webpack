@@ -50,6 +50,30 @@ Stylesheet[0,108]
 
 ```
 .foo {
+  color: #;
+}.foo {
+  color: +;
+}.foo {
+  color: -;
+}.foo {
+  color: <;
+}.foo {
+  color: >;
+}.foo {
+  color: @;
+}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+.foo{color:#}.foo{color:+}.foo{color:-}.foo{color:<}.foo{color:>}.foo{color:@}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
 color: #;
 }.foo {
 color: +;
@@ -62,10 +86,4 @@ color: >;
 }.foo {
 color: @;
 }
-```
-
-## prints {"mode":"minify"}: code
-
-```
-.foo{color:#}.foo{color:+}.foo{color:-}.foo{color:<}.foo{color:>}.foo{color:@}
 ```

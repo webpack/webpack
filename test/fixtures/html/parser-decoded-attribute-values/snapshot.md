@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,23|17,22] text[23,47] close[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,503]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -70,4 +70,17 @@ warning[339,365]:unexpected-hidden-input-in-table warning[498,502]:adoption-agen
 <table><input type=hidden><tr><td>a hidden input is not foster parented</table>
 <a href=#x></a><div><template shadowrootmode=open><slot></slot></template><a href=#x></a>
 </div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>
+<title>decoded attribute values</title>
+<!-- Each value below decides how the tree is built, and is matched after the
+     tokenizer resolves it: the literal spelling must build the same tree. -->
+<math><mi>x</mi><annotation-xml encoding="&#x74;ext/html"><div>an HTML integration point</div></annotation-xml></math>
+<table><input type="&#x68;idden"><tr><td>a hidden input is not foster parented</table>
+<a href="#x"><div><template shadowrootmode="&#x6f;pen"><slot></slot></template></a>
+
 ```

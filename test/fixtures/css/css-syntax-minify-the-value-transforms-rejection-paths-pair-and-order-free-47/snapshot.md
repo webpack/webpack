@@ -20,8 +20,8 @@ Stylesheet[0,48]
 
 ```
 a {
-text-wrap-mode: nowrap;
-text-wrap-style: balance;
+  text-wrap-mode: nowrap;
+  text-wrap-style: balance;
 }
 ```
 
@@ -29,4 +29,10 @@ text-wrap-style: balance;
 
 ```
 a{text-wrap:nowrap balance}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-wrap-mode:nowrap;text-wrap-style:balance}
 ```

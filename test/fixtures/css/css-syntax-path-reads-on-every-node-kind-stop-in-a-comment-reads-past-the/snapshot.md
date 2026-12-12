@@ -20,9 +20,8 @@ Stylesheet[5,30]
 
 ```
 x {
-y: 1;
-}z {
-}
+  y: 1;
+}z {}
 ```
 
 ## prints {"mode":"minify"}: code
@@ -44,4 +43,10 @@ Comment[0,5]
 Comment[7,12]
 Comment[16,21]
 QualifiedRule[5,22] !stop
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*a*/x{/*b*/y:1;/*c*/}/*d*/z{}
 ```

@@ -39,13 +39,13 @@ Stylesheet[0,113]
 
 ```
 .foo {
-color: blue;
-@media (orientation: landscape) {
-color: red;
-@media (min-width: 1024px) {
-color: green;
-}
-}
+  color: blue;
+  @media (orientation: landscape) {
+    color: red;
+    @media (min-width: 1024px) {
+      color: green;
+    }
+  }
 }
 ```
 
@@ -53,4 +53,10 @@ color: green;
 
 ```
 .foo{color:blue;@media (orientation:landscape){color:red;@media (width>=1024px){color:green}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo{ color: blue; @media (orientation: landscape) { color: red; @media (min-width: 1024px) { color: green; } } }
 ```

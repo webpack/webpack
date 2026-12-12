@@ -19,7 +19,7 @@ Program[0,19] sourceType="module"
 
 ```
 class C {
-[fname];
+  [fname];
 }
 ```
 
@@ -27,4 +27,10 @@ class C {
 
 ```
 class C{[fname]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { [fname] }
 ```

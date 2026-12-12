@@ -24,7 +24,7 @@ Stylesheet[0,31]
 
 ```
 a {
-border-color: red red red red;
+  border-color: red red red red;
 }
 ```
 
@@ -32,4 +32,10 @@ border-color: red red red red;
 
 ```
 a{border-color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-color:red red red red}
 ```

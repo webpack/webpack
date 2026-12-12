@@ -36,19 +36,6 @@ Document[0,224]
     <rect fill="url(#a)" width="64" height="64"/>
     <g>
         <linearGradient id="a">
-            <stop offset="5%" stop-color="gold" />
-        </linearGradient>
-    </g>
-</svg>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg">
-    <rect fill="url(#a)" width="64" height="64"/>
-    <g>
-        <linearGradient id="a">
             <stop offset="5%" stop-color="gold"/>
         </linearGradient>
     </g>
@@ -59,4 +46,18 @@ Document[0,224]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0H64V64H0" fill="gold"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <rect fill="url(#a)" width="64" height="64"/>
+    <g>
+        <linearGradient id="a">
+            <stop offset="5%" stop-color="gold" />
+        </linearGradient>
+    </g>
+</svg>
+
 ```

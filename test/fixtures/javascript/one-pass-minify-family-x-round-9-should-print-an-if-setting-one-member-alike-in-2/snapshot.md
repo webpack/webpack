@@ -36,11 +36,17 @@ Program[0,44] sourceType="module"
 
 ```
 function f(t, o) {
-if (t()) o.a = x(); else o.a = y();
+  if (t()) o.a = x(); else o.a = y();
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(t,o){if(t())o.a=x();else o.a=y()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(t,o){if(t())o.a=x();else o.a=y()}

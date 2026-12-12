@@ -80,25 +80,25 @@ Stylesheet[0,252]
 
 ```
 .a {
-color: red;
+  color: red;
 }.a .b {
-color: blue;
+  color: blue;
 }.c {
-color: var(--webpack-light,#fff)var(--webpack-dark,#000);
+  color: var(--webpack-light,#fff)var(--webpack-dark,#000);
 }@layer x {
-.d,.e {
-top: 0;
-}
+  .d,.e {
+    top: 0;
+  }
 }.f {
-text-decoration: underline;
-text-decoration-style: dotted;
+  text-decoration: underline;
+  text-decoration-style: dotted;
 }.g {
-inset: 1px 2px;
+  inset: 1px 2px;
 }.h>.i {
-top: 0;
+  top: 0;
 }:where(:root) {
---webpack-light: initial;
---webpack-dark: ;
+  --webpack-light: initial;
+  --webpack-dark: ;
 }
 ```
 
@@ -106,4 +106,10 @@ top: 0;
 
 ```
 .a{color:red}.a .b{color:blue}.c{color:var(--webpack-light,#fff)var(--webpack-dark,#000)}@layer x{.d,.e{top:0}}.f{text-decoration:underline dotted}.g{inset:1px 2px}.h>.i{top:0}:where(:root){--webpack-light:initial;--webpack-dark:}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red}.a .b{color:blue}.c{color:var(--webpack-light,#fff)var(--webpack-dark,#000)}@layer x{.d,.e{top:0}}.f{text-decoration:underline;text-decoration-style:dotted}.g{inset:1px 2px}.h>.i{top:0}:where(:root){--webpack-light:initial;--webpack-dark:}
 ```

@@ -19,11 +19,17 @@ Stylesheet[0,11]
 
 ```
 .a {
-inset: 0;
+  inset: 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{inset:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{inset:0}

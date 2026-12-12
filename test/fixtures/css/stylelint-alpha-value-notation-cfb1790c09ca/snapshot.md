@@ -32,7 +32,7 @@ Stylesheet[0,39]
 
 ```
 a {
-color: rgb(from blue 0 0 0 / 0.5);
+  color: rgb(from blue 0 0 0 / 0.5);
 }
 ```
 
@@ -40,4 +40,10 @@ color: rgb(from blue 0 0 0 / 0.5);
 
 ```
 a{color:#00000080}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgb(from blue 0 0 0 / 0.5) }
 ```

@@ -29,9 +29,9 @@ Program[0,49] sourceType="module"
 
 ```
 function f() {
-a();
-(function() {}).call(1);
-return b;
+  a();
+  (function() {}).call(1);
+  return b;
 }
 ```
 
@@ -51,4 +51,10 @@ function f(){return a(),function(){}.call(1),b}
 
 ```
 function f(){return a(),function(){}.call(1),b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){a();(function(){}).call(1);return b}
 ```

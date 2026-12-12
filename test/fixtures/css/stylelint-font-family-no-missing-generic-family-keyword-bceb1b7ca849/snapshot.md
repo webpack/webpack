@@ -28,7 +28,7 @@ Stylesheet[0,63]
 
 ```
 a {
-font: normal 14px/32px -apple-system, BlinkMacSystemFont;
+  font: normal 14px/32px -apple-system, BlinkMacSystemFont;
 }
 ```
 
@@ -36,4 +36,10 @@ font: normal 14px/32px -apple-system, BlinkMacSystemFont;
 
 ```
 a{font:14px/32px -apple-system,BlinkMacSystemFont}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: normal 14px/32px -apple-system, BlinkMacSystemFont; }
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,9]
 
 ```
 a {
-x: 1KHZ;
+  x: 1KHZ;
 }
 ```
 
@@ -26,4 +26,10 @@ x: 1KHZ;
 
 ```
 a{x:1kHz}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:1KHZ}
 ```

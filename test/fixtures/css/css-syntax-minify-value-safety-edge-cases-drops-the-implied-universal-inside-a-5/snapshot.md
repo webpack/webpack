@@ -24,11 +24,17 @@ Stylesheet[0,16]
 
 ```
 a:not(* .g) {
-b: c;
+  b: c;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a:not(* .g){b:c}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:not(* .g){b:c}

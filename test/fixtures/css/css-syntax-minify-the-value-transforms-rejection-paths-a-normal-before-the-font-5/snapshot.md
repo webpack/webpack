@@ -22,11 +22,17 @@ Stylesheet[0,26]
 
 ```
 a {
-font: normal small Arial;
+  font: normal small Arial;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font:normal small Arial}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font:normal small Arial}

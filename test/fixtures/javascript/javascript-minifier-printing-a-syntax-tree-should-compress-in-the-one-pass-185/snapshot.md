@@ -26,8 +26,8 @@ Program[0,35] sourceType="module"
 
 ```
 function f(a) {
-var b = (a, 1);
-return b;
+  var b = (a, 1);
+  return b;
 }
 ```
 
@@ -41,4 +41,10 @@ function f(a){var b=(a,1);return b}
 
 ```
 function f(a){return 1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){var b=(a,1);return b}
 ```

@@ -64,18 +64,18 @@ Program[0,174] sourceType="module"
 
 ```
 function f(a, b, c) {
-for (const t of a) {
-if (t < 1) continue;
-if (t > 9) {
-continue;
-}
-g(t);
-}
-if (a) return;
-if (b = c, b) return;
-if (a ?? b) return;
-if (c) break_();
-g();
+  for (const t of a) {
+    if (t < 1) continue;
+    if (t > 9) {
+      continue;
+    }
+    g(t);
+  }
+  if (a) return;
+  if (b = c, b) return;
+  if (a ?? b) return;
+  if (c) break_();
+  g();
 }
 ```
 
@@ -89,4 +89,10 @@ function f(a,b,c){for(const t of a){if(t<1)continue;if(t>9){continue}g(t)}if(a)r
 
 ```
 function f(t,f,n){for(let f of t)if(!(f<1||f>9))g(f);if(t||(f=n)||(t??f))return;if(n)break_();g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b, c) { for (const t of a) { if (t < 1) continue; if (t > 9) { continue } g(t) } if (a) return; if (b = c, b) return; if (a ?? b) return; if (c) break_(); g() }
 ```

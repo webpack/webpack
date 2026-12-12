@@ -36,15 +36,15 @@ Program[0,65] sourceType="module"
 
 ```
 class C {
-m() {
-return C;
-}
+  m() {
+    return C;
+  }
 }
 C;
 class D {
-n() {
-return D;
-}
+  n() {
+    return D;
+  }
 }
 D;
 ```
@@ -53,4 +53,13 @@ D;
 
 ```
 class C{m(){return C}}C;class D{n(){return D}}D;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { m() { return C; } }
+C;
+class D { n() { return D; } }
+D;
 ```

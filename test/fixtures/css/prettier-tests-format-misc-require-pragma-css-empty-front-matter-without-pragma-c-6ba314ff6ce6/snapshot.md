@@ -24,7 +24,7 @@ Stylesheet[0,41]
 
 ```
 --- --- .class {
-display: none;
+  display: none;
 }
 ```
 
@@ -32,4 +32,14 @@ display: none;
 
 ```
 --- --- .class{display:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+---
+
+.class {    display: none;    }
+
 ```

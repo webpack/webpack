@@ -27,10 +27,10 @@ warning[13,14]:unexpected-right-curly-bracket
 
 ```
 a {
-b: {
-x: 1;
-}
-foo;
+  b: {
+    x: 1;
+  }
+  foo;
 }
 ```
 
@@ -38,4 +38,10 @@ foo;
 
 ```
 a{b:{x:1}foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:{x:1} foo}
 ```

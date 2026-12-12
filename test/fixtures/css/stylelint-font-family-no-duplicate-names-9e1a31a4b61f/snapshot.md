@@ -22,7 +22,7 @@ Stylesheet[0,41]
 
 ```
 pre {
-font-family: monospace, monospace;
+  font-family: monospace, monospace;
 }
 ```
 
@@ -30,4 +30,10 @@ font-family: monospace, monospace;
 
 ```
 pre{font-family:monospace,monospace}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+pre { font-family: monospace, monospace }
 ```

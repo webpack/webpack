@@ -43,8 +43,8 @@ Program[0,137] sourceType="module"
 
 ```
 async function f() {
-const a = await (await request()).json();
-const b = await fs.writeFile(file, await (await request()).text());
+  const a = await (await request()).json();
+  const b = await fs.writeFile(file, await (await request()).text());
 }
 ```
 
@@ -52,4 +52,14 @@ const b = await fs.writeFile(file, await (await request()).text());
 
 ```
 async function f(){const a=await(await request()).json();const b=await fs.writeFile(file,await(await request()).text())}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  const a = await (await request()).json();
+  const b = await fs.writeFile(file, await (await request()).text());
+}
+
 ```

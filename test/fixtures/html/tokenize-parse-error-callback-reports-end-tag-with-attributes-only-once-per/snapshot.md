@@ -7,7 +7,7 @@ open[0,5|1,4] attr[11,12|-1,-1] attr[13,14|-1,-1] attr[15,16|18,19|17,18|19,20]"
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,21]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -24,4 +24,10 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[5,21]:end-tag-with-attri
 
 ```
 <div></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div></div a b c="x">
 ```

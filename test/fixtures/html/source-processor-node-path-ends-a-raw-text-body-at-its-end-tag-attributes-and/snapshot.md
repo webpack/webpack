@@ -7,7 +7,7 @@ open[0,7|1,6] text[7,10] attr[18,19|-1,-1] warning[10,20]:end-tag-with-attribute
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,45]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,20] name="style" name[1,6] content[7,20] startTag[0,7]
@@ -28,4 +28,10 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[10,20]:end-tag-with-attr
 
 ```
 <style>a{}</style><style></style><style>b{}</style>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<style>a{}</style x><style></style><style>b{}
 ```

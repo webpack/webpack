@@ -59,7 +59,7 @@ Program[0,104] sourceType="module"
 Math.abs = f;
 Math.abs(1);
 function g(Date) {
-Date();
+  Date();
 }
 Array.isArray = h;
 Array.isArray(1);
@@ -78,4 +78,10 @@ Math.abs=f;Math.abs(1);function g(Date){Date()}Array.isArray=h;Array.isArray(1);
 
 ```
 Math.abs=f,Math.abs(1);function g(a){a()}Array.isArray=h,Array.isArray(1),new(Array=k)(1),x=1;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Math.abs=f;Math.abs(1);function g(Date){Date()}Array.isArray=h;Array.isArray(1);Array=k;new Array(1);x=1
 ```

@@ -19,3 +19,9 @@ Program[0,17] sourceType="module"
 ```
 universe.milkyway;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+universe.milkyway
+```

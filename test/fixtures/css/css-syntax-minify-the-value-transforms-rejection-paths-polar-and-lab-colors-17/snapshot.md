@@ -27,7 +27,7 @@ Stylesheet[0,25]
 
 ```
 a {
-x: hsl(0 100% 50% / .8);
+  x: hsl(0 100% 50% / .8);
 }
 ```
 
@@ -38,6 +38,12 @@ a{x:#f00c}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
+
+```
+a{x:hsl(0 100% 50% / .8)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:hsl(0 100% 50% / .8)}

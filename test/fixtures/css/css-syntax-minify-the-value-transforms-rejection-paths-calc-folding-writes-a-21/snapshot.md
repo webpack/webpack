@@ -23,7 +23,7 @@ Stylesheet[0,27]
 
 ```
 a {
-column-count: calc(1 - 1);
+  column-count: calc(1 - 1);
 }
 ```
 
@@ -31,4 +31,10 @@ column-count: calc(1 - 1);
 
 ```
 a{column-count:calc(0)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{column-count:calc(1 - 1)}
 ```

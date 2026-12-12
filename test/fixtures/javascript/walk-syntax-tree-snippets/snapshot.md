@@ -40,11 +40,22 @@ Program[0,82] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-fn("a".concat("b", 1, x), "ab".substr(1), "abc".substring(1, 2), "abc".slice(-1));
+fn(
+  "a".concat("b", 1, x),
+  "ab".substr(1),
+  "abc".substring(1, 2),
+  "abc".slice(-1)
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 fn("a".concat("b",1,x),"ab".substr(1),"abc".substring(1,2),"abc".slice(-1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+fn("a".concat("b", 1, x), "ab".substr(1), "abc".substring(1, 2), "abc".slice(-1));
 ```

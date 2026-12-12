@@ -22,9 +22,9 @@ Stylesheet[0,57]
 
 ```
 a {
-display: block;
-overflow-wrap: anywhere;
-overflow-x: hidden;
+  display: block;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
 }
 ```
 
@@ -35,6 +35,12 @@ a{display:block;overflow-wrap:anywhere;overflow-x:hidden}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{display:block;overflow-wrap:anywhere;overflow-x:hidden}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{display:block;overflow-wrap:anywhere;overflow-x:hidden}

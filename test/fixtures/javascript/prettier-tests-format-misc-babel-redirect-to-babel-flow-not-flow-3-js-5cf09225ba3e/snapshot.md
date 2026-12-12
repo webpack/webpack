@@ -25,11 +25,19 @@ Program[0,54] sourceType="module"
 
 ```
 a = "  @flow ";
-foo = {1: bar};
+foo = { 1: bar };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 a="  @flow ";foo={1:bar};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a = "  @flow "
+foo = {"1":bar} // "1" should unquoted
+
 ```

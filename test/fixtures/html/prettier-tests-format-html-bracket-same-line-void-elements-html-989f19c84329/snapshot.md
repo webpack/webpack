@@ -7,7 +7,7 @@ attr[5,24|26,86|25,26|86,87]" attr[88,91|93,100|92,93|100,101]" open[0,103|1,4|1
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,205]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -37,7 +37,10 @@ warning[0,103]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value" src="./1.jpg"/>
+<img
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+  src="./1.jpg"
+/>
 <img src="./1.jpg"/><img src="./1.jpg"/><img src="./1.jpg"/><img src="./1.jpg"/><img src="./1.jpg"/>
 
 ```
@@ -47,5 +50,13 @@ warning[0,103]:expected-doctype-but-got-start-tag
 ```
 <img long_long_attribute=long_long_long_long_long_long_long_long_long_long_long_value src=./1.jpg>
 <img src=./1.jpg><img src=./1.jpg><img src=./1.jpg><img src=./1.jpg><img src=./1.jpg>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<img long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value" src="./1.jpg"/>
+<img src="./1.jpg"/><img src="./1.jpg"/><img src="./1.jpg"/><img src="./1.jpg"/><img src="./1.jpg"/>
 
 ```

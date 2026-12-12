@@ -29,3 +29,11 @@ Stylesheet[0,48]
 ```
 @import url(./a.css);@import url(./b.css);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url("./a.css");
+@import url("./b.css");
+
+```

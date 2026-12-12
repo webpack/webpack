@@ -28,9 +28,9 @@ Stylesheet[0,71]
 
 ```
 a {
---foo: qux;
---bar: baz;
-position: running(var(--foo, --bar));
+  --foo: qux;
+  --bar: baz;
+  position: running(var(--foo, --bar));
 }
 ```
 
@@ -38,4 +38,15 @@ position: running(var(--foo, --bar));
 
 ```
 a{--foo:qux;--bar:baz;position:running(var(--foo,--bar))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	--foo: qux;
+	--bar: baz;
+
+	position: running(var(--foo, --bar));
+}
 ```

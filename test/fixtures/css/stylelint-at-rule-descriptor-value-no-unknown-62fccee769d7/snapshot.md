@@ -20,7 +20,7 @@ Stylesheet[0,35]
 
 ```
 @property --foo {
-syntax: cyclic;
+  syntax: cyclic;
 }
 ```
 
@@ -28,4 +28,10 @@ syntax: cyclic;
 
 ```
 @property --foo{syntax:cyclic}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: cyclic; }
 ```

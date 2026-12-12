@@ -25,7 +25,7 @@ warning[10,11]:unexpected-character-in-url
 
 ```
 .a {
-b: url(x");
+  b: url(x");
 }
 ```
 
@@ -33,4 +33,10 @@ b: url(x");
 
 ```
 .a{b:url(x")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{b:url(x"
 ```

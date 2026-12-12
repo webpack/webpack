@@ -83,29 +83,40 @@ Program[0,203] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var x = 1;
-return x;
-})();
-(function() {
-let a = 1, b = 2;
-return a + b;
-})();
-(function() {
-var p = 1;
-const v = {p: p};
-return v;
-})();
-(function(a) {
-return a;
-})(f());
+(
+  function() {
+    var x = 1;
+    return x;
+  }
+)();
+(
+  function() {
+    let a = 1, b = 2;
+    return a + b;
+  }
+)();
+(
+  function() {
+    var p = 1;
+    const v = { p: p };
+    return v;
+  }
+)();
+(
+  function(a) {
+    return a;
+  }
+)(f());
 g();
-(function(a) {
-return a;
-})(1);
-x = function() {
-return 1;
-}();
+(
+  function(a) {
+    return a;
+  }
+)(1);
+x =
+  function() {
+    return 1;
+  }();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -118,4 +129,10 @@ return 1;
 
 ```
 f(),g(),x=1;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var x=1;return x})();(function(){let a=1,b=2;return a+b})();(function(){var p=1;const v={p};return v})();(function(a){return a})(f());g();(function(a){return a})(1);x=(function(){return 1})()
 ```

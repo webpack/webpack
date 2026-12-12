@@ -29,11 +29,11 @@ Program[0,53] sourceType="module"
 
 ```
 if (a) {
-b();
+  b();
 }
 var x = 1;
 function f() {
-return x;
+  return x;
 }
 ```
 
@@ -41,4 +41,10 @@ return x;
 
 ```
 if(a){b()}var x=1;function f(){return x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) { b(); } var x = 1; function f() { return x; }
 ```

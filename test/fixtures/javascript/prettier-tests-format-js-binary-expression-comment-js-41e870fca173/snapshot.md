@@ -136,14 +136,31 @@ Program[0,1161] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = Math.random() * (yRange * (1 - minVerticalFraction)) + minVerticalFraction * yRange - offset;
+a =
+  Math.random() * (yRange * (1 - minVerticalFraction)) +
+    minVerticalFraction * yRange -
+  offset;
 a + a + a + a + a;
-a && longLongLongLongLongLongLongLongLong && longLongLongLongLongLongLongLongLong && longLongLongLongLongLongLongLongLong && longLongLongLongLongLongLongLongLong;
-a || longLongLongLongLongLongLongLongLong || longLongLongLongLongLongLongLongLong || longLongLongLongLongLongLongLongLong || longLongLongLongLongLongLongLongLong;
-var a = x(abifornCringerMoshedPerplexSawder + kochabCooieGameOnOboleUnweave + glimseGlyphsHazardNoopsTieTie + bifornCringerMoshedPerplexSawder);
+a && longLongLongLongLongLongLongLongLong &&
+  longLongLongLongLongLongLongLongLong &&
+  longLongLongLongLongLongLongLongLong &&
+  longLongLongLongLongLongLongLongLong;
+a || longLongLongLongLongLongLongLongLong ||
+  longLongLongLongLongLongLongLongLong ||
+  longLongLongLongLongLongLongLongLong ||
+  longLongLongLongLongLongLongLongLong;
+var a =
+  x(
+    abifornCringerMoshedPerplexSawder + kochabCooieGameOnOboleUnweave +
+      glimseGlyphsHazardNoopsTieTie +
+      bifornCringerMoshedPerplexSawder
+  );
 foo[a + a + a + bar[b + b + b + b + b]];
 !(a + a + a + !(b + b + b + b + b));
-const logical_expression = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa && bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb && cccccccccccccccccccccccc;
+const logical_expression =
+  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa &&
+  bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb &&
+  cccccccccccccccccccccccc;
 const bc = a || b;
 a + a.a().a();
 ```
@@ -152,4 +169,75 @@ a + a.a().a();
 
 ```
 a=Math.random()*(yRange*(1-minVerticalFraction))+minVerticalFraction*yRange-offset;a+a+a+a+a;a&&longLongLongLongLongLongLongLongLong&&longLongLongLongLongLongLongLongLong&&longLongLongLongLongLongLongLongLong&&longLongLongLongLongLongLongLongLong;a||longLongLongLongLongLongLongLongLong||longLongLongLongLongLongLongLongLong||longLongLongLongLongLongLongLongLong||longLongLongLongLongLongLongLongLong;var a=x(abifornCringerMoshedPerplexSawder+kochabCooieGameOnOboleUnweave+glimseGlyphsHazardNoopsTieTie+bifornCringerMoshedPerplexSawder);foo[a+a+a+bar[b+b+b+b+b]];!(a+a+a+!(b+b+b+b+b));const logical_expression=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&&bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb&&cccccccccccccccccccccccc;const bc=a||b;a+a.a().a();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a = (
+  // Comment 1
+  (Math.random() * (yRange * (1 - minVerticalFraction)))
+  + (minVerticalFraction * yRange)
+) - offset;
+
+a +
+ a +
+ a + // comment
+ a +
+ a;
+
+a &&
+  longLongLongLongLongLongLongLongLong &&
+  longLongLongLongLongLongLongLongLong &&  // comment
+  longLongLongLongLongLongLongLongLong &&
+  longLongLongLongLongLongLongLongLong
+
+a ||
+  longLongLongLongLongLongLongLongLong ||
+  longLongLongLongLongLongLongLongLong ||  // comment
+  longLongLongLongLongLongLongLongLong ||
+  longLongLongLongLongLongLongLongLong
+
+var a = x(abifornCringerMoshedPerplexSawder
++ kochabCooieGameOnOboleUnweave // f
++ glimseGlyphsHazardNoopsTieTie+bifornCringerMoshedPerplexSawder);
+
+foo[
+  a +
+  a + // comment
+  a +
+  bar[
+    b +
+    b +
+    b + // comment
+    b +
+    b
+  ]
+];
+
+!(
+  a +
+  a + // comment
+  a +
+  !(
+    b +
+    b +
+    b + // comment
+    b +
+    b
+  )
+);
+
+const logical_expression =
+  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa /* trailing comment */ &&
+  /* leading comment */ bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb &&
+  // line comment
+  cccccccccccccccccccccccc;
+
+const bc = a /* internal before */ || /* internal after */ b;
+
+a +
+  /**/
+  a.a().a();
+
 ```

@@ -24,7 +24,7 @@ Program[0,42] sourceType="module"
 
 ```
 function f(b) {
-return b + 1;
+  return b + 1;
 }
 export default f;
 ```
@@ -39,4 +39,10 @@ function f(b){return b+1}export default f;
 
 ```
 export default(function(f){return f+1});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b){return b+1}export default f;
 ```

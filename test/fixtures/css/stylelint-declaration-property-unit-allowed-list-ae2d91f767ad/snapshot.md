@@ -23,7 +23,7 @@ Stylesheet[0,48]
 
 ```
 a {
--webkit-animation: animation-name 1s ease;
+  -webkit-animation: animation-name 1s ease;
 }
 ```
 
@@ -31,4 +31,10 @@ a {
 
 ```
 a{-webkit-animation:animation-name 1s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-animation: animation-name 1s ease; }
 ```

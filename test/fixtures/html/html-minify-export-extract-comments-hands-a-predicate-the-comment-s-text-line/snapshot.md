@@ -7,7 +7,7 @@ comment[0,11|4,8|0,4]<!-- text[11,12] open[12,15|13,14] text[15,16] close[16,20|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,52]
   childNodes[0]: Comment[0,11] value="! a "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -42,5 +42,14 @@ warning[12,15]:expected-doctype-but-got-start-tag
 ```
 <p>a</p>
 	<p>b</p> 
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--! a -->
+<p>a</p>
+	<!-- b --><p>b</p> <!-- c -->
 
 ```

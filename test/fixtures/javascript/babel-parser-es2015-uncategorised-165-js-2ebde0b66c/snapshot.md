@@ -23,11 +23,17 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function x({a, b}) {}
+function x({ a, b }) {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 function x({a,b}){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function x({ a, b }){}
 ```

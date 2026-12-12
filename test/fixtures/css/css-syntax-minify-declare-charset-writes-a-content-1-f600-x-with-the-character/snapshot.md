@@ -17,7 +17,7 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a {\ncontent: \"\\1F600\r\nx\";\n}"
+"a {\n  content: \"\\1F600\r\nx\";\n}"
 ```
 
 ## prints {"mode":"minify"}: code
@@ -30,4 +30,10 @@ Stylesheet[0,22]
 
 ```
 @charset "UTF-8";a{content:"😀x"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{content:\"\\1F600\r\nx\"}"
 ```

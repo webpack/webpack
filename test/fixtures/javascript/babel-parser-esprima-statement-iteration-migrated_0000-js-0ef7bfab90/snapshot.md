@@ -19,7 +19,7 @@ Program[0,24] sourceType="module"
 
 ```
 do {
-keep();
+  keep();
 } while (true);
 ```
 
@@ -27,4 +27,11 @@ keep();
 
 ```
 do{keep()}while(true);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+do keep(); while (true)
+
 ```

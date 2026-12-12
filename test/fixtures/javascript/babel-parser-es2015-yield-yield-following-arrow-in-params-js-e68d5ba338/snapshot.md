@@ -25,14 +25,25 @@ Program[0,56] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function*() {
-function f(_ = () => null) {}
-yield;
-});
+(
+  function*() {
+    function f(_ = () => null) {}
+    yield;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function*(){function f(_=()=>null){}yield});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function* () {
+  function f(_=()=>null) {}
+  yield;
+});
 ```

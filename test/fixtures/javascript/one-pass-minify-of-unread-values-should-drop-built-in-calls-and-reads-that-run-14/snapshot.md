@@ -21,3 +21,9 @@ Program[0,19] sourceType="module"
 ```
 Object.create(null);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.create(null)
+```

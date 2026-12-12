@@ -24,54 +24,53 @@ ions[1]: Declaration[141345,141358] name="margin" name[141345,141351] value[1413
 ## prints {"mode":"beautify"}: code
 
 ```
-length 173364, sha256 a3eeb19b8912ccb7
+length 221364, sha256 c776a880ed59c295
 @media a {
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.c3>d3 {
-color: red;
-margin: 4px;
-}
-.c4>d4 {
-color: red;
-margin: 5px;
-}
-.c5>d5 {
-
+  .c0>d0 {
+    color: red;
+    margin: 1px;
+  }
+  .c1>d1 {
+    color: red;
+    margin: 2px;
+  }
+  .c2>d2 {
+    color: red;
+    margin: 3px;
+  }
+  .c3>d3 {
+    color: red;
+    margin: 4px;
+ 
 …
-
-margin: 1996px;
-}
-.c1996>d1996 {
-color: red;
-margin: 1997px;
-}
-.c1997>d1997 {
-color: red;
-margin: 1998px;
-}
-.c1998>d1998 {
-color: red;
-margin: 1999px;
-}
-.c1999>d1999 {
-color: red;
-margin: 2000px;
-}
+ed;
+    margin: 1997px;
+  }
+  .c1997>d1997 {
+    color: red;
+    margin: 1998px;
+  }
+  .c1998>d1998 {
+    color: red;
+    margin: 1999px;
+  }
+  .c1999>d1999 {
+    color: red;
+    margin: 2000px;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+length 141360, sha256 3821322de09a8779
+@media a{.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color:red;margin:6px}.c6>d6{color:red;margin
+…
+margin:1995px}.c1995>d1995{color:red;margin:1996px}.c1996>d1996{color:red;margin:1997px}.c1997>d1997{color:red;margin:1998px}.c1998>d1998{color:red;margin:1999px}.c1999>d1999{color:red;margin:2000px}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 length 141360, sha256 3821322de09a8779

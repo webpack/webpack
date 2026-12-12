@@ -20,7 +20,7 @@ Program[0,27] sourceType="module"
 
 ```
 {
-using of = reader();
+  using of = reader();
 }
 ```
 
@@ -28,4 +28,13 @@ using of = reader();
 
 ```
 {using of=reader()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  using of = reader();
+}
+
 ```

@@ -24,7 +24,7 @@ Stylesheet[0,47]
 
 ```
 a {
-text-decoration: none currentcolor solid auto;
+  text-decoration: none currentcolor solid auto;
 }
 ```
 
@@ -32,4 +32,10 @@ text-decoration: none currentcolor solid auto;
 
 ```
 a{text-decoration:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:none currentcolor solid auto}
 ```

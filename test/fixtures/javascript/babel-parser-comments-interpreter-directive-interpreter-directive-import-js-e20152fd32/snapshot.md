@@ -28,3 +28,12 @@ import { spawn } from "foobar";
 #!/usr/bin/env babel-node
 import{spawn}from"foobar";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/usr/bin/env babel-node
+
+import {spawn} from 'foobar';
+
+```

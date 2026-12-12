@@ -41,15 +41,15 @@ Program[0,98] sourceType="module"
 
 ```
 try {
-fn();
-} catch ({message}) {
-fn(message);
+  fn();
+} catch ({ message }) {
+  fn(message);
 } finally {
-fn(0);
+  fn(0);
 }
 switch (a) {
-case 1:
-fn();
+  case 1:
+  fn();
 }
 ```
 
@@ -57,4 +57,10 @@ fn();
 
 ```
 try{fn()}catch({message}){fn(message)}finally{fn(0)}switch(a){case 1:fn()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try { fn(); } catch ({ message }) { fn(message); } finally { fn(0); } switch (a) { case 1: fn(); }
 ```

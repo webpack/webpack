@@ -52,3 +52,21 @@ Document[0,333]
 ```
 <svg height="120" width="120" xmlns="http://www.w3.org/2000/svg"><style>rect{cursor:pointer;shape-rendering:crispedges;fill:url(#MyGradient)}</style><rect height="100" width="100" x="10" y="10"/><rect height="100" width="100" x="10" y="10"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        rect {
+            cursor: pointer;
+            shape-rendering: crispEdges;
+            fill:url("#MyGradient");
+        }
+
+    </style>
+    <rect x="10" y="10" width="100" height="100"/>
+    <rect x="10" y="10" width="100" height="100"/>
+</svg>
+
+```

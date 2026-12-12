@@ -21,7 +21,7 @@ Stylesheet[0,27]
 
 ```
 a:hover {
-display: block;
+  display: block;
 }
 ```
 
@@ -29,4 +29,10 @@ display: block;
 
 ```
 a:hover{display:block}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover { display: block; }
 ```

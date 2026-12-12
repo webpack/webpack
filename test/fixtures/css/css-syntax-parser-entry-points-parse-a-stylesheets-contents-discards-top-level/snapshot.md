@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 a {
-x: 1;
+  x: 1;
 }
 ```
 
@@ -35,4 +35,10 @@ QualifiedRule[5,11] block[6,11]
   prelude: Ident[5,6] value="a"
   declarations: Declaration[7,10] name="x" name[7,8] value[9,10]
     value: Number[9,10] value=1 integer value[9,10]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- a{x:1} -->
 ```

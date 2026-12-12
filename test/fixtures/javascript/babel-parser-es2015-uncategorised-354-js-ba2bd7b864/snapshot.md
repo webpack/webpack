@@ -23,3 +23,9 @@ export default /foo/;
 ```
 export default/foo/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default /foo/
+```

@@ -26,9 +26,9 @@ Stylesheet[0,24]
 
 ```
 a,b {
-color: red;
+  color: red;
 }b,a {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -36,4 +36,10 @@ top: 0;
 
 ```
 a,b{color:red;top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a,b{color:red}b,a{top:0}
 ```

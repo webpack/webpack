@@ -23,8 +23,8 @@ Program[0,69] sourceType="module"
 
 ```
 function f() {
-while (true) {}
-var each;
+  while (true) {}
+  var each;
 }
 ```
 
@@ -32,4 +32,11 @@ var each;
 
 ```
 function f(){while(true){}var each}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { /* infinite */ while (true) { } /* bar */ var each; }
+
 ```

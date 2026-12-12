@@ -36,3 +36,9 @@ var undefined=1;new Set(undefined);
 ```
 var undefined=1;new Set(undefined);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var undefined=1;new Set(undefined)
+```

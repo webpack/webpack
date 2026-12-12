@@ -21,7 +21,7 @@ Stylesheet[0,46]
 
 ```
 a {
-background: \6c inear-gradient(#ff0000,blue);
+  background: \6c inear-gradient(#ff0000,blue);
 }
 ```
 
@@ -29,4 +29,10 @@ background: \6c inear-gradient(#ff0000,blue);
 
 ```
 a{background:linear-gradient(red,blue)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:\6c inear-gradient(#ff0000,blue)}
 ```

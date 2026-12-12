@@ -78,16 +78,16 @@ Program[0,119] sourceType="module"
 
 ```
 function f() {
-var a, b, c;
-a = g(), c = h(), k();
-return [ a, b, c ];
+  var a, b, c;
+  a = g(), c = h(), k();
+  return [a, b, c];
 }
 function h2() {
-var a, b;
-b = g(), a = h();
-let c, d;
-c = 1, d = a;
-return [ a, b, c, d ];
+  var a, b;
+  b = g(), a = h();
+  let c, d;
+  c = 1, d = a;
+  return [a, b, c, d];
 }
 ```
 
@@ -101,4 +101,10 @@ function f(){var a,b,c;a=g(),c=h(),k();return[a,b,c]}function h2(){var a,b;b=g()
 
 ```
 function f(){var a=g(),c,n=h();k();return[a,c,n]}function h2(){var a,c=g();a=h();return[a,c,1,a]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var a,b,c;a=g(),c=h(),k();return[a,b,c]}function h2(){var a,b;b=g(),a=h();let c,d;c=1,d=a;return[a,b,c,d]}
 ```

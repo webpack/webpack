@@ -25,9 +25,9 @@ Program[0,48] sourceType="module"
 
 ```
 export class A {
-m() {
-return import("./a");
-}
+  m() {
+    return import("./a");
+  }
 }
 ```
 
@@ -35,4 +35,10 @@ return import("./a");
 
 ```
 export class A{m(){return import("./a")}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export class A { m() { return import("./a"); } }
 ```

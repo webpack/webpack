@@ -26,7 +26,7 @@ Stylesheet[0,34]
 
 ```
 h1:not(.strudel, .food) {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,4 +34,10 @@ color: red;
 
 ```
 h1:not(.strudel,.food){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h1:not(.strudel, .food){color:red}
 ```

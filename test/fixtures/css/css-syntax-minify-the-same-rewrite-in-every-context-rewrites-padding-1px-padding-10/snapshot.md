@@ -27,10 +27,10 @@ Stylesheet[0,64]
 
 ```
 @scope (.card) {
-.a {
-padding: 1px;
-padding: env(safe-area-inset-top);
-}
+  .a {
+    padding: 1px;
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 
@@ -44,4 +44,10 @@ padding: env(safe-area-inset-top);
 
 ```
 @scope(.card){.a{padding:env(safe-area-inset-top)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (.card){.a{padding:1px;padding:env(safe-area-inset-top)}}
 ```

@@ -21,11 +21,17 @@ Stylesheet[0,26]
 
 ```
 a {
-clip-path: rect(round 0);
+  clip-path: rect(round 0);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{clip-path:rect(round 0)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{clip-path:rect(round 0)}

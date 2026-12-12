@@ -26,53 +26,41 @@ Stylesheet[0,943]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1193, sha256 dfc52af29c76f245
+length 1655, sha256 741ac46c7d67a93c
 @layer a {
-@media print {
-.a10 {
-color: red;
-}
-}
+  @media print {
+    .a10 {
+      color: red;
+    }
+  }
 }@layer b {
-@media print {
-@supports (display:grid) {
-.b10 {
-color: red;
-}
-}
-}
+  @media print {
+    @supports (display:grid) {
+      .b10 {
+        color: red;
+      }
+    }
+  }
 }@layer a {
-@media print {
-.a9 {
-color: red;
-}
-}
-}@layer b {
-@media prin
+  @media p
 …
-color: red;
-}
-}
-}@layer b {
-@media screen {
-.d4 {
-color: red;
-}
-}
+ red;
+    }
+  }
 }@layer a {
-@media print {
-.c1,.c2 {
-color: blue;
-}
-}
+  @media print {
+    .c1,.c2 {
+      color: blue;
+    }
+  }
 }@layer b {
-@media screen {
-@supports (display:grid) {
-.d1 {
-color: red;
-}
-}
-}
+  @media screen {
+    @supports (display:grid) {
+      .d1 {
+        color: red;
+      }
+    }
+  }
 }
 ```
 
@@ -80,4 +68,13 @@ color: red;
 
 ```
 @layer a{@media print{.a10,.a7,.a8,.a9{color:red}.x{top:0}.c1,.c2,.c3,.e,.f{color:red}.c1,.c2{color:blue}}}@layer b{@media print{@supports(display:grid){.b10,.b7,.b8,.b9{color:red}}}@media screen{.b9,.d1,.d2,.d3,.d4{color:red}@supports(display:grid){.d1{color:red}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 943, sha256 ba684df5ad1e9116
+@layer a{@media print{.a10{color:red}}}@layer b{@media print{@supports (display:grid){.b10{color:red}}}}@layer a{@media print{.a9{color:red}}}@layer b{@media print{@supports (display:grid){.b9{color:r
+…
+edia print{.e{color:red}}@media print{.f{color:red}}}@layer b{@media screen{.d4{color:red}}}@layer a{@media print{.c1,.c2{color:blue}}}@layer b{@media screen{@supports (display:grid){.d1{color:red}}}}
 ```

@@ -21,11 +21,17 @@ Stylesheet[0,15]
 
 ```
 a {
-x: atan2(0,0);
+  x: atan2(0,0);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:atan2(0,0)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:atan2(0,0)}

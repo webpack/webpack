@@ -39,6 +39,16 @@ Stylesheet[15,101]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[class*="foo"], a[id*="foo"], a[data-foo*="foo"] {
-}
+a[class*="foo"], a[id*="foo"], a[data-foo*="foo"] {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+a[class*="foo"], /* a comment */
+a[id*="foo"],
+/* a comment */
+a[data-foo*="foo"]
+{ }
 ```

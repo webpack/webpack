@@ -32,9 +32,9 @@ Program[0,40] sourceType="module"
 
 ```
 export function f(r) {
-var h;
-h = r();
-g(h, h);
+  var h;
+  h = r();
+  g(h, h);
 }
 ```
 
@@ -48,4 +48,10 @@ export function f(r){var h;h=r();g(h,h)}
 
 ```
 export function f(h){var r;g(r=h(),r)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(r){var h;h=r();g(h,h)}
 ```

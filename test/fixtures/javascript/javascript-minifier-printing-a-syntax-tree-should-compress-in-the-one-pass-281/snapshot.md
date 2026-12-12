@@ -41,15 +41,15 @@ Program[0,60] sourceType="module"
 
 ```
 function x() {
-if (c) {
-a(), b();
-return !1;
-}
-if (d) {
-k();
-return !1;
-g();
-}
+  if (c) {
+    a(), b();
+    return !1;
+  }
+  if (d) {
+    k();
+    return !1;
+    g();
+  }
 }
 ```
 
@@ -63,4 +63,10 @@ function x(){if(c){a(),b();return!1}if(d){k();return!1;g()}}
 
 ```
 function x(){if(c)return a(),b(),!1;if(d){k();return!1;g()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function x(){if(c){a(),b();return!1}if(d){k();return!1;g()}}
 ```

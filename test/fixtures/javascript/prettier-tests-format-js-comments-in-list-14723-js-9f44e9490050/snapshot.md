@@ -46,7 +46,9 @@ Program[0,260] sourceType="module"
 
 ```
 function doSomething(first, second) {
-combineLatest([ first.watchIt().pipe(), second.watchIt().pipe(tap(x => console.log(x))) ]);
+  combineLatest(
+    [first.watchIt().pipe(), second.watchIt().pipe(tap(x => console.log(x)))]
+  );
 }
 ```
 
@@ -54,4 +56,20 @@ combineLatest([ first.watchIt().pipe(), second.watchIt().pipe(tap(x => console.l
 
 ```
 function doSomething(first,second){combineLatest([first.watchIt().pipe(),second.watchIt().pipe(tap(x=>console.log(x)))])}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function doSomething(first, second) {
+  	combineLatest([
+            first.watchIt().pipe(
+                  // tap(x => console.log(x))
+                ),
+            second.watchIt().pipe(
+              tap((x) => console.log(x))
+            ),
+        ])
+}
+
 ```

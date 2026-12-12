@@ -34,12 +34,12 @@ Program[0,93] sourceType="module"
 
 ```
 class B {
-static foo() {}
+  static foo() {}
 }
 class C extends B {
-static {
-this.bar = super.foo;
-}
+  static {
+    this.bar = super.foo;
+  }
 }
 ```
 
@@ -47,4 +47,18 @@ this.bar = super.foo;
 
 ```
 class B{static foo(){}}class C extends B{static{this.bar=super.foo}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class B {
+  static foo() {}
+}
+class C extends B {
+  static {
+    this.bar = super.foo;
+  }
+}
+
 ```

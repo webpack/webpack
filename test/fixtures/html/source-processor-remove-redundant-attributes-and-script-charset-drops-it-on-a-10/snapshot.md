@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] comment[21,43|22,42|21,22]< te
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,148]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[15,43] name="head" name[16,20] content[21,43] startTag[15,21]
@@ -49,4 +49,10 @@ warning[63,64]:invalid-first-character-of-tag-name
 
 ```
 <!doctype html><head><?x <meta charset=gbk></head>?><p a=1>x</p> a < b <meta charset=utf-8><title>t</title><script src=a.js></script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><head><?x <meta charset=gbk>?><p a="1">x</p> a < b <meta charset="utf-8"><title>t</title><script charset="utf-8" src="a.js"></script>
 ```

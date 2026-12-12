@@ -72,20 +72,20 @@ Program[0,230] sourceType="module"
 
 ```
 function outer(x) {
-function inner() {
-L: {
-console.log("PASS", x);
-break L;
-}
-}
-inner();
+  function inner() {
+    L: {
+      console.log("PASS", x);
+      break L;
+    }
+  }
+  inner();
 }
 outer(0);
 function loop() {
-L: for (var i = 0; i < 3; i++) {
-if (i === 1) continue L;
-console.log("i", i);
-}
+  L: for (var i = 0; i < 3; i++) {
+    if (i === 1) continue L;
+    console.log("i", i);
+  }
 }
 loop();
 ```
@@ -106,4 +106,27 @@ console.log("PASS",0);for(var i=0;i<3;i++)i===1||console.log("i",i);
 
 ```
 function outer(x){console.log("PASS",x)}outer(0);function loop(){for(var i=0;i<3;i++)i===1||console.log("i",i)}loop();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function outer(x) {
+	function inner() {
+		L: {
+			console.log("PASS", x);
+			break L;
+		}
+	}
+	inner();
+}
+outer(0);
+function loop() {
+	L: for (var i = 0; i < 3; i++) {
+		if (i === 1) continue L;
+		console.log("i", i);
+	}
+}
+loop();
+
 ```

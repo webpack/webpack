@@ -38,3 +38,9 @@ g(V.toLocaleString(),-V,typeof V);
 ```
 g((-1).toLocaleString(),1,"number");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+g(V.toLocaleString(),-V,typeof V);
+```

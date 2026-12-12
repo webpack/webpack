@@ -21,9 +21,9 @@ Program[0,30] sourceType="module"
 
 ```
 switch (a) {
-case 1:
-{}
-/foo/;
+  case 1:
+  {}
+  /foo/;
 }
 ```
 
@@ -31,4 +31,11 @@ case 1:
 
 ```
 switch(a){case 1:{}/foo/}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(a) { case 1: {}
+/foo/ }
 ```

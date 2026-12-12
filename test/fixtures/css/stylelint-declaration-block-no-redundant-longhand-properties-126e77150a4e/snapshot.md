@@ -21,8 +21,8 @@ Stylesheet[0,40]
 
 ```
 div {
-column-gap: 20px;
-row-gap: 10px;
+  column-gap: 20px;
+  row-gap: 10px;
 }
 ```
 
@@ -30,4 +30,10 @@ row-gap: 10px;
 
 ```
 div{gap:10px 20px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div { column-gap: 20px; row-gap: 10px; }
 ```

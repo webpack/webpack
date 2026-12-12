@@ -97,34 +97,34 @@ Program[0,362] sourceType="module"
 
 ```
 function log(name) {
-console.log(name);
+  console.log(name);
 }
 var k = 1;
 switch (1) {
-case log("a"), k:
-log("one");
+  case log("a"), k:
+  log("one");
 }
 function f(q) {
-if (q) switch (3) {
-case log("b"), 1:
-break;
-case 2:
-var v;
-}
-return v;
+  if (q) switch (3) {
+    case log("b"), 1:
+    break;
+    case 2:
+    var v;
+  }
+  return v;
 }
 switch (3) {
-case log("c"), 1:
-break;
-case 2:
-let w = 1;
+  case log("c"), 1:
+  break;
+  case 2:
+  let w = 1;
 }
 switch (1) {
-case 1:
-break;
-case 2:
-let x = 1;
-class C {}
+  case 1:
+  break;
+  case 2:
+  let x = 1;
+  class C {}
 }
 log(f(1));
 ```
@@ -139,4 +139,42 @@ function log(name){console.log(name)}var k=1;switch(1){case log("a"),k:log("one"
 
 ```
 function log(name){console.log(name)}var k=1;if(1===(log(`a`),k))log(`one`);function f(q){if(q)log(`b`)}log(`c`);log(f(1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function log(name) {
+	console.log(name);
+}
+var k = 1;
+switch (1) {
+	case (log("a"), k):
+		log("one");
+}
+function f(q) {
+	if (q)
+		switch (3) {
+			case (log("b"), 1):
+				break;
+			case 2:
+				var v;
+		}
+	return v;
+}
+switch (3) {
+	case (log("c"), 1):
+		break;
+	case 2:
+		let w = 1;
+}
+switch (1) {
+	case 1:
+		break;
+	case 2:
+		let x = 1;
+		class C {}
+}
+log(f(1));
+
 ```

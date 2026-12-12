@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-text-spacing-trim: bar;
+  text-spacing-trim: bar;
 }
 ```
 
@@ -27,4 +27,10 @@ text-spacing-trim: bar;
 
 ```
 a{text-spacing-trim:bar}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-spacing-trim: bar; }
 ```

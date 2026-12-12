@@ -36,3 +36,9 @@ console.log(1);
 ```
 '\x3c!--';console.log(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+'\<!--';console.log(1)
+```

@@ -19,11 +19,17 @@ Stylesheet[0,14]
 
 ```
 a {
-x: sqrt(4px);
+  x: sqrt(4px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:sqrt(4px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:sqrt(4px)}

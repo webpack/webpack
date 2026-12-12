@@ -140,39 +140,39 @@ Program[0,635] sourceType="module"
 
 ```
 function alias() {
-const stable = 1;
-let copy = stable;
-if (false) copy = 2;
-return copy;
+  const stable = 1;
+  let copy = stable;
+  if (false) copy = 2;
+  return copy;
 }
 function update() {
-const stable = 1;
-let copy = stable;
-if (false) copy++;
-return copy;
+  const stable = 1;
+  let copy = stable;
+  if (false) copy++;
+  return copy;
 }
 function chain() {
-const stable = 1;
-let first = stable, second = first;
-if (false) {
-first = 2;
-second = 3;
-}
-return first + second;
+  const stable = 1;
+  let first = stable, second = first;
+  if (false) {
+    first = 2;
+    second = 3;
+  }
+  return first + second;
 }
 function nested() {
-const stable = 1;
-let copy = stable;
-return function() {
-if (false) copy = 5;
-return copy;
-};
+  const stable = 1;
+  let copy = stable;
+  return function() {
+    if (false) copy = 5;
+    return copy;
+  };
 }
 function forIn() {
-const stable = 1;
-let copy = stable;
-if (false) for (copy in {q: 1}) ;
-return copy;
+  const stable = 1;
+  let copy = stable;
+  if (false) for (copy in { q: 1 }) ;
+  return copy;
 }
 console.log(alias(), update(), chain(), nested()(), forIn());
 ```
@@ -205,4 +205,47 @@ function alias(){return 1}function update(){return 1}function chain(){return 2}f
 
 ```
 console.log(1,1,2,1,1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function alias() {
+	const stable = 1;
+	let copy = stable;
+	if (false) copy = 2;
+	return copy;
+}
+function update() {
+	const stable = 1;
+	let copy = stable;
+	if (false) copy++;
+	return copy;
+}
+function chain() {
+	const stable = 1;
+	let first = stable,
+		second = first;
+	if (false) {
+		first = 2;
+		second = 3;
+	}
+	return first + second;
+}
+function nested() {
+	const stable = 1;
+	let copy = stable;
+	return function () {
+		if (false) copy = 5;
+		return copy;
+	};
+}
+function forIn() {
+	const stable = 1;
+	let copy = stable;
+	if (false) for (copy in { q: 1 });
+	return copy;
+}
+console.log(alias(), update(), chain(), nested()(), forIn());
+
 ```

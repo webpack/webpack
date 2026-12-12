@@ -20,9 +20,9 @@ Stylesheet[0,16]
 
 ```
 b {
-c {
-color: blue;
-}
+  c {
+    color: blue;
+  }
 }
 ```
 
@@ -45,6 +45,12 @@ QualifiedRule[0,16] Ident[0,1] /Ident /QualifiedRule
 ```
 
 ## prints {"mode":"minify","recurseBlocks":false}: code
+
+```
+b{c{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 b{c{color:blue}}

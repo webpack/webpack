@@ -24,3 +24,9 @@ export * as "string name" from "./a";
 ```
 export*as"string name"from"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * as 'string name' from './a';
+```

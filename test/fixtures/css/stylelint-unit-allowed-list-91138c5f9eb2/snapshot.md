@@ -30,7 +30,7 @@ Stylesheet[0,37]
 
 ```
 a {
-border: 1rem solid rgb(0, 0, 0);
+  border: 1rem solid rgb(0, 0, 0);
 }
 ```
 
@@ -38,4 +38,10 @@ border: 1rem solid rgb(0, 0, 0);
 
 ```
 a{border:1rem solid#000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border: 1rem solid rgb(0, 0, 0) }
 ```

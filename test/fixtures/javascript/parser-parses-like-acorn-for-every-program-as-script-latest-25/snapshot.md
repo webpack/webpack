@@ -31,9 +31,9 @@ Program[0,84] sourceType="module"
 
 ```
 class A {
-constructor() {}
-static constructor() {}
-async* [Symbol.iterator]() {}
+  constructor() {}
+  static constructor() {}
+  async* [Symbol.iterator]() {}
 }
 ```
 
@@ -41,4 +41,10 @@ async* [Symbol.iterator]() {}
 
 ```
 class A{constructor(){}static constructor(){}async*[Symbol.iterator](){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { 'constructor'() {} static constructor() {} async *[Symbol.iterator]() {} }
 ```

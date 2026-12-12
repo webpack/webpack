@@ -37,17 +37,17 @@ Stylesheet[0,70]
 
 ```
 a {
-b {
-.some-sel {
-.my-selector {
-.some-selector {
-c {
-top: 0;
-}
-}
-}
-}
-}
+  b {
+    .some-sel {
+      .my-selector {
+        .some-selector {
+          c {
+            top: 0;
+          }
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -55,4 +55,10 @@ top: 0;
 
 ```
 a{b{.some-sel{.my-selector{.some-selector{c{top:0}}}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { .some-sel { .my-selector { .some-selector { c { top: 0; }}}}}}
 ```

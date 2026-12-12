@@ -19,7 +19,7 @@ Stylesheet[0,13]
 
 ```
 a {
-p: #a1.2AaB;
+  p: #a1.2AaB;
 }
 ```
 
@@ -27,4 +27,10 @@ p: #a1.2AaB;
 
 ```
 a{p:#a1.2aab}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:#a1.2AaB}
 ```

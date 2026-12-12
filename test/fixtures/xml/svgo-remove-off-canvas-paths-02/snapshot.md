@@ -47,3 +47,16 @@ Document[0,284]
 ```
 <svg height="1000" width="1000" xmlns="http://www.w3.org/2000/svg"><path d="M10 10H90V90H10"/><path d="M10-90h80v80h-80"/><path d="M110 10h80v80h-80"/><path d="M10 110h80v80h-80"/><path d="M-90 10h80v80h-80"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg height="1000" width="1000" xmlns="http://www.w3.org/2000/svg">
+    <path d="M10 10 h 80 v 80 h -80 z"/>
+    <path d="M10 -90 h 80 v 80 h -80 z"/>
+    <path d="M110 10 h 80 v 80 h -80 z"/>
+    <path d="M10 110 h 80 v 80 h -80 z"/>
+    <path d="M-90 10 h 80 v 80 h -80 z"/>
+</svg>
+
+```

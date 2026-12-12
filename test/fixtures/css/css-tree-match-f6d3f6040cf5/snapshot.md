@@ -23,7 +23,7 @@ Stylesheet[0,23]
 
 ```
 a {
-p: calc(1rad + 1turn);
+  p: calc(1rad + 1turn);
 }
 ```
 
@@ -31,4 +31,10 @@ p: calc(1rad + 1turn);
 
 ```
 a{p:417.2957795deg}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:calc(1rad + 1turn)}
 ```

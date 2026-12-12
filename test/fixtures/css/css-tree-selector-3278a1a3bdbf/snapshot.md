@@ -22,9 +22,8 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-[--test:=foo] {
-} {
-color: red;
+[--test:=foo] {} {
+  color: red;
 }
 ```
 
@@ -32,4 +31,10 @@ color: red;
 
 ```
 {color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[--test:=foo]{}{color:red}
 ```

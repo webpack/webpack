@@ -33,8 +33,8 @@ Program[0,95] sourceType="module"
 "use strict";
 "use asm";
 function f() {
-"use asm";
-return 0x10 + 1.50;
+  "use asm";
+  return 0x10 + 1.50;
 }
 "not a directive";
 "x";
@@ -84,4 +84,10 @@ return 17.5}
 
 ```
 "use strict";"use asm";function f(){"use asm";return 17.5}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+'use strict'; 'use asm'; function f(){ 'use asm'; return 0x10 + 1.50 } ('not a directive'); 'x'
 ```

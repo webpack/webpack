@@ -53,3 +53,16 @@ Document[0,254]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><circle id="circle" cx="100" cy="100" r="50"/><ellipse id="ellipse" cx="50" cy="50" rx="50" ry="10"/><path id="rect" d="M100 50h50v10h-50z"/></defs></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <circle cx="100" cy="100" r="50" id="circle"/>
+        <ellipse cx="50" cy="50" rx="50" ry="10" id="ellipse"/>
+        <rect x="100" y="50" width="50" height="10" id="rect"/>
+    </defs>
+</svg>
+
+```

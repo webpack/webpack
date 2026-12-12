@@ -27,6 +27,11 @@ Stylesheet[0,35]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (10em < unknown <= 50em) {
-}
+@media (10em < unknown <= 50em) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (10em < unknown <= 50em) { }
 ```

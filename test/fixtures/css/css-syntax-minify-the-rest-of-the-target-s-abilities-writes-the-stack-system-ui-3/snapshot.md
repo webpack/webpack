@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-font: 12px system-ui;
+  font: 12px system-ui;
 }
 ```
 
@@ -34,4 +34,10 @@ a{font:12px system-ui}
 
 ```
 a{font:12px system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:12px system-ui}
 ```

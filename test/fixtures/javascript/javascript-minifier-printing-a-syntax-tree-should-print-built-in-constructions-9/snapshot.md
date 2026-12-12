@@ -42,3 +42,9 @@ x=Array(1,2);y=Array(1,2);
 ```
 x=Array(1,2/*c*/),y=Array/*c*/(1,2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=Array(1,2/*c*/);y=Array/*c*/(1,2)
+```

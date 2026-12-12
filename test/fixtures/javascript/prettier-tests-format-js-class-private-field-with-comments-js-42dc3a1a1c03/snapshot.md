@@ -22,7 +22,7 @@ Program[0,93] sourceType="module"
 
 ```
 class A {
-#foobar=1 + 2;
+  #foobar=1 + 2;
 }
 ```
 
@@ -30,4 +30,17 @@ class A {
 
 ```
 class A{#foobar=1+2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  #foobar =
+    // comment to break
+    1 +
+    // comment to break again
+    2;
+}
+
 ```

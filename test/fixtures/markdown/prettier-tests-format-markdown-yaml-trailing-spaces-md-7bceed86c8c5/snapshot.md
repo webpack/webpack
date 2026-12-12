@@ -25,15 +25,15 @@ Root[0,121]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
            v spaces
 
----
+***
 
 This paragraph should be considered part of the _markdown_ instead of *yaml*.
 
----
+***
 ```
 
 ## prints {"mode":"beautify","dialect":"gfm","frontmatter":true}: code
@@ -41,14 +41,26 @@ This paragraph should be considered part of the _markdown_ instead of *yaml*.
 ```
 ---
            v spaces
----         
+---
 
 This paragraph should be considered part of the _markdown_ instead of *yaml*.
 
----
+***
 ```
 
 ## prints {"mode":"minify","dialect":"gfm","frontmatter":true}: code
+
+```
+---
+           v spaces
+---
+
+This paragraph should be considered part of the _markdown_ instead of *yaml*.
+
+***
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ---
@@ -58,4 +70,5 @@ This paragraph should be considered part of the _markdown_ instead of *yaml*.
 This paragraph should be considered part of the _markdown_ instead of *yaml*.
 
 ---
+
 ```

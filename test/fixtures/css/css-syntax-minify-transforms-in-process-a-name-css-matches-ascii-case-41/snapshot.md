@@ -18,11 +18,17 @@ Stylesheet[0,22]
 
 ```
 a {
-animation-name: Spin;
+  animation-name: Spin;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{animation-name:Spin}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{animation-name:Spin}

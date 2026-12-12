@@ -26,7 +26,7 @@ Stylesheet[0,47]
 
 ```
 a {
-color: hsl(var(--hsl) / 50%);
+  color: hsl(var(--hsl) / 50%);
 }
 ```
 
@@ -34,4 +34,10 @@ color: hsl(var(--hsl) / 50%);
 
 ```
 a{color:hsl(var(--hsl) / 50%)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: hsl(var(--hsl) / /* comment*/ 50%) }
 ```

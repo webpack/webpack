@@ -28,7 +28,7 @@ Program[0,77] sourceType="module"
 
 ```
 async function f() {
-await /require\("\.\/nope"\)/.test(s);
+  await /require\("\.\/nope"\)/.test(s);
 }
 require("./a");
 ```
@@ -37,4 +37,11 @@ require("./a");
 
 ```
 async function f(){await/require\("\.\/nope"\)/.test(s)}require("./a");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() { await /require\("\.\/nope"\)/.test(s); }
+require("./a");
 ```

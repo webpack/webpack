@@ -50,3 +50,9 @@ x = NaN;
 ```
 x=this;x=null;x=true;x=false;x=undefined;x=NaN;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = this; x = null; x = true; x = false; x = undefined; x = NaN;
+```

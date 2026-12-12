@@ -29,3 +29,9 @@ x = y ? function() {} : /re/;
 ```
 x=y?function(){}:/re/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = y ? function () {} : /re/
+```

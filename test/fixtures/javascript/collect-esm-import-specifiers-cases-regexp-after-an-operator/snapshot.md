@@ -30,3 +30,9 @@ import "./a";
 ```
 const r=a||/"/;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const r = a || /"/; import "./a";
+```

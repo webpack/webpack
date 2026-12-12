@@ -25,7 +25,12 @@ Stylesheet[0,51]
 
 ```
 @container (min-inline-size: 150px) {
-selector {
+  selector {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@container (min-inline-size: 150px) { selector {} }
 ```

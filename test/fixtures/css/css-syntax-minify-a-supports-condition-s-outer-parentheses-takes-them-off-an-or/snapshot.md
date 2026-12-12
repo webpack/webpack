@@ -30,9 +30,9 @@ Stylesheet[0,41]
 
 ```
 @supports ((display:grid) or (x)) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ b: c;
 
 ```
 @supports(display:grid) or (x){a{b:c}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ((display:grid) or (x)){a{b:c}}
 ```

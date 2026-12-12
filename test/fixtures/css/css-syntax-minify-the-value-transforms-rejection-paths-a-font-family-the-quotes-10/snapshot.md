@@ -18,11 +18,17 @@ Stylesheet[0,24]
 
 ```
 a {
-font-family: "1st Ave";
+  font-family: "1st Ave";
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-family:"1st Ave"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-family:"1st Ave"}

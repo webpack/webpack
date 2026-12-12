@@ -20,8 +20,8 @@ Stylesheet[0,10]
 
 ```
 a {
-b: 1;
-b: 1;
+  b: 1;
+  b: 1;
 }
 ```
 
@@ -32,6 +32,12 @@ a{b:1}
 ```
 
 ## prints {"mode":"minify","transforms":{"removeDeadRules":false}}: code
+
+```
+a{b:1;b:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{b:1;b:1}

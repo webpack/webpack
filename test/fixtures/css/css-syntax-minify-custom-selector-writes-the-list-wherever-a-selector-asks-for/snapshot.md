@@ -27,7 +27,7 @@ Stylesheet[0,43]
 
 ```
 @custom-selector :--h h1,h2;:--h {
-color: red;
+  color: red;
 }
 ```
 
@@ -50,6 +50,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 60"]},"transforms":{"customSelectors":true}}: code
+
+```
+@custom-selector :--h h1,h2;:--h{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @custom-selector :--h h1,h2;:--h{color:red}

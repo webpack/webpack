@@ -30,8 +30,8 @@ Program[0,74] sourceType="module"
 
 ```
 function f() {
-const g = true ? foo => {} : null;
-const foo = "foo";
+  const g = true ? foo => {} : null;
+  const foo = "foo";
 }
 ```
 
@@ -39,4 +39,15 @@ const foo = "foo";
 
 ```
 function f(){const g=true?foo=>{}:null;const foo="foo"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+  const g = true ? foo => {}: null;
+
+  const foo = 'foo'
+}
+
 ```

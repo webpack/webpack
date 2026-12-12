@@ -133,21 +133,24 @@ Program[0,405] sourceType="module"
 ```
 var log = [];
 function key() {
-log.push("key");
-return "k";
+  log.push("key");
+  return "k";
 }
 delete null?.key;
 delete (void 0)?.[key()];
-console.log(delete null?.a.b(key()), delete {a: 1}.a, log.length);
-var k = {toString: function() {
-log.push("toString");
-return "a";
-}};
-console.log(delete {[k]: 1}.a, delete {a: log.push("value")}.a, log.join());
+console.log(delete null?.a.b(key()), delete { a: 1 }.a, log.length);
+var k =
+  {
+    toString: function() {
+      log.push("toString");
+      return "a";
+    }
+  };
+console.log(delete { [k]: 1 }.a, delete { a: log.push("value") }.a, log.join());
 try {
-delete null.deep?.key;
+  delete null.deep?.key;
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 
@@ -167,4 +170,30 @@ var log=[];console.log(!0,!0,log.length),console.log(delete{[{toString:function(
 
 ```
 var log=[];function key(){log.push("key");return"k"}console.log(!0,!0,log.length);var k={toString:function(){log.push("toString");return"a"}};console.log(delete{[k]:1}.a,delete{a:log.push("value")}.a,log.join());try{delete null.deep?.key}catch(e){console.log(e.name)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function key() {
+	log.push("key");
+	return "k";
+}
+delete null?.key;
+delete (void 0)?.[key()];
+console.log(delete null?.a.b(key()), delete { a: 1 }.a, log.length);
+var k = {
+	toString: function () {
+		log.push("toString");
+		return "a";
+	}
+};
+console.log(delete { [k]: 1 }.a, delete { a: log.push("value") }.a, log.join());
+try {
+	delete null.deep?.key;
+} catch (e) {
+	console.log(e.name);
+}
+
 ```

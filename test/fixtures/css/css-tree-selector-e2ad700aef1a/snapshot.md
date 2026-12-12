@@ -28,7 +28,7 @@ Stylesheet[0,38]
 
 ```
 :-webkit-any(.a , .b) {
-color: red;
+  color: red;
 }
 ```
 
@@ -36,4 +36,10 @@ color: red;
 
 ```
 :-webkit-any(.a,.b){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:-webkit-any(  .a  ,  .b  ){color:red}
 ```

@@ -39,9 +39,9 @@ Stylesheet[0,77]
 
 ```
 .p {
-@media (width>=600px) {
-transform: translate(calc(0% + 1px),calc(0% - 2vw));
-}
+  @media (width>=600px) {
+    transform: translate(calc(0% + 1px),calc(0% - 2vw));
+  }
 }
 ```
 
@@ -55,4 +55,10 @@ transform: translate(calc(0% + 1px),calc(0% - 2vw));
 
 ```
 .p{@media (width>=600px){transform:translate(1px,-2vw)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@media (width>=600px){transform:translate(calc(0% + 1px),calc(0% - 2vw))}}
 ```

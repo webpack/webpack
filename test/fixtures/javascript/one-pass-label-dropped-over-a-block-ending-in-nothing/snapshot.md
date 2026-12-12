@@ -39,12 +39,12 @@ Program[0,114] sourceType="module"
 
 ```
 function tried(log) {
-L: {
-try {
-log("try");
-} finally {}
-}
-log("after");
+  L: {
+    try {
+      log("try");
+    } finally {}
+  }
+  log("after");
 }
 tried(console.log);
 ```
@@ -59,4 +59,21 @@ function tried(log){L:{try{log("try")}finally{}}log("after")}tried(console.log);
 
 ```
 function tried(l){{l("try")}l("after")}tried(console.log);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function tried(log) {
+	L: {
+		try {
+			log("try");
+		} finally {
+			;
+		}
+	}
+	log("after");
+}
+tried(console.log);
+
 ```

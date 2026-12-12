@@ -24,7 +24,7 @@ Stylesheet[0,25]
 
 ```
 a {
-x: min(sqrt(4)*1px,3px);
+  x: min(sqrt(4)*1px,3px);
 }
 ```
 
@@ -32,4 +32,10 @@ x: min(sqrt(4)*1px,3px);
 
 ```
 a{x:2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:min(sqrt(4)*1px,3px)}
 ```

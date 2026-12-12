@@ -65,26 +65,26 @@ Program[0,208] sourceType="module"
 
 ```
 export function a() {
-return 1;
-g();
+  return 1;
+  g();
 }
 export function b() {
-if (1) return 7;
-g();
+  if (1) return 7;
+  g();
 }
 export function c() {
-return x;
-var x;
+  return x;
+  var x;
 }
 export function d() {
-return h;
-function h() {}
+  return h;
+  function h() {}
 }
 export function e() {
-for (;;) {
-if (a) break; else continue;
-h();
-}
+  for (;;) {
+    if (a) break; else continue;
+    h();
+  }
 }
 ```
 
@@ -98,4 +98,10 @@ export function a(){return 1;g()}export function b(){if(1)return 7;g()}export fu
 
 ```
 export function a(){return 1}export function b(){return 7}export function c(){}export function d(){return function(){}}export function e(){for(;!a;);}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function a(){return 1;g()}export function b(){if(1)return 7;g()}export function c(){return x;var x}export function d(){return h;function h(){}}export function e(){for(;;){if(a)break;else continue;h()}}
 ```

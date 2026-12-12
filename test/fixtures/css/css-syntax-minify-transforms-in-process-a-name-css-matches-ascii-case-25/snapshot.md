@@ -28,14 +28,20 @@ Stylesheet[0,70]
 
 ```
 @font-feature-values fancy {
-@styleset {
-MULTI-def2: 2 6;
-multi-def2: 3 4 5;
-}
+  @styleset {
+    MULTI-def2: 2 6;
+    multi-def2: 3 4 5;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@font-feature-values fancy{@styleset{MULTI-def2:2 6;multi-def2:3 4 5}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @font-feature-values fancy{@styleset{MULTI-def2:2 6;multi-def2:3 4 5}}

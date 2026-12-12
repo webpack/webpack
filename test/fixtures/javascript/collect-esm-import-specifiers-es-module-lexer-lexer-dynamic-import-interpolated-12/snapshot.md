@@ -29,3 +29,9 @@ import(`a${b / c}d`);
 ```
 import(`a${b/c}d`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`a${ b/c }d`)
+```

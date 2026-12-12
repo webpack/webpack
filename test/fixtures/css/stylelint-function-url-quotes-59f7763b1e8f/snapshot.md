@@ -23,7 +23,7 @@ Stylesheet[0,56]
 
 ```
 a {
-background: url('foo.svg' crossorigin(anonymous));
+  background: url('foo.svg' crossorigin(anonymous));
 }
 ```
 
@@ -31,4 +31,10 @@ background: url('foo.svg' crossorigin(anonymous));
 
 ```
 a{background:url("foo.svg" crossorigin(anonymous))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: url('foo.svg' crossorigin(anonymous)); }
 ```

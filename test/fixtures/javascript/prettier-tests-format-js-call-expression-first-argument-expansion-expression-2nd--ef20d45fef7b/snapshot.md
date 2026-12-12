@@ -47,19 +47,54 @@ Program[0,345] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-call(function() {
-return 1;
-}, 200000000000n * askTrovenaBeenaDependsRowans);
-call(function() {
-return 1;
-}, 200000000000n * askTrovenaBeenaDependsRowans / glimseGlyphsHazardNoopsTieTie);
-call(function() {
-return 1;
-}, askTrovenaBeenaDependsRowans = glimseGlyphsHazardNoopsTieTie = 200000000000n);
+call(
+  function() {
+    return 1;
+  },
+  200000000000n * askTrovenaBeenaDependsRowans
+);
+call(
+  function() {
+    return 1;
+  },
+  200000000000n * askTrovenaBeenaDependsRowans / glimseGlyphsHazardNoopsTieTie
+);
+call(
+  function() {
+    return 1;
+  },
+  askTrovenaBeenaDependsRowans = glimseGlyphsHazardNoopsTieTie = 200000000000n
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 call(function(){return 1},200000000000n*askTrovenaBeenaDependsRowans);call(function(){return 1},200000000000n*askTrovenaBeenaDependsRowans/glimseGlyphsHazardNoopsTieTie);call(function(){return 1},askTrovenaBeenaDependsRowans=glimseGlyphsHazardNoopsTieTie=200000000000n);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+call(
+  function() {
+    return 1;
+  },
+  200_000_000_000n * askTrovenaBeenaDependsRowans
+);
+
+call(
+  function() {
+    return 1;
+  },
+  200_000_000_000n * askTrovenaBeenaDependsRowans / glimseGlyphsHazardNoopsTieTie
+);
+
+call(
+  function() {
+    return 1;
+  },
+  askTrovenaBeenaDependsRowans = glimseGlyphsHazardNoopsTieTie = 200_000_000_000n
+);
+
 ```

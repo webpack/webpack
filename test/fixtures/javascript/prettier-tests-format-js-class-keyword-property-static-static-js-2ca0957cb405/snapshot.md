@@ -33,12 +33,12 @@ Program[0,85] sourceType="module"
 
 ```
 class A {
-static static;
-foo() {}
+  static static;
+  foo() {}
 }
 class B {
-static static=1;
-foo() {}
+  static static=1;
+  foo() {}
 }
 ```
 
@@ -46,4 +46,19 @@ foo() {}
 
 ```
 class A{static static;foo(){}}class B{static static=1;foo(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  static static;
+  foo() {}
+}
+
+class B {
+  static static = 1;
+  foo() {}
+}
+
 ```

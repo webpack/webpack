@@ -19,7 +19,7 @@ Stylesheet[0,53]
 
 ```
 a {
--webkit-animation-timing-function: ease-in-out;
+  -webkit-animation-timing-function: ease-in-out;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-webkit-animation-timing-function:ease-in-out}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-animation-timing-function: ease-in-out; }
 ```

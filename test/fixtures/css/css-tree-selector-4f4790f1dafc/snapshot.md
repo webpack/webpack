@@ -24,11 +24,17 @@ Stylesheet[0,26]
 
 ```
 :unknown(1 + 2) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:unknown(1 + 2){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :unknown(1 + 2){color:red}

@@ -7,7 +7,7 @@ text[0,1] attr[7,26|28,88|27,28|88,89]" open[1,90|2,6] text[90,96] close[96,103|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,605]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -60,18 +60,26 @@ warning[1,90]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<span long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+<span
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+>
 text
 </span>
-<span long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"></span>
-<span  class="a">text</span>
-<span long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+<span
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+></span>
+<span class="a">text</span>
+<span
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+>
 text
 </span>
-<span  class="a">text</span><span long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+<span class="a">text</span><span
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+>
 text
 </span>
-<span  class="a">text</span><span  class="a">text</span><span  class="a">text</span><span  class="a">text</span><span  class="a">text</span>
+<span class="a">text</span><span class="a">text</span><span class="a">text</span><span class="a">text</span><span class="a">text</span>
 
 ```
 
@@ -90,5 +98,24 @@ text
 text
 </span>
 <span class=a>text</span><span class=a>text</span><span class=a>text</span><span class=a>text</span><span class=a>text</span>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+<span long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+text
+</span>
+<span long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"></span>
+<span  class="a">text</span>
+<span long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+text
+</span>
+<span  class="a">text</span><span long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+text
+</span>
+<span  class="a">text</span><span  class="a">text</span><span  class="a">text</span><span  class="a">text</span><span  class="a">text</span>
 
 ```

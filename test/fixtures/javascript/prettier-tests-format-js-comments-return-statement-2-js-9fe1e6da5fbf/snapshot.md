@@ -146,20 +146,30 @@ Program[0,983] sourceType="module"
 
 ```
 function foo() {
-return a, b;
-return a, b;
-return a, b;
-return a, b;
-return a, b;
-return a = b;
-return a = b;
-throw a, b;
-throw a = b;
+  return a, b;
+  return a, b;
+  return a, b;
+  return a, b;
+  return a, b;
+  return a = b;
+  return a = b;
+  throw a, b;
+  throw a = b;
 }
 function transitionedFromBleepToBloop() {
-return !!(thing != null && (thing.foo && thing.foo.bar === "bloop") && (thing.foo && thing.foo.bar === "bleep"));
-return Boolean(thing != null && (thing.foo && thing.foo.bar === "bloop") && (thing.foo && thing.foo.bar === "bleep"));
-return foo(thing != null && (thing.foo && thing.foo.bar === "bloop") && (thing.foo && thing.foo.bar === "bleep"));
+  return !!(
+      thing != null && (thing.foo && thing.foo.bar === "bloop") && (
+        thing.foo && thing.foo.bar === "bleep"
+      )
+    );
+  return Boolean(
+    thing != null && (thing.foo && thing.foo.bar === "bloop") &&
+      (thing.foo && thing.foo.bar === "bleep")
+  );
+  return foo(
+    thing != null && (thing.foo && thing.foo.bar === "bloop") &&
+      (thing.foo && thing.foo.bar === "bleep")
+  );
 }
 ```
 
@@ -167,4 +177,71 @@ return foo(thing != null && (thing.foo && thing.foo.bar === "bloop") && (thing.f
 
 ```
 function foo(){return a,b;return a,b;return a,b;return a,b;return a,b;return a=b;return a=b;throw a,b;throw a=b}function transitionedFromBleepToBloop(){return!!(thing!=null&&(thing.foo&&thing.foo.bar==="bloop")&&(thing.foo&&thing.foo.bar==="bleep"));return Boolean(thing!=null&&(thing.foo&&thing.foo.bar==="bloop")&&(thing.foo&&thing.foo.bar==="bleep"));return foo(thing!=null&&(thing.foo&&thing.foo.bar==="bloop")&&(thing.foo&&thing.foo.bar==="bleep"))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function foo() {
+  return ( // Comment
+    a, b
+  );
+  return (
+    // Comment
+    a, b
+  );
+  return /* Comment*/ (
+    a, b
+  );
+  return (/* Comment*/
+    a, b
+  );
+  return (
+    /* Comment*/
+    a, b
+  );
+
+  return ( // Comment
+    a = b
+  );
+  return (
+    // Comment
+    a = b
+  );
+
+  throw (
+    // Comment
+    a, b
+  );
+
+  throw (
+    // Comment
+    a = b
+  );
+}
+
+// #4032
+function transitionedFromBleepToBloop() {
+  return !!(
+    // Start with a bloop.
+    thing != null && (thing.foo && thing.foo.bar === 'bloop') &&
+    // End up with a bleep.
+    (thing.foo && thing.foo.bar === 'bleep')
+  );
+
+  return Boolean(
+    // Start with a bloop.
+    thing != null && (thing.foo && thing.foo.bar === 'bloop') &&
+    // End up with a bleep.
+    (thing.foo && thing.foo.bar === 'bleep')
+  );
+
+  return foo(
+    // Start with a bloop.
+    thing != null && (thing.foo && thing.foo.bar === 'bloop') &&
+    // End up with a bleep.
+    (thing.foo && thing.foo.bar === 'bleep')
+  );
+}
+
 ```

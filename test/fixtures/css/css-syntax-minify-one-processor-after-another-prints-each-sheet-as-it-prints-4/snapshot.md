@@ -32,13 +32,13 @@ Stylesheet[0,33]
 
 ```
 a {
-&:hover {
-b: c;
-}
+  &:hover {
+    b: c;
+  }
 }d {
-e: f;
+  e: f;
 }a:hover {
-b: c;
+  b: c;
 }
 ```
 
@@ -52,4 +52,10 @@ a{&:hover{b:c}}d{e:f}a:hover{b:c}
 
 ```
 d{e:f}a:hover{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{&:hover{b:c}}d{e:f}a:hover{b:c}
 ```

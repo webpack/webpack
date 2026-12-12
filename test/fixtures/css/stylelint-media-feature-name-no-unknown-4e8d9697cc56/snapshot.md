@@ -18,6 +18,11 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (--viewport-medium) {
-}
+@media (--viewport-medium) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (--viewport-medium) { }
 ```

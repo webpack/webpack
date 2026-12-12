@@ -34,7 +34,7 @@ Stylesheet[0,46]
 
 ```
 a {
-color: rgb(from red r g b/calc(alpha * 0.5));
+  color: rgb(from red r g b/calc(alpha * 0.5));
 }
 ```
 
@@ -42,4 +42,10 @@ color: rgb(from red r g b/calc(alpha * 0.5));
 
 ```
 a{color:#ff000080}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(from red r g b/calc(alpha * 0.5))}
 ```

@@ -26,8 +26,8 @@ Program[0,52] sourceType="module"
 ```
 "use strict";
 export function foo() {
-"use strict";
-g();
+  "use strict";
+  g();
 }
 ```
 
@@ -41,4 +41,10 @@ g();
 
 ```
 export function foo(){g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";export function foo(){"use strict";g()}
 ```

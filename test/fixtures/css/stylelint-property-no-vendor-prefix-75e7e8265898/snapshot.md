@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 a {
--moz-background-size: cover;
+  -moz-background-size: cover;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-moz-background-size:cover}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -moz-background-size: cover; }
 ```

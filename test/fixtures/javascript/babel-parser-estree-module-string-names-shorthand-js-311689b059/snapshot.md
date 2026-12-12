@@ -26,3 +26,10 @@ export { "foo" } from "module-a";
 ```
 export{"foo"}from"module-a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { "foo" } from "module-a";
+
+```

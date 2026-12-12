@@ -24,12 +24,19 @@ warning[6,7]:newline-in-string
 
 ```
 a {
-b: "x
+  b: "x
 ;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{b:"x
+}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{b:"x

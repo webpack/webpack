@@ -28,9 +28,9 @@ Stylesheet[0,75]
 
 ```
 @mixin --foo() {
-@supports (text-wrap: pretty) {
-text-wrap: pretty;
-}
+  @supports (text-wrap: pretty) {
+    text-wrap: pretty;
+  }
 }
 ```
 
@@ -38,4 +38,14 @@ text-wrap: pretty;
 
 ```
 @mixin --foo(){@supports(text-wrap:pretty){text-wrap:pretty}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@mixin --foo() {
+	@supports (text-wrap: pretty) {
+		text-wrap: pretty;
+	}
+}
 ```

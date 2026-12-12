@@ -20,8 +20,8 @@ Stylesheet[0,86]
 
 ```
 s {
-p0: v0;
-p1: v1;
+  p0: v0;
+  p1: v1;
 }
 ```
 
@@ -29,4 +29,10 @@ p1: v1;
 
 ```
 s{p0:v0;p1:v1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+s/*test*/{/*test*/p0/*test*/:/*test*/v0/*test*/;/*test*/p1/*test*/:/*test*/v1/*test*/}
 ```

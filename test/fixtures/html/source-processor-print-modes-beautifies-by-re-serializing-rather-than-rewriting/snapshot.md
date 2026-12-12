@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] attr[20,22|23,24] attr[25,30|32,33|31,32|33,34]"
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,96]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -37,4 +37,10 @@ Document[0,0]
 
 ```
 <!doctype html><div id=a class=x><p>hi <b>there</b><ul><li>one<li>two</ul></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><div id=a class="x"><!-- c --><p>hi <b>there</b></p><ul><li>one<li>two</ul></div>
 ```

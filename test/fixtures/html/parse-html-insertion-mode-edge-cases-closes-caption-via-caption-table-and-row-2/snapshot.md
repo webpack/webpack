@@ -7,7 +7,7 @@ open[0,7|1,6] open[7,16|8,15] text[16,17] open[17,21|18,20] open[21,25|22,24] te
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,34]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -33,6 +33,12 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+<table><caption>a<tr><td>b</table>
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 <table><caption>a<tr><td>b</table>

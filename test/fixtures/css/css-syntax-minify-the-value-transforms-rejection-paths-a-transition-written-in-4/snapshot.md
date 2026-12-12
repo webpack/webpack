@@ -20,7 +20,7 @@ Stylesheet[0,21]
 
 ```
 a {
-transition: ease 2s;
+  transition: ease 2s;
 }
 ```
 
@@ -28,4 +28,10 @@ transition: ease 2s;
 
 ```
 a{transition:2s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:ease 2s}
 ```

@@ -25,3 +25,10 @@ var x = /[\uD834\uDF06-\uD834\uDF08a-z]/u;
 ```
 var x=/[\uD834\uDF06-\uD834\uDF08a-z]/u;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = /[\uD834\uDF06-\uD834\uDF08a-z]/u
+
+```

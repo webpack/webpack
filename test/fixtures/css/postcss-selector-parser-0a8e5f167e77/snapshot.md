@@ -21,7 +21,7 @@ Stylesheet[0,40]
 
 ```
 [href=test] {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 [href=test]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[href/* wow */=/* wow */test]{color:red}
 ```

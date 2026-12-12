@@ -24,7 +24,7 @@ Stylesheet[0,21]
 
 ```
 h1+ h2 >h3 {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,4 +32,10 @@ color: red;
 
 ```
 h1+h2>h3{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h1+ h2 >h3{color:red}
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,23]
 
 ```
 a {
---x: 1px  /*!k*/  2px;
+  --x: 1px  /*!k*/  2px;
 }
 ```
 
@@ -29,4 +29,10 @@ a {
 
 ```
 a{--x:1px /*!k*/ 2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:1px  /*!k*/  2px}
 ```

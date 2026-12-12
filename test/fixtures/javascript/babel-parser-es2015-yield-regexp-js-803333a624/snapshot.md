@@ -34,14 +34,14 @@ Program[0,102] sourceType="module"
 
 ```
 function* f1() {
-yield / 1 /g;
-yield;
-/ 1 /g;
+  yield / 1 /g;
+  yield;
+  / 1 /g;
 }
 function* f2() {
-yield /=2 /i;
-yield;
-/=2 /i;
+  yield /=2 /i;
+  yield;
+  /=2 /i;
 }
 ```
 
@@ -49,4 +49,20 @@ yield;
 
 ```
 function*f1(){yield/ 1 /g;yield;/ 1 /g}function*f2(){yield/=2 /i;yield;/=2 /i}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function *f1() {
+  yield / 1 /g
+  yield
+  / 1 /g
+}
+function *f2() {
+  yield /=2 /i
+  yield
+  /=2 /i
+}
+
 ```

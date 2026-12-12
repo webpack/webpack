@@ -19,7 +19,7 @@ Stylesheet[0,21]
 
 ```
 a {
-height: 99vmIn;
+  height: 99vmIn;
 }
 ```
 
@@ -27,4 +27,10 @@ height: 99vmIn;
 
 ```
 a{height:99vmin}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: 99vmIn; }
 ```

@@ -22,8 +22,8 @@ Stylesheet[0,48]
 
 ```
 .a {
-padding: 1px;
-padding: env(safe-area-inset-top);
+  padding: 1px;
+  padding: env(safe-area-inset-top);
 }
 ```
 
@@ -37,4 +37,10 @@ padding: env(safe-area-inset-top);
 
 ```
 .a{padding:env(safe-area-inset-top)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{padding:1px;padding:env(safe-area-inset-top)}
 ```

@@ -21,6 +21,11 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media screen (feature:1) {
-}
+@media screen (feature:1) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen (feature:1){}
 ```

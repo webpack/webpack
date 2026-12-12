@@ -19,7 +19,7 @@ Stylesheet[0,13]
 
 ```
 a {
-b: # fff;
+  b: # fff;
 }
 ```
 
@@ -27,4 +27,10 @@ b: # fff;
 
 ```
 a{b:# fff}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:#/**/fff}
 ```

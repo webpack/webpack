@@ -60,17 +60,17 @@ warning[187,188]:newline-in-string warning[191,192]:newline-in-string warning[23
 
 ```
 .t1::before {
-content: "tes
+  content: "tes
  t";
  color: red;
 }.t2::after {
-content: "x\"
+  content: "x\"
 ;
 }.t3 {
-background: url("
+  background: url("
 );
 }.ok {
-color: green;
+  color: green;
 }
 ```
 
@@ -82,4 +82,26 @@ t";
 color:red}.t2:after{content:"x\"
 }.t3{background:url("
 )}.ok{color:green}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* A newline ends a string as a bad-string token, so each declaration below is
+   invalid and an engine drops it. Collapsing that newline would revive it. */
+
+.t1::before {
+	content: "tes
+t";
+	color: red;
+}
+
+.t2::after { content: "x\"
+}
+
+.t3 { background: url("
+) }
+
+.ok { color: green; }
+
 ```

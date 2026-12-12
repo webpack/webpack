@@ -56,3 +56,22 @@ Document[0,334]
 ```
 <svg height="120" width="120" xmlns="http://www.w3.org/2000/svg"><style>.test{color:blue}#test{color:red}</style><rect height="100" width="100" x="10" y="10" class="test"/><rect height="100" width="100" x="10" y="10" id="test"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .test {
+            color: blue;
+        }
+        #test {
+            color: red;
+        }
+
+    </style>
+    <rect class="test" x="10" y="10" width="100" height="100"/>
+    <rect class="" id="test" x="10" y="10" width="100" height="100"/>
+</svg>
+
+```

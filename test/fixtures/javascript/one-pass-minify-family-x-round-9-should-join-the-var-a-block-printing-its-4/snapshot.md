@@ -37,12 +37,12 @@ Program[0,59] sourceType="module"
 
 ```
 function f() {
-var a = g();
-{
-var b = h(a);
-k(b);
-}
-return [ a, b ];
+  var a = g();
+  {
+    var b = h(a);
+    k(b);
+  }
+  return [a, b];
 }
 ```
 
@@ -50,4 +50,10 @@ return [ a, b ];
 
 ```
 function f(){var a=g();{var b=h(a);k(b)}return[a,b]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var a=g();/* c */{var b=h(a);k(b)}return[a,b]}
 ```

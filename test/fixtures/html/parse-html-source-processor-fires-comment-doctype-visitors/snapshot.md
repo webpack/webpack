@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] comment[15,23|19,20|15,19]<!-- open[23,26|24,25]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,31]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Comment[15,23] value="c"
   childNodes[2]: Element[0,0] name="html"

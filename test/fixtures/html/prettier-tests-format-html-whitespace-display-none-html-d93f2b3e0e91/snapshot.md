@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] attr[21,26|28,42|27,28|42,43]" open[15,44|16,20]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,156]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[15,156] name="html" name[16,20] content[44,156] startTag[15,44]
     attributes: Attribute[21,43] name="class" value="no-js mY-ClAsS" name[21,26] value[28,42]
@@ -35,4 +35,11 @@ Document[0,0]
 ```
 <!doctype html><html class="no-js mY-ClAsS"><head><meta charset=utf-8><title>My tITlE</title><meta name=description content="My CoNtEnT"></head><body>
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><HTML CLASS="no-js mY-ClAsS"><HEAD><META CHARSET="utf-8"><TITLE>My tITlE</TITLE><META NAME="description" content="My CoNtEnT"></HEAD></HTML>
+
 ```

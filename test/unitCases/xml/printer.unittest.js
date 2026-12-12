@@ -1417,7 +1417,7 @@ describe("SourceProcessor — SVG minification", () => {
 		).toBe(source);
 		expect(
 			processor.process(source, { ...options, mode: "beautify" }).code
-		).toBe(source);
+		).toMatchSnapshot();
 	});
 
 	it("should retain prefixes in kept comments and scan long text without repeated suffix searches", () => {
@@ -1509,7 +1509,7 @@ describe("SourceProcessor — SVG minification", () => {
 		).toMatchSnapshot();
 		expect(
 			processor.process(source, { ...options, mode: "beautify" }).code
-		).toBe(source);
+		).toMatchSnapshot();
 	});
 
 	it("should preserve attributes and namespace bindings declared by the DTD", () => {

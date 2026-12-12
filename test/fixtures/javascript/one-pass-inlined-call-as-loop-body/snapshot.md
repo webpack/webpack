@@ -30,11 +30,11 @@ Program[0,189] sourceType="module"
 
 ```
 function f(a) {
-function k() {
-return a;
-}
-for (;;) k();
-g();
+  function k() {
+    return a;
+  }
+  for (;;) k();
+  g();
 }
 ```
 
@@ -48,4 +48,19 @@ function f(a){function k(){return a}for(;;)k();g()}
 
 ```
 function f(a){for(;;);g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// An inlined call to an unread pure value prints nothing, so a loop body
+// that held it becomes the empty statement.
+function f(a) {
+	function k() {
+		return a;
+	}
+	for (;;) k();
+	g();
+}
+
 ```

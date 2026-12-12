@@ -62,19 +62,19 @@ Stylesheet[0,495]
 ```
 div span[foo="bar short\
 short"] {
-color: red;
+  color: red;
 }div span[foo="bar long long long\
 long long long long long long long long long long long long"] {
-color: red;
+  color: red;
 }div {
-& span[foo="bar short\
+  & span[foo="bar short\
 short"] {
-color: red;
-}
-& span[foo="bar long long long\
+    color: red;
+  }
+  & span[foo="bar long long long\
 long long long long long long long long long long long long"] {
-color: red;
-}
+    color: red;
+  }
 }
 ```
 
@@ -86,4 +86,33 @@ long long long long long long long long long long long long"],div span[foo="bar 
 short"]{color:red}div{& span[foo="bar long long long\
 long long long long long long long long long long long long"],& span[foo="bar short\
 short"]{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div span[foo="bar short\
+short"] {
+  color: red;
+}
+
+/* Should not break before `span`, since it doesn't reach printWidth */
+div span[foo="bar long long long\
+long long long long long long long long long long long long"] {
+  color: red;
+}
+
+div {
+  & span[foo="bar short\
+short"] {
+    color: red;
+  }
+
+  /* Should not break before `span`, since it doesn't reach printWidth */
+  & span[foo="bar long long long\
+long long long long long long long long long long long long"] {
+    color: red;
+  }
+}
+
 ```

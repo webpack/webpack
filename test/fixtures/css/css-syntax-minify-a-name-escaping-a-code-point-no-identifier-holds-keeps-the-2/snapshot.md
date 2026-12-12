@@ -21,12 +21,18 @@ Stylesheet[0,31]
 
 ```
 a {
---a\1 b: 1;
-color: var(--a\1 b);
+  --a\1 b: 1;
+  color: var(--a\1 b);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--a\1 b:1;color:var(--a\1 b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--a\1 b:1;color:var(--a\1 b)}

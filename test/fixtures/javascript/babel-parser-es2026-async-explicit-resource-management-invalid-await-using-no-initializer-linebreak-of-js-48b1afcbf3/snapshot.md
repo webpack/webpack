@@ -22,8 +22,8 @@ Program[0,44] sourceType="module"
 
 ```
 async function f() {
-await using x;
-of;
+  await using x;
+  of;
 }
 ```
 
@@ -31,4 +31,14 @@ of;
 
 ```
 async function f(){await using x;of}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  await using x
+  of
+}
+
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 a {
-gap: 1rem 1rem;
+  gap: 1rem 1rem;
 }
 ```
 
@@ -29,4 +29,10 @@ gap: 1rem 1rem;
 
 ```
 a{gap:1rem}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { gap: 1rem 1rem; }
 ```

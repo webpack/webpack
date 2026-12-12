@@ -99,33 +99,32 @@ Stylesheet[275,1039]
 ```
 /*! the first statement of a layer is where it sits in the cascade, so a later
    copy of it never stands in for it */@\6c ayer first;.t01 {
-color: red;
+  color: red;
 }@\6c ayer first;/*! a keyframe selector is read under the rule it is written in */@\6b eyframes t02 {
-from {
-opacity: 0;
-}
-to {
-opacity: 1;
-}
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }/*! a media feature in the prelude is read as a range */@\6d edia (min-width: 1px) {
-.t03 {
-color: red;
-}
+  .t03 {
+    color: red;
+  }
 }/*! a condition whose block is empty paints nothing */.t04 {
-color: red;
-}@\73 upports (color: red) {
-}/*! ...but each anonymous layer is a layer of its own, so the pair stands */@\6c ayer {
-.t05 {
-color: red;
-}
+  color: red;
+}@\73 upports (color: red) {}/*! ...but each anonymous layer is a layer of its own, so the pair stands */@\6c ayer {
+  .t05 {
+    color: red;
+  }
 }@\6c ayer {
-.t05 {
-color: blue;
-}
+  .t05 {
+    color: blue;
+  }
 }/*! a name no table names takes no branch */@\75 nknown-rule (color: red) {
-.t06 {
-color: red;
-}
+  .t06 {
+    color: red;
+  }
 }
 ```
 
@@ -141,4 +140,37 @@ color: red;
 ```
 /*! the first statement of a layer is where it sits in the cascade, so a later
    copy of it never stands in for it */@layer first;.t01{color:red}@layer first;/*! a keyframe selector is read under the rule it is written in */@keyframes t02{0%{opacity:0}to{opacity:1}}/*! a media feature in the prelude is read as a range */@media (min-width:1px){.t03{color:red}}/*! a condition whose block is empty paints nothing */.t04{color:red}/*! ...but each anonymous layer is a layer of its own, so the pair stands */@layer{.t05{color:red}}@layer{.t05{color:blue}}/*! a name no table names takes no branch */@unknown-rule (color:red){.t06{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* An at-keyword may be written with CSS escapes, and `@\6c ayer` is then the
+   same name as `@layer` — the tokenizer resolves the escape before anything
+   reads the name. Each case below spells one that way and asks for the
+   transform the plain spelling already gets. */
+
+/*! the first statement of a layer is where it sits in the cascade, so a later
+   copy of it never stands in for it */
+@\6c ayer first;
+.t01 { color: red }
+@\6c ayer first;
+
+/*! a keyframe selector is read under the rule it is written in */
+@\6b eyframes t02 { from { opacity: 0 } to { opacity: 1 } }
+
+/*! a media feature in the prelude is read as a range */
+@\6d edia (min-width: 1px) { .t03 { color: red } }
+
+/*! a condition whose block is empty paints nothing */
+.t04 { color: red }
+@\73 upports (color: red) {}
+
+/*! ...but each anonymous layer is a layer of its own, so the pair stands */
+@\6c ayer { .t05 { color: red } }
+@\6c ayer { .t05 { color: blue } }
+
+/*! a name no table names takes no branch */
+@\75 nknown-rule (color: red) { .t06 { color: red } }
+
 ```

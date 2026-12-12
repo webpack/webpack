@@ -19,11 +19,17 @@ Stylesheet[0,15]
 
 ```
 a {
-p: exp(1turn);
+  p: exp(1turn);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:exp(1turn)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:exp(1turn)}

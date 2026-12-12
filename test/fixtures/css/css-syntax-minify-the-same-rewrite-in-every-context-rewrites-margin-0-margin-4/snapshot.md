@@ -32,11 +32,11 @@ Stylesheet[0,84]
 
 ```
 @container card (width>=400px) {
-.a {
-margin: 0;
-margin-inline-start: 2px;
-margin-left: 3px;
-}
+  .a {
+    margin: 0;
+    margin-inline-start: 2px;
+    margin-left: 3px;
+  }
 }
 ```
 
@@ -47,6 +47,12 @@ margin-left: 3px;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@container card (width>=400px){.a{margin:0;margin-inline-start:2px;margin-left:3px}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @container card (width>=400px){.a{margin:0;margin-inline-start:2px;margin-left:3px}}

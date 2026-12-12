@@ -24,10 +24,10 @@ Program[0,32] sourceType="module"
 
 ```
 function* g() {
-yield;
-{
-a: 1;
-}
+  yield;
+  {
+    a: 1;
+  }
 }
 ```
 
@@ -35,4 +35,11 @@ a: 1;
 
 ```
 function*g(){yield;{a:1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* g() { yield
+{ a: 1 } }
 ```

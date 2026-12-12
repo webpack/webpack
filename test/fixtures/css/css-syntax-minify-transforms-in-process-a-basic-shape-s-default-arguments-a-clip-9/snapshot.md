@@ -29,7 +29,7 @@ Stylesheet[0,37]
 
 ```
 a {
-clip-path: inset(1px round 0 0 0 0);
+  clip-path: inset(1px round 0 0 0 0);
 }
 ```
 
@@ -37,4 +37,10 @@ clip-path: inset(1px round 0 0 0 0);
 
 ```
 a{clip-path:inset(1px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:inset(1px round 0 0 0 0)}
 ```

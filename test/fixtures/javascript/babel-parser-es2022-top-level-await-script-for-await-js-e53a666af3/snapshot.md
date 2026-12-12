@@ -27,3 +27,9 @@ for await (const a of b) ;
 ```
 for await(const a of b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for await (const a of b);
+```

@@ -85,20 +85,24 @@ Program[0,247] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var g = function() {
-console.log("g");
-return 0;
-};
-var f = function(v) {
-console.log("f", v);
-};
-(function(b) {
-var m = 0, n;
-if (m = g()) {
-if (n = b) f(1); else f(2);
-} else f(2);
-console.log("m", m);
-})(Math.random() < 2);
+var g =
+  function() {
+    console.log("g");
+    return 0;
+  };
+var f =
+  function(v) {
+    console.log("f", v);
+  };
+(
+  function(b) {
+    var m = 0, n;
+    if (m = g()) {
+      if (n = b) f(1); else f(2);
+    } else f(2);
+    console.log("m", m);
+  }
+)(Math.random() < 2);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -111,4 +115,26 @@ var g=function(){console.log("g");return 0};var f=function(v){console.log("f",v)
 
 ```
 var g=function(){return console.log("g"),0},f=function(n){console.log("f",n)};!function(n){var o=0,e;(o=g())&&(e=n)?f(1):f(2),console.log("m",o)}(Math.random()<2);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var g = function () {
+	console.log("g");
+	return 0;
+};
+var f = function (v) {
+	console.log("f", v);
+};
+(function (b) {
+	var m = 0,
+		n;
+	if ((m = g())) {
+		if ((n = b)) f(1);
+		else f(2);
+	} else f(2);
+	console.log("m", m);
+})(Math.random() < 2);
+
 ```

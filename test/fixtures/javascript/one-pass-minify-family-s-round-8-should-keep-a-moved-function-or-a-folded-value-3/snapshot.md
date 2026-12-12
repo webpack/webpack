@@ -35,12 +35,18 @@ Program[0,44] sourceType="module"
 
 ```
 function g(a, b) {
-var r = a ? b : 1;
-return {k: r}.k * 2;
+  var r = a ? b : 1;
+  return { k: r }.k * 2;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function g(a,b){var r=a?b:1;return{k:r}.k*2}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function g(a,b){var r=a?b:1;return{k:r}.k*2}

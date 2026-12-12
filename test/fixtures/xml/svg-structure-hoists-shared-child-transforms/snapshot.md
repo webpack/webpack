@@ -51,3 +51,13 @@ Document[0,261]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g transform="rotate(45) scale(2)"><path d="M0 0h1"/><circle r="1"/></g><g opacity=".5" transform="translate(1)"><path d="M0 0h1"/><path d="M0 0h2"/></g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+<g transform="rotate(45)"><path transform="scale(2)" d="M0 0h1"/><circle transform="scale(2)" r="1"/></g>
+<g opacity=".5"><path transform="translate(1)" d="M0 0h1"/><path transform="translate(1)" d="M0 0h2"/></g>
+</svg>
+
+```

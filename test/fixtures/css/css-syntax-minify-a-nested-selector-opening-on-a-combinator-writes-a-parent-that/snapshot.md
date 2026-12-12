@@ -23,9 +23,9 @@ Stylesheet[0,14]
 
 ```
 a,e {
->b {
-top: 0;
-}
+  >b {
+    top: 0;
+  }
 }
 ```
 
@@ -39,4 +39,10 @@ a,e{>b{top:0}}
 
 ```
 :is(a,e)>b{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a,e{>b{top:0}}
 ```

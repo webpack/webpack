@@ -26,11 +26,17 @@ Program[0,25] sourceType="module"
 
 ```
 let a;
-({b: a = 0} = {});
+({ b: a = 0 } = {});
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 let a;({b:a=0}={});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; ({b: a = 0} = {});
 ```

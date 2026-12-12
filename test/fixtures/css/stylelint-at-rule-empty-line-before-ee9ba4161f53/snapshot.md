@@ -27,3 +27,11 @@ Stylesheet[0,33]
 ```
 @import "x.css";@import "y.css";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import 'x.css';
+
+@import 'y.css'
+```

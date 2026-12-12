@@ -26,9 +26,8 @@ Stylesheet[0,49]
 ## prints {"mode":"beautify"}: code
 
 ```
-@KEYFRAMES foo {
-}a {
-animation: foo 2s linear;
+@KEYFRAMES foo {}a {
+  animation: foo 2s linear;
 }
 ```
 
@@ -36,4 +35,10 @@ animation: foo 2s linear;
 
 ```
 @keyframes foo{}a{animation:foo 2s linear}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@KEYFRAMES foo {} a { animation: foo 2s linear; }
 ```

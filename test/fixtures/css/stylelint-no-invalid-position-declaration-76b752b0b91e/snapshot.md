@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 @layer {
-color: red;
+  color: red;
 }
 ```
 
@@ -26,4 +26,10 @@ color: red;
 
 ```
 @layer{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer { color: red; }
 ```

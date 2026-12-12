@@ -127,22 +127,28 @@ Program[0,605] sourceType="module"
 
 ```
 function missing(holder) {
-return typeof holder.value > "u";
+  return typeof holder.value > "u";
 }
 function present(holder) {
-return typeof holder.value < "u";
+  return typeof holder.value < "u";
 }
 function swapped(holder) {
-return [ "u" < typeof holder.value, "u" > typeof holder.value ];
+  return ["u" < typeof holder.value, "u" > typeof holder.value];
 }
 function paired(value) {
-return typeof value < "u" && value !== null;
+  return typeof value < "u" && value !== null;
 }
 function undeclared() {
-return [ typeof notDeclaredAnywhere > "u", "u" > typeof notDeclaredAnywhere ];
+  return [typeof notDeclaredAnywhere > "u", "u" > typeof notDeclaredAnywhere];
 }
-var holders = [ {}, {value: undefined}, {value: null}, {value: 0} ];
-console.log(holders.map(missing), holders.map(present), holders.map(swapped), [ undefined, null, 0 ].map(paired), undeclared());
+var holders = [{}, { value: undefined }, { value: null }, { value: 0 }];
+console.log(
+  holders.map(missing),
+  holders.map(present),
+  holders.map(swapped),
+  [undefined, null, 0].map(paired),
+  undeclared()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -161,4 +167,33 @@ function missing(holder){return holder.value===void 0}function present(holder){r
 
 ```
 function missing(e){return e.value===void 0}function present(e){return e.value!==void 0}function swapped(e){return[e.value===void 0,e.value!==void 0]}function paired(e){return e!=null}function undeclared(){return[typeof notDeclaredAnywhere>"u",typeof notDeclaredAnywhere<"u"]}var holders=[{},{value:void 0},{value:null},{value:0}];console.log(holders.map(missing),holders.map(present),holders.map(swapped),[void 0,null,0].map(paired),undeclared());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function missing(holder) {
+	return typeof holder.value > "u";
+}
+function present(holder) {
+	return typeof holder.value < "u";
+}
+function swapped(holder) {
+	return ["u" < typeof holder.value, "u" > typeof holder.value];
+}
+function paired(value) {
+	return typeof value < "u" && value !== null;
+}
+function undeclared() {
+	return [typeof notDeclaredAnywhere > "u", "u" > typeof notDeclaredAnywhere];
+}
+var holders = [{}, { value: undefined }, { value: null }, { value: 0 }];
+console.log(
+	holders.map(missing),
+	holders.map(present),
+	holders.map(swapped),
+	[undefined, null, 0].map(paired),
+	undeclared()
+);
+
 ```

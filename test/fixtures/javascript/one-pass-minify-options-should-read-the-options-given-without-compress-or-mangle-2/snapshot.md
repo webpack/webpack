@@ -36,3 +36,9 @@ var x=1;f(x);
 ```
 var x=1;f(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 1; f(x)
+```

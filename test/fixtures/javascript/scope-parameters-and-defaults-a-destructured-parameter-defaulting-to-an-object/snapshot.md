@@ -32,7 +32,7 @@ Program[0,43] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function f({a = 1, b = a} = {}, c = b) {}
+function f({ a = 1, b = a } = {}, c = b) {}
 ```
 
 ## prints {"mode":"minify"}: code

@@ -41,7 +41,7 @@ Program[0,60] sourceType="module"
 x = {} / 1;
 {}
 /re/;
-x = {a: /re/};
+x = { a: /re/ };
 a: /re/;
 a ? {} : /re/;
 ```
@@ -50,4 +50,10 @@ a ? {} : /re/;
 
 ```
 x={}/1;{}/re/;x={a:/re/};a:/re/;a?{}:/re/;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = {} / 1; {} /re/; x = { a: /re/ }; a: /re/; a ? {} : /re/
 ```

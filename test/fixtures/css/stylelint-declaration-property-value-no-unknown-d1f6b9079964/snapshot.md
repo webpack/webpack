@@ -30,7 +30,7 @@ Stylesheet[0,51]
 
 ```
 a {
-width: calc-size(auto, round(up, size, 1px));
+  width: calc-size(auto, round(up, size, 1px));
 }
 ```
 
@@ -38,4 +38,10 @@ width: calc-size(auto, round(up, size, 1px));
 
 ```
 a{width:calc-size(auto,round(up,size,1px))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: calc-size(auto, round(up, size, 1px)); }
 ```

@@ -23,9 +23,9 @@ Program[0,32] sourceType="module"
 
 ```
 switch (x) {
-case 1:
-let a;
-a;
+  case 1:
+  let a;
+  a;
 }
 ```
 
@@ -33,4 +33,10 @@ a;
 
 ```
 switch(x){case 1:let a;a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (x) { case 1: let a; a; }
 ```

@@ -26,3 +26,10 @@ fn(a, b);
 ```
 fn(a,b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+fn(a, b, /* comment 1 */) /* comment 2*/;
+
+```

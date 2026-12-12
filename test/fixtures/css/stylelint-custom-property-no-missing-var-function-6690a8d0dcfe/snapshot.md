@@ -25,7 +25,7 @@ Stylesheet[0,38]
 
 ```
 a {
-color: calc(var(--foo) + 100px);
+  color: calc(var(--foo) + 100px);
 }
 ```
 
@@ -33,4 +33,10 @@ color: calc(var(--foo) + 100px);
 
 ```
 a{color:calc(var(--foo) + 100px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: calc(var(--foo) + 100px); }
 ```

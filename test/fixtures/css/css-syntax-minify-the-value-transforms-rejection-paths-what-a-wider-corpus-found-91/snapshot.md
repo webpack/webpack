@@ -18,11 +18,17 @@ Stylesheet[0,21]
 
 ```
 a {
-opacity: .333333333;
+  opacity: .333333333;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{opacity:.333333333}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{opacity:.333333333}

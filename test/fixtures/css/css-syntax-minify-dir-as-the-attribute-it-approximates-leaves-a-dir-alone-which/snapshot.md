@@ -22,7 +22,7 @@ Stylesheet[0,22]
 
 ```
 a::dir(rtl) {
-color: red;
+  color: red;
 }
 ```
 
@@ -33,6 +33,12 @@ a::dir(rtl){color:red}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 80"]},"transforms":{"rewriteDirSelector":true}}: code
+
+```
+a::dir(rtl){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a::dir(rtl){color:red}

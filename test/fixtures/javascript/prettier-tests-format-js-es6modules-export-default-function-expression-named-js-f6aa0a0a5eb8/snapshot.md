@@ -25,3 +25,10 @@ export default (function f() {});
 ```
 export default(function f(){});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default (function f(){})
+
+```

@@ -26,9 +26,9 @@ Stylesheet[0,42]
 
 ```
 @supports not (opacity:00.5) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -36,4 +36,10 @@ color: red;
 
 ```
 @supports not (opacity:.5){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports not (opacity:00.5){a{color:red}}
 ```

@@ -42,21 +42,30 @@ Program[0,78] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-h();
-var A = 4;
-function h() {
-g();
-}
-function g() {
-console.log(A);
-}
-h();
-})();
+(
+  function() {
+    h();
+    var A = 4;
+    function h() {
+      g();
+    }
+    function g() {
+      console.log(A);
+    }
+    h();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){h();var A=4;function h(){g()}function g(){console.log(A)}h()})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){h();var A=4;function h(){g()}function g(){console.log(A)}h()})();
+
 ```

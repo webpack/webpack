@@ -21,11 +21,17 @@ Stylesheet[0,33]
 
 ```
 a {
-font-family: var(--x),"Foo Bar";
+  font-family: var(--x),"Foo Bar";
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-family:var(--x),"Foo Bar"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-family:var(--x),"Foo Bar"}

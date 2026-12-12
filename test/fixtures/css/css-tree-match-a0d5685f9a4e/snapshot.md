@@ -18,11 +18,17 @@ Stylesheet[0,10]
 
 ```
 a {
-p: unset;
+  p: unset;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:unset}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:unset}

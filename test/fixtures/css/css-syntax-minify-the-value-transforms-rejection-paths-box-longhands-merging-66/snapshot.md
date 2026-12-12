@@ -21,12 +21,18 @@ Stylesheet[0,43]
 
 ```
 a {
-transition: a.2s;
-transition-property: ease;
+  transition: a.2s;
+  transition-property: ease;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transition:a.2s;transition-property:ease}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transition:a.2s;transition-property:ease}

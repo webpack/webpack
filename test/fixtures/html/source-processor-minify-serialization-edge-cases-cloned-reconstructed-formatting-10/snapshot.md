@@ -7,7 +7,7 @@ open[0,7|1,6] open[7,11|8,10] text[11,12] end=12
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,12]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,4 +34,10 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,11]:unexpected-cell-in
 
 ```
 <table><td>x</table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><td>x
 ```

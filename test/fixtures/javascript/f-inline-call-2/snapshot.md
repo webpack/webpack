@@ -206,75 +206,79 @@ Program[0,825] sourceType="module"
 
 ```
 function a() {
-return function(v) {
-return function() {
-return v;
-};
-}("x")();
+  return function(v) {
+    return function() {
+      return v;
+    };
+  }("x")();
 }
 function b() {
-return function() {
-return function() {
-return function() {
-return 1;
-};
-}();
-}()();
+  return function() {
+    return function() {
+      return function() {
+        return 1;
+      };
+    }();
+  }()();
 }
 function c() {
-const A = 10, B = 5;
-function mod(x, y) {
-return (x % y + y) % y;
-}
-return mod(A, A + B);
+  const A = 10, B = 5;
+  function mod(x, y) {
+    return (x % y + y) % y;
+  }
+  return mod(A, A + B);
 }
 function d() {
-function inner(v) {
-function closure() {
-return v;
-}
-return function() {
-return closure();
-};
-}
-return inner("y");
+  function inner(v) {
+    function closure() {
+      return v;
+    }
+    return function() {
+      return closure();
+    };
+  }
+  return inner("y");
 }
 function e() {
-function t() {
-if (p) q();
-r();
-}
-function u() {
-return t();
-}
-u();
-x();
+  function t() {
+    if (p) q();
+    r();
+  }
+  function u() {
+    return t();
+  }
+  u();
+  x();
 }
 function f() {
-const s = (() => () => y)();
-return s();
+  const s = (() => () => y)();
+  return s();
 }
 function g() {
-const s = (() => a.b)();
-return s();
+  const s = (() => a.b)();
+  return s();
 }
 function h() {
-const s = (() => (k(), a.b))();
-return s();
+  const s = (() => (k(), a.b))();
+  return s();
 }
-const i = () => {
-(function() {
-if (p) q();
-r();
-})();
-};
-const j = () => {
-x();
-return function() {
-let v = p();
-r(v);
-}();
-};
+const i =
+  () => {
+    (
+      function() {
+        if (p) q();
+        r();
+      }
+    )();
+  };
+const j =
+  () => {
+    x();
+    return function() {
+      let v = p();
+      r(v);
+    }();
+  };
 ```
 
 ## prints {"mode":"minify"}: code
@@ -287,4 +291,20 @@ function a(){return function(v){return function(){return v}}("x")()}function b()
 
 ```
 function a(){return"x"}function b(){return 1}function c(){return 10}function d(){return function(){return"y"}}function e(){p&&q(),r(),x()}function f(){return(()=>y)()}function g(){return(0,a.b)()}function h(){return(k(),a.b)()}const i=()=>{p&&q(),r()},j=()=>{x(),r(p())};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() { return (function (v) { return function () { return v; }; })("x")(); }
+function b() { return function () { return function () { return function () { return 1; }; }(); }()(); }
+function c() { const A = 10, B = 5; function mod(x, y) { return ((x % y) + y) % y; } return mod(A, A + B); }
+function d() { function inner(v) { function closure() { return v; } return function () { return closure(); }; } return inner("y"); }
+function e() { function t() { if (p) q(); r(); } function u() { return t(); } u(); x(); }
+function f() { const s = (() => () => y)(); return s(); }
+function g() { const s = (() => a.b)(); return s(); }
+function h() { const s = (() => (k(), a.b))(); return s(); }
+const i = () => { (function () { if (p) q(); r(); })(); };
+const j = () => { x(); return function () { let v = p(); r(v); }(); };
+
 ```

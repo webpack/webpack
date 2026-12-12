@@ -19,7 +19,7 @@ Program[0,16] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-typeof {a: 1};
+typeof { a: 1 };
 ```
 
 ## prints {"mode":"minify"}: code

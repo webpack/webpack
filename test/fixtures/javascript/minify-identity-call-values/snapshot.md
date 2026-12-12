@@ -171,31 +171,44 @@ Program[0,709] sourceType="module"
 
 ```
 var log = [];
-(function() {
-function debugCast(value, type) {
-return value;
-}
-function read(target) {
-let cast = debugCast(target);
-return cast.a + cast.b;
-}
-function member(target) {
-return debugCast(target).c + debugCast(target.inner).d;
-}
-function sum(a, b) {
-return debugCast(a + b);
-}
-function assigned(target) {
-var cast;
-cast = debugCast(target, 1);
-return cast.a;
-}
-var named = debugCast(function() {});
-var fromThis = {value: 7, get: function() {
-return debugCast(this).value;
-}};
-log.push(read({a: 1, b: 2}), member({c: 3, inner: {d: 4}}), sum(5, 6), assigned({a: 8}), named.name, fromThis.get());
-})();
+(
+  function() {
+    function debugCast(value, type) {
+      return value;
+    }
+    function read(target) {
+      let cast = debugCast(target);
+      return cast.a + cast.b;
+    }
+    function member(target) {
+      return debugCast(target).c + debugCast(target.inner).d;
+    }
+    function sum(a, b) {
+      return debugCast(a + b);
+    }
+    function assigned(target) {
+      var cast;
+      cast = debugCast(target, 1);
+      return cast.a;
+    }
+    var named = debugCast(function() {});
+    var fromThis =
+      {
+        value: 7,
+        get: function() {
+          return debugCast(this).value;
+        }
+      };
+    log.push(
+      read({ a: 1, b: 2 }),
+      member({ c: 3, inner: { d: 4 } }),
+      sum(5, 6),
+      assigned({ a: 8 }),
+      named.name,
+      fromThis.get()
+    );
+  }
+)();
 console.log(log.join(","));
 ```
 
@@ -215,4 +228,47 @@ var log=[];!function(){function debugCast(value,type){return value}var named=deb
 
 ```
 var log=[];!function(){function debugCast(value,type){return value}var named=debugCast(function(){});log.push(function(){let cast={a:1,b:2};return cast.a+cast.b}(),function(target){return target.c+target.inner.d}({c:3,inner:{d:4}}),11,{a:8}.a,named.name,{value:7,get:function(){return this.value}}.get())}(),console.log(log.join(`,`));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+(function () {
+	function debugCast(value, type) {
+		return value;
+	}
+	function read(target) {
+		let cast = debugCast(target);
+		return cast.a + cast.b;
+	}
+	function member(target) {
+		return debugCast(target).c + debugCast(target.inner).d;
+	}
+	function sum(a, b) {
+		return debugCast(a + b);
+	}
+	function assigned(target) {
+		var cast;
+		cast = debugCast(target, 1);
+		return cast.a;
+	}
+	var named = debugCast(function () {});
+	var fromThis = {
+		value: 7,
+		get: function () {
+			return debugCast(this).value;
+		}
+	};
+	log.push(
+		read({ a: 1, b: 2 }),
+		member({ c: 3, inner: { d: 4 } }),
+		sum(5, 6),
+		assigned({ a: 8 }),
+		named.name,
+		fromThis.get()
+	);
+})();
+console.log(log.join(","));
+
 ```

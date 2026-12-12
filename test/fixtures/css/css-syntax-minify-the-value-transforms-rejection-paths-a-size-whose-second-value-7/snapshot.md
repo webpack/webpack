@@ -20,11 +20,17 @@ Stylesheet[0,29]
 
 ```
 a {
-background-size: cover auto;
+  background-size: cover auto;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background-size:cover auto}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background-size:cover auto}

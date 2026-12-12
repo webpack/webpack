@@ -34,7 +34,7 @@ Program[0,103] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.defineProperty(Error, Symbol.hasInstance, {value: h});
+Object.defineProperty(Error, Symbol.hasInstance, { value: h });
 1 instanceof Error;
 1 instanceof Date;
 ```
@@ -49,4 +49,13 @@ Object.defineProperty(Error,Symbol.hasInstance,{value:h});1 instanceof Error;1 i
 
 ```
 Object.defineProperty(Error,Symbol.hasInstance,{value:h}),1 instanceof Error;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.defineProperty(Error, Symbol.hasInstance, { value: h });
+1 instanceof Error;
+1 instanceof Date;
+
 ```

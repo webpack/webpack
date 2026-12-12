@@ -18,11 +18,17 @@ Stylesheet[0,10]
 
 ```
 a {
---l: 96%;
+  --l: 96%;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--l:96%}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--l:96%}

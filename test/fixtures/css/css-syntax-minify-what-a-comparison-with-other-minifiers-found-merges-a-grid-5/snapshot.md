@@ -24,10 +24,10 @@ Stylesheet[0,85]
 
 ```
 a {
-grid-template-areas: "a";
-grid-template-rows: 1fr;
-color: red;
-grid-template-columns: 1fr;
+  grid-template-areas: "a";
+  grid-template-rows: 1fr;
+  color: red;
+  grid-template-columns: 1fr;
 }
 ```
 
@@ -35,4 +35,10 @@ grid-template-columns: 1fr;
 
 ```
 a{color:red;grid-template:"a"1fr/1fr}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-areas:"a";grid-template-rows:1fr;color:red;grid-template-columns:1fr}
 ```

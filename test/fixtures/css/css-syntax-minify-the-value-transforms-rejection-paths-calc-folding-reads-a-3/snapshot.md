@@ -23,11 +23,17 @@ Stylesheet[0,30]
 
 ```
 a {
-x: steps(calc(1),var(--pos));
+  x: steps(calc(1),var(--pos));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:steps(calc(1),var(--pos))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:steps(calc(1),var(--pos))}

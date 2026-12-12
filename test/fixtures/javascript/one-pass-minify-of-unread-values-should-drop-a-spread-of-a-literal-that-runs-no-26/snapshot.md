@@ -29,7 +29,7 @@ Program[0,43] sourceType="module"
 
 ```
 Array.prototype[Symbol.iterator] = f;
-[ ...[ 1 ] ];
+[...[1]];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -42,4 +42,10 @@ Array.prototype[Symbol.iterator]=f;[...[1]];
 
 ```
 Array.prototype[Symbol.iterator]=f,[...[1]];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype[Symbol.iterator]=f;[...[1]]
 ```

@@ -32,3 +32,10 @@ Program[0,67] sourceType="module"
 ```
 console.log(`${globalThis.name} \0${1} <${"/script>"} <${"!--"}`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(`${globalThis.name} \0${1} <${"/script>"} <${"!--"}`);
+
+```

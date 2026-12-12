@@ -25,10 +25,10 @@ Stylesheet[0,42]
 
 ```
 @layer base {
-.a {
-color: #fff;
-color: var(--c);
-}
+  .a {
+    color: #fff;
+    color: var(--c);
+  }
 }
 ```
 
@@ -42,4 +42,10 @@ color: var(--c);
 
 ```
 @layer base{.a{color:var(--c)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{color:#fff;color:var(--c)}}
 ```

@@ -40,9 +40,13 @@ Program[0,113] sourceType="module"
 
 ```
 function f(o) {
-return [ typeof function() {
-return undeclaredX;
-}(), delete (() => o.p)(), (x => x.m)(o)() ];
+  return [
+    typeof function() {
+      return undeclaredX;
+    }(),
+    delete (() => o.p)(),
+    (x => x.m)(o)()
+  ];
 }
 ```
 
@@ -55,5 +59,11 @@ function f(o){return[typeof function(){return undeclaredX}(),delete(()=>o.p)(),(
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(e){return[typeof(0,undeclaredX),delete(0,e.p),(0,e.m)()]}
+function f(e){return[typeof(0,undeclaredX),(e.p,!0),(0,e.m)()]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o) { return [typeof (function () { return undeclaredX })(), delete (() => o.p)(), ((x) => x.m)(o)()] }
 ```

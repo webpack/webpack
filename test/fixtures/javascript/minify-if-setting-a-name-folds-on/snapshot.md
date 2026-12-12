@@ -123,18 +123,19 @@ Program[0,468] sourceType="module"
 ```
 var log = [];
 function make(value) {
-log.push(value);
-return value;
+  log.push(value);
+  return value;
 }
 function readAfter(flag, value) {
-if (flag) value = make(1); else value = make(2);
-return value;
+  if (flag) value = make(1); else value = make(2);
+  return value;
 }
 function parse(text, context) {
-var match;
-if (text.charAt(0) === "<") match = [ null, text, null ]; else match = /^#(\w+)$/.exec(text);
-if (match && (match[1] || !context)) log.push(match[1]);
-return match;
+  var match;
+  if (text.charAt(0) === "<") match = [null, text, null]; else match =
+    /^#(\w+)$/.exec(text);
+  if (match && (match[1] || !context)) log.push(match[1]);
+  return match;
 }
 console.log(readAfter(1), readAfter(0), parse("#id"), parse("<a>"), log.join());
 ```
@@ -148,11 +149,35 @@ var log=[];function make(value){log.push(value);return value}function readAfter(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function make(value){return log.push(value),value}function readAfter(flag,value){return make(flag?1:2)}function parse(text,context){var match=text.charAt(0)==="<"?[null,text,null]:/^#(\w+)$/.exec(text);return match&&(match[1]||!context)&&log.push(match[1]),match}console.log(readAfter(1),readAfter(0),parse("#id"),parse("<a>"),log.join());
+var log=[];function make(value){return log.push(value),value}function readAfter(flag,value){return make(flag?1:2)}function parse(text,context){var match=text.charAt(0)==="<"?[null,text,null]:/^#(\w+)$/.exec(text);return!match||!match[1]&&context||log.push(match[1]),match}console.log(readAfter(1),readAfter(0),parse("#id"),parse("<a>"),log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function make(value){return log.push(value),value}function readAfter(flag,value){return make(flag?1:2)}function parse(text,context){var match=text.charAt(0)===`<`?[null,text,null]:/^#(\w+)$/.exec(text);return match&&(match[1]||!context)&&log.push(match[1]),match}console.log(readAfter(1),readAfter(0),parse(`#id`),parse(`<a>`),log.join());
+var log=[];function make(value){return log.push(value),value}function readAfter(flag,value){return make(flag?1:2)}function parse(text,context){var match=text.charAt(0)===`<`?[null,text,null]:/^#(\w+)$/.exec(text);return!match||!match[1]&&context||log.push(match[1]),match}console.log(readAfter(1),readAfter(0),parse(`#id`),parse(`<a>`),log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function make(value) {
+	log.push(value);
+	return value;
+}
+function readAfter(flag, value) {
+	if (flag) value = make(1);
+	else value = make(2);
+	return value;
+}
+function parse(text, context) {
+	var match;
+	if (text.charAt(0) === "<") match = [null, text, null];
+	else match = /^#(\w+)$/.exec(text);
+	if (match && (match[1] || !context)) log.push(match[1]);
+	return match;
+}
+console.log(readAfter(1), readAfter(0), parse("#id"), parse("<a>"), log.join());
+
 ```

@@ -47,10 +47,10 @@ Program[0,105] sourceType="module"
 
 ```
 function run() {
-var a = [ one(), two() ];
-sink(...a);
-var o = {x: three()};
-sink({...o, y: 4});
+  var a = [one(), two()];
+  sink(...a);
+  var o = { x: three() };
+  sink({ ...o, y: 4 });
 }
 ```
 
@@ -58,4 +58,16 @@ sink({...o, y: 4});
 
 ```
 function run(){var a=[one(),two()];sink(...a);var o={x:three()};sink({...o,y:4})}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function run() {
+	var a = [one(), two()];
+	sink(...a);
+	var o = { x: three() };
+	sink({ ...o, y: 4 });
+}
+
 ```

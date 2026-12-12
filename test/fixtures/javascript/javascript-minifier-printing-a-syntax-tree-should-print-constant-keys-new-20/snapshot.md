@@ -111,11 +111,18 @@ Program[0,197] sourceType="module"
 
 ```
 export function q(x, o) {
-return [ x ? o["read"]() : o.read(), 1 + (g(x) ? o.read() : o.read()), f(g(x) ? o.r : o.r), (x ? o.f : o.f)(), delete (x ? o.f : o.f), typeof (x ? y : y) ];
+  return [
+    x ? o["read"]() : o.read(),
+    1 + (g(x) ? o.read() : o.read()),
+    f(g(x) ? o.r : o.r),
+    (x ? o.f : o.f)(),
+    delete (x ? o.f : o.f),
+    typeof (x ? y : y)
+  ];
 }
 export function s(x, o) {
-x ? o.f() : o.f();
-g(x) ? o.f() : o.f();
+  x ? o.f() : o.f();
+  g(x) ? o.f() : o.f();
 }
 ```
 
@@ -128,5 +135,11 @@ export function q(x,o){return[x?o["read"]():o.read(),1+(g(x)?o.read():o.read()),
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function q(o,x){return[x.read(),1+(g(o),x.read()),f((g(o),x.r)),(0,x.f)(),delete(o?x.f:x.f),typeof(o?y:y)]}export function s(o,f){f.f(),g(o),f.f()}
+export function q(o,x){return[x.read(),1+(g(o),x.read()),f((g(o),x.r)),(0,x.f)(),(x.f,!0),typeof(o?y:y)]}export function s(o,f){f.f(),g(o),f.f()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function q(x,o){return[x?o["read"]():o.read(),1+(g(x)?o.read():o.read()),f(g(x)?o.r:o.r),(x?o.f:o.f)(),delete(x?o.f:o.f),typeof(x?y:y)]}export function s(x,o){x?o.f():o.f();g(x)?o.f():o.f()}
 ```

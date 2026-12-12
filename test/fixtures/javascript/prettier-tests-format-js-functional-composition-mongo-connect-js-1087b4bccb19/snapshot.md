@@ -35,14 +35,30 @@ Program[0,127] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-MongoClient.connect("mongodb://localhost:27017/posts", (err, db) => {
-assert.equal(null, err);
-db.close();
-});
+MongoClient.connect(
+  "mongodb://localhost:27017/posts",
+  (err, db) => {
+    assert.equal(null, err);
+    db.close();
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 MongoClient.connect("mongodb://localhost:27017/posts",(err,db)=>{assert.equal(null,err);db.close()});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+MongoClient.connect(
+  "mongodb://localhost:27017/posts",
+  (err, db) => {
+    assert.equal(null, err);
+    db.close();
+  }
+);
+
 ```

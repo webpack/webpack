@@ -51,10 +51,10 @@ Program[0,109] sourceType="module"
 
 ```
 function f(a) {
-var s = 0;
-for (let a = 0; a < 3; a++) s += a;
-for (const k of [ 1, 2 ]) s += k;
-return s + a;
+  var s = 0;
+  for (let a = 0; a < 3; a++) s += a;
+  for (const k of [1, 2]) s += k;
+  return s + a;
 }
 ```
 
@@ -80,4 +80,10 @@ function f(a){var f=0;for(let o=0;o<3;o++)f+=o;for(let o of[1,2])f+=o;return f+a
 
 ```
 function f(a){var f=0;for(let o=0;o<3;o++)f+=o;for(let o of[1,2])f+=o;return f+a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a) { var s = 0; for (let a = 0; a < 3; a++) s += a; for (const k of [1, 2]) s += k; return s + a }
 ```

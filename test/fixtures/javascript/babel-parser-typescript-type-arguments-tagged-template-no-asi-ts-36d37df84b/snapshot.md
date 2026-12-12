@@ -29,3 +29,11 @@ new C < T > ``;
 ```
 new C<T>``;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new C<T>
+``
+
+```

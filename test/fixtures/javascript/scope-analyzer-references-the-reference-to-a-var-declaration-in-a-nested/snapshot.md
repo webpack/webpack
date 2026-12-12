@@ -28,10 +28,10 @@ Program[0,100] sourceType="module"
 
 ```
 function foo() {
-var a = 0;
-function bar() {
-var b = a;
-}
+  var a = 0;
+  function bar() {
+    var b = a;
+  }
 }
 ```
 
@@ -39,4 +39,17 @@ var b = a;
 
 ```
 function foo(){var a=0;function bar(){var b=a}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+					function foo() {
+						var a = 0;
+						function bar() {
+							var b = a;
+						}
+					}
+				
 ```

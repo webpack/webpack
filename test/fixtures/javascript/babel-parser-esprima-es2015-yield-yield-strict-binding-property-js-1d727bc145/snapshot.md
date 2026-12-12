@@ -23,11 +23,18 @@ Program[0,38] sourceType="module"
 
 ```
 "use strict";
-var {yield: x} = foo;
+var { yield: x } = foo;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 "use strict";var{yield:x}=foo;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict"; var { yield: x } = foo;
+
 ```

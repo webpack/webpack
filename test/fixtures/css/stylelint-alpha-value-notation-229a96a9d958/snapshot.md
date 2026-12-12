@@ -30,7 +30,7 @@ Stylesheet[0,42]
 
 ```
 a {
-color: color(display-p3 0 0 0 / 0.5);
+  color: color(display-p3 0 0 0 / 0.5);
 }
 ```
 
@@ -38,4 +38,10 @@ color: color(display-p3 0 0 0 / 0.5);
 
 ```
 a{color:#00000080}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: color(display-p3 0 0 0 / 0.5) }
 ```

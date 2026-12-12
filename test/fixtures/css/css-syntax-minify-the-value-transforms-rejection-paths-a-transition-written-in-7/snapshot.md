@@ -22,11 +22,17 @@ Stylesheet[0,32]
 
 ```
 a {
-transition: opacity 2s ease-in;
+  transition: opacity 2s ease-in;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transition:opacity 2s ease-in}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transition:opacity 2s ease-in}

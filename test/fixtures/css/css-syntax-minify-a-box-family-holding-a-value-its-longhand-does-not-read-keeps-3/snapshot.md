@@ -24,14 +24,20 @@ Stylesheet[0,34]
 
 ```
 a {
-top: foo;
-right: 0;
-bottom: 0;
-left: 0;
+  top: foo;
+  right: 0;
+  bottom: 0;
+  left: 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{top:foo;right:0;bottom:0;left:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{top:foo;right:0;bottom:0;left:0}

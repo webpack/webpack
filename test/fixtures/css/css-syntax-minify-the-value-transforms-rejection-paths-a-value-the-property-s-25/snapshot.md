@@ -20,11 +20,17 @@ Stylesheet[0,37]
 
 ```
 a {
-background-repeat: repeat no-repeat;
+  background-repeat: repeat no-repeat;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background-repeat:repeat no-repeat}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background-repeat:repeat no-repeat}

@@ -34,10 +34,10 @@ Program[0,88] sourceType="module"
 
 ```
 outer: for (const a of b) {
-inner: for (const c of d) {
-continue outer;
-break inner;
-}
+  inner: for (const c of d) {
+    continue outer;
+    break inner;
+  }
 }
 ```
 
@@ -45,4 +45,10 @@ break inner;
 
 ```
 outer:for(const a of b){inner:for(const c of d){continue outer;break inner}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+outer: for (const a of b) { inner: for (const c of d) { continue outer; break inner; } }
 ```

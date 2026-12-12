@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] attr[22,26|28,30|27,28|30,31]" open[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,290]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,290] name="html" name[17,21] content[32,290] startTag[16,32]
     attributes: Attribute[22,31] name="lang" value="en" name[22,26] value[28,30]
@@ -72,4 +72,20 @@ Document[0,0]
 
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>
+<html lang="en">
+<head><title>t</title></head>
+<body>
+<input checked="false" disabled="disabled">
+<script defer="no"></script>
+<p contenteditable="contenteditable">enumerated, so its value is the state</p>
+<p checked="false">not a boolean attribute here</p>
+</body>
+</html>
+
 ```

@@ -32,8 +32,8 @@ Program[0,59] sourceType="module"
 
 ```
 function h(NaN, Infinity) {
-Math.abs(-NaN);
-Math.abs(Infinity);
+  Math.abs(-NaN);
+  Math.abs(Infinity);
 }
 ```
 
@@ -47,4 +47,10 @@ function h(NaN,Infinity){Math.abs(-NaN);Math.abs(Infinity)}
 
 ```
 function h(a,n){Math.abs(-a),Math.abs(n)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function h(NaN,Infinity){Math.abs(-NaN);Math.abs(Infinity)}
 ```

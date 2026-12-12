@@ -34,3 +34,11 @@ for (using[x] of []) ;
 ```
 using[x]=0;for(using[x]of[]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+using [x] = 0;
+for (using [x] of []);
+
+```

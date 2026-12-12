@@ -51,13 +51,13 @@ Program[0,130] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (const x of [ 1, 2 ]) {
-console.log(x);
-38..toString();
+for (const x of [1, 2]) {
+  console.log(x);
+  38..toString();
 }
-for (const x of [ 3, 4 ]) {
-"abc".toUpperCase();
-console.log(x);
+for (const x of [3, 4]) {
+  "abc".toUpperCase();
+  console.log(x);
 }
 ```
 
@@ -71,4 +71,18 @@ for(const x of[1,2]){console.log(x);38..toString()}for(const x of[3,4]){"abc".to
 
 ```
 for(let x of[1,2]){console.log(x);"38"}for(let x of[3,4]){;"ABC";console.log(x)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (const x of [1, 2]) {
+	console.log(x);
+	(38).toString();
+}
+for (const x of [3, 4]) {
+	"abc".toUpperCase();
+	console.log(x);
+}
+
 ```

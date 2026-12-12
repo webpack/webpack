@@ -7,7 +7,7 @@ open[0,5|1,4] close[5,12|7,10] text[12,13] open[13,19|14,18] close[19,26|21,25] 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,235]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -50,8 +50,9 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <span></span>
 
 <div>
-  <a href="#123123123123123131231312321312312312312312312312312313123123123123123"
-    >123123123123</a>
+  <a
+  href="#123123123123123131231312321312312312312312312312312313123123123123123"
+>123123123123</a>
 
   123123
 </div>
@@ -71,6 +72,32 @@ warning[0,5]:expected-doctype-but-got-start-tag
 
 <div>
   <a href=#123123123123123131231312321312312312312312312312312313123123123123123>123123123123</a>
+
+  123123
+</div>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div></div
+>
+<span></span>
+<div></div
+    
+    
+           >
+<span></span>
+<div></div
+>
+
+<span></span>
+
+<div>
+  <a href="#123123123123123131231312321312312312312312312312312313123123123123123"
+    >123123123123</a
+  >
 
   123123
 </div>

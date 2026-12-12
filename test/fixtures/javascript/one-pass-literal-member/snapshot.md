@@ -122,16 +122,17 @@ Program[0,430] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log([ [ 1, 2 ], [ 3, 4 ] ][1][1] + 1);
-console.log([ 1, , 3, 4 ][6 - 5] + 1);
+console.log([[1, 2], [3, 4]][1][1] + 1);
+console.log([1, , 3, 4][6 - 5] + 1);
 console.log("ab"[5] * 2);
-var x = function() {
-console.log("x");
-return 0;
-};
-console.log([ [ 1, x() ], [ 3, 4 ] ][1][1] + 1);
-console.log([ 1, , x() ][1] + 1);
-console.log([ [ 1, 2 ], , [ 3, 4 ] ][1][1] + 1);
+var x =
+  function() {
+    console.log("x");
+    return 0;
+  };
+console.log([[1, x()], [3, 4]][1][1] + 1);
+console.log([1, , x()][1] + 1);
+console.log([[1, 2], , [3, 4]][1][1] + 1);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -156,4 +157,22 @@ console.log(5),console.log(NaN),console.log(NaN);var x=function(){return console
 
 ```
 console.log(5),console.log(NaN),console.log(NaN);var x=function(){return console.log("x"),0};console.log([[1,x()],[3,4]][1][1]+1),console.log(void x()+1),console.log((void 0)[1]+1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// Folded: own elements of nested array literals and holes read as `undefined`.
+console.log([[1, 2], [3, 4]][1][1] + 1);
+console.log([1, , 3, 4][6 - 5] + 1);
+console.log("ab"[5] * 2);
+var x = function () {
+	console.log("x");
+	return 0;
+};
+// Must stay: an element that runs code, and a hole under a nested hole.
+console.log([[1, x()], [3, 4]][1][1] + 1);
+console.log([1, , x()][1] + 1);
+console.log([[1, 2], , [3, 4]][1][1] + 1);
+
 ```

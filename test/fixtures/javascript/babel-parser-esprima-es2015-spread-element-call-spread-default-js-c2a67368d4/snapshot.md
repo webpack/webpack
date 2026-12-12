@@ -29,3 +29,10 @@ f(g, ...h = i);
 ```
 f(g,...h=i);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(g, ...h = i);
+
+```

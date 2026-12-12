@@ -27,11 +27,11 @@ Stylesheet[0,159]
 
 ```
 a {
-text-decoration-color: purple;
-text-decoration-thickness: 1px;
-text-decoration-style: solid;
-text-decoration-line: underline;
-text-decoration-width: 1px;
+  text-decoration-color: purple;
+  text-decoration-thickness: 1px;
+  text-decoration-style: solid;
+  text-decoration-line: underline;
+  text-decoration-width: 1px;
 }
 ```
 
@@ -39,4 +39,10 @@ text-decoration-width: 1px;
 
 ```
 a{text-decoration:underline purple 1px;text-decoration-width:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-decoration-color: purple; text-decoration-thickness: 1px; text-decoration-style: solid; text-decoration-line: underline; text-decoration-width: 1px; }
 ```

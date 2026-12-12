@@ -20,8 +20,8 @@ Stylesheet[0,24]
 
 ```
 a {
-flex: 1;
-flex-basis: 33%;
+  flex: 1;
+  flex-basis: 33%;
 }
 ```
 
@@ -29,4 +29,10 @@ flex-basis: 33%;
 
 ```
 a{flex:33%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex:1;flex-basis:33%}
 ```

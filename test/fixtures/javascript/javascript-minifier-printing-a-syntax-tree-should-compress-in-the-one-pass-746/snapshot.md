@@ -38,10 +38,10 @@ Program[0,86] sourceType="module"
 
 ```
 function a(v) {
-return tag`${String(v)}`;
+  return tag`${String(v)}`;
 }
 function b(v) {
-return `x${String(v)}`;
+  return `x${String(v)}`;
 }
 ```
 
@@ -55,4 +55,12 @@ function a(v){return tag`${String(v)}`}function b(v){return`x${String(v)}`}
 
 ```
 function a(n){return tag`${n+""}`}function b(n){return`x${n}`}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a(v) { return tag`${String(v)}`; }
+function b(v) { return `x${String(v)}`; }
+
 ```

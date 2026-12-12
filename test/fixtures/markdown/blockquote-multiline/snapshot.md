@@ -10,7 +10,9 @@ enter:block-quote[0,8] enter:block-quote-prefix[0,2] exit:block-quote-prefix[0,2
 Root[0,8]
   children: Blockquote[0,8]
     children: Paragraph[2,8]
-      children: Text[2,7] value="a\nb"
+      children[0]: Text[2,3] value="a"
+      children[1]: Text[3,4] value="\n"
+      children[2]: Text[6,7] value="b"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -18,4 +20,12 @@ Root[0,8]
 ```
 > a
 > b
+```
+
+## prints {"mode":"copy"}: code
+
+```
+> a
+> b
+
 ```

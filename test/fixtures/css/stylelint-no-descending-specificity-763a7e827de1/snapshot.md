@@ -36,13 +36,13 @@ Stylesheet[0,107]
 
 ```
 a {
-color: red;
+  color: red;
 }b:hover {
-color: red;
+  color: red;
 }c {
-color: red;
+  color: red;
 }b {
-color: red;
+  color: red;
 }
 ```
 
@@ -50,4 +50,15 @@ color: red;
 
 ```
 a,b,b:hover,c{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {color: red }
+/* a comment */
+b:hover { color: red; }
+c { color: red; }
+/* b comment */
+b { color: red; }
 ```

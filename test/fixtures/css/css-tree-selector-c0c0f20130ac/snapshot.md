@@ -20,7 +20,7 @@ Stylesheet[0,19]
 
 ```
 ::before {
-color: red;
+  color: red;
 }
 ```
 
@@ -28,4 +28,10 @@ color: red;
 
 ```
 :before{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+::before{color:red}
 ```

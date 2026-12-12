@@ -36,3 +36,9 @@ var Object;x=Object();
 ```
 var Object;x=Object();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var Object;x=Object()
+```

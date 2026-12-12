@@ -24,11 +24,17 @@ Stylesheet[0,20]
 
 ```
 z,@import "x";a {
-b: c;
+  b: c;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+z,@import "x";a{b:c}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 z,@import "x";a{b:c}

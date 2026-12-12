@@ -21,7 +21,7 @@ Stylesheet[0,32]
 
 ```
 @charset "UTF-8";a {
-content: "😀";
+  content: "😀";
 }
 ```
 
@@ -32,6 +32,12 @@ a{content:"😀"}
 ```
 
 ## prints {"mode":"minify","declareCharset":true}: code
+
+```
+@charset "UTF-8";a{content:"😀"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @charset "UTF-8";a{content:"😀"}

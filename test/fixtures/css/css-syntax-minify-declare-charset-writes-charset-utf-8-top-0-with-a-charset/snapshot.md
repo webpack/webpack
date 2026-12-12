@@ -22,7 +22,7 @@ Stylesheet[0,27]
 
 ```
 @charset "UTF-8";.😀 {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -33,6 +33,12 @@ top: 0;
 ```
 
 ## prints {"mode":"minify","declareCharset":true}: code
+
+```
+@charset "UTF-8";.😀{top:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @charset "UTF-8";.😀{top:0}

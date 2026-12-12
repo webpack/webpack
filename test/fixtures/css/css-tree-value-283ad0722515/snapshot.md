@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-p: url("http://test.com");
+  p: url("http://test.com");
 }
 ```
 
@@ -27,4 +27,10 @@ p: url("http://test.com");
 
 ```
 a{p:url(http://test.com)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:url("http://test.com")}
 ```

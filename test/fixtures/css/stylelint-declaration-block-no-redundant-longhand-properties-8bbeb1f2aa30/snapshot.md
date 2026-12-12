@@ -23,9 +23,9 @@ Stylesheet[0,87]
 
 ```
 a {
-border-block-color: blue;
-border-block-style: dashed;
-border-block-width: medium;
+  border-block-color: blue;
+  border-block-style: dashed;
+  border-block-width: medium;
 }
 ```
 
@@ -33,4 +33,10 @@ border-block-width: medium;
 
 ```
 a{border-block-color:blue;border-block-style:dashed;border-block-width:medium}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-block-color: blue; border-block-style: dashed; border-block-width: medium; }
 ```

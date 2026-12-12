@@ -25,3 +25,10 @@ for await (using of of) ;
 ```
 for await(using of of);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for await (using of of);
+
+```

@@ -21,3 +21,9 @@ error[8,8]:eof-in-qualified-rule
 ```
 Ident[5,8] value="foo"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p: 1 foo
+```

@@ -31,11 +31,11 @@ Stylesheet[0,46]
 
 ```
 :local(.x) {
-color: red;
+  color: red;
 }.b {
-margin: 0;
+  margin: 0;
 }.c {
-color: red;
+  color: red;
 }
 ```
 
@@ -46,6 +46,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+:local(.x){color:red}.b{margin:0}.c{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :local(.x){color:red}.b{margin:0}.c{color:red}

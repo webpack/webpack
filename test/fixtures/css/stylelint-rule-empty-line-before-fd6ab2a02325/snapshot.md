@@ -29,13 +29,13 @@ Stylesheet[0,67]
 
 ```
 a {
---custom-prop: pink;
-b {
-color: red;
-}
-c {
-color: blue;
-}
+  --custom-prop: pink;
+  b {
+    color: red;
+  }
+  c {
+    color: blue;
+  }
 }
 ```
 
@@ -43,4 +43,15 @@ color: blue;
 
 ```
 a{--custom-prop:pink;b{color:red}c{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+ --custom-prop: pink; 
+
+ b {color: red; } 
+ c {color: blue; }
+}
 ```

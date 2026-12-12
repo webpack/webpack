@@ -27,7 +27,7 @@ Stylesheet[0,39]
 
 ```
 a {
-border-radius: 1px 1px , 1px 1px;
+  border-radius: 1px 1px , 1px 1px;
 }
 ```
 
@@ -35,4 +35,10 @@ border-radius: 1px 1px , 1px 1px;
 
 ```
 a{border-radius:1px 1px,1px 1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-radius: 1px 1px , 1px 1px; }
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 a {
-font-size: math;
+  font-size: math;
 }
 ```
 
@@ -27,4 +27,10 @@ font-size: math;
 
 ```
 a{font-size:math}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: math; }
 ```

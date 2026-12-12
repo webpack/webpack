@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 a {
-float: left;
+  float: left;
 }
 ```
 
@@ -27,4 +27,10 @@ float: left;
 
 ```
 a{float:left}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { float: left; }
 ```

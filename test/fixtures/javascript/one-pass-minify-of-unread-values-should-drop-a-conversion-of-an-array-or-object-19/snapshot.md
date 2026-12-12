@@ -41,3 +41,9 @@ Object.prototype[Symbol.toPrimitive]=f;+[];
 ```
 Object.prototype[Symbol.toPrimitive]=f,+[];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.prototype[Symbol.toPrimitive]=f;+[]
+```

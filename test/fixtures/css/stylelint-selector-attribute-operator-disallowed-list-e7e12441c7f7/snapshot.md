@@ -39,6 +39,16 @@ Stylesheet[77,287]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[class*="foo"], a[id~="foo"], a[data-foo*="foo"] {
-}
+a[class*="foo"], a[id~="foo"], a[data-foo*="foo"] {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-attribute-operator-disallowed-list */
+a[class*="foo"], /* stylelint-disable-next-line selector-attribute-operator-disallowed-list */
+a[id~="foo"],
+/* stylelint-disable-next-line selector-attribute-operator-disallowed-list */
+a[data-foo*="foo"]
+{ }
 ```

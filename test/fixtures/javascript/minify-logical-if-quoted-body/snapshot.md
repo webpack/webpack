@@ -103,10 +103,10 @@ Program[0,267] sourceType="module"
 ```
 var log = [];
 function quoted(a) {
-if (!a) log.push(`line\n${a}`);
-if (!a) log.push(`brace${"}"}`, 'q"uote');
-if (!a) log.push(`half${a / 2}`);
-if (!a) log.push(`outer${`inner${a}`}`, `${/}`/.test(a)}`);
+  if (!a) log.push(`line\n${a}`);
+  if (!a) log.push(`brace${"}"}`, 'q"uote');
+  if (!a) log.push(`half${a / 2}`);
+  if (!a) log.push(`outer${`inner${a}`}`, `${/}`/.test(a)}`);
 }
 quoted(0);
 quoted(1);
@@ -129,4 +129,20 @@ var log=[];function quoted(a){a||log.push(`line\n${a}`),a||log.push("brace}",'q"
 
 ```
 var log=[];function quoted(a){a||log.push(`line\n${a}`),a||log.push(`brace}`,`q"uote`),a||log.push(`half${a/2}`),a||log.push(`outerinner${a}`,`${/}`/.test(a)}`)}quoted(0),quoted(1),console.log(JSON.stringify(log));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function quoted(a) {
+	if (!a) log.push(`line\n${a}`);
+	if (!a) log.push(`brace${"}"}`, "q\"uote");
+	if (!a) log.push(`half${a / 2}`);
+	if (!a) log.push(`outer${`inner${a}`}`, `${/}`/.test(a)}`);
+}
+quoted(0);
+quoted(1);
+console.log(JSON.stringify(log));
+
 ```

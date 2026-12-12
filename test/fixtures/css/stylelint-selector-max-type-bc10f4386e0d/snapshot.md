@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 my-type {
---foo: 1px;
+  --foo: 1px;
 }
 ```
 
@@ -27,4 +27,10 @@ my-type {
 
 ```
 my-type{--foo:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+my-type { --foo: 1px; }
 ```

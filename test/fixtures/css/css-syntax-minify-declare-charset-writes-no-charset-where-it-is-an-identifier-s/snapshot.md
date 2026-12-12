@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 .\1F600  {
-color: red;
+  color: red;
 }
 ```
 
@@ -30,6 +30,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","declareCharset":true}: code
+
+```
+.\1F600{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .\1F600{color:red}

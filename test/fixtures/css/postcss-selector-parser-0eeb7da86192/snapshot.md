@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 ::first-line {
-color: red;
+  color: red;
 }
 ```
 
@@ -28,4 +28,10 @@ color: red;
 
 ```
 :first-line{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+::first-line{color:red}
 ```

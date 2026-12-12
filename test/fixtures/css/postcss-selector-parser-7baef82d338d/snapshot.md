@@ -24,11 +24,17 @@ Stylesheet[0,26]
 
 ```
 .selected || td {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.selected || td{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .selected || td{color:red}

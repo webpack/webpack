@@ -15,7 +15,7 @@ Document[0,12]
 ## prints {"mode":"beautify"}: code
 
 ```
-<a  b='c' />
+<a b='c'/>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -24,8 +24,8 @@ Document[0,12]
 <a b="c"/>
 ```
 
-## prints {"mode":"minify","xmlQuote":"'"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<a b='c'/>
+<a  b='c' />
 ```

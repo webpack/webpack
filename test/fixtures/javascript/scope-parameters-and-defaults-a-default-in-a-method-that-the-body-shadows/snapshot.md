@@ -27,9 +27,9 @@ Program[0,31] sourceType="module"
 
 ```
 class C {
-m(a = x) {
-let x;
-}
+  m(a = x) {
+    let x;
+  }
 }
 ```
 
@@ -37,4 +37,10 @@ let x;
 
 ```
 class C{m(a=x){let x}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { m(a = x) { let x; } }
 ```

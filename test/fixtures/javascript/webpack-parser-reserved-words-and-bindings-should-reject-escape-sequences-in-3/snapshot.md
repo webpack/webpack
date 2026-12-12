@@ -19,3 +19,9 @@ Program[0,12] sourceType="module"
 ```
 obj.if;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+obj.\u0069f;
+```

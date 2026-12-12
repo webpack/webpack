@@ -27,11 +27,17 @@ Stylesheet[0,33]
 
 ```
 a {
-color: rgb(from red url(x) g b);
+  color: rgb(from red url(x) g b);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:rgb(from red url(x) g b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:rgb(from red url(x) g b)}

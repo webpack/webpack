@@ -33,10 +33,10 @@ Stylesheet[0,64]
 
 ```
 @keyframes k {
-0% {
-color: red;
-color: if(style(--x:1):red;else:blue);
-}
+  0% {
+    color: red;
+    color: if(style(--x:1):red;else:blue);
+  }
 }
 ```
 
@@ -47,6 +47,12 @@ color: if(style(--x:1):red;else:blue);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@keyframes k{0%{color:red;color:if(style(--x:1):red;else:blue)}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes k{0%{color:red;color:if(style(--x:1):red;else:blue)}}

@@ -26,7 +26,11 @@ Document[0,239]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://trololololololololololo.com/" xmlns:test2="http://trololololololololololo.com/">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:test="http://trololololololololololo.com/"
+  xmlns:test2="http://trololololololololololo.com/"
+>
     <g test:attr="val">
         <g test2:attr="val">
             test
@@ -41,4 +45,29 @@ Document[0,239]
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://trololololololololololo.com/" xmlns:test2="http://trololololololololololo.com/"><g test:attr="val"><g test2:attr="val">
             test
         </g></g></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://trololololololololololo.com/" xmlns:test2="http://trololololololololololo.com/">
+    <g test:attr="val">
+        <g test2:attr="val">
+            test
+        </g>
+    </g>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://trololololololololololo.com/" xmlns:test2="http://trololololololololololo.com/">
+    <g test:attr="val">
+        <g test2:attr="val">
+            test
+        </g>
+    </g>
+</svg>
+
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,41]
 
 ```
 a {
-property: value;
+  property: value;
 }
 ```
 
@@ -26,4 +26,10 @@ property: value;
 
 ```
 a{property:value}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{property  /*test*/  :  /*test*/  value}
 ```

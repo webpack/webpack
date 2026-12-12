@@ -20,7 +20,7 @@ Stylesheet[0,32]
 
 ```
 @property --foo {
-syntax: bar;
+  syntax: bar;
 }
 ```
 
@@ -28,4 +28,10 @@ syntax: bar;
 
 ```
 @property --foo{syntax:bar}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: bar; }
 ```

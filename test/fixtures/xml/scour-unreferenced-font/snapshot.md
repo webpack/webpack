@@ -59,10 +59,11 @@ Document[0,698]
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns='http://www.w3.org/2000/svg'>
   <defs>
     <font id="Font1" horiz-adv-x="1000">
-      <font-face font-family="Super Sans" font-weight="bold" font-style="normal"
-          units-per-em="1000" cap-height="600" x-height="400"
-          ascent="700" descent="300"
-          alphabetic="0" mathematical="350" ideographic="400" hanging="500">
+      <font-face
+  font-family="Super Sans" font-weight="bold" font-style="normal"
+  units-per-em="1000" cap-height="600" x-height="400" ascent="700" descent="300"
+  alphabetic="0" mathematical="350" ideographic="400" hanging="500"
+>
         <font-face-src>
           <font-face-name name="Super Sans Bold"/>
         </font-face-src>
@@ -121,4 +122,27 @@ Document[0,698]
       </font-face>
       <missing-glyph><path d="M0 0h200v200h-200z"/></missing-glyph>
     </font></defs><text style="font-family: Helvetica, sans-serif" x="100" y="100">Text</text></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns='http://www.w3.org/2000/svg'>
+  <defs>
+    <font id="Font1" horiz-adv-x="1000">
+      <font-face font-family="Super Sans" font-weight="bold" font-style="normal"
+          units-per-em="1000" cap-height="600" x-height="400"
+          ascent="700" descent="300"
+          alphabetic="0" mathematical="350" ideographic="400" hanging="500">
+        <font-face-src>
+          <font-face-name name="Super Sans Bold"/>
+        </font-face-src>
+      </font-face>
+      <missing-glyph><path d="M0,0h200v200h-200z"/></missing-glyph>
+    </font>
+  </defs>
+  <text x="100" y="100" style="font-family: Helvetica, sans-serif">Text</text>
+</svg>
+
 ```

@@ -41,9 +41,9 @@ Stylesheet[0,60]
 
 ```
 .a {
-margin: f(];color:red}body{display:none}.c{y:z});
+  margin: f(];color:red}body{display:none}.c{y:z});
 }.a {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -51,4 +51,10 @@ top: 0;
 
 ```
 .a{margin:f(];color:red}body{display:none}.c{y:z});top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{margin:f(];color:red}body{display:none}.c{y:z})}.a{top:0}
 ```

@@ -31,11 +31,11 @@ Program[0,65] sourceType="module"
 
 ```
 switch (id(123)) {
-case 1:
-case 2:
-case 3:
-default:
-console.log("PASS");
+  case 1:
+  case 2:
+  case 3:
+  default:
+  console.log("PASS");
 }
 ```
 
@@ -49,4 +49,10 @@ switch(id(123)){case 1:case 2:case 3:default:console.log("PASS")}
 
 ```
 id(123),console.log("PASS");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(id(123)){case 1:case 2:case 3:default:console.log("PASS")}
 ```

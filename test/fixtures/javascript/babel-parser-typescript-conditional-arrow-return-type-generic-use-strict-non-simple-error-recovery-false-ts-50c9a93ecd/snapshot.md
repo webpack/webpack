@@ -32,7 +32,7 @@ Program[0,53] sourceType="module"
 
 ```
 a ? b ? async < T > (x = 1) : U => {
-"use strict";
+  "use strict";
 } : e;
 ```
 
@@ -40,4 +40,11 @@ a ? b ? async < T > (x = 1) : U => {
 
 ```
 a?b?async<T>(x=1):U=>{"use strict"}:e;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? b ? async<T>(x = 1): U => { "use strict"; } : e;
+
 ```

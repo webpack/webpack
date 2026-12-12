@@ -27,10 +27,10 @@ Program[0,45] sourceType="module"
 
 ```
 class C {
-static #m() {}
-static {
-C.#m();
-}
+  static #m() {}
+  static {
+    C.#m();
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ C.#m();
 
 ```
 class C{static#m(){}static{C.#m()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { static #m() {} static { C.#m(); } }
 ```

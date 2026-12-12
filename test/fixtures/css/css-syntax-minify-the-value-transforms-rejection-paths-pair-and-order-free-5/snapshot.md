@@ -20,8 +20,8 @@ Stylesheet[0,62]
 
 ```
 a {
-corner-start-start-shape: bevel;
-corner-start-end-shape: notch;
+  corner-start-start-shape: bevel;
+  corner-start-end-shape: notch;
 }
 ```
 
@@ -29,4 +29,10 @@ corner-start-end-shape: notch;
 
 ```
 a{corner-block-start-shape:bevel notch}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{corner-start-start-shape:bevel;corner-start-end-shape:notch}
 ```

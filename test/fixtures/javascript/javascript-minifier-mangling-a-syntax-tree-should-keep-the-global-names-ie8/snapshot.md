@@ -41,12 +41,12 @@ Program[0,119] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ undefined, Infinity, o.default, "\v" ];
+x = [undefined, Infinity, o.default, "\v"];
 if (a) do {
-b();
+  b();
 } while (c); else d();
 async function f(x) {
-return !await x;
+  return !await x;
 }
 ```
 
@@ -72,4 +72,10 @@ x=[undefined,Infinity,o["default"],"\x0B"];if(a){do{b()}while(c)}else d();async 
 
 ```
 x=[void 0,1/0,o.default,"\v"];if(a)do{b()}while(c);else d();async function f(n){return!(await n)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = [undefined, Infinity, o.default, '\v']; if (a) do b(); while (c); else d(); async function f(x) { return !await x }
 ```

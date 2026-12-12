@@ -17,3 +17,9 @@ Program[0,22] sourceType="module"
 ```
 42;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* block comment */ 42
+```

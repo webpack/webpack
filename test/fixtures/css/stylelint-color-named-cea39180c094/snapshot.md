@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-not-my-property: red;
+  not-my-property: red;
 }
 ```
 
@@ -27,4 +27,10 @@ not-my-property: red;
 
 ```
 a{not-my-property:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { not-my-property: red; }
 ```

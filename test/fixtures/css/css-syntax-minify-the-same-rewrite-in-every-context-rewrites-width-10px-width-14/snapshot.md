@@ -28,10 +28,10 @@ Stylesheet[0,41]
 
 ```
 .p {
-.a {
-width: 10px;
-width: calc(var(--w)*2);
-}
+  .a {
+    width: 10px;
+    width: calc(var(--w)*2);
+  }
 }
 ```
 
@@ -45,4 +45,10 @@ width: calc(var(--w)*2);
 
 ```
 .p{.a{width:calc(var(--w)*2)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{width:10px;width:calc(var(--w)*2)}}
 ```

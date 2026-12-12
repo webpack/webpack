@@ -20,7 +20,7 @@ Program[0,15] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-+{toString() {}};
++{ toString() {} };
 ```
 
 ## prints {"mode":"minify"}: code
@@ -33,4 +33,10 @@ Program[0,15] sourceType="module"
 
 ```
 +{toString(){}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
++{toString(){}}
 ```

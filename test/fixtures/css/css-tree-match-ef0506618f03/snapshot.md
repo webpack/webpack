@@ -24,7 +24,7 @@ Stylesheet[0,16]
 
 ```
 a {
-p: rgb(1, 2 3);
+  p: rgb(1, 2 3);
 }
 ```
 
@@ -32,4 +32,10 @@ p: rgb(1, 2 3);
 
 ```
 a{p:rgb(1,2 3)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:rgb(1, 2 3)}
 ```

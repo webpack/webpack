@@ -27,7 +27,7 @@ Stylesheet[0,69]
 
 ```
 --- something --- .class {
-display: none;
+  display: none;
 }
 ```
 
@@ -35,4 +35,17 @@ display: none;
 
 ```
 --- something --- .class{display:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+something
+---
+
+/** @prettier */
+
+.class {    display: none;    }
+
 ```

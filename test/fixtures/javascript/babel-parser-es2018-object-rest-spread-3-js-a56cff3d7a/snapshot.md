@@ -22,11 +22,17 @@ Program[0,25] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function({x, ...y}) {});
+(function({ x, ...y }) {});
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function({x,...y}){});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function({x, ...y}) { })
 ```

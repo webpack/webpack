@@ -56,9 +56,9 @@ Stylesheet[81,200]
 
 ```
 a {
-margin: 0 .5em;
-box-shadow: 1px 2px 0 .5em red, 0 0 0 .1em blue;
-transition: color .5s, x1 .5s, xy1 .25s;
+  margin: 0 .5em;
+  box-shadow: 1px 2px 0 .5em red, 0 0 0 .1em blue;
+  transition: color .5s, x1 .5s, xy1 .25s;
 }
 ```
 
@@ -66,4 +66,16 @@ transition: color .5s, x1 .5s, xy1 .25s;
 
 ```
 a{margin:0 .5em;transition:color.5s,x1.5s,xy1.25s;box-shadow:1px 2px 0 .5em red,0 0 0 .1em blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* A number the value starts with, one after a separator, one ending an ident. */
+a {
+  margin: 0 .5em;
+  box-shadow: 1px 2px 0 .5em red, 0 0 0 .1em blue;
+  transition: color .5s, x1 .5s, xy1 .25s;
+}
+
 ```

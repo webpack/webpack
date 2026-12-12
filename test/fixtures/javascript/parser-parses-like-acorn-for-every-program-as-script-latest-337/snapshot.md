@@ -22,9 +22,9 @@ Program[0,33] sourceType="module"
 
 ```
 class A {
-static {
-new.target;
-}
+  static {
+    new.target;
+  }
 }
 ```
 
@@ -32,4 +32,10 @@ new.target;
 
 ```
 class A{static{new.target}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static { new.target } }
 ```

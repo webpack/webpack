@@ -25,3 +25,9 @@ import defer * as d from "e";
 ```
 import defer*as d from"e";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import defer * as d from 'e';
+```

@@ -23,11 +23,17 @@ Stylesheet[0,22]
 
 ```
 a {
-x: lab(50% 100 -100);
+  x: lab(50% 100 -100);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:lab(50% 100 -100)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:lab(50% 100 -100)}

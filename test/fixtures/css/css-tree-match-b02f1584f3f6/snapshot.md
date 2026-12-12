@@ -18,7 +18,7 @@ Stylesheet[0,9]
 
 ```
 a {
-p: 1CQW;
+  p: 1CQW;
 }
 ```
 
@@ -26,4 +26,10 @@ p: 1CQW;
 
 ```
 a{p:1cqw}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1CQW}
 ```

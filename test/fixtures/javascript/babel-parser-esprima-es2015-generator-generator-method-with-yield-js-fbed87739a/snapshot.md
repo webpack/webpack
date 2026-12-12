@@ -21,13 +21,24 @@ Program[0,24] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({* foo() {
-yield;
-}});
+(
+  {
+    * foo() {
+      yield;
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({*foo(){yield}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({ *foo() { yield; } })
+
 ```

@@ -25,7 +25,7 @@ Stylesheet[0,40]
 
 ```
 :--h {
-color: red;
+  color: red;
 }@custom-selector :--h h1;
 ```
 
@@ -39,4 +39,10 @@ color: red;
 
 ```
 :is(h1){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:--h{color:red}@custom-selector :--h h1;
 ```

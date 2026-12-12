@@ -18,7 +18,7 @@ Stylesheet[7,15]
 
 ```
 a {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -32,4 +32,10 @@ a{top:0}
 
 ```
 a{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* 中 */a{top:0}
 ```

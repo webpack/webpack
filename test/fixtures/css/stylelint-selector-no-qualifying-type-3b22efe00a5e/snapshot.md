@@ -20,6 +20,11 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:hover #id {
-}
+a:hover #id {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover #id { }
 ```

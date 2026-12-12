@@ -20,11 +20,17 @@ Stylesheet[0,21]
 
 ```
 a {
---var: {!important};
+  --var: {!important};
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--var:{!important}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--var:{!important}}

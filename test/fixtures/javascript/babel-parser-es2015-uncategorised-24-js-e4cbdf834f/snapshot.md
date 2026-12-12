@@ -18,3 +18,9 @@ Program[0,26] sourceType="module"
 ```
 `BBBu0A`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`\u{000042}\u0042\x42u0\A`
+```

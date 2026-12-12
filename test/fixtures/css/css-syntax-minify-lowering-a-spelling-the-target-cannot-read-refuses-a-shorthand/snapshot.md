@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-place-items: var(--x);
+  place-items: var(--x);
 }
 ```
 
@@ -30,6 +30,12 @@ a{place-items:var(--x)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 45"]}}: code
+
+```
+a{place-items:var(--x)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{place-items:var(--x)}

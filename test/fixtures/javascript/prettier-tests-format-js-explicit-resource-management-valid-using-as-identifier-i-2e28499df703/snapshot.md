@@ -21,3 +21,10 @@ Program[0,33] sourceType="module"
 ```
 using in using instanceof using;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+using in using instanceof using;
+
+```

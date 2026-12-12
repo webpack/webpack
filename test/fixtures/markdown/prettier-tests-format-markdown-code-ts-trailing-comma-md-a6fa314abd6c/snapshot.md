@@ -23,3 +23,16 @@ const test = <T,>(value: T) => {};
 const test = <T,>(value: T) => {};
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+```ts
+const test = <T,>(value: T) => {};
+```
+
+```typescript
+const test = <T,>(value: T) => {};
+```
+
+````

@@ -20,7 +20,7 @@ Stylesheet[0,17]
 
 ```
 a {
---x: foo(a/*c*/b);
+  --x: foo(a/*c*/b);
 }
 ```
 
@@ -28,4 +28,10 @@ a {
 
 ```
 a{--x:foo(a b
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:foo(a/*c*/b
 ```

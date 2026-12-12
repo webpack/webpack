@@ -30,11 +30,13 @@ Program[0,29] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-let a = g();
-h(a);
-h(a);
-})();
+(
+  () => {
+    let a = g();
+    h(a);
+    h(a);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -47,4 +49,10 @@ h(a);
 
 ```
 {let a=g();h(a),h(a)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{let a=g();h(a);h(a)})()
 ```

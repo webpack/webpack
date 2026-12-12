@@ -44,13 +44,13 @@ Program[0,91] sourceType="module"
 
 ```
 function m(o) {
-function add(a) {
-o.x(a);
-}
-function stop() {
-o.y();
-}
-return {add: add, stop: stop};
+  function add(a) {
+    o.x(a);
+  }
+  function stop() {
+    o.y();
+  }
+  return { add: add, stop: stop };
 }
 ```
 
@@ -64,4 +64,10 @@ function m(o){function add(a){o.x(a)}function stop(){o.y()}return{add:add,stop:s
 
 ```
 function m(o){return{add:function(n){o.x(n)},stop:function(){o.y()}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(o) { function add(a) { o.x(a) } function stop() { o.y() } return { add, stop } }
 ```

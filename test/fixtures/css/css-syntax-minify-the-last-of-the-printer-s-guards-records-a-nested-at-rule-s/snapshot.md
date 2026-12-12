@@ -22,9 +22,9 @@ Stylesheet[0,34]
 
 ```
 .p {
-@media print {
-user-select: none;
-}
+  @media print {
+    user-select: none;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ user-select: none;
 
 ```
 .p{@media print{-webkit-user-select:none;user-select:none}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@media print{user-select:none}}
 ```

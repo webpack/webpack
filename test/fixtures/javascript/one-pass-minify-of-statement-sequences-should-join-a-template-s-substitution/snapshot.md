@@ -40,7 +40,7 @@ Program[0,86] sourceType="module"
 ```
 var a = `1${undefined}`;
 function f(undefined) {
-return `2${undefined}`;
+  return `2${undefined}`;
 }
 console.log(a, f(1));
 ```
@@ -55,4 +55,10 @@ var a=`1${undefined}`;function f(undefined){return`2${undefined}`}console.log(a,
 
 ```
 var a="1undefined";function f(undefined){return`2${undefined}`}console.log(a,f(1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var a=`1${undefined}`;function f(undefined){return`2${undefined}`}console.log(a,f(1));
 ```

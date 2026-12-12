@@ -7,7 +7,7 @@ open[0,6|1,5] open[6,16|7,15] open[16,19|17,18] text[19,20] close[20,24|22,23] c
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,50]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,16] name="head" name[1,5] content[6,16] startTag[0,6]
       childNodes: Element[6,16] name="noscript" name[7,15] content[16,16] startTag[6,16]
@@ -38,7 +38,7 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[16,19]:unexpected-inhead
 ## parses {"options":{"scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,50]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,35] name="head" name[1,5] content[6,35] startTag[0,6]
       childNodes: Element[6,35] name="noscript" name[7,15] content[16,24] startTag[6,16] endTag[24,35]
@@ -52,4 +52,10 @@ Document[0,0]
 
 ```
 warning[0,6]:expected-doctype-but-got-start-tag
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<head><noscript><p>x</p></noscript></head> <body>y
 ```

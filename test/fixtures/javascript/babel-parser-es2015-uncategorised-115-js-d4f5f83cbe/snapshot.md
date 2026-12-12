@@ -22,7 +22,7 @@ Program[0,32] sourceType="module"
 
 ```
 class A extends B {
-get foo() {}
+  get foo() {}
 }
 ```
 
@@ -30,4 +30,10 @@ get foo() {}
 
 ```
 class A extends B{get foo(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B {get foo() {}}
 ```

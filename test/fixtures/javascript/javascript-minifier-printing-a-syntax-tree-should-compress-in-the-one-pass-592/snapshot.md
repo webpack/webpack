@@ -215,112 +215,112 @@ Program[0,638] sourceType="module"
 
 ```
 switch (a) {
-case 1:
-b();
-break;
-default:
-c();
+  case 1:
+  b();
+  break;
+  default:
+  c();
 }
 switch (a) {
-case 1:
-b();
-default:
-c();
+  case 1:
+  b();
+  default:
+  c();
 }
 switch (a) {
-default:
-c();
-break;
-case 1:
-b();
+  default:
+  c();
+  break;
+  case 1:
+  b();
 }
 switch (a) {
-default:
-c();
-case 1:
-b();
+  default:
+  c();
+  case 1:
+  b();
 }
 switch (a) {
-default:
-b();
-break;
-case 1:
+  default:
+  b();
+  break;
+  case 1:
 }
 switch (a) {
-case 1:
-break;
-default:
-b();
+  case 1:
+  break;
+  default:
+  b();
 }
 switch (a) {
-case 1:
-b();
-break;
-default:
-if (y) z();
+  case 1:
+  b();
+  break;
+  default:
+  if (y) z();
 }
 w();
 switch (a) {
-case 1:
-if (y) z();
-break;
-default:
-w();
+  case 1:
+  if (y) z();
+  break;
+  default:
+  w();
 }
 switch (a) {
-case 1:
-{
-let q = g();
-f(q, q);
-}
-break;
-default:
-h();
+  case 1:
+  {
+    let q = g();
+    f(q, q);
+  }
+  break;
+  default:
+  h();
 }
 switch (a) {
-case 1:
-f();
-if (x) break;
-g();
-break;
-default:
-h();
+  case 1:
+  f();
+  if (x) break;
+  g();
+  break;
+  default:
+  h();
 }
 for (;;) switch (a) {
-case 1:
-f();
-break;
-default:
-g();
+  case 1:
+  f();
+  break;
+  default:
+  g();
 }
 if (x) {
-switch (a) {
-case 1:
-f();
-default:
-g();
-}
+  switch (a) {
+    case 1:
+    f();
+    default:
+    g();
+  }
 } else h();
 switch (a) {
-case 1:
-b();
-break;
-default:
-c();
+  case 1:
+  b();
+  break;
+  default:
+  c();
 }
 switch (b()) {
-case 1:
-c();
-break;
-default:
-d();
+  case 1:
+  c();
+  break;
+  default:
+  d();
 }
 switch (a) {
-case f():
-c();
-break;
-default:
-d();
+  case f():
+  c();
+  break;
+  default:
+  d();
 }
 ```
 
@@ -334,4 +334,10 @@ switch(a){case 1:b();break;default:c()}switch(a){case 1:b();default:c()}switch(a
 
 ```
 a===1?b():c();if(a===1)b();c();a===1?b():c();if(a!==1)c();b();a===1||b();a===1||b();if(a===1)b();else if(y)z();w();if(a===1){if(y)z()}else w();if(a===1){let a=g();f(a,a)}else h();switch(a){case 1:f();if(x)break;g();break;default:h()}for(;;)a===1?f():g();if(x){if(a===1)f();g()}else h();switch(a){/*! c */case 1:b();break;default:c()}b()===1?c():d(),a===f()?c():d();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(a){case 1:b();break;default:c()}switch(a){case 1:b();default:c()}switch(a){default:c();break;case 1:b()}switch(a){default:c();case 1:b()}switch(a){default:b();break;case 1:}switch(a){case 1:break;default:b()}switch(a){case 1:b();break;default:if(y)z()}w();switch(a){case 1:if(y)z();break;default:w()}switch(a){case 1:{let q=g();f(q,q)}break;default:h()}switch(a){case 1:f();if(x)break;g();break;default:h()}for(;;)switch(a){case 1:f();break;default:g()}if(x){switch(a){case 1:f();default:g()}}else h();switch(a){/*! c */case 1:b();break;default:c()}switch(b()){case 1:c();break;default:d()}switch(a){case f():c();break;default:d()}
 ```

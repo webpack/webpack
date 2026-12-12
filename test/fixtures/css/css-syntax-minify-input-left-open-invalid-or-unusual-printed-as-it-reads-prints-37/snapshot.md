@@ -46,22 +46,18 @@ Stylesheet[0,102]
 
 ```
 @supports (display:grid) {
-@laye x {
-@layer x {
-}
-@layer x {
-@layer x, {
-}
-@laye x {
-@layer x {
-}
-@layer x {
-@layer x, {
-}
-}
-}
-}
-}
+  @laye x {
+    @layer x {}
+    @layer x {
+      @layer x, {}
+      @laye x {
+        @layer x {}
+        @layer x {
+          @layer x, {}
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -75,4 +71,10 @@ Stylesheet[0,102]
 
 ```
 @supports(display:grid){@laye x{@layer x{@layer x,{}@laye x{@layer x{@layer x,{}}}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){@laye x{@layer x{}@layer x{@layer x,{}@laye x{@layer x{}@layer x{@layer x,{}}
 ```

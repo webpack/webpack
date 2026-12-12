@@ -61,13 +61,13 @@ Stylesheet[0,98]
 
 ```
 e > f, b + e + a {
-color: red;
+  color: red;
 }c {
-color: red;
+  color: red;
 }a d {
-color: red;
+  color: red;
 }z, f + a, y {
-color: red;
+  color: red;
 }
 ```
 
@@ -75,4 +75,10 @@ color: red;
 
 ```
 a d,b+e+a,c,e>f,f+a,y,z{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+e > f, b + e + a { color: red; } c { color: red; } a d { color: red; } z, f + a, y { color: red; }
 ```

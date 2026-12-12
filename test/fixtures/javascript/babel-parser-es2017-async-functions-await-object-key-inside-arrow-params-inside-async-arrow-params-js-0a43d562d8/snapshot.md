@@ -24,11 +24,18 @@ Program[0,40] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-async (a = ({await: x}) => {}) => {};
+async (a = ({ await: x }) => {}) => {};
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 async(a=({await:x})=>{})=>{};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async (a = ({ await: x }) => {}) => {};
+
 ```

@@ -22,7 +22,7 @@ Stylesheet[0,38]
 
 ```
 b {
-font-family: Courier, monospace;
+  font-family: Courier, monospace;
 }
 ```
 
@@ -30,4 +30,10 @@ font-family: Courier, monospace;
 
 ```
 b{font-family:Courier,monospace}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+b { font-family: Courier, monospace; }
 ```

@@ -20,8 +20,8 @@ Stylesheet[0,55]
 
 ```
 a {
-display: flex !important;
-display: -webkit-box !important;
+  display: flex !important;
+  display: -webkit-box !important;
 }
 ```
 
@@ -32,6 +32,12 @@ a{display:flex!important;display:-webkit-box!important}
 ```
 
 ## prints {"environment":{"browsers":["chrome 130"]},"mode":"minify"}: code
+
+```
+a{display:flex!important;display:-webkit-box!important}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{display:flex!important;display:-webkit-box!important}

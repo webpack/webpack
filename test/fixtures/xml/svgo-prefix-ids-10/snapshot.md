@@ -44,9 +44,18 @@ Document[0,459]
 
 ```
 <g xmlns="http://www.w3.org/2000/svg" transform="translate(130, 112)">
-    <path class="st1" d="M27,0h-37v64C-10,64,27,64.2,27,0z" transform="scale(0.811377 1)">
-    <animateTransform id="t_1s" attributeName="transform" type="scale" from="1 1" to="-1 1" begin="0s; t_2s.end" dur="0.5s" repeatCount="0"/>
-    <animateTransform id="t_2s" attributeName="transform" type="scale" from="-1 1" to="1 1" begin="t_1s.end" dur="0.5s" repeatCount="0"/>
+    <path
+  class="st1" d="M27,0h-37v64C-10,64,27,64.2,27,0z"
+  transform="scale(0.811377 1)"
+>
+    <animateTransform
+  id="t_1s" attributeName="transform" type="scale" from="1 1" to="-1 1"
+  begin="0s; t_2s.end" dur="0.5s" repeatCount="0"
+/>
+    <animateTransform
+  id="t_2s" attributeName="transform" type="scale" from="-1 1" to="1 1"
+  begin="t_1s.end" dur="0.5s" repeatCount="0"
+/>
     </path>
 </g>
 ```
@@ -58,4 +67,27 @@ Document[0,459]
     <animateTransform attributeName="transform" begin="0s; t_2s.end" dur="0.5s" from="1 1" id="t_1s" repeatCount="0" to="-1 1" type="scale"/>
     <animateTransform attributeName="transform" begin="t_1s.end" dur="0.5s" from="-1 1" id="t_2s" repeatCount="0" to="1 1" type="scale"/>
     </path></g>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<g xmlns="http://www.w3.org/2000/svg" transform="translate(130, 112)">
+    <path class="st1" d="M27,0h-37v64C-10,64,27,64.2,27,0z" transform="scale(0.811377 1)">
+    <animateTransform id="t_1s" attributeName="transform" type="scale" from="1 1" to="-1 1" begin="0s; t_2s.end" dur="0.5s" repeatCount="0"/>
+    <animateTransform id="t_2s" attributeName="transform" type="scale" from="-1 1" to="1 1" begin="t_1s.end" dur="0.5s" repeatCount="0"/>
+    </path>
+</g>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<g xmlns="http://www.w3.org/2000/svg" transform="translate(130, 112)">
+    <path class="st1" d="M27,0h-37v64C-10,64,27,64.2,27,0z" transform="scale(0.811377 1)">
+    <animateTransform id="t_1s" attributeName="transform" type="scale" from="1 1" to="-1 1" begin="0s; t_2s.end" dur="0.5s" repeatCount="0"/>
+    <animateTransform id="t_2s" attributeName="transform" type="scale" from="-1 1" to="1 1" begin="t_1s.end" dur="0.5s" repeatCount="0"/>
+    </path>
+</g>
+
 ```

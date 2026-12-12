@@ -18,7 +18,7 @@ Stylesheet[0,9]
 
 ```
 a {
-p: 1DPI;
+  p: 1DPI;
 }
 ```
 
@@ -26,4 +26,10 @@ p: 1DPI;
 
 ```
 a{p:1dpi}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1DPI}
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-box-sizing: border-box;
+  box-sizing: border-box;
 }
 ```
 
@@ -27,4 +27,10 @@ box-sizing: border-box;
 
 ```
 a{box-sizing:border-box}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { box-sizing: border-box; }
 ```

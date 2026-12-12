@@ -95,41 +95,41 @@ Stylesheet[0,177]
 
 ```
 .a {
-*& {
-color: red;
-}
+  *& {
+    color: red;
+  }
 }.b {
-a *& {
-color: red;
-}
+  a *& {
+    color: red;
+  }
 }.c {
-:is(*&) {
-color: red;
-}
+  :is(*&) {
+    color: red;
+  }
 }div {
-&* {
-color: red;
-}
+  &* {
+    color: red;
+  }
 }:host {
-&* {
-color: red;
-}
+  &* {
+    color: red;
+  }
 }.d,.e {
-&* {
-color: red;
-}
+  &* {
+    color: red;
+  }
 }.f {
-ns|*& {
-color: red;
-}
+  ns|*& {
+    color: red;
+  }
 }.g {
-&-1,&url(x) {
-color: red;
-}
+  &-1,&url(x) {
+    color: red;
+  }
 } {
-&* {
-color: red;
-}
+  &* {
+    color: red;
+  }
 }
 ```
 
@@ -137,4 +137,10 @@ color: red;
 
 ```
 .a{*&{color:red}}.b{a *&{color:red}}.c{*&{color:red}}div{&*{color:red}}:host{&*{color:red}}.d,.e{&*{color:red}}.f{ns|*&{color:red}}.g{&-1,&url(x){color:red}}{&*{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{*&{color:red}}.b{a *&{color:red}}.c{:is(*&){color:red}}div{&*{color:red}}:host{&*{color:red}}.d,.e{&*{color:red}}.f{ns|*&{color:red}}.g{&-1,&url(x){color:red}}{&*{color:red}}
 ```

@@ -198,12 +198,12 @@ Program[0,1744] sourceType="module"
 
 ```
 let inlineComment = someReallyLongFunctionCall(withLots, ofArguments);
-let object = {key: someReallyLongFunctionCall(withLots, ofArguments)};
+let object = { key: someReallyLongFunctionCall(withLots, ofArguments) };
 let assignment = getValue();
 let value = this.members[0].functionCall();
 functionCall(1 + value, {});
 function returnValue() {
-return [ "hello", "you" ];
+  return ["hello", "you"];
 }
 var newArray = numberOrString.map(x => x);
 var newArray = numberOrString.map(x => x);
@@ -217,12 +217,78 @@ test(num + 1);
 test(arrOrString.length + 1);
 test(arrOrString.length + 1);
 const data = functionCall(arg1, arg2, arg3);
-const style = {width: width, height: height, ...margins};
-const style2 = {width: width};
+const style = { width: width, height: height, ...margins };
+const style2 = { width: width };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 let inlineComment=someReallyLongFunctionCall(withLots,ofArguments);let object={key:someReallyLongFunctionCall(withLots,ofArguments)};let assignment=getValue();let value=this.members[0].functionCall();functionCall(1+value,{});function returnValue(){return["hello","you"]}var newArray=numberOrString.map(x=>x);var newArray=numberOrString.map(x=>x);var newArray=test(numberOrString.map(x=>x));var newArray=test(numberOrString.map(x=>x));var newArray=numberOrString.map(x=>x);var newArray=numberOrString.map(x=>x);var newArray=test(numberOrString.map(x=>x));var newArray=test(numberOrString.map(x=>x));test(num+1);test(arrOrString.length+1);test(arrOrString.length+1);const data=functionCall(arg1,arg2,arg3);const style={width:width,height:height,...margins};const style2={width:width};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// test to make sure comments are attached correctly
+let inlineComment = /* some comment */ (
+  someReallyLongFunctionCall(withLots, ofArguments));
+
+let object = {
+  key: /* some comment */ (someReallyLongFunctionCall(withLots, ofArguments))
+};
+
+// preserve parens only for type casts
+let assignment = /** @type {string} */ (getValue());
+let value = /** @type {string} */ (this.members[0]).functionCall();
+
+functionCall(1 + /** @type {string} */ (value), /** @type {!Foo} */ ({}));
+
+function returnValue() {
+  return /** @type {!Array.<string>} */ (['hello', 'you']);
+}
+
+// Only numberOrString is typecast
+var newArray = /** @type {array} */ (numberOrString).map(x => x);
+var newArray = /** @type {array} */ ((numberOrString)).map(x => x);
+var newArray = test(/** @type {array} */ (numberOrString).map(x => x));
+var newArray = test(/** @type {array} */ ((numberOrString)).map(x => x));
+
+// The numberOrString.map CallExpression is typecast
+var newArray = /** @type {array} */ (numberOrString.map(x => x));
+var newArray = /** @type {array} */ ((numberOrString).map(x => x));
+var newArray = test(/** @type {array} */ (numberOrString.map(x => x)));
+var newArray = test(/** @type {array} */ ((numberOrString).map(x => x)));
+
+test(/** @type {number} */(num) + 1);
+test(/** @type {!Array} */(arrOrString).length + 1);
+test(/** @type {!Array} */((arrOrString)).length + 1);
+
+const data = functionCall(
+  arg1,
+  arg2,
+  /** @type {{height: number, width: number}} */ (arg3));
+
+const style = /** @type {{
+  width: number,
+  height: number,
+  marginTop: number,
+  marginLeft: number,
+  marginRight: number,
+  marginBottom: number,
+}} */ ({
+  width,
+  height,
+  ...margins,
+});
+
+const style2 =/**
+ * @type {{
+ *   width: number,
+ * }}
+*/({
+  width,
+});
+
+
 ```

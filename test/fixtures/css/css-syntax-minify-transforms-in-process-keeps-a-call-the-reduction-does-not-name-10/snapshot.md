@@ -19,11 +19,17 @@ Stylesheet[0,21]
 
 ```
 a {
-transform: var(--t);
+  transform: var(--t);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:var(--t)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:var(--t)}

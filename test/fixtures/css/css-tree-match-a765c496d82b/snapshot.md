@@ -23,7 +23,7 @@ Stylesheet[0,24]
 
 ```
 a {
-p: -MOZ-CALC(1px + 1%);
+  p: -MOZ-CALC(1px + 1%);
 }
 ```
 
@@ -31,4 +31,10 @@ p: -MOZ-CALC(1px + 1%);
 
 ```
 a{p:-moz-calc(1px + 1%)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:-MOZ-CALC(1px + 1%)}
 ```

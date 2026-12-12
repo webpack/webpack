@@ -31,11 +31,11 @@ Program[0,50] sourceType="module"
 
 ```
 function f() {
-switch (foo()) {
-case g():
-let x = 1;
-h(x);
-}
+  switch (foo()) {
+    case g():
+    let x = 1;
+    h(x);
+  }
 }
 ```
 
@@ -49,4 +49,10 @@ function f(){switch(foo()){case g():let x=1;h(x)}}
 
 ```
 function f(){switch(foo()){case g():let c=1;h(c)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(foo()){case g():let x=1;h(x)}}
 ```

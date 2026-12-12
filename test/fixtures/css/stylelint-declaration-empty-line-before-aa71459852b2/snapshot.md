@@ -23,8 +23,8 @@ alue=15 integer name[14,16] value[12,14]
 
 ```
 a {
-top: 15px;
-bottom: 5px;
+  top: 15px;
+  bottom: 5px;
 }
 ```
 
@@ -32,4 +32,10 @@ bottom: 5px;
 
 ```
 a{top:15px;bottom:5px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{\r\n\r\n top: 15px;\r\n bottom: 5px;}"
 ```

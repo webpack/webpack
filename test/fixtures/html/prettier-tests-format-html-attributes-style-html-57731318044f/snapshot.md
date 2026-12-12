@@ -7,7 +7,7 @@ attr[5,10|12,27|11,12|27,28]" open[0,29|1,4] close[29,35|31,34] text[35,37] attr
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,1052]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -105,16 +105,18 @@ display: inline
 ">
   </div>
 
-<div attribute-1 attribute-2 attribute-3 attribute-4 attribute-5 attribute-6 attribute-7 
-style="css-prop-1: css-value;css-prop-2: css-value;css-prop-3: css-value;css-prop-4: css-value;"
- attribute-1 attribute-2 attribute-3 attribute-4 attribute-5 attribute-6 attribute-7 >
+<div
+  attribute-1 attribute-2 attribute-3 attribute-4 attribute-5 attribute-6
+  attribute-7
+  style="css-prop-1: css-value;css-prop-2: css-value;css-prop-3: css-value;css-prop-4: css-value;"
+  attribute-1 attribute-2 attribute-3 attribute-4 attribute-5 attribute-6
+  attribute-7
+>
   </div>
 
-<div style="{{ ...styles }}" 
-></div>
+<div style="{{ ...styles }}"></div>
 
-<div style="color: red; {{ otherStyles }}"
-></div>
+<div style="color: red; {{ otherStyles }}"></div>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -170,4 +172,63 @@ display: inline
 <div style="{{ ...styles }}"></div>
 
 <div style="color: red; {{ otherStyles }}"></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div style="
+
+color:
+#fFf
+
+"></div>
+
+<div style=" "></div>
+<div style></div>
+
+<div style="
+
+all: initial;display: block;
+contain: content;text-align: center;
+
+
+
+background: linear-gradient(to left, hotpink, #FFF00F, #ccc, hsla(240, 100%, 50%, .05), transparent);
+background: linear-gradient(to left, hsla(240, 100%, 50%, .05), red);
+max-width: 500px;margin: 0 auto;
+border-radius: 8px;transition: transform .2s ease-out;
+
+"></div>
+
+
+
+<div style="
+background: linear-gradient(to left, hotpink, hsla(240, 100%, 50%, .05), transparent);
+"></div>
+
+<div style="   color : red;
+            display    :inline ">
+  </div>
+
+
+<div style="  
+
+color: green;
+
+display: inline 
+
+">
+  </div>
+
+<div attribute-1 attribute-2 attribute-3 attribute-4 attribute-5 attribute-6 attribute-7 
+style="css-prop-1: css-value;css-prop-2: css-value;css-prop-3: css-value;css-prop-4: css-value;"
+ attribute-1 attribute-2 attribute-3 attribute-4 attribute-5 attribute-6 attribute-7 >
+  </div>
+
+<div style="{{ ...styles }}" 
+></div>
+
+<div style="color: red; {{ otherStyles }}"
+></div>
 ```

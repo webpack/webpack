@@ -22,11 +22,17 @@ Program[0,24] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({get i() {}, i: 42});
+({ get i() {}, i: 42 });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({get i(){},i:42});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({ get i() { }, i: 42 })
 ```

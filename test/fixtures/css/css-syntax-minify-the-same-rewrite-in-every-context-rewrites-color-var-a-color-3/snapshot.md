@@ -27,9 +27,9 @@ Stylesheet[0,41]
 
 ```
 @media (width>=600px) {
-.a {
-color: var(--b);
-}
+  .a {
+    color: var(--b);
+  }
 }
 ```
 
@@ -40,6 +40,12 @@ color: var(--b);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@media (width>=600px){.a{color:var(--b)}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media (width>=600px){.a{color:var(--b)}}

@@ -29,10 +29,10 @@ Program[0,61] sourceType="module"
 
 ```
 function f(x) {
-if (x) {
-var s = () => {};
-}
-s();
+  if (x) {
+    var s = () => {};
+  }
+  s();
 }
 ```
 
@@ -46,4 +46,10 @@ function f(x){if(x){var s=()=>{}}s()}
 
 ```
 function f(x){if(x)var s=()=>{};s()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){if(x){/*#__NO_SIDE_EFFECTS__*/var s=()=>{}}s()}
 ```

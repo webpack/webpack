@@ -29,11 +29,17 @@ Program[0,48] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({.../a/}), {...1n}, {...function() {}}, {...() => {}};
+({ .../a/ }), { ...1n }, { ...function() {} }, { ...() => {} };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({.../a/}),{...1n},{...function(){}},{...()=>{}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({.../a/},{...1n},{...function(){}},{...()=>{}})
 ```

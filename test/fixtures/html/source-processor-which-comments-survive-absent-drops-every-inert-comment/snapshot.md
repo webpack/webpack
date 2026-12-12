@@ -7,7 +7,7 @@ open[0,5|1,4] comment[5,26|9,23|5,9]<!-- comment[26,42|30,39|26,30]<!-- close[42
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,48]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,24 +34,6 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <div></div>
 ```
 
-## prints {"mode":"minify","transforms":{"comments":"@license"}}: code
-
-```
-<div><!-- @license MIT --></div>
-```
-
-## prints {"mode":"minify","transforms":{"comments":{"regexp":"^\\s*@license"}}}: code
-
-```
-<div><!-- @license MIT --></div>
-```
-
-## prints {"mode":"minify","transforms":{"comments":{"fixture":"license"}}}: code
-
-```
-<div><!-- @license MIT --></div>
-```
-
 ## prints {"mode":"minify","transforms":{"comments":"some"}}: code
 
 ```
@@ -64,8 +46,26 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <div></div>
 ```
 
+## prints {"mode":"minify","transforms":{"comments":"@license"}}: code
+
+```
+<div><!-- @license MIT --></div>
+```
+
 ## prints {"mode":"minify","transforms":{}}: code
 
 ```
 <div></div>
+```
+
+## prints {"mode":"minify","transforms":{"comments":{"regexp":"^\\s*@license"}}}: code
+
+```
+<div><!-- @license MIT --></div>
+```
+
+## prints {"mode":"minify","transforms":{"comments":{"fixture":"license"}}}: code
+
+```
+<div><!-- @license MIT --></div>
 ```

@@ -43,11 +43,23 @@ Program[0,95] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-fn("a-b".split("-"), "a-b".split(/-/), "ab".substr(1, 1), "ab".slice(0, 1), "ab".substring(x));
+fn(
+  "a-b".split("-"),
+  "a-b".split(/-/),
+  "ab".substr(1, 1),
+  "ab".slice(0, 1),
+  "ab".substring(x)
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 fn("a-b".split("-"),"a-b".split(/-/),"ab".substr(1,1),"ab".slice(0,1),"ab".substring(x));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+fn("a-b".split("-"), "a-b".split(/-/), "ab".substr(1, 1), "ab".slice(0, 1), "ab".substring(x));
 ```

@@ -18,11 +18,17 @@ Stylesheet[0,25]
 
 ```
 #\.fake\-class {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+#\.fake\-class{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 #\.fake\-class{color:red}

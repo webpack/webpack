@@ -24,8 +24,8 @@ Stylesheet[0,47]
 
 ```
 a {
-animation: x 1s 3;
-animation-iteration-count: 1;
+  animation: x 1s 3;
+  animation-iteration-count: 1;
 }
 ```
 
@@ -33,4 +33,10 @@ animation-iteration-count: 1;
 
 ```
 a{animation:x 1s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 1s 3;animation-iteration-count:1}
 ```

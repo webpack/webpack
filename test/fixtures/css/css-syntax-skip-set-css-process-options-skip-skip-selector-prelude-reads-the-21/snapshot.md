@@ -25,11 +25,17 @@ Stylesheet[0,22]
 
 ```
 .a .b .c\{d {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a .b .c\{d{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a .b .c\{d{color:red}

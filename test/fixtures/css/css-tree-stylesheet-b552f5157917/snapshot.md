@@ -22,9 +22,9 @@ Stylesheet[0,47]
 
 ```
 @media test {
-@page {
-p: v;
-}
+  @page {
+    p: v;
+  }
 }
 ```
 
@@ -32,4 +32,14 @@ p: v;
 
 ```
 @media test{@page{p:v}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media test {
+    @page {
+        p: v;
+    }
+}
 ```

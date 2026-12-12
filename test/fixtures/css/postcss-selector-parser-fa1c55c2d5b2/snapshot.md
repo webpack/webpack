@@ -18,7 +18,7 @@ Stylesheet[16,29]
 
 ```
 h2 {
-color: red;
+  color: red;
 }
 ```
 
@@ -26,4 +26,10 @@ color: red;
 
 ```
 h2{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*test comment*/h2{color:red}
 ```

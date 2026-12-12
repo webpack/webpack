@@ -19,10 +19,16 @@ Program[0,14] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({get a() {}});
+({ get a() {} });
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+({get a(){}});
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ({get a(){}});

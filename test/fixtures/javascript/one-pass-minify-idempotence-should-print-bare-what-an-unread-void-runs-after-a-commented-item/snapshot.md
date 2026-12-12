@@ -24,11 +24,17 @@ Program[0,23] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-1, void {a: g()}.b;
+1, void { a: g() }.b;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 1,void{a:g()}.b;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! c */1,void{a:g()}.b
 ```

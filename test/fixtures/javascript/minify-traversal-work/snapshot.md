@@ -870,152 +870,203 @@ Program[0,5646] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var show = function(value) {
-if (typeof value === "function") return "[function]";
-try {
-return String(JSON.stringify(value, function(key, one) {
-return typeof one === "bigint" ? one + "n" : typeof one === "function" ? "[function]" : typeof one === "number" && (one !== one || one === Infinity || one === -Infinity || one === 0 && 1 / one === -Infinity) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
-}));
-} catch (error) {
-return String(value);
-}
-};
-var it = function(title, body) {
-console.log("it", title);
-try {
-body(function() {});
-} catch (error) {
-console.log("throws", error && error.name);
-}
-};
-var expect = function(value) {
-var matchers = new Proxy({}, {get: function(target, name) {
-if (name === "not" || name === "resolves" || name === "rejects") return matchers;
-return function() {
-if (/Snapshot$/.test(name)) return;
-if (/^toThrow/.test(name) && typeof value === "function") {
-try {
-console.log(name, "returns", show(value()));
-} catch (error) {
-console.log(name, "throws", error && error.name);
-}
-return;
-}
-console.log(name, show(value));
-};
-}});
-return matchers;
-};
-it("should preserve captured values beside nested functions with their own variables", () => {
-function capture(make) {
-function nested() {
-var source = make();
-for (var index = 0; index < source.value; index++) {
-var copy = index;
-}
-return copy;
-}
-const arrow = () => {
-var source = make();
-return source.value;
-};
-var source = make();
-function read() {
-var copy = source;
-return copy.value + copy.value;
-}
-return [ read, nested, arrow ];
-}
-let calls = 0;
-const readers = capture(() => ({value: ++calls}));
-expect(readers.map(read => read())).toEqual([ 2, 1, 3 ]);
-expect(readers[0]()).toBe(2);
-expect(calls).toBe(3);
-expect(capture.toString()).toMatchSnapshot();
-});
-it("should preserve copies of variables initialized inside a loop", () => {
-function capture(values) {
-const readers = [];
-for (var index = 0; index < values.length; index++) {
-var source = values[index];
-(function() {
-var copy = source;
-readers.push(() => copy.value + copy.value);
-})();
-}
-return readers;
-}
-expect(capture([ {value: 2}, {value: 3} ]).map(read => read())).toEqual([ 4, 6 ]);
-expect(capture.toString()).toMatchSnapshot();
-});
-it("should preserve copies when a generator resumes inside a loop", () => {
-function* capture(values) {
-for (var source of values) {
-yield function() {
-var copy = source;
-return () => copy.value + copy.value;
-}();
-}
-}
-const readers = Array.from(capture([ {value: 2}, {value: 3} ]));
-expect(readers.map(read => read())).toEqual([ 4, 6 ]);
-expect(capture.toString()).toMatchSnapshot();
-});
-it("should preserve assignments when joining bare declarations across blocks", () => {
-function joined(flag, calls) {
-var value;
-if (flag) {
-var extra;
-extra = calls.push(1);
-}
-value = calls.push(2);
-function inner() {
-var value;
-value = calls.push(3);
-return value;
-}
-var result = inner();
-value = calls.push(4);
-return [ value, extra, result ];
-}
-const calls = [];
-expect(joined(true, calls)).toEqual([ 4, 1, 3 ]);
-expect(calls).toEqual([ 1, 2, 3, 4 ]);
-calls.length = 0;
-expect(joined(false, calls)).toEqual([ 3, undefined, 2 ]);
-expect(calls).toEqual([ 2, 3, 4 ]);
-expect(joined.toString()).toMatchSnapshot();
-});
-it("should keep repeated member reads before a later write", () => {
-function read(object) {
-var result = object.value + object.value + (object.value = 5) + object.value;
-object.value = 9;
-return result;
-}
-const object = {value: 2};
-expect(read(object)).toBe(14);
-expect(object.value).toBe(9);
-expect(read.toString()).toMatchSnapshot();
-});
-it("should preserve getters and shadowed parameters during assignment folding", () => {
-function read(object, other) {
-var result = object.value + function(object) {
-var value = object.value + object.value;
-object.value = 7;
-return value + object.value;
-}(other) + object.value;
-return result;
-}
-let reads = 0;
-const outer = {get value() {
-return ++reads;
-}};
-const inner = {value: 3};
-expect(read(outer, inner)).toBe(16);
-expect(reads).toBe(2);
-expect(inner.value).toBe(7);
-expect(read.toString()).toMatchSnapshot();
-});
+var show =
+  function(value) {
+    if (typeof value === "function") return "[function]";
+    try {
+      return String(
+        JSON.stringify(
+          value,
+          function(key, one) {
+            return typeof one === "bigint" ? one + "n" : typeof one ===
+              "function" ? "[function]" : typeof one === "number" &&
+              (
+                  one !== one || one === Infinity ||
+                  one === -Infinity || one === 0 && 1 / one === -Infinity
+                ) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
+          }
+        )
+      );
+    } catch (error) {
+      return String(value);
+    }
+  };
+var it =
+  function(title, body) {
+    console.log("it", title);
+    try {
+      body(function() {});
+    } catch (error) {
+      console.log("throws", error && error.name);
+    }
+  };
+var expect =
+  function(value) {
+    var matchers =
+      new Proxy(
+        {},
+        {
+          get: function(target, name) {
+            if (
+              name === "not" || name === "resolves" || name === "rejects"
+            ) return matchers;
+            return function() {
+              if (/Snapshot$/.test(name)) return;
+              if (/^toThrow/.test(name) && typeof value === "function") {
+                try {
+                  console.log(name, "returns", show(value()));
+                } catch (error) {
+                  console.log(name, "throws", error && error.name);
+                }
+                return;
+              }
+              console.log(name, show(value));
+            };
+          }
+        }
+      );
+    return matchers;
+  };
+it(
+  "should preserve captured values beside nested functions with their own variables",
+  () => {
+    function capture(make) {
+      function nested() {
+        var source = make();
+        for (var index = 0; index < source.value; index++) {
+          var copy = index;
+        }
+        return copy;
+      }
+      const arrow =
+        () => {
+          var source = make();
+          return source.value;
+        };
+      var source = make();
+      function read() {
+        var copy = source;
+        return copy.value + copy.value;
+      }
+      return [read, nested, arrow];
+    }
+    let calls = 0;
+    const readers = capture(() => ({ value: ++calls }));
+    expect(readers.map(read => read())).toEqual([2, 1, 3]);
+    expect(readers[0]()).toBe(2);
+    expect(calls).toBe(3);
+    expect(capture.toString()).toMatchSnapshot();
+  }
+);
+it(
+  "should preserve copies of variables initialized inside a loop",
+  () => {
+    function capture(values) {
+      const readers = [];
+      for (var index = 0; index < values.length; index++) {
+        var source = values[index];
+        (
+          function() {
+            var copy = source;
+            readers.push(() => copy.value + copy.value);
+          }
+        )();
+      }
+      return readers;
+    }
+    expect(capture([{ value: 2 }, { value: 3 }]).map(read => read())).toEqual(
+      [4, 6]
+    );
+    expect(capture.toString()).toMatchSnapshot();
+  }
+);
+it(
+  "should preserve copies when a generator resumes inside a loop",
+  () => {
+    function* capture(values) {
+      for (var source of values) {
+        yield function() {
+          var copy = source;
+          return () => copy.value + copy.value;
+        }();
+      }
+    }
+    const readers = Array.from(capture([{ value: 2 }, { value: 3 }]));
+    expect(readers.map(read => read())).toEqual([4, 6]);
+    expect(capture.toString()).toMatchSnapshot();
+  }
+);
+it(
+  "should preserve assignments when joining bare declarations across blocks",
+  () => {
+    function joined(flag, calls) {
+      var value;
+      if (flag) {
+        var extra;
+        extra = calls.push(1);
+      }
+      value = calls.push(2);
+      function inner() {
+        var value;
+        value = calls.push(3);
+        return value;
+      }
+      var result = inner();
+      value = calls.push(4);
+      return [value, extra, result];
+    }
+    const calls = [];
+    expect(joined(true, calls)).toEqual([4, 1, 3]);
+    expect(calls).toEqual([1, 2, 3, 4]);
+    calls.length = 0;
+    expect(joined(false, calls)).toEqual([3, undefined, 2]);
+    expect(calls).toEqual([2, 3, 4]);
+    expect(joined.toString()).toMatchSnapshot();
+  }
+);
+it(
+  "should keep repeated member reads before a later write",
+  () => {
+    function read(object) {
+      var result =
+        object.value + object.value + (object.value = 5) + object.value;
+      object.value = 9;
+      return result;
+    }
+    const object = { value: 2 };
+    expect(read(object)).toBe(14);
+    expect(object.value).toBe(9);
+    expect(read.toString()).toMatchSnapshot();
+  }
+);
+it(
+  "should preserve getters and shadowed parameters during assignment folding",
+  () => {
+    function read(object, other) {
+      var result =
+        object.value +
+        function(object) {
+          var value = object.value + object.value;
+          object.value = 7;
+          return value + object.value;
+        }(other) +
+        object.value;
+      return result;
+    }
+    let reads = 0;
+    const outer =
+      {
+        get value() {
+          return ++reads;
+        }
+      };
+    const inner = { value: 3 };
+    expect(read(outer, inner)).toBe(16);
+    expect(reads).toBe(2);
+    expect(inner.value).toBe(7);
+    expect(read.toString()).toMatchSnapshot();
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -1034,4 +1085,195 @@ var show=function(value){if(`function`==typeof value)return`[function]`;try{retu
 
 ```
 var show=function(e){if(`function`==typeof e)return`[function]`;try{return String(JSON.stringify(e,function(e,t){return`bigint`==typeof t?t+`n`:`function`==typeof t?`[function]`:`number`==typeof t&&(t!=t||t===1/0||t===-1/0||t===0&&1/t==-1/0)?(t===0?`-0`:String(t))+` (number)`:t}))}catch(t){return String(e)}},it=function(e,t){console.log(`it`,e);try{t(function(){})}catch(e){console.log(`throws`,e&&e.name)}},expect=function(e){var t=new Proxy({},{get:function(r,a){return a===`not`||a===`resolves`||a===`rejects`?t:function(){if(!/Snapshot$/.test(a)){if(/^toThrow/.test(a)&&`function`==typeof e){try{console.log(a,`returns`,show(e()))}catch(e){console.log(a,`throws`,e&&e.name)}return}console.log(a,show(e))}}}});return t};it(`should preserve captured values beside nested functions with their own variables`,()=>{function e(e){var t=e();return[function(){var e=t;return e.value+e.value},function(){var t=e();for(var r=0;r<t.value;r++)var a=r;return a},()=>e().value]}let t=0,r=e(()=>({value:++t}));expect(r.map(e=>e())).toEqual([2,1,3]),expect(r[0]()).toBe(2),expect(t).toBe(3),expect(e.toString()).toMatchSnapshot()}),it(`should preserve copies of variables initialized inside a loop`,()=>{function e(e){let t=[];for(var r=0;r<e.length;r++){var a=e[r];!function(){var e=a;t.push(()=>e.value+e.value)}()}return t}expect(e([{value:2},{value:3}]).map(e=>e())).toEqual([4,6]),expect(e.toString()).toMatchSnapshot()}),it(`should preserve copies when a generator resumes inside a loop`,()=>{function*e(e){for(var t of e)yield(e=>()=>e.value+e.value)(t)}let t=Array.from(e([{value:2},{value:3}]));expect(t.map(e=>e())).toEqual([4,6]),expect(e.toString()).toMatchSnapshot()}),it(`should preserve assignments when joining bare declarations across blocks`,()=>{function e(e,t){if(e)var a=t.push(1);t.push(2);var o=t.push(3);return[t.push(4),a,o]}let t=[];expect(e(!0,t)).toEqual([4,1,3]),expect(t).toEqual([1,2,3,4]),t.length=0,expect(e(!1,t)).toEqual([3,void 0,2]),expect(t).toEqual([2,3,4]),expect(e.toString()).toMatchSnapshot()}),it(`should keep repeated member reads before a later write`,()=>{function e(e){var t=e.value+e.value+(e.value=5)+e.value;return e.value=9,t}let t={value:2};expect(e(t)).toBe(14),expect(t.value).toBe(9),expect(e.toString()).toMatchSnapshot()}),it(`should preserve getters and shadowed parameters during assignment folding`,()=>{function e(e,t){return e.value+function(e){var t=e.value+e.value;return e.value=7,t+e.value}(t)+e.value}let t=0,r={get value(){return++t}},a={value:3};expect(e(r,a)).toBe(16),expect(t).toBe(2),expect(a.value).toBe(7),expect(e.toString()).toMatchSnapshot()});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// The config case's `it` and `expect`, logging what each assertion reads,
+// so a print that changes a value or a throw runs otherwise.
+var show = function (value) {
+	if (typeof value === "function") return "[function]";
+	try {
+		return String(JSON.stringify(value, function (key, one) {
+			return typeof one === "bigint" ? one + "n" : typeof one === "function" ? "[function]" : typeof one === "number" && (one !== one || one === Infinity || one === -Infinity || (one === 0 && 1 / one === -Infinity)) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
+		}));
+	} catch (error) {
+		return String(value);
+	}
+};
+var it = function (title, body) {
+	console.log("it", title);
+	try {
+		body(function () {});
+	} catch (error) {
+		console.log("throws", error && error.name);
+	}
+};
+var expect = function (value) {
+	var matchers = new Proxy({}, {
+		get: function (target, name) {
+			if (name === "not" || name === "resolves" || name === "rejects") return matchers;
+			return function () {
+				if (/Snapshot$/.test(name)) return;
+				if (/^toThrow/.test(name) && typeof value === "function") {
+					try {
+						console.log(name, "returns", show(value()));
+					} catch (error) {
+						console.log(name, "throws", error && error.name);
+					}
+					return;
+				}
+				console.log(name, show(value));
+			};
+		}
+	});
+	return matchers;
+};
+
+it("should preserve captured values beside nested functions with their own variables", () => {
+	/**
+	 * @param {() => { value: number }} make creates the captured object
+	 * @returns {(() => number)[]} readers from separate scopes
+	 */
+	function capture(make) {
+		/** @returns {number} a value from a nested scope */
+		function nested() {
+			var source = make();
+			for (var index = 0; index < source.value; index++) {
+				var copy = index;
+			}
+			return copy;
+		}
+		const arrow = () => {
+			var source = make();
+			return source.value;
+		};
+		var source = make();
+		/** @returns {number} the captured value read twice */
+		function read() {
+			var copy = source;
+			return copy.value + copy.value;
+		}
+		return [read, nested, arrow];
+	}
+	let calls = 0;
+	const readers = capture(() => ({ value: ++calls }));
+	expect(readers.map((read) => read())).toEqual([2, 1, 3]);
+	expect(readers[0]()).toBe(2);
+	expect(calls).toBe(3);
+	expect(capture.toString()).toMatchSnapshot();
+});
+
+it("should preserve copies of variables initialized inside a loop", () => {
+	/**
+	 * @param {{ value: number }[]} values objects captured on successive iterations
+	 * @returns {(() => number)[]} readers holding separate copies
+	 */
+	function capture(values) {
+		const readers = [];
+		for (var index = 0; index < values.length; index++) {
+			var source = values[index];
+			(function () {
+				var copy = source;
+				readers.push(() => copy.value + copy.value);
+			})();
+		}
+		return readers;
+	}
+	expect(capture([{ value: 2 }, { value: 3 }]).map((read) => read())).toEqual([
+		4, 6
+	]);
+	expect(capture.toString()).toMatchSnapshot();
+});
+
+it("should preserve copies when a generator resumes inside a loop", () => {
+	/**
+	 * @param {{ value: number }[]} values objects captured across suspensions
+	 * @returns {Generator<() => number, void, unknown>} readers from each iteration
+	 */
+	function* capture(values) {
+		for (var source of values) {
+			yield (function () {
+				var copy = source;
+				return () => copy.value + copy.value;
+			})();
+		}
+	}
+	const readers = Array.from(capture([{ value: 2 }, { value: 3 }]));
+	expect(readers.map((read) => read())).toEqual([4, 6]);
+	expect(capture.toString()).toMatchSnapshot();
+});
+
+it("should preserve assignments when joining bare declarations across blocks", () => {
+	/**
+	 * @param {boolean} flag selects the conditional declaration
+	 * @param {number[]} calls records assignment order
+	 * @returns {(number | undefined)[]} values from the outer and inner scopes
+	 */
+	function joined(flag, calls) {
+		var value;
+		if (flag) {
+			var extra;
+			extra = calls.push(1);
+		}
+		value = calls.push(2);
+		/** @returns {number} the independently assigned inner value */
+		function inner() {
+			var value;
+			value = calls.push(3);
+			return value;
+		}
+		var result = inner();
+		value = calls.push(4);
+		return [value, extra, result];
+	}
+	const calls = [];
+	expect(joined(true, calls)).toEqual([4, 1, 3]);
+	expect(calls).toEqual([1, 2, 3, 4]);
+	calls.length = 0;
+	expect(joined(false, calls)).toEqual([3, undefined, 2]);
+	expect(calls).toEqual([2, 3, 4]);
+	expect(joined.toString()).toMatchSnapshot();
+});
+
+it("should keep repeated member reads before a later write", () => {
+	/**
+	 * @param {{ value: number }} object the object read and written
+	 * @returns {number} the value before the final write
+	 */
+	function read(object) {
+		var result = object.value + object.value + (object.value = 5) + object.value;
+		object.value = 9;
+		return result;
+	}
+	const object = { value: 2 };
+	expect(read(object)).toBe(14);
+	expect(object.value).toBe(9);
+	expect(read.toString()).toMatchSnapshot();
+});
+
+it("should preserve getters and shadowed parameters during assignment folding", () => {
+	/**
+	 * @param {{ value: number }} object the outer object
+	 * @param {{ value: number }} other the inner object
+	 * @returns {number} reads from both scopes
+	 */
+	function read(object, other) {
+		var result = object.value + (function (object) {
+			var value = object.value + object.value;
+			object.value = 7;
+			return value + object.value;
+		})(other) + object.value;
+		return result;
+	}
+	let reads = 0;
+	const outer = { get value() { return ++reads; } };
+	const inner = { value: 3 };
+	expect(read(outer, inner)).toBe(16);
+	expect(reads).toBe(2);
+	expect(inner.value).toBe(7);
+	expect(read.toString()).toMatchSnapshot();
+});
+
 ```

@@ -33,7 +33,7 @@ Program[0,47] sourceType="module"
 
 ```
 class K {
-m() {}
+  m() {}
 }
 o.a;
 new RegExp;
@@ -44,4 +44,14 @@ null?.b;
 
 ```
 class K{m(){}}o.a;new RegExp;null?.b;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class K { m() {} }
+o.a;
+new RegExp();
+null?.b;
+
 ```

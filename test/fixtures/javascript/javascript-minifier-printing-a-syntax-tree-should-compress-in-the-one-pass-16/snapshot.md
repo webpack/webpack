@@ -37,9 +37,9 @@ Program[0,64] sourceType="module"
 ```
 const a = 1;
 function f() {
-const b = g();
-h(b);
-return b;
+  const b = g();
+  h(b);
+  return b;
 }
 f(a);
 ```
@@ -54,4 +54,10 @@ const a=1;function f(){const b=g();h(b);return b}f(a);
 
 ```
 const a=1;function f(){let n=g();return h(n),n}f();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = 1; function f() { const b = g(); h(b); return b } f(a)
 ```

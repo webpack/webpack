@@ -31,12 +31,18 @@ Program[0,41] sourceType="module"
 
 ```
 function g(a, b) {
-var r = a + b;
-return [ [ r ][0] ];
+  var r = a + b;
+  return [[r][0]];
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function g(a,b){var r=a+b;return[[r][0]]}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function g(a,b){var r=a+b;return[[r][0]]}

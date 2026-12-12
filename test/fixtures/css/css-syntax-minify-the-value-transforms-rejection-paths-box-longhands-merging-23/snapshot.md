@@ -22,8 +22,8 @@ Stylesheet[0,58]
 
 ```
 a {
-outline: 1px solid !important;
-outline-color: red !important;
+  outline: 1px solid !important;
+  outline-color: red !important;
 }
 ```
 
@@ -31,4 +31,10 @@ outline-color: red !important;
 
 ```
 a{outline:1px solid red!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{outline:1px solid!important;outline-color:red!important}
 ```

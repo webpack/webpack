@@ -32,7 +32,7 @@ Program[0,56] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(Object.keys({[Infinity]: 1, [NaN]: 2}).join());
+console.log(Object.keys({ [Infinity]: 1, [NaN]: 2 }).join());
 ```
 
 ## prints {"mode":"minify"}: code
@@ -45,4 +45,10 @@ console.log(Object.keys({[Infinity]:1,[NaN]:2}).join());
 
 ```
 console.log("Infinity,NaN");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(Object.keys({[Infinity]:1, [NaN]:2}).join())
 ```

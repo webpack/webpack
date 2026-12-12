@@ -26,11 +26,17 @@ Stylesheet[0,25]
 
 ```
 a:nth-child(1 of .x) {
-b: c;
+  b: c;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a:nth-child(1 of .x){b:c}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:nth-child(1 of .x){b:c}

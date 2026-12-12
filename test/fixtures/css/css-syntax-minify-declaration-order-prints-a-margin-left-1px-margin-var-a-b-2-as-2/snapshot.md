@@ -23,9 +23,9 @@ Stylesheet[0,40]
 
 ```
 a {
---b: 2;
-margin-left: 1px;
-margin: var(--a);
+  --b: 2;
+  margin-left: 1px;
+  margin: var(--a);
 }
 ```
 
@@ -39,4 +39,10 @@ a{--b:2;margin-left:1px;margin:var(--a)}
 
 ```
 a{--b:2;margin:var(--a)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--b:2;margin-left:1px;margin:var(--a)}
 ```

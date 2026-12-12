@@ -23,8 +23,8 @@ Stylesheet[0,34]
 
 ```
 a {
---foo: 1;
-top: var(--foo)px;
+  --foo: 1;
+  top: var(--foo)px;
 }
 ```
 
@@ -32,4 +32,10 @@ top: var(--foo)px;
 
 ```
 a{--foo:1;top:var(--foo)px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 1; top: var(--foo)px; }
 ```

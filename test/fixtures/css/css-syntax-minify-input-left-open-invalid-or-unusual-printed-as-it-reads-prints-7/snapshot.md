@@ -22,7 +22,7 @@ Stylesheet[0,17]
 
 ```
 .p {
-@supports ((di));
+  @supports ((di));
 }
 ```
 
@@ -30,4 +30,10 @@ Stylesheet[0,17]
 
 ```
 .p{@supports(di)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@supports( (di
 ```

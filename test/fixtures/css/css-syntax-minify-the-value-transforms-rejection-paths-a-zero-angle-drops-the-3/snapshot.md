@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 a {
-transform: skew(0deg,0deg);
+  transform: skew(0deg,0deg);
 }
 ```
 
@@ -29,4 +29,10 @@ transform: skew(0deg,0deg);
 
 ```
 a{transform:skew(0,0)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:skew(0deg,0deg)}
 ```

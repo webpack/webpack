@@ -27,14 +27,20 @@ Program[0,24] sourceType="module"
 
 ```
 class A {
-#a;
-m() {
-this.#a;
-}
+  #a;
+  m() {
+    this.#a;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+class A{#a;m(){this.#a}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 class A{#a;m(){this.#a}}

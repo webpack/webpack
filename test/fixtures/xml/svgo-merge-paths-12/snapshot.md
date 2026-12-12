@@ -92,8 +92,14 @@ Document[0,993]
     <path style="mask:url(#mask)" fill="red" d="M 200 100 H 300 v 80 H 200 z"/>
     <path class="lg" fill="red" d="M 0 200 h 100 v 80 H 0 z"/>
     <path class="lg" fill="red" d="M 200 200 H 300 v 80 H 200 z"/>
-    <path style="mask-image: linear-gradient(to left top,black, transparent)" fill="red" d="M 0 300 h 100 v 80 H 0 z"/>
-    <path style="mask-image: linear-gradient(to left top,black, transparent)" fill="red" d="M 200 300 H 300 v 80 H 200 z"/>
+    <path
+  style="mask-image: linear-gradient(to left top,black, transparent)" fill="red"
+  d="M 0 300 h 100 v 80 H 0 z"
+/>
+    <path
+  style="mask-image: linear-gradient(to left top,black, transparent)" fill="red"
+  d="M 200 300 H 300 v 80 H 200 z"
+/>
 </svg>
 ```
 
@@ -101,4 +107,49 @@ Document[0,993]
 
 ```
 <svg viewBox="-5 -5 400 400" xmlns="http://www.w3.org/2000/svg"><style>path.lg{mask:url(#mask)}</style><mask id="mask" maskContentUnits="objectBoundingBox"><rect fill="#fff" height="100%" width="100%" x="0" y="0"/><circle fill="#000" cx=".5" cy=".5" r=".5"/></mask><path fill="red" d="M0 0h100v80H0z" mask="url(#mask)"/><path fill="red" d="M200 0h100v80h-100z" mask="url(#mask)"/><path fill="red" d="M0 100h100v80H0z" style="mask:url(#mask)"/><path fill="red" d="M200 100h100v80h-100z" style="mask:url(#mask)"/><path fill="red" d="M0 200h100v80H0z" class="lg"/><path fill="red" d="M200 200h100v80h-100z" class="lg"/><path fill="red" d="M0 300h100v80H0z" style="mask-image:linear-gradient(to left top,#000,#0000)"/><path fill="red" d="M200 300h100v80h-100z" style="mask-image:linear-gradient(to left top,#000,#0000)"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 400 400">
+    <style>
+        path.lg{mask:url(#mask);}
+    </style>
+    <mask id="mask" maskContentUnits="objectBoundingBox">
+        <rect fill="white" x="0" y="0" width="100%" height="100%"/>
+        <circle fill="black" cx=".5" cy=".5" r=".5"/>
+    </mask>
+    <path mask="url(#mask)" fill="red" d="M 0 0 H 100 V 80 H 0 z"/>
+    <path mask="url(#mask)" fill="red" d="M 200 0 H 300 V 80 H 200 z"/>
+    <path style="mask:url(#mask)" fill="red" d="M 0 100 h 100 v 80 H 0 z"/>
+    <path style="mask:url(#mask)" fill="red" d="M 200 100 H 300 v 80 H 200 z"/>
+    <path class="lg" fill="red" d="M 0 200 h 100 v 80 H 0 z"/>
+    <path class="lg" fill="red" d="M 200 200 H 300 v 80 H 200 z"/>
+    <path style="mask-image: linear-gradient(to left top,black, transparent)" fill="red" d="M 0 300 h 100 v 80 H 0 z"/>
+    <path style="mask-image: linear-gradient(to left top,black, transparent)" fill="red" d="M 200 300 H 300 v 80 H 200 z"/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 400 400">
+    <style>
+        path.lg{mask:url(#mask);}
+    </style>
+    <mask id="mask" maskContentUnits="objectBoundingBox">
+        <rect fill="white" x="0" y="0" width="100%" height="100%"/>
+        <circle fill="black" cx=".5" cy=".5" r=".5"/>
+    </mask>
+    <path mask="url(#mask)" fill="red" d="M 0 0 H 100 V 80 H 0 z"/>
+    <path mask="url(#mask)" fill="red" d="M 200 0 H 300 V 80 H 200 z"/>
+    <path style="mask:url(#mask)" fill="red" d="M 0 100 h 100 v 80 H 0 z"/>
+    <path style="mask:url(#mask)" fill="red" d="M 200 100 H 300 v 80 H 200 z"/>
+    <path class="lg" fill="red" d="M 0 200 h 100 v 80 H 0 z"/>
+    <path class="lg" fill="red" d="M 200 200 H 300 v 80 H 200 z"/>
+    <path style="mask-image: linear-gradient(to left top,black, transparent)" fill="red" d="M 0 300 h 100 v 80 H 0 z"/>
+    <path style="mask-image: linear-gradient(to left top,black, transparent)" fill="red" d="M 200 300 H 300 v 80 H 200 z"/>
+</svg>
+
 ```

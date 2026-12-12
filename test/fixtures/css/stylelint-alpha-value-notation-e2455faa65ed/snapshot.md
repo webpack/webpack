@@ -29,7 +29,7 @@ Stylesheet[0,44]
 
 ```
 a {
-color: hsl(from blue var(--hsl) / 0.5);
+  color: hsl(from blue var(--hsl) / 0.5);
 }
 ```
 
@@ -37,4 +37,10 @@ color: hsl(from blue var(--hsl) / 0.5);
 
 ```
 a{color:hsl(from blue var(--hsl) / .5)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: hsl(from blue var(--hsl) / 0.5) }
 ```

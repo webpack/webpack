@@ -30,12 +30,12 @@ Stylesheet[0,84]
 
 ```
 .a {
-padding-top: 0;
-color: red;
+  padding-top: 0;
+  color: red;
 }.a {
-padding-bottom: 2px;
-padding-left: 2px;
-padding-right: 2px;
+  padding-bottom: 2px;
+  padding-left: 2px;
+  padding-right: 2px;
 }
 ```
 
@@ -43,4 +43,10 @@ padding-right: 2px;
 
 ```
 .a{color:red;padding:0 2px 2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{padding-top:0;color:red}.a{padding-bottom:2px;padding-left:2px;padding-right:2px}
 ```

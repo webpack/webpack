@@ -23,6 +23,11 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
-ul.list.list--modifier, a {
-}
+ul.list.list--modifier, a {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+ul.list.list--modifier, a { }
 ```

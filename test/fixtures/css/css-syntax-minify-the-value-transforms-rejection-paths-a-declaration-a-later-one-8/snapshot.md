@@ -20,8 +20,8 @@ Stylesheet[0,32]
 
 ```
 a {
-color: red;
-color: rebeccapurple;
+  color: red;
+  color: rebeccapurple;
 }
 ```
 
@@ -29,4 +29,10 @@ color: rebeccapurple;
 
 ```
 a{color:#639}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;color:rebeccapurple}
 ```

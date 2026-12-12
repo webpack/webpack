@@ -58,28 +58,28 @@ Program[0,120] sourceType="module"
 
 ```
 for (;;) {
-if (b) {
-x();
-continue;
-}
-y();
+  if (b) {
+    x();
+    continue;
+  }
+  y();
 }
 function f(a) {
-if (a) {
-x();
-return;
-}
-y();
+  if (a) {
+    x();
+    return;
+  }
+  y();
 }
 function g(a) {
-if (a) {
-x();
-return;
-}
-if (a) {
-x();
-return;
-}
+  if (a) {
+    x();
+    return;
+  }
+  if (a) {
+    x();
+    return;
+  }
 }
 ```
 
@@ -93,4 +93,10 @@ for(;;){if(b){x();continue}y()}function f(a){if(a){x();return}y()}function g(a){
 
 ```
 for(;;)b?x():y();function f(n){if(n){x();return}/*c*/y()}function g(n){if(n)x();else if(n)x()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;;){if(b){x();continue}y()}function f(a){if(a){x();return}/*c*/y()}function g(a){if(a){x();return}if(a){x();return}}
 ```

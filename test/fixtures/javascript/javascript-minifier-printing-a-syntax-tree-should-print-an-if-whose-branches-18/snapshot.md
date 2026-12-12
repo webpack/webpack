@@ -26,7 +26,7 @@ Program[0,54] sourceType="module"
 
 ```
 function f(t) {
-if (t) return g(); else return g();
+  if (t) return g(); else return g();
 }
 ```
 
@@ -40,4 +40,10 @@ function f(t){if(t)return g();else return g()}
 
 ```
 function f(t){return t/*! c */?g():g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t){if(t/*! c */)return g();else return g()}
 ```

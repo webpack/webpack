@@ -55,9 +55,15 @@ Program[0,163] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log([ void 0 ] + "a", [ null, void 0 ] + "b", [ undefined, 1 ] + "", [ void g() ] + "c", [ (() => {})() ] + "d");
+console.log(
+  [void 0] + "a",
+  [null, void 0] + "b",
+  [undefined, 1] + "",
+  [void g()] + "c",
+  [(() => {})()] + "d"
+);
 function f(undefined) {
-return [ undefined ] + "";
+  return [undefined] + "";
 }
 ```
 
@@ -71,4 +77,12 @@ console.log([void 0]+"a",[null,void 0]+"b",[undefined,1]+"",[void g()]+"c",[(()=
 
 ```
 console.log("a",",b",",1",[void g()]+"c","d");function f(n){return[n]+""}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log([void 0] + "a", [null, void 0] + "b", [undefined, 1] + "", [void g()] + "c", [(() => {})()] + "d");
+function f(undefined) { return [undefined] + ""; }
+
 ```

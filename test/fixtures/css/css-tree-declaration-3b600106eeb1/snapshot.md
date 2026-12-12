@@ -21,7 +21,7 @@ Stylesheet[0,23]
 
 ```
 a {
---var: !important ();
+  --var: !important ();
 }
 ```
 
@@ -29,4 +29,10 @@ a {
 
 ```
 a{--var:!important ()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--var: !important ()}
 ```

@@ -23,7 +23,7 @@ Stylesheet[0,35]
 
 ```
 a {
-font: italic 16px "SomeFont";
+  font: italic 16px "SomeFont";
 }
 ```
 
@@ -31,4 +31,10 @@ font: italic 16px "SomeFont";
 
 ```
 a{font:italic 16px SomeFont}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: italic 16px "SomeFont"; }
 ```

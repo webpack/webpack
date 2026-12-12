@@ -25,8 +25,8 @@ Stylesheet[0,39]
 
 ```
 a {
---x: foo  #f00 bar(#f00);
-color: #f00;
+  --x: foo  #f00 bar(#f00);
+  color: #f00;
 }
 ```
 
@@ -48,4 +48,10 @@ a{--x:foo blue bar(blue);color:blue}
 Hash[12,16] !replace
 Hash[21,25] !replace
 Hash[34,38] !replace
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x: foo  #f00 bar(#f00) ;color:#f00}
 ```

@@ -21,13 +21,19 @@ Stylesheet[0,27]
 
 ```
 @supports screen {
-a {
-b: blue;
-}
+  a {
+    b: blue;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@supports screen{a{b:blue}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @supports screen{a{b:blue}}

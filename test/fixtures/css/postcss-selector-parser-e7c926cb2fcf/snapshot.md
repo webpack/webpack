@@ -25,13 +25,19 @@ warning[6,7]:unexpected-right-curly-bracket
 
 ```
 $ {
-Step;
+  Step;
 } {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+${Step}{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ${Step}{color:red}

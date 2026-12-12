@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 a {
-width: max(1px,2px);
+  width: max(1px,2px);
 }
 ```
 
@@ -29,4 +29,10 @@ width: max(1px,2px);
 
 ```
 a{width:2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:max(1px,2px)}
 ```

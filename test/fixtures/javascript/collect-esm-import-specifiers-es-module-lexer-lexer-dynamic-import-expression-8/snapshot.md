@@ -23,11 +23,17 @@ Program[0,28] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import({x: x, y: y}, attributes);
+import({ x: x, y: y }, attributes);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 import({x:x,y:y},attributes);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import({ x, y }, attributes)
 ```

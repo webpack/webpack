@@ -38,11 +38,11 @@ Program[0,71] sourceType="module"
 
 ```
 function inner(b, c) {
-({r: 1, s() {}});
-class D {
-g=2;
-h() {}
-}
+  ({ r: 1, s() {} });
+  class D {
+    g=2;
+    h() {}
+  }
 }
 ```
 
@@ -50,4 +50,11 @@ h() {}
 
 ```
 function inner(b,c){({r:1,s(){}});class D{g=2;h(){}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function inner(b, c) { ({ r: 1, s() {} }); class D { g = 2; h() {} } }
+
 ```

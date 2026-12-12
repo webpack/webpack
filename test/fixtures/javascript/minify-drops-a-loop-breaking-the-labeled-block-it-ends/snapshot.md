@@ -98,29 +98,29 @@ Program[0,418] sourceType="module"
 
 ```
 function ended() {
-block: {
-for (;;) break block;
-}
-console.log("ended");
+  block: {
+    for (;;) break block;
+  }
+  console.log("ended");
 }
 function kept() {
-block: {
-for (;;) break block;
-console.log("skipped");
-}
-console.log("kept");
+  block: {
+    for (;;) break block;
+    console.log("skipped");
+  }
+  console.log("kept");
 }
 function joined() {
-block: {
-console.log("first");
-for (;;) break block;
-}
+  block: {
+    console.log("first");
+    for (;;) break block;
+  }
 }
 function declared() {
-block: {
-for (var i = console.log("declared"); ;) break block;
-}
-return [ i, i ];
+  block: {
+    for (var i = console.log("declared"); ;) break block;
+  }
+  return [i, i];
 }
 ended();
 kept();
@@ -138,4 +138,39 @@ function ended(){block:{for(;;)break block}console.log("ended")}function kept(){
 
 ```
 function ended(){console.log("ended")}function kept(){block:{for(;;)break block;console.log("skipped")}console.log("kept")}function joined(){console.log("first")}function declared(){var i=console.log("declared");return[i,i]}ended(),kept(),joined(),declared();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function ended() {
+	block: {
+		for (;;) break block;
+	}
+	console.log("ended");
+}
+function kept() {
+	block: {
+		for (;;) break block;
+		console.log("skipped");
+	}
+	console.log("kept");
+}
+function joined() {
+	block: {
+		console.log("first");
+		for (;;) break block;
+	}
+}
+function declared() {
+	block: {
+		for (var i = console.log("declared"); ; ) break block;
+	}
+	return [i, i];
+}
+ended();
+kept();
+joined();
+declared();
+
 ```

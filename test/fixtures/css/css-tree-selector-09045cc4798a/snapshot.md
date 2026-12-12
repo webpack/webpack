@@ -18,11 +18,17 @@ Stylesheet[0,15]
 
 ```
 #-id {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+#-id{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 #-id{color:red}

@@ -23,10 +23,10 @@ Stylesheet[0,42]
 
 ```
 @keyframes k {
-0% {
-transform: none;
-opacity: 0;
-}
+  0% {
+    transform: none;
+    opacity: 0;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ opacity: 0;
 
 ```
 @keyframes k{0%{opacity:0;transform:none}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{transform:none;opacity:0}}
 ```

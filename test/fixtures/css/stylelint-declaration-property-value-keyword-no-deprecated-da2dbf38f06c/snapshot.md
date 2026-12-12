@@ -19,7 +19,7 @@ Stylesheet[0,33]
 
 ```
 a {
-color: InactiveCaptionText;
+  color: InactiveCaptionText;
 }
 ```
 
@@ -27,4 +27,10 @@ color: InactiveCaptionText;
 
 ```
 a{color:inactivecaptiontext}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: InactiveCaptionText; }
 ```

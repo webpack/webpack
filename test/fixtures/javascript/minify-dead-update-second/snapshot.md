@@ -41,13 +41,15 @@ Program[0,188] sourceType="module"
 
 ```
 export default function runSecondChunkUpdate() {
-const log = [];
-(function() {
-let secondChunkUpdate = 1;
-secondChunkUpdate++;
-log.push("second-chunk-ran");
-})();
-return log;
+  const log = [];
+  (
+    function() {
+      let secondChunkUpdate = 1;
+      secondChunkUpdate++;
+      log.push("second-chunk-ran");
+    }
+  )();
+  return log;
 }
 ```
 
@@ -61,4 +63,19 @@ export default function runSecondChunkUpdate(){const log=[];(function(){let seco
 
 ```
 export default function runSecondChunkUpdate(){let log=[];return log.push("second-chunk-ran"),log}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export default function runSecondChunkUpdate() {
+	const log = [];
+	(function () {
+		let secondChunkUpdate = 1;
+		secondChunkUpdate++;
+		log.push("second-chunk-ran");
+	})();
+	return log;
+}
+
 ```

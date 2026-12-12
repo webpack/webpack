@@ -51,7 +51,7 @@ Object(f)(1, 2);
 Object(a.b)(x);
 Object(a[b])`x`;
 function k(f) {
-Object(f)(1);
+  Object(f)(1);
 }
 ```
 
@@ -65,4 +65,10 @@ Object(f)(1,2);Object(a.b)(x);Object(a[b])`x`;function k(f){Object(f)(1)}
 
 ```
 f(1,2),(0,a.b)(x),(0,a[b])`x`;function k(b){b(1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object(f)(1,2);Object(a.b)(x);Object(a[b])`x`;function k(f){Object(f)(1)}
 ```

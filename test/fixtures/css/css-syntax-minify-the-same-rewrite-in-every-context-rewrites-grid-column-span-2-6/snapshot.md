@@ -34,10 +34,10 @@ Stylesheet[0,76]
 
 ```
 @container card (width>=400px) {
-.a {
-grid-column: span 2/3;
-grid-column-start: 1;
-}
+  .a {
+    grid-column: span 2/3;
+    grid-column-start: 1;
+  }
 }
 ```
 
@@ -51,4 +51,10 @@ grid-column-start: 1;
 
 ```
 @container card (width>=400px){.a{grid-column:1/3}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@container card (width>=400px){.a{grid-column:span 2/3;grid-column-start:1}}
 ```

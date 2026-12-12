@@ -102,14 +102,16 @@ Program[0,366] sourceType="module"
 
 ```
 var o = {};
-Object.defineProperty(o, "zDef", {value: 1});
-Object["defineProperty"](o, "zIdx", {value: 2});
+Object.defineProperty(o, "zDef", { value: 1 });
+Object["defineProperty"](o, "zIdx", { value: 2 });
 console.defineProperty = function() {};
 console.defineProperty(o, "zNot");
-Object?.defineProperty(o, "zOpt", {value: 3});
-(async function() {
-return (await o).zDef;
-})();
+Object?.defineProperty(o, "zOpt", { value: 3 });
+(
+  async function() {
+    return (await o).zDef;
+  }
+)();
 console.log(o.zDef, o.zIdx, o.zOpt, o["zIdx"], o?.zIdx, o[0 ? "zDef" : "zIdx"]);
 ```
 
@@ -171,4 +173,10 @@ var o={};Object.defineProperty(o,"zDef",{value:1}),Object.defineProperty(o,"zIdx
 
 ```
 var o={};Object.defineProperty(o,"o",{value:1}),Object.defineProperty(o,"i",{value:2}),console.defineProperty=function(){},console.defineProperty(o,"zNot"),Object?.defineProperty(o,"u",{value:3}),async function(){return(await o).o}(),console.log(o.o,o.i,o.u,o.zIdx,o?.i,o.i);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = {}; Object.defineProperty(o, "zDef", { value: 1 }); Object["defineProperty"](o, "zIdx", { value: 2 }); console.defineProperty = function () {}; console.defineProperty(o, "zNot"); Object?.defineProperty(o, "zOpt", { value: 3 }); (async function () { return (await o).zDef; })(); console.log(o.zDef, o.zIdx, o.zOpt, o["zIdx"], o?.zIdx, o[0 ? "zDef" : "zIdx"]);
 ```

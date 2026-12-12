@@ -41,8 +41,8 @@ Program[0,59] sourceType="module"
 
 ```
 A: B: for (var i = 0; i < 3; i++) {
-if (i == 1) continue A;
-console.log(i);
+  if (i == 1) continue A;
+  console.log(i);
 }
 ```
 
@@ -56,4 +56,10 @@ A:B:for(var i=0;i<3;i++){if(i==1)continue A;console.log(i)}
 
 ```
 for(var i=0;i<3;i++)i==1||console.log(i);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+A:B:for(var i=0;i<3;i++){if(i==1)continue A;console.log(i)}
 ```

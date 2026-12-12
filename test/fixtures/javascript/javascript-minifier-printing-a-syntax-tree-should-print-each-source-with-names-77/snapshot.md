@@ -78,15 +78,15 @@ Program[0,217] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {["__proto__"]: __proto__};
-x = {__proto__: __proto__};
-x = {__proto__: a};
-x = {__proto__: a};
-x = {["__proto__"]: a};
-({__proto__} = a);
-({__proto__: b} = a);
-x = {__proto__() {}};
-x = {get __proto__() {}};
+x = { ["__proto__"]: __proto__ };
+x = { __proto__: __proto__ };
+x = { __proto__: a };
+x = { __proto__: a };
+x = { ["__proto__"]: a };
+({ __proto__ } = a);
+({ __proto__: b } = a);
+x = { __proto__() {} };
+x = { get __proto__() {} };
 ```
 
 ## prints {"mode":"minify"}: code
@@ -131,4 +131,10 @@ x={__proto__},x={__proto__:__proto__},x={__proto__:a},x={__proto__:a},x={[`__pro
 
 ```
 x={__proto__},x={__proto__:__proto__},x={__proto__:a},x={__proto__:a},x={[`__proto__`]:a},({__proto__}=a),({__proto__:b}=a),x={__proto__(){}},x={get __proto__(){}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { __proto__ }; x = { __proto__: __proto__ }; x = { '__proto__': a }; x = { __proto__: a }; x = { ['__proto__']: a }; ({ __proto__ } = a); ({ __proto__: b } = a); x = { __proto__() {} }; x = { get __proto__() {} };
 ```

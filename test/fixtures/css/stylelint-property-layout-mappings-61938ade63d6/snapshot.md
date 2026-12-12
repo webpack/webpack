@@ -19,7 +19,7 @@ Stylesheet[0,37]
 
 ```
 a {
-will-change: padding-block-end;
+  will-change: padding-block-end;
 }
 ```
 
@@ -27,4 +27,10 @@ will-change: padding-block-end;
 
 ```
 a{will-change:padding-block-end}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { will-change: padding-block-end; }
 ```

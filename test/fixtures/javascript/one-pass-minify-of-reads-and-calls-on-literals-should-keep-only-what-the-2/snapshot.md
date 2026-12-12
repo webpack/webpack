@@ -42,19 +42,32 @@ Program[0,79] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-[a]() {}
-static ["b"]=1;
-#p;
-get [c]() {}
-static {}
-static d=1;
-}), x = (class {
-[e];
-}, 1);
+(
+  class {
+    [a]() {}
+    static ["b"]=1;
+    #p;
+    get [c]() {}
+    static {}
+    static d=1;
+  }
+),
+x =
+  (
+    class {
+      [e];
+    },
+    1
+  );
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+(class{[a](){}static["b"]=1;#p;get[c](){}static{}static d=1}),x=(class{[e]},1);
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 (class{[a](){}static["b"]=1;#p;get[c](){}static{}static d=1}),x=(class{[e]},1);

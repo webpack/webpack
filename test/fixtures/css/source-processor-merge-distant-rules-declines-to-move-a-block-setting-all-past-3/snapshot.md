@@ -26,11 +26,11 @@ Stylesheet[0,36]
 
 ```
 h1 {
-margin: 0;
+  margin: 0;
 }p {
-all: unset;
+  all: unset;
 }h2 {
-margin: 0;
+  margin: 0;
 }
 ```
 
@@ -44,4 +44,10 @@ h1{margin:0}p{all:unset}h2{margin:0}
 
 ```
 h1,h2{margin:0}p{all:unset}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h1{margin:0}p{all:unset}h2{margin:0}
 ```

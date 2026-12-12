@@ -27,7 +27,12 @@ Stylesheet[0,28]
 
 ```
 a {
-&:nth-child(3n + 1) {
+  &:nth-child(3n + 1) {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:nth-child(3n + 1) {} }
 ```

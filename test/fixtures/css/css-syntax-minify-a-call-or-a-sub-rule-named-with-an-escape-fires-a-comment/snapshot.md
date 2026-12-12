@@ -18,7 +18,7 @@ Stylesheet[5,11]
 
 ```
 b {
-c: d;
+  c: d;
 }
 ```
 
@@ -32,4 +32,10 @@ b{c:d}
 
 ```
 Comment[0,5] /Comment QualifiedRule[5,11] Ident[5,6] /Ident Declaration(c)[7,10] Ident[9,10] /Ident /Declaration /QualifiedRule
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*a*/b{c:d}
 ```

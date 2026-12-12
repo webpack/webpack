@@ -27,11 +27,13 @@ Program[0,62] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-function a() {}
-function b() {}
-g(b);
-})();
+(
+  function() {
+    function a() {}
+    function b() {}
+    g(b);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -44,4 +46,10 @@ g(b);
 
 ```
 !function(){/*! keep */function b(){}g(b)}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){function a(){} /*! keep */ function b(){} g(b)})()
 ```

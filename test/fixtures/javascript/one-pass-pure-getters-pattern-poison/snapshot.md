@@ -86,22 +86,22 @@ Program[0,319] sourceType="module"
 
 ```
 try {
-const {arguments: a = 0} = () => {};
+  const { arguments: a = 0 } = () => {};
 } catch (e) {
-console.log("arguments throws");
+  console.log("arguments throws");
 }
 try {
-const {caller} = class {};
+  const { caller } = class {};
 } catch (e) {
-console.log("caller throws");
+  console.log("caller throws");
 }
-function take({arguments: unused, kept}) {
-console.log(kept);
+function take({ arguments: unused, kept }) {
+  console.log(kept);
 }
 try {
-take(() => {});
+  take(() => {});
 } catch (e) {
-console.log("parameter throws");
+  console.log("parameter throws");
 }
 ```
 
@@ -121,4 +121,28 @@ try{let{arguments:a=0}=()=>{}}catch(e){console.log("arguments throws")}try{let{c
 
 ```
 try{let{arguments:a=0}=()=>{}}catch(e){console.log("arguments throws")}try{let{caller}=class{}}catch(e){console.log("caller throws")}function take({arguments:unused,kept}){console.log(kept)}try{take(()=>{})}catch(e){console.log("parameter throws")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try {
+	const { arguments: a = 0 } = () => {};
+} catch (e) {
+	console.log("arguments throws");
+}
+try {
+	const { caller } = class {};
+} catch (e) {
+	console.log("caller throws");
+}
+function take({ arguments: unused, kept }) {
+	console.log(kept);
+}
+try {
+	take(() => {});
+} catch (e) {
+	console.log("parameter throws");
+}
+
 ```

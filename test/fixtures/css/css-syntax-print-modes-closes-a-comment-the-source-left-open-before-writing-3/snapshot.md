@@ -21,7 +21,7 @@ warning[8,9]:missing-qualified-rule-block
 
 ```
  {
-y/**/;
+  y/**/;
 }
 ```
 
@@ -29,4 +29,12 @@ y/**/;
 
 ```
 {y/**/}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+ {
+y/**/;
+}
 ```

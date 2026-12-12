@@ -31,11 +31,11 @@ Program[0,37] sourceType="module"
 
 ```
 function f() {
-try {
-g();
-} catch ({a}) {
-h();
-}
+  try {
+    g();
+  } catch ({ a }) {
+    h();
+  }
 }
 ```
 
@@ -46,6 +46,12 @@ function f(){try{g()}catch({a}){h()}}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"ecma":2020}: code
+
+```
+function f(){try{g()}catch({a}){h()}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(){try{g()}catch({a}){h()}}

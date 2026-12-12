@@ -27,9 +27,9 @@ Stylesheet[0,77]
 
 ```
 @media (min-width: 0px) {
-a {
-color: pink;
-}
+  a {
+    color: pink;
+  }
 }
 ```
 
@@ -37,4 +37,15 @@ color: pink;
 
 ```
 @media (width>=0px){a{color:pink}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+			@media
+			(min-width: 0px) { /* comment */
+				a { color: pink; }
+			}
+		
 ```

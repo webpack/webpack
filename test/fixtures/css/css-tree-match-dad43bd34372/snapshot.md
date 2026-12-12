@@ -18,7 +18,7 @@ Stylesheet[0,9]
 
 ```
 a {
-p: 1RAD;
+  p: 1RAD;
 }
 ```
 
@@ -26,4 +26,10 @@ p: 1RAD;
 
 ```
 a{p:1rad}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1RAD}
 ```

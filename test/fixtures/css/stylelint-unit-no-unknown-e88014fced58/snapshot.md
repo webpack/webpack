@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-image-resolution: 1x;
+  image-resolution: 1x;
 }
 ```
 
@@ -27,4 +27,10 @@ image-resolution: 1x;
 
 ```
 a{image-resolution:1x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { image-resolution: 1x; }
 ```

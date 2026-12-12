@@ -21,3 +21,9 @@ Program[0,33] sourceType="module"
 ```
 console.log("any non esm syntax");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log('any non esm syntax')
+```

@@ -42,21 +42,27 @@ Stylesheet[0,63]
 
 ```
 div {
-[x]& {
-color: red;
-}
+  [x]& {
+    color: red;
+  }
 }p {
-:not(.a)& {
-color: red;
-}
+  :not(.a)& {
+    color: red;
+  }
 }a {
-b>[y]& {
-color: red;
-}
+  b>[y]& {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+div{[x]&{color:red}}p{:not(.a)&{color:red}}a{b>[y]&{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 div{[x]&{color:red}}p{:not(.a)&{color:red}}a{b>[y]&{color:red}}

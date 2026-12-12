@@ -21,7 +21,7 @@ Program[0,21] sourceType="module"
 ```
 x;
 let x;
-export { };
+export {};
 ```
 
 ## prints {"mode":"minify"}: code
@@ -34,4 +34,13 @@ x;let x;export{};
 
 ```
 x;let x;export{};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x;
+let x;
+export {};
+
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 a {
-overflow: hidden hidden;
+  overflow: hidden hidden;
 }
 ```
 
@@ -28,4 +28,10 @@ overflow: hidden hidden;
 
 ```
 a{overflow:hidden}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{overflow:hidden hidden}
 ```

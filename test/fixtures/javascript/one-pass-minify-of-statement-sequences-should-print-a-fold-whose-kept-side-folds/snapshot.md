@@ -79,11 +79,14 @@ Program[0,141] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {f() {
-console.log(this === o);
-}};
+var o =
+  {
+    f() {
+      console.log(this === o);
+    }
+  };
 function f() {
-console.log("f");
+  console.log("f");
 }
 (0 || 1 && f)();
 (1 ? 0 ? o : f : o)();
@@ -102,4 +105,10 @@ var o={f(){console.log(this===o)}};function f(){console.log("f")}(0||1&&f)();(1?
 
 ```
 var o={f(){console.log(this===o)}};function f(){console.log("f")}f(),f(),o.f(),(0,o.f)(),new f;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var o={f(){console.log(this===o)}};function f(){console.log("f")}(0||(1&&f))();(1?(0?o:f):o)();(0||(1&&o)).f();(0||(1&&o.f))();new(0||(1&&f))
 ```

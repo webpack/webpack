@@ -7,7 +7,7 @@ warning[2,3]:invalid-first-character-of-processing-instruction-target comment[0,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,10]
   childNodes[0]: Comment[0,6] value="? y?"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -39,4 +39,10 @@ warning[2,3]:invalid-first-character-of-processing-instruction-target warning[6,
 Document[0,10]
   childNodes[0]: ProcessingInstruction[0,6] value="y"
   childNodes[1]: Element[6,10] name="r" selfClosing name[7,8] content[10,10] startTag[6,10]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<? y?><r/>
 ```

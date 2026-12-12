@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,25] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,392]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,392] name="html" name[17,21] content[22,392] startTag[16,22]
     childNodes[0]: Element[0,0] name="head"
@@ -37,18 +37,13 @@ Document[0,0]
 <!doctype html><html><body>
     <picture>
       <source
-        type="image/avif"
-        srcset="hero.avif 1x, hero@2x.avif 2x"
-        sizes="(min-width: 60em) 50vw, 100vw"
-      />
+  type="image/avif" srcset="hero.avif 1x, hero@2x.avif 2x"
+  sizes="(min-width: 60em) 50vw, 100vw"
+/>
       <img
-        src="hero.jpg"
-        srcset="hero.jpg 1x, hero@2x.jpg 2x"
-        alt="demo"
-        width="640"
-        height="360"
-        loading="lazy"
-      />
+  src="hero.jpg" srcset="hero.jpg 1x, hero@2x.jpg 2x" alt="demo" width="640"
+  height="360" loading="lazy"
+/>
     </picture>
   
 
@@ -66,4 +61,30 @@ Document[0,0]
   
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>
+<html>
+  <body>
+    <picture>
+      <source
+        type="image/avif"
+        srcset="hero.avif 1x, hero@2x.avif 2x"
+        sizes="(min-width: 60em) 50vw, 100vw"
+      />
+      <img
+        src="hero.jpg"
+        srcset="hero.jpg 1x, hero@2x.jpg 2x"
+        alt="demo"
+        width="640"
+        height="360"
+        loading="lazy"
+      />
+    </picture>
+  </body>
+</html>
+
 ```

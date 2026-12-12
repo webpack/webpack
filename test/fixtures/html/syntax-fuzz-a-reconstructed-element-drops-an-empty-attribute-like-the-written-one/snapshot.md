@@ -7,7 +7,7 @@ attr[6,11|-1,-1] open[0,13|1,5] open[13,22|14,21] open[22,28|23,27] end=28
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,28]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -28,14 +28,6 @@ warning[0,13]:expected-doctype-but-got-start-tag warning[22,28]:unexpected-start
 ## prints {"mode":"beautify"}: code
 
 ```
-<nobr
-class
-></nobr><article><nobr class></nobr><nobr></nobr></article>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <nobr class></nobr><article><nobr class></nobr><nobr></nobr></article>
 ```
 
@@ -43,4 +35,12 @@ class
 
 ```
 <nobr></nobr><article><nobr></nobr><nobr></nobr></article>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<nobr
+class
+><article><nobr>
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,40]
 
 ```
 a {
-color: contrast-color(var(--qux));
+  color: contrast-color(var(--qux));
 }
 ```
 
@@ -29,4 +29,10 @@ color: contrast-color(var(--qux));
 
 ```
 a{color:contrast-color(var(--qux))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: contrast-color(var(--qux)); }
 ```

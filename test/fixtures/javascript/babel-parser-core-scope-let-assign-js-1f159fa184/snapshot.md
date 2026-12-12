@@ -30,3 +30,10 @@ x = 2;
 ```
 let x=1;x=2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let x = 1; x = 2;
+
+```

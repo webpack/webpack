@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 a {
-x: var(--a,#ffffff);
+  x: var(--a,#ffffff);
 }
 ```
 
@@ -29,4 +29,10 @@ x: var(--a,#ffffff);
 
 ```
 a{x:var(--a,#fff)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:var(--a,#ffffff)}
 ```

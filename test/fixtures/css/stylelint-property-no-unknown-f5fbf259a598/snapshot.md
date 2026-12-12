@@ -21,9 +21,9 @@ Stylesheet[0,24]
 
 ```
 @layer {
-a {
-foo: 1;
-}
+  a {
+    foo: 1;
+  }
 }
 ```
 
@@ -31,4 +31,10 @@ foo: 1;
 
 ```
 @layer{a{foo:1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer { a { foo: 1; } }
 ```

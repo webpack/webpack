@@ -23,7 +23,7 @@ Stylesheet[0,31]
 
 ```
 a {
-p: -WEBKIT-CALC(1deg + 1grad);
+  p: -WEBKIT-CALC(1deg + 1grad);
 }
 ```
 
@@ -31,4 +31,10 @@ p: -WEBKIT-CALC(1deg + 1grad);
 
 ```
 a{p:-webkit-calc(1deg + 1grad)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:-WEBKIT-CALC(1deg + 1grad)}
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 a {
-display: flex;
+  display: flex;
 }
 ```
 
@@ -35,6 +35,12 @@ a{display:-ms-flexbox;display:flex}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["ie 10"],"vendorPrefixes":false}}: code
+
+```
+a{display:flex}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{display:flex}

@@ -52,8 +52,8 @@ Program[0,291] sourceType="module"
 ```
 const name = 1;
 const longer = "a much longer string than its name";
-var keyed = {name: name, longer: longer};
-console.log(keyed.name, keyed.longer, JSON.stringify({name: name}));
+var keyed = { name: name, longer: longer };
+console.log(keyed.name, keyed.longer, JSON.stringify({ name: name }));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -72,4 +72,16 @@ const name=1,longer="a much longer string than its name";var keyed={name:1,longe
 
 ```
 const name=1,longer=`a much longer string than its name`;var keyed={name,longer};console.log(keyed.name,keyed.longer,JSON.stringify({name}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A global `const` stays, but a shorthand printing its value after its key
+// prints the value there, as any other read does.
+const name = 1;
+const longer = "a much longer string than its name";
+var keyed = { name, longer };
+console.log(keyed.name, keyed.longer, JSON.stringify({ name }));
+
 ```

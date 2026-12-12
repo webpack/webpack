@@ -23,7 +23,7 @@ Program[0,50] sourceType="module"
 
 ```
 async function f() {
-for await (using x of y) {}
+  for await (using x of y) {}
 }
 ```
 
@@ -31,4 +31,10 @@ for await (using x of y) {}
 
 ```
 async function f(){for await(using x of y){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() { for await (using x of y) {} }
 ```

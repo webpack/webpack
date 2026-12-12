@@ -19,7 +19,7 @@ Stylesheet[0,38]
 
 ```
 a {
-color: -moz-NativeHyperlinkText;
+  color: -moz-NativeHyperlinkText;
 }
 ```
 
@@ -27,4 +27,10 @@ color: -moz-NativeHyperlinkText;
 
 ```
 a{color:-moz-nativehyperlinktext}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: -moz-NativeHyperlinkText; }
 ```

@@ -22,11 +22,17 @@ Stylesheet[0,26]
 
 ```
 a:link.external {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a:link.external{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:link.external{color:red}

@@ -81,17 +81,22 @@ Program[0,389] sourceType="module"
 ```
 var log = [];
 function read(object) {
-object?.first;
-object?.["second"];
-object?.first.length;
-return 1;
+  object?.first;
+  object?.["second"];
+  object?.first.length;
+  return 1;
 }
-read({get first() {
-log.push("first");
-return "";
-}, get second() {
-log.push("second");
-}});
+read(
+  {
+    get first() {
+      log.push("first");
+      return "";
+    },
+    get second() {
+      log.push("second");
+    }
+  }
+);
 read(null);
 console.log(log.join());
 ```
@@ -112,4 +117,30 @@ var log=[];function read(object){return object?.first,object?.second,object?.fir
 
 ```
 var e=[];function o(e){return e?.first,e?.second,e?.first.length,1}o({get first(){e.push(`first`);return``},get second(){e.push(`second`)}}),o(null),console.log(e.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// Under `pure_getters: false`, a read `?.` skips on `null` may still run a
+// getter on what it reads: it stays, as a plain read does.
+var log = [];
+function read(object) {
+	object?.first;
+	object?.["second"];
+	object?.first.length;
+	return 1;
+}
+read({
+	get first() {
+		log.push("first");
+		return "";
+	},
+	get second() {
+		log.push("second");
+	}
+});
+read(null);
+console.log(log.join());
+
 ```

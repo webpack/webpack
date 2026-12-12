@@ -22,7 +22,7 @@ Program[0,35] sourceType="module"
 
 ```
 {
-for (using of = reader(); ;) ;
+  for (using of = reader(); ;) ;
 }
 ```
 
@@ -30,4 +30,13 @@ for (using of = reader(); ;) ;
 
 ```
 {for(using of=reader();;);}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  for (using of = reader();;);
+}
+
 ```

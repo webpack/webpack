@@ -26,11 +26,26 @@ Program[0,239] sourceType="module"
 
 ```
 const kochabCooieGameOnOboleUnweave = annularCooeedSplicesWalksWayWay;
-const bifornCringerMoshedPerplexSawder = glimseGlyphsHazardNoopsTieTie + averredBathersBoxroomBuggyNurl - anodyneCondosMalateOverateRetinol;
+const bifornCringerMoshedPerplexSawder =
+  glimseGlyphsHazardNoopsTieTie + averredBathersBoxroomBuggyNurl -
+  anodyneCondosMalateOverateRetinol;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const kochabCooieGameOnOboleUnweave=annularCooeedSplicesWalksWayWay;const bifornCringerMoshedPerplexSawder=glimseGlyphsHazardNoopsTieTie+averredBathersBoxroomBuggyNurl-anodyneCondosMalateOverateRetinol;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const kochabCooieGameOnOboleUnweave = // ???
+      annularCooeedSplicesWalksWayWay;
+
+const bifornCringerMoshedPerplexSawder = // !!!
+  glimseGlyphsHazardNoopsTieTie +
+  averredBathersBoxroomBuggyNurl -
+  anodyneCondosMalateOverateRetinol;
+
 ```

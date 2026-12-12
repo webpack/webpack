@@ -23,7 +23,7 @@ Stylesheet[0,26]
 
 ```
 a {
-font-weight: calc(1 - 1);
+  font-weight: calc(1 - 1);
 }
 ```
 
@@ -31,4 +31,10 @@ font-weight: calc(1 - 1);
 
 ```
 a{font-weight:calc(0)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-weight:calc(1 - 1)}
 ```

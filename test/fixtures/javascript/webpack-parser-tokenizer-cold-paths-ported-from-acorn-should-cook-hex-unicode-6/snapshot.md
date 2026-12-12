@@ -25,3 +25,9 @@ var x = "A\u2028b";
 ```
 var x="A\u2028b";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = "\x41 b"
+```

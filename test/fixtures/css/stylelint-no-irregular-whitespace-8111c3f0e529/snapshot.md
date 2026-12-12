@@ -23,7 +23,7 @@ Stylesheet[0,48]
 
 ```
 a[title="irregular﻿whitespace"] {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -31,4 +31,10 @@ color: pink;
 
 ```
 a[title=irregular﻿whitespace]{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a[title="irregular﻿whitespace"] { color: pink; }
 ```

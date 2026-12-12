@@ -22,6 +22,5 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:nth-child(1) .user-error {
-}
+a:nth-child(1) .user-error {}
 ```

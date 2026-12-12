@@ -25,3 +25,9 @@ Program[0,6] sourceType="module"
 ```
 123+2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+123.+2
+```

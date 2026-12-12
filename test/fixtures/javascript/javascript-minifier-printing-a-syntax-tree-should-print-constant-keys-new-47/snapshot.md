@@ -105,30 +105,30 @@ Program[0,217] sourceType="module"
 
 ```
 export function f(r) {
-var h;
-h = x => x + 1;
-r.add([ h ]);
+  var h;
+  h = x => x + 1;
+  r.add([h]);
 }
 export function g(r) {
-var a, b;
-b = r();
-return [ a, b ];
+  var a, b;
+  b = r();
+  return [a, b];
 }
 export function h() {
-var h;
-h = h || 1;
-return h;
+  var h;
+  h = h || 1;
+  return h;
 }
 export function k(r) {
-let a;
-a = r();
-switch (r) {
-case 1:
-var c;
-c = r();
-r(c, c);
-}
-return [ a, a ];
+  let a;
+  a = r();
+  switch (r) {
+    case 1:
+    var c;
+    c = r();
+    r(c, c);
+  }
+  return [a, a];
 }
 ```
 
@@ -142,4 +142,10 @@ export function f(r){var h;h=x=>x+1;r.add([h])}export function g(r){var a,b;b=r(
 
 ```
 export function f(r){r.add([r=>r+1])}export function g(r){return[void 0,r()]}export function h(){var r=1;return r}export function k(r){let t;t=r();if(r===1){var a;r(a=r(),a)}return[t,t]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(r){var h;h=x=>x+1;r.add([h])}export function g(r){var a,b;b=r();return[a,b]}export function h(){var h;h=h||1;return h}export function k(r){let a;a=r();switch(r){case 1:var c;c=r();r(c,c)}return[a,a]}
 ```

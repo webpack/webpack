@@ -27,7 +27,7 @@ Stylesheet[0,31]
 
 ```
 a {
-top: min(1px + 2px, 5px);
+  top: min(1px + 2px, 5px);
 }
 ```
 
@@ -35,4 +35,10 @@ top: min(1px + 2px, 5px);
 
 ```
 a{top:3px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: min(1px + 2px, 5px); }
 ```

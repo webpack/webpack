@@ -26,58 +26,47 @@ Stylesheet[0,429]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 572, sha256 4cea74453f09db5c
+length 766, sha256 0fcdbd93a924a27b
 @layer a {
-.c0 {
-z-index: 0;
-}
-@media print {
-.m0 {
-left: 0px;
-}
-}
+  .c0 {
+    z-index: 0;
+  }
+  @media print {
+    .m0 {
+      left: 0px;
+    }
+  }
 }@layer a {
-.c1 {
-z-index: 1;
-}
-@media print {
-.m1 {
-left: 1px;
-}
-}
+  .c1 {
+    z-index: 1;
+  }
+  @media print {
+    .m1 {
+      left: 1px;
+    }
+  }
 }@layer a {
-.c2 {
-z-index: 2;
-}
-@media print {
-.m2 {
-left: 2px;
-}
+ 
 …
-media print {
-.m5 {
-left: 5px;
-}
-}
-}@layer a {
-.c2 {
-z-index: 2;
-}
+ayer a {
+  .c2 {
+    z-index: 2;
+  }
 }@media print {
-.x0 {
-top: 0;
-}
-color: red;
+  .x0 {
+    top: 0;
+  }
+  color: red;
 }@media print {
-.x1 {
-top: 0;
-}
-color: red;
+  .x1 {
+    top: 0;
+  }
+  color: red;
 }@media print {
-.x2 {
-top: 0;
-}
-color: red;
+  .x2 {
+    top: 0;
+  }
+  color: red;
 }
 ```
 
@@ -85,4 +74,13 @@ color: red;
 
 ```
 @layer a{.c0{z-index:0}@media print{.m0{left:0}}.c1{z-index:1}@media print{.m1{left:1px}.m2{left:2px}}.c3{z-index:3}@media print{.m3{left:3px}}.c4{z-index:4}@media print{.m4{left:4px}}.c5{z-index:5}@media print{.m5{left:5px}}.c2{z-index:2}}@media print{.x0,.x1,.x2{top:0}color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 429, sha256 46d48b7036a9e641
+@layer a{.c0{z-index:0}@media print{.m0{left:0px}}}@layer a{.c1{z-index:1}@media print{.m1{left:1px}}}@layer a{.c2{z-index:2}@media print{.m2{left:2px}}}@layer a{.c3{z-index:3}@media print{.m3{left:3p
+…
+edia print{.m4{left:4px}}}@layer a{.c5{z-index:5}@media print{.m5{left:5px}}}@layer a{.c2{z-index:2}}@media print{.x0{top:0}color:red}@media print{.x1{top:0}color:red}@media print{.x2{top:0}color:red}
 ```

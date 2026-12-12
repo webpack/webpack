@@ -21,6 +21,14 @@ error[45,45]:eof-in-qualified-rule
 ## prints {"mode":"beautify"}: code
 
 ```
-@media {
-}
+@media {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @media {};
+      @import 'x.css';
+    
 ```

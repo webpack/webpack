@@ -25,13 +25,18 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-.x {
-}@namespace y "u";a {
-color: red;
+.x {}@namespace y "u";a {
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.x{}@namespace y "u";a{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .x{}@namespace y "u";a{color:red}

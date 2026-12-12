@@ -20,11 +20,17 @@ Stylesheet[0,23]
 
 ```
 a {
-display: inline table;
+  display: inline table;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{display:inline table}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{display:inline table}

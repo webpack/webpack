@@ -22,11 +22,17 @@ Stylesheet[0,19]
 
 ```
 h1~h2~h3 {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+h1~h2~h3{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 h1~h2~h3{color:red}

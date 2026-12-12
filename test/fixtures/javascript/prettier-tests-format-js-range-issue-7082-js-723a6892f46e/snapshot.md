@@ -35,3 +35,12 @@ export const Button=styled.button`
 color: blue;
 `;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const Button = styled.button`
+color: blue;
+`;
+
+```

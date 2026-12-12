@@ -24,7 +24,7 @@ Stylesheet[0,70]
 
 ```
 a {
-list-style: cUsToM-cOuNtEr-StYlE url('../img/dino.png') OUTSIDE;
+  list-style: cUsToM-cOuNtEr-StYlE url('../img/dino.png') OUTSIDE;
 }
 ```
 
@@ -32,4 +32,10 @@ list-style: cUsToM-cOuNtEr-StYlE url('../img/dino.png') OUTSIDE;
 
 ```
 a{list-style:cUsToM-cOuNtEr-StYlE url(../img/dino.png)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: cUsToM-cOuNtEr-StYlE url('../img/dino.png') OUTSIDE; }
 ```

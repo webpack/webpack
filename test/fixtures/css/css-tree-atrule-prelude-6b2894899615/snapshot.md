@@ -18,11 +18,16 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
-@foo foo bar {
-}
+@foo foo bar {}
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@foo foo bar{}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @foo foo bar{}

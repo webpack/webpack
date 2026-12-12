@@ -26,13 +26,19 @@ Stylesheet[0,55]
 
 ```
 .a:after {
-content: "\1F903\\";
+  content: "\1F903\\";
 }.b {
-content: ".x{color:red}";
+  content: ".x{color:red}";
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a:after{content:"\1F903\\"}.b{content:".x{color:red}"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a:after{content:"\1F903\\"}.b{content:".x{color:red}"}

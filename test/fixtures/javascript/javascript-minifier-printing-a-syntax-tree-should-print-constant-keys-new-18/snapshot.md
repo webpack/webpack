@@ -28,9 +28,11 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-for (var i; ;) g(i);
-})();
+(
+  function() {
+    for (var i; ;) g(i);
+  }
+)();
 h();
 ```
 
@@ -50,4 +52,10 @@ for(var i;;)g(i);h();
 
 ```
 for(var i;;)g(i);h();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){for(var i;;)g(i)})();h()
 ```

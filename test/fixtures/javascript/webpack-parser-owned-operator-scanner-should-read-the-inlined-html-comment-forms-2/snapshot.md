@@ -35,3 +35,9 @@ Program[0,8] sourceType="script"
   body: ExpressionStatement[0,1]
     expression: Identifier[0,1] name="x"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x <!--y;
+```

@@ -28,9 +28,9 @@ Stylesheet[0,51]
 
 ```
 .menu:hover {
-color: red;
+  color: red;
 }.burger {
-color: red;
+  color: red;
 }
 ```
 
@@ -38,4 +38,10 @@ color: red;
 
 ```
 .burger,.menu:hover{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.menu:hover { color: red; } .burger { color: red; }
 ```

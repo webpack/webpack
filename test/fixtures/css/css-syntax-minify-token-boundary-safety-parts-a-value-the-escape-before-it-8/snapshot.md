@@ -19,11 +19,17 @@ Stylesheet[0,12]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a {\nb: \\41\r\n c;\n}"
+"a {\n  b: \\41\r\n c;\n}"
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 a{b:A c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{b:\\41\r\n\tc}"
 ```

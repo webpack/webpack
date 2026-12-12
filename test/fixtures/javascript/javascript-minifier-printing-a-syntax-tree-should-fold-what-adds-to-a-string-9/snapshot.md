@@ -24,7 +24,7 @@ Program[0,35] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = typeof c + [ 1 ? null : null ];
+a = typeof c + [1 ? null : null];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -37,4 +37,10 @@ a=typeof c+[1?null:null];
 
 ```
 a=typeof c+[/*! keep */null];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a=typeof c+[1?/*! keep */null:null]
 ```

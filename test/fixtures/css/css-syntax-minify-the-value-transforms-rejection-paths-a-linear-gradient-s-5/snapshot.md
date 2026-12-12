@@ -27,11 +27,17 @@ Stylesheet[0,53]
 
 ```
 a {
-background: linear-gradient(to top right,#fff,#000);
+  background: linear-gradient(to top right,#fff,#000);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background:linear-gradient(to top right,#fff,#000)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:linear-gradient(to top right,#fff,#000)}

@@ -20,7 +20,7 @@ Stylesheet[0,38]
 
 ```
 a {
-content: counters(counter-name);
+  content: counters(counter-name);
 }
 ```
 
@@ -28,4 +28,10 @@ content: counters(counter-name);
 
 ```
 a{content:counters(counter-name)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: counters(counter-name); }
 ```

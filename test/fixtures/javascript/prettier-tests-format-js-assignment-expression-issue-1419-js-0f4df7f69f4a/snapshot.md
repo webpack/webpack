@@ -27,11 +27,23 @@ Program[0,179] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-someReallyLongThingStoredInAMapWithAReallyBigName[pageletID] = _someVariableThatWeAreCheckingForFalsiness ? Date.now() - _someVariableThatWeAreCheckingForFalsiness : 0;
+someReallyLongThingStoredInAMapWithAReallyBigName[pageletID] =
+  _someVariableThatWeAreCheckingForFalsiness ? Date.now() -
+    _someVariableThatWeAreCheckingForFalsiness : 0;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 someReallyLongThingStoredInAMapWithAReallyBigName[pageletID]=_someVariableThatWeAreCheckingForFalsiness?Date.now()-_someVariableThatWeAreCheckingForFalsiness:0;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+someReallyLongThingStoredInAMapWithAReallyBigName[pageletID] =
+  _someVariableThatWeAreCheckingForFalsiness
+    ? Date.now() - _someVariableThatWeAreCheckingForFalsiness
+    : 0;
+
 ```

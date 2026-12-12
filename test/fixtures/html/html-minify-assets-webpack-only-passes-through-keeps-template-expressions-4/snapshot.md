@@ -7,7 +7,7 @@ open[0,3|1,2] warning[9,10]:unknown-named-character-reference text[3,12] end=12
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,12]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -28,6 +28,12 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[9,10]:unknown-named-char
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+<p>a &foo; b
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 <p>a &foo; b

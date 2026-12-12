@@ -66,10 +66,10 @@ Program[0,126] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({abs: Math.abs} = {abs: f});
+({ abs: Math.abs } = { abs: f });
 [...Math.round] = [];
-({...Math.ceil} = o);
-x = [ Math.abs(-1), Math.round(1.5), Math.ceil(1.5), Math.floor(1.5) ];
+({ ...Math.ceil } = o);
+x = [Math.abs(-1), Math.round(1.5), Math.ceil(1.5), Math.floor(1.5)];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -82,4 +82,10 @@ x = [ Math.abs(-1), Math.round(1.5), Math.ceil(1.5), Math.floor(1.5) ];
 
 ```
 ({abs:Math.abs}={abs:f}),[...Math.round]=[],({...Math.ceil}=o),x=[Math.abs(-1),Math.round(1.5),Math.ceil(1.5),1];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({abs:Math.abs}={abs:f});[...Math.round]=[];({...Math.ceil}=o);x=[Math.abs(-1),Math.round(1.5),Math.ceil(1.5),Math.floor(1.5)]
 ```

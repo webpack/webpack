@@ -26,9 +26,9 @@ Stylesheet[0,60]
 
 ```
 @property --foo {
-syntax: "auto";
+  syntax: "auto";
 }a {
-color: var(--foo);
+  color: var(--foo);
 }
 ```
 
@@ -36,4 +36,11 @@ color: var(--foo);
 
 ```
 @property --foo{syntax:"auto"}a{color:var(--foo)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: "auto"; }
+a { color: var(--foo); }
 ```

@@ -30,3 +30,11 @@ foo.in;
 ```
 foo.in;{}/foo/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo.in
+{}
+/foo/
+```

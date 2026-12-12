@@ -61,16 +61,17 @@ Program[0,134] sourceType="module"
 
 ```
 !function() {
-var p = function(o) {
-return isS(o) ? 1 : 2;
-};
-function isO(v) {
-return v > 1;
-}
-function isS(v) {
-return v && isO(v);
-}
-console.log(p(0), p(3));
+  var p =
+    function(o) {
+      return isS(o) ? 1 : 2;
+    };
+  function isO(v) {
+    return v > 1;
+  }
+  function isS(v) {
+    return v && isO(v);
+  }
+  console.log(p(0), p(3));
 }();
 ```
 
@@ -84,4 +85,10 @@ console.log(p(0), p(3));
 
 ```
 !function(){var n=function(n){return n&&n>1?1:2};console.log(n(0),n(3))}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+!function(){var p=function(o){return isS(o)?1:2};function isO(v){return v>1}function isS(v){return v&&isO(v)}console.log(p(0),p(3))}()
 ```

@@ -29,3 +29,9 @@ for ([a.b, c] of d) ;
 ```
 for([a.b,c]of d);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for ([a.b, c] of d);
+```

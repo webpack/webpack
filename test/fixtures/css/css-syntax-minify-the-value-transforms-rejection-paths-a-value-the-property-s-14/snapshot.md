@@ -20,11 +20,17 @@ Stylesheet[0,22]
 
 ```
 a {
-gap: inherit inherit;
+  gap: inherit inherit;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{gap:inherit inherit}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{gap:inherit inherit}

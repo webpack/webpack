@@ -25,7 +25,7 @@ Stylesheet[0,41]
 
 ```
 a {
-font-style: oblique calc(50deg + 50deg);
+  font-style: oblique calc(50deg + 50deg);
 }
 ```
 
@@ -33,4 +33,10 @@ font-style: oblique calc(50deg + 50deg);
 
 ```
 a{font-style:oblique calc(100deg)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-style:oblique calc(50deg + 50deg)}
 ```

@@ -65,7 +65,10 @@ Document[0,596]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg width="480" height="360" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg
+  width="480" height="360" viewBox="0 0 480 360"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
   <defs>
     <svg id="svg-sub-root" viewBox="0 0 450 450" width="450" height="450">
       <rect x="225" y="0" width="220" height="220" style="fill:magenta"/>
@@ -82,4 +85,37 @@ Document[0,596]
 
 ```
 <svg height="360" width="480" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><svg height="450" width="450" viewBox="0 0 450 450" id="svg-sub-root"><path d="M225 0H445V220H225z" fill="#f0f"/><path d="M0 225h220v220H0z" fill="#f0f"/><path d="M225 225H445V445H225z" fill="#f0f"/></svg></defs><use height="240" width="240" x="60" xlink:href="#svg-sub-root" y="50"/><path d="M300 170H418V288H300" fill="#f0f"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg width="480" height="360" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <svg id="svg-sub-root" viewBox="0 0 450 450" width="450" height="450">
+      <rect x="225" y="0" width="220" height="220" style="fill:magenta"/>
+      <rect x="0" y="225" width="220" height="220" style="fill:#f0f"/>
+      <rect x="225" y="225" width="220" height="220" fill="#f0f"/>
+    </svg>
+  </defs>
+  <use x="60" y="50" width="240" height="240" xlink:href="#svg-sub-root"/>
+  <rect x="300" y="170" width="118" height="118" fill="magenta"/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg width="480" height="360" viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <svg id="svg-sub-root" viewBox="0 0 450 450" width="450" height="450">
+      <rect x="225" y="0" width="220" height="220" style="fill:magenta"/>
+      <rect x="0" y="225" width="220" height="220" style="fill:#f0f"/>
+      <rect x="225" y="225" width="220" height="220" fill="#f0f"/>
+    </svg>
+  </defs>
+  <use x="60" y="50" width="240" height="240" xlink:href="#svg-sub-root"/>
+  <rect x="300" y="170" width="118" height="118" fill="magenta"/>
+</svg>
+
 ```

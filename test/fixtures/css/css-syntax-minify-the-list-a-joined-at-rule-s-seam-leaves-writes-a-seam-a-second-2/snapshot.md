@@ -33,15 +33,21 @@ Stylesheet[0,80]
 
 ```
 @layer u {
-@starting-style {
-.modal-toggle:checked+.modal,.modal:target {
-opacity: 0;
-}
-}
+  @starting-style {
+    .modal-toggle:checked+.modal,.modal:target {
+      opacity: 0;
+    }
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@layer u{@starting-style{.modal-toggle:checked+.modal,.modal:target{opacity:0}}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer u{@starting-style{.modal-toggle:checked+.modal,.modal:target{opacity:0}}}

@@ -29,7 +29,7 @@ Program[0,80] sourceType="module"
 ```
 const a = () => "Foo bar";
 function b(object, key) {
-return object["key"];
+  return object["key"];
 }
 ```
 
@@ -37,4 +37,15 @@ return object["key"];
 
 ```
 const a=()=>"Foo bar";function b(object,key){return object["key"]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = () => "Foo bar";
+
+function b(object, key) {
+  return object['key'];
+}
+
 ```

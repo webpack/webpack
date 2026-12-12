@@ -7,7 +7,7 @@ comment[0,27|4,24|0,4]<!-- text[27,28] open[28,34|29,33] text[34,147] close[147,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,382]
   childNodes[0]: Comment[0,27] value=" normal whitespaces "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -51,6 +51,18 @@ warning[28,34]:expected-doctype-but-got-start-tag
 
 <span>Nihil aut odit omnis. Quam maxime est molestiae. Maxime dolorem dolores voluptas quaerat ut qui sunt vitae error.</span>
 
+<span>Prix : 32 €</span>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- normal whitespaces -->
+<span>Nihil aut odit omnis. Quam maxime est molestiae. Maxime dolorem dolores voluptas quaerat ut qui sunt vitae error.</span>
+<!-- non-breaking whitespaces -->
+<span>Nihil aut odit omnis. Quam maxime est molestiae. Maxime dolorem dolores voluptas quaerat ut qui sunt vitae error.</span>
+<!-- non-breaking narrow whitespaces -->
 <span>Prix : 32 €</span>
 
 ```

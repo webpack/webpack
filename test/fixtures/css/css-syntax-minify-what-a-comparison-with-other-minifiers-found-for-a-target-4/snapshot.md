@@ -21,8 +21,8 @@ Stylesheet[0,28]
 
 ```
 a {
-color: red;
-color: avar(--b);
+  color: red;
+  color: avar(--b);
 }
 ```
 
@@ -33,6 +33,12 @@ a{color:red;color:avar(--b)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{color:red;color:avar(--b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red;color:avar(--b)}

@@ -74,15 +74,15 @@ Program[0,277] sourceType="module"
 
 ```
 function status(state) {
-var uninitialized = -1;
-if (state.status === uninitialized) return "unset";
-return "set";
+  var uninitialized = -1;
+  if (state.status === uninitialized) return "unset";
+  return "set";
 }
 function shift(read) {
-var offset = -1;
-return read() - offset;
+  var offset = -1;
+  return read() - offset;
 }
-console.log(status({status: -1}), status({status: 0}));
+console.log(status({ status: -1 }), status({ status: 0 }));
 console.log(shift(() => 2));
 ```
 
@@ -96,4 +96,21 @@ function status(state){var uninitialized=-1;if(state.status===uninitialized)retu
 
 ```
 function status(state){return state.status===-1?"unset":"set"}function shift(read){return read()- -1}console.log(status({status:-1}),status({status:0})),console.log(shift(()=>2));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function status(state) {
+	var uninitialized = -1;
+	if (state.status === uninitialized) return "unset";
+	return "set";
+}
+function shift(read) {
+	var offset = -1;
+	return read() - offset;
+}
+console.log(status({ status: -1 }), status({ status: 0 }));
+console.log(shift(() => 2));
+
 ```

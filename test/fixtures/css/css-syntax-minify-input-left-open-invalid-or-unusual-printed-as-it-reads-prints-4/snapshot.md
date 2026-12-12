@@ -23,10 +23,8 @@ Stylesheet[0,48]
 
 ```
 .p {
-@-webkit-keyframes k {
-}
-@-webkit-keyframes k {
-}
+  @-webkit-keyframes k {}
+  @-webkit-keyframes k {}
 }
 ```
 
@@ -40,4 +38,10 @@ Stylesheet[0,48]
 
 ```
 .p{@-webkit-keyframes k{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@-webkit-keyframes k{}@-webkit-keyframes k{}}
 ```

@@ -22,13 +22,19 @@ Stylesheet[0,76]
 
 ```
 a {
-grid-template-areas: "a";
-grid-template-rows: none;
-grid-template-columns: 1fr;
+  grid-template-areas: "a";
+  grid-template-rows: none;
+  grid-template-columns: 1fr;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-template-areas:"a";grid-template-rows:none;grid-template-columns:1fr}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-template-areas:"a";grid-template-rows:none;grid-template-columns:1fr}

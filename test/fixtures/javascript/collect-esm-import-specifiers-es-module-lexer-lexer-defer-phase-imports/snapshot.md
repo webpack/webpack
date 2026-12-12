@@ -32,7 +32,7 @@ Program[0,192] sourceType="module"
 
 ```
 import defer * as foo from "specifier";
-import defer * as blah from "./x.js"with{type: "css"};
+import defer * as blah from "./x.js"with{ type: "css" };
 import defer from "x";
 import.defer("blah");
 ```
@@ -41,4 +41,20 @@ import.defer("blah");
 
 ```
 import defer*as foo from"specifier";import defer*as blah from"./x.js"with{type:"css"};import defer from"x";import.defer("blah");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      import defer
+        * as foo from 'specifier'
+      
+      import defer * as blah from './x.js' with { type: 'css' }
+
+      import defer from 'x'
+
+      import.defer('blah');
+    
+    
 ```

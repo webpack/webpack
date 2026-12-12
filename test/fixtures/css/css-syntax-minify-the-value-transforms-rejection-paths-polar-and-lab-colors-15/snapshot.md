@@ -18,7 +18,7 @@ Stylesheet[0,14]
 
 ```
 a {
-x: #ffffffaa;
+  x: #ffffffaa;
 }
 ```
 
@@ -26,4 +26,10 @@ x: #ffffffaa;
 
 ```
 a{x:#fffa}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:#ffffffaa}
 ```

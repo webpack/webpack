@@ -22,7 +22,7 @@ Stylesheet[0,10]
 
 ```
 b,a,b {
-c: 1;
+  c: 1;
 }
 ```
 
@@ -33,6 +33,12 @@ a,b{c:1}
 ```
 
 ## prints {"mode":"minify","transforms":{"shortenSelectors":false}}: code
+
+```
+b,a,b{c:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 b,a,b{c:1}

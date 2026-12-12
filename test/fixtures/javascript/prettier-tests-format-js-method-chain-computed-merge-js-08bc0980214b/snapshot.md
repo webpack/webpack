@@ -97,12 +97,20 @@ Program[0,308] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[].forEach(key => {
-data[key]("foo").then(() => console.log("bar")).catch(() => console.log("baz"));
-});
-[].forEach(key => {
-data("foo")[key]("bar").then(() => console.log("bar")).catch(() => console.log("baz"));
-});
+[].forEach(
+  key => {
+    data[key]("foo").then(() => console.log("bar")).catch(
+      () => console.log("baz")
+    );
+  }
+);
+[].forEach(
+  key => {
+    data("foo")[key]("bar").then(() => console.log("bar")).catch(
+      () => console.log("baz")
+    );
+  }
+);
 window.Data[key]("foo").then(() => a).catch(() => b);
 ```
 
@@ -110,4 +118,26 @@ window.Data[key]("foo").then(() => a).catch(() => b);
 
 ```
 [].forEach(key=>{data[key]("foo").then(()=>console.log("bar")).catch(()=>console.log("baz"))});[].forEach(key=>{data("foo")[key]("bar").then(()=>console.log("bar")).catch(()=>console.log("baz"))});window.Data[key]("foo").then(()=>a).catch(()=>b);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[].forEach(key => {
+  data[key]('foo')
+    .then(() => console.log('bar'))
+    .catch(() => console.log('baz'));
+});
+
+[].forEach(key => {
+  data('foo')
+    [key]('bar')
+    .then(() => console.log('bar'))
+    .catch(() => console.log('baz'));
+});
+
+window.Data[key]("foo")
+  .then(() => a)
+  .catch(() => b);
+
 ```

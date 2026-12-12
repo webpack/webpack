@@ -68,15 +68,16 @@ Program[0,173] sourceType="module"
 ```
 var out = [];
 function f(a) {
-try {
-throw a + 1;
-} catch (e) {
-out.push(e);
-var g = function() {
-return e;
-};
-}
-return g();
+  try {
+    throw a + 1;
+  } catch (e) {
+    out.push(e);
+    var g =
+      function() {
+        return e;
+      };
+  }
+  return g();
 }
 var x = 5;
 out.push(f(x), x);
@@ -105,4 +106,10 @@ var out=[];function f(t){try{throw t+1}catch(r){out.push(r);var u=function(){ret
 
 ```
 var out=[];function f(t){try{throw t+1}catch(r){out.push(r);var u=function(){return r}}return u()}var x=5;out.push(f(x),x),result=out.join();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var out = []; function f(a) { try { throw a + 1 } catch (e) { out.push(e); var g = function () { return e } } return g() } var x = 5; out.push(f(x), x); result = out.join();
 ```

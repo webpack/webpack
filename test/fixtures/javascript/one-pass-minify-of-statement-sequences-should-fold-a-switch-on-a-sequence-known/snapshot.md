@@ -39,14 +39,14 @@ Program[0,70] sourceType="module"
 
 ```
 function s(w, x, y) {
-switch (w(), 42) {
-case 13:
-x();
-case 42:
-y();
-default:
-x();
-}
+  switch (w(), 42) {
+    case 13:
+    x();
+    case 42:
+    y();
+    default:
+    x();
+  }
 }
 ```
 
@@ -60,4 +60,10 @@ function s(w,x,y){switch(w(),42){case 13:x();case 42:y();default:x()}}
 
 ```
 function s(c,s,a){c(),a(),s()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function s(w,x,y){switch(w(),42){case 13:x();case 42:y();default:x()}}
 ```

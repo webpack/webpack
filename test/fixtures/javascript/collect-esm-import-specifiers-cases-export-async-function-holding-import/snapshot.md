@@ -22,7 +22,7 @@ Program[0,50] sourceType="module"
 
 ```
 export async function f() {
-await import("./a");
+  await import("./a");
 }
 ```
 
@@ -30,4 +30,10 @@ await import("./a");
 
 ```
 export async function f(){await import("./a")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export async function f() { await import("./a"); }
 ```

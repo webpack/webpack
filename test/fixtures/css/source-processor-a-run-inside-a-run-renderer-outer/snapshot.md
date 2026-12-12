@@ -39,12 +39,12 @@ Stylesheet[0,166]
 
 ```
 a {
-background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27/%3E");
+  background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27/%3E");
 }b {
-color: #ffffff;
-margin: 0px 0px;
+  color: #ffffff;
+  margin: 0px 0px;
 }.c {
-padding: 10px 10px 10px 10px;
+  padding: 10px 10px 10px 10px;
 }
 ```
 
@@ -52,4 +52,12 @@ padding: 10px 10px 10px 10px;
 
 ```
 a{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>")}b{color:#fff;margin:0}.c{padding:10px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27/%3E")}
+b { color : #ffffff ; margin : 0px 0px }
+.c{ padding : 10px 10px 10px 10px }
 ```

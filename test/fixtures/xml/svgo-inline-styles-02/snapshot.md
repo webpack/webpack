@@ -39,3 +39,15 @@ Document[0,179]
 ```
 <svg id="test" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><style>.st0{fill:blue}</style><rect class="st0" height="100" width="100"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg id="test" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <style>
+        .st0{fill:blue;}
+    </style>
+    <rect width="100" height="100" class="st0"/>
+</svg>
+
+```

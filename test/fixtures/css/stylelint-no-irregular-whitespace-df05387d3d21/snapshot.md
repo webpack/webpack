@@ -26,7 +26,7 @@ Stylesheet[0,48]
 
 ```
 a {
-grid: "foo " 1fr "bar" 1fr;
+  grid: "foo " 1fr "bar" 1fr;
 }
 ```
 
@@ -34,4 +34,10 @@ grid: "foo " 1fr "bar" 1fr;
 
 ```
 a{grid:"foo "1fr"bar"1fr}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid: "foo " 1fr /*  comment */ "bar" 1fr; }
 ```

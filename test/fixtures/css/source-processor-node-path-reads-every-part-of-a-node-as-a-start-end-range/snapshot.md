@@ -24,9 +24,9 @@ Stylesheet[0,33]
 
 ```
 @media x {
-a {
-b: url(c);
-}
+  a {
+    b: url(c);
+  }
 }@import 'd';
 ```
 
@@ -34,4 +34,10 @@ b: url(c);
 
 ```
 @media x{a{b:url(c)}}@import "d";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media x{a{b:url(c)}}@import 'd';
 ```

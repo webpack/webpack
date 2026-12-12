@@ -27,8 +27,8 @@ Stylesheet[0,49]
 
 ```
 a {
---foo: 1px;
-width: calc(var(--foo) + 2rem);
+  --foo: 1px;
+  width: calc(var(--foo) + 2rem);
 }
 ```
 
@@ -36,4 +36,10 @@ width: calc(var(--foo) + 2rem);
 
 ```
 a{--foo:1px;width:calc(var(--foo) + 2rem)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 1px; width: calc(var(--foo) + 2rem); }
 ```

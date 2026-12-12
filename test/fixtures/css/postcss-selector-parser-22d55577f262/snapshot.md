@@ -22,11 +22,17 @@ Stylesheet[0,20]
 
 ```
 a b:"wow" {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a b:"wow"{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a b:"wow"{color:red}

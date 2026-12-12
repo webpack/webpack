@@ -22,3 +22,9 @@ error[3,3]:eof-in-qualified-rule
 SimpleBlock[0,3] value="["
   value: Ident[1,2] value="a"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[a]
+```

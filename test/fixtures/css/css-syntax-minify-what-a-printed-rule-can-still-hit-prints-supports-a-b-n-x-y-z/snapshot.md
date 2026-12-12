@@ -33,9 +33,9 @@ warning[16,17]:newline-in-string
 ```
 @supports ((a:"b
 )) {
-x {
-y: z;
-}
+  x {
+    y: z;
+  }
 }
 ```
 
@@ -43,5 +43,12 @@ y: z;
 
 ```
 @supports((a:"b
+)){x{y:z}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ((a:"b
 )){x{y:z}}
 ```

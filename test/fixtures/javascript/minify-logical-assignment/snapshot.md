@@ -80,16 +80,16 @@ Program[0,340] sourceType="module"
 
 ```
 function defaults(options, fallback) {
-options.level || (options.level = fallback);
-options.name ?? (options.name = "anonymous");
-options["mode"] && (options["mode"] = "strict");
-return options;
+  options.level || (options.level = fallback);
+  options.name ?? (options.name = "anonymous");
+  options["mode"] && (options["mode"] = "strict");
+  return options;
 }
 function first(value, fallback) {
-value || (value = fallback);
-return value;
+  value || (value = fallback);
+  return value;
 }
-console.log(defaults({mode: "loose"}, 2), first(0, 3));
+console.log(defaults({ mode: "loose" }, 2), first(0, 3));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -108,4 +108,21 @@ function defaults(options,fallback){return options.level||=fallback,options.name
 
 ```
 function defaults(options,fallback){return options.level||(options.level=fallback),options.name??(options.name="anonymous"),options.mode&&(options.mode="strict"),options}function first(value,fallback){return value||(value=fallback),value}console.log(defaults({mode:"loose"},2),first(0,3));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function defaults(options, fallback) {
+	options.level || (options.level = fallback);
+	options.name ?? (options.name = "anonymous");
+	options["mode"] && (options["mode"] = "strict");
+	return options;
+}
+function first(value, fallback) {
+	value || (value = fallback);
+	return value;
+}
+console.log(defaults({ mode: "loose" }, 2), first(0, 3));
+
 ```

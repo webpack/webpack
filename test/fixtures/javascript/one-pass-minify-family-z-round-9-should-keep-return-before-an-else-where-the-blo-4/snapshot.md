@@ -27,12 +27,18 @@ Program[0,40] sourceType="module"
 
 ```
 function f() {
-if (x) return 1; else g();
-w();
+  if (x) return 1; else g();
+  w();
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(){if(x)return 1;else g();w()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(){if(x)return 1;else g();w()}

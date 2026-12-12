@@ -23,11 +23,11 @@ Stylesheet[0,21]
 
 ```
 @layer a {
-d {
-e {
-top: 0;
-}
-}
+  d {
+    e {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -50,6 +50,12 @@ AtRule(layer)[0,21] Whitespace[6,7] /Whitespace Ident[7,8] /Ident /AtRule
 ```
 
 ## prints {"mode":"minify","recurseBlocks":false}: code
+
+```
+@layer a{d{e{top:0}}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer a{d{e{top:0}}}

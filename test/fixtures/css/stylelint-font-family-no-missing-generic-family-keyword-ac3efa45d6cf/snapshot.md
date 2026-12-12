@@ -19,7 +19,7 @@ Stylesheet[0,20]
 
 ```
 a {
-font: caption;
+  font: caption;
 }
 ```
 
@@ -27,4 +27,10 @@ font: caption;
 
 ```
 a{font:caption}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: caption; }
 ```

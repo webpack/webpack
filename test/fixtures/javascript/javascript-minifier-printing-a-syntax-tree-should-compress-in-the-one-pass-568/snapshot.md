@@ -68,27 +68,27 @@ Program[0,173] sourceType="module"
 
 ```
 while (a && b) {
-if (delete x.a) {} else {
-break;
-}
-f();
-}
-while (a) {
-if (c) ; else break;
-f();
-}
-for (;;) {
-if (c) {} else break;
-f();
+  if (delete x.a) {} else {
+    break;
+  }
+  f();
 }
 while (a) {
-if (c) {
-var q;
-} else break;
-f();
+  if (c) ; else break;
+  f();
 }
 for (;;) {
-if (x) {} else break;
+  if (c) {} else break;
+  f();
+}
+while (a) {
+  if (c) {
+    var q;
+  } else break;
+  f();
+}
+for (;;) {
+  if (x) {} else break;
 }
 ```
 
@@ -102,4 +102,10 @@ while(a&&b){if(delete x.a){}else{break}f()}while(a){if(c);else break;f()}for(;;)
 
 ```
 while(a&&b&&delete x.a)f();while(a&&c)f();for(;;){if(c){/*! k */}else break;f()}while(a&&c){var q;f()}for(;x;);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+while(a&&b){if(delete x.a){}else{break}f()}while(a){if(c);else break;f()}for(;;){if(c){/*! k */}else break;f()}while(a){if(c){var q}else break;f()}for(;;){if(x){}else break}
 ```

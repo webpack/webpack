@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 a {
-container-type: scroll-state;
+  container-type: scroll-state;
 }
 ```
 
@@ -27,4 +27,10 @@ container-type: scroll-state;
 
 ```
 a{container-type:scroll-state}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { container-type: scroll-state }
 ```

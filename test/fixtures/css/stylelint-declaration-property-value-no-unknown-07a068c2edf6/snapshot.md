@@ -31,7 +31,7 @@ Stylesheet[0,36]
 
 ```
 a {
-color: rgb(from red, r, g, b);
+  color: rgb(from red, r, g, b);
 }
 ```
 
@@ -39,4 +39,10 @@ color: rgb(from red, r, g, b);
 
 ```
 a{color:rgb(from red,r,g,b)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgb(from red, r, g, b); }
 ```

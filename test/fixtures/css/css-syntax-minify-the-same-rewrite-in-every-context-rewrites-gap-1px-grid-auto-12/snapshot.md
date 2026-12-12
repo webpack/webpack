@@ -25,10 +25,10 @@ Stylesheet[0,40]
 
 ```
 @keyframes k {
-0% {
-gap: 1px;
-grid: auto/auto;
-}
+  0% {
+    gap: 1px;
+    grid: auto/auto;
+  }
 }
 ```
 
@@ -39,6 +39,12 @@ grid: auto/auto;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@keyframes k{0%{gap:1px;grid:auto/auto}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes k{0%{gap:1px;grid:auto/auto}}

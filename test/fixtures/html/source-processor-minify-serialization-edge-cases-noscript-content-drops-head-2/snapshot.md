@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,22|16,21] text[22,23] close[23,31|25,30]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,57]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -39,6 +39,12 @@ warning[41,42]:char-in-head-noscript warning[42,53]:unexpected-end-tag
 ```
 
 ## prints {"mode":"minify","collapseWhitespace":"all","removeImpliedTags":"all"}: code
+
+```
+<!doctype html><title>t</title><noscript>a</noscript><p>x
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 <!doctype html><title>t</title><noscript>a</noscript><p>x

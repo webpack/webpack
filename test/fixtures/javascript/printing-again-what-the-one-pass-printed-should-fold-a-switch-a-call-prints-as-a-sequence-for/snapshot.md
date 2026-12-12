@@ -41,18 +41,18 @@ Program[0,118] sourceType="module"
 
 ```
 function m() {
-g();
-return 2;
+  g();
+  return 2;
 }
 switch (m()) {
-case 1:
-x();
-break;
-case 2:
-y();
-break;
-default:
-z();
+  case 1:
+  x();
+  break;
+  case 2:
+  y();
+  break;
+  default:
+  z();
 }
 ```
 
@@ -60,4 +60,24 @@ z();
 
 ```
 function m(){g();return 2}switch(m()){case 1:x();break;case 2:y();break;default:z()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function m() {
+	g();
+	return 2;
+}
+switch (m()) {
+	case 1:
+		x();
+		break;
+	case 2:
+		y();
+		break;
+	default:
+		z();
+}
+
 ```

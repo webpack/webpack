@@ -40,13 +40,29 @@ Program[0,74] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-bob.doL(({a, b = () => {
-console.log;
-}}) => something.else.else({}));
+bob.doL(
+  (
+    {
+      a,
+      b = () => {
+        console.log;
+      }
+    }
+  ) => something.else.else({})
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 bob.doL(({a,b=()=>{console.log}})=>something.else.else({}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+bob.doL(({ a, b = () => {
+  console.log;
+}}) => something.else.else({}));
+
 ```

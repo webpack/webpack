@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 .test {
-@test not(something);
+  @test not(something);
 }
 ```
 
@@ -29,4 +29,10 @@ Stylesheet[0,28]
 
 ```
 .test{@test not(something)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.test{@test not(something);}
 ```

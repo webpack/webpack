@@ -133,42 +133,42 @@ Program[0,331] sourceType="module"
 ```
 for (;;) if (x) break;
 for (;;) if (!x) break;
-for (;a; ) {
-if (x) break;
-y();
+for (;a;) {
+  if (x) break;
+  y();
 }
 while (x) {
-if (y) break;
-z();
+  if (y) break;
+  z();
 }
 while (1) {
-if (a == b) break;
-c();
+  if (a == b) break;
+  c();
 }
-for (;a || b; ) if (c && d) break;
+for (;a || b;) if (c && d) break;
 l: for (;;) {
-if (x) break l;
-y();
+  if (x) break l;
+  y();
 }
 for (;;) {
-if (x) continue;
-y();
+  if (x) continue;
+  y();
 }
-for (;a = b; ) if (x) break;
-for (;a; ) if (!(b && c)) break;
+for (;a = b;) if (x) break;
+for (;a;) if (!(b && c)) break;
 var x = 1;
 for (;;) {
-if (x) break;
-let x = g();
-h(x, x);
+  if (x) break;
+  let x = g();
+  h(x, x);
 }
 for (;;) {
-if (x) break;
-y();
+  if (x) break;
+  y();
 }
-for (;true; ) {
-if (x) break;
-y();
+for (;true;) {
+  if (x) break;
+  y();
 }
 ```
 
@@ -182,4 +182,10 @@ for(;;)if(x)break;for(;;)if(!x)break;for(;a;){if(x)break;y()}while(x){if(y)break
 
 ```
 for(;!x;);for(;x;);for(;a&&!x;)y();while(x&&!y)z();while(a!=b)c();for(;(a||b)&&!(c&&d););for(;!x;)y();for(;;)x||y();for(;(a=b)&&!x;);for(;a&&b&&c;);for(var x=1;;){if(r)break;let r=g();h(r,r)}for(;!x;)y();for(;!x;)y();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;;)if(x)break;for(;;)if(!x)break;for(;a;){if(x)break;y()}while(x){if(y)break;z()}while(1){if(a==b)break;c()}for(;a||b;)if(c&&d)break;l:for(;;){if(x)break l;y()}for(;;){if(x)continue;y()}for(;a=b;)if(x)break;for(;a;)if(!(b&&c))break;var x=1;for(;;){if(x)break;let x=g();h(x,x)}for(;;){;if(x)break;y()}for(;true;){if(x)break;y()}
 ```

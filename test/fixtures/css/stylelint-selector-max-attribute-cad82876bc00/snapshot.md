@@ -30,7 +30,12 @@ Stylesheet[0,41]
 
 ```
 [type="text"] {
-[name="message"] > & {
+  [name="message"] > & {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[type="text"] { [name="message"] > & {} }
 ```

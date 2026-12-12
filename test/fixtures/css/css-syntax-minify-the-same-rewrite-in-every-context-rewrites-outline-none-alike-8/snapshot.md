@@ -20,9 +20,9 @@ Stylesheet[0,33]
 
 ```
 @starting-style {
-.a {
-outline: none;
-}
+  .a {
+    outline: none;
+  }
 }
 ```
 
@@ -33,6 +33,12 @@ outline: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@starting-style{.a{outline:none}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @starting-style{.a{outline:none}}

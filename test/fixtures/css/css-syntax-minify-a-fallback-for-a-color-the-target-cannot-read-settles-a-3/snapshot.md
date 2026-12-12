@@ -32,7 +32,7 @@ Stylesheet[0,62]
 
 ```
 a {
-color: color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000);
+  color: color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000);
 }
 ```
 
@@ -46,4 +46,10 @@ a{color:color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000)}
 
 ```
 a{color:#fb2c3680;color:color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000)}
 ```

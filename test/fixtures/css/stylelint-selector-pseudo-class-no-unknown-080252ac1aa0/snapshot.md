@@ -22,6 +22,5 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-body:not(div):noot(span) {
-}
+body:not(div):noot(span) {}
 ```

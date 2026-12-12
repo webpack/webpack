@@ -23,11 +23,17 @@ Stylesheet[0,22]
 
 ```
 a {
-color: lch(1% 5% 30);
+  color: lch(1% 5% 30);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:lch(1% 5% 30)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:lch(1% 5% 30)}

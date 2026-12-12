@@ -7,7 +7,7 @@ doctype[0,29|10,14|23,27|-1,-1] open[29,32|30,31] text[32,33] open[33,40|34,39] 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,48]
   childNodes[0]: Doctype[0,29] name="html" publicId[23,27]
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -33,4 +33,10 @@ warning[0,29]:unknown-doctype
 
 ```
 <!doctype html PUBLIC "HTML"><p>x<table></table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html PUBLIC "HTML"><p>x<table></table>
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 a {
-mask: url(a.svg) border-box;
+  mask: url(a.svg) border-box;
 }
 ```
 
@@ -28,4 +28,10 @@ mask: url(a.svg) border-box;
 
 ```
 a{mask:url(a.svg)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{mask:url(a.svg) border-box}
 ```

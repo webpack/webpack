@@ -25,7 +25,7 @@ Stylesheet[0,50]
 
 ```
 a {
-font-family: 'Red/Black', Arial, sans-serif;
+  font-family: 'Red/Black', Arial, sans-serif;
 }
 ```
 
@@ -33,4 +33,10 @@ font-family: 'Red/Black', Arial, sans-serif;
 
 ```
 a{font-family:"Red/Black",Arial,sans-serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: 'Red/Black', Arial, sans-serif; }
 ```

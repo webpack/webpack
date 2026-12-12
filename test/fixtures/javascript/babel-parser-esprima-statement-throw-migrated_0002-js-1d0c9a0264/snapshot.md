@@ -18,11 +18,18 @@ Program[0,27] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-throw {message: "Error"};
+throw { message: "Error" };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 throw{message:"Error"};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+throw { message: "Error" }
+
 ```

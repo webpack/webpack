@@ -28,7 +28,7 @@ Program[0,75] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const s = `x${{a: () => 1}}y import("./nope")`;
+const s = `x${{ a: () => 1 }}y import("./nope")`;
 import "./a";
 ```
 
@@ -36,4 +36,10 @@ import "./a";
 
 ```
 const s=`x${{a:()=>1}}y import("./nope")`;import"./a";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const s = `x${{ a: () => { return 1; } }}y import("./nope")`; import "./a";
 ```

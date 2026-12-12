@@ -26,7 +26,7 @@ Stylesheet[0,38]
 
 ```
 a:NTH-CHILD(2n+1)[href="x"] {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,4 +34,10 @@ color: red;
 
 ```
 a:nth-child(odd)[href=x]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:NTH-CHILD(2n+1)[href="x"]{color:red}
 ```

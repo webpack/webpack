@@ -22,11 +22,17 @@ Stylesheet[0,28]
 
 ```
 a {
-border-radius: 1px/2px/3px;
+  border-radius: 1px/2px/3px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{border-radius:1px/2px/3px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{border-radius:1px/2px/3px}

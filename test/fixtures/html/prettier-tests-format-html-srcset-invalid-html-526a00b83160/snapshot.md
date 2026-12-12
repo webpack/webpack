@@ -7,7 +7,7 @@ attr[5,8|10,11|9,10|11,12]" attr[13,19|21,89|20,21|89,90]" attr[92,95|97,97|96,9
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,240]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -40,6 +40,39 @@ warning[0,100]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<img src="a" srcset="
+ should-not-format  400w 100h,
+       should-not-format  500w 200h
+" alt=""/>
+
+<img src="a" srcset="
+ should-not-format ,, should-not-format 0q,,,
+" alt=""/>
+
+<img src="a" srcset=",,,"/>
+
+<img src="a" srcset="   "/>
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<img src=a srcset="should-not-format 400w 100h,should-not-format 500w 200h" alt>
+
+<img src=a srcset="
+ should-not-format ,, should-not-format 0q,,,
+" alt>
+
+<img src=a srcset=,,,>
+
+<img src=a srcset="   ">
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <img src="a"
 srcset="
  should-not-format  400w 100h,
@@ -58,20 +91,5 @@ srcset=",,,"/>
 
 <img src="a"
 srcset="   "/>
-
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<img src=a srcset="should-not-format 400w 100h,should-not-format 500w 200h" alt>
-
-<img src=a srcset="
- should-not-format ,, should-not-format 0q,,,
-" alt>
-
-<img src=a srcset=,,,>
-
-<img src=a srcset="   ">
 
 ```

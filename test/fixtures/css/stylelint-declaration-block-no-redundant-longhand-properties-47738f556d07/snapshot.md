@@ -21,8 +21,8 @@ Stylesheet[0,55]
 
 ```
 a {
-margin-inline-start: 1px;
-margin-inline-end: 2px;
+  margin-inline-start: 1px;
+  margin-inline-end: 2px;
 }
 ```
 
@@ -30,4 +30,10 @@ margin-inline-end: 2px;
 
 ```
 a{margin-inline:1px 2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin-inline-start: 1px; margin-inline-end: 2px; }
 ```

@@ -20,8 +20,8 @@ Stylesheet[0,55]
 
 ```
 @FONT-FACE {
-FONT-DISPLAY: AUTO;
-FONT-FAMILY: 'ARVO';
+  FONT-DISPLAY: AUTO;
+  FONT-FAMILY: 'ARVO';
 }
 ```
 
@@ -29,4 +29,10 @@ FONT-FAMILY: 'ARVO';
 
 ```
 @font-face{font-display:AUTO;font-family:ARVO}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@FONT-FACE { FONT-DISPLAY: AUTO; FONT-FAMILY: 'ARVO'; }
 ```

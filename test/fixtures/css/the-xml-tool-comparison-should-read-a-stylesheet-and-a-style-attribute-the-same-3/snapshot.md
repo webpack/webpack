@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 .dot {
-fill: #ff0000;
+  fill: #ff0000;
 }
 ```
 
@@ -28,4 +28,14 @@ fill: #ff0000;
 
 ```
 .dot{fill:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+	.dot {
+		fill: #ff0000;
+	}
+
 ```

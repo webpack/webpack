@@ -155,33 +155,33 @@ Program[0,674] sourceType="module"
 
 ```
 function fresh() {
-var c = {};
-!function(x) {
-console.log(typeof x, x === x);
-}(c);
+  var c = {};
+  !function(x) {
+    console.log(typeof x, x === x);
+  }(c);
 }
 function moved() {
-var c = function() {};
-!function(x) {
-console.log(typeof x);
-}(c);
+  var c = function() {};
+  !function(x) {
+    console.log(typeof x);
+  }(c);
 }
 function twice(y) {
-var c = [ 1 ];
-if (y) !function(x) {
-console.log(x, x === x);
-}(c);
-return 1;
+  var c = [1];
+  if (y) !function(x) {
+    console.log(x, x === x);
+  }(c);
+  return 1;
 }
 function unread(y) {
-var c = y ? y.c : 1;
-!function(x, z) {
-console.log(z);
-}(c, 2);
+  var c = y ? y.c : 1;
+  !function(x, z) {
+    console.log(z);
+  }(c, 2);
 }
 var given = {}, other = 2;
 !function(x, y) {
-console.log(typeof x, y);
+  console.log(typeof x, y);
 }(given, other);
 fresh();
 moved();
@@ -205,4 +205,47 @@ function fresh(){var c={};!function(x){console.log(typeof x,x===x)}(c)}function 
 
 ```
 function fresh(){!function(x){console.log(typeof x,x==x)}({})}function moved(){!function(x){console.log(typeof x)}(function(){})}function twice(y){return y&&!function(x){console.log(x,x==x)}([1]),1}function unread(y){y&&y.c,console.log(2)}var given={},other=2;console.log(typeof given,other),fresh(),moved(),twice(1),unread(0);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A call printed as its function's statements prints each parameter as the
+// name passed, so that name must print as itself, not a value folded into it.
+function fresh() {
+	var c = {};
+	!function (x) {
+		console.log(typeof x, x === x);
+	}(c);
+}
+function moved() {
+	var c = function () {};
+	!function (x) {
+		console.log(typeof x);
+	}(c);
+}
+function twice(y) {
+	var c = [1];
+	if (y)
+		!function (x) {
+			console.log(x, x === x);
+		}(c);
+	return 1;
+}
+function unread(y) {
+	var c = y ? y.c : 1;
+	!function (x, z) {
+		console.log(z);
+	}(c, 2);
+}
+var given = {},
+	other = 2;
+!function (x, y) {
+	console.log(typeof x, y);
+}(given, other);
+fresh();
+moved();
+twice(1);
+unread(0);
+
 ```

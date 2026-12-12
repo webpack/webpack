@@ -24,7 +24,7 @@ Stylesheet[0,31]
 
 ```
 a {
-padding: cAlc(0px + 0px);
+  padding: cAlc(0px + 0px);
 }
 ```
 
@@ -32,4 +32,10 @@ padding: cAlc(0px + 0px);
 
 ```
 a{padding:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: cAlc(0px + 0px); }
 ```

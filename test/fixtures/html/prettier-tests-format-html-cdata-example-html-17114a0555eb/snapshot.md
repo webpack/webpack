@@ -7,7 +7,7 @@ open[0,6|1,5] warning[6,15]:cdata-in-html-content comment[6,23|8,22|6,8]<! text[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,836]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -138,5 +138,22 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[6,15]:cdata-in-html-cont
 <div>John Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith]]></div>
 <div> text  text  text  text  text  text  text  text  text  text  text  text  text  text  text  text </div>
 <div> <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br> </div>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<span><![CDATA[<sender>John Smith</sender>]]></span>
+<span><![CDATA[1]]> a <![CDATA[2]]></span>
+<span><![CDATA[1]]> <br> <![CDATA[2]]></span>
+
+<span><![CDATA[<sender>John Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith</sender>]]></span>
+<span><![CDATA[1]]> text  text  text  text  text  text  text  text  text  text  text  text  text  text  text  text <![CDATA[2]]></span>
+<span><![CDATA[1]]> <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br> <![CDATA[2]]></span>
+
+<div><![CDATA[<sender>John Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith</sender>]]></div>
+<div><![CDATA[1]]> text  text  text  text  text  text  text  text  text  text  text  text  text  text  text  text <![CDATA[2]]></div>
+<div><![CDATA[1]]> <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br> <![CDATA[2]]></div>
 
 ```

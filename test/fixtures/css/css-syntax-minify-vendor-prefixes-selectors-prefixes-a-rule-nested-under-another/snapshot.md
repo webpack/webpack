@@ -23,9 +23,9 @@ Stylesheet[0,28]
 
 ```
 a {
-&::placeholder {
-color: red;
-}
+  &::placeholder {
+    color: red;
+  }
 }
 ```
 
@@ -39,4 +39,10 @@ a{&::placeholder{color:red}}
 
 ```
 a{&::-webkit-input-placeholder{color:red}&::placeholder{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{&::placeholder{color:red}}
 ```

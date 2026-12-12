@@ -28,9 +28,9 @@ Program[0,36] sourceType="module"
 
 ```
 {
-const a = g();
-using b = a;
-h(b);
+  const a = g();
+  using b = a;
+  h(b);
 }
 ```
 
@@ -44,4 +44,10 @@ h(b);
 
 ```
 {let a=g();using b=a;h(b)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{ const a = g(); using b = a; h(b) }
 ```

@@ -98,29 +98,29 @@ Program[0,214] sourceType="module"
 
 ```
 function f() {
-var x;
-(x = o.m)();
+  var x;
+  (x = o.m)();
 }
 function g() {
-var x;
-(x = eval)("1");
+  var x;
+  (x = eval)("1");
 }
 function h() {
-var x;
-return typeof (x = y);
+  var x;
+  return typeof (x = y);
 }
 function k() {
-var x;
-m(x = n());
+  var x;
+  m(x = n());
 }
 if (a) do {
-if (b) x();
+  if (b) x();
 } while (0); else y();
 function p(e, b) {
-var h = b && q(e);
-if (!h) return;
-r();
-s();
+  var h = b && q(e);
+  if (!h) return;
+  r();
+  s();
 }
 ```
 
@@ -134,4 +134,10 @@ function f(){var x;(x=o.m)()}function g(){var x;(x=eval)("1")}function h(){var x
 
 ```
 function f(){(0,o.m)()}function g(){(0,eval)("1")}function h(){var n;return typeof(n=y)}function k(){m(n())}if(a)do{if(b)x()}while(0);else y();function p(n,f){if(f&&q(n))r(),s()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var x;(x=o.m)()}function g(){var x;(x=eval)("1")}function h(){var x;return typeof(x=y)}function k(){var x;m(x=n())}if(a)do if(b)x();while(0);else y();function p(e,b){var h=b&&q(e);if(!h)return;r();s()}
 ```

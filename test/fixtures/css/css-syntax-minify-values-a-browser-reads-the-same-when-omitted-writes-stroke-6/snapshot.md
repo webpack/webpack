@@ -18,11 +18,17 @@ Stylesheet[0,25]
 
 ```
 a {
-stroke-dashoffset: -1.5;
+  stroke-dashoffset: -1.5;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{stroke-dashoffset:-1.5}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{stroke-dashoffset:-1.5}

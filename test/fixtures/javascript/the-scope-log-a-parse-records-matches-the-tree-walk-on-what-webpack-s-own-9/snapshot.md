@@ -38,19 +38,30 @@ Program[0,79] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(async x => x, async y => {
-await y;
-});
+f(
+  async x => x,
+  async y => {
+    await y;
+  }
+);
 (class {});
-(class K {
-m() {
-K;
-}
-});
+(
+  class K {
+    m() {
+      K;
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 f(async x=>x,async y=>{await y});(class{});(class K{m(){K}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+f(async x => x, async y => { await y; }); (class {}); (class K { m() { K; } });
 ```

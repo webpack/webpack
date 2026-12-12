@@ -25,13 +25,19 @@ Stylesheet[0,52]
 
 ```
 @supports selector(a:nth-of-type(odd)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@supports selector(a:nth-of-type(odd)){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @supports selector(a:nth-of-type(odd)){a{color:red}}

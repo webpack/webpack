@@ -7,7 +7,7 @@ attr[3,7|9,58|8,9|58,59]" open[0,60|1,2] text[60,61] close[61,65|63,64] attr[68,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,136]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -37,18 +37,6 @@ warning[0,60]:expected-doctype-but-got-start-tag
 <a href=data:application/json,%7B%20%22a%22%20:%201%20%7D>a</a><a href='data:application/json,{ "b" : "#" }'>b</a>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-json:"{ \"a\" : 1 }"
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"json":"{\"a\":1}"}}}: code
-
-```
-<a href='data:application/json,{"a":1}'>a</a><a href='data:application/json,{ "b" : "#" }'>b</a>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
 
 ```
@@ -59,4 +47,16 @@ json:"{ \"a\" : 1 }"
 
 ```
 <a href=data:application/json,%7B%20%22a%22%20:%201%20%7D>a</a><a href='data:application/json,{ "b" : "#" }'>b</a>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+json:"{ \"a\" : 1 }"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"json":"{\"a\":1}"}}}: code
+
+```
+<a href='data:application/json,{"a":1}'>a</a><a href='data:application/json,{ "b" : "#" }'>b</a>
 ```

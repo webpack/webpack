@@ -21,11 +21,17 @@ Stylesheet[0,16]
 
 ```
 [b i] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+[b i]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 [b i]{color:red}

@@ -20,7 +20,7 @@ Stylesheet[0,28]
 
 ```
 a {
-place-items: center center;
+  place-items: center center;
 }
 ```
 
@@ -28,4 +28,10 @@ place-items: center center;
 
 ```
 a{place-items:center}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{place-items:center center}
 ```

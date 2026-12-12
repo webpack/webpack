@@ -27,13 +27,13 @@ Program[0,131] sourceType="module"
 
 ```
 function a() {
-return;
-[];
-return;
-foo;
-return;
-[];
-return;
+  return;
+  [];
+  return;
+  foo;
+  return;
+  [];
+  return;
 }
 ```
 
@@ -41,4 +41,28 @@ return;
 
 ```
 function a(){return;[];return;foo;return;[];return}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {
+  return
+
+  // 11
+  ;[]
+
+  return
+
+  // 21
+  ;foo
+
+  // prettier-ignore
+  return
+
+  ;[]
+
+  return /* comment */ ;
+}
+
 ```

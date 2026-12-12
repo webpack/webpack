@@ -22,7 +22,7 @@ Program[0,34] sourceType="module"
 
 ```
 function hello(a, b) {
-sayHi();
+  sayHi();
 }
 ```
 
@@ -30,4 +30,11 @@ sayHi();
 
 ```
 function hello(a,b){sayHi()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function hello(a, b) { sayHi(); }
+
 ```

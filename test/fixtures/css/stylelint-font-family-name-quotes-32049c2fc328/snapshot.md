@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-font-family: @less-666;
+  font-family: @less-666;
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: @less-666;
 
 ```
 a{font-family:@less-666}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: @less-666; }
 ```

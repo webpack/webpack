@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 :lang('en') {
-color: red;
+  color: red;
 }
 ```
 
@@ -28,4 +28,10 @@ color: red;
 
 ```
 :lang("en"){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:lang('en'){color:red}
 ```

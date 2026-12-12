@@ -30,7 +30,12 @@ Stylesheet[0,29]
 
 ```
 foo {
-bar > & baz ~ quux {
+  bar > & baz ~ quux {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+foo { bar > & baz ~ quux {} }
 ```

@@ -26,11 +26,11 @@ Program[0,50] sourceType="module"
 
 ```
 for (;;) {
-if (x) break;
-y();
+  if (x) break;
+  y();
 }
 class S {
-static {}
+  static {}
 }
 ```
 
@@ -41,6 +41,12 @@ for(;;){if(x)break;y()}class S{static{}}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false,"format":{"comments":"all"}}: code
+
+```
+for(;;){/*c*/if(x)break;y()}class S{/*k*/static{}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 for(;;){/*c*/if(x)break;y()}class S{/*k*/static{}}

@@ -34,7 +34,7 @@ Program[0,403] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {graphql} = require("react-relay");
+const { graphql } = require("react-relay");
 graphql`
  mutation     MarkReadNotificationMutation(
     $input
@@ -67,4 +67,27 @@ const{graphql}=require("react-relay");graphql`
   )
 { markReadNotification(data: $input ) { notification {seenState} } }
 `;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const { graphql } = require("react-relay");
+
+graphql`
+ mutation     MarkReadNotificationMutation(
+    $input
+    : MarkReadNotificationData!
+  )
+{ markReadNotification(data: $input ) { notification {seenState} } }
+`;
+
+graphql.experimental`
+ mutation     MarkReadNotificationMutation(
+    $input
+    : MarkReadNotificationData!
+  )
+{ markReadNotification(data: $input ) { notification {seenState} } }
+`;
+
 ```

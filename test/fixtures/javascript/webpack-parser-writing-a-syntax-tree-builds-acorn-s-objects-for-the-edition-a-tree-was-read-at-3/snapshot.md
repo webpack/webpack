@@ -30,7 +30,7 @@ Program[0,40] sourceType="module"
 
 ```
 for (a of b) ;
-({c: c, d() {}});
+({ c: c, d() {} });
 () => 1;
 ```
 
@@ -38,4 +38,11 @@ for (a of b) ;
 
 ```
 for(a of b);({c:c,d(){}});()=>1;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (a of b); ({ c, d() {} }); () => 1;
+
 ```

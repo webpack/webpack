@@ -26,11 +26,11 @@ Stylesheet[0,34]
 
 ```
 a {
-color: red;
+  color: red;
 }a {
-&:hover {
-color: blue;
-}
+  &:hover {
+    color: blue;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ color: blue;
 
 ```
 a{color:red;&:hover{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red}a{&:hover{color:blue}}
 ```

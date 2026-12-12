@@ -29,3 +29,11 @@ var foo;
 ```
 export{foo as default};var foo;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export {foo as default};
+var foo;
+
+```

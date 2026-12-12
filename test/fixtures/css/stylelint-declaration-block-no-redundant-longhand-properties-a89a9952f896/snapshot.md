@@ -41,18 +41,18 @@ Stylesheet[0,328]
 
 ```
 a {
-border-top-width: 1px;
-border-right-width: 2px;
-border-bottom-width: 3px;
-border-left-width: 4px;
-border-top-color: red;
-border-right-color: green;
-border-bottom-color: blue;
-border-left-color: yellow;
-border-top-style: dotted;
-border-right-style: solid;
-border-bottom-style: dashed;
-border-left-style: double;
+  border-top-width: 1px;
+  border-right-width: 2px;
+  border-bottom-width: 3px;
+  border-left-width: 4px;
+  border-top-color: red;
+  border-right-color: green;
+  border-bottom-color: blue;
+  border-left-color: yellow;
+  border-top-style: dotted;
+  border-right-style: solid;
+  border-bottom-style: dashed;
+  border-left-style: double;
 }
 ```
 
@@ -60,4 +60,23 @@ border-left-style: double;
 
 ```
 a{border-width:1px 2px 3px 4px;border-color:red green blue#ff0;border-style:dotted solid dashed double}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	border-top-width: 1px;
+	border-right-width: 2px;
+	border-bottom-width: 3px;
+	border-left-width: 4px;
+	border-top-color: red;
+	border-right-color: green;
+	border-bottom-color: blue;
+	border-left-color: yellow;
+	border-top-style: dotted;
+	border-right-style: solid;
+	border-bottom-style: dashed;
+	border-left-style: double;
+}
 ```

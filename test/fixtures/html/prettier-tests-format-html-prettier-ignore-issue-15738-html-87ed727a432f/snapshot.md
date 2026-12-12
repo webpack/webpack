@@ -7,7 +7,7 @@ open[0,6|1,5] close[6,13|8,12] text[13,14] attr[22,25|27,37|26,27|37,38]" attr[4
 ## parses: tree
 
 ````
-Document[0,0]
+Document[0,598]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,6] name="head" name[1,5] content[6,6] startTag[0,6]
       childNodes[0]: Element[14,105] name="link" selfClosing name[15,19] content[105,105] startTag[14,105]
@@ -38,8 +38,7 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[14,105]:unexpected-start
 
 ````
 <head><link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css"
+  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css"
 /><style>marked-md:not(:defined) { display: none }</style><script type="module" src="../auto.js"></script></head>
 
 
@@ -63,6 +62,31 @@ But this HTML is <mark>actually parsed</mark> just like **normal**.
 
 ````
 <head><link rel=stylesheet href=https://cdn.jsdelivr.net/npm/water.css@2/out/water.css><style>marked-md:not(:defined) { display: none }</style><script type=module src=../auto.js></script></head><marked-md display=block><plaintext>
+# Hello world!
+
+```html
+<p>Look at these <span id="html">HTML tags</span></p>
+<div class="box">They aren't being <code>interpreted</code> as actual HTML</div>
+```
+
+But this HTML is <mark>actually parsed</mark> just like **normal**.
+
+> <em>Markdown</em> lets you include <strong>arbitrary</strong> <abbr>HTML</abbr> in it.
+
+````
+
+## prints {"mode":"copy"}: code
+
+````
+<head></head>
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css"
+/>
+<style>marked-md:not(:defined) { display: none }</style>
+<script type="module" src="../auto.js"></script>
+<!-- prettier-ignore -->
+<marked-md display="block"><plaintext>
 # Hello world!
 
 ```html

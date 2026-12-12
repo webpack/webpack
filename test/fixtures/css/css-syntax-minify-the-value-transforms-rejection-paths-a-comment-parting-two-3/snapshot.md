@@ -19,7 +19,7 @@ Stylesheet[0,36]
 
 ```
 a {
-grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
 }
 ```
 
@@ -27,4 +27,10 @@ grid-template-columns: 1fr 1fr;
 
 ```
 a{grid-template-columns:1fr 1fr}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-columns:1fr/*c*/1fr}
 ```

@@ -35,7 +35,7 @@ Stylesheet[0,68]
 
 ```
 a {
-animation: .2s cubic-bezier(.38,0,.24,1) normal forwards running x;
+  animation: .2s cubic-bezier(.38,0,.24,1) normal forwards running x;
 }
 ```
 
@@ -43,4 +43,10 @@ animation: .2s cubic-bezier(.38,0,.24,1) normal forwards running x;
 
 ```
 a{animation:.2s cubic-bezier(.38,0,.24,1)forwards x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:.2s cubic-bezier(.38,0,.24,1) normal forwards running x}
 ```

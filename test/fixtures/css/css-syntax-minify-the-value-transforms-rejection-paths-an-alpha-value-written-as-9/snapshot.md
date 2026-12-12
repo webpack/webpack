@@ -18,11 +18,17 @@ Stylesheet[0,13]
 
 ```
 a {
-width: 100%;
+  width: 100%;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{width:100%}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{width:100%}

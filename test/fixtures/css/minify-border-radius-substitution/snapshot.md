@@ -84,15 +84,15 @@ Stylesheet[0,240]
 
 ```
 .a {
-border-radius: inherit / inherit;
+  border-radius: inherit / inherit;
 }.b {
-border-radius: initial / initial;
+  border-radius: initial / initial;
 }.c {
-border-radius: var(--x) var(--x) / 1px 1px;
+  border-radius: var(--x) var(--x) / 1px 1px;
 }.d {
-border-radius: 1px 1px / var(--x) var(--x);
+  border-radius: 1px 1px / var(--x) var(--x);
 }.e {
-border-radius: var(--x) var(--x) / var(--x) var(--x);
+  border-radius: var(--x) var(--x) / var(--x) var(--x);
 }
 ```
 
@@ -100,4 +100,15 @@ border-radius: var(--x) var(--x) / var(--x) var(--x);
 
 ```
 .a{border-radius:inherit/inherit}.b{border-radius:initial/initial}.c{border-radius:var(--x)var(--x)/1px 1px}.d{border-radius:1px 1px/var(--x)var(--x)}.e{border-radius:var(--x)var(--x)/var(--x)var(--x)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a { border-radius: inherit / inherit }
+.b { border-radius: initial / initial }
+.c { border-radius: var(--x) var(--x) / 1px 1px }
+.d { border-radius: 1px 1px / var(--x) var(--x) }
+.e { border-radius: var(--x) var(--x) / var(--x) var(--x) }
+
 ```

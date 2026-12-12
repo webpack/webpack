@@ -26,7 +26,7 @@ Stylesheet[0,33]
 
 ```
 a {
-color: var(--x,oklch(.7 .1 20));
+  color: var(--x,oklch(.7 .1 20));
 }
 ```
 
@@ -37,6 +37,12 @@ a{color:var(--x,oklch(.7 .1 20))}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+a{color:var(--x,oklch(.7 .1 20))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:var(--x,oklch(.7 .1 20))}

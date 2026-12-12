@@ -22,11 +22,17 @@ Stylesheet[0,25]
 
 ```
 svg:not(:root) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+svg:not(:root){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 svg:not(:root){color:red}

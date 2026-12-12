@@ -35,6 +35,32 @@ Document[0,396]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"
+  viewBox="0 0 100 100" version="1.1"
+>
+  <a
+  href="JAVASCRIPT:(() => { alert('Default namespace with uppercase URI scheme.') })();"
+>
+    <text y="20">uwu</text>
+  </a>
+  <a
+  uwu:href="JavaScript:(() => { alert('Explicit/prefixed namespace with mixed-case URI scheme.') })();"
+>
+    <text y="30">uwu</text>
+  </a>
+</svg>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"><a href="JAVASCRIPT:(() => { alert('Default namespace with uppercase URI scheme.') })();"><text y="20">uwu</text></a><a uwu:href="JavaScript:(() => { alert('Explicit/prefixed namespace with mixed-case URI scheme.') })();"><text y="30">uwu</text></a></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" version="1.1">
   <a href="JAVASCRIPT:(() => { alert('Default namespace with uppercase URI scheme.') })();">
     <text y="20">uwu</text>
@@ -45,8 +71,16 @@ Document[0,396]
 </svg>
 ```
 
-## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
+## prints {"mode":"copy"}: code
 
 ```
-<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"><a href="JAVASCRIPT:(() => { alert('Default namespace with uppercase URI scheme.') })();"><text y="20">uwu</text></a><a uwu:href="JavaScript:(() => { alert('Explicit/prefixed namespace with mixed-case URI scheme.') })();"><text y="30">uwu</text></a></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" version="1.1">
+  <a href="JAVASCRIPT:(() => { alert('Default namespace with uppercase URI scheme.') })();">
+    <text y="20">uwu</text>
+  </a>
+  <a uwu:href="JavaScript:(() => { alert('Explicit/prefixed namespace with mixed-case URI scheme.') })();">
+    <text y="30">uwu</text>
+  </a>
+</svg>
+
 ```

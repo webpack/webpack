@@ -34,9 +34,9 @@ Stylesheet[0,70]
 
 ```
 @supports not ((-webkit-mask-image:none) or (mask-image:none)) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 
@@ -50,4 +50,10 @@ x: 1;
 
 ```
 @supports not (mask-image:none){a{x:1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports not ((-webkit-mask-image:none) or (mask-image:none)){a{x:1}}
 ```

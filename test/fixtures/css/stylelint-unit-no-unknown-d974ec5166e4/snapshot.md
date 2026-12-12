@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-transition-delay: 300ms;
+  transition-delay: 300ms;
 }
 ```
 
@@ -27,4 +27,10 @@ transition-delay: 300ms;
 
 ```
 a{transition-delay:.3s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-delay: 300ms; }
 ```

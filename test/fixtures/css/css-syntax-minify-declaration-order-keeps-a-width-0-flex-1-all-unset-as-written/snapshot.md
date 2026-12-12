@@ -22,9 +22,9 @@ Stylesheet[0,27]
 
 ```
 a {
-width: 0;
-flex: 1;
-all: unset;
+  width: 0;
+  flex: 1;
+  all: unset;
 }
 ```
 
@@ -35,6 +35,12 @@ a{width:0;flex:1;all:unset}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{width:0;flex:1;all:unset}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{width:0;flex:1;all:unset}

@@ -23,7 +23,7 @@ Program[0,41] sourceType="module"
 
 ```
 function f() {
-let x = new.target;
+  let x = new.target;
 }
 ```
 
@@ -31,4 +31,13 @@ let x = new.target;
 
 ```
 function f(){let x=new.target}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+    let x = new.target;
+}
+
 ```

@@ -25,11 +25,17 @@ Stylesheet[0,32]
 
 ```
 a {
-color: color(rec2020 .5 .2 .1);
+  color: color(rec2020 .5 .2 .1);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:color(rec2020 .5 .2 .1)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:color(rec2020 .5 .2 .1)}

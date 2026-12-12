@@ -32,3 +32,9 @@ Stylesheet[0,14]
 ```
 @supports(a:);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@suppo\rts (a:
+```

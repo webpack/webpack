@@ -89,22 +89,22 @@ Program[0,339] sourceType="module"
 
 ```
 function loop(value) {
-for (var unread; ;) {
-console.log((unread, value));
-break;
-}
+  for (var unread; ;) {
+    console.log((unread, value));
+    break;
+  }
 }
 function counted(value) {
-for (var count = 0, unread; count < 2; count++) {
-unread;
-console.log(value, count);
-}
+  for (var count = 0, unread; count < 2; count++) {
+    unread;
+    console.log(value, count);
+  }
 }
 function kept(value) {
-for (var read; ;) {
-console.log((read, value), read);
-break;
-}
+  for (var read; ;) {
+    console.log((read, value), read);
+    break;
+  }
 }
 loop(1);
 counted(2);
@@ -127,4 +127,31 @@ for(;;){console.log(1);break}for(var count=0;count<2;count++)console.log(2,count
 
 ```
 function loop(value){for(;;){console.log(value);break}}function counted(value){for(var count=0;count<2;count++)console.log(value,count)}function kept(value){for(var read;;){console.log(value,read);break}}loop(1),counted(2),kept(3);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function loop(value) {
+	for (var unread; ; ) {
+		console.log((unread, value));
+		break;
+	}
+}
+function counted(value) {
+	for (var count = 0, unread; count < 2; count++) {
+		unread;
+		console.log(value, count);
+	}
+}
+function kept(value) {
+	for (var read; ; ) {
+		console.log((read, value), read);
+		break;
+	}
+}
+loop(1);
+counted(2);
+kept(3);
+
 ```

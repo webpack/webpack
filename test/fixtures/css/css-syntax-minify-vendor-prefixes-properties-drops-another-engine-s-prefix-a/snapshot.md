@@ -20,8 +20,8 @@ Stylesheet[0,41]
 
 ```
 a {
--moz-user-select: none;
-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
 }
 ```
 
@@ -35,4 +35,10 @@ a{-moz-user-select:none;user-select:none}
 
 ```
 a{user-select:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-moz-user-select:none;user-select:none}
 ```

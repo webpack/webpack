@@ -2,7 +2,6 @@ name: Types Coverage
 
 on:
   pull_request:
-    branches: [main]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}

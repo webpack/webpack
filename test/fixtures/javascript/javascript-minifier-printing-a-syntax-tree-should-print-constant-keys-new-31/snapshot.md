@@ -29,12 +29,14 @@ Program[0,35] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-for (;;) {
-var a = g();
-h(a, a);
-}
-})();
+(
+  () => {
+    for (;;) {
+      var a = g();
+      h(a, a);
+    }
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -47,4 +49,10 @@ h(a, a);
 
 ```
 (()=>{for(;;){var a=g();h(a,a)}})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{for(;;){var a=g();h(a,a)}})()
 ```

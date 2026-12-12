@@ -27,10 +27,10 @@ Program[0,143] sourceType="module"
 
 ```
 function f(a) {
-function k() {
-return a;
-}
-for (;;) k();
+  function k() {
+    return a;
+  }
+  for (;;) k();
 }
 ```
 
@@ -44,4 +44,17 @@ function f(a){function k(){return a}for(;;)k()}
 
 ```
 function f(n){for(;;);}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A call that folds to nothing, as a loop's body, prints the empty statement.
+function f(a) {
+	function k() {
+		return a;
+	}
+	for (;;) k();
+}
+
 ```

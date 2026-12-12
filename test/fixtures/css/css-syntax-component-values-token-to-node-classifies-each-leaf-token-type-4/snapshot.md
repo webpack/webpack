@@ -21,3 +21,9 @@ error[3,3]:eof-in-qualified-rule
 ```
 Hash[0,3] value="id" id name[1,3]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#id
+```

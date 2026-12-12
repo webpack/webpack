@@ -21,11 +21,17 @@ Stylesheet[0,26]
 
 ```
 a {
-aspect-ratio: var(--x)/1;
+  aspect-ratio: var(--x)/1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{aspect-ratio:var(--x)/1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{aspect-ratio:var(--x)/1}

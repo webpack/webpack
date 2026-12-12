@@ -30,7 +30,7 @@ Stylesheet[0,25]
 
 ```
 a {
-b: x "s" #h 1 50% 2px +;
+  b: x "s" #h 1 50% 2px +;
 }
 ```
 
@@ -38,4 +38,10 @@ b: x "s" #h 1 50% 2px +;
 
 ```
 a{b:x"s"#h 1 50%2px+}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:x "s" #h 1 50% 2px +}
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-display: inline ruby;
+  display: inline ruby;
 }
 ```
 
@@ -28,4 +28,10 @@ display: inline ruby;
 
 ```
 a{display:ruby}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:inline ruby}
 ```

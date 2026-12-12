@@ -35,3 +35,9 @@ require("./b");
 ```
 const s=`x${require("./a")}y`;require("./b");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const s = `x${require('./a')}y`; require('./b');
+```

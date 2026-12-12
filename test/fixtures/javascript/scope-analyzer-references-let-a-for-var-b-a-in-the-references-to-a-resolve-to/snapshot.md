@@ -34,3 +34,9 @@ for (var [b = a] in []) ;
 ```
 let a;for(var[b=a]in[]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; for (var [b = a] in []);
+```

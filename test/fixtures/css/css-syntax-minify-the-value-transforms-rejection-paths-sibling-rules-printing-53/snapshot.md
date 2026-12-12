@@ -28,13 +28,13 @@ Stylesheet[0,36]
 
 ```
 @media x {
-a {
-top: 0;
-}
+  a {
+    top: 0;
+  }
 }@media x {
-b {
-top: 0;
-}
+  b {
+    top: 0;
+  }
 }
 ```
 
@@ -42,4 +42,10 @@ top: 0;
 
 ```
 @media x{a,b{top:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media x{a{top:0}}@media x{b{top:0}}
 ```

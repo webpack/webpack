@@ -27,3 +27,10 @@ for (a.in in a) ;
 ```
 for(a.in in a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (a.in in a);
+
+```

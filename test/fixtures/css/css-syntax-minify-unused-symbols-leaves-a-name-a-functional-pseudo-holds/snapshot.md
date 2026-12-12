@@ -22,7 +22,7 @@ Stylesheet[0,23]
 
 ```
 a:not(.gone) {
-color: red;
+  color: red;
 }
 ```
 
@@ -33,6 +33,12 @@ a:not(.gone){color:red}
 ```
 
 ## prints {"mode":"minify","unusedSymbols":["gone"]}: code
+
+```
+a:not(.gone){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:not(.gone){color:red}

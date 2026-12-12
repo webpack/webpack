@@ -31,9 +31,9 @@ Program[0,120] sourceType="module"
 var i = 42;
 1;
 {
-i;
-let i = 20;
-i;
+  i;
+  let i = 20;
+  i;
 }
 ```
 
@@ -41,4 +41,17 @@ i;
 
 ```
 var i=42;1;{i;let i=20;i}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				var i = 42; (1)
+				{
+					i;  // (2) ReferenceError at runtime.
+					let i = 20;  // (2)
+					i;  // (2)
+				}
+			
 ```

@@ -19,11 +19,17 @@ Stylesheet[0,21]
 
 ```
 a {
-x: some-fn(#ffffff);
+  x: some-fn(#ffffff);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:some-fn(#ffffff)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:some-fn(#ffffff)}

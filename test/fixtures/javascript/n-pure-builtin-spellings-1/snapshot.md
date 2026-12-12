@@ -48,7 +48,7 @@ Program[0,247] sourceType="module"
 ```
 Object["keys"]({});
 Date.parse(10n);
-x = Object["keys"]({a: 1});
+x = Object["keys"]({ a: 1 });
 Object[k]({});
 isNaN(10n);
 ```
@@ -63,4 +63,17 @@ Object["keys"]({});Date.parse(10n);x=Object["keys"]({a:1});Object[k]({});isNaN(1
 
 ```
 x=["a"],Object[k]({}),isNaN(10n);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// `Object["keys"]` is the method `Object.keys` is; `Date.parse` reads a BigInt as a string.
+Object["keys"]({});
+Date.parse(10n);
+x = Object["keys"]({ a: 1 });
+// Computed by a name, or a BigInt read as a number, stays.
+Object[k]({});
+isNaN(10n);
+
 ```

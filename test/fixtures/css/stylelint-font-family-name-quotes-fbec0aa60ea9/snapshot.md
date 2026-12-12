@@ -19,7 +19,7 @@ Stylesheet[0,21]
 
 ```
 a {
-font-family: ᄀ;
+  font-family: ᄀ;
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: ᄀ;
 
 ```
 a{font-family:ᄀ}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: ᄀ; }
 ```

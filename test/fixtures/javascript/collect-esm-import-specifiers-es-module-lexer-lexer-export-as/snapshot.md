@@ -28,3 +28,12 @@ export * as yy from "./g";
 ```
 export*as X from"./asdf";export*as yy from"./g";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      export * as X from './asdf';
+      export *  as  yy from './g';
+    
+```

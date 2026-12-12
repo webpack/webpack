@@ -37,7 +37,7 @@ Stylesheet[0,91]
 
 ```
 a {
-font: italic small-caps bolder condensed 16px/3 "Lucida Grande", "Arial", sans-serif;
+  font: italic small-caps bolder condensed 16px/3 "Lucida Grande", "Arial", sans-serif;
 }
 ```
 
@@ -45,4 +45,10 @@ font: italic small-caps bolder condensed 16px/3 "Lucida Grande", "Arial", sans-s
 
 ```
 a{font:italic small-caps bolder condensed 16px/3 Lucida Grande,Arial,sans-serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: italic small-caps bolder condensed 16px/3 "Lucida Grande", "Arial", sans-serif; }
 ```

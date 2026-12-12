@@ -28,11 +28,11 @@ Stylesheet[0,46]
 
 ```
 h1 {
-color: red;
+  color: red;
 }h2:hover {
-color: blue;
+  color: blue;
 }h2 {
-color: red;
+  color: red;
 }
 ```
 
@@ -43,6 +43,12 @@ h1{color:red}h2:hover{color:blue}h2{color:red}
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+h1{color:red}h2:hover{color:blue}h2{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 h1{color:red}h2:hover{color:blue}h2{color:red}

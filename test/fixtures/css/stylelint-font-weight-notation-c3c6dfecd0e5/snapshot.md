@@ -20,7 +20,7 @@ Stylesheet[0,30]
 
 ```
 a {
-font-weight: var(--ff1);
+  font-weight: var(--ff1);
 }
 ```
 
@@ -28,4 +28,10 @@ font-weight: var(--ff1);
 
 ```
 a{font-weight:var(--ff1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-weight: var(--ff1); }
 ```

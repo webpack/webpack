@@ -28,10 +28,10 @@ Stylesheet[0,136]
 
 ```
 a {
-text-decoration: underline;
--webkit-text-decoration: underline;
-text-decoration: underline dotted;
--webkit-text-decoration: underline dotted;
+  text-decoration: underline;
+  -webkit-text-decoration: underline;
+  text-decoration: underline dotted;
+  -webkit-text-decoration: underline dotted;
 }
 ```
 
@@ -45,4 +45,10 @@ a{text-decoration:underline;-webkit-text-decoration:underline;text-decoration:un
 
 ```
 a{text-decoration:underline dotted}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:underline;-webkit-text-decoration:underline;text-decoration:underline dotted;-webkit-text-decoration:underline dotted}
 ```

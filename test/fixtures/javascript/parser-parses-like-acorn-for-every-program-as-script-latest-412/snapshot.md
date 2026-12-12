@@ -20,11 +20,17 @@ Program[0,18] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {a: 1};
+x = { a: 1 };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x={a:1};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { \u0061: 1 };
 ```

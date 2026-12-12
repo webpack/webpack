@@ -23,9 +23,9 @@ Stylesheet[0,31]
 
 ```
 @layer base {
-.a {
-color: var(--c);
-}
+  .a {
+    color: var(--c);
+  }
 }
 ```
 
@@ -36,6 +36,12 @@ color: var(--c);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@layer base{.a{color:var(--c)}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer base{.a{color:var(--c)}}

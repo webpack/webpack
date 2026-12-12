@@ -16,6 +16,11 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
-.u-m\00002b  {
-}
+.u-m\00002b  {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.u-m\00002b {}
 ```

@@ -29,11 +29,11 @@ Stylesheet[0,52]
 
 ```
 .gone {
-color: red;
+  color: red;
 }.kept {
-color: green;
+  color: green;
 }.other {
-color: blue;
+  color: blue;
 }
 ```
 
@@ -47,4 +47,10 @@ color: blue;
 
 ```
 .kept{color:green}.other{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.gone{color:red}.kept{color:green}.other{color:blue}
 ```

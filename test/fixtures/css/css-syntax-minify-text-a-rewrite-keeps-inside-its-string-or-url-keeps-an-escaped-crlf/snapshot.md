@@ -24,11 +24,17 @@ elude[2]: Delim[17,18] value="."
 ## prints {"mode":"beautify"}: code
 
 ```
-"[b=\"x\\\r\n],.z,[\"],.b {\ntop: 0;\n}"
+"[b=\"x\\\r\n],.z,[\"],.b {\n  top: 0;\n}"
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ".b,[b=\"x\\\r\n],.z,[\"]{top:0}"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"[b=\"x\\\r\n],.z,[\"],.b{top:0}"
 ```

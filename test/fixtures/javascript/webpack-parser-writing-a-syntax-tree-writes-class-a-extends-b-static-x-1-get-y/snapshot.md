@@ -33,13 +33,13 @@ Program[0,80] sourceType="module"
 
 ```
 class A extends B {
-static #x=1;
-get y() {
-return super.y;
-}
-static {
-var z;
-}
+  static #x=1;
+  get y() {
+    return super.y;
+  }
+  static {
+    var z;
+  }
 }
 ```
 
@@ -47,4 +47,10 @@ var z;
 
 ```
 class A extends B{static#x=1;get y(){return super.y}static{var z}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B { static #x = 1; get y() { return super.y } static { var z } }
 ```

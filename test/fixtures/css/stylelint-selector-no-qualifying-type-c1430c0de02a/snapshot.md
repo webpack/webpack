@@ -29,9 +29,14 @@ Stylesheet[0,28]
 
 ```
 div {
-& > a {
-&.class {
+  & > a {
+    &.class {}
+  }
 }
-}
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div { & > a { &.class {} } }
 ```

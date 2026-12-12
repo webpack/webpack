@@ -22,7 +22,7 @@ Stylesheet[0,45]
 
 ```
 a {
-overflow: hidden overlay;
+  overflow: hidden overlay;
 }
 ```
 
@@ -30,4 +30,10 @@ overflow: hidden overlay;
 
 ```
 a{overflow:hidden overlay}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { overflow: hidden /* comment */ overlay; }
 ```

@@ -29,7 +29,7 @@ Program[0,39] sourceType="module"
 
 ```
 function f(x, g) {
-return [ {a: true}.a.x ];
+  return [{ a: true }.a.x];
 }
 ```
 
@@ -43,4 +43,10 @@ function f(x,g){return[{a:true}.a.x]}
 
 ```
 function f(x,g){return[(!0).x]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[({a:true}).a.x]}
 ```

@@ -24,3 +24,10 @@ Root[0,6]
 Root[0,6]
   children: FootnoteDefinition[0,6] name="1" value="1"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[^1]:
+
+```

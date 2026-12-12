@@ -25,7 +25,7 @@ Stylesheet[0,43]
 
 ```
 a {
-font-family: "Times", 'Arial', serif;
+  font-family: "Times", 'Arial', serif;
 }
 ```
 
@@ -33,4 +33,10 @@ font-family: "Times", 'Arial', serif;
 
 ```
 a{font-family:Times,Arial,serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Times", 'Arial', serif; }
 ```

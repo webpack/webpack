@@ -22,7 +22,7 @@ Stylesheet[0,18]
 
 ```
 a {
-p: rem(1px, 2px);
+  p: rem(1px, 2px);
 }
 ```
 
@@ -30,4 +30,10 @@ p: rem(1px, 2px);
 
 ```
 a{p:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:rem(1px, 2px)}
 ```

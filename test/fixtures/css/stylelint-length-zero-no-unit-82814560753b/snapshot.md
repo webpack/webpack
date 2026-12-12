@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-transition-duration: 0s;
+  transition-duration: 0s;
 }
 ```
 
@@ -27,4 +27,10 @@ transition-duration: 0s;
 
 ```
 a{transition-duration:0s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-duration: 0s; }
 ```

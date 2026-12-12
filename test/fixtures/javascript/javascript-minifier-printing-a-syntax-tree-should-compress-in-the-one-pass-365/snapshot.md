@@ -117,20 +117,20 @@ Program[0,166] sourceType="module"
 
 ```
 function f(e, t, x) {
-e.name = e.name + (t - 1);
-x = x * (a + b);
-x = x + (c ? 1 : 2);
-x = x + (y = 2);
-x = x | (a || b);
-x = x + a * b;
-x = x + (a, b);
-x = x + (f || g)(1);
-x = x + (a - b);
-h(x);
+  e.name = e.name + (t - 1);
+  x = x * (a + b);
+  x = x + (c ? 1 : 2);
+  x = x + (y = 2);
+  x = x | (a || b);
+  x = x + a * b;
+  x = x + (a, b);
+  x = x + (f || g)(1);
+  x = x + (a - b);
+  h(x);
 }
 function* g(x) {
-x = x + (yield);
-h(x);
+  x = x + (yield);
+  h(x);
 }
 ```
 
@@ -144,4 +144,10 @@ function f(e,t,x){e.name=e.name+(t-1);x=x*(a+b);x=x+(c?1:2);x=x+(y=2);x=x|(a||b)
 
 ```
 function f(x,e,n){x.name+=e-1,n*=a+b,n+=c?1:2,n+=y=2,n|=a||b,n+=a*b,n+=(a,b),n+=(f||g)(1),h(n+=a-b)}function*g(x){h(x+(yield))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(e,t,x){e.name=e.name+(t-1);x=x*(a+b);x=x+(c?1:2);x=x+(y=2);x=x|(a||b);x=x+(a*b);x=x+(a,b);x=x+(f||g)(1);x=x+/*k*/(a-b);h(x)}function*g(x){x=x+(yield);h(x)}
 ```

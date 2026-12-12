@@ -28,13 +28,24 @@ Stylesheet[0,40]
 
 ```
 a {
-@media {
-b {
+  @media {
+    b {}
+  }
+  c {}
+  d {}
 }
-}
-c {
-}
-d {
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+ @media {
+
+   b {}
+ }
+
+ c {}
+ d {}
 }
 ```

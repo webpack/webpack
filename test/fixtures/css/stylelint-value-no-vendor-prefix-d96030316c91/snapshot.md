@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 .foo {
-display: -moz-box;
+  display: -moz-box;
 }
 ```
 
@@ -28,4 +28,10 @@ display: -moz-box;
 
 ```
 .foo{display:-moz-box}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { display: -moz-box; }
 ```

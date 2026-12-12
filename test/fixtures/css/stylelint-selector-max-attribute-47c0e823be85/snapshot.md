@@ -29,6 +29,12 @@ Stylesheet[0,56]
 ## prints {"mode":"beautify"}: code
 
 ```
-[type="text"][disabled], [type="password"][disabled] {
-}
+[type="text"][disabled], [type="password"][disabled] {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[type="text"][disabled], 
+[type="password"][disabled] {}
 ```

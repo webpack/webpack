@@ -31,9 +31,9 @@ Stylesheet[0,47]
 
 ```
 @supports (color:rgba(0,0,0,0.5)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ color: red;
 
 ```
 @supports(color:rgba(0,0,0,.5)){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (color:rgba(0,0,0,0.5)){a{color:red}}
 ```

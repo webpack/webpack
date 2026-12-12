@@ -21,11 +21,17 @@ Stylesheet[0,18]
 
 ```
 a {
-x: calc(1turn/3);
+  x: calc(1turn/3);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:calc(1turn/3)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:calc(1turn/3)}

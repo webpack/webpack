@@ -22,9 +22,9 @@ Stylesheet[0,105]
 
 ```
 a {
-grid-template-rows: 1px !important;
-grid-template-columns: 3px !important;
-grid-template-areas: "a" !important;
+  grid-template-rows: 1px !important;
+  grid-template-columns: 3px !important;
+  grid-template-areas: "a" !important;
 }
 ```
 
@@ -32,4 +32,10 @@ grid-template-areas: "a" !important;
 
 ```
 a{grid-template:"a"1px/3px!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-rows:1px!important;grid-template-columns:3px!important;grid-template-areas:"a"!important}
 ```

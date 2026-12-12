@@ -21,7 +21,7 @@ Stylesheet[0,25]
 
 ```
 a {
-rotate: atan2(1px,-1px);
+  rotate: atan2(1px,-1px);
 }
 ```
 
@@ -29,4 +29,10 @@ rotate: atan2(1px,-1px);
 
 ```
 a{rotate:135deg}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{rotate:atan2(1px,-1px)}
 ```

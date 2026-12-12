@@ -24,9 +24,9 @@ Stylesheet[0,31]
 
 ```
 .p {
-.a {
-column-rule: medium none;
-}
+  .a {
+    column-rule: medium none;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ column-rule: medium none;
 
 ```
 .p{.a{column-rule:none}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{column-rule:medium none}}
 ```

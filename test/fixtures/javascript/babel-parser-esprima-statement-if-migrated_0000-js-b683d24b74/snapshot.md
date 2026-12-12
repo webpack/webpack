@@ -26,3 +26,10 @@ if (morning) goodMorning();
 ```
 if(morning)goodMorning();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (morning) goodMorning()
+
+```

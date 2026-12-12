@@ -23,7 +23,7 @@ Stylesheet[0,22]
 
 ```
 a {
-p: '(' attr(foo) ')';
+  p: '(' attr(foo) ')';
 }
 ```
 
@@ -31,4 +31,10 @@ p: '(' attr(foo) ')';
 
 ```
 a{p:"("attr(foo)")"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:'(' attr(foo) ')'}
 ```

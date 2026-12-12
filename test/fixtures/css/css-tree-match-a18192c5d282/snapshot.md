@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 a {
-p: cos(45deg);
+  p: cos(45deg);
 }
 ```
 
@@ -27,4 +27,10 @@ p: cos(45deg);
 
 ```
 a{p:.70710678}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:cos(45deg)}
 ```

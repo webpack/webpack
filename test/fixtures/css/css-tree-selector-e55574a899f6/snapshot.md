@@ -27,7 +27,7 @@ Stylesheet[0,29]
 
 ```
 [a = 'b' i] {
-color: red;
+  color: red;
 }
 ```
 
@@ -35,4 +35,10 @@ color: red;
 
 ```
 [a=b i]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[  a  =  'b'  i  ]{color:red}
 ```

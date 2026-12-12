@@ -30,12 +30,12 @@ Program[0,52] sourceType="module"
 
 ```
 class C {
-static {
-if (this.x) {
-var a;
-a = 1;
-}
-}
+  static {
+    if (this.x) {
+      var a;
+      a = 1;
+    }
+  }
 }
 ```
 
@@ -43,4 +43,10 @@ a = 1;
 
 ```
 class C{static{if(this.x){var a;a=1}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { static { if (this.x) { var a; a = 1; } } }
 ```

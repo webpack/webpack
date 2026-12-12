@@ -35,7 +35,7 @@ Program[0,56] sourceType="module"
 x = "é😀Ā";
 y = /é/;
 var é = 1;
-z = {"é": 1};
+z = { "é": 1 };
 ```
 
 ## prints {"mode":"minify"}: code
@@ -48,4 +48,10 @@ x="é😀Ā";y=/é/;var é=1;z={"é":1};
 
 ```
 x="\xe9\ud83d\ude00\u0100";y=/\xe9/;var \u00e9=1;z={"\xe9":1};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = 'é\u{1F600}\u0100'; y = /é/; var é = 1; z = { é: 1 }
 ```

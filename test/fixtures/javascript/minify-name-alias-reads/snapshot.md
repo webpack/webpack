@@ -271,54 +271,68 @@ Program[0,1140] sourceType="module"
 
 ```
 var log = [];
-(function() {
-var styled = make("styled");
-styled.ready = true;
-var styledAlias = styled;
-log.push(styledAlias.name, styledAlias.ready, styled.name);
-})();
-(function() {
-function base() {}
-base.kind = "function";
-var baseAlias = base;
-log.push(baseAlias.kind, typeof baseAlias, base.kind);
-})();
-(function(param) {
-var paramAlias = param;
-log.push(paramAlias.name, paramAlias === param, param.name);
-})(make("param"));
-(function(once) {
-var onceAlias = once;
-log.push(onceAlias.name, onceAlias.name.length);
-})(make("once"));
-(function() {
-log.push(typeof early);
-var early = later;
-var later = make("later");
-log.push(early, later.name);
-})();
-(function() {
-var target = make("hoisted");
-target.seen = 1;
-function readsFirst() {
-return typeof alias;
-}
-log.push(readsFirst());
-var alias = target;
-log.push(alias.name, target.seen);
-})();
-(function() {
-var target = make("block");
-target.seen = 1;
-var alias = target;
-{
-let target = 2;
-log.push(alias.name, target);
-}
-log.push(target.seen, alias.seen);
-})();
+(
+  function() {
+    var styled = make("styled");
+    styled.ready = true;
+    var styledAlias = styled;
+    log.push(styledAlias.name, styledAlias.ready, styled.name);
+  }
+)();
+(
+  function() {
+    function base() {}
+    base.kind = "function";
+    var baseAlias = base;
+    log.push(baseAlias.kind, typeof baseAlias, base.kind);
+  }
+)();
+(
+  function(param) {
+    var paramAlias = param;
+    log.push(paramAlias.name, paramAlias === param, param.name);
+  }
+)(make("param"));
+(
+  function(once) {
+    var onceAlias = once;
+    log.push(onceAlias.name, onceAlias.name.length);
+  }
+)(make("once"));
+(
+  function() {
+    log.push(typeof early);
+    var early = later;
+    var later = make("later");
+    log.push(early, later.name);
+  }
+)();
+(
+  function() {
+    var target = make("hoisted");
+    target.seen = 1;
+    function readsFirst() {
+      return typeof alias;
+    }
+    log.push(readsFirst());
+    var alias = target;
+    log.push(alias.name, target.seen);
+  }
+)();
+(
+  function() {
+    var target = make("block");
+    target.seen = 1;
+    var alias = target;
+    {
+      let target = 2;
+      log.push(alias.name, target);
+    }
+    log.push(target.seen, alias.seen);
+  }
+)();
 function make(name) {
-return {name: name};
+  return { name: name };
 }
 console.log(log.join(","));
 ```
@@ -339,4 +353,61 @@ var log=[];!function(){var styled=make("styled");styled.ready=!0,log.push(styled
 
 ```
 var log=[];!function(){var styled=make(`styled`);styled.ready=!0,log.push(styled.name,styled.ready,styled.name)}(),function(){function base(){}base.kind=`function`,log.push(base.kind,typeof base,base.kind)}(),function(param){log.push(param.name,param===param,param.name)}(make(`param`)),function(once){log.push(once.name,once.name.length)}(make(`once`)),function(){log.push(typeof early);var early=later,later=make(`later`);log.push(early,later.name)}(),function(){var target=make(`hoisted`);target.seen=1,log.push(typeof alias);var alias=target;log.push(alias.name,target.seen)}(),function(){var target=make(`block`);target.seen=1;var alias=target;log.push(alias.name,2),log.push(target.seen,alias.seen)}();function make(name){return{name}}console.log(log.join(`,`));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+(function () {
+	var styled = make("styled");
+	styled.ready = true;
+	var styledAlias = styled;
+	log.push(styledAlias.name, styledAlias.ready, styled.name);
+})();
+(function () {
+	function base() {}
+	base.kind = "function";
+	var baseAlias = base;
+	log.push(baseAlias.kind, typeof baseAlias, base.kind);
+})();
+(function (param) {
+	var paramAlias = param;
+	log.push(paramAlias.name, paramAlias === param, param.name);
+})(make("param"));
+(function (once) {
+	var onceAlias = once;
+	log.push(onceAlias.name, onceAlias.name.length);
+})(make("once"));
+(function () {
+	log.push(typeof early);
+	var early = later;
+	var later = make("later");
+	log.push(early, later.name);
+})();
+(function () {
+	var target = make("hoisted");
+	target.seen = 1;
+	function readsFirst() {
+		return typeof alias;
+	}
+	log.push(readsFirst());
+	var alias = target;
+	log.push(alias.name, target.seen);
+})();
+(function () {
+	var target = make("block");
+	target.seen = 1;
+	var alias = target;
+	{
+		let target = 2;
+		log.push(alias.name, target);
+	}
+	log.push(target.seen, alias.seen);
+})();
+function make(name) {
+	return { name: name };
+}
+console.log(log.join(","));
+
 ```

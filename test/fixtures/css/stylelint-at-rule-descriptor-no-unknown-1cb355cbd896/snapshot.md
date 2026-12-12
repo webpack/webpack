@@ -18,7 +18,7 @@ Stylesheet[0,25]
 
 ```
 @page {
-content: "foo";
+  content: "foo";
 }
 ```
 
@@ -26,4 +26,10 @@ content: "foo";
 
 ```
 @page{content:"foo"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page { content: "foo"; }
 ```

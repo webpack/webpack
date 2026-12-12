@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-cursor: -webkit-grab;
+  cursor: -webkit-grab;
 }
 ```
 
@@ -27,4 +27,10 @@ cursor: -webkit-grab;
 
 ```
 a{cursor:-webkit-grab}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { cursor: -webkit-grab; }
 ```

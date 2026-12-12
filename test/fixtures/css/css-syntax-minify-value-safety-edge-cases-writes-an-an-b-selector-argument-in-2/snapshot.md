@@ -21,7 +21,7 @@ Stylesheet[0,22]
 
 ```
 a:nth-child(even) {
-b: c;
+  b: c;
 }
 ```
 
@@ -29,4 +29,10 @@ b: c;
 
 ```
 a:nth-child(2n){b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-child(even){b:c}
 ```

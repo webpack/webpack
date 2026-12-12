@@ -29,7 +29,7 @@ Stylesheet[0,33]
 
 ```
 a {
-color: RgBA(240, 0, 0, 50%);
+  color: RgBA(240, 0, 0, 50%);
 }
 ```
 
@@ -37,4 +37,10 @@ color: RgBA(240, 0, 0, 50%);
 
 ```
 a{color:#f0000080}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: RgBA(240, 0, 0, 50%) }
 ```

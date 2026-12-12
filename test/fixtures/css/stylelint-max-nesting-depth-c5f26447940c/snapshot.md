@@ -32,11 +32,11 @@ Stylesheet[0,50]
 
 ```
 a {
-&:hover, &:--custom-pseudo {
-b {
-top: 0;
-}
-}
+  &:hover, &:--custom-pseudo {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -44,4 +44,10 @@ top: 0;
 
 ```
 a{&:--custom-pseudo,&:hover{b{top:0}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:hover, &:--custom-pseudo { b { top: 0; } } }
 ```

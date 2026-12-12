@@ -19,11 +19,17 @@ Stylesheet[0,20]
 
 ```
 a {
-z-index: calc(1.5);
+  z-index: calc(1.5);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{z-index:calc(1.5)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{z-index:calc(1.5)}

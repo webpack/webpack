@@ -32,3 +32,9 @@ let [b = a] = [];
 ```
 let a;let[b=a]=[];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; let [b = a] = [];
+```

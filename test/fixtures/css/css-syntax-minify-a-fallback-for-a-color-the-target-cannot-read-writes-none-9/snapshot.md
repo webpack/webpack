@@ -23,7 +23,7 @@ Stylesheet[0,21]
 
 ```
 a {
-color: lch(50% 0 0);
+  color: lch(50% 0 0);
 }
 ```
 
@@ -37,4 +37,10 @@ a{color:#777}
 
 ```
 a{color:#777}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:lch(50% 0 0)}
 ```

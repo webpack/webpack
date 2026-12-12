@@ -21,13 +21,25 @@ Program[0,37] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-beforeEach(() => {
-a();
-});
+beforeEach(
+  () => {
+    a();
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 beforeEach(()=>{a()});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+beforeEach(() => {
+  // c
+  a();
+});
+
 ```

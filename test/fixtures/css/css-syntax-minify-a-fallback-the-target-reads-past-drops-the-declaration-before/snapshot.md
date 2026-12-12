@@ -25,8 +25,8 @@ Stylesheet[0,36]
 
 ```
 a {
-color: red;
-color: lab(50% 100 -100);
+  color: red;
+  color: lab(50% 100 -100);
 }
 ```
 
@@ -43,6 +43,12 @@ a{color:lab(50% 100 -100)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 60","firefox 60","safari 11"]}}: code
+
+```
+a{color:red;color:lab(50% 100 -100)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red;color:lab(50% 100 -100)}

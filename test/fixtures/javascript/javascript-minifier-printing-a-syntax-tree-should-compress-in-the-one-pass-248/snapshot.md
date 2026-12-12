@@ -25,7 +25,7 @@ Program[0,55] sourceType="module"
 
 ```
 function f() {
-return [ typeof function() {}, typeof (() => 4) ];
+  return [typeof function() {}, typeof (() => 4)];
 }
 ```
 
@@ -39,4 +39,10 @@ function f(){return[typeof function(){},typeof(()=>4)]}
 
 ```
 function f(){return["function","function"]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return[typeof function(){},typeof(()=>4)]}
 ```

@@ -63,3 +63,9 @@ export default{}.a;
 ```
 export default{}.a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default ({}).a;
+```

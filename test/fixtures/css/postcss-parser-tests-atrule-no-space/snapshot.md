@@ -18,3 +18,10 @@ Stylesheet[0,18]
 ```
 @import"test.css";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import"test.css"
+
+```

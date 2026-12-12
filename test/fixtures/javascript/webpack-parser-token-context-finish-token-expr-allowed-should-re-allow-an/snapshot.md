@@ -25,3 +25,9 @@ for (x of /re/g) ;
 ```
 for(x of/re/g);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (x of /re/g);
+```

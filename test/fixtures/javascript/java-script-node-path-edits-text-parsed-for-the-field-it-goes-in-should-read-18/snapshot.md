@@ -24,3 +24,9 @@ try {} finally {}
 ```
 try{}finally{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try{}finally{}
+```

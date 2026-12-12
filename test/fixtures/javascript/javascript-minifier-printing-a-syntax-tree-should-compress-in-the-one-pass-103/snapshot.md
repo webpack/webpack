@@ -104,37 +104,37 @@ Program[0,255] sourceType="module"
 
 ```
 function f(c) {
-{
-if (c) {
-var x;
-x = s();
-g(x);
-}
-let g = q;
-}
+  {
+    if (c) {
+      var x;
+      x = s();
+      g(x);
+    }
+    let g = q;
+  }
 }
 function h(c) {
-let g = q;
-if (c) {
-var x;
-x = s();
-g(x);
-}
+  let g = q;
+  if (c) {
+    var x;
+    x = s();
+    g(x);
+  }
 }
 function k() {
-class C {}
-var x;
-x = s();
-new C(x);
+  class C {}
+  var x;
+  x = s();
+  new C(x);
 }
 function m() {
-let g = () => {};
-function n() {
-var x;
-x = s();
-g(x);
-}
-return n;
+  let g = () => {};
+  function n() {
+    var x;
+    x = s();
+    g(x);
+  }
+  return n;
 }
 ```
 
@@ -148,4 +148,10 @@ function f(c){{if(c){var x;x=s();g(x)}let g=q}}function h(c){let g=q;if(c){var x
 
 ```
 function f(n){{if(n){var x=s();c(x)}let c=q}}function h(n){let x=q;if(n)x(s())}function k(){class n{}s()}function m(){return function(){s()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(c){ { if (c) { var x; x = s(); g(x) } let g = q; } } function h(c){ let g = q; if (c) { var x; x = s(); g(x) } } function k(){ class C {} var x; x = s(); new C(x) } function m(){ let g = () => {}; function n(){ var x; x = s(); g(x) } return n }
 ```

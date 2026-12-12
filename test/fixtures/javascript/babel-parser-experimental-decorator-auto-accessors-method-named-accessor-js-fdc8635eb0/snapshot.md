@@ -21,7 +21,7 @@ Program[0,30] sourceType="module"
 
 ```
 class Foo {
-accessor() {}
+  accessor() {}
 }
 ```
 
@@ -29,4 +29,13 @@ accessor() {}
 
 ```
 class Foo{accessor(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  accessor() {}
+}
+
 ```

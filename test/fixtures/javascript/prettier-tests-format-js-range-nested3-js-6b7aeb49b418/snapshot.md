@@ -26,10 +26,10 @@ Program[0,55] sourceType="module"
 
 ```
 try {
-1;
-if (condition) {
-body;
-}
+  1;
+  if (condition) {
+    body;
+  }
 } catch (err) {}
 ```
 
@@ -37,4 +37,16 @@ body;
 
 ```
 try{1;if(condition){body}}catch(err){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try {
+1;if (condition) {
+    body
+  }
+}
+catch (err) {}
+
 ```

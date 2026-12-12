@@ -54,10 +54,12 @@ Program[0,157] sourceType="module"
 
 ```
 var A = class {}, B = class {};
-(function(q) {
-var r = class extends(q ? A : B){};
-console.log(typeof r, new r instanceof A);
-})(Math.random() < 2);
+(
+  function(q) {
+    var r = class extends(q ? A : B){};
+    console.log(typeof r, new r instanceof A);
+  }
+)(Math.random() < 2);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -70,4 +72,16 @@ var A=class{},B=class{};(function(q){var r=class extends(q?A:B){};console.log(ty
 
 ```
 var A=class{},B=class{};!function(s){var a=class extends(s?A:B){};console.log(typeof a,new a instanceof A)}(Math.random()<2);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var A = class {},
+	B = class {};
+(function (q) {
+	var r = class extends (q ? A : B) {};
+	console.log(typeof r, new r() instanceof A);
+})(Math.random() < 2);
+
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,25]
 
 ```
 a {
-text-overflow: ellipsis;
+  text-overflow: ellipsis;
 }
 ```
 
@@ -41,6 +41,12 @@ a{text-overflow:ellipsis}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["opera 11"]}}: code
+
+```
+a{text-overflow:ellipsis}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{text-overflow:ellipsis}

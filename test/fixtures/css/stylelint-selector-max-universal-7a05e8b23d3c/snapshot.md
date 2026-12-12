@@ -24,9 +24,14 @@ Stylesheet[0,27]
 
 ```
 * {
-@media print {
-* {
+  @media print {
+    * {}
+  }
 }
-}
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+* { @media print { * {} } }
 ```

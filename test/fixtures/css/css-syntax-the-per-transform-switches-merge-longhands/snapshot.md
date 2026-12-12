@@ -24,10 +24,10 @@ Stylesheet[0,68]
 
 ```
 a {
-margin-top: 1px;
-margin-bottom: 1px;
-margin-left: 2px;
-margin-right: 2px;
+  margin-top: 1px;
+  margin-bottom: 1px;
+  margin-left: 2px;
+  margin-right: 2px;
 }
 ```
 
@@ -38,6 +38,12 @@ a{margin:1px 2px}
 ```
 
 ## prints {"mode":"minify","transforms":{"mergeLonghands":false}}: code
+
+```
+a{margin-top:1px;margin-bottom:1px;margin-left:2px;margin-right:2px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{margin-top:1px;margin-bottom:1px;margin-left:2px;margin-right:2px}

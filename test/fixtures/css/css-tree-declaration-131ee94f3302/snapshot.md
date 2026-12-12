@@ -17,6 +17,12 @@ Stylesheet[0,22]
 
 ```
 a {
-property:  !important;
+  property:  !important;
 }
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{property:!IMPORTANT}
 ```

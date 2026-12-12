@@ -21,8 +21,8 @@ Stylesheet[0,54]
 
 ```
 p {
-width: 100% !important;
-width: -moz-fit-content;
+  width: 100% !important;
+  width: -moz-fit-content;
 }
 ```
 
@@ -30,4 +30,10 @@ width: -moz-fit-content;
 
 ```
 p{width:100%!important;width:-moz-fit-content}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: 100% !important; width: -moz-fit-content; }
 ```

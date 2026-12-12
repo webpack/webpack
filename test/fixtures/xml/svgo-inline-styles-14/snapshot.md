@@ -51,3 +51,24 @@ Document[0,415]
 ```
 <svg id="test" viewBox="0 0 81.285 81.285" xmlns="http://www.w3.org/2000/svg"><defs><style><![CDATA[@media only screen and (320px<=device-width<=480px) and (-webkit-min-device-pixel-ratio:2){.blue{fill:blue}}]]></style></defs><rect class="blue" height="100" width="100"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg id="test" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 81.285 81.285">
+    <defs>
+        <style>
+            @media only screen
+            and (min-device-width: 320px)
+            and (max-device-width: 480px)
+            and (-webkit-min-device-pixel-ratio: 2) {
+
+                .blue { fill: blue; }
+
+            }
+        </style>
+    </defs>
+    <rect width="100" height="100" class="blue"/>
+</svg>
+
+```

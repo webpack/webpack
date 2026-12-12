@@ -7,7 +7,7 @@ text[0,4] open[4,11|5,10] open[11,18|12,17] open[18,22|19,21] text[22,26] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,47]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -41,7 +41,7 @@ textcell<table><tr><td>real</table>after
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,47]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -60,7 +60,7 @@ warning[0,4]:expected-doctype-but-got-chars warning[22,26]:unexpected-character-
 ## parses {"options":{"skip":{"text":true,"comments":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,47]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -79,7 +79,7 @@ warning[0,4]:expected-doctype-but-got-chars warning[22,26]:unexpected-character-
 ## parses {"options":{"skip":{"text":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,47]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -98,7 +98,7 @@ warning[0,4]:expected-doctype-but-got-chars warning[22,26]:unexpected-character-
 ## parses {"options":{"skip":{"text":true,"comments":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,47]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -112,4 +112,10 @@ Document[0,0]
 
 ```
 warning[0,4]:expected-doctype-but-got-chars warning[22,26]:unexpected-character-implies-table-voodoo
+```
+
+## prints {"mode":"copy"}: code
+
+```
+text<table><tbody><tr>cell<td>real</table>after
 ```

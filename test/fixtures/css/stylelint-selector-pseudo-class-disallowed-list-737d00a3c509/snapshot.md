@@ -19,12 +19,17 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-@page qux:first {
-}
+@page qux:first {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @page qux:first{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page  qux:first {}
 ```

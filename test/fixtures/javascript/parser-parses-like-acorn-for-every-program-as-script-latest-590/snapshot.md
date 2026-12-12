@@ -37,12 +37,18 @@ Program[0,66] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const [a, {b}, ...c] = d;
-export let {e = 1, ...f} = g;
+export const [a, { b }, ...c] = d;
+export let { e = 1, ...f } = g;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 export const[a,{b},...c]=d;export let{e=1,...f}=g;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export const [a, { b }, ...c] = d; export let { e = 1, ...f } = g;
 ```

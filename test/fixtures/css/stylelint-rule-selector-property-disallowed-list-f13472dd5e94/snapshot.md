@@ -22,7 +22,7 @@ Stylesheet[0,26]
 
 ```
 .foo input {
-color: red;
+  color: red;
 }
 ```
 
@@ -30,4 +30,10 @@ color: red;
 
 ```
 .foo input{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo input { color: red; }
 ```

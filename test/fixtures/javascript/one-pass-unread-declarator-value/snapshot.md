@@ -72,15 +72,15 @@ Program[0,230] sourceType="module"
 ```
 var calls = 0;
 function check() {
-calls++;
-return calls > 1;
+  calls++;
+  return calls > 1;
 }
 function run() {
-var negated = !check(), picked = check() ? 1 : 0;
-var truth;
-truth = !!check();
-truth = !check();
-return calls;
+  var negated = !check(), picked = check() ? 1 : 0;
+  var truth;
+  truth = !!check();
+  truth = !check();
+  return calls;
 }
 console.log(run(), run());
 ```
@@ -101,4 +101,24 @@ var calls=0;function check(){return calls++,calls>1}function run(){return check(
 
 ```
 var calls=0;function check(){return calls++,calls>1}function run(){return check(),check(),check(),check(),calls}console.log(run(),run());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var calls = 0;
+function check() {
+	calls++;
+	return calls > 1;
+}
+function run() {
+	var negated = !check(),
+		picked = check() ? 1 : 0;
+	var truth;
+	truth = !!check();
+	truth = !check();
+	return calls;
+}
+console.log(run(), run());
+
 ```

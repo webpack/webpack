@@ -29,7 +29,7 @@ Stylesheet[0,29]
 
 ```
 [ns | href = ""] {
-color: red;
+  color: red;
 }
 ```
 
@@ -37,4 +37,10 @@ color: red;
 
 ```
 [ns| href=""]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[ ns | href = "" ]{color:red}
 ```

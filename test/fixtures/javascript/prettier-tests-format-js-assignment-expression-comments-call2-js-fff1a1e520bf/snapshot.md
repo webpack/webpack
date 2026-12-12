@@ -19,11 +19,20 @@ Program[0,100] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const kochabCooieGameOnOboleUnweave = rhubarbRhubarb(annularCooeedSplicesWalksWayWay);
+const kochabCooieGameOnOboleUnweave =
+  rhubarbRhubarb(annularCooeedSplicesWalksWayWay);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const kochabCooieGameOnOboleUnweave=rhubarbRhubarb(annularCooeedSplicesWalksWayWay);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const kochabCooieGameOnOboleUnweave = // ???
+      rhubarbRhubarb(annularCooeedSplicesWalksWayWay);
+
 ```

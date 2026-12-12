@@ -34,8 +34,8 @@ Stylesheet[0,52]
 
 ```
 a {
-color: #a26757;
-color: rgb(from lch(50 30 40) r g b);
+  color: #a26757;
+  color: rgb(from lch(50 30 40) r g b);
 }
 ```
 
@@ -46,6 +46,12 @@ a{color:#a26757;color:rgb(from lch(50 30 40) r g b)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+a{color:#a26757;color:rgb(from lch(50 30 40) r g b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:#a26757;color:rgb(from lch(50 30 40) r g b)}

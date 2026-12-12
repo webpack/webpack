@@ -28,11 +28,11 @@ Stylesheet[0,39]
 
 ```
 b,c {
-color: blue;
+  color: blue;
 }b {
-color: red;
+  color: red;
 }c {
-color: red;
+  color: red;
 }
 ```
 
@@ -52,4 +52,10 @@ b,c{color:red}
 
 ```
 b,c{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+b,c{color:blue}b{color:red}c{color:red}
 ```

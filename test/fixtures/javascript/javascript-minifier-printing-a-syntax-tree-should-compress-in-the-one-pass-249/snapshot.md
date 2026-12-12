@@ -41,12 +41,13 @@ Program[0,73] sourceType="module"
 
 ```
 function f(c) {
-var r = function() {
-var v;
-v = c.push(3);
-return v;
-}();
-return [ r, r ];
+  var r =
+    function() {
+      var v;
+      v = c.push(3);
+      return v;
+    }();
+  return [r, r];
 }
 ```
 
@@ -60,4 +61,10 @@ function f(c){var r=function(){var v;v=c.push(3);return v}();return[r,r]}
 
 ```
 function f(r){var n=r.push(3);return[n,n]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(c){var r=function(){var v;v=c.push(3);return v}();return[r,r]}
 ```

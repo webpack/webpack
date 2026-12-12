@@ -20,7 +20,7 @@ Program[0,25] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const q = [ "a", "c`" ];
+export const q = ["a", "c`"];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -33,4 +33,10 @@ export const q=["a","c`"];
 
 ```
 export const q=["a","c`"];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export const q=["a","c`"]
 ```

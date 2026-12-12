@@ -22,9 +22,9 @@ Stylesheet[0,25]
 
 ```
 @foo {
-.foo {
-bar: 0;
-}
+  .foo {
+    bar: 0;
+  }
 }
 ```
 
@@ -32,4 +32,10 @@ bar: 0;
 
 ```
 @foo{.foo{bar:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@foo { .foo { bar: 0; } }
 ```

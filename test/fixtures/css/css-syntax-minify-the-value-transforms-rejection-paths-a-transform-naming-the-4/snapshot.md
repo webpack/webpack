@@ -25,7 +25,7 @@ Stylesheet[0,34]
 
 ```
 a {
-transform: rotate3d(1,0,0,37deg);
+  transform: rotate3d(1,0,0,37deg);
 }
 ```
 
@@ -33,4 +33,10 @@ transform: rotate3d(1,0,0,37deg);
 
 ```
 a{transform:rotateX(37deg)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:rotate3d(1,0,0,37deg)}
 ```

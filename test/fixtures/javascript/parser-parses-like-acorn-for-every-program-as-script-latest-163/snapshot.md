@@ -19,11 +19,17 @@ Program[0,14] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {...a};
+x = { ...a };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x={...a};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { ...a, };
 ```

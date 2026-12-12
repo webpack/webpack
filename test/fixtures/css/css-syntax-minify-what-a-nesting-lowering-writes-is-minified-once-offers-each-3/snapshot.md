@@ -32,14 +32,14 @@ Stylesheet[0,47]
 
 ```
 .p {
-color: blue;
+  color: blue;
 }.q {
-.r {
-color: blue;
-}
-.s {
-color: green;
-}
+  .r {
+    color: blue;
+  }
+  .s {
+    color: green;
+  }
 }
 ```
 
@@ -53,4 +53,10 @@ color: green;
 
 ```
 .p,.q .r{color:blue}.q .s{color:green}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{color:blue}.q{.r{color:blue}.s{color:green}}
 ```

@@ -18,11 +18,17 @@ Stylesheet[0,13]
 
 ```
 b {
-color: #00f;
+  color: #00f;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+b{color:#00f}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 b{color:#00f}

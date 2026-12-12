@@ -41,3 +41,13 @@ import defer from "w";
 ```
 import x from"x";import*as ns from"y";import{z}from"z";import defer from"w";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import x from "x";
+import * as ns from "y";
+import { z } from "z";
+import defer from "w";
+
+```

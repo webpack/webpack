@@ -47,3 +47,9 @@ g(!0);
 ```
 t(),g(!1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (!(1 < Infinity)) t(); g(!NaN);
+```

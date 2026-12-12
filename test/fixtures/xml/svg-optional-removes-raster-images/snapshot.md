@@ -72,6 +72,35 @@ Document[0,740]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+	<image href="photo.PNG" width="1" height="1"/>
+	<image xlink:href="photo.jpeg" width="1" height="1"/>
+	<image href="data:image/gif;base64,R0lGOD" width="1" height="1"/>
+	<image href="drawing.svg" width="1" height="1"/>
+	<image width="1" height="1"/>
+	<image
+  href="data:image/svg+xml,%3Csvg%3E%3Cdesc%3Elogo.png%3C/desc%3E%3C/svg%3E"
+  width="1" height="1"
+/>
+	<image href="icon.svg?v=a.png" width="1" height="1"/>
+	<image href="photo.PNG?v=1" width="1" height="1"/>
+	<image href="data:image/jpeg;base64,AA" width="1" height="1"/>
+	<image href="a.png#x" width="1" height="1"/>
+	<image href="vector.svg" xlink:href="fallback.png" width="1" height="1"/>
+</svg>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true,"removeSvgRasterImages":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><image href="drawing.svg" width="1" height="1"/><image width="1" height="1"/><image href="data:image/svg+xml,%3Csvg%3E%3Cdesc%3Elogo.png%3C/desc%3E%3C/svg%3E" width="1" height="1"/><image href="icon.svg?v=a.png" width="1" height="1"/><image href="vector.svg" xlink:href="fallback.png" width="1" height="1"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 	<image href="photo.PNG" width="1" height="1"/>
 	<image xlink:href="photo.jpeg" width="1" height="1"/>
@@ -87,8 +116,21 @@ Document[0,740]
 </svg>
 ```
 
-## prints {"mode":"minify","collapseWhitespace":true,"removeSvgRasterImages":true}: code
+## prints {"mode":"copy"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><image href="drawing.svg" width="1" height="1"/><image width="1" height="1"/><image href="data:image/svg+xml,%3Csvg%3E%3Cdesc%3Elogo.png%3C/desc%3E%3C/svg%3E" width="1" height="1"/><image href="icon.svg?v=a.png" width="1" height="1"/><image href="vector.svg" xlink:href="fallback.png" width="1" height="1"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<image href="photo.PNG" width="1" height="1"/>
+	<image xlink:href="photo.jpeg" width="1" height="1"/>
+	<image href="data:image/gif;base64,R0lGOD" width="1" height="1"/>
+	<image href="drawing.svg" width="1" height="1"/>
+	<image width="1" height="1"/>
+	<image href="data:image/svg+xml,%3Csvg%3E%3Cdesc%3Elogo.png%3C/desc%3E%3C/svg%3E" width="1" height="1"/>
+	<image href="icon.svg?v=a.png" width="1" height="1"/>
+	<image href="photo.PNG?v=1" width="1" height="1"/>
+	<image href="data:image/jpeg;base64,AA" width="1" height="1"/>
+	<image href="a.png#x" width="1" height="1"/>
+	<image href="vector.svg" xlink:href="fallback.png" width="1" height="1"/>
+</svg>
+
 ```

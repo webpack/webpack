@@ -22,7 +22,7 @@ Stylesheet[0,32]
 
 ```
 a {
-anchor-name: --bar, --qux;
+  anchor-name: --bar, --qux;
 }
 ```
 
@@ -30,4 +30,10 @@ anchor-name: --bar, --qux;
 
 ```
 a{anchor-name:--bar,--qux}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { anchor-name: --bar, --qux; }
 ```

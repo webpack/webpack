@@ -19,7 +19,7 @@ Stylesheet[0,36]
 
 ```
 ol {
-list-style-type: UPPER-ALPHA;
+  list-style-type: UPPER-ALPHA;
 }
 ```
 
@@ -27,4 +27,10 @@ list-style-type: UPPER-ALPHA;
 
 ```
 ol{list-style-type:UPPER-ALPHA}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+ol { list-style-type: UPPER-ALPHA; }
 ```

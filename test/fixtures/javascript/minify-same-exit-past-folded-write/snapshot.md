@@ -145,24 +145,31 @@ Program[0,647] sourceType="module"
 ```
 var INVALID_HOST = "Invalid host";
 function parseHost(url, input) {
-var result;
-if (input.charAt(0) == "[") {
-if (input.charAt(input.length - 1) != "]") return INVALID_HOST;
-result = parseNumber(input.slice(1, -1));
-if (!result) return INVALID_HOST;
-url.host = result;
-} else {
-if (/\s/.test(input)) return INVALID_HOST;
-result = parseNumber(input);
-if (result === null) return INVALID_HOST;
-url.host = result;
-}
+  var result;
+  if (input.charAt(0) == "[") {
+    if (input.charAt(input.length - 1) != "]") return INVALID_HOST;
+    result = parseNumber(input.slice(1, -1));
+    if (!result) return INVALID_HOST;
+    url.host = result;
+  } else {
+    if (/\s/.test(input)) return INVALID_HOST;
+    result = parseNumber(input);
+    if (result === null) return INVALID_HOST;
+    url.host = result;
+  }
 }
 function parseNumber(text) {
-return /^\d+$/.test(text) ? +text : null;
+  return /^\d+$/.test(text) ? +text : null;
 }
 var url = {};
-console.log(parseHost(url, "[12]"), url.host, parseHost(url, "[x]"), parseHost(url, "7"), url.host, parseHost(url, "a b"));
+console.log(
+  parseHost(url, "[12]"),
+  url.host,
+  parseHost(url, "[x]"),
+  parseHost(url, "7"),
+  url.host,
+  parseHost(url, "a b")
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -181,4 +188,30 @@ var INVALID_HOST="Invalid host";function parseHost(url,input){var result;if(inpu
 
 ```
 var INVALID_HOST=`Invalid host`;function parseHost(url,input){var result;if(input.charAt(0)==`[`){if(input.charAt(input.length-1)!=`]`||!(result=parseNumber(input.slice(1,-1))))return INVALID_HOST}else if(/\s/.test(input)||(result=parseNumber(input))===null)return INVALID_HOST;url.host=result}function parseNumber(text){return/^\d+$/.test(text)?+text:null}var url={};console.log(parseHost(url,`[12]`),url.host,parseHost(url,`[x]`),parseHost(url,`7`),url.host,parseHost(url,`a b`));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var INVALID_HOST = "Invalid host";
+function parseHost(url, input) {
+	var result;
+	if (input.charAt(0) == "[") {
+		if (input.charAt(input.length - 1) != "]") return INVALID_HOST;
+		result = parseNumber(input.slice(1, -1));
+		if (!result) return INVALID_HOST;
+		url.host = result;
+	} else {
+		if (/\s/.test(input)) return INVALID_HOST;
+		result = parseNumber(input);
+		if (result === null) return INVALID_HOST;
+		url.host = result;
+	}
+}
+function parseNumber(text) {
+	return /^\d+$/.test(text) ? +text : null;
+}
+var url = {};
+console.log(parseHost(url, "[12]"), url.host, parseHost(url, "[x]"), parseHost(url, "7"), url.host, parseHost(url, "a b"));
+
 ```

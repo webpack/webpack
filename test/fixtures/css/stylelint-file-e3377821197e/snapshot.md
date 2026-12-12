@@ -43,13 +43,12 @@ Stylesheet[0,163]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes foo {
-}:root {
---bar: red;
+@keyframes foo {}:root {
+  --bar: red;
 }@property --baz {
-syntax: "<color>";
-inherits: false;
-initial-value: red;
+  syntax: "<color>";
+  inherits: false;
+  initial-value: red;
 }@custom-media --qux (width > 10em);
 ```
 
@@ -57,4 +56,23 @@ initial-value: red;
 
 ```
 @keyframes foo{}:root{--bar:red}@property --baz{syntax:"<color>";inherits:false;initial-value:red}@custom-media --qux (width>10em);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {}
+
+:root {
+  --bar: red;
+}
+
+@property --baz {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: red;
+}
+
+@custom-media --qux (width > 10em);
+
 ```

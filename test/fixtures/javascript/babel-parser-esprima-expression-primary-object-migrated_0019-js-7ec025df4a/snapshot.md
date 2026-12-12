@@ -26,13 +26,22 @@ Program[0,34] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {set true(w) {
-m_true = w;
-}};
+x =
+  {
+    set true(w) {
+      m_true = w;
+    }
+  };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x={set true(w){m_true=w}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { set true(w) { m_true = w } }
 ```

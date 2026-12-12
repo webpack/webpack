@@ -21,7 +21,7 @@ Program[0,45] sourceType="module"
 
 ```
 __proto__: while (true) {
-break __proto__;
+  break __proto__;
 }
 ```
 
@@ -29,4 +29,11 @@ break __proto__;
 
 ```
 __proto__:while(true){break __proto__}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+__proto__: while (true) { break __proto__; }
+
 ```

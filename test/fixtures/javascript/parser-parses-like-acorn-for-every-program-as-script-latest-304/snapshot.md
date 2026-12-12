@@ -25,8 +25,8 @@ Program[0,32] sourceType="module"
 
 ```
 class A {
-a=this.#b;
-#b=1;
+  a=this.#b;
+  #b=1;
 }
 ```
 
@@ -34,4 +34,10 @@ a=this.#b;
 
 ```
 class A{a=this.#b;#b=1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { a = this.#b; #b = 1; }
 ```

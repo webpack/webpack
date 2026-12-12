@@ -32,9 +32,9 @@ Stylesheet[0,48]
 
 ```
 @supports selector(:IS(.a > .b)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -42,4 +42,10 @@ color: red;
 
 ```
 @supports selector(:IS(.a>.b)){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(:IS( .a > .b )){a{color:red}}
 ```

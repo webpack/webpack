@@ -7,7 +7,7 @@ attr[5,11|13,14|12,13|14,15]" open[0,16|1,4] text[16,76] close[76,82|78,81] text
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,687]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -63,19 +63,27 @@ warning[0,16]:expected-doctype-but-got-start-tag
   Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 </div>
 
-<div data-a="Lorem ipsum dolor sit amet" data-b="Lorem ipsum dolor sit amet" data-c="Lorem ipsum dolor sit amet">
+<div
+  data-a="Lorem ipsum dolor sit amet" data-b="Lorem ipsum dolor sit amet"
+  data-c="Lorem ipsum dolor sit amet"
+>
   Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 </div>
 
-<div data-long-attribute-a="1" data-long-attribute-b="2" data-long-attribute-c="3">
+<div
+  data-long-attribute-a="1" data-long-attribute-b="2" data-long-attribute-c="3"
+>
   Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 </div>
 
-<img src="/images/foo.png" />
+<img src="/images/foo.png"/>
 
-<img src="/images/foo.png" alt="bar" />
+<img src="/images/foo.png" alt="bar"/>
 
-<img src="/images/foo.png" alt="Lorem ipsum dolor sit amet, consectetur adipiscing elit." />
+<img
+  src="/images/foo.png"
+  alt="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+/>
 
 ```
 
@@ -103,5 +111,32 @@ warning[0,16]:expected-doctype-but-got-start-tag
 <img src=/images/foo.png alt=bar>
 
 <img src=/images/foo.png alt="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div data-a="1">
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+</div>
+
+<div data-a="1" data-b="2" data-c="3">
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+</div>
+
+<div data-a="Lorem ipsum dolor sit amet" data-b="Lorem ipsum dolor sit amet" data-c="Lorem ipsum dolor sit amet">
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+</div>
+
+<div data-long-attribute-a="1" data-long-attribute-b="2" data-long-attribute-c="3">
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+</div>
+
+<img src="/images/foo.png" />
+
+<img src="/images/foo.png" alt="bar" />
+
+<img src="/images/foo.png" alt="Lorem ipsum dolor sit amet, consectetur adipiscing elit." />
 
 ```

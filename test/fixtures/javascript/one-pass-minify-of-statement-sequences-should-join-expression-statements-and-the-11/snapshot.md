@@ -28,11 +28,13 @@ Program[0,30] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(() => {
-if (q) y();
-a();
-return b;
-});
+f(
+  () => {
+    if (q) y();
+    a();
+    return b;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -51,4 +53,10 @@ f(()=>{q&&y(),a();return b});
 
 ```
 f(()=>{q&&y(),a();return b});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+f(()=>{if(q)y();a();return b})
 ```

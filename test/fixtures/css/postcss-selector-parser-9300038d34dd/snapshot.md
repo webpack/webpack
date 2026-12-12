@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 postcss|button {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 postcss|button{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+postcss|button     {color:red}
 ```

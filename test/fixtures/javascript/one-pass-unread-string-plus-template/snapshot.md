@@ -81,19 +81,22 @@ Program[0,448] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var value = {toString() {
-console.log("converted");
-return "value";
-}};
+var value =
+  {
+    toString() {
+      console.log("converted");
+      return "value";
+    }
+  };
 function before() {
-"\r\rprefix" + `${value}`;
-`${value}` + "suffix";
-"wrapped" + `a${value}b${value}`;
-return "before";
+  "\r\rprefix" + `${value}`;
+  `${value}` + "suffix";
+  "wrapped" + `a${value}b${value}`;
+  return "before";
 }
 function read() {
-"plain" + `text`;
-return "read" + `${value}`;
+  "plain" + `text`;
+  return "read" + `${value}`;
 }
 console.log(before(), read());
 ```
@@ -120,4 +123,29 @@ var value={toString:()=>(console.log("converted"),"value")};function before(){re
 
 ```
 var value={toString:()=>(console.log("converted"),"value")};function before(){return`${value}`,`${value}`,`${value}${value}`,"before"}function read(){return`read${value}`}console.log(before(),read());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A string added to a template nobody reads runs what the template converts.
+var value = {
+	toString() {
+		console.log("converted");
+		return "value";
+	}
+};
+function before() {
+	"\r\rprefix" + `${value}`;
+	`${value}` + "suffix";
+	"wrapped" + `a${value}b${value}`;
+	return "before";
+}
+// Read, it stays a string; a template converting nothing goes.
+function read() {
+	"plain" + `text`;
+	return "read" + `${value}`;
+}
+console.log(before(), read());
+
 ```

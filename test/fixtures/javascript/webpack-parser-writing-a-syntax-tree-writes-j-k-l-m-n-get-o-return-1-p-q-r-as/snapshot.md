@@ -41,9 +41,17 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({...j, k: k, [l]: m, n() {}, get o() {
-return 1;
-}});
+(
+  {
+    ...j,
+    k: k,
+    [l]: m,
+    n() {},
+    get o() {
+      return 1;
+    }
+  }
+);
 [, p, ...q] = r;
 ```
 
@@ -51,4 +59,10 @@ return 1;
 
 ```
 ({...j,k:k,[l]:m,n(){},get o(){return 1}});[,p,...q]=r;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({ ...j, k, [l]: m, n() {}, get o() { return 1 } }); [, p, ...q] = r;
 ```

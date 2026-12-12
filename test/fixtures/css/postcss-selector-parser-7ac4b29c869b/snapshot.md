@@ -23,7 +23,7 @@ Stylesheet[0,37]
 
 ```
 :is(.bar) {
-color: red;
+  color: red;
 }
 ```
 
@@ -31,4 +31,10 @@ color: red;
 
 ```
 .bar{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(.bar /* comment 3 */ ){color:red}
 ```

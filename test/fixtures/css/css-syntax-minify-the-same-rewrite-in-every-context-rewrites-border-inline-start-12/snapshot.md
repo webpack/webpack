@@ -21,9 +21,9 @@ Stylesheet[0,42]
 
 ```
 @keyframes k {
-0% {
-border-inline-start: none;
-}
+  0% {
+    border-inline-start: none;
+  }
 }
 ```
 
@@ -34,6 +34,12 @@ border-inline-start: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@keyframes k{0%{border-inline-start:none}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes k{0%{border-inline-start:none}}

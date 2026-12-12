@@ -19,7 +19,7 @@ Program[0,14] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-+{__proto__: p};
++{ __proto__: p };
 ```
 
 ## prints {"mode":"minify"}: code
@@ -32,4 +32,10 @@ Program[0,14] sourceType="module"
 
 ```
 +{__proto__:p};
+```
+
+## prints {"mode":"copy"}: code
+
+```
++{__proto__:p}
 ```

@@ -22,8 +22,8 @@ Stylesheet[0,34]
 
 ```
 a {
---foo: red;
-top: VAR(--foo);
+  --foo: red;
+  top: VAR(--foo);
 }
 ```
 
@@ -31,4 +31,10 @@ top: VAR(--foo);
 
 ```
 a{--foo:red;top:VAR(--foo)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: red; top: VAR(--foo); }
 ```

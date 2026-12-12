@@ -7,12 +7,12 @@ attr[6,13|15,24|14,15|24,25]" open[0,26|1,5] text[26,27] comment[27,45|31,42|27,
 ## parses: tree
 
 ```
-length 714, sha256 cc1222789a62e1c8
-Document[0,0]
+length 715, sha256 dfd29a1cd6efe2b4
+Document[0,93]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,26] name="meta" selfClosing name[1,5] content[26,26] startTag[0,26]
-    
+   
 …
 ="p" name[47,48] content[65,89] startTag[46,65] endTag[89,93]
         attributes: Attribute[51,63] name="title" value="ú{" name[51,56] value[58,62]
@@ -30,11 +30,19 @@ warning[0,26]:expected-doctype-but-got-start-tag
 ```
 <meta charset="shift_jis">
 <!-- a comment -->
-<p   title="ú{" >ºÐ &amp; © A</p>
+<p title="ú{">ºÐ &amp; © A</p>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <meta charset=shift_jis><p title=ú{>ºÐ & © A
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<meta charset="shift_jis">
+<!-- a comment -->
+<p   title="ú{" >ºÐ &amp; &copy; &#x41;</p>
 ```

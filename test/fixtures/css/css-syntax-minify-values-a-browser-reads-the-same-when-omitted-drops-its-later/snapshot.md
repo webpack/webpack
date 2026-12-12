@@ -20,8 +20,8 @@ Stylesheet[0,24]
 
 ```
 a {
---l: 1;
---l: 2 !important;
+  --l: 1;
+  --l: 2 !important;
 }
 ```
 
@@ -29,4 +29,10 @@ a {
 
 ```
 a{--l:2!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--l:1;--l:2!important}
 ```

@@ -28,10 +28,10 @@ Stylesheet[0,73]
 
 ```
 @property --foo {
-syntax: "<color>";
+  syntax: "<color>";
 }a {
---foo: 1px;
-top: var(--foo);
+  --foo: 1px;
+  top: var(--foo);
 }
 ```
 
@@ -39,4 +39,11 @@ top: var(--foo);
 
 ```
 @property --foo{syntax:"<color>"}a{--foo:1px;top:var(--foo)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: "<color>"; }
+a { --foo: 1px; top: var(--foo); }
 ```

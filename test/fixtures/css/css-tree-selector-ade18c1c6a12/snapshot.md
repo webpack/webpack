@@ -22,9 +22,8 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-[ns|*] {
-} {
-color: red;
+[ns|*] {} {
+  color: red;
 }
 ```
 
@@ -32,4 +31,10 @@ color: red;
 
 ```
 {color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[ns|*] {}{color:red}
 ```

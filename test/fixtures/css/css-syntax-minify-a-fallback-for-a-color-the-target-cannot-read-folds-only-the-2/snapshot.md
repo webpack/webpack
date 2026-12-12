@@ -23,7 +23,7 @@ Stylesheet[0,25]
 
 ```
 a {
-color: hwb(120 20% 30%);
+  color: hwb(120 20% 30%);
 }
 ```
 
@@ -46,6 +46,12 @@ a{color:hwb(120 20% 30%)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 101"]}}: code
+
+```
+a{color:hwb(120 20% 30%)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:hwb(120 20% 30%)}

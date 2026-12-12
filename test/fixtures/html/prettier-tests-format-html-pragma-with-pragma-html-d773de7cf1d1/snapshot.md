@@ -7,7 +7,7 @@ text[0,2] comment[2,18|6,15|2,6]<!-- text[18,19] doctype[19,34|29,33|-1,-1|-1,-1
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,62]
   childNodes[0]: Comment[2,18] value=" @format "
   childNodes[1]: Doctype[19,34] name="html"
   childNodes[2]: Element[35,62] name="html" name[36,40] content[41,62] startTag[35,41]
@@ -28,4 +28,16 @@ Document[0,0]
 ```
 <!doctype html><body>
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+
+<!-- @format -->
+<!doctype html>
+<html>
+            </html>
+
 ```

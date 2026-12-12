@@ -24,13 +24,19 @@ Program[0,32] sourceType="module"
 
 ```
 class a {
-friendlyName;
-import;
+  friendlyName;
+  import;
 }
 n();
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+class a{friendlyName;import}n();
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 class a{friendlyName;import}n();

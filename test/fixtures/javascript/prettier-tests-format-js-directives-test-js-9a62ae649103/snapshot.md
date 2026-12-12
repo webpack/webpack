@@ -76,19 +76,19 @@ Program[0,285] sourceType="module"
 ```
 "use strict";
 function f1() {
-"use strict";
+  "use strict";
 }
 function f2() {
-"ngInject";
-Object.assign(this, {$log: $log, $uibModal: $uibModal});
+  "ngInject";
+  Object.assign(this, { $log: $log, $uibModal: $uibModal });
 }
 function f3() {
-"ngInject";
-Object.assign(this, {$log: $log, $uibModal: $uibModal});
+  "ngInject";
+  Object.assign(this, { $log: $log, $uibModal: $uibModal });
 }
 function f4() {
-"ngInject";
-Object.assign(this, {$log: $log, $uibModal: $uibModal});
+  "ngInject";
+  Object.assign(this, { $log: $log, $uibModal: $uibModal });
 }
 ```
 
@@ -96,4 +96,35 @@ Object.assign(this, {$log: $log, $uibModal: $uibModal});
 
 ```
 "use strict";function f1(){"use strict"}function f2(){"ngInject";Object.assign(this,{$log:$log,$uibModal:$uibModal})}function f3(){"ngInject";Object.assign(this,{$log:$log,$uibModal:$uibModal})}function f4(){"ngInject";Object.assign(this,{$log:$log,$uibModal:$uibModal})}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";
+
+function f1() {
+  "use strict";
+}
+
+function f2() {
+  'ngInject';
+  Object.assign(this, { $log, $uibModal });
+}
+
+function f3() {
+
+  'ngInject';
+
+  Object.assign(this, { $log, $uibModal });
+
+}
+
+function f4() {
+  'ngInject';
+
+
+  Object.assign(this, { $log, $uibModal });
+}
+
 ```

@@ -26,7 +26,7 @@ Stylesheet[0,23]
 
 ```
 :is(.a,.b) c {
-color: red;
+  color: red;
 }
 ```
 
@@ -40,4 +40,10 @@ color: red;
 
 ```
 :-webkit-any(.a,.b) c{color:red}:-moz-any(.a,.b) c{color:red}:is(.a,.b) c{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(.a,.b) c{color:red}
 ```

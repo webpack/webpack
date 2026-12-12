@@ -20,6 +20,5 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[data-x='foo    bar'] {
-}
+a[data-x='foo    bar'] {}
 ```

@@ -7,7 +7,7 @@ comment[0,44|4,41|0,4]<!-- open[44,50|45,49] text[50,51] close[51,58|53,57] end=
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,58]
   childNodes[0]: Comment[0,44] value="[if IE]><p  class=\"a\" >a</p><![endif]"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

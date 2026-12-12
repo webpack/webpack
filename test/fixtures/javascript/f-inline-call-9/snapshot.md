@@ -38,16 +38,21 @@ Program[0,118] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-"use strict";
-})();
-(() => {
-"use strict";
-})();
-y = function() {
-"use strict";
-return 1;
-}();
+(
+  function() {
+    "use strict";
+  }
+)();
+(
+  () => {
+    "use strict";
+  }
+)();
+y =
+  function() {
+    "use strict";
+    return 1;
+  }();
 x();
 ```
 
@@ -61,4 +66,14 @@ x();
 
 ```
 y=function(){"use strict";return 1}(),x();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { "use strict"; })();
+(() => { "use strict"; })();
+y = (function () { "use strict"; return 1; })();
+x();
+
 ```

@@ -47,13 +47,13 @@ Program[0,124] sourceType="module"
 
 ```
 {
-let a;
-var b;
-class C {}
-if (a) {}
+  let a;
+  var b;
+  class C {}
+  if (a) {}
 }
 x: {
-function f() {}
+  function f() {}
 }
 (function g() {});
 (function() {});
@@ -65,4 +65,10 @@ function f() {}
 
 ```
 {let a;var b;class C{}if(a){}}x:{function f(){}}(function g(){});(function(){});(class{});(class K{});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{ let a; var b; class C {} if (a) {} } x: { function f() {} } (function g() {}); (function () {}); (class {}); (class K {});
 ```

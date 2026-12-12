@@ -39,9 +39,9 @@ Stylesheet[0,92]
 
 ```
 @custom-media --m (width>400px),(orientation:portrait);@media screen and (--m) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -55,4 +55,10 @@ color: red;
 
 ```
 @media screen and (width>400px),screen and (orientation:portrait){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m (width>400px),(orientation:portrait);@media screen and (--m){a{color:red}}
 ```

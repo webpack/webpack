@@ -20,7 +20,7 @@ Stylesheet[22,56]
 
 ```
 .class {
-display: none;
+  display: none;
 }
 ```
 
@@ -28,4 +28,15 @@ display: none;
 
 ```
 .class{display:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/**
+ * hello world
+ */
+
+.class {    display: none;    }
+
 ```

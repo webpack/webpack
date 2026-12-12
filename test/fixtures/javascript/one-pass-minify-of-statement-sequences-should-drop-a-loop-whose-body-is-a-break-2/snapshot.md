@@ -28,11 +28,11 @@ Program[0,50] sourceType="module"
 
 ```
 function f(a) {
-switch (a) {
-case 1:
-while (a) break;
-g();
-}
+  switch (a) {
+    case 1:
+    while (a) break;
+    g();
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ function f(a){switch(a){case 1:while(a)break;g()}}
 
 ```
 function f(a){a===1&&g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){switch(a){case 1:while(a)break;g()}}
 ```

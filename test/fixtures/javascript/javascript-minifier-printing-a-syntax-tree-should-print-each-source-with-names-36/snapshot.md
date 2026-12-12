@@ -47,7 +47,7 @@ Program[0,81] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-o = {if: 1, class: 2, "a-b": 3, 1: 4, "01": 5, " ": 7};
+o = { if: 1, class: 2, "a-b": 3, 1: 4, "01": 5, " ": 7 };
 o.if;
 o["a-b"];
 o["1"];
@@ -95,4 +95,10 @@ o={if:1,class:2,"a-b":3,1:4,"01":5," ":7};o.if;o["a-b"];o["1"];
 
 ```
 (o={if:1,class:2,"a-b":3,1:4,"01":5," ":7}).if,o[`a-b`],o[1];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+o = { if: 1, class: 2, 'a-b': 3, 1: 4, '01': 5, ' ': 7 }; o.if; o['a-b']; o['1'];
 ```

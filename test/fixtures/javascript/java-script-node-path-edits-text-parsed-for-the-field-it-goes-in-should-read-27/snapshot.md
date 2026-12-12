@@ -26,3 +26,9 @@ a: for (;;) break a;
 ```
 a:for(;;)break a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:for(;;)break a;
+```

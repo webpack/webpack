@@ -18,7 +18,7 @@ Root[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
 title: hi
 ---
@@ -43,4 +43,15 @@ Root[0,27]
   children[0]: Frontmatter[0,18] name="yaml" value="title: hi"
   children[1]: Heading[19,27] value=1
     children: Text[21,26] value="After"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+title: hi
+---
+
+# After
+
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 a {
-view-timeline: --bar x;
+  view-timeline: --bar x;
 }
 ```
 
@@ -29,4 +29,10 @@ view-timeline: --bar x;
 
 ```
 a{view-timeline:--bar x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { view-timeline: --bar x; }
 ```

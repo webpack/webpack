@@ -27,12 +27,18 @@ Program[0,16] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a: a});
-({b = 1} = c);
+({ a: a });
+({ b = 1 } = c);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({a:a});({b=1}=c);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({a});({b=1}=c);
 ```

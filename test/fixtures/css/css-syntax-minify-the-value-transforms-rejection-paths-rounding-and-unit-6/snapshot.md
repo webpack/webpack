@@ -18,11 +18,17 @@ Stylesheet[0,19]
 
 ```
 a {
-x: 33.33333333deg;
+  x: 33.33333333deg;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:33.33333333deg}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:33.33333333deg}

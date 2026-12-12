@@ -23,13 +23,19 @@ Stylesheet[0,40]
 
 ```
 @supports selector(:HOVER) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@supports selector(:HOVER){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @supports selector(:HOVER){a{color:red}}

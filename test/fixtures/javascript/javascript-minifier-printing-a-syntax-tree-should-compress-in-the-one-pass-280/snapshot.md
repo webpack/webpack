@@ -27,11 +27,12 @@ Program[0,23] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f = x => {
-a();
-return b;
-g();
-};
+f =
+  x => {
+    a();
+    return b;
+    g();
+  };
 ```
 
 ## prints {"mode":"minify"}: code
@@ -44,4 +45,10 @@ f=x=>{a();return b;g()};
 
 ```
 f=r=>{return a(),b;g()};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+f=x=>{a();return b;g()}
 ```

@@ -24,11 +24,17 @@ Stylesheet[0,39]
 
 ```
 a {
-transform: translateZ(calc(0% + 1px));
+  transform: translateZ(calc(0% + 1px));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:translateZ(calc(0% + 1px))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:translateZ(calc(0% + 1px))}

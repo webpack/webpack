@@ -24,7 +24,7 @@ Stylesheet[0,12]
 
 ```
 a {
-p: a a / c;
+  p: a a / c;
 }
 ```
 
@@ -32,4 +32,10 @@ p: a a / c;
 
 ```
 a{p:a a/c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:a a / c}
 ```

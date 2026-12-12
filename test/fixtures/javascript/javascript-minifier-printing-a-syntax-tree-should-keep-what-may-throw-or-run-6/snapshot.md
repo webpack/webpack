@@ -31,11 +31,13 @@ Program[0,42] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-t(function(k) {
-(0)[k];
-o[1];
-o["a"];
-});
+t(
+  function(k) {
+    (0)[k];
+    o[1];
+    o["a"];
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -54,4 +56,10 @@ t(function(k){o[1],o.a});
 
 ```
 t(function(k){(0)[k],o[1],o.a});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+t(function (k) { (0)[k]; o[1]; o["a"]; });
 ```

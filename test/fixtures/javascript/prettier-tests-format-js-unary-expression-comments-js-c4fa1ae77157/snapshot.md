@@ -535,35 +535,35 @@ Program[0,2514] sourceType="module"
 !(x || y);
 !(x || y);
 !(x || y);
-![ 1, 2, 3 ];
-![ 1, 2, 3 ];
-![ 1, 2, 3 ];
-![ 1, 2, 3 ];
-![ 1, 2, 3 ];
-![ 1, 2, 3 ];
-!{a: 1, b: 2};
-!{a: 1, b: 2};
-!{a: 1, b: 2};
-!{a: 1, b: 2};
-!{a: 1, b: 2};
-!{a: 1, b: 2};
+![1, 2, 3];
+![1, 2, 3];
+![1, 2, 3];
+![1, 2, 3];
+![1, 2, 3];
+![1, 2, 3];
+!{ a: 1, b: 2 };
+!{ a: 1, b: 2 };
+!{ a: 1, b: 2 };
+!{ a: 1, b: 2 };
+!{ a: 1, b: 2 };
+!{ a: 1, b: 2 };
 !function() {
-return x;
+  return x;
 };
 !function() {
-return x;
+  return x;
 };
 !function() {
-return x;
+  return x;
 };
 !function() {
-return x;
+  return x;
 };
 !function() {
-return x;
+  return x;
 };
 !function() {
-return x;
+  return x;
 };
 !+3;
 !+3;
@@ -620,20 +620,20 @@ return x;
 !(() => 3);
 !(() => 3);
 function* bar() {
-!(yield x);
-!(yield x);
-!(yield x);
-!(yield x);
-!(yield x);
-!(yield x);
+  !(yield x);
+  !(yield x);
+  !(yield x);
+  !(yield x);
+  !(yield x);
+  !(yield x);
 }
 async function bar2() {
-!await x;
-!await x;
-!await x;
-!await x;
-!await x;
-!await x;
+  !await x;
+  !await x;
+  !await x;
+  !await x;
+  !await x;
+  !await x;
 }
 ```
 
@@ -641,4 +641,295 @@ async function bar2() {
 
 ```
 !x;!x;!x;!x;!x;!x;!(x+y);!(x+y);!(x+y);!(x+y);!(x+y);!(x+y);!(x||y);!(x||y);!(x||y);!(x||y);!(x||y);!(x||y);![1,2,3];![1,2,3];![1,2,3];![1,2,3];![1,2,3];![1,2,3];!{a:1,b:2};!{a:1,b:2};!{a:1,b:2};!{a:1,b:2};!{a:1,b:2};!{a:1,b:2};!function(){return x};!function(){return x};!function(){return x};!function(){return x};!function(){return x};!function(){return x};!+3;!+3;!+3;!+3;!+3;!+3;!+3;!+3;!+3;!+3;!+3;!+3;!(x=y);!(x=y);!(x=y);!(x=y);!(x=y);!(x=y);!x.y;!x.y;!x.y;!x.y;!x.y;!x.y;!(x?y:z);!(x?y:z);!(x?y:z);!(x?y:z);!(x?y:z);!(x?y:z);!x();!x();!x();!x();!x();!x();!new x;!new x;!new x;!new x;!new x;!new x;!(x,y);!(x,y);!(x,y);!(x,y);!(x,y);!x.y;!(()=>3);!(()=>3);!(()=>3);!(()=>3);!(()=>3);!(()=>3);function*bar(){!(yield x);!(yield x);!(yield x);!(yield x);!(yield x);!(yield x)}async function bar2(){!await x;!await x;!await x;!await x;!await x;!await x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+!x;
+!(x /* foo */);
+!(/* foo */ x);
+!(
+  /* foo */
+  x
+);
+!(
+  x
+  /* foo */
+);
+!(
+  x // foo
+);
+
+!(x + y);
+!(x + y /* foo */);
+!(/* foo */ x + y);
+!(
+  /* foo */
+  x + y
+);
+!(
+  x + y
+  /* foo */
+);
+!(
+  x + y // foo
+);
+
+!(x || y);
+!(/* foo */ x || y);
+!(x || y /* foo */);
+!(
+  /* foo */
+  x || y
+);
+!(
+  x || y
+  /* foo */
+);
+!(
+  x || y // foo
+);
+
+![1, 2, 3];
+!([1, 2, 3] /* foo */);
+!(/* foo */ [1, 2, 3]);
+!(
+  /* foo */
+  [1, 2, 3]
+);
+!(
+  [1, 2, 3]
+  /* foo */
+);
+!(
+  [1, 2, 3] // foo
+);
+
+!{ a: 1, b: 2 };
+!({ a: 1, b: 2 } /* foo */);
+!(/* foo */ { a: 1, b: 2 });
+!(
+  /* foo */
+  { a: 1, b: 2 }
+);
+!(
+  { a: 1, b: 2 }
+  /* foo */
+);
+!(
+  { a: 1, b: 2 } // foo
+)
+
+!function() {
+  return x;
+};
+!(
+  function() {
+    return x;
+  } /* foo */
+);
+!(
+  /* foo */ function() {
+    return x;
+  }
+);
+!(
+  /* foo */
+  function() {
+    return x;
+  }
+);
+!(
+  function() {
+    return x;
+  }
+  /* foo */
+);
+!(
+  function() {
+    return x;
+  } // foo
+)
+
+!+3;
+!(+3 /* foo */);
+!(/* foo */ +3);
+!(
+  /* foo */
+  +3
+);
+!(
+  +3
+  /* foo */
+);
+!(
+  +3 // foo
+);
+
+!+(
+  /* foo */
+  3
+);
+!(/* foo */ +(3 /* foo */));
+!(+(3 /* foo */) /* foo */);
+!(
+  /* foo */
+  +(
+    /* foo */
+    3
+  )
+);
+!(
+  +(
+    3
+    /* foo */
+  )
+  /* foo */
+);
+!(
+  +(
+    3 /* foo */
+  ) // foo
+);
+
+!(x = y);
+!(x = y /* foo */);
+!(/* foo */ x = y);
+!(
+  /* foo */
+  x = y
+);
+!(
+  x = y
+  /* foo */
+);
+!(
+  x = y // foo
+);
+
+!x.y;
+!(x.y /* foo */);
+!(/* foo */ x.y);
+!(
+  /* foo */
+  x.y
+);
+!(
+  x.y
+  /* foo */
+);
+!(
+  x.y // foo
+);
+
+!(x ? y : z);
+!(x ? y : z /* foo */);
+!(/* foo */ x ? y : z);
+!(
+  /* foo */
+  x ? y : z
+);
+!(
+  x ? y : z
+  /* foo */
+);
+!(
+  x ? y : z // foo
+);
+
+!x();
+!(x() /* foo */);
+!(/* foo */ x());
+!(
+  /* foo */
+  x()
+);
+!(
+  x()
+  /* foo */
+);
+!(
+  x() // foo
+);
+
+!new x();
+!(new x() /* foo */);
+!(/* foo */ new x());
+!(
+  /* foo */
+  new x()
+);
+!(
+  new x()
+  /* foo */
+);
+!(
+  new x() // foo
+);
+
+!(x, y);
+!(x, y /* foo */);
+!(/* foo */ x, y);
+!(
+  /* foo */
+  x, y
+);
+!(
+  x, y
+  /* foo */
+);
+!(
+  x.y // foo
+);
+
+!(() => 3);
+!(() => 3 /* foo */);
+!(/* foo */ () => 3);
+!(
+  /* foo */
+  () => 3
+);
+!(
+  () => 3
+  /* foo */
+);
+!(
+  () => 3 // foo
+);
+
+function* bar() {
+  !(yield x);
+  !(yield x /* foo */);
+  !(/* foo */ yield x);
+  !(
+    /* foo */
+    yield x
+  );
+  !(
+    yield x
+    /* foo */
+  );
+  !(
+    yield x // foo
+  );
+}
+
+async function bar2() {
+  !(await x);
+  !(await x /* foo */);
+  !(/* foo */ await x);
+  !(
+  /* foo */
+  await x
+  );
+  !(
+    await x
+    /* foo */
+  );
+  !(
+    await x // foo
+  );
+}
+
 ```

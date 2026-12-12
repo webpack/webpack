@@ -25,7 +25,7 @@ Program[0,47] sourceType="module"
 
 ```
 async function g() {
-await using x = f();
+  await using x = f();
 }
 g();
 ```
@@ -40,4 +40,10 @@ async function g(){await using x=f()}g();
 
 ```
 async function g(){await using n=f()}g();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function g(){ await using x = f(); } g();
 ```

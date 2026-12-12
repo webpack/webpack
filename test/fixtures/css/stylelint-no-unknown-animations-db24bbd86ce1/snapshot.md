@@ -32,9 +32,8 @@ Stylesheet[0,59]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes foo {
-}a {
-animation: foo .1s ease .2s 1 both;
+@keyframes foo {}a {
+  animation: foo .1s ease .2s 1 both;
 }
 ```
 
@@ -42,4 +41,10 @@ animation: foo .1s ease .2s 1 both;
 
 ```
 @keyframes foo{}a{animation:foo.1s.2s both}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {} a { animation: foo .1s ease .2s 1 both; }
 ```

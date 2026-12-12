@@ -28,13 +28,13 @@ Stylesheet[0,36]
 
 ```
 @layer x {
-a {
-top: 0;
-}
+  a {
+    top: 0;
+  }
 }@layer x {
-a {
-top: 0;
-}
+  a {
+    top: 0;
+  }
 }
 ```
 
@@ -42,4 +42,10 @@ top: 0;
 
 ```
 @layer x{a{top:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer x{a{top:0}}@layer x{a{top:0}}
 ```

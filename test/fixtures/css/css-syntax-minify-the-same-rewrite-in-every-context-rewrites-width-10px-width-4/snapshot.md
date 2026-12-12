@@ -31,10 +31,10 @@ Stylesheet[0,63]
 
 ```
 @supports (display:grid) {
-.a {
-width: 10px;
-width: calc(var(--w)*2);
-}
+  .a {
+    width: 10px;
+    width: calc(var(--w)*2);
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ width: calc(var(--w)*2);
 
 ```
 @supports(display:grid){.a{width:calc(var(--w)*2)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{width:10px;width:calc(var(--w)*2)}}
 ```

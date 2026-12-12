@@ -26,11 +26,17 @@ Stylesheet[0,31]
 
 ```
 .one.two,.three.four {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.one.two,.three.four{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .one.two,.three.four{color:red}

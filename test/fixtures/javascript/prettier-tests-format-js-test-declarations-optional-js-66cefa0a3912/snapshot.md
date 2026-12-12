@@ -21,11 +21,21 @@ Program[0,124] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-describe?.("some string some string some string some string some string some string some string some string", done => {});
+describe?.(
+  "some string some string some string some string some string some string some string some string",
+  done => {}
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 describe?.("some string some string some string some string some string some string some string some string",done=>{});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+describe?.("some string some string some string some string some string some string some string some string", (done) => {})
+
 ```

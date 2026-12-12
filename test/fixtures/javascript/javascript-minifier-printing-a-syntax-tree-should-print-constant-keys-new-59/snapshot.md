@@ -47,10 +47,10 @@ Program[0,99] sourceType="module"
 
 ```
 export function q(a, b, v) {
-if (a) return {kept: v};
-if (b) return {kept: v};
-if (v) return v.x;
-if (a) return v.y;
+  if (a) return { kept: v };
+  if (b) return { kept: v };
+  if (v) return v.x;
+  if (a) return v.y;
 }
 ```
 
@@ -64,4 +64,10 @@ export function q(a,b,v){if(a)return{kept:v};if(b)return{kept:v};if(v)return v.x
 
 ```
 export function q(r,t,e){if(r||t)return{kept:e};if(e)return e.x;if(r)return e.y}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function q(a,b,v){if(a)return{kept:v};if(b)return{"kept":v};if(v)return v.x;if(a)return v.y}
 ```

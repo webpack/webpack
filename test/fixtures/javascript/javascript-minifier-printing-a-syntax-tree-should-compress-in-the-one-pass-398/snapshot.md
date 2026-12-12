@@ -30,12 +30,12 @@ Program[0,30] sourceType="module"
 
 ```
 function f() {
-g();
-{
-h();
-k();
-}
-m();
+  g();
+  {
+    h();
+    k();
+  }
+  m();
 }
 ```
 
@@ -49,4 +49,10 @@ function f(){g();{h();k()}m()}
 
 ```
 function f(){g(),h(),k(),m()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){g();{h();k()}m()}
 ```

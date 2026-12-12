@@ -20,7 +20,7 @@ Program[0,30] sourceType="module"
 
 ```
 function* foo() {
-yield* 3;
+  yield* 3;
 }
 ```
 
@@ -28,4 +28,11 @@ yield* 3;
 
 ```
 function*foo(){yield*3}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function *foo() { yield* 3; }
+
 ```

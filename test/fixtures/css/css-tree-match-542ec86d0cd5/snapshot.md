@@ -30,11 +30,17 @@ Stylesheet[0,18]
 
 ```
 a {
-p: f e d c b a x;
+  p: f e d c b a x;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:f e d c b a x}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:f e d c b a x}

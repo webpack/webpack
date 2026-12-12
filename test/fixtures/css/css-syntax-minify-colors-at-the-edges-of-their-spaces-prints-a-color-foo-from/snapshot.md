@@ -27,11 +27,17 @@ Stylesheet[0,28]
 
 ```
 a {
-color: foo(from red r g b);
+  color: foo(from red r g b);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:foo(from red r g b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:foo(from red r g b)}

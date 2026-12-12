@@ -56,16 +56,16 @@ Program[0,112] sourceType="module"
 
 ```
 function f() {
-let a = g();
-return a?.b;
+  let a = g();
+  return a?.b;
 }
 function h(b) {
-let a = g();
-return b?.[a];
+  let a = g();
+  return b?.[a];
 }
 function k() {
-let a = g();
-return a.c?.(d);
+  let a = g();
+  return a.c?.(d);
 }
 ```
 
@@ -79,4 +79,10 @@ function f(){let a=g();return a?.b}function h(b){let a=g();return b?.[a]}functio
 
 ```
 function f(){return g()?.b}function h(n){let t=g();return n?.[t]}function k(){return g().c?.(d)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){let a=g();return a?.b}function h(b){let a=g();return b?.[a]}function k(){let a=g();return a.c?.(d)}
 ```

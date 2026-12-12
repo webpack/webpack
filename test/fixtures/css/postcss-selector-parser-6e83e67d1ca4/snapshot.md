@@ -26,11 +26,11 @@ Stylesheet[0,180011]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 180015, sha256 6682d0df1276a815
+length 180017, sha256 8b101ecb8d312d96
 .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a
 …
-a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a {
-color: red;
+.a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a {
+  color: red;
 }
 ```
 
@@ -41,4 +41,13 @@ length 180010, sha256 9407758d55a5910f
 .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a
 …
  .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 180011, sha256 489bb00bbde2bc84
+.a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a
+…
+.a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a {color:red}
 ```

@@ -87,17 +87,17 @@ Program[0,268] sourceType="module"
 ```
 var log = [];
 function run(value) {
-console.log(value);
-return value;
+  console.log(value);
+  return value;
 }
 function returned(x) {
-return x = (run(1), 2), x;
+  return x = (run(1), 2), x;
 }
 function chosen(x) {
-if (x.a) return x = (run(3), x.b), x;
-return 0;
+  if (x.a) return x = (run(3), x.b), x;
+  return 0;
 }
-console.log(returned(), 3, chosen({a: 1, b: 4}), log.length);
+console.log(returned(), 3, chosen({ a: 1, b: 4 }), log.length);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -110,4 +110,23 @@ var log=[];function run(value){console.log(value);return value}function returned
 
 ```
 function run(value){return console.log(value),value}console.log((run(1),2),3,function(x){return x.a?x=(run(3),x.b):0}({a:1,b:4}),0);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function run(value) {
+	console.log(value);
+	return value;
+}
+function returned(x) {
+	return (x = (run(1), 2)), x;
+}
+function chosen(x) {
+	if (x.a) return (x = (run(3), x.b)), x;
+	return 0;
+}
+console.log(returned(), 3, chosen({ a: 1, b: 4 }), log.length);
+
 ```

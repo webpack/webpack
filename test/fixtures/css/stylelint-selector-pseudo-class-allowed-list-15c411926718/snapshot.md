@@ -27,6 +27,16 @@ Stylesheet[15,73]
 ## prints {"mode":"beautify"}: code
 
 ```
-:focus, :focus, :focus {
-}
+:focus, :focus, :focus {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+:focus, /* a comment */
+:focus,
+/* a comment */
+:focus
+{}
 ```

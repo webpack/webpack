@@ -37,17 +37,17 @@ Stylesheet[0,69]
 
 ```
 a {
-width: 1px;
-.x {
-color: red;
-}
+  width: 1px;
+  .x {
+    color: red;
+  }
 }.mid {
-color: teal;
+  color: teal;
 }a {
-height: 2px;
-.x {
-color: red;
-}
+  height: 2px;
+  .x {
+    color: red;
+  }
 }
 ```
 
@@ -61,4 +61,10 @@ a{width:1px}.mid{color:teal}a{height:2px;.x{color:red}}
 
 ```
 a{width:1px}.mid{color:teal}a{height:2px}a .x{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:1px;.x{color:red}}.mid{color:teal}a{height:2px;.x{color:red}}
 ```

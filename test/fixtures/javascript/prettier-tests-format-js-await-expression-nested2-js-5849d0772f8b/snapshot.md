@@ -39,9 +39,13 @@ Program[0,121] sourceType="module"
 
 ```
 async function f() {
-await Promise.all((await readdir("src")).map(async path => {
-import(`./${path}`);
-}));
+  await Promise.all(
+    (await readdir("src")).map(
+      async path => {
+        import(`./${path}`);
+      }
+    )
+  );
 }
 ```
 
@@ -49,4 +53,16 @@ import(`./${path}`);
 
 ```
 async function f(){await Promise.all((await readdir("src")).map(async path=>{import(`./${path}`)}))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+await Promise.all(
+  (await readdir("src")).map(async (path) => {
+    import(`./${path}`);
+  })
+);}
+
 ```

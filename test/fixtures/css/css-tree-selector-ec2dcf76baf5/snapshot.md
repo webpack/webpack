@@ -23,11 +23,17 @@ Stylesheet[0,23]
 
 ```
 :where(.a,,) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:where(.a,,){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :where(.a,,){color:red}

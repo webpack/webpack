@@ -23,7 +23,7 @@ Program[0,18] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(...[ 1, ...[ 2, 3 ] ]);
+f(...[1, ...[2, 3]]);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -36,4 +36,10 @@ f(...[1,...[2,3]]);
 
 ```
 f(1,2,3);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+f(...[1,...[2,3]])
 ```

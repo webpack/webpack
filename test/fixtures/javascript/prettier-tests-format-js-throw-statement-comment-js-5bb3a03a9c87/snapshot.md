@@ -41,18 +41,47 @@ Program[0,210] sourceType="module"
 
 ```
 function x() {
-throw func2.bar();
+  throw func2.bar();
 }
 function f() {
-throw foo.bar();
+  throw foo.bar();
 }
-fn(function f() {
-throw foo.bar();
-});
+fn(
+  function f() {
+    throw foo.bar();
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 function x(){throw func2.bar()}function f(){throw foo.bar()}fn(function f(){throw foo.bar()});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function x() {
+  throw func2
+      //comment
+      .bar();
+}
+ 
+function f() {
+  throw (
+    foo
+      // comment
+      .bar()
+  );
+}
+ 
+fn(function f() {
+  throw (
+    foo
+      // comment
+      .bar()
+  );
+});
+
 ```

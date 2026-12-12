@@ -30,7 +30,7 @@ Stylesheet[0,57]
 
 ```
 @media (min-width: 700px), (min-height: 400px) {
-color: red;
+  color: red;
 }
 ```
 
@@ -38,4 +38,10 @@ color: red;
 
 ```
 @media (width>=700px),(height>=400px){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width: 700px), (min-height: 400px){color:red}
 ```

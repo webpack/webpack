@@ -21,11 +21,17 @@ Stylesheet[0,28]
 
 ```
 :not(var(--test)) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:not(var(--test)){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :not(var(--test)){color:red}

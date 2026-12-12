@@ -25,67 +25,51 @@ Ident[51744,51747] value="red"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 71583, sha256 65e009edf8a5b862
+length 98011, sha256 3ab27ba80c6564c0
 @layer x {
-.f0 {
-margin: 0;
-}
-.f1 {
-margin: 0;
-}
-.f2 {
-margin: 0;
-}
-.f3 {
-margin: 0;
-}
-.f4 {
-margin: 0;
-}
-.f5 {
-margin: 0;
-}
-.f6 {
-margin: 0;
-}
-.f7 {
-margin: 0;
-}
-.f8 {
-margin: 0;
-}
-.f9 {
-margin: 0;
-}
+  .f0 {
+    margin: 0;
+  }
+  .f1 {
+    margin: 0;
+  }
+  .f2 {
+    margin: 0;
+  }
+  .f3 {
+    margin: 0;
+  }
+  .f4 {
+    margin: 0;
+  }
+  .f5 {
+    margin: 0;
+  }
+  .f6 {
+    margin: 0;
+  }
+
 …
-n: 0;
-}
-.f3295 {
-margin: 0;
-}
-.f3296 {
-margin: 0;
-}
-.f3297 {
-margin: 0;
-}
-.f3298 {
-margin: 0;
-}
-.f3299 {
-margin: 0;
-}
-.a {
-color: red;
-}
-.a {
-padding: 0;
-}
+  .f3297 {
+    margin: 0;
+  }
+  .f3298 {
+    margin: 0;
+  }
+  .f3299 {
+    margin: 0;
+  }
+  .a {
+    color: red;
+  }
+  .a {
+    padding: 0;
+  }
 }@layer x {
-.b {
-color: red;
-padding: 0;
-}
+  .b {
+    color: red;
+    padding: 0;
+  }
 }
 ```
 
@@ -96,4 +80,13 @@ length 22035, sha256 24fcb698f0a78c8d
 @layer x{.f0,.f1,.f10,.f100,.f1000,.f1001,.f1002,.f1003,.f1004,.f1005,.f1006,.f1007,.f1008,.f1009,.f101,.f1010,.f1011,.f1012,.f1013,.f1014,.f1015,.f1016,.f1017,.f1018,.f1019,.f102,.f1020,.f1021,.f1022
 …
 974,.f975,.f976,.f977,.f978,.f979,.f98,.f980,.f981,.f982,.f983,.f984,.f985,.f986,.f987,.f988,.f989,.f99,.f990,.f991,.f992,.f993,.f994,.f995,.f996,.f997,.f998,.f999{margin:0}.a,.b{color:red;padding:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 51759, sha256 23a7b464b2c54537
+@layer x{.f0{margin:0}.f1{margin:0}.f2{margin:0}.f3{margin:0}.f4{margin:0}.f5{margin:0}.f6{margin:0}.f7{margin:0}.f8{margin:0}.f9{margin:0}.f10{margin:0}.f11{margin:0}.f12{margin:0}.f13{margin:0}.f14{
+…
+91{margin:0}.f3292{margin:0}.f3293{margin:0}.f3294{margin:0}.f3295{margin:0}.f3296{margin:0}.f3297{margin:0}.f3298{margin:0}.f3299{margin:0}.a{color:red}.a{padding:0}}@layer x{.b{color:red;padding:0}}
 ```

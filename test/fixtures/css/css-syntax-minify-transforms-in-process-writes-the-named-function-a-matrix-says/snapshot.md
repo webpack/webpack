@@ -29,7 +29,7 @@ Stylesheet[0,36]
 
 ```
 a {
-transform: matrix(1,0,0,1,100,200);
+  transform: matrix(1,0,0,1,100,200);
 }
 ```
 
@@ -37,4 +37,10 @@ transform: matrix(1,0,0,1,100,200);
 
 ```
 a{transform:translate(100px,200px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:matrix(1,0,0,1,100,200)}
 ```

@@ -22,7 +22,7 @@ Stylesheet[0,33]
 
 ```
 a {
--webkit-animation: fade 3s ease;
+  -webkit-animation: fade 3s ease;
 }
 ```
 
@@ -30,4 +30,10 @@ a {
 
 ```
 a{-webkit-animation:fade 3s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-animation:fade 3s ease}
 ```

@@ -22,7 +22,7 @@ Stylesheet[0,28]
 
 ```
 a::other {
-display: block;
+  display: block;
 }
 ```
 
@@ -30,4 +30,10 @@ display: block;
 
 ```
 a::other{display:block}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::other { display: block; }
 ```

@@ -29,10 +29,10 @@ Stylesheet[0,109]
 
 ```
 a {
-border-top-color: rgb(1 2 3);
-border-right-color: currentColor;
-border-bottom-color: #fff;
-border-left-color: red;
+  border-top-color: rgb(1 2 3);
+  border-right-color: currentColor;
+  border-bottom-color: #fff;
+  border-left-color: red;
 }
 ```
 
@@ -40,4 +40,10 @@ border-left-color: red;
 
 ```
 a{border-color:#010203 currentcolor#fff red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-top-color:rgb(1 2 3);border-right-color:currentColor;border-bottom-color:#fff;border-left-color:red}
 ```

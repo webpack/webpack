@@ -23,12 +23,18 @@ Stylesheet[0,28]
 
 ```
 a {
---x: {color:red};
-width: 1px;
+  --x: {color:red};
+  width: 1px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:{color:red};width:1px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:{color:red};width:1px}

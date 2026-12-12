@@ -27,11 +27,11 @@ Stylesheet[0,102]
 
 ```
 a {
-color: red;
+  color: red;
 }b {
-background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>");
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>");
 }c {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -39,4 +39,11 @@ top: 0;
 
 ```
 a{color:red}b{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>")}c{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red}b{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>")}c{top:0}
+
 ```

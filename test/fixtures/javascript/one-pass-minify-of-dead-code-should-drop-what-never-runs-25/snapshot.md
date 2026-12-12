@@ -25,8 +25,8 @@ Program[0,45] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (function() {}; 0; ) ;
-for (a(); 0; ) x();
+for (function() {}; 0;) ;
+for (a(); 0;) x();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -39,4 +39,11 @@ for(function(){};0;);for(a();0;)x();
 
 ```
 a();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (function () {}; 0;); for (a(); 0;) x();
+
 ```

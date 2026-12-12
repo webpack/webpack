@@ -32,11 +32,18 @@ warning[6,7]:invalid-escape
 ```
 a[x=y \
 ] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a[x=y \
+]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a[x=y \

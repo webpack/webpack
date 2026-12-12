@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 @page {
-margin: var(--foo);
+  margin: var(--foo);
 }
 ```
 
@@ -27,4 +27,10 @@ margin: var(--foo);
 
 ```
 @page{margin:var(--foo)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page { margin: var(--foo); }
 ```

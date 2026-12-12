@@ -318,46 +318,80 @@ Program[0,1068] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var shapes = {sides: 4, square: function(x) {
-return x * x;
-}, cube: function(x) {
-return x * x * x;
-}};
+var shapes =
+  {
+    sides: 4,
+    square: function(x) {
+      return x * x;
+    },
+    cube: function(x) {
+      return x * x * x;
+    }
+  };
 console.log(shapes.sides, shapes.cube(3));
-var ops = {p: 1, "+": function(x) {
-return x;
-}, "-": x => x + 1};
+var ops =
+  {
+    p: 1,
+    "+": function(x) {
+      return x;
+    },
+    "-": x => x + 1
+  };
 console.log(ops.p === ops.p, ops["+"](4), ops["-"](5));
-var loops = {n: 2, run: function(x) {
-for (var i = 0; i < x; i++) console.log("loop", i);
-}};
+var loops =
+  {
+    n: 2,
+    run: function(x) {
+      for (var i = 0; i < x; i++) console.log("loop", i);
+    }
+  };
 loops.run(2);
 console.log(loops.n);
-var self = {k: 7, get: function() {
-return this.k;
-}};
+var self =
+  {
+    k: 7,
+    get: function() {
+      return this.k;
+    }
+  };
 console.log(self.get(), self.k);
-var twice = {a: 1, f: function(x) {
-return x * 2;
-}};
+var twice =
+  {
+    a: 1,
+    f: function(x) {
+      return x * 2;
+    }
+  };
 console.log(twice.f(3), twice.f(4), twice.a);
-var written = {a: 1, f: function(x) {
-return x * 2;
-}};
+var written =
+  {
+    a: 1,
+    f: function(x) {
+      return x * 2;
+    }
+  };
 console.log(written.f(3), written.a);
 written.b = 2;
 function helper(v) {
-return v + 1;
+  return v + 1;
 }
-var free = {a: 1, f: function(x) {
-return helper(x);
-}};
+var free =
+  {
+    a: 1,
+    f: function(x) {
+      return helper(x);
+    }
+  };
 console.log(free.f(1), free.a, helper(2));
 function nested() {
-var local = {a: 1, f: function(x) {
-return [ x, Math.max(x, 9) ];
-}};
-return [ local.a, local.f(2) ];
+  var local =
+    {
+      a: 1,
+      f: function(x) {
+        return [x, Math.max(x, 9)];
+      }
+    };
+  return [local.a, local.f(2)];
 }
 console.log(nested(), nested());
 ```
@@ -384,4 +418,78 @@ var shapes={sides:4,square:function(x){return x*x},cube:function(x){return x*x*x
 
 ```
 var e={sides:4,square:function(e){return e*e},cube:function(e){return e*e*e}};console.log(e.sides,e.cube(3));var o={p:1,"+":function(e){return e},"-":e=>e+1};console.log(o.p===o.p,o["+"](4),o["-"](5));var n={n:2,run:function(e){for(var o=0;o<e;o++)console.log("loop",o)}};n.run(2),console.log(n.n);var r={k:7,get:function(){return this.k}};console.log(r.get(),r.k);var t={a:1,f:function(e){return e*2}};console.log(t.f(3),t.f(4),t.a);var s={a:1,f:function(e){return e*2}};console.log(s.f(3),s.a),s.b=2;function l(e){return e+1}var c={a:1,f:function(e){return l(e)}};console.log(c.f(1),c.a,l(2));function f(){return[1,[2,9]]}console.log(f(),f());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var shapes = {
+	sides: 4,
+	square: function (x) {
+		return x * x;
+	},
+	cube: function (x) {
+		return x * x * x;
+	}
+};
+console.log(shapes.sides, shapes.cube(3));
+var ops = {
+	p: 1,
+	"+": function (x) {
+		return x;
+	},
+	"-": (x) => x + 1
+};
+console.log(ops.p === ops.p, ops["+"](4), ops["-"](5));
+var loops = {
+	n: 2,
+	run: function (x) {
+		for (var i = 0; i < x; i++) console.log("loop", i);
+	}
+};
+loops.run(2);
+console.log(loops.n);
+var self = {
+	k: 7,
+	get: function () {
+		return this.k;
+	}
+};
+console.log(self.get(), self.k);
+var twice = {
+	a: 1,
+	f: function (x) {
+		return x * 2;
+	}
+};
+console.log(twice.f(3), twice.f(4), twice.a);
+var written = {
+	a: 1,
+	f: function (x) {
+		return x * 2;
+	}
+};
+console.log(written.f(3), written.a);
+written.b = 2;
+function helper(v) {
+	return v + 1;
+}
+var free = {
+	a: 1,
+	f: function (x) {
+		return helper(x);
+	}
+};
+console.log(free.f(1), free.a, helper(2));
+function nested() {
+	var local = {
+		a: 1,
+		f: function (x) {
+			return [x, Math.max(x, 9)];
+		}
+	};
+	return [local.a, local.f(2)];
+}
+console.log(nested(), nested());
+
 ```

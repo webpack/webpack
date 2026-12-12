@@ -123,16 +123,23 @@ Program[0,680] sourceType="module"
 ```
 var log = [];
 function format(options) {
-log.push(JSON.stringify(options));
-return options;
+  log.push(JSON.stringify(options));
+  return options;
 }
 function formatters() {
-var dayOptions = {day: "numeric"}, monthOptions = {month: "long"}, day = format(dayOptions), month = format(monthOptions);
-return [ day, month ];
+  var dayOptions = { day: "numeric" },
+  monthOptions = { month: "long" },
+  day = format(dayOptions),
+  month = format(monthOptions);
+  return [day, month];
 }
 function kept(value) {
-var shared = {year: "numeric"}, other = {value: value}, first = format(shared), second = format(shared), third = format(other);
-return first === second && third.value === value;
+  var shared = { year: "numeric" },
+  other = { value: value },
+  first = format(shared),
+  second = format(shared),
+  third = format(other);
+  return first === second && third.value === value;
 }
 console.log(formatters().length, kept(1), log.join());
 ```
@@ -153,4 +160,33 @@ var log=[];function format(options){return log.push(JSON.stringify(options)),opt
 
 ```
 var log=[];function format(options){return log.push(JSON.stringify(options)),options}function formatters(){return[format({day:`numeric`}),format({month:`long`})]}function kept(value){var shared={year:`numeric`},first=format(shared),second=format(shared),third=format({value});return first===second&&third.value===value}console.log(formatters().length,kept(1),log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function format(options) {
+	log.push(JSON.stringify(options));
+	return options;
+}
+// Each object of constants moves into its one read, past the others.
+function formatters() {
+	var dayOptions = { day: "numeric" },
+		monthOptions = { month: "long" },
+		day = format(dayOptions),
+		month = format(monthOptions);
+	return [day, month];
+}
+// Read twice, or by a value that is no constant, it stays.
+function kept(value) {
+	var shared = { year: "numeric" },
+		other = { value: value },
+		first = format(shared),
+		second = format(shared),
+		third = format(other);
+	return first === second && third.value === value;
+}
+console.log(formatters().length, kept(1), log.join());
+
 ```

@@ -21,8 +21,8 @@ Stylesheet[0,49]
 
 ```
 p {
-animation-name: red;
-animation-name: black;
+  animation-name: red;
+  animation-name: black;
 }
 ```
 
@@ -30,4 +30,10 @@ animation-name: black;
 
 ```
 p{animation-name:red;animation-name:black}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p { animation-name: red; animation-name: black; }
 ```

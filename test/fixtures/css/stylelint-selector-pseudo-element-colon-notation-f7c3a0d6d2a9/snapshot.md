@@ -22,7 +22,7 @@ Stylesheet[0,26]
 
 ```
 a::bEfOrE {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -30,4 +30,10 @@ color: pink;
 
 ```
 a:before{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::bEfOrE { color: pink; }
 ```

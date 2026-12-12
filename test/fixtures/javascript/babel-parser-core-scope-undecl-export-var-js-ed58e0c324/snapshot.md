@@ -22,7 +22,7 @@ Program[0,37] sourceType="module"
 
 ```
 {
-var encrypt;
+  var encrypt;
 }
 export { encrypt };
 ```
@@ -31,4 +31,14 @@ export { encrypt };
 
 ```
 {var encrypt}export{encrypt};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  var encrypt
+}
+export { encrypt }
+
 ```

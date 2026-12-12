@@ -35,3 +35,9 @@ export { b } from "./b";
 ```
 let a;export{a};export{b}from"./b";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; export { a }; export { b } from './b';
+```

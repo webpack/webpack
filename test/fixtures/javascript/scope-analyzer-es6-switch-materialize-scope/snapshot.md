@@ -32,13 +32,13 @@ Program[0,133] sourceType="module"
 
 ```
 switch (ok) {
-case hello:
-let i = 20;
-i;
-break;
-default:
-let test = 30;
-test;
+  case hello:
+  let i = 20;
+  i;
+  break;
+  default:
+  let test = 30;
+  test;
 }
 ```
 
@@ -46,4 +46,21 @@ test;
 
 ```
 switch(ok){case hello:let i=20;i;break;default:let test=30;test}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				switch (ok) {
+					case hello:
+						let i = 20;
+						i;
+						break;
+
+					default:
+						let test = 30;
+						test;
+				}
+			
 ```

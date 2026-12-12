@@ -22,7 +22,7 @@ Program[0,43] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import x from "m"with{type: "json"};
+import x from "m"with{ type: "json" };
 x;
 ```
 
@@ -30,4 +30,10 @@ x;
 
 ```
 import x from"m"with{type:"json"};x;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import x from 'm' with { type: 'json' }; x;
 ```

@@ -25,25 +25,29 @@ Root[0,380]
       children: Text[98,126] value="Sourced-from-$DOTFILES files"
     children[1]: Text[128,141] value=" - listed in "
     children[2]: InlineCode[141,161] value=".stow-local-ignore"
-    children[3]: Text[161,215] value=". They live only inside the repo\nand are pulled in by "
-    children[4]: InlineCode[215,223] value=".zshrc"
-    children[5]: Text[223,228] value=" via "
-    children[6]: InlineCode[228,239] value="$DOTFILES"
-    children[7]: Text[239,257] value=" (which is set to "
-    children[8]: InlineCode[257,270] value="~/.dotfiles"
-    children[9]: Text[270,274] value=" in "
-    children[10]: InlineCode[274,282] value=".zshrc"
-    children[11]: Text[282,299] value="). Key\nexamples: "
-    children[12]: InlineCode[299,312] value="exports.zsh"
-    children[13]: Text[312,314] value=", "
-    children[14]: InlineCode[314,327] value="aliases.zsh"
-    children[15]: Text[327,329] value=", "
-    children[16]: InlineCode[329,339] value="dirs.zsh"
-    children[17]: Text[339,341] value=", "
-    children[18]: InlineCode[341,355] value="completions/"
-    children[19]: Text[355,357] value=", "
-    children[20]: InlineCode[357,378] value="_plugins/loader.zsh"
-    children[21]: Text[378,379] value="."
+    children[3]: Text[161,193] value=". They live only inside the repo"
+    children[4]: Text[193,194] value="\n"
+    children[5]: Text[194,215] value="and are pulled in by "
+    children[6]: InlineCode[215,223] value=".zshrc"
+    children[7]: Text[223,228] value=" via "
+    children[8]: InlineCode[228,239] value="$DOTFILES"
+    children[9]: Text[239,257] value=" (which is set to "
+    children[10]: InlineCode[257,270] value="~/.dotfiles"
+    children[11]: Text[270,274] value=" in "
+    children[12]: InlineCode[274,282] value=".zshrc"
+    children[13]: Text[282,288] value="). Key"
+    children[14]: Text[288,289] value="\n"
+    children[15]: Text[289,299] value="examples: "
+    children[16]: InlineCode[299,312] value="exports.zsh"
+    children[17]: Text[312,314] value=", "
+    children[18]: InlineCode[314,327] value="aliases.zsh"
+    children[19]: Text[327,329] value=", "
+    children[20]: InlineCode[329,339] value="dirs.zsh"
+    children[21]: Text[339,341] value=", "
+    children[22]: InlineCode[341,355] value="completions/"
+    children[23]: Text[355,357] value=", "
+    children[24]: InlineCode[357,378] value="_plugins/loader.zsh"
+    children[25]: Text[378,379] value="."
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -54,4 +58,15 @@ Root[0,380]
 **Sourced-from-$DOTFILES files** - listed in `.stow-local-ignore`. They live only inside the repo
 and are pulled in by `.zshrc` via `$DOTFILES` (which is set to `~/.dotfiles` in `.zshrc`). Key
 examples: `exports.zsh`, `aliases.zsh`, `dirs.zsh`, `completions/`, `_plugins/loader.zsh`.
+```
+
+## prints {"mode":"copy"}: code
+
+```
+**Uses $FOO** from `a.sh` and `b.sh`, plus `$BAR` from `c.sh`, before anything else runs here.
+
+**Sourced-from-$DOTFILES files** - listed in `.stow-local-ignore`. They live only inside the repo
+and are pulled in by `.zshrc` via `$DOTFILES` (which is set to `~/.dotfiles` in `.zshrc`). Key
+examples: `exports.zsh`, `aliases.zsh`, `dirs.zsh`, `completions/`, `_plugins/loader.zsh`.
+
 ```

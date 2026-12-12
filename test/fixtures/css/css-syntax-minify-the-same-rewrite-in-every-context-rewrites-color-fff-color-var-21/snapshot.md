@@ -22,9 +22,9 @@ Stylesheet[0,32]
 
 ```
 @keyframes k {
-0% {
-color: var(--c);
-}
+  0% {
+    color: var(--c);
+  }
 }
 ```
 
@@ -35,6 +35,12 @@ color: var(--c);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@keyframes k{0%{color:var(--c)}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes k{0%{color:var(--c)}}

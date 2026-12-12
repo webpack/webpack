@@ -19,7 +19,7 @@ Stylesheet[0,35]
 
 ```
 feDropShadow {
-flood-opacity: 50%;
+  flood-opacity: 50%;
 }
 ```
 
@@ -27,4 +27,10 @@ flood-opacity: 50%;
 
 ```
 feDropShadow{flood-opacity:50%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+feDropShadow { flood-opacity: 50% }
 ```

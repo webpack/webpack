@@ -20,7 +20,7 @@ Program[0,46] sourceType="module"
 
 ```
 async function f() {
-return await value;
+  return await value;
 }
 ```
 
@@ -28,4 +28,10 @@ return await value;
 
 ```
 async function f(){return await value}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() { return (await (value)); }
 ```

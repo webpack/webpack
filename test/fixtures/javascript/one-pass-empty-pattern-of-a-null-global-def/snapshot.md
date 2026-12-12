@@ -41,12 +41,14 @@ Program[0,115] sourceType="module"
 
 ```
 try {
-(function() {
-const {} = Object;
-console.log("no throw");
-})();
+  (
+    function() {
+      const {} = Object;
+      console.log("no throw");
+    }
+  )();
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 
@@ -59,5 +61,19 @@ try{(function(){const{}=Object;console.log("no throw")})()}catch(e){console.log(
 ## prints {"mode":"minify","compress":{"global_defs":{"Object":null}},"mangle":false}: code
 
 ```
-try{!function(){let{}=null;console.log("no throw")}()}catch(e){console.log(e.name)}
+try{let{}=null;console.log("no throw")}catch(e){console.log(e.name)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try {
+	(function () {
+		const {} = Object;
+		console.log("no throw");
+	})();
+} catch (e) {
+	console.log(e.name);
+}
+
 ```

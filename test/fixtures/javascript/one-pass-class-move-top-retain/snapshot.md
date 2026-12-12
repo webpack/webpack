@@ -52,15 +52,15 @@ Program[0,150] sourceType="module"
 
 ```
 class Kept {
-value() {
-return 1;
-}
+  value() {
+    return 1;
+  }
 }
 console.log((new Kept).value());
 class Moved {
-value() {
-return 2;
-}
+  value() {
+    return 2;
+  }
 }
 console.log((new Moved).value());
 ```
@@ -87,4 +87,22 @@ class e{value(){return 1}}console.log((new e).value()),console.log((new class{va
 
 ```
 class Kept{value(){return 1}}console.log((new Kept).value());class Moved{value(){return 2}}console.log((new Moved).value());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Kept {
+	value() {
+		return 1;
+	}
+}
+console.log(new Kept().value());
+class Moved {
+	value() {
+		return 2;
+	}
+}
+console.log(new Moved().value());
+
 ```

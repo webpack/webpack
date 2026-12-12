@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 a {
-list-style: cUsToM-cOuNtEr-StYle;
+  list-style: cUsToM-cOuNtEr-StYle;
 }
 ```
 
@@ -27,4 +27,10 @@ list-style: cUsToM-cOuNtEr-StYle;
 
 ```
 a{list-style:cUsToM-cOuNtEr-StYle}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: cUsToM-cOuNtEr-StYle; }
 ```

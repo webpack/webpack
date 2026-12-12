@@ -20,8 +20,8 @@ Stylesheet[0,43]
 
 ```
 a {
-align-content: center;
-justify-content: end;
+  align-content: center;
+  justify-content: end;
 }
 ```
 
@@ -29,4 +29,10 @@ justify-content: end;
 
 ```
 a{place-content:center end}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{align-content:center;justify-content:end}
 ```

@@ -24,12 +24,19 @@ warning[8,9]:newline-in-string
 
 ```
 a {
-p: 'asd
+  p: 'asd
 ;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:'asd
+}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:'asd

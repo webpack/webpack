@@ -28,11 +28,17 @@ warning[23,24]:unexpected-character-in-url
 
 ```
 .a {
-background: url(oklch(1 0 0).png);
+  background: url(oklch(1 0 0).png);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{background:url(oklch(1 0 0).png)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{background:url(oklch(1 0 0).png)}

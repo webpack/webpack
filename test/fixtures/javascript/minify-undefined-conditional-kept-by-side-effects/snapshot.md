@@ -90,16 +90,16 @@ Program[0,344] sourceType="module"
 var flag = 1;
 var log = [];
 function load() {
-log.push("load");
-return null;
+  log.push("load");
+  return null;
 }
 function missing() {
-const value = load();
-return value === (flag ? void 0 : void 0) || value === null;
+  const value = load();
+  return value === (flag ? void 0 : void 0) || value === null;
 }
 function present() {
-const value = load();
-return value !== (flag ? void 0 : void 0) && value !== null;
+  const value = load();
+  return value !== (flag ? void 0 : void 0) && value !== null;
 }
 console.log(missing(), present(), log.join());
 ```
@@ -114,4 +114,25 @@ var flag=1;var log=[];function load(){log.push("load");return null}function miss
 
 ```
 var flag=1,log=[];function load(){return log.push("load"),null}function missing(){let value=load();return value===(flag,void 0)||value===null}function present(){let value=load();return value!==(flag,void 0)&&value!==null}console.log(missing(),present(),log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var flag = 1;
+var log = [];
+function load() {
+	log.push("load");
+	return null;
+}
+function missing() {
+	const value = load();
+	return value === (flag ? void 0 : void 0) || value === null;
+}
+function present() {
+	const value = load();
+	return value !== (flag ? void 0 : void 0) && value !== null;
+}
+console.log(missing(), present(), log.join());
+
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,33]
 
 ```
 @page {
-margin-inline-start: 0;
+  margin-inline-start: 0;
 }
 ```
 
@@ -26,4 +26,10 @@ margin-inline-start: 0;
 
 ```
 @page{margin-inline-start:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page { margin-inline-start: 0; }
 ```

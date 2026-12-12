@@ -28,8 +28,8 @@ Program[0,49] sourceType="module"
 
 ```
 function f() {
-using x = a;
-using y = b, z = c;
+  using x = a;
+  using y = b, z = c;
 }
 ```
 
@@ -37,4 +37,10 @@ using y = b, z = c;
 
 ```
 function f(){using x=a;using y=b,z=c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { using x = a; using y = b, z = c; }
 ```

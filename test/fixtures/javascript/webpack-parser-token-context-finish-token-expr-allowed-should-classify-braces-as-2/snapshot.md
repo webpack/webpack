@@ -19,7 +19,7 @@ Program[0,27] sourceType="module"
 
 ```
 function f() {
-return {};
+  return {};
 }
 ```
 
@@ -27,4 +27,10 @@ return {};
 
 ```
 function f(){return{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return {}; }
 ```

@@ -82,20 +82,20 @@ Program[0,266] sourceType="module"
 
 ```
 function looped(x) {
-return [ typeof d, typeof e, x ];
-for (var d in x) {
-var e;
-}
-var d = 2;
+  return [typeof d, typeof e, x];
+  for (var d in x) {
+    var e;
+  }
+  var d = 2;
 }
 function twice(x) {
-return [ typeof d, x ];
-var d = 1;
-var d = 2;
+  return [typeof d, x];
+  var d = 1;
+  var d = 2;
 }
 function pattern(x) {
-return x;
-var {a} = x;
+  return x;
+  var { a } = x;
 }
 console.log(looped(1), twice(2), pattern(3));
 ```
@@ -116,4 +116,27 @@ function looped(x){return[typeof d,typeof e,x];var d,e}function twice(x){return[
 
 ```
 function looped(e){return[typeof r,typeof t,e];var r,t}function twice(e){return["undefined",e]}function pattern(e){return e;var{a:r}=e}console.log(looped(1),twice(2),pattern(3));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function looped(x) {
+	return [typeof d, typeof e, x];
+	for (var d in x) {
+		var e;
+	}
+	var d = 2;
+}
+function twice(x) {
+	return [typeof d, x];
+	var d = 1;
+	var d = 2;
+}
+function pattern(x) {
+	return x;
+	var { a } = x;
+}
+console.log(looped(1), twice(2), pattern(3));
+
 ```

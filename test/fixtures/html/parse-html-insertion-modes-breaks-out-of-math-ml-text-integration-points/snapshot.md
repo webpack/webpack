@@ -7,7 +7,7 @@ open[0,3|1,2] close[3,7|5,6] open[7,16|8,14|14,15]/ open[16,19|17,18] close[19,2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,49]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -41,7 +41,7 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[7,16]:non-void-html-elem
 ## parses {"options":{"fragmentContext":"math ms"}}: tree
 
 ```
-Document[0,0]
+Document[0,49]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,7] name="b" name[1,2] content[3,3] startTag[0,3] endTag[3,7]
     childNodes[1]: Element[7,16] name="mglyph" mathml name[8,14] content[16,16] startTag[7,16]
@@ -56,4 +56,10 @@ Document[0,0]
 
 ```
 warning[43,48]:non-void-html-element-start-tag-with-trailing-solidus warning[49,49]:expected-closing-tag-but-got-eof
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<b></b><mglyph/><i></i><malignmark/><u></u><ms/>X
 ```

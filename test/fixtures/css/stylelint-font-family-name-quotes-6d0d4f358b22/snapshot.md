@@ -21,7 +21,7 @@ Stylesheet[0,38]
 
 ```
 a {
-font: -webkit-xxx-large "Arial";
+  font: -webkit-xxx-large "Arial";
 }
 ```
 
@@ -29,4 +29,10 @@ font: -webkit-xxx-large "Arial";
 
 ```
 a{font:-webkit-xxx-large"Arial"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: -webkit-xxx-large "Arial"; }
 ```

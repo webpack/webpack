@@ -31,3 +31,9 @@ for (let [a, b = c] of d) ;
 ```
 for(let[a,b=c]of d);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let [a, b = c] of d);
+```

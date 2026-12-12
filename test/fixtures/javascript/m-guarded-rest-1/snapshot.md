@@ -45,18 +45,20 @@ Program[0,137] sourceType="module"
 
 ```
 function a() {
-if (c) return;
-if (void g()) {
-h();
-}
+  if (c) return;
+  if (void g()) {
+    h();
+  }
 }
 function b() {
-if (c) return;
-if (void function() {
-c;
-}()) {
-h();
-}
+  if (c) return;
+  if (
+    void function() {
+      c;
+    }()
+  ) {
+    h();
+  }
 }
 ```
 
@@ -70,4 +72,22 @@ function a(){if(c)return;if(void g()){h()}}function b(){if(c)return;if(void func
 
 ```
 function a(){if(!c)g()}function b(){if(!c)(function(){c}())}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {
+	if (c) return;
+	if (void g()) {
+		h();
+	}
+}
+function b() {
+	if (c) return;
+	if (void function () { c; }()) {
+		h();
+	}
+}
+
 ```

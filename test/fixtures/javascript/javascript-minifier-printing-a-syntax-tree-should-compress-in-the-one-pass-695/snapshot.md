@@ -40,7 +40,7 @@ Program[0,69] sourceType="module"
 ```
 Array[Symbol.species] = g;
 Array.prototype.constructor = h;
-x = [ 1 ].concat(2);
+x = [1].concat(2);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -53,4 +53,10 @@ Array[Symbol.species]=g;Array.prototype.constructor=h;x=[1].concat(2);
 
 ```
 Array[Symbol.species]=g,Array.prototype.constructor=h,x=[1].concat(2);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Array[Symbol.species]=g;Array.prototype.constructor=h;x=[1].concat(2)
 ```

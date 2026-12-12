@@ -25,8 +25,8 @@ Program[0,41] sourceType="module"
 
 ```
 function f() {
-class Foo {}
-g(Foo, Foo);
+  class Foo {}
+  g(Foo, Foo);
 }
 ```
 
@@ -52,4 +52,10 @@ function f(){class Foo{}g(Foo,Foo)}
 
 ```
 function f(){class Foo{}g(Foo,Foo)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { class Foo {} g(Foo, Foo) }
 ```

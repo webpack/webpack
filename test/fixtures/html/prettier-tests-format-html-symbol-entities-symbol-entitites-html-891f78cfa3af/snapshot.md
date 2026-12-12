@@ -7,7 +7,7 @@ open[0,3|1,2] text[3,24] close[24,28|26,27] text[28,29] open[29,32|30,31] text[3
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,119]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -38,5 +38,15 @@ warning[0,3]:expected-doctype-but-got-start-tag
 <p>I will display !</p>
 <p>I will display €</p>
 <p>I will display €</p>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>I will display &euro;</p>
+<p>I will display &excl;</p>
+<p>I will display &#8364;</p>
+<p>I will display &#x20AC;</p>
 
 ```

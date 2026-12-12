@@ -25,8 +25,8 @@ Program[0,31] sourceType="module"
 
 ```
 if (c) switch (d) {
-case 1:
-if (a) b();
+  case 1:
+  if (a) b();
 }
 ```
 
@@ -40,4 +40,10 @@ if(c)switch(d){case 1:if(a)b()}
 
 ```
 c&&d===1&&a&&b();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if(c)switch(d){case 1:if(a)b()}
 ```

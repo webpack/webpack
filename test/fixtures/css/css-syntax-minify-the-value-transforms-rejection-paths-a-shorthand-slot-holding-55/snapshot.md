@@ -19,11 +19,17 @@ Stylesheet[0,22]
 
 ```
 a {
-mask: url(a.svg)none;
+  mask: url(a.svg)none;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{mask:url(a.svg)none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{mask:url(a.svg)none}

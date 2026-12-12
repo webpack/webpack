@@ -19,6 +19,11 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-@SuppOrts (flex:1) {
-}
+@SuppOrts (flex:1) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@SuppOrts (flex:1){}
 ```

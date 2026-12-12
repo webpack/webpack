@@ -23,9 +23,9 @@ Program[0,55] sourceType="module"
 
 ```
 function fn() {
-return;
-function foo() {}
-/42/i;
+  return;
+  function foo() {}
+  /42/i;
 }
 ```
 
@@ -33,4 +33,15 @@ function foo() {}
 
 ```
 function fn(){return;function foo(){}/42/i}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function fn() {
+  return
+  function foo() {}
+  /42/i
+}
+
 ```

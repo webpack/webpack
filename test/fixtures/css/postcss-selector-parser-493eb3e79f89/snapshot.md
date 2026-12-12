@@ -20,11 +20,17 @@ Stylesheet[0,25]
 
 ```
 h1:first-child {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+h1:first-child{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 h1:first-child{color:red}

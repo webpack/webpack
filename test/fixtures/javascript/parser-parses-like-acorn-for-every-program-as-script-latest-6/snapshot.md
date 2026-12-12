@@ -26,10 +26,10 @@ Program[0,62] sourceType="module"
 
 ```
 lbl: for (;;) {
-inner: for (;;) {
-continue lbl;
-}
-break lbl;
+  inner: for (;;) {
+    continue lbl;
+  }
+  break lbl;
 }
 ```
 
@@ -37,4 +37,10 @@ break lbl;
 
 ```
 lbl:for(;;){inner:for(;;){continue lbl}break lbl}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+lbl: for (;;) { inner: for (;;) { continue lbl; } break lbl; }
 ```

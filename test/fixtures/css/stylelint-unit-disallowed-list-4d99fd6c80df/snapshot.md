@@ -31,9 +31,9 @@ Stylesheet[0,70]
 
 ```
 @media print and (min-resolution: 300dpi) {
- body {
-font-size: 13em;
-}
+   body {
+    font-size: 13em;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ font-size: 13em;
 
 ```
 @media print and (resolution>=300dpi){ body{font-size:13em}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print and (min-resolution: 300dpi) { body { font-size: 13em } }
 ```

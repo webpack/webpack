@@ -28,11 +28,11 @@ Stylesheet[0,38]
 
 ```
 .a {
-all: unset;
+  all: unset;
 }p {
-color: red;
+  color: red;
 }.b {
-all: unset;
+  all: unset;
 }
 ```
 
@@ -43,6 +43,12 @@ all: unset;
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+.a{all:unset}p{color:red}.b{all:unset}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{all:unset}p{color:red}.b{all:unset}

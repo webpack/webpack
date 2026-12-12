@@ -58,7 +58,16 @@ Program[0,138] sourceType="module"
 
 ```
 function f(a) {
-return [ "abc".length, [ 1, , a ].length + 1, [ g() ].length, /a\/b/.source, "ab".length.x, "ab".length(), "ab".length``, delete "ab".length ];
+  return [
+    "abc".length,
+    [1, , a].length + 1,
+    [g()].length,
+    /a\/b/.source,
+    "ab".length.x,
+    "ab".length(),
+    "ab".length``,
+    delete "ab".length
+  ];
 }
 ```
 
@@ -72,4 +81,10 @@ function f(a){return["abc".length,[1,,a].length+1,[g()].length,/a\/b/.source,"ab
 
 ```
 function f(e){return[3,4,[g()].length,"a\\/b",2..x,"ab".length(),"ab".length``,delete"ab".length]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){return["abc".length,[1,,a].length+1,[g()].length,/a\/b/.source,"ab".length.x,"ab".length(),"ab".length``,delete"ab".length]}
 ```

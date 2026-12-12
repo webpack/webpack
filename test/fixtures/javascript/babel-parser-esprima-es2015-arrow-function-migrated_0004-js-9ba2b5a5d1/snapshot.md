@@ -20,7 +20,7 @@ Program[0,13] sourceType="module"
 
 ```
 e => {
-42;
+  42;
 };
 ```
 
@@ -28,4 +28,11 @@ e => {
 
 ```
 e=>{42};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+e => { 42; }
+
 ```

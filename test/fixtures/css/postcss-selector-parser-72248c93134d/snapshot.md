@@ -22,11 +22,17 @@ Stylesheet[0,16]
 
 ```
 .y,.z {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.y,.z{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .y,.z{color:red}

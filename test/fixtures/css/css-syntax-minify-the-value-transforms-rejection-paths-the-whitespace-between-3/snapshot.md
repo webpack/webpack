@@ -22,7 +22,7 @@ Stylesheet[0,40]
 
 ```
 a {
-backdrop-filter: blur(2px) saturate(2);
+  backdrop-filter: blur(2px) saturate(2);
 }
 ```
 
@@ -30,4 +30,10 @@ backdrop-filter: blur(2px) saturate(2);
 
 ```
 a{backdrop-filter:blur(2px)saturate(2)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{backdrop-filter:blur(2px) saturate(2)}
 ```

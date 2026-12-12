@@ -19,11 +19,17 @@ Stylesheet[0,20]
 
 ```
 .a {
-user-select: none;
+  user-select: none;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{user-select:none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{user-select:none}

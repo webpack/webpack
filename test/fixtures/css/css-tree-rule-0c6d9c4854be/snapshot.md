@@ -21,8 +21,8 @@ Stylesheet[0,32]
 
 ```
 s {
-p0: v0;
-p1: v1;
+  p0: v0;
+  p1: v1;
 }
 ```
 
@@ -30,4 +30,10 @@ p1: v1;
 
 ```
 s{p0:v0;p1:v1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+s  {  p0  :  v0  ;  p1  :  v1  }
 ```

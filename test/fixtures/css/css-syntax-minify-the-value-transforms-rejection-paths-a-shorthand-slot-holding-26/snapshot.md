@@ -22,7 +22,7 @@ Stylesheet[0,35]
 
 ```
 a {
-mask: url(a.svg) match-source add;
+  mask: url(a.svg) match-source add;
 }
 ```
 
@@ -30,4 +30,10 @@ mask: url(a.svg) match-source add;
 
 ```
 a{mask:url(a.svg)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{mask:url(a.svg) match-source add}
 ```

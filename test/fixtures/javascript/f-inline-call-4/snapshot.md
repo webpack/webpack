@@ -100,39 +100,44 @@ Program[0,385] sourceType="module"
 
 ```
 function a() {
-return function() {
-var unused;
-}();
+  return function() {
+    var unused;
+  }();
 }
 function b() {
-x(function() {
-var unused;
-}());
+  x(
+    function() {
+      var unused;
+    }()
+  );
 }
 function c() {
-var v = function() {
-var unused;
-}();
-g();
+  var v =
+    function() {
+      var unused;
+    }();
+  g();
 }
 function d() {
-function h(n) {}
-return h(1);
+  function h(n) {}
+  return h(1);
 }
 function e() {
-function h(n) {}
-return h(y);
+  function h(n) {}
+  return h(y);
 }
 function f() {
-x(async function() {
-var unused;
-}());
+  x(
+    async function() {
+      var unused;
+    }()
+  );
 }
 function g() {
-if (y) return function() {
-var unused;
-}();
-z();
+  if (y) return function() {
+    var unused;
+  }();
+  z();
 }
 ```
 
@@ -146,4 +151,17 @@ function a(){return function(){var unused}()}function b(){x(function(){var unuse
 
 ```
 function a(){}function b(){x(void 0)}function c(){g()}function d(){}function e(){return function(){}(y)}function f(){x(async function(){}())}function g(){y||z()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() { return function () { var unused; }(); }
+function b() { x(function () { var unused; }()); }
+function c() { var v = function () { var unused; }(); g(); }
+function d() { function h(n) {} return h(1); }
+function e() { function h(n) {} return h(y); }
+function f() { x(async function () { var unused; }()); }
+function g() { if (y) return function () { var unused; }(); z(); }
+
 ```

@@ -26,12 +26,12 @@ Stylesheet[0,82]
 
 ```
 @starting-style {
-.a {
-color: red;
-margin-left: 0;
-margin-inline-start: 8px;
-display: block;
-}
+  .a {
+    color: red;
+    margin-left: 0;
+    margin-inline-start: 8px;
+    display: block;
+  }
 }
 ```
 
@@ -42,6 +42,12 @@ display: block;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@starting-style{.a{color:red;margin-left:0;margin-inline-start:8px;display:block}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @starting-style{.a{color:red;margin-left:0;margin-inline-start:8px;display:block}}

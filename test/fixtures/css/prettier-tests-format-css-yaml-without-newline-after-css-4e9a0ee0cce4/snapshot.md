@@ -33,7 +33,7 @@ Stylesheet[0,68]
 
 ```
 --- title: Title description: Description --- a {
-color: red;
+  color: red;
 }
 ```
 
@@ -41,4 +41,17 @@ color: red;
 
 ```
 --- title: Title description: Description --- a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+title: Title
+description: Description
+---
+a {
+    color: red;
+}
+
 ```

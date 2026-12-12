@@ -52,7 +52,19 @@ Program[0,114] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {a: a, b: b, d: d, async e() {}, * f() {}, get h() {}, set h(v) {}, __proto__: p, ["__proto__"]: q, ["__proto__"]: __proto__};
+x =
+  {
+    a: a,
+    b: b,
+    d: d,
+    async e() {},
+    * f() {},
+    get h() {},
+    set h(v) {},
+    __proto__: p,
+    ["__proto__"]: q,
+    ["__proto__"]: __proto__
+  };
 ```
 
 ## prints {"mode":"minify"}: code
@@ -97,4 +109,10 @@ x={a,b,d,async e(){},*f(){},get h(){},set h(_){},__proto__:p,[`__proto__`]:q,__p
 
 ```
 x={a,b,d,async e(){},*f(){},get h(){},set h(_){},__proto__:p,[`__proto__`]:q,__proto__};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { a, b: b, 'd': d, async e() {}, *f() {}, get h() {}, set h(v) {}, __proto__: p, ['__proto__']: q, __proto__ }
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,32]
 
 ```
 :Nth-last-Child(2n+1) {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 :nth-last-child(odd){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:Nth-last-Child(2n+1){color:red}
 ```

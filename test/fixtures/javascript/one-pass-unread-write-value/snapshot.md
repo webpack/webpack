@@ -78,14 +78,14 @@ Program[0,245] sourceType="module"
 
 ```
 function run(condition) {
-var unread;
-unread = !!condition.flag;
-unread = !condition.flag;
-unread = condition.flag ? 1 : 0;
-unread = console.log("checked") ? !0 : !1;
-return condition;
+  var unread;
+  unread = !!condition.flag;
+  unread = !condition.flag;
+  unread = condition.flag ? 1 : 0;
+  unread = console.log("checked") ? !0 : !1;
+  return condition;
 }
-console.log(run({flag: Math.random() < 2}).flag);
+console.log(run({ flag: Math.random() < 2 }).flag);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -104,4 +104,19 @@ console.log(function(condition){return condition.flag,condition.flag,condition.f
 
 ```
 function run(condition){return condition.flag,condition.flag,condition.flag,console.log("checked"),condition}console.log(run({flag:Math.random()<2}).flag);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function run(condition) {
+	var unread;
+	unread = !!condition.flag;
+	unread = !condition.flag;
+	unread = condition.flag ? 1 : 0;
+	unread = console.log("checked") ? !0 : !1;
+	return condition;
+}
+console.log(run({ flag: Math.random() < 2 }).flag);
+
 ```

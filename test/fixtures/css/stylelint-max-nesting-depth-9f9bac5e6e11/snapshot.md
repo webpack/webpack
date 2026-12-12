@@ -29,13 +29,13 @@ Stylesheet[0,39]
 
 ```
 a {
-b {
-@media print {
-c {
-top: 0;
-}
-}
-}
+  b {
+    @media print {
+      c {
+        top: 0;
+      }
+    }
+  }
 }
 ```
 
@@ -43,4 +43,10 @@ top: 0;
 
 ```
 a{b{@media print{c{top:0}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { @media print { c { top: 0; }}}}
 ```

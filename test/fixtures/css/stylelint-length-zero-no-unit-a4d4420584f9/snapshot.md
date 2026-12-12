@@ -33,7 +33,7 @@ error[56,56]:eof-in-qualified-rule
 
 ```
 a {
-grid-template-columns: repeat(2, 50px 0px) 100px;
+  grid-template-columns: repeat(2, 50px 0px) 100px;
 }
 ```
 
@@ -41,4 +41,10 @@ grid-template-columns: repeat(2, 50px 0px) 100px;
 
 ```
 a{grid-template-columns:repeat(2,50px 0px)100px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-template-columns: repeat(2, 50px 0px) 100px; };
 ```

@@ -70,14 +70,14 @@ Program[0,214] sourceType="module"
 ```
 var log = [];
 class C {
-#x=1;
-static read() {
-try {
-return 123..#x;
-} catch (e) {
-return e.name;
-}
-}
+  #x=1;
+  static read() {
+    try {
+      return 123..#x;
+    } catch (e) {
+      return e.name;
+    }
+  }
 }
 log.push(C.read(), 123..toFixed(1), 1.5.toFixed(2));
 console.log(log.join());
@@ -93,4 +93,11 @@ var log=[];class C{#x=1;static read(){try{return 123..#x}catch(e){return e.name}
 
 ```
 var log=[];class C{#x=1;static read(){try{return 123/*! kept */.#x}catch(e){return e.name}}}log.push(C.read(),123/*! kept */.toFixed(1),1.5/*! kept */.toFixed(2)),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = []; class C { #x = 1; static read() { try { return 123/*! kept */.#x; } catch (e) { return e.name; } } } log.push(C.read(), 123/*! kept */.toFixed(1), 1.5/*! kept */.toFixed(2)); console.log(log.join());
+
 ```

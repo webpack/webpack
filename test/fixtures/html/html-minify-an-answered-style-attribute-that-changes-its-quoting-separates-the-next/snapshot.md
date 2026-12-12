@@ -7,7 +7,7 @@ attr[3,8|10,20|9,10|20,21]" warning[22,23]:unexpected-solidus-in-tag attr[22,28|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,35]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -39,4 +39,10 @@ warning[22,23]:unexpected-solidus-in-tag warning[0,34]:expected-doctype-but-got-
 
 ```
 <p style=color:red data-x=MARK>x
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p style="color: red"/data-x=MARK>x
 ```

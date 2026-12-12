@@ -19,11 +19,17 @@ Stylesheet[0,19]
 
 ```
 #one#two {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+#one#two{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 #one#two{color:red}

@@ -7,7 +7,7 @@ attr[3,8|10,20|9,10|20,21]" warning[22,23]:unexpected-equals-sign-before-attribu
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,26]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -39,4 +39,10 @@ warning[22,23]:unexpected-equals-sign-before-attribute-name warning[0,25]:expect
 
 ```
 <p style=color:red /=x>x
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p style="color: red" =x>x
 ```

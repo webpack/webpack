@@ -22,7 +22,7 @@ error[5,5]:eof-in-comment error[5,5]:eof-in-qualified-rule
 
 ```
 a {
-b/**/;
+  b/**/;
 }
 ```
 
@@ -30,4 +30,10 @@ b/**/;
 
 ```
 a{b/**/}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b/*
 ```

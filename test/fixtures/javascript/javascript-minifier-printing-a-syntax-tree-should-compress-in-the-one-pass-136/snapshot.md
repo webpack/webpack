@@ -42,15 +42,15 @@ Program[0,97] sourceType="module"
 
 ```
 function f(t) {
-t.e = a;
-function c() {
-h();
-return g(1);
-}
-function a() {
-return c();
-}
-return t;
+  t.e = a;
+  function c() {
+    h();
+    return g(1);
+  }
+  function a() {
+    return c();
+  }
+  return t;
 }
 ```
 
@@ -64,4 +64,10 @@ function f(t){t.e=a;function c(){h();return g(1)}function a(){return c()}return 
 
 ```
 function f(n){return n.e=function(){return h(),g(1)},n}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t) { t.e = a; function c() { h(); return g(1) } function a() { return c() } return t }
 ```

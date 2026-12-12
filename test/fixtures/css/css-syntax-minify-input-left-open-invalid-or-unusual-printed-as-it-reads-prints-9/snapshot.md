@@ -24,10 +24,10 @@ Stylesheet[0,55]
 
 ```
 .p {
-a {
-grid-row: 1, !important;
-grid-row-end: 3 !important;
-}
+  a {
+    grid-row: 1, !important;
+    grid-row-end: 3 !important;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ grid-row-end: 3 !important;
 
 ```
 .p{a{grid-row:1,!important;grid-row-end:3!important}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{a{grid-row:1, !important;grid-row-end:3 !important}}
 ```

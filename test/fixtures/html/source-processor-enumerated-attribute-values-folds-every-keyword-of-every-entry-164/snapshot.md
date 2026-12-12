@@ -7,7 +7,7 @@ attr[6,13|15,34|14,15|34,35]" open[0,36|1,5] end=36
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,36]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[0,36]:expected-doctype-but-got-start-tag warning[36,36]:expected-closing
 
 ```
 <form enctype=multipart/form-data></form>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<form enctype="multipart/form-data">
 ```

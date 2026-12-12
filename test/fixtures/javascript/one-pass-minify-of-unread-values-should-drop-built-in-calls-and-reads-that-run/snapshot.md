@@ -27,11 +27,17 @@ Program[0,53] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object(), new Object, new Object({}), new Object(...[ 1 ]);
+Object(), new Object, new Object({}), new Object(...[1]);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 Object(),new Object,new Object({}),new Object(...[1]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object(),new Object,new Object({}),new Object(...[1])
 ```

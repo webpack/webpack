@@ -18,11 +18,17 @@ Stylesheet[0,23]
 
 ```
 a {
-animation-name: white;
+  animation-name: white;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{animation-name:white}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{animation-name:white}

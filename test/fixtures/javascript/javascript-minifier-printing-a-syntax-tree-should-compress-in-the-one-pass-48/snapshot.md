@@ -97,15 +97,15 @@ Program[0,234] sourceType="module"
 
 ```
 function f(o) {
-var a = {}.x + g();
-var b = class {}.y || g();
-var c = function() {}() ? g() : 1;
-var d = (function() {}(), g());
-var e = (function() {})`t${g()}`;
-var h = {}.p++;
-var i = ++o.p;
-var j = new X(g());
-var k = o.q = g();
+  var a = {}.x + g();
+  var b = class {}.y || g();
+  var c = function() {}() ? g() : 1;
+  var d = (function() {}(), g());
+  var e = (function() {})`t${g()}`;
+  var h = {}.p++;
+  var i = ++o.p;
+  var j = new X(g());
+  var k = o.q = g();
 }
 ```
 
@@ -119,4 +119,10 @@ function f(o){var a={}.x+g();var b=class{}.y||g();var c=function(){}()?g():1;var
 
 ```
 function f(a){({}).x+g(),class{}.y||g(),g(),(function(){})`t${g()}`,{}.p++,++a.p,new X(g()),a.q=g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o){ var a = {}.x + g(); var b = (class{}).y || g(); var c = (function(){})() ? g() : 1; var d = (function(){}(), g()); var e = function(){}`t${g()}`; var h = {}.p++; var i = ++o.p; var j = new X(g()); var k = (o.q = g()); }
 ```

@@ -28,12 +28,12 @@ Stylesheet[0,69]
 
 ```
 .p {
-.a {
-margin-left: 0;
-color: red;
-margin-inline-start: 8px;
-display: block;
-}
+  .a {
+    margin-left: 0;
+    color: red;
+    margin-inline-start: 8px;
+    display: block;
+  }
 }
 ```
 
@@ -47,4 +47,10 @@ display: block;
 
 ```
 .p{.a{color:red;margin-left:0;margin-inline-start:8px;display:block}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{margin-left:0;color:red;margin-inline-start:8px;display:block}}
 ```

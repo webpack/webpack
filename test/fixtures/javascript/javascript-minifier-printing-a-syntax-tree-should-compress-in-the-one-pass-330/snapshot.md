@@ -26,7 +26,7 @@ Program[0,33] sourceType="module"
 
 ```
 function f() {
-return (o => o)({a: 1});
+  return (o => o)({ a: 1 });
 }
 ```
 
@@ -40,4 +40,10 @@ function f(){return(o=>o)({a:1})}
 
 ```
 function f(){return{a:1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return(o=>o)({a:1})}
 ```

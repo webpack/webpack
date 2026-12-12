@@ -25,12 +25,12 @@ Stylesheet[0,36]
 
 ```
 @font-feature-values F {
-x {
-a: 1;
-}
-y {
-a: 1;
-}
+  x {
+    a: 1;
+  }
+  y {
+    a: 1;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ a: 1;
 
 ```
 @font-feature-values F{x,y{a:1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-feature-values F{x{a:1}y{a:1}}
 ```

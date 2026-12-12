@@ -18,7 +18,7 @@ Stylesheet[0,30]
 
 ```
 a {
-p: url(  \31 \ \(2\)\.png  );
+  p: url(  \31 \ \(2\)\.png  );
 }
 ```
 
@@ -26,4 +26,10 @@ p: url(  \31 \ \(2\)\.png  );
 
 ```
 a{p:url(\31 \ \(2\)\.png)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:url(  \31 \ \(2\)\.png  )}
 ```

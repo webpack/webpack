@@ -189,39 +189,60 @@ Program[0,603] sourceType="module"
 ```
 var log = [];
 function first(a, b) {
-for (;;) {
-var c = a.g();
-var d = b.p;
-if (c || d) break;
-}
-return "first";
+  for (;;) {
+    var c = a.g();
+    var d = b.p;
+    if (c || d) break;
+  }
+  return "first";
 }
 function both(a, b) {
-var c = a.g();
-var d = b.p;
-return c || d;
+  var c = a.g();
+  var d = b.p;
+  return c || d;
 }
 function and(a, b) {
-var d = b.p;
-return a && d;
+  var d = b.p;
+  return a && d;
 }
 function kind(a) {
-var d = typeof a;
-return a || d;
+  var d = typeof a;
+  return a || d;
 }
 function called(a, b) {
-var d = b.p;
-return a.g() || d;
+  var d = b.p;
+  return a.g() || d;
 }
-log.push(first({g: function() {
-log.push("g");
-return 0;
-}}, {p: "p"}), both({g: function() {
-return 0;
-}}, {p: "q"}), and(1, {p: "r"}), kind(0), called({g: function() {
-log.push("called");
-return 0;
-}}, {p: "s"}));
+log.push(
+  first(
+    {
+      g: function() {
+        log.push("g");
+        return 0;
+      }
+    },
+    { p: "p" }
+  ),
+  both(
+    {
+      g: function() {
+        return 0;
+      }
+    },
+    { p: "q" }
+  ),
+  and(1, { p: "r" }),
+  kind(0),
+  called(
+    {
+      g: function() {
+        log.push("called");
+        return 0;
+      }
+    },
+    { p: "s" }
+  )
+);
 console.log(log.join());
 ```
 
@@ -241,4 +262,11 @@ var log=[];function first(a,b){for(;;){var c=a.g(),d=b.p;if(c||d)break}return"fi
 
 ```
 var log=[];function first(a,b){for(;!(a.g()||b.p););return"first"}function both(a,b){return a.g()||b.p}function and(a,b){return a&&b.p}function kind(a){return a||typeof a}function called(a,b){var d=b.p;return a.g()||d}log.push(first({g:function(){return log.push("g"),0}},{p:"p"}),both({g:function(){return 0}},{p:"q"}),and(1,{p:"r"}),kind(0),called({g:function(){return log.push("called"),0}},{p:"s"})),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = []; function first(a, b) { for (;;) { var c = a.g(); var d = b.p; if (c || d) break; } return "first"; } function both(a, b) { var c = a.g(); var d = b.p; return c || d; } function and(a, b) { var d = b.p; return a && d; } function kind(a) { var d = typeof a; return a || d; } function called(a, b) { var d = b.p; return a.g() || d; } log.push(first({ g: function () { log.push("g"); return 0; } }, { p: "p" }), both({ g: function () { return 0; } }, { p: "q" }), and(1, { p: "r" }), kind(0), called({ g: function () { log.push("called"); return 0; } }, { p: "s" })); console.log(log.join());
+
 ```

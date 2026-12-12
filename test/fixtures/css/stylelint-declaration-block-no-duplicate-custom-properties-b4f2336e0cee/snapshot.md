@@ -25,10 +25,10 @@ Stylesheet[0,84]
 
 ```
 a {
---custom-property: 1;
---cUstOm-prOpErtY: 1;
-color: pink;
---cUstOm-prOpErtY: 1;
+  --custom-property: 1;
+  --cUstOm-prOpErtY: 1;
+  color: pink;
+  --cUstOm-prOpErtY: 1;
 }
 ```
 
@@ -36,4 +36,10 @@ color: pink;
 
 ```
 a{--custom-property:1;color:pink;--cUstOm-prOpErtY:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --custom-property: 1; --cUstOm-prOpErtY: 1; color: pink; --cUstOm-prOpErtY: 1; }
 ```

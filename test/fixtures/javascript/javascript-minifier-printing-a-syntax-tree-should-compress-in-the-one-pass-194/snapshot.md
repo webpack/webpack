@@ -25,7 +25,7 @@ Program[0,27] sourceType="module"
 
 ```
 function f() {
-if (1 ?? x()) g();
+  if (1 ?? x()) g();
 }
 ```
 
@@ -39,4 +39,10 @@ function f(){if(1??x())g()}
 
 ```
 function f(){g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(1??x())g()}
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 a {
-stroke-dasharray: 1px,200px;
+  stroke-dasharray: 1px,200px;
 }
 ```
 
@@ -28,4 +28,10 @@ stroke-dasharray: 1px,200px;
 
 ```
 a{stroke-dasharray:1,200}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{stroke-dasharray:1px,200px}
 ```

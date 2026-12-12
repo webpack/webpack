@@ -144,40 +144,40 @@ Program[0,673] sourceType="module"
 ```
 var log = [];
 function parse(n) {
-return n % 2;
+  return n % 2;
 }
 function walk(count) {
-var type;
-var i = count;
-while (i > 0) {
-type = parse(i);
-switch (type) {
-case 1:
-log.push("odd");
-}
-i--;
-}
-while (i < count) {
-type = parse(i);
-switch (type) {
-case 0:
-log.push("even");
-}
-i++;
-}
+  var type;
+  var i = count;
+  while (i > 0) {
+    type = parse(i);
+    switch (type) {
+      case 1:
+      log.push("odd");
+    }
+    i--;
+  }
+  while (i < count) {
+    type = parse(i);
+    switch (type) {
+      case 0:
+      log.push("even");
+    }
+    i++;
+  }
 }
 function kept(count) {
-var type;
-var i = count;
-while (i > 0) {
-type = parse(i);
-switch (type) {
-case 1:
-log.push("odd");
-}
-i--;
-}
-return type;
+  var type;
+  var i = count;
+  while (i > 0) {
+    type = parse(i);
+    switch (type) {
+      case 1:
+      log.push("odd");
+    }
+    i--;
+  }
+  return type;
 }
 walk(3);
 log.push(kept(2));
@@ -200,4 +200,52 @@ var log=[];function parse(n){return n%2}function walk(count){for(var i=count;i>0
 
 ```
 var log=[];function parse(e){return e%2}function walk(e){for(var i=e;i>0;)parse(i)===1&&log.push("odd"),i--;for(;i<e;)parse(i)===0&&log.push("even"),i++}function kept(e){for(var t,i=e;i>0;){switch(t=parse(i)){case 1:log.push("odd")}i--}return t}walk(3),log.push(kept(2)),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// Each write of a name folds into its one read; with every read taking such a
+// value, the writes go, and where another read is left they stay.
+var log = [];
+function parse(n) {
+	return n % 2;
+}
+function walk(count) {
+	var type;
+	var i = count;
+	while (i > 0) {
+		type = parse(i);
+		switch (type) {
+			case 1:
+				log.push("odd");
+		}
+		i--;
+	}
+	while (i < count) {
+		type = parse(i);
+		switch (type) {
+			case 0:
+				log.push("even");
+		}
+		i++;
+	}
+}
+function kept(count) {
+	var type;
+	var i = count;
+	while (i > 0) {
+		type = parse(i);
+		switch (type) {
+			case 1:
+				log.push("odd");
+		}
+		i--;
+	}
+	return type;
+}
+walk(3);
+log.push(kept(2));
+console.log(log.join());
+
 ```

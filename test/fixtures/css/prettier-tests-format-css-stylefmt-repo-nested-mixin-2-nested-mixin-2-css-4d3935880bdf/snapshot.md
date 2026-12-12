@@ -81,19 +81,19 @@ warning[35,36]:missing-qualified-rule-block
 
 ```
 @mixin test() {
-$values: blue red;
-@each $val in $values {
-color: $val;
-@for $i from 2 through 10 {
-background: $i;
-}
-}
-@for $i from 2 through 10 {
-color: $i;
-}
-@while $k > 0 {
-color: $k;
-}
+  $values: blue red;
+  @each $val in $values {
+    color: $val;
+    @for $i from 2 through 10 {
+      background: $i;
+    }
+  }
+  @for $i from 2 through 10 {
+    color: $i;
+  }
+  @while $k > 0 {
+    color: $k;
+  }
 }
 ```
 
@@ -101,4 +101,26 @@ color: $k;
 
 ```
 @mixin test(){$values: blue red;@each $val in $values{color:$val;@for $i from 2 through 10{background:$i}}@for $i from 2 through 10{color:$i}@while $k > 0{color:$k}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@mixin test() {
+  $values: blue red;
+@each $val   in $values {
+  color  : $val;
+  @for $i   from  2   through    10 {
+   background: $i;
+  }
+}
+@for $i from   2 through 10 {
+  color: $i;
+}
+ @while $k   >   0 {
+  color: $k;
+}
+
+}
+
 ```

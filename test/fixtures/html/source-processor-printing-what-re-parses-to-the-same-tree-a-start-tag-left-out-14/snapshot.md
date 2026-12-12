@@ -7,7 +7,7 @@ open[0,6|1,5] open[6,16|7,15] text[16,17] close[17,28|19,27] text[28,29] end=29
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,29]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,29] name="body" name[1,5] content[6,29] startTag[0,6]
@@ -29,6 +29,12 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 
 ## prints {"mode":"minify","removeImpliedTags":"all"}: code
+
+```
+<body><noframes>x</noframes>y
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 <body><noframes>x</noframes>y

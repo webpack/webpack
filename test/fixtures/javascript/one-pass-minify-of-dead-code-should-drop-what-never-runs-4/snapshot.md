@@ -31,12 +31,12 @@ Program[0,60] sourceType="module"
 
 ```
 try {
-true;
+  true;
 } catch (e) {
-var foo;
-bar();
+  var foo;
+  bar();
 } finally {
-baz();
+  baz();
 }
 ```
 
@@ -50,4 +50,11 @@ try{true}catch(e){var foo;bar()}finally{baz()}
 
 ```
 var foo;baz();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try { true } catch (e) { var foo; bar() } finally { baz() }
+
 ```

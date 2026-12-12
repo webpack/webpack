@@ -22,11 +22,17 @@ Program[0,27] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {if: 1}.if;
+x = { if: 1 }.if;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x={if:1}.if;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { i\u0066: 1 }.i\u0066;
 ```

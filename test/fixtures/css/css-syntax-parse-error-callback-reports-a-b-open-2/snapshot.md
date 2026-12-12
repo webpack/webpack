@@ -24,7 +24,7 @@ error[10,10]:eof-in-string
 
 ```
 a {
-b: "open";
+  b: "open";
 }
 ```
 
@@ -32,4 +32,10 @@ b: "open";
 
 ```
 a{b:"open"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:"open\
 ```

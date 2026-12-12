@@ -41,9 +41,12 @@ Program[0,180] sourceType="module"
 
 ```
 export function test() {
-setTimeout(() => {
-console.warn({}, "Lambda approaching timeout.");
-}, Math.max(context.getRemainingTimeInMillis() - WARN_TIMEOUT_MS, 0));
+  setTimeout(
+    () => {
+      console.warn({}, "Lambda approaching timeout.");
+    },
+    Math.max(context.getRemainingTimeInMillis() - WARN_TIMEOUT_MS, 0)
+  );
 }
 ```
 
@@ -51,4 +54,16 @@ console.warn({}, "Lambda approaching timeout.");
 
 ```
 export function test(){setTimeout(()=>{console.warn({},"Lambda approaching timeout.")},Math.max(context.getRemainingTimeInMillis()-WARN_TIMEOUT_MS,0))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function test() {
+  setTimeout(
+    () => { console.warn({}, 'Lambda approaching timeout.') },
+    Math.max(context.getRemainingTimeInMillis() - WARN_TIMEOUT_MS, 0),
+  );
+}
+
 ```

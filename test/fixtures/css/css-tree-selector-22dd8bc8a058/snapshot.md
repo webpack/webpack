@@ -21,7 +21,7 @@ Stylesheet[0,27]
 
 ```
 :is(var(--test)) {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 var(--test){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(var(--test)){color:red}
 ```

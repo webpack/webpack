@@ -9,7 +9,7 @@ enter:paragraph[0,95] enter:chunk-text[0,94] enter:data[0,94] exit:data[0,94] ex
 ```
 Root[0,1161]
   children[0]: Paragraph[0,95]
-    children: Text[0,94] value="abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc - abc abc abc "
+    children: Text[0,93] value="abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc - abc abc abc"
   children[1]: Heading[96,115] value=2
     children: Text[99,114] value="Supported Rules"
   children[2]: List[116,561]
@@ -64,12 +64,40 @@ Root[0,1161]
       children: Paragraph[924,1035]
         children[0]: Link[924,995] url[939,994]
           children: Text[925,937] value="valid-expect"
-        children[1]: Text[995,1034] value=" -\nensure expect is called correctly."
+        children[1]: Text[995,997] value=" -"
+        children[2]: Text[997,998] value="\n"
+        children[3]: Text[1000,1034] value="ensure expect is called correctly."
   children[5]: Paragraph[1036,1161]
     children: Text[1036,1160] value="She grew up in an isolated village in the 19th century and met her father aged 29. Oh no, why are we in a numbered list now?"
 ```
 
 ## prints {"mode":"beautify"}: code
+
+```
+abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc - abc abc abc
+
+## Supported Rules
+
+- [no-disabled-tests](/packages/eslint-plugin-jest/docs/rules/no-disabled-tests.md) - disallow disabled tests.
+- [no-focused-tests](/packages/eslint-plugin-jest/docs/rules/no-focused-tests.md) - disallow focused tests.
+- [no-identical-title](/packages/eslint-plugin-jest/docs/rules/no-identical-title.md) - disallow identical titles.
+- [valid-expect](/packages/eslint-plugin-jest/docs/rules/valid-expect.md) - ensure expect is called correctly.
+
+## Supported Rules
+
+* [no-disabled-tests](/packages/eslint-plugin-jest/docs/rules/no-disabled-tests.md)
+  - disallow disabled tests.
+* [no-focused-tests](/packages/eslint-plugin-jest/docs/rules/no-focused-tests.md)
+  - disallow focused tests.
+* [no-identical-title](/packages/eslint-plugin-jest/docs/rules/no-identical-title.md)
+  - disallow identical titles.
+* [valid-expect](/packages/eslint-plugin-jest/docs/rules/valid-expect.md) -
+  ensure expect is called correctly.
+
+She grew up in an isolated village in the 19th century and met her father aged 29. Oh no, why are we in a numbered list now?
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc - abc abc abc 
@@ -89,8 +117,9 @@ abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc 
   - disallow focused tests.
 * [no-identical-title](/packages/eslint-plugin-jest/docs/rules/no-identical-title.md)
   - disallow identical titles.
-* [valid-expect](/packages/eslint-plugin-jest/docs/rules/valid-expect.md) \-
-  ensure expect is called correctly\.
+* [valid-expect](/packages/eslint-plugin-jest/docs/rules/valid-expect.md) -
+  ensure expect is called correctly.
 
 She grew up in an isolated village in the 19th century and met her father aged 29. Oh no, why are we in a numbered list now?
+
 ```

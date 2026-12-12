@@ -31,7 +31,7 @@ warning[25,26]:newline-in-string error[34,34]:eof-in-string
 
 ```
 a::before {
-content: 'one
+  content: 'one
  two'; }';
 }
 ```
@@ -41,4 +41,10 @@ content: 'one
 ```
 a:before{content:'one
 two"; }"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"a::before { content: 'one\r\ntwo'; }"
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-OPACITY: 0.1;
+  OPACITY: 0.1;
 }
 ```
 
@@ -27,4 +27,10 @@ OPACITY: 0.1;
 
 ```
 a{opacity:.1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { OPACITY: /*comment*/0.1 }
 ```

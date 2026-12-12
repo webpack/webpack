@@ -29,3 +29,9 @@ a = 0;
 ```
 let a;a=0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; a = 0;
+```

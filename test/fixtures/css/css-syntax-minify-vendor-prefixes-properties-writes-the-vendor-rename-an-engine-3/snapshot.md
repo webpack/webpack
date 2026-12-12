@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 a {
-mask-border: url(x) 30;
+  mask-border: url(x) 30;
 }
 ```
 
@@ -34,4 +34,10 @@ a{mask-border:url(x)30}
 
 ```
 a{-webkit-mask-box-image:url(x) 30;mask-border:url(x) 30}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{mask-border:url(x) 30}
 ```

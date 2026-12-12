@@ -58,3 +58,17 @@ Document[0,322]
 ```
 <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg"><text fill="currentColor" x="0" y="32">uwu</text><text fill="currentcolor" x="0" y="64">owo</text><text fill="red" x="0" y="96">eue</text></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150">
+    <linearGradient id="A">
+        <stop stop-color="ReD" offset="5%"/>
+    </linearGradient>
+    <text x="0" y="32" fill="currentColor">uwu</text>
+    <text x="0" y="64" fill="currentcolor">owo</text>
+    <text x="0" y="96" fill="url(#A)">eue</text>
+</svg>
+
+```

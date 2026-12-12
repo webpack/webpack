@@ -7,7 +7,7 @@ open[0,6|1,5] open[6,13|7,12] open[13,17|14,16] open[17,21|18,20] open[21,25|22,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,56]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -38,4 +38,10 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[21,25]:unexpected-start-
 
 ```
 <ruby><table><tr><td><rt>a</rt><rt>b</table></ruby>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<ruby><table><tr><td><rt>a</rt><rt>b</rt></table></ruby>
 ```

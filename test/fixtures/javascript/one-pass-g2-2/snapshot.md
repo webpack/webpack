@@ -72,22 +72,22 @@ Program[0,197] sourceType="module"
 
 ```
 for (;;) {
-if (x) break;
-let y = foo();
-bar(y);
-bar(y);
+  if (x) break;
+  let y = foo();
+  bar(y);
+  bar(y);
 }
 while (t) {
-if (x(i)) break;
-class C {}
-bar(C);
-bar(C);
+  if (x(i)) break;
+  class C {}
+  bar(C);
+  bar(C);
 }
 for (;;) {
-if (x) q(); else break;
-let y = foo();
-bar(y);
-bar(y);
+  if (x) q(); else break;
+  let y = foo();
+  bar(y);
+  bar(y);
 }
 ```
 
@@ -101,4 +101,29 @@ for(;;){if(x)break;let y=foo();bar(y);bar(y)}while(t){if(x(i))break;class C{}bar
 
 ```
 for(;!x;){let y=foo();bar(y),bar(y)}for(;t&&!x(i);){class C{}bar(C),bar(C)}for(;x;){q();let y=foo();bar(y),bar(y)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (;;) {
+	if (x) break;
+	let y = foo();
+	bar(y);
+	bar(y);
+}
+while (t) {
+	if (x(i)) break;
+	class C {}
+	bar(C);
+	bar(C);
+}
+for (;;) {
+	if (x) q();
+	else break;
+	let y = foo();
+	bar(y);
+	bar(y);
+}
+
 ```

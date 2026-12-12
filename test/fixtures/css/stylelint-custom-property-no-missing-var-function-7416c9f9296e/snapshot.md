@@ -25,9 +25,8 @@ Stylesheet[0,51]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --foo {
-}a {
-top: anchor(--foo bottom);
+@property --foo {}a {
+  top: anchor(--foo bottom);
 }
 ```
 
@@ -35,4 +34,10 @@ top: anchor(--foo bottom);
 
 ```
 @property --foo{}a{top:anchor(--foo bottom)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo {} a { top: anchor(--foo bottom); }
 ```

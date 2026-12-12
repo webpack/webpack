@@ -22,11 +22,17 @@ Stylesheet[0,20]
 
 ```
 a[href="a\\bc"] {
-b: c;
+  b: c;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a[href="a\\bc"]{b:c}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a[href="a\\bc"]{b:c}

@@ -21,7 +21,7 @@ error[8,8]:eof-in-qualified-rule
 
 ```
  {
-y/**/ z;
+  y/**/ z;
 }
 ```
 
@@ -29,4 +29,10 @@ y/**/ z;
 
 ```
 {y/**/ z}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{y/**/ z
 ```

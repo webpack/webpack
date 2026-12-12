@@ -38,7 +38,7 @@ Program[0,48] sourceType="module"
 
 ```
 function f(x, g) {
-return [ {a: {b: 1, c: g()}}.a.b + 1 ];
+  return [{ a: { b: 1, c: g() } }.a.b + 1];
 }
 ```
 
@@ -52,4 +52,10 @@ function f(x,g){return[{a:{b:1,c:g()}}.a.b+1]}
 
 ```
 function f(x,g){return[{b:1,c:g()}.b+1]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[({a:{b:1,c:g()}}).a.b+1]}
 ```

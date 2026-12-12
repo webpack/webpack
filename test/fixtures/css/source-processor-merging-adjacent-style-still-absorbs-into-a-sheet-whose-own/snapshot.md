@@ -25,13 +25,19 @@ Stylesheet[0,44]
 
 ```
 @import url(x.css);a {
-color: red;
+  color: red;
 }b {
-color: #00f;
+  color: #00f;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@import url(x.css);a{color:red}b{color:#00f}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @import url(x.css);a{color:red}b{color:#00f}

@@ -51,3 +51,9 @@ x = function() {}(a());
 ```
 a(),b(),c(),x=void a();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){})(a(),b());(()=>{})(c());x=(function(){})(a())
+```

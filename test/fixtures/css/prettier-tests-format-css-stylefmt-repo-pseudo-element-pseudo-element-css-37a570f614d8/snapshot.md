@@ -29,9 +29,9 @@ Stylesheet[0,51]
 
 ```
 a:after {
-content: "";
+  content: "";
 }a::before {
-content: "";
+  content: "";
 }
 ```
 
@@ -39,4 +39,13 @@ content: "";
 
 ```
 a:after,a:before{content:""}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:after  { content:"" }
+a::before  { content:"" }
+
+
 ```

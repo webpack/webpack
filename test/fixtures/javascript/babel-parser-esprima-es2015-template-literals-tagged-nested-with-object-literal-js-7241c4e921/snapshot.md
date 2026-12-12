@@ -34,3 +34,10 @@ raw`token ${`nested ${`deeply` + {}} blah`}`;
 ```
 raw`token ${`nested ${`deeply`+{}} blah`}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+raw`token ${`nested ${`deeply` + {}} blah`}`
+
+```

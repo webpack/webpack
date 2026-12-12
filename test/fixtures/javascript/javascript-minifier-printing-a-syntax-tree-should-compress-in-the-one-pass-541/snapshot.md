@@ -66,22 +66,22 @@ Program[0,130] sourceType="module"
 
 ```
 for (;;) if (1) {
-var x = 1;
-y(x);
+  var x = 1;
+  y(x);
 } else {
-var z;
+  var z;
 }
 for (;;) if (1) {
-let q = f();
-y(q, q);
+  let q = f();
+  y(q, q);
 } else {
-var w;
+  var w;
 }
 for (;;) if (1) {} else {
-var u;
+  var u;
 }
 for (;;) if (1) a(); else {
-var t;
+  var t;
 }
 ```
 
@@ -95,4 +95,10 @@ for(;;)if(1){var x=1;y(x)}else{var z}for(;;)if(1){let q=f();y(q,q)}else{var w}fo
 
 ```
 for(;;){var x=1;y(x);var z}for(;;){{let e=f();y(e,e)}var w}for(;;){var u}for(;;){a();var t}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;;)if(1){var x=1;y(x)}else{var z}for(;;)if(1){let q=f();y(q,q)}else{var w}for(;;)if(1){}else{var u}for(;;)if(1)a();else{var t}
 ```

@@ -410,58 +410,79 @@ Program[0,1948] sourceType="module"
 var log = [];
 var count = 2;
 function make(tag, value) {
-log.push(tag);
-return {value: value};
+  log.push(tag);
+  return { value: value };
 }
 function pure(a, b) {
-return [ a, b ];
+  return [a, b];
 }
-var Widget = ({size = 1, label}) => pure(make("w", size), {label: label, half: size / 2});
+var Widget =
+  ({ size = 1, label }) => pure(
+    make("w", size),
+    { label: label, half: size / 2 }
+  );
 Widget({});
-(function() {
-return pure(make("r1"), make("r2"));
-})();
-(function() {
-for (var i = 0; i < 2; i++) make("loop");
-if (count) return pure(make("r3"), make("r4"));
-})();
-(function(flag) {
-if (flag) return pure(make("c1"), make("c2"));
-return make("c3");
-})(count);
+(
+  function() {
+    return pure(make("r1"), make("r2"));
+  }
+)();
+(
+  function() {
+    for (var i = 0; i < 2; i++) make("loop");
+    if (count) return pure(make("r3"), make("r4"));
+  }
+)();
+(
+  function(flag) {
+    if (flag) return pure(make("c1"), make("c2"));
+    return make("c3");
+  }
+)(count);
 (() => pure(make("a1"), make("a2")))();
-(({size}) => pure(make("a3"), size))({size: make("a4")});
-(() => pure({x: make("o")}))();
-(({size}) => [ size ])({size: make("b")});
+(({ size }) => pure(make("a3"), size))({ size: make("a4") });
+(() => pure({ x: make("o") }))();
+(({ size }) => [size])({ size: make("b") });
 (value => pure(pure(make("d1"), make("d2"))))(make("d0"));
-(function(flag) {
-if (flag) return pure(pure(make("d3"), make("d4")));
-return make("d5");
-})(count);
+(
+  function(flag) {
+    if (flag) return pure(pure(make("d3"), make("d4")));
+    return make("d5");
+  }
+)(count);
 pure(pure(make("n1"), make("n2")), make("n3"));
 pure(pure(make("s1"), make("s2")));
-pure([ pure(make("e1")) ]);
+pure([pure(make("e1"))]);
 pure(pure(make("e2"), make("e3")), ...log);
 (async () => pure(make("async")))();
-(function*() {
-return pure(make("generator"));
-})().next();
-(function() {
-return pure(arguments[0]("arguments"));
-})(make);
+(
+  function*() {
+    return pure(make("generator"));
+  }
+)()
+  .next();
+(
+  function() {
+    return pure(arguments[0]("arguments"));
+  }
+)(make);
 count = 2;
-(function self() {
-return (count-- && self()).value, pure(make("self"));
-})();
+(
+  function self() {
+    return (count-- && self()).value, pure(make("self"));
+  }
+)();
 var saved;
-(function() {
-eval("saved = arguments.callee");
-return pure(make("eval"));
-})();
+(
+  function() {
+    eval("saved = arguments.callee");
+    return pure(make("eval"));
+  }
+)();
 var read = tag => pure(make(tag));
 var kept = read("kept");
 function declared(tag, other) {
-return pure(make(tag), other);
+  return pure(make(tag), other);
 }
 declared("declared", 1);
 console.log(log.join(), kept.length, saved().length);
@@ -483,4 +504,74 @@ var log=[],count=2,saved;function make(e,a){log.push(e);return{value:a}}function
 
 ```
 var log=[],count=2,saved;function make(tag,value){log.push(tag);return{value:value}}function pure(a,b){return[a,b]}var Widget=({size=1,label})=>pure(make("w",size),{label:label,half:size/2});Widget({}),pure(make("r1"),make("r2")),function(){for(var i=0;i<2;i++)make("loop");if(count)return make("r3"),make("r4")}(),function(flag){return flag?(make("c1"),make("c2")):make("c3")}(count),pure(make("a1"),make("a2")),(({size})=>make("a3"))({size:make("a4")}),pure({x:make("o")}),(({size})=>{})({size:make("b")}),(()=>(make("d1"),make("d2")))(make("d0")),function(flag){return flag?(make("d3"),make("d4")):make("d5")}(count),make("n1"),make("n2"),make("n3"),make("s1"),make("s2"),make("e1"),[(make("e2"),make("e3")),...log],(async()=>pure(make("async")))(),function*(){return pure(make("generator"))}().next(),function(){return pure(arguments[0]("arguments"))}(make),count=2,function self(){return(count--&&self()).value,pure(make("self"))}(),function(){return eval("saved = arguments.callee"),pure(make("eval"))}();var read=tag=>pure(make(tag)),kept=read("kept");function declared(tag,other){return pure(make(tag),other)}declared("declared",1),console.log(log.join(),kept.length,saved().length);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+var count = 2;
+function make(tag, value) {
+	log.push(tag);
+	return { value: value };
+}
+function pure(a, b) {
+	return [a, b];
+}
+var Widget = ({ size = 1, label }) =>
+	/*#__PURE__*/ pure(make("w", size), { label: label, half: size / 2 });
+Widget({});
+(function () {
+	return /*#__PURE__*/ pure(make("r1"), make("r2"));
+})();
+(function () {
+	for (var i = 0; i < 2; i++) make("loop");
+	if (count) return /*#__PURE__*/ pure(make("r3"), make("r4"));
+})();
+(function (flag) {
+	if (flag) return /*#__PURE__*/ pure(make("c1"), make("c2"));
+	return make("c3");
+})(count);
+(() => /*#__PURE__*/ pure(make("a1"), make("a2")))();
+(({ size }) => /*#__PURE__*/ pure(make("a3"), size))({ size: make("a4") });
+(() => /*#__PURE__*/ pure({ x: make("o") }))();
+(({ size }) => [size])({ size: make("b") });
+((value) => /*#__PURE__*/ pure(/*#__PURE__*/ pure(make("d1"), make("d2"))))(
+	make("d0")
+);
+(function (flag) {
+	if (flag) return /*#__PURE__*/ pure(/*#__PURE__*/ pure(make("d3"), make("d4")));
+	return make("d5");
+})(count);
+/*#__PURE__*/ pure(/*#__PURE__*/ pure(make("n1"), make("n2")), make("n3"));
+/*#__PURE__*/ pure(/*#__PURE__*/ pure(make("s1"), make("s2")));
+/*#__PURE__*/ pure([/*#__PURE__*/ pure(make("e1"))]);
+/*#__PURE__*/ pure(
+	/*#__PURE__*/ pure(make("e2"), make("e3")),
+	...log
+);
+(async () => /*#__PURE__*/ pure(make("async")))();
+(function* () {
+	return /*#__PURE__*/ pure(make("generator"));
+})().next();
+(function () {
+	return /*#__PURE__*/ pure(arguments[0]("arguments"));
+})(make);
+count = 2;
+(function self() {
+	return (count-- && self()).value, /*#__PURE__*/ pure(make("self"));
+})();
+var saved;
+(function () {
+	eval("saved = arguments.callee");
+	return /*#__PURE__*/ pure(make("eval"));
+})();
+var read = (tag) => /*#__PURE__*/ pure(make(tag));
+var kept = read("kept");
+function declared(tag, other) {
+	return /*#__PURE__*/ pure(make(tag), other);
+}
+declared("declared", 1);
+console.log(log.join(), kept.length, saved().length);
+
 ```

@@ -21,11 +21,17 @@ warning[6,7]:unexpected-right-curly-bracket
 
 ```
  {
-y/**/;
+  y/**/;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+{y/**/}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 {y/**/}

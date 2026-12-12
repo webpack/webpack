@@ -20,13 +20,18 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-@CHARSET "utf-8" {
-}a {
-b: c;
+@CHARSET "utf-8" {}a {
+  b: c;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@CHARSET "utf-8"{}a{b:c}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @CHARSET "utf-8"{}a{b:c}

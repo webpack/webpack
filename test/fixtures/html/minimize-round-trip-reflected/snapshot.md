@@ -7,7 +7,7 @@ attr[8,11|13,18|12,13|18,19]" open[0,20|1,7] text[20,21] close[21,30|23,29] text
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,560]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -77,10 +77,16 @@ warning[0,20]:expected-doctype-but-got-start-tag
 <output for="a   b">t</output>
 <link rel="  stylesheet  " sizes="  16x16   32x32  " href="s.css">
 <link rel="preload" as="script" blocking="  render  " href="p.js">
-<div part="  a   b  " itemscope="itemscope" headingreset="headingreset" headingoffset="  02  " tabindex=" -01 ">t</div>
+<div
+  part="  a   b  " itemscope="itemscope" headingreset="headingreset"
+  headingoffset="  02  " tabindex=" -01 "
+>t</div>
 <table><tr><th id="h">h</th><td headers="  h   h2  ">t</td></tr></table>
 <ol><li value=" +5 ">t</li></ol>
-<img src="a.png" hspace=" 04 " vspace="  0 " longdesc="  d.html " lowsrc=" l.png " alt="t">
+<img
+  src="a.png" hspace=" 04 " vspace="  0 " longdesc="  d.html " lowsrc=" l.png "
+  alt="t"
+>
 <object codebase="  c/ " data=" o.bin " width=" 08 " hspace=" 02 "></object>
 
 ```
@@ -96,5 +102,19 @@ warning[0,20]:expected-doctype-but-got-start-tag
 <ol><li value=5>t</ol>
 <img src=a.png hspace=4 vspace=0 longdesc=d.html lowsrc=l.png alt=t>
 <object codebase=c/ data=o.bin width=8 hspace=2></object>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<output for="a   b">t</output>
+<link rel="  stylesheet  " sizes="  16x16   32x32  " href="s.css">
+<link rel="preload" as="script" blocking="  render  " href="p.js">
+<div part="  a   b  " itemscope="itemscope" headingreset="headingreset" headingoffset="  02  " tabindex=" -01 ">t</div>
+<table><tr><th id="h">h</th><td headers="  h   h2  ">t</td></tr></table>
+<ol><li value=" +5 ">t</li></ol>
+<img src="a.png" hspace=" 04 " vspace="  0 " longdesc="  d.html " lowsrc=" l.png " alt="t">
+<object codebase="  c/ " data=" o.bin " width=" 08 " hspace=" 02 "></object>
 
 ```

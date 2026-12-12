@@ -22,8 +22,8 @@ Program[0,34] sourceType="module"
 
 ```
 function x() {
-let x;
-/wow/;
+  let x;
+  /wow/;
 }
 ```
 
@@ -31,4 +31,14 @@ let x;
 
 ```
 function x(){let x;/wow/}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function x() {
+  let x
+  /wow/;
+}
+
 ```

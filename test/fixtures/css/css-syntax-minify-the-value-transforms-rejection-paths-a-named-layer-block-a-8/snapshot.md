@@ -60,25 +60,25 @@ Stylesheet[0,129]
 
 ```
 @layer a.b {
-.p {
-c: 1;
-}
-.chk {
-cursor: not-allowed;
-opacity: .2;
-}
+  .p {
+    c: 1;
+  }
+  .chk {
+    cursor: not-allowed;
+    opacity: .2;
+  }
 }@layer a.b.c {
-.q {
-c: 2;
-}
+  .q {
+    c: 2;
+  }
 }@layer a.b {
-.rad {
-cursor: not-allowed;
-opacity: .2;
-}
-.r {
-c: 3;
-}
+  .rad {
+    cursor: not-allowed;
+    opacity: .2;
+  }
+  .r {
+    c: 3;
+  }
 }
 ```
 
@@ -86,4 +86,10 @@ c: 3;
 
 ```
 @layer a.b{.p{c:1}.chk,.rad{cursor:not-allowed;opacity:.2}.r{c:3}}@layer a.b.c{.q{c:2}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer a.b{.p{c:1}.chk{cursor:not-allowed;opacity:.2}}@layer a.b.c{.q{c:2}}@layer a.b{.rad{cursor:not-allowed;opacity:.2}.r{c:3}}
 ```

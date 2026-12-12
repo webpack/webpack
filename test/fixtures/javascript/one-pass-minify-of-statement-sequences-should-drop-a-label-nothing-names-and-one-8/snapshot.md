@@ -35,3 +35,9 @@ U:console.log("unused");
 ```
 console.log("unused");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+U:console.log("unused")
+```

@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] open[21,27|22,26] open[27,34|2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,89]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[15,89] name="html" name[16,20] content[21,82] startTag[15,21] endTag[82,89]
     childNodes[0]: Element[21,43] name="head" name[22,26] content[27,43] startTag[21,27]
@@ -37,6 +37,12 @@ Document[0,0]
 <!doctype html><title>t</title><ul><li>a</ul>
 ```
 
+## prints {"mode":"minify","removeImpliedTags":"smart"}: code
+
+```
+<!doctype html><head><title>t</title></head><body><ul><li>a</ul></body></html>
+```
+
 ## prints {"mode":"minify","removeImpliedTags":false}: code
 
 ```
@@ -47,10 +53,4 @@ Document[0,0]
 
 ```
 <!doctype html><title>t</title><ul><li>a</ul>
-```
-
-## prints {"mode":"minify","removeImpliedTags":"smart"}: code
-
-```
-<!doctype html><head><title>t</title></head><body><ul><li>a</ul></body></html>
 ```

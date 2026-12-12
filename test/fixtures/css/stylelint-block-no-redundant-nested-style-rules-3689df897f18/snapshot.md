@@ -22,7 +22,12 @@ Stylesheet[0,16]
 
 ```
 a {
-&:hover {
+  &:hover {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:hover {} }
 ```

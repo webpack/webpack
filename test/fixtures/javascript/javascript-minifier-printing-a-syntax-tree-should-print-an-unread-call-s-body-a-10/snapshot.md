@@ -37,10 +37,10 @@ Program[0,67] sourceType="module"
 
 ```
 function f() {
-function g(s) {
-return s[0];
-}
-return g`x`;
+  function g(s) {
+    return s[0];
+  }
+  return g`x`;
 }
 console.log(f());
 ```
@@ -55,4 +55,10 @@ function f(){function g(s){return s[0]}return g`x`}console.log(f());
 
 ```
 function f(){return(function(n){return n[0]})`x`}console.log(f());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){function g(s){return s[0]}return g`x`}console.log(f())
 ```

@@ -58,12 +58,39 @@ Program[0,249] sourceType="module"
 
 ```
 import { createSelector } from "reselect";
-const foo = createSelector(getIds, getObjects, (ids, objects) => ids.map(id => objects[id]));
-const bar = createSelector([ getIds, getObjects ], (ids, objects) => ids.map(id => objects[id]));
+const foo =
+  createSelector(
+    getIds,
+    getObjects,
+    (ids, objects) => ids.map(id => objects[id])
+  );
+const bar =
+  createSelector(
+    [getIds, getObjects],
+    (ids, objects) => ids.map(id => objects[id])
+  );
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 import{createSelector}from"reselect";const foo=createSelector(getIds,getObjects,(ids,objects)=>ids.map(id=>objects[id]));const bar=createSelector([getIds,getObjects],(ids,objects)=>ids.map(id=>objects[id]));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import { createSelector } from 'reselect';
+
+const foo = createSelector(
+  getIds,
+  getObjects,
+  (ids, objects) => ids.map(id => objects[id])
+);
+
+const bar = createSelector(
+  [getIds, getObjects],
+  (ids, objects) => ids.map(id => objects[id])
+);
+
 ```

@@ -37,13 +37,15 @@ Program[0,64] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-function f() {
-return [ g(1), g(2) ];
-}
-class K {}
-it(() => f());
-})();
+(
+  () => {
+    function f() {
+      return [g(1), g(2)];
+    }
+    class K {}
+    it(() => f());
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -62,4 +64,10 @@ it(()=>[g(1),g(2)]);
 
 ```
 it(()=>[g(1),g(2)]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{function f(){return [g(1),g(2)]} class K{} it(()=>f())})()
 ```

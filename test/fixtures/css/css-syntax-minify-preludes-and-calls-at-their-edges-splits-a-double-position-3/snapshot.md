@@ -27,7 +27,7 @@ Stylesheet[0,50]
 
 ```
 a {
-background: linear-gradient(red 0 10%,blue 100%);
+  background: linear-gradient(red 0 10%,blue 100%);
 }
 ```
 
@@ -41,4 +41,10 @@ a{background:linear-gradient(red 0 10%,blue)}
 
 ```
 a{background:linear-gradient(red 0,red 10%,blue)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:linear-gradient(red 0 10%,blue 100%)}
 ```

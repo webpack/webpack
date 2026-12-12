@@ -31,11 +31,17 @@ Program[0,45] sourceType="module"
 ```
 obj.class;
 obj.enum;
-({if: 1, default: 2});
+({ if: 1, default: 2 });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 obj.class;obj.enum;({if:1,default:2});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+obj.class; obj.enum; ({ if: 1, default: 2 });
 ```

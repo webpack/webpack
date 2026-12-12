@@ -32,19 +32,25 @@ Stylesheet[0,45]
 
 ```
 @media x {
-a {
-top: 0;
-}
+  a {
+    top: 0;
+  }
 }i {
-left: 0;
+  left: 0;
 }@media x {
-b {
-top: 0;
-}
+  b {
+    top: 0;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@media x{a{top:0}}i{left:0}@media x{b{top:0}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media x{a{top:0}}i{left:0}@media x{b{top:0}}

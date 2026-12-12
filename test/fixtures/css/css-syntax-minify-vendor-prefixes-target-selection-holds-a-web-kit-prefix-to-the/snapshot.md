@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 a {
-font-kerning: normal;
+  font-kerning: normal;
 }
 ```
 
@@ -47,6 +47,12 @@ a{font-kerning:normal}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["safari 9.1"]}}: code
+
+```
+a{font-kerning:normal}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-kerning:normal}

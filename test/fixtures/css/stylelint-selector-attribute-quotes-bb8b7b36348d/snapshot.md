@@ -19,6 +19,11 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-[title=flower] {
-}
+[title=flower] {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[title=flower] { }
 ```

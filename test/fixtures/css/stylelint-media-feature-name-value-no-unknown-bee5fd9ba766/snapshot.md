@@ -21,6 +21,5 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (inverted-colors: inverted) {
-}
+@media (inverted-colors: inverted) {}
 ```

@@ -36,3 +36,9 @@ Boolean(obj),new Boolean(f());
 ```
 obj,f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Boolean(obj),new Boolean(f())
+```

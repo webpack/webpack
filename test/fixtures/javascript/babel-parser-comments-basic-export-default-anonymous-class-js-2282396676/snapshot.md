@@ -21,7 +21,7 @@ Program[0,122] sourceType="module"
 
 ```
 export default class {
-method1() {}
+  method1() {}
 }
 ```
 
@@ -29,4 +29,20 @@ method1() {}
 
 ```
 export default class{method1(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/**
+ * this is anonymous class.
+ */
+export default class {
+    /**
+     * this is method1.
+     */
+    method1(){
+    }
+}
+
 ```

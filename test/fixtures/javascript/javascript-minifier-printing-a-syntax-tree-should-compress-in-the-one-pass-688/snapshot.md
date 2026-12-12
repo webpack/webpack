@@ -49,7 +49,7 @@ Program[0,107] sourceType="module"
 ```
 Reflect.defineProperty(Array.prototype, "concat", d);
 Reflect.set(Math, "abs", f);
-x = [ [ 1 ].concat(2), Math.abs(-1) ];
+x = [[1].concat(2), Math.abs(-1)];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -62,4 +62,10 @@ Reflect.defineProperty(Array.prototype,"concat",d);Reflect.set(Math,"abs",f);x=[
 
 ```
 Reflect.defineProperty(Array.prototype,"concat",d),Reflect.set(Math,"abs",f),x=[[1].concat(2),Math.abs(-1)];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Reflect.defineProperty(Array.prototype,"concat",d);Reflect.set(Math,"abs",f);x=[[1].concat(2),Math.abs(-1)]
 ```

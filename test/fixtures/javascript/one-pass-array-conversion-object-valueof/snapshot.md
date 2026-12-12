@@ -63,11 +63,12 @@ Program[0,296] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.prototype.valueOf = function() {
-return 7;
-};
+Object.prototype.valueOf =
+  function() {
+    return 7;
+  };
 function convert(flag) {
-return [ +[ flag === 1, null ], -[ flag === 1, null ], +[ 0, ...[ flag === 1 ], 1 ] ];
+  return [+[flag === 1, null], -[flag === 1, null], +[0, ...[flag === 1], 1]];
 }
 console.log(JSON.stringify(convert(1)));
 ```
@@ -94,4 +95,21 @@ Object.prototype.valueOf=function(){return 7};function convert(n){return[+[n===1
 
 ```
 Object.prototype.valueOf=function(){return 7};function convert(flag){return[+[flag===1,null],-[flag===1,null],+[0,flag===1,1]]}console.log(JSON.stringify(convert(1)));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.prototype.valueOf = function () {
+	return 7;
+};
+/**
+ * @param {number} flag an opaque value
+ * @returns {number[]} the numeric conversions
+ */
+function convert(flag) {
+	return [+[flag === 1, null], -[flag === 1, null], +[0, ...[flag === 1], 1]];
+}
+console.log(JSON.stringify(convert(1)));
+
 ```

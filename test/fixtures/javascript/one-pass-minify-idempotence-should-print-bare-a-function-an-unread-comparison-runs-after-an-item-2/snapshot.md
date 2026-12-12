@@ -26,13 +26,22 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x, !!(1 == function() {
-g();
-}());
+x,
+!!(
+    1 == function() {
+      g();
+    }()
+  );
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x,!!(1==function(){g()}());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x,!!(1==function(){g()}())
 ```

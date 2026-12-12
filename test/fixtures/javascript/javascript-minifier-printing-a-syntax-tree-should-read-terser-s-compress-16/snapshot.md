@@ -23,7 +23,7 @@ Program[0,19] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-g({DEBUG: DEBUG, VERSION: VERSION});
+g({ DEBUG: DEBUG, VERSION: VERSION });
 ```
 
 ## prints {"mode":"minify"}: code
@@ -36,4 +36,10 @@ g({DEBUG:DEBUG,VERSION:VERSION});
 
 ```
 g({DEBUG:!1,VERSION:"1.2"});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+g({DEBUG,VERSION});
 ```

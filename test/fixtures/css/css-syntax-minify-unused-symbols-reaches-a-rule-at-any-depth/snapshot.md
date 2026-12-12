@@ -24,10 +24,10 @@ Stylesheet[0,31]
 
 ```
 .a {
-color: red;
-.gone {
-color: blue;
-}
+  color: red;
+  .gone {
+    color: blue;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ color: blue;
 
 ```
 .a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red;.gone{color:blue}}
 ```

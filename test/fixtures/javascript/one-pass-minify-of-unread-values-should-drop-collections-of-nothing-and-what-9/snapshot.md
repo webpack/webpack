@@ -33,3 +33,9 @@ new Set(null,f());
 ```
 f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new Set(null,f())
+```

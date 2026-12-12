@@ -60,3 +60,17 @@ Document[0,421]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10 50l20 30-10-50" id="test0"/><path d="M10 50l20 30-10-50" id="test1" stroke="red"/><path d="M10 50l20 30-10-50" id="test2" stroke="blue"/><path d="M10 50l20 30-10-50" id="test3"/><path d="M10 50l20 30-10-50" id="test4" stroke="blue"/><path d="M10 50l20 30-10-50" id="test1" stroke="red" fill="green"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <path id="test0" d="M 10,50 l 20,30 L 20,30"/>
+    <path id="test1" stroke="red" d="M 10,50 l 20,30 L 20,30"/>
+    <path id="test2" stroke="blue" d="M 10,50 l 20,30 L 20,30"/>
+    <path id="test3" d="M 10,50 l 20,30 L 20,30"/>
+    <path id="test4" stroke="blue" d="M 10,50 l 20,30 L 20,30"/>
+    <path id="test1" stroke="red" fill="green" d="M 10,50 l 20,30 L 20,30"/>
+</svg>
+
+```

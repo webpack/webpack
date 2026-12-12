@@ -30,11 +30,19 @@ Program[0,84] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {foo, bar: bazAndSomething, quxIsLong} = someBigFunctionName("foo")("bar");
+const { foo, bar: bazAndSomething, quxIsLong } =
+  someBigFunctionName("foo")("bar");
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const{foo,bar:bazAndSomething,quxIsLong}=someBigFunctionName("foo")("bar");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const { foo, bar: bazAndSomething, quxIsLong } = someBigFunctionName("foo")("bar");
+
 ```

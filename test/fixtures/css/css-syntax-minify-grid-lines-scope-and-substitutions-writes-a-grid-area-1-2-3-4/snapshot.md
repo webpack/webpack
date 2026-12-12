@@ -27,8 +27,8 @@ Stylesheet[0,42]
 
 ```
 .a {
-grid-area: 1/2/3/4;
-grid-column-end: auto;
+  grid-area: 1/2/3/4;
+  grid-column-end: auto;
 }
 ```
 
@@ -42,4 +42,10 @@ grid-column-end: auto;
 
 ```
 .a{grid-area:1/2/3}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{grid-area:1/2/3/4;grid-column-end:auto}
 ```

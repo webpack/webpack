@@ -29,7 +29,7 @@ error[40,40]:eof-in-qualified-rule
 
 ```
 a {
-grid-template-rows: 40px 4fr 0px;
+  grid-template-rows: 40px 4fr 0px;
 }
 ```
 
@@ -37,4 +37,10 @@ grid-template-rows: 40px 4fr 0px;
 
 ```
 a{grid-template-rows:40px 4fr 0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-template-rows: 40px 4fr 0px; };
 ```

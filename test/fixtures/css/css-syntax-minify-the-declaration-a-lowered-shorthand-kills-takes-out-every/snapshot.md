@@ -24,9 +24,9 @@ Stylesheet[0,82]
 
 ```
 a {
-text-decoration: overline;
-text-decoration: blink;
-text-decoration: underline dotted;
+  text-decoration: overline;
+  text-decoration: blink;
+  text-decoration: underline dotted;
 }
 ```
 
@@ -40,4 +40,10 @@ a{text-decoration:overline;text-decoration:blink;text-decoration:underline dotte
 
 ```
 a{text-decoration:underline;text-decoration-style:dotted}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:overline;text-decoration:blink;text-decoration:underline dotted}
 ```

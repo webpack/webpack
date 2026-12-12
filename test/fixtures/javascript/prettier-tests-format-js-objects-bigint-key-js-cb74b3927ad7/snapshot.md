@@ -36,13 +36,22 @@ Program[0,45] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = {1: ""};
-a = {1() {}};
-a = {get 1() {}};
+a = { 1: "" };
+a = { 1() {} };
+a = { get 1() {} };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 a={1:""};a={1(){}};a={get 1(){}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a = {1n: ""}
+a = {1n() {}}
+a = {get 1n() {}}
+
 ```

@@ -67,3 +67,9 @@ Math.abs(Math.random());Math.abs(-NaN);Math.min(0,-Infinity,NaN);Math.abs(-1n);x
 ```
 Math.abs(-1n),x=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Math.abs(Math.random());Math.abs(-NaN);Math.min(0,-Infinity,NaN);Math.abs(-1n);x=1
+```

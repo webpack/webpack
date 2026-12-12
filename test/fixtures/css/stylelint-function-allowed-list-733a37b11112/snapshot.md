@@ -25,8 +25,8 @@ Stylesheet[0,41]
 
 ```
 a {
-width: 10px;
-width: min(50%, 10px);
+  width: 10px;
+  width: min(50%, 10px);
 }
 ```
 
@@ -34,4 +34,10 @@ width: min(50%, 10px);
 
 ```
 a{width:10px;width:min(50%,10px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: 10px; width: min(50%, 10px); }
 ```

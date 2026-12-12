@@ -69,17 +69,19 @@ Program[0,276] sourceType="module"
 ```
 "use strict";
 function unusedHelper(a, b) {
-return a + b;
+  return a + b;
 }
-sink(function outer() {
-let list = [ 1, 2, 3 ].map(value => value + 1);
-if (list.length > 0) {
-console.log(list);
-} else {
-console.log("empty");
-}
-return list;
-});
+sink(
+  function outer() {
+    let list = [1, 2, 3].map(value => value + 1);
+    if (list.length > 0) {
+      console.log(list);
+    } else {
+      console.log("empty");
+    }
+    return list;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -125,4 +127,20 @@ return list;
 
 ```
 "use strict";function unusedHelper(e,l){return e+l}sink(function(){let e=[1,2,3].map(value=>value+1);return e.length>0?console.log(e):console.log("empty"),e});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+/*! @license MIT - keep me */
+// a line comment
+"use strict";
+function unusedHelper(a, b) { return a + b; }
+sink(function outer() {
+	let list = [1, 2, 3].map((value) => value + 1);
+	if (list.length > 0) { console.log(list); } else { console.log("empty"); }
+	return list;
+});
+
 ```

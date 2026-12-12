@@ -44,13 +44,13 @@ Program[0,94] sourceType="module"
 
 ```
 class C {
-static {
-const {a} = this.foo;
-if (this.bar) {
-const b = a + 1;
-this.baz(b);
-}
-}
+  static {
+    const { a } = this.foo;
+    if (this.bar) {
+      const b = a + 1;
+      this.baz(b);
+    }
+  }
 }
 ```
 
@@ -58,4 +58,10 @@ this.baz(b);
 
 ```
 class C{static{const{a}=this.foo;if(this.bar){const b=a+1;this.baz(b)}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { static { const { a } = this.foo; if (this.bar) { const b = a + 1; this.baz(b); } } }
 ```

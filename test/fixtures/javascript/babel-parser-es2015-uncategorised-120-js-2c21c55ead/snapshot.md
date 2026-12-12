@@ -22,7 +22,7 @@ Program[0,28] sourceType="module"
 
 ```
 class A {
-static set(v) {}
+  static set(v) {}
 }
 ```
 
@@ -30,4 +30,10 @@ static set(v) {}
 
 ```
 class A{static set(v){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static set(v) {};}
 ```

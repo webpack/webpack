@@ -28,10 +28,10 @@ Stylesheet[0,143]
 
 ```
 a {
-transition-delay: 500ms;
-transition-duration: 250ms;
-transition-timing-function: ease-in-out;
-transition-property: transform, visibility;
+  transition-delay: 500ms;
+  transition-duration: 250ms;
+  transition-timing-function: ease-in-out;
+  transition-property: transform, visibility;
 }
 ```
 
@@ -39,4 +39,10 @@ transition-property: transform, visibility;
 
 ```
 a{transition-delay:.5s;transition-duration:.25s;transition-timing-function:ease-in-out;transition-property:transform,visibility}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-delay: 500ms; transition-duration: 250ms; transition-timing-function: ease-in-out; transition-property: transform, visibility; }
 ```

@@ -21,9 +21,9 @@ Stylesheet[0,34]
 
 ```
 @media screen {
-a {
-user-select: none;
-}
+  a {
+    user-select: none;
+  }
 }
 ```
 
@@ -37,4 +37,10 @@ user-select: none;
 
 ```
 @media screen{a{-webkit-user-select:none;user-select:none}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen{a{user-select:none}}
 ```

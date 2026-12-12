@@ -21,9 +21,9 @@ Stylesheet[0,40]
 
 ```
 a {
-@starting-style {
-padding: auto;
-}
+  @starting-style {
+    padding: auto;
+  }
 }
 ```
 
@@ -31,4 +31,10 @@ padding: auto;
 
 ```
 a{@starting-style{padding:auto}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @starting-style { padding: auto; } }
 ```

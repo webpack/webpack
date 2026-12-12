@@ -22,11 +22,17 @@ Stylesheet[0,19]
 
 ```
 :is(,.b) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:is(,.b){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :is(,.b){color:red}

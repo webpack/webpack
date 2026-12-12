@@ -22,7 +22,7 @@ Stylesheet[0,26]
 
 ```
 a {
-color: green !--bar;
+  color: green !--bar;
 }
 ```
 
@@ -30,4 +30,10 @@ color: green !--bar;
 
 ```
 a{color:green!--bar}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: green !--bar; }
 ```

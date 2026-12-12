@@ -28,10 +28,8 @@ Stylesheet[0,62]
 
 ```
 @keyframes foo {
-entry-crossing 0% {
-}
-entry-crossing 100% {
-}
+  entry-crossing 0% {}
+  entry-crossing 100% {}
 }
 ```
 
@@ -39,4 +37,10 @@ entry-crossing 100% {
 
 ```
 @keyframes foo{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo { entry-crossing 0% {} entry-crossing 100% {} }
 ```

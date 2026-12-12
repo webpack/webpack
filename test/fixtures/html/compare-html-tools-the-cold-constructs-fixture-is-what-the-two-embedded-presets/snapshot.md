@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] attr[22,26|28,30|27,28|30,31]" open[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,1916]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,1916] name="html" name[17,21] content[32,1909] startTag[16,32] endTag[1909,1916]
     attributes: Attribute[22,31] name="lang" value="en" name[22,26] value[28,30]
@@ -197,7 +197,10 @@ Document[0,0]
 </head>
 <body>
 <search><form><fieldset><legend>Legend</legend>
-	<label>Number <input name=n inputmode=numeric enterkeyhint=done autocapitalize=none spellcheck=false writingsuggestions=false list=opts></label>
+	<label>Number <input
+  name=n inputmode=numeric enterkeyhint=done autocapitalize=none
+  spellcheck=false writingsuggestions=false list=opts
+></label>
 	<datalist id=opts><option value=a></option><option value=b></option></datalist>
 	<select><optgroup label=g><option>x</option></optgroup></select>
 	<output name=o for=n>0</output>
@@ -208,7 +211,10 @@ Document[0,0]
 <div id=p popover=auto>popped</div>
 <dialog open><p>dialog</p></dialog>
 <details open><summary>Summary</summary><p>body</p></details>
-<picture><source srcset="a.avif" type="image/avif"><img src=a.png alt="" loading=lazy decoding=async fetchpriority=low referrerpolicy=no-referrer></picture>
+<picture><source srcset="a.avif" type="image/avif"><img
+  src=a.png alt="" loading=lazy decoding=async fetchpriority=low
+  referrerpolicy=no-referrer
+></picture>
 <p><bdi>עברית</bdi> <bdo dir=rtl>rtl</bdo> long<wbr>word <ruby>漢<rt>kan</rt></ruby></p>
 <p draggable=true translate=no accesskey=k contenteditable=true inert>attributes</p>
 <table><caption>Caption</caption><colgroup><col span=2></colgroup><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody><tfoot><tr><td>3</td><td>4</td></tr></tfoot></table>
@@ -250,4 +256,39 @@ Document[0,0]
 <script type=speculationrules>{ "prerender" : [ { "where" : { "href_matches" : "/x" } } ] }</script>
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Cold constructs</title>
+<style>.a{color:red;.b{color:blue}}.c{color:light-dark(#fff,#000)}@layer x{.d{top:0}}@layer x{.e{top:0}}.f{text-decoration:underline;text-decoration:underline dotted}.g{inset:1px 2px}.h{>.i{top:0}}</style>
+</head>
+<body>
+<search><form><fieldset><legend>Legend</legend>
+	<label>Number <input name=n inputmode=numeric enterkeyhint=done autocapitalize=none spellcheck=false writingsuggestions=false list=opts></label>
+	<datalist id=opts><option value=a><option value=b></datalist>
+	<select><optgroup label=g><option>x</option></optgroup></select>
+	<output name=o for=n>0</output>
+	<progress value=1 max=2></progress><meter value=1 min=0 max=2></meter>
+</fieldset></form></search>
+<hgroup><h1>Title</h1><p>Subhead</p></hgroup>
+<menu><li><button popovertarget=p popovertargetaction=toggle>open</button></li></menu>
+<div id=p popover=auto>popped</div>
+<dialog open><p>dialog</p></dialog>
+<details open><summary>Summary</summary><p>body</p></details>
+<picture><source srcset="a.avif" type="image/avif"><img src=a.png alt="" loading=lazy decoding=async fetchpriority=low referrerpolicy=no-referrer></picture>
+<p><bdi>עברית</bdi> <bdo dir=rtl>rtl</bdo> long<wbr>word <ruby>漢<rt>kan</rt></ruby></p>
+<p draggable=true translate=no accesskey=k contenteditable=true inert>attributes</p>
+<table><caption>Caption</caption><colgroup><col span=2></colgroup><thead><tr><th>a<th>b<tbody><tr><td>1<td>2<tfoot><tr><td>3<td>4</table>
+<noscript><p>no script</p></noscript>
+<template id=t><slot name=s></slot></template>
+<span is=my-el slot=s part=label exportparts="label: outer">slotted</span>
+<script nomodule type="application/ld+json">{ "a" : 1 }</script>
+<script type="importmap">{ "imports" : { "a" : "./a.js" } }</script>
+<script type="speculationrules">{ "prerender" : [ { "where" : { "href_matches" : "/x" } } ] }</script>
+</body>
+</html>
 ```

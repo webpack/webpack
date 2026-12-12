@@ -34,6 +34,12 @@ Stylesheet[0,49]
 ## prints {"mode":"beautify"}: code
 
 ```
-.thing div .thing, .sausages .burgers .bacon a {
-}
+.thing div .thing, .sausages .burgers .bacon a {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.thing div .thing,
+.sausages .burgers .bacon a {}
 ```

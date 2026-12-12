@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 a {
-content: attr(vAlUe-StRiNg);
+  content: attr(vAlUe-StRiNg);
 }
 ```
 
@@ -28,4 +28,10 @@ content: attr(vAlUe-StRiNg);
 
 ```
 a{content:attr(vAlUe-StRiNg)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: attr(vAlUe-StRiNg); }
 ```

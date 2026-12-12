@@ -43,7 +43,10 @@ Document[0,353]
     </style>
     <style></style>
     <style></style>
-    <rect width="100" height="100" class="st0" style="stroke-width:3;margin-top:1em;margin-right:1em;margin-bottom:1em;margin-left:1em"/>
+    <rect
+  width="100" height="100" class="st0"
+  style="stroke-width:3;margin-top:1em;margin-right:1em;margin-bottom:1em;margin-left:1em"
+/>
 </svg>
 ```
 
@@ -66,4 +69,20 @@ Document[0,353]
 
 ```
 <svg id="test" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><style/><style/><style>.test{color:red}</style><style/><style/><rect class="st0" height="100" style="stroke-width:3;margin:1em" width="100"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg id="test" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <style></style>
+    <style></style>
+    <style>
+        .test { color: red; }
+    </style>
+    <style></style>
+    <style></style>
+    <rect width="100" height="100" class="st0" style="stroke-width:3;margin-top:1em;margin-right:1em;margin-bottom:1em;margin-left:1em"/>
+</svg>
+
 ```

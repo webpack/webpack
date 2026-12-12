@@ -44,9 +44,9 @@ Stylesheet[0,239]
 
 ```
 b a, b aa, b aaa {
-color: red;
+  color: red;
 }a, aa, aaa {
-color: red;
+  color: red;
 }
 ```
 
@@ -54,4 +54,16 @@ color: red;
 
 ```
 a,aa,aaa,b a,b aa,b aaa{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+b a, b aa, b aaa { color: red; }
+/* stylelint-disable-next-line no-descending-specificity */
+a, /* stylelint-disable-next-line no-descending-specificity */
+aa,
+/* stylelint-disable-next-line no-descending-specificity */
+aaa
+{ color: red; }
 ```

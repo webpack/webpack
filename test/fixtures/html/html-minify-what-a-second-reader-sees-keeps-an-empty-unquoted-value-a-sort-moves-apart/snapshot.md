@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] attr[24,29|31,47|30,31|47,48]"
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,98]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -38,4 +38,10 @@ warning[50,51]:unexpected-character-in-attribute-name warning[52,53]:missing-att
 
 ```
 <!doctype html><body><p title="<b data-x>" a"="">x<p title="<b data-x>" class>y</body>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><body><p title="&lt;b data-x&gt;" a"=>x</p><p title="&lt;b data-x&gt;" class=>y</p>
 ```

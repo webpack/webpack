@@ -37,7 +37,7 @@ Program[0,60] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let o = {a: 1, b: "x", a: 2};
+let o = { a: 1, b: "x", a: 2 };
 console.log(o.a, o["b"]);
 ```
 
@@ -51,4 +51,12 @@ let o={a:1,b:"x",a:2};console.log(o.a,o["b"]);
 
 ```
 console.log(2,`x`);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+let o = { a: 1, "b": "x", a: 2 };
+console.log(o.a, o["b"]);
+
 ```

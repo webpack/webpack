@@ -27,7 +27,7 @@ Stylesheet[0,33]
 
 ```
 a {
-color: oklch(from red l c none);
+  color: oklch(from red l c none);
 }
 ```
 
@@ -38,6 +38,12 @@ a{color:oklch(from red l c none)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+a{color:oklch(from red l c none)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:oklch(from red l c none)}

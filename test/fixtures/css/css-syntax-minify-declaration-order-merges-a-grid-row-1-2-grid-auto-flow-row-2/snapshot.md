@@ -26,8 +26,8 @@ Stylesheet[0,39]
 
 ```
 a {
-grid-area: 1/3/2/4;
-grid-auto-flow: row;
+  grid-area: 1/3/2/4;
+  grid-auto-flow: row;
 }
 ```
 
@@ -38,6 +38,12 @@ a{grid-area:1/3/2/4;grid-auto-flow:row}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{grid-area:1/3/2/4;grid-auto-flow:row}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-area:1/3/2/4;grid-auto-flow:row}

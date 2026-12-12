@@ -26,7 +26,7 @@ error[32,32]:eof-in-qualified-rule
 
 ```
 color: {
-a: b;
+  a: b;
 }
 ```
 
@@ -49,4 +49,10 @@ Declaration[0,15] name="color" name[0,5] value[7,15]
     value[5]: Whitespace[13,14] value=" "
 Declaration[17,32] name="background" name[17,27] value[29,32]
   value: Ident[29,32] value="red"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+color: { a: b }; background: red
 ```

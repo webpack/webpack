@@ -28,7 +28,7 @@ Stylesheet[0,33]
 
 ```
 a {
-color: rgb(from red l c h);
+  color: rgb(from red l c h);
 }
 ```
 
@@ -36,4 +36,10 @@ color: rgb(from red l c h);
 
 ```
 a{color:rgb(from red l c h)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgb(from red l c h); }
 ```

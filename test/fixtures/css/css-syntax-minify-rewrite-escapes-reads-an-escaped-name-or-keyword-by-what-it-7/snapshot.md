@@ -22,7 +22,7 @@ Stylesheet[0,19]
 
 ```
 a:\6e ot(.b) {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -36,4 +36,10 @@ a:not(.b){top:0}
 
 ```
 a:not(.b){top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:\6e ot(.b){top:0}
 ```

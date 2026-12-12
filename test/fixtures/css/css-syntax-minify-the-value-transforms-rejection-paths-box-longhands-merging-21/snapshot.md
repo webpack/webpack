@@ -20,8 +20,8 @@ Stylesheet[0,24]
 
 ```
 a {
-flex: none;
-flex-grow: 1;
+  flex: none;
+  flex-grow: 1;
 }
 ```
 
@@ -29,4 +29,10 @@ flex-grow: 1;
 
 ```
 a{flex:1 0 auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex:none;flex-grow:1}
 ```

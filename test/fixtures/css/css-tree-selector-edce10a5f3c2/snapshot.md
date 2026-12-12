@@ -23,11 +23,17 @@ Stylesheet[0,26]
 
 ```
 :-moz-any(.a,,) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:-moz-any(.a,,){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :-moz-any(.a,,){color:red}

@@ -23,9 +23,9 @@ Stylesheet[0,50]
 
 ```
 @starting-style {
-.a {
-transform: translate(1px,-2vw);
-}
+  .a {
+    transform: translate(1px,-2vw);
+  }
 }
 ```
 
@@ -36,6 +36,12 @@ transform: translate(1px,-2vw);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@starting-style{.a{transform:translate(1px,-2vw)}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @starting-style{.a{transform:translate(1px,-2vw)}}

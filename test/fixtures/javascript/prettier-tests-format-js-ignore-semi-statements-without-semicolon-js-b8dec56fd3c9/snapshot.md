@@ -62,20 +62,20 @@ Program[0,545] sourceType="module"
 
 ```
 function a() {
-foo;
-foo;
-return foo;
-return foo;
-throw foo;
-throw foo;
-do {} while (0);
-do {} while (0);
+  foo;
+  foo;
+  return foo;
+  return foo;
+  throw foo;
+  throw foo;
+  do {} while (0);
+  do {} while (0);
 }
 function a11() {
-"use strict";
+  "use strict";
 }
 function a12() {
-"use strict";
+  "use strict";
 }
 import "foo";
 import "foo";
@@ -88,4 +88,51 @@ export { foo2 };
 
 ```
 function a(){foo;foo;return foo;return foo;throw foo;throw foo;do{}while(0);do{}while(0)}function a11(){"use strict"}function a12(){"use strict"}import"foo";import"foo";let foo1,foo2;export{foo1};export{foo2};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {
+  // prettier-ignore
+  foo
+  // prettier-ignore
+  foo;
+
+  // prettier-ignore
+  return foo
+  // prettier-ignore
+  return foo;
+
+  // prettier-ignore
+  throw foo
+  // prettier-ignore
+  throw foo;
+
+  // prettier-ignore
+  do{}while(0)
+  // prettier-ignore
+  do{}while(0);
+}
+
+function a11() {
+  // prettier-ignore
+  "use strict"
+}
+function a12() {
+  // prettier-ignore
+  "use strict";
+}
+
+// prettier-ignore
+import "foo"
+// prettier-ignore
+import "foo";
+
+let foo1, foo2
+// prettier-ignore
+export {foo1}
+// prettier-ignore
+export {foo2};
+
 ```

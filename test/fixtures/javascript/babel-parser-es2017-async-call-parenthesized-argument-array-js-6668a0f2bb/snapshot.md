@@ -20,11 +20,18 @@ Program[0,27] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var foo = async([ foo ]);
+var foo = async([foo]);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 var foo=async([foo]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var foo = async ([(foo)]);
+
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 .foo {
-white-space: -o-pre-wrap;
+  white-space: -o-pre-wrap;
 }
 ```
 
@@ -28,4 +28,10 @@ white-space: -o-pre-wrap;
 
 ```
 .foo{white-space:-o-pre-wrap}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { white-space: -o-pre-wrap; }
 ```

@@ -27,9 +27,8 @@ warning[23,24]:newline-in-string
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}b {
-color: 'pink }
+a {}b {
+  color: 'pink }
 ;
 }
 ```
@@ -39,4 +38,12 @@ color: 'pink }
 ```
 b{color:'pink }
 }
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {}
+b { color: 'pink }
+
 ```

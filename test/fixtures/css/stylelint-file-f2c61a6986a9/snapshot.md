@@ -619,158 +619,158 @@ Stylesheet[71,9600]
 
 ```
 *, ::before, ::after {
-box-sizing: border-box;
+  box-sizing: border-box;
 }::before, ::after {
-text-decoration: inherit;
-vertical-align: inherit;
+  text-decoration: inherit;
+  vertical-align: inherit;
 }html {
-cursor: default;
-line-height: 1.5;
--moz-tab-size: 4;
-tab-size: 4;
--webkit-tap-highlight-color: transparent;
--ms-text-size-adjust: 100%;
--webkit-text-size-adjust: 100%;
-word-break: break-word;
+  cursor: default;
+  line-height: 1.5;
+  -moz-tab-size: 4;
+  tab-size: 4;
+  -webkit-tap-highlight-color: transparent;
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  word-break: break-word;
 }body {
-margin: 0;
+  margin: 0;
 }h1 {
-font-size: 2em;
-margin: 0.67em 0;
+  font-size: 2em;
+  margin: 0.67em 0;
 }dl dl, dl ol, dl ul, ol dl, ul dl {
-margin: 0;
+  margin: 0;
 }ol ol, ol ul, ul ol, ul ul {
-margin: 0;
+  margin: 0;
 }hr {
-height: 0;
-overflow: visible;
+  height: 0;
+  overflow: visible;
 }main {
-display: block;
+  display: block;
 }nav ol, nav ul {
-list-style: none;
-padding: 0;
+  list-style: none;
+  padding: 0;
 }pre {
-font-family: monospace, monospace;
-font-size: 1em;
+  font-family: monospace, monospace;
+  font-size: 1em;
 }a {
-background-color: transparent;
+  background-color: transparent;
 }abbr[title] {
-text-decoration: underline;
-text-decoration: underline dotted;
+  text-decoration: underline;
+  text-decoration: underline dotted;
 }b, strong {
-font-weight: bolder;
+  font-weight: bolder;
 }code, kbd, samp {
-font-family: monospace, monospace;
-font-size: 1em;
+  font-family: monospace, monospace;
+  font-size: 1em;
 }small {
-font-size: 80%;
+  font-size: 80%;
 }audio, canvas, iframe, img, svg, video {
-vertical-align: middle;
+  vertical-align: middle;
 }audio, video {
-display: inline-block;
+  display: inline-block;
 }audio:not([controls]) {
-display: none;
-height: 0;
+  display: none;
+  height: 0;
 }iframe {
-border-style: none;
+  border-style: none;
 }img {
-border-style: none;
+  border-style: none;
 }svg:not([fill]) {
-fill: currentColor;
+  fill: currentColor;
 }svg:not(:root) {
-overflow: hidden;
+  overflow: hidden;
 }table {
-border-collapse: collapse;
+  border-collapse: collapse;
 }button, input, select {
-margin: 0;
+  margin: 0;
 }button {
-overflow: visible;
-text-transform: none;
+  overflow: visible;
+  text-transform: none;
 }button, [type="button"], [type="reset"], [type="submit"] {
--webkit-appearance: button;
+  -webkit-appearance: button;
 }fieldset {
-border: 1px solid #a0a0a0;
-padding: 0.35em 0.75em 0.625em;
+  border: 1px solid #a0a0a0;
+  padding: 0.35em 0.75em 0.625em;
 }input {
-overflow: visible;
+  overflow: visible;
 }legend {
-color: inherit;
-display: table;
-max-width: 100%;
-white-space: normal;
+  color: inherit;
+  display: table;
+  max-width: 100%;
+  white-space: normal;
 }progress {
-display: inline-block;
-vertical-align: baseline;
+  display: inline-block;
+  vertical-align: baseline;
 }select {
-text-transform: none;
+  text-transform: none;
 }textarea {
-margin: 0;
-overflow: auto;
-resize: vertical;
+  margin: 0;
+  overflow: auto;
+  resize: vertical;
 }[type="checkbox"], [type="radio"] {
-padding: 0;
+  padding: 0;
 }[type="search"] {
--webkit-appearance: textfield;
-outline-offset: -2px;
+  -webkit-appearance: textfield;
+  outline-offset: -2px;
 }::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
-height: auto;
+  height: auto;
 }::-webkit-input-placeholder {
-color: inherit;
-opacity: 0.54;
+  color: inherit;
+  opacity: 0.54;
 }::-webkit-search-decoration {
--webkit-appearance: none;
+  -webkit-appearance: none;
 }::-webkit-file-upload-button {
--webkit-appearance: button;
-font: inherit;
+  -webkit-appearance: button;
+  font: inherit;
 }::-moz-focus-inner {
-border-style: none;
-padding: 0;
+  border-style: none;
+  padding: 0;
 }:-moz-focusring {
-outline: 1px dotted ButtonText;
+  outline: 1px dotted ButtonText;
 }:-moz-ui-invalid {
-box-shadow: none;
+  box-shadow: none;
 }details {
-display: block;
+  display: block;
 }dialog {
-background-color: white;
-border: solid;
-color: black;
-display: block;
-height: -moz-fit-content;
-height: -webkit-fit-content;
-height: fit-content;
-left: 0;
-margin: auto;
-padding: 1em;
-position: absolute;
-right: 0;
-width: -moz-fit-content;
-width: -webkit-fit-content;
-width: fit-content;
+  background-color: white;
+  border: solid;
+  color: black;
+  display: block;
+  height: -moz-fit-content;
+  height: -webkit-fit-content;
+  height: fit-content;
+  left: 0;
+  margin: auto;
+  padding: 1em;
+  position: absolute;
+  right: 0;
+  width: -moz-fit-content;
+  width: -webkit-fit-content;
+  width: fit-content;
 }dialog:not([open]) {
-display: none;
+  display: none;
 }summary {
-display: list-item;
+  display: list-item;
 }canvas {
-display: inline-block;
+  display: inline-block;
 }template {
-display: none;
+  display: none;
 }a, area, button, input, label, select, summary, textarea, [tabindex] {
--ms-touch-action: manipulation;
-touch-action: manipulation;
+  -ms-touch-action: manipulation;
+  touch-action: manipulation;
 }[hidden] {
-display: none;
+  display: none;
 }[aria-busy="true"] {
-cursor: progress;
+  cursor: progress;
 }[aria-controls] {
-cursor: pointer;
+  cursor: pointer;
 }[aria-disabled="true"], [disabled] {
-cursor: not-allowed;
+  cursor: not-allowed;
 }[aria-hidden="false"][hidden] {
-display: initial;
+  display: initial;
 }[aria-hidden="false"][hidden]:not(:focus) {
-clip: rect(0, 0, 0, 0);
-position: absolute;
+  clip: rect(0, 0, 0, 0);
+  position: absolute;
 }
 ```
 
@@ -778,4 +778,578 @@ position: absolute;
 
 ```
 *,:after,:before{box-sizing:border-box}:after,:before{vertical-align:inherit;text-decoration:inherit}html{cursor:default;-moz-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%;word-break:break-word;line-height:1.5}body{margin:0}h1{margin:.67em 0;font-size:2em}dl dl,dl ol,dl ul,ol dl,ol ol,ol ul,ul dl,ul ol,ul ul{margin:0}hr{height:0;overflow:visible}main{display:block}nav ol,nav ul{padding:0;list-style:none}pre{font-family:monospace,monospace;font-size:1em}a{background-color:#0000}abbr[title]{text-decoration:underline;text-decoration:underline dotted}b,strong{font-weight:bolder}code,kbd,samp{font-family:monospace,monospace;font-size:1em}small{font-size:80%}audio,canvas,iframe,img,svg,video{vertical-align:middle}audio,video{display:inline-block}audio:not([controls]){height:0;display:none}iframe,img{border-style:none}svg:not([fill]){fill:currentcolor}svg:not(:root){overflow:hidden}table{border-collapse:collapse}button,input,select{margin:0}button{text-transform:none;overflow:visible}button,[type=button],[type=reset],[type=submit]{-webkit-appearance:button}fieldset{border:1px solid#a0a0a0;padding:.35em.75em.625em}input{overflow:visible}legend{color:inherit;white-space:normal;max-width:100%;display:table}progress{vertical-align:baseline;display:inline-block}select{text-transform:none}textarea{resize:vertical;margin:0;overflow:auto}[type=checkbox],[type=radio]{padding:0}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}::-webkit-input-placeholder{color:inherit;opacity:.54}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}::-moz-focus-inner{border-style:none;padding:0}:-moz-focusring{outline:1px dotted buttontext}:-moz-ui-invalid{box-shadow:none}details{display:block}dialog{color:#000;background-color:#fff;border:solid;height:-moz-fit-content;height:-webkit-fit-content;height:fit-content;width:-moz-fit-content;width:-webkit-fit-content;width:fit-content;margin:auto;padding:1em;display:block;position:absolute;left:0;right:0}dialog:not([open]){display:none}summary{display:list-item}canvas{display:inline-block}template{display:none}a,area,button,input,label,select,summary,textarea,[tabindex]{-ms-touch-action:manipulation;touch-action:manipulation}[hidden]{display:none}[aria-busy=true]{cursor:progress}[aria-controls]{cursor:pointer}[aria-disabled=true],[disabled]{cursor:not-allowed}[aria-hidden=false][hidden]{display:inline}[aria-hidden=false][hidden]:not(:focus){clip:rect(0,0,0,0);position:absolute}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* https://github.com/csstools/sanitize.css/blob/master/sanitize.css */
+
+/* Document
+ * ========================================================================== */
+
+/**
+ * Add border box sizing in all browsers (opinionated).
+ */
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+/**
+ * 1. Add text decoration inheritance in all browsers (opinionated).
+ * 2. Add vertical alignment inheritance in all browsers (opinionated).
+ */
+
+::before,
+::after {
+  text-decoration: inherit; /* 1 */
+  vertical-align: inherit; /* 2 */
+}
+
+/**
+ * 1. Use the default cursor in all browsers (opinionated).
+ * 2. Change the line height in all browsers (opinionated).
+ * 3. Use a 4-space tab width in all browsers (opinionated).
+ * 4. Remove the grey highlight on links in iOS (opinionated).
+ * 5. Prevent adjustments of font size after orientation changes in
+ *    IE on Windows Phone and in iOS.
+ * 6. Breaks words to prevent overflow in all browsers (opinionated).
+ */
+
+html {
+  cursor: default; /* 1 */
+  line-height: 1.5; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  -webkit-tap-highlight-color: transparent /* 4 */;
+  -ms-text-size-adjust: 100%; /* 5 */
+  -webkit-text-size-adjust: 100%; /* 5 */
+  word-break: break-word; /* 6 */
+}
+
+/* Sections
+ * ========================================================================== */
+
+/**
+ * Remove the margin in all browsers (opinionated).
+ */
+
+body {
+  margin: 0;
+}
+
+/**
+ * Correct the font size and margin on `h1` elements within `section` and
+ * `article` contexts in Chrome, Edge, Firefox, and Safari.
+ */
+
+h1 {
+  font-size: 2em;
+  margin: 0.67em 0;
+}
+
+/* Grouping content
+ * ========================================================================== */
+
+/**
+ * Remove the margin on nested lists in Chrome, Edge, IE, and Safari.
+ */
+
+dl dl,
+dl ol,
+dl ul,
+ol dl,
+ul dl {
+  margin: 0;
+}
+
+/**
+ * Remove the margin on nested lists in Edge 18- and IE.
+ */
+
+ol ol,
+ol ul,
+ul ol,
+ul ul {
+  margin: 0;
+}
+
+/**
+ * 1. Add the correct sizing in Firefox.
+ * 2. Show the overflow in Edge 18- and IE.
+ */
+
+hr {
+  height: 0; /* 1 */
+  overflow: visible; /* 2 */
+}
+
+/**
+ * Add the correct display in IE.
+ */
+
+main {
+  display: block;
+}
+
+/**
+ * Remove the list style on navigation lists in all browsers (opinionated).
+ */
+
+nav ol,
+nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+/**
+ * 1. Correct the inheritance and scaling of font size in all browsers.
+ * 2. Correct the odd `em` font sizing in all browsers.
+ */
+
+pre {
+  font-family: monospace, monospace; /* 1 */
+  font-size: 1em; /* 2 */
+}
+
+/* Text-level semantics
+ * ========================================================================== */
+
+/**
+ * Remove the gray background on active links in IE 10.
+ */
+
+a {
+  background-color: transparent;
+}
+
+/**
+ * Add the correct text decoration in Edge 18-, IE, and Safari.
+ */
+
+abbr[title] {
+  text-decoration: underline;
+  text-decoration: underline dotted;
+}
+
+/**
+ * Add the correct font weight in Chrome, Edge, and Safari.
+ */
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/**
+ * 1. Correct the inheritance and scaling of font size in all browsers.
+ * 2. Correct the odd `em` font sizing in all browsers.
+ */
+
+code,
+kbd,
+samp {
+  font-family: monospace, monospace; /* 1 */
+  font-size: 1em; /* 2 */
+}
+
+/**
+ * Add the correct font size in all browsers.
+ */
+
+small {
+  font-size: 80%;
+}
+
+/* Embedded content
+ * ========================================================================== */
+
+/*
+ * Change the alignment on media elements in all browsers (opinionated).
+ */
+
+audio,
+canvas,
+iframe,
+img,
+svg,
+video {
+  vertical-align: middle;
+}
+
+/**
+ * Add the correct display in IE 9-.
+ */
+
+audio,
+video {
+  display: inline-block;
+}
+
+/**
+ * Add the correct display in iOS 4-7.
+ */
+
+audio:not([controls]) {
+  display: none;
+  height: 0;
+}
+
+/**
+ * Remove the border on iframes in all browsers (opinionated).
+ */
+
+iframe {
+  border-style: none;
+}
+
+/**
+ * Remove the border on images within links in IE 10-.
+ */
+
+img {
+  border-style: none;
+}
+
+/**
+ * Change the fill color to match the text color in all browsers (opinionated).
+ */
+
+svg:not([fill]) {
+  fill: currentColor;
+}
+
+/**
+ * Hide the overflow in IE.
+ */
+
+svg:not(:root) {
+  overflow: hidden;
+}
+
+/* Tabular data
+ * ========================================================================== */
+
+/**
+ * Collapse border spacing in all browsers (opinionated).
+ */
+
+table {
+  border-collapse: collapse;
+}
+
+/* Forms
+ * ========================================================================== */
+
+/**
+ * Remove the margin on controls in Safari.
+ */
+
+button,
+input,
+select {
+  margin: 0;
+}
+
+/**
+ * 1. Show the overflow in IE.
+ * 2. Remove the inheritance of text transform in Edge 18-, Firefox, and IE.
+ */
+
+button {
+  overflow: visible; /* 1 */
+  text-transform: none; /* 2 */
+}
+
+/**
+ * Correct the inability to style buttons in iOS and Safari.
+ */
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+  -webkit-appearance: button;
+}
+
+/**
+ * 1. Change the inconsistent appearance in all browsers (opinionated).
+ * 2. Correct the padding in Firefox.
+ */
+
+fieldset {
+  border: 1px solid #a0a0a0; /* 1 */
+  padding: 0.35em 0.75em 0.625em; /* 2 */
+}
+
+/**
+ * Show the overflow in Edge 18- and IE.
+ */
+
+input {
+  overflow: visible;
+}
+
+/**
+ * 1. Correct the text wrapping in Edge 18- and IE.
+ * 2. Correct the color inheritance from `fieldset` elements in IE.
+ */
+
+legend {
+  color: inherit; /* 2 */
+  display: table; /* 1 */
+  max-width: 100%; /* 1 */
+  white-space: normal; /* 1 */
+}
+
+/**
+ * 1. Add the correct display in Edge 18- and IE.
+ * 2. Add the correct vertical alignment in Chrome, Edge, and Firefox.
+ */
+
+progress {
+  display: inline-block; /* 1 */
+  vertical-align: baseline; /* 2 */
+}
+
+/**
+ * Remove the inheritance of text transform in Firefox.
+ */
+
+select {
+  text-transform: none;
+}
+
+/**
+ * 1. Remove the margin in Firefox and Safari.
+ * 2. Remove the default vertical scrollbar in IE.
+ * 3. Change the resize direction in all browsers (opinionated).
+ */
+
+textarea {
+  margin: 0; /* 1 */
+  overflow: auto; /* 2 */
+  resize: vertical; /* 3 */
+}
+
+/**
+ * Remove the padding in IE 10-.
+ */
+
+[type="checkbox"],
+[type="radio"] {
+  padding: 0;
+}
+
+/**
+ * 1. Correct the odd appearance in Chrome, Edge, and Safari.
+ * 2. Correct the outline style in Safari.
+ */
+
+[type="search"] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/**
+ * Correct the cursor style of increment and decrement buttons in Safari.
+ */
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/**
+ * Correct the text style of placeholders in Chrome, Edge, and Safari.
+ */
+
+::-webkit-input-placeholder {
+  color: inherit;
+  opacity: 0.54;
+}
+
+/**
+ * Remove the inner padding in Chrome, Edge, and Safari on macOS.
+ */
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/**
+ * 1. Correct the inability to style upload buttons in iOS and Safari.
+ * 2. Change font properties to `inherit` in Safari.
+ */
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/**
+ * Remove the inner border and padding of focus outlines in Firefox.
+ */
+
+::-moz-focus-inner {
+  border-style: none;
+  padding: 0;
+}
+
+/**
+ * Restore the focus outline styles unset by the previous rule in Firefox.
+ */
+
+:-moz-focusring {
+  outline: 1px dotted ButtonText;
+}
+
+/**
+ * Remove the additional :invalid styles in Firefox.
+ */
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/* Interactive
+ * ========================================================================== */
+
+/*
+ * Add the correct display in Edge 18- and IE.
+ */
+
+details {
+  display: block;
+}
+
+/*
+ * Add the correct styles in Edge 18-, IE, and Safari.
+ */
+
+dialog {
+  background-color: white;
+  border: solid;
+  color: black;
+  display: block;
+  height: -moz-fit-content;
+  height: -webkit-fit-content;
+  height: fit-content;
+  left: 0;
+  margin: auto;
+  padding: 1em;
+  position: absolute;
+  right: 0;
+  width: -moz-fit-content;
+  width: -webkit-fit-content;
+  width: fit-content;
+}
+
+dialog:not([open]) {
+  display: none;
+}
+
+/*
+ * Add the correct display in all browsers.
+ */
+
+summary {
+  display: list-item;
+}
+
+/* Scripting
+ * ========================================================================== */
+
+/**
+ * Add the correct display in IE 9-.
+ */
+
+canvas {
+  display: inline-block;
+}
+
+/**
+ * Add the correct display in IE.
+ */
+
+template {
+  display: none;
+}
+
+/* User interaction
+ * ========================================================================== */
+
+/*
+ * 1. Remove the tapping delay in IE 10.
+ * 2. Remove the tapping delay on clickable elements
+      in all browsers (opinionated).
+ */
+
+a,
+area,
+button,
+input,
+label,
+select,
+summary,
+textarea,
+[tabindex] {
+  -ms-touch-action: manipulation; /* 1 */
+  touch-action: manipulation; /* 2 */
+}
+
+/**
+ * Add the correct display in IE 10-.
+ */
+
+[hidden] {
+  display: none;
+}
+
+/* Accessibility
+ * ========================================================================== */
+
+/**
+ * Change the cursor on busy elements in all browsers (opinionated).
+ */
+
+[aria-busy="true"] {
+  cursor: progress;
+}
+
+/*
+ * Change the cursor on control elements in all browsers (opinionated).
+ */
+
+[aria-controls] {
+  cursor: pointer;
+}
+
+/*
+ * Change the cursor on disabled, not-editable, or otherwise
+ * inoperable elements in all browsers (opinionated).
+ */
+
+[aria-disabled="true"],
+[disabled] {
+  cursor: not-allowed;
+}
+
+/*
+ * Change the display on visually hidden accessible elements
+ * in all browsers (opinionated).
+ */
+
+[aria-hidden="false"][hidden] {
+  display: initial;
+}
+
+[aria-hidden="false"][hidden]:not(:focus) {
+  clip: rect(0, 0, 0, 0);
+  position: absolute;
+}
+
 ```

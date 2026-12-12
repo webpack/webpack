@@ -94,14 +94,14 @@ Program[0,154] sourceType="module"
 +(a(), 1);
 -(a(), -b);
 x = -(a(), b);
--({[f()]: 0}, g());
+-({ [f()]: 0 }, g());
 async function h() {
-await (c(), d);
-await (c(), d + e);
+  await (c(), d);
+  await (c(), d + e);
 }
 function* k() {
-yield (c(), d);
-yield* (c(), d);
+  yield (c(), d);
+  yield* (c(), d);
 }
 ```
 
@@ -115,4 +115,10 @@ yield* (c(), d);
 
 ```
 a(),-b,a(),b,~c,a(),+1,a(),- -b,x=-(a(),b),f(),-g();async function h(){c(),await d,c(),await(d+e)}function*k(){c(),yield d,c(),yield*d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+-(a(),b);~(a(),b,c);+(a(),1);-(a(),-b);x=-(a(),b);-({[f()]:0},g());async function h(){await(c(),d);await(c(),d+e)}function*k(){yield(c(),d);yield*(c(),d)}
 ```

@@ -40,10 +40,10 @@ Program[0,110] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var holder = {name: 1};
+var holder = { name: 1 };
 function key() {
-console.log("key");
-return "name";
+  console.log("key");
+  return "name";
 }
 console.log(holder[key()]);
 ```
@@ -58,4 +58,16 @@ var holder={name:1};function key(){console.log("key");return"name"}console.log(h
 
 ```
 console.log({name:1}[console.log("key"),"name"]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var holder = { name: 1 };
+function key() {
+	console.log("key");
+	return "name";
+}
+console.log(holder[key()]);
+
 ```

@@ -37,14 +37,14 @@ Program[0,61] sourceType="module"
 
 ```
 function s(x, y) {
-A: switch (1) {
-case 1:
-x();
-y();
-break;
-case 2:
-y();
-}
+  A: switch (1) {
+    case 1:
+    x();
+    y();
+    break;
+    case 2:
+    y();
+  }
 }
 ```
 
@@ -58,4 +58,10 @@ function s(x,y){A:switch(1){case 1:x();y();break;case 2:y()}}
 
 ```
 function s(c,s){c(),s()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function s(x,y){A:switch(1){case 1:x();y();break;case 2:y()}}
 ```

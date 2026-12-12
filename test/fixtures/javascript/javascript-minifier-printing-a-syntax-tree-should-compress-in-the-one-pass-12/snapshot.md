@@ -52,14 +52,14 @@ Program[0,170] sourceType="module"
 
 ```
 function f(a) {
-return a === undefined ? undefined.x : typeof undefined;
+  return a === undefined ? undefined.x : typeof undefined;
 }
 function g(undefined) {
-return undefined;
+  return undefined;
 }
-y = {undefined: 1};
+y = { undefined: 1 };
 z = o.undefined;
-w = [ undefined ];
+w = [undefined];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -72,4 +72,10 @@ function f(a){return a===undefined?undefined.x:typeof undefined}function g(undef
 
 ```
 function f(n){return n===void 0?(void 0).x:"undefined"}function g(n){return n}y={undefined:1},z=o.undefined,w=[void 0];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ return a === undefined ? undefined.x : typeof undefined } function g(undefined) { return undefined } y = { undefined: 1 }; z = o.undefined; w = [undefined]
 ```

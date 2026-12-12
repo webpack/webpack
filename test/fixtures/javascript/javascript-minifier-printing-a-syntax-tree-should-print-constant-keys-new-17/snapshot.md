@@ -55,14 +55,20 @@ Program[0,106] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-for (var i; ;) g(i);
-})();
-(function() {
-for (var i; ;) g(i);
-})(), h();
-h(), function() {
-for (var i; ;) g(i);
+(
+  function() {
+    for (var i; ;) g(i);
+  }
+)();
+(
+  function() {
+    for (var i; ;) g(i);
+  }
+)(),
+h();
+h(),
+function() {
+  for (var i; ;) g(i);
 }();
 ```
 
@@ -76,4 +82,10 @@ for (var i; ;) g(i);
 
 ```
 for(var i;;)g(i);!function(){for(var i;;)g(i)}(),h(),h(),function(){for(var i;;)g(i)}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){for(var i;;)g(i)})();(function(){for(var i;;)g(i)})(),h();h(),(function(){for(var i;;)g(i)})()
 ```

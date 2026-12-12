@@ -85,9 +85,9 @@ Program[0,140] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-g({a: {b: 2}}.a.b);
-g({a: [ 1, 2 ]}.a[1], [ {b: 2} ][0].b, {a: {b: {c: 3}}}.a.b.c);
-g({a: [ 1 ]}.a.length, {a: "ab"}.a.length);
+g({ a: { b: 2 } }.a.b);
+g({ a: [1, 2] }.a[1], [{ b: 2 }][0].b, { a: { b: { c: 3 } } }.a.b.c);
+g({ a: [1] }.a.length, { a: "ab" }.a.length);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -100,4 +100,13 @@ g({a:{b:2}}.a.b);g({a:[1,2]}.a[1],[{b:2}][0].b,{a:{b:{c:3}}}.a.b.c);g({a:[1]}.a.
 
 ```
 g(2),g(2,2,3),g(1,2);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+g({ a: { b: 2 } }.a.b);
+g({ a: [1, 2] }.a[1], [{ b: 2 }][0].b, { a: { b: { c: 3 } } }.a.b.c);
+g({ a: [1] }.a.length, { a: "ab" }.a.length);
+
 ```

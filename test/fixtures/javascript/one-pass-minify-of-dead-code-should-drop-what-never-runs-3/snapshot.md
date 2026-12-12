@@ -27,11 +27,11 @@ Program[0,53] sourceType="module"
 
 ```
 function f() {
-try {
-let a = 1;
-} finally {
-foo();
-}
+  try {
+    let a = 1;
+  } finally {
+    foo();
+  }
 }
 ```
 
@@ -45,4 +45,11 @@ function f(){try{let a=1}finally{foo()}}
 
 ```
 function f(){foo()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { try { let a = 1 } finally { foo() } }
+
 ```

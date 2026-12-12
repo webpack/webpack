@@ -40,11 +40,17 @@ Program[0,59] sourceType="module"
 
 ```
 function f(e, t, g) {
-x = (e ? g("aaaa", e, t, 1) : g("bbbb", e, t, 1))`q`;
+  x = (e ? g("aaaa", e, t, 1) : g("bbbb", e, t, 1))`q`;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(e,t,g){x=(e?g("aaaa",e,t,1):g("bbbb",e,t,1))`q`}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(e,t,g){x=(e?g("aaaa",e,t,1):g("bbbb",e,t,1))`q`}

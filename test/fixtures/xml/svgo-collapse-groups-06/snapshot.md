@@ -46,3 +46,17 @@ Document[0,179]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g attr1="val1"><path d="..." fill="green"/><path d="..."/></g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g attr1="val1">
+        <g fill="red">
+            <path fill="green" d="..."/>
+        </g>
+        <path d="..."/>
+    </g>
+</svg>
+
+```

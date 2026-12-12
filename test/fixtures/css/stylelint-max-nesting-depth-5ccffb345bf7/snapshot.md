@@ -26,11 +26,11 @@ Stylesheet[0,34]
 
 ```
 @media print {
-a {
-b {
-top: 0;
-}
-}
+  a {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ top: 0;
 
 ```
 @media print{a{b{top:0}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print { a { b { top: 0; }}}
 ```

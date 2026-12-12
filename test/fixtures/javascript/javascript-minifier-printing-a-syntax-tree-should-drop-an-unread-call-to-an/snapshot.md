@@ -24,7 +24,7 @@ Program[0,58] sourceType="module"
 
 ```
 export function f() {
-g();
+  g();
 }
 f();
 ```
@@ -39,4 +39,10 @@ export function f(){g()}f();
 
 ```
 export function f(){g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*#__NO_SIDE_EFFECTS__*/ export function f() { g(); } f();
 ```

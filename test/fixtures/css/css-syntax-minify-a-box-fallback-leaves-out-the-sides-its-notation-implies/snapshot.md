@@ -90,13 +90,13 @@ Stylesheet[0,238]
 
 ```
 a {
-border-color: color(display-p3 1 0 0) red red;
+  border-color: color(display-p3 1 0 0) red red;
 }b {
-border-color: color(display-p3 1 0 0) rgb(1 2 3) red;
+  border-color: color(display-p3 1 0 0) rgb(1 2 3) red;
 }c {
-BORDER-COLOR: color(display-p3 0 1 0) #010203 #010203 #010203 !important;
+  BORDER-COLOR: color(display-p3 0 1 0) #010203 #010203 #010203 !important;
 }d {
-border-color: color(display-p3 1 0 0) rgb(1 2 3 / 50%) red;
+  border-color: color(display-p3 1 0 0) rgb(1 2 3 / 50%) red;
 }
 ```
 
@@ -110,4 +110,14 @@ a{border-color:color(display-p3 1 0 0)red red}b{border-color:color(display-p3 1 
 
 ```
 a{border-color:red;border-color:color(display-p3 1 0 0)red red}b{border-color:red#010203;border-color:color(display-p3 1 0 0)#010203 red}c{border-color:#0f0#010203#010203!important;border-color:color(display-p3 0 1 0)#010203#010203!important}d{border-color:red#01020380;border-color:color(display-p3 1 0 0)#01020380 red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-color:color(display-p3 1 0 0) red red}
+b{border-color:color(display-p3 1 0 0) rgb(1 2 3) red}
+c{BORDER-COLOR:color(display-p3 0 1 0) #010203 #010203 #010203!important}
+d{border-color:color(display-p3 1 0 0) rgb(1 2 3 / 50%) red}
+
 ```

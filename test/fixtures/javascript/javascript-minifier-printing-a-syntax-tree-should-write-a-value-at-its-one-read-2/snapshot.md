@@ -132,22 +132,22 @@ Program[0,393] sourceType="module"
 
 ```
 function f() {
-for (var a = foo, b = a; bar; ) return b;
+  for (var a = foo, b = a; bar;) return b;
 }
 function g() {
-for (let a = foo, b = a, c = bar, d = c; baz; ) return [ b, d ];
+  for (let a = foo, b = a, c = bar, d = c; baz;) return [b, d];
 }
 function h() {
-for (let a = foo(), b = a; bar; b++) use(() => b);
+  for (let a = foo(), b = a; bar; b++) use(() => b);
 }
 function k() {
-for (let a = foo(), b = a.x, c = 1; c; c--) use(a, b);
+  for (let a = foo(), b = a.x, c = 1; c; c--) use(a, b);
 }
 function m(o) {
-for (let a = o, b = a; o; ) return b;
+  for (let a = o, b = a; o;) return b;
 }
 function n() {
-for (let a = foo(), b = a, c = 1; c; c--) use(c);
+  for (let a = foo(), b = a, c = 1; c; c--) use(c);
 }
 ```
 
@@ -161,4 +161,16 @@ function f(){for(var a=foo,b=a;bar;)return b}function g(){for(let a=foo,b=a,c=ba
 
 ```
 function f(){for(var a=foo;bar;)return a}function g(){for(let o=foo,a=bar;baz;)return[o,a]}function h(){for(let a=foo();bar;a++)use(()=>a)}function k(){for(let o=foo(),a=o.x,f=1;f;f--)use(o,a)}function m(o){for(;o;)return o}function n(){for(let a=foo(),f=1;f;f--)use(f)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { for (var a = foo, b = a; bar;) return b }
+function g() { for (let a = foo, b = a, c = bar, d = c; baz;) return [b, d] }
+function h() { for (let a = foo(), b = a; bar; b++) use(() => b) }
+function k() { for (let a = foo(), b = a.x, c = 1; c; c--) use(a, b) }
+function m(o) { for (let a = o, b = a; o;) return b }
+function n() { for (let a = foo(), b = a, c = 1; c; c--) use(c) }
+
 ```

@@ -40,3 +40,9 @@ x=a?longName:(f(1)(2),longName);
 ```
 x=(a||f(1)(2),longName);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=a?longName:(f(1)(2),longName)
+```

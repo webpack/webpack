@@ -28,7 +28,10 @@ Document[0,173]
 
 ```
 <svg id="test" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-    <rect id="remove" x="0" y="0" width="100" height="100" fill="#00ff00" stroke="#00ff00"/>
+    <rect
+  id="remove" x="0" y="0" width="100" height="100" fill="#00ff00"
+  stroke="#00ff00"
+/>
 </svg>
 ```
 
@@ -36,4 +39,21 @@ Document[0,173]
 
 ```
 <svg id="test" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect id="remove" fill="#0f0" height="100" stroke="#0f0" width="100"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg id="test" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect id="remove" x="0" y="0" width="100" height="100" fill="#00ff00" stroke="#00ff00"/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg id="test" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <rect id="remove" x="0" y="0" width="100" height="100" fill="#00ff00" stroke="#00ff00"/>
+</svg>
+
 ```

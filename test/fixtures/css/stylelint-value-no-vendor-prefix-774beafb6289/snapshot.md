@@ -19,7 +19,7 @@ Stylesheet[0,63]
 
 ```
 a {
-background-color: -apple-wireless-playback-target-active;
+  background-color: -apple-wireless-playback-target-active;
 }
 ```
 
@@ -27,4 +27,10 @@ background-color: -apple-wireless-playback-target-active;
 
 ```
 a{background-color:-apple-wireless-playback-target-active}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-color: -apple-wireless-playback-target-active; }
 ```

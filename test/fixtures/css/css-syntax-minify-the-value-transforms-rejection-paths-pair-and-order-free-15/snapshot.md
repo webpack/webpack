@@ -20,12 +20,18 @@ Stylesheet[0,44]
 
 ```
 a {
-justify-content: right;
-align-content: right;
+  justify-content: right;
+  align-content: right;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{justify-content:right;align-content:right}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{justify-content:right;align-content:right}

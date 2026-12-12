@@ -7,7 +7,7 @@ attr[8,15|17,34|16,17|34,35]" open[0,36|1,7] text[36,37] close[37,46|39,45] end=
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,46]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,18 +34,6 @@ warning[0,36]:expected-doctype-but-got-start-tag
 <button onclick="a&&b( 1 )">x</button>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-javascript/event-handler:"a&&b( 1 )"
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"javascript/event-handler":"a&&b(1)"}}}: code
-
-```
-<button onclick=a&&b(1)>x</button>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
 
 ```
@@ -56,4 +44,16 @@ javascript/event-handler:"a&&b( 1 )"
 
 ```
 <button onclick="a&&b( 1 )">x</button>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+javascript/event-handler:"a&&b( 1 )"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"javascript/event-handler":"a&&b(1)"}}}: code
+
+```
+<button onclick=a&&b(1)>x</button>
 ```

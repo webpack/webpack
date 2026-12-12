@@ -35,13 +35,16 @@ Program[0,91] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-result = function f() {
-return (new class {
-m() {
-return eval("typeof f");
-}
-}).m();
-}();
+result =
+  function f() {
+    return (
+      new class {
+        m() {
+          return eval("typeof f");
+        }
+      }
+    ).m();
+  }();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -54,4 +57,10 @@ result=function f(){return(new class{m(){return eval("typeof f")}}).m()}();
 
 ```
 result=function f(){return(new class{m(){return eval("typeof f")}}).m()}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+result = (function f() { return new (class { m() { return eval("typeof f") } })().m() })();
 ```

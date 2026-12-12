@@ -25,9 +25,11 @@ Program[0,40] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(a) {
-g(a, a, a);
-})("a long string");
+(
+  function(a) {
+    g(a, a, a);
+  }
+)("a long string");
 ```
 
 ## prints {"mode":"minify"}: code
@@ -40,4 +42,10 @@ g(a, a, a);
 
 ```
 !function(a){g(a,a,a)}("a long string");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(a){g(a,a,a)})("a long string")
 ```

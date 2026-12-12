@@ -34,7 +34,7 @@ Program[0,48] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {zFoo: 1, zQux: 2};
+var o = { zFoo: 1, zQux: 2 };
 console.log(o.zFoo, o.zQux);
 ```
 
@@ -72,4 +72,10 @@ var o={o:1,u:2};console.log(o.o,o.u);
 
 ```
 var o={o:1,l:2};console.log(o.o,o.l);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var o={zFoo:1,zQux:2};console.log(o.zFoo,o.zQux)
 ```

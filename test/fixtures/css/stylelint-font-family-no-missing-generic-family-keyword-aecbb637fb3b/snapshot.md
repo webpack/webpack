@@ -31,7 +31,7 @@ Stylesheet[0,65]
 
 ```
 a {
-font-family: Helvetica Neue, sans-serif, Apple Color Emoji;
+  font-family: Helvetica Neue, sans-serif, Apple Color Emoji;
 }
 ```
 
@@ -39,4 +39,10 @@ font-family: Helvetica Neue, sans-serif, Apple Color Emoji;
 
 ```
 a{font-family:Helvetica Neue,sans-serif,Apple Color Emoji}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Helvetica Neue, sans-serif, Apple Color Emoji; }
 ```

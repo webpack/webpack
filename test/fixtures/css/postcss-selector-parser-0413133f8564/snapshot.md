@@ -31,7 +31,7 @@ Stylesheet[0,131]
 
 ```
 [href = te/**/st i] {
-color: red;
+  color: red;
 }
 ```
 
@@ -39,4 +39,10 @@ color: red;
 
 ```
 [href=te st i]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[ /*before*/ href /* after-attr */ = /* after-operator */ te/*inside-value*/st/* wow */ /*omg*/i/*bbq*/ /*whodoesthis*/]{color:red}
 ```

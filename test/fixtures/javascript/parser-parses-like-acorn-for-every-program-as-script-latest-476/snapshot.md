@@ -23,10 +23,10 @@ Program[0,39] sourceType="module"
 
 ```
 switch (a) {
-case 1:
-{
-using x = y;
-}
+  case 1:
+  {
+    using x = y;
+  }
 }
 ```
 
@@ -34,4 +34,10 @@ using x = y;
 
 ```
 switch(a){case 1:{using x=y}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a) { case 1: { using x = y; } }
 ```

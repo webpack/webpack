@@ -33,13 +33,19 @@ Program[0,77] sourceType="module"
 
 ```
 function f(a, other) {
-if (a) return o.value;
-if (other) return o.value;
-return other;
+  if (a) return o.value;
+  if (other) return o.value;
+  return other;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(a,other){if(a)return o.value;if(other)return o.value;return other}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(a,other){if(a)return o.value;if(other)return o.value;return other}

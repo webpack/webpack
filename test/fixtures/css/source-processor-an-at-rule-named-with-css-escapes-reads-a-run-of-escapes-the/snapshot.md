@@ -22,9 +22,9 @@ Stylesheet[0,80]
 
 ```
 @\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d (x) {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 
@@ -35,6 +35,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","transforms":{"rewriteEscapes":false}}: code
+
+```
+@\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d (x){.a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d (x){.a{color:red}}

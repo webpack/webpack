@@ -25,11 +25,17 @@ Program[0,28] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function f({x} = {x: 10}) {}
+function f({ x } = { x: 10 }) {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 function f({x}={x:10}){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f({x} = {x: 10}) {}
 ```

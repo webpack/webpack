@@ -24,7 +24,7 @@ Stylesheet[0,27]
 
 ```
 a {
-width: calc(pow(2,3)*1px);
+  width: calc(pow(2,3)*1px);
 }
 ```
 
@@ -32,4 +32,10 @@ width: calc(pow(2,3)*1px);
 
 ```
 a{width:8px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:calc(pow(2,3)*1px)}
 ```

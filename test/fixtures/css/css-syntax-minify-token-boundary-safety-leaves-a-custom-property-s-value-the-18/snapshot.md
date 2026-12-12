@@ -19,7 +19,7 @@ Stylesheet[0,10]
 
 ```
 a {
---x: f(a);
+  --x: f(a);
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{--x:f(a)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:f(a)
 ```

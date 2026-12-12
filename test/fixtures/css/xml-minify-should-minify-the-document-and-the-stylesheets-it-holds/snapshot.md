@@ -22,8 +22,8 @@ Stylesheet[0,47]
 
 ```
 .dot {
-fill: #ff0000;
-user-select: none;
+  fill: #ff0000;
+  user-select: none;
 }
 ```
 
@@ -31,4 +31,12 @@ user-select: none;
 
 ```
 .dot{fill:red;user-select:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+		.dot { fill: #ff0000; user-select: none; }
+	
 ```

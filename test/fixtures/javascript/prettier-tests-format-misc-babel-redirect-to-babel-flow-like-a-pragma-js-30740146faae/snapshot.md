@@ -20,11 +20,20 @@ Program[0,72] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-foo = {1: bar};
+foo = { 1: bar };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 foo={1:bar};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// by fisker@flow.prettier.com :)
+
+foo = {"1":bar} // "1" should quoted
+
 ```

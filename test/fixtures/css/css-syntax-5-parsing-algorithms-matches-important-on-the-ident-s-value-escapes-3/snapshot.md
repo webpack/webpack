@@ -31,3 +31,9 @@ Declaration[0,15] name="a" name[0,1] value[2,15]
 ```
 error[14,15]:eof-in-escape
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:b !important\
+```

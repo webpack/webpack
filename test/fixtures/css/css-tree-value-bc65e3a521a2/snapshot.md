@@ -23,11 +23,17 @@ Stylesheet[0,22]
 
 ```
 a {
-p: expression(a = 5);
+  p: expression(a = 5);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:expression(a = 5)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:expression(a = 5)}

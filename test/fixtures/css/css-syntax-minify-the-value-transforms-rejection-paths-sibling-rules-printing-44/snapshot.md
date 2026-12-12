@@ -30,12 +30,12 @@ Stylesheet[0,25]
 
 ```
 a {
-& .x {
-top: 0;
-}
-& .y {
-top: 0;
-}
+  & .x {
+    top: 0;
+  }
+  & .y {
+    top: 0;
+  }
 }
 ```
 
@@ -43,4 +43,10 @@ top: 0;
 
 ```
 a{& .x,& .y{top:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{& .x{top:0}& .y{top:0}}
 ```

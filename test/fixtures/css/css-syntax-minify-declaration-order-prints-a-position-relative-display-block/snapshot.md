@@ -24,10 +24,10 @@ Stylesheet[0,63]
 
 ```
 a {
-position: relative;
-display: block;
-cursor: pointer;
-line-height: 0;
+  position: relative;
+  display: block;
+  cursor: pointer;
+  line-height: 0;
 }
 ```
 
@@ -41,4 +41,10 @@ a{cursor:pointer;line-height:0;display:block;position:relative}
 
 ```
 a{cursor:pointer;line-height:0;display:block;position:relative}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{position:relative;display:block;cursor:pointer;line-height:0}
 ```

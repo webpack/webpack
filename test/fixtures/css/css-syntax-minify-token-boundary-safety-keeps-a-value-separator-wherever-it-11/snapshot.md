@@ -24,7 +24,7 @@ Stylesheet[0,36]
 
 ```
 a {
-background-size: 50% auto,2px auto;
+  background-size: 50% auto,2px auto;
 }
 ```
 
@@ -32,4 +32,10 @@ background-size: 50% auto,2px auto;
 
 ```
 a{background-size:50%,2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-size:50% auto,2px auto}
 ```

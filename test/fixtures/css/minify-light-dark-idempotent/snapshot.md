@@ -81,23 +81,23 @@ Stylesheet[141,918]
 
 ```
 .a {
-color: light-dark(#fff, #000);
+  color: light-dark(#fff, #000);
 }:root {
-color-scheme: light dark;
---own: 1;
+  color-scheme: light dark;
+  --own: 1;
 }.scheme-written {
-color-scheme: light dark;
---webpack-light: initial;
---webpack-dark: ;
+  color-scheme: light dark;
+  --webpack-light: initial;
+  --webpack-dark: ;
 }.written {
-color: light-dark(#eee, #111);
+  color: light-dark(#eee, #111);
 }.scheme-light-dark {
-color: red;
+  color: red;
 }.authored {
-color-scheme: light dark;
---webpack-light: red;
+  color-scheme: light dark;
+  --webpack-light: red;
 }.shouted {
-color: LIGHT-DARK(#abc, #123);
+  color: LIGHT-DARK(#abc, #123);
 }
 ```
 
@@ -111,4 +111,30 @@ color: LIGHT-DARK(#abc, #123);
 
 ```
 .a{color:var(--webpack-light,#fff)var(--webpack-dark,#000)}:root{color-scheme:light dark;--own:1;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){:root{--webpack-light:;--webpack-dark:initial}}.scheme-written{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}.written{color:var(--webpack-light,#eee)var(--webpack-dark,#111)}.scheme-light-dark{color:red}.authored{color-scheme:light dark;--webpack-light:red;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){.authored{--webpack-light:;--webpack-dark:initial}}.shouted{color:var(--webpack-light,#abc)var(--webpack-dark,#123)}:where(:root){--webpack-light:initial;--webpack-dark:}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* The lowering writes a pair of custom properties and a rule defaulting them.
+   Its own output has to be what a second pass would write. */
+.a { color: light-dark(#fff, #000) }
+
+/* A block that states the scheme carries the toggle instead. */
+:root { color-scheme: light dark; --own: 1 }
+
+/* One that already carries the pair is one a lowering pass wrote, so nothing
+   is added to it a second time. */
+.scheme-written { color-scheme: light dark; --webpack-light: initial; --webpack-dark: }
+.written { color: light-dark(#eee, #111) }
+
+/* The name holds the same text the function does, and turns nothing on. */
+.scheme-light-dark { color: red }
+
+/* A name the author chose, not the pair this writes — the toggle still goes in. */
+.authored { color-scheme: light dark; --webpack-light: red }
+
+/* The call, spelled as the spec allows: a function name is case-insensitive. */
+.shouted { color: LIGHT-DARK(#abc, #123) }
+
 ```

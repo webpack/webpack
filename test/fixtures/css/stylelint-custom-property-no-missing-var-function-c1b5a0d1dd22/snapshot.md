@@ -29,7 +29,7 @@ Stylesheet[0,49]
 
 ```
 a {
-color: var(--foo, calc(var(--bar) + 20px));
+  color: var(--foo, calc(var(--bar) + 20px));
 }
 ```
 
@@ -37,4 +37,10 @@ color: var(--foo, calc(var(--bar) + 20px));
 
 ```
 a{color:var(--foo,calc(var(--bar) + 20px))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: var(--foo, calc(var(--bar) + 20px)); }
 ```

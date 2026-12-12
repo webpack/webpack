@@ -26,3 +26,9 @@ export { a } from "./a";
 ```
 export{a}from"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { a /* c */ } from "./a";
+```

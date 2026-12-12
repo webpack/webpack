@@ -28,7 +28,7 @@ Program[0,43] sourceType="module"
 
 ```
 function* g() {
-yield a = b, yield* c = d, e;
+  yield a = b, yield* c = d, e;
 }
 ```
 
@@ -36,4 +36,11 @@ yield a = b, yield* c = d, e;
 
 ```
 function*g(){yield a=b,yield*c=d,e}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function *g() { yield a=b, yield* c=d, e }
+
 ```

@@ -33,7 +33,7 @@ Stylesheet[0,40]
 
 ```
 .a::before:is(:hover) .b:is(:hover) {
-x: 1;
+  x: 1;
 }
 ```
 
@@ -41,4 +41,10 @@ x: 1;
 
 ```
 .a:before:is(:hover) .b:hover{x:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a::before:is(:hover) .b:is(:hover){x:1}
 ```

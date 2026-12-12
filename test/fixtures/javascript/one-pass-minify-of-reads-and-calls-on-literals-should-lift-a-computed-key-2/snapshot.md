@@ -33,11 +33,17 @@ Program[0,55] sourceType="module"
 
 ```
 const prop = "_foo", x = "FOO";
-console.log({[prop]: 1, [x]: 2});
+console.log({ [prop]: 1, [x]: 2 });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const prop="_foo",x="FOO";console.log({[prop]:1,[x]:2});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const prop="_foo",x="FOO";console.log({[prop]:1,[x]:2})
 ```

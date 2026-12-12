@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-text-transform: lowercase;
+  text-transform: lowercase;
 }
 ```
 
@@ -27,4 +27,10 @@ text-transform: lowercase;
 
 ```
 a{text-transform:lowercase}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-transform: lowercase; }
 ```

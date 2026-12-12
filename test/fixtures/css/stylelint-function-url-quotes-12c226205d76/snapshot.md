@@ -28,7 +28,7 @@ Stylesheet[0,69]
 
 ```
 a {
-background-image: url(foo.css), url(bar.css), url('baz.css');
+  background-image: url(foo.css), url(bar.css), url('baz.css');
 }
 ```
 
@@ -36,4 +36,10 @@ background-image: url(foo.css), url(bar.css), url('baz.css');
 
 ```
 a{background-image:url(foo.css),url(bar.css),url(baz.css)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: url(foo.css), url(bar.css), url( 'baz.css' ); }
 ```

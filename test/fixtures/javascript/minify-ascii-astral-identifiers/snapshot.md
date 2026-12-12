@@ -40,7 +40,7 @@ Program[0,70] sourceType="module"
 ```
 var 𐂧 = 17;
 console.log(𐂧);
-console.log({"𐂧": 𐂧});
+console.log({ "𐂧": 𐂧 });
 console.log("𐂧");
 ```
 
@@ -66,4 +66,14 @@ var \u{100a7}=17;console.log(\u{100a7});console.log({\u{100a7}});console.log("\u
 
 ```
 var \u{100a7}=17;console.log(\u{100a7});console.log({"\ud800\udca7":\u{100a7}});console.log("\ud800\udca7");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var 𐂧 = 17;
+console.log(𐂧);
+console.log({ 𐂧 });
+console.log("𐂧");
+
 ```

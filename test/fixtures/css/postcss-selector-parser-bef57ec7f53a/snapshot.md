@@ -18,11 +18,17 @@ Stylesheet[0,17]
 
 ```
 abcdef {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+abcdef{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 abcdef{color:red}

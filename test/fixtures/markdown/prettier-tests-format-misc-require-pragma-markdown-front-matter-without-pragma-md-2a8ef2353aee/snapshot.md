@@ -18,7 +18,7 @@ Root[0,58]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
 something
 ---
@@ -44,4 +44,15 @@ something
 ---
 
 I     should      stay      as-is   !!
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+something
+---
+
+I     should      stay      as-is   !!
+
 ```

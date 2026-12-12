@@ -30,6 +30,16 @@ Stylesheet[15,94]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:first-child, a:first-child, a:first-child {
-}
+a:first-child, a:first-child, a:first-child {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+a:first-child, /* a comment */
+a:first-child,
+/* a comment */
+a:first-child
+{}
 ```

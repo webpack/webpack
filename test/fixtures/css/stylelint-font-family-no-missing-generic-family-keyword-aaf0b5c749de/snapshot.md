@@ -25,7 +25,7 @@ Stylesheet[0,31]
 
 ```
 a {
-font: math / normal math;
+  font: math / normal math;
 }
 ```
 
@@ -33,4 +33,10 @@ font: math / normal math;
 
 ```
 a{font:math/normal math}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: math / normal math; }
 ```

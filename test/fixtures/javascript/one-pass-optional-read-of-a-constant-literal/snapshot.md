@@ -95,20 +95,20 @@ Program[0,372] sourceType="module"
 
 ```
 function object() {
-const options = {key: 42};
-return options?.key + 1;
+  const options = { key: 42 };
+  return options?.key + 1;
 }
 function array() {
-const list = [ 1, 2 ];
-return list?.[1];
+  const list = [1, 2];
+  return list?.[1];
 }
 function nested() {
-const options = {inner: {value: 3}};
-return options.inner?.value;
+  const options = { inner: { value: 3 } };
+  return options.inner?.value;
 }
 function unknown(key) {
-const options = {key: 42};
-return options?.[key];
+  const options = { key: 42 };
+  return options?.[key];
 }
 console.log(object(), array(), nested(), unknown("key"));
 ```
@@ -129,4 +129,27 @@ function object(){return 43}function array(){return 2}function nested(){return 3
 
 ```
 function object(){return 43}function array(){return 2}function nested(){return 3}function unknown(n){return{key:42}[n]}console.log(object(),array(),nested(),unknown("key"));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function object() {
+	const options = { key: 42 };
+	return options?.key + 1;
+}
+function array() {
+	const list = [1, 2];
+	return list?.[1];
+}
+function nested() {
+	const options = { inner: { value: 3 } };
+	return options.inner?.value;
+}
+function unknown(key) {
+	const options = { key: 42 };
+	return options?.[key];
+}
+console.log(object(), array(), nested(), unknown("key"));
+
 ```

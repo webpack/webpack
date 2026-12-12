@@ -21,7 +21,7 @@ Stylesheet[0,14]
 
 ```
 a::BEFORE {
-b: c;
+  b: c;
 }
 ```
 
@@ -29,4 +29,10 @@ b: c;
 
 ```
 a:before{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::BEFORE{b:c}
 ```

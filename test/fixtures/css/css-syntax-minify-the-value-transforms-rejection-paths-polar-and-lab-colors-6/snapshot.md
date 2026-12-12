@@ -23,7 +23,7 @@ Stylesheet[0,17]
 
 ```
 a {
-x: oklab(1 0 0);
+  x: oklab(1 0 0);
 }
 ```
 
@@ -31,4 +31,10 @@ x: oklab(1 0 0);
 
 ```
 a{x:#fff}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:oklab(1 0 0)}
 ```

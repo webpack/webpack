@@ -21,7 +21,7 @@ Program[0,60] sourceType="module"
 
 ```
 #!/usr/bin/env @flow
-foo = {1: bar};
+foo = { 1: bar };
 ```
 
 ## prints {"mode":"minify"}: code
@@ -29,4 +29,12 @@ foo = {1: bar};
 ```
 #!/usr/bin/env @flow
 foo={1:bar};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/usr/bin/env @flow
+foo = {"1":bar} // "1" should unquoted
+
 ```

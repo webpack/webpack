@@ -21,13 +21,19 @@ Stylesheet[0,23]
 
 ```
 @media print {
-a {
-from: 1;
-}
+  a {
+    from: 1;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@media print{a{from:1}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media print{a{from:1}}

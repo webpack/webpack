@@ -50,3 +50,13 @@ Document[0,132]
 	<rect width=" 1 " height="1"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="  http://www.w3.org/2000/svg
+  " class="  a    b  " points="1   2" data-x="a	b">
+	<rect width=" 1 " height="1"/>
+</svg>
+
+```

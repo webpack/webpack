@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-overflow-x: hidden;
+  overflow-x: hidden;
 }
 ```
 
@@ -27,4 +27,10 @@ overflow-x: hidden;
 
 ```
 a{overflow-x:hidden}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { overflow-x: hidden; }
 ```

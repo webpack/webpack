@@ -21,7 +21,7 @@ Program[0,137] sourceType="module"
 
 ```
 class x {
-static get defaultSettings() {}
+  static get defaultSettings() {}
 }
 ```
 
@@ -29,4 +29,17 @@ static get defaultSettings() {}
 
 ```
 class x{static get defaultSettings(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class x {
+  /**
+  * Set of default settings to be applied to model fetch calls in DAO layer.
+  */
+  static get defaultSettings() {
+  }
+}
+
 ```

@@ -31,7 +31,7 @@ Stylesheet[0,67]
 
 ```
 a {
-border-radius: var(--foo) var(--foo) / var(--foo) var(--foo);
+  border-radius: var(--foo) var(--foo) / var(--foo) var(--foo);
 }
 ```
 
@@ -39,4 +39,10 @@ border-radius: var(--foo) var(--foo) / var(--foo) var(--foo);
 
 ```
 a{border-radius:var(--foo)var(--foo)/var(--foo)var(--foo)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-radius: var(--foo) var(--foo) / var(--foo) var(--foo); }
 ```

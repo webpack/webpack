@@ -34,9 +34,9 @@ Program[0,91] sourceType="module"
 
 ```
 function count() {
-let total = 1;
-total;
-return [ total, total ];
+  let total = 1;
+  total;
+  return [total, total];
 }
 console.log(count());
 ```
@@ -51,4 +51,16 @@ function count(){let total=1;total;return[total,total]}console.log(count());
 
 ```
 function count(){return[1,1]}console.log(count());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function count() {
+	let total = 1;
+	total;
+	return [total, total];
+}
+console.log(count());
+
 ```

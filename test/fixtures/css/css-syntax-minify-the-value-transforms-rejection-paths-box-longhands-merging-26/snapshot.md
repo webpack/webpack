@@ -20,8 +20,8 @@ Stylesheet[0,40]
 
 ```
 a {
-transition: .2s;
-transition-duration: 0s;
+  transition: .2s;
+  transition-duration: 0s;
 }
 ```
 
@@ -29,4 +29,10 @@ transition-duration: 0s;
 
 ```
 a{transition:all}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:.2s;transition-duration:0s}
 ```

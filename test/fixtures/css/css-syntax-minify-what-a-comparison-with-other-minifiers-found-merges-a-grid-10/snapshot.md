@@ -23,11 +23,17 @@ Stylesheet[0,34]
 
 ```
 a {
-grid-template: 1fr/repeat(3,1fr);
+  grid-template: 1fr/repeat(3,1fr);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-template:1fr/repeat(3,1fr)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-template:1fr/repeat(3,1fr)}

@@ -29,9 +29,9 @@ Stylesheet[0,58]
 
 ```
 @supports (-webkit-mask-image:none) or selector(a) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 
@@ -45,4 +45,10 @@ x: 1;
 
 ```
 @supports(-webkit-mask-image:none) or selector(a){a{x:1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (-webkit-mask-image:none) or selector(a){a{x:1}}
 ```

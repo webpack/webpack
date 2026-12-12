@@ -28,7 +28,7 @@ Stylesheet[0,50]
 
 ```
 a:before, a[data-before='before'] {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -36,4 +36,10 @@ color: pink;
 
 ```
 a:before,a[data-before=before]{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:before, a[data-before='before'] { color: pink; }
 ```

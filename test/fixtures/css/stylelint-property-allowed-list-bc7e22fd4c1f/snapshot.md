@@ -22,8 +22,8 @@ Stylesheet[0,50]
 
 ```
 a {
-transform: scale(1);
-background-size: cover;
+  transform: scale(1);
+  background-size: cover;
 }
 ```
 
@@ -31,4 +31,10 @@ background-size: cover;
 
 ```
 a{background-size:cover;transform:scale(1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: scale(1); background-size: cover; }
 ```

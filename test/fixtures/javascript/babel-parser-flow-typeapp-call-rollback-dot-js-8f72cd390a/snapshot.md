@@ -27,3 +27,11 @@ f < T > 0;
 ```
 f<T>0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// @flow
+f<T>.0;
+
+```

@@ -25,7 +25,7 @@ Stylesheet[0,42]
 
 ```
 a {
-view-timeline: --qux inline 1px 2px;
+  view-timeline: --qux inline 1px 2px;
 }
 ```
 
@@ -33,4 +33,10 @@ view-timeline: --qux inline 1px 2px;
 
 ```
 a{view-timeline:--qux inline 1px 2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { view-timeline: --qux inline 1px 2px; }
 ```

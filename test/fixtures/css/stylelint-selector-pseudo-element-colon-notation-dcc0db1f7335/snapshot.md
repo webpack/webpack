@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 a:first-line {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -29,4 +29,10 @@ color: pink;
 
 ```
 a:first-line{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:first-line { color: pink; }
 ```

@@ -22,13 +22,19 @@ Stylesheet[0,79]
 
 ```
 a {
-grid-template-areas: inherit;
-grid-template-rows: 1fr;
-grid-template-columns: 1fr;
+  grid-template-areas: inherit;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-template-areas:inherit;grid-template-rows:1fr;grid-template-columns:1fr}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-template-areas:inherit;grid-template-rows:1fr;grid-template-columns:1fr}

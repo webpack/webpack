@@ -21,9 +21,9 @@ Stylesheet[0,28]
 
 ```
 a {
-@layer {
-color: red;
-}
+  @layer {
+    color: red;
+  }
 }
 ```
 
@@ -31,4 +31,10 @@ color: red;
 
 ```
 a{@layer{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @layer { color: red; } }
 ```

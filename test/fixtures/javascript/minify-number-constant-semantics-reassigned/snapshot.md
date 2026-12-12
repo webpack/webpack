@@ -319,64 +319,91 @@ Program[0,1867] sourceType="module"
 
 ```
 "use strict";
-var show = function(value) {
-if (typeof value === "function") return "[function]";
-try {
-return String(JSON.stringify(value, function(key, one) {
-return typeof one === "bigint" ? one + "n" : typeof one === "function" ? "[function]" : typeof one === "number" && (one !== one || one === Infinity || one === -Infinity || one === 0 && 1 / one === -Infinity) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
-}));
-} catch (error) {
-return String(value);
-}
-};
-var it = function(title, body) {
-console.log("it", title);
-try {
-body(function() {});
-} catch (error) {
-console.log("throws", error && error.name);
-}
-};
-var expect = function(value) {
-var matchers = new Proxy({}, {get: function(target, name) {
-if (name === "not" || name === "resolves" || name === "rejects") return matchers;
-return function() {
-if (/Snapshot$/.test(name)) return;
-if (/^toThrow/.test(name) && typeof value === "function") {
-try {
-console.log(name, "returns", show(value()));
-} catch (error) {
-console.log(name, "throws", error && error.name);
-}
-return;
-}
-console.log(name, show(value));
-};
-}});
-return matchers;
-};
-it("should read constants from a reassigned Number global", () => {
-const original = Number;
-let result;
-try {
-Number = {POSITIVE_INFINITY: 7};
-result = Number.POSITIVE_INFINITY;
-} finally {
-Number = original;
-}
-expect(result).toBe(7);
-});
-it("should read constants from a Number global assigned by a pattern", () => {
-const original = Number;
-let result;
-try {
-[Number] = [ {POSITIVE_INFINITY: 7} ];
-result = Number.POSITIVE_INFINITY;
-} finally {
-Number = original;
-}
-expect(result).toBe(7);
-});
+var show =
+  function(value) {
+    if (typeof value === "function") return "[function]";
+    try {
+      return String(
+        JSON.stringify(
+          value,
+          function(key, one) {
+            return typeof one === "bigint" ? one + "n" : typeof one ===
+              "function" ? "[function]" : typeof one === "number" &&
+              (
+                  one !== one || one === Infinity ||
+                  one === -Infinity || one === 0 && 1 / one === -Infinity
+                ) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
+          }
+        )
+      );
+    } catch (error) {
+      return String(value);
+    }
+  };
+var it =
+  function(title, body) {
+    console.log("it", title);
+    try {
+      body(function() {});
+    } catch (error) {
+      console.log("throws", error && error.name);
+    }
+  };
+var expect =
+  function(value) {
+    var matchers =
+      new Proxy(
+        {},
+        {
+          get: function(target, name) {
+            if (
+              name === "not" || name === "resolves" || name === "rejects"
+            ) return matchers;
+            return function() {
+              if (/Snapshot$/.test(name)) return;
+              if (/^toThrow/.test(name) && typeof value === "function") {
+                try {
+                  console.log(name, "returns", show(value()));
+                } catch (error) {
+                  console.log(name, "throws", error && error.name);
+                }
+                return;
+              }
+              console.log(name, show(value));
+            };
+          }
+        }
+      );
+    return matchers;
+  };
+it(
+  "should read constants from a reassigned Number global",
+  () => {
+    const original = Number;
+    let result;
+    try {
+      Number = { POSITIVE_INFINITY: 7 };
+      result = Number.POSITIVE_INFINITY;
+    } finally {
+      Number = original;
+    }
+    expect(result).toBe(7);
+  }
+);
+it(
+  "should read constants from a Number global assigned by a pattern",
+  () => {
+    const original = Number;
+    let result;
+    try {
+      [Number] = [{ POSITIVE_INFINITY: 7 }];
+      result = Number.POSITIVE_INFINITY;
+    } finally {
+      Number = original;
+    }
+    expect(result).toBe(7);
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -389,4 +416,77 @@ expect(result).toBe(7);
 
 ```
 "use strict";var show=function(e){if("function"==typeof e)return"[function]";try{return String(JSON.stringify(e,function(e,n){return"bigint"==typeof n?n+"n":"function"==typeof n?"[function]":"number"==typeof n&&(n!=n||n===1/0||n===-1/0||n===0&&1/n==-1/0)?(n===0?"-0":String(n))+" (number)":n}))}catch(n){return String(e)}},it=function(e,n){console.log("it",e);try{n(function(){})}catch(e){console.log("throws",e&&e.name)}},expect=function(e){var n=new Proxy({},{get:function(r,t){return t==="not"||t==="resolves"||t==="rejects"?n:function(){if(!/Snapshot$/.test(t)){if(/^toThrow/.test(t)&&"function"==typeof e){try{console.log(t,"returns",show(e()))}catch(e){console.log(t,"throws",e&&e.name)}return}console.log(t,show(e))}}}});return n};it("should read constants from a reassigned Number global",()=>{let e=Number,n;try{n=(Number={POSITIVE_INFINITY:7}).POSITIVE_INFINITY}finally{Number=e}expect(n).toBe(7)}),it("should read constants from a Number global assigned by a pattern",()=>{let e=Number,n;try{[Number]=[{POSITIVE_INFINITY:7}],n=Number.POSITIVE_INFINITY}finally{Number=e}expect(n).toBe(7)});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";
+
+// The config case's `it` and `expect`, logging what each assertion reads,
+// so a print that changes a value or a throw runs otherwise.
+var show = function (value) {
+	if (typeof value === "function") return "[function]";
+	try {
+		return String(JSON.stringify(value, function (key, one) {
+			return typeof one === "bigint" ? one + "n" : typeof one === "function" ? "[function]" : typeof one === "number" && (one !== one || one === Infinity || one === -Infinity || (one === 0 && 1 / one === -Infinity)) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
+		}));
+	} catch (error) {
+		return String(value);
+	}
+};
+var it = function (title, body) {
+	console.log("it", title);
+	try {
+		body(function () {});
+	} catch (error) {
+		console.log("throws", error && error.name);
+	}
+};
+var expect = function (value) {
+	var matchers = new Proxy({}, {
+		get: function (target, name) {
+			if (name === "not" || name === "resolves" || name === "rejects") return matchers;
+			return function () {
+				if (/Snapshot$/.test(name)) return;
+				if (/^toThrow/.test(name) && typeof value === "function") {
+					try {
+						console.log(name, "returns", show(value()));
+					} catch (error) {
+						console.log(name, "throws", error && error.name);
+					}
+					return;
+				}
+				console.log(name, show(value));
+			};
+		}
+	});
+	return matchers;
+};
+
+
+it("should read constants from a reassigned Number global", () => {
+	const original = Number;
+	let result;
+	try {
+		Number = { POSITIVE_INFINITY: 7 };
+		result = Number.POSITIVE_INFINITY;
+	} finally {
+		Number = original;
+	}
+	expect(result).toBe(7);
+});
+
+it("should read constants from a Number global assigned by a pattern", () => {
+	const original = Number;
+	let result;
+	try {
+		[Number] = [{ POSITIVE_INFINITY: 7 }];
+		result = Number.POSITIVE_INFINITY;
+	} finally {
+		Number = original;
+	}
+	expect(result).toBe(7);
+});
+
 ```

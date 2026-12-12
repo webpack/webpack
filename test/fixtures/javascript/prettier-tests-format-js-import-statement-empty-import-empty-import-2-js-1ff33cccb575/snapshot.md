@@ -26,3 +26,13 @@ import "a";
 ```
 import"a";import"a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import {} from /* 😄😄😄😄 */ /* 😄😄😄😄 */'a';
+//     ^^^^^^^ SHOLUL print `from`
+import /* 😄😄😄😄😄😄😄___ */ /* from */ "a";
+//    ^ Should NOT print `from`
+
+```

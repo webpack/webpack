@@ -32,11 +32,11 @@ Program[0,124] sourceType="module"
 
 ```
 class C {
-static foo() {}
-static {
-"use strict";
-this.bar = this.foo;
-}
+  static foo() {}
+  static {
+    "use strict";
+    this.bar = this.foo;
+  }
 }
 ```
 
@@ -44,4 +44,17 @@ this.bar = this.foo;
 
 ```
 class C{static foo(){}static{"use strict";this.bar=this.foo}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  static foo() {}
+  static {
+    "use strict"; // will not be parsed as directives
+    this.bar = this.foo;
+  }
+}
+
 ```

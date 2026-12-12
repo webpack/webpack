@@ -23,7 +23,7 @@ Stylesheet[0,68]
 
 ```
 a {
-grid-template-areas: "head head" "nav  main" "nav  foot";
+  grid-template-areas: "head head" "nav  main" "nav  foot";
 }
 ```
 
@@ -31,4 +31,14 @@ grid-template-areas: "head head" "nav  main" "nav  foot";
 
 ```
 a{grid-template-areas:"head head""nav main""nav foot"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	grid-template-areas: "head head"
+		"nav  main"
+		"nav  foot";
+}
 ```

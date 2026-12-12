@@ -24,9 +24,9 @@ Stylesheet[0,38]
 
 ```
 .p {
-&:hover {
-transform: translate(1rem);
-}
+  &:hover {
+    transform: translate(1rem);
+  }
 }
 ```
 
@@ -37,6 +37,12 @@ transform: translate(1rem);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.p{&:hover{transform:translate(1rem)}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p{&:hover{transform:translate(1rem)}}

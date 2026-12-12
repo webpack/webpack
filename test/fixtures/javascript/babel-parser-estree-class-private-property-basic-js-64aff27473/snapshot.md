@@ -23,8 +23,8 @@ Program[0,49] sourceType="module"
 
 ```
 class A {
-#foo="bar";
-static #bar=foo;
+  #foo="bar";
+  static #bar=foo;
 }
 ```
 
@@ -32,4 +32,14 @@ static #bar=foo;
 
 ```
 class A{#foo="bar";static#bar=foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  #foo = "bar";
+  static #bar = foo;
+}
+
 ```

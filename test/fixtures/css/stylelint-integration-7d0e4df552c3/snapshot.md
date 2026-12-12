@@ -22,13 +22,20 @@ Stylesheet[0,46]
 
 ```
 b {
-color: pink;
-}a {
-}
+  color: pink;
+}a {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 b{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+b { color: pink;}
+/* stylelint-disable */
+a {}
 ```

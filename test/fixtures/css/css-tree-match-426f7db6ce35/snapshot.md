@@ -19,11 +19,17 @@ Stylesheet[0,12]
 
 ```
 a {
-p: progid:;
+  p: progid:;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:progid:}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:progid:}

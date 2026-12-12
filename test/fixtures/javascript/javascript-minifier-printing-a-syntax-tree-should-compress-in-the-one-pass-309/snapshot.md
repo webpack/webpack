@@ -31,8 +31,8 @@ Program[0,33] sourceType="module"
 
 ```
 function f(o, p) {
-var x = p.q;
-o.f(x);
+  var x = p.q;
+  o.f(x);
 }
 ```
 
@@ -46,4 +46,10 @@ function f(o,p){var x=p.q;o.f(x)}
 
 ```
 function f(f,o){var n=o.q;f.f(n)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o,p){var x=p.q;o.f(x)}
 ```

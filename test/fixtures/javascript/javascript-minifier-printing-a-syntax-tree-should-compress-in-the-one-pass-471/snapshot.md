@@ -53,11 +53,11 @@ if (n ? 1 : 1) f();
 while (n ? x : x) ;
 do {} while (n ? x : x);
 switch (n ? x : x) {
-case 1:
-f();
-break;
-case 2:
-g();
+  case 1:
+  f();
+  break;
+  case 2:
+  g();
 }
 ```
 
@@ -71,4 +71,10 @@ if(n?1:1)f();while(n?x:x);do{}while(n?x:x);switch(n?x:x){case 1:f();break;case 2
 
 ```
 for(n,f();n,x;);do{}while(n,x);switch(n,x){case 1:f();break;case 2:g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if(n?1:1)f();while(n?x:x);do;while(n?x:x);switch(n?x:x){case 1:f();break;case 2:g()}
 ```

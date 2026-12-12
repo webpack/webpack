@@ -22,11 +22,17 @@ Stylesheet[0,27]
 
 ```
 a {
-font: bold var(--s1)Arial;
+  font: bold var(--s1)Arial;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font:bold var(--s1)Arial}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font:bold var(--s1)Arial}

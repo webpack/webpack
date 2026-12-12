@@ -25,7 +25,7 @@ Stylesheet[0,38]
 
 ```
 .bar > .foo {
-color: red;
+  color: red;
 }
 ```
 
@@ -33,4 +33,10 @@ color: red;
 
 ```
 .bar>.foo{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.bar /* comment 3 */ > .foo{color:red}
 ```

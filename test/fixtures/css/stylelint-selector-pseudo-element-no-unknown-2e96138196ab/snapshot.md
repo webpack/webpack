@@ -27,6 +27,12 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-a, b > .foo::error {
-}
+a, b > .foo::error {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a,
+b > .foo::error { }
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-opacity: var(--alpha);
+  opacity: var(--alpha);
 }
 ```
 
@@ -28,4 +28,10 @@ opacity: var(--alpha);
 
 ```
 a{opacity:var(--alpha)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { opacity: var(--alpha) }
 ```

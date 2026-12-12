@@ -110,22 +110,22 @@ Program[0,498] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var pair = [ 1, 2 ];
+var pair = [1, 2];
 console.log(pair.length);
-var holes = [ 1, , 3, ,  ];
+var holes = [1, , 3, ,];
 console.log(holes["length"]);
 function side() {
-console.log("side");
-return 0;
+  console.log("side");
+  return 0;
 }
-var called = [ side(), 2 ];
+var called = [side(), 2];
 console.log(called.length);
-var pushed = [ 1, 2 ];
+var pushed = [1, 2];
 pushed.push(3);
 console.log(pushed.length);
 function later() {
-var inner = [ 1, 2, 3 ];
-return inner.length;
+  var inner = [1, 2, 3];
+  return inner.length;
 }
 console.log(later());
 ```
@@ -146,4 +146,30 @@ console.log(2),console.log(4);var called=[(console.log("side"),0),2];console.log
 
 ```
 var pair=[1,2];console.log(pair.length);var holes=[1,,3,,];console.log(holes.length);function side(){return console.log("side"),0}var called=[side(),2];console.log(called.length);var pushed=[1,2];pushed.push(3),console.log(pushed.length);function later(){return 3}console.log(later());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A name an array of literals collapses into reads that array's length.
+var pair = [1, 2];
+console.log(pair.length);
+var holes = [1, , 3, ,];
+console.log(holes["length"]);
+// An element running code, or a write between, keeps the read.
+function side() {
+	console.log("side");
+	return 0;
+}
+var called = [side(), 2];
+console.log(called.length);
+var pushed = [1, 2];
+pushed.push(3);
+console.log(pushed.length);
+function later() {
+	var inner = [1, 2, 3];
+	return inner.length;
+}
+console.log(later());
+
 ```

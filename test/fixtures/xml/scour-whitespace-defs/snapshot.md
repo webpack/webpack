@@ -56,3 +56,15 @@ Document[0,169]
   <defs id="defs_empty"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs_whitespace">
+  </defs>
+  <defs id="defs_empty"/>
+</svg>
+
+```

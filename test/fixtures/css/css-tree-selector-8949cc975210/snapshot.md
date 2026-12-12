@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 :Nth-Of-Type(2n+1) {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 :nth-of-type(odd){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:Nth-Of-Type(2n+1){color:red}
 ```

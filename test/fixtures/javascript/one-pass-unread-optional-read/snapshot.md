@@ -172,31 +172,41 @@ Program[0,547] sourceType="module"
 ```
 var log = [];
 function make(value) {
-log.push("make");
-return value;
+  log.push("make");
+  return value;
 }
 make(null)?.unused;
 make({})?.unused?.deeper;
-make({unused: {}})?.unused.kept;
+make({ unused: {} })?.unused.kept;
 make(void 0)?.[make("key")];
 make({})?.["literal"];
 try {
-make({})?.unused.throws;
+  make({})?.unused.throws;
 } catch (e) {
-log.push(e.name);
+  log.push(e.name);
 }
-var literal = {get unused() {
-log.push("getter");
-return 1;
-}};
-({get unused() {
-log.push("literal getter");
-}})?.unused;
-(function() {
-return make(literal);
-})()?.notAGetter;
-({a: make(1)})?.b;
-var read = make({a: 1})?.a;
+var literal =
+  {
+    get unused() {
+      log.push("getter");
+      return 1;
+    }
+  };
+(
+  {
+    get unused() {
+      log.push("literal getter");
+    }
+  }
+)?.unused;
+(
+  function() {
+    return make(literal);
+  }
+)()
+  ?.notAGetter;
+({ a: make(1) })?.b;
+var read = make({ a: 1 })?.a;
 console.log(log.join(), read);
 ```
 
@@ -216,4 +226,42 @@ var log=[];function make(value){return log.push("make"),value}make(null),make({}
 
 ```
 var log=[];function make(value){return log.push("make"),value}make(null),make({}),make({unused:{}})?.unused.kept,make(void 0)?.[make("key")],make({});try{make({})?.unused.throws}catch(e){log.push(e.name)}var literal={get unused(){return log.push("getter"),1}};({get unused(){log.push("literal getter")}}).unused;make(literal)?.notAGetter,{a:make(1)}.b;var read=make({a:1})?.a;console.log(log.join(),read);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function make(value) {
+	log.push("make");
+	return value;
+}
+make(null)?.unused;
+make({})?.unused?.deeper;
+make({ unused: {} })?.unused.kept;
+make(void 0)?.[make("key")];
+make({})?.["literal"];
+try {
+	make({})?.unused.throws;
+} catch (e) {
+	log.push(e.name);
+}
+var literal = {
+	get unused() {
+		log.push("getter");
+		return 1;
+	}
+};
+({
+	get unused() {
+		log.push("literal getter");
+	}
+})?.unused;
+(function () {
+	return make(literal);
+})()?.notAGetter;
+({ a: make(1) })?.b;
+var read = make({ a: 1 })?.a;
+console.log(log.join(), read);
+
 ```

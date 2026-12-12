@@ -41,3 +41,13 @@ let w = 1;
 ```
 let x=1;let y=2;let[z]=c;let w=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let /* a */ x = 1; let // a
+y = 2; let /* a
+ */ [z] = c; let
+/* b
+ */ w = 1;
+```

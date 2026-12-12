@@ -18,7 +18,7 @@ Stylesheet[0,34]
 
 ```
 @FONT-FACE {
-FONT-DISPLAY: AUTO;
+  FONT-DISPLAY: AUTO;
 }
 ```
 
@@ -26,4 +26,10 @@ FONT-DISPLAY: AUTO;
 
 ```
 @font-face{font-display:AUTO}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@FONT-FACE { FONT-DISPLAY: AUTO; }
 ```

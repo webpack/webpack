@@ -30,17 +30,23 @@ Stylesheet[0,40]
 
 ```
 @layer a\{b {
-x {
-c: d;
-}
+  x {
+    c: d;
+  }
 }@layer a\{b.c {
-y {
-e: f;
-}
+  y {
+    e: f;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@layer a\{b{x{c:d}}@layer a\{b.c{y{e:f}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer a\{b{x{c:d}}@layer a\{b.c{y{e:f}}

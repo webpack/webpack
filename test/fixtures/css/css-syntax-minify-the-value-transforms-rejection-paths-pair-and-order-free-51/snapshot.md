@@ -22,9 +22,9 @@ Stylesheet[0,44]
 
 ```
 a {
-flex-grow: 1;
-flex-shrink: 1;
-flex-basis: auto;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: auto;
 }
 ```
 
@@ -32,4 +32,10 @@ flex-basis: auto;
 
 ```
 a{flex:auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-grow:1;flex-shrink:1;flex-basis:auto}
 ```

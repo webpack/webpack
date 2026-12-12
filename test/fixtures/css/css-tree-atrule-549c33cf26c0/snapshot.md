@@ -28,12 +28,12 @@ Stylesheet[0,36]
 
 ```
 @atrule {
-.a {
-p: v;
-}
-.b {
-p: v;
-}
+  .a {
+    p: v;
+  }
+  .b {
+    p: v;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ p: v;
 
 ```
 @atrule{.a,.b{p:v}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@atrule { .a { p: v; } .b { p: v } }
 ```

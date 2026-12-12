@@ -78,23 +78,26 @@ Program[0,228] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var f = function e(p) {
-var b = p();
-console.log({b: b});
-{
-let a = p();
-console.log({x: a});
-try {
-throw 1;
-} catch (e) {
-var e = p();
-console.log({x: e}, a);
-}
-}
-};
-f(function() {
-return 42;
-});
+var f =
+  function e(p) {
+    var b = p();
+    console.log({ b: b });
+    {
+      let a = p();
+      console.log({ x: a });
+      try {
+        throw 1;
+      } catch (e) {
+        var e = p();
+        console.log({ x: e }, a);
+      }
+    }
+  };
+f(
+  function() {
+    return 42;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -107,4 +110,27 @@ var f=function e(p){var b=p();console.log({b:b});{let a=p();console.log({x:a});t
 
 ```
 var f=function(o){var b=o();console.log({b});{let x=o();console.log({x});try{throw 1}catch(e){var e=o();console.log({x:e},x)}}};f(function(){return 42});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var f = function e(p) {
+	var b = p();
+	console.log({ b: b });
+	{
+		let a = p();
+		console.log({ x: a });
+		try {
+			throw 1;
+		} catch (e) {
+			var e = p();
+			console.log({ x: e }, a);
+		}
+	}
+};
+f(function () {
+	return 42;
+});
+
 ```

@@ -22,11 +22,17 @@ Program[0,35] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var {propName = defaultValue} = obj;
+var { propName = defaultValue } = obj;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 var{propName=defaultValue}=obj;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var {propName = defaultValue} = obj
 ```

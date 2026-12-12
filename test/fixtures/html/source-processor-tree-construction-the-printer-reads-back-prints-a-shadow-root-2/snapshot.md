@@ -7,7 +7,7 @@ open[0,3|1,2] open[3,8|4,7] attr[18,32|33,37] open[8,38|9,17] text[38,39] close[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,56]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -32,4 +32,10 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[51,55]:adoption-agency-1
 
 ```
 <b></b><div><template shadowrootmode=open>s</template><b>x</b>y</div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<b><div><template shadowrootmode=open>s</template>x</b>y
 ```

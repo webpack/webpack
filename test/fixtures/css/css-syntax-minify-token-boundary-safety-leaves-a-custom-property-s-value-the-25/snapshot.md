@@ -24,11 +24,17 @@ error[11,11]:eof-in-url
 
 ```
 a {
---u: url(x);
+  --u: url(x);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--u:url(x
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--u:url(x

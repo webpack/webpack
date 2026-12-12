@@ -31,10 +31,10 @@ Program[0,74] sourceType="module"
 
 ```
 class Foo {
-#x=1;
-test() {
-class X extends(#x in {}){}
-}
+  #x=1;
+  test() {
+    class X extends(#x in {}){}
+  }
 }
 ```
 
@@ -42,4 +42,16 @@ class X extends(#x in {}){}
 
 ```
 class Foo{#x=1;test(){class X extends(#x in{}){}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  #x = 1;
+  test() {
+    class X extends (#x in {}) {};
+  }
+}
+
 ```

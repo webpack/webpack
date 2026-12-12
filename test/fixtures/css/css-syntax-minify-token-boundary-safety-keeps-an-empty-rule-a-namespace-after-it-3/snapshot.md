@@ -29,9 +29,8 @@ Stylesheet[0,63]
 ## prints {"mode":"beautify"}: code
 
 ```
-@totally-unknown;@supports (color:red) {
-}@namespace y "u";a {
-b: 1;
+@totally-unknown;@supports (color:red) {}@namespace y "u";a {
+  b: 1;
 }
 ```
 
@@ -39,4 +38,10 @@ b: 1;
 
 ```
 @totally-unknown;@supports(color:red){}@namespace y "u";a{b:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@totally-unknown;@supports (color:red){}@namespace y "u";a{b:1}
 ```

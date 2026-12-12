@@ -23,7 +23,7 @@ Stylesheet[0,39]
 
 ```
 a {
-color: oklch(59.686% 0.15619 49.7694);
+  color: oklch(59.686% 0.15619 49.7694);
 }
 ```
 
@@ -37,4 +37,10 @@ a{color:oklch(59.686% .15619 49.7694)}
 
 ```
 a{color:#c65d06;color:oklch(59.686% .15619 49.7694)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:oklch(59.686% 0.15619 49.7694)}
 ```

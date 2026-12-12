@@ -23,11 +23,18 @@ Program[0,10] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ ({a = b} = 0) ];
+[({ a = b } = 0)];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 [({a=b}=0)];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[{a=b}=0]
+
 ```

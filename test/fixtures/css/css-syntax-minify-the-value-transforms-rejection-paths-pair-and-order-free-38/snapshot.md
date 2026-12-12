@@ -22,9 +22,9 @@ Stylesheet[0,84]
 
 ```
 a {
-column-rule-width: medium;
-column-rule-style: groove;
-column-rule-color: rebeccapurple;
+  column-rule-width: medium;
+  column-rule-style: groove;
+  column-rule-color: rebeccapurple;
 }
 ```
 
@@ -32,4 +32,10 @@ column-rule-color: rebeccapurple;
 
 ```
 a{column-rule:groove#639}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{column-rule-width:medium;column-rule-style:groove;column-rule-color:rebeccapurple}
 ```

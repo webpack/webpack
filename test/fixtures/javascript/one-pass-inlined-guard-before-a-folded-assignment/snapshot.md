@@ -51,11 +51,11 @@ Program[0,104] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var x = {y: 1};
+var x = { y: 1 };
 var z = 0;
 function f(b) {
-if (z) return;
-b && (x.y = 2);
+  if (z) return;
+  b && (x.y = 2);
 }
 f(4);
 console.log(x.y);
@@ -77,4 +77,18 @@ var x={y:1};0||(x.y=2),console.log(x.y);
 
 ```
 var f={y:1};0||(f.y=2),console.log(f.y);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = { y: 1 };
+var z = 0;
+function f(b) {
+	if (z) return;
+	b && (x.y = 2);
+}
+f(4);
+console.log(x.y);
+
 ```

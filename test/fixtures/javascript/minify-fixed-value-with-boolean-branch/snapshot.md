@@ -98,13 +98,19 @@ Program[0,622] sourceType="module"
 
 ```
 function PlaylistLoader(src, vhs, options) {
-var _options = options, withCredentialsOption = _options.withCredentials, withCredentials = withCredentialsOption === void 0 ? false : withCredentialsOption, redirectsOption = _options.handleManifestRedirects, handleManifestRedirects = redirectsOption === void 0 ? false : redirectsOption;
-this.src = src;
-this.vhs_ = vhs;
-this.withCredentials = withCredentials;
-this.handleManifestRedirects = handleManifestRedirects;
+  var _options = options,
+  withCredentialsOption = _options.withCredentials,
+  withCredentials =
+    withCredentialsOption === void 0 ? false : withCredentialsOption,
+  redirectsOption = _options.handleManifestRedirects,
+  handleManifestRedirects =
+    redirectsOption === void 0 ? false : redirectsOption;
+  this.src = src;
+  this.vhs_ = vhs;
+  this.withCredentials = withCredentials;
+  this.handleManifestRedirects = handleManifestRedirects;
 }
-var loader = new PlaylistLoader("a", 1, {withCredentials: true});
+var loader = new PlaylistLoader("a", 1, { withCredentials: true });
 console.log(loader.withCredentials, loader.handleManifestRedirects);
 ```
 
@@ -124,4 +130,25 @@ function PlaylistLoader(src,vhs,options){var withCredentialsOption=options.withC
 
 ```
 function PlaylistLoader(src,vhs,options){var withCredentialsOption=options.withCredentials,redirectsOption=options.handleManifestRedirects;this.src=src,this.vhs_=vhs,this.withCredentials=withCredentialsOption!==void 0&&withCredentialsOption,this.handleManifestRedirects=redirectsOption!==void 0&&redirectsOption}var loader=new PlaylistLoader(`a`,1,{withCredentials:!0});console.log(loader.withCredentials,loader.handleManifestRedirects);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function PlaylistLoader(src, vhs, options) {
+	var _options = options,
+		withCredentialsOption = _options.withCredentials,
+		withCredentials =
+			withCredentialsOption === void 0 ? false : withCredentialsOption,
+		redirectsOption = _options.handleManifestRedirects,
+		handleManifestRedirects =
+			redirectsOption === void 0 ? false : redirectsOption;
+	this.src = src;
+	this.vhs_ = vhs;
+	this.withCredentials = withCredentials;
+	this.handleManifestRedirects = handleManifestRedirects;
+}
+var loader = new PlaylistLoader("a", 1, { withCredentials: true });
+console.log(loader.withCredentials, loader.handleManifestRedirects);
+
 ```

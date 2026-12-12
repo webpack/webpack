@@ -29,7 +29,7 @@ Stylesheet[0,57]
 
 ```
 a {
-animation: 2s linear 0s infinite alternate inherit;
+  animation: 2s linear 0s infinite alternate inherit;
 }
 ```
 
@@ -37,4 +37,10 @@ animation: 2s linear 0s infinite alternate inherit;
 
 ```
 a{animation:2s linear infinite alternate inherit}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: 2s linear 0s infinite alternate inherit; }
 ```

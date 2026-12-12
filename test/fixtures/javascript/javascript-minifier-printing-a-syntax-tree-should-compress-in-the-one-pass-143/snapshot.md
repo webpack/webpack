@@ -286,76 +286,76 @@ Program[0,699] sourceType="module"
 
 ```
 function a(b, c) {
-var j = b - c;
-return 10 - j;
+  var j = b - c;
+  return 10 - j;
 }
 function d(b, c) {
-var j = b - c;
-return j - 10;
+  var j = b - c;
+  return j - 10;
 }
 function e(b, c) {
-var j = b + c;
-return j * 2;
+  var j = b + c;
+  return j * 2;
 }
 function h(b, c) {
-var j = b ?? c;
-return j || 3;
+  var j = b ?? c;
+  return j || 3;
 }
 function k(b, c) {
-var j = b ** c;
-return j ** 2;
+  var j = b ** c;
+  return j ** 2;
 }
 function l(b, c) {
-var j = b + c;
-return j(1);
+  var j = b + c;
+  return j(1);
 }
 function m(b, c) {
-var j = b && c;
-return j.x;
+  var j = b && c;
+  return j.x;
 }
 function n(b, c) {
-var j = b + c;
-return g(j, 1);
+  var j = b + c;
+  return g(j, 1);
 }
 function o(b, c) {
-var j = b + c;
-throw j;
+  var j = b + c;
+  throw j;
 }
 function p(b, c) {
-var j = b + c;
-return [ j ];
+  var j = b + c;
+  return [j];
 }
 function q(b, c) {
-var j = b + c;
-return `${j}`;
+  var j = b + c;
+  return `${j}`;
 }
 function r(b, c) {
-var j = b + c;
-return j ? 1 : 2;
+  var j = b + c;
+  return j ? 1 : 2;
 }
 function s(b, c) {
-var j = b + c;
-return {x: j};
+  var j = b + c;
+  return { x: j };
 }
 function t(b, c) {
-var j = b + c;
-return {[j]: 1};
+  var j = b + c;
+  return { [j]: 1 };
 }
 function v(b, c) {
-var j = b + c;
-return [ ...j ];
+  var j = b + c;
+  return [...j];
 }
 function w(b, c) {
-var j = b + c;
-return new G(j);
+  var j = b + c;
+  return new G(j);
 }
 function x(b, c) {
-var j = function() {} + c;
-return j;
+  var j = function() {} + c;
+  return j;
 }
 function y(b, c) {
-var j = b + c, z = j;
-return z;
+  var j = b + c, z = j;
+  return z;
 }
 ```
 
@@ -369,4 +369,10 @@ function a(b,c){var j=b-c;return 10-j}function d(b,c){var j=b-c;return j-10}func
 
 ```
 function a(n,c){return 10-(n-c)}function d(n,c){return n-c-10}function e(n,c){return(n+c)*2}function h(n,c){return(n??c)||3}function k(n,c){return(n**c)**2}function l(n,c){return(n+c)(1)}function m(n,c){return(n&&c).x}function n(n,c){return g(n+c,1)}function o(n,c){throw n+c}function p(n,c){return[n+c]}function q(n,c){return`${n+c}`}function r(n,c){return n+c?1:2}function s(n,c){return{x:n+c}}function t(n,c){var r=n+c;return{[r]:1}}function v(n,c){return[...n+c]}function w(n,c){return new G(n+c)}function x(n,c){return function(){}+c}function y(n,c){return n+c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a(b,c){var j=b-c;return 10-j}function d(b,c){var j=b-c;return j-10}function e(b,c){var j=b+c;return j*2}function h(b,c){var j=b??c;return j||3}function k(b,c){var j=b**c;return j**2}function l(b,c){var j=b+c;return j(1)}function m(b,c){var j=b&&c;return j.x}function n(b,c){var j=b+c;return g(j,1)}function o(b,c){var j=b+c;throw j}function p(b,c){var j=b+c;return[j]}function q(b,c){var j=b+c;return`${j}`}function r(b,c){var j=b+c;return j?1:2}function s(b,c){var j=b+c;return{x:j}}function t(b,c){var j=b+c;return{[j]:1}}function v(b,c){var j=b+c;return[...j]}function w(b,c){var j=b+c;return new G(j)}function x(b,c){var j=function(){}+c;return j}function y(b,c){var j=b+c,z=j;return z}
 ```

@@ -21,8 +21,8 @@ Stylesheet[0,55]
 
 ```
 p {
-background-color: pink;
-background-color: orange;
+  background-color: pink;
+  background-color: orange;
 }
 ```
 
@@ -30,4 +30,10 @@ background-color: orange;
 
 ```
 p{background-color:orange}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p { background-color: pink; background-color: orange; }
 ```

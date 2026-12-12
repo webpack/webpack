@@ -21,8 +21,8 @@ Stylesheet[0,49]
 
 ```
 a {
---custom-property: 0;
---custom-property: 1;
+  --custom-property: 0;
+  --custom-property: 1;
 }
 ```
 
@@ -30,4 +30,10 @@ a {
 
 ```
 a{--custom-property:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --custom-property: 0; --custom-property: 1; }
 ```

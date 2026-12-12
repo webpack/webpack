@@ -20,8 +20,8 @@ Stylesheet[0,50]
 
 ```
 a {
--webkit-font-kerning: normal;
-font-kerning: normal;
+  -webkit-font-kerning: normal;
+  font-kerning: normal;
 }
 ```
 
@@ -35,4 +35,10 @@ a{-webkit-font-kerning:normal;font-kerning:normal}
 
 ```
 a{font-kerning:normal}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-font-kerning:normal;font-kerning:normal}
 ```

@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,23] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,1338]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,1338] name="html" name[17,21] content[22,1338] startTag[16,22]
     childNodes[0]: Element[23,752] name="head" name[24,28] content[29,752] startTag[23,29]
@@ -212,4 +212,42 @@ Document[0,0]
 
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+<title>Redundant</title>
+<style type="text/css">a{color:red}</style>
+<style type="text/template">a { not css </style>
+<link rel="stylesheet" type="text/css" media="all" href="x.css">
+<link rel="stylesheet" media="screen" href="y.css">
+<link rel="preload" as="font" type="font/woff2" href="f.woff2">
+<style media="all">b{color:blue}</style>
+<script type="text/javascript" src="a.js"></script>
+<script type="TEXT/JavaScript" src="b.js"></script>
+<script language="javascript" src="c.js"></script>
+<script charset="utf-8" src="z.js"></script>
+<script charset="iso-8859-1" src="w.js"></script>
+<script type="module" src="m.js"></script>
+<script type="" src="e.js"></script>
+<script type="application/ld+json">{"a":1}</script>
+</head>
+<body>
+<input type="text" name="a">
+<input type="checkbox" name="b">
+<form method="get" enctype="application/x-www-form-urlencoded"><button type="submit">b</button></form>
+<table><tr><td colspan="1">c</td><td colspan="2">d</td></tr></table>
+<textarea wrap="soft"></textarea>
+<input type="zzz" name="c">
+<form method="zzz" enctype="zzz"><button type="zzz">b</button></form>
+<video><track kind="subtitles" src="a.vtt"><track kind="zzz" src="b.vtt"></video>
+<map name="m"><area shape="zzz" coords="0,0,1,1" href="#a"></map>
+<img decoding="zzz" src="i.png" alt="i">
+</body>
+</html>
+
 ```

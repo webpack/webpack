@@ -111,16 +111,16 @@ Program[0,313] sourceType="module"
 var c = 1;
 var calls = [];
 function log(name) {
-calls.push(name);
+  calls.push(name);
 }
 function run(x) {
-function empty() {}
-x >= 0 && empty((c = 0, 0));
-x || empty(c = 2);
-x ? empty(c = 3) : 0;
-x && empty((log("a"), log("b")));
-x && empty(x > 1 ? log("c") : log("d"));
-return c;
+  function empty() {}
+  x >= 0 && empty((c = 0, 0));
+  x || empty(c = 2);
+  x ? empty(c = 3) : 0;
+  x && empty((log("a"), log("b")));
+  x && empty(x > 1 ? log("c") : log("d"));
+  return c;
 }
 console.log(run(0), run(2), calls);
 ```
@@ -135,4 +135,25 @@ var c=1;var calls=[];function log(name){calls.push(name)}function run(x){functio
 
 ```
 var c=1,calls=[];function log(name){calls.push(name)}function run(x){function empty(){}return x>=0&&(c=0),x||(c=2),x&&(c=3),x&&(log("a"),log("b")),x&&(log(x>1?"c":"d")),c}console.log(run(0),run(2),calls);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var c = 1;
+var calls = [];
+function log(name) {
+	calls.push(name);
+}
+function run(x) {
+	function empty() {}
+	x >= 0 && empty(((c = 0), 0));
+	x || empty((c = 2));
+	x ? empty((c = 3)) : 0;
+	x && empty((log("a"), log("b")));
+	x && empty(x > 1 ? log("c") : log("d"));
+	return c;
+}
+console.log(run(0), run(2), calls);
+
 ```

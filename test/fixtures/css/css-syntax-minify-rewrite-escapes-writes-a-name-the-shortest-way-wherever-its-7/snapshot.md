@@ -19,7 +19,7 @@ Stylesheet[0,16]
 
 ```
 .\31\61 b {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -33,4 +33,10 @@ top: 0;
 
 ```
 .\31 ab{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.\31\61 b{top:0}
 ```

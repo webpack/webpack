@@ -21,8 +21,8 @@ Stylesheet[0,60]
 
 ```
 div {
-content: "  test 1/2  ";
-content: '  test   1+2';
+  content: "  test 1/2  ";
+  content: '  test   1+2';
 }
 ```
 
@@ -30,4 +30,12 @@ content: '  test   1+2';
 
 ```
 div{content:"  test 1/2  ";content:"  test   1+2"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+  div {content: "  test 1/2  ";   content:'  test   1+2';
+}
+
 ```

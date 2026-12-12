@@ -22,5 +22,20 @@ Document[0,212]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/"
+  xmlns:cc="http://creativecommons.org/ns#"
+><metadata><dc:title>Credit</dc:title><cc:license>License</cc:license></metadata></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#"><metadata><dc:title>Credit</dc:title><cc:license>License</cc:license></metadata></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#"><metadata><dc:title>Credit</dc:title><cc:license>License</cc:license></metadata></svg>
 ```

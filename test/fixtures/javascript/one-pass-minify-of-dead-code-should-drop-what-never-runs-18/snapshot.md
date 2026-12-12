@@ -24,10 +24,10 @@ Program[0,45] sourceType="module"
 
 ```
 function f() {
-if (x) {
-throw a;
-}
-throw a;
+  if (x) {
+    throw a;
+  }
+  throw a;
 }
 ```
 
@@ -41,4 +41,11 @@ function f(){if(x){throw a}throw a}
 
 ```
 function f(){throw x,a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { if (x) { throw a } throw a; }
+
 ```

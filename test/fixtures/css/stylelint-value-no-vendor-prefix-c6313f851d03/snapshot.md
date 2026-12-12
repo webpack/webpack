@@ -19,7 +19,7 @@ Stylesheet[0,33]
 
 ```
 a {
--moz-user-select: -moz-all;
+  -moz-user-select: -moz-all;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-moz-user-select:-moz-all}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -moz-user-select: -moz-all; }
 ```

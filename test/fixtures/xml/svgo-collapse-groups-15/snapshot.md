@@ -54,3 +54,17 @@ Document[0,259]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g color="red"><g fill="none"><circle cx="130" cy="80" fill="currentColor" r="60"/><circle cx="350" cy="80" r="60" stroke="currentColor" stroke-width="4"/></g></g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<g color="red">
+		<g color="inherit" fill="none" stroke="none">
+			<circle cx="130" cy="80" r="60" fill="currentColor"/>
+			<circle cx="350" cy="80" r="60" stroke="currentColor" stroke-width="4"/>
+		</g>
+	</g>
+</svg>
+
+```

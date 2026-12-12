@@ -23,7 +23,7 @@ Stylesheet[0,36]
 
 ```
 a {
-TRANSITION: foo 0.008s linear;
+  TRANSITION: foo 0.008s linear;
 }
 ```
 
@@ -31,4 +31,10 @@ TRANSITION: foo 0.008s linear;
 
 ```
 a{transition:foo 8ms linear}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { TRANSITION: foo 0.008s linear; }
 ```

@@ -20,11 +20,17 @@ Stylesheet[0,18]
 
 ```
 a {
--ms-flex: 1 auto;
+  -ms-flex: 1 auto;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{-ms-flex:1 auto}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{-ms-flex:1 auto}

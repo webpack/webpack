@@ -23,7 +23,7 @@ Stylesheet[0,28]
 
 ```
 a {
-p: -MOZ-CALC(1deg + 1grad);
+  p: -MOZ-CALC(1deg + 1grad);
 }
 ```
 
@@ -31,4 +31,10 @@ p: -MOZ-CALC(1deg + 1grad);
 
 ```
 a{p:-moz-calc(1deg + 1grad)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:-MOZ-CALC(1deg + 1grad)}
 ```

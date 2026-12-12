@@ -33,7 +33,7 @@ Stylesheet[0,46]
 
 ```
 :not(.foo), #foo > :matches(ol, ul) {
-color: red;
+  color: red;
 }
 ```
 
@@ -41,4 +41,11 @@ color: red;
 
 ```
 #foo>:matches(ol,ul),:not(.foo){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:not(.foo),
+#foo > :matches(ol, ul){color:red}
 ```

@@ -27,11 +27,17 @@ Stylesheet[0,26]
 
 ```
 a {
-x: hsl(0 100% 50% / 1.5);
+  x: hsl(0 100% 50% / 1.5);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:hsl(0 100% 50% / 1.5)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:hsl(0 100% 50% / 1.5)}

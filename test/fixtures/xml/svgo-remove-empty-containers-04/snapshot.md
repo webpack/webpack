@@ -51,7 +51,10 @@ Document[0,389]
 ```
 <svg>
   <defs>
-    <filter id="feTileFilter" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="115" y="40" width="250" height="250">
+    <filter
+  id="feTileFilter" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"
+  x="115" y="40" width="250" height="250"
+>
       <feFlood x="115" y="40" width="54" height="19" flood-color="lime"/>
       <feOffset x="115" y="40" width="50" height="25" dx="6" dy="6" result="offset"/>
       <feTile/>
@@ -74,4 +77,35 @@ Document[0,389]
   </defs>
   <g filter="url(#feTileFilter)"/>
 </svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg>
+  <defs>
+    <filter id="feTileFilter" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="115" y="40" width="250" height="250">
+      <feFlood x="115" y="40" width="54" height="19" flood-color="lime"/>
+      <feOffset x="115" y="40" width="50" height="25" dx="6" dy="6" result="offset"/>
+      <feTile/>
+    </filter>
+  </defs>
+  <g filter="url(#feTileFilter)"/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg>
+  <defs>
+    <filter id="feTileFilter" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="115" y="40" width="250" height="250">
+      <feFlood x="115" y="40" width="54" height="19" flood-color="lime"/>
+      <feOffset x="115" y="40" width="50" height="25" dx="6" dy="6" result="offset"/>
+      <feTile/>
+    </filter>
+  </defs>
+  <g filter="url(#feTileFilter)"/>
+</svg>
+
 ```

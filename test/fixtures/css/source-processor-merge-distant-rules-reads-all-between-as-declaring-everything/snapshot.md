@@ -29,11 +29,11 @@ Stylesheet[0,39]
 
 ```
 .a {
-color: red;
+  color: red;
 }.b {
-all: unset;
+  all: unset;
 }.c {
-color: red;
+  color: red;
 }
 ```
 
@@ -44,6 +44,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+.a{color:red}.b{all:unset}.c{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{color:red}.b{all:unset}.c{color:red}

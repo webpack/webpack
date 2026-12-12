@@ -18,7 +18,7 @@ Stylesheet[0,28]
 
 ```
 a {
-transition-duration: 500ms;
+  transition-duration: 500ms;
 }
 ```
 
@@ -26,4 +26,10 @@ transition-duration: 500ms;
 
 ```
 a{transition-duration:.5s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition-duration:500ms}
 ```

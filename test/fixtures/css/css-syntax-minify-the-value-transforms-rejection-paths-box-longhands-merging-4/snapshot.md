@@ -24,8 +24,8 @@ Stylesheet[0,76]
 
 ```
 a {
-animation: placeholderShimmer 2s linear;
-animation-iteration-count: infinite;
+  animation: placeholderShimmer 2s linear;
+  animation-iteration-count: infinite;
 }
 ```
 
@@ -33,4 +33,10 @@ animation-iteration-count: infinite;
 
 ```
 a{animation:placeholderShimmer 2s linear infinite}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:placeholderShimmer 2s linear;animation-iteration-count:infinite}
 ```

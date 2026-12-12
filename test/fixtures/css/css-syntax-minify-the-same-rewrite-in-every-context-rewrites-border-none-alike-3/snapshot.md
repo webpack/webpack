@@ -25,9 +25,9 @@ Stylesheet[0,41]
 
 ```
 @supports (display:grid) {
-.a {
-border: none;
-}
+  .a {
+    border: none;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ border: none;
 
 ```
 @supports(display:grid){.a{border:none}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{border:none}}
 ```

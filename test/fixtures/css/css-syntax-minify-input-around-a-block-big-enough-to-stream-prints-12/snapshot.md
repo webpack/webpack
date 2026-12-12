@@ -31,52 +31,37 @@ warning[39,40]:missing-qualified-rule-block warning[78,79]:missing-qualified-rul
 ## prints {"mode":"beautify"}: code
 
 ```
-length 73316, sha256 c0597feed5687095
+length 121006, sha256 33b370a492131d37
 @layer x {
-A {
-border-radius: 1px;
-BORDER-RAD;
-A {
--webkit-border-radius: 1px;
-BORDER-RAD;
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.
+  A {
+    border-radius: 1px;
+    BORDER-RAD;
+    A {
+      -webkit-border-radius: 1px;
+      BORDER-RAD;
+      .c0>d0 {
+        color: red;
+        margin: 1px;
+      }
+      .c1>d1 {
+    
 …
-n: 1697px;
-}
-.c1697>d1697 {
-color: red;
-margin: 1698px;
-}
-.c1698>d1698 {
-color: red;
-margin: 1699px;
-}
-.c1699>d1699 {
-color: red;
-margin: 1700px;
-}
-a {
-b: c;
-}
-a {
-border-radius:1pxa {
-b: c;
-}
-}
-}
-}
+x;
+      }
+      .c1699>d1699 {
+        color: red;
+        margin: 1700px;
+      }
+      a {
+        b: c;
+      }
+      a {
+        border-radius:1pxa {
+          b: c;
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -87,4 +72,13 @@ length 59685, sha256 81c622c7d1eb6d2e
 @layer x{A{border-radius:1px;BORDER-RAD;A{-webkit-border-radius:1px;BORDER-RAD;.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{co
 …
 :red;margin:1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}a{b:c;border-radius:1pxa{b:c}}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 59684, sha256 e324e356eff6a845
+@layer x{A{border-radius:1px;BORDER-RAD;A{-webkit-border-radius:1px;BORDER-RAD;.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{co
+…
+r:red;margin:1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}a{b:c}a{border-radius:1pxa{b:c}}
 ```

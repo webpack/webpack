@@ -33,3 +33,14 @@ const createIdFilter = id => s => s.id === id;
 ```
 const createIdFilter=id=>s=>s.id===id;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const createIdFilter =
+  /** @param {string} id */
+  (id) =>
+  /** @param {any} s */
+  (s) => s.id === id
+
+```

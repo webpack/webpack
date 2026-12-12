@@ -20,7 +20,7 @@ Root[0,86]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
 something
 ---
@@ -52,4 +52,17 @@ something
 # hello world
 
 some content some content some content some content
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+something
+---
+
+# hello world
+
+some content some content some content some content
+
 ```

@@ -138,28 +138,39 @@ Program[0,589] sourceType="module"
 
 ```
 function name(options) {
-return options.name ? options.name : "anonymous";
+  return options.name ? options.name : "anonymous";
 }
 function nested(options) {
-return options.a.b ? options.a.b : 0;
+  return options.a.b ? options.a.b : 0;
 }
 function indexed(list) {
-return list[0] ? list[0] : "none";
+  return list[0] ? list[0] : "none";
 }
 function missing(options) {
-try {
-return options.name ? options.name : "anonymous";
-} catch (error) {
-return error.name;
+  try {
+    return options.name ? options.name : "anonymous";
+  } catch (error) {
+    return error.name;
+  }
 }
-}
-var counter = {count: 0, get next() {
-return ++this.count;
-}};
+var counter =
+  {
+    count: 0,
+    get next() {
+      return ++this.count;
+    }
+  };
 function getter() {
-return counter.next ? counter.next : 0;
+  return counter.next ? counter.next : 0;
 }
-console.log(name({name: "x"}), name({}), nested({a: {b: 2}}), indexed([]), missing(null), getter());
+console.log(
+  name({ name: "x" }),
+  name({}),
+  nested({ a: { b: 2 } }),
+  indexed([]),
+  missing(null),
+  getter()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -178,4 +189,43 @@ function name(options){return options.name||"anonymous"}function nested(options)
 
 ```
 function name(n){return n.name||"anonymous"}function nested(n){return n.a.b||0}function indexed(n){return n[0]||"none"}function missing(n){try{return n.name||"anonymous"}catch(n){return n.name}}var counter={count:0,get next(){return++this.count}};function getter(){return counter.next?counter.next:0}console.log(name({name:"x"}),name({}),nested({a:{b:2}}),indexed([]),missing(null),getter());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function name(options) {
+	return options.name ? options.name : "anonymous";
+}
+function nested(options) {
+	return options.a.b ? options.a.b : 0;
+}
+function indexed(list) {
+	return list[0] ? list[0] : "none";
+}
+function missing(options) {
+	try {
+		return options.name ? options.name : "anonymous";
+	} catch (error) {
+		return error.name;
+	}
+}
+var counter = {
+	count: 0,
+	get next() {
+		return ++this.count;
+	}
+};
+function getter() {
+	return counter.next ? counter.next : 0;
+}
+console.log(
+	name({ name: "x" }),
+	name({}),
+	nested({ a: { b: 2 } }),
+	indexed([]),
+	missing(null),
+	getter()
+);
+
 ```

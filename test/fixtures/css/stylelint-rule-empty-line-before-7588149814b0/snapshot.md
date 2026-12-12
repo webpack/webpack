@@ -22,9 +22,13 @@ Stylesheet[0,23]
 
 ```
 @media {
-b {
+  b {}
+  a {}
 }
-a {
-}
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"@media {\r\n  b {} a {} }"
 ```

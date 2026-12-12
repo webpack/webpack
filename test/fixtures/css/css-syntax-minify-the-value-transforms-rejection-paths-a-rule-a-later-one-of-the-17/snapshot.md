@@ -36,16 +36,16 @@ Stylesheet[0,55]
 
 ```
 a {
-color: red;
-top: 2px;
+  color: red;
+  top: 2px;
 }b {
-x: 1;
+  x: 1;
 }a {
-color: blue;
+  color: blue;
 }c {
-y: 1;
+  y: 1;
 }a {
-top: 1px;
+  top: 1px;
 }
 ```
 
@@ -53,4 +53,10 @@ top: 1px;
 
 ```
 b{x:1}a{color:blue}c{y:1}a{top:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;top:2px}b{x:1}a{color:blue}c{y:1}a{top:1px}
 ```

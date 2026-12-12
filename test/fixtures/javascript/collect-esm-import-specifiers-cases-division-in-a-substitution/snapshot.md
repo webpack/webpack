@@ -33,3 +33,9 @@ import "./a";
 ```
 const s=`${a/2}"`;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const s = `${a / 2}"`; import "./a";
+```

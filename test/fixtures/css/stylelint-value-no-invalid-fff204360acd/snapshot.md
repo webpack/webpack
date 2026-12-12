@@ -22,7 +22,7 @@ Stylesheet[0,32]
 
 ```
 a {
-content: attr(data-foo) );
+  content: attr(data-foo) );
 }
 ```
 
@@ -30,4 +30,10 @@ content: attr(data-foo) );
 
 ```
 a{content:attr(data-foo))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: attr(data-foo) ); }
 ```

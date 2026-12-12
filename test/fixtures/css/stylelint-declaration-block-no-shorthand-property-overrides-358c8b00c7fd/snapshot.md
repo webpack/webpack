@@ -21,8 +21,8 @@ Stylesheet[0,46]
 
 ```
 a {
-padding-left: 10px;
-padding-inline: 5px;
+  padding-left: 10px;
+  padding-inline: 5px;
 }
 ```
 
@@ -30,4 +30,10 @@ padding-inline: 5px;
 
 ```
 a{padding-left:10px;padding-inline:5px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding-left: 10px; padding-inline: 5px; }
 ```

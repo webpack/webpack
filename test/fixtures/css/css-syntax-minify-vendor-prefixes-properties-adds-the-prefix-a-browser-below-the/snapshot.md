@@ -18,7 +18,7 @@ Stylesheet[0,19]
 
 ```
 a {
-user-select: none;
+  user-select: none;
 }
 ```
 
@@ -89,6 +89,12 @@ a{user-select:none}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["safari TP"]}}: code
+
+```
+a{user-select:none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{user-select:none}

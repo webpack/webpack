@@ -65,12 +65,12 @@ Program[0,177] sourceType="module"
 ```
 var log = [];
 function first(x) {
-if (x) {}
-log.push("first", x);
+  if (x) {}
+  log.push("first", x);
 }
 function second(x) {
-var y = x;
-log.push("second", y);
+  var y = x;
+  log.push("second", y);
 }
 first(1);
 second(2);
@@ -93,4 +93,23 @@ var o=[];o.push("first",1),o.push("second",2),console.log(o.join());
 
 ```
 var log=[];function first(x){log.push("first",x)}function second(x){log.push("second",x)}first(1),second(2),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function first(x) {
+	if (x) {
+	}
+	log.push("first", x);
+}
+function second(x) {
+	var y = x;
+	log.push("second", y);
+}
+first(1);
+second(2);
+console.log(log.join());
+
 ```

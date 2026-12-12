@@ -16,11 +16,17 @@ Document[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg  a="'" b='x' />
+<svg a="'" b='x'/>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <svg a="'" b="x"/>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg  a="'" b='x' />
 ```

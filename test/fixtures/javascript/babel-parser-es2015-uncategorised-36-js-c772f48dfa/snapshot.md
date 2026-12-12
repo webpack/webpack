@@ -28,3 +28,9 @@ Program[0,16] sourceType="module"
 ```
 ([a,,b])=>42;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+([a, , b]) => 42
+```

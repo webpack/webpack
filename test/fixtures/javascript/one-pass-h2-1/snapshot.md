@@ -45,3 +45,10 @@ console.log((1/0).toPrecision(3),1/0*0,typeof(1/0),1/0>1);
 ```
 console.log("Infinity",NaN,"number",!0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log((2e308).toPrecision(3), 2e308 * 0, typeof 2e308, 2e308 > 1);
+
+```

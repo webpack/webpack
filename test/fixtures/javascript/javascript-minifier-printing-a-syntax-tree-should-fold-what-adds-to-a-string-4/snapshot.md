@@ -30,7 +30,7 @@ Program[0,39] sourceType="module"
 
 ```
 Object.prototype.valueOf = () => 7;
-a = [ 1 ] + "";
+a = [1] + "";
 ```
 
 ## prints {"mode":"minify"}: code
@@ -43,4 +43,10 @@ Object.prototype.valueOf=()=>7;a=[1]+"";
 
 ```
 Object.prototype.valueOf=()=>7,a=[1]+"";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.prototype.valueOf=()=>7;a=[1]+""
 ```

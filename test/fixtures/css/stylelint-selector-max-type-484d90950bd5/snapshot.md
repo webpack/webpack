@@ -27,7 +27,12 @@ Stylesheet[0,23]
 
 ```
 foo, bar {
-& > foo {
+  & > foo {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+foo, bar { & > foo {} }
 ```

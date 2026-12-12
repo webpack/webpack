@@ -63,7 +63,7 @@ let n8;
 let n9;
 let n10;
 function f() {
-return n10;
+  return n10;
 }
 ```
 
@@ -71,4 +71,10 @@ return n10;
 
 ```
 let n0;let n1;let n2;let n3;let n4;let n5;let n6;let n7;let n8;let n9;let n10;function f(){return n10}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+let n0;let n1;let n2;let n3;let n4;let n5;let n6;let n7;let n8;let n9;let n10;function f() { return n10; }
 ```

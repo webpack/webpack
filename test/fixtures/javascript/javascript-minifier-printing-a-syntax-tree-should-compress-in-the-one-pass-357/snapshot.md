@@ -21,8 +21,8 @@ Program[0,31] sourceType="module"
 
 ```
 function f() {
-g();
-{}
+  g();
+  {}
 }
 ```
 
@@ -33,6 +33,12 @@ function f(){g();{}}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
+
+```
+function f(){g();{/*! keep */}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(){g();{/*! keep */}}

@@ -29,9 +29,9 @@ Program[0,44] sourceType="module"
 
 ```
 try {
-u();
-} catch ({v}) {} finally {
-w();
+  u();
+} catch ({ v }) {} finally {
+  w();
 }
 ```
 
@@ -39,4 +39,10 @@ w();
 
 ```
 try{u()}catch({v}){}finally{w()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try { u() } catch ({ v }) {} finally { w() }
 ```

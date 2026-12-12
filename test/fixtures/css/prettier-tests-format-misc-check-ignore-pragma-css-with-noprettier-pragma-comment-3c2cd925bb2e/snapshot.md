@@ -20,7 +20,7 @@ Stylesheet[42,76]
 
 ```
 .class {
-display: none;
+  display: none;
 }
 ```
 
@@ -28,4 +28,13 @@ display: none;
 
 ```
 .class{display:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/** @noprettier -- reason to not format */
+
+.class {    display: none;    }
+
 ```

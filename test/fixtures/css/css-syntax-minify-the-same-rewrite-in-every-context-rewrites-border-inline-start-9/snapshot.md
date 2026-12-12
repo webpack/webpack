@@ -22,9 +22,9 @@ Stylesheet[0,32]
 
 ```
 .p {
-.a {
-border-inline-start: none;
-}
+  .a {
+    border-inline-start: none;
+  }
 }
 ```
 
@@ -35,6 +35,12 @@ border-inline-start: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.p{.a{border-inline-start:none}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p{.a{border-inline-start:none}}

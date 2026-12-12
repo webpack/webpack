@@ -23,7 +23,7 @@ warning[14,15]:missing-qualified-rule-block
 
 ```
 a {
-.bordered();
+  .bordered();
 }
 ```
 
@@ -31,4 +31,11 @@ a {
 
 ```
 a{.bordered()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {.bordered();}
+
 ```

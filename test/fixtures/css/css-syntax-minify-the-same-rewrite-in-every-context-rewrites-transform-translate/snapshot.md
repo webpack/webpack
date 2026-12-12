@@ -32,7 +32,7 @@ Stylesheet[0,54]
 
 ```
 .a {
-transform: translate(calc(0% + 1px),calc(0% - 2vw));
+  transform: translate(calc(0% + 1px),calc(0% - 2vw));
 }
 ```
 
@@ -46,4 +46,10 @@ transform: translate(calc(0% + 1px),calc(0% - 2vw));
 
 ```
 .a{transform:translate(1px,-2vw)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{transform:translate(calc(0% + 1px),calc(0% - 2vw))}
 ```

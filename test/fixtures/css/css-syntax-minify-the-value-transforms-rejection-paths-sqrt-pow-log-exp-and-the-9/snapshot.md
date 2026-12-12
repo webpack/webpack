@@ -22,7 +22,7 @@ Stylesheet[0,28]
 
 ```
 a {
-x: calc(cos(50grad)*100px);
+  x: calc(cos(50grad)*100px);
 }
 ```
 
@@ -30,4 +30,10 @@ x: calc(cos(50grad)*100px);
 
 ```
 a{x:70.71067812px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(cos(50grad)*100px)}
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,12]
 
 ```
 a {
-x: asin(1);
+  x: asin(1);
 }
 ```
 
@@ -27,4 +27,10 @@ x: asin(1);
 
 ```
 a{x:90deg}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:asin(1)}
 ```

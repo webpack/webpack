@@ -30,10 +30,10 @@ Program[0,53] sourceType="module"
 
 ```
 function f() {
-for (;0; ) try {} catch (e) {
-var e = 1;
-}
-return e;
+  for (;0;) try {} catch (e) {
+    var e = 1;
+  }
+  return e;
 }
 ```
 
@@ -47,4 +47,11 @@ function f(){for(;0;)try{}catch(e){var e=1}return e}
 
 ```
 function f(){var e;return e}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){for(;0;)try{}catch(e){var e=1}return e}
+
 ```

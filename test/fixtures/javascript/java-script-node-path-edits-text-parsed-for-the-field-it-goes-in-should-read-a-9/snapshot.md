@@ -19,11 +19,17 @@ Program[0,15] sourceType="module"
 
 ```
 function f() {
-x;
+  x;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(){x}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(){x}

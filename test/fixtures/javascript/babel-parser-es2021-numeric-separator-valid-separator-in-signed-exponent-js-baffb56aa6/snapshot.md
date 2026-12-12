@@ -35,3 +35,14 @@ Program[0,39] sourceType="module"
 ```
 1e10;1e-10;1e10;1e10;100;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+1e+1_0;
+1e-1_0;
+1E+1_0;
+1e1_0;
+1_0e+1;
+
+```

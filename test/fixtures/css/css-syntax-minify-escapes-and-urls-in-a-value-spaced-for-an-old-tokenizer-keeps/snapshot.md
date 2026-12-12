@@ -22,11 +22,17 @@ Stylesheet[0,40]
 
 ```
 .a {
-background: x\)url(y ".x{color:red}");
+  background: x\)url(y ".x{color:red}");
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{background:x\)url(y ".x{color:red}")}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{background:x\)url(y ".x{color:red}")}

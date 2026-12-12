@@ -26,11 +26,11 @@ Stylesheet[0,79]
 
 ```
 a {
-margin-top: 1px;
-margin: 9px;
-margin-right: 2px;
-margin-bottom: 1px;
-margin-left: 2px;
+  margin-top: 1px;
+  margin: 9px;
+  margin-right: 2px;
+  margin-bottom: 1px;
+  margin-left: 2px;
 }
 ```
 
@@ -38,4 +38,10 @@ margin-left: 2px;
 
 ```
 a{margin-top:1px;margin:9px 2px 1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin-top:1px;margin:9px;margin-right:2px;margin-bottom:1px;margin-left:2px}
 ```

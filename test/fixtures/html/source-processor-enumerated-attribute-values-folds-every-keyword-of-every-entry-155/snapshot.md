@@ -7,7 +7,7 @@ attr[8,16|18,28|17,18|28,29]" open[0,30|1,7] end=30
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,30]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[0,30]:expected-doctype-but-got-start-tag warning[30,30]:expected-closing
 
 ```
 <dialog closedby=ZzCustomZz></dialog>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<dialog closedby="ZzCustomZz">
 ```

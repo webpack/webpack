@@ -26,10 +26,10 @@ Program[0,42] sourceType="module"
 
 ```
 function f(a) {
-if (a) return;
-do {
-g();
-} while (a);
+  if (a) return;
+  do {
+    g();
+  } while (a);
 }
 ```
 
@@ -43,4 +43,10 @@ function f(a){if(a)return;do{g()}while(a)}
 
 ```
 function f(a){if(!a)do{g()}while(a)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a)return;do g();while(a)}
 ```

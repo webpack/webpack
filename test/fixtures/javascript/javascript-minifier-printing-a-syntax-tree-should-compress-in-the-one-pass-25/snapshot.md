@@ -95,35 +95,44 @@ Program[0,360] sourceType="module"
 
 ```
 function u() {
-g();
-var z = "z1", w = "w2", v = "v3";
-function k() {
-return w;
-}
-h(function() {
-return z;
-}, function() {
-function inner() {
-return v;
-}
-return inner;
-});
-return k;
+  g();
+  var z = "z1", w = "w2", v = "v3";
+  function k() {
+    return w;
+  }
+  h(
+    function() {
+      return z;
+    },
+    function() {
+      function inner() {
+        return v;
+      }
+      return inner;
+    }
+  );
+  return k;
 }
 function f(o) {
-function a(e) {
-return e + o;
-}
-const b = function() {
-return this;
-}, c = () => this;
-return [ function(x) {
-return a(x);
-}, function() {
-return b();
-}, function() {
-return c();
-} ];
+  function a(e) {
+    return e + o;
+  }
+  const b =
+    function() {
+      return this;
+    },
+  c = () => this;
+  return [
+    function(x) {
+      return a(x);
+    },
+    function() {
+      return b();
+    },
+    function() {
+      return c();
+    }
+  ];
 }
 ```
 
@@ -137,4 +146,10 @@ function u(){g();var z="z1",w="w2",v="v3";function k(){return w}h(function(){ret
 
 ```
 function u(){return g(),h(function(){return"z1"},function(){return function(){return"v3"}}),function(){return"w2"}}function f(n){let r=()=>this;return[function(r){return r+n},function(){return function(){return this}()},function(){return r()}]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function u(){ g(); var z = "z1", w = "w2", v = "v3"; function k(){ return w } h(function(){ return z }, function(){ function inner(){ return v } return inner }); return k } function f(o){ function a(e){ return e + o } const b = function(){ return this }, c = () => this; return [function(x){ return a(x) }, function(){ return b() }, function(){ return c() }] }
 ```

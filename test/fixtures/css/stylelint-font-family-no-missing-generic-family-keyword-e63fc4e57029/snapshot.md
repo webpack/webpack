@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-font: small-caption;
+  font: small-caption;
 }
 ```
 
@@ -27,4 +27,10 @@ font: small-caption;
 
 ```
 a{font:small-caption}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: small-caption; }
 ```

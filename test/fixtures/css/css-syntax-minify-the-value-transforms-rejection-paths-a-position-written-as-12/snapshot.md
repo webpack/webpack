@@ -18,7 +18,7 @@ Stylesheet[0,28]
 
 ```
 a {
-background-position: right;
+  background-position: right;
 }
 ```
 
@@ -26,4 +26,10 @@ background-position: right;
 
 ```
 a{background-position:100%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-position:right}
 ```

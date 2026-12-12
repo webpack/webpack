@@ -21,8 +21,8 @@ Stylesheet[0,46]
 
 ```
 a {
-overflow: auto;
-overflow-inline: hidden;
+  overflow: auto;
+  overflow-inline: hidden;
 }
 ```
 
@@ -30,4 +30,10 @@ overflow-inline: hidden;
 
 ```
 a{overflow:auto;overflow-inline:hidden}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { overflow: auto; overflow-inline: hidden; }
 ```

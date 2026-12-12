@@ -19,11 +19,17 @@ Stylesheet[0,20]
 
 ```
 a {
-p: -webkit-func(n);
+  p: -webkit-func(n);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:-webkit-func(n)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:-webkit-func(n)}

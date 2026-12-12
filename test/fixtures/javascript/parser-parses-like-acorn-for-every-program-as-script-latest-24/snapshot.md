@@ -56,20 +56,20 @@ Program[0,148] sourceType="module"
 
 ```
 class A extends B {
-constructor() {
-super();
-}
-static s() {}
-get g() {}
-set s(v) {}
-#p=1;
-static #q;
-static {
-this.x;
-}
-m() {
-return #p in this;
-}
+  constructor() {
+    super();
+  }
+  static s() {}
+  get g() {}
+  set s(v) {}
+  #p=1;
+  static #q;
+  static {
+    this.x;
+  }
+  m() {
+    return #p in this;
+  }
 }
 ```
 
@@ -77,4 +77,10 @@ return #p in this;
 
 ```
 class A extends B{constructor(){super()}static s(){}get g(){}set s(v){}#p=1;static#q;static{this.x}m(){return#p in this}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B { constructor() { super(); } static s() {} get g() {} set s(v) {} #p = 1; static #q; static { this.x } m() { return #p in this } }
 ```

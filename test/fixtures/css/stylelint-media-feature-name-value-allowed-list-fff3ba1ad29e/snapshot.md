@@ -33,6 +33,5 @@ Stylesheet[0,63]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media screen and (min-width: 768px) and (min-width: 1000px) {
-}
+@media screen and (min-width: 768px) and (min-width: 1000px) {}
 ```

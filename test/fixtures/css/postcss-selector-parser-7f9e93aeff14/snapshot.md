@@ -21,7 +21,7 @@ Stylesheet[0,18]
 
 ```
 h1, #id {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 #id,h1{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h1, #id{color:red}
 ```

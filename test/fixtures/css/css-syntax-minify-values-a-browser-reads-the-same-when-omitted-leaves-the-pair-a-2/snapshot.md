@@ -58,20 +58,20 @@ Stylesheet[0,279]
 
 ```
 .a {
-color: var(--webpack-light,#fff)var(--webpack-dark,#000);
+  color: var(--webpack-light,#fff)var(--webpack-dark,#000);
 }.b {
-color-scheme: light dark;
---webpack-light: red;
---webpack-light: initial;
---webpack-dark: ;
+  color-scheme: light dark;
+  --webpack-light: red;
+  --webpack-light: initial;
+  --webpack-dark: ;
 }@media (prefers-color-scheme:dark) {
-.b {
---webpack-light: ;
---webpack-dark: initial;
-}
+  .b {
+    --webpack-light: ;
+    --webpack-dark: initial;
+  }
 }:where(:root) {
---webpack-light: initial;
---webpack-dark: ;
+  --webpack-light: initial;
+  --webpack-dark: ;
 }
 ```
 
@@ -82,6 +82,12 @@ color-scheme: light dark;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+.a{color:var(--webpack-light,#fff)var(--webpack-dark,#000)}.b{color-scheme:light dark;--webpack-light:red;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){.b{--webpack-light:;--webpack-dark:initial}}:where(:root){--webpack-light:initial;--webpack-dark:}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{color:var(--webpack-light,#fff)var(--webpack-dark,#000)}.b{color-scheme:light dark;--webpack-light:red;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){.b{--webpack-light:;--webpack-dark:initial}}:where(:root){--webpack-light:initial;--webpack-dark:}

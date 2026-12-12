@@ -32,9 +32,9 @@ Stylesheet[0,63]
 
 ```
 @media (width>=600px) {
-.a {
-transform: translateZ(calc(0% + 1px));
-}
+  .a {
+    transform: translateZ(calc(0% + 1px));
+  }
 }
 ```
 
@@ -45,6 +45,12 @@ transform: translateZ(calc(0% + 1px));
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@media (width>=600px){.a{transform:translateZ(calc(0% + 1px))}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media (width>=600px){.a{transform:translateZ(calc(0% + 1px))}}

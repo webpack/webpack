@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-will-change: auto;
+  will-change: auto;
 }
 ```
 
@@ -27,4 +27,10 @@ will-change: auto;
 
 ```
 a{will-change:auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { will-change: auto; }
 ```

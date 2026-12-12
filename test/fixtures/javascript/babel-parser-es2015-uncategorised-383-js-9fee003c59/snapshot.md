@@ -25,3 +25,10 @@ export class Foo {}
 ```
 export class Foo{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export class Foo {}
+
+```

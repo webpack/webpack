@@ -36,7 +36,7 @@ Program[0,58] sourceType="module"
 
 ```
 (function(...[a]) {})(...b);
-(function(...{length}) {})();
+(function(...{ length }) {})();
 x = 1;
 ```
 
@@ -50,4 +50,10 @@ x = 1;
 
 ```
 !function(...[n]){}(...b),function(...{length:n}){}(),x=1;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(...[a]){})(...b);(function(...{length}){})();x=1
 ```

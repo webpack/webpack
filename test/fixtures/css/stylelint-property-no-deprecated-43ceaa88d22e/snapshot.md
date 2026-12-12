@@ -26,7 +26,7 @@ Stylesheet[0,31]
 
 ```
 a {
-clip-path: rect(0 0 0 0);
+  clip-path: rect(0 0 0 0);
 }
 ```
 
@@ -34,4 +34,10 @@ clip-path: rect(0 0 0 0);
 
 ```
 a{clip-path:rect(0 0 0 0)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { clip-path: rect(0 0 0 0); }
 ```

@@ -18,11 +18,17 @@ Stylesheet[0,18]
 
 ```
 a {
-border-top: none;
+  border-top: none;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{border-top:none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{border-top:none}

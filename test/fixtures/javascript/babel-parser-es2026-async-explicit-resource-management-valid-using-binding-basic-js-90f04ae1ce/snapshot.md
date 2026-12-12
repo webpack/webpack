@@ -22,7 +22,7 @@ Program[0,58] sourceType="module"
 
 ```
 async function f() {
-await using basic = getReader();
+  await using basic = getReader();
 }
 ```
 
@@ -30,4 +30,13 @@ await using basic = getReader();
 
 ```
 async function f(){await using basic=getReader()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  await using basic = getReader();
+}
+
 ```

@@ -22,7 +22,7 @@ Stylesheet[0,52]
 
 ```
 a {
-font-family: '-webkit-control', '-moz-button';
+  font-family: '-webkit-control', '-moz-button';
 }
 ```
 
@@ -30,4 +30,10 @@ font-family: '-webkit-control', '-moz-button';
 
 ```
 a{font-family:-webkit-control,-moz-button}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: '-webkit-control', '-moz-button'; }
 ```

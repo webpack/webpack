@@ -81,23 +81,33 @@ Program[0,229] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(function(x, y, z) {
-return 123;
-}());
-console.log(function(x, y, z) {
-return z;
-}());
-console.log(function(x) {
-return 6;
-}(a));
+console.log(
+  function(x, y, z) {
+    return 123;
+  }()
+);
+console.log(
+  function(x, y, z) {
+    return z;
+  }()
+);
+console.log(
+  function(x) {
+    return 6;
+  }(a)
+);
 function q(b) {
-console.log(function(x, y) {
-return x;
-}(b));
+  console.log(
+    function(x, y) {
+      return x;
+    }(b)
+  );
 }
-console.log(function(x) {
-return arguments.length;
-}());
+console.log(
+  function(x) {
+    return arguments.length;
+  }()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -110,4 +120,10 @@ console.log(function(x,y,z){return 123}());console.log(function(x,y,z){return z}
 
 ```
 console.log(123),console.log(void 0),console.log((a,6));function q(n){console.log(n)}console.log(function(n){return arguments.length}());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log((function(x,y,z){return 123})());console.log(function(x,y,z){return z}());console.log(function(x){return 6}(a));function q(b){console.log(function(x,y){return x}(b))}console.log(function(x){return arguments.length}())
 ```

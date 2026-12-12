@@ -118,20 +118,20 @@ Program[0,300] sourceType="module"
 
 ```
 export function a(p) {
-var o = p.x;
-for (let q = h(o); q; q--) g(q, q);
+  var o = p.x;
+  for (let q = h(o); q; q--) g(q, q);
 }
 export function b(p) {
-var o = [ p ];
-for (let q = h(o); q; q--) g(q, q);
+  var o = [p];
+  for (let q = h(o); q; q--) g(q, q);
 }
 export function c(p) {
-var o = e(t);
-for (let q = h(o); q; q--) g(q, q, p);
+  var o = e(t);
+  for (let q = h(o); q; q--) g(q, q, p);
 }
 export function d(p) {
-var o = p.x;
-for (var q = h(o); q; q--) g(q, q);
+  var o = p.x;
+  for (var q = h(o); q; q--) g(q, q);
 }
 ```
 
@@ -145,4 +145,14 @@ export function a(p){var o=p.x;for(let q=h(o);q;q--)g(q,q)}export function b(p){
 
 ```
 export function a(o){var q=o.x;for(let o=h(q);o;o--)g(o,o)}export function b(o){var q=[o];for(let o=h(q);o;o--)g(o,o)}export function c(o){for(let q=h(e(t));q;q--)g(q,q,o)}export function d(o){for(var q=h(o.x);q;q--)g(q,q)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function a(p) { var o = p.x; for (let q = h(o); q; q--) g(q, q); }
+export function b(p) { var o = [p]; for (let q = h(o); q; q--) g(q, q); }
+export function c(p) { var o = e(t); for (let q = h(o); q; q--) g(q, q, p); }
+export function d(p) { var o = p.x; for (var q = h(o); q; q--) g(q, q); }
+
 ```

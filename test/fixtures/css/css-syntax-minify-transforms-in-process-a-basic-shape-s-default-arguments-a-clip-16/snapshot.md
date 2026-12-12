@@ -29,7 +29,7 @@ Stylesheet[0,40]
 
 ```
 a {
-clip-path: rect(0 1px 2px 3px round 0);
+  clip-path: rect(0 1px 2px 3px round 0);
 }
 ```
 
@@ -37,4 +37,10 @@ clip-path: rect(0 1px 2px 3px round 0);
 
 ```
 a{clip-path:rect(0 1px 2px 3px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:rect(0 1px 2px 3px round 0)}
 ```

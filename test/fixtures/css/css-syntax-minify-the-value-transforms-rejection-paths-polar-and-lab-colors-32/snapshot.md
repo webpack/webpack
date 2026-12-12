@@ -23,11 +23,17 @@ Stylesheet[0,22]
 
 ```
 a {
-x: oklch(90% .4 140);
+  x: oklch(90% .4 140);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:oklch(90% .4 140)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:oklch(90% .4 140)}

@@ -22,9 +22,9 @@ Stylesheet[0,43]
 
 ```
 @keyframes k {
-0% {
-transform: translate(1rem);
-}
+  0% {
+    transform: translate(1rem);
+  }
 }
 ```
 
@@ -35,6 +35,12 @@ transform: translate(1rem);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@keyframes k{0%{transform:translate(1rem)}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes k{0%{transform:translate(1rem)}}

@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-list-style: inherit;
+  list-style: inherit;
 }
 ```
 
@@ -27,4 +27,10 @@ list-style: inherit;
 
 ```
 a{list-style:inherit}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: inherit; }
 ```

@@ -29,12 +29,12 @@ Stylesheet[0,73]
 
 ```
 .p {
-&:hover {
-cursor: pointer;
-line-height: 0;
-display: block;
-position: relative;
-}
+  &:hover {
+    cursor: pointer;
+    line-height: 0;
+    display: block;
+    position: relative;
+  }
 }
 ```
 
@@ -45,6 +45,12 @@ position: relative;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.p{&:hover{cursor:pointer;line-height:0;display:block;position:relative}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p{&:hover{cursor:pointer;line-height:0;display:block;position:relative}}

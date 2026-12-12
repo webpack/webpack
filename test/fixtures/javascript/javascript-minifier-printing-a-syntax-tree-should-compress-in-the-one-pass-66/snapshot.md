@@ -26,8 +26,8 @@ Program[0,53] sourceType="module"
 
 ```
 function f() {
-var m = function() {};
-h(m);
+  var m = function() {};
+  h(m);
 }
 ```
 
@@ -41,4 +41,10 @@ function f(){var m=function(){};h(m)}
 
 ```
 function f(){var n=function(){}/* keep */;h(n)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var m = function(){} /* keep */; h(m) }
 ```

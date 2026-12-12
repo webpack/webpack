@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] attr[24,29|31,41|30,31|41,42]"
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,288]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -37,4 +37,10 @@ Document[0,0]
 
 ```
 <!doctype html><body><p title=&#123;{x}} class=&#36;{y}>&#123;{a}} &#123;{b}} &#123;{c}} &#36;{d} &#123;% e %}</p><svg><style>.b{content:"&lt;%= 3 %>"}</style></svg><p style='content : "&lt;%= 1 %>"'>s</p><button onclick='f("&lt;%= 2 %>")  ;'>b</button></body>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><body><p title="&#123;{x}}" class="&#36;{y}">&#123;{a}} &lbrace;{b}} {&#123;c}} &#36;{d} &#123;% e %}</p><svg><style>.b{content:"&lt;%= 3 %&gt;"}</style></svg><p style="content : &quot;&lt;%= 1 %&gt;&quot;">s</p><button onclick="f(&quot;&lt;%= 2 %&gt;&quot;)  ;">b</button>
 ```

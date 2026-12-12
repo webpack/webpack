@@ -31,8 +31,8 @@ Stylesheet[0,50]
 
 ```
 .a {
-color: red;
-color: if(style(--x:1):red;else:blue);
+  color: red;
+  color: if(style(--x:1):red;else:blue);
 }
 ```
 
@@ -43,6 +43,12 @@ color: if(style(--x:1):red;else:blue);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.a{color:red;color:if(style(--x:1):red;else:blue)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{color:red;color:if(style(--x:1):red;else:blue)}

@@ -23,7 +23,7 @@ Stylesheet[0,26]
 
 ```
 a:hover::before {
-color: red;
+  color: red;
 }
 ```
 
@@ -37,4 +37,10 @@ a:hover:before{color:red}
 
 ```
 a.hovered:before{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover::before{color:red}
 ```

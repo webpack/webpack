@@ -21,11 +21,17 @@ Stylesheet[0,23]
 
 ```
 a {
-gap: var(--a)var(--a);
+  gap: var(--a)var(--a);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{gap:var(--a)var(--a)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{gap:var(--a)var(--a)}

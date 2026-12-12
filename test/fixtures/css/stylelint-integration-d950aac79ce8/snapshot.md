@@ -24,9 +24,9 @@ Stylesheet[0,53]
 
 ```
 a {
-animation-name: bar;
+  animation-name: bar;
 }b {
-animation-name: baz;
+  animation-name: baz;
 }
 ```
 
@@ -34,4 +34,10 @@ animation-name: baz;
 
 ```
 a{animation-name:bar}b{animation-name:baz}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-name: bar; } b { animation-name: baz; }
 ```

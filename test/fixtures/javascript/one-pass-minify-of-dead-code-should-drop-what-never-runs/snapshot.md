@@ -26,11 +26,11 @@ Program[0,49] sourceType="module"
 
 ```
 try {
-true;
+  true;
 } catch (e) {
-true;
+  true;
 } finally {
-true;
+  true;
 }
 ```
 
@@ -38,4 +38,11 @@ true;
 
 ```
 try{true}catch(e){true}finally{true}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try { true } catch (e) { true } finally { true }
+
 ```

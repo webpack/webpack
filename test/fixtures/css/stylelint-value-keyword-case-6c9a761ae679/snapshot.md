@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-Background: deepPink;
+  Background: deepPink;
 }
 ```
 
@@ -27,4 +27,10 @@ Background: deepPink;
 
 ```
 a{background:#ff1493}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { Background: deepPink; }
 ```

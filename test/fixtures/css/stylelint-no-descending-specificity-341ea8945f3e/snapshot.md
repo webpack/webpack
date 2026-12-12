@@ -39,17 +39,17 @@ Stylesheet[0,79]
 
 ```
 .foo {
-& h2 {
-@media {
-color: red;
-}
-}
+  & h2 {
+    @media {
+      color: red;
+    }
+  }
 }h1 {
-& h2 {
-@media {
-color: red;
-}
-}
+  & h2 {
+    @media {
+      color: red;
+    }
+  }
 }
 ```
 
@@ -57,4 +57,10 @@ color: red;
 
 ```
 .foo{& h2{@media{color:red}}}h1{& h2{@media{color:red}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { & h2 { @media { color: red; } } } h1 { & h2 { @media { color: red; } } }
 ```

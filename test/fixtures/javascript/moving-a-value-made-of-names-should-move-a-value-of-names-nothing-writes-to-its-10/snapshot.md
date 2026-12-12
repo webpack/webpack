@@ -35,14 +35,20 @@ Program[0,43] sourceType="module"
 
 ```
 function f(o, t) {
-var w = o;
-o = 2;
-t.w = w;
-return t;
+  var w = o;
+  o = 2;
+  t.w = w;
+  return t;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(o,t){var w=o;o=2;t.w=w;return t}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(o,t){var w=o;o=2;t.w=w;return t}

@@ -39,7 +39,12 @@ Program[0,106] sourceType="module"
 
 ```
 function f(a) {
-return [ typeof a == "undefined", "undefined" !== typeof a.b, typeof g() != "undefined", typeof c > "u" ];
+  return [
+    typeof a == "undefined",
+    "undefined" !== typeof a.b,
+    typeof g() != "undefined",
+    typeof c > "u"
+  ];
 }
 ```
 
@@ -53,4 +58,10 @@ function f(a){return[typeof a=="undefined","undefined"!==typeof a.b,typeof g()!=
 
 ```
 function f(e){return[e===void 0,e.b!==void 0,g()!==void 0,typeof c>"u"]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){return[typeof a=="undefined","undefined"!==typeof a.b,typeof g()!="undefined",typeof c>"u"]}
 ```

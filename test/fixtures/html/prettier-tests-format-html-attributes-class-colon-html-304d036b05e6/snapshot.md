@@ -7,7 +7,7 @@ attr[8,13|15,147|14,15|147,148]" open[0,149|1,7] close[149,158|151,157] text[158
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,159]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -23,6 +23,22 @@ warning[0,149]:expected-doctype-but-got-start-tag
 ```
 
 ## prints {"mode":"beautify"}: code
+
+```
+<my-tag
+  class="md:foo-bg md:foo-color md:foo--sub-bg md:foo--sub-color xl:foo xl:prefix2 --prefix2--something-else unrelated_class_to_fill_80_chars"
+></my-tag>
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<my-tag class="md:foo-bg md:foo-color md:foo--sub-bg md:foo--sub-color xl:foo xl:prefix2 --prefix2--something-else unrelated_class_to_fill_80_chars"></my-tag>
+
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 <my-tag class="md:foo-bg md:foo-color md:foo--sub-bg md:foo--sub-color xl:foo xl:prefix2 --prefix2--something-else unrelated_class_to_fill_80_chars"></my-tag>

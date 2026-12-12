@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-view-timeline-name: foo;
+  view-timeline-name: foo;
 }
 ```
 
@@ -27,4 +27,10 @@ view-timeline-name: foo;
 
 ```
 a{view-timeline-name:foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { view-timeline-name: foo; }
 ```

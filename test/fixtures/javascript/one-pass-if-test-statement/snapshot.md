@@ -69,20 +69,20 @@ Program[0,235] sourceType="module"
 ```
 var calls = 0;
 function check() {
-calls++;
-return calls > 1;
+  calls++;
+  return calls > 1;
 }
 function run() {
-var unread;
-check();
-if (check()) {
-unread = 1;
-} else {
-unread = 2;
-}
-check();
-if (check()) {}
-return calls;
+  var unread;
+  check();
+  if (check()) {
+    unread = 1;
+  } else {
+    unread = 2;
+  }
+  check();
+  if (check()) {}
+  return calls;
 }
 console.log(run(), run());
 ```
@@ -103,4 +103,29 @@ var calls=0;function check(){return calls++,calls>1}function run(){return check(
 
 ```
 var calls=0;function check(){return calls++,calls>1}function run(){return check(),check(),check(),check(),calls}console.log(run(),run());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var calls = 0;
+function check() {
+	calls++;
+	return calls > 1;
+}
+function run() {
+	var unread;
+	check();
+	if (check()) {
+		unread = 1;
+	} else {
+		unread = 2;
+	}
+	check();
+	if (check()) {
+	}
+	return calls;
+}
+console.log(run(), run());
+
 ```

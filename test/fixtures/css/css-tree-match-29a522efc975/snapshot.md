@@ -19,11 +19,17 @@ Stylesheet[0,15]
 
 ```
 a {
-p: log(1grad);
+  p: log(1grad);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:log(1grad)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:log(1grad)}

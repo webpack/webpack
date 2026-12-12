@@ -37,3 +37,12 @@ export default m265 + 4;
 ```
 const n265=265;const m265=n265*2;export default m265+4;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n265 = 265;
+const m265 = n265 * 2;
+export default m265 + 4;
+
+```

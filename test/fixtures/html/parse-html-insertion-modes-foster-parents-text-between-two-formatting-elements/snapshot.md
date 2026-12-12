@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,19|17,18] text[19,20] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,42]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -31,4 +31,10 @@ warning[27,28]:unexpected-character-implies-table-voodoo warning[28,31]:unexpect
 
 ```
 <!doctype html>a<i>bc<b>de</b>f<table></table></i>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>a<i>b<table>c<b>d</i>e</b>f
 ```

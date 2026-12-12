@@ -9,3 +9,9 @@ comment[0,39|2,37|0,2]/* end=39
 ```
 Stylesheet[39,39]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable no-empty-source */
+```

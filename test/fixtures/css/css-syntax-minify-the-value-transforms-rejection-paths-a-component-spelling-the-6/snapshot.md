@@ -18,11 +18,17 @@ Stylesheet[0,21]
 
 ```
 a {
-grid-auto-flow: row;
+  grid-auto-flow: row;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-auto-flow:row}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-auto-flow:row}

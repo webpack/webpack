@@ -38,17 +38,17 @@ Stylesheet[0,150]
 
 ```
 a {
-margin-top: 1px;
-margin-right: 2px;
-margin-bottom: 1px;
-margin-left: 2px;
-padding-top: 1px;
-&:hover {
-x: 1;
-}
-padding-right: 2px;
-padding-bottom: 1px;
-padding-left: 2px;
+  margin-top: 1px;
+  margin-right: 2px;
+  margin-bottom: 1px;
+  margin-left: 2px;
+  padding-top: 1px;
+  &:hover {
+    x: 1;
+  }
+  padding-right: 2px;
+  padding-bottom: 1px;
+  padding-left: 2px;
 }
 ```
 
@@ -56,4 +56,10 @@ padding-left: 2px;
 
 ```
 a{margin:1px 2px;padding-top:1px;&:hover{x:1}padding-right:2px;padding-bottom:1px;padding-left:2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin-top:1px;margin-right:2px;margin-bottom:1px;margin-left:2px;padding-top:1px;&:hover{x:1}padding-right:2px;padding-bottom:1px;padding-left:2px}
 ```

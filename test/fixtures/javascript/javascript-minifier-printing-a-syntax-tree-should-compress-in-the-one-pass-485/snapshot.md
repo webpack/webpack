@@ -90,30 +90,30 @@ Program[0,204] sourceType="module"
 
 ```
 function f() {
-try {} finally {
-let x = foo();
-}
-for (;;) {
-const x = y;
-}
+  try {} finally {
+    let x = foo();
+  }
+  for (;;) {
+    const x = y;
+  }
 }
 function g() {
-if (x) {
-let a = f();
-} else g();
-while (x) {
-let y = z();
-if (1) continue;
-z();
-}
+  if (x) {
+    let a = f();
+  } else g();
+  while (x) {
+    let y = z();
+    if (1) continue;
+    z();
+  }
 }
 function h() {
-if (x) {
-let a = 1, b = f();
-} else h();
-if (x) {
-let a = f(), b = 1;
-} else h();
+  if (x) {
+    let a = 1, b = f();
+  } else h();
+  if (x) {
+    let a = f(), b = 1;
+  } else h();
 }
 ```
 
@@ -127,4 +127,10 @@ function f(){try{}finally{let x=foo()}for(;;){const x=y}}function g(){if(x){let 
 
 ```
 function f(){foo();for(;;)y}function g(){if(x)f();else g();for(;x;)z()}function h(){if(x)f();else h();if(x)f();else h()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){try{}finally{let x=foo()}for(;;){const x=y}}function g(){if(x){let a=f()}else g();while(x){let y=z();if(1)continue;z()}}function h(){if(x){let a=1,b=f()}else h();if(x){let a=f(),b=1}else h()}
 ```

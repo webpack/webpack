@@ -23,9 +23,9 @@ Program[0,55] sourceType="module"
 ```
 debugger;
 function outer() {
-if (outer) {
-debugger;
-}
+  if (outer) {
+    debugger;
+  }
 }
 ```
 
@@ -33,4 +33,11 @@ debugger;
 
 ```
 debugger;function outer(){if(outer){debugger}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+debugger;
+function outer() { if (outer) { debugger; } }
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 input::placeholder {
-color: red;
+  color: red;
 }
 ```
 
@@ -35,4 +35,10 @@ input::placeholder{color:red}
 
 ```
 input::-webkit-input-placeholder{color:red}input::placeholder{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+input::placeholder{color:red}
 ```

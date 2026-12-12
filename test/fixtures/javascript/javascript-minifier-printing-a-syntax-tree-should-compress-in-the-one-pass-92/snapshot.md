@@ -121,7 +121,20 @@ Program[0,287] sourceType="module"
 
 ```
 function f(o, a) {
-var b = {...o}.x, c = (o && {}).x, d = (o?.p).x, e = function() {}.prototype.x, h = (o += 1).x, i = (o = {}).y, j = [ 1 ][a()], k = [ 1 ][0], l = delete o.x, m = (a ? o : {}).x, n = (() => 1).prototype.x, p = class {}.prototype.x, q = ({} || o).x, r = (1 && {}).x;
+  var b = { ...o }.x,
+  c = (o && {}).x,
+  d = (o?.p).x,
+  e = function() {}.prototype.x,
+  h = (o += 1).x,
+  i = (o = {}).y,
+  j = [1][a()],
+  k = [1][0],
+  l = delete o.x,
+  m = (a ? o : {}).x,
+  n = (() => 1).prototype.x,
+  p = class {}.prototype.x,
+  q = ({} || o).x,
+  r = (1 && {}).x;
 }
 ```
 
@@ -135,4 +148,10 @@ function f(o,a){var b={...o}.x,c=(o&&{}).x,d=(o?.p).x,e=function(){}.prototype.x
 
 ```
 function f(o,x){({...o}).x,(o&&{}).x,(o?.p).x,(o+=1).x,(o={}).y,[1][x()],delete o.x,(x?o:{}).x,(()=>1).prototype.x,({}).x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o, a){ var b = ({ ...o }).x, c = (o && {}).x, d = (o?.p).x, e = (function(){}).prototype.x, h = (o += 1).x, i = (o = {}).y, j = [1][a()], k = [1][0], l = delete o.x, m = (a ? o : {}).x, n = (() => 1).prototype.x, p = (class {}).prototype.x, q = ({} || o).x, r = (1 && {}).x; }
 ```

@@ -30,9 +30,9 @@ Stylesheet[0,47]
 
 ```
 @supports selector(.a:HOVER > .b) {
-c {
-color: red;
-}
+  c {
+    color: red;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ color: red;
 
 ```
 @supports selector(.a:HOVER>.b){c{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(.a:HOVER > .b){c{color:red}}
 ```

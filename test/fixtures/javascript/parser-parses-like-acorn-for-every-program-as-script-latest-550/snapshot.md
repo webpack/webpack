@@ -25,8 +25,8 @@ Program[0,40] sourceType="module"
 
 ```
 a: b: while (1) {
-break a;
-continue b;
+  break a;
+  continue b;
 }
 ```
 
@@ -34,4 +34,10 @@ continue b;
 
 ```
 a:b:while(1){break a;continue b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a: b: while (1) { break a; continue b; }
 ```

@@ -19,7 +19,7 @@ Program[0,23] sourceType="module"
 
 ```
 {
-using ab = c;
+  using ab = c;
 }
 ```
 
@@ -27,4 +27,11 @@ using ab = c;
 
 ```
 {using ab=c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{ using \u0061b = c; }
+
 ```

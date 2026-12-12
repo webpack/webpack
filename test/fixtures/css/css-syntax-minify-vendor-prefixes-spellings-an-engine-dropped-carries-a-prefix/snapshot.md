@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 a {
-column-gap: 10px;
+  column-gap: 10px;
 }
 ```
 
@@ -32,4 +32,10 @@ a{column-gap:10px}
 
 ```
 a{-webkit-column-gap:10px;column-gap:10px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{column-gap:10px}
 ```

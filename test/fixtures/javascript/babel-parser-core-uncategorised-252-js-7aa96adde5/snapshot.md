@@ -21,7 +21,7 @@ Program[0,36] sourceType="module"
 
 ```
 done: while (true) {
-continue done;
+  continue done;
 }
 ```
 
@@ -29,4 +29,10 @@ continue done;
 
 ```
 done:while(true){continue done}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+done: while (true) { continue done }
 ```

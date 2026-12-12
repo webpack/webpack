@@ -1,0 +1,4 @@
+<script>
+x
+</script>
+text

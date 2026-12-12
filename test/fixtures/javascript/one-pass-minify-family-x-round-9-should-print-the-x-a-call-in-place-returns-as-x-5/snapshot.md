@@ -42,10 +42,10 @@ Program[0,67] sourceType="module"
 
 ```
 function f(t) {
-function h(t) {
-return !!(t.a ? t.b : t.c);
-}
-return h(t) ? 1 : 2;
+  function h(t) {
+    return !!(t.a ? t.b : t.c);
+  }
+  return h(t) ? 1 : 2;
 }
 ```
 
@@ -53,4 +53,10 @@ return h(t) ? 1 : 2;
 
 ```
 function f(t){function h(t){return!!(t.a?t.b:t.c)}return h(t)?1:2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t){function h(t){return !!(t.a?t.b:t.c)}return h(t)?1:2}
 ```

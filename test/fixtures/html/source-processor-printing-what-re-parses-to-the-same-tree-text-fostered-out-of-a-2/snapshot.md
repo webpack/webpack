@@ -7,7 +7,7 @@ text[0,5] open[5,12|6,11] warning[22,23]:invalid-first-character-of-tag-name tex
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,33]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[0,5]:expected-doctype-but-got-chars warning[22,23]:invalid-first-charact
 
 ```
 &&lt;b><<table></table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+&amp;<table>&lt;b&gt;<</frameset>
 ```

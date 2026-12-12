@@ -22,8 +22,8 @@ Stylesheet[0,37]
 
 ```
 a {
---foo: 1px;
-margin: var(--foo);
+  --foo: 1px;
+  margin: var(--foo);
 }
 ```
 
@@ -31,4 +31,10 @@ margin: var(--foo);
 
 ```
 a{--foo:1px;margin:var(--foo)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 1px; margin: var(--foo); }
 ```

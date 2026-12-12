@@ -33,13 +33,13 @@ Program[0,87] sourceType="module"
 
 ```
 class A extends B {
-constructor() {
-class C extends D {
-constructor() {
-super();
-}
-}
-}
+  constructor() {
+    class C extends D {
+      constructor() {
+        super();
+      }
+    }
+  }
 }
 ```
 
@@ -47,4 +47,10 @@ super();
 
 ```
 class A extends B{constructor(){class C extends D{constructor(){super()}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B { constructor() { class C extends D { constructor() { super() } } } }
 ```

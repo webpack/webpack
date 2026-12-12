@@ -34,7 +34,7 @@ Stylesheet[0,53]
 
 ```
 a::before, a::after, a::first-letter {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -42,4 +42,10 @@ color: pink;
 
 ```
 a:after,a:before,a:first-letter{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before, a::after, a::first-letter { color: pink; }
 ```

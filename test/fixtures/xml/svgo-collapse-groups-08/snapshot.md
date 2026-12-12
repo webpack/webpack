@@ -46,3 +46,17 @@ Document[0,199]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g attr1="val1"><path d="..." transform="rotate(45) scale(2)"/><path d="..."/></g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g attr1="val1">
+        <g transform="rotate(45)">
+            <path transform="scale(2)" d="..."/>
+        </g>
+        <path d="..."/>
+    </g>
+</svg>
+
+```

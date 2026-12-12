@@ -18,11 +18,17 @@ Stylesheet[0,10]
 
 ```
 a {
-p: liear;
+  p: liear;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:liear}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:liear}

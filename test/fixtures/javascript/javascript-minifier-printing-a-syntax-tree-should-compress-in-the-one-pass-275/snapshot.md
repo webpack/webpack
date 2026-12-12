@@ -26,8 +26,8 @@ Program[0,32] sourceType="module"
 
 ```
 function f(a) {
-if (a) return;
-l: g();
+  if (a) return;
+  l: g();
 }
 ```
 
@@ -41,4 +41,10 @@ function f(a){if(a)return;l:g()}
 
 ```
 function f(f){if(!f){g()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a)return;l:g()}
 ```

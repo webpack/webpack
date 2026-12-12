@@ -49,18 +49,18 @@ Stylesheet[0,258]
 
 ```
 @supports (animation-name: test) {
-@-custom-keyframe anim {
-from {
-color: black;
-}
-to {
-color: white;
-}
-}
+  @-custom-keyframe anim {
+    from {
+      color: black;
+    }
+    to {
+      color: white;
+    }
+  }
 }@support selector(:focus-visible) {
-a:focus-visible {
-background: yellow;
-}
+  a:focus-visible {
+    background: yellow;
+  }
 }
 ```
 
@@ -68,4 +68,26 @@ background: yellow;
 
 ```
 @supports(animation-name:test){@-custom-keyframe anim{from{color:#000}to{color:#fff}}}@support selector(:focus-visible){a:focus-visible{background:#ff0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (animation-name: test) {
+    @-custom-keyframe anim {
+        from {
+            color: black;
+        }
+        to {
+            color: white
+        }
+    }
+}
+
+@support selector(:focus-visible) {
+  a:focus-visible {
+    background: yellow;
+  }
+}
+
 ```

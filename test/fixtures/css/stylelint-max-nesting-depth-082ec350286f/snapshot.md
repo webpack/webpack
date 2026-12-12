@@ -33,14 +33,14 @@ Stylesheet[0,57]
 
 ```
 a {
-@nest b {
-@nest c {
-top: 0;
-@nest d {
-bottom: 0;
-}
-}
-}
+  @nest b {
+    @nest c {
+      top: 0;
+      @nest d {
+        bottom: 0;
+      }
+    }
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ bottom: 0;
 
 ```
 a{@nest b{@nest c{top:0;@nest d{bottom:0}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @nest b { @nest c { top: 0; @nest d { bottom: 0; }}}}
 ```

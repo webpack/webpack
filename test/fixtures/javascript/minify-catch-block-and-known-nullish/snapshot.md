@@ -74,21 +74,23 @@ Program[0,278] sourceType="module"
 let size = 5n;
 let missing = null;
 export function read(fallback) {
-return [ size ?? fallback(), missing ?? fallback() ];
+  return [size ?? fallback(), missing ?? fallback()];
 }
 export function guarded(run) {
-try {
-run();
-} catch {
-{
-console.log("failed");
-}
-}
+  try {
+    run();
+  } catch {
+    {
+      console.log("failed");
+    }
+  }
 }
 console.log(read(() => 1));
-guarded(() => {
-throw 1;
-});
+guarded(
+  () => {
+    throw 1;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -101,4 +103,28 @@ let size=5n;let missing=null;export function read(fallback){return[size??fallbac
 
 ```
 let size=5n;export function read(fallback){return[size,fallback()]}export function guarded(run){try{run()}catch{console.log("failed")}}console.log(read(()=>1)),guarded(()=>{throw 1});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+let size = 5n;
+let missing = null;
+export function read(fallback) {
+	return [size ?? fallback(), missing ?? fallback()];
+}
+export function guarded(run) {
+	try {
+		run();
+	} catch {
+		{
+			console.log("failed");
+		}
+	}
+}
+console.log(read(() => 1));
+guarded(() => {
+	throw 1;
+});
+
 ```

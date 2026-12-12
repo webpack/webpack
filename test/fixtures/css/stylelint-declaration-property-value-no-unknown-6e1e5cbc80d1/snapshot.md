@@ -24,7 +24,7 @@ Stylesheet[0,29]
 
 ```
 a {
-flex-grow: calc(2 - 1);
+  flex-grow: calc(2 - 1);
 }
 ```
 
@@ -32,4 +32,10 @@ flex-grow: calc(2 - 1);
 
 ```
 a{flex-grow:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { flex-grow: calc(2 - 1); }
 ```

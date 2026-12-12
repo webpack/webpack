@@ -34,15 +34,21 @@ Stylesheet[0,42]
 
 ```
 .a {
-x: 1;
+  x: 1;
 }@namespace u "urn:z";.b {
-y: 1;
+  y: 1;
 }.a {
-x: 1;
+  x: 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{x:1}@namespace u "urn:z";.b{y:1}.a{x:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{x:1}@namespace u "urn:z";.b{y:1}.a{x:1}

@@ -56,17 +56,22 @@ Program[0,202] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(function(a) {
-return a = 5;
-}(), function() {
-var b;
-return b = "set";
-}(), function(c) {
-c = 7;
-return c;
-}(), function(d) {
-return d = d + 1;
-}());
+console.log(
+  function(a) {
+    return a = 5;
+  }(),
+  function() {
+    var b;
+    return b = "set";
+  }(),
+  function(c) {
+    c = 7;
+    return c;
+  }(),
+  function(d) {
+    return d = d + 1;
+  }()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -91,4 +96,26 @@ console.log(5,"set",7,function(d){return d+1}());
 
 ```
 console.log(5,"set",7,function(n){return n+1}());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(
+	(function (a) {
+		return (a = 5);
+	})(),
+	(function () {
+		var b;
+		return (b = "set");
+	})(),
+	(function (c) {
+		c = 7;
+		return c;
+	})(),
+	(function (d) {
+		return (d = d + 1);
+	})()
+);
+
 ```

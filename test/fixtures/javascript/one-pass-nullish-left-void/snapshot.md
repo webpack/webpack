@@ -101,22 +101,22 @@ Program[0,549] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var counter = {value: 0};
+var counter = { value: 0 };
 function run(label) {
-console.log(label);
-return label;
+  console.log(label);
+  return label;
 }
 function pick(value) {
-return (run("first"), void value) ?? run("fallback");
+  return (run("first"), void value) ?? run("fallback");
 }
 function member() {
-return (run("member"), void counter.value) ?? 2;
+  return (run("member"), void counter.value) ?? 2;
 }
 function zero() {
-return (run("zero"), void 0) ?? 3;
+  return (run("zero"), void 0) ?? 3;
 }
 function called() {
-return (run("called"), void run("inner")) ?? 4;
+  return (run("called"), void run("inner")) ?? 4;
 }
 console.log(pick(1), member(), zero(), called());
 ```
@@ -143,4 +143,30 @@ var counter={value:0};function run(e){return console.log(e),e}function pick(e){r
 
 ```
 var counter={value:0};function run(label){return console.log(label),label}function pick(value){return run("first"),run("fallback")}function member(){return run("member"),counter.value,2}function zero(){return run("zero"),3}function called(){return run("called"),void run("inner"),4}console.log(pick(1),member(),zero(),called());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// `(y, void z) ?? 1` is `(y, z, 1)`: the `void` the left ends with goes.
+var counter = { value: 0 };
+function run(label) {
+	console.log(label);
+	return label;
+}
+function pick(value) {
+	return (run("first"), void value) ?? run("fallback");
+}
+function member() {
+	return (run("member"), void counter.value) ?? 2;
+}
+function zero() {
+	return (run("zero"), void 0) ?? 3;
+}
+// A call or a parenthesized value after `void` keeps it.
+function called() {
+	return (run("called"), void run("inner")) ?? 4;
+}
+console.log(pick(1), member(), zero(), called());
+
 ```

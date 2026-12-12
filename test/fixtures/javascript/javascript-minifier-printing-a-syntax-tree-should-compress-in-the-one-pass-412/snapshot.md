@@ -24,8 +24,8 @@ Program[0,21] sourceType="module"
 
 ```
 {
-"use strict";
-g();
+  "use strict";
+  g();
 }
 x = 1;
 ```
@@ -40,4 +40,10 @@ x = 1;
 
 ```
 {"use strict";g()}x=1;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{"use strict";g()}x=1
 ```

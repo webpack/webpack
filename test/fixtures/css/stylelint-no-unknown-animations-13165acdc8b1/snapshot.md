@@ -29,13 +29,18 @@ Stylesheet[0,63]
 
 ```
 a {
-animation: BAZ 100MS EASE-IN BACKWARDS;
-}@keyframes BAR {
-}
+  animation: BAZ 100MS EASE-IN BACKWARDS;
+}@keyframes BAR {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 a{animation:BAZ.1s EASE-IN BACKWARDS}@keyframes BAR{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: BAZ 100MS EASE-IN BACKWARDS; } @keyframes BAR {}
 ```

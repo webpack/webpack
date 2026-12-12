@@ -18,7 +18,7 @@ Stylesheet[11,35]
 
 ```
 /*! keep */a {
-color: red;
+  color: red;
 }
 ```
 
@@ -26,4 +26,12 @@ color: red;
 
 ```
 /*! keep */a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! keep */
+/* drop */
+a{color:red}
 ```

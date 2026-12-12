@@ -22,7 +22,7 @@ warning[7,8]:unexpected-right-curly-bracket
 
 ```
 a {
-foo;
+  foo;
 }
 ```
 
@@ -30,4 +30,10 @@ foo;
 
 ```
 a{foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{ foo }
 ```

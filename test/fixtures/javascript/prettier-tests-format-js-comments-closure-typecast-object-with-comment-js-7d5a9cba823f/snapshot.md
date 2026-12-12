@@ -27,12 +27,29 @@ Program[0,176] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const objectWithComment = {foo: bar};
-const objectWithComment2 = {foo: bar};
+const objectWithComment = { foo: bar };
+const objectWithComment2 = { foo: bar };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const objectWithComment={foo:bar};const objectWithComment2={foo:bar};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const objectWithComment = /** @type MyType */ (
+  /* comment */
+  {
+    foo: bar
+  }
+);
+
+const objectWithComment2 = /** @type MyType */ (  /* comment */  {
+    foo: bar
+  }
+);
+
 ```

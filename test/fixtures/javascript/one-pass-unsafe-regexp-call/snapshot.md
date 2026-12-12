@@ -174,20 +174,20 @@ console.log(RegExp("^https//").source, String(RegExp("/")));
 console.log(4 / RegExp("ab").source.length, RegExp("x") instanceof RegExp);
 console.log(RegExp("").test("q"), RegExp("a", "g") !== RegExp("a", "g"));
 function make() {
-return RegExp("x", "g");
+  return RegExp("x", "g");
 }
 var first = make();
 first.lastIndex = 3;
 console.log(first === make(), make().lastIndex);
 try {
-RegExp("[");
+  RegExp("[");
 } catch (error) {
-console.log(error.name);
+  console.log(error.name);
 }
 try {
-RegExp("a", "gg");
+  RegExp("a", "gg");
 } catch (error) {
-console.log(error.name);
+  console.log(error.name);
 }
 console.log(RegExp("<\/script>").test("<\/script>"));
 ```
@@ -208,4 +208,32 @@ console.log(JSON.stringify("COMPASS? Overpass.".match(/(pass)/gi))),console.log(
 
 ```
 var words="COMPASS? Overpass.";console.log(JSON.stringify(words.match(/(pass)/gi))),console.log(/^https\/\//.source,(/\//)+""),console.log(4/ /ab/.source.length,/x/ instanceof RegExp),console.log(/(?:)/.test("q"),/a/g!==/a/g);function make(){return/x/g}var first=make();first.lastIndex=3,console.log(first===make(),make().lastIndex);try{RegExp("[")}catch(error){console.log(error.name)}try{RegExp("a","gg")}catch(error){console.log(error.name)}console.log(/<\/script>/.test("<\/script>"));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var words = "COMPASS? Overpass.";
+console.log(JSON.stringify(words.match(new RegExp("(pass)", "ig"))));
+console.log(RegExp("^https//").source, String(RegExp("/")));
+console.log(4 / RegExp("ab").source.length, RegExp("x") instanceof RegExp);
+console.log(RegExp("").test("q"), RegExp("a", "g") !== RegExp("a", "g"));
+function make() {
+	return RegExp("x", "g");
+}
+var first = make();
+first.lastIndex = 3;
+console.log(first === make(), make().lastIndex);
+try {
+	RegExp("[");
+} catch (error) {
+	console.log(error.name);
+}
+try {
+	RegExp("a", "gg");
+} catch (error) {
+	console.log(error.name);
+}
+console.log(RegExp("</script>").test("</script>"));
+
 ```

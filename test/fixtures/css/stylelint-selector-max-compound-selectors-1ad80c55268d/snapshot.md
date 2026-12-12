@@ -27,7 +27,7 @@ Stylesheet[0,21]
 
 ```
 a ~ h + d {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -35,4 +35,10 @@ top: 0;
 
 ```
 a~h+d{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a ~ h + d { top: 0; }
 ```

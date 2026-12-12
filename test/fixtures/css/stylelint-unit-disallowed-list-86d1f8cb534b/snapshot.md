@@ -29,9 +29,9 @@ Stylesheet[0,68]
 
 ```
 @media not (max-resolution: -300dpi) {
-body {
-background: green;
-}
+  body {
+    background: green;
+  }
 }
 ```
 
@@ -39,4 +39,10 @@ background: green;
 
 ```
 @media not (resolution<=-300dpi){body{background:green}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media not (max-resolution: -300dpi) { body { background: green; } }
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,27]
 
 ```
 a {
--WEBKIT-USER-SELECT: NONE;
+  -WEBKIT-USER-SELECT: NONE;
 }
 ```
 
@@ -26,4 +26,10 @@ a {
 
 ```
 a{-webkit-user-select:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-WEBKIT-USER-SELECT:NONE}
 ```

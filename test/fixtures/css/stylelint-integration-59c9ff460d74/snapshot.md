@@ -28,7 +28,7 @@ warning[75,76]:newline-in-string warning[80,81]:newline-in-string
 
 ```
 .foo {
-content: "horse 
+  content: "horse 
  "; }
 ;
 }
@@ -40,4 +40,15 @@ content: "horse
 .foo{content:"horse 
 "; }
 }
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      /* stylelint-disable block-no-empty */
+      .foo { content: "horse 
+"; }
+      /* stylelint-enable block-no-empty */
+    
 ```

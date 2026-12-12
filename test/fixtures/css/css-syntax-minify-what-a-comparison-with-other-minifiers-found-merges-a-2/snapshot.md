@@ -20,11 +20,17 @@ Stylesheet[0,26]
 
 ```
 a {
-container: x/inline-size;
+  container: x/inline-size;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{container:x/inline-size}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{container:x/inline-size}

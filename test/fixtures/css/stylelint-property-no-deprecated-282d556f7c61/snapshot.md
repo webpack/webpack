@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-ime-mode: active;
+  ime-mode: active;
 }
 ```
 
@@ -27,4 +27,10 @@ ime-mode: active;
 
 ```
 a{ime-mode:active}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { ime-mode: active; }
 ```

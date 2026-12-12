@@ -27,11 +27,11 @@ warning[3,4]:unexpected-right-curly-bracket warning[8,9]:unexpected-right-curly-
 
 ```
 # {
-a;
+  a;
 }# {
-a;
+  a;
 } {
-color: red;
+  color: red;
 }
 ```
 
@@ -39,4 +39,10 @@ color: red;
 
 ```
 #{a}{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+#{a} #{a} {color:red}
 ```

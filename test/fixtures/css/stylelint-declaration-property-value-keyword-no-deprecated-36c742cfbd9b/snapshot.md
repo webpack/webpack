@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-zOom: reset;
+  zOom: reset;
 }
 ```
 
@@ -27,4 +27,10 @@ zOom: reset;
 
 ```
 a{zoom:reset}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { zOom: /*qux*/reset/*baz*/; }
 ```

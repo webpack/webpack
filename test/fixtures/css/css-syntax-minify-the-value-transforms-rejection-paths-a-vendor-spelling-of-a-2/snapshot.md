@@ -33,7 +33,7 @@ Stylesheet[0,49]
 
 ```
 a {
--webkit-box-shadow: 0 1px 5px 0 rgba(0,0,0,0.2);
+  -webkit-box-shadow: 0 1px 5px 0 rgba(0,0,0,0.2);
 }
 ```
 
@@ -41,4 +41,10 @@ a {
 
 ```
 a{-webkit-box-shadow:0 1px 5px#0003}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-box-shadow:0 1px 5px 0 rgba(0,0,0,0.2)}
 ```

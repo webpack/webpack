@@ -26,11 +26,17 @@ Stylesheet[0,35]
 
 ```
 :unknown([{}()[{[()]}]]) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:unknown([{}()[{[()]}]]){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :unknown([{}()[{[()]}]]){color:red}

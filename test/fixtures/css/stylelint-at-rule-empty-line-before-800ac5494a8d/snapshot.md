@@ -21,13 +21,17 @@ Stylesheet[0,51]
 ## prints {"mode":"beautify"}: code
 
 ```
-@-webkit-keyframes foo {
-}@-webkit-keyframes bar {
-}
+@-webkit-keyframes foo {}@-webkit-keyframes bar {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @-webkit-keyframes foo{}@-webkit-keyframes bar{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@-webkit-keyframes foo {} @-webkit-keyframes bar {}
 ```

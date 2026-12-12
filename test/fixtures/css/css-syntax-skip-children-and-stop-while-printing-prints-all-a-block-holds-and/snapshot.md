@@ -21,7 +21,7 @@ Stylesheet[0,10]
 
 ```
 a {
-b: [c d];
+  b: [c d];
 }
 ```
 
@@ -50,6 +50,12 @@ SimpleBlock[4,9] !skipChildren
 ```
 
 ## prints {"mode":"minify","visit":{"types":["SimpleBlock","Ident","Hash","Comment"],"exit":true,"at":[{"type":"SimpleBlock","do":"skipChildren"}]}}: code
+
+```
+a{b:[c d]}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{b:[c d]}

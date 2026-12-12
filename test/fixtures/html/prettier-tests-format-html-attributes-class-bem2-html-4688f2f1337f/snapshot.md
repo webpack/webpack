@@ -7,7 +7,7 @@ attr[5,10|12,40|11,12|40,41]" open[0,42|1,4] text[42,45] attr[50,55|57,67|56,57|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,701]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -53,19 +53,13 @@ warning[0,42]:expected-doctype-but-got-start-tag
   <div class="news__tabs">
     <h1 class="news__tab-wrapper news__head-item">
       <a
-        class="home-link home-link_blue_yes news__tab news__tab_selected_yes mix-tabber__tab mix-tabber__tab_selected_yes"
-        tabindex="0"
-        aria-selected="true"
-        aria-controls="news_panel_news"
-        data-key="news"
-        id="news_tab_news"
-        data-stat-link="news.tab.link.news"
-        data-stat-select="news.tab.select.news"
-        target="_blank"
-        role="tab"
-        href="https://yandex.ru/news?msid=1581089780.29024.161826.172442&mlid=1581088893.glob_225"
-        rel="noopener"
-        >...</a>
+  class="home-link home-link_blue_yes news__tab news__tab_selected_yes mix-tabber__tab mix-tabber__tab_selected_yes"
+  tabindex="0" aria-selected="true" aria-controls="news_panel_news"
+  data-key="news" id="news_tab_news" data-stat-link="news.tab.link.news"
+  data-stat-select="news.tab.select.news" target="_blank" role="tab"
+  href="https://yandex.ru/news?msid=1581089780.29024.161826.172442&mlid=1581088893.glob_225"
+  rel="noopener"
+>...</a>
     </h1>
   </div>
 </div>
@@ -79,6 +73,33 @@ warning[0,42]:expected-doctype-but-got-start-tag
   <div class=news__tabs>
     <h1 class="news__tab-wrapper news__head-item">
       <a class="home-link home-link_blue_yes news__tab news__tab_selected_yes mix-tabber__tab mix-tabber__tab_selected_yes" tabindex=0 aria-selected=true aria-controls=news_panel_news data-key=news id=news_tab_news data-stat-link=news.tab.link.news data-stat-select=news.tab.select.news target=_blank role=tab href="https://yandex.ru/news?msid=1581089780.29024.161826.172442&mlid=1581088893.glob_225" rel=noopener>...</a>
+    </h1>
+  </div>
+</div>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div class="news__header widget__content">
+  <div class="news__tabs">
+    <h1 class="news__tab-wrapper news__head-item">
+      <a
+        class="home-link home-link_blue_yes news__tab news__tab_selected_yes mix-tabber__tab mix-tabber__tab_selected_yes"
+        tabindex="0"
+        aria-selected="true"
+        aria-controls="news_panel_news"
+        data-key="news"
+        id="news_tab_news"
+        data-stat-link="news.tab.link.news"
+        data-stat-select="news.tab.select.news"
+        target="_blank"
+        role="tab"
+        href="https://yandex.ru/news?msid=1581089780.29024.161826.172442&mlid=1581088893.glob_225"
+        rel="noopener"
+        >...</a
+      >
     </h1>
   </div>
 </div>

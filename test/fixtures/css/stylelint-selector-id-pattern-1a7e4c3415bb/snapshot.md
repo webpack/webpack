@@ -30,6 +30,16 @@ Stylesheet[53,187]
 ## prints {"mode":"beautify"}: code
 
 ```
-a #foo, a #bar, a #foo {
-}
+a #foo, a #bar, a #foo {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-id-pattern */
+a #foo, /* stylelint-disable-next-line selector-id-pattern */
+a #bar,
+/* stylelint-disable-next-line selector-id-pattern */
+a #foo
+{}
 ```

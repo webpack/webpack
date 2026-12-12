@@ -120,12 +120,12 @@ Stylesheet[0,437]
 
 ```
 a {
-background: linear-gradient(in hsl longer hue, red, red);
-background: radial-gradient(in hsl longer hue, red, red);
-background: conic-gradient(in hsl longer hue, red, red);
-background: repeating-linear-gradient(in hsl longer hue, red, red 50px);
-background: repeating-radial-gradient(in hsl longer hue, red, red 50px);
-background: repeating-conic-gradient(in hsl longer hue, red 0%, yellow 15%, red 33%);
+  background: linear-gradient(in hsl longer hue, red, red);
+  background: radial-gradient(in hsl longer hue, red, red);
+  background: conic-gradient(in hsl longer hue, red, red);
+  background: repeating-linear-gradient(in hsl longer hue, red, red 50px);
+  background: repeating-radial-gradient(in hsl longer hue, red, red 50px);
+  background: repeating-conic-gradient(in hsl longer hue, red 0%, yellow 15%, red 33%);
 }
 ```
 
@@ -133,4 +133,17 @@ background: repeating-conic-gradient(in hsl longer hue, red 0%, yellow 15%, red 
 
 ```
 a{background:linear-gradient(in hsl longer hue,red,red);background:radial-gradient(in hsl longer hue,red,red);background:conic-gradient(in hsl longer hue,red,red);background:repeating-linear-gradient(in hsl longer hue,red,red 50px);background:repeating-radial-gradient(in hsl longer hue,red,red 50px);background:repeating-conic-gradient(in hsl longer hue,red 0%,#ff0 15%,red 33%)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+				background: linear-gradient(in hsl longer hue, red, red);
+				background: radial-gradient(in hsl longer hue, red, red);
+				background: conic-gradient(in hsl longer hue, red, red);
+				background: repeating-linear-gradient(in hsl longer hue, red, red 50px);
+				background: repeating-radial-gradient(in hsl longer hue, red, red 50px);
+				background: repeating-conic-gradient(in hsl longer hue, red 0%, yellow 15%, red 33%);
+			}
 ```

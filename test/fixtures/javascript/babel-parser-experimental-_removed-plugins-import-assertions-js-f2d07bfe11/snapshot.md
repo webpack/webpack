@@ -23,3 +23,9 @@ import "x";
 ```
 import"x";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import "x" assert {};
+```

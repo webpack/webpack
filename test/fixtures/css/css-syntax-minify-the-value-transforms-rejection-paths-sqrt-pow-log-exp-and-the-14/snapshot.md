@@ -21,7 +21,7 @@ Stylesheet[0,19]
 
 ```
 a {
-x: calc(pi*100px);
+  x: calc(pi*100px);
 }
 ```
 
@@ -29,4 +29,10 @@ x: calc(pi*100px);
 
 ```
 a{x:314.1592654px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(pi*100px)}
 ```

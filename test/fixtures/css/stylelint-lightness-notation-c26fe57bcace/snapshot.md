@@ -24,7 +24,7 @@ Stylesheet[0,29]
 
 ```
 a {
-color: lch(0.7 0.1 241);
+  color: lch(0.7 0.1 241);
 }
 ```
 
@@ -32,4 +32,10 @@ color: lch(0.7 0.1 241);
 
 ```
 a{color:#020303}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: lch(0.7 0.1 241) }
 ```

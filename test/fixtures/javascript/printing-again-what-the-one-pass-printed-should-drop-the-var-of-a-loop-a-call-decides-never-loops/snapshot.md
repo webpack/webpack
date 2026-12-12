@@ -33,14 +33,25 @@ Program[0,63] sourceType="module"
 
 ```
 function m() {
-g();
-return 0;
+  g();
+  return 0;
 }
-for (var i = 0; m(); ) x(i);
+for (var i = 0; m();) x(i);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 function m(){g();return 0}for(var i=0;m();)x(i);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function m() {
+	g();
+	return 0;
+}
+for (var i = 0; m(); ) x(i);
+
 ```

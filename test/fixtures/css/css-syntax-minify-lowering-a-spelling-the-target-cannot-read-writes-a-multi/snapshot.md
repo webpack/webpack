@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-display: inline flex;
+  display: inline flex;
 }
 ```
 
@@ -49,6 +49,12 @@ a{display:inline flex}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 115"]}}: code
+
+```
+a{display:inline flex}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{display:inline flex}

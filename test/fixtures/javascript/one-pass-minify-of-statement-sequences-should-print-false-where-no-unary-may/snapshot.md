@@ -98,25 +98,25 @@ Program[0,216] sourceType="module"
 
 ```
 try {
-new true;
+  new true;
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 try {
-new false;
+  new false;
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
-console.log(false.a, true.a, false ** 2, [ false ][0]);
+console.log(false.a, true.a, false ** 2, [false][0]);
 try {
-false();
+  false();
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 try {
-false`t`;
+  false`t`;
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 
@@ -130,4 +130,10 @@ try{new true}catch(e){console.log(e.name)}try{new false}catch(e){console.log(e.n
 
 ```
 try{new(!0)}catch(e){console.log(e.name)}try{new(!1)}catch(e){console.log(e.name)}console.log((!1).a,(!0).a,0,!1);try{(!1)()}catch(e){console.log(e.name)}try{(!1)`t`}catch(e){console.log(e.name)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try{new true}catch(e){console.log(e.name)}try{new false}catch(e){console.log(e.name)}console.log(false.a,true.a,false**2,[false][0]);try{false()}catch(e){console.log(e.name)}try{false`t`}catch(e){console.log(e.name)}
 ```

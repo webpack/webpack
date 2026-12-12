@@ -26,3 +26,9 @@ if (morning) (function() {});
 ```
 if(morning)(function(){});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (morning) (function(){})
+```

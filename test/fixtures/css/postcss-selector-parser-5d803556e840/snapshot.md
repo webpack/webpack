@@ -21,7 +21,7 @@ Stylesheet[0,40]
 
 ```
 [title="Something \"weird\""] {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 [title='Something "weird"']{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[title="Something \"weird\""]{color:red}
 ```

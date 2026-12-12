@@ -25,9 +25,9 @@ Stylesheet[0,32]
 
 ```
 a {
-&::before {
-content: "";
-}
+  &::before {
+    content: "";
+  }
 }
 ```
 
@@ -35,4 +35,10 @@ content: "";
 
 ```
 a{&:before{content:""}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &::before { content: ""; } }
 ```

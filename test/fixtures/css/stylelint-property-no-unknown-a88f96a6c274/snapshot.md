@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 :export {
-my-property: 1;
+  my-property: 1;
 }
 ```
 
@@ -28,4 +28,10 @@ my-property: 1;
 
 ```
 :export{my-property:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:export { my-property: 1; }
 ```

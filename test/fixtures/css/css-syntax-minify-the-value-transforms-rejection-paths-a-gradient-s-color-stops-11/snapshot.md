@@ -21,11 +21,17 @@ Stylesheet[0,40]
 
 ```
 a {
-background: image-set(url(a.png) 100%);
+  background: image-set(url(a.png) 100%);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background:image-set(url(a.png) 100%)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:image-set(url(a.png) 100%)}

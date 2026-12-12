@@ -117,44 +117,44 @@ Stylesheet[0,494]
 
 ```
 @keyframes fadeIn {
-from {
-opacity: 0;
-}
-to {
-opacity: 1;
-}
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }@-webkit-keyframes fadeIn {
-from {
-opacity: 0;
-}
-to {
-opacity: 1;
-}
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }@keyframes a {
-from {
-top: 0;
-}
+  from {
+    top: 0;
+  }
 }@keyframes keptByProperty {
-from {
-top: 0;
-}
+  from {
+    top: 0;
+  }
 }@keyframes keptByFallback {
-from {
-top: 0;
-}
+  from {
+    top: 0;
+  }
 }@keyframes "quoted" {
-from {
-top: 0;
-}
+  from {
+    top: 0;
+  }
 }.one {
-animation: fadeIn 1s ease-in;
--webkit-animation-name: fadeIn;
+  animation: fadeIn 1s ease-in;
+  -webkit-animation-name: fadeIn;
 }.two {
-animation-name: missing, fadeIn;
+  animation-name: missing, fadeIn;
 }.three {
-animation: var(--motion, keptByFallback) 1s;
+  animation: var(--motion, keptByFallback) 1s;
 }:root {
---motion: keptByProperty;
+  --motion: keptByProperty;
 }
 ```
 
@@ -168,4 +168,20 @@ animation: var(--motion, keptByFallback) 1s;
 
 ```
 @keyframes b{0%{opacity:0}to{opacity:1}}@-webkit-keyframes b{0%{opacity:0}to{opacity:1}}@keyframes a{0%{top:0}}@keyframes keptByProperty{0%{top:0}}@keyframes keptByFallback{0%{top:0}}@keyframes "quoted"{0%{top:0}}.one{animation:b 1s ease-in;-webkit-animation-name:b}.two{animation-name:missing,b}.three{animation:var(--motion,keptByFallback)1s}:root{--motion:keptByProperty}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@-webkit-keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes a { from { top: 0 } }
+@keyframes keptByProperty { from { top: 0 } }
+@keyframes keptByFallback { from { top: 0 } }
+@keyframes "quoted" { from { top: 0 } }
+.one { animation: fadeIn 1s ease-in; -webkit-animation-name: fadeIn }
+.two { animation-name: missing, fadeIn }
+.three { animation: var(--motion, keptByFallback) 1s }
+:root { --motion: keptByProperty }
+
 ```

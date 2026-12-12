@@ -7,7 +7,7 @@ warning[12,13]:unexpected-null-character doctype[0,16|10,15|-1,-1|-1,-1] open[16
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,19]
   childNodes[0]: Doctype[0,16] name="ht�ml"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -31,4 +31,10 @@ warning[12,13]:unexpected-null-character warning[0,16]:unknown-doctype
 
 ```
 "<!doctype ht\u0000ml><p>"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"<!DOCTYPE ht\u0000ml><p>"
 ```

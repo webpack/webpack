@@ -31,13 +31,28 @@ Program[0,280] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-require("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
-require.resolve("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
-require.resolve.paths("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
+require(
+  "./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module"
+);
+require.resolve(
+  "./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module"
+);
+require.resolve.paths(
+  "./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module"
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 require("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");require.resolve("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");require.resolve.paths("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+require("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
+require.resolve("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
+require.resolve.paths("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
+
 ```

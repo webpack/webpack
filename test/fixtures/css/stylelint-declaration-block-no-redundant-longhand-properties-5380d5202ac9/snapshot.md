@@ -25,10 +25,10 @@ Stylesheet[0,115]
 
 ```
 a {
-scroll-padding-left: 40px;
-scroll-padding-right: 10px;
-scroll-padding-top: 20px;
-scroll-padding-bottom: 30px;
+  scroll-padding-left: 40px;
+  scroll-padding-right: 10px;
+  scroll-padding-top: 20px;
+  scroll-padding-bottom: 30px;
 }
 ```
 
@@ -36,4 +36,10 @@ scroll-padding-bottom: 30px;
 
 ```
 a{scroll-padding:20px 10px 30px 40px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { scroll-padding-left: 40px; scroll-padding-right: 10px; scroll-padding-top: 20px; scroll-padding-bottom: 30px; }
 ```

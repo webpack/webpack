@@ -18,7 +18,7 @@ Stylesheet[0,12]
 
 ```
 a {
-flex: auto;
+  flex: auto;
 }
 ```
 
@@ -32,4 +32,10 @@ a{flex:auto}
 
 ```
 a{-webkit-box-flex:1;flex:auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex:auto}
 ```

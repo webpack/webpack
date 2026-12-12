@@ -22,11 +22,17 @@ Program[0,20] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (let {a} in []) ;
+for (let { a } in []) ;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 for(let{a}in[]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let {a} in []);
 ```

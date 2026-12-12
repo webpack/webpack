@@ -29,13 +29,31 @@ Program[0,146] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = ((a, b) => {
-console.log(a + b);
-})();
+a =
+  (
+    (a, b) => {
+      console.log(a + b);
+    }
+  )();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 a=((a,b)=>{console.log(a+b)})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a = (
+/**
+ * @param {number} a
+ * @param {number} b
+ */
+(a, b) => { // <-- in editor hints apply the types to a and b
+  console.log(a + b);
+}
+)()
+
 ```

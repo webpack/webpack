@@ -30,10 +30,10 @@ Program[0,49] sourceType="module"
 
 ```
 class A {
-static #a() {}
-static m() {
-A.#a();
-}
+  static #a() {}
+  static m() {
+    A.#a();
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ A.#a();
 
 ```
 class A{static#a(){}static m(){A.#a()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static #a() {} static m() { A.#a(); } }
 ```

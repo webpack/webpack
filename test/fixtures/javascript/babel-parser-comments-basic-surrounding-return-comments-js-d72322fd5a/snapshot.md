@@ -18,7 +18,7 @@ Program[0,62] sourceType="module"
 
 ```
 function a() {
-return;
+  return;
 }
 ```
 
@@ -26,4 +26,15 @@ return;
 
 ```
 function a(){return}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {
+    /* before */
+    return;
+    /* after */
+}
+
 ```

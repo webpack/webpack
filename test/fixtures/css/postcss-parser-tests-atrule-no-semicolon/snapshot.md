@@ -23,7 +23,7 @@ Stylesheet[0,43]
 
 ```
 @media screen {
-@content;
+  @content;
 }@charset "UTF-8";
 ```
 
@@ -31,4 +31,13 @@ Stylesheet[0,43]
 
 ```
 @media screen{@content}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen {@content}
+
+@charset "UTF-8"
+
 ```

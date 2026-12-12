@@ -9,21 +9,25 @@ enter:paragraph[0,24] enter:chunk-text[0,23] enter:data[0,23] exit:data[0,23] ex
 ```
 Root[0,190]
   children[0]: Paragraph[0,24]
-    children[0]: Text[0,5] value="text\n"
-    children[1]: Html[5,9] value="<em>"
-    children[2]: Text[9,13] value="text"
-    children[3]: Html[13,18] value="</em>"
-    children[4]: Text[18,23] value="\ntext"
+    children[0]: Text[0,4] value="text"
+    children[1]: Text[4,5] value="\n"
+    children[2]: Html[5,9] value="<em>"
+    children[3]: Text[9,13] value="text"
+    children[4]: Html[13,18] value="</em>"
+    children[5]: Text[18,19] value="\n"
+    children[6]: Text[19,23] value="text"
   children[1]: Paragraph[25,45]
-    children[0]: Text[25,31] value="text\n"
-    children[1]: Html[31,35] value="<em>"
-    children[2]: Text[35,39] value="text"
-    children[3]: Html[39,44] value="</em>"
+    children[0]: Text[25,29] value="text"
+    children[1]: Text[29,30] value="\n"
+    children[2]: Html[31,35] value="<em>"
+    children[3]: Text[35,39] value="text"
+    children[4]: Html[39,44] value="</em>"
   children[2]: Paragraph[46,67]
-    children[0]: Text[46,53] value="text\n"
-    children[1]: Html[53,57] value="<em>"
-    children[2]: Text[57,61] value="text"
-    children[3]: Html[61,66] value="</em>"
+    children[0]: Text[46,50] value="text"
+    children[1]: Text[50,51] value="\n"
+    children[2]: Html[53,57] value="<em>"
+    children[3]: Text[57,61] value="text"
+    children[4]: Html[61,66] value="</em>"
   children[3]: Paragraph[68,122]
     children[0]: Image[68,97] url[77,96]
       children: Text[70,75] value="image"
@@ -73,4 +77,38 @@ Foo
  <div>
 bar
 </div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+text
+<em>text</em>
+text
+
+text
+ <em>text</em>
+
+text
+  <em>text</em>
+
+![image](https://example.com)
+<img src="image.png" />
+
+Foo
+<div>
+bar
+</div>
+
+Foo
+
+<div>
+bar
+</div>
+
+Foo
+ <div>
+bar
+</div>
+
 ```

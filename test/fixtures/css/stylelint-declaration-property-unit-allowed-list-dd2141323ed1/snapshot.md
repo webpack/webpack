@@ -23,7 +23,7 @@ Stylesheet[0,26]
 
 ```
 a {
-margin: 10em 0 1rem;
+  margin: 10em 0 1rem;
 }
 ```
 
@@ -31,4 +31,10 @@ margin: 10em 0 1rem;
 
 ```
 a{margin:10em 0 1rem}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: 10em 0 1rem; }
 ```

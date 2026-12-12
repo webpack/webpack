@@ -46,15 +46,16 @@ Program[0,85] sourceType="module"
 
 ```
 function f() {
-var t = function() {
-return 1;
-};
-++t().a;
+  var t =
+    function() {
+      return 1;
+    };
+  ++t().a;
 }
 try {
-f();
+  f();
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 
@@ -68,4 +69,10 @@ function f(){var t=function(){return 1};++t().a}try{f()}catch(e){console.log(e.n
 
 ```
 function f(){++1..a}try{f()}catch(n){console.log(n.name)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var t=function(){return 1};++t().a}try{f()}catch(e){console.log(e.name)}
 ```

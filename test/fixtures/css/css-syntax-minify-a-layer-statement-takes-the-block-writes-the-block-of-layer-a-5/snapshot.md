@@ -44,17 +44,17 @@ Stylesheet[0,88]
 
 ```
 @layer a;@layer b;@layer c {
-.z {
-color: red;
-}
+  .z {
+    color: red;
+  }
 }@layer b {
-.y {
-color: blue;
-}
+  .y {
+    color: blue;
+  }
 }@layer a {
-.x {
-color: red;
-}
+  .x {
+    color: red;
+  }
 }
 ```
 
@@ -62,4 +62,10 @@ color: red;
 
 ```
 @layer a{.x{color:red}}@layer b{.y{color:blue}}@layer c{.z{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer a;@layer b;@layer c{.z{color:red}}@layer b{.y{color:blue}}@layer a{.x{color:red}}
 ```

@@ -22,9 +22,9 @@ Stylesheet[0,48]
 
 ```
 a {
-text-align: -webkit-center;
+  text-align: -webkit-center;
 }b {
-text-align: center;
+  text-align: center;
 }
 ```
 
@@ -35,6 +35,12 @@ a{text-align:-webkit-center}b{text-align:center}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{text-align:-webkit-center}b{text-align:center}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{text-align:-webkit-center}b{text-align:center}

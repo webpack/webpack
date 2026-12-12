@@ -21,13 +21,19 @@ Stylesheet[0,24]
 
 ```
 @keyframes Spin {
-0% {
-a: b;
-}
+  0% {
+    a: b;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@keyframes Spin{0%{a:b}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes Spin{0%{a:b}}

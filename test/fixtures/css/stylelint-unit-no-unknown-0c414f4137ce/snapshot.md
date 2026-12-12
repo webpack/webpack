@@ -26,7 +26,7 @@ Stylesheet[0,32]
 
 ```
 a {
-color: rgb(255pix, 0, 51);
+  color: rgb(255pix, 0, 51);
 }
 ```
 
@@ -34,4 +34,10 @@ color: rgb(255pix, 0, 51);
 
 ```
 a{color:rgb(255pix,0,51)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgb(255pix, 0, 51); }
 ```

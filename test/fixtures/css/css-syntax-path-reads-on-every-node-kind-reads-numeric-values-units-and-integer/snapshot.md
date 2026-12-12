@@ -24,7 +24,7 @@ Stylesheet[0,23]
 
 ```
 a {
-b: 10PX 1.5% -2 3e1em;
+  b: 10PX 1.5% -2 3e1em;
 }
 ```
 
@@ -41,4 +41,10 @@ Dimension[4,8] value=10 name="PX" flag:integer=true rangeOf:name=[6,8]
 Percentage[9,13] value=1.5 name="" flag:integer=false rangeOf:name=null
 Number[14,16] value=-2 name="" flag:integer=true rangeOf:name=null
 Dimension[17,22] value=30 name="em" flag:integer=false rangeOf:name=[20,22]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:10PX 1.5% -2 3e1em}
 ```

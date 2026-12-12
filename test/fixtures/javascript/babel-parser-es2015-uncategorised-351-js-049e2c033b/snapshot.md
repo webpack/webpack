@@ -24,13 +24,24 @@ Program[0,44] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({__proto__() {
-return 1;
-}, __proto__: 2});
+(
+  {
+    __proto__() {
+      return 1;
+    },
+    __proto__: 2
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({__proto__(){return 1},__proto__:2});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({ __proto__() { return 1 }, __proto__: 2 })
 ```

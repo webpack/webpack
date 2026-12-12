@@ -27,8 +27,8 @@ Program[0,40] sourceType="module"
 
 ```
 function f() {
-if (x) return; else z();
-w();
+  if (x) return; else z();
+  w();
 }
 ```
 
@@ -36,4 +36,10 @@ w();
 
 ```
 function f(){if(x)return;else z();w()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(x)return;else z();w();;}
 ```

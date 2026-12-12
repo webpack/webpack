@@ -18,3 +18,10 @@ Stylesheet[9,27]
 ```
 @charset "utf-8";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* foo */
+@charset "utf-8";
+```

@@ -18,11 +18,17 @@ Stylesheet[0,16]
 
 ```
 a {
---x: "a/*c*/b";
+  --x: "a/*c*/b";
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:"a/*c*/b"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:"a/*c*/b"}

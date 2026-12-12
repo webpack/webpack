@@ -39,11 +39,16 @@ Stylesheet[0,50]
 
 ```
 @media print {
-li {
-& + .ab, .ef.ef {
-.cd {
+  li {
+    & + .ab, .ef.ef {
+      .cd {}
+    }
+  }
 }
-}
-}
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print { li { & + .ab, .ef.ef { .cd {} } } }
 ```

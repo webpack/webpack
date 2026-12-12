@@ -21,7 +21,7 @@ Stylesheet[0,14]
 
 ```
 a {
-\2d-x: {b} c;
+  \2d-x: {b} c;
 }
 ```
 
@@ -29,4 +29,10 @@ a {
 
 ```
 a{--x:{b}c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{\2d-x:{b} c}
 ```

@@ -20,12 +20,17 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-@page :blank:unknown {
-}
+@page :blank:unknown {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @page :blank:unknown{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page :blank:unknown { }
 ```

@@ -21,7 +21,7 @@ Program[0,37] sourceType="module"
 
 ```
 async () => {
-for await (x of y) {}
+  for await (x of y) {}
 };
 ```
 
@@ -29,4 +29,10 @@ for await (x of y) {}
 
 ```
 async()=>{for await(x of y){}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async () => { for await (x of y) {} }
 ```

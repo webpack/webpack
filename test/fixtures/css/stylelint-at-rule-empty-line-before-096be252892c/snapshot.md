@@ -20,12 +20,18 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes foo {
-}@import 'x.css';
+@keyframes foo {}@import 'x.css';
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @keyframes foo{}@import "x.css";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {}
+@import 'x.css'
 ```

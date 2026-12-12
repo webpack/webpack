@@ -24,11 +24,17 @@ Stylesheet[0,48]
 
 ```
 a {
-border-radius: inherit inherit/inherit inherit;
+  border-radius: inherit inherit/inherit inherit;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{border-radius:inherit inherit/inherit inherit}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{border-radius:inherit inherit/inherit inherit}

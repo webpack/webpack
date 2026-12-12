@@ -30,3 +30,9 @@ import("m").then(x => x);
 ```
 import("m").then(x=>x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import('m').then(x => x);
+```

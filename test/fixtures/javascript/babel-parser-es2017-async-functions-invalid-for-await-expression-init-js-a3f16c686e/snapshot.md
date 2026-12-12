@@ -27,3 +27,10 @@ for (await of[0]; ;) ;
 ```
 for(await of[0];;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (await o\u0066 [0];;);
+
+```

@@ -20,7 +20,7 @@ Stylesheet[0,39]
 
 ```
 .foo {
--moz-overflow-scrolling: auto;
+  -moz-overflow-scrolling: auto;
 }
 ```
 
@@ -28,4 +28,10 @@ Stylesheet[0,39]
 
 ```
 .foo{-moz-overflow-scrolling:auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { -moz-overflow-scrolling: auto; }
 ```

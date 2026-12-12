@@ -22,11 +22,18 @@ Program[0,21] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({set = {}}) => set;
+({ set = {} }) => set;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({set={}})=>set;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({set = {}}) => set;
+
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-justify-content: var(--x);
+  justify-content: var(--x);
 }
 ```
 
@@ -30,6 +30,12 @@ a{justify-content:var(--x)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["ie 10"]}}: code
+
+```
+a{justify-content:var(--x)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{justify-content:var(--x)}

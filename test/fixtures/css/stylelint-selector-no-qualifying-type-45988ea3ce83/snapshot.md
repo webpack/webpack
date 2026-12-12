@@ -28,9 +28,14 @@ Stylesheet[0,25]
 
 ```
 div {
-& > a {
-&#id {
+  & > a {
+    &#id {}
+  }
 }
-}
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div { & > a { &#id {} } }
 ```

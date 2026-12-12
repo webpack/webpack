@@ -27,3 +27,13 @@ Document[0,115]
     <path d="M0 0q2 0 5 5t5 5q2 0 5-2"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg viewBox="0 0 20 20">
+    <path d="M0 0q2 0 5 5t5 5q5 0 5 5"/>
+    <path d="M0 0q2 0 5 5t5 5q2 0 5-2"/>
+</svg>
+
+```

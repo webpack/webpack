@@ -24,3 +24,9 @@ function banana() {}
 ```
 function banana(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+  function banana(){}
+```

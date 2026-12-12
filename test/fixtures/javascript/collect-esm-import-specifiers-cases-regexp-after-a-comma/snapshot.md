@@ -29,3 +29,9 @@ import "./a";
 ```
 f(1,/"/);import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(1, /"/); import "./a";
+```

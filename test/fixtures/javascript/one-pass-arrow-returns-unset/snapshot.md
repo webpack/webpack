@@ -96,20 +96,21 @@ Program[0,333] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var undef = function(a) {
-return (b => b)();
-};
+var undef =
+  function(a) {
+    return (b => b)();
+  };
 console.log(undef(), undef(), (c => c)());
 function unset(z) {
-var u;
-return [ (() => z)(), (() => u)(), (v => v)(z) ];
+  var u;
+  return [(() => z)(), (() => u)(), (v => v)(z)];
 }
 console.log(unset(), unset(1));
 function setLater() {
-var w;
-var before = (() => w)();
-w = 2;
-return [ before, (() => w)() ];
+  var w;
+  var before = (() => w)();
+  w = 2;
+  return [before, (() => w)()];
 }
 console.log(setLater());
 ```
@@ -130,4 +131,26 @@ console.log(void 0,void 0,void 0);function unset(z){return[z,void 0,z]}console.l
 
 ```
 var undef=function(a){};console.log(undef(),undef(),void 0);function unset(z){return[z,void 0,z]}console.log(unset(),unset(1));function setLater(){var w,before=w;w=2;return[before,w]}console.log(setLater());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var undef = function (a) {
+	return ((b) => b)();
+};
+console.log(undef(), undef(), ((c) => c)());
+function unset(z) {
+	var u;
+	return [(() => z)(), (() => u)(), ((v) => v)(z)];
+}
+console.log(unset(), unset(1));
+function setLater() {
+	var w;
+	var before = (() => w)();
+	w = 2;
+	return [before, (() => w)()];
+}
+console.log(setLater());
+
 ```

@@ -22,6 +22,5 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-body:not([x|x]) {
-}
+body:not([x|x]) {}
 ```

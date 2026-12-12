@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-mask-position: 3em center;
+  mask-position: 3em center;
 }
 ```
 
@@ -28,4 +28,10 @@ mask-position: 3em center;
 
 ```
 a{mask-position:3em}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{mask-position:3em center}
 ```

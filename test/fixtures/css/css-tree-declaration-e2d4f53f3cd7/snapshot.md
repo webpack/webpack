@@ -38,7 +38,7 @@ Stylesheet[0,115]
 
 ```
 a {
-filter: progid: DXImageTransform.Microsoft.gradient(startColorstr='$start', endColorstr='$stop', GradientType=0);
+  filter: progid: DXImageTransform.Microsoft.gradient(startColorstr='$start', endColorstr='$stop', GradientType=0);
 }
 ```
 
@@ -46,4 +46,10 @@ filter: progid: DXImageTransform.Microsoft.gradient(startColorstr='$start', endC
 
 ```
 a{filter:progid:DXImageTransform.Microsoft.gradient(startColorstr="$start",endColorstr="$stop",GradientType=0)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter: progid: DXImageTransform.Microsoft.gradient(startColorstr='$start', endColorstr='$stop', GradientType=0)}
 ```

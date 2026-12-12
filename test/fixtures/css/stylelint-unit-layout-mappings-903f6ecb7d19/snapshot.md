@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 a {
-padding-inline: 0vw 0vh;
+  padding-inline: 0vw 0vh;
 }
 ```
 
@@ -29,4 +29,10 @@ padding-inline: 0vw 0vh;
 
 ```
 a{padding-inline:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding-inline: 0vw 0vh; }
 ```

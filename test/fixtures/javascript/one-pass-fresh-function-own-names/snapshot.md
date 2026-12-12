@@ -97,21 +97,27 @@ Program[0,273] sourceType="module"
 ```
 var a = 42;
 !function(a) {
-console.log(a());
-}(function(a) {
-return a;
-});
+  console.log(a());
+}(
+  function(a) {
+    return a;
+  }
+);
 !function(a) {
-console.log(a(3));
-}(function(b) {
-var a = b + 1;
-return a;
-});
+  console.log(a(3));
+}(
+  function(b) {
+    var a = b + 1;
+    return a;
+  }
+);
 !function(a) {
-console.log(a(4));
-}(function a(b) {
-return b ? a(b - 1) + 1 : 0;
-});
+  console.log(a(4));
+}(
+  function a(b) {
+    return b ? a(b - 1) + 1 : 0;
+  }
+);
 console.log(a);
 ```
 
@@ -131,4 +137,28 @@ console.log(void 0),console.log(4),console.log(function a(b){return b?a(b-1)+1:0
 
 ```
 var a=42;console.log(void 0),console.log(4),console.log(function a(b){return b?a(b-1)+1:0}(4)),console.log(a);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 42;
+!(function (a) {
+	console.log(a());
+})(function (a) {
+	return a;
+});
+!(function (a) {
+	console.log(a(3));
+})(function (b) {
+	var a = b + 1;
+	return a;
+});
+!(function (a) {
+	console.log(a(4));
+})(function a(b) {
+	return b ? a(b - 1) + 1 : 0;
+});
+console.log(a);
+
 ```

@@ -52,7 +52,7 @@ Program[0,101] sourceType="module"
 ```
 const a = 1;
 function f(x) {
-return [ `${1}`, `${"b"}`, `${a}`, `${x}` ];
+  return [`${1}`, `${"b"}`, `${a}`, `${x}`];
 }
 console.log(f(2).join());
 ```
@@ -67,4 +67,15 @@ const a=1;function f(x){return[`${1}`,`${"b"}`,`${a}`,`${x}`]}console.log(f(2).j
 
 ```
 const a=1;function f(x){return["1","b","1",""+x]}console.log(f(2).join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = 1;
+function f(x) {
+	return [`${1}`, `${"b"}`, `${a}`, `${x}`];
+}
+console.log(f(2).join());
+
 ```

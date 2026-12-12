@@ -26,11 +26,17 @@ Stylesheet[0,42]
 
 ```
 a {
-box-shadow: inset inset 0 0 currentcolor;
+  box-shadow: inset inset 0 0 currentcolor;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{box-shadow:inset inset 0 0 currentcolor}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{box-shadow:inset inset 0 0 currentcolor}

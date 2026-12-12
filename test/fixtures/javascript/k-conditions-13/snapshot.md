@@ -26,10 +26,10 @@ Program[0,62] sourceType="module"
 
 ```
 function f() {
-while (x) {
-if (y) throw a;
-throw b;
-}
+  while (x) {
+    if (y) throw a;
+    throw b;
+  }
 }
 ```
 
@@ -43,4 +43,16 @@ function f(){while(x){if(y)throw a;throw b}}
 
 ```
 function f(){for(;x;)throw y?a:b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+	while (x) {
+		if (y) throw a;
+		throw b;
+	}
+}
+
 ```

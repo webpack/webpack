@@ -34,15 +34,15 @@ Program[0,62] sourceType="module"
 
 ```
 if (s) {
-if (a) {
-f();
+  if (a) {
+    f();
+  } else {
+    if (b) {
+      g();
+    }
+  }
 } else {
-if (b) {
-g();
-}
-}
-} else {
-h();
+  h();
 }
 ```
 
@@ -56,4 +56,10 @@ if(s){if(a){f()}else{if(b){g()}}}else{h()}
 
 ```
 s?a?f():b&&g():h();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (s) { if (a) { f() } else { if (b) { g() } } } else { h() }
 ```

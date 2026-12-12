@@ -31,7 +31,11 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (width = 1px) {
-}@media (width = 2px) {
-}
+@media (width = 1px) {}@media (width = 2px) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width = 1px) {} @media (width = 2px) {}
 ```

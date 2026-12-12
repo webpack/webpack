@@ -52,7 +52,10 @@ Document[0,432]
 	<style type="text/invalid">
 	  .d { fill: blue; }
 	</style>
-    <rect width="100" height="100" class="st0" style="stroke-width:3;margin-top:1em;margin-right:1em;margin-bottom:1em;margin-left:1em"/>
+    <rect
+  width="100" height="100" class="st0"
+  style="stroke-width:3;margin-top:1em;margin-right:1em;margin-bottom:1em;margin-left:1em"
+/>
 </svg>
 ```
 
@@ -62,4 +65,45 @@ Document[0,432]
 <svg id="test" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><style>.a{fill:blue}</style><style>.b{fill:green}</style><style type="text/css">.c{fill:red}</style><style type="text/invalid">
 	  .d { fill: blue; }
 	</style><rect class="st0" height="100" style="stroke-width:3;margin:1em" width="100"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg id="test" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <style>
+	  .a { fill: blue; }
+	</style>
+	<style type="">
+	  .b { fill: green; }
+	</style>
+    <style type="text/css">
+	  .c { fill: red; }
+	</style>
+	<style type="text/invalid">
+	  .d { fill: blue; }
+	</style>
+    <rect width="100" height="100" class="st0" style="stroke-width:3;margin-top:1em;margin-right:1em;margin-bottom:1em;margin-left:1em"/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg id="test" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <style>
+	  .a { fill: blue; }
+	</style>
+	<style type="">
+	  .b { fill: green; }
+	</style>
+    <style type="text/css">
+	  .c { fill: red; }
+	</style>
+	<style type="text/invalid">
+	  .d { fill: blue; }
+	</style>
+    <rect width="100" height="100" class="st0" style="stroke-width:3;margin-top:1em;margin-right:1em;margin-bottom:1em;margin-left:1em"/>
+</svg>
+
 ```

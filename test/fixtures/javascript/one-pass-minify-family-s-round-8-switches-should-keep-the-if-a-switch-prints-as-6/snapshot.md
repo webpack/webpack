@@ -41,19 +41,25 @@ Program[0,74] sourceType="module"
 
 ```
 function f(a) {
-var y = g();
-switch (a) {
-case 1:
-y = y + 1;
-break;
-default:
-y = b;
-}
-return y;
+  var y = g();
+  switch (a) {
+    case 1:
+    y = y + 1;
+    break;
+    default:
+    y = b;
+  }
+  return y;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(a){var y=g();switch(a){case 1:y=y+1;break;default:y=b}return y}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(a){var y=g();switch(a){case 1:y=y+1;break;default:y=b}return y}

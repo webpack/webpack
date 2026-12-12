@@ -23,7 +23,7 @@ Stylesheet[0,27]
 
 ```
 a {
-transform: scale3d(2,3,1);
+  transform: scale3d(2,3,1);
 }
 ```
 
@@ -31,4 +31,10 @@ transform: scale3d(2,3,1);
 
 ```
 a{transform:scale(2,3)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:scale3d(2,3,1)}
 ```

@@ -34,13 +34,13 @@ Stylesheet[0,50]
 
 ```
 .a {
-color: red;
+  color: red;
 }.b {
-margin: 0;
+  margin: 0;
 }.c {
-color: red;
+  color: red;
 }.d {
-margin: 0;
+  margin: 0;
 }
 ```
 
@@ -54,4 +54,10 @@ margin: 0;
 
 ```
 .a,.c{color:red}.b,.d{margin:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red}.b{margin:0}.c{color:red}.d{margin:0}
 ```

@@ -30,11 +30,11 @@ Stylesheet[0,46]
 
 ```
 @layer a;.u {
-color: red;
+  color: red;
 }@layer a {
-.y {
-color: blue;
-}
+  .y {
+    color: blue;
+  }
 }
 ```
 
@@ -42,4 +42,10 @@ color: blue;
 
 ```
 @layer a{.y{color:blue}}.u{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer a;.u{color:red}@layer a{.y{color:blue}}
 ```

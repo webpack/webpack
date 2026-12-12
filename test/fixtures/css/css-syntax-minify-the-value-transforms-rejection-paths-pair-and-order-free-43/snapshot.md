@@ -22,9 +22,9 @@ Stylesheet[0,94]
 
 ```
 a {
-border-inline-start-width: 1px;
-border-inline-start-style: solid;
-border-inline-start-color: red;
+  border-inline-start-width: 1px;
+  border-inline-start-style: solid;
+  border-inline-start-color: red;
 }
 ```
 
@@ -32,4 +32,10 @@ border-inline-start-color: red;
 
 ```
 a{border-inline-start:1px solid red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-inline-start-width:1px;border-inline-start-style:solid;border-inline-start-color:red}
 ```

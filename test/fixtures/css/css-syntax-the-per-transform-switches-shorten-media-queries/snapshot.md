@@ -24,9 +24,9 @@ Stylesheet[0,30]
 
 ```
 @media (min-width:1px) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
@@ -37,6 +37,12 @@ b: c;
 ```
 
 ## prints {"mode":"minify","transforms":{"shortenMediaQueries":false}}: code
+
+```
+@media (min-width:1px){a{b:c}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media (min-width:1px){a{b:c}}

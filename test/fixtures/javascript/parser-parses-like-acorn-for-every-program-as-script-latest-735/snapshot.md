@@ -38,3 +38,9 @@ if (a) /x/.test(b);
 ```
 if(a)/=/.test(b);if(a)/x/.test(b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) /=/.test(b); if (a) /x/.test(b);
+```

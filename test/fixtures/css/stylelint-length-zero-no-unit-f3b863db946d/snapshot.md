@@ -24,7 +24,7 @@ Stylesheet[0,31]
 
 ```
 a {
-right: max(100vw, 0rem));
+  right: max(100vw, 0rem));
 }
 ```
 
@@ -32,4 +32,10 @@ right: max(100vw, 0rem));
 
 ```
 a{right:max(100vw,0rem))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { right: max(100vw, 0rem)); }
 ```

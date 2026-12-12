@@ -49,12 +49,12 @@ Program[0,121] sourceType="module"
 
 ```
 export function f(p) {
-var b = undefined;
-return [ b[p], 1 ];
+  var b = undefined;
+  return [b[p], 1];
 }
 export function g(p) {
-var b = undefined;
-return b(p);
+  var b = undefined;
+  return b(p);
 }
 export const h = + -0;
 ```
@@ -69,4 +69,10 @@ export function f(p){var b=undefined;return[b[p],1]}export function g(p){var b=u
 
 ```
 export function f(n){return[(void 0)[n],1]}export function g(n){return(void 0)(n)}export const h=-0;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(p){var b=undefined;return[b[p],1]}export function g(p){var b=undefined;return b(p)}export const h=+(-0)
 ```

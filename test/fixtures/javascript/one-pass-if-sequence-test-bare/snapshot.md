@@ -86,12 +86,12 @@ Program[0,270] sourceType="module"
 ```
 var log = [];
 function step(name) {
-log.push(name);
-return log.length;
+  log.push(name);
+  return log.length;
 }
 function chosen(flag) {
-if (step("first"), flag) step("yes"); else log.push("no");
-if ({}.x, flag) log.push("again"); else step("other");
+  if (step("first"), flag) step("yes"); else log.push("no");
+  if ({}.x, flag) log.push("again"); else step("other");
 }
 chosen(1);
 chosen(0);
@@ -114,4 +114,24 @@ var log=[];function step(name){return log.push(name),log.length}function chosen(
 
 ```
 var log=[];function step(e){return log.push(e),log.length}function chosen(e){step("first"),e?step("yes"):log.push("no"),e?log.push("again"):step("other")}chosen(1),chosen(0),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function step(name) {
+	log.push(name);
+	return log.length;
+}
+function chosen(flag) {
+	if ((step("first"), flag)) step("yes");
+	else log.push("no");
+	if (({}.x, flag)) log.push("again");
+	else step("other");
+}
+chosen(1);
+chosen(0);
+console.log(log.join());
+
 ```

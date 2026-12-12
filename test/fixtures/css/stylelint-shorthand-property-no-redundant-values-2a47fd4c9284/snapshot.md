@@ -47,7 +47,7 @@ Stylesheet[0,87]
 
 ```
 a {
-border-radius: calc(1px + 1px) calc(1px + 1px) / calc(1px + 1px) calc(1px + 1px);
+  border-radius: calc(1px + 1px) calc(1px + 1px) / calc(1px + 1px) calc(1px + 1px);
 }
 ```
 
@@ -55,4 +55,10 @@ border-radius: calc(1px + 1px) calc(1px + 1px) / calc(1px + 1px) calc(1px + 1px)
 
 ```
 a{border-radius:2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-radius: calc(1px + 1px) calc(1px + 1px) / calc(1px + 1px) calc(1px + 1px); }
 ```

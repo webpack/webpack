@@ -23,9 +23,9 @@ Stylesheet[0,31]
 
 ```
 @media screen {
-a {
-foo: 1;
-}
+  a {
+    foo: 1;
+  }
 }
 ```
 
@@ -33,4 +33,10 @@ foo: 1;
 
 ```
 @media screen{a{foo:1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen { a { foo: 1; } }
 ```

@@ -33,3 +33,10 @@ a ? b ? (x, x) : c => d : e;
 ```
 a?b?(x,x):c=>d:e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? b ? (x, x) : c => d : e;
+
+```

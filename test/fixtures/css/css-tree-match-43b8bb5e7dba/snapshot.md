@@ -20,11 +20,17 @@ Stylesheet[0,14]
 
 ```
 a {
-p: large 1px;
+  p: large 1px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:large 1px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:large 1px}

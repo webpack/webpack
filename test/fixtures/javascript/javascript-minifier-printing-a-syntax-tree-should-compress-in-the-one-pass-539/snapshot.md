@@ -67,26 +67,26 @@ Program[0,151] sourceType="module"
 
 ```
 if (xxx) {
-foo;
+  foo;
 } else if (false) {
-bar;
+  bar;
 }
 if (xxx) {
-foo;
+  foo;
 } else if (false) {
-bar;
+  bar;
 } else {
-baz;
+  baz;
 }
 if (xxx) {
-foo;
+  foo;
 } else if (true) {
-bar;
+  bar;
 } else if (false) {
-baz;
+  baz;
 }
 if (x) a(); else if (0) {
-var q = 1;
+  var q = 1;
 }
 ```
 
@@ -100,4 +100,10 @@ if(xxx){foo}else if(false){bar}if(xxx){foo}else if(false){bar}else{baz}if(xxx){f
 
 ```
 if(xxx)foo;xxx?foo:baz,xxx?foo:bar;if(x)a();else var q;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if(xxx){foo}else if(false){bar};if(xxx){foo}else if(false){bar}else{baz};if(xxx){foo}else if(true){bar}else if(false){baz};if(x)a();else if(0){var q=1}
 ```

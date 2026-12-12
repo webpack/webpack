@@ -29,9 +29,9 @@ Program[0,44] sourceType="module"
 
 ```
 function f(a) {
-for (a of b) {}
-while (a()) {}
-l: {}
+  for (a of b) {}
+  while (a()) {}
+  l: {}
 }
 ```
 
@@ -45,4 +45,10 @@ function f(a){for(a of b){}while(a()){}l:{}}
 
 ```
 function f(f){for(f of b);for(;f(););}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){for(a of b){}while(a()){}l:{}}
 ```

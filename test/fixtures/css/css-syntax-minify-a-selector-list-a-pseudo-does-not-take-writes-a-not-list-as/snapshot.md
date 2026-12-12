@@ -25,7 +25,7 @@ Stylesheet[0,41]
 
 ```
 p:not(:first-child,.lead) {
-margin-top: 1em;
+  margin-top: 1em;
 }
 ```
 
@@ -48,6 +48,12 @@ p:not(:first-child,.lead){margin-top:1em}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["firefox 84"]}}: code
+
+```
+p:not(:first-child,.lead){margin-top:1em}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 p:not(:first-child,.lead){margin-top:1em}

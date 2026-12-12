@@ -21,8 +21,8 @@ Stylesheet[0,48]
 
 ```
 div {
-overflow-y: visible;
-overflow-x: hidden;
+  overflow-y: visible;
+  overflow-x: hidden;
 }
 ```
 
@@ -30,4 +30,10 @@ overflow-x: hidden;
 
 ```
 div{overflow:hidden visible}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div { overflow-y: visible; overflow-x: hidden; }
 ```

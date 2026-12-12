@@ -21,11 +21,17 @@ Stylesheet[0,25]
 
 ```
 [name="$*~|^"] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+[name="$*~|^"]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 [name="$*~|^"]{color:red}

@@ -20,7 +20,7 @@ Stylesheet[0,63]
 
 ```
 .foo {
-color: red;
+  color: red;
 }
 ```
 
@@ -28,4 +28,15 @@ color: red;
 
 ```
 .foo{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+    color: red;
+}
+
+/*# sourceMappingURL=file.css.map */
+
 ```

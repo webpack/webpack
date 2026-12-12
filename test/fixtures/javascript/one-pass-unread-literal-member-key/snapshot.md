@@ -134,25 +134,35 @@ Program[0,671] sourceType="module"
 
 ```
 function key(label) {
-console.log(label);
-return "a";
+  console.log(label);
+  return "a";
 }
-({a: 1, b: 2})[key("object")];
-[ 1, 2 ][key("array")];
-({get a() {
-console.log("getter");
-return 1;
-}})[key("getter")];
-({a: key("value")})[key("valued")];
+({ a: 1, b: 2 })[key("object")];
+[1, 2][key("array")];
+(
+  {
+    get a() {
+      console.log("getter");
+      return 1;
+    }
+  }
+)[key("getter")];
+({ a: key("value") })[key("valued")];
 try {
-({__proto__: {get a() {
-throw new Error("inherited");
-}}})[key("inherited")];
+  (
+    {
+      __proto__: {
+        get a() {
+          throw new Error("inherited");
+        }
+      }
+    }
+  )[key("inherited")];
 } catch (error) {
-console.log(error.message);
+  console.log(error.message);
 }
-({__proto__: null, b: 1})[key("null prototype")];
-var read = {a: 3}[key("read")];
+({ __proto__: null, b: 1 })[key("null prototype")];
+var read = { a: 3 }[key("read")];
 console.log(read);
 ```
 
@@ -178,4 +188,40 @@ function key(e){console.log(e);return"a"}key("object"),key("array"),{get a(){ret
 
 ```
 function key(label){console.log(label);return"a"}key("object"),key("array"),{get a(){return console.log("getter"),1}}[key("getter")],{a:key("value")}[key("valued")];try{({__proto__:{get a(){throw Error("inherited")}}})[key("inherited")]}catch(error){console.log(error.message)}key("null prototype");var read={a:3}[key("read")];console.log(read);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A key read off a literal made there nobody reads runs only the key.
+function key(label) {
+	console.log(label);
+	return "a";
+}
+({ a: 1, b: 2 })[key("object")];
+[1, 2][key("array")];
+// A getter, or a value running code, keeps the read.
+({
+	get a() {
+		console.log("getter");
+		return 1;
+	}
+})[key("getter")];
+({ a: key("value") })[key("valued")];
+// A prototype the literal sets may answer the key by a getter.
+try {
+	({
+		__proto__: {
+			get a() {
+				throw new Error("inherited");
+			}
+		}
+	})[key("inherited")];
+} catch (error) {
+	console.log(error.message);
+}
+({ __proto__: null, b: 1 })[key("null prototype")];
+var read = { a: 3 }[key("read")];
+console.log(read);
+
 ```

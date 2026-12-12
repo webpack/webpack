@@ -25,65 +25,51 @@ lude[1]: Ident[66911,66912] value="a"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 90934, sha256 ef3585d1176d24ab
+length 122950, sha256 601832d12e14dd01
 @media all {
-.a {
-top: 0;
-}
-.f0 {
-color: red;
-}
-.f1 {
-color: red;
-}
-.f2 {
-color: red;
-}
-.f3 {
-color: red;
-}
-.f4 {
-color: red;
-}
-.f5 {
-color: red;
-}
-.f6 {
-color: red;
-}
-.f7 {
-color: red;
-}
-.f8 {
-color:
+  .a {
+    top: 0;
+  }
+  .f0 {
+    color: red;
+  }
+  .f1 {
+    color: red;
+  }
+  .f2 {
+    color: red;
+  }
+  .f3 {
+    color: red;
+  }
+  .f4 {
+    color: red;
+  }
+  .f5 {
+    color: red;
+
 …
-.f3992 {
-color: red;
-}
-.f3993 {
-color: red;
-}
-.f3994 {
-color: red;
-}
-.f3995 {
-color: red;
-}
-.f3996 {
-color: red;
-}
-.f3997 {
-color: red;
-}
-.f3998 {
-color: red;
-}
-.f3999 {
-color: red;
-}
-.a {
-top: 0;
-}
+
+    color: red;
+  }
+  .f3995 {
+    color: red;
+  }
+  .f3996 {
+    color: red;
+  }
+  .f3997 {
+    color: red;
+  }
+  .f3998 {
+    color: red;
+  }
+  .f3999 {
+    color: red;
+  }
+  .a {
+    top: 0;
+  }
 }
 ```
 
@@ -94,4 +80,13 @@ length 26921, sha256 07033c59945df2bf
 @media all{.f0,.f1,.f10,.f100,.f1000,.f1001,.f1002,.f1003,.f1004,.f1005,.f1006,.f1007,.f1008,.f1009,.f101,.f1010,.f1011,.f1012,.f1013,.f1014,.f1015,.f1016,.f1017,.f1018,.f1019,.f102,.f1020,.f1021,.f10
 …
 1,.f972,.f973,.f974,.f975,.f976,.f977,.f978,.f979,.f98,.f980,.f981,.f982,.f983,.f984,.f985,.f986,.f987,.f988,.f989,.f99,.f990,.f991,.f992,.f993,.f994,.f995,.f996,.f997,.f998,.f999{color:red}.a{top:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 66920, sha256 ea5d02460789da0b
+@media all{.a{top:0}.f0{color:red}.f1{color:red}.f2{color:red}.f3{color:red}.f4{color:red}.f5{color:red}.f6{color:red}.f7{color:red}.f8{color:red}.f9{color:red}.f10{color:red}.f11{color:red}.f12{color
+…
+ed}.f3989{color:red}.f3990{color:red}.f3991{color:red}.f3992{color:red}.f3993{color:red}.f3994{color:red}.f3995{color:red}.f3996{color:red}.f3997{color:red}.f3998{color:red}.f3999{color:red}.a{top:0}}
 ```

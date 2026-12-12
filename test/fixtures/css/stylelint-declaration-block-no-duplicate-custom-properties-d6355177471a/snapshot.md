@@ -26,11 +26,11 @@ Stylesheet[0,98]
 
 ```
 @media {
---custom-property: orange;
-.foo {
---custom-property: black;
---custom-property: white;
-}
+  --custom-property: orange;
+  .foo {
+    --custom-property: black;
+    --custom-property: white;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ Stylesheet[0,98]
 
 ```
 @media{--custom-property:orange;.foo{--custom-property:white}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media { --custom-property: orange; .foo { --custom-property: black; --custom-property: white; } }
 ```

@@ -27,9 +27,9 @@ Stylesheet[0,49]
 
 ```
 @supports (display:grid !important) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -37,4 +37,10 @@ color: red;
 
 ```
 @supports(display:grid!important){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid !important){a{color:red}}
 ```

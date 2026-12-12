@@ -43,7 +43,7 @@ if (code === 92) {}
 if (code === 92) {}
 if (code === 92) {}
 if (1) {
-a;
+  a;
 }
 ```
 
@@ -51,4 +51,22 @@ a;
 
 ```
 if(code===92){}if(code===92){}if(code===92){}if(code===92){}if(1){a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (code === 92 /* '\' */) {}
+if (code === 92 /* '\' */ /* '\' */) {}
+
+if (code === 92) /* '\' */ {}
+if (code === 92) { /* '\' */ }
+
+if (
+  1
+  // Comment
+) {
+  a;
+}
+
 ```

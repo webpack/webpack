@@ -98,26 +98,33 @@ Program[0,449] sourceType="module"
 
 ```
 function isSet(value) {
-return value != null;
+  return value != null;
 }
 function isLow(value) {
-return value < 5;
+  return value < 5;
 }
 function isKey(value) {
-if (value == null || isSet(value)) {
-return true;
-}
-return false;
+  if (value == null || isSet(value)) {
+    return true;
+  }
+  return false;
 }
 function isSmall(value) {
-if (value && isLow(value)) return true;
-return false;
+  if (value && isLow(value)) return true;
+  return false;
 }
 function isTruthy(value) {
-if (value && value.length) return true;
-return false;
+  if (value && value.length) return true;
+  return false;
 }
-console.log(isKey(1), isKey(null), isSmall(3), isSmall(9), isTruthy("a"), isTruthy(""));
+console.log(
+  isKey(1),
+  isKey(null),
+  isSmall(3),
+  isSmall(9),
+  isTruthy("a"),
+  isTruthy("")
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -130,4 +137,31 @@ function isSet(value){return value!=null}function isLow(value){return value<5}fu
 
 ```
 function isKey(value){return value==null||value!=null}function isSmall(value){return!!(value&&value<5)}function isTruthy(value){return!!(value&&value.length)}console.log(isKey(1),isKey(null),isSmall(3),isSmall(9),isTruthy("a"),isTruthy(""));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function isSet(value) {
+	return value != null;
+}
+function isLow(value) {
+	return value < 5;
+}
+function isKey(value) {
+	if (value == null || isSet(value)) {
+		return true;
+	}
+	return false;
+}
+function isSmall(value) {
+	if (value && isLow(value)) return true;
+	return false;
+}
+function isTruthy(value) {
+	if (value && value.length) return true;
+	return false;
+}
+console.log(isKey(1), isKey(null), isSmall(3), isSmall(9), isTruthy("a"), isTruthy(""));
+
 ```

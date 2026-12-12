@@ -22,11 +22,17 @@ Stylesheet[0,33]
 
 ```
 button:not([disabled]) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+button:not([disabled]){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 button:not([disabled]){color:red}

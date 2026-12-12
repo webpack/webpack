@@ -28,3 +28,9 @@ Stylesheet[0,23]
 ```
 @supports(DISPLAY:GRI);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@SUPPORTS ((DISPLAY:GRI
+```

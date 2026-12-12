@@ -22,13 +22,19 @@ Stylesheet[0,26]
 
 ```
 a {
-all: initial;
+  all: initial;
 }a {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{all:initial}a{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{all:initial}a{color:red}

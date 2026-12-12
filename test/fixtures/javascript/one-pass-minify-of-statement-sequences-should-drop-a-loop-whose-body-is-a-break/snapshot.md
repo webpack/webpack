@@ -32,12 +32,12 @@ Program[0,63] sourceType="module"
 
 ```
 function f(a) {
-for (;;) {
-break;
-}
-while (1) break;
-for (;a; f()) break;
-g();
+  for (;;) {
+    break;
+  }
+  while (1) break;
+  for (;a; f()) break;
+  g();
 }
 ```
 
@@ -51,4 +51,10 @@ function f(a){for(;;){break}while(1)break;for(;a;f())break;g()}
 
 ```
 function f(a){g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){for(;;){break}while(1)break;for(;a;f())break;g()}
 ```

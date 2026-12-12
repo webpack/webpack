@@ -29,9 +29,9 @@ Stylesheet[0,61]
 
 ```
 @container card (width>=400px) {
-.a {
-transform: translate(1rem);
-}
+  .a {
+    transform: translate(1rem);
+  }
 }
 ```
 
@@ -42,6 +42,12 @@ transform: translate(1rem);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@container card (width>=400px){.a{transform:translate(1rem)}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @container card (width>=400px){.a{transform:translate(1rem)}}

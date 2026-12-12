@@ -24,11 +24,18 @@ Program[0,32] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (;(g(), 0) ? 0 : 1; ) x();
+for (;(g(), 0) ? 0 : 1;) x();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 for(;(g(),0)?0:1;)x();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (; (g(), 0) ? 0 : 1; ) x();
+
 ```

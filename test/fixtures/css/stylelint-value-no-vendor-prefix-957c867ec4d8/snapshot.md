@@ -20,7 +20,7 @@ Stylesheet[0,37]
 
 ```
 .foo {
-max-width: -moz-max-content;
+  max-width: -moz-max-content;
 }
 ```
 
@@ -28,4 +28,10 @@ max-width: -moz-max-content;
 
 ```
 .foo{max-width:-moz-max-content}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { max-width: -moz-max-content; }
 ```

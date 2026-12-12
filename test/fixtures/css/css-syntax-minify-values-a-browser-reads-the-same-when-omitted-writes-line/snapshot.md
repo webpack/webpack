@@ -18,11 +18,17 @@ Stylesheet[0,18]
 
 ```
 a {
-line-height: 2px;
+  line-height: 2px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{line-height:2px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{line-height:2px}

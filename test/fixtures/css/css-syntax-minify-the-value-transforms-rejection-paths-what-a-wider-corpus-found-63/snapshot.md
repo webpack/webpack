@@ -38,21 +38,27 @@ Stylesheet[0,63]
 
 ```
 @media x {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }.b {
-top: 0;
+  top: 0;
 }@media x {
-@media y {
-.c {
-top: 1px;
-}
-}
+  @media y {
+    .c {
+      top: 1px;
+    }
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@media x{.a{color:red}}.b{top:0}@media x{@media y{.c{top:1px}}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media x{.a{color:red}}.b{top:0}@media x{@media y{.c{top:1px}}}

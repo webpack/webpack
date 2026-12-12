@@ -18,6 +18,11 @@ Stylesheet[0,13]
 ## prints {"mode":"beautify"}: code
 
 ```
-#id.class {
-}
+#id.class {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+#id.class { }
 ```

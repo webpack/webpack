@@ -80,15 +80,17 @@ Program[0,261] sourceType="module"
 ```
 var log = [];
 function run() {
-var box = {value: 1};
-function swap() {
-box = {value: 2};
-return 2;
-}
-(function(read, written) {
-if (read === written) log.push("same");
-log.push("tail");
-})(box.value, swap());
+  var box = { value: 1 };
+  function swap() {
+    box = { value: 2 };
+    return 2;
+  }
+  (
+    function(read, written) {
+      if (read === written) log.push("same");
+      log.push("tail");
+    }
+  )(box.value, swap());
 }
 run();
 console.log(log.join());
@@ -110,4 +112,24 @@ var log=[];function run(){var box={value:1};!function(read,written){read===writt
 
 ```
 var log=[];function run(){var box={value:1};!function(read,written){read===written&&log.push(`same`),log.push(`tail`)}(box.value,(box={value:2},2))}run(),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function run() {
+	var box = { value: 1 };
+	function swap() {
+		box = { value: 2 };
+		return 2;
+	}
+	(function (read, written) {
+		if (read === written) log.push("same");
+		log.push("tail");
+	})(box.value, swap());
+}
+run();
+console.log(log.join());
+
 ```

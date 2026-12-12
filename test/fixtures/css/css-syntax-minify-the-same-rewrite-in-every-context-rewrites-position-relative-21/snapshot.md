@@ -27,12 +27,12 @@ Stylesheet[0,78]
 
 ```
 @keyframes k {
-0% {
-cursor: pointer;
-line-height: 0;
-display: block;
-position: relative;
-}
+  0% {
+    cursor: pointer;
+    line-height: 0;
+    display: block;
+    position: relative;
+  }
 }
 ```
 
@@ -43,6 +43,12 @@ position: relative;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@keyframes k{0%{cursor:pointer;line-height:0;display:block;position:relative}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes k{0%{cursor:pointer;line-height:0;display:block;position:relative}}

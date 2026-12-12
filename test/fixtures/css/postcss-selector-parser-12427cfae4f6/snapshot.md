@@ -21,11 +21,17 @@ Stylesheet[0,25]
 
 ```
 [postcss|href] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+[postcss|href]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 [postcss|href]{color:red}

@@ -1,0 +1,5 @@
+[
+	{ "mode": "beautify", "printWidth": 30, "source": "input.js" },
+	{ "mode": "beautify", "printWidth": 80 },
+	{ "mode": "beautify", "printWidth": 120 }
+]

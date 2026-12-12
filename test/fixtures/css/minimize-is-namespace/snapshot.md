@@ -90,19 +90,19 @@ Stylesheet[0,338]
 
 ```
 @namespace url(http://www.w3.org/2000/svg);@namespace html url(http://www.w3.org/1999/xhtml);:is(*|*) {
-color: red;
+  color: red;
 }:is(html|*) {
-background-color: blue;
+  background-color: blue;
 }:is(|*) {
-opacity: 0.5;
+  opacity: 0.5;
 }:is(*|rect) {
-fill: green;
+  fill: green;
 }*|*:not(:is(*|*)) {
-border-width: 1px;
+  border-width: 1px;
 }:is(.safe) {
-stroke: blue;
+  stroke: blue;
 }:is([lang|=en]) {
-stroke-width: 2px;
+  stroke-width: 2px;
 }
 ```
 
@@ -110,4 +110,40 @@ stroke-width: 2px;
 
 ```
 @namespace url(http://www.w3.org/2000/svg);@namespace html url(http://www.w3.org/1999/xhtml);:is(*|*){color:red}:is(html|*){background-color:blue}:is(|*){opacity:.5}:is(*|rect){fill:green}*|*:not(:is(*|*)){border-width:1px}.safe{stroke:blue}[lang|=en]{stroke-width:2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@namespace url(http://www.w3.org/2000/svg);
+@namespace html url(http://www.w3.org/1999/xhtml);
+
+:is(*|*) {
+	color: red;
+}
+
+:is(html|*) {
+	background-color: blue;
+}
+
+:is(|*) {
+	opacity: 0.5;
+}
+
+:is(*|rect) {
+	fill: green;
+}
+
+*|*:not(:is(*|*)) {
+	border-width: 1px;
+}
+
+:is(.safe) {
+	stroke: blue;
+}
+
+:is([lang|=en]) {
+	stroke-width: 2px;
+}
+
 ```

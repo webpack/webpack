@@ -25,7 +25,7 @@ Program[0,37] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const t = [ (l, c) => g(l, c) ];
+export const t = [(l, c) => g(l, c)];
 ```
 
 ## prints {"mode":"minify"}: code

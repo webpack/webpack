@@ -27,15 +27,21 @@ Stylesheet[0,24]
 
 ```
 @layer x {
-a,e {
-b: c;
-}
+  a,e {
+    b: c;
+  }
 }t {
-u: v;
+  u: v;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@layer x{a,e{b:c}}t{u:v}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer x{a,e{b:c}}t{u:v}

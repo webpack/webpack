@@ -26,11 +26,11 @@ Program[0,234] sourceType="module"
 
 ```
 foo: switch (false) {
-case false:
-break foo;
-default:
-case false:
-{}
+  case false:
+  break foo;
+  default:
+  case false:
+  {}
 }
 ```
 
@@ -38,4 +38,16 @@ case false:
 
 ```
 foo:switch(false){case false:break foo;default:case false:{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*-1*/ foo /*0*/ : /*1*/ switch /*2*/ ( /*3*/ false /*4*/ ) /*5*/ {
+    /*6*/ case /*7*/ false /*8*/ : /*9*/
+    break /*10*/ foo /*11*/ ;
+    /*12*/ default /*13*/ : /*14*/
+    case /*15*/ false /*16*/ : /*17*/ { /*18*/ } /*19*/
+  }
+
 ```

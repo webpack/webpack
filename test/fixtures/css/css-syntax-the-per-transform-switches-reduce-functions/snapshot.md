@@ -23,7 +23,7 @@ Stylesheet[0,24]
 
 ```
 a {
-width: calc(1px + 2px);
+  width: calc(1px + 2px);
 }
 ```
 
@@ -34,6 +34,12 @@ a{width:3px}
 ```
 
 ## prints {"mode":"minify","transforms":{"reduceFunctions":false}}: code
+
+```
+a{width:calc(1px + 2px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{width:calc(1px + 2px)}

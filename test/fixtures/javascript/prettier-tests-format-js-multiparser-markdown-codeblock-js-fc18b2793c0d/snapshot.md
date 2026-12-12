@@ -64,3 +64,28 @@ markdown\`
 \`\`\`
 `;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+md`
+\`\`\`js
+markdown\`
+    \\\`\\\`\\\`js
+    console.log('hi');
+    \\\`\\\`\\\`
+\`
+\`\`\`
+`;
+
+md`
+\`\`\`js
+markdown\`
+    \\\`\\\`\\\`\\\`js
+    console.log('hi');
+    \\\`\\\`\\\`\\\`
+\`
+\`\`\`
+`;
+
+```

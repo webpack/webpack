@@ -26,13 +26,22 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {set width(w) {
-m_width = w;
-}};
+x =
+  {
+    set width(w) {
+      m_width = w;
+    }
+  };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x={set width(w){m_width=w}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { set width(w) { m_width = w } }
 ```

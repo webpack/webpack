@@ -25,9 +25,9 @@ Stylesheet[0,40]
 
 ```
 @\6d edia (min-width:1px) {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ color: red;
 
 ```
 @\6d edia (width>=1px){.a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@\6d edia (min-width:1px){.a{color:red}}
 ```

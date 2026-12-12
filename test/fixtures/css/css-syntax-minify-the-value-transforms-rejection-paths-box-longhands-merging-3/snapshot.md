@@ -24,8 +24,8 @@ Stylesheet[0,51]
 
 ```
 a {
-animation: loader 1s infinite;
-animation-delay: .3s;
+  animation: loader 1s infinite;
+  animation-delay: .3s;
 }
 ```
 
@@ -33,4 +33,10 @@ animation-delay: .3s;
 
 ```
 a{animation:loader 1s infinite.3s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:loader 1s infinite;animation-delay:.3s}
 ```

@@ -39,7 +39,10 @@ Document[0,390]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:vector="http://www.w3.org/2000/svg">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg"
+  xmlns:vector="http://www.w3.org/2000/svg"
+>
 	<rect height="300" width="300"/>
 	<svg:rect height="200" width="200">
 		<title>Test</title>
@@ -81,4 +84,19 @@ Document[0,390]
 	<vector:rect height="100" width="100"/>
 	<svg:text xml:space="preserve">  Hallo World  </svg:text>
 </svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:vector="http://www.w3.org/2000/svg">
+	<rect height="300" width="300"/>
+	<svg:rect height="200" width="200">
+		<title>Test</title>
+	</svg:rect>
+	<vector:rect height="100" width="100"/>
+	<svg:text xml:space="preserve">  Hallo World  </svg:text>
+</svg>
+
 ```

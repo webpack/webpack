@@ -28,11 +28,11 @@ Program[0,32] sourceType="module"
 
 ```
 function f() {
-a: {
-g();
-break a;
-}
-h();
+  a: {
+    g();
+    break a;
+  }
+  h();
 }
 ```
 
@@ -46,4 +46,10 @@ function f(){a:{g();break a}h()}
 
 ```
 function f(){g(),h()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){a:{g();break a}h()}
 ```

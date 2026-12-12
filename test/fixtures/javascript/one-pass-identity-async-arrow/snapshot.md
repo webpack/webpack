@@ -88,15 +88,19 @@ Program[0,289] sourceType="module"
 
 ```
 const id = x => x;
-id(async () => {
-console.log("arrow");
-})();
-id(async function() {
-console.log("function");
-})();
+id(
+  async () => {
+    console.log("arrow");
+  }
+)();
+id(
+  async function() {
+    console.log("function");
+  }
+)();
 id(async () => 7)().then(v => console.log("value", v));
 function read() {
-return id(async () => typeof this)();
+  return id(async () => typeof this)();
 }
 read.call(1).then(v => console.log("this", v));
 ```
@@ -117,4 +121,22 @@ let id=x=>x;(async()=>{console.log("arrow")})(),id(async function(){console.log(
 
 ```
 const id=x=>x;id(async()=>{console.log("arrow")})(),id(async function(){console.log("function")})(),id(async()=>7)().then(v=>console.log("value",v));function read(){return id(async()=>typeof this)()}read.call(1).then(v=>console.log("this",v));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const id = (x) => x;
+id(async () => {
+	console.log("arrow");
+})();
+id(async function () {
+	console.log("function");
+})();
+id(async () => 7)().then((v) => console.log("value", v));
+function read() {
+	return id(async () => typeof this)();
+}
+read.call(1).then((v) => console.log("this", v));
+
 ```

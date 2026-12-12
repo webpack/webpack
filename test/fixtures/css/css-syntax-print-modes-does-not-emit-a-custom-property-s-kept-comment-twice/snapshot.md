@@ -27,13 +27,19 @@ Stylesheet[0,35]
 
 ```
 .a {
---x: 1px /*!k*/ 2px;
+  --x: 1px /*!k*/ 2px;
 }.b {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{--x:1px /*!k*/ 2px}.b{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{--x:1px /*!k*/ 2px}.b{color:red}

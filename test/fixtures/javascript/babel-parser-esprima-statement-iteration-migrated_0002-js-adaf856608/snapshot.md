@@ -25,8 +25,8 @@ Program[0,32] sourceType="module"
 
 ```
 do {
-x++;
-y--;
+  x++;
+  y--;
 } while (x < 10);
 ```
 
@@ -34,4 +34,11 @@ y--;
 
 ```
 do{x++;y--}while(x<10);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+do { x++; y--; } while (x < 10)
+
 ```

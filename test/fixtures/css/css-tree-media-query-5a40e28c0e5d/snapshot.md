@@ -33,6 +33,11 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (  foo  :  calc( 3  /  4 + 2)  ) {
-}
+@media (  foo  :  calc( 3  /  4 + 2)  ) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (  foo  :  calc( 3  /  4 + 2)  ){}
 ```

@@ -7,7 +7,7 @@ open[0,5|1,4] text[5,25] attr[34,38|40,116|39,40|116,117]" open[25,125|26,27] te
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,329]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -39,15 +39,15 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <div>
     aaaaaaaaaa
     <a
-      href="longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong"
-      >bbbbbbbbbb</a>
+  href="longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong"
+>bbbbbbbbbb</a>
     cccccccccc
 </div>
 <div>
     aaaaaaaaaa
     <a
-      href="longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong"
-      >bbbbbbbbbb</a>cccccccccc
+  href="longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong"
+>bbbbbbbbbb</a>cccccccccc
 </div>
 
 ```
@@ -63,6 +63,27 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <div>
     aaaaaaaaaa
     <a href=longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong>bbbbbbbbbb</a>cccccccccc
+</div>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div>
+    aaaaaaaaaa
+    <a
+      href="longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong"
+      >bbbbbbbbbb</a
+    >
+    cccccccccc
+</div>
+<div>
+    aaaaaaaaaa
+    <a
+      href="longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong"
+      >bbbbbbbbbb</a
+    >cccccccccc
 </div>
 
 ```

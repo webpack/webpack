@@ -45,23 +45,29 @@ Stylesheet[0,102]
 
 ```
 @layer base.support {
-.a {
-top: 0;
-}
+  .a {
+    top: 0;
+  }
 }@layer base {
-@layer support {
-.b {
-top: 1px;
-}
-}
+  @layer support {
+    .b {
+      top: 1px;
+    }
+  }
 }@layer base.support {
-.c {
-top: 2px;
-}
+  .c {
+    top: 2px;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@layer base.support{.a{top:0}}@layer base{@layer support{.b{top:1px}}}@layer base.support{.c{top:2px}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer base.support{.a{top:0}}@layer base{@layer support{.b{top:1px}}}@layer base.support{.c{top:2px}}

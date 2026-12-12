@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,25] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,319]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,319] name="html" name[17,21] content[22,319] startTag[16,22]
     childNodes[0]: Element[0,0] name="head"
@@ -69,4 +69,23 @@ Document[0,0]
   
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>
+<html>
+  <body>
+    <template id="card">
+      <section class="card"><slot></slot></section>
+    </template>
+    <svg viewBox="0 0 10 10">
+      <foreignObject width="10" height="10">
+        <div xmlns="http://www.w3.org/1999/xhtml">xhtml text</div>
+      </foreignObject>
+    </svg>
+  </body>
+</html>
+
 ```

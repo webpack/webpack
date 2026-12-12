@@ -26,11 +26,17 @@ error[16,16]:eof-in-string
 
 ```
 a {
---x: #f00 "open";
+  --x: #f00 "open";
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:#f00 "open
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:#f00 "open

@@ -45,7 +45,7 @@ Program[0,89] sourceType="module"
 
 ```
 function f(b, c, d) {
-return b ? true : false;
+  return b ? true : false;
 }
 console.log(f(1, 2, 3), f(0, "", null), f("1", [], {}));
 ```
@@ -60,4 +60,10 @@ function f(b,c,d){return b?true:false}console.log(f(1,2,3),f(0,"",null),f("1",[]
 
 ```
 function f(f,l,n){return!!f}console.log(f(1),f(0),f("1"));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c,d){return b ? true : false}console.log(f(1,2,3),f(0,'',null),f('1',[],{}))
 ```

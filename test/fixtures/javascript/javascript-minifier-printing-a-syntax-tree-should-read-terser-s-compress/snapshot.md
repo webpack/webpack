@@ -38,3 +38,9 @@ f();
 ```
 debugger;f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+debugger;f();
+```

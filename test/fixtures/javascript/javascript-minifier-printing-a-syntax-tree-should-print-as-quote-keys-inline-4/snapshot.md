@@ -36,3 +36,9 @@ console.log(import.defer("./x"),import.source("./y"));
 ```
 console.log(import.defer("./x"),import.source("./y"));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(import.defer('./x'), import.source('./y'))
+```

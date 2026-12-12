@@ -32,13 +32,19 @@ Program[0,55] sourceType="module"
 
 ```
 function f(a, b) {
-if (a) return !0;
-if (b) return !0;
-return c();
+  if (a) return !0;
+  if (b) return !0;
+  return c();
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(a,b){if(a)return!0;if(b)return!0;return c()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(a,b){if(a)return!0;if(b)return!0;return c()}

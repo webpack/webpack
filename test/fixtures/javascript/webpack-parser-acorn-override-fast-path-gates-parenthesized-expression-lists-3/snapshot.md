@@ -29,3 +29,9 @@ first => first;
 ```
 ()=>value;first=>first;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+() => (value); (first) => ((first));
+```

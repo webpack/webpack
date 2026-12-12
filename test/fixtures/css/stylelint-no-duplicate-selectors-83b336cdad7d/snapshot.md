@@ -22,7 +22,11 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-ul, ol {
-}ul {
-}
+ul, ol {}ul {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+ul, ol {} ul {}
 ```

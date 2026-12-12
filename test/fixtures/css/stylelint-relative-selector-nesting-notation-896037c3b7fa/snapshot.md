@@ -20,7 +20,12 @@ Stylesheet[0,10]
 
 ```
 a {
-a {
+  a {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { a {} }
 ```

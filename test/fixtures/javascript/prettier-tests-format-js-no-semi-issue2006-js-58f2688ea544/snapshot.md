@@ -66,9 +66,9 @@ Program[0,125] sourceType="module"
 
 ```
 switch (n) {
-case 11:
-var c = a.e;
-i.a += Ga(c.e), F(i, c.i, 0);
+  case 11:
+  var c = a.e;
+  i.a += Ga(c.e), F(i, c.i, 0);
 }
 var c = a.e;
 i.a += Ga(c.e), F(i, c.i, 0);
@@ -78,4 +78,18 @@ i.a += Ga(c.e), F(i, c.i, 0);
 
 ```
 switch(n){case 11:var c=a.e;i.a+=Ga(c.e),F(i,c.i,0)}var c=a.e;i.a+=Ga(c.e),F(i,c.i,0);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (n) {
+  case 11:
+    var c = a.e;
+    (i.a += Ga(c.e)), F(i, c.i, 0);
+}
+
+var c = a.e;
+(i.a += Ga(c.e)), F(i, c.i, 0);
+
 ```

@@ -70,20 +70,27 @@ Program[0,234] sourceType="module"
 
 ```
 !function() {
-var key = 42;
-(class {
-[key]() {}
-[key + 40]() {}
-});
+  var key = 42;
+  (
+    class {
+      [key]() {}
+      [key + 40]() {}
+    }
+  );
 }();
 !function() {
-var key = {toString() {
-console.log("converted");
-return "k";
-}};
-(class {
-[key]() {}
-});
+  var key =
+    {
+      toString() {
+        console.log("converted");
+        return "k";
+      }
+    };
+  (
+    class {
+      [key]() {}
+    }
+  );
 }();
 console.log("done");
 ```
@@ -104,4 +111,29 @@ console.log("done");
 
 ```
 !function(){var e={toString:()=>(console.log("converted"),"k")};(class{[e](){}})}(),console.log("done");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+!(function () {
+	var key = 42;
+	(class {
+		[key]() {}
+		[key + 40]() {}
+	});
+})();
+!(function () {
+	var key = {
+		toString() {
+			console.log("converted");
+			return "k";
+		}
+	};
+	(class {
+		[key]() {}
+	});
+})();
+console.log("done");
+
 ```

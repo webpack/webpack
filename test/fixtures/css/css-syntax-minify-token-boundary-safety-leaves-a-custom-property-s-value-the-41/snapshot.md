@@ -24,9 +24,9 @@ Stylesheet[0,23]
 
 ```
 a {
-color: red;
+  color: red;
 }b {
---x: f( g);
+  --x: f( g);
 }
 ```
 
@@ -40,4 +40,11 @@ a{color:red}b{--x:f(g
 
 ```
 a{color:red}b{--x:f(g
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red}
+b{--x:f( g
 ```

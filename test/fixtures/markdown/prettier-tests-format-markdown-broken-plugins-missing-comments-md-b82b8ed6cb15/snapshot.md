@@ -18,3 +18,12 @@ Root[0,67]
         This should not be replaced.
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+```````
+``````missing-comments
+        This should not be replaced.
+``````
+
+```````

@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 [my-attr] {
---foo: 1px;
+  --foo: 1px;
 }
 ```
 
@@ -28,4 +28,10 @@ Stylesheet[0,25]
 
 ```
 [my-attr]{--foo:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[my-attr] { --foo: 1px; }
 ```

@@ -26,11 +26,11 @@ Stylesheet[0,39]
 
 ```
 a {
-@my_at_rule print {
-b {
-top: 0;
-}
-}
+  @my_at_rule print {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ top: 0;
 
 ```
 a{@my_at_rule print{b{top:0}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @my_at_rule print { b { top: 0; }}}
 ```

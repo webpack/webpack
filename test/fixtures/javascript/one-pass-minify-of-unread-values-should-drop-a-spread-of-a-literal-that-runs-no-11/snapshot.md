@@ -33,7 +33,7 @@ Program[0,39] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a: f(), ...{b: g(), ...{c: h()}}, ...null});
+({ a: f(), ...{ b: g(), ...{ c: h() } }, ...null });
 ```
 
 ## prints {"mode":"minify"}: code
@@ -46,4 +46,10 @@ Program[0,39] sourceType="module"
 
 ```
 f(),g(),h();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({a:f(),...{b:g(),...{c:h()}},...null})
 ```

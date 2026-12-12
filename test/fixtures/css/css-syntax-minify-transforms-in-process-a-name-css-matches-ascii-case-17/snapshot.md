@@ -20,7 +20,7 @@ Stylesheet[0,12]
 
 ```
 A:HOVER {
-b: c;
+  b: c;
 }
 ```
 
@@ -28,4 +28,10 @@ b: c;
 
 ```
 A:hover{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+A:HOVER{b:c}
 ```

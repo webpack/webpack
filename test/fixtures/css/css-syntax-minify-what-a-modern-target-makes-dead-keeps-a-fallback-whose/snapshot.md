@@ -24,8 +24,8 @@ Stylesheet[0,65]
 
 ```
 a {
-text-decoration: underline;
-text-decoration: underline dotted 2px;
+  text-decoration: underline;
+  text-decoration: underline dotted 2px;
 }
 ```
 
@@ -36,6 +36,12 @@ a{text-decoration:underline;text-decoration:underline dotted 2px}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 80"]},"transforms":{"lowerUnsupported":false}}: code
+
+```
+a{text-decoration:underline;text-decoration:underline dotted 2px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{text-decoration:underline;text-decoration:underline dotted 2px}

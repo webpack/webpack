@@ -22,7 +22,7 @@ Stylesheet[0,20]
 
 ```
 :not(a,) {
-color: red;
+  color: red;
 }
 ```
 
@@ -30,4 +30,10 @@ color: red;
 
 ```
 :not(a,){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:not(a, ){color:red}
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,23]
 
 ```
 a {
-font: 1em "ruby";
+  font: 1em "ruby";
 }
 ```
 
@@ -29,4 +29,10 @@ font: 1em "ruby";
 
 ```
 a{font:1em ruby}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: 1em "ruby"; }
 ```

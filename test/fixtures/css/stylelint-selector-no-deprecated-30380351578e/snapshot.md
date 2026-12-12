@@ -22,6 +22,11 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:focus-ring, b {
-}
+a:focus-ring, b {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:focus-ring, /* foo */ b {}
 ```

@@ -27,11 +27,11 @@ Program[0,58] sourceType="module"
 
 ```
 function f() {
-switch (1) {
-case 1:
-"use " + "strict";
-}
-return this;
+  switch (1) {
+    case 1:
+    "use " + "strict";
+  }
+  return this;
 }
 ```
 
@@ -45,4 +45,10 @@ function f(){switch(1){case 1:"use "+"strict"}return this}
 
 ```
 function f(){;"use strict";return this}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(1){case 1:"use "+"strict"}return this}
 ```

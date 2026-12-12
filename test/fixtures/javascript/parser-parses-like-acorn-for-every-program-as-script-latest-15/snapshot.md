@@ -26,9 +26,9 @@ Program[0,45] sourceType="module"
 
 ```
 function* g() {
-yield;
-yield 1;
-yield* h();
+  yield;
+  yield 1;
+  yield* h();
 }
 ```
 
@@ -36,4 +36,10 @@ yield* h();
 
 ```
 function*g(){yield;yield 1;yield*h()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* g() { yield; yield 1; yield* h(); }
 ```

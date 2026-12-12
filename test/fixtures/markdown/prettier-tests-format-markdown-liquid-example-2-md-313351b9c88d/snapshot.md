@@ -37,6 +37,32 @@ Root[0,142]
 
 {
 
+***
+
+# including empty lines
+
+{{ foo
+
+bar   baz
+
+qux }}
+
+***
+
+# line break after %
+
+{% foo %
+
+bar  baz %}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+# linebreak after opening brace
+
+{
+
 ---
 
 # including empty lines
@@ -54,4 +80,5 @@ qux }}
 {% foo %
 
 bar  baz %}
+
 ```

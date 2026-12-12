@@ -31,3 +31,9 @@ x="é😀";
 ```
 x="\xe9\ud83d\ude00";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = 'é\u{1F600}'
+```

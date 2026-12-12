@@ -110,30 +110,44 @@ Program[0,382] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-function f() {
-console.log(this.p);
-}
-(function() {
-var o = {p: "PASS", f: f};
-o.f();
-})();
-(function() {
-var a = [ "PASS", function() {
-console.log(this[0]);
-} ];
-a[1]();
-})();
-(function() {
-let q = 1;
-console.log(q);
-})();
-(function() {
-var kept = 2;
-console.log(kept, typeof kept);
-})();
-console.log(typeof kept, typeof q);
-})();
+(
+  function() {
+    function f() {
+      console.log(this.p);
+    }
+    (
+      function() {
+        var o = { p: "PASS", f: f };
+        o.f();
+      }
+    )();
+    (
+      function() {
+        var a =
+          [
+            "PASS",
+            function() {
+              console.log(this[0]);
+            }
+          ];
+        a[1]();
+      }
+    )();
+    (
+      function() {
+        let q = 1;
+        console.log(q);
+      }
+    )();
+    (
+      function() {
+        var kept = 2;
+        console.log(kept, typeof kept);
+      }
+    )();
+    console.log(typeof kept, typeof q);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -152,4 +166,32 @@ console.log(typeof kept, typeof q);
 
 ```
 ({p:"PASS",f:function(){console.log(this.p)}}).f();["PASS",function(){console.log(this[0])}][1](),console.log(1),console.log(2,"number"),console.log(typeof kept,typeof q);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	function f() {
+		console.log(this.p);
+	}
+	(function () {
+		var o = { p: "PASS", f: f };
+		o.f();
+	})();
+	(function () {
+		var a = ["PASS", function () { console.log(this[0]); }];
+		a[1]();
+	})();
+	(function () {
+		let q = 1;
+		console.log(q);
+	})();
+	(function () {
+		var kept = 2;
+		console.log(kept, typeof kept);
+	})();
+	console.log(typeof kept, typeof q);
+})();
+
 ```

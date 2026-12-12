@@ -40,17 +40,17 @@ Stylesheet[0,59]
 
 ```
 a {
-b {
-&:hover {
-&:focus {
-&:otherone {
-c {
-top: 0;
-}
-}
-}
-}
-}
+  b {
+    &:hover {
+      &:focus {
+        &:otherone {
+          c {
+            top: 0;
+          }
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -58,4 +58,10 @@ top: 0;
 
 ```
 a{b{&:hover{&:focus{&:otherone{c{top:0}}}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { &:hover { &:focus { &:otherone { c { top: 0; }}}}}}
 ```

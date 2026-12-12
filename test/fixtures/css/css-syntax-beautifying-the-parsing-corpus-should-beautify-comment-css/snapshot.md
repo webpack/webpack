@@ -45,6 +45,35 @@ Stylesheet[0,173]
 
 ```
 a {
+  color: red;
+}div {
+  color: black;
+  background: red;
+}a {
+  color: black;
+}@media screen {}@media screen {}/*!test*//*!te
+st*//*!te
+
+
+st*//*!te**st*/.a {
+  background: red;
+}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+div{color:#000;background:red}a{color:#000}/*!test*//*!te
+st*//*!te
+
+
+st*//*!te**st*/.a{background:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
 color: red;
 }div {
 color: black;
@@ -60,14 +89,4 @@ st*//*!te
 st*//*!te**st*/.a {
 background: red;
 }
-```
-
-## prints {"mode":"minify"}: code
-
-```
-div{color:#000;background:red}a{color:#000}/*!test*//*!te
-st*//*!te
-
-
-st*//*!te**st*/.a{background:red}
 ```

@@ -19,3 +19,9 @@ Program[0,18] sourceType="module"
 ```
 import(`./'q".js`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`./'q".js`)
+```

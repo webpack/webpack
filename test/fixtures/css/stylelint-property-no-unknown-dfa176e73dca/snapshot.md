@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
--moz-box-flex: 0;
+  -moz-box-flex: 0;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-moz-box-flex:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -moz-box-flex: 0; }
 ```

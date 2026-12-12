@@ -9,3 +9,13 @@ comment[0,11|2,9|0,2]/* whitespace[11,12] comment[12,28|14,26|12,14]/* whitespac
 ```
 Stylesheet[11,29]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* Kikoo */
+/**
+ * Kikoo
+ */
+
+```

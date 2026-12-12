@@ -43,9 +43,9 @@ Program[0,77] sourceType="module"
 
 ```
 function f() {
-var {a, b: [c]} = o;
-var [d, , e] = o;
-return a + c + d + e;
+  var { a, b: [c] } = o;
+  var [d, , e] = o;
+  return a + c + d + e;
 }
 ```
 
@@ -59,4 +59,10 @@ function f(){var{a,b:[c]}=o;var[d,,e]=o;return a+c+d+e}
 
 ```
 function f(){var{a,b:[r]}=o,[c,,e]=o;return a+r+c+e}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var { a, b: [c] } = o; var [d, , e] = o; return a + c + d + e }
 ```

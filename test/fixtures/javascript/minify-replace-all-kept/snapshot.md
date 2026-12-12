@@ -36,3 +36,10 @@ x="abcde".replaceAll("bcd","c");
 ```
 x="abcde".replaceAll("bcd","c");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = "abcde".replaceAll("bcd","c");
+
+```

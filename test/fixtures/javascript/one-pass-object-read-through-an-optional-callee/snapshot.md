@@ -51,11 +51,15 @@ Program[0,122] sourceType="module"
 
 ```
 function f() {
-const o = {x: 1, f: function() {
-this.x = 2;
-}};
-(o?.f)();
-return o.x;
+  const o =
+    {
+      x: 1,
+      f: function() {
+        this.x = 2;
+      }
+    };
+  (o?.f)();
+  return o.x;
 }
 console.log(f());
 ```
@@ -70,4 +74,21 @@ function f(){const o={x:1,f:function(){this.x=2}};(o?.f)();return o.x}console.lo
 
 ```
 function f(){let o={x:1,f:function(){this.x=2}};return(o?.f)(),o.x}console.log(f());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+	const o = {
+		x: 1,
+		f: function () {
+			this.x = 2;
+		}
+	};
+	(o?.f)();
+	return o.x;
+}
+console.log(f());
+
 ```

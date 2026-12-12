@@ -25,9 +25,9 @@ Program[0,54] sourceType="module"
 
 ```
 class A {
-field;
-static field2=2;
-["computed"]=3;
+  field;
+  static field2=2;
+  ["computed"]=3;
 }
 ```
 
@@ -35,4 +35,10 @@ static field2=2;
 
 ```
 class A{field;static field2=2;["computed"]=3}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { field; static field2 = 2; ['computed'] = 3 }
 ```

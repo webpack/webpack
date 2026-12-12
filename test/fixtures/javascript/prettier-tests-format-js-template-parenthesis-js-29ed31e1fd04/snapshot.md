@@ -130,7 +130,7 @@ Program[0,651] sourceType="module"
 (() => {})``;
 (b = c)``;
 async function f() {
-(await b)``;
+  (await b)``;
 }
 (b + c)``;
 b()``;
@@ -146,7 +146,7 @@ b.c``;
 (void b)``;
 (++b)``;
 function* d() {
-(yield 1)``;
+  (yield 1)``;
 }
 `````
 
@@ -155,3 +155,63 @@ function* d() {
 `````
 (()=>{})``;(b=c)``;async function f(){(await b)``}(b+c)``;b()``;(class{})``;(b?c:d)``;(function(){})``;(b||c)``;b.c``;(new B)``;({})``;(b,c)``;````;(void b)``;(++b)``;function*d(){(yield 1)``}
 `````
+
+## prints {"mode":"copy"}: code
+
+```
+// "ArrowFunctionExpression"
+(() => {})``;
+
+// "AssignmentExpression"
+(b = c)``;
+
+// "AwaitExpression"
+async function f() {
+  (await b)``;
+}
+
+// "BinaryExpression"
+(b + c)``;
+
+// "CallExpression"
+b()``;
+
+// "ClassExpression"
+(class {})``;
+
+// "ConditionalExpression"
+(b ? c : d)``;
+
+// "FunctionExpression"
+(function() {})``;
+
+// "LogicalExpression"
+(b || c)``;
+
+// "MemberExpression"
+b.c``;
+
+// "NewExpression"
+(new B())``;
+
+// "ObjectExpression"
+({})``;
+
+// "SequenceExpression"
+(b, c)``;
+
+// "TaggedTemplateExpression"
+(``)``;
+
+// "UnaryExpression"
+(void b)``;
+
+// "UpdateExpression"
+(++b)``;
+
+// "YieldExpression"
+function* d() {
+  (yield 1)``;
+}
+
+```

@@ -37,13 +37,13 @@ Stylesheet[0,52]
 
 ```
 a {
-& > b {
-& > c {
-@media print {
-color: pink;
-}
-}
-}
+  & > b {
+    & > c {
+      @media print {
+        color: pink;
+      }
+    }
+  }
 }
 ```
 
@@ -51,4 +51,10 @@ color: pink;
 
 ```
 a{&>b{&>c{@media print{color:pink}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { & > b { & > c { @media print { color: pink; }}}}
 ```

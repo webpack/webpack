@@ -130,5 +130,5 @@ throws: Deleting local variable in strict mode (1:76)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":false}}: code
 
 ```
-x=!1,x=!1,x=!0,x=!0,x=!1,x=![f()],x=!0,x=!0,x=!1,x=!1,x=(a,!0),x=!0,x=delete a.b,x=delete a,x=delete a?.b,x=delete f(),g(),x=!0;
+x=!1,x=!1,x=!0,x=!0,x=!1,x=![f()],x=!0,x=!0,x=!1,x=!1,x=(a,!0),x=!0,x=delete a.b,x=delete a,x=delete a?.b,x=(f(),!0),g(),x=!0;
 ```

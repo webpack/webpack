@@ -85,8 +85,8 @@ Program[0,186] sourceType="module"
 ```
 Date();
 new Array(4);
-String({a: 1, b: [ 2 ]});
-Number([ 1 ]);
+String({ a: 1, b: [2] });
+Number([1]);
 Boolean(function() {});
 new Error("m");
 Math.max(1, "2");
@@ -108,4 +108,10 @@ Date();new Array(4);String({a:1,b:[2]});Number([1]);Boolean(function(){});new Er
 
 ```
 Object.isFrozen(),new Math.abs(1),new Date.now,x=1;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Date();new Array(4);String({a:1,b:[2]});Number([1]);Boolean(function(){});new Error("m");Math.max(1,"2");Date.now();Object.isFrozen({});Object.isFrozen();new Math.abs(1);new Date.now;x=1
 ```

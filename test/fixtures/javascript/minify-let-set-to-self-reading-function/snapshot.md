@@ -40,9 +40,9 @@ Program[0,125] sourceType="module"
 
 ```
 function selfReader() {
-let reader;
-reader = () => reader;
-console.log(reader() === reader, reader.name);
+  let reader;
+  reader = () => reader;
+  console.log(reader() === reader, reader.name);
 }
 selfReader();
 ```
@@ -57,4 +57,16 @@ function selfReader(){let reader;reader=()=>reader;console.log(reader()===reader
 
 ```
 function selfReader(){let reader=()=>reader;console.log(reader()===reader,reader.name)}selfReader();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function selfReader() {
+	let reader;
+	reader = () => reader;
+	console.log(reader() === reader, reader.name);
+}
+selfReader();
+
 ```

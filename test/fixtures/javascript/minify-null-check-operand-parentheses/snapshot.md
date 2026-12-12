@@ -168,23 +168,32 @@ Program[0,810] sourceType="module"
 
 ```
 function missingAndSet(value, other) {
-return (value === null || value === undefined) && other;
+  return (value === null || value === undefined) && other;
 }
 function setOrPresent(value, other) {
-return other || value !== null && value !== void 0;
+  return other || value !== null && value !== void 0;
 }
 function bothMissing(value, other) {
-return (value === null || typeof value === "undefined") && (other === null || other === undefined);
+  return (value === null || typeof value === "undefined") &&
+    (other === null || other === undefined);
 }
-var inputs = [ null, undefined, 0, "", {} ];
+var inputs = [null, undefined, 0, "", {}];
 for (var i = 0; i < inputs.length; i++) {
-console.log(missingAndSet(inputs[i], i), setOrPresent(inputs[i], i % 2), bothMissing(inputs[i], inputs[inputs.length - 1 - i]));
+  console.log(
+    missingAndSet(inputs[i], i),
+    setOrPresent(inputs[i], i % 2),
+    bothMissing(inputs[i], inputs[inputs.length - 1 - i])
+  );
 }
 function assignedMissing(object, other) {
-var value;
-return ((value = object.value) === null || value === void 0) && other;
+  var value;
+  return ((value = object.value) === null || value === void 0) && other;
 }
-console.log(assignedMissing({value: null}, 1), assignedMissing({}, 2), assignedMissing({value: 0}, 3));
+console.log(
+  assignedMissing({ value: null }, 1),
+  assignedMissing({}, 2),
+  assignedMissing({ value: 0 }, 3)
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -197,4 +206,39 @@ function missingAndSet(value,other){return(value===null||value===undefined)&&oth
 
 ```
 function missingAndSet(value,other){return value==null&&other}function setOrPresent(value,other){return other||value!=null}function bothMissing(value,other){return value==null&&other==null}for(var inputs=[null,void 0,0,"",{}],i=0;i<inputs.length;i++)console.log(missingAndSet(inputs[i],i),setOrPresent(inputs[i],i%2),bothMissing(inputs[i],inputs[inputs.length-1-i]));function assignedMissing(object,other){var value;return(value=object.value)==null&&other}console.log(assignedMissing({value:null},1),assignedMissing({},2),assignedMissing({value:0},3));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function missingAndSet(value, other) {
+	return (value === null || value === undefined) && other;
+}
+function setOrPresent(value, other) {
+	return other || (value !== null && value !== void 0);
+}
+function bothMissing(value, other) {
+	return (
+		(value === null || typeof value === "undefined") &&
+		(other === null || other === undefined)
+	);
+}
+var inputs = [null, undefined, 0, "", {}];
+for (var i = 0; i < inputs.length; i++) {
+	console.log(
+		missingAndSet(inputs[i], i),
+		setOrPresent(inputs[i], i % 2),
+		bothMissing(inputs[i], inputs[inputs.length - 1 - i])
+	);
+}
+function assignedMissing(object, other) {
+	var value;
+	return ((value = object.value) === null || value === void 0) && other;
+}
+console.log(
+	assignedMissing({ value: null }, 1),
+	assignedMissing({}, 2),
+	assignedMissing({ value: 0 }, 3)
+);
+
 ```

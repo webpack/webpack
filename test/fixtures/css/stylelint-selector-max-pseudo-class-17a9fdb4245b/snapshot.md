@@ -32,9 +32,14 @@ Stylesheet[0,56]
 
 ```
 .foo:last-child {
-.bar:first-child {
-.baz:visited {
+  .bar:first-child {
+    .baz:visited {}
+  }
 }
-}
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo:last-child { .bar:first-child { .baz:visited {} } }
 ```

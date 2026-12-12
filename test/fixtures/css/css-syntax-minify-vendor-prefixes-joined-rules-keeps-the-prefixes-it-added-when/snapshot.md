@@ -28,13 +28,13 @@ Stylesheet[0,61]
 
 ```
 @media screen {
-a {
-user-select: none;
-}
+  a {
+    user-select: none;
+  }
 }@media screen {
-b {
-color: red;
-}
+  b {
+    color: red;
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ color: red;
 
 ```
 @media screen{a{-webkit-user-select:none;user-select:none}b{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen{a{user-select:none}}@media screen{b{color:red}}
 ```

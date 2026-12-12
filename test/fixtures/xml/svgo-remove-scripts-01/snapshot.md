@@ -33,9 +33,14 @@ Document[0,348]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="utf-16"?><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100;" xml:space="preserve">
+<?xml version="1.0" encoding="utf-16"?><svg
+  version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+  viewBox="0 0 100 100" style="enable-background:new 0 0 100 100;"
+  xml:space="preserve"
+>
         <script></script>
-        <circle class="st0" cx="50" cy="50" r="50" />
+        <circle class="st0" cx="50" cy="50" r="50"/>
     </svg>
 ```
 
@@ -52,4 +57,15 @@ Document[0,348]
 
 ```
 <?xml version="1.0" encoding="utf-16"?><svg id="Layer_1" style="enable-background:new 0 0 100 100" version="1.1" viewBox="0 0 100 100" x="0" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" y="0"><script/><circle class="st0" cx="50" cy="50" r="50"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="utf-16"?>
+    <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100;" xml:space="preserve">
+        <script></script>
+        <circle class="st0" cx="50" cy="50" r="50" />
+    </svg>
+
 ```

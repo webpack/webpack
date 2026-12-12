@@ -36,7 +36,12 @@ Stylesheet[0,67]
 
 ```
 [type="text"], [name="message"] {
-& > [data-attribute="value"] {
+  & > [data-attribute="value"] {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[type="text"], [name="message"] { & > [data-attribute="value"] {} }
 ```

@@ -62,12 +62,20 @@ Program[0,191] sourceType="module"
 
 ```
 function f(a, b) {
-a = 2;
-return [ (x => x + 1)(a), (x => () => x)(b), function() {
-return this;
-}(), function n() {
-return n;
-}(), (async () => 1)(), (x => x)(b, b), (() => 1)?.() ];
+  a = 2;
+  return [
+    (x => x + 1)(a),
+    (x => () => x)(b),
+    function() {
+      return this;
+    }(),
+    function n() {
+      return n;
+    }(),
+    (async () => 1)(),
+    (x => x)(b, b),
+    (() => 1)?.()
+  ];
 }
 ```
 
@@ -81,4 +89,10 @@ function f(a,b){a=2;return[(x=>x+1)(a),(x=>()=>x)(b),function(){return this}(),f
 
 ```
 function f(n,t){return[3,(n=>()=>n)(t),function(){return this}(),function n(){return n}(),(async()=>1)(),t,1]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b) { a = 2; return [((x) => x + 1)(a), ((x) => () => x)(b), (function () { return this })(), (function n() { return n })(), (async () => 1)(), ((x) => x)(b, b), (() => 1)?.()] }
 ```

@@ -45,11 +45,12 @@ Program[0,105] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Array.prototype.join = function() {
-return "patched";
-};
+Array.prototype.join =
+  function() {
+    return "patched";
+  };
 function f(x) {
-return [ +x, "a" ].join("");
+  return [+x, "a"].join("");
 }
 console.log(f(1));
 ```
@@ -61,6 +62,12 @@ Array.prototype.join=function(){return"patched"};function f(x){return[+x,"a"].jo
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+Array.prototype.join=function(){return"patched"};function f(x){return[+x,"a"].join("")}console.log(f(1));
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 Array.prototype.join=function(){return"patched"};function f(x){return[+x,"a"].join("")}console.log(f(1));

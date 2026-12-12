@@ -25,7 +25,7 @@ Stylesheet[0,37]
 
 ```
 a {
-font: normal 1em oblique emoji;
+  font: normal 1em oblique emoji;
 }
 ```
 
@@ -33,4 +33,10 @@ font: normal 1em oblique emoji;
 
 ```
 a{font:1em oblique emoji}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: normal 1em oblique emoji; }
 ```

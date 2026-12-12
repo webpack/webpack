@@ -20,6 +20,12 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-a, b {
-}
+a, b {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a, /*comments */
+ b {}
 ```

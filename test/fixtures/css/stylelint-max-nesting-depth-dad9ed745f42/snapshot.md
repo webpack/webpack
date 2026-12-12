@@ -26,11 +26,11 @@ Stylesheet[0,29]
 
 ```
 a {
-@nest b {
-c {
-top: 0;
-}
-}
+  @nest b {
+    c {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ top: 0;
 
 ```
 a{@nest b{c{top:0}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @nest b { c { top: 0; }}}
 ```

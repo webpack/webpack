@@ -7,7 +7,7 @@ open[0,7|1,6] text[7,19] close[19,27|21,26] open[27,34|28,33] text[34,46] close[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,121]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,27] name="style" name[1,6] content[7,19] startTag[0,7] endTag[19,27]
@@ -49,7 +49,7 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## parses {"options":{"fragmentContext":"select","scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,121]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,27] name="style" name[1,6] content[7,19] startTag[0,7] endTag[19,27]
       childNodes: Text[7,19] value="a{color:red}"
@@ -60,4 +60,10 @@ Document[0,0]
       childNodes: Text[75,87] value="c{color:red}"
     childNodes[3]: Element[95,121] name="option" name[96,102] content[121,121] startTag[95,121]
       attributes: Attribute[103,120] name="selected" value="selected" name[103,111] value[112,120]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><option selected=selected>
 ```

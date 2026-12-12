@@ -64,9 +64,16 @@ Program[0,308] sourceType="module"
 
 ```
 var hits = 0;
-Object.defineProperty(Object.prototype, "x", {set() {
-hits++;
-}, configurable: true});
+Object.defineProperty(
+  Object.prototype,
+  "x",
+  {
+    set() {
+      hits++;
+    },
+    configurable: true
+  }
+);
 ({}).x = 1;
 (function() {}).x = 2;
 console.log(hits);
@@ -95,4 +102,23 @@ var hits=0;Object.defineProperty(Object.prototype,"x",{set(){hits++},configurabl
 
 ```
 var hits=0;Object.defineProperty(Object.prototype,"x",{set(){hits++},configurable:!0}),{}.x=1,function(){}.x=2,console.log(hits),delete Object.prototype.x;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A setter the program itself puts on `Object.prototype` runs for a store on
+// a fresh literal, so the store stays.
+var hits = 0;
+Object.defineProperty(Object.prototype, "x", {
+	set() {
+		hits++;
+	},
+	configurable: true
+});
+({}).x = 1;
+(function () {}).x = 2;
+console.log(hits);
+delete Object.prototype.x;
+
 ```

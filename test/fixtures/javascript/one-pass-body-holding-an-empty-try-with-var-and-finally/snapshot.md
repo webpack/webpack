@@ -121,31 +121,31 @@ Program[0,450] sourceType="module"
 
 ```
 function run(o, x) {
-var seen = [];
-for (var k in o) {
-try {} catch (e) {
-var a = 1;
-} finally {
-seen.push(k);
-break;
+  var seen = [];
+  for (var k in o) {
+    try {} catch (e) {
+      var a = 1;
+    } finally {
+      seen.push(k);
+      break;
+    }
+  }
+  if (x) {
+    try {} catch (e) {
+      var b = 1;
+    } finally {
+      seen.push("x");
+      seen.push(typeof b);
+    }
+  } else seen.push("no");
+  if (x) {
+    try {} catch (e) {
+      var d = 1;
+    } finally {}
+  } else seen.push("none");
+  return [seen, a, d];
 }
-}
-if (x) {
-try {} catch (e) {
-var b = 1;
-} finally {
-seen.push("x");
-seen.push(typeof b);
-}
-} else seen.push("no");
-if (x) {
-try {} catch (e) {
-var d = 1;
-} finally {}
-} else seen.push("none");
-return [ seen, a, d ];
-}
-console.log(run({p: 1, q: 2}, true), run({}, false));
+console.log(run({ p: 1, q: 2 }, true), run({}, false));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -158,4 +158,40 @@ function run(o,x){var seen=[];for(var k in o){try{}catch(e){var a=1}finally{seen
 
 ```
 function run(o,x){var seen=[];for(var k in o){var a;seen.push(k);break}if(x){var b;seen.push("x"),seen.push(typeof b)}else seen.push("no");if(x)var d;else seen.push("none");return[seen,a,d]}console.log(run({p:1,q:2},!0),run({},!1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function run(o, x) {
+	var seen = [];
+	for (var k in o) {
+		try {
+		} catch (e) {
+			var a = 1;
+		} finally {
+			seen.push(k);
+			break;
+		}
+	}
+	if (x) {
+		try {
+		} catch (e) {
+			var b = 1;
+		} finally {
+			seen.push("x");
+			seen.push(typeof b);
+		}
+	} else seen.push("no");
+	if (x) {
+		try {
+		} catch (e) {
+			var d = 1;
+		} finally {
+		}
+	} else seen.push("none");
+	return [seen, a, d];
+}
+console.log(run({ p: 1, q: 2 }, true), run({}, false));
+
 ```

@@ -93,3 +93,20 @@ var data=[],a=1;data.push(a),a=2,data.push(a),console.log(data.join(),4);export{
 ```
 var t=[],a=1;t.push(a),a=2,t.push(a),console.log(t.join(),4);export{a,t as data};export default 4;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// An exported name is a live binding: its reads keep the name.
+var data = [];
+var a = 1;
+data.push(a);
+a = 2;
+data.push(a);
+var b = 3;
+b = 4;
+console.log(data.join(), b);
+export { a, data };
+export default b;
+
+```

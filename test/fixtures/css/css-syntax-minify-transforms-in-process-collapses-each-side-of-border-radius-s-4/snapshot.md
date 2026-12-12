@@ -18,11 +18,17 @@ Stylesheet[0,20]
 
 ```
 a {
-border-radius: 50%;
+  border-radius: 50%;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{border-radius:50%}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{border-radius:50%}

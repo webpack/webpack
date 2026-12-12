@@ -18,7 +18,7 @@ Stylesheet[0,27]
 
 ```
 a {
-stroke-dashoffset: -1.5px;
+  stroke-dashoffset: -1.5px;
 }
 ```
 
@@ -26,4 +26,10 @@ stroke-dashoffset: -1.5px;
 
 ```
 a{stroke-dashoffset:-1.5}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{stroke-dashoffset:-1.5px}
 ```

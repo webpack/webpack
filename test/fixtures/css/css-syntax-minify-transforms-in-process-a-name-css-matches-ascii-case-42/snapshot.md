@@ -21,11 +21,17 @@ Stylesheet[0,42]
 
 ```
 a {
-text-decoration-line: UNDERLINE var(--x);
+  text-decoration-line: UNDERLINE var(--x);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{text-decoration-line:UNDERLINE var(--x)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{text-decoration-line:UNDERLINE var(--x)}

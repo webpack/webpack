@@ -19,7 +19,7 @@ Stylesheet[0,11]
 
 ```
 a {
-b: @ x;
+  b: @ x;
 }
 ```
 
@@ -27,4 +27,10 @@ b: @ x;
 
 ```
 a{b:@ x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:@/**/x}
 ```

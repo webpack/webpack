@@ -92,30 +92,30 @@ Stylesheet[226,1077]
 
 ```
 .a {
-text-decoration: underline;
-text-decoration: underline dotted;
+  text-decoration: underline;
+  text-decoration: underline dotted;
 }.b {
-text-decoration: overline;
-text-decoration: underline dotted;
+  text-decoration: overline;
+  text-decoration: underline dotted;
 }.c {
-text-decoration: overline;
-text-decoration: blink;
-text-decoration: underline dotted;
+  text-decoration: overline;
+  text-decoration: blink;
+  text-decoration: underline dotted;
 }.d {
-text-decoration: overline;
-& i {
-top: 0;
-}
-text-decoration: underline dotted;
+  text-decoration: overline;
+  & i {
+    top: 0;
+  }
+  text-decoration: underline dotted;
 }.e {
-text-decoration: overline !important;
-text-decoration: underline dotted;
+  text-decoration: overline !important;
+  text-decoration: underline dotted;
 }.f {
-text-decoration-line: underline;
-text-decoration: underline dotted;
+  text-decoration-line: underline;
+  text-decoration: underline dotted;
 }.g {
-text-decoration: overline;
-text-decoration: var(--x);
+  text-decoration: overline;
+  text-decoration: var(--x);
 }
 ```
 
@@ -129,4 +129,30 @@ text-decoration: var(--x);
 
 ```
 .a,.b,.c{text-decoration:underline;text-decoration-style:dotted}.d{& i{top:0}text-decoration:underline;text-decoration-style:dotted}.e{text-decoration:overline!important;text-decoration:underline;text-decoration-style:dotted}.f{text-decoration-line:underline;text-decoration:underline;text-decoration-style:dotted}.g{text-decoration:var(--x)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* The shorthand is lowered into the line it keeps plus a longhand beside it,
+   and the line every target reads — so the declaration in front of it is
+   written over rather than read as the fallback its spelling suggests. */
+.a { text-decoration: underline; text-decoration: underline dotted }
+.b { text-decoration: overline; text-decoration: underline dotted }
+
+/* Every earlier one goes, not just the last. */
+.c { text-decoration: overline; text-decoration: blink; text-decoration: underline dotted }
+
+/* A rule written between them parts nothing the later one writes over. */
+.d { text-decoration: overline; & i { top: 0 } text-decoration: underline dotted }
+
+/* `!important` wins the tie wherever both are read. */
+.e { text-decoration: overline !important; text-decoration: underline dotted }
+
+/* A longhand is not the property the shorthand repeats. */
+.f { text-decoration-line: underline; text-decoration: underline dotted }
+
+/* A substitution parses wherever `var()` is read, leaving the earlier dead. */
+.g { text-decoration: overline; text-decoration: var(--x) }
+
 ```

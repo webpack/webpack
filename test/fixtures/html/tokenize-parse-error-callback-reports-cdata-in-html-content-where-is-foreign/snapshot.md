@@ -7,7 +7,7 @@ warning[0,9]:cdata-in-html-content comment[0,13|2,12|0,2]<! end=13
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,13]
   childNodes[0]: Comment[0,13] value="[CDATA[a]]"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -20,14 +20,14 @@ Document[0,0]
 warning[0,9]:cdata-in-html-content warning[13,13]:expected-doctype-but-got-eof
 ```
 
-## parses {"entry":"tokenize","options":{"isForeign":false},"visit":true}: callbacks
-
-```
-isForeign=false
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <![CDATA[a]]>
+```
+
+## parses {"entry":"tokenize","options":{"isForeign":false},"visit":true}: callbacks
+
+```
+isForeign=false
 ```

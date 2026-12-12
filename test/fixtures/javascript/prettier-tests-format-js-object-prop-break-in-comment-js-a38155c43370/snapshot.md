@@ -25,7 +25,7 @@ Program[0,93] sourceType="module"
 
 ```
 function foo() {
-return {bar: baz() + 1};
+  return { bar: baz() + 1 };
 }
 ```
 
@@ -33,4 +33,16 @@ return {bar: baz() + 1};
 
 ```
 function foo(){return{bar:baz()+1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function foo() {
+  return {
+    // this comment causes the problem
+    bar: baz() + 1
+  };
+}
+
 ```

@@ -18,12 +18,19 @@ Stylesheet[0,13]
 
 ```
 a {
-p: "te\
+  p: "te\
 st";
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:"te\
+st"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:"te\

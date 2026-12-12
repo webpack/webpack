@@ -20,3 +20,13 @@ Program[0,38] sourceType="module"
 ```
 [].forEach();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(
+  // prettier-ignore
+[]
+).forEach()
+
+```

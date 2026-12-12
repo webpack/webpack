@@ -33,12 +33,18 @@ Program[0,71] sourceType="module"
 
 ```
 function f() {
-var b = arguments.length > 0 ? arguments[0] : undefined;
-return [ b ];
+  var b = arguments.length > 0 ? arguments[0] : undefined;
+  return [b];
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(){var b=arguments.length>0?arguments[0]:undefined;return[b]}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(){var b=arguments.length>0?arguments[0]:undefined;return[b]}

@@ -31,8 +31,8 @@ Program[0,43] sourceType="module"
 
 ```
 function f(a, c) {
-var b = (a, (c + 1).x);
-return b;
+  var b = (a, (c + 1).x);
+  return b;
 }
 ```
 
@@ -46,4 +46,10 @@ function f(a,c){var b=(a,(c+1).x);return b}
 
 ```
 function f(a,c){return(c+1).x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,c){var b=(a,(c+1).x);return b}
 ```

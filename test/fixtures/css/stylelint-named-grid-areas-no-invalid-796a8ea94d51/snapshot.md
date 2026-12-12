@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-GRID-TEMPLATE-AREAS: "";
+  GRID-TEMPLATE-AREAS: "";
 }
 ```
 
@@ -27,4 +27,10 @@ GRID-TEMPLATE-AREAS: "";
 
 ```
 a{grid-template-areas:""}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { GRID-TEMPLATE-AREAS: ""; }
 ```

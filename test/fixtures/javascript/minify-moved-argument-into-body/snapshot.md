@@ -217,40 +217,52 @@ Program[0,1200] sourceType="module"
 ```
 var log = [];
 function value(name) {
-log.push("value " + name);
-return {name: name, on: name !== "b"};
+  log.push("value " + name);
+  return { name: name, on: name !== "b" };
 }
 function note(text) {
-log.push(text);
+  log.push(text);
 }
-(function(item) {
-if (item.on) note("on");
-note("after");
-})(value("a"));
-var holder = {made: value("c")};
-(function(item) {
-item.set = "set";
-function unused() {}
-})(holder.item = holder.made);
+(
+  function(item) {
+    if (item.on) note("on");
+    note("after");
+  }
+)(value("a"));
+var holder = { made: value("c") };
+(
+  function(item) {
+    item.set = "set";
+    function unused() {}
+  }
+)(holder.item = holder.made);
 note(holder.item.set);
-(function(item) {
-note("read " + item.name);
-note("twice " + item.name);
-})(value("b"));
+(
+  function(item) {
+    note("read " + item.name);
+    note("twice " + item.name);
+  }
+)(value("b"));
 var name = "outer";
-(function(item) {
-var name = item.name + "!";
-note(name + name);
-})(value(name));
+(
+  function(item) {
+    var name = item.name + "!";
+    note(name + name);
+  }
+)(value(name));
 console.log(log.join());
 var counter = 0;
-(function(first) {
-first && console.log("first");
-for (var index = 0; index < 2; index++) console.log(index);
-})(counter++);
-(function(evaluated) {
-console.log(evaluated);
-})(eval("counter"));
+(
+  function(first) {
+    first && console.log("first");
+    for (var index = 0; index < 2; index++) console.log(index);
+  }
+)(counter++);
+(
+  function(evaluated) {
+    console.log(evaluated);
+  }
+)(eval("counter"));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -269,4 +281,54 @@ var log=[];function value(name){log.push("value "+name);return{name:name,on:name
 
 ```
 var log=[];function value(name){log.push(`value `+name);return{name,on:name!==`b`}}function note(text){log.push(text)}value(`a`).on&&note(`on`),note(`after`);var holder={made:value(`c`)};(holder.item=holder.made).set=`set`;note(holder.item.set),function(item){note(`read `+item.name),note(`twice `+item.name)}(value(`b`));var name=`outer`;!function(item){var name=item.name+`!`;note(name+name)}(value(name)),console.log(log.join());var counter=0;!function(){counter++&&console.log(`first`);for(var index=0;index<2;index++)console.log(index)}(),function(evaluated){console.log(evaluated)}(eval(`counter`));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function value(name) {
+	log.push("value " + name);
+	return { name: name, on: name !== "b" };
+}
+function note(text) {
+	log.push(text);
+}
+// The argument runs at its parameter's only read, in place of the call.
+(function (item) {
+	if (item.on) note("on");
+	note("after");
+})(value("a"));
+// Parenthesized, it prints no argument before its statements.
+var holder = { made: value("c") };
+(function (item) {
+	item.set = "set";
+	function unused() {}
+})((holder.item = holder.made));
+note(holder.item.set);
+// Read twice, the parameter keeps its argument.
+(function (item) {
+	note("read " + item.name);
+	note("twice " + item.name);
+})(value("b"));
+// A body binding the name the argument reads keeps the call.
+var name = "outer";
+(function (item) {
+	var name = item.name + "!";
+	note(name + name);
+})(value(name));
+console.log(log.join());
+
+// A body binding a name the mangler may give the argument's read keeps it
+var counter = 0;
+(function (first) {
+	first && console.log("first");
+	for (var index = 0; index < 2; index++) console.log(index);
+})(counter++);
+
+// A direct eval in the argument could declare into the body
+(function (evaluated) {
+	console.log(evaluated);
+})(eval("counter"));
+
 ```

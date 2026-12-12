@@ -17,3 +17,10 @@ Program[0,18] sourceType="module"
 ```
 /[/]\/\u0aBc/gim;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/[/]\/\u0aBc/mgi;
+
+```

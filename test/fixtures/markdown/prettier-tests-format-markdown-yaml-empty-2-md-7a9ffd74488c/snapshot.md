@@ -17,9 +17,9 @@ Root[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
----
+***
 
 Content
 ```
@@ -40,4 +40,14 @@ Content
 ---
 
 Content
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+---
+
+Content
+
 ```

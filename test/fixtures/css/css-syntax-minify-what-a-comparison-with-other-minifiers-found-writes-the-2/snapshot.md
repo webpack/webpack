@@ -30,11 +30,17 @@ Stylesheet[0,52]
 
 ```
 a {
-animation: .2s cubic-bezier(.38,0,.24,1)forwards x;
+  animation: .2s cubic-bezier(.38,0,.24,1)forwards x;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{animation:.2s cubic-bezier(.38,0,.24,1)forwards x}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{animation:.2s cubic-bezier(.38,0,.24,1)forwards x}

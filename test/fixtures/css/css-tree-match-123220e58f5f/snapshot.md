@@ -18,11 +18,17 @@ Stylesheet[0,11]
 
 ```
 a {
-p: 1svmax;
+  p: 1svmax;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:1svmax}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:1svmax}

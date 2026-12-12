@@ -17,6 +17,14 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-.qux {
-}
+.qux {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+						/* stylelint-disable */
+						.qux {}
+					
 ```

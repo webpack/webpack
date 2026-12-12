@@ -7,7 +7,7 @@ open[0,5|1,4] text[5,8] open[8,14|9,13] warning[14,23]:cdata-in-html-content com
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,253]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -73,5 +73,27 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[14,23]:cdata-in-html-con
 </div>
 
 <pre>beforeafter</pre>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div>
+  <span><![CDATA[
+  keep   this indentation
+    <b>and these spaces</b>
+]]></span>
+</div>
+<div>
+  <div><![CDATA[
+  keep   this indentation
+    <b>and these spaces</b>
+]]></div>
+</div>
+
+<pre>before<![CDATA[
+  keep   this indentation
+]]>after</pre>
 
 ```

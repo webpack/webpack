@@ -22,9 +22,9 @@ Program[0,35] sourceType="module"
 
 ```
 function f() {
-for (k in o) {
-continue;
-}
+  for (k in o) {
+    continue;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ function f(){for(k in o){continue}}
 
 ```
 function f(){for(k in o);}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){for(k in o){continue}}
 ```

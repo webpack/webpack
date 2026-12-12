@@ -23,13 +23,19 @@ Stylesheet[0,36]
 
 ```
 @supports SELECTOR(.a) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@supports SELECTOR(.a){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @supports SELECTOR(.a){a{color:red}}

@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 a {
-background-position: left center;
+  background-position: left center;
 }
 ```
 
@@ -28,4 +28,10 @@ background-position: left center;
 
 ```
 a{background-position:0%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-position:left center}
 ```

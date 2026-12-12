@@ -25,11 +25,17 @@ Stylesheet[0,34]
 
 ```
 a {
-filter: drop-shadow(0 0 1px red);
+  filter: drop-shadow(0 0 1px red);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{filter:drop-shadow(0 0 1px red)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{filter:drop-shadow(0 0 1px red)}

@@ -22,10 +22,16 @@ Program[0,14] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-if ({a: f()}.a) ;
+if ({ a: f() }.a) ;
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+if({a:f()}.a);
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 if({a:f()}.a);

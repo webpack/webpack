@@ -15,3 +15,10 @@ Stylesheet[0,24]
 ```
 error[24,24]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+--foo: red;
+color: blue;
+```

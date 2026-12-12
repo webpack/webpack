@@ -22,9 +22,11 @@ Program[0,43] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-foo();
-})();
+(
+  () => {
+    foo();
+  }
+)();
 kept;
 ```
 
@@ -38,4 +40,12 @@ kept;
 
 ```
 kept;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* @__PURE__ */ (() => { foo() })();
+kept;
+
 ```

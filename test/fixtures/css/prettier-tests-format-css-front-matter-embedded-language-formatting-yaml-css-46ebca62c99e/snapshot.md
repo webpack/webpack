@@ -30,6 +30,19 @@ Stylesheet[0,44]
 ## prints {"mode":"beautify"}: code
 
 ```
----yaml title: Hello slug: home --- a {
-}
+---yaml title: Hello slug: home --- a {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---yaml
+
+title: Hello
+slug: home
+
+---
+
+a {}
+
 ```

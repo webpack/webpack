@@ -25,7 +25,7 @@ Stylesheet[0,50]
 
 ```
 a {
-font-family: 'Hawaii 5-0', "Arial", cursive;
+  font-family: 'Hawaii 5-0', "Arial", cursive;
 }
 ```
 
@@ -33,4 +33,10 @@ font-family: 'Hawaii 5-0', "Arial", cursive;
 
 ```
 a{font-family:"Hawaii 5-0",Arial,cursive}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: 'Hawaii 5-0', "Arial", cursive; }
 ```

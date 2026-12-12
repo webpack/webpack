@@ -26,12 +26,10 @@ Stylesheet[0,37]
 
 ```
 @laye x {
-@layer x {
-}
-@layer x {
-@layer x {
-}
-}
+  @layer x {}
+  @layer x {
+    @layer x {}
+  }
 }
 ```
 
@@ -45,4 +43,10 @@ Stylesheet[0,37]
 
 ```
 @laye x{@layer x{@layer x{}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@laye x{@layer x{}@layer x{@layer x{}
 ```

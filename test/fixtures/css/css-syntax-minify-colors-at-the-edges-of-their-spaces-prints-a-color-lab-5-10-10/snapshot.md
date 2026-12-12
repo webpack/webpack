@@ -23,11 +23,17 @@ Stylesheet[0,23]
 
 ```
 a {
-color: lab(5% -10 10);
+  color: lab(5% -10 10);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:lab(5% -10 10)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:lab(5% -10 10)}

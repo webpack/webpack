@@ -25,11 +25,17 @@ Stylesheet[0,25]
 
 ```
 .a .b [data-c] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a .b [data-c]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a .b [data-c]{color:red}

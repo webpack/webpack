@@ -27,12 +27,12 @@ Program[0,30] sourceType="module"
 
 ```
 function f() {
-if (a) {
-{
-g();
-h();
-}
-}
+  if (a) {
+    {
+      g();
+      h();
+    }
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ function f(){if(a){{g();h()}}}
 
 ```
 function f(){if(a)g(),h()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(a){{g();h()}}}
 ```

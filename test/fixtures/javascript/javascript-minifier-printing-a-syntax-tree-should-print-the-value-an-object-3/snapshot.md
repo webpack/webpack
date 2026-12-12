@@ -51,16 +51,18 @@ Program[0,101] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-console.log(f());
-var k = "a";
-function f() {
-var v = {a: 1}[k];
-g(v);
-return v + v;
-}
-function g() {}
-})();
+(
+  function() {
+    console.log(f());
+    var k = "a";
+    function f() {
+      var v = { a: 1 }[k];
+      g(v);
+      return v + v;
+    }
+    function g() {}
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -73,4 +75,10 @@ function g() {}
 
 ```
 !function(){console.log(function(){var v={a:1}[k];return v+v}());var k="a"}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){console.log(f());var k="a";function f(){var v={a:1}[k];g(v);return v+v}function g(){}})()
 ```

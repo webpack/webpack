@@ -21,12 +21,6 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.create(...[ {} ]);
-```
-
-## prints {"mode":"minify"}: code
-
-```
 Object.create(...[{}]);
 ```
 
@@ -34,4 +28,10 @@ Object.create(...[{}]);
 
 ```
 Object.create({});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.create(...[{}])
 ```

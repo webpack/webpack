@@ -20,7 +20,7 @@ Stylesheet[0,9]
 
 ```
 a {
-b: x1 %;
+  b: x1 %;
 }
 ```
 
@@ -28,4 +28,10 @@ b: x1 %;
 
 ```
 a{b:x1%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:x1 %}
 ```

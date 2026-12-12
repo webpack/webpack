@@ -63,12 +63,12 @@ Program[0,203] sourceType="module"
 ```
 function noop() {}
 function first(t) {
-if (t) return 1;
-return noop() ? 2 : 2;
+  if (t) return 1;
+  return noop() ? 2 : 2;
 }
 function second(t) {
-if (t) return noop() ? 3 : 3;
-return 4;
+  if (t) return noop() ? 3 : 3;
+  return 4;
 }
 console.log(first(1), first(0), second(1), second(0));
 ```
@@ -83,4 +83,20 @@ function noop(){}function first(t){if(t)return 1;return noop()?2:2}function seco
 
 ```
 function noop(){}function first(n){return n?1:(noop(),2)}function second(n){return n?(noop(),3):4}console.log(first(1),first(0),second(1),second(0));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function noop() {}
+function first(t) {
+	if (t) return 1;
+	return noop() ? 2 : 2;
+}
+function second(t) {
+	if (t) return noop() ? 3 : 3;
+	return 4;
+}
+console.log(first(1), first(0), second(1), second(0));
+
 ```

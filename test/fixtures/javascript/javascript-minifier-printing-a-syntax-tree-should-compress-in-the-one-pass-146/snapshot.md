@@ -30,12 +30,14 @@ Program[0,58] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-u();
-function u() {
-console.log(g());
-}
-})();
+(
+  function() {
+    u();
+    function u() {
+      console.log(g());
+    }
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -48,4 +50,10 @@ console.log(g());
 
 ```
 console.log(g());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { u(); function u() { console.log(g()) } })()
 ```

@@ -7,7 +7,7 @@ attr[3,8|10,20|9,10|20,21]" open[0,22|1,2] text[22,23] close[23,27|25,26] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,63]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -43,6 +43,12 @@ warning[0,22]:expected-doctype-but-got-start-tag
 <p style=color:red>x</p><style>a{b:c}</style>
 ```
 
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p style="color: red">x</p><style>a { b: c }</style>
+```
+
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
@@ -53,6 +59,12 @@ css/block-contents:"color: red" css/embedded-stylesheet:"a { b: c }"
 
 ```
 <p style=b{c:d}>x</p><style>b{c:d}</style>
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"fields":["name"],"at":[{"type":"Element","name":"p","do":"skipChildren"}]}}: code
+
+```
+<p style="color: red">x</p><style>a { b: c }</style>
 ```
 
 ## prints {"mode":"minify","visit":{"types":["Element"],"fields":["name"],"at":[{"type":"Element","name":"p","do":"skipChildren"}]}}: visits
@@ -73,7 +85,7 @@ Element[27,52] name="style"
 ## prints {"skip":{"text":true},"visit":true}: visits
 
 ```
-Document[0,0] Element(html)[0,0] Element(head)[0,0] /Element Element(body)[0,0] Element(p)[0,27] /Element Element(style)[27,52] /Element Comment[52,63] /Comment /Element /Element /Document
+Document[0,63] Element(html)[0,0] Element(head)[0,0] /Element Element(body)[0,0] Element(p)[0,27] /Element Element(style)[27,52] /Element Comment[52,63] /Comment /Element /Element /Document
 ```
 
 ## prints {"visit":{"types":["Element"],"fields":["name","index","parent"],"exit":false,"at":[{"type":"Element","name":"style","do":"stop"}]}}: visits
@@ -89,7 +101,7 @@ Element[27,52] name="style" index=1 parent="Element" !stop
 ## parses {"options":{"fragmentContext":"td","skip":{"comments":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,63]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,27] name="p" name[1,2] content[22,23] startTag[0,22] endTag[23,27]
       attributes: Attribute[3,21] name="style" value="color: red" name[3,8] value[10,20]
@@ -113,7 +125,7 @@ vetoesContentMode(title)=false
 ## parses {"pos":27}: tree
 
 ```
-Document[0,0]
+Document[0,63]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[27,52] name="style" name[28,33] content[34,44] startTag[27,34] endTag[44,52]
@@ -126,16 +138,4 @@ Document[0,0]
 
 ```
 warning[27,34]:expected-doctype-but-got-start-tag
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<p style="color: red">x</p><style>a { b: c }</style>
-```
-
-## prints {"mode":"minify","visit":{"types":["Element"],"fields":["name"],"at":[{"type":"Element","name":"p","do":"skipChildren"}]}}: code
-
-```
-<p style="color: red">x</p><style>a { b: c }</style>
 ```

@@ -26,13 +26,19 @@ warning[6,7]:unexpected-right-curly-bracket
 
 ```
 .# {
-foo;
+  foo;
 } {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.#{foo}{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .#{foo}{color:red}

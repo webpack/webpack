@@ -33,11 +33,11 @@ Stylesheet[0,57]
 
 ```
 h1 {
-color: red;
+  color: red;
 }p:nth-child(2n + 1) {
-color: blue;
+  color: blue;
 }h2 {
-color: red;
+  color: red;
 }
 ```
 
@@ -51,4 +51,10 @@ h1{color:red}p:nth-child(odd){color:blue}h2{color:red}
 
 ```
 h1,h2{color:red}p:nth-child(odd){color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h1{color:red}p:nth-child(2n + 1){color:blue}h2{color:red}
 ```

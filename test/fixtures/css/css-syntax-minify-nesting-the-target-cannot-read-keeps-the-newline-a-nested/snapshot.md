@@ -32,12 +32,12 @@ warning[3,4]:invalid-escape
 
 ```
 a {
-b/**/\
+  b/**/\
  {
-color: red;
-}
+    color: red;
+  }
 }c {
-color: blue;
+  color: blue;
 }
 ```
 
@@ -53,4 +53,11 @@ a{b/**/\
 ```
 a b/**/\
 {color:red}c{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b\
+{color:red}}c{color:blue}
 ```

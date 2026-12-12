@@ -28,3 +28,9 @@ b;
 ```
 import b from"c";b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a */ import b from 'c'; b;
+```

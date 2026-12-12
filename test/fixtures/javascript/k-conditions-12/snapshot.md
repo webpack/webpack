@@ -56,24 +56,24 @@ Program[0,221] sourceType="module"
 
 ```
 while (x) {
-if (a) continue;
-if (b) continue;
+  if (a) continue;
+  if (b) continue;
 }
 for (;;) {
-if (a) break;
-if (b) break;
+  if (a) break;
+  if (b) break;
 }
 function f() {
-if (x) {
-if (a) return;
-if (b) return;
-} else z();
-while (x) {
-if (y) {
-throw x;
-}
-throw x;
-}
+  if (x) {
+    if (a) return;
+    if (b) return;
+  } else z();
+  while (x) {
+    if (y) {
+      throw x;
+    }
+    throw x;
+  }
 }
 ```
 
@@ -87,4 +87,30 @@ while(x){if(a)continue;if(b)continue}for(;;){if(a)break;if(b)break}function f(){
 
 ```
 for(;x;)a||b;for(;!(a||b););function f(){if(x){if(a||b)return}else z();for(;x;)throw y,x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+while (x) {
+	if (a) continue;
+	if (b) continue;
+}
+for (;;) {
+	if (a) break;
+	if (b) break;
+}
+function f() {
+	if (x) {
+		if (a) return;
+		if (b) return;
+	} else z();
+	while (x) {
+		if (y) {
+			throw x;
+		}
+		throw x;
+	}
+}
+
 ```

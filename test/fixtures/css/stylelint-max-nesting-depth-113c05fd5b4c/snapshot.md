@@ -26,11 +26,11 @@ Stylesheet[0,50]
 
 ```
 a {
-b {
-.not-ignore-selector {
-color: #64FFDA;
-}
-}
+  b {
+    .not-ignore-selector {
+      color: #64FFDA;
+    }
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ color: #64FFDA;
 
 ```
 a{b{.not-ignore-selector{color:#64ffda}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { .not-ignore-selector { color: #64FFDA; }}}
 ```

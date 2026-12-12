@@ -28,11 +28,17 @@ Stylesheet[0,58]
 
 ```
 a {
-background: radial-gradient(circle at var(--p),red,blue);
+  background: radial-gradient(circle at var(--p),red,blue);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background:radial-gradient(circle at var(--p),red,blue)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:radial-gradient(circle at var(--p),red,blue)}

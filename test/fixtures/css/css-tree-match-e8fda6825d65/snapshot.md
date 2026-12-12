@@ -19,11 +19,17 @@ Stylesheet[0,13]
 
 ```
 a {
-p: log(100);
+  p: log(100);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:log(100)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:log(100)}

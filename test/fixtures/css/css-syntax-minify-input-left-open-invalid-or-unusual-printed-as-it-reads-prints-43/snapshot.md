@@ -26,9 +26,9 @@ warning[5,6]:unexpected-right-curly-bracket
 
 ```
 a {
-:1;
+  :1;
 }a {
-b: 1;
+  b: 1;
 }
 ```
 
@@ -36,4 +36,10 @@ b: 1;
 
 ```
 a{:1;b:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{ :1}a{ b:1}
 ```

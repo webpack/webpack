@@ -39,9 +39,9 @@ Stylesheet[0,81]
 
 ```
 a {
---foo: 1;
---bar: 2;
-color: if(style(--foo: var(--bar)): red; else: green;);
+  --foo: 1;
+  --bar: 2;
+  color: if(style(--foo: var(--bar)): red; else: green;);
 }
 ```
 
@@ -49,4 +49,10 @@ color: if(style(--foo: var(--bar)): red; else: green;);
 
 ```
 a{--foo:1;--bar:2;color:if(style(--foo: var(--bar)): red;else: green;)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 1; --bar: 2; color: if(style(--foo: var(--bar)): red; else: green;); }
 ```

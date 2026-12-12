@@ -54,23 +54,23 @@ Stylesheet[0,75]
 
 ```
 .p {
-@supports (x:1) {
-.a {
-q: 1;
-}
-}
-top: 0;
+  @supports (x:1) {
+    .a {
+      q: 1;
+    }
+  }
+  top: 0;
 }.z {
-t: 0;
+  t: 0;
 }.p {
-@supports (x:1) {
-.a {
-q: 1;
-}
-.b {
-w: 1;
-}
-}
+  @supports (x:1) {
+    .a {
+      q: 1;
+    }
+    .b {
+      w: 1;
+    }
+  }
 }
 ```
 
@@ -78,4 +78,10 @@ w: 1;
 
 ```
 .p{top:0}.z{t:0}.p{@supports(x:1){.a{q:1}.b{w:1}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@supports (x:1){.a{q:1}}top:0}.z{t:0}.p{@supports (x:1){.a{q:1}.b{w:1}}}
 ```

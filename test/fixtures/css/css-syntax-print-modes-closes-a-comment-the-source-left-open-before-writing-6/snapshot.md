@@ -22,7 +22,7 @@ error[16,16]:eof-in-comment error[16,16]:eof-in-qualified-rule
 
 ```
 a {
-!x/* c */ /* d*/;
+  !x/* c */ /* d*/;
 }
 ```
 
@@ -30,4 +30,10 @@ a {
 
 ```
 a{!x/* c */ /* d*/}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{!x/* c */ /* d
 ```

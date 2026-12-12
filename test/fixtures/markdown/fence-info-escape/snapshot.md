@@ -18,3 +18,12 @@ Root[0,22]
 code
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+``` foo\+bar
+code
+```
+
+````

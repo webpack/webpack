@@ -85,17 +85,69 @@ Program[0,566] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-foo = {bar: 1};
-foo = {_: "", bar: 1};
-foo = {_: "", bar: 1};
-foo = {_: "", bar: 1};
-foo = {_: "", bar: 1};
-foo = {_: "", ...bar};
-foo = {baz: {foo: [ 1, 2, 3 ]}, bar: 1};
+foo = { bar: 1 };
+foo = { _: "", bar: 1 };
+foo = { _: "", bar: 1 };
+foo = { _: "", bar: 1 };
+foo = { _: "", bar: 1 };
+foo = { _: "", ...bar };
+foo = { baz: { foo: [1, 2, 3] }, bar: 1 };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 foo={bar:1};foo={_:"",bar:1};foo={_:"",bar:1};foo={_:"",bar:1};foo={_:"",bar:1};foo={_:"",...bar};foo={baz:{foo:[1,2,3]},bar:1};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+foo = {
+  // prettier-ignore
+  bar:            1,
+}
+
+foo = {
+  _: '',
+  // prettier-ignore
+  bar:            1,
+}
+
+/* comments */
+foo = {
+  _: '',
+  // prettier-ignore
+  bar:            1,         // comment
+}
+
+foo = {
+  _: '',
+  // prettier-ignore
+  bar:            1,         /* comment */
+}
+
+foo = {
+  _: '',
+  // prettier-ignore
+  bar:            /* comment */          1,
+}
+
+/* SpreadElement */
+foo = {
+  _: '',
+  // prettier-ignore
+  ...bar,
+}
+
+// Nested
+foo = {
+  baz: {
+  // prettier-ignore
+  foo: [1, 2,    3]
+},
+  // prettier-ignore
+  bar:            1,
+}
+
 ```

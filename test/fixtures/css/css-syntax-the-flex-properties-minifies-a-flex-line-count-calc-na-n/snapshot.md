@@ -19,11 +19,17 @@ Stylesheet[0,28]
 
 ```
 a {
-flex-line-count: calc(NaN);
+  flex-line-count: calc(NaN);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{flex-line-count:calc(NaN)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{flex-line-count:calc(NaN)}

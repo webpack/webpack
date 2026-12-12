@@ -21,11 +21,17 @@ Stylesheet[0,20]
 
 ```
 ns|h1#foo {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+ns|h1#foo{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ns|h1#foo{color:red}

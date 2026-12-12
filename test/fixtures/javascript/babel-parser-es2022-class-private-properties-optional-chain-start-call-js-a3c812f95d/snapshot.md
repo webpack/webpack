@@ -31,10 +31,10 @@ Program[0,88] sourceType="module"
 
 ```
 class Foo {
-static #m=function() {};
-static test() {
-return Foo?.#m();
-}
+  static #m=function() {};
+  static test() {
+    return Foo?.#m();
+  }
 }
 ```
 
@@ -42,4 +42,17 @@ return Foo?.#m();
 
 ```
 class Foo{static#m=function(){};static test(){return Foo?.#m()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  static #m = function() {};
+
+  static test() {
+    return Foo?.#m();
+  }
+}
+
 ```

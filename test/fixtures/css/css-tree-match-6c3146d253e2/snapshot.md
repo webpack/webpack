@@ -19,7 +19,7 @@ Stylesheet[0,14]
 
 ```
 a {
-p: acos(0.5);
+  p: acos(0.5);
 }
 ```
 
@@ -27,4 +27,10 @@ p: acos(0.5);
 
 ```
 a{p:acos(.5)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:acos(0.5)}
 ```

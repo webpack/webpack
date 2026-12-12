@@ -104,35 +104,35 @@ Program[0,279] sourceType="module"
 
 ```
 function x() {
-y();
+  y();
 }
 function y() {
-console.log(1);
+  console.log(1);
 }
 function z() {
-function y() {
-console.log(2);
-}
-x();
-y();
+  function y() {
+    console.log(2);
+  }
+  x();
+  y();
 }
 z();
 z();
 var q = g();
 function a() {
-b();
+  b();
 }
 function b() {
-console.log(q);
+  console.log(q);
 }
 function c() {
-var q = 3;
-function b() {
-console.log(q);
-}
-a();
-b();
-b();
+  var q = 3;
+  function b() {
+    console.log(q);
+  }
+  a();
+  b();
+  b();
 }
 c();
 c();
@@ -148,4 +148,19 @@ function x(){y()}function y(){console.log(1)}function z(){function y(){console.l
 
 ```
 function z(){console.log(1),console.log(2)}z(),z();var q=g();function a(){b()}function b(){console.log(q)}function c(){function b(){console.log(3)}a(),b(),b()}c(),c();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function x() { y(); }
+function y() { console.log(1); }
+function z() { function y() { console.log(2); } x(); y(); }
+z(); z();
+var q = g();
+function a() { b(); }
+function b() { console.log(q); }
+function c() { var q = 3; function b() { console.log(q); } a(); b(); b(); }
+c(); c();
+
 ```

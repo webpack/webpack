@@ -20,11 +20,17 @@ Stylesheet[0,28]
 
 ```
 a {
-transform: skewX(var(--a));
+  transform: skewX(var(--a));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:skewX(var(--a))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:skewX(var(--a))}

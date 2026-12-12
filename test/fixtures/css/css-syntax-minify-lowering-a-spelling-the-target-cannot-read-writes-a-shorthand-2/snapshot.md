@@ -20,7 +20,7 @@ Stylesheet[0,36]
 
 ```
 a {
-place-self: center start !important;
+  place-self: center start !important;
 }
 ```
 
@@ -34,4 +34,10 @@ a{place-self:center start!important}
 
 ```
 a{align-self:center!important;justify-self:start!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{place-self:center start!important}
 ```

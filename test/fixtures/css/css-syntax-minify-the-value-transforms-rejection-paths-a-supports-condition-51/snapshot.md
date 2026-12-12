@@ -25,13 +25,19 @@ Stylesheet[0,52]
 
 ```
 @supports selector(:nth-child(+2n+01)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@supports selector(:nth-child(+2n+01)){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @supports selector(:nth-child(+2n+01)){a{color:red}}

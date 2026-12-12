@@ -64,10 +64,10 @@ Program[0,219] sourceType="module"
 
 ```
 function bytes(value) {
-return [ value >> 8 | 0, 0 | value & 255, ~(value >> 1) | 0, value << 2 ^ 0 ];
+  return [value >> 8 | 0, 0 | value & 255, ~(value >> 1) | 0, value << 2 ^ 0];
 }
 function unknown(value, shift) {
-return value >> shift | 0;
+  return value >> shift | 0;
 }
 console.log(bytes(1e3), unknown(1e3, 2));
 ```
@@ -82,4 +82,17 @@ function bytes(value){return[value>>8|0,0|value&255,~(value>>1)|0,value<<2^0]}fu
 
 ```
 function bytes(value){return[value>>8,value&255,~(value>>1),value<<2]}function unknown(value,shift){return value>>shift|0}console.log(bytes(1e3),unknown(1e3,2));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function bytes(value) {
+	return [(value >> 8) | 0, 0 | (value & 255), ~(value >> 1) | 0, (value << 2) ^ 0];
+}
+function unknown(value, shift) {
+	return (value >> shift) | 0;
+}
+console.log(bytes(1000), unknown(1000, 2));
+
 ```

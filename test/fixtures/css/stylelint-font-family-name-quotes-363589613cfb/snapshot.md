@@ -23,7 +23,7 @@ Stylesheet[0,42]
 
 ```
 a {
-font-family: Arial, serif;
+  font-family: Arial, serif;
 }
 ```
 
@@ -31,4 +31,10 @@ font-family: Arial, serif;
 
 ```
 a{font-family:Arial,serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Arial, /* foo */ serif; }
 ```

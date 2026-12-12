@@ -104,33 +104,36 @@ Program[0,485] sourceType="module"
 
 ```
 function constant() {
-const f = function named() {
-return named;
-};
-function check() {
-return f();
-}
-return check() === check();
+  const f =
+    function named() {
+      return named;
+    };
+  function check() {
+    return f();
+  }
+  return check() === check();
 }
 console.log(constant());
 function changing() {
-let f = function named() {
-return named;
-};
-function check() {
-return f();
-}
-return check() === check();
+  let f =
+    function named() {
+      return named;
+    };
+  function check() {
+    return f();
+  }
+  return check() === check();
 }
 console.log(changing());
 function plain() {
-var f = function named() {
-return named;
-};
-function check() {
-return f();
-}
-return check() === check();
+  var f =
+    function named() {
+      return named;
+    };
+  function check() {
+    return f();
+  }
+  return check() === check();
 }
 console.log(plain());
 ```
@@ -151,4 +154,40 @@ console.log(function(){let f=function named(){return named};function check(){ret
 
 ```
 function constant(){let f=function named(){return named};function check(){return f()}return check()===check()}console.log(constant());function changing(){let f=function named(){return named};function check(){return f()}return check()===check()}console.log(changing());function plain(){var f=function named(){return named};function check(){return f()}return check()===check()}console.log(plain());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function constant() {
+	const f = function named() {
+		return named;
+	};
+	function check() {
+		return f();
+	}
+	return check() === check();
+}
+console.log(constant());
+function changing() {
+	let f = function named() {
+		return named;
+	};
+	function check() {
+		return f();
+	}
+	return check() === check();
+}
+console.log(changing());
+function plain() {
+	var f = function named() {
+		return named;
+	};
+	function check() {
+		return f();
+	}
+	return check() === check();
+}
+console.log(plain());
+
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,17]
 
 ```
 a {
-block-size: 1px;
+  block-size: 1px;
 }
 ```
 
@@ -32,4 +32,10 @@ a{block-size:1px}
 
 ```
 a{-webkit-logical-height:1px;block-size:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{block-size:1px}
 ```

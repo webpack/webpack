@@ -54,11 +54,11 @@ Program[0,176] sourceType="module"
 ```
 var log = [];
 function first() {
-return 1;
+  return 1;
 }
 function second() {
-log.push("second");
-return 2;
+  log.push("second");
+  return 2;
 }
 (() => first())(second());
 second();
@@ -81,4 +81,21 @@ var log=[];function second(){return log.push("second"),2}second(),second(),conso
 
 ```
 var log=[];function first(){return 1}function second(){return log.push("second"),2}second(),second(),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function first() {
+	return 1;
+}
+function second() {
+	log.push("second");
+	return 2;
+}
+/*#__PURE__*/ (() => first())(second());
+second();
+console.log(log.join());
+
 ```

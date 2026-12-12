@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,27] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,301]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,301] name="html" name[17,21] content[22,301] startTag[16,22]
     childNodes[0]: Element[0,0] name="head"
@@ -60,4 +60,23 @@ Document[0,0]
     
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+    <body>
+
+        <!--This is a comment-->
+        <!-- This is a comment -->
+        <!--  This is a comment  -->
+        <!--   This   is   a   comment   -->
+        <p>This is a paragraph.</p>
+        <!-- Comments are not displayed in the browser -->
+
+    </body>
+</html>
+
 ```

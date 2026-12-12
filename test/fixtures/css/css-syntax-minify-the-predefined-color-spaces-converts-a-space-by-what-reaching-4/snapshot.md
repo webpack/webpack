@@ -25,11 +25,17 @@ Stylesheet[0,35]
 
 ```
 a {
-color: color(display-p3 .6 .7 .8);
+  color: color(display-p3 .6 .7 .8);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:color(display-p3 .6 .7 .8)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:color(display-p3 .6 .7 .8)}

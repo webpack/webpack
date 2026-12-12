@@ -144,28 +144,28 @@ Program[0,608] sourceType="module"
 
 ```
 function added(a, b) {
-var c = (a = b, a);
-return c + 1;
+  var c = (a = b, a);
+  return c + 1;
 }
 console.log(added(1, 2));
 function negated(a, b) {
-var c = (a = b, a);
-return !c;
+  var c = (a = b, a);
+  return !c;
 }
 console.log(negated(1, 0));
 function fixed(a, b) {
-var c = (a = b, a);
-return c.toFixed(1);
+  var c = (a = b, a);
+  return c.toFixed(1);
 }
 console.log(fixed(1, 2));
 function measured(a, b) {
-var c = (a = b, a);
-return c.length;
+  var c = (a = b, a);
+  return c.length;
 }
 console.log(measured(1, "ab"));
 function kind(a, b) {
-var c = (a = b, a);
-return typeof c;
+  var c = (a = b, a);
+  return typeof c;
 }
 console.log(kind(1, "s"));
 ```
@@ -186,4 +186,37 @@ console.log(3),console.log(!0),console.log("2.0"),console.log("ab".length),conso
 
 ```
 function added(a,b){return(a=b)+1}console.log(added(1,2));function negated(a,b){return!(a=b)}console.log(negated(1,0));function fixed(a,b){return(a=b).toFixed(1)}console.log(fixed(1,2));function measured(a,b){return(a=b).length}console.log(measured(1,"ab"));function kind(a,b){return typeof(a=b)}console.log(kind(1,"s"));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A sequence folding to the literal it ends in prints that literal where its
+// name was read, bare but for a number a member is read off.
+function added(a, b) {
+	var c = ((a = b), a);
+	return c + 1;
+}
+console.log(added(1, 2));
+function negated(a, b) {
+	var c = ((a = b), a);
+	return !c;
+}
+console.log(negated(1, 0));
+function fixed(a, b) {
+	var c = ((a = b), a);
+	return c.toFixed(1);
+}
+console.log(fixed(1, 2));
+function measured(a, b) {
+	var c = ((a = b), a);
+	return c.length;
+}
+console.log(measured(1, "ab"));
+function kind(a, b) {
+	var c = ((a = b), a);
+	return typeof c;
+}
+console.log(kind(1, "s"));
+
 ```

@@ -25,7 +25,7 @@ Stylesheet[0,43]
 
 ```
 @custom-selector :--h h1;:--nope {
-color: red;
+  color: red;
 }
 ```
 
@@ -39,4 +39,10 @@ color: red;
 
 ```
 :--nope{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-selector :--h h1;:--nope{color:red}
 ```

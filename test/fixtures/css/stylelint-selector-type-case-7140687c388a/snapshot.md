@@ -19,6 +19,5 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-A:nth-child(even) {
-}
+A:nth-child(even) {}
 ```

@@ -23,12 +23,12 @@ Root[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
 - hello:    world
 -         123
 
----
+***
 
 # something
 ```
@@ -53,4 +53,16 @@ Root[0,53]
 ---
 
 # something
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+- hello:    world
+-         123
+---
+
+# something
+
 ```

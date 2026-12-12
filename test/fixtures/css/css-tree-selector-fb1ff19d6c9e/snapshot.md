@@ -20,7 +20,7 @@ Stylesheet[0,20]
 
 ```
 :DiR(ltr) {
-color: red;
+  color: red;
 }
 ```
 
@@ -28,4 +28,10 @@ color: red;
 
 ```
 :dir(ltr){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:DiR(ltr){color:red}
 ```

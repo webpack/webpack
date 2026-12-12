@@ -25,7 +25,7 @@ Program[0,42] sourceType="module"
 
 ```
 function f(a, b = 1, ...rest) {
-return a;
+  return a;
 }
 ```
 
@@ -33,4 +33,10 @@ return a;
 
 ```
 function f(a,b=1,...rest){return a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b = 1, ...rest) { return a }
 ```

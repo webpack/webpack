@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 @media all {
-color: red;
+  color: red;
 }
 ```
 
@@ -28,4 +28,10 @@ color: red;
 
 ```
 @media all{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all { color: red; }
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 a {
-font-family: "Arial";
+  font-family: "Arial";
 }
 ```
 
@@ -26,4 +26,10 @@ font-family: "Arial";
 
 ```
 a{font-family:Arial}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:"Arial"}
 ```

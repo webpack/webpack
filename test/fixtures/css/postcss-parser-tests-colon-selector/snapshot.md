@@ -17,6 +17,12 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-:fullscreen {
-}
+:fullscreen {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:fullscreen {}
+
 ```

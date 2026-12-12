@@ -20,11 +20,17 @@ Stylesheet[0,23]
 
 ```
 DIV linearGradient {
-a: b;
+  a: b;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+DIV linearGradient{a:b}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 DIV linearGradient{a:b}

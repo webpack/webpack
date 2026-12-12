@@ -26,7 +26,7 @@ Stylesheet[0,26]
 
 ```
 :where(.a > .b) {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,4 +34,10 @@ color: red;
 
 ```
 :where(.a>.b){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:where(.a > .b){color:red}
 ```

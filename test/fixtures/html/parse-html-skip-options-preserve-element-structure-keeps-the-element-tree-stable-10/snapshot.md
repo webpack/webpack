@@ -7,7 +7,7 @@ open[0,5|1,4] open[5,12|6,11] text[12,15] open[15,20|16,19] open[20,35|21,34] op
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,83]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -26,10 +26,16 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[12,13]:unexpected-character-implies-table-voodoo warning[13,14]:unexpected-character-implies-table-voodoo warning[14,15]:unexpected-character-implies-table-voodoo warning[15,20]:unexpected-start-tag-implies-table-voodoo warning[35,40]:unexpected-start-tag-implies-table-voodoo warning[40,41]:unexpected-character-implies-table-voodoo warning[41,47]:unexpected-end-tag-implies-table-voodoo
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div><table>txt<svg><foreignObject><div>x</div></foreignObject></svg></table></div>
+```
+
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,83]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -49,7 +55,7 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[12,15]:unexpected-charac
 ## parses {"options":{"skip":{"text":true,"comments":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,83]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -69,7 +75,7 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[12,15]:unexpected-charac
 ## parses {"options":{"skip":{"text":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,83]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -89,7 +95,7 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[12,15]:unexpected-charac
 ## parses {"options":{"skip":{"text":true,"comments":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,83]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -104,10 +110,4 @@ Document[0,0]
 
 ```
 warning[0,5]:expected-doctype-but-got-start-tag warning[12,15]:unexpected-character-implies-table-voodoo warning[15,20]:unexpected-start-tag-implies-table-voodoo warning[35,40]:unexpected-start-tag-implies-table-voodoo warning[40,41]:unexpected-character-implies-table-voodoo warning[41,47]:unexpected-end-tag-implies-table-voodoo
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-<div><table>txt<svg><foreignObject><div>x</div></foreignObject></svg></table></div>
 ```

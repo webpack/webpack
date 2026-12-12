@@ -50,14 +50,14 @@ Program[0,92] sourceType="module"
 ```
 var a = f();
 function k() {
-a;
-return g();
+  a;
+  return g();
 }
 x = k();
 var b = f();
 function m() {
-b;
-return function() {};
+  b;
+  return function() {};
 }
 m()();
 ```
@@ -72,4 +72,10 @@ var a=f();function k(){a;return g()}x=k();var b=f();function m(){b;return functi
 
 ```
 f(),x=g(),f();(function(){})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var a=f();function k(){a;return g()}x=k();var b=f();function m(){b;return function(){}}m()()
 ```

@@ -27,9 +27,9 @@ Stylesheet[0,41]
 
 ```
 @media (480px<=width<768px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -40,6 +40,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+@media (480px<=width<768px){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media (480px<=width<768px){a{color:red}}

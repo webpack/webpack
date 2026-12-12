@@ -46,15 +46,15 @@ Stylesheet[0,43]
 
 ```
 p,b] {
-x& {
-c: d;
-}
+  x& {
+    c: d;
+  }
 }p,b] {
-x & {
-c: d;
-}
+  x & {
+    c: d;
+  }
 }x :is(b],p) {
-c: d;
+  c: d;
 }
 ```
 
@@ -68,4 +68,10 @@ b],p{x&{c:d}}b],p{x &{c:d}}x :is(b],p){c:d}
 
 ```
 x :is(b],p){c:d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p,b]{x&{c:d}}p,b]{x &{c:d}}x :is(b],p){c:d}
 ```

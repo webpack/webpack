@@ -23,9 +23,8 @@ Stylesheet[0,18]
 
 ```
 a b {
-c: d;
-}@media x {
-}
+  c: d;
+}@media x {}
 ```
 
 ## prints {"mode":"minify"}: code
@@ -38,4 +37,10 @@ a b{c:d}
 
 ```
 Ident[6,7]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a b{c:d}@media x{}
 ```

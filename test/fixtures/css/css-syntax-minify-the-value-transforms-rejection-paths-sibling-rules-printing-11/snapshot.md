@@ -44,23 +44,23 @@ Stylesheet[0,75]
 
 ```
 .p {
-@starting-style {
-.a {
-q: 1;
-}
-}
-top: 0;
+  @starting-style {
+    .a {
+      q: 1;
+    }
+  }
+  top: 0;
 }.z {
-t: 0;
+  t: 0;
 }.p {
-@starting-style {
-.a {
-q: 1;
-}
-.b {
-w: 1;
-}
-}
+  @starting-style {
+    .a {
+      q: 1;
+    }
+    .b {
+      w: 1;
+    }
+  }
 }
 ```
 
@@ -68,4 +68,10 @@ w: 1;
 
 ```
 .p{top:0}.z{t:0}.p{@starting-style{.a{q:1}.b{w:1}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@starting-style{.a{q:1}}top:0}.z{t:0}.p{@starting-style{.a{q:1}.b{w:1}}}
 ```

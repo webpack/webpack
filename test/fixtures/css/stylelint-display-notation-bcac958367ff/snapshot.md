@@ -23,7 +23,7 @@ Stylesheet[0,36]
 
 ```
 a {
-display: block flow list-item;
+  display: block flow list-item;
 }
 ```
 
@@ -31,4 +31,10 @@ display: block flow list-item;
 
 ```
 a{display:block flow list-item}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: block flow list-item; }
 ```

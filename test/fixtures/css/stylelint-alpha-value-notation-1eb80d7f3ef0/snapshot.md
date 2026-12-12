@@ -47,7 +47,7 @@ Stylesheet[0,116]
 
 ```
 a {
-background-image: linear-gradient(to right, hwb(270 60% 70% / 0.1) lch(56.29% 19.86 236.62 / 0.40));
+  background-image: linear-gradient(to right, hwb(270 60% 70% / 0.1) lch(56.29% 19.86 236.62 / 0.40));
 }
 ```
 
@@ -55,4 +55,16 @@ background-image: linear-gradient(to right, hwb(270 60% 70% / 0.1) lch(56.29% 19
 
 ```
 a{background-image:linear-gradient(90deg,hwb(270 60% 70% / .1) lch(56.29% 19.86 236.62 / .4))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	background-image: linear-gradient(
+		to right,
+		hwb(270 60% 70% / 0.1)
+		lch(56.29% 19.86 236.62 / 0.40)
+	);
+}
 ```

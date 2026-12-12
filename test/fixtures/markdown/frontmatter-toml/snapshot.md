@@ -9,7 +9,11 @@ enter:paragraph[0,21] enter:chunk-text[0,20] enter:data[0,20] exit:data[0,20] ex
 ```
 Root[0,30]
   children[0]: Paragraph[0,21]
-    children: Text[0,20] value="+++\ntitle = \"hi\"\n+++"
+    children[0]: Text[0,3] value="+++"
+    children[1]: Text[3,4] value="\n"
+    children[2]: Text[4,16] value="title = \"hi\""
+    children[3]: Text[16,17] value="\n"
+    children[4]: Text[17,20] value="+++"
   children[1]: Heading[22,30] value=1
     children: Text[24,29] value="After"
 ```
@@ -31,4 +35,15 @@ Root[0,30]
   children[0]: Frontmatter[0,21] name="toml" value="title = \"hi\""
   children[1]: Heading[22,30] value=1
     children: Text[24,29] value="After"
+```
+
+## prints {"mode":"copy"}: code
+
+```
++++
+title = "hi"
++++
+
+# After
+
 ```

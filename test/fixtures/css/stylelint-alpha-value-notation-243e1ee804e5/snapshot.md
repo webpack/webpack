@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-shape-image-threshold: 50%;
+  shape-image-threshold: 50%;
 }
 ```
 
@@ -27,4 +27,10 @@ shape-image-threshold: 50%;
 
 ```
 a{shape-image-threshold:.5}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { shape-image-threshold: 50% }
 ```

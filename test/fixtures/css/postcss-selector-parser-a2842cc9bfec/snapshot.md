@@ -21,7 +21,7 @@ Stylesheet[0,20]
 
 ```
 h1::after {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 h1:after{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h1::after{color:red}
 ```

@@ -44,12 +44,12 @@ Stylesheet[126,253]
 
 ```
 .t03-a, .t03-b {
-position: absolute;
-display: block;
+  position: absolute;
+  display: block;
 }.t03-a, .t03-b {
-transform: scale(0.6);
+  transform: scale(0.6);
 }.t03-b {
-transform: scale(1);
+  transform: scale(1);
 }
 ```
 
@@ -57,4 +57,15 @@ transform: scale(1);
 
 ```
 .t03-a,.t03-b{display:block;position:absolute;transform:scale(.6)}.t03-b{transform:scale(1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* A pair over two blocks with a third rule overriding one of them: joining the
+   pair moves what the third stands beside. */
+.t03-a, .t03-b { position: absolute; display: block }
+.t03-a, .t03-b { transform: scale(0.6) }
+.t03-b { transform: scale(1) }
+
 ```

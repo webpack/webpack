@@ -55,3 +55,12 @@ var truthy=value=>Boolean(value),object=()=>Boolean({});console.log(truthy(0),tr
 ```
 var truthy=value=>!!value,object=()=>!0;console.log(truthy(0),truthy(`a`),object());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var truthy = (value) => Boolean(value),
+	object = () => Boolean({});
+console.log(truthy(0), truthy("a"), object());
+
+```

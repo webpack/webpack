@@ -28,7 +28,7 @@ Stylesheet[0,27]
 
 ```
 :is(:is(.s),.s select) {
-x: 1;
+  x: 1;
 }
 ```
 
@@ -36,4 +36,10 @@ x: 1;
 
 ```
 :is(.s,.s select){x:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(:is(.s),.s select){x:1}
 ```

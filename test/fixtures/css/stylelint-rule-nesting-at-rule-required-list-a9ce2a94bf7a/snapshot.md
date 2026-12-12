@@ -25,11 +25,11 @@ Stylesheet[0,43]
 
 ```
 @layer {
-@media all {
-a {
-color: red;
-}
-}
+  @media all {
+    a {
+      color: red;
+    }
+  }
 }
 ```
 
@@ -37,4 +37,10 @@ color: red;
 
 ```
 @layer{@media all{a{color:red}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer { @media all { a { color: red; } } }
 ```

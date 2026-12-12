@@ -19,7 +19,7 @@ Program[0,29] sourceType="module"
 
 ```
 class A {
-static declare;
+  static declare;
 }
 ```
 
@@ -27,4 +27,13 @@ static declare;
 
 ```
 class A{static declare}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  static declare
+}
+
 ```

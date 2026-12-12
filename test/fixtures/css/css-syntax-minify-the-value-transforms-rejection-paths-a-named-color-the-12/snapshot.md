@@ -18,11 +18,17 @@ Stylesheet[0,18]
 
 ```
 a {
-grid-area: white;
+  grid-area: white;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-area:white}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-area:white}

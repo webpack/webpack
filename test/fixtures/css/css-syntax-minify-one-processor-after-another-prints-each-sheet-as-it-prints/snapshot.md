@@ -36,20 +36,20 @@ Stylesheet[0,44]
 
 ```
 @media q {
-a {
-x: 1;
-}
-a {
-x: 1;
-}
-a {
-x: 1;
-}
-@media p {
-a {
-x: 1;
-}
-}
+  a {
+    x: 1;
+  }
+  a {
+    x: 1;
+  }
+  a {
+    x: 1;
+  }
+  @media p {
+    a {
+      x: 1;
+    }
+  }
 }
 ```
 
@@ -63,4 +63,10 @@ x: 1;
 
 ```
 @media q{a{x:1}@media p{a{x:1}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media q{a{x:1}a{x:1}a{x:1}@media p{a{x:1}}}
 ```

@@ -26,10 +26,10 @@ Stylesheet[14,1394]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1512, sha256 85a1d796528bc2b3
-"/*! license */.u::after {\ncontent: \"\ud800\";\n}.r0 {\ncolor: red;\nmargin: 0px;\n}.r1 {\ncolor: red;\nmargin: 1px;\n}.r2 {\ncolor: red;\nmargin: 2px;\n}.r3 {\ncolor: red;\nmargin: 3px;\n}.r4 {\nco
+length 1674, sha256 8477d6b46880fb46
+"/*! license */.u::after {\n  content: \"\ud800\";\n}.r0 {\n  color: red;\n  margin: 0px;\n}.r1 {\n  color: red;\n  margin: 1px;\n}.r2 {\n  color: red;\n  margin: 2px;\n}.r3 {\n  color: red;\n  margin
 …
-rgin: 34px;\n}.r35 {\ncolor: red;\nmargin: 35px;\n}.r36 {\ncolor: red;\nmargin: 36px;\n}.r37 {\ncolor: red;\nmargin: 37px;\n}.r38 {\ncolor: red;\nmargin: 38px;\n}.r39 {\ncolor: red;\nmargin: 39px;\n}"
+\n  color: red;\n  margin: 35px;\n}.r36 {\n  color: red;\n  margin: 36px;\n}.r37 {\n  color: red;\n  margin: 37px;\n}.r38 {\n  color: red;\n  margin: 38px;\n}.r39 {\n  color: red;\n  margin: 39px;\n}"
 ```
 
 ## prints {"mode":"minify"}: code
@@ -85,4 +85,13 @@ rgin:32px}.r33{color:red;margin:33px}.r34{color:red;margin:34px}.r35{color:red;m
 
 ```
 [19837,0]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 1446, sha256 d336d1fa9af2dda7
+"/*! license */\n/* plain */\n.u::after { content: \"\ud800\" }\n.r0 { color: red; margin: 0px }\n.r1 { color: red; margin: 1px }\n.r2 { color: red; margin: 2px }\n.r3 { color: red; margin: 3px }\n.r4
+…
+r: red; margin: 34px }\n.r35 { color: red; margin: 35px }\n.r36 { color: red; margin: 36px }\n.r37 { color: red; margin: 37px }\n.r38 { color: red; margin: 38px }\n.r39 { color: red; margin: 39px }\n"
 ```

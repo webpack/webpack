@@ -24,8 +24,8 @@ Stylesheet[0,38]
 
 ```
 .test {
-@color: red;
-color: @color;
+  @color: red;
+  color: @color;
 }
 ```
 
@@ -33,4 +33,11 @@ color: @color;
 
 ```
 .test{@color: red;color:@color}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.test { @color: red; color: @color; }
+
 ```

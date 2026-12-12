@@ -36,6 +36,11 @@ Stylesheet[0,71]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media handheld and (min-width: 20em), screen and (max-width: 20em) {
-}
+@media handheld and (min-width: 20em), screen and (max-width: 20em) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media handheld and (min-width: 20em), screen and (max-width: 20em) { }
 ```

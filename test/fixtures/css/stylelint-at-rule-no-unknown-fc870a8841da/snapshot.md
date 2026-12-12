@@ -28,3 +28,9 @@ Stylesheet[0,29]
 ```
 @container(width>=700px);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container (min-width: 700px)
+```

@@ -20,7 +20,7 @@ Stylesheet[0,28]
 
 ```
 a {
-outline: auto currentcolor;
+  outline: auto currentcolor;
 }
 ```
 
@@ -31,6 +31,12 @@ a{outline:auto currentcolor}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 140","firefox 140","safari 26.2"]}}: code
+
+```
+a{outline:auto currentcolor}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{outline:auto currentcolor}

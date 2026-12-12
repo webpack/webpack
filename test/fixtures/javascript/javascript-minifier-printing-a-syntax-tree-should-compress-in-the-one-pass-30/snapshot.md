@@ -26,8 +26,8 @@ Program[0,47] sourceType="module"
 
 ```
 function f() {
-var a = undefined;
-return 1;
+  var a = undefined;
+  return 1;
 }
 f();
 ```
@@ -43,4 +43,10 @@ function f(){var a=undefined;return 1}f();
 ```
 /* p */
 function f(){return 1}f();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var a = undefined; return 1 } f()
 ```

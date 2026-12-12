@@ -7,7 +7,7 @@ attr[3,8|10,20|9,10|20,21]" open[0,22|1,2] attr[25,30|32,42|31,32|42,43]" open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,44]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -45,4 +45,10 @@ warning[0,22]:expected-doctype-but-got-start-tag warning[44,44]:expected-closing
 
 ```
 {"asserted":[2,"<p style=--call:1><b style=--call:2></b>"]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p style="color: red"><b style="color: red">
 ```

@@ -43,9 +43,9 @@ Program[0,88] sourceType="module"
 
 ```
 function f() {
-for (var i = g(), j = 1; 0; i++) h(i);
-for (let k = g(); 0; ) ;
-return j;
+  for (var i = g(), j = 1; 0; i++) h(i);
+  for (let k = g(); 0;) ;
+  return j;
 }
 ```
 
@@ -59,4 +59,11 @@ function f(){for(var i=g(),j=1;0;i++)h(i);for(let k=g();0;);return j}
 
 ```
 function f(){g();var j=1;for(let k=g();0;);return j}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { for (var i = g(), j = 1; 0; i++) h(i); for (let k = g(); 0;); return j }
+
 ```

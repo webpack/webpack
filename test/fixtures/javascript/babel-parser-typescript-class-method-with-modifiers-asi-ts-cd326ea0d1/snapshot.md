@@ -29,10 +29,10 @@ Program[0,72] sourceType="module"
 
 ```
 class C {
-public;
-private() {}
-static readonly;
-protected() {}
+  public;
+  private() {}
+  static readonly;
+  protected() {}
 }
 ```
 
@@ -40,4 +40,17 @@ protected() {}
 
 ```
 class C{public;private(){}static readonly;protected(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  public
+  private() {}
+
+  static readonly
+  protected() {}
+}
+
 ```

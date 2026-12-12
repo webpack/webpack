@@ -19,7 +19,7 @@ Stylesheet[0,28]
 
 ```
 a {
-appearance: textfield;
+  appearance: textfield;
 }
 ```
 
@@ -27,4 +27,10 @@ appearance: textfield;
 
 ```
 a{appearance:textfield}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { appearance: textfield; }
 ```

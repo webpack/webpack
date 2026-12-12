@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-font-family: blue;
+  font-family: blue;
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: blue;
 
 ```
 a{font-family:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: blue; }
 ```

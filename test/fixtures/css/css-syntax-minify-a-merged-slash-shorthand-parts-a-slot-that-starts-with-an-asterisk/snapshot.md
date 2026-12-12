@@ -44,18 +44,18 @@ Stylesheet[0,198]
 
 ```
 .a {
-grid-row-start: 1;
-grid-row-end: *;
+  grid-row-start: 1;
+  grid-row-end: *;
 }.b {
-grid-template-rows: 1px;
-grid-template-columns: *;
-grid-template-areas: none;
+  grid-template-rows: 1px;
+  grid-template-columns: *;
+  grid-template-areas: none;
 }.c {
-grid-template-rows: 1px;
-grid-template-columns: *;
-grid-template-areas: "a";
+  grid-template-rows: 1px;
+  grid-template-columns: *;
+  grid-template-areas: "a";
 }.d {
-color: red;
+  color: red;
 }
 ```
 
@@ -63,4 +63,11 @@ color: red;
 
 ```
 .a{grid-row:1/ *}.b{grid-template:1px/ *}.c{grid-template:"a"1px/ *}.d{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{grid-row-start:1;grid-row-end:*}.b{grid-template-rows:1px;grid-template-columns:*;grid-template-areas:none}.c{grid-template-rows:1px;grid-template-columns:*;grid-template-areas:"a"}.d{color:red}
+
 ```

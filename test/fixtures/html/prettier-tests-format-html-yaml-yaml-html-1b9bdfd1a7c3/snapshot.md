@@ -7,7 +7,7 @@ text[0,31] open[31,37|32,36] open[37,43|38,42] close[43,50|45,49] open[50,56|51,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,71]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,4 +34,20 @@ hello:     world
 
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+hello:     world
+---
+
+
+
+
+
+
+<html><head></head><body></body></html>
+
 ```

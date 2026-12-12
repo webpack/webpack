@@ -32,3 +32,9 @@ require("./a");
 ```
 const x=a/b;require("./a");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const x = a / b; require("./a");
+```

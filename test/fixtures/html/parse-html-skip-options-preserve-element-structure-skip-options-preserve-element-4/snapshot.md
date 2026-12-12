@@ -7,7 +7,7 @@ open[0,7|1,5|5,6]/ text[7,11] end=11
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,11]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[0,7]:non-void-html-eleme
 
 ```
 <rect>text</rect>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<rect/>text
 ```

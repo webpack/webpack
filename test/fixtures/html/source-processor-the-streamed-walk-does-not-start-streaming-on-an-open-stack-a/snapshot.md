@@ -10,12 +10,12 @@ open[0,6|1,5] open[6,11|7,10] text[11,12] comment[12,19|16,16|12,16]<!-- text[19
 ## parses: tree
 
 ```
-length 2708734, sha256 f02ddbf91b1d5d65
-Document[0,0]
+length 2708739, sha256 b376895dad6437fb
+Document[0,200020]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
-      childNodes: Element[0,6] name="form" name[1,5] conten
+      childNodes: Element[0,6] name="form" name[1,5] c
 …
 9997]: Comment[199996,200003]
           childNodes[49998]: Text[200003,200004] value="a"
@@ -60,4 +60,13 @@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 -form
 -body
 -html
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 200020, sha256 59e891c210d19fd9
+<form><div>a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!--
+…
+<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->b</form>c
 ```

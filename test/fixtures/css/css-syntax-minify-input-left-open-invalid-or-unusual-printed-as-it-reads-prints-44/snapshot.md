@@ -26,11 +26,17 @@ Stylesheet[0,36]
 
 ```
 A {
---MARGIN: 1PX 1PXA{--MARGIN:1PX 1PX};
+  --MARGIN: 1PX 1PXA{--MARGIN:1PX 1PX};
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+A{--MARGIN:1PX 1PXA{--MARGIN:1PX 1PX
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 A{--MARGIN:1PX 1PXA{--MARGIN:1PX 1PX

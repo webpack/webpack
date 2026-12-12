@@ -26,9 +26,9 @@ Stylesheet[0,50]
 
 ```
 @media screen, print {
-body {
-line-height: 1.2;
-}
+  body {
+    line-height: 1.2;
+  }
 }
 ```
 
@@ -36,4 +36,10 @@ line-height: 1.2;
 
 ```
 @media screen,print{body{line-height:1.2}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen, print { body { line-height: 1.2 } }
 ```

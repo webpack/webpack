@@ -26,7 +26,7 @@ Program[0,42] sourceType="module"
 
 ```
 for (var i = 0; i < 10; i++) {
-continue;
+  continue;
 }
 ```
 
@@ -34,4 +34,10 @@ continue;
 
 ```
 for(var i=0;i<10;i++){continue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var i = 0; i < 10; i++) { continue; }
 ```

@@ -38,16 +38,16 @@ Stylesheet[0,111]
 
 ```
 @layer u {
-@starting-style {
-.modal:target {
-opacity: 0%;
-}
-}
-@starting-style {
-.modal-toggle:checked + .modal {
-opacity: 0%;
-}
-}
+  @starting-style {
+    .modal:target {
+      opacity: 0%;
+    }
+  }
+  @starting-style {
+    .modal-toggle:checked + .modal {
+      opacity: 0%;
+    }
+  }
 }
 ```
 
@@ -55,4 +55,10 @@ opacity: 0%;
 
 ```
 @layer u{@starting-style{.modal-toggle:checked+.modal,.modal:target{opacity:0}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer u{@starting-style{.modal:target{opacity:0%}}@starting-style{.modal-toggle:checked + .modal{opacity:0%}}}
 ```

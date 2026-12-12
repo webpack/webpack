@@ -30,13 +30,13 @@ Stylesheet[0,36]
 
 ```
 a {
-b: "x";
+  b: "x";
 }a {
-wih: 3px;
+  wih: 3px;
 }a {
-b: "x";
+  b: "x";
 }a {
-wih: 3px;
+  wih: 3px;
 }
 ```
 
@@ -44,4 +44,10 @@ wih: 3px;
 
 ```
 a{b:"x";wih:3px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:"x"}a{wih:3px}a{b:"x"}a{wih:3px}
 ```

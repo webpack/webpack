@@ -27,8 +27,8 @@ Program[0,50] sourceType="module"
 
 ```
 function m() {
-g(greeting + "!");
-var greeting = "hello";
+  g(greeting + "!");
+  var greeting = "hello";
 }
 ```
 
@@ -42,4 +42,10 @@ function m(){g(greeting+"!");var greeting="hello"}
 
 ```
 function m(){g(e+"!");var e="hello"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(){g(greeting+"!");var greeting="hello"}
 ```

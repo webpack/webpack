@@ -21,7 +21,7 @@ Stylesheet[0,34]
 
 ```
 a {
-grId-tEMplate-Rows: 0fr 1fr;
+  grId-tEMplate-Rows: 0fr 1fr;
 }
 ```
 
@@ -29,4 +29,10 @@ grId-tEMplate-Rows: 0fr 1fr;
 
 ```
 a{grid-template-rows:0fr 1fr}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grId-tEMplate-Rows:0fr  1fr; }
 ```

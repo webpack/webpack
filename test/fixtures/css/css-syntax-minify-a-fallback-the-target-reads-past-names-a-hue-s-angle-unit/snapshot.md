@@ -25,8 +25,8 @@ Stylesheet[0,37]
 
 ```
 a {
-color: red;
-color: lch(50% 130 20deg);
+  color: red;
+  color: lch(50% 130 20deg);
 }
 ```
 
@@ -40,4 +40,10 @@ a{color:red;color:lch(50% 130 20deg)}
 
 ```
 a{color:lch(50% 130 20deg)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;color:lch(50% 130 20deg)}
 ```

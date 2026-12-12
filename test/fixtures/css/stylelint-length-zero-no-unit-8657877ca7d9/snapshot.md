@@ -25,7 +25,7 @@ Stylesheet[0,37]
 
 ```
 a {
-right: calc(max(100vw, 0rem)));
+  right: calc(max(100vw, 0rem)));
 }
 ```
 
@@ -33,4 +33,10 @@ right: calc(max(100vw, 0rem)));
 
 ```
 a{right:calc(max(100vw,0rem)))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { right: calc(max(100vw, 0rem))); }
 ```

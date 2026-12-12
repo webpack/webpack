@@ -20,11 +20,17 @@ Stylesheet[0,23]
 
 ```
 a {
-display: var(--x)flow;
+  display: var(--x)flow;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{display:var(--x)flow}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{display:var(--x)flow}

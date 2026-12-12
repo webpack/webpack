@@ -21,8 +21,8 @@ Program[0,41] sourceType="module"
 
 ```
 {
-let i = 20;
-i;
+  let i = 20;
+  i;
 }
 ```
 
@@ -30,4 +30,15 @@ i;
 
 ```
 {let i=20;i}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				{
+					let i = 20;
+					i;
+				}
+			
 ```

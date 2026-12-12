@@ -36,9 +36,9 @@ Stylesheet[0,59]
 
 ```
 a :where(a, b) {
-color: red;
+  color: red;
 }:where(c, d) {
-color: red;
+  color: red;
 }
 ```
 
@@ -46,4 +46,10 @@ color: red;
 
 ```
 a :where(a,b){color:red}:where(c,d){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a :where(a, b) { color: red; } :where(c, d) { color: red; }
 ```

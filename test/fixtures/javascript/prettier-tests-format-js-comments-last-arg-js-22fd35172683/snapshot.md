@@ -64,13 +64,13 @@ Program[0,558] sourceType="module"
 
 ```
 class Foo {
-a(lol) {}
-b(lol) {}
-d(lol, lol2, lol3, lol4) {}
-d(lol, lol2, lol3, lol4) {}
-c(lol) {}
-d(lol, lol2, lol3, lol4) {}
-e(lol, lol2, lol3, lol4) {}
+  a(lol) {}
+  b(lol) {}
+  d(lol, lol2, lol3, lol4) {}
+  d(lol, lol2, lol3, lol4) {}
+  c(lol) {}
+  d(lol, lol2, lol3, lol4) {}
+  e(lol, lol2, lol3, lol4) {}
 }
 ```
 
@@ -78,4 +78,51 @@ e(lol, lol2, lol3, lol4) {}
 
 ```
 class Foo{a(lol){}b(lol){}d(lol,lol2,lol3,lol4){}d(lol,lol2,lol3,lol4){}c(lol){}d(lol,lol2,lol3,lol4){}e(lol,lol2,lol3,lol4){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+class Foo {
+  a(lol /*string*/) {}
+
+  b(lol /*string*/
+  ) {}
+
+  d(
+    lol /*string*/,
+    lol2 /*string*/,
+    lol3 /*string*/,
+    lol4 /*string*/
+  ) {}
+
+  d(
+    lol /*string*/,
+    lol2 /*string*/,
+    lol3 /*string*/,
+    lol4 /*string*/
+  ) /*string*/ {}
+
+  // prettier-ignore
+  c(lol /*string*/
+  ) {}
+
+  // prettier-ignore
+  d(
+    lol /*string*/,
+    lol2 /*string*/,
+    lol3 /*string*/,
+    lol4 /*string*/
+  ) {}
+
+  // prettier-ignore
+  e(
+    lol /*string*/,
+    lol2 /*string*/,
+    lol3 /*string*/,
+    lol4 /*string*/
+  ) {} /* string*/
+}
+
 ```

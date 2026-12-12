@@ -30,13 +30,13 @@ Stylesheet[0,52]
 
 ```
 a {
-b {
-.my-selector {
-.some-selector {
-top: 0;
-}
-}
-}
+  b {
+    .my-selector {
+      .some-selector {
+        top: 0;
+      }
+    }
+  }
 }
 ```
 
@@ -44,4 +44,10 @@ top: 0;
 
 ```
 a{b{.my-selector{.some-selector{top:0}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { .my-selector { .some-selector { top: 0; }}}}
 ```

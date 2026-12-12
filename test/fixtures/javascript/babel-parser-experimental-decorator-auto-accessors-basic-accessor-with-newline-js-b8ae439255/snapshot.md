@@ -21,8 +21,8 @@ Program[0,32] sourceType="module"
 
 ```
 class Foo {
-accessor;
-bar;
+  accessor;
+  bar;
 }
 ```
 
@@ -30,4 +30,14 @@ bar;
 
 ```
 class Foo{accessor;bar}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  accessor
+  bar;
+}
+
 ```

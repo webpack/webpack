@@ -20,11 +20,17 @@ Stylesheet[0,8]
 
 ```
 a {
-p: u+?;
+  p: u+?;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:u+?}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:u+?}

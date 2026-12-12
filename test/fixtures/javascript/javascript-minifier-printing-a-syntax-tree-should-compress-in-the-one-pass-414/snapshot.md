@@ -27,11 +27,11 @@ Program[0,35] sourceType="module"
 
 ```
 function f() {
-{
-`use strict`;
-g();
-}
-h();
+  {
+    `use strict`;
+    g();
+  }
+  h();
 }
 ```
 
@@ -45,4 +45,10 @@ function f(){{`use strict`;g()}h()}
 
 ```
 function f(){`use strict`,g(),h()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){{`use strict`;g()}h()}
 ```

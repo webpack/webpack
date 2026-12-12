@@ -93,7 +93,10 @@ Program[0,324] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-typeof a === "string" && typeof b !== typeof c && a === "s" && "s" === typeof a && "a" !== "b" && typeof a === "s";
+typeof a === "string" && typeof b !== typeof c && a === "s" &&
+  "s" === typeof a &&
+  "a" !== "b" &&
+  typeof a === "s";
 o["key"];
 o?.["if"];
 o["a-b"];
@@ -101,16 +104,16 @@ x = 1["k"];
 o["k"];
 o[1];
 function f() {
-return void 0;
+  return void 0;
 }
 function g() {
-return undefined;
+  return undefined;
 }
 function h() {
-return void x();
+  return void x();
 }
 function k() {
-return void 0;
+  return void 0;
 }
 ```
 
@@ -124,4 +127,10 @@ typeof a==="string"&&typeof b!==typeof c&&a==="s"&&"s"===typeof a&&"a"!=="b"&&ty
 
 ```
 "string"==typeof a&&typeof b!=typeof c&&a==="s"&&!1&&typeof a==/*! c */"s",o.key,o?.if,o["a-b"],x=1..k,o[/*! c */"k"],o[1];function f(){}function g(){}function h(){x()}function k(){/*! c */return void 0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+typeof a === "string" && typeof b !== typeof c && a === "s" && "s" === typeof a && "a" !== "b" && typeof a === /*! c */ "s"; o["key"]; o?.["if"]; o["a-b"]; x = 1["k"]; o[/*! c */ "k"]; o[1]; function f(){ return void 0 } function g(){ return undefined } function h(){ return void x() } function k(){ return /*! c */ void 0 }
 ```

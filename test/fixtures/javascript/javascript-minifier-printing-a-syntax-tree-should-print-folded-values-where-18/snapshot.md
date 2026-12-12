@@ -28,7 +28,7 @@ Program[0,45] sourceType="module"
 
 ```
 export function f(o) {
-if (!!("a" in o)) g();
+  if (!!("a" in o)) g();
 }
 ```
 
@@ -42,4 +42,10 @@ export function f(o){if(!!("a"in o))g()}
 
 ```
 export function f(o){"a"in o&&g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(o){ if (!!("a" in o)) g() }
 ```

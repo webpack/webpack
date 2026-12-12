@@ -21,7 +21,7 @@ Program[0,18] sourceType="module"
 
 ```
 (a, b) => {
-42;
+  42;
 };
 ```
 
@@ -29,4 +29,11 @@ Program[0,18] sourceType="module"
 
 ```
 (a,b)=>{42};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(a, b) => { 42; }
+
 ```

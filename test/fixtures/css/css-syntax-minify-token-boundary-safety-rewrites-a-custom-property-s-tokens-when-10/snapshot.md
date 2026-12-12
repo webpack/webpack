@@ -17,7 +17,7 @@ Stylesheet[0,7]
 
 ```
 a {
---x: ;
+  --x: ;
 }
 ```
 
@@ -28,6 +28,12 @@ a{--x:}
 ```
 
 ## prints {"mode":"minify","rewriteCustomProperties":true}: code
+
+```
+a{--x:}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:}

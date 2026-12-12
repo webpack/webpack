@@ -66,15 +66,21 @@ Program[0,119] sourceType="module"
 
 ```
 var x;
-0 || function() {
-console.log(1);
-}.call();
-1 && {f() {
-console.log(2);
-}}.f();
-x = 0 || function() {
-return 4;
-}.call();
+0 ||
+  function() {
+    console.log(1);
+  }.call();
+1 &&
+  {
+    f() {
+      console.log(2);
+    }
+  }.f();
+x =
+  0 ||
+  function() {
+    return 4;
+  }.call();
 console.log(x);
 ```
 
@@ -88,4 +94,10 @@ var x;0||function(){console.log(1)}.call();1&&{f(){console.log(2)}}.f();x=0||fun
 
 ```
 var x;(function(){console.log(1)}).call();console.log(2),x=function(){return 4}.call(),console.log(x);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var x;0||function(){console.log(1)}.call();1&&{f(){console.log(2)}}.f();x=0||function(){return 4}.call();console.log(x)
 ```

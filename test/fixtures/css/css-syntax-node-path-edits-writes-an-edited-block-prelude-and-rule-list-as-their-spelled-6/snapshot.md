@@ -25,11 +25,11 @@ Stylesheet[0,23]
 
 ```
 a {
-b: c;
+  b: c;
 }@media x {
-d {
-e: blue;
-}
+  d {
+    e: blue;
+  }
 }
 ```
 
@@ -37,4 +37,10 @@ e: blue;
 
 ```
 a{b:c}@media x{d{e:blue}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}@media x{d{e:blue
 ```

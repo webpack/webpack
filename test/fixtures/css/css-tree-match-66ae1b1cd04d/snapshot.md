@@ -18,7 +18,7 @@ Stylesheet[0,9]
 
 ```
 a {
-p: 1RIC;
+  p: 1RIC;
 }
 ```
 
@@ -26,4 +26,10 @@ p: 1RIC;
 
 ```
 a{p:1ric}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1RIC}
 ```

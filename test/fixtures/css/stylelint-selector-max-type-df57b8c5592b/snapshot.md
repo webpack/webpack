@@ -19,7 +19,7 @@ Stylesheet[0,37]
 
 ```
 my-type {
---custom-property-set: {};
+  --custom-property-set: {};
 }
 ```
 
@@ -27,4 +27,10 @@ my-type {
 
 ```
 my-type{--custom-property-set:{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+my-type { --custom-property-set: {} }
 ```

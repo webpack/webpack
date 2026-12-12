@@ -20,7 +20,7 @@ Program[0,33] sourceType="module"
 
 ```
 {
-using basic = getReader();
+  using basic = getReader();
 }
 ```
 
@@ -28,4 +28,13 @@ using basic = getReader();
 
 ```
 {using basic=getReader()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  using basic = getReader();
+}
+
 ```

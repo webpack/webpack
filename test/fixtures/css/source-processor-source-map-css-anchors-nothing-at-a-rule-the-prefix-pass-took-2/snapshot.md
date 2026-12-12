@@ -21,9 +21,9 @@ Stylesheet[0,31]
 
 ```
 @keyframes a {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }
 ```
 
@@ -31,4 +31,12 @@ opacity: 0;
 
 ```
 @keyframes a{0%{opacity:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+@keyframes a{from{opacity:0}}
+
 ```

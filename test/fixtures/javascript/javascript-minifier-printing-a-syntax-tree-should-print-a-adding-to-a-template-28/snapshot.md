@@ -28,7 +28,7 @@ Program[0,36] sourceType="module"
 
 ```
 function f(x, y, g) {
-return [ `a${x}` + y ];
+  return [`a${x}` + y];
 }
 ```
 
@@ -39,6 +39,12 @@ function f(x,y,g){return[`a${x}`+y]}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
+
+```
+function f(x,y,g){return[`a${x}`+y]}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(x,y,g){return[`a${x}`+y]}

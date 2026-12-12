@@ -25,9 +25,11 @@ Program[0,32] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-g(this, () => 1);
-})();
+(
+  () => {
+    g(this, () => 1);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -40,4 +42,10 @@ g(this, () => 1);
 
 ```
 g(this,()=>1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{g(this,()=>{return 1})})()
 ```

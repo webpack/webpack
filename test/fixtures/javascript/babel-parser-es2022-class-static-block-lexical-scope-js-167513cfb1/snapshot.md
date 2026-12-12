@@ -26,10 +26,10 @@ Program[0,63] sourceType="module"
 
 ```
 class C {
-static foo() {}
-static {
-const C = {};
-}
+  static foo() {}
+  static {
+    const C = {};
+  }
 }
 ```
 
@@ -37,4 +37,16 @@ const C = {};
 
 ```
 class C{static foo(){}static{const C={}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  static foo() {}
+  static {
+    const C = {};
+  }
+}
+
 ```

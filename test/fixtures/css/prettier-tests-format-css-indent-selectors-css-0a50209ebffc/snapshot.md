@@ -48,9 +48,9 @@ Stylesheet[0,189]
 
 ```
 a {
-~ .Pagination-itemWrapper:not(.is-separator):not([data-priority^='#{$priority}']) ~ .Pagination-itemWrapper.is-separator[data-priority^='#{$priority}'] {
-display: flex;
-}
+  ~ .Pagination-itemWrapper:not(.is-separator):not([data-priority^='#{$priority}']) ~ .Pagination-itemWrapper.is-separator[data-priority^='#{$priority}'] {
+    display: flex;
+  }
 }
 ```
 
@@ -58,4 +58,16 @@ display: flex;
 
 ```
 a{~.Pagination-itemWrapper:not(.is-separator):not([data-priority^="#{$priority}"])~.Pagination-itemWrapper.is-separator[data-priority^="#{$priority}"]{display:flex}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+  ~ .Pagination-itemWrapper:not(.is-separator):not([data-priority^='#{$priority}'])
+    ~ .Pagination-itemWrapper.is-separator[data-priority^='#{$priority}'] {
+    display: flex;
+  }
+}
+
 ```

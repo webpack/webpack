@@ -23,8 +23,8 @@ Program[0,48] sourceType="module"
 
 ```
 class C {
-static static;
-static a() {}
+  static static;
+  static a() {}
 }
 ```
 
@@ -32,4 +32,16 @@ static a() {}
 
 ```
 class C{static static;static a(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  static
+  static
+  static
+  a() {}
+}
+
 ```

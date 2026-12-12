@@ -34,7 +34,7 @@ Program[0,68] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var p = {zBazQux: 3, zOther: 4};
+var p = { zBazQux: 3, zOther: 4 };
 console.log(p.zBazQux, p.zOther);
 ```
 
@@ -48,4 +48,10 @@ var p={zBazQux:3,zOther:4};console.log(p.zBazQux,p.zOther);
 
 ```
 var p={o:3,u:4};console.log(p.o,p.u);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var p = { zBazQux: 3, zOther: 4 }; console.log(p.zBazQux, p.zOther);
 ```

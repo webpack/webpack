@@ -27,3 +27,10 @@ export default (function() {}).toString();
 ```
 export default(function(){}).toString();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default (function() {}).toString();
+
+```

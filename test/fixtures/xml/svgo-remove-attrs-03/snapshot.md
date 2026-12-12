@@ -49,10 +49,22 @@ Document[0,518]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
-    <circle fill="currentColor" stroke-width="6" stroke-dashoffset="5" cx="60" cy="60" r="50"/>
-    <circle fill="red" stroke="#000" stroke-width="6" stroke-dashoffset="5" stroke-opacity="0" cx="60" cy="60" r="50"/>
-    <circle stroke="currentColor" stroke-width="6" stroke-dashoffset="5" stroke-opacity="0" cx="60" cy="60" r="50"/>
-    <path fill="red" stroke="red" d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"/>
+    <circle
+  fill="currentColor" stroke-width="6" stroke-dashoffset="5" cx="60" cy="60"
+  r="50"
+/>
+    <circle
+  fill="red" stroke="#000" stroke-width="6" stroke-dashoffset="5"
+  stroke-opacity="0" cx="60" cy="60" r="50"
+/>
+    <circle
+  stroke="currentColor" stroke-width="6" stroke-dashoffset="5"
+  stroke-opacity="0" cx="60" cy="60" r="50"
+/>
+    <path
+  fill="red" stroke="red"
+  d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"
+/>
 </svg>
 ```
 
@@ -60,4 +72,27 @@ Document[0,518]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" fill="currentColor" r="50"/><circle cx="60" cy="60" fill="red" r="50" stroke="#000" stroke-dashoffset="5" stroke-opacity="0" stroke-width="6"/><circle cx="60" cy="60" r="50" stroke="currentColor" stroke-dashoffset="5" stroke-opacity="0" stroke-width="6"/><path fill="red" stroke="red" d="M100 200l200 200h-200v-100c0-200 150-200 150-100s150 100 150 0q0-150 200 100t400 0z"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <circle fill="currentColor" stroke-width="6" stroke-dashoffset="5" cx="60" cy="60" r="50"/>
+    <circle fill="red" stroke="#000" stroke-width="6" stroke-dashoffset="5" stroke-opacity="0" cx="60" cy="60" r="50"/>
+    <circle stroke="currentColor" stroke-width="6" stroke-dashoffset="5" stroke-opacity="0" cx="60" cy="60" r="50"/>
+    <path fill="red" stroke="red" d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <circle fill="currentColor" stroke-width="6" stroke-dashoffset="5" cx="60" cy="60" r="50"/>
+    <circle fill="red" stroke="#000" stroke-width="6" stroke-dashoffset="5" stroke-opacity="0" cx="60" cy="60" r="50"/>
+    <circle stroke="currentColor" stroke-width="6" stroke-dashoffset="5" stroke-opacity="0" cx="60" cy="60" r="50"/>
+    <path fill="red" stroke="red" d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"/>
+</svg>
+
 ```

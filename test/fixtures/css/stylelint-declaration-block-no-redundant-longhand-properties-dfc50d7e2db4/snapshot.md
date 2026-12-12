@@ -21,8 +21,8 @@ Stylesheet[0,52]
 
 ```
 div {
-justify-content: center;
-align-content: end;
+  justify-content: center;
+  align-content: end;
 }
 ```
 
@@ -30,4 +30,10 @@ align-content: end;
 
 ```
 div{place-content:end center}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div { justify-content: center; align-content: end; }
 ```

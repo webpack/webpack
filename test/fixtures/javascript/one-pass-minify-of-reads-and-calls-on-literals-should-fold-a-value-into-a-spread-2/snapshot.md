@@ -114,30 +114,36 @@ Program[0,433] sourceType="module"
 ```
 var log = [];
 function make() {
-log.push("make");
-return [ 1 ];
+  log.push("make");
+  return [1];
 }
-for (const C of [ class extends Object {
-constructor() {
-const items = make();
-return [ this, ...items ];
-}
-}, class extends Object {
-constructor() {
-const items = make();
-return {a: this, ...items};
-}
-}, class extends Object {
-constructor() {
-const item = make();
-return [ this, item ];
-}
-} ]) {
-try {
-new C;
-} catch (e) {
-log.push(e.name);
-}
+for (
+  const C of [
+    class extends Object {
+      constructor() {
+        const items = make();
+        return [this, ...items];
+      }
+    },
+    class extends Object {
+      constructor() {
+        const items = make();
+        return { a: this, ...items };
+      }
+    },
+    class extends Object {
+      constructor() {
+        const item = make();
+        return [this, item];
+      }
+    }
+  ]
+) {
+  try {
+    new C;
+  } catch (e) {
+    log.push(e.name);
+  }
 }
 console.log(log.join());
 ```
@@ -152,4 +158,11 @@ var log=[];function make(){log.push("make");return[1]}for(const C of[class exten
 
 ```
 var log=[];function make(){log.push("make");return[1]}for(let C of[class extends Object{constructor(){let items=make();return[this,...items]}},class extends Object{constructor(){let items=make();return{a:this,...items}}},class extends Object{constructor(){let item=make();return[this,item]}}])try{new C}catch(e){log.push(e.name)}console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = []; function make() { log.push("make"); return [1]; } for (const C of [class extends Object { constructor() { const items = make(); return [this, ...items]; } }, class extends Object { constructor() { const items = make(); return { a: this, ...items }; } }, class extends Object { constructor() { const item = make(); return [this, item]; } }]) { try { new C(); } catch (e) { log.push(e.name); } } console.log(log.join());
+
 ```

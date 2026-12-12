@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-font-size: --some-fs-1rem;
+  font-size: --some-fs-1rem;
 }
 ```
 
@@ -27,4 +27,10 @@ font-size: --some-fs-1rem;
 
 ```
 a{font-size:--some-fs-1rem}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: --some-fs-1rem; }
 ```

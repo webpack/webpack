@@ -121,16 +121,19 @@ Program[0,286] sourceType="module"
 var e = [];
 function t(a) {}
 function run() {
-t((e.push("a"), 1));
-t((e.push("b"), 1), (e.push("c"), 2));
-[ (e.push("d"), 1), (e.push("f"), 2) ];
-({k: (e.push("g"), 1)});
+  t((e.push("a"), 1));
+  t((e.push("b"), 1), (e.push("c"), 2));
+  [(e.push("d"), 1), (e.push("f"), 2)];
+  ({ k: (e.push("g"), 1) });
 }
 run();
-var o = {get x() {
-e.push("get");
-return 1;
-}};
+var o =
+  {
+    get x() {
+      e.push("get");
+      return 1;
+    }
+  };
 t((e.push("h"), o.x));
 console.log(e.join());
 ```
@@ -151,4 +154,27 @@ var e=[];function t(a){}e.push("a"),e.push("b"),e.push("c"),e.push("d"),e.push("
 
 ```
 var e=[];function t(a){}function run(){t((e.push("a"),1)),t((e.push("b"),1),e.push("c")),e.push("d"),e.push("f"),e.push("g")}run();var o={get x(){return e.push("get"),1}};t((e.push("h"),o.x)),console.log(e.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var e = [];
+function t(a) {}
+function run() {
+	t((e.push("a"), 1));
+	t((e.push("b"), 1), (e.push("c"), 2));
+	[(e.push("d"), 1), (e.push("f"), 2)];
+	({ k: (e.push("g"), 1) });
+}
+run();
+var o = {
+	get x() {
+		e.push("get");
+		return 1;
+	}
+};
+t((e.push("h"), o.x));
+console.log(e.join());
+
 ```

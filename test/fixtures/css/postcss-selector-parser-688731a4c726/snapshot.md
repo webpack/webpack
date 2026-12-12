@@ -22,11 +22,17 @@ Stylesheet[0,22]
 
 ```
 [foo| b\or] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+[foo| b\or]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 [foo| b\or]{color:red}

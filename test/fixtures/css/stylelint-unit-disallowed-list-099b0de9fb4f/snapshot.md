@@ -47,3 +47,9 @@ Stylesheet[0,80]
 ```
 @media screen and (width>=699px) and (width>=520px),(width<=1151px);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen and (min-width: 699px) and (min-width: 520px), (max-width: 1151px)
+```

@@ -23,9 +23,11 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(a) {
-g(a);
-})(1);
+(
+  function(a) {
+    g(a);
+  }
+)(1);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -44,4 +46,10 @@ g(a);
 
 ```
 g(1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(a){g(a)})(1)
 ```

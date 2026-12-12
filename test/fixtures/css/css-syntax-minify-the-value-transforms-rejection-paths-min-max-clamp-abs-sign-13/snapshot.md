@@ -21,11 +21,17 @@ Stylesheet[0,17]
 
 ```
 a {
-x: min(50%,60%);
+  x: min(50%,60%);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:min(50%,60%)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:min(50%,60%)}

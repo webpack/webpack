@@ -24,8 +24,8 @@ Program[0,38] sourceType="module"
 
 ```
 function f(x) {
-var x = 1;
-return x;
+  var x = 1;
+  return x;
 }
 ```
 
@@ -33,4 +33,10 @@ return x;
 
 ```
 function f(x){var x=1;return x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x) { var x = 1; return x; }
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,20]
 
 ```
 :dir(rtl) {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,4 +34,10 @@ color: red;
 
 ```
 :-moz-dir(rtl){color:red}:dir(rtl){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:dir(rtl){color:red}
 ```

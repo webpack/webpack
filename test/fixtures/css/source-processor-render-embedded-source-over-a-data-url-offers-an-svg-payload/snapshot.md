@@ -20,7 +20,7 @@ Stylesheet[0,61]
 
 ```
 .a {
-background: url("data:image/svg+xml,<svg>  <rect/></svg>");
+  background: url("data:image/svg+xml,<svg>  <rect/></svg>");
 }
 ```
 
@@ -115,6 +115,12 @@ svg:"<svg>  <rect/></svg>"
 ```
 
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"as-written","async":true}}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg>  <rect/></svg>")}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{background:url("data:image/svg+xml,<svg>  <rect/></svg>")}

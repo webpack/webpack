@@ -23,8 +23,8 @@ Stylesheet[0,21]
 
 ```
 a {
-test: 123;
-@foo a b;
+  test: 123;
+  @foo a b;
 }
 ```
 
@@ -32,4 +32,10 @@ test: 123;
 
 ```
 a{test:123;@foo a b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{test:123;@foo a b;}
 ```

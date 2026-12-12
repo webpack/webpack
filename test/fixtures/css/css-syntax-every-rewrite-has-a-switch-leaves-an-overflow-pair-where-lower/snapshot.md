@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 a {
-overflow: hidden auto;
+  overflow: hidden auto;
 }
 ```
 
@@ -49,6 +49,12 @@ a{overflow:hidden auto}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 68"]}}: code
+
+```
+a{overflow:hidden auto}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{overflow:hidden auto}

@@ -21,8 +21,7 @@ Stylesheet[0,27]
 
 ```
 @layer test {
-selector {
-}
+  selector {}
 }
 ```
 
@@ -30,4 +29,10 @@ selector {
 
 ```
 @layer test{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer test { selector {} }
 ```

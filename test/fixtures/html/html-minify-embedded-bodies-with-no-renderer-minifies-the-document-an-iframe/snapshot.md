@@ -7,7 +7,7 @@ open[0,3|1,2] attr[11,17|19,55|18,19|55,56]" open[3,57|4,10] close[57,66|59,65] 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,66]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -32,4 +32,10 @@ warning[0,3]:expected-doctype-but-got-start-tag
 
 ```
 <p><iframe srcdoc="<!-- x --><p>a</p>"></iframe>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><iframe srcdoc="&lt;!-- x --&gt;&lt;p&gt;a&lt;/p&gt;"></iframe>
 ```

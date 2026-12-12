@@ -18,11 +18,17 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-".\\31\r\nabc {\ncolor: red;\n}"
+".\\31\r\nabc {\n  color: red;\n}"
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 .\31 abc{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+".\\31\r\nabc{color:red}"
 ```

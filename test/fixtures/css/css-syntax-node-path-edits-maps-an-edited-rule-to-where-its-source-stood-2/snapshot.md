@@ -26,11 +26,11 @@ Stylesheet[0,34]
 
 ```
 a {
-x: 1;
+  x: 1;
 }b {
-y: blue;
+  y: blue;
 }/*! k */c {
-z: blue;
+  z: blue;
 }
 ```
 
@@ -38,4 +38,12 @@ z: blue;
 
 ```
 a{x:1}b{y:blue}/*! k */c{z:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:1}
+b{y:blue}
+/*! k */c{z:blue}
 ```

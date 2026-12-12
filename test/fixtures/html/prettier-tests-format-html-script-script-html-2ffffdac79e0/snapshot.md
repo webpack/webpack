@@ -7,7 +7,7 @@ attr[8,12|14,33|13,14|33,34]" open[0,35|1,7] text[35,57] close[57,66|59,65] text
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,741]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,66] name="script" name[1,7] content[35,57] startTag[0,35] endTag[57,66]
@@ -86,9 +86,7 @@ warning[0,35]:expected-doctype-but-got-start-tag
 </script>
 
 <script
-  async=""
-  id=""
-  src="/_next/static/development/pages/_app.js?ts=1565732195968"
+  async="" id="" src="/_next/static/development/pages/_app.js?ts=1565732195968"
 ></script><script></script>
 
 <!-- #8147 -->
@@ -138,4 +136,52 @@ End Function
   ]
   }
   </script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<script type="application/ld+json">
+  {   "json": true }
+</script>
+<script type="application/json">
+  {   "json":true  }
+</script>
+<script type="importmap">
+  {   "json":true  }
+</script>
+<script type="systemjs-importmap">
+  {   "json":true  }
+</script><script type="invalid">
+  {   "json":false  }
+</script>
+<script type="text/html">
+  <div>
+  <p>foo</p>
+  </div>
+</script>
+
+<script
+  async=""
+  id=""
+  src="/_next/static/development/pages/_app.js?ts=1565732195968"
+></script><script></script>
+
+<!-- #8147 -->
+<script lang="vbscript">
+Function hello()
+End Function
+</script>
+
+<script lang="unknown">
+</script>
+
+<script type="speculationrules">
+  {
+   "prerender": [
+  {"source": "list", "urls": ["https://a.test/foo"]}
+  ]
+  }
+  </script>
+
 ```

@@ -27,6 +27,17 @@ Stylesheet[0,52]
 ## prints {"mode":"beautify"}: code
 
 ```
---- hello: world --- .foo {
-}
+--- hello: world --- .foo {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+hello: world
+---
+
+/* prettier-ignore */
+.foo {}
+
 ```

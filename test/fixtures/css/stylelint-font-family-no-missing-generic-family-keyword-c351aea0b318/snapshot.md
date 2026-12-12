@@ -22,7 +22,7 @@ Stylesheet[0,33]
 
 ```
 a {
-font: "font", @font-family;
+  font: "font", @font-family;
 }
 ```
 
@@ -30,4 +30,10 @@ font: "font", @font-family;
 
 ```
 a{font:font,@font-family}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: "font", @font-family; }
 ```

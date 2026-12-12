@@ -121,28 +121,31 @@ Program[0,458] sourceType="module"
 
 ```
 var count = 0;
-var holder = {get x() {
-count++;
-return 1;
-}};
+var holder =
+  {
+    get x() {
+      count++;
+      return 1;
+    }
+  };
 function run() {
-return ++count;
+  return ++count;
 }
 typeof void run();
 typeof !holder.x;
 typeof typeof run();
 -void holder.x;
 typeof void function() {
-console.log("called", count);
+  console.log("called", count);
 }();
 log(), typeof void run();
 function log() {
-console.log("log", count);
+  console.log("log", count);
 }
 try {
-typeof void undeclaredName;
+  typeof void undeclaredName;
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 typeof undeclaredToo;
 console.log(count, typeof void run(), count);
@@ -164,4 +167,38 @@ var count=0,holder={get x(){return count++,1}};function run(){return++count}run(
 
 ```
 var count=0,holder={get x(){return count++,1}};function run(){return++count}run(),holder.x,run(),holder.x,console.log("called",count),log(),run();function log(){console.log("log",count)}try{undeclaredName}catch(e){console.log(e.name)}console.log(count,typeof void run(),count);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var count = 0;
+var holder = {
+	get x() {
+		count++;
+		return 1;
+	}
+};
+function run() {
+	return ++count;
+}
+typeof void run();
+typeof !holder.x;
+typeof typeof run();
+-void holder.x;
+typeof void (function () {
+	console.log("called", count);
+})();
+log(), typeof void run();
+function log() {
+	console.log("log", count);
+}
+try {
+	typeof void undeclaredName;
+} catch (e) {
+	console.log(e.name);
+}
+typeof undeclaredToo;
+console.log(count, typeof void run(), count);
+
 ```

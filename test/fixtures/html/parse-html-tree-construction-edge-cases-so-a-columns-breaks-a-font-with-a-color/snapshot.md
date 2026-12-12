@@ -7,7 +7,7 @@ open[0,5|1,4] attr[11,16|18,21|17,18|21,22]" open[5,23|6,10] text[23,24] end=24
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,24]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -33,4 +33,10 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[5,23]:unexpected-html-el
 
 ```
 <svg></svg><font color=red>x</font>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><font color="red">x
 ```

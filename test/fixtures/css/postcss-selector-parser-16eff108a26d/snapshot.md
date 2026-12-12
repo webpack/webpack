@@ -19,11 +19,17 @@ Stylesheet[0,27]
 
 ```
 .\[attr\=value\] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.\[attr\=value\]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .\[attr\=value\]{color:red}

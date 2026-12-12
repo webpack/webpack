@@ -21,3 +21,10 @@ Program[0,36] sourceType="module"
 ```
 struct in struct instanceof struct;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+struct in struct instanceof struct;
+
+```

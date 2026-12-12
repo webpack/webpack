@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-background-image: none;
+  background-image: none;
 }
 ```
 
@@ -27,4 +27,10 @@ background-image: none;
 
 ```
 a{background-image:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: none; }
 ```

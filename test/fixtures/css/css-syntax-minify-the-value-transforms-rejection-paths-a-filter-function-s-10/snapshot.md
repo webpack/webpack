@@ -20,11 +20,17 @@ Stylesheet[0,29]
 
 ```
 a {
-filter: grayscale(var(--x));
+  filter: grayscale(var(--x));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{filter:grayscale(var(--x))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{filter:grayscale(var(--x))}

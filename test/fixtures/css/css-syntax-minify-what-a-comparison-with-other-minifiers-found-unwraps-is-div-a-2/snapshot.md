@@ -20,11 +20,17 @@ Stylesheet[0,10]
 
 ```
 div.a {
-x: 1;
+  x: 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+div.a{x:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 div.a{x:1}

@@ -36,8 +36,8 @@ Program[0,63] sourceType="module"
 
 ```
 function m() {
-({a: g()}).b.c();
-return 1;
+  ({ a: g() }).b.c();
+  return 1;
 }
 if (m()) x();
 ```
@@ -46,4 +46,15 @@ if (m()) x();
 
 ```
 function m(){({a:g()}).b.c();return 1}if(m())x();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function m() {
+	({ a: g() }).b.c();
+	return 1;
+}
+if (m()) x();
+
 ```

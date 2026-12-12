@@ -8,23 +8,19 @@ enter:html-flow[0,5] exit:html-flow[0,5] enter:line-ending-blank[5,6] exit:line-
 
 ```
 Root[0,354]
-  children[0]: Html[0,5] value="<!--\n"
-  children[1]: Paragraph[6,71]
-    children: Text[6,70] value="I guess it doesn't matter for new lines between anchor and title"
-  children[2]: Paragraph[72,76]
-    children: Text[72,75] value="-->"
-  children[3]: Paragraph[77,106]
+  children[0]: Html[0,76] value="<!--\n\nI guess it doesn't matter for new lines between anchor and title\n\n-->\n"
+  children[1]: Paragraph[77,106]
     children[0]: Html[77,101] value="<a name=\"2.0.0-alpha.1\">"
     children[1]: Html[101,105] value="</a>"
-  children[4]: Heading[106,212] value=1
+  children[2]: Heading[106,212] value=1
     children[0]: Link[108,198] url[124,197]
       children: Text[109,122] value="2.0.0-alpha.1"
     children[1]: Text[198,211] value=" (2018-03-22)"
-  children[5]: ThematicBreak[213,217]
-  children[6]: Paragraph[218,247]
+  children[3]: ThematicBreak[213,217]
+  children[4]: Paragraph[218,247]
     children[0]: Html[218,242] value="<a name=\"2.0.0-alpha.1\">"
     children[1]: Html[242,246] value="</a>"
-  children[7]: Heading[248,354] value=1
+  children[5]: Heading[248,354] value=1
     children[0]: Link[250,340] url[266,339]
       children: Text[251,264] value="2.0.0-alpha.1"
     children[1]: Text[340,353] value=" (2018-03-22)"
@@ -43,9 +39,29 @@ I guess it doesn't matter for new lines between anchor and title
 
 # [2.0.0-alpha.1](https://github.com/formio/angular-formio/compare/v2.0.0-alpha.1...v1.18.0) (2018-03-22)
 
+***
+
+<a name="2.0.0-alpha.1"></a>
+
+# [2.0.0-alpha.1](https://github.com/formio/angular-formio/compare/v2.0.0-alpha.1...v1.18.0) (2018-03-22)
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--
+
+I guess it doesn't matter for new lines between anchor and title
+
+-->
+
+<a name="2.0.0-alpha.1"></a>
+# [2.0.0-alpha.1](https://github.com/formio/angular-formio/compare/v2.0.0-alpha.1...v1.18.0) (2018-03-22)
+
 ---
 
 <a name="2.0.0-alpha.1"></a>
 
 # [2.0.0-alpha.1](https://github.com/formio/angular-formio/compare/v2.0.0-alpha.1...v1.18.0) (2018-03-22)
+
 ```

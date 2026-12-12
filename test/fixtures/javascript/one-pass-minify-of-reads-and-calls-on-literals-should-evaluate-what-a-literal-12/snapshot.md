@@ -59,7 +59,10 @@ Program[0,119] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Array.prototype[-1] = 7, Array.prototype[5] = 8, String.prototype[3] = 9, console.log([ 1, 2 ][-1], [ 1, 2 ][5], void 0, "ab"[3], void 0);
+Array.prototype[-1] = 7,
+Array.prototype[5] = 8,
+String.prototype[3] = 9,
+console.log([1, 2][-1], [1, 2][5], void 0, "ab"[3], void 0);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -69,6 +72,12 @@ Array.prototype[-1]=7,Array.prototype[5]=8,String.prototype[3]=9,console.log([1,
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+Array.prototype[-1]=7,Array.prototype[5]=8,String.prototype[3]=9,console.log([1,2][-1],[1,2][5],void 0,"ab"[3],void 0);
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 Array.prototype[-1]=7,Array.prototype[5]=8,String.prototype[3]=9,console.log([1,2][-1],[1,2][5],void 0,"ab"[3],void 0);

@@ -24,7 +24,7 @@ Stylesheet[0,119]
 
 ```
 .reference {
-composes: selector from "a/long/file/path/exceeding/the/maximum/length/forcing/a/line-wrap/file.css";
+  composes: selector from "a/long/file/path/exceeding/the/maximum/length/forcing/a/line-wrap/file.css";
 }
 ```
 
@@ -32,4 +32,13 @@ composes: selector from "a/long/file/path/exceeding/the/maximum/length/forcing/a
 
 ```
 .reference{composes:selector from"a/long/file/path/exceeding/the/maximum/length/forcing/a/line-wrap/file.css"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.reference {
+  composes: selector from "a/long/file/path/exceeding/the/maximum/length/forcing/a/line-wrap/file.css";
+}
+
 ```

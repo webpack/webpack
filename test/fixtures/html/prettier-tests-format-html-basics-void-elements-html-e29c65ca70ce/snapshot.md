@@ -7,7 +7,7 @@ open[0,6|1,5] text[6,7] open[7,13|8,12] text[13,16] attr[22,29|31,36|30,31|36,37
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,117]
   childNodes: Element[0,117] name="html" name[1,5] content[6,117] startTag[0,6]
     childNodes[0]: Element[7,87] name="head" name[8,12] content[13,87] startTag[7,13]
       childNodes[0]: Text[13,16] value="\n  "
@@ -47,4 +47,17 @@ warning[0,6]:expected-doctype-but-got-start-tag
 <head><meta charset=UTF-8><link rel=stylesheet href=code-guide.css></head><body>
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="code-guide.css">
+</head>
+<body></body>
+</html>
+
 ```

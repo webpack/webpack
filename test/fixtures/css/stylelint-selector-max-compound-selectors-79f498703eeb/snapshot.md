@@ -30,7 +30,12 @@ Stylesheet[0,23]
 
 ```
 .ab, .cd {
-& > .de {
+  & > .de {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.ab, .cd { & > .de {} }
 ```

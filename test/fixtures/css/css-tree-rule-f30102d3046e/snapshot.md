@@ -23,7 +23,7 @@ Stylesheet[0,24]
 
 ```
 s0 , s1 {
-p: v;
+  p: v;
 }
 ```
 
@@ -31,4 +31,10 @@ p: v;
 
 ```
 s0,s1{p:v}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+s0  ,  s1  {  p  :  v  }
 ```

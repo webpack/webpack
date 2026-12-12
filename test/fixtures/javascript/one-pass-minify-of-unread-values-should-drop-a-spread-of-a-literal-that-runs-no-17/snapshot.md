@@ -20,17 +20,11 @@ Program[0,12] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ ...`t${a}` ];
-```
-
-## prints {"mode":"minify"}: code
-
-```
 [...`t${a}`];
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
+## prints {"mode":"copy"}: code
 
 ```
-[...`t${a}`];
+[...`t${a}`]
 ```

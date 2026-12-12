@@ -27,7 +27,7 @@ Stylesheet[0,42]
 
 ```
 a {
-transition: var(--foo, left) 0 ease;
+  transition: var(--foo, left) 0 ease;
 }
 ```
 
@@ -35,4 +35,10 @@ transition: var(--foo, left) 0 ease;
 
 ```
 a{transition:var(--foo,left)0 ease}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: var(--foo, left) 0 ease; }
 ```

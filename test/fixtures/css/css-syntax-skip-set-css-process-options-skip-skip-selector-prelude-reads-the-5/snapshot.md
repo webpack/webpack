@@ -26,13 +26,19 @@ warning[20,21]:missing-qualified-rule-block
 
 ```
 a {
-color: red;
-.b .c .d;
-width: 1px;
+  color: red;
+  .b .c .d;
+  width: 1px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red;.b .c .d;width:1px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red;.b .c .d;width:1px}

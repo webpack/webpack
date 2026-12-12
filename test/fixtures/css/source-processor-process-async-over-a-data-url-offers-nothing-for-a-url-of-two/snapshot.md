@@ -21,7 +21,7 @@ Stylesheet[0,50]
 
 ```
 a {
-background: url("data:image/svg+xml,<svg/>" "x");
+  background: url("data:image/svg+xml,<svg/>" "x");
 }
 ```
 
@@ -44,6 +44,12 @@ a{background:url("data:image/svg+xml,<svg/>" "x")}
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+a{background:url("data:image/svg+xml,<svg/>" "x")}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:url("data:image/svg+xml,<svg/>" "x")}

@@ -41,3 +41,9 @@ x = a ? b : function() {} / 2;
 ```
 x=a?b:{}/2;x=a?b:function(){}/2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = a ? b : {} / 2; x = a ? b : function () {} / 2
+```

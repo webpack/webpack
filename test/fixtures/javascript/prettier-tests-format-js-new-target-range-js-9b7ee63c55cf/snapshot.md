@@ -27,9 +27,9 @@ Program[0,60] sourceType="module"
 
 ```
 class A {
-constructor() {
-const x = new.target;
-}
+  constructor() {
+    const x = new.target;
+  }
 }
 ```
 
@@ -37,4 +37,16 @@ const x = new.target;
 
 ```
 class A{constructor(){const x=new.target}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  constructor() {
+    const x =
+new.target;
+  }
+}
+
 ```

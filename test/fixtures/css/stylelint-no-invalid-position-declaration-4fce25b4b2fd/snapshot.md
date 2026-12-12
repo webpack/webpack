@@ -22,7 +22,7 @@ Stylesheet[0,30]
 
 ```
 @scope (.foo) {
-color: red;
+  color: red;
 }
 ```
 
@@ -30,4 +30,12 @@ color: red;
 
 ```
 @scope(.foo){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (.foo) {
+	color: red;
+}
 ```

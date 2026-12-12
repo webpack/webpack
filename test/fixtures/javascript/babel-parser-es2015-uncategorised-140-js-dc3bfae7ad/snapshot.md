@@ -24,3 +24,9 @@ class Semicolon {}
 ```
 class Semicolon{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Semicolon { ; }
+```

@@ -26,11 +26,17 @@ Stylesheet[0,19]
 
 ```
 :is(b,a) c,d {
-top: 0;
+  top: 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:is(b,a) c,d{top:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :is(b,a) c,d{top:0}

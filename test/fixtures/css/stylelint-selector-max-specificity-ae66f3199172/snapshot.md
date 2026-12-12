@@ -27,7 +27,12 @@ Stylesheet[0,18]
 
 ```
 .cd .de {
-& .fg {
+  & .fg {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.cd .de {& .fg {}}
 ```

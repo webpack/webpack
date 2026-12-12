@@ -41,14 +41,14 @@ Program[0,165] sourceType="module"
 
 ```
 class Foo {
-foo() {
-switch (1) {
-case MatrixType.IsScaling | MatrixType.IsTranslation:
-}
-}
-bar() {
-switch (typeA << 4 | typeB) {}
-}
+  foo() {
+    switch (1) {
+      case MatrixType.IsScaling | MatrixType.IsTranslation:
+    }
+  }
+  bar() {
+    switch (typeA << 4 | typeB) {}
+  }
 }
 ```
 
@@ -56,4 +56,21 @@ switch (typeA << 4 | typeB) {}
 
 ```
 class Foo{foo(){switch(1){case MatrixType.IsScaling|MatrixType.IsTranslation:}}bar(){switch(typeA<<4|typeB){}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  foo() {
+    switch (1) {
+      case (MatrixType.IsScaling | MatrixType.IsTranslation):
+    }
+  }
+
+  bar() {
+    switch ((typeA << 4) | typeB) {}
+  }
+}
+
 ```

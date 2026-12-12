@@ -29,11 +29,11 @@ Stylesheet[0,42]
 
 ```
 .a {
-color: red;
+  color: red;
 }.b {
-margin: 0;
+  margin: 0;
 }.xxxxx {
-color: red;
+  color: red;
 }
 ```
 
@@ -44,6 +44,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+.a{color:red}.b{margin:0}.xxxxx{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{color:red}.b{margin:0}.xxxxx{color:red}

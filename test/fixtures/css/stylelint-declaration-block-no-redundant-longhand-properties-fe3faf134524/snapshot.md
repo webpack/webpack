@@ -25,10 +25,10 @@ Stylesheet[0,122]
 
 ```
 a {
--webkit-transition-delay: 0.5s;
-transition-duration: 2s;
-transition-property: top;
-transition-timing-function: ease;
+  -webkit-transition-delay: 0.5s;
+  transition-duration: 2s;
+  transition-property: top;
+  transition-timing-function: ease;
 }
 ```
 
@@ -36,4 +36,10 @@ transition-timing-function: ease;
 
 ```
 a{-webkit-transition-delay:.5s;transition-duration:2s;transition-property:top;transition-timing-function:ease}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-transition-delay: 0.5s; transition-duration: 2s; transition-property: top; transition-timing-function: ease; }
 ```

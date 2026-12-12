@@ -42,12 +42,12 @@ Program[0,100] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-try {} catch ({a, b, c, d}) {
-let e = 20;
-a;
-b;
-c;
-d;
+try {} catch ({ a, b, c, d }) {
+  let e = 20;
+  a;
+  b;
+  c;
+  d;
 }
 ```
 
@@ -55,4 +55,19 @@ d;
 
 ```
 try{}catch({a,b,c,d}){let e=20;a;b;c;d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				try {
+				} catch ({ a, b, c, d }) {
+					let e = 20;
+					a;
+					b;
+					c;
+					d;
+				}
+			
 ```

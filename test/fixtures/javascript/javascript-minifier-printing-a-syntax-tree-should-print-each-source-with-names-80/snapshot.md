@@ -85,3 +85,9 @@ x=class{},x=class extends B{},x=class{}.name;export default class s{}
 ```
 x=class{},x=class extends B{},x=class{}.name;export default class s{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = class {}; x = class A extends B {}; x = (class {}).name; export default class A {}
+```

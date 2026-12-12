@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-color: CURRENTCOLOR;
+  color: CURRENTCOLOR;
 }
 ```
 
@@ -27,4 +27,10 @@ color: CURRENTCOLOR;
 
 ```
 a{color:currentcolor}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: CURRENTCOLOR; }
 ```

@@ -83,3 +83,12 @@ f(
  b */
 f=>1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(
+/*! a
+ b */
+/* dropped */ (m) => 1);
+```

@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] open[21,27|22,26] open[27,32|2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,67]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[15,67] name="html" name[16,20] content[21,67] startTag[15,21]
     childNodes[0]: Element[0,0] name="head"
@@ -32,4 +32,10 @@ error[67,67]:eof-in-tag warning[67,67]:expected-closing-tag-but-got-eof
 
 ```
 <!doctype html><body><div>an end tag the input ends inside</div></body>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><html><body><div>an end tag the input ends inside</p
 ```

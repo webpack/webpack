@@ -23,7 +23,7 @@ Stylesheet[0,26]
 
 ```
 a {
-x: calc(100grad + 10deg);
+  x: calc(100grad + 10deg);
 }
 ```
 
@@ -31,4 +31,10 @@ x: calc(100grad + 10deg);
 
 ```
 a{x:100deg}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(100grad + 10deg)}
 ```

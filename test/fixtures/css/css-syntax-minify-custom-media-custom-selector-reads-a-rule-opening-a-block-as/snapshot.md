@@ -30,11 +30,10 @@ Stylesheet[0,57]
 
 ```
 @media (--m) {
-a {
-color: red;
-}
-}@custom-media --m (width>1px) {
-}
+  a {
+    color: red;
+  }
+}@custom-media --m (width>1px) {}
 ```
 
 ## prints {"mode":"minify"}: code
@@ -44,6 +43,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"customMedia":true}}: code
+
+```
+@media (--m){a{color:red}}@custom-media --m (width>1px){}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media (--m){a{color:red}}@custom-media --m (width>1px){}

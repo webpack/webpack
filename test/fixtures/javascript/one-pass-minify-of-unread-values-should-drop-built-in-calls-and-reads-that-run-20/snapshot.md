@@ -40,3 +40,9 @@ Object.keys=g;Object.keys([]);
 ```
 Object.keys=g,Object.keys([]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.keys=g;Object.keys([])
+```

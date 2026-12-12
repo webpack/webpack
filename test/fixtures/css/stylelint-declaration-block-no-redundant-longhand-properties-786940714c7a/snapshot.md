@@ -21,8 +21,8 @@ Stylesheet[0,68]
 
 ```
 div {
-overscroll-behavior-y: contain;
-overscroll-behavior-x: auto;
+  overscroll-behavior-y: contain;
+  overscroll-behavior-x: auto;
 }
 ```
 
@@ -30,4 +30,10 @@ overscroll-behavior-x: auto;
 
 ```
 div{overscroll-behavior:auto contain}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div { overscroll-behavior-y: contain; overscroll-behavior-x: auto; }
 ```

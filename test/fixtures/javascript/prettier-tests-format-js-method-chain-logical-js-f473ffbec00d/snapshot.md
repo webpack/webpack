@@ -108,15 +108,53 @@ Program[0,641] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const someLongVariableName = (idx(this.props, props => props.someLongPropertyName) || []).map(edge => edge.node);
-(veryLongVeryLongVeryLong || e).map(tickets => TicketRecord.createFromSomeLongString());
-(veryLongVeryLongVeryLong || e).map(tickets => TicketRecord.createFromSomeLongString()).filter(obj => !!obj);
-(veryLongVeryLongVeryLong || anotherVeryLongVeryLongVeryLong || veryVeryVeryLongError).map(tickets => TicketRecord.createFromSomeLongString());
-(veryLongVeryLongVeryLong || anotherVeryLongVeryLongVeryLong || veryVeryVeryLongError).map(tickets => TicketRecord.createFromSomeLongString()).filter(obj => !!obj);
+const someLongVariableName =
+  (idx(this.props, props => props.someLongPropertyName) || []).map(
+    edge => edge.node
+  );
+(veryLongVeryLongVeryLong || e).map(
+  tickets => TicketRecord.createFromSomeLongString()
+);
+(veryLongVeryLongVeryLong || e).map(
+  tickets => TicketRecord.createFromSomeLongString()
+)
+  .filter(obj => !!obj);
+(
+    veryLongVeryLongVeryLong ||
+    anotherVeryLongVeryLongVeryLong || veryVeryVeryLongError
+  ).map(tickets => TicketRecord.createFromSomeLongString());
+(
+    veryLongVeryLongVeryLong ||
+    anotherVeryLongVeryLongVeryLong || veryVeryVeryLongError
+  ).map(tickets => TicketRecord.createFromSomeLongString())
+  .filter(obj => !!obj);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const someLongVariableName=(idx(this.props,props=>props.someLongPropertyName)||[]).map(edge=>edge.node);(veryLongVeryLongVeryLong||e).map(tickets=>TicketRecord.createFromSomeLongString());(veryLongVeryLongVeryLong||e).map(tickets=>TicketRecord.createFromSomeLongString()).filter(obj=>!!obj);(veryLongVeryLongVeryLong||anotherVeryLongVeryLongVeryLong||veryVeryVeryLongError).map(tickets=>TicketRecord.createFromSomeLongString());(veryLongVeryLongVeryLong||anotherVeryLongVeryLongVeryLong||veryVeryVeryLongError).map(tickets=>TicketRecord.createFromSomeLongString()).filter(obj=>!!obj);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const someLongVariableName = (idx(
+  this.props,
+  props => props.someLongPropertyName
+) || []
+).map(edge => edge.node);
+
+(veryLongVeryLongVeryLong || e).map(tickets =>
+  TicketRecord.createFromSomeLongString());
+
+(veryLongVeryLongVeryLong || e).map(tickets =>
+  TicketRecord.createFromSomeLongString()).filter(obj => !!obj);
+
+(veryLongVeryLongVeryLong || anotherVeryLongVeryLongVeryLong || veryVeryVeryLongError).map(tickets =>
+  TicketRecord.createFromSomeLongString());
+
+(veryLongVeryLongVeryLong || anotherVeryLongVeryLongVeryLong || veryVeryVeryLongError).map(tickets =>
+  TicketRecord.createFromSomeLongString()).filter(obj => !!obj);
+
 ```

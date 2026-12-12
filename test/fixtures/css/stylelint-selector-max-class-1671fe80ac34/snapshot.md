@@ -30,7 +30,12 @@ Stylesheet[0,23]
 
 ```
 .ab, .cd {
-& > .ef {
+  & > .ef {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.ab, .cd { & > .ef {} }
 ```

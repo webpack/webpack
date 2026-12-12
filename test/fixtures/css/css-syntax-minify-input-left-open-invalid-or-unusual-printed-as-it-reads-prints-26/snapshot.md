@@ -22,10 +22,10 @@ Stylesheet[0,39]
 
 ```
 @media print {
-a {
-margin: ;
-margin-top: 2px;
-}
+  a {
+    margin: ;
+    margin-top: 2px;
+  }
 }
 ```
 
@@ -36,6 +36,12 @@ margin-top: 2px;
 ```
 
 ## prints {"environment":{"browsers":["samsung 4"]},"transforms":{"removeDeadRules":false,"shortenColors":false,"reduceFunctions":false,"customMedia":true,"customSelectors":true},"mode":"minify"}: code
+
+```
+@media print{a{margin:;margin-top:2px}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media print{a{margin:;margin-top:2px}}

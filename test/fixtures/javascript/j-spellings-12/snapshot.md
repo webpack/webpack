@@ -43,7 +43,7 @@ Program[0,114] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {Infinity: 1, "-Infinity": 2};
+var o = { Infinity: 1, "-Infinity": 2 };
 console.log(o[Infinity], o[-Infinity], "abc"[-Infinity], o?.[Infinity]);
 ```
 
@@ -57,4 +57,12 @@ var o={Infinity:1,"-Infinity":2};console.log(o[Infinity],o[-Infinity],"abc"[-Inf
 
 ```
 var o={Infinity:1,"-Infinity":2};console.log(o[1/0],o[-1/0],void 0,o?.[1/0]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = { Infinity: 1, "-Infinity": 2 };
+console.log(o[Infinity], o[-Infinity], "abc"[-Infinity], o?.[Infinity]);
+
 ```

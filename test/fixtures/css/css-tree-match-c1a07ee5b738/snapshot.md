@@ -23,7 +23,7 @@ Stylesheet[0,18]
 
 ```
 a {
-p: calc(2 * 1hz);
+  p: calc(2 * 1hz);
 }
 ```
 
@@ -31,4 +31,10 @@ p: calc(2 * 1hz);
 
 ```
 a{p:2hz}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:calc(2 * 1hz)}
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-text-box-trim: foo;
+  text-box-trim: foo;
 }
 ```
 
@@ -27,4 +27,10 @@ text-box-trim: foo;
 
 ```
 a{text-box-trim:foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-box-trim: foo; }
 ```

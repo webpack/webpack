@@ -27,7 +27,7 @@ Program[0,51] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ {...(() => {})()}, "ab".charAt(0) ];
+x = [{ ...(() => {})() }, "ab".charAt(0)];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -40,4 +40,11 @@ x=[{...(()=>{})()},"ab".charAt(0)];
 
 ```
 x=[{...(()=>{})()/*! c */},/*! c */"ab".charAt(0)];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[{...(()=>{})()/*! c */},/*! c */"ab".charAt(0)]
+
 ```

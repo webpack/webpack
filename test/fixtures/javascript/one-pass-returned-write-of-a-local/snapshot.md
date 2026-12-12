@@ -207,45 +207,57 @@ Program[0,920] sourceType="module"
 ```
 var log = [];
 function next(node) {
-node = node.next;
-return node;
+  node = node.next;
+  return node;
 }
 function transform(value) {
-value = String(value).toUpperCase();
-return value;
+  value = String(value).toUpperCase();
+  return value;
 }
 function written(value) {
-return value = value * 2;
+  return value = value * 2;
 }
 function branch(value, flag) {
-return flag ? value = value + 1 : value;
+  return flag ? value = value + 1 : value;
 }
 function finalized(value) {
-try {
-value = value + 1;
-return value;
-} finally {
-log.push(value);
-}
+  try {
+    value = value + 1;
+    return value;
+  } finally {
+    log.push(value);
+  }
 }
 function captured(value) {
-var read = () => value;
-value = value + 1;
-log.push(read());
-return value;
+  var read = () => value;
+  value = value + 1;
+  log.push(read());
+  return value;
 }
 function lazy(value) {
-return value || (value = String(log.length));
+  return value || (value = String(log.length));
 }
 function summed(value, other) {
-return value || (value = other + 1);
+  return value || (value = other + 1);
 }
 function local() {
-var kept = log.length;
-log.push(kept);
-return kept = kept + 10;
+  var kept = log.length;
+  log.push(kept);
+  return kept = kept + 10;
 }
-console.log(next({next: {id: 1}}), transform("a"), written(3), branch(1, true), branch(1, false), finalized(5), captured(7), local(), lazy(""), summed(0, 2), log);
+console.log(
+  next({ next: { id: 1 } }),
+  transform("a"),
+  written(3),
+  branch(1, true),
+  branch(1, false),
+  finalized(5),
+  captured(7),
+  local(),
+  lazy(""),
+  summed(0, 2),
+  log
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -264,4 +276,63 @@ var log=[];function next(node){return node.next}function transform(value){return
 
 ```
 var log=[];function next(e){return e.next}function transform(e){return String(e).toUpperCase()}function written(e){return e*2}function branch(e,u){return u?e+1:e}function finalized(e){try{return e+=1}finally{log.push(e)}}function captured(e){return e+=1,log.push(e),e}function lazy(e){return e||String(log.length)}function summed(e,u){return e||u+1}function local(){var e=log.length;return log.push(e),e+10}console.log(next({next:{id:1}}),transform("a"),written(3),branch(1,!0),branch(1,!1),finalized(5),captured(7),local(),lazy(""),summed(0,2),log);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function next(node) {
+	node = node.next;
+	return node;
+}
+function transform(value) {
+	value = String(value).toUpperCase();
+	return value;
+}
+function written(value) {
+	return (value = value * 2);
+}
+function branch(value, flag) {
+	return flag ? (value = value + 1) : value;
+}
+function finalized(value) {
+	try {
+		value = value + 1;
+		return value;
+	} finally {
+		log.push(value);
+	}
+}
+function captured(value) {
+	var read = () => value;
+	value = value + 1;
+	log.push(read());
+	return value;
+}
+function lazy(value) {
+	return value || (value = String(log.length));
+}
+function summed(value, other) {
+	return value || (value = other + 1);
+}
+function local() {
+	var kept = log.length;
+	log.push(kept);
+	return (kept = kept + 10);
+}
+console.log(
+	next({ next: { id: 1 } }),
+	transform("a"),
+	written(3),
+	branch(1, true),
+	branch(1, false),
+	finalized(5),
+	captured(7),
+	local(),
+	lazy(""),
+	summed(0, 2),
+	log
+);
+
 ```

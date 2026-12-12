@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 a {
-color: --foo(red);
+  color: --foo(red);
 }
 ```
 
@@ -28,4 +28,10 @@ color: --foo(red);
 
 ```
 a{color:--foo(red)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: --foo(red); }
 ```

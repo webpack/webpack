@@ -20,7 +20,7 @@ Stylesheet[0,36]
 
 ```
 .foo {
--webkit-align-self: center;
+  -webkit-align-self: center;
 }
 ```
 
@@ -28,4 +28,10 @@ Stylesheet[0,36]
 
 ```
 .foo{-webkit-align-self:center}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { -webkit-align-self: center; }
 ```

@@ -27,7 +27,7 @@ Stylesheet[0,35]
 
 ```
 #one, h1:after, .two {
-color: red;
+  color: red;
 }
 ```
 
@@ -35,4 +35,12 @@ color: red;
 
 ```
 #one,.two,h1:after{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+	#one,
+	h1:after,
+		.two{color:red}
 ```

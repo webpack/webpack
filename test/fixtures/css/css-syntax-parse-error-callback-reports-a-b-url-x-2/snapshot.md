@@ -24,7 +24,7 @@ error[11,11]:eof-in-url
 
 ```
 a {
-b: url(x  );
+  b: url(x  );
 }
 ```
 
@@ -32,4 +32,10 @@ b: url(x  );
 
 ```
 a{b:url(x)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:url(x  
 ```

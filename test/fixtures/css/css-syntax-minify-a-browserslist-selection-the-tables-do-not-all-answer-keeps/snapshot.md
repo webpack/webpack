@@ -41,15 +41,13 @@ Stylesheet[0,134]
 
 ```
 a {
-display: -webkit-flex;
-display: flex;
-user-select: none;
-color: lab(50% 10 10);
+  display: -webkit-flex;
+  display: flex;
+  user-select: none;
+  color: lab(50% 10 10);
 }::placeholder {
-color: red;
-}@-webkit-keyframes k {
-}@keyframes k {
-}
+  color: red;
+}@-webkit-keyframes k {}@keyframes k {}
 ```
 
 ## prints {"mode":"minify"}: code
@@ -80,4 +78,10 @@ a{user-select:none;color:#8c7166;color:lab(50% 10 10);display:-webkit-flex;displ
 
 ```
 a{user-select:none;color:lab(50% 10 10);display:-webkit-flex;display:flex}::placeholder{color:red}@-webkit-keyframes k{}@keyframes k{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:-webkit-flex;display:flex;user-select:none;color:lab(50% 10 10)}::placeholder{color:red}@-webkit-keyframes k{}@keyframes k{}
 ```

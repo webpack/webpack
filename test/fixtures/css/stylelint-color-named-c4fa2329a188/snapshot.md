@@ -25,7 +25,7 @@ Stylesheet[0,34]
 
 ```
 a {
-background: #00c, red, #fff;
+  background: #00c, red, #fff;
 }
 ```
 
@@ -33,4 +33,10 @@ background: #00c, red, #fff;
 
 ```
 a{background:#00c,red,#fff}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: #00c, red, #fff; }
 ```

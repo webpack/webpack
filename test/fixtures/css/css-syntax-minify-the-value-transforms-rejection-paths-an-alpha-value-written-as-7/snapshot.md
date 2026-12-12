@@ -19,11 +19,17 @@ Stylesheet[0,19]
 
 ```
 a {
-opacity: var(--x);
+  opacity: var(--x);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{opacity:var(--x)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{opacity:var(--x)}

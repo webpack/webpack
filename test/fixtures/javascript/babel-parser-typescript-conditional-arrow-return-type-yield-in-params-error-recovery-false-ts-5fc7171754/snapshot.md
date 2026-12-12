@@ -29,7 +29,7 @@ Program[0,51] sourceType="module"
 
 ```
 function* g() {
-a ? b ? x = yield : c => d : e;
+  a ? b ? x = yield : c => d : e;
 }
 ```
 
@@ -37,4 +37,11 @@ a ? b ? x = yield : c => d : e;
 
 ```
 function*g(){a?b?x=yield:c=>d:e}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* g() { a ? b ? (x = yield) : c => d : e }
+
 ```

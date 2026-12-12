@@ -31,3 +31,9 @@ var x="abc";
 ```
 Program[0,13](body=[VariableDeclaration[0,13](declarations=[VariableDeclarator[4,13](id=Identifier[4,5](name="x") init=Literal[8,13](value="abc" raw="\"abc\""))] kind="var")] sourceType="script")
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = "abc"
+```

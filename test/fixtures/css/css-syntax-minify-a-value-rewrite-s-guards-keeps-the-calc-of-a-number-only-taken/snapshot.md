@@ -19,11 +19,17 @@ Stylesheet[0,23]
 
 ```
 a {
-stroke-width: calc(5);
+  stroke-width: calc(5);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{stroke-width:calc(5)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{stroke-width:calc(5)}

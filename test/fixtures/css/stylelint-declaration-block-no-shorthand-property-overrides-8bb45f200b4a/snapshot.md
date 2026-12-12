@@ -29,10 +29,10 @@ Stylesheet[0,73]
 
 ```
 a {
-border-top-width: 1px;
-top: 0;
-bottom: 3px;
-border: 2px solid blue;
+  border-top-width: 1px;
+  top: 0;
+  bottom: 3px;
+  border: 2px solid blue;
 }
 ```
 
@@ -40,4 +40,10 @@ border: 2px solid blue;
 
 ```
 a{border-top-width:1px;border:2px solid blue;top:0;bottom:3px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-top-width: 1px; top: 0; bottom: 3px; border: 2px solid blue; }
 ```

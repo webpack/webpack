@@ -34,11 +34,13 @@ Program[0,50] sourceType="module"
 
 ```
 function f() {
-k();
-(function() {
-var y = g();
-h(y, y);
-})();
+  k();
+  (
+    function() {
+      var y = g();
+      h(y, y);
+    }
+  )();
 }
 ```
 
@@ -58,4 +60,10 @@ function f(){k();var n=g();h(n,n)}
 
 ```
 function f(){k();var n=g();h(n,n)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){k();(function(){var y=g();h(y,y)})()}
 ```

@@ -23,7 +23,7 @@ Stylesheet[0,23]
 
 ```
 a {
-x: clamp(4px,1px,9px);
+  x: clamp(4px,1px,9px);
 }
 ```
 
@@ -31,4 +31,10 @@ x: clamp(4px,1px,9px);
 
 ```
 a{x:4px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:clamp(4px,1px,9px)}
 ```

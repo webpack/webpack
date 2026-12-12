@@ -22,8 +22,8 @@ Program[0,31] sourceType="module"
 
 ```
 for (;;) {
-if (b) continue;
-y();
+  if (b) continue;
+  y();
 }
 ```
 
@@ -34,6 +34,12 @@ for(;;){if(b)continue;y()}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"format":{"comments":"all"}}: code
+
+```
+for(;;){if(b)/*c*/continue;y()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 for(;;){if(b)/*c*/continue;y()}

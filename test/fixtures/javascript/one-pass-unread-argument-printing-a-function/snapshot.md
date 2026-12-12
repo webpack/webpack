@@ -48,9 +48,12 @@ Program[0,124] sourceType="module"
 ```
 var seen = [];
 function f() {
-var u = function() {}(void void function() {
-seen.push(1);
-}());
+  var u =
+    function() {}(
+      void void function() {
+        seen.push(1);
+      }()
+    );
 }
 f();
 console.log(seen);
@@ -72,4 +75,16 @@ var seen=[];function f(){(function(){seen.push(1)}())}f(),console.log(seen);
 
 ```
 var seen=[];function f(){(function(){seen.push(1)}())}f(),console.log(seen);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var seen = [];
+function f() {
+	var u = function () {}(void void function () { seen.push(1); }());
+}
+f();
+console.log(seen);
+
 ```

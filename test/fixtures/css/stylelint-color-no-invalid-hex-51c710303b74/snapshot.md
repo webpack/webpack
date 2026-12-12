@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-background-image: url(#a);
+  background-image: url(#a);
 }
 ```
 
@@ -27,4 +27,10 @@ background-image: url(#a);
 
 ```
 a{background-image:url(#a)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: url(#a); }
 ```

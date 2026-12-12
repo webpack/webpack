@@ -18,7 +18,7 @@ Stylesheet[0,19]
 
 ```
 a {
-display: BL\4f CK;
+  display: BL\4f CK;
 }
 ```
 
@@ -38,4 +38,10 @@ a{display:BL\4f CK}
 
 ```
 a{display:block}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:BL\4f CK}
 ```

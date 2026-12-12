@@ -43,11 +43,23 @@ Program[0,88] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-fn("a" + 1, 1 + "a", "a" + ("b" + x + "c"), "p" + x + "s" + 1, "p" + x + ("q" + y));
+fn(
+  "a" + 1,
+  1 + "a",
+  "a" + ("b" + x + "c"),
+  "p" + x + "s" + 1,
+  "p" + x + ("q" + y)
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 fn("a"+1,1+"a","a"+("b"+x+"c"),"p"+x+"s"+1,"p"+x+("q"+y));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+fn("a" + 1, 1 + "a", "a" + ("b" + x + "c"), ("p" + x + "s") + 1, ("p" + x) + ("q" + y));
 ```

@@ -19,3 +19,9 @@ Program[0,12] sourceType="module"
 ```
 export var p;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export var p
+```

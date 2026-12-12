@@ -156,58 +156,73 @@ Program[0,870] sourceType="module"
 
 ```
 function attempt(callback) {
-try {
-return callback();
-} catch (error) {
-return error.name;
-}
+  try {
+    return callback();
+  } catch (error) {
+    return error.name;
+  }
 }
 function broken(n) {
-switch (n) {
-case 0:
-let value = {};
-break;
-case 1:
-return typeof value;
-}
+  switch (n) {
+    case 0:
+    let value = {};
+    break;
+    case 1:
+    return typeof value;
+  }
 }
 function fallthrough(n) {
-switch (n) {
-case 0:
-let value = {};
-case 1:
-return typeof value;
-}
+  switch (n) {
+    case 0:
+    let value = {};
+    case 1:
+    return typeof value;
+  }
 }
 function closure(n) {
-switch (n) {
-case 0:
-let value = {};
-return function() {
-return typeof value;
-};
-case 1:
-return function() {
-return typeof value;
-};
-}
+  switch (n) {
+    case 0:
+    let value = {};
+    return function() {
+      return typeof value;
+    };
+    case 1:
+    return function() {
+      return typeof value;
+    };
+  }
 }
 function sameCase(n) {
-switch (n) {
-case 0:
-let value = [];
-return typeof value;
-case 1:
-return 1;
+  switch (n) {
+    case 0:
+    let value = [];
+    return typeof value;
+    case 1:
+    return 1;
+  }
 }
-}
-console.log(attempt(function() {
-return broken(1);
-}), broken(0), fallthrough(0), attempt(function() {
-return fallthrough(1);
-}), closure(0)(), attempt(function() {
-return closure(1)();
-}), sameCase(0), sameCase(1));
+console.log(
+  attempt(
+    function() {
+      return broken(1);
+    }
+  ),
+  broken(0),
+  fallthrough(0),
+  attempt(
+    function() {
+      return fallthrough(1);
+    }
+  ),
+  closure(0)(),
+  attempt(
+    function() {
+      return closure(1)();
+    }
+  ),
+  sameCase(0),
+  sameCase(1)
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -232,4 +247,72 @@ function attempt(e){try{return e()}catch(e){return e.name}}function broken(e){sw
 
 ```
 function e(e){try{return e()}catch(e){return e.name}}function t(e){switch(e){case 0:let e={};break;case 1:return typeof e}}function n(e){switch(e){case 0:let e={};case 1:return typeof e}}function r(e){switch(e){case 0:let e={};return function(){return"object"};case 1:return function(){return typeof e}}}function u(e){switch(e){case 0:let e=[];return"object";case 1:return 1}}console.log(e(function(){return t(1)}),t(0),n(0),e(function(){return n(1)}),r(0)(),e(function(){return r(1)()}),u(0),u(1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function attempt(callback) {
+	try {
+		return callback();
+	} catch (error) {
+		return error.name;
+	}
+}
+function broken(n) {
+	switch (n) {
+		case 0:
+			let value = {};
+			break;
+		case 1:
+			return typeof value;
+	}
+}
+function fallthrough(n) {
+	switch (n) {
+		case 0:
+			let value = {};
+		case 1:
+			return typeof value;
+	}
+}
+function closure(n) {
+	switch (n) {
+		case 0:
+			let value = {};
+			return function () {
+				return typeof value;
+			};
+		case 1:
+			return function () {
+				return typeof value;
+			};
+	}
+}
+function sameCase(n) {
+	switch (n) {
+		case 0:
+			let value = [];
+			return typeof value;
+		case 1:
+			return 1;
+	}
+}
+console.log(
+	attempt(function () {
+		return broken(1);
+	}),
+	broken(0),
+	fallthrough(0),
+	attempt(function () {
+		return fallthrough(1);
+	}),
+	closure(0)(),
+	attempt(function () {
+		return closure(1)();
+	}),
+	sameCase(0),
+	sameCase(1)
+);
+
 ```

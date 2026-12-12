@@ -59,15 +59,15 @@ Program[0,163] sourceType="module"
 
 ```
 function log(value) {
-console.log(value);
-return value;
+  console.log(value);
+  return value;
 }
 function f(a, b) {
-debug("a", log(a), b.length);
-debug(1, 2);
-return debug(log(b));
+  debug("a", log(a), b.length);
+  debug(1, 2);
+  return debug(log(b));
 }
-f(1, [ 2, 3 ]);
+f(1, [2, 3]);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -80,4 +80,20 @@ function log(value){console.log(value);return value}function f(a,b){debug("a",lo
 
 ```
 function log(value){return console.log(value),value}function f(a,b){return log(a),b.length,debug(log(b))}f(1,[2,3]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function log(value) {
+	console.log(value);
+	return value;
+}
+function f(a, b) {
+	debug("a", log(a), b.length);
+	debug(1, 2);
+	return debug(log(b));
+}
+f(1, [2, 3]);
+
 ```

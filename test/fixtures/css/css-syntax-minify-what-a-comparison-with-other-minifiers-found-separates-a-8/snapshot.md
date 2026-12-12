@@ -21,11 +21,17 @@ Stylesheet[0,27]
 
 ```
 a {
-padding: var(--a)var(--b);
+  padding: var(--a)var(--b);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{padding:var(--a)var(--b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{padding:var(--a)var(--b)}

@@ -19,6 +19,5 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-:-webkit-full-screen a {
-}
+:-webkit-full-screen a {}
 ```

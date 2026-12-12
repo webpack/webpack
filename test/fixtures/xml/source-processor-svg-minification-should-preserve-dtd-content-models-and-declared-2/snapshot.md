@@ -19,5 +19,20 @@ Document[0,138]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:e="http://www.inkscape.org/namespaces/inkscape"
+><metadata>required</metadata><e:view/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><metadata>required</metadata><e:view/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><metadata>required</metadata><e:view/></svg>
 ```

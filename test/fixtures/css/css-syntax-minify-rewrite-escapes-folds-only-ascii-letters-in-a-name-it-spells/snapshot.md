@@ -18,7 +18,7 @@ Stylesheet[0,17]
 
 ```
 a {
-color: pin\212A;
+  color: pin\212A;
 }
 ```
 
@@ -32,4 +32,10 @@ a{color:pinK}
 
 ```
 a{color:pinK}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:pin\212A}
 ```

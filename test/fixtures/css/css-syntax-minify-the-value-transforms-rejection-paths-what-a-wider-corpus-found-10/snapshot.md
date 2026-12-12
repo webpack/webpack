@@ -24,8 +24,8 @@ Stylesheet[0,53]
 
 ```
 a {
-animation: x 1s paused;
-animation-play-state: running;
+  animation: x 1s paused;
+  animation-play-state: running;
 }
 ```
 
@@ -33,4 +33,10 @@ animation-play-state: running;
 
 ```
 a{animation:x 1s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 1s paused;animation-play-state:running}
 ```

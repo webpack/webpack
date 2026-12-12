@@ -24,8 +24,8 @@ Stylesheet[0,61]
 
 ```
 a {
-transition: opacity .2s allow-discrete;
-transition-delay: .1s;
+  transition: opacity .2s allow-discrete;
+  transition-delay: .1s;
 }
 ```
 
@@ -33,4 +33,10 @@ transition-delay: .1s;
 
 ```
 a{transition:opacity.2s.1s allow-discrete}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:opacity .2s allow-discrete;transition-delay:.1s}
 ```

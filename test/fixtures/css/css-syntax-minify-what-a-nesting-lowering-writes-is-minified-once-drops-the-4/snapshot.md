@@ -24,14 +24,20 @@ Stylesheet[0,19]
 
 ```
 .t {
-top: 0;
-.t {
-top: 0;
-}
+  top: 0;
+  .t {
+    top: 0;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.t{top:0;.t{top:0}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .t{top:0;.t{top:0}}

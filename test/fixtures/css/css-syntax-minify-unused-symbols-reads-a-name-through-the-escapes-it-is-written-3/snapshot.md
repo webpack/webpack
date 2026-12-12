@@ -23,9 +23,9 @@ Stylesheet[0,29]
 
 ```
 . {
-color: red;
+  color: red;
 }.kept {
-color: blue;
+  color: blue;
 }
 ```
 
@@ -36,6 +36,12 @@ color: blue;
 ```
 
 ## prints {"mode":"minify","unusedSymbols":["gone"]}: code
+
+```
+.{color:red}.kept{color:blue}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .{color:red}.kept{color:blue}

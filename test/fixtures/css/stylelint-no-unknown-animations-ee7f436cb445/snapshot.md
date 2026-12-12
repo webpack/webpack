@@ -26,9 +26,8 @@ Stylesheet[0,57]
 ## prints {"mode":"beautify"}: code
 
 ```
-@-webkit-keyframes foo {
-}a {
-animation: foo 2s linear;
+@-webkit-keyframes foo {}a {
+  animation: foo 2s linear;
 }
 ```
 
@@ -36,4 +35,10 @@ animation: foo 2s linear;
 
 ```
 @-webkit-keyframes foo{}a{animation:foo 2s linear}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@-webkit-keyframes foo {} a { animation: foo 2s linear; }
 ```

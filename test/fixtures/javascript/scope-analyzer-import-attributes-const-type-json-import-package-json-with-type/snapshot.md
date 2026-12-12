@@ -28,11 +28,17 @@ Program[0,66] sourceType="module"
 
 ```
 const type = "json";
-import("./package.json", {with: {type: type}});
+import("./package.json", { with: { type: type } });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const type="json";import("./package.json",{with:{type:type}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const type = "json"; import("./package.json", { with: { type } });
 ```

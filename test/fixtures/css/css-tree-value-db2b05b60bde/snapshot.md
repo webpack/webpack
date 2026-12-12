@@ -19,7 +19,7 @@ Stylesheet[0,20]
 
 ```
 a {
-p: expression(')');
+  p: expression(')');
 }
 ```
 
@@ -27,4 +27,10 @@ p: expression(')');
 
 ```
 a{p:expression(")")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:expression(')')}
 ```

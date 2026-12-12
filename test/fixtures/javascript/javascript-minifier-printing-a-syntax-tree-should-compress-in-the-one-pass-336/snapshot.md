@@ -30,9 +30,11 @@ Program[0,38] sourceType="module"
 
 ```
 function f() {
-(function(o) {
-g(o);
-})({h: h});
+  (
+    function(o) {
+      g(o);
+    }
+  )({ h: h });
 }
 ```
 
@@ -46,4 +48,10 @@ function f(){(function(o){g(o)})({h:h})}
 
 ```
 function f(){g({h:h})}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(o){g(o)})({h})}
 ```

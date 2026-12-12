@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-animation-timeline: --foo;
+  animation-timeline: --foo;
 }
 ```
 
@@ -27,4 +27,10 @@ animation-timeline: --foo;
 
 ```
 a{animation-timeline:--foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-timeline: --foo; }
 ```

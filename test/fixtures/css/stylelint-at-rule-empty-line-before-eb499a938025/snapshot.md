@@ -18,7 +18,15 @@ Stylesheet[0,26]
 
 ```
 @supports {
-@media {
+  @media {}
 }
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports {
+
+  @media {}
 }
 ```

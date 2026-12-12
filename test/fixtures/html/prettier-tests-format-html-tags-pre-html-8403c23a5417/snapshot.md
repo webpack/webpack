@@ -7,7 +7,7 @@ open[0,5|1,4] text[5,1219] close[1219,1225|1221,1224] text[1225,1226] open[1226,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,2814]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -196,7 +196,10 @@ ___________________________
     A cow saying, "I'm an expert in my field." The cow is illustrated using preformatted text characters.
   </figcaption>
 </figure>
-<pre data-attr-1="foo" data-attr-2="foo" data-attr-3="foo" data-attr-4="foo" data-attr-5="foo" data-attr-6="foo">     Foo     Bar
+<pre
+  data-attr-1="foo" data-attr-2="foo" data-attr-3="foo" data-attr-4="foo"
+  data-attr-5="foo" data-attr-6="foo"
+>     Foo     Bar
 </pre>
 <div>
   <div>
@@ -344,6 +347,120 @@ ___________________________
 <!-- #15982 -->
 <div>
 <pre>  Content
+</pre>
+</div>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<pre>
+--------------------------------------------------------------------------------
+
+
+                                      *         *       *
+                                     **        **      ***
+                                     **        **       *
+   ****    ***  ****               ********  ********                   ***  ****
+  * ***  *  **** **** *    ***    ********  ********  ***        ***     **** **** *
+ *   ****    **   ****    * ***      **        **      ***      * ***     **   ****
+**    **     **          *   ***     **        **       **     *   ***    **
+**    **     **         **    ***    **        **       **    **    ***   **
+**    **     **         ********     **        **       **    ********    **
+**    **     **         *******      **        **       **    *******     **
+**    **     **         **           **        **       **    **          **
+*******      ***        ****    *    **        **       **    ****    *   ***
+******        ***        *******      **        **      *** *  *******     ***
+**                        *****                          ***    *****
+**
+**
+ **
+
+--------------------------------------------------------------------------------
+</pre>
+<pre>
+
+        Text in a pre element
+
+    is displayed in a fixed-width
+
+   font, and it preserves
+
+   both             spaces and
+
+   line breaks
+
+</pre>
+<pre>     Foo     Bar     </pre>
+<pre>
+     Foo     Bar
+</pre>
+<pre>Foo     Bar
+</pre>
+<pre>
+     Foo     Bar</pre>
+<figure role="img" aria-labelledby="cow-caption">
+  <pre>
+___________________________
+< I'm an expert in my field. >
+---------------------------
+     \   ^__^
+      \  (oo)\_______
+         (__)\       )\/\
+             ||----w |
+             ||     ||
+___________________________
+  </pre>
+  <figcaption id="cow-caption">
+    A cow saying, "I'm an expert in my field." The cow is illustrated using preformatted text characters.
+  </figcaption>
+</figure>
+<pre data-attr-1="foo" data-attr-2="foo" data-attr-3="foo" data-attr-4="foo" data-attr-5="foo" data-attr-6="foo">
+     Foo     Bar
+</pre>
+<div>
+  <div>
+    <div>
+      <div>
+        <pre>
+          ______
+          STRING
+          ______
+        </pre>
+      </div>
+    </div>
+  </div>
+</div>
+<pre></pre>
+
+<pre><code #foo></code></pre>
+
+<details>
+  <pre><!--Comments-->
+  </pre></details>
+
+<details><pre>
+  <!--Comments-->
+</pre>
+</details>
+
+<!-- #6028 -->
+<pre><br></pre>
+<PRE><HR></PRE>
+<pre><br/></pre>
+<PRE><HR/></PRE>
+<pre><br /></pre>
+<PRE><HR /></PRE>
+<pre><span></span></pre>
+<PRE><DIV></DIV></PRE>
+<pre><br/>long long long text long long long text long long long text long long long text <br></pre>
+<pre><br>long long long text long long long text long long long text long long long text <BR/></pre>
+
+<!-- #15982 -->
+<div>
+<pre>
+  Content
 </pre>
 </div>
 

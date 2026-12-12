@@ -57,12 +57,14 @@ Program[0,332] sourceType="module"
 
 ```
 class A {
-foobar=1 + 2;
+  foobar=1 + 2;
 }
 class B {
-someInstanceProperty=this.props.foofoofoofoofoofoo && this.props.barbarbarbar;
-someInstanceProperty2={foo: this.props.foofoofoofoofoofoo && this.props.barbarbarbar};
-someInstanceProperty3="foo";
+  someInstanceProperty=this.props.foofoofoofoofoofoo && this.props.barbarbarbar;
+  someInstanceProperty2={
+    foo: this.props.foofoofoofoofoofoo && this.props.barbarbarbar
+  };
+  someInstanceProperty3="foo";
 }
 ```
 
@@ -70,4 +72,28 @@ someInstanceProperty3="foo";
 
 ```
 class A{foobar=1+2}class B{someInstanceProperty=this.props.foofoofoofoofoofoo&&this.props.barbarbarbar;someInstanceProperty2={foo:this.props.foofoofoofoofoofoo&&this.props.barbarbarbar};someInstanceProperty3="foo"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  foobar =
+    // comment to break
+    1 +
+    // comment to break again
+    2;
+}
+
+class B {
+  someInstanceProperty = this.props.foofoofoofoofoofoo &&
+    this.props.barbarbarbar;
+  
+  someInstanceProperty2 = { foo: this.props.foofoofoofoofoofoo &&
+    this.props.barbarbarbar };
+  
+    someInstanceProperty3 =
+  "foo";
+}
+
 ```

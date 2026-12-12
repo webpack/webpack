@@ -20,7 +20,7 @@ Stylesheet[0,8]
 
 ```
 a b {
-c: d;
+  c: d;
 }
 ```
 
@@ -39,6 +39,12 @@ Ident[6,7]
 ```
 
 ## prints {"mode":"minify","skip":{"selectorPrelude":true,"atRulePrelude":true},"visit":{"types":["Ident"],"exit":false}}: code
+
+```
+a b{c:d}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a b{c:d}

@@ -24,7 +24,7 @@ error[5,6]:eof-in-escape
 
 ```
 a {
-b: c�;
+  b: c�;
 }
 ```
 
@@ -32,4 +32,10 @@ b: c�;
 
 ```
 a{b:c�}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c\
 ```

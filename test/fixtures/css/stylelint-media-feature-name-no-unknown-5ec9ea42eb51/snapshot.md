@@ -21,6 +21,11 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-grid: 1) {
-}
+@media (min-grid: 1) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-grid: 1) { }
 ```

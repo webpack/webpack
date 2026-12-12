@@ -7,7 +7,7 @@ open[0,10|1,9] text[10,12] end=12
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,12]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -25,4 +25,11 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[12,12]:expected-named-c
 
 ```
 <textarea>y</textarea>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<textarea>
+y
 ```

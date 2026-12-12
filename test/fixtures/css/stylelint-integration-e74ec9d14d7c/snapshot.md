@@ -24,13 +24,18 @@ Stylesheet[0,29]
 
 ```
 .foo {
-color: pink;
-}.bar {
-}
+  color: pink;
+}.bar {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 .foo{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { color: pink; } .bar {}
 ```

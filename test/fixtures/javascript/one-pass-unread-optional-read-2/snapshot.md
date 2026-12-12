@@ -86,15 +86,22 @@ Program[0,318] sourceType="module"
 
 ```
 var log = [];
-Object.defineProperty(Object.prototype, "inherited", {configurable: true, get: function() {
-log.push("inherited getter");
-}});
+Object.defineProperty(
+  Object.prototype,
+  "inherited",
+  {
+    configurable: true,
+    get: function() {
+      log.push("inherited getter");
+    }
+  }
+);
 function make(value) {
-log.push("make");
-return value;
+  log.push("make");
+  return value;
 }
 make({})?.inherited;
-({a: make(1)})?.inherited;
+({ a: make(1) })?.inherited;
 delete Object.prototype.inherited;
 console.log(log.join());
 ```
@@ -115,4 +122,25 @@ var log=[];Object.defineProperty(Object.prototype,"inherited",{configurable:!0,g
 
 ```
 var log=[];Object.defineProperty(Object.prototype,"inherited",{configurable:!0,get:function(){log.push("inherited getter")}});function make(value){return log.push("make"),value}make({})?.inherited,{a:make(1)}.inherited,delete Object.prototype.inherited,console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+Object.defineProperty(Object.prototype, "inherited", {
+	configurable: true,
+	get: function () {
+		log.push("inherited getter");
+	}
+});
+function make(value) {
+	log.push("make");
+	return value;
+}
+make({})?.inherited;
+({ a: make(1) })?.inherited;
+delete Object.prototype.inherited;
+console.log(log.join());
+
 ```

@@ -24,7 +24,7 @@ Stylesheet[0,37]
 
 ```
 .a::placeholder:fullscreen {
-color: red;
+  color: red;
 }
 ```
 
@@ -35,6 +35,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 40","firefox 40"]}}: code
+
+```
+.a::placeholder:fullscreen{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a::placeholder:fullscreen{color:red}

@@ -22,7 +22,7 @@ Stylesheet[0,46]
 
 ```
 a {
-font-family: "Apple Color Emoji", emoji;
+  font-family: "Apple Color Emoji", emoji;
 }
 ```
 
@@ -30,4 +30,10 @@ font-family: "Apple Color Emoji", emoji;
 
 ```
 a{font-family:Apple Color Emoji,emoji}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Apple Color Emoji", emoji; }
 ```

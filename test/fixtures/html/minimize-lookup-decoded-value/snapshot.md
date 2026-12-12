@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,23] attr[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,410]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[16,339] name="head" name[17,21] content[22,339] startTag[16,22]
@@ -36,9 +36,14 @@ Document[0,0]
 
 ```
 <!DOCTYPE html><head>
-<meta name="&#x76;&#x69;&#x65;&#x77;&#x70;&#x6f;&#x72;&#x74;" content="width=device-width, initial-scale=1">
+<meta
+  name="&#x76;&#x69;&#x65;&#x77;&#x70;&#x6f;&#x72;&#x74;"
+  content="width=device-width, initial-scale=1"
+>
 <style type="&#x74;&#x65;&#x78;&#x74;&#x2f;&#x63;&#x73;&#x73;">a{color:red}</style>
-<script type="&#x74;&#x65;&#x78;&#x74;&#x2f;&#x6a;&#x61;&#x76;&#x61;&#x73;&#x63;&#x72;&#x69;&#x70;&#x74;">var a=1</script>
+<script
+  type="&#x74;&#x65;&#x78;&#x74;&#x2f;&#x6a;&#x61;&#x76;&#x61;&#x73;&#x63;&#x72;&#x69;&#x70;&#x74;"
+>var a=1</script>
 </head>
 <body>
 <input type="&#x74;&#x65;&#x78;&#x74;">
@@ -65,4 +70,20 @@ Document[0,0]
 
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<head>
+<meta name="&#x76;&#x69;&#x65;&#x77;&#x70;&#x6f;&#x72;&#x74;" content="width=device-width, initial-scale=1">
+<style type="&#x74;&#x65;&#x78;&#x74;&#x2f;&#x63;&#x73;&#x73;">a{color:red}</style>
+<script type="&#x74;&#x65;&#x78;&#x74;&#x2f;&#x6a;&#x61;&#x76;&#x61;&#x73;&#x63;&#x72;&#x69;&#x70;&#x74;">var a=1</script>
+</head>
+<body>
+<input type="&#x74;&#x65;&#x78;&#x74;">
+</body>
+</html>
+
 ```

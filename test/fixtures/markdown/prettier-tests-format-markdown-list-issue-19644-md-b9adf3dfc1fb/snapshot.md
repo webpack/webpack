@@ -23,3 +23,13 @@ Root[0,103]
       second paragraph at six spaces that wraps
       onto another line here.
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- [x] short first line.
+
+      second paragraph at six spaces that wraps
+      onto another line here.
+
+```

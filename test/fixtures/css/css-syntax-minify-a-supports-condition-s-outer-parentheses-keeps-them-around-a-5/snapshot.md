@@ -32,9 +32,9 @@ Stylesheet[0,33]
 
 ```
 @supports ((a:b) x (c:d)) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
@@ -42,4 +42,10 @@ b: c;
 
 ```
 @supports((a:b) x (c:d)){a{b:c}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ((a:b) x (c:d)){a{b:c}}
 ```

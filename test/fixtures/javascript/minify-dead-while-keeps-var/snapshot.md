@@ -23,7 +23,7 @@ Program[0,23] sourceType="module"
 
 ```
 while (false) {
-var x = 1;
+  var x = 1;
 }
 x;
 ```
@@ -38,4 +38,11 @@ while(false){var x=1}x;
 
 ```
 var x;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+while(false){var x=1}x
+
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-container-name: REVERT;
+  container-name: REVERT;
 }
 ```
 
@@ -27,4 +27,10 @@ container-name: REVERT;
 
 ```
 a{container-name:REVERT}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { container-name: REVERT; }
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 ::selection {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,4 +34,10 @@ color: red;
 
 ```
 ::-moz-selection{color:red}::selection{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+::selection{color:red}
 ```

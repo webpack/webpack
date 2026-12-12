@@ -118,7 +118,7 @@ Program[0,303] sourceType="module"
 
 ```
 const a = g(), b = 1;
-const {x, y: [z = 1, ...r]} = a;
+const { x, y: [z = 1, ...r] } = a;
 const c = 1;
 c = 2;
 const d = 1;
@@ -126,7 +126,7 @@ d++;
 const e = 1;
 [e] = [];
 const k = 1;
-({k} = {});
+({ k } = {});
 const m = 1;
 for (m of a) ;
 export const ex = 1;
@@ -146,4 +146,10 @@ const a=g(),b=1;const{x,y:[z=1,...r]}=a;const c=1;c=2;const d=1;d++;const e=1;[e
 
 ```
 const o=g(),{x:c,y:[t=1,...e]}=o,n=1;n=2;const s=1;s++;const r=1;[r]=[];const a=1;({k:a}={});const i=1;for(i of o);export const ex=1;for(let f of o)g(f,c,t,e,1,n,s,r,a,i);for(;;)g();while(/*! t */1)g();while(o)g();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = g(), b = 1; const { x, y: [z = 1, ...r] } = a; const c = 1; c = 2; const d = 1; d++; const e = 1; [e] = []; const k = 1; ({ k } = {}); const m = 1; for (m of a); export const ex = 1; for (const i of a) g(i, x, z, r, b, c, d, e, k, m); while (true) g(); while (/*! t */ true) g(); while (a) g()
 ```

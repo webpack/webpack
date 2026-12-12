@@ -30,11 +30,17 @@ Stylesheet[0,44]
 
 ```
 a {
-color: color-mix(in lch,lch(50% 0 30),red);
+  color: color-mix(in lch,lch(50% 0 30),red);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:color-mix(in lch,lch(50% 0 30),red)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:color-mix(in lch,lch(50% 0 30),red)}

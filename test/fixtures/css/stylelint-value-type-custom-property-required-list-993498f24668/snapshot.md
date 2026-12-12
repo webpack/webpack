@@ -27,8 +27,8 @@ Stylesheet[0,43]
 
 ```
 a {
---foo: 0;
-color: rgb(var(--foo) 0 0);
+  --foo: 0;
+  color: rgb(var(--foo) 0 0);
 }
 ```
 
@@ -36,4 +36,10 @@ color: rgb(var(--foo) 0 0);
 
 ```
 a{--foo:0;color:rgb(var(--foo) 0 0)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 0; color: rgb(var(--foo) 0 0); }
 ```

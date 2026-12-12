@@ -35,3 +35,9 @@ Program[0,22] sourceType="module"
 ```
 !function*(a=f()){}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function*(a=f()){})()
+```

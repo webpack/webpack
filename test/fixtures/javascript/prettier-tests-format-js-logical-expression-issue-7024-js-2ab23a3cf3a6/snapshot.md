@@ -43,11 +43,24 @@ Program[0,185] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const radioSelectedAttr = isAnyValueSelected && node.getAttribute(radioAttr.toLowerCase()) === radioValue || (!isAnyValueSelected && values[a].default === true || a === 0);
+const radioSelectedAttr =
+  isAnyValueSelected &&
+    node.getAttribute(radioAttr.toLowerCase()) === radioValue ||
+  (!isAnyValueSelected && values[a].default === true || a === 0);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const radioSelectedAttr=isAnyValueSelected&&node.getAttribute(radioAttr.toLowerCase())===radioValue||(!isAnyValueSelected&&values[a].default===true||a===0);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const radioSelectedAttr =
+  (isAnyValueSelected &&
+    node.getAttribute(radioAttr.toLowerCase()) === radioValue) ||
+  ((!isAnyValueSelected && values[a].default === true) || a === 0);
+
 ```

@@ -71,6 +71,42 @@ Document[0,943]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  width="18" height="18" viewBox="0 0 18 18" fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+    <g filter="url(#filter0_dust)">
+        <path d="M2 8a7 7 0 1 1 14 0A7 7 0 0 1 2 8z" fill="#fff"/>
+    </g>
+    <path d="M4 8a5 5 0 1 1 10 0A5 5 0 0 1 4 8z" fill="currentColor"/>
+    <defs>
+        <filter
+  id="filter0_dust" x="0" y="0" width="18" height="18"
+  filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"
+>
+            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+            <feColorMatrix
+  in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+/>
+            <feOffset dy="1"/>
+            <feGaussianBlur stdDeviation="1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+            <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+            <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+        </filter>
+    </defs>
+</svg>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
+
+```
+<svg fill="none" height="18" width="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><g filter="url(#filter0_dust)"><path fill="#fff" d="M2 8a7 7 0 1114 0 7 7 0 01-14 0"/></g><path fill="currentColor" d="M4 8a5 5 0 1110 0 5 5 0 01-10 0"/><filter height="18" width="18" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" id="filter0_dust" x="0" y="0"><feFlood result="BackgroundImageFix" flood-opacity="0"/><feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/><feOffset dy="1"/><feGaussianBlur stdDeviation="1"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0"/><feBlend result="effect1_dropShadow" in2="BackgroundImageFix"/><feBlend result="shape" in="SourceGraphic" in2="effect1_dropShadow"/></filter></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
     <g filter="url(#filter0_dust)">
         <path d="M2 8a7 7 0 1 1 14 0A7 7 0 0 1 2 8z" fill="#fff"/>
@@ -90,8 +126,25 @@ Document[0,943]
 </svg>
 ```
 
-## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
+## prints {"mode":"copy"}: code
 
 ```
-<svg fill="none" height="18" width="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"><g filter="url(#filter0_dust)"><path fill="#fff" d="M2 8a7 7 0 1114 0 7 7 0 01-14 0"/></g><path fill="currentColor" d="M4 8a5 5 0 1110 0 5 5 0 01-10 0"/><filter height="18" width="18" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" id="filter0_dust" x="0" y="0"><feFlood result="BackgroundImageFix" flood-opacity="0"/><feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/><feOffset dy="1"/><feGaussianBlur stdDeviation="1"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .2 0"/><feBlend result="effect1_dropShadow" in2="BackgroundImageFix"/><feBlend result="shape" in="SourceGraphic" in2="effect1_dropShadow"/></filter></svg>
+<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g filter="url(#filter0_dust)">
+        <path d="M2 8a7 7 0 1 1 14 0A7 7 0 0 1 2 8z" fill="#fff"/>
+    </g>
+    <path d="M4 8a5 5 0 1 1 10 0A5 5 0 0 1 4 8z" fill="currentColor"/>
+    <defs>
+        <filter id="filter0_dust" x="0" y="0" width="18" height="18" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+            <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/>
+            <feOffset dy="1"/>
+            <feGaussianBlur stdDeviation="1"/>
+            <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.2 0"/>
+            <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+            <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+        </filter>
+    </defs>
+</svg>
+
 ```

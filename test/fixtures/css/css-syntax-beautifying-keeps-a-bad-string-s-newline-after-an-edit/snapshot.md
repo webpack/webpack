@@ -28,10 +28,10 @@ warning[20,21]:newline-in-string
 
 ```
 a {
-color: red;
---x: "abc
+  color: red;
+  --x: "abc
 ;
-b: c;
+  b: c;
 }
 ```
 
@@ -46,10 +46,10 @@ a{color:red;--x:"abc
 
 ```
 a {
-color: blue;
---x: "abc
+  color: blue;
+  --x: "abc
 ;
-b: c;
+  b: c;
 }
 ```
 
@@ -63,4 +63,12 @@ Declaration[12,21] name="--x"
 /Declaration
 Declaration[22,25] name="b"
 /Declaration
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;--x:"abc
+;b:c}
+
 ```

@@ -55,16 +55,16 @@ Program[0,187] sourceType="module"
 
 ```
 function a() {
-const [unused, used] = g();
-return used;
+  const [unused, used] = g();
+  return used;
 }
 function b() {
-const [unused, used] = [ 1, f() ];
-return used;
+  const [unused, used] = [1, f()];
+  return used;
 }
 function c() {
-const [unused, , used] = [ 1, 2, 3 ];
-return used;
+  const [unused, , used] = [1, 2, 3];
+  return used;
 }
 ```
 
@@ -78,4 +78,13 @@ function a(){const[unused,used]=g();return used}function b(){const[unused,used]=
 
 ```
 function a(){let[u,n]=g();return n}function b(){let[,n]=[1,f()];return n}function c(){let[,,n]=[1,2,3];return n}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() { const [unused, used] = g(); return used; }
+function b() { const [unused, used] = [1, f()]; return used; }
+function c() { const [unused, , used] = [1, 2, 3]; return used; }
+
 ```

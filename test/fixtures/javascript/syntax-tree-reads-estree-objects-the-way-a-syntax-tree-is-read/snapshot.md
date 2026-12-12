@@ -23,7 +23,7 @@ Program[0,30] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ , a, "b" ];
+x = [, a, "b"];
 async () => {};
 ```
 
@@ -31,4 +31,10 @@ async () => {};
 
 ```
 x=[,a,"b"];async()=>{};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = [, a, 'b']; async () => {}
 ```

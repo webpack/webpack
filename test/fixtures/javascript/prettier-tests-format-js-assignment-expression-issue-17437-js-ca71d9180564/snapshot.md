@@ -19,11 +19,21 @@ Program[0,89] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-didScheduleRenderPhaseUpdateDuringThisPassFoo = didScheduleRenderPhaseUpdate = true;
+didScheduleRenderPhaseUpdateDuringThisPassFoo =
+  didScheduleRenderPhaseUpdate = true;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 didScheduleRenderPhaseUpdateDuringThisPassFoo=didScheduleRenderPhaseUpdate=true;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+didScheduleRenderPhaseUpdateDuringThisPassFoo =
+didScheduleRenderPhaseUpdate
+     = true
+
 ```

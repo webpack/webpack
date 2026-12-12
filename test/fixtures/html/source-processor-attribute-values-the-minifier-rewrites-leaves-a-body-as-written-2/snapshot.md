@@ -7,7 +7,7 @@ attr[3,8|10,15|9,10|15,16]' open[0,17|1,2] text[17,18] open[18,24|19,22|22,23]/ 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,24]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -36,6 +36,12 @@ warning[0,17]:expected-doctype-but-got-start-tag
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":{"fixture":"noAnswer"}}: code
+
+```
+<p style='a : b'>x<svg/>
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 <p style='a : b'>x<svg/>

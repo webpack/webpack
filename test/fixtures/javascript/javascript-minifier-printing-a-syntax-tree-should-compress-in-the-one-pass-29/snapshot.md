@@ -34,9 +34,9 @@ Program[0,61] sourceType="module"
 
 ```
 function h(e) {
-const s = e;
-arguments[0] = 2;
-return s;
+  const s = e;
+  arguments[0] = 2;
+  return s;
 }
 h(1);
 ```
@@ -51,4 +51,10 @@ function h(e){const s=e;arguments[0]=2;return s}h(1);
 
 ```
 function h(n){let e=n;return arguments[0]=2,e}h(1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function h(e){ const s = e; arguments[0] = 2; return s } h(1)
 ```

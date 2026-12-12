@@ -146,26 +146,33 @@ Program[0,492] sourceType="module"
 
 ```
 var seen = [];
-(function() {
-for (var key in make({a: 1, b: 2})) seen.push(key);
-function make(object) {
-seen.push("made");
-return object;
-}
-})();
-(function() {
-var twice = function(list) {
-return list.concat(list);
-};
-for (var i = 0, list = twice([ 1 ]); i < list.length; i++) seen.push(list[i]);
-})();
-(function() {
-function f() {}
-for (var j = 0; j < 2; j++) {
-for (var item of [ f ]) seen.push(item);
-}
-console.log(seen.slice(0, 5).join(), seen[5] === seen[6]);
-})();
+(
+  function() {
+    for (var key in make({ a: 1, b: 2 })) seen.push(key);
+    function make(object) {
+      seen.push("made");
+      return object;
+    }
+  }
+)();
+(
+  function() {
+    var twice =
+      function(list) {
+        return list.concat(list);
+      };
+    for (var i = 0, list = twice([1]); i < list.length; i++) seen.push(list[i]);
+  }
+)();
+(
+  function() {
+    function f() {}
+    for (var j = 0; j < 2; j++) {
+      for (var item of [f]) seen.push(item);
+    }
+    console.log(seen.slice(0, 5).join(), seen[5] === seen[6]);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -184,4 +191,31 @@ var seen=[];for(var key in seen.push("made"),{a:1,b:2})seen.push(key);for(var i=
 
 ```
 var seen=[];!function(){for(var key in seen.push("made"),{a:1,b:2})seen.push(key)}(),function(){for(var i=0,list=function(list){return list.concat(list)}([1]);i<list.length;i++)seen.push(list[i])}(),function(){function f(){}for(var j=0;j<2;j++)for(var item of[f])seen.push(item);console.log(seen.slice(0,5).join(),seen[5]===seen[6])}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var seen = [];
+(function () {
+	for (var key in make({ a: 1, b: 2 })) seen.push(key);
+	function make(object) {
+		seen.push("made");
+		return object;
+	}
+})();
+(function () {
+	var twice = function (list) {
+		return list.concat(list);
+	};
+	for (var i = 0, list = twice([1]); i < list.length; i++) seen.push(list[i]);
+})();
+(function () {
+	function f() {}
+	for (var j = 0; j < 2; j++) {
+		for (var item of [f]) seen.push(item);
+	}
+	console.log(seen.slice(0, 5).join(), seen[5] === seen[6]);
+})();
+
 ```

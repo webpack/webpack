@@ -21,12 +21,18 @@ error[38,38]:eof-in-qualified-rule
 ## prints {"mode":"beautify"}: code
 
 ```
-@my-custom-rule {
-}
+@my-custom-rule {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @my-custom-rule{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@my-custom-rule {};
+@import 'foo.css';
 ```

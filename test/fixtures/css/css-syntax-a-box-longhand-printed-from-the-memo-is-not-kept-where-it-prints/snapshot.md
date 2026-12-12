@@ -24,11 +24,11 @@ Stylesheet[0,49]
 
 ```
 a {
-margin-top: ;
-color: red;
+  margin-top: ;
+  color: red;
 }b {
-margin-top: ;
-color: blue;
+  margin-top: ;
+  color: blue;
 }
 ```
 
@@ -36,4 +36,10 @@ color: blue;
 
 ```
 a{color:red}b{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin-top:;color:red}b{margin-top:;color:blue}
 ```

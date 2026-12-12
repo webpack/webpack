@@ -28,12 +28,12 @@ Stylesheet[0,96]
 
 ```
 @-moz-keyframes name {
-from {
-top: 10px;
-}
-to {
-top: 20px;
-}
+  from {
+    top: 10px;
+  }
+  to {
+    top: 20px;
+  }
 }
 ```
 
@@ -41,4 +41,15 @@ top: 20px;
 
 ```
 @-moz-keyframes name{0%{top:10px}to{top:20px}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @-moz-keyframes name {
+        from { top: 10px; }
+        to { top: 20px; }
+      }
+    
 ```

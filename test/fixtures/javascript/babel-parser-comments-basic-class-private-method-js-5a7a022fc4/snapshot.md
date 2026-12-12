@@ -21,13 +21,23 @@ Program[0,116] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-#f(a) {}
-});
+(
+  class {
+    #f(a) {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (class{#f(a){}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(/* 1 */ class /* 2 */ { /* 3 */ #f /* 4 */ (/* 5 */ a /* 6 */, /* 7 */) /* 8 */ { /* 9 */ } /* 10 */ } /* 11 */);
+
+
 ```

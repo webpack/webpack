@@ -20,7 +20,7 @@ Program[0,19] sourceType="module"
 
 ```
 class C {
-x=y;
+  x=y;
 }
 ```
 
@@ -28,4 +28,11 @@ x=y;
 
 ```
 class C{x=y}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { x = y; }
+
 ```

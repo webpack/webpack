@@ -26,8 +26,8 @@ Stylesheet[0,58]
 
 ```
 a {
-animation: x .8s infinite alternate;
-animation-delay: -.2s;
+  animation: x .8s infinite alternate;
+  animation-delay: -.2s;
 }
 ```
 
@@ -35,4 +35,10 @@ animation-delay: -.2s;
 
 ```
 a{animation:x.8s infinite alternate -.2s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x .8s infinite alternate;animation-delay:-.2s}
 ```

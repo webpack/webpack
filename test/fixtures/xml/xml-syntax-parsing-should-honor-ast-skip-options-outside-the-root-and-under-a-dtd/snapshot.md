@@ -43,3 +43,12 @@ Document[0,65]
     childNodes[1]: Comment[45,55] value=" c "
     childNodes[2]: Element[55,59] name="e" selfClosing name[56,57] content[59,59] startTag[55,59]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0"?>
+<r>a<style>b{}</style>
+<!-- c --><e/>d</r>
+
+```

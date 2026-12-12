@@ -97,22 +97,22 @@ Program[0,244] sourceType="module"
 
 ```
 for (;;) if (x) break; else y();
-for (;a; ) {
-if (x) break; else y();
-z();
+for (;a;) {
+  if (x) break; else y();
+  z();
 }
 for (;;) if (!x) y(); else break;
-for (;a; ) if (x || w) {
-y();
-q();
+for (;a;) if (x || w) {
+  y();
+  q();
 } else break;
-for (;a || b; ) if (c, d) y(); else break;
+for (;a || b;) if (c, d) y(); else break;
 for (;;) if (x) {
-let q = g();
-y(q, q);
+  let q = g();
+  y(q, q);
 } else break;
 if (a) {
-for (;;) if (x) break; else if (y) z();
+  for (;;) if (x) break; else if (y) z();
 } else w();
 ```
 
@@ -126,4 +126,10 @@ for(;;)if(x)break;else y();for(;a;){if(x)break;else y();z()}for(;;)if(!x)y();els
 
 ```
 for(;!x;)y();for(;a&&!x;)y(),z();for(;!x;)y();for(;a&&(x||w);)y(),q();for(;(a||b)&&(c,d);)y();for(;x;){let q=g();y(q,q)}if(a){for(;!x;)if(y)z()}else w();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;;)if(x)break;else y();for(;a;){if(x)break;else y();z()}for(;;)if(!x)y();else break;for(;a;)if(x||w){y();q()}else break;for(;a||b;)if(c,d)y();else break;for(;;)if(x){let q=g();y(q,q)}else break;if(a){for(;;)if(x)break;else if(y)z()}else w()
 ```

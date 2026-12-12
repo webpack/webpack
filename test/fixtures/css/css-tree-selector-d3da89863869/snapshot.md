@@ -19,11 +19,17 @@ Stylesheet[0,18]
 
 ```
 :before {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:before{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :before{color:red}

@@ -26,7 +26,7 @@ Stylesheet[0,33]
 
 ```
 a {
-color: hsl(calc(360/7) 50% 50%);
+  color: hsl(calc(360/7) 50% 50%);
 }
 ```
 
@@ -34,4 +34,10 @@ color: hsl(calc(360/7) 50% 50%);
 
 ```
 a{color:#bfad40}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:hsl(calc(360/7) 50% 50%)}
 ```

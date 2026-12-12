@@ -30,12 +30,12 @@ Program[0,54] sourceType="module"
 
 ```
 class Foo {
-x;
-y;
+  x;
+  y;
 }
 class Foo2 {
-p;
-[m]() {}
+  p;
+  [m]() {}
 }
 ```
 
@@ -43,4 +43,19 @@ p;
 
 ```
 class Foo{x;y}class Foo2{p;[m](){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  x
+  y
+}
+
+class Foo2 {
+  p
+  [m] () {}
+}
+
 ```

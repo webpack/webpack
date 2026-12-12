@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 a {
-background-repeat: repeat repeat;
+  background-repeat: repeat repeat;
 }
 ```
 
@@ -28,4 +28,10 @@ background-repeat: repeat repeat;
 
 ```
 a{background-repeat:repeat}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-repeat:repeat repeat}
 ```

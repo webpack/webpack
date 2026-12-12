@@ -69,15 +69,17 @@ Program[0,148] sourceType="module"
 ```
 var log = [];
 function b() {
-log.push("b");
+  log.push("b");
 }
 function c() {
-log.push("c");
+  log.push("c");
 }
 function g(a) {
-(function() {
-if (a) return;
-})();
+  (
+    function() {
+      if (a) return;
+    }
+  )();
 }
 g(0);
 g(1);
@@ -95,4 +97,10 @@ var log=[];function b(){log.push("b")}function c(){log.push("c")}function g(a){(
 
 ```
 var log=[];function b(){log.push("b")}function c(){log.push("c")}function g(n){}g(),g(),g(),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log=[];function b(){log.push('b')}function c(){log.push('c')}function g(a){(function(){if(a)return})()}g(0);g(1);g(null);console.log(log.join())
 ```

@@ -21,11 +21,17 @@ Stylesheet[0,19]
 
 ```
 a {
-x: round(4px,2px);
+  x: round(4px,2px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:round(4px,2px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:round(4px,2px)}

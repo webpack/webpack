@@ -26,9 +26,9 @@ warning[17,18]:unexpected-right-curly-bracket
 
 ```
 a {
-color: red;
+  color: red;
 }a {
-top;
+  top;
 }
 ```
 
@@ -36,4 +36,10 @@ top;
 
 ```
 a{color:red;top}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red}a{top}
 ```

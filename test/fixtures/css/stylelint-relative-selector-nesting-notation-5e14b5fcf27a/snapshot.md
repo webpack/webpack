@@ -31,9 +31,18 @@ Stylesheet[0,33]
 
 ```
 .a {
-& .foo {
-& > #bar {
+  & .foo {
+    & > #bar {}
+  }
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a {
+	& .foo {
+		& > #bar {}
+	}
 }
 ```

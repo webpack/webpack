@@ -47,15 +47,15 @@ Stylesheet[0,109]
 
 ```
 .p {
-.a::-moz-placeholder,.b::-moz-placeholder {
-opacity: 1;
-}
-.a::placeholder {
-color: red;
-}
-.b::placeholder {
-color: blue;
-}
+  .a::-moz-placeholder,.b::-moz-placeholder {
+    opacity: 1;
+  }
+  .a::placeholder {
+    color: red;
+  }
+  .b::placeholder {
+    color: blue;
+  }
 }
 ```
 
@@ -69,4 +69,10 @@ color: blue;
 
 ```
 .p{.a::placeholder{color:red}.b::placeholder{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a::-moz-placeholder,.b::-moz-placeholder{opacity:1}.a::placeholder{color:red}.b::placeholder{color:blue}}
 ```

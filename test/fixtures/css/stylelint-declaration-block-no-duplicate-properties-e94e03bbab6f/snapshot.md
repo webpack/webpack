@@ -21,8 +21,8 @@ Stylesheet[0,41]
 
 ```
 p {
-image: url(#foo);
-image: url(#bar);
+  image: url(#foo);
+  image: url(#bar);
 }
 ```
 
@@ -30,4 +30,10 @@ image: url(#bar);
 
 ```
 p{image:url(#foo);image:url(#bar)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p { image: url(#foo); image: url(#bar); }
 ```

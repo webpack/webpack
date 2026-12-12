@@ -21,7 +21,7 @@ Stylesheet[0,37]
 
 ```
 h1 {
-string-set: Chapter content();
+  string-set: Chapter content();
 }
 ```
 
@@ -29,4 +29,10 @@ string-set: Chapter content();
 
 ```
 h1{string-set:Chapter content()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h1 { string-set: Chapter content(); }
 ```

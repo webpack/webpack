@@ -38,15 +38,15 @@ Program[0,94] sourceType="module"
 
 ```
 function f() {
-try {
-i();
-} catch (e) {
-return 1;
-}
-var s = () => {};
-function i() {
-s();
-}
+  try {
+    i();
+  } catch (e) {
+    return 1;
+  }
+  var s = () => {};
+  function i() {
+    s();
+  }
 }
 ```
 
@@ -60,4 +60,10 @@ function f(){try{i()}catch(e){return 1}var s=()=>{};function i(){s()}}
 
 ```
 function f(){try{s()}catch(e){return 1}var s=()=>{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){try{i()}catch(e){return 1}/*#__NO_SIDE_EFFECTS__*/var s=()=>{};function i(){s()}}
 ```

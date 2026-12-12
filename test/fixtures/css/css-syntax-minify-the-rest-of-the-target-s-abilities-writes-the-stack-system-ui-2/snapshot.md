@@ -18,7 +18,7 @@ Stylesheet[0,16]
 
 ```
 a {
---x: system-ui;
+  --x: system-ui;
 }
 ```
 
@@ -29,6 +29,12 @@ a{--x:system-ui}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
+
+```
+a{--x:system-ui}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:system-ui}

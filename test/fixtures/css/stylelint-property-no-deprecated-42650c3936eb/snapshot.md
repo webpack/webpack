@@ -29,7 +29,7 @@ Stylesheet[0,43]
 
 ```
 a {
-clip: rect(0, 0, 0, 0);
+  clip: rect(0, 0, 0, 0);
 }
 ```
 
@@ -37,4 +37,10 @@ clip: rect(0, 0, 0, 0);
 
 ```
 a{clip:rect(0,0,0,0)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { /* comment */ clip: rect(0, 0, 0, 0); }
 ```

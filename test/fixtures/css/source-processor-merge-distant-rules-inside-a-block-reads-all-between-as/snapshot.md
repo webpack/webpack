@@ -36,17 +36,17 @@ Stylesheet[0,107]
 
 ```
 @media screen {
-.aaaaaaaa {
-color: red;
-background: blue;
-}
-.bbbbbbbb {
-all: unset;
-}
-.cccccccc {
-color: red;
-background: blue;
-}
+  .aaaaaaaa {
+    color: red;
+    background: blue;
+  }
+  .bbbbbbbb {
+    all: unset;
+  }
+  .cccccccc {
+    color: red;
+    background: blue;
+  }
 }
 ```
 
@@ -57,6 +57,12 @@ background: blue;
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+@media screen{.aaaaaaaa{color:red;background:blue}.bbbbbbbb{all:unset}.cccccccc{color:red;background:blue}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media screen{.aaaaaaaa{color:red;background:blue}.bbbbbbbb{all:unset}.cccccccc{color:red;background:blue}}

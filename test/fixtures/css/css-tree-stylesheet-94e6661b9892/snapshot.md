@@ -39,11 +39,17 @@ Stylesheet[0,52]
 
 ```
 .a {
---x: (;color:green;}.b{color:red;--y:);width:10px});
+  --x: (;color:green;}.b{color:red;--y:);width:10px});
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{--x:(;color:green;}.b{color:red;--y:);width:10px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{--x:(;color:green;}.b{color:red;--y:);width:10px}

@@ -22,7 +22,7 @@ Stylesheet[0,23]
 
 ```
 a, :--foobar {
-color: red;
+  color: red;
 }
 ```
 
@@ -30,4 +30,10 @@ color: red;
 
 ```
 :--foobar,a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a, :--foobar{color:red}
 ```

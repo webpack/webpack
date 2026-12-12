@@ -29,3 +29,11 @@ reader = getReader();
 ```
 using;reader=getReader();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+using
+reader = getReader()
+
+```

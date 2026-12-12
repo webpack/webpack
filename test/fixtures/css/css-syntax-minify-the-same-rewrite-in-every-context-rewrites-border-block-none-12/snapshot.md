@@ -21,9 +21,9 @@ Stylesheet[0,35]
 
 ```
 @keyframes k {
-0% {
-border-block: none;
-}
+  0% {
+    border-block: none;
+  }
 }
 ```
 
@@ -34,6 +34,12 @@ border-block: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@keyframes k{0%{border-block:none}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes k{0%{border-block:none}}

@@ -107,25 +107,28 @@ Program[0,222] sourceType="module"
 
 ```
 function f(d, c) {
-if (c) {
-d(1, "a");
-} else {
-d(2, "a");
-}
-if (c) d(1); else d(2);
-if (c) g(1); else g(2);
-if (h()) d(1); else d(2);
-if (c) d(1, 1); else d(2, 2);
+  if (c) {
+    d(1, "a");
+  } else {
+    d(2, "a");
+  }
+  if (c) d(1); else d(2);
+  if (c) g(1); else g(2);
+  if (h()) d(1); else d(2);
+  if (c) d(1, 1); else d(2, 2);
 }
 function g(v) {
-console.log("g", v);
+  console.log("g", v);
 }
 function h() {
-return 0;
+  return 0;
 }
-f(function(v, w) {
-console.log(v, w);
-}, 1);
+f(
+  function(v, w) {
+    console.log(v, w);
+  },
+  1
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -138,4 +141,10 @@ function f(d,c){if(c){d(1,"a")}else{d(2,"a")}if(c)d(1);else d(2);if(c)g(1);else 
 
 ```
 function f(d,c){d(c?1:2,"a"),d(c?1:2),g(c?1:2),h()?d(1):d(2),c?d(1,1):d(2,2)}function g(v){console.log("g",v)}function h(){return 0}f(function(v,w){console.log(v,w)},1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(d,c){if(c){d(1,"a")}else{d(2,"a")}if(c)d(1);else d(2);if(c)g(1);else g(2);if(h())d(1);else d(2);if(c)d(1,1);else d(2,2)}function g(v){console.log("g",v)}function h(){return 0}f(function(v,w){console.log(v,w)},1)
 ```

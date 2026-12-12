@@ -28,15 +28,21 @@ Stylesheet[0,43]
 
 ```
 a {
-grid-row: 2/4;
-b {
-color: red;
-}
-grid-column: 1/3;
+  grid-row: 2/4;
+  b {
+    color: red;
+  }
+  grid-column: 1/3;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-row:2/4;b{color:red}grid-column:1/3}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-row:2/4;b{color:red}grid-column:1/3}

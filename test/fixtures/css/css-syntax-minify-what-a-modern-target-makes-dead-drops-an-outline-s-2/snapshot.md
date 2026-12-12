@@ -22,7 +22,7 @@ Stylesheet[0,33]
 
 ```
 a {
-outline: 2px solid currentColor;
+  outline: 2px solid currentColor;
 }
 ```
 
@@ -42,4 +42,10 @@ a{outline:2px solid}
 
 ```
 a{outline:2px solid currentcolor}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{outline:2px solid currentColor}
 ```

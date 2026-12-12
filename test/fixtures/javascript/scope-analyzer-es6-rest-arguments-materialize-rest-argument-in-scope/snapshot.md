@@ -21,7 +21,7 @@ Program[0,54] sourceType="module"
 
 ```
 function foo(...bar) {
-return bar;
+  return bar;
 }
 ```
 
@@ -29,4 +29,14 @@ return bar;
 
 ```
 function foo(...bar){return bar}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				function foo(...bar) {
+					return bar;
+				}
+			
 ```

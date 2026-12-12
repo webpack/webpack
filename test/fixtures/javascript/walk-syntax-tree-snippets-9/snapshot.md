@@ -47,8 +47,8 @@ Program[0,79] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var {p, q: [r]} = a, s = (b, c);
-let {t = 1, ...u} = x;
+var { p, q: [r] } = a, s = (b, c);
+let { t = 1, ...u } = x;
 const [v, , w] = b;
 ```
 
@@ -56,4 +56,10 @@ const [v, , w] = b;
 
 ```
 var{p,q:[r]}=a,s=(b,c);let{t=1,...u}=x;const[v,,w]=b;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var { p, q: [r] } = a, s = (b, c); let { t = 1, ...u } = x; const [v, , w] = b;
 ```

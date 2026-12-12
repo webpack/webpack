@@ -29,6 +29,5 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (color: purple) and (hover: pointer) {
-}
+@media (color: purple) and (hover: pointer) {}
 ```

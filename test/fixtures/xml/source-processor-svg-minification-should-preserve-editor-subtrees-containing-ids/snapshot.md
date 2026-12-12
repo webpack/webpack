@@ -27,5 +27,20 @@ Document[0,216]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:e="http://www.inkscape.org/namespaces/inkscape"
+><e:view><g><path id="p"/></g></e:view><metadata xml:id="record">keep</metadata><e:view>drop</e:view><use href="#p"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><e:view><g><path id="p"/></g></e:view><metadata xml:id="record">keep</metadata><e:view>drop</e:view><use href="#p"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><e:view><g><path id="p"/></g></e:view><metadata xml:id="record">keep</metadata><e:view>drop</e:view><use href="#p"/></svg>
 ```

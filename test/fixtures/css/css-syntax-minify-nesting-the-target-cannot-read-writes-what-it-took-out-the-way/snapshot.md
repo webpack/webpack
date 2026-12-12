@@ -20,11 +20,17 @@ Stylesheet[0,22]
 
 ```
 a:autofill {
-color: blue;
+  color: blue;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a:autofill{color:blue}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:autofill{color:blue}

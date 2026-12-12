@@ -23,7 +23,7 @@ Stylesheet[0,19]
 
 ```
 a {
-p: calc(2 * 1dpi);
+  p: calc(2 * 1dpi);
 }
 ```
 
@@ -31,4 +31,10 @@ p: calc(2 * 1dpi);
 
 ```
 a{p:2dpi}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:calc(2 * 1dpi)}
 ```

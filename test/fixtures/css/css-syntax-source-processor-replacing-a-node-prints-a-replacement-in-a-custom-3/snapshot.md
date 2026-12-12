@@ -25,8 +25,8 @@ Stylesheet[0,18]
 
 ```
 a {
---x: a, b c;
-b: x;
+  --x: a, b c;
+  b: x;
 }
 ```
 
@@ -50,4 +50,10 @@ Whitespace[18,19]
 Whitespace[20,21]
 Whitespace[9,10] !remove
 Whitespace[11,12] !remove
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x: a, b c;b:x}
 ```

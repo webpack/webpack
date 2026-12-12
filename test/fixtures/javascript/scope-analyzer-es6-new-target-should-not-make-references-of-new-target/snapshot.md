@@ -25,9 +25,9 @@ Program[0,70] sourceType="module"
 
 ```
 class A {
-constructor() {
-new.target;
-}
+  constructor() {
+    new.target;
+  }
 }
 ```
 
@@ -35,4 +35,16 @@ new.target;
 
 ```
 class A{constructor(){new.target}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				class A {
+					constructor() {
+						new.target;
+					}
+				}
+			
 ```

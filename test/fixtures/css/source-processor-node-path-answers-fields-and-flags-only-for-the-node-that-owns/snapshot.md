@@ -34,9 +34,9 @@ Stylesheet[0,36]
 
 ```
 a {
-x: y !important;
+  x: y !important;
 }b c d e f g h {
-z: 1;
+  z: 1;
 }
 ```
 
@@ -44,4 +44,10 @@ z: 1;
 
 ```
 a{x:y!important}b c d e f g h{z:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:y !important} b c d e f g h{z:1}
 ```

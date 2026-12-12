@@ -85,22 +85,22 @@ Program[0,256] sourceType="module"
 ```
 var log = [];
 function t(v) {
-log.push(v);
-return v;
+  log.push(v);
+  return v;
 }
 switch (t(1)) {
-case 1:
-log.push("one");
+  case 1:
+  log.push("one");
 }
 log.push("between");
 switch (2) {
-case t(6) || 2:
-log.push("or");
+  case t(6) || 2:
+  log.push("or");
 }
 switch (t(3)) {
-case 3:
-log.push("three");
-break;
+  case 3:
+  log.push("three");
+  break;
 }
 console.log(log.join());
 ```
@@ -121,4 +121,30 @@ var log=[];function t(v){return log.push(v),v}t(1)===1&&log.push("one"),log.push
 
 ```
 var log=[];function t(o){return log.push(o),o}t(1)===1&&log.push("one"),log.push("between"),2===(t(6)||2)&&log.push("or"),t(3)===3&&log.push("three"),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function t(v) {
+	log.push(v);
+	return v;
+}
+switch (t(1)) {
+	case 1:
+		log.push("one");
+}
+log.push("between");
+switch (2) {
+	case t(6) || 2:
+		log.push("or");
+}
+switch (t(3)) {
+	case 3:
+		log.push("three");
+		break;
+}
+console.log(log.join());
+
 ```

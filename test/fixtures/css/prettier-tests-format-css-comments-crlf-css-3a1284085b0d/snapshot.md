@@ -40,12 +40,12 @@ Stylesheet[19,265]
 
 ```
 #header {
-color: red;
+  color: red;
 }@media only screen and (max-width: 600px) {
-body {
-background-color: lightblue;
-color: red;
-}
+  body {
+    background-color: lightblue;
+    color: red;
+  }
 }
 ```
 
@@ -53,4 +53,29 @@ color: red;
 
 ```
 #header{color:red}@media only screen and (width<=600px){body{color:red;background-color:#add8e6}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*
+ * Comment 1
+ */
+#header {
+    /*
+     * Comment 2
+     */
+    color: red;
+}
+
+@media only screen and (max-width: 600px) {
+    /*
+     * Comment 3
+     */
+    body {
+        background-color: lightblue; /* Comment 4 */
+        color: red; /* Comment 5 */
+    }
+}
+
 ```

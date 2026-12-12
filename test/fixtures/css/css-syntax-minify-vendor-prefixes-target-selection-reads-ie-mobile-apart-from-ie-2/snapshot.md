@@ -20,8 +20,8 @@ Stylesheet[0,50]
 
 ```
 a {
--ms-text-size-adjust: 100%;
-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 ```
 
@@ -44,6 +44,12 @@ a{text-size-adjust:100%}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["ie_mob 11"]}}: code
+
+```
+a{-ms-text-size-adjust:100%;text-size-adjust:100%}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{-ms-text-size-adjust:100%;text-size-adjust:100%}

@@ -29,7 +29,7 @@ Stylesheet[0,45]
 
 ```
 a {
-width: calc(abs(10px) + max(5px, 2px));
+  width: calc(abs(10px) + max(5px, 2px));
 }
 ```
 
@@ -37,4 +37,10 @@ width: calc(abs(10px) + max(5px, 2px));
 
 ```
 a{width:15px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: calc(abs(10px) + max(5px, 2px)); }
 ```

@@ -21,9 +21,9 @@ Program[0,15] sourceType="module"
 
 ```
 a: {
-for (;;) {
-x;
-}
+  for (;;) {
+    x;
+  }
 }
 ```
 
@@ -31,4 +31,10 @@ x;
 
 ```
 a:{for(;;){x}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:{for(;;){x;}}
 ```

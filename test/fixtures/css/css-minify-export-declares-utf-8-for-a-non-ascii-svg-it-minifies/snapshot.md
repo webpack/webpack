@@ -22,7 +22,7 @@ Stylesheet[0,69]
 
 ```
 @charset "utf-8";a {
-background: url("data:image/svg+xml,<svg>é</svg>");
+  background: url("data:image/svg+xml,<svg>é</svg>");
 }
 ```
 
@@ -30,4 +30,10 @@ background: url("data:image/svg+xml,<svg>é</svg>");
 
 ```
 a{background:url(data:image/svg+xml,<svg>é</svg>)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset "utf-8";a{background:url("data:image/svg+xml,<svg>é</svg>")}
 ```

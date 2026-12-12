@@ -23,9 +23,9 @@ Stylesheet[0,39]
 
 ```
 @keyframes foo {
-from {
-color: red;
-}
+  from {
+    color: red;
+  }
 }
 ```
 
@@ -33,4 +33,10 @@ color: red;
 
 ```
 @keyframes foo{0%{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo { from { color: red; } }
 ```

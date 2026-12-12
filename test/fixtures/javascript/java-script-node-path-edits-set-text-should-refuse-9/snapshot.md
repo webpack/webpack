@@ -21,11 +21,17 @@ Program[0,14] sourceType="module"
 
 ```
 class A {
-a() {}
+  a() {}
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+class A{a(){}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 class A{a(){}}

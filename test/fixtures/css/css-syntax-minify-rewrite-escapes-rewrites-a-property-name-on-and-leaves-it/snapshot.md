@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 a {
-col\6f r: red;
+  col\6f r: red;
 }
 ```
 
@@ -38,4 +38,10 @@ a{col\6f r:red}
 
 ```
 a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{col\6f r:red}
 ```

@@ -22,9 +22,8 @@ Stylesheet[0,28]
 
 ```
 a {
-a {
-}
---foo: red;
+  a {}
+  --foo: red;
 }
 ```
 
@@ -32,4 +31,10 @@ a {
 
 ```
 a{--foo:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"a {\r\n a {} \r\n\r\n --foo: red;}"
 ```

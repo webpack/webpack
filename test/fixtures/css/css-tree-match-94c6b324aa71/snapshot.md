@@ -24,12 +24,18 @@ warning[11,12]:unexpected-right-curly-bracket
 
 ```
 a {
-p: foo;
-123;
+  p: foo;
+  123;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:foo;123}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:foo;123}

@@ -23,7 +23,7 @@ Stylesheet[0,19]
 
 ```
 a {
-color: rgb(1,2,3);
+  color: rgb(1,2,3);
 }
 ```
 
@@ -55,4 +55,10 @@ Function[8,18] !skipChildren
 
 ```
 a{color:#010203}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(1,2,3)}
 ```

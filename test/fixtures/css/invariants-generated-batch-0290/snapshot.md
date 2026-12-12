@@ -40,12 +40,12 @@ Stylesheet[0,100]
 
 ```
 :root {
---v-290: 96;
+  --v-290: 96;
 }.x290 {
-margin: 4px;
-padding: calc(4px * 2);
-border-radius: 2px;
-color: rgb(35 105 245);
+  margin: 4px;
+  padding: calc(4px * 2);
+  border-radius: 2px;
+  color: rgb(35 105 245);
 }
 ```
 
@@ -53,4 +53,12 @@ color: rgb(35 105 245);
 
 ```
 :root{--v-290:96}.x290{color:#2369f5;border-radius:2px;margin:4px;padding:8px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:root{--v-290:96;}
+.x290{margin:4px;padding:calc(4px * 2);border-radius:2px;color:rgb(35 105 245);}
+
 ```

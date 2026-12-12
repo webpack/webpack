@@ -20,13 +20,19 @@ Stylesheet[0,30]
 
 ```
 @starting-style {
-.a {
-opacity: 0;
-}
+  .a {
+    opacity: 0;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@starting-style{.a{opacity:0}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @starting-style{.a{opacity:0}}

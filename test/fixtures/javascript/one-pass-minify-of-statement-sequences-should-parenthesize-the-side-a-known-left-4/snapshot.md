@@ -29,10 +29,13 @@ Program[0,63] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-if (function() {
-return 1;
-} && 1) ;
-if ({a: 1} && 1) ;
+if (
+  function() {
+      return 1;
+    } &&
+    1
+) ;
+if ({ a: 1 } && 1) ;
 ```
 
 ## prints {"mode":"minify"}: code
@@ -45,4 +48,10 @@ if(function(){return 1}&&1);if({a:1}&&1);
 
 ```
 (function(){/*!keep*/return 1});({a:/*!k*/1});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (function(){return /*!keep*/ 1} && 1);if ({a:/*!k*/1} && 1);
 ```

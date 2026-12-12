@@ -19,11 +19,17 @@ Stylesheet[0,26]
 
 ```
 :host-context() {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:host-context(){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :host-context(){color:red}

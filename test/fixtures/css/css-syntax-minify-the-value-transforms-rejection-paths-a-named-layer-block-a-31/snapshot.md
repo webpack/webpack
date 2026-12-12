@@ -26,69 +26,50 @@ Stylesheet[0,59066]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 79498, sha256 af19f98f637ce1c3
+length 106766, sha256 44e95bc5a382e494
 @media all {
-@layer x.k {
-a {
-color: red;
-}
-}
-.f0 {
-top: 1px;
-}
-.f1 {
-top: 2px;
-}
-.f2 {
-top: 3px;
-}
-.f3 {
-top: 4px;
-}
-.f4 {
-top: 5px;
-}
-.f5 {
-top: 6px;
-}
-.f6 {
-top: 7px;
-}
-.f7 {
-top: 8px;
-}
-.f8 {
-top:
+  @layer x.k {
+    a {
+      color: red;
+    }
+  }
+  .f0 {
+    top: 1px;
+  }
+  .f1 {
+    top: 2px;
+  }
+  .f2 {
+    top: 3px;
+  }
+  .f3 {
+    top: 4px;
+  }
+  .f4 {
+    top: 5px;
+  }
+  .f5 
 …
- 3395px;
-}
-.f3395 {
-top: 3396px;
-}
-.f3396 {
-top: 3397px;
-}
-.f3397 {
 top: 3398px;
-}
-.f3398 {
-top: 3399px;
-}
-.f3399 {
-top: 3400px;
-}
-.y {
-@layer x {
-b {
-top: 0;
-}
-}
-}
-@layer x.k {
-c {
-color: lime;
-}
-}
+  }
+  .f3398 {
+    top: 3399px;
+  }
+  .f3399 {
+    top: 3400px;
+  }
+  .y {
+    @layer x {
+      b {
+        top: 0;
+      }
+    }
+  }
+  @layer x.k {
+    c {
+      color: lime;
+    }
+  }
 }
 ```
 
@@ -99,4 +80,13 @@ length 59054, sha256 219deb0ee668ad26
 @media all{@layer x.k{a{color:red}c{color:lime}}.f0{top:1px}.f1{top:2px}.f2{top:3px}.f3{top:4px}.f4{top:5px}.f5{top:6px}.f6{top:7px}.f7{top:8px}.f8{top:9px}.f9{top:10px}.f10{top:11px}.f11{top:12px}.f1
 …
 390{top:3391px}.f3391{top:3392px}.f3392{top:3393px}.f3393{top:3394px}.f3394{top:3395px}.f3395{top:3396px}.f3396{top:3397px}.f3397{top:3398px}.f3398{top:3399px}.f3399{top:3400px}.y{@layer x{b{top:0}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 59066, sha256 709fb9e0d1afbe93
+@media all{@layer x.k{a{color:red}}.f0{top:1px}.f1{top:2px}.f2{top:3px}.f3{top:4px}.f4{top:5px}.f5{top:6px}.f6{top:7px}.f7{top:8px}.f8{top:9px}.f9{top:10px}.f10{top:11px}.f11{top:12px}.f12{top:13px}.f
+…
+:3392px}.f3392{top:3393px}.f3393{top:3394px}.f3394{top:3395px}.f3395{top:3396px}.f3396{top:3397px}.f3397{top:3398px}.f3398{top:3399px}.f3399{top:3400px}.y{@layer x{b{top:0}}}@layer x.k{c{color:lime}}}
 ```

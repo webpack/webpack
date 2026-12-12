@@ -45,3 +45,12 @@ Object.setPrototypeOf(Array.prototype,p);[]instanceof Date;after();
 ```
 Object.setPrototypeOf(Array.prototype,p),[]instanceof Date,after();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.setPrototypeOf(Array.prototype, p);
+[] instanceof Date;
+after();
+
+```

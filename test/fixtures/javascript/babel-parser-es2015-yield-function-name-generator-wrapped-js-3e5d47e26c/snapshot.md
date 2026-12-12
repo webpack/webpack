@@ -23,7 +23,7 @@ Program[0,41] sourceType="module"
 
 ```
 function* wrap() {
-({* yield() {}});
+  ({ * yield() {} });
 }
 ```
 
@@ -31,4 +31,13 @@ function* wrap() {
 
 ```
 function*wrap(){({*yield(){}})}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* wrap() {
+    ({*yield() {}})
+}
+
 ```

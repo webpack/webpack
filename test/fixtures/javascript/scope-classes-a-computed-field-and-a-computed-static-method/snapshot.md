@@ -33,10 +33,10 @@ Program[0,61] sourceType="module"
 
 ```
 class C {
-[k]=v;
-static [k2]() {}
-get a() {}
-set a(v2) {}
+  [k]=v;
+  static [k2]() {}
+  get a() {}
+  set a(v2) {}
 }
 ```
 
@@ -44,4 +44,10 @@ set a(v2) {}
 
 ```
 class C{[k]=v;static[k2](){}get a(){}set a(v2){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { [k] = v; static [k2]() {} get a() {} set a(v2) {} }
 ```

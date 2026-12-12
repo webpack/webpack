@@ -37,10 +37,16 @@ Program[0,50] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({[a]: x(), [b()]: 1, get [c()]() {}, set d(v) {}, e: f()});
+({ [a]: x(), [b()]: 1, get [c()]() {}, set d(v) {}, e: f() });
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+({[a]:x(),[b()]:1,get[c()](){},set d(v){},e:f()});
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ({[a]:x(),[b()]:1,get[c()](){},set d(v){},e:f()});

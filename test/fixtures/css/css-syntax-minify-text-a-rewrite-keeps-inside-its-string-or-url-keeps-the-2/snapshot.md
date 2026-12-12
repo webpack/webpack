@@ -23,13 +23,19 @@ Stylesheet[0,21]
 
 ```
 .s {
-&.t\  {
-color: gray;
-}
+  &.t\  {
+    color: gray;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.s{&.t\ {color:gray}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .s{&.t\ {color:gray}}

@@ -27,8 +27,8 @@ Program[0,40] sourceType="module"
 
 ```
 function f(café) {
-café++;
-return café;
+  café++;
+  return café;
 }
 g(f);
 ```
@@ -37,4 +37,10 @@ g(f);
 
 ```
 function f(café){café++;return café}g(f);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(café){café++;return café}g(f)
 ```

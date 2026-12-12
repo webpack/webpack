@@ -49,9 +49,9 @@ Stylesheet[0,133]
 
 ```
 @media only screen and (min-width: 320px) and (height: 480px) and (-webkit-min-device-pixel-ratio: 2px) {
-body {
-line-height: 1.4;
-}
+  body {
+    line-height: 1.4;
+  }
 }
 ```
 
@@ -59,4 +59,10 @@ line-height: 1.4;
 
 ```
 @media only screen and (width>=320px) and (height:480px) and (-webkit-min-device-pixel-ratio:2px){body{line-height:1.4}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media only screen and (min-width: 320px) and (height: 480px) and (-webkit-min-device-pixel-ratio: 2px) { body { line-height: 1.4 } }
 ```

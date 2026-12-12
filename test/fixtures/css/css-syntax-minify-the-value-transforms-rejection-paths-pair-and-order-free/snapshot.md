@@ -22,9 +22,9 @@ Stylesheet[0,64]
 
 ```
 a {
-outline-width: 0;
-outline-style: none;
-outline-color: currentcolor;
+  outline-width: 0;
+  outline-style: none;
+  outline-color: currentcolor;
 }
 ```
 
@@ -32,4 +32,10 @@ outline-color: currentcolor;
 
 ```
 a{outline:0 currentcolor}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{outline-width:0;outline-style:none;outline-color:currentcolor}
 ```

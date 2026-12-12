@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 :x(url(p.png)) {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,4 +34,10 @@ color: red;
 
 ```
 Url[3,13] value="p.png"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:x(url(p.png)){color:red}
 ```

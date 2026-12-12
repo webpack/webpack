@@ -41,9 +41,13 @@ Program[0,115] sourceType="module"
 
 ```
 function empty() {
-return "";
+  return "";
 }
-console.log((1 ? "abc" : 0).length, (0 || "de").length, (empty() || "x").length);
+console.log(
+  (1 ? "abc" : 0).length,
+  (0 || "de").length,
+  (empty() || "x").length
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -62,4 +66,14 @@ function empty(){return""}console.log(3,2,(empty()||"x").length);
 
 ```
 function empty(){return""}console.log(3,2,(empty()||"x").length);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function empty() {
+	return "";
+}
+console.log((1 ? "abc" : 0).length, (0 || "de").length, (empty() || "x").length);
+
 ```

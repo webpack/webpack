@@ -20,11 +20,22 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {x} = {};
+const { x } = {};
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const{x}={};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const {
+  /* One */
+  x
+  /* Two */,
+  /* Three */
+} /* Four */ = {};
 ```

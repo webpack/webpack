@@ -7,7 +7,7 @@ comment[0,18|4,15|0,4]<!-- text[18,20] open[20,38|21,24] text[38,56] close[56,62
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,63]
   childNodes[0]: Comment[0,18] value=" @prettier "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -35,5 +35,15 @@ warning[20,38]:expected-doctype-but-got-start-tag
 
 ```
 <div>  666             </div>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- @prettier -->
+
+<div
+            >  666             </div>
 
 ```

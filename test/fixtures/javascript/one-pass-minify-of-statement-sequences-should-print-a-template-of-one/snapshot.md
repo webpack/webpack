@@ -54,7 +54,7 @@ Program[0,73] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var x = 1, y = 2, a = `${x}`, b = [ `${x * y}`, `${x + y}` ];
+var x = 1, y = 2, a = `${x}`, b = [`${x * y}`, `${x + y}`];
 console.log(a, b, `${x}`.length);
 ```
 
@@ -68,4 +68,10 @@ var x=1,y=2,a=`${x}`,b=[`${x*y}`,`${x+y}`];console.log(a,b,`${x}`.length);
 
 ```
 var x=1,y=2,a=""+x,b=[""+x*y,`${x+y}`];console.log(a,b,`${x}`.length);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var x=1,y=2,a=`${x}`,b=[`${x*y}`,`${x+y}`];console.log(a,b,`${x}`.length)
 ```

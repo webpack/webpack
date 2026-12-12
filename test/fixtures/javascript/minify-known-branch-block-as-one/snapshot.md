@@ -85,23 +85,23 @@ Program[0,394] sourceType="module"
 
 ```
 function adjustCanvasSize(canvas, targetSize) {
-if (canvas.width !== targetSize.x) {
-if (true) {
-console.log("WARNING: canvas-size needs to be adjusted");
-}
-canvas.width = targetSize.x;
-}
+  if (canvas.width !== targetSize.x) {
+    if (true) {
+      console.log("WARNING: canvas-size needs to be adjusted");
+    }
+    canvas.width = targetSize.x;
+  }
 }
 function keepsElse(canvas, check) {
-if (canvas.width) {
-if (true) {
-if (check) canvas.height = 1;
+  if (canvas.width) {
+    if (true) {
+      if (check) canvas.height = 1;
+    }
+  } else {
+    canvas.width = 2;
+  }
 }
-} else {
-canvas.width = 2;
-}
-}
-module.exports = {adjustCanvasSize: adjustCanvasSize, keepsElse: keepsElse};
+module.exports = { adjustCanvasSize: adjustCanvasSize, keepsElse: keepsElse };
 ```
 
 ## prints {"mode":"minify"}: code
@@ -120,4 +120,28 @@ function adjustCanvasSize(canvas,targetSize){if(canvas.width!==targetSize.x)cons
 
 ```
 function adjustCanvasSize(canvas,targetSize){if(canvas.width!==targetSize.x)console.log(`WARNING: canvas-size needs to be adjusted`),canvas.width=targetSize.x}function keepsElse(canvas,check){if(canvas.width){if(check)canvas.height=1}else canvas.width=2}module.exports={adjustCanvasSize,keepsElse};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function adjustCanvasSize(canvas, targetSize) {
+	if (canvas.width !== targetSize.x) {
+		if (true) {
+			console.log("WARNING: canvas-size needs to be adjusted");
+		}
+		canvas.width = targetSize.x;
+	}
+}
+function keepsElse(canvas, check) {
+	if (canvas.width) {
+		if (true) {
+			if (check) canvas.height = 1;
+		}
+	} else {
+		canvas.width = 2;
+	}
+}
+module.exports = { adjustCanvasSize, keepsElse };
+
 ```

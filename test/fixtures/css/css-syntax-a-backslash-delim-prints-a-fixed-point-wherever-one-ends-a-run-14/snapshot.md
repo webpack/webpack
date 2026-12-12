@@ -28,14 +28,21 @@ warning[7,8]:invalid-escape
 
 ```
 a {
-b/**/\
+  b/**/\
  {
-color: red;
-}
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{b/**/\
+{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{b/**/\

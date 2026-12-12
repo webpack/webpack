@@ -20,7 +20,7 @@ Stylesheet[0,11]
 
 ```
 a {
-p: U+0-7F;
+  p: U+0-7F;
 }
 ```
 
@@ -28,4 +28,10 @@ p: U+0-7F;
 
 ```
 a{p:U 0-7f}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:U+0-7F}
 ```

@@ -27,3 +27,9 @@ x;
 ```
 `abc`;x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"`a\\\r\nb\\\nc`\nx"
+```

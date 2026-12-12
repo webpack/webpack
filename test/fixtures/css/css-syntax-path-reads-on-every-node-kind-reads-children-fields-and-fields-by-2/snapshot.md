@@ -22,10 +22,9 @@ Stylesheet[0,14]
 
 ```
 a {
-b: 1;
-c: 2;
-d {
-}
+  b: 1;
+  c: 2;
+  d {}
 }
 ```
 
@@ -43,4 +42,10 @@ a{b:1;c:2}
 ["Declaration",[".index",[],0]]
 ["Declaration",[".index",[],1]]
 ["QualifiedRule",[".index",[],0]]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:1;c:2;d{}}
 ```

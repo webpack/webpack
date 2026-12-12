@@ -21,7 +21,7 @@ Stylesheet[0,38]
 
 ```
 a {
-scrollbar-color: red Background;
+  scrollbar-color: red Background;
 }
 ```
 
@@ -29,4 +29,10 @@ scrollbar-color: red Background;
 
 ```
 a{scrollbar-color:red background}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { scrollbar-color: red Background; }
 ```

@@ -7,7 +7,7 @@ text[0,1] warning[1,3]:incorrectly-opened-comment comment[1,7|3,6|1,3]<! text[7,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,8]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

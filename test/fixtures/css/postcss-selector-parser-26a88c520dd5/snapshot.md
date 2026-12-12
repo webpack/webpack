@@ -22,7 +22,7 @@ Stylesheet[0,29]
 
 ```
 label[for="email"] {
-color: red;
+  color: red;
 }
 ```
 
@@ -30,4 +30,10 @@ color: red;
 
 ```
 label[for=email]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+label[for="email"]{color:red}
 ```

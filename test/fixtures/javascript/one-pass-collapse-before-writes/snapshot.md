@@ -183,47 +183,47 @@ Program[0,854] sourceType="module"
 ```
 var n = 0;
 function next() {
-return ++n;
+  return ++n;
 }
 function log(value) {
-console.log(value);
+  console.log(value);
 }
 function compared() {
-var value = next();
-value !== (value = next()) ? log("changed") : log("same");
+  var value = next();
+  value !== (value = next()) ? log("changed") : log("same");
 }
 compared();
 function setAfter() {
-var value = next();
-log(value);
-value = next();
+  var value = next();
+  log(value);
+  value = next();
 }
 setAfter();
 function* yielded() {
-var value = next();
-yield value;
-value = next();
+  var value = next();
+  yield value;
+  value = next();
 }
 console.log([].concat(Array.from(yielded())), n);
 function updated() {
-var value = next();
-log(value);
-value++;
+  var value = next();
+  log(value);
+  value++;
 }
 updated();
 function readAgain() {
-var value = next();
-log(value);
-value = next();
-return value;
+  var value = next();
+  log(value);
+  value = next();
+  return value;
 }
 log(readAgain());
 function closure() {
-var value = next();
-log(value);
-return function() {
-value = 7;
-};
+  var value = next();
+  log(value);
+  return function() {
+    value = 7;
+  };
 }
 closure()();
 console.log(n);
@@ -245,4 +245,58 @@ var n=0;function next(){return++n}function log(value){console.log(value)}next()!
 
 ```
 var n=0;function next(){return++n}function log(value){console.log(value)}function compared(){next()!==next()?log("changed"):log("same")}compared();function setAfter(){var value=next();log(value),next()}setAfter();function*yielded(){var value=next();yield value,next()}console.log([].concat(Array.from(yielded())),n);function updated(){var value=next();log(value),value++}updated();function readAgain(){var value=next();return log(value),value=next()}log(readAgain());function closure(){var value=next();return log(value),function(){value=7}}closure()(),console.log(n);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A `var` read once, then only set with `=`, folds its value into that read,
+// each write then printing its value alone.
+var n = 0;
+function next() {
+	return ++n;
+}
+function log(value) {
+	console.log(value);
+}
+function compared() {
+	var value = next();
+	value !== (value = next()) ? log("changed") : log("same");
+}
+compared();
+function setAfter() {
+	var value = next();
+	log(value);
+	value = next();
+}
+setAfter();
+function* yielded() {
+	var value = next();
+	yield value;
+	value = next();
+}
+console.log([].concat(Array.from(yielded())), n);
+function updated() {
+	var value = next();
+	log(value);
+	value++;
+}
+updated();
+function readAgain() {
+	var value = next();
+	log(value);
+	value = next();
+	return value;
+}
+log(readAgain());
+function closure() {
+	var value = next();
+	log(value);
+	return function () {
+		value = 7;
+	};
+}
+closure()();
+console.log(n);
+
 ```

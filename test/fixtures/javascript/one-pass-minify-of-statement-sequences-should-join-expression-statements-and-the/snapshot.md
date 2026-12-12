@@ -35,11 +35,11 @@ Program[0,39] sourceType="module"
 
 ```
 function f(a) {
-a();
-b();
-var x = 1;
-c();
-d(x);
+  a();
+  b();
+  var x = 1;
+  c();
+  d(x);
 }
 ```
 
@@ -59,4 +59,10 @@ function f(a){a(),b(),c(),d(1)}
 
 ```
 function f(a){a(),b(),c(),d(1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){a();b();var x=1;c();d(x)}
 ```

@@ -30,7 +30,7 @@ Stylesheet[0,47]
 
 ```
 h1:not(.food)::before, a:first-child {
-color: red;
+  color: red;
 }
 ```
 
@@ -38,4 +38,10 @@ color: red;
 
 ```
 a:first-child,h1:not(.food):before{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h1:not(.food)::before, a:first-child{color:red}
 ```

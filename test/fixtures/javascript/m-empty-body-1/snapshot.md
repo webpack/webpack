@@ -30,10 +30,10 @@ Program[0,71] sourceType="module"
 
 ```
 function f() {
-while (a()) [];
+  while (a()) [];
 }
 function g() {
-for (x in a) ({});
+  for (x in a) ({});
 }
 ```
 
@@ -47,4 +47,16 @@ function f(){while(a())[]}function g(){for(x in a)({})}
 
 ```
 function f(){for(;a(););}function g(){for(x in a);}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+	while (a()) [];
+}
+function g() {
+	for (x in a) ({});
+}
+
 ```

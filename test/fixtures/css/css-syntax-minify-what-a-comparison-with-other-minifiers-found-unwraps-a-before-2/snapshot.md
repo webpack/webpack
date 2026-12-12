@@ -30,11 +30,17 @@ Stylesheet[0,34]
 
 ```
 .a:before:is(:hover) .b:hover {
-x: 1;
+  x: 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a:before:is(:hover) .b:hover{x:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a:before:is(:hover) .b:hover{x:1}

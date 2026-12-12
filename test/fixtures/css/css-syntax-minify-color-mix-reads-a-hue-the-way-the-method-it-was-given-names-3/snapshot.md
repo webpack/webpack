@@ -31,7 +31,7 @@ Stylesheet[0,57]
 
 ```
 a {
-color: color-mix(in hsl longer hue,#4d8080 30%,#804d4d);
+  color: color-mix(in hsl longer hue,#4d8080 30%,#804d4d);
 }
 ```
 
@@ -39,4 +39,10 @@ color: color-mix(in hsl longer hue,#4d8080 30%,#804d4d);
 
 ```
 a{color:#807b4d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in hsl longer hue,#4d8080 30%,#804d4d)}
 ```

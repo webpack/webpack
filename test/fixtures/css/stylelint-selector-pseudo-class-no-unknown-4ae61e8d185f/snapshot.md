@@ -17,6 +17,11 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
-:has-slotted {
-}
+:has-slotted {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:has-slotted { }
 ```

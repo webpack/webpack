@@ -18,11 +18,17 @@ Stylesheet[0,22]
 
 ```
 a {
-grid-template: "a b";
+  grid-template: "a b";
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-template:"a b"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-template:"a b"}

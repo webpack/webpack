@@ -46,16 +46,16 @@ Stylesheet[144,512]
 
 ```
 /*! the whole module keeps its prefix, `column-width` with the rest */.t01 {
-column-width: 12em;
-column-count: 3;
-column-gap: 1em;
+  column-width: 12em;
+  column-count: 3;
+  column-gap: 1em;
 }/*! including the longhands and the shorthand */.t02 {
-column-rule: 1px solid red;
-column-fill: balance;
-columns: 2;
+  column-rule: 1px solid red;
+  column-fill: balance;
+  columns: 2;
 }/*! a property Gecko 51 already reads unprefixed keeps no copy */.t03 {
-text-align-last: center;
-hyphens: auto;
+  text-align-last: center;
+  hyphens: auto;
 }
 ```
 
@@ -69,4 +69,19 @@ hyphens: auto;
 
 ```
 /*! the whole module keeps its prefix, `column-width` with the rest */.t01{-moz-column-width:12em;column-width:12em;-moz-column-count:3;column-count:3;-moz-column-gap:1em;column-gap:1em}/*! including the longhands and the shorthand */.t02{-moz-column-rule:1px solid red;column-rule:1px solid red;-moz-column-fill:balance;column-fill:balance;-moz-columns:2;columns:2}/*! a property Gecko 51 already reads unprefixed keeps no copy */.t03{text-align-last:center;hyphens:auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* Firefox 51 is the last release whose parser knows multi-column by its `-moz-`
+   spelling alone: the standard names arrive together in 52. */
+
+/*! the whole module keeps its prefix, `column-width` with the rest */
+.t01 { column-width: 12em; column-count: 3; column-gap: 1em }
+/*! including the longhands and the shorthand */
+.t02 { column-rule: 1px solid red; column-fill: balance; columns: 2 }
+/*! a property Gecko 51 already reads unprefixed keeps no copy */
+.t03 { text-align-last: center; hyphens: auto }
+
 ```

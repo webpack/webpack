@@ -27,9 +27,9 @@ Stylesheet[0,46]
 
 ```
 .a {
-z-index: 1000;
+  z-index: 1000;
 }.b {
-z-index: var(--z);
+  z-index: var(--z);
 }
 ```
 
@@ -43,4 +43,12 @@ z-index: var(--z);
 
 ```
 .a{z-index:1000}.b{z-index:var(--z)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a { z-index: 1000 }
+.b { z-index: var(--z) }
+
 ```

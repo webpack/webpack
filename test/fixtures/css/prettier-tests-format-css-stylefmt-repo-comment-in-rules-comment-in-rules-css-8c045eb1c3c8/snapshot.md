@@ -31,12 +31,12 @@ Stylesheet[0,139]
 
 ```
 .class {
-display: inline-block;
-float: left;
+  display: inline-block;
+  float: left;
 }#id {
-font-size: 12px;
-color: pink;
-background: #fff;
+  font-size: 12px;
+  color: pink;
+  background: #fff;
 }
 ```
 
@@ -44,4 +44,23 @@ background: #fff;
 
 ```
 .class{float:left;display:inline-block}#id{color:pink;background:#fff;font-size:12px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.class
+{display: inline-block;
+/* comment */
+float: left;}
+
+#id {
+  font-size: 12px;
+
+  /* colors */
+
+  color: pink;
+  background: #fff;
+}
+
 ```

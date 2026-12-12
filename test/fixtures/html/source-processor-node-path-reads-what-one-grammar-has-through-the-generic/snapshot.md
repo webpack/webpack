@@ -7,7 +7,7 @@ doctype[0,65|10,14|23,48|51,63] open[65,68|66,67] text[68,69] close[69,73|71,72]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,114]
   childNodes[0]: Doctype[0,65] name="html" publicId[23,48] systemId[51,63]
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -38,4 +38,10 @@ warning[0,65]:unknown-doctype
 
 ```
 <!doctype html PUBLIC "-//W3C//DTD HTML 4.01//EN" "about:legacy"><p>a</p><li>b<svg><path/></svg><math><mi/></math>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "about:legacy"><p>a</p><li>b<svg><path/></svg><math><mi/></math>
 ```

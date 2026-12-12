@@ -93,3 +93,16 @@ Document[0,301]
   <path d="M55 .5H85V5H55" fill="orange"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <path d="M10. 10L40 10L40 40z" fill="red"/>
+  <path d="M10 55H40. V85H10z" fill="blue"/>
+  <path d="M55 10H85.e0V40H55z" fill="purple"/>
+  <path d="M55 55H8.5e1V85H55z" fill="green"/>
+  <path d="M55.0.5H85V5H55z" fill="orange"/>
+</svg>
+
+```

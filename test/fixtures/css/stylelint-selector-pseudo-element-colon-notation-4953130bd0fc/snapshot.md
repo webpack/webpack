@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 ::selection {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -29,4 +29,10 @@ color: pink;
 
 ```
 ::selection{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+::selection { color: pink; }
 ```

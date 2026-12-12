@@ -30,15 +30,15 @@ Stylesheet[0,33]
 
 ```
 @layer {
-.a {
-c: red;
-}
-.x {
-y: 1;
-}
-.a {
-c: red;
-}
+  .a {
+    c: red;
+  }
+  .x {
+    y: 1;
+  }
+  .a {
+    c: red;
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ c: red;
 
 ```
 @layer{.x{y:1}.a{c:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer{.a{c:red}.x{y:1}.a{c:red}}
 ```

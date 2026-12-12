@@ -19,11 +19,17 @@ Stylesheet[0,32]
 
 ```
 a {
-background: -moz-element(#Abc);
+  background: -moz-element(#Abc);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background:-moz-element(#Abc)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:-moz-element(#Abc)}

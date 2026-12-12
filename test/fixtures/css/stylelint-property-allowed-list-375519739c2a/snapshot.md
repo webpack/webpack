@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
---color-of-mine: 0;
+  --color-of-mine: 0;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{--color-of-mine:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --color-of-mine: 0; }
 ```

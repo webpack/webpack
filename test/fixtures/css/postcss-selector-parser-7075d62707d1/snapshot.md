@@ -24,11 +24,17 @@ Stylesheet[0,22]
 
 ```
 a /dee\p/ b {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a /dee\p/ b{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a /dee\p/ b{color:red}

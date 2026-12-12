@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-transform: skewX(10deg);
+  transform: skewX(10deg);
 }
 ```
 
@@ -27,4 +27,10 @@ transform: skewX(10deg);
 
 ```
 a{transform:skew(10deg)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:skewX(10deg)}
 ```

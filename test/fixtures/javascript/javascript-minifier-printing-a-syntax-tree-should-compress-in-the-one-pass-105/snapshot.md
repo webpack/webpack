@@ -41,12 +41,12 @@ Program[0,116] sourceType="module"
 
 ```
 function f(a) {
-if (a) x(); else y();
-if (a) {
-x();
-} else y();
-if (a) return 1;
-return 2;
+  if (a) x(); else y();
+  if (a) {
+    x();
+  } else y();
+  if (a) return 1;
+  return 2;
 }
 ```
 
@@ -60,4 +60,10 @@ function f(a){if(a)x();else y();if(a){x()}else y();if(a)return 1;return 2}
 
 ```
 function f(e){if(e)/*! c */x();else y();if(e){x()/*! d */}else y();if(e)return 1;/*! e */return 2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ if (a) /*! c */ x(); else y(); if (a) { x() /*! d */ } else y(); if (a) return 1; /*! e */ return 2 }
 ```

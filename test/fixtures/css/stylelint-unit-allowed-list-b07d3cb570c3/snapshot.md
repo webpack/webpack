@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 a {
-height: 50%;
+  height: 50%;
 }
 ```
 
@@ -27,4 +27,10 @@ height: 50%;
 
 ```
 a{height:50%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: 50%; }
 ```

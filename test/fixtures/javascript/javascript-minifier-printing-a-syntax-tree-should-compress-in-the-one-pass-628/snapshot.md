@@ -97,26 +97,26 @@ Program[0,211] sourceType="module"
 
 ```
 function f() {
-var b = use();
-use(b);
-var a;
-for (a in c) use(a);
+  var b = use();
+  use(b);
+  var a;
+  for (a in c) use(a);
 }
 function g() {
-var b = use();
-use(b);
-var a = 0;
-for (;a < 9; a++) use(a);
+  var b = use();
+  use(b);
+  var a = 0;
+  for (;a < 9; a++) use(a);
 }
 function h() {
-var b = use();
-use(b);
-use();
-for (;;) use();
+  var b = use();
+  use(b);
+  use();
+  for (;;) use();
 }
 function k() {
-var [a] = use();
-for (;;a++) use(a);
+  var [a] = use();
+  for (;;a++) use(a);
 }
 ```
 
@@ -130,4 +130,10 @@ function f(){var b=use();use(b);var a;for(a in c)use(a)}function g(){var b=use()
 
 ```
 function f(){use(use());var a;for(a in c)use(a)}function g(){use(use());for(var a=0;a<9;a++)use(a)}function h(){for(use(use()),use();;)use()}function k(){for(var [a]=use();;a++)use(a)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var b=use();use(b);var a;for(a in c)use(a)}function g(){var b=use();use(b);var a=0;for(;a<9;a++)use(a)}function h(){var b=use();use(b);use();for(;;)use()}function k(){var [a]=use();for(;;a++)use(a)}
 ```

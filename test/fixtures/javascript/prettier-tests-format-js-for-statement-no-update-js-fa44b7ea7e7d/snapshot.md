@@ -35,11 +35,20 @@ Program[0,87] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (let i = 0, j = 0, len = allMatches.length, lenJ = selections.length; i < len; ) {}
+for (
+  let i = 0, j = 0, len = allMatches.length, lenJ = selections.length; i < len;
+) {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 for(let i=0,j=0,len=allMatches.length,lenJ=selections.length;i<len;){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for ( let i = 0, j = 0, len = allMatches.length, lenJ = selections.length;i < len;) {}
+
 ```

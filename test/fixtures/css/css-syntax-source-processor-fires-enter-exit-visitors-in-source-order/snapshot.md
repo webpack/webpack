@@ -20,8 +20,8 @@ Stylesheet[0,22]
 
 ```
 a {
-color: red;
-width: 1px;
+  color: red;
+  width: 1px;
 }
 ```
 
@@ -35,4 +35,10 @@ a{color:red;width:1px}
 
 ```
 QualifiedRule[0,22] Ident[0,1] /Ident Declaration(color)[2,11] Ident[8,11] /Ident /Declaration Declaration(width)[12,21] Dimension(px)[18,21] /Dimension /Declaration /QualifiedRule
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;width:1px}
 ```

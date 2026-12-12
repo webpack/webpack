@@ -24,13 +24,21 @@ Program[0,43] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var [a, b, c] = array;
-})();
+(
+  function() {
+    var [a, b, c] = array;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){var[a,b,c]=array})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { var [a, b, c] = array; }());
 ```

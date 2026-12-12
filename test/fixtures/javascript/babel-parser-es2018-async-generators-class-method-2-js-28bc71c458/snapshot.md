@@ -21,7 +21,7 @@ Program[0,30] sourceType="module"
 
 ```
 class A {
-async* a() {}
+  async* a() {}
 }
 ```
 
@@ -29,4 +29,14 @@ async* a() {}
 
 ```
 class A{async*a(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  async *
+  a(){}
+}
+
 ```

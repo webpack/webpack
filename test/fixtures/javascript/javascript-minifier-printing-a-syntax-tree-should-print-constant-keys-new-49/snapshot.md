@@ -58,12 +58,12 @@ Program[0,185] sourceType="module"
 
 ```
 export function r(j) {
-const i = j("i", []);
-return j("d", [ j("b", []), i ]);
+  const i = j("i", []);
+  return j("d", [j("b", []), i]);
 }
 export function s(j, l) {
-const i = j("i", []);
-return j("d", [ l("b"), i ]);
+  const i = j("i", []);
+  return j("d", [l("b"), i]);
 }
 ```
 
@@ -77,4 +77,10 @@ export function r(j){const i=j("i",[]);return j("d",[j("b",[]),i])}export functi
 
 ```
 export function r(i){return i("d",[i("b",[]),i("i",[])])}export function s(i,n){let t=i("i",[]);return i("d",[n("b"),t])}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function r(j){const i=/*#__PURE__*/j("i",[]);return /*#__PURE__*/j("d",[/*#__PURE__*/j("b",[]),i])}export function s(j,l){const i=/*#__PURE__*/j("i",[]);return j("d",[l("b"),i])}
 ```

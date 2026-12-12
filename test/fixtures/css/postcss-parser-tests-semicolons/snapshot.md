@@ -39,13 +39,13 @@ error[84,84]:eof-in-qualified-rule
 
 ```
 a {
-color: black;
+  color: black;
 }aaa {
-b: c;
+  b: c;
 }a {
-b: cc;
+  b: cc;
 }; a {
-b: c;
+  b: c;
 }
 ```
 
@@ -53,4 +53,20 @@ b: c;
 
 ```
 a{color:#000}aaa{b:c}a{b:cc};a{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {;;
+    color: black;
+    ; ;
+}
+
+aaa{b:c;}
+a{b:cc};
+a{b:c} ;
+@a bbbb;
+/*     ^ */
+
 ```

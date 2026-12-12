@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-float: inline-start;
+  float: inline-start;
 }
 ```
 
@@ -27,4 +27,10 @@ float: inline-start;
 
 ```
 a{float:inline-start}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { float: inline-start; }
 ```

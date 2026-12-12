@@ -26,3 +26,9 @@ Program[0,20] sourceType="module"
 ```
 (function(){})/1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {} / 1)
+```

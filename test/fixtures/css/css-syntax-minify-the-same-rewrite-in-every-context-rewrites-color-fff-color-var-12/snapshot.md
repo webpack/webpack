@@ -23,10 +23,10 @@ Stylesheet[0,46]
 
 ```
 @starting-style {
-.a {
-color: #fff;
-color: var(--c);
-}
+  .a {
+    color: #fff;
+    color: var(--c);
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ color: var(--c);
 
 ```
 @starting-style{.a{color:var(--c)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.a{color:#fff;color:var(--c)}}
 ```

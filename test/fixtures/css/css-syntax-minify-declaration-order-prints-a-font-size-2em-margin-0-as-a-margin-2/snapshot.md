@@ -20,8 +20,8 @@ Stylesheet[0,25]
 
 ```
 a {
-margin: 0;
-font-size: 2em;
+  margin: 0;
+  font-size: 2em;
 }
 ```
 
@@ -32,6 +32,12 @@ a{margin:0;font-size:2em}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{margin:0;font-size:2em}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{margin:0;font-size:2em}

@@ -28,8 +28,11 @@ Document[0,160]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns:editor2="link" fill="" b="" xmlns:xlink="" xmlns:editor1="link" xmlns="" d="">
-  <rect editor2:b="" editor1:b="" editor2:a="" editor1:a="" />
+<svg
+  xmlns:editor2="link" fill="" b="" xmlns:xlink="" xmlns:editor1="link" xmlns=""
+  d=""
+>
+  <rect editor2:b="" editor1:b="" editor2:a="" editor1:a=""/>
 </svg>
 ```
 
@@ -47,4 +50,13 @@ Document[0,160]
 <svg b="" d="" fill="" xmlns="" xmlns:editor1="link" xmlns:editor2="link" xmlns:xlink="">
   <rect editor1:a="" editor1:b="" editor2:a="" editor2:b=""/>
 </svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns:editor2="link" fill="" b="" xmlns:xlink="" xmlns:editor1="link" xmlns="" d="">
+  <rect editor2:b="" editor1:b="" editor2:a="" editor1:a="" />
+</svg>
+
 ```

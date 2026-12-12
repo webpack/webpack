@@ -26,7 +26,7 @@ Stylesheet[0,34]
 
 ```
 .a:is(.b\))::-ms-expand {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,4 +34,10 @@ color: red;
 
 ```
 .a.b\)::-ms-expand{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:is(.b\))::-ms-expand{color:red}
 ```

@@ -24,11 +24,17 @@ error[8,8]:eof-in-string
 
 ```
 a {
---s: "x";
+  --s: "x";
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--s:"x
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--s:"x

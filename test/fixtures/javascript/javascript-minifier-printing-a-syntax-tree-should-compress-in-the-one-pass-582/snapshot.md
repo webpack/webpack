@@ -36,3 +36,9 @@ x=a?c:(b,c);
 ```
 x=a?c:(b,/*k*/c);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=a?c:(b,/*k*/c)
+```

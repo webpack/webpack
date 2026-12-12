@@ -39,6 +39,35 @@ Stylesheet[0,174]
 
 ```
 a::before {
+  content: "A really long \
+awesome string";
+  color: #00ff00;
+  a24: \123456
+ B;
+  test: url("./img.png");
+  test: url(
+
+
+	 ./img.png
+
+
+	);
+  test: url("");
+  test: url('');
+}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a:before{content:"A really long \
+awesome string";color:#0f0;a24:\123456  B;test:url(./img.png);test:url()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before {
 content: "A really long \
 awesome string";
 color: #00ff00;
@@ -55,11 +84,4 @@ test: url(
 test: url("");
 test: url('');
 }
-```
-
-## prints {"mode":"minify"}: code
-
-```
-a:before{content:"A really long \
-awesome string";color:#0f0;a24:\123456  B;test:url(./img.png);test:url()}
 ```

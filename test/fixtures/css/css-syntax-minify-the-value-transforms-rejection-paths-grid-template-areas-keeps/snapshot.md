@@ -18,11 +18,17 @@ Stylesheet[0,27]
 
 ```
 a {
-grid-template-areas: none;
+  grid-template-areas: none;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-template-areas:none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-template-areas:none}

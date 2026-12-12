@@ -22,7 +22,7 @@ Stylesheet[0,32]
 
 ```
 a::before {
-font-size: "1.2rem";
+  font-size: "1.2rem";
 }
 ```
 
@@ -30,4 +30,10 @@ font-size: "1.2rem";
 
 ```
 a:before{font-size:"1.2rem"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { font-size: "1.2rem"}
 ```

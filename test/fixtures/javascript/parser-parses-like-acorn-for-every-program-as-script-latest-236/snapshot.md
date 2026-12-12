@@ -29,3 +29,9 @@ for (let a = 1, b; ;) break;
 ```
 for(let a=1,b;;)break;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let a = 1, b; ; ) break;
+```

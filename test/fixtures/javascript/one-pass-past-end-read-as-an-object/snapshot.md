@@ -96,27 +96,29 @@ Program[0,383] sourceType="module"
 
 ```
 function upper() {
-var ref = [ "foo" ];
-var value = ref[1];
-return value.toUpperCase();
+  var ref = ["foo"];
+  var value = ref[1];
+  return value.toUpperCase();
 }
 function member() {
-var text = "ab";
-var missing = text[5];
-return missing.x;
+  var text = "ab";
+  var missing = text[5];
+  return missing.x;
 }
 function construct() {
-var holes = [ 1, , 3 ];
-var hole = holes[1];
-return new hole;
+  var holes = [1, , 3];
+  var hole = holes[1];
+  return new hole;
 }
-[ upper, member, construct ].forEach(function(fn) {
-try {
-fn();
-} catch (error) {
-console.log(error.name);
-}
-});
+[upper, member, construct].forEach(
+  function(fn) {
+    try {
+      fn();
+    } catch (error) {
+      console.log(error.name);
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -135,4 +137,32 @@ function upper(){var ref=["foo"];var value=ref[1];return value.toUpperCase()}fun
 
 ```
 [function(){return(void 0).toUpperCase()},function(){return(void 0).x},function(){return new(void 0)}].forEach(function(r){try{r()}catch(r){console.log(r.name)}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function upper() {
+	var ref = ["foo"];
+	var value = ref[1];
+	return value.toUpperCase();
+}
+function member() {
+	var text = "ab";
+	var missing = text[5];
+	return missing.x;
+}
+function construct() {
+	var holes = [1, , 3];
+	var hole = holes[1];
+	return new hole();
+}
+[upper, member, construct].forEach(function (fn) {
+	try {
+		fn();
+	} catch (error) {
+		console.log(error.name);
+	}
+});
+
 ```

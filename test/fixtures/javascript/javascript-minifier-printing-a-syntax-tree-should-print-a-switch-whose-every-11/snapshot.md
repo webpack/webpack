@@ -21,8 +21,8 @@ Program[0,32] sourceType="module"
 
 ```
 switch (x()) {
-default:
-g();
+  default:
+  g();
 }
 ```
 
@@ -33,6 +33,12 @@ switch(x()){default:g()}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
+
+```
+switch(x()){/*! c */default:g()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 switch(x()){/*! c */default:g()}

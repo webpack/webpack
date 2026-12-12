@@ -22,11 +22,17 @@ Stylesheet[0,26]
 
 ```
 a {
-animation: x 1s infinite;
+  animation: x 1s infinite;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{animation:x 1s infinite}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{animation:x 1s infinite}

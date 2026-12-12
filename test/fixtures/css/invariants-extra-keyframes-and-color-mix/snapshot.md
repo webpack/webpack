@@ -62,17 +62,17 @@ Stylesheet[0,250]
 
 ```
 @keyframes pulse {
-0%, 100% {
-opacity: 0.25;
-transform: scale(0.98);
-}
-50% {
-opacity: 1;
-transform: scale(1);
-}
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }.badge {
-animation: pulse 1.5s infinite ease-in-out;
-border-color: color-mix(in srgb, #f00 30%, #00f);
+  animation: pulse 1.5s infinite ease-in-out;
+  border-color: color-mix(in srgb, #f00 30%, #00f);
 }
 ```
 
@@ -80,4 +80,26 @@ border-color: color-mix(in srgb, #f00 30%, #00f);
 
 ```
 @keyframes pulse{0%,to{opacity:.25;transform:scale(.98)}50%{opacity:1;transform:scale(1)}}.badge{border-color:color(srgb .3 0 .7);animation:pulse 1.5s infinite ease-in-out}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.badge {
+  animation: pulse 1.5s infinite ease-in-out;
+  border-color: color-mix(in srgb, #f00 30%, #00f);
+}
+
 ```

@@ -22,7 +22,7 @@ Stylesheet[0,33]
 
 ```
 a {
-fonts: "Arial", sans-serif;
+  fonts: "Arial", sans-serif;
 }
 ```
 
@@ -30,4 +30,10 @@ fonts: "Arial", sans-serif;
 
 ```
 a{fonts:"Arial",sans-serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { fonts: "Arial", sans-serif; }
 ```

@@ -44,11 +44,17 @@ Program[0,65] sourceType="module"
 
 ```
 function f(t, s) {
-t && (s ? this.v = g(1, t, s, "aa") : this.v = g(2, t, s, "aa"));
+  t && (s ? this.v = g(1, t, s, "aa") : this.v = g(2, t, s, "aa"));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(t,s){t&&(s?this.v=g(1,t,s,"aa"):this.v=g(2,t,s,"aa"))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(t,s){t&&(s?this.v=g(1,t,s,"aa"):this.v=g(2,t,s,"aa"))}

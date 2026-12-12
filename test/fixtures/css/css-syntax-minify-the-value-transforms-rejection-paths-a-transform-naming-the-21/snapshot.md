@@ -22,11 +22,17 @@ Stylesheet[0,34]
 
 ```
 a {
-transform: translate(var(--x),0);
+  transform: translate(var(--x),0);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:translate(var(--x),0)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:translate(var(--x),0)}

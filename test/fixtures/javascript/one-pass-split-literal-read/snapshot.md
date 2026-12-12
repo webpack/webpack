@@ -81,9 +81,9 @@ Program[0,381] sourceType="module"
 var count = "a,b,c".split(",").length;
 var second = "a,b,c".split(",")[1];
 function kept(index) {
-var parts = "a,b".split(",");
-parts[1] = "x";
-return [ "a,b,c".split(",")[5], "a,b,c".split(",")[index], parts ];
+  var parts = "a,b".split(",");
+  parts[1] = "x";
+  return ["a,b,c".split(",")[5], "a,b,c".split(",")[index], parts];
 }
 console.log(count, second, kept(0));
 ```
@@ -110,4 +110,20 @@ var count=3,second="b";function kept(t){var a="a,b".split(",");a[1]="x";return["
 
 ```
 var count=3,second="b";function kept(index){var parts="a,b".split(",");parts[1]="x";return["a,b,c".split(",")[5],"a,b,c".split(",")[index],parts]}console.log(count,second,kept(0));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A string literal split by a constant string reads as the array it makes.
+var count = "a,b,c".split(",").length;
+var second = "a,b,c".split(",")[1];
+// An index past it, one not known or a write stays.
+function kept(index) {
+	var parts = "a,b".split(",");
+	parts[1] = "x";
+	return ["a,b,c".split(",")[5], "a,b,c".split(",")[index], parts];
+}
+console.log(count, second, kept(0));
+
 ```

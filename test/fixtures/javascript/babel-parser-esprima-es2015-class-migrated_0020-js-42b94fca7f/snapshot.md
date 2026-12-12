@@ -25,8 +25,8 @@ Program[0,56] sourceType="module"
 
 ```
 class A {
-static constructor() {}
-static constructor() {}
+  static constructor() {}
+  static constructor() {}
 }
 ```
 
@@ -34,4 +34,11 @@ static constructor() {}
 
 ```
 class A{static constructor(){}static constructor(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {static constructor(){} static constructor(){}}
+
 ```

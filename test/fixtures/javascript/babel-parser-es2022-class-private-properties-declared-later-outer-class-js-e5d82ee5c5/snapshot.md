@@ -31,12 +31,12 @@ Program[0,73] sourceType="module"
 
 ```
 class B {
-meth() {
-class A {
-#x=this.#y;
-}
-}
-#y;
+  meth() {
+    class A {
+      #x=this.#y;
+    }
+  }
+  #y;
 }
 ```
 
@@ -44,4 +44,18 @@ class A {
 
 ```
 class B{meth(){class A{#x=this.#y}}#y}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class B {
+  meth() {
+    class A {
+      #x = this.#y;
+    }
+  }
+
+  #y;
+}
 ```

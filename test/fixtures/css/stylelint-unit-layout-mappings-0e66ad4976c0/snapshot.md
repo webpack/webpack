@@ -24,7 +24,7 @@ Stylesheet[0,46]
 
 ```
 a {
-margin-inline-start: calc(100vw - 10px);
+  margin-inline-start: calc(100vw - 10px);
 }
 ```
 
@@ -32,4 +32,10 @@ margin-inline-start: calc(100vw - 10px);
 
 ```
 a{margin-inline-start:calc(100vw - 10px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin-inline-start: calc(100vw - 10px); }
 ```

@@ -26,7 +26,7 @@ Program[0,71] sourceType="module"
 ```
 const a = 0;
 function foo() {
-const b = a;
+  const b = a;
 }
 ```
 
@@ -34,4 +34,15 @@ const b = a;
 
 ```
 const a=0;function foo(){const b=a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+					const a = 0;
+					function foo() {
+						const b = a;
+					}
+				
 ```

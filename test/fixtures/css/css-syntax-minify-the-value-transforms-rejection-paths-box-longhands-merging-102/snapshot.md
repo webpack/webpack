@@ -24,10 +24,10 @@ Stylesheet[0,40]
 
 ```
 a {
-top: 1px;
-bottom: 1px;
-left: 2px;
-right: 2px;
+  top: 1px;
+  bottom: 1px;
+  left: 2px;
+  right: 2px;
 }
 ```
 
@@ -38,6 +38,12 @@ a{inset:1px 2px}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
+
+```
+a{top:1px;bottom:1px;left:2px;right:2px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{top:1px;bottom:1px;left:2px;right:2px}

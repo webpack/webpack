@@ -24,7 +24,7 @@ Stylesheet[0,29]
 
 ```
 h1:not(.heading) {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,4 +32,10 @@ color: red;
 
 ```
 h1:not(.heading){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h1:not( .heading ){color:red}
 ```

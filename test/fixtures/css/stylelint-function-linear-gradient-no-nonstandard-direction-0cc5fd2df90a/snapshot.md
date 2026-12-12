@@ -34,7 +34,7 @@ Stylesheet[0,90]
 
 ```
 .foo {
-background: url(foo.png), -ms-linear-gradient(bottom, #fff, #000), url(bar.png);
+  background: url(foo.png), -ms-linear-gradient(bottom, #fff, #000), url(bar.png);
 }
 ```
 
@@ -42,4 +42,10 @@ background: url(foo.png), -ms-linear-gradient(bottom, #fff, #000), url(bar.png);
 
 ```
 .foo{background:url(foo.png),-ms-linear-gradient(bottom,#fff,#000),url(bar.png)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { background: url(foo.png), -ms-linear-gradient(bottom, #fff, #000 ), url(bar.png); }
 ```

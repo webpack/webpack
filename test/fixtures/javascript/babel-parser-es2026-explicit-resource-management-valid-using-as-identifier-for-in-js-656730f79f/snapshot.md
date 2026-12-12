@@ -50,3 +50,13 @@ for (using``.foo in []) ;
 ```
 for(using in[]);for(using.foo in[]);for(using().foo in[]);for(using``.foo in[]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (using in []);
+for (using.foo in []);
+for (using().foo in []);
+for (using``.foo in []);
+
+```

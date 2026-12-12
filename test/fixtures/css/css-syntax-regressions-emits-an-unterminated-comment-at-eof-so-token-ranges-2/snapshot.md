@@ -15,3 +15,9 @@ Stylesheet[4,4]
 ```
 error[4,4]:eof-in-comment
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* x
+```

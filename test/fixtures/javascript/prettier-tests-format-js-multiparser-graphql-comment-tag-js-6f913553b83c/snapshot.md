@@ -21,7 +21,8 @@ Program[0,247] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const query = `\n      {\n    user(   id :   5  )  {\n      firstName\n\n      lastName\n    }\n  }\n`;
+const query =
+  `\n      {\n    user(   id :   5  )  {\n      firstName\n\n      lastName\n    }\n  }\n`;
 `\n      {\n    user(   id :   5 , type:\n    "without variable assignment"  )  {\n      firstName\n\n      lastName\n    }\n  }\n`;
 ```
 
@@ -29,4 +30,30 @@ const query = `\n      {\n    user(   id :   5  )  {\n      firstName\n\n      l
 
 ```
 const query=`\n      {\n    user(   id :   5  )  {\n      firstName\n\n      lastName\n    }\n  }\n`;`\n      {\n    user(   id :   5 , type:\n    "without variable assignment"  )  {\n      firstName\n\n      lastName\n    }\n  }\n`;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const query = /* GraphQL */`
+      {
+    user(   id :   5  )  {
+      firstName
+
+      lastName
+    }
+  }
+`;
+
+/* GraphQL */`
+      {
+    user(   id :   5 , type:
+    "without variable assignment"  )  {
+      firstName
+
+      lastName
+    }
+  }
+`;
+
 ```

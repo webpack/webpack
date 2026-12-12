@@ -38,11 +38,11 @@ Program[0,52] sourceType="module"
 
 ```
 function f(c) {
-if (c) {
-({}).a(), h();
-} else {
-({}).a(), h();
-}
+  if (c) {
+    ({}).a(), h();
+  } else {
+    ({}).a(), h();
+  }
 }
 ```
 
@@ -56,4 +56,10 @@ function f(c){if(c){({}).a(),h()}else{({}).a(),h()}}
 
 ```
 function f(c){({}.a(),h())}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(c){if(c){({}).a(),h()}else{({}).a(),h()}}
 ```

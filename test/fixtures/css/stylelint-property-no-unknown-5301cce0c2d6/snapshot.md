@@ -18,7 +18,7 @@ Stylesheet[0,37]
 
 ```
 @view-transition {
-navigation: auto;
+  navigation: auto;
 }
 ```
 
@@ -26,4 +26,10 @@ navigation: auto;
 
 ```
 @view-transition{navigation:auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@view-transition { navigation: auto }
 ```

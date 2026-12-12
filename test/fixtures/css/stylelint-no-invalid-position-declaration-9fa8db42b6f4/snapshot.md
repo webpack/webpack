@@ -28,9 +28,9 @@ Stylesheet[0,57]
 
 ```
 @media all {
-@supports (color: red) {
-color: red;
-}
+  @supports (color: red) {
+    color: red;
+  }
 }
 ```
 
@@ -38,4 +38,14 @@ color: red;
 
 ```
 @media all{@supports(color:red){color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all {
+	@supports (color: red) {
+		color: red;
+	}
+}
 ```

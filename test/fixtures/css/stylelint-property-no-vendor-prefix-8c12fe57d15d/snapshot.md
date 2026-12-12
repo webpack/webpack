@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 a {
--wEbKiT-tRaNsFoRm: scale(1);
+  -wEbKiT-tRaNsFoRm: scale(1);
 }
 ```
 
@@ -28,4 +28,10 @@ a {
 
 ```
 a{-webkit-transform:scale(1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -wEbKiT-tRaNsFoRm: scale(1); }
 ```

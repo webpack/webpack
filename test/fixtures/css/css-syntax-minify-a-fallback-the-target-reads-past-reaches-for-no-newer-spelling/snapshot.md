@@ -43,15 +43,15 @@ Stylesheet[0,85]
 
 ```
 a {
-color: rgba(0,0,0,.5);
-top: 0;
-right: 0;
-bottom: 0;
-left: 0;
+  color: rgba(0,0,0,.5);
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
 }@media (min-width:100px) {
-b {
-c: d;
-}
+  b {
+    c: d;
+  }
 }
 ```
 
@@ -74,6 +74,12 @@ a{color:rgba(0,0,0,.5);top:0;right:0;bottom:0;left:0}@media (min-width:100px){b{
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["op_mini all"]}}: code
+
+```
+a{color:rgba(0,0,0,.5);top:0;right:0;bottom:0;left:0}@media (min-width:100px){b{c:d}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:rgba(0,0,0,.5);top:0;right:0;bottom:0;left:0}@media (min-width:100px){b{c:d}}

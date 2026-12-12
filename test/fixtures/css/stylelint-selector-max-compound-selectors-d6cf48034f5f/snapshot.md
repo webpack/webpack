@@ -25,7 +25,7 @@ Stylesheet[0,23]
 
 ```
 a b :not(d) {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -33,4 +33,10 @@ top: 0;
 
 ```
 a b :not(d){top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a b :not(d) { top: 0; }
 ```

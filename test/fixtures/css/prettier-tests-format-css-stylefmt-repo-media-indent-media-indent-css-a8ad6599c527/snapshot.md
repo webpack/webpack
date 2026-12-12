@@ -26,9 +26,9 @@ Stylesheet[0,87]
 
 ```
 .foo {
-@media (max-width:1000px) {
-display: none;
-}
+  @media (max-width:1000px) {
+    display: none;
+  }
 }
 ```
 
@@ -36,4 +36,16 @@ display: none;
 
 ```
 .foo{@media (width<=1000px){display:none}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+    @media(max-width:1000px)
+    {
+        display: none;
+          }
+        }
+
 ```

@@ -21,7 +21,7 @@ Program[0,25] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const o = {["a"]: 1};
+export const o = { ["a"]: 1 };
 ```
 
 ## prints {"mode":"minify"}: code
@@ -31,6 +31,12 @@ export const o={["a"]:1};
 ```
 
 ## prints {"mode":"minify","compress":{"computed_props":false},"mangle":{},"module":true}: code
+
+```
+export const o={["a"]:1};
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 export const o={["a"]:1};

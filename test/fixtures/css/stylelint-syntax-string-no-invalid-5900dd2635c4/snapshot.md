@@ -18,7 +18,7 @@ Stylesheet[0,48]
 
 ```
 @property {
-syntax: "<length> | <percentage>";
+  syntax: "<length> | <percentage>";
 }
 ```
 
@@ -26,4 +26,10 @@ syntax: "<length> | <percentage>";
 
 ```
 @property{syntax:"<length> | <percentage>"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property { syntax: "<length> | <percentage>"; }
 ```

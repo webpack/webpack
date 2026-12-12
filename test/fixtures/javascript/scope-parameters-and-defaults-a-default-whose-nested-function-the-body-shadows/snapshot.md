@@ -29,10 +29,13 @@ Program[0,53] sourceType="module"
 
 ```
 let a;
-function foo(b = function() {
-a;
-}) {
-let a;
+function foo(
+  b =
+    function() {
+      a;
+    }
+) {
+  let a;
 }
 ```
 
@@ -40,4 +43,10 @@ let a;
 
 ```
 let a;function foo(b=function(){a}){let a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; function foo(b = function () { a }) { let a; }
 ```

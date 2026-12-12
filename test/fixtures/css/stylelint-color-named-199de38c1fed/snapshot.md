@@ -26,7 +26,7 @@ Stylesheet[0,40]
 
 ```
 a {
-font: 10px/14px Brown, sans-serif;
+  font: 10px/14px Brown, sans-serif;
 }
 ```
 
@@ -34,4 +34,10 @@ font: 10px/14px Brown, sans-serif;
 
 ```
 a{font:10px/14px Brown,sans-serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: 10px/14px Brown, sans-serif; }
 ```

@@ -91,13 +91,13 @@ Program[0,260] sourceType="module"
 ```
 if (a) b; else c;
 if (a) {
-if (b) c;
+  if (b) c;
 } else d;
 if (a) for (;;) if (b) c; else d;
 if (a) while (b) if (c) d; else e; else f;
 if (a) label: if (b) c; else d;
 if (a) do {
-b;
+  b;
 } while (c); else d;
 if (a) b; else if (c) d; else e;
 if (a) if (b) c; else d;
@@ -155,4 +155,10 @@ a?b:c;if(a){if(b)c}else d;if(a)for(;;)b?c:d;if(a)for(;b;)c?d:e;else f;if(a)b?c:d
 
 ```
 a?b:c;if(a){if(b)c}else d;if(a)for(;;)b?c:d;if(a)for(;b;)c?d:e;else f;if(a)b?c:d;if(a)do{b}while(c);else d;a?b:c?d:e;if(a)b?c:d;a;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) b; else c; if (a) { if (b) c } else d; if (a) for (;;) if (b) c; else d; if (a) while (b) if (c) d; else e; else f; if (a) label: if (b) c; else d; if (a) do b; while (c); else d; if (a) b; else if (c) d; else e; if (a) if (b) c; else d; if (a) ; else ;
 ```

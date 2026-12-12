@@ -22,3 +22,9 @@ error[24,24]:eof-in-qualified-rule
 Declaration[0,24] name="color" important name[0,5] value[7,10]
   value: Ident[7,10] value="red"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+color: red !import\61 nt
+```

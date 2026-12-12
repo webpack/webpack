@@ -132,34 +132,44 @@ Program[0,622] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-function report() {
-console.log.apply(console, arguments);
-}
-function warn(container, type) {
-report("inserted", container, type);
-}
-function insert(fiber, node) {
-warn(fiber.container, node.type);
-}
-function swapped(fiber, node) {
-(function(container, type) {
-report("swapped", type, container);
-})(fiber.container, node.type);
-}
-var log = [];
-var fiber = {get container() {
-log.push("container");
-return "root";
-}};
-var node = {get type() {
-log.push("type");
-return "div";
-}};
-insert(fiber, node);
-swapped(fiber, node);
-console.log(log.join());
-})();
+(
+  function() {
+    function report() {
+      console.log.apply(console, arguments);
+    }
+    function warn(container, type) {
+      report("inserted", container, type);
+    }
+    function insert(fiber, node) {
+      warn(fiber.container, node.type);
+    }
+    function swapped(fiber, node) {
+      (
+        function(container, type) {
+          report("swapped", type, container);
+        }
+      )(fiber.container, node.type);
+    }
+    var log = [];
+    var fiber =
+      {
+        get container() {
+          log.push("container");
+          return "root";
+        }
+      };
+    var node =
+      {
+        get type() {
+          log.push("type");
+          return "div";
+        }
+      };
+    insert(fiber, node);
+    swapped(fiber, node);
+    console.log(log.join());
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -172,4 +182,42 @@ console.log(log.join());
 
 ```
 !function(){function report(){console.log.apply(console,arguments)}var log=[],fiber={get container(){log.push("container");return"root"}},node={get type(){log.push("type");return"div"}};report("inserted",fiber.container,node.type),function(fiber,node){!function(container){report("swapped",node.type,container)}(fiber.container)}(fiber,node),console.log(log.join())}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	function report() {
+		console.log.apply(console, arguments);
+	}
+	function warn(container, type) {
+		report("inserted", container, type);
+	}
+	function insert(fiber, node) {
+		warn(fiber.container, node.type);
+	}
+	function swapped(fiber, node) {
+		(function (container, type) {
+			report("swapped", type, container);
+		})(fiber.container, node.type);
+	}
+	var log = [];
+	var fiber = {
+		get container() {
+			log.push("container");
+			return "root";
+		}
+	};
+	var node = {
+		get type() {
+			log.push("type");
+			return "div";
+		}
+	};
+	insert(fiber, node);
+	swapped(fiber, node);
+	console.log(log.join());
+})();
+
 ```

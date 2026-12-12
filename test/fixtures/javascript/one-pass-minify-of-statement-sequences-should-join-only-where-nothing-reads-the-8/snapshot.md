@@ -25,11 +25,13 @@ Program[0,40] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-if (c) return;
-a();
-return 1;
-})();
+(
+  function() {
+    if (c) return;
+    a();
+    return 1;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -42,4 +44,10 @@ return 1;
 
 ```
 c||a();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){if(c)return;a();return 1})()
 ```

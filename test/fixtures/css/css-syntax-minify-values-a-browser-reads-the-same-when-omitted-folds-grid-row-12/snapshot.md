@@ -22,11 +22,17 @@ Stylesheet[0,21]
 
 ```
 a {
-grid-area: é/1/auto;
+  grid-area: é/1/auto;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-area:é/1/auto}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-area:é/1/auto}

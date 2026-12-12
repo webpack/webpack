@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 a {
-padding: some-Function(5px);
+  padding: some-Function(5px);
 }
 ```
 
@@ -28,4 +28,10 @@ padding: some-Function(5px);
 
 ```
 a{padding:some-function(5px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: some-Function(5px); }
 ```

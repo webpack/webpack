@@ -37,11 +37,17 @@ Program[0,42] sourceType="module"
 
 ```
 function f(t, o) {
-if (t) o.a = x + y + z; else o.a = 1;
+  if (t) o.a = x + y + z; else o.a = 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(t,o){if(t)o.a=x+y+z;else o.a=1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(t,o){if(t)o.a=x+y+z;else o.a=1}

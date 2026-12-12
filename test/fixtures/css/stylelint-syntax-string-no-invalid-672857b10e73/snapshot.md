@@ -18,7 +18,7 @@ Stylesheet[0,38]
 
 ```
 @property {
-syntax: "<alpha-value>+";
+  syntax: "<alpha-value>+";
 }
 ```
 
@@ -26,4 +26,10 @@ syntax: "<alpha-value>+";
 
 ```
 @property{syntax:"<alpha-value>+"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property { syntax: "<alpha-value>+" }
 ```

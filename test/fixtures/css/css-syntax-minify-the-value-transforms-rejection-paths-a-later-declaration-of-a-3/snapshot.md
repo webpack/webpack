@@ -20,12 +20,18 @@ Stylesheet[0,27]
 
 ```
 a {
-width: 100vw;
-width: 100dvw;
+  width: 100vw;
+  width: 100dvw;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{width:100vw;width:100dvw}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{width:100vw;width:100dvw}

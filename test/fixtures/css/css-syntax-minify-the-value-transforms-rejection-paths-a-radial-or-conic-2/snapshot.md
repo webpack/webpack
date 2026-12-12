@@ -27,7 +27,7 @@ Stylesheet[0,50]
 
 ```
 a {
-background: radial-gradient(at 50% 50%,red,blue);
+  background: radial-gradient(at 50% 50%,red,blue);
 }
 ```
 
@@ -35,4 +35,10 @@ background: radial-gradient(at 50% 50%,red,blue);
 
 ```
 a{background:radial-gradient(red,blue)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:radial-gradient(at 50% 50%,red,blue)}
 ```

@@ -63,9 +63,16 @@ Program[0,231] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {zMarked: 1, zUnmarked: 2, _zUnder: 3};
-Object.defineProperty(o, "zDefined", {value: 4, enumerable: true});
-console.log(o.zMarked, o.zUnmarked, o._zUnder, o["_zUnder"], o.zDefined, "zDefined" in o);
+var o = { zMarked: 1, zUnmarked: 2, _zUnder: 3 };
+Object.defineProperty(o, "zDefined", { value: 4, enumerable: true });
+console.log(
+  o.zMarked,
+  o.zUnmarked,
+  o._zUnder,
+  o["_zUnder"],
+  o.zDefined,
+  "zDefined" in o
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -126,4 +133,10 @@ var o={o:1,zUnmarked:2,_zUnder:3};Object.defineProperty(o,"zDefined",{value:4,en
 
 ```
 var o={o:1,i:2,U:3};Object.defineProperty(o,"m",{value:4,enumerable:!0}),console.log(o.o,o.i,o.U,o._zUnder,o.m,"m"in o);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = { /*@__MANGLE_PROP__*/ zMarked: 1, zUnmarked: 2, _zUnder: 3 }; Object.defineProperty(o, "zDefined", { value: 4, enumerable: true }); console.log(o.zMarked, o.zUnmarked, o._zUnder, o["_zUnder"], o.zDefined, "zDefined" in o);
 ```

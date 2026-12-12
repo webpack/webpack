@@ -34,3 +34,12 @@ var a;
 ```
 export{a};as(1);var a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { a }
+as(1);
+var a;
+
+```

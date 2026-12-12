@@ -18,11 +18,18 @@ Program[0,32] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({"この事はつもり素晴らしいことさ": "35jL9V"});
+({ "この事はつもり素晴らしいことさ": "35jL9V" });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({"この事はつもり素晴らしいことさ":"35jL9V"});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({'この事はつもり素晴らしいことさ': '35jL9V'})
+
 ```

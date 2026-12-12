@@ -33,10 +33,12 @@ Program[0,176] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(function() {
-var unsetName;
-return Object.keys({[unsetName]: 1});
-}());
+console.log(
+  function() {
+    var unsetName;
+    return Object.keys({ [unsetName]: 1 });
+  }()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -61,4 +63,17 @@ console.log(function(){return["undefined"]}());
 
 ```
 console.log(function(){return["undefined"]}());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// `Object.keys` of a computed key a name nothing sets reads keys `undefined`.
+console.log(
+	(function () {
+		var unsetName;
+		return Object.keys({ [unsetName]: 1 });
+	})()
+);
+
 ```

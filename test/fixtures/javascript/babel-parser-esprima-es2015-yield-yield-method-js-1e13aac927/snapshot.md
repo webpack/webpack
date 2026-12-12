@@ -19,11 +19,18 @@ Program[0,17] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({yield() {}});
+({ yield() {} });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({yield(){}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({ yield() {} })
+
 ```

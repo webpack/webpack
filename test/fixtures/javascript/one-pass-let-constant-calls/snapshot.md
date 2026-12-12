@@ -148,20 +148,20 @@ let later = () => {};
 later = () => "written";
 console.log(later(), later());
 function early() {
-return kept();
+  return kept();
 }
 try {
-console.log(early());
+  console.log(early());
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 const kept = () => "kept";
 console.log(kept(), kept());
 const read = () => {};
 console.log(read(), read(), typeof read);
 {
-const inner = () => {};
-console.log(inner(), inner());
+  const inner = () => {};
+  console.log(inner(), inner());
 }
 ```
 
@@ -181,4 +181,33 @@ console.log(void 0,void 0,"label","label","label",void 0,void 0),console.log("wr
 
 ```
 let none=()=>{};const label=()=>"label",ignore=function(a){};console.log(none(),none(),label(),label(),label(),ignore(),ignore());let later=()=>{};later=()=>"written",console.log(later(),later());function early(){return kept()}try{console.log(early())}catch(e){console.log(e.name)}const kept=()=>"kept";console.log(kept(),kept());const read=()=>{};console.log(read(),read(),"function"),console.log(void 0,void 0);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+let none = () => {};
+const label = () => "label";
+const ignore = function (a) {};
+console.log(none(), none(), label(), label(), label(), ignore(1), ignore(2));
+let later = () => {};
+later = () => "written";
+console.log(later(), later());
+function early() {
+	return kept();
+}
+try {
+	console.log(early());
+} catch (e) {
+	console.log(e.name);
+}
+const kept = () => "kept";
+console.log(kept(), kept());
+const read = () => {};
+console.log(read(), read(), typeof read);
+{
+	const inner = () => {};
+	console.log(inner(), inner());
+}
+
 ```

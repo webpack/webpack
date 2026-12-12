@@ -28,11 +28,11 @@ Stylesheet[0,48]
 
 ```
 .p {
-.a {
-grid-area: 1/1;
-color: red;
-grid-row-start: 2;
-}
+  .a {
+    grid-area: 1/1;
+    color: red;
+    grid-row-start: 2;
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ grid-row-start: 2;
 
 ```
 .p{.a{color:red;grid-area:2/1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{grid-area:1/1;color:red;grid-row-start:2}}
 ```

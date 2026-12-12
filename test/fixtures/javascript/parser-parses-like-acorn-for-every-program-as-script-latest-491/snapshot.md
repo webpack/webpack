@@ -49,3 +49,9 @@ using instanceof x;
 ```
 using=1;using(x);using.x;using[0];using++;using instanceof x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+using = 1; using(x); using.x; using[0]; using++; using instanceof x;
+```

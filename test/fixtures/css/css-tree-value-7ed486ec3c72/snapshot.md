@@ -19,11 +19,17 @@ Stylesheet[0,23]
 
 ```
 a {
-p: -moz-element(#foo);
+  p: -moz-element(#foo);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:-moz-element(#foo)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:-moz-element(#foo)}

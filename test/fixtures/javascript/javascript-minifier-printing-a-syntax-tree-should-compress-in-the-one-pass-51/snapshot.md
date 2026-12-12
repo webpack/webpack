@@ -46,12 +46,17 @@ Program[0,138] sourceType="module"
 
 ```
 function f() {
-return [ undefined, function(a = undefined) {
-return a;
-}, {k: undefined}, {undefined: undefined} ];
+  return [
+    undefined,
+    function(a = undefined) {
+      return a;
+    },
+    { k: undefined },
+    { undefined: undefined }
+  ];
 }
 var v = undefined;
-({k: v} = o);
+({ k: v } = o);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -64,4 +69,10 @@ function f(){return[undefined,function(a=undefined){return a},{k:undefined},{und
 
 ```
 function f(){return[void 0,function(n=void 0){return n},{k:void 0},{undefined:void 0}]}var v=void 0;({k:v}=o);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ return [undefined, function(a = undefined){ return a }, { k: undefined }, { undefined }] } var v = undefined; ({ k: v } = o)
 ```

@@ -7,7 +7,7 @@ attr[8,27|29,35|28,29|35,36]" open[0,37|1,7] end=37
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,37]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[0,37]:expected-doctype-but-got-start-tag warning[37,37]:expected-closing
 
 ```
 <button popovertargetaction=toggle></button>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<button popovertargetaction="toggle">
 ```

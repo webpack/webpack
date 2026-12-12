@@ -7,7 +7,7 @@ attr[8,15|17,31|16,17|31,32]" open[0,33|1,7] text[33,42] close[42,51|44,50] text
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,1047]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -81,17 +81,22 @@ warning[0,33]:expected-doctype-but-got-start-tag
 ```
 <button onclick="alert(    '1')">click me!</button>
 
-<div onclick="handleClick(  event  )" onmouseover="showTooltip( this )" onmouseout="hideTooltip(  )">Hover me</div>
+<div
+  onclick="handleClick(  event  )" onmouseover="showTooltip( this )"
+  onmouseout="hideTooltip(  )"
+>Hover me</div>
 
-<img onerror='handleError(  this  )' onload="imageLoaded(  event  )" />
+<img onerror='handleError(  this  )' onload="imageLoaded(  event  )"/>
 
-<button onclick="(event) =>   {  console.log('clicked');  handleClick(  event  );  }">Modern JS</button>
+<button
+  onclick="(event) =>   {  console.log('clicked');  handleClick(  event  );  }"
+>Modern JS</button>
 
 <div onclick="processData(  { id: 123, name: 'test'  },  [ 1,  2, 3 ]  )">Data</div>
 
 <button onclick="api.user.get(  123  ).then(  data =>   updateUI( data )  )">API Call</button>
 
-<input onfocus="highlightField(  this  )" onblur="validateField( this.value )" />
+<input onfocus="highlightField(  this  )" onblur="validateField( this.value )"/>
 <select onchange="filterResults(  this.value,  this.selectedIndex  )">
   <option>Option 1</option>
 </select>
@@ -135,6 +140,49 @@ warning[0,33]:expected-doctype-but-got-start-tag
 <button onclick="api.user.get(  123  ).then(  data =>   updateUI( data )  )">API Call</button>
 
 <input onfocus="highlightField(  this  )" onblur="validateField( this.value )">
+<select onchange="filterResults(  this.value,  this.selectedIndex  )">
+  <option>Option 1</option>
+</select>
+
+<button onclick="
+   alert(1);           alert(2);
+ ">Click</button>
+
+<button onclick="
+    return false
+  ">Click</button>
+
+<button onclick="
+  console.log(arguments)
+  ">Click</button>
+
+<button onclick="
+  console.log(onclick)
+  ">Click</button>
+
+<button onclick="
+  'use strict'
+  console.log(onclick)
+  ">Click</button>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<button onclick="alert(    '1')">click me!</button>
+
+<div onclick="handleClick(  event  )" onmouseover="showTooltip( this )" onmouseout="hideTooltip(  )">Hover me</div>
+
+<img onerror='handleError(  this  )' onload="imageLoaded(  event  )" />
+
+<button onclick="(event) =>   {  console.log('clicked');  handleClick(  event  );  }">Modern JS</button>
+
+<div onclick="processData(  { id: 123, name: 'test'  },  [ 1,  2, 3 ]  )">Data</div>
+
+<button onclick="api.user.get(  123  ).then(  data =>   updateUI( data )  )">API Call</button>
+
+<input onfocus="highlightField(  this  )" onblur="validateField( this.value )" />
 <select onchange="filterResults(  this.value,  this.selectedIndex  )">
   <option>Option 1</option>
 </select>

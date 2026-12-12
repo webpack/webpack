@@ -36,11 +36,14 @@ Program[0,174] sourceType="module"
 
 ```
 function a() {
-function b() {
-queryThenMutateDOM(() => {
-title = SomeThing.call(root, "someLongStringThatPushesThisTextReallyFar")[0];
-});
-}
+  function b() {
+    queryThenMutateDOM(
+      () => {
+        title =
+          SomeThing.call(root, "someLongStringThatPushesThisTextReallyFar")[0];
+      }
+    );
+  }
 }
 ```
 
@@ -48,4 +51,19 @@ title = SomeThing.call(root, "someLongStringThatPushesThisTextReallyFar")[0];
 
 ```
 function a(){function b(){queryThenMutateDOM(()=>{title=SomeThing.call(root,"someLongStringThatPushesThisTextReallyFar")[0]})}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {
+  function b() {
+	queryThenMutateDOM(
+      () => {
+        title = SomeThing.call(root, 'someLongStringThatPushesThisTextReallyFar')[0];
+      }
+    );
+  }
+}
+
 ```

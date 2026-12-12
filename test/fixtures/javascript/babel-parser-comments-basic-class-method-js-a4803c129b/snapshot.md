@@ -29,16 +29,28 @@ Program[0,220] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-f(a) {}
-});
-(class {
-#f(a) {}
-});
+(
+  class {
+    f(a) {}
+  }
+);
+(
+  class {
+    #f(a) {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (class{f(a){}});(class{#f(a){}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(/* 1 */ class /* 2 */ { /* 3 */ f /* 4 */ (/* 5 */ a /* 6 */, /* 7 */) /* 8 */ { /* 9 */ } /* 10 */ } /* 11 */);
+(class /* 1 */ { /* 2 */ #f /* 3 */ (/* 4 */ a /* 5 */, /* 6 */) /* 7 */ { /* 8 */ } /* 9 */ } /* 10 */);
+
 ```

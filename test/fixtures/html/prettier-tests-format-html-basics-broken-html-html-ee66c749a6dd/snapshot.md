@@ -7,7 +7,7 @@ comment[0,83|4,80|0,4]<!-- text[83,84] open[84,89|85,88] open[89,95|90,94] warni
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,144]
   childNodes[0]: Comment[0,83] value=" \n#7241, \nreproduction:\ntwo different element,\nlinebreak\n`<`\nextra space(s)\n"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -39,4 +39,23 @@ extra space(s)
 
 <                                           
 </span></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- 
+#7241, 
+reproduction:
+two different element,
+linebreak
+`<`
+extra space(s)
+-->
+<div><span>
+
+
+
+<                                           
+
 ```

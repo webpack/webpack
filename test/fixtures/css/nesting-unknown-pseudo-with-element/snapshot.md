@@ -36,9 +36,9 @@ Stylesheet[0,55]
 
 ```
 .parent,:unknown,.z::before {
-.target {
-color: rgb(1,2,3);
-}
+  .target {
+    color: rgb(1,2,3);
+  }
 }
 ```
 
@@ -46,4 +46,11 @@ color: rgb(1,2,3);
 
 ```
 .parent,.z:before,:unknown{.target{color:#010203}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.parent,:unknown,.z::before{.target{color:rgb(1,2,3)}}
+
 ```

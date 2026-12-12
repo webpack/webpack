@@ -18,7 +18,7 @@ Stylesheet[0,13]
 
 ```
 a {
-width: 16px;
+  width: 16px;
 }
 ```
 
@@ -35,6 +35,12 @@ a{width:1pc}
 ```
 
 ## prints {"mode":"minify","convertLengthUnits":false}: code
+
+```
+a{width:16px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{width:16px}

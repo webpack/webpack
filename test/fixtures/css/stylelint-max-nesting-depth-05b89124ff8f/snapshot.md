@@ -27,11 +27,11 @@ Stylesheet[0,33]
 
 ```
 a {
-&:visited {
-b {
-top: 0;
-}
-}
+  &:visited {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -39,4 +39,10 @@ top: 0;
 
 ```
 a{&:visited{b{top:0}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:visited { b { top: 0; } } }
 ```

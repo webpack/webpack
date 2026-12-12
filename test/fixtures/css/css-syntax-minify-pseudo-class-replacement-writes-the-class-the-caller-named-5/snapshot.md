@@ -22,7 +22,7 @@ Stylesheet[0,24]
 
 ```
 a:not(:hover) {
-color: red;
+  color: red;
 }
 ```
 
@@ -36,4 +36,10 @@ a:not(:hover){color:red}
 
 ```
 a:not(.hovered){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not(:hover){color:red}
 ```

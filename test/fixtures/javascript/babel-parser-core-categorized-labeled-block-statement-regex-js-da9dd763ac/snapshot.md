@@ -23,7 +23,7 @@ Program[0,18] sourceType="module"
 
 ```
 a: {
-b: 1;
+  b: 1;
 }
 /2/;
 ```
@@ -32,4 +32,11 @@ b: 1;
 
 ```
 a:{b:1}/2/;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a : { b : 1 }/2/;
+
 ```

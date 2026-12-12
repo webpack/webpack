@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 a {
---baz: 10px;
+  --baz: 10px;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{--baz:10px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --baz: 10px; }
 ```

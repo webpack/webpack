@@ -49,23 +49,23 @@ Stylesheet[0,335]
 
 ```
 @viewport {
-min-width: 640px;
-max-width: 800px;
+  min-width: 640px;
+  max-width: 800px;
 }@viewport {
-min-width: 640px;
-max-width: 800px;
+  min-width: 640px;
+  max-width: 800px;
 }@viewport {
-min-width: 640px;
-max-width: 800px;
+  min-width: 640px;
+  max-width: 800px;
 }@viewport {
-min-width: 640px;
-max-width: 800px;
+  min-width: 640px;
+  max-width: 800px;
 }@viewport {
-min-width: 640px;
-max-width: 800px;
+  min-width: 640px;
+  max-width: 800px;
 }@viewport {
-min-width: 640px;
-max-width: 800px;
+  min-width: 640px;
+  max-width: 800px;
 }
 ```
 
@@ -73,4 +73,63 @@ max-width: 800px;
 
 ```
 @viewport{min-width:640px;max-width:800px}@viewport{min-width:640px;max-width:800px}@viewport{min-width:640px;max-width:800px}@viewport{min-width:640px;max-width:800px}@viewport{min-width:640px;max-width:800px}@viewport{min-width:640px;max-width:800px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@viewport {
+  min-width: 640px;
+  max-width: 800px;
+}
+
+@viewport {
+min-width: 640px;
+max-width: 800px;
+}
+
+@viewport{
+  min-width: 640px;
+  max-width: 800px;
+}
+
+@viewport  {
+  min-width: 640px;
+  max-width: 800px;
+}
+
+@viewport
+{
+min-width
+:
+640px
+;
+max-width
+:
+800px
+;
+}
+
+@viewport
+
+{
+
+min-width
+
+:
+
+640px
+
+;
+
+max-width
+
+:
+
+800px
+
+;
+
+}
+
 ```

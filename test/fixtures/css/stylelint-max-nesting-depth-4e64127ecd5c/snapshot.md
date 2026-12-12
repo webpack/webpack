@@ -32,15 +32,15 @@ Stylesheet[0,44]
 
 ```
 @media print {
-a {
-b {
-c {
-d {
-top: 0;
-}
-}
-}
-}
+  a {
+    b {
+      c {
+        d {
+          top: 0;
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ top: 0;
 
 ```
 @media print{a{b{c{d{top:0}}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print { a { b { c { d { top: 0; }}}}}
 ```

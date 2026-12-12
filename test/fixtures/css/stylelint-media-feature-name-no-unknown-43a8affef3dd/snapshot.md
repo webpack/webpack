@@ -21,6 +21,5 @@ Stylesheet[0,42]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (environment-blending: additive) {
-}
+@media (environment-blending: additive) {}
 ```

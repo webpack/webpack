@@ -28,3 +28,10 @@ import type, { bar } from "foo";
 ```
 import type,{bar}from"foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import type, { bar } from 'foo';
+
+```

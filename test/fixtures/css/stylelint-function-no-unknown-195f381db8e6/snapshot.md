@@ -26,7 +26,7 @@ Stylesheet[0,52]
 
 ```
 a {
-animation-timing-function: linear(0, 0.25, 1);
+  animation-timing-function: linear(0, 0.25, 1);
 }
 ```
 
@@ -34,4 +34,10 @@ animation-timing-function: linear(0, 0.25, 1);
 
 ```
 a{animation-timing-function:linear(0,.25,1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-timing-function: linear(0, 0.25, 1); }
 ```

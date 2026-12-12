@@ -21,8 +21,8 @@ Stylesheet[0,37]
 
 ```
 p {
-content: "foo";
-content: "bar";
+  content: "foo";
+  content: "bar";
 }
 ```
 
@@ -30,4 +30,10 @@ content: "bar";
 
 ```
 p{content:"foo";content:"bar"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p { content: "foo"; content: "bar"; }
 ```

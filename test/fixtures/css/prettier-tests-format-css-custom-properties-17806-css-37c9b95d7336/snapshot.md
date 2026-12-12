@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 :root {
---l: , #000;
+  --l: , #000;
 }
 ```
 
@@ -30,4 +30,13 @@ Stylesheet[0,25]
 
 ```
 :root{--l:,#000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:root {
+  --l: , #000;
+}
+
 ```

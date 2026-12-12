@@ -18,7 +18,7 @@ Stylesheet[0,20]
 
 ```
 a {
-text-align: center;
+  text-align: center;
 }
 ```
 
@@ -29,6 +29,12 @@ a{text-align:center}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{text-align:center}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{text-align:center}

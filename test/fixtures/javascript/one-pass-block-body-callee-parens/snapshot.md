@@ -83,29 +83,37 @@ Program[0,338] sourceType="module"
 ```
 var log = console.log;
 function run(factory) {
-factory();
-log("after");
+  factory();
+  log("after");
 }
-run(function() {
-return function(fn) {
-fn();
-}(function() {
-return 1;
-});
-});
+run(
+  function() {
+    return function(fn) {
+      fn();
+    }(
+      function() {
+        return 1;
+      }
+    );
+  }
+);
 function call(f) {
-f();
+  f();
 }
 try {
-call(function() {
-return function(fn) {
-fn();
-}(function() {
-throw "thrown";
-});
-});
+  call(
+    function() {
+      return function(fn) {
+        fn();
+      }(
+        function() {
+          throw "thrown";
+        }
+      );
+    }
+  );
 } catch (e) {
-log("caught", e);
+  log("caught", e);
 }
 ```
 
@@ -118,11 +126,43 @@ var log=console.log;function run(factory){factory();log("after")}run(function(){
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=console.log;log("after");try{!function(){throw"thrown"}()}catch(e){log("caught",e)}
+var log=console.log;log("after");try{throw"thrown"}catch(e){log("caught",e)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 var log=console.log;function run(factory){factory(),log("after")}run(function(){});function call(f){f()}try{call(function(){throw"thrown"})}catch(e){log("caught",e)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = console.log;
+function run(factory) {
+	factory();
+	log("after");
+}
+run(function () {
+	return (function (fn) {
+		fn();
+	})(function () {
+		return 1;
+	});
+});
+function call(f) {
+	f();
+}
+try {
+	call(function () {
+		return (function (fn) {
+			fn();
+		})(function () {
+			throw "thrown";
+		});
+	});
+} catch (e) {
+	log("caught", e);
+}
+
 ```

@@ -20,12 +20,18 @@ Stylesheet[0,34]
 
 ```
 a {
-overflow: auto;
-overflow-y: hidden;
+  overflow: auto;
+  overflow-y: hidden;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{overflow:auto;overflow-y:hidden}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{overflow:auto;overflow-y:hidden}

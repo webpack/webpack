@@ -20,8 +20,8 @@ Stylesheet[0,32]
 
 ```
 a {
-padding: 0;
-padding-bottom: 1rem;
+  padding: 0;
+  padding-bottom: 1rem;
 }
 ```
 
@@ -29,4 +29,10 @@ padding-bottom: 1rem;
 
 ```
 a{padding:0 0 1rem}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{padding:0;padding-bottom:1rem}
 ```

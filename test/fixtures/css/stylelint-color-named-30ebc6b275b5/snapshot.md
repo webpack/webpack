@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-color: transparent;
+  color: transparent;
 }
 ```
 
@@ -27,4 +27,10 @@ color: transparent;
 
 ```
 a{color:#0000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: transparent; }
 ```

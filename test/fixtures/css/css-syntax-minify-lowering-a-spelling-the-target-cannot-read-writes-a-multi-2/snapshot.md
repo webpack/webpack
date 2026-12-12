@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-display: flex inline;
+  display: flex inline;
 }
 ```
 
@@ -34,4 +34,10 @@ a{display:flex inline}
 
 ```
 a{display:inline-flex}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:flex inline}
 ```

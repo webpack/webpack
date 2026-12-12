@@ -61,6 +61,40 @@ Document[0,1179]
   <linearGradient id="a">
     <stop stop-color="#f00" offset="0"/>
   </linearGradient>
+  <linearGradient
+  id="linearGradient3520" href="#a" gradientUnits="userSpaceOnUse"
+  gradientTransform="translate(7991.4092,-7484.0182)" x1="475.01208"
+  y1="29234.521" x2="-1343.6307" y2="29445.83"
+/>
+  <filter
+  id="c" style="color-interpolation-filters:sRGB" x="-0.2760295"
+  width="1.5520591" y="-0.33142158" height="1.6628431"
+>
+    <feGaussianBlur stdDeviation="331.22039"/>
+  </filter>
+  <g transform="matrix(5.8862959,0,0,5.8862959,-228.3949,1414.6785)">
+    <path
+  d="m 6416.0915,21026.021 c 496.2734,-430.162 1156.7926,-524.889 1495.2326,-581.643 1461.5227,-245.087 1539.467,2033.775 96.1224,2234.099 -524.6707,72.82 -1265.3758,450.675 -1679.5812,-402.754 -315.0174,-535.208 -91.5956,-1058.609 88.2262,-1249.702 z"
+  style="opacity:1;fill:url(#linearGradient3520);fill-opacity:1;stroke:none;stroke-width:16.60000038;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;filter:url(#c)"
+  transform="matrix(0.07412091,0,0,0.07412091,-359.59058,-1695.4044)"
+/>
+  </g>
+</svg>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"cleanupSvgStructure":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<svg height="1740.1298" width="1950.1315" xmlns="http://www.w3.org/2000/svg"><linearGradient id="a"><stop offset="0" stop-color="red"/></linearGradient><linearGradient id="linearGradient3520" gradientTransform="translate(7991.4092,-7484.0182)" gradientUnits="userSpaceOnUse" href="#a" x1="475.01208" x2="-1343.6307" y1="29234.521" y2="29445.83"/><filter id="c" height="1.6628431" style="color-interpolation-filters:srgb" width="1.5520591" x="-.2760295" y="-.33142158"><feGaussianBlur stdDeviation="331.22039"/></filter><path style="opacity:1;fill:url(#linearGradient3520);fill-opacity:1;stroke:none;stroke-width:16.60000038;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;filter:url(#c)" d="m6416.0915 21026.021c496.2734-430.162 1156.7926-524.889 1495.2326-581.643 1461.5227-245.087 1539.467 2033.775 96.1224 2234.099-524.6707 72.82-1265.3758 450.675-1679.5812-402.754-315.0174-535.208-91.5956-1058.609 88.2262-1249.702z" transform="matrix(5.8862959,0,0,5.8862959,-228.3949,1414.6785) matrix(.07412091 0 0 .07412091 -359.59058 -1695.4044)"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="1950.1315" height="1740.1298">
+  <linearGradient id="a">
+    <stop stop-color="#f00" offset="0"/>
+  </linearGradient>
   <linearGradient id="linearGradient3520" href="#a" gradientUnits="userSpaceOnUse" gradientTransform="translate(7991.4092,-7484.0182)" x1="475.01208" y1="29234.521" x2="-1343.6307" y2="29445.83"/>
   <filter id="c" style="color-interpolation-filters:sRGB" x="-0.2760295" width="1.5520591" y="-0.33142158" height="1.6628431">
     <feGaussianBlur stdDeviation="331.22039"/>
@@ -71,8 +105,20 @@ Document[0,1179]
 </svg>
 ```
 
-## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgColors":true,"shortenSvgPathData":true,"cleanupSvgStructure":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<svg height="1740.1298" width="1950.1315" xmlns="http://www.w3.org/2000/svg"><linearGradient id="a"><stop offset="0" stop-color="red"/></linearGradient><linearGradient id="linearGradient3520" gradientTransform="translate(7991.4092,-7484.0182)" gradientUnits="userSpaceOnUse" href="#a" x1="475.01208" x2="-1343.6307" y1="29234.521" y2="29445.83"/><filter id="c" height="1.6628431" style="color-interpolation-filters:srgb" width="1.5520591" x="-.2760295" y="-.33142158"><feGaussianBlur stdDeviation="331.22039"/></filter><path style="opacity:1;fill:url(#linearGradient3520);fill-opacity:1;stroke:none;stroke-width:16.60000038;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;filter:url(#c)" d="m6416.0915 21026.021c496.2734-430.162 1156.7926-524.889 1495.2326-581.643 1461.5227-245.087 1539.467 2033.775 96.1224 2234.099-524.6707 72.82-1265.3758 450.675-1679.5812-402.754-315.0174-535.208-91.5956-1058.609 88.2262-1249.702z" transform="matrix(5.8862959,0,0,5.8862959,-228.3949,1414.6785) matrix(.07412091 0 0 .07412091 -359.59058 -1695.4044)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1950.1315" height="1740.1298">
+  <linearGradient id="a">
+    <stop stop-color="#f00" offset="0"/>
+  </linearGradient>
+  <linearGradient id="linearGradient3520" href="#a" gradientUnits="userSpaceOnUse" gradientTransform="translate(7991.4092,-7484.0182)" x1="475.01208" y1="29234.521" x2="-1343.6307" y2="29445.83"/>
+  <filter id="c" style="color-interpolation-filters:sRGB" x="-0.2760295" width="1.5520591" y="-0.33142158" height="1.6628431">
+    <feGaussianBlur stdDeviation="331.22039"/>
+  </filter>
+  <g transform="matrix(5.8862959,0,0,5.8862959,-228.3949,1414.6785)">
+    <path d="m 6416.0915,21026.021 c 496.2734,-430.162 1156.7926,-524.889 1495.2326,-581.643 1461.5227,-245.087 1539.467,2033.775 96.1224,2234.099 -524.6707,72.82 -1265.3758,450.675 -1679.5812,-402.754 -315.0174,-535.208 -91.5956,-1058.609 88.2262,-1249.702 z" style="opacity:1;fill:url(#linearGradient3520);fill-opacity:1;stroke:none;stroke-width:16.60000038;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;filter:url(#c)" transform="matrix(0.07412091,0,0,0.07412091,-359.59058,-1695.4044)"/>
+  </g>
+</svg>
+
 ```

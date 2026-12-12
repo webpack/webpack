@@ -28,3 +28,18 @@ graphql`
   }
 `;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+graphql`
+  fragment x on y {
+    z
+  }
+
+  fragment a on b {
+    c
+  }
+`;
+
+```

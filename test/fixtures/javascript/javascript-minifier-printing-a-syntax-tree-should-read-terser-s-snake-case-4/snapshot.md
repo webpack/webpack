@@ -21,8 +21,8 @@ Program[0,30] sourceType="module"
 
 ```
 function f() {
-debugger;
-g();
+  debugger;
+  g();
 }
 ```
 
@@ -48,4 +48,10 @@ function f(){debugger;g()}
 
 ```
 function f(){debugger;g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { debugger; g() }
 ```

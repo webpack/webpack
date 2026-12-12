@@ -126,38 +126,38 @@ Program[0,487] sourceType="module"
 ```
 var log = [];
 function f(v) {
-log.push(v);
+  log.push(v);
 }
 function a(t) {
-switch (true) {
-case t:
-f(1);
-break;
-case false:
-f(2);
-break;
-}
+  switch (true) {
+    case t:
+    f(1);
+    break;
+    case false:
+    f(2);
+    break;
+  }
 }
 function b(t) {
-switch (1) {
-case 2:
-f(3);
-case t:
-f(4);
-break;
-case 3:
-f(5);
-default:
-f(6);
-}
+  switch (1) {
+    case 2:
+    f(3);
+    case t:
+    f(4);
+    break;
+    case 3:
+    f(5);
+    default:
+    f(6);
+  }
 }
 function c(t) {
-switch (1) {
-case 2:
-var v = 1;
-case t:
-f(v);
-}
+  switch (1) {
+    case 2:
+    var v = 1;
+    case t:
+    f(v);
+  }
 }
 a(true);
 a(false);
@@ -177,4 +177,19 @@ var log=[];function f(v){log.push(v)}function a(t){switch(true){case t:f(1);brea
 
 ```
 var log=[];function f(v){log.push(v)}function a(t){!0===t&&f(1)}function b(t){switch(1){case t:f(4);break;default:f(6)}}function c(t){1===t&&f(void 0)}a(!0),a(!1),b(1),b(2),c(1),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function f(v) { log.push(v); }
+// A case testing a constant the known value never is labels nothing.
+function a(t) { switch (true) { case t: f(1); break; case false: f(2); break; } }
+function b(t) { switch (1) { case 2: f(3); case t: f(4); break; case 3: f(5); default: f(6); } }
+// One before the first label keeps it where it prints anything.
+function c(t) { switch (1) { case 2: var v = 1; case t: f(v); } }
+a(true); a(false); b(1); b(2); c(1);
+console.log(log.join());
+
 ```

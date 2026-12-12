@@ -19,7 +19,7 @@ Stylesheet[0,14]
 
 ```
 a {
-p: calc(1px);
+  p: calc(1px);
 }
 ```
 
@@ -27,4 +27,10 @@ p: calc(1px);
 
 ```
 a{p:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:calc(1px)}
 ```

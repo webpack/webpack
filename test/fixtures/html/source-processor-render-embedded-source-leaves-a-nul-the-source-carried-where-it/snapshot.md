@@ -7,7 +7,7 @@ open[0,10|1,9] warning[13,14]:unexpected-null-character text[10,18] close[18,29|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,64]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -43,14 +43,20 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[13,14]:unexpected-null-
 "<textarea>raw\u0000text</textarea><p title=a\u0000b style=color:blue>x"
 ```
 
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+"<textarea>raw\u0000text</textarea><p title=a\u0000b style=\"color: red\">x"
+```
+
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 css/block-contents:"color: red"
 ```
 
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+## prints {"mode":"copy"}: code
 
 ```
-"<textarea>raw\u0000text</textarea><p title=a\u0000b style=\"color: red\">x"
+"<textarea>raw\u0000text</textarea><p title=\"a\u0000b\" style=\"color: red\">x"
 ```

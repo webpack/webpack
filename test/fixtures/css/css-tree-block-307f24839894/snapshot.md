@@ -22,11 +22,17 @@ warning[13,14]:unexpected-right-curly-bracket
 
 ```
 a {
-!foo: value;
+  !foo: value;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{!foo: value}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{!foo: value}

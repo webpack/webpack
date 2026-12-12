@@ -19,7 +19,7 @@ Stylesheet[0,42]
 
 ```
 a {
-background: url(somefile.swvg#abcdef);
+  background: url(somefile.swvg#abcdef);
 }
 ```
 
@@ -27,4 +27,10 @@ background: url(somefile.swvg#abcdef);
 
 ```
 a{background:url(somefile.swvg#abcdef)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: url(somefile.swvg#abcdef)}
 ```

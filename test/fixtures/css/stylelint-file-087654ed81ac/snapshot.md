@@ -24,9 +24,9 @@ Stylesheet[38,105]
 
 ```
 a {
-color: red;
+  color: red;
 }a {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,4 +34,16 @@ color: red;
 
 ```
 a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable block-no-empty */
+a { color: red; }
+
+/* stylelint-disable foo */
+a { color: red; }
+
+
 ```

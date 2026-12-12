@@ -26,7 +26,7 @@ Stylesheet[0,73]
 
 ```
 a {
-background: no-repeat center/80% url('//www.example.org/file.jpg');
+  background: no-repeat center/80% url('//www.example.org/file.jpg');
 }
 ```
 
@@ -34,4 +34,10 @@ background: no-repeat center/80% url('//www.example.org/file.jpg');
 
 ```
 a{background:no-repeat center/80%url(//www.example.org/file.jpg)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: no-repeat center/80% url('//www.example.org/file.jpg'); }
 ```

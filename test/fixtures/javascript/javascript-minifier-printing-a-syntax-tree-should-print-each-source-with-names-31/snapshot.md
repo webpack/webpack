@@ -104,3 +104,9 @@ x="string",y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
 ```
 x="string",y=- -a,v=a- -b,t=a-- >b,s=!--a,r=a< !--b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = typeof typeof a; y = - -a; v = a - -b; t = a-- > b; s = !--a; r = a < !--b
+```

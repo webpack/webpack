@@ -7,7 +7,7 @@ open[0,3|1,2] attr[11,17|19,29|18,19|29,30]" open[3,31|4,10] close[31,40|33,39] 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,40]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -68,4 +68,10 @@ html/srcdoc:"<p>a"
 
 ```
 <p><iframe srcdoc="<p>b"></iframe>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><iframe srcdoc="&lt;p&gt;a"></iframe>
 ```

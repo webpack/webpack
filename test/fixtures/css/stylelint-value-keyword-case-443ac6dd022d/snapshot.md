@@ -21,7 +21,7 @@ Stylesheet[0,44]
 
 ```
 a {
-grid-column-start: sPan camelCaseArea;
+  grid-column-start: sPan camelCaseArea;
 }
 ```
 
@@ -29,4 +29,10 @@ grid-column-start: sPan camelCaseArea;
 
 ```
 a{grid-column-start:sPan camelCaseArea}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-column-start: sPan camelCaseArea; }
 ```

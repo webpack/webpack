@@ -19,7 +19,7 @@ Stylesheet[0,20]
 
 ```
 a {
--o-columns: 2;
+  -o-columns: 2;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-o-columns:2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -o-columns: 2; }
 ```

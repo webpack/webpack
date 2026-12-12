@@ -18,11 +18,17 @@ Stylesheet[0,12]
 
 ```
 a {
-scale: .95;
+  scale: .95;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{scale:.95}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{scale:.95}

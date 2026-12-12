@@ -18,11 +18,17 @@ Stylesheet[0,11]
 
 ```
 a {
-p: revert;
+  p: revert;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:revert}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:revert}

@@ -22,11 +22,17 @@ Stylesheet[0,13]
 
 ```
 a {
---x: f((b)[c]);
+  --x: f((b)[c]);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:f((b)[c
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:f((b)[c

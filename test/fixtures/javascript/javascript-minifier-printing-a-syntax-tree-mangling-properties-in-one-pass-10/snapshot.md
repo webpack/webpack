@@ -84,12 +84,21 @@ Program[0,252] sourceType="module"
 
 ```
 var k = "zDyn";
-var o = {["zLit"]: 1, [k]: 2, ["zA" + "zB"]: 3};
+var o = { ["zLit"]: 1, [k]: 2, ["zA" + "zB"]: 3 };
 o.zLit2 = o["zLit"];
 function pick(c) {
-return o[c ? "zLit" : "zLit2"];
+  return o[c ? "zLit" : "zLit2"];
 }
-console.log(o.zLit, o.zLit2, o.zAzB, o["zA" + "zB"], pick(true), pick(false), o?.["zLit"], globalThis.zGlobal);
+console.log(
+  o.zLit,
+  o.zLit2,
+  o.zAzB,
+  o["zA" + "zB"],
+  pick(true),
+  pick(false),
+  o?.["zLit"],
+  globalThis.zGlobal
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -150,4 +159,10 @@ var k="zDyn",o={["zLit"]:1,[k]:2,["zAzB"]:3};o.zLit2=o.zLit;function pick(z){ret
 
 ```
 var k="zDyn",o={["zLit"]:1,[k]:2,["L"]:3};o.o=o.zLit;function pick(z){return o[z?"zLit":"zLit2"]}console.log(o.i,o.o,o.L,o.L,pick(!0),pick(!1),o?.zLit,globalThis.zGlobal);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var k = "zDyn"; var o = { ["zLit"]: 1, [k]: 2, ["zA" + "zB"]: 3 }; o.zLit2 = o["zLit"]; function pick(c) { return o[c ? "zLit" : "zLit2"]; } console.log(o.zLit, o.zLit2, o.zAzB, o["zA" + "zB"], pick(true), pick(false), o?.["zLit"], globalThis.zGlobal);
 ```

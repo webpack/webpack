@@ -23,3 +23,14 @@ Heading
 Sub
 ---
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Heading
+=======
+
+Sub
+---
+
+```

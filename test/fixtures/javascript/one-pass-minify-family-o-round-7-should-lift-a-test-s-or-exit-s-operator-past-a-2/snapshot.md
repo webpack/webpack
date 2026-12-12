@@ -32,3 +32,9 @@ if (!(a(`x`), b)) c();
 ```
 if(!(a(`x`),b))c();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(!(a(`x`),b))c()
+```

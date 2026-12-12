@@ -23,7 +23,7 @@ Stylesheet[0,37]
 
 ```
 a {
-border-top: 1px, solid currentcolor;
+  border-top: 1px, solid currentcolor;
 }
 ```
 
@@ -31,4 +31,10 @@ border-top: 1px, solid currentcolor;
 
 ```
 a{border-top:1px,solid currentcolor}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-top:1px, solid currentcolor}
 ```

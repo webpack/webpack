@@ -25,13 +25,19 @@ Stylesheet[0,41]
 
 ```
 @supports selector(:IS(.a)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@supports selector(:IS(.a)){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @supports selector(:IS(.a)){a{color:red}}

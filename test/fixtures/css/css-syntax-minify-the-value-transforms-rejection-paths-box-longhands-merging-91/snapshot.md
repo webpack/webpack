@@ -29,7 +29,7 @@ Stylesheet[0,38]
 
 ```
 .a:is(:is(.b,::-ms-expand)) {
-color: red;
+  color: red;
 }
 ```
 
@@ -40,6 +40,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
+
+```
+.a:is(:is(.b,::-ms-expand)){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a:is(:is(.b,::-ms-expand)){color:red}

@@ -28,9 +28,11 @@ Program[0,79] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(async function() {
-await x;
-});
+(
+  async function() {
+    await x;
+  }
+);
 f(async x => x, async function named() {});
 ```
 
@@ -38,4 +40,10 @@ f(async x => x, async function named() {});
 
 ```
 (async function(){await x});f(async x=>x,async function named(){});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(async function () { await x; }); f(async (x) => x, async function named() {});
 ```

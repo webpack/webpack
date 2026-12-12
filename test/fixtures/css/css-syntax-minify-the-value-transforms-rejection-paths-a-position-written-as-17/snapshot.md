@@ -20,7 +20,7 @@ Stylesheet[0,30]
 
 ```
 a {
-perspective-origin: left top;
+  perspective-origin: left top;
 }
 ```
 
@@ -28,4 +28,10 @@ perspective-origin: left top;
 
 ```
 a{perspective-origin:0%0%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{perspective-origin:left top}
 ```

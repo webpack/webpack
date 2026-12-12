@@ -24,7 +24,7 @@ Stylesheet[0,31]
 
 ```
 a {
-right: min(100vw, 0rem));
+  right: min(100vw, 0rem));
 }
 ```
 
@@ -32,4 +32,10 @@ right: min(100vw, 0rem));
 
 ```
 a{right:min(100vw,0rem))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { right: min(100vw, 0rem)); }
 ```

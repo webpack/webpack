@@ -17,3 +17,10 @@ Root[0,40]
 ```
 [[A simple wiki link on a single line]]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[[A simple wiki link on a single line]]
+
+```

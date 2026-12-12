@@ -27,6 +27,12 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-a, b > .foo::before {
-}
+a, b > .foo::before {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a,
+b > .foo::before { }
 ```

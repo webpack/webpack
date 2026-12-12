@@ -32,13 +32,22 @@ Program[0,74] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-((...a) => {})(), (async () => {})(), function*() {
-f();
-}(), async function() {}();
+((...a) => {})(),
+(async () => {})(),
+function*() {
+  f();
+}(),
+async function() {}();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ((...a)=>{})(),(async()=>{})(),function*(){f()}(),async function(){}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+((...a)=>{})(),(async()=>{})(),(function*(){f()})(),(async function(){})()
 ```

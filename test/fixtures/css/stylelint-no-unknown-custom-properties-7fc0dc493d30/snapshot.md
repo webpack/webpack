@@ -30,11 +30,11 @@ Stylesheet[0,101]
 
 ```
 @property --foo {
-syntax: "<color>";
-inherits: false;
-initial-value: #f00;
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #f00;
 }a {
-color: var(--foo);
+  color: var(--foo);
 }
 ```
 
@@ -42,4 +42,11 @@ color: var(--foo);
 
 ```
 @property --foo{syntax:"<color>";inherits:false;initial-value:#f00}a{color:var(--foo)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: "<color>"; inherits: false; initial-value: #f00; }
+a { color: var(--foo); }
 ```

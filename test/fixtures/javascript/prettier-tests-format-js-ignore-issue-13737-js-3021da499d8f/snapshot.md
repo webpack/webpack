@@ -34,3 +34,18 @@ a = (0, 1);
 ```
 oneArgument((0,1));a=(0,1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+oneArgument(
+ // prettier-ignore
+ (0, 1)
+)
+
+a=(
+ // prettier-ignore
+ (0, 1)
+)
+
+```

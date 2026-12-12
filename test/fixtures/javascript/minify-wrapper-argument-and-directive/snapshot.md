@@ -58,15 +58,20 @@ Program[0,185] sourceType="module"
 
 ```
 var target = {};
-(function(exports) {
-exports.add = function(value) {
-return value + 1;
-};
-})(target.math = {});
-(() => {
-"use strict";
-console.log(target.math.add(1));
-})();
+(
+  function(exports) {
+    exports.add =
+      function(value) {
+        return value + 1;
+      };
+  }
+)(target.math = {});
+(
+  () => {
+    "use strict";
+    console.log(target.math.add(1));
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -79,4 +84,20 @@ var target={};(function(exports){exports.add=function(value){return value+1}})(t
 
 ```
 var target={};(target.math={}).add=function(value){return value+1},console.log(target.math.add(1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var target = {};
+(function (exports) {
+	exports.add = function (value) {
+		return value + 1;
+	};
+})((target.math = {}));
+(() => {
+	"use strict";
+	console.log(target.math.add(1));
+})();
+
 ```

@@ -27,7 +27,7 @@ Stylesheet[0,41]
 
 ```
 a {
-border: calc(var(--baz) * 2) solid;
+  border: calc(var(--baz) * 2) solid;
 }
 ```
 
@@ -35,4 +35,10 @@ border: calc(var(--baz) * 2) solid;
 
 ```
 a{border:calc(var(--baz)*2)solid}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border: calc(var(--baz) * 2) solid; }
 ```

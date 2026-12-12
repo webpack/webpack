@@ -15,8 +15,7 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
-@-MS-VIEWPORT {
-}
+@-MS-VIEWPORT {}
 ```
 
 ## prints {"mode":"minify"}: code

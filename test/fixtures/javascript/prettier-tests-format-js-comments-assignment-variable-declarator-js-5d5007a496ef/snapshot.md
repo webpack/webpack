@@ -70,3 +70,36 @@ let a52 = 1;
 ```
 let a1=1;let a12=1;let a2=1;let a22=1;let a3=1;let a32=1;let a4=1;let a42=1;let a5=1;let a52=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a1 // comment
+ = 1;
+let a12
+// comment
+ = 1;
+let a2 /* comment */
+ = 1;
+let a22
+/* comment */
+ = 1;
+let a3 /*
+comment */
+ = 1;
+let a32
+/*
+comment */
+ = 1;
+let a4 = // comment
+1;
+let a42 =
+// comment
+1;
+let a5 = /* comment */
+1;
+let a52 =
+/* comment */
+1;
+
+```

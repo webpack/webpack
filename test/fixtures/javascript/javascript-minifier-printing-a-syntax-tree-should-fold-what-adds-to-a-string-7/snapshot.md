@@ -23,7 +23,7 @@ Program[0,29] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = [ 1 ? null : null ] + "";
+a = [1 ? null : null] + "";
 ```
 
 ## prints {"mode":"minify"}: code
@@ -36,4 +36,10 @@ a=[1?null:null]+"";
 
 ```
 a=[/*! keep */null]+"";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a=[1?/*! keep */null:null]+""
 ```

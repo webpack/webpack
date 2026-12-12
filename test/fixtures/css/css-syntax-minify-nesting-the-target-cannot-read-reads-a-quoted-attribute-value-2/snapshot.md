@@ -26,9 +26,9 @@ Stylesheet[0,30]
 
 ```
 a[title="x>y"] {
-& b {
-color: red;
-}
+  & b {
+    color: red;
+  }
 }
 ```
 
@@ -42,4 +42,10 @@ a[title="x>y"]{& b{color:red}}
 
 ```
 a[title="x>y"] b{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a[title="x>y"]{& b{color:red}}
 ```

@@ -193,48 +193,48 @@ Stylesheet[0,1037]
 
 ```
 @custom-media --wide (width>400px);.a {
-color: red;
-& .b {
-color: blue;
-}
-&.c {
-color: green;
-}
+  color: red;
+  & .b {
+    color: blue;
+  }
+  &.c {
+    color: green;
+  }
 }.d, .e {
-& .f {
-color: teal;
-}
+  & .f {
+    color: teal;
+  }
 }.g:dir(rtl) {
-color: navy;
+  color: navy;
 }@media (--wide) {
-.h {
-color: olive;
-}
+  .h {
+    color: olive;
+  }
 }.i {
-color: color-mix(in oklch, red, blue);
+  color: color-mix(in oklch, red, blue);
 }.j {
-color: red;
-& .k {
-color: blue;
-}
-color: green;
+  color: red;
+  & .k {
+    color: blue;
+  }
+  color: green;
 }.l {
-color: red;
-@media print {
-color: blue;
-}
+  color: red;
+  @media print {
+    color: blue;
+  }
 }.m {
-color: color-mix(in srgb, currentcolor, red);
+  color: color-mix(in srgb, currentcolor, red);
 }@custom-media --either (width>400px), (orientation: portrait);@media (--either) {
-.n {
-color: red;
-}
+  .n {
+    color: red;
+  }
 }@media screen and (--either) {
-.o {
-color: red;
-}
+  .o {
+    color: red;
+  }
 }@custom-selector :--picked h1, h2;:--picked {
-color: purple;
+  color: purple;
 }
 ```
 
@@ -248,4 +248,86 @@ color: purple;
 
 ```
 .a{color:red}.a .b{color:blue}.a.c{color:green}:is(.d,.e) .f{color:teal}.g[dir=rtl]{color:navy}@media (width>400px){.h{color:olive}}.i{color:#ba00c2;color:color-mix(in oklch,red,blue)}.j{color:red;& .k{color:blue}color:green}.l{color:red;@media print{color:blue}}.m{color:color-mix(in srgb,currentcolor,red)}@media (width>400px),(orientation:portrait){.n{color:red}}@media screen and (width>400px),screen and (orientation:portrait){.o{color:red}}:is(h1,h2){color:purple}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --wide (width>400px);
+
+.a {
+	color: red;
+	& .b {
+		color: blue;
+	}
+	&.c {
+		color: green;
+	}
+}
+
+.d,
+.e {
+	& .f {
+		color: teal;
+	}
+}
+
+.g:dir(rtl) {
+	color: navy;
+}
+
+@media (--wide) {
+	.h {
+		color: olive;
+	}
+}
+
+.i {
+	color: color-mix(in oklch, red, blue);
+}
+
+/* Kept: a declaration written after a nested rule is read after it. */
+.j {
+	color: red;
+	& .k {
+		color: blue;
+	}
+	color: green;
+}
+
+/* Kept: the at-rule is what the rules written in it are read under. */
+.l {
+	color: red;
+	@media print {
+		color: blue;
+	}
+}
+
+/* No fallback: `currentcolor` is whatever the element's `color` is. */
+.m {
+	color: color-mix(in srgb, currentcolor, red);
+}
+
+/* Written only as the whole condition, never beside an `and`. */
+@custom-media --either (width>400px), (orientation: portrait);
+
+@media (--either) {
+	.n {
+		color: red;
+	}
+}
+
+@media screen and (--either) {
+	.o {
+		color: red;
+	}
+}
+
+/* Resolved by the same option as `@custom-media`, and always as `:is()`. */
+@custom-selector :--picked h1, h2;
+
+:--picked {
+	color: purple;
+}
+
 ```

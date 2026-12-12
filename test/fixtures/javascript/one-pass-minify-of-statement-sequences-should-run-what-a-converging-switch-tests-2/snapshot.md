@@ -23,8 +23,8 @@ Program[0,30] sourceType="module"
 
 ```
 switch (x(), a) {
-default:
-y();
+  default:
+  y();
 }
 ```
 
@@ -38,4 +38,10 @@ switch(x(),a){default:y()}
 
 ```
 x(),a,y();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(((x(),a))){default:y()}
 ```

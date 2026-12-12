@@ -28,7 +28,7 @@ warning[28,29]:unexpected-character-in-url
 
 ```
 a {
-background: url(http://$(host)/path);
+  background: url(http://$(host)/path);
 }
 ```
 
@@ -36,4 +36,10 @@ background: url(http://$(host)/path);
 
 ```
 a{background:url(http://$(host)/path)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: url(http://$(host)/path); }
 ```

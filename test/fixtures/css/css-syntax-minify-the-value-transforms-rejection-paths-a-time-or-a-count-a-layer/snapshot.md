@@ -32,7 +32,7 @@ Stylesheet[0,47]
 
 ```
 a {
-animation: 1s ease 0s 1 normal none running x;
+  animation: 1s ease 0s 1 normal none running x;
 }
 ```
 
@@ -40,4 +40,10 @@ animation: 1s ease 0s 1 normal none running x;
 
 ```
 a{animation:1s none x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:1s ease 0s 1 normal none running x}
 ```

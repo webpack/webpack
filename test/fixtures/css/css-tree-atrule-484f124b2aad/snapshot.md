@@ -27,6 +27,5 @@ Stylesheet[0,62]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (box-shadow: something var(--complex) !important) {
-}
+@supports (box-shadow: something var(--complex) !important) {}
 ```

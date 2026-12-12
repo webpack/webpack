@@ -22,7 +22,7 @@ Stylesheet[0,22]
 
 ```
 .one .two {
-color: red;
+  color: red;
 }
 ```
 
@@ -30,4 +30,10 @@ color: red;
 
 ```
 .one .two{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.one   .two{color:red}
 ```

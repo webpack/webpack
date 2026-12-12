@@ -102,20 +102,26 @@ Program[0,490] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-class loooooooooooooooooooong1 extends(foooooooo(foooooooo(foooooooo(foooooooo(foooooooo(foooooooo(foooooooo(foooooooo())))))))){}
+class loooooooooooooooooooong1 extends(
+  foooooooo(
+    foooooooo(
+      foooooooo(foooooooo(foooooooo(foooooooo(foooooooo(foooooooo())))))
+    )
+  )
+){}
 class loooooooooooooooooooong2 extends function(make, model, year, owner) {
-this.make = make;
-this.model = model;
-this.year = year;
-this.owner = owner;
+  this.make = make;
+  this.model = model;
+  this.year = year;
+  this.owner = owner;
 } {}
 class loooooooooooooooooooong3 extends class {
-cconstructor(make, model, year, owner) {
-this.make = make;
-this.model = model;
-this.year = year;
-this.owner = owner;
-}
+  cconstructor(make, model, year, owner) {
+    this.make = make;
+    this.model = model;
+    this.year = year;
+    this.owner = owner;
+  }
 } {}
 ```
 
@@ -123,4 +129,27 @@ this.owner = owner;
 
 ```
 class loooooooooooooooooooong1 extends(foooooooo(foooooooo(foooooooo(foooooooo(foooooooo(foooooooo(foooooooo(foooooooo())))))))){}class loooooooooooooooooooong2 extends function(make,model,year,owner){this.make=make;this.model=model;this.year=year;this.owner=owner}{}class loooooooooooooooooooong3 extends class{cconstructor(make,model,year,owner){this.make=make;this.model=model;this.year=year;this.owner=owner}}{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class loooooooooooooooooooong1 extends foooooooo(foooooooo(foooooooo(foooooooo(foooooooo(foooooooo(foooooooo(foooooooo()))))))) {}
+
+class loooooooooooooooooooong2 extends function (make, model, year, owner) {
+  this.make = make;
+  this.model = model;
+  this.year = year;
+  this.owner = owner;
+} {}
+
+class loooooooooooooooooooong3 extends class {
+  cconstructor(make, model, year, owner) {
+    this.make = make;
+    this.model = model;
+    this.year = year;
+    this.owner = owner;
+  }
+} {}
+
 ```

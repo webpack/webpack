@@ -22,11 +22,17 @@ Stylesheet[0,22]
 
 ```
 a {
-x: calc(log(-1)*1px);
+  x: calc(log(-1)*1px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:calc(log(-1)*1px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:calc(log(-1)*1px)}

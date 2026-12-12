@@ -20,8 +20,8 @@ Stylesheet[0,42]
 
 ```
 a {
-align-items: center;
-justify-items: center;
+  align-items: center;
+  justify-items: center;
 }
 ```
 
@@ -32,6 +32,12 @@ a{place-items:center}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
+
+```
+a{align-items:center;justify-items:center}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{align-items:center;justify-items:center}

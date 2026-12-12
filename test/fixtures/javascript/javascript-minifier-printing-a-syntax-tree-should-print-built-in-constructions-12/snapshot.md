@@ -30,7 +30,7 @@ Program[0,54] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ Object(a), Object?.(), window.Object(), new (Object()) ];
+x = [Object(a), Object?.(), window.Object(), new (Object())];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -43,4 +43,10 @@ x=[Object(a),Object?.(),window.Object(),new(Object())];
 
 ```
 x=[Object(a),Object?.(),window.Object(),new{}];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[Object(a),Object?.(),window.Object(),new(Object())]
 ```

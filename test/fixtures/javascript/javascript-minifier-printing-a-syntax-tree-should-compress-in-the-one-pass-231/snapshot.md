@@ -30,11 +30,11 @@ Program[0,44] sourceType="module"
 
 ```
 function f() {
-var b = 7;
-if (0) {
-var b = 5;
-}
-return b;
+  var b = 7;
+  if (0) {
+    var b = 5;
+  }
+  return b;
 }
 ```
 
@@ -48,4 +48,10 @@ function f(){var b=7;if(0){var b=5}return b}
 
 ```
 function f(){return 7}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var b=7;if(0){var b=5}return b}
 ```

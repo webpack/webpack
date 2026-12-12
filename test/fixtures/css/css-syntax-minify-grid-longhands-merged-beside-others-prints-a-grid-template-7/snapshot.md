@@ -22,12 +22,18 @@ Stylesheet[0,49]
 
 ```
 a {
-grid-template: auto/auto;
-grid-template-rows: 1px;
+  grid-template: auto/auto;
+  grid-template-rows: 1px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-template:auto/auto;grid-template-rows:1px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-template:auto/auto;grid-template-rows:1px}

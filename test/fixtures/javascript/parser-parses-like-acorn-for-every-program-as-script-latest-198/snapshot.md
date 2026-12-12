@@ -23,8 +23,8 @@ Program[0,23] sourceType="module"
 
 ```
 class A {
-a=1;
-b=2;
+  a=1;
+  b=2;
 }
 ```
 
@@ -32,4 +32,11 @@ b=2;
 
 ```
 class A{a=1;b=2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { a = 1
+b = 2 }
 ```

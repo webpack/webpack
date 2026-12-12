@@ -29,15 +29,15 @@ Stylesheet[0,49]
 
 ```
 @media all {
-a {
-display: block;
-}
-b {
-x: 1;
-}
-a {
-display: grid;
-}
+  a {
+    display: block;
+  }
+  b {
+    x: 1;
+  }
+  a {
+    display: grid;
+  }
 }
 ```
 
@@ -51,4 +51,10 @@ display: grid;
 
 ```
 @media all{b{x:1}a{display:grid}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{a{display:block}b{x:1}a{display:grid}}
 ```

@@ -63,13 +63,13 @@ Program[0,178] sourceType="module"
 
 ```
 function f(a, b) {
-return (() => typeof (a + b))().length;
+  return (() => typeof (a + b))().length;
 }
 function h(a) {
-return (() => new (a.b()))().length;
+  return (() => new (a.b()))().length;
 }
 console.log(f(1, 2));
-console.log(h({b: () => Array}));
+console.log(h({ b: () => Array }));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -82,4 +82,18 @@ function f(a,b){return(()=>typeof(a+b))().length}function h(a){return(()=>new(a.
 
 ```
 function f(n,o){return(typeof(n+o)).length}function h(n){return(new(n.b())).length}console.log(f(1,2)),console.log(h({b:()=>Array}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b) {
+	return (() => typeof (a + b))().length;
+}
+function h(a) {
+	return (() => new (a.b())())().length;
+}
+console.log(f(1, 2));
+console.log(h({ b: () => Array }));
+
 ```

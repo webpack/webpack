@@ -88,36 +88,36 @@ Program[0,346] sourceType="module"
 
 ```
 function a(x) {
-switch (x) {
-case 0:
-return g();
-case 1:
-return g();
-}
+  switch (x) {
+    case 0:
+    return g();
+    case 1:
+    return g();
+  }
 }
 function b(x) {
-switch (x) {
-case 0:
-return g();
-case 1:
-return g();
-}
+  switch (x) {
+    case 0:
+    return g();
+    case 1:
+    return g();
+  }
 }
 function c(x) {
-switch (x) {
-case 0:
-return tag`x`;
-case 1:
-return tag`x`;
-}
+  switch (x) {
+    case 0:
+    return tag`x`;
+    case 1:
+    return tag`x`;
+  }
 }
 function d(x) {
-switch (x) {
-case 0:
-return () => tag`x`;
-case 1:
-return () => tag`x`;
-}
+  switch (x) {
+    case 0:
+    return () => tag`x`;
+    case 1:
+    return () => tag`x`;
+  }
 }
 ```
 
@@ -131,4 +131,14 @@ function a(x){switch(x){case 0:return g();case 1:return g()}}function b(x){switc
 
 ```
 function a(t){switch(t){case 0/*!keep*/:case 1/*!keep*/:return g()}}function b(t){switch(t){case 0:case 1/*!keep*/:return g()}}function c(t){switch(t){case 0:return tag`x`;case 1:return tag`x`}}function d(t){switch(t){case 0:return()=>tag`x`;case 1:return()=>tag`x`}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a(x) { switch (x) { case 0 /*!keep*/: return g(); case 1 /*!keep*/: return g(); } }
+function b(x) { switch (x) { case 0: return g(); case 1 /*!keep*/: return g(); } }
+function c(x) { switch (x) { case 0: return tag`x`; case 1: return tag`x`; } }
+function d(x) { switch (x) { case 0: return () => tag`x`; case 1: return () => tag`x`; } }
+
 ```

@@ -7,7 +7,7 @@ open[0,8|1,7] error[18,18]:eof-in-script-html-comment-like-text text[8,13] close
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,18]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,18] name="script" name[1,7] content[8,18] startTag[0,8]
@@ -25,4 +25,10 @@ warning[0,8]:expected-doctype-but-got-start-tag error[18,18]:eof-in-script-html-
 
 ```
 <script><!--x</scr</script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<script><!--x</scr
 ```

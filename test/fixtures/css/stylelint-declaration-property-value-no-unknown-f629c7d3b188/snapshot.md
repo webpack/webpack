@@ -21,7 +21,7 @@ Stylesheet[0,31]
 
 ```
 a {
-font-family: "Foo" serif;
+  font-family: "Foo" serif;
 }
 ```
 
@@ -29,4 +29,10 @@ font-family: "Foo" serif;
 
 ```
 a{font-family:"Foo"serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Foo" serif; }
 ```

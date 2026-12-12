@@ -24,11 +24,17 @@ Program[0,31] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({get [x]() {}, set [x](v) {}});
+({ get [x]() {}, set [x](v) {} });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({get[x](){},set[x](v){}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({get [x]() {}, set [x](v) {}})
 ```

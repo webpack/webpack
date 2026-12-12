@@ -30,13 +30,13 @@ Program[0,72] sourceType="module"
 
 ```
 function f() {
-return /re/;
-return;
-/re/;
-return {} / 2;
-return;
-{}
-/re/;
+  return /re/;
+  return;
+  /re/;
+  return {} / 2;
+  return;
+  {}
+  /re/;
 }
 ```
 
@@ -44,4 +44,12 @@ return;
 
 ```
 function f(){return/re/;return;/re/;return{}/2;return;{}/re/}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return /re/; return
+/re/; return {} / 2; return
+{} /re/ }
 ```

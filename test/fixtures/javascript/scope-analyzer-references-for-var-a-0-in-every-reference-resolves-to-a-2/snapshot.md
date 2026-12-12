@@ -24,11 +24,17 @@ Program[0,24] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (var {a = 0} in []) ;
+for (var { a = 0 } in []) ;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 for(var{a=0}in[]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var {a = 0} in []);
 ```

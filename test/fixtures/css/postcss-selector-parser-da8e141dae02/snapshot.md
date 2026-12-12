@@ -22,11 +22,17 @@ Stylesheet[0,25]
 
 ```
 .foo !optional {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.foo !optional{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .foo !optional{color:red}

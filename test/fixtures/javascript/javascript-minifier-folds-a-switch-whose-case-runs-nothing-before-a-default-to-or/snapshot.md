@@ -85,42 +85,42 @@ Program[0,302] sourceType="module"
 
 ```
 switch (x) {
-case 1:
-break;
-default:
-b();
+  case 1:
+  break;
+  default:
+  b();
 }
 switch (x) {
-case "a":
-break;
-bar();
-default:
-b();
+  case "a":
+  break;
+  bar();
+  default:
+  b();
 }
 switch (x) {
-case 1:
-break;
-default:
-y = b();
+  case 1:
+  break;
+  default:
+  y = b();
 }
 switch (x) {
-case 1:
-break;
-default:
-b(), c();
+  case 1:
+  break;
+  default:
+  b(), c();
 }
 switch ({}.a) {
-case 1:
-break;
-default:
-b();
+  case 1:
+  break;
+  default:
+  b();
 }
 switch (x) {
-case 1:
-let y = a();
-break;
-default:
-y = b();
+  case 1:
+  let y = a();
+  break;
+  default:
+  y = b();
 }
 ```
 
@@ -134,4 +134,16 @@ switch(x){case 1:break;default:b()}switch(x){case"a":break;bar();default:b()}swi
 
 ```
 x===1||b();x==="a"||b();if(x!==1)y=b();if(x!==1)b(),c();if({}.a!==1)b();switch(x){case 1:let y=a();break;default:y=b()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (x) { case 1: break; default: b(); }
+switch (x) { case "a": break; bar(); default: b(); }
+switch (x) { case 1: break; default: y = b(); }
+switch (x) { case 1: break; default: b(), c(); }
+switch ({}.a) { case 1: break; default: b(); }
+switch (x) { case 1: let y = a(); break; default: y = b(); }
+
 ```

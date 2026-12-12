@@ -54,7 +54,16 @@ Program[0,108] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log("1234"[0] + 1, "ab"[1], "ab"[2], "ab"[-1], "ab"[1.5], "ab"[1 - 1], "ab"[console.log(0), 1], delete "ab"[0]);
+console.log(
+  "1234"[0] + 1,
+  "ab"[1],
+  "ab"[2],
+  "ab"[-1],
+  "ab"[1.5],
+  "ab"[1 - 1],
+  "ab"[console.log(0), 1],
+  delete "ab"[0]
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -67,4 +76,10 @@ console.log("1234"[0]+1,"ab"[1],"ab"[2],"ab"[-1],"ab"[1.5],"ab"[1-1],"ab"[consol
 
 ```
 console.log("11","b",void 0,void 0,void 0,"a","ab"[console.log(0),1],delete"ab"[0]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log("1234"[0]+1,"ab"[1],"ab"[2],"ab"[-1],"ab"[1.5],"ab"[1-1],"ab"[(console.log(0),1)],delete"ab"[0])
 ```

@@ -16,3 +16,9 @@ Stylesheet[0,7]
 CDO[0,4] value="<!--"
 CDC[4,7] value="-->"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!---->
+```

@@ -24,7 +24,7 @@ Stylesheet[0,53]
 
 ```
 @counter-style custom-list {
-symbols: "- " "◦" "‣";
+  symbols: "- " "◦" "‣";
 }
 ```
 
@@ -32,4 +32,10 @@ symbols: "- " "◦" "‣";
 
 ```
 @counter-style custom-list{symbols:"- ""◦""‣"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@counter-style custom-list { symbols: "- " "◦" "‣"; }
 ```

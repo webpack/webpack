@@ -19,7 +19,7 @@ Stylesheet[0,38]
 
 ```
 a {
-counter-increment: counter-name;
+  counter-increment: counter-name;
 }
 ```
 
@@ -27,4 +27,10 @@ counter-increment: counter-name;
 
 ```
 a{counter-increment:counter-name}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { counter-increment: counter-name; }
 ```

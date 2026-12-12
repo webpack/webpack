@@ -20,11 +20,18 @@ Program[0,99] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({f(a) {}});
+({ f(a) {} });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({f(a){}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(/* 1 */ { /* 2 */ f /* 3 */ (/* 4 */ a /* 5 */, /* 6 */) /* 7 */ { /* 8 */ } /* 9 */ } /* 10 */);
+
 ```

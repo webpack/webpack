@@ -18,7 +18,7 @@ Stylesheet[0,25]
 
 ```
 a {
-font-stretch: CONDENSED;
+  font-stretch: CONDENSED;
 }
 ```
 
@@ -26,4 +26,10 @@ font-stretch: CONDENSED;
 
 ```
 a{font-stretch:75%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-stretch:CONDENSED}
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 a {
-transition: opacity 0s;
+  transition: opacity 0s;
 }
 ```
 
@@ -28,4 +28,10 @@ transition: opacity 0s;
 
 ```
 a{transition:opacity}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:opacity 0s}
 ```

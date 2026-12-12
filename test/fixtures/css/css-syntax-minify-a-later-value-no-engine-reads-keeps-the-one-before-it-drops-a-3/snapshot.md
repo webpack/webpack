@@ -22,8 +22,8 @@ Stylesheet[0,55]
 
 ```
 a {
-transform: scale(2) !important;
--moz-transform: scale(1);
+  transform: scale(2) !important;
+  -moz-transform: scale(1);
 }
 ```
 
@@ -37,4 +37,10 @@ a{transform:scale(2)!important;-moz-transform:scale(1)}
 
 ```
 a{transform:scale(2)!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:scale(2)!important;-moz-transform:scale(1)}
 ```

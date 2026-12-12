@@ -21,6 +21,5 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (prefers-reduced-data: no-preference) {
-}
+@media (prefers-reduced-data: no-preference) {}
 ```

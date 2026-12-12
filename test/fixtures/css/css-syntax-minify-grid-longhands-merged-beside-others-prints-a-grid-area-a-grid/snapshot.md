@@ -20,8 +20,8 @@ Stylesheet[0,29]
 
 ```
 a {
-grid-area: a;
-grid-row-end: b;
+  grid-area: a;
+  grid-row-end: b;
 }
 ```
 
@@ -29,4 +29,10 @@ grid-row-end: b;
 
 ```
 a{grid-area:a/a/b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-area:a;grid-row-end:b}
 ```

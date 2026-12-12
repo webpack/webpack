@@ -22,9 +22,9 @@ Program[0,36] sourceType="module"
 
 ```
 switch (s) {
-case 1:
-t();
-default:
+  case 1:
+  t();
+  default:
 }
 ```
 
@@ -32,4 +32,10 @@ default:
 
 ```
 switch(s){case 1:t();default:}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (s) { case 1: t(); default: }
 ```

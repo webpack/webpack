@@ -22,7 +22,7 @@ Stylesheet[0,45]
 
 ```
 a {
-min-width: anchor-size(--button width);
+  min-width: anchor-size(--button width);
 }
 ```
 
@@ -30,4 +30,10 @@ min-width: anchor-size(--button width);
 
 ```
 a{min-width:anchor-size(--button width)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { min-width: anchor-size(--button width); }
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-container-name: bar;
+  container-name: bar;
 }
 ```
 
@@ -27,4 +27,10 @@ container-name: bar;
 
 ```
 a{container-name:bar}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { container-name: bar; }
 ```

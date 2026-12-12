@@ -28,7 +28,7 @@ Stylesheet[0,38]
 
 ```
 a {
-color: HSL(198DEG 28% 50% / 10%);
+  color: HSL(198DEG 28% 50% / 10%);
 }
 ```
 
@@ -36,4 +36,10 @@ color: HSL(198DEG 28% 50% / 10%);
 
 ```
 a{color:#5c8ea31a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: HSL(198DEG 28% 50% / 10%) }
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,38]
 
 ```
 a {
--webkit-transition-delay: 10pix;
+  -webkit-transition-delay: 10pix;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-webkit-transition-delay:10pix}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-transition-delay: 10pix; }
 ```

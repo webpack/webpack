@@ -64,16 +64,16 @@ Stylesheet[0,254]
 
 ```
 a {
-transform: rotate(.25turn) rotate(100grad) rotate(1.5TURN) skewX(-.1turn);
+  transform: rotate(.25turn) rotate(100grad) rotate(1.5TURN) skewX(-.1turn);
 }b {
-transform: rotate(33grad) rotate(1rad) rotate(1turn) rotate(.123456789turn);
+  transform: rotate(33grad) rotate(1rad) rotate(1turn) rotate(.123456789turn);
 }c {
-transform: rotate(calc(.25turn * 2));
---angle: .25turn;
+  transform: rotate(calc(.25turn * 2));
+  --angle: .25turn;
 }@supports (rotate:.25turn) {
-d {
-rotate: .5turn;
-}
+  d {
+    rotate: .5turn;
+  }
 }
 ```
 
@@ -81,4 +81,14 @@ rotate: .5turn;
 
 ```
 a{transform:rotate(90deg)rotate(90deg)rotate(540deg)skew(-36deg)}b{transform:rotate(33grad)rotate(1rad)rotate(1turn)rotate(.123456789turn)}c{--angle:.25turn;transform:rotate(.5turn)}@supports(rotate:.25turn){d{rotate:.5turn}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:rotate(.25turn) rotate(100grad) rotate(1.5TURN) skewX(-.1turn)}
+b{transform:rotate(33grad) rotate(1rad) rotate(1turn) rotate(.123456789turn)}
+c{transform:rotate(calc(.25turn * 2));--angle:.25turn}
+@supports (rotate:.25turn){d{rotate:.5turn}}
+
 ```

@@ -23,11 +23,17 @@ Stylesheet[0,52]
 
 ```
 a {
-background: -webkit-linear-gradient(left,red,blue);
+  background: -webkit-linear-gradient(left,red,blue);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background:-webkit-linear-gradient(left,red,blue)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:-webkit-linear-gradient(left,red,blue)}

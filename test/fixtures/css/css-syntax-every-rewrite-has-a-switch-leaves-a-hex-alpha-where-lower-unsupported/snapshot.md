@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 a {
-color: #7bffff80;
+  color: #7bffff80;
 }
 ```
 
@@ -53,6 +53,12 @@ a{color:#7bffff80}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 62"]}}: code
+
+```
+a{color:#7bffff80}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:#7bffff80}

@@ -42,11 +42,11 @@ Stylesheet[63,317]
 
 ```
 /*! a pseudo-class the caller asked to be written as a class */.button:focus-visible {
-outline: 2px solid;
+  outline: 2px solid;
 }/*! ...at any depth, since the argument holds selectors of its own */.button:not(:focus-visible) {
-outline: none;
+  outline: none;
 }/*! ...while one nothing named stays the pseudo-class it is */.button:focus {
-color: red;
+  color: red;
 }
 ```
 
@@ -60,4 +60,16 @@ color: red;
 
 ```
 /*! a pseudo-class the caller asked to be written as a class */.button.focus-visible{outline:2px solid}/*! ...at any depth, since the argument holds selectors of its own */.button:not(.focus-visible){outline:none}/*! ...while one nothing named stays the pseudo-class it is */.button:focus{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! a pseudo-class the caller asked to be written as a class */
+.button:focus-visible { outline: 2px solid }
+/*! ...at any depth, since the argument holds selectors of its own */
+.button:not(:focus-visible) { outline: none }
+/*! ...while one nothing named stays the pseudo-class it is */
+.button:focus { color: red }
+
 ```

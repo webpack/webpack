@@ -21,11 +21,17 @@ Stylesheet[0,16]
 
 ```
 a {
-x: hsl(0,100%);
+  x: hsl(0,100%);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:hsl(0,100%)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:hsl(0,100%)}

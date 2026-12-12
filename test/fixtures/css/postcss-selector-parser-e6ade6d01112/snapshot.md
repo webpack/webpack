@@ -21,11 +21,17 @@ Stylesheet[0,26]
 
 ```
 button::"after" {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+button::"after"{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 button::"after"{color:red}

@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 a {
-CO\4c OR: red;
+  CO\4c OR: red;
 }
 ```
 
@@ -38,4 +38,10 @@ a{CO\4c OR:red}
 
 ```
 a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{CO\4c OR:red}
 ```

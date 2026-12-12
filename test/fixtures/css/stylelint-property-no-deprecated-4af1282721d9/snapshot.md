@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-page-break-before: always;
+  page-break-before: always;
 }
 ```
 
@@ -27,4 +27,10 @@ page-break-before: always;
 
 ```
 a{page-break-before:always}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { page-break-before: always; }
 ```

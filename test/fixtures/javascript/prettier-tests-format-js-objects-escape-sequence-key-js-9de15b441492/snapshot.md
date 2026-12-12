@@ -27,12 +27,26 @@ Program[0,148] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const a = {"ℹ": 'why "\\u2139" is converted to "i"?'};
-const b = {fisker: "fisker"};
+const a = { "ℹ": 'why "\\u2139" is converted to "i"?' };
+const b = { fisker: "fisker" };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const a={"ℹ":'why "\\u2139" is converted to "i"?'};const b={fisker:"fisker"};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// #6235
+const a = {
+  '\u2139': 'why "\\u2139" is converted to "i"?',
+};
+
+const b = {
+  "\x66\x69\x73\x6b\x65\x72": "\x66\x69\x73\x6b\x65\x72",
+};
+
 ```

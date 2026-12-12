@@ -58,6 +58,11 @@ Stylesheet[0,61]
 ## prints {"mode":"beautify"}: code
 
 ```
-:is(a,b), :is(a,b), :is(a ,b), :is(a , b), :is(a , b) {
-}
+:is(a,b), :is(a,b), :is(a ,b), :is(a , b), :is(a , b) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(a,b), :is( a,b), :is( a ,b), :is( a , b), :is( a , b ) {}
 ```

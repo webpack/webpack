@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-animation: INITIAL;
+  animation: INITIAL;
 }
 ```
 
@@ -27,4 +27,10 @@ animation: INITIAL;
 
 ```
 a{animation:INITIAL}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: INITIAL; }
 ```

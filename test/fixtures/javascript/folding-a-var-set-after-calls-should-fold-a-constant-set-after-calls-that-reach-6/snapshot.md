@@ -39,18 +39,26 @@ Program[0,78] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-eval("g()");
-var A = 4;
-function g() {
-return A;
-}
-console.log(g(), g());
-})();
+(
+  function() {
+    eval("g()");
+    var A = 4;
+    function g() {
+      return A;
+    }
+    console.log(g(), g());
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){eval("g()");var A=4;function g(){return A}console.log(g(),g())})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){eval("g()");var A=4;function g(){return A}console.log(g(),g())})()
 ```

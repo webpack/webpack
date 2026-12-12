@@ -29,11 +29,17 @@ Program[0,33] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Math.sin(...[ 1 ]), Math.cos(...`1`);
+Math.sin(...[1]), Math.cos(...`1`);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 Math.sin(...[1]),Math.cos(...`1`);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Math.sin(...[1]),Math.cos(...`1`)
 ```

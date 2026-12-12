@@ -22,8 +22,8 @@ Stylesheet[0,62]
 
 ```
 a {
--webkit-transition: opacity .2s;
--webkit-transition-delay: .1s;
+  -webkit-transition: opacity .2s;
+  -webkit-transition-delay: .1s;
 }
 ```
 
@@ -31,4 +31,10 @@ a {
 
 ```
 a{-webkit-transition:opacity.2s.1s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-transition:opacity .2s;-webkit-transition-delay:.1s}
 ```

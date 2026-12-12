@@ -7,7 +7,7 @@ warning[6,7]:unexpected-null-character comment[0,10|1,9|0,1]< open[10,13|11,12] 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,13]
   childNodes[0]: ProcessingInstruction[0,10] name="pi" value="a�b"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -28,6 +28,12 @@ warning[6,7]:unexpected-null-character warning[10,13]:expected-doctype-but-got-s
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+"<?pi a\u0000b?><p>"
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 "<?pi a\u0000b?><p>"

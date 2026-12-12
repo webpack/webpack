@@ -21,7 +21,7 @@ Stylesheet[0,18]
 
 ```
 a {
-x: max(1s,500ms);
+  x: max(1s,500ms);
 }
 ```
 
@@ -29,4 +29,10 @@ x: max(1s,500ms);
 
 ```
 a{x:1s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:max(1s,500ms)}
 ```

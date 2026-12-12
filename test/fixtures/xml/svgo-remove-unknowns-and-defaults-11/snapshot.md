@@ -53,3 +53,19 @@ Document[0,229]
         test
     </g><path id="t" d="M10 10h10L10 20"/><use href="#t"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="title">
+    <title id="title">
+        Title
+    </title>
+    <g aria-label="foo">
+        test
+    </g>
+    <path id="t" d="M10 10h10L10 20"/>
+    <use href="#t"/>
+</svg>
+
+```

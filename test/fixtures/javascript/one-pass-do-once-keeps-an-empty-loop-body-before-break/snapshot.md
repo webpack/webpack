@@ -64,13 +64,13 @@ Program[0,175] sourceType="module"
 ```
 var log = [];
 function run(a) {
-if (a) {
-do {
-for (var i = 0; i < 1; i++) {}
-break;
-} while (a);
-}
-log.push(i);
+  if (a) {
+    do {
+      for (var i = 0; i < 1; i++) {}
+      break;
+    } while (a);
+  }
+  log.push(i);
 }
 run(true);
 run(false);
@@ -93,4 +93,23 @@ var log=[];function run(a){if(a){for(var i=0;i<1;i++);}log.push(i)}run(!0),run(!
 
 ```
 var log=[];function run(o){if(o){for(var i=0;i<1;i++);}log.push(i)}run(!0),run(!1),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function run(a) {
+	if (a) {
+		do {
+			for (var i = 0; i < 1; i++) {}
+			break;
+		} while (a);
+	}
+	log.push(i);
+}
+run(true);
+run(false);
+console.log(log.join());
+
 ```

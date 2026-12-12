@@ -23,7 +23,7 @@ Stylesheet[0,24]
 
 ```
 a:lang(en,fr) {
-color: red;
+  color: red;
 }
 ```
 
@@ -46,6 +46,12 @@ a:lang(en,fr){color:red}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["firefox 114"]}}: code
+
+```
+a:lang(en,fr){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:lang(en,fr){color:red}

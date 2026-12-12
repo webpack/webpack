@@ -33,7 +33,7 @@ Stylesheet[0,21]
 
 ```
 a {
-p: a, a, a, a, a, a;
+  p: a, a, a, a, a, a;
 }
 ```
 
@@ -41,4 +41,10 @@ p: a, a, a, a, a, a;
 
 ```
 a{p:a,a,a,a,a,a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:a, a, a, a, a, a}
 ```

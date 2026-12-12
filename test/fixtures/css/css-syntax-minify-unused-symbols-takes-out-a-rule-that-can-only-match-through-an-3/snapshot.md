@@ -27,9 +27,9 @@ Stylesheet[0,39]
 
 ```
 .foo .child {
-color: red;
+  color: red;
 }.kept {
-color: blue;
+  color: blue;
 }
 ```
 
@@ -43,4 +43,10 @@ color: blue;
 
 ```
 .kept{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo .child{color:red}.kept{color:blue}
 ```

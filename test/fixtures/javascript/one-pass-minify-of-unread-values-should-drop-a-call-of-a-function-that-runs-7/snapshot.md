@@ -20,9 +20,11 @@ Program[0,18] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(async () => {
-f();
-})();
+(
+  async () => {
+    f();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -35,4 +37,10 @@ f();
 
 ```
 (async()=>{f()})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(async()=>{f()})()
 ```

@@ -49,7 +49,7 @@ Stylesheet[0,57]
 
 ```
 a {
-transform: matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,10,20,30,1);
+  transform: matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,10,20,30,1);
 }
 ```
 
@@ -57,4 +57,10 @@ transform: matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,10,20,30,1);
 
 ```
 a{transform:translate3d(10px,20px,30px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,10,20,30,1)}
 ```

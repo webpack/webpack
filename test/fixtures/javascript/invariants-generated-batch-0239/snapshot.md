@@ -37,3 +37,12 @@ export default m239 + 7;
 ```
 const n239=239;const m239=n239*9;export default m239+7;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n239 = 239;
+const m239 = n239 * 9;
+export default m239 + 7;
+
+```

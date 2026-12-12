@@ -27,9 +27,9 @@ Stylesheet[0,53]
 
 ```
 p::-moz-focus-inner {
-color: red;
+  color: red;
 }p {
-color: red;
+  color: red;
 }
 ```
 
@@ -37,4 +37,10 @@ color: red;
 
 ```
 p::-moz-focus-inner{color:red}p{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p::-moz-focus-inner { color: red; } p { color: red; }
 ```

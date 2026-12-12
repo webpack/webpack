@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-outline: medium none;
+  outline: medium none;
 }
 ```
 
@@ -28,4 +28,10 @@ outline: medium none;
 
 ```
 a{outline:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{outline:medium none}
 ```

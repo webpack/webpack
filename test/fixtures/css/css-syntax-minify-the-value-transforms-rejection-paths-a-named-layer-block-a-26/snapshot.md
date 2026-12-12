@@ -26,66 +26,50 @@ Stylesheet[0,59063]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 79489, sha256 d342ef1b85989f63
+length 106733, sha256 3eca4a41129a5ccb
 @media all {
-@layer x {
-a {
-color: red;
-}
-}
-.f0 {
-top: 1px;
-}
-.f1 {
-top: 2px;
-}
-.f2 {
-top: 3px;
-}
-.f3 {
-top: 4px;
-}
-.f4 {
-top: 5px;
-}
-.f5 {
-top: 6px;
-}
-.f6 {
-top: 7px;
-}
-.f7 {
-top: 8px;
-}
-.f8 {
-top: 9
+  @layer x {
+    a {
+      color: red;
+    }
+  }
+  .f0 {
+    top: 1px;
+  }
+  .f1 {
+    top: 2px;
+  }
+  .f2 {
+    top: 3px;
+  }
+  .f3 {
+    top: 4px;
+  }
+  .f4 {
+    top: 5px;
+  }
+  .f5 {
+
 …
- {
-top: 3395px;
-}
-.f3395 {
-top: 3396px;
-}
-.f3396 {
-top: 3397px;
-}
-.f3397 {
-top: 3398px;
-}
-.f3398 {
-top: 3399px;
-}
-.f3399 {
-top: 3400px;
-}
-.b {
-content: "@layer x{";
-}
-@layer x {
-c {
-color: lime;
-}
-}
+op: 3397px;
+  }
+  .f3397 {
+    top: 3398px;
+  }
+  .f3398 {
+    top: 3399px;
+  }
+  .f3399 {
+    top: 3400px;
+  }
+  .b {
+    content: "@layer x{";
+  }
+  @layer x {
+    c {
+      color: lime;
+    }
+  }
 }
 ```
 
@@ -96,4 +80,13 @@ length 59053, sha256 ec096863382e573f
 @media all{@layer x{a{color:red}c{color:lime}}.f0{top:1px}.f1{top:2px}.f2{top:3px}.f3{top:4px}.f4{top:5px}.f5{top:6px}.f6{top:7px}.f7{top:8px}.f8{top:9px}.f9{top:10px}.f10{top:11px}.f11{top:12px}.f12{
 …
 90{top:3391px}.f3391{top:3392px}.f3392{top:3393px}.f3393{top:3394px}.f3394{top:3395px}.f3395{top:3396px}.f3396{top:3397px}.f3397{top:3398px}.f3398{top:3399px}.f3399{top:3400px}.b{content:"@layer x{"}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 59063, sha256 523562494b4eda40
+@media all{@layer x{a{color:red}}.f0{top:1px}.f1{top:2px}.f2{top:3px}.f3{top:4px}.f4{top:5px}.f5{top:6px}.f6{top:7px}.f7{top:8px}.f8{top:9px}.f9{top:10px}.f10{top:11px}.f11{top:12px}.f12{top:13px}.f13
+…
+p:3392px}.f3392{top:3393px}.f3393{top:3394px}.f3394{top:3395px}.f3395{top:3396px}.f3396{top:3397px}.f3397{top:3398px}.f3398{top:3399px}.f3399{top:3400px}.b{content:"@layer x{"}@layer x{c{color:lime}}}
 ```

@@ -27,6 +27,16 @@ Stylesheet[61,220]
 ## prints {"mode":"beautify"}: code
 
 ```
-div#thing, div#thing, div#thing {
-}
+div#thing, div#thing, div#thing {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-no-qualifying-type */
+div#thing, /* stylelint-disable-next-line selector-no-qualifying-type */
+div#thing,
+/* stylelint-disable-next-line selector-no-qualifying-type */
+div#thing
+{}
 ```

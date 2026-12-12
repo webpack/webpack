@@ -27,7 +27,7 @@ Program[0,45] sourceType="module"
 
 ```
 function f(b, c) {
-return [ ("" + typeof b).length ];
+  return [("" + typeof b).length];
 }
 ```
 
@@ -38,6 +38,12 @@ function f(b,c){return[(""+typeof b).length]}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
+
+```
+function f(b,c){return[(""+typeof b).length]}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(b,c){return[(""+typeof b).length]}

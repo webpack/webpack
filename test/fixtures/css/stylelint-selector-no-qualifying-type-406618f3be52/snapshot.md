@@ -22,6 +22,11 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[href='place'] a {
-}
+a[href='place'] a {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a[href='place'] a { }
 ```

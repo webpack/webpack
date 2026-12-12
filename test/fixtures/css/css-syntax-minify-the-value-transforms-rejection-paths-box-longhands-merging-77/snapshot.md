@@ -20,11 +20,17 @@ Stylesheet[0,38]
 
 ```
 input:-ms-input-placeholder {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+input:-ms-input-placeholder{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 input:-ms-input-placeholder{color:red}

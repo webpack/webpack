@@ -25,47 +25,49 @@ Stylesheet[0,74193]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 88613, sha256 3fc971895ea7cf48
+length 110237, sha256 7504abd8b589de30
 @media screen {
-.c0>d0:hover {
-color: red;
-margin: 1px;
-}
-.c1>d1:hover {
-color: red;
-margin: 2px;
-}
-.c2>d2:hover {
-color: red;
-margin: 3px;
-}
-.c3>d3:hover {
-color: red;
-margin: 4px;
-}
-.c4>d4:hover {
-c
+  .c0>d0:hover {
+    color: red;
+    margin: 1px;
+  }
+  .c1>d1:hover {
+    color: red;
+    margin: 2px;
+  }
+  .c2>d2:hover {
+    color: red;
+    margin: 3px;
+  }
+  .c3>d3:hover {
+    c
 …
-: red;
-margin: 1799px;
-}
-.c1799>d1799:hover {
-color: red;
-margin: 1800px;
-}
-.a::-moz-placeholder,.b::-moz-placeholder {
-opacity: 1;
-}
-.a::placeholder {
-color: red;
-}
-.b::placeholder {
-color: #00f;
-}
+799:hover {
+    color: red;
+    margin: 1800px;
+  }
+  .a::-moz-placeholder,.b::-moz-placeholder {
+    opacity: 1;
+  }
+  .a::placeholder {
+    color: red;
+  }
+  .b::placeholder {
+    color: #00f;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+length 74193, sha256 8ea59bd3bc844bf6
+@media screen{.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2:hover{color:red;margin:3px}.c3>d3:hover{color:red;margin:4px}.c4>d4:hover{color:red;margin:5px}.c5>d5:hover{col
+…
+:1798px}.c1798>d1798:hover{color:red;margin:1799px}.c1799>d1799:hover{color:red;margin:1800px}.a::-moz-placeholder,.b::-moz-placeholder{opacity:1}.a::placeholder{color:red}.b::placeholder{color:#00f}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 length 74193, sha256 8ea59bd3bc844bf6

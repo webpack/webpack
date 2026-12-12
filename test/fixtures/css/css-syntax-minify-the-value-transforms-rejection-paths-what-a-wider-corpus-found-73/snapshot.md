@@ -18,7 +18,7 @@ Stylesheet[0,23]
 
 ```
 a {
-width: .05158730159em;
+  width: .05158730159em;
 }
 ```
 
@@ -26,4 +26,10 @@ width: .05158730159em;
 
 ```
 a{width:.051587302em}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:.05158730159em}
 ```

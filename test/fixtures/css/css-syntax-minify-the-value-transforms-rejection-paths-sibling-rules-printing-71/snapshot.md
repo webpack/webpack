@@ -25,13 +25,19 @@ Stylesheet[0,28]
 
 ```
 body {
-top: 0;
+  top: 0;
 }:local(.x) {
-top: 0;
+  top: 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+body{top:0}:local(.x){top:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 body{top:0}:local(.x){top:0}

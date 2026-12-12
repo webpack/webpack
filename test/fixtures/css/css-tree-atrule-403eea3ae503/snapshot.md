@@ -20,6 +20,11 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-@container style(--cards: small) {
-}
+@container style(--cards: small) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@container style(--cards: small){}
 ```

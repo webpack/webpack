@@ -22,7 +22,7 @@ Stylesheet[0,41]
 
 ```
 .firstClass .secondClass {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -30,4 +30,10 @@ color: pink;
 
 ```
 .firstClass .secondClass{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.firstClass .secondClass { color: pink; }
 ```

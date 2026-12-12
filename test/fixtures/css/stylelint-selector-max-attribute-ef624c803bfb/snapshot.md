@@ -33,6 +33,12 @@ Stylesheet[0,69]
 ## prints {"mode":"beautify"}: code
 
 ```
-[type="text"][name="message"], [type="password"][name="password"] {
-}
+[type="text"][name="message"], [type="password"][name="password"] {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[type="text"][name="message"], 
+[type="password"][name="password"] {}
 ```

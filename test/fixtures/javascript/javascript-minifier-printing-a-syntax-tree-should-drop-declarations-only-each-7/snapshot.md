@@ -39,10 +39,12 @@ Program[0,67] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var x = /a/ && h(), y = 1 || h(), z = 0 ?? h();
-g();
-})();
+(
+  function() {
+    var x = /a/ && h(), y = 1 || h(), z = 0 ?? h();
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -55,4 +57,10 @@ g();
 
 ```
 h(),g();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var x = /a/ && h(), y = 1 || h(), z = 0 ?? h(); g()})()
 ```

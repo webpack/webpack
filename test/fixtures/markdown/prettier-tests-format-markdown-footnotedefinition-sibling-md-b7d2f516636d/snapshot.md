@@ -14,22 +14,27 @@ Root[0,192]
   children[3]: Paragraph[24,80]
     children[0]: LinkReference[24,28] name="^a" value="^a"
       children: Text[25,27] value="^a"
-    children[1]: Text[28,36] value=": > 123\n"
-    children[2]: LinkReference[36,40] name="^a" value="^a"
+    children[1]: Text[28,35] value=": > 123"
+    children[2]: Text[35,36] value="\n"
+    children[3]: LinkReference[36,40] name="^a" value="^a"
       children: Text[37,39] value="^a"
-    children[3]: Text[40,44] value=": a\n"
-    children[4]: LinkReference[44,48] name="^a" value="^a"
+    children[4]: Text[40,43] value=": a"
+    children[5]: Text[43,44] value="\n"
+    children[6]: LinkReference[44,48] name="^a" value="^a"
       children: Text[45,47] value="^a"
-    children[5]: Text[48,56] value=": > 123\n"
-    children[6]: LinkReference[56,60] name="^a" value="^a"
+    children[7]: Text[48,55] value=": > 123"
+    children[8]: Text[55,56] value="\n"
+    children[9]: LinkReference[56,60] name="^a" value="^a"
       children: Text[57,59] value="^a"
-    children[7]: Text[60,64] value=": a\n"
-    children[8]: LinkReference[64,68] name="^a" value="^a"
+    children[10]: Text[60,63] value=": a"
+    children[11]: Text[63,64] value="\n"
+    children[12]: LinkReference[64,68] name="^a" value="^a"
       children: Text[65,67] value="^a"
-    children[9]: Text[68,72] value=": a\n"
-    children[10]: LinkReference[72,76] name="^a" value="^a"
+    children[13]: Text[68,71] value=": a"
+    children[14]: Text[71,72] value="\n"
+    children[15]: LinkReference[72,76] name="^a" value="^a"
       children: Text[73,75] value="^a"
-    children[11]: Text[76,79] value=": a"
+    children[16]: Text[76,79] value=": a"
   children[4]: ThematicBreak[81,85]
   children[5]: Definition[86,94] name="^a" value="^a" url[92,93]
   children[6]: Definition[94,102] name="^a" value="^a" url[100,101]
@@ -39,24 +44,29 @@ Root[0,192]
       children: Text[111,113] value="^a"
     children[1]: Text[114,121] value=": > 123"
     children[2]: Break[121,123]
-    children[3]: Text[123,135] value="      > 456\n"
-    children[4]: LinkReference[135,139] name="^a" value="^a"
+    children[3]: Text[129,134] value="> 456"
+    children[4]: Text[134,135] value="\n"
+    children[5]: LinkReference[135,139] name="^a" value="^a"
       children: Text[136,138] value="^a"
-    children[5]: Text[139,143] value=": a\n"
-    children[6]: LinkReference[143,147] name="^a" value="^a"
+    children[6]: Text[139,142] value=": a"
+    children[7]: Text[142,143] value="\n"
+    children[8]: LinkReference[143,147] name="^a" value="^a"
       children: Text[144,146] value="^a"
-    children[7]: Text[147,154] value=": > 123"
-    children[8]: Break[154,156]
-    children[9]: Text[156,168] value="      > 456\n"
-    children[10]: LinkReference[168,172] name="^a" value="^a"
+    children[9]: Text[147,154] value=": > 123"
+    children[10]: Break[154,156]
+    children[11]: Text[162,167] value="> 456"
+    children[12]: Text[167,168] value="\n"
+    children[13]: LinkReference[168,172] name="^a" value="^a"
       children: Text[169,171] value="^a"
-    children[11]: Text[172,176] value=": a\n"
-    children[12]: LinkReference[176,180] name="^a" value="^a"
+    children[14]: Text[172,175] value=": a"
+    children[15]: Text[175,176] value="\n"
+    children[16]: LinkReference[176,180] name="^a" value="^a"
       children: Text[177,179] value="^a"
-    children[13]: Text[180,184] value=": a\n"
-    children[14]: LinkReference[184,188] name="^a" value="^a"
+    children[17]: Text[180,183] value=": a"
+    children[18]: Text[183,184] value="\n"
+    children[19]: LinkReference[184,188] name="^a" value="^a"
       children: Text[185,187] value="^a"
-    children[15]: Text[188,191] value=": a"
+    children[20]: Text[188,191] value=": a"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -75,7 +85,7 @@ Root[0,192]
 [^a]: a
 [^a]: a
 
----
+***
 
 [^a]: a
 
@@ -84,10 +94,10 @@ Root[0,192]
 [^a]: a
 
 [^a]: > 123\
-      > 456
+\> 456
 [^a]: a
 [^a]: > 123\
-      > 456
+\> 456
 [^a]: a
 [^a]: a
 [^a]: a
@@ -114,7 +124,7 @@ Root[0,192]
 
 [^a]: a
 
----
+***
 
 [^a]: a
 
@@ -158,25 +168,54 @@ Root[0,192]
 
 [^a]: a
 
+***
+
+[^a]: a
+
+[^a]: a
+
+[^a]: a
+
+[^a]: > 123\
+    > 456
+
+[^a]: a
+
+[^a]: > 123\
+    > 456
+
+[^a]: a
+
+[^a]: a
+
+[^a]: a
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[^a]: a
+[^a]: a
+[^a]: a
+[^a]: > 123
+[^a]: a
+[^a]: > 123
+[^a]: a
+[^a]: a
+[^a]: a
+
 ---
 
 [^a]: a
-
 [^a]: a
-
 [^a]: a
-
 [^a]: > 123\
-    > 456
-
+      > 456
 [^a]: a
-
 [^a]: > 123\
-    > 456
-
+      > 456
+[^a]: a
+[^a]: a
 [^a]: a
 
-[^a]: a
-
-[^a]: a
 ```

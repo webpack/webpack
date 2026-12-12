@@ -26,13 +26,19 @@ Stylesheet[0,44]
 
 ```
 @media (aspect-ratio:1.42857143/1) {
-a {
-top: 0;
-}
+  a {
+    top: 0;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@media (aspect-ratio:1.42857143/1){a{top:0}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media (aspect-ratio:1.42857143/1){a{top:0}}

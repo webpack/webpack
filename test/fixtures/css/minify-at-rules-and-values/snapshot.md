@@ -84,25 +84,25 @@ Stylesheet[69,552]
 
 ```
 @document url("https://a.test/") {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }@document url("https://a.test/") {
-.b {
-color: blue;
-}
+  .b {
+    color: blue;
+  }
 }@-moz-document url-prefix() {
-.c {
-color: green;
-}
+  .c {
+    color: green;
+  }
 }.d {
-mask-border: initial;
+  mask-border: initial;
 }.e {
-text-emphasis: initial;
+  text-emphasis: initial;
 }.f {
-background: repeating-radial-gradient(red 0%, blue 100%);
+  background: repeating-radial-gradient(red 0%, blue 100%);
 }.g {
-background: cross-fade(url(a.png) 50%, url(b.png));
+  background: cross-fade(url(a.png) 50%, url(b.png));
 }
 ```
 
@@ -110,4 +110,28 @@ background: cross-fade(url(a.png) 50%, url(b.png));
 
 ```
 @document url(https://a.test/){.a{color:red}.b{color:blue}}@-moz-document url-prefix(){.c{color:green}}.d{mask-border:initial}.e{text-emphasis:initial}.f{background:repeating-radial-gradient(red 0%,blue)}.g{background:cross-fade(url(a.png) 50%,url(b.png))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* The two at-rules that carry a vendor spelling and still gather. */
+@document url("https://a.test/") {
+	.a { color: red }
+}
+@document url("https://a.test/") {
+	.b { color: blue }
+}
+@-moz-document url-prefix() {
+	.c { color: green }
+}
+
+/* Shorthands whose initial keyword is the whole value. */
+.d { mask-border: initial }
+.e { text-emphasis: initial }
+
+/* The gradient and image functions the tables name but nothing spells. */
+.f { background: repeating-radial-gradient(red 0%, blue 100%) }
+.g { background: cross-fade(url(a.png) 50%, url(b.png)) }
+
 ```

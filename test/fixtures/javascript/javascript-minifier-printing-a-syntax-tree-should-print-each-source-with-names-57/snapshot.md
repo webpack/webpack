@@ -84,7 +84,7 @@ Program[0,141] sourceType="module"
 (a = b).c;
 -(a = b);
 (a = b) ? c : d;
-({a} = b);
+({ a } = b);
 f(a, ([b] = c));
 f([b] = c);
 a + (b = c);
@@ -135,4 +135,10 @@ a = b ? c : d;
 
 ```
 (a=b).c,-(a=b),(a=b)?c:d,({a}=b),f(a,([b]=c)),f([b]=c),a+(b=c),(a?b:c).d,(a?b:c)?d:e,a=b?c:d;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(a = b).c; -(a = b); (a = b) ? c : d; ({ a } = b); f(a, [b] = c); f([b] = c); a + (b = c); (a ? b : c).d; (a ? b : c) ? d : e; a = b ? c : d;
 ```

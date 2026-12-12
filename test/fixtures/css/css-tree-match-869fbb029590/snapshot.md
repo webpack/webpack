@@ -18,11 +18,17 @@ Stylesheet[0,7]
 
 ```
 a {
-p: --;
+  p: --;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:--}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:--}

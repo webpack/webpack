@@ -22,7 +22,7 @@ Stylesheet[0,28]
 
 ```
 a[data-x=".gone"] {
-color: red;
+  color: red;
 }
 ```
 
@@ -33,6 +33,12 @@ a[data-x=".gone"]{color:red}
 ```
 
 ## prints {"mode":"minify","unusedSymbols":["gone"]}: code
+
+```
+a[data-x=".gone"]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a[data-x=".gone"]{color:red}

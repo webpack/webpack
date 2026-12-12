@@ -22,7 +22,7 @@ Stylesheet[0,46]
 
 ```
 a {
-transition-property: margin-left, width;
+  transition-property: margin-left, width;
 }
 ```
 
@@ -30,4 +30,10 @@ transition-property: margin-left, width;
 
 ```
 a{transition-property:margin-left,width}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-property: margin-left, width; }
 ```

@@ -37,8 +37,8 @@ Program[0,130] sourceType="module"
 
 ```
 function computedDefaults(source) {
-const {["first"]: first = 1} = source;
-return first;
+  const { ["first"]: first = 1 } = source;
+  return first;
 }
 console.log(computedDefaults({}));
 ```
@@ -53,4 +53,15 @@ function computedDefaults(source){const{["first"]:first=1}=source;return first}c
 
 ```
 function computedDefaults(source){let{first=1}=source;return first}console.log(computedDefaults({}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function computedDefaults(source) {
+	const { ["first"]: first = 1 } = source;
+	return first;
+}
+console.log(computedDefaults({}));
+
 ```

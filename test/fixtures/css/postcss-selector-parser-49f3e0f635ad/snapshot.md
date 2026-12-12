@@ -30,7 +30,7 @@ Stylesheet[0,25]
 
 ```
 [a | b |= c] {
-color: red;
+  color: red;
 }
 ```
 
@@ -38,4 +38,10 @@ color: red;
 
 ```
 [a| b|=c]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[ a | b |= c ]{color:red}
 ```

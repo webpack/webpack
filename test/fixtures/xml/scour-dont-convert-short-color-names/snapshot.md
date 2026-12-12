@@ -23,7 +23,7 @@ Document[0,149]
 
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
-	<rect fill="red" width="100" height="100" />
+	<rect fill="red" width="100" height="100"/>
 </svg>
 ```
 
@@ -47,4 +47,14 @@ Document[0,149]
 <svg xmlns="http://www.w3.org/2000/svg">
 	<rect fill="red" width="100" height="100"/>
 </svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+	<rect fill="red" width="100" height="100" />
+</svg>
+
 ```

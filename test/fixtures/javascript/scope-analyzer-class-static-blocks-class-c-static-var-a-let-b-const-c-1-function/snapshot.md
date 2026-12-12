@@ -34,13 +34,13 @@ Program[0,75] sourceType="module"
 
 ```
 class C {
-static {
-var a;
-let b;
-const c = 1;
-function d() {}
-class e {}
-}
+  static {
+    var a;
+    let b;
+    const c = 1;
+    function d() {}
+    class e {}
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ class e {}
 
 ```
 class C{static{var a;let b;const c=1;function d(){}class e{}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { static { var a; let b; const c = 1; function d(){} class e {} } }
 ```

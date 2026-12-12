@@ -32,13 +32,22 @@ Program[0,198] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({set [f](a) {}});
-({get [f]() {}});
-({get [f]() {}});
+({ set [f](a) {} });
+({ get [f]() {} });
+({ get [f]() {} });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({set[f](a){}});({get[f](){}});({get[f](){}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({ /* 1 */ set /* 2 */ [ /* 3 */f/* 4 */] /* 5 */ (/* 6 */ a /* 7 */, /* 8 */) /* 9 */ {} });
+({ /* 1 */ get /* 2 */ [ /* 3 */f/* 4 */] /* 5 */ (/* 6 */) /* 7 */ {} });
+({ get /* 1 */ [f] () {} });
+
 ```

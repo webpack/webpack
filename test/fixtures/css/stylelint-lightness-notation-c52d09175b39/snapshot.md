@@ -28,7 +28,7 @@ Stylesheet[0,33]
 
 ```
 a {
-color: lab(FROM red .5 a b);
+  color: lab(FROM red .5 a b);
 }
 ```
 
@@ -36,4 +36,10 @@ color: lab(FROM red .5 a b);
 
 ```
 a{color:lab(FROM red .5 a b)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: lab(FROM red .5 a b) }
 ```

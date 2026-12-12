@@ -39,6 +39,16 @@ Stylesheet[55,211]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not(a, div), :not(a, div), :not(a, div) {
-}
+:not(a, div), :not(a, div), :not(a, div) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-not-notation */
+:not(a, div), /* stylelint-disable-next-line selector-not-notation */
+:not(a, div),
+/* stylelint-disable-next-line selector-not-notation */
+:not(a, div)
+{}
 ```

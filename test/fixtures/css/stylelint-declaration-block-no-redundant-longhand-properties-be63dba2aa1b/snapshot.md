@@ -21,8 +21,8 @@ Stylesheet[0,71]
 
 ```
 a {
-scroll-padding-inline-start: 1px;
-scroll-padding-inline-end: 2px;
+  scroll-padding-inline-start: 1px;
+  scroll-padding-inline-end: 2px;
 }
 ```
 
@@ -30,4 +30,10 @@ scroll-padding-inline-end: 2px;
 
 ```
 a{scroll-padding-inline:1px 2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { scroll-padding-inline-start: 1px; scroll-padding-inline-end: 2px; }
 ```

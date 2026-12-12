@@ -24,9 +24,9 @@ Stylesheet[0,40]
 
 ```
 @layer base {
-.a {
-column-rule: medium none;
-}
+  .a {
+    column-rule: medium none;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ column-rule: medium none;
 
 ```
 @layer base{.a{column-rule:none}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{column-rule:medium none}}
 ```

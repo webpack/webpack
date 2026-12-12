@@ -21,7 +21,7 @@ Program[0,60] sourceType="module"
 
 ```
 class x {
-focus() {}
+  focus() {}
 }
 ```
 
@@ -29,4 +29,16 @@ focus() {}
 
 ```
 class x{focus(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class x {
+  focus() // comment 1
+  {
+    // comment 2
+  }
+}
+
 ```

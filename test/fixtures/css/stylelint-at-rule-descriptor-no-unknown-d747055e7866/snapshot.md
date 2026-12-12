@@ -20,7 +20,7 @@ Stylesheet[0,30]
 
 ```
 @counter-style foo {
-bar: 0;
+  bar: 0;
 }
 ```
 
@@ -28,4 +28,10 @@ bar: 0;
 
 ```
 @counter-style foo{bar:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@counter-style foo { bar: 0; }
 ```

@@ -32,7 +32,7 @@ Stylesheet[0,39]
 
 ```
 a {
-color: rgb(from hwb(194 0% 0%) r g b);
+  color: rgb(from hwb(194 0% 0%) r g b);
 }
 ```
 
@@ -46,4 +46,10 @@ a{color:rgb(from hwb(194 0% 0%) r g b)}
 
 ```
 a{color:#00c3ff;color:rgb(from hwb(194 0% 0%) r g b)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(from hwb(194 0% 0%) r g b)}
 ```

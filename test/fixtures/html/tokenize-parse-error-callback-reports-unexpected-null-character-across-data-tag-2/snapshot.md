@@ -7,7 +7,7 @@ warning[7,8]:unexpected-null-character attr[3,4|6,9|5,6|9,10]" open[0,11|1,2] en
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,11]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[7,8]:unexpected-null-character warning[0,11]:expected-doctype-but-got-st
 
 ```
 "<a b=x\u0000y></a>"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"<a b=\"x\u0000y\">"
 ```

@@ -42,11 +42,11 @@ Program[0,89] sourceType="module"
 
 ```
 do {
-a;
+  a;
 } while (b);
 switch (a) {
-case 1:
-;
+  case 1:
+  ;
 }
 (a ?? b) || c;
 a && (b ?? c);
@@ -96,4 +96,10 @@ do{a}while(b);a,(a??b)||c,a&&(b??c),(a??b)&&c;
 
 ```
 do{a}while(b);a,(a??b)||c,a&&(b??c),(a??b)&&c;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+do { a } while (b); switch (a) { case 1: ; } (a ?? b) || c; a && (b ?? c); (a ?? b) && c;
 ```

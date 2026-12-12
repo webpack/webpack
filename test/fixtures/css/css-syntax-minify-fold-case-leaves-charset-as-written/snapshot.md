@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 @CHARSET "utf-8";a {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,6 +32,12 @@ a{color:red}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"foldCase":true,"removeDeadRules":false}}: code
+
+```
+@CHARSET "utf-8";a{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @CHARSET "utf-8";a{color:red}

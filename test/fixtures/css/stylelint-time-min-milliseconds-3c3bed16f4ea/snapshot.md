@@ -19,7 +19,7 @@ Stylesheet[0,31]
 
 ```
 a {
-animation-duration: 2.8s;
+  animation-duration: 2.8s;
 }
 ```
 
@@ -27,4 +27,10 @@ animation-duration: 2.8s;
 
 ```
 a{animation-duration:2.8s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-duration: 2.8s; }
 ```

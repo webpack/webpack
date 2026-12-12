@@ -156,42 +156,41 @@ Stylesheet[0,1023]
 
 ```
 @custom-media --KeepName (MIN-WIDTH: 500PX);.foo {
-color: hsl(0.75TURN, 60%, 70%);
+  color: hsl(0.75TURN, 60%, 70%);
 }p:FIRST-CHILD {
-color: lime;
-background-color: black;
-padding: 5px;
+  color: lime;
+  background-color: black;
+  padding: 5px;
 }a::AFTER {
-content: "→";
+  content: "→";
 }a:AFTER {
-content: "→";
+  content: "→";
 }::-WEBKIT-PROGRESS-BAR {
-background-color: orange;
-}TABLE {
-}:unresolved {
-border: 1px dashed red;
-display: inline-block;
+  background-color: orange;
+}TABLE {}:unresolved {
+  border: 1px dashed red;
+  display: inline-block;
 }x-panel:unresolved {
-color: red;
+  color: red;
 }x-panel {
-color: green;
-display: block;
-padding: 5px;
-display: block;
+  color: green;
+  display: block;
+  padding: 5px;
+  display: block;
 }:host {
-all: initial;
-display: block;
-contain: content;
-text-align: center;
-background: linear-gradient(to left, hotpink, transparent);
-max-width: 500px;
-margin: 0 auto;
-border-radius: 8px;
-transition: transform .2s ease-out;
+  all: initial;
+  display: block;
+  contain: content;
+  text-align: center;
+  background: linear-gradient(to left, hotpink, transparent);
+  max-width: 500px;
+  margin: 0 auto;
+  border-radius: 8px;
+  transition: transform .2s ease-out;
 }:host([hidden]) {
-display: none;
+  display: none;
 }:host(:hover) {
-transform: scale(1.1);
+  transform: scale(1.1);
 }
 ```
 
@@ -199,4 +198,72 @@ transform: scale(1.1);
 
 ```
 @custom-media --KeepName (width>=500px);.foo{color:hsl(270deg,60%,70%)}p:first-child{color:lime;background-color:#000;padding:5px}a:after{content:"→"}::-webkit-progress-bar{background-color:orange}:unresolved{border:1px dashed red;display:inline-block}x-panel:unresolved{color:red}x-panel{color:green;padding:5px;display:block}:host{all:initial;contain:content;text-align:center;background:linear-gradient(270deg,hotpink,#0000);border-radius:8px;max-width:500px;margin:0 auto;transition:transform.2s ease-out;display:block}:host([hidden]){display:none}:host(:hover){transform:scale(1.1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --KeepName (MIN-WIDTH: 500PX);
+
+.foo {
+    color: hsl(0.75TURN, 60%, 70%);
+}
+
+p:FIRST-CHILD {
+    color: lime;
+    background-color: black;
+    padding: 5px;
+}
+
+a::AFTER {
+    content: "→";
+}
+
+a:AFTER {
+    content: "→";
+}
+
+::-WEBKIT-PROGRESS-BAR {
+    background-color: orange;
+}
+
+TABLE {}
+
+/* apply a dashed border to all unresolved elements */
+:unresolved {
+    border: 1px dashed red;
+    display: inline-block;
+}
+
+/* x-panel's that are unresolved are red */
+x-panel:unresolved {
+    color: red;
+}
+
+/* once the definition of x-panel is registered, it becomes green */
+x-panel {
+    color: green;
+    display: block;
+    padding: 5px;
+    display: block;
+}
+
+:host {
+    all: initial;
+    display: block;
+    contain: content;
+    text-align: center;
+    background: linear-gradient(to left, hotpink, transparent);
+    max-width: 500px;
+    margin: 0 auto;
+    border-radius: 8px;
+    transition: transform .2s ease-out;
+}
+:host([hidden]) {
+    display: none;
+}
+:host(:hover) {
+    transform: scale(1.1);
+}
+
 ```

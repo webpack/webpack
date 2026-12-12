@@ -20,12 +20,18 @@ Stylesheet[0,14]
 
 ```
 s {
-p0: v0;
-p1: v1;
+  p0: v0;
+  p1: v1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+s{p0:v0;p1:v1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 s{p0:v0;p1:v1}

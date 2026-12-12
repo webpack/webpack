@@ -19,7 +19,7 @@ Stylesheet[0,35]
 
 ```
 a {
-color: other-some-function();
+  color: other-some-function();
 }
 ```
 
@@ -27,4 +27,10 @@ color: other-some-function();
 
 ```
 a{color:other-some-function()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: other-some-function(); }
 ```

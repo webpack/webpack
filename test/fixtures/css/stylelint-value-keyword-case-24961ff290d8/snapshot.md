@@ -19,7 +19,7 @@ Stylesheet[0,41]
 
 ```
 a {
-text-rendering: optimizelegibility;
+  text-rendering: optimizelegibility;
 }
 ```
 
@@ -27,4 +27,10 @@ text-rendering: optimizelegibility;
 
 ```
 a{text-rendering:optimizelegibility}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-rendering: optimizelegibility; }
 ```

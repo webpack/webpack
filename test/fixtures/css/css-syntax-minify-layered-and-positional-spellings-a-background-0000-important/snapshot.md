@@ -18,7 +18,7 @@ Stylesheet[0,29]
 
 ```
 a {
-background: #0000 !important;
+  background: #0000 !important;
 }
 ```
 
@@ -26,4 +26,10 @@ background: #0000 !important;
 
 ```
 a{background:none!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:#0000!important}
 ```

@@ -26,9 +26,9 @@ Stylesheet[0,73]
 
 ```
 :root {
---mainColor: #123456;
+  --mainColor: #123456;
 }a {
-color: var(--mainColor);
+  color: var(--mainColor);
 }
 ```
 
@@ -36,4 +36,12 @@ color: var(--mainColor);
 
 ```
 :root{--mainColor:#123456}a{color:var(--mainColor)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:root{--mainColor:#123456}
+a{color:var(        --mainColor     )     ; }
+
 ```

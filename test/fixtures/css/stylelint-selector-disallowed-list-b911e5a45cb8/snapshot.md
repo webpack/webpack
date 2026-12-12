@@ -20,7 +20,7 @@ Stylesheet[0,20]
 
 ```
 .bar {
---baz: 1px;
+  --baz: 1px;
 }
 ```
 
@@ -28,4 +28,10 @@ Stylesheet[0,20]
 
 ```
 .bar{--baz:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.bar { --baz: 1px; }
 ```

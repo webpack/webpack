@@ -22,7 +22,7 @@ Stylesheet[0,32]
 
 ```
 a::before10pix {
-margin: 10px;
+  margin: 10px;
 }
 ```
 
@@ -30,4 +30,10 @@ margin: 10px;
 
 ```
 a::before10pix{margin:10px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before10pix { margin: 10px; }
 ```

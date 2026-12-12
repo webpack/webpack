@@ -182,27 +182,27 @@ Program[0,666] sourceType="module"
 
 ```
 function sequenceBody(t, s) {
-if (t) s.push(/'/), s.push(/'/);
-return s.length;
+  if (t) s.push(/'/), s.push(/'/);
+  return s.length;
 }
 console.log(sequenceBody(0, []), sequenceBody(1, []));
 function doubleQuote(t, s) {
-if (t) s.push(/"/), s.push(/"/);
-return s.length;
+  if (t) s.push(/"/), s.push(/"/);
+  return s.length;
 }
 console.log(doubleQuote(0, []), doubleQuote(1, []));
 function backtick(t, s) {
-if (t) s.push(/`/), s.push(/`/);
-return s.length;
+  if (t) s.push(/`/), s.push(/`/);
+  return s.length;
 }
 console.log(backtick(0, []), backtick(1, []));
 function conditionalBody(t, a, b, c) {
-if (t) a(/'x/) ? b(/'x/) : c();
+  if (t) a(/'x/) ? b(/'x/) : c();
 }
 var pushed = [];
 function push(value) {
-pushed.push(String(value));
-return value;
+  pushed.push(String(value));
+  return value;
 }
 conditionalBody(0, push, push, push);
 conditionalBody(1, push, push, push);
@@ -219,4 +219,36 @@ function sequenceBody(t,s){if(t)s.push(/'/),s.push(/'/);return s.length}console.
 
 ```
 function sequenceBody(u,o){if(u)o.push(/'/),o.push(/'/);return o.length}console.log(sequenceBody(0,[]),sequenceBody(1,[]));function doubleQuote(u,o){if(u)o.push(/"/),o.push(/"/);return o.length}console.log(doubleQuote(0,[]),doubleQuote(1,[]));function backtick(u,o){if(u)o.push(/`/),o.push(/`/);return o.length}console.log(backtick(0,[]),backtick(1,[]));function conditionalBody(u,o,s,e){if(u)o(/'x/)?s(/'x/):e()}var pushed=[];function push(u){return pushed.push(String(u)),u}conditionalBody(0,push,push,push),conditionalBody(1,push,push,push),console.log(pushed.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function sequenceBody(t, s) {
+	if (t) s.push(/'/), s.push(/'/);
+	return s.length;
+}
+console.log(sequenceBody(0, []), sequenceBody(1, []));
+function doubleQuote(t, s) {
+	if (t) s.push(/"/), s.push(/"/);
+	return s.length;
+}
+console.log(doubleQuote(0, []), doubleQuote(1, []));
+function backtick(t, s) {
+	if (t) s.push(/`/), s.push(/`/);
+	return s.length;
+}
+console.log(backtick(0, []), backtick(1, []));
+function conditionalBody(t, a, b, c) {
+	if (t) a(/'x/) ? b(/'x/) : c();
+}
+var pushed = [];
+function push(value) {
+	pushed.push(String(value));
+	return value;
+}
+conditionalBody(0, push, push, push);
+conditionalBody(1, push, push, push);
+console.log(pushed.join());
+
 ```

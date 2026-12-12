@@ -33,14 +33,14 @@ Stylesheet[0,79]
 
 ```
 .\1F600  {
-color: red;
+  color: red;
 }a {
-b: c\31  !important;
---x: c\31  !important;
+  b: c\31  !important;
+  --x: c\31  !important;
 }@media x\31  {
-.\31  {
-b: c;
-}
+  .\31  {
+    b: c;
+  }
 }
 ```
 
@@ -48,4 +48,11 @@ b: c;
 
 ```
 .\1F600{color:red}a{b:c1!important;--x:c\31!important}@media x1{.\31{b:c}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.\1F600{color:red}a{b:c\31!important;--x:c\31!important}@media x\31{.\31{b:c}}
+
 ```

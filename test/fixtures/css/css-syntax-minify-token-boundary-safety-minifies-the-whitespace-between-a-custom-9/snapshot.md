@@ -20,7 +20,7 @@ Stylesheet[0,15]
 
 ```
 a {
---x: url(a) b;
+  --x: url(a) b;
 }
 ```
 
@@ -28,4 +28,10 @@ a {
 
 ```
 a{--x:url(a)b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:url(a) b}
 ```

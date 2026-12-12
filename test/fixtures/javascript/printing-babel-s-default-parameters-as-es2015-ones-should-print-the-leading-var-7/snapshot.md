@@ -47,15 +47,22 @@ Program[0,121] sourceType="module"
 
 ```
 async function h(a) {
-var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : await a;
-return b;
+  var b =
+    arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : await a;
+  return b;
 }
 function f(a) {
-return 0;
+  return 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+async function h(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:await a;return b}function f(a){return 0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 async function h(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:await a;return b}function f(a){return 0}

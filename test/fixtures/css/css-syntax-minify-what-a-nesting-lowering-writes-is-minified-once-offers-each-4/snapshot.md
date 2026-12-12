@@ -33,9 +33,9 @@ Stylesheet[0,38]
 
 ```
 .p,.q .r {
-color: blue;
+  color: blue;
 }.q .s {
-color: green;
+  color: green;
 }
 ```
 
@@ -46,6 +46,12 @@ color: green;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+.p,.q .r{color:blue}.q .s{color:green}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p,.q .r{color:blue}.q .s{color:green}

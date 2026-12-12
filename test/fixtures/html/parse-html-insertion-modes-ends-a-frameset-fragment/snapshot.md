@@ -7,7 +7,7 @@ close[0,11|2,10] open[11,18|12,17] end=18
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,18]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -22,7 +22,7 @@ warning[0,11]:expected-doctype-but-got-end-tag warning[0,11]:unexpected-end-tag-
 ## parses {"options":{"fragmentContext":"frameset"}}: tree
 
 ```
-Document[0,0]
+Document[0,18]
   childNodes: Element[0,0] name="html"
     childNodes: Element[11,18] name="frame" selfClosing name[12,17] content[18,18] startTag[11,18]
 ```
@@ -31,4 +31,10 @@ Document[0,0]
 
 ```
 warning[0,11]:unexpected-frameset-in-frameset-innerhtml
+```
+
+## prints {"mode":"copy"}: code
+
+```
+</frameset><frame>
 ```

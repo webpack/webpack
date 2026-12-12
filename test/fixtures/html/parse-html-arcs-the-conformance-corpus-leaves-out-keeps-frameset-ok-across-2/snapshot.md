@@ -7,7 +7,7 @@ open[0,5|1,4] warning[5,6]:unexpected-null-character text[5,6] close[6,12|8,11] 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,22]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[12,22] name="frameset" name[13,21] content[22,22] startTag[12,22]
@@ -23,4 +23,10 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[5,6]:unexpected-null-cha
 
 ```
 <frameset></frameset>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"<svg>\u0000</svg><frameset>"
 ```

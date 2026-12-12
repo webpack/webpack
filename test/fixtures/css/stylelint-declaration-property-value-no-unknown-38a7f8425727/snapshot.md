@@ -23,7 +23,7 @@ Stylesheet[0,29]
 
 ```
 a {
-width: min(10px, 20px);
+  width: min(10px, 20px);
 }
 ```
 
@@ -31,4 +31,10 @@ width: min(10px, 20px);
 
 ```
 a{width:10px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: min(10px, 20px); }
 ```

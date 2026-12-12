@@ -29,6 +29,5 @@ Stylesheet[0,57]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo::v-deep :-webkit-full-screen a ::-moz-placeholder {
-}
+.foo::v-deep :-webkit-full-screen a ::-moz-placeholder {}
 ```

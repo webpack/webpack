@@ -7,7 +7,7 @@ attr[3,8|10,25|9,10|25,26]" open[0,27|1,2] text[27,28] close[28,32|30,31] end=32
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,32]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -40,6 +40,12 @@ warning[0,27]:expected-doctype-but-got-start-tag
 <p style=color:red>x
 ```
 
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p style="  color : red  ">x
+```
+
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
@@ -50,10 +56,4 @@ css/block-contents:"  color : red  "
 
 ```
 <p style='content:"a b"'>x
-```
-
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<p style="  color : red  ">x
 ```

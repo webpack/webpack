@@ -38,11 +38,20 @@ Document[0,316]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" class=" &#9;" id="" style=""><g fill="" stroke="" transform="" viewBox="" href="" dir="" data-x="" xml:space="preserve"/><g class="&amp;Tab;" id=" " style="&#160;"/><g CLASS=""/><foreignObject><div xmlns="http://www.w3.org/1999/xhtml" class="" style=""/></foreignObject></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class=" &#9;" id="" style=""><g
+  fill="" stroke="" transform="" viewBox="" href="" dir="" data-x=""
+  xml:space="preserve"
+/><g class="&amp;Tab;" id=" " style="&#160;"/><g CLASS=""/><foreignObject><div xmlns="http://www.w3.org/1999/xhtml" class="" style=""/></foreignObject></svg>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" class=" &#9;" id="" style=""><g fill="" stroke="" transform="" viewBox="" href="" dir="" data-x="" xml:space="preserve"/><g class="&amp;Tab;" id=" " style=" "/><g CLASS=""/><foreignObject><div xmlns="http://www.w3.org/1999/xhtml" class="" style=""/></foreignObject></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" class=" &#9;" id="" style=""><g fill="" stroke="" transform="" viewBox="" href="" dir="" data-x="" xml:space="preserve"/><g class="&amp;Tab;" id=" " style="&#160;"/><g CLASS=""/><foreignObject><div xmlns="http://www.w3.org/1999/xhtml" class="" style=""/></foreignObject></svg>
 ```

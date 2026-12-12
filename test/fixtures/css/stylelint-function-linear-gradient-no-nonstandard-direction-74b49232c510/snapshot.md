@@ -32,7 +32,7 @@ Stylesheet[0,63]
 
 ```
 .foo {
-background: linear-gradient(to top left, #fff, #000);
+  background: linear-gradient(to top left, #fff, #000);
 }
 ```
 
@@ -40,4 +40,10 @@ background: linear-gradient(to top left, #fff, #000);
 
 ```
 .foo{background:linear-gradient(to top left,#fff,#000)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { background: linear-gradient( to top left, #fff, #000); }
 ```

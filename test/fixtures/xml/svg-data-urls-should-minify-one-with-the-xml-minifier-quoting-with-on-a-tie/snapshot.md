@@ -19,11 +19,17 @@ Document[0,72]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>
+<svg xmlns='http://www.w3.org/2000/svg'>  <rect width='1'/>  </svg>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">  <rect width="1"/>  </svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,15]
 
 ```
 a:not() {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -29,4 +29,10 @@ top: 0;
 
 ```
 a:not(){top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not( ){top:0}
 ```

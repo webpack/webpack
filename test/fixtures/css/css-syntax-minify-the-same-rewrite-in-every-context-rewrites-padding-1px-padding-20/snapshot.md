@@ -24,10 +24,10 @@ Stylesheet[0,62]
 
 ```
 @keyframes k {
-0% {
-padding: 1px;
-padding: env(safe-area-inset-top);
-}
+  0% {
+    padding: 1px;
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ padding: env(safe-area-inset-top);
 
 ```
 @keyframes k{0%{padding:env(safe-area-inset-top)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{padding:1px;padding:env(safe-area-inset-top)}}
 ```

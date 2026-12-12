@@ -25,13 +25,13 @@ Stylesheet[0,18]
 
 ```
 a {
-d {
-~b {
-c {
-top: 0;
-}
-}
-}
+  d {
+    ~b {
+      c {
+        top: 0;
+      }
+    }
+  }
 }
 ```
 
@@ -45,4 +45,10 @@ a{d{~b{c{top:0}}}}
 
 ```
 a :is(d~b) c{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{d{~b{c{top:0}}}}
 ```

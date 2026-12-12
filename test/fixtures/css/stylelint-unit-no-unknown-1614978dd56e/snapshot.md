@@ -32,6 +32,5 @@ Stylesheet[0,64]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media ( resolution: /* comment */ 2x ) and (min-width: 200x) {
-}
+@media ( resolution: /* comment */ 2x ) and (min-width: 200x) {}
 ```

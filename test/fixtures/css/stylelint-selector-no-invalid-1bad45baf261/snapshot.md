@@ -23,6 +23,5 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-:dir(rtl), :lang(en) {
-}
+:dir(rtl), :lang(en) {}
 ```

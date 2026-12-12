@@ -24,6 +24,11 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-[data-foo *= "bar"] {
-}
+[data-foo *= "bar"] {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[ data-foo *= "bar" ] { }
 ```

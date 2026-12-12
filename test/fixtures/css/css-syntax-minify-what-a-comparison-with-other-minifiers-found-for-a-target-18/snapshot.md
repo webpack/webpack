@@ -31,9 +31,9 @@ Stylesheet[0,42]
 
 ```
 @supports ((selector(a)) or (x:y)) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 
@@ -47,4 +47,10 @@ x: 1;
 
 ```
 @supports(selector(a)) or (x:y){a{x:1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ((selector(a)) or (x:y)){a{x:1}}
 ```

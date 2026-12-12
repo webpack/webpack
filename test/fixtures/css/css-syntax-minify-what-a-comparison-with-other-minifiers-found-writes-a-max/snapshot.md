@@ -18,11 +18,17 @@ Stylesheet[0,27]
 
 ```
 a {
-max-height: 89.99785714em;
+  max-height: 89.99785714em;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{max-height:89.99785714em}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{max-height:89.99785714em}

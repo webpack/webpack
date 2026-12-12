@@ -65,16 +65,16 @@ Program[0,154] sourceType="module"
 
 ```
 function f() {
-var g = function() {};
-(g || h)();
-var k = function() {};
-k ? 1 : 2;
-var m = function() {};
-m`t`;
-var p = class {};
-p, 1;
-var q = {};
-q.r++;
+  var g = function() {};
+  (g || h)();
+  var k = function() {};
+  k ? 1 : 2;
+  var m = function() {};
+  m`t`;
+  var p = class {};
+  p, 1;
+  var q = {};
+  q.r++;
 }
 ```
 
@@ -88,4 +88,10 @@ function f(){var g=function(){};(g||h)();var k=function(){};k?1:2;var m=function
 
 ```
 function f(){(function(){}||h)();(function(){})`t`;({}).r++}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var g = function(){}; (g || h)(); var k = function(){}; k ? 1 : 2; var m = function(){}; m`t`; var p = class{}; (p, 1); var q = {}; q.r++; }
 ```

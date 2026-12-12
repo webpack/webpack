@@ -27,7 +27,7 @@ Stylesheet[0,29]
 
 ```
 a {
-x: max(1px,2px,3px,4px,5px);
+  x: max(1px,2px,3px,4px,5px);
 }
 ```
 
@@ -35,4 +35,10 @@ x: max(1px,2px,3px,4px,5px);
 
 ```
 a{x:5px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:max(1px,2px,3px,4px,5px)}
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,21]
 
 ```
 a {
-display: block;
+  display: block;
 }
 ```
 
@@ -27,4 +27,10 @@ display: block;
 
 ```
 a{display:block}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: block; }
 ```

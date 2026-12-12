@@ -56,20 +56,20 @@ Program[0,106] sourceType="module"
 
 ```
 export class C {
-#a() {
-return 1;
-}
-#b=2;
-#c=g();
-get #d() {
-return 1;
-}
-set #d(v) {}
-static #e() {}
-#f;
-m() {
-return this.#f;
-}
+  #a() {
+    return 1;
+  }
+  #b=2;
+  #c=g();
+  get #d() {
+    return 1;
+  }
+  set #d(v) {}
+  static #e() {}
+  #f;
+  m() {
+    return this.#f;
+  }
 }
 ```
 
@@ -83,4 +83,10 @@ export class C{#a(){return 1}#b=2;#c=g();get#d(){return 1}set#d(v){}static#e(){}
 
 ```
 export class C{#r=g();#c;m(){return this.#c}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export class C{#a(){return 1}#b=2;#c=g();get #d(){return 1}set #d(v){}static #e(){}#f;m(){return this.#f}}
 ```

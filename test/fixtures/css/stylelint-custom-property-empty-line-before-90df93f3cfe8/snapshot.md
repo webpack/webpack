@@ -22,8 +22,8 @@ Stylesheet[0,44]
 
 ```
 a {
-@extends .class;
---custom-prop: value;
+  @extends .class;
+  --custom-prop: value;
 }
 ```
 
@@ -31,4 +31,12 @@ a {
 
 ```
 a{@extends .class;--custom-prop:value}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{
+ @extends .class;
+ --custom-prop: value;}
 ```

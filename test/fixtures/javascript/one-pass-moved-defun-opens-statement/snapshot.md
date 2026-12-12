@@ -97,33 +97,37 @@ Program[0,557] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var called = function() {
-function inner() {
-console.log("called");
-}
-return inner;
-}();
+var called =
+  function() {
+    function inner() {
+      console.log("called");
+    }
+    return inner;
+  }();
 called();
-var marked = function() {
-function inner() {
-return 1;
-}
-return inner;
-}();
+var marked =
+  function() {
+    function inner() {
+      return 1;
+    }
+    return inner;
+  }();
 marked.x = 2;
-var tagged = function() {
-function inner(parts) {
-console.log(parts[0]);
-}
-return inner;
-}();
+var tagged =
+  function() {
+    function inner(parts) {
+      console.log(parts[0]);
+    }
+    return inner;
+  }();
 tagged`tag`;
-var passed = function() {
-function inner() {
-return 3;
-}
-return inner;
-}();
+var passed =
+  function() {
+    function inner() {
+      return 3;
+    }
+    return inner;
+  }();
 console.log(passed());
 ```
 
@@ -143,4 +147,40 @@ var called=function(){function inner(){console.log("called")}return inner}();cal
 
 ```
 var called=function(){console.log("called")};called();var marked=function(){return 1};marked.x=2;var tagged=function(parts){console.log(parts[0])};tagged`tag`;var passed=function(){return 3};console.log(passed());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A name set to a call returning a function declared there opens a statement
+// as that function, which takes parentheses there.
+var called = (function () {
+	function inner() {
+		console.log("called");
+	}
+	return inner;
+})();
+called();
+var marked = (function () {
+	function inner() {
+		return 1;
+	}
+	return inner;
+})();
+marked.x = 2;
+var tagged = (function () {
+	function inner(parts) {
+		console.log(parts[0]);
+	}
+	return inner;
+})();
+tagged`tag`;
+var passed = (function () {
+	function inner() {
+		return 3;
+	}
+	return inner;
+})();
+console.log(passed());
+
 ```

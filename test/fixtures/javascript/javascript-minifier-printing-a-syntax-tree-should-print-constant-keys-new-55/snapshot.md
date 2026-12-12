@@ -79,9 +79,17 @@ Program[0,136] sourceType="module"
 
 ```
 export function p(e, o, f) {
-[ e ][0] = 2;
-o[[ "a" ][0]] = 3;
-return [ [ 1, e ][1], [ f ][0](), [ 2 ][0], {[[ "b" ][0]]: e}, [ ...[ [ 2, 3 ] ][0] ], [ e, f() ][0], delete [ e ][0] ];
+  [e][0] = 2;
+  o[["a"][0]] = 3;
+  return [
+    [1, e][1],
+    [f][0](),
+    [2][0],
+    { [["b"][0]]: e },
+    [...[[2, 3]][0]],
+    [e, f()][0],
+    delete [e][0]
+  ];
 }
 ```
 
@@ -95,4 +103,10 @@ export function p(e,o,f){[e][0]=2;o[["a"][0]]=3;return[[1,e][1],[f][0](),[2][0],
 
 ```
 export function p(e,f,o){f.a=3;return[e,[o][0](),2,{b:e},[...[2,3]],[e,o()][0],delete[e][0]]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function p(e,o,f){[e][0]=2;o[['a'][0]]=3;return[[1,e][1],[f][0](),[2][0],{[['b'][0]]:e},[...[[2,3]][0]],[e,f()][0],delete[e][0]]}
 ```

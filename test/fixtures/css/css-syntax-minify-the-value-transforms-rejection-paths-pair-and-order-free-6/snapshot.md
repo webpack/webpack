@@ -22,13 +22,19 @@ Stylesheet[0,62]
 
 ```
 a {
-outline-width: 3px;
-outline-style: dashed;
-outline-color: #12345;
+  outline-width: 3px;
+  outline-style: dashed;
+  outline-color: #12345;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{outline-width:3px;outline-style:dashed;outline-color:#12345}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{outline-width:3px;outline-style:dashed;outline-color:#12345}

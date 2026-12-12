@@ -22,7 +22,7 @@ Program[0,26] sourceType="module"
 
 ```
 class A {
-m=new.target;
+  m=new.target;
 }
 ```
 
@@ -30,4 +30,10 @@ m=new.target;
 
 ```
 class A{m=new.target}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { m = new.target }
 ```

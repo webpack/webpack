@@ -197,39 +197,52 @@ Program[0,922] sourceType="module"
 ```
 var log = [];
 function make(name) {
-log.push(name);
-return name;
+  log.push(name);
+  return name;
 }
 function missing(value) {
-if (!value) value = make("missing");
-return value;
+  if (!value) value = make("missing");
+  return value;
 }
 function present(value) {
-if (value) {
-value = value.inner;
-}
-return value;
+  if (value) {
+    value = value.inner;
+  }
+  return value;
 }
 function nullish(value) {
-if (value == null) value = make("nullish");
-return value;
+  if (value == null) value = make("nullish");
+  return value;
 }
 function inExpression(value) {
-log.push(value || (value = make("expression")));
-return value;
+  log.push(value || (value = make("expression")));
+  return value;
 }
 function operand(value, other) {
-return value || (value = make(other)) || other;
+  return value || (value = make(other)) || other;
 }
 function tested(value) {
-return value && (value = make("tested")) ? value : "none";
+  return value && (value = make("tested")) ? value : "none";
 }
 function looped(count) {
-var total;
-for (var i = 0; i < count; i++) if (total == null) total = make(i);
-return total;
+  var total;
+  for (var i = 0; i < count; i++) if (total == null) total = make(i);
+  return total;
 }
-console.log(missing(0), missing("kept"), present({inner: 1}), present(null), nullish(undefined), nullish(false), inExpression(""), operand(0, "other"), tested(1), tested(0), looped(3), log);
+console.log(
+  missing(0),
+  missing("kept"),
+  present({ inner: 1 }),
+  present(null),
+  nullish(undefined),
+  nullish(false),
+  inExpression(""),
+  operand(0, "other"),
+  tested(1),
+  tested(0),
+  looped(3),
+  log
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -254,4 +267,58 @@ var log=[];function make(e){return log.push(e),e}function missing(e){e||=make(`m
 
 ```
 var log=[];function make(name){return log.push(name),name}function missing(value){return value||(value=make("missing")),value}function present(value){if(value)value=value.inner;return value}function nullish(value){if(value==null)value=make("nullish");return value}function inExpression(value){return log.push(value||(value=make("expression"))),value}function operand(value,other){return value||make(other)||other}function tested(value){return value&&(value=make("tested"))?value:"none"}function looped(count){for(var total,i=0;i<count;i++)if(total==null)total=make(i);return total}console.log(missing(0),missing("kept"),present({inner:1}),present(null),nullish(void 0),nullish(!1),inExpression(""),operand(0,"other"),tested(1),tested(0),looped(3),log);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function make(name) {
+	log.push(name);
+	return name;
+}
+function missing(value) {
+	if (!value) value = make("missing");
+	return value;
+}
+function present(value) {
+	if (value) {
+		value = value.inner;
+	}
+	return value;
+}
+function nullish(value) {
+	if (value == null) value = make("nullish");
+	return value;
+}
+function inExpression(value) {
+	log.push(value || (value = make("expression")));
+	return value;
+}
+function operand(value, other) {
+	return (value || (value = make(other))) || other;
+}
+function tested(value) {
+	return value && (value = make("tested")) ? value : "none";
+}
+function looped(count) {
+	var total;
+	for (var i = 0; i < count; i++) if (total == null) total = make(i);
+	return total;
+}
+console.log(
+	missing(0),
+	missing("kept"),
+	present({ inner: 1 }),
+	present(null),
+	nullish(undefined),
+	nullish(false),
+	inExpression(""),
+	operand(0, "other"),
+	tested(1),
+	tested(0),
+	looped(3),
+	log
+);
+
 ```

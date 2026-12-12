@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 path {
-fill: #ff0000;
+  fill: #ff0000;
 }
 ```
 
@@ -27,4 +27,10 @@ fill: #ff0000;
 
 ```
 path{fill:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+path { fill: #ff0000 }
 ```

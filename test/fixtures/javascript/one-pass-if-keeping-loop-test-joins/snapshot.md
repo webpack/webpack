@@ -116,21 +116,21 @@ Program[0,364] sourceType="module"
 ```
 var log = [];
 function check() {
-log.push("check");
-return log.length > 1;
+  log.push("check");
+  return log.length > 1;
 }
 function kept(y) {
-log.push("kept");
-if (1) while (y.z) break;
-log.push("after");
+  log.push("kept");
+  if (1) while (y.z) break;
+  log.push("after");
 }
 function tested(y) {
-log.push("tested");
-if (check()) while (y) break; else log.push("else");
-log.push("after");
+  log.push("tested");
+  if (check()) while (y) break; else log.push("else");
+  log.push("after");
 }
-kept({z: 1});
-kept({z: 0});
+kept({ z: 1 });
+kept({ z: 0 });
 tested(1);
 tested(0);
 console.log(log.join());
@@ -152,4 +152,31 @@ var log=[];function check(){return log.push("check"),log.length>1}function kept(
 
 ```
 var log=[];function check(){return log.push("check"),log.length>1}function kept(e){log.push("kept"),e.z,log.push("after")}function tested(e){log.push("tested"),check()||log.push("else"),log.push("after")}kept({z:1}),kept({z:0}),tested(),tested(),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function check() {
+	log.push("check");
+	return log.length > 1;
+}
+function kept(y) {
+	log.push("kept");
+	if (1) while (y.z) break;
+	log.push("after");
+}
+function tested(y) {
+	log.push("tested");
+	if (check()) while (y) break;
+	else log.push("else");
+	log.push("after");
+}
+kept({ z: 1 });
+kept({ z: 0 });
+tested(1);
+tested(0);
+console.log(log.join());
+
 ```

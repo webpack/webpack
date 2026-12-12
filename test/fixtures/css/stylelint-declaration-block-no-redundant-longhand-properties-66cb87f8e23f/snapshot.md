@@ -21,8 +21,8 @@ Stylesheet[0,43]
 
 ```
 a {
-margin-right: 10px;
-margin-top: 20px;
+  margin-right: 10px;
+  margin-top: 20px;
 }
 ```
 
@@ -30,4 +30,10 @@ margin-top: 20px;
 
 ```
 a{margin-right:10px;margin-top:20px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin-right: 10px; margin-top: 20px; }
 ```

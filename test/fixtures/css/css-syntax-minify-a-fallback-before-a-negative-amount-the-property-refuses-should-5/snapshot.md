@@ -26,15 +26,21 @@ Stylesheet[0,46]
 
 ```
 a {
-font-size: 12px;
+  font-size: 12px;
 }b {
-color: red;
+  color: red;
 }a {
-font-size: -1px;
+  font-size: -1px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-size:12px}b{color:red}a{font-size:-1px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-size:12px}b{color:red}a{font-size:-1px}

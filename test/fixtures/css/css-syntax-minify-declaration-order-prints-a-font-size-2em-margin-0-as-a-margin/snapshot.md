@@ -20,8 +20,8 @@ Stylesheet[0,25]
 
 ```
 a {
-font-size: 2em;
-margin: 0;
+  font-size: 2em;
+  margin: 0;
 }
 ```
 
@@ -35,4 +35,10 @@ a{margin:0;font-size:2em}
 
 ```
 a{margin:0;font-size:2em}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-size:2em;margin:0}
 ```

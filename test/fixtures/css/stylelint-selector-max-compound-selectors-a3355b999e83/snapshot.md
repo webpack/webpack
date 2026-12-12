@@ -27,6 +27,5 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo .bar > .baz.ignored {
-}
+.foo .bar > .baz.ignored {}
 ```

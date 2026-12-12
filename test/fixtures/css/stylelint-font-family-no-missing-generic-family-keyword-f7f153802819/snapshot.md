@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 b {
-font-family: initial;
+  font-family: initial;
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: initial;
 
 ```
 b{font-family:initial}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+b { font-family: initial; }
 ```

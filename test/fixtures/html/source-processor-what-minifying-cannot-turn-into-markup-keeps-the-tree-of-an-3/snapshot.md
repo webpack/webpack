@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,26|16,24|24,25]/ close[26,37|28,36] attr
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,65]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -33,4 +33,10 @@ warning[15,26]:non-void-html-element-start-tag-with-trailing-solidus
 
 ```
 <!doctype html><textarea></textarea><p title="</textarea><img>">
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><textarea/></textarea><p title="</textarea><img>">
 ```

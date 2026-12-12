@@ -103,28 +103,28 @@ Program[0,306] sourceType="module"
 ```
 var calls = 0;
 function x() {
-return calls++ % 2;
+  return calls++ % 2;
 }
 function y() {
-console.log("y", a, typeof b);
+  console.log("y", a, typeof b);
 }
 function z() {
-console.log("z", b);
+  console.log("z", b);
 }
 console.log(typeof a, typeof b);
 if (x()) {
-var a;
-y();
+  var a;
+  y();
 } else {
-z();
-var b;
+  z();
+  var b;
 }
 if (x()) {
-var a;
-y();
+  var a;
+  y();
 } else {
-var b, c;
-z();
+  var b, c;
+  z();
 }
 console.log(a, b, c, calls);
 ```
@@ -145,4 +145,36 @@ var calls=0,a,b,c;function x(){return calls++%2}function y(){console.log("y",a,t
 
 ```
 var calls=0,a,b,c;function x(){return calls++%2}function y(){console.log("y",a,typeof b)}function z(){console.log("z",b)}console.log(typeof a,typeof b),x()?y():z(),x()?y():z(),console.log(a,b,c,calls);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var calls = 0;
+function x() {
+	return calls++ % 2;
+}
+function y() {
+	console.log("y", a, typeof b);
+}
+function z() {
+	console.log("z", b);
+}
+console.log(typeof a, typeof b);
+if (x()) {
+	var a;
+	y();
+} else {
+	z();
+	var b;
+}
+if (x()) {
+	var a;
+	y();
+} else {
+	var b, c;
+	z();
+}
+console.log(a, b, c, calls);
+
 ```

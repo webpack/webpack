@@ -30,9 +30,9 @@ Stylesheet[0,64]
 
 ```
 a {
---foo: 1px;
---bar: 0;
-color: rgb(var(--foo) var(--bar) 0);
+  --foo: 1px;
+  --bar: 0;
+  color: rgb(var(--foo) var(--bar) 0);
 }
 ```
 
@@ -40,4 +40,10 @@ color: rgb(var(--foo) var(--bar) 0);
 
 ```
 a{--foo:1px;--bar:0;color:rgb(var(--foo) var(--bar) 0)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 1px; --bar: 0; color: rgb(var(--foo) var(--bar) 0); }
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,31]
 
 ```
 a {
-margin-inline-start: 0px;
+  margin-inline-start: 0px;
 }
 ```
 
@@ -27,4 +27,10 @@ margin-inline-start: 0px;
 
 ```
 a{margin-inline-start:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin-inline-start: 0px; }
 ```

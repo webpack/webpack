@@ -24,13 +24,19 @@ Stylesheet[0,28]
 
 ```
 .foo {
-width: 200px;
-}.bar {
-}
+  width: 200px;
+}.bar {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 .foo{width:200px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { width: 200px }
+.bar {
 ```

@@ -28,11 +28,17 @@ Program[0,44] sourceType="module"
 
 ```
 "use strict";
-var x = {set i(x) {}, i: 42};
+var x = { set i(x) {}, i: 42 };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 "use strict";var x={set i(x){},i:42};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict"; var x = { set i(x) {}, i: 42 }
 ```

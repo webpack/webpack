@@ -62,3 +62,23 @@ Document[0,310]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:x="http://www.w3.org/1999/xlink"><pattern id="a"><rect/></pattern><pattern id="b" x:href="url(#a)"/><path d="..."/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="http://www.w3.org/1999/xlink">
+    <defs>
+        <pattern id="a">
+            <rect/>
+        </pattern>
+        <pattern x:href="url(#a)" id="b"/>
+    </defs>
+    <g>
+        <marker>
+            <a/>
+        </marker>
+        <path d="..."/>
+    </g>
+</svg>
+
+```

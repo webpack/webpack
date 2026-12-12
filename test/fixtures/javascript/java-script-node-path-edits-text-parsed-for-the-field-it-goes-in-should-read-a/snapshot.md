@@ -19,11 +19,17 @@ Program[0,21] sourceType="module"
 
 ```
 async function* f() {
-a;
+  a;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+async function*f(){a}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 async function*f(){a}

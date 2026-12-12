@@ -25,3 +25,9 @@ var x = 0;
 ```
 var x=0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 0
+```

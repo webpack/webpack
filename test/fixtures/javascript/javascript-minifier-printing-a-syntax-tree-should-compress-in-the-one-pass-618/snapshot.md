@@ -101,39 +101,39 @@ Program[0,292] sourceType="module"
 
 ```
 function f() {
-if (a) try {
-return g();
-} catch {
-return g();
-} else throw i();
+  if (a) try {
+    return g();
+  } catch {
+    return g();
+  } else throw i();
 }
 function k() {
-if (a) try {
-b;
-} finally {
-return g();
-} else throw i();
+  if (a) try {
+    b;
+  } finally {
+    return g();
+  } else throw i();
 }
 function m() {
-if (a) try {
-return b;
-} catch {
-c;
-} else throw i();
+  if (a) try {
+    return b;
+  } catch {
+    c;
+  } else throw i();
 }
 function n() {
-if (a) {
-if (b) return 1; else throw 2;
-} else g();
-h();
+  if (a) {
+    if (b) return 1; else throw 2;
+  } else g();
+  h();
 }
 function p() {
-if (a) try {
-return 1;
-} finally {
-c();
-} else g();
-h();
+  if (a) try {
+    return 1;
+  } finally {
+    c();
+  } else g();
+  h();
 }
 ```
 
@@ -147,4 +147,10 @@ function f(){if(a)try{return g()}catch{return g()}else throw i()}function k(){if
 
 ```
 function f(){if(a)try{return g()}catch{return g()}throw i()}function k(){if(a)try{b}finally{return g()}throw i()}function m(){if(!a)throw i();try{return b}catch{c}}function n(){if(a){if(b)return 1;throw 2}g();h()}function p(){if(a)try{return 1}finally{c()}g();h()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(a)try{return g()}catch{return g()}else throw i()}function k(){if(a)try{b}finally{return g()}else throw i()}function m(){if(a)try{return b}catch{c}else throw i()}function n(){if(a){if(b)return 1;else throw 2}else g();h()}function p(){if(a)try{return 1}finally{c()}else g();h()}
 ```

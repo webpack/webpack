@@ -30,3 +30,10 @@ error[1,2]:invalid-or-unexpected-token
 #!x
 1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#!x
+1
+```

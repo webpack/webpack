@@ -24,49 +24,43 @@ arations[11999]: Declaration[143993,144003] name="gap" name[143993,143996] value
 ## prints {"mode":"beautify"}: code
 
 ```
-length 120006, sha256 8bbe874a973b8a1f
+length 144006, sha256 6d7f1ca54d25d96b
 ul {
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  g
 …
-ap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
-gap: 1px;
+: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
+  gap: 1px;
 }
 ```
 
@@ -74,4 +68,13 @@ gap: 1px;
 
 ```
 ul{gap:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 144006, sha256 be4fe6ca35bad420
+ul { gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap
+…
+ 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; }
 ```

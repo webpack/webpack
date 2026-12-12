@@ -25,15 +25,23 @@ Program[0,55] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var a;
-function a2() {}
-return a2;
-})();
+(
+  function() {
+    var a;
+    function a2() {}
+    return a2;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){var a;function a2(){}return a2})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { var a; function a2() {} return a2; })();
 ```

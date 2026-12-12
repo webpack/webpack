@@ -21,8 +21,8 @@ Stylesheet[0,47]
 
 ```
 a {
-opacity: 10%;
-shape-image-threshold: 50%;
+  opacity: 10%;
+  shape-image-threshold: 50%;
 }
 ```
 
@@ -30,4 +30,10 @@ shape-image-threshold: 50%;
 
 ```
 a{opacity:.1;shape-image-threshold:.5}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { opacity: 10%; shape-image-threshold: 50%; }
 ```

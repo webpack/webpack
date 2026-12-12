@@ -30,8 +30,8 @@ Program[0,43] sourceType="module"
 
 ```
 function f(a, b) {
-if (!(a || b)) return;
-if (b) g();
+  if (!(a || b)) return;
+  if (b) g();
 }
 ```
 
@@ -45,4 +45,10 @@ function f(a,b){if(!(a||b))return;if(b)g()}
 
 ```
 function f(f,b){if((f||b)&&b)g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){if(!(a||b))return;if(b)g()}
 ```

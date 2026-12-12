@@ -23,11 +23,17 @@ warning[9,10]:unexpected-right-curly-bracket
 
 ```
 .f {
-&:is();
+  &:is();
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.f{&:is()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .f{&:is()}

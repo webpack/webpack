@@ -19,8 +19,7 @@ Stylesheet[0,22]
 
 ```
 @layer {
-selector {
-}
+  selector {}
 }
 ```
 
@@ -28,4 +27,10 @@ selector {
 
 ```
 @layer{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer { selector {} }
 ```

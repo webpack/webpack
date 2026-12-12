@@ -23,9 +23,9 @@ Stylesheet[0,99]
 
 ```
 a {
-text-decoration-line: underline;
-text-decoration-style: solid;
-text-decoration-color: purple;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: purple;
 }
 ```
 
@@ -33,4 +33,10 @@ text-decoration-color: purple;
 
 ```
 a{text-decoration-line:underline;text-decoration-style:solid;text-decoration-color:purple}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-decoration-line: underline; text-decoration-style: solid; text-decoration-color: purple; }
 ```

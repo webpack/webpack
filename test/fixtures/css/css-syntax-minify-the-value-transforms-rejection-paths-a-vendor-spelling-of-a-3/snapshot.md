@@ -20,7 +20,7 @@ Stylesheet[0,41]
 
 ```
 a {
--webkit-transform-origin: center bottom;
+  -webkit-transform-origin: center bottom;
 }
 ```
 
@@ -28,4 +28,10 @@ a {
 
 ```
 a{-webkit-transform-origin:bottom}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-transform-origin:center bottom}
 ```

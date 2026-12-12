@@ -19,11 +19,17 @@ Stylesheet[0,14]
 
 ```
 a {
-p: pow(1deg);
+  p: pow(1deg);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:pow(1deg)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:pow(1deg)}

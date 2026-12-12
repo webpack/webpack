@@ -23,7 +23,7 @@ Stylesheet[0,36]
 
 ```
 a {
-something: black,white,#12345a;
+  something: black,white,#12345a;
 }
 ```
 
@@ -31,4 +31,10 @@ something: black,white,#12345a;
 
 ```
 a{something:black,white,#12345a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { something:black,white,#12345a; }
 ```

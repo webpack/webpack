@@ -31,7 +31,7 @@ Stylesheet[0,74]
 
 ```
 a {
-background: linear-gradient(hwb(120 20% 30%),oklch(0.6322 0.2577 29.23));
+  background: linear-gradient(hwb(120 20% 30%),oklch(0.6322 0.2577 29.23));
 }
 ```
 
@@ -45,4 +45,10 @@ a{background:linear-gradient(hwb(120 20% 30%),oklch(.6322 .2577 29.23))}
 
 ```
 a{background:linear-gradient(hwb(120 20% 30%),#ff0704);background:linear-gradient(hwb(120 20% 30%),color(display-p3 .923508 .207882 .145098));background:linear-gradient(hwb(120 20% 30%),oklch(.6322 .2577 29.23))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:linear-gradient(hwb(120 20% 30%),oklch(0.6322 0.2577 29.23))}
 ```

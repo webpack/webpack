@@ -78,22 +78,22 @@ Program[0,274] sourceType="module"
 ```
 var calls = 0;
 function count() {
-calls++;
-return calls;
+  calls++;
+  return calls;
 }
 function step() {
-calls += 10;
-return calls;
+  calls += 10;
+  return calls;
 }
 function once() {
-calls++;
-return calls;
+  calls++;
+  return calls;
 }
 function run() {
-!once();
-!count();
-void count();
-return calls;
+  !once();
+  !count();
+  void count();
+  return calls;
 }
 console.log(run());
 !step();
@@ -116,4 +116,32 @@ var calls=0;function count(){return calls++,calls}console.log((calls++,count(),c
 
 ```
 var calls=0;function count(){return calls++,calls}function step(){return calls+=10,calls}function once(){return calls++,calls}function run(){return once(),count(),count(),calls}console.log(run()),step(),console.log(calls);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var calls = 0;
+function count() {
+	calls++;
+	return calls;
+}
+function step() {
+	calls += 10;
+	return calls;
+}
+function once() {
+	calls++;
+	return calls;
+}
+function run() {
+	!once();
+	!count();
+	void count();
+	return calls;
+}
+console.log(run());
+!step();
+console.log(calls);
+
 ```

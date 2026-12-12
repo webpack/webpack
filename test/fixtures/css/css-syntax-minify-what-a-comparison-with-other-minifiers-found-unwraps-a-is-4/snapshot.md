@@ -25,7 +25,7 @@ Stylesheet[0,20]
 
 ```
 .a:is(:hover)>b {
-x: 1;
+  x: 1;
 }
 ```
 
@@ -33,4 +33,10 @@ x: 1;
 
 ```
 .a:hover>b{x:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:is(:hover)>b{x:1}
 ```

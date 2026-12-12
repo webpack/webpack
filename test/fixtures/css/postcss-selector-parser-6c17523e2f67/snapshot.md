@@ -18,7 +18,7 @@ Stylesheet[0,40]
 
 ```
 #\3A hover\3A focus\3A active {
-color: red;
+  color: red;
 }
 ```
 
@@ -26,4 +26,10 @@ color: red;
 
 ```
 #\3Ahover\3A focus\3A active{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+#\3A hover\3A focus\3A active{color:red}
 ```

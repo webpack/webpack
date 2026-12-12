@@ -7,7 +7,7 @@ attr[8,27|29,89|28,29|89,90]" open[0,91|1,7] text[91,100] close[100,109|102,108]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,284]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,109] name="script" name[1,7] content[91,100] startTag[0,91] endTag[100,109]
@@ -36,9 +36,13 @@ warning[0,91]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<script long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+<script
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+>
 alert(1)</script>
-<style long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+<style
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+>
 .a{color: #f00}</style>
 <script>
 alert(1)</script>
@@ -55,4 +59,18 @@ alert(1)</script><style long_long_attribute=long_long_long_long_long_long_long_l
 .a{color: #f00}</style><script>
 alert(1)</script><style>
 .a{color: #f00}</style>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<script long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+alert(1)</script>
+<style long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+.a{color: #f00}</style>
+<script>
+alert(1)</script>
+<style>
+.a{color: #f00}</style>
+
 ```

@@ -19,8 +19,8 @@ Program[0,59] sourceType="module"
 
 ```
 switch (a) {
-case 1:
-break;
+  case 1:
+  break;
 }
 ```
 
@@ -28,4 +28,15 @@ break;
 
 ```
 switch(a){case 1:break}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a) {
+    case 1:
+        break;
+    //no default
+}
+
 ```

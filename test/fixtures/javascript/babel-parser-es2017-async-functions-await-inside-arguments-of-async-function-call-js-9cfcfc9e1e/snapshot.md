@@ -24,7 +24,7 @@ Program[0,45] sourceType="module"
 
 ```
 async function fn() {
-async(x = await 2);
+  async(x = await 2);
 }
 ```
 

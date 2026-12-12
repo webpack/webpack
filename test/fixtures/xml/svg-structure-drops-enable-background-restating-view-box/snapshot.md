@@ -24,7 +24,10 @@ Document[0,180]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100.5 0.5" enable-background="new 0 0 100.5 .5">
+<svg
+  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100.5 0.5"
+  enable-background="new 0 0 100.5 .5"
+>
 <filter><feOffset/></filter>
 <g enable-background="new 0 0 100.5 .5"/>
 </svg>
@@ -34,4 +37,23 @@ Document[0,180]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100.5 0.5"><filter><feOffset/></filter><g enable-background="new 0 0 100.5 .5"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100.5 0.5" enable-background="new 0 0 100.5 .5">
+<filter><feOffset/></filter>
+<g enable-background="new 0 0 100.5 .5"/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100.5 0.5" enable-background="new 0 0 100.5 .5">
+<filter><feOffset/></filter>
+<g enable-background="new 0 0 100.5 .5"/>
+</svg>
+
 ```

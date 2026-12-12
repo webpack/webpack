@@ -27,14 +27,20 @@ Stylesheet[0,71]
 
 ```
 .a {
-margin-top: 0;
-margin-bottom: 1px 2px;
-margin-left: 2px;
-margin-right: 2px;
+  margin-top: 0;
+  margin-bottom: 1px 2px;
+  margin-left: 2px;
+  margin-right: 2px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{margin-top:0;margin-bottom:1px 2px;margin-left:2px;margin-right:2px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{margin-top:0;margin-bottom:1px 2px;margin-left:2px;margin-right:2px}

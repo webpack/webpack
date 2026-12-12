@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-font-weight: 850;
+  font-weight: 850;
 }
 ```
 
@@ -27,4 +27,10 @@ font-weight: 850;
 
 ```
 a{font-weight:850}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-weight: 850; }
 ```

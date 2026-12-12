@@ -18,7 +18,7 @@ Stylesheet[0,13]
 
 ```
 a {
-b: d;
+  b: d;
 }
 ```
 
@@ -26,4 +26,10 @@ b: d;
 
 ```
 a{b:d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b/* c */:d}
 ```

@@ -31,12 +31,12 @@ Stylesheet[0,90]
 
 ```
 @supports (display:grid) {
-.a {
-position: relative;
-display: block;
-cursor: pointer;
-line-height: 0;
-}
+  .a {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    line-height: 0;
+  }
 }
 ```
 
@@ -50,4 +50,10 @@ line-height: 0;
 
 ```
 @supports(display:grid){.a{cursor:pointer;line-height:0;display:block;position:relative}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{position:relative;display:block;cursor:pointer;line-height:0}}
 ```

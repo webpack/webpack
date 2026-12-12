@@ -22,7 +22,7 @@ Program[0,35] sourceType="module"
 
 ```
 function m(RegExp) {
-new RegExp("a");
+  new RegExp("a");
 }
 ```
 
@@ -36,4 +36,10 @@ function m(RegExp){new RegExp("a")}
 
 ```
 function m(e){new e("a")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(RegExp){new RegExp("a")}
 ```

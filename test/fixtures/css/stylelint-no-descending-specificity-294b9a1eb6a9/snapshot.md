@@ -29,9 +29,9 @@ Stylesheet[0,63]
 
 ```
 a:hover {
-color: red;
+  color: red;
 }a::-webkit-slider-thumb {
-color: red;
+  color: red;
 }
 ```
 
@@ -39,4 +39,10 @@ color: red;
 
 ```
 a:hover{color:red}a::-webkit-slider-thumb{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover { color: red; } a::-webkit-slider-thumb { color: red; }
 ```

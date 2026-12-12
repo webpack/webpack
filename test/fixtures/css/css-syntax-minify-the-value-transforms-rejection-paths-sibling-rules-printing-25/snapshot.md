@@ -28,9 +28,9 @@ Stylesheet[0,37]
 
 ```
 a:nth-child(2) {
-top: 0;
+  top: 0;
 }b::before {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -38,4 +38,10 @@ top: 0;
 
 ```
 a:nth-child(2),b:before{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-child(2){top:0}b::before{top:0}
 ```

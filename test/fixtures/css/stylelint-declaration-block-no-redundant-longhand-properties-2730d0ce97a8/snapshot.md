@@ -40,10 +40,10 @@ Stylesheet[0,168]
 
 ```
 a {
-transition-delay: 500ms, 1s, 1.5s;
-transition-duration: 250ms, 0.5s;
-transition-timing-function: ease-in-out;
-transition-property: transform, visibility, padding;
+  transition-delay: 500ms, 1s, 1.5s;
+  transition-duration: 250ms, 0.5s;
+  transition-timing-function: ease-in-out;
+  transition-property: transform, visibility, padding;
 }
 ```
 
@@ -51,4 +51,10 @@ transition-property: transform, visibility, padding;
 
 ```
 a{transition-delay:.5s,1s,1.5s;transition-duration:.25s,.5s;transition-timing-function:ease-in-out;transition-property:transform,visibility,padding}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-delay: 500ms, 1s, 1.5s; transition-duration: 250ms, 0.5s; transition-timing-function: ease-in-out; transition-property: transform, visibility, padding; }
 ```

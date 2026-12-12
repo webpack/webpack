@@ -21,6 +21,5 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-::slotted(a):first-child {
-}
+::slotted(a):first-child {}
 ```

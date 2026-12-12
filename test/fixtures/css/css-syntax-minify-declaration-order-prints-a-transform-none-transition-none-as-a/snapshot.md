@@ -20,8 +20,8 @@ Stylesheet[0,33]
 
 ```
 a {
-transform: none;
-transition: none;
+  transform: none;
+  transition: none;
 }
 ```
 
@@ -35,4 +35,10 @@ a{transition:none;transform:none}
 
 ```
 a{transition:none;transform:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:none;transition:none}
 ```

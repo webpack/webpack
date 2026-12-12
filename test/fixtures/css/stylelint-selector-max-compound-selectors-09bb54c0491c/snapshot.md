@@ -22,7 +22,7 @@ Stylesheet[0,18]
 
 ```
 a >b {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -30,4 +30,10 @@ top: 0;
 
 ```
 a>b{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+ a  >b { top: 0; }
 ```

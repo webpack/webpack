@@ -23,7 +23,7 @@ Stylesheet[0,34]
 
 ```
 a {
-font: italic @less-666 20px;
+  font: italic @less-666 20px;
 }
 ```
 
@@ -31,4 +31,10 @@ font: italic @less-666 20px;
 
 ```
 a{font:italic@less-666 20px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: italic @less-666 20px; }
 ```

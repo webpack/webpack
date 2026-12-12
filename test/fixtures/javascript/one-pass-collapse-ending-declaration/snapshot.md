@@ -101,15 +101,17 @@ Program[0,383] sourceType="module"
 ```
 var seen = [];
 function load(name) {
-seen.push(name);
-return {default: name, y: name + "!"};
+  seen.push(name);
+  return { default: name, y: name + "!" };
 }
-setTimeout(function() {
-console.log(e, k, l, seen);
-});
+setTimeout(
+  function() {
+    console.log(e, k, l, seen);
+  }
+);
 {
-var w = load("w"), z = w.y;
-seen.push(z);
+  var w = load("w"), z = w.y;
+  seen.push(z);
 }
 var k = load("k"), l = k.y;
 var mod = load("x");
@@ -134,4 +136,30 @@ var seen=[];function load(name){seen.push(name);return{default:name,y:name+"!"}}
 
 ```
 var seen=[];function load(e){seen.push(e);return{default:e,y:e+"!"}}setTimeout(function(){console.log(e,k,l,seen)});var z=load("w").y;seen.push(z);var k=load("k"),l=k.y,e=load("x").default;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A declaration ending its list folds a declarator into the next one's value.
+var seen = [];
+function load(name) {
+	seen.push(name);
+	return { default: name, y: name + "!" };
+}
+setTimeout(function () {
+	console.log(e, k, l, seen);
+});
+{
+	var w = load("w"),
+		z = w.y;
+	seen.push(z);
+}
+var k = load("k"),
+	l = k.y;
+var mod = load("x");
+var value;
+value = mod.default;
+var e = value;
+
 ```

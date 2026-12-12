@@ -32,13 +32,13 @@ warning[13,14]:unexpected-right-curly-bracket warning[40,41]:unexpected-right-cu
 
 ```
 a {
-width&:.5px;
+  width&:.5px;
 }a {
-width: .5px;
+  width: .5px;
 }a {
-width&:.5px;
+  width&:.5px;
 }a {
-width: .5px;
+  width: .5px;
 }
 ```
 
@@ -46,4 +46,10 @@ width: .5px;
 
 ```
 a{width&:.5px;width:.5px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width&:.5px}a{width:.5px}a{width&:.5px}a{width:.5px}
 ```

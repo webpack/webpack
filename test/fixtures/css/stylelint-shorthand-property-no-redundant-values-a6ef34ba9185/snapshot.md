@@ -25,7 +25,7 @@ Stylesheet[0,52]
 
 ```
 a {
-border-color: inherit inherit inherit inherit;
+  border-color: inherit inherit inherit inherit;
 }
 ```
 
@@ -33,4 +33,10 @@ border-color: inherit inherit inherit inherit;
 
 ```
 a{border-color:inherit inherit inherit inherit}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-color: inherit inherit inherit inherit; }
 ```

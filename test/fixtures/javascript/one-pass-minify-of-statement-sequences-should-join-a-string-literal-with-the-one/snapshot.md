@@ -69,10 +69,22 @@ Program[0,130] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var x = 1, o = {valueOf() {
-return 2;
-}};
-console.log("a" + ("b" + x), "a" + ("b" + x + "c"), "a" + ("b" + o), "a" + (x + "b"), "a" + (1 + x), 1 + ("b" + x), "a" + ("b" + +x));
+var x = 1,
+o =
+  {
+    valueOf() {
+      return 2;
+    }
+  };
+console.log(
+  "a" + ("b" + x),
+  "a" + ("b" + x + "c"),
+  "a" + ("b" + o),
+  "a" + (x + "b"),
+  "a" + (1 + x),
+  1 + ("b" + x),
+  "a" + ("b" + +x)
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -85,4 +97,10 @@ var x=1,o={valueOf(){return 2}};console.log("a"+("b"+x),"a"+("b"+x+"c"),"a"+("b"
 
 ```
 var x=1,o={valueOf:()=>2};console.log("ab"+x,"a"+"b"+x+"c","ab"+o,"a"+(x+"b"),"a"+(1+x),1+("b"+x),"ab"+ +x);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var x=1,o={valueOf(){return 2}};console.log("a"+("b"+x),"a"+("b"+x+"c"),"a"+("b"+o),"a"+(x+"b"),"a"+(1+x),1+("b"+x),"a"+("b"+ +x))
 ```

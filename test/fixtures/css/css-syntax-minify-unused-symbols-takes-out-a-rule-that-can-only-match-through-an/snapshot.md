@@ -41,18 +41,18 @@ Stylesheet[0,107]
 
 ```
 :root {
---color: red;
+  --color: red;
 }.foo {
-color: var(--color);
+  color: var(--color);
 }@keyframes fade-in {
-from {
-opacity: 0;
-}
-to {
-opacity: 1;
-}
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }.bar {
-color: green;
+  color: green;
 }
 ```
 
@@ -66,4 +66,10 @@ color: green;
 
 ```
 .bar{color:green}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:root{--color:red}.foo{color:var(--color)}@keyframes fade-in{from{opacity:0}to{opacity:1}}.bar{color:green}
 ```

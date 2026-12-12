@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 a {
-color: red;
+  color: red;
 }/*!c*/
 ```
 
@@ -33,4 +33,10 @@ a{color:red}/*!c*/
 ```
 Comment[11,17] source="/*!c*/"
 Declaration[2,17] source="color:red/*!c*/"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red/*!c*/}
 ```

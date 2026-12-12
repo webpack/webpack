@@ -23,9 +23,9 @@ Stylesheet[0,64]
 
 ```
 a {
-margin-right: 10px;
-margin-top: 20px;
-margin-bottom: 30px;
+  margin-right: 10px;
+  margin-top: 20px;
+  margin-bottom: 30px;
 }
 ```
 
@@ -33,4 +33,10 @@ margin-bottom: 30px;
 
 ```
 a{margin-right:10px;margin-top:20px;margin-bottom:30px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin-right: 10px; margin-top: 20px; margin-bottom: 30px; }
 ```

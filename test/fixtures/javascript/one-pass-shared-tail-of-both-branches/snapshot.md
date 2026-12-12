@@ -235,53 +235,63 @@ Program[0,1046] sourceType="module"
 ```
 var target = {};
 function typeOf(value) {
-if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") {
-target.helper = typeOf = function(value) {
-return typeof value;
-};
-target.helper.default = target.helper;
-target.helper.__esModule = true;
-} else {
-target.helper = typeOf = function(value) {
-return value === null ? "null" : typeof value;
-};
-target.helper.default = target.helper;
-target.helper.__esModule = true;
-}
-return typeOf(value);
+  if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") {
+    target.helper =
+      typeOf =
+        function(value) {
+          return typeof value;
+        };
+    target.helper.default = target.helper;
+    target.helper.__esModule = true;
+  } else {
+    target.helper =
+      typeOf =
+        function(value) {
+          return value === null ? "null" : typeof value;
+        };
+    target.helper.default = target.helper;
+    target.helper.__esModule = true;
+  }
+  return typeOf(value);
 }
 function pick(flag, log) {
-if (flag) {
-log.push("a");
-return log.length;
-} else {
-log.push("b");
-return log.length;
-}
+  if (flag) {
+    log.push("a");
+    return log.length;
+  } else {
+    log.push("b");
+    return log.length;
+  }
 }
 function declared(flag) {
-if (flag) {
-var value = flag + 1;
-return value;
-} else {
-var value = 0;
-return value;
-}
+  if (flag) {
+    var value = flag + 1;
+    return value;
+  } else {
+    var value = 0;
+    return value;
+  }
 }
 function scoped(flag, log) {
-if (flag) {
-let item = "x";
-log.push(item);
-} else {
-let item = "y";
-log.push(item);
-}
+  if (flag) {
+    let item = "x";
+    log.push(item);
+  } else {
+    let item = "y";
+    log.push(item);
+  }
 }
 var log = [];
 scoped(true, log);
 scoped(false, log);
 console.log(declared(1), declared(0));
-console.log(typeOf(1), target.helper.__esModule, pick(1, log), pick(0, log), log);
+console.log(
+  typeOf(1),
+  target.helper.__esModule,
+  pick(1, log),
+  pick(0, log),
+  log
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -300,4 +310,59 @@ var target={};function typeOf(value){return target.helper="function"==typeof Sym
 
 ```
 var target={};function typeOf(e){return target.helper="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?typeOf=function(e){return typeof e}:typeOf=function(e){return e===null?"null":typeof e},target.helper.default=target.helper,target.helper.__esModule=!0,typeOf(e)}function pick(e,l){return e?l.push("a"):l.push("b"),l.length}function declared(e){if(e)return l=e+1,l;var l=0;return l}function scoped(e,l){e?l.push("x"):l.push("y")}var log=[];scoped(!0,log),scoped(!1,log),console.log(declared(1),declared(0)),console.log(typeOf(1),target.helper.__esModule,pick(1,log),pick(0,log),log);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var target = {};
+function typeOf(value) {
+	if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") {
+		target.helper = typeOf = function (value) {
+			return typeof value;
+		};
+		target.helper.default = target.helper;
+		target.helper.__esModule = true;
+	} else {
+		target.helper = typeOf = function (value) {
+			return value === null ? "null" : typeof value;
+		};
+		target.helper.default = target.helper;
+		target.helper.__esModule = true;
+	}
+	return typeOf(value);
+}
+function pick(flag, log) {
+	if (flag) {
+		log.push("a");
+		return log.length;
+	} else {
+		log.push("b");
+		return log.length;
+	}
+}
+function declared(flag) {
+	if (flag) {
+		var value = flag + 1;
+		return value;
+	} else {
+		var value = 0;
+		return value;
+	}
+}
+function scoped(flag, log) {
+	if (flag) {
+		let item = "x";
+		log.push(item);
+	} else {
+		let item = "y";
+		log.push(item);
+	}
+}
+var log = [];
+scoped(true, log);
+scoped(false, log);
+console.log(declared(1), declared(0));
+console.log(typeOf(1), target.helper.__esModule, pick(1, log), pick(0, log), log);
+
 ```

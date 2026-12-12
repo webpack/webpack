@@ -72,7 +72,7 @@ Program[0,156] sourceType="module"
 ```
 for (var a in b) ;
 for (let [a] of b) ;
-for (const {a} of b) ;
+for (const { a } of b) ;
 for (var i = 0, j = 1; i < j; i++, j--) ;
 for (let i = 0; ;) ;
 for (x.y in z) ;
@@ -120,4 +120,10 @@ for(var a in b);for(let[o]of b);for(let{a}of b);for(var i=0,j=1;i<j;i++,j--);for
 
 ```
 for(var a in b);for(let[o]of b);for(let{a}of b);for(var i=0,j=1;i<j;i++,j--);for(;;);for(x.y in z);for([a,b]of c);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var a in b); for (let [a] of b); for (const { a } of b); for (var i = 0, j = 1; i < j; i++, j--); for (let i = 0;;); for (x.y in z); for ([a, b] of c);
 ```

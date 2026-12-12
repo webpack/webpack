@@ -19,7 +19,7 @@ Stylesheet[0,45]
 
 ```
 a {
-n--custom-prop: value;
+  n--custom-prop: value;
 }
 ```
 
@@ -27,4 +27,10 @@ n--custom-prop: value;
 
 ```
 a{n--custom-prop:value}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"a {\r\n/* comment */\r\nn--custom-prop: value;\r\n}"
 ```

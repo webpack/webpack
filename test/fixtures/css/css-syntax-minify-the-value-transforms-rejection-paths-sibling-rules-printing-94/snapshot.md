@@ -28,16 +28,22 @@ Stylesheet[0,38]
 
 ```
 a {
-color: red;
-&:hover {
-top: 0;
-}
+  color: red;
+  &:hover {
+    top: 0;
+  }
 }a {
-margin: 0;
+  margin: 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red;&:hover{top:0}}a{margin:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red;&:hover{top:0}}a{margin:0}

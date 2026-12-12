@@ -7,7 +7,7 @@ text[0,1] open[1,8|2,7] text[8,12] open[12,16|13,15] open[16,20|17,19] warning[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,42]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -44,7 +44,7 @@ a<table>
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,42]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -57,7 +57,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"comments":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,42]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -70,7 +70,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,42]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -83,7 +83,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"comments":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,42]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -91,4 +91,10 @@ Document[0,0]
         childNodes: Element[12,33] name="tbody" name[13,15] content[16,33]
           childNodes: Element[12,28] name="tr" name[13,15] content[16,28] startTag[12,16]
             childNodes: Element[16,28] name="td" name[17,19] content[20,23] startTag[16,20] endTag[23,28]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"a<table>\r\n  <tr><td>b\u0000c</td></tr></table>d"
 ```

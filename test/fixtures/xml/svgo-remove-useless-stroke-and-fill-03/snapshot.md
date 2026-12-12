@@ -57,8 +57,13 @@ Document[0,433]
     </style>
     <circle fill="none" fill-rule="evenodd" cx="60" cy="60" r="50"/>
     <circle fill-opacity="0" fill-rule="evenodd" cx="90" cy="60" r="50"/>
-    <circle fill="red" stroke-width="6" stroke-dashoffset="5" cx="60" cy="60" r="50"/>
-    <circle fill="red" stroke="#000" stroke-width="6" stroke-dashoffset="5" stroke-opacity="0" cx="60" cy="60" r="50"/>
+    <circle
+  fill="red" stroke-width="6" stroke-dashoffset="5" cx="60" cy="60" r="50"
+/>
+    <circle
+  fill="red" stroke="#000" stroke-width="6" stroke-dashoffset="5"
+  stroke-opacity="0" cx="60" cy="60" r="50"
+/>
 </svg>
 ```
 
@@ -66,4 +71,33 @@ Document[0,433]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style/><circle cx="60" cy="60" r="50" fill="none" fill-rule="evenodd"/><circle cx="90" cy="60" r="50" fill-rule="evenodd" fill-opacity="0"/><circle cx="60" cy="60" r="50" fill="red" stroke-dashoffset="5" stroke-width="6"/><circle cx="60" cy="60" r="50" fill="red" stroke-dashoffset="5" stroke-width="6" stroke="#000" stroke-opacity="0"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <style>
+        …
+    </style>
+    <circle fill="none" fill-rule="evenodd" cx="60" cy="60" r="50"/>
+    <circle fill-opacity="0" fill-rule="evenodd" cx="90" cy="60" r="50"/>
+    <circle fill="red" stroke-width="6" stroke-dashoffset="5" cx="60" cy="60" r="50"/>
+    <circle fill="red" stroke="#000" stroke-width="6" stroke-dashoffset="5" stroke-opacity="0" cx="60" cy="60" r="50"/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <style>
+        …
+    </style>
+    <circle fill="none" fill-rule="evenodd" cx="60" cy="60" r="50"/>
+    <circle fill-opacity="0" fill-rule="evenodd" cx="90" cy="60" r="50"/>
+    <circle fill="red" stroke-width="6" stroke-dashoffset="5" cx="60" cy="60" r="50"/>
+    <circle fill="red" stroke="#000" stroke-width="6" stroke-dashoffset="5" stroke-opacity="0" cx="60" cy="60" r="50"/>
+</svg>
+
 ```

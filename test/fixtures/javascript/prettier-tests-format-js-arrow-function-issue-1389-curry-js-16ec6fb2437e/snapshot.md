@@ -81,14 +81,49 @@ Program[0,453] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const foobar = (argumentOne, argumentTwo, argumentThree) => (...restOfTheArguments) => "baz";
-const foobaz = (argumentOne, argumentTwo, argumentThree) => (restOfTheArguments123, j) => "baz";
-const makeSomeFunction = (services = {logger: null}) => (a, b, c) => services.logger(a, b, c);
-const makeSomeFunction2 = (services = {logger: null}) => (a, b, c) => services.logger(a, b, c);
+const foobar =
+  (argumentOne, argumentTwo, argumentThree) => (...restOfTheArguments) => "baz";
+const foobaz =
+  (argumentOne, argumentTwo, argumentThree) => (
+    restOfTheArguments123,
+    j
+  ) => "baz";
+const makeSomeFunction =
+  (services = { logger: null }) => (a, b, c) => services.logger(a, b, c);
+const makeSomeFunction2 =
+  (services = { logger: null }) => (a, b, c) => services.logger(a, b, c);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const foobar=(argumentOne,argumentTwo,argumentThree)=>(...restOfTheArguments)=>"baz";const foobaz=(argumentOne,argumentTwo,argumentThree)=>(restOfTheArguments123,j)=>"baz";const makeSomeFunction=(services={logger:null})=>(a,b,c)=>services.logger(a,b,c);const makeSomeFunction2=(services={logger:null})=>(a,b,c)=>services.logger(a,b,c);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const foobar = (argumentOne, argumentTwo, argumentThree) =>
+  (...restOfTheArguments) => {
+    return "baz";
+  };
+
+const foobaz = (argumentOne, argumentTwo, argumentThree) =>
+  (restOfTheArguments123, j) => {
+    return "baz";
+  };
+
+
+const makeSomeFunction =
+  (services = {logger:null}) =>
+    (a, b, c) =>
+      services.logger(a,b,c)
+
+const makeSomeFunction2 =
+  (services = {
+    logger: null
+  }) =>
+    (a, b, c) =>
+      services.logger(a, b, c)
+
 ```

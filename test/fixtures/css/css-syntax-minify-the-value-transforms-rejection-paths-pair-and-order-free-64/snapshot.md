@@ -24,10 +24,10 @@ Stylesheet[0,78]
 
 ```
 a {
-outline-width: 3px;
-outline-offset: 1px;
-outline-style: dashed;
-outline-color: red;
+  outline-width: 3px;
+  outline-offset: 1px;
+  outline-style: dashed;
+  outline-color: red;
 }
 ```
 
@@ -35,4 +35,10 @@ outline-color: red;
 
 ```
 a{outline:3px dashed red;outline-offset:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{outline-width:3px;outline-offset:1px;outline-style:dashed;outline-color:red}
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,10]
 
 ```
 a {
-p: 2n+2n;
+  p: 2n+2n;
 }
 ```
 
@@ -27,4 +27,10 @@ p: 2n+2n;
 
 ```
 a{p:2n 2n}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:2n+2n}
 ```

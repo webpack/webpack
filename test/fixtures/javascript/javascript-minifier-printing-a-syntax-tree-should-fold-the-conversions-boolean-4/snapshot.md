@@ -29,7 +29,7 @@ Program[0,52] sourceType="module"
 
 ```
 function f(Boolean, Number) {
-a = [ Boolean(b), Number(1) ];
+  a = [Boolean(b), Number(1)];
 }
 ```
 
@@ -40,6 +40,12 @@ function f(Boolean,Number){a=[Boolean(b),Number(1)]}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false,"format":{"comments":"some"}}: code
+
+```
+function f(Boolean,Number){a=[Boolean(b),Number(1)]}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(Boolean,Number){a=[Boolean(b),Number(1)]}

@@ -45,3 +45,24 @@ Root[0,153]
 
 [text|Label: with colon]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[[Foo:Bar]]
+
+[[Foo:Foo]]
+
+[[Foo|Bar]]
+
+[[Foo|Foo]]
+
+[[slug|Label: with colon]]
+
+[[slug|A: B: C]]
+
+[[slug|Label with no colon]]
+
+[text|Label: with colon]
+
+```

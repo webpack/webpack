@@ -30,3 +30,11 @@ o?.m < T > e;
 ```
 o?.m<T>e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// @flow
+o?.m<T>(e);
+
+```

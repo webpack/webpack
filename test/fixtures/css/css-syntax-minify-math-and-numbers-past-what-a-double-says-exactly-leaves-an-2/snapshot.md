@@ -19,11 +19,17 @@ Stylesheet[0,22]
 
 ```
 a {
-width: calc(1e999px);
+  width: calc(1e999px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{width:calc(1e999px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{width:calc(1e999px)}

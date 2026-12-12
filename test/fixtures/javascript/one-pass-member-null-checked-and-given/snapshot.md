@@ -124,21 +124,31 @@ Program[0,492] sourceType="module"
 
 ```
 function size(options) {
-return options.size != null ? options.size : 10;
+  return options.size != null ? options.size : 10;
 }
 function swapped(options) {
-return options.size == null ? 10 : options.size;
+  return options.size == null ? 10 : options.size;
 }
 function nested(options) {
-return options.a.b != null ? options.a.b : "none";
+  return options.a.b != null ? options.a.b : "none";
 }
-var counter = {count: 0, get next() {
-return ++this.count;
-}};
+var counter =
+  {
+    count: 0,
+    get next() {
+      return ++this.count;
+    }
+  };
 function getter() {
-return counter.next != null ? counter.next : 0;
+  return counter.next != null ? counter.next : 0;
 }
-console.log(size({size: 0}), size({}), swapped({size: null}), nested({a: {b: false}}), getter());
+console.log(
+  size({ size: 0 }),
+  size({}),
+  swapped({ size: null }),
+  nested({ a: { b: false } }),
+  getter()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -163,4 +173,35 @@ function size(n){return n.size??10}function swapped(n){return n.size??10}functio
 
 ```
 function size(options){return options.size!=null?options.size:10}function swapped(options){return options.size==null?10:options.size}function nested(options){return options.a.b!=null?options.a.b:"none"}var counter={count:0,get next(){return++this.count}};function getter(){return counter.next!=null?counter.next:0}console.log(size({size:0}),size({}),swapped({size:null}),nested({a:{b:!1}}),getter());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function size(options) {
+	return options.size != null ? options.size : 10;
+}
+function swapped(options) {
+	return options.size == null ? 10 : options.size;
+}
+function nested(options) {
+	return options.a.b != null ? options.a.b : "none";
+}
+var counter = {
+	count: 0,
+	get next() {
+		return ++this.count;
+	}
+};
+function getter() {
+	return counter.next != null ? counter.next : 0;
+}
+console.log(
+	size({ size: 0 }),
+	size({}),
+	swapped({ size: null }),
+	nested({ a: { b: false } }),
+	getter()
+);
+
 ```

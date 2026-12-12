@@ -20,9 +20,11 @@ Program[0,32] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-static ["prototype"]() {}
-});
+(
+  class {
+    static ["prototype"]() {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -35,4 +37,10 @@ static ["prototype"]() {}
 
 ```
 (class{static["prototype"](){}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{static["prototype"](){}})
 ```

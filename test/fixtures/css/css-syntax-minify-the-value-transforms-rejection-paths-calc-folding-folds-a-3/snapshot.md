@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 a {
-animation-delay: calc(-1s/4);
+  animation-delay: calc(-1s/4);
 }
 ```
 
@@ -29,4 +29,10 @@ animation-delay: calc(-1s/4);
 
 ```
 a{animation-delay:-.25s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation-delay:calc(-1s/4)}
 ```

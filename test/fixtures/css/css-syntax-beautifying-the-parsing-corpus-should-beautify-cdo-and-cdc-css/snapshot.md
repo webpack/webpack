@@ -35,6 +35,24 @@ Stylesheet[0,70]
 
 ```
 .foo {
+  color: red;
+}div {
+  color: red;
+}.class {
+  color: red;
+}.test {}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+.class,.foo,div{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
 color: red;
 }div {
 color: red;
@@ -42,10 +60,4 @@ color: red;
 color: red;
 }.test {
 }
-```
-
-## prints {"mode":"minify"}: code
-
-```
-.class,.foo,div{color:red}
 ```

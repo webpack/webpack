@@ -27,3 +27,10 @@ export default (class {}).getInstance();
 ```
 export default(class{}).getInstance();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default (class {}.getInstance());
+
+```

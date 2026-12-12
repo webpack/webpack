@@ -72,16 +72,16 @@ Program[0,152] sourceType="module"
 
 ```
 if (q) for (;;) {
-if (y) z();
+  if (y) z();
 } else w();
 if (q) for (;;) {
-if (x) break; else if (y) z();
+  if (x) break; else if (y) z();
 } else w();
 if (q) l: while (a) {
-if (y) z();
+  if (y) z();
 } else w();
 if (q) while (a) {
-if (y) z(); else v();
+  if (y) z(); else v();
 } else w();
 ```
 
@@ -95,4 +95,10 @@ if(q)for(;;){if(y)z()}else w();if(q)for(;;){if(x)break;else if(y)z()}else w();if
 
 ```
 if(q)for(;;){if(y)z()}else w();if(q)for(;!x;){if(y)z()}else w();if(q)while(a){if(y)z()}else w();if(q)while(a)y?z():v();else w();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if(q)for(;;){if(y)z()}else w();if(q)for(;;){if(x)break;else if(y)z()}else w();if(q)l:while(a){if(y)z()}else w();if(q)while(a){if(y)z();else v()}else w()
 ```

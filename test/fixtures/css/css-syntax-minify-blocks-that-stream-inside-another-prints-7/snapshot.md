@@ -24,53 +24,34 @@ declarations[1]: Declaration[70723,70736] name="margin" name[70723,70729] value[
 ## prints {"mode":"beautify"}: code
 
 ```
-length 86760, sha256 c1f0ba5babad1562
+length 142788, sha256 63eff20ec95f35d6
 @supports (a:b) {
-@scope (.x) {
-@layer l {
-}
- {
-}
-@scope (.x) {
-@layer l {
-}
- {
-}
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.c3>d3 {
-c
+  @scope (.x) {
+    @layer l {}
+     {}
+    @scope (.x) {
+      @layer l {}
+       {}
+      .c0>d0 {
+        color: red;
+        margin: 1px;
+      }
+      .c1>d1 {
+        color: re
 …
-gin: 1996px;
-}
-.c1996>d1996 {
-color: red;
-margin: 1997px;
-}
-.c1997>d1997 {
-color: red;
-margin: 1998px;
-}
-.c1998>d1998 {
-color: red;
-margin: 1999px;
-}
-.c1999>d1999 {
-color: red;
-margin: 2000px;
-}
-}
-}
+olor: red;
+        margin: 1998px;
+      }
+      .c1998>d1998 {
+        color: red;
+        margin: 1999px;
+      }
+      .c1999>d1999 {
+        color: red;
+        margin: 2000px;
+      }
+    }
+  }
 }
 ```
 
@@ -81,4 +62,13 @@ length 70733, sha256 cfe939a8010b42f9
 @supports(a:b){@scope(.x){@layer l{}@scope(.x){@layer l{}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5
 …
 rgin:1995px}.c1995>d1995{color:red;margin:1996px}.c1996>d1996{color:red;margin:1997px}.c1997>d1997{color:red;margin:1998px}.c1998>d1998{color:red;margin:1999px}.c1999>d1999{color:red;margin:2000px}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 70738, sha256 2a23213a857fe326
+@supports (a:b){@scope (.x){@layer l{}{}@scope (.x){@layer l{}{}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:
+…
+margin:1995px}.c1995>d1995{color:red;margin:1996px}.c1996>d1996{color:red;margin:1997px}.c1997>d1997{color:red;margin:1998px}.c1998>d1998{color:red;margin:1999px}.c1999>d1999{color:red;margin:2000px}}
 ```

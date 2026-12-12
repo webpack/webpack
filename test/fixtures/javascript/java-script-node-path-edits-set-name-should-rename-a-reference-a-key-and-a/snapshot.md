@@ -36,16 +36,22 @@ Program[0,36] sourceType="module"
 
 ```
 a.b;
-({c: 1});
+({ c: 1 });
 class A {
-#d;
-m() {
-this.#d;
-}
+  #d;
+  m() {
+    this.#d;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a.b;({c:1});class A{#d;m(){this.#d}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a.b;({c:1});class A{#d;m(){this.#d}}

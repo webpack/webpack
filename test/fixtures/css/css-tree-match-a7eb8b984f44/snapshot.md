@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 a {
-p: tan(45deg);
+  p: tan(45deg);
 }
 ```
 
@@ -27,4 +27,10 @@ p: tan(45deg);
 
 ```
 a{p:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:tan(45deg)}
 ```

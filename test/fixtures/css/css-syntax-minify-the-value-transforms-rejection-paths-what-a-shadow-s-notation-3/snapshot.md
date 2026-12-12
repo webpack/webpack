@@ -28,7 +28,7 @@ Stylesheet[0,37]
 
 ```
 a {
-box-shadow: 0 0 0 0 #22242626 inset;
+  box-shadow: 0 0 0 0 #22242626 inset;
 }
 ```
 
@@ -36,4 +36,10 @@ box-shadow: 0 0 0 0 #22242626 inset;
 
 ```
 a{box-shadow:inset 0 0#22242626}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{box-shadow:0 0 0 0 #22242626 inset}
 ```

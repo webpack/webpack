@@ -23,9 +23,9 @@ Stylesheet[0,41]
 
 ```
 @keyframes foo {
-from {
-top: unknown;
-}
+  from {
+    top: unknown;
+  }
 }
 ```
 
@@ -33,4 +33,10 @@ top: unknown;
 
 ```
 @keyframes foo{0%{top:unknown}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo { from { top: unknown; } }
 ```

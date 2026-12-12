@@ -20,7 +20,7 @@ Stylesheet[0,31]
 
 ```
 .foo {
-display: -WEBKIT-FLEX;
+  display: -WEBKIT-FLEX;
 }
 ```
 
@@ -28,4 +28,10 @@ display: -WEBKIT-FLEX;
 
 ```
 .foo{display:-webkit-flex}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { display: -WEBKIT-FLEX; }
 ```

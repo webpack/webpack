@@ -36,10 +36,11 @@ Program[0,71] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Array.prototype.join = function() {
-return "j";
-};
-console.log([ 1, 2 ].join("-"));
+Array.prototype.join =
+  function() {
+    return "j";
+  };
+console.log([1, 2].join("-"));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -52,4 +53,10 @@ Array.prototype.join=function(){return"j"};console.log([1,2].join("-"));
 
 ```
 Array.prototype.join=function(){return"j"},console.log([1,2].join("-"));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype.join=function(){return"j"};console.log([1,2].join("-"))
 ```

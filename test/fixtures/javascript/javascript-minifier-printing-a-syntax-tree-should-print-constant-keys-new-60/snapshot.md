@@ -35,8 +35,8 @@ Program[0,67] sourceType="module"
 
 ```
 export function q(a, b, v) {
-if (a) return {kept: v};
-if (b) return {kept: v};
+  if (a) return { kept: v };
+  if (b) return { kept: v };
 }
 ```
 
@@ -50,4 +50,10 @@ export function q(a,b,v){if(a)return{kept:v};if(b)return{kept:v}}
 
 ```
 export function q(t,e,r){if(t)return{kept:r};if(e)return{"kept":r}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function q(a,b,v){if(a)return{kept:v};if(b)return{"kept":v}}
 ```

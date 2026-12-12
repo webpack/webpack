@@ -28,9 +28,9 @@ Stylesheet[0,50]
 
 ```
 .p {
-@media (width>=600px) {
-column-rule: medium none;
-}
+  @media (width>=600px) {
+    column-rule: medium none;
+  }
 }
 ```
 
@@ -44,4 +44,10 @@ column-rule: medium none;
 
 ```
 .p{@media (width>=600px){column-rule:none}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@media (width>=600px){column-rule:medium none}}
 ```

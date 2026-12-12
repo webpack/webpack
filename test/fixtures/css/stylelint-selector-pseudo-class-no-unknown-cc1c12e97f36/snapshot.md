@@ -18,6 +18,11 @@ Stylesheet[0,11]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:Hover {
-}
+a:Hover {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:Hover { }
 ```

@@ -7,7 +7,7 @@ text[0,2] attr[8,9|10,11] attr[12,13|14,15] open[2,16|3,7] close[16,23|18,22] co
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,31]
   childNodes[0]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -33,4 +33,10 @@ warning[0,2]:expected-doctype-but-got-chars warning[2,16]:non-html-root
 
 ```
 <html b=2 a=1>ab</html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+ab<html B=2 a=1></html><!--0-->
 ```

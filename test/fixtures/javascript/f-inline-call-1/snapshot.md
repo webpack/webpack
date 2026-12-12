@@ -175,64 +175,67 @@ Program[0,510] sourceType="module"
 
 ```
 function a() {
-function log(n) {
-console.log(n);
-}
-log(1);
-x();
+  function log(n) {
+    console.log(n);
+  }
+  log(1);
+  x();
 }
 function b() {
-function t() {
-if (p) q();
-r();
-}
-t();
-x();
+  function t() {
+    if (p) q();
+    r();
+  }
+  t();
+  x();
 }
 function c() {
-var t = function() {
-if (p) q();
-r();
-};
-t();
+  var t =
+    function() {
+      if (p) q();
+      r();
+    };
+  t();
 }
 function d() {
-function t() {
-let v = p();
-if (v) q();
-r(v);
-}
-t();
-x();
+  function t() {
+    let v = p();
+    if (v) q();
+    r(v);
+  }
+  t();
+  x();
 }
 function e() {
-function t() {
-if (p) q();
-r();
-}
-return t();
+  function t() {
+    if (p) q();
+    r();
+  }
+  return t();
 }
 function f() {
-(function() {
-if (p) q();
-r();
-})();
-x();
+  (
+    function() {
+      if (p) q();
+      r();
+    }
+  )();
+  x();
 }
 function g() {
-function t(n) {
-if (n) q();
-r(n);
-}
-t(2);
-x();
+  function t(n) {
+    if (n) q();
+    r(n);
+  }
+  t(2);
+  x();
 }
 function h() {
-function t() {
-if (p) q();
-r();
-}
-t(y);
+  function t() {
+    if (p) q();
+    r();
+  }
+  t(y);
 }
 ```
 
@@ -246,4 +249,18 @@ function a(){function log(n){console.log(n)}log(1);x()}function b(){function t()
 
 ```
 function a(){console.log(1),x()}function b(){p&&q(),r(),x()}function c(){p&&q(),r()}function d(){{let v=p();v&&q(),r(v)}x()}function e(){p&&q(),r()}function f(){p&&q(),r(),x()}function g(){q(),r(2),x()}function h(){!function(){p&&q(),r()}(y)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() { function log(n) { console.log(n); } log(1); x(); }
+function b() { function t() { if (p) q(); r(); } t(); x(); }
+function c() { var t = function () { if (p) q(); r(); }; t(); }
+function d() { function t() { let v = p(); if (v) q(); r(v); } t(); x(); }
+function e() { function t() { if (p) q(); r(); } return t(); }
+function f() { (function () { if (p) q(); r(); })(); x(); }
+function g() { function t(n) { if (n) q(); r(n); } t(2); x(); }
+function h() { function t() { if (p) q(); r(); } t(y); }
+
 ```

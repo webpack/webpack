@@ -30,7 +30,10 @@ Document[0,232]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" enable-background="new 0 0 100 50">
+<svg
+  xmlns="http://www.w3.org/2000/svg" width="50" height="50"
+  enable-background="new 0 0 100 50"
+>
     <defs>
         <filter id="ShiftBGAndBlur">
             <feOffset dx="0" dy="75"/>
@@ -46,4 +49,31 @@ Document[0,232]
 <svg enable-background="new 0 0 100 50" height="50" width="50" xmlns="http://www.w3.org/2000/svg"><filter id="ShiftBGAndBlur"><feOffset dx="0" dy="75"/></filter>
     test
 </svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" enable-background="new 0 0 100 50">
+    <defs>
+        <filter id="ShiftBGAndBlur">
+            <feOffset dx="0" dy="75"/>
+        </filter>
+    </defs>
+    test
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" enable-background="new 0 0 100 50">
+    <defs>
+        <filter id="ShiftBGAndBlur">
+            <feOffset dx="0" dy="75"/>
+        </filter>
+    </defs>
+    test
+</svg>
+
 ```

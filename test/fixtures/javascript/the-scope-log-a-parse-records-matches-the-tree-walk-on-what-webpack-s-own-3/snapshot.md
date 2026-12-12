@@ -29,10 +29,10 @@ Program[0,55] sourceType="module"
 
 ```
 switch (x) {
-case 1:
-let y = 1;
-y;
-function z() {}
+  case 1:
+  let y = 1;
+  y;
+  function z() {}
 }
 z;
 ```
@@ -41,4 +41,10 @@ z;
 
 ```
 switch(x){case 1:let y=1;y;function z(){}}z;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (x) { case 1: let y = 1; y; function z() {} } z;
 ```

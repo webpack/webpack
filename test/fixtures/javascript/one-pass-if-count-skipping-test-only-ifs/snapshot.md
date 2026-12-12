@@ -76,11 +76,11 @@ Program[0,224] sourceType="module"
 var foo = 1;
 var log = [];
 function bar() {
-log.push("bar");
+  log.push("bar");
 }
 function check() {
-log.push("check");
-return foo;
+  log.push("check");
+  return foo;
 }
 if (foo) bar();
 if (!foo) ; else bar();
@@ -99,4 +99,27 @@ var foo=1;var log=[];function bar(){log.push("bar")}function check(){log.push("c
 
 ```
 var foo=1,log=[];function bar(){log.push("bar")}function check(){log.push("check");return foo}foo&&bar();foo&&bar();foo||bar();check();console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var foo = 1;
+var log = [];
+function bar() {
+	log.push("bar");
+}
+function check() {
+	log.push("check");
+	return foo;
+}
+if (foo) bar();
+if (!foo);
+else bar();
+if (foo);
+else bar();
+if (check());
+else;
+console.log(log.join());
+
 ```

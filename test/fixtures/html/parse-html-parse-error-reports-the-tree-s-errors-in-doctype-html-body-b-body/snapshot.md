@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] close[15,22|17,21] open[22,25|23,24] close[25,32
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,32]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -31,4 +31,10 @@ warning[22,25]:unexpected-start-tag-after-body warning[25,32]:expected-one-end-t
 
 ```
 <!doctype html><b></b></body>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html></body><b></body>
 ```

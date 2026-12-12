@@ -25,7 +25,7 @@ Stylesheet[0,36]
 
 ```
 a {
-something: black, white, gray;
+  something: black, white, gray;
 }
 ```
 
@@ -33,4 +33,10 @@ something: black, white, gray;
 
 ```
 a{something:black,white,gray}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { something: black, white, gray; }
 ```

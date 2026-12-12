@@ -7,7 +7,7 @@ open[0,10|1,9] warning[13,14]:invalid-first-character-of-tag-name text[10,14] cl
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,25]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,10] name="noscript" name[1,9] content[10,10] startTag[0,10]

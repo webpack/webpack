@@ -28,3 +28,10 @@ export var answer = await +1;
 ```
 export var answer=await+1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export var answer = await + 1;
+
+```

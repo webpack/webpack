@@ -23,9 +23,9 @@ Stylesheet[0,35]
 
 ```
 @media print {
-a {
-color: pink;
-}
+  a {
+    color: pink;
+  }
 }
 ```
 
@@ -33,4 +33,10 @@ color: pink;
 
 ```
 @media print{a{color:pink}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print { a { color: pink; } }
 ```

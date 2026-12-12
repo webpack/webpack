@@ -19,7 +19,15 @@ Stylesheet[0,32]
 
 ```
 @media {
-a {
+  a {}
 }
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media { /* comment */
+  a {}
+
 }
 ```

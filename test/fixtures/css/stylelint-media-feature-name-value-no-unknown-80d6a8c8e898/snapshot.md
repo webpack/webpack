@@ -21,6 +21,5 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (orientation: landscape) {
-}
+@media (orientation: landscape) {}
 ```

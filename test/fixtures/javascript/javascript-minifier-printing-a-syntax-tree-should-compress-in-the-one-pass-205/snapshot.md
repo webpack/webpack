@@ -36,14 +36,14 @@ Program[0,97] sourceType="module"
 
 ```
 function f() {
-return 1;
-if (d) return e;
-return g;
+  return 1;
+  if (d) return e;
+  return g;
 }
 function h() {
-throw 1;
-if (d) throw e;
-throw g;
+  throw 1;
+  if (d) throw e;
+  throw g;
 }
 ```
 
@@ -57,4 +57,10 @@ function f(){return 1;if(d)return e;return g}function h(){throw 1;if(d)throw e;t
 
 ```
 function f(){return 1;if(d)/*j*/return e}function h(){throw 1;if(d)/*j*/throw e}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return 1;if(d)/*j*/return e;return g}function h(){throw 1;if(d)/*j*/throw e;throw g}
 ```

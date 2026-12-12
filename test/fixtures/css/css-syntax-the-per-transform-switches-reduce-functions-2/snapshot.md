@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 a {
-width: calc(5px);
+  width: calc(5px);
 }
 ```
 
@@ -30,6 +30,12 @@ a{width:5px}
 ```
 
 ## prints {"mode":"minify","transforms":{"reduceFunctions":false}}: code
+
+```
+a{width:calc(5px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{width:calc(5px)}

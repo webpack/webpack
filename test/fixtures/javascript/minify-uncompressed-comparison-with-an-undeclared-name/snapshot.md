@@ -43,9 +43,9 @@ Program[0,97] sourceType="module"
 ```
 var seen;
 try {
-seen = M !== {} - 0;
+  seen = M !== {} - 0;
 } catch (error) {
-seen = error.name;
+  seen = error.name;
 }
 console.log(seen);
 ```
@@ -60,4 +60,17 @@ var seen;try{seen=M!=={}-0}catch(error){seen=error.name}console.log(seen);
 
 ```
 var seen;try{seen=M!=={}-0}catch(e){seen=e.name}console.log(seen);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var seen;
+try {
+	seen = M !== {} - 0;
+} catch (error) {
+	seen = error.name;
+}
+console.log(seen);
+
 ```

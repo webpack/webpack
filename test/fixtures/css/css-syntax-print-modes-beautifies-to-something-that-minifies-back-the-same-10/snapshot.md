@@ -25,7 +25,7 @@ Stylesheet[0,48]
 
 ```
 .a {
-transition: all 500ms;
+  transition: all 500ms;
 }@import url(x.css);
 ```
 
@@ -33,4 +33,12 @@ transition: all 500ms;
 
 ```
 .a{transition:.5s}@import url(x.css);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a {
+transition: all 500ms;
+}@import url(x.css);
 ```

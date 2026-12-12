@@ -32,56 +32,55 @@ error[14143,14143]:eof-in-comment
 ## prints {"mode":"beautify"}: code
 
 ```
-length 17556, sha256 c88dceec739b8dd9
+length 22664, sha256 daae5ed1e55c9b0d
 .p {
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.c3>d3 {
-color: red;
-margin: 4px;
-}
-.c4>d4 {
-color: red;
-margin: 5px;
-}
-.c5>d5 {
-color:
+  .c0>d0 {
+    color: red;
+    margin: 1px;
+  }
+  .c1>d1 {
+    color: red;
+    margin: 2px;
+  }
+  .c2>d2 {
+    color: red;
+    margin: 3px;
+  }
+  .c3>d3 {
+    color: red;
+    margin: 4px;
+  }
+  .
 …
 
-}
-.c421>d421 {
-color: red;
-margin: 422px;
-}
-.c422>d422 {
-color: red;
-margin: 423px;
-}
-.c423>d423 {
-color: red;
-margin: 424px;
-}
-.c424>d424 {
-color: red;
-margin: 425px;
-}
-.a {
---x: 1px (/*!k*}*/);
-}
+  .c422>d422 {
+    color: red;
+    margin: 423px;
+  }
+  .c423>d423 {
+    color: red;
+    margin: 424px;
+  }
+  .c424>d424 {
+    color: red;
+    margin: 425px;
+  }
+  .a {
+    --x: 1px (/*!k*}*/);
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+length 14143, sha256 02d3b49e0f89b432
+.p{.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color:red;margin:6px}.c6>d6{color:red;margin:7px}.
+…
+argin:420px}.c420>d420{color:red;margin:421px}.c421>d421{color:red;margin:422px}.c422>d422{color:red;margin:423px}.c423>d423{color:red;margin:424px}.c424>d424{color:red;margin:425px}.a{--x:1px (/*!k*}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 length 14143, sha256 02d3b49e0f89b432

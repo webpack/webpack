@@ -20,6 +20,5 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-::before:first-child {
-}
+::before:first-child {}
 ```

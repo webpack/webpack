@@ -23,7 +23,7 @@ Stylesheet[0,39]
 
 ```
 a {
-overflow-clip-margin: calc(2px + 3px);
+  overflow-clip-margin: calc(2px + 3px);
 }
 ```
 
@@ -31,4 +31,10 @@ overflow-clip-margin: calc(2px + 3px);
 
 ```
 a{overflow-clip-margin:calc(5px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{overflow-clip-margin:calc(2px + 3px)}
 ```

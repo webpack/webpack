@@ -28,8 +28,8 @@ Program[0,25] sourceType="module"
 
 ```
 function f(x) {
-x = y + x;
-h(x);
+  x = y + x;
+  h(x);
 }
 ```
 
@@ -43,4 +43,10 @@ function f(x){x=y+x;h(x)}
 
 ```
 function f(x){h(y+x)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){x=y+x;h(x)}
 ```

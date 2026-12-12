@@ -23,7 +23,7 @@ Stylesheet[0,31]
 
 ```
 a {
-color: color(#000 a(50%));
+  color: color(#000 a(50%));
 }
 ```
 
@@ -31,4 +31,10 @@ color: color(#000 a(50%));
 
 ```
 a{color:color(#000 a(50%))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: color(#000 a(50%)) }
 ```

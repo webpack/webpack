@@ -35,11 +35,26 @@ Program[0,83] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-fn(typeof a, typeof require, typeof x.y, typeof (() => 1), void 0, void a, !0, ~1);
+fn(
+  typeof a,
+  typeof require,
+  typeof x.y,
+  typeof (() => 1),
+  void 0,
+  void a,
+  !0,
+  ~1
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 fn(typeof a,typeof require,typeof x.y,typeof(()=>1),void 0,void a,!0,~1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+fn(typeof a, typeof require, typeof x.y, typeof (() => 1), void 0, void a, !0, ~1);
 ```

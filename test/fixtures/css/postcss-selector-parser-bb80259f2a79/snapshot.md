@@ -21,7 +21,7 @@ Stylesheet[0,36]
 
 ```
 .a label {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 .a label{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a  /*test comment*/label{color:red}
 ```

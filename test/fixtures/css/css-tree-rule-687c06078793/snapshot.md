@@ -18,11 +18,17 @@ Stylesheet[0,11]
 
 ```
 s {
-p: yellow;
+  p: yellow;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+s{p:yellow}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 s{p:yellow}

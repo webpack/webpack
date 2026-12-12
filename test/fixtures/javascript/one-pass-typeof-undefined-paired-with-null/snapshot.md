@@ -103,20 +103,26 @@ Program[0,527] sourceType="module"
 
 ```
 function missing(value) {
-return typeof value === "undefined" || value === null;
+  return typeof value === "undefined" || value === null;
 }
 function present(value) {
-return null !== value && "undefined" != typeof value;
+  return null !== value && "undefined" != typeof value;
 }
 function guarded(value) {
-if (typeof value !== "undefined" && value !== null) return value.length;
-return -1;
+  if (typeof value !== "undefined" && value !== null) return value.length;
+  return -1;
 }
 function undeclared() {
-return typeof notDeclaredAnywhere === "undefined" || notDeclaredAnywhere === null;
+  return typeof notDeclaredAnywhere === "undefined" ||
+    notDeclaredAnywhere === null;
 }
-var values = [ undefined, null, 0, "", "set" ];
-console.log(values.map(missing), values.map(present), values.map(guarded), undeclared());
+var values = [undefined, null, 0, "", "set"];
+console.log(
+  values.map(missing),
+  values.map(present),
+  values.map(guarded),
+  undeclared()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -135,4 +141,25 @@ function missing(value){return value==null}function present(value){return value!
 
 ```
 function missing(e){return e==null}function present(e){return e!=null}function guarded(e){return e!=null?e.length:-1}function undeclared(){return typeof notDeclaredAnywhere>"u"||notDeclaredAnywhere===null}var values=[void 0,null,0,"","set"];console.log(values.map(missing),values.map(present),values.map(guarded),undeclared());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function missing(value) {
+	return typeof value === "undefined" || value === null;
+}
+function present(value) {
+	return null !== value && "undefined" != typeof value;
+}
+function guarded(value) {
+	if (typeof value !== "undefined" && value !== null) return value.length;
+	return -1;
+}
+function undeclared() {
+	return typeof notDeclaredAnywhere === "undefined" || notDeclaredAnywhere === null;
+}
+var values = [undefined, null, 0, "", "set"];
+console.log(values.map(missing), values.map(present), values.map(guarded), undeclared());
+
 ```

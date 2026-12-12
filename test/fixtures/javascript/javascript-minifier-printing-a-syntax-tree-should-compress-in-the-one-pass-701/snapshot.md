@@ -64,7 +64,7 @@ Program[0,137] sourceType="module"
 ```
 Object.keys(42);
 Object.keys(null);
-Object.create({}, {a: 1});
+Object.create({}, { a: 1 });
 Reflect.ownKeys(1);
 RegExp.escape(1);
 String.fromCodePoint(-1);
@@ -82,4 +82,10 @@ Object.keys(42);Object.keys(null);Object.create({},{a:1});Reflect.ownKeys(1);Reg
 
 ```
 Object.keys(null),Object.create({},{a:1}),Reflect.ownKeys(1),RegExp.escape(1),String.fromCodePoint(-1),x=1;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.keys(42);Object.keys(null);Object.create({},{a:1});Reflect.ownKeys(1);RegExp.escape(1);String.fromCodePoint(-1);decodeURI("a");x=1
 ```

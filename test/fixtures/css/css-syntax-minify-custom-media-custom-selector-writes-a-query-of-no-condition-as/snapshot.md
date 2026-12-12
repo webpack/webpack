@@ -27,9 +27,9 @@ Stylesheet[0,48]
 
 ```
 @custom-media --m 1px;@media (--m) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -43,4 +43,10 @@ color: red;
 
 ```
 @media 1px{a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m 1px;@media (--m){a{color:red}}
 ```

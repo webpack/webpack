@@ -29,3 +29,11 @@ function a() {}
 ```
 export{a};function a(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { a };
+function a() {}
+
+```

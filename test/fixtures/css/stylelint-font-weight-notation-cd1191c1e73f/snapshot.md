@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-font-weight: INITIAL;
+  font-weight: INITIAL;
 }
 ```
 
@@ -27,4 +27,10 @@ font-weight: INITIAL;
 
 ```
 a{font-weight:INITIAL}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-weight: INITIAL; }
 ```

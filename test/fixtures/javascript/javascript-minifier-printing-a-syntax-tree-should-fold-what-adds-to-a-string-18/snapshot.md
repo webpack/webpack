@@ -24,7 +24,7 @@ Program[0,30] sourceType="module"
 
 ```
 function f(b, c) {
-return [ 1n + [] ];
+  return [1n + []];
 }
 ```
 
@@ -38,4 +38,10 @@ function f(b,c){return[1n+[]]}
 
 ```
 function f(b,c){return["1"]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c){return[1n+[]]}
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 :root {
---foo-bar: 1px;
+  --foo-bar: 1px;
 }
 ```
 
@@ -28,4 +28,10 @@ Stylesheet[0,25]
 
 ```
 :root{--foo-bar:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:root { --foo-bar: 1px; }
 ```

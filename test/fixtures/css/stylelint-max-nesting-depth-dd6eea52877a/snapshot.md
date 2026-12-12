@@ -30,11 +30,11 @@ Stylesheet[0,43]
 
 ```
 a {
-& > b {
-@media print {
-color: pink;
-}
-}
+  & > b {
+    @media print {
+      color: pink;
+    }
+  }
 }
 ```
 
@@ -42,4 +42,10 @@ color: pink;
 
 ```
 a{&>b{@media print{color:pink}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { & > b { @media print { color: pink; }}}
 ```

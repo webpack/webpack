@@ -7,7 +7,7 @@ attr[5,16|18,22|17,18|22,23]" attr[24,29|31,142|30,31|142,143]" open[0,144|1,4] 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,222]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,7 +31,10 @@ warning[0,144]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div aria-hidden="true" class="border rounded-1 flex-shrink-0 bg-gray px-1 text-gray-light ml-1 f6 d-none d-on-nav-focus js-jump-to-badge-jump">
+<div
+  aria-hidden="true"
+  class="border rounded-1 flex-shrink-0 bg-gray px-1 text-gray-light ml-1 f6 d-none d-on-nav-focus js-jump-to-badge-jump"
+>
   Jump to
   <span class="d-inline-block ml-1 v-align-middle">x</span>
 </div>
@@ -42,6 +45,16 @@ warning[0,144]:expected-doctype-but-got-start-tag
 
 ```
 <div aria-hidden=true class="border rounded-1 flex-shrink-0 bg-gray px-1 text-gray-light ml-1 f6 d-none d-on-nav-focus js-jump-to-badge-jump">
+  Jump to
+  <span class="d-inline-block ml-1 v-align-middle">x</span>
+</div>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div aria-hidden="true" class="border rounded-1 flex-shrink-0 bg-gray px-1 text-gray-light ml-1 f6 d-none d-on-nav-focus js-jump-to-badge-jump">
   Jump to
   <span class="d-inline-block ml-1 v-align-middle">x</span>
 </div>

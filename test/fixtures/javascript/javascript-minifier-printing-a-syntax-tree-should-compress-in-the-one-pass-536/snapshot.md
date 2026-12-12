@@ -75,3 +75,9 @@ x=!!!(a,b)?c:d;x=!!!(a&&b)?c:d;if(!!!a)f();else g();x=!!!a?c:d;
 ```
 x=(a,b)?d:c,x=a&&b?d:c,a?g():f(),x=a?d:c;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=!!!(a,b)?c:d;x=!!!(a&&b)?c:d;if(!!!a)f();else g();x=!!(!a)?c:d
+```

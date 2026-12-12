@@ -7,7 +7,7 @@ attr[6,12|13,15] open[0,16|1,5] open[16,19|17,18] text[19,21] close[21,28|23,27]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,28]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -36,6 +36,12 @@ warning[0,16]:expected-doctype-but-got-start-tag
 ```
 
 ## prints {"mode":"minify","collapseWhitespace":"smart","mergeStyles":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"removeRedundantAttributes":"all","sortAttributes":true,"sortTokenLists":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<form action=/a><p>xy</form>
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 <form action=/a><p>xy</form>

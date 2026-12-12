@@ -23,8 +23,8 @@ Stylesheet[0,43]
 
 ```
 p {
-width: var(--foo);
-width: var(--bar);
+  width: var(--foo);
+  width: var(--bar);
 }
 ```
 
@@ -32,4 +32,10 @@ width: var(--bar);
 
 ```
 p{width:var(--foo);width:var(--bar)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: var(--foo); width: var(--bar); }
 ```

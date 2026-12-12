@@ -53,8 +53,8 @@ Program[0,122] sourceType="module"
 
 ```
 function f(b, c) {
-var j = "(?:" + b + "|" + c + ")", re = j + "?";
-return [ re + re, b + 1 + "a " + true, b + "a" + 1 ];
+  var j = "(?:" + b + "|" + c + ")", re = j + "?";
+  return [re + re, b + 1 + "a " + true, b + "a" + 1];
 }
 ```
 
@@ -68,4 +68,10 @@ function f(b,c){var j="(?:"+b+"|"+c+")",re=j+"?";return[re+re,b+1+"a "+true,b+"a
 
 ```
 function f(r,e){var b="(?:"+r+"|"+e+")"+"?";return[b+b,r+1+"a true",r+"a1"]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b, c) { var j = "(?:" + b + "|" + c + ")", re = j + "?"; return [re + re, b + 1 + "a " + true, (b + "a") + 1] }
 ```

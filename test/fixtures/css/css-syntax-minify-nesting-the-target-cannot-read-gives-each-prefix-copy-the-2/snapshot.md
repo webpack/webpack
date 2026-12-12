@@ -99,36 +99,36 @@ Stylesheet[0,581]
 
 ```
 a:-webkit-full-screen {
-color-scheme: light dark;
---webpack-light: initial;
---webpack-dark: ;
+  color-scheme: light dark;
+  --webpack-light: initial;
+  --webpack-dark: ;
 }a:fullscreen {
-color-scheme: light dark;
---webpack-light: initial;
---webpack-dark: ;
+  color-scheme: light dark;
+  --webpack-light: initial;
+  --webpack-dark: ;
 }@media (prefers-color-scheme:dark) {
-a:-webkit-full-screen {
---webpack-light: ;
---webpack-dark: initial;
-}
-a:fullscreen {
---webpack-light: ;
---webpack-dark: initial;
-}
+  a:-webkit-full-screen {
+    --webpack-light: ;
+    --webpack-dark: initial;
+  }
+  a:fullscreen {
+    --webpack-light: ;
+    --webpack-dark: initial;
+  }
 }a:hover {
-color-scheme: light dark;
---webpack-light: initial;
---webpack-dark: ;
+  color-scheme: light dark;
+  --webpack-light: initial;
+  --webpack-dark: ;
 }@media (prefers-color-scheme:dark) {
-a:hover {
---webpack-light: ;
---webpack-dark: initial;
-}
+  a:hover {
+    --webpack-light: ;
+    --webpack-dark: initial;
+  }
 }b {
-color: var(--webpack-light,red)var(--webpack-dark,blue);
+  color: var(--webpack-light,red)var(--webpack-dark,blue);
 }:where(:root) {
---webpack-light: initial;
---webpack-dark: ;
+  --webpack-light: initial;
+  --webpack-dark: ;
 }
 ```
 
@@ -139,6 +139,12 @@ a:-webkit-full-screen{color-scheme:light dark;--webpack-light:initial;--webpack-
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["safari 15"]}}: code
+
+```
+a:-webkit-full-screen{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}a:fullscreen{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){a:-webkit-full-screen{--webpack-light:;--webpack-dark:initial}a:fullscreen{--webpack-light:;--webpack-dark:initial}}a:hover{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){a:hover{--webpack-light:;--webpack-dark:initial}}b{color:var(--webpack-light,red)var(--webpack-dark,blue)}:where(:root){--webpack-light:initial;--webpack-dark:}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:-webkit-full-screen{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}a:fullscreen{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){a:-webkit-full-screen{--webpack-light:;--webpack-dark:initial}a:fullscreen{--webpack-light:;--webpack-dark:initial}}a:hover{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){a:hover{--webpack-light:;--webpack-dark:initial}}b{color:var(--webpack-light,red)var(--webpack-dark,blue)}:where(:root){--webpack-light:initial;--webpack-dark:}

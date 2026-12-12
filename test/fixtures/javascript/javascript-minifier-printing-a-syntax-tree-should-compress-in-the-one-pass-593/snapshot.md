@@ -101,39 +101,41 @@ Program[0,239] sourceType="module"
 
 ```
 do {
-c();
+  c();
 } while (!0);
 do {
-d();
-e();
+  d();
+  e();
 } while (0);
 f();
 do {
-if (x) break;
-d();
+  if (x) break;
+  d();
 } while (0);
 do {
-let q = g();
-h(q, q);
+  let q = g();
+  h(q, q);
 } while (0);
 l: do {
-d();
+  d();
 } while (0);
 if (a) do {
-d();
-e();
+  d();
+  e();
 } while (0); else f();
 do {} while (0);
 do {
-switch (a) {
-case 1:
-b();
-}
+  switch (a) {
+    case 1:
+    b();
+  }
 } while (0);
 do {
-(function() {
-for (k in o) break;
-})();
+  (
+    function() {
+      for (k in o) break;
+    }
+  )();
 } while (0);
 ```
 
@@ -146,5 +148,11 @@ do{c()}while(!0);do{d();e()}while(0);f();do{if(x)break;d()}while(0);do{let q=g()
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-for(;;)c();d(),e(),f();do{if(x)break;d()}while(0);{let e=g();h(e,e)}d();if(a){d(),e()}else f();if(a===1)b();!function(){for(k in o)break}();
+for(;;)c();d(),e(),f();do{if(x)break;d()}while(0);{let e=g();h(e,e)}d();if(a){d(),e()}else f();if(a===1)b();for(k in o)break;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+do{c()}while(!0);do{d();e()}while(0);f();do{if(x)break;d()}while(0);do{let q=g();h(q,q)}while(0);l:do{d()}while(0);if(a)do{d();e()}while(0);else f();do;while(0);do{switch(a){case 1:b()}}while(0);do{(function(){for(k in o)break})()}while(0)
 ```

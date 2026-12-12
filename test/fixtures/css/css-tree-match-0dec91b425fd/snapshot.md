@@ -21,7 +21,7 @@ Stylesheet[0,16]
 
 ```
 a {
-p: progid: foo;
+  p: progid: foo;
 }
 ```
 
@@ -29,4 +29,10 @@ p: progid: foo;
 
 ```
 a{p:progid:foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:progid: foo}
 ```

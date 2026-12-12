@@ -20,11 +20,17 @@ Program[0,47] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import a from "./a.json"with{type: "json"};
+import a from "./a.json"with{ type: "json" };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 import a from"./a.json"with{type:"json"};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import a from "./a.json" with { type: "json" };
 ```

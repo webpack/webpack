@@ -65,17 +65,17 @@ Program[0,193] sourceType="module"
 
 ```
 function* values(length) {
-if (length > 0) {
-yield 0;
+  if (length > 0) {
+    yield 0;
+  }
+  if (length > 1) {
+    yield 1;
+  }
+  if (length > 2) {
+    yield* [2, 3];
+  }
 }
-if (length > 1) {
-yield 1;
-}
-if (length > 2) {
-yield* [ 2, 3 ];
-}
-}
-console.log([ ...values(1) ].join(), [ ...values(3) ].join());
+console.log([...values(1)].join(), [...values(3)].join());
 ```
 
 ## prints {"mode":"minify"}: code
@@ -94,4 +94,22 @@ function*values(length){if(length>0)yield 0;if(length>1)yield 1;if(length>2)yiel
 
 ```
 function*values(length){if(length>0)yield 0;if(length>1)yield 1;if(length>2)yield*[2,3]}console.log([...values(1)].join(),[...values(3)].join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* values(length) {
+	if (length > 0) {
+		yield 0;
+	}
+	if (length > 1) {
+		yield 1;
+	}
+	if (length > 2) {
+		yield* [2, 3];
+	}
+}
+console.log([...values(1)].join(), [...values(3)].join());
+
 ```

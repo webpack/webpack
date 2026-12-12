@@ -25,11 +25,17 @@ Stylesheet[0,24]
 
 ```
 ::test(1 + 2) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+::test(1 + 2){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ::test(1 + 2){color:red}

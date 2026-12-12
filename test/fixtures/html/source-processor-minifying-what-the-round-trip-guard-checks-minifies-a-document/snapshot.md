@@ -7,7 +7,7 @@ open[0,7|1,6] text[7,9] attr[14,21|23,30|22,23|30,31]" open[9,32|10,13] text[32,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,117]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -56,12 +56,6 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[9,32]:unexpected-start-t
 
 ```
 
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-svg/foreign-element:"<svg viewBox=\"0 0 8 8\">   <circle cx=4 cy=4 r=3 />   </svg>"
-```
-
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"as-written","async":true}}: code
 
 ```
@@ -78,6 +72,22 @@ svg/foreign-element:"<svg viewBox=\"0 0 8 8\">   <circle cx=4 cy=4 r=3 />   </sv
 <svg viewBox="0 0 8 8">   <circle cx=4 cy=4 r=3 />   </svg><table>
 	
 	<tr><td class="a b">y</tr>
+</table>
+
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+svg/foreign-element:"<svg viewBox=\"0 0 8 8\">   <circle cx=4 cy=4 r=3 />   </svg>"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<table>
+	<svg viewBox="0 0 8 8">   <circle cx="4" cy="4" r="3"/>   </svg>
+	<tr><td class="a  b">y</td></tr>
 </table>
 
 ```

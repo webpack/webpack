@@ -26,7 +26,7 @@ Program[0,95] sourceType="module"
 
 ```
 !function() {
-this.sub;
+  this.sub;
 }.call(ijk);
 ```
 
@@ -34,4 +34,14 @@ this.sub;
 
 ```
 !function(){this.sub}.call(ijk);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// @ts-expect-error
+				!function () {
+					// @ts-expect-error
+					this.sub;
+				}.call(ijk);
 ```

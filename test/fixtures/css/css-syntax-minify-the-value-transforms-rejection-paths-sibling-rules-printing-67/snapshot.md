@@ -28,17 +28,23 @@ Stylesheet[0,49]
 
 ```
 @keyframes k {
-0% {
-top: 0;
-}
+  0% {
+    top: 0;
+  }
 }@keyframes k {
-50% {
-top: 1px;
-}
+  50% {
+    top: 1px;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@keyframes k{0%{top:0}}@keyframes k{50%{top:1px}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes k{0%{top:0}}@keyframes k{50%{top:1px}}

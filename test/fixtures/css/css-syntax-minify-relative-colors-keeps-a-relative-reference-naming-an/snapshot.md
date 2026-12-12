@@ -30,11 +30,17 @@ Stylesheet[0,41]
 
 ```
 a {
-color: rgb(from red calc(r*url(x)) g b);
+  color: rgb(from red calc(r*url(x)) g b);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:rgb(from red calc(r*url(x)) g b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:rgb(from red calc(r*url(x)) g b)}

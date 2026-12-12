@@ -32,7 +32,7 @@ Stylesheet[0,48]
 
 ```
 a {
-color: rgb(from rebeccapurple r calc(g * 2) b);
+  color: rgb(from rebeccapurple r calc(g * 2) b);
 }
 ```
 
@@ -40,4 +40,10 @@ color: rgb(from rebeccapurple r calc(g * 2) b);
 
 ```
 a{color:#669}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(from rebeccapurple r calc(g * 2) b)}
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,20]
 
 ```
 a {
-content: "\01F600";
+  content: "\01F600";
 }
 ```
 
@@ -32,4 +32,10 @@ a{content:"\01F600"}
 
 ```
 @charset "UTF-8";a{content:"😀"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"\01F600"}
 ```

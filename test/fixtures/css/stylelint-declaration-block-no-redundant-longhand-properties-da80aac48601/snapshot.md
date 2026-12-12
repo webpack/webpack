@@ -23,9 +23,9 @@ Stylesheet[0,95]
 
 ```
 a {
-font-synthesis-weight: none;
-font-synthesis-style: none;
-font-synthesis-small-caps: none;
+  font-synthesis-weight: none;
+  font-synthesis-style: none;
+  font-synthesis-small-caps: none;
 }
 ```
 
@@ -33,4 +33,10 @@ font-synthesis-small-caps: none;
 
 ```
 a{font-synthesis-weight:none;font-synthesis-style:none;font-synthesis-small-caps:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-synthesis-weight: none; font-synthesis-style: none; font-synthesis-small-caps: none; }
 ```

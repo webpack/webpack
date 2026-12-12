@@ -22,9 +22,9 @@ Stylesheet[0,44]
 
 ```
 a {
-margin: 0;
-margin-top: 1px;
-margin-bottom: 2px;
+  margin: 0;
+  margin-top: 1px;
+  margin-bottom: 2px;
 }
 ```
 
@@ -32,4 +32,10 @@ margin-bottom: 2px;
 
 ```
 a{margin:1px 0 2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin:0;margin-top:1px;margin-bottom:2px}
 ```

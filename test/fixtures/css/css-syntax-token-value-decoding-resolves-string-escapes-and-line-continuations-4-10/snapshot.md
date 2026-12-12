@@ -27,3 +27,9 @@ String[0,3] value="a" value[1,3]
 ```
 error[3,3]:eof-in-string
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a\
+```

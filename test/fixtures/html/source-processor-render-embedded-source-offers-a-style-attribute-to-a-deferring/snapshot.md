@@ -7,7 +7,7 @@ attr[3,8|10,44|9,10|44,45]" open[0,46|1,2] text[46,47] close[47,51|49,50] end=51
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,51]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,18 +34,6 @@ warning[0,46]:expected-doctype-but-got-start-tag
 <p style="  color : #ff0000 ; margin : 0px  ">x
 ```
 
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-css/block-contents:"  color : #ff0000 ; margin : 0px  "
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
-
-```
-<p style=color:red;margin:0>x
-```
-
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"decline","async":true}}: code
 
 ```
@@ -56,4 +44,16 @@ css/block-contents:"  color : #ff0000 ; margin : 0px  "
 
 ```
 <p style="  color : #ff0000 ; margin : 0px  ">x
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+css/block-contents:"  color : #ff0000 ; margin : 0px  "
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<p style=color:red;margin:0>x
 ```

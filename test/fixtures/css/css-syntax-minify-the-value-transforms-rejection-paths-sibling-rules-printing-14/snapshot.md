@@ -28,9 +28,9 @@ Stylesheet[0,27]
 
 ```
 [a=b]:hover {
-top: 0;
+  top: 0;
 }.b {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -38,4 +38,10 @@ top: 0;
 
 ```
 .b,[a=b]:hover{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[a=b]:hover{top:0}.b{top:0}
 ```

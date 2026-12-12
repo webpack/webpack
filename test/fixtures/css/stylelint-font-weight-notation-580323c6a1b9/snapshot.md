@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-FONT-WEIGHT: normal;
+  FONT-WEIGHT: normal;
 }
 ```
 
@@ -27,4 +27,10 @@ FONT-WEIGHT: normal;
 
 ```
 a{font-weight:400}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { FONT-WEIGHT: normal; }
 ```

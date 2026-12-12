@@ -26,43 +26,36 @@ Stylesheet[0,81294]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 95701, sha256 9ba1cc282aae556a
+length 117303, sha256 ef04447b5305eebd
 @media screen {
-.c0>d0:hover {
-color: #ff0000;
-margin: 1px;
-}
-.c1>d1:hover {
-color: #ff0000;
-margin: 2px;
-}
-.c2>d2:hover {
-color: #ff0000;
-margin: 3px;
-}
-.c3>d3:hover {
-color: #ff0000;
-margin: 4px;
-}
-
+  .c0>d0:hover {
+    color: #ff0000;
+    margin: 1px;
+  }
+  .c1>d1:hover {
+    color: #ff0000;
+    margin: 2px;
+  }
+  .c2>d2:hover {
+    color: #ff0000;
+    margin: 3px;
+  }
+  .c3>d3:h
 …
-000;
-margin: 1797px;
-}
-.c1797>d1797:hover {
-color: #ff0000;
-margin: 1798px;
-}
-.c1798>d1798:hover {
-color: #ff0000;
-margin: 1799px;
-}
-.c1799>d1799:hover {
-color: #ff0000;
-margin: 1800px;
-}
+hover {
+    color: #ff0000;
+    margin: 1798px;
+  }
+  .c1798>d1798:hover {
+    color: #ff0000;
+    margin: 1799px;
+  }
+  .c1799>d1799:hover {
+    color: #ff0000;
+    margin: 1800px;
+  }
 }a {
-z: 1;
+  z: 1;
 }
 ```
 
@@ -73,4 +66,13 @@ length 74094, sha256 f2de787341a01f5c
 @media screen{.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2:hover{color:red;margin:3px}.c3>d3:hover{color:red;margin:4px}.c4>d4:hover{color:red;margin:5px}.c5>d5:hover{col
 …
 or:red;margin:1796px}.c1796>d1796:hover{color:red;margin:1797px}.c1797>d1797:hover{color:red;margin:1798px}.c1798>d1798:hover{color:red;margin:1799px}.c1799>d1799:hover{color:red;margin:1800px}}a{z:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 81294, sha256 766416b59117ad70
+@media screen{.c0>d0:hover{color:#ff0000;margin:1px}.c1>d1:hover{color:#ff0000;margin:2px}.c2>d2:hover{color:#ff0000;margin:3px}.c3>d3:hover{color:#ff0000;margin:4px}.c4>d4:hover{color:#ff0000;margin:
+…
+96px}.c1796>d1796:hover{color:#ff0000;margin:1797px}.c1797>d1797:hover{color:#ff0000;margin:1798px}.c1798>d1798:hover{color:#ff0000;margin:1799px}.c1799>d1799:hover{color:#ff0000;margin:1800px}}a{z:1}
 ```

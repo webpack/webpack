@@ -24,13 +24,19 @@ Stylesheet[0,29]
 
 ```
 b,@media screen {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+b,@media screen{a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 b,@media screen{a{color:red}}

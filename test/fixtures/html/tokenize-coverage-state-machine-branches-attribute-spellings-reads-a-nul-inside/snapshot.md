@@ -7,7 +7,7 @@ warning[9,10]:unexpected-null-character attr[5,6|8,11|7,8|11,12]" warning[17,18]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,21]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -32,4 +32,10 @@ warning[9,10]:unexpected-null-character warning[17,18]:unexpected-null-character
 
 ```
 "<div a=x\u0000y b=x\u0000y></div>"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"<div a=\"x\u0000y\" b='x\u0000y'>"
 ```

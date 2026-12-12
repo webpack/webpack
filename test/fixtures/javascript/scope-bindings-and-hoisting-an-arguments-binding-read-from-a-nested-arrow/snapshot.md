@@ -20,7 +20,7 @@ Program[0,40] sourceType="module"
 
 ```
 function f() {
-return () => arguments;
+  return () => arguments;
 }
 ```
 
@@ -28,4 +28,10 @@ return () => arguments;
 
 ```
 function f(){return()=>arguments}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return () => arguments; }
 ```

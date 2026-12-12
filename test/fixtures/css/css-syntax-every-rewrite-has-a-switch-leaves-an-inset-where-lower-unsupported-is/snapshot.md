@@ -20,7 +20,7 @@ Stylesheet[0,16]
 
 ```
 a {
-inset: 1px 2px;
+  inset: 1px 2px;
 }
 ```
 
@@ -49,6 +49,12 @@ a{inset:1px 2px}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 87"]}}: code
+
+```
+a{inset:1px 2px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{inset:1px 2px}

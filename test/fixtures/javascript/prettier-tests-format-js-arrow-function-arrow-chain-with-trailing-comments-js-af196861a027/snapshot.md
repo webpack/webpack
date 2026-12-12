@@ -40,16 +40,40 @@ Program[0,309] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = bifornCringerMoshedPerplexSawder => (askTrovenaBeenaDependsRowans, glimseGlyphsHazardNoopsTieTie) => f00 => {
-averredBathersBoxroomBuggyNurl();
-};
-x2 = a => (askTrovenaBeenaDependsRowans1, askTrovenaBeenaDependsRowans2, askTrovenaBeenaDependsRowans3) => {
-c();
-};
+x =
+  bifornCringerMoshedPerplexSawder => (
+    askTrovenaBeenaDependsRowans,
+    glimseGlyphsHazardNoopsTieTie
+  ) => f00 => {
+    averredBathersBoxroomBuggyNurl();
+  };
+x2 =
+  a => (
+    askTrovenaBeenaDependsRowans1,
+    askTrovenaBeenaDependsRowans2,
+    askTrovenaBeenaDependsRowans3
+  ) => {
+    c();
+  };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x=bifornCringerMoshedPerplexSawder=>(askTrovenaBeenaDependsRowans,glimseGlyphsHazardNoopsTieTie)=>f00=>{averredBathersBoxroomBuggyNurl()};x2=a=>(askTrovenaBeenaDependsRowans1,askTrovenaBeenaDependsRowans2,askTrovenaBeenaDependsRowans3)=>{c()};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = (bifornCringerMoshedPerplexSawder) => ((askTrovenaBeenaDependsRowans, glimseGlyphsHazardNoopsTieTie) => (f00) => {
+  averredBathersBoxroomBuggyNurl();
+} // BOOM
+)
+
+x2 = (a) => ((askTrovenaBeenaDependsRowans1, askTrovenaBeenaDependsRowans2, askTrovenaBeenaDependsRowans3) => {
+  c();
+} /* ! */ // KABOOM
+)
+
 ```

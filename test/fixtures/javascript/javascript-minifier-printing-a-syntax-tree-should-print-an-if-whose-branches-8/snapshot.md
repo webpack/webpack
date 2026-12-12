@@ -24,7 +24,7 @@ Program[0,42] sourceType="module"
 
 ```
 function f(y) {
-if (y) return 1; else return 2;
+  if (y) return 1; else return 2;
 }
 ```
 
@@ -38,4 +38,10 @@ function f(y){if(y)return 1;else return 2}
 
 ```
 function f(y){return y?1:2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(y){if(y)return 1;else return 2}
 ```

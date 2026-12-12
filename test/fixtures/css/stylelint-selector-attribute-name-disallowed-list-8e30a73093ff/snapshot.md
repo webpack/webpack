@@ -42,7 +42,7 @@ Stylesheet[15,119]
 
 ```
 div[class*="foo"], div[id*="foo"], div[data-foo*="foo"] {
-color: red;
+  color: red;
 }
 ```
 
@@ -50,4 +50,15 @@ color: red;
 
 ```
 div[class*=foo],div[data-foo*=foo],div[id*=foo]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+div[class*="foo"], /* a comment */
+div[id*="foo"],
+/* a comment */
+div[data-foo*="foo"]
+{ color: red; }
 ```

@@ -20,10 +20,16 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-"[x=\"\\61\r\nb\"] {\ncolor: red;\n}"
+"[x=\"\\61\r\nb\"] {\n  color: red;\n}"
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+"[x=\"\\61\r\nb\"]{color:red}"
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 "[x=\"\\61\r\nb\"]{color:red}"

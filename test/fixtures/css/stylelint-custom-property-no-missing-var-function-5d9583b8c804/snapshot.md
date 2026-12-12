@@ -22,9 +22,8 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --foo {
-}a {
-SCROLL-TIMELINE-NAME: --foo;
+@property --foo {}a {
+  SCROLL-TIMELINE-NAME: --foo;
 }
 ```
 
@@ -32,4 +31,10 @@ SCROLL-TIMELINE-NAME: --foo;
 
 ```
 @property --foo{}a{scroll-timeline-name:--foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo {} a { SCROLL-TIMELINE-NAME: --foo; }
 ```

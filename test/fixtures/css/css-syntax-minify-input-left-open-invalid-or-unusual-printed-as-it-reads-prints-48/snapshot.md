@@ -30,11 +30,11 @@ Stylesheet[0,30]
 
 ```
 a {
-b: c;
+  b: c;
 }a[href="ab\\"] {
-b:ca {
-b: c;
-}
+  b:ca {
+    b: c;
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ a{b:c}a[href="ab\\"]{b:ca{b:c}}
 
 ```
 a{b:c}a[href="ab\\"] b:ca{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}a[href="ab\\"]{b:ca{b:c}
 ```

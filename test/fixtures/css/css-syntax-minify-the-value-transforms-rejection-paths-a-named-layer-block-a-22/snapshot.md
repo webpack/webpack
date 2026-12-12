@@ -41,23 +41,23 @@ Stylesheet[0,81]
 
 ```
 @media all {
-@layer  x {
-a {
-color: red;
-}
-}
-.y {
-@layer x {
-b {
-top: 0;
-}
-}
-}
-@layer  x {
-c {
-color: lime;
-}
-}
+  @layer  x {
+    a {
+      color: red;
+    }
+  }
+  .y {
+    @layer x {
+      b {
+        top: 0;
+      }
+    }
+  }
+  @layer  x {
+    c {
+      color: lime;
+    }
+  }
 }
 ```
 
@@ -65,4 +65,10 @@ color: lime;
 
 ```
 @media all{@layer  x{a{color:red}c{color:lime}}.y{@layer x{b{top:0}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{@layer  x{a{color:red}}.y{@layer x{b{top:0}}}@layer  x{c{color:lime}}}
 ```

@@ -28,9 +28,9 @@ Stylesheet[0,43]
 
 ```
 .m:hover {
-color: red;
+  color: red;
 }.b {
-color: red;
+  color: red;
 }
 ```
 
@@ -38,4 +38,10 @@ color: red;
 
 ```
 .b,.m:hover{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.m:hover { color: red; } .b { color: red; }
 ```

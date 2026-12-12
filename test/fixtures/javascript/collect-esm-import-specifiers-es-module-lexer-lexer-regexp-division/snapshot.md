@@ -39,3 +39,10 @@ const x = num / /'/.exec(l)[0].slice(1, -1);
 ```
 const x=num/ /'/.exec(l)[0].slice(1,-1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+const x = num / /'/.exec(l)[0].slice(1, -1)//'"
+```

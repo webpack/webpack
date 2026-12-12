@@ -22,3 +22,10 @@ Program[0,15] sourceType="module"
 ```
 (foo?.bar).qux;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(foo?.bar).qux
+
+```

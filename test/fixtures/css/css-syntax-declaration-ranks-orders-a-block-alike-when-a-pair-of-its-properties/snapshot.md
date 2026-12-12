@@ -30,13 +30,13 @@ Stylesheet[0,65]
 
 ```
 a {
-color: red;
-top: 0;
-display: block;
+  color: red;
+  top: 0;
+  display: block;
 }c {
-color: red;
-left: 0;
-display: block;
+  color: red;
+  left: 0;
+  display: block;
 }
 ```
 
@@ -44,4 +44,10 @@ display: block;
 
 ```
 a{color:red;display:block;top:0}c{color:red;display:block;left:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;top:0;display:block}c{color:red;left:0;display:block}
 ```

@@ -28,7 +28,7 @@ Stylesheet[0,35]
 
 ```
 div > h1 ~ span a {
-color: red;
+  color: red;
 }
 ```
 
@@ -36,4 +36,10 @@ color: red;
 
 ```
 div>h1~span a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div   >  h1 ~   span   a{color:red}
 ```

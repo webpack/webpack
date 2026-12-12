@@ -19,6 +19,11 @@ Stylesheet[0,13]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::PSEUDO {
-}
+a::PSEUDO {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::PSEUDO { }
 ```

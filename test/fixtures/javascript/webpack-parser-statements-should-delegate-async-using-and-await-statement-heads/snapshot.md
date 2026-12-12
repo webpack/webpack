@@ -29,7 +29,7 @@ Program[0,58] sourceType="module"
 
 ```
 async function f() {
-await g();
+  await g();
 }
 async () => 1;
 using?.x;
@@ -39,4 +39,10 @@ using?.x;
 
 ```
 async function f(){await g()}async()=>1;using?.x;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() { await g(); } async () => 1; using?.x;
 ```

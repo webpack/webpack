@@ -23,11 +23,17 @@ Stylesheet[0,14]
 
 ```
 :is(a:) b {
-x: y;
+  x: y;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:is(a:) b{x:y}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :is(a:) b{x:y}

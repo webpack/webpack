@@ -7,7 +7,7 @@ attr[8,11|13,17|12,13|17,18]" open[0,19|1,7] close[19,28|21,27] attr[34,37|39,49
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,65]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,28] name="script" name[1,7] content[19,19] startTag[0,19] endTag[19,28]
@@ -27,11 +27,17 @@ warning[0,19]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<script src="h.js"></script><link rel="stylesheet"  href="a.css">
+<script src="h.js"></script><link rel="stylesheet" href="a.css">
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <script src=h.js></script><link rel=stylesheet href=a.css>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<script src="h.js"></script><link rel="stylesheet"  href="a.css">
 ```

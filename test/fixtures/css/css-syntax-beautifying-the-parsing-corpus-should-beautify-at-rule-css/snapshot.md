@@ -405,6 +405,116 @@ Stylesheet[0,1083]
 ## prints {"mode":"beautify"}: code
 
 ```
+@unknown;@unknown x y;@unknown "blah";@unknown \"blah\";@unknown;@unknown x y;@unknown;@unknown x y;@unknown {}@\unknown {}@unknown a b {}@unknown {
+  p: v;
+}@unknown x y {
+  p: v;
+}@unknown x, y x(1) {
+  p: v;
+}@unknown x, y x(1+2) {
+  p: v;
+}@unknown {
+  p: v;
+}@unknown x y {
+  p: v;
+}@unknown x,y x(1+ 2) {
+  p: v;
+}@unknown {
+  p: v;
+}@unknown x y {
+  p: v;
+}@unknown x , y x(1 + 2) {
+  p: v;
+}@unknown {
+  s {
+    p: v;
+  }
+}@unknown x y {
+  s {
+    p: v;
+  }
+}@unknown x, y f(1) {
+  s {
+    p: v;
+  }
+}@unknown x, y f(1+2) {
+  s {
+    p: v;
+  }
+}@unknown {
+  .a {
+    p: v;
+  }
+  .b {
+    p: v;
+  }
+}@unknown {
+  s {
+    p: v;
+  }
+}@unknown x y {
+  s {
+    p: v;
+  }
+}@unknown x,y f(1+ 2) {
+  s {
+    p: v;
+  }
+}@unknown {
+  s {
+    p: v;
+  }
+}@unknown x y {
+  s {
+    p: v;
+  }
+}@unknown x , y f(1) {
+  s {
+    p: v;
+  }
+}@unknown x , y f(1 2) {
+  s {
+    p: v;
+  }
+}@unknown {
+  --> {}
+  <!-- {}
+}@unknown {
+  @unknown {
+    s {
+      p: v;
+    }
+  }
+}@unknown {
+  @unknown {
+    s {
+      p: v;
+    }
+  }
+  color: red;
+}.foo {
+  @unknown {
+    s {
+      p: v;
+    }
+  }
+  color: red;
+}@unknown x (a , b);@unknown x (a , b) {
+  foo: bar;
+}@unknown x(a, b) {
+  foo: bar;
+}@unknown x (a + b);@unknown x (a - b);@unknown x (a * b);@unknown x (a / b);@unknown {}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@unknown;@unknown x y;@unknown "blah";@unknown \"blah\";@unknown;@unknown x y;@unknown;@unknown x y;@unknown{}@unknown{}@unknown a b{}@unknown{p:v}@unknown x y{p:v}@unknown x,y x(1){p:v}@unknown x,y x(1+2){p:v}@unknown{p:v}@unknown x y{p:v}@unknown x,y x(1+ 2){p:v}@unknown{p:v}@unknown x y{p:v}@unknown x,y x(1 + 2){p:v}@unknown{}@unknown x y{}@unknown x,y f(1){}@unknown x,y f(1+2){s{p:v}}@unknown{.a,.b{p:v}}@unknown{}@unknown x y{}@unknown x,y f(1+ 2){s{p:v}}@unknown{s{p:v}}@unknown x y{s{p:v}}@unknown x,y f(1){s{p:v}}@unknown x,y f(1 2){s{p:v}}@unknown{}@unknown{@unknown{}}@unknown{@unknown{s{p:v}}color:red}.foo{@unknown{s{p:v}}color:red}@unknown x (a,b);@unknown x (a,b){foo:bar}@unknown x(a,b){foo:bar}@unknown x (a + b);@unknown x (a - b);@unknown x (a * b);@unknown x (a / b);@unknown{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @unknown;@unknown x y;@unknown "blah";@unknown \"blah\";@unknown;@unknown x y;@unknown;@unknown x y;@unknown {
 }@\unknown {
 }@unknown a b {
@@ -510,10 +620,4 @@ foo: bar;
 foo: bar;
 }@unknown x (a + b);@unknown x (a - b);@unknown x (a * b);@unknown x (a / b);@unknown {
 }
-```
-
-## prints {"mode":"minify"}: code
-
-```
-@unknown;@unknown x y;@unknown "blah";@unknown \"blah\";@unknown;@unknown x y;@unknown;@unknown x y;@unknown{}@unknown{}@unknown a b{}@unknown{p:v}@unknown x y{p:v}@unknown x,y x(1){p:v}@unknown x,y x(1+2){p:v}@unknown{p:v}@unknown x y{p:v}@unknown x,y x(1+ 2){p:v}@unknown{p:v}@unknown x y{p:v}@unknown x,y x(1 + 2){p:v}@unknown{}@unknown x y{}@unknown x,y f(1){}@unknown x,y f(1+2){s{p:v}}@unknown{.a,.b{p:v}}@unknown{}@unknown x y{}@unknown x,y f(1+ 2){s{p:v}}@unknown{s{p:v}}@unknown x y{s{p:v}}@unknown x,y f(1){s{p:v}}@unknown x,y f(1 2){s{p:v}}@unknown{}@unknown{@unknown{}}@unknown{@unknown{s{p:v}}color:red}.foo{@unknown{s{p:v}}color:red}@unknown x (a,b);@unknown x (a,b){foo:bar}@unknown x(a,b){foo:bar}@unknown x (a + b);@unknown x (a - b);@unknown x (a * b);@unknown x (a / b);@unknown{}
 ```

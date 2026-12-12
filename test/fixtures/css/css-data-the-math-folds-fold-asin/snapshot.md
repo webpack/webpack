@@ -19,7 +19,7 @@ Stylesheet[0,17]
 
 ```
 a {
-rotate: asin(1);
+  rotate: asin(1);
 }
 ```
 
@@ -27,4 +27,10 @@ rotate: asin(1);
 
 ```
 a{rotate:90deg}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{rotate:asin(1)}
 ```

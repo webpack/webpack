@@ -29,10 +29,10 @@ Stylesheet[0,71]
 
 ```
 .p {
-@media (width>=600px) {
-padding: 1px;
-padding: env(safe-area-inset-top);
-}
+  @media (width>=600px) {
+    padding: 1px;
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ padding: env(safe-area-inset-top);
 
 ```
 .p{@media (width>=600px){padding:env(safe-area-inset-top)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@media (width>=600px){padding:1px;padding:env(safe-area-inset-top)}}
 ```

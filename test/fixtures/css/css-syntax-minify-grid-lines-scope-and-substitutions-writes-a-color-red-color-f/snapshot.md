@@ -21,8 +21,8 @@ Stylesheet[0,25]
 
 ```
 .a {
-color: red;
-color: --f();
+  color: red;
+  color: --f();
 }
 ```
 
@@ -33,6 +33,12 @@ color: --f();
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.a{color:red;color:--f()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{color:red;color:--f()}

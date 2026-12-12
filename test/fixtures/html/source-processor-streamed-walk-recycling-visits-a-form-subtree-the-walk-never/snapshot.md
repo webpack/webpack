@@ -10,11 +10,11 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] open[21,27|22,26] open[27,30|2
 ## parses: tree
 
 ```
-length 7663175, sha256 c5d4dcd31e1f8ecd
-Document[0,0]
+length 7663180, sha256 94ac2d0b2b5b0eb5
+Document[0,320073]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[15,320073] name="html" name[16,20] content[21,320066] startTag[15,21] endTag[320066,320073]
-    childNodes[0]: Element
+    childNodes[0]: El
 …
 59]
           childNodes: Element[320045,320053] name="p" name[320046,320047] content[320048,320049] startTag[320045,320048] endTag[320049,320053]
@@ -181,4 +181,13 @@ p
 -form
 -body
 -html
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 320073, sha256 0acf5d491fdfc84b
+<!DOCTYPE html><html><body><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x<
+…
+p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><form><div></form><p>y</p></div></body></html>
 ```

@@ -29,9 +29,9 @@ Program[0,57] sourceType="module"
 
 ```
 class Fails extends class {
-c() {}
+  c() {}
 } {
-c=super.c();
+  c=super.c();
 }
 ```
 
@@ -39,4 +39,13 @@ c=super.c();
 
 ```
 class Fails extends class{c(){}}{c=super.c()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Fails extends class { c(){} } {
+  c = super.c();
+}
+
 ```

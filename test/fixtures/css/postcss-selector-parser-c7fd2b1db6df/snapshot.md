@@ -27,7 +27,7 @@ Stylesheet[0,35]
 
 ```
 h1[href *= "test"] {
-color: red;
+  color: red;
 }
 ```
 
@@ -35,4 +35,10 @@ color: red;
 
 ```
 h1[href*=test]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h1[  href  *=  "test"  ]{color:red}
 ```

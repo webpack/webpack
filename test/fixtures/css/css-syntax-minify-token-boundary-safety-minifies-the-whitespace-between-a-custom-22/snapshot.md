@@ -19,11 +19,17 @@ Stylesheet[0,19]
 
 ```
 a {
---x: foo(a/*!k*/);
+  --x: foo(a/*!k*/);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:foo(a/*!k*/)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:foo(a/*!k*/)}

@@ -21,11 +21,17 @@ Stylesheet[0,18]
 
 ```
 ! .body {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+! .body{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ! .body{color:red}

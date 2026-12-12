@@ -25,12 +25,18 @@ warning[4,5]:missing-qualified-rule-block
 
 ```
 .x {
-a;
-b: c;
+  a;
+  b: c;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.x{a;b:c}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .x{a;b:c}

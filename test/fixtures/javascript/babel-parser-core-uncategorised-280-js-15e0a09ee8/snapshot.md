@@ -21,7 +21,7 @@ Program[0,34] sourceType="module"
 
 ```
 try {} finally {
-cleanup(stuff);
+  cleanup(stuff);
 }
 ```
 
@@ -29,4 +29,10 @@ cleanup(stuff);
 
 ```
 try{}finally{cleanup(stuff)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try { } finally { cleanup(stuff) }
 ```

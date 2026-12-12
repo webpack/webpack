@@ -28,7 +28,12 @@ Stylesheet[0,27]
 
 ```
 a, a::before {
-&:hover {
+  &:hover {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a, a::before { &:hover {} }
 ```

@@ -20,12 +20,18 @@ Stylesheet[0,50]
 
 ```
 a {
-justify-content: baseline;
-align-content: baseline;
+  justify-content: baseline;
+  align-content: baseline;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{justify-content:baseline;align-content:baseline}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{justify-content:baseline;align-content:baseline}

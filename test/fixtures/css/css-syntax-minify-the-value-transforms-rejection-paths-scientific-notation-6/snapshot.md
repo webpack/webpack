@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 a {
-transition: all 1e3ms;
+  transition: all 1e3ms;
 }
 ```
 
@@ -28,4 +28,10 @@ transition: all 1e3ms;
 
 ```
 a{transition:1s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:all 1e3ms}
 ```

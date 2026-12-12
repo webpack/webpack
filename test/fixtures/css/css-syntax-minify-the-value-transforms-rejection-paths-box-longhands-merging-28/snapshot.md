@@ -22,8 +22,8 @@ Stylesheet[0,49]
 
 ```
 a {
-transition: all .2s;
-transition-property: opacity;
+  transition: all .2s;
+  transition-property: opacity;
 }
 ```
 
@@ -31,4 +31,10 @@ transition-property: opacity;
 
 ```
 a{transition:opacity.2s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:all .2s;transition-property:opacity}
 ```

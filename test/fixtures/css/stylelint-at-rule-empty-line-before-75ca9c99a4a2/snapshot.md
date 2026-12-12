@@ -24,12 +24,21 @@ error[46,46]:eof-in-qualified-rule
 ## prints {"mode":"beautify"}: code
 
 ```
-@import 'x.css';@media {
-}
+@import 'x.css';@media {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import "x.css";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @import 'x.css';
+
+      @media {};
+    
 ```

@@ -19,3 +19,9 @@ Program[0,19] sourceType="module"
 ```
 import(`./a\nb\nc`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"import(`./a\r\nb\rc`);"
+```

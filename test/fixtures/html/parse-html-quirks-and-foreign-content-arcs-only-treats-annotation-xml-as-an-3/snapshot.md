@@ -7,7 +7,7 @@ open[0,6|1,5] attr[22,30|32,42|31,32|42,43]" open[6,44|7,21] open[44,47|45,46] t
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,76]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,4 +34,10 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[44,47]:unexpected-html-e
 
 ```
 <math><annotation-xml encoding=text/plain></annotation-xml></math><p>b
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<math><annotation-xml encoding="text/plain"><p>b</p></annotation-xml></math>
 ```

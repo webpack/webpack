@@ -18,11 +18,17 @@ Stylesheet[0,24]
 
 ```
 a {
-font-family: "inherit";
+  font-family: "inherit";
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-family:"inherit"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-family:"inherit"}

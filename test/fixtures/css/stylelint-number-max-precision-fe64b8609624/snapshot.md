@@ -19,7 +19,7 @@ Stylesheet[0,14]
 
 ```
 a {
-top: 3%;
+  top: 3%;
 }
 ```
 
@@ -27,4 +27,10 @@ top: 3%;
 
 ```
 a{top:3%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: 3%; }
 ```

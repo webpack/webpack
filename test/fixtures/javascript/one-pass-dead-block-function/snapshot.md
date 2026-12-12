@@ -111,31 +111,31 @@ Program[0,476] sourceType="module"
 ```
 const OFF = false;
 if (OFF) {
-console.log("unreachable");
-var kept;
-function hoisted() {}
+  console.log("unreachable");
+  var kept;
+  function hoisted() {}
 }
 console.log(typeof kept, typeof hoisted);
 if (1) console.log("taken"); else {
-function other() {}
+  function other() {}
 }
 console.log(typeof other);
 function inner() {
-if (0) {
-function local() {}
-}
-return typeof local;
+  if (0) {
+    function local() {}
+  }
+  return typeof local;
 }
 console.log(inner());
 if (0) {
-let blocked;
-{
-function blocked() {}
-}
+  let blocked;
+  {
+    function blocked() {}
+  }
 }
 console.log(typeof blocked);
 if (0) {
-async function later() {}
+  async function later() {}
 }
 console.log(typeof later);
 ```
@@ -162,4 +162,44 @@ const OFF=!1;var kept,hoisted;console.log(typeof kept,typeof hoisted);console.lo
 
 ```
 var hoisted;console.log("undefined",typeof hoisted);console.log("taken");var other;console.log(typeof other);function inner(){var local;return typeof local}console.log(inner()),console.log(typeof blocked),console.log(typeof later);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const OFF = false;
+if (OFF) {
+	console.log("unreachable");
+	var kept;
+	function hoisted() {}
+}
+console.log(typeof kept, typeof hoisted);
+
+if (1) console.log("taken");
+else {
+	function other() {}
+}
+console.log(typeof other);
+
+function inner() {
+	if (0) {
+		function local() {}
+	}
+	return typeof local;
+}
+console.log(inner());
+
+if (0) {
+	let blocked;
+	{
+		function blocked() {}
+	}
+}
+console.log(typeof blocked);
+
+if (0) {
+	async function later() {}
+}
+console.log(typeof later);
+
 ```

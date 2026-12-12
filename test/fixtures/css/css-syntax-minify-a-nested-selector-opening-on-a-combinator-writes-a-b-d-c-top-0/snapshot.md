@@ -26,11 +26,11 @@ Stylesheet[0,18]
 
 ```
 a {
-b,&~d {
-c {
-top: 0;
-}
-}
+  b,&~d {
+    c {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -44,4 +44,10 @@ a{&~d,b{c{top:0}}}
 
 ```
 :is(a~d,a b) c{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b,&~d{c{top:0}}}
 ```

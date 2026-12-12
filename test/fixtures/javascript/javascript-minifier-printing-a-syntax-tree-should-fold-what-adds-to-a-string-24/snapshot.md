@@ -25,7 +25,7 @@ Program[0,36] sourceType="module"
 
 ```
 function f(b, c) {
-return [ "" + typeof b ];
+  return ["" + typeof b];
 }
 ```
 
@@ -39,4 +39,10 @@ function f(b,c){return[""+typeof b]}
 
 ```
 function f(b,c){return[typeof b]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c){return[""+typeof b]}
 ```

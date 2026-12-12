@@ -26,11 +26,19 @@ Program[0,118] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({async* f(a) {}})({async* f() {}});
+({ async* f(a) {} })({ async* f() {} });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({async*f(a){}})({async*f(){}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({ /* 1 */ async /* 2 */ * /* 3 */ f /* 4 */ (/* 5 */ a /* 6 */, /* 7 */) /* 8 */ {} })
+({ async /* 1 */ *f () {} });
+
 ```

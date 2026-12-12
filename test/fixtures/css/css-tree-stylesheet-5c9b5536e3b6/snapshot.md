@@ -17,3 +17,10 @@ Stylesheet[0,15]
 ```
 @test0;@test1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@test0;
+@test1;
+```

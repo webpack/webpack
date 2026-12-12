@@ -25,7 +25,7 @@ Stylesheet[0,36]
 
 ```
 a {
-border-width: 1px 1px 1px 1px;
+  border-width: 1px 1px 1px 1px;
 }
 ```
 
@@ -33,4 +33,10 @@ border-width: 1px 1px 1px 1px;
 
 ```
 a{border-width:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-width: 1px 1px 1px 1px; }
 ```

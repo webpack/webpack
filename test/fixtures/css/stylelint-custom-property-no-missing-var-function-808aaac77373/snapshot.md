@@ -33,10 +33,10 @@ Stylesheet[0,87]
 
 ```
 a {
---foo: red;
---bar: blue;
---baz: green;
-color: var(--foo, var(--bar, --baz));
+  --foo: red;
+  --bar: blue;
+  --baz: green;
+  color: var(--foo, var(--bar, --baz));
 }
 ```
 
@@ -44,4 +44,16 @@ color: var(--foo, var(--bar, --baz));
 
 ```
 a{--foo:red;--bar:blue;--baz:green;color:var(--foo,var(--bar,--baz))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	--foo: red;
+	--bar: blue;
+	--baz: green;
+
+	color: var(--foo, var(--bar, --baz));
+}
 ```

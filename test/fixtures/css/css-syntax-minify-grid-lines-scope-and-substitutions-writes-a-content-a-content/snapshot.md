@@ -22,8 +22,8 @@ Stylesheet[0,35]
 
 ```
 .a {
-content: "a";
-content: attr(title);
+  content: "a";
+  content: attr(title);
 }
 ```
 
@@ -34,6 +34,12 @@ content: attr(title);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.a{content:"a";content:attr(title)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{content:"a";content:attr(title)}

@@ -25,14 +25,26 @@ Program[0,46] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(a) {
-var b = a;
-return b;
-})(1);
+(
+  function(a) {
+    var b = a;
+    return b;
+  }
+)(1);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(a){var b=a;return b})(1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function (a) {
+	var b = a;
+	return b;
+})(1);
+
 ```

@@ -24,7 +24,7 @@ Stylesheet[0,43]
 
 ```
 a {
-color: lch(56.29% 0.1 241);
+  color: lch(56.29% 0.1 241);
 }
 ```
 
@@ -32,4 +32,10 @@ color: lch(56.29% 0.1 241);
 
 ```
 a{color:#878787}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: lch(56.29% 0.1 241/*comment*/) }
 ```

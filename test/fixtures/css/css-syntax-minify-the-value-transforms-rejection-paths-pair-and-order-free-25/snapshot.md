@@ -22,13 +22,19 @@ Stylesheet[0,50]
 
 ```
 a {
-flex-grow: 1;
-flex-shrink: inherit;
-flex-basis: auto;
+  flex-grow: 1;
+  flex-shrink: inherit;
+  flex-basis: auto;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{flex-grow:1;flex-shrink:inherit;flex-basis:auto}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{flex-grow:1;flex-shrink:inherit;flex-basis:auto}

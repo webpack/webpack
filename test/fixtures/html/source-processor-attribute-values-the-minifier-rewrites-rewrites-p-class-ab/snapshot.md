@@ -7,7 +7,7 @@ attr[3,8|10,94|9,10|94,95]' open[0,96|1,2] text[96,97] end=97
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,97]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -25,11 +25,19 @@ warning[0,96]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p class='ab axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb abcb axxb abcb'>t</p>
+<p
+  class='ab axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb abcb axxb abcb'
+>t</p>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <p class="ab axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb abcb axxb">t
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p class='ab axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb abcb axxb abcb'>t
 ```

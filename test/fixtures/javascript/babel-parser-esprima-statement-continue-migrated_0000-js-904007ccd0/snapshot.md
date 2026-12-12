@@ -18,7 +18,7 @@ Program[0,27] sourceType="module"
 
 ```
 while (true) {
-continue;
+  continue;
 }
 ```
 
@@ -26,4 +26,11 @@ continue;
 
 ```
 while(true){continue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+while (true) { continue; }
+
 ```

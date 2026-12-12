@@ -33,13 +33,19 @@ Program[0,50] sourceType="module"
 
 ```
 function f(y) {
-var x;
-y ? x = function() {} : x = 2;
-return x;
+  var x;
+  y ? x = function() {} : x = 2;
+  return x;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(y){var x;y?x=function(){}:x=2;return x}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(y){var x;y?x=function(){}:x=2;return x}

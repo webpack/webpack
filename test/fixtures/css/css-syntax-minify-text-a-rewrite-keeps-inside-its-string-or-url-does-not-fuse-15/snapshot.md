@@ -25,15 +25,21 @@ Stylesheet[0,56]
 
 ```
 .a {
-&url(/*) {
-color: red;
-}
+  &url(/*) {
+    color: red;
+  }
 }.w {
-content: "*/}.x{color:red}.z{";
+  content: "*/}.x{color:red}.z{";
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{&url(/*){color:red}}.w{content:"*/}.x{color:red}.z{"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{&url(/*){color:red}}.w{content:"*/}.x{color:red}.z{"}

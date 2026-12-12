@@ -19,7 +19,7 @@ Stylesheet[0,21]
 
 ```
 a {
-font-family: ሀ;
+  font-family: ሀ;
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: ሀ;
 
 ```
 a{font-family:ሀ}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: ሀ; }
 ```

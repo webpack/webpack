@@ -28,7 +28,7 @@ Program[0,72] sourceType="module"
 
 ```
 done: while (true) {
-break done;
+  break done;
 }
 outer: inner: for (;;) break inner;
 ```
@@ -37,4 +37,14 @@ outer: inner: for (;;) break inner;
 
 ```
 done:while(true){break done}outer:inner:for(;;)break inner;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+done: while (true) {
+	break done;
+}
+outer: inner: for (;;) break inner;
+
 ```

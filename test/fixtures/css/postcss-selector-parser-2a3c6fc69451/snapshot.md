@@ -25,7 +25,7 @@ Stylesheet[0,30]
 
 ```
 [name="james"] > h1 {
-color: red;
+  color: red;
 }
 ```
 
@@ -33,4 +33,10 @@ color: red;
 
 ```
 [name=james]>h1{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[name="james"] > h1{color:red}
 ```

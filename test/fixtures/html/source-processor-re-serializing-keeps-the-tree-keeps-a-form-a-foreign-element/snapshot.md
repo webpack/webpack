@@ -7,7 +7,7 @@ open[0,6|1,5] open[6,11|7,10] open[11,17|12,16] end=17
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,17]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -26,4 +26,10 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[17,17]:expected-closing-
 
 ```
 <form><svg><form></form></svg></form>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<form><svg><form>
 ```

@@ -26,11 +26,18 @@ Program[0,29] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a: a.b = c.d} = {});
+({ a: a.b = c.d } = {});
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({a:a.b=c.d}={});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({ a: (a.b) = (c.d) } = {});
+
 ```

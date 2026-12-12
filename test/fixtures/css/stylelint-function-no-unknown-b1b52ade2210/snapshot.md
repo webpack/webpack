@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-position: running();
+  position: running();
 }
 ```
 
@@ -27,4 +27,10 @@ position: running();
 
 ```
 a{position:running()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { position: running(); }
 ```

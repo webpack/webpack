@@ -22,7 +22,7 @@ Stylesheet[0,27]
 
 ```
 a {
-font: 0/2 serif !important;
+  font: 0/2 serif !important;
 }
 ```
 
@@ -33,6 +33,12 @@ a{font:0/2 serif!important}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{font:0/2 serif!important}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font:0/2 serif!important}

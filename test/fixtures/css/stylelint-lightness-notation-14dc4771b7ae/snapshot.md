@@ -24,7 +24,7 @@ Stylesheet[0,32]
 
 ```
 a {
-color: oklab(0% -100% 0.4);
+  color: oklab(0% -100% 0.4);
 }
 ```
 
@@ -32,4 +32,10 @@ color: oklab(0% -100% 0.4);
 
 ```
 a{color:oklab(0% -100% .4)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: oklab(0% -100% 0.4) }
 ```

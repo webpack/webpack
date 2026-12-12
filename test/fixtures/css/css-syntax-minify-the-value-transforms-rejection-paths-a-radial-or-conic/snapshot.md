@@ -29,7 +29,7 @@ Stylesheet[0,56]
 
 ```
 a {
-background: conic-gradient(from 90deg at 50%,red,blue);
+  background: conic-gradient(from 90deg at 50%,red,blue);
 }
 ```
 
@@ -37,4 +37,10 @@ background: conic-gradient(from 90deg at 50%,red,blue);
 
 ```
 a{background:conic-gradient(from 90deg,red,blue)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:conic-gradient(from 90deg at 50%,red,blue)}
 ```

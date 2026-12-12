@@ -18,7 +18,7 @@ Stylesheet[0,11]
 
 ```
 a {
-p: 1DVMIN;
+  p: 1DVMIN;
 }
 ```
 
@@ -26,4 +26,10 @@ p: 1DVMIN;
 
 ```
 a{p:1dvmin}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1DVMIN}
 ```

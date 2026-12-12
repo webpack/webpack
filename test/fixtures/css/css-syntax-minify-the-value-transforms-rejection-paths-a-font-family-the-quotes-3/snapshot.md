@@ -20,7 +20,7 @@ Stylesheet[0,37]
 
 ```
 a {
-font-family: "Helvetica Neue",Arial;
+  font-family: "Helvetica Neue",Arial;
 }
 ```
 
@@ -28,4 +28,10 @@ font-family: "Helvetica Neue",Arial;
 
 ```
 a{font-family:Helvetica Neue,Arial}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:"Helvetica Neue",Arial}
 ```

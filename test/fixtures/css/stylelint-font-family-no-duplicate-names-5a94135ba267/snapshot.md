@@ -25,7 +25,7 @@ Stylesheet[0,67]
 
 ```
 a {
-fOnT-fAmIlY: '  Lucida Grande ', "Lucida Grande", sans-serif;
+  fOnT-fAmIlY: '  Lucida Grande ', "Lucida Grande", sans-serif;
 }
 ```
 
@@ -33,4 +33,10 @@ fOnT-fAmIlY: '  Lucida Grande ', "Lucida Grande", sans-serif;
 
 ```
 a{font-family:"  Lucida Grande ",Lucida Grande,sans-serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { fOnT-fAmIlY: '  Lucida Grande ', "Lucida Grande", sans-serif; }
 ```

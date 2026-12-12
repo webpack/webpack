@@ -30,9 +30,9 @@ Stylesheet[0,45]
 
 ```
 @supports selector(.a > .b) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ color: red;
 
 ```
 @supports selector(.a>.b){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector( .a  >  .b ){a{color:red}}
 ```

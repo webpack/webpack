@@ -20,7 +20,7 @@ Stylesheet[0,19]
 
 ```
 a {
-background: 0% 0%;
+  background: 0% 0%;
 }
 ```
 
@@ -28,4 +28,10 @@ background: 0% 0%;
 
 ```
 a{background:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:0% 0%}
 ```

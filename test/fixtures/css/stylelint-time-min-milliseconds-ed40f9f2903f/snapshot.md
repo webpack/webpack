@@ -19,7 +19,7 @@ Stylesheet[0,40]
 
 ```
 a {
--webkit-animation-duration: 0.15s;
+  -webkit-animation-duration: 0.15s;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-webkit-animation-duration:.15s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-animation-duration: 0.15s; }
 ```

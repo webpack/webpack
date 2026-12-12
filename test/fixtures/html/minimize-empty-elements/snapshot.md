@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,23] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,682]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,682] name="html" name[17,21] content[22,682] startTag[16,22]
     childNodes[0]: Element[23,135] name="head" name[24,28] content[29,135] startTag[23,29]
@@ -135,4 +135,34 @@ Document[0,0]
 
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+<title>Empty elements</title>
+<meta><link><base>
+<meta charset="utf-8"><link rel="preload" href="x.css">
+</head>
+<body>
+<div></div><p>kept: has text</p>
+<div id="mount"></div><div class="spacer"></div>
+<script src="x.js"></script>
+<canvas></canvas><slot></slot><template></template><textarea></textarea>
+<progress></progress><meter></meter><output></output><dialog></dialog>
+<table><tr><td></td><td>a</td></tr></table>
+<br><img src="x.png"><input>
+<svg></svg>
+<div><span></span></div>
+<div> </div>
+<style>.gone{}</style>
+<div style="color:"></div>
+<span id="k" style="color:"></span>
+<iframe srcdoc="<style>.nested{}</style>"></iframe>
+</body>
+</html>
+
 ```

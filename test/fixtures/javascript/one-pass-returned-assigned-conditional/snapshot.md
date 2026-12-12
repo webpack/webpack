@@ -155,27 +155,29 @@ Program[0,605] sourceType="module"
 
 ```
 function f(a, g, u, x) {
-return x = g(a) >= 0 ? 1 : 2, x;
+  return x = g(a) >= 0 ? 1 : 2, x;
 }
 function either(g, x) {
-return x = g() || 2, x;
+  return x = g() || 2, x;
 }
 function h(a, g, u, x) {
-if (u = g(a), u >= 0) x = 1; else x = 2;
-return x;
+  if (u = g(a), u >= 0) x = 1; else x = 2;
+  return x;
 }
 function folded(g, x, b) {
-return x((b = g() ? 1 : 2, [ b ]));
+  return x((b = g() ? 1 : 2, [b]));
 }
 function same(n) {
-return n;
+  return n;
 }
 function zero() {
-return 0;
+  return 0;
 }
-[ same, zero ].forEach(function(g) {
-console.log(f(1, g), either(g), h(1, g), folded(g, same));
-});
+[same, zero].forEach(
+  function(g) {
+    console.log(f(1, g), either(g), h(1, g), folded(g, same));
+  }
+);
 console.log(f(2, same), either(same), h(2, same), folded(same, same));
 ```
 
@@ -195,4 +197,36 @@ function f(a,g,u,x){return g(a)>=0?1:2}function either(g,x){return g()||2}functi
 
 ```
 function f(a,g,u,x){return g(a)>=0?1:2}function either(g,x){return g()||2}function h(a,g,u,x){return(u=g(a),u>=0)?1:2}function folded(g,x,b){return x([g()?1:2])}function same(n){return n}function zero(){return 0}[same,zero].forEach(function(g){console.log(f(1,g),either(g),h(1,g),folded(g,same))}),console.log(f(2,same),either(same),h(2,same),folded(same,same));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// `return x=v,x` returns `v` whole, though nothing reads the write.
+function f(a, g, u, x) {
+	return (x = g(a) >= 0 ? 1 : 2), x;
+}
+function either(g, x) {
+	return (x = g() || 2), x;
+}
+// `f` is what `h` prints as once.
+function h(a, g, u, x) {
+	if (((u = g(a)), u >= 0)) x = 1;
+	else x = 2;
+	return x;
+}
+function folded(g, x, b) {
+	return x(((b = g() ? 1 : 2), [b]));
+}
+function same(n) {
+	return n;
+}
+function zero() {
+	return 0;
+}
+[same, zero].forEach(function (g) {
+	console.log(f(1, g), either(g), h(1, g), folded(g, same));
+});
+console.log(f(2, same), either(same), h(2, same), folded(same, same));
+
 ```

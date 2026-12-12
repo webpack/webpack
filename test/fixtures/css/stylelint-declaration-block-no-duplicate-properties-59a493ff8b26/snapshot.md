@@ -29,13 +29,13 @@ Stylesheet[0,63]
 
 ```
 a {
-color: pink;
- {
-&:hover {
-color: orange;
-color: black;
-}
-}
+  color: pink;
+   {
+    &:hover {
+      color: orange;
+      color: black;
+    }
+  }
 }
 ```
 
@@ -43,4 +43,10 @@ color: black;
 
 ```
 a{color:pink;{&:hover{color:#000}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: pink; { &:hover { color: orange; color: black; } } }
 ```

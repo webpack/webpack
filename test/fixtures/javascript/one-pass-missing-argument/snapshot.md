@@ -74,18 +74,26 @@ Program[0,239] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(function(a) {
-return a === undefined;
-}());
-console.log(function(a, b) {
-return a == b;
-}(1));
-console.log(function(a, b) {
-return a + b;
-}(1));
-console.log(function(a) {
-return arguments.length + (a === void 0);
-}());
+console.log(
+  function(a) {
+    return a === undefined;
+  }()
+);
+console.log(
+  function(a, b) {
+    return a == b;
+  }(1)
+);
+console.log(
+  function(a, b) {
+    return a + b;
+  }(1)
+);
+console.log(
+  function(a) {
+    return arguments.length + (a === void 0);
+  }()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -110,4 +118,22 @@ console.log(!0),console.log(!1),console.log(function(b){return NaN}()),console.l
 
 ```
 console.log(function(a){return!0}()),console.log(function(b){return!1}()),console.log(function(b){return NaN}()),console.log(function(a){return arguments.length+(a===void 0)}());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(function (a) {
+	return a === undefined;
+}());
+console.log(function (a, b) {
+	return a == b;
+}(1));
+console.log(function (a, b) {
+	return a + b;
+}(1));
+console.log(function (a) {
+	return arguments.length + (a === void 0);
+}());
+
 ```

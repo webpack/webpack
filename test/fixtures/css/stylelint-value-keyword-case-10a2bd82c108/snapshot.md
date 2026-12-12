@@ -22,7 +22,7 @@ Stylesheet[0,29]
 
 ```
 a::before {
-display: BLOCK;
+  display: BLOCK;
 }
 ```
 
@@ -30,4 +30,10 @@ display: BLOCK;
 
 ```
 a:before{display:block}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { display: BLOCK; }
 ```

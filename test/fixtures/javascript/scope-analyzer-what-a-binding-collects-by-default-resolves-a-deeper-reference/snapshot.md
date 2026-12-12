@@ -30,11 +30,11 @@ Program[0,100] sourceType="module"
 
 ```
 function f() {
-function g() {
-let b = 0;
-return b + b;
-}
-return g;
+  function g() {
+    let b = 0;
+    return b + b;
+  }
+  return g;
 }
 ```
 
@@ -42,4 +42,18 @@ return g;
 
 ```
 function f(){function g(){let b=0;return b+b}return g}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+			function f() {
+				function g() {
+					let b = 0;
+					return b + b;
+				}
+				return g;
+			}
+		
 ```

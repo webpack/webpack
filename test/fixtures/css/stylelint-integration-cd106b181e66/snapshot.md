@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-top: var(--bar);
+  top: var(--bar);
 }
 ```
 
@@ -28,4 +28,10 @@ top: var(--bar);
 
 ```
 a{top:var(--bar)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: var(--bar); }
 ```

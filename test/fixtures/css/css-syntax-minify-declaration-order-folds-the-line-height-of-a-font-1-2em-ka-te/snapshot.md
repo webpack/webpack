@@ -28,8 +28,8 @@ Stylesheet[0,56]
 
 ```
 a {
-font: 1.2em KaTeX_Main,Times New Roman;
-line-height: 1.2;
+  font: 1.2em KaTeX_Main,Times New Roman;
+  line-height: 1.2;
 }
 ```
 
@@ -43,4 +43,10 @@ a{font:1.2em/1.2 KaTeX_Main,Times New Roman}
 
 ```
 a{font:1.2em/1.2 KaTeX_Main,Times New Roman}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:1.2em KaTeX_Main,Times New Roman;line-height:1.2}
 ```

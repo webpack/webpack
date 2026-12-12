@@ -25,7 +25,7 @@ Stylesheet[0,45]
 
 ```
 a {
-animation: 3s LINEAR 1s aNiMaTiOn-NaMe;
+  animation: 3s LINEAR 1s aNiMaTiOn-NaMe;
 }
 ```
 
@@ -33,4 +33,10 @@ animation: 3s LINEAR 1s aNiMaTiOn-NaMe;
 
 ```
 a{animation:3s LINEAR 1s aNiMaTiOn-NaMe}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: 3s LINEAR 1s aNiMaTiOn-NaMe; }
 ```

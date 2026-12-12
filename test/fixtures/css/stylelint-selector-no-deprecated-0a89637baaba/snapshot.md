@@ -21,6 +21,5 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-svg hkern, vkern {
-}
+svg hkern, vkern {}
 ```

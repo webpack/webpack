@@ -37,12 +37,15 @@ Document[0,344]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="overflow:visible">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  style="overflow:visible"
+>
   <svg style="overflow:hidden">
-    <line x2="100" y2="100" stroke="#000" />
+    <line x2="100" y2="100" stroke="#000"/>
   </svg>
   <svg style="overflow:visible">
-    <line x2="100" y2="100" stroke="#000" />
+    <line x2="100" y2="100" stroke="#000"/>
   </svg>
 </svg>
 ```
@@ -77,4 +80,19 @@ Document[0,344]
     <line x2="100" y2="100" stroke="#000"/>
   </svg>
 </svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="overflow:visible">
+  <svg style="overflow:hidden">
+    <line x2="100" y2="100" stroke="#000" />
+  </svg>
+  <svg style="overflow:visible">
+    <line x2="100" y2="100" stroke="#000" />
+  </svg>
+</svg>
+
 ```

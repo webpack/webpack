@@ -18,7 +18,7 @@ Stylesheet[0,24]
 
 ```
 a {
-font-family: system-ui;
+  font-family: system-ui;
 }
 ```
 
@@ -53,6 +53,12 @@ a{font-family:system-ui}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 56"]}}: code
+
+```
+a{font-family:system-ui}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-family:system-ui}

@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] open[21,31|22,30] warning[41,4
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,107]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[15,96] name="head" name[16,20] content[21,96] startTag[15,21]
@@ -41,4 +41,10 @@ warning[41,42]:incorrectly-closed-comment
 
 ```
 <!doctype html><head><noscript><!-- a --!><!----><link rel=a href=b></noscript><title>t</title></head><p>x
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><head><noscript><!-- a --!><!----><link rel=a href=b></noscript> <title>t</title></head><p>x
 ```

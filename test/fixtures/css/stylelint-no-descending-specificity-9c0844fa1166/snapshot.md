@@ -33,9 +33,9 @@ Stylesheet[0,59]
 
 ```
 a:not(.foo):hover {
-color: red;
+  color: red;
 }a::before {
-color: red;
+  color: red;
 }
 ```
 
@@ -43,4 +43,10 @@ color: red;
 
 ```
 a:not(.foo):hover{color:red}a:before{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not(.foo):hover { color: red; } a::before { color: red; }
 ```

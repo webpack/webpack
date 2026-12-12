@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 a {
-bac\212Aground: red;
+  bac\212Aground: red;
 }
 ```
 
@@ -32,4 +32,10 @@ a{bacKground:red}
 
 ```
 a{bacKground:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{bac\212Aground:red}
 ```

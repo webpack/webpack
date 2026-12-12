@@ -101,15 +101,15 @@ Program[0,346] sourceType="module"
 ```
 var log = [];
 function picked(flag) {
-if (flag ? 1 : 0) log.push("one");
-if (flag ? "" : "set") log.push("empty");
+  if (flag ? 1 : 0) log.push("one");
+  if (flag ? "" : "set") log.push("empty");
 }
 function looped(count) {
-while (count > 0 ? true : 0) count--;
-return count;
+  while (count > 0 ? true : 0) count--;
+  return count;
 }
 function called(flag) {
-if (flag ? log.push("ran") : 0) log.push("after");
+  if (flag ? log.push("ran") : 0) log.push("after");
 }
 picked(true);
 picked(0);
@@ -133,4 +133,26 @@ var log=[];function picked(flag){flag&&log.push("one"),!flag&&log.push("empty")}
 
 ```
 var log=[];function picked(o){o&&log.push("one"),!o&&log.push("empty")}function looped(o){for(;o>0;)o--;return o}function called(o){o&&log.push("ran")&&log.push("after")}picked(!0),picked(0),called(!0),console.log(looped(3),log);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function picked(flag) {
+	if (flag ? 1 : 0) log.push("one");
+	if (flag ? "" : "set") log.push("empty");
+}
+function looped(count) {
+	while (count > 0 ? true : 0) count--;
+	return count;
+}
+function called(flag) {
+	if (flag ? log.push("ran") : 0) log.push("after");
+}
+picked(true);
+picked(0);
+called(true);
+console.log(looped(3), log);
+
 ```

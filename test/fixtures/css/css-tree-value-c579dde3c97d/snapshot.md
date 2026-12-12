@@ -20,11 +20,17 @@ Stylesheet[0,21]
 
 ```
 a {
-p: expression(()());
+  p: expression(()());
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:expression(()())}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:expression(()())}

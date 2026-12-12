@@ -36,3 +36,11 @@ import * as foo from "foo";
 ```
 import D,{A,B as C}from"foo";import*as foo from"foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*1*/ import /*2*/ D /*3*/, /*4*/ { /*5*/ A /*6*/, /*7*/ B /*8*/ as /*9*/ C /*10*/ } /*11*/ from /*12*/ "foo";
+/*1*/ import /*2*/ * /*3*/ as /*4*/ foo /*5*/ from /*6*/ "foo";
+
+```

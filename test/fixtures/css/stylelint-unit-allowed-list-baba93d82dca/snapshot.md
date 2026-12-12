@@ -23,7 +23,7 @@ Stylesheet[0,32]
 
 ```
 a {
-border: 1rem solid purple;
+  border: 1rem solid purple;
 }
 ```
 
@@ -31,4 +31,10 @@ border: 1rem solid purple;
 
 ```
 a{border:1rem solid purple}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border: 1rem solid purple; }
 ```

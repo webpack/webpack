@@ -31,8 +31,8 @@ Program[0,91] sourceType="module"
 ```
 var foo = 5;
 label: while (true) {
-console.log(foo);
-break;
+  console.log(foo);
+  break;
 }
 ```
 
@@ -40,4 +40,17 @@ break;
 
 ```
 var foo=5;label:while(true){console.log(foo);break}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				var foo = 5;
+
+				label: while (true) {
+				  console.log(foo);
+				  break;
+				}
+			
 ```

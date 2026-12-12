@@ -23,3 +23,10 @@ Root[0,50]
 ```
 See <https://example.com> and <user@example.com>.
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+See <https://example.com> and <user@example.com>.
+
+```

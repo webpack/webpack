@@ -22,7 +22,7 @@ Stylesheet[0,22]
 
 ```
 a {
-translate: 1px 2px 0;
+  translate: 1px 2px 0;
 }
 ```
 
@@ -30,4 +30,10 @@ translate: 1px 2px 0;
 
 ```
 a{translate:1px 2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{translate:1px 2px 0}
 ```

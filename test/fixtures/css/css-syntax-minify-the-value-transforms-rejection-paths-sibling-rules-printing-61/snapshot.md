@@ -23,13 +23,19 @@ Stylesheet[0,30]
 
 ```
 a {
-color: #fff;
+  color: #fff;
 }a {
-color: var(--x);
+  color: var(--x);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:#fff}a{color:var(--x)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:#fff}a{color:var(--x)}

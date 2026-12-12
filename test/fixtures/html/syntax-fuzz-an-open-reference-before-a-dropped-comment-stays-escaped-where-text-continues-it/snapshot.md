@@ -7,7 +7,7 @@ open[0,3|1,2] text[3,7] warning[7,9]:incorrectly-opened-comment comment[7,10|9,9
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,123]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -67,4 +67,10 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[7,9]:incorrectly-opened-
 
 ```
 <p>a&amp;amp;<p>a&amp;#1<p>a&amp;#xa<p>a&amp;#1<p>a&amp;#x1<p>&amp;#1<p>a&amp;amp;<p>&amp;CounterClockwiseContourIntegral;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>a&am<!>p;<p>a&#<!>1<p>a&#x<!>a<p>a&<!>#1<p>a&#<!>x1<p>&<!>#<!>1<p>a&am<!>p<!>;<p>&<!>Counter<!>ClockwiseContourIntegral;
 ```

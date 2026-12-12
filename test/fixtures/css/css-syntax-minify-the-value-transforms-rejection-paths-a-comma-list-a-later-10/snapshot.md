@@ -22,12 +22,18 @@ Stylesheet[0,79]
 
 ```
 a {
-transition-timing-function: ease;
-transition-timing-function: ease,-webkit-ease;
+  transition-timing-function: ease;
+  transition-timing-function: ease,-webkit-ease;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transition-timing-function:ease;transition-timing-function:ease,-webkit-ease}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transition-timing-function:ease;transition-timing-function:ease,-webkit-ease}

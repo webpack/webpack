@@ -29,11 +29,17 @@ Stylesheet[0,44]
 
 ```
 a {
-transition: opacity 1s ease,,color 2s ease;
+  transition: opacity 1s ease,,color 2s ease;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transition:opacity 1s ease,,color 2s ease}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transition:opacity 1s ease,,color 2s ease}

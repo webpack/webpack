@@ -31,11 +31,13 @@ Program[0,64] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var C = class extends B {};
-var B = class {};
-g();
-})();
+(
+  function() {
+    var C = class extends B {};
+    var B = class {};
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -48,4 +50,10 @@ g();
 
 ```
 !function(){(class extends B{});var B=class{};g()}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var C = class extends B{}; var B = class {}; g()})()
 ```

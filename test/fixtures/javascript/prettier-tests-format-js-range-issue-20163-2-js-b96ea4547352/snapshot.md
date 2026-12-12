@@ -27,3 +27,10 @@ for (var x in obj) {}
 ```
 for(var x in obj){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var x in obj) {}
+
+```

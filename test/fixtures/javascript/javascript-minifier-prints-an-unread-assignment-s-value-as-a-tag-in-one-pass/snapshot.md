@@ -169,44 +169,52 @@ Program[0,679] sourceType="module"
 
 ```
 function a() {
-var t;
-return (t = 2)`x`;
+  var t;
+  return (t = 2)`x`;
 }
 function b() {
-var t;
-return (t = 1.5)`x`;
+  var t;
+  return (t = 1.5)`x`;
 }
 function c() {
-var t;
-return (t = "s")`x`;
+  var t;
+  return (t = "s")`x`;
 }
 function d() {
-var t;
-return (t = [])`x`;
+  var t;
+  return (t = [])`x`;
 }
 function e() {
-var t;
-g((t = .5)`x`);
+  var t;
+  g((t = .5)`x`);
 }
 function g() {}
 function h() {
-var t;
-return (t = -2)`x`;
+  var t;
+  return (t = -2)`x`;
 }
 function k(o) {
-var t;
-return (t = o.f)`x`;
+  var t;
+  return (t = o.f)`x`;
 }
-[ a, b, c, d, e, h ].forEach(function(f) {
-try {
-f();
-} catch (err) {
-console.log(f.name, err.constructor.name);
-}
-});
-console.log(k({f: function() {
-return this === undefined || this === globalThis;
-}}));
+[a, b, c, d, e, h].forEach(
+  function(f) {
+    try {
+      f();
+    } catch (err) {
+      console.log(f.name, err.constructor.name);
+    }
+  }
+);
+console.log(
+  k(
+    {
+      f: function() {
+        return this === undefined || this === globalThis;
+      }
+    }
+  )
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -219,4 +227,28 @@ function a(){var t;return(t=2)`x`}function b(){var t;return(t=1.5)`x`}function c
 
 ```
 function a(){return 2`x`}function b(){return 1.5`x`}function c(){return"s"`x`}function d(){return[]`x`}function e(){g(.5`x`)}function g(){}function h(){return(-2)`x`}function k(o){return(0,o.f)`x`}[a,b,c,d,e,h].forEach(function(f){try{f()}catch(err){console.log(f.name,err.constructor.name)}}),console.log(k({f:function(){return this===void 0||this===globalThis}}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() { var t; return (t = 2)`x`; }
+function b() { var t; return (t = 1.5)`x`; }
+function c() { var t; return (t = "s")`x`; }
+function d() { var t; return (t = [])`x`; }
+function e() { var t; g((t = 0.5)`x`); }
+function g() {}
+// A negative number stays wrapped: `-2` is no tag of its own.
+function h() { var t; return (t = -2)`x`; }
+// A member prints as `(0,t.f)`: bare, its object would be the tag's `this`.
+function k(o) { var t; return (t = o.f)`x`; }
+[a, b, c, d, e, h].forEach(function (f) {
+	try {
+		f();
+	} catch (err) {
+		console.log(f.name, err.constructor.name);
+	}
+});
+console.log(k({ f: function () { return this === undefined || this === globalThis; } }));
+
 ```

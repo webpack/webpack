@@ -20,12 +20,18 @@ Stylesheet[0,31]
 
 ```
 a {
-margin: 1px;
-margin-top: "a  b";
+  margin: 1px;
+  margin-top: "a  b";
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{margin:1px;margin-top:"a  b"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{margin:1px;margin-top:"a  b"}

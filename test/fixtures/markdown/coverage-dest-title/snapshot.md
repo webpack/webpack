@@ -24,3 +24,12 @@ Root[0,49]
 
 [y](/url "t\\"i'tle")
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[x](<https://ex.com/a b>)
+
+[y](/url "t\\"i'tle")
+
+```

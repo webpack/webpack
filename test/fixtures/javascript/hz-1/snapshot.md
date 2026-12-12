@@ -38,15 +38,17 @@ Program[0,135] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-switch (1) {
-case 0:
-var a = true;
-break;
-default:
-if (typeof a === "undefined") console.log(1);
-}
-})();
+(
+  function() {
+    switch (1) {
+      case 0:
+      var a = true;
+      break;
+      default:
+      if (typeof a === "undefined") console.log(1);
+    }
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -59,4 +61,19 @@ if (typeof a === "undefined") console.log(1);
 
 ```
 console.log(1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	switch (1) {
+		case 0:
+			var a = true;
+			break;
+		default:
+			if (typeof a === "undefined") console.log(1);
+	}
+})();
+
 ```

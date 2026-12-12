@@ -18,7 +18,7 @@ Stylesheet[0,27]
 
 ```
 a {
-line-height: 1.4210526316;
+  line-height: 1.4210526316;
 }
 ```
 
@@ -26,4 +26,10 @@ line-height: 1.4210526316;
 
 ```
 a{line-height:1.421052632}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{line-height:1.4210526316}
 ```

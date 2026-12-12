@@ -38,10 +38,11 @@ Program[0,78] sourceType="module"
 
 ```
 var g = globalThis;
-g.RegExp = function() {
-console.log("r");
-return [ "z" ];
-};
+g.RegExp =
+  function() {
+    console.log("r");
+    return ["z"];
+  };
 RegExp("x");
 ```
 
@@ -55,4 +56,10 @@ var g=globalThis;g.RegExp=function(){console.log("r");return["z"]};RegExp("x");
 
 ```
 var g=globalThis;g.RegExp=function(){console.log("r");return["z"]},RegExp("x");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var g=globalThis;g.RegExp=function(){console.log("r");return["z"]};RegExp("x")
 ```

@@ -27,7 +27,7 @@ error[10,11]:eof-in-escape
 
 ```
 a {
---v: (x y�);
+  --v: (x y�);
 }
 ```
 
@@ -35,4 +35,10 @@ a {
 
 ```
 a{--v:(x y�)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--v:(x y\
 ```

@@ -25,7 +25,7 @@ Stylesheet[0,33]
 
 ```
 a {
-margin: min(calc(50px * 2));
+  margin: min(calc(50px * 2));
 }
 ```
 
@@ -33,4 +33,10 @@ margin: min(calc(50px * 2));
 
 ```
 a{margin:100px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: min(calc(50px * 2)) }
 ```

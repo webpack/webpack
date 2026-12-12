@@ -29,9 +29,9 @@ Stylesheet[0,116]
 
 ```
 .a {
-background: red url("data:image/svg+xml,<svg></svg>");
+  background: red url("data:image/svg+xml,<svg></svg>");
 }.b {
-background: no-repeat url(data:image/svg+xml,<svg></svg>);
+  background: no-repeat url(data:image/svg+xml,<svg></svg>);
 }
 ```
 
@@ -47,4 +47,10 @@ background: no-repeat url(data:image/svg+xml,<svg></svg>);
 .a{background:red url(data:image/svg+xml,<svg/>)}.b{background:no-repeat url(data:image/svg+xml,<svg/>)}
 ── map
 {"version":3,"file":"index.css","sources":["index.css"],"sourcesContent":[".a{background:red url(\"data:image/svg+xml,<svg></svg>\")}.b{background:no-repeat url(data:image/svg+xml,<svg></svg>)}"],"names":[],"mappings":"AAAA,iDAAwD"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:red url("data:image/svg+xml,<svg></svg>")}.b{background:no-repeat url(data:image/svg+xml,<svg></svg>)}
 ```

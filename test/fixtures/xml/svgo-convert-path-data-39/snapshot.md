@@ -24,7 +24,10 @@ Document[0,163]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-    <path d="M 10 50 h 10 v 0" stroke="#00f" stroke-linecap="round" stroke-linejoin="round" />
+    <path
+  d="M 10 50 h 10 v 0" stroke="#00f" stroke-linecap="round"
+  stroke-linejoin="round"
+/>
 </svg>
 ```
 
@@ -40,4 +43,13 @@ Document[0,163]
 
 ```
 <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 50h10v0" stroke="#00f" stroke-linecap="round" stroke-linejoin="round"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+    <path d="M 10 50 h 10 v 0" stroke="#00f" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
+
 ```

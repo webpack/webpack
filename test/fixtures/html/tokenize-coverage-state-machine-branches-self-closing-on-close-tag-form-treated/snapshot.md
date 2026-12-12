@@ -7,7 +7,7 @@ open[0,3|1,2] warning[3,8]:end-tag-with-trailing-solidus close[3,8|5,6] end=8
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,8]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -24,4 +24,10 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[3,8]:end-tag-with-traili
 
 ```
 <a></a>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<a></a/>
 ```

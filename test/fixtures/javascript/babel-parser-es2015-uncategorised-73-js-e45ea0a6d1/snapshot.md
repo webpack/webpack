@@ -26,3 +26,9 @@ export var document = {};
 ```
 export var document={};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export var document = { }
+```

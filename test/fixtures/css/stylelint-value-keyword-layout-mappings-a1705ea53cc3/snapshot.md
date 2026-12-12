@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-text-align: start;
+  text-align: start;
 }
 ```
 
@@ -27,4 +27,10 @@ text-align: start;
 
 ```
 a{text-align:start}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-align: start; }
 ```

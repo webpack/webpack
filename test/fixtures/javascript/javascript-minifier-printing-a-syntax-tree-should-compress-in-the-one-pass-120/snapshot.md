@@ -39,8 +39,8 @@ Program[0,59] sourceType="module"
 
 ```
 function f() {
-let a = g(), b = h(a), c = i(b), d;
-j(c, d);
+  let a = g(), b = h(a), c = i(b), d;
+  j(c, d);
 }
 ```
 
@@ -54,4 +54,10 @@ function f(){let a=g(),b=h(a),c=i(b),d;j(c,d)}
 
 ```
 function f(){j(i(h(g())),void 0)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ let a = g(), b = h(a), c = i(b), d; j(c, d) }
 ```

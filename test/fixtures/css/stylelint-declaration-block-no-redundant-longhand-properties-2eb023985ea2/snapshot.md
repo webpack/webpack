@@ -27,9 +27,9 @@ Stylesheet[0,112]
 
 ```
 a {
-grid-template-columns: auto;
-grid-template-rows: repeat(3, 1fr);
-grid-template-areas: "left center right";
+  grid-template-columns: auto;
+  grid-template-rows: repeat(3, 1fr);
+  grid-template-areas: "left center right";
 }
 ```
 
@@ -37,4 +37,10 @@ grid-template-areas: "left center right";
 
 ```
 a{grid-template-columns:auto;grid-template-rows:repeat(3,1fr);grid-template-areas:"left center right"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-template-columns: auto; grid-template-rows: repeat(3, 1fr); grid-template-areas: "left center right"; }
 ```

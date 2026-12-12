@@ -23,7 +23,7 @@ Stylesheet[0,37]
 
 ```
 a {
-transition: margin-left 0 ease;
+  transition: margin-left 0 ease;
 }
 ```
 
@@ -31,4 +31,10 @@ transition: margin-left 0 ease;
 
 ```
 a{transition:margin-left 0 ease}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: margin-left 0 ease; }
 ```

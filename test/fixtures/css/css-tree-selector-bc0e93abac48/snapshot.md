@@ -25,7 +25,7 @@ Stylesheet[0,34]
 
 ```
 :host-context(.a.b) {
-color: red;
+  color: red;
 }
 ```
 
@@ -33,4 +33,10 @@ color: red;
 
 ```
 :host-context(.a.b){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:host-context(  .a.b  ){color:red}
 ```

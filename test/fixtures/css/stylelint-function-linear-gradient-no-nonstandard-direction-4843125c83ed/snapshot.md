@@ -22,7 +22,7 @@ Stylesheet[0,50]
 
 ```
 .foo {
-background: linear-gradient(var(--stop));
+  background: linear-gradient(var(--stop));
 }
 ```
 
@@ -30,4 +30,10 @@ background: linear-gradient(var(--stop));
 
 ```
 .foo{background:linear-gradient(var(--stop))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { background: linear-gradient(var(--stop)); }
 ```

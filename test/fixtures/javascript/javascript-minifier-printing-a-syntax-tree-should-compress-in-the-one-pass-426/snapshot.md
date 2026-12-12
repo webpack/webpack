@@ -27,10 +27,10 @@ Program[0,40] sourceType="module"
 
 ```
 function f() {
-l: while (a) {
-x();
-continue l;
-}
+  l: while (a) {
+    x();
+    continue l;
+  }
 }
 ```
 
@@ -44,4 +44,10 @@ function f(){l:while(a){x();continue l}}
 
 ```
 function f(){for(;a;)x()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){l:while(a){x();continue l}}
 ```

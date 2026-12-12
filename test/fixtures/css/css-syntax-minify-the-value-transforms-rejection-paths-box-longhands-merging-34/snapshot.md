@@ -24,8 +24,8 @@ Stylesheet[0,65]
 
 ```
 a {
-transition: opacity .2s ease-in;
-transition-timing-function: ease;
+  transition: opacity .2s ease-in;
+  transition-timing-function: ease;
 }
 ```
 
@@ -33,4 +33,10 @@ transition-timing-function: ease;
 
 ```
 a{transition:opacity.2s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:opacity .2s ease-in;transition-timing-function:ease}
 ```

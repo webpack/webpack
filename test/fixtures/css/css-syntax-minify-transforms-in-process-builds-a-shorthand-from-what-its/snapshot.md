@@ -24,10 +24,10 @@ Stylesheet[0,42]
 
 ```
 a {
-top: auto;
-right: 0em;
-bottom: 0em;
-left: auto;
+  top: auto;
+  right: 0em;
+  bottom: 0em;
+  left: auto;
 }
 ```
 
@@ -35,4 +35,10 @@ left: auto;
 
 ```
 a{inset:auto 0 0 auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{top:auto;right:0em;bottom:0em;left:auto}
 ```

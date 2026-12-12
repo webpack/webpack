@@ -19,7 +19,7 @@ Program[0,12] sourceType="module"
 
 ```
 if (a) {
-b;
+  b;
 }
 ```
 
@@ -27,4 +27,10 @@ b;
 
 ```
 if(a){b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) { b }
 ```

@@ -397,89 +397,89 @@ Program[0,887] sourceType="module"
 
 ```
 function z() {
-const a = [ 1, 2 ];
-f(a[0]);
-f(delete a[0]);
+  const a = [1, 2];
+  f(a[0]);
+  f(delete a[0]);
 }
 function z2() {
-const a = [ 1, 2 ];
-f(a[0]);
-({x: a[1]} = {});
+  const a = [1, 2];
+  f(a[0]);
+  ({ x: a[1] } = {});
 }
 function z3() {
-const a = [ 1, 2 ];
-for (a[0] of b) ;
+  const a = [1, 2];
+  for (a[0] of b) ;
 }
 function z4() {
-const a = [ 1, 2 ];
-f(a?.[0], a[1]);
+  const a = [1, 2];
+  f(a?.[0], a[1]);
 }
 function z5() {
-const a = [ 1, 2 ];
-f(a[0], a[2]);
+  const a = [1, 2];
+  f(a[0], a[2]);
 }
 function z6() {
-const a = [ 1, 2 ];
-f(a[0], a["0"]);
+  const a = [1, 2];
+  f(a[0], a["0"]);
 }
 function z7() {
-const a = [ 1, 2 ];
-f(a[0], a[.5]);
+  const a = [1, 2];
+  f(a[0], a[.5]);
 }
 function z8() {
-const a = [ 1, 2 ];
-f(a[0], a[1]`x`);
+  const a = [1, 2];
+  f(a[0], a[1]`x`);
 }
 function z9() {
-const a = [ 1, 2 ];
-f(a[0], new a[1]);
+  const a = [1, 2];
+  f(a[0], new a[1]);
 }
 function y2() {
-const a = [ 1, 2 ];
-f(a[0]);
-[a[1]] = b;
+  const a = [1, 2];
+  f(a[0]);
+  [a[1]] = b;
 }
 function y3() {
-const a = [ 1, 2 ];
-f(a[0]);
-a[1]++;
+  const a = [1, 2];
+  f(a[0]);
+  a[1]++;
 }
 function y5() {
-const a = [ 1, 2 ];
-f(a[0], a[1]());
+  const a = [1, 2];
+  f(a[0], a[1]());
 }
 function y6() {
-const a = [ 1, x ];
-f(a[0], a[1]);
+  const a = [1, x];
+  f(a[0], a[1]);
 }
 function y7() {
-const a = [ 1, -1 ];
-f(a[0], a[1]);
+  const a = [1, -1];
+  f(a[0], a[1]);
 }
 function y8() {
-const a = [];
-f(a[0], a[1]);
+  const a = [];
+  f(a[0], a[1]);
 }
 function y9() {
-const a = [ 1, , 2 ];
-f(a[0], a[1]);
+  const a = [1, , 2];
+  f(a[0], a[1]);
 }
 function w1() {
-const a = [ 1, 2 ];
-f(a[-1], a[0]);
+  const a = [1, 2];
+  f(a[-1], a[0]);
 }
 function w2() {
-const a = [ 1, 2 ];
-f(a[0], a.length);
+  const a = [1, 2];
+  f(a[0], a.length);
 }
 function w4() {
-const a = [ 1, 2 ];
-f(a[0], a[i]);
+  const a = [1, 2];
+  f(a[0], a[i]);
 }
 function w5() {
-const a = [ 1, 2 ];
-f(a[0]);
-a[0] = 1;
+  const a = [1, 2];
+  f(a[0]);
+  a[0] = 1;
 }
 ```
 
@@ -493,4 +493,10 @@ function z(){const a=[1,2];f(a[0]);f(delete a[0])}function z2(){const a=[1,2];f(
 
 ```
 function z(){let n=[1,2];f(n[0]),f(delete n[0])}function z2(){let n=[1,2];f(n[0]),({x:n[1]}={})}function z3(){let n=[1,2];for(n[0]of b);}function z4(){f(1,2)}function z5(){let n=[1,2];f(n[0],n[2])}function z6(){let n=[1,2];f(n[0],n[0])}function z7(){let n=[1,2];f(n[0],n[.5])}function z8(){let n=[1,2];f(n[0],n[1]`x`)}function z9(){let n=[1,2];f(n[0],new n[1])}function y2(){let n=[1,2];f(n[0]),[n[1]]=b}function y3(){let n=[1,2];f(n[0]),n[1]++}function y5(){let n=[1,2];f(n[0],n[1]())}function y6(){let n=[1,x];f(n[0],n[1])}function y7(){f(1,-1)}function y8(){let n=[];f(n[0],n[1])}function y9(){let n=[1,,2];f(n[0],n[1])}function w1(){let n=[1,2];f(n[-1],n[0])}function w2(){f(1,2)}function w4(){let n=[1,2];f(n[0],n[i])}function w5(){let n=[1,2];f(n[0]),n[0]=1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function z(){const a=[1,2];f(a[0]);f(delete a[0])} function z2(){const a=[1,2];f(a[0]);({x:a[1]}={})} function z3(){const a=[1,2];for(a[0] of b);} function z4(){const a=[1,2];f(a?.[0],a[1])} function z5(){const a=[1,2];f(a[0],a[2])} function z6(){const a=[1,2];f(a[0],a["0"])} function z7(){const a=[1,2];f(a[0],a[0.5])} function z8(){const a=[1,2];f(a[0],a[1]`x`)} function z9(){const a=[1,2];f(a[0],new a[1])} function y2(){const a=[1,2];f(a[0]);[a[1]]=b} function y3(){const a=[1,2];f(a[0]);a[1]++} function y5(){const a=[1,2];f(a[0],a[1]())} function y6(){const a=[1,x];f(a[0],a[1])} function y7(){const a=[1,-1];f(a[0],a[1])} function y8(){const a=[];f(a[0],a[1])} function y9(){const a=[1,,2];f(a[0],a[1])} function w1(){const a=[1,2];f(a[-1],a[0])} function w2(){const a=[1,2];f(a[0],a.length)} function w4(){const a=[1,2];f(a[0],a[i])} function w5(){const a=[1,2];f(a[0]);a[0]=1}
 ```

@@ -22,9 +22,9 @@ Stylesheet[0,63]
 
 ```
 a {
-flex-wrap: wrap;
--webkit-flex-direction: row;
-flex-direction: row;
+  flex-wrap: wrap;
+  -webkit-flex-direction: row;
+  flex-direction: row;
 }
 ```
 
@@ -38,4 +38,10 @@ a{flex-wrap:wrap;-webkit-flex-direction:row;flex-direction:row}
 
 ```
 a{-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-flex-direction:row;flex-direction:row}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-wrap:wrap;-webkit-flex-direction:row;flex-direction:row}
 ```

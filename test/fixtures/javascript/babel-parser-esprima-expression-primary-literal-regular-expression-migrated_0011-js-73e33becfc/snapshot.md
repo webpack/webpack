@@ -25,3 +25,9 @@ var x = /foo\/bar/;
 ```
 var x=/foo\/bar/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = /foo\/bar/
+```

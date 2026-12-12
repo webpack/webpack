@@ -23,6 +23,11 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (height <= 50em) {
-}
+@media (height <= 50em) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (height <= 50em) { }
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-container-name: initial;
+  container-name: initial;
 }
 ```
 
@@ -27,4 +27,10 @@ container-name: initial;
 
 ```
 a{container-name:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { container-name: initial; }
 ```

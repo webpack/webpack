@@ -27,9 +27,9 @@ Stylesheet[0,42]
 
 ```
 @keyframes k {
-:is(from,to),from {
-opacity: 0;
-}
+  :is(from,to),from {
+    opacity: 0;
+  }
 }
 ```
 
@@ -37,4 +37,10 @@ opacity: 0;
 
 ```
 @keyframes k{:is(from,to),0%{opacity:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{:is(from,to),from{opacity:0}}
 ```

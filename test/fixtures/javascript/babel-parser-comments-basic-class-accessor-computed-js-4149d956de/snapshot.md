@@ -35,19 +35,34 @@ Program[0,216] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-set [f](a) {}
-});
-(class {
-get [f]() {}
-});
-(class {
-get [f]() {}
-});
+(
+  class {
+    set [f](a) {}
+  }
+);
+(
+  class {
+    get [f]() {}
+  }
+);
+(
+  class {
+    get [f]() {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (class{set[f](a){}});(class{get[f](){}});(class{get[f](){}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(class { /* 1 */ set /* 2 */ [ /* 3 */f/* 4 */] /* 5 */ (/* 6 */ a /* 7 */, /* 8 */) /* 9 */ {} });
+(class { /* 1 */ get /* 2 */ [ /* 3 */f/* 4 */] /* 5 */ (/* 6 */) /* 7 */ {} });
+(class { get /* 1 */ [f] () {} });
+
 ```

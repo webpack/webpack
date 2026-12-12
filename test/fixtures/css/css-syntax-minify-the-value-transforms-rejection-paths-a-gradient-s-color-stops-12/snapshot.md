@@ -25,11 +25,17 @@ Stylesheet[0,53]
 
 ```
 a {
-background: -webkit-linear-gradient(red 0%,red 50%);
+  background: -webkit-linear-gradient(red 0%,red 50%);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background:-webkit-linear-gradient(red 0%,red 50%)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:-webkit-linear-gradient(red 0%,red 50%)}

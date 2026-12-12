@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-object-position: left top;
+  object-position: left top;
 }
 ```
 
@@ -28,4 +28,10 @@ object-position: left top;
 
 ```
 a{object-position:0%0%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{object-position:left top}
 ```

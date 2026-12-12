@@ -22,9 +22,9 @@ Stylesheet[0,91]
 
 ```
 a {
-corner-end-start-shape: scoop;
-corner-start-start-shape: bevel;
-corner-start-end-shape: notch;
+  corner-end-start-shape: scoop;
+  corner-start-start-shape: bevel;
+  corner-start-end-shape: notch;
 }
 ```
 
@@ -32,4 +32,10 @@ corner-start-end-shape: notch;
 
 ```
 a{corner-end-start-shape:scoop;corner-block-start-shape:bevel notch}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{corner-end-start-shape:scoop;corner-start-start-shape:bevel;corner-start-end-shape:notch}
 ```

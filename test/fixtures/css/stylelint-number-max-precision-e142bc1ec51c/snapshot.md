@@ -21,7 +21,7 @@ Stylesheet[0,31]
 
 ```
 a {
-myprop: 6.123px 3.1234px;
+  myprop: 6.123px 3.1234px;
 }
 ```
 
@@ -29,4 +29,10 @@ myprop: 6.123px 3.1234px;
 
 ```
 a{myprop:6.123px 3.1234px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { myprop: 6.123px 3.1234px; }
 ```

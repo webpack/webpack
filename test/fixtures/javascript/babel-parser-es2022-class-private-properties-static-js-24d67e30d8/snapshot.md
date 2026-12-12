@@ -22,8 +22,8 @@ Program[0,42] sourceType="module"
 
 ```
 class A {
-static #x;
-static #y=1;
+  static #x;
+  static #y=1;
 }
 ```
 
@@ -31,4 +31,14 @@ static #y=1;
 
 ```
 class A{static#x;static#y=1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  static #x;
+  static #y = 1;
+}
+
 ```

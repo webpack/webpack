@@ -26,11 +26,31 @@ Program[0,324] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-fn(bifornCringerMoshedPerplexSawder, askTrovenaBeenaDependsRowans, glimseGlyphsHazardNoopsTieTie === averredBathersBoxroomBuggyNurl && anodyneCondosMalateOverateRetinol ? annularCooeedSplicesWalksWayWay : kochabCooieGameOnOboleUnweave);
+fn(
+  bifornCringerMoshedPerplexSawder,
+  askTrovenaBeenaDependsRowans,
+  glimseGlyphsHazardNoopsTieTie === averredBathersBoxroomBuggyNurl &&
+    anodyneCondosMalateOverateRetinol ? annularCooeedSplicesWalksWayWay : kochabCooieGameOnOboleUnweave
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 fn(bifornCringerMoshedPerplexSawder,askTrovenaBeenaDependsRowans,glimseGlyphsHazardNoopsTieTie===averredBathersBoxroomBuggyNurl&&anodyneCondosMalateOverateRetinol?annularCooeedSplicesWalksWayWay:kochabCooieGameOnOboleUnweave);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+fn(
+  bifornCringerMoshedPerplexSawder,
+  askTrovenaBeenaDependsRowans,
+  glimseGlyphsHazardNoopsTieTie === averredBathersBoxroomBuggyNurl &&
+    anodyneCondosMalateOverateRetinol
+      ? annularCooeedSplicesWalksWayWay
+      : kochabCooieGameOnOboleUnweave
+);
+// TODO(rattrayalex): try to indent consequent/alternate here.
+
 ```

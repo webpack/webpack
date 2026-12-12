@@ -21,7 +21,7 @@ Stylesheet[0,19]
 
 ```
 a::hover {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,6 +32,12 @@ a::hover{color:red}
 ```
 
 ## prints {"mode":"minify","pseudoClasses":{"focus-visible":"focus-visible","hover":"hovered"}}: code
+
+```
+a::hover{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a::hover{color:red}

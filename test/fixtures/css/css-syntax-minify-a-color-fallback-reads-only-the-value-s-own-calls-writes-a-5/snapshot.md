@@ -31,8 +31,8 @@ Stylesheet[0,87]
 
 ```
 .a {
-color: color-mix(in srgb,red,blue);
-background: url(x color-mix(in srgb,red,blue) "a");
+  color: color-mix(in srgb,red,blue);
+  background: url(x color-mix(in srgb,red,blue) "a");
 }
 ```
 
@@ -40,4 +40,10 @@ background: url(x color-mix(in srgb,red,blue) "a");
 
 ```
 .a{color:color(srgb .5 0 .5);background:url(x color-mix(in srgb,red,blue)"a")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:color-mix(in srgb,red,blue);background:url(x color-mix(in srgb,red,blue) "a")}
 ```

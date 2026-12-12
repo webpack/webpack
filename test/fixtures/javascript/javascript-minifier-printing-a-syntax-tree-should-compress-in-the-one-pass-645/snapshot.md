@@ -33,7 +33,7 @@ Program[0,48] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ "ab".padStart(3), Math.sign(-2), "x".repeat(2) ];
+x = ["ab".padStart(3), Math.sign(-2), "x".repeat(2)];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -64,4 +64,10 @@ x=["ab".padStart(3),Math.sign(-2),"x".repeat(2)];
 
 ```
 x=["ab".padStart(3),Math.sign(-2),"x".repeat(2)];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=["ab".padStart(3),Math.sign(-2),"x".repeat(2)]
 ```

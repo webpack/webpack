@@ -20,8 +20,8 @@ Stylesheet[0,28]
 
 ```
 a {
-margin: 1px;
-margin-top: 2px;
+  margin: 1px;
+  margin-top: 2px;
 }
 ```
 
@@ -32,6 +32,12 @@ a{margin:2px 1px 1px}
 ```
 
 ## prints {"mode":"minify","transforms":{"mergeLonghands":false}}: code
+
+```
+a{margin:1px;margin-top:2px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{margin:1px;margin-top:2px}

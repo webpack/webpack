@@ -22,7 +22,7 @@ Stylesheet[0,27]
 
 ```
 a {
-transition: 2s 1s opacity;
+  transition: 2s 1s opacity;
 }
 ```
 
@@ -30,4 +30,10 @@ transition: 2s 1s opacity;
 
 ```
 a{transition:opacity 2s 1s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:2s 1s opacity}
 ```

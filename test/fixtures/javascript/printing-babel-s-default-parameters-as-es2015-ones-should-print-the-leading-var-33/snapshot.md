@@ -38,12 +38,18 @@ Program[0,75] sourceType="module"
 
 ```
 function f(a) {
-var b = arguments.length > 1 && a !== void 0 ? arguments[1] : 5;
-return b;
+  var b = arguments.length > 1 && a !== void 0 ? arguments[1] : 5;
+  return b;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(a){var b=arguments.length>1&&a!==void 0?arguments[1]:5;return b}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(a){var b=arguments.length>1&&a!==void 0?arguments[1]:5;return b}

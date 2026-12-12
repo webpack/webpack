@@ -75,20 +75,26 @@ Program[0,174] sourceType="module"
 
 ```
 function f(x) {
-return (x != null ? x.m : void 0)();
+  return (x != null ? x.m : void 0)();
 }
 function g(x) {
-return delete (x != null ? x.m : void 0);
+  return delete (x != null ? x.m : void 0);
 }
 function h(x) {
-return (x != null ? x.m : void 0)``;
+  return (x != null ? x.m : void 0)``;
 }
 function k(x) {
-return x != null ? x.m : void 0;
+  return x != null ? x.m : void 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(x){return(x!=null?x.m:void 0)()}function g(x){return delete(x!=null?x.m:void 0)}function h(x){return(x!=null?x.m:void 0)``}function k(x){return x!=null?x.m:void 0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(x){return(x!=null?x.m:void 0)()}function g(x){return delete(x!=null?x.m:void 0)}function h(x){return(x!=null?x.m:void 0)``}function k(x){return x!=null?x.m:void 0}

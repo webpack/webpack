@@ -33,7 +33,7 @@ Stylesheet[0,53]
 
 ```
 a {
-border: 1rem solid hsla(162deg, 51%, 35%, 0.8);
+  border: 1rem solid hsla(162deg, 51%, 35%, 0.8);
 }
 ```
 
@@ -41,4 +41,10 @@ border: 1rem solid hsla(162deg, 51%, 35%, 0.8);
 
 ```
 a{border:1rem solid#2c876bcc}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border: 1rem solid hsla(162deg, 51%, 35%, 0.8); }
 ```

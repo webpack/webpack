@@ -109,6 +109,64 @@ Document[0,1695]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="300">
+    <rect
+  width="10" height="20"
+  transform="matrix(0.707 -0.707 0.707 0.707 255.03 111.21)"
+/>
+    <rect
+  width="10" height="20"
+  transform="matrix(1 0 0 1 50 90),matrix(0.707 -0.707 0.707 0.707 0 0) ,matrix(1 0 0 1 130 160)"
+/>
+    <rect
+  width="10" height="20"
+  transform="translate(50 90) , rotate(-45)   translate(130 160)"
+/>
+    <rect
+  width="10" height="20"
+  transform="matrix(0.707 -0.707 0.707 0.707 255.03 111.21) scale(2)"
+/>
+    <rect
+  width="10" height="20"
+  transform="matrix(0.707 -0.707 0.707 0.707 255.03 111.21) skewX(45)"
+/>
+    <rect
+  width="10" height="20"
+  transform="matrix( 0.707 -0.707 0.707 0.707 255.03 111.21 ) skewY( 45 )"
+/>
+    <rect width="10" height="20" transform="matrix(1 0 1 1 0 0)"/>
+    <rect
+  width="10" height="20" transform="matrix(1.25,0,0,-1.25,0,56.26) scale(1,-1)"
+/>
+    <rect
+  width="10" height="20"
+  transform="matrix(1.25,0,0,-1.25,0,56.26) matrix(0.1325312,0,0,-0.1325312,-31.207631,89.011662)"
+/>
+    <rect width="10" height="20" transform="matrix(1 0 0 -1 0 0)"/>
+    <rect width="10" height="20" transform="matrix(-1 0 0 1 0 0)"/>
+    <rect width="10" height="20" transform="matrix(0 1-1 0 0 0)"/>
+    <rect width="10" height="20" transform="matrix(0-1 1 0 0 0)"/>
+    <rect
+  width="10" height="20" transform="matrix(0.707 -0.707 -0.707 -0.707 0 0)"
+/>
+    <rect width="10" height="20" transform="matrix(-0.707 0.707 0.707 0.707 0 0)"/>
+    <rect
+  width="10" height="20" transform="matrix(-0.707 0.707 -0.707 -0.707 0 0)"
+/>
+    <rect width="10" height="20" transform="matrix(0.707 0.707 -0.707 0.707 0 0)"/>
+    <rect width="10" height="20" transform="matrix(.647 -.647 -.6443 -.6443 0 0)"/>
+</svg>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"convertSvgShapes":true,"sortAttributes":true}: code
+
+```
+<svg height="300" width="300" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H10V20H0" transform="matrix(.707 -.707 .707 .707 255.03 111.21)"/><path d="M0 0H10V20H0" transform="translate(50 90) matrix(.707 -.707 .707 .707 0 0) translate(130 160)"/><path d="M0 0H10V20H0" transform="translate(50 90) rotate(-45) translate(130 160)"/><path d="M0 0H10V20H0" transform="matrix(.707 -.707 .707 .707 255.03 111.21) scale(2)"/><path d="M0 0H10V20H0" transform="matrix(.707 -.707 .707 .707 255.03 111.21) skewX(45)"/><path d="M0 0H10V20H0" transform="matrix(.707 -.707 .707 .707 255.03 111.21) skewY(45)"/><path d="M0 0H10V20H0" transform="matrix(1 0 1 1 0 0)"/><path d="M0 0H10V20H0" transform="matrix(1.25,0,0,-1.25,0,56.26) scale(1,-1)"/><path d="M0 0H10V20H0" transform="matrix(1.25 0 0 -1.25 0 56.26) matrix(.1325312 0 0 -.1325312 -31.207631 89.011662)"/><path d="M0 0H10V20H0" transform="scale(1 -1)"/><path d="M0 0H10V20H0" transform="scale(-1 1)"/><path d="M0 0H10V20H0" transform="matrix(0 1-1 0 0 0)"/><path d="M0 0H10V20H0" transform="matrix(0-1 1 0 0 0)"/><path d="M0 0H10V20H0" transform="matrix(.707 -.707 -.707 -.707 0 0)"/><path d="M0 0H10V20H0" transform="matrix(-.707 .707 .707 .707 0 0)"/><path d="M0 0H10V20H0" transform="matrix(-.707 .707 -.707 -.707 0 0)"/><path d="M0 0H10V20H0" transform="matrix(.707 .707 -.707 .707 0 0)"/><path d="M0 0H10V20H0" transform="matrix(.647 -.647 -.6443 -.6443 0 0)"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300">
     <rect width="10" height="20" transform="matrix(0.707 -0.707 0.707 0.707 255.03 111.21)"/>
     <rect width="10" height="20" transform="matrix(1 0 0 1 50 90),matrix(0.707 -0.707 0.707 0.707 0 0) ,matrix(1 0 0 1 130 160)"/>
     <rect width="10" height="20" transform="translate(50 90) , rotate(-45)   translate(130 160)"/>
@@ -130,8 +188,28 @@ Document[0,1695]
 </svg>
 ```
 
-## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"shortenSvgPathData":true,"convertSvgShapes":true,"sortAttributes":true}: code
+## prints {"mode":"copy"}: code
 
 ```
-<svg height="300" width="300" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H10V20H0" transform="matrix(.707 -.707 .707 .707 255.03 111.21)"/><path d="M0 0H10V20H0" transform="translate(50 90) matrix(.707 -.707 .707 .707 0 0) translate(130 160)"/><path d="M0 0H10V20H0" transform="translate(50 90) rotate(-45) translate(130 160)"/><path d="M0 0H10V20H0" transform="matrix(.707 -.707 .707 .707 255.03 111.21) scale(2)"/><path d="M0 0H10V20H0" transform="matrix(.707 -.707 .707 .707 255.03 111.21) skewX(45)"/><path d="M0 0H10V20H0" transform="matrix(.707 -.707 .707 .707 255.03 111.21) skewY(45)"/><path d="M0 0H10V20H0" transform="matrix(1 0 1 1 0 0)"/><path d="M0 0H10V20H0" transform="matrix(1.25,0,0,-1.25,0,56.26) scale(1,-1)"/><path d="M0 0H10V20H0" transform="matrix(1.25 0 0 -1.25 0 56.26) matrix(.1325312 0 0 -.1325312 -31.207631 89.011662)"/><path d="M0 0H10V20H0" transform="scale(1 -1)"/><path d="M0 0H10V20H0" transform="scale(-1 1)"/><path d="M0 0H10V20H0" transform="matrix(0 1-1 0 0 0)"/><path d="M0 0H10V20H0" transform="matrix(0-1 1 0 0 0)"/><path d="M0 0H10V20H0" transform="matrix(.707 -.707 -.707 -.707 0 0)"/><path d="M0 0H10V20H0" transform="matrix(-.707 .707 .707 .707 0 0)"/><path d="M0 0H10V20H0" transform="matrix(-.707 .707 -.707 -.707 0 0)"/><path d="M0 0H10V20H0" transform="matrix(.707 .707 -.707 .707 0 0)"/><path d="M0 0H10V20H0" transform="matrix(.647 -.647 -.6443 -.6443 0 0)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300">
+    <rect width="10" height="20" transform="matrix(0.707 -0.707 0.707 0.707 255.03 111.21)"/>
+    <rect width="10" height="20" transform="matrix(1 0 0 1 50 90),matrix(0.707 -0.707 0.707 0.707 0 0) ,matrix(1 0 0 1 130 160)"/>
+    <rect width="10" height="20" transform="translate(50 90) , rotate(-45)   translate(130 160)"/>
+    <rect width="10" height="20" transform="matrix(0.707 -0.707 0.707 0.707 255.03 111.21) scale(2)"/>
+    <rect width="10" height="20" transform="matrix(0.707 -0.707 0.707 0.707 255.03 111.21) skewX(45)"/>
+    <rect width="10" height="20" transform="matrix( 0.707 -0.707 0.707 0.707 255.03 111.21 ) skewY( 45 )"/>
+    <rect width="10" height="20" transform="matrix(1 0 1 1 0 0)"/>
+    <rect width="10" height="20" transform="matrix(1.25,0,0,-1.25,0,56.26) scale(1,-1)"/>
+    <rect width="10" height="20" transform="matrix(1.25,0,0,-1.25,0,56.26) matrix(0.1325312,0,0,-0.1325312,-31.207631,89.011662)"/>
+    <rect width="10" height="20" transform="matrix(1 0 0 -1 0 0)"/>
+    <rect width="10" height="20" transform="matrix(-1 0 0 1 0 0)"/>
+    <rect width="10" height="20" transform="matrix(0 1-1 0 0 0)"/>
+    <rect width="10" height="20" transform="matrix(0-1 1 0 0 0)"/>
+    <rect width="10" height="20" transform="matrix(0.707 -0.707 -0.707 -0.707 0 0)"/>
+    <rect width="10" height="20" transform="matrix(-0.707 0.707 0.707 0.707 0 0)"/>
+    <rect width="10" height="20" transform="matrix(-0.707 0.707 -0.707 -0.707 0 0)"/>
+    <rect width="10" height="20" transform="matrix(0.707 0.707 -0.707 0.707 0 0)"/>
+    <rect width="10" height="20" transform="matrix(.647 -.647 -.6443 -.6443 0 0)"/>
+</svg>
+
 ```

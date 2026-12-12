@@ -22,9 +22,9 @@ Program[0,31] sourceType="module"
 
 ```
 function* f() {
-yield;
-{}
-/1/g;
+  yield;
+  {}
+  /1/g;
 }
 ```
 
@@ -32,4 +32,13 @@ yield;
 
 ```
 function*f(){yield;{}/1/g}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function *f() { yield
+{}/1/g
+}
+
 ```

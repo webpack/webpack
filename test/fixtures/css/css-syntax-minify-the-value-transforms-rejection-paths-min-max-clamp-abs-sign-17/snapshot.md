@@ -21,7 +21,7 @@ Stylesheet[0,19]
 
 ```
 a {
-x: hypot(3px,4px);
+  x: hypot(3px,4px);
 }
 ```
 
@@ -29,4 +29,10 @@ x: hypot(3px,4px);
 
 ```
 a{x:5px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:hypot(3px,4px)}
 ```

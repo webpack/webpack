@@ -26,8 +26,8 @@ Program[0,34] sourceType="module"
 
 ```
 if (c) switch (d) {
-case 1:
-x();
+  case 1:
+  x();
 } else y();
 ```
 
@@ -41,4 +41,10 @@ if(c)switch(d){case 1:x()}else y();
 
 ```
 if(c)switch(d){case 1:x()}else y();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if(c)switch(d){case 1:x()}else y()
 ```

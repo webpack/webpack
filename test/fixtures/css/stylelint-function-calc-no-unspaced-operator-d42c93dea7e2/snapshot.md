@@ -32,7 +32,7 @@ Stylesheet[0,68]
 
 ```
 a {
-padding: calc(1\23 - 2px) calc(1\23 a- 2px) calc(1\23 g- 2px);
+  padding: calc(1\23 - 2px) calc(1\23 a- 2px) calc(1\23 g- 2px);
 }
 ```
 
@@ -40,4 +40,10 @@ padding: calc(1\23 - 2px) calc(1\23 a- 2px) calc(1\23 g- 2px);
 
 ```
 a{padding:calc(1\23 - 2px)calc(1\23 a- 2px)calc(1\23 g- 2px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: calc(1\23 - 2px) calc(1\23 a- 2px) calc(1\23 g- 2px); }
 ```

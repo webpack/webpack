@@ -20,11 +20,17 @@ Stylesheet[0,27]
 
 ```
 .a {
-background: url(a\)b)1px;
+  background: url(a\)b)1px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{background:url(a\)b)1px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{background:url(a\)b)1px}

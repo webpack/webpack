@@ -10,11 +10,11 @@ open[0,6|1,5] open[6,12|7,11] open[12,18|13,17] open[18,24|19,23] open[24,30|25,
 ## parses: tree
 
 ```
-length 6791225, sha256 e7c4be252ed8a171
-Document[0,0]
+length 6791230, sha256 2ef2259df560660a
+Document[0,300015]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,300006] name="head" name[1,5] content[6,300006] startTag[0,6]
-      childNodes[0]: Element[6,12] name="meta" selfClosi
+      childNodes[0]: Element[6,12] name="meta" self
 …
 alue="x"
       childNodes[1]: Element[300007,300015] name="p" name[300008,300009] content[300010,300011] startTag[300007,300010] endTag[300011,300015]
@@ -128,4 +128,13 @@ ta
 -p
 -body
 -html
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 300015, sha256 04236e8b305873a8
+<head><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><m
+…
+meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta>x<p>y</p>
 ```

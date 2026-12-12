@@ -25,7 +25,7 @@ Stylesheet[0,35]
 
 ```
 a {
-color: color-mix(in hwb,red,blue);
+  color: color-mix(in hwb,red,blue);
 }
 ```
 
@@ -33,4 +33,10 @@ color: color-mix(in hwb,red,blue);
 
 ```
 a{color:#f0f}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in hwb,red,blue)}
 ```

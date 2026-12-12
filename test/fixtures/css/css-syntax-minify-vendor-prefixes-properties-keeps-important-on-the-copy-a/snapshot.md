@@ -18,7 +18,7 @@ Stylesheet[0,31]
 
 ```
 a {
-align-items: center !important;
+  align-items: center !important;
 }
 ```
 
@@ -32,4 +32,10 @@ a{align-items:center!important}
 
 ```
 a{-ms-flex-align:center!important;align-items:center!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{align-items:center!important}
 ```

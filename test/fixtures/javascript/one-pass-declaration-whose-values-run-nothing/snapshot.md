@@ -60,23 +60,26 @@ Program[0,216] sourceType="module"
 
 ```
 function q() {
-var u = function() {
-{
-return;
-g();
+  var u =
+    function() {
+      {
+        return;
+        g();
+      }
+    }();
+  var v;
 }
-}();
-var v;
-}
-var made = new function() {
-var u = function() {
-{
-return;
-g();
-}
-}();
-var v;
-};
+var made =
+  new function() {
+    var u =
+      function() {
+        {
+          return;
+          g();
+        }
+      }();
+    var v;
+  };
 console.log(q(), typeof made);
 ```
 
@@ -96,4 +99,29 @@ function q(){}var made=new function(){};console.log(q(),typeof made);
 
 ```
 function q(){}var made=new function(){};console.log(q(),typeof made);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function q() {
+	var u = (function () {
+		{
+			return;
+			g();
+		}
+	})();
+	var v;
+}
+var made = new (function () {
+	var u = (function () {
+		{
+			return;
+			g();
+		}
+	})();
+	var v;
+})();
+console.log(q(), typeof made);
+
 ```

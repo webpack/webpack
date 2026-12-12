@@ -29,12 +29,20 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}b {
-}@media print {
-c {
+a {}b {}@media print {
+  c {}
+  d {}
 }
-d {
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {}
+b {}
+@media print {
+  c {}
+  d {}
 }
-}
+
 ```

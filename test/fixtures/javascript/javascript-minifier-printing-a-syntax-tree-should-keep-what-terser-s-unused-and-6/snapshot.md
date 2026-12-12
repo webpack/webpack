@@ -21,9 +21,11 @@ Program[0,27] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-h(function() {
-return 1;
-}());
+h(
+  function() {
+    return 1;
+  }()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -36,4 +38,10 @@ h(function(){return 1}());
 
 ```
 h(function(){return 1}());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h((function(){return 1})())
 ```

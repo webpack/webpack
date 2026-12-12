@@ -21,8 +21,8 @@ Stylesheet[0,40]
 
 ```
 a {
-pAdDiNg-lEfT: 10Px;
-pAdDiNg: 20Px;
+  pAdDiNg-lEfT: 10Px;
+  pAdDiNg: 20Px;
 }
 ```
 
@@ -30,4 +30,10 @@ pAdDiNg: 20Px;
 
 ```
 a{padding-left:10px;padding:20px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { pAdDiNg-lEfT: 10Px; pAdDiNg: 20Px; }
 ```

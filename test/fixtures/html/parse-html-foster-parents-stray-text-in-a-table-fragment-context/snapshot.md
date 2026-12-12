@@ -7,7 +7,7 @@ open[0,4|1,3] open[4,8|5,7] text[8,9] close[9,14|11,13] close[14,19|16,18] text[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,20]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -20,10 +20,16 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-tag-ignored warning[4,8]:unexpected-start-tag-ignored warning[9,14]:unexpected-end-tag warning[14,19]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+ax
+```
+
 ## parses {"options":{"fragmentContext":"table"}}: tree
 
 ```
-Document[0,0]
+Document[0,20]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,20] name="tbody" name[1,3] content[4,20]
       childNodes: Element[0,14] name="tr" name[1,3] content[4,14] startTag[0,4]
@@ -38,8 +44,8 @@ Document[0,0]
 warning[19,20]:unexpected-character-implies-table-voodoo
 ```
 
-## prints {"mode":"beautify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-ax
+<tr><td>a</td></tr>x
 ```

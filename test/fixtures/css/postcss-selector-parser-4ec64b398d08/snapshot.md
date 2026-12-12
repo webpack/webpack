@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 #\3A hover {
-color: red;
+  color: red;
 }
 ```
 
@@ -26,4 +26,10 @@ color: red;
 
 ```
 #\3Ahover{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+#\3A hover{color:red}
 ```

@@ -89,10 +89,19 @@ Program[0,250] sourceType="module"
 
 ```
 export function e(g, l) {
-return [ Object.keys([ 10, , 30 ]), Object.values([ 10, , 30 ]), Object.entries([ 10, , 30 ]), Object.keys("ab"), Object.entries("a"), Object.keys([ g() ]), Object.keys([ ...l ]), Object.keys?.([ 1 ]) ];
+  return [
+    Object.keys([10, , 30]),
+    Object.values([10, , 30]),
+    Object.entries([10, , 30]),
+    Object.keys("ab"),
+    Object.entries("a"),
+    Object.keys([g()]),
+    Object.keys([...l]),
+    Object.keys?.([1])
+  ];
 }
 export function s(Object) {
-return Object.keys([ 1 ]);
+  return Object.keys([1]);
 }
 ```
 
@@ -106,4 +115,10 @@ export function e(g,l){return[Object.keys([10,,30]),Object.values([10,,30]),Obje
 
 ```
 export function e(t,c){return[["0","2"],[10,30],[["0",10],["2",30]],["0","1"],[["0","a"]],Object.keys([t()]),Object.keys([...c]),Object.keys?.([1])]}export function s(t){return t.keys([1])}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function e(g,l){return [Object.keys([10,,30]),Object.values([10,,30]),Object.entries([10,,30]),Object.keys("ab"),Object.entries("a"),Object.keys([g()]),Object.keys([...l]),Object.keys?.([1])]} export function s(Object){return Object.keys([1])}
 ```

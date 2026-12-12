@@ -36,16 +36,22 @@ warning[9,10]:unexpected-right-curly-bracket
 
 ```
 .st0 {
-&st0;
+  &st0;
 }.st1 {
-font-family: Helvetica;
-font-size: 12px;
+  font-family: Helvetica;
+  font-size: 12px;
 }text>tspan {
-fill: #333;
+  fill: #333;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.st0{&st0}.st1{font-family:Helvetica;font-size:12px}text>tspan{fill:#333}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .st0{&st0}.st1{font-family:Helvetica;font-size:12px}text>tspan{fill:#333}

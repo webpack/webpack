@@ -37,12 +37,14 @@ Program[0,60] sourceType="module"
 
 ```
 function f() {
-(function(o) {
-class A {
-x=o;
-}
-g(new A, new A);
-})([ 1 ]);
+  (
+    function(o) {
+      class A {
+        x=o;
+      }
+      g(new A, new A);
+    }
+  )([1]);
 }
 ```
 
@@ -56,4 +58,10 @@ function f(){(function(o){class A{x=o}g(new A,new A)})([1])}
 
 ```
 function f(){!function(n){class o{x=n}g(new o,new o)}([1])}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(o){class A{x=o}g(new A,new A)})([1])}
 ```

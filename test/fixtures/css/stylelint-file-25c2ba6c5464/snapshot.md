@@ -26,11 +26,10 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
+a {}a {
+  color: #zzzzzz;
 }a {
-color: #zzzzzz;
-}a {
-top: 0px;
+  top: 0px;
 }
 ```
 
@@ -38,4 +37,13 @@ top: 0px;
 
 ```
 a{color:#zzzzzz;top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {}
+a { color: #zzzzzz; }
+a { top: 0px; }
+
 ```

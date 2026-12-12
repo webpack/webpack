@@ -24,8 +24,8 @@ Stylesheet[0,55]
 
 ```
 a {
-animation: x 1s linear;
-animation-timing-function: ease;
+  animation: x 1s linear;
+  animation-timing-function: ease;
 }
 ```
 
@@ -33,4 +33,10 @@ animation-timing-function: ease;
 
 ```
 a{animation:x 1s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 1s linear;animation-timing-function:ease}
 ```

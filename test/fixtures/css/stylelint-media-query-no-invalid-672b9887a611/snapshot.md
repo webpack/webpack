@@ -29,6 +29,5 @@ Stylesheet[0,54]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-width: var(300px) or theme(screens.md)) {
-}
+@media (min-width: var(300px) or theme(screens.md)) {}
 ```

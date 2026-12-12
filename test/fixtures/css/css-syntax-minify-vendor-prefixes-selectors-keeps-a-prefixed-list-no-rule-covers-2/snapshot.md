@@ -28,7 +28,7 @@ Stylesheet[0,52]
 
 ```
 .a::-moz-placeholder,.b::-moz-placeholder {
-opacity: 1;
+  opacity: 1;
 }
 ```
 
@@ -39,6 +39,12 @@ opacity: 1;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["firefox 120"]}}: code
+
+```
+.a::-moz-placeholder,.b::-moz-placeholder{opacity:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a::-moz-placeholder,.b::-moz-placeholder{opacity:1}

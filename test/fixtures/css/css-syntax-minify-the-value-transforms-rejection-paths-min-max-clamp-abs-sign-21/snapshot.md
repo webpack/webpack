@@ -19,7 +19,7 @@ Stylesheet[0,20]
 
 ```
 a {
-z-index: sign(0px);
+  z-index: sign(0px);
 }
 ```
 
@@ -27,4 +27,10 @@ z-index: sign(0px);
 
 ```
 a{z-index:calc(0)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{z-index:sign(0px)}
 ```

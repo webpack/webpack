@@ -33,11 +33,11 @@ Program[0,135] sourceType="module"
 
 ```
 if (cond) {
-stuff;
+  stuff;
 } else if (cond) {
-stuff;
+  stuff;
 } else {
-stuff;
+  stuff;
 }
 if (cond) stuff; else stuff;
 ```
@@ -46,4 +46,23 @@ if (cond) stuff; else stuff;
 
 ```
 if(cond){stuff}else if(cond){stuff}else{stuff}if(cond)stuff;else stuff;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (cond) {
+  stuff;
+} /* comment */ else if (cond) {
+  stuff;
+}
+// comment
+else {
+  stuff;
+}
+
+if (cond) stuff;
+// comment
+else stuff;
+
 ```

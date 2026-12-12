@@ -27,7 +27,7 @@ error[17,17]:eof-in-comment
 
 ```
 .a {
---x: 1px (/*!k**/);
+  --x: 1px (/*!k**/);
 }
 ```
 
@@ -38,6 +38,12 @@ error[17,17]:eof-in-comment
 ```
 
 ## prints {"environment":{"browsers":["chrome 130"]},"mode":"minify"}: code
+
+```
+.a{--x:1px (/*!k*
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{--x:1px (/*!k*

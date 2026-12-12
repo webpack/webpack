@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,18|16,17] open[18,24|19,23] close[24,28|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,29]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -27,4 +27,10 @@ warning[24,28]:unexpected-html-element-in-foreign-content
 
 ```
 <!doctype html><p><math></math></p>a
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><p><math></p>a
 ```

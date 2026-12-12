@@ -17,3 +17,10 @@ Program[0,19] sourceType="module"
 ```
 42;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// Hello, world!
+42
+```

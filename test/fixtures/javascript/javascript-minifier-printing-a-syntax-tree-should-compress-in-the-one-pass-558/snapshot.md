@@ -45,15 +45,15 @@ Program[0,93] sourceType="module"
 
 ```
 for (;;) {
-if (x) break; else y();
-z();
+  if (x) break; else y();
+  z();
 }
 for (;;) {
-if (x) y(); else break;
-z();
+  if (x) y(); else break;
+  z();
 }
 while (1) {
-if (x) break; else y();
+  if (x) break; else y();
 }
 ```
 
@@ -67,4 +67,10 @@ for(;;){if(x)break;else y();z()}for(;;){if(x)y();else break;z()}while(1){if(x)br
 
 ```
 for(;!x;)y(),z();for(;x;)y(),z();for(;!x;)y();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;;){if(x)break;else y();z()}for(;;){if(x)y();else break;z()}while(1){if(x)break;else y()}
 ```

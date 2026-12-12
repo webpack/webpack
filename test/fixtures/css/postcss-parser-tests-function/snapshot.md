@@ -27,9 +27,9 @@ Stylesheet[0,207]
 
 ```
 a {
-background-image: url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7);
-background-image: url("./image (1).jpg");
-background-image: url('./image (1).jpg');
+  background-image: url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7);
+  background-image: url("./image (1).jpg");
+  background-image: url('./image (1).jpg');
 }
 ```
 
@@ -37,4 +37,15 @@ background-image: url('./image (1).jpg');
 
 ```
 a{background-image:url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7);background-image:url("./image (1).jpg")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+    background-image: url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7);
+    background-image: url("./image (1).jpg");
+    background-image: url( './image (1).jpg' );
+}
+
 ```

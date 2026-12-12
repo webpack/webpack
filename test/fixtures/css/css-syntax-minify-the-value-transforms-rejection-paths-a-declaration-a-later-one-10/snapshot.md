@@ -25,12 +25,18 @@ Stylesheet[0,37]
 
 ```
 a {
-width: 100px;
-width: calc(100% - 1px);
+  width: 100px;
+  width: calc(100% - 1px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{width:100px;width:calc(100% - 1px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{width:100px;width:calc(100% - 1px)}

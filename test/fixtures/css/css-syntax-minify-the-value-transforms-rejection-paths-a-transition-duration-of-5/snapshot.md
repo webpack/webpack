@@ -18,11 +18,17 @@ Stylesheet[0,16]
 
 ```
 a {
-transition: 0s;
+  transition: 0s;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transition:0s}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transition:0s}

@@ -18,7 +18,7 @@ Stylesheet[0,6]
 
 ```
 a {
-b: c;
+  b: c;
 }
 ```
 
@@ -52,6 +52,12 @@ Ident[4,5] startOf:block=-1 endOf:block=-1 startOf:name=-1 endOf:name=-1 startOf
 ```
 
 ## prints {"mode":"minify","as":"bogus"}: code
+
+```
+a{b:c}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{b:c}

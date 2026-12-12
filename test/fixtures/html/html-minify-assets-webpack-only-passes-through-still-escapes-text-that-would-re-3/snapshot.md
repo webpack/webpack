@@ -7,7 +7,7 @@ open[0,7|1,6] text[7,8] open[8,12|9,11] open[12,16|13,15] text[16,17] close[17,2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,36]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -35,4 +35,10 @@ ac<table><tr><td>b</td></tr></table>
 
 ```
 ac<table><tr><td>b</table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<table>a<tr><td>b</td></tr>c</table>
 ```

@@ -23,8 +23,8 @@ Stylesheet[0,79]
 
 ```
 a {
-contain-intrinsic-inline-size: 100px;
-contain-intrinsic-size: auto 200px;
+  contain-intrinsic-inline-size: 100px;
+  contain-intrinsic-size: auto 200px;
 }
 ```
 
@@ -32,4 +32,10 @@ contain-intrinsic-size: auto 200px;
 
 ```
 a{contain-intrinsic-inline-size:100px;contain-intrinsic-size:auto 200px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { contain-intrinsic-inline-size: 100px; contain-intrinsic-size: auto 200px; }
 ```

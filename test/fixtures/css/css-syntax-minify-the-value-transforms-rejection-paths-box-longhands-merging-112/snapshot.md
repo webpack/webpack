@@ -20,12 +20,18 @@ Stylesheet[0,41]
 
 ```
 a {
-border-width: 0;
-border-bottom-width: 50%;
+  border-width: 0;
+  border-bottom-width: 50%;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{border-width:0;border-bottom-width:50%}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{border-width:0;border-bottom-width:50%}

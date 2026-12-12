@@ -52,7 +52,7 @@ Stylesheet[0,95]
 
 ```
 a {
-background: linear-gradient(0deg, rgba(7, 29, 73, 0.12) 0%, rgba(7, 29, 73, 0) 80%) #fff;
+  background: linear-gradient(0deg, rgba(7, 29, 73, 0.12) 0%, rgba(7, 29, 73, 0) 80%) #fff;
 }
 ```
 
@@ -60,4 +60,10 @@ background: linear-gradient(0deg, rgba(7, 29, 73, 0.12) 0%, rgba(7, 29, 73, 0) 8
 
 ```
 a{background:linear-gradient(0deg,#071d491f 0%,#071d4900 80%)#fff}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: linear-gradient(0deg, rgba(7, 29, 73, 0.12) 0%, rgba(7, 29, 73, 0) 80%) #fff; }
 ```

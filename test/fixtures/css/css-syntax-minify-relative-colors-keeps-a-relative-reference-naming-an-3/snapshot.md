@@ -30,11 +30,17 @@ Stylesheet[0,35]
 
 ```
 a {
-color: rgb(from red min(r,2) g b);
+  color: rgb(from red min(r,2) g b);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:rgb(from red min(r,2) g b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:rgb(from red min(r,2) g b)}

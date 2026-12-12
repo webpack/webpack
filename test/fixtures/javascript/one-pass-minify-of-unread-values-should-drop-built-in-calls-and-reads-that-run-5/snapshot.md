@@ -32,11 +32,17 @@ Program[0,53] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.keys({}), Object.keys("s"), Object.values([ 1, 2 ]);
+Object.keys({}), Object.keys("s"), Object.values([1, 2]);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 Object.keys({}),Object.keys("s"),Object.values([1,2]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.keys({}),Object.keys("s"),Object.values([1,2])
 ```

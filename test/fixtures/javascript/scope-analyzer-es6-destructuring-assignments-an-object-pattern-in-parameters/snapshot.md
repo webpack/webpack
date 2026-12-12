@@ -31,11 +31,26 @@ Program[0,118] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function({shorthand, key: value, hello: {world}}) {})(object);
+(function({ shorthand, key: value, hello: { world } }) {})(object);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function({shorthand,key:value,hello:{world}}){})(object);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function ({
+						shorthand,
+						key: value,
+						hello: {
+							world
+						}
+					}) {
+				}(object));
+			
 ```

@@ -42,16 +42,31 @@ Program[0,113] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-let i = 20;
-for (let {i, j, k} in i) {
-console.log(i);
-}
-})();
+(
+  function() {
+    let i = 20;
+    for (let { i, j, k } in i) {
+      console.log(i);
+    }
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){let i=20;for(let{i,j,k}in i){console.log(i)}})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function () {
+					let i = 20;
+					for (let { i, j, k } in i) {
+						console.log(i);
+					}
+				}());
+			
 ```

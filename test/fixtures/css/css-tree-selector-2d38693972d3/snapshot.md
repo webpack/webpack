@@ -20,11 +20,17 @@ Stylesheet[0,25]
 
 ```
 :matches(test) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:matches(test){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :matches(test){color:red}

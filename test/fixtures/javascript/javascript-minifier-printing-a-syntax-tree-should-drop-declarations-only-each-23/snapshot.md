@@ -35,16 +35,18 @@ Program[0,89] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var a = {};
-function f() {
-return a;
-}
-function u() {
-return f();
-}
-g();
-})();
+(
+  function() {
+    var a = {};
+    function f() {
+      return a;
+    }
+    function u() {
+      return f();
+    }
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -57,4 +59,10 @@ g();
 
 ```
 !function(){var a={};/*! keep */function f(){return a}g()}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var a={}; /*! keep */ function f(){return a} function u(){return f()} g()})()
 ```

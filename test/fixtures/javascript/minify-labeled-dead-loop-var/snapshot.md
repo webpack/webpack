@@ -29,7 +29,7 @@ Program[0,43] sourceType="module"
 
 ```
 outer: while (false) {
-var x = 1;
+  var x = 1;
 }
 console.log(x);
 ```
@@ -44,4 +44,11 @@ outer:while(false){var x=1}console.log(x);
 
 ```
 var x;console.log(x);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+outer:while(false){var x=1}console.log(x);
+
 ```

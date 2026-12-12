@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 a {
-text-decoration: none solid;
+  text-decoration: none solid;
 }
 ```
 
@@ -40,4 +40,10 @@ a{text-decoration:none;text-decoration-style:solid}
 
 ```
 a{text-decoration:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:none solid}
 ```

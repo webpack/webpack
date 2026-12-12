@@ -86,22 +86,22 @@ Program[0,280] sourceType="module"
 ```
 var seen = [];
 do {
-try {} catch (e) {
-var a;
-}
+  try {} catch (e) {
+    var a;
+  }
 } while (a && 0);
 while (0) {
-try {} catch (e) {
-var b;
-}
+  try {} catch (e) {
+    var b;
+  }
 }
 function run(x) {
-if (x) {
-try {} catch (e) {
-var c;
-}
-} else seen.push(c);
-return typeof c;
+  if (x) {
+    try {} catch (e) {
+      var c;
+    }
+  } else seen.push(c);
+  return typeof c;
 }
 seen.push(a, b, run(0), run(1));
 console.log(seen);
@@ -123,4 +123,34 @@ var seen=[],b;do{var a}while(a&&0);function run(x){if(x)var c;else seen.push(c);
 
 ```
 var seen=[],b;do{var a}while(a&&0);function run(e){if(e)var r;else seen.push(r);return typeof r}seen.push(a,b,run(0),run(1)),console.log(seen);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var seen = [];
+do {
+	try {
+	} catch (e) {
+		var a;
+	}
+} while (a && 0);
+while (0) {
+	try {
+	} catch (e) {
+		var b;
+	}
+}
+function run(x) {
+	if (x) {
+		try {
+		} catch (e) {
+			var c;
+		}
+	} else seen.push(c);
+	return typeof c;
+}
+seen.push(a, b, run(0), run(1));
+console.log(seen);
+
 ```

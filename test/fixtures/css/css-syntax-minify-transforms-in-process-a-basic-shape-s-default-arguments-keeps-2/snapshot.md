@@ -21,11 +21,17 @@ Stylesheet[0,46]
 
 ```
 a {
-clip-path: circle(closest-side closest-side);
+  clip-path: circle(closest-side closest-side);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{clip-path:circle(closest-side closest-side)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{clip-path:circle(closest-side closest-side)}

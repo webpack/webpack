@@ -102,26 +102,29 @@ Program[0,342] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var values = [ 4, 5, 6 ];
-var unused = [ 1, 2, ...values, 7 ];
-var once = [ 1, 2 ];
-[ ...once ];
-var object = {a: 1};
-({...object});
+var values = [4, 5, 6];
+var unused = [1, 2, ...values, 7];
+var once = [1, 2];
+[...once];
+var object = { a: 1 };
+({ ...object });
 try {
-early();
+  early();
 } catch (e) {
-console.log("unset");
+  console.log("unset");
 }
-var later = [ 1 ];
+var later = [1];
 function early() {
-[ ...later ];
+  [...later];
 }
-var getter = {get a() {
-console.log("getter");
-return 1;
-}};
-({...getter});
+var getter =
+  {
+    get a() {
+      console.log("getter");
+      return 1;
+    }
+  };
+({ ...getter });
 console.log("done");
 ```
 
@@ -141,4 +144,33 @@ try{[...later]}catch(e){console.log("unset")}var later=[1];({...{get a(){return 
 
 ```
 var values=[4,5,6],unused=[1,2,...values,7],once=[1,2];[...once];var object={a:1};({...object});try{early()}catch(e){console.log("unset")}var later=[1];function early(){[...later]}var getter={get a(){return console.log("getter"),1}};({...getter});console.log("done");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var values = [4, 5, 6];
+var unused = [1, 2, ...values, 7];
+var once = [1, 2];
+[...once];
+var object = { a: 1 };
+({ ...object });
+try {
+	early();
+} catch (e) {
+	console.log("unset");
+}
+var later = [1];
+function early() {
+	[...later];
+}
+var getter = {
+	get a() {
+		console.log("getter");
+		return 1;
+	}
+};
+({ ...getter });
+console.log("done");
+
 ```

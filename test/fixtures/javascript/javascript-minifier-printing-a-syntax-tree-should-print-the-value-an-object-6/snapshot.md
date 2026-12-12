@@ -34,9 +34,9 @@ Program[0,52] sourceType="module"
 
 ```
 function g() {
-return 7;
+  return 7;
 }
-console.log({a: g(), b: 1}.a);
+console.log({ a: g(), b: 1 }.a);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -49,4 +49,10 @@ function g(){return 7}console.log({a:g(),b:1}.a);
 
 ```
 function g(){return 7}console.log(g());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(){return 7}console.log(({a:(g()),b:1}).a)
 ```

@@ -27,7 +27,7 @@ Stylesheet[0,45]
 
 ```
 a {
-text-decoration: foo blink bar qux baz;
+  text-decoration: foo blink bar qux baz;
 }
 ```
 
@@ -35,4 +35,10 @@ text-decoration: foo blink bar qux baz;
 
 ```
 a{text-decoration:foo blink bar qux baz}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-decoration: foo blink bar qux baz; }
 ```

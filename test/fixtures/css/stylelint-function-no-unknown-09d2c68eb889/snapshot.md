@@ -23,7 +23,7 @@ Stylesheet[0,36]
 
 ```
 a {
-color: light-dark(#777, #000);
+  color: light-dark(#777, #000);
 }
 ```
 
@@ -31,4 +31,10 @@ color: light-dark(#777, #000);
 
 ```
 a{color:light-dark(#777,#000)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: light-dark(#777, #000); }
 ```

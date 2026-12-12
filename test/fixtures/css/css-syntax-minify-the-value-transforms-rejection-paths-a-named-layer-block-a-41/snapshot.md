@@ -24,69 +24,57 @@ rations: Declaration[181809,181820] name="top" name[181809,181812] value[181813,
 ## prints {"mode":"beautify"}: code
 
 ```
-length 243037, sha256 aa6c5412ac11692a
+length 385859, sha256 3d1d7aea64843cb3
 @layer u {
-@layer a {
-.q {
-top: 0;
-}
-}
-@layer b {
-.f0 {
-top: 1px;
-}
-.f1 {
-top: 2px;
-}
-.f2 {
-top: 3px;
-}
-.f3 {
-top: 4px;
-}
-.f4 {
-top: 5px;
-}
-.f5 {
-top: 6px;
-}
-.f6 {
-top: 7px;
-}
-.f7 {
-top: 8px;
-}
-.f8 {
-
+  @layer a {
+    .q {
+      top: 0;
+    }
+  }
+  @layer b {
+    .f0 {
+      top: 1px;
+    }
+    .f1 {
+      top: 2px;
+    }
+    .f2 {
+      top: 3px;
+    }
+    .f3 {
+      top: 4px;
+    }
+  
 …
-op: 10193px;
-}
-.f10193 {
-top: 10194px;
-}
-.f10194 {
-top: 10195px;
-}
-.f10195 {
-top: 10196px;
-}
-.f10196 {
-top: 10197px;
-}
-.f10197 {
-top: 10198px;
-}
-.f10198 {
-top: 10199px;
-}
-.f10199 {
-top: 10200px;
-}
-}
+f10195 {
+      top: 10196px;
+    }
+    .f10196 {
+      top: 10197px;
+    }
+    .f10197 {
+      top: 10198px;
+    }
+    .f10198 {
+      top: 10199px;
+    }
+    .f10199 {
+      top: 10200px;
+    }
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+length 181823, sha256 d760cc64d16782f4
+@layer u{@layer a{.q{top:0}}@layer b{.f0{top:1px}.f1{top:2px}.f2{top:3px}.f3{top:4px}.f4{top:5px}.f5{top:6px}.f6{top:7px}.f7{top:8px}.f8{top:9px}.f9{top:10px}.f10{top:11px}.f11{top:12px}.f12{top:13px}
+…
+10190{top:10191px}.f10191{top:10192px}.f10192{top:10193px}.f10193{top:10194px}.f10194{top:10195px}.f10195{top:10196px}.f10196{top:10197px}.f10197{top:10198px}.f10198{top:10199px}.f10199{top:10200px}}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 length 181823, sha256 d760cc64d16782f4

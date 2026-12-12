@@ -33,12 +33,12 @@ Program[0,65] sourceType="module"
 
 ```
 class A {
-get;
-foo() {}
+  get;
+  foo() {}
 }
 class B {
-get=1;
-foo() {}
+  get=1;
+  foo() {}
 }
 ```
 
@@ -46,4 +46,19 @@ foo() {}
 
 ```
 class A{get;foo(){}}class B{get=1;foo(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  get;
+  foo() {}
+}
+
+class B {
+  get = 1;
+  foo() {}
+}
+
 ```

@@ -20,11 +20,17 @@ Stylesheet[0,31]
 
 ```
 a {
-grid-auto-flow: var(--x)dense;
+  grid-auto-flow: var(--x)dense;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-auto-flow:var(--x)dense}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-auto-flow:var(--x)dense}

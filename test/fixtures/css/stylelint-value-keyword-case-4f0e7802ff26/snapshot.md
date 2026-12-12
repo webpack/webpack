@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-list-style: none;
+  list-style: none;
 }
 ```
 
@@ -27,4 +27,10 @@ list-style: none;
 
 ```
 a{list-style:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: none; }
 ```

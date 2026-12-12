@@ -92,8 +92,32 @@ Program[0,189] sourceType="module"
 
 ```
 function f(o) {
-const a = 3, b = 2;
-return [ a << b, a >> b, a >>> b, a & b, a | b, a ^ b, a == b, a != b, a !== b, a < b, a > b, a <= b, a >= b, a in o, ~a, +a, typeof a, void a, a - b, a / b, a % b, a ** b, a * b ];
+  const a = 3, b = 2;
+  return [
+    a << b,
+    a >> b,
+    a >>> b,
+    a & b,
+    a | b,
+    a ^ b,
+    a == b,
+    a != b,
+    a !== b,
+    a < b,
+    a > b,
+    a <= b,
+    a >= b,
+    a in o,
+    ~a,
+    +a,
+    typeof a,
+    void a,
+    a - b,
+    a / b,
+    a % b,
+    a ** b,
+    a * b
+  ];
 }
 ```
 
@@ -107,4 +131,10 @@ function f(o){const a=3,b=2;return[a<<b,a>>b,a>>>b,a&b,a|b,a^b,a==b,a!=b,a!==b,a
 
 ```
 function f(a){return[12,0,0,2,3,1,!1,!0,!0,!1,!0,!1,!0,3 in a,-4,3,"number",void 3,1,3/2,1,9,6]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o){ const a = 3, b = 2; return [a<<b, a>>b, a>>>b, a&b, a|b, a^b, a==b, a!=b, a!==b, a<b, a>b, a<=b, a>=b, a in o, ~a, +a, typeof a, void a, a - b, a / b, a % b, a ** b, a * b] }
 ```

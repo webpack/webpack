@@ -76,25 +76,31 @@ Program[0,421] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-static get seen() {
-console.log("own");
-return 1;
-}
-}).seen;
+(
+  class {
+    static get seen() {
+      console.log("own");
+      return 1;
+    }
+  }
+).seen;
 class Base {
-static get seen() {
-console.log("inherited");
-return 2;
-}
+  static get seen() {
+    console.log("inherited");
+    return 2;
+  }
 }
 (class extends Base {}).seen;
-(class {
-static seen() {}
-}).seen;
-(class {
-static set seen(value) {}
-}).seen;
+(
+  class {
+    static seen() {}
+  }
+).seen;
+(
+  class {
+    static set seen(value) {}
+  }
+).seen;
 console.log("done");
 ```
 
@@ -114,4 +120,32 @@ console.log("done");
 
 ```
 (class{static get seen(){return console.log("own"),1}}).seen;class Base{static get seen(){return console.log("inherited"),2}}(class extends Base{}).seen;console.log("done");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A read of a class's static getter, its own or its superclass's, runs it.
+(class {
+	static get seen() {
+		console.log("own");
+		return 1;
+	}
+}).seen;
+class Base {
+	static get seen() {
+		console.log("inherited");
+		return 2;
+	}
+}
+(class extends Base {}).seen;
+// A static method or setter is no getter: the read goes.
+(class {
+	static seen() {}
+}).seen;
+(class {
+	static set seen(value) {}
+}).seen;
+console.log("done");
+
 ```

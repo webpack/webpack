@@ -24,11 +24,17 @@ Program[0,18] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = ({a = 1} = b);
+x = ({ a = 1 } = b);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x=({a=1}=b);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { a = 1 } = b;
 ```

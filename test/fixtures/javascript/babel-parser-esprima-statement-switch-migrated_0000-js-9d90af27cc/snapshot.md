@@ -23,3 +23,10 @@ switch (x) {}
 ```
 switch(x){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (x) {}
+
+```

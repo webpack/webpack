@@ -33,11 +33,17 @@ Program[0,54] sourceType="module"
 
 ```
 function f() {
-(function(o) {
-g(o);
-})({get h() {
-return 1;
-}});
+  (
+    function(o) {
+      g(o);
+    }
+  )(
+    {
+      get h() {
+        return 1;
+      }
+    }
+  );
 }
 ```
 
@@ -51,4 +57,10 @@ function f(){(function(o){g(o)})({get h(){return 1}})}
 
 ```
 function f(){g({get h(){return 1}})}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(o){g(o)})({get h(){return 1}})}
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,30]
 
 ```
 a {
-font-stretch: ultra-expanded;
+  font-stretch: ultra-expanded;
 }
 ```
 
@@ -26,4 +26,10 @@ font-stretch: ultra-expanded;
 
 ```
 a{font-stretch:200%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-stretch:ultra-expanded}
 ```

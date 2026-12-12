@@ -19,6 +19,11 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-[attribute] p {
-}
+[attribute] p {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[attribute] p { }
 ```

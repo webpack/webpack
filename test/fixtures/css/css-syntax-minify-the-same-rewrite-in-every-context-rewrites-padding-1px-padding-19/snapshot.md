@@ -27,9 +27,9 @@ Stylesheet[0,59]
 
 ```
 .p {
-@media (width>=600px) {
-padding: env(safe-area-inset-top);
-}
+  @media (width>=600px) {
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 
@@ -40,6 +40,12 @@ padding: env(safe-area-inset-top);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.p{@media (width>=600px){padding:env(safe-area-inset-top)}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p{@media (width>=600px){padding:env(safe-area-inset-top)}}

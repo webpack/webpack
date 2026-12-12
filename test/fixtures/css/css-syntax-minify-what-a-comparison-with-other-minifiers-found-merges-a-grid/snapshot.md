@@ -28,9 +28,9 @@ Stylesheet[0,92]
 
 ```
 a {
-grid-template-areas: "a b" "c d";
-grid-template-rows: auto 1fr;
-grid-template-columns: 1fr 2fr;
+  grid-template-areas: "a b" "c d";
+  grid-template-rows: auto 1fr;
+  grid-template-columns: 1fr 2fr;
 }
 ```
 
@@ -38,4 +38,10 @@ grid-template-columns: 1fr 2fr;
 
 ```
 a{grid-template:"a b""c d"1fr/1fr 2fr}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-areas:"a b" "c d";grid-template-rows:auto 1fr;grid-template-columns:1fr 2fr}
 ```

@@ -28,8 +28,8 @@ Stylesheet[0,45]
 
 ```
 a {
-animation: x 1s,y 2s;
-animation-delay: .5s,1s;
+  animation: x 1s,y 2s;
+  animation-delay: .5s,1s;
 }
 ```
 
@@ -37,4 +37,10 @@ animation-delay: .5s,1s;
 
 ```
 a{animation:x 1s.5s,y 2s 1s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 1s,y 2s;animation-delay:.5s,1s}
 ```

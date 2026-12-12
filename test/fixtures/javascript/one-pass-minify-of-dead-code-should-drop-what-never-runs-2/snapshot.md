@@ -23,9 +23,9 @@ Program[0,29] sourceType="module"
 
 ```
 try {
-true;
+  true;
 } catch {
-foo();
+  foo();
 }
 ```
 
@@ -33,4 +33,11 @@ foo();
 
 ```
 try{true}catch{foo()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try { true } catch { foo() }
+
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-my-string: "1.2345";
+  my-string: "1.2345";
 }
 ```
 
@@ -27,4 +27,10 @@ my-string: "1.2345";
 
 ```
 a{my-string:"1.2345"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { my-string: "1.2345"; }
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-font-family: Times;
+  font-family: Times;
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: Times;
 
 ```
 a{font-family:Times}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Times; }
 ```

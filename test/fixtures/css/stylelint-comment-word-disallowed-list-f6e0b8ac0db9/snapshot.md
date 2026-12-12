@@ -9,3 +9,9 @@ comment[0,23|2,21|0,2]/* end=23
 ```
 Stylesheet[23,23]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"/*\r\n\r\n TODO: comment */"
+```

@@ -7,7 +7,7 @@ attr[7,11|12,19] attr[20,29|30,33] open[0,34|1,6] text[34,35] attr[42,46|48,55|4
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,1694]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -173,6 +173,140 @@ warning[0,34]:expected-doctype-but-got-start-tag
 <input name='address' maxlength='200'>
 <input name="address" maxlength="200">
 <div class="foo"></div>
+<div class="foo"></div>
+<div class="foo bar"></div>
+<div class="foo bar" id="header"></div>
+<div class="foo bar" id="header"></div>
+<div data-prettier></div>
+<div data-prettier="true"></div>
+<meta
+  property="og:description"
+  content="The Mozilla Developer Network (MDN) provides
+information about Open Web technologies including HTML, CSS, and APIs for both Web sites
+and HTML5 Apps. It also documents Mozilla products, like Firefox OS."
+>
+<div attribute>String</div>
+<div attribute="">String</div>
+<div attribute=''>String</div>
+<div attribute>String</div>
+<div attribute = "">String</div>
+<div attribute = ''>String</div>
+<div attribute>String</div>
+<div attribute  =  "">String</div>
+<div attribute  =  ''>String</div>
+<div attribute="attribute = attribute"></div>
+<div ATTRIBUTE>String</div>
+<div ATTRIBUTE="">String</div>
+<div ATTRIBUTE=''>String</div>
+<article
+  id="electriccars" data-columns="3" data-index-number="12314"
+  data-parent="cars"
+>
+</article>
+<article
+  id="electriccars" data-columns="3" data-index-number="12314"
+  data-parent="cars"
+>...</article>
+<article
+  id="electriccars" data-columns="3" data-index-number="12314"
+  data-parent="cars"
+>
+  ...
+</article>
+<article
+  id="electriccars" data-columns="3" data-index-number="12314"
+  data-parent="cars"
+>
+
+</article>
+<article
+  id="electriccars" data-columns="3" data-index-number="12314"
+  data-parent="cars"
+>
+
+
+
+</article>
+<X>
+</X>
+<X a="1">
+</X>
+<X a="1" b="2">
+</X>
+<X a="1" b="2" c="3">
+</X>
+<p class="
+    foo
+    bar
+    baz
+  ">
+</p>
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<input name=address maxlength=200>
+<input name=address maxlength=200>
+<input name=address maxlength=200>
+<div class=foo></div>
+<div class=foo></div>
+<div class="foo bar"></div>
+<div class="foo bar" id=header></div>
+<div class="foo bar" id=header></div>
+<div data-prettier></div>
+<div data-prettier=true></div>
+<meta property=og:description content="The Mozilla Developer Network (MDN) provides
+information about Open Web technologies including HTML, CSS, and APIs for both Web sites
+and HTML5 Apps. It also documents Mozilla products, like Firefox OS.">
+<div attribute>String</div>
+<div attribute>String</div>
+<div attribute>String</div>
+<div attribute>String</div>
+<div attribute>String</div>
+<div attribute>String</div>
+<div attribute>String</div>
+<div attribute>String</div>
+<div attribute>String</div>
+<div attribute="attribute = attribute"></div>
+<div attribute>String</div>
+<div attribute>String</div>
+<div attribute>String</div>
+<article id=electriccars data-columns=3 data-index-number=12314 data-parent=cars>
+</article>
+<article id=electriccars data-columns=3 data-index-number=12314 data-parent=cars>...</article>
+<article id=electriccars data-columns=3 data-index-number=12314 data-parent=cars>
+  ...
+</article>
+<article id=electriccars data-columns=3 data-index-number=12314 data-parent=cars>
+
+</article>
+<article id=electriccars data-columns=3 data-index-number=12314 data-parent=cars>
+
+
+
+</article>
+<x>
+</x>
+<x a=1>
+</x>
+<x a=1 b=2>
+</x>
+<x a=1 b=2 c=3>
+</x>
+<p class="foo bar baz">
+</p>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input name=address maxlength=200>
+<input name='address' maxlength='200'>
+<input name="address" maxlength="200">
+<div class="foo"></div>
 <div   class="foo"   ></div>
 <div class="foo bar"></div>
 <div class="foo bar" id="header"></div>
@@ -244,62 +378,6 @@ and HTML5 Apps. It also documents Mozilla products, like Firefox OS.">
     baz
   "
 >
-</p>
-
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<input name=address maxlength=200>
-<input name=address maxlength=200>
-<input name=address maxlength=200>
-<div class=foo></div>
-<div class=foo></div>
-<div class="foo bar"></div>
-<div class="foo bar" id=header></div>
-<div class="foo bar" id=header></div>
-<div data-prettier></div>
-<div data-prettier=true></div>
-<meta property=og:description content="The Mozilla Developer Network (MDN) provides
-information about Open Web technologies including HTML, CSS, and APIs for both Web sites
-and HTML5 Apps. It also documents Mozilla products, like Firefox OS.">
-<div attribute>String</div>
-<div attribute>String</div>
-<div attribute>String</div>
-<div attribute>String</div>
-<div attribute>String</div>
-<div attribute>String</div>
-<div attribute>String</div>
-<div attribute>String</div>
-<div attribute>String</div>
-<div attribute="attribute = attribute"></div>
-<div attribute>String</div>
-<div attribute>String</div>
-<div attribute>String</div>
-<article id=electriccars data-columns=3 data-index-number=12314 data-parent=cars>
-</article>
-<article id=electriccars data-columns=3 data-index-number=12314 data-parent=cars>...</article>
-<article id=electriccars data-columns=3 data-index-number=12314 data-parent=cars>
-  ...
-</article>
-<article id=electriccars data-columns=3 data-index-number=12314 data-parent=cars>
-
-</article>
-<article id=electriccars data-columns=3 data-index-number=12314 data-parent=cars>
-
-
-
-</article>
-<x>
-</x>
-<x a=1>
-</x>
-<x a=1 b=2>
-</x>
-<x a=1 b=2 c=3>
-</x>
-<p class="foo bar baz">
 </p>
 
 ```

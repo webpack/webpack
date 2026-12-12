@@ -30,11 +30,11 @@ Stylesheet[0,55]
 
 ```
 ::-webkit-scrollbar {
-color: red;
+  color: red;
 }.b {
-margin: 0;
+  margin: 0;
 }.c {
-color: red;
+  color: red;
 }
 ```
 
@@ -45,6 +45,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+::-webkit-scrollbar{color:red}.b{margin:0}.c{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ::-webkit-scrollbar{color:red}.b{margin:0}.c{color:red}

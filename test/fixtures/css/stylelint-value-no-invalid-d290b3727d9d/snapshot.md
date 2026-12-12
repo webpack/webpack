@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 @font-face {
-src: );
+  src: );
 }
 ```
 
@@ -26,4 +26,10 @@ src: );
 
 ```
 @font-face{src:)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { src: ); }
 ```

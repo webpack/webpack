@@ -22,7 +22,7 @@ Stylesheet[0,14]
 
 ```
 a {
-p: min(2, 3);
+  p: min(2, 3);
 }
 ```
 
@@ -30,4 +30,10 @@ p: min(2, 3);
 
 ```
 a{p:2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:min(2, 3)}
 ```

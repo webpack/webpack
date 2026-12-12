@@ -42,8 +42,8 @@ Program[0,119] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.defineProperty(RegExp.prototype, "source", {value: "changed"});
-console.log(/x/.source, {a: /y/}.a.source);
+Object.defineProperty(RegExp.prototype, "source", { value: "changed" });
+console.log(/x/.source, { a: /y/ }.a.source);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -56,4 +56,12 @@ Object.defineProperty(RegExp.prototype,"source",{value:"changed"});console.log(/
 
 ```
 Object.defineProperty(RegExp.prototype,"source",{value:"changed"}),console.log(/x/.source,/y/.source);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.defineProperty(RegExp.prototype, "source", { value: "changed" });
+console.log(/x/.source, { a: /y/ }.a.source);
+
 ```

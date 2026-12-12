@@ -24,12 +24,18 @@ warning[19,20]:unexpected-right-curly-bracket
 
 ```
 a {
-color: red;
-*zoom:1;
+  color: red;
+  *zoom:1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red;*zoom:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red;*zoom:1}

@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 a {
---x: 1px/*!k*/2px;
+  --x: 1px/*!k*/2px;
 }
 ```
 
@@ -30,6 +30,12 @@ a{--x:1px/*!k*/2px}
 ```
 
 ## prints {"mode":"minify","rewriteCustomProperties":true}: code
+
+```
+a{--x:1px/*!k*/2px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:1px/*!k*/2px}

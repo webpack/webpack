@@ -18,7 +18,7 @@ Stylesheet[0,12]
 
 ```
 a {
-color: red;
+  color: red;
 }
 ```
 
@@ -41,6 +41,12 @@ a{color:red}
 ```
 
 ## prints {"mode":"minify","recurseBlocks":false}: code
+
+```
+a{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red}

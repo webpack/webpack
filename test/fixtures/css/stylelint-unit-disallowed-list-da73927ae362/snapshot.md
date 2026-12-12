@@ -29,7 +29,12 @@ Stylesheet[0,46]
 
 ```
 a {
-@media screen and (max-width: 500px) {
+  @media screen and (max-width: 500px) {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @media screen and (max-width: 500px) { } }
 ```

@@ -21,7 +21,7 @@ Program[0,40] sourceType="module"
 
 ```
 function* test() {
-yield new Foo;
+  yield new Foo;
 }
 ```
 
@@ -29,4 +29,13 @@ yield new Foo;
 
 ```
 function*test(){yield new Foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* test() {
+  yield new Foo();
+}
+
 ```

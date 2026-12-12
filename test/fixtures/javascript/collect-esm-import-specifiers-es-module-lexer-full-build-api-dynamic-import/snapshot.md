@@ -26,3 +26,9 @@ const p = import("./x.js");
 ```
 const p=import("./x.js");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const p = import('./x.js');
+```

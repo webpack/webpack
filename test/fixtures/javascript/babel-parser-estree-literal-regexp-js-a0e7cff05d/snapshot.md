@@ -25,3 +25,10 @@ var a = /.*/i;
 ```
 var a=/.*/i;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = /.*/i;
+
+```

@@ -27,8 +27,8 @@ Program[0,82] sourceType="module"
 
 ```
 async function f() {
-await using using = of;
-for (await using using of of) ;
+  await using using = of;
+  for (await using using of of) ;
 }
 ```
 
@@ -36,4 +36,14 @@ for (await using using of of) ;
 
 ```
 async function f(){await using using=of;for(await using using of of);}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  await using using = of;
+  for (await using using of of);
+}
+
 ```

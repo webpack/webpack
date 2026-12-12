@@ -20,7 +20,7 @@ Stylesheet[0,32]
 
 ```
 a {
-transform: translate(calc(-0));
+  transform: translate(calc(-0));
 }
 ```
 
@@ -28,4 +28,10 @@ transform: translate(calc(-0));
 
 ```
 a{transform:translate(calc(0))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:translate(calc(-0))}
 ```

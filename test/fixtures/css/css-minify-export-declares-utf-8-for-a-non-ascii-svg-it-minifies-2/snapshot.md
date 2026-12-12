@@ -19,7 +19,7 @@ Stylesheet[0,52]
 
 ```
 a {
-background: url("data:image/svg+xml,<svg>x</svg>");
+  background: url("data:image/svg+xml,<svg>x</svg>");
 }
 ```
 
@@ -27,4 +27,10 @@ background: url("data:image/svg+xml,<svg>x</svg>");
 
 ```
 a{background:url(data:image/svg+xml,<svg>x</svg>)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:url("data:image/svg+xml,<svg>x</svg>")}
 ```

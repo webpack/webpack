@@ -29,8 +29,8 @@ Program[0,36] sourceType="module"
 ```
 var a = 1, b = 2;
 switch (a--) {
-default:
-b++;
+  default:
+  b++;
 }
 ```
 
@@ -44,4 +44,10 @@ var a=1,b=2;switch(a--){default:b++}
 
 ```
 var a=1,b=2;a--,b++;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var a=1,b=2;switch(a--){default:b++}
 ```

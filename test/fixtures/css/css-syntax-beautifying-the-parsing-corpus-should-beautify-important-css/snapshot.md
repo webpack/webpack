@@ -58,6 +58,36 @@ Stylesheet[0,428]
 
 ```
 .a {
+  prop: important;
+  color: red important;
+  width: 1px !important;
+  color: red !important;
+  color: red !important;
+  color: red !important;
+  color: red !important;
+  color: blue !important;
+  color: white !important;
+  margin: 10px !important;
+  padding: 20px !important;
+  width: 100px !important;
+  height: 100px important;
+  z-index: 1 "" !important;
+  padding: 1px !important;
+  prop: red !important;
+  color: red !important;
+}/*! test *//*! test */
+```
+
+## prints {"mode":"minify"}: code
+
+```
+.a{prop:important;color:red important;margin:10px!important;width:100px!important;height:100px important;z-index:1""!important;padding:1px!important;prop:red!important;color:red!important}/*! test *//*! test */
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a {
 prop: important;
 color: red important;
 width: 1px !important;
@@ -76,10 +106,4 @@ padding: 1px !important;
 prop: red !important;
 color: red !important;
 }/*! test *//*! test */
-```
-
-## prints {"mode":"minify"}: code
-
-```
-.a{prop:important;color:red important;margin:10px!important;width:100px!important;height:100px important;z-index:1""!important;padding:1px!important;prop:red!important;color:red!important}/*! test *//*! test */
 ```

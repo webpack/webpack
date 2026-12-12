@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-caption-side: block-start;
+  caption-side: block-start;
 }
 ```
 
@@ -27,4 +27,10 @@ caption-side: block-start;
 
 ```
 a{caption-side:block-start}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { caption-side: block-start; }
 ```

@@ -24,3 +24,13 @@ class MyClass {}
 ```
 class MyClass{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class MyClass {
+  /*   :: prop: string; */
+    /*   :: prop2: number; */
+}
+
+```

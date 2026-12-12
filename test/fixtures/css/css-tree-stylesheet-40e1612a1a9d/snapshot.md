@@ -19,7 +19,7 @@ Stylesheet[10,36]
 
 ```
 s {
-p: v;
+  p: v;
 }
 ```
 
@@ -27,4 +27,14 @@ p: v;
 
 ```
 s{p:v}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* test */
+s {
+    p: v
+}
+/* test */
 ```

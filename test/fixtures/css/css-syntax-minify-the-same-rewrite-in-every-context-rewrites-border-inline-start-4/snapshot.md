@@ -28,9 +28,9 @@ Stylesheet[0,60]
 
 ```
 @container card (width>=400px) {
-.a {
-border-inline-start: none;
-}
+  .a {
+    border-inline-start: none;
+  }
 }
 ```
 
@@ -41,6 +41,12 @@ border-inline-start: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@container card (width>=400px){.a{border-inline-start:none}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @container card (width>=400px){.a{border-inline-start:none}}

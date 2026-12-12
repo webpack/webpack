@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-font-size: 1.2em;
+  font-size: 1.2em;
 }
 ```
 
@@ -27,4 +27,10 @@ font-size: 1.2em;
 
 ```
 a{font-size:1.2em}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: 1.2em; }
 ```

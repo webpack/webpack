@@ -34,11 +34,11 @@ Program[0,58] sourceType="module"
 
 ```
 function f(o) {
-return function() {
-var v;
-v = o.m;
-return v;
-}()();
+  return function() {
+    var v;
+    v = o.m;
+    return v;
+  }()();
 }
 ```
 
@@ -52,4 +52,10 @@ function f(o){return function(){var v;v=o.m;return v}()()}
 
 ```
 function f(n){return(0,n.m)()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o){return function(){var v;v=o.m;return v}()()}
 ```

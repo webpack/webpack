@@ -25,8 +25,8 @@ Program[0,40] sourceType="module"
 
 ```
 function m() {
-var t = class {};
-return new t;
+  var t = class {};
+  return new t;
 }
 ```
 
@@ -40,4 +40,10 @@ function m(){var t=class{};return new t}
 
 ```
 function m(){return new class{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(){var t=class{};return new t}
 ```

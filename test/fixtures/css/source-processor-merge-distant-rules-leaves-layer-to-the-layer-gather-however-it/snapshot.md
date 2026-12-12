@@ -35,15 +35,15 @@ Stylesheet[0,59]
 
 ```
 @layer L {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }.b {
-margin: 0;
+  margin: 0;
 }@layer L {
-.c {
-color: blue;
-}
+  .c {
+    color: blue;
+  }
 }
 ```
 
@@ -57,4 +57,10 @@ color: blue;
 
 ```
 @layer L{.a{color:red}.c{color:blue}}.b{margin:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer L{.a{color:red}}.b{margin:0}@layer L{.c{color:blue}}
 ```

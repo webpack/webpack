@@ -27,11 +27,11 @@ Program[0,39] sourceType="module"
 
 ```
 function f() {
-switch (a) {
-case 1:
-b();
-c();
-}
+  switch (a) {
+    case 1:
+    b();
+    c();
+  }
 }
 ```
 
@@ -45,4 +45,10 @@ function f(){switch(a){case 1:b();c()}}
 
 ```
 function f(){if(a===1)b(),c()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(a){case 1:b();c()}}
 ```

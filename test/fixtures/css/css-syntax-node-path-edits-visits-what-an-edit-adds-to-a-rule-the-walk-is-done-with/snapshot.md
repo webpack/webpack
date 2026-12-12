@@ -24,16 +24,22 @@ Stylesheet[0,15]
 
 ```
 a {
-b {
-c: d;
-}
-e {
-f: g;
-}
+  b {
+    c: d;
+  }
+  e {
+    f: g;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{b{c:d}e{f:g}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{b{c:d}e{f:g}}

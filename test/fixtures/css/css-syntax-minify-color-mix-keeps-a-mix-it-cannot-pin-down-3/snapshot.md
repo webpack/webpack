@@ -27,7 +27,7 @@ Stylesheet[0,43]
 
 ```
 a {
-color: color-mix(in oklab-ish, red, blue);
+  color: color-mix(in oklab-ish, red, blue);
 }
 ```
 
@@ -35,4 +35,10 @@ color: color-mix(in oklab-ish, red, blue);
 
 ```
 a{color:color-mix(in oklab-ish,red,blue)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in oklab-ish, red, blue)}
 ```

@@ -22,9 +22,9 @@ Stylesheet[0,87]
 
 ```
 a {
-border-block-end-style: dashed;
-border-block-end-width: 2px;
-border-block-end-color: #00f;
+  border-block-end-style: dashed;
+  border-block-end-width: 2px;
+  border-block-end-color: #00f;
 }
 ```
 
@@ -32,4 +32,10 @@ border-block-end-color: #00f;
 
 ```
 a{border-block-end:2px dashed#00f}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-block-end-style:dashed;border-block-end-width:2px;border-block-end-color:#00f}
 ```

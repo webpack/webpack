@@ -21,7 +21,7 @@ Stylesheet[0,22]
 
 ```
 a {
-@import "a.css";
+  @import "a.css";
 }
 ```
 
@@ -29,4 +29,11 @@ a {
 
 ```
 a{@import "a.css"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @import "a.css" }
+
 ```

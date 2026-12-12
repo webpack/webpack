@@ -22,7 +22,7 @@ Program[0,24] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new Map([ [ foo(), bar() ] ]);
+new Map([[foo(), bar()]]);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -35,4 +35,10 @@ new Map([[foo(),bar()]]);
 
 ```
 foo(),bar();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+new Map([[foo(),bar()]])
 ```

@@ -30,10 +30,10 @@ Program[0,55] sourceType="module"
 ```
 const y = 1;
 class x {
-static {
-var x = 42;
-var y;
-}
+  static {
+    var x = 42;
+    var y;
+  }
 }
 ```
 
@@ -41,4 +41,12 @@ var y;
 
 ```
 const y=1;class x{static{var x=42;var y}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const y = 1;
+class x { static { var x = 42; var y; } }
+
 ```

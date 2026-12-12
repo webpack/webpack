@@ -33,46 +33,38 @@ warning[28670,28671]:unexpected-right-curly-bracket warning[28707,28708]:unexpec
 ## prints {"mode":"beautify"}: code
 
 ```
-length 35574, sha256 6879ee5b96db1a31
+length 45826, sha256 b0ece39c99aa16db
 .p {
-a {
-top: calc(1px + 1%);
-right: anchor(top);
-bottom: calc(1px + 1%);
-left: anchor(top);
-}
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
+  a {
+    top: calc(1px + 1%);
+    right: anchor(top);
+    bottom: calc(1px + 1%);
+    left: anchor(top);
+  }
+  .c0>d0 {
+    color: red;
+    margin: 1px;
+  }
+  .c1>d1 {
+    color: red;
+    margin
 …
-848px;
-}
-.c848>d848 {
-color: red;
-margin: 849px;
-}
-.c849>d849 {
-color: red;
-margin: 850px;
-}
-@media print {
-a {
-co;
-}
-lor: color-mix(in srgb,#123,red);
-}
-a {
-co;
-}
-lor: color-mix(in srgb,#123,blue);
+x;
+  }
+  .c849>d849 {
+    color: red;
+    margin: 850px;
+  }
+  @media print {
+    a {
+      co;
+    }
+    lor: color-mix(in srgb,#123,red);
+  }
+  a {
+    co;
+  }
+  lor: color-mix(in srgb,#123,blue);
 }
 ```
 
@@ -83,4 +75,13 @@ length 28697, sha256 afd53e2bdaaadf54
 .p{a{inset:calc(1px + 1%)anchor(top)}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color:red;margin
 …
 gin:847px}.c847>d847{color:red;margin:848px}.c848>d848{color:red;margin:849px}.c849>d849{color:red;margin:850px}@media print{a{co}lor:color-mix(in srgb,#123,red)}a{co}lor:color-mix(in srgb,#123,blue)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 28743, sha256 3cf1a170f1a3211f
+.p{a{top:calc(1px + 1%);right:anchor(top);bottom:calc(1px + 1%);left:anchor(top)}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{
+…
+n:847px}.c847>d847{color:red;margin:848px}.c848>d848{color:red;margin:849px}.c849>d849{color:red;margin:850px}@media print{a{co}lor:color-mix(in srgb,#123,red)}a{co}lor:color-mix(in srgb,#123,blue)}}}
 ```

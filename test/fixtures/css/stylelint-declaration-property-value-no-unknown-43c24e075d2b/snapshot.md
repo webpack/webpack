@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-word-break: auto-phrase;
+  word-break: auto-phrase;
 }
 ```
 
@@ -27,4 +27,10 @@ word-break: auto-phrase;
 
 ```
 a{word-break:auto-phrase}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { word-break: auto-phrase; }
 ```

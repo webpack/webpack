@@ -25,12 +25,18 @@ warning[10,11]:missing-qualified-rule-block
 
 ```
 .f {
-&:is(a);
-color: red;
+  &:is(a);
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.f{&:is(a);color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .f{&:is(a);color:red}

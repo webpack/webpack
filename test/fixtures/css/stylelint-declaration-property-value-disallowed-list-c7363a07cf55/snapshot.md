@@ -19,7 +19,7 @@ Stylesheet[0,48]
 
 ```
 a {
--webkit-animation-timing-function: linear;
+  -webkit-animation-timing-function: linear;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-webkit-animation-timing-function:linear}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-animation-timing-function: linear; }
 ```

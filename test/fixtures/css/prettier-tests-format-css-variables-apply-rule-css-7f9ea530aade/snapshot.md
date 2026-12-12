@@ -112,22 +112,22 @@ Stylesheet[63,523]
 
 ```
 :root {
---toolbar-theme: {
+  --toolbar-theme: {
     background-color: hsl(120, 70%, 95%);
     border-radius: 4px;
     border: 1px solid var(--theme-color late);
   };
---toolbar-title-theme: {
+  --toolbar-title-theme: {
     color: green;
   };
 }:root {
---without-semi: {color:red;};
+  --without-semi: {color:red;};
 }:root {
---like-a-apply-rule: {
+  --like-a-apply-rule: {
   color:red;} /* no semi here*/
   --another-prop: blue;
 }:root {
---like-a-apply-rule: {
+  --like-a-apply-rule: {
   color:red;} /* no semi here*/
   --another-one-like-a-apply-rule: {
     color:red;
@@ -139,4 +139,40 @@ Stylesheet[63,523]
 
 ```
 :root{--toolbar-theme:{background-color: hsl(120,70%,95%); border-radius: 4px; border: 1px solid var(--theme-color late);};--toolbar-title-theme:{color: green;}}:root{--without-semi:{color:red;}}:root{--like-a-apply-rule:{color:red;}--another-prop: blue}:root{--like-a-apply-rule:{color:red;}--another-one-like-a-apply-rule:{color:red;}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* http://tabatkins.github.io/specs/css-apply-rule/#defining */
+
+:root {
+  --toolbar-theme: {
+    background-color: hsl(120, 70%, 95%);
+    border-radius: 4px;
+    border: 1px solid var(--theme-color late);
+  };
+  --toolbar-title-theme: {
+    color: green;
+  };
+}
+
+:root {
+  --without-semi: {color:red;}
+}
+
+:root {
+  --like-a-apply-rule: {
+  color:red;} /* no semi here*/
+  --another-prop: blue;
+}
+
+:root {
+  --like-a-apply-rule: {
+  color:red;} /* no semi here*/
+  --another-one-like-a-apply-rule: {
+    color:red;
+  };
+}
+
 ```

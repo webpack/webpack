@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 a {
-height: max-content;
+  height: max-content;
 }
 ```
 
@@ -32,4 +32,10 @@ a{height:max-content}
 
 ```
 a{height:-webkit-max-content;height:max-content}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{height:max-content}
 ```

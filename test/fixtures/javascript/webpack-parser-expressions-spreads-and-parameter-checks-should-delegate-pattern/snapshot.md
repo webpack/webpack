@@ -33,8 +33,8 @@ Program[0,60] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function f({a}, [b], c = 1, ...rest) {
-return a + b + c;
+function f({ a }, [b], c = 1, ...rest) {
+  return a + b + c;
 }
 ```
 
@@ -42,4 +42,10 @@ return a + b + c;
 
 ```
 function f({a},[b],c=1,...rest){return a+b+c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f({ a }, [b], c = 1, ...rest) { return a + b + c; }
 ```

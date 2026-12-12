@@ -24,10 +24,10 @@ Stylesheet[0,35]
 
 ```
 a {
-color: red;
-&:autofill {
-color: blue;
-}
+  color: red;
+  &:autofill {
+    color: blue;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ a{color:red;&:autofill{color:blue}}
 
 ```
 a{color:red}a:-webkit-autofill{color:blue}a:autofill{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;&:autofill{color:blue}}
 ```

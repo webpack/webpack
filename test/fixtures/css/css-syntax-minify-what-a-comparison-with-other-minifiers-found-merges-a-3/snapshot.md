@@ -20,8 +20,8 @@ Stylesheet[0,39]
 
 ```
 a {
-container-type: size;
-container-name: a;
+  container-type: size;
+  container-name: a;
 }
 ```
 
@@ -29,4 +29,10 @@ container-name: a;
 
 ```
 a{container:a/size}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{container-type:size;container-name:a}
 ```

@@ -29,9 +29,9 @@ Stylesheet[0,72]
 
 ```
 :-webkit-full-screen {
-color: red;
+  color: red;
 }:fullscreen,input::placeholder {
-color: red;
+  color: red;
 }
 ```
 
@@ -42,6 +42,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+:-webkit-full-screen{color:red}:fullscreen,input::placeholder{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :-webkit-full-screen{color:red}:fullscreen,input::placeholder{color:red}

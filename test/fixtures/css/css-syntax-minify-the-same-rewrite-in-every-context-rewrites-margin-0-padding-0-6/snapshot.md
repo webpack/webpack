@@ -34,12 +34,12 @@ Stylesheet[0,88]
 
 ```
 @container card (width>=400px) {
-.a {
-margin: 0;
-padding: 0;
-list-style: none;
-margin-left: -15px;
-}
+  .a {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    margin-left: -15px;
+  }
 }
 ```
 
@@ -53,4 +53,10 @@ margin-left: -15px;
 
 ```
 @container card (width>=400px){.a{margin:0 0 0-15px;padding:0;list-style:none}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@container card (width>=400px){.a{margin:0;padding:0;list-style:none;margin-left:-15px}}
 ```

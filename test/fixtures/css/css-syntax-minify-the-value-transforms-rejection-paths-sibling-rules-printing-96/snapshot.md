@@ -26,15 +26,21 @@ Stylesheet[0,28]
 
 ```
 a {
-top: 0;
+  top: 0;
 }b {
-top: 1px;
+  top: 1px;
 }c {
-top: 2px;
+  top: 2px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{top:0}b{top:1px}c{top:2px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{top:0}b{top:1px}c{top:2px}

@@ -26,11 +26,17 @@ Stylesheet[0,32]
 
 ```
 :-webkit-any(.a,.b.c) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:-webkit-any(.a,.b.c){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :-webkit-any(.a,.b.c){color:red}

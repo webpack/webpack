@@ -53,3 +53,9 @@ if(a)console.log(f());for(;;)console.log(1);x=console.log(2);
 ```
 if(a);for(;;);x=void 0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(a)console.log(f());for(;;)console.log(1);x=console.log(2);
+```

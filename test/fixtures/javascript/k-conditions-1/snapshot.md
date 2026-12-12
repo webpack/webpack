@@ -84,14 +84,14 @@ Program[0,196] sourceType="module"
 ```
 x ? this.b = 0 : this.b = 1;
 function f(t) {
-t() ? this.c = a : this.c = b;
+  t() ? this.c = a : this.c = b;
 }
 class A extends B {
-constructor() {
-x ? this.d = 0 : this.d = 1;
-super();
-y() ? this.e = 2 : this.e = 3;
-}
+  constructor() {
+    x ? this.d = 0 : this.d = 1;
+    super();
+    y() ? this.e = 2 : this.e = 3;
+  }
 }
 ```
 
@@ -105,4 +105,21 @@ x?this.b=0:this.b=1;function f(t){t()?this.c=a:this.c=b}class A extends B{constr
 
 ```
 this.b=+!x;function f(t){this.c=t()?a:b}class A extends B{constructor(){x?this.d=0:this.d=1,super(),this.e=y()?2:3}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x ? this.b = 0 : this.b = 1;
+function f(t) {
+	t() ? this.c = a : this.c = b;
+}
+class A extends B {
+	constructor() {
+		x ? this.d = 0 : this.d = 1;
+		super();
+		y() ? this.e = 2 : this.e = 3;
+	}
+}
+
 ```

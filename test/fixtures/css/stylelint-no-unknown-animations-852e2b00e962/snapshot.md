@@ -36,9 +36,8 @@ Stylesheet[0,78]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes fOo {
-}a {
-animation: fOo 100Ms CuBiC-bEzIeR(0.1, 0.7, 1.0, 0.1);
+@keyframes fOo {}a {
+  animation: fOo 100Ms CuBiC-bEzIeR(0.1, 0.7, 1.0, 0.1);
 }
 ```
 
@@ -46,4 +45,10 @@ animation: fOo 100Ms CuBiC-bEzIeR(0.1, 0.7, 1.0, 0.1);
 
 ```
 @keyframes fOo{}a{animation:fOo.1s cubic-bezier(.1,.7,1.0,.1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes fOo {} a { animation: fOo 100Ms CuBiC-bEzIeR(0.1, 0.7, 1.0, 0.1); }
 ```

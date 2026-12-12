@@ -18,7 +18,7 @@ Stylesheet[0,25]
 
 ```
 a {
-block-size: max-content;
+  block-size: max-content;
 }
 ```
 
@@ -32,4 +32,10 @@ a{block-size:max-content}
 
 ```
 a{block-size:-moz-max-content;block-size:max-content}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{block-size:max-content}
 ```

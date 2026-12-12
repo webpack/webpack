@@ -30,12 +30,12 @@ Program[0,49] sourceType="module"
 
 ```
 class A {
-#x;
-#y;
+  #x;
+  #y;
 }
 class B {
-#x=0;
-#y=1;
+  #x=0;
+  #y=1;
 }
 ```
 
@@ -43,4 +43,13 @@ class B {
 
 ```
 class A{#x;#y}class B{#x=0;#y=1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { #x; #y; }
+
+class B { #x = 0; #y = 1; }
+
 ```

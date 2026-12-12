@@ -25,7 +25,7 @@ Stylesheet[0,21]
 
 ```
 a {
-inset: 0 0 0 0;
+  inset: 0 0 0 0;
 }
 ```
 
@@ -33,4 +33,10 @@ inset: 0 0 0 0;
 
 ```
 a{inset:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { inset: 0 0 0 0; }
 ```

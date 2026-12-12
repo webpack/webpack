@@ -28,11 +28,11 @@ Program[0,52] sourceType="module"
 
 ```
 function f() {
-switch (d) {
-case 1:
-for (k in o) break;
-g();
-}
+  switch (d) {
+    case 1:
+    for (k in o) break;
+    g();
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ function f(){switch(d){case 1:for(k in o)break;g()}}
 
 ```
 function f(){if(d===1){for(k in o)break;g()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(d){case 1:for(k in o)break;g()}}
 ```

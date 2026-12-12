@@ -21,7 +21,7 @@ Program[0,46] sourceType="module"
 
 ```
 async function foo(promise) {
-await promise;
+  await promise;
 }
 ```
 
@@ -29,4 +29,10 @@ await promise;
 
 ```
 async function foo(promise){await promise}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function foo(promise) { await promise; }
 ```

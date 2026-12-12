@@ -23,9 +23,8 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-[ng:cloak=x] {
-} {
-color: red;
+[ng:cloak=x] {} {
+  color: red;
 }
 ```
 
@@ -33,4 +32,10 @@ color: red;
 
 ```
 {color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[ng:cloak=x]{}{color:red}
 ```

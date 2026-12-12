@@ -72,9 +72,9 @@ x = (() => !a)()();
 x = `${(() => !a)()}`;
 x = (() => void a)()``;
 function q() {
-do {
-break;
-} while (e);
+  do {
+    break;
+  } while (e);
 }
 ```
 
@@ -88,4 +88,10 @@ x=(()=>-a)()**2;x=(()=>!a)().b;x=(()=>!a)()();x=`${(()=>!a)()}`;x=(()=>void a)()
 
 ```
 x=(-a)**2,x=(!a).b,x=(!a)(),x=`${!a}`,x=(void a)``;function q(){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=(()=>-a)()**2;x=(()=>!a)().b;x=(()=>!a)()();x=`${(()=>!a)()}`;x=(()=>void a)()``;function q(){do{break}while(e)}
 ```

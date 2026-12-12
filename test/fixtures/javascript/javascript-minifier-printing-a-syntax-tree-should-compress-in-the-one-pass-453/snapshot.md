@@ -30,13 +30,13 @@ Program[0,53] sourceType="module"
 
 ```
 function f() {
-a: for (;;) {
-switch (d) {
-case 1:
-break a;
-}
-g();
-}
+  a: for (;;) {
+    switch (d) {
+      case 1:
+      break a;
+    }
+    g();
+  }
 }
 ```
 
@@ -50,4 +50,10 @@ function f(){a:for(;;){switch(d){case 1:break a}g()}}
 
 ```
 function f(){a:for(;;){if(d===1)break a;g()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){a:for(;;){switch(d){case 1:break a}g()}}
 ```

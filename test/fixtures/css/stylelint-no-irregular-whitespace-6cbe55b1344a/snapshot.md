@@ -23,7 +23,7 @@ Stylesheet[0,43]
 
 ```
 a {
-cursor: url("pointer.cur "), pointer;
+  cursor: url("pointer.cur "), pointer;
 }
 ```
 
@@ -31,4 +31,10 @@ cursor: url("pointer.cur "), pointer;
 
 ```
 a{cursor:url("pointer.cur "),pointer}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { cursor: url("pointer.cur "), pointer; }
 ```

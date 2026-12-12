@@ -23,7 +23,7 @@ Stylesheet[0,19]
 
 ```
 a:NOT(b:HOVER) {
-c: d;
+  c: d;
 }
 ```
 
@@ -31,4 +31,10 @@ c: d;
 
 ```
 a:not(b:hover){c:d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:NOT(b:HOVER){c:d}
 ```

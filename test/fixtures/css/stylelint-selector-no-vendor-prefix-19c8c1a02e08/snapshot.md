@@ -22,7 +22,7 @@ Stylesheet[0,45]
 
 ```
 input::-ms-input-placeholder {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -30,4 +30,10 @@ color: pink;
 
 ```
 input::-ms-input-placeholder{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+input::-ms-input-placeholder { color: pink; }
 ```

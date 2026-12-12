@@ -26,11 +26,11 @@ Stylesheet[0,36]
 
 ```
 a {
-.some-selector {
-b {
-top: 0;
-}
-}
+  .some-selector {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ top: 0;
 
 ```
 a{.some-selector{b{top:0}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { .some-selector { b { top: 0; }}}
 ```

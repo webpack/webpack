@@ -21,8 +21,8 @@ Stylesheet[0,68]
 
 ```
 foo {
-thing: foo;
--ms-thing: foo;
+  thing: foo;
+  -ms-thing: foo;
 }
 ```
 
@@ -30,4 +30,15 @@ thing: foo;
 
 ```
 foo{thing:foo;-ms-thing:foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+foo {
+  /* prettier-ignore */
+  thing:     foo;
+  -ms-thing: foo;
+}
+
 ```

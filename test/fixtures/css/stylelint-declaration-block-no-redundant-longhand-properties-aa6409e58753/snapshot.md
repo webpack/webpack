@@ -31,13 +31,13 @@ Stylesheet[0,143]
 
 ```
 a {
-font-style: italic;
-font-variant: normal;
-font-weight: bold;
-font-size: .8em;
-font-family: Arial;
-line-height: 1.2;
-font-stretch: normal;
+  font-style: italic;
+  font-variant: normal;
+  font-weight: bold;
+  font-size: .8em;
+  font-family: Arial;
+  line-height: 1.2;
+  font-stretch: normal;
 }
 ```
 
@@ -45,4 +45,10 @@ font-stretch: normal;
 
 ```
 a{font-style:italic;font-variant:normal;font-weight:700;font-size:.8em;font-family:Arial;line-height:1.2;font-stretch:100%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-style: italic; font-variant: normal; font-weight: bold; font-size: .8em; font-family: Arial; line-height: 1.2; font-stretch: normal; }
 ```

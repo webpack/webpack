@@ -21,7 +21,7 @@ Program[0,41] sourceType="module"
 
 ```
 function f() {
-return () => () => this;
+  return () => () => this;
 }
 ```
 
@@ -29,4 +29,10 @@ return () => () => this;
 
 ```
 function f(){return()=>()=>this}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return () => () => this; }
 ```

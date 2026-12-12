@@ -44,3 +44,9 @@ x=RegExp("</script");y="\x3c!--"+"\\\x3c!--"+"<\/script>"+"--\x3e";
 ```
 x=RegExp("</script"),y="\x3c!--\\\x3c!--<\/script>--\x3e";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = RegExp('</script'); y = '<!--' + '\\<!--' + '</script>' + '-->'
+```

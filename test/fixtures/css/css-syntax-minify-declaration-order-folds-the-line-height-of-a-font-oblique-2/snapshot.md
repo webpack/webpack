@@ -26,7 +26,7 @@ Stylesheet[0,34]
 
 ```
 a {
-font: oblique 10deg 12px/2 serif;
+  font: oblique 10deg 12px/2 serif;
 }
 ```
 
@@ -37,6 +37,12 @@ a{font:oblique 10deg 12px/2 serif}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{font:oblique 10deg 12px/2 serif}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font:oblique 10deg 12px/2 serif}

@@ -23,7 +23,7 @@ Stylesheet[0,37]
 
 ```
 input[type=BLOCK] {
-display: block;
+  display: block;
 }
 ```
 
@@ -31,4 +31,10 @@ display: block;
 
 ```
 input[type=BLOCK]{display:block}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+input[type=BLOCK] { display: block; }
 ```

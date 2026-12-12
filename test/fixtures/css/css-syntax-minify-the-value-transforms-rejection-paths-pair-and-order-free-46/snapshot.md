@@ -40,14 +40,20 @@ Stylesheet[0,108]
 
 ```
 a {
-border-top: 1px solid red;
-border-bottom: 1px solid red;
-border-left: 1px solid red;
-border-right: 1px solid red;
+  border-top: 1px solid red;
+  border-bottom: 1px solid red;
+  border-left: 1px solid red;
+  border-right: 1px solid red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{border-top:1px solid red;border-bottom:1px solid red;border-left:1px solid red;border-right:1px solid red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{border-top:1px solid red;border-bottom:1px solid red;border-left:1px solid red;border-right:1px solid red}

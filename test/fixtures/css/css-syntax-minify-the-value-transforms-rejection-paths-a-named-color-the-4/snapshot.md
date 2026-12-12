@@ -18,7 +18,7 @@ Stylesheet[0,29]
 
 ```
 a {
-color: lightgoldenrodyellow;
+  color: lightgoldenrodyellow;
 }
 ```
 
@@ -26,4 +26,10 @@ color: lightgoldenrodyellow;
 
 ```
 a{color:#fafad2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:lightgoldenrodyellow}
 ```

@@ -26,11 +26,11 @@ Stylesheet[0,35]
 
 ```
 h1 {
-margin: 0;
+  margin: 0;
 }p {
-all: unset;
+  all: unset;
 }p {
-margin: 0;
+  margin: 0;
 }
 ```
 
@@ -41,6 +41,12 @@ h1{margin:0}p{all:unset}p{margin:0}
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+h1{margin:0}p{all:unset}p{margin:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 h1{margin:0}p{all:unset}p{margin:0}

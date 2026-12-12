@@ -24,10 +24,10 @@ Stylesheet[0,78]
 
 ```
 a {
--ms-flex-wrap: wrap;
-flex-wrap: wrap;
--ms-flex-direction: row;
-flex-direction: row;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -ms-flex-direction: row;
+  flex-direction: row;
 }
 ```
 
@@ -41,4 +41,10 @@ a{-ms-flex-wrap:wrap;flex-wrap:wrap;-ms-flex-direction:row;flex-direction:row}
 
 ```
 a{flex-flow:wrap}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-ms-flex-wrap:wrap;flex-wrap:wrap;-ms-flex-direction:row;flex-direction:row}
 ```

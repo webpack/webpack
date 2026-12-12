@@ -19,7 +19,7 @@ Stylesheet[0,20]
 
 ```
 a {
-display: FLEX;
+  display: FLEX;
 }
 ```
 
@@ -27,4 +27,10 @@ display: FLEX;
 
 ```
 a{display:flex}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: FLEX; }
 ```

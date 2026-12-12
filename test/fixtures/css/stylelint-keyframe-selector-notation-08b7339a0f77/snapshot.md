@@ -24,8 +24,7 @@ Stylesheet[0,28]
 
 ```
 @keyframes foo {
-0%, 0% {
-}
+  0%, 0% {}
 }
 ```
 
@@ -33,4 +32,10 @@ Stylesheet[0,28]
 
 ```
 @keyframes foo{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo { 0%, 0% {} }
 ```

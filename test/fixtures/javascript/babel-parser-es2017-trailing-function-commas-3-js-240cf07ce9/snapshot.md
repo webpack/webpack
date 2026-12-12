@@ -22,7 +22,7 @@ Program[0,25] sourceType="module"
 
 ```
 class Foo {
-bar(a) {}
+  bar(a) {}
 }
 ```
 
@@ -30,4 +30,10 @@ bar(a) {}
 
 ```
 class Foo{bar(a){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo { bar(a,) { } }
 ```

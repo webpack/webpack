@@ -33,7 +33,7 @@ Stylesheet[0,59]
 
 ```
 a {
-font: var(--foo, normal normal 400 16px/0px cursive);
+  font: var(--foo, normal normal 400 16px/0px cursive);
 }
 ```
 
@@ -41,4 +41,10 @@ font: var(--foo, normal normal 400 16px/0px cursive);
 
 ```
 a{font:var(--foo,normal normal 400 16px/0px cursive)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: var(--foo, normal normal 400 16px/0px cursive); }
 ```

@@ -24,11 +24,17 @@ Program[0,31] sourceType="module"
 
 ```
 "use strict";
-({a: 1, a: 2});
+({ a: 1, a: 2 });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 "use strict";({a:1,a:2});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+'use strict'; ({ a: 1, a: 2 });
 ```

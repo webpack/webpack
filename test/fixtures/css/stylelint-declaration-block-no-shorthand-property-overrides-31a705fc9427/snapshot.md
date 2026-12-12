@@ -25,8 +25,8 @@ Stylesheet[0,52]
 
 ```
 a {
-border-style: dotted;
-border: 1px solid black;
+  border-style: dotted;
+  border: 1px solid black;
 }
 ```
 
@@ -34,4 +34,10 @@ border: 1px solid black;
 
 ```
 a{border-style:dotted;border:1px solid#000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-style: dotted; border: 1px solid black; }
 ```

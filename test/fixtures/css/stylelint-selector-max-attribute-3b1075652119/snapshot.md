@@ -27,6 +27,16 @@ Stylesheet[56,193]
 ## prints {"mode":"beautify"}: code
 
 ```
-[foo], [bar], [foo] {
-}
+[foo], [bar], [foo] {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-max-attribute */
+[foo], /* stylelint-disable-next-line selector-max-attribute */
+[bar],
+/* stylelint-disable-next-line selector-max-attribute */
+[foo]
+{}
 ```

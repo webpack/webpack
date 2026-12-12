@@ -7,7 +7,7 @@ comment[0,23|4,20|0,4]<!-- text[23,24] open[24,27|25,26] text[27,43] close[43,47
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,135]
   childNodes[0]: Comment[0,23] value=" Single comment "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -53,6 +53,20 @@ comment -->
 
 <p>After multi-line</p>
 
+<p>Empty comment above</p>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- Single comment -->
+<p>Between comments</p>
+<!-- Multi
+line
+comment -->
+<p>After multi-line</p>
+<!---->
 <p>Empty comment above</p>
 
 ```

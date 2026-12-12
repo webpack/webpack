@@ -25,3 +25,9 @@ Program[0,8] sourceType="module"
 ```
 日本語=[];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+日本語 = []
+```

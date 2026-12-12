@@ -19,7 +19,7 @@ Stylesheet[0,20]
 
 ```
 a {
-display: fixed;
+  display: fixed;
 }
 ```
 
@@ -27,4 +27,10 @@ display: fixed;
 
 ```
 a{display:fixed}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: fixed }
 ```

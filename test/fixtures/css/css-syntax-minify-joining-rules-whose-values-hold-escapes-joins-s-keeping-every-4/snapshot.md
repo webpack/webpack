@@ -28,11 +28,11 @@ Stylesheet[0,54]
 
 ```
 .a {
-background: url(a{b.png);
-color: red;
-top: 1px;
+  background: url(a{b.png);
+  color: red;
+  top: 1px;
 }.a {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -52,4 +52,10 @@ top: 0;
 
 ```
 .a{color:red;background:url(a{b.png);top:1px}.a{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:url(a{b.png);color:red;top:1px}.a{top:0}
 ```

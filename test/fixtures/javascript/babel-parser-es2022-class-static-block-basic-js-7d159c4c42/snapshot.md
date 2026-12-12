@@ -30,10 +30,10 @@ Program[0,70] sourceType="module"
 
 ```
 class C {
-static foo() {}
-static {
-this.bar = this.foo;
-}
+  static foo() {}
+  static {
+    this.bar = this.foo;
+  }
 }
 ```
 
@@ -41,4 +41,16 @@ this.bar = this.foo;
 
 ```
 class C{static foo(){}static{this.bar=this.foo}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  static foo() {}
+  static {
+    this.bar = this.foo;
+  }
+}
+
 ```

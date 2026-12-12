@@ -102,10 +102,10 @@ Program[0,277] sourceType="module"
 ```
 var c = 1;
 function run(y, z) {
-var x = !(1 >= (c = 0, "24") || y) ? 0 : z, w = 1;
-var list = [ !(1 >= (c = 2, "24") || y) ? 0 : z, w ];
-!(1 >= (c = 3, "24") || y) ? list.push("t") : list.push("f");
-return [ x, w, c, list ];
+  var x = !(1 >= (c = 0, "24") || y) ? 0 : z, w = 1;
+  var list = [!(1 >= (c = 2, "24") || y) ? 0 : z, w];
+  !(1 >= (c = 3, "24") || y) ? list.push("t") : list.push("f");
+  return [x, w, c, list];
 }
 console.log(run(true, 2), run(false, 3));
 ```
@@ -120,4 +120,19 @@ var c=1;function run(y,z){var x=!(1>=(c=0,"24")||y)?0:z,w=1;var list=[!(1>=(c=2,
 
 ```
 var c=1;function run(r,s){var t=(1>=(c=0,"24"),r)?s:0,u=[(1>=(c=2,"24"),r)?s:0,1];1>=(c=3,"24"),r?u.push("f"):u.push("t");return[t,1,c,u]}console.log(run(!0,2),run(!1,3));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var c = 1;
+function run(y, z) {
+	var x = !(1 >= ((c = 0), "24") || y) ? 0 : z,
+		w = 1;
+	var list = [!(1 >= ((c = 2), "24") || y) ? 0 : z, w];
+	!(1 >= ((c = 3), "24") || y) ? list.push("t") : list.push("f");
+	return [x, w, c, list];
+}
+console.log(run(true, 2), run(false, 3));
+
 ```

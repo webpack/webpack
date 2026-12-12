@@ -22,7 +22,7 @@ Program[0,25] sourceType="module"
 
 ```
 function f() {
-while (1) g();
+  while (1) g();
 }
 ```
 
@@ -36,4 +36,10 @@ function f(){while(1)g()}
 
 ```
 function f(){for(;;)g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){while(1)g()}
 ```

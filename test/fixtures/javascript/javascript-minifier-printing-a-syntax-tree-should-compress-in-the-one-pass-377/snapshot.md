@@ -26,7 +26,7 @@ Program[0,33] sourceType="module"
 
 ```
 function f(a, c) {
-return (a ? a : a) && c;
+  return (a ? a : a) && c;
 }
 ```
 
@@ -40,4 +40,10 @@ function f(a,c){return(a?a:a)&&c}
 
 ```
 function f(a,c){return a&&c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,c){return(a?a:a)&&c}
 ```

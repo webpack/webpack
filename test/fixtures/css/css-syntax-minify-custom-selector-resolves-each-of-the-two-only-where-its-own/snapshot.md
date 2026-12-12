@@ -37,9 +37,9 @@ Stylesheet[0,78]
 
 ```
 @custom-media --m (x:1);@custom-selector :--h h1;@media (--m) {
-:--h {
-color: red;
-}
+  :--h {
+    color: red;
+  }
 }
 ```
 
@@ -59,4 +59,10 @@ color: red;
 
 ```
 @custom-media --m (x:1);@media (--m){:is(h1){color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m (x:1);@custom-selector :--h h1;@media (--m){:--h{color:red}}
 ```

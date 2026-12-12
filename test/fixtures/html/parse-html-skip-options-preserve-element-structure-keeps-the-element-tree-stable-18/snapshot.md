@@ -7,7 +7,7 @@ text[0,2] open[2,8|3,7] text[8,10] open[10,16|11,15] text[16,18] close[18,25|20,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,67]
   childNodes: Element[2,67] name="html" name[3,7] content[8,60] startTag[2,8] endTag[60,67]
     childNodes[0]: Element[10,18] name="head" name[11,15] content[16,18] startTag[10,16]
       childNodes: Text[16,18] value="  "
@@ -37,7 +37,7 @@ warning[2,8]:expected-doctype-but-got-start-tag
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,67]
   childNodes: Element[2,67] name="html" name[3,7] content[8,60] startTag[2,8] endTag[60,67]
     childNodes[0]: Element[10,18] name="head" name[11,15] content[16,18] startTag[10,16]
     childNodes[1]: Element[27,67] name="body" name[28,32] content[33,67] startTag[27,33]
@@ -46,7 +46,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"comments":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,67]
   childNodes: Element[2,67] name="html" name[3,7] content[8,60] startTag[2,8] endTag[60,67]
     childNodes[0]: Element[10,18] name="head" name[11,15] content[16,18] startTag[10,16]
     childNodes[1]: Element[27,67] name="body" name[28,32] content[33,67] startTag[27,33]
@@ -55,7 +55,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,67]
   childNodes: Element[2,67] name="html" name[3,7] content[8,60] startTag[2,8] endTag[60,67]
     childNodes[0]: Element[10,18] name="head" name[11,15] content[16,18] startTag[10,16]
     childNodes[1]: Element[27,67] name="body" name[28,32] content[33,67] startTag[27,33]
@@ -64,8 +64,14 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"comments":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,67]
   childNodes: Element[2,67] name="html" name[3,7] content[8,60] startTag[2,8] endTag[60,67]
     childNodes[0]: Element[10,18] name="head" name[11,15] content[16,18] startTag[10,16]
     childNodes[1]: Element[27,67] name="body" name[28,32] content[33,67] startTag[27,33]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+  <html>  <head>  </head>  <body> a &amp; b &#60; c </body> </html>
 ```

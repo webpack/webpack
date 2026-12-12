@@ -16,6 +16,12 @@ Stylesheet[23,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}
+a {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable */
+a {}
 ```

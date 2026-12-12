@@ -20,6 +20,11 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-[href^=https] {
-}
+[href^=https] {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[href^=https] { }
 ```

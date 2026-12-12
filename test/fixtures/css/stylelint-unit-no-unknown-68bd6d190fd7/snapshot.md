@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-margin: 10--my-other-unit;
+  margin: 10--my-other-unit;
 }
 ```
 
@@ -27,4 +27,10 @@ margin: 10--my-other-unit;
 
 ```
 a{margin:10--my-other-unit}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: 10--my-other-unit; }
 ```

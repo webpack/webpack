@@ -24,9 +24,9 @@ Stylesheet[0,35]
 
 ```
 @supports (content:"((x))") {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 
@@ -34,4 +34,10 @@ x: 1;
 
 ```
 @supports(content:"((x))"){a{x:1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (content:"((x))"){a{x:1}}
 ```

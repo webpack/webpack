@@ -24,9 +24,9 @@ Stylesheet[0,30]
 
 ```
 @media (MIN-WIDTH:1px) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ b: c;
 
 ```
 @media (WIDTH>=1px){a{b:c}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (MIN-WIDTH:1px){a{b:c}}
 ```

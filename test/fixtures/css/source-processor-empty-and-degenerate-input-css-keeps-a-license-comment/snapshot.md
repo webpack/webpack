@@ -18,11 +18,17 @@ Stylesheet[11,17]
 
 ```
 /*! keep */a {
-b: c;
+  b: c;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+/*! keep */a{b:c}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 /*! keep */a{b:c}

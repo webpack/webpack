@@ -20,7 +20,7 @@ Stylesheet[0,33]
 
 ```
 a {
-transform: rotate(100grad);
+  transform: rotate(100grad);
 }
 ```
 
@@ -28,4 +28,10 @@ transform: rotate(100grad);
 
 ```
 a{transform:rotate(90deg)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: rotate(100grad); }
 ```

@@ -76,16 +76,16 @@ Program[0,281] sourceType="module"
 
 ```
 function scoped(value) {
-var hook;
-return () => hook ? hook(value) : value;
+  var hook;
+  return () => hook ? hook(value) : value;
 }
 function block(value) {
-let hook;
-return hook ? hook(value) : value + 1;
+  let hook;
+  return hook ? hook(value) : value + 1;
 }
 function kept(value) {
-var hook;
-return hook ? 2 : String(hook) + value;
+  var hook;
+  return hook ? 2 : String(hook) + value;
 }
 console.log(scoped(3)(), block(4), kept(5));
 ```
@@ -106,4 +106,23 @@ function scoped(value){return()=>value}function block(value){return value+1}func
 
 ```
 function scoped(o){return()=>o}function block(o){return o+1}function kept(o){return"undefined"+o}console.log(scoped(3)(),block(4),kept(5));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function scoped(value) {
+	var hook;
+	return () => (hook ? hook(value) : value);
+}
+function block(value) {
+	let hook;
+	return hook ? hook(value) : value + 1;
+}
+function kept(value) {
+	var hook;
+	return hook ? 2 : String(hook) + value;
+}
+console.log(scoped(3)(), block(4), kept(5));
+
 ```

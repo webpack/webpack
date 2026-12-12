@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-font-weight: INHERIT;
+  font-weight: INHERIT;
 }
 ```
 
@@ -27,4 +27,10 @@ font-weight: INHERIT;
 
 ```
 a{font-weight:INHERIT}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-weight: INHERIT; }
 ```

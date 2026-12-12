@@ -45,10 +45,10 @@ Program[0,95] sourceType="module"
 
 ```
 function m() {
-return g(), 1;
+  return g(), 1;
 }
 function n() {
-return h(), 0;
+  return h(), 0;
 }
 f((m(), a));
 f(n() ? a : b);
@@ -58,4 +58,18 @@ f(n() ? a : b);
 
 ```
 function m(){return g(),1}function n(){return h(),0}f((m(),a));f(n()?a:b);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function m() {
+	return g(), 1;
+}
+function n() {
+	return h(), 0;
+}
+f((m(), a));
+f(n() ? a : b);
+
 ```

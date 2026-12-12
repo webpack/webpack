@@ -25,3 +25,10 @@ Program[0,7] sourceType="module"
 ```
 ({})<x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({}<x)
+
+```

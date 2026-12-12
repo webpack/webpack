@@ -29,11 +29,17 @@ Stylesheet[0,36]
 
 ```
 a {
-color: color(from red oklch r g b);
+  color: color(from red oklch r g b);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:color(from red oklch r g b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:color(from red oklch r g b)}

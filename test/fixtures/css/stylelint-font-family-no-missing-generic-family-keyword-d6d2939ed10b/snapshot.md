@@ -22,7 +22,7 @@ Stylesheet[0,42]
 
 ```
 a {
-font-family: "Noto Serif", fangsong;
+  font-family: "Noto Serif", fangsong;
 }
 ```
 
@@ -30,4 +30,10 @@ font-family: "Noto Serif", fangsong;
 
 ```
 a{font-family:Noto Serif,fangsong}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Noto Serif", fangsong; }
 ```

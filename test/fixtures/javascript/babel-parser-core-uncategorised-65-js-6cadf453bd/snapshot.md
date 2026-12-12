@@ -21,8 +21,8 @@ Program[0,50] sourceType="module"
 
 ```
 switch (answer) {
-case 42:
-bingo();
+  case 42:
+  bingo();
 }
 ```
 
@@ -30,4 +30,10 @@ bingo();
 
 ```
 switch(answer){case 42:bingo()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (answer) { case 42: /* perfect */ bingo() }
 ```

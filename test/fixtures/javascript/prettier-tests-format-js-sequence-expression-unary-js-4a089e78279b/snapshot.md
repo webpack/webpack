@@ -26,11 +26,24 @@ Program[0,96] sourceType="module"
 
 ```
 !(a, b);
-!(aLongIdentifierName, aLongIdentifierName, aLongIdentifierName, aLongIdentifierName);
+!(
+  aLongIdentifierName,
+  aLongIdentifierName,
+  aLongIdentifierName,
+  aLongIdentifierName
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 !(a,b);!(aLongIdentifierName,aLongIdentifierName,aLongIdentifierName,aLongIdentifierName);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+!(a, b);
+!(aLongIdentifierName, aLongIdentifierName, aLongIdentifierName, aLongIdentifierName);
+
 ```

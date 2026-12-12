@@ -41,7 +41,7 @@ Stylesheet[0,57]
 
 ```
 a {
-color: rgb(from rgb(127 127 127 / 25%) 0 0 0 / 50%);
+  color: rgb(from rgb(127 127 127 / 25%) 0 0 0 / 50%);
 }
 ```
 
@@ -49,4 +49,10 @@ color: rgb(from rgb(127 127 127 / 25%) 0 0 0 / 50%);
 
 ```
 a{color:#00000080}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgb(from rgb(127 127 127 / 25%) 0 0 0 / 50%) }
 ```

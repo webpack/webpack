@@ -58,16 +58,16 @@ for (x in y) ;
 for (x of y) ;
 a: ;
 b: {
-break b;
+  break b;
 }
 c: for (;;) continue c;
 switch (a) {}
 switch (a) {
-case 1:
-case 2:
-b();
-break;
-default:
+  case 1:
+  case 2:
+  b();
+  break;
+  default:
 }
 ```
 
@@ -114,4 +114,10 @@ for(;;);while(a);for(x in y);for(x of y);for(;;)continue;a;switch(a){case 1:case
 
 ```
 for(;;);while(a);for(x in y);for(x of y);for(;;)continue;a;switch(a){case 1:case 2:b()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (;;) ; while (a) ; for (x in y) ; for (x of y) ; a: ; b: { break b } c: for (;;) continue c; switch (a) {} switch (a) { case 1: case 2: b(); break; default: }
 ```

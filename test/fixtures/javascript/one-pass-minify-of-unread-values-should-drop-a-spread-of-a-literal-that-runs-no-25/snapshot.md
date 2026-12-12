@@ -21,12 +21,6 @@ Program[0,16] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Math.sin(...[ a ]);
-```
-
-## prints {"mode":"minify"}: code
-
-```
 Math.sin(...[a]);
 ```
 
@@ -34,4 +28,10 @@ Math.sin(...[a]);
 
 ```
 Math.sin(a);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Math.sin(...[a])
 ```

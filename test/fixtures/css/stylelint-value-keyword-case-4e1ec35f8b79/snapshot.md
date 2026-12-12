@@ -20,7 +20,7 @@ Stylesheet[0,30]
 
 ```
 a {
-color: Foo(--camelCase);
+  color: Foo(--camelCase);
 }
 ```
 
@@ -28,4 +28,10 @@ color: Foo(--camelCase);
 
 ```
 a{color:foo(--camelCase)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: Foo(--camelCase); }
 ```

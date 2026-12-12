@@ -18,7 +18,7 @@ Stylesheet[0,35]
 
 ```
 @font-face {
-font-weight: bolder;
+  font-weight: bolder;
 }
 ```
 
@@ -26,4 +26,10 @@ font-weight: bolder;
 
 ```
 @font-face{font-weight:bolder}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { font-weight: bolder; }
 ```

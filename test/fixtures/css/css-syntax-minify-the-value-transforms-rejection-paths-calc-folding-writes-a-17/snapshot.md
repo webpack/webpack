@@ -23,7 +23,7 @@ Stylesheet[0,27]
 
 ```
 a {
-aspect-ratio: calc(1 - 1);
+  aspect-ratio: calc(1 - 1);
 }
 ```
 
@@ -31,4 +31,10 @@ aspect-ratio: calc(1 - 1);
 
 ```
 a{aspect-ratio:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{aspect-ratio:calc(1 - 1)}
 ```

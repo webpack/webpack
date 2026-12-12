@@ -30,7 +30,7 @@ Stylesheet[0,45]
 
 ```
 h1:not(.heading, .title, .content) {
-color: red;
+  color: red;
 }
 ```
 
@@ -38,4 +38,10 @@ color: red;
 
 ```
 h1:not(.heading,.title,.content){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h1:not(.heading, .title, .content){color:red}
 ```

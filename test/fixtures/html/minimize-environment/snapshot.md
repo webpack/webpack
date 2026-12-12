@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] attr[22,26|28,30|27,28|30,31]" open[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,935]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,935] name="html" name[17,21] content[32,935] startTag[16,32]
     attributes: Attribute[22,31] name="lang" value="en" name[22,26] value[28,30]
@@ -94,4 +94,33 @@ Document[0,0]
 
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<style>
+	/* the keyword stays a keyword */
+	.t01 { background-color: rgba(0, 0, 0, 0) }
+	/* the four longhands stay longhands: `inset` is CSS Position 3 */
+	.t02 { top: 1px; right: 2px; bottom: 1px; left: 2px }
+	/* the media feature keeps the `min-` spelling */
+	@media (min-width: 1200px) { .t03 { color: red } }
+	/* the pair stays two longhands: `place-items` is CSS Box Alignment 3 */
+	.t05 { align-items: center; justify-items: end }
+	/* rounding is not gated, so it still applies; the length keeps its unit
+	   because that rewrite is off for every target, not only a gated one */
+	.t04 { width: 16px; height: 33.33333333% }
+</style>
+</head>
+<body>
+<p style="color: rgba(0, 0, 0, 0)">a style attribute is gated too</p>
+<p style="top: 1px; right: 2px; bottom: 1px; left: 2px">...for every gate</p>
+<p style="align-items: center; justify-items: end">...including this one</p>
+</body>
+</html>
+
 ```

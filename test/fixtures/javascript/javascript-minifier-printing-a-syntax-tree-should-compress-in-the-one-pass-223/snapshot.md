@@ -36,7 +36,7 @@ Program[0,73] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ "abc"[1], "abc"["1"], "abc"[5], "abc"["01"], "😀"[1], "abc"[1]() ];
+x = ["abc"[1], "abc"["1"], "abc"[5], "abc"["01"], "😀"[1], "abc"[1]()];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -49,4 +49,10 @@ x=["abc"[1],"abc"["1"],"abc"[5],"abc"["01"],"😀"[1],"abc"[1]()];
 
 ```
 x=["b","b",void 0,void 0,"\ude00","abc"[1]()];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=["abc"[1],"abc"["1"],"abc"[5],"abc"["01"],"\ud83d\ude00"[1],"abc"[1]()]
 ```

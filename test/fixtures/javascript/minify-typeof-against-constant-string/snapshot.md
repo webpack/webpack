@@ -78,13 +78,13 @@ Program[0,338] sourceType="module"
 const strundefined = "undefined";
 const kind = "object";
 export function offset(elem) {
-var box = {top: 0};
-if (typeof elem.getBoundingClientRect !== strundefined) {
-box = elem.getBoundingClientRect();
+  var box = { top: 0 };
+  if (typeof elem.getBoundingClientRect !== strundefined) {
+    box = elem.getBoundingClientRect();
+  }
+  return [box.top, typeof elem === kind];
 }
-return [ box.top, typeof elem === kind ];
-}
-console.log(offset({getBoundingClientRect: () => ({top: 2})}), offset({}));
+console.log(offset({ getBoundingClientRect: () => ({ top: 2 }) }), offset({}));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -97,4 +97,23 @@ const strundefined="undefined";const kind="object";export function offset(elem){
 
 ```
 export function offset(elem){var box={top:0};if(elem.getBoundingClientRect!==void 0)box=elem.getBoundingClientRect();return[box.top,"object"==typeof elem]}console.log(offset({getBoundingClientRect:()=>({top:2})}),offset({}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const strundefined = "undefined";
+const kind = "object";
+export function offset(elem) {
+	var box = { top: 0 };
+	if (typeof elem.getBoundingClientRect !== strundefined) {
+		box = elem.getBoundingClientRect();
+	}
+	return [box.top, typeof elem === kind];
+}
+console.log(
+	offset({ getBoundingClientRect: () => ({ top: 2 }) }),
+	offset({})
+);
+
 ```

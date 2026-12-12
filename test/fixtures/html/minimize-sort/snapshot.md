@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,23] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,422]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,422] name="html" name[17,21] content[22,422] startTag[16,22]
     childNodes[0]: Element[23,50] name="head" name[24,28] content[29,50] startTag[23,29]
@@ -96,4 +96,24 @@ Document[0,0]
 
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sort</title>
+</head>
+<body>
+<div zz="1" aa="2" mm="3" class="zz aa mm">attributes and class both sort</div>
+<div class="b a b">duplicates go, whichever order</div>
+<a href="/x" ping="/z /a">ping keeps its request order</a>
+<svg><rect zz="1" aa="2"/></svg>
+<div data-only="1">one attribute needs no order</div>
+<script src="/a.js" type="text/javascript" async></script>
+</body>
+</html>
+
 ```

@@ -62,11 +62,11 @@ Program[0,119] sourceType="module"
 
 ```
 !function() {
-var a = "\\.";
-var w = "[^" + a + "]";
-var d = /(W)/.source.replace("W", w);
-var t = new RegExp("" + "^" + d + n + "$");
-g(t, w, a);
+  var a = "\\.";
+  var w = "[^" + a + "]";
+  var d = /(W)/.source.replace("W", w);
+  var t = new RegExp("" + "^" + d + n + "$");
+  g(t, w, a);
 }();
 ```
 
@@ -80,4 +80,10 @@ g(t, w, a);
 
 ```
 !function(){var a="[^\\.]";g(RegExp("^"+"(W)".replace("W",a)+n+"$"),a,"\\.")}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+!function(){var a="\\.";var w="[^"+a+"]";var d=/(W)/.source.replace("W",w);var t=new RegExp(""+"^"+d+n+"$");g(t,w,a)}()
 ```

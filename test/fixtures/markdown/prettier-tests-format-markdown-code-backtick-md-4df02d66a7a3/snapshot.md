@@ -22,3 +22,16 @@ console.log("hello world!");
 
 ````
 `````
+
+## prints {"mode":"copy"}: code
+
+```````````
+``````````
+
+```js
+console.log("hello world!");
+```
+
+``````````
+
+```````````

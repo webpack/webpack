@@ -20,7 +20,7 @@ Stylesheet[0,21]
 
 ```
 .foo {
-fill: black;
+  fill: black;
 }
 ```
 
@@ -28,4 +28,10 @@ fill: black;
 
 ```
 .foo{fill:#000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { fill: black; }
 ```

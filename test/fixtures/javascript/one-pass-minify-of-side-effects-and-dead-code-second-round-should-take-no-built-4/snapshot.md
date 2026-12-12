@@ -38,10 +38,11 @@ Program[0,81] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.getPrototypeOf([]).join = function() {
-return "j";
-};
-console.log([ 1, 2 ].join("-"));
+Object.getPrototypeOf([]).join =
+  function() {
+    return "j";
+  };
+console.log([1, 2].join("-"));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -54,4 +55,10 @@ Object.getPrototypeOf([]).join=function(){return"j"};console.log([1,2].join("-")
 
 ```
 Object.getPrototypeOf([]).join=function(){return"j"},console.log([1,2].join("-"));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.getPrototypeOf([]).join=function(){return"j"};console.log([1,2].join("-"))
 ```

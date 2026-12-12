@@ -19,11 +19,17 @@ Stylesheet[0,12]
 
 ```
 a {
-p: pow(1%);
+  p: pow(1%);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:pow(1%)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:pow(1%)}

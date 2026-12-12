@@ -79,14 +79,14 @@ Program[0,258] sourceType="module"
 
 ```
 class X {
-static a=new.target;
-static b=foo = 1 + bar(new.target);
-static c=() => new.target;
-static d=(foo = new.target) => {};
-e=new.target;
-f=foo = 1 + bar(new.target);
-g=() => new.target;
-h=(foo = new.target) => {};
+  static a=new.target;
+  static b=foo = 1 + bar(new.target);
+  static c=() => new.target;
+  static d=(foo = new.target) => {};
+  e=new.target;
+  f=foo = 1 + bar(new.target);
+  g=() => new.target;
+  h=(foo = new.target) => {};
 }
 ```
 
@@ -94,4 +94,20 @@ h=(foo = new.target) => {};
 
 ```
 class X{static a=new.target;static b=foo=1+bar(new.target);static c=()=>new.target;static d=(foo=new.target)=>{};e=new.target;f=foo=1+bar(new.target);g=()=>new.target;h=(foo=new.target)=>{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class X {
+  static a = new.target;
+  static b = (foo = 1 + bar(new.target));
+  static c = () => new.target;
+  static d = (foo = new.target) => {};
+  e = new.target;
+  f = (foo = 1 + bar(new.target));
+  g = () => new.target;
+  h = (foo = new.target) => {};
+}
+
 ```

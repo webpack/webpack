@@ -23,7 +23,7 @@ Stylesheet[0,33]
 
 ```
 a {
-transform: translate(1, 1);
+  transform: translate(1, 1);
 }
 ```
 
@@ -31,4 +31,10 @@ transform: translate(1, 1);
 
 ```
 a{transform:translate(1,1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: translate(1, 1); }
 ```

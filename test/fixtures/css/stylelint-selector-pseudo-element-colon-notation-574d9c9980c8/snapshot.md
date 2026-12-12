@@ -22,7 +22,7 @@ Stylesheet[0,33]
 
 ```
 a::grammar-error {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -30,4 +30,10 @@ color: pink;
 
 ```
 a::grammar-error{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::grammar-error { color: pink; }
 ```

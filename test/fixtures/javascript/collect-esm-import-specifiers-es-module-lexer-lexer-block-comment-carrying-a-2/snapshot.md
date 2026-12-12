@@ -27,3 +27,10 @@ function foo() {}
 ```
 export default async;function foo(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default async /*
+*/ function foo () {}
+```

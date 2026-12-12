@@ -26,6 +26,5 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-.ab.cd :not(.ef.gh) {
-}
+.ab.cd :not(.ef.gh) {}
 ```

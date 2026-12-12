@@ -19,11 +19,17 @@ Program[0,28] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import([ x, y ], attributes);
+import([x, y], attributes);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 import([x,y],attributes);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import([ x, y ], attributes)
 ```

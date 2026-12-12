@@ -23,9 +23,9 @@ Stylesheet[0,33]
 
 ```
 @keyframes k {
-0% {
-grid-column: 1/3;
-}
+  0% {
+    grid-column: 1/3;
+  }
 }
 ```
 
@@ -36,6 +36,12 @@ grid-column: 1/3;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@keyframes k{0%{grid-column:1/3}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes k{0%{grid-column:1/3}}

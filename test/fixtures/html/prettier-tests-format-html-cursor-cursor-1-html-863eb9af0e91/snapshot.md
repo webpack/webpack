@@ -7,7 +7,7 @@ comment[0,338|4,335|0,4]<!-- text[338,339] open[339,344|340,343] text[344,354] c
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,481]
   childNodes[0]: Comment[0,338] value=" At the time of adding this test, the cursor positioning we end up with\n     here seems clearly wrong.\n     I'm adding the test case anyway to demonstrate the brokenness and ensure\n     that if a future changes fixes it, it'll be obvious from the PR diff that\n     the fix happened.\n     Remove this comment if and when we fix it! "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -55,6 +55,27 @@ warning[339,344]:expected-doctype-but-got-start-tag
 
 </div>
 <script type=module>
+      import lib from './lib.js';
+  
+        function myFunction() { return 'foo'; }
+  </script>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- At the time of adding this test, the cursor positioning we end up with
+     here seems clearly wrong.
+     I'm adding the test case anyway to demonstrate the brokenness and ensure
+     that if a future changes fixes it, it'll be obvious from the PR diff that
+     the fix happened.
+     Remove this comment if and when we fix it! -->
+<div>bla bla
+
+
+</div>
+<script type="module">
       import lib from './lib.js';
   
         function myFunction() { return 'foo'; }

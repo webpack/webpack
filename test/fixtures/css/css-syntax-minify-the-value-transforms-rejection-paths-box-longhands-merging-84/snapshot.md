@@ -25,7 +25,7 @@ Stylesheet[0,33]
 
 ```
 .a:is([href="a'\")b"]) {
-color: red;
+  color: red;
 }
 ```
 
@@ -39,4 +39,10 @@ color: red;
 
 ```
 .a[href="a'\")b"]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:is([href="a'\")b"]){color:red}
 ```

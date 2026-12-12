@@ -7,7 +7,7 @@ open[0,3|1,2] text[3,18] close[18,22|20,21] text[22,23] attr[26,30|32,44|31,32|4
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,280]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -96,5 +96,24 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[95,96]:unexpected-charac
 <p>&#;</p>
 <p>&amp;#x;</p>
 <p>ϧ</p>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>Tom &amp; Jerry</p>
+<a href="?a=1&amp;b=2">link</a>
+<a href='?x=1&lt;2'>link2</a>
+<a href=?q=1&gt;2>link3</a>
+<p>&#65;&#66;&#67;</p>
+<p>&#x41;&#x42;&#x43;</p>
+<p>&#X41;</p>
+<p>bare & alone</p>
+<p>&unknown;</p>
+<p>&amp without semicolon</p>
+<p>&#;</p>
+<p>&#x;</p>
+<p>&#999;</p>
 
 ```

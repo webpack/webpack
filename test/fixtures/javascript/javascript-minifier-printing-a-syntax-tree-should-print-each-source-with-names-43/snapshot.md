@@ -36,11 +36,11 @@ Program[0,124] sourceType="module"
 
 ```
 async function f() {
-return (await x).y;
+  return (await x).y;
 }
 function* g() {
-yield a ? b : c;
-throw a++ + b;
+  yield a ? b : c;
+  throw a++ + b;
 }
 ```
 
@@ -85,4 +85,10 @@ async function f(){/*! a */ /*! b */return(await x).y}function*g(){/*! c */yield
 
 ```
 async function f(){/*! a */ /*! b */return(await x).y}function*g(){/*! c */yield a?b:c;/*! d */throw a+++b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f(){ return /*! a */ (await /*! b */ x).y } function* g(){ yield /*! c */ a ? b : c; throw /*! d */ a++ + b }
 ```

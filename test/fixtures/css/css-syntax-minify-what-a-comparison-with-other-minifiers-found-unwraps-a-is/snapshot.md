@@ -23,11 +23,17 @@ Stylesheet[0,19]
 
 ```
 .a:is(:before) {
-x: 1;
+  x: 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a:is(:before){x:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a:is(:before){x:1}

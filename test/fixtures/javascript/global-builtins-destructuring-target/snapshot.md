@@ -37,9 +37,12 @@ Program[0,81] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[globalThis.Math.abs] = [ function() {
-return 99;
-} ];
+[globalThis.Math.abs] =
+  [
+    function() {
+      return 99;
+    }
+  ];
 console.log(Math.abs(-1));
 ```
 
@@ -47,4 +50,11 @@ console.log(Math.abs(-1));
 
 ```
 [globalThis.Math.abs]=[function(){return 99}];console.log(Math.abs(-1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[globalThis.Math.abs] = [function () { return 99; }]; console.log(Math.abs(-1));
+
 ```

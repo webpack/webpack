@@ -28,10 +28,10 @@ Program[0,41] sourceType="module"
 
 ```
 function f(n) {
-if (!n) {
-return a, b;
-}
-return c;
+  if (!n) {
+    return a, b;
+  }
+  return c;
 }
 ```
 
@@ -45,4 +45,10 @@ function f(n){if(!n){return a,b}return c}
 
 ```
 function f(n){return n?c:(a,b)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(n){if(!n){return a,b}return c}
 ```

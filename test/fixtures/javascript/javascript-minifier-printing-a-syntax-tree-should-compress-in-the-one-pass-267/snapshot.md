@@ -27,9 +27,9 @@ Program[0,42] sourceType="module"
 
 ```
 function f(a) {
-if (a) return;
-var x;
-throw g();
+  if (a) return;
+  var x;
+  throw g();
 }
 ```
 
@@ -43,4 +43,10 @@ function f(a){if(a)return;var x;throw g()}
 
 ```
 function f(r){if(!r)throw g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a)return;var x;throw g()}
 ```

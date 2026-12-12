@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] attr[18,23|25,48|24,25|48,49]" open[15,50|16,17]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,59]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -37,4 +37,10 @@ warning[54,58]:adoption-agency-1.3
 
 ```
 <!doctype html><b title="<%= c %> &lt;%= d %&gt;"></b><p><b title="<%= c %> &lt;%= d %&gt;">a</b>b
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><b title="<%= c %> &lt;%= d %&gt;"><p>a</b>b
 ```

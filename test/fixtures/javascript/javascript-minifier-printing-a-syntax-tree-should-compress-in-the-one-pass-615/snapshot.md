@@ -86,32 +86,32 @@ Program[0,197] sourceType="module"
 
 ```
 while (x) {
-if (y) continue;
-z();
-w();
+  if (y) continue;
+  z();
+  w();
 }
 function f() {
-if (x) return;
-a();
-if (y) return;
-b();
-c();
+  if (x) return;
+  a();
+  if (y) return;
+  b();
+  c();
 }
 function n() {
-if (x) return;
-a();
-for (;;) b();
+  if (x) return;
+  a();
+  for (;;) b();
 }
 function m() {
-if (x) return;
-a();
-class K {}
-b(K);
+  if (x) return;
+  a();
+  class K {}
+  b(K);
 }
 function p() {
-if (x) return;
-a();
-b();
+  if (x) return;
+  a();
+  b();
 }
 ```
 
@@ -125,4 +125,10 @@ while(x){if(y)continue;z();w()}function f(){if(x)return;a();if(y)return;b();c()}
 
 ```
 for(;x;)if(!y)z(),w();function f(){if(!x){a();if(!y)b(),c()}}function n(){if(!x)for(a();;)b()}function m(){if(!x)a(),b(class{})}function p(){if(!x)a(),b()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+while(x){if(y)continue;z();w()}function f(){if(x)return;a();if(y)return;b();c()}function n(){if(x)return;a();for(;;)b()}function m(){if(x)return;a();class K{}b(K)}function p(){if(x)return;a();;b()}
 ```

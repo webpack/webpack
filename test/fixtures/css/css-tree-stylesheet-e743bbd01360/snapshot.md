@@ -23,10 +23,8 @@ Stylesheet[0,35]
 
 ```
 @media (max-width:1000px) {
-a {
-}
-@b {
-}
+  a {}
+  @b {}
 }
 ```
 
@@ -34,4 +32,10 @@ a {
 
 ```
 @media (width<=1000px){@b{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (max-width:1000px){a{};@b{}}
 ```

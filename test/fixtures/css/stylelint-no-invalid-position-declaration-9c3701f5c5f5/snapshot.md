@@ -24,7 +24,7 @@ Stylesheet[0,38]
 
 ```
 @supports (color: red) {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,4 +32,10 @@ color: red;
 
 ```
 @supports(color:red){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (color: red) { color: red; }
 ```

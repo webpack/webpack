@@ -24,6 +24,11 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[href='place'][data='place'] {
-}
+a[href='place'][data='place'] {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a[href='place'][data='place'] { }
 ```

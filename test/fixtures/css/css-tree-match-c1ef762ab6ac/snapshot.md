@@ -20,11 +20,17 @@ Stylesheet[0,20]
 
 ```
 a {
-p: paused forwards;
+  p: paused forwards;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:paused forwards}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:paused forwards}

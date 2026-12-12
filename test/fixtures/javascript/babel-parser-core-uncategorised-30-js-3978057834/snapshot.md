@@ -21,11 +21,17 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {get undef() {}};
+x = { get undef() {} };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x={get undef(){}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { get undef() {} }
 ```

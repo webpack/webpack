@@ -23,9 +23,9 @@ Stylesheet[0,43]
 
 ```
 #header {
-.navigation {
-display: BLOCK;
-}
+  .navigation {
+    display: BLOCK;
+  }
 }
 ```
 
@@ -33,4 +33,10 @@ display: BLOCK;
 
 ```
 #header{.navigation{display:block}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+#header { .navigation { display: BLOCK; } }
 ```

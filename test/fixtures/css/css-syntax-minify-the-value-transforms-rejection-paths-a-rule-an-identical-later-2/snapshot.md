@@ -32,15 +32,15 @@ Stylesheet[0,44]
 
 ```
 .a {
-.b {
-color: red;
-}
-.x {
-color: teal;
-}
-.b {
-color: red;
-}
+  .b {
+    color: red;
+  }
+  .x {
+    color: teal;
+  }
+  .b {
+    color: red;
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ color: red;
 
 ```
 .a{.x{color:teal}.b{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{.b{color:red}.x{color:teal}.b{color:red}}
 ```

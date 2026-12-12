@@ -20,7 +20,7 @@ Program[0,29] sourceType="module"
 
 ```
 function* x() {
-yield* /z/;
+  yield* /z/;
 }
 ```
 
@@ -28,4 +28,11 @@ yield* /z/;
 
 ```
 function*x(){yield*/z/}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* x() { yield* /z/ }
+
 ```

@@ -32,11 +32,25 @@ Program[0,99] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(valid ? helper.responseBody(this.currentUser) : helper.responseBody(this.defaultUser)).prop;
+(
+  valid ? helper.responseBody(this.currentUser) : helper.responseBody(
+    this.defaultUser
+  )
+).prop;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (valid?helper.responseBody(this.currentUser):helper.responseBody(this.defaultUser)).prop;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(valid
+  ? helper.responseBody(this.currentUser)
+  : helper.responseBody(this.defaultUser))
+.prop;
+
 ```

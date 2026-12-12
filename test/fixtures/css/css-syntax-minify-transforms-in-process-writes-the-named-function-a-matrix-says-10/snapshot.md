@@ -29,11 +29,17 @@ Stylesheet[0,61]
 
 ```
 a {
-transform: matrix(1.41421,1.41421,-1.16485,1.66358,100,200);
+  transform: matrix(1.41421,1.41421,-1.16485,1.66358,100,200);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:matrix(1.41421,1.41421,-1.16485,1.66358,100,200)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:matrix(1.41421,1.41421,-1.16485,1.66358,100,200)}

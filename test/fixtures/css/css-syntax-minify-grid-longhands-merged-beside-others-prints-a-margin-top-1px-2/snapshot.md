@@ -34,15 +34,15 @@ Stylesheet[0,173]
 
 ```
 a {
-margin-top: 1px;
-margin-right: 1px;
-margin-bottom: 1px;
-margin-left: 1px;
-grid-row-start: 1;
-grid-row-end: 2;
-grid-template-rows: 1px;
-grid-template-columns: 2px;
-grid-template-areas: "a";
+  margin-top: 1px;
+  margin-right: 1px;
+  margin-bottom: 1px;
+  margin-left: 1px;
+  grid-row-start: 1;
+  grid-row-end: 2;
+  grid-template-rows: 1px;
+  grid-template-columns: 2px;
+  grid-template-areas: "a";
 }
 ```
 
@@ -50,4 +50,10 @@ grid-template-areas: "a";
 
 ```
 a{grid-row:1/2;grid-template:"a"1px/2px;margin:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin-top:1px;margin-right:1px;margin-bottom:1px;margin-left:1px;grid-row-start:1;grid-row-end:2;grid-template-rows:1px;grid-template-columns:2px;grid-template-areas:"a"}
 ```

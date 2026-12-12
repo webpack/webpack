@@ -46,11 +46,11 @@ Program[0,76] sourceType="module"
 
 ```
 L: {
-for (var i = 0; i < 3; i++) {
-if (i == 1) break L;
-console.log(i);
-}
-console.log("after");
+  for (var i = 0; i < 3; i++) {
+    if (i == 1) break L;
+    console.log(i);
+  }
+  console.log("after");
 }
 ```
 
@@ -64,4 +64,10 @@ L:{for(var i=0;i<3;i++){if(i==1)break L;console.log(i)}console.log("after")}
 
 ```
 o:{for(var i=0;i<3;i++){if(i==1)break o;console.log(i)}console.log("after")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+L:{for(var i=0;i<3;i++){if(i==1)break L;console.log(i)}console.log("after")}
 ```

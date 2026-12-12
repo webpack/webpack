@@ -33,11 +33,17 @@ Program[0,37] sourceType="module"
 a ? b : c;
 new A;
 new B(1);
-[ 1, , 2 ];
+[1, , 2];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 a?b:c;new A;new B(1);[1,,2];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? b : c; new A; new B(1); [1, , 2];
 ```

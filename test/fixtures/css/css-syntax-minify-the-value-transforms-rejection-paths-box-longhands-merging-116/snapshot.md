@@ -24,10 +24,10 @@ Stylesheet[0,63]
 
 ```
 a {
-margin-top: auto;
-margin-right: 0;
-margin-bottom: 0;
-margin-left: 0;
+  margin-top: auto;
+  margin-right: 0;
+  margin-bottom: 0;
+  margin-left: 0;
 }
 ```
 
@@ -35,4 +35,10 @@ margin-left: 0;
 
 ```
 a{margin:auto 0 0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin-top:auto;margin-right:0;margin-bottom:0;margin-left:0}
 ```

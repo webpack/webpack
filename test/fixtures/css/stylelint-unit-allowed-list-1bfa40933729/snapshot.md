@@ -22,7 +22,7 @@ Stylesheet[0,23]
 
 ```
 a {
-top: calc(2vh*3);
+  top: calc(2vh*3);
 }
 ```
 
@@ -30,4 +30,10 @@ top: calc(2vh*3);
 
 ```
 a{top:6vh}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(2vh*3); }
 ```

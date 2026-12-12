@@ -23,10 +23,10 @@ Program[0,43] sourceType="module"
 
 ```
 function f() {
-for (;;) {
-x();
-continue;
-}
+  for (;;) {
+    x();
+    continue;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ function f(){for(;;){x();continue}}
 
 ```
 function f(){for(;;){x();continue;/*! c */}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){for(;;){x();continue/*! c */}}
 ```

@@ -39,3 +39,11 @@ Program[0,132] sourceType="module"
 ```
 ({}).bar.forEach(doStuff);({}).bar.forEach(doStuff);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+;/* 2 */ /** @type {{bar: string[]}} */ ({}).bar.forEach(doStuff)
+;/** @type {{bar: string[]}} */ /* 2 */ ({}).bar.forEach(doStuff)
+
+```

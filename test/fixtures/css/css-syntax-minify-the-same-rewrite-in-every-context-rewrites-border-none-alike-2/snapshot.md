@@ -26,9 +26,9 @@ Stylesheet[0,38]
 
 ```
 @media (width>=600px) {
-.a {
-border: none;
-}
+  .a {
+    border: none;
+  }
 }
 ```
 
@@ -39,6 +39,12 @@ border: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@media (width>=600px){.a{border:none}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media (width>=600px){.a{border:none}}

@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-white-space: -pre-wrap;
+  white-space: -pre-wrap;
 }
 ```
 
@@ -27,4 +27,10 @@ white-space: -pre-wrap;
 
 ```
 a{white-space:-pre-wrap}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { white-space: -pre-wrap; }
 ```

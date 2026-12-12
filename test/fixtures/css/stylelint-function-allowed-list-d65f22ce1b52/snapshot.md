@@ -25,8 +25,8 @@ Stylesheet[0,43]
 
 ```
 a {
-height: 10px;
-height: max(10px, 50%);
+  height: 10px;
+  height: max(10px, 50%);
 }
 ```
 
@@ -34,4 +34,10 @@ height: max(10px, 50%);
 
 ```
 a{height:10px;height:max(10px,50%)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: 10px; height: max(10px, 50%); }
 ```

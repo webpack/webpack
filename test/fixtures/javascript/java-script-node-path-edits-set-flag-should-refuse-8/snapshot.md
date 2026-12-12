@@ -19,11 +19,17 @@ Program[0,19] sourceType="module"
 
 ```
 function* f() {
-yield;
+  yield;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function*f(){yield}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function*f(){yield}

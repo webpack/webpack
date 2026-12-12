@@ -39,13 +39,13 @@ Stylesheet[0,65]
 
 ```
 a {
-color: red;
+  color: red;
 }.b,.c {
-margin: 0 auto;
+  margin: 0 auto;
 }@media (min-width:1px) {
-.d {
-top: 0;
-}
+  .d {
+    top: 0;
+  }
 }
 ```
 
@@ -53,4 +53,10 @@ top: 0;
 
 ```
 a{color:red}.b,.c{margin:0 auto}@media (width>=1px){.d{top:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red}.b,.c{margin:0 auto}@media (min-width:1px){.d{top:0}}
 ```

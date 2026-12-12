@@ -61,11 +61,17 @@ Program[0,668] sourceType="module"
 
 ```
 for (const division of collidingDivisions) {
-if (!division.properties.canRemove) {
-if (division.canContainSingleParagraph(startParagraph)) continue; else if (endParagraph !== division.endParagraph && division.canContainSingleParagraph(endParagraph)) continue; else {
-console.warn("deleteSelectedTextAndJoinRemainingNodes(): cannot delete because of must-keep division: " + division.properties.name);
-}
-}
+  if (!division.properties.canRemove) {
+    if (division.canContainSingleParagraph(startParagraph)) continue; else if (
+      endParagraph !== division.endParagraph &&
+        division.canContainSingleParagraph(endParagraph)
+    ) continue; else {
+      console.warn(
+        "deleteSelectedTextAndJoinRemainingNodes(): cannot delete because of must-keep division: " +
+          division.properties.name
+      );
+    }
+  }
 }
 ```
 
@@ -73,4 +79,19 @@ console.warn("deleteSelectedTextAndJoinRemainingNodes(): cannot delete because o
 
 ```
 for(const division of collidingDivisions){if(!division.properties.canRemove){if(division.canContainSingleParagraph(startParagraph))continue;else if(endParagraph!==division.endParagraph&&division.canContainSingleParagraph(endParagraph))continue;else{console.warn("deleteSelectedTextAndJoinRemainingNodes(): cannot delete because of must-keep division: "+division.properties.name)}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (const division of collidingDivisions) {
+	if (!division.properties.canRemove) {
+		if (division.canContainSingleParagraph(startParagraph)) continue; // selection starting in r/o div: always OK to delete
+		else if (endParagraph !== division.endParagraph && division.canContainSingleParagraph(endParagraph)) continue; // selection ending in r/o div: OK to delete IF it is NOT last paragraph (which would get absorbed)
+		else { // selection over whole r/o div OR ending in last paragraph (which would get absorbed) -> FAIL
+			console.warn('deleteSelectedTextAndJoinRemainingNodes(): cannot delete because of must-keep division: ' + division.properties.name);
+		}
+	}
+}
+
 ```

@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,23] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,216]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,216] name="html" name[17,21] content[22,216] startTag[16,22]
     childNodes[0]: Element[0,0] name="head"
@@ -65,4 +65,19 @@ warning[129,133]:unexpected-html-element-in-foreign-content warning[129,133]:une
 	<div><svg><g>after-end-tag</g></svg></div>
 	<svg>unterminated
 </svg></body>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+<body>
+	<svg><![CDATA[a]b]]></svg>
+	<svg><![CDATA[c]]]></svg>
+	<svg><![CDATA[d]]e]]></svg>
+	<svg><circle/></p>after-p
+	<div><svg><g></span>after-end-tag</svg></div>
+	<svg><![CDATA[unterminated
+
 ```

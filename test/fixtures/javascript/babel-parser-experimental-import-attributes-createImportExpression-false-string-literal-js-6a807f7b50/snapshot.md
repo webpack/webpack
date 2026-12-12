@@ -28,12 +28,20 @@ Program[0,98] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import foo from "foo.json"with{for: "for"};
-export { foo } from "foo.json"with{for: "for"};
+import foo from "foo.json"with{ for: "for" };
+export { foo } from "foo.json"with{ for: "for" };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 import foo from"foo.json"with{for:"for"};export{foo}from"foo.json"with{for:"for"};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import foo from "foo.json" with { for: "for" }
+export { foo } from "foo.json" with { for: "for" }
+
 ```

@@ -27,3 +27,10 @@ delete `x${a}`;
 ```
 delete`x${a}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+delete`x${a}`
+
+```

@@ -31,12 +31,18 @@ Program[0,39] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {a: 1}.a;
-x = [ 1, , 2, ...a ];
+x = { a: 1 }.a;
+x = [1, , 2, ...a];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x={a:1}.a;x=[1,,2,...a];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { a: 1 } . a; x = [ 1, , 2, ...a ];
 ```

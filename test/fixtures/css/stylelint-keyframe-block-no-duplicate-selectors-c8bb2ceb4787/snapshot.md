@@ -24,10 +24,8 @@ Stylesheet[0,32]
 
 ```
 @keyframes foo {
-from {
-}
-to {
-}
+  from {}
+  to {}
 }
 ```
 
@@ -35,4 +33,10 @@ to {
 
 ```
 @keyframes foo{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo { from {} to {} }
 ```

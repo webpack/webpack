@@ -27,7 +27,7 @@ Program[0,42] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const s = `${{a: "}"}.a}`;
+const s = `${{ a: "}" }.a}`;
 import "./a";
 ```
 
@@ -35,4 +35,10 @@ import "./a";
 
 ```
 const s=`${{a:"}"}.a}`;import"./a";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const s = `${{ a: "}" }.a}`; import "./a";
 ```

@@ -294,70 +294,88 @@ Program[0,1001] sourceType="module"
 ```
 var g;
 function F(v) {
-this.v = v;
+  this.v = v;
 }
-var a = {b: 1, m: function() {
-return this === a;
-}};
+var a =
+  {
+    b: 1,
+    m: function() {
+      return this === a;
+    }
+  };
 function f1(a) {
-var t;
-return t = a.b;
+  var t;
+  return t = a.b;
 }
 function f2(a) {
-var t;
-try {
-throw t = a.b;
-} catch (e) {
-return e;
-}
+  var t;
+  try {
+    throw t = a.b;
+  } catch (e) {
+    return e;
+  }
 }
 function f3(a) {
-var t;
-return [ t = a.b ];
+  var t;
+  return [t = a.b];
 }
 function f4(a) {
-var t;
-return new F(t = a.b).v;
+  var t;
+  return new F(t = a.b).v;
 }
 function f5(a) {
-var t;
-var u = t = a.b;
-return u;
+  var t;
+  var u = t = a.b;
+  return u;
 }
 function f6(a) {
-var t;
-return {p: t = a.b}.p;
+  var t;
+  return { p: t = a.b }.p;
 }
 function f7(a) {
-var t;
-return new (t = F)(a.b).v;
+  var t;
+  return new (t = F)(a.b).v;
 }
 function f8(a) {
-var t;
-return (t = a.m)();
+  var t;
+  return (t = a.m)();
 }
 function f9(a) {
-var t;
-g = t = a.b;
-return g;
+  var t;
+  g = t = a.b;
+  return g;
 }
 function f10(a) {
-var t;
-return delete (t = a.b);
+  var t;
+  return delete (t = a.b);
 }
 function f11(a) {
-var t;
-return typeof (t = a.b);
+  var t;
+  return typeof (t = a.b);
 }
 function f12(a) {
-var t;
-return {[t = a.b]: 1};
+  var t;
+  return { [t = a.b]: 1 };
 }
 function f13(a) {
-var t;
-return `${t = a.b}`;
+  var t;
+  return `${t = a.b}`;
 }
-console.log(f1(a), f2(a), f3(a), f4(a), f5(a), f6(a), f7(a), f8(a), f9(a), f10(a), f11(a), f12(a), f13(a));
+console.log(
+  f1(a),
+  f2(a),
+  f3(a),
+  f4(a),
+  f5(a),
+  f6(a),
+  f7(a),
+  f8(a),
+  f9(a),
+  f10(a),
+  f11(a),
+  f12(a),
+  f13(a)
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -370,4 +388,29 @@ var g;function F(v){this.v=v}var a={b:1,m:function(){return this===a}};function 
 
 ```
 var g;function F(v){this.v=v}var a={b:1,m:function(){return this===a}};function f1(a){return a.b}function f2(a){try{throw a.b}catch(e){return e}}function f3(a){return[a.b]}function f4(a){return new F(a.b).v}function f5(a){return a.b}function f6(a){return a.b}function f7(a){var t;return new(t=F)(a.b).v}function f8(a){return(0,a.m)()}function f9(a){return g=a.b}function f10(a){return a.b,!0}function f11(a){var t;return typeof(t=a.b)}function f12(a){var t;return{[t=a.b]:1}}function f13(a){return`${a.b}`}console.log(f1(a),f2(a),f3(a),f4(a),f5(a),f6(a),f7(a),f8(a),f9(a),f10(a),f11(a),f12(a),f13(a));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// An unread assignment of a member prints as the member where its place
+var g;
+// reads a value, and stays where a call would bind `this`.
+function F(v) { this.v = v; }
+var a = { b: 1, m: function () { return this === a; } };
+function f1(a) { var t; return t = a.b; }
+function f2(a) { var t; try { throw t = a.b; } catch (e) { return e; } }
+function f3(a) { var t; return [t = a.b]; }
+function f4(a) { var t; return new F(t = a.b).v; }
+function f5(a) { var t; var u = t = a.b; return u; }
+function f6(a) { var t; return { p: t = a.b }.p; }
+function f7(a) { var t; return new (t = F)(a.b).v; }
+function f8(a) { var t; return (t = a.m)(); }
+function f9(a) { var t; g = t = a.b; return g; }
+function f10(a) { var t; return delete (t = a.b); }
+function f11(a) { var t; return typeof (t = a.b); }
+function f12(a) { var t; return { [t = a.b]: 1 }; }
+function f13(a) { var t; return `${t = a.b}`; }
+console.log(f1(a), f2(a), f3(a), f4(a), f5(a), f6(a), f7(a), f8(a), f9(a), f10(a), f11(a), f12(a), f13(a));
+
 ```

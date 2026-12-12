@@ -78,15 +78,17 @@ Program[0,346] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import a, { b as c, "d" as e } from "x"with{type: "json"};
+import a, { b as c, "d" as e } from "x"with{ type: "json" };
 import * as ns from "y";
 import defer * as lazy from "z";
 export const f = 1;
 export default class extends a {}
 export { f as g, c };
 export * as h from "x";
-export * from "x"with{type: "json"};
-await import("x", {with: {type: "json"}});
+export * from "x"with{
+  type: "json"
+};
+await import("x", { with: { type: "json" } });
 import.meta.url;
 import.defer("x");
 ```
@@ -95,4 +97,22 @@ import.defer("x");
 
 ```
 import a,{b as c,"d"as e}from"x"with{type:"json"};import*as ns from"y";import defer*as lazy from"z";export const f=1;export default class extends a{}export{f as g,c};export*as h from"x";export*from"x"with{type:"json"};await import("x",{with:{type:"json"}});import.meta.url;import.defer("x");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+import a, { b as c, "d" as e } from "x" with { type: "json" };
+import * as ns from "y";
+import defer * as lazy from "z";
+export const f = 1;
+export default class extends a {}
+export { f as g, c };
+export * as h from "x";
+export * from "x" with { type: "json" };
+await import("x", { with: { type: "json" } });
+import.meta.url;
+import.defer("x");
+
 ```

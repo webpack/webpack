@@ -94,30 +94,30 @@ Stylesheet[0,302]
 
 ```
 .a {
-z-index: 1000;
+  z-index: 1000;
 }.b {
-z-index: 10 !important;
+  z-index: 10 !important;
 }.c {
-z-index: -1;
+  z-index: -1;
 }.d {
-z-index: auto;
+  z-index: auto;
 }.e {
-z-index: 0;
+  z-index: 0;
 }.f {
-z-index: 1000;
+  z-index: 1000;
 }@supports (z-index: 5) {
-.g {
-z-index: 5;
-}
+  .g {
+    z-index: 5;
+  }
 }.h {
-z-index: 3000;
-transition: opacity 1s;
+  z-index: 3000;
+  transition: opacity 1s;
 }@supports (z-index: 1) {
-.i {
-z-index: 4000;
-}
+  .i {
+    z-index: 4000;
+  }
 }.j {
-z-index: 5000 !important;
+  z-index: 5000 !important;
 }
 ```
 
@@ -131,4 +131,20 @@ z-index: 5000 !important;
 
 ```
 .a{z-index:3}.b{z-index:2!important}.c{z-index:-1}.d{z-index:auto}.e{z-index:0}.f{z-index:3}@supports(z-index:5){.g{z-index:1}}.h{z-index:4;transition:opacity 1s}@supports(z-index:1){.i{z-index:5}}.j{z-index:6!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a { z-index: 1000 }
+.b { z-index: 10 !important }
+.c { z-index: -1 }
+.d { z-index: auto }
+.e { z-index: 0 }
+.f { z-index: 1000 }
+@supports (z-index: 5) { .g { z-index: 5 } }
+.h { z-index: 3000; transition: opacity 1s }
+@supports (z-index: 1) { .i { z-index: 4000 } }
+.j { z-index: 5000 !\69mportant }
+
 ```

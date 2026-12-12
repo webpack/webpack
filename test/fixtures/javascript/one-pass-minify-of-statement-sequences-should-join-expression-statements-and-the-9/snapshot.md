@@ -27,10 +27,12 @@ Program[0,27] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(() => {
-s ? a() : b();
-return x;
-});
+f(
+  () => {
+    s ? a() : b();
+    return x;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -49,4 +51,10 @@ f(()=>(s?a():b(),x));
 
 ```
 f(()=>(s?a():b(),x));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+f(()=>{s?a():b();return x})
 ```

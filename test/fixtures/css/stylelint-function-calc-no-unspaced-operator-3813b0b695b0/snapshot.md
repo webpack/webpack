@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 a {
-width: min(25vw+25vw);
+  width: min(25vw+25vw);
 }
 ```
 
@@ -29,4 +29,10 @@ width: min(25vw+25vw);
 
 ```
 a{width:min(25vw 25vw)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: min(25vw+25vw); }
 ```

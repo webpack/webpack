@@ -23,3 +23,9 @@ export * from "./foo";
 ```
 export*from"./foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * from "./foo"
+```

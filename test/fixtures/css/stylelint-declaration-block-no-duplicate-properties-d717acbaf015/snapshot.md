@@ -31,13 +31,13 @@ Stylesheet[0,72]
 
 ```
 a {
-color: pink;
-@media {
-color: orange;
-&::before {
-color: black;
-}
-}
+  color: pink;
+  @media {
+    color: orange;
+    &::before {
+      color: black;
+    }
+  }
 }
 ```
 
@@ -45,4 +45,10 @@ color: black;
 
 ```
 a{color:pink;@media{color:orange;&:before{color:#000}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: pink; @media { color: orange; &::before { color: black; } } }
 ```

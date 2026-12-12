@@ -223,47 +223,47 @@ Program[0,818] sourceType="module"
 
 ```
 function plain() {
-var t = (console.log("ran"), 4);
-return [ t, t + t ];
+  var t = (console.log("ran"), 4);
+  return [t, t + t];
 }
 function pair() {
-var n = 0, t = (n = 2, 4);
-return n + t;
+  var n = 0, t = (n = 2, 4);
+  return n + t;
 }
 function early() {
-function k() {
-return t;
-}
-var t = (console.log(k()), 4);
-return [ t, k() ];
+  function k() {
+    return t;
+  }
+  var t = (console.log(k()), 4);
+  return [t, k()];
 }
 function hoisted() {
-var t = (h(), 4);
-return t + 1;
-function h() {
-console.log("in", t);
-}
+  var t = (h(), 4);
+  return t + 1;
+  function h() {
+    console.log("in", t);
+  }
 }
 function zone() {
-let t = (f(), 1);
-function f() {
-try {
-console.log(t);
-} catch (e) {
-console.log("tdz");
-}
-}
-return t + t;
+  let t = (f(), 1);
+  function f() {
+    try {
+      console.log(t);
+    } catch (e) {
+      console.log("tdz");
+    }
+  }
+  return t + t;
 }
 function loop() {
-for (var i = 0; i < 2; i++) {
-var t = (console.log(i), 5);
-}
-return t;
+  for (var i = 0; i < 2; i++) {
+    var t = (console.log(i), 5);
+  }
+  return t;
 }
 function branch(c) {
-if (c) var t = (console.log("c"), 1);
-return t;
+  if (c) var t = (console.log("c"), 1);
+  return t;
 }
 var out = [];
 let list = (out.push(0), 1);
@@ -287,4 +287,58 @@ function branch(c){if(c)var t=(console.log("c"),1);return t}var out=[];out.push(
 
 ```
 function plain(){console.log("ran");return[4,8]}function pair(){return 6}function early(){function k(){return t}var t=(console.log(k()),4);return[t,k()]}function hoisted(){var t=(console.log("in",t),4);return t+1}function zone(){let t=(function(){try{console.log(t)}catch(e){console.log("tdz")}}(),1);return 2}function loop(){for(var i=0;i<2;i++)var t=(console.log(i),5);return t}function branch(c){if(c)var t=(console.log("c"),1);return t}var out=[];let list=(out.push(0),1);console.log(plain(),pair(),early(),hoisted(),zone()),console.log(loop(),branch(0),branch(1),list+list,out);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function plain() {
+	var t = (console.log("ran"), 4);
+	return [t, t + t];
+}
+function pair() {
+	var n = 0,
+		t = ((n = 2), 4);
+	return n + t;
+}
+function early() {
+	function k() {
+		return t;
+	}
+	var t = (console.log(k()), 4);
+	return [t, k()];
+}
+function hoisted() {
+	var t = (h(), 4);
+	return t + 1;
+	function h() {
+		console.log("in", t);
+	}
+}
+function zone() {
+	let t = (f(), 1);
+	function f() {
+		try {
+			console.log(t);
+		} catch (e) {
+			console.log("tdz");
+		}
+	}
+	return t + t;
+}
+function loop() {
+	for (var i = 0; i < 2; i++) {
+		var t = (console.log(i), 5);
+	}
+	return t;
+}
+function branch(c) {
+	if (c) var t = (console.log("c"), 1);
+	return t;
+}
+var out = [];
+let list = (out.push(0), 1);
+console.log(plain(), pair(), early(), hoisted(), zone());
+console.log(loop(), branch(0), branch(1), list + list, out);
+
 ```

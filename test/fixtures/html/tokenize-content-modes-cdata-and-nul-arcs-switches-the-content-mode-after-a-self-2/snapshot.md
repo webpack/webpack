@@ -7,7 +7,7 @@ open[0,8|1,6|6,7]/ text[8,11] end=11
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,11]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,11] name="title" name[1,6] content[8,11] startTag[0,8]
@@ -43,4 +43,10 @@ open[0,8|1,6|6,7]/ open[8,11|9,10] end=11
 
 ```
 vetoesContentMode(title)=true
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<title/><b>
 ```

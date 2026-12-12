@@ -21,11 +21,17 @@ Program[0,20] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (x = 0; x < 42; ) ;
+for (x = 0; x < 42;) ;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 for(x=0;x<42;);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for(x = 0; x < 42;);
 ```

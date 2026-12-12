@@ -30,9 +30,9 @@ Stylesheet[0,51]
 
 ```
 @container card (width>=400px) {
-.a {
-grid-column: 1/3;
-}
+  .a {
+    grid-column: 1/3;
+  }
 }
 ```
 
@@ -43,6 +43,12 @@ grid-column: 1/3;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@container card (width>=400px){.a{grid-column:1/3}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @container card (width>=400px){.a{grid-column:1/3}}

@@ -24,8 +24,8 @@ Stylesheet[0,63]
 
 ```
 a::before {
-content: ";'@ /**/\"";
-content: '\'"\\';
+  content: ";'@ /**/\"";
+  content: '\'"\\';
 }
 ```
 
@@ -33,4 +33,14 @@ content: '\'"\\';
 
 ```
 a:before{content:";'@ /**/\"";content:'\'"\\'}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before {
+    content: ";'@ /**/\"";
+    content: '\'"\\';
+}
+
 ```

@@ -22,7 +22,7 @@ Program[0,41] sourceType="module"
 
 ```
 function A() {
-return () => new.target;
+  return () => new.target;
 }
 ```
 
@@ -30,4 +30,11 @@ return () => new.target;
 
 ```
 function A(){return()=>new.target}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function A() { return () => new.target }
+
 ```

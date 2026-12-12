@@ -24,7 +24,7 @@ Program[0,50] sourceType="module"
 
 ```
 async function h() {
-for await (const x of y) x;
+  for await (const x of y) x;
 }
 ```
 
@@ -32,4 +32,10 @@ for await (const x of y) x;
 
 ```
 async function h(){for await(const x of y)x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function h() { for await (const x of y) x; }
 ```

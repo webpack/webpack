@@ -19,7 +19,7 @@ Stylesheet[0,33]
 
 ```
 a {
-clip-path: circle(CLOSEST-SIDE);
+  clip-path: circle(CLOSEST-SIDE);
 }
 ```
 
@@ -27,4 +27,10 @@ clip-path: circle(CLOSEST-SIDE);
 
 ```
 a{clip-path:circle()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:circle(CLOSEST-SIDE)}
 ```

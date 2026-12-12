@@ -74,19 +74,26 @@ Program[0,143] sourceType="module"
 
 ```
 function* o(g, a) {
-g(function() {
-var n = !r;
-a();
-return n;
-});
-yield 0;
-var r = 1;
+  g(
+    function() {
+      var n = !r;
+      a();
+      return n;
+    }
+  );
+  yield 0;
+  var r = 1;
 }
-let i, t = o(function(f) {
-i = f;
-}, function() {
-t.next();
-});
+let i,
+t =
+  o(
+    function(f) {
+      i = f;
+    },
+    function() {
+      t.next();
+    }
+  );
 t.next();
 console.log(i());
 ```
@@ -95,4 +102,10 @@ console.log(i());
 
 ```
 function*o(g,a){g(function(){var n=!r;a();return n});yield 0;var r=1}let i,t=o(function(f){i=f},function(){t.next()});t.next();console.log(i());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function*o(g,a){g(function(){var n=!r;a();return n});yield 0;var r=1}let i,t=o(function(f){i=f},function(){t.next()});t.next();console.log(i())
 ```

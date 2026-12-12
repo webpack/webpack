@@ -21,6 +21,5 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (overflow-block: paged) {
-}
+@media (overflow-block: paged) {}
 ```

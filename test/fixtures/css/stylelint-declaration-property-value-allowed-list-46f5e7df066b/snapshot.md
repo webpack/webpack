@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 div {
-whitespace: pre;
+  whitespace: pre;
 }
 ```
 
@@ -27,4 +27,10 @@ whitespace: pre;
 
 ```
 div{whitespace:pre}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div { whitespace: pre; }
 ```

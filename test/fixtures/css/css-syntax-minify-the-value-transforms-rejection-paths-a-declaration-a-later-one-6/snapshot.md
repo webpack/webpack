@@ -20,8 +20,8 @@ Stylesheet[0,26]
 
 ```
 a {
-color: red;
-color: inherit;
+  color: red;
+  color: inherit;
 }
 ```
 
@@ -29,4 +29,10 @@ color: inherit;
 
 ```
 a{color:inherit}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;color:inherit}
 ```

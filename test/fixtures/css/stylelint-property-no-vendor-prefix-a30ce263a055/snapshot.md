@@ -19,7 +19,7 @@ Stylesheet[0,36]
 
 ```
 a {
--webkit-background-size: auto;
+  -webkit-background-size: auto;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-webkit-background-size:auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-background-size: auto; }
 ```

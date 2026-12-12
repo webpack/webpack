@@ -20,7 +20,7 @@ Stylesheet[0,8]
 
 ```
 a {
-p: / c;
+  p: / c;
 }
 ```
 
@@ -28,4 +28,10 @@ p: / c;
 
 ```
 a{p:/c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:/ c}
 ```

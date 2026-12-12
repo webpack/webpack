@@ -39,13 +39,13 @@ Program[0,104] sourceType="module"
 
 ```
 function work() {
-console.log("work");
+  console.log("work");
 }
 function f() {
-{
-work();
-}
-return 1;
+  {
+    work();
+  }
+  return 1;
 }
 console.log(f());
 ```
@@ -60,10 +60,27 @@ function work(){console.log("work")}function f(){{work()}return 1}console.log(f(
 
 ```
 function work() {
-console.log("work");
+  console.log("work");
 }
 function f() {
-return work(), 1;
+  return work(),
+  1;
 }
 console.log(f());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function work() {
+	console.log("work");
+}
+function f() {
+	{
+		work();
+	}
+	return 1;
+}
+console.log(f());
+
 ```

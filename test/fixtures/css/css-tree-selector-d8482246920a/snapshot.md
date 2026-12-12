@@ -30,7 +30,7 @@ Stylesheet[0,30]
 
 ```
 a + b c ~ d e {
-color: red;
+  color: red;
 }
 ```
 
@@ -38,4 +38,10 @@ color: red;
 
 ```
 a+b c~d e{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a  +  b  c  ~  d  e{color:red}
 ```

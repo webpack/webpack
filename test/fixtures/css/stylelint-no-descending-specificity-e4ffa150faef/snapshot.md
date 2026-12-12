@@ -27,9 +27,9 @@ Stylesheet[0,42]
 
 ```
 a {
-color: red;
+  color: red;
 }a::after {
-color: red;
+  color: red;
 }
 ```
 
@@ -37,4 +37,10 @@ color: red;
 
 ```
 a,a:after{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: red; } a::after { color: red; }
 ```

@@ -20,7 +20,7 @@ Program[0,52] sourceType="module"
 
 ```
 export default function() {
-return import("./a");
+  return import("./a");
 }
 ```
 
@@ -28,4 +28,10 @@ return import("./a");
 
 ```
 export default function(){return import("./a")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export default function () { return import("./a"); }
 ```

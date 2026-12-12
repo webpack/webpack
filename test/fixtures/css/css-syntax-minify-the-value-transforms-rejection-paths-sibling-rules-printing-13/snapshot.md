@@ -24,9 +24,9 @@ Stylesheet[0,25]
 
 ```
 .sm\:flex {
-top: 0;
+  top: 0;
 }.b {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -34,4 +34,10 @@ top: 0;
 
 ```
 .b,.sm\:flex{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.sm\:flex{top:0}.b{top:0}
 ```

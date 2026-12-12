@@ -20,11 +20,17 @@ Stylesheet[0,25]
 
 ```
 a {
-margin: INHERIT INHERIT;
+  margin: INHERIT INHERIT;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{margin:INHERIT INHERIT}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{margin:INHERIT INHERIT}

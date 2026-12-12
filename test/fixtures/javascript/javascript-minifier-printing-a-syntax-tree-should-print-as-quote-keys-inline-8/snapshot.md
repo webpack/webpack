@@ -50,3 +50,9 @@ var a=b,c=d.e;f(a,g,new h);i`x`;
 ```
 var a=b,c=d.e;f(a,g,new h);i`x`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = (b), c = d.e; f(a, (g), new (h)); (i)`x`
+```

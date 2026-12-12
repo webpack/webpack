@@ -18,11 +18,17 @@ Stylesheet[0,18]
 
 ```
 a {
-font-family: Foo;
+  font-family: Foo;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-family:Foo}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-family:Foo}

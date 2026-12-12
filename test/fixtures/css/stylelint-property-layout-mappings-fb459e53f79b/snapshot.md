@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 @page {
-margin: 0 1px;
+  margin: 0 1px;
 }
 ```
 
@@ -28,4 +28,10 @@ margin: 0 1px;
 
 ```
 @page{margin:0 1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page { margin: 0 1px; }
 ```

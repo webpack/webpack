@@ -22,11 +22,17 @@ Stylesheet[0,22]
 
 ```
 [name=foo$] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+[name=foo$]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 [name=foo$]{color:red}

@@ -22,7 +22,7 @@ Stylesheet[0,33]
 
 ```
 a {
-filter: brightness(0) invert(1);
+  filter: brightness(0) invert(1);
 }
 ```
 
@@ -30,4 +30,10 @@ filter: brightness(0) invert(1);
 
 ```
 a{filter:brightness(0)invert()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:brightness(0) invert(1)}
 ```

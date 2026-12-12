@@ -21,8 +21,8 @@ Stylesheet[0,53]
 
 ```
 a {
-font-variant: all-small-caps;
-font: sans-serif;
+  font-variant: all-small-caps;
+  font: sans-serif;
 }
 ```
 
@@ -30,4 +30,10 @@ font: sans-serif;
 
 ```
 a{font-variant:all-small-caps;font:sans-serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-variant: all-small-caps; font: sans-serif; }
 ```

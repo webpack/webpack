@@ -19,7 +19,7 @@ Program[0,19] sourceType="module"
 
 ```
 {
-using 𐐀𐐁 = a;
+  using 𐐀𐐁 = a;
 }
 ```
 
@@ -27,4 +27,10 @@ using 𐐀𐐁 = a;
 
 ```
 {using 𐐀𐐁=a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{ using 𐐀𐐁 = a; }
 ```

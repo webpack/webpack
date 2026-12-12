@@ -19,6 +19,11 @@ Stylesheet[0,13]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::bEfOrE {
-}
+a::bEfOrE {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::bEfOrE { }
 ```

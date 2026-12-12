@@ -10,12 +10,12 @@ e[600010,600014|600012,600013] close[600014,600024|600016,600023] close[600024,6
 ## parses: tree
 
 ```
-length 13866596, sha256 c71090a1980825ea
-Document[0,0]
+length 13866601, sha256 c94f411273057544
+Document[0,600042]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
-      childNodes[0]: Element[0,600030] name="div" name[1,4]
+      childNodes[0]: Element[0,600030] name="div" name
 …
 ="x"
       childNodes[1]: Element[600030,600042] name="p" name[600031,600032] content[600033,600038] startTag[600030,600033] endTag[600038,600042]

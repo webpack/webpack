@@ -51,23 +51,23 @@ Program[0,135] sourceType="module"
 
 ```
 function a() {
-"use strict";
-function b() {
-"use strict";
-c();
-}
-return b;
+  "use strict";
+  function b() {
+    "use strict";
+    c();
+  }
+  return b;
 }
 function e() {
-"use strict";
-"use asm";
-f();
+  "use strict";
+  "use asm";
+  f();
 }
 class K {
-m() {
-"use strict";
-g();
-}
+  m() {
+    "use strict";
+    g();
+  }
 }
 ```
 
@@ -81,4 +81,10 @@ function a(){"use strict";function b(){"use strict";c()}return b}function e(){"u
 
 ```
 function a(){"use strict";return function(){c()}}function e(){"use strict";"use asm";f()}class K{m(){g()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a(){"use strict";function b(){"use strict";c()}return b}function e(){"use strict";"use asm";f()}class K{m(){"use strict";g()}}
 ```

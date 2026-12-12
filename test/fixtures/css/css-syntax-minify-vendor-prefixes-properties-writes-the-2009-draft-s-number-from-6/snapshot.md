@@ -18,7 +18,7 @@ Stylesheet[0,12]
 
 ```
 a {
-flex: 10px;
+  flex: 10px;
 }
 ```
 
@@ -29,6 +29,12 @@ a{flex:10px}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["android 4.3"]}}: code
+
+```
+a{flex:10px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{flex:10px}

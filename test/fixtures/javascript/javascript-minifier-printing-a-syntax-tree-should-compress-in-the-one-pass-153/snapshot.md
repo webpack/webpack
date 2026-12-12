@@ -32,9 +32,9 @@ Program[0,52] sourceType="module"
 
 ```
 function f(c) {
-var a;
-c ? a = 1 : a = 2;
-return a;
+  var a;
+  c ? a = 1 : a = 2;
+  return a;
 }
 ```
 
@@ -48,4 +48,10 @@ function f(c){var a;c?a=1:a=2;return a}
 
 ```
 function f(c){var a;return a=c?1:2,a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(c) { var a; c ? a = 1 : a = 2; return a }
 ```

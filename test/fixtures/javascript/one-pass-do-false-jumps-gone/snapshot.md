@@ -103,31 +103,31 @@ Program[0,613] sourceType="module"
 
 ```
 function seen(value) {
-console.log("seen", value);
-return value;
+  console.log("seen", value);
+  return value;
 }
 function jumps(a) {
-do {
-switch (seen(a)) {
-case 1:
-continue;
-}
-} while (false);
-console.log("after", a);
+  do {
+    switch (seen(a)) {
+      case 1:
+      continue;
+    }
+  } while (false);
+  console.log("after", a);
 }
 jumps(1);
 jumps(2);
 function nested(a) {
-for (var i = 0; i < 2; i++) {
-console.log("start", i);
-do {
-switch (seen(a)) {
-case 1:
-break;
-}
-} while (0);
-console.log("loop", i);
-}
+  for (var i = 0; i < 2; i++) {
+    console.log("start", i);
+    do {
+      switch (seen(a)) {
+        case 1:
+        break;
+      }
+    } while (0);
+    console.log("loop", i);
+  }
 }
 nested(1);
 nested(2);
@@ -155,4 +155,42 @@ function seen(value){return console.log("seen",value),value}function jumps(a){se
 
 ```
 function e(e){return console.log("seen",e),e}function o(o){e(o),console.log("after",o)}o(1),o(2);function n(o){for(var n=0;n<2;n++)console.log("start",n),e(o),console.log("loop",n)}n(1),n(2);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A `do` testing false runs its body once where it is, as where no `break` or
+// `continue` prints in it: a `switch` that goes takes its jumps along, and
+// both join the expressions around them.
+function seen(value) {
+	console.log("seen", value);
+	return value;
+}
+function jumps(a) {
+	do {
+		switch (seen(a)) {
+			case 1:
+				continue;
+		}
+	} while (false);
+	console.log("after", a);
+}
+jumps(1);
+jumps(2);
+function nested(a) {
+	for (var i = 0; i < 2; i++) {
+		console.log("start", i);
+		do {
+			switch (seen(a)) {
+				case 1:
+					break;
+			}
+		} while (0);
+		console.log("loop", i);
+	}
+}
+nested(1);
+nested(2);
+
 ```

@@ -28,13 +28,19 @@ k[49,61]
 
 ```
 .b {
-background: linear-gradient(red,\,x 10% 20%);
+  background: linear-gradient(red,\,x 10% 20%);
 }.e {
-color: blue;
+  color: blue;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.b{background:linear-gradient(red,\,x 10% 20%)}.e{color:blue}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .b{background:linear-gradient(red,\,x 10% 20%)}.e{color:blue}

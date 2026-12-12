@@ -104,39 +104,41 @@ Program[0,335] sourceType="module"
 
 ```
 function h() {
-console.log("h");
+  console.log("h");
 }
 function f() {
-return function() {
-h();
-}();
+  return function() {
+    h();
+  }();
 }
 function g() {
-return function() {
-h();
-return;
-}();
+  return function() {
+    h();
+    return;
+  }();
 }
 function k() {
-return function() {
-return 1;
-}();
+  return function() {
+    return 1;
+  }();
 }
 function m() {
-return (() => 1)();
+  return (() => 1)();
 }
 function n() {
-return async function() {
-h();
-}();
+  return async function() {
+    h();
+  }();
 }
 function p() {
-return function() {
-h();
-(function() {
-return 2;
-})();
-}();
+  return function() {
+    h();
+    (
+      function() {
+        return 2;
+      }
+    )();
+  }();
 }
 console.log(f(), g(), k(), m(), typeof n(), p());
 ```
@@ -151,4 +153,10 @@ function h(){console.log("h")}function f(){return function(){h()}()}function g()
 
 ```
 function h(){console.log("h")}function f(){h()}function g(){h()}function k(){return 1}function m(){return 1}function n(){return async function(){h()}()}function p(){h()}console.log(f(),g(),k(),m(),typeof n(),p());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function h(){console.log("h")}function f(){return function(){h()}()}function g(){return function(){h();return}()}function k(){return function(){return 1}()}function m(){return(()=>1)()}function n(){return async function(){h()}()}function p(){return function(){h();(function(){return 2})()}()}console.log(f(),g(),k(),m(),typeof n(),p())
 ```

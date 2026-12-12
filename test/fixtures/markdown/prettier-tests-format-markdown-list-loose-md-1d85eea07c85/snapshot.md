@@ -47,3 +47,20 @@ Root[0,47]
   
   - ghi
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- 123
+
+  - abc
+
+- 456
+
+  - def
+
+- 789
+
+  - ghi
+
+```

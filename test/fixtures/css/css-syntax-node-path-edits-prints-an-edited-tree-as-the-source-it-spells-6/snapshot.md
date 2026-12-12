@@ -27,10 +27,10 @@ Stylesheet[0,33]
 
 ```
 a {
---x: a /*! k */ b;
-y: blue;
+  --x: a /*! k */ b;
+  y: blue;
 }b {
-c: d;
+  c: d;
 }
 ```
 
@@ -38,4 +38,10 @@ c: d;
 
 ```
 a{--x:a /*! k */ b;y:blue}b{c:d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x: a /*! k */ b;y:blue}b{c:d}
 ```

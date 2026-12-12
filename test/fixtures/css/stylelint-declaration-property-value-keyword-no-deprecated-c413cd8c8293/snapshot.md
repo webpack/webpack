@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-box-sizing: PADDING-BOX;
+  box-sizing: PADDING-BOX;
 }
 ```
 
@@ -27,4 +27,10 @@ box-sizing: PADDING-BOX;
 
 ```
 a{box-sizing:padding-box}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { box-sizing: PADDING-BOX; }
 ```

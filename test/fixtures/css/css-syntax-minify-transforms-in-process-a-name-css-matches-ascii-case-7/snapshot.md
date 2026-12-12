@@ -24,13 +24,19 @@ Stylesheet[0,33]
 
 ```
 @container style(--x:Foo) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@container style(--x:Foo){a{b:c}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @container style(--x:Foo){a{b:c}}

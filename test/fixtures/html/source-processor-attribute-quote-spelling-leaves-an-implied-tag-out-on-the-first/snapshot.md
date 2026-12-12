@@ -7,7 +7,7 @@ open[0,7|1,6] open[7,17|8,16] comment[17,25|21,22|17,21]<!-- open[25,30|26,29] o
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,47]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -37,4 +37,10 @@ warning[0,7]:expected-doctype-but-got-start-tag
 
 ```
 <table><col><tr><td>a</table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><colgroup><!--c--><col><tr><td>a</table>
 ```

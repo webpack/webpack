@@ -21,7 +21,7 @@ Stylesheet[0,33]
 
 ```
 a {
-unicode-range: U+0100-024F;
+  unicode-range: U+0100-024F;
 }
 ```
 
@@ -29,4 +29,10 @@ unicode-range: U+0100-024F;
 
 ```
 a{unicode-range:U+100-24F}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { unicode-range: U+0100-024F; }
 ```

@@ -61,29 +61,31 @@ Program[0,128] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-class A {
-m() {
-return new B;
-}
-}
-class B {
-m() {
-return new A;
-}
-}
-class C {
-m() {
-return new D;
-}
-}
-class D {
-m() {
-return new C;
-}
-}
-g(A);
-})();
+(
+  function() {
+    class A {
+      m() {
+        return new B;
+      }
+    }
+    class B {
+      m() {
+        return new A;
+      }
+    }
+    class C {
+      m() {
+        return new D;
+      }
+    }
+    class D {
+      m() {
+        return new C;
+      }
+    }
+    g(A);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -96,4 +98,10 @@ g(A);
 
 ```
 {class A{m(){return new B}}class B{m(){return new A}}g(A)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){class A{m(){return new B}} class B{m(){return new A}} class C{m(){return new D}} class D{m(){return new C}} g(A)})()
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,35]
 
 ```
 a {
-display: flow-root list-item;
+  display: flow-root list-item;
 }
 ```
 
@@ -29,4 +29,10 @@ display: flow-root list-item;
 
 ```
 a{display:flow-root list-item}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: flow-root list-item; }
 ```

@@ -61,28 +61,28 @@ Program[0,135] sourceType="module"
 
 ```
 function f() {
-try {
-return g();
-} catch {
-return h();
-}
-i();
+  try {
+    return g();
+  } catch {
+    return h();
+  }
+  i();
 }
 function k() {
-try {
-return g();
-} finally {
-h();
-}
-i();
+  try {
+    return g();
+  } finally {
+    h();
+  }
+  i();
 }
 function m() {
-try {
-return g();
-} catch {
-h();
-}
-i();
+  try {
+    return g();
+  } catch {
+    h();
+  }
+  i();
 }
 ```
 
@@ -96,4 +96,10 @@ function f(){try{return g()}catch{return h()}i()}function k(){try{return g()}fin
 
 ```
 function f(){try{return g()}catch{return h()}}function k(){try{return g()}finally{h()}}function m(){try{return g()}catch{h()}i()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){try{return g()}catch{return h()}i()}function k(){try{return g()}finally{h()}i()}function m(){try{return g()}catch{h()}i()}
 ```

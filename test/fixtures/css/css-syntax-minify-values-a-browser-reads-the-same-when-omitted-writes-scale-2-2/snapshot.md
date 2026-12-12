@@ -22,7 +22,7 @@ Stylesheet[0,14]
 
 ```
 a {
-scale: 2 2 1;
+  scale: 2 2 1;
 }
 ```
 
@@ -30,4 +30,10 @@ scale: 2 2 1;
 
 ```
 a{scale:2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{scale:2 2 1}
 ```

@@ -29,3 +29,10 @@ Program[0,26] sourceType="module"
 ```
 (function foo(){})/42/i;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function foo() {} /42/i)
+
+```

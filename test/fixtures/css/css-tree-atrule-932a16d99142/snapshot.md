@@ -24,9 +24,9 @@ Stylesheet[0,20]
 
 ```
 @atrule x y {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }
 ```
 
@@ -34,4 +34,10 @@ p: v;
 
 ```
 @atrule x y{s{p:v}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@atrule x y {s{p:v}}
 ```

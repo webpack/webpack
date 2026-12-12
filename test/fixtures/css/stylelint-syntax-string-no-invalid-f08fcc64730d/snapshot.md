@@ -18,7 +18,7 @@ Stylesheet[0,44]
 
 ```
 @property {
-syntax: "<length> | <color>#";
+  syntax: "<length> | <color>#";
 }
 ```
 
@@ -26,4 +26,10 @@ syntax: "<length> | <color>#";
 
 ```
 @property{syntax:"<length> | <color>#"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property { syntax: "<length> | <color>#"; }
 ```

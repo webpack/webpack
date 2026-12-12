@@ -26,7 +26,7 @@ Stylesheet[0,28]
 
 ```
 .b:autofill,.a:autofill {
-x: 1;
+  x: 1;
 }
 ```
 
@@ -40,4 +40,10 @@ x: 1;
 
 ```
 .a:-webkit-autofill,.b:-webkit-autofill{x:1}.a:autofill,.b:autofill{x:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.b:autofill,.a:autofill{x:1}
 ```

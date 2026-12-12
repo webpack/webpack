@@ -19,8 +19,7 @@ Stylesheet[0,15]
 
 ```
 @--foo {
-& {
-}
+  & {}
 }
 ```
 
@@ -28,4 +27,10 @@ Stylesheet[0,15]
 
 ```
 @--foo{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@--foo { & {} }
 ```

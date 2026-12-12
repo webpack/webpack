@@ -36,11 +36,26 @@ Program[0,130] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function({shorthand, key: [a, b, c, d, e], hello: {world}}) {})(object);
+(function({ shorthand, key: [a, b, c, d, e], hello: { world } }) {})(object);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function({shorthand,key:[a,b,c,d,e],hello:{world}}){})(object);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function ({
+						shorthand,
+						key: [ a, b, c, d, e ],
+						hello: {
+							world
+						}
+					}) {
+				}(object));
+			
 ```

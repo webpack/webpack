@@ -23,8 +23,8 @@ Program[0,37] sourceType="module"
 
 ```
 function f(a) {
-a;
-g();
+  a;
+  g();
 }
 ```
 
@@ -38,4 +38,10 @@ function f(a){a;g()}
 
 ```
 function f(a){a,g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ a; /*#__PURE__*/ g() }
 ```

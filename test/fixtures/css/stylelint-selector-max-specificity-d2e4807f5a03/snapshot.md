@@ -34,11 +34,16 @@ Stylesheet[0,43]
 
 ```
 .cd {
-@media print {
-.de {
-& + .fg {
+  @media print {
+    .de {
+      & + .fg {}
+    }
+  }
 }
-}
-}
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.cd { @media print { .de { & + .fg {} } } }
 ```

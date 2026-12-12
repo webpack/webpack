@@ -50,17 +50,17 @@ Program[0,146] sourceType="module"
 
 ```
 function f(a) {
-if (a) return 1; else {
-class C {}
-g(new C);
-}
-if (a) return 2; else {
-function q() {}
-q();
-}
-if (a) return 3; else {
-h();
-}
+  if (a) return 1; else {
+    class C {}
+    g(new C);
+  }
+  if (a) return 2; else {
+    function q() {}
+    q();
+  }
+  if (a) return 3; else {
+    h();
+  }
 }
 ```
 
@@ -74,4 +74,10 @@ function f(a){if(a)return 1;else{class C{}g(new C)}if(a)return 2;else{function q
 
 ```
 function f(e){if(e)return 1;g(new class{});if(e)return 2;else{function n(){}n()}if(e)return 3;else/*! c */{h()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ if (a) return 1; else { class C {} g(new C) } if (a) return 2; else { function q(){} q() } if (a) return 3; else /*! c */ { h() } }
 ```

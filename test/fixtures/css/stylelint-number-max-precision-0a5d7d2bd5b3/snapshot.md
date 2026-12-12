@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-top: 3.245my-unit;
+  top: 3.245my-unit;
 }
 ```
 
@@ -27,4 +27,10 @@ top: 3.245my-unit;
 
 ```
 a{top:3.245my-unit}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: 3.245my-unit; }
 ```

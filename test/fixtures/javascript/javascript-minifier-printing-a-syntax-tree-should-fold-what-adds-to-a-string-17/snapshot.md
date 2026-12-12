@@ -24,7 +24,7 @@ Program[0,32] sourceType="module"
 
 ```
 function f(b, c) {
-return [ "" + 123n ];
+  return ["" + 123n];
 }
 ```
 
@@ -38,4 +38,10 @@ function f(b,c){return[""+123n]}
 
 ```
 function f(b,c){return["123"]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c){return[""+123n]}
 ```

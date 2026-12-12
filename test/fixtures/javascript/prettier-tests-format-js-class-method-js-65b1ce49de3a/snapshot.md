@@ -28,13 +28,30 @@ Program[0,75] sourceType="module"
 
 ```
 class C {
-name() {}
+  name() {}
 }
-({name() {}});
+({ name() {} });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 class C{name(){}}({name(){}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+class C {
+  name/*comment*/() {
+  }
+};
+
+
+({
+  name/*comment*/() {
+  }
+});
+
 ```

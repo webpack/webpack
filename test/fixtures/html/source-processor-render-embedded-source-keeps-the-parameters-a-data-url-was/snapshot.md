@@ -7,7 +7,7 @@ attr[3,7|9,66|8,9|66,67]" open[0,68|1,2] text[68,69] close[69,73|71,72] end=73
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,73]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -40,14 +40,14 @@ warning[0,68]:expected-doctype-but-got-start-tag
 <a href='data:application/json;charset=utf-8,{"a":1}'>x</a>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-json:"{ \"a\" : 1 }"
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
 <a href='data:application/json;charset=utf-8,{ "a" : 1 }'>x</a>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+json:"{ \"a\" : 1 }"
 ```

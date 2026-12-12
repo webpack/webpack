@@ -19,11 +19,17 @@ Stylesheet[0,30]
 
 ```
 a {
--webkit-perspective: calc(5);
+  -webkit-perspective: calc(5);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{-webkit-perspective:calc(5)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{-webkit-perspective:calc(5)}

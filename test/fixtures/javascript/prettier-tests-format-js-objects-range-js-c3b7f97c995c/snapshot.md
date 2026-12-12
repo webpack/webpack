@@ -49,11 +49,44 @@ Program[0,213] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-group(concat([ "(", indent(options.tabWidth, concat([ line, join(concat([ ",", line ]), printed) ])), options.trailingComma ? "," : "", line, ")" ]), {shouldBreak: true});
+group(
+  concat(
+    [
+      "(",
+      indent(
+        options.tabWidth,
+        concat([line, join(concat([",", line]), printed)])
+      ),
+      options.trailingComma ? "," : "",
+      line,
+      ")"
+    ]
+  ),
+  { shouldBreak: true }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 group(concat(["(",indent(options.tabWidth,concat([line,join(concat([",",line]),printed)])),options.trailingComma?",":"",line,")"]),{shouldBreak:true});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+group(
+  concat([
+    "(",
+    indent(
+      options.tabWidth,
+      concat([line, join(concat([",", line]), printed)])
+    ),
+    options.trailingComma ? "," : "",
+    line,
+    ")"
+  ]),
+  {shouldBreak: true}
+)
+
 ```

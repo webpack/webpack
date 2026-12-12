@@ -18,7 +18,7 @@ Stylesheet[0,26]
 
 ```
 @property {
-syntax: "*";
+  syntax: "*";
 }
 ```
 
@@ -26,4 +26,10 @@ syntax: "*";
 
 ```
 @property{syntax:"*"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property { syntax: "*"; }
 ```

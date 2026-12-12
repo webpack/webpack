@@ -25,10 +25,10 @@ Program[0,34] sourceType="module"
 
 ```
 switch (x()) {
-default:
-g();
-break;
-h();
+  default:
+  g();
+  break;
+  h();
 }
 ```
 
@@ -42,4 +42,10 @@ switch(x()){default:g();break;h()}
 
 ```
 x(),g();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(x()){default:g();break;h()}
 ```

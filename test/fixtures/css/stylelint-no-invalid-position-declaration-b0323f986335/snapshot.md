@@ -28,9 +28,9 @@ Stylesheet[0,47]
 
 ```
 @container (width > 10em) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ color: red;
 
 ```
 @container(width>10em){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@container (width > 10em) { a { color: red; } }
 ```

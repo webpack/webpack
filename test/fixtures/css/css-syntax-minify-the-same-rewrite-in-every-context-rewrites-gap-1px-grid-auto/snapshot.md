@@ -23,8 +23,8 @@ Stylesheet[0,26]
 
 ```
 .a {
-gap: 1px;
-grid: auto/auto;
+  gap: 1px;
+  grid: auto/auto;
 }
 ```
 
@@ -35,6 +35,12 @@ grid: auto/auto;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.a{gap:1px;grid:auto/auto}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{gap:1px;grid:auto/auto}

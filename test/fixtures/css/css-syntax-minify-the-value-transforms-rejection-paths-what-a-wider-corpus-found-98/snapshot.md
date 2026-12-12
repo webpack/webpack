@@ -32,18 +32,24 @@ Stylesheet[0,43]
 
 ```
 .b {
-top: 0;
+  top: 0;
 }@media x {
-.c {
-top: 1px;
-}
-.a {
-color: red;
-}
+  .c {
+    top: 1px;
+  }
+  .a {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.b{top:0}@media x{.c{top:1px}.a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .b{top:0}@media x{.c{top:1px}.a{color:red}}

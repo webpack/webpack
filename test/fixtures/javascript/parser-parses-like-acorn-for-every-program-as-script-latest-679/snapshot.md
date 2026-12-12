@@ -21,10 +21,10 @@ Program[0,29] sourceType="module"
 
 ```
 function f() {
-return;
-{
-a;
-}
+  return;
+  {
+    a;
+  }
 }
 ```
 
@@ -32,4 +32,11 @@ a;
 
 ```
 function f(){return;{a}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return
+{ a } }
 ```

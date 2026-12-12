@@ -22,10 +22,10 @@ Program[0,37] sourceType="module"
 
 ```
 switch (a()) {
-default:
-{
-let y;
-}
+  default:
+  {
+    let y;
+  }
 }
 ```
 
@@ -39,4 +39,11 @@ switch(a()){default:{let y}}
 
 ```
 a();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a()) { default: { let y; } }
+
 ```

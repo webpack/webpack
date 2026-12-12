@@ -50,15 +50,15 @@ Program[0,138] sourceType="module"
 
 ```
 function run() {
-try {
-const value = (0, value);
-function read() {
-return value;
-}
-return read() === read();
-} catch (e) {
-return e.name;
-}
+  try {
+    const value = (0, value);
+    function read() {
+      return value;
+    }
+    return read() === read();
+  } catch (e) {
+    return e.name;
+  }
 }
 console.log(run());
 ```
@@ -79,4 +79,12 @@ console.log(function(){try{let value=value;function read(){return value}return r
 
 ```
 function run(){try{let value=value;function read(){return value}return read()===read()}catch(e){return e.name}}console.log(run());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function run(){try{const value=(0,value);function read(){return value}return read()===read()}catch(e){return e.name}}
+console.log(run());
+
 ```

@@ -27,9 +27,8 @@ Stylesheet[0,68]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes foo {
-}a {
-animation: var(--custom-property) 2s linear;
+@keyframes foo {}a {
+  animation: var(--custom-property) 2s linear;
 }
 ```
 
@@ -37,4 +36,10 @@ animation: var(--custom-property) 2s linear;
 
 ```
 @keyframes foo{}a{animation:var(--custom-property)2s linear}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {} a { animation: var(--custom-property) 2s linear; }
 ```

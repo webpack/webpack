@@ -32,11 +32,11 @@ Stylesheet[0,39]
 
 ```
 a {
-d: e;
+  d: e;
 }@namespace url(x);a {
-d: e;
+  d: e;
 }a .b {
-x: y;
+  x: y;
 }
 ```
 
@@ -47,6 +47,12 @@ a{d:e}@namespace url(x);a{d:e}a .b{x:y}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+a{d:e}@namespace url(x);a{d:e}a .b{x:y}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{d:e}@namespace url(x);a{d:e}a .b{x:y}

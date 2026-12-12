@@ -26,10 +26,10 @@ Stylesheet[0,57]
 
 ```
 a:-webkit-autofill {
-color: blue;
+  color: blue;
 }a {
-color: #ffffff;
-margin: 1px;
+  color: #ffffff;
+  margin: 1px;
 }
 ```
 
@@ -43,4 +43,10 @@ a:-webkit-autofill{color:blue}a{color:#fff;margin:1px}
 
 ```
 a:-webkit-autofill{color:blue}a{color:#fff;margin:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:-webkit-autofill{color:blue}a{color:#ffffff;margin:1px}
 ```

@@ -23,6 +23,5 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
-:is(label, button):enabled {
-}
+:is(label, button):enabled {}
 ```

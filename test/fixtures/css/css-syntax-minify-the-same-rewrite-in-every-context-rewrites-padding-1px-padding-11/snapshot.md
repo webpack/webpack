@@ -24,9 +24,9 @@ Stylesheet[0,51]
 
 ```
 @scope (.card) {
-.a {
-padding: env(safe-area-inset-top);
-}
+  .a {
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 
@@ -37,6 +37,12 @@ padding: env(safe-area-inset-top);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@scope(.card){.a{padding:env(safe-area-inset-top)}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @scope(.card){.a{padding:env(safe-area-inset-top)}}

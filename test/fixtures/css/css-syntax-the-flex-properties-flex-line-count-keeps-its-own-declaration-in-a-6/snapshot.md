@@ -20,8 +20,8 @@ Stylesheet[0,27]
 
 ```
 a {
-flex: 1;
-flex-line-count: 2;
+  flex: 1;
+  flex-line-count: 2;
 }
 ```
 
@@ -32,6 +32,12 @@ a{flex:1;flex-line-count:2}
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+a{flex:1;flex-line-count:2}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{flex:1;flex-line-count:2}

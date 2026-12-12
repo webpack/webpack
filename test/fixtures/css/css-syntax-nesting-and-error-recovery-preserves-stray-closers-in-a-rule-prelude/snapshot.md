@@ -26,11 +26,17 @@ warning[1,2]:unexpected-right-curly-bracket
 
 ```
 a}b {
-x: 1;
+  x: 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a}b{x:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a}b{x:1}

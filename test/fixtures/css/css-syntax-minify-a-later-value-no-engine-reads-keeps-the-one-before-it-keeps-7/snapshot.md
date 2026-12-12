@@ -27,8 +27,8 @@ Stylesheet[0,89]
 
 ```
 a {
-background-image: linear-gradient(red,blue);
-background-image: linear-gradient(red,blue,);
+  background-image: linear-gradient(red,blue);
+  background-image: linear-gradient(red,blue,);
 }
 ```
 
@@ -45,6 +45,12 @@ a{background-image:linear-gradient(red,blue);background-image:linear-gradient(re
 ```
 
 ## prints {"mode":"minify","dropOverriddenDeclarations":true}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(red,blue,)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background-image:linear-gradient(red,blue);background-image:linear-gradient(red,blue,)}

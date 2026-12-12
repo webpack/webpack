@@ -91,32 +91,32 @@ Program[0,304] sourceType="module"
 
 ```
 function x() {
-console.log("x");
+  console.log("x");
 }
 function y() {
-console.log("y");
+  console.log("y");
 }
 function nested(a, b, c) {
-if (a) {
-if (b) {
-x();
-} else if (c) {
-x();
-} else {
-y();
-}
-} else {
-y();
-}
+  if (a) {
+    if (b) {
+      x();
+    } else if (c) {
+      x();
+    } else {
+      y();
+    }
+  } else {
+    y();
+  }
 }
 nested(1, 0, 1);
 nested(0, 1, 1);
 if (nested.length) {
-x();
+  x();
 } else if (nested) {
-x();
+  x();
 } else {
-y();
+  y();
 }
 ```
 
@@ -124,4 +124,38 @@ y();
 
 ```
 function x(){console.log("x")}function y(){console.log("y")}function nested(a,b,c){if(a){if(b){x()}else if(c){x()}else{y()}}else{y()}}nested(1,0,1);nested(0,1,1);if(nested.length){x()}else if(nested){x()}else{y()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function x() {
+	console.log("x");
+}
+function y() {
+	console.log("y");
+}
+function nested(a, b, c) {
+	if (a) {
+		if (b) {
+			x();
+		} else if (c) {
+			x();
+		} else {
+			y();
+		}
+	} else {
+		y();
+	}
+}
+nested(1, 0, 1);
+nested(0, 1, 1);
+if (nested.length) {
+	x();
+} else if (nested) {
+	x();
+} else {
+	y();
+}
+
 ```

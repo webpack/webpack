@@ -20,8 +20,8 @@ Stylesheet[0,25]
 
 ```
 a {
-gap: 1px;
-column-gap: 2px;
+  gap: 1px;
+  column-gap: 2px;
 }
 ```
 
@@ -29,4 +29,10 @@ column-gap: 2px;
 
 ```
 a{gap:1px 2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{gap:1px;column-gap:2px}
 ```

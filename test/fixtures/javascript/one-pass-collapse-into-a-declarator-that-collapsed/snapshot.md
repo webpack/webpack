@@ -62,15 +62,15 @@ Program[0,176] sourceType="module"
 
 ```
 function run() {
-var a = 100;
-var t = a++, b = t;
-return [ a, b ];
+  var a = 100;
+  var t = a++, b = t;
+  return [a, b];
 }
 function wrap() {
-var a = 100;
-var b = a++;
-var t = b;
-return [ a, t ];
+  var a = 100;
+  var b = a++;
+  var t = b;
+  return [a, t];
 }
 console.log(run(), wrap());
 ```
@@ -91,4 +91,23 @@ function run(){var a=100,t=a++;return[a,t]}function wrap(){var a=100,b=a++;retur
 
 ```
 function run(){var a=100,r=a++;return[a,r]}function wrap(){var a=100,r=a++;return[a,r]}console.log(run(),wrap());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function run() {
+	var a = 100;
+	var t = a++,
+		b = t;
+	return [a, b];
+}
+function wrap() {
+	var a = 100;
+	var b = a++;
+	var t = b;
+	return [a, t];
+}
+console.log(run(), wrap());
+
 ```

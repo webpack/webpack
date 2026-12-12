@@ -22,12 +22,18 @@ Stylesheet[0,42]
 
 ```
 .a {
-margin: a\"";color:red}.b{x:1;y:";
-top: 0;
+  margin: a\"";color:red}.b{x:1;y:";
+  top: 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{margin:a\"";color:red}.b{x:1;y:";top:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{margin:a\"";color:red}.b{x:1;y:";top:0}

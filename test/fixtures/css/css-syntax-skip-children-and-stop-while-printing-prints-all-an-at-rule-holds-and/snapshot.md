@@ -29,9 +29,9 @@ Stylesheet[0,34]
 
 ```
 @media (x:calc(1px + 2px)) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
@@ -59,4 +59,10 @@ AtRule[0,34] !skipChildren
 
 ```
 @media (x:3px){a{b:c}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (x:calc(1px + 2px)){a{b:c}}
 ```

@@ -24,7 +24,7 @@ Program[0,39] sourceType="module"
 
 ```
 class a {
-b() {}
+  b() {}
 }
 let x;
 ```
@@ -33,4 +33,17 @@ let x;
 
 ```
 class a{b(){}}let x;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+
+class    a {
+  b(   ) {}
+}
+
+let    x
+
 ```

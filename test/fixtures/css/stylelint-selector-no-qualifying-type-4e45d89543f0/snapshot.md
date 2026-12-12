@@ -22,6 +22,11 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-ul.list:nth-child(2n+1) {
-}
+ul.list:nth-child(2n+1) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+ul.list:nth-child(2n+1) { }
 ```

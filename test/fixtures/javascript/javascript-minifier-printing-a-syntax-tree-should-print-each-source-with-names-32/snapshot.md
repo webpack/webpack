@@ -25,7 +25,7 @@ Program[0,119] sourceType="module"
 ```
 var a = 1;
 function f(a) {
-return a;
+  return a;
 }
 ```
 
@@ -76,4 +76,12 @@ var a=1;
 ```
 var a=1;
 /*! keep */function f(a){return a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/** @license abc */ var a = 1; // trailing
+/*! keep */ function f(/* p */ a /* q */) { return /* r */ (
+ a) } /* end */
 ```

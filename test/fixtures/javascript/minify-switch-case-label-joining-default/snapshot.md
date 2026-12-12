@@ -103,29 +103,37 @@ Program[0,567] sourceType="module"
 
 ```
 function kind(name, event) {
-switch (name) {
-case "paste":
-return null;
-case "keypress":
-if (event.char) return event.char;
-return null;
-case "compositionend":
-return event.data;
-default:
-return null;
-}
+  switch (name) {
+    case "paste":
+    return null;
+    case "keypress":
+    if (event.char) return event.char;
+    return null;
+    case "compositionend":
+    return event.data;
+    default:
+    return null;
+  }
 }
 function unknown(name, other) {
-switch (name) {
-case "paste":
-return null;
-case other:
-return 1;
-default:
-return null;
+  switch (name) {
+    case "paste":
+    return null;
+    case other:
+    return 1;
+    default:
+    return null;
+  }
 }
-}
-console.log(kind("paste", {}), kind("keypress", {char: "a"}), kind("compositionend", {data: "d"}), kind("other", {}), unknown("paste", "paste"), unknown("x", "x"), unknown("y", "x"));
+console.log(
+  kind("paste", {}),
+  kind("keypress", { char: "a" }),
+  kind("compositionend", { data: "d" }),
+  kind("other", {}),
+  unknown("paste", "paste"),
+  unknown("x", "x"),
+  unknown("y", "x")
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -144,4 +152,42 @@ function kind(name,event){switch(name){default:return null;case"keypress":if(eve
 
 ```
 function kind(name,event){switch(name){default:return null;case`keypress`:if(event.char)return event.char;return null;case`compositionend`:return event.data}}function unknown(name,other){switch(name){case`paste`:return null;case other:return 1;default:return null}}console.log(kind(`paste`,{}),kind(`keypress`,{char:`a`}),kind(`compositionend`,{data:`d`}),kind(`other`,{}),unknown(`paste`,`paste`),unknown(`x`,`x`),unknown(`y`,`x`));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function kind(name, event) {
+	switch (name) {
+		case "paste":
+			return null;
+		case "keypress":
+			if (event.char) return event.char;
+			return null;
+		case "compositionend":
+			return event.data;
+		default:
+			return null;
+	}
+}
+function unknown(name, other) {
+	switch (name) {
+		case "paste":
+			return null;
+		case other:
+			return 1;
+		default:
+			return null;
+	}
+}
+console.log(
+	kind("paste", {}),
+	kind("keypress", { char: "a" }),
+	kind("compositionend", { data: "d" }),
+	kind("other", {}),
+	unknown("paste", "paste"),
+	unknown("x", "x"),
+	unknown("y", "x")
+);
+
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,14]
 
 ```
 a {
-FLEX: 1 AUTO;
+  FLEX: 1 AUTO;
 }
 ```
 
@@ -28,4 +28,10 @@ FLEX: 1 AUTO;
 
 ```
 a{flex:auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{FLEX:1 AUTO}
 ```

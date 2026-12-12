@@ -26,13 +26,19 @@ Stylesheet[0,39]
 
 ```
 .a {
-border: none;
+  border: none;
 }.a.b {
-border-style: solid;
+  border-style: solid;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{border:none}.a.b{border-style:solid}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{border:none}.a.b{border-style:solid}

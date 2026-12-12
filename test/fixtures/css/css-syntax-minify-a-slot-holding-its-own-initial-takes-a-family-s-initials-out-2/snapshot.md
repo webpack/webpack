@@ -22,7 +22,7 @@ Stylesheet[0,35]
 
 ```
 a {
-outline: medium none currentcolor;
+  outline: medium none currentcolor;
 }
 ```
 
@@ -30,4 +30,10 @@ outline: medium none currentcolor;
 
 ```
 a{outline:currentcolor}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{outline:medium none currentcolor}
 ```

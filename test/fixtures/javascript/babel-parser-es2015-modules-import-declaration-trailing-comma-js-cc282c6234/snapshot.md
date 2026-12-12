@@ -26,3 +26,14 @@ import { Foo } from "foo";
 ```
 import{Foo}from"foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import {
+  /* One */ Foo
+  /* Two */,
+  /* Three */
+} /* Four */ from "foo";
+
+```

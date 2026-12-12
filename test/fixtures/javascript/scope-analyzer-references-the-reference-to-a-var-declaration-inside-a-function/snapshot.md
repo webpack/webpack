@@ -26,7 +26,7 @@ Program[0,67] sourceType="module"
 ```
 var a = 0;
 function foo() {
-var b = a;
+  var b = a;
 }
 ```
 
@@ -34,4 +34,15 @@ var b = a;
 
 ```
 var a=0;function foo(){var b=a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+					var a = 0;
+					function foo() {
+						var b = a;
+					}
+				
 ```

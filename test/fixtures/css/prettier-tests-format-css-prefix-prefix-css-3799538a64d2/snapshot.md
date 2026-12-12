@@ -24,8 +24,8 @@ Stylesheet[0,72]
 
 ```
 div {
-margin-left: -@leftMargin;
-transform: translateY(-@offset);
+  margin-left: -@leftMargin;
+  transform: translateY(-@offset);
 }
 ```
 
@@ -33,4 +33,14 @@ transform: translateY(-@offset);
 
 ```
 div{margin-left:-@leftMargin;transform:translateY(-@offset)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div {
+  margin-left: -@leftMargin;
+  transform: translateY(-@offset);
+}
+
 ```

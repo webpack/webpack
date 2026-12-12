@@ -379,58 +379,97 @@ Program[0,1489] sourceType="module"
 
 ```
 function run(C, n) {
-return new C(n).value;
+  return new C(n).value;
 }
-var shapes = {Box: class Foo {
-constructor(n) {
-this.value = n * 10;
-}
-}, x: 1, y: 2};
-console.log(shapes.Box === shapes.Box, run(shapes.Box, shapes.x), new shapes.Box(shapes.y).value);
-var log = {f: function show(x) {
-return "got " + typeof x;
-}, a: 1};
+var shapes =
+  {
+    Box: class Foo {
+      constructor(n) {
+        this.value = n * 10;
+      }
+    },
+    x: 1,
+    y: 2
+  };
+console.log(
+  shapes.Box === shapes.Box,
+  run(shapes.Box, shapes.x),
+  new shapes.Box(shapes.y).value
+);
+var log =
+  {
+    f: function show(x) {
+      return "got " + typeof x;
+    },
+    a: 1
+  };
 console.log(log.f(log.f), log.f(log.a));
-var pattern = {r: /a/g, text: "aa"};
-console.log(pattern.r.test(pattern.text), pattern.r.lastIndex, pattern.r.source);
+var pattern = { r: /a/g, text: "aa" };
+console.log(
+  pattern.r.test(pattern.text),
+  pattern.r.lastIndex,
+  pattern.r.source
+);
 function inner() {
-var o = {p: function add(n) {
-return n + 1;
-}, k: 3};
-return o.p(o.k) + o.p.length;
+  var o =
+    {
+      p: function add(n) {
+        return n + 1;
+      },
+      k: 3
+    };
+  return o.p(o.k) + o.p.length;
 }
 console.log(inner());
-var two = {f: function one() {
-return 1;
-}, g: function two() {
-return 2;
-}};
+var two =
+  {
+    f: function one() {
+      return 1;
+    },
+    g: function two() {
+      return 2;
+    }
+  };
 console.log(two.f() + two.g());
-var self = {f: function same() {
-return this === self;
-}, a: 1};
+var self =
+  {
+    f: function same() {
+      return this === self;
+    },
+    a: 1
+  };
 console.log(self.f(), self.a);
 function anonymous() {
-var o = {f: function() {}, g: () => {}, a: 1};
-return o.f.name + o.a;
+  var o = { f: function() {}, g: () => {}, a: 1 };
+  return o.f.name + o.a;
 }
 console.log(anonymous());
 function twice() {
-var o = {f: function first() {
-return 1;
-}, f: function second() {
-return 2;
-}, x: 3};
-return [ typeof o.f, o.x ].join();
+  var o =
+    {
+      f: function first() {
+        return 1;
+      },
+      f: function second() {
+        return 2;
+      },
+      x: 3
+    };
+  return [typeof o.f, o.x].join();
 }
 console.log(twice());
 function mixed() {
-var o = {f: function called() {
-return 6;
-}, g: function read() {
-return 7;
-}, x: 8};
-return [ o.f(), typeof o.g, o.x ].join();
+  var o =
+    {
+      f: function called() {
+        return 6;
+      },
+      g: function read() {
+        return 7;
+      },
+      x: 8
+    };
+  return [o.f(), typeof o.g, o.x].join();
 }
 console.log(mixed());
 ```
@@ -457,4 +496,91 @@ function run(C,n){return new C(n).value}var shapes={Box:class{constructor(n){thi
 
 ```
 var o=class{constructor(o){this.value=o*10}};console.log(o==o,new o(1).value,new o(2).value);var n=function o(n){return"got "+typeof n};console.log(n(n),n(1));var e=/a/g;console.log(e.test("aa"),e.lastIndex,e.source),console.log(function inner(){var o=function o(n){return n+1};return o(3)+o.length}()),console.log(3);var t={f:function o(){return this===t},a:1};console.log(t.f(),t.a),console.log(function anonymous(){var o={f:function(){},g:()=>{},a:1};return o.f.name+1}()),console.log(function twice(){var o={f:function o(){return 1},f:function o(){return 2},x:3};return[typeof o.f,3].join()}()),console.log(function mixed(){var o={f:function o(){return 6},g:function o(){return 7},x:8};return[o.f(),typeof o.g,8].join()}());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// An object read at one key but for constants holds that value in its name.
+function run(C, n) {
+	return new C(n).value;
+}
+var shapes = {
+	Box: class Foo {
+		constructor(n) {
+			this.value = n * 10;
+		}
+	},
+	x: 1,
+	y: 2
+};
+console.log(shapes.Box === shapes.Box, run(shapes.Box, shapes.x), new shapes.Box(shapes.y).value);
+var log = {
+	f: function show(x) {
+		return "got " + typeof x;
+	},
+	a: 1
+};
+console.log(log.f(log.f), log.f(log.a));
+var pattern = { r: /a/g, text: "aa" };
+console.log(pattern.r.test(pattern.text), pattern.r.lastIndex, pattern.r.source);
+function inner() {
+	var o = {
+		p: function add(n) {
+			return n + 1;
+		},
+		k: 3
+	};
+	return o.p(o.k) + o.p.length;
+}
+console.log(inner());
+// Kept: two keys read, `this` passed, or a name the key gives.
+var two = {
+	f: function one() {
+		return 1;
+	},
+	g: function two() {
+		return 2;
+	}
+};
+console.log(two.f() + two.g());
+var self = {
+	f: function same() {
+		return this === self;
+	},
+	a: 1
+};
+console.log(self.f(), self.a);
+function anonymous() {
+	var o = { f: function () {}, g: () => {}, a: 1 };
+	return o.f.name + o.a;
+}
+console.log(anonymous());
+function twice() {
+	var o = {
+		f: function first() {
+			return 1;
+		},
+		f: function second() {
+			return 2;
+		},
+		x: 3
+	};
+	return [typeof o.f, o.x].join();
+}
+console.log(twice());
+function mixed() {
+	var o = {
+		f: function called() {
+			return 6;
+		},
+		g: function read() {
+			return 7;
+		},
+		x: 8
+	};
+	return [o.f(), typeof o.g, o.x].join();
+}
+console.log(mixed());
+
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 a {
-content: 'plain';
+  content: 'plain';
 }
 ```
 
@@ -26,4 +26,10 @@ content: 'plain';
 
 ```
 a{content:"plain"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:'plain'}
 ```

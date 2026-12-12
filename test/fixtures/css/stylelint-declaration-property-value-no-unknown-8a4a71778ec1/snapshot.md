@@ -24,7 +24,7 @@ Stylesheet[0,31]
 
 ```
 a {
-opacity: calc(0.5 + 0.3);
+  opacity: calc(0.5 + 0.3);
 }
 ```
 
@@ -32,4 +32,10 @@ opacity: calc(0.5 + 0.3);
 
 ```
 a{opacity:.8}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { opacity: calc(0.5 + 0.3); }
 ```

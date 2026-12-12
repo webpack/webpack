@@ -21,7 +21,7 @@ Program[0,35] sourceType="module"
 
 ```
 function f() {
-using ab = 1;
+  using ab = 1;
 }
 ```
 
@@ -29,4 +29,10 @@ using ab = 1;
 
 ```
 function f(){using ab=1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { using a\u0062 = 1; }
 ```

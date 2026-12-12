@@ -28,9 +28,9 @@ Stylesheet[0,45]
 
 ```
 .p {
-.a {
-transform: translateX(calc(1rem - 0%));
-}
+  .a {
+    transform: translateX(calc(1rem - 0%));
+  }
 }
 ```
 
@@ -44,4 +44,10 @@ transform: translateX(calc(1rem - 0%));
 
 ```
 .p{.a{transform:translate(1rem)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{transform:translateX(calc(1rem - 0%))}}
 ```

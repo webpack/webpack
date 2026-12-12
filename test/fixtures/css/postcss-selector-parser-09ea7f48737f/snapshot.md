@@ -21,11 +21,17 @@ Stylesheet[0,46]
 
 ```
 [data-weird-attr="Something=weird"] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+[data-weird-attr="Something=weird"]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 [data-weird-attr="Something=weird"]{color:red}

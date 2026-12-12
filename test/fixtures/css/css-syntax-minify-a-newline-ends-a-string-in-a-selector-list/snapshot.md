@@ -38,9 +38,9 @@ warning[4,5]:newline-in-string
 ```
 .z"x
  ,"a,.a{}body{display:none}.c{",.b {
-top: 0;
+  top: 0;
 }.q {
-top: 3;
+  top: 3;
 }
 ```
 
@@ -49,4 +49,11 @@ top: 3;
 ```
 "a,.a{}body{display:none}.c{",.b,.z"x
 {top:0}.q{top:3}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.z"x
+,"a,.a{}body{display:none}.c{",.b{top:0}.q{top:3}
 ```

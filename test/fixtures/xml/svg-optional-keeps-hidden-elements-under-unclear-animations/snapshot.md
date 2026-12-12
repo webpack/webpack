@@ -35,3 +35,13 @@ Document[0,122]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><circle r="0"/><set href="other.svg#target" attributeName="r" to="1"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<circle r="0"/>
+	<set href="other.svg#target" attributeName="r" to="1"/>
+</svg>
+
+```

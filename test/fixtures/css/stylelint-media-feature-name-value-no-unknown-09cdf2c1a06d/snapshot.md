@@ -21,6 +21,5 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (vertical-viewport-segments: 3) {
-}
+@media (vertical-viewport-segments: 3) {}
 ```

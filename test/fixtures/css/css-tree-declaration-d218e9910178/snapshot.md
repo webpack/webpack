@@ -19,11 +19,17 @@ Stylesheet[0,26]
 
 ```
 a {
---var: calc(1) !important;
+  --var: calc(1) !important;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--var:calc(1)!important}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--var:calc(1)!important}

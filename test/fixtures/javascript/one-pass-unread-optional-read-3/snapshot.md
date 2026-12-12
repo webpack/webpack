@@ -82,14 +82,17 @@ Program[0,226] sourceType="module"
 ```
 var log = [];
 var count = 0;
-var literal = {get b() {
-log.push("literal getter");
-}};
+var literal =
+  {
+    get b() {
+      log.push("literal getter");
+    }
+  };
 literal?.b;
 (count++, {})?.d;
 function make() {
-log.push("make");
-return {a: {}};
+  log.push("make");
+  return { a: {} };
 }
 make()?.a?.b;
 console.log(log.join(), count);
@@ -111,4 +114,25 @@ var log=[],count=0;({get b(){log.push("literal getter")}}).b;(count++,{}).d,(log
 
 ```
 var log=[],count=0;({get b(){log.push("literal getter")}}).b;(count++,{}).d,(log.push("make"),{a:{}})?.a,console.log(log.join(),count);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+var count = 0;
+var literal = {
+	get b() {
+		log.push("literal getter");
+	}
+};
+literal?.b;
+(count++, {})?.d;
+function make() {
+	log.push("make");
+	return { a: {} };
+}
+make()?.a?.b;
+console.log(log.join(), count);
+
 ```

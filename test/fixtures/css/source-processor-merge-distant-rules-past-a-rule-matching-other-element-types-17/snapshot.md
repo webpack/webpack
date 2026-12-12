@@ -35,17 +35,17 @@ Stylesheet[0,89]
 
 ```
 @media screen {
-h1 {
-color: red;
-background: blue;
-}
-h2.x {
-color: #00f;
-}
-h2 {
-color: red;
-background: blue;
-}
+  h1 {
+    color: red;
+    background: blue;
+  }
+  h2.x {
+    color: #00f;
+  }
+  h2 {
+    color: red;
+    background: blue;
+  }
 }
 ```
 
@@ -56,6 +56,12 @@ background: blue;
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+@media screen{h1{color:red;background:blue}h2.x{color:#00f}h2{color:red;background:blue}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media screen{h1{color:red;background:blue}h2.x{color:#00f}h2{color:red;background:blue}}

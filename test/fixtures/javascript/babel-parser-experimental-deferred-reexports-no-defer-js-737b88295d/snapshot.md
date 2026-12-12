@@ -39,3 +39,13 @@ export const w = 1;
 ```
 export{x}from"x";export*as ns from"y";export*from"z";export const w=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { x } from "x";
+export * as ns from "y";
+export * from "z";
+export const w = 1;
+
+```

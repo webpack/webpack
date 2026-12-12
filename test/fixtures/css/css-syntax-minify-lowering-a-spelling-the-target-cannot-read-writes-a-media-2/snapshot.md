@@ -28,9 +28,9 @@ Stylesheet[0,42]
 
 ```
 @media (768px>=width>=480px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -44,4 +44,10 @@ color: red;
 
 ```
 @media (max-width:768px) and (min-width:480px){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (768px>=width>=480px){a{color:red}}
 ```

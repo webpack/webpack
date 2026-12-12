@@ -27,7 +27,7 @@ Stylesheet[0,49]
 
 ```
 a {
-font: italic small-caps bold 12px fangsong;
+  font: italic small-caps bold 12px fangsong;
 }
 ```
 
@@ -35,4 +35,10 @@ font: italic small-caps bold 12px fangsong;
 
 ```
 a{font:italic small-caps 700 12px fangsong}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: italic small-caps bold 12px fangsong; }
 ```

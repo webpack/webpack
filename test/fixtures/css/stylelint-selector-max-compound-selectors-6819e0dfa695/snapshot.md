@@ -30,7 +30,7 @@ Stylesheet[0,46]
 
 ```
 a[type = "value"].class[data-val] {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -38,4 +38,10 @@ top: 0;
 
 ```
 a[type=value].class[data-val]{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a[ type = "value"].class[data-val] { top: 0; }
 ```

@@ -25,7 +25,7 @@ Program[0,41] sourceType="module"
 
 ```
 function f(a) {
-if (a) for (;;) break; else g();
+  if (a) for (;;) break; else g();
 }
 ```
 
@@ -39,4 +39,10 @@ function f(a){if(a)for(;;)break;else g()}
 
 ```
 function f(f){f||g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a)for(;;)break;else g()}
 ```

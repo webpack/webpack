@@ -40,19 +40,6 @@ Document[0,278]
 <svg xmlns="http://www.w3.org/2000/svg">
     <defs>
         <linearGradient id="渐变_1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop stop-color="#5a2100" />
-        </linearGradient>
-    </defs>
-    <rect x="30" y="30" height="150" width="370" fill="url(#渐变_1)" />
-</svg>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg">
-    <defs>
-        <linearGradient id="渐变_1" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop stop-color="#5a2100"/>
         </linearGradient>
     </defs>
@@ -64,4 +51,18 @@ Document[0,278]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M30 30H400V180H30" fill="#5a2100"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="渐变_1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop stop-color="#5a2100" />
+        </linearGradient>
+    </defs>
+    <rect x="30" y="30" height="150" width="370" fill="url(#渐变_1)" />
+</svg>
+
 ```

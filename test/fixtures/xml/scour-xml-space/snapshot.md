@@ -27,7 +27,10 @@ Document[0,210]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="utf-8"?><svg xmlns="http://www.w3.org/2000/svg" width="200" height="50" xml:space="preserve">
+<?xml version="1.0" encoding="utf-8"?><svg
+  xmlns="http://www.w3.org/2000/svg" width="200" height="50"
+  xml:space="preserve"
+>
    <text id="text1" x="5" y="20" xml:space="preserve">Some random text.</text>
 </svg>
 ```
@@ -49,6 +52,15 @@ Document[0,210]
 ## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="50" xml:space="preserve">
+   <text id="text1" x="5" y="20" xml:space="preserve">Some random text.</text>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="utf-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="50" xml:space="preserve">
    <text id="text1" x="5" y="20" xml:space="preserve">Some random text.</text>
 </svg>

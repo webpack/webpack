@@ -39,19 +39,21 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-class A {
-m() {
-class B {
-n() {
-return A;
-}
-}
-return new B;
-}
-}
-g();
-})();
+(
+  function() {
+    class A {
+      m() {
+        class B {
+          n() {
+            return A;
+          }
+        }
+        return new B;
+      }
+    }
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -64,4 +66,10 @@ g();
 
 ```
 g();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){class A{m(){class B{n(){return A}} return new B}} g()})()
 ```

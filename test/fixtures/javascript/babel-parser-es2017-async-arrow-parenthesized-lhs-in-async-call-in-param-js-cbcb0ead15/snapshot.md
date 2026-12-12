@@ -24,11 +24,18 @@ Program[0,37] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-async (x = async([ f = [] ])) => {};
+async (x = async([f = []])) => {};
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 async(x=async([f=[]]))=>{};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async (x = async([(f) = []])) => {};
+
 ```

@@ -87,3 +87,9 @@ a||0;a&&0;a??0;f()||1,g();x=a||0;(a,b)||0;(function(){})||0;a()||b||0;(function(
 ```
 a,a,a,f(),g(),x=a||0,a,b,a()||b,function(){}.call();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a||0;a&&0;a??0;f()||1,g();x=a||0;(a,b)||0;(function(){})||0;a()||b||0;(function(){}).call()||0
+```

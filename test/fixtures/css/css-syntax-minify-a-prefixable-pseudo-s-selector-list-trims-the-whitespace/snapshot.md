@@ -27,7 +27,7 @@ Stylesheet[0,31]
 
 ```
 .a::placeholder , .b {
-color: red;
+  color: red;
 }
 ```
 
@@ -41,4 +41,10 @@ color: red;
 
 ```
 .a::-webkit-input-placeholder{color:red}.a::placeholder,.b{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a::placeholder , .b{color:red}
 ```

@@ -20,5 +20,20 @@ Document[0,192]
 ## prints {"mode":"beautify"}: code
 
 ```
+<!DOCTYPE svg [<!ATTLIST g e:label CDATA #FIXED "kept">]><svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:e="http://www.inkscape.org/namespaces/inkscape"
+><g e:label="kept" e:unused="drop"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!DOCTYPE svg [<!ATTLIST g e:label CDATA #FIXED "kept">]><svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><g e:label="kept" e:unused="drop"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <!DOCTYPE svg [<!ATTLIST g e:label CDATA #FIXED "kept">]><svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><g e:label="kept" e:unused="drop"/></svg>
 ```

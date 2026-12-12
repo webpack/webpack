@@ -19,3 +19,10 @@ Program[0,16] sourceType="module"
 ```
 decodeURI(10n);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+decodeURI(10n);
+
+```

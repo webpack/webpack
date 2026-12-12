@@ -51,3 +51,15 @@ Document[0,276]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><circle r="1"/><path d="M0 0h1" stroke="#FFF"/><image opacity=".5"/><rect width="1" height="1"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1">
+	<circle r="1" stroke="red" stroke-width="2" fill="blue"/>
+	<path d="M0 0h1" fill="red" stroke="#FFF"/>
+	<image href="data:image/png;base64,AA" opacity=".5"/>
+	<rect width="1" height="1" FILL="red" opacity="0.5"/>
+</svg>
+
+```

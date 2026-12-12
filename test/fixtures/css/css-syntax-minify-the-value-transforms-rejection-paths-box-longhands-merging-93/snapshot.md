@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 .sm\:-flex {
-display: flex;
+  display: flex;
 }
 ```
 
@@ -30,6 +30,12 @@ display: flex;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
+
+```
+.sm\:-flex{display:flex}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .sm\:-flex{display:flex}

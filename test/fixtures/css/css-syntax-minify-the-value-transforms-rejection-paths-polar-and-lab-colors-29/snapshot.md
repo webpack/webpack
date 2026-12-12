@@ -21,11 +21,17 @@ Stylesheet[0,16]
 
 ```
 a {
-x: lab(50% 40);
+  x: lab(50% 40);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:lab(50% 40)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:lab(50% 40)}

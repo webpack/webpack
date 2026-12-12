@@ -18,7 +18,7 @@ Stylesheet[0,14]
 
 ```
 a {
-inset: unset;
+  inset: unset;
 }
 ```
 
@@ -32,4 +32,10 @@ a{inset:unset}
 
 ```
 a{top:unset;right:unset;bottom:unset;left:unset}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{inset:unset}
 ```

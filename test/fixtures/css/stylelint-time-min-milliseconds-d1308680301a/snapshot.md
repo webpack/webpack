@@ -30,7 +30,7 @@ Stylesheet[0,47]
 
 ```
 a {
-transition: foo 0.8s ease, bar 30ms ease;
+  transition: foo 0.8s ease, bar 30ms ease;
 }
 ```
 
@@ -38,4 +38,10 @@ transition: foo 0.8s ease, bar 30ms ease;
 
 ```
 a{transition:foo.8s,bar 30ms}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: foo 0.8s ease, bar 30ms ease; }
 ```

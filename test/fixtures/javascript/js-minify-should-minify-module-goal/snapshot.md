@@ -42,8 +42,8 @@ Program[0,188] sourceType="module"
 ```
 import { readFile } from "node:fs/promises";
 export async function read(path) {
-let text = await readFile(path, "utf8");
-return text.length > 0 ? text : null;
+  let text = await readFile(path, "utf8");
+  return text.length > 0 ? text : null;
 }
 ```
 
@@ -57,4 +57,17 @@ import{readFile}from"node:fs/promises";export async function read(path){let text
 
 ```
 import{readFile as t}from"node:fs/promises";export async function read(e){let r=await t(e,"utf8");return r.length>0?r:null}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+/*! @preserve banner */
+import { readFile } from "node:fs/promises";
+export async function read(path) {
+	let text = await readFile(path, "utf8");
+	return text.length > 0 ? text : null;
+}
+
 ```

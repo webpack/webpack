@@ -22,8 +22,8 @@ Program[0,30] sourceType="module"
 
 ```
 function f() {
-for (;;) break;
-h();
+  for (;;) break;
+  h();
 }
 ```
 
@@ -34,6 +34,12 @@ function f(){for(;;)break;h()}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false,"dead_code":false},"mangle":{"toplevel":false}}: code
+
+```
+function f(){for(;;)break;h()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(){for(;;)break;h()}

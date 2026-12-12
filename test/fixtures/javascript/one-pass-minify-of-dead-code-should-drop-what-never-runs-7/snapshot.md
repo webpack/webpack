@@ -24,15 +24,24 @@ Program[0,39] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-return;
-var a;
-x();
-})();
+(
+  function() {
+    return;
+    var a;
+    x();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){return;var a;x()})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { return; var a; x() })()
+
 ```

@@ -24,7 +24,7 @@ Stylesheet[0,24]
 
 ```
 a {
-color: rgba(0 0 0);
+  color: rgba(0 0 0);
 }
 ```
 
@@ -32,4 +32,10 @@ color: rgba(0 0 0);
 
 ```
 a{color:#000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgba(0 0 0) }
 ```

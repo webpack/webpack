@@ -34,7 +34,7 @@ Stylesheet[0,53]
 
 ```
 a {
-color: rgb(from color-mix(in oklch,red,blue) r g b);
+  color: rgb(from color-mix(in oklch,red,blue) r g b);
 }
 ```
 
@@ -48,4 +48,10 @@ a{color:rgb(from color-mix(in oklch,red,blue) r g b)}
 
 ```
 a{color:#ba00c2;color:rgb(from color-mix(in oklch,red,blue) r g b)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(from color-mix(in oklch,red,blue) r g b)}
 ```

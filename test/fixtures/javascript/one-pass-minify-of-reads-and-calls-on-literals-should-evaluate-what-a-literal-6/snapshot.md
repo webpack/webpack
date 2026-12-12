@@ -57,7 +57,7 @@ Program[0,108] sourceType="module"
 
 ```
 function bar() {
-return 1;
+  return 1;
 }
 var foo = console.log, x = 2, c = 3;
 foo(bar() + "1ab", bar() + "a5", x + 1 + 3 + "b", bar() + "a" + ("b" + c));
@@ -73,4 +73,10 @@ function bar(){return 1}var foo=console.log,x=2,c=3;foo(bar()+"1ab",bar()+"a5",x
 
 ```
 function bar(){return 1}var foo=console.log,x=2,c=3;foo(bar()+"1ab",bar()+"a5",x+1+3+"b",bar()+"ab"+c);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function bar(){return 1}var foo=console.log,x=2,c=3;foo(bar()+"1ab",bar()+"a5",x+1+3+"b",bar()+"a"+("b"+c));
 ```

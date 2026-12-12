@@ -23,7 +23,7 @@ Stylesheet[0,51]
 
 ```
 a {
-background: url(red) no-repeat rebeccapurple;
+  background: url(red) no-repeat rebeccapurple;
 }
 ```
 
@@ -31,4 +31,10 @@ background: url(red) no-repeat rebeccapurple;
 
 ```
 a{background:url(red)no-repeat#639}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: url(red) no-repeat rebeccapurple; }
 ```

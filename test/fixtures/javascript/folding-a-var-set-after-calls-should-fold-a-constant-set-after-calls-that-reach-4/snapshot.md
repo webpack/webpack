@@ -41,19 +41,27 @@ Program[0,78] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var k = g;
-init(k);
-var A = 4;
-function g() {
-return A;
-}
-console.log(k());
-})();
+(
+  function() {
+    var k = g;
+    init(k);
+    var A = 4;
+    function g() {
+      return A;
+    }
+    console.log(k());
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){var k=g;init(k);var A=4;function g(){return A}console.log(k())})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var k=g;init(k);var A=4;function g(){return A}console.log(k())})()
 ```

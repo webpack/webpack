@@ -21,3 +21,9 @@ Program[0,19] sourceType="module"
 ```
 console.log("é");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log( "é" );
+```

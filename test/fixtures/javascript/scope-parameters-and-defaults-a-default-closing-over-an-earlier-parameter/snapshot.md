@@ -27,8 +27,8 @@ Program[0,48] sourceType="module"
 
 ```
 function f(a, b = () => a) {
-let a2;
-return b;
+  let a2;
+  return b;
 }
 ```
 
@@ -36,4 +36,10 @@ return b;
 
 ```
 function f(a,b=()=>a){let a2;return b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b = () => a) { let a2; return b; }
 ```

@@ -28,3 +28,9 @@ foo();
 ```
 do{}while(false);foo();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+do {} while (false) foo();
+```

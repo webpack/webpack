@@ -25,7 +25,7 @@ Stylesheet[0,67]
 
 ```
 [data-weird-foo=foo\=weird][data-weird-bar=bar\3d weird] {
-color: red;
+  color: red;
 }
 ```
 
@@ -33,4 +33,10 @@ color: red;
 
 ```
 [data-weird-foo=foo\=weird][data-weird-bar=bar\3dweird]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[data-weird-foo=foo\=weird][data-weird-bar=bar\3d weird]{color:red}
 ```

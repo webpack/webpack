@@ -30,7 +30,7 @@ Stylesheet[0,50]
 
 ```
 a {
-color: color-mix(in oklch,oklch(0.7 0.1 20),red);
+  color: color-mix(in oklch,oklch(0.7 0.1 20),red);
 }
 ```
 
@@ -50,4 +50,10 @@ a{color:#ed5d5a;color:color-mix(in oklch,oklch(.7 .1 20),red)}
 
 ```
 a{color:#ed5d5a;color:color-mix(in oklch,oklch(.7 .1 20),red)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in oklch,oklch(0.7 0.1 20),red)}
 ```

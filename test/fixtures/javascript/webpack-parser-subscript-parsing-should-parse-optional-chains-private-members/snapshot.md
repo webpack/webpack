@@ -53,3 +53,9 @@ tag`x${1}`;
 ```
 a?.b;a?.[b];a?.();x=f(a,b);tag`x${1}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a?.b; a?.[b]; a?.(); x = f(a, b,); tag`x${1}`;
+```

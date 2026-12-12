@@ -19,7 +19,7 @@ Program[0,31] sourceType="module"
 
 ```
 function test() {
-throw 1;
+  throw 1;
 }
 ```
 
@@ -27,4 +27,13 @@ throw 1;
 
 ```
 function test(){throw 1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function test() {
+  throw 1;
+}
+
 ```

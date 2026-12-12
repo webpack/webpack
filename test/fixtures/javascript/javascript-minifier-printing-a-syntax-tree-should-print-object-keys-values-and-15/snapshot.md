@@ -65,10 +65,18 @@ Program[0,150] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (Object.keys of [ function() {
-return [ "z" ];
-} ]) ;
-console.log(Object.keys({a: 1, b: 2}).join(), Object.values({a: 3}).join(), Object.entries({c: 4}).join());
+for (
+  Object.keys of [
+    function() {
+      return ["z"];
+    }
+  ]
+) ;
+console.log(
+  Object.keys({ a: 1, b: 2 }).join(),
+  Object.values({ a: 3 }).join(),
+  Object.entries({ c: 4 }).join()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -81,4 +89,10 @@ for(Object.keys of[function(){return["z"]}]);console.log(Object.keys({a:1,b:2}).
 
 ```
 for(Object.keys of[function(){return["z"]}]);console.log(Object.keys({a:1,b:2}).join(),Object.values({a:3}).join(),Object.entries({c:4}).join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (Object.keys of [function(){return ['z']}]);console.log(Object.keys({a:1,b:2}).join(), Object.values({a:3}).join(), Object.entries({c:4}).join());
 ```

@@ -19,3 +19,10 @@ Program[0,70] sourceType="module"
 ```
 new xyz("membertest");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// eslint-disable-next-line new-cap, no-new
+				new xyz("membertest");
+```

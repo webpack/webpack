@@ -26,13 +26,19 @@ Stylesheet[0,46]
 
 ```
 a {
-grid-row: 1/2;
--ms-grid-row: 1;
-grid-column: 3/4;
+  grid-row: 1/2;
+  -ms-grid-row: 1;
+  grid-column: 3/4;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-row:1/2;-ms-grid-row:1;grid-column:3/4}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-row:1/2;-ms-grid-row:1;grid-column:3/4}

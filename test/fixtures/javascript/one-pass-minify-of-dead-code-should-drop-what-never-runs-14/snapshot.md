@@ -23,9 +23,9 @@ Program[0,41] sourceType="module"
 
 ```
 switch (a) {
-case 1:
-var c = 2;
-break;
+  case 1:
+  var c = 2;
+  break;
 }
 ```
 
@@ -39,4 +39,11 @@ switch(a){case 1:var c=2;break}
 
 ```
 if(a===1)var c=2;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a) { case 1: var c = 2; break; }
+
 ```

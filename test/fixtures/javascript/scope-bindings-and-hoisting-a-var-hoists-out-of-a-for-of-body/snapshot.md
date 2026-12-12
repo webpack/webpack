@@ -28,8 +28,8 @@ Program[0,39] sourceType="module"
 
 ```
 for (const i of x) {
-let k;
-var j;
+  let k;
+  var j;
 }
 j;
 ```
@@ -38,4 +38,10 @@ j;
 
 ```
 for(const i of x){let k;var j}j;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (const i of x) { let k; var j; } j;
 ```

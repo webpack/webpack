@@ -29,16 +29,22 @@ Stylesheet[0,63]
 
 ```
 a {
-border-color: red;
+  border-color: red;
 }b {
-x: 1;
+  x: 1;
 }a {
-border-color: var(--x);
-border: revert;
+  border-color: var(--x);
+  border: revert;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{border-color:red}b{x:1}a{border-color:var(--x);border:revert}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{border-color:red}b{x:1}a{border-color:var(--x);border:revert}

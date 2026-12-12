@@ -25,7 +25,7 @@ Stylesheet[0,38]
 
 ```
 a::-moz-placeholder, b {
-color: red;
+  color: red;
 }
 ```
 
@@ -33,4 +33,11 @@ color: red;
 
 ```
 a::-moz-placeholder,b{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::-moz-placeholder,
+b { color: red; }
 ```

@@ -7,7 +7,7 @@ warning[12,13]:invalid-character-sequence-after-doctype-name doctype[0,37|10,11|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,65]
   childNodes[0]: Doctype[0,37] name="d"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -39,6 +39,12 @@ warning[12,13]:invalid-character-sequence-after-doctype-name warning[0,37]:unkno
 ```
 
 ## prints {"xml":true,"mode":"minify","sortAttributes":true}: code
+
+```
+<!DOCTYPE d [<!ATTLIST d a CDATA "v">]><d c="2" b="1"/><e c="3"/>
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 <!DOCTYPE d [<!ATTLIST d a CDATA "v">]><d c="2" b="1"/><e c="3"/>

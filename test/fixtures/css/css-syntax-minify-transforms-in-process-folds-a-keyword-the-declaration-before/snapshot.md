@@ -59,11 +59,11 @@ Stylesheet[0,237]
 
 ```
 html:lang(ko), .lang-ko {
-font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Sample Gothic", "Helvetica Neue", sans-serif;
+  font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Sample Gothic", "Helvetica Neue", sans-serif;
 }.btn.btn-clear {
-background: transparent;
-border: 0;
-color: currentColor;
+  background: transparent;
+  border: 0;
+  color: currentColor;
 }
 ```
 
@@ -71,4 +71,18 @@ color: currentColor;
 
 ```
 .lang-ko,html:lang(ko){font-family:-apple-system,system-ui,BlinkMacSystemFont,Segoe UI,Roboto,Sample Gothic,Helvetica Neue,sans-serif}.btn.btn-clear{color:currentcolor;background:none;border:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+html:lang(ko),
+.lang-ko {
+  font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Sample Gothic", "Helvetica Neue", sans-serif;
+}
+.btn.btn-clear {
+  background: transparent;
+  border: 0;
+  color: currentColor;
+}
 ```

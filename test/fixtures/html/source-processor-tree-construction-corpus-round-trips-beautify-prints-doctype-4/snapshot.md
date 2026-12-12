@@ -7,7 +7,7 @@ doctype[0,29|10,14|23,27|-1,-1] open[29,32|30,31] open[32,39|33,38] end=39
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,39]
   childNodes[0]: Doctype[0,29] name="html" publicId[23,27]
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -32,4 +32,10 @@ warning[0,29]:unknown-doctype warning[39,39]:expected-closing-tag-but-got-eof
 
 ```
 <!doctype html PUBLIC "html"><p><table></table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html PUBLIC "html"><p><table>
 ```

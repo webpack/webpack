@@ -22,7 +22,7 @@ Stylesheet[0,34]
 
 ```
 a::spelling-error {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -30,4 +30,10 @@ color: pink;
 
 ```
 a::spelling-error{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::spelling-error { color: pink; }
 ```

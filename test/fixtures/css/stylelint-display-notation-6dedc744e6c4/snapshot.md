@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 a {
-display: flow list-item;
+  display: flow list-item;
 }
 ```
 
@@ -29,4 +29,10 @@ display: flow list-item;
 
 ```
 a{display:flow list-item}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: flow list-item; }
 ```

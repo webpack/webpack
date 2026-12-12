@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 @charset "iso-8859-1";a {
-b: c;
+  b: c;
 }
 ```
 
@@ -29,4 +29,10 @@ b: c;
 
 ```
 a{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset "iso-8859-1";a{b:c}
 ```

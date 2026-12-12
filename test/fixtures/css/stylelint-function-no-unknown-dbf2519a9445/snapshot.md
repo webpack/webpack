@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 a {
-top: anchor(bottom);
+  top: anchor(bottom);
 }
 ```
 
@@ -28,4 +28,10 @@ top: anchor(bottom);
 
 ```
 a{top:anchor(bottom)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: anchor(bottom); }
 ```

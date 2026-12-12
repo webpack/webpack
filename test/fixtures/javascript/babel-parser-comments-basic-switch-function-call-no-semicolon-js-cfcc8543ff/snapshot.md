@@ -26,10 +26,10 @@ Program[0,82] sourceType="module"
 
 ```
 switch (x) {
-case 1:
-console.log("1");
-default:
-break;
+  case 1:
+  console.log("1");
+  default:
+  break;
 }
 ```
 
@@ -37,4 +37,17 @@ break;
 
 ```
 switch(x){case 1:console.log("1");default:break}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(x) {
+  case 1:
+    console.log('1')
+    // comment
+  default:
+    break;
+}
+
 ```

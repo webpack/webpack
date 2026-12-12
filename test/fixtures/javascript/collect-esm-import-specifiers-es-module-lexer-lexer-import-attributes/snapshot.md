@@ -42,9 +42,9 @@ Program[0,204] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import json from "./foo.json"with{type: "json"};
-import("foo.json", {with: {type: "json"}});
-import test from "./asdf"with{type: "json"};
+import json from "./foo.json"with{ type: "json" };
+import("foo.json", { with: { type: "json" } });
+import test from "./asdf"with{ type: "json" };
 export var p = 5;
 ```
 
@@ -52,4 +52,17 @@ export var p = 5;
 
 ```
 import json from"./foo.json"with{type:"json"};import("foo.json",{with:{type:"json"}});import test from"./asdf"with{type:"json"};export var p=5;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      import json from "./foo.json" with { type: "json" };
+      import("foo.json" , { with: { type: "json" } });
+
+      import test from './asdf'
+      with { type: 'json' }
+      export var p = 5;
+    
 ```

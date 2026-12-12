@@ -29,3 +29,9 @@ var a;
 ```
 export{a};var a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { a, }; var a;
+```

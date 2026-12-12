@@ -7,7 +7,7 @@ open[0,3|1,2] text[3,4] open[4,11|5,10] text[11,14] close[14,22|16,21] attr[27,3
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,118]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -41,4 +41,10 @@ warning[0,3]:expected-doctype-but-got-start-tag
 
 ```
 <p>x<style>a{}</style><div style=color:></div><style>.a{--x:f(</style><style>.b{color:red}</style><script>1</script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>x<style>a{}</style><div style="color:"></div><style>.a{--x:f(</style><style>.b{color:red}</style><script>1</script>
 ```

@@ -28,11 +28,22 @@ Program[0,117] sourceType="module"
 
 ```
 expect(() => {}).toTriggerReadyStateChanges([]);
-[ 1, 2, 3 ];
+[1, 2, 3];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 expect(()=>{}).toTriggerReadyStateChanges([]);[1,2,3];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+expect(() => {}).toTriggerReadyStateChanges([
+  // Nothing.
+]);
+
+[1 /* first comment */, 2 /* second comment */, 3];
+
 ```

@@ -20,11 +20,17 @@ Stylesheet[0,11]
 
 ```
 a {
---x: f(g(x));
+  --x: f(g(x));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:f(g(x
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:f(g(x

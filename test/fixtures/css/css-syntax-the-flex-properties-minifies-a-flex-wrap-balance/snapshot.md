@@ -18,11 +18,17 @@ Stylesheet[0,20]
 
 ```
 a {
-flex-wrap: balance;
+  flex-wrap: balance;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{flex-wrap:balance}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{flex-wrap:balance}

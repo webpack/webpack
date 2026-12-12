@@ -22,7 +22,7 @@ Stylesheet[0,28]
 
 ```
 a {
-margin: calc(2*10pix);
+  margin: calc(2*10pix);
 }
 ```
 
@@ -30,4 +30,10 @@ margin: calc(2*10pix);
 
 ```
 a{margin:20pix}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: calc(2*10pix); }
 ```

@@ -98,17 +98,17 @@ Program[0,226] sourceType="module"
 "use asm";
 label: if (a) b(); else c();
 switch (a) {
-case 1:
-var s = 1;
+  case 1:
+  var s = 1;
 }
 try {
-t();
-} catch ({message}) {
-m();
+  t();
+} catch ({ message }) {
+  m();
 }
-var {x} = y;
+var { x } = y;
 let z;
-({x} = y);
+({ x } = y);
 a + b;
 (class C {});
 a?.b;
@@ -122,4 +122,24 @@ function fd() {}
 
 ```
 "use asm";label:if(a)b();else c();switch(a){case 1:var s=1}try{t()}catch({message}){m()}var{x}=y;let z;({x}=y);a+b;(class C{});a?.b;import("./m");f().g;f().g.h;function fd(){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"use asm";
+label: if (a) b(); else c();
+switch (a) { case 1: var s = 1; }
+try { t(); } catch ({ message }) { m(); }
+var { x } = y;
+let z;
+({ x } = y);
+a + b;
+(class C {});
+a?.b;
+import("./m");
+f().g;
+f().g.h;
+function fd() {}
+
 ```

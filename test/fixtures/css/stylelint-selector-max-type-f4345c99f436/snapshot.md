@@ -43,9 +43,14 @@ Stylesheet[0,48]
 
 ```
 .foo + .bar {
-& .baz + .foo {
-& foo + bar {
+  & .baz + .foo {
+    & foo + bar {}
+  }
 }
-}
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo + .bar { & .baz + .foo { & foo + bar {} } }
 ```

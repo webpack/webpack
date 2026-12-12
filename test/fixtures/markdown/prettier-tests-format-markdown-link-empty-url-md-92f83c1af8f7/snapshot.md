@@ -35,23 +35,48 @@ Root[0,128]
 ## prints {"mode":"beautify"}: code
 
 ```
-[link]( "title")
+[link](<> "title")
 
-[link]()
+[link](<>)
+
+[link](<>)
+
+***
+
+![link](<> "title")
+
+![link](<>)
+
+![link](<>)
+
+***
+
+[link]: <> "title"
+
+[link]: <>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[link](<> "title")
+
+[link](<>)
 
 [link]()
 
 ---
 
-![link]( "title")
+![link](<> "title")
 
-![link]()
+![link](<>)
 
 ![link]()
 
 ---
 
-[link]:  "title"
+[link]: <> "title"
 
-[link]: 
+[link]: <>
+
 ```

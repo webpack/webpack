@@ -35,8 +35,8 @@ Program[0,35] sourceType="module"
 
 ```
 function f() {
-0, {}.a.b;
-0, a(), {}.a.b;
+  0, {}.a.b;
+  0, a(), {}.a.b;
 }
 ```
 
@@ -50,4 +50,10 @@ function f(){0,{}.a.b;0,a(),{}.a.b}
 
 ```
 function f(){0,{}.a.b,a(),{}.a.b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){0,{}.a.b;0,a(),{}.a.b}
 ```

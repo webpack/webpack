@@ -71,20 +71,20 @@ Program[0,257] sourceType="module"
 
 ```
 async function f1() {
-(await f()).length;
+  (await f()).length;
 }
 async function g() {
-invariant((await driver.navigator.getUrl()).substr(-7));
+  invariant((await driver.navigator.getUrl()).substr(-7));
 }
 function* f2() {
-!(yield a);
+  !(yield a);
 }
 async function f3() {
-a = !await f();
+  a = !await f();
 }
 async () => {
-new A(await x);
-obj[await x];
+  new A(await x);
+  obj[await x];
 };
 ```
 
@@ -92,4 +92,26 @@ obj[await x];
 
 ```
 async function f1(){(await f()).length}async function g(){invariant((await driver.navigator.getUrl()).substr(-7))}function*f2(){!(yield a)}async function f3(){a=!await f()}async()=>{new A(await x);obj[await x]};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f1() { (await f()).length }
+async function g() {
+  invariant(
+    (await driver.navigator.getUrl()).substr(-7)
+  );
+}
+function *f2(){
+  !(yield a);
+}
+async function f3() {
+  a = !await f();
+}
+async () => {
+  new A(await x);
+  obj[await x];
+}
+
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,38]
 
 ```
 a {
-font-size: VAR(--some-fs-block);
+  font-size: VAR(--some-fs-block);
 }
 ```
 
@@ -28,4 +28,10 @@ font-size: VAR(--some-fs-block);
 
 ```
 a{font-size:VAR(--some-fs-block)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: VAR(--some-fs-block); }
 ```

@@ -32,11 +32,11 @@ Stylesheet[0,52]
 
 ```
 a {
-&:--custom-pseudo, &:visited {
-b {
-top: 0;
-}
-}
+  &:--custom-pseudo, &:visited {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -44,4 +44,10 @@ top: 0;
 
 ```
 a{&:--custom-pseudo,&:visited{b{top:0}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:--custom-pseudo, &:visited { b { top: 0; } } }
 ```

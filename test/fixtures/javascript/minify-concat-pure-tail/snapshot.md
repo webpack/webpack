@@ -47,9 +47,9 @@ Program[0,106] sourceType="module"
 
 ```
 function f(arr) {
-return [].concat(arr, arr.pop()).concat(1);
+  return [].concat(arr, arr.pop()).concat(1);
 }
-console.log(JSON.stringify(f([ 1, 2, 3 ])));
+console.log(JSON.stringify(f([1, 2, 3])));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -62,4 +62,12 @@ function f(arr){return[].concat(arr,arr.pop()).concat(1)}console.log(JSON.string
 
 ```
 function f(arr){return[].concat(arr,arr.pop(),1)}console.log(JSON.stringify(f([1,2,3])));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(arr) { return [].concat(arr, arr.pop()).concat(1) }
+console.log(JSON.stringify(f([1, 2, 3])));
+
 ```

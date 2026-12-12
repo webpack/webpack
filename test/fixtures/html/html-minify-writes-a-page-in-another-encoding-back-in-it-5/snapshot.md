@@ -7,7 +7,7 @@ attr[6,13|15,26|14,15|26,27]" open[0,28|1,5] text[28,29] attr[34,39|41,42|40,41|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,68]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,28] name="meta" selfClosing name[1,5] content[28,28] startTag[0,28]
@@ -29,11 +29,19 @@ warning[0,28]:expected-doctype-but-got-start-tag warning[45,50]:control-characte
 ## prints {"mode":"beautify"}: code
 
 ```
-"<meta charset=\"iso-2022-jp\">\n<p   title=\"a\" >\u001b$BF|K\\\u001b(B</p>\n"
+"<meta charset=\"iso-2022-jp\">\n<p title=\"a\">\u001b$BF|K\\\u001b(B</p>\n"
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 "<meta charset=iso-2022-jp><p title=a>\u001b$BF|K\\\u001b(B</p>\n"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<meta charset="iso-2022-jp">
+<p   title="a" >&#27;$BF|K\&#27;(B</p>
+
 ```

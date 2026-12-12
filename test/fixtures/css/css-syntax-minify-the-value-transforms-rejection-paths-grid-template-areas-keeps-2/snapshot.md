@@ -20,7 +20,7 @@ Stylesheet[0,36]
 
 ```
 a {
-grid-template-areas: "a  a" "b  b";
+  grid-template-areas: "a  a" "b  b";
 }
 ```
 
@@ -28,4 +28,10 @@ grid-template-areas: "a  a" "b  b";
 
 ```
 a{grid-template-areas:"a a""b b"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-areas:"a  a" "b  b"}
 ```

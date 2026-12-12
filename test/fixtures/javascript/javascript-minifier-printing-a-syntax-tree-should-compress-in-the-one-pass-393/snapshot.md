@@ -26,7 +26,7 @@ Program[0,25] sourceType="module"
 
 ```
 function f(a, b) {
-x(a ? a : b);
+  x(a ? a : b);
 }
 ```
 
@@ -40,4 +40,10 @@ function f(a,b){x(a?a:b)}
 
 ```
 function f(a,b){x(a||b)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){x(a?a:b)}
 ```

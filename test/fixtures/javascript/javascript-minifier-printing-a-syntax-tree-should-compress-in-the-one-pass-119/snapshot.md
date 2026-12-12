@@ -166,34 +166,34 @@ Program[0,340] sourceType="module"
 
 ```
 function f(p) {
-var a = g();
-h(...p, a);
-var b = g();
-h({p: p, b: b});
-var c = g();
-h({[p]: 1, c: c});
-var d = g();
-h({get x() {}, y: d});
-var e = g();
-h(`${p}${e}`);
-var m = g();
-h(p?.[m]);
-var n = (h = g)();
-h(n);
-var q = (h++, g());
-h(q);
-var r = g();
-h(p, r);
-p = 1;
+  var a = g();
+  h(...p, a);
+  var b = g();
+  h({ p: p, b: b });
+  var c = g();
+  h({ [p]: 1, c: c });
+  var d = g();
+  h({ get x() {}, y: d });
+  var e = g();
+  h(`${p}${e}`);
+  var m = g();
+  h(p?.[m]);
+  var n = (h = g)();
+  h(n);
+  var q = (h++, g());
+  h(q);
+  var r = g();
+  h(p, r);
+  p = 1;
 }
 function k() {
-var a = g();
-h(a);
-eval("");
+  var a = g();
+  h(a);
+  eval("");
 }
 function l() {
-x = g();
-h(x);
+  x = g();
+  h(x);
 }
 ```
 
@@ -207,4 +207,10 @@ function f(p){var a=g();h(...p,a);var b=g();h({p:p,b:b});var c=g();h({[p]:1,c:c}
 
 ```
 function f(a){var r=g();h(...a,r);var v=g();h({p:a,b:v});var n=g();h({[a]:1,c:n});var p=g();h({get x(){},y:p});var c=g();h(`${a}${c}`);var e=g();h(a?.[e]);var f=(h=g)();h(f);var t=(h++,g());h(t);var i=g();h(a,i)}function k(){var a=g();h(a),eval("")}function l(){x=g(),h(x)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(p){ var a = g(); h(...p, a); var b = g(); h({ p, b }); var c = g(); h({ [p]: 1, c }); var d = g(); h({ get x(){}, y: d }); var e = g(); h(`${p}${e}`); var m = g(); h(p?.[m]); var n = (h = g)(); h(n); var q = (h++, g()); h(q); var r = g(); h(p, r); p = 1 } function k(){ var a = g(); h(a); eval("") } function l(){ x = g(); h(x) }
 ```

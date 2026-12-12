@@ -28,14 +28,20 @@ warning[15,16]:unexpected-right-curly-bracket
 
 ```
 a {
-color: red;
-top;
+  color: red;
+  top;
 }a {
-left: 0;
+  left: 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red;top}a{left:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red;top}a{left:0}

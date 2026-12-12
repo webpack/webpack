@@ -32,12 +32,12 @@ Stylesheet[0,79]
 
 ```
 .p {
-@media (width>=600px) {
-margin: 0;
-padding: 0;
-list-style: none;
-margin-left: -15px;
-}
+  @media (width>=600px) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    margin-left: -15px;
+  }
 }
 ```
 
@@ -51,4 +51,10 @@ margin-left: -15px;
 
 ```
 .p{@media (width>=600px){margin:0 0 0-15px;padding:0;list-style:none}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@media (width>=600px){margin:0;padding:0;list-style:none;margin-left:-15px}}
 ```

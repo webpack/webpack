@@ -79,24 +79,29 @@ Program[0,364] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var checks = function() {
-function object() {
-return () => ({}`x`);
-}
-function added() {
-return () => ({}`x`);
-}
-function member() {
-return () => ({}.key);
-}
-return [ function() {
-return object()();
-}, function() {
-return 1 + added()();
-}, function() {
-return member()();
-} ];
-}();
+var checks =
+  function() {
+    function object() {
+      return () => ({}`x`);
+    }
+    function added() {
+      return () => ({}`x`);
+    }
+    function member() {
+      return () => ({}.key);
+    }
+    return [
+      function() {
+        return object()();
+      },
+      function() {
+        return 1 + added()();
+      },
+      function() {
+        return member()();
+      }
+    ];
+  }();
 console.log(checks.length, checks[2]());
 ```
 
@@ -116,4 +121,33 @@ var checks=[function(){return{}`x`},function(){return 1+{}`x`},function(){return
 
 ```
 var checks=[function(){return{}`x`},function(){return 1+{}`x`},function(){return{}.key}];console.log(checks.length,checks[2]());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var checks = (function () {
+	function object() {
+		return () => ({}`x`);
+	}
+	function added() {
+		return () => ({}`x`);
+	}
+	function member() {
+		return () => ({}.key);
+	}
+	return [
+		function () {
+			return object()();
+		},
+		function () {
+			return 1 + added()();
+		},
+		function () {
+			return member()();
+		}
+	];
+})();
+console.log(checks.length, checks[2]());
+
 ```

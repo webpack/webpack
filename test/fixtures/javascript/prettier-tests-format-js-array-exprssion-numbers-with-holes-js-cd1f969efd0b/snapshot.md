@@ -39,12 +39,69 @@ Program[0,375] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const numberWithHoles1 = [ 7234932941, 7234932722, 7234932312, , 7234932841, , 7234932843, , 7234932436 ];
-const numberWithHoles2 = [ 9471994177, 9471993634, 9471992594, , 9471993921, , 9471993923, , 9471992886 ];
+const numberWithHoles1 =
+  [
+    7234932941,
+    7234932722,
+    7234932312,
+    ,
+    7234932841,
+    ,
+    7234932843,
+    ,
+    7234932436
+  ];
+const numberWithHoles2 =
+  [
+    9471994177,
+    9471993634,
+    9471992594,
+    ,
+    9471993921,
+    ,
+    9471993923,
+    ,
+    9471992886
+  ];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const numberWithHoles1=[7234932941,7234932722,7234932312,,7234932841,,7234932843,,7234932436];const numberWithHoles2=[9471994177,9471993634,9471992594,,9471993921,,9471993923,,9471992886];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const numberWithHoles1 = [
+  7234932941,
+  7234932722,
+  7234932312,
+  // comment before a hole 1
+  ,
+  7234932841,
+  ,
+  7234932843,
+  ,
+  // comment after a hole 1
+  7234932436,
+];
+
+const numberWithHoles2 = [
+  0x234932941,
+  0x234932722,
+  0x234932312,
+
+  // comment before a hole 2
+  ,
+  0x234932841,
+  ,
+  0x234932843,
+  ,
+
+  // comment after a hole 2
+  0x234932436,
+];
+
 ```

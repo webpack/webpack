@@ -22,9 +22,8 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --qux {
-}a {
-container-name: --qux;
+@property --qux {}a {
+  container-name: --qux;
 }
 ```
 
@@ -32,4 +31,10 @@ container-name: --qux;
 
 ```
 @property --qux{}a{container-name:--qux}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --qux {} a { container-name: --qux; }
 ```

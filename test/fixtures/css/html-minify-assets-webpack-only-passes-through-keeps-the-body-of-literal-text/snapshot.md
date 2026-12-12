@@ -24,7 +24,7 @@ Stylesheet[0,24]
 
 ```
 .a[x='<'] {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,4 +32,10 @@ color: red;
 
 ```
 .a[x="<"]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a[x='<'] { color: red }
 ```

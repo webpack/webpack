@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-margin: 10pixels;
+  margin: 10pixels;
 }
 ```
 
@@ -27,4 +27,10 @@ margin: 10pixels;
 
 ```
 a{margin:10pixels}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: 10pixels; }
 ```

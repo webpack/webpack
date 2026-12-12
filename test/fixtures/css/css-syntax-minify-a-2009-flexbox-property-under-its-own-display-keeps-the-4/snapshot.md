@@ -23,9 +23,9 @@ Stylesheet[0,70]
 
 ```
 .a {
--webkit-box-pack: center;
-justify-content: center;
-display: -webkit-box;
+  -webkit-box-pack: center;
+  justify-content: center;
+  display: -webkit-box;
 }
 ```
 
@@ -36,6 +36,12 @@ display: -webkit-box;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
+
+```
+.a{-webkit-box-pack:center;justify-content:center;display:-webkit-box}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{-webkit-box-pack:center;justify-content:center;display:-webkit-box}

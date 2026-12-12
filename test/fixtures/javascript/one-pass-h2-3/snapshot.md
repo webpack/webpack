@@ -81,11 +81,18 @@ Program[0,206] sourceType="module"
 
 ```
 function g() {
-return 1;
+  return 1;
 }
 var f = console.log;
-f([][-1], [ 1, 2, 3 ]["-1"], "abc"["01"], [ 1 ]["1.5"], [ "a", "b" ]["1"], "abc"[-Infinity]);
-f([ g(), 1 ]["01"], "ab".x, [ 1, 2 ].foo, [ 1, 2 ][NaN], [ 1, 2 ]["length"]);
+f(
+  [][-1],
+  [1, 2, 3]["-1"],
+  "abc"["01"],
+  [1]["1.5"],
+  ["a", "b"]["1"],
+  "abc"[-Infinity]
+);
+f([g(), 1]["01"], "ab".x, [1, 2].foo, [1, 2][NaN], [1, 2]["length"]);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -98,4 +105,14 @@ function g(){return 1}var f=console.log;f([][-1],[1,2,3]["-1"],"abc"["01"],[1]["
 
 ```
 function g(){return 1}var f=console.log;f([][-1],void 0,void 0,void 0,"b",void 0),f(void g(),"ab".x,void 0,[1,2].NaN,2);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function g() { return 1; }
+var f = console.log;
+f([][-1], [1, 2, 3]["-1"], "abc"["01"], [1]["1.5"], ["a", "b"]["1"], "abc"[-Infinity]);
+f([g(), 1]["01"], "ab".x, [1, 2].foo, [1, 2][NaN], [1, 2]["length"]);
+
 ```

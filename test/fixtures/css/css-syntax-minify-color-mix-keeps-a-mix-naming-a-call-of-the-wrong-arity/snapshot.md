@@ -28,11 +28,17 @@ Stylesheet[0,40]
 
 ```
 a {
-color: color-mix(in srgb,rgb(1 2),red);
+  color: color-mix(in srgb,rgb(1 2),red);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:color-mix(in srgb,rgb(1 2),red)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:color-mix(in srgb,rgb(1 2),red)}

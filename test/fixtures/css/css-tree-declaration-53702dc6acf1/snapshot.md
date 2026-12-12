@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 a {
-filter: chroma(color=red);
+  filter: chroma(color=red);
 }
 ```
 
@@ -29,4 +29,10 @@ filter: chroma(color=red);
 
 ```
 a{filter:chroma(color=red)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter: chroma(color=red)}
 ```

@@ -23,11 +23,18 @@ Program[0,13] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {y: y, z: z};
+x = { y: y, z: z };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x={y:y,z:z};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { y, z }
+
 ```

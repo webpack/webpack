@@ -152,53 +152,53 @@ Program[0,603] sourceType="module"
 ```
 var log = [];
 function f(v) {
-log.push(v);
-return v;
+  log.push(v);
+  return v;
 }
 function a(x) {
-switch (x) {
-case 1:
-return;
-}
+  switch (x) {
+    case 1:
+    return;
+  }
 }
 function b(x) {
-switch (x) {
-case 1:
-f(1);
-return;
-case 2:
-f(2);
-return;
-}
+  switch (x) {
+    case 1:
+    f(1);
+    return;
+    case 2:
+    f(2);
+    return;
+  }
 }
 function c(x) {
-switch (x) {
-case 1:
-{
-f(3);
-return;
-}
-}
+  switch (x) {
+    case 1:
+    {
+      f(3);
+      return;
+    }
+  }
 }
 function d(x) {
-for (var i = 0; i < 2; i++) {
-switch (x) {
-case 1:
-f(4);
-continue;
-}
-}
+  for (var i = 0; i < 2; i++) {
+    switch (x) {
+      case 1:
+      f(4);
+      continue;
+    }
+  }
 }
 function e(x) {
-switch (x) {
-case 3:
-{
-for (var y of [ 5 ]) {
-f(y);
-break;
-}
-}
-}
+  switch (x) {
+    case 3:
+    {
+      for (var y of [5]) {
+        f(y);
+        break;
+      }
+    }
+  }
 }
 a(1);
 b(1);
@@ -219,4 +219,21 @@ var log=[];function f(v){log.push(v);return v}function a(x){switch(x){case 1:ret
 
 ```
 var log=[];function f(v){return log.push(v),v}function a(x){}function b(x){switch(x){case 1:f(1);return;case 2:f(2)}}function c(x){if(x===1)f(3)}function d(x){for(var i=0;i<2;i++)x===1&&f(4)}function e(x){if(x===3)for(var y of[5]){f(y);break}}a(1),b(1),b(2),c(1),d(1),e(3),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function f(v) { log.push(v); return v; }
+// The last case of a `switch` ending a function falls out of it.
+function a(x) { switch (x) { case 1: return; } }
+function b(x) { switch (x) { case 1: f(1); return; case 2: f(2); return; } }
+function c(x) { switch (x) { case 1: { f(3); return; } } }
+function d(x) { for (var i = 0; i < 2; i++) { switch (x) { case 1: f(4); continue; } } }
+// A case's block of one statement prints bare as an `if`'s body.
+function e(x) { switch (x) { case 3: { for (var y of [5]) { f(y); break; } } } }
+a(1); b(1); b(2); c(1); d(1); e(3);
+console.log(log.join());
+
 ```

@@ -66,11 +66,14 @@ Program[0,302] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Array.prototype.__proto__ = {valueOf() {
-return 7;
-}};
+Array.prototype.__proto__ =
+  {
+    valueOf() {
+      return 7;
+    }
+  };
 function convert(flag) {
-return [ +[ flag === 1, null ], -[ flag === 1, null ], +[ 0, ...[ flag === 1 ], 1 ] ];
+  return [+[flag === 1, null], -[flag === 1, null], +[0, ...[flag === 1], 1]];
 }
 console.log(JSON.stringify(convert(1)));
 ```
@@ -97,4 +100,23 @@ Array.prototype.__proto__={valueOf:()=>7};function convert(l){return[+[l===1,nul
 
 ```
 Array.prototype.__proto__={valueOf:()=>7};function convert(flag){return[+[flag===1,null],-[flag===1,null],+[0,flag===1,1]]}console.log(JSON.stringify(convert(1)));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype.__proto__ = {
+	valueOf() {
+		return 7;
+	}
+};
+/**
+ * @param {number} flag a runtime value
+ * @returns {number[]} the numeric conversions
+ */
+function convert(flag) {
+	return [+[flag === 1, null], -[flag === 1, null], +[0, ...[flag === 1], 1]];
+}
+console.log(JSON.stringify(convert(1)));
+
 ```

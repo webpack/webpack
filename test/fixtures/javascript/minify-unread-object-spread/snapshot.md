@@ -90,17 +90,20 @@ Program[0,300] sourceType="module"
 
 ```
 var log = [];
-var source = {get a() {
-log.push("a");
-return 1;
-}};
+var source =
+  {
+    get a() {
+      log.push("a");
+      return 1;
+    }
+  };
 function note(value) {
-log.push(value);
-return value;
+  log.push(value);
+  return value;
 }
 function unread(bound) {
-({x: 123, bound: bound, ...bound, y: 234});
-({first: note("first"), ...bound, last: note("last")});
+  ({ x: 123, bound: bound, ...bound, y: 234 });
+  ({ first: note("first"), ...bound, last: note("last") });
 }
 unread(source);
 console.log(log.join());
@@ -116,4 +119,27 @@ var log=[];var source={get a(){log.push("a");return 1}};function note(value){log
 
 ```
 var log=[],source={get a(){return log.push("a"),1}};function note(value){return log.push(value),value}function unread(bound){({...bound});note("first"),{...bound},note("last")}unread(source),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+var source = {
+	get a() {
+		log.push("a");
+		return 1;
+	}
+};
+function note(value) {
+	log.push(value);
+	return value;
+}
+function unread(bound) {
+	({ x: 123, bound, ...bound, y: 234 });
+	({ first: note("first"), ...bound, last: note("last") });
+}
+unread(source);
+console.log(log.join());
+
 ```

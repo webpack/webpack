@@ -21,7 +21,7 @@ Program[0,35] sourceType="module"
 
 ```
 function f() {
-var [] = arguments;
+  var [] = arguments;
 }
 ```
 
@@ -35,4 +35,11 @@ function f(){var[]=arguments}
 
 ```
 function f(){var[]=arguments}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var [] = arguments }
+
 ```

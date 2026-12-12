@@ -22,13 +22,19 @@ Stylesheet[0,33]
 
 ```
 a {
-background: url(x);
+  background: url(x);
 }c {
-color: #00f;
+  color: #00f;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background:url(x)}c{color:#00f}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:url(x)}c{color:#00f}

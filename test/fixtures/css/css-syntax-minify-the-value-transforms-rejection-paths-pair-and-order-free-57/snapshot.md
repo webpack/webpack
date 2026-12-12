@@ -20,8 +20,8 @@ Stylesheet[0,50]
 
 ```
 a {
-padding-inline-start: 1px;
-padding-inline-end: 1px;
+  padding-inline-start: 1px;
+  padding-inline-end: 1px;
 }
 ```
 
@@ -29,4 +29,10 @@ padding-inline-end: 1px;
 
 ```
 a{padding-inline:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{padding-inline-start:1px;padding-inline-end:1px}
 ```

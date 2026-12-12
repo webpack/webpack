@@ -25,3 +25,10 @@ Document[0,76]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="100" viewBox="0 0 200 100"/>
+
+```

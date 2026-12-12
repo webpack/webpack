@@ -105,24 +105,24 @@ Program[0,633] sourceType="module"
 ```
 function named() {}
 function returnsName() {
-return named;
+  return named;
 }
 console.log(returnsName() === returnsName());
 function returnsFresh() {
-return function() {};
+  return function() {};
 }
 console.log(returnsFresh() !== returnsFresh());
 var flag = 0;
 function maybe() {
-if (flag) return [];
+  if (flag) return [];
 }
 console.log(maybe() === maybe());
 function returnsNull() {
-return null;
+  return null;
 }
 console.log(returnsNull() === maybe(), maybe() === returnsNull());
 function returnsNumber() {
-return 1;
+  return 1;
 }
 console.log(returnsNumber() === returnsFresh());
 ```
@@ -143,4 +143,34 @@ function named(){}function returnsName(){return named}console.log(returnsName()=
 
 ```
 function named(){}function returnsName(){return named}console.log(returnsName()===returnsName());function returnsFresh(){return function(){}}console.log(returnsFresh()!==returnsFresh());var flag=0;function maybe(){if(flag)return[]}console.log(maybe()===maybe());function returnsNull(){return null}console.log(returnsNull()===maybe(),maybe()===returnsNull());function returnsNumber(){return 1}console.log(returnsNumber()===returnsFresh());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// Calls of functions returning only objects or nothing compare loosely as
+// strictly; one returning `null` or a primitive keeps `===`.
+function named() {}
+function returnsName() {
+	return named;
+}
+console.log(returnsName() === returnsName());
+function returnsFresh() {
+	return function () {};
+}
+console.log(returnsFresh() !== returnsFresh());
+var flag = 0;
+function maybe() {
+	if (flag) return [];
+}
+console.log(maybe() === maybe());
+function returnsNull() {
+	return null;
+}
+console.log(returnsNull() === maybe(), maybe() === returnsNull());
+function returnsNumber() {
+	return 1;
+}
+console.log(returnsNumber() === returnsFresh());
+
 ```

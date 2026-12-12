@@ -29,10 +29,10 @@ Program[0,61] sourceType="module"
 
 ```
 function a() {
-a();
-b();
-c();
-d();
+  a();
+  b();
+  c();
+  d();
 }
 ```
 
@@ -40,4 +40,20 @@ d();
 
 ```
 function a(){a();b();c();d()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a(
+){
+a (
+);
+b (
+);                 c (
+); d(
+);
+
+}
+
 ```

@@ -20,9 +20,9 @@ Stylesheet[0,33]
 
 ```
 @page {
-@top-center {
-bar: 0;
-}
+  @top-center {
+    bar: 0;
+  }
 }
 ```
 
@@ -30,4 +30,10 @@ bar: 0;
 
 ```
 @page{@top-center{bar:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page { @top-center { bar: 0; } }
 ```

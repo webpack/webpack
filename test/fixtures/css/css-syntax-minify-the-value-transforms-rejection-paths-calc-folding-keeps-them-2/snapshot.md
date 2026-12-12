@@ -22,7 +22,7 @@ Stylesheet[0,29]
 
 ```
 a {
-x: steps(calc(2),jump-none);
+  x: steps(calc(2),jump-none);
 }
 ```
 
@@ -30,4 +30,10 @@ x: steps(calc(2),jump-none);
 
 ```
 a{x:steps(2,jump-none)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:steps(calc(2),jump-none)}
 ```

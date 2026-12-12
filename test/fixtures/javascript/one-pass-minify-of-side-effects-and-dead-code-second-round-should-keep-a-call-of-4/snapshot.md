@@ -44,11 +44,12 @@ Program[0,95] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-globalThis.Object.keys = function() {
-console.log("r");
-return [ "z" ];
-};
-console.log(Object.keys({a: 1}));
+globalThis.Object.keys =
+  function() {
+    console.log("r");
+    return ["z"];
+  };
+console.log(Object.keys({ a: 1 }));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -61,4 +62,10 @@ globalThis.Object.keys=function(){console.log("r");return["z"]};console.log(Obje
 
 ```
 globalThis.Object.keys=function(){console.log("r");return["z"]},console.log(Object.keys({a:1}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis.Object.keys=function(){console.log("r");return["z"]};console.log(Object.keys({a:1}))
 ```

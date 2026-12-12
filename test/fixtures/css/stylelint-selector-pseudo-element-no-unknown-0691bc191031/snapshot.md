@@ -19,6 +19,11 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-div::shadow {
-}
+div::shadow {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div::shadow { }
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 a {
-font-family: "Cambria Math";
+  font-family: "Cambria Math";
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: "Cambria Math";
 
 ```
 a{font-family:Cambria Math}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Cambria Math"; }
 ```

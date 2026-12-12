@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-mask: none luminance;
+  mask: none luminance;
 }
 ```
 
@@ -28,4 +28,10 @@ mask: none luminance;
 
 ```
 a{mask:luminance}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{mask:none luminance}
 ```

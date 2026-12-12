@@ -60,22 +60,24 @@ Program[0,100] sourceType="module"
 
 ```
 function f(x) {
-if (x) {
-a();
-b();
-} else c();
-while (x) {
-a();
-var y;
-b();
-}
-if (x) {
-a();
-(function() {
-if (x) b();
-c();
-})();
-}
+  if (x) {
+    a();
+    b();
+  } else c();
+  while (x) {
+    a();
+    var y;
+    b();
+  }
+  if (x) {
+    a();
+    (
+      function() {
+        if (x) b();
+        c();
+      }
+    )();
+  }
 }
 ```
 
@@ -88,5 +90,11 @@ function f(x){if(x){a();b()}else c();while(x){a();var y;b()}if(x){a();(function(
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(f){for(f?(a(),b()):c();f;)a(),b();if(f)a(),function(){f&&b(),c()}()}
+function f(f){for(f?(a(),b()):c();f;)a(),b();if(f)a(),f&&b(),c()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){if(x){a();b()}else c();while(x){a();var y;b()}if(x){a();(function(){if(x)b();c()})()}}
 ```

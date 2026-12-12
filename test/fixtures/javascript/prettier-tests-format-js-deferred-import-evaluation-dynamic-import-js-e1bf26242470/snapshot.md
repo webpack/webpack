@@ -18,3 +18,10 @@ Program[0,21] sourceType="module"
 ```
 import.defer("foo");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import.defer("foo");
+
+```

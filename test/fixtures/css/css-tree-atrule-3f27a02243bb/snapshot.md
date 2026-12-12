@@ -17,7 +17,7 @@ Stylesheet[0,50]
 
 ```
 @test {
-p: v;
+  p: v;
 }
 ```
 
@@ -25,4 +25,10 @@ p: v;
 
 ```
 @test{p:v}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@test/*test*/{/*test*/p/*test*/:/*test*/v/*test*/}
 ```

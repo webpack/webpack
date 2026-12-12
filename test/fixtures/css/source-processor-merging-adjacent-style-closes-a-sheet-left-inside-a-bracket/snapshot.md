@@ -28,13 +28,19 @@ Stylesheet[0,33]
 
 ```
 a {
-color: rgb(1,2,3});
+  color: rgb(1,2,3});
 }b {
-color: #00f;
+  color: #00f;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:rgb(1,2,3})}b{color:#00f}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:rgb(1,2,3})}b{color:#00f}

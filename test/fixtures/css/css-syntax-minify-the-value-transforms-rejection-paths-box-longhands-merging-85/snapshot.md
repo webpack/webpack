@@ -28,7 +28,7 @@ Stylesheet[0,45]
 
 ```
 .a:is([href="a'\")b"])::-ms-expand {
-color: red;
+  color: red;
 }
 ```
 
@@ -36,4 +36,10 @@ color: red;
 
 ```
 .a[href="a'\")b"]::-ms-expand{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:is([href="a'\")b"])::-ms-expand{color:red}
 ```

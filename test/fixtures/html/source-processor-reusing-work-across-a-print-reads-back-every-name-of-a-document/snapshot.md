@@ -10,12 +10,12 @@ open[0,6|1,5] open[6,11|7,10] close[11,17|13,16] open[17,23|18,22] close[23,30|2
 ## parses: tree
 
 ```
-length 201250, sha256 8e3390732a4c61af
-Document[0,0]
+length 201255, sha256 7cda76a63e33b0c1
+Document[0,267270]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,267270] name="body" name[1,5] content[6,267270] startTag[0,6]
-      childN
+      c
 …
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" name[266238,266752] content[266753,266753] startTag[266237,266753] endTag[266753,267270]
 ```
@@ -33,4 +33,13 @@ length 267277, sha256 a0b71bc5ba0dbe1a
 <body><x-a></x-a><x-aa></x-aa><x-aaa></x-aaa><x-aaaa></x-aaaa><x-aaaaa></x-aaaaa><x-aaaaaa></x-aaaaaa><x-aaaaaaa></x-aaaaaaa><x-aaaaaaaa></x-aaaaaaaa><x-aaaaaaaaa></x-aaaaaaaaa><x-aaaaaaaaaa></x-aaaaa
 …
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa></body>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 267270, sha256 5bf45744ded5a40d
+<body><x-a></x-a><x-aa></x-aa><x-aaa></x-aaa><x-aaaa></x-aaaa><x-aaaaa></x-aaaaa><x-aaaaaa></x-aaaaaa><x-aaaaaaa></x-aaaaaaa><x-aaaaaaaa></x-aaaaaaaa><x-aaaaaaaaa></x-aaaaaaaaa><x-aaaaaaaaaa></x-aaaaa
+…
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa>
 ```

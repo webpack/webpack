@@ -45,13 +45,17 @@ Program[0,141] sourceType="module"
 ```
 (() => x)(y, z);
 a();
-(function() {
-return x;
-})(y(), z);
+(
+  function() {
+    return x;
+  }
+)(y(), z);
 g()(y);
-(function() {
-g();
-})();
+(
+  function() {
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -64,4 +68,15 @@ g();
 
 ```
 y,z,a(),y(),z,y,g();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* @__PURE__ */ (() => x)(y, z);
+a();
+/* @__PURE__ */ (function () { return x; })(y(), z);
+/* @__PURE__ */ g()(y);
+(function () { g(); })();
+
 ```

@@ -22,9 +22,8 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "utf-8" {
-}a {
-color: red;
+@charset "utf-8" {}a {
+  color: red;
 }
 ```
 
@@ -32,4 +31,11 @@ color: red;
 
 ```
 @charset "utf-8"{}a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset "utf-8" {}
+a { color: red; }
 ```

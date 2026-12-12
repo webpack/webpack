@@ -27,7 +27,7 @@ Stylesheet[0,82]
 
 ```
 @custom-selector :--camelCase .my-css-selector;:--camelCase {
-content: red;
+  content: red;
 }
 ```
 
@@ -35,4 +35,15 @@ content: red;
 
 ```
 @custom-selector :--camelCase .my-css-selector;:--camelcase{content:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-selector :--camelCase .my-css-selector;
+
+:--camelCase {
+  content: red;
+}
+
 ```

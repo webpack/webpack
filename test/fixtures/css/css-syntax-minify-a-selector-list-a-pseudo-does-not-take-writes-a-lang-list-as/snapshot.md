@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 a:lang(en) {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,6 +32,12 @@ a:lang(en){color:red}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
+
+```
+a:lang(en){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:lang(en){color:red}

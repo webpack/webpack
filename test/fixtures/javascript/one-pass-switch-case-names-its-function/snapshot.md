@@ -117,40 +117,40 @@ Program[0,778] sourceType="module"
 "use strict";
 var log = [];
 function known() {
-let value = 1;
-switch (value) {
-case value:
-async function value() {}
-}
-return value;
+  let value = 1;
+  switch (value) {
+    case value:
+    async function value() {}
+  }
+  return value;
 }
 function fallback() {
-switch (1) {
-case named:
-function named() {}
-log.push("named");
-break;
-default:
-log.push("default");
-}
+  switch (1) {
+    case named:
+    function named() {}
+    log.push("named");
+    break;
+    default:
+    log.push("default");
+  }
 }
 function later() {
-switch (2) {
-case named:
-function named() {}
-break;
-case 2:
-log.push("two");
-}
+  switch (2) {
+    case named:
+    function named() {}
+    break;
+    case 2:
+    log.push("two");
+  }
 }
 function read() {
-switch (1) {
-case named:
-function named() {}
-break;
-default:
-log.push(typeof named);
-}
+  switch (1) {
+    case named:
+    function named() {}
+    break;
+    default:
+    log.push(typeof named);
+  }
 }
 fallback();
 later();
@@ -174,4 +174,55 @@ console.log(known(), log);
 
 ```
 "use strict";var log=[];!function(){log.push("default")}(),function(){log.push("two")}(),function(){switch(1){case a:function a(){}break;default:log.push(typeof a)}}(),console.log(1,log);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";
+// A case testing a function the `switch` declares, made as it is entered and
+// equal to no primitive, never matches: a known `switch` folds past it.
+var log = [];
+function known() {
+	let value = 1;
+	switch (value) {
+		case value:
+			async function value() {}
+	}
+	return value;
+}
+function fallback() {
+	switch (1) {
+		case named:
+			function named() {}
+			log.push("named");
+			break;
+		default:
+			log.push("default");
+	}
+}
+function later() {
+	switch (2) {
+		case named:
+			function named() {}
+			break;
+		case 2:
+			log.push("two");
+	}
+}
+// One a kept case reads keeps the `switch`.
+function read() {
+	switch (1) {
+		case named:
+			function named() {}
+			break;
+		default:
+			log.push(typeof named);
+	}
+}
+fallback();
+later();
+read();
+console.log(known(), log);
+
 ```

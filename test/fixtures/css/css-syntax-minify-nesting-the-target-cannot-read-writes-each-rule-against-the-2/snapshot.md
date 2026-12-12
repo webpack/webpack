@@ -30,13 +30,13 @@ Stylesheet[0,35]
 
 ```
 x {
-& a {
-color: red;
-}
+  & a {
+    color: red;
+  }
 }y {
-& b {
-color: blue;
-}
+  & b {
+    color: blue;
+  }
 }
 ```
 
@@ -50,4 +50,10 @@ x{& a{color:red}}y{& b{color:blue}}
 
 ```
 x a{color:red}y b{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x{& a{color:red}}y{& b{color:blue}}
 ```

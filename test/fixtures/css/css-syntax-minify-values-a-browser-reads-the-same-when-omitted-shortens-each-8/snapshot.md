@@ -21,11 +21,17 @@ Stylesheet[0,33]
 
 ```
 a {
-background-position: 10%73%,90%;
+  background-position: 10%73%,90%;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background-position:10%73%,90%}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background-position:10%73%,90%}

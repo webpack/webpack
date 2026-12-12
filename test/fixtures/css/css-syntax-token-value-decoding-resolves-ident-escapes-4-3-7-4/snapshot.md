@@ -21,3 +21,9 @@ error[4,4]:eof-in-qualified-rule
 ```
 Ident[0,4] value="�a"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+\0 a
+```

@@ -24,14 +24,22 @@ Stylesheet[0,72]
 ## prints {"mode":"beautify"}: code
 
 ```
-@if (true) {
-}@else if(true) {
-}@else {
-}
+@if (true) {}@else if(true) {}@else {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @if (true){}@else if(true){}@else{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @if(true) {}
+      @else if(true) {
+      }  @else {
+      }
+    
 ```

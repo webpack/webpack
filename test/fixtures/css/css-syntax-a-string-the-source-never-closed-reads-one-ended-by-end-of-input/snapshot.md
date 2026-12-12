@@ -24,7 +24,7 @@ error[7,7]:eof-in-string
 
 ```
 a {
-b: 'xy';
+  b: 'xy';
 }
 ```
 
@@ -38,4 +38,10 @@ a{b:"xy"}
 
 ```
 String[4,7] value="xy"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:'xy
 ```

@@ -19,11 +19,17 @@ Stylesheet[0,17]
 
 ```
 :has() {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:has(){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :has(){color:red}

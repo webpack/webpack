@@ -28,7 +28,7 @@ Stylesheet[0,60]
 
 ```
 input::-moz-placeholder, input::placeholder {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -36,4 +36,10 @@ color: pink;
 
 ```
 input::-moz-placeholder,input::placeholder{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+input::-moz-placeholder, input::placeholder { color: pink; }
 ```

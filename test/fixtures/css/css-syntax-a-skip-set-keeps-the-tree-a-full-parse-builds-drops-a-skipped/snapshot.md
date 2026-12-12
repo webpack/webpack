@@ -37,3 +37,9 @@ Declaration[0,16] name="p" source="p: f(g(1) (2) 3)" childCount=1
 Function[3,16] name="f" source="f(g(1) (2) 3)" childCount=4
 Function[5,9] name="g" source="g(1)" childCount=1
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p: f(g(1) (2) 3)
+```

@@ -21,7 +21,7 @@ Stylesheet[0,16]
 
 ```
 a {
-x: atan2(0,-1);
+  x: atan2(0,-1);
 }
 ```
 
@@ -29,4 +29,10 @@ x: atan2(0,-1);
 
 ```
 a{x:180deg}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:atan2(0,-1)}
 ```

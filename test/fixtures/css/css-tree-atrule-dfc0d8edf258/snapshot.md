@@ -16,6 +16,11 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-@mEdiA screen {
-}
+@mEdiA screen {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@mEdiA screen{}
 ```

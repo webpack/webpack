@@ -20,8 +20,8 @@ Stylesheet[0,46]
 
 ```
 a {
--webkit-border-radius: 5px;
-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
 }
 ```
 
@@ -44,6 +44,12 @@ a{-webkit-border-radius:5px;border-radius:5px}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":[]}}: code
+
+```
+a{-webkit-border-radius:5px;border-radius:5px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{-webkit-border-radius:5px;border-radius:5px}

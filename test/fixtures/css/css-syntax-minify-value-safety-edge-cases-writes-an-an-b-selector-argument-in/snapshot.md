@@ -22,7 +22,7 @@ Stylesheet[0,22]
 
 ```
 a:nth-child(2n+1) {
-b: c;
+  b: c;
 }
 ```
 
@@ -30,4 +30,10 @@ b: c;
 
 ```
 a:nth-child(odd){b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-child(2n+1){b:c}
 ```

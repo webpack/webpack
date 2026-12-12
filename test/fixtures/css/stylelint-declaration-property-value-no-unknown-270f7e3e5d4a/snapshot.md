@@ -20,7 +20,7 @@ Stylesheet[0,36]
 
 ```
 @property foo {
-syntax: "<color>";
+  syntax: "<color>";
 }
 ```
 
@@ -28,4 +28,10 @@ syntax: "<color>";
 
 ```
 @property foo{syntax:"<color>"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property foo { syntax: "<color>"; }
 ```

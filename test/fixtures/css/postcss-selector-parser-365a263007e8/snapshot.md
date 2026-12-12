@@ -22,7 +22,7 @@ Stylesheet[0,21]
 
 ```
 [foo |bar] {
-color: red;
+  color: red;
 }
 ```
 
@@ -30,4 +30,10 @@ color: red;
 
 ```
 [foo|bar]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[foo |bar]{color:red}
 ```

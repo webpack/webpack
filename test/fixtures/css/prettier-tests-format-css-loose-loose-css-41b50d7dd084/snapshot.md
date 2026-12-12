@@ -67,12 +67,12 @@ warning[154,155]:unexpected-character-in-url
 
 ```
 div {
-height: calc(-0.5 * var(ei-table-cell-padding));
-width: -webkit-calc (100% + 20px);
-margin: -moz-calc(100% - 320px);
-background: url(
+  height: calc(-0.5 * var(ei-table-cell-padding));
+  width: -webkit-calc (100% + 20px);
+  margin: -moz-calc(100% - 320px);
+  background: url(
     var( audience-network-checkbox-image) ) center no-repeat;
-background-image: url(
+  background-image: url(
     ) center center no-repeat black;
 }
 ```
@@ -82,4 +82,26 @@ background-image: url(
 ```
 div{background:url(
     var( audience-network-checkbox-image))center no-repeat;background-image:url()center center no-repeat black;height:calc(-.5*var(ei-table-cell-padding));width:-webkit-calc (100% + 20px);margin:-moz-calc(100% - 320px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div {height: calc(-0.5 * var(ei-table-cell-padding));
+  width: -webkit-calc
+(100% + 20px);
+  margin: -moz-calc(
+100%
+-
+320px
+);
+  background: url(
+    var( audience-network-checkbox-image)
+    ) center no-repeat;
+  background-image: url(
+    )
+    center center
+    no-repeat
+    black;}
+
 ```

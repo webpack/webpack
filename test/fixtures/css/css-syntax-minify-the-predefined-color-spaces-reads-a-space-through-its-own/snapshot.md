@@ -25,11 +25,17 @@ Stylesheet[0,37]
 
 ```
 a {
-color: color(prophoto-rgb .5 .2 .1);
+  color: color(prophoto-rgb .5 .2 .1);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:color(prophoto-rgb .5 .2 .1)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:color(prophoto-rgb .5 .2 .1)}

@@ -24,11 +24,17 @@ warning[16,17]:unexpected-character-in-url
 
 ```
 a {
-p: url(/*test*/'http://test.com'/*test*/);
+  p: url(/*test*/'http://test.com'/*test*/);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:url(/*test*/'http://test.com'/*test*/)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:url(/*test*/'http://test.com'/*test*/)}

@@ -33,9 +33,9 @@ Stylesheet[0,71]
 
 ```
 @starting-style {
-.a {
-transform: translate(calc(0% + 1px),calc(0% - 2vw));
-}
+  .a {
+    transform: translate(calc(0% + 1px),calc(0% - 2vw));
+  }
 }
 ```
 
@@ -49,4 +49,10 @@ transform: translate(calc(0% + 1px),calc(0% - 2vw));
 
 ```
 @starting-style{.a{transform:translate(1px,-2vw)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.a{transform:translate(calc(0% + 1px),calc(0% - 2vw))}}
 ```

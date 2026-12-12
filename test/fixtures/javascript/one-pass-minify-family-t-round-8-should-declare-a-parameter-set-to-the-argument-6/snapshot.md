@@ -41,14 +41,21 @@ Program[0,70] sourceType="module"
 
 ```
 function f(r) {
-var a = function(o) {
-return this.x + o.y + o;
-}(r());
-return [ a, a ];
+  var a =
+    function(o) {
+      return this.x + o.y + o;
+    }(r());
+  return [a, a];
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(r){var a=function(o){return this.x+o.y+o}(r());return[a,a]}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(r){var a=function(o){return this.x+o.y+o}(r());return[a,a]}

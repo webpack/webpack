@@ -34,17 +34,38 @@ Program[0,147] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var yuyushiki = 42;
-(class {
-[yuyushiki]() {}
-[yuyushiki + 40]() {}
-});
-})();
+(
+  function() {
+    var yuyushiki = 42;
+    (
+      class {
+        [yuyushiki]() {}
+        [yuyushiki + 40]() {}
+      }
+    );
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){var yuyushiki=42;(class{[yuyushiki](){}[yuyushiki+40](){}})})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function () {
+					var yuyushiki = 42;
+					(class {
+						[yuyushiki]() {
+						}
+
+						[yuyushiki + 40]() {
+						}
+					});
+				}());
+			
 ```

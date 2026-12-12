@@ -30,9 +30,9 @@ Stylesheet[0,65]
 
 ```
 @media (min-width:1200px) and/**/(max-width:2000px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ color: red;
 
 ```
 @media (width>=1200px) and/**/(width<=2000px){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width:1200px) and/**/(max-width:2000px){a{color:red}}
 ```

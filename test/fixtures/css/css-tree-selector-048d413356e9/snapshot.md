@@ -24,7 +24,7 @@ Stylesheet[0,22]
 
 ```
 :NoT(.a,.b) {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,4 +32,10 @@ color: red;
 
 ```
 :not(.a,.b){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:NoT(.a,.b){color:red}
 ```

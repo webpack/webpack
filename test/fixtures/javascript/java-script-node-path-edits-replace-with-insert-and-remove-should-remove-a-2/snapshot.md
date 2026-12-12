@@ -27,3 +27,9 @@ if (a) b; else c;
 ```
 if(a)b;else c;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(a)b;else c;
+```

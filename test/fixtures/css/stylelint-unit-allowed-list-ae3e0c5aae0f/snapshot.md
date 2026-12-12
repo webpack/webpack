@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 a:hover10rem {
-margin: 10em;
+  margin: 10em;
 }
 ```
 
@@ -29,4 +29,10 @@ margin: 10em;
 
 ```
 a:hover10rem{margin:10em}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover10rem { margin: 10em; }
 ```

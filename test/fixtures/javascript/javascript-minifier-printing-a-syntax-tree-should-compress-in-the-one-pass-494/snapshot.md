@@ -34,12 +34,12 @@ Program[0,74] sourceType="module"
 
 ```
 function f() {
-let a = u;
-return typeof a;
+  let a = u;
+  return typeof a;
 }
 function g() {
-let a = o;
-return typeof a;
+  let a = o;
+  return typeof a;
 }
 ```
 
@@ -53,4 +53,10 @@ function f(){let a=u;return typeof a}function g(){let a=o;return typeof a}
 
 ```
 function f(){return typeof(0,u)}function g(){return typeof(0,o)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){let a=u;return typeof a}function g(){let a=o;return typeof a}
 ```

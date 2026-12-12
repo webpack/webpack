@@ -34,13 +34,13 @@ Stylesheet[0,46]
 
 ```
 @supports (a:b) {
-i {
-t: 0;
-}
+  i {
+    t: 0;
+  }
 }@supports (a:b) {
-j {
-t: 0;
-}
+  j {
+    t: 0;
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ t: 0;
 
 ```
 @supports(a:b){i,j{t:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (a:b){i{t:0}}@supports (a:b){j{t:0}}
 ```

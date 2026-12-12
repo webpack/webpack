@@ -26,8 +26,8 @@ Stylesheet[0,67]
 
 ```
 a {
-border-image-source: url("foo.png");
-border: 1px solid black;
+  border-image-source: url("foo.png");
+  border: 1px solid black;
 }
 ```
 
@@ -35,4 +35,10 @@ border: 1px solid black;
 
 ```
 a{border-image-source:url(foo.png);border:1px solid#000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-image-source: url("foo.png"); border: 1px solid black; }
 ```

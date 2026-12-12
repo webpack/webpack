@@ -20,8 +20,8 @@ Stylesheet[0,44]
 
 ```
 a {
--webkit-user-select: none;
-user-select: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 ```
 
@@ -44,6 +44,12 @@ a{-webkit-user-select:none;user-select:none}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["safari 17"]}}: code
+
+```
+a{-webkit-user-select:none;user-select:none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{-webkit-user-select:none;user-select:none}

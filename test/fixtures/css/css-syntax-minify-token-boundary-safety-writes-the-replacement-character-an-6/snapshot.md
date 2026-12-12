@@ -24,7 +24,7 @@ error[11,11]:eof-in-string
 
 ```
 a {
---x: 'foo';
+  --x: 'foo';
 }
 ```
 
@@ -32,4 +32,10 @@ a {
 
 ```
 a{--x:'foo'}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:'foo\
 ```

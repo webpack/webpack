@@ -46,7 +46,7 @@ Program[0,110] sourceType="module"
 ```
 Reflect.deleteProperty(Array.prototype, "concat");
 Reflect.setPrototypeOf(Math, p);
-x = [ [ 1 ].concat(2), Math.sign(1) ];
+x = [[1].concat(2), Math.sign(1)];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -59,4 +59,10 @@ Reflect.deleteProperty(Array.prototype,"concat");Reflect.setPrototypeOf(Math,p);
 
 ```
 Reflect.deleteProperty(Array.prototype,"concat"),Reflect.setPrototypeOf(Math,p),x=[[1].concat(2),Math.sign(1)];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Reflect.deleteProperty(Array.prototype,"concat");Reflect.setPrototypeOf(Math,p);x=[[1].concat(2),Math.sign(1)]
 ```

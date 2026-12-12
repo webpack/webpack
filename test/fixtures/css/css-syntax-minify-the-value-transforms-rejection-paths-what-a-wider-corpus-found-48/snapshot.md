@@ -36,13 +36,19 @@ Stylesheet[0,71]
 
 ```
 :root {
---b: var(--w) var(--s) var(--c);
---t: var(--a)[x];
---u: (1px)var(--a);
+  --b: var(--w) var(--s) var(--c);
+  --t: var(--a)[x];
+  --u: (1px)var(--a);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:root{--b:var(--w) var(--s) var(--c);--t:var(--a)[x];--u:(1px)var(--a)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :root{--b:var(--w) var(--s) var(--c);--t:var(--a)[x];--u:(1px)var(--a)}

@@ -27,3 +27,9 @@ error[18,18]:eof-in-string
 ```
 @unknown [foo="bar"];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@unknown [foo="bar
+```

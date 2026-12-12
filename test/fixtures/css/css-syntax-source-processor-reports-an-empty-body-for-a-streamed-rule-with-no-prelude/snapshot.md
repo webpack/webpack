@@ -25,88 +25,75 @@ ration[59992,59994] name="a" name[59992,59993]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 100004, sha256 4228f058e547979a
+length 140004, sha256 9bbdbcc3042b6ec2
  {
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a:
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+ 
 …
-: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
-a: ;
+ ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
+  a: ;
 }
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 60002, sha256 d3a02ed95db7cd66
+{a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a
+…
+;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;}
 ```

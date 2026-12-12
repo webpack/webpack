@@ -28,12 +28,18 @@ Program[0,39] sourceType="module"
 
 ```
 function f(o) {
-g(o);
-if (1) returnValue(o);
+  g(o);
+  if (1) returnValue(o);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(o){g(o);if(1)returnValue(o)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(o){g(o);if(1)returnValue(o)}

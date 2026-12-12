@@ -35,7 +35,7 @@ Stylesheet[0,61]
 
 ```
 @font-face {
-unicode-range: U+00??,U+??,U+1000-ff,U+0-f,U+10-1f;
+  unicode-range: U+00??,U+??,U+1000-ff,U+0-f,U+10-1f;
 }
 ```
 
@@ -43,4 +43,10 @@ unicode-range: U+00??,U+??,U+1000-ff,U+0-f,U+10-1f;
 
 ```
 @font-face{unicode-range:U+??,U+??,U+1000-ff,U+?,U+1?}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face{unicode-range:U+00??,U+??,U+1000-ff,U+0-f,U+10-1f}
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,29]
 
 ```
 @font-face {
-src: url();
+  src: url();
 }
 ```
 
@@ -26,4 +26,13 @@ src: url();
 
 ```
 @font-face{src:url()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face {
+  src: url();
+}
+
 ```

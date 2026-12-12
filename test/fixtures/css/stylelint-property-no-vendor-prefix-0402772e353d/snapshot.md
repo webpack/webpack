@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 a {
--webkit-background-size: inherit;
+  -webkit-background-size: inherit;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-webkit-background-size:inherit}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-background-size: inherit; }
 ```

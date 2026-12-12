@@ -30,10 +30,10 @@ Stylesheet[0,59]
 
 ```
 one: 1; a {
-two: 2;
-b {
-three: 3;
-}
+  two: 2;
+  b {
+    three: 3;
+  }
 }
 ```
 
@@ -41,4 +41,18 @@ three: 3;
 
 ```
 one: 1;a{two:2;b{three:3}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+one: 1;
+
+a {
+    two: 2;
+    b {
+        three: 3;
+    }
+}
+
 ```

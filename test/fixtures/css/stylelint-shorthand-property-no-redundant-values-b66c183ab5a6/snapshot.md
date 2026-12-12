@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 a {
-overflow: scroll scroll;
+  overflow: scroll scroll;
 }
 ```
 
@@ -29,4 +29,10 @@ overflow: scroll scroll;
 
 ```
 a{overflow:scroll}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { overflow: scroll scroll; }
 ```

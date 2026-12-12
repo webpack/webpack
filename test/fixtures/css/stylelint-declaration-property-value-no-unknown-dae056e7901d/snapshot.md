@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-field-sizing: bar;
+  field-sizing: bar;
 }
 ```
 
@@ -27,4 +27,10 @@ field-sizing: bar;
 
 ```
 a{field-sizing:bar}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { field-sizing: bar; }
 ```

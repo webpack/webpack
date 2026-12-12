@@ -21,7 +21,7 @@ Program[0,28] sourceType="module"
 
 ```
 class A {
-constructor() {}
+  constructor() {}
 }
 ```
 
@@ -29,4 +29,10 @@ constructor() {}
 
 ```
 class A{constructor(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {'constructor'() {}}
 ```

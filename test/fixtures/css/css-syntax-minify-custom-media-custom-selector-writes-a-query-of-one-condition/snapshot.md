@@ -34,9 +34,9 @@ Stylesheet[0,69]
 
 ```
 @custom-media --w (width>400px);@media screen and (--w) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -50,4 +50,10 @@ color: red;
 
 ```
 @media screen and (width>400px){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --w (width>400px);@media screen and (--w){a{color:red}}
 ```

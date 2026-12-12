@@ -19,7 +19,7 @@ Root[0,84]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
 something
 ---
@@ -51,4 +51,17 @@ something
 <!-- @noformat -->
 
 I     should      be      formatted       !!
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+something
+---
+
+<!-- @noformat -->
+
+I     should      be      formatted       !!
+
 ```

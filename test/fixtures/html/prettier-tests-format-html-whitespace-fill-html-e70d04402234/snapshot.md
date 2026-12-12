@@ -7,7 +7,7 @@ open[0,3|1,2] text[3,6] attr[15,18|20,39|19,20|39,40]" attr[45,48|50,74|49,50|74
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,499]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,10 +34,8 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p>
   <img
-    src="/images/pansies.jpg"
-    alt="about fedco bottom image"
-    style="float: left;"
-  /><strong>We are a cooperative</strong>, one of the few seed companies so organized
+  src="/images/pansies.jpg" alt="about fedco bottom image" style="float: left;"
+/><strong>We are a cooperative</strong>, one of the few seed companies so organized
   in the United States. Because we do not have an individual owner or beneficiary,
   profit is not our primary goal. Consumers own 60% of the cooperative and worker
   members 40%. Consumer and worker members share proportionately in the cooperative’s
@@ -54,6 +52,23 @@ warning[0,3]:expected-doctype-but-got-start-tag
   in the United States. Because we do not have an individual owner or beneficiary,
   profit is not our primary goal. Consumers own 60% of the cooperative and worker
   members 40%. Consumer and worker members share proportionately in the cooperative’s
+  profits through our annual patronage dividends.
+</p>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>
+  <img
+    src="/images/pansies.jpg"
+    alt="about fedco bottom image"
+    style="float: left;"
+  /><strong>We are a cooperative</strong>, one of the few seed companies so organized
+  in the United States. Because we do not have an individual owner or beneficiary,
+  profit is not our primary goal. Consumers own 60% of the cooperative and worker
+  members 40%. Consumer and worker members share proportionately in the cooperative&#8217;s
   profits through our annual patronage dividends.
 </p>
 

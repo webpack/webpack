@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] attr[22,26|28,30|27,28|30,31]" open[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,508]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,508] name="html" name[17,21] content[32,508] startTag[16,32]
     attributes: Attribute[22,31] name="lang" value="en" name[22,26] value[28,30]
@@ -96,4 +96,23 @@ Document[0,0]
 
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>
+<html lang="en">
+<head><title>t</title></head>
+<body>
+<!-- an inert comment, kept because `comments` is off -->
+<p style="COLOR: red">a style attribute is minified whatever these switches say</p>
+<ul><li>one<li>two</ul>
+<input disabled="disabled" type="TEXT" tabindex=" 03 " class="  b   a ">
+<div data-x="plain">a value that could go bare keeps its quotes</div>
+<a href="  /a  ">a url keeps the whitespace around it</a>
+<script type="application/json"> { "a" : 1 } </script>
+</body>
+</html>
+
 ```

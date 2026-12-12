@@ -53,20 +53,20 @@ Program[0,148] sourceType="module"
 
 ```
 function k() {
-return !function() {
-x();
-}();
+  return !function() {
+    x();
+  }();
 }
 function f(t) {
-if (t) return 1;
-return function() {
-for (;;) g();
-}();
+  if (t) return 1;
+  return function() {
+    for (;;) g();
+  }();
 }
 function m() {
-return void function() {
-for (;;) x();
-}();
+  return void function() {
+    for (;;) x();
+  }();
 }
 ```
 
@@ -80,4 +80,10 @@ function k(){return!function(){x()}()}function f(t){if(t)return 1;return functio
 
 ```
 function k(){return!function(){x()}()}function f(n){return n?1:function(){for(;;)g()}()}function m(){for(;;)x()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function k(){return!function(){x()}()}function f(t){if(t)return 1;return function(){for(;;)g()}()}function m(){return void function(){for(;;)x()}()}
 ```

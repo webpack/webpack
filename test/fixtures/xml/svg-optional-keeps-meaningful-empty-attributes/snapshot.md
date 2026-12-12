@@ -37,3 +37,13 @@ Document[0,127]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><image href="a.png" crossorigin="" width="1" height="1"/><g lang=""/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+<image href="a.png" crossorigin="" width="1" height="1"/>
+<g lang="" fill=""/>
+</svg>
+
+```

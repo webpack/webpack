@@ -18,7 +18,7 @@ Stylesheet[0,20]
 
 ```
 a {
-content: "\110000";
+  content: "\110000";
 }
 ```
 
@@ -29,6 +29,12 @@ a{content:"\110000"}
 ```
 
 ## prints {"mode":"minify","declareCharset":true}: code
+
+```
+a{content:"\110000"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{content:"\110000"}

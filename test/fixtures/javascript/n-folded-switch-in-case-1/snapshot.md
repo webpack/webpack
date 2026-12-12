@@ -99,30 +99,30 @@ Program[0,454] sourceType="module"
 ```
 var log = [];
 function g(a) {
-switch (a) {
-case 1:
-switch (1) {
-case 1:
-switch (a) {
-case 2:
-log.push("h");
-}
-return;
-}
-}
-log.push("k");
+  switch (a) {
+    case 1:
+    switch (1) {
+      case 1:
+      switch (a) {
+        case 2:
+        log.push("h");
+      }
+      return;
+    }
+  }
+  log.push("k");
 }
 function h(a) {
-switch (a) {
-case 1:
-switch (a) {
-default:
-log.push("d");
-case 2:
-return;
-}
-}
-log.push("e");
+  switch (a) {
+    case 1:
+    switch (a) {
+      default:
+      log.push("d");
+      case 2:
+      return;
+    }
+  }
+  log.push("e");
 }
 g(1);
 g(2);
@@ -141,4 +141,17 @@ var log=[];function g(a){switch(a){case 1:switch(1){case 1:switch(a){case 2:log.
 
 ```
 var log=[];function g(a){if(a===1){a===2&&log.push("h");return}log.push("k")}function h(a){if(a===1){a!==2&&log.push("d");return}log.push("e")}g(1),g(2),h(1),h(2),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+// A known `switch` a case holds may print as several statements, braced as an `if`'s body.
+function g(a) { switch (a) { case 1: switch (1) { case 1: switch (a) { case 2: log.push("h"); } return; } } log.push("k"); }
+// So may one printing as an `if` and the statements after it.
+function h(a) { switch (a) { case 1: switch (a) { default: log.push("d"); case 2: return; } } log.push("e"); }
+g(1); g(2); h(1); h(2);
+console.log(log.join());
+
 ```

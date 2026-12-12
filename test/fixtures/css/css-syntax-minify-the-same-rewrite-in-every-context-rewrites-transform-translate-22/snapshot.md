@@ -25,7 +25,7 @@ Stylesheet[0,41]
 
 ```
 .a {
-transform: translateX(calc(1rem - 0%));
+  transform: translateX(calc(1rem - 0%));
 }
 ```
 
@@ -39,4 +39,10 @@ transform: translateX(calc(1rem - 0%));
 
 ```
 .a{transform:translate(1rem)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{transform:translateX(calc(1rem - 0%))}
 ```

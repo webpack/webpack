@@ -23,7 +23,7 @@ Program[0,41] sourceType="module"
 
 ```
 async () => class {
-[await 42]() {}
+  [await 42]() {}
 };
 ```
 
@@ -31,4 +31,13 @@ async () => class {
 
 ```
 async()=>class{[await 42](){}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async () => class {
+  [await 42]() { }
+}
+
 ```

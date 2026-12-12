@@ -242,44 +242,50 @@ Program[0,990] sourceType="module"
 
 ```
 function check() {
-const read = () => this.tag + 1;
-const forward = () => read() + 1;
-return [ function() {
-return forward() + 1;
-}, 2 ];
+  const read = () => this.tag + 1;
+  const forward = () => read() + 1;
+  return [
+    function() {
+      return forward() + 1;
+    },
+    2
+  ];
 }
-console.log(check.call({tag: 1})[0].call({tag: 10}));
+console.log(check.call({ tag: 1 })[0].call({ tag: 10 }));
 function deeper() {
-const read = () => this.tag;
-const middle = () => read() + "m";
-const forward = () => middle() + "f";
-return function() {
-return forward();
-};
+  const read = () => this.tag;
+  const middle = () => read() + "m";
+  const forward = () => middle() + "f";
+  return function() {
+    return forward();
+  };
 }
-console.log(deeper.call({tag: "o"}).call({tag: "i"}));
+console.log(deeper.call({ tag: "o" }).call({ tag: "i" }));
 function counts() {
-const read = () => arguments.length;
-const forward = () => read() + 1;
-return function() {
-return forward();
-};
+  const read = () => arguments.length;
+  const forward = () => read() + 1;
+  return function() {
+    return forward();
+  };
 }
 console.log(counts(1, 2)(1, 2, 3, 4, 5));
-var holder = {method() {
-const read = () => super.toString === Object.prototype.toString;
-const forward = () => read();
-return function() {
-return forward();
-};
-}};
+var holder =
+  {
+    method() {
+      const read = () => super.toString === Object.prototype.toString;
+      const forward = () => read();
+      return function() {
+        return forward();
+      };
+    }
+  };
 console.log(holder.method()());
 function arrows() {
-const read = () => this.tag;
-const forward = () => read() + "f";
-return () => forward();
+  const read = () => this.tag;
+  const forward = () => read() + "f";
+  return () => forward();
 }
-console.log(arrows.call({tag: "o"}).call({tag: "i"}));
+console.log(arrows.call({ tag: "o" }).call({ tag: "i" }));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -298,4 +304,43 @@ console.log(function(){let read=()=>this.tag+1;return[function(){return read()+1
 
 ```
 function check(){let read=()=>this.tag+1;return[function(){return read()+1+1},2]}console.log(check.call({tag:1})[0].call({tag:10}));function deeper(){let read=()=>this.tag;return function(){return read()+"m"+"f"}}console.log(deeper.call({tag:"o"}).call({tag:"i"}));function counts(){let read=()=>arguments.length;return function(){return read()+1}}console.log(counts(1,2)(1,2,3,4,5));var holder={method(){let read=()=>super.toString===Object.prototype.toString;return function(){return read()}}};console.log(holder.method()());function arrows(){return()=>this.tag+"f"}console.log(arrows.call({tag:"o"}).call({tag:"i"}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function check() {
+	const read = () => this.tag + 1;
+	const forward = () => read() + 1;
+	return [function () { return forward() + 1; }, 2];
+}
+console.log(check.call({ tag: 1 })[0].call({ tag: 10 }));
+function deeper() {
+	const read = () => this.tag;
+	const middle = () => read() + "m";
+	const forward = () => middle() + "f";
+	return function () { return forward(); };
+}
+console.log(deeper.call({ tag: "o" }).call({ tag: "i" }));
+function counts() {
+	const read = () => arguments.length;
+	const forward = () => read() + 1;
+	return function () { return forward(); };
+}
+console.log(counts(1, 2)(1, 2, 3, 4, 5));
+var holder = {
+	method() {
+		const read = () => super.toString === Object.prototype.toString;
+		const forward = () => read();
+		return function () { return forward(); };
+	}
+};
+console.log(holder.method()());
+function arrows() {
+	const read = () => this.tag;
+	const forward = () => read() + "f";
+	return () => forward();
+}
+console.log(arrows.call({ tag: "o" }).call({ tag: "i" }));
+
 ```

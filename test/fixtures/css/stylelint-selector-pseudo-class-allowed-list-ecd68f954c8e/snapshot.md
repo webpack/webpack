@@ -27,6 +27,16 @@ Stylesheet[68,232]
 ## prints {"mode":"beautify"}: code
 
 ```
-:focus, :focus, :focus {
-}
+:focus, :focus, :focus {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-pseudo-class-allowed-list */
+:focus, /* stylelint-disable-next-line selector-pseudo-class-allowed-list */
+:focus,
+/* stylelint-disable-next-line selector-pseudo-class-allowed-list */
+:focus
+{}
 ```

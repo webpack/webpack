@@ -22,7 +22,7 @@ Stylesheet[0,24]
 
 ```
 a {
-x: calc(log(10)*100px);
+  x: calc(log(10)*100px);
 }
 ```
 
@@ -30,4 +30,10 @@ x: calc(log(10)*100px);
 
 ```
 a{x:230.2585093px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(log(10)*100px)}
 ```

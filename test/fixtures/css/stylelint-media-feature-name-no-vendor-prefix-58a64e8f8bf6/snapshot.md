@@ -23,6 +23,11 @@ Stylesheet[0,44]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (-o-max-device-pixel-ratio: 1/1) {
-}
+@media (-o-max-device-pixel-ratio: 1/1) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media   (-o-max-device-pixel-ratio: 1/1) {}
 ```

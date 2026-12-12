@@ -22,11 +22,17 @@ Stylesheet[0,38]
 
 ```
 a {
-transform: perspective(calc(-1px/3));
+  transform: perspective(calc(-1px/3));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:perspective(calc(-1px/3))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:perspective(calc(-1px/3))}

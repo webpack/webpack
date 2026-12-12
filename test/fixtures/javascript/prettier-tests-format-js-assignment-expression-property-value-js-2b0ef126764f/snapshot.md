@@ -64,18 +64,41 @@ Program[0,242] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = {resource: this.resource = resource};
+a = { resource: this.resource = resource };
 class A {
-property=this.resource = resource;
+  property=this.resource = resource;
 }
-map(([resource]) => ({resource: this.resource = resource}));
-map(([resource]) => class A {
-resource=this.resource = resource;
-});
+map(([resource]) => ({ resource: this.resource = resource }));
+map(
+  ([resource]) => class A {
+    resource=this.resource = resource;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 a={resource:this.resource=resource};class A{property=this.resource=resource}map(([resource])=>({resource:this.resource=resource}));map(([resource])=>class A{resource=this.resource=resource});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a = {
+  resource: (this.resource = resource),
+}
+
+class A {
+  property = (this.resource = resource)
+}
+
+map(([resource]) => ({
+  resource: (this.resource = resource),
+}))
+
+map(([resource]) => class A{
+  resource = (this.resource = resource)
+})
+
 ```

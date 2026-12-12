@@ -27,3 +27,9 @@ x = 2 * y;
 ```
 x=2*y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=2*y;
+```

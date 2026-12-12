@@ -25,7 +25,7 @@ Stylesheet[0,26]
 
 ```
 a {
-p: round(down, 1px, 2px);
+  p: round(down, 1px, 2px);
 }
 ```
 
@@ -33,4 +33,10 @@ p: round(down, 1px, 2px);
 
 ```
 a{p:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:round(down, 1px, 2px)}
 ```

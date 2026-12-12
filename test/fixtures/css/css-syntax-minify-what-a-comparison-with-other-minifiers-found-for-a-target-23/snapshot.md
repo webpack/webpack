@@ -26,9 +26,9 @@ Stylesheet[0,39]
 
 ```
 @supports not (mask-image:none) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 
@@ -39,6 +39,12 @@ x: 1;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@supports not (mask-image:none){a{x:1}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @supports not (mask-image:none){a{x:1}}

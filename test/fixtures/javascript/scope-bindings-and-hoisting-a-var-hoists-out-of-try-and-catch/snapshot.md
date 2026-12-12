@@ -34,11 +34,11 @@ Program[0,51] sourceType="module"
 
 ```
 try {
-let a;
-var b;
+  let a;
+  var b;
 } catch {
-let c;
-var d;
+  let c;
+  var d;
 }
 b;
 d;
@@ -48,4 +48,10 @@ d;
 
 ```
 try{let a;var b}catch{let c;var d}b;d;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try { let a; var b; } catch { let c; var d; } b; d;
 ```

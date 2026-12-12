@@ -22,11 +22,17 @@ Stylesheet[0,43]
 
 ```
 a {
-text-decoration: underline solid overline;
+  text-decoration: underline solid overline;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{text-decoration:underline solid overline}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{text-decoration:underline solid overline}

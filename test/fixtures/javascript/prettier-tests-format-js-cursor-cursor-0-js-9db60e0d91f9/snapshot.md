@@ -19,13 +19,22 @@ Program[0,35] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-return 15;
-})();
+(
+  function() {
+    return 15;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){return 15})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function() {return         15})()
+
 ```

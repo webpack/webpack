@@ -43,7 +43,7 @@ g();
 h();
 {}
 function k() {
-return 1;
+  return 1;
 }
 k();
 f();
@@ -76,11 +76,25 @@ g();
 h();
 {}
 function k() {
-/*! c */
-return 1;
+  /*! c */return 1;
 }
 k();
 f();/*! e */ /*! f */
 g();
 /*! d */
+```
+
+## prints {"mode":"copy"}: code
+
+```
+f();
+/*! a */
+g();
+/*! b */ h();
+{ ; }
+function k() { /*! c */ return 1 }
+k();
+f(); /*! e */ /*! f */
+g();
+/*! d */   
 ```

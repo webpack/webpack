@@ -27,9 +27,9 @@ Program[0,114] sourceType="module"
 
 ```
 function f() {
-if (true) {
-call("this line is 79 chars", "long", "it should", "stay as single line");
-}
+  if (true) {
+    call("this line is 79 chars", "long", "it should", "stay as single line");
+  }
 }
 ```
 
@@ -37,4 +37,15 @@ call("this line is 79 chars", "long", "it should", "stay as single line");
 
 ```
 function f(){if(true){call("this line is 79 chars","long","it should","stay as single line")}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+  if (true) {
+    call("this line is 79 chars", "long", "it should", "stay as single line");
+  }
+}
+
 ```

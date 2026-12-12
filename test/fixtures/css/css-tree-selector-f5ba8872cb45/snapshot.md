@@ -21,7 +21,7 @@ Stylesheet[0,20]
 
 ```
 :hOsT(.a) {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 :host(.a){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:hOsT(.a){color:red}
 ```

@@ -21,9 +21,9 @@ Stylesheet[0,73]
 
 ```
 a {
-grid-template-rows: 1px;
-grid-template-columns: ;
-grid-template-areas: none;
+  grid-template-rows: 1px;
+  grid-template-columns: ;
+  grid-template-areas: none;
 }
 ```
 
@@ -31,4 +31,10 @@ grid-template-areas: none;
 
 ```
 a{grid-template-rows:1px;grid-template-areas:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-rows:1px;grid-template-columns:;grid-template-areas:none}
 ```

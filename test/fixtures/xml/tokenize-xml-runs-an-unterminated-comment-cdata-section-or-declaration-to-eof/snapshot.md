@@ -16,3 +16,9 @@ Document[0,7]
 ```
 <!-- c-->
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a<!-- c
+```

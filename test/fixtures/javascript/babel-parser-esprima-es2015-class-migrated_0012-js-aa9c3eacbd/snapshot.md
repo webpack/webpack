@@ -21,7 +21,7 @@ Program[0,24] sourceType="module"
 
 ```
 class A {
-static a() {}
+  static a() {}
 }
 ```
 
@@ -29,4 +29,11 @@ static a() {}
 
 ```
 class A{static a(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {static a(){};}
+
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,32]
 
 ```
 a {
-display: run-in flow-root;
+  display: run-in flow-root;
 }
 ```
 
@@ -29,4 +29,10 @@ display: run-in flow-root;
 
 ```
 a{display:run-in flow-root}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: run-in flow-root; }
 ```

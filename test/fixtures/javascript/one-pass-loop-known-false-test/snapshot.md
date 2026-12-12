@@ -152,35 +152,48 @@ Program[0,544] sourceType="module"
 var x;
 while (x && 0) f();
 for (var a = 1, b; a && (b || a) && 0; ++a) {
-f();
-var moo;
+  f();
+  var moo;
 }
 function f() {
-for (var i = 0; 0; ) {
-var q;
-}
-return [ i, q ];
+  for (var i = 0; 0;) {
+    var q;
+  }
+  return [i, q];
 }
 function g() {
-for (var j = 1; j && 0; ) f();
-return j;
+  for (var j = 1; j && 0;) f();
+  return j;
 }
 function h(probe) {
-for (;probe.x && 0; ) {
-var r;
-}
-return r;
+  for (;probe.x && 0;) {
+    var r;
+  }
+  return r;
 }
 function k(c) {
-for (var n = 0; c && 0; n++) {
-var s = n;
+  for (var n = 0; c && 0; n++) {
+    var s = n;
+  }
+  return [n, s];
 }
-return [ n, s ];
-}
-console.log(x, a, b, moo, f(), g(), h({get x() {
-console.log("read");
-return 1;
-}}), k(1));
+console.log(
+  x,
+  a,
+  b,
+  moo,
+  f(),
+  g(),
+  h(
+    {
+      get x() {
+        console.log("read");
+        return 1;
+      }
+    }
+  ),
+  k(1)
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -199,4 +212,40 @@ var x;var moo;var a=1,b;function f(){var i=0;return[i,void 0]}function g(){var j
 
 ```
 var a=1,b;function f(){var r=0;return[r,void 0]}console.log(void 0,a,b,void 0,f(),function(){var r=1;return r}(),function(r){var o;r.x}({get x(){return console.log("read"),1}}),function(){var o=0;return[o,void 0]}());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A loop whose test is known false and runs nothing prints its start alone.
+var x;
+while (x && 0) f();
+for (var a = 1, b; a && (b || a) && 0; ++a) {
+	f();
+	var moo;
+}
+function f() {
+	for (var i = 0; 0; ) {
+		var q;
+	}
+	return [i, q];
+}
+function g() {
+	for (var j = 1; j && 0; ) f();
+	return j;
+}
+function h(probe) {
+	for (; probe.x && 0; ) {
+		var r;
+	}
+	return r;
+}
+function k(c) {
+	for (var n = 0; c && 0; n++) {
+		var s = n;
+	}
+	return [n, s];
+}
+console.log(x, a, b, moo, f(), g(), h({ get x() { console.log("read"); return 1; } }), k(1));
+
 ```

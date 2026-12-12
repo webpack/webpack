@@ -24,9 +24,9 @@ Stylesheet[0,25]
 
 ```
 @supports (a:b) {
-x {
-top: 0;
-}
+  x {
+    top: 0;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ top: 0;
 
 ```
 @supports(a:b){x{top:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (a:b){x{top:0}}
 ```

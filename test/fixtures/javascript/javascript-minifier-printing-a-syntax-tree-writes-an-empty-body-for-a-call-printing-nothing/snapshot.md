@@ -31,11 +31,11 @@ Program[0,58] sourceType="module"
 
 ```
 function f(a) {
-function k() {
-return;
-}
-if (a) k();
-g(a);
+  function k() {
+    return;
+  }
+  if (a) k();
+  g(a);
 }
 ```
 
@@ -43,4 +43,11 @@ g(a);
 
 ```
 function f(a){function k(){return}if(a)k();g(a)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ function k(){ return } if (a) k(); g(a); }
+
 ```

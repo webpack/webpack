@@ -49,8 +49,8 @@ Program[0,93] sourceType="module"
 
 ```
 function f(n, u) {
-(n = u(), n) + 1;
-(n = u(), n) ? console.log(n) : u();
+  (n = u(), n) + 1;
+  (n = u(), n) ? console.log(n) : u();
 }
 f(0, () => 1);
 ```
@@ -65,4 +65,15 @@ function f(n,u){(n=u(),n)+1;(n=u(),n)?console.log(n):u()}f(0,()=>1);
 
 ```
 function f(n,u){(n=u())+1,(n=u())?console.log(n):u()}f(0,()=>1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(n, u) {
+	(n = u(), n) + 1;
+	(n = u(), n) ? console.log(n) : u();
+}
+f(0, () => 1);
+
 ```

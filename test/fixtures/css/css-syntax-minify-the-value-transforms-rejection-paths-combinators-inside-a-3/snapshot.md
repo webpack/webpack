@@ -26,7 +26,7 @@ Stylesheet[0,24]
 
 ```
 :has(.a > .b) {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,4 +34,10 @@ color: red;
 
 ```
 :has(.a>.b){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:has(.a > .b){color:red}
 ```

@@ -24,7 +24,7 @@ error[20,20]:eof-in-url
 
 ```
 a {
-background: url(x\));
+  background: url(x\));
 }
 ```
 
@@ -32,4 +32,10 @@ background: url(x\));
 
 ```
 a{background:url(x\))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:url(x\)
 ```

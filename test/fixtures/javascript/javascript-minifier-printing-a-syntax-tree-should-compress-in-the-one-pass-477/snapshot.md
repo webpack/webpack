@@ -81,39 +81,39 @@ Program[0,167] sourceType="module"
 
 ```
 function f(a) {
-if (a) {
-x();
-throw e;
-}
-y();
+  if (a) {
+    x();
+    throw e;
+  }
+  y();
 }
 for (;;) {
-if (b) {
-x();
-break;
-}
-y();
+  if (b) {
+    x();
+    break;
+  }
+  y();
 }
 function g(a) {
-if (a) {
-0;
-return;
-}
-y();
+  if (a) {
+    0;
+    return;
+  }
+  y();
 }
 function h(a) {
-if (a) {
-x();
-return;
-}
-0;
+  if (a) {
+    x();
+    return;
+  }
+  0;
 }
 for (;;) {
-if (b) {
-x();
-continue;
-}
-let q = y();
+  if (b) {
+    x();
+    continue;
+  }
+  let q = y();
 }
 ```
 
@@ -127,4 +127,10 @@ function f(a){if(a){x();throw e}y()}for(;;){if(b){x();break}y()}function g(a){if
 
 ```
 function f(f){if(f){x();throw e}y()}for(;;){if(b){x();break}y()}function g(f){f||y()}function h(f){if(f)x()}for(;;){if(b){x();continue}y()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a){x();throw e}y()}for(;;){if(b){x();break}y()}function g(a){if(a){0;return}y()}function h(a){if(a){x();return}0}for(;;){if(b){x();continue}let q=y()}
 ```

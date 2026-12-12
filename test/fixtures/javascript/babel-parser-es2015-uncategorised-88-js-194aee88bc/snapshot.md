@@ -30,3 +30,11 @@ export { encrypt as default };
 ```
 import encrypt from"";export{encrypt as default};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import encrypt from "";
+export { encrypt as default }
+
+```

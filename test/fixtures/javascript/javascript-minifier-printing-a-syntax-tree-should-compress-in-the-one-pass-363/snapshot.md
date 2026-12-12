@@ -29,8 +29,8 @@ Program[0,29] sourceType="module"
 
 ```
 function f(x) {
-x = x >>> g();
-h(x);
+  x = x >>> g();
+  h(x);
 }
 ```
 
@@ -44,4 +44,10 @@ function f(x){x=x>>>g();h(x)}
 
 ```
 function f(x){h(x>>>g())}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){x=x>>>g();h(x)}
 ```

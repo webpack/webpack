@@ -22,9 +22,9 @@ Program[0,21] sourceType="module"
 
 ```
 try {
-a;
+  a;
 } catch {
-b;
+  b;
 }
 ```
 
@@ -32,4 +32,10 @@ b;
 
 ```
 try{a}catch{b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try { a } catch { b }
 ```

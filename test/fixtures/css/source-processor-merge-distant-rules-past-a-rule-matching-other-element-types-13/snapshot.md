@@ -32,15 +32,15 @@ Stylesheet[0,68]
 
 ```
 @media print {
-h1 {
-color: red;
-}
+  h1 {
+    color: red;
+  }
 }h1 {
-color: blue;
+  color: blue;
 }@media print {
-h2 {
-color: red;
-}
+  h2 {
+    color: red;
+  }
 }
 ```
 
@@ -54,4 +54,10 @@ color: red;
 
 ```
 @media print{h1,h2{color:red}}h1{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{h1{color:red}}h1{color:blue}@media print{h2{color:red}}
 ```

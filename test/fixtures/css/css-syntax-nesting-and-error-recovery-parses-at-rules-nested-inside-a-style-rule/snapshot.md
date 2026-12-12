@@ -16,11 +16,17 @@ Stylesheet[0,13]
 
 ```
 @media {
-@page;
+  @page;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@media{@page}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media{@page}

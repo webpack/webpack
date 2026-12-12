@@ -29,7 +29,7 @@ Stylesheet[0,55]
 
 ```
 a {
-animation: 2s linear 0s infinite alternate unset;
+  animation: 2s linear 0s infinite alternate unset;
 }
 ```
 
@@ -37,4 +37,10 @@ animation: 2s linear 0s infinite alternate unset;
 
 ```
 a{animation:2s linear infinite alternate unset}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: 2s linear 0s infinite alternate unset; }
 ```

@@ -21,11 +21,17 @@ Stylesheet[0,19]
 
 ```
 a {
-x: clamp(1px,2px);
+  x: clamp(1px,2px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:clamp(1px,2px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:clamp(1px,2px)}

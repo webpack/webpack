@@ -31,9 +31,10 @@ Program[0,55] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var f = function g(a, b) {
-return typeof g;
-};
+var f =
+  function g(a, b) {
+    return typeof g;
+  };
 console.log(f());
 ```
 
@@ -47,4 +48,10 @@ var f=function g(a,b){return typeof g};console.log(f());
 
 ```
 var f=function o(f,n){return typeof o};console.log(f());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var f=function g(a,b){return typeof g};console.log(f())
 ```

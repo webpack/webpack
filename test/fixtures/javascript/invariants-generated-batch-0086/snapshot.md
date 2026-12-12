@@ -37,3 +37,12 @@ export default m86 + 28;
 ```
 const n86=86;const m86=n86*10;export default m86+28;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n86 = 86;
+const m86 = n86 * 10;
+export default m86 + 28;
+
+```

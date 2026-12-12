@@ -42,12 +42,18 @@ Program[0,50] sourceType="module"
 
 ```
 function g(a, b) {
-var r = a + b;
-h([ r ][0]), k({p: [ r ][0]});
+  var r = a + b;
+  h([r][0]), k({ p: [r][0] });
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function g(a,b){var r=a+b;h([r][0]),k({p:[r][0]})}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function g(a,b){var r=a+b;h([r][0]),k({p:[r][0]})}

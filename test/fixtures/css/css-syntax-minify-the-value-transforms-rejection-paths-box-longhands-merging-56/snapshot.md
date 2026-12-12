@@ -21,12 +21,18 @@ Stylesheet[0,49]
 
 ```
 a {
-transition: a.2s;
-transition-timing-function: red;
+  transition: a.2s;
+  transition-timing-function: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transition:a.2s;transition-timing-function:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transition:a.2s;transition-timing-function:red}

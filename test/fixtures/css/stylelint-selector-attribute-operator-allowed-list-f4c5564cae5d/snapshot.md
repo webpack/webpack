@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 html {
---custom-property-set: {};
+  --custom-property-set: {};
 }
 ```
 
@@ -27,4 +27,10 @@ html {
 
 ```
 html{--custom-property-set:{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+html { --custom-property-set: {} }
 ```

@@ -23,13 +23,24 @@ Program[0,61] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(longParameter) {
-return x(longParameter);
-})(1);
+(
+  function(longParameter) {
+    return x(longParameter);
+  }
+)(1);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(longParameter){return x(longParameter)})(1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function (longParameter) {
+	return x(longParameter);
+})(1);
+
 ```

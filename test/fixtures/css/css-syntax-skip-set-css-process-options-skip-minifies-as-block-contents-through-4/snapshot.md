@@ -21,3 +21,9 @@ warning[10,11]:unexpected-right-curly-bracket error[21,21]:eof-in-qualified-rule
 ```
 color:red
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+color:red;}color:blue
+```

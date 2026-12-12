@@ -7,7 +7,7 @@ open[0,6|1,5] open[6,12|7,11] open[12,19|13,18] text[19,20] close[20,28|22,27] c
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,57]
   childNodes: Element[0,57] name="html" name[1,5] content[6,57] startTag[0,6]
     childNodes[0]: Element[6,28] name="head" name[7,11] content[12,28] startTag[6,12]
       childNodes: Element[12,28] name="title" name[13,18] content[19,20] startTag[12,19] endTag[20,28]
@@ -39,4 +39,10 @@ warning[0,6]:expected-doctype-but-got-start-tag
 
 ```
 <title>t</title>x
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<html><head><title>t</title></head><!--c--><body>x</body>
 ```

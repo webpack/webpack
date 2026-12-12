@@ -21,7 +21,7 @@ Program[0,46] sourceType="module"
 
 ```
 function outer() {
-x = 20;
+  x = 20;
 }
 ```
 
@@ -29,4 +29,14 @@ x = 20;
 
 ```
 function outer(){x=20}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				function outer() {
+					x = 20;
+				}
+			
 ```

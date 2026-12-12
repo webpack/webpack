@@ -29,7 +29,7 @@ Stylesheet[0,86]
 
 ```
 .a {
-margin: calc(1px)url(a b}body{display:none) 0 calc(1px)url(a b}body{display:none) 0;
+  margin: calc(1px)url(a b}body{display:none) 0 calc(1px)url(a b}body{display:none) 0;
 }
 ```
 
@@ -37,4 +37,10 @@ margin: calc(1px)url(a b}body{display:none) 0 calc(1px)url(a b}body{display:none
 
 ```
 .a{margin:1px url(a b}body{display:none)0 1px url(a b}body{display:none)0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{margin:calc(1px)url(a b}body{display:none) 0 calc(1px)url(a b}body{display:none) 0}
 ```

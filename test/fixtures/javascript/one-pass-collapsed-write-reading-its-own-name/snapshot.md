@@ -44,10 +44,10 @@ Program[0,124] sourceType="module"
 
 ```
 function counted() {
-var other = 10, count = 0;
-count = count + 1;
-other = 5;
-console.log(count, other);
+  var other = 10, count = 0;
+  count = count + 1;
+  other = 5;
+  console.log(count, other);
 }
 counted();
 ```
@@ -62,4 +62,18 @@ function counted(){var other=10,count=0;count=count+1;other=5;console.log(count,
 
 ```
 function counted(){var t=0;console.log(t+=1,5)}counted();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function counted() {
+	var other = 10,
+		count = 0;
+	count = count + 1;
+	other = 5;
+	console.log(count, other);
+}
+counted();
+
 ```

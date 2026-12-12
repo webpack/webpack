@@ -23,7 +23,7 @@ Stylesheet[0,25]
 
 ```
 [href="foo" y] {
-color: red;
+  color: red;
 }
 ```
 
@@ -31,4 +31,10 @@ color: red;
 
 ```
 [href=foo y]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[href="foo" y]{color:red}
 ```

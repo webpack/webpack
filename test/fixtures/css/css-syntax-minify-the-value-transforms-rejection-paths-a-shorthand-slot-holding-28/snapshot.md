@@ -22,7 +22,7 @@ Stylesheet[0,33]
 
 ```
 a {
-text-decoration: none solid red;
+  text-decoration: none solid red;
 }
 ```
 
@@ -30,4 +30,10 @@ text-decoration: none solid red;
 
 ```
 a{text-decoration:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:none solid red}
 ```

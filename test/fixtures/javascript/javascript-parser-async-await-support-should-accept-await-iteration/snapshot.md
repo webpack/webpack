@@ -21,7 +21,7 @@ Program[0,43] sourceType="module"
 
 ```
 async function f() {
-for await (x of xs) ;
+  for await (x of xs) ;
 }
 ```
 
@@ -29,4 +29,10 @@ for await (x of xs) ;
 
 ```
 async function f(){for await(x of xs);}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() { for await (x of xs); }
 ```

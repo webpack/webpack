@@ -26,15 +26,21 @@ Stylesheet[0,39]
 
 ```
 a {
-color: red;
+  color: red;
 }i {
-margin-top: 0;
+  margin-top: 0;
 }b {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red}i{margin-top:0}b{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red}i{margin-top:0}b{color:red}

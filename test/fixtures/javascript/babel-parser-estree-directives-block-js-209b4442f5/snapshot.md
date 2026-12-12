@@ -25,9 +25,9 @@ Program[0,64] sourceType="module"
 
 ```
 function foo() {
-"use strict";
-var a = 1;
-"use strict";
+  "use strict";
+  var a = 1;
+  "use strict";
 }
 ```
 
@@ -35,4 +35,15 @@ var a = 1;
 
 ```
 function foo(){"use strict";var a=1;"use strict"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function foo() {
+  "use strict";
+  var a = 1;
+  "use strict";
+}
+
 ```

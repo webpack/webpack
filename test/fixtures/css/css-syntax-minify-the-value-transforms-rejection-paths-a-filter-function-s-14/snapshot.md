@@ -19,11 +19,17 @@ Stylesheet[0,24]
 
 ```
 a {
-filter: grayscale(50%);
+  filter: grayscale(50%);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{filter:grayscale(50%)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{filter:grayscale(50%)}

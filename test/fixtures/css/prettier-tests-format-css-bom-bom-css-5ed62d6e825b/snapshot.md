@@ -22,7 +22,7 @@ Stylesheet[0,53]
 
 ```
 ﻿ html {
-content: "#{1}";
+  content: "#{1}";
 }
 ```
 
@@ -30,4 +30,18 @@ content: "#{1}";
 
 ```
 html{content:"#{1}"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+﻿
+
+/* Block comment */
+
+html {
+  content: "#{1}";
+
+}
+
 ```

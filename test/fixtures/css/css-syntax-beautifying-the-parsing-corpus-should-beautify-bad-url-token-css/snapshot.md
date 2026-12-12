@@ -60,6 +60,40 @@ warning[80,81]:invalid-escape warning[144,145]:unexpected-character-in-url warni
 
 ```
 a {
+  background-image: url(   ./image.jpg  a  );
+}div {
+  background: url(image.png\
+	);
+}a {
+  background: \url(te st);
+}div {
+  background: url(image(.png);
+  color: red;
+}div {
+  background: url(image.
+	png);
+  color: red;
+}p::before {
+  content: "tes
+ t";
+;
+}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{background-image:url(   ./image.jpg  a  )}div{background:url(image.png\
+	)}a{background:\url(te st)}div{background:url(image(.png)}div{color:red;background:url(image.
+	png)}p:before{content:"tes
+t";
+}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
 background-image: url(   ./image.jpg  a  );
 }div {
 background: url(image.png\
@@ -77,15 +111,5 @@ color: red;
 content: "tes
  t";
 ;
-}
-```
-
-## prints {"mode":"minify"}: code
-
-```
-a{background-image:url(   ./image.jpg  a  )}div{background:url(image.png\
-	)}a{background:\url(te st)}div{background:url(image(.png)}div{color:red;background:url(image.
-	png)}p:before{content:"tes
-t";
 }
 ```

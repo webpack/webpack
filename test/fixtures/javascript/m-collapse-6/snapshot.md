@@ -36,10 +36,13 @@ Program[0,79] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var c = {a: function() {
-return b();
-}};
-var d = [ b ];
+var c =
+  {
+    a: function() {
+      return b();
+    }
+  };
+var d = [b];
 export { c, d as e };
 ```
 
@@ -53,4 +56,13 @@ var c={a:function(){return b()}};var d=[b];export{c,d as e};
 
 ```
 var c={a:function(){return b()}},e=[b];export{c,e};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var c = { a: function () { return b(); } };
+var d = [b];
+export { c, d as e };
+
 ```

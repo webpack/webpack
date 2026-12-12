@@ -28,7 +28,7 @@ Stylesheet[0,38]
 
 ```
 a {
-color: oklch(from red l c 10deg);
+  color: oklch(from red l c 10deg);
 }
 ```
 
@@ -36,4 +36,10 @@ color: oklch(from red l c 10deg);
 
 ```
 a{color:oklch(from red l c 10deg)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: oklch(from red l c 10deg) }
 ```

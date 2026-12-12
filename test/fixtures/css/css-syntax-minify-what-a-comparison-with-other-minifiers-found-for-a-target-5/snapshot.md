@@ -22,8 +22,8 @@ Stylesheet[0,32]
 
 ```
 a {
-color: var(--a);
-color: VAR(--b);
+  color: var(--a);
+  color: VAR(--b);
 }
 ```
 
@@ -37,4 +37,10 @@ a{color:var(--a);color:VAR(--b)}
 
 ```
 a{color:VAR(--b)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:var(--a);color:VAR(--b)}
 ```

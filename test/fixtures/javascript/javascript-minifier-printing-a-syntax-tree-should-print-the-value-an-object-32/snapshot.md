@@ -27,7 +27,7 @@ Program[0,34] sourceType="module"
 
 ```
 function f(x, g) {
-return [ {a: 1}.b ];
+  return [{ a: 1 }.b];
 }
 ```
 
@@ -41,4 +41,10 @@ function f(x,g){return[{a:1}.b]}
 
 ```
 function f(x,g){return[void 0]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[({a:1}).b]}
 ```

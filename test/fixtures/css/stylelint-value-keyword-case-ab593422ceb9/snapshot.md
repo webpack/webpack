@@ -30,10 +30,10 @@ Stylesheet[0,73]
 
 ```
 @media screen {
-color: green;
-@media (min-width: 768px) {
-color: red;
-}
+  color: green;
+  @media (min-width: 768px) {
+    color: red;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ color: red;
 
 ```
 @media screen{color:green;@media (width>=768px){color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen { color: green; @media (min-width: 768px) { color: red; } }
 ```

@@ -23,7 +23,7 @@ Stylesheet[0,26]
 
 ```
 a {
-p: -WEBKIT-CALC(1 + 1.5);
+  p: -WEBKIT-CALC(1 + 1.5);
 }
 ```
 
@@ -31,4 +31,10 @@ p: -WEBKIT-CALC(1 + 1.5);
 
 ```
 a{p:-webkit-calc(1 + 1.5)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:-WEBKIT-CALC(1 + 1.5)}
 ```

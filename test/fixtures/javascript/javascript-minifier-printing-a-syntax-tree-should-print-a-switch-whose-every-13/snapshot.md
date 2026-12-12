@@ -24,10 +24,10 @@ Program[0,45] sourceType="module"
 
 ```
 function f(x) {
-switch (x) {
-default:
-g();
-}
+  switch (x) {
+    default:
+    g();
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ function f(x){switch(x){default:g()}}
 
 ```
 function f(x){switch(x/*! c */){}g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){switch(x/*! c */){default:g()}}
 ```

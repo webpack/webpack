@@ -21,9 +21,8 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}b {
-color: pink;
+a {}b {
+  color: pink;
 }
 ```
 
@@ -31,4 +30,12 @@ color: pink;
 
 ```
 b{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {}
+b { color: pink }
+
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-text-align-last: end;
+  text-align-last: end;
 }
 ```
 
@@ -27,4 +27,10 @@ text-align-last: end;
 
 ```
 a{text-align-last:end}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-align-last: end; }
 ```

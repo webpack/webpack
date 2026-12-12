@@ -24,7 +24,7 @@ Stylesheet[0,37]
 
 ```
 a /deep/ b {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,4 +32,10 @@ color: red;
 
 ```
 a /deep/ b{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a/*test*/ /deep/ /*test*/b{color:red}
 ```

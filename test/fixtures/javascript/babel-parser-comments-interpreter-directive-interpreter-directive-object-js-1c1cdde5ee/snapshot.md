@@ -21,7 +21,7 @@ Program[0,46] sourceType="module"
 
 ```
 #!/usr/bin/env babel-node
-var {spawn} = x;
+var { spawn } = x;
 ```
 
 ## prints {"mode":"minify"}: code
@@ -29,4 +29,13 @@ var {spawn} = x;
 ```
 #!/usr/bin/env babel-node
 var{spawn}=x;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/usr/bin/env babel-node
+
+var { spawn } = x;
+
 ```

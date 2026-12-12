@@ -21,7 +21,7 @@ Stylesheet[0,23]
 
 ```
 a {
---x: foo(  /*!k*/  a);
+  --x: foo(  /*!k*/  a);
 }
 ```
 
@@ -29,4 +29,10 @@ a {
 
 ```
 a{--x:foo(/*!k*/ a)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:foo(  /*!k*/  a)}
 ```

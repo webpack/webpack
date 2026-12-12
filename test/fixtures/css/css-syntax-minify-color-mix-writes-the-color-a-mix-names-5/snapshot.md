@@ -29,7 +29,7 @@ Stylesheet[0,48]
 
 ```
 a {
-color: color-mix(in xyz, #101010, #f0f0f0 30%);
+  color: color-mix(in xyz, #101010, #f0f0f0 30%);
 }
 ```
 
@@ -37,4 +37,10 @@ color: color-mix(in xyz, #101010, #f0f0f0 30%);
 
 ```
 a{color:#8d8d8d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in xyz, #101010, #f0f0f0 30%)}
 ```

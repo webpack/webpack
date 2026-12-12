@@ -26,9 +26,9 @@ Stylesheet[0,55]
 
 ```
 @supports (display:grid) {
-.a {
-transform: translate(1rem);
-}
+  .a {
+    transform: translate(1rem);
+  }
 }
 ```
 
@@ -42,4 +42,10 @@ transform: translate(1rem);
 
 ```
 @supports(display:grid){.a{transform:translate(1rem)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{transform:translate(1rem)}}
 ```

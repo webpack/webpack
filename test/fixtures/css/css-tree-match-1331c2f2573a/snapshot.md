@@ -20,7 +20,7 @@ Stylesheet[0,15]
 
 ```
 a {
-p: 1 'string';
+  p: 1 'string';
 }
 ```
 
@@ -28,4 +28,10 @@ p: 1 'string';
 
 ```
 a{p:1"string"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1 'string'}
 ```

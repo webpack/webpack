@@ -21,9 +21,9 @@ Stylesheet[0,32]
 
 ```
 @\6b eyframes x {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }
 ```
 
@@ -37,4 +37,10 @@ opacity: 0;
 
 ```
 @\6b eyframes x{0%{opacity:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@\6b eyframes x{from{opacity:0}}
 ```

@@ -23,7 +23,7 @@ Stylesheet[0,34]
 
 ```
 a {
-border-left: 1px solid #ccc;
+  border-left: 1px solid #ccc;
 }
 ```
 
@@ -31,4 +31,10 @@ border-left: 1px solid #ccc;
 
 ```
 a{border-left:1px solid#ccc}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-left: 1px solid #ccc; }
 ```

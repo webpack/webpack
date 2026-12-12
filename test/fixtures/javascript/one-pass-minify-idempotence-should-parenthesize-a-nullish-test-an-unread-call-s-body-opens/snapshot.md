@@ -34,15 +34,23 @@ Program[0,54] sourceType="module"
 
 ```
 function g(a) {
-(function() {
-if (a ?? c) return;
-b();
-})();
+  (
+    function() {
+      if (a ?? c) return;
+      b();
+    }
+  )();
 }
 g(0);
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function g(a){(function(){if(a??c)return;b()})()}g(0);
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function g(a){(function(){if(a??c)return;b()})()}g(0);

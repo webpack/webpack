@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-inset: anchor(center);
+  inset: anchor(center);
 }
 ```
 
@@ -28,4 +28,10 @@ inset: anchor(center);
 
 ```
 a{inset:anchor(center)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { inset: anchor(center) }
 ```

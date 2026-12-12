@@ -144,7 +144,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/11871/input.js",
 			"swc minifier: fixture/issues/12128/input.js",
 			"swc minifier: fixture/issues/12226/input.js",
-			"swc minifier: fixture/issues/12545/iife_rest_control_once/input.js",
 			"swc minifier: fixture/issues/6751/1/input.js",
 			"swc minifier: fixture/issues/8271/input.js",
 			"swc minifier: fixture/issues/9148/input.js",
@@ -159,7 +158,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: functions/issue_2737_1",
 			"terser compress: functions/issue_2783",
 			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
-			"swc minifier: fixture/issues/10328/input.js",
 			"swc minifier: fixture/issues/11007/input.js",
 			"swc minifier: fixture/issues/11158/input.js",
 			"swc minifier: fixture/issues/11303/input.js",
@@ -325,7 +323,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc restructures conditionals: an `if` as `&&` or `?:`, a shared tail or call factored out, `continue` and `break` folded into the condition",
 		[
-			"swc minifier: fixture/issues/2926/1/input.js",
 			"swc minifier: fixture/issues/7412/input.js",
 			"swc minifier: fixture/projects/angular/5/input.js",
 			"swc minifier: fixture/projects/backbone/13/input.js",

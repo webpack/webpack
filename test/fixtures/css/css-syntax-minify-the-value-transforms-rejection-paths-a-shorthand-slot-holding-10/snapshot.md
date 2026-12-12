@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 a {
-border-image: none 30;
+  border-image: none 30;
 }
 ```
 
@@ -28,4 +28,10 @@ border-image: none 30;
 
 ```
 a{border-image:30}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-image:none 30}
 ```

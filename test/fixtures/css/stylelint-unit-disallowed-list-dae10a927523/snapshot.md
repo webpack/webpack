@@ -23,9 +23,9 @@ Stylesheet[0,41]
 
 ```
 @media print {
-body {
-font-size: 40pt;
-}
+  body {
+    font-size: 40pt;
+  }
 }
 ```
 
@@ -33,4 +33,10 @@ font-size: 40pt;
 
 ```
 @media print{body{font-size:40pt}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print { body { font-size: 40pt } }
 ```

@@ -28,9 +28,9 @@ error[57,57]:eof-in-string
 
 ```
 a {
-b: c;
+  b: c;
 }a {
-b: "x\a{b:c}a{color:hsl(from red calc(1turn) s l)}";
+  b: "x\a{b:c}a{color:hsl(from red calc(1turn) s l)}";
 }
 ```
 
@@ -44,4 +44,10 @@ a{b:c}a{b:"x\a{b:c}a{color:hsl(from red calc(1turn) s l)}"}
 
 ```
 a{b:c}a{b:"x\a{b:c}a{color:hsl(from red calc(1turn) s l)}"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}a{b:"x\a{b:c}a{color:hsl(from red calc(1turn) s l)}
 ```

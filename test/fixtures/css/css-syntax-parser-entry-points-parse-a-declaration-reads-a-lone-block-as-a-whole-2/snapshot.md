@@ -26,7 +26,7 @@ error[17,17]:eof-in-qualified-rule
 
 ```
 color: {
-a: b;
+  a: b;
 }
 ```
 
@@ -40,4 +40,10 @@ color:{a:b}
 
 ```
 undefined
+```
+
+## prints {"mode":"copy"}: code
+
+```
+color: { a: b } c
 ```

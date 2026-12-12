@@ -27,3 +27,11 @@ foo < x > y;
 ```
 foo<x>y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// arbitrary comment
+// @flow
+foo<x>(y);
+```

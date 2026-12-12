@@ -25,7 +25,7 @@ Stylesheet[0,58]
 
 ```
 a {
-font-family: "Lucida Grande", "Arial", "sans-serif";
+  font-family: "Lucida Grande", "Arial", "sans-serif";
 }
 ```
 
@@ -33,4 +33,10 @@ font-family: "Lucida Grande", "Arial", "sans-serif";
 
 ```
 a{font-family:Lucida Grande,Arial,"sans-serif"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Lucida Grande", "Arial", "sans-serif"; }
 ```

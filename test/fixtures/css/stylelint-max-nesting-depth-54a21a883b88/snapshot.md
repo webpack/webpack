@@ -27,11 +27,11 @@ Stylesheet[0,29]
 
 ```
 a {
-b {
-&:hover {
-top: 0;
-}
-}
+  b {
+    &:hover {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -39,4 +39,10 @@ top: 0;
 
 ```
 a{b{&:hover{top:0}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { &:hover { top: 0; }}}
 ```

@@ -23,7 +23,7 @@ Stylesheet[0,32]
 
 ```
 a {
-content: attr(data-x string);
+  content: attr(data-x string);
 }
 ```
 
@@ -31,4 +31,10 @@ content: attr(data-x string);
 
 ```
 a{content:attr(data-x string )}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:attr( data-x string )}
 ```

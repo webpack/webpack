@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 a {
-translate: 100px;
+  translate: 100px;
 }
 ```
 
@@ -27,4 +27,10 @@ translate: 100px;
 
 ```
 a{translate:100px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { translate: 100px }
 ```

@@ -24,11 +24,17 @@ Stylesheet[0,25]
 
 ```
 a {
-margin: 1px 1px/1px 1px;
+  margin: 1px 1px/1px 1px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{margin:1px 1px/1px 1px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{margin:1px 1px/1px 1px}

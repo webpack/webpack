@@ -25,11 +25,17 @@ Stylesheet[0,37]
 
 ```
 a {
-transform: rotate3d(0deg,0,1,45deg);
+  transform: rotate3d(0deg,0,1,45deg);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:rotate3d(0deg,0,1,45deg)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:rotate3d(0deg,0,1,45deg)}

@@ -20,8 +20,8 @@ Stylesheet[0,18]
 
 ```
 a {
-order: 1;
-flex: .5;
+  order: 1;
+  flex: .5;
 }
 ```
 
@@ -35,4 +35,10 @@ a{order:1;flex:.5}
 
 ```
 a{-moz-box-ordinal-group:2;order:1;-moz-box-flex:.5;flex:.5}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{order:1;flex:.5}
 ```

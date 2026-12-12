@@ -42,12 +42,12 @@ Program[0,61] sourceType="module"
 
 ```
 function f() {
-g();
-var x = "ab";
-h(x, x, x);
-function g() {
-a = "" + x;
-}
+  g();
+  var x = "ab";
+  h(x, x, x);
+  function g() {
+    a = "" + x;
+  }
 }
 f();
 ```
@@ -62,4 +62,10 @@ function f(){g();var x="ab";h(x,x,x);function g(){a=""+x}}f();
 
 ```
 function f(){a=""+x;var x="ab";h(x,x,x)}f();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){g();var x="ab";h(x,x,x);function g(){a=""+x}}f()
 ```

@@ -15,11 +15,19 @@ Document[0,103]
 ## prints {"mode":"beautify"}: code
 
 ```
-<img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>"></img>
+<img
+  src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>"
+></img>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <img src="data:image/svg+xml,&lt;svg xmlns='http://www.w3.org/2000/svg'  >  &lt;rect   width='1' />  &lt;/svg>"/>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>">
 ```

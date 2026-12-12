@@ -21,9 +21,11 @@ Program[0,28] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-g(arguments);
-})();
+(
+  function() {
+    g(arguments);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -36,4 +38,10 @@ g(arguments);
 
 ```
 !function(){g(arguments)}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){g(arguments)})()
 ```

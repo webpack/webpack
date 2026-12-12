@@ -24,7 +24,12 @@ Stylesheet[0,26]
 
 ```
 a {
-& :host {
+  & :host {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { & /* foo */ :host {} }
 ```

@@ -32,12 +32,12 @@ Program[0,55] sourceType="module"
 
 ```
 function f() {
-if (c) {
-switch (d) {
-case 1:
-if (a) b();
-}
-} else e();
+  if (c) {
+    switch (d) {
+      case 1:
+      if (a) b();
+    }
+  } else e();
 }
 ```
 
@@ -51,4 +51,10 @@ function f(){if(c){switch(d){case 1:if(a)b()}}else e()}
 
 ```
 function f(){if(c){if(d===1)if(a)b()}else e()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(c){switch(d){case 1:if(a)b()}}else e()}
 ```

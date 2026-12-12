@@ -74,12 +74,12 @@ Program[0,182] sourceType="module"
 
 ```
 function f(a, b, c) {
-x = a != null ? a : b ?? c;
-x = a != null ? a : b ?? c.d;
-x = a != null ? a : b() ?? c;
+  x = a != null ? a : b ?? c;
+  x = a != null ? a : b ?? c.d;
+  x = a != null ? a : b() ?? c;
 }
 function g(a, b, c) {
-return a != null ? a : b != null ? b : c;
+  return a != null ? a : b != null ? b : c;
 }
 ```
 
@@ -93,4 +93,18 @@ function f(a,b,c){x=a!=null?a:b??c;x=a!=null?a:b??c.d;x=a!=null?a:b()??c}functio
 
 ```
 function f(a,b,c){x=a??b??c,x=a??b??c.d,x=a!=null?a:b()??c}function g(a,b,c){return a??b??c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b, c) {
+	x = a != null ? a : b ?? c;
+	x = a != null ? a : b ?? c.d;
+	x = a != null ? a : b() ?? c;
+}
+function g(a, b, c) {
+	return a != null ? a : b != null ? b : c;
+}
+
 ```

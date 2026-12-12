@@ -16,11 +16,16 @@ Stylesheet[0,6]
 ## prints {"mode":"beautify"}: code
 
 ```
-@x}y {
-}
+@x}y {}
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@x}y{}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @x}y{}

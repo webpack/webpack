@@ -26,9 +26,9 @@ Stylesheet[0,41]
 
 ```
 a {
-grid-row: 1/2;
--x-grid: 1;
-grid-column: 3/4;
+  grid-row: 1/2;
+  -x-grid: 1;
+  grid-column: 3/4;
 }
 ```
 
@@ -39,6 +39,12 @@ a{grid-row:1/2;-x-grid:1;grid-column:3/4}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{grid-row:1/2;-x-grid:1;grid-column:3/4}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-row:1/2;-x-grid:1;grid-column:3/4}

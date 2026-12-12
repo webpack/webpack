@@ -7,7 +7,7 @@ attr[8,12|14,30|13,14|30,31]" open[0,32|1,7] text[32,42] close[42,51|44,50] attr
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,105]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,51] name="script" name[1,7] content[32,42] startTag[0,32] endTag[42,51]
@@ -37,12 +37,6 @@ warning[0,32]:expected-doctype-but-got-start-tag
 <script type=application/json>{ "a": 1 }</script><script type=application/ld+json>{ "b": 2 }</script>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-json:"{ \"a\": 1 }" json:"{ \"b\": 2 }"
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
 
 ```
@@ -53,4 +47,10 @@ json:"{ \"a\": 1 }" json:"{ \"b\": 2 }"
 
 ```
 <script type=application/json>{ "a": 1 }</script><script type=application/ld+json>{ "b": 2 }</script>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+json:"{ \"a\": 1 }" json:"{ \"b\": 2 }"
 ```

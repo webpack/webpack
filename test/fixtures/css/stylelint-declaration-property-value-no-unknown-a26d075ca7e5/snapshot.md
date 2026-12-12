@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-anchor-name: foo;
+  anchor-name: foo;
 }
 ```
 
@@ -27,4 +27,10 @@ anchor-name: foo;
 
 ```
 a{anchor-name:foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { anchor-name: foo; }
 ```

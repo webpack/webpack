@@ -44,7 +44,7 @@ Program[0,75] sourceType="module"
 
 ```
 function f(x) {
-return [ [ x + `$`, `{oops}` ].join(``), x + `a{b}` ];
+  return [[x + `$`, `{oops}`].join(``), x + `a{b}`];
 }
 console.log(f(1));
 ```
@@ -56,6 +56,12 @@ function f(x){return[[x+`$`,`{oops}`].join(``),x+`a{b}`]}console.log(f(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"ecma":2015,"mangle":false}: code
+
+```
+function f(x){return[[x+`$`,`{oops}`].join(``),x+`a{b}`]}console.log(f(1));
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(x){return[[x+`$`,`{oops}`].join(``),x+`a{b}`]}console.log(f(1));

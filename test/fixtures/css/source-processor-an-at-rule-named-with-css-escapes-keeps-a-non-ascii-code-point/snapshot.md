@@ -26,13 +26,13 @@ Stylesheet[0,47]
 
 ```
 @layer x {
-.p {
-color: red;
-}
+  .p {
+    color: red;
+  }
 }@layer x {
-.q {
-color: blue;
-}
+  .q {
+    color: blue;
+  }
 }
 ```
 
@@ -43,6 +43,12 @@ color: blue;
 ```
 
 ## prints {"mode":"minify","transforms":{"rewriteEscapes":false}}: code
+
+```
+@layer x{.p{color:red}}@layer x{.q{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer x{.p{color:red}}@layer x{.q{color:blue}}

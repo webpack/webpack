@@ -27,8 +27,8 @@ Program[0,38] sourceType="module"
 
 ```
 function f(n) {
-if (!n) return !0;
-return !1;
+  if (!n) return !0;
+  return !1;
 }
 ```
 
@@ -42,4 +42,10 @@ function f(n){if(!n)return!0;return!1}
 
 ```
 function f(n){return!n}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(n){if(!n)return!0;return!1}
 ```

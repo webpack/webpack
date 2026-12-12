@@ -25,11 +25,17 @@ Program[0,14] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-1, {a: g()}.b == x;
+1, { a: g() }.b == x;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 1,{a:g()}.b==x;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+1,{a:g()}.b==x
 ```

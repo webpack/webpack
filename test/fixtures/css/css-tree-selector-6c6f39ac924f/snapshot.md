@@ -22,7 +22,7 @@ Stylesheet[0,24]
 
 ```
 ::SloTted(.a) {
-color: red;
+  color: red;
 }
 ```
 
@@ -30,4 +30,10 @@ color: red;
 
 ```
 ::slotted(.a){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+::SloTted(.a){color:red}
 ```

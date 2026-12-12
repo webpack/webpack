@@ -22,7 +22,7 @@ Stylesheet[0,16]
 
 ```
 a {
-flex: 0 0 auto;
+  flex: 0 0 auto;
 }
 ```
 
@@ -30,4 +30,10 @@ flex: 0 0 auto;
 
 ```
 a{flex:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex:0 0 auto}
 ```

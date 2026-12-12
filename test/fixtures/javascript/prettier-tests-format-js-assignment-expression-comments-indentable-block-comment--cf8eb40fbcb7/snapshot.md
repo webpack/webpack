@@ -30,3 +30,16 @@ var fnString = value;
 ```
 fnString=value;var fnString=value;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+fnString = /**
+ * multi-line
+ */ value;
+
+var fnString = /**
+ * multi-line
+ */ value;
+
+```

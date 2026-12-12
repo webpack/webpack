@@ -21,7 +21,7 @@ Stylesheet[0,20]
 
 ```
 &.class {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 &.class{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+&.class  {color:red}
 ```

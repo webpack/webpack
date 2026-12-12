@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 a {
-filter: invert(1);
+  filter: invert(1);
 }
 ```
 
@@ -27,4 +27,10 @@ filter: invert(1);
 
 ```
 a{filter:invert()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:invert(1)}
 ```

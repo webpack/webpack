@@ -24,3 +24,9 @@ Declaration[0,3] name="x" name[0,1] value[2,3]
 Declaration[4,7] name="y" name[4,5] value[6,7]
   value: Number[6,7] value=2 integer value[6,7]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x:1;y:2
+```

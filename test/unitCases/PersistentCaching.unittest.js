@@ -80,9 +80,9 @@ describe("Persistent Caching", () => {
 
 	const updateSrc = async (/** @type {Record<string, string>} */ data) => {
 		const ts = new Date(Date.now() - 10000);
-		await mkdir(srcPath, { recursive: true });
 		for (const key of Object.keys(data)) {
 			const p = path.resolve(srcPath, key);
+			await mkdir(path.dirname(p), { recursive: true });
 			await writeFile(p, data[key]);
 			await utimes(p, ts, ts);
 		}
@@ -564,4 +564,37 @@ export default VALUE;
 			expect(source).toContain(`inlined export .VALUE */${value}`);
 		}
 	}, 120000);
+
+	for (const [label, resolveSnapshot] of /** @type {const} */ ([
+		["timestamps", { timestamp: true }],
+		["timestamps and hashes", { timestamp: true, hash: true }],
+		["hashes", { hash: true }]
+	])) {
+		(process.platform === "win32" ? it.skip : it)(
+			`should resolve the new target of a retargeted symlink with ${label}`,
+			async () => {
+				// Both targets have equal content and mtime; only their directory differs.
+				const entry =
+					'import value from "./value.js";\nexport default value;\n';
+				await updateSrc({
+					"index.js": 'export { default } from "./link.js";\n',
+					"first/entry.js": entry,
+					"first/value.js": 'export default "first";\n',
+					"second/entry.js": entry,
+					"second/value.js": 'export default "second";\n'
+				});
+				const link = path.resolve(srcPath, "link.js");
+				fs.symlinkSync("first/entry.js", link);
+				/** @type {ConfigAdditions} */
+				const configAdditions = { snapshot: { resolve: resolveSnapshot } };
+				await compile(configAdditions);
+				expect(execute()).toBe("first");
+				fs.unlinkSync(link);
+				fs.symlinkSync("second/entry.js", link);
+				await compile(configAdditions);
+				expect(execute()).toBe("second");
+			},
+			100000
+		);
+	}
 });

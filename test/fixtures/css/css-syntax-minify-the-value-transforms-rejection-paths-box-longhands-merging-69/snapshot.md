@@ -26,12 +26,18 @@ Stylesheet[0,49]
 
 ```
 a {
-animation: x 1s 2 3;
-animation-iteration-count: 4;
+  animation: x 1s 2 3;
+  animation-iteration-count: 4;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{animation:x 1s 2 3;animation-iteration-count:4}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{animation:x 1s 2 3;animation-iteration-count:4}

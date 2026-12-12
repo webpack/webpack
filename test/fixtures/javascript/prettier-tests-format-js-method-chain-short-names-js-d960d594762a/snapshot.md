@@ -42,11 +42,24 @@ Program[0,122] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const svgJsFiles = fs.readdirSync(svgDir).filter(f => svgJsFileExtRegex.test(f)).map(f => path.join(svgDir, f));
+const svgJsFiles =
+  fs.readdirSync(svgDir).filter(f => svgJsFileExtRegex.test(f)).map(
+    f => path.join(svgDir, f)
+  );
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const svgJsFiles=fs.readdirSync(svgDir).filter(f=>svgJsFileExtRegex.test(f)).map(f=>path.join(svgDir,f));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const svgJsFiles = fs
+  .readdirSync(svgDir)
+  .filter(f => svgJsFileExtRegex.test(f))
+  .map(f => path.join(svgDir, f));
+
 ```

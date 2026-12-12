@@ -29,6 +29,12 @@ Stylesheet[0,51]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-width: 10em) and (max-width: 20em) {
-}
+@media (min-width: 10em) and (max-width: 20em) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width: 10em)
+  and (max-width: 20em) {}
 ```

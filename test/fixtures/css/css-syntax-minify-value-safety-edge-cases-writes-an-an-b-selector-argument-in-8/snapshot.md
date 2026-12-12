@@ -21,7 +21,7 @@ Stylesheet[0,22]
 
 ```
 a:nth-child(3n-2) {
-b: c;
+  b: c;
 }
 ```
 
@@ -29,4 +29,10 @@ b: c;
 
 ```
 a:nth-child(3n+1){b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-child(3n-2){b:c}
 ```

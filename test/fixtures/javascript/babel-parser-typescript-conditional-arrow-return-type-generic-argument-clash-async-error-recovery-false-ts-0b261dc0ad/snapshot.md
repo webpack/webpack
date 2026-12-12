@@ -37,3 +37,10 @@ a ? b ? async < T > (x, x) : U => d : e;
 ```
 a?b?async<T>(x,x):U=>d:e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? b ? async<T>(x, x): U => d : e;
+
+```

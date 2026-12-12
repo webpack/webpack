@@ -30,7 +30,7 @@ Stylesheet[0,63]
 
 ```
 a {
-background: linear-gradient(to left, #fff, #000000 100%);
+  background: linear-gradient(to left, #fff, #000000 100%);
 }
 ```
 
@@ -38,4 +38,10 @@ background: linear-gradient(to left, #fff, #000000 100%);
 
 ```
 a{background:linear-gradient(270deg,#fff,#000)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: linear-gradient(to left, #fff, #000000 100%); }
 ```

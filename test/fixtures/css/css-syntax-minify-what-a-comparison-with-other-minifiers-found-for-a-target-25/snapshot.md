@@ -25,7 +25,7 @@ Stylesheet[0,60]
 
 ```
 a {
-background-image: linear-gradient(45deg,#ffffff26 25%,red);
+  background-image: linear-gradient(45deg,#ffffff26 25%,red);
 }
 ```
 
@@ -36,6 +36,12 @@ a{background-image:linear-gradient(45deg,#ffffff26 25%,red)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{background-image:linear-gradient(45deg,#ffffff26 25%,red)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background-image:linear-gradient(45deg,#ffffff26 25%,red)}

@@ -39,7 +39,15 @@ Program[0,205] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-func(first, second, third, fourth, fifth, aReallyLongArgumentsListToForceItToBreak, {});
+func(
+  first,
+  second,
+  third,
+  fourth,
+  fifth,
+  aReallyLongArgumentsListToForceItToBreak,
+  {}
+);
 func({});
 func({});
 func({});
@@ -50,4 +58,31 @@ func({});
 
 ```
 func(first,second,third,fourth,fifth,aReallyLongArgumentsListToForceItToBreak,{});func({});func({});func({});func({});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+func(first, second, third, fourth, fifth, aReallyLongArgumentsListToForceItToBreak, {
+  // comment
+})
+
+func({
+  // comment
+})
+
+func(
+  {} // comment
+)
+
+func(
+  {}
+  // comment
+)
+
+func(
+  // comment
+  {}
+)
+
 ```

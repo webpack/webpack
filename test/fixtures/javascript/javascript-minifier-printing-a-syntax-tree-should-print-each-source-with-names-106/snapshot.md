@@ -55,24 +55,27 @@ Program[0,157] sourceType="module"
 
 ```
 function f() {
-;"x";
+  ;"x";
 }
 function g() {
-"use strict";
-;;"y";
-"z";
+  "use strict";
+  ;;"y";
+  "z";
 }
-x = {m() {
-"use strict";
-;;"a";
-}};
+x =
+  {
+    m() {
+      "use strict";
+      ;;"a";
+    }
+  };
 class K {
-m() {
-;"b";
-}
+  m() {
+    ;"b";
+  }
 }
 () => {
-"not a directive";
+  "not a directive";
 };
 ```
 
@@ -118,4 +121,10 @@ function f(){}function g(){"use strict"}x={m(){"use strict"}};class K{m(){}}
 
 ```
 function f(){}function g(){"use strict"}x={m(){"use strict"}};class K{m(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { ('x') } function g() { 'use strict'; ('y'); 'z' } x = { m() { 'use strict'; ('a') } }; class K { m() { ('b') } }; () => { 'not a directive' };
 ```

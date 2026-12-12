@@ -20,11 +20,17 @@ Program[0,23] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function f({[x]: y}) {}
+function f({ [x]: y }) {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 function f({[x]:y}){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f({[x]: y}) {}
 ```

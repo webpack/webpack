@@ -72,15 +72,21 @@ Document[0,788]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
 <defs>
-  <linearGradient id="duplicate-one" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="blue" />
-    <stop offset="1" stop-color="yellow" />
+  <linearGradient
+  id="duplicate-one" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"
+>
+    <stop offset="0" stop-color="blue"/>
+    <stop offset="1" stop-color="yellow"/>
   </linearGradient>
-  <linearGradient id="duplicate-two" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="blue" />
-    <stop offset="1" stop-color="yellow" />
+  <linearGradient
+  id="duplicate-two" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"
+>
+    <stop offset="0" stop-color="blue"/>
+    <stop offset="1" stop-color="yellow"/>
   </linearGradient>
 </defs>
 <rect style="fill: url(#duplicate-one)" width="200" height="200"/>
@@ -133,4 +139,25 @@ Document[0,788]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient gradientUnits="userSpaceOnUse" id="duplicate-one" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="blue"/><stop offset="1" stop-color="yellow"/></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="duplicate-two" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="blue"/><stop offset="1" stop-color="yellow"/></linearGradient><path d="M0 0h200v200H0z" fill="url(#duplicate-one)"/><path d="M0 200h200v200H0z" fill="url(#duplicate-two)"/><rect height="200" style="fill: url(#duplicate-two) #fff" width="200" y="200"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+  <linearGradient id="duplicate-one" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="blue" />
+    <stop offset="1" stop-color="yellow" />
+  </linearGradient>
+  <linearGradient id="duplicate-two" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="blue" />
+    <stop offset="1" stop-color="yellow" />
+  </linearGradient>
+</defs>
+<rect style="fill: url(#duplicate-one)" width="200" height="200"/>
+<rect style="fill: url(#duplicate-two)" width="200" height="200" y="200"/>
+<rect style="fill: url(#duplicate-two) #fff" width="200" height="200" y="200"/>
+</svg>
 ```

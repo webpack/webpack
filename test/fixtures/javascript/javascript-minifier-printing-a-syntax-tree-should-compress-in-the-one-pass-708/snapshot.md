@@ -28,11 +28,11 @@ Program[0,47] sourceType="module"
 
 ```
 function f() {
-for (;;) {
-if (xx) continue;
-yy();
-zz();
-}
+  for (;;) {
+    if (xx) continue;
+    yy();
+    zz();
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ function f(){for(;;){if(xx)continue;yy();zz()}}
 
 ```
 function f(){for(;;)xx||(yy(),zz())}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){for(;;){if(xx)continue;yy();zz()}}
 ```

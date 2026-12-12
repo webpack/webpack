@@ -18,11 +18,17 @@ Stylesheet[0,8]
 
 ```
 a {
-x: 40Q;
+  x: 40Q;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:40Q}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:40Q}

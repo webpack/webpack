@@ -18,11 +18,17 @@ Stylesheet[0,15]
 
 ```
 a {
-rotate: 45deg;
+  rotate: 45deg;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{rotate:45deg}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{rotate:45deg}

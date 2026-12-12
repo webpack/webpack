@@ -18,7 +18,7 @@ Stylesheet[0,16]
 
 ```
 a {
---x: #7bffff80;
+  --x: #7bffff80;
 }
 ```
 
@@ -29,6 +29,12 @@ a{--x:#7bffff80}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
+
+```
+a{--x:#7bffff80}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:#7bffff80}

@@ -18,9 +18,9 @@ Program[0,9] sourceType="module"
 
 ```
 {
-{
-a;
-}
+  {
+    a;
+  }
 }
 ```
 
@@ -28,4 +28,10 @@ a;
 
 ```
 {{a}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{ { a } }
 ```

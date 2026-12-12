@@ -18,7 +18,7 @@ Stylesheet[8,20]
 
 ```
 /*! k */a {
-color: red;
+  color: red;
 }
 ```
 
@@ -35,6 +35,12 @@ Comment[0,8] source="/*! k */"
 ```
 
 ## prints {"mode":"minify","visit":{"types":["Comment"],"fields":["source"],"exit":false}}: code
+
+```
+/*! k */a{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 /*! k */a{color:red}

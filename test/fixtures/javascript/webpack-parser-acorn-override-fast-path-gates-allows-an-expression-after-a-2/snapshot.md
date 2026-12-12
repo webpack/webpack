@@ -27,3 +27,9 @@ a / b / g;
 ```
 a/b/g;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a/b/g
+```

@@ -33,7 +33,7 @@ Program[0,55] sourceType="module"
 function f() {}
 () => 1;
 class A {
-static m() {}
+  static m() {}
 }
 for (a of b) ;
 ```
@@ -42,4 +42,10 @@ for (a of b) ;
 
 ```
 function f(){}()=>1;class A{static m(){}}for(a of b);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){}(()=>1);class A{static m(){}}for(a of b);
 ```

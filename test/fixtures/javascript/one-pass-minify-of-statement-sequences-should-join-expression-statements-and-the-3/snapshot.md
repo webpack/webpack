@@ -27,8 +27,8 @@ Program[0,33] sourceType="module"
 
 ```
 function f(c) {
-c ? a() : b();
-return d;
+  c ? a() : b();
+  return d;
 }
 ```
 
@@ -48,4 +48,10 @@ function f(c){return c?a():b(),d}
 
 ```
 function f(c){return c?a():b(),d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(c){c?a():b();return d}
 ```

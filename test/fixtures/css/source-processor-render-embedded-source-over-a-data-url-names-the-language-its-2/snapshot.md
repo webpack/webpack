@@ -20,7 +20,7 @@ Stylesheet[0,53]
 
 ```
 .a {
-background: url("data:application/json,{\"a\":1}");
+  background: url("data:application/json,{\"a\":1}");
 }
 ```
 
@@ -46,4 +46,10 @@ json:"{\"a\":1}"
 
 ```
 .a{background:url('data:application/json,{"a":1}')}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:url("data:application/json,{\"a\":1}")}
 ```

@@ -34,14 +34,14 @@ Stylesheet[0,54]
 
 ```
 a {
-&:nest {
-&:nest-lvl2 {
-top: 0;
-b {
-bottom: 0;
-}
-}
-}
+  &:nest {
+    &:nest-lvl2 {
+      top: 0;
+      b {
+        bottom: 0;
+      }
+    }
+  }
 }
 ```
 
@@ -49,4 +49,10 @@ bottom: 0;
 
 ```
 a{&:nest{&:nest-lvl2{top:0;b{bottom:0}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:nest { &:nest-lvl2 { top: 0; b { bottom: 0; }}}}
 ```

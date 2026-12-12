@@ -23,10 +23,10 @@ Program[0,47] sourceType="module"
 
 ```
 function f() {
-for (;;) switch (d) {
-case 1:
-continue;
-}
+  for (;;) switch (d) {
+    case 1:
+    continue;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ function f(){for(;;)switch(d){case 1:continue}}
 
 ```
 function f(){for(;;)d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){for(;;)switch(d){case 1:continue}}
 ```

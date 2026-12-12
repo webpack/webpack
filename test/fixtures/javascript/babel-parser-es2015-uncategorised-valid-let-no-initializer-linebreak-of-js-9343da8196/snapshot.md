@@ -27,3 +27,11 @@ of;
 ```
 let x;of;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let x
+of
+
+```

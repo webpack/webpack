@@ -38,9 +38,9 @@ Stylesheet[0,80]
 
 ```
 @supports (display:grid) {
-.a {
-transform: translate(calc(0% + 1px),calc(0% - 2vw));
-}
+  .a {
+    transform: translate(calc(0% + 1px),calc(0% - 2vw));
+  }
 }
 ```
 
@@ -54,4 +54,10 @@ transform: translate(calc(0% + 1px),calc(0% - 2vw));
 
 ```
 @supports(display:grid){.a{transform:translate(1px,-2vw)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{transform:translate(calc(0% + 1px),calc(0% - 2vw))}}
 ```

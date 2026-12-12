@@ -32,12 +32,12 @@ Stylesheet[0,88]
 
 ```
 .p {
-@media (width>=600px) {
-color: red;
-margin-left: 0;
-margin-inline-start: 8px;
-display: block;
-}
+  @media (width>=600px) {
+    color: red;
+    margin-left: 0;
+    margin-inline-start: 8px;
+    display: block;
+  }
 }
 ```
 
@@ -48,6 +48,12 @@ display: block;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.p{@media (width>=600px){color:red;margin-left:0;margin-inline-start:8px;display:block}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p{@media (width>=600px){color:red;margin-left:0;margin-inline-start:8px;display:block}}

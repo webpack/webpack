@@ -35,11 +35,11 @@ Stylesheet[131,310]
 
 ```
 .scheme-light-dark {
-color-scheme: light dark;
+  color-scheme: light dark;
 }.b {
-width: my-light-dark(1px);
+  width: my-light-dark(1px);
 }.a {
-color: red;
+  color: red;
 }
 ```
 
@@ -47,4 +47,16 @@ color: red;
 
 ```
 .scheme-light-dark{color-scheme:light dark}.b{width:my-light-dark(1px)}.a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* The class name holds the same text the function does, and a name is not a
+   call, so the lowering has nothing to write here. */
+.scheme-light-dark { color-scheme: light dark }
+/* A function whose name ends in the same text is not that function either. */
+.b { width: my-light-dark(1px) }
+.a { color: red }
+
 ```

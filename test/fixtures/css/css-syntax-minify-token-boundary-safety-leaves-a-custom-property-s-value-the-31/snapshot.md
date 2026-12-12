@@ -23,11 +23,17 @@ warning[17,18]:unexpected-right-curly-bracket
 
 ```
 .f {
-&:is(a /* c*/);
+  &:is(a /* c*/);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.f{&:is(a /* c*/)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .f{&:is(a /* c*/)}

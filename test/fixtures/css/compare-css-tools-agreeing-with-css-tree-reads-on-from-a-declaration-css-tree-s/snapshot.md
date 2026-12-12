@@ -29,13 +29,10 @@ Stylesheet[0,29]
 
 ```
 .a {
-.b {
-}
-x: 1;
-.c {
-}
-@media (y) {
-}
+  .b {}
+  x: 1;
+  .c {}
+  @media (y) {}
 }
 ```
 
@@ -43,4 +40,10 @@ x: 1;
 
 ```
 .a{x:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{.b{}x:1;.c{}@media (y){ }}
 ```

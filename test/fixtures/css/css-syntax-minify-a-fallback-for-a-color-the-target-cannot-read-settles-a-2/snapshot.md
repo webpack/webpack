@@ -32,8 +32,8 @@ Stylesheet[0,53]
 
 ```
 a {
-color: #d00000;
-color: oklch(from red calc(l*.8) c h);
+  color: #d00000;
+  color: oklch(from red calc(l*.8) c h);
 }
 ```
 
@@ -44,6 +44,12 @@ a{color:#d00000;color:oklch(from red calc(l*.8) c h)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+a{color:#d00000;color:oklch(from red calc(l*.8) c h)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:#d00000;color:oklch(from red calc(l*.8) c h)}

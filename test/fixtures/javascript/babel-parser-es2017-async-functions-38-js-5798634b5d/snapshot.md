@@ -20,11 +20,18 @@ Program[0,28] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {async: foo} = bar;
+const { async: foo } = bar;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const{async:foo}=bar;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const { async: foo } = bar;
+
 ```

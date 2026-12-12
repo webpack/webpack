@@ -23,7 +23,7 @@ Program[0,39] sourceType="module"
 
 ```
 function* foo() {
-console.log(yield);
+  console.log(yield);
 }
 ```
 
@@ -31,4 +31,10 @@ console.log(yield);
 
 ```
 function*foo(){console.log(yield)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* foo() { console.log(yield); }
 ```

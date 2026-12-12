@@ -121,15 +121,15 @@ Program[0,183] sourceType="module"
 
 ```
 function k(a) {
-x = a != null ? a : b;
-x = a == null ? b : a;
-x = a != null ? a.b.c[d](e) : void 0;
-x = a == null ? void 0 : a();
-x = a != null ? a : b || c;
-x = a != null ? a : (b, c);
-x = (a != null ? a : b) || c;
-x = a != null ? a.b : c;
-x = a != null ? b.c : void 0;
+  x = a != null ? a : b;
+  x = a == null ? b : a;
+  x = a != null ? a.b.c[d](e) : void 0;
+  x = a == null ? void 0 : a();
+  x = a != null ? a : b || c;
+  x = a != null ? a : (b, c);
+  x = (a != null ? a : b) || c;
+  x = a != null ? a.b : c;
+  x = a != null ? b.c : void 0;
 }
 ```
 
@@ -143,4 +143,10 @@ function k(a){x=a!=null?a:b;x=a==null?b:a;x=a!=null?a.b.c[d](e):void 0;x=a==null
 
 ```
 function k(a){x=a??b,x=a??b,x=a?.b.c[d](e),x=a?.(),x=a!=null?a:b||c,x=a??(b,c),x=(a??b)||c,x=a!=null?a.b:c,x=a!=null?b.c:void 0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function k(a){x=a!=null?a:b;x=a==null?b:a;x=a!=null?a.b.c[d](e):void 0;x=a==null?void 0:a();x=a!=null?a:b||c;x=a!=null?a:(b,c);x=(a!=null?a:b)||c;x=a!=null?a.b:c;x=a!=null?b.c:void 0}
 ```

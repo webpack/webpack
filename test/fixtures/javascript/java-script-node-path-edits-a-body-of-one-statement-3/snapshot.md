@@ -25,3 +25,10 @@ for (;;) a();
 ```
 for(;;)a();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (;;) a();
+
+```

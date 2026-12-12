@@ -50,8 +50,8 @@ Stylesheet[0,242]
 
 ```
 .test {
-color: red;
-filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale') progid:DXImageTransform.Microsoft.AlphaImageLoader(src='test.png',sizingMethod='test');
+  color: red;
+  filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale') progid:DXImageTransform.Microsoft.AlphaImageLoader(src='test.png',sizingMethod='test');
 }
 ```
 
@@ -59,4 +59,14 @@ filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transpare
 
 ```
 .test{color:red;filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src="images/transparent-border.png",sizingMethod="scale")progid:DXImageTransform.Microsoft.AlphaImageLoader(src="test.png",sizingMethod="test")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.test {
+    color:red;
+    filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale')
+           progid:DXImageTransform.Microsoft.AlphaImageLoader(src='test.png',sizingMethod='test')
+}
 ```

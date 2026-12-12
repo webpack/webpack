@@ -56,11 +56,13 @@ Program[0,262] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-fs.readdirSync(suiteLoc).forEach(function(testName) {
-(skip ? it.skip : it)(testName, buildTest(binName, testName, opts), 2e6);
-});
+fs.readdirSync(suiteLoc).forEach(
+  function(testName) {
+    (skip ? it.skip : it)(testName, buildTest(binName, testName, opts), 2e6);
+  }
+);
 {
-(skip ? it.skip : it)(testName, buildTest(binName, testName, opts), 2e6);
+  (skip ? it.skip : it)(testName, buildTest(binName, testName, opts), 2e6);
 }
 ```
 
@@ -68,4 +70,25 @@ fs.readdirSync(suiteLoc).forEach(function(testName) {
 
 ```
 fs.readdirSync(suiteLoc).forEach(function(testName){(skip?it.skip:it)(testName,buildTest(binName,testName,opts),2e6)});{(skip?it.skip:it)(testName,buildTest(binName,testName,opts),2e6)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+fs.readdirSync(suiteLoc).forEach(function (testName) {
+  (skip ? it.skip : it)(
+    testName,
+    buildTest(binName, testName, opts),
+    2_000_000,
+  );
+});
+
+{
+  (skip ? it.skip : it)(
+    testName,
+    buildTest(binName, testName, opts),
+    2_000_000,
+  );
+}
+
 ```

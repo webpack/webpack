@@ -23,7 +23,7 @@ Stylesheet[0,32]
 
 ```
 a {
-animation: blue 2s linear;
+  animation: blue 2s linear;
 }
 ```
 
@@ -31,4 +31,10 @@ animation: blue 2s linear;
 
 ```
 a{animation:blue 2s linear}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: blue 2s linear; }
 ```

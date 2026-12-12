@@ -24,10 +24,10 @@ Program[0,59] sourceType="module"
 
 ```
 class A {
-[constructor];
+  [constructor];
 }
 class B {
-["constructor"];
+  ["constructor"];
 }
 ```
 
@@ -35,4 +35,17 @@ class B {
 
 ```
 class A{[constructor]}class B{["constructor"]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  [constructor]
+}
+
+class B {
+  ["constructor"]
+}
+
 ```

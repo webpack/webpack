@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 a {
-DISPLAY: GRID;
+  DISPLAY: GRID;
 }
 ```
 
@@ -26,4 +26,10 @@ DISPLAY: GRID;
 
 ```
 a{display:grid}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{DISPLAY:GRID}
 ```

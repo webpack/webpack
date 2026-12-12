@@ -22,13 +22,25 @@ Program[0,104] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-someFunctionCallWithBigArgumentsAndACallback(thisArgumentIsQuiteLong, function(cool) {
-return cool;
-});
+someFunctionCallWithBigArgumentsAndACallback(
+  thisArgumentIsQuiteLong,
+  function(cool) {
+    return cool;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 someFunctionCallWithBigArgumentsAndACallback(thisArgumentIsQuiteLong,function(cool){return cool});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+someFunctionCallWithBigArgumentsAndACallback(thisArgumentIsQuiteLong, function(cool) {
+  return cool
+})
+
 ```

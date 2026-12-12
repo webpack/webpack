@@ -7,7 +7,7 @@ attr[3,4|-1,-1] attr[5,10|11,12] open[0,13|1,2] attr[16,21|23,24|22,23|24,25]" o
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,53]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -32,12 +32,18 @@ warning[0,13]:expected-doctype-but-got-start-tag warning[13,26]:unexpected-start
 ## prints {"mode":"beautify"}: code
 
 ```
-<a a style=%></a><a style=";"></a><a style='a'a></a><a
-style=';'></a>
+<a a style=%></a><a style=";"></a><a style='a'a></a><a style=';'></a>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <a a style=%></a><a style=;></a><a style=a a></a><a style=;></a>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<a a style=%><a style=";"><a style='a'a><a
+style=';'>
 ```

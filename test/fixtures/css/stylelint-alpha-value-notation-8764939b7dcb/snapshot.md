@@ -25,7 +25,7 @@ error[33,33]:eof-in-qualified-rule
 
 ```
 a {
-shape-image-threshold: 50%;
+  shape-image-threshold: 50%;
 }
 ```
 
@@ -33,4 +33,10 @@ shape-image-threshold: 50%;
 
 ```
 a{shape-image-threshold:.5}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { shape-image-threshold: 50% };
 ```

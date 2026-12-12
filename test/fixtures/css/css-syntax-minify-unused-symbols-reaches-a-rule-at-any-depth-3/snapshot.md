@@ -22,13 +22,19 @@ Stylesheet[0,30]
 
 ```
 @media print {
-.gone {
-color: red;
-}
+  .gone {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@media print{.gone{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media print{.gone{color:red}}

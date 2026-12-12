@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-no-background: sure;
+  no-background: sure;
 }
 ```
 
@@ -27,4 +27,10 @@ no-background: sure;
 
 ```
 a{no-background:sure}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { no-background: sure; }
 ```

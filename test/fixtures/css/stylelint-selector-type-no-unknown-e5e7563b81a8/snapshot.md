@@ -24,6 +24,16 @@ Stylesheet[58,205]
 ## prints {"mode":"beautify"}: code
 
 ```
-unknown, unknown, unknown {
-}
+unknown, unknown, unknown {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-type-no-unknown */
+unknown, /* stylelint-disable-next-line selector-type-no-unknown */
+unknown,
+/* stylelint-disable-next-line selector-type-no-unknown */
+unknown
+{}
 ```

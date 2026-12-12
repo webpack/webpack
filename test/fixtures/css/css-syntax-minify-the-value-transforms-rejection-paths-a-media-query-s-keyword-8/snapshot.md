@@ -25,13 +25,19 @@ Stylesheet[0,39]
 
 ```
 @media all and/**/(hover) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@media all and/**/(hover){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media all and/**/(hover){a{color:red}}

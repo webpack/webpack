@@ -20,12 +20,18 @@ Stylesheet[0,38]
 
 ```
 a {
-align-items: left;
-justify-items: left;
+  align-items: left;
+  justify-items: left;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{align-items:left;justify-items:left}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{align-items:left;justify-items:left}

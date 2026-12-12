@@ -20,11 +20,20 @@ Program[0,29] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var a = {break: 2};
+var a = { break: 2 };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 var a={break:2};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = {
+  br\u{65}ak: 2
+};
+
 ```

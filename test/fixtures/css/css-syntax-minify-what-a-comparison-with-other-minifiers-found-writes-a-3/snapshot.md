@@ -19,11 +19,17 @@ Stylesheet[0,29]
 
 ```
 a {
-transform: translate(-16px);
+  transform: translate(-16px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:translate(-16px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:translate(-16px)}

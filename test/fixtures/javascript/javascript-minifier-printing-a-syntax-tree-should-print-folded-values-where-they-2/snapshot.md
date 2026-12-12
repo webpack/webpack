@@ -42,8 +42,8 @@ Program[0,92] sourceType="module"
 
 ```
 function f(alpha, beta) {
-var delta = alpha + beta;
-g(delta, delta * 7, 6, 5, 4, 3, 2, 1);
+  var delta = alpha + beta;
+  g(delta, delta * 7, 6, 5, 4, 3, 2, 1);
 }
 g(f);
 ```
@@ -58,4 +58,10 @@ function f(alpha,beta){var delta=alpha+beta;g(delta,delta*7,6,5,4,3,2,1)}g(f);
 
 ```
 g(function(a,t){var e=a+t;g(e,e*7,6,5,4,3,2,1)});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(alpha,beta){var \u0064elta=alpha+beta;g(\u0064elta,\u0064elta*7,6,5,4,3,2,1)}g(f)
 ```

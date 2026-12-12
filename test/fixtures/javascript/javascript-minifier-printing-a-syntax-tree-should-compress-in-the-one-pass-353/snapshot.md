@@ -27,8 +27,8 @@ Program[0,30] sourceType="module"
 
 ```
 function f() {
-[ 1, 2 ].join();
-g();
+  [1, 2].join();
+  g();
 }
 ```
 
@@ -42,4 +42,10 @@ function f(){[1,2].join();g()}
 
 ```
 function f(){g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){[1,2].join();g()}
 ```

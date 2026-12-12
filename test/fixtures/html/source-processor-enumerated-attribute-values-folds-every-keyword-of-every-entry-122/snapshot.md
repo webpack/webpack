@@ -7,7 +7,7 @@ attr[8,19|21,54|20,21|54,55]" open[0,56|1,7] end=56
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,56]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[0,56]:expected-doctype-but-got-start-tag warning[56,56]:expected-closing
 
 ```
 <button formenctype=application/x-www-form-urlencoded></button>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<button formenctype="application/x-www-form-urlencoded">
 ```

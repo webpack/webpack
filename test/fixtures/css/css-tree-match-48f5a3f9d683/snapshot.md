@@ -19,7 +19,7 @@ Stylesheet[0,12]
 
 ```
 a {
-p: atan(1);
+  p: atan(1);
 }
 ```
 
@@ -27,4 +27,10 @@ p: atan(1);
 
 ```
 a{p:45deg}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:atan(1)}
 ```

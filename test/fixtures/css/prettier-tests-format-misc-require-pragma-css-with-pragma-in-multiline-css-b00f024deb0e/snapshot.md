@@ -20,7 +20,7 @@ Stylesheet[55,89]
 
 ```
 .class {
-display: none;
+  display: none;
 }
 ```
 
@@ -28,4 +28,19 @@ display: none;
 
 ```
 .class{display:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/**
+ * MIT LICENSE
+ * 
+ * bla bla bla
+ *
+ * @format
+ */
+
+.class {    display: none;    }
+
 ```

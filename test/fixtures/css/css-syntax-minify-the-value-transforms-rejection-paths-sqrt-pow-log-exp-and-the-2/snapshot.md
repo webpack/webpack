@@ -19,7 +19,7 @@ Stylesheet[0,12]
 
 ```
 a {
-x: acos(0);
+  x: acos(0);
 }
 ```
 
@@ -27,4 +27,10 @@ x: acos(0);
 
 ```
 a{x:90deg}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:acos(0)}
 ```

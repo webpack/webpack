@@ -21,7 +21,7 @@ Stylesheet[0,34]
 
 ```
 :nth-last-of-type(2n+1) {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 :nth-last-of-type(odd){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-last-of-type(2n+1){color:red}
 ```

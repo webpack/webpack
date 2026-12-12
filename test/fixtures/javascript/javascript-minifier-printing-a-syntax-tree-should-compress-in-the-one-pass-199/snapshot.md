@@ -24,7 +24,7 @@ Program[0,49] sourceType="module"
 
 ```
 function f(a) {
-if (a) return false; else return true;
+  if (a) return false; else return true;
 }
 ```
 
@@ -38,4 +38,10 @@ function f(a){if(a)return false;else return true}
 
 ```
 function f(e){return!e}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a)return false;else return true}
 ```

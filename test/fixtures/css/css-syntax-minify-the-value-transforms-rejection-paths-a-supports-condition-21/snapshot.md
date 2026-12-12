@@ -29,9 +29,9 @@ Stylesheet[0,58]
 
 ```
 @supports (display:grid)and/**/(gap:1px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -39,4 +39,10 @@ color: red;
 
 ```
 @supports(display:grid)and/**/(gap:1px){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid)/**/and/**/(gap:1px){a{color:red}}
 ```

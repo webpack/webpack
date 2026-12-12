@@ -18,7 +18,7 @@ Stylesheet[0,7]
 
 ```
 A {
-TOP: A;
+  TOP: A;
 }
 ```
 
@@ -32,4 +32,10 @@ A{top:A}
 
 ```
 A{top:A}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+A{TOP:A
 ```

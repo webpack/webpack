@@ -28,10 +28,9 @@ Stylesheet[0,34]
 
 ```
 .foo {
-@scope (.bar) {
-.baz {
-}
-}
+  @scope (.bar) {
+    .baz {}
+  }
 }
 ```
 
@@ -39,4 +38,10 @@ Stylesheet[0,34]
 
 ```
 .foo{@scope(.bar){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { @scope (.bar) { .baz {} } }
 ```

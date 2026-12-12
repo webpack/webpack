@@ -26,7 +26,7 @@ Stylesheet[0,39]
 
 ```
 a {
-width: round(nearest, 10px, 1px);
+  width: round(nearest, 10px, 1px);
 }
 ```
 
@@ -34,4 +34,10 @@ width: round(nearest, 10px, 1px);
 
 ```
 a{width:round(nearest,10px,1px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: round(nearest, 10px, 1px); }
 ```

@@ -27,9 +27,13 @@ Program[0,59] sourceType="module"
 
 ```
 "use strict";
-({get a() {
-return 1;
-}});
+(
+  {
+    get a() {
+      return 1;
+    }
+  }
+);
 function b() {}
 ```
 
@@ -37,4 +41,11 @@ function b() {}
 
 ```
 "use strict";({get a(){return 1}});function b(){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict"; ({ get a() { return 1; } }); function b() {}
+
 ```

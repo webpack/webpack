@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 a {
-offset-anchor: top left;
+  offset-anchor: top left;
 }
 ```
 
@@ -29,4 +29,10 @@ offset-anchor: top left;
 
 ```
 a{offset-anchor:0%0%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { offset-anchor: top left; }
 ```

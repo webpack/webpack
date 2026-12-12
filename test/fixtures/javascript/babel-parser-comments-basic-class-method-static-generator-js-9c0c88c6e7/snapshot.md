@@ -20,13 +20,23 @@ Program[0,112] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-static * f() {}
-});
+(
+  class {
+    static * f() {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (class{static*f(){}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(class /* 1 */ { /* 2 */ static /* 3 */ * /* 4 */ f /* 5 */ (/* 6 */) /* 7 */ { /* 8 */ } /* 9 */ } /* 10 */);
+
+
 ```

@@ -24,8 +24,8 @@ Stylesheet[0,44]
 
 ```
 a {
---foo: #f00;
-border: solid var(--foo);
+  --foo: #f00;
+  border: solid var(--foo);
 }
 ```
 
@@ -33,4 +33,10 @@ border: solid var(--foo);
 
 ```
 a{--foo:#f00;border:solid var(--foo)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: #f00; border: solid var(--foo); }
 ```

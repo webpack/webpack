@@ -573,102 +573,180 @@ Program[0,3198] sourceType="module"
 
 ```
 "use strict";
-var show = function(value) {
-if (typeof value === "function") return "[function]";
-try {
-return String(JSON.stringify(value, function(key, one) {
-return typeof one === "bigint" ? one + "n" : typeof one === "function" ? "[function]" : typeof one === "number" && (one !== one || one === Infinity || one === -Infinity || one === 0 && 1 / one === -Infinity) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
-}));
-} catch (error) {
-return String(value);
-}
-};
-var it = function(title, body) {
-console.log("it", title);
-try {
-body(function() {});
-} catch (error) {
-console.log("throws", error && error.name);
-}
-};
-var expect = function(value) {
-var matchers = new Proxy({}, {get: function(target, name) {
-if (name === "not" || name === "resolves" || name === "rejects") return matchers;
-return function() {
-if (/Snapshot$/.test(name)) return;
-if (/^toThrow/.test(name) && typeof value === "function") {
-try {
-console.log(name, "returns", show(value()));
-} catch (error) {
-console.log(name, "throws", error && error.name);
-}
-return;
-}
-console.log(name, show(value));
-};
-}});
-return matchers;
-};
-it("should preserve direct and computed regular expression property writes", () => {
-expect(() => {
-/a/.source = "b";
-}).toThrow(TypeError);
-expect(() => {
-/a/["source"] = "b";
-}).toThrow(TypeError);
-expect(() => {
-for (/a/.source of [ "b" ]) {
-throw new Error("unreachable");
-}
-}).toThrow(TypeError);
-});
-it("should preserve regular expression properties in assignment patterns", () => {
-expect(() => {
-({answer: /a/.source} = {answer: "b"});
-}).toThrow(TypeError);
-expect(() => {
-[/a/.source] = [ "b" ];
-}).toThrow(TypeError);
-});
-it("should preserve computed regular expression properties in patterns", () => {
-expect(() => {
-({answer: /a/["source"]} = {answer: "b"});
-}).toThrow(TypeError);
-});
-it("should preserve regular expression properties in rest targets", () => {
-expect(() => {
-[.../a/.source] = [ "b" ];
-}).toThrow(TypeError);
-expect(() => {
-({.../a/.source} = {answer: "b"});
-}).toThrow(TypeError);
-});
-it("should preserve regular expression properties in defaulted targets", () => {
-expect(() => {
-[/a/.source = "b"] = [];
-}).toThrow(TypeError);
-expect(() => {
-({answer: /a/.source = "b"} = {});
-}).toThrow(TypeError);
-});
-it("should preserve regular expression properties in nested loop targets", () => {
-expect(() => {
-for ({answer: [.../a/.source]} of [ {answer: [ "b" ]} ]) {
-throw new Error("unreachable");
-}
-}).toThrow(TypeError);
-});
-it("should still read regular expression properties in keys and defaults", () => {
-let value;
-({[/a/.source]: value = /b/.source} = {});
-expect(value).toBe("b");
-({[/a/.source]: value} = {a: "c"});
-expect(value).toBe("c");
-});
-it("should still read regular expression properties in spread expressions", () => {
-expect([ .../ab/.source ]).toEqual([ "a", "b" ]);
-expect({.../ab/.source}).toEqual({0: "a", 1: "b"});
-});
+var show =
+  function(value) {
+    if (typeof value === "function") return "[function]";
+    try {
+      return String(
+        JSON.stringify(
+          value,
+          function(key, one) {
+            return typeof one === "bigint" ? one + "n" : typeof one ===
+              "function" ? "[function]" : typeof one === "number" &&
+              (
+                  one !== one || one === Infinity ||
+                  one === -Infinity || one === 0 && 1 / one === -Infinity
+                ) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
+          }
+        )
+      );
+    } catch (error) {
+      return String(value);
+    }
+  };
+var it =
+  function(title, body) {
+    console.log("it", title);
+    try {
+      body(function() {});
+    } catch (error) {
+      console.log("throws", error && error.name);
+    }
+  };
+var expect =
+  function(value) {
+    var matchers =
+      new Proxy(
+        {},
+        {
+          get: function(target, name) {
+            if (
+              name === "not" || name === "resolves" || name === "rejects"
+            ) return matchers;
+            return function() {
+              if (/Snapshot$/.test(name)) return;
+              if (/^toThrow/.test(name) && typeof value === "function") {
+                try {
+                  console.log(name, "returns", show(value()));
+                } catch (error) {
+                  console.log(name, "throws", error && error.name);
+                }
+                return;
+              }
+              console.log(name, show(value));
+            };
+          }
+        }
+      );
+    return matchers;
+  };
+it(
+  "should preserve direct and computed regular expression property writes",
+  () => {
+    expect(
+      () => {
+        /a/.source = "b";
+      }
+    )
+      .toThrow(TypeError);
+    expect(
+      () => {
+        /a/["source"] = "b";
+      }
+    )
+      .toThrow(TypeError);
+    expect(
+      () => {
+        for (/a/.source of ["b"]) {
+          throw new Error("unreachable");
+        }
+      }
+    )
+      .toThrow(TypeError);
+  }
+);
+it(
+  "should preserve regular expression properties in assignment patterns",
+  () => {
+    expect(
+      () => {
+        ({ answer: /a/.source } = { answer: "b" });
+      }
+    )
+      .toThrow(TypeError);
+    expect(
+      () => {
+        [/a/.source] = ["b"];
+      }
+    )
+      .toThrow(TypeError);
+  }
+);
+it(
+  "should preserve computed regular expression properties in patterns",
+  () => {
+    expect(
+      () => {
+        ({ answer: /a/["source"] } = { answer: "b" });
+      }
+    )
+      .toThrow(TypeError);
+  }
+);
+it(
+  "should preserve regular expression properties in rest targets",
+  () => {
+    expect(
+      () => {
+        [.../a/.source] = ["b"];
+      }
+    )
+      .toThrow(TypeError);
+    expect(
+      () => {
+        ({ .../a/.source } = { answer: "b" });
+      }
+    )
+      .toThrow(TypeError);
+  }
+);
+it(
+  "should preserve regular expression properties in defaulted targets",
+  () => {
+    expect(
+      () => {
+        [/a/.source = "b"] = [];
+      }
+    )
+      .toThrow(TypeError);
+    expect(
+      () => {
+        ({ answer: /a/.source = "b" } = {});
+      }
+    )
+      .toThrow(TypeError);
+  }
+);
+it(
+  "should preserve regular expression properties in nested loop targets",
+  () => {
+    expect(
+      () => {
+        for ({ answer: [.../a/.source] } of [{ answer: ["b"] }]) {
+          throw new Error("unreachable");
+        }
+      }
+    )
+      .toThrow(TypeError);
+  }
+);
+it(
+  "should still read regular expression properties in keys and defaults",
+  () => {
+    let value;
+    ({ [/a/.source]: value = /b/.source } = {});
+    expect(value).toBe("b");
+    ({ [/a/.source]: value } = { a: "c" });
+    expect(value).toBe("c");
+  }
+);
+it(
+  "should still read regular expression properties in spread expressions",
+  () => {
+    expect([.../ab/.source]).toEqual(["a", "b"]);
+    expect({ .../ab/.source }).toEqual({ 0: "a", 1: "b" });
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -681,4 +759,121 @@ expect({.../ab/.source}).toEqual({0: "a", 1: "b"});
 
 ```
 "use strict";var show=function(e){if("function"==typeof e)return"[function]";try{return String(JSON.stringify(e,function(e,r){return"bigint"==typeof r?r+"n":"function"==typeof r?"[function]":"number"==typeof r&&(r!=r||r===1/0||r===-1/0||r===0&&1/r==-1/0)?(r===0?"-0":String(r))+" (number)":r}))}catch(r){return String(e)}},it=function(e,r){console.log("it",e);try{r(function(){})}catch(e){console.log("throws",e&&e.name)}},expect=function(e){var r=new Proxy({},{get:function(o,t){return t==="not"||t==="resolves"||t==="rejects"?r:function(){if(!/Snapshot$/.test(t)){if(/^toThrow/.test(t)&&"function"==typeof e){try{console.log(t,"returns",show(e()))}catch(e){console.log(t,"throws",e&&e.name)}return}console.log(t,show(e))}}}});return r};it("should preserve direct and computed regular expression property writes",()=>{expect(()=>{/a/.source="b"}).toThrow(TypeError),expect(()=>{/a/.source="b"}).toThrow(TypeError),expect(()=>{for(/a/.source of["b"])throw Error("unreachable")}).toThrow(TypeError)}),it("should preserve regular expression properties in assignment patterns",()=>{expect(()=>{({answer:/a/.source}={answer:"b"})}).toThrow(TypeError),expect(()=>{[/a/.source]=["b"]}).toThrow(TypeError)}),it("should preserve computed regular expression properties in patterns",()=>{expect(()=>{({answer:/a/.source}={answer:"b"})}).toThrow(TypeError)}),it("should preserve regular expression properties in rest targets",()=>{expect(()=>{[.../a/.source]=["b"]}).toThrow(TypeError),expect(()=>{({.../a/.source}={answer:"b"})}).toThrow(TypeError)}),it("should preserve regular expression properties in defaulted targets",()=>{expect(()=>{[/a/.source="b"]=[]}).toThrow(TypeError),expect(()=>{({answer:/a/.source="b"}={})}).toThrow(TypeError)}),it("should preserve regular expression properties in nested loop targets",()=>{expect(()=>{for({answer:[.../a/.source]}of[{answer:["b"]}])throw Error("unreachable")}).toThrow(TypeError)}),it("should still read regular expression properties in keys and defaults",()=>{let e;({a:e="b"}={}),expect(e).toBe("b"),({a:e}={a:"c"}),expect(e).toBe("c")}),it("should still read regular expression properties in spread expressions",()=>{expect([..."ab"]).toEqual(["a","b"]),expect({..."ab"}).toEqual({0:"a",1:"b"})});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";
+
+// The config case's `it` and `expect`, logging what each assertion reads,
+// so a print that changes a value or a throw runs otherwise.
+var show = function (value) {
+	if (typeof value === "function") return "[function]";
+	try {
+		return String(JSON.stringify(value, function (key, one) {
+			return typeof one === "bigint" ? one + "n" : typeof one === "function" ? "[function]" : typeof one === "number" && (one !== one || one === Infinity || one === -Infinity || (one === 0 && 1 / one === -Infinity)) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
+		}));
+	} catch (error) {
+		return String(value);
+	}
+};
+var it = function (title, body) {
+	console.log("it", title);
+	try {
+		body(function () {});
+	} catch (error) {
+		console.log("throws", error && error.name);
+	}
+};
+var expect = function (value) {
+	var matchers = new Proxy({}, {
+		get: function (target, name) {
+			if (name === "not" || name === "resolves" || name === "rejects") return matchers;
+			return function () {
+				if (/Snapshot$/.test(name)) return;
+				if (/^toThrow/.test(name) && typeof value === "function") {
+					try {
+						console.log(name, "returns", show(value()));
+					} catch (error) {
+						console.log(name, "throws", error && error.name);
+					}
+					return;
+				}
+				console.log(name, show(value));
+			};
+		}
+	});
+	return matchers;
+};
+
+
+it("should preserve direct and computed regular expression property writes", () => {
+	expect(() => {
+		/a/.source = "b";
+	}).toThrow(TypeError);
+	expect(() => {
+		/a/["source"] = "b";
+	}).toThrow(TypeError);
+	expect(() => {
+		for (/a/.source of ["b"]) {
+			throw new Error("unreachable");
+		}
+	}).toThrow(TypeError);
+});
+
+it("should preserve regular expression properties in assignment patterns", () => {
+	expect(() => {
+		({ answer: /a/.source } = { answer: "b" });
+	}).toThrow(TypeError);
+	expect(() => {
+		[/a/.source] = ["b"];
+	}).toThrow(TypeError);
+});
+
+it("should preserve computed regular expression properties in patterns", () => {
+	expect(() => {
+		({ answer: /a/["source"] } = { answer: "b" });
+	}).toThrow(TypeError);
+});
+
+it("should preserve regular expression properties in rest targets", () => {
+	expect(() => {
+		[.../a/.source] = ["b"];
+	}).toThrow(TypeError);
+	expect(() => {
+		({ .../a/.source } = { answer: "b" });
+	}).toThrow(TypeError);
+});
+
+it("should preserve regular expression properties in defaulted targets", () => {
+	expect(() => {
+		[/a/.source = "b"] = [];
+	}).toThrow(TypeError);
+	expect(() => {
+		({ answer: /a/.source = "b" } = {});
+	}).toThrow(TypeError);
+});
+
+it("should preserve regular expression properties in nested loop targets", () => {
+	expect(() => {
+		for ({ answer: [.../a/.source] } of [{ answer: ["b"] }]) {
+			throw new Error("unreachable");
+		}
+	}).toThrow(TypeError);
+});
+
+it("should still read regular expression properties in keys and defaults", () => {
+	let value;
+	({ [/a/.source]: value = /b/.source } = {});
+	expect(value).toBe("b");
+	({ [/a/.source]: value } = { a: "c" });
+	expect(value).toBe("c");
+});
+
+it("should still read regular expression properties in spread expressions", () => {
+	expect([.../ab/.source]).toEqual(["a", "b"]);
+	expect({ .../ab/.source }).toEqual({ 0: "a", 1: "b" });
+});
+
 ```

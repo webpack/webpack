@@ -52,7 +52,7 @@ Program[0,112] sourceType="module"
 ```
 var b = 0;
 function f() {
-return false;
+  return false;
 }
 f() || ((b = 1) || 0);
 f() || (b = 2, b = 3) && 1;
@@ -69,4 +69,17 @@ var b=0;function f(){return false}f()||((b=1)||0);f()||(b=2,b=3)&&1;console.log(
 
 ```
 var b=0;function f(){return!1}f()||(b=1),f()||(b=2,b=3),console.log(b);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var b = 0;
+function f() {
+	return false;
+}
+f() || ((b = 1) || 0);
+f() || ((b = 2, b = 3) && 1);
+console.log(b);
+
 ```

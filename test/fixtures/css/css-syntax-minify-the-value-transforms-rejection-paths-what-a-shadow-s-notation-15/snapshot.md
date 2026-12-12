@@ -28,11 +28,17 @@ Stylesheet[0,27]
 
 ```
 a {
-box-shadow: 0 0 0 0 0 red;
+  box-shadow: 0 0 0 0 0 red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{box-shadow:0 0 0 0 0 red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{box-shadow:0 0 0 0 0 red}

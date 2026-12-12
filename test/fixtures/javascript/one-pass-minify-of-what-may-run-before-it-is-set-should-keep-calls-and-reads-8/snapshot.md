@@ -29,11 +29,11 @@ Program[0,56] sourceType="module"
 
 ```
 function f() {
-const x = 2;
-function g() {
-return x;
-}
-return g();
+  const x = 2;
+  function g() {
+    return x;
+  }
+  return g();
 }
 ```
 
@@ -47,4 +47,10 @@ function f(){const x=2;function g(){return x}return g()}
 
 ```
 function f(){return 2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){const x=2;function g(){return x}return g()}
 ```

@@ -7,7 +7,7 @@ warning[25,26]:missing-quote-before-doctype-system-identifier doctype[0,27|10,14
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,27]
   childNodes[0]: Doctype[0,27] name="html" publicId[23,24]
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

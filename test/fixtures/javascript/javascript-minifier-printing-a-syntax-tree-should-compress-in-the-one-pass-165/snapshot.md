@@ -27,8 +27,8 @@ Program[0,34] sourceType="module"
 
 ```
 function f(a) {
-var b = !a;
-return b.x;
+  var b = !a;
+  return b.x;
 }
 ```
 
@@ -42,4 +42,10 @@ function f(a){var b=!a;return b.x}
 
 ```
 function f(a){return(!a).x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){var b=!a;return b.x}
 ```

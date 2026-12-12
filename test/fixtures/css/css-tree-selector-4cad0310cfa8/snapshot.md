@@ -24,7 +24,7 @@ Stylesheet[0,22]
 
 ```
 :HaS(.a,.b) {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,4 +32,10 @@ color: red;
 
 ```
 :has(.a,.b){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:HaS(.a,.b){color:red}
 ```

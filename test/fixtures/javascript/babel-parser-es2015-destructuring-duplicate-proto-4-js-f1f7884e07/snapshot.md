@@ -26,11 +26,18 @@ Program[0,54] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({__proto__: x, __proto__: y, __proto__: z}) => {};
+({ __proto__: x, __proto__: y, __proto__: z }) => {};
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({__proto__:x,__proto__:y,__proto__:z})=>{};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({ __proto__: x, __proto__: y, __proto__: z }) => {};
+
 ```

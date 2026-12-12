@@ -20,7 +20,7 @@ Stylesheet[0,16]
 
 ```
 a {
---x: 1px 2px;
+  --x: 1px 2px;
 }
 ```
 
@@ -28,4 +28,10 @@ a {
 
 ```
 a{--x:1px 2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x: 1px 2px }
 ```

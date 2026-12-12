@@ -33,9 +33,9 @@ Stylesheet[0,62]
 
 ```
 @scope (.card) {
-.a {
-transform: translate3d(1px,0,calc(0% + 2px));
-}
+  .a {
+    transform: translate3d(1px,0,calc(0% + 2px));
+  }
 }
 ```
 
@@ -46,6 +46,12 @@ transform: translate3d(1px,0,calc(0% + 2px));
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@scope(.card){.a{transform:translate3d(1px,0,calc(0% + 2px))}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @scope(.card){.a{transform:translate3d(1px,0,calc(0% + 2px))}}

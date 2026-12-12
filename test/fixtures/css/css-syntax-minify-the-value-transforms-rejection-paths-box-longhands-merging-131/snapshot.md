@@ -20,8 +20,8 @@ Stylesheet[0,34]
 
 ```
 a {
-overflow: hidden;
-overflow-x: clip;
+  overflow: hidden;
+  overflow-x: clip;
 }
 ```
 
@@ -32,6 +32,12 @@ a{overflow:hidden;overflow-x:clip}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 89"]}}: code
+
+```
+a{overflow:hidden;overflow-x:clip}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{overflow:hidden;overflow-x:clip}

@@ -43,19 +43,19 @@ Stylesheet[0,76]
 
 ```
 @media x {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }.b {
-top: 0;
+  top: 0;
 }@media x {
-.c {
-top: 1px;
-}
+  .c {
+    top: 1px;
+  }
 }@media x {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 
@@ -63,4 +63,10 @@ color: red;
 
 ```
 .b{top:0}@media x{.c{top:1px}.a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media x{.a{color:red}}.b{top:0}@media x{.c{top:1px}}@media x{.a{color:red}}
 ```

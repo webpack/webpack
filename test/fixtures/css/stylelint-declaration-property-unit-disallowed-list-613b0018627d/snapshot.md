@@ -21,7 +21,7 @@ Stylesheet[0,24]
 
 ```
 a {
-animation: foo 3s;
+  animation: foo 3s;
 }
 ```
 
@@ -29,4 +29,10 @@ animation: foo 3s;
 
 ```
 a{animation:foo 3s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: foo 3s; }
 ```

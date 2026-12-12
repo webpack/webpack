@@ -27,12 +27,12 @@ Stylesheet[0,47]
 
 ```
 @media print {
-.gone {
-color: red;
-}
-.kept {
-color: blue;
-}
+  .gone {
+    color: red;
+  }
+  .kept {
+    color: blue;
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ color: blue;
 
 ```
 @media print{.kept{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{.gone{color:red}.kept{color:blue}}
 ```

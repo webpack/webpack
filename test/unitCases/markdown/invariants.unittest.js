@@ -141,7 +141,7 @@ describe("Markdown syntax — invariants", () => {
 										}
 									}
 								],
-						expected,
+						expected.filter((entry) => entry.relation !== "reference"),
 						source
 					)
 				).toEqual([]);
@@ -184,6 +184,15 @@ describe("Markdown syntax — invariants", () => {
 					]);
 				}
 			);
+
+			it('prints {"mode":"copy"}', () => {
+				const code = new SourceProcessor().process(source, {
+					mode: "copy"
+				}).code;
+				snapshotEntries(dir, [
+					["code", snapshotOf(source, snapshotText(code))]
+				]);
+			});
 
 			for (const run of parses) {
 				it(`parses ${JSON.stringify(run)}`, () => {

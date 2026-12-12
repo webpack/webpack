@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] attr[21,25|26,28] open[15,29|16,20] open[29,35|3
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,434]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[15,434] name="html" name[16,20] content[29,427] startTag[15,29] endTag[427,434]
     attributes: Attribute[21,28] name="lang" value="en" name[21,25] value[26,28]
@@ -86,4 +86,10 @@ Document[0,0]
 
 ```
 <!doctype html><html lang=en><head><meta charset=utf-8><title>t</title></head><body><div class="a b c" data-z=1 hidden id=n1><span class=x>t</span></div><div class="a b c" data-z=1 hidden id=n2><span class=x>t</span></div><div class="a b c" data-z=1 hidden id=n3><span class=x>t</span></div><svg viewBox="0 0 1 1"><rect zz=1 aa=2 /></svg><table><tr><td colspan=2>c</table><a href=/x ping="/p1 /p2">l</a></body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><html lang=en><head><meta charset=utf-8><title>t</title></head><body><div class="c b a" data-z="1" id="n1" hidden><span class=x>t</span></div><div id="n2" hidden class="a c b" data-z="1"><span class=x>t</span></div><div data-z="1" class="b c a" hidden id="n3"><span class=x>t</span></div><svg viewBox="0 0 1 1"><rect zz="1" aa="2"/></svg><table><tr><td colspan=2>c</table><a href="/x" ping="/p1 /p2">l</a></body></html>
 ```

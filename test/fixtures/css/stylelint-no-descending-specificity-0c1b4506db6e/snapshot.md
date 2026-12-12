@@ -29,9 +29,9 @@ Stylesheet[0,49]
 
 ```
 a:hover {
-color: red;
+  color: red;
 }a::before {
-color: red;
+  color: red;
 }
 ```
 
@@ -39,4 +39,10 @@ color: red;
 
 ```
 a:before,a:hover{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover { color: red; } a::before { color: red; }
 ```

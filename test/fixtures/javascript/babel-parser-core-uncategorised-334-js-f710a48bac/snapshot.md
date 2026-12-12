@@ -25,3 +25,9 @@ Program[0,7] sourceType="module"
 ```
 1/2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(1) / 2
+```

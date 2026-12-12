@@ -18,7 +18,7 @@ Stylesheet[0,37]
 
 ```
 @viewport {
-orientation: landscape;
+  orientation: landscape;
 }
 ```
 
@@ -26,4 +26,10 @@ orientation: landscape;
 
 ```
 @viewport{orientation:landscape}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@viewport { orientation: landscape; }
 ```

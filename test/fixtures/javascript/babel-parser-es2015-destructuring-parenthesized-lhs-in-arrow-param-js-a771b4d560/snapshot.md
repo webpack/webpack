@@ -27,13 +27,23 @@ Program[0,41] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(a = function(a) {
-[a] = [ 0 ];
-}) => {};
+(
+  a =
+    function(a) {
+      [a] = [0];
+    }
+) => {};
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (a=function(a){[a]=[0]})=>{};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(a = function (a) { [(a)] = [0] }) => {}
+
 ```

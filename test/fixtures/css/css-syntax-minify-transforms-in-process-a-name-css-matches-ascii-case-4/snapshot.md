@@ -22,11 +22,17 @@ Stylesheet[0,32]
 
 ```
 a {
-font-family: Other Face,MyFont;
+  font-family: Other Face,MyFont;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-family:Other Face,MyFont}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-family:Other Face,MyFont}

@@ -28,7 +28,7 @@ Stylesheet[0,38]
 
 ```
 a {
-height: min(calc(1px + 1), 2px);
+  height: min(calc(1px + 1), 2px);
 }
 ```
 
@@ -36,4 +36,10 @@ height: min(calc(1px + 1), 2px);
 
 ```
 a{height:min(calc(1px + 1),2px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: min(calc(1px + 1), 2px); }
 ```

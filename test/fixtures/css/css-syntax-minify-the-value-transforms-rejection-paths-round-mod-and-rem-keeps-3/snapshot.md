@@ -28,11 +28,17 @@ Stylesheet[0,41]
 
 ```
 a {
-x: round(down,round(down,10cm,3cm),1cm);
+  x: round(down,round(down,10cm,3cm),1cm);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:round(down,round(down,10cm,3cm),1cm)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:round(down,round(down,10cm,3cm),1cm)}

@@ -21,11 +21,17 @@ Stylesheet[0,29]
 
 ```
 a {
-min-width: var(--x,initial);
+  min-width: var(--x,initial);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{min-width:var(--x,initial)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{min-width:var(--x,initial)}

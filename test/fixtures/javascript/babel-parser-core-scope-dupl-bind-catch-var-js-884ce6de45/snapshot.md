@@ -22,7 +22,7 @@ Program[0,35] sourceType="module"
 
 ```
 try {} catch (foo) {
-var foo;
+  var foo;
 }
 ```
 
@@ -30,4 +30,14 @@ var foo;
 
 ```
 try{}catch(foo){var foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try {
+} catch (foo) {
+  var foo;
+}
+
 ```

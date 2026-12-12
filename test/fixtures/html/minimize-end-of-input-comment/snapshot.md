@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] open[21,27|22,26] open[27,30|2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,91]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[15,91] name="html" name[16,20] content[21,91] startTag[15,21]
     childNodes[0]: Element[0,0] name="head"
@@ -33,4 +33,10 @@ error[91,91]:eof-in-comment
 
 ```
 <!doctype html><body><p>a conditional comment the input ends inside<!--[if IE 8]><p>x--></body>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><html><body><p>a conditional comment the input ends inside<!--[if IE 8]><p>x
 ```

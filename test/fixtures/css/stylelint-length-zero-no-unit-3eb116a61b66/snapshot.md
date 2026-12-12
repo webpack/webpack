@@ -57,7 +57,7 @@ Stylesheet[0,128]
 
 ```
 a {
-box-shadow: -0.25rem 0rem 0rem rgba(0, 0, 0, 0), inset -0.25rem 0rem 0rem rgba(0, 0, 0, 0);
+  box-shadow: -0.25rem 0rem 0rem rgba(0, 0, 0, 0), inset -0.25rem 0rem 0rem rgba(0, 0, 0, 0);
 }
 ```
 
@@ -65,4 +65,13 @@ box-shadow: -0.25rem 0rem 0rem rgba(0, 0, 0, 0), inset -0.25rem 0rem 0rem rgba(0
 
 ```
 a{box-shadow:-.25rem 0#0000,inset -.25rem 0#0000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	box-shadow: -0.25rem 0rem 0rem rgba(0, 0, 0, 0), /* comment */
+		inset -0.25rem 0rem 0rem rgba(0, 0, 0, 0); /* comment */
+}
 ```

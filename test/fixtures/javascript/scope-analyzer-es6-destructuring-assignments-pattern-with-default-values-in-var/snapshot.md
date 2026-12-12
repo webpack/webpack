@@ -28,13 +28,25 @@ Program[0,72] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-for (var [a, b, c = d] in array) ;
-})();
+(
+  function() {
+    for (var [a, b, c = d] in array) ;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){for(var[a,b,c=d]in array);})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function () {
+					for (var [a, b, c = d] in array);
+				}());
+			
 ```

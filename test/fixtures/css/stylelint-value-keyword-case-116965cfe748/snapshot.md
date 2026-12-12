@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-font-family: MONOSPACE;
+  font-family: MONOSPACE;
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: MONOSPACE;
 
 ```
 a{font-family:MONOSPACE}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: MONOSPACE; }
 ```

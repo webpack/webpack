@@ -22,7 +22,7 @@ Program[0,33] sourceType="module"
 
 ```
 export class C {
-#a() {}
+  #a() {}
 }
 ```
 
@@ -33,6 +33,12 @@ export class C{#a(){}}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
+
+```
+export class C{/*! keep */#a(){}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 export class C{/*! keep */#a(){}}

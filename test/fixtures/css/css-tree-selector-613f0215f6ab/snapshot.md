@@ -26,7 +26,7 @@ Stylesheet[0,41]
 
 ```
 :nth-last-child(+3n - 2) {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,4 +34,10 @@ color: red;
 
 ```
 :nth-last-child(3n+1){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-last-child(  +3n  -  2  ){color:red}
 ```

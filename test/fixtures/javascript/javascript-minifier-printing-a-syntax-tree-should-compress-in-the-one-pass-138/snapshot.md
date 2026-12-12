@@ -35,15 +35,15 @@ Program[0,100] sourceType="module"
 
 ```
 function f() {
-function w() {
-return b();
-}
-function a() {
-return x();
-}
-function b() {
-return a();
-}
+  function w() {
+    return b();
+  }
+  function a() {
+    return x();
+  }
+  function b() {
+    return a();
+  }
 }
 ```
 
@@ -57,4 +57,10 @@ function f(){function w(){return b()}function a(){return x()}function b(){return
 
 ```
 function f(){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { function w() { return b() } function a() { return x() } function b() { return a() } }
 ```

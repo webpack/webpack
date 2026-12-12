@@ -25,11 +25,17 @@ Stylesheet[0,35]
 
 ```
 .a:is(input::-ms-expand) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a:is(input::-ms-expand){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a:is(input::-ms-expand){color:red}

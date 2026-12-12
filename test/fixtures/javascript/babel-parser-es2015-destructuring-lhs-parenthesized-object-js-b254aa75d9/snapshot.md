@@ -22,11 +22,18 @@ Program[0,21] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a: a.b} = {});
+({ a: a.b } = {});
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({a:a.b}={});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({ a: (a.b) } = {});
+
 ```

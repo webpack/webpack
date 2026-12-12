@@ -95,20 +95,36 @@ Program[0,380] sourceType="module"
 
 ```
 function f() {
-var a = class extends(() => 1){}, b = class extends(null){}, d = class {
-[k]=1;
-}, e = class {
-static x=1;
-m() {}
-}, g = class extends Object {}, h = class extends async function() {} {}, i = class extends({}){}, j = class extends function*() {} {}, l = class extends(1){}, n = class {
-static {}
-}, p = class {
-static {
-q();
-}
-}, r = class {
-static y=q();
-};
+  var a = class extends(() => 1){},
+  b = class extends(null){},
+  d =
+    class {
+      [k]=1;
+    },
+  e =
+    class {
+      static x=1;
+      m() {}
+    },
+  g = class extends Object {},
+  h = class extends async function() {} {},
+  i = class extends({}){},
+  j = class extends function*() {} {},
+  l = class extends(1){},
+  n =
+    class {
+      static {}
+    },
+  p =
+    class {
+      static {
+        q();
+      }
+    },
+  r =
+    class {
+      static y=q();
+    };
 }
 ```
 
@@ -122,4 +138,10 @@ function f(){var a=class extends(()=>1){},b=class extends(null){},d=class{[k]=1}
 
 ```
 function f(){(class extends(()=>1){}),class{[k]=1},class extends async function(){}{},class extends({}){},class extends function*(){}{},class extends(1){},class{static{q()}},class{static y=q()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var a = class extends (() => 1) {}, b = class extends null {}, d = class { [k] = 1 }, e = class { static x = 1; m(){} }, g = class extends Object {}, h = class extends (async function(){}) {}, i = class extends {} {}, j = class extends (function*(){}) {}, l = class extends 1 {}, n = class { static {} }, p = class { static { q() } }, r = class { static y = q() }; }
 ```

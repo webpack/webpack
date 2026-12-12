@@ -34,7 +34,7 @@ Program[0,74] sourceType="module"
 ```
 function Foo(x = new.target) {}
 function Bar() {
-(x = new.target) => {};
+  (x = new.target) => {};
 }
 ```
 
@@ -42,4 +42,12 @@ function Bar() {
 
 ```
 function Foo(x=new.target){}function Bar(){(x=new.target)=>{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function Foo(x = new.target) {}
+function Bar() { (x = new.target) => {} }
+
 ```

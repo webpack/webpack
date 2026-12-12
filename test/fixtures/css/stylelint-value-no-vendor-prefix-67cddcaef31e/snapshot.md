@@ -23,7 +23,7 @@ Stylesheet[0,41]
 
 ```
 a {
--WEBKIT-TRANSFORM: translate(0, 0);
+  -WEBKIT-TRANSFORM: translate(0, 0);
 }
 ```
 
@@ -31,4 +31,10 @@ a {
 
 ```
 a{-webkit-transform:translate(0)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -WEBKIT-TRANSFORM: translate(0, 0); }
 ```

@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,25|16,24] close[25,36|27,35] open[36,46|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,49]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -26,4 +26,10 @@ warning[49,49]:expected-named-closing-tag-but-got-eof
 
 ```
 <!doctype html><frameset></frameset><noframes>abc</noframes>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><frameset></frameset><noframes>abc
 ```

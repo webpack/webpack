@@ -19,7 +19,7 @@ Stylesheet[0,33]
 
 ```
 a {
-p: test-test(n);
+  p: test-test(n);
 }
 ```
 
@@ -27,4 +27,10 @@ p: test-test(n);
 
 ```
 a{p:test-test(n)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:test-test(/*test*/n/*test*/)}
 ```

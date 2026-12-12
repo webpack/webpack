@@ -29,10 +29,10 @@ Stylesheet[0,46]
 
 ```
 .p {
-&:hover {
-width: 10px;
-width: calc(var(--w)*2);
-}
+  &:hover {
+    width: 10px;
+    width: calc(var(--w)*2);
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ width: calc(var(--w)*2);
 
 ```
 .p{&:hover{width:calc(var(--w)*2)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{width:10px;width:calc(var(--w)*2)}}
 ```

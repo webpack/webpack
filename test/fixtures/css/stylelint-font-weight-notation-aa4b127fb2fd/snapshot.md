@@ -29,7 +29,7 @@ Stylesheet[0,52]
 
 ```
 a {
-font: italic small-caps bolder 16px/3 cursive;
+  font: italic small-caps bolder 16px/3 cursive;
 }
 ```
 
@@ -37,4 +37,10 @@ font: italic small-caps bolder 16px/3 cursive;
 
 ```
 a{font:italic small-caps bolder 16px/3 cursive}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: italic small-caps bolder 16px/3 cursive; }
 ```

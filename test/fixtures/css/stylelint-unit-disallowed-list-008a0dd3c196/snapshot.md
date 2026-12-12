@@ -28,9 +28,9 @@ Stylesheet[0,56]
 
 ```
 @media (height > -100px) {
-body {
-background: green;
-}
+  body {
+    background: green;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ background: green;
 
 ```
 @media (height>-100px){body{background:green}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (height > -100px) { body { background: green; } }
 ```

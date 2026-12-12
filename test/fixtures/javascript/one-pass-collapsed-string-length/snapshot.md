@@ -117,29 +117,29 @@ Program[0,542] sourceType="module"
 
 ```
 function plain() {
-var s = "abc";
-return s.length;
+  var s = "abc";
+  return s.length;
 }
 function added() {
-var s = "abc";
-return s.length + 1;
+  var s = "abc";
+  return s.length + 1;
 }
 function tested() {
-var s = "abc";
-return s.length > 2 ? "y" : "n";
+  var s = "abc";
+  return s.length > 2 ? "y" : "n";
 }
 function after() {
-var s = "abc";
-seen.push(1);
-return s.length;
+  var s = "abc";
+  seen.push(1);
+  return s.length;
 }
 function passed(a) {
-var s = a;
-return s.length;
+  var s = a;
+  return s.length;
 }
 function number() {
-var s = 1;
-return s.length;
+  var s = 1;
+  return s.length;
 }
 var seen = [];
 console.log(plain(), added(), tested(), after(), passed(seen), number(), seen);
@@ -161,4 +161,38 @@ function plain(){return 3}function added(){return 4}function tested(){return"y"}
 
 ```
 var seen=[];console.log(3,4,"y",(seen.push(1),3),seen.length,1..length,seen);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A string a name collapses into reads its `length`, where an operator around folds.
+function plain() {
+	var s = "abc";
+	return s.length;
+}
+function added() {
+	var s = "abc";
+	return s.length + 1;
+}
+function tested() {
+	var s = "abc";
+	return s.length > 2 ? "y" : "n";
+}
+function after() {
+	var s = "abc";
+	seen.push(1);
+	return s.length;
+}
+function passed(a) {
+	var s = a;
+	return s.length;
+}
+function number() {
+	var s = 1;
+	return s.length;
+}
+var seen = [];
+console.log(plain(), added(), tested(), after(), passed(seen), number(), seen);
+
 ```

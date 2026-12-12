@@ -20,11 +20,17 @@ Stylesheet[0,24]
 
 ```
 a {
-transition: var(--x)2s;
+  transition: var(--x)2s;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transition:var(--x)2s}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transition:var(--x)2s}

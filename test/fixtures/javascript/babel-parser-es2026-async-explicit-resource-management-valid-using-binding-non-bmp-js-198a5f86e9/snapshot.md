@@ -22,7 +22,7 @@ Program[0,49] sourceType="module"
 
 ```
 async function f() {
-await using 𠮷 = foo();
+  await using 𠮷 = foo();
 }
 ```
 
@@ -30,4 +30,13 @@ await using 𠮷 = foo();
 
 ```
 async function f(){await using 𠮷=foo()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  await using 𠮷 = foo();
+}
+
 ```

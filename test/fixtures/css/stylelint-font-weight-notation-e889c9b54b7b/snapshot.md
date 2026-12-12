@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-font-weight: iNhErIt;
+  font-weight: iNhErIt;
 }
 ```
 
@@ -27,4 +27,10 @@ font-weight: iNhErIt;
 
 ```
 a{font-weight:iNhErIt}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-weight: iNhErIt; }
 ```

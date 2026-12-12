@@ -32,14 +32,14 @@ Program[0,235] sourceType="module"
 
 ```
 class WithoutSemicolon {
-a;
-#b;
-c;
+  a;
+  #b;
+  c;
 }
 class WithSemicolon {
-a;
-#b;
-c;
+  a;
+  #b;
+  c;
 }
 ```
 
@@ -47,4 +47,27 @@ c;
 
 ```
 class WithoutSemicolon{a;#b;c}class WithSemicolon{a;#b;c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class WithoutSemicolon {
+  // prettier-ignore
+  a
+  // prettier-ignore
+  #b
+  // prettier-ignore
+  c /* comment */
+}
+
+class WithSemicolon {
+  // prettier-ignore
+  a;
+  // prettier-ignore
+  #b;
+  // prettier-ignore
+  c /* comment */;
+}
+
 ```

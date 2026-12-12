@@ -55,7 +55,7 @@ Program[0,168] sourceType="module"
 
 ```
 async () => {
-for await (const a of b) ;
+  for await (const a of b) ;
 };
 async x => x;
 async (a, b) => a;
@@ -109,4 +109,10 @@ async,async(),async(a),x=async function(){},x=async function*(){};
 
 ```
 async,async(),async(a),x=async function(){},x=async function*(){};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async () => { for await (const a of b); }; async x => x; async (a, b) => a; (async) => 1; async; async(); async(a); x = async function () {}; x = async function* () {};
 ```

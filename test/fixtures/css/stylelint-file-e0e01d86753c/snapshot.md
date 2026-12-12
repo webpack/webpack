@@ -20,7 +20,7 @@ Stylesheet[0,17]
 
 ```
 .foo {
-top: 0;
+  top: 0;
 }
 ```
 
@@ -28,4 +28,11 @@ top: 0;
 
 ```
 .foo{top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { top: 0; }
+
 ```

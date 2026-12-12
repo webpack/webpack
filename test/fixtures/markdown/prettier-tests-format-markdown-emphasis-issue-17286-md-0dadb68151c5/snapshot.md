@@ -11,12 +11,14 @@ Root[0,156]
   children: Paragraph[0,156]
     children[0]: Text[0,15] value="Note: With {\"NO"
     children[1]: Text[15,17] value="_"
-    children[2]: Text[17,85] value="PROPAGATE\"}, the client is expected to honour the {\"errors\"} in\nthe "
-    children[3]: Emphasis[85,95] underscore
+    children[2]: Text[17,80] value="PROPAGATE\"}, the client is expected to honour the {\"errors\"} in"
+    children[3]: Text[80,81] value="\n"
+    children[4]: Text[81,85] value="the "
+    children[5]: Emphasis[85,95] underscore
       children: Text[86,94] value="response"
-    children[4]: Text[95,134] value=" and prevent developers from reading a "
-    children[5]: InlineCode[134,140] value="null"
-    children[6]: Text[140,155] value=" produced by an"
+    children[6]: Text[95,134] value=" and prevent developers from reading a "
+    children[7]: InlineCode[134,140] value="null"
+    children[8]: Text[140,155] value=" produced by an"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -24,4 +26,12 @@ Root[0,156]
 ```
 Note: With {"NO\_PROPAGATE"}, the client is expected to honour the {"errors"} in
 the _response_ and prevent developers from reading a `null` produced by an
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Note: With {"NO\_PROPAGATE"}, the client is expected to honour the {"errors"} in
+the _response_ and prevent developers from reading a `null` produced by an
+
 ```

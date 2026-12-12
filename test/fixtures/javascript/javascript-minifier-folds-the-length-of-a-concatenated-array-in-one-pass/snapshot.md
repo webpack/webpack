@@ -33,8 +33,8 @@ Program[0,47] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-g([ 1 ].concat(2).length);
-[ 1 ].concat(2).length;
+g([1].concat(2).length);
+[1].concat(2).length;
 ```
 
 ## prints {"mode":"minify"}: code
@@ -47,4 +47,12 @@ g([1].concat(2).length);[1].concat(2).length;
 
 ```
 g(2);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+g([1].concat(2).length);
+[1].concat(2).length;
+
 ```

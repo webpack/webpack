@@ -22,7 +22,7 @@ Program[0,40] sourceType="module"
 
 ```
 async function fn() {
-x = await 2;
+  x = await 2;
 }
 ```
 
@@ -30,4 +30,12 @@ x = await 2;
 
 ```
 async function fn(){x=await 2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function fn() {
+  (x = await 2);
+}
 ```

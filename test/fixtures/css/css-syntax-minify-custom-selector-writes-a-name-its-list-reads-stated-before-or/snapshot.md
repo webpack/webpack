@@ -42,7 +42,7 @@ Stylesheet[0,84]
 
 ```
 @custom-selector :--a h1,h2;@custom-selector :--b :--a .x,:--a:hover;:--b {
-color: red;
+  color: red;
 }
 ```
 
@@ -56,4 +56,10 @@ color: red;
 
 ```
 :is(:is(h1,h2) .x,:is(h1,h2):hover){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-selector :--a h1,h2;@custom-selector :--b :--a .x,:--a:hover;:--b{color:red}
 ```

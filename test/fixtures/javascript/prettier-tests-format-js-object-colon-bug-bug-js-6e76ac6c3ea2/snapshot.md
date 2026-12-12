@@ -32,11 +32,21 @@ Program[0,70] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const foo = {bar: props.bar ? props.bar : noop, baz: props.baz};
+const foo = { bar: props.bar ? props.bar : noop, baz: props.baz };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const foo={bar:props.bar?props.bar:noop,baz:props.baz};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const foo = {
+  bar: props.bar ? props.bar : noop,
+  baz: props.baz
+}
+
 ```

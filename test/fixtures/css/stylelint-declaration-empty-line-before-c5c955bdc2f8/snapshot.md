@@ -20,8 +20,8 @@ Stylesheet[0,30]
 
 ```
 a {
-bottom: 5px;
-top: 15px;
+  bottom: 5px;
+  top: 15px;
 }
 ```
 
@@ -29,4 +29,13 @@ top: 15px;
 
 ```
 a{bottom:5px;top:15px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{
+ bottom: 5px;
+
+ top: 15px;}
 ```

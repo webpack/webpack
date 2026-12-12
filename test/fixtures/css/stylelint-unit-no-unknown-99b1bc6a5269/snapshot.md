@@ -24,7 +24,7 @@ Stylesheet[0,41]
 
 ```
 a {
-margin: -webkit-calc(13pix + 10px);
+  margin: -webkit-calc(13pix + 10px);
 }
 ```
 
@@ -32,4 +32,10 @@ margin: -webkit-calc(13pix + 10px);
 
 ```
 a{margin:-webkit-calc(13pix + 10px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: -webkit-calc(13pix + 10px); }
 ```

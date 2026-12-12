@@ -98,40 +98,40 @@ Program[0,579] sourceType="module"
 
 ```
 function addition() {
-0 + x;
+  0 + x;
 }
 function multiplication() {
-0 * x;
+  0 * x;
 }
 function division() {
-0 / x;
+  0 / x;
 }
 function substraction() {
-0 - x;
+  0 - x;
 }
 function remainder() {
-0 % x;
+  0 % x;
 }
 function exponentiation() {
-0 ** x;
+  0 ** x;
 }
 function leftShift() {
-0 << x;
+  0 << x;
 }
 function rightShift() {
-0 >> x;
+  0 >> x;
 }
 function unsignedRightShift() {
-0 >>> x;
+  0 >>> x;
 }
 function bitwiseAnd() {
-0 & x;
+  0 & x;
 }
 function bitwiseOr() {
-0 | x;
+  0 | x;
 }
 function bitwiseXor() {
-0 ^ x;
+  0 ^ x;
 }
 ```
 
@@ -139,4 +139,81 @@ function bitwiseXor() {
 
 ```
 function addition(){0+x}function multiplication(){0*x}function division(){0/x}function substraction(){0-x}function remainder(){0%x}function exponentiation(){0**x}function leftShift(){0<<x}function rightShift(){0>>x}function unsignedRightShift(){0>>>x}function bitwiseAnd(){0&x}function bitwiseOr(){0|x}function bitwiseXor(){0^x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function addition() {
+	0
+	// Comment
+	+ x
+}
+
+function multiplication() {
+	0
+	// Comment
+	* x
+}
+
+function division() {
+	0
+	// Comment
+	/ x
+}
+
+function substraction() {
+	0
+	// Comment
+	- x
+}
+
+function remainder() {
+	0
+	// Comment
+	% x
+}
+
+function exponentiation() {
+	0
+	// Comment
+	** x
+}
+
+function leftShift() {
+	0
+	// Comment
+	<< x
+}
+
+function rightShift() {
+	0
+	// Comment
+	>> x
+}
+
+function unsignedRightShift() {
+	0
+	// Comment
+	>>> x
+}
+
+function bitwiseAnd() {
+	0
+	// Comment
+	& x
+}
+
+function bitwiseOr() {
+	0
+	// Comment
+	| x
+}
+
+function bitwiseXor() {
+	0
+	// Comment
+	^ x
+}
+
 ```

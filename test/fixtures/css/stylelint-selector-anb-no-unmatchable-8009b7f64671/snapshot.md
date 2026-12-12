@@ -51,6 +51,18 @@ Stylesheet[15,166]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:nth-child(0), b:nth-child(0), c:nth-child(0), d:nth-child(0 of a), e:nth-child(0) {
-}
+a:nth-child(0), b:nth-child(0), c:nth-child(0), d:nth-child(0 of a), e:nth-child(0) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+a:nth-child(0), /* a comment */
+b:nth-child(0),
+/* a comment */
+c:nth-child(0),
+d:nth-child(0 /* a comment */ of a),
+/* a comment */ e:nth-child(0)
+{}
 ```

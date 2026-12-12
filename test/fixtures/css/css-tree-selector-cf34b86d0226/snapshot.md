@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 :nth-child(OdD) {
-color: red;
+  color: red;
 }
 ```
 
@@ -28,4 +28,10 @@ color: red;
 
 ```
 :nth-child(odd){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-child(OdD){color:red}
 ```

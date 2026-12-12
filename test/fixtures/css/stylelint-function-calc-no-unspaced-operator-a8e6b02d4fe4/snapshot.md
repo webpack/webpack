@@ -24,7 +24,7 @@ Stylesheet[0,38]
 
 ```
 a {
-padding: calc(1rem + 1em);
+  padding: calc(1rem + 1em);
 }
 ```
 
@@ -32,4 +32,10 @@ padding: calc(1rem + 1em);
 
 ```
 a{padding:calc(1rem + 1em)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"a { padding: calc(1rem +\t \t\f\n\f\t1em); }"
 ```

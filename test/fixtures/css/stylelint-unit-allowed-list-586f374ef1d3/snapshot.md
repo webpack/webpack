@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-border-bottom-width: 6rem;
+  border-bottom-width: 6rem;
 }
 ```
 
@@ -27,4 +27,10 @@ border-bottom-width: 6rem;
 
 ```
 a{border-bottom-width:6rem}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-bottom-width: 6rem; }
 ```

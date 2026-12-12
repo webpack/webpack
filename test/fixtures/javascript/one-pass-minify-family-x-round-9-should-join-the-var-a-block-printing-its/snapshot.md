@@ -36,18 +36,24 @@ Program[0,50] sourceType="module"
 
 ```
 function f() {
-g();
-{
-var a = 1;
-}
-{
-var b = g(a);
-}
-return [ a, b ];
+  g();
+  {
+    var a = 1;
+  }
+  {
+    var b = g(a);
+  }
+  return [a, b];
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(){g();{var a=1}{var b=g(a)}return[a,b]}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(){g();{var a=1}{var b=g(a)}return[a,b]}

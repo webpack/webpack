@@ -35,3 +35,9 @@ class A {}
 ```
 x=class{}/2;class A{}/re/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = class {} / 2; class A {} /re/
+```

@@ -23,8 +23,8 @@ Program[0,41] sourceType="module"
 
 ```
 function f() {
-var x = 1.5;
-"use asm";
+  var x = 1.5;
+  "use asm";
 }
 ```
 
@@ -69,4 +69,10 @@ function f(){}
 
 ```
 function f(){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { var x = 1.50; 'use asm'; }
 ```

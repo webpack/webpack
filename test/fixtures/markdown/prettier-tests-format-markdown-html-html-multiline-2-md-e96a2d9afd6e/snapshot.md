@@ -13,14 +13,17 @@ Root[0,215]
   children[2]: Paragraph[115,131]
     children[0]: Emphasis[115,122] underscore
       children: Text[116,121] value="world"
-    children[1]: Text[122,124] value=".\n"
-    children[2]: Html[124,130] value="</pre>"
+    children[1]: Text[122,123] value="."
+    children[2]: Text[123,124] value="\n"
+    children[3]: Html[124,130] value="</pre>"
   children[3]: Html[131,150] value="</td></tr></table>\n"
   children[4]: Html[151,182] value="<table><tr><td>\npre\n**Hello**,\n"
   children[5]: Paragraph[183,196]
     children[0]: Emphasis[183,190] underscore
       children: Text[184,189] value="world"
-    children[1]: Text[190,195] value=".\npre"
+    children[1]: Text[190,191] value="."
+    children[2]: Text[191,192] value="\n"
+    children[3]: Text[192,195] value="pre"
   children[6]: Html[196,215] value="</td></tr></table>\n"
 ```
 
@@ -46,4 +49,27 @@ _world_.
 pre
 
 </td></tr></table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- https://github.com/prettier/prettier/pull/18467#discussion_r2614298105 -->
+
+<table><tr><td>
+<pre>
+**Hello**,
+
+_world_.
+</pre>
+</td></tr></table>
+
+<table><tr><td>
+pre
+**Hello**,
+
+_world_.
+pre
+</td></tr></table>
+
 ```

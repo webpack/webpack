@@ -23,8 +23,8 @@ Stylesheet[0,69]
 
 ```
 a {
-text-decoration: underline 1px;
-text-decoration-thickness: 1px;
+  text-decoration: underline 1px;
+  text-decoration-thickness: 1px;
 }
 ```
 
@@ -32,4 +32,10 @@ text-decoration-thickness: 1px;
 
 ```
 a{text-decoration:underline 1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-decoration: underline 1px; text-decoration-thickness: 1px; }
 ```

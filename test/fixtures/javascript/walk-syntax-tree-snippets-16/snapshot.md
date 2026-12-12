@@ -47,11 +47,17 @@ Program[0,87] sourceType="module"
 require("a").b.c();
 module.exports.x = 1;
 exports.y = require;
-define([ "a" ], a => a);
+define(["a"], a => a);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 require("a").b.c();module.exports.x=1;exports.y=require;define(["a"],a=>a);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+require('a').b.c(); module.exports.x = 1; exports.y = require; define(['a'], (a) => a);
 ```

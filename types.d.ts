@@ -1327,6 +1327,9 @@ declare interface Bootstrap {
 	allowInlineStartup: boolean;
 	exportsAwaited: boolean;
 }
+declare interface BoundaryDoc {
+	type: "line-suffix-boundary";
+}
 
 /**
  * Which disjunction branch a named group sits in, so that the same name in two
@@ -5727,6 +5730,22 @@ declare interface ConsumesObject {
 	[index: string]: ConsumesObjectValue;
 }
 type ConsumesObjectValue = string | ConsumesConfig;
+declare interface ContainerDoc {
+	/**
+	 * the layout command
+	 */
+	type: "group" | "indent";
+
+	/**
+	 * the nested document
+	 */
+	contents: Doc;
+
+	/**
+	 * the named group's identity
+	 */
+	id?: symbol;
+}
 type ContainerOptionsFormat<T> = Item<T> | (string | Item<T>)[];
 declare class ContainerPlugin {
 	/**
@@ -7594,6 +7613,16 @@ declare interface CssPrintOptions {
 }
 declare interface CssProcessOptions {
 	/**
+	 * preferred beautify line width (default 80)
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per beautify indentation level (default 2)
+	 */
+	tabWidth?: number;
+
+	/**
 	 * shared loc converter (default a fresh one over the input)
 	 */
 	locConverter?: LocConverter;
@@ -7749,6 +7778,7 @@ declare class CssSourceProcessor<TState = undefined> extends SourceProcessor<
 	constructor();
 	static EditContext: typeof EditContext;
 	static PrintContext: typeof PrintContext;
+	static TextEdits: typeof TextEdits;
 	static declineDeferredWrites: (
 		text: string,
 		writes: DeferredWrite[]
@@ -7860,6 +7890,23 @@ declare abstract class CssSyntaxPath {
 	 */
 	value(n?: number): string | number;
 	name(n?: number): string;
+
+	/**
+	 * A walk reuses node ids, so a node outlives its run only as this number. A
+	 * kept tree numbers its comments after its other nodes.
+	 */
+	ordinal(n?: number): number;
+
+	/**
+	 * Puts text where the node is in a `mode: "copy"` run's output; the tree, and
+	 * so what later visitors read, stays as parsed.
+	 */
+	replaceText(text: string, n?: number): void;
+
+	/**
+	 * Puts text just before or after the node in a `mode: "copy"` run's output.
+	 */
+	insertText(where: "before" | "after", text: string, n?: number): void;
 
 	/**
 	 * A rule's children are its prelude; its block is read with {@link field}.
@@ -9354,6 +9401,20 @@ declare interface DllReferencePluginOptionsManifest {
 		| "jsonp"
 		| "system";
 }
+type Doc =
+	| string
+	| DocArray
+	| ContainerDoc
+	| LineDoc
+	| LabelDoc
+	| IfBreakDoc
+	| FillDoc
+	| LineSuffixDoc
+	| BoundaryDoc;
+declare interface DocArray {
+	[index: number]: Doc;
+	length: number;
+}
 declare class DotenvPlugin {
 	/**
 	 * Creates an instance of DotenvPlugin.
@@ -10624,6 +10685,7 @@ type EntryOptions = {
 	name?: string;
 	worklet?: boolean;
 	classicWorker?: boolean;
+	classicWebWorker?: boolean;
 } & Omit<EntryDescriptionNormalized, "import">;
 declare class EntryPlugin {
 	/**
@@ -12843,9 +12905,18 @@ declare abstract class FileSystemInfo {
 declare interface FileSystemInfoEntry {
 	safeTime: number;
 	timestamp?: number;
+
+	/**
+	 * destination of the path when it is a symlink, as `readlink` returns it
+	 */
+	symlinkTarget?: string;
 }
 type FileTimestamp =
 	null | "ignore" | FileSystemInfoEntry | ExistenceOnlyTimeEntryFileSystemInfo;
+declare interface FillDoc {
+	type: "fill";
+	parts: DocArray;
+}
 type FilterItemTypes = string | RegExp | ((value: string) => boolean);
 declare interface Flags {
 	[index: string]: Argument;
@@ -14448,6 +14519,16 @@ declare interface HtmlPrintOptions {
 }
 declare interface HtmlProcessOptions {
 	/**
+	 * preferred beautify line width (default 80)
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per beautify indentation level (default 2)
+	 */
+	tabWidth?: number;
+
+	/**
 	 * context element tag name for fragment parsing (see `parseHtml`); the HTML analog of the CSS parser's `as` parse-mode option
 	 */
 	fragmentContext?: string;
@@ -14890,6 +14971,7 @@ declare class HtmlSourceProcessor<TState = undefined> extends SourceProcessor<
 	constructor();
 	static EditContext: typeof EditContext;
 	static PrintContext: typeof PrintContext;
+	static TextEdits: typeof TextEdits;
 	static declineDeferredWrites: (
 		text: string,
 		writes: DeferredWrite[]
@@ -15013,6 +15095,23 @@ declare abstract class HtmlSyntaxPath {
 	 * character references decoded; "" for other nodes.
 	 */
 	value(n?: number): string;
+
+	/**
+	 * A streamed walk reuses node ids, so a node outlives its run only as this
+	 * number; an attribute keeps its own id, which is never reused.
+	 */
+	ordinal(n?: number): number;
+
+	/**
+	 * Puts text where the node is in a `mode: "copy"` run's output; the tree, and
+	 * so what later visitors read, stays as parsed.
+	 */
+	replaceText(text: string, n?: number): void;
+
+	/**
+	 * Puts text just before or after the node in a `mode: "copy"` run's output.
+	 */
+	insertText(where: "before" | "after", text: string, n?: number): void;
 
 	/**
 	 * Counted along the sibling links once per node and visitor call.
@@ -15933,6 +16032,12 @@ declare interface IdentifierSource {
 	 * orders the names by what was counted
 	 */
 	sort?: () => void;
+}
+declare interface IfBreakDoc {
+	type: "if-break";
+	breakContents: Doc;
+	flatContents: Doc;
+	groupId?: symbol;
 }
 declare class IgnorePlugin {
 	/**
@@ -20135,6 +20240,16 @@ type JavascriptProcessOptions = JavascriptReadOptions &
  */
 declare interface JavascriptReadOptions {
 	/**
+	 * preferred beautify line width (default 80)
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per beautify indentation level (default 2)
+	 */
+	tabWidth?: number;
+
+	/**
 	 * what the source is: a module (the default), a script, or a function's body, a CommonJS module's or an event handler's
 	 */
 	sourceType?: "module" | "commonjs" | "script" | "event-handler";
@@ -20188,6 +20303,7 @@ declare class JavascriptSourceProcessor<
 	constructor();
 	static EditContext: typeof EditContext;
 	static PrintContext: typeof PrintContext;
+	static TextEdits: typeof TextEdits;
 	static declineDeferredWrites: (
 		text: string,
 		writes: DeferredWrite[]
@@ -20267,6 +20383,22 @@ declare abstract class JavascriptSyntaxPath {
 		| boolean
 		| RegExp
 		| { cooked?: null | string; raw: string };
+
+	/**
+	 * An id is never reused within a parse, so the node is its own number.
+	 */
+	ordinal(n?: number): number;
+
+	/**
+	 * Puts text where the node is in a `mode: "copy"` run's output; the tree, and
+	 * so what later visitors read, stays as parsed.
+	 */
+	replaceText(text: string, n?: number): void;
+
+	/**
+	 * Puts text just before or after the node in a `mode: "copy"` run's output.
+	 */
+	insertText(where: "before" | "after", text: string, n?: number): void;
 	childCount(n?: number): number;
 	child(i: number, n?: number): number;
 	children(n?: number): number[];
@@ -21596,6 +21728,22 @@ declare interface LStatSync {
 		options?: StatSyncOptions
 	): undefined | IStatsFs | IBigIntStatsFs;
 }
+declare interface LabelDoc {
+	/**
+	 * the layout command
+	 */
+	type: "label";
+
+	/**
+	 * the source-map label
+	 */
+	label: number;
+
+	/**
+	 * the labeled document
+	 */
+	contents: Doc;
+}
 
 /**
  * a label in scope, as any caller may hold one
@@ -22320,6 +22468,21 @@ declare interface LimitChunkCountPluginOptions {
 	 * Limit the maximum number of chunks using a value greater than or equal to 1.
 	 */
 	maxChunks: number;
+}
+declare interface LineDoc {
+	/**
+	 * the layout command
+	 */
+	type: "line";
+
+	/**
+	 * its flat and broken behavior
+	 */
+	kind: "normal" | "soft" | "hard";
+}
+declare interface LineSuffixDoc {
+	type: "line-suffix";
+	contents: Doc;
 }
 
 /**
@@ -23856,6 +24019,7 @@ declare class MarkdownSourceProcessor<
 	constructor();
 	static EditContext: typeof EditContext;
 	static PrintContext: typeof PrintContext;
+	static TextEdits: typeof TextEdits;
 	static declineDeferredWrites: (
 		text: string,
 		writes: DeferredWrite[]
@@ -23896,6 +24060,22 @@ declare abstract class MarkdownSyntaxPath {
 	source(n?: number, end?: number): string;
 	name(n?: number): string;
 	value(n?: number): string | number;
+
+	/**
+	 * An id is never reused within a parse, so the node is its own number.
+	 */
+	ordinal(n?: number): number;
+
+	/**
+	 * Puts text where the node is in a `mode: "copy"` run's output; the tree, and
+	 * so what later visitors read, stays as parsed.
+	 */
+	replaceText(text: string, n?: number): void;
+
+	/**
+	 * Puts text just before or after the node in a `mode: "copy"` run's output.
+	 */
+	insertText(where: "before" | "after", text: string, n?: number): void;
 	childCount(n?: number): number;
 	child(i: number, n?: number): number;
 	children(n?: number): number[];
@@ -26901,6 +27081,11 @@ declare interface NodePathReads<TNode, TValue> {
 	 * the node's `NodeType`
 	 */
 	type: (n?: TNode) => number;
+
+	/**
+	 * the node's place in parse order, the same in every parse of the same input with the same options, so a node read in one run is found again in the next
+	 */
+	ordinal: (n?: TNode) => number;
 
 	/**
 	 * start and end offsets in the input
@@ -31099,6 +31284,16 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 	dropStore(): void;
 
 	/**
+	 * Keep a structured beautify document alongside a node's serialized text.
+	 */
+	printedDocument(node: TNode, text: string, document: Doc): void;
+
+	/**
+	 * Read a node's layout, preserving opaque text for nodes without one.
+	 */
+	getDocument(node: TNode): Doc;
+
+	/**
 	 * Drop trailing `charCode`s from the end of the output at or after `from` -
 	 * the separator the piece before a terminator no longer needs. Walks back over
 	 * pieces emptied by {@link retract}, so it sees what the output reads as.
@@ -31309,13 +31504,26 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 
 /**
  * What every language's print options carry, read by the node printer via
- * `writer.options`. Only `mode` is here: what else a printer may be told is the
- * language's own business, and a language names it by instantiating
+ * `writer.options`. Layout settings are shared; other options are the
+ * language's own business, named by instantiating
  * {@link PrintContext} with its own type - nothing CSS reads belongs in a
  * typedef HTML also depends on.
  */
 declare interface PrintOptions {
+	/**
+	 * the print mode
+	 */
 	mode: "beautify" | "minify";
+
+	/**
+	 * preferred beautify line width (default 80)
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per beautify indentation level (default 2)
+	 */
+	tabWidth?: number;
 }
 
 /**
@@ -36581,6 +36789,18 @@ declare abstract class SourceProcessor<
 			RunState<TState> & { mode?: "beautify" | "minify"; tree: true }
 	): { tree: KeptTree };
 	process(
+		input: string,
+		options: TProcessOptions &
+			RunState<TState> & { mode: "copy"; tree?: false } & {
+				source: string;
+				content?: string;
+			}
+	): { code: string; map: SourceMap };
+	process(
+		input: string,
+		options: TProcessOptions & RunState<TState> & { mode: "copy"; tree?: false }
+	): { code: string; map: undefined };
+	process(
 		input: string | KeptTree,
 		options: TProcessOptions &
 			RunState<TState> & { mode: "beautify" | "minify" } & {
@@ -38643,6 +38863,61 @@ declare interface TerserPropertyAliases {
 }
 
 /**
+ * The text edits a `mode: "copy"` run collects, each addressed by a node's
+ * range, and the input with them applied. The tree is never changed, so an
+ * edit works anywhere a walk reaches, a streamed CSS or HTML block included.
+ */
+declare class TextEdits {
+	constructor();
+	ranges: number[];
+	texts: string[];
+	pending: number[];
+
+	/**
+	 * Applies the edits to the input: unedited text is copied as written, and
+	 * the map points each copied line, and each edit, at where it came from.
+	 */
+	apply(
+		input: string,
+		name?: SourceMapOptions
+	): { code: string; map?: SourceMap };
+
+	/**
+	 * Records an edit for the copy run whose visitors are firing.
+	 */
+	static record(
+		language: string,
+		member: string,
+		start: number,
+		end: number,
+		text: string
+	): void;
+
+	/**
+	 * Refuses a tree edit in a copy run, which keeps the tree as parsed so each
+	 * node's range still names its text in the input.
+	 */
+	static refuseTreeEdit(language: string, member: string): void;
+
+	/**
+	 * Records an edit on a node a streamed walk has entered but not yet closed,
+	 * so its end is unknown until {@link TextEdits.settle} gives it.
+	 */
+	static recordOpen(
+		language: string,
+		member: string,
+		ordinal: number,
+		start: number,
+		text: string
+	): void;
+
+	/**
+	 * Gives a node that just closed its end, for the edits that waited on it.
+	 */
+	static settle(ordinal: number, end: number): void;
+}
+
+/**
  * Options for running CPU-heavy plugin work on the worker threads webpack keeps for a compiler.
  */
 declare interface ThreadsOptions {
@@ -38702,6 +38977,11 @@ declare interface ThreadsResourceLimits {
 declare interface TimestampAndHash {
 	safeTime: number;
 	timestamp?: number;
+
+	/**
+	 * destination of the path when it is a symlink, as `readlink` returns it
+	 */
+	symlinkTarget?: string;
 	hash: string;
 }
 

@@ -43,21 +43,21 @@ Program[0,211] sourceType="module"
 
 ```
 class C {
-static foo() {}
-static {
-while (this.foo) {
-if (this.foo) {
-break;
-} else {
-continue;
-}
-}
-class C2 {
-bar() {
-return;
-}
-}
-}
+  static foo() {}
+  static {
+    while (this.foo) {
+      if (this.foo) {
+        break;
+      } else {
+        continue;
+      }
+    }
+    class C2 {
+      bar() {
+        return;
+      }
+    }
+  }
 }
 ```
 
@@ -65,4 +65,27 @@ return;
 
 ```
 class C{static foo(){}static{while(this.foo){if(this.foo){break}else{continue}}class C2{bar(){return}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  static foo() {}
+  static {
+    while (this.foo) {
+      if (this.foo) {
+        break;
+      } else {
+        continue;
+      }
+    }
+    class C2 {
+      bar() {
+        return;
+      }
+    }
+  }
+}
+
 ```

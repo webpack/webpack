@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 .\3A \) {
-color: red;
+  color: red;
 }
 ```
 
@@ -27,4 +27,10 @@ color: red;
 
 ```
 .\3A\){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.\3A \){color:red}
 ```

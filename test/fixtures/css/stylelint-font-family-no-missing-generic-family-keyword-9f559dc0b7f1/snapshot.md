@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-font: message-box;
+  font: message-box;
 }
 ```
 
@@ -27,4 +27,10 @@ font: message-box;
 
 ```
 a{font:message-box}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: message-box; }
 ```

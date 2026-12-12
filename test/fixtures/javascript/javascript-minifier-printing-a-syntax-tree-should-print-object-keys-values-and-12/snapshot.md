@@ -75,9 +75,13 @@ Program[0,161] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {[Object.keys]: 1};
+var o = { [Object.keys]: 1 };
 console.log(Object.keys(o).length);
-console.log(Object.keys({a: 1, b: 2}).join(), Object.values({a: 3}).join(), Object.entries({c: 4}).join());
+console.log(
+  Object.keys({ a: 1, b: 2 }).join(),
+  Object.values({ a: 3 }).join(),
+  Object.entries({ c: 4 }).join()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -90,4 +94,10 @@ var o={[Object.keys]:1};console.log(Object.keys(o).length);console.log(Object.ke
 
 ```
 var o={[Object.keys]:1};console.log(Object.keys(o).length),console.log("a,b",Object.values({a:3}).join(),Object.entries({c:4}).join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var o={[Object.keys]:1};console.log(Object.keys(o).length);console.log(Object.keys({a:1,b:2}).join(), Object.values({a:3}).join(), Object.entries({c:4}).join());
 ```

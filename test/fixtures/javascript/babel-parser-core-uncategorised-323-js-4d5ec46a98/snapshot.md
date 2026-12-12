@@ -30,3 +30,9 @@ foo: 20;
 ```
 foo:10;foo:20;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo: 10; foo: 20;
+```

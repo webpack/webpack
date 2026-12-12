@@ -28,7 +28,7 @@ Stylesheet[0,40]
 
 ```
 a {
-right: clamp(50rem, 50vw, 0rem)));
+  right: clamp(50rem, 50vw, 0rem)));
 }
 ```
 
@@ -36,4 +36,10 @@ right: clamp(50rem, 50vw, 0rem)));
 
 ```
 a{right:clamp(50rem,50vw,0rem)))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { right: clamp(50rem, 50vw, 0rem))); }
 ```

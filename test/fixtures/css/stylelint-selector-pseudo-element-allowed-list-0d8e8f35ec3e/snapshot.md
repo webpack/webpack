@@ -18,6 +18,5 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-::-moz-focus-inner {
-}
+::-moz-focus-inner {}
 ```

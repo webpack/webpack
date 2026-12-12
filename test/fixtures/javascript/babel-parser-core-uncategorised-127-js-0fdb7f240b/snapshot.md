@@ -25,3 +25,9 @@ Program[0,45] sourceType="module"
 ```
 earth.asia.Indonesia.prepareForElection(2014);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+earth.asia.Indonesia.prepareForElection(2014)
+```

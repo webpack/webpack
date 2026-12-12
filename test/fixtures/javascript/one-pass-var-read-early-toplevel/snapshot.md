@@ -40,10 +40,10 @@ Program[0,69] sourceType="module"
 
 ```
 function f() {
-console.log(a);
+  console.log(a);
 }
 function g() {
-f();
+  f();
 }
 while (g()) ;
 var a = 1;
@@ -54,4 +54,11 @@ f();
 
 ```
 function f(){console.log(a)}function g(){f()}while(g());var a=1;f();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){console.log(a)}function g(){f()}while(g());var a=1;f();
+
 ```

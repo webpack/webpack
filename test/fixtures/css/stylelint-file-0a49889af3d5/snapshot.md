@@ -17,12 +17,18 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes bar {
-}
+@keyframes bar {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @keyframes bar{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes bar {}
+
 ```

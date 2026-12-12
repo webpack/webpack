@@ -26,10 +26,10 @@ Stylesheet[0,31]
 
 ```
 :fullscreen {
-top: 0;
-& .c {
-left: 0;
-}
+  top: 0;
+  & .c {
+    left: 0;
+  }
 }
 ```
 
@@ -43,4 +43,10 @@ left: 0;
 
 ```
 :-webkit-full-screen{top:0}:fullscreen{top:0}:-webkit-full-screen .c{left:0}:fullscreen .c{left:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:fullscreen{top:0;& .c{left:0}}
 ```

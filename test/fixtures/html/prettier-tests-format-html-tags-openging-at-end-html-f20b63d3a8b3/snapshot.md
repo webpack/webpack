@@ -7,7 +7,7 @@ open[0,6|1,2] text[6,40] open[40,48|41,42] open[48,58|49,50] open[58,61|59,60] t
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,549]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -61,19 +61,15 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[58,61]:unexpected-start-
       ></b></a><b><a>mailing address</a></b>.</p>
 
 <p
-  >Want to write us a letter? Use our<a
-  href="contacts.html#Mailing_address"
-    ><b
+  >Want to write us a letter? Use our<a href="contacts.html#Mailing_address"><b
       ></b></a><b><a>mailing address</a></b>.</p>
 
 <p
   >Want to write us a letter? Use our<a
-  href="contacts.html#Mailing_address"
-  href1="contacts.html#Mailing_address"
-  href2="contacts.html#Mailing_address"
-  href3="contacts.html#Mailing_address"
+  href="contacts.html#Mailing_address" href1="contacts.html#Mailing_address"
+  href2="contacts.html#Mailing_address" href3="contacts.html#Mailing_address"
   href4="contacts.html#Mailing_address"
-    ><b
+><b
       ></b></a><b><a>mailing address</a></b>.</p>
 
 ```
@@ -86,5 +82,40 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[58,61]:unexpected-start-
 <p>Want to write us a letter? Use our<a href=contacts.html#Mailing_address><b></b></a><b><a>mailing address</a></b>.</p>
 
 <p>Want to write us a letter? Use our<a href=contacts.html#Mailing_address href1=contacts.html#Mailing_address href2=contacts.html#Mailing_address href3=contacts.html#Mailing_address href4=contacts.html#Mailing_address><b></b></a><b><a>mailing address</a></b>.</p>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p
+  >Want to write us a letter? Use our<a
+    ><b
+      ><a>mailing address</a></b
+    ></a
+  >.</p
+>
+
+<p
+  >Want to write us a letter? Use our<a
+  href="contacts.html#Mailing_address"
+    ><b
+      ><a>mailing address</a></b
+    ></a
+  >.</p
+>
+
+<p
+  >Want to write us a letter? Use our<a
+  href="contacts.html#Mailing_address"
+  href1="contacts.html#Mailing_address"
+  href2="contacts.html#Mailing_address"
+  href3="contacts.html#Mailing_address"
+  href4="contacts.html#Mailing_address"
+    ><b
+      ><a>mailing address</a></b
+    ></a
+  >.</p
+>
 
 ```

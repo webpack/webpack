@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 a {
-x: env(--a,#ffffff);
+  x: env(--a,#ffffff);
 }
 ```
 
@@ -29,4 +29,10 @@ x: env(--a,#ffffff);
 
 ```
 a{x:env(--a,#fff)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:env(--a,#ffffff)}
 ```

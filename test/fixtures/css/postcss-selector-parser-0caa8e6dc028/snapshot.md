@@ -35,7 +35,7 @@ Stylesheet[0,47]
 
 ```
 .one, .two, .three:not(.four, .five) {
-color: red;
+  color: red;
 }
 ```
 
@@ -43,4 +43,10 @@ color: red;
 
 ```
 .one,.three:not(.four,.five),.two{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.one, .two, .three:not(.four, .five){color:red}
 ```

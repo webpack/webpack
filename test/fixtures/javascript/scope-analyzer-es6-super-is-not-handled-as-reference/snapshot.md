@@ -34,12 +34,12 @@ Program[0,127] sourceType="module"
 
 ```
 class Foo extends Bar {
-constructor() {
-super();
-}
-method() {
-super.method();
-}
+  constructor() {
+    super();
+  }
+  method() {
+    super.method();
+  }
 }
 ```
 
@@ -47,4 +47,20 @@ super.method();
 
 ```
 class Foo extends Bar{constructor(){super()}method(){super.method()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				class Foo extends Bar {
+					constructor() {
+						super();
+					}
+
+					method() {
+						super.method();
+					}
+				}
+			
 ```

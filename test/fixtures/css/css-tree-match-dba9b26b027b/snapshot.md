@@ -18,7 +18,7 @@ Stylesheet[0,10]
 
 ```
 a {
-p: 1GRAD;
+  p: 1GRAD;
 }
 ```
 
@@ -26,4 +26,10 @@ p: 1GRAD;
 
 ```
 a{p:1grad}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1GRAD}
 ```

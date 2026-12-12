@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 a {
-font-stretch: normal;
+  font-stretch: normal;
 }
 ```
 
@@ -26,4 +26,10 @@ font-stretch: normal;
 
 ```
 a{font-stretch:100%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-stretch:normal}
 ```

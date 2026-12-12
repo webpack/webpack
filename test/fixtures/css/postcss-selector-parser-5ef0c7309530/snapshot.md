@@ -20,7 +20,7 @@ Stylesheet[0,31]
 
 ```
 .bar {
-color: red;
+  color: red;
 }
 ```
 
@@ -28,4 +28,10 @@ color: red;
 
 ```
 .bar{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.bar /* comment 3 */{color:red}
 ```

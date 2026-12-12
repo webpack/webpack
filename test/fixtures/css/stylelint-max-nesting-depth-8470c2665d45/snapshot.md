@@ -32,13 +32,13 @@ Stylesheet[0,43]
 
 ```
 a {
-b {
-&:nest {
-&:nest-lvl2 {
-top: 0;
-}
-}
-}
+  b {
+    &:nest {
+      &:nest-lvl2 {
+        top: 0;
+      }
+    }
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ top: 0;
 
 ```
 a{b{&:nest{&:nest-lvl2{top:0}}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { &:nest { &:nest-lvl2 { top: 0; }}}}
 ```

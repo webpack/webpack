@@ -34,13 +34,13 @@ Stylesheet[0,56]
 
 ```
 a {
-width: 1px;
+  width: 1px;
 }.mid {
-color: teal;
+  color: teal;
 }a {
-height: 2px;
+  height: 2px;
 }a .x {
-color: red;
+  color: red;
 }
 ```
 
@@ -51,6 +51,12 @@ a{width:1px}.mid{color:teal}a{height:2px}a .x{color:red}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+a{width:1px}.mid{color:teal}a{height:2px}a .x{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{width:1px}.mid{color:teal}a{height:2px}a .x{color:red}

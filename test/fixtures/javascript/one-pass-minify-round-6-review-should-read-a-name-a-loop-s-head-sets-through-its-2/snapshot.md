@@ -42,17 +42,23 @@ Program[0,73] sourceType="module"
 
 ```
 function c() {
-const a = b, b = a;
-return a;
+  const a = b, b = a;
+  return a;
 }
 try {
-c();
+  c();
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function c(){const a=b,b=a;return a}try{c()}catch(e){console.log(e.name)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function c(){const a=b,b=a;return a}try{c()}catch(e){console.log(e.name)}

@@ -127,29 +127,29 @@ Program[0,279] sourceType="module"
 
 ```
 function g() {
-var a = [ 1, 2 ];
-f(a[0], a[1]);
+  var a = [1, 2];
+  f(a[0], a[1]);
 }
 function n() {
-let a = [ 1, "s", !0, null ];
-f(a[1] + a[0], a[2], a[3].x, typeof a[0], a[2] ? 3 : 4);
+  let a = [1, "s", !0, null];
+  f(a[1] + a[0], a[2], a[3].x, typeof a[0], a[2] ? 3 : 4);
 }
 function s() {
-var a = [ "a long string" ];
-f(a[0], a[0], a[0]);
+  var a = ["a long string"];
+  f(a[0], a[0], a[0]);
 }
 function t() {
-g();
-const a = [ 1 ];
-function g() {
-f(a[0]);
-}
+  g();
+  const a = [1];
+  function g() {
+    f(a[0]);
+  }
 }
 function v() {
-var a = [ 1 ];
-return function() {
-return a[0];
-};
+  var a = [1];
+  return function() {
+    return a[0];
+  };
 }
 ```
 
@@ -163,4 +163,10 @@ function g(){var a=[1,2];f(a[0],a[1])}function n(){let a=[1,"s",!0,null];f(a[1]+
 
 ```
 function g(){f(1,2)}function n(){f("s1",!0,null.x,"number",3)}function s(){var a=["a long string"];f(a[0],a[0],a[0])}function t(){f(a[0]);let a=[1]}function v(){return function(){return 1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(){var a=[1,2];f(a[0],a[1])}function n(){let a=[1,"s",!0,null];f(a[1]+a[0],a[2],a[3].x,typeof a[0],a[2]?3:4)}function s(){var a=["a long string"];f(a[0],a[0],a[0])}function t(){g();const a=[1];function g(){f(a[0])}}function v(){var a=[1];return function(){return a[0]}}
 ```

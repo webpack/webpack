@@ -20,7 +20,7 @@ Stylesheet[0,39]
 
 ```
 a {
-background-color: var(--foo-baz);
+  background-color: var(--foo-baz);
 }
 ```
 
@@ -28,4 +28,10 @@ background-color: var(--foo-baz);
 
 ```
 a{background-color:var(--foo-baz)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-color: var(--foo-baz); }
 ```

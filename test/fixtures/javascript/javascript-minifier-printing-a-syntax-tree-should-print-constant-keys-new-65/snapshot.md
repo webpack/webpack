@@ -69,20 +69,20 @@ Program[0,153] sourceType="module"
 
 ```
 export function f() {
-var i = 0;
-var log = g;
-var x = i++;
-var y = i++;
-log(y, x);
+  var i = 0;
+  var log = g;
+  var x = i++;
+  var y = i++;
+  log(y, x);
 }
 export function k() {
-const a = 1;
-a = 2;
-return a;
+  const a = 1;
+  a = 2;
+  return a;
 }
 export function m(i) {
-var x = i++;
-return x ** 2;
+  var x = i++;
+  return x ** 2;
 }
 ```
 
@@ -96,4 +96,10 @@ export function f(){var i=0;var log=g;var x=i++;var y=i++;log(y,x)}export functi
 
 ```
 export function f(){var r=0,n=g,o=r++;n(r++,o)}export function k(){const r=1;return r=2}export function m(r){return r++**2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(){var i=0;var log=g;var x=i++;var y=i++;log(y,x)}export function k(){const a=1;a=2;return a}export function m(i){var x=i++;return x**2}
 ```

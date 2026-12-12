@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 a {
-content: '\"\61';
+  content: '\"\61';
 }
 ```
 
@@ -26,4 +26,10 @@ content: '\"\61';
 
 ```
 a{content:'"\61'}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:'\"\61'}
 ```

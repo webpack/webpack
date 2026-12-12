@@ -63,21 +63,21 @@ Program[0,174] sourceType="module"
 
 ```
 function f() {
-var a = g();
-var b = a;
+  var a = g();
+  var b = a;
 }
 function h() {
-var a = g();
-var b = a;
-return b;
+  var a = g();
+  var b = a;
+  return b;
 }
 function i() {
-var m = function() {};
-var n = m;
+  var m = function() {};
+  var n = m;
 }
 function j() {
-const k = 1;
-var p = k;
+  const k = 1;
+  var p = k;
 }
 ```
 
@@ -91,4 +91,10 @@ function f(){var a=g();var b=a}function h(){var a=g();var b=a;return b}function 
 
 ```
 function f(){g()}function h(){return g()}function i(){}function j(){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var a = g(); var b = a } function h(){ var a = g(); var b = a; return b } function i(){ var m = function(){}; var n = m } function j(){ const k = 1; var p = k }
 ```

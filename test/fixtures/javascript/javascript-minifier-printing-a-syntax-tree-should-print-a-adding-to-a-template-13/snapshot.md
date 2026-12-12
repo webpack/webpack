@@ -31,7 +31,7 @@ Program[0,43] sourceType="module"
 
 ```
 function f(x, y, g) {
-return [ `a${`b${x}` + 1}c` ];
+  return [`a${`b${x}` + 1}c`];
 }
 ```
 
@@ -45,4 +45,10 @@ function f(x,y,g){return[`a${`b${x}`+1}c`]}
 
 ```
 function f(x,y,g){return[`ab${x}1c`]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,y,g){return[`a${`b${x}`+1}c`]}
 ```

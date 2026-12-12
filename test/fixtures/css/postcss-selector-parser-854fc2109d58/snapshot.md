@@ -24,11 +24,17 @@ Stylesheet[0,32]
 
 ```
 a:where(:not(:hover)) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a:where(:not(:hover)){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:where(:not(:hover)){color:red}

@@ -24,9 +24,9 @@ Program[0,42] sourceType="module"
 
 ```
 class A {
-m() {
-a();
-}
+  m() {
+    a();
+  }
 }
 ```
 
@@ -34,4 +34,16 @@ a();
 
 ```
 class A{m(){a()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  m() {
+    // c
+    a();
+  }
+}
+
 ```

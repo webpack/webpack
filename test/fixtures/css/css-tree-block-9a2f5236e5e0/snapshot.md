@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 a {
-bada: boom?;
+  bada: boom?;
 }
 ```
 
@@ -27,4 +27,10 @@ bada: boom?;
 
 ```
 a{bada:boom?}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{bada: boom? }
 ```

@@ -25,7 +25,7 @@ Stylesheet[0,43]
 
 ```
 a {
-height: calc(env(--some-var) + 10px);
+  height: calc(env(--some-var) + 10px);
 }
 ```
 
@@ -33,4 +33,10 @@ height: calc(env(--some-var) + 10px);
 
 ```
 a{height:calc(env(--some-var) + 10px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: calc(env(--some-var) + 10px); }
 ```

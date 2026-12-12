@@ -26,17 +26,23 @@ Stylesheet[0,18]
 
 ```
 a {
-i {
-y: 2;
-}
+  i {
+    y: 2;
+  }
 }b {
-i {
-y: 2;
-}
+  i {
+    y: 2;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{i{y:2}}b{i{y:2}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{i{y:2}}b{i{y:2}}

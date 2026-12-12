@@ -26,108 +26,54 @@ Stylesheet[0,30006]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 48011, sha256 123ef69c5cf138cd
+length 54013, sha256 60350f3fb2b54895
 a {
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c 
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {
 …
-
-b c {
 }
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-b c {
-}
-d: 1;
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  b c {}
+  d: 1;
 }
 ```
 
@@ -135,4 +81,13 @@ d: 1;
 
 ```
 a{d:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 30006, sha256 30d77dc2285626be
+a{b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c
+…
+}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}d:1}
 ```

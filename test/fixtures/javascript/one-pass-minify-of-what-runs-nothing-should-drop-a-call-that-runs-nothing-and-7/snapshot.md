@@ -29,9 +29,9 @@ Program[0,52] sourceType="module"
 
 ```
 function f() {
-return function(x) {
-return 1;
-}(g()) ? c : d;
+  return function(x) {
+    return 1;
+  }(g()) ? c : d;
 }
 ```
 
@@ -45,4 +45,10 @@ function f(){return function(x){return 1}(g())?c:d}
 
 ```
 function f(){return function(){return 1}(g())?c:d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return(function(x){return 1})(g())?c:d}
 ```

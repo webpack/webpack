@@ -51,8 +51,8 @@ Program[0,141] sourceType="module"
 ```
 var a = 1;
 function run(flag) {
-if (flag) if (((a = 0) || "set") && 0) var kept;
-return [ a, kept ];
+  if (flag) if (((a = 0) || "set") && 0) var kept;
+  return [a, kept];
 }
 console.log(run(true), run(false));
 ```
@@ -67,4 +67,17 @@ var a=1;function run(flag){if(flag)if(((a=0)||"set")&&0)var kept;return[a,kept]}
 
 ```
 var a=1;function run(r){if(r&&(a=0,0))var e;return[a,e]}console.log(run(!0),run(!1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 1;
+function run(flag) {
+	if (flag)
+		if (((a = 0) || "set") && 0) var kept;
+	return [a, kept];
+}
+console.log(run(true), run(false));
+
 ```

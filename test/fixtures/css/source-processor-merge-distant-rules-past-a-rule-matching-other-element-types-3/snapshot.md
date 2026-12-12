@@ -27,11 +27,11 @@ Stylesheet[0,45]
 
 ```
 h1 {
-color: red;
+  color: red;
 }[title] {
-color: blue;
+  color: blue;
 }h2 {
-color: red;
+  color: red;
 }
 ```
 
@@ -42,6 +42,12 @@ h1{color:red}[title]{color:blue}h2{color:red}
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+h1{color:red}[title]{color:blue}h2{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 h1{color:red}[title]{color:blue}h2{color:red}

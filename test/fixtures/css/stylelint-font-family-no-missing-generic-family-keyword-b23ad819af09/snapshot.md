@@ -19,7 +19,7 @@ Stylesheet[0,31]
 
 ```
 a {
-font-family: revert-layer;
+  font-family: revert-layer;
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: revert-layer;
 
 ```
 a{font-family:revert-layer}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: revert-layer }
 ```

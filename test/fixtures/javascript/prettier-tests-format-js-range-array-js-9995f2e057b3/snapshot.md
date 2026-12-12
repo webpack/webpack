@@ -25,11 +25,25 @@ Program[0,23] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = [ , , , , , , , a ];
+a = [, , , , , , , a];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 a=[,,,,,,,a];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a = [
+,
+,,,,
+
+,
+
+,
+a,
+]
 ```

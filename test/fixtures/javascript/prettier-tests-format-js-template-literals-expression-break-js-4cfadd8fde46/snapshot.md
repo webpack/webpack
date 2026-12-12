@@ -107,9 +107,15 @@ Program[0,611] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-_ = `\n  <div>${long_cond && long_cond && long_cond && long_cond && long_cond ? "content" : ""}</div>\n`;
-_ = `\n  <div>${long_cond && long_cond && long_cond && long_cond && long_cond ? "content" : ""}</div>\n`;
-_ = `\n  <div>${long_cond && long_cond && long_cond && long_cond && long_cond ? "content" : ""}</div>\n`;
+_ =
+  `\n  <div>${long_cond && long_cond && long_cond && long_cond &&
+    long_cond ? "content" : ""}</div>\n`;
+_ =
+  `\n  <div>${long_cond && long_cond && long_cond && long_cond &&
+    long_cond ? "content" : ""}</div>\n`;
+_ =
+  `\n  <div>${long_cond && long_cond && long_cond && long_cond &&
+    long_cond ? "content" : ""}</div>\n`;
 _ = unknown`
   <div>${long_cond && long_cond && long_cond && long_cond && long_cond ? "content" : ""}</div>
 `;
@@ -126,4 +132,28 @@ _=`\n  <div>${long_cond&&long_cond&&long_cond&&long_cond&&long_cond?"content":""
 `;_=html`
   <div>${long_cond&&long_cond&&long_cond&&long_cond&&long_cond?"content":""}</div>
 `;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// https://github.com/prettier/prettier/issues/18369
+
+_ = `
+  <div>${long_cond && long_cond && long_cond && long_cond && long_cond ? "content" : ""}</div>
+`;
+_ = /* comment */ `
+  <div>${long_cond && long_cond && long_cond && long_cond && long_cond ? "content" : ""}</div>
+`;
+_ = /* HTML */ `
+  <div>${long_cond && long_cond && long_cond && long_cond && long_cond ? "content" : ""}</div>
+`;
+
+_ = unknown`
+  <div>${long_cond && long_cond && long_cond && long_cond && long_cond ? "content" : ""}</div>
+`;
+_ = html`
+  <div>${long_cond && long_cond && long_cond && long_cond && long_cond ? "content" : ""}</div>
+`;
+
 ```

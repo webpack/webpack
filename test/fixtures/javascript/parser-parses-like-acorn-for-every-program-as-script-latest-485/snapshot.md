@@ -27,3 +27,9 @@ for (using of = 1; ;) break;
 ```
 for(using of=1;;)break;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (using of = 1;;) break;
+```

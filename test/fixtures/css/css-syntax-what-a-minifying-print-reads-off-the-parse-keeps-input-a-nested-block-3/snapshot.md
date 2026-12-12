@@ -24,8 +24,8 @@ warning[8,9]:missing-qualified-rule-block
 
 ```
 a {
-foo\\;
-color: red;
+  foo\\;
+  color: red;
 }
 ```
 
@@ -33,4 +33,10 @@ color: red;
 
 ```
 a{foo\\;color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{foo\\ ;color:red}
 ```

@@ -25,11 +25,17 @@ Stylesheet[0,38]
 
 ```
 .a:where(input::-ms-expand) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a:where(input::-ms-expand){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a:where(input::-ms-expand){color:red}

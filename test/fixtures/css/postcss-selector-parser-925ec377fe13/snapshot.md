@@ -28,13 +28,19 @@ warning[6,7]:unexpected-right-curly-bracket
 
 ```
 $ {
-Step;
+  Step;
 }:nth-child(odd) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+${Step}:nth-child(odd){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ${Step}:nth-child(odd){color:red}

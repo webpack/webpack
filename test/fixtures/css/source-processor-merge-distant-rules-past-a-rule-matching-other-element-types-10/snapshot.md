@@ -28,11 +28,11 @@ Stylesheet[0,43]
 
 ```
 h1 {
-color: red;
+  color: red;
 }h3,h2 {
-color: blue;
+  color: blue;
 }h2 {
-color: red;
+  color: red;
 }
 ```
 
@@ -46,4 +46,10 @@ h1{color:red}h2,h3{color:blue}h2{color:red}
 
 ```
 h1{color:red}h2,h3{color:blue}h2{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h1{color:red}h3,h2{color:blue}h2{color:red}
 ```

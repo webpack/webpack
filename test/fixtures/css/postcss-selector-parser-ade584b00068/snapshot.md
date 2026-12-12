@@ -29,7 +29,7 @@ Stylesheet[0,30]
 
 ```
 [foo | bar = baz] {
-color: red;
+  color: red;
 }
 ```
 
@@ -37,4 +37,10 @@ color: red;
 
 ```
 [foo| bar=baz]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[ foo | bar = baz ]{color:red}
 ```

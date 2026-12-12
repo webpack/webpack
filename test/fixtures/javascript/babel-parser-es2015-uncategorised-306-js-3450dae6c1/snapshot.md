@@ -28,3 +28,9 @@ var [localVar = defaultValue] = obj;
 ```
 var[localVar=defaultValue]=obj;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var [localVar = defaultValue] = obj
+```

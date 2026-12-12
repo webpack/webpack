@@ -16,11 +16,11 @@ Program[0,5] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ /q/ ];
-```
-
-## prints {"mode":"minify"}: code
-
-```
 [/q/];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[/q/]
 ```

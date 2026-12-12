@@ -20,11 +20,17 @@ Stylesheet[0,23]
 
 ```
 a {
-margin: revert revert;
+  margin: revert revert;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{margin:revert revert}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{margin:revert revert}

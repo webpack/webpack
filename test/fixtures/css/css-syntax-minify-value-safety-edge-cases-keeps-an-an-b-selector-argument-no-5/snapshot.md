@@ -21,11 +21,17 @@ Stylesheet[0,38]
 
 ```
 a:nth-child(99999999999999999999) {
-b: c;
+  b: c;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a:nth-child(99999999999999999999){b:c}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:nth-child(99999999999999999999){b:c}

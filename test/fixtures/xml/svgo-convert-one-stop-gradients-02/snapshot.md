@@ -45,13 +45,18 @@ Document[0,431]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="744.09448" height="1052.3622">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  version="1.1" width="744.09448" height="1052.3622"
+>
   <defs>
     <linearGradient id="a">
       <stop style="stop-color:#a8c4cc"/>
     </linearGradient>
-    <linearGradient x1="353.83112" y1="396.85037" x2="496.56262" y2="396.85037" id="b" xlink:href="#a"/>
+    <linearGradient
+  x1="353.83112" y1="396.85037" x2="496.56262" y2="396.85037" id="b"
+  xlink:href="#a"
+/>
   </defs>
   <rect width="150" height="150" x="350" y="350" style="fill:url(#b)"/>
 </svg>
@@ -75,4 +80,20 @@ Document[0,431]
 
 ```
 <svg height="1052.3622" width="744.09448" xmlns="http://www.w3.org/2000/svg"><path d="M350 350H500V500H350" fill="#a8c4cc"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="744.09448" height="1052.3622">
+  <defs>
+    <linearGradient id="a">
+      <stop style="stop-color:#a8c4cc"/>
+    </linearGradient>
+    <linearGradient x1="353.83112" y1="396.85037" x2="496.56262" y2="396.85037" id="b" xlink:href="#a"/>
+  </defs>
+  <rect width="150" height="150" x="350" y="350" style="fill:url(#b)"/>
+</svg>
+
 ```

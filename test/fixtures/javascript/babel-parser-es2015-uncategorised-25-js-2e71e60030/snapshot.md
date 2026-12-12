@@ -27,3 +27,9 @@ new (raw`42`);
 ```
 new(raw`42`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new raw`42`
+```

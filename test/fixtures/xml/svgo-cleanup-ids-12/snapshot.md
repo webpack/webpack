@@ -41,7 +41,10 @@ Document[0,357]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 230 120">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  viewBox="0 0 230 120"
+>
     <circle id="garbage1" fill="red" cx="60" cy="60" r="50"/>
     <rect id="garbage2" fill="blue" x="120" y="10" width="100" height="100"/>
     <view id="xyzgarbage1" viewBox="0 0 120 120"/>
@@ -53,4 +56,27 @@ Document[0,357]
 
 ```
 <svg viewBox="0 0 230 120" xmlns="http://www.w3.org/2000/svg"><circle id="garbage1" fill="red" cx="60" cy="60" r="50"/><path id="garbage2" fill="blue" d="M120 10H220V110H120z"/><view id="xyzgarbage1" viewBox="0 0 120 120"/><view id="xyzgarbage2" viewBox="110 0 120 120"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 230 120">
+    <circle id="garbage1" fill="red" cx="60" cy="60" r="50"/>
+    <rect id="garbage2" fill="blue" x="120" y="10" width="100" height="100"/>
+    <view id="xyzgarbage1" viewBox="0 0 120 120"/>
+    <view id="xyzgarbage2" viewBox="110 0 120 120"/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 230 120">
+    <circle id="garbage1" fill="red" cx="60" cy="60" r="50"/>
+    <rect id="garbage2" fill="blue" x="120" y="10" width="100" height="100"/>
+    <view id="xyzgarbage1" viewBox="0 0 120 120"/>
+    <view id="xyzgarbage2" viewBox="110 0 120 120"/>
+</svg>
+
 ```

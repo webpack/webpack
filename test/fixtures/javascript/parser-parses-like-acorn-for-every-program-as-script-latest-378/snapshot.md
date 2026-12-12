@@ -28,3 +28,9 @@ x = "\0";
 ```
 "use strict";x="\0";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+'use strict'; x = '\0';
+```

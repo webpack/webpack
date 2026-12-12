@@ -23,11 +23,17 @@ Stylesheet[0,25]
 
 ```
 ::slotted(,.b) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+::slotted(,.b){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ::slotted(,.b){color:red}

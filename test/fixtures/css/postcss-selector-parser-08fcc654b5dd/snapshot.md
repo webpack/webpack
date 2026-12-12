@@ -29,7 +29,7 @@ Stylesheet[0,29]
 
 ```
 :is(p, li, dt, dd) {
-color: red;
+  color: red;
 }
 ```
 
@@ -37,4 +37,10 @@ color: red;
 
 ```
 :is(p,li,dt,dd){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(p, li, dt, dd){color:red}
 ```

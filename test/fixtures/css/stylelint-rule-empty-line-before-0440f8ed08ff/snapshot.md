@@ -29,13 +29,13 @@ Stylesheet[0,59]
 
 ```
 a {
-color: pink;
-b {
-color: red;
-}
-c {
-color: blue;
-}
+  color: pink;
+  b {
+    color: red;
+  }
+  c {
+    color: blue;
+  }
 }
 ```
 
@@ -43,4 +43,15 @@ color: blue;
 
 ```
 a{color:pink;b{color:red}c{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+ color: pink; 
+
+ b {color: red; } 
+ c {color: blue; }
+}
 ```

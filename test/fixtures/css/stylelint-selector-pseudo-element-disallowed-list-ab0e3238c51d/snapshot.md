@@ -33,6 +33,16 @@ Stylesheet[15,82]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::before, a::before, a::before {
-}
+a::before, a::before, a::before {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+a::before, /* a comment */
+a::before,
+/* a comment */
+a::before
+{}
 ```

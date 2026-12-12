@@ -24,10 +24,10 @@ Stylesheet[0,35]
 
 ```
 a {
-b {
-width: 100%;
-}
-color: red;
+  b {
+    width: 100%;
+  }
+  color: red;
 }
 ```
 
@@ -35,4 +35,10 @@ color: red;
 
 ```
 a{b{width:100%}color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { width: 100% } color: red; }
 ```

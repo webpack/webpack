@@ -25,7 +25,7 @@ Program[0,27] sourceType="module"
 
 ```
 function f() {
-if (0 && x()) g();
+  if (0 && x()) g();
 }
 ```
 
@@ -39,4 +39,10 @@ function f(){if(0&&x())g()}
 
 ```
 function f(){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(0&&x())g()}
 ```

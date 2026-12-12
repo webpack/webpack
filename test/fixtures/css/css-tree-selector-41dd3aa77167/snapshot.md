@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 .\31 \ b {
-color: red;
+  color: red;
 }
 ```
 
@@ -27,4 +27,10 @@ color: red;
 
 ```
 .\31\ b{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.\31 \ b{color:red}
 ```

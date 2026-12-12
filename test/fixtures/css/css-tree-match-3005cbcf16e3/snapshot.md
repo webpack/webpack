@@ -22,7 +22,7 @@ Stylesheet[0,20]
 
 ```
 a {
-p: atan2(1px, 2px);
+  p: atan2(1px, 2px);
 }
 ```
 
@@ -30,4 +30,10 @@ p: atan2(1px, 2px);
 
 ```
 a{p:atan2(1px,2px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:atan2(1px, 2px)}
 ```

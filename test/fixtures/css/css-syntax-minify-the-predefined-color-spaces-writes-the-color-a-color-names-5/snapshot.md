@@ -27,7 +27,7 @@ Stylesheet[0,29]
 
 ```
 a {
-color: color(srgb 1 0 0/.5);
+  color: color(srgb 1 0 0/.5);
 }
 ```
 
@@ -35,4 +35,10 @@ color: color(srgb 1 0 0/.5);
 
 ```
 a{color:#ff000080}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color(srgb 1 0 0/.5)}
 ```

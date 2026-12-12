@@ -23,7 +23,7 @@ Program[0,31] sourceType="module"
 
 ```
 function f() {
-using[x] = a;
+  using[x] = a;
 }
 ```
 
@@ -31,4 +31,10 @@ using[x] = a;
 
 ```
 function f(){using[x]=a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { using [x] = a; }
 ```

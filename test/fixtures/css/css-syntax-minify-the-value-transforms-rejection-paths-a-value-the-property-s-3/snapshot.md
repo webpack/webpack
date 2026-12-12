@@ -20,7 +20,7 @@ Stylesheet[0,40]
 
 ```
 a {
-background-repeat: no-repeat no-repeat;
+  background-repeat: no-repeat no-repeat;
 }
 ```
 
@@ -28,4 +28,10 @@ background-repeat: no-repeat no-repeat;
 
 ```
 a{background-repeat:no-repeat}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-repeat:no-repeat no-repeat}
 ```

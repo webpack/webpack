@@ -34,7 +34,7 @@ Program[0,40] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a, b = 1} = obj);
+({ a, b = 1 } = obj);
 [x = 2, ...r] = arr;
 ```
 
@@ -42,4 +42,10 @@ Program[0,40] sourceType="module"
 
 ```
 ({a,b=1}=obj);[x=2,...r]=arr;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({a, b = 1} = obj); [x = 2, ...r] = arr;
 ```

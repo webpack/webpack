@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,23] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,1133]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,1133] name="html" name[17,21] content[22,1133] startTag[16,22]
     childNodes[0]: Element[23,62] name="head" name[24,28] content[29,62] startTag[23,29]
@@ -174,4 +174,33 @@ Document[0,0]
 
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+<title>Empty attributes</title>
+</head>
+<body>
+<div class="" id="" style="" dir="">dropped</div>
+<div class="  " id="&#x20;">whitespace is empty too, however it is spelled</div>
+<div class>valueless is the empty value</div>
+<div title="" lang="">kept: an empty value means something the spec does not give absence</div>
+<div part="">dropped: an empty token list is no tokens</div>
+<a href="x" rel="" ping="">dropped: on the element that carries them</a>
+<table><tr><td headers="">dropped: here too</table>
+<x-foo rel="" ping="" headers="" blocking="" sizes="">kept: none of these are the spec's here</x-foo>
+<div rel="" for="">kept: an author attribute, whatever a script reads back</div>
+<label for="">kept: one id on a label, and an id may be empty</label>
+<output for="">dropped: a token list on this one</output>
+<iframe sandbox="" src="x.html"></iframe>
+<div onclick="" onmouseover="">kept: an empty handler still reads back as one</div>
+<div data-x="" aria-label="" role="">kept: not in the table</div>
+<div class="a" id="b" style="color:red" dir="rtl">kept: carries a value</div>
+</body>
+</html>
+
 ```

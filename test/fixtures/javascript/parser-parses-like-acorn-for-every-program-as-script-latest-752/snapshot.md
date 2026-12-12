@@ -32,3 +32,9 @@ let [y] = 1;
 ```
 let[x]=1;let[y]=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let [x] = 1; let　/* a */ [y] = 1;
+```

@@ -43,3 +43,9 @@ Stylesheet[0,87]
 ```
 @import "a.css" supports(display:flex) tv;@import "a.css" supports(display:grid) tv;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import "a.css" supports(display: flex) tv; @import "a.css" supports(display: grid) tv;
+```

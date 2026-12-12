@@ -7,7 +7,7 @@ open[0,11|1,10] text[11,56] end=56
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,56]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -21,10 +21,18 @@ Document[0,0]
 warning[0,11]:expected-doctype-but-got-start-tag warning[56,56]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<plaintext>&amp;<p class=x><xmp><head><math/>
+</option>
+
+```
+
 ## parses {"options":{"fragmentContext":"svg path","scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,56]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,16] name="plaintext" svg name[1,10] content[11,16] startTag[0,11]
       childNodes: Text[11,16] value="&"
@@ -38,12 +46,4 @@ Document[0,0]
 
 ```
 warning[16,27]:unexpected-html-element-in-foreign-content warning[56,56]:expected-named-closing-tag-but-got-eof
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-<plaintext>&amp;<p class=x><xmp><head><math/>
-</option>
-
 ```

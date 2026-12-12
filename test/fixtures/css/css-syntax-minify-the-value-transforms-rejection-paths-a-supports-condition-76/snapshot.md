@@ -33,9 +33,9 @@ Stylesheet[0,46]
 
 ```
 @supports selector(.a + .b ~ .c) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -43,4 +43,10 @@ color: red;
 
 ```
 @supports selector(.a+.b~.c){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(.a + .b ~ .c){a{color:red}}
 ```

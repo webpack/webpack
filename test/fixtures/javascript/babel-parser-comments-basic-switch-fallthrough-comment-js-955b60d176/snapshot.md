@@ -23,9 +23,9 @@ Program[0,92] sourceType="module"
 
 ```
 switch (foo) {
-case 1:
-case 2:
-doIt();
+  case 1:
+  case 2:
+  doIt();
 }
 ```
 
@@ -33,4 +33,17 @@ doIt();
 
 ```
 switch(foo){case 1:case 2:doIt()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(foo) {
+    // foo
+    case 1:
+        // falls through
+    case 2:
+        doIt();
+}
+
 ```

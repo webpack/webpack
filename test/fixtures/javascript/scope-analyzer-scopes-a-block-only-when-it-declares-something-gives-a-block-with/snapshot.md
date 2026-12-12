@@ -20,8 +20,8 @@ Program[0,13] sourceType="module"
 
 ```
 {
-let a;
-a;
+  let a;
+  a;
 }
 ```
 
@@ -29,4 +29,10 @@ a;
 
 ```
 {let a;a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{ let a; a; }
 ```

@@ -26,9 +26,9 @@ Stylesheet[0,77]
 
 ```
 a {
-border-radius: 4px;
-border-bottom: 1px solid red;
-border-bottom-right-radius: 0;
+  border-radius: 4px;
+  border-bottom: 1px solid red;
+  border-bottom-right-radius: 0;
 }
 ```
 
@@ -42,4 +42,10 @@ a{border-radius:4px 4px 0;border-bottom:1px solid red}
 
 ```
 a{border-radius:4px 4px 0;border-bottom:1px solid red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-radius:4px;border-bottom:1px solid red;border-bottom-right-radius:0}
 ```

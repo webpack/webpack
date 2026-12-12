@@ -24,9 +24,9 @@ Stylesheet[0,36]
 
 ```
 .gone\.x {
-color: red;
+  color: red;
 }.kept {
-color: blue;
+  color: blue;
 }
 ```
 
@@ -40,4 +40,10 @@ color: blue;
 
 ```
 .kept{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.gone\.x{color:red}.kept{color:blue}
 ```

@@ -28,16 +28,23 @@ Program[0,54] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = class {
-static #a;
-static m() {
-return this.#a;
-}
-};
+x =
+  class {
+    static #a;
+    static m() {
+      return this.#a;
+    }
+  };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x=class{static#a;static m(){return this.#a}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = class { static #a; static m() { return this.#a } }
 ```

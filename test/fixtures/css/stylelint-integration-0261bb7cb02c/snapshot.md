@@ -22,8 +22,8 @@ Stylesheet[0,41]
 
 ```
 a {
-color: #fff;
-transform: scale(0.7);
+  color: #fff;
+  transform: scale(0.7);
 }
 ```
 
@@ -31,4 +31,10 @@ transform: scale(0.7);
 
 ```
 a{color:#fff;transform:scale(.7)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: #fff; transform: scale(0.7); }
 ```

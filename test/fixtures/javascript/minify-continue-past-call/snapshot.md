@@ -26,8 +26,8 @@ Program[0,44] sourceType="module"
 
 ```
 a: do {
-if (x) continue a;
-y();
+  if (x) continue a;
+  y();
 } while (z);
 ```
 
@@ -41,4 +41,11 @@ a:do{if(x)continue a;y()}while(z);
 
 ```
 do{x||y()}while(z);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a: do { if (x) continue a; y(); } while (z)
+
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,24]
 
 ```
 a {
-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 ```
 
@@ -47,6 +47,12 @@ a{text-size-adjust:100%}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
+
+```
+a{text-size-adjust:100%}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{text-size-adjust:100%}

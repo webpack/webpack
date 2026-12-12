@@ -51,24 +51,30 @@ Stylesheet[0,87]
 
 ```
 @layer a.b {
-.p {
-c: 1;
-}
-.chk,.rad {
-cursor: not-allowed;
-opacity: .2;
-}
-.r {
-c: 3;
-}
+  .p {
+    c: 1;
+  }
+  .chk,.rad {
+    cursor: not-allowed;
+    opacity: .2;
+  }
+  .r {
+    c: 3;
+  }
 }@layer a.b.c {
-.q {
-c: 2;
-}
+  .q {
+    c: 2;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@layer a.b{.p{c:1}.chk,.rad{cursor:not-allowed;opacity:.2}.r{c:3}}@layer a.b.c{.q{c:2}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer a.b{.p{c:1}.chk,.rad{cursor:not-allowed;opacity:.2}.r{c:3}}@layer a.b.c{.q{c:2}}

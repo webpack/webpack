@@ -18,9 +18,9 @@ Root[0,74]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
----
+***
 
 <!-- @prettier -->
 
@@ -47,4 +47,16 @@ I     should      be      formatted       !!
 <!-- @prettier -->
 
 I     should      be      formatted       !!
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+---
+
+<!-- @prettier -->
+
+I     should      be      formatted       !!
+
 ```

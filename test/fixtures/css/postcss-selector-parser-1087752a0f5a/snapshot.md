@@ -26,7 +26,7 @@ Stylesheet[0,35]
 
 ```
 [postcss|href= test] {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,4 +34,10 @@ color: red;
 
 ```
 [postcss|href=test]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[postcss|href=  test  ] {color:red}
 ```

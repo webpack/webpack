@@ -7,7 +7,7 @@ attr[4,9|11,14|10,11|14,15]' open[0,16|1,3] attr[20,25|27,29|26,27|29,30]' open[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,37]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,4 +34,10 @@ warning[0,16]:expected-doctype-but-got-start-tag
 
 ```
 <ol start=-1><li value=3>a</ol>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<ol start='-01'><li value=' 3'>a</ol>
 ```

@@ -26,8 +26,8 @@ Program[0,50] sourceType="module"
 
 ```
 export function f() {
-const r = new C;
-return r();
+  const r = new C;
+  return r();
 }
 ```
 
@@ -41,4 +41,10 @@ export function f(){const r=new C;return r()}
 
 ```
 export function f(){return(new C)()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(){ const r = new C; return r() }
 ```

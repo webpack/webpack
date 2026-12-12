@@ -28,8 +28,8 @@ Stylesheet[0,45]
 
 ```
 a {
-font: italic 700 12px/1 serif;
-line-height: 2;
+  font: italic 700 12px/1 serif;
+  line-height: 2;
 }
 ```
 
@@ -43,4 +43,10 @@ a{font:italic 700 12px/2 serif}
 
 ```
 a{font:italic 700 12px/2 serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:italic 700 12px/1 serif;line-height:2}
 ```

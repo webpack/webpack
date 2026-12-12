@@ -25,3 +25,9 @@ var x = "a😀b";
 ```
 var x="a😀b";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = "a\u{1F600}b"
+```

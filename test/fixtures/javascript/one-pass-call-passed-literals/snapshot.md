@@ -159,26 +159,26 @@ Program[0,827] sourceType="module"
 
 ```
 function compare() {
-const isUnder = accuracy => 75 <= accuracy;
-return [ isUnder(0), isUnder(100) ];
+  const isUnder = accuracy => 75 <= accuracy;
+  return [isUnder(0), isUnder(100)];
 }
 function add() {
-const inc = x => x + 1;
-const scale = (a, b = 2) => a * b;
-const shout = text => text + "!";
-return [ inc(1), inc(2), scale(3), scale(3, 4), shout("hi"), shout(1) ];
+  const inc = x => x + 1;
+  const scale = (a, b = 2) => a * b;
+  const shout = text => text + "!";
+  return [inc(1), inc(2), scale(3), scale(3, 4), shout("hi"), shout(1)];
 }
 function declared() {
-function half(value) {
-return value / 2;
-}
-return half(9) + half(1);
+  function half(value) {
+    return value / 2;
+  }
+  return half(9) + half(1);
 }
 function kept(unknown) {
-const inc = x => x + 1;
-const read = text => text.length;
-const run = x => [ x ].concat(1);
-return [ inc(unknown), read("abc"), run(2) ];
+  const inc = x => x + 1;
+  const read = text => text.length;
+  const run = x => [x].concat(1);
+  return [inc(unknown), read("abc"), run(2)];
 }
 console.log(compare(), add(), declared(), kept(5));
 ```
@@ -199,4 +199,36 @@ function compare(){return[!1,!0]}function add(){return[2,3,6,12,"hi!","1!"]}func
 
 ```
 console.log(function(){return[!1,!0]}(),function(){return[2,3,6,12,"hi!","1!"]}(),5,[6,"abc".length,[2,1]]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A call passing literals to a function returning what its parameters fold
+// to prints that value, each parameter read as the literal passed.
+function compare() {
+	const isUnder = (accuracy) => 75 <= accuracy;
+	return [isUnder(0), isUnder(100)];
+}
+function add() {
+	const inc = (x) => x + 1;
+	const scale = (a, b = 2) => a * b;
+	const shout = (text) => text + "!";
+	return [inc(1), inc(2), scale(3), scale(3, 4), shout("hi"), shout(1)];
+}
+function declared() {
+	function half(value) {
+		return value / 2;
+	}
+	return half(9) + half(1);
+}
+// A name, a call or a member in what it returns keeps the call.
+function kept(unknown) {
+	const inc = (x) => x + 1;
+	const read = (text) => text.length;
+	const run = (x) => [x].concat(1);
+	return [inc(unknown), read("abc"), run(2)];
+}
+console.log(compare(), add(), declared(), kept(5));
+
 ```

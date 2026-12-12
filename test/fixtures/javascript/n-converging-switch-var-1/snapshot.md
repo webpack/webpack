@@ -98,28 +98,28 @@ Program[0,437] sourceType="module"
 ```
 var log = [];
 function f(v) {
-log.push(v);
-return v;
+  log.push(v);
+  return v;
 }
 switch (f(1)) {
-default:
-var b;
+  default:
+  var b;
 }
 switch (f(2)) {
-case 1:
-default:
-f(3);
-var c;
-f(4);
+  case 1:
+  default:
+  f(3);
+  var c;
+  f(4);
 }
 if (log.length) switch (f(5)) {
-default:
-f(6);
-var d;
+  default:
+  f(6);
+  var d;
 }
 if (log.length) switch (f(7)) {
-default:
-var e;
+  default:
+  var e;
 }
 console.log(log.join(), b, c, d, e);
 ```
@@ -134,4 +134,19 @@ var log=[];function f(v){log.push(v);return v}switch(f(1)){default:var b}switch(
 
 ```
 var log=[],b;function f(v){return log.push(v),v}f(1);f(2),f(3),f(4);var c;if(log.length){f(5),f(6);var d}if(log.length){f(7);var e}console.log(log.join(),b,c,d,e);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function f(v) { log.push(v); return v; }
+// A `var` setting nothing that every case falls into is declared after what runs.
+switch (f(1)) { default: var b; }
+switch (f(2)) { case 1: default: f(3); var c; f(4); }
+// As a body it keeps its braces, or stays where nothing else runs.
+if (log.length) switch (f(5)) { default: f(6); var d; }
+if (log.length) switch (f(7)) { default: var e; }
+console.log(log.join(), b, c, d, e);
+
 ```

@@ -26,10 +26,10 @@ Program[0,54] sourceType="module"
 
 ```
 if (a) {
-b();
+  b();
 }
 if (a) {
-b();
+  b();
 }
 ```
 
@@ -43,4 +43,10 @@ if(a){b()}if(a){b()}
 
 ```
 if(a)/* before */{b()}if(a){b()/* after */}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) /* before */ { b() } if (a) { b() /* after */ }
 ```

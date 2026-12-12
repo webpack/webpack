@@ -28,7 +28,7 @@ Stylesheet[0,32]
 
 ```
 a {
-width: calc(10px * 2 / 2);
+  width: calc(10px * 2 / 2);
 }
 ```
 
@@ -36,4 +36,10 @@ width: calc(10px * 2 / 2);
 
 ```
 a{width:10px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: calc(10px * 2 / 2); }
 ```

@@ -29,7 +29,7 @@ Stylesheet[0,35]
 
 ```
 a {
-top: calc(calc(1em * 2) / 3);
+  top: calc(calc(1em * 2) / 3);
 }
 ```
 
@@ -37,4 +37,10 @@ top: calc(calc(1em * 2) / 3);
 
 ```
 a{top:calc(2em/3)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(calc(1em * 2) / 3); }
 ```

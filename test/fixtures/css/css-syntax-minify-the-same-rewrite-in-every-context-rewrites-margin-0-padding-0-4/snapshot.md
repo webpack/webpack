@@ -31,12 +31,12 @@ Stylesheet[0,82]
 
 ```
 @supports (display:grid) {
-.a {
-margin: 0;
-padding: 0;
-list-style: none;
-margin-left: -15px;
-}
+  .a {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    margin-left: -15px;
+  }
 }
 ```
 
@@ -50,4 +50,10 @@ margin-left: -15px;
 
 ```
 @supports(display:grid){.a{margin:0 0 0-15px;padding:0;list-style:none}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{margin:0;padding:0;list-style:none;margin-left:-15px}}
 ```

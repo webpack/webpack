@@ -22,15 +22,15 @@ Root[0,44]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
----
+***
 
 # Title 1
 
 Hello, world
 
----
+***
 
 text
 ```
@@ -45,7 +45,7 @@ text
 
 Hello, world
 
----
+***
 
 text
 ```
@@ -60,7 +60,23 @@ text
 
 Hello, world
 
+***
+
+text
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+---
+
+# Title 1
+
+Hello, world
+
 ---
 
 text
+
 ```

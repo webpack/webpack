@@ -25,9 +25,9 @@ Stylesheet[0,34]
 
 ```
 .search {
-& form {
-color: red;
-}
+  & form {
+    color: red;
+  }
 }
 ```
 
@@ -35,4 +35,10 @@ color: red;
 
 ```
 .search{& form{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.search { & form { color: red; } }
 ```

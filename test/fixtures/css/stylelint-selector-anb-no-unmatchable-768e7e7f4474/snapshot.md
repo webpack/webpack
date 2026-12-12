@@ -19,6 +19,5 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:nth-of-type(1) {
-}
+a:nth-of-type(1) {}
 ```

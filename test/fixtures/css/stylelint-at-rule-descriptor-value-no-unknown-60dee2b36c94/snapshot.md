@@ -39,15 +39,15 @@ Stylesheet[0,161]
 
 ```
 @mixin --qux-baz(@contents) {
-@supports (overflow-anchor: auto) {
-@font-face {
-@contents;
-}
-}
+  @supports (overflow-anchor: auto) {
+    @font-face {
+      @contents;
+    }
+  }
 }body {
-@apply --qux-baz {
-ascent-override: foo;
-}
+  @apply --qux-baz {
+    ascent-override: foo;
+  }
 }
 ```
 
@@ -55,4 +55,22 @@ ascent-override: foo;
 
 ```
 @mixin --qux-baz(@contents){@supports(overflow-anchor:auto){@font-face{@contents}}}body{@apply --qux-baz{ascent-override:foo}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@mixin --qux-baz(@contents) {
+	@supports (overflow-anchor: auto) {
+		@font-face {
+			@contents;
+		}
+	}
+}
+
+body {
+	@apply --qux-baz {
+		ascent-override: foo;
+	}
+}
 ```

@@ -33,7 +33,7 @@ Stylesheet[0,69]
 
 ```
 @custom-selector :--a :--b;@custom-selector :--b :--a;:--a {
-color: red;
+  color: red;
 }
 ```
 
@@ -47,4 +47,10 @@ color: red;
 
 ```
 :--a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-selector :--a :--b;@custom-selector :--b :--a;:--a{color:red}
 ```

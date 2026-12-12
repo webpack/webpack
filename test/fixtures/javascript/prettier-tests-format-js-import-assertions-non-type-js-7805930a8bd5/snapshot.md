@@ -20,11 +20,18 @@ Program[0,52] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import foo from "foo.json"with{lazy: "true"};
+import foo from "foo.json"with{ lazy: "true" };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 import foo from"foo.json"with{lazy:"true"};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import foo from "foo.json" assert { lazy: "true" };
+
 ```

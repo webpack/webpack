@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-list-style: SQUARE;
+  list-style: SQUARE;
 }
 ```
 
@@ -27,4 +27,10 @@ list-style: SQUARE;
 
 ```
 a{list-style:SQUARE}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: SQUARE; }
 ```

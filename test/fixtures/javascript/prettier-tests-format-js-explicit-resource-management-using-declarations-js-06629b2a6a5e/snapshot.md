@@ -42,7 +42,7 @@ Program[0,135] sourceType="module"
 
 ```
 {
-using a = foo(), b = foo();
+  using a = foo(), b = foo();
 }
 for (using a = foo(), b = foo(); ;) ;
 for (using foo of bar()) ;
@@ -52,4 +52,17 @@ for (using foo of bar()) ;
 
 ```
 {using a=foo(),b=foo()}for(using a=foo(),b=foo();;);for(using foo of bar());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  using /* 1 */ a = foo(), /* 2 */ b = foo()
+}
+
+for(using /* 1 */ a = foo(), /* 2 */ b = foo();;);
+
+for(using /* 1 */ foo of bar());
+
 ```

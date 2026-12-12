@@ -20,7 +20,7 @@ Stylesheet[0,21]
 
 ```
 a {
-display: block flow;
+  display: block flow;
 }
 ```
 
@@ -28,4 +28,10 @@ display: block flow;
 
 ```
 a{display:block}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:block flow}
 ```

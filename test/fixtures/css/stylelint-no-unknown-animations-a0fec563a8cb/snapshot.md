@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-animation-name: none;
+  animation-name: none;
 }
 ```
 
@@ -27,4 +27,10 @@ animation-name: none;
 
 ```
 a{animation-name:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-name: none; }
 ```

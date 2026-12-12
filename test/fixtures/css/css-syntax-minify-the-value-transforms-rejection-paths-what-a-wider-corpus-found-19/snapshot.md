@@ -31,7 +31,7 @@ Stylesheet[0,34]
 
 ```
 .a:hover,.b:any-link,.b:hover {
-x: 1;
+  x: 1;
 }
 ```
 
@@ -42,6 +42,12 @@ x: 1;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
+
+```
+.a:hover,.b:any-link,.b:hover{x:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a:hover,.b:any-link,.b:hover{x:1}

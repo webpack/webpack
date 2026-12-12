@@ -51,13 +51,13 @@ Program[0,100] sourceType="module"
 "aaaaaaaa";
 var a = 1, b = "FAIL";
 try {
-throw 1;
+  throw 1;
 } catch (c) {
-try {
-throw 0;
-} catch (a) {
-if (c) b = "PASS";
-}
+  try {
+    throw 0;
+  } catch (a) {
+    if (c) b = "PASS";
+  }
 }
 console.log(b);
 ```
@@ -78,4 +78,10 @@ var a="FAIL";try{throw 1}catch(c){try{throw 0}catch(t){if(c)a="PASS"}}console.lo
 
 ```
 var a="FAIL";try{throw 1}catch(c){try{throw 0}catch(t){if(c)a="PASS"}}console.log(a);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"aaaaaaaa";var a=1,b="FAIL";try{throw 1}catch(c){try{throw 0}catch(a){if(c)b="PASS"}}console.log(b);
 ```

@@ -24,11 +24,17 @@ Stylesheet[0,30]
 
 ```
 a {
-grid-area: 1/3/2/4 !important;
+  grid-area: 1/3/2/4 !important;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-area:1/3/2/4!important}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-area:1/3/2/4!important}

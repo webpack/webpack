@@ -21,11 +21,17 @@ Stylesheet[0,25]
 
 ```
 a {
-x: hypot(15e307,15e307);
+  x: hypot(15e307,15e307);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:hypot(15e307,15e307)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:hypot(15e307,15e307)}

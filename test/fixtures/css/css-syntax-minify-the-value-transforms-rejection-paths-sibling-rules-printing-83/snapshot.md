@@ -25,13 +25,19 @@ Stylesheet[0,27]
 
 ```
 a {
-top: 0;
+  top: 0;
 }b:hover(odd) {
-top: 0;
+  top: 0;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{top:0}b:hover(odd){top:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{top:0}b:hover(odd){top:0}

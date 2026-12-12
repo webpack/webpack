@@ -21,11 +21,17 @@ Stylesheet[0,25]
 
 ```
 [x="\000061b"] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+[x="\000061b"]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 [x="\000061b"]{color:red}

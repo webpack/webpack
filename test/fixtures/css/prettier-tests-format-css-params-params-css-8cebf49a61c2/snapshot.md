@@ -33,7 +33,7 @@ Stylesheet[0,97]
 
 ```
 .clusterPlannerDialog input[type="text"], .clusterPlannerDialog .uiTypeahead {
-width: 220px;
+  width: 220px;
 }
 ```
 
@@ -41,4 +41,14 @@ width: 220px;
 
 ```
 .clusterPlannerDialog .uiTypeahead,.clusterPlannerDialog input[type=text]{width:220px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.clusterPlannerDialog input[type="text"],
+.clusterPlannerDialog .uiTypeahead {
+  width: 220px;
+}
+
 ```

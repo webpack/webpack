@@ -39,11 +39,11 @@ Program[0,83] sourceType="module"
 
 ```
 function f(a, list) {
-a = g(a);
-if (list) {
-for (const s of list) h(s);
-}
-return a;
+  a = g(a);
+  if (list) {
+    for (const s of list) h(s);
+  }
+  return a;
 }
 ```
 
@@ -63,4 +63,10 @@ function f(s,t){s=g(s);if(t)for(let s of t)h(s);return s}
 
 ```
 function f(s,t){s=g(s);if(t)for(let f of t)h(f);return s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, list) { a = g(a); if (list) { for (const s of list) h(s) } return a }
 ```

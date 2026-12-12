@@ -36,7 +36,7 @@ Program[0,206] sourceType="module"
 "use strict";
 "use strict";
 function read(value) {
-return value + 1;
+  return value + 1;
 }
 console.log(read(1));
 ```
@@ -66,4 +66,18 @@ console.log(2);
 ```
 /*! A notice the minifier keeps */
 "use strict";function read(value){return value+1}console.log(read(1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! A notice the minifier keeps */
+"use strict";
+"use strict";
+// A module is strict already: its directives say nothing, the banner stays.
+function read(value) {
+	return value + 1;
+}
+console.log(read(1));
+
 ```

@@ -52,3 +52,13 @@ if (a) k(); else if (h(), 1) x(), y(); else z();
 ```
 if(g(),1)x(),y();if(a)k();else if(h(),1)x(),y();else z();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if ((g(), 1)) x(), y();
+if (a) k();
+else if ((h(), 1)) x(), y();
+else z();
+
+```

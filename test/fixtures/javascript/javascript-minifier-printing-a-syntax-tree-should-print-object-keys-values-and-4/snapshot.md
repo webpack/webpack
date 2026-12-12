@@ -44,9 +44,9 @@ Program[0,84] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(Object.keys({[1 + 1]: 1, [-1]: 2, [f()]: 3}).join());
+console.log(Object.keys({ [1 + 1]: 1, [-1]: 2, [f()]: 3 }).join());
 function f() {
-return "q";
+  return "q";
 }
 ```
 
@@ -60,4 +60,10 @@ console.log(Object.keys({[1+1]:1,[-1]:2,[f()]:3}).join());function f(){return"q"
 
 ```
 console.log(Object.keys({2:1,"-1":2,[f()]:3}).join());function f(){return"q"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(Object.keys({[1+1]:1, [-1]:2, [f()]:3}).join());function f(){return 'q'}
 ```

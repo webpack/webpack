@@ -24,7 +24,7 @@ Program[0,34] sourceType="module"
 
 ```
 function f() {
-var b = (x(), 2);
+  var b = (x(), 2);
 }
 ```
 
@@ -38,4 +38,11 @@ function f(){var b=(x(),2)}
 
 ```
 function f(){x()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { var b = (x(), 2) }
+
 ```

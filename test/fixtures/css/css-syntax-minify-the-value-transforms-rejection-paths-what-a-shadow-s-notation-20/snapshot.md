@@ -24,11 +24,17 @@ Stylesheet[0,33]
 
 ```
 a {
-box-shadow: inset 1px 1px inset;
+  box-shadow: inset 1px 1px inset;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{box-shadow:inset 1px 1px inset}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{box-shadow:inset 1px 1px inset}

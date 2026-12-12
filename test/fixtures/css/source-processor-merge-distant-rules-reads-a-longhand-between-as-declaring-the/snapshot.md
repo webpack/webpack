@@ -29,11 +29,11 @@ Stylesheet[0,42]
 
 ```
 .a {
-margin: 0;
+  margin: 0;
 }.b {
-margin-top: 1px;
+  margin-top: 1px;
 }.c {
-margin: 0;
+  margin: 0;
 }
 ```
 
@@ -44,6 +44,12 @@ margin: 0;
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+.a{margin:0}.b{margin-top:1px}.c{margin:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{margin:0}.b{margin-top:1px}.c{margin:0}

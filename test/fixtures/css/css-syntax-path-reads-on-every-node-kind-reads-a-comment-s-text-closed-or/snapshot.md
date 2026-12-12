@@ -21,8 +21,7 @@ error[14,14]:eof-in-comment
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}
+a {}
 ```
 
 ## prints {"visit":{"types":["QualifiedRule","Comment"],"fields":["value"],"exit":false}}: visits
@@ -31,4 +30,10 @@ a {
 Comment[0,7] value=" a "
 QualifiedRule[7,10] value=""
 Comment[10,14] value=" b"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a */a{}/* b
 ```

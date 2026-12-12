@@ -25,3 +25,12 @@ class foo extends f {}
 ```
 class foo extends f{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class foo extends
+  // prettier-ignore
+  f {}
+
+```

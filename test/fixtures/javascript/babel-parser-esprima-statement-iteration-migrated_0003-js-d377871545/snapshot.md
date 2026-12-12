@@ -20,8 +20,8 @@ Program[0,31] sourceType="module"
 
 ```
 {
-do {} while (false);
-false;
+  do {} while (false);
+  false;
 }
 ```
 
@@ -29,4 +29,11 @@ false;
 
 ```
 {do{}while(false);false}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{ do { } while (false) false }
+
 ```

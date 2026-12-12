@@ -21,3 +21,9 @@ error[9,9]:eof-in-qualified-rule
 ```
 undefined
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+color red
+```

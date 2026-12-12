@@ -27,10 +27,10 @@ Program[0,53] sourceType="module"
 
 ```
 q: for (;;) {
-break q;
+  break q;
 }
 r: while (1) {
-continue r;
+  continue r;
 }
 ```
 
@@ -38,4 +38,10 @@ continue r;
 
 ```
 q:for(;;){break q}r:while(1){continue r}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+q: for (;;) { break q; } r: while (1) { continue r; }
 ```

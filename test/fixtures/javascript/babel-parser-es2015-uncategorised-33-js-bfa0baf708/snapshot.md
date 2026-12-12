@@ -20,11 +20,17 @@ Program[0,23] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-e => ({property: 42});
+e => ({ property: 42 });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 e=>({property:42});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+e => ({ property: 42 })
 ```

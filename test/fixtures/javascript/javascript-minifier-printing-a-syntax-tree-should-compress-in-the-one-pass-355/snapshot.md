@@ -22,7 +22,7 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ 1, 2 ].join();
+x = [1, 2].join();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -35,4 +35,10 @@ x=[1,2].join();
 
 ```
 x=[1,/*! c */2].join();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[1,/*! c */2].join()
 ```

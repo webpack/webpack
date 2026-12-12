@@ -34,9 +34,11 @@ Program[0,65] sourceType="module"
 
 ```
 export function f(e) {
-if (a) b(); else (function(e) {
-g(e);
-})(e);
+  if (a) b(); else (
+    function(e) {
+      g(e);
+    }
+  )(e);
 }
 ```
 
@@ -50,4 +52,10 @@ export function f(e){if(a)b();else(function(e){g(e)})(e)}
 
 ```
 export function f(e){a?b():g(e)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(e){ if (a) b(); else (function(e){ g(e) })(e) }
 ```

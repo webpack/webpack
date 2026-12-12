@@ -19,11 +19,17 @@ Stylesheet[0,13]
 
 ```
 a {
-x: atan(.3);
+  x: atan(.3);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:atan(.3)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:atan(.3)}

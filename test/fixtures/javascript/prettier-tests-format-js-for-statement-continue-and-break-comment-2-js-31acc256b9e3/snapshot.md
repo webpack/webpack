@@ -138,76 +138,76 @@ Program[0,1325] sourceType="module"
 
 ```
 for (;;) {
-continue;
+  continue;
 }
 for (;;) {
-break;
+  break;
 }
 for (const f of []) {
-continue;
+  continue;
 }
 for (const f of []) {
-break;
+  break;
 }
 for (const f in {}) {
-continue;
+  continue;
 }
 for (const f in {}) {
-break;
+  break;
 }
 while (true) {
-continue;
+  continue;
 }
 while (true) {
-break;
+  break;
 }
 do {
-continue;
+  continue;
 } while (true);
 do {
-break;
+  break;
 } while (true);
 label1: for (;;) {
-continue label1;
+  continue label1;
 }
 label2: {
-break label2;
+  break label2;
 }
 for (;;) {
-continue;
+  continue;
 }
 for (;;) {
-break;
+  break;
 }
 for (const f of []) {
-continue;
+  continue;
 }
 for (const f of []) {
-break;
+  break;
 }
 for (const f in {}) {
-continue;
+  continue;
 }
 for (const f in {}) {
-break;
+  break;
 }
 while (true) {
-continue;
+  continue;
 }
 while (true) {
-break;
+  break;
 }
 do {
-continue;
+  continue;
 } while (true);
 do {
-break;
+  break;
 } while (true);
 label1: for (;;) {
-continue label1;
+  continue label1;
 }
 label2: {
-break label2;
+  break label2;
 }
 ```
 
@@ -215,4 +215,155 @@ break label2;
 
 ```
 for(;;){continue}for(;;){break}for(const f of[]){continue}for(const f of[]){break}for(const f in{}){continue}for(const f in{}){break}while(true){continue}while(true){break}do{continue}while(true);do{break}while(true);label1:for(;;){continue label1}label2:{break label2}for(;;){continue}for(;;){break}for(const f of[]){continue}for(const f of[]){break}for(const f in{}){continue}for(const f in{}){break}while(true){continue}while(true){break}do{continue}while(true);do{break}while(true);label1:for(;;){continue label1}label2:{break label2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;;) {
+    continue
+    // comment
+    ;
+}
+
+for (;;) {
+    break
+    // comment
+    ;
+}
+
+for (const f of []) {
+    continue
+    // comment
+    ;
+}
+
+for (const f of []) {
+    break
+    // comment
+    ;
+}
+
+for (const f in {}) {
+    continue
+    // comment
+    ;
+}
+
+for (const f in {}) {
+    break
+    // comment
+    ;
+}
+
+while(true) {
+    continue
+    // comment
+    ;
+}
+
+while (true) {
+    break
+    // comment
+    ;
+}
+
+do {
+    continue
+    // comment
+    ;
+} while(true);
+
+
+do {
+    break
+    // comment
+    ;
+} while(true);
+
+label1: for (;;) {
+    continue label1
+    // comment
+    ;
+}
+
+label2: {
+    break label2
+    // comment
+    ;
+};
+
+for(;;) {
+    continue
+    /* comment */
+    ;
+}
+
+for (;;) {
+    break
+    /* comment */
+    ;
+}
+
+for (const f of []) {
+    continue
+    /* comment */
+    ;
+}
+
+for (const f of []) {
+    break
+    /* comment */
+    ;
+}
+
+for (const f in {}) {
+    continue
+    /* comment */
+    ;
+}
+
+for (const f in {}) {
+    break
+    /* comment */
+    ;
+}
+
+while(true) {
+    continue
+    /* comment */
+    ;
+}
+
+while (true) {
+    break
+    /* comment */
+    ;
+}
+
+do {
+    continue
+    /* comment */
+    ;
+} while(true);
+
+
+do {
+    break
+    /* comment */
+    ;
+} while(true);
+
+label1: for (;;) {
+    continue label1
+    /* comment */
+    ;
+}
+
+label2: {
+    break label2
+    /* comment */
+    ;
+};
+
 ```

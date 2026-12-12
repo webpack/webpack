@@ -22,8 +22,8 @@ Program[0,30] sourceType="module"
 
 ```
 label: {
-let a;
-break label;
+  let a;
+  break label;
 }
 ```
 
@@ -31,4 +31,10 @@ break label;
 
 ```
 label:{let a;break label}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+label: { let a; break label; }
 ```

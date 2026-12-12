@@ -19,6 +19,5 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-@container foo-bar () {
-}
+@container foo-bar () {}
 ```

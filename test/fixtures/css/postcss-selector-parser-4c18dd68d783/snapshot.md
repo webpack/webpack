@@ -23,7 +23,7 @@ Stylesheet[0,23]
 
 ```
 div:has(a,) {
-color: red;
+  color: red;
 }
 ```
 
@@ -31,4 +31,10 @@ color: red;
 
 ```
 div:has(a,){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div:has(a, ){color:red}
 ```

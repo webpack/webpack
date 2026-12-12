@@ -24,14 +24,20 @@ Stylesheet[0,21]
 
 ```
 a {
-color: red;
-& b {
-y: 1;
-}
+  color: red;
+  & b {
+    y: 1;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red;& b{y:1}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red;& b{y:1}}

@@ -27,9 +27,9 @@ Stylesheet[0,51]
 
 ```
 @supports (--foo: green) {
-body {
-color: green;
-}
+  body {
+    color: green;
+  }
 }
 ```
 
@@ -37,4 +37,10 @@ color: green;
 
 ```
 @supports(--foo:green){body{color:green}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (--foo: green) { body { color: green; } }
 ```

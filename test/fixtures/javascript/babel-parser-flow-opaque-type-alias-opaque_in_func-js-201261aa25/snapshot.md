@@ -19,3 +19,10 @@ Program[0,11] sourceType="module"
 ```
 opaque(0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+opaque(0);
+
+```

@@ -27,9 +27,9 @@ Stylesheet[0,58]
 
 ```
 html {
-color-scheme: light dark;
+  color-scheme: light dark;
 }a {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }
 ```
 
@@ -43,4 +43,10 @@ html{color-scheme:light dark}a{color:light-dark(red,blue)}
 
 ```
 html{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){html{--webpack-light:;--webpack-dark:initial}}a{color:var(--webpack-light,red)var(--webpack-dark,blue)}:where(:root){--webpack-light:initial;--webpack-dark:}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+html{color-scheme:light dark}a{color:light-dark(red,blue)}
 ```

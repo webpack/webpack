@@ -28,3 +28,9 @@ for (var [a] in []) ;
 ```
 for(var[a]in[]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var [a] in []);
+```

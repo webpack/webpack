@@ -36,13 +36,13 @@ Stylesheet[0,116]
 
 ```
 a {
---foo: red;
+  --foo: red;
 }a {
---foo: 10px 10vh;
+  --foo: 10px 10vh;
 }@property --foo {
-syntax: "*";
-inherits: false;
-initial-value: 10px;
+  syntax: "*";
+  inherits: false;
+  initial-value: 10px;
 }
 ```
 
@@ -50,4 +50,17 @@ initial-value: 10px;
 
 ```
 a{--foo:10px 10vh}@property --foo{syntax:"*";inherits:false;initial-value:10px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: red; }
+a { --foo: 10px 10vh; }
+
+@property --foo {
+	syntax: "*";
+	inherits: false;
+	initial-value: 10px;
+}
 ```

@@ -7,7 +7,7 @@ warning[6,7]:unexpected-character-in-unquoted-attribute-value warning[8,9]:unexp
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,50]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -37,4 +37,10 @@ warning[6,7]:unexpected-character-in-unquoted-attribute-value warning[8,9]:unexp
 
 ```
 "<a b=x\"y'z<w=v`u\u0000t&amp;é c=1 d=2 e=3 f=4 g=&h i=`></a>"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"<a b=x\"y'z<w=v`u\u0000t&amp;é c=1\td=2\ne=3\ff=4\rg=&h i=`>"
 ```

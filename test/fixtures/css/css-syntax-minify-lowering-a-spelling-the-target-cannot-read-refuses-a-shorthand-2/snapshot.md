@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 a {
-place-items: left center;
+  place-items: left center;
 }
 ```
 
@@ -31,6 +31,12 @@ a{place-items:left center}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 45"]}}: code
+
+```
+a{place-items:left center}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{place-items:left center}

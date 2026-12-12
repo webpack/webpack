@@ -21,7 +21,7 @@ error[2,2]:eof-in-qualified-rule
 
 ```
  {
-a;
+  a;
 }
 ```
 
@@ -29,4 +29,10 @@ a;
 
 ```
 {a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{a
 ```

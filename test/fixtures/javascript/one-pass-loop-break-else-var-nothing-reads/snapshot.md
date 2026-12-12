@@ -65,18 +65,20 @@ Program[0,206] sourceType="module"
 ```
 var n = 0;
 function c() {
-return n++ < 3;
+  return n++ < 3;
 }
 function b() {
-return true;
+  return true;
 }
 function f(g) {
-var y = g();
-for (;c(); ) if (b()) var q = y; else break;
+  var y = g();
+  for (;c();) if (b()) var q = y; else break;
 }
-f(function() {
-return 1;
-});
+f(
+  function() {
+    return 1;
+  }
+);
 console.log(n);
 ```
 
@@ -96,4 +98,27 @@ var n=0;function c(){return n++<3}function b(){return!0}function f(g){for(g();c(
 
 ```
 var n=0;function c(){return n++<3}function b(){return!0}function f(n){for(n();c()&&b(););}f(function(){return 1}),console.log(n);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var n = 0;
+function c() {
+	return n++ < 3;
+}
+function b() {
+	return true;
+}
+function f(g) {
+	var y = g();
+	for (; c(); )
+		if (b()) var q = y;
+		else break;
+}
+f(function () {
+	return 1;
+});
+console.log(n);
+
 ```

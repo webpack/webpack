@@ -21,3 +21,11 @@ Program[0,18] sourceType="module"
 ```
 "foo".split(" ");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"foo"
+.split(" ")
+
+```

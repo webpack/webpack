@@ -142,26 +142,40 @@ Program[0,614] sourceType="module"
 
 ```
 function summed(test, flag, value, size) {
-return (test ? function(p) {
-if (flag) return;
-return p;
-}(value) : new Array) * size;
+  return (
+      test ? function(p) {
+        if (flag) return;
+        return p;
+      }(value) : new Array
+    ) *
+    size;
 }
 function compared(test, flag, value, limit) {
-return (test ? function(p) {
-if (flag) return;
-return p;
-}(value) : new Array) < limit;
+  return (
+      test ? function(p) {
+        if (flag) return;
+        return p;
+      }(value) : new Array
+    ) <
+    limit;
 }
 function flagged(test, flag, value, other) {
-return !!(test ? function(p) {
-if (flag) return;
-return p;
-}(value) : other);
+  return !!(
+    test ? function(p) {
+      if (flag) return;
+      return p;
+    }(value) : other
+  );
 }
-(function(input) {
-console.log(summed(input[0], input[1], input[2], input[3]), compared(input[0], input[1], input[2], input[3]), flagged(input[0], input[1], input[2], input[1]));
-})([ 1, 0, 2, 3 ]);
+(
+  function(input) {
+    console.log(
+      summed(input[0], input[1], input[2], input[3]),
+      compared(input[0], input[1], input[2], input[3]),
+      flagged(input[0], input[1], input[2], input[1])
+    );
+  }
+)([1, 0, 2, 3]);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -174,4 +188,29 @@ function summed(test,flag,value,size){return(test?function(p){if(flag)return;ret
 
 ```
 function summed(t,n,u,e){return(t?function(t){if(!n)return t}(u):[])*e}function compared(t,n,u,e){return(t?function(t){if(!n)return t}(u):[])<e}function flagged(t,n,u,e){return!!(t?function(t){if(!n)return t}(u):e)}!function(t){console.log(summed(t[0],t[1],t[2],t[3]),compared(t[0],t[1],t[2],t[3]),flagged(t[0],t[1],t[2],t[1]))}([1,0,2,3]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function summed(test, flag, value, size) {
+	return (test ? function (p) { if (flag) return; return p; }(value) : new Array()) * size;
+}
+
+function compared(test, flag, value, limit) {
+	return (test ? function (p) { if (flag) return; return p; }(value) : new Array()) < limit;
+}
+
+function flagged(test, flag, value, other) {
+	return !!(test ? function (p) { if (flag) return; return p; }(value) : other);
+}
+
+(function (input) {
+	console.log(
+		summed(input[0], input[1], input[2], input[3]),
+		compared(input[0], input[1], input[2], input[3]),
+		flagged(input[0], input[1], input[2], input[1])
+	);
+})([1, 0, 2, 3]);
+
 ```

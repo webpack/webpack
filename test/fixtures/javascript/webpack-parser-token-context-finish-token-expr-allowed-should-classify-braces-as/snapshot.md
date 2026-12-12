@@ -39,19 +39,26 @@ Program[0,75] sourceType="module"
 
 ```
 foo: {
-bar();
+  bar();
 }
-x = {a: {b: 1}};
+x = { a: { b: 1 } };
 {
-{}
+  {}
 }
-y = function() {
-return 1;
-};
+y =
+  function() {
+    return 1;
+  };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 foo:{bar()}x={a:{b:1}};{{}}y=function(){return 1};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+foo: { bar(); } x = { a: { b: 1 } }; { { } } y = function () { return 1; };
 ```

@@ -29,7 +29,7 @@ Stylesheet[0,36]
 
 ```
 a {
-color: hsla(255pix, 0, 51, 1);
+  color: hsla(255pix, 0, 51, 1);
 }
 ```
 
@@ -37,4 +37,10 @@ color: hsla(255pix, 0, 51, 1);
 
 ```
 a{color:hsla(255pix,0,51,1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: hsla(255pix, 0, 51, 1); }
 ```

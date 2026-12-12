@@ -21,7 +21,7 @@ Stylesheet[0,27]
 
 ```
 a {
-color: var(--x,#7bffff80);
+  color: var(--x,#7bffff80);
 }
 ```
 
@@ -35,4 +35,10 @@ a{color:var(--x,#7bffff80)}
 
 ```
 a{color:var(--x,rgba(123,255,255,.5))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:var(--x,#7bffff80)}
 ```

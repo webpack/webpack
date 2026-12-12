@@ -24,7 +24,7 @@ Stylesheet[0,39]
 
 ```
 a::before {
-content: aTtR(data-foo);
+  content: aTtR(data-foo);
 }
 ```
 
@@ -32,4 +32,11 @@ content: aTtR(data-foo);
 
 ```
 a:before{content:aTtR(data-foo )}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { content: aTtR(data-foo
+); }
 ```

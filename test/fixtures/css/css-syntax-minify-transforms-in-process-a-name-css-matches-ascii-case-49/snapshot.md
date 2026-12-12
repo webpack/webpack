@@ -20,8 +20,8 @@ Stylesheet[0,31]
 
 ```
 a {
-position: ABSOLUTE;
-float: LEFT;
+  position: ABSOLUTE;
+  float: LEFT;
 }
 ```
 
@@ -29,4 +29,10 @@ float: LEFT;
 
 ```
 a{float:left;position:absolute}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{position:ABSOLUTE;float:LEFT}
 ```

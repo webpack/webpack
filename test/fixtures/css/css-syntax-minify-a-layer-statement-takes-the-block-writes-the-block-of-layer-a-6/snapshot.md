@@ -38,21 +38,27 @@ Stylesheet[0,70]
 
 ```
 @layer a {
-.x {
-color: red;
-}
+  .x {
+    color: red;
+  }
 }@layer b {
-.y {
-color: blue;
-}
+  .y {
+    color: blue;
+  }
 }@layer c {
-.z {
-color: red;
-}
+  .z {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@layer a{.x{color:red}}@layer b{.y{color:blue}}@layer c{.z{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer a{.x{color:red}}@layer b{.y{color:blue}}@layer c{.z{color:red}}

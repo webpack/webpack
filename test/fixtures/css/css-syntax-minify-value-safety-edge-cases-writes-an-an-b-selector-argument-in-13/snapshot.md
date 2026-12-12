@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 a:nth-of-type(1) {
-b: c;
+  b: c;
 }
 ```
 
@@ -29,4 +29,10 @@ b: c;
 
 ```
 a:first-of-type{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-of-type(1){b:c}
 ```

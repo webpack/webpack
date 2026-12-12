@@ -24,10 +24,10 @@ Stylesheet[0,94]
 
 ```
 a {
-border-top-width: thin;
-border-right-width: 1px;
-border-bottom-width: thin;
-border-left-width: 1px;
+  border-top-width: thin;
+  border-right-width: 1px;
+  border-bottom-width: thin;
+  border-left-width: 1px;
 }
 ```
 
@@ -35,4 +35,10 @@ border-left-width: 1px;
 
 ```
 a{border-width:thin 1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-top-width:thin;border-right-width:1px;border-bottom-width:thin;border-left-width:1px}
 ```

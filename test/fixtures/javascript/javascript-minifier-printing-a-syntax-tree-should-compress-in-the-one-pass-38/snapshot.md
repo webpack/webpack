@@ -20,7 +20,7 @@ Program[0,29] sourceType="module"
 
 ```
 function f() {
-return void a;
+  return void a;
 }
 ```
 
@@ -34,4 +34,10 @@ function f(){return void a}
 
 ```
 function f(){a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ return void a }
 ```

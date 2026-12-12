@@ -22,9 +22,9 @@ Stylesheet[0,17]
 
 ```
 a {
-&.x {
-color: red;
-}
+  &.x {
+    color: red;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ a{&.x{color:red}}
 
 ```
 a.x{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{&.x{color:red}}
 ```

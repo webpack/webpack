@@ -20,11 +20,17 @@ Stylesheet[11,22]
 
 ```
 /*! keep */.b {
---x: {foo};
+  --x: {foo};
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+/*! keep */.b{--x:{foo
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 /*! keep */.b{--x:{foo

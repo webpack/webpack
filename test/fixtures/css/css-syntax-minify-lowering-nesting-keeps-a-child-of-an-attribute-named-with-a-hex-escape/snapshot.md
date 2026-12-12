@@ -24,9 +24,9 @@ Stylesheet[0,35]
 
 ```
 [data\3a foo] {
-& .child {
-color: red;
-}
+  & .child {
+    color: red;
+  }
 }
 ```
 
@@ -34,4 +34,11 @@ color: red;
 
 ```
 [data\3a foo]{& .child{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[data\3a foo]{& .child{color:red}}
+
 ```

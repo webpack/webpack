@@ -28,7 +28,7 @@ Stylesheet[0,46]
 
 ```
 a {
-color: color(rgb(0,0,0) lightness(50%));
+  color: color(rgb(0,0,0) lightness(50%));
 }
 ```
 
@@ -36,4 +36,10 @@ color: color(rgb(0,0,0) lightness(50%));
 
 ```
 a{color:color(#000 lightness(50%))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: color(rgb(0,0,0) lightness(50%)); }
 ```

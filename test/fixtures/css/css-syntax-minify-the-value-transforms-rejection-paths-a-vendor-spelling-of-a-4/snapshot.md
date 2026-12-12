@@ -22,7 +22,7 @@ Stylesheet[0,48]
 
 ```
 a {
--webkit-transition: background-color .25s ease;
+  -webkit-transition: background-color .25s ease;
 }
 ```
 
@@ -30,4 +30,10 @@ a {
 
 ```
 a{-webkit-transition:background-color.25s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-transition:background-color .25s ease}
 ```

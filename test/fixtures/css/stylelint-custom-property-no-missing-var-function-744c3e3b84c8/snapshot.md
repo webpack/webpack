@@ -22,9 +22,8 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --foo {
-}a {
-view-transition-name: --foo;
+@property --foo {}a {
+  view-transition-name: --foo;
 }
 ```
 
@@ -32,4 +31,10 @@ view-transition-name: --foo;
 
 ```
 @property --foo{}a{view-transition-name:--foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo {} a { view-transition-name: --foo; }
 ```

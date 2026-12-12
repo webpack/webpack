@@ -53,3 +53,14 @@ Document[0,188]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>use[id="t"] {font-size: small}</style><text id="t" style="font-family:'Times New Roman'"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+ <style>use[id="t"] {font-size: small}</style>
+ <text id="t" style="font-family:'Times New Roman'"/>
+</svg>
+
+```

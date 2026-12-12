@@ -22,11 +22,17 @@ Stylesheet[0,33]
 
 ```
 :host-context(foo,bar) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:host-context(foo,bar){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :host-context(foo,bar){color:red}

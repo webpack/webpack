@@ -20,8 +20,8 @@ Stylesheet[0,46]
 
 ```
 a {
-text-align: -webkit-center;
-text-align: center;
+  text-align: -webkit-center;
+  text-align: center;
 }
 ```
 
@@ -35,4 +35,10 @@ a{text-align:-webkit-center;text-align:center}
 
 ```
 a{text-align:center}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-align:-webkit-center;text-align:center}
 ```

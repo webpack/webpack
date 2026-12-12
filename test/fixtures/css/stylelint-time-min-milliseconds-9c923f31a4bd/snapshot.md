@@ -25,7 +25,7 @@ Stylesheet[0,44]
 
 ```
 a {
-animation: foo 0.8s ease-in-out 200ms;
+  animation: foo 0.8s ease-in-out 200ms;
 }
 ```
 
@@ -33,4 +33,10 @@ animation: foo 0.8s ease-in-out 200ms;
 
 ```
 a{animation:foo.8s ease-in-out.2s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: foo 0.8s ease-in-out 200ms; }
 ```

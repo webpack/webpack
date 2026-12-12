@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 a:before:hover {
-color: red;
+  color: red;
 }
 ```
 
@@ -33,6 +33,12 @@ a:before:hover{color:red}
 ```
 
 ## prints {"mode":"minify","pseudoClasses":{"focus-visible":"focus-visible","hover":"hovered"}}: code
+
+```
+a:before:hover{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:before:hover{color:red}

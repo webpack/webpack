@@ -7,7 +7,7 @@ open[0,7|1,6] text[7,19] close[19,27|21,26] open[27,34|28,33] text[34,46] close[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,130]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,27] name="style" name[1,6] content[7,19] startTag[0,7] endTag[19,27]
@@ -43,7 +43,7 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## parses {"options":{"fragmentContext":"select","scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,130]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,27] name="style" name[1,6] content[7,19] startTag[0,7] endTag[19,27]
       childNodes: Text[7,19] value="a{color:red}"

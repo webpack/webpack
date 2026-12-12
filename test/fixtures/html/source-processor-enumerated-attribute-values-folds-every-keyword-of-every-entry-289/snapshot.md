@@ -7,7 +7,7 @@ attr[8,21|23,26|22,23|26,27]" open[0,28|1,7] end=28
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,28]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,28] name="script" name[1,7] content[28,28] startTag[0,28]
@@ -31,4 +31,10 @@ warning[0,28]:expected-doctype-but-got-start-tag warning[28,28]:expected-named-c
 
 ```
 <script fetchpriority=low></script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<script fetchpriority="LOW">
 ```

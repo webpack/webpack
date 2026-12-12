@@ -42,7 +42,10 @@ Document[0,324]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 230 120">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  viewBox="0 0 230 120"
+>
     <defs>
         <circle id="a" fill="red" cx="60" cy="60" r="50"/>
         <rect id="rect" fill="blue" x="120" y="10" width="100" height="100"/>
@@ -56,4 +59,31 @@ Document[0,324]
 
 ```
 <svg viewBox="0 0 230 120" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><circle fill="red" id="a" cx="60" cy="60" r="50"/><path fill="blue" id="rect" d="M120 10H220V110H120z"/></defs><use xlink:href="#a"/><use href="#rect"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 230 120">
+    <defs>
+        <circle id="a" fill="red" cx="60" cy="60" r="50"/>
+        <rect id="rect" fill="blue" x="120" y="10" width="100" height="100"/>
+    </defs>
+    <use xlink:href="#a"/>
+    <use href="#rect"/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 230 120">
+    <defs>
+        <circle id="a" fill="red" cx="60" cy="60" r="50"/>
+        <rect id="rect" fill="blue" x="120" y="10" width="100" height="100"/>
+    </defs>
+    <use xlink:href="#a"/>
+    <use href="#rect"/>
+</svg>
+
 ```

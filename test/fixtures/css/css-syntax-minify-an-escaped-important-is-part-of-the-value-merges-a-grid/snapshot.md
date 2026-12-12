@@ -23,9 +23,9 @@ Stylesheet[0,84]
 
 ```
 .a {
-grid-template-rows: x\!important;
-grid-template-columns: y;
-grid-template-areas: none;
+  grid-template-rows: x\!important;
+  grid-template-columns: y;
+  grid-template-areas: none;
 }
 ```
 
@@ -33,4 +33,10 @@ grid-template-areas: none;
 
 ```
 .a{grid-template:x\!important/y}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{grid-template-rows:x\!important;grid-template-columns:y;grid-template-areas:none}
 ```

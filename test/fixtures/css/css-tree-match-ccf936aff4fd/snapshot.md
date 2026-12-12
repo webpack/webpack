@@ -18,7 +18,7 @@ Stylesheet[0,11]
 
 ```
 a {
-p: 1LVMAX;
+  p: 1LVMAX;
 }
 ```
 
@@ -26,4 +26,10 @@ p: 1LVMAX;
 
 ```
 a{p:1lvmax}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1LVMAX}
 ```

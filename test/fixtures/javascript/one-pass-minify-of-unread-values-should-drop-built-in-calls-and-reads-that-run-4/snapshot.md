@@ -31,11 +31,19 @@ Program[0,88] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.getOwnPropertyDescriptor({}, "x"), Object.getOwnPropertyNames({}), Object.create({});
+Object.getOwnPropertyDescriptor({}, "x"),
+Object.getOwnPropertyNames({}),
+Object.create({});
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 Object.getOwnPropertyDescriptor({},"x"),Object.getOwnPropertyNames({}),Object.create({});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.getOwnPropertyDescriptor({},"x"),Object.getOwnPropertyNames({}),Object.create({})
 ```

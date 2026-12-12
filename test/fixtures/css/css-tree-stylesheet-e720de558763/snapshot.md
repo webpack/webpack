@@ -32,10 +32,10 @@ warning[17,18]:newline-in-string
 
 ```
 .first {
-color: red"
+  color: red"
 ;
 }.thisAndAllFollowingRulesGetSwallowed {
-color: red;
+  color: red;
 }
 ```
 
@@ -44,4 +44,13 @@ color: red;
 ```
 .first{color:red"
 }.thisAndAllFollowingRulesGetSwallowed{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.first{color:red"
+}.thisAndAllFollowingRulesGetSwallowed {
+  color: red
+}
 ```

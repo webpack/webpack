@@ -18,11 +18,17 @@ Stylesheet[0,17]
 
 ```
 a {
-margin: inherit;
+  margin: inherit;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{margin:inherit}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{margin:inherit}

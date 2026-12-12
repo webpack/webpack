@@ -22,7 +22,7 @@ Stylesheet[0,50]
 
 ```
 li::marker {
-font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums;
 }
 ```
 
@@ -30,4 +30,10 @@ font-variant-numeric: tabular-nums;
 
 ```
 li::marker{font-variant-numeric:tabular-nums}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+li::marker { font-variant-numeric: tabular-nums; }
 ```

@@ -23,8 +23,8 @@ Program[0,29] sourceType="module"
 
 ```
 function f() {
-using;
-x = 1;
+  using;
+  x = 1;
 }
 ```
 
@@ -32,4 +32,11 @@ x = 1;
 
 ```
 function f(){using;x=1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { using
+x = 1; }
 ```

@@ -7,7 +7,7 @@ comment[0,13|4,10|0,4]<!-- open[13,16|14,15] text[16,17] close[17,21|19,20] comm
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,33]
   childNodes[0]: Comment[0,13] value=" keep "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

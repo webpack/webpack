@@ -21,7 +21,7 @@ Stylesheet[0,33]
 
 ```
 a {
-property: [value] !important;
+  property: [value] !important;
 }
 ```
 
@@ -29,4 +29,10 @@ property: [value] !important;
 
 ```
 a{property:[value]!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{property: [ value ] !important}
 ```

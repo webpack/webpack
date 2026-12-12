@@ -24,7 +24,7 @@ Stylesheet[0,61]
 
 ```
 a {
-list-style: LOWER-ROMAN url('../img/dino.png') outside;
+  list-style: LOWER-ROMAN url('../img/dino.png') outside;
 }
 ```
 
@@ -32,4 +32,10 @@ list-style: LOWER-ROMAN url('../img/dino.png') outside;
 
 ```
 a{list-style:LOWER-ROMAN url(../img/dino.png)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: LOWER-ROMAN url('../img/dino.png') outside; }
 ```

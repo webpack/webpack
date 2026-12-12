@@ -32,9 +32,9 @@ Stylesheet[0,60]
 
 ```
 @custom-media --m 1px;@media (--m) and (hover) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ color: red;
 
 ```
 @media (--m) and (hover){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m 1px;@media (--m) and (hover){a{color:red}}
 ```

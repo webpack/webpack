@@ -37,7 +37,7 @@ Stylesheet[0,55]
 
 ```
 a {
-color: oklch(from oklch(70% .3 30) calc(l * 1.1) c h);
+  color: oklch(from oklch(70% .3 30) calc(l * 1.1) c h);
 }
 ```
 
@@ -45,4 +45,10 @@ color: oklch(from oklch(70% .3 30) calc(l * 1.1) c h);
 
 ```
 a{color:oklch(.77 .3 30)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:oklch(from oklch(70% .3 30) calc(l * 1.1) c h)}
 ```

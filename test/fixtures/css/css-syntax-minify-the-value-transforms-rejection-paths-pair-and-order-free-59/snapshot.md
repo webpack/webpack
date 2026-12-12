@@ -20,12 +20,18 @@ Stylesheet[0,50]
 
 ```
 a {
-margin-block-start: inherit;
-margin-block-end: 1px;
+  margin-block-start: inherit;
+  margin-block-end: 1px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{margin-block-start:inherit;margin-block-end:1px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{margin-block-start:inherit;margin-block-end:1px}

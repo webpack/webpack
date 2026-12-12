@@ -27,8 +27,8 @@ Stylesheet[0,63]
 
 ```
 p {
-border-color: yellow green #000 red;
-border-color: black;
+  border-color: yellow green #000 red;
+  border-color: black;
 }
 ```
 
@@ -36,4 +36,10 @@ border-color: black;
 
 ```
 p{border-color:#ff0 green#000 red;border-color:#000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p { border-color: yellow green #000 red; border-color: black; }
 ```

@@ -22,11 +22,17 @@ Program[0,33] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({first = value}) => first;
+({ first = value }) => first;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({first=value})=>first;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({ first = (value) }) => (first);
 ```

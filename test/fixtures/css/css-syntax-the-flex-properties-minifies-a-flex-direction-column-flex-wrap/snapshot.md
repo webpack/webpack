@@ -20,12 +20,18 @@ Stylesheet[0,42]
 
 ```
 a {
-flex-direction: column;
-flex-wrap: balance;
+  flex-direction: column;
+  flex-wrap: balance;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{flex-direction:column;flex-wrap:balance}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{flex-direction:column;flex-wrap:balance}

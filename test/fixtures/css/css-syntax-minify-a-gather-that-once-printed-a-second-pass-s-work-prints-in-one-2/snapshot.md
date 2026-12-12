@@ -26,58 +26,47 @@ elude: Ident[70717,70718] value="a"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 86754, sha256 64a3edf03ab6177f
+length 110808, sha256 c1fa8a3fad44a64b
 .p {
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.c3>d3 {
-color: red;
-margin: 4px;
-}
-.c4>d4 {
-color: red;
-margin: 5px;
-}
-.c5>d5 {
-color:
+  .c0>d0 {
+    color: red;
+    margin: 1px;
+  }
+  .c1>d1 {
+    color: red;
+    margin: 2px;
+  }
+  .c2>d2 {
+    color: red;
+    margin: 3px;
+  }
+  .c3>d3 {
+    color: red;
+    margin: 4px;
+  }
+  .
 …
-7 {
-color: red;
-margin: 1998px;
-}
-.c1998>d1998 {
-color: red;
-margin: 1999px;
-}
-.c1999>d1999 {
-color: red;
-margin: 2000px;
-}
-@layer x {
-c {
-x: 1;
-}
-}
-@layer x {
-b {
-x: 1;
-}
-}
-@layer x {
-a {
-x: 1;
-}
-}
+ 1999px;
+  }
+  .c1999>d1999 {
+    color: red;
+    margin: 2000px;
+  }
+  @layer x {
+    c {
+      x: 1;
+    }
+  }
+  @layer x {
+    b {
+      x: 1;
+    }
+  }
+  @layer x {
+    a {
+      x: 1;
+    }
+  }
 }
 ```
 
@@ -88,4 +77,13 @@ length 70697, sha256 d520ba89a23b49a7
 .p{.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color:red;margin:6px}.c6>d6{color:red;margin:7px}.
 …
 >d1995{color:red;margin:1996px}.c1996>d1996{color:red;margin:1997px}.c1997>d1997{color:red;margin:1998px}.c1998>d1998{color:red;margin:1999px}.c1999>d1999{color:red;margin:2000px}@layer x{a,b,c{x:1}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 70725, sha256 5b65fefdda47e168
+.p{.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color:red;margin:6px}.c6>d6{color:red;margin:7px}.
+…
+px}.c1996>d1996{color:red;margin:1997px}.c1997>d1997{color:red;margin:1998px}.c1998>d1998{color:red;margin:1999px}.c1999>d1999{color:red;margin:2000px}@layer x{c{x:1}}@layer x{b{x:1}}@layer x{a{x:1}}}
 ```

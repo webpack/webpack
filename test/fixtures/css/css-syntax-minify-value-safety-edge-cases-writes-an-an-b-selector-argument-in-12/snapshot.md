@@ -21,7 +21,7 @@ Stylesheet[0,24]
 
 ```
 a:nth-last-child(1) {
-b: c;
+  b: c;
 }
 ```
 
@@ -29,4 +29,10 @@ b: c;
 
 ```
 a:last-child{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-last-child(1){b:c}
 ```

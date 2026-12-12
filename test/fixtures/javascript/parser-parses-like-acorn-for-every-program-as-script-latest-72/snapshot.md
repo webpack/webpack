@@ -21,13 +21,21 @@ Program[0,42] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(async function*() {
-yield await 1;
-})();
+(
+  async function*() {
+    yield await 1;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (async function*(){yield await 1})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(async function* () { yield await 1; })();
 ```

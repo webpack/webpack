@@ -27,9 +27,9 @@ Stylesheet[0,57]
 
 ```
 html {
-color-scheme: only dark;
+  color-scheme: only dark;
 }a {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }
 ```
 
@@ -43,4 +43,10 @@ html{color-scheme:only dark}a{color:light-dark(red,blue)}
 
 ```
 html{color-scheme:only dark;--webpack-light:;--webpack-dark:initial}a{color:var(--webpack-light,red)var(--webpack-dark,blue)}:where(:root){--webpack-light:initial;--webpack-dark:}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+html{color-scheme:only dark}a{color:light-dark(red,blue)}
 ```

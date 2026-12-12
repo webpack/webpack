@@ -25,7 +25,7 @@ Stylesheet[0,32]
 
 ```
 a {
-color: color(display-p3 1 0 0);
+  color: color(display-p3 1 0 0);
 }
 ```
 
@@ -42,6 +42,12 @@ a{color:red;color:color(display-p3 1 0 0)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 111"]}}: code
+
+```
+a{color:color(display-p3 1 0 0)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:color(display-p3 1 0 0)}

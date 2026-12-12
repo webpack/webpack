@@ -27,12 +27,12 @@ Program[0,55] sourceType="module"
 
 ```
 function f() {
-switch (g()) {
-case 2:
-debugger;
-h();
-default:
-}
+  switch (g()) {
+    case 2:
+    debugger;
+    h();
+    default:
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ function f(){switch(g()){case 2:debugger;h();default:}}
 
 ```
 function f(){g()===2&&h()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(g()){case 2:debugger;h();default:}}
 ```

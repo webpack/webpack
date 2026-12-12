@@ -26,7 +26,7 @@ Program[0,37] sourceType="module"
 
 ```
 L1: for (a(); b(); c()) {
-break L1;
+  break L1;
 }
 ```
 
@@ -40,4 +40,11 @@ L1:for(a();b();c()){break L1}
 
 ```
 a(),b();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+L1: for (a(); b(); c()) { break L1 }
+
 ```

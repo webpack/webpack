@@ -24,7 +24,9 @@ Root[0,492]
   children[4]: Heading[134,150] value=2
     children: Text[137,149] value="[Unreleased]"
   children[5]: Paragraph[150,224]
-    children: Text[150,223] value="…\n[Unreleased]: https://github.com/username/project/compare/v1.0.0...HEAD"
+    children[0]: Text[150,151] value="…"
+    children[1]: Text[151,152] value="\n"
+    children[2]: Text[152,223] value="[Unreleased]: https://github.com/username/project/compare/v1.0.0...HEAD"
   children[6]: Definition[225,265] name="darktable" value="darktable" url[238,264]
   children[7]: Definition[265,301] name="js;dr" value="js;dr" url[274,300]
   children[8]: Definition[301,360] name="linuxfest northwest" value="LinuxFest Northwest" url[324,359]
@@ -60,4 +62,28 @@ Bla bla [PascalCase][] bla.
 [SeaGL]: https://seagl.org/
 
 [uBlock Origin]: https://github.com/gorhill/uBlock
+```
+
+## prints {"mode":"copy"}: code
+
+```
+- see[Link to Foo][master-LinkToFoo]
+
+[master-LinkToFoo]: http://foo.com
+
+Bla bla [PascalCase][] bla.
+
+[PascalCase]: ./PascalCase.md
+
+## [Unreleased]
+…
+[Unreleased]: https://github.com/username/project/compare/v1.0.0...HEAD
+
+[darktable]: https://www.darktable.org/
+[js;dr]: https://indieweb.org/js;dr
+[LinuxFest Northwest]: https://www.linuxfestnorthwest.org/
+[OpenStreetMap]: https://www.openstreetmap.org/about
+[SeaGL]: https://seagl.org/
+[uBlock Origin]: https://github.com/gorhill/uBlock
+
 ```

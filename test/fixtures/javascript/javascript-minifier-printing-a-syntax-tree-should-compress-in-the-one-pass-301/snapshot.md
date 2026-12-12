@@ -52,15 +52,15 @@ Program[0,87] sourceType="module"
 
 ```
 function k(a, p) {
-function A(x, y) {
-x.push(this);
-x.push(2);
-}
-if (p) {
-a.push(3);
-A(a, p);
-}
-return a;
+  function A(x, y) {
+    x.push(this);
+    x.push(2);
+  }
+  if (p) {
+    a.push(3);
+    A(a, p);
+  }
+  return a;
 }
 ```
 
@@ -74,4 +74,10 @@ function k(a,p){function A(x,y){x.push(this);x.push(2)}if(p){a.push(3);A(a,p)}re
 
 ```
 function k(p,u){if(u)p.push(3),function(p){p.push(this),p.push(2)}(p);return p}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function k(a,p){function A(x,y){x.push(this);x.push(2)}if(p){a.push(3);A(a,p)}return a}
 ```

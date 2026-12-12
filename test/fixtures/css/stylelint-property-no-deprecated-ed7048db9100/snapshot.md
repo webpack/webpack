@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-grid-row-gap: 1px;
+  grid-row-gap: 1px;
 }
 ```
 
@@ -27,4 +27,10 @@ grid-row-gap: 1px;
 
 ```
 a{grid-row-gap:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-row-gap: 1px; }
 ```

@@ -23,8 +23,8 @@ Stylesheet[0,56]
 
 ```
 a {
-background: red;
-background: linear-gradient(#f008,#fff);
+  background: red;
+  background: linear-gradient(#f008,#fff);
 }
 ```
 
@@ -41,6 +41,12 @@ a{background:linear-gradient(#f008,#fff)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 50"]},"transforms":{"lowerUnsupported":false}}: code
+
+```
+a{background:red;background:linear-gradient(#f008,#fff)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:red;background:linear-gradient(#f008,#fff)}

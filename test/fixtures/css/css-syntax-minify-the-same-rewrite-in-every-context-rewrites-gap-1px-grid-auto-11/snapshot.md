@@ -30,10 +30,10 @@ Stylesheet[0,49]
 
 ```
 .p {
-@media (width>=600px) {
-gap: 1px;
-grid: auto/auto;
-}
+  @media (width>=600px) {
+    gap: 1px;
+    grid: auto/auto;
+  }
 }
 ```
 
@@ -44,6 +44,12 @@ grid: auto/auto;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.p{@media (width>=600px){gap:1px;grid:auto/auto}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p{@media (width>=600px){gap:1px;grid:auto/auto}}

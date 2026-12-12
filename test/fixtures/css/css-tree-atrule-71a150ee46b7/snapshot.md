@@ -19,9 +19,9 @@ Stylesheet[0,79]
 
 ```
 @atrule {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }
 ```
 
@@ -29,4 +29,10 @@ p: v;
 
 ```
 @atrule{s{p:v}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@atrule/*test*/{/*test*/s/*test*/{/*test*/p/*test*/:/*test*/v/*test*/}/*test*/}
 ```

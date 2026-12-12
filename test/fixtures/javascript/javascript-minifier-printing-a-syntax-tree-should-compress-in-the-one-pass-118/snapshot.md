@@ -110,22 +110,22 @@ Program[0,230] sourceType="module"
 
 ```
 async function f(p) {
-var a = g();
-h(p, 1, this, a);
-var b = g();
-new K(p, b);
-var c = g();
-i(await c);
-var d = g();
-j(p + d);
-var e = g();
-k(p[e]);
-var m = g();
-l([ p, , m ]);
-var n = g();
-o({x: p, y: n});
-var q = g();
-r((p, q));
+  var a = g();
+  h(p, 1, this, a);
+  var b = g();
+  new K(p, b);
+  var c = g();
+  i(await c);
+  var d = g();
+  j(p + d);
+  var e = g();
+  k(p[e]);
+  var m = g();
+  l([p, , m]);
+  var n = g();
+  o({ x: p, y: n });
+  var q = g();
+  r((p, q));
 }
 ```
 
@@ -139,4 +139,10 @@ async function f(p){var a=g();h(p,1,this,a);var b=g();new K(p,b);var c=g();i(awa
 
 ```
 async function f(a){h(a,1,this,g()),new K(a,g()),i(await g()),j(a+g()),k(a[g()]),l([a,,g()]),o({x:a,y:g()}),r(g())}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f(p){ var a = g(); h(p, 1, this, a); var b = g(); new K(p, b); var c = g(); i(await c); var d = g(); j(p + d); var e = g(); k(p[e]); var m = g(); l([p, , m]); var n = g(); o({ x: p, y: n }); var q = g(); r((p, q)) }
 ```

@@ -75,27 +75,27 @@ Program[0,170] sourceType="module"
 
 ```
 if (a) {
-let x = h();
-f(x, x);
+  let x = h();
+  f(x, x);
 }
 if (a) {
-const y = h();
-f(y, y);
+  const y = h();
+  f(y, y);
 }
 if (a) {
-var z = 1;
+  var z = 1;
 }
 if (a) {
-class C {}
-f(C);
+  class C {}
+  f(C);
 }
 if (a) {
-function g() {}
+  function g() {}
 }
 if (a) {}
 if (a) {
-b();
-c();
+  b();
+  c();
 }
 ```
 
@@ -109,4 +109,10 @@ if(a){let x=h();f(x,x)}if(a){const y=h();f(y,y)}if(a){var z=1}if(a){class C{}f(C
 
 ```
 if(a){let i=h();f(i,i)}if(a){let n=h();f(n,n)}if(a)var z=1;if(a){class s{}f(s)}if(a){function g(){}}a;if(a)b(),c();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) { let x = h(); f(x, x) } if (a) { const y = h(); f(y, y) } if (a) { var z = 1 } if (a) { class C {} f(C) } if (a) { function g() {} } if (a) {} if (a) { b(); c() }
 ```

@@ -36,9 +36,9 @@ Stylesheet[0,57]
 
 ```
 a b :is(.foo) {
-color: red;
+  color: red;
 }a :is(.bar) {
-color: red;
+  color: red;
 }
 ```
 
@@ -46,4 +46,10 @@ color: red;
 
 ```
 a .bar,a b .foo{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a b :is(.foo) { color: red; } a :is(.bar) { color: red; }
 ```

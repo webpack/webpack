@@ -28,9 +28,9 @@ Stylesheet[0,53]
 
 ```
 @layer base {
-.a {
-transform: translateZ(calc(0% + 1px));
-}
+  .a {
+    transform: translateZ(calc(0% + 1px));
+  }
 }
 ```
 
@@ -41,6 +41,12 @@ transform: translateZ(calc(0% + 1px));
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@layer base{.a{transform:translateZ(calc(0% + 1px))}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer base{.a{transform:translateZ(calc(0% + 1px))}}

@@ -26,61 +26,47 @@ lue="."
 ## prints {"mode":"beautify"}: code
 
 ```
-length 622, sha256 42a9148420ba131b
+length 870, sha256 7ec44159c74e502f
 @layer a {
-@media print {
-.c0 {
-z-index: 0;
-}
-}
+  @media print {
+    .c0 {
+      z-index: 0;
+    }
+  }
 }@layer a {
-@media print {
-.c1 {
-z-index: 1;
-}
-}
+  @media print {
+    .c1 {
+      z-index: 1;
+    }
+  }
 }@layer a {
-@media print {
-.c2 {
-z-index: 2;
-}
-}
-}@layer a {
-@media print {
-.c3 {
-z-index: 3;
-}
-}
-}@lay
-…
+  @media print {
+    .c2 {
+      z-index: 2;
+    }
+  }
 
-@supports (display:grid) {
-.s2 {
-top: 2px;
-}
-}
-}
+…
+  @media print {
+    .d {
+      top: 0;
+    }
+  }
+  .e {
+    top: 0;
+  }
 }@layer a {
-@media print {
-.d {
-top: 0;
-}
-}
-.e {
-top: 0;
-}
+  @media print {
+    .f0 {
+      top: 0;
+    }
+  }
 }@layer a {
-@media print {
-.f0 {
-top: 0;
-}
-}
-}@layer a {
-@media print {
-.f1 {
-top: 0;
-}
-}
+  @media print {
+    .f1 {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -88,4 +74,13 @@ top: 0;
 
 ```
 @layer a{@media print{.c0{z-index:0}.c2{z-index:2}.c3{z-index:3}.c1{z-index:1}@supports(display:grid){.s0{top:0}.s1{top:1px}.s2{top:2px}}.d{top:0}}.e{top:0}@media print{.f0,.f1{top:0}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 486, sha256 0fc40512ed6c8616
+@layer a{@media print{.c0{z-index:0}}}@layer a{@media print{.c1{z-index:1}}}@layer a{@media print{.c2{z-index:2}}}@layer a{@media print{.c3{z-index:3}}}@layer a{@media print{.c1{z-index:1}}}@layer a{@
+…
+isplay:grid){.s1{top:1px}}}}@layer a{@media print{@supports (display:grid){.s2{top:2px}}}}@layer a{@media print{.d{top:0}}.e{top:0}}@layer a{@media print{.f0{top:0}}}@layer a{@media print{.f1{top:0}}}
 ```

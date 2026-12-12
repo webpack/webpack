@@ -43,12 +43,17 @@ Program[0,140] sourceType="module"
 
 ```
 function f(y) {
-var h = function(x) {
-return x.a;
-};
-return [ (x => x)(y), function() {
-return y;
-}(), h(y) ];
+  var h =
+    function(x) {
+      return x.a;
+    };
+  return [
+    (x => x)(y),
+    function() {
+      return y;
+    }(),
+    h(y)
+  ];
 }
 ```
 
@@ -62,4 +67,10 @@ function f(y){var h=function(x){return x.a};return[(x=>x)(y),function(){return y
 
 ```
 function f(n){return[(n=>n)(/*! a */n),function(){/*! b */return n}(),function(n){return n.a}(/*! c */n)]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(y) { var h = function (x) { return x.a }; return [((x) => x)(/*! a */ y), (function () { /*! b */ return y })(), h(/*! c */ y)] }
 ```

@@ -52,17 +52,17 @@ Stylesheet[0,80]
 
 ```
 .k .l {
-left: 0;
+  left: 0;
 }@media print {
-.k .l {
-left: 0;
-}
+  .k .l {
+    left: 0;
+  }
 }.l .m {
-left: 0;
+  left: 0;
 }@media print {
-.k .l {
-left: 0;
-}
+  .k .l {
+    left: 0;
+  }
 }
 ```
 
@@ -76,4 +76,10 @@ left: 0;
 
 ```
 .k .l,.l .m{left:0}@media print{.k .l{left:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.k .l{left:0}@media print{.k .l{left:0}}.l .m{left:0}@media print{.k .l{left:0}}
 ```

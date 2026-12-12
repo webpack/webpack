@@ -18,7 +18,7 @@ Stylesheet[0,17]
 
 ```
 a {
-transform: NONE;
+  transform: NONE;
 }
 ```
 
@@ -26,4 +26,10 @@ transform: NONE;
 
 ```
 a{transform:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:NONE}
 ```

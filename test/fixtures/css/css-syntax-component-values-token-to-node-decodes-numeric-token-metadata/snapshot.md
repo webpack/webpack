@@ -21,3 +21,9 @@ error[4,4]:eof-in-qualified-rule
 ```
 Number[0,4] value=1.5 value[0,4]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
++1.5
+```

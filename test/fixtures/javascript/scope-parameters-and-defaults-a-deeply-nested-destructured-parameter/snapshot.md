@@ -30,8 +30,8 @@ Program[0,50] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function f([{a: [b = c] = d}] = e) {
-return b;
+function f([{ a: [b = c] = d }] = e) {
+  return b;
 }
 ```
 
@@ -39,4 +39,10 @@ return b;
 
 ```
 function f([{a:[b=c]=d}]=e){return b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f([{ a: [b = c] = d }] = e) { return b; }
 ```

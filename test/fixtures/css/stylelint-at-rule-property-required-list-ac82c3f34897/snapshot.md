@@ -18,7 +18,7 @@ Stylesheet[0,24]
 
 ```
 @page {
-padding: 0.5cm;
+  padding: 0.5cm;
 }
 ```
 
@@ -26,4 +26,10 @@ padding: 0.5cm;
 
 ```
 @page{padding:.5cm}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page { padding: 0.5cm }
 ```

@@ -32,15 +32,15 @@ Stylesheet[0,61]
 
 ```
 @media screen {
-.aaaaa {
-color: red;
-}
-.b {
-margin: 0;
-}
-.ccccc {
-color: red;
-}
+  .aaaaa {
+    color: red;
+  }
+  .b {
+    margin: 0;
+  }
+  .ccccc {
+    color: red;
+  }
 }
 ```
 
@@ -51,6 +51,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+@media screen{.aaaaa{color:red}.b{margin:0}.ccccc{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media screen{.aaaaa{color:red}.b{margin:0}.ccccc{color:red}}

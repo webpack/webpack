@@ -8,37 +8,25 @@ enter:html-flow[0,5] exit:html-flow[0,5] enter:line-ending-blank[5,6] exit:line-
 
 ```
 Root[0,957]
-  children[0]: Html[0,5] value="<!--\n"
-  children[1]: Paragraph[6,173]
-    children: Text[6,172] value="The following takes from https://github.com/microsoft/vscode/blob/b949969d71c3788856872a52e3bc6441292046f9/.github/prompts/setup-environment.prompt.md?plain=1#L30-L43"
-  children[2]: Paragraph[174,253]
-    children[0]: Text[174,198] value="According to commonmark "
-    children[1]: InlineCode[198,210] value="</example>"
-    children[2]: Text[210,252] value=" should be parsed as part of the list item"
-  children[3]: Paragraph[254,549]
-    children: Text[254,548] value="https://spec.commonmark.org/dingus/?text=%3Cexample%3E%0A%23%23%20Installation%20Summary%0A%0A%23%23%23%20%E2%9D%93%20Unable%20to%20Verify%0A-%20ToolName%20-%20%5BReason%20why%20it%20couldn%27t%20be%20verified%5D%0A%20%20-%20%5BManual%20verification%20instructions%20steps%5D%0A%3C%2Fexample%3E"
-  children[4]: Paragraph[550,567]
-    children: Text[550,566] value="But ... whatever"
-  children[5]: Paragraph[568,572]
-    children: Text[568,571] value="-->"
-  children[6]: Html[573,607] value="<example>\n## Installation Summary\n"
-  children[7]: Heading[608,631] value=3
+  children[0]: Html[0,572] value="<!--\n\nThe following takes from https://github.com/microsoft/vscode/blob/b949969d71c3788856872a52e3bc6441292046f9/.github/prompts/setup-environment.prompt.md?plain=1#L30-L43\n\nAccording to commonmark `</example>` should be parsed as part of the list item\n\nhttps://spec.commonmark.org/dingus/?text=%3Cexample%3E%0A%23%23%20Installation%20Summary%0A%0A%23%23%23%20%E2%9D%93%20Unable%20to%20Verify%0A-%20ToolName%20-%20%5BReason%20why%20it%20couldn%27t%20be%20verified%5D%0A%20%20-%20%5BManual%20verification%20instructions%20steps%5D%0A%3C%2Fexample%3E\n\nBut ... whatever\n\n-->\n"
+  children[1]: Html[573,607] value="<example>\n## Installation Summary\n"
+  children[2]: Heading[608,631] value=3
     children: Text[612,630] value="❓ Unable to Verify"
-  children[8]: List[631,726]
-    children: ListItem[631,726]
+  children[3]: List[631,737]
+    children: ListItem[631,737]
       children[0]: Paragraph[633,681]
         children: Text[633,680] value="ToolName - [Reason why it couldn't be verified]"
-      children[1]: List[683,726]
-        children: ListItem[683,726]
-          children: Paragraph[685,726]
+      children[1]: List[683,737]
+        children: ListItem[683,737]
+          children[0]: Paragraph[685,726]
             children: Text[685,725] value="[Manual verification instructions steps]"
-  children[9]: Html[726,737] value="</example>\n"
-  children[10]: ThematicBreak[738,742]
-  children[11]: Html[743,791] value="<!--\nAdded a blank line before `</example>`\n-->\n"
-  children[12]: Html[792,826] value="<example>\n## Installation Summary\n"
-  children[13]: Heading[827,850] value=3
+          children[1]: Html[726,737] value="</example>\n"
+  children[4]: ThematicBreak[738,742]
+  children[5]: Html[743,791] value="<!--\nAdded a blank line before `</example>`\n-->\n"
+  children[6]: Html[792,826] value="<example>\n## Installation Summary\n"
+  children[7]: Heading[827,850] value=3
     children: Text[831,849] value="❓ Unable to Verify"
-  children[14]: List[850,945]
+  children[8]: List[850,945]
     children: ListItem[850,945]
       children[0]: Paragraph[852,900]
         children: Text[852,899] value="ToolName - [Reason why it couldn't be verified]"
@@ -46,7 +34,7 @@ Root[0,957]
         children: ListItem[902,945]
           children: Paragraph[904,945]
             children: Text[904,944] value="[Manual verification instructions steps]"
-  children[15]: Html[946,957] value="</example>\n"
+  children[9]: Html[946,957] value="</example>\n"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -71,10 +59,9 @@ But ... whatever
 
 - ToolName - [Reason why it couldn't be verified]
   - [Manual verification instructions steps]
-
 </example>
 
----
+***
 
 <!--
 Added a blank line before `</example>`
@@ -89,4 +76,44 @@ Added a blank line before `</example>`
   - [Manual verification instructions steps]
 
 </example>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--
+
+The following takes from https://github.com/microsoft/vscode/blob/b949969d71c3788856872a52e3bc6441292046f9/.github/prompts/setup-environment.prompt.md?plain=1#L30-L43
+
+According to commonmark `</example>` should be parsed as part of the list item
+
+https://spec.commonmark.org/dingus/?text=%3Cexample%3E%0A%23%23%20Installation%20Summary%0A%0A%23%23%23%20%E2%9D%93%20Unable%20to%20Verify%0A-%20ToolName%20-%20%5BReason%20why%20it%20couldn%27t%20be%20verified%5D%0A%20%20-%20%5BManual%20verification%20instructions%20steps%5D%0A%3C%2Fexample%3E
+
+But ... whatever
+
+-->
+
+<example>
+## Installation Summary
+
+### ❓ Unable to Verify
+- ToolName - [Reason why it couldn't be verified]
+  - [Manual verification instructions steps]
+</example>
+
+---
+
+<!--
+Added a blank line before `</example>`
+-->
+
+<example>
+## Installation Summary
+
+### ❓ Unable to Verify
+- ToolName - [Reason why it couldn't be verified]
+  - [Manual verification instructions steps]
+
+</example>
+
 ```

@@ -24,10 +24,10 @@ Stylesheet[0,46]
 
 ```
 e {
-top: 0;
-margin-top: 1px;
-margin: 0;
-display: block;
+  top: 0;
+  margin-top: 1px;
+  margin: 0;
+  display: block;
 }
 ```
 
@@ -35,4 +35,10 @@ display: block;
 
 ```
 e{margin-top:1px;margin:0;display:block;top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+e{top:0;margin-top:1px;margin:0;display:block}
 ```

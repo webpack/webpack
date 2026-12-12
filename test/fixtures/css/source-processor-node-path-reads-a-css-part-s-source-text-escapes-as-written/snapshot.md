@@ -23,7 +23,7 @@ Stylesheet[0,32]
 
 ```
 a {
-c\6flor: rgb(1 2 3) !important;
+  c\6flor: rgb(1 2 3) !important;
 }
 ```
 
@@ -31,4 +31,10 @@ c\6flor: rgb(1 2 3) !important;
 
 ```
 a{color:#010203!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{c\6flor:rgb(1 2 3) !important}
 ```

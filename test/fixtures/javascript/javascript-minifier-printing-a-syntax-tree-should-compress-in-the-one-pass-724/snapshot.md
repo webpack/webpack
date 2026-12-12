@@ -97,25 +97,25 @@ Program[0,297] sourceType="module"
 
 ```
 function a(x, y) {
-return (0 | !(x < 0)) ^ y;
+  return (0 | !(x < 0)) ^ y;
 }
 function b(x, y) {
-return y ^ (0 | !x);
+  return y ^ (0 | !x);
 }
 function c(x) {
-return (0 | !x) & 1;
+  return (0 | !x) & 1;
 }
 function d(x, y) {
-return (0 | x * y) ^ 1;
+  return (0 | x * y) ^ 1;
 }
 function e(x, y) {
-return (0 | x) ^ y;
+  return (0 | x) ^ y;
 }
 function f(x) {
-return (0 | x) ^ 1n;
+  return (0 | x) ^ 1n;
 }
 function g(x, y) {
-return (0 | -x) << y;
+  return (0 | -x) << y;
 }
 ```
 
@@ -129,4 +129,17 @@ function a(x,y){return(0|!(x<0))^y}function b(x,y){return y^(0|!x)}function c(x)
 
 ```
 function a(n,r){return!(n<0)^r}function b(n,r){return r^!n}function c(n){return!n&1}function d(n,r){return n*r^1}function e(n,r){return(0|n)^r}function f(n){return(0|n)^1n}function g(n,r){return(0|-n)<<r}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a(x, y) { return (0 | !(x < 0)) ^ y; }
+function b(x, y) { return y ^ (0 | !x); }
+function c(x) { return (0 | !x) & 1; }
+function d(x, y) { return (0 | x * y) ^ 1; }
+function e(x, y) { return (0 | x) ^ y; }
+function f(x) { return (0 | x) ^ 1n; }
+function g(x, y) { return (0 | -x) << y; }
+
 ```

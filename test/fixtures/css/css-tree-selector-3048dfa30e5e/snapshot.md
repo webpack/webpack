@@ -22,11 +22,17 @@ Stylesheet[0,23]
 
 ```
 x:not([ABC]) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+x:not([ABC]){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 x:not([ABC]){color:red}

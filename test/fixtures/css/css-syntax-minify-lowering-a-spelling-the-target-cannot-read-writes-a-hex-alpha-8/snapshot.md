@@ -18,7 +18,7 @@ Stylesheet[0,14]
 
 ```
 a {
-color: #zzzz;
+  color: #zzzz;
 }
 ```
 
@@ -29,6 +29,12 @@ a{color:#zzzz}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
+
+```
+a{color:#zzzz}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:#zzzz}

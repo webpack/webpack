@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 .foo {
-my-property: 1;
+  my-property: 1;
 }
 ```
 
@@ -28,4 +28,10 @@ my-property: 1;
 
 ```
 .foo{my-property:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { my-property: 1; }
 ```

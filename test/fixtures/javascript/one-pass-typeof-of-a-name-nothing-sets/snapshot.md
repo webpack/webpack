@@ -101,30 +101,30 @@ Program[0,511] sourceType="module"
 
 ```
 function block() {
-let unset;
-return typeof unset;
+  let unset;
+  return typeof unset;
 }
 function loop(limit) {
-var seen = [];
-for (var i = 0; i < limit; i++) {
-var hoisted;
-let scoped;
-seen.push(typeof hoisted, typeof scoped);
-}
-return seen;
+  var seen = [];
+  for (var i = 0; i < limit; i++) {
+    var hoisted;
+    let scoped;
+    seen.push(typeof hoisted, typeof scoped);
+  }
+  return seen;
 }
 function commented() {
-var noted;
-return typeof noted;
+  var noted;
+  return typeof noted;
 }
 function early() {
-try {
-return typeof later;
-} catch (error) {
-return error.name;
-} finally {
-let later;
-}
+  try {
+    return typeof later;
+  } catch (error) {
+    return error.name;
+  } finally {
+    let later;
+  }
 }
 console.log(block(), loop(2), commented(), early());
 ```
@@ -145,4 +145,39 @@ function block(){return"undefined"}function loop(limit){var seen=[];for(var i=0;
 
 ```
 function block(){return"undefined"}function loop(e){var t=[];for(var o=0;o<e;o++)t.push("undefined","undefined");return t}function commented(){return"undefined"}function early(){try{return typeof later}catch(e){return e.name}}console.log(block(),loop(2),commented(),early());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function block() {
+	let unset;
+	return typeof unset;
+}
+function loop(limit) {
+	var seen = [];
+	for (var i = 0; i < limit; i++) {
+		var hoisted;
+		let scoped;
+		seen.push(typeof hoisted, typeof scoped);
+	}
+	return seen;
+}
+function commented() {
+	/*! kept */
+	var noted;
+	return typeof noted;
+}
+function early() {
+	try {
+		return typeof later;
+	} catch (error) {
+		return error.name;
+	} finally {
+		// eslint-disable-next-line no-unused-vars
+		let later;
+	}
+}
+console.log(block(), loop(2), commented(), early());
+
 ```

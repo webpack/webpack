@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 div {
-whitespace: nowrap;
+  whitespace: nowrap;
 }
 ```
 
@@ -27,4 +27,10 @@ whitespace: nowrap;
 
 ```
 div{whitespace:nowrap}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div { whitespace: nowrap; }
 ```

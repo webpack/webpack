@@ -19,13 +19,18 @@ Stylesheet[0,18]
 
 ```
 a {
-test: 123;
-@foo {
-}
+  test: 123;
+  @foo {}
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{test:123;@foo{}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{test:123;@foo{}}

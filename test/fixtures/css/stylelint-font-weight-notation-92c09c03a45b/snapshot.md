@@ -20,7 +20,7 @@ Stylesheet[0,40]
 
 ```
 @font-face {
-font-weight: 400.5 700.5;
+  font-weight: 400.5 700.5;
 }
 ```
 
@@ -28,4 +28,10 @@ font-weight: 400.5 700.5;
 
 ```
 @font-face{font-weight:400.5 700.5}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { font-weight: 400.5 700.5; }
 ```

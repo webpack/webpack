@@ -52,3 +52,9 @@ a.zzLeft=1,a.zzRight=2;
 ```
 a.zzLeft=1,a.i=2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.zzLeft = 1; a["zzRight"] = 2
+```

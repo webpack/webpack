@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 a {
-display: iNlInE;
+  display: iNlInE;
 }
 ```
 
@@ -27,4 +27,10 @@ display: iNlInE;
 
 ```
 a{display:inline}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: iNlInE; }
 ```

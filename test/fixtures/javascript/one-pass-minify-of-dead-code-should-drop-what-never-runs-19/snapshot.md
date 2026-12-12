@@ -28,9 +28,9 @@ Program[0,63] sourceType="module"
 
 ```
 function f() {
-if (p) return q;
-if (x()) return a;
-return a;
+  if (p) return q;
+  if (x()) return a;
+  return a;
 }
 ```
 
@@ -44,4 +44,11 @@ function f(){if(p)return q;if(x())return a;return a}
 
 ```
 function f(){return p?q:x()?a:a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { if (p) return q; if (x()) return a; return a; }
+
 ```

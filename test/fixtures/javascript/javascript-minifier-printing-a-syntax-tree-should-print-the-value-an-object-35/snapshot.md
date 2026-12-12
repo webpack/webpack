@@ -29,7 +29,7 @@ Program[0,41] sourceType="module"
 
 ```
 function f(x, g) {
-return [ void {a: g()}.a ];
+  return [void { a: g() }.a];
 }
 ```
 
@@ -43,4 +43,10 @@ function f(x,g){return[void{a:g()}.a]}
 
 ```
 function f(x,g){return[void{a:g()}.a]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[void ({a:g()}).a]}
 ```

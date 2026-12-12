@@ -37,10 +37,10 @@ Stylesheet[0,76]
 
 ```
 @supports (display:grid) {
-.a {
-color: red;
-color: if(style(--x:1):red;else:blue);
-}
+  .a {
+    color: red;
+    color: if(style(--x:1):red;else:blue);
+  }
 }
 ```
 
@@ -54,4 +54,10 @@ color: if(style(--x:1):red;else:blue);
 
 ```
 @supports(display:grid){.a{color:red;color:if(style(--x:1):red;else:blue)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{color:red;color:if(style(--x:1):red;else:blue)}}
 ```

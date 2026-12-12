@@ -33,8 +33,8 @@ Program[0,67] sourceType="module"
 
 ```
 function f(Infinity) {
-eval("");
-return [ 1 / 0, -1 / 0, (1 / 0).x, 2 * (1 / 0) ];
+  eval("");
+  return [1 / 0, -1 / 0, (1 / 0).x, 2 * (1 / 0)];
 }
 ```
 
@@ -48,4 +48,10 @@ function f(Infinity){eval("");return[1/0,-1/0,(1/0).x,2*(1/0)]}
 
 ```
 function f(Infinity){eval("");return[1/0,-1/0,(1/0).x,1/0]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(Infinity){eval("");return[1e500,-1e500,1e500.x,2*1e500]}
 ```

@@ -18,17 +18,11 @@ Program[0,12] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new Map([ 1 ]);
-```
-
-## prints {"mode":"minify"}: code
-
-```
 new Map([1]);
 ```
 
-## prints {"mode":"minify","compress":{"builtinsEcma":2015},"mangle":false}: code
+## prints {"mode":"copy"}: code
 
 ```
-new Map([1]);
+new Map([1])
 ```

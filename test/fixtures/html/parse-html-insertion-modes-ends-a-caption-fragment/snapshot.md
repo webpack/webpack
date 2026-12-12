@@ -7,7 +7,7 @@ close[0,10|2,9] open[10,15|11,14] end=15
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,15]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -20,10 +20,16 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-end-tag warning[0,10]:unexpected-end-tag-before-html warning[15,15]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div></div>
+```
+
 ## parses {"options":{"fragmentContext":"caption"}}: tree
 
 ```
-Document[0,0]
+Document[0,15]
   childNodes: Element[0,0] name="html"
     childNodes: Element[10,15] name="div" name[11,14] content[15,15] startTag[10,15]
 ```
@@ -34,8 +40,8 @@ Document[0,0]
 warning[0,10]:unexpected-end-tag warning[15,15]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"beautify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<div></div>
+</caption><div>
 ```

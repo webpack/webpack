@@ -20,6 +20,11 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-ul[target].class {
-}
+ul[target].class {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+ul[target].class { }
 ```

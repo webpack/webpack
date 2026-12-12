@@ -20,8 +20,7 @@ Stylesheet[0,24]
 
 ```
 .p {
-@-webk-keyframes k {
-}
+  @-webk-keyframes k {}
 }
 ```
 
@@ -32,6 +31,12 @@ Stylesheet[0,24]
 ```
 
 ## prints {"environment":{"browsers":["edge 18"]},"mode":"minify"}: code
+
+```
+.p{@-webk-keyframes k{}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p{@-webk-keyframes k{}}

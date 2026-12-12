@@ -42,14 +42,16 @@ Program[0,87] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-console.log(f());
-var k = "a";
-function f() {
-if ({[k]: 1}.a) return 2;
-return 3;
-}
-})();
+(
+  function() {
+    console.log(f());
+    var k = "a";
+    function f() {
+      if ({ [k]: 1 }.a) return 2;
+      return 3;
+    }
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -62,4 +64,10 @@ return 3;
 
 ```
 !function(){console.log(function(){return{[k]:1}.a?2:3}());var k="a"}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){console.log(f());var k="a";function f(){if({[k]:1}.a)return 2;return 3}})()
 ```

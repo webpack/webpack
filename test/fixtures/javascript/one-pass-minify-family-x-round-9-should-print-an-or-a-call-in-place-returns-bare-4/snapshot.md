@@ -36,14 +36,20 @@ Program[0,57] sourceType="module"
 
 ```
 function f(e) {
-function h(e) {
-return e.a + e.b;
-}
-return c + h(e);
+  function h(e) {
+    return e.a + e.b;
+  }
+  return c + h(e);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(e){function h(e){return e.a+e.b}return c+h(e)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(e){function h(e){return e.a+e.b}return c+h(e)}

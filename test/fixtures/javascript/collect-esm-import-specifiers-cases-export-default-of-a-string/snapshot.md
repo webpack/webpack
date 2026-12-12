@@ -26,3 +26,9 @@ import "./a";
 ```
 export default"./nope";import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default "./nope"; import "./a";
+```

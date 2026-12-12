@@ -50,14 +50,14 @@ Program[0,120] sourceType="module"
 
 ```
 function f(o) {
-if (o) {
-var unused = 1;
-g(o);
-}
-return o;
+  if (o) {
+    var unused = 1;
+    g(o);
+  }
+  return o;
 }
 function g(o) {
-console.log("g", o);
+  console.log("g", o);
 }
 f(1);
 f(0);
@@ -79,4 +79,22 @@ function f(o){return o&&g(o),o}function g(o){console.log("g",o)}f(1),f(0);
 
 ```
 function f(o){return o&&g(o),o}function g(o){console.log("g",o)}f(1),f(0);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o) {
+	if (o) {
+		var unused = 1;
+		g(o);
+	}
+	return o;
+}
+function g(o) {
+	console.log("g", o);
+}
+f(1);
+f(0);
+
 ```

@@ -65,7 +65,13 @@ Program[0,89] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-use((f = a === b) ? !0 : v, (g(), a === b) ? !0 : v, (f ? a === b : c === d) ? !0 : v, (f = a === b) ? v : !1, (f += a === b) ? !0 : v);
+use(
+  (f = a === b) ? !0 : v,
+  (g(), a === b) ? !0 : v,
+  (f ? a === b : c === d) ? !0 : v,
+  (f = a === b) ? v : !1,
+  (f += a === b) ? !0 : v
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -78,4 +84,11 @@ use((f=a===b)?!0:v,(g(),a===b)?!0:v,(f?a===b:c===d)?!0:v,(f=a===b)?v:!1,(f+=a===
 
 ```
 use((f=a===b)||v,(g(),a===b)||v,(f?a===b:c===d)||v,(f=a===b)&&v,(f+=a===b)?!0:v);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+use((f=a===b)?!0:v,(g(),a===b)?!0:v,(f?a===b:c===d)?!0:v,(f=a===b)?v:!1,(f+=a===b)?!0:v)
+
 ```

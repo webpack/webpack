@@ -29,8 +29,7 @@ Stylesheet[0,227]
 
 ```
 @keyframes foo {
-from, from, from {
-}
+  from, from, from {}
 }
 ```
 
@@ -38,4 +37,17 @@ from, from, from {
 
 ```
 @keyframes foo{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {
+	/* stylelint-disable-next-line keyframe-selector-notation */
+	from, /* stylelint-disable-next-line keyframe-selector-notation */
+	from,
+	/* stylelint-disable-next-line keyframe-selector-notation */
+	from
+	{}
+}
 ```

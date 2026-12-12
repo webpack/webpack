@@ -34,9 +34,9 @@ Stylesheet[0,68]
 
 ```
 @keyframes k {
-0% {
-transform: translate(calc(0% + 1px),calc(0% - 2vw));
-}
+  0% {
+    transform: translate(calc(0% + 1px),calc(0% - 2vw));
+  }
 }
 ```
 
@@ -50,4 +50,10 @@ transform: translate(calc(0% + 1px),calc(0% - 2vw));
 
 ```
 @keyframes k{0%{transform:translate(1px,-2vw)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{transform:translate(calc(0% + 1px),calc(0% - 2vw))}}
 ```

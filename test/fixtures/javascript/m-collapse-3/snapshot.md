@@ -148,44 +148,44 @@ Program[0,374] sourceType="module"
 
 ```
 function a(p) {
-var o = [ p ];
-g();
-h(o);
+  var o = [p];
+  g();
+  h(o);
 }
 function b(p) {
-var o = {x: p};
-if (g()) h(o);
+  var o = { x: p };
+  if (g()) h(o);
 }
 function c(p) {
-var o = [ p ];
-g();
-for (;;) h(o);
+  var o = [p];
+  g();
+  for (;;) h(o);
 }
 function d(p) {
-var o = [ p ];
-g(() => o);
+  var o = [p];
+  g(() => o);
 }
 function e(p) {
-var o = [ p ];
-g();
-{
-let p = q();
-h(o, p);
-}
+  var o = [p];
+  g();
+  {
+    let p = q();
+    h(o, p);
+  }
 }
 function f(p) {
-var o = [ p ];
-g();
-try {
-h(o);
-} catch (p) {
-k(p);
-}
+  var o = [p];
+  g();
+  try {
+    h(o);
+  } catch (p) {
+    k(p);
+  }
 }
 function g2(p) {
-var o = [ p ], n = k();
-g();
-h(o, n);
+  var o = [p], n = k();
+  g();
+  h(o, n);
 }
 ```
 
@@ -199,4 +199,17 @@ function a(p){var o=[p];g();h(o)}function b(p){var o={x:p};if(g())h(o)}function 
 
 ```
 function a(p){g(),h([p])}function b(p){g()&&h({x:p})}function c(p){var o=[p];for(g();;)h(o)}function d(p){var o=[p];g(()=>o)}function e(p){var o=[p];g(),h(o,q())}function f(p){var o=[p];g();try{h(o)}catch(p){k(p)}}function g2(p){var n=k();g(),h([p],n)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a(p) { var o = [p]; g(); h(o); }
+function b(p) { var o = { x: p }; if (g()) h(o); }
+function c(p) { var o = [p]; g(); for (;;) h(o); }
+function d(p) { var o = [p]; g(() => o); }
+function e(p) { var o = [p]; g(); { let p = q(); h(o, p); } }
+function f(p) { var o = [p]; g(); try { h(o); } catch (p) { k(p); } }
+function g2(p) { var o = [p], n = k(); g(); h(o, n); }
+
 ```

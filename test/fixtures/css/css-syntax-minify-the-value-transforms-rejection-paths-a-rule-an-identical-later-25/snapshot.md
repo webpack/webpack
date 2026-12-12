@@ -40,19 +40,19 @@ Stylesheet[0,56]
 
 ```
 @media all {
-.a {
-c: 1;
-}
-.dup {
-c: 9;
-}
-.b {
-c: 1;
-}
+  .a {
+    c: 1;
+  }
+  .dup {
+    c: 9;
+  }
+  .b {
+    c: 1;
+  }
 }@media all {
-.dup {
-c: 9;
-}
+  .dup {
+    c: 9;
+  }
 }
 ```
 
@@ -60,4 +60,10 @@ c: 9;
 
 ```
 @media all{.a,.b{c:1}.dup{c:9}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{.a{c:1}.dup{c:9}.b{c:1}}@media all{.dup{c:9}}
 ```

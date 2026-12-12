@@ -39,9 +39,9 @@ Stylesheet[0,45]
 
 ```
 @supports ((a:b) AND (c:d) and (e:f)) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
@@ -49,4 +49,10 @@ b: c;
 
 ```
 @supports(a:b) AND (c:d) and (e:f){a{b:c}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ((a:b) AND (c:d) and (e:f)){a{b:c}}
 ```

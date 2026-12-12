@@ -20,6 +20,5 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:not(:host) {
-}
+a:not(:host) {}
 ```

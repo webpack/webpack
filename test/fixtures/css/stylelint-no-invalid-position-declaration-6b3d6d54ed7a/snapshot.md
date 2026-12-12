@@ -23,9 +23,9 @@ Stylesheet[0,34]
 
 ```
 a {
-@apply --foo {
-color: red;
-}
+  @apply --foo {
+    color: red;
+  }
 }
 ```
 
@@ -33,4 +33,10 @@ color: red;
 
 ```
 a{@apply --foo{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @apply --foo { color: red; } }
 ```

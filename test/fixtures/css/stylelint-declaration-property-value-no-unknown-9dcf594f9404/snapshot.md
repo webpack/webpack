@@ -21,9 +21,9 @@ Stylesheet[0,37]
 
 ```
 a {
-@starting-style {
-opacity: 0;
-}
+  @starting-style {
+    opacity: 0;
+  }
 }
 ```
 
@@ -31,4 +31,10 @@ opacity: 0;
 
 ```
 a{@starting-style{opacity:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @starting-style { opacity: 0; } }
 ```

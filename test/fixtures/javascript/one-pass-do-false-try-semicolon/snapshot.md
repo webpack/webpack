@@ -103,33 +103,34 @@ Program[0,355] sourceType="module"
 ```
 var n = 0;
 function g() {
-console.log("g", typeof n === "number" ? n : n());
+  console.log("g", typeof n === "number" ? n : n());
 }
 do {
-try {
-n++;
-} finally {
-n++;
-}
+  try {
+    n++;
+  } finally {
+    n++;
+  }
 } while (0);
 g();
 do {
-try {
-n = function() {
-return 3;
-};
-} catch (e) {}
+  try {
+    n =
+      function() {
+        return 3;
+      };
+  } catch (e) {}
 } while (false);
 g();
 for (var i = 0; i < 2; i++) {
-do {
-try {
-n = i;
-} finally {
-g();
-}
-} while (0);
-g();
+  do {
+    try {
+      n = i;
+    } finally {
+      g();
+    }
+  } while (0);
+  g();
 }
 console.log(typeof n);
 ```
@@ -150,4 +151,41 @@ var n=0;function g(){console.log("g","number"==typeof n?n:n())}try{n++}finally{n
 
 ```
 var n=0;function g(){console.log("g","number"==typeof n?n:n())}try{n++}finally{n++}g();try{n=function(){return 3}}catch(e){}g();for(var i=0;i<2;i++){try{n=i}finally{g()}g()}console.log(typeof n);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var n = 0;
+function g() {
+	console.log("g", typeof n === "number" ? n : n());
+}
+do {
+	try {
+		n++;
+	} finally {
+		n++;
+	}
+} while (0);
+g();
+do {
+	try {
+		n = function () {
+			return 3;
+		};
+	} catch (e) {}
+} while (false);
+(g)();
+for (var i = 0; i < 2; i++) {
+	do {
+		try {
+			n = i;
+		} finally {
+			g();
+		}
+	} while (0);
+	g();
+}
+console.log(typeof n);
+
 ```

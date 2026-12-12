@@ -83,25 +83,29 @@ Program[0,276] sourceType="module"
 
 ```
 function make() {
-console.log("made");
-return 3;
+  console.log("made");
+  return 3;
 }
 function show(x) {
-console.log(x);
+  console.log(x);
 }
-var value = [ make() ];
+var value = [make()];
 show(value);
 var unset;
-(function(x) {
-console.log([ x ]);
-})(unset);
-(function() {
-function twice(x) {
-console.log(x, x);
-}
-var inner;
-twice(inner);
-})();
+(
+  function(x) {
+    console.log([x]);
+  }
+)(unset);
+(
+  function() {
+    function twice(x) {
+      console.log(x, x);
+    }
+    var inner;
+    twice(inner);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -120,4 +124,30 @@ function make(){console.log("made");return 3}function show(x){console.log(x)}var
 
 ```
 function make(){return console.log("made"),3}function show(x){console.log(x)}var value=[make()],unset;show(value),console.log([unset]),console.log(void 0,void 0);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function make() {
+	console.log("made");
+	return 3;
+}
+function show(x) {
+	console.log(x);
+}
+var value = [make()];
+show(value);
+var unset;
+(function (x) {
+	console.log([x]);
+})(unset);
+(function () {
+	function twice(x) {
+		console.log(x, x);
+	}
+	var inner;
+	twice(inner);
+})();
+
 ```

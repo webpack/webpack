@@ -7,7 +7,7 @@ attr[5,24|26,86|25,26|86,87]" open[0,88|1,4] text[88,94] close[94,100|96,99] tex
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,250]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -37,10 +37,14 @@ warning[0,88]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+<div
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+>
 text
 </div>
-<div long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"></div>
+<div
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+></div>
 <div class="a">
 text
 </div>
@@ -59,5 +63,19 @@ text
 text
 </div>
 <div class=a>text</div>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+text
+</div>
+<div long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"></div>
+<div class="a">
+text
+</div>
+<div class="a">text</div>
 
 ```

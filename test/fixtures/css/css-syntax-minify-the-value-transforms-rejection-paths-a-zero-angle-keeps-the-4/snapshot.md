@@ -19,11 +19,17 @@ Stylesheet[0,26]
 
 ```
 a {
-transform: rotate(90deg);
+  transform: rotate(90deg);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:rotate(90deg)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:rotate(90deg)}

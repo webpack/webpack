@@ -25,9 +25,8 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --foo, --bar {
-}a {
-color: --bar;
+@property --foo, --bar {}a {
+  color: --bar;
 }
 ```
 
@@ -35,4 +34,10 @@ color: --bar;
 
 ```
 @property --foo,--bar{}a{color:--bar}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo, --bar {} a { color: --bar; }
 ```

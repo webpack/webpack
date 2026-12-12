@@ -22,11 +22,17 @@ Stylesheet[0,30]
 
 ```
 a {
-transform: scale(calc(-1/3));
+  transform: scale(calc(-1/3));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:scale(calc(-1/3))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:scale(calc(-1/3))}

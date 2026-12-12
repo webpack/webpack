@@ -173,14 +173,136 @@ Program[0,2171] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ !(octahedralAnteaterGenerator || stellatedFossilProcessor), +(octahedralAnteaterGenerator && stellatedFossilProcessor), typeof (octahedralAnteaterGenerator ?? stellatedFossilProcessor) ];
-if (!(node.type === "ImportExpression" || node.type === "TSImportType" || node.type === "TSExternalModuleReference" || node.type === "CallExpression" && !node.optional && isNodeMatches(node.callee, moduleImportCallees))) {}
-const argsOptEligible = !state.deopted && !(grandparentPath.isAssignmentExpression() && parentPath.node === grandparentPath.node.left || grandparentPath.isLVal() || grandparentPath.isForXStatement() || grandparentPath.isUpdateExpression() || grandparentPath.isUnaryExpression({operator: "delete"}) || (grandparentPath.isCallExpression() || grandparentPath.isNewExpression()) && parentPath.node === grandparentPath.node.callee);
-const foo = () => !!(Number.isInteger(deleted.version) && Number.isInteger(inserted.version) && deleted.version >= 0 && inserted.version >= 0 && deleted.version !== inserted.version);
+[
+  !(octahedralAnteaterGenerator || stellatedFossilProcessor),
+  +(octahedralAnteaterGenerator && stellatedFossilProcessor),
+  typeof (octahedralAnteaterGenerator ?? stellatedFossilProcessor)
+];
+if (
+  !(
+      node.type === "ImportExpression" || node.type === "TSImportType" ||
+      node.type === "TSExternalModuleReference" || node.type ===
+          "CallExpression" &&
+        !node.optional &&
+        isNodeMatches(node.callee, moduleImportCallees)
+    )
+) {}
+const argsOptEligible =
+  !state.deopted &&
+  !(
+      grandparentPath.isAssignmentExpression() &&
+        parentPath.node === grandparentPath.node.left ||
+      grandparentPath.isLVal() ||
+      grandparentPath.isForXStatement() ||
+      grandparentPath.isUpdateExpression() ||
+      grandparentPath.isUnaryExpression({ operator: "delete" }) || (
+            grandparentPath.isCallExpression() || grandparentPath.isNewExpression()
+          ) &&
+        parentPath.node === grandparentPath.node.callee
+    );
+const foo =
+  () => !!(
+      Number.isInteger(deleted.version) && Number.isInteger(inserted.version) &&
+      deleted.version >= 0 &&
+      inserted.version >= 0 && deleted.version !== inserted.version
+    );
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 [!(octahedralAnteaterGenerator||stellatedFossilProcessor),+(octahedralAnteaterGenerator&&stellatedFossilProcessor),typeof(octahedralAnteaterGenerator??stellatedFossilProcessor)];if(!(node.type==="ImportExpression"||node.type==="TSImportType"||node.type==="TSExternalModuleReference"||node.type==="CallExpression"&&!node.optional&&isNodeMatches(node.callee,moduleImportCallees))){}const argsOptEligible=!state.deopted&&!(grandparentPath.isAssignmentExpression()&&parentPath.node===grandparentPath.node.left||grandparentPath.isLVal()||grandparentPath.isForXStatement()||grandparentPath.isUpdateExpression()||grandparentPath.isUnaryExpression({operator:"delete"})||(grandparentPath.isCallExpression()||grandparentPath.isNewExpression())&&parentPath.node===grandparentPath.node.callee);const foo=()=>!!(Number.isInteger(deleted.version)&&Number.isInteger(inserted.version)&&deleted.version>=0&&inserted.version>=0&&deleted.version!==inserted.version);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+
+// https://github.com/estree/estree/blob/96fee942ecc2b3b9d3c34163ec142b75daf4cca1/es5.md#unaryoperator
+[
+!(
+  //
+  octahedralAnteaterGenerator ||
+  //
+  stellatedFossilProcessor
+),
++(
+  //
+  octahedralAnteaterGenerator &&
+  //
+  stellatedFossilProcessor
+),
+typeof (
+  //
+  octahedralAnteaterGenerator ??
+  //
+  stellatedFossilProcessor
+),
+];
+
+// Realworld case from Prettier repo
+if (
+  !(
+    // `import("foo")`
+    (
+      node.type === "ImportExpression" ||
+      // `type foo = import("foo")`
+      node.type === "TSImportType" ||
+      // `import type A = require("foo")`
+      node.type === "TSExternalModuleReference" ||
+      // `require("foo")`
+      // `require.resolve("foo")`
+      // `require.resolve.paths("foo")`
+      // `import.meta.resolve("foo")`
+      (node.type === "CallExpression" &&
+        !node.optional &&
+        isNodeMatches(node.callee, moduleImportCallees))
+    )
+  )
+) {
+}
+
+// Realworld case from Babel repo
+const argsOptEligible =
+  !state.deopted &&
+  !(
+    // ex: `args[0] = "whatever"`
+    (
+      (grandparentPath.isAssignmentExpression() &&
+        parentPath.node === grandparentPath.node.left) ||
+      // ex: `[args[0]] = ["whatever"]`
+      grandparentPath.isLVal() ||
+      // ex: `for (rest[0] in this)`
+      // ex: `for (rest[0] of this)`
+      grandparentPath.isForXStatement() ||
+      // ex: `++args[0]`
+      // ex: `args[0]--`
+      grandparentPath.isUpdateExpression() ||
+      // ex: `delete args[0]`
+      grandparentPath.isUnaryExpression({ operator: "delete" }) ||
+      // ex: `args[0]()`
+      // ex: `new args[0]()`
+      // ex: `new args[0]`
+      ((grandparentPath.isCallExpression() ||
+        grandparentPath.isNewExpression()) &&
+        parentPath.node === grandparentPath.node.callee)
+    )
+  );
+
+// Realworld case from excalidraw repo
+const foo = () =>
+  !!(
+    // versions are required integers
+    (
+      Number.isInteger(deleted.version) &&
+      Number.isInteger(inserted.version) &&
+      // versions should be positive, zero included
+      deleted.version >= 0 &&
+      inserted.version >= 0 &&
+      // versions should never be the same
+      deleted.version !== inserted.version
+    )
+  );
+
 ```

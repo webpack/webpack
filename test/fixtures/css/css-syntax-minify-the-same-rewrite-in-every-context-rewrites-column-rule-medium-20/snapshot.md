@@ -23,9 +23,9 @@ Stylesheet[0,41]
 
 ```
 @keyframes k {
-0% {
-column-rule: medium none;
-}
+  0% {
+    column-rule: medium none;
+  }
 }
 ```
 
@@ -39,4 +39,10 @@ column-rule: medium none;
 
 ```
 @keyframes k{0%{column-rule:none}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{column-rule:medium none}}
 ```

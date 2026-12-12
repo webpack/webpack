@@ -23,7 +23,7 @@ Stylesheet[0,21]
 
 ```
 a:nth-child(3) {
-b: c;
+  b: c;
 }
 ```
 
@@ -31,4 +31,10 @@ b: c;
 
 ```
 a:nth-child(3){b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-child( 3 ){b:c}
 ```

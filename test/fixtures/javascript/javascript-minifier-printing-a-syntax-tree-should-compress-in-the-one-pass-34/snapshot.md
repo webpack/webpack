@@ -55,3 +55,9 @@ var top=1;let t2=2;export function e(){}function unusedTop(){}var ex=1;export{ex
 ```
 export function e(){}var ex=1;export{ex};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var top = 1; let t2 = 2; export function e() {} function unusedTop() {} var ex = 1; export { ex }
+```

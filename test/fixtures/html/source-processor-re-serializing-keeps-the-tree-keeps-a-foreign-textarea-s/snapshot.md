@@ -7,7 +7,7 @@ open[0,6|1,5] open[6,16|7,15] text[16,18] end=18
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,18]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -27,4 +27,11 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[18,18]:expected-closing-
 ```
 <math><textarea>
 y</textarea></math>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<math><textarea>
+y
 ```

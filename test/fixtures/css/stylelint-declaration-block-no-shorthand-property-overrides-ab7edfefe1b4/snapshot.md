@@ -25,8 +25,8 @@ Stylesheet[0,50]
 
 ```
 a {
-border-width: 20px;
-border: 1px solid black;
+  border-width: 20px;
+  border: 1px solid black;
 }
 ```
 
@@ -34,4 +34,10 @@ border: 1px solid black;
 
 ```
 a{border-width:20px;border:1px solid#000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-width: 20px; border: 1px solid black; }
 ```

@@ -21,11 +21,17 @@ Program[0,24] sourceType="module"
 
 ```
 class A {
-constructor() {}
+  constructor() {}
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+class A{constructor(){}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 class A{constructor(){}}

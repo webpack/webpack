@@ -22,11 +22,17 @@ Stylesheet[0,10]
 
 ```
 a {
-p: c b a;
+  p: c b a;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:c b a}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:c b a}

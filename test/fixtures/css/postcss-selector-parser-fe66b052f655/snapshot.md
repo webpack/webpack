@@ -23,7 +23,7 @@ Stylesheet[0,25]
 
 ```
 h1#one, h2#two {
-color: red;
+  color: red;
 }
 ```
 
@@ -31,4 +31,10 @@ color: red;
 
 ```
 h1#one,h2#two{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+h1#one, h2#two{color:red}
 ```

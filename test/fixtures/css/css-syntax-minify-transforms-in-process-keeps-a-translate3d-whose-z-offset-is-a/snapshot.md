@@ -23,11 +23,17 @@ Stylesheet[0,36]
 
 ```
 a {
-transform: translate3d(1px,2px,0%);
+  transform: translate3d(1px,2px,0%);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:translate3d(1px,2px,0%)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:translate3d(1px,2px,0%)}

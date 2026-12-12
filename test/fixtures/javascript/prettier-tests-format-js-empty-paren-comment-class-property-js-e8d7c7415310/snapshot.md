@@ -46,13 +46,13 @@ Program[0,210] sourceType="module"
 
 ```
 class Foo {
-f() {}
-f() {}
-f=() => {};
-static f() {}
-static f=() => {};
-static f=function() {};
-static f=function f() {};
+  f() {}
+  f() {}
+  f=() => {};
+  static f() {}
+  static f=() => {};
+  static f=function() {};
+  static f=function f() {};
 }
 ```
 
@@ -60,4 +60,19 @@ static f=function f() {};
 
 ```
 class Foo{f(){}f(){}f=()=>{};static f(){}static f=()=>{};static f=function(){};static f=function f(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  f(/* ... */) {}
+  f() /* ... */ {}
+  f = (/* ... */) => {};
+  static f(/* ... */) {};
+  static f = (/* ... */) => {};
+  static f = function(/* ... */) {};
+  static f = function f(/* ... */) {};
+}
+
 ```

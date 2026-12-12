@@ -24,10 +24,10 @@ Program[0,42] sourceType="module"
 
 ```
 class C {
-static {
-function f() {}
-f();
-}
+  static {
+    function f() {}
+    f();
+  }
 }
 ```
 
@@ -35,4 +35,10 @@ f();
 
 ```
 class C{static{function f(){}f()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { static { function f(){} f(); } }
 ```

@@ -22,7 +22,7 @@ Program[0,24] sourceType="module"
 
 ```
 function f() {
-let [a] = b;
+  let [a] = b;
 }
 ```
 
@@ -30,4 +30,10 @@ let [a] = b;
 
 ```
 function f(){let[a]=b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){let [a]=b;}
 ```

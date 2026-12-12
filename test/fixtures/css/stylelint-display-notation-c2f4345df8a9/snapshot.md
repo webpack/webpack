@@ -18,6 +18,12 @@ Stylesheet[0,27]
 
 ```
 a {
-display: ;
+  display: ;
 }
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: /* block */; }
 ```

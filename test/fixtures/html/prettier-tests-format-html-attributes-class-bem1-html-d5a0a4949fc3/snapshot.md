@@ -7,7 +7,7 @@ attr[5,10|12,178|11,12|178,179]" open[0,180|1,4] text[180,183] close[183,189|185
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,455]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -43,9 +43,13 @@ warning[0,180]:expected-doctype-but-got-start-tag
   justify-content-start justify-content-lg-between
   align-items-start align-items-lg-center">Foo</div>
 
-<div  class="a-bem-block a-bem-block--with-modifer ">
-<div  class="a-bem-block__element a-bem-block__element--with-modifer also-another-block" >
-<div  class="a-bem-block__element a-bem-block__element--with-modifer also-another-block__element">
+<div class="a-bem-block a-bem-block--with-modifer ">
+<div
+  class="a-bem-block__element a-bem-block__element--with-modifer also-another-block"
+>
+<div
+  class="a-bem-block__element a-bem-block__element--with-modifer also-another-block__element"
+>
 </div></div> </div>
 
 ```
@@ -58,6 +62,22 @@ warning[0,180]:expected-doctype-but-got-start-tag
 <div class="a-bem-block a-bem-block--with-modifer">
 <div class="a-bem-block__element a-bem-block__element--with-modifer also-another-block">
 <div class="a-bem-block__element a-bem-block__element--with-modifer also-another-block__element">
+</div></div> </div>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div class="ProviderMeasuresContainer__heading-row
+  d-flex
+  flex-column flex-lg-row
+  justify-content-start justify-content-lg-between
+  align-items-start align-items-lg-center">Foo</div>
+
+<div  class="a-bem-block a-bem-block--with-modifer ">
+<div  class="a-bem-block__element a-bem-block__element--with-modifer also-another-block" >
+<div  class="a-bem-block__element a-bem-block__element--with-modifer also-another-block__element">
 </div></div> </div>
 
 ```

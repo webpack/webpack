@@ -21,7 +21,7 @@ Stylesheet[0,19]
 
 ```
 a {
-x: min(1in,100px);
+  x: min(1in,100px);
 }
 ```
 
@@ -35,4 +35,10 @@ a{x:1in}
 
 ```
 a{x:6pc}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:min(1in,100px)}
 ```

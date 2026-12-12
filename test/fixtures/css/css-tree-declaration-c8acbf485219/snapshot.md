@@ -17,11 +17,17 @@ Stylesheet[0,9]
 
 ```
 a {
---var: ;
+  --var: ;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--var:}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--var:}

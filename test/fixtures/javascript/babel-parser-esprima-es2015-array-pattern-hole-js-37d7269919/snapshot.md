@@ -28,3 +28,10 @@ let [a, , b] = 0;
 ```
 let[a,,b]=0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let [a,,b]=0
+
+```

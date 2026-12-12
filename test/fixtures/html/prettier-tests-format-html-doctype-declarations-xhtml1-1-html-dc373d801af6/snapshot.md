@@ -7,7 +7,7 @@ doctype[0,97|10,14|23,48|51,95] text[97,98] attr[104,109|111,139|110,111|139,140
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,711]
   childNodes[0]: Doctype[0,97] name="html" publicId[23,48] systemId[51,95]
   childNodes[1]: Element[98,711] name="html" name[99,103] content[141,711] startTag[98,141]
     attributes: Attribute[104,140] name="xmlns" value="http://www.w3.org/1999/xhtml" name[104,109] value[111,139]
@@ -75,7 +75,7 @@ warning[0,97]:unknown-doctype
 
 ```
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head>
-    <meta http-equiv="Content-Type" content="text/html; charset=windows-1251" />
+    <meta http-equiv="Content-Type" content="text/html; charset=windows-1251"/>
     <title>XHTML markup</title>
   </head>
   <body style="background-color:#ffffcc; color:#008800">
@@ -83,7 +83,7 @@ warning[0,97]:unknown-doctype
     <h2 align="center">Sample XHTML page</h2>
     <br />
     <div align="center">
-      <img src="../images/bee3.jpg" width="400" height="250" alt="Beep" vspace="20" />
+      <img src="../images/bee3.jpg" width="400" height="250" alt="Beep" vspace="20"/>
     </div>
     <p align="center" style="font-size:17px">Bar Foo,<br />
       Foo,<br />
@@ -117,4 +117,32 @@ warning[0,97]:unknown-doctype
   
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=windows-1251" />
+    <title>XHTML markup</title>
+  </head>
+  <body style="background-color:#ffffcc; color:#008800">
+    <br />
+    <h2 align="center">Sample XHTML page</h2>
+    <br />
+    <div align="center">
+      <img src="../images/bee3.jpg" width="400" height="250" alt="Beep" vspace="20" />
+    </div>
+    <p align="center" style="font-size:17px">Bar Foo,<br />
+      Foo,<br />
+      Bar<br />
+      Foo</p>
+    <p align="center"><em>String</em></p>
+    <br />
+    <hr />
+  </body>
+</html>
+
 ```

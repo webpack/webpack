@@ -12,7 +12,7 @@ Root[0,210]
     children: Paragraph[2,210]
       children[0]: Strong[2,13]
         children: Text[4,11] value="Source:"
-      children[1]: Text[13,16] value="\n"
+      children[1]: Text[13,14] value="\n"
       children[2]: Link[16,209] url[73,208]
         children: Text[17,71] value="packages/react-dom/src/client/ReactDOMComponent.js:225"
 ```
@@ -22,4 +22,12 @@ Root[0,210]
 ```
 > **Source:**
 > [packages/react-dom/src/client/ReactDOMComponent.js:225](https://github.com/facebook/react/blob/8a8d973d3cc5623676a84f87af66ef9259c3937c/packages/react-dom/src/client/ReactDOMComponent.js#L225)
+```
+
+## prints {"mode":"copy"}: code
+
+```
+> **Source:**
+> [packages/react-dom/src/client/ReactDOMComponent.js:225](https://github.com/facebook/react/blob/8a8d973d3cc5623676a84f87af66ef9259c3937c/packages/react-dom/src/client/ReactDOMComponent.js#L225)
+
 ```

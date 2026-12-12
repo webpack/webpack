@@ -112,34 +112,34 @@ Program[0,412] sourceType="module"
 ```
 var log = [];
 function bar() {
-log.push("bar");
-return 0;
+  log.push("bar");
+  return 0;
 }
 function one() {
-log.push("one");
-return 1;
+  log.push("one");
+  return 1;
 }
 var x = 5;
 switch (1) {
-case 0:
-var y = 1;
-case bar():
-default:
-case bar():
-case 1:
-console.log(x, y, log.join());
+  case 0:
+  var y = 1;
+  case bar():
+  default:
+  case bar():
+  case 1:
+  console.log(x, y, log.join());
 }
 switch (1) {
-case one():
-case bar():
-case 1:
-console.log("matched", log.join());
-break;
+  case one():
+  case bar():
+  case 1:
+  console.log("matched", log.join());
+  break;
 }
 switch (one()) {
-case bar():
-case 1:
-console.log("unknown", log.join());
+  case bar():
+  case 1:
+  console.log("unknown", log.join());
 }
 ```
 
@@ -159,4 +159,41 @@ var log=[];function bar(){return log.push("bar"),0}function one(){return log.pus
 
 ```
 var log=[],y;function bar(){return log.push("bar"),0}function one(){return log.push("one"),1}var x=5;switch(1){case bar():case bar():}console.log(x,y,log.join());switch(1){case one():case bar():}console.log("matched",log.join());switch(one()){case bar():case 1:console.log("unknown",log.join())}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function bar() {
+	log.push("bar");
+	return 0;
+}
+function one() {
+	log.push("one");
+	return 1;
+}
+var x = 5;
+switch (1) {
+	case 0:
+		var y = 1;
+	case bar():
+	default:
+	case bar():
+	case 1:
+		console.log(x, y, log.join());
+}
+switch (1) {
+	case one():
+	case bar():
+	case 1:
+		console.log("matched", log.join());
+		break;
+}
+switch (one()) {
+	case bar():
+	case 1:
+		console.log("unknown", log.join());
+}
+
 ```

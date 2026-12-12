@@ -20,7 +20,7 @@ Stylesheet[0,39]
 
 ```
 [my-attr] {
---custom-property-set: {};
+  --custom-property-set: {};
 }
 ```
 
@@ -28,4 +28,10 @@ Stylesheet[0,39]
 
 ```
 [my-attr]{--custom-property-set:{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[my-attr] { --custom-property-set: {} }
 ```

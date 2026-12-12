@@ -22,8 +22,8 @@ Stylesheet[0,68]
 
 ```
 a {
--webkit-animation: x 1s;
--webkit-animation-iteration-count: infinite;
+  -webkit-animation: x 1s;
+  -webkit-animation-iteration-count: infinite;
 }
 ```
 
@@ -31,4 +31,10 @@ a {
 
 ```
 a{-webkit-animation:x 1s infinite}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-animation:x 1s;-webkit-animation-iteration-count:infinite}
 ```

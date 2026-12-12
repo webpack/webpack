@@ -132,26 +132,26 @@ Program[0,499] sourceType="module"
 ```
 const key = "longKeyName";
 const short = "id";
-var object = {longKeyName: 1, id: 2};
+var object = { longKeyName: 1, id: 2 };
 console.log(object[key], object[short]);
 object[key] = 3;
 console.log(object?.[key], typeof object[key]);
 delete object[key];
 console.log(object[key]);
 class Holder {
-static [key]=4;
-read() {
-return Holder[key];
-}
+  static [key]=4;
+  read() {
+    return Holder[key];
+  }
 }
 console.log((new Holder).read());
 function late() {
-return object[later];
+  return object[later];
 }
 try {
-late();
+  late();
 } catch (error) {
-console.log("dead zone");
+  console.log("dead zone");
 }
 const later = "longKeyName";
 console.log(late());
@@ -173,4 +173,35 @@ var object={longKeyName:1,id:2};console.log(object.longKeyName,object.id),object
 
 ```
 const key="longKeyName",short="id";var object={longKeyName:1,id:2};console.log(object[key],object.id),object[key]=3,console.log(object?.[key],typeof object[key]),delete object[key],console.log(object[key]);class Holder{static[key]=4;read(){return Holder[key]}}console.log((new Holder).read());function late(){return object[later]}try{late()}catch(error){console.log("dead zone")}const later="longKeyName";console.log(late());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const key = "longKeyName";
+const short = "id";
+var object = { longKeyName: 1, id: 2 };
+console.log(object[key], object[short]);
+object[key] = 3;
+console.log(object?.[key], typeof object[key]);
+delete object[key];
+console.log(object[key]);
+class Holder {
+	static [key] = 4;
+	read() {
+		return Holder[key];
+	}
+}
+console.log(new Holder().read());
+function late() {
+	return object[later];
+}
+try {
+	late();
+} catch (error) {
+	console.log("dead zone");
+}
+const later = "longKeyName";
+console.log(late());
+
 ```

@@ -21,9 +21,9 @@ Stylesheet[0,44]
 
 ```
 selector {
-@starting-style {
-color: red;
-}
+  @starting-style {
+    color: red;
+  }
 }
 ```
 
@@ -31,4 +31,10 @@ color: red;
 
 ```
 selector{@starting-style{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+selector { @starting-style { color: red; } }
 ```

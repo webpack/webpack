@@ -18,6 +18,11 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:pseudo-class {
-}
+a:pseudo-class {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:pseudo-class { }
 ```

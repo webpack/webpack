@@ -30,7 +30,7 @@ Stylesheet[0,49]
 
 ```
 a {
-FONT: italic 300 16px/30px Arial, " Arial";
+  FONT: italic 300 16px/30px Arial, " Arial";
 }
 ```
 
@@ -38,4 +38,10 @@ FONT: italic 300 16px/30px Arial, " Arial";
 
 ```
 a{font:italic 300 16px/30px Arial," Arial"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { FONT: italic 300 16px/30px Arial, " Arial"; }
 ```

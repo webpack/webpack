@@ -145,23 +145,26 @@ Program[0,476] sourceType="module"
 
 ```
 var log = [];
-var object = {method: function() {
-log.push(this === object);
-}};
+var object =
+  {
+    method: function() {
+      log.push(this === object);
+    }
+  };
 function check() {
-log.push("check");
-return log.length;
+  log.push("check");
+  return log.length;
 }
 function value() {
-log.push("value");
-return 2;
+  log.push("value");
+  return 2;
 }
 function run() {
-check() && (1, value());
-for (var i = 0; i < 2 && check(); 1) i++;
-var arrow = () => (0, 5);
-log.push(arrow(), (0, object.method)(), check() || (1, value()));
-log.push(`${0, value()}`, (check(), value()) ** 2);
+  check() && (1, value());
+  for (var i = 0; i < 2 && check(); 1) i++;
+  var arrow = () => (0, 5);
+  log.push(arrow(), (0, object.method)(), check() || (1, value()));
+  log.push(`${0, value()}`, (check(), value()) ** 2);
 }
 run();
 run();
@@ -184,4 +187,34 @@ var o=[],e={method:function(){o.push(this===e)}};function c(){return o.push("che
 
 ```
 var log=[],object={method:function(){log.push(this===object)}};function check(){return log.push("check"),log.length}function value(){return log.push("value"),2}function run(){check()&&value();for(var i=0;i<2&&check();)i++;log.push(5,(0,object.method)(),check()||value()),log.push(`${value()}`,(check(),value())**2)}run(),run(),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+var object = {
+	method: function () {
+		log.push(this === object);
+	}
+};
+function check() {
+	log.push("check");
+	return log.length;
+}
+function value() {
+	log.push("value");
+	return 2;
+}
+function run() {
+	check() && (1, value());
+	for (var i = 0; i < 2 && check(); 1) i++;
+	var arrow = () => (0, 5);
+	log.push(arrow(), (0, object.method)(), check() || (1, value()));
+	log.push(`${(0, value())}`, (check(), value()) ** 2);
+}
+run();
+run();
+console.log(log.join());
+
 ```

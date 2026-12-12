@@ -90,7 +90,7 @@ x(), !c() || 0, z();
 (d() === e || 1) && f();
 true && (g && 0);
 function h() {
-return (i || true) && j();
+  return (i || true) && j();
 }
 ```
 
@@ -104,4 +104,10 @@ x&&false&&y();(x||true)&&y();foo&&false?foo():bar();(!a()||1)&&b();x(),!c()||0,z
 
 ```
 x,x,y(),foo,bar(),a(),b(),x(),c(),z(),d(),e,f(),g;function h(){return i,j()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(x&&false)&&y();(x||true)&&y();foo&&false?foo():bar();(!a()||1)&&b();x(),!c()||0,z();(d()===e||1)&&f();true&&(g&&0);function h(){return(i||true)&&j()}
 ```

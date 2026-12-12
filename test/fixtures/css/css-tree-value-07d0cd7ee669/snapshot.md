@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-p: (x);
+  p: (x);
 }
 ```
 
@@ -27,4 +27,10 @@ p: (x);
 
 ```
 a{p:(x)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:(/*test*/x/*test*/)}
 ```

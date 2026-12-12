@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-caption-side: top;
+  caption-side: top;
 }
 ```
 
@@ -27,4 +27,10 @@ caption-side: top;
 
 ```
 a{caption-side:top}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { caption-side: top; }
 ```

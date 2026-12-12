@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 view.foo {
-font-size: 14rpx;
+  font-size: 14rpx;
 }
 ```
 
@@ -29,4 +29,12 @@ font-size: 14rpx;
 
 ```
 view.foo{font-size:14rpx}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+view.foo {font-size: 14rpx;
+}
+
 ```

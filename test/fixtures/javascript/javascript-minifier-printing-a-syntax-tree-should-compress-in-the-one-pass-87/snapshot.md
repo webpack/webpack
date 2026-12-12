@@ -38,12 +38,12 @@ Program[0,81] sourceType="module"
 
 ```
 function f() {
-var g = () => a;
-h(g);
+  var g = () => a;
+  h(g);
 }
 function i() {
-var k = async () => 1;
-h(k);
+  var k = async () => 1;
+  h(k);
 }
 ```
 
@@ -57,4 +57,10 @@ function f(){var g=()=>a;h(g)}function i(){var k=async()=>1;h(k)}
 
 ```
 function f(){h(()=>a)}function i(){h(async()=>1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var g = () => a; h(g) } function i(){ var k = async () => 1; h(k) }
 ```

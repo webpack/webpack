@@ -18,7 +18,7 @@ Stylesheet[0,16]
 
 ```
 \.esc {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,6 +29,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","unusedSymbols":["esc"]}: code
+
+```
+\.esc{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 \.esc{color:red}

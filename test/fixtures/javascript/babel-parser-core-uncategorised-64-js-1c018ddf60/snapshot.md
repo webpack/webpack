@@ -20,7 +20,7 @@ Program[0,36] sourceType="module"
 
 ```
 if (x) {
-doThat();
+  doThat();
 }
 ```
 
@@ -28,4 +28,11 @@ doThat();
 
 ```
 if(x){doThat()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (x) { // Some comment
+doThat(); }
 ```

@@ -101,7 +101,10 @@ Document[0,748]
 <rect width="32" height="32"/>
 <rect x="20" y="10" width="50" height="40"/>
 <rect x="10" y="10" width="10" height="10" fill="#666"/>
-<rect x="20" y="10" width="150" height="100" fill="none" stroke="red" stroke-dasharray="37 11"/>
+<rect
+  x="20" y="10" width="150" height="100" fill="none" stroke="red"
+  stroke-dasharray="37 11"
+/>
 <rect x="-.5" y="1.25" width="150.125" height="100"/>
 <rect width="1.1" height="2"/>
 <rect width="100%" height="5"/>
@@ -127,4 +130,51 @@ Document[0,748]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0H32V32H0z"/><path d="M20 10H70V50H20z"/><path d="M10 10H20V20H10z" fill="#666"/><rect x="20" y="10" width="150" height="100" fill="none" stroke="red" stroke-dasharray="37 11"/><path d="M-.5 1.25H149.625V101.25H-.5z"/><rect width="1.1" height="2"/><rect width="100%" height="5"/><rect width="5px" height="5"/><rect width="5" height="5" rx="1"/><rect width="5" height="5" style="fill:red"/><rect width="0" height="5"/><rect width="5"/><path d="M0 0H1V1H0z"/><rect x="1e7" width="5" height="5"/><rect x="-123456.5" y="-123456.5" width="1" height="1"/><s:path d="M0 0H32V32H0z" xmlns:s="http://www.w3.org/2000/svg"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+<rect width="32" height="32"/>
+<rect x="20" y="10" width="50" height="40"/>
+<rect x="10" y="10" width="10" height="10" fill="#666"/>
+<rect x="20" y="10" width="150" height="100" fill="none" stroke="red" stroke-dasharray="37 11"/>
+<rect x="-.5" y="1.25" width="150.125" height="100"/>
+<rect width="1.1" height="2"/>
+<rect width="100%" height="5"/>
+<rect width="5px" height="5"/>
+<rect width="5" height="5" rx="1"/>
+<rect width="5" height="5" style="fill:red"/>
+<rect width="0" height="5"/>
+<rect width="5"/>
+<rect width="1" height="1"/>
+<rect x="1e7" width="5" height="5"/>
+<rect x="-123456.5" y="-123456.5" width="1" height="1"/>
+<s:rect xmlns:s="http://www.w3.org/2000/svg" width="32" height="32"/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+<rect width="32" height="32"/>
+<rect x="20" y="10" width="50" height="40"/>
+<rect x="10" y="10" width="10" height="10" fill="#666"/>
+<rect x="20" y="10" width="150" height="100" fill="none" stroke="red" stroke-dasharray="37 11"/>
+<rect x="-.5" y="1.25" width="150.125" height="100"/>
+<rect width="1.1" height="2"/>
+<rect width="100%" height="5"/>
+<rect width="5px" height="5"/>
+<rect width="5" height="5" rx="1"/>
+<rect width="5" height="5" style="fill:red"/>
+<rect width="0" height="5"/>
+<rect width="5"/>
+<rect width="1" height="1"/>
+<rect x="1e7" width="5" height="5"/>
+<rect x="-123456.5" y="-123456.5" width="1" height="1"/>
+<s:rect xmlns:s="http://www.w3.org/2000/svg" width="32" height="32"/>
+</svg>
+
 ```

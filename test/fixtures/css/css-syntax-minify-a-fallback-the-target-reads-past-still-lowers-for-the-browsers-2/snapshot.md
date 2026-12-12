@@ -23,9 +23,9 @@ Stylesheet[0,19]
 
 ```
 a,b {
-.c {
-color: blue;
-}
+  .c {
+    color: blue;
+  }
 }
 ```
 
@@ -36,6 +36,12 @@ a,b{.c{color:blue}}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["op_mini all"]}}: code
+
+```
+a,b{.c{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a,b{.c{color:blue}}

@@ -40,9 +40,10 @@ Program[0,281] sourceType="module"
 
 ```
 const helpers1 = ((helpers = {}) => helpers)();
-const helpers2 = function() {
-return something;
-}();
+const helpers2 =
+  function() {
+    return something;
+  }();
 const helpers = ((helpers = {}) => helpers)();
 ```
 
@@ -50,4 +51,22 @@ const helpers = ((helpers = {}) => helpers)();
 
 ```
 const helpers1=((helpers={})=>helpers)();const helpers2=function(){return something}();const helpers=((helpers={})=>helpers)();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const helpers1 = /** @type {Helpers} */ ((
+  (helpers = {}) => helpers
+)());
+
+const helpers2 = /** @type {Helpers} */ ((
+  function() { return something }
+)());
+
+const helpers = /** @type {Helpers} */ ((
+  /** @param {Partial<Helpers>} helpers */
+  (helpers = {}) => helpers
+)());
+
 ```

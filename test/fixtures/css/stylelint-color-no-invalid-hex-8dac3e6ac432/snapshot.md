@@ -25,7 +25,7 @@ Stylesheet[0,36]
 
 ```
 a {
-something: #00, #fff, #ababab;
+  something: #00, #fff, #ababab;
 }
 ```
 
@@ -33,4 +33,10 @@ something: #00, #fff, #ababab;
 
 ```
 a{something:#00,#fff,#ababab}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { something: #00, #fff, #ababab; }
 ```

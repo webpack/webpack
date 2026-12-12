@@ -20,11 +20,17 @@ Stylesheet[0,14]
 
 ```
 a {
-p: from from;
+  p: from from;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:from from}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:from from}

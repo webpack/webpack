@@ -21,11 +21,17 @@ Stylesheet[0,21]
 
 ```
 h1#one.two {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+h1#one.two{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 h1#one.two{color:red}

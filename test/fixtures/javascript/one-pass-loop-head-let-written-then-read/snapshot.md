@@ -118,18 +118,18 @@ Program[0,312] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (let a of [ 5, 6 ]) a = 1, console.log(a);
-for (let a in {x: 1}) a = 2, console.log(a);
+for (let a of [5, 6]) a = 1, console.log(a);
+for (let a in { x: 1 }) a = 2, console.log(a);
 var fns = [];
-for (let a of [ 5, 6 ]) {
-a = a + 1;
-fns.push(() => a);
+for (let a of [5, 6]) {
+  a = a + 1;
+  fns.push(() => a);
 }
 console.log(fns.map(fn => fn()).join());
 try {
-for (let v of Object.keys([ v ])) console.log(v);
+  for (let v of Object.keys([v])) console.log(v);
 } catch (error) {
-console.log(error.name);
+  console.log(error.name);
 }
 ```
 
@@ -149,4 +149,23 @@ for(let a of[5,6])console.log(1);for(let a in{x:1})console.log(2);var fns=[];for
 
 ```
 for(let o of[5,6])console.log(1);for(let o in{x:1})console.log(2);var fns=[];for(let o of[5,6])o+=1,fns.push(()=>o);console.log(fns.map(o=>o()).join());try{for(let o of Object.keys([o]))console.log(o)}catch(o){console.log(o.name)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let a of [5, 6]) (a = 1), console.log(a);
+for (let a in { x: 1 }) (a = 2), console.log(a);
+var fns = [];
+for (let a of [5, 6]) {
+	a = a + 1;
+	fns.push(() => a);
+}
+console.log(fns.map((fn) => fn()).join());
+try {
+	for (let v of Object.keys([v])) console.log(v);
+} catch (error) {
+	console.log(error.name);
+}
+
 ```

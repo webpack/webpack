@@ -49,11 +49,12 @@ Program[0,121] sourceType="module"
 ```
 this.g = 1;
 function run() {
-{
-var p = function() {
-g;
-}(5, {"": g}[this]);
-}
+  {
+    var p =
+      function() {
+        g;
+      }(5, { "": g }[this]);
+  }
 }
 run();
 console.log(g);
@@ -69,4 +70,20 @@ this.g=1;function run(){{var p=function(){g}(5,{"":g}[this])}}run();console.log(
 
 ```
 this.g=1;function run(){({"":g}[this]),g}run(),console.log(g);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+this.g = 1;
+function run() {
+	{
+		var p = (function () {
+			g;
+		})(5, (({ "": g })[this]));
+	}
+}
+run();
+console.log(g);
+
 ```

@@ -22,7 +22,7 @@ Program[0,24] sourceType="module"
 
 ```
 function f() {
-if (0) g();
+  if (0) g();
 }
 ```
 
@@ -36,4 +36,10 @@ function f(){if(0)g()}
 
 ```
 function f(){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if((0))g()}
 ```

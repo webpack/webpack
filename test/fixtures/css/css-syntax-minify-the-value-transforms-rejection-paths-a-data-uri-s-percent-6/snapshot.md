@@ -18,7 +18,7 @@ Stylesheet[0,47]
 
 ```
 a {
-background: url(data:image/png;base64,AAA%3D);
+  background: url(data:image/png;base64,AAA%3D);
 }
 ```
 
@@ -26,4 +26,10 @@ background: url(data:image/png;base64,AAA%3D);
 
 ```
 a{background:url(data:image/png;base64,AAA=)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:url(data:image/png;base64,AAA%3D)}
 ```

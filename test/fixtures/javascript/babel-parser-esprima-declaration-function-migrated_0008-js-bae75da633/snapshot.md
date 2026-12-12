@@ -21,13 +21,21 @@ Program[0,33] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var hi = function() {
-sayHi();
-};
+var hi =
+  function() {
+    sayHi();
+  };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 var hi=function(){sayHi()};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var hi = function() { sayHi() };
+
 ```

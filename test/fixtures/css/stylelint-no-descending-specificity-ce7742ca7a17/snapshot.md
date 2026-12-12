@@ -26,9 +26,9 @@ Stylesheet[0,41]
 
 ```
 a {
-color: red;
+  color: red;
 }a:hover {
-color: red;
+  color: red;
 }
 ```
 
@@ -36,4 +36,10 @@ color: red;
 
 ```
 a,a:hover{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: red; } a:hover { color: red; }
 ```

@@ -29,8 +29,8 @@ Program[0,136] sourceType="module"
 ```
 #!/usr/bin/env node
 function test() {
-const answer = 42;
-console.log("%s is the answer to life, the universe, and everything", answer);
+  const answer = 42;
+  console.log("%s is the answer to life, the universe, and everything", answer);
 }
 ```
 
@@ -39,4 +39,12 @@ console.log("%s is the answer to life, the universe, and everything", answer);
 ```
 #!/usr/bin/env node
 function test(){const answer=42;console.log("%s is the answer to life, the universe, and everything",answer)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/usr/bin/env node
+function test() { const answer = 42;console.log("%s is the answer to life, the universe, and everything", answer);}
+
 ```

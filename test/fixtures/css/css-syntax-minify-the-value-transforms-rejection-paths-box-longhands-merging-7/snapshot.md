@@ -24,8 +24,8 @@ Stylesheet[0,55]
 
 ```
 a {
-animation: x 1s reverse;
-animation-direction: alternate;
+  animation: x 1s reverse;
+  animation-direction: alternate;
 }
 ```
 
@@ -33,4 +33,10 @@ animation-direction: alternate;
 
 ```
 a{animation:x 1s alternate}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 1s reverse;animation-direction:alternate}
 ```

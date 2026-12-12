@@ -18,7 +18,7 @@ Stylesheet[0,23]
 
 ```
 a {
-color: transp\61 rent;
+  color: transp\61 rent;
 }
 ```
 
@@ -32,4 +32,10 @@ a{color:#0000}
 
 ```
 a{color:#0000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:transp\61 rent}
 ```

@@ -44,3 +44,9 @@ o.x = a\u{1e900};
 ```
 var \u{1e900}=1;o["𞤀a"]=\u{1e900};var a\u{1e900}=2;o.x=a\u{1e900};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var 𞤀 = 1; o.𞤀a = 𞤀; var a𞤀 = 2; o.x = a𞤀
+```

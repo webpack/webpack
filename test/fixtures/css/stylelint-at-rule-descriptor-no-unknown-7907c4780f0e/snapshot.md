@@ -18,7 +18,7 @@ Stylesheet[0,26]
 
 ```
 @page {
-size: landscape;
+  size: landscape;
 }
 ```
 
@@ -26,4 +26,10 @@ size: landscape;
 
 ```
 @page{size:landscape}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page { size: landscape; }
 ```

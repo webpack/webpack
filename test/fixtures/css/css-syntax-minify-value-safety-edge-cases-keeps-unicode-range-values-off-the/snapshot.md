@@ -19,7 +19,7 @@ Stylesheet[0,37]
 
 ```
 @font-face {
-unicode-range: U+0025-00FF;
+  unicode-range: U+0025-00FF;
 }
 ```
 
@@ -30,6 +30,12 @@ unicode-range: U+0025-00FF;
 ```
 
 ## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
+
+```
+@font-face{unicode-range:U+0025-00FF}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @font-face{unicode-range:U+0025-00FF}

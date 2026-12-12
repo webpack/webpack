@@ -25,7 +25,7 @@ Stylesheet[0,37]
 
 ```
 a {
-grid: "" 200px "b" min-content;
+  grid: "" 200px "b" min-content;
 }
 ```
 
@@ -33,4 +33,10 @@ grid: "" 200px "b" min-content;
 
 ```
 a{grid:""200px"b"min-content}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid: "" 200px "b" min-content; }
 ```

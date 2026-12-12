@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 a {
-z-index: sign(-10);
+  z-index: sign(-10);
 }
 ```
 
@@ -28,4 +28,10 @@ z-index: sign(-10);
 
 ```
 a{z-index:-1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { z-index: sign(-10); }
 ```

@@ -50,16 +50,22 @@ Program[0,58] sourceType="module"
 
 ```
 a?.b.c;
-({d: 1});
-x = {e() {}};
+({ d: 1 });
+x = { e() {} };
 function* f() {
-yield g;
+  yield g;
 }
 a++;
-h = {i: i};
+h = { i: i };
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a?.b.c;({d:1});x={e(){}};function*f(){yield g}a++;h={i:i};
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a?.b.c;({d:1});x={e(){}};function*f(){yield g}a++;h={i:i};

@@ -173,14 +173,15 @@ Program[0,808] sourceType="module"
 ```
 const obj = {};
 if (typeof obj !== "undefined") console.log(typeof obj);
-var fn = function() {
-console.log(count);
-};
+var fn =
+  function() {
+    console.log(count);
+  };
 var count = 0;
 count++ < 2 && "function" == typeof fn && fn();
 count++ < 2 && "function" == typeof fn && fn();
 function declared() {
-return 1;
+  return 1;
 }
 console.log(typeof declared);
 console.log(typeof later);
@@ -191,17 +192,17 @@ console.log(typeof changed);
 changed = 1;
 console.log(typeof changed);
 function early() {
-return typeof dead;
+  return typeof dead;
 }
 try {
-console.log(early());
+  console.log(early());
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 const dead = /x/;
 console.log(early(), typeof dead);
 {
-function inBlock() {}
+  function inBlock() {}
 }
 console.log(typeof inBlock);
 ```
@@ -222,4 +223,45 @@ console.log("object");var fn=function(){console.log(count)},count=0;count++<2&&f
 
 ```
 const obj={};console.log("object");var fn=function(){console.log(count)},count=0;count++<2&&"function"==typeof fn&&fn(),count++<2&&"function"==typeof fn&&fn();function declared(){return 1}console.log(typeof declared),console.log(typeof later);var later=[];console.log(typeof later);function changed(){}console.log(typeof changed),changed=1,console.log(typeof changed);function early(){return typeof dead}try{console.log(early())}catch(e){console.log(e.name)}const dead=/x/;console.log(early(),"object");{function inBlock(){}}console.log(typeof inBlock);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A `typeof` of a name set to an object or function nothing changes.
+const obj = {};
+if (typeof obj !== "undefined") console.log(typeof obj);
+var fn = function () {
+	console.log(count);
+};
+var count = 0;
+count++ < 2 && "function" == typeof fn && fn();
+count++ < 2 && "function" == typeof fn && fn();
+function declared() {
+	return 1;
+}
+console.log(typeof declared);
+// Read before it is set, or written, its type is not known.
+console.log(typeof later);
+var later = [];
+console.log(typeof later);
+function changed() {}
+console.log(typeof changed);
+changed = 1;
+console.log(typeof changed);
+function early() {
+	return typeof dead;
+}
+try {
+	console.log(early());
+} catch (e) {
+	console.log(e.name);
+}
+const dead = /x/;
+console.log(early(), typeof dead);
+{
+	function inBlock() {}
+}
+console.log(typeof inBlock);
+
 ```

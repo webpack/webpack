@@ -30,7 +30,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:8ad4ca33",
 			"oxc minifier: peephole/oxc.rs:integration:438e194f",
 			"oxc minifier: peephole/oxc.rs:integration:57a853fd",
-			"oxc minifier: peephole/remove_dead_code.rs:remove_unused_expressions_in_for:5b3fb43b",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:b7551dcf",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_template_literal_drop_walks_removed_element_refs:939506c1",
 			"oxc minifier: peephole/statement_fusion.rs:fuse_into_label:0b9d916c",
@@ -209,7 +208,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: benches-full/echarts.js",
 			"swc minifier: benches-full/three.js",
 			"swc minifier: benches-full/vue.js",
-			"swc minifier: fixture/issues/12189/input.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/framework-054ead69ea8124b4cb27/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
@@ -220,12 +218,10 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:1e6acb91",
 			"oxc minifier: peephole/inline.rs:unmapped_parameters_allow_unused_writes:a2a3e5f1",
 			"oxc minifier: peephole/inline.rs:r:e43f16b0",
-			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_while_condition:ee191751",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:83d430dd",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:0fdbf8eb",
 			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:d8680617",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_array_constructors:4a916cd2",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_is_object_and_not_null:bf30ca6e",
 			"terser compress: conditionals/cond_9",
 			"terser compress: transform/if_return",
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:65b22dd2",
@@ -235,7 +231,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc drops more unused expressions, as oxc's `peephole/remove_unused_expression.rs` tests show",
 		[
-			"oxc minifier: peephole/remove_unused_expression.rs:test_de_morgan_for_unused_expr:16fa2395",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_assignment_expression:8afc5079",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:466a2c39",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:8aac6e9f",
@@ -253,7 +248,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:6ef0e0fe",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:de00fe20",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:faa2a526",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_remove_unary_plus_evaluation_order:fc21d586",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding:77f8dcfe",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:70723a6d",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:3ea05d0a",
@@ -276,11 +270,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:bd27c609",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:83707411",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:a2352bc2",
-			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_demorgan3:b95e2095",
-			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_demorgan5:91f8b374",
-			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_demorgan11:4f44734d",
-			"oxc minifier: peephole/minimize_conditions.rs:test_dangling_else:28d992b9",
-			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_and_or1:e27b69d0",
 			"oxc minifier: peephole/minimize_conditions.rs:test_derived_constructor_this_captured_by_arrow:7be56e2e"
 		]
 	],
@@ -619,10 +608,6 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"where a declaration goes: a `let`, `var` or function declaration placed earlier or later, or its first value assigned apart",
-		["swc minifier: fixture/projects/backbone/12/input.js"]
-	],
-	[
 		"oxc drops what nothing reads or what has no effect: unused variables, functions, parameters and pure expressions",
 		[
 			"terser compress: reduce_vars/issue_t1382",
@@ -714,10 +699,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc drops `new` before a built-in that constructs the same when called",
 		["swc minifier: fixture/issues/12187/input.js"]
-	],
-	[
-		"oxc writes classes, methods and object literals shorter",
-		["swc exec: object_spread_proto_key_is_not_flattened"]
 	],
 	[
 		"oxc's output differs: it drops a name read in a `with` body, which runs the object's `has` trap or getter",

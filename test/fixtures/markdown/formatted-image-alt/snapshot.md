@@ -22,3 +22,10 @@ Root[0,27]
 ```
 ![*bold* `code` text](url)
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+![*bold* `code` text](url)
+
+```

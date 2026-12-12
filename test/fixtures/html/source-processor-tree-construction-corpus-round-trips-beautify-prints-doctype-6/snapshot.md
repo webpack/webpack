@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,20|16,19] open[20,26|21,25] open[26,36|2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,36]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -25,4 +25,10 @@ warning[20,26]:unexpected-start-tag warning[26,36]:unexpected-start-tag warning[
 
 ```
 <!doctype html><div></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><div><body><frameset>
 ```

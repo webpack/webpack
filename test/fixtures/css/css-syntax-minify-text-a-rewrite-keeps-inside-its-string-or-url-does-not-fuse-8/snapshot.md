@@ -21,13 +21,19 @@ Stylesheet[0,18]
 
 ```
 p {
-&div {
-color: red;
-}
+  &div {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+p{&div{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 p{&div{color:red}}

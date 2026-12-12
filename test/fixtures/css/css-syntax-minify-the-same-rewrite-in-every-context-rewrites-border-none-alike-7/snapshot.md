@@ -23,9 +23,9 @@ Stylesheet[0,30]
 
 ```
 @scope (.card) {
-.a {
-border: none;
-}
+  .a {
+    border: none;
+  }
 }
 ```
 
@@ -36,6 +36,12 @@ border: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@scope(.card){.a{border:none}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @scope(.card){.a{border:none}}

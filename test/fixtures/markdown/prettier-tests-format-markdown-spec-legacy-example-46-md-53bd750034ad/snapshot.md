@@ -20,9 +20,20 @@ Root[0,96]
 ```
 <!-- placeholder for continuous thematic breaks not being treated as yaml -->
 
----
+***
 
 ## foo
 
----
+***
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- placeholder for continuous thematic breaks not being treated as yaml -->
+
+****
+## foo
+****
+
 ```

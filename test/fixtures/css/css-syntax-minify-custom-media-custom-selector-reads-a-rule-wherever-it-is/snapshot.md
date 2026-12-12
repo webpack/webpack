@@ -33,11 +33,11 @@ Stylesheet[0,59]
 
 ```
 @media (--m) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }@layer x {
-@custom-media --m (a:1);
+  @custom-media --m (a:1);
 }
 ```
 
@@ -51,4 +51,10 @@ color: red;
 
 ```
 @media (a:1){a{color:red}}@layer x{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (--m){a{color:red}}@layer x{@custom-media --m (a:1)}
 ```

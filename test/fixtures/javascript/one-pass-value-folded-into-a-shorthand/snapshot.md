@@ -138,28 +138,30 @@ Program[0,521] sourceType="module"
 ```
 var log = [];
 function make(name) {
-log.push(name);
-return name.toUpperCase();
+  log.push(name);
+  return name.toUpperCase();
 }
 function pair() {
-let first = make("a"), second = make("b");
-return {first: first, second: second};
+  let first = make("a"), second = make("b");
+  return { first: first, second: second };
 }
 function swapped() {
-let first = make("c"), second = make("d");
-return {second: second, first: first};
+  let first = make("c"), second = make("d");
+  return { second: second, first: first };
 }
 function passed(sink) {
-const value = make("e");
-sink({value: value});
+  const value = make("e");
+  sink({ value: value });
 }
 function twice() {
-let value = make("f");
-return {value: value, copy: value};
+  let value = make("f");
+  return { value: value, copy: value };
 }
-passed(function(object) {
-log.push(object.value);
-});
+passed(
+  function(object) {
+    log.push(object.value);
+  }
+);
 console.log(pair(), swapped(), twice(), log);
 ```
 
@@ -179,4 +181,37 @@ var log=[];function make(name){return log.push(name),name.toUpperCase()}function
 
 ```
 var log=[];function make(e){return log.push(e),e.toUpperCase()}function pair(){return{first:make("a"),second:make("b")}}function swapped(){let e=make("c");return{second:make("d"),first:e}}function passed(e){e({value:make("e")})}function twice(){let e=make("f");return{value:e,copy:e}}passed(function(e){log.push(e.value)}),console.log(pair(),swapped(),twice(),log);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function make(name) {
+	log.push(name);
+	return name.toUpperCase();
+}
+function pair() {
+	let first = make("a"),
+		second = make("b");
+	return { first, second };
+}
+function swapped() {
+	let first = make("c"),
+		second = make("d");
+	return { second, first };
+}
+function passed(sink) {
+	const value = make("e");
+	sink({ value });
+}
+function twice() {
+	let value = make("f");
+	return { value, copy: value };
+}
+passed(function (object) {
+	log.push(object.value);
+});
+console.log(pair(), swapped(), twice(), log);
+
 ```

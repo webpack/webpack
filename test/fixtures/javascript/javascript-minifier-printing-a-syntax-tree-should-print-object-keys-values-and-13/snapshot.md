@@ -70,10 +70,18 @@ Program[0,149] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({v: Object.keys} = {v: function() {
-return [ "w" ];
-}});
-console.log(Object.keys({a: 1, b: 2}).join(), Object.values({a: 3}).join(), Object.entries({c: 4}).join());
+(
+  { v: Object.keys } = {
+    v: function() {
+      return ["w"];
+    }
+  }
+);
+console.log(
+  Object.keys({ a: 1, b: 2 }).join(),
+  Object.values({ a: 3 }).join(),
+  Object.entries({ c: 4 }).join()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -86,4 +94,10 @@ console.log(Object.keys({a: 1, b: 2}).join(), Object.values({a: 3}).join(), Obje
 
 ```
 ({v:Object.keys}={v:function(){return["w"]}}),console.log(Object.keys({a:1,b:2}).join(),Object.values({a:3}).join(),Object.entries({c:4}).join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({v:Object.keys}={v:function(){return ['w']}});console.log(Object.keys({a:1,b:2}).join(), Object.values({a:3}).join(), Object.entries({c:4}).join());
 ```

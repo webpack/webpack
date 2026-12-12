@@ -26,9 +26,9 @@ Stylesheet[0,50]
 
 ```
 a {
-grid-row: 1/2;
-grid-auto-flow: row;
-grid-column: 3/4;
+  grid-row: 1/2;
+  grid-auto-flow: row;
+  grid-column: 3/4;
 }
 ```
 
@@ -42,4 +42,10 @@ a{grid-area:1/3/2/4;grid-auto-flow:row}
 
 ```
 a{grid-area:1/3/2/4;grid-auto-flow:row}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-row:1/2;grid-auto-flow:row;grid-column:3/4}
 ```

@@ -18,6 +18,11 @@ Stylesheet[0,11]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:focus {
-}
+a:focus {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:focus { }
 ```

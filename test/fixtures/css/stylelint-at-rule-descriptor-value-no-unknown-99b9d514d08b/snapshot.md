@@ -22,8 +22,8 @@ Stylesheet[0,47]
 
 ```
 @property --foo {
-syntax: bar;
-inherits: baz;
+  syntax: bar;
+  inherits: baz;
 }
 ```
 
@@ -31,4 +31,10 @@ inherits: baz;
 
 ```
 @property --foo{syntax:bar;inherits:baz}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: bar; inherits: baz; }
 ```

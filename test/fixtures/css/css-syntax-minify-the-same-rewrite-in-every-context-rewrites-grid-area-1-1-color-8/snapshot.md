@@ -28,11 +28,11 @@ Stylesheet[0,57]
 
 ```
 @layer base {
-.a {
-grid-area: 1/1;
-color: red;
-grid-row-start: 2;
-}
+  .a {
+    grid-area: 1/1;
+    color: red;
+    grid-row-start: 2;
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ grid-row-start: 2;
 
 ```
 @layer base{.a{color:red;grid-area:2/1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{grid-area:1/1;color:red;grid-row-start:2}}
 ```

@@ -19,11 +19,17 @@ Stylesheet[0,14]
 
 ```
 .dot {
-fill: red;
+  fill: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.dot{fill:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .dot{fill:red}

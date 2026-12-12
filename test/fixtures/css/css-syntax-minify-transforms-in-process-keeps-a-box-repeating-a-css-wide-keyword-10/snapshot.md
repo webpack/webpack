@@ -20,7 +20,7 @@ Stylesheet[0,41]
 
 ```
 a {
-border-color: currentcolor currentcolor;
+  border-color: currentcolor currentcolor;
 }
 ```
 
@@ -28,4 +28,10 @@ border-color: currentcolor currentcolor;
 
 ```
 a{border-color:currentcolor}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-color:currentcolor currentcolor}
 ```

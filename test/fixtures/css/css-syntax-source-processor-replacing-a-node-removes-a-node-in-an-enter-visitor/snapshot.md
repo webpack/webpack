@@ -20,8 +20,8 @@ Stylesheet[0,18]
 
 ```
 a {
-color: red;
-top: 0;
+  color: red;
+  top: 0;
 }
 ```
 
@@ -42,4 +42,10 @@ a{top:0}
 ```
 Declaration[2,11] name="color" !remove
 Declaration[12,17] name="top"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;top:0}
 ```

@@ -29,13 +29,13 @@ Stylesheet[0,99]
 
 ```
 a {
---custom-property: pink;
- {
-&:hover {
---custom-property: orange;
---cUstOm-prOpErtY: black;
-}
-}
+  --custom-property: pink;
+   {
+    &:hover {
+      --custom-property: orange;
+      --cUstOm-prOpErtY: black;
+    }
+  }
 }
 ```
 
@@ -43,4 +43,10 @@ a {
 
 ```
 a{--custom-property:pink;{&:hover{--custom-property:orange;--cUstOm-prOpErtY:black}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --custom-property: pink; { &:hover { --custom-property: orange; --cUstOm-prOpErtY: black; } } }
 ```

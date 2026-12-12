@@ -25,7 +25,7 @@ Stylesheet[0,43]
 
 ```
 .a:has(> :-ms-input-placeholder) {
-color: red;
+  color: red;
 }
 ```
 
@@ -33,4 +33,10 @@ color: red;
 
 ```
 .a:has(>:-ms-input-placeholder){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:has(> :-ms-input-placeholder){color:red}
 ```

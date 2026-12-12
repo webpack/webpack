@@ -26,7 +26,7 @@ Stylesheet[0,70]
 
 ```
 input::-webkit-input-placeholder,textarea::-moz-placeholder {
-color: red;
+  color: red;
 }
 ```
 
@@ -37,6 +37,12 @@ input::-webkit-input-placeholder,textarea::-moz-placeholder{color:red}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
+
+```
+input::-webkit-input-placeholder,textarea::-moz-placeholder{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 input::-webkit-input-placeholder,textarea::-moz-placeholder{color:red}

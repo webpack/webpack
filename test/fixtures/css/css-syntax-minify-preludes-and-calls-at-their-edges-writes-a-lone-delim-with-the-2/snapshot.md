@@ -26,11 +26,18 @@ warning[0,1]:invalid-escape
 ```
 \
  {
-x: y;
+  x: y;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+\
+{x:y}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 \

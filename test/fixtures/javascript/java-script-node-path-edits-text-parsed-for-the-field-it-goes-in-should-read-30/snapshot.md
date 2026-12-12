@@ -22,7 +22,7 @@ Program[0,29] sourceType="module"
 ```
 "use strict";
 function f() {
-a;
+  a;
 }
 ```
 
@@ -30,4 +30,10 @@ a;
 
 ```
 "use strict";function f(){a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";function f(){a;}
 ```

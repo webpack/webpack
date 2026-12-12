@@ -29,3 +29,9 @@ export var p = 5;
 ```
 import"a";export var p=5;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import 'a'; export var p = 5
+```

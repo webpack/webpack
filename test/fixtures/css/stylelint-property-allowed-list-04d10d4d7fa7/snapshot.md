@@ -22,8 +22,8 @@ Stylesheet[0,49]
 
 ```
 a {
-color: orange;
--webkit-transform: scale(1);
+  color: orange;
+  -webkit-transform: scale(1);
 }
 ```
 
@@ -31,4 +31,10 @@ color: orange;
 
 ```
 a{color:orange;-webkit-transform:scale(1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: orange; -webkit-transform: scale(1); }
 ```

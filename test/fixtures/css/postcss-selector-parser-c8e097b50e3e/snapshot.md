@@ -23,7 +23,7 @@ Stylesheet[0,23]
 
 ```
 a:has(> img) {
-color: red;
+  color: red;
 }
 ```
 
@@ -31,4 +31,10 @@ color: red;
 
 ```
 a:has(>img){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:has(> img){color:red}
 ```

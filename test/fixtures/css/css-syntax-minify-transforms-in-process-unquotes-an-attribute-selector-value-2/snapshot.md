@@ -22,7 +22,7 @@ Stylesheet[0,16]
 
 ```
 a[href='x'] {
-b: c;
+  b: c;
 }
 ```
 
@@ -30,4 +30,10 @@ b: c;
 
 ```
 a[href=x]{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a[href='x']{b:c}
 ```

@@ -41,7 +41,7 @@ Program[0,138] sourceType="module"
 
 ```
 const vscode = require("vscode");
-const {getDir, getActiveFile, uint8arrayToString} = require("./utils");
+const { getDir, getActiveFile, uint8arrayToString } = require("./utils");
 let outChannel;
 let _commands;
 ```
@@ -50,4 +50,15 @@ let _commands;
 
 ```
 const vscode=require("vscode");const{getDir,getActiveFile,uint8arrayToString}=require("./utils");let outChannel;let _commands;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const vscode = require("vscode");
+const {getDir, getActiveFile, uint8arrayToString} = require("./utils");
+
+let outChannel;
+let _commands;
+
 ```

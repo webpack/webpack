@@ -27,9 +27,9 @@ Stylesheet[0,153]
 
 ```
 @atrule x,y f(/*test*/1/*test*/+/*test*/2/*test*/) {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }
 ```
 
@@ -37,4 +37,10 @@ p: v;
 
 ```
 @atrule x,y f(1+/**/2){s{p:v}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@atrule/*test*/x/*test*/,/*test*/y/*test*/ f(/*test*/1/*test*/+/*test*/2/*test*/)/*test*/{/*test*/s/*test*/{/*test*/p/*test*/:/*test*/v/*test*/}/*test*/}
 ```

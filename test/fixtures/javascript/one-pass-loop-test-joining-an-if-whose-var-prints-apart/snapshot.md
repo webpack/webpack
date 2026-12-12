@@ -75,8 +75,8 @@ Program[0,222] sourceType="module"
 ```
 var c = 1;
 function run(k) {
-for (;k; ) if (++a) var a = 0, b = (c = 0, 0); else break;
-while (k) if (g(a)) var a = h(), d = (c = 2, 0); else break;
+  for (;k;) if (++a) var a = 0, b = (c = 0, 0); else break;
+  while (k) if (g(a)) var a = h(), d = (c = 2, 0); else break;
 }
 function g() {}
 function h() {}
@@ -100,4 +100,23 @@ var c=1;function run(k){for(;k&&++a;){var a=0;c=0}for(;k&&g();){var a=h();c=2}}f
 
 ```
 var c=1;function run(a){for(;a&&++n;){var n=0;c=0}for(;a&&g();){var n=h();c=2}}function g(){}function h(){}run(0),console.log(c);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var c = 1;
+function run(k) {
+	for (; k; )
+		if (++a) var a = 0, b = ((c = 0), 0);
+		else break;
+	while (k)
+		if (g(a)) var a = h(), d = ((c = 2), 0);
+		else break;
+}
+function g() {}
+function h() {}
+run(0);
+console.log(c);
+
 ```

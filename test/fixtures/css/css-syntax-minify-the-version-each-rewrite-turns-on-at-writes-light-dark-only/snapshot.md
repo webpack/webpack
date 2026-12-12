@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 a {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }
 ```
 
@@ -56,6 +56,12 @@ a{color:light-dark(red,blue)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 87"]}}: code
+
+```
+a{color:light-dark(red,blue)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:light-dark(red,blue)}

@@ -28,7 +28,7 @@ Program[0,41] sourceType="module"
 
 ```
 function f(x, y, g) {
-return [ `${x}a$` + "{b}" ];
+  return [`${x}a$` + "{b}"];
 }
 ```
 
@@ -42,4 +42,10 @@ function f(x,y,g){return[`${x}a$`+"{b}"]}
 
 ```
 function f(x,y,g){return[`${x}a\${b}`]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,y,g){return[`${x}a$`+'{b}']}
 ```

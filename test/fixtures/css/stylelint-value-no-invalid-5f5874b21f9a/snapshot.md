@@ -27,7 +27,7 @@ Stylesheet[0,45]
 
 ```
 a {
-filter: alpha(opacity=calc(20px + 10));
+  filter: alpha(opacity=calc(20px + 10));
 }
 ```
 
@@ -35,4 +35,10 @@ filter: alpha(opacity=calc(20px + 10));
 
 ```
 a{filter:alpha(opacity=calc(20px + 10))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { filter: alpha(opacity=calc(20px + 10)); }
 ```

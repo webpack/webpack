@@ -7,7 +7,7 @@ comment[0,24|4,21|0,4]<!-- text[24,25] open[25,28|26,27] text[28,44] open[44,49|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,50]
   childNodes[0]: Comment[0,24] value=" prettier-ignore "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -40,4 +40,14 @@ warning[25,28]:expected-doctype-but-got-start-tag warning[50,50]:expected-closin
 # Hello world!
 <div>
 </div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- prettier-ignore -->
+<p>
+# Hello world!
+<div>
+
 ```

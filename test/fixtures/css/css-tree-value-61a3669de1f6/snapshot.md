@@ -21,11 +21,17 @@ Stylesheet[0,22]
 
 ```
 a {
-p: var(--name,value);
+  p: var(--name,value);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:var(--name,value)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:var(--name,value)}

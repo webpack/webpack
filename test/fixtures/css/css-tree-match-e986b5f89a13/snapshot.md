@@ -18,11 +18,17 @@ Stylesheet[0,9]
 
 ```
 a {
-p: 1khz;
+  p: 1khz;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:1khz}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:1khz}

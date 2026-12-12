@@ -17,3 +17,9 @@ Program[0,48] sourceType="module"
 ```
 a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"// line\n/* block */ /*\n multi\r\n line */ a // end"
+```

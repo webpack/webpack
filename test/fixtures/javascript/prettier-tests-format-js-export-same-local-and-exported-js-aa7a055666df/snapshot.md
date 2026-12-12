@@ -38,3 +38,12 @@ export { c } from "c";
 ```
 export{a}from"a";export{b}from"b";export{c}from"c";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export {a} from 'a';
+export {b as b} from 'b';
+export {c as /* comment */c} from 'c';
+
+```

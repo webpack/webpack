@@ -52,11 +52,16 @@ Document[0,547]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
 <defs>
-  <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="reflect" gradientTransform="matrix(1,2,3,4,5,6)">
-    <stop offset="0" stop-color="blue" />
-    <stop offset="1" stop-color="yellow" />
+  <linearGradient
+  id="grad1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"
+  spreadMethod="reflect" gradientTransform="matrix(1,2,3,4,5,6)"
+>
+    <stop offset="0" stop-color="blue"/>
+    <stop offset="1" stop-color="yellow"/>
   </linearGradient>
   <radialGradient id="grad2" xlink:href="#grad1" cx="100" cy="100" r="70"/>
 </defs>
@@ -98,4 +103,21 @@ Document[0,547]
 </defs>
 <rect fill="url(#grad2)" width="200" height="200"/>
 </svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+  <linearGradient id="grad1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="reflect" gradientTransform="matrix(1,2,3,4,5,6)">
+    <stop offset="0" stop-color="blue" />
+    <stop offset="1" stop-color="yellow" />
+  </linearGradient>
+  <radialGradient id="grad2" xlink:href="#grad1" cx="100" cy="100" r="70"/>
+</defs>
+<rect fill="url(#grad2)" width="200" height="200"/>
+</svg>
+
 ```

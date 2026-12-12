@@ -23,9 +23,9 @@ Stylesheet[0,34]
 
 ```
 .a {
-grid-area: a\;b;
-color: red;
-top: 0;
+  grid-area: a\;b;
+  color: red;
+  top: 0;
 }
 ```
 
@@ -33,4 +33,10 @@ top: 0;
 
 ```
 .a{color:red;grid-area:a\;b;top:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{grid-area:a\;b;color:red;top:0}
 ```

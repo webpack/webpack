@@ -34,11 +34,11 @@ Stylesheet[0,63]
 
 ```
 .a {
-color: red;
+  color: red;
 }@media (min-width: 1px) {
-.b {
-margin: 0;
-}
+  .b {
+    margin: 0;
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ margin: 0;
 
 ```
 .a{color:red}@media (width>=1px){.b{margin:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a { color: red; } @media (min-width: 1px) { .b { margin: 0 } }
 ```

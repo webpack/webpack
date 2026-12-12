@@ -31,9 +31,9 @@ Stylesheet[0,58]
 
 ```
 @supports (transform:translate( 1px , 2px )) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ color: red;
 
 ```
 @supports(transform:translate(1px,2px)){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (transform:translate( 1px , 2px )){a{color:red}}
 ```

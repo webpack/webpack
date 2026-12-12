@@ -27,7 +27,7 @@ Stylesheet[0,41]
 
 ```
 a {
-font: normal normal 16px/3 cursive;
+  font: normal normal 16px/3 cursive;
 }
 ```
 
@@ -35,4 +35,10 @@ font: normal normal 16px/3 cursive;
 
 ```
 a{font:16px/3 cursive}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: normal normal 16px/3 cursive; }
 ```

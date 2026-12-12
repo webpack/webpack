@@ -25,8 +25,8 @@ Program[0,49] sourceType="module"
 
 ```
 function f() {
-"use asm";
-return 1.50;
+  "use asm";
+  return 1.50;
 }
 y = 1.5;
 ```
@@ -74,4 +74,10 @@ function f(){"use asm";return 1.50}y=1.5;
 
 ```
 function f(){"use asm";return 1.50}y=1.5;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { 'use asm'; return 1.50 } y = 1.50;
 ```

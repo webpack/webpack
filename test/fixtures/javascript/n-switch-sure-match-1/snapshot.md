@@ -154,52 +154,57 @@ Program[0,595] sourceType="module"
 ```
 var log = [];
 function f(v) {
-log.push(v);
-return v + 1;
+  log.push(v);
+  return v + 1;
 }
 function a(foo) {
-switch (1) {
-case 1:
-f("x");
-if (foo) break;
-f("y");
-break;
-case 1 + 1:
-f("bar");
-default:
-f("def");
-}
+  switch (1) {
+    case 1:
+    f("x");
+    if (foo) break;
+    f("y");
+    break;
+    case 1 + 1:
+    f("bar");
+    default:
+    f("def");
+  }
 }
 function b() {
-switch (2) {
-case f(0):
-case f(1):
-f(2);
-case 2:
-case f(3):
-case f(4):
-f(5);
-}
+  switch (2) {
+    case f(0):
+    case f(1):
+    f(2);
+    case 2:
+    case f(3):
+    case f(4):
+    f(5);
+  }
 }
 function c(t) {
-switch (1) {
-case t():
-f("at");
-case 1:
-f("one");
-break;
-default:
-f("d");
-var q;
-}
-return typeof q;
+  switch (1) {
+    case t():
+    f("at");
+    case 1:
+    f("one");
+    break;
+    default:
+    f("d");
+    var q;
+  }
+  return typeof q;
 }
 a(0);
 a(1);
 b();
-console.log(log.join(), c(function() {
-return 0;
-}));
+console.log(
+  log.join(),
+  c(
+    function() {
+      return 0;
+    }
+  )
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -212,4 +217,26 @@ var log=[];function f(v){log.push(v);return v+1}function a(foo){switch(1){case 1
 
 ```
 var log=[];function f(v){return log.push(v),v+1}function a(foo){switch(1){case 1:f("x");if(foo)break;f("y")}}function b(){switch(2){case f(0):case f(1):f(2);case 2:f(5)}}function c(t){if(1===t())f("at");f("one");return"undefined"}a(0),a(1),b(),console.log(log.join(),c(function(){return 0}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function f(v) { log.push(v); return v + 1; }
+function a(foo) {
+	switch (1) { case 1: f("x"); if (foo) break; f("y"); break; case 1 + 1: f("bar"); default: f("def"); }
+}
+// Past a case surely matching, none tests: those after are only fallen into.
+function b() {
+	switch (2) { case f(0): case f(1): f(2); case 2: case f(3): case f(4): f(5); }
+}
+// A `var` past the match is declared still.
+function c(t) {
+	switch (1) { case t(): f("at"); case 1: f("one"); break; default: f("d"); var q; }
+	return typeof q;
+}
+a(0); a(1); b();
+console.log(log.join(), c(function () { return 0; }));
+
 ```

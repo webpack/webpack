@@ -7,7 +7,7 @@ attr[7,11|13,17|12,13|17,18]" attr[19,25|27,46|26,27|46,47]" open[0,48|1,6] text
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,329]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -47,7 +47,10 @@ warning[0,48]:expected-doctype-but-got-start-tag
 ```
 <input type="file" accept=" image/ png , .jpg ">
 <map><area shape="poly" coords=" 1 2 , 3 , 4 5 "></map>
-<img sizes=" (min-width: 1px) and (max-width: 2px) 100px ,  200px " srcset="a.png 1x" alt="media condition keeps its spaces">
+<img
+  sizes=" (min-width: 1px) and (max-width: 2px) 100px ,  200px "
+  srcset="a.png 1x" alt="media condition keeps its spaces"
+>
 <input type="file" accept="  .png ,  .jpg  ">
 <map><area shape="rect" coords=" 1 , 2 , 3 "></map>
 
@@ -61,5 +64,16 @@ warning[0,48]:expected-doctype-but-got-start-tag
 <img sizes="(min-width: 1px) and (max-width: 2px) 100px,200px" srcset="a.png 1x" alt="media condition keeps its spaces">
 <input type=file accept=.png,.jpg>
 <map><area shape=rect coords=1,2,3></map>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="file" accept=" image/ png , .jpg ">
+<map><area shape="poly" coords=" 1 2 , 3 , 4 5 "></map>
+<img sizes=" (min-width: 1px) and (max-width: 2px) 100px ,  200px " srcset="a.png 1x" alt="media condition keeps its spaces">
+<input type="file" accept="  .png ,  .jpg  ">
+<map><area shape="rect" coords=" 1 , 2 , 3 "></map>
 
 ```

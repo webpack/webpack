@@ -23,7 +23,7 @@ Stylesheet[0,17]
 
 ```
 color:red;.a {
-x: 1;
+  x: 1;
 }
 ```
 
@@ -43,4 +43,10 @@ QualifiedRule[10,17] block[12,17]
   prelude[1]: Ident[11,12] value="a"
   declarations: Declaration[13,16] name="x" name[13,14] value[15,16]
     value: Number[15,16] value=1 integer value[15,16]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+color:red;.a{x:1}
 ```

@@ -156,58 +156,67 @@ Program[0,738] sourceType="module"
 
 ```
 function block() {
-{
-first();
-}
-return 1;
+  {
+    first();
+  }
+  return 1;
 }
 function after() {
-first();
-{
-second();
-}
+  first();
+  {
+    second();
+  }
 }
 function kept() {
-if (1) {
-first();
-}
-return 2;
+  if (1) {
+    first();
+  }
+  return 2;
 }
 function finished() {
-try {} finally {
-first();
-}
-return 3;
+  try {} finally {
+    first();
+  }
+  return 3;
 }
 function tested(options) {
-first();
-while (options.read) break;
-second();
+  first();
+  while (options.read) break;
+  second();
 }
 function started(options) {
-first();
-for (second(); options.read; ) break;
-return 4;
+  first();
+  for (second(); options.read;) break;
+  return 4;
 }
 function labeled() {
-first();
-outer: for (;;) break outer;
+  first();
+  outer: for (;;) break outer;
 }
 function scoped() {
-{
-let value = first();
-value();
-}
-second();
+  {
+    let value = first();
+    value();
+  }
+  second();
 }
 function first() {
-console.log("first");
-return function() {};
+  console.log("first");
+  return function() {};
 }
 function second() {
-console.log("second");
+  console.log("second");
 }
-console.log(block(), after(), kept(), finished(), tested({}), started({}), labeled(), scoped());
+console.log(
+  block(),
+  after(),
+  kept(),
+  finished(),
+  tested({}),
+  started({}),
+  labeled(),
+  scoped()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -220,4 +229,64 @@ function block(){{first()}return 1}function after(){first();{second()}}function 
 
 ```
 function block(){return first(),1}function after(){first(),second()}function kept(){return first(),2}function finished(){return first(),3}function tested(options){first(),options.read,second()}function started(options){return first(),second(),options.read,4}function labeled(){first()}function scoped(){first()(),second()}function first(){return console.log("first"),function(){}}function second(){console.log("second")}console.log(block(),after(),kept(),finished(),tested({}),started({}),labeled(),scoped());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function block() {
+	{
+		first();
+	}
+	return 1;
+}
+function after() {
+	first();
+	{
+		second();
+	}
+}
+function kept() {
+	if (1) {
+		first();
+	}
+	return 2;
+}
+function finished() {
+	try {
+	} finally {
+		first();
+	}
+	return 3;
+}
+function tested(options) {
+	first();
+	while (options.read) break;
+	second();
+}
+function started(options) {
+	first();
+	for (second(); options.read; ) break;
+	return 4;
+}
+function labeled() {
+	first();
+	outer: for (;;) break outer;
+}
+function scoped() {
+	{
+		let value = first();
+		value();
+	}
+	second();
+}
+function first() {
+	console.log("first");
+	return function () {};
+}
+function second() {
+	console.log("second");
+}
+console.log(block(), after(), kept(), finished(), tested({}), started({}), labeled(), scoped());
+
 ```

@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,23] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,1698]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,1698] name="html" name[17,21] content[22,1698] startTag[16,22]
     childNodes[0]: Element[23,52] name="head" name[24,28] content[29,52] startTag[23,29]
@@ -96,16 +96,35 @@ Document[0,0]
 <title>Srcdoc</title>
 </head>
 <body>
-<iframe id="basic" srcdoc="&lt;!-- dropped --&gt;&lt;p    class=&quot;a&quot;&gt;hi&lt;/p&gt;"></iframe>
+<iframe
+  id="basic"
+  srcdoc="&lt;!-- dropped --&gt;&lt;p    class=&quot;a&quot;&gt;hi&lt;/p&gt;"
+></iframe>
 <iframe id="single" srcdoc='&lt;!-- dropped --&gt;&lt;b   &gt;bold&lt;/b&gt;'></iframe>
-<iframe id="nested" srcdoc="&lt;!-- dropped --&gt;&lt;iframe srcdoc=&quot;&amp;lt;!-- dropped --&amp;gt;&amp;lt;i   &amp;gt;deep&amp;lt;/i&amp;gt;&quot;&gt;&lt;/iframe&gt;"></iframe>
-<iframe id="style" srcdoc="&lt;style&gt;  .a  {  color : #ff0000  }  &lt;/style&gt;&lt;p class=a&gt;styled&lt;/p&gt;"></iframe>
-<iframe id="doctype" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body&gt;&lt;p   &gt;whole&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<iframe
+  id="nested"
+  srcdoc="&lt;!-- dropped --&gt;&lt;iframe srcdoc=&quot;&amp;lt;!-- dropped --&amp;gt;&amp;lt;i   &amp;gt;deep&amp;lt;/i&amp;gt;&quot;&gt;&lt;/iframe&gt;"
+></iframe>
+<iframe
+  id="style"
+  srcdoc="&lt;style&gt;  .a  {  color : #ff0000  }  &lt;/style&gt;&lt;p class=a&gt;styled&lt;/p&gt;"
+></iframe>
+<iframe
+  id="doctype"
+  srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body&gt;&lt;p   &gt;whole&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;"
+></iframe>
 <iframe id="entities" srcdoc="&lt;p&gt;a &amp;amp; b &amp;lt; c&lt;/p&gt;"></iframe>
-<iframe id="quote-in-body" srcdoc="&lt;p title=&quot;q&quot;   &gt;quoted&lt;/p&gt;"></iframe>
+<iframe
+  id="quote-in-body" srcdoc="&lt;p title=&quot;q&quot;   &gt;quoted&lt;/p&gt;"
+></iframe>
 <iframe id="upper" SRCDOC="&lt;!-- dropped --&gt;&lt;em   &gt;up&lt;/em&gt;"></iframe>
-<iframe id="conditional" srcdoc="&lt;!--[if IE]&gt;&lt;p    class=&quot;ie&quot;&gt;downlevel&lt;/p&gt;&lt;![endif]--&gt;"></iframe>
-<iframe id="bare" srcdoc=&lt;!--dropped--&gt;&lt;p&gt;bare&lt;/p&gt; title="after"></iframe>
+<iframe
+  id="conditional"
+  srcdoc="&lt;!--[if IE]&gt;&lt;p    class=&quot;ie&quot;&gt;downlevel&lt;/p&gt;&lt;![endif]--&gt;"
+></iframe>
+<iframe
+  id="bare" srcdoc=&lt;!--dropped--&gt;&lt;p&gt;bare&lt;/p&gt; title="after"
+></iframe>
 <!--[if  IE ]> IE <![endif]-->
 <script type="application/json">{"cc":"<!--[if IE]><p   >script</p><![endif]-->"}</script>
 <!--[if IE]><p   >script</p><![endif]-->
@@ -144,4 +163,36 @@ Document[0,0]
 
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+<head>
+<title>Srcdoc</title>
+</head>
+<body>
+<iframe id="basic" srcdoc="&lt;!-- dropped --&gt;&lt;p    class=&quot;a&quot;&gt;hi&lt;/p&gt;"></iframe>
+<iframe id="single" srcdoc='&lt;!-- dropped --&gt;&lt;b   &gt;bold&lt;/b&gt;'></iframe>
+<iframe id="nested" srcdoc="&lt;!-- dropped --&gt;&lt;iframe srcdoc=&quot;&amp;lt;!-- dropped --&amp;gt;&amp;lt;i   &amp;gt;deep&amp;lt;/i&amp;gt;&quot;&gt;&lt;/iframe&gt;"></iframe>
+<iframe id="style" srcdoc="&lt;style&gt;  .a  {  color : #ff0000  }  &lt;/style&gt;&lt;p class=a&gt;styled&lt;/p&gt;"></iframe>
+<iframe id="doctype" srcdoc="&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;body&gt;&lt;p   &gt;whole&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<iframe id="entities" srcdoc="&lt;p&gt;a &amp;amp; b &amp;lt; c&lt;/p&gt;"></iframe>
+<iframe id="quote-in-body" srcdoc="&lt;p title=&quot;q&quot;   &gt;quoted&lt;/p&gt;"></iframe>
+<iframe id="upper" SRCDOC="&lt;!-- dropped --&gt;&lt;em   &gt;up&lt;/em&gt;"></iframe>
+<iframe id="conditional" srcdoc="&lt;!--[if IE]&gt;&lt;p    class=&quot;ie&quot;&gt;downlevel&lt;/p&gt;&lt;![endif]--&gt;"></iframe>
+<iframe id="bare" srcdoc=&lt;!--dropped--&gt;&lt;p&gt;bare&lt;/p&gt; title="after"></iframe>
+<!--[if  IE ]> IE <![endif]-->
+<script type="application/json">{"cc":"<!--[if IE]><p   >script</p><![endif]-->"}</script>
+<!--[if IE]><p   >script</p><![endif]-->
+<iframe id="empty" srcdoc=""></iframe>
+<iframe id="none" src="child.html"></iframe>
+<div id="not-an-iframe" srcdoc="&lt;!-- kept --&gt;&lt;p   &gt;div&lt;/p&gt;"></div>
+<svg><iframe id="foreign" srcdoc="&lt;!-- kept --&gt;&lt;p   &gt;svg&lt;/p&gt;"></iframe></svg>
+<p>the word srcdoc in text is not an attribute</p>
+</body>
+</html>
+
 ```

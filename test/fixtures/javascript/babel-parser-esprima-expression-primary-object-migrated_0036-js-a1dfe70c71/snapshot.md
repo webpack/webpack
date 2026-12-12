@@ -21,11 +21,17 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({["__proto__"]: 0, ["__proto__"]: 0});
+({ ["__proto__"]: 0, ["__proto__"]: 0 });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({["__proto__"]:0,["__proto__"]:0});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({["__proto__"]:0, ["__proto__"]:0})
 ```

@@ -24,11 +24,17 @@ Stylesheet[0,30]
 
 ```
 .icon.is-$(network) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.icon.is-$(network){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .icon.is-$(network){color:red}

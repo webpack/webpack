@@ -38,3 +38,12 @@ import { c } from "c";
 ```
 import{a}from"a";import{b}from"b";import{c}from"c";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import {a} from 'a';
+import {b as b} from 'b';
+import {c as /* comment */c} from 'c';
+
+```

@@ -7,7 +7,7 @@ attr[5,20|22,36|21,22|36,37]" open[0,38|1,4] end=38
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,38]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[0,38]:expected-doctype-but-got-start-tag warning[38,38]:expected-closing
 
 ```
 <div contenteditable=plaintext-only></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div contenteditable="PLAINTEXT-ONLY">
 ```

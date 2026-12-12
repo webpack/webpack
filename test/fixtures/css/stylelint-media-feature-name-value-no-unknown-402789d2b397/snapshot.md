@@ -21,6 +21,5 @@ Stylesheet[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (prefers-color-scheme: dark) {
-}
+@media (prefers-color-scheme: dark) {}
 ```

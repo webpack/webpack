@@ -32,8 +32,8 @@ Program[0,40] sourceType="module"
 
 ```
 function g() {
-const a = [ 1, 2 ];
-f(a[0], a[1]);
+  const a = [1, 2];
+  f(a[0], a[1]);
 }
 ```
 
@@ -47,4 +47,10 @@ function g(){const a=[1,2];f(a[0],a[1])}
 
 ```
 function g(){let a=[1,2];f(a[0],a[1])}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(){const a=[1,2];f(a[0],a[1])}
 ```

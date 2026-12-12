@@ -20,11 +20,17 @@ Stylesheet[0,18]
 
 ```
 a {
-padding: 2px/2px;
+  padding: 2px/2px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{padding:2px/2px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{padding:2px/2px}

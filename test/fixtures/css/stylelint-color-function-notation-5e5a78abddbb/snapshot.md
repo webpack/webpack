@@ -35,7 +35,7 @@ Stylesheet[0,57]
 
 ```
 a {
-color: rgba(var(--r, 20), var(--g), var(--b), 0.6);
+  color: rgba(var(--r, 20), var(--g), var(--b), 0.6);
 }
 ```
 
@@ -43,4 +43,10 @@ color: rgba(var(--r, 20), var(--g), var(--b), 0.6);
 
 ```
 a{color:rgba(var(--r,20),var(--g),var(--b),.6)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgba(var(--r, 20), var(--g), var(--b), 0.6); }
 ```

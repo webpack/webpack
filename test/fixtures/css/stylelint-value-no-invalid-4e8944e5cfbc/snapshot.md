@@ -25,7 +25,7 @@ Stylesheet[0,45]
 
 ```
 a {
-content: attr(data-foo type(<string>));
+  content: attr(data-foo type(<string>));
 }
 ```
 
@@ -33,4 +33,10 @@ content: attr(data-foo type(<string>));
 
 ```
 a{content:attr(data-foo type(<string>))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: attr(data-foo type(<string>)); }
 ```

@@ -126,24 +126,31 @@ Program[0,475] sourceType="module"
 ```
 var log = [];
 function value(v) {
-log.push(v);
-return v;
+  log.push(v);
+  return v;
 }
 function pick(anything) {
-console.log("0" + anything ? "yes" : "no");
-console.log(anything + "0" ? "Yes" : "No");
-if (value("x") + "!") log.push("then"); else log.push("else");
+  console.log("0" + anything ? "yes" : "no");
+  console.log(anything + "0" ? "Yes" : "No");
+  if (value("x") + "!") log.push("then"); else log.push("else");
 }
-pick({toString: function() {
-log.push("toString");
-return "";
-}});
+pick(
+  {
+    toString: function() {
+      log.push("toString");
+      return "";
+    }
+  }
+);
 try {
-console.log("0" + function() {
-throw "nope";
-}() ? "yes" : "no");
+  console.log(
+    "0" +
+      function() {
+        throw "nope";
+      }() ? "yes" : "no"
+  );
 } catch (e) {
-console.log(e);
+  console.log(e);
 }
 console.log(log.join());
 ```
@@ -164,4 +171,40 @@ var log=[];!function(anything){console.log((""+anything,"yes")),console.log((any
 
 ```
 var log=[];function value(v){return log.push(v),v}function pick(anything){console.log("yes"),console.log("Yes"),value("x")+"",log.push("then")}pick();try{console.log((""+function(){throw"nope"}(),"yes"))}catch(e){console.log(e)}console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function value(v) {
+	log.push(v);
+	return v;
+}
+function pick(anything) {
+	console.log("0" + anything ? "yes" : "no");
+	console.log(anything + "0" ? "Yes" : "No");
+	if (value("x") + "!") log.push("then");
+	else log.push("else");
+}
+pick({
+	toString: function () {
+		log.push("toString");
+		return "";
+	}
+});
+try {
+	console.log(
+		"0" +
+			(function () {
+				throw "nope";
+			})()
+			? "yes"
+			: "no"
+	);
+} catch (e) {
+	console.log(e);
+}
+console.log(log.join());
+
 ```

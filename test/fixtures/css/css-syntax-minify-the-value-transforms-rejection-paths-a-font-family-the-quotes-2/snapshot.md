@@ -20,7 +20,7 @@ Stylesheet[0,37]
 
 ```
 a {
-font-family: "Foo Bar","sans-serif";
+  font-family: "Foo Bar","sans-serif";
 }
 ```
 
@@ -28,4 +28,10 @@ font-family: "Foo Bar","sans-serif";
 
 ```
 a{font-family:Foo Bar,"sans-serif"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:"Foo Bar","sans-serif"}
 ```

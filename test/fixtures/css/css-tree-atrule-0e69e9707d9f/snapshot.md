@@ -22,7 +22,7 @@ Stylesheet[0,15]
 
 ```
 @test x y {
-p: v;
+  p: v;
 }
 ```
 
@@ -30,4 +30,10 @@ p: v;
 
 ```
 @test x y{p:v}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@test x y {p:v}
 ```

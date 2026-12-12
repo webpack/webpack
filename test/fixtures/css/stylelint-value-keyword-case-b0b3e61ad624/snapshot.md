@@ -21,7 +21,7 @@ Stylesheet[0,27]
 
 ```
 a:other {
-display: BLOCK;
+  display: BLOCK;
 }
 ```
 
@@ -29,4 +29,10 @@ display: BLOCK;
 
 ```
 a:other{display:block}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:other { display: BLOCK; }
 ```

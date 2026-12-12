@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 a {
--WEBKIT-TOUCH-CALLOUT: none;
+  -WEBKIT-TOUCH-CALLOUT: none;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-webkit-touch-callout:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -WEBKIT-TOUCH-CALLOUT: none; }
 ```

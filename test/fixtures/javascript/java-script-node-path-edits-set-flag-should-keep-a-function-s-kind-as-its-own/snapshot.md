@@ -20,11 +20,17 @@ Program[0,27] sourceType="module"
 
 ```
 async function f() {
-await a;
+  await a;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+async function f(){await a}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 async function f(){await a}

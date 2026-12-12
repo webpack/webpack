@@ -18,7 +18,7 @@ Stylesheet[0,13]
 
 ```
 a {
-color: #f00;
+  color: #f00;
 }
 ```
 
@@ -32,4 +32,10 @@ a{color:red}
 
 ```
 Hash[8,12] !replace
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:#f00}
 ```

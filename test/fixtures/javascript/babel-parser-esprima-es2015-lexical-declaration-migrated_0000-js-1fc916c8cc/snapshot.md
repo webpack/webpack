@@ -23,9 +23,9 @@ Program[0,48] sourceType="module"
 
 ```
 switch (answer) {
-case 42:
-let t = 42;
-break;
+  case 42:
+  let t = 42;
+  break;
 }
 ```
 
@@ -33,4 +33,11 @@ break;
 
 ```
 switch(answer){case 42:let t=42;break}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (answer) { case 42: let t = 42; break; }
+
 ```

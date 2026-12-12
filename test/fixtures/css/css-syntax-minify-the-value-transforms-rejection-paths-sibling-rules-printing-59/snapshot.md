@@ -22,9 +22,9 @@ Stylesheet[0,25]
 
 ```
 a {
-color: red;
+  color: red;
 }a {
-color: blue;
+  color: blue;
 }
 ```
 
@@ -35,6 +35,12 @@ a{color:blue}
 ```
 
 ## prints {"mode":"minify","transforms":{"removeDeadRules":false}}: code
+
+```
+a{color:red}a{color:blue}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red}a{color:blue}

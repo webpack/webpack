@@ -20,8 +20,8 @@ Stylesheet[0,39]
 
 ```
 a {
-border-left: none;
-border-left-width: 0;
+  border-left: none;
+  border-left-width: 0;
 }
 ```
 
@@ -29,4 +29,10 @@ border-left-width: 0;
 
 ```
 a{border-left:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-left:none;border-left-width:0}
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,31]
 
 ```
 a {
-background: url("'foo'");
+  background: url("'foo'");
 }
 ```
 
@@ -28,4 +28,10 @@ background: url("'foo'");
 
 ```
 a{background:url("'foo'")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: url("'foo'"); }
 ```

@@ -26,8 +26,8 @@ Program[0,37] sourceType="module"
 
 ```
 class A {
-get foo() {}
-set foo(v) {}
+  get foo() {}
+  set foo(v) {}
 }
 ```
 
@@ -35,4 +35,10 @@ set foo(v) {}
 
 ```
 class A{get foo(){}set foo(v){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { get foo() {} set foo(v) {}}
 ```

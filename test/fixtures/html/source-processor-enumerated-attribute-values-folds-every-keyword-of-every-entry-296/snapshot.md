@@ -7,7 +7,7 @@ open[0,7|1,6] open[7,11|8,10] attr[15,20|22,25|21,22|25,26]" open[11,27|12,14] e
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,27]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,4 +34,10 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[27,27]:expected-closing-
 
 ```
 <table><tr><td scope=col></table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><tr><td scope="COL">
 ```

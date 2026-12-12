@@ -22,9 +22,9 @@ Stylesheet[0,12]
 
 ```
 a {
-x: 1;
+  x: 1;
 }b {
-x: 1;
+  x: 1;
 }
 ```
 
@@ -35,6 +35,12 @@ a,b{x:1}
 ```
 
 ## prints {"mode":"minify","transforms":{"mergeRules":false}}: code
+
+```
+a{x:1}b{x:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:1}b{x:1}

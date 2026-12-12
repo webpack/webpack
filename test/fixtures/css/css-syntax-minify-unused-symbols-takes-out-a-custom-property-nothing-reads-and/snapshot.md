@@ -21,8 +21,8 @@ Stylesheet[0,29]
 
 ```
 :root {
---gone: red;
---kept: blue;
+  --gone: red;
+  --kept: blue;
 }
 ```
 
@@ -36,4 +36,10 @@ Stylesheet[0,29]
 
 ```
 :root{--kept:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:root{--gone:red;--kept:blue}
 ```

@@ -54,7 +54,19 @@ Program[0,131] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ Array(`a${b}`), Array({}), Array([]), Array(function() {}), Array(() => 1), Array(class {}), Array(null), Array(true), Array(!0), Array(/a/) ];
+x =
+  [
+    Array(`a${b}`),
+    Array({}),
+    Array([]),
+    Array(function() {}),
+    Array(() => 1),
+    Array(class {}),
+    Array(null),
+    Array(true),
+    Array(!0),
+    Array(/a/)
+  ];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -67,4 +79,10 @@ x=[Array(`a${b}`),Array({}),Array([]),Array(function(){}),Array(()=>1),Array(cla
 
 ```
 x=[[`a${b}`],[{}],[[]],[function(){}],[()=>1],[class{}],[null],[!0],Array(!0),[/a/]];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[Array(`a${b}`),Array({}),Array([]),Array(function(){}),Array(()=>1),Array(class{}),Array(null),Array(true),Array(!0),Array(/a/)]
 ```

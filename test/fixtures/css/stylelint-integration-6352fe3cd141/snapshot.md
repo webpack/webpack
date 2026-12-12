@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-color: my-global-value;
+  color: my-global-value;
 }
 ```
 
@@ -27,4 +27,10 @@ color: my-global-value;
 
 ```
 a{color:my-global-value}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: my-global-value; }
 ```

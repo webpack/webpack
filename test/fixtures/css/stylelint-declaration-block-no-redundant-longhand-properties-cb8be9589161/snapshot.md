@@ -25,10 +25,10 @@ Stylesheet[0,95]
 
 ```
 a {
-top: 1px !important;
-right: 2px !important;
-bottom: 3px !important;
-left: 4px !important;
+  top: 1px !important;
+  right: 2px !important;
+  bottom: 3px !important;
+  left: 4px !important;
 }
 ```
 
@@ -36,4 +36,10 @@ left: 4px !important;
 
 ```
 a{inset:1px 2px 3px 4px!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: 1px !important; right: 2px !important; bottom: 3px !important; left: 4px !important; }
 ```

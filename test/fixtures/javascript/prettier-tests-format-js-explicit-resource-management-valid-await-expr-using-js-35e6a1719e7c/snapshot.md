@@ -43,8 +43,8 @@ Program[0,109] sourceType="module"
 
 ```
 async function f() {
-await using[x];
-await using.x + await using(x) ? await (using?.x) : await (using`x`);
+  await using[x];
+  await using.x + await using(x) ? await (using?.x) : await (using`x`);
 }
 ```
 
@@ -52,4 +52,14 @@ await using.x + await using(x) ? await (using?.x) : await (using`x`);
 
 ```
 async function f(){await using[x];await using.x+await using(x)?await(using?.x):await(using`x`)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  await using[x];
+  await using.x + await using(x) ? await using?.x : await using`x`;
+}
+
 ```

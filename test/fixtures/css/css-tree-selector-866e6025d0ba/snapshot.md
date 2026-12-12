@@ -20,11 +20,17 @@ Stylesheet[0,20]
 
 ```
 :dir(ltr) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:dir(ltr){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :dir(ltr){color:red}

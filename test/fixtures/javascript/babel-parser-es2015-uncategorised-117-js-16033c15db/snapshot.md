@@ -22,7 +22,7 @@ Program[0,21] sourceType="module"
 
 ```
 class A {
-set a(v) {}
+  set a(v) {}
 }
 ```
 
@@ -30,4 +30,10 @@ set a(v) {}
 
 ```
 class A{set a(v){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {set a(v) {}}
 ```

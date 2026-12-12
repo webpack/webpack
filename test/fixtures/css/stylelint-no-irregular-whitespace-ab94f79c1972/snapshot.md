@@ -24,11 +24,17 @@ ue="irregular\u000bwhitespace" value[9,29]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a[title=\"irregular\u000bwhitespace\"] {\ncolor: pink;\n}"
+"a[title=\"irregular\u000bwhitespace\"] {\n  color: pink;\n}"
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 "a[title=\"irregular\u000bwhitespace\"]{color:pink}"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"a[title=\"irregular\u000bwhitespace\"] { color: pink; }"
 ```

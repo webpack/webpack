@@ -17,3 +17,10 @@ Program[0,5] sourceType="module"
 ```
 null;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+null
+
+```

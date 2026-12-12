@@ -26,13 +26,25 @@ Program[0,68] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-for (let [a, b, c] in array) ;
-})();
+(
+  function() {
+    for (let [a, b, c] in array) ;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){for(let[a,b,c]in array);})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function () {
+					for (let [a, b, c] in array);
+				}());
+			
 ```

@@ -21,8 +21,8 @@ Stylesheet[0,28]
 
 ```
 a {
-color: #fff;
-color: var(--b);
+  color: #fff;
+  color: var(--b);
 }
 ```
 
@@ -39,6 +39,12 @@ a{color:var(--b)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
+
+```
+a{color:#fff;color:var(--b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:#fff;color:var(--b)}

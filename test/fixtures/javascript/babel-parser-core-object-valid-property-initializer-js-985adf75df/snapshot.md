@@ -35,11 +35,21 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const obj = ({foo = 123, bar: x = 123} = {foo: 24, bar: 45});
+const obj = ({ foo = 123, bar: x = 123 } = { foo: 24, bar: 45 });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const obj=({foo=123,bar:x=123}={foo:24,bar:45});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const obj = {
+  foo = 123,
+  bar: x = 123,
+} = { foo: 24, bar: 45 };
+
 ```

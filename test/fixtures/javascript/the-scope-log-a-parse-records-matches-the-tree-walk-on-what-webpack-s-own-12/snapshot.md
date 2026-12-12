@@ -34,7 +34,7 @@ Program[0,52] sourceType="module"
 for (var a of b) ;
 for (var [c] in d) ;
 class E {
-f;
+  f;
 }
 ```
 
@@ -42,4 +42,10 @@ f;
 
 ```
 for(var a of b);for(var[c]in d);class E{f}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var a of b); for (var [c] in d); class E { f; }
 ```

@@ -36,3 +36,9 @@ console.log(1);
 ```
 '\x75se strict';console.log(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+'\x75se strict';console.log(1)
+```

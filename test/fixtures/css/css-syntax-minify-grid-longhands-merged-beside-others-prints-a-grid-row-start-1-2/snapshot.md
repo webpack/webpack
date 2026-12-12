@@ -26,11 +26,11 @@ Stylesheet[0,107]
 
 ```
 a {
-grid-row-start: 1;
-grid-row-end: 2;
-grid-template-rows: 1px;
-grid-template-columns: 2px;
-grid-template-areas: "a";
+  grid-row-start: 1;
+  grid-row-end: 2;
+  grid-template-rows: 1px;
+  grid-template-columns: 2px;
+  grid-template-areas: "a";
 }
 ```
 
@@ -38,4 +38,10 @@ grid-template-areas: "a";
 
 ```
 a{grid-row:1/2;grid-template:"a"1px/2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-row-start:1;grid-row-end:2;grid-template-rows:1px;grid-template-columns:2px;grid-template-areas:"a"}
 ```

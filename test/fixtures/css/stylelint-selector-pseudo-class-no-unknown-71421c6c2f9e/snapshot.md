@@ -33,6 +33,5 @@ Stylesheet[0,57]
 ## prints {"mode":"beautify"}: code
 
 ```
-:seeking, :stalled, :buffering, :volume-locked, :muted {
-}
+:seeking, :stalled, :buffering, :volume-locked, :muted {}
 ```

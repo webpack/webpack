@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 a {
-z-index: calc(10/4);
+  z-index: calc(10/4);
 }
 ```
 
@@ -29,4 +29,10 @@ z-index: calc(10/4);
 
 ```
 a{z-index:calc(2.5)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{z-index:calc(10/4)}
 ```

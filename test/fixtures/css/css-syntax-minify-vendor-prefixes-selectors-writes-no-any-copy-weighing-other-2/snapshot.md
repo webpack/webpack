@@ -25,7 +25,7 @@ Stylesheet[0,23]
 
 ```
 :is(.a,#b) c {
-color: red;
+  color: red;
 }
 ```
 
@@ -36,6 +36,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 40","firefox 40"]}}: code
+
+```
+:is(.a,#b) c{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :is(.a,#b) c{color:red}

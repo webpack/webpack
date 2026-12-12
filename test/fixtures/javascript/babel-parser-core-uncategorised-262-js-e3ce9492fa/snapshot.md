@@ -20,13 +20,21 @@ Program[0,28] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-return x * y;
-});
+(
+  function() {
+    return x * y;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){return x*y});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){ return x * y })
 ```

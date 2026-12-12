@@ -20,11 +20,17 @@ Stylesheet[0,24]
 
 ```
 a {
-font-weight: bold bold;
+  font-weight: bold bold;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-weight:bold bold}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-weight:bold bold}

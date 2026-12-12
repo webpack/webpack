@@ -28,7 +28,7 @@ Stylesheet[0,38]
 
 ```
 a {
-top: calc(random(10, 50) + 1px);
+  top: calc(random(10, 50) + 1px);
 }
 ```
 
@@ -36,4 +36,10 @@ top: calc(random(10, 50) + 1px);
 
 ```
 a{top:calc(random(10,50) + 1px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(random(10, 50) + 1px); }
 ```

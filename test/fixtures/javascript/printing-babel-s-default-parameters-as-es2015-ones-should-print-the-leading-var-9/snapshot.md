@@ -44,14 +44,23 @@ Program[0,112] sourceType="module"
 
 ```
 function f(a) {
-var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : function() {
-return a;
-};
-return typeof b;
+  var b =
+    arguments.length > 1 && arguments[1] !== void 0 ? arguments[
+      1
+    ] : function() {
+      return a;
+    };
+  return typeof b;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:function(){return a};return typeof b}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:function(){return a};return typeof b}

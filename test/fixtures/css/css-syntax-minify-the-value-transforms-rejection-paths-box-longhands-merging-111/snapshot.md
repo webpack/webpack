@@ -20,12 +20,18 @@ Stylesheet[0,31]
 
 ```
 a {
-padding: 0;
-padding-bottom: red;
+  padding: 0;
+  padding-bottom: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{padding:0;padding-bottom:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{padding:0;padding-bottom:red}

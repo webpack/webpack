@@ -31,11 +31,11 @@ Stylesheet[0,55]
 
 ```
 a {
-&:--custom-pseudo, .my-selector {
-b {
-top: 0;
-}
-}
+  &:--custom-pseudo, .my-selector {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -43,4 +43,10 @@ top: 0;
 
 ```
 a{&:--custom-pseudo,.my-selector{b{top:0}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:--custom-pseudo, .my-selector { b { top: 0; } } }
 ```

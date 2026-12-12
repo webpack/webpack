@@ -18,7 +18,7 @@ Stylesheet[0,12]
 
 ```
 a {
-x: 1.5turn;
+  x: 1.5turn;
 }
 ```
 
@@ -26,4 +26,10 @@ x: 1.5turn;
 
 ```
 a{x:540deg}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:1.5turn}
 ```

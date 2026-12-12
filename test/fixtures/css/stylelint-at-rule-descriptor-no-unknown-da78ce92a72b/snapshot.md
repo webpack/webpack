@@ -19,7 +19,7 @@ Stylesheet[0,17]
 
 ```
 a {
-unknown: 0;
+  unknown: 0;
 }
 ```
 
@@ -27,4 +27,10 @@ unknown: 0;
 
 ```
 a{unknown:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { unknown: 0; }
 ```

@@ -21,11 +21,17 @@ Stylesheet[0,36]
 
 ```
 a {
-transform: var(--a)translateX(1px);
+  transform: var(--a)translateX(1px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:var(--a)translateX(1px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:var(--a)translateX(1px)}

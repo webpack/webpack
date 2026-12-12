@@ -25,7 +25,7 @@ Stylesheet[0,29]
 
 ```
 a {
-p: clamp(1rad, 2deg, 3turn);
+  p: clamp(1rad, 2deg, 3turn);
 }
 ```
 
@@ -33,4 +33,10 @@ p: clamp(1rad, 2deg, 3turn);
 
 ```
 a{p:clamp(1rad,2deg,3turn)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:clamp(1rad, 2deg, 3turn)}
 ```

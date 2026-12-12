@@ -20,11 +20,17 @@ Stylesheet[0,18]
 
 ```
 a {
-grid-area: --x/1;
+  grid-area: --x/1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-area:--x/1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-area:--x/1}

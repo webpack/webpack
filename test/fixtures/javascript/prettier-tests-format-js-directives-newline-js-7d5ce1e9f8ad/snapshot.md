@@ -32,3 +32,16 @@ a();
 ```
 "use strict";import a from"a";a();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* @flow */
+
+"use strict";
+
+import a from "a";
+
+a();
+
+```

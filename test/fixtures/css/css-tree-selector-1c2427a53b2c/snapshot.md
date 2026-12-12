@@ -22,11 +22,17 @@ Stylesheet[0,33]
 
 ```
 ::slotted(var(--test)) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+::slotted(var(--test)){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 ::slotted(var(--test)){color:red}

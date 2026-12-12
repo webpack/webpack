@@ -22,11 +22,17 @@ Stylesheet[0,16]
 
 ```
 a {
-flex: 1 0 auto;
+  flex: 1 0 auto;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{flex:1 0 auto}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{flex:1 0 auto}

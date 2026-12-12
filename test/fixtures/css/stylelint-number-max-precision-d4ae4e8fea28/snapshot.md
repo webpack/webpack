@@ -21,7 +21,7 @@ Stylesheet[0,26]
 
 ```
 a {
-padding: 6.1% 3.12%;
+  padding: 6.1% 3.12%;
 }
 ```
 
@@ -29,4 +29,10 @@ padding: 6.1% 3.12%;
 
 ```
 a{padding:6.1%3.12%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: 6.1% 3.12%; }
 ```

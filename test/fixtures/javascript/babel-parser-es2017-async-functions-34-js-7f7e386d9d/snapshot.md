@@ -27,13 +27,23 @@ Program[0,62] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const foo = async function({async = bar}) {
-await baz;
-};
+const foo =
+  async function({ async = bar }) {
+    await baz;
+  };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const foo=async function({async=bar}){await baz};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const foo = async function({ async = bar }) {
+  await baz;
+};
+
 ```

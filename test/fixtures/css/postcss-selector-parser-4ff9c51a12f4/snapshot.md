@@ -40,7 +40,7 @@ Stylesheet[0,158]
 
 ```
 [data-weird-attr*="Something=weird"],[data-weird-attr^="Something=weird"],[data-weird-attr$="Something=weird"],[data-weird-attr|="Something=weird"] {
-color: red;
+  color: red;
 }
 ```
 
@@ -48,4 +48,10 @@ color: red;
 
 ```
 [data-weird-attr$="Something=weird"],[data-weird-attr*="Something=weird"],[data-weird-attr^="Something=weird"],[data-weird-attr|="Something=weird"]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[data-weird-attr*="Something=weird"],[data-weird-attr^="Something=weird"],[data-weird-attr$="Something=weird"],[data-weird-attr|="Something=weird"]{color:red}
 ```

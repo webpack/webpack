@@ -8,64 +8,102 @@ enter:block-quote[0,357] enter:block-quote-prefix[0,2] exit:block-quote-prefix[0
 
 ```
 Root[0,357]
-  children: Blockquote[0,357]
-    children[0]: Paragraph[2,19]
-      children[0]: Text[2,12] value="[!NOTE]\n"
-      children[1]: InlineCode[12,18] value="DOOM"
-    children[1]: Paragraph[22,26]
+  children[0]: Blockquote[0,19]
+    children: Paragraph[2,19]
+      children[0]: Text[2,9] value="[!NOTE]"
+      children[1]: Text[9,10] value="\n"
+      children[2]: InlineCode[12,18] value="DOOM"
+  children[1]: Blockquote[20,40]
+    children[0]: Paragraph[22,26]
       children: Emphasis[22,25] underscore
         children: Text[23,24] value="b"
-    children[2]: Blockquote[27,40]
+    children[1]: Blockquote[27,40]
       children: Paragraph[29,40]
         children[0]: InlineCode[29,32] value="A"
-        children[1]: Text[32,36] value="\n"
+        children[1]: Text[32,33] value="\n"
         children[2]: InlineCode[36,39] value="B"
-    children[3]: Paragraph[43,47]
+  children[2]: Blockquote[41,69]
+    children[0]: Paragraph[43,47]
       children: Emphasis[43,46]
         children: Text[44,45] value="a"
-    children[4]: Blockquote[48,69]
+    children[1]: Blockquote[48,69]
       children[0]: Heading[50,56] value=1
         children: Text[52,55] value="foo"
       children[1]: Paragraph[59,69]
         children[0]: InlineCode[59,62] value="a"
         children[1]: Text[62,65] value=" > "
         children[2]: InlineCode[65,68] value="b"
-    children[5]: Paragraph[73,214]
+  children[3]: Blockquote[71,214]
+    children: Paragraph[73,214]
       children[0]: Text[73,104] value="This is a quote with an italic "
       children[1]: Emphasis[104,152] underscore
-        children: Text[105,151] value="across multuple lines\nwhich should just work"
-      children[2]: Text[152,206] value=". So make sure there is no > if we set\nproseWrap to "
-      children[3]: InlineCode[206,213] value="never"
-    children[6]: Paragraph[217,357]
+        children[0]: Text[105,126] value="across multuple lines"
+        children[1]: Text[126,127] value="\n"
+        children[2]: Text[129,151] value="which should just work"
+      children[2]: Text[152,190] value=". So make sure there is no > if we set"
+      children[3]: Text[190,191] value="\n"
+      children[4]: Text[193,206] value="proseWrap to "
+      children[5]: InlineCode[206,213] value="never"
+  children[4]: Blockquote[215,357]
+    children: Paragraph[217,357]
       children[0]: Text[217,245] value="This is a quote with a link "
       children[1]: Link[245,295] url[294,294]
-        children: Text[246,292] value="across multuple lines\nwhich should just work"
-      children[2]: Text[295,349] value=". So make sure there is no > if we set\nproseWrap to "
-      children[3]: InlineCode[349,356] value="never"
+        children[0]: Text[246,267] value="across multuple lines"
+        children[1]: Text[267,268] value="\n"
+        children[2]: Text[270,292] value="which should just work"
+      children[2]: Text[295,333] value=". So make sure there is no > if we set"
+      children[3]: Text[333,334] value="\n"
+      children[4]: Text[336,349] value="proseWrap to "
+      children[5]: InlineCode[349,356] value="never"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-> \[\!NOTE\]
+> [!NOTE]
 > `DOOM`
->
+
 > _b_
 >
 > > `A`
 > > `B`
->
+
 > *a*
 >
 > > # foo
 > >
 > > `a` > `b`
->
+
 > This is a quote with an italic _across multuple lines
-> which should just work_\. So make sure there is no \> if we set
+> which should just work_. So make sure there is no > if we set
 > proseWrap to `never`
->
+
 > This is a quote with a link [across multuple lines
-> which should just work]()\. So make sure there is no \> if we set
+> which should just work](<>). So make sure there is no > if we set
 > proseWrap to `never`
+```
+
+## prints {"mode":"copy"}: code
+
+```
+> [!NOTE]
+> `DOOM`
+
+> _b_
+>> `A`
+>> `B`
+
+> *a*
+>> # foo
+>> `a` > `b`
+
+
+> This is a quote with an italic _across multuple lines
+> which should just work_. So make sure there is no > if we set
+> proseWrap to `never`
+
+> This is a quote with a link [across multuple lines
+> which should just work](). So make sure there is no > if we set
+> proseWrap to `never`
+
 ```

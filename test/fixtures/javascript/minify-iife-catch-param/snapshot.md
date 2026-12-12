@@ -129,35 +129,50 @@ Program[0,652] sourceType="module"
 
 ```
 function describe(run) {
-try {
-return run();
-} catch (error) {
-return function(value) {
-return value instanceof Error;
-}(error) ? error.message : "unknown";
-}
+  try {
+    return run();
+  } catch (error) {
+    return function(value) {
+      return value instanceof Error;
+    }(error) ? error.message : "unknown";
+  }
 }
 console.log(describe(() => 1));
-console.log(describe(() => {
-throw new Error("boom");
-}));
-console.log(describe(() => {
-throw 1;
-}));
+console.log(
+  describe(
+    () => {
+      throw new Error("boom");
+    }
+  )
+);
+console.log(
+  describe(
+    () => {
+      throw 1;
+    }
+  )
+);
 function message(run) {
-try {
-return run();
-} catch (error) {
-return function(value) {
-return typeof value === "object" && value !== null && "message" in value;
-}(error) ? error.message : "unknown";
+  try {
+    return run();
+  } catch (error) {
+    return function(value) {
+      return typeof value === "object" && value !== null && "message" in value;
+    }(error) ? error.message : "unknown";
+  }
 }
-}
-console.log(message(() => {
-throw null;
-}), message(() => {
-throw new Error("boom");
-}));
+console.log(
+  message(
+    () => {
+      throw null;
+    }
+  ),
+  message(
+    () => {
+      throw new Error("boom");
+    }
+  )
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -170,4 +185,51 @@ function describe(run){try{return run()}catch(error){return function(value){retu
 
 ```
 function describe(run){try{return run()}catch(error){return error instanceof Error?error.message:"unknown"}}console.log(describe(()=>1)),console.log(describe(()=>{throw Error("boom")})),console.log(describe(()=>{throw 1}));function message(run){try{return run()}catch(error){return"object"==typeof error&&error&&"message"in error?error.message:"unknown"}}console.log(message(()=>{throw null}),message(()=>{throw Error("boom")}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function describe(run) {
+	try {
+		return run();
+	} catch (error) {
+		return (function (value) {
+			return value instanceof Error;
+		})(error)
+			? error.message
+			: "unknown";
+	}
+}
+console.log(describe(() => 1));
+console.log(
+	describe(() => {
+		throw new Error("boom");
+	})
+);
+console.log(
+	describe(() => {
+		throw 1;
+	})
+);
+function message(run) {
+	try {
+		return run();
+	} catch (error) {
+		return (function (value) {
+			return typeof value === "object" && value !== null && "message" in value;
+		})(error)
+			? error.message
+			: "unknown";
+	}
+}
+console.log(
+	message(() => {
+		throw null;
+	}),
+	message(() => {
+		throw new Error("boom");
+	})
+);
+
 ```

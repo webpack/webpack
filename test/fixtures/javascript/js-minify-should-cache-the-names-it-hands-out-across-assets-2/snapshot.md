@@ -30,3 +30,9 @@ sink(shared);
 ```
 var shared="cached";sink(shared);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var shared = "cached"; sink(shared);
+```

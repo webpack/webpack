@@ -18,11 +18,17 @@ Stylesheet[0,26]
 
 ```
 a {
-background-position: top;
+  background-position: top;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background-position:top}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background-position:top}

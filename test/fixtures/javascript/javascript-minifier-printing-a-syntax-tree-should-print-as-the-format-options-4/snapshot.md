@@ -38,3 +38,9 @@ f();g();h();
 ```
 /* @__NOINLINE__ */g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*#__PURE__*/ f(); /* @__NOINLINE__ */ g(); /* text @__PURE__ */ h()
+```

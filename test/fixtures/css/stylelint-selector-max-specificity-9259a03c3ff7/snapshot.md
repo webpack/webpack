@@ -26,9 +26,14 @@ Stylesheet[0,22]
 
 ```
 .cd {
-.de {
-.fg {
+  .de {
+    .fg {}
+  }
 }
-}
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.cd { .de { .fg {} } }
 ```

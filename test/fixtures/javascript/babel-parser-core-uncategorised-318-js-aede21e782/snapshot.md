@@ -21,14 +21,22 @@ Program[0,40] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-"use strict";
-"\0";
-})();
+(
+  function() {
+    "use strict";
+    "\0";
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){"use strict";"\0"})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"(function () {\n 'use strict';\n '\u0000';\n}())"
 ```

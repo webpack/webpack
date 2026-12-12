@@ -28,7 +28,7 @@ Program[0,41] sourceType="module"
 
 ```
 function f(x, g) {
-return [ delete {a: 1}.a ];
+  return [delete { a: 1 }.a];
 }
 ```
 
@@ -42,4 +42,10 @@ function f(x,g){return[delete{a:1}.a]}
 
 ```
 function f(x,g){return[!0]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[delete ({a:1}).a]}
 ```

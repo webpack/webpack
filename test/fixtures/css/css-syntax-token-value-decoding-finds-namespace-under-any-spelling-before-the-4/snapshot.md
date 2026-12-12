@@ -19,12 +19,17 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-@NAMESPACE x;@media x {
-}
+@NAMESPACE x;@media x {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @namespace x;@media x{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@NAMESPACE x;@media x{}
 ```

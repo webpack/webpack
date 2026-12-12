@@ -18,11 +18,17 @@ Stylesheet[0,19]
 
 ```
 a {
-x: url(#gradient);
+  x: url(#gradient);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:url(#gradient)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:url(#gradient)}

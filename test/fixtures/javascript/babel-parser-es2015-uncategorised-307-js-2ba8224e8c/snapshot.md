@@ -22,11 +22,17 @@ Program[0,15] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({x = 0} = obj);
+({ x = 0 } = obj);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({x=0}=obj);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+({x = 0} = obj)
 ```

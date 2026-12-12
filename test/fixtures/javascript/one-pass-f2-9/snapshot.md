@@ -45,14 +45,16 @@ Program[0,156] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-out.t = new function() {
-eval("this.n = arguments.length");
-}(1, 2);
-out.c = new class {
-constructor() {
-eval("this.n = arguments.length");
-}
-}(1, 2);
+out.t =
+  new function() {
+    eval("this.n = arguments.length");
+  }(1, 2);
+out.c =
+  new class {
+    constructor() {
+      eval("this.n = arguments.length");
+    }
+  }(1, 2);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -65,4 +67,12 @@ out.t=new function(){eval("this.n = arguments.length")}(1,2);out.c=new class{con
 
 ```
 out.t=new function(){eval(`this.n = arguments.length`)}(1,2),out.c=new class{constructor(){eval(`this.n = arguments.length`)}}(1,2);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+out.t = new (function () { eval("this.n = arguments.length"); })(1, 2);
+out.c = new (class { constructor() { eval("this.n = arguments.length"); } })(1, 2);
+
 ```

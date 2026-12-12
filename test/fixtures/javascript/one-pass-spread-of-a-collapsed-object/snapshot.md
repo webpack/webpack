@@ -153,26 +153,29 @@ Program[0,567] sourceType="module"
 
 ```
 function merge() {
-const defaults = {b: 2, c: 3};
-return {a: 1, ...this, ...defaults};
+  const defaults = { b: 2, c: 3 };
+  return { a: 1, ...this, ...defaults };
 }
-console.log(JSON.stringify(merge.call({a: 0, d: 4})));
+console.log(JSON.stringify(merge.call({ a: 0, d: 4 })));
 function empty() {
-const none = {};
-return {...this, ...none};
+  const none = {};
+  return { ...this, ...none };
 }
-console.log(JSON.stringify(empty.call({e: 5})));
+console.log(JSON.stringify(empty.call({ e: 5 })));
 function accessor() {
-const got = {get f() {
-console.log("getter");
-return 6;
-}};
-return {...got};
+  const got =
+    {
+      get f() {
+        console.log("getter");
+        return 6;
+      }
+    };
+  return { ...got };
 }
 console.log(JSON.stringify(accessor()));
 function prototype() {
-const proto = {__proto__: {g: 7}, h: 8};
-return {...proto};
+  const proto = { __proto__: { g: 7 }, h: 8 };
+  return { ...proto };
 }
 console.log(prototype().g, prototype().h);
 ```
@@ -193,4 +196,35 @@ console.log(JSON.stringify(function(){return{a:1,...this,b:2,c:3}}.call({a:0,d:4
 
 ```
 function merge(){return{a:1,...this,b:2,c:3}}console.log(JSON.stringify(merge.call({a:0,d:4})));function empty(){return{...this}}console.log(JSON.stringify(empty.call({e:5})));function accessor(){return{...{get f(){return console.log("getter"),6}}}}console.log(JSON.stringify(accessor()));function prototype(){return{...{__proto__:{g:7},h:8}}}console.log(prototype().g,prototype().h);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function merge() {
+	const defaults = { b: 2, c: 3 };
+	return { a: 1, ...this, ...defaults };
+}
+console.log(JSON.stringify(merge.call({ a: 0, d: 4 })));
+function empty() {
+	const none = {};
+	return { ...this, ...none };
+}
+console.log(JSON.stringify(empty.call({ e: 5 })));
+function accessor() {
+	const got = {
+		get f() {
+			console.log("getter");
+			return 6;
+		}
+	};
+	return { ...got };
+}
+console.log(JSON.stringify(accessor()));
+function prototype() {
+	const proto = { __proto__: { g: 7 }, h: 8 };
+	return { ...proto };
+}
+console.log(prototype().g, prototype().h);
+
 ```

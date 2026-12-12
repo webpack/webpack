@@ -24,3 +24,9 @@ Declaration[0,7] name="p" name[0,1] value[2,7]
   value[1]: Whitespace[3,4] value=" "
   value[2]: Dimension[4,7] name="px" value=2 integer name[5,7] value[4,5]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p:1 2px
+```

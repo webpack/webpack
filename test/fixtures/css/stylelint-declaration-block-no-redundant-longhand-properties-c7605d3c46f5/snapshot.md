@@ -25,10 +25,10 @@ Stylesheet[0,103]
 
 ```
 a {
-border-top-width: 1px;
-border-bottom-width: 1px;
-border-left-width: 1px;
-border-right-width: 1px;
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+  border-right-width: 1px;
 }
 ```
 
@@ -36,4 +36,10 @@ border-right-width: 1px;
 
 ```
 a{border-width:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-top-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-right-width: 1px; }
 ```

@@ -80,24 +80,24 @@ Program[0,384] sourceType="module"
 ```
 var a = 1, b = 2;
 switch (a) {
-case a:
-var b;
-break;
-case b:
-break;
+  case a:
+  var b;
+  break;
+  case b:
+  break;
 }
 console.log(a, b);
 function inner(x) {
-var y = x;
-log();
-switch (x) {
-case 1:
-var y;
-}
-return y;
+  var y = x;
+  log();
+  switch (x) {
+    case 1:
+    var y;
+  }
+  return y;
 }
 function log() {
-console.log("log");
+  console.log("log");
 }
 console.log(inner(1), inner(2));
 ```
@@ -118,4 +118,35 @@ console.log(1,2);function inner(x){var y=x;return console.log("log"),y}console.l
 
 ```
 var a=1,b=2;console.log(a,b);function inner(x){var y=x;return log(),y}function log(){console.log("log")}console.log(inner(1),inner(2));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A `switch` testing what runs nothing, whose cases only declare again a
+// `var` declared before, runs nothing and goes.
+var a = 1,
+	b = 2;
+switch (a) {
+	case a:
+		var b;
+		break;
+	case b:
+		break;
+}
+console.log(a, b);
+function inner(x) {
+	var y = x;
+	log();
+	switch (x) {
+		case 1:
+			var y;
+	}
+	return y;
+}
+function log() {
+	console.log("log");
+}
+console.log(inner(1), inner(2));
+
 ```

@@ -23,7 +23,7 @@ Stylesheet[0,27]
 
 ```
 a {
-x: calc(45deg + .125turn);
+  x: calc(45deg + .125turn);
 }
 ```
 
@@ -31,4 +31,10 @@ x: calc(45deg + .125turn);
 
 ```
 a{x:90deg}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(45deg + .125turn)}
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,35]
 
 ```
 a {
-transform: theme-custom(1px);
+  transform: theme-custom(1px);
 }
 ```
 
@@ -28,4 +28,10 @@ transform: theme-custom(1px);
 
 ```
 a{transform:theme-custom(1px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: theme-custom(1px); }
 ```

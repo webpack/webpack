@@ -27,11 +27,18 @@ warning[5,6]:invalid-escape
 ```
 a/**/\
  {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a/**/\
+{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a/**/\

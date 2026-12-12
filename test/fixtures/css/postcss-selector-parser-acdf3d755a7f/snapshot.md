@@ -21,7 +21,7 @@ Stylesheet[0,27]
 
 ```
 .one.two {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 .one.two{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.one/*test*/.two{color:red}
 ```

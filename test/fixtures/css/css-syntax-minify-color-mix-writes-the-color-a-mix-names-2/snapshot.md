@@ -37,7 +37,7 @@ Stylesheet[0,67]
 
 ```
 a {
-color: color-mix(in hsl, hsl(120deg 10% 20%), hsl(30deg 30% 40%));
+  color: color-mix(in hsl, hsl(120deg 10% 20%), hsl(30deg 30% 40%));
 }
 ```
 
@@ -45,4 +45,10 @@ color: color-mix(in hsl, hsl(120deg 10% 20%), hsl(30deg 30% 40%));
 
 ```
 a{color:#545c3d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in hsl, hsl(120deg 10% 20%), hsl(30deg 30% 40%))}
 ```

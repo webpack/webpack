@@ -24,49 +24,39 @@ Stylesheet[0,22860]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 28313, sha256 cd43f620ff7d49f3
+length 36497, sha256 de18e2788fffaf49
 @supports (a:b) {
-.p {
-@media print {
-display: -webkit-flex;
-display: flex;
-}
-}
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.c3>d3 {
-col
+  .p {
+    @media print {
+      display: -webkit-flex;
+      display: flex;
+    }
+  }
+  .c0>d0 {
+    color: red;
+    margin: 1px;
+  }
+  .c1>d1 {
+    color: red;
+    margin: 2px;
+  }
+
 …
-{
-color: red;
-margin: 676px;
-}
-.c676>d676 {
-color: red;
-margin: 677px;
-}
-.c677>d677 {
-color: red;
-margin: 678px;
-}
-.c678>d678 {
-color: red;
-margin: 679px;
-}
-.c679>d679 {
-color: red;
-margin: 680px;
-}
+  color: red;
+    margin: 677px;
+  }
+  .c677>d677 {
+    color: red;
+    margin: 678px;
+  }
+  .c678>d678 {
+    color: red;
+    margin: 679px;
+  }
+  .c679>d679 {
+    color: red;
+    margin: 680px;
+  }
 }
 ```
 
@@ -75,6 +65,15 @@ margin: 680px;
 ```
 length 22859, sha256 0d9ef5102a7e089a
 @supports(a:b){.p{@media print{display:-webkit-flex;display:flex}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margi
+…
+>d674{color:red;margin:675px}.c675>d675{color:red;margin:676px}.c676>d676{color:red;margin:677px}.c677>d677{color:red;margin:678px}.c678>d678{color:red;margin:679px}.c679>d679{color:red;margin:680px}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 22860, sha256 985bf43c60d50089
+@supports (a:b){.p{@media print{display:-webkit-flex;display:flex}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;marg
 …
 >d674{color:red;margin:675px}.c675>d675{color:red;margin:676px}.c676>d676{color:red;margin:677px}.c677>d677{color:red;margin:678px}.c678>d678{color:red;margin:679px}.c679>d679{color:red;margin:680px}}
 ```

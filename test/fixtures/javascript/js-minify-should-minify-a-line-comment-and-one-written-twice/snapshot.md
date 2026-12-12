@@ -32,3 +32,12 @@ c();
 ```
 a();b();c();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! twice */ a();
+//! line
+b();
+/*! twice */ c();
+```

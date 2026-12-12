@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 a {
-cursor: url('foo.png');
+  cursor: url('foo.png');
 }
 ```
 
@@ -28,4 +28,10 @@ cursor: url('foo.png');
 
 ```
 a{cursor:url(foo.png)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { cursor: url('foo.png'); }
 ```

@@ -32,9 +32,9 @@ Stylesheet[0,49]
 
 ```
 b > a[foo] {
-color: red;
+  color: red;
 }a[foo] {
-color: red;
+  color: red;
 }
 ```
 
@@ -42,4 +42,10 @@ color: red;
 
 ```
 a[foo],b>a[foo]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+b > a[foo] { color: red; } a[foo] { color: red; }
 ```

@@ -35,7 +35,7 @@ Stylesheet[0,83]
 
 ```
 a {
-background-image: linear-gradient(TO RIGHT, WHITE calc(100% - 50em), Silver);
+  background-image: linear-gradient(TO RIGHT, WHITE calc(100% - 50em), Silver);
 }
 ```
 
@@ -43,4 +43,10 @@ background-image: linear-gradient(TO RIGHT, WHITE calc(100% - 50em), Silver);
 
 ```
 a{background-image:linear-gradient(90deg,#fff calc(100% - 50em),Silver)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: linear-gradient(TO RIGHT, WHITE calc(100% - 50em), Silver); }
 ```

@@ -20,11 +20,17 @@ Stylesheet[0,19]
 
 ```
 h1:after {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+h1:after{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 h1:after{color:red}

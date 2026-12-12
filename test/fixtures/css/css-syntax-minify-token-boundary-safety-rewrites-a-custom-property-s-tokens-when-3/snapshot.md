@@ -18,7 +18,7 @@ Stylesheet[0,13]
 
 ```
 a {
---x: 0.5rem;
+  --x: 0.5rem;
 }
 ```
 
@@ -32,4 +32,10 @@ a{--x:0.5rem}
 
 ```
 a{--x:.5rem}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:0.5rem}
 ```

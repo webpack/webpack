@@ -20,7 +20,7 @@ Stylesheet[0,39]
 
 ```
 @font-face {
-font-weight: normal 700;
+  font-weight: normal 700;
 }
 ```
 
@@ -28,4 +28,10 @@ font-weight: normal 700;
 
 ```
 @font-face{font-weight:normal 700}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { font-weight: normal 700; }
 ```

@@ -23,11 +23,18 @@ Program[0,21] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-0 ? a : {b: 1} / 2;
+0 ? a : { b: 1 } / 2;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 0?a:{b:1}/2;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+0 ? a : { b : 1 }/2;
+
 ```

@@ -30,11 +30,11 @@ Stylesheet[0,45]
 
 ```
 nav a {
-color: red;
+  color: red;
 }p {
-color: blue;
+  color: blue;
 }ul li {
-color: red;
+  color: red;
 }
 ```
 
@@ -48,4 +48,10 @@ nav a{color:red}p{color:blue}ul li{color:red}
 
 ```
 nav a,ul li{color:red}p{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+nav a{color:red}p{color:blue}ul li{color:red}
 ```

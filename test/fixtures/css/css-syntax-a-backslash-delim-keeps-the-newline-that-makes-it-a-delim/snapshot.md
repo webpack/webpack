@@ -25,7 +25,7 @@ warning[10,11]:invalid-escape
 
 ```
 a {
-color: re \
+  color: re \
 ;
 }
 ```
@@ -34,5 +34,12 @@ color: re \
 
 ```
 a{color:re \
+}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:re\
 }
 ```

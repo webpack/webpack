@@ -23,9 +23,9 @@ Stylesheet[0,37]
 
 ```
 a {
-@media screen {
-top: unknown;
-}
+  @media screen {
+    top: unknown;
+  }
 }
 ```
 
@@ -33,4 +33,10 @@ top: unknown;
 
 ```
 a{@media screen{top:unknown}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @media screen { top: unknown; } }
 ```

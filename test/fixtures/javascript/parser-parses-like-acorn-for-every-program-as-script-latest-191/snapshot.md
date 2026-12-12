@@ -21,11 +21,17 @@ Program[0,21] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {async* m() {}};
+x = { async* m() {} };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x={async*m(){}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { async *m() {} }
 ```

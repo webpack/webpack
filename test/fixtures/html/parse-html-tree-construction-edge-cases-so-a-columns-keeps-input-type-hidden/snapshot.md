@@ -7,7 +7,7 @@ open[0,7|1,6] attr[14,18|20,26|19,20|26,27]" open[7,28|8,13] attr[35,39|41,45|40
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,55]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,4 +34,10 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,28]:unexpected-hidden-
 
 ```
 <input type=text><table><input type=hidden></table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><input type="hidden"><input type="text"></table>
 ```

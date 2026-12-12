@@ -12,29 +12,39 @@ Root[0,401]
     children: List[2,184]
       children: ListItem[2,184]
         children[0]: Paragraph[4,42]
-          children: Text[4,41] value="list in quote\nwith multiple lines"
+          children[0]: Text[4,17] value="list in quote"
+          children[1]: Text[17,18] value="\n"
+          children[2]: Text[22,41] value="with multiple lines"
         children[1]: List[46,184]
           children[0]: ListItem[46,65]
             children: Paragraph[48,65]
               children: Text[48,64] value="nested list item"
           children[1]: ListItem[69,184]
             children[0]: Paragraph[71,118]
-              children: Text[71,117] value="nested list item 2\nacross multiple lines"
+              children[0]: Text[71,89] value="nested list item 2"
+              children[1]: Text[89,90] value="\n"
+              children[2]: Text[96,117] value="across multiple lines"
             children[1]: Blockquote[124,184]
               children: Paragraph[126,184]
-                children: Text[126,183] value="quote in nested list in quote\nwith multiple lines"
+                children[0]: Text[126,155] value="quote in nested list in quote"
+                children[1]: Text[155,156] value="\n"
+                children[2]: Text[164,183] value="with multiple lines"
   children[1]: List[185,401] spread
     children[0]: ListItem[185,348]
       children[0]: Blockquote[187,332]
         children[0]: Paragraph[189,227]
-          children: Text[189,226] value="quote in list\nwith multiple lines"
+          children[0]: Text[189,202] value="quote in list"
+          children[1]: Text[202,203] value="\n"
+          children[2]: Text[207,226] value="with multiple lines"
         children[1]: List[231,332]
           children: ListItem[231,332]
             children[0]: Paragraph[233,260]
               children: Text[233,259] value="list item in quote in list"
             children[1]: Blockquote[266,332]
               children: Paragraph[268,332]
-                children: Text[268,331] value="quote in list item in quote in list\nwith multiple lines"
+                children[0]: Text[268,303] value="quote in list item in quote in list"
+                children[1]: Text[303,304] value="\n"
+                children[2]: Text[312,331] value="with multiple lines"
       children[1]: List[334,348]
         children: ListItem[334,348]
           children: Paragraph[336,348]
@@ -42,7 +52,9 @@ Root[0,401]
     children[1]: ListItem[349,401]
       children: Blockquote[353,401]
         children: Paragraph[355,401]
-          children: Text[355,400] value="quote in list\nthis line is indented by tab"
+          children[0]: Text[355,368] value="quote in list"
+          children[1]: Text[368,369] value="\n"
+          children[2]: Text[372,400] value="this line is indented by tab"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -66,4 +78,27 @@ Root[0,401]
 
 - > quote in list
   > this line is indented by tab
+```
+
+## prints {"mode":"copy"}: code
+
+```
+> - list in quote
+>   with multiple lines
+>   - nested list item
+>   - nested list item 2
+>     across multiple lines
+>     > quote in nested list in quote
+>     > with multiple lines
+
+- > quote in list
+  > with multiple lines
+  > - list item in quote in list
+  >   > quote in list item in quote in list
+  >   > with multiple lines
+  - nested list
+
+-   > quote in list
+	> this line is indented by tab
+
 ```

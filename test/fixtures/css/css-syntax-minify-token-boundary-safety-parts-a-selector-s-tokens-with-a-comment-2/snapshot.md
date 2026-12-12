@@ -22,13 +22,19 @@ Stylesheet[0,27]
 
 ```
 @scope (div/**/span) {
-a {
-c: 1;
-}
+  a {
+    c: 1;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@scope(div/**/span){a{c:1}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @scope(div/**/span){a{c:1}}

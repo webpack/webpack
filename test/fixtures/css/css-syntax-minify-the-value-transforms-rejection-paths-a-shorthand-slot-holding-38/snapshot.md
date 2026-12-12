@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 a {
-transition: all 1s ease;
+  transition: all 1s ease;
 }
 ```
 
@@ -30,4 +30,10 @@ transition: all 1s ease;
 
 ```
 a{transition:1s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:all 1s ease}
 ```

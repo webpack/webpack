@@ -23,8 +23,8 @@ Program[0,29] sourceType="module"
 
 ```
 if (c) switch (q()) {
-default:
-g();
+  default:
+  g();
 }
 ```
 
@@ -38,4 +38,10 @@ if(c)switch(q()){default:g()}
 
 ```
 if(c)q(),g();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if(c)switch(q()){default:g()}
 ```

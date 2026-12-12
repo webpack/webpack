@@ -29,7 +29,7 @@ Program[0,49] sourceType="module"
 
 ```
 function f(x, y, g) {
-return [ `a${`b${x}`}c` ];
+  return [`a${`b${x}`}c`];
 }
 ```
 
@@ -40,6 +40,12 @@ function f(x,y,g){return[`a${`b${x}`}c`]}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
+
+```
+function f(x,y,g){return[`a${/*! c */`b${x}`}c`]}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(x,y,g){return[`a${/*! c */`b${x}`}c`]}

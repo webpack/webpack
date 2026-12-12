@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-grid-auto-flow: dense row;
+  grid-auto-flow: dense row;
 }
 ```
 
@@ -28,4 +28,10 @@ grid-auto-flow: dense row;
 
 ```
 a{grid-auto-flow:dense}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-auto-flow:dense row}
 ```

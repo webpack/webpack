@@ -18,11 +18,17 @@ Stylesheet[0,14]
 
 ```
 a {
---u: url(x�);
+  --u: url(x�);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--u:url(x�)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--u:url(x�)}

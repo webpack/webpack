@@ -43,14 +43,16 @@ Program[0,151] sourceType="module"
 
 ```
 var log = console.log;
-var outer = function(unused) {
-{
-var inner = function() {
-log("first");
-return log("second");
-}({});
-}
-}();
+var outer =
+  function(unused) {
+    {
+      var inner =
+        function() {
+          log("first");
+          return log("second");
+        }({});
+    }
+  }();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -63,4 +65,19 @@ var log=console.log;var outer=function(unused){{var inner=function(){log("first"
 
 ```
 var log=console.log,outer=function(){log("first"),log("second")}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = console.log;
+var outer = (function (unused) {
+	{
+		var inner = (function () {
+			log("first");
+			return log("second");
+		})(({}));
+	}
+})();
+
 ```

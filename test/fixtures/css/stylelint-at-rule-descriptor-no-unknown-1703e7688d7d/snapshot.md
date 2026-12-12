@@ -28,9 +28,9 @@ Stylesheet[0,53]
 
 ```
 @position-try --foo {
-@supports (bar: 0) {
-bar: 0;
-}
+  @supports (bar: 0) {
+    bar: 0;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ bar: 0;
 
 ```
 @position-try --foo{@supports(bar:0){bar:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@position-try --foo { @supports (bar: 0) { bar: 0 } }
 ```

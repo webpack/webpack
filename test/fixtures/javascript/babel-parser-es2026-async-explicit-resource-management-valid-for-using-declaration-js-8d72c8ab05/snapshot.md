@@ -24,7 +24,7 @@ Program[0,63] sourceType="module"
 
 ```
 async function f() {
-for (await using basic = reader(); ;) ;
+  for (await using basic = reader(); ;) ;
 }
 ```
 
@@ -32,4 +32,13 @@ for (await using basic = reader(); ;) ;
 
 ```
 async function f(){for(await using basic=reader();;);}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  for (await using basic = reader();;);
+}
+
 ```

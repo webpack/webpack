@@ -20,8 +20,8 @@ Stylesheet[0,26]
 
 ```
 a {
-font: menu;
-line-height: 2;
+  font: menu;
+  line-height: 2;
 }
 ```
 
@@ -32,6 +32,12 @@ a{font:menu;line-height:2}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{font:menu;line-height:2}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font:menu;line-height:2}

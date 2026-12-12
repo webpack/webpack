@@ -24,10 +24,10 @@ Stylesheet[0,38]
 
 ```
 a {
-content: "a\"b'c";
-color: red;
+  content: "a\"b'c";
+  color: red;
 }a {
-left: 0;
+  left: 0;
 }
 ```
 
@@ -35,4 +35,10 @@ left: 0;
 
 ```
 a{content:"a\"b'c";color:red;left:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"a\"b'c";color:red}a{left:0}
 ```

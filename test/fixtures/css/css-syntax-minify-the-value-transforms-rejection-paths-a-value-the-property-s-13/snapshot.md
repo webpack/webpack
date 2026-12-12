@@ -18,11 +18,17 @@ Stylesheet[0,17]
 
 ```
 a {
-margin: initial;
+  margin: initial;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{margin:initial}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{margin:initial}

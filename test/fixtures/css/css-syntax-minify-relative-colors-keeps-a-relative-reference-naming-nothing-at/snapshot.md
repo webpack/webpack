@@ -19,11 +19,17 @@ Stylesheet[0,18]
 
 ```
 a {
-color: rgb(from);
+  color: rgb(from);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:rgb(from)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:rgb(from)}

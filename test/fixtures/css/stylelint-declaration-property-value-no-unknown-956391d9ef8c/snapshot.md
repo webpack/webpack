@@ -23,7 +23,7 @@ Stylesheet[0,36]
 
 ```
 a {
-height: calc-size(auto, size);
+  height: calc-size(auto, size);
 }
 ```
 
@@ -31,4 +31,10 @@ height: calc-size(auto, size);
 
 ```
 a{height:calc-size(auto,size)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: calc-size(auto, size); }
 ```

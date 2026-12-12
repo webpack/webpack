@@ -30,3 +30,9 @@ import "./a";
 ```
 /"/.test(a);import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/"/.test(a); import "./a";
+```

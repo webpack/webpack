@@ -27,7 +27,7 @@ Stylesheet[0,28]
 
 ```
 a {
-color: rgb(from red r g b);
+  color: rgb(from red r g b);
 }
 ```
 
@@ -35,4 +35,10 @@ color: rgb(from red r g b);
 
 ```
 a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(from red r g b)}
 ```

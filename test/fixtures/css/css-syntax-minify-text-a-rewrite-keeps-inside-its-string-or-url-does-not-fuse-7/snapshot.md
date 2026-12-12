@@ -24,13 +24,19 @@ Stylesheet[0,24]
 
 ```
 .a {
-&svg|rect {
-color: red;
-}
+  &svg|rect {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a{&svg|rect{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{&svg|rect{color:red}}

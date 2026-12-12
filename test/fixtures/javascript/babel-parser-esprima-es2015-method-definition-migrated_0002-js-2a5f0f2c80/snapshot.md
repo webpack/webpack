@@ -21,11 +21,18 @@ Program[0,23] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {method() {}};
+x = { method() {} };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x={method(){}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { 'method'() { } }
+
 ```

@@ -40,14 +40,23 @@ Program[0,62] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var o = {m() {
-return p;
-}}, p = {m() {
-return o;
-}};
-g(p);
-})();
+(
+  function() {
+    var o =
+      {
+        m() {
+          return p;
+        }
+      },
+    p =
+      {
+        m() {
+          return o;
+        }
+      };
+    g(p);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -60,4 +69,10 @@ g(p);
 
 ```
 !function(){var o={m:()=>p},p={m:()=>o};g(p)}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var o={m(){return p}}, p={m(){return o}}; g(p)})()
 ```

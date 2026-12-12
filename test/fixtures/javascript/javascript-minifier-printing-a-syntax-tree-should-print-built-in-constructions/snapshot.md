@@ -53,7 +53,16 @@ Program[0,92] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ +a === 0, +a !== -1, typeof a === `number`, `number` !== typeof a, (b = 1) === 1, (a | 1) === 2, `a${b}` === `c` ];
+x =
+  [
+    +a === 0,
+    +a !== -1,
+    typeof a === `number`,
+    `number` !== typeof a,
+    (b = 1) === 1,
+    (a | 1) === 2,
+    `a${b}` === `c`
+  ];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -66,4 +75,10 @@ x=[+a===0,+a!==-1,typeof a===`number`,`number`!==typeof a,(b=1)===1,(a|1)===2,`a
 
 ```
 x=[+a==0,+a!=-1,typeof a==`number`,`number`!=typeof a,(b=1)==1,(a|1)==2,`a${b}`==`c`];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[+a===0,+a!==-1,typeof a===`number`,`number`!==typeof a,(b=1)===1,(a|1)===2,`a${b}`===`c`]
 ```

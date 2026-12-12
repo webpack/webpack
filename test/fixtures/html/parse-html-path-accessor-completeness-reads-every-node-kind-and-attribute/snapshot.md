@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,25|16,24] open[25,28|26,27] text[28,29] 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,90]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -41,7 +41,7 @@ Document[0,0]
 ## prints {"visit":{"fixture":"defaults"}}: visits
 
 ```
-doc:0:0,0:1,0,1,0:false
+doc:0:0,90:1,0,1,90:false
 doctype:-1:-1:null
 template:1:2:0
 fragment:0:true:"":""
@@ -52,4 +52,10 @@ attr:8:d:65,66:65-66:1,65,1,66:null:-1:-1:false:0
 div:<!DOCTYPE:44-90:3/3:5:4:3:false:0:0:0
 comment:1:5:<!--c-->:"":0:0:0:-1:-1:null
 i:2:79,84:true:false
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><template><p>t</p></template><div a=1 b="2" c='3' d>x<!--c--><i></i ></div>
 ```

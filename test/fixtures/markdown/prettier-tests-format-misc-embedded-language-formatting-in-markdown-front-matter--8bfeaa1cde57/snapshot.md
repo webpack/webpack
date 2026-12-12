@@ -11,7 +11,9 @@ Root[0,55]
   children[0]: Paragraph[0,8]
     children: Text[0,7] value="---yaml"
   children[1]: Paragraph[11,35]
-    children: Text[11,34] value="title: Hello\nslug: home"
+    children[0]: Text[11,23] value="title: Hello"
+    children[1]: Text[23,24] value="\n"
+    children[2]: Text[24,34] value="slug: home"
   children[2]: Paragraph[36,40]
     children: Text[36,39] value="..."
   children[3]: Paragraph[41,54]
@@ -29,4 +31,19 @@ slug: home
 ...
 
 Hello world!
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---yaml
+  
+title: Hello
+slug: home
+
+...
+
+Hello world!
+
+
 ```

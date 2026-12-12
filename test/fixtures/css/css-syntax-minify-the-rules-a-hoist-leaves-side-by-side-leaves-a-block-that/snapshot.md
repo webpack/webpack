@@ -25,11 +25,11 @@ Stylesheet[0,24]
 
 ```
 a {
-top: 0;
-.x {
-top: 0;
-}
-left: 0;
+  top: 0;
+  .x {
+    top: 0;
+  }
+  left: 0;
 }
 ```
 
@@ -40,6 +40,12 @@ a{top:0;.x{top:0}left:0}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+a{top:0;.x{top:0}left:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{top:0;.x{top:0}left:0}

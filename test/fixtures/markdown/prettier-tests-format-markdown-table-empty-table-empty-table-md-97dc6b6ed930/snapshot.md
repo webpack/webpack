@@ -11,11 +11,15 @@ Root[0,217]
   children[0]: Paragraph[0,5]
     children: Text[0,4] value="Text"
   children[1]: Paragraph[6,63]
-    children: Text[6,62] value="| Specify the selected option : | Option 1 |\n|:--| --- |"
+    children[0]: Text[6,50] value="| Specify the selected option : | Option 1 |"
+    children[1]: Text[50,51] value="\n"
+    children[2]: Text[51,62] value="|:--| --- |"
   children[2]: Paragraph[64,69]
     children: Text[64,68] value="Text"
   children[3]: Paragraph[70,211]
-    children: Text[70,210] value="|    Should print as compact table when --proseWrap=never|a long long long long long long long long long long long long long head|\n|---|--:|"
+    children[0]: Text[70,200] value="|    Should print as compact table when --proseWrap=never|a long long long long long long long long long long long long long head|"
+    children[1]: Text[200,201] value="\n"
+    children[2]: Text[201,210] value="|---|--:|"
   children[4]: Paragraph[212,217]
     children: Text[212,216] value="Text"
 ```
@@ -41,12 +45,12 @@ Text
 ```
 Text
 
-| Specify the selected option \: | Option 1 |
+| Specify the selected option : | Option 1 |
 | :--- | --- |
 
 Text
 
-| Should print as compact table when \-\-proseWrap\=never | a long long long long long long long long long long long long long head |
+| Should print as compact table when --proseWrap=never | a long long long long long long long long long long long long long head |
 | --- | ---: |
 
 Text
@@ -57,13 +61,30 @@ Text
 ```
 Text
 
-| Specify the selected option \: | Option 1 |
+| Specify the selected option : | Option 1 |
 | :--- | --- |
 
 Text
 
-| Should print as compact table when \-\-proseWrap\=never | a long long long long long long long long long long long long long head |
+| Should print as compact table when --proseWrap=never | a long long long long long long long long long long long long long head |
 | --- | ---: |
 
 Text
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Text
+
+| Specify the selected option : | Option 1 |
+|:--| --- |
+
+Text
+
+|    Should print as compact table when --proseWrap=never|a long long long long long long long long long long long long long head|
+|---|--:|
+
+Text
+
 ```

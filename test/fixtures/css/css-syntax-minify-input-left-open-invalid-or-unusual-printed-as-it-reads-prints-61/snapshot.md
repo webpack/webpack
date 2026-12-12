@@ -26,9 +26,9 @@ error[24,24]:eof-in-string error[24,24]:eof-in-qualified-rule
 
 ```
 a {
-content: "x";
+  content: "x";
 }a {
-conten"}";
+  conten"}";
 }
 ```
 
@@ -36,4 +36,10 @@ conten"}";
 
 ```
 a{content:"x";conten"}"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"x"}a{conten"}
 ```

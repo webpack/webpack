@@ -38,3 +38,13 @@ Document[0,200]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" style="stroke:blue"><g><path d="M0 0h1" style="fill:red"/></g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<style>g > path:first-child { fill: red } svg:first-child { stroke: blue }</style>
+	<g><rect class="drop" width="1" height="1"/><path d="M0 0h1"/></g>
+</svg>
+
+```

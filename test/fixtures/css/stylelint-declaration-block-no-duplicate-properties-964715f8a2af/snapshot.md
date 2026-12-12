@@ -23,9 +23,9 @@ Stylesheet[0,51]
 
 ```
 p {
-font-size: 16px;
-font-size: 1rem;
-color: red;
+  font-size: 16px;
+  font-size: 1rem;
+  color: red;
 }
 ```
 
@@ -33,4 +33,10 @@ color: red;
 
 ```
 p{color:red;font-size:16px;font-size:1rem}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p { font-size: 16px; font-size: 1rem; color: red; }
 ```

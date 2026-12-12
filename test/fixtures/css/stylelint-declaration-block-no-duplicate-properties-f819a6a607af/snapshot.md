@@ -21,8 +21,8 @@ Stylesheet[0,45]
 
 ```
 p {
-width: min-content;
-width: max-content;
+  width: min-content;
+  width: max-content;
 }
 ```
 
@@ -30,4 +30,10 @@ width: max-content;
 
 ```
 p{width:min-content;width:max-content}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: min-content; width: max-content; }
 ```

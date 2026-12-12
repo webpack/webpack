@@ -25,7 +25,7 @@ Stylesheet[0,51]
 
 ```
 a {
-scrollbar-color: --foo(background, bar) menu;
+  scrollbar-color: --foo(background, bar) menu;
 }
 ```
 
@@ -33,4 +33,10 @@ scrollbar-color: --foo(background, bar) menu;
 
 ```
 a{scrollbar-color:--foo(background,bar)menu}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { scrollbar-color: --foo(background, bar) menu; }
 ```

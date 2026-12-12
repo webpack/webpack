@@ -19,6 +19,11 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-[href='te"st'] {
-}
+[href='te"st'] {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[href='te"st'] { }
 ```

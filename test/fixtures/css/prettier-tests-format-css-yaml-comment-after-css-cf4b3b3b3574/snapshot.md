@@ -32,6 +32,18 @@ Stylesheet[0,75]
 ## prints {"mode":"beautify"}: code
 
 ```
---- title: Title description: Description --- .something {
+--- title: Title description: Description --- .something {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+title: Title
+description: Description
+---
+/* comment */
+.something {
 }
+
 ```

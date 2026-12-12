@@ -26,7 +26,7 @@ Stylesheet[0,22]
 
 ```
 :is(a) b:::before {
-x: y;
+  x: y;
 }
 ```
 
@@ -34,4 +34,10 @@ x: y;
 
 ```
 a b:::before{x:y}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(a) b:::before{x:y}
 ```

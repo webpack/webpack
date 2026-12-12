@@ -37,9 +37,9 @@ Stylesheet[0,116]
 
 ```
 :is(.buildResultsSummaryTable) span {
-color: red;
+  color: red;
 }:is(.buildResultsSummaryTable) span:nth-child(2) {
-color: red;
+  color: red;
 }
 ```
 
@@ -47,4 +47,10 @@ color: red;
 
 ```
 .buildResultsSummaryTable span,.buildResultsSummaryTable span:nth-child(2){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(.buildResultsSummaryTable) span { color: red; } :is(.buildResultsSummaryTable) span:nth-child(2) { color: red; }
 ```

@@ -99,10 +99,16 @@ x ? b(...x) : b(...c);
 x ? b(1, ...c, 2) : b(1, ...d, 2);
 x ? new b(...c) : new b(...d);
 x ? b(...c) : b(d);
-x ? b(...[ 1, 2 ]) : b(...d);
+x ? b(...[1, 2]) : b(...d);
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+let x=g(),b=h();x?b(...c):b(...d);x?b(...x):b(...c);x?b(1,...c,2):b(1,...d,2);x?new b(...c):new b(...d);x?b(...c):b(d);x?b(...[1,2]):b(...d);
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 let x=g(),b=h();x?b(...c):b(...d);x?b(...x):b(...c);x?b(1,...c,2):b(1,...d,2);x?new b(...c):new b(...d);x?b(...c):b(d);x?b(...[1,2]):b(...d);

@@ -23,8 +23,8 @@ Program[0,35] sourceType="module"
 
 ```
 {
-await using;
-using = h();
+  await using;
+  using = h();
 }
 ```
 
@@ -48,4 +48,15 @@ Program[0,35] sourceType="script"
         left: Identifier[20,25] name="using"
         right: CallExpression[28,31]
           callee: Identifier[28,29] name="h"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  await
+  using
+  using = h();
+}
+
 ```

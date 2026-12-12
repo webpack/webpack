@@ -7,7 +7,7 @@ open[0,5|1,4] open[5,8|6,7] text[8,9] close[9,13|11,12] open[13,23|14,22] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,52]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -40,10 +40,16 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <div><b>x</b><template><i>t</i></template></div><p>y
 ```
 
+## prints {"visit":{"types":["Document","Element"],"fields":["name"],"at":[{"type":"Element","name":"div","do":"skipChildren"}]},"mode":"minify"}: code
+
+```
+<div><b>x</b><template><i>t</i></template></div><p>y
+```
+
 ## prints {"visit":{"types":["Document","Element"],"fields":["name"],"at":[{"type":"Element","name":"div","do":"skipChildren"}]},"mode":"minify"}: visits
 
 ```
-Document[0,0] name=""
+Document[0,52] name=""
 Element[0,0] name="html"
 Element[0,0] name="head"
 /Element
@@ -60,7 +66,7 @@ Element[48,52] name="p"
 ## prints {"visit":{"types":["Document","Element"],"fields":["name"],"at":[{"type":"Element","name":"div","do":"skipChildren"}]},"mode":"beautify"}: visits
 
 ```
-Document[0,0] name=""
+Document[0,52] name=""
 Element[0,0] name="html"
 Element[0,0] name="head"
 /Element
@@ -74,7 +80,7 @@ Element[48,52] name="p"
 /Document
 ```
 
-## prints {"visit":{"types":["Document","Element"],"fields":["name"],"at":[{"type":"Element","name":"div","do":"skipChildren"}]},"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
 <div><b>x</b><template><i>t</i></template></div><p>y

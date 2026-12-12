@@ -224,32 +224,58 @@ Program[0,691] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {zA: {zB: 1}};
+var o = { zA: { zB: 1 } };
 function* g() {
-yield o.zA;
-yield (yield).zA;
+  yield o.zA;
+  yield (yield).zA;
 }
 var it = g();
-var t = function() {
-return o;
-};
+var t =
+  function() {
+    return o;
+  };
 class P {
-#zP=1;
-static zHas(x) {
-return #zP in x;
-}
+  #zP=1;
+  static zHas(x) {
+    return #zP in x;
+  }
 }
 var x = 0;
-console.log(o.zA?.zB, o.zA.zB, it.next().value.zB, typeof o.zA, t`a`.zA.zB, void o.zA, -o.zA.zB, ++x.zN, [ o ][0].zA.zB, (new P).zP, (1, o).zA.zB, o.zA.zB, t().zA, o["zA"], P.zHas(new P), "zA" in o, o["zA"].zB, typeof globalThis.zG, o.zA["zB"], o.zA.zB, (o?.zA).zB, [ , o.zA ][1].zB, o[0, "zA"].zB, Q.zS);
+console.log(
+  o.zA?.zB,
+  o.zA.zB,
+  it.next().value.zB,
+  typeof o.zA,
+  t`a`.zA.zB,
+  void o.zA,
+  -o.zA.zB,
+  ++x.zN,
+  [o][0].zA.zB,
+  (new P).zP,
+  (1, o).zA.zB,
+  o.zA.zB,
+  t().zA,
+  o["zA"],
+  P.zHas(new P),
+  "zA" in o,
+  o["zA"].zB,
+  typeof globalThis.zG,
+  o.zA["zB"],
+  o.zA.zB,
+  (o?.zA).zB,
+  [, o.zA][1].zB,
+  o[0, "zA"].zB,
+  Q.zS
+);
 switch (x) {
-case o.zA:
-break;
+  case o.zA:
+  break;
 }
 class Q {
-static ["zS" + "t"]=1;
-static get zS() {
-return Q.zSt;
-}
+  static ["zS" + "t"]=1;
+  static get zS() {
+    return Q.zSt;
+  }
 }
 ```
 
@@ -311,4 +337,10 @@ var o={o:{A:1}};function*g(){yield o.o,yield(yield).o}var it=g(),t=function(){re
 
 ```
 var o={o:{A:1}};function*g(){yield o.o,yield(yield).o}var it=g(),t=function(){return o};class P{#z=1;static i(z){return#z in z}}var x=0;console.log(o.o?.A,o.o.A,it.next().value.A,typeof o.o,t`a`.o.A,void o.o,-o.o.A,++x.B,o.o.A,(new P).P,o.o.A,o.o.A,t().o,o.zA,P.i(new P),"o"in o,o.o.A,typeof globalThis.zG,o.o.zB,o.o.A,(o?.o).A,o.o.A,o.o.A,Q.u),o.o;class Q{static["v"]=1;static get u(){return Q.v}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = { zA: { zB: 1 } }; function* g() { yield o.zA; yield (yield).zA; } var it = g(); var t = function () { return o; }; class P { #zP = 1; static zHas(x) { return #zP in x; } } var x = 0; console.log(o.zA?.zB, (o).zA.zB, it.next().value.zB, typeof o.zA, t`a`.zA.zB, void o.zA, -o.zA.zB, ++x.zN, [o][0].zA.zB, new P().zP, (1, o).zA.zB, /*@__MANGLE_PROP__*/ o.zA.zB, /*@__MANGLE_PROP__*/ t().zA, /*@__MANGLE_PROP__*/ o["zA"], P.zHas(new P()), "zA" in o, o[/*@__KEY__*/ "zA"].zB, typeof globalThis.zG, o.zA["zB"], /* plain */ o.zA.zB, (o?.zA).zB, [, o.zA][1].zB, o[(0, "zA")].zB, Q.zS); switch (x) { case o.zA: break; } class Q { static ["zS" + "t"] = 1; static get zS() { return Q.zSt; } }
 ```

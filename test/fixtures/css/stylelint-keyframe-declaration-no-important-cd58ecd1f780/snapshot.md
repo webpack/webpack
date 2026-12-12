@@ -23,9 +23,9 @@ Stylesheet[0,54]
 
 ```
 @-WEBKIT-KEYFRAMES important {
-from {
-margin: 1px;
-}
+  from {
+    margin: 1px;
+  }
 }
 ```
 
@@ -33,4 +33,10 @@ margin: 1px;
 
 ```
 @-webkit-keyframes important{0%{margin:1px}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@-WEBKIT-KEYFRAMES important { from { margin: 1px; } }
 ```

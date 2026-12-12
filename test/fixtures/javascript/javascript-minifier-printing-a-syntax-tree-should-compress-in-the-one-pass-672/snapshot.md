@@ -53,7 +53,7 @@ Program[0,105] sourceType="module"
 Object.assign(Math, o);
 function q(a = Number) {}
 var s = String;
-x = [ Math.abs(-1), Number.isNaN(1), "a".concat("b") ];
+x = [Math.abs(-1), Number.isNaN(1), "a".concat("b")];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -66,4 +66,10 @@ Object.assign(Math,o);function q(a=Number){}var s=String;x=[Math.abs(-1),Number.
 
 ```
 Object.assign(Math,o);function q(a=Number){}var s=String;x=[Math.abs(-1),Number.isNaN(1),"a".concat("b")];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.assign(Math,o);function q(a=Number){}var s=String;x=[Math.abs(-1),Number.isNaN(1),"a".concat("b")]
 ```

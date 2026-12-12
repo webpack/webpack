@@ -20,6 +20,11 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-::selection:window-inactive {
-}
+::selection:window-inactive {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+::selection:window-inactive { }
 ```

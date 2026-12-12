@@ -27,7 +27,7 @@ Stylesheet[0,32]
 
 ```
 a {
-color: lch(from #808080 l c h);
+  color: lch(from #808080 l c h);
 }
 ```
 
@@ -35,4 +35,10 @@ color: lch(from #808080 l c h);
 
 ```
 a{color:gray}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:lch(from #808080 l c h)}
 ```

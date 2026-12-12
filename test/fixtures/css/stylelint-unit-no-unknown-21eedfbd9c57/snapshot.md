@@ -22,7 +22,7 @@ Stylesheet[0,24]
 
 ```
 a {
-top: calc(10px*2);
+  top: calc(10px*2);
 }
 ```
 
@@ -30,4 +30,10 @@ top: calc(10px*2);
 
 ```
 a{top:20px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(10px*2); }
 ```

@@ -19,11 +19,17 @@ Stylesheet[0,18]
 
 ```
 a {
-filter: blur(0%);
+  filter: blur(0%);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{filter:blur(0%)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{filter:blur(0%)}

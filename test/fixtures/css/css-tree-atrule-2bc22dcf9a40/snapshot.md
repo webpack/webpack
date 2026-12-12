@@ -31,12 +31,17 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-@scope (.a.) to (.b.) {
-}
+@scope (.a.) to (.b.) {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @scope(.a.) to (.b.){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope ( .a. ) to ( .b. ) {}
 ```

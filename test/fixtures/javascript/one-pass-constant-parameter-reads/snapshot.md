@@ -101,28 +101,36 @@ Program[0,524] sourceType="module"
 
 ```
 var key = 1;
-(function(value) {
-return value[key];
-})(3);
-(function(value) {
-value.length;
-console.log(typeof value);
-})("text");
+(
+  function(value) {
+    return value[key];
+  }
+)(3);
+(
+  function(value) {
+    value.length;
+    console.log(typeof value);
+  }
+)("text");
 try {
-(function(value) {
-value.missing;
-})(null);
+  (
+    function(value) {
+      value.missing;
+    }
+  )(null);
 } catch (error) {
-console.log(error.name);
+  console.log(error.name);
 }
-(function(value) {
-arguments[0] = null;
-try {
-value.x;
-} catch (error) {
-console.log("threw");
-}
-})(3);
+(
+  function(value) {
+    arguments[0] = null;
+    try {
+      value.x;
+    } catch (error) {
+      console.log("threw");
+    }
+  }
+)(3);
 console.log(key);
 ```
 
@@ -142,4 +150,37 @@ console.log("string");try{null.missing}catch(error){console.log(error.name)}!fun
 
 ```
 var key=1;console.log("string");try{null.missing}catch(error){console.log(error.name)}!function(value){arguments[0]=null;try{value.x}catch(error){console.log("threw")}}(3),console.log(key);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A member read of a parameter every call passes one constant runs nothing
+// but where that constant is `null`.
+var key = 1;
+(function (value) {
+	return value[key];
+})(3);
+(function (value) {
+	value.length;
+	console.log(typeof value);
+})("text");
+try {
+	(function (value) {
+		value.missing;
+	})(null);
+} catch (error) {
+	console.log(error.name);
+}
+// One `arguments` may set keeps its read.
+(function (value) {
+	arguments[0] = null;
+	try {
+		value.x;
+	} catch (error) {
+		console.log("threw");
+	}
+})(3);
+console.log(key);
+
 ```

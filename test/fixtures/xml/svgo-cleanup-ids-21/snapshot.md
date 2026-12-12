@@ -116,6 +116,70 @@ Document[0,1405]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  width="379px" height="134px" viewBox="0 0 379 134" version="1.1"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+    <circle id="6" cx="110.5" cy="5.5" r="5.5">
+        <animate
+  begin="2.5s" attributeName="fill" calcMode="discrete" values="#6ebe28;#D8D8D8"
+  dur="5s" keyTimes="0;0.15" repeatCount="indefinite"
+/>
+    </circle>
+    <circle id="5" cx="89.5" cy="5.5" r="5.5">
+        <animate
+  begin="2s" attributeName="fill" calcMode="discrete" values="#6ebe28;#D8D8D8"
+  dur="5s" keyTimes="0;0.15" repeatCount="indefinite"
+/>
+    </circle>
+    <circle id="4" cx="68.5" cy="5.5" r="5.5">
+        <animate
+  begin="1.5s" attributeName="fill" calcMode="discrete" values="#6ebe28;#D8D8D8"
+  dur="5s" keyTimes="0;0.15" repeatCount="indefinite"
+/>
+    </circle>
+    <circle id="3" cx="47.5" cy="5.5" r="5.5">
+        <animate
+  begin="1s" attributeName="fill" calcMode="discrete" values="#6ebe28;#D8D8D8"
+  dur="5s" keyTimes="0;0.15" repeatCount="indefinite"
+/>
+    </circle>
+    <circle id="2" cx="26.5" cy="5.5" r="5.5">
+        <animate
+  begin="0.5s" attributeName="fill" calcMode="discrete" values="#6ebe28;#D8D8D8"
+  dur="5s" keyTimes="0;0.15" repeatCount="indefinite"
+/>
+    </circle>
+    <circle id="1" cx="5.5" cy="5.5" r="5.5">
+        <animate
+  attributeName="fill" calcMode="discrete" values="#6ebe28;#D8D8D8" dur="5s"
+  keyTimes="0;0.15" repeatCount="indefinite"
+/>
+    </circle>
+</svg>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"sortAttributes":true,"removeUnusedSvgNamespaces":true}: code
+
+```
+<svg height="134" version="1.1" viewBox="0 0 379 134" width="379" xmlns="http://www.w3.org/2000/svg"><circle cx="110.5" cy="5.5" id="6" r="5.5">
+        <animate attributeName="fill" calcMode="discrete" dur="5s" keyTimes="0;0.15" repeatCount="indefinite" values="#6ebe28;#D8D8D8" begin="2.5s"/>
+    </circle><circle cx="89.5" cy="5.5" id="5" r="5.5">
+        <animate attributeName="fill" calcMode="discrete" dur="5s" keyTimes="0;0.15" repeatCount="indefinite" values="#6ebe28;#D8D8D8" begin="2s"/>
+    </circle><circle cx="68.5" cy="5.5" id="4" r="5.5">
+        <animate attributeName="fill" calcMode="discrete" dur="5s" keyTimes="0;0.15" repeatCount="indefinite" values="#6ebe28;#D8D8D8" begin="1.5s"/>
+    </circle><circle cx="47.5" cy="5.5" id="3" r="5.5">
+        <animate attributeName="fill" calcMode="discrete" dur="5s" keyTimes="0;0.15" repeatCount="indefinite" values="#6ebe28;#D8D8D8" begin="1s"/>
+    </circle><circle cx="26.5" cy="5.5" id="2" r="5.5">
+        <animate attributeName="fill" calcMode="discrete" dur="5s" keyTimes="0;0.15" repeatCount="indefinite" values="#6ebe28;#D8D8D8" begin="0.5s"/>
+    </circle><circle cx="5.5" cy="5.5" id="1" r="5.5">
+        <animate attributeName="fill" calcMode="discrete" dur="5s" keyTimes="0;0.15" repeatCount="indefinite" values="#6ebe28;#D8D8D8"/>
+    </circle></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
 <svg width="379px" height="134px" viewBox="0 0 379 134" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <circle id="6" cx="110.5" cy="5.5" r="5.5">
         <animate begin="2.5s" attributeName="fill" calcMode="discrete" values="#6ebe28;#D8D8D8" dur="5s" keyTimes="0;0.15" repeatCount="indefinite"/>
@@ -138,20 +202,28 @@ Document[0,1405]
 </svg>
 ```
 
-## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgNumbers":true,"sortAttributes":true,"removeUnusedSvgNamespaces":true}: code
+## prints {"mode":"copy"}: code
 
 ```
-<svg height="134" version="1.1" viewBox="0 0 379 134" width="379" xmlns="http://www.w3.org/2000/svg"><circle cx="110.5" cy="5.5" id="6" r="5.5">
-        <animate attributeName="fill" calcMode="discrete" dur="5s" keyTimes="0;0.15" repeatCount="indefinite" values="#6ebe28;#D8D8D8" begin="2.5s"/>
-    </circle><circle cx="89.5" cy="5.5" id="5" r="5.5">
-        <animate attributeName="fill" calcMode="discrete" dur="5s" keyTimes="0;0.15" repeatCount="indefinite" values="#6ebe28;#D8D8D8" begin="2s"/>
-    </circle><circle cx="68.5" cy="5.5" id="4" r="5.5">
-        <animate attributeName="fill" calcMode="discrete" dur="5s" keyTimes="0;0.15" repeatCount="indefinite" values="#6ebe28;#D8D8D8" begin="1.5s"/>
-    </circle><circle cx="47.5" cy="5.5" id="3" r="5.5">
-        <animate attributeName="fill" calcMode="discrete" dur="5s" keyTimes="0;0.15" repeatCount="indefinite" values="#6ebe28;#D8D8D8" begin="1s"/>
-    </circle><circle cx="26.5" cy="5.5" id="2" r="5.5">
-        <animate attributeName="fill" calcMode="discrete" dur="5s" keyTimes="0;0.15" repeatCount="indefinite" values="#6ebe28;#D8D8D8" begin="0.5s"/>
-    </circle><circle cx="5.5" cy="5.5" id="1" r="5.5">
-        <animate attributeName="fill" calcMode="discrete" dur="5s" keyTimes="0;0.15" repeatCount="indefinite" values="#6ebe28;#D8D8D8"/>
-    </circle></svg>
+<svg width="379px" height="134px" viewBox="0 0 379 134" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <circle id="6" cx="110.5" cy="5.5" r="5.5">
+        <animate begin="2.5s" attributeName="fill" calcMode="discrete" values="#6ebe28;#D8D8D8" dur="5s" keyTimes="0;0.15" repeatCount="indefinite"/>
+    </circle>
+    <circle id="5" cx="89.5" cy="5.5" r="5.5">
+        <animate begin="2s" attributeName="fill" calcMode="discrete" values="#6ebe28;#D8D8D8" dur="5s" keyTimes="0;0.15" repeatCount="indefinite"/>
+    </circle>
+    <circle id="4" cx="68.5" cy="5.5" r="5.5">
+        <animate begin="1.5s" attributeName="fill" calcMode="discrete" values="#6ebe28;#D8D8D8" dur="5s" keyTimes="0;0.15" repeatCount="indefinite"/>
+    </circle>
+    <circle id="3" cx="47.5" cy="5.5" r="5.5">
+        <animate begin="1s" attributeName="fill" calcMode="discrete" values="#6ebe28;#D8D8D8" dur="5s" keyTimes="0;0.15" repeatCount="indefinite"/>
+    </circle>
+    <circle id="2" cx="26.5" cy="5.5" r="5.5">
+        <animate begin="0.5s" attributeName="fill" calcMode="discrete" values="#6ebe28;#D8D8D8" dur="5s" keyTimes="0;0.15" repeatCount="indefinite"/>
+    </circle>
+    <circle id="1" cx="5.5" cy="5.5" r="5.5">
+        <animate attributeName="fill" calcMode="discrete" values="#6ebe28;#D8D8D8" dur="5s" keyTimes="0;0.15" repeatCount="indefinite"/>
+    </circle>
+</svg>
+
 ```

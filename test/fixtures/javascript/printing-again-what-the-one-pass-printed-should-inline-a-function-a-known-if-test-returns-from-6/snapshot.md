@@ -27,14 +27,30 @@ Program[0,46] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-k((() => {
-g(), f();
-return 1;
-})());
+k(
+  (
+    () => {
+      g(), f();
+      return 1;
+    }
+  )()
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 k((()=>{g(),f();return 1})());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+k(
+	(() => {
+		g(), f();
+		return 1;
+	})()
+);
+
 ```

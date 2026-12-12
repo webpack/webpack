@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 @foo {
-foo: bar;
+  foo: bar;
 }
 ```
 
@@ -26,4 +26,10 @@ foo: bar;
 
 ```
 @foo{foo:bar}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@foo { foo: bar; }
 ```

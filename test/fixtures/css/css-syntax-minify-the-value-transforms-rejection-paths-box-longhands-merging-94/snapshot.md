@@ -21,7 +21,7 @@ Stylesheet[0,27]
 
 ```
 [href="a:-ms-b"] {
-color: red;
+  color: red;
 }
 ```
 
@@ -32,6 +32,12 @@ color: red;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
+
+```
+[href="a:-ms-b"]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 [href="a:-ms-b"]{color:red}

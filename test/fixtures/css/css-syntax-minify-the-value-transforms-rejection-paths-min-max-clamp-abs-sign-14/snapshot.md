@@ -22,11 +22,17 @@ Stylesheet[0,22]
 
 ```
 a {
-x: min(var(--x),1px);
+  x: min(var(--x),1px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:min(var(--x),1px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:min(var(--x),1px)}

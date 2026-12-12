@@ -9,7 +9,11 @@ enter:paragraph[0,30] enter:chunk-text[0,29] enter:data[0,29] exit:data[0,29] ex
 ```
 Root[0,30]
   children: Paragraph[0,30]
-    children: Text[0,29] value="|a|b|c|\n|:--|:-:|--:|\n|d|e|f|"
+    children[0]: Text[0,7] value="|a|b|c|"
+    children[1]: Text[7,8] value="\n"
+    children[2]: Text[8,21] value="|:--|:-:|--:|"
+    children[3]: Text[21,22] value="\n"
+    children[4]: Text[22,29] value="|d|e|f|"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -34,4 +38,13 @@ Root[0,30]
 | a | b | c |
 | :--- | :---: | ---: |
 | d | e | f |
+```
+
+## prints {"mode":"copy"}: code
+
+```
+|a|b|c|
+|:--|:-:|--:|
+|d|e|f|
+
 ```

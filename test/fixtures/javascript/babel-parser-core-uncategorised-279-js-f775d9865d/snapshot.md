@@ -23,7 +23,7 @@ Program[0,28] sourceType="module"
 
 ```
 try {} catch (e) {
-say(e);
+  say(e);
 }
 ```
 
@@ -31,4 +31,10 @@ say(e);
 
 ```
 try{}catch(e){say(e)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try { } catch (e) { say(e) }
 ```

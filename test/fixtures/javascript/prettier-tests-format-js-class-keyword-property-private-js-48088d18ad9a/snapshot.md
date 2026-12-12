@@ -42,16 +42,16 @@ Program[0,99] sourceType="module"
 
 ```
 class A {
-#static;
-foo() {}
+  #static;
+  foo() {}
 }
 class B {
-#get;
-foo() {}
+  #get;
+  foo() {}
 }
 class C {
-#set;
-foo(v) {}
+  #set;
+  foo(v) {}
 }
 ```
 
@@ -59,4 +59,24 @@ foo(v) {}
 
 ```
 class A{#static;foo(){}}class B{#get;foo(){}}class C{#set;foo(v){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  #static;
+  foo() {}
+}
+
+class B {
+  #get;
+  foo() {}
+}
+
+class C {
+  #set;
+  foo(v) {}
+}
+
 ```

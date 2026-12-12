@@ -21,11 +21,17 @@ Stylesheet[0,20]
 
 ```
 em@il.com {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+em@il.com{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 em@il.com{color:red}

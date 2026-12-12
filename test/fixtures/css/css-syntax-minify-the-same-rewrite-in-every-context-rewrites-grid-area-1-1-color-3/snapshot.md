@@ -30,10 +30,10 @@ Stylesheet[0,50]
 
 ```
 @media (width>=600px) {
-.a {
-color: red;
-grid-area: 2/1;
-}
+  .a {
+    color: red;
+    grid-area: 2/1;
+  }
 }
 ```
 
@@ -44,6 +44,12 @@ grid-area: 2/1;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@media (width>=600px){.a{color:red;grid-area:2/1}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media (width>=600px){.a{color:red;grid-area:2/1}}

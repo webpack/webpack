@@ -23,8 +23,8 @@ Stylesheet[0,55]
 
 ```
 .class-2 {
-color: red;
-background: url('image1.png');
+  color: red;
+  background: url('image1.png');
 }
 ```
 
@@ -32,4 +32,10 @@ background: url('image1.png');
 
 ```
 .class-2{color:red;background:url(image1.png)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.class-2 { color: red; background: url('image1.png'); }
 ```

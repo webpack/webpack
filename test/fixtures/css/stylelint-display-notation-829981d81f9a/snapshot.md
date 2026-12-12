@@ -25,7 +25,7 @@ Stylesheet[0,38]
 
 ```
 a {
-display: block var(--foo, flow);
+  display: block var(--foo, flow);
 }
 ```
 
@@ -33,4 +33,10 @@ display: block var(--foo, flow);
 
 ```
 a{display:block var(--foo,flow)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: block var(--foo, flow); }
 ```

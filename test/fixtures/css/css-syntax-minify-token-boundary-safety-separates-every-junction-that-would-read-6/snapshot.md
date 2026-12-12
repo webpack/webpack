@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 a {
-b: x \40 y;
+  b: x \40 y;
 }
 ```
 
@@ -27,4 +27,10 @@ b: x \40 y;
 
 ```
 a{b:x \40y}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:x/**/\40 y}
 ```

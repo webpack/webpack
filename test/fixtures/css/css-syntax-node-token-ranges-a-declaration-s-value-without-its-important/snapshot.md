@@ -23,9 +23,9 @@ Stylesheet[0,39]
 
 ```
 a {
-color: RED !important;
---empty: ;
-b: x y;
+  color: RED !important;
+  --empty: ;
+  b: x y;
 }
 ```
 
@@ -41,4 +41,10 @@ a{color:red!important;--empty:;b:x y}
 Declaration[2,23] rangeOf:value=[9,12]
 Declaration[24,32] rangeOf:value=null
 Declaration[33,38] rangeOf:value=[35,38]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color: RED !important;--empty:;b:x y}
 ```

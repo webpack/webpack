@@ -122,39 +122,39 @@ Program[0,410] sourceType="module"
 
 ```
 function a() {
-~function() {}(b);
+  ~function() {}(b);
 }
 function c() {
--function() {}(b, d());
+  -function() {}(b, d());
 }
 function e() {
-+function() {}([ g() ]);
+  +function() {}([g()]);
 }
 function h() {
-~void g();
+  ~void g();
 }
 function i() {
-!function() {}(b);
+  !function() {}(b);
 }
 function j() {
-~function() {}(1);
+  ~function() {}(1);
 }
 function k() {
-~function() {}(b), d();
+  ~function() {}(b), d();
 }
 function l() {
-~function() {
-g();
-}();
+  ~function() {
+    g();
+  }();
 }
 function m() {
-~function() {}(...b);
+  ~function() {}(...b);
 }
 function n() {
-~g();
+  ~g();
 }
 function o() {
-x = ~function() {}(b);
+  x = ~function() {}(b);
 }
 ```
 
@@ -168,4 +168,21 @@ function a(){~function(){}(b)}function c(){-function(){}(b,d())}function e(){+fu
 
 ```
 function a(){b}function c(){b,d()}function e(){g()}function h(){g()}function i(){b}function j(){~function(){}()}function k(){~function(){}(b),d()}function l(){~function(){g()}()}function m(){[...b]}function n(){~g()}function o(){x=~function(){}(b)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() { ~function () {}(b); }
+function c() { -function () {}(b, d()); }
+function e() { +function () {}([g()]); }
+function h() { ~void g(); }
+function i() { !function () {}(b); }
+function j() { ~function () {}(1); }
+function k() { ~function () {}(b), d(); }
+function l() { ~function () { g(); }(); }
+function m() { ~function () {}(...b); }
+function n() { ~g(); }
+function o() { x = ~function () {}(b); }
+
 ```

@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,23] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,1815]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,1815] name="html" name[17,21] content[22,1815] startTag[16,22]
     childNodes[0]: Element[23,1698] name="head" name[24,28] content[29,1698] startTag[23,29]
@@ -195,4 +195,10 @@ Document[0,0]
 
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"<!DOCTYPE html>\n<html>\n<head>\n<title>Merge styles</title>\n<style>.merge-a{color:red}</style><style>.merge-b{color:#00f}</style>\n<meta name=\"sep\" content=\"1\">\n<style>.ws-a{color:red}</style>\n  <style>.ws-b{color:#00f}</style>\n<meta name=\"sep\" content=\"2\">\n<style>.link-a{color:red}</style><link rel=\"stylesheet\" href=\"x.css\"><style>.link-b{color:#00f}</style>\n<meta name=\"sep\" content=\"3\">\n<style media=\"screen\">.media-a{color:red}</style><style>.media-b{color:#00f}</style>\n<meta name=\"sep\" content=\"4\">\n<style media=\"screen\">.same-a{color:red}</style><style media=\"screen\">.same-b{color:#00f}</style>\n<meta name=\"sep\" content=\"5\">\n<style>.cmt-a{color:red}</style><!-- dropped, but still between them --><style>.cmt-b{color:#00f}</style>\n<meta name=\"sep\" content=\"6\">\n<style type=\"text/template\">.tpl-a{ not css </style><style type=\"text/template\">.tpl-b{ not css </style>\n<meta name=\"sep\" content=\"7\">\n<style nonce=\"n1\">.nonce-a{color:red}</style><style nonce=\"n2\">.nonce-b{color:#00f}</style>\n<meta name=\"sep\" content=\"8\">\n<style>.three-a{color:red}</style><style>.three-b{color:#00f}</style><style>.three-c{color:#0f0}</style>\n<meta name=\"sep\" content=\"9\">\n<style>.empty-a{color:red}</style><style></style>\n<meta name=\"sep\" content=\"10\">\n<style>.open-a{color:rgb(1,2,3</style><style>.open-b{color:red}</style>\n<meta name=\"sep\" content=\"13\">\n<style>.custom-a{--x:f(</style><style>.custom-b{color:red}</style>\n<meta name=\"sep\" content=\"11\">\n<style>.fold-a{color:red}</style><style>.fold-b{color:red}</style>\n<meta name=\"sep\" content=\"12\">\n<style> </style><style>.blank-b{color:red}</style>\n<meta name=\"sep\" content=\"14\">\n<style>.ff-a{content:\"x\f;color:blue}</style><style>.ff-b{color:red}</style>\n</head>\n<body>\n<svg><style>.svg-a{color:red}</style><style>.svg-b{color:#00f}</style></svg>\n<p>x</p>\n</body>\n</html>\n"
 ```

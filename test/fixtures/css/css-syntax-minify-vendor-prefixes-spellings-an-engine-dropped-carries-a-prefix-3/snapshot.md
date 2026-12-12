@@ -20,8 +20,8 @@ Stylesheet[0,28]
 
 ```
 a {
-columns: 2;
-column-gap: 10px;
+  columns: 2;
+  column-gap: 10px;
 }
 ```
 
@@ -32,6 +32,12 @@ a{columns:2;column-gap:10px}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
+
+```
+a{columns:2;column-gap:10px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{columns:2;column-gap:10px}

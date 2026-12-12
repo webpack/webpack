@@ -23,7 +23,7 @@ Stylesheet[0,17]
 
 ```
 a {
-p: red foo, foo;
+  p: red foo, foo;
 }
 ```
 
@@ -31,4 +31,10 @@ p: red foo, foo;
 
 ```
 a{p:red foo,foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:red foo, foo}
 ```

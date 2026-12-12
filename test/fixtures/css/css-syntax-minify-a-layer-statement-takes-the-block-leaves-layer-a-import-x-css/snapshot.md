@@ -28,13 +28,19 @@ Stylesheet[0,49]
 
 ```
 @layer a;@import "x.css";@layer a {
-.y {
-color: blue;
-}
+  .y {
+    color: blue;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@layer a;@import "x.css";@layer a{.y{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer a;@import "x.css";@layer a{.y{color:blue}}

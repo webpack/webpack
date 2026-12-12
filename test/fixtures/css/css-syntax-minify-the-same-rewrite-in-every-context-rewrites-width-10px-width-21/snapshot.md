@@ -25,9 +25,9 @@ Stylesheet[0,40]
 
 ```
 @keyframes k {
-0% {
-width: calc(var(--w)*2);
-}
+  0% {
+    width: calc(var(--w)*2);
+  }
 }
 ```
 
@@ -38,6 +38,12 @@ width: calc(var(--w)*2);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@keyframes k{0%{width:calc(var(--w)*2)}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes k{0%{width:calc(var(--w)*2)}}

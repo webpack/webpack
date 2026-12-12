@@ -29,7 +29,7 @@ Program[0,64] sourceType="module"
 ```
 const a = 1;
 function f(b) {
-return a + b;
+  return a + b;
 }
 export default f;
 ```
@@ -38,4 +38,15 @@ export default f;
 
 ```
 const a=1;function f(b){return a+b}export default f;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = 1;
+function f(b) {
+	return a + b;
+}
+export default f;
+
 ```

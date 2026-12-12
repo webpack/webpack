@@ -18,7 +18,7 @@ Stylesheet[0,24]
 
 ```
 a {
-border: NONE !important;
+  border: NONE !important;
 }
 ```
 
@@ -26,4 +26,10 @@ border: NONE !important;
 
 ```
 a{border:none!important}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border:NONE!important}
 ```

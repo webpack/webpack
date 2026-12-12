@@ -19,12 +19,6 @@ Program[0,10] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ ...[ i++ ] ];
-```
-
-## prints {"mode":"minify"}: code
-
-```
 [...[i++]];
 ```
 
@@ -32,4 +26,10 @@ Program[0,10] sourceType="module"
 
 ```
 i++;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[...[i++]]
 ```

@@ -35,7 +35,10 @@ Document[0,303]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" version="1.1">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"
+  viewBox="0 0 100 100" version="1.1"
+>
   <a href="javascript:(() => { alert('uwu') })();">
     <text y="20">uwu</text>
   </a>
@@ -49,4 +52,31 @@ Document[0,303]
 
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"><a href="javascript:(() => { alert('uwu') })();"><text y="20">uwu</text></a><a uwu:href="javascript:(() => { alert('uwu') })();"><text y="30">uwu</text></a></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" version="1.1">
+  <a href="javascript:(() => { alert('uwu') })();">
+    <text y="20">uwu</text>
+  </a>
+  <a uwu:href="javascript:(() => { alert('uwu') })();">
+    <text y="30">uwu</text>
+  </a>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" viewBox="0 0 100 100" version="1.1">
+  <a href="javascript:(() => { alert('uwu') })();">
+    <text y="20">uwu</text>
+  </a>
+  <a uwu:href="javascript:(() => { alert('uwu') })();">
+    <text y="30">uwu</text>
+  </a>
+</svg>
+
 ```

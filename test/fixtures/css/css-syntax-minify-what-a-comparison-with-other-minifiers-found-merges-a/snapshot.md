@@ -20,8 +20,8 @@ Stylesheet[0,46]
 
 ```
 a {
-container-name: x;
-container-type: inline-size;
+  container-name: x;
+  container-type: inline-size;
 }
 ```
 
@@ -29,4 +29,10 @@ container-type: inline-size;
 
 ```
 a{container:x/inline-size}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{container-name:x;container-type:inline-size}
 ```

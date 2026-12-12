@@ -7,7 +7,7 @@ open[0,8|1,7] text[8,11] close[11,20|13,19] open[20,28|21,27] text[28,49] close[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,58]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,20] name="script" name[1,7] content[8,11] startTag[0,8] endTag[11,20]
@@ -28,4 +28,10 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <script>a()</script><script>// c
 "use strict";b()</script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"<script>a()</script><script>// c\r\"use strict\";b()</script>"
 ```

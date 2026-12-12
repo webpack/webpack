@@ -21,8 +21,8 @@ Stylesheet[0,41]
 
 ```
 a {
-grid-row-start: 1;
-grid-row-end: 2;
+  grid-row-start: 1;
+  grid-row-end: 2;
 }
 ```
 
@@ -30,4 +30,10 @@ grid-row-end: 2;
 
 ```
 a{grid-row:1/2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-row-start: 1; grid-row-end: 2; }
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 a {
--webkit-transition: all .5s;
+  -webkit-transition: all .5s;
 }
 ```
 
@@ -28,4 +28,10 @@ a {
 
 ```
 a{-webkit-transition:.5s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-transition:all .5s}
 ```

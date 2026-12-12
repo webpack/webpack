@@ -139,24 +139,24 @@ Program[0,538] sourceType="module"
 
 ```
 function first() {
-return 1;
+  return 1;
 }
 function effect() {
-console.log("effect");
+  console.log("effect");
 }
 function run() {
-var a = first(), unused = effect(), live = function() {};
-return [ a, a, live.name, live.name ];
+  var a = first(), unused = effect(), live = function() {};
+  return [a, a, live.name, live.name];
 }
 console.log(run().join(","));
 function classRun() {
-var a = first(), unused = effect(), live = class {};
-return [ a, a, live.name, live.name ];
+  var a = first(), unused = effect(), live = class {};
+  return [a, a, live.name, live.name];
 }
 console.log(classRun().join(","));
 function arrowRun() {
-var a = first(), unused = effect(), live = () => 1;
-return [ a, a, live.name, live.name ];
+  var a = first(), unused = effect(), live = () => 1;
+  return [a, a, live.name, live.name];
 }
 console.log(arrowRun().join(","));
 ```
@@ -171,4 +171,37 @@ function first(){return 1}function effect(){console.log("effect")}function run()
 
 ```
 function first(){return 1}function effect(){console.log("effect")}function run(){var a=first();effect();var live=function(){};return[a,a,live.name,live.name]}console.log(run().join(","));function classRun(){var a=first();effect();var live=class{};return[a,a,live.name,live.name]}console.log(classRun().join(","));function arrowRun(){var a=first();effect();var live=()=>1;return[a,a,live.name,live.name]}console.log(arrowRun().join(","));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function first() {
+	return 1;
+}
+function effect() {
+	console.log("effect");
+}
+function run() {
+	var a = first(),
+		unused = effect(),
+		live = function () {};
+	return [a, a, live.name, live.name];
+}
+console.log(run().join(","));
+function classRun() {
+	var a = first(),
+		unused = effect(),
+		live = class {};
+	return [a, a, live.name, live.name];
+}
+console.log(classRun().join(","));
+function arrowRun() {
+	var a = first(),
+		unused = effect(),
+		live = () => 1;
+	return [a, a, live.name, live.name];
+}
+console.log(arrowRun().join(","));
+
 ```

@@ -91,6 +91,52 @@ Document[0,949]
         </g>
     </g>
     <g>
+        <animate
+  id="frame0" attributeName="visibility" values="visible" dur="33ms"
+  begin="0s;frame27.end"
+/>
+        <path d="..." fill="#272727"/>
+        <path d="..." fill="#404040"/>
+        <path d="..." fill="#2d2d2d"/>
+    </g>
+    <g transform="rotate(-90 25 0)">
+        <circle
+  stroke-dasharray="110" r="20" stroke="#10cfbd" fill="none" stroke-width="3"
+  stroke-linecap="round"
+>
+            <animate
+  attributeName="stroke-dashoffset" values="360;140" dur="2.2s" keyTimes="0;1"
+  calcMode="spline" fill="freeze" keySplines="0.41,0.314,0.8,0.54"
+  repeatCount="indefinite" begin="0"
+/>
+            <animateTransform
+  attributeName="transform" type="rotate" values="0;274;360" keyTimes="0;0.74;1"
+  calcMode="linear" dur="2.2s" repeatCount="indefinite" begin="0"
+/>
+        </circle>
+    </g>
+</svg>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g stroke="#000"><g id="star"><path d="..." id="bar"/></g></g><g><animate attributeName="visibility" begin="0s;frame27.end" dur="33ms" id="frame0" values="visible"/><path fill="#272727" d="..."/><path fill="#404040" d="..."/><path fill="#2d2d2d" d="..."/></g><g transform="rotate(-90 25 0)"><circle fill="none" stroke="#10cfbd" r="20" stroke-dasharray="110" stroke-linecap="round" stroke-width="3">
+            <animate fill="freeze" attributeName="stroke-dashoffset" begin="0" dur="2.2s" values="360;140" calcMode="spline" keyTimes="0;1" repeatCount="indefinite" keySplines="0.41,0.314,0.8,0.54"/>
+            <animateTransform attributeName="transform" begin="0" dur="2.2s" values="0;274;360" calcMode="linear" keyTimes="0;0.74;1" repeatCount="indefinite" type="rotate"/>
+        </circle></g></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#000">
+        <g id="star">
+            <path id="bar" d="..."/>
+        </g>
+    </g>
+    <g>
         <animate id="frame0" attributeName="visibility" values="visible" dur="33ms" begin="0s;frame27.end"/>
         <path d="..." fill="#272727"/>
         <path d="..." fill="#404040"/>
@@ -105,11 +151,27 @@ Document[0,949]
 </svg>
 ```
 
-## prints {"mode":"minify","collapseWhitespace":true,"sortAttributes":true}: code
+## prints {"mode":"copy"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg"><g stroke="#000"><g id="star"><path d="..." id="bar"/></g></g><g><animate attributeName="visibility" begin="0s;frame27.end" dur="33ms" id="frame0" values="visible"/><path fill="#272727" d="..."/><path fill="#404040" d="..."/><path fill="#2d2d2d" d="..."/></g><g transform="rotate(-90 25 0)"><circle fill="none" stroke="#10cfbd" r="20" stroke-dasharray="110" stroke-linecap="round" stroke-width="3">
-            <animate fill="freeze" attributeName="stroke-dashoffset" begin="0" dur="2.2s" values="360;140" calcMode="spline" keyTimes="0;1" repeatCount="indefinite" keySplines="0.41,0.314,0.8,0.54"/>
-            <animateTransform attributeName="transform" begin="0" dur="2.2s" values="0;274;360" calcMode="linear" keyTimes="0;0.74;1" repeatCount="indefinite" type="rotate"/>
-        </circle></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#000">
+        <g id="star">
+            <path id="bar" d="..."/>
+        </g>
+    </g>
+    <g>
+        <animate id="frame0" attributeName="visibility" values="visible" dur="33ms" begin="0s;frame27.end"/>
+        <path d="..." fill="#272727"/>
+        <path d="..." fill="#404040"/>
+        <path d="..." fill="#2d2d2d"/>
+    </g>
+    <g transform="rotate(-90 25 0)">
+        <circle stroke-dasharray="110" r="20" stroke="#10cfbd" fill="none" stroke-width="3" stroke-linecap="round">
+            <animate attributeName="stroke-dashoffset" values="360;140" dur="2.2s" keyTimes="0;1" calcMode="spline" fill="freeze" keySplines="0.41,0.314,0.8,0.54" repeatCount="indefinite" begin="0"/>
+            <animateTransform attributeName="transform" type="rotate" values="0;274;360" keyTimes="0;0.74;1" calcMode="linear" dur="2.2s" repeatCount="indefinite" begin="0"/>
+        </circle>
+    </g>
+</svg>
+
 ```

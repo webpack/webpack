@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-filter: hue-rotate(0deg);
+  filter: hue-rotate(0deg);
 }
 ```
 
@@ -27,4 +27,10 @@ filter: hue-rotate(0deg);
 
 ```
 a{filter:hue-rotate()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:hue-rotate(0deg)}
 ```

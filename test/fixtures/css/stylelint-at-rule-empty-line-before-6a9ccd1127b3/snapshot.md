@@ -18,13 +18,20 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}@--my-at-rule {
-}
+a {}@--my-at-rule {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @--my-at-rule{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+			a {}
+			@--my-at-rule {}
+		
 ```

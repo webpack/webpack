@@ -124,25 +124,25 @@ Program[0,486] sourceType="module"
 
 ```
 function level(options) {
-options = options || {};
-return options.level;
+  options = options || {};
+  return options.level;
 }
 function name(value) {
-value = String(value);
-return value.length;
+  value = String(value);
+  return value.length;
 }
 function looped(options) {
-for (let i = 0; i < 2; i++) {
-options = options || {level: i};
-console.log(options.level);
-}
+  for (let i = 0; i < 2; i++) {
+    options = options || { level: i };
+    console.log(options.level);
+  }
 }
 function shown(options) {
-const show = () => options;
-options = options || {};
-return options.level === show().level;
+  const show = () => options;
+  options = options || {};
+  return options.level === show().level;
 }
-console.log(level(), level({level: 1}), name(12));
+console.log(level(), level({ level: 1 }), name(12));
 looped();
 console.log(shown());
 ```
@@ -157,4 +157,32 @@ function level(options){options=options||{};return options.level}function name(v
 
 ```
 function level(options){return(options||{}).level}function name(value){return String(value).length}function looped(options){for(let i=0;i<2;i++)options=options||{level:i},console.log(options.level)}function shown(options){return(options=options||{}).level===options.level}console.log(level(),level({level:1}),name(12)),looped(),console.log(shown());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function level(options) {
+	options = options || {};
+	return options.level;
+}
+function name(value) {
+	value = String(value);
+	return value.length;
+}
+function looped(options) {
+	for (let i = 0; i < 2; i++) {
+		options = options || { level: i };
+		console.log(options.level);
+	}
+}
+function shown(options) {
+	const show = () => options;
+	options = options || {};
+	return options.level === show().level;
+}
+console.log(level(), level({ level: 1 }), name(12));
+looped();
+console.log(shown());
+
 ```

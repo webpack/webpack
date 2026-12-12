@@ -25,66 +25,45 @@ Stylesheet[219,59534]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 79538, sha256 79154fb11cb86212
+length 127190, sha256 8ac74a4e8918bafe
 @layer app {
-@layer a {
-.first {
-top: 0;
-}
-}
-@layer a {
-.f0 {
-top: 1px;
-}
-.f1 {
-top: 2px;
-}
-.f2 {
-top: 3px;
-}
-.f3 {
-top: 4px;
-}
-.f4 {
-top: 5px;
-}
-.f5 {
-top: 6px;
-}
-.f6 {
-top: 7px;
-}
-.f7 {
-top: 8px;
-}
-
+  @layer a {
+    .first {
+      top: 0;
+    }
+  }
+  @layer a {
+    .f0 {
+      top: 1px;
+    }
+    .f1 {
+      top: 2px;
+    }
+    .f2 {
+      top: 3px;
+    }
+    .f3 {
+      top: 4px;
+  
 …
-x;
-}
-.f3396 {
-top: 3397px;
-}
-.f3397 {
-top: 3398px;
-}
-.f3398 {
-top: 3399px;
-}
-.f3399 {
-top: 3400px;
-}
-.last {
-bottom: 0;
-}
-}
+398 {
+      top: 3399px;
+    }
+    .f3399 {
+      top: 3400px;
+    }
+    .last {
+      bottom: 0;
+    }
+  }
 }@layer solo {
-.kept {
-left: 0;
-}
+  .kept {
+    left: 0;
+  }
 }@layer other {
-.elsewhere {
-right: 0;
-}
+  .elsewhere {
+    right: 0;
+  }
 }
 ```
 
@@ -95,4 +74,21 @@ length 59092, sha256 b1b8aa546a9c7f78
 @layer app{@layer a{.first{top:0}.f0{top:1px}.f1{top:2px}.f2{top:3px}.f3{top:4px}.f4{top:5px}.f5{top:6px}.f6{top:7px}.f7{top:8px}.f8{top:9px}.f9{top:10px}.f10{top:11px}.f11{top:12px}.f12{top:13px}.f13
 …
 3393{top:3394px}.f3394{top:3395px}.f3395{top:3396px}.f3396{top:3397px}.f3397{top:3398px}.f3398{top:3399px}.f3399{top:3400px}.last{bottom:0}}}@layer solo{.kept{left:0}}@layer other{.elsewhere{right:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 59534, sha256 6ccd42130a45a4ce
+/* One layer, written twice. The second block is big enough to stream its own
+   body, which is where the gather used to lose it — the two then printed as two
+   blocks of one layer, which a second pa
+…
+a second one gathers with
+   nothing however big it is. */
+@layer solo { .kept { left: 0 } }
+
+/* A block naming another layer is left where it was written. */
+@layer other { .elsewhere { right: 0 } }
+
 ```

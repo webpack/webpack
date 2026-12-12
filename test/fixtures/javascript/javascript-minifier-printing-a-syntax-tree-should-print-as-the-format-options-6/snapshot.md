@@ -38,3 +38,9 @@ a();b();c();
 ```
 /* <\/script> */a();b();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* </script> */ a(); /*   */ b(); /* @__PURE__ */ c()
+```

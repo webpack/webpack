@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-resize: horizontal;
+  resize: horizontal;
 }
 ```
 
@@ -27,4 +27,10 @@ resize: horizontal;
 
 ```
 a{resize:horizontal}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { resize: horizontal; }
 ```

@@ -30,7 +30,7 @@ Stylesheet[0,64]
 
 ```
 .foo {
-background: -o-linear-gradient(to bottom, #fff, #000);
+  background: -o-linear-gradient(to bottom, #fff, #000);
 }
 ```
 
@@ -38,4 +38,10 @@ background: -o-linear-gradient(to bottom, #fff, #000);
 
 ```
 .foo{background:-o-linear-gradient(to bottom,#fff,#000)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { background: -o-linear-gradient(to bottom, #fff, #000 ); }
 ```

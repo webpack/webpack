@@ -21,9 +21,9 @@ Stylesheet[0,20]
 
 ```
 @MEDIA print {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
@@ -31,4 +31,10 @@ b: c;
 
 ```
 @media print{a{b:c}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@MEDIA print{a{b:c}}
 ```

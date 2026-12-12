@@ -18,7 +18,7 @@ Stylesheet[0,16]
 
 ```
 a {
-color: magenta;
+  color: magenta;
 }
 ```
 
@@ -26,4 +26,10 @@ color: magenta;
 
 ```
 a{color:#f0f}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:magenta}
 ```

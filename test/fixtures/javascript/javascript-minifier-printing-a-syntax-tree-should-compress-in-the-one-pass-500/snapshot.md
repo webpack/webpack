@@ -77,17 +77,18 @@ Program[0,119] sourceType="module"
 ```
 foo();
 bar();
-for (;i < 1; ) g();
+for (;i < 1;) g();
 x = a in b;
-for (;i < 1; ) g();
+for (;i < 1;) g();
 x = 1;
-for (;0; ) g();
+for (;0;) g();
 y = 1;
-for (;i < 1; ) g();
-z = function() {
-a in b;
-};
-for (;i < 1; ) g();
+for (;i < 1;) g();
+z =
+  function() {
+    a in b;
+  };
+for (;i < 1;) g();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -100,4 +101,10 @@ foo();bar();for(;i<1;)g();x=a in b;for(;i<1;)g();x=1;for(;0;)g();y=1;for(;i<1;)g
 
 ```
 for(foo(),bar();i<1;)g();x=a in b;for(;i<1;)g();for(x=1,y=1;i<1;)g();for(z=function(){a in b};i<1;)g();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+foo();bar();for(;i<1;)g();x=(a in b);for(;i<1;)g();x=1;for(;0;)g();y=1;for(;i<1;)g();z=function(){a in b};for(;i<1;)g()
 ```

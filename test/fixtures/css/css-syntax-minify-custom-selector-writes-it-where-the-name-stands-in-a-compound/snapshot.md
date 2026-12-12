@@ -32,7 +32,7 @@ Stylesheet[0,48]
 
 ```
 @custom-selector :--h h1,h2;.x:--h .y {
-color: red;
+  color: red;
 }
 ```
 
@@ -46,4 +46,10 @@ color: red;
 
 ```
 .x:is(h1,h2) .y{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-selector :--h h1,h2;.x:--h .y{color:red}
 ```

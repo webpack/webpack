@@ -32,9 +32,9 @@ Stylesheet[0,52]
 
 ```
 @media (color) or/**/(1px<=width<=2px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ color: red;
 
 ```
 @media (color) or/**/((min-width:1px) and (max-width:2px)){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (color) or/**/(1px<=width<=2px){a{color:red}}
 ```

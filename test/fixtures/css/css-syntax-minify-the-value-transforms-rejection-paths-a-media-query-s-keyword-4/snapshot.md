@@ -30,9 +30,9 @@ Stylesheet[0,52]
 
 ```
 @media (hover) and (pointer:fine) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ color: red;
 
 ```
 @media (hover) and (pointer:fine){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (hover) and /**/ (pointer:fine){a{color:red}}
 ```

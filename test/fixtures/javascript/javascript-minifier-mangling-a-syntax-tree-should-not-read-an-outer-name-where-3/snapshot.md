@@ -42,12 +42,12 @@ Program[0,93] sourceType="module"
 
 ```
 function k(e) {
-let a = e, b = a;
-try {
-throw 2;
-} catch (e) {
-return b + e;
-}
+  let a = e, b = a;
+  try {
+    throw 2;
+  } catch (e) {
+    return b + e;
+  }
 }
 result = k(1);
 ```
@@ -68,4 +68,10 @@ function k(e){let t=e;try{throw 2}catch(e){return t+e}}result=k(1);
 
 ```
 function k(e){let b=e;try{throw 2}catch(e){return b+e}}result=k(1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function k(e) { let a = e, b = a; try { throw 2 } catch (e) { return b + e } } result = k(1);
 ```

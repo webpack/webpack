@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 a {
-font-size: 14pX;
+  font-size: 14pX;
 }
 ```
 
@@ -27,4 +27,10 @@ font-size: 14pX;
 
 ```
 a{font-size:14px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: 14pX; }
 ```

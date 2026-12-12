@@ -24,7 +24,7 @@ error[15,15]:eof-in-string
 
 ```
 a {
-content: "a\"}";
+  content: "a\"}";
 }
 ```
 
@@ -32,4 +32,10 @@ content: "a\"}";
 
 ```
 a{content:'a"}'}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"a\"}
 ```

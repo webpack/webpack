@@ -27,10 +27,12 @@ Program[0,39] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var x = /a/ ?? h();
-g();
-})();
+(
+  function() {
+    var x = /a/ ?? h();
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -43,4 +45,10 @@ g();
 
 ```
 g();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var x = /a/ ?? h(); g()})()
 ```

@@ -133,28 +133,28 @@ Program[0,558] sourceType="module"
 ```
 const log = [];
 function step(name) {
-log.push(name);
+  log.push(name);
 }
 function guarded(ready, value) {
-if (!ready || !value) return;
-step("first");
-step("second");
+  if (!ready || !value) return;
+  step("first");
+  step("second");
 }
 function chained(ready, value, extra) {
-if (!ready || !value) return;
-if (!extra) return;
-step("chained");
+  if (!ready || !value) return;
+  if (!extra) return;
+  step("chained");
 }
 function nested(ready, value, other) {
-if (!(ready && other) || !value) return;
-step("nested");
+  if (!(ready && other) || !value) return;
+  step("nested");
 }
-for (const ready of [ true, false ]) {
-for (const value of [ 0, 1 ]) {
-guarded(ready, value);
-chained(ready, value, value);
-nested(ready, value, !ready);
-}
+for (const ready of [true, false]) {
+  for (const value of [0, 1]) {
+    guarded(ready, value);
+    chained(ready, value, value);
+    nested(ready, value, !ready);
+  }
 }
 console.log(log.join(","));
 ```
@@ -175,4 +175,36 @@ const log=[];function step(name){log.push(name)}function guarded(ready,value){if
 
 ```
 const log=[];function step(name){log.push(name)}function guarded(ready,value){if(ready&&value)step(`first`),step(`second`)}function chained(ready,value,extra){if(!ready||!value||!extra)return;step(`chained`)}function nested(ready,value,other){!ready||!other||!value||step(`nested`)}for(let ready of[!0,!1])for(let value of[0,1])guarded(ready,value),chained(ready,value,value),nested(ready,value,!ready);console.log(log.join(`,`));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const log = [];
+function step(name) {
+	log.push(name);
+}
+function guarded(ready, value) {
+	if (!ready || !value) return;
+	step("first");
+	step("second");
+}
+function chained(ready, value, extra) {
+	if (!ready || !value) return;
+	if (!extra) return;
+	step("chained");
+}
+function nested(ready, value, other) {
+	if (!(ready && other) || !value) return;
+	step("nested");
+}
+for (const ready of [true, false]) {
+	for (const value of [0, 1]) {
+		guarded(ready, value);
+		chained(ready, value, value);
+		nested(ready, value, !ready);
+	}
+}
+console.log(log.join(","));
+
 ```

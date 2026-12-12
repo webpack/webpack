@@ -28,6 +28,11 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media screen and (   min-width  :   768px ) {
-}
+@media screen and (   min-width  :   768px ) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen and  (   min-width  :   768px ) {}
 ```

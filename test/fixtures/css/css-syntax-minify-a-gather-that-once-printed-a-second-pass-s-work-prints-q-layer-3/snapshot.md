@@ -38,21 +38,20 @@ Stylesheet[0,52]
 
 ```
 .q {
-@layer x {
-a {
-b: c;
-}
-}
-@layer x {
-}
-t {
-u: v;
-}
-@layer x {
-e {
-b: c;
-}
-}
+  @layer x {
+    a {
+      b: c;
+    }
+  }
+  @layer x {}
+  t {
+    u: v;
+  }
+  @layer x {
+    e {
+      b: c;
+    }
+  }
 }
 ```
 
@@ -60,4 +59,10 @@ b: c;
 
 ```
 .q{@layer x{a,e{b:c}}t{u:v}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.q{@layer x{a{b:c}}@layer x{}t{u:v}@layer x{e{b:c}}}
 ```

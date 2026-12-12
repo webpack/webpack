@@ -15,3 +15,9 @@ Stylesheet[0,39]
 ```
 warning[12,13]:newline-in-string error[39,39]:eof-in-string error[39,39]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a[href^='one\r\ntwo'] { display: block; }"
+```

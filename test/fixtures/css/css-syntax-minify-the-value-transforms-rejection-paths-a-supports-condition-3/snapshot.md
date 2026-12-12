@@ -29,9 +29,9 @@ Stylesheet[0,47]
 
 ```
 @supports (width:calc(1px + 2px)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -39,4 +39,10 @@ color: red;
 
 ```
 @supports(width:calc(1px + 2px)){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (width:calc(1px + 2px)){a{color:red}}
 ```

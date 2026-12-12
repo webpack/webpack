@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-appearance: base-select;
+  appearance: base-select;
 }
 ```
 
@@ -27,4 +27,10 @@ appearance: base-select;
 
 ```
 a{appearance:base-select}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { appearance: base-select }
 ```

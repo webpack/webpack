@@ -18,7 +18,7 @@ Stylesheet[0,20]
 
 ```
 a {
-font-family: "Foo";
+  font-family: "Foo";
 }
 ```
 
@@ -29,6 +29,12 @@ a{font-family:Foo}
 ```
 
 ## prints {"mode":"minify","transforms":{"normalizeQuotes":false}}: code
+
+```
+a{font-family:"Foo"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-family:"Foo"}

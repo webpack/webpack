@@ -40,9 +40,9 @@ Program[0,65] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (;a; ) {
-if (false || !(b < c)) break;
-d();
+for (;a;) {
+  if (false || !(b < c)) break;
+  d();
 }
 if (false || !(b = c)) a(); else d();
 ```
@@ -51,4 +51,10 @@ if (false || !(b = c)) a(); else d();
 
 ```
 for(;a;){if(false||!(b<c))break;d()}if(false||!(b=c))a();else d();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;a;){if(false||!(b<c))break;d()}if(false||!(b=c))a();else d()
 ```

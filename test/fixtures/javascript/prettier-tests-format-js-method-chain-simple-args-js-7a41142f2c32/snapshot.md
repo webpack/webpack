@@ -49,7 +49,7 @@ Program[0,135] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const fieldsToSend = _([ "id", extra ]).without("transition").uniq();
+const fieldsToSend = _(["id", extra]).without("transition").uniq();
 console.log(values.filter(isValid).map(extractId).slice(-5, -1));
 ```
 
@@ -57,4 +57,13 @@ console.log(values.filter(isValid).map(extractId).slice(-5, -1));
 
 ```
 const fieldsToSend=_(["id",extra]).without("transition").uniq();console.log(values.filter(isValid).map(extractId).slice(-5,-1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const fieldsToSend = _(["id", extra]).without("transition").uniq();
+
+console.log(values.filter(isValid).map(extractId).slice(-5, -1));
+
 ```

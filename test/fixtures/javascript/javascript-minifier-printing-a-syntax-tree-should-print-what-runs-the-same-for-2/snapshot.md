@@ -40,13 +40,16 @@ Program[0,84] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(typeof function c() {
-c = 6;
-return c;
-}(), function c() {
-c = 6;
-return typeof c;
-}());
+console.log(
+  typeof function c() {
+    c = 6;
+    return c;
+  }(),
+  function c() {
+    c = 6;
+    return typeof c;
+  }()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -59,4 +62,10 @@ console.log(typeof function c(){c=6;return c}(),function c(){c=6;return typeof c
 
 ```
 console.log(typeof function c(){return c=6,c}(),function c(){return c=6,typeof c}());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(typeof function c(){c=6;return c}(),function c(){c=6;return typeof c}())
 ```

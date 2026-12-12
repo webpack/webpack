@@ -18,7 +18,7 @@ Stylesheet[0,13]
 
 ```
 a {
-width: 10mm;
+  width: 10mm;
 }
 ```
 
@@ -35,6 +35,12 @@ a{width:1cm}
 ```
 
 ## prints {"mode":"minify","convertLengthUnits":false}: code
+
+```
+a{width:10mm}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{width:10mm}

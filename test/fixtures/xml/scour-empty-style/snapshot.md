@@ -21,7 +21,7 @@ Document[0,97]
 
 ```
 <?xml version="1.0" ?><svg xmlns="http://www.w3.org/2000/svg">
-    <style id="style1" />
+    <style id="style1"/>
 </svg>
 ```
 
@@ -45,4 +45,14 @@ Document[0,97]
 <svg xmlns="http://www.w3.org/2000/svg">
     <style id="style1"/>
 </svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" ?>
+<svg xmlns="http://www.w3.org/2000/svg">
+    <style id="style1" />
+</svg>
+
 ```

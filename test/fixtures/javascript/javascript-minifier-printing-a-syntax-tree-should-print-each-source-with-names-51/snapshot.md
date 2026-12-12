@@ -82,3 +82,9 @@ x=/*! a */(function(){})``;/*! b */(function(){})+1;/*! c */ /*! d */ /*! e */(f
 ```
 x=/*! a */(function(){})``;/*! b */(function(){})+1;/*! c */ /*! d */ /*! e */(function(){}||o).toString();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = (/*! a */ function(){})``; (/*! b */ function(){} + 1); /*! c */(/*! d */(/*! e */function(){} || o).toString())
+```

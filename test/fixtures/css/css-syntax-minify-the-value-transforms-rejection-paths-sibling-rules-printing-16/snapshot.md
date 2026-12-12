@@ -25,12 +25,12 @@ Stylesheet[0,33]
 
 ```
 @keyframes k {
-0% {
-top: 0;
-}
-50% {
-top: 0;
-}
+  0% {
+    top: 0;
+  }
+  50% {
+    top: 0;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ top: 0;
 
 ```
 @keyframes k{0%,50%{top:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{top:0}50%{top:0}}
 ```

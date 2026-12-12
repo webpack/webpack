@@ -28,8 +28,8 @@ Program[0,36] sourceType="module"
 
 ```
 function f(a, c) {
-var b = a + 1;
-return [ b ];
+  var b = a + 1;
+  return [b];
 }
 ```
 
@@ -43,4 +43,10 @@ function f(a,c){var b=a+1;return[b]}
 
 ```
 function f(a,n){return[a+1]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,c){var b=a+1;return[b]}
 ```

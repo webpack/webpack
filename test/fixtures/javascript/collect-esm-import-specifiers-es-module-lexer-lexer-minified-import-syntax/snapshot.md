@@ -45,7 +45,12 @@ Program[0,217] sourceType="module"
 ```
 import { TemplateResult as t } from "lit-html";
 import { a as e } from "./chunk-4be41b30.js";
-export { j as SVGTemplateResult, i as TemplateResult, g as html, h as svg } from "./chunk-4be41b30.js";
+export {
+  j as SVGTemplateResult,
+  i as TemplateResult,
+  g as html,
+  h as svg
+} from "./chunk-4be41b30.js";
 window.JSCompiler_renameProperty = "asdf";
 ```
 
@@ -53,4 +58,10 @@ window.JSCompiler_renameProperty = "asdf";
 
 ```
 import{TemplateResult as t}from"lit-html";import{a as e}from"./chunk-4be41b30.js";export{j as SVGTemplateResult,i as TemplateResult,g as html,h as svg}from"./chunk-4be41b30.js";window.JSCompiler_renameProperty="asdf";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import{TemplateResult as t}from"lit-html";import{a as e}from"./chunk-4be41b30.js";export{j as SVGTemplateResult,i as TemplateResult,g as html,h as svg}from"./chunk-4be41b30.js";window.JSCompiler_renameProperty='asdf';
 ```

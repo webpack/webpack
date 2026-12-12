@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 a {
-color: --bar;
+  color: --bar;
 }
 ```
 
@@ -27,4 +27,10 @@ color: --bar;
 
 ```
 a{color:--bar}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: --bar; }
 ```

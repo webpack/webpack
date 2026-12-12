@@ -20,11 +20,17 @@ Stylesheet[0,25]
 
 ```
 a {
-stroke-dasharray: 1 2em;
+  stroke-dasharray: 1 2em;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{stroke-dasharray:1 2em}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{stroke-dasharray:1 2em}

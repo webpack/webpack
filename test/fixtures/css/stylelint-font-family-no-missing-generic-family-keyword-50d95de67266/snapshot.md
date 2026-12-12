@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-font-family: emoji;
+  font-family: emoji;
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: emoji;
 
 ```
 a{font-family:emoji}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: emoji; }
 ```

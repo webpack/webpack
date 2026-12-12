@@ -26,13 +26,19 @@ Stylesheet[0,42]
 
 ```
 @supports not (display:grid) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@supports not (display:grid){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @supports not (display:grid){a{color:red}}

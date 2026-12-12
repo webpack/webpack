@@ -31,14 +31,13 @@ Stylesheet[0,42]
 
 ```
 @layer x {
-a {
-b: c;
-}
-}@layer x {
-}@layer x {
-d {
-e: f;
-}
+  a {
+    b: c;
+  }
+}@layer x {}@layer x {
+  d {
+    e: f;
+  }
 }
 ```
 
@@ -46,4 +45,10 @@ e: f;
 
 ```
 @layer x{a{b:c}d{e:f}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer x{a{b:c}}@layer x{}@layer x{d{e:f}}
 ```

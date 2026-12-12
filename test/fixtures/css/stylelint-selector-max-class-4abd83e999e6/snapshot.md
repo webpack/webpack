@@ -26,7 +26,12 @@ Stylesheet[0,18]
 
 ```
 .ab {
-.cd > & {
+  .cd > & {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.ab { .cd > & {} }
 ```

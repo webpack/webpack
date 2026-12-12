@@ -21,11 +21,17 @@ Stylesheet[0,16]
 
 ```
 a {
-x: calc(1px/0);
+  x: calc(1px/0);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:calc(1px/0)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:calc(1px/0)}

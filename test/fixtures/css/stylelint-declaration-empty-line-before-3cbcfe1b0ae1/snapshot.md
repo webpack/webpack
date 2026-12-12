@@ -25,8 +25,8 @@ Stylesheet[0,35]
 
 ```
 a {
-@extends .class;
-top: 15px;
+  @extends .class;
+  top: 15px;
 }
 ```
 
@@ -34,4 +34,10 @@ top: 15px;
 
 ```
 a{@extends .class;top:15px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{\n @extends .class;\n\r\n top: 15px;}"
 ```

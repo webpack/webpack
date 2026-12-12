@@ -32,11 +32,15 @@ Program[0,92] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-it(function() {
-g(function() {
-return class extends(new.target || Object){};
-}());
-});
+it(
+  function() {
+    g(
+      function() {
+        return class extends(new.target || Object){};
+      }()
+    );
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -49,4 +53,10 @@ it(function(){g(function(){return class extends(new.target||Object){}}())});
 
 ```
 it(function(){g(function(){return class extends(new.target||Object){}}())});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+it(function () { g((function () { return class extends (new.target || Object) {}; })()); });
 ```

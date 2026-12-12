@@ -35,3 +35,9 @@ import "./a";
 ```
 const exports={};exports.a="./nope";import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const exports = {}; exports.a = "./nope"; import "./a";
+```

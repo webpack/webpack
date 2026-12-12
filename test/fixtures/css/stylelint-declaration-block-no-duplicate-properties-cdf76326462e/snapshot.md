@@ -32,8 +32,8 @@ Stylesheet[0,76]
 
 ```
 p {
-width: calc(100vw + 10vw);
-width: calc(100vw + 10vw);
+  width: calc(100vw + 10vw);
+  width: calc(100vw + 10vw);
 }
 ```
 
@@ -41,4 +41,10 @@ width: calc(100vw + 10vw);
 
 ```
 p{width:110vw}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: calc(100vw /* a comment */  + 10vw); width: calc(100vw + 10vw); }
 ```

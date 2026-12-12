@@ -22,3 +22,9 @@ error[14,14]:eof-in-qualified-rule
 Declaration[0,14]
 Ident[3,6]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p: foo (7 qux)
+```

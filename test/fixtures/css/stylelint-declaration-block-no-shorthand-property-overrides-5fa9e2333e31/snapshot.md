@@ -26,10 +26,10 @@ Stylesheet[0,80]
 
 ```
 a {
-@media (color) {
-background-repeat: no-repeat;
-background: url(lion.png);
-}
+  @media (color) {
+    background-repeat: no-repeat;
+    background: url(lion.png);
+  }
 }
 ```
 
@@ -37,4 +37,10 @@ background: url(lion.png);
 
 ```
 a{@media (color){background-repeat:no-repeat;background:url(lion.png)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @media (color) { background-repeat: no-repeat; background: url(lion.png); }}
 ```

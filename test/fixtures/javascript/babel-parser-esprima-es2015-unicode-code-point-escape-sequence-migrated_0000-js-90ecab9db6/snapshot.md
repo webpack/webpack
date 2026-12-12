@@ -17,3 +17,10 @@ Program[0,21] sourceType="module"
 ```
 "\\u{714E}\\u{8336}";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"\\u{714E}\\u{8336}"
+
+```

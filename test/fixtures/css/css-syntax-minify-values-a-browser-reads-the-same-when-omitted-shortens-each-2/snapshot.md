@@ -27,11 +27,17 @@ Stylesheet[0,47]
 
 ```
 a {
-background-position: 10%50%,calc(1px + 1%)50%;
+  background-position: 10%50%,calc(1px + 1%)50%;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background-position:10%50%,calc(1px + 1%)50%}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background-position:10%50%,calc(1px + 1%)50%}

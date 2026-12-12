@@ -21,9 +21,9 @@ Stylesheet[0,27]
 
 ```
 @media screen {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -46,6 +46,12 @@ AtRule(media)[0,27] Whitespace[6,7] /Whitespace Ident[7,13] /Ident /AtRule
 ```
 
 ## prints {"mode":"minify","recurseBlocks":false}: code
+
+```
+@media screen{a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media screen{a{color:red}}

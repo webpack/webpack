@@ -21,8 +21,8 @@ Stylesheet[0,30]
 
 ```
 a {
-color: VAR(--x);
-display: GRID;
+  color: VAR(--x);
+  display: GRID;
 }
 ```
 
@@ -30,4 +30,10 @@ display: GRID;
 
 ```
 a{color:VAR(--x);display:grid}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:VAR(--x);display:GRID}
 ```

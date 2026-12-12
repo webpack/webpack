@@ -80,23 +80,40 @@ Document[0,1304]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-  <path style="fill-rule:evenodd;stroke-linecap:butt;stroke-width:1.00;stroke:#000" d="m1,1z"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+  <path
+  style="fill-rule:evenodd;stroke-linecap:butt;stroke-width:1.00;stroke:#000"
+  d="m1,1z"
+/>
   <path style="fill-rule:nonzero;stroke-linecap:butt;stroke:#000" d="m1,1z"/>
   <g style="stroke:#f00;marker:none">
-    <path style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"/>
+    <path
+  style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"
+/>
     <path style="fill-rule:nonzero" d="m1,1z"/>
-    <g style="fill:#f0f;text-anchor:stop;fill-rule:evenodd;stroke-linecap:round;marker:url(#nirvana)">
-      <path style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"/>
+    <g
+  style="fill:#f0f;text-anchor:stop;fill-rule:evenodd;stroke-linecap:round;marker:url(#nirvana)"
+>
+      <path
+  style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"
+/>
       <path style="color:#000;fill-rule:nonzero;" d="m1,1z"/>
       <path d="m1,1z"/>
     </g>
-    <g style="fill:#f0f;text-anchor:stop;fill-rule:evenodd;stroke-linecap:round;marker:url(#nirvana)">
-      <path style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"/>
+    <g
+  style="fill:#f0f;text-anchor:stop;fill-rule:evenodd;stroke-linecap:round;marker:url(#nirvana)"
+>
+      <path
+  style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"
+/>
       <path style="color:#000;fill-rule:nonzero;" d="m1,1z"/>
     </g>
     <g style="text-anchor:stop;fill-rule:nonzero;marker:none;stroke-linecap:butt">
-      <path style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"/>
+      <path
+  style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"
+/>
       <path style="fill-rule:nonzero;" d="m1,1z"/>
       <path d="m1,1z"/>
     </g>
@@ -162,4 +179,33 @@ Document[0,1304]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="m1 1z" fill-rule="evenodd" stroke="#000"/><path d="m1 1z" stroke="#000"/><g style="stroke:#f00;marker:none"><path d="m1 1z" style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt"/><path d="m1 1z"/><g style="fill:#f0f;text-anchor:stop;fill-rule:evenodd;stroke-linecap:round;marker:url(#nirvana)"><path d="m1 1z" style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt"/><path d="m1 1z" fill-rule="nonzero" color="#000"/><path d="m1 1z"/></g><g style="fill:#f0f;text-anchor:stop;fill-rule:evenodd;stroke-linecap:round;marker:url(#nirvana)"><path d="m1 1z" style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt"/><path d="m1 1z" fill-rule="nonzero" color="#000"/></g><g style="text-anchor:stop;fill-rule:nonzero;marker:none;stroke-linecap:butt"><path d="m1 1z" style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt"/><path d="m1 1z" fill-rule="nonzero"/><path d="m1 1z"/></g></g></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <path style="fill-rule:evenodd;stroke-linecap:butt;stroke-width:1.00;stroke:#000" d="m1,1z"/>
+  <path style="fill-rule:nonzero;stroke-linecap:butt;stroke:#000" d="m1,1z"/>
+  <g style="stroke:#f00;marker:none">
+    <path style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"/>
+    <path style="fill-rule:nonzero" d="m1,1z"/>
+    <g style="fill:#f0f;text-anchor:stop;fill-rule:evenodd;stroke-linecap:round;marker:url(#nirvana)">
+      <path style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"/>
+      <path style="color:#000;fill-rule:nonzero;" d="m1,1z"/>
+      <path d="m1,1z"/>
+    </g>
+    <g style="fill:#f0f;text-anchor:stop;fill-rule:evenodd;stroke-linecap:round;marker:url(#nirvana)">
+      <path style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"/>
+      <path style="color:#000;fill-rule:nonzero;" d="m1,1z"/>
+    </g>
+    <g style="text-anchor:stop;fill-rule:nonzero;marker:none;stroke-linecap:butt">
+      <path style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"/>
+      <path style="fill-rule:nonzero;" d="m1,1z"/>
+      <path d="m1,1z"/>
+    </g>
+  </g>  
+</svg>
+
 ```

@@ -25,3 +25,9 @@ const x = 42;
 ```
 const x=42;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const x = 42
+```

@@ -42,11 +42,17 @@ Program[0,61] sourceType="module"
 
 ```
 var [a, , b = 1, ...c] = d;
-var {e, f: g, h = 2, ...i} = j;
+var { e, f: g, h = 2, ...i } = j;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 var[a,,b=1,...c]=d;var{e,f:g,h=2,...i}=j;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var [a, , b = 1, ...c] = d; var { e, f: g, h = 2, ...i } = j;
 ```

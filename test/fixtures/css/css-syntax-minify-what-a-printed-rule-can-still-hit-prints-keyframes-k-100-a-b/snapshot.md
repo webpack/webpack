@@ -21,9 +21,9 @@ Stylesheet[0,23]
 
 ```
 @keyframes k {
-100% {
-a: b;
-}
+  100% {
+    a: b;
+  }
 }
 ```
 
@@ -31,4 +31,10 @@ a: b;
 
 ```
 @keyframes k{to{a:b}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{100%{a:b}}
 ```

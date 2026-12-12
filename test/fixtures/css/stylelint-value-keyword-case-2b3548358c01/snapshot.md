@@ -23,7 +23,7 @@ Stylesheet[0,31]
 
 ```
 a {
-grid-column: AUTO / AUTO;
+  grid-column: AUTO / AUTO;
 }
 ```
 
@@ -31,4 +31,10 @@ grid-column: AUTO / AUTO;
 
 ```
 a{grid-column:AUTO/AUTO}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-column: AUTO / AUTO; }
 ```

@@ -23,7 +23,7 @@ Stylesheet[0,28]
 
 ```
 a {
---x: foo  #f00 bar(#f00);
+  --x: foo  #f00 bar(#f00);
 }
 ```
 
@@ -31,4 +31,10 @@ a {
 
 ```
 a{--x:foo #f00 bar(#f00)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x: foo  #f00 bar(#f00) }
 ```

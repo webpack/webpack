@@ -51,29 +51,29 @@ Stylesheet[0,94]
 
 ```
 .z {
-@layer x {
-a {
-b: c;
-}
-}
-@media p {
-.u\:b {
-r: url("/*");
-}
-q {
-s: url(\)/*);
-}
-@layer x {
-d {
-e: f;
-}
-}
-}
-@layer x {
-d {
-e: g;
-}
-}
+  @layer x {
+    a {
+      b: c;
+    }
+  }
+  @media p {
+    .u\:b {
+      r: url("/*");
+    }
+    q {
+      s: url(\)/*);
+    }
+    @layer x {
+      d {
+        e: f;
+      }
+    }
+  }
+  @layer x {
+    d {
+      e: g;
+    }
+  }
 }
 ```
 
@@ -81,4 +81,10 @@ e: g;
 
 ```
 .z{@layer x{a{b:c}}@media p{.u\:b{r:url(/*)}q{s:url(\)/*)}@layer x{d{e:f}}}@layer x{d{e:g}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.z{@layer x{a{b:c}}@media p{.u\:b{r:url("/*")}q{s:url(\)/*)}@layer x{d{e:f}}}@layer x{d{e:g}}}
 ```

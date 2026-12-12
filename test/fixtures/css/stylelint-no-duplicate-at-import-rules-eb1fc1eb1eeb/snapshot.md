@@ -39,3 +39,9 @@ Stylesheet[0,69]
 ```
 @import "a.css" supports(display:flex) tv;@import "a.css" layer tv;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import "a.css" supports(display: flex) tv; @import "a.css" layer tv;
+```

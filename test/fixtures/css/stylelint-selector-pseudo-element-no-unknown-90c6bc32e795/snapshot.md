@@ -19,6 +19,11 @@ Stylesheet[0,13]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::Before {
-}
+a::Before {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::Before { }
 ```

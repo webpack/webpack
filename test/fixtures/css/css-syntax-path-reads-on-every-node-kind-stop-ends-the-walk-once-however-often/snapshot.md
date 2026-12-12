@@ -24,10 +24,10 @@ Stylesheet[0,16]
 
 ```
 a {
-b: 1;
-c: 2;
+  b: 1;
+  c: 2;
 }d {
-e: 3;
+  e: 3;
 }
 ```
 
@@ -42,4 +42,10 @@ a{b:1;c:2}d{e:3}
 ```
 ["visitors","Declaration"]
 ["Declaration",["name",[],"b"],["stop",[]],["stop",[]]]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:1;c:2}d{e:3}
 ```

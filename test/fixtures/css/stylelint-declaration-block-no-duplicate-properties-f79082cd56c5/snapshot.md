@@ -31,8 +31,8 @@ Stylesheet[0,56]
 
 ```
 p {
-width: calc(10px + 2px);
-width: calc(10px + 2rem);
+  width: calc(10px + 2px);
+  width: calc(10px + 2rem);
 }
 ```
 
@@ -40,4 +40,10 @@ width: calc(10px + 2rem);
 
 ```
 p{width:12px;width:calc(10px + 2rem)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: calc(10px + 2px); width: calc(10px + 2rem); }
 ```

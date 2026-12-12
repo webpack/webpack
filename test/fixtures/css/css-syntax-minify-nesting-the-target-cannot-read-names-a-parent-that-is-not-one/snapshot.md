@@ -26,10 +26,10 @@ Stylesheet[0,30]
 
 ```
 a,b {
-color: red;
-& c {
-color: blue;
-}
+  color: red;
+  & c {
+    color: blue;
+  }
 }
 ```
 
@@ -43,4 +43,10 @@ a,b{color:red;& c{color:blue}}
 
 ```
 a,b{color:red}:is(a,b) c{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a,b{color:red;& c{color:blue}}
 ```

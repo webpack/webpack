@@ -33,7 +33,7 @@ Stylesheet[0,75]
 
 ```
 a {
-background: repeating-linear-gradient(red 0,red 10px,blue 10px,blue 20px);
+  background: repeating-linear-gradient(red 0,red 10px,blue 10px,blue 20px);
 }
 ```
 
@@ -41,4 +41,10 @@ background: repeating-linear-gradient(red 0,red 10px,blue 10px,blue 20px);
 
 ```
 a{background:repeating-linear-gradient(red 0 10px,blue 10px 20px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:repeating-linear-gradient(red 0,red 10px,blue 10px,blue 20px)}
 ```

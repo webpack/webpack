@@ -22,7 +22,7 @@ Stylesheet[0,14]
 
 ```
 a {
-p: max(4, 5);
+  p: max(4, 5);
 }
 ```
 
@@ -30,4 +30,10 @@ p: max(4, 5);
 
 ```
 a{p:5}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:max(4, 5)}
 ```

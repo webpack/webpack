@@ -29,7 +29,7 @@ Stylesheet[0,49]
 
 ```
 a {
-grid-column: 5 SOOMEGRIDAREA span / 2 span;
+  grid-column: 5 SOOMEGRIDAREA span / 2 span;
 }
 ```
 
@@ -37,4 +37,10 @@ grid-column: 5 SOOMEGRIDAREA span / 2 span;
 
 ```
 a{grid-column:5 SOOMEGRIDAREA span/2 span}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-column: 5 SOOMEGRIDAREA span / 2 span; }
 ```

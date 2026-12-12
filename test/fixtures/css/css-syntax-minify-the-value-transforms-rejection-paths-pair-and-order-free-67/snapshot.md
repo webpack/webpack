@@ -20,8 +20,8 @@ Stylesheet[0,34]
 
 ```
 a {
-overflow-x: auto;
-overflow-y: auto;
+  overflow-x: auto;
+  overflow-y: auto;
 }
 ```
 
@@ -35,4 +35,10 @@ a{overflow:auto}
 
 ```
 a{overflow:auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{overflow-x:auto;overflow-y:auto}
 ```

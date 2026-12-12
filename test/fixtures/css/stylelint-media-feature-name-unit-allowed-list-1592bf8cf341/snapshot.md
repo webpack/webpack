@@ -28,6 +28,5 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (30em <= width <= 50em) {
-}
+@media (30em <= width <= 50em) {}
 ```

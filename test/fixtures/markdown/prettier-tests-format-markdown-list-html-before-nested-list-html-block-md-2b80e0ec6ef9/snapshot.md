@@ -40,3 +40,19 @@ Root[0,41]
 
 - d
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- a
+
+  <div>
+
+  - b
+  - c
+
+  </div>
+
+- d
+
+```

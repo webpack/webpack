@@ -23,7 +23,7 @@ Stylesheet[0,20]
 
 ```
 a {
-color: lab(1% 0 0);
+  color: lab(1% 0 0);
 }
 ```
 
@@ -31,4 +31,10 @@ color: lab(1% 0 0);
 
 ```
 a{color:#040404}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:lab(1% 0 0)}
 ```

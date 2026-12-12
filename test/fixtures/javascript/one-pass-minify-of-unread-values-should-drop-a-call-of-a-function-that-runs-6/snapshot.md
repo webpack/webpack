@@ -31,3 +31,9 @@ Program[0,14] sourceType="module"
 ```
 (async()=>1)();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(async()=>1)()
+```

@@ -20,8 +20,8 @@ Stylesheet[0,46]
 
 ```
 a {
-overflow-wrap: anywhere;
-word-wrap: break-word;
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
 }
 ```
 
@@ -32,6 +32,12 @@ a{overflow-wrap:anywhere;word-wrap:break-word}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{overflow-wrap:anywhere;word-wrap:break-word}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{overflow-wrap:anywhere;word-wrap:break-word}

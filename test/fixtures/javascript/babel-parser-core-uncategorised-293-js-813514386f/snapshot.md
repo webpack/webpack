@@ -27,3 +27,9 @@ function hello(a, ...rest) {}
 ```
 function hello(a,...rest){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function hello(a, ...rest) { }
+```

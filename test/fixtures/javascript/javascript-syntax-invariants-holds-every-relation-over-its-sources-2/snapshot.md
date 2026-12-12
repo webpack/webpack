@@ -37,7 +37,7 @@ Program[0,58] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var x = {a: 1, b: [ 2, 3 ]};
+var x = { a: 1, b: [2, 3] };
 if (x.a) console.log(x.b);
 ```
 
@@ -45,4 +45,12 @@ if (x.a) console.log(x.b);
 
 ```
 var x={a:1,b:[2,3]};if(x.a)console.log(x.b);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = { a: 1, "b": [2, 3] };
+if (x.a) console.log(x.b);
+
 ```

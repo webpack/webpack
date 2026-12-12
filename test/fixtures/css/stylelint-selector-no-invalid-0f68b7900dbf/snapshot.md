@@ -23,6 +23,5 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-:dir(foo), :DIR(bar) {
-}
+:dir(foo), :DIR(bar) {}
 ```

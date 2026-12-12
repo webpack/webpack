@@ -28,11 +28,11 @@ Stylesheet[0,80]
 
 ```
 a {
-@supports (color:red) {
-color: red;
-}
-margin-inline-start: 1px;
-margin-inline-end: 2px;
+  @supports (color:red) {
+    color: red;
+  }
+  margin-inline-start: 1px;
+  margin-inline-end: 2px;
 }
 ```
 
@@ -40,4 +40,10 @@ margin-inline-end: 2px;
 
 ```
 a{@supports(color:red){color:red}margin-inline:1px 2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{@supports (color:red){color:red}margin-inline-start:1px;margin-inline-end:2px}
 ```

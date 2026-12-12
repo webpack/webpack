@@ -32,11 +32,17 @@ Stylesheet[0,40]
 
 ```
 a {
-color: hsl(from red calc(h + 1px) s l);
+  color: hsl(from red calc(h + 1px) s l);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:hsl(from red calc(h + 1px) s l)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:hsl(from red calc(h + 1px) s l)}

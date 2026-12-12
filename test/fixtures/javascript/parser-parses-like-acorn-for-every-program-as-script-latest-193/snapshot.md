@@ -23,8 +23,8 @@ Program[0,24] sourceType="module"
 
 ```
 class A {
-async;
-m() {}
+  async;
+  m() {}
 }
 ```
 
@@ -32,4 +32,11 @@ m() {}
 
 ```
 class A{async;m(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { async
+m() {} }
 ```

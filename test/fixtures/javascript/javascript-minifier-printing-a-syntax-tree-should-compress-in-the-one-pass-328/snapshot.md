@@ -34,10 +34,10 @@ Program[0,71] sourceType="module"
 
 ```
 function f() {
-function g(a, b) {
-return a;
-}
-return [ g(1, 2), g(3, 4) ];
+  function g(a, b) {
+    return a;
+  }
+  return [g(1, 2), g(3, 4)];
 }
 ```
 
@@ -51,4 +51,10 @@ function f(){function g(a,b){return a}return[g(1,2),g(3,4)]}
 
 ```
 function f(){return[1,3]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){function g(a,/*! keep */b){return a}return[g(1,2),g(3,4)]}
 ```

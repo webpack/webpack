@@ -19,3 +19,12 @@ Root[0,95]
 ```
 This brace {% doesn't   close  so these words    should not be   considered as *liquid node*
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+
+This brace {% doesn't   close  so these words    should not be   considered as *liquid node*
+
+```

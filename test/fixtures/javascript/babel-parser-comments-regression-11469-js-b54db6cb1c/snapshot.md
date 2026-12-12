@@ -35,13 +35,13 @@ Program[0,194] sourceType="module"
 
 ```
 class A {
-test() {}
+  test() {}
 }
 class B {
-test() {}
+  test() {}
 }
 class C {
-test() {}
+  test() {}
 }
 ```
 
@@ -49,4 +49,28 @@ test() {}
 
 ```
 class A{test(){}}class B{test(){}}class C{test(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  test() {
+    // this.member = 'value';
+  }
+
+  /* Trailing comment */
+}
+
+class B {
+  test() {
+    // this.member = 'value';
+  }
+}
+
+class C {
+  test() {}
+  // this.member = 'value';
+}
+
 ```

@@ -23,6 +23,5 @@ Stylesheet[0,35]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media not (resolution: -300dpi) {
-}
+@media not (resolution: -300dpi) {}
 ```

@@ -24,10 +24,10 @@ Program[0,85] sourceType="module"
 
 ```
 async function fn() {
-{
-await using i = 42;
-i;
-}
+  {
+    await using i = 42;
+    i;
+  }
 }
 ```
 
@@ -35,4 +35,17 @@ i;
 
 ```
 async function fn(){{await using i=42;i}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				async function fn() {
+					{
+						await using i = 42;
+						i;
+					}
+				}
+			
 ```

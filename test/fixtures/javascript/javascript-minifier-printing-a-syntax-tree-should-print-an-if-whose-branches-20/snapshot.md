@@ -30,7 +30,7 @@ Program[0,41] sourceType="module"
 
 ```
 function f(v) {
-if (v) ({}).a(); else ({}).a();
+  if (v) ({}).a(); else ({}).a();
 }
 ```
 
@@ -44,4 +44,10 @@ function f(v){if(v)({}).a();else({}).a()}
 
 ```
 function f(v){v?{}.a():{}.a()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(v){if(v)({}).a();else({}).a()}
 ```

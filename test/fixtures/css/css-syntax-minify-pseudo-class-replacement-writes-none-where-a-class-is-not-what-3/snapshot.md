@@ -23,7 +23,7 @@ Stylesheet[0,27]
 
 ```
 a:not(:hover(1)) {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,6 +34,12 @@ a:not(:hover(1)){color:red}
 ```
 
 ## prints {"mode":"minify","pseudoClasses":{"focus-visible":"focus-visible","hover":"hovered"}}: code
+
+```
+a:not(:hover(1)){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:not(:hover(1)){color:red}

@@ -25,8 +25,8 @@ Stylesheet[0,87]
 
 ```
 a {
-scrollbar-color: rebeccapurple green;
-scrollbar-color: rebeccapurple transparent;
+  scrollbar-color: rebeccapurple green;
+  scrollbar-color: rebeccapurple transparent;
 }
 ```
 
@@ -34,4 +34,10 @@ scrollbar-color: rebeccapurple transparent;
 
 ```
 a{scrollbar-color:#639 green;scrollbar-color:#639#0000}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { scrollbar-color: rebeccapurple green; scrollbar-color: rebeccapurple transparent; }
 ```

@@ -105,14 +105,14 @@ Program[0,212] sourceType="module"
 ```
 a = Boolean(b);
 f(Boolean(!b));
-x = {k: Boolean(b ? c > 0 : c < 0)};
-y = [ Boolean((b | +c) !== 0) ];
+x = { k: Boolean(b ? c > 0 : c < 0) };
+y = [Boolean((b | +c) !== 0)];
 function g() {
-return Boolean(b in c);
+  return Boolean(b in c);
 }
 var z = Boolean(b ? !0 : !1);
 Boolean(b ? 1 : !1);
-u = [ Boolean(c ? true : false), Boolean(delete b.c), Boolean(b > 1) ];
+u = [Boolean(c ? true : false), Boolean(delete b.c), Boolean(b > 1)];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -125,4 +125,10 @@ a=Boolean(b);f(Boolean(!b));x={k:Boolean(b?c>0:c<0)};y=[Boolean((b|+c)!==0)];fun
 
 ```
 a=!!b,f(!b),x={k:b?c>0:c<0},y=[!!(b|+c)];function g(){return b in c}var z=!!b;b,u=[!!c,delete b.c,b>1];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a=Boolean(b);f(Boolean(!b));x={k:Boolean(b?c>0:c<0)};y=[Boolean((b|+c)!==0)];function g(){return Boolean(b in c)}var z=Boolean(b?!0:!1);Boolean(b?1:!1);u=[Boolean(c?true:false),Boolean(delete b.c),Boolean((b>1))]
 ```

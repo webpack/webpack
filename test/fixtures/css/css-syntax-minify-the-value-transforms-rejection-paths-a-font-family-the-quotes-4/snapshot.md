@@ -19,11 +19,17 @@ Stylesheet[0,27]
 
 ```
 a {
-font-family: foo("Arial");
+  font-family: foo("Arial");
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-family:foo("Arial")}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-family:foo("Arial")}

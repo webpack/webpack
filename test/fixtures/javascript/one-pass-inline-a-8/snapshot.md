@@ -42,12 +42,14 @@ Program[0,83] sourceType="module"
 
 ```
 function f(x) {
-(function(a, b) {
-console.log(b);
-})(3, x);
+  (
+    function(a, b) {
+      console.log(b);
+    }
+  )(3, x);
 }
-f([ 1 ]);
-f([ 2 ]);
+f([1]);
+f([2]);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -60,4 +62,17 @@ function f(x){(function(a,b){console.log(b)})(3,x)}f([1]);f([2]);
 
 ```
 function f(x){console.log(x)}f([1]),f([2]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x) {
+	(function (a, b) {
+		console.log(b);
+	})(3, x);
+}
+f([1]);
+f([2]);
+
 ```

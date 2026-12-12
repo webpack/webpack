@@ -35,3 +35,9 @@ if(y)f();else g();
 ```
 y?f():g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(y)f();else g()
+```

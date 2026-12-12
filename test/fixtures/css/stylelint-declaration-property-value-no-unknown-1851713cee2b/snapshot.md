@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 a {
-text-box-edge: text ex;
+  text-box-edge: text ex;
 }
 ```
 
@@ -29,4 +29,10 @@ text-box-edge: text ex;
 
 ```
 a{text-box-edge:text ex}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-box-edge: text ex; }
 ```

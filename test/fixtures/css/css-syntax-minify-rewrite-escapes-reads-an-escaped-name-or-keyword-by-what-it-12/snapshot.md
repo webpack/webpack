@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 a {
-\2d -x: WHITE;
+  \2d -x: WHITE;
 }
 ```
 
@@ -32,4 +32,10 @@ a{--x:WHITE}
 
 ```
 a{--x:WHITE}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{\2d -x:WHITE}
 ```

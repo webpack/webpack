@@ -22,7 +22,7 @@ Stylesheet[0,39]
 
 ```
 a {
-column-rule: medium none currentcolor;
+  column-rule: medium none currentcolor;
 }
 ```
 
@@ -30,4 +30,10 @@ column-rule: medium none currentcolor;
 
 ```
 a{column-rule:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{column-rule:medium none currentcolor}
 ```

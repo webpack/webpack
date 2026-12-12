@@ -35,11 +35,10 @@ Stylesheet[0,64]
 
 ```
 [a="\""],::before,:slotted(a)#\  {
- {
-}
-* {
-border-style: solid ridge;
-}
+   {}
+  * {
+    border-style: solid ridge;
+  }
 }
 ```
 
@@ -47,4 +46,11 @@ border-style: solid ridge;
 
 ```
 :before,:slotted(a)#\ ,[a='"']{*{border-style:solid ridge}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[a="\""],::before,:slotted(a)#\ {{}*{border-style:solid ridge}}
+
 ```

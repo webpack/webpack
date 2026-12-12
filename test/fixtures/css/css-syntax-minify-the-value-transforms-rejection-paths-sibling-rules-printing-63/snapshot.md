@@ -29,11 +29,11 @@ Stylesheet[0,51]
 
 ```
 a {
-color: var(--e);
+  color: var(--e);
 }b {
-color: var(--e);
+  color: var(--e);
 }c {
-color: var(--e);
+  color: var(--e);
 }
 ```
 
@@ -41,4 +41,10 @@ color: var(--e);
 
 ```
 a,b,c{color:var(--e)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:var(--e)}b{color:var(--e)}c{color:var(--e)}
 ```

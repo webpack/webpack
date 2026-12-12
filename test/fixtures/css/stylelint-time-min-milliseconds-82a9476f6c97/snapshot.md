@@ -27,7 +27,7 @@ Stylesheet[0,52]
 
 ```
 a {
-transition: opacity var(--x) var(--y) ease-out;
+  transition: opacity var(--x) var(--y) ease-out;
 }
 ```
 
@@ -35,4 +35,10 @@ transition: opacity var(--x) var(--y) ease-out;
 
 ```
 a{transition:opacity var(--x)var(--y)ease-out}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: opacity var(--x) var(--y) ease-out }
 ```

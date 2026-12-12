@@ -33,13 +33,13 @@ Stylesheet[0,56]
 
 ```
 @layer a;@layer b {
-.x {
-color: red;
-}
+  .x {
+    color: red;
+  }
 }@layer a {
-.y {
-color: blue;
-}
+  .y {
+    color: blue;
+  }
 }
 ```
 
@@ -47,4 +47,10 @@ color: blue;
 
 ```
 @layer a{.y{color:blue}}@layer b{.x{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer a;@layer b{.x{color:red}}@layer a{.y{color:blue}}
 ```

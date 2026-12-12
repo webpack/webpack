@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 a {
-mask-position: left top;
+  mask-position: left top;
 }
 ```
 
@@ -28,4 +28,10 @@ mask-position: left top;
 
 ```
 a{mask-position:0%0%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{mask-position:left top}
 ```

@@ -29,7 +29,7 @@ Program[0,55] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {a, ...rest} = obj;
+const { a, ...rest } = obj;
 const [b, ...others] = arr;
 ```
 
@@ -37,4 +37,10 @@ const [b, ...others] = arr;
 
 ```
 const{a,...rest}=obj;const[b,...others]=arr;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const { a, ...rest } = obj; const [b, ...others] = arr;
 ```

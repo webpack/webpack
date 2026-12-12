@@ -21,7 +21,7 @@ Program[0,24] sourceType="module"
 
 ```
 class A {
-prototype() {}
+  prototype() {}
 }
 ```
 
@@ -29,4 +29,11 @@ prototype() {}
 
 ```
 class A{prototype(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {prototype(){}}
+
 ```

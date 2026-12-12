@@ -20,12 +20,18 @@ Stylesheet[0,24]
 
 ```
 a {
---l: 1 !important;
---l: 2;
+  --l: 1 !important;
+  --l: 2;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--l:1!important;--l:2}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--l:1!important;--l:2}

@@ -20,7 +20,7 @@ Stylesheet[0,35]
 
 ```
 a {
--webkit-transition: visibility 0s;
+  -webkit-transition: visibility 0s;
 }
 ```
 
@@ -28,4 +28,10 @@ a {
 
 ```
 a{-webkit-transition:visibility}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-transition:visibility 0s}
 ```

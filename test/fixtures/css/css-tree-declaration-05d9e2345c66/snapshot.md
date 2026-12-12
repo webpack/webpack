@@ -19,11 +19,17 @@ Stylesheet[0,15]
 
 ```
 a {
-property: !ie;
+  property: !ie;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{property:!ie}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{property:!ie}

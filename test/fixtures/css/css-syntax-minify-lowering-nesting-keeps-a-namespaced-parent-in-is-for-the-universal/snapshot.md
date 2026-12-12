@@ -68,21 +68,21 @@ Stylesheet[0,162]
 
 ```
 @namespace url("urn:html");@namespace s url("urn:svg");s|a {
-*& {
-color: red;
-}
+  *& {
+    color: red;
+  }
 }*|a {
-&* {
-color: red;
-}
+  &* {
+    color: red;
+  }
 }|a {
-.b *& {
-color: red;
-}
+  .b *& {
+    color: red;
+  }
 }a {
-*& {
-color: blue;
-}
+  *& {
+    color: blue;
+  }
 }
 ```
 
@@ -96,4 +96,16 @@ color: blue;
 
 ```
 @namespace url(urn:html);@namespace s url(urn:svg);s|a{}:is(s|a){color:red}:is(*|a){color:red}.b :is(|a){color:red}a{color:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@namespace url("urn:html");
+@namespace s url("urn:svg");
+s|a { *& { color: red } }
+*|a { &* { color: red } }
+|a { .b *& { color: red } }
+a { *& { color: blue } }
+
 ```

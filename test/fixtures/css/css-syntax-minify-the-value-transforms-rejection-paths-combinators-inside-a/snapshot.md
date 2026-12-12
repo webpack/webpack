@@ -19,7 +19,7 @@ Stylesheet[0,16]
 
 ```
 a {
-width: calc();
+  width: calc();
 }
 ```
 
@@ -27,4 +27,10 @@ width: calc();
 
 ```
 a{width:calc()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:calc( )}
 ```

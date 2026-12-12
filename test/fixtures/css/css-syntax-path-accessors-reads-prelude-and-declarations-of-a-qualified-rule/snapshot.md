@@ -20,7 +20,7 @@ Stylesheet[0,17]
 
 ```
 .b {
-margin: 0;
+  margin: 0;
 }
 ```
 
@@ -34,4 +34,10 @@ margin: 0;
 
 ```
 QualifiedRule[0,17] childCount=3 fieldCount:declarations=1 fieldCount:rules=0
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.b { margin: 0; }
 ```

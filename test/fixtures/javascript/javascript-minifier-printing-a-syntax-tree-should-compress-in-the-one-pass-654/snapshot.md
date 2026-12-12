@@ -50,9 +50,9 @@ Program[0,100] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ Array.of("a", "b"), Array.of(), Array.of(...a, 1), Array?.of(1) ];
+x = [Array.of("a", "b"), Array.of(), Array.of(...a, 1), Array?.of(1)];
 function f(Array) {
-return Array.of(1);
+  return Array.of(1);
 }
 ```
 
@@ -66,4 +66,10 @@ x=[Array.of("a","b"),Array.of(),Array.of(...a,1),Array?.of(1)];function f(Array)
 
 ```
 x=[["a","b"],[],[...a,1],Array?.of(1)];function f(r){return r.of(1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[Array.of("a","b"),Array.of(),Array.of(...a,1),Array?.of(1)];function f(Array){return Array.of(1)}
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,25]
 
 ```
 asd\30 \a -asd {
-color: red;
+  color: red;
 }
 ```
 
@@ -26,4 +26,10 @@ color: red;
 
 ```
 asd0\a-asd{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+asd\30 \a -asd{color:red}
 ```

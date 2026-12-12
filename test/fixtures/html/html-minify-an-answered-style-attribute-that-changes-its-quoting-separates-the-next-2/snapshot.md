@@ -7,7 +7,7 @@ attr[3,10|12,20|11,12|20,21]" warning[22,23]:unexpected-solidus-in-tag attr[22,2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,39]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

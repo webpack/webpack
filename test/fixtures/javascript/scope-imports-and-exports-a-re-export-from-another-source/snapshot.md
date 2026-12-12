@@ -26,3 +26,9 @@ export { x } from "mod";
 ```
 export{x}from"mod";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { x } from 'mod';
+```

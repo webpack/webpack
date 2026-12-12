@@ -30,9 +30,9 @@ Stylesheet[0,59]
 
 ```
 @container card (width>=400px) {
-.a {
-column-rule: medium none;
-}
+  .a {
+    column-rule: medium none;
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ column-rule: medium none;
 
 ```
 @container card (width>=400px){.a{column-rule:none}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@container card (width>=400px){.a{column-rule:medium none}}
 ```

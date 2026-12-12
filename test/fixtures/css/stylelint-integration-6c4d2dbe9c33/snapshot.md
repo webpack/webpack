@@ -19,6 +19,12 @@ Stylesheet[53,61]
 ## prints {"mode":"beautify"}: code
 
 ```
-a, a {
-}
+a, a {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-line declaration-no-important */
+a, a {}
 ```

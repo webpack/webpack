@@ -7,7 +7,7 @@ attr[3,7|8,19] open[0,20|1,2] end=20
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,20]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[0,20]:expected-doctype-but-got-start-tag warning[20,20]:expected-closing
 
 ```
 <a href=foo&bar></a>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<a href=foo&amp;bar>
 ```

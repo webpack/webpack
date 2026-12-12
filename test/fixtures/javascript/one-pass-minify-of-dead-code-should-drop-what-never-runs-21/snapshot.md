@@ -35,11 +35,11 @@ Program[0,61] sourceType="module"
 
 ```
 for (x in y) {
-if (a = 1) {
-b = 2;
-continue;
-}
-c = 3, d();
+  if (a = 1) {
+    b = 2;
+    continue;
+  }
+  c = 3, d();
 }
 ```
 
@@ -53,4 +53,11 @@ for(x in y){if(a=1){b=2;continue}c=3,d()}
 
 ```
 for(x in y)(a=1)?b=2:(c=3,d());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for (x in y) { if (a = 1) { b = 2; continue; } c = 3, d(); }
+
 ```

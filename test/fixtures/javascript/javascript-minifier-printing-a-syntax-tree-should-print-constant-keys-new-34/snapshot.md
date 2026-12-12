@@ -21,9 +21,11 @@ Program[0,17] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-eval(x);
-})();
+(
+  () => {
+    eval(x);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -36,4 +38,10 @@ eval(x);
 
 ```
 (()=>{eval(x)})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{eval(x)})()
 ```

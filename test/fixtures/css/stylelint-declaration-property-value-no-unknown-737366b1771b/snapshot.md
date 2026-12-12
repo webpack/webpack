@@ -30,7 +30,7 @@ Stylesheet[0,47]
 
 ```
 a {
-font-size: clamp(1rem, 1vw + 1rem, 3rem);
+  font-size: clamp(1rem, 1vw + 1rem, 3rem);
 }
 ```
 
@@ -38,4 +38,10 @@ font-size: clamp(1rem, 1vw + 1rem, 3rem);
 
 ```
 a{font-size:clamp(1rem,1vw + 1rem,3rem)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: clamp(1rem, 1vw + 1rem, 3rem); }
 ```

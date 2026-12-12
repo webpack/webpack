@@ -18,7 +18,7 @@ Program[0,64] sourceType="module"
 
 ```
 function a() {
-debugger;
+  debugger;
 }
 ```
 
@@ -26,4 +26,15 @@ debugger;
 
 ```
 function a(){debugger}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {
+    /* before */
+    debugger;
+    /* after */
+}
+
 ```

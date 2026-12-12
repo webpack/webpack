@@ -21,11 +21,17 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {get false() {}};
+x = { get false() {} };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x={get false(){}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { get false() {} }
 ```

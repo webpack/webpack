@@ -25,11 +25,11 @@ Program[0,42] sourceType="module"
 
 ```
 function f() {
-for (;;) {
-break;
-var x;
-}
-return x;
+  for (;;) {
+    break;
+    var x;
+  }
+  return x;
 }
 ```
 
@@ -43,4 +43,10 @@ function f(){for(;;){break;var x}return x}
 
 ```
 function f(){for(;;){break;var r}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){for(;;){break;var x}return x}
 ```

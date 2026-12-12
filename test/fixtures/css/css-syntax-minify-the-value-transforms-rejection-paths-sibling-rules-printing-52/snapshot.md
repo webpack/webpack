@@ -36,19 +36,19 @@ Stylesheet[0,46]
 
 ```
 @media x {
-a {
-t: 0;
-}
-b {
-c: d;
-}
+  a {
+    t: 0;
+  }
+  b {
+    c: d;
+  }
 }@media x {
-i {
-c: d;
-}
-j {
-t: 1px;
-}
+  i {
+    c: d;
+  }
+  j {
+    t: 1px;
+  }
 }
 ```
 
@@ -56,4 +56,10 @@ t: 1px;
 
 ```
 @media x{a{t:0}b,i{c:d}j{t:1px}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media x{a{t:0}b{c:d}}@media x{i{c:d}j{t:1px}}
 ```

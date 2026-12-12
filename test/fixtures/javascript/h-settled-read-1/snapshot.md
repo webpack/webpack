@@ -73,28 +73,28 @@ Program[0,276] sourceType="module"
 class S {}
 S;
 function f() {
-let x = g();
-x;
-h(x);
+  let x = g();
+  x;
+  h(x);
 }
 function k() {
-y;
-let y = 1;
+  y;
+  let y = 1;
 }
 function m(a) {
-switch (a) {
-case 1:
-let z = g();
-break;
-case 2:
-z;
-}
+  switch (a) {
+    case 1:
+    let z = g();
+    break;
+    case 2:
+    z;
+  }
 }
 function n() {
-for (;;) {
-w;
-let w = 1;
-}
+  for (;;) {
+    w;
+    let w = 1;
+  }
 }
 ```
 
@@ -108,4 +108,17 @@ class S{}S;function f(){let x=g();x;h(x)}function k(){y;let y=1}function m(a){sw
 
 ```
 class S{}function f(){let x=g();h(x)}function k(){y;let y=1}function m(a){switch(a){case 1:let z=g();break;case 2:z}}function n(){for(;;){w;let w=1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class S {}
+S;
+function f() { let x = g(); x; h(x); }
+// Read before its declaration, or where a case may skip it, a name throws.
+function k() { y; let y = 1; }
+function m(a) { switch (a) { case 1: let z = g(); break; case 2: z; } }
+function n() { for (;;) { w; let w = 1; } }
+
 ```

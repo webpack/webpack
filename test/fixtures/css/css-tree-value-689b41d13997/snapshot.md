@@ -21,7 +21,7 @@ Stylesheet[0,46]
 
 ```
 a {
-p: test(x,y);
+  p: test(x,y);
 }
 ```
 
@@ -29,4 +29,10 @@ p: test(x,y);
 
 ```
 a{p:test(x,y)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:test(/*test*/x/*test*/,/*test*/y/*test*/)}
 ```

@@ -21,11 +21,17 @@ Program[0,38] sourceType="module"
 
 ```
 async function f() {
-for await (a of b) ;
+  for await (a of b) ;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+async function f(){for await(a of b);}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 async function f(){for await(a of b);}

@@ -18,11 +18,17 @@ Program[0,18] sourceType="module"
 
 ```
 switch (a) {
-case 1:
+  case 1:
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+switch(a){case 1:}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 switch(a){case 1:}

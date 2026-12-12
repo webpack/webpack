@@ -37,15 +37,15 @@ Stylesheet[0,76]
 
 ```
 @media all {
-a {
-transition: top .2s;
-}
-b {
-x: 1;
-}
-a {
-transition: top .2s,-webkit-top .2s;
-}
+  a {
+    transition: top .2s;
+  }
+  b {
+    x: 1;
+  }
+  a {
+    transition: top .2s,-webkit-top .2s;
+  }
 }
 ```
 
@@ -53,4 +53,10 @@ transition: top .2s,-webkit-top .2s;
 
 ```
 @media all{b{x:1}a{transition:top.2s,-webkit-top.2s}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{a{transition:top .2s}b{x:1}a{transition:top .2s,-webkit-top .2s}}
 ```

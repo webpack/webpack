@@ -19,7 +19,7 @@ Stylesheet[0,52]
 
 ```
 a {
---custom-prop2: value;
+  --custom-prop2: value;
 }
 ```
 
@@ -27,4 +27,13 @@ a {
 
 ```
 a{--custom-prop2:value}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+ /* I am a comment */ 
+
+ --custom-prop2: value;}
 ```

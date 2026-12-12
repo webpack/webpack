@@ -36,15 +36,15 @@ Stylesheet[0,69]
 
 ```
 .a {
-color: red;
+  color: red;
 }.b {
-color: blue;
+  color: blue;
 }@keyframes k {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }.c {
-color: red;
+  color: red;
 }
 ```
 
@@ -58,4 +58,10 @@ color: red;
 
 ```
 .a{color:red}.b{color:blue}@keyframes k{0%{opacity:0}}.c{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red}.b{color:blue}@keyframes k{from{opacity:0}}.c{color:red}
 ```

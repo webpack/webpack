@@ -19,7 +19,7 @@ Stylesheet[0,17]
 
 ```
 a {
-font: baz-7;
+  font: baz-7;
 }
 ```
 
@@ -27,4 +27,10 @@ font: baz-7;
 
 ```
 a{font:baz-7}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: baz-7 }
 ```

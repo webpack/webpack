@@ -23,7 +23,7 @@ Stylesheet[0,29]
 
 ```
 a {
-color: rgb(white, .5);
+  color: rgb(white, .5);
 }
 ```
 
@@ -31,4 +31,11 @@ color: rgb(white, .5);
 
 ```
 a{color:rgb(#fff,.5)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgb(white, .5); }
+
 ```

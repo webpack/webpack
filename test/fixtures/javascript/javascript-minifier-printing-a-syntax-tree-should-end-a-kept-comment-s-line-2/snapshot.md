@@ -37,3 +37,9 @@ f();
  b */
 g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"f(); /*! a\r\n b */\r\ng();"
+```

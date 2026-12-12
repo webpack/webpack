@@ -27,9 +27,9 @@ Stylesheet[0,44]
 
 ```
 .a::-ms-clear {
-display: none;
+  display: none;
 }.b {
-display: none;
+  display: none;
 }
 ```
 
@@ -42,5 +42,12 @@ display: none;
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"],"vendorPrefixes":false}}: code
 
 ```
+.b{display:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a::-ms-clear{display:none}
 .b{display:none}
 ```

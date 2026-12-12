@@ -19,7 +19,7 @@ Stylesheet[0,21]
 
 ```
 a {
-text-wrap: foo;
+  text-wrap: foo;
 }
 ```
 
@@ -27,4 +27,10 @@ text-wrap: foo;
 
 ```
 a{text-wrap:foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-wrap: foo; }
 ```

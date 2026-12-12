@@ -84,3 +84,9 @@ x=null??y;(null??f)();(null??x.y)();(1&&f)();(0||x.y)``;(null??eval)("x");typeof
 ```
 x=y,f(),(0,x.y)(),f(),(0,x.y)``,(0,eval)("x"),q,g``;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=null??y;(null??f)();(null??x.y)();(1&&f)();(0||x.y)``;(null??eval)("x");typeof(null??q);(0||g)``
+```

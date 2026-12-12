@@ -28,10 +28,10 @@ error[26,26]:eof-in-qualified-rule
 
 ```
 a {
-x: 1;
+  x: 1;
 }a {
-x: 2;
-&:h(over{y:z}});
+  x: 2;
+  &:h(over{y:z}});
 }
 ```
 
@@ -39,4 +39,10 @@ x: 2;
 
 ```
 a{x:2;&:h(over{y:z}})}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:1}a{x:2;&:h(over{y:z}}
 ```

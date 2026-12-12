@@ -124,15 +124,18 @@ f(), (a(), b) ? c : d;
 x = (a(), b) ? c : d;
 (a(), b = g()) ? c() : d();
 (a(), b ? e : f) ? c() : d();
-(function() {
-g();
-}(), b) ? c() : d();
+(
+  function() {
+    g();
+  }(),
+  b
+) ? c() : d();
 function g() {
-return (a(), b) ? c : d;
+  return (a(), b) ? c : d;
 }
 if ((a(), b) ? c : d) g();
 function k(n) {
-return (n = x(), n) ? n++ : u();
+  return (n = x(), n) ? n++ : u();
 }
 ```
 
@@ -146,4 +149,23 @@ return (n = x(), n) ? n++ : u();
 
 ```
 a,b?c:d,f(),a(),b?c:d,x=(a(),b)?c:d,(a(),b=g())?c():d(),(a(),b?e:f)?c():d(),g(),b?c():d();function g(){return a(),b?c:d}if(a(),b?c:d)g();function k(n){return(n=x())?n++:u()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(a, b) ? c : d;
+f(), (a(), b) ? c : d;
+x = (a(), b) ? c : d;
+(a(), b = g()) ? c() : d();
+(a(), b ? e : f) ? c() : d();
+(function () { g(); }(), b) ? c() : d();
+function g() {
+	return (a(), b) ? c : d;
+}
+if ((a(), b) ? c : d) g();
+function k(n) {
+	return (n = x(), n) ? n++ : u();
+}
+
 ```

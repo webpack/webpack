@@ -20,11 +20,17 @@ Stylesheet[0,17]
 
 ```
 a {
-flex: var(--a)1;
+  flex: var(--a)1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{flex:var(--a)1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{flex:var(--a)1}

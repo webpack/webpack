@@ -96,37 +96,37 @@ Program[0,225] sourceType="module"
 
 ```
 function x() {
-console.log("x");
+  console.log("x");
 }
 function y() {
-console.log("y");
+  console.log("y");
 }
 function f(a) {
-O: {
-x();
-switch (1) {
-case 1:
-x();
-if (a) break O;
-y();
-}
-}
-try {
-switch (1) {
-case 1:
-x();
-if (a) return;
-y();
-}
-} finally {}
-if (a) {
-switch (1) {
-case 1:
-x();
-if (a) return;
-y();
-}
-}
+  O: {
+    x();
+    switch (1) {
+      case 1:
+      x();
+      if (a) break O;
+      y();
+    }
+  }
+  try {
+    switch (1) {
+      case 1:
+      x();
+      if (a) return;
+      y();
+    }
+  } finally {}
+  if (a) {
+    switch (1) {
+      case 1:
+      x();
+      if (a) return;
+      y();
+    }
+  }
 }
 f(0);
 f(1);
@@ -142,4 +142,10 @@ function x(){console.log("x")}function y(){console.log("y")}function f(a){O:{x()
 
 ```
 function x(){console.log("x")}function y(){console.log("y")}function f(c){x(),x();c||y();x();if(c)return;y();if(c){x();if(c)return;y()}}f(0),f(1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function x(){console.log("x")}function y(){console.log("y")}function f(a){O:{x();switch(1){case 1:x();if(a)break O;y()}}try{switch(1){case 1:x();if(a)return;y()}}finally{}if(a){switch(1){case 1:x();if(a)return;y()}}}f(0);f(1)
 ```

@@ -7,7 +7,7 @@ attr[8,12|14,20|13,14|20,21]" open[0,22|1,7] text[22,36] close[36,45|38,44] text
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,1201]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -122,7 +122,7 @@ warning[0,22]:expected-doctype-but-got-start-tag
 <button type="submit" disabled="hahah">This is valid. This will be disabled.</button>
 <input type="checkbox" checked disabled name="cheese">
 <input type="checkbox" checked="checked" disabled="disabled" name="cheese">
-<input type='checkbox' checked="" disabled="" name=cheese >
+<input type='checkbox' checked="" disabled="" name=cheese>
 <div lang=""></div>
 
 ```
@@ -147,5 +147,28 @@ warning[0,22]:expected-doctype-but-got-start-tag
 <input type=checkbox checked disabled name=cheese>
 <input type=checkbox checked disabled name=cheese>
 <div lang></div>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<button type="submit">This is valid.</button>
+<button type="submit" disabled>This is valid.</button>
+<button type="submit" disabled="">This is valid.</button>
+<button type="submit" disabled="disabled">This is valid.</button>
+<button type="submit" disabled=true>This is valid. This will be disabled.</button>
+<button type="submit" disabled='true'>This is valid. This will be disabled.</button>
+<button type="submit" disabled="true">This is valid. This will be disabled.</button>
+<button type="submit" disabled=false>This is valid. This will be disabled.</button>
+<button type="submit" disabled="false">This is valid. This will be disabled.</button>
+<button type="submit" disabled='false'>This is valid. This will be disabled.</button>
+<button type="submit" disabled=hahah>This is valid. This will be disabled.</button>
+<button type="submit" disabled='hahah'>This is valid. This will be disabled.</button>
+<button type="submit" disabled="hahah">This is valid. This will be disabled.</button>
+<input type="checkbox" checked disabled name="cheese">
+<input type="checkbox" checked="checked" disabled="disabled" name="cheese">
+<input type='checkbox' checked="" disabled="" name=cheese >
+<div lang=""></div>
 
 ```

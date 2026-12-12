@@ -30,7 +30,7 @@ Program[0,33] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f({...{a: 1, ...b}}, [ ...[ 1, ...c ] ]);
+f({ ...{ a: 1, ...b } }, [...[1, ...c]]);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -43,4 +43,10 @@ f({...{a:1,...b}},[...[1,...c]]);
 
 ```
 f({a:1,...b},[1,...c]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+f({...{a:1,...b}}, [...[1,...c]])
 ```

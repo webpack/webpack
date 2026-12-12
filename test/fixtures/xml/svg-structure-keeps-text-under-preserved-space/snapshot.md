@@ -37,3 +37,13 @@ Document[0,148]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve"><g><rect fill="#000" width="1" height="1"/></g><text>  two  spaces  </text></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve">
+	<g><rect fill="#000" width="1" height="1"/></g>
+	<text>  two  spaces  </text>
+</svg>
+
+```

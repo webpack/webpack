@@ -26,11 +26,11 @@ Stylesheet[0,18]
 
 ```
 a {
-b: c;
+  b: c;
 }a {
-b: 1;
+  b: 1;
 }a {
-b: c;
+  b: c;
 }
 ```
 
@@ -44,4 +44,10 @@ a{b:1}a{b:c}
 
 ```
 a{b:1}a{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}a{b:1}a{b:c}
 ```

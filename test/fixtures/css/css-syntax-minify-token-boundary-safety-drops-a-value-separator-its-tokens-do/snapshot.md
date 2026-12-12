@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-padding: .35em .75em;
+  padding: .35em .75em;
 }
 ```
 
@@ -28,4 +28,10 @@ padding: .35em .75em;
 
 ```
 a{padding:.35em.75em}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{padding:.35em .75em}
 ```

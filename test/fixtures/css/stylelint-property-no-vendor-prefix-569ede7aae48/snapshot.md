@@ -21,8 +21,8 @@ Stylesheet[0,43]
 
 ```
 a {
-color: pink;
---webkit-transform: 1px;
+  color: pink;
+  --webkit-transform: 1px;
 }
 ```
 
@@ -30,4 +30,10 @@ color: pink;
 
 ```
 a{color:pink;--webkit-transform:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: pink; --webkit-transform: 1px; }
 ```

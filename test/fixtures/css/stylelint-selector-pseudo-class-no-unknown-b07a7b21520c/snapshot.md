@@ -26,6 +26,11 @@ Stylesheet[0,35]
 ## prints {"mode":"beautify"}: code
 
 ```
-p:has(img):not(:has(:not(img))) {
-}
+p:has(img):not(:has(:not(img))) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p:has(img):not(:has(:not(img))) { }
 ```

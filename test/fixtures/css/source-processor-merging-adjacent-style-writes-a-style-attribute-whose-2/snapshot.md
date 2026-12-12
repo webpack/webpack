@@ -9,3 +9,9 @@ comment[0,7|2,5|0,2]/* end=7
 ```
 Stylesheet[7,7]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* c */
+```

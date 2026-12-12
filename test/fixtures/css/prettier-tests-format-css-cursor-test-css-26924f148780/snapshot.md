@@ -20,7 +20,7 @@ Stylesheet[0,52]
 
 ```
 .blah {
-background-color: white;
+  background-color: white;
 }
 ```
 
@@ -28,4 +28,14 @@ background-color: white;
 
 ```
 .blah{background-color:#fff}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.blah {
+  /* hloow  */
+  background-color: white;
+}
+
 ```

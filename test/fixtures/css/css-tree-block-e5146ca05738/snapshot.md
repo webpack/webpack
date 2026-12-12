@@ -18,7 +18,7 @@ Stylesheet[0,16]
 
 ```
 a {
-prop: value;
+  prop: value;
 }
 ```
 
@@ -26,4 +26,10 @@ prop: value;
 
 ```
 a{prop:value}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{;prop:value;;}
 ```

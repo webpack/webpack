@@ -71,18 +71,22 @@ Program[0,272] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-function assign(target, key, value) {
-target[key] = value;
-}
-function copy(target, source, keys) {
-keys.forEach(function(key) {
-assign(target, key, source[key]);
-});
-return target;
-}
-console.log(copy({}, {a: 1, b: 2}, [ "a", "b" ]));
-})();
+(
+  function() {
+    function assign(target, key, value) {
+      target[key] = value;
+    }
+    function copy(target, source, keys) {
+      keys.forEach(
+        function(key) {
+          assign(target, key, source[key]);
+        }
+      );
+      return target;
+    }
+    console.log(copy({}, { a: 1, b: 2 }, ["a", "b"]));
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -95,4 +99,22 @@ console.log(copy({}, {a: 1, b: 2}, [ "a", "b" ]));
 
 ```
 console.log(function(target,source){return["a","b"].forEach(function(key){target[key]=source[key]}),target}({},{a:1,b:2}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	function assign(target, key, value) {
+		target[key] = value;
+	}
+	function copy(target, source, keys) {
+		keys.forEach(function (key) {
+			assign(target, key, source[key]);
+		});
+		return target;
+	}
+	console.log(copy({}, { a: 1, b: 2 }, ["a", "b"]));
+})();
+
 ```

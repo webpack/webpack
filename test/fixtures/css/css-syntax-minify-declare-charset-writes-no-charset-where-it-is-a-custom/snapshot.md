@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 a {
---x: "\1F600";
+  --x: "\1F600";
 }
 ```
 
@@ -29,6 +29,12 @@ a{--x:"\1F600"}
 ```
 
 ## prints {"mode":"minify","declareCharset":true}: code
+
+```
+a{--x:"\1F600"}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:"\1F600"}

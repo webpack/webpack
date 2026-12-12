@@ -30,11 +30,11 @@ warning[10,11]:newline-in-string
 
 ```
 a {
---x: "abc
+  --x: "abc
 ;
-color: red;
+  color: red;
 }b {
-c: d;
+  c: d;
 }
 ```
 
@@ -43,4 +43,12 @@ c: d;
 ```
 a{--x:"abc
 ;color:red}b{c:d}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:"abc
+;color:red}b{c:d}
+
 ```

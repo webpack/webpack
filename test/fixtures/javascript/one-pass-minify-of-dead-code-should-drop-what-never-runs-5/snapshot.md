@@ -22,7 +22,7 @@ Program[0,29] sourceType="module"
 
 ```
 L1: while (x()) {
-break L1;
+  break L1;
 }
 ```
 
@@ -36,4 +36,11 @@ L1:while(x()){break L1}
 
 ```
 x();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+L1: while (x()) { break L1 }
+
 ```

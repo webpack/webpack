@@ -30,10 +30,10 @@ Program[0,45] sourceType="module"
 
 ```
 function s(w, y) {
-switch (w(), y()) {
-case 13:
-y();
-}
+  switch (w(), y()) {
+    case 13:
+    y();
+  }
 }
 ```
 
@@ -47,4 +47,10 @@ function s(w,y){switch(w(),y()){case 13:y()}}
 
 ```
 function s(c,s){c(),s()===13&&s()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function s(w,y){switch(w(),y()){case 13:y()}}
 ```

@@ -19,11 +19,17 @@ Stylesheet[0,13]
 
 ```
 a {
-x: asin(.5);
+  x: asin(.5);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:asin(.5)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:asin(.5)}

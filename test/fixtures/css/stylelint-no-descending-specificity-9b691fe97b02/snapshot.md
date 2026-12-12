@@ -44,19 +44,19 @@ Stylesheet[0,95]
 
 ```
 a {
-i {
-color: red;
-&:hover {
-color: red;
-}
-}
+  i {
+    color: red;
+    &:hover {
+      color: red;
+    }
+  }
 }b {
-i {
-color: red;
-&:hover {
-color: red;
-}
-}
+  i {
+    color: red;
+    &:hover {
+      color: red;
+    }
+  }
 }
 ```
 
@@ -64,4 +64,10 @@ color: red;
 
 ```
 a{i{color:red;&:hover{color:red}}}b{i{color:red;&:hover{color:red}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { i { color: red; &:hover { color: red; } } } b { i { color: red; &:hover { color: red; } } }
 ```

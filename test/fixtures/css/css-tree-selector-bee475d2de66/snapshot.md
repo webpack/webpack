@@ -26,11 +26,17 @@ Stylesheet[0,20]
 
 ```
 a b+c>d~e {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a b+c>d~e{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a b+c>d~e{color:red}

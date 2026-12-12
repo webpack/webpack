@@ -9,7 +9,9 @@ enter:paragraph[0,6] enter:chunk-text[0,5] enter:data[0,5] exit:data[0,5] exit:c
 ```
 Root[0,6]
   children: Paragraph[0,6]
-    children: Text[0,5] value="$$\n$$"
+    children[0]: Text[0,2] value="$$"
+    children[1]: Text[2,3] value="\n"
+    children[2]: Text[3,5] value="$$"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -17,4 +19,12 @@ Root[0,6]
 ```
 $$
 $$
+```
+
+## prints {"mode":"copy"}: code
+
+```
+$$
+$$
+
 ```

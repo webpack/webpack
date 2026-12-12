@@ -19,7 +19,7 @@ Stylesheet[0,31]
 
 ```
 a {
-font-family: custom-font;
+  font-family: custom-font;
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: custom-font;
 
 ```
 a{font-family:custom-font}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: custom-font; }
 ```

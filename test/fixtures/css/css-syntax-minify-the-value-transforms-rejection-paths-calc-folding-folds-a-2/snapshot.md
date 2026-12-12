@@ -21,11 +21,17 @@ Stylesheet[0,24]
 
 ```
 a {
-line-height: calc(4/3);
+  line-height: calc(4/3);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{line-height:calc(4/3)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{line-height:calc(4/3)}

@@ -36,10 +36,10 @@ Program[0,59] sourceType="module"
 
 ```
 function f(t, u) {
-function h(t) {
-return !!(t === u);
-}
-if (h(t)) k();
+  function h(t) {
+    return !!(t === u);
+  }
+  if (h(t)) k();
 }
 ```
 
@@ -47,4 +47,10 @@ if (h(t)) k();
 
 ```
 function f(t,u){function h(t){return!!(t===u)}if(h(t))k()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t,u){function h(t){return !!(t===u)}if(h(t))k()}
 ```

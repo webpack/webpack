@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 a {
-color: v\61r(--x);
+  color: v\61r(--x);
 }
 ```
 
@@ -27,4 +27,10 @@ color: v\61r(--x);
 
 ```
 a{color:var(--x)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:v\61r(--x)}
 ```

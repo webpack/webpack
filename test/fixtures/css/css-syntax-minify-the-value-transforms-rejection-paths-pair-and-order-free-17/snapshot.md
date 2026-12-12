@@ -20,12 +20,18 @@ Stylesheet[0,42]
 
 ```
 a {
-flex-wrap: inherit;
-flex-direction: column;
+  flex-wrap: inherit;
+  flex-direction: column;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{flex-wrap:inherit;flex-direction:column}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{flex-wrap:inherit;flex-direction:column}

@@ -19,7 +19,7 @@ Stylesheet[0,33]
 
 ```
 a {
-counter-increment: inherit;
+  counter-increment: inherit;
 }
 ```
 
@@ -27,4 +27,10 @@ counter-increment: inherit;
 
 ```
 a{counter-increment:inherit}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { counter-increment: inherit; }
 ```

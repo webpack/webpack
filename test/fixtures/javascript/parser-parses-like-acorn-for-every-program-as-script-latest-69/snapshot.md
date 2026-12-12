@@ -34,7 +34,7 @@ Program[0,52] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {if: 1, class: 2, function: 3};
+x = { if: 1, class: 2, function: 3 };
 x.if;
 x.class;
 ```
@@ -43,4 +43,10 @@ x.class;
 
 ```
 x={if:1,class:2,function:3};x.if;x.class;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { if: 1, class: 2, function: 3 }; x.if; x.class;
 ```

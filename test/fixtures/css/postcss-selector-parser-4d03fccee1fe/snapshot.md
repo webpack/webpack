@@ -19,11 +19,17 @@ Stylesheet[0,24]
 
 ```
 [ng\3a cloak] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+[ng\3a cloak]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 [ng\3a cloak]{color:red}

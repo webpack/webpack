@@ -29,7 +29,7 @@ Root[0,52]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
 foo:
 
@@ -39,7 +39,7 @@ foo:
 
 - bar3
 
----
+***
 
 Markdown
 ```
@@ -72,4 +72,20 @@ foo:
 ---
 
 Markdown
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+foo:
+  - bar1
+
+  - bar2
+
+  - bar3
+---
+
+Markdown
+
 ```

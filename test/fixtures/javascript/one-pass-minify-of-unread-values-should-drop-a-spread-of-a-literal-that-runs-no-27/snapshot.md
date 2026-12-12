@@ -28,7 +28,7 @@ Program[0,44] sourceType="module"
 
 ```
 String.prototype[Symbol.iterator] = f;
-[ ..."s" ];
+[..."s"];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -41,4 +41,10 @@ String.prototype[Symbol.iterator]=f;[..."s"];
 
 ```
 String.prototype[Symbol.iterator]=f,[..."s"];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+String.prototype[Symbol.iterator]=f;[..."s"]
 ```

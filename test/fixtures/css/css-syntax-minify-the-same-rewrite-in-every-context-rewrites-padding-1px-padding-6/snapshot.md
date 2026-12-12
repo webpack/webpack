@@ -31,10 +31,10 @@ Stylesheet[0,80]
 
 ```
 @container card (width>=400px) {
-.a {
-padding: 1px;
-padding: env(safe-area-inset-top);
-}
+  .a {
+    padding: 1px;
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ padding: env(safe-area-inset-top);
 
 ```
 @container card (width>=400px){.a{padding:env(safe-area-inset-top)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@container card (width>=400px){.a{padding:1px;padding:env(safe-area-inset-top)}}
 ```

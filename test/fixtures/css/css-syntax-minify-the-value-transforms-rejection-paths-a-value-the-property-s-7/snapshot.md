@@ -18,7 +18,7 @@ Stylesheet[0,20]
 
 ```
 a {
-min-width: initial;
+  min-width: initial;
 }
 ```
 
@@ -26,4 +26,10 @@ min-width: initial;
 
 ```
 a{min-width:auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{min-width:initial}
 ```

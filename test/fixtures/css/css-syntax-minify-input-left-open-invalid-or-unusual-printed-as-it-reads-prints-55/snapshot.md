@@ -30,11 +30,11 @@ warning[16,17]:unexpected-right-curly-bracket
 
 ```
 a {
-b: c;
+  b: c;
 }a {
-widt.5px;
+  widt.5px;
 }a {
-b: c;
+  b: c;
 }
 ```
 
@@ -42,4 +42,10 @@ b: c;
 
 ```
 a{widt.5px}a{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}a{widt.5px}a{b:c}
 ```

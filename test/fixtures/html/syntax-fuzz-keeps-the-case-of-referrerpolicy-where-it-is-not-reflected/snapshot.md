@@ -7,7 +7,7 @@ attr[3,17|19,30|18,19|30,31]" open[0,32|1,2] attr[37,51|53,64|52,53|64,65]" open
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,66]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -33,4 +33,10 @@ warning[0,32]:expected-doctype-but-got-start-tag warning[66,66]:expected-closing
 
 ```
 <e referrerpolicy=SaME-ORIGIN><img referrerpolicy=same-origin></e>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<e referrerpolicy="SaME-ORIGIN"><img referrerpolicy="SaME-ORIGIN">
 ```

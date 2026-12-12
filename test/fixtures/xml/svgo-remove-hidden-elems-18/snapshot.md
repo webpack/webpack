@@ -34,7 +34,9 @@ Document[0,301]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
     <g id="test-body-content">
         <defs>
             <path id="reference" d="M240 1h239v358H240z"/>
@@ -48,4 +50,31 @@ Document[0,301]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="test-body-content"><defs><path id="reference" d="M240 1h239v358H240z"/></defs><use id="use" fill="gray" onclick="test(evt)" xlink:href="#reference"/></g></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="test-body-content">
+        <defs>
+            <path id="reference" d="M240 1h239v358H240z"/>
+        </defs>
+        <use xlink:href="#reference" id="use" fill="gray" onclick="test(evt)"/>
+    </g>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="test-body-content">
+        <defs>
+            <path id="reference" d="M240 1h239v358H240z"/>
+        </defs>
+        <use xlink:href="#reference" id="use" fill="gray" onclick="test(evt)"/>
+    </g>
+</svg>
+
 ```

@@ -19,6 +19,11 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
-li::marker {
-}
+li::marker {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+li::marker { }
 ```

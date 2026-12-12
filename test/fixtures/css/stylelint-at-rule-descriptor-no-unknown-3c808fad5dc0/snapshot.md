@@ -39,15 +39,15 @@ Stylesheet[0,153]
 
 ```
 @mixin --qux-baz(@contents) {
-@supports (overflow-anchor: auto) {
-@contents;
-}
+  @supports (overflow-anchor: auto) {
+    @contents;
+  }
 }body {
-@apply --qux-baz {
-@font-face {
-foo: normal;
-}
-}
+  @apply --qux-baz {
+    @font-face {
+      foo: normal;
+    }
+  }
 }
 ```
 
@@ -55,4 +55,22 @@ foo: normal;
 
 ```
 @mixin --qux-baz(@contents){@supports(overflow-anchor:auto){@contents}}body{@apply --qux-baz{@font-face{foo:normal}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@mixin --qux-baz(@contents) {
+	@supports (overflow-anchor: auto) {
+		@contents;
+	}
+}
+
+body {
+	@apply --qux-baz {
+		@font-face {
+		  foo: normal;
+		}
+	}
+}
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,30]
 
 ```
 a {
-transform: stewX(10deg);
+  transform: stewX(10deg);
 }
 ```
 
@@ -28,4 +28,10 @@ transform: stewX(10deg);
 
 ```
 a{transform:stewx(10deg)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: stewX(10deg); }
 ```

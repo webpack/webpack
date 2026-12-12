@@ -28,9 +28,9 @@ Program[0,39] sourceType="module"
 
 ```
 function f(x) {
-if (x) {
-if (a()) {}
-} else b();
+  if (x) {
+    if (a()) {}
+  } else b();
 }
 ```
 
@@ -44,4 +44,10 @@ function f(x){if(x){if(a()){}}else b()}
 
 ```
 function f(f){f?a():b()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){if(x){if(a()){}}else b()}
 ```

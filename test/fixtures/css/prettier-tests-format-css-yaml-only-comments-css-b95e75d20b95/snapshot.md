@@ -41,7 +41,7 @@ Stylesheet[0,67]
 
 ```
 --- # comment 1 # comment 2 # comment 3 --- a {
-color: red;
+  color: red;
 }
 ```
 
@@ -49,4 +49,19 @@ color: red;
 
 ```
 --- # comment 1 # comment 2 # comment 3 --- a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+# comment 1
+# comment 2
+# comment 3
+---
+
+a {
+    color: red;
+}
+
 ```

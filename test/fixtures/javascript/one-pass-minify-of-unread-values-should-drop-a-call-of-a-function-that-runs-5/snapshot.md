@@ -19,9 +19,11 @@ Program[0,30] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(async function() {
-return 1;
-})();
+(
+  async function() {
+    return 1;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -34,4 +36,10 @@ return 1;
 
 ```
 !async function(){return 1}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(async function(){return 1})()
 ```

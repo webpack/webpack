@@ -24,6 +24,11 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (  flex  :  1  ) {
-}
+@supports (  flex  :  1  ) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports  (  flex  :  1  )  {}
 ```

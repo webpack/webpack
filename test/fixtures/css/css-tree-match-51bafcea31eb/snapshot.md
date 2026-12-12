@@ -18,7 +18,7 @@ Stylesheet[0,10]
 
 ```
 a {
-p: 1RCAP;
+  p: 1RCAP;
 }
 ```
 
@@ -26,4 +26,10 @@ p: 1RCAP;
 
 ```
 a{p:1rcap}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1RCAP}
 ```

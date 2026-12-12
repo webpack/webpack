@@ -22,7 +22,7 @@ Stylesheet[0,35]
 
 ```
 a {
-transform: scale(2) rotate(45deg);
+  transform: scale(2) rotate(45deg);
 }
 ```
 
@@ -30,4 +30,10 @@ transform: scale(2) rotate(45deg);
 
 ```
 a{transform:scale(2)rotate(45deg)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:scale(2) rotate(45deg)}
 ```

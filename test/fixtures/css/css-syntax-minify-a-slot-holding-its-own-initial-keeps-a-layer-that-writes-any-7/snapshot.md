@@ -22,11 +22,17 @@ Stylesheet[0,41]
 
 ```
 a {
-background: red content-box padding-box;
+  background: red content-box padding-box;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background:red content-box padding-box}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:red content-box padding-box}

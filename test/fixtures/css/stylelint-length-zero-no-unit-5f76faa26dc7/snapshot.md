@@ -29,7 +29,7 @@ Stylesheet[0,46]
 
 ```
 a {
-right: calc(clamp(50rem, 50vw, 0rem))));
+  right: calc(clamp(50rem, 50vw, 0rem))));
 }
 ```
 
@@ -37,4 +37,10 @@ right: calc(clamp(50rem, 50vw, 0rem))));
 
 ```
 a{right:calc(clamp(50rem,50vw,0rem))))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { right: calc(clamp(50rem, 50vw, 0rem)))); }
 ```

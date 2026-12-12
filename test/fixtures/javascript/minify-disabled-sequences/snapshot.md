@@ -76,17 +76,17 @@ Program[0,240] sourceType="module"
 console.log("first");
 console.log("second");
 switch (Date.now()) {
-case 0:
-console.log("zero");
-console.log("again");
-break;
-case 1:
-console.log("one");
-console.log("last");
-break;
-default:
-console.log("default");
-console.log("done");
+  case 0:
+  console.log("zero");
+  console.log("again");
+  break;
+  case 1:
+  console.log("one");
+  console.log("last");
+  break;
+  default:
+  console.log("default");
+  console.log("done");
 }
 ```
 
@@ -124,4 +124,17 @@ console.log("first"),console.log("second");switch(Date.now()){case 0:console.log
 
 ```
 console.log("first"),console.log("second");switch(Date.now()){case 0:console.log("zero"),console.log("again");break;case 1:console.log("one"),console.log("last");break;default:console.log("default"),console.log("done")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log("first");
+console.log("second");
+switch (Date.now()) {
+ case 0: console.log("zero"); console.log("again"); break;
+ case 1: console.log("one"); console.log("last"); break;
+ default: console.log("default"); console.log("done");
+}
+
 ```

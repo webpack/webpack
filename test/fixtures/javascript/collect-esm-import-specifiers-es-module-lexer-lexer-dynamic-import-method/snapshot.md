@@ -21,7 +21,7 @@ Program[0,58] sourceType="module"
 
 ```
 class A {
-import() {}
+  import() {}
 }
 ```
 
@@ -29,4 +29,15 @@ import() {}
 
 ```
 class A{import(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      class A {
+        import() {
+        }
+      }
+    
 ```

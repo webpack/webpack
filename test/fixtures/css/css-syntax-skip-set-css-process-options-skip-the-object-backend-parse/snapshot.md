@@ -20,7 +20,7 @@ Stylesheet[0,10]
 
 ```
 a {
-p: 1 2px;
+  p: 1 2px;
 }
 ```
 
@@ -34,4 +34,10 @@ a{p:1 2px}
 
 ```
 Declaration[2,9]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1 2px}
 ```

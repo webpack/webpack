@@ -18,11 +18,17 @@ Stylesheet[0,21]
 
 ```
 a {
-content: 'say "hi"';
+  content: 'say "hi"';
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{content:'say "hi"'}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{content:'say "hi"'}

@@ -21,7 +21,7 @@ Stylesheet[0,32]
 
 ```
 a {
--webkit-animation: foo 3s;
+  -webkit-animation: foo 3s;
 }
 ```
 
@@ -29,4 +29,10 @@ a {
 
 ```
 a{-webkit-animation:foo 3s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-animation: foo 3s; }
 ```

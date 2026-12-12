@@ -159,54 +159,54 @@ Program[0,692] sourceType="module"
 
 ```
 function inBlock(x) {
-class BlockReader {
-read() {
-return x;
-}
-}
-{
-let x = 2;
-console.log(x);
-return (new BlockReader).read();
-}
+  class BlockReader {
+    read() {
+      return x;
+    }
+  }
+  {
+    let x = 2;
+    console.log(x);
+    return (new BlockReader).read();
+  }
 }
 console.log(inBlock(1));
 function inCatch(x) {
-class CatchReader {
-read() {
-return x;
-}
-}
-try {
-throw 2;
-} catch (x) {
-return (new CatchReader).read();
-}
+  class CatchReader {
+    read() {
+      return x;
+    }
+  }
+  try {
+    throw 2;
+  } catch (x) {
+    return (new CatchReader).read();
+  }
 }
 console.log(inCatch(1));
 function inCase(x) {
-class CaseReader {
-read() {
-return x;
-}
-}
-switch (x) {
-case 1:
-const [x] = [ 7 ];
-return (new CaseReader).read() + x;
-}
+  class CaseReader {
+    read() {
+      return x;
+    }
+  }
+  switch (x) {
+    case 1:
+    const [x] = [7];
+    return (new CaseReader).read() + x;
+  }
 }
 console.log(inCase(1));
 function unshadowed(x) {
-class FreeReader {
-read() {
-return x;
-}
-}
-{
-let y = 2;
-return (new FreeReader).read() + y;
-}
+  class FreeReader {
+    read() {
+      return x;
+    }
+  }
+  {
+    let y = 2;
+    return (new FreeReader).read() + y;
+  }
 }
 console.log(unshadowed(1));
 ```
@@ -227,4 +227,61 @@ console.log(function(){class BlockReader{read(){return 1}}console.log(2);return(
 
 ```
 function inBlock(x){class BlockReader{read(){return x}}console.log(2);return(new BlockReader).read()}console.log(inBlock(1));function inCatch(x){class CatchReader{read(){return x}}try{throw 2}catch(x){return(new CatchReader).read()}}console.log(inCatch(1));function inCase(x){class CaseReader{read(){return x}}switch(x){case 1:let[x]=[7];return(new CaseReader).read()+x}}console.log(inCase(1));function unshadowed(x){return(new class{read(){return x}}).read()+2}console.log(unshadowed(1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function inBlock(x) {
+	class BlockReader {
+		read() {
+			return x;
+		}
+	}
+	{
+		let x = 2;
+		console.log(x);
+		return new BlockReader().read();
+	}
+}
+console.log(inBlock(1));
+function inCatch(x) {
+	class CatchReader {
+		read() {
+			return x;
+		}
+	}
+	try {
+		throw 2;
+	} catch (x) {
+		return new CatchReader().read();
+	}
+}
+console.log(inCatch(1));
+function inCase(x) {
+	class CaseReader {
+		read() {
+			return x;
+		}
+	}
+	switch (x) {
+		case 1:
+			const [x] = [7];
+			return new CaseReader().read() + x;
+	}
+}
+console.log(inCase(1));
+function unshadowed(x) {
+	class FreeReader {
+		read() {
+			return x;
+		}
+	}
+	{
+		let y = 2;
+		return new FreeReader().read() + y;
+	}
+}
+console.log(unshadowed(1));
+
 ```

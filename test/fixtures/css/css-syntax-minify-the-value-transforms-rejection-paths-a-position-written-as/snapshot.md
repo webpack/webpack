@@ -20,7 +20,7 @@ Stylesheet[0,31]
 
 ```
 a {
-background-position: 100% top;
+  background-position: 100% top;
 }
 ```
 
@@ -28,4 +28,10 @@ background-position: 100% top;
 
 ```
 a{background-position:100%0%}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-position:100% top}
 ```

@@ -32,12 +32,12 @@ Program[0,57] sourceType="module"
 
 ```
 function f(x) {
-let t = 1;
-switch (x) {
-case t:
-let t = 2;
-return t;
-}
+  let t = 1;
+  switch (x) {
+    case t:
+    let t = 2;
+    return t;
+  }
 }
 ```
 
@@ -51,4 +51,10 @@ function f(x){let t=1;switch(x){case t:let t=2;return t}}
 
 ```
 function f(t){switch(t){case t:let t=2;return 2}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){let t=1;switch(x){case t:let t=2;return t}}
 ```

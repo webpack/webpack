@@ -104,7 +104,20 @@ Program[0,212] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ [ 1, , 2 ].concat(3), [ 1 ].concat([ , 2 ]), [ 1 ].concat([ ...a ]), [ ...a ].concat(1), [ f() ].concat(g(), [ h() ]), [ 1 ].concat(y).concat(2), [ 1 ].concat(2), [ 1 ]?.concat(2), [ 1 ].concat?.(2), [ 1 ]["concat"](2), [ 1 ].concat(y).join() ];
+x =
+  [
+    [1, , 2].concat(3),
+    [1].concat([, 2]),
+    [1].concat([...a]),
+    [...a].concat(1),
+    [f()].concat(g(), [h()]),
+    [1].concat(y).concat(2),
+    [1].concat(2),
+    [1]?.concat(2),
+    [1].concat?.(2),
+    [1]["concat"](2),
+    [1].concat(y).join()
+  ];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -117,4 +130,10 @@ x=[[1,,2].concat(3),[1].concat([,2]),[1].concat([...a]),[...a].concat(1),[f()].c
 
 ```
 x=[[1,,2].concat(3),[1].concat([,2]),[1].concat([...a]),[...a].concat(1),[f()].concat(g(),[h()]),[1].concat(y,2),[1].concat(/*! c */2),[1,2],[1].concat?.(2),[1,2],[1].concat(y).join()];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[[1,,2].concat(3),[1].concat([,2]),[1].concat([...a]),[...a].concat(1),[f()].concat(g(),[h()]),[1].concat(y).concat(2),[1].concat(/*! c */2),[1]?.concat(2),[1].concat?.(2),[1]["concat"](2),[1].concat(y).join()]
 ```

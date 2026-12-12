@@ -16,3 +16,9 @@ Stylesheet[0,6]
 ```
 @--123;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@--123
+```

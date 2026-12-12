@@ -26,9 +26,9 @@ Program[0,53] sourceType="module"
 
 ```
 class A extends B {
-constructor() {
-() => super();
-}
+  constructor() {
+    () => super();
+  }
 }
 ```
 
@@ -36,4 +36,10 @@ constructor() {
 
 ```
 class A extends B{constructor(){()=>super()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B { constructor() { () => super() } }
 ```

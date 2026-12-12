@@ -31,7 +31,7 @@ Stylesheet[0,48]
 
 ```
 a {
-width: calc(clamp(5px, 10px, 15px) + 5px);
+  width: calc(clamp(5px, 10px, 15px) + 5px);
 }
 ```
 
@@ -39,4 +39,10 @@ width: calc(clamp(5px, 10px, 15px) + 5px);
 
 ```
 a{width:15px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: calc(clamp(5px, 10px, 15px) + 5px); }
 ```

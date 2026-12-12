@@ -48,9 +48,9 @@ Program[0,76] sourceType="module"
 
 ```
 function f(x) {
-if (!!!x) g();
-if (!!!!x) h();
-return [ !!!x ? 1 : 2, !!!x ];
+  if (!!!x) g();
+  if (!!!!x) h();
+  return [!!!x ? 1 : 2, !!!x];
 }
 ```
 
@@ -64,4 +64,10 @@ function f(x){if(!!!x)g();if(!!!!x)h();return[!!!x?1:2,!!!x]}
 
 ```
 function f(x){x||g(),x&&h();return[x?2:1,!x]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x) { if (!!!x) g(); if (!!!!x) h(); return [!!!x ? 1 : 2, !!!x] }
 ```

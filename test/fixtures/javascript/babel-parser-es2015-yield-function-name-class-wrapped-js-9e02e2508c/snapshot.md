@@ -24,9 +24,9 @@ Program[0,47] sourceType="module"
 
 ```
 function* wrap() {
-class A {
-* yield() {}
-}
+  class A {
+    * yield() {}
+  }
 }
 ```
 
@@ -34,4 +34,13 @@ class A {
 
 ```
 function*wrap(){class A{*yield(){}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* wrap() {
+    class A {*yield() {}}
+}
+
 ```

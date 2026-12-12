@@ -29,11 +29,17 @@ Stylesheet[0,32]
 
 ```
 a {
-color: color(srgb 1 0 0/.5/.5);
+  color: color(srgb 1 0 0/.5/.5);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:color(srgb 1 0 0/.5/.5)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:color(srgb 1 0 0/.5/.5)}

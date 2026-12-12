@@ -21,12 +21,18 @@ Stylesheet[0,19]
 
 ```
 a {
-x: blue;
---y: f(blue);
+  x: blue;
+  --y: f(blue);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{x:blue;--y:f(blue
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{x:blue;--y:f(blue

@@ -31,14 +31,14 @@ Stylesheet[0,81]
 
 ```
 a {
-color: pink;
-@media {
-color: orange;
-.foo {
-color: black;
-color: white;
-}
-}
+  color: pink;
+  @media {
+    color: orange;
+    .foo {
+      color: black;
+      color: white;
+    }
+  }
 }
 ```
 
@@ -46,4 +46,10 @@ color: white;
 
 ```
 a{color:pink;@media{color:orange;.foo{color:#fff}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: pink; @media { color: orange; .foo { color: black; color: white; } } }
 ```

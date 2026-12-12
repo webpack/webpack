@@ -25,7 +25,7 @@ Stylesheet[0,34]
 
 ```
 a {
-color: if(media(all): red;);
+  color: if(media(all): red;);
 }
 ```
 
@@ -33,4 +33,10 @@ color: if(media(all): red;);
 
 ```
 a{color:if(media(all): red;)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: if(media(all): red;); }
 ```

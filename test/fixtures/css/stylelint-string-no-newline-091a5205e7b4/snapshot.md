@@ -36,3 +36,9 @@ warning[12,13]:newline-in-string error[20,20]:eof-in-string
 @import 'foo
  .css";";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"@import 'foo\r\n.css';"
+```

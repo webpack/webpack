@@ -24,7 +24,7 @@ Program[0,85] sourceType="module"
 ```
 import lib from "./lib.js";
 function myFunction() {
-return "foo";
+  return "foo";
 }
 ```
 
@@ -32,4 +32,13 @@ return "foo";
 
 ```
 import lib from"./lib.js";function myFunction(){return"foo"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+      import lib from './lib.js';
+  
+        function myFunction() { return 'foo'; }
+
 ```

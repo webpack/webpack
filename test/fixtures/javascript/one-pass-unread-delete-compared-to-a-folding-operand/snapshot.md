@@ -42,13 +42,14 @@ Program[0,172] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var picked = function(key) {
-switch (key) {
-case delete (0, "unused") < ("text" && Infinity):
-return "matched";
-}
-return "missed";
-}(true);
+var picked =
+  function(key) {
+    switch (key) {
+      case delete (0, "unused") < ("text" && Infinity):
+      return "matched";
+    }
+    return "missed";
+  }(true);
 console.log(picked);
 ```
 
@@ -62,4 +63,18 @@ var picked=function(key){switch(key){case delete(0,"unused")<("text"&&Infinity):
 
 ```
 var picked="matched";console.log(picked);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var picked = (function (key) {
+	switch (key) {
+		case delete (0, "unused") < ("text" && Infinity):
+			return "matched";
+	}
+	return "missed";
+})(true);
+console.log(picked);
+
 ```

@@ -27,9 +27,9 @@ Program[0,51] sourceType="module"
 
 ```
 function q() {
-const a = b;
-const b = a;
-return a;
+  const a = b;
+  const b = a;
+  return a;
 }
 ```
 
@@ -43,4 +43,10 @@ function q(){const a=b;const b=a;return a}
 
 ```
 function q(){let n=n;return n}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function q() { const a = b; const b = a; return a }
 ```

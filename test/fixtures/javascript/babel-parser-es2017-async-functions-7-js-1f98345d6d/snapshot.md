@@ -20,11 +20,18 @@ Program[0,16] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-foo({async: async});
+foo({ async: async });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 foo({async:async});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+foo({ async });
+
 ```

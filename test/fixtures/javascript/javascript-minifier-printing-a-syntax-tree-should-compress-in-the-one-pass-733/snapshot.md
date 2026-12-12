@@ -59,12 +59,12 @@ Program[0,128] sourceType="module"
 ```
 Object.prototype.y = 1;
 function a() {
-var {x, y} = {x: 1};
-return x;
+  var { x, y } = { x: 1 };
+  return x;
 }
 function b() {
-var {x, z} = {x: 1};
-return x;
+  var { x, z } = { x: 1 };
+  return x;
 }
 ```
 
@@ -78,4 +78,13 @@ Object.prototype.y=1;function a(){var{x,y}={x:1};return x}function b(){var{x,z}=
 
 ```
 Object.prototype.y=1;function a(){var{x:r,y:t}={x:1};return r}function b(){var{x:r}={x:1};return r}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.prototype.y = 1;
+function a() { var { x, y } = { x: 1 }; return x; }
+function b() { var { x, z } = { x: 1 }; return x; }
+
 ```

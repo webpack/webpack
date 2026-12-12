@@ -22,6 +22,5 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (grid < 0) {
-}
+@media (grid < 0) {}
 ```

@@ -21,8 +21,8 @@ Stylesheet[0,53]
 
 ```
 a {
-margin-block-start: 1px;
-margin-block-end: 2px;
+  margin-block-start: 1px;
+  margin-block-end: 2px;
 }
 ```
 
@@ -30,4 +30,10 @@ margin-block-end: 2px;
 
 ```
 a{margin-block:1px 2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin-block-start: 1px; margin-block-end: 2px; }
 ```

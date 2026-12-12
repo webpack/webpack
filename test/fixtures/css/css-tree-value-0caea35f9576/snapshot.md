@@ -19,7 +19,7 @@ Stylesheet[0,16]
 
 ```
 a {
-p: U+1234-abcd;
+  p: U+1234-abcd;
 }
 ```
 
@@ -27,4 +27,10 @@ p: U+1234-abcd;
 
 ```
 a{p:U 1234-abcd}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:U+1234-abcd}
 ```

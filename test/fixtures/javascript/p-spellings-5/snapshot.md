@@ -60,15 +60,18 @@ Program[0,157] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {toString() {
-console.log("converted");
-return "o";
-}};
+var o =
+  {
+    toString() {
+      console.log("converted");
+      return "o";
+    }
+  };
 function f(b) {
-"a" + b;
-"a" + "b" + b + o;
-o + "c";
-"d" + o.toString();
+  "a" + b;
+  "a" + "b" + b + o;
+  o + "c";
+  "d" + o.toString();
 }
 f(o);
 ```
@@ -83,4 +86,23 @@ var o={toString(){console.log("converted");return"o"}};function f(b){"a"+b;"a"+"
 
 ```
 var o={toString:()=>(console.log(`converted`),`o`)};function f(b){``+b,``+b+o,o+`c`,``+o.toString()}f(o);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = {
+	toString() {
+		console.log("converted");
+		return "o";
+	}
+};
+function f(b) {
+	"a" + b;
+	"a" + "b" + b + o;
+	o + "c";
+	"d" + o.toString();
+}
+f(o);
+
 ```

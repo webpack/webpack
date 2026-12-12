@@ -24,8 +24,8 @@ Program[0,27] sourceType="module"
 
 ```
 a: {
-break a;
-let x = effect();
+  break a;
+  let x = effect();
 }
 ```
 
@@ -33,4 +33,11 @@ let x = effect();
 
 ```
 a:{break a;let x=effect()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:{break a;let x=effect()}
+
 ```

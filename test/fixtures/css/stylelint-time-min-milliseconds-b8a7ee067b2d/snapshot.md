@@ -23,7 +23,7 @@ Stylesheet[0,33]
 
 ```
 a {
-animation: foo 0.8s linear;
+  animation: foo 0.8s linear;
 }
 ```
 
@@ -31,4 +31,10 @@ animation: foo 0.8s linear;
 
 ```
 a{animation:foo.8s linear}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: foo 0.8s linear; }
 ```

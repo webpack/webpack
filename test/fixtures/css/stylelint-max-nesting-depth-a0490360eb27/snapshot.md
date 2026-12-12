@@ -23,9 +23,9 @@ Stylesheet[0,24]
 
 ```
 a {
-@nest b {
-top: 0;
-}
+  @nest b {
+    top: 0;
+  }
 }
 ```
 
@@ -33,4 +33,10 @@ top: 0;
 
 ```
 a{@nest b{top:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @nest b { top: 0; }}
 ```

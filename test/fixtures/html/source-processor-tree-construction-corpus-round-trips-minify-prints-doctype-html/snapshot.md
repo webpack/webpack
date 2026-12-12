@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] open[21,28|22,27] text[28,29] 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,104]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -34,4 +34,11 @@ x { content:"</style" } </style></body>
 ```
 <!doctype html><body><title>X</title><meta name=z><link rel=foo><style>
 x { content:"</style" } </style></body>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><body><title>X</title><meta name=z><link rel=foo><style>
+x { content:"</style" } </style>
 ```

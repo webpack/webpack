@@ -24,9 +24,9 @@ Stylesheet[0,35]
 
 ```
 @supports (position:sticky) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ x: 1;
 
 ```
 @supports(position:sticky){a{x:1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (position:sticky){a{x:1}}
 ```

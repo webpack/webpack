@@ -7,7 +7,7 @@ open[0,3|1,2] text[3,4] close[4,8|6,7] warning[10,13]:disallowed-processing-inst
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,15]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -26,4 +26,10 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[10,13]:disallowed-proces
 
 ```
 <p>a</p><?xml v>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>a</p><?xml v
 ```

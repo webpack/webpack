@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 b {
-font-family: unset;
+  font-family: unset;
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: unset;
 
 ```
 b{font-family:unset}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+b { font-family: unset; }
 ```

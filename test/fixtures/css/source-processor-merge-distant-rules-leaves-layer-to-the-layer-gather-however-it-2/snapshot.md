@@ -31,15 +31,15 @@ Stylesheet[0,55]
 
 ```
 @layer {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }.b {
-margin: 0;
+  margin: 0;
 }@layer {
-.c {
-color: blue;
-}
+  .c {
+    color: blue;
+  }
 }
 ```
 
@@ -50,6 +50,12 @@ color: blue;
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+@layer{.a{color:red}}.b{margin:0}@layer{.c{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @layer{.a{color:red}}.b{margin:0}@layer{.c{color:blue}}

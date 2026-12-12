@@ -40,16 +40,16 @@ Stylesheet[0,188]
 
 ```
 .foo {
-font-size: 12px;
->.nested-1 {
-padding: 10px;
-.nested-2-1 {
-color: red;
-}
-+ .nested-2-2 {
-color: blue;
-}
-}
+  font-size: 12px;
+  >.nested-1 {
+    padding: 10px;
+    .nested-2-1 {
+      color: red;
+    }
+    + .nested-2-2 {
+      color: blue;
+    }
+  }
 }
 ```
 
@@ -57,4 +57,25 @@ color: blue;
 
 ```
 .foo{font-size:12px;>.nested-1{padding:10px;.nested-2-1{color:red}+.nested-2-2{color:blue}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+     .foo {font-size   :12px      ;
+
+
+  >.nested-1
+ 
+  {
+padding: 10px;   .nested-2-1{
+      color       :      red     ;
+    }
+           +      .nested-2-2      {
+  color:blue;  }}
+
+
+
+}
+
 ```

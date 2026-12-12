@@ -18,7 +18,7 @@ Root[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
 hello: world
 ---
@@ -44,4 +44,15 @@ hello: world
 ---
 
 Content
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+hello: world
+---
+
+Content
+
 ```

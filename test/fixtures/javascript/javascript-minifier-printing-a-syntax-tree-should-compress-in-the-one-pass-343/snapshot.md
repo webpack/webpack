@@ -32,10 +32,12 @@ Program[0,42] sourceType="module"
 
 ```
 function f() {
-(function(o) {
-g(o);
-o = 1;
-})([ 1 ]);
+  (
+    function(o) {
+      g(o);
+      o = 1;
+    }
+  )([1]);
 }
 ```
 
@@ -49,4 +51,10 @@ function f(){(function(o){g(o);o=1})([1])}
 
 ```
 function f(){!function(o){g(o)}([1])}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(o){g(o);o=1})([1])}
 ```

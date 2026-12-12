@@ -22,7 +22,7 @@ Stylesheet[0,35]
 
 ```
 a {
-transform: rotate(acos(2+1));
+  transform: rotate(acos(2+1));
 }
 ```
 
@@ -30,4 +30,10 @@ transform: rotate(acos(2+1));
 
 ```
 a{transform:rotate(acos(2 1))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: rotate(acos(2+1)); }
 ```

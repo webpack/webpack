@@ -32,11 +32,31 @@ Program[0,179] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const getAccountCount = async () => (await (await (await focusOnSection(BOOKMARKED_PROJECTS_SECTION_NAME)).findItem("My bookmarks")).getChildren()).length;
+const getAccountCount =
+  async () => (
+    await (
+      await (await focusOnSection(BOOKMARKED_PROJECTS_SECTION_NAME)).findItem(
+        "My bookmarks"
+      )
+    ).getChildren()
+  ).length;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const getAccountCount=async()=>(await(await(await focusOnSection(BOOKMARKED_PROJECTS_SECTION_NAME)).findItem("My bookmarks")).getChildren()).length;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const getAccountCount = async () =>
+  (await
+    (await (
+      await focusOnSection(BOOKMARKED_PROJECTS_SECTION_NAME)
+    ).findItem("My bookmarks")
+  ).getChildren()
+  ).length
+
 ```

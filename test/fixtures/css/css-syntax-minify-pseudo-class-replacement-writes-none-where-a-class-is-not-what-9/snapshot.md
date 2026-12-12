@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 a:hover {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,4 +34,10 @@ a:hover{color:red}
 
 ```
 a.hovered{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover/*c*/{color:red}
 ```

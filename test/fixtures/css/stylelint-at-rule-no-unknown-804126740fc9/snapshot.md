@@ -15,12 +15,17 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-@unknown-at-rule {
-}
+@unknown-at-rule {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @unknown-at-rule{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@unknown-at-rule { }
 ```

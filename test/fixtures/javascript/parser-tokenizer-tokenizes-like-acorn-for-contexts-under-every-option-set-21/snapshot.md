@@ -26,10 +26,10 @@ Program[0,48] sourceType="module"
 
 ```
 function* g() {
-yield /re/g;
-yield;
-/re/;
-yield;
+  yield /re/g;
+  yield;
+  /re/;
+  yield;
 }
 ```
 
@@ -37,4 +37,11 @@ yield;
 
 ```
 function*g(){yield/re/g;yield;/re/;yield}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* g() { yield /re/g; yield
+/re/; yield }
 ```

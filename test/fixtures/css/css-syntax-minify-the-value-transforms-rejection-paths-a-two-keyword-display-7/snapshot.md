@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-display: run-in flow;
+  display: run-in flow;
 }
 ```
 
@@ -28,4 +28,10 @@ display: run-in flow;
 
 ```
 a{display:run-in}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:run-in flow}
 ```

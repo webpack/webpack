@@ -7,7 +7,7 @@ open[0,10|1,9] text[10,11] end=11
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,11]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,11] name="template" name[1,9] content[10,11] startTag[0,10]
@@ -26,4 +26,10 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[11,11]:eof-in-template
 
 ```
 <template>x</template>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<template>x
 ```

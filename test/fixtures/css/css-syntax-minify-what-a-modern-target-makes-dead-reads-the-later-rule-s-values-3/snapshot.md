@@ -34,12 +34,12 @@ warning[28,29]:missing-qualified-rule-block
 
 ```
 a {
-color: var(--a);
+  color: var(--a);
 }b {
-x: 1;
+  x: 1;
 }a {
-foo;
-color: var(--b);
+  foo;
+  color: var(--b);
 }
 ```
 
@@ -50,6 +50,12 @@ a{color:var(--a)}b{x:1}a{foo;color:var(--b)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 140","firefox 140","safari 26.2"]}}: code
+
+```
+a{color:var(--a)}b{x:1}a{foo;color:var(--b)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:var(--a)}b{x:1}a{foo;color:var(--b)}

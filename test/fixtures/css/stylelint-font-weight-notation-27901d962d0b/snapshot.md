@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-font-weight: bOlDeR;
+  font-weight: bOlDeR;
 }
 ```
 
@@ -27,4 +27,10 @@ font-weight: bOlDeR;
 
 ```
 a{font-weight:bOlDeR}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-weight: bOlDeR; }
 ```

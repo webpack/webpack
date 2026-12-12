@@ -34,7 +34,12 @@ Stylesheet[0,44]
 
 ```
 .thing .thing2 .thing3 .thing4 {
-a.here & {
+  a.here & {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.thing .thing2 .thing3 .thing4 {a.here & {}}
 ```

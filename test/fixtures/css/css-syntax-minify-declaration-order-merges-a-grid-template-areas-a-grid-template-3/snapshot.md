@@ -24,10 +24,10 @@ Stylesheet[0,88]
 
 ```
 a {
-grid-template-areas: "a";
-grid-template-rows: 1fr;
-grid-gap: 1px;
-grid-template-columns: 1fr;
+  grid-template-areas: "a";
+  grid-template-rows: 1fr;
+  grid-gap: 1px;
+  grid-template-columns: 1fr;
 }
 ```
 
@@ -41,4 +41,10 @@ a{grid-template:"a"1fr/1fr;grid-gap:1px}
 
 ```
 a{grid-template:"a"1fr/1fr;grid-gap:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-areas:"a";grid-template-rows:1fr;grid-gap:1px;grid-template-columns:1fr}
 ```

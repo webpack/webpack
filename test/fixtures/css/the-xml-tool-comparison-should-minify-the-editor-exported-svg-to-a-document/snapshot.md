@@ -26,7 +26,7 @@ Stylesheet[0,37]
 
 ```
 a {
-enable-background: new 0 0 200 120;
+  enable-background: new 0 0 200 120;
 }
 ```
 
@@ -34,4 +34,10 @@ enable-background: new 0 0 200 120;
 
 ```
 a{enable-background:new 0 0 200 120}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{enable-background:new 0 0 200 120;}
 ```

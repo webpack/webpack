@@ -33,12 +33,18 @@ Program[0,36] sourceType="module"
 
 ```
 var a;
-({a} = b);
-({a = c} = d);
+({ a } = b);
+({ a = c } = d);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 var a;({a}=b);({a=c}=d);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var a; ({ a } = b); ({ a = c } = d);
 ```

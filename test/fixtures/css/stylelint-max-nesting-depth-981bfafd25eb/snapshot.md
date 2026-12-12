@@ -26,11 +26,11 @@ Stylesheet[0,35]
 
 ```
 a {
-@import print {
-b {
-top: 0;
-}
-}
+  @import print {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ top: 0;
 
 ```
 a{@import print{b{top:0}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @import print { b { top: 0; }}}
 ```

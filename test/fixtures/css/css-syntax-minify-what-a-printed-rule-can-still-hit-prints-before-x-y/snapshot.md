@@ -22,7 +22,7 @@ Stylesheet[0,15]
 
 ```
 *:::before {
-x: y;
+  x: y;
 }
 ```
 
@@ -30,4 +30,10 @@ x: y;
 
 ```
 :::before{x:y}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+*:::before{x:y}
 ```

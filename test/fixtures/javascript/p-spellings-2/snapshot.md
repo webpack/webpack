@@ -50,8 +50,8 @@ Program[0,117] sourceType="module"
 
 ```
 function f(NaN) {
-var a = +"foo", b = x / +"foo";
-console.log(a, b, (+"foo").toFixed(), NaN);
+  var a = +"foo", b = x / +"foo";
+  console.log(a, b, (+"foo").toFixed(), NaN);
 }
 var x = 2;
 f(1);
@@ -67,4 +67,17 @@ function f(NaN){var a=+"foo",b=x/+"foo";console.log(a,b,(+"foo").toFixed(),NaN)}
 
 ```
 function f(NaN){console.log(0/0,x/+`foo`,`NaN`,NaN)}var x=2;f(1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(NaN) {
+	var a = +"foo",
+		b = x / +"foo";
+	console.log(a, b, (+"foo").toFixed(), NaN);
+}
+var x = 2;
+f(1);
+
 ```

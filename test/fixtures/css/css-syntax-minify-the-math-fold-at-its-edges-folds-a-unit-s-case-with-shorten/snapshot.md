@@ -20,8 +20,8 @@ Stylesheet[0,22]
 
 ```
 a {
-width: 1PX;
-height: 1Q;
+  width: 1PX;
+  height: 1Q;
 }
 ```
 
@@ -35,4 +35,10 @@ a{width:1px;height:1Q}
 
 ```
 a{width:1px;height:1Q}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:1PX;height:1Q}
 ```

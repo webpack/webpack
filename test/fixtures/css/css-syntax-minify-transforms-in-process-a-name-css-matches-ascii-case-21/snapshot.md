@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 a {
--WEBKIT-Box-Shadow: 0 0;
+  -WEBKIT-Box-Shadow: 0 0;
 }
 ```
 
@@ -28,4 +28,10 @@ a {
 
 ```
 a{-webkit-box-shadow:0 0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-WEBKIT-Box-Shadow:0 0}
 ```

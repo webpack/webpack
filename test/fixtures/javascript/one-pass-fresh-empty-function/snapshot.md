@@ -52,16 +52,20 @@ Program[0,299] sourceType="module"
 
 ```
 function once(run) {
-run();
+  run();
 }
 once(function() {});
-(function(run) {
-run();
-})(function() {});
-(function(run) {
-run();
-console.log("after");
-})(() => {});
+(
+  function(run) {
+    run();
+  }
+)(function() {});
+(
+  function(run) {
+    run();
+    console.log("after");
+  }
+)(() => {});
 ```
 
 ## prints {"mode":"minify"}: code
@@ -80,4 +84,23 @@ function once(run){run()}once(function(){});(function(run){run()})(function(){})
 
 ```
 function once(run){run()}once(function(){}),function(run){run()}(function(){}),function(run){run(),console.log("after")}(()=>{});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A function of an empty body passed to a parameter called once stays where
+// it is passed: moved there, its call would print as `()`.
+function once(run) {
+	run();
+}
+once(function () {});
+(function (run) {
+	run();
+})(function () {});
+(function (run) {
+	run();
+	console.log("after");
+})(() => {});
+
 ```

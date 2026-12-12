@@ -142,32 +142,48 @@ Program[0,577] sourceType="module"
 ```
 var seen = [];
 function emit(value) {
-seen.push(value);
+  seen.push(value);
 }
 function short() {
-var x = (emit(x), 42);
-return x;
+  var x = (emit(x), 42);
+  return x;
 }
 function long() {
-var value = (emit(value), emit(typeof value), "s" + "t");
-emit(value);
-return value + value;
+  var value = (emit(value), emit(typeof value), "s" + "t");
+  emit(value);
+  return value + value;
 }
 function nested() {
-var value = (emit(function() {
-return value;
-}), 42);
-return value + seen[seen.length - 1]();
+  var value =
+    (
+      emit(
+        function() {
+          return value;
+        }
+      ),
+      42
+    );
+  return value + seen[seen.length - 1]();
 }
 function lexical() {
-try {
-const value = (emit(value), 42);
-return value;
-} catch (error) {
-return error.name;
+  try {
+    const value = (emit(value), 42);
+    return value;
+  } catch (error) {
+    return error.name;
+  }
 }
-}
-console.log(short(), long(), nested(), lexical(), seen.length, seen[0], seen[1], seen[2], seen[3]);
+console.log(
+  short(),
+  long(),
+  nested(),
+  lexical(),
+  seen.length,
+  seen[0],
+  seen[1],
+  seen[2],
+  seen[3]
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -198,4 +214,38 @@ var seen=[];function emit(value){seen.push(value)}console.log(function(){var x=(
 
 ```
 var e=[];function n(n){e.push(n)}console.log(function(){var e=(n(e),42);return e}(),function(){var e=(n(e),n(typeof e),"st");return n(e),e+e}(),function(){var t=(n(function(){return t}),42);return t+e[e.length-1]()}(),function(){try{let e=(n(e),42);return e}catch(e){return e.name}}(),e.length,e[0],e[1],e[2],e[3]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var seen = [];
+function emit(value) {
+	seen.push(value);
+}
+function short() {
+	var x = (emit(x), 42);
+	return x;
+}
+function long() {
+	var value = (emit(value), emit(typeof value), "s" + "t");
+	emit(value);
+	return value + value;
+}
+function nested() {
+	var value = (emit(function () {
+		return value;
+	}), 42);
+	return value + seen[seen.length - 1]();
+}
+function lexical() {
+	try {
+		const value = (emit(value), 42);
+		return value;
+	} catch (error) {
+		return error.name;
+	}
+}
+console.log(short(), long(), nested(), lexical(), seen.length, seen[0], seen[1], seen[2], seen[3]);
+
 ```

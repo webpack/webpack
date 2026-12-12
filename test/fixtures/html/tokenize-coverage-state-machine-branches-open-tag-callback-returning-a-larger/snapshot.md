@@ -7,7 +7,7 @@ open[0,8|1,7] text[8,9] close[9,18|11,17] attr[21,24|-1,-1] open[18,25|19,20] te
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,81]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,18] name="script" name[1,7] content[8,9] startTag[0,8] endTag[9,18]
@@ -44,4 +44,10 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[71,72]:missing-attribute
 
 ```
 <script>x</script><a foo>y</a><b foo=bar>z</b><c foo=bar>w</c><d foo>v</d><e></e>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<script>x</script><a foo>y</a><b foo=bar>z</b><c foo="bar">w</c><d foo=>v</d><e/>
 ```

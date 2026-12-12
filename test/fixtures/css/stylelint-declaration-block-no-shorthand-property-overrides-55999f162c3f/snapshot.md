@@ -26,10 +26,10 @@ Stylesheet[0,58]
 
 ```
 a {
-@media (color) {
-padding: 10px;
-padding-left: 20px;
-}
+  @media (color) {
+    padding: 10px;
+    padding-left: 20px;
+  }
 }
 ```
 
@@ -37,4 +37,10 @@ padding-left: 20px;
 
 ```
 a{@media (color){padding:10px 10px 10px 20px}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @media (color) { padding: 10px; padding-left: 20px; }}
 ```

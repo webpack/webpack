@@ -32,13 +32,13 @@ Program[0,38] sourceType="module"
 
 ```
 function f() {
-{
-var a = 1;
-}
-{
-var b = 2;
-}
-h(a, b);
+  {
+    var a = 1;
+  }
+  {
+    var b = 2;
+  }
+  h(a, b);
 }
 ```
 
@@ -52,4 +52,10 @@ function f(){{var a=1}{var b=2}h(a,b)}
 
 ```
 function f(){h(1,2)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){{var a=1}{var b=2}h(a,b)}
 ```

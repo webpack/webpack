@@ -33,3 +33,10 @@ export default true?function(){}:null;
 ```
 export default(function(){});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default (true ? function () {} : null);
+
+```

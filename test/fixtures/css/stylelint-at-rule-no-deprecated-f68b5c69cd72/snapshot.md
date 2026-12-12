@@ -20,7 +20,7 @@ Stylesheet[0,19]
 
 ```
 a {
-@apply --foo;
+  @apply --foo;
 }
 ```
 
@@ -28,4 +28,10 @@ a {
 
 ```
 a{@apply --foo}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @apply --foo; }
 ```

@@ -79,14 +79,14 @@ Program[0,154] sourceType="module"
 
 ```
 function f(o, t, k) {
-var v, d;
-if (o.d) {
-d = Object.getOwnPropertyDescriptor(t, k);
-v = d && d.value;
-} else v = t[k];
-return v;
+  var v, d;
+  if (o.d) {
+    d = Object.getOwnPropertyDescriptor(t, k);
+    v = d && d.value;
+  } else v = t[k];
+  return v;
 }
-console.log(f({d: 1}, {a: 1}, "a"), f({}, {a: 2}, "a"));
+console.log(f({ d: 1 }, { a: 1 }, "a"), f({}, { a: 2 }, "a"));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -99,4 +99,10 @@ function f(o,t,k){var v,d;if(o.d){d=Object.getOwnPropertyDescriptor(t,k);v=d&&d.
 
 ```
 function f(e,t,o){var r,a;return r=e.d?(a=Object.getOwnPropertyDescriptor(t,o))&&a.value:t[o],r}console.log(f({d:1},{a:1},"a"),f({},{a:2},"a"));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o,t,k){var v,d;if(o.d){d=Object.getOwnPropertyDescriptor(t,k);v=d&&d.value}else v=t[k];return v}console.log(f({d:1},{a:1},'a'),f({},{a:2},'a'))
 ```

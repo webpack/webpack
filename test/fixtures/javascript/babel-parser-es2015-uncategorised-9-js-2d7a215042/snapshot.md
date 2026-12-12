@@ -21,8 +21,8 @@ Program[0,37] sourceType="module"
 
 ```
 function test() {
-"use strict";
-0;
+  "use strict";
+  0;
 }
 ```
 
@@ -30,4 +30,10 @@ function test() {
 
 ```
 function test(){"use strict";0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function test() {'use strict'; 0O0; }
 ```

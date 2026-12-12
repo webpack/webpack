@@ -44,3 +44,15 @@ new it;
 ```
 require();new require;define();new define;it();new it;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+require(/* comment */)
+new require(/* comment */)
+define(/* comment */)
+new define(/* comment */)
+it(/* comment */)
+new it(/* comment */)
+
+```

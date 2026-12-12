@@ -19,7 +19,12 @@ Stylesheet[0,31]
 
 ```
 @starting-style {
-selector {
+  selector {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style { selector {} }
 ```

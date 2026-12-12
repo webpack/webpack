@@ -35,11 +35,11 @@ Stylesheet[0,96]
 
 ```
 @media (min-width: 992px) {
-@media (max-width: 1200px) {
-.container {
-position: absolute;
-}
-}
+  @media (max-width: 1200px) {
+    .container {
+      position: absolute;
+    }
+  }
 }
 ```
 
@@ -47,4 +47,16 @@ position: absolute;
 
 ```
 @media (width>=992px){@media (width<=1200px){.container{position:absolute}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width: 992px){@media (max-width: 1200px) {
+.container
+
+{position: absolute
+    }}
+}
+
 ```

@@ -76,3 +76,9 @@ import("a",(b,c)),new(import("a")),new A(import("a"));
 ```
 import("a",(b,c)),new(import("a")),new A(import("a"));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import("a", (b, c)); new (import("a")); new A(import("a"));
+```

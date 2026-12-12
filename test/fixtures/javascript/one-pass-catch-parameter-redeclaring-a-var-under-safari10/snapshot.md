@@ -43,13 +43,13 @@ Program[0,145] sourceType="module"
 
 ```
 function caught() {
-var error = 5;
-try {
-throw "thrown";
-} catch (error) {
-console.log(error);
-}
-return error;
+  var error = 5;
+  try {
+    throw "thrown";
+  } catch (error) {
+    console.log(error);
+  }
+  return error;
 }
 console.log(caught());
 ```
@@ -64,4 +64,20 @@ function caught(){var error=5;try{throw"thrown"}catch(error){console.log(error)}
 
 ```
 function caught(){var r=5;try{throw"thrown"}catch(r){console.log(r)}return r}console.log(caught());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function caught() {
+	var error = 5;
+	try {
+		throw "thrown";
+	} catch (error) {
+		console.log(error);
+	}
+	return error;
+}
+console.log(caught());
+
 ```

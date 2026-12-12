@@ -20,11 +20,17 @@ Stylesheet[0,29]
 
 ```
 button.btn-primary {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+button.btn-primary{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 button.btn-primary{color:red}

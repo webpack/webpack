@@ -111,24 +111,24 @@ Program[0,398] sourceType="module"
 ```
 var log = [];
 function use(name) {
-log.push(name);
-return log.length;
+  log.push(name);
+  return log.length;
 }
 function elsed(a, b) {
-if (!!a) {} else use("double");
-if (b) debugger; else use("debugger");
+  if (!!a) {} else use("double");
+  if (b) debugger; else use("debugger");
 }
 function cased(x, y) {
-switch (x) {
-case 1:
-use("one");
-break;
-}
-switch (use("first"), y) {
-case 2:
-use("two");
-}
-return x;
+  switch (x) {
+    case 1:
+    use("one");
+    break;
+  }
+  switch (use("first"), y) {
+    case 2:
+    use("two");
+  }
+  return x;
 }
 elsed(0, 1);
 elsed(1, 0);
@@ -153,4 +153,38 @@ var log=[];function use(name){return log.push(name),log.length}function elsed(a,
 
 ```
 var log=[];function use(name){return log.push(name),log.length}function elsed(a,b){a||use(`double`),b||use(`debugger`)}function cased(x,y){return x===1&&use(`one`),use(`first`),y===2&&use(`two`),x}elsed(0,1),elsed(1,0),cased(1,2),cased(0,0),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function use(name) {
+	log.push(name);
+	return log.length;
+}
+function elsed(a, b) {
+	if (!!a) {
+	} else use("double");
+	if (b) debugger;
+	else use("debugger");
+}
+function cased(x, y) {
+	switch (x) {
+		case 1:
+			use("one");
+			break;
+	}
+	switch ((use("first"), y)) {
+		case 2:
+			use("two");
+	}
+	return x;
+}
+elsed(0, 1);
+elsed(1, 0);
+cased(1, 2);
+cased(0, 0);
+console.log(log.join());
+
 ```

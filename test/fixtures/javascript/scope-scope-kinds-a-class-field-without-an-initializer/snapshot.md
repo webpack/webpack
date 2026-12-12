@@ -23,9 +23,9 @@ Program[0,29] sourceType="module"
 
 ```
 class C {
-f;
-[g];
-static s;
+  f;
+  [g];
+  static s;
 }
 ```
 
@@ -33,4 +33,10 @@ static s;
 
 ```
 class C{f;[g];static s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { f; [g]; static s; }
 ```

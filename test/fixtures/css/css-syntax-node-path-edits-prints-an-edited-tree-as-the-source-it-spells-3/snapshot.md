@@ -21,9 +21,9 @@ Stylesheet[0,24]
 
 ```
 @media screen {
-a {
-b: #f00;
-}
+  a {
+    b: #f00;
+  }
 }
 ```
 
@@ -31,4 +31,10 @@ b: #f00;
 
 ```
 @media screen{a{b:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen{a{b:#f00}}
 ```

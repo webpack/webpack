@@ -35,11 +35,11 @@ Stylesheet[0,70]
 
 ```
 .p {
-@media (width>=600px) {
-margin: 0 0 0-15px;
-padding: 0;
-list-style: none;
-}
+  @media (width>=600px) {
+    margin: 0 0 0-15px;
+    padding: 0;
+    list-style: none;
+  }
 }
 ```
 
@@ -50,6 +50,12 @@ list-style: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.p{@media (width>=600px){margin:0 0 0-15px;padding:0;list-style:none}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p{@media (width>=600px){margin:0 0 0-15px;padding:0;list-style:none}}

@@ -23,11 +23,17 @@ Stylesheet[0,22]
 
 ```
 a[HREF^="HTTP x"] {
-b: c;
+  b: c;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a[HREF^="HTTP x"]{b:c}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a[HREF^="HTTP x"]{b:c}

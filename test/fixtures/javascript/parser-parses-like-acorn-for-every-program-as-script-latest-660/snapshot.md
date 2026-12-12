@@ -21,8 +21,8 @@ Program[0,21] sourceType="module"
 
 ```
 class A {
-get;
-set;
+  get;
+  set;
 }
 ```
 
@@ -30,4 +30,10 @@ set;
 
 ```
 class A{get;set}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { get; set; }
 ```

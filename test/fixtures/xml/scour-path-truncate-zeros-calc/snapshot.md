@@ -25,7 +25,7 @@ Document[0,199]
 
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 0 3 3">
-  <path stroke="blue" stroke-width="0.01" fill="none" d="M5.81,0 H5.91000" />
+  <path stroke="blue" stroke-width="0.01" fill="none" d="M5.81,0 H5.91000"/>
 </svg>
 ```
 
@@ -49,4 +49,14 @@ Document[0,199]
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="5 0 3 3">
   <path stroke="blue" stroke-width="0.01" fill="none" d="M5.81,0 H5.91000"/>
 </svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 0 3 3">
+  <path stroke="blue" stroke-width="0.01" fill="none" d="M5.81,0 H5.91000" />
+</svg>
+
 ```

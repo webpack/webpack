@@ -23,3 +23,11 @@ Root[0,29]
 
 ### Some heading
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+* Something
+### Some heading
+
+```

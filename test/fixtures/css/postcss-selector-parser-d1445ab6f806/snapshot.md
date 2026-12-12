@@ -20,11 +20,17 @@ Stylesheet[0,23]
 
 ```
 -Option/root {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+-Option/root{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 -Option/root{color:red}

@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 a {
-align-items: normal;
+  align-items: normal;
 }
 ```
 
@@ -29,6 +29,12 @@ a{align-items:normal}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["ie 10"]}}: code
+
+```
+a{align-items:normal}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{align-items:normal}

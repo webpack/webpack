@@ -20,7 +20,7 @@ Stylesheet[0,35]
 
 ```
 @example custom-ident {
-baz: red;
+  baz: red;
 }
 ```
 
@@ -28,4 +28,10 @@ baz: red;
 
 ```
 @example custom-ident{baz:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@example custom-ident { baz: red; }
 ```

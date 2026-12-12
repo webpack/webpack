@@ -22,6 +22,5 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-.ab .cd span {
-}
+.ab .cd span {}
 ```

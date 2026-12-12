@@ -119,22 +119,22 @@ Program[0,434] sourceType="module"
 
 ```
 function first() {
-console.log("first");
+  console.log("first");
 }
 function second() {
-console.log("second");
+  console.log("second");
 }
 function third() {
-console.log("third");
+  console.log("third");
 }
 if (first(), 1) console.log("then");
 if ((second(), 1) || x) console.log("then");
 if (third(), 0) console.log("then"); else console.log("else");
 function fourth() {
-foo();
+  foo();
 }
 function foo() {
-console.log("foo");
+  console.log("foo");
 }
 if (fourth(), 1) console.log("then");
 if (fourth(), 1) console.log("again");
@@ -156,4 +156,31 @@ console.log("first"),console.log("then"),console.log("second"),console.log("then
 
 ```
 function first(){console.log("first")}function second(){console.log("second")}function third(){console.log("third")}first(),console.log("then"),second(),console.log("then"),third(),console.log("else");function fourth(){foo()}function foo(){console.log("foo")}fourth(),console.log("then"),fourth(),console.log("again");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function first() {
+	console.log("first");
+}
+function second() {
+	console.log("second");
+}
+function third() {
+	console.log("third");
+}
+if ((first(), 1)) console.log("then");
+if ((second(), 1) || x) console.log("then");
+if ((third(), 0)) console.log("then");
+else console.log("else");
+function fourth() {
+	foo();
+}
+function foo() {
+	console.log("foo");
+}
+if ((fourth(), 1)) console.log("then");
+if ((fourth(), 1)) console.log("again");
+
 ```

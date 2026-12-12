@@ -30,3 +30,10 @@ Document[0,134]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g><a><rect style="fill:red"/><circle/></a></g><rect/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><style>g rect{fill:red}g>circle{fill:blue}</style><g><a><rect/><circle/></a></g><rect/></svg>
+
+```

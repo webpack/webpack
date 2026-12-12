@@ -150,6 +150,58 @@ warning[310,311]:missing-qualified-rule-block warning[322,323]:missing-qualified
 
 ```
 div {
+  prop: value;
+  prop: (value);
+  prop: {value};
+  prop: [value];
+  prop: fn(value);
+  prop: fn(value)fn(value);
+  prop: value, value;
+  prop: value ,value;
+  prop: value,value;
+  prop: value , value;
+  prop: 100%100%;
+  prop: "string""string";
+  prop: #ccc#ccc;
+  prop: url(img.png)url(img.png);
+  prop: (value)(value);
+  prop: {
+    value;
+  }
+   {
+    value;
+  }
+  prop: [value][value];
+  prop: center/1em;
+  prop: center/ 1em;
+  prop: center /1em;
+  prop: center / 1em;
+  c\olor: red;
+  prop: big;
+  prop: (;);
+  prop: [;];
+  prop: {;};
+}a {
+  color: a b;
+}a {
+  color: black;
+}a {
+  color: black;
+}a {
+  color: \\ red \\ blue;
+}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+div{prop:value;prop:(value);prop:{value};prop:[value];prop:fn(value);prop:fn(value)fn(value);prop:value,value;prop:100%100%;prop:"string""string";prop:#ccc#ccc;prop:url(img.png)url(img.png);prop:(value)(value);prop:{value}{value}prop:[value][value];prop:center/1em;color:red;prop:big;prop:(;);prop:[;];prop:{;}}a{color:a b}a{color:#000}a{color:\\ red \\ blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+div {
 prop: value;
 prop: (value);
 prop: {value};
@@ -190,10 +242,4 @@ color: black;
 }a {
 color: \\ red \\ blue;
 }
-```
-
-## prints {"mode":"minify"}: code
-
-```
-div{prop:value;prop:(value);prop:{value};prop:[value];prop:fn(value);prop:fn(value)fn(value);prop:value,value;prop:100%100%;prop:"string""string";prop:#ccc#ccc;prop:url(img.png)url(img.png);prop:(value)(value);prop:{value}{value}prop:[value][value];prop:center/1em;color:red;prop:big;prop:(;);prop:[;];prop:{;}}a{color:a b}a{color:#000}a{color:\\ red \\ blue}
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-color: ThreeDShadow;
+  color: ThreeDShadow;
 }
 ```
 
@@ -27,4 +27,10 @@ color: ThreeDShadow;
 
 ```
 a{color:threedshadow}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: ThreeDShadow; }
 ```

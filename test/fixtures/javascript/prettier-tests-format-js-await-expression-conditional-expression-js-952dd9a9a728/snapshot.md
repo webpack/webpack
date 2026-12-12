@@ -72,14 +72,16 @@ Program[0,327] sourceType="module"
 
 ```
 async function f() {
-const result = typeof fn === "function" ? await fn() : null;
+  const result = typeof fn === "function" ? await fn() : null;
 }
-(async function() {
-console.log(await (true ? Promise.resolve("A") : Promise.resolve("B")));
-})();
+(
+  async function() {
+    console.log(await (true ? Promise.resolve("A") : Promise.resolve("B")));
+  }
+)();
 async function f2() {
-await (spellcheck && spellcheck.setChecking(false));
-await spellcheck && spellcheck.setChecking(false);
+  await (spellcheck && spellcheck.setChecking(false));
+  await spellcheck && spellcheck.setChecking(false);
 }
 ```
 
@@ -87,4 +89,24 @@ await spellcheck && spellcheck.setChecking(false);
 
 ```
 async function f(){const result=typeof fn==="function"?await fn():null}(async function(){console.log(await(true?Promise.resolve("A"):Promise.resolve("B")))})();async function f2(){await(spellcheck&&spellcheck.setChecking(false));await spellcheck&&spellcheck.setChecking(false)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  const result = typeof fn === 'function' ? await fn() : null;
+}
+
+(async function() {
+  console.log(
+    await (true ? Promise.resolve("A") : Promise.resolve("B"))
+  );
+})()
+
+async function f2() {
+  await (spellcheck && spellcheck.setChecking(false));
+  await spellcheck && spellcheck.setChecking(false)
+}
+
 ```

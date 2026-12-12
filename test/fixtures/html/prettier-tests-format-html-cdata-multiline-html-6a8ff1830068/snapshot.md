@@ -7,7 +7,7 @@ warning[0,9]:cdata-in-html-content comment[0,20|2,19|0,2]<! text[20,82] close[82
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,163]
   childNodes[0]: Comment[0,20] value="[CDATA[<app-alert"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -48,5 +48,23 @@ Preserve     all spaces and line breaks.
 ]]>
 
 
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<![CDATA[<app-alert>
+  Preserve     all spaces and line breaks.
+  {{ untouched }}
+</app-alert>]]>
+
+<![CDATA[
+
+
+     Preserve     all spaces and line breaks.
+
+
+]]>
 
 ```

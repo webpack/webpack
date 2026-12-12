@@ -23,7 +23,7 @@ Program[0,44] sourceType="module"
 
 ```
 function f() {
-return /a/;
+  return /a/;
 }
 require("./a");
 ```
@@ -32,4 +32,11 @@ require("./a");
 
 ```
 function f(){return/a/}require("./a");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return /a/; }
+require("./a");
 ```

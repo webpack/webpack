@@ -20,8 +20,8 @@ Stylesheet[0,40]
 
 ```
 a {
---custom-prop: value;
-top: 15px;
+  --custom-prop: value;
+  top: 15px;
 }
 ```
 
@@ -29,4 +29,10 @@ top: 15px;
 
 ```
 a{--custom-prop:value;top:15px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{\n --custom-prop: value;\n\r\n top: 15px;}"
 ```

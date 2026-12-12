@@ -19,7 +19,7 @@ Stylesheet[0,28]
 
 ```
 .a {
-border-inline-start: none;
+  border-inline-start: none;
 }
 ```
 
@@ -30,6 +30,12 @@ border-inline-start: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.a{border-inline-start:none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{border-inline-start:none}

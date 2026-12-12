@@ -23,7 +23,7 @@ Stylesheet[0,45]
 
 ```
 a {
-grid-template-columns: repeat(12, 1fr);
+  grid-template-columns: repeat(12, 1fr);
 }
 ```
 
@@ -31,4 +31,10 @@ grid-template-columns: repeat(12, 1fr);
 
 ```
 a{grid-template-columns:repeat(12,1fr)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-template-columns: repeat(12, 1fr); }
 ```

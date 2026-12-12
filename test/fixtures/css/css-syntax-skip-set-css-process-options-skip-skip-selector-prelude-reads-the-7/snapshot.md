@@ -29,14 +29,20 @@ Stylesheet[0,33]
 
 ```
 a {
-color: red;
-.b .c .d {
-color: blue;
-}
+  color: red;
+  .b .c .d {
+    color: blue;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red;.b .c .d{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red;.b .c .d{color:blue}}

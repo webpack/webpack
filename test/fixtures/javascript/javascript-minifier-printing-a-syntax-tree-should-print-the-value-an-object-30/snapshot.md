@@ -30,9 +30,13 @@ Program[0,48] sourceType="module"
 
 ```
 function f(x, g) {
-return [ {get a() {
-return 1;
-}}.a ];
+  return [
+    {
+      get a() {
+        return 1;
+      }
+    }.a
+  ];
 }
 ```
 
@@ -46,4 +50,10 @@ function f(x,g){return[{get a(){return 1}}.a]}
 
 ```
 function f(x,g){return[{get a(){return 1}}.a]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[({get a(){return 1}}).a]}
 ```

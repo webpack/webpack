@@ -35,7 +35,7 @@ Program[0,63] sourceType="module"
 
 ```
 Array.prototype[Symbol.isConcatSpreadable] = !1;
-x = [ 1 ].concat([ 2 ]);
+x = [1].concat([2]);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -48,4 +48,10 @@ Array.prototype[Symbol.isConcatSpreadable]=!1;x=[1].concat([2]);
 
 ```
 Array.prototype[Symbol.isConcatSpreadable]=!1,x=[1].concat([2]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype[Symbol.isConcatSpreadable]=!1;x=[1].concat([2])
 ```

@@ -27,8 +27,7 @@ Stylesheet[0,26]
 
 ```
 @scope (a) to (b) {
-c {
-}
+  c {}
 }
 ```
 
@@ -36,4 +35,10 @@ c {
 
 ```
 @scope(a) to (b){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (a) to (b) { c {} }
 ```

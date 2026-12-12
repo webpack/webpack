@@ -31,7 +31,7 @@ warning[26,27]:newline-in-string warning[33,34]:newline-in-string
 
 ```
 a::before {
-content: 'foo
+  content: 'foo
  bar';
 ;
 }
@@ -42,5 +42,14 @@ content: 'foo
 ```
 a:before{content:'foo
 bar';
+}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before {
+	content: 'foo
+	bar';
 }
 ```

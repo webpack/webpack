@@ -33,7 +33,7 @@ Program[0,62] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ parseFloat("x"), "xy".charCodeAt(5), +"a", "a" * 2, parseInt("") ];
+x = [parseFloat("x"), "xy".charCodeAt(5), +"a", "a" * 2, parseInt("")];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -46,4 +46,10 @@ x=[parseFloat("x"),"xy".charCodeAt(5),+"a","a"*2,parseInt("")];
 
 ```
 x=[NaN,NaN,NaN,NaN,NaN];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[parseFloat("x"),"xy".charCodeAt(5),+"a","a"*2,parseInt("")]
 ```

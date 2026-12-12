@@ -22,7 +22,7 @@ Stylesheet[0,20]
 
 ```
 a {
-p: min(1deg, 2rad);
+  p: min(1deg, 2rad);
 }
 ```
 
@@ -30,4 +30,10 @@ p: min(1deg, 2rad);
 
 ```
 a{p:min(1deg,2rad)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:min(1deg, 2rad)}
 ```

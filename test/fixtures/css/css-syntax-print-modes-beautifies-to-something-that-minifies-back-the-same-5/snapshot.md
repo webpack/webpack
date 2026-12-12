@@ -27,9 +27,9 @@ Stylesheet[0,37]
 
 ```
 .a {
---x: 1px /*!k*/ 2px;
+  --x: 1px /*!k*/ 2px;
 }.b {
-content: 'y';
+  content: 'y';
 }
 ```
 
@@ -37,4 +37,10 @@ content: 'y';
 
 ```
 .a{--x:1px /*!k*/ 2px}.b{content:"y"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{--x:1px /*!k*/ 2px}.b{content:'y'}
 ```

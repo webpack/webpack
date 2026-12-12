@@ -33,7 +33,7 @@ Stylesheet[0,83]
 
 ```
 a {
-font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
 }
 ```
 
@@ -41,4 +41,10 @@ font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
 
 ```
 a{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif; }
 ```

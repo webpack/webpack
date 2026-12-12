@@ -28,7 +28,7 @@ Stylesheet[0,49]
 
 ```
 a {
--webkit-box-shadow: 1px 1px INSET,inset 2px 2px;
+  -webkit-box-shadow: 1px 1px INSET,inset 2px 2px;
 }
 ```
 
@@ -36,4 +36,10 @@ a {
 
 ```
 a{-webkit-box-shadow:inset 1px 1px,inset 2px 2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-box-shadow:1px 1px INSET,inset 2px 2px}
 ```

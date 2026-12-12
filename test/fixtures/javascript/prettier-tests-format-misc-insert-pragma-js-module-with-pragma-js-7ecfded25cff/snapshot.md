@@ -24,7 +24,7 @@ Program[0,109] sourceType="module"
 
 ```
 function foo(bar) {
-return bar + 3 + 4;
+  return bar + 3 + 4;
 }
 ```
 
@@ -32,4 +32,20 @@ return bar + 3 + 4;
 
 ```
 function foo(bar){return bar+3+4}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/**
+ * Here lie words above pragmas
+ * 
+ * @flow
+ * @format
+ */
+
+function foo(bar) {
+  return bar + 3 + 4;
+}
+
 ```

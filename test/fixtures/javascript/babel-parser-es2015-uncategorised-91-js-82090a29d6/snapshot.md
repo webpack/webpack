@@ -23,3 +23,9 @@ import "jquery";
 ```
 import"jquery";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import "jquery"
+```

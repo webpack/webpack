@@ -40,13 +40,30 @@ Program[0,146] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const foo = () => {
-expect(arg1, arg2, arg3).toEqual({message: "test", messageType: "SMS", status: "Unknown", created: "11/01/2017 13:36"});
-};
+const foo =
+  () => {
+    expect(arg1, arg2, arg3).toEqual(
+      {
+        message: "test",
+        messageType: "SMS",
+        status: "Unknown",
+        created: "11/01/2017 13:36"
+      }
+    );
+  };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const foo=()=>{expect(arg1,arg2,arg3).toEqual({message:"test",messageType:"SMS",status:"Unknown",created:"11/01/2017 13:36"})};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const foo = () => {
+  expect(arg1, arg2, arg3).toEqual({message: 'test', messageType: 'SMS', status: 'Unknown', created: '11/01/2017 13:36'});
+};
+
 ```

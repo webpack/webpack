@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-font-family: "Noto Serif";
+  font-family: "Noto Serif";
 }
 ```
 
@@ -27,4 +27,10 @@ font-family: "Noto Serif";
 
 ```
 a{font-family:Noto Serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Noto Serif"; }
 ```

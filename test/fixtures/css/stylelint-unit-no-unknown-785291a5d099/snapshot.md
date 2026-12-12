@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-margin: url(13pix);
+  margin: url(13pix);
 }
 ```
 
@@ -27,4 +27,10 @@ margin: url(13pix);
 
 ```
 a{margin:url(13pix)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: url(13pix); }
 ```

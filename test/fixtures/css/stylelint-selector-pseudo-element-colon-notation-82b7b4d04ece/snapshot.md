@@ -21,7 +21,7 @@ Stylesheet[0,24]
 
 ```
 a:after {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -29,4 +29,10 @@ color: pink;
 
 ```
 a:after{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:after { color: pink; }
 ```

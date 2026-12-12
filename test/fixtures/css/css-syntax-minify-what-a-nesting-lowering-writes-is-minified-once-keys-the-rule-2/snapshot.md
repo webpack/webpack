@@ -29,10 +29,10 @@ Stylesheet[0,37]
 
 ```
 .t {
---c: 1;
-color: navy;
+  --c: 1;
+  color: navy;
 }.t .u {
-color: navy;
+  color: navy;
 }
 ```
 
@@ -43,6 +43,12 @@ color: navy;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
+
+```
+.t{--c:1;color:navy}.t .u{color:navy}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .t{--c:1;color:navy}.t .u{color:navy}

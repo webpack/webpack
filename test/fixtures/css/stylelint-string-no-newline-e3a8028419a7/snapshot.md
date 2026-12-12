@@ -22,7 +22,7 @@ Stylesheet[0,29]
 
 ```
 a::before {
-content: 'one';
+  content: 'one';
 }
 ```
 
@@ -30,4 +30,10 @@ content: 'one';
 
 ```
 a:before{content:"one"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { content: 'one'; }
 ```

@@ -32,12 +32,12 @@ Program[0,59] sourceType="module"
 
 ```
 export class C {
-#a() {
-return 1;
-}
-m() {
-return eval("this.#a()");
-}
+  #a() {
+    return 1;
+  }
+  m() {
+    return eval("this.#a()");
+  }
 }
 ```
 
@@ -48,6 +48,12 @@ export class C{#a(){return 1}m(){return eval("this.#a()")}}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
+
+```
+export class C{#a(){return 1}m(){return eval("this.#a()")}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 export class C{#a(){return 1}m(){return eval("this.#a()")}}

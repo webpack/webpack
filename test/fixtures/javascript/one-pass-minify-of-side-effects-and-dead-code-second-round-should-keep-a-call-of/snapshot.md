@@ -36,10 +36,11 @@ Program[0,79] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-globalThis.RegExp = function() {
-console.log("r");
-return [ "z" ];
-};
+globalThis.RegExp =
+  function() {
+    console.log("r");
+    return ["z"];
+  };
 RegExp("x");
 RegExp();
 ```
@@ -54,4 +55,10 @@ globalThis.RegExp=function(){console.log("r");return["z"]};RegExp("x");RegExp();
 
 ```
 globalThis.RegExp=function(){console.log("r");return["z"]},RegExp("x"),RegExp();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis.RegExp=function(){console.log("r");return["z"]};RegExp("x");RegExp()
 ```

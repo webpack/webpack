@@ -23,14 +23,14 @@ Root[0,391]
           children[1]: Paragraph[112,165]
             children[0]: Html[112,154] value="<unknown title=\"line 1\nline 2\n\">"
             children[1]: Html[154,164] value="</unknown>"
-          children[2]: Html[170,215] value="<div title=\"line 1\n      line 2\n    \"></div>\n"
+          children[2]: Html[170,215] value="<div title=\"line 1\n  line 2\n\"></div>\n"
   children[3]: Blockquote[216,330]
     children[0]: Paragraph[218,232]
       children: Text[218,231] value="in blockquote"
     children[1]: Paragraph[236,285]
       children[0]: Html[236,274] value="<unknown title=\"line 1\nline 2\n\">"
       children[1]: Html[274,284] value="</unknown>"
-    children[2]: Html[289,330] value="<div title=\"line 1\n>   line 2\n> \"></div>\n"
+    children[2]: Html[289,330] value="<div title=\"line 1\n  line 2\n\"></div>\n"
   children[4]: Paragraph[331,391]
     children[0]: Text[331,336] value="text "
     children[1]: Html[336,370] value="<unknown title=\"line 1\nline 2\n\">"
@@ -59,8 +59,8 @@ line 2
     "></unknown>
     
     <div title="line 1
-          line 2
-        "></div>
+      line 2
+    "></div>
 
 > in blockquote
 >
@@ -69,10 +69,49 @@ line 2
 > "></unknown>
 >
 > <div title="line 1
-> >   line 2
-> > "></div>
+>   line 2
+> "></div>
 
 text <unknown title="line 1
 line 2
 ">text </unknown> text
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<unknown title="line 1
+  line 2
+"></unknown>
+
+<div title="line 1
+  line 2
+"></div>
+
+- In list
+
+  - In list
+
+    <unknown title="line 1
+      line 2
+    "></unknown>
+
+    <div title="line 1
+      line 2
+    "></div>
+
+> in blockquote
+>
+> <unknown title="line 1
+>   line 2
+> "></unknown>
+>
+> <div title="line 1
+>   line 2
+> "></div>
+
+text <unknown title="line 1
+  line 2
+">text </unknown> text
+
 ```

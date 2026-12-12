@@ -26,9 +26,9 @@ Program[0,61] sourceType="module"
 
 ```
 class A extends B {
-X() {
-return super.y;
-}
+  X() {
+    return super.y;
+  }
 }
 ```
 
@@ -36,4 +36,15 @@ return super.y;
 
 ```
 class A extends B{X(){return super.y}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B {
+    X() {
+        return super.y
+    }
+}
+
 ```

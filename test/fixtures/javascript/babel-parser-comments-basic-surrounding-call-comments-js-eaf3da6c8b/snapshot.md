@@ -20,7 +20,7 @@ Program[0,61] sourceType="module"
 
 ```
 function a() {
-foo();
+  foo();
 }
 ```
 
@@ -28,4 +28,15 @@ foo();
 
 ```
 function a(){foo()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {
+    /* before */
+    foo();
+    /* after */
+}
+
 ```

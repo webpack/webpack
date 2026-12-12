@@ -48,7 +48,19 @@ Program[0,124] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = [ Boolean(), Number(), Number(-123), Number(!1), Number(null), String("x"), String(1), Number(" 0x1f "), Number(void 0), Number({}) ];
+a =
+  [
+    Boolean(),
+    Number(),
+    Number(-123),
+    Number(!1),
+    Number(null),
+    String("x"),
+    String(1),
+    Number(" 0x1f "),
+    Number(void 0),
+    Number({})
+  ];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -61,4 +73,10 @@ a=[Boolean(),Number(),Number(-123),Number(!1),Number(null),String("x"),String(1)
 
 ```
 a=[!1,0,-123,0,0,"x","1",31,NaN,Number({})];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a=[Boolean(),Number(),Number(-123),Number(!1),Number(null),String("x"),String(1),Number(" 0x1f "),Number(void 0),Number({})]
 ```

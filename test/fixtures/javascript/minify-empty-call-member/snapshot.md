@@ -40,11 +40,11 @@ Program[0,133] sourceType="module"
 
 ```
 function rect() {
-try {
-return function(element) {}().width;
-} catch (error) {
-return error.name;
-}
+  try {
+    return function(element) {}().width;
+  } catch (error) {
+    return error.name;
+  }
 }
 console.log(rect());
 ```
@@ -59,4 +59,18 @@ function rect(){try{return function(element){}().width}catch(error){return error
 
 ```
 function rect(){try{return(void 0).width}catch(error){return error.name}}console.log(rect());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function rect() {
+	try {
+		return (function (element) {})().width;
+	} catch (error) {
+		return error.name;
+	}
+}
+console.log(rect());
+
 ```

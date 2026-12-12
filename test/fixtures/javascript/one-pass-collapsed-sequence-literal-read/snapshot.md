@@ -53,12 +53,12 @@ Program[0,181] sourceType="module"
 
 ```
 function pure() {
-var value = (0, "s");
-return value.length;
+  var value = (0, "s");
+  return value.length;
 }
 function effect() {
-var value = (console.log("runs"), "s");
-return value.length;
+  var value = (console.log("runs"), "s");
+  return value.length;
 }
 console.log(pure(), effect());
 ```
@@ -79,4 +79,19 @@ function pure(){return 1}function effect(){return(console.log("runs"),"s").lengt
 
 ```
 function pure(){return 1}function effect(){return(console.log("runs"),"s").length}console.log(pure(),effect());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function pure() {
+	var value = (0, "s");
+	return value.length;
+}
+function effect() {
+	var value = (console.log("runs"), "s");
+	return value.length;
+}
+console.log(pure(), effect());
+
 ```

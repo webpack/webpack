@@ -23,7 +23,7 @@ Stylesheet[0,45]
 
 ```
 a {
-font-family: Comic Sans, serif;
+  font-family: Comic Sans, serif;
 }
 ```
 
@@ -31,4 +31,10 @@ font-family: Comic Sans, serif;
 
 ```
 a{font-family:Comic Sans,serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Comic/* foo */Sans, serif; }
 ```

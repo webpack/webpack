@@ -37,14 +37,14 @@ Stylesheet[0,75]
 
 ```
 b a {
-color: red;
+  color: red;
 }@media print {
-#c a {
-color: red;
-}
-a {
-color: red;
-}
+  #c a {
+    color: red;
+  }
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -52,4 +52,10 @@ color: red;
 
 ```
 b a{color:red}@media print{#c a,a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+b a { color: red; } @media print { #c a { color: red; } a { color: red; } }
 ```

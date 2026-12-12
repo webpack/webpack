@@ -42,12 +42,19 @@ Program[0,94] sourceType="module"
 
 ```
 function f(a) {
-var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : eval("a");
-return b;
+  var b =
+    arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : eval("a");
+  return b;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:eval("a");return b}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:eval("a");return b}

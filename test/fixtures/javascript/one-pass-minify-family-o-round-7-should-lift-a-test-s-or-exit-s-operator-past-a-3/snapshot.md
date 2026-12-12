@@ -26,11 +26,17 @@ Program[0,33] sourceType="module"
 
 ```
 function* g() {
-if (!(a(), yield)) c();
+  if (!(a(), yield)) c();
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function*g(){if(!(a(),yield))c()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function*g(){if(!(a(),yield))c()}

@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] open[22,28|23,27] 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,179]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,179] name="html" name[17,21] content[22,179] startTag[16,22]
     childNodes[0]: Element[22,69] name="head" name[23,27] content[28,69] startTag[22,28]
@@ -41,4 +41,12 @@ Document[0,0]
 ```
 <!doctype html><head><meta charset=utf-8><title>g274</title></head><body><main id=m274><p data-i=274>A&B 2<ul><li>8<li>21</ul></main>
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>
+<html><head><meta charset="utf-8"><title>g274</title></head><body><main id="m274"><p data-i="274">A&amp;B 2</p><ul><li>8</li><li>21</li></ul></main></body></html>
+
 ```

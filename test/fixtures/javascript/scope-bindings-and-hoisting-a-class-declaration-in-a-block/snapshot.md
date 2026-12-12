@@ -25,8 +25,8 @@ Program[0,27] sourceType="module"
 
 ```
 {
-class C {}
-var v;
+  class C {}
+  var v;
 }
 v;
 C;
@@ -36,4 +36,10 @@ C;
 
 ```
 {class C{}var v}v;C;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{ class C {} var v; } v; C;
 ```

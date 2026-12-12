@@ -26,6 +26,12 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-p, img:not(a , div) {
-}
+p, img:not(a , div) {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p, img:not(a
+, div) {}
 ```

@@ -114,25 +114,25 @@ Program[0,622] sourceType="module"
 
 ```
 function divide(count) {
-var share = 3 / count;
-return share = share;
+  var share = 3 / count;
+  return share = share;
 }
 function declared(value) {
-var tripled = value * 3;
-var copy = tripled = tripled;
-return copy;
+  var tripled = value * 3;
+  var copy = tripled = tripled;
+  return copy;
 }
 function again(value) {
-var kept = value + 1;
-return (kept = kept) + kept;
+  var kept = value + 1;
+  return (kept = kept) + kept;
 }
 function compound(value) {
-var sum = value + 1;
-return sum += sum;
+  var sum = value + 1;
+  return sum += sum;
 }
 function other(value, next) {
-var kept = value + 1;
-return [ kept = next, kept ];
+  var kept = value + 1;
+  return [kept = next, kept];
 }
 console.log(divide(2), declared(2), again(1), compound(1), other(1, 5));
 ```
@@ -153,4 +153,34 @@ function divide(count){return 3/count}function declared(value){return value*3}fu
 
 ```
 console.log(3/2,6,function(){var r=2;return(r=r)+r}(),function(){var r=2;return r+r}(),function(){var t=2;return[t=5,t]}());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// `x=x` printing as its read takes the value a declarator before sets.
+function divide(count) {
+	var share = 3 / count;
+	return (share = share);
+}
+function declared(value) {
+	var tripled = value * 3;
+	var copy = (tripled = tripled);
+	return copy;
+}
+// One read again, or set to something else, keeps the name.
+function again(value) {
+	var kept = value + 1;
+	return (kept = kept) + kept;
+}
+function compound(value) {
+	var sum = value + 1;
+	return (sum += sum);
+}
+function other(value, next) {
+	var kept = value + 1;
+	return [(kept = next), kept];
+}
+console.log(divide(2), declared(2), again(1), compound(1), other(1, 5));
+
 ```

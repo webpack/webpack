@@ -26,9 +26,9 @@ Program[0,33] sourceType="module"
 
 ```
 switch (x()) {
-default:
-var v = 1;
-g(v);
+  default:
+  var v = 1;
+  g(v);
 }
 ```
 
@@ -42,4 +42,10 @@ switch(x()){default:var v=1;g(v)}
 
 ```
 x();var v=1;g(v);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(x()){default:var v=1;g(v)}
 ```

@@ -55,24 +55,32 @@ Program[0,107] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-class K {
-a() {
-return 1;
-}
-get b() {
-return 2;
-}
-static c() {
-return 3;
-}
-}
-g(K, {m() {
-return 4;
-}, get n() {
-return 5;
-}});
-})();
+(
+  () => {
+    class K {
+      a() {
+        return 1;
+      }
+      get b() {
+        return 2;
+      }
+      static c() {
+        return 3;
+      }
+    }
+    g(
+      K,
+      {
+        m() {
+          return 4;
+        },
+        get n() {
+          return 5;
+        }
+      }
+    );
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -85,4 +93,10 @@ return 5;
 
 ```
 g(class{a(){return 1}get b(){return 2}static c(){return 3}},{m:()=>4,get n(){return 5}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{class K{a(){return 1}get b(){return 2}static c(){return 3}}g(K,{m(){return 4},get n(){return 5}})})()
 ```

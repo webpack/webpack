@@ -20,11 +20,17 @@ Stylesheet[0,26]
 
 ```
 a {
-border: currentcolor red;
+  border: currentcolor red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{border:currentcolor red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{border:currentcolor red}

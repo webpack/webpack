@@ -29,7 +29,7 @@ Stylesheet[0,56]
 
 ```
 a {
-color: oklch(calc(0.1234 + 1.0001) 0.1234 0.1234);
+  color: oklch(calc(0.1234 + 1.0001) 0.1234 0.1234);
 }
 ```
 
@@ -37,4 +37,10 @@ color: oklch(calc(0.1234 + 1.0001) 0.1234 0.1234);
 
 ```
 a{color:oklch(1.1235 .1234 .1234)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: oklch(calc(0.1234 + 1.0001) 0.1234 0.1234); }
 ```

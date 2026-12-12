@@ -25,8 +25,8 @@ Program[0,42] sourceType="module"
 
 ```
 function f() {
-var a = 1;
-g(a);
+  var a = 1;
+  g(a);
 }
 ```
 
@@ -40,4 +40,10 @@ function f(){var a=1;g(a)}
 
 ```
 function f(){g(1)/* keep */}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var a = 1; g(a) /* keep */ }
 ```

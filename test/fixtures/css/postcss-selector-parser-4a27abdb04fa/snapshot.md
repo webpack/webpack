@@ -15,3 +15,9 @@ Stylesheet[0,22]
 ```
 error[22,22]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[[[[[[[[[[[{color:red}
+```

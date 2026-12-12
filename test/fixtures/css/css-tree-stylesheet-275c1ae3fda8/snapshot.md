@@ -19,11 +19,17 @@ Stylesheet[0,12]
 
 ```
 s {
-p: v;
+  p: v;
 }@test;
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+s{p:v}@test;
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 s{p:v}@test;

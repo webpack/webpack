@@ -29,12 +29,12 @@ Stylesheet[0,76]
 
 ```
 @media print {
-::-webkit-input-placeholder {
-color: red;
-}
-::placeholder {
-color: red;
-}
+  ::-webkit-input-placeholder {
+    color: red;
+  }
+  ::placeholder {
+    color: red;
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ color: red;
 
 ```
 @media print{::placeholder{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{::-webkit-input-placeholder{color:red}::placeholder{color:red}}
 ```

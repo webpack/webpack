@@ -24,11 +24,13 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-static {
-let {a} = {};
-}
-});
+(
+  class {
+    static {
+      let { a } = {};
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -41,4 +43,10 @@ let {a} = {};
 
 ```
 (class{});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{static{let{a}={}}})
 ```

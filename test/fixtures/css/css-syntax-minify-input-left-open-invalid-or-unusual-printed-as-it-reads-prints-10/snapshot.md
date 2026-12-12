@@ -25,12 +25,18 @@ warning[14,15]:unexpected-right-curly-bracket
 
 ```
 .z {
-color: t;
-eal;
+  color: t;
+  eal;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.z{color:t;eal}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .z{color:t;eal}

@@ -25,11 +25,11 @@ Program[0,35] sourceType="module"
 
 ```
 try {
-a;
+  a;
 } catch {
-b;
+  b;
 } finally {
-c;
+  c;
 }
 ```
 
@@ -37,4 +37,10 @@ c;
 
 ```
 try{a}catch{b}finally{c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try { a } catch { b } finally { c }
 ```

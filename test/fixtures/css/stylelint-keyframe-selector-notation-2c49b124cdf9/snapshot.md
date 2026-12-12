@@ -28,10 +28,8 @@ Stylesheet[0,44]
 
 ```
 @keyframes foo {
-cover 0% {
-}
-cover 100% {
-}
+  cover 0% {}
+  cover 100% {}
 }
 ```
 
@@ -39,4 +37,10 @@ cover 100% {
 
 ```
 @keyframes foo{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo { cover 0% {} cover 100% {} }
 ```

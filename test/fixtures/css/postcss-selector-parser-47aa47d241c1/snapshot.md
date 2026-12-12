@@ -31,7 +31,7 @@ Stylesheet[0,34]
 
 ```
 [foo | bar = "baz" i] {
-color: red;
+  color: red;
 }
 ```
 
@@ -39,4 +39,10 @@ color: red;
 
 ```
 [foo| bar=baz i]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[ foo | bar = "baz" i ]{color:red}
 ```

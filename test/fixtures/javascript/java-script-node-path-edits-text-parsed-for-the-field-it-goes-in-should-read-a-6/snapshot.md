@@ -22,7 +22,7 @@ Program[0,15] sourceType="module"
 
 ```
 a: b: for (;;) {
-x;
+  x;
 }
 ```
 
@@ -30,4 +30,10 @@ x;
 
 ```
 a:b:for(;;){x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:b:for(;;){x;}
 ```

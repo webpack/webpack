@@ -20,8 +20,8 @@ Stylesheet[0,32]
 
 ```
 a {
-margin-top: 1px;
-margin-top: 2px;
+  margin-top: 1px;
+  margin-top: 2px;
 }
 ```
 
@@ -29,4 +29,10 @@ margin-top: 2px;
 
 ```
 a{margin-top:2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin-top:1px;margin-top:2px}
 ```

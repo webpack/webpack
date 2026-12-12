@@ -43,13 +43,13 @@ Stylesheet[27,334]
 
 ```
 /*! Icons 1.0 | MIT */.mdi-a:before {
-content: "\F01C9";
+  content: "\F01C9";
 }.emoji:after {
-content: "\1F600 !";
+  content: "\1F600 !";
 }.bmp:before {
-content: "\e900";
+  content: "\e900";
 }.\1F600  {
-color: red;
+  color: red;
 }
 ```
 
@@ -63,4 +63,19 @@ color: red;
 
 ```
 @charset "UTF-8";.mdi-a:before{content:"󰇉"}.emoji:after{content:"😀!"}.bmp:before{content:"\e900"}.\1F600 {color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* cssom: declareCharset */
+/* A string's escape of a character past U+FFFF is written as the character,
+   and the stylesheet then opens with `@charset` so it is read as UTF-8. */
+
+/*! Icons 1.0 | MIT */
+.mdi-a:before { content: "\F01C9" }
+.emoji:after { content: "\1F600 !" }
+.bmp:before { content: "\e900" }
+.\1F600 { color: red }
+
 ```

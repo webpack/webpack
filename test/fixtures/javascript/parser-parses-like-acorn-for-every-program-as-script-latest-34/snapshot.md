@@ -27,11 +27,17 @@ Program[0,30] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(a = 1, {b}, [c], ...d) => 0;
+(a = 1, { b }, [c], ...d) => 0;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (a=1,{b},[c],...d)=>0;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(a = 1, { b }, [c], ...d) => 0
 ```

@@ -22,9 +22,12 @@ Program[0,45] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var x = (() => {
-foo();
-})();
+var x =
+  (
+    () => {
+      foo();
+    }
+  )();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -37,4 +40,11 @@ var x=(()=>{foo()})();
 
 ```
 var x=void 0;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = /* @__PURE__ */ (() => { foo() })();
+
 ```

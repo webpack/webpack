@@ -25,11 +25,17 @@ error[22,22]:eof-in-string
 
 ```
 /*! keep */.b {
---x: "foo";
+  --x: "foo";
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+/*! keep */.b{--x:"foo
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 /*! keep */.b{--x:"foo

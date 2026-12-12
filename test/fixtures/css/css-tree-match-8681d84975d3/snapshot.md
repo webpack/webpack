@@ -24,7 +24,7 @@ Stylesheet[0,12]
 
 ```
 a {
-p: a, a, b;
+  p: a, a, b;
 }
 ```
 
@@ -32,4 +32,10 @@ p: a, a, b;
 
 ```
 a{p:a,a,b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:a, a, b}
 ```

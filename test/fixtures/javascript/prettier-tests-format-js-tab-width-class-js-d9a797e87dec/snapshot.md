@@ -52,14 +52,14 @@ Program[0,168] sourceType="module"
 
 ```
 class A {
-method() {
-var x = 1;
-while (typeof x == "number" || typeof x == "string") {
-x = x + 1;
-if (true) x = "";
-}
-var z = x;
-}
+  method() {
+    var x = 1;
+    while (typeof x == "number" || typeof x == "string") {
+      x = x + 1;
+      if (true) x = "";
+    }
+    var z = x;
+  }
 }
 ```
 
@@ -67,4 +67,20 @@ var z = x;
 
 ```
 class A{method(){var x=1;while(typeof x=="number"||typeof x=="string"){x=x+1;if(true)x=""}var z=x}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  method() {
+    var x = 1;
+    while(typeof x == "number" || typeof x == "string") {
+        x = x + 1;
+        if (true) x = "";
+    }
+    var z = x;
+  }
+}
+
 ```

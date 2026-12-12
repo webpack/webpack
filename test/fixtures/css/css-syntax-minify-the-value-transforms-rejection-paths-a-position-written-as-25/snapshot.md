@@ -24,11 +24,17 @@ Stylesheet[0,41]
 
 ```
 a {
-background-position: left 10px top 20px;
+  background-position: left 10px top 20px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background-position:left 10px top 20px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background-position:left 10px top 20px}

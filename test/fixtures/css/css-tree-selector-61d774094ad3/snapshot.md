@@ -20,11 +20,17 @@ Stylesheet[0,14]
 
 ```
 *|E {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+*|E{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 *|E{color:red}

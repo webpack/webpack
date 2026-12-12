@@ -27,13 +27,19 @@ Stylesheet[0,112]
 
 ```
 a {
-border-block-start-width: thin;
-border-block-start-style: solid;
-border-block-start-color: rgba(var(--c),var(--o));
+  border-block-start-width: thin;
+  border-block-start-style: solid;
+  border-block-start-color: rgba(var(--c),var(--o));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{border-block-start-width:thin;border-block-start-style:solid;border-block-start-color:rgba(var(--c),var(--o))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{border-block-start-width:thin;border-block-start-style:solid;border-block-start-color:rgba(var(--c),var(--o))}

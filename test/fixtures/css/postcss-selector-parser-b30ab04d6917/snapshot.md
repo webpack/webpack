@@ -38,7 +38,7 @@ Stylesheet[0,73]
 
 ```
 [href*="test.com"][rel='external'][id][class~="test"] > [name] {
-color: red;
+  color: red;
 }
 ```
 
@@ -46,4 +46,10 @@ color: red;
 
 ```
 [href*="test.com"][rel=external][id][class~=test]>[name]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[href*="test.com"][rel='external'][id][class~="test"] > [name]{color:red}
 ```

@@ -21,9 +21,9 @@ Stylesheet[0,16]
 
 ```
 a {
-@media s {
-b: 1;
-}
+  @media s {
+    b: 1;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ a{@media s{b:1}}
 ["QualifiedRule",["child",[0],{"@":1}],["source",[{"@":1}],"a"]]
 ["AtRule",["name",[],"media"]]
 ["Declaration",["name",[],"b"]]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{@media s{b:1}}
 ```

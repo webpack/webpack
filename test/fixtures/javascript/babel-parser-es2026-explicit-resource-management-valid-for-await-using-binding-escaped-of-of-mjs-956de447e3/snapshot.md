@@ -27,3 +27,10 @@ for await (using o\u0066 of of) ;
 ```
 for await(using o\u0066 of of);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for await (using \u006ff of of);
+
+```

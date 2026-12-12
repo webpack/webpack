@@ -21,3 +21,9 @@ Program[0,32] sourceType="module"
 ```
 import(`./locales/${locale}.js`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`./locales/${locale}.js`)
+```

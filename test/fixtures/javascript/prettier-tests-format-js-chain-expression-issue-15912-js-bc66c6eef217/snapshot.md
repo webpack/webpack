@@ -28,3 +28,12 @@ Program[0,46] sourceType="module"
 ```
 test().test2().test2(thing?.something);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+test()
+  .test2()
+  .test2(thing?.something);
+
+```

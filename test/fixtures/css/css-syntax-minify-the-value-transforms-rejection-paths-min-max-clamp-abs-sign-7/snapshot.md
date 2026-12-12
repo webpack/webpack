@@ -21,7 +21,7 @@ Stylesheet[0,19]
 
 ```
 a {
-x: min(-5px,-2px);
+  x: min(-5px,-2px);
 }
 ```
 
@@ -29,4 +29,10 @@ x: min(-5px,-2px);
 
 ```
 a{x:calc(-5px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:min(-5px,-2px)}
 ```

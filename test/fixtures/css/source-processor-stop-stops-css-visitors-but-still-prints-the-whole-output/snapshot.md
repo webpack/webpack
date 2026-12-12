@@ -29,11 +29,11 @@ Stylesheet[0,43]
 
 ```
 a {
-color: red;
+  color: red;
 }b {
-top: 0;
+  top: 0;
 }c {
-left: 0;
+  left: 0;
 }
 ```
 
@@ -41,4 +41,12 @@ left: 0;
 
 ```
 a{color:red}b{top:0}c{left:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: red }
+b { top: 0 }
+c { left: 0 }
 ```

@@ -63,26 +63,26 @@ Program[0,128] sourceType="module"
 
 ```
 function f(a) {
-if (a) {
-x();
-z();
-return;
-}
-y();
+  if (a) {
+    x();
+    z();
+    return;
+  }
+  y();
 }
 function g(a) {
-if (a) {
-x();
-return void 0;
-}
-return y();
+  if (a) {
+    x();
+    return void 0;
+  }
+  return y();
 }
 function h(a) {
-if (a) {
-x();
-return;
-}
-if (b) c();
+  if (a) {
+    x();
+    return;
+  }
+  if (b) c();
 }
 ```
 
@@ -96,4 +96,10 @@ function f(a){if(a){x();z();return}y()}function g(a){if(a){x();return void 0}ret
 
 ```
 function f(n){if(n)x(),z();else y()}function g(n){if(n)x();else return y()}function h(n){if(n)x();else b&&c()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a){x();z();return}y()}function g(a){if(a){x();return void 0}return y()}function h(a){if(a){x();return}if(b)c()}
 ```

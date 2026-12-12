@@ -20,11 +20,17 @@ Stylesheet[0,32]
 
 ```
 a {
-background-position: left 10px;
+  background-position: left 10px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background-position:left 10px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background-position:left 10px}

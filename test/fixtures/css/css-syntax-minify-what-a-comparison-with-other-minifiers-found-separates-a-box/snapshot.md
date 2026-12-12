@@ -30,7 +30,7 @@ Stylesheet[0,43]
 
 ```
 a {
-box-shadow: 0 0 0 2px rgb(var(--p)) inset;
+  box-shadow: 0 0 0 2px rgb(var(--p)) inset;
 }
 ```
 
@@ -38,4 +38,10 @@ box-shadow: 0 0 0 2px rgb(var(--p)) inset;
 
 ```
 a{box-shadow:0 0 0 2px rgb(var(--p))inset}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{box-shadow:0 0 0 2px rgb(var(--p)) inset}
 ```

@@ -26,13 +26,22 @@ Program[0,32] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {set 10(w) {
-m_null = w;
-}};
+x =
+  {
+    set 10(w) {
+      m_null = w;
+    }
+  };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x={set 10(w){m_null=w}};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { set 10(w) { m_null = w } }
 ```

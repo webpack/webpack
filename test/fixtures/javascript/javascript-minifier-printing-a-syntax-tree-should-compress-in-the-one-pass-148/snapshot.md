@@ -40,11 +40,12 @@ Program[0,109] sourceType="module"
 
 ```
 function f(o) {
-var h = function() {
-return o.m;
-};
-const k = () => undeclaredY;
-return [ h()(), typeof k() ];
+  var h =
+    function() {
+      return o.m;
+    };
+  const k = () => undeclaredY;
+  return [h()(), typeof k()];
 }
 ```
 
@@ -58,4 +59,10 @@ function f(o){var h=function(){return o.m};const k=()=>undeclaredY;return[h()(),
 
 ```
 function f(n){return[(0,n.m)(),typeof(0,undeclaredY)]}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o) { var h = function () { return o.m }; const k = () => undeclaredY; return [h()(), typeof k()] }
 ```

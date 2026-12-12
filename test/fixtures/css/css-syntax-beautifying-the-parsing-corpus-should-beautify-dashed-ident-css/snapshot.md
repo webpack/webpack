@@ -47,6 +47,27 @@ Stylesheet[0,205]
 
 ```
 :root {
+  --main-color: #06c;
+  --accent-color: #006;
+}.foo {
+  --fg-color: blue;
+}#foo h1 {
+  color: var(--main-color);
+}@--custom {}@--library1-custom {}.class {
+  --vendor-property: --vendor-function("test");
+}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+:root{--main-color:#06c;--accent-color:#006}.foo{--fg-color:blue}#foo h1{color:var(--main-color)}@--custom{}@--library1-custom{}.class{--vendor-property:--vendor-function("test")}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:root {
 --main-color: #06c;
 --accent-color: #006;
 }.foo {
@@ -58,10 +79,4 @@ color: var(--main-color);
 }.class {
 --vendor-property: --vendor-function("test");
 }
-```
-
-## prints {"mode":"minify"}: code
-
-```
-:root{--main-color:#06c;--accent-color:#006}.foo{--fg-color:blue}#foo h1{color:var(--main-color)}@--custom{}@--library1-custom{}.class{--vendor-property:--vendor-function("test")}
 ```

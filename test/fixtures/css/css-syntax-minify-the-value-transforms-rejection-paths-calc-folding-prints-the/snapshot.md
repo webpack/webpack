@@ -23,7 +23,7 @@ Stylesheet[0,20]
 
 ```
 a {
-x: calc(1cm + 1mm);
+  x: calc(1cm + 1mm);
 }
 ```
 
@@ -37,4 +37,10 @@ a{x:11mm}
 
 ```
 a{x:11mm}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(1cm + 1mm)}
 ```

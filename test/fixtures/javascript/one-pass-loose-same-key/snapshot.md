@@ -176,27 +176,40 @@ Program[0,581] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var object = {p: 1, nan: NaN, f: function(value) {
-return value * 10;
-}};
-console.log(object.p === object.p, object.nan !== object.nan, object.f === object.f, object.f(2));
+var object =
+  {
+    p: 1,
+    nan: NaN,
+    f: function(value) {
+      return value * 10;
+    }
+  };
+console.log(
+  object.p === object.p,
+  object.nan !== object.nan,
+  object.f === object.f,
+  object.f(2)
+);
 var calls = 0;
-var tricky = {get p() {
-return calls++ % 2 ? 1 : "1";
-}};
+var tricky =
+  {
+    get p() {
+      return calls++ % 2 ? 1 : "1";
+    }
+  };
 console.log(tricky.p === tricky.p, tricky.p !== tricky.p);
 var unset = undefined;
 try {
-console.log(later.p === later.p);
+  console.log(later.p === later.p);
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
-var later = {p: 2};
+var later = { p: 2 };
 console.log(later.p === later.p, unset === unset);
 function read(value) {
-return value.p === value.p;
+  return value.p === value.p;
 }
-console.log(read({p: 3}));
+console.log(read({ p: 3 }));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -221,4 +234,40 @@ var object={p:1,nan:NaN,f:function(value){return value*10}};console.log(object.p
 
 ```
 var e={p:1,nan:NaN,f:function(e){return e*10}};console.log(!0,!0,e.f===e.f,e.f(2));var t=0,o={get p(){return t++%2?1:"1"}};console.log(o.p===o.p,o.p!==o.p);var l;try{console.log(a.p===a.p)}catch(e){console.log(e.name)}var a={p:2};console.log(a.p===a.p,l===l),console.log(function(e){return e.p===e.p}({p:3}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var object = {
+	p: 1,
+	nan: NaN,
+	f: function (value) {
+		return value * 10;
+	}
+};
+console.log(object.p === object.p, object.nan !== object.nan, object.f === object.f, object.f(2));
+
+var calls = 0;
+var tricky = {
+	get p() {
+		return calls++ % 2 ? 1 : "1";
+	}
+};
+console.log(tricky.p === tricky.p, tricky.p !== tricky.p);
+
+var unset = undefined;
+try {
+	console.log(later.p === later.p);
+} catch (e) {
+	console.log(e.name);
+}
+var later = { p: 2 };
+console.log(later.p === later.p, unset === unset);
+
+function read(value) {
+	return value.p === value.p;
+}
+console.log(read({ p: 3 }));
+
 ```

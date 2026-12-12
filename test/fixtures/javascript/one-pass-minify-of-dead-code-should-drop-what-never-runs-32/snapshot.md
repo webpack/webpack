@@ -54,19 +54,19 @@ Program[0,147] sourceType="module"
 ```
 var e = 1;
 try {} catch (e) {
-try {} catch (e) {
-var e = "e";
-}
+  try {} catch (e) {
+    var e = "e";
+  }
 }
 function f() {
-if (0) {
-try {
-x();
-} catch (e) {
-var e = "e";
-}
-}
-return typeof e;
+  if (0) {
+    try {
+      x();
+    } catch (e) {
+      var e = "e";
+    }
+  }
+  return typeof e;
 }
 ```
 
@@ -80,4 +80,11 @@ var e=1;try{}catch(e){try{}catch(e){var e="e"}}function f(){if(0){try{x()}catch(
 
 ```
 var e=1;try{}catch(e){try{}catch(e){}}function f(){if(0)try{x()}catch(e){var e}return typeof e}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var e = 1; try {} catch (e) { try {} catch (e) { var e = "e" } } function f() { if (0) { try { x() } catch (e) { var e = "e" } } return typeof e }
+
 ```

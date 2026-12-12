@@ -21,7 +21,7 @@ warning[12,13]:unexpected-right-curly-bracket
 
 ```
 @media {
-!!!;
+  !!!;
 }
 ```
 
@@ -29,4 +29,10 @@ warning[12,13]:unexpected-right-curly-bracket
 
 ```
 @media{!!!}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media{ !!! }
 ```

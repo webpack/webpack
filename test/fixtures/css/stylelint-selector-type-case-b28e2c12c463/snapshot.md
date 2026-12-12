@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 myParentClass {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -27,4 +27,10 @@ color: pink;
 
 ```
 myParentClass{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+myParentClass { color: pink; }
 ```

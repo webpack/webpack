@@ -36,13 +36,13 @@ Program[0,121] sourceType="module"
 
 ```
 class memberExpr {
-cde() {
-abc("cde");
-}
-static fgh() {
-abc("fgh");
-fgh();
-}
+  cde() {
+    abc("cde");
+  }
+  static fgh() {
+    abc("fgh");
+    fgh();
+  }
 }
 ```
 
@@ -50,4 +50,19 @@ fgh();
 
 ```
 class memberExpr{cde(){abc("cde")}static fgh(){abc("fgh");fgh()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class memberExpr {
+					cde() {
+						abc("cde");
+					}
+
+					static fgh() {
+						abc("fgh");
+						fgh();
+					}
+				}
 ```

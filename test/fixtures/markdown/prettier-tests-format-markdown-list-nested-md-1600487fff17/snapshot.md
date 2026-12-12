@@ -29,3 +29,12 @@ Root[0,36]
   - Level 2
     - Level 3
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- Level 1
+  - Level 2
+    - Level 3
+
+```

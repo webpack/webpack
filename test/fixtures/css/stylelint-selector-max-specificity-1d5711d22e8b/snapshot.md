@@ -29,9 +29,14 @@ Stylesheet[0,35]
 
 ```
 .thing .thing2 {
-&.nested {
-#pop {
+  &.nested {
+    #pop {}
+  }
 }
-}
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.thing .thing2 {&.nested {#pop {}}}
 ```

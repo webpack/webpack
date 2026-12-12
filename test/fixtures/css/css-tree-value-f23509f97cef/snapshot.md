@@ -19,7 +19,7 @@ Stylesheet[0,13]
 
 ```
 a {
-p: test();
+  p: test();
 }
 ```
 
@@ -27,4 +27,10 @@ p: test();
 
 ```
 a{p:test()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:test(  )}
 ```

@@ -23,14 +23,20 @@ Stylesheet[0,39]
 
 ```
 @keyframes k {
-0% {
---l: 1;
---l: 2 !important;
-}
+  0% {
+    --l: 1;
+    --l: 2 !important;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@keyframes k{0%{--l:1;--l:2!important}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes k{0%{--l:1;--l:2!important}}

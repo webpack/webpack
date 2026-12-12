@@ -21,7 +21,7 @@ Stylesheet[0,23]
 
 ```
 @CHARSET "utf-8";a {
-b: c;
+  b: c;
 }
 ```
 
@@ -29,4 +29,10 @@ b: c;
 
 ```
 a{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@CHARSET "utf-8";a{b:c}
 ```

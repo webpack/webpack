@@ -23,7 +23,7 @@ Stylesheet[0,26]
 
 ```
 a {
-color: min(1px, 2%);
+  color: min(1px, 2%);
 }
 ```
 
@@ -31,4 +31,10 @@ color: min(1px, 2%);
 
 ```
 a{color:min(1px,2%)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: min(1px, 2%); }
 ```

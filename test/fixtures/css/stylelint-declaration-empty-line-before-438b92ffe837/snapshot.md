@@ -19,7 +19,7 @@ Stylesheet[0,43]
 
 ```
 a {
-bottom: 5px;
+  bottom: 5px;
 }
 ```
 
@@ -27,4 +27,10 @@ bottom: 5px;
 
 ```
 a{bottom:5px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"a {\r\n /* I am a comment */ \r\n bottom: 5px;}"
 ```

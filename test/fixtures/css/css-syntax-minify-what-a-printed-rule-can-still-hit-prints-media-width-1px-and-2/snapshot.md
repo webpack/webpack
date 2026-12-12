@@ -31,9 +31,9 @@ Stylesheet[0,42]
 
 ```
 @media (width>1px) and (width<2px) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ b: c;
 
 ```
 @media (1px<width<2px){a{b:c}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width>1px) and (width<2px){a{b:c}}
 ```

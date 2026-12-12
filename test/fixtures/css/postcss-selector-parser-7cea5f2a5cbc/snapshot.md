@@ -25,7 +25,7 @@ Stylesheet[0,48]
 
 ```
 :BEFORE:AFTER:FIRST-LETTER:FIRST-LINE {
-color: red;
+  color: red;
 }
 ```
 
@@ -33,4 +33,10 @@ color: red;
 
 ```
 :before:after:first-letter:first-line{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:BEFORE:AFTER:FIRST-LETTER:FIRST-LINE{color:red}
 ```

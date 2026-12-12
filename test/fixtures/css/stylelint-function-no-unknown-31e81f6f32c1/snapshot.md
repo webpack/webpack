@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 a {
-transform: bar(1px);
+  transform: bar(1px);
 }
 ```
 
@@ -28,4 +28,10 @@ transform: bar(1px);
 
 ```
 a{transform:bar(1px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: bar(1px); }
 ```

@@ -26,13 +26,19 @@ Stylesheet[0,35]
 
 ```
 @container Card (width>0px) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@container Card (width>0px){a{b:c}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @container Card (width>0px){a{b:c}}

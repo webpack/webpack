@@ -22,11 +22,15 @@ AAAAAAAAAAAAAAHCv/EABwRAAEDBQAAAAAAAAAAAAAAAAgAB7gJODl2eP/aAAwDAQACEQMRAD8AMeaF/
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1135, sha256 2a50f02e5c094d6f
-<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink= "http://www.w3.org/1999/xlink" width="170" height="210">
-  <text x="10" y="20">Three different formats</text>
+length 1155, sha256 8b5cc443c94a783c
+<?xml version="1.0" encoding="UTF-8"?><svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink= "http://www.w3.org/1999/xlink"
+  width="170" height="210"
+>
+  <text x="10" y="20">Three different formats</
 …
-AAAAAAAAAAAAAACv/EABoQAAEFAQAAAAAAAAAAAAAAAAgABQc3d7j/xAAVAQEBAAAAAAAAAAAAAAAAAAAHCv/EABwRAAEDBQAAAAAAAAAAAAAAAAgAB7gJODl2eP/aAAwDAQACEQMRAD8AMeaF/u2aj5z1Fqp7oN4rxx2kn5cPuhV6LkzG7qOyYL2r/9k="/>
+AAAAAAAAAAAAACv/EABoQAAEFAQAAAAAAAAAAAAAAAAgABQc3d7j/xAAVAQEBAAAAAAAAAAAAAAAAAAAHCv/EABwRAAEDBQAAAAAAAAAAAAAAAAgAB7gJODl2eP/aAAwDAQACEQMRAD8AMeaF/u2aj5z1Fqp7oN4rxx2kn5cPuhV6LkzG7qOyYL2r/9k="
+/>
 </svg>
 ```
 
@@ -58,6 +62,18 @@ length 1096, sha256 3feee685d89b60fd
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="170" height="210">
   <text x="10" y="20">Three different formats</text>
   <image id="png" x="10" y="30" width=
+…
+AAAAAAAAAAAAAACv/EABoQAAEFAQAAAAAAAAAAAAAAAAgABQc3d7j/xAAVAQEBAAAAAAAAAAAAAAAAAAAHCv/EABwRAAEDBQAAAAAAAAAAAAAAAAgAB7gJODl2eP/aAAwDAQACEQMRAD8AMeaF/u2aj5z1Fqp7oN4rxx2kn5cPuhV6LkzG7qOyYL2r/9k="/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 1136, sha256 fd4fab4ccdc86014
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink= "http://www.w3.org/1999/xlink" width="170" height="210">
+  <text x="10" y="20">Three different formats</text
 …
 AAAAAAAAAAAAAACv/EABoQAAEFAQAAAAAAAAAAAAAAAAgABQc3d7j/xAAVAQEBAAAAAAAAAAAAAAAAAAAHCv/EABwRAAEDBQAAAAAAAAAAAAAAAAgAB7gJODl2eP/aAAwDAQACEQMRAD8AMeaF/u2aj5z1Fqp7oN4rxx2kn5cPuhV6LkzG7qOyYL2r/9k="/>
 </svg>

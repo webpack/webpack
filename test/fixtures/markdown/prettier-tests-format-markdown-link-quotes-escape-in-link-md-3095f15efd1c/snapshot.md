@@ -19,3 +19,10 @@ Root[0,35]
 ```
 "https\://developer.mozilla.org" x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"https\://developer.mozilla.org" x
+
+```

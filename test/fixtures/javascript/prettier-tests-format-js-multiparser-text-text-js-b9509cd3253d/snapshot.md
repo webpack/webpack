@@ -23,7 +23,7 @@ Program[0,170] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = {viewer: graphql`
+a = { viewer: graphql`
     fragment x on Viewer {
       y(named: [
         "projects_feedback_ids" # PROJECTS_FEEDBACK_IDS
@@ -31,7 +31,7 @@ a = {viewer: graphql`
         name
       }
     }
-  `};
+  ` };
 ```
 
 ## prints {"mode":"minify"}: code
@@ -46,4 +46,21 @@ a={viewer:graphql`
       }
     }
   `};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a = {
+  viewer: graphql`
+    fragment x on Viewer {
+      y(named: [
+        "projects_feedback_ids" # PROJECTS_FEEDBACK_IDS
+      ]) {
+        name
+      }
+    }
+  `,
+}
+
 ```

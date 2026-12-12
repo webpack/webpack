@@ -28,3 +28,9 @@ customBad = 1;
 ```
 "use strict";customBad=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict"; customBad = 1;
+```

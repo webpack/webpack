@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] warning[23,24]:unexpected-null
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,62]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -28,4 +28,10 @@ warning[23,24]:unexpected-null-character warning[30,35]:unexpected-end-tag warni
 
 ```
 "<!doctype html><body><x\u0000><svg></svg></x\u0000><title>x</title></body>"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+"<!doctype html><body><x\u0000><svg></x�><title>x</title></svg></x\u0000>"
 ```

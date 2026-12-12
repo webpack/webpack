@@ -21,8 +21,8 @@ Stylesheet[0,43]
 
 ```
 .a {
-position: sticky;
-position: -webkit-sticky;
+  position: sticky;
+  position: -webkit-sticky;
 }
 ```
 
@@ -36,4 +36,10 @@ position: -webkit-sticky;
 
 ```
 .a{position:sticky}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{position:sticky;position:-webkit-sticky}
 ```

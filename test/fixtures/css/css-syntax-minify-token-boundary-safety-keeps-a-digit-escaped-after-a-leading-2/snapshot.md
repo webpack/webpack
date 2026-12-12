@@ -19,7 +19,7 @@ Stylesheet[0,14]
 
 ```
 .\2d\31 x {
-a: b;
+  a: b;
 }
 ```
 
@@ -27,4 +27,10 @@ a: b;
 
 ```
 .\2d 1x{a:b}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.\2d\31 x{a:b}
 ```

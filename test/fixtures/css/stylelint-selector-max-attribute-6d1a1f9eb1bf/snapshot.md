@@ -28,7 +28,12 @@ Stylesheet[0,49]
 
 ```
 @media print {
-[type="text"][name="message"] {
+  [type="text"][name="message"] {}
 }
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print { [type="text"][name="message"] {} }
 ```

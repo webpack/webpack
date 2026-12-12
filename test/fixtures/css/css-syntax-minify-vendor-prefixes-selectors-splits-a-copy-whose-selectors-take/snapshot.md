@@ -24,7 +24,7 @@ Stylesheet[0,41]
 
 ```
 input::placeholder,:fullscreen {
-color: red;
+  color: red;
 }
 ```
 
@@ -38,4 +38,10 @@ color: red;
 
 ```
 input::-webkit-input-placeholder{color:red}:-webkit-full-screen{color:red}:fullscreen,input::placeholder{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+input::placeholder,:fullscreen{color:red}
 ```

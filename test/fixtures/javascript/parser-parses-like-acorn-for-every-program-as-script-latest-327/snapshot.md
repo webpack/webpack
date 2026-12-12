@@ -23,9 +23,9 @@ Program[0,40] sourceType="module"
 
 ```
 class A extends B {
-static {
-super.x;
-}
+  static {
+    super.x;
+  }
 }
 ```
 
@@ -33,4 +33,10 @@ super.x;
 
 ```
 class A extends B{static{super.x}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B { static { super.x } }
 ```

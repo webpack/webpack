@@ -128,29 +128,29 @@ Program[0,448] sourceType="module"
 ```
 var log = [];
 function guarded(x) {
-function both() {
-log.push("first");
-log.push("second");
-}
-if (x) both();
+  function both() {
+    log.push("first");
+    log.push("second");
+  }
+  if (x) both();
 }
 function cased(x) {
-function both() {
-log.push("one");
-log.push("two");
-}
-switch (x) {
-case 1:
-both();
-}
+  function both() {
+    log.push("one");
+    log.push("two");
+  }
+  switch (x) {
+    case 1:
+    both();
+  }
 }
 function returned(x) {
-function both() {
-log.push("three");
-log.push("four");
-}
-if (!x) return;
-both();
+  function both() {
+    log.push("three");
+    log.push("four");
+  }
+  if (!x) return;
+  both();
 }
 guarded(0);
 guarded(1);
@@ -177,4 +177,43 @@ var log=[];function guarded(x){if(x)log.push("first"),log.push("second")}functio
 
 ```
 var log=[];function guarded(x){if(x)log.push(`first`),log.push(`second`)}function cased(x){if(x===1)log.push(`one`),log.push(`two`)}function returned(x){if(x)log.push(`three`),log.push(`four`)}guarded(0),guarded(1),returned(0),returned(1),cased(0),cased(1),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function guarded(x) {
+	function both() {
+		log.push("first");
+		log.push("second");
+	}
+	if (x) both();
+}
+function cased(x) {
+	function both() {
+		log.push("one");
+		log.push("two");
+	}
+	switch (x) {
+		case 1:
+			both();
+	}
+}
+function returned(x) {
+	function both() {
+		log.push("three");
+		log.push("four");
+	}
+	if (!x) return;
+	both();
+}
+guarded(0);
+guarded(1);
+returned(0);
+returned(1);
+cased(0);
+cased(1);
+console.log(log.join());
+
 ```

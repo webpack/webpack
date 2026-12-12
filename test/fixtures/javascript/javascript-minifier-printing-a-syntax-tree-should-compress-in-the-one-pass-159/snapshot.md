@@ -51,16 +51,16 @@ Program[0,100] sourceType="module"
 
 ```
 function f() {
-const t = 1;
-if (t) {
-a();
-b();
-} else c();
-if (!t) d(); else {
-e();
-g();
-}
-if (t) h();
+  const t = 1;
+  if (t) {
+    a();
+    b();
+  } else c();
+  if (!t) d(); else {
+    e();
+    g();
+  }
+  if (t) h();
 }
 ```
 
@@ -74,4 +74,10 @@ function f(){const t=1;if(t){a();b()}else c();if(!t)d();else{e();g()}if(t)h()}
 
 ```
 function f(){a(),b(),e(),g(),h()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ const t = 1; if (t) { a(); b() } else c(); if (!t) d(); else { e(); g() } if (t) h() }
 ```

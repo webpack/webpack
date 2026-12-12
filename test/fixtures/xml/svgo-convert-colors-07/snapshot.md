@@ -42,3 +42,17 @@ Document[0,226]
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><style>:root{--cssVar:pink}</style><text fill="var(--cssVar)" text-anchor="middle" x="50" y="50">•ᴗ•</text></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <style>
+        :root {
+            --cssVar: pink;
+        }
+    </style>
+    <text x="50" y="50" text-anchor="middle" fill="var(--cssVar)">•ᴗ•</text>
+</svg>
+
+```

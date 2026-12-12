@@ -293,87 +293,87 @@ Program[0,1405] sourceType="module"
 
 ```
 function id(value) {
-return value;
+  return value;
 }
 function pick(x) {
-switch (x) {
-case id(1):
-console.log("one");
-break;
-default:
-console.log(x);
-}
+  switch (x) {
+    case id(1):
+    console.log("one");
+    break;
+    default:
+    console.log(x);
+  }
 }
 pick(1);
 pick(2);
 function constant() {
-switch (1) {
-case id(2):
-console.log("two");
-break;
-case 1:
-console.log("one");
-}
+  switch (1) {
+    case id(2):
+    console.log("two");
+    break;
+    case 1:
+    console.log("one");
+  }
 }
 constant();
 constant();
 var log = console.log;
 function swapped(x) {
-switch (x) {
-case id((log = id)(3)):
-log("three");
-break;
-default:
-log("not three");
-}
-log = console.log;
+  switch (x) {
+    case id((log = id)(3)):
+    log("three");
+    break;
+    default:
+    log("not three");
+  }
+  log = console.log;
 }
 swapped(3);
 swapped(4);
 function listed(x) {
-switch (x) {
-case id(5):
-console.log("five", x);
-break;
-default:
-console.log("other", [ x, 5 ]);
-}
+  switch (x) {
+    case id(5):
+    console.log("five", x);
+    break;
+    default:
+    console.log("other", [x, 5]);
+  }
 }
 listed(5);
 listed(6);
 function sequenced(x) {
-switch (x) {
-case id(7):
-console.log("seven"), console.log(x);
-break;
-default:
-console.log("not seven");
-}
+  switch (x) {
+    case id(7):
+    console.log("seven"), console.log(x);
+    break;
+    default:
+    console.log("not seven");
+  }
 }
 sequenced(7);
 sequenced(8);
 var seen;
 function assigned(x) {
-switch (x) {
-case id(9):
-seen = (console.log("nine"), 9);
-break;
-default:
-seen = (console.log("not nine"), 0);
-}
+  switch (x) {
+    case id(9):
+    seen = (console.log("nine"), 9);
+    break;
+    default:
+    seen = (console.log("not nine"), 0);
+  }
 }
 assigned(9);
 console.log(seen);
 assigned(10);
 console.log(seen);
 function trailing(x) {
-switch (x) {
-case id(11):
-console.log("eleven");
-break;
-default:
-console.log("not eleven"), console.log(x);
-}
+  switch (x) {
+    case id(11):
+    console.log("eleven");
+    break;
+    default:
+    console.log("not eleven"), console.log(x);
+  }
 }
 trailing(11);
 trailing(12);
@@ -401,4 +401,97 @@ function id(value){return value}function pick(x){x===id(1)?console.log("one"):co
 
 ```
 function e(e){return e}function o(o){console.log(o===1?"one":o)}o(1),o(2);function n(){console.log("one")}n(),n();var s=console.log,t;function l(o){o===e((s=e)(3))?s("three"):s("not three"),s=console.log}l(3),l(4);function c(o){o===5?console.log("five",o):console.log("other",[o,5])}c(5),c(6);function i(o){o===7?(console.log("seven"),console.log(o)):console.log("not seven")}i(7),i(8);function a(o){t=o===9?(console.log("nine"),9):(console.log("not nine"),0)}a(9),console.log(t),a(10),console.log(t);function g(o){o===11?console.log("eleven"):(console.log("not eleven"),console.log(o))}g(11),g(12);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A `switch` of a case and a `default` each running one expression prints as
+// `?:`, a call on each side where a test runs code before the callee is read.
+function id(value) {
+	return value;
+}
+function pick(x) {
+	switch (x) {
+		case id(1):
+			console.log("one");
+			break;
+		default:
+			console.log(x);
+	}
+}
+pick(1);
+pick(2);
+function constant() {
+	switch (1) {
+		case id(2):
+			console.log("two");
+			break;
+		case 1:
+			console.log("one");
+	}
+}
+constant();
+constant();
+var log = console.log;
+function swapped(x) {
+	switch (x) {
+		case id((log = id)(3)):
+			log("three");
+			break;
+		default:
+			log("not three");
+	}
+	log = console.log;
+}
+swapped(3);
+swapped(4);
+function listed(x) {
+	switch (x) {
+		case id(5):
+			console.log("five", x);
+			break;
+		default:
+			console.log("other", [x, 5]);
+	}
+}
+listed(5);
+listed(6);
+function sequenced(x) {
+	switch (x) {
+		case id(7):
+			console.log("seven"), console.log(x);
+			break;
+		default:
+			console.log("not seven");
+	}
+}
+sequenced(7);
+sequenced(8);
+var seen;
+function assigned(x) {
+	switch (x) {
+		case id(9):
+			seen = (console.log("nine"), 9);
+			break;
+		default:
+			seen = (console.log("not nine"), 0);
+	}
+}
+assigned(9);
+console.log(seen);
+assigned(10);
+console.log(seen);
+function trailing(x) {
+	switch (x) {
+		case id(11):
+			console.log("eleven");
+			break;
+		default:
+			console.log("not eleven"), console.log(x);
+	}
+}
+trailing(11);
+trailing(12);
+
 ```

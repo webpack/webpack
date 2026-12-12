@@ -7,7 +7,7 @@ attr[8,10|-1,-1] attr[11,12|-1,-1] attr[13,15|-1,-1] attr[16,21|23,24|22,23|24,2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,45]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -37,4 +37,10 @@ warning[25,26]:missing-whitespace-between-attributes warning[0,37]:expected-doct
 
 ```
 <span{% if x %} title=a {% endif %}>t</span{%>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<span{% if x %} title="a"{% endif %}>t</span>
 ```

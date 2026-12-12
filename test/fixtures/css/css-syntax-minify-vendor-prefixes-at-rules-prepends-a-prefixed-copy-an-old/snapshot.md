@@ -21,9 +21,9 @@ Stylesheet[0,27]
 
 ```
 @keyframes s {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }
 ```
 
@@ -40,6 +40,12 @@ opacity: 1;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
+
+```
+@keyframes s{to{opacity:1}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @keyframes s{to{opacity:1}}

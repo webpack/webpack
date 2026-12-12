@@ -38,11 +38,11 @@ Stylesheet[0,45]
 
 ```
 a {
-flex: 1 1 0%;
+  flex: 1 1 0%;
 }b {
-flex: 1 1 0px;
+  flex: 1 1 0px;
 }c {
-flex: 0 0 auto;
+  flex: 0 0 auto;
 }
 ```
 
@@ -62,4 +62,10 @@ a{flex:1 1 0%}b{flex:1 1 0px}c{flex:none}
 
 ```
 a{flex:1}b{flex:0px}c{flex:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex:1 1 0%}b{flex:1 1 0px}c{flex:0 0 auto}
 ```

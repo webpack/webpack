@@ -90,33 +90,33 @@ Stylesheet[0,270]
 
 ```
 @media print {
-.a::placeholder {
-color: red;
-}
-.b::placeholder {
-color: blue;
-}
+  .a::placeholder {
+    color: red;
+  }
+  .b::placeholder {
+    color: blue;
+  }
 }@media print {
-.a::placeholder {
-color: blue;
-}
-.b::placeholder {
-color: blue;
-}
+  .a::placeholder {
+    color: blue;
+  }
+  .b::placeholder {
+    color: blue;
+  }
 }@media print {
-.a::placeholder {
-color: red;
-}
-.b::placeholder {
-color: blue;
-}
+  .a::placeholder {
+    color: red;
+  }
+  .b::placeholder {
+    color: blue;
+  }
 }@media print {
-.a::placeholder {
-color: blue;
-}
-.b::placeholder {
-color: blue;
-}
+  .a::placeholder {
+    color: blue;
+  }
+  .b::placeholder {
+    color: blue;
+  }
 }
 ```
 
@@ -130,4 +130,10 @@ color: blue;
 
 ```
 @media print{.a::placeholder,.b::placeholder{color:blue}.a::placeholder{color:red}.a::placeholder,.b::placeholder{color:blue}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{.a::placeholder{color:red}.b::placeholder{color:blue}}@media print{.a::placeholder{color:blue}.b::placeholder{color:blue}}@media print{.a::placeholder{color:red}.b::placeholder{color:blue}}@media print{.a::placeholder{color:blue}.b::placeholder{color:blue}}
 ```

@@ -19,11 +19,17 @@ Stylesheet[0,17]
 
 ```
 :not() {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:not(){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :not(){color:red}

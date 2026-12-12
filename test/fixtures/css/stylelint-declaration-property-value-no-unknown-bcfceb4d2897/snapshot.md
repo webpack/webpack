@@ -23,7 +23,7 @@ Stylesheet[0,28]
 
 ```
 a {
-color: random(10, 50);
+  color: random(10, 50);
 }
 ```
 
@@ -31,4 +31,10 @@ color: random(10, 50);
 
 ```
 a{color:random(10,50)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: random(10, 50); }
 ```

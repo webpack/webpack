@@ -31,15 +31,15 @@ Stylesheet[0,77]
 
 ```
 @media screen {
-@-webkit-keyframes s {
-to {
-opacity: 1;
-}
-}
+  @-webkit-keyframes s {
+    to {
+      opacity: 1;
+    }
+  }
 }@keyframes s {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }
 ```
 
@@ -50,6 +50,12 @@ opacity: 1;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
+
+```
+@media screen{@-webkit-keyframes s{to{opacity:1}}}@keyframes s{to{opacity:1}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media screen{@-webkit-keyframes s{to{opacity:1}}}@keyframes s{to{opacity:1}}

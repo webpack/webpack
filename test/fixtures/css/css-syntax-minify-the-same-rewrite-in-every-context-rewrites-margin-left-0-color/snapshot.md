@@ -25,10 +25,10 @@ Stylesheet[0,65]
 
 ```
 .a {
-margin-left: 0;
-color: red;
-margin-inline-start: 8px;
-display: block;
+  margin-left: 0;
+  color: red;
+  margin-inline-start: 8px;
+  display: block;
 }
 ```
 
@@ -42,4 +42,10 @@ display: block;
 
 ```
 .a{color:red;margin-left:0;margin-inline-start:8px;display:block}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{margin-left:0;color:red;margin-inline-start:8px;display:block}
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,26]
 
 ```
 a {
-color: v\61 r(--x,WHITE);
+  color: v\61 r(--x,WHITE);
 }
 ```
 
@@ -35,4 +35,10 @@ a{color:var(--x,WHITE)}
 
 ```
 a{color:var(--x,WHITE)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:v\61 r(--x,WHITE)}
 ```

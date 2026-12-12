@@ -24,7 +24,7 @@ error[9,10]:eof-in-escape
 
 ```
 a {
---x: foo�;
+  --x: foo�;
 }
 ```
 
@@ -32,4 +32,10 @@ a {
 
 ```
 a{--x:foo�}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:foo\
 ```

@@ -36,12 +36,12 @@ Program[0,122] sourceType="module"
 
 ```
 class C {
-ma() {}
-mb() {}
+  ma() {}
+  mb() {}
 }
 class D {
-ma() {}
-mb() {}
+  ma() {}
+  mb() {}
 }
 ```
 
@@ -49,4 +49,20 @@ mb() {}
 
 ```
 class C{ma(){}mb(){}}class D{ma(){}mb(){}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// #8718
+class C {
+    ma() {} /* D */ /* E */
+    mb() {}
+}
+
+class D {
+    ma() {} /* D */ /* E */ /* F */
+    mb() {}
+}
+
 ```

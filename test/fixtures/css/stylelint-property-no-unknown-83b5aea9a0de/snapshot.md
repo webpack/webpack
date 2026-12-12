@@ -31,9 +31,9 @@ Stylesheet[0,65]
 
 ```
 @supports (display:grid) {
-@media (min-width: 10px) {
-foo: 1;
-}
+  @media (min-width: 10px) {
+    foo: 1;
+  }
 }
 ```
 
@@ -41,4 +41,10 @@ foo: 1;
 
 ```
 @supports(display:grid){@media (width>=10px){foo:1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid) { @media (min-width: 10px) { foo: 1; } }
 ```

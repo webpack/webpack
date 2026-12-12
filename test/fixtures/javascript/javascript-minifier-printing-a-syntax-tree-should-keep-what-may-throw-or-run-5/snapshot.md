@@ -33,11 +33,13 @@ Program[0,71] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-t(function(undefined, x) {
-undefined == x;
-null == x;
-void 0 == x;
-});
+t(
+  function(undefined, x) {
+    undefined == x;
+    null == x;
+    void 0 == x;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -56,4 +58,10 @@ t(function(n,d){});
 
 ```
 t(function(n,d){n==d});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+t(function (undefined, x) { undefined == x; null == x; void 0 == x; });
 ```

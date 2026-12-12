@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 a {
-flex-line-count: +2;
+  flex-line-count: +2;
 }
 ```
 
@@ -26,4 +26,10 @@ flex-line-count: +2;
 
 ```
 a{flex-line-count:2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-line-count:+2}
 ```

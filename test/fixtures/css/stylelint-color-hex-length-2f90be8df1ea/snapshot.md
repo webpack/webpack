@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 a {
-padding: 000;
+  padding: 000;
 }
 ```
 
@@ -27,4 +27,10 @@ padding: 000;
 
 ```
 a{padding:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: 000; }
 ```

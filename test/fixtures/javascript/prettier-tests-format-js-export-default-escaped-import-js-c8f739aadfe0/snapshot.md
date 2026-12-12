@@ -25,3 +25,10 @@ import async from "async";
 ```
 import async from"async";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import asyn\u{63} from "async";
+
+```

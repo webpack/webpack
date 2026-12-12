@@ -23,9 +23,9 @@ Stylesheet[0,47]
 
 ```
 @keyframes fade-in {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }
 ```
 
@@ -33,4 +33,14 @@ opacity: 0;
 
 ```
 @keyframes fade-in{0%{opacity:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
 ```

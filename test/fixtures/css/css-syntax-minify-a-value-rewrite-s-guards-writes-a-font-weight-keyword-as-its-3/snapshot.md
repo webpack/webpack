@@ -18,11 +18,17 @@ Stylesheet[0,18]
 
 ```
 a {
-font-weight: 600;
+  font-weight: 600;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-weight:600}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-weight:600}

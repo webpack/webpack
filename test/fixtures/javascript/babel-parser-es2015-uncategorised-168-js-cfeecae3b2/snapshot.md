@@ -36,11 +36,17 @@ Program[0,54] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function x({a: {w, x}, b: [y, z]}, ...[a, b, c]) {}
+function x({ a: { w, x }, b: [y, z] }, ...[a, b, c]) {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 function x({a:{w,x},b:[y,z]},...[a,b,c]){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function x({ a: { w, x }, b: [y, z] }, ...[a, b, c]){}
 ```

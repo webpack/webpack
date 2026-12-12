@@ -20,11 +20,17 @@ Stylesheet[0,33]
 
 ```
 a {
-transform: TRANSLATEY(var(--x));
+  transform: TRANSLATEY(var(--x));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:TRANSLATEY(var(--x))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:TRANSLATEY(var(--x))}

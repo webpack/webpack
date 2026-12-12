@@ -29,11 +29,17 @@ Stylesheet[0,32]
 
 ```
 a {
-transform: matrix(0,2,3,0,0,0);
+  transform: matrix(0,2,3,0,0,0);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:matrix(0,2,3,0,0,0)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:matrix(0,2,3,0,0,0)}

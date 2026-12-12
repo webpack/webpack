@@ -19,11 +19,17 @@ Stylesheet[0,41]
 
 ```
 a {
-font-variant-alternates: stylistic(Foo);
+  font-variant-alternates: stylistic(Foo);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-variant-alternates:stylistic(Foo)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-variant-alternates:stylistic(Foo)}

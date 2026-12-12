@@ -18,11 +18,17 @@ Stylesheet[18,24]
 
 ```
 /* @license MIT */a {
-x: 1;
+  x: 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+/* @license MIT */a{x:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 /* @license MIT */a{x:1}

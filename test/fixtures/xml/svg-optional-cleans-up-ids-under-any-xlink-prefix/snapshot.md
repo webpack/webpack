@@ -21,11 +21,26 @@ Document[0,139]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"><path id="long" d="M1 1h1"/><use uwu:href="#long"/></svg>
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"
+><path id="long" d="M1 1h1"/><use uwu:href="#long"/></svg>
 ```
 
 ## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgIds":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"><path id="a" d="M1 1h1"/><use uwu:href="#a"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"><path id="long" d="M1 1h1"/><use uwu:href="#long"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"><path id="long" d="M1 1h1"/><use uwu:href="#long"/></svg>
+
 ```

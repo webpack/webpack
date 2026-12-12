@@ -19,7 +19,7 @@ Stylesheet[0,38]
 
 ```
 a {
-fOnT-fAmIlY: '  Lucida Grande ';
+  fOnT-fAmIlY: '  Lucida Grande ';
 }
 ```
 
@@ -27,4 +27,10 @@ fOnT-fAmIlY: '  Lucida Grande ';
 
 ```
 a{font-family:"  Lucida Grande "}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { fOnT-fAmIlY: '  Lucida Grande '; }
 ```

@@ -26,9 +26,9 @@ Stylesheet[0,108]
 
 ```
 .a {
-background: url("data:image/svg+xml,<svg></svg>");
+  background: url("data:image/svg+xml,<svg></svg>");
 }.b {
-background: url("data:image/svg+xml,<svg><g/></svg>");
+  background: url("data:image/svg+xml,<svg><g/></svg>");
 }
 ```
 
@@ -36,4 +36,10 @@ background: url("data:image/svg+xml,<svg><g/></svg>");
 
 ```
 .a{background:url(data:image/svg+xml,<svg></svg>)}.b{background:url(data:image/svg+xml,<svg><g/></svg>)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg></svg>")}.b{background:url("data:image/svg+xml,<svg><g/></svg>")}
 ```

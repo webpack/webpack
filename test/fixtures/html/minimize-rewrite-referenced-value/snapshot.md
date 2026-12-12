@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] open[16,22|17,21] text[22,23] attr[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,1017]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[16,440] name="head" name[17,21] content[22,440] startTag[16,22]
@@ -54,11 +54,20 @@ Document[0,0]
 
 ```
 <!DOCTYPE html><head>
-<meta name=viewport content="&#x77;&#x69;&#x64;&#x74;&#x68;&#x3d;&#x64;&#x65;&#x76;&#x69;&#x63;&#x65;&#x2d;&#x77;&#x69;&#x64;&#x74;&#x68;&#x2c;&#x20;&#x69;&#x6e;&#x69;&#x74;&#x69;&#x61;&#x6c;&#x2d;&#x73;&#x63;&#x61;&#x6c;&#x65;&#x3d;&#x31;">
-<link rel=preload as=image imagesrcset="&#x2e;&#x2f;&#x61;&#x2e;&#x70;&#x6e;&#x67;&#x20;&#x31;&#x78;&#x2c;&#x20;&#x2e;&#x2f;&#x62;&#x2e;&#x70;&#x6e;&#x67;&#x20;&#x32;&#x78;">
+<meta
+  name=viewport
+  content="&#x77;&#x69;&#x64;&#x74;&#x68;&#x3d;&#x64;&#x65;&#x76;&#x69;&#x63;&#x65;&#x2d;&#x77;&#x69;&#x64;&#x74;&#x68;&#x2c;&#x20;&#x69;&#x6e;&#x69;&#x74;&#x69;&#x61;&#x6c;&#x2d;&#x73;&#x63;&#x61;&#x6c;&#x65;&#x3d;&#x31;"
+>
+<link
+  rel=preload as=image
+  imagesrcset="&#x2e;&#x2f;&#x61;&#x2e;&#x70;&#x6e;&#x67;&#x20;&#x31;&#x78;&#x2c;&#x20;&#x2e;&#x2f;&#x62;&#x2e;&#x70;&#x6e;&#x67;&#x20;&#x32;&#x78;"
+>
 </head>
 <body>
-<img src="./a.png" alt=x srcset="&#x2e;&#x2f;&#x61;&#x2e;&#x70;&#x6e;&#x67;&#x20;&#x32;&#x30;&#x30;&#x77;&#x2c;&#x20;&#x2e;&#x2f;&#x62;&#x2e;&#x70;&#x6e;&#x67;&#x20;&#x34;&#x30;&#x30;&#x77;">
+<img
+  src="./a.png" alt=x
+  srcset="&#x2e;&#x2f;&#x61;&#x2e;&#x70;&#x6e;&#x67;&#x20;&#x32;&#x30;&#x30;&#x77;&#x2c;&#x20;&#x2e;&#x2f;&#x62;&#x2e;&#x70;&#x6e;&#x67;&#x20;&#x34;&#x30;&#x30;&#x77;"
+>
 <input type="&#x54;&#x45;&#x58;&#x54;">
 <input type="checkbox" checked="&#x63;&#x68;&#x65;&#x63;&#x6b;&#x65;&#x64;">
 <option selected="&#x53;&#x45;&#x4c;&#x45;&#x43;&#x54;&#x45;&#x44;">o</option>
@@ -82,4 +91,24 @@ Document[0,0]
 
 
 </body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<head>
+<meta name=viewport content="&#x77;&#x69;&#x64;&#x74;&#x68;&#x3d;&#x64;&#x65;&#x76;&#x69;&#x63;&#x65;&#x2d;&#x77;&#x69;&#x64;&#x74;&#x68;&#x2c;&#x20;&#x69;&#x6e;&#x69;&#x74;&#x69;&#x61;&#x6c;&#x2d;&#x73;&#x63;&#x61;&#x6c;&#x65;&#x3d;&#x31;">
+<link rel=preload as=image imagesrcset="&#x2e;&#x2f;&#x61;&#x2e;&#x70;&#x6e;&#x67;&#x20;&#x31;&#x78;&#x2c;&#x20;&#x2e;&#x2f;&#x62;&#x2e;&#x70;&#x6e;&#x67;&#x20;&#x32;&#x78;">
+</head>
+<body>
+<img src="./a.png" alt=x srcset="&#x2e;&#x2f;&#x61;&#x2e;&#x70;&#x6e;&#x67;&#x20;&#x32;&#x30;&#x30;&#x77;&#x2c;&#x20;&#x2e;&#x2f;&#x62;&#x2e;&#x70;&#x6e;&#x67;&#x20;&#x34;&#x30;&#x30;&#x77;">
+<input type="&#x54;&#x45;&#x58;&#x54;">
+<input type="checkbox" checked="&#x63;&#x68;&#x65;&#x63;&#x6b;&#x65;&#x64;">
+<option selected="&#x53;&#x45;&#x4c;&#x45;&#x43;&#x54;&#x45;&#x44;">o</option>
+<a href="&#x20;&#x20;&#x2e;&#x2f;&#x61;&#x2e;&#x70;&#x6e;&#x67;&#x20;&#x20;">padded url</a>
+<a href=" &x&y ">padded url that needs no quotes once trimmed</a>
+</body>
+</html>
+
 ```

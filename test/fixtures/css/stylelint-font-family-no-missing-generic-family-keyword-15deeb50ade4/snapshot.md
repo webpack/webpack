@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-font: status-bar;
+  font: status-bar;
 }
 ```
 
@@ -27,4 +27,10 @@ font: status-bar;
 
 ```
 a{font:status-bar}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: status-bar; }
 ```

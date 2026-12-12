@@ -23,8 +23,8 @@ Program[0,14] sourceType="module"
 
 ```
 if (a) {
-L: {}
-b();
+  L: {}
+  b();
 }
 ```
 
@@ -38,4 +38,10 @@ if(a){L:{}b()}
 
 ```
 if(a){a:;b()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if(a){L:{}b()}
 ```

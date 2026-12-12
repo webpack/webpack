@@ -44,7 +44,7 @@ Program[0,183] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import a, { b as c, "d" as e } from "f"with{type: "json"};
+import a, { b as c, "d" as e } from "f"with{ type: "json" };
 export * from "g";
 export * as h from "i";
 export { a as "z" };
@@ -100,4 +100,10 @@ export{default as"z"}from"f"with{type:"json"};export*from"g";export*as h from"i"
 
 ```
 export{default as"z"}from"f"with{type:"json"};export*from"g";export*as h from"i";export*as"*"from"j";import"k";import"l";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import a, {b as c, "d" as e} from "f" with {type: "json"}; export * from "g"; export * as h from "i"; export {a as "z"}; export * as "*" from "j"; import * as ns from "k"; import "l";
 ```

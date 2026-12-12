@@ -23,7 +23,7 @@ Stylesheet[0,24]
 
 ```
 a {
-color: \72 gb(255,0,0);
+  color: \72 gb(255,0,0);
 }
 ```
 
@@ -37,4 +37,10 @@ a{color:red}
 
 ```
 a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:\72 gb(255,0,0)}
 ```

@@ -22,11 +22,17 @@ Program[0,14] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[...{a}] = b;
+[...{ a }] = b;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 [...{a}]=b;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[...{ a }] = b
 ```

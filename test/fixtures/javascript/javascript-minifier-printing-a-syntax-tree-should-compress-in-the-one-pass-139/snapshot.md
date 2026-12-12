@@ -24,7 +24,7 @@ Program[0,32] sourceType="module"
 ```
 u();
 function u() {
-return g();
+  return g();
 }
 ```
 
@@ -38,4 +38,10 @@ u();function u(){return g()}
 
 ```
 g();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+u(); function u() { return g() }
 ```

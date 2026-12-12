@@ -10,3 +10,10 @@
 Program[0,2] sourceType="module"
   body: EmptyStatement[0,1]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+;
+
+```

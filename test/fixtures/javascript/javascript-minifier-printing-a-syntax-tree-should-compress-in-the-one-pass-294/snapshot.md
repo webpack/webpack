@@ -27,7 +27,7 @@ Program[0,32] sourceType="module"
 
 ```
 function f(a, b) {
-return a + b ? x : !1;
+  return a + b ? x : !1;
 }
 ```
 
@@ -41,4 +41,10 @@ function f(a,b){return a+b?x:!1}
 
 ```
 function f(n,a){return n+a?x:!1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){return a+b?x:!1}
 ```

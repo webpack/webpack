@@ -26,7 +26,7 @@ Stylesheet[0,37]
 
 ```
 a {
-width: clamp(10px, 50%, 100px);
+  width: clamp(10px, 50%, 100px);
 }
 ```
 
@@ -34,4 +34,10 @@ width: clamp(10px, 50%, 100px);
 
 ```
 a{width:clamp(10px,50%,100px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: clamp(10px, 50%, 100px); }
 ```

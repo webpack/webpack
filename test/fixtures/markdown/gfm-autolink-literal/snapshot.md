@@ -31,3 +31,10 @@ Root[0,54]
       children: Text[28,43] value="www.example.org"
     children[4]: Text[43,53] value=" for more."
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+See https://example.com and www.example.org for more.
+
+```

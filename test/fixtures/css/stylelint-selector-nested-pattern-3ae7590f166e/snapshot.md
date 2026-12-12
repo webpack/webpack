@@ -23,9 +23,14 @@ Stylesheet[0,21]
 
 ```
 a {
-DIV {
-SPAN {
+  DIV {
+    SPAN {}
+  }
 }
-}
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { DIV { SPAN {} } }
 ```

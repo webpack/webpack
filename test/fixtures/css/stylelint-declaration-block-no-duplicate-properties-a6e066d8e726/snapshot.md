@@ -26,11 +26,11 @@ Stylesheet[0,62]
 
 ```
 @media {
-color: orange;
-.foo {
-color: black;
-color: white;
-}
+  color: orange;
+  .foo {
+    color: black;
+    color: white;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ color: white;
 
 ```
 @media{color:orange;.foo{color:#fff}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media { color: orange; .foo { color: black; color: white; } }
 ```

@@ -21,7 +21,7 @@ Program[0,42] sourceType="module"
 
 ```
 function f() {
-return /"/;
+  return /"/;
 }
 import "./a";
 ```
@@ -30,4 +30,11 @@ import "./a";
 
 ```
 function f(){return/"/}import"./a";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return /"/; }
+import "./a";
 ```

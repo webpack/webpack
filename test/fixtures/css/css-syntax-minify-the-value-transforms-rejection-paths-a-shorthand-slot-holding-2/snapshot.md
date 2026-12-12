@@ -22,7 +22,7 @@ Stylesheet[0,22]
 
 ```
 a {
-animation: x 1s ease;
+  animation: x 1s ease;
 }
 ```
 
@@ -30,4 +30,10 @@ animation: x 1s ease;
 
 ```
 a{animation:x 1s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 1s ease}
 ```

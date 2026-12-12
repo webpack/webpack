@@ -25,11 +25,17 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {function: /re/, class: 1} / 2;
+x = { function: /re/, class: 1 } / 2;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x={function:/re/,class:1}/2;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { function: /re/, class: 1 } / 2
 ```

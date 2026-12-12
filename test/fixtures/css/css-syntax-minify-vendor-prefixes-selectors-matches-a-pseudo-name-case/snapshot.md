@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 ::PLACEHOLDER {
-color: red;
+  color: red;
 }
 ```
 
@@ -34,4 +34,10 @@ color: red;
 
 ```
 ::-webkit-input-placeholder{color:red}::placeholder{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+::PLACEHOLDER{color:red}
 ```

@@ -26,12 +26,12 @@ Stylesheet[0,82]
 
 ```
 @starting-style {
-.a {
-margin-left: 0;
-color: red;
-margin-inline-start: 8px;
-display: block;
-}
+  .a {
+    margin-left: 0;
+    color: red;
+    margin-inline-start: 8px;
+    display: block;
+  }
 }
 ```
 
@@ -45,4 +45,10 @@ display: block;
 
 ```
 @starting-style{.a{color:red;margin-left:0;margin-inline-start:8px;display:block}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.a{margin-left:0;color:red;margin-inline-start:8px;display:block}}
 ```

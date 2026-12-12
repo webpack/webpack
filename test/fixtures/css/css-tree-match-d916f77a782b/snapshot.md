@@ -19,11 +19,17 @@ Stylesheet[0,14]
 
 ```
 a {
-p: attr(foo);
+  p: attr(foo);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:attr(foo)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:attr(foo)}

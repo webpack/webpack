@@ -27,7 +27,7 @@ Stylesheet[0,37]
 
 ```
 a {
-width: calc(1px*calc(1 - var(--r)));
+  width: calc(1px*calc(1 - var(--r)));
 }
 ```
 
@@ -35,4 +35,10 @@ width: calc(1px*calc(1 - var(--r)));
 
 ```
 a{width:calc(1px*(1 - var(--r)))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:calc(1px*calc(1 - var(--r)))}
 ```

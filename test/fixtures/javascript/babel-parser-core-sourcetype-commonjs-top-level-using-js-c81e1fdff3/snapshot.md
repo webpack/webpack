@@ -25,3 +25,10 @@ using foo = null;
 ```
 using foo=null;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+using foo = null;
+
+```

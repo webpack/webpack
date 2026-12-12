@@ -18,11 +18,17 @@ Stylesheet[0,24]
 
 ```
 a {
-background: url(a.png);
+  background: url(a.png);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background:url(a.png)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background:url(a.png)}

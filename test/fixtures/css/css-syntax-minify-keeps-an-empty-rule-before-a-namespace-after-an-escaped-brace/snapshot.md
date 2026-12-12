@@ -27,9 +27,8 @@ Stylesheet[0,52]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a {
-}@unknown (\{);@namespace "urn:x";div {
-color: red;
+.a {}@unknown (\{);@namespace "urn:x";div {
+  color: red;
 }
 ```
 
@@ -37,4 +36,11 @@ color: red;
 
 ```
 .a{}@unknown (\{);@namespace "urn:x";div{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{}@unknown (\{);@namespace "urn:x";div{color:red}
+
 ```

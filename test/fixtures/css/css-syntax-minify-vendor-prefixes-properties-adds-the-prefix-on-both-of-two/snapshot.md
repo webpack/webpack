@@ -22,9 +22,9 @@ Stylesheet[0,38]
 
 ```
 a {
-user-select: none;
+  user-select: none;
 }b {
-user-select: auto;
+  user-select: auto;
 }
 ```
 
@@ -38,4 +38,10 @@ a{user-select:none}b{user-select:auto}
 
 ```
 a{-webkit-user-select:none;user-select:none}b{-webkit-user-select:auto;user-select:auto}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{user-select:none}b{user-select:auto}
 ```

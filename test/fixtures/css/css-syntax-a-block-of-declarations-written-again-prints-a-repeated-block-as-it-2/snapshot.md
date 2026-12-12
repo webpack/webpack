@@ -30,13 +30,13 @@ Stylesheet[0,83]
 
 ```
 @keyframes k {
-from {
-opacity: 0 !important;
-opacity: 1;
-}
+  from {
+    opacity: 0 !important;
+    opacity: 1;
+  }
 }.a {
-opacity: 0 !important;
-opacity: 1;
+  opacity: 0 !important;
+  opacity: 1;
 }
 ```
 
@@ -44,4 +44,11 @@ opacity: 1;
 
 ```
 @keyframes k{0%{opacity:0!important;opacity:1}}.a{opacity:0!important;opacity:1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{from{opacity:0!important;opacity:1}}
+.a{opacity:0!important;opacity:1}
 ```

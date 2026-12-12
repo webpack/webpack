@@ -19,7 +19,17 @@ Stylesheet[35,131]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}a {
-}
+a {}a {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable color-named */
+a {}
+/* stylelint-enable */
+/* stylelint-disable block-no-empty */
+a {}
+/* stylelint-enable */
+
 ```

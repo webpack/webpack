@@ -37,11 +37,17 @@ Stylesheet[0,88]
 
 ```
 a {
-color: color-mix(in hsl,hwb(322.26 56.57% 49.83%) 7.3%,oklch(.280497 .052616 353.043));
+  color: color-mix(in hsl,hwb(322.26 56.57% 49.83%) 7.3%,oklch(.280497 .052616 353.043));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:color-mix(in hsl,hwb(322.26 56.57% 49.83%) 7.3%,oklch(.280497 .052616 353.043))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:color-mix(in hsl,hwb(322.26 56.57% 49.83%) 7.3%,oklch(.280497 .052616 353.043))}

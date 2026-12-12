@@ -109,22 +109,22 @@ label: debugger;
 for (;;) debugger;
 if (x) ; else foo();
 if (x) {} else {
-foo();
-bar();
+  foo();
+  bar();
 }
 if (a == b) ; else c();
 if (p) {
-if (x) ; else foo();
+  if (x) ; else foo();
 } else q();
 if (x) ; else if (y) z();
 void x;
 void f();
 x = (void g(), 1);
 function q() {
-let x = 1;
-void x;
-if (x) ;
-h();
+  let x = 1;
+  void x;
+  if (x) ;
+  h();
 }
 ```
 
@@ -138,4 +138,10 @@ if(foo())debugger;if(x)debugger;else foo();label:debugger;for(;;)debugger;if(x);
 
 ```
 foo();if(!x)foo();for(;;);if(!x)foo();if(!x)foo(),bar();if(a!=b)c();if(p){if(!x)foo()}else q();if(!x)if(y)z();x,f(),x=(g(),1);function q(){h()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if(foo())debugger;if(x)debugger;else foo();label:debugger;for(;;)debugger;if(x);else foo();if(x){}else{foo();bar()}if(a==b);else c();if(p){if(x);else foo()}else q();if(x);else if(y)z();void x;void f();x=(void g(),1);function q(){let x=1;void x;if(x);h()}
 ```

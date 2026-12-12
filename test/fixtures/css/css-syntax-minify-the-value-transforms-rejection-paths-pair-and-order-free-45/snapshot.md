@@ -22,13 +22,19 @@ Stylesheet[0,55]
 
 ```
 a {
-border-style: solid;
-border-width: 1px;
-border-color: red;
+  border-style: solid;
+  border-width: 1px;
+  border-color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{border-style:solid;border-width:1px;border-color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{border-style:solid;border-width:1px;border-color:red}

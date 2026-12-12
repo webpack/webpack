@@ -29,8 +29,8 @@ Program[0,55] sourceType="module"
 
 ```
 export async function f() {
-const r = await g(1);
-h(r);
+  const r = await g(1);
+  h(r);
 }
 ```
 
@@ -44,4 +44,10 @@ export async function f(){const r=await g(1);h(r)}
 
 ```
 export async function f(){h(await g(1))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export async function f(){ const r = await g(1); h(r) }
 ```

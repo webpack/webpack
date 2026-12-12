@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-text-transform: uppercase;
+  text-transform: uppercase;
 }
 ```
 
@@ -27,4 +27,10 @@ text-transform: uppercase;
 
 ```
 a{text-transform:uppercase}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-transform: uppercase; }
 ```

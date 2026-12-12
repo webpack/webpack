@@ -21,11 +21,17 @@ Stylesheet[0,44]
 
 ```
 a {
-transition-timing-function: steps(2,start);
+  transition-timing-function: steps(2,start);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transition-timing-function:steps(2,start)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transition-timing-function:steps(2,start)}

@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 :after {
-color: red;
+  color: red;
 }
 ```
 
@@ -27,4 +27,10 @@ color: red;
 
 ```
 :after{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+  :after{color:red}
 ```

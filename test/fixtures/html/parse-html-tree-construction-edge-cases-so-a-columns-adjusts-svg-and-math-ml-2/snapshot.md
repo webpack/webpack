@@ -7,7 +7,7 @@ attr[6,19|21,22|20,21|22,23]" open[0,24|1,5] end=24
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,24]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ warning[0,24]:expected-doctype-but-got-start-tag warning[24,24]:expected-closing
 
 ```
 <math definitionurl=u></math>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<math definitionurl="u">
 ```

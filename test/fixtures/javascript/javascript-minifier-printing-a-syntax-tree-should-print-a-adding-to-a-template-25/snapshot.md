@@ -29,7 +29,7 @@ Program[0,41] sourceType="module"
 
 ```
 function f(x, y, g) {
-return [ `\0${`1${x}`}` ];
+  return [`\0${`1${x}`}`];
 }
 ```
 
@@ -40,6 +40,12 @@ function f(x,y,g){return[`\0${`1${x}`}`]}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
+
+```
+function f(x,y,g){return[`\0${`1${x}`}`]}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(x,y,g){return[`\0${`1${x}`}`]}

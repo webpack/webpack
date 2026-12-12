@@ -62,15 +62,15 @@ Program[0,238] sourceType="module"
 
 ```
 [] instanceof Object;
-({a: 1}) instanceof Array;
+({ a: 1 }) instanceof Array;
 1 instanceof Date;
 x instanceof Object;
-({__proto__: p}) instanceof Object;
+({ __proto__: p }) instanceof Object;
 [] instanceof Map;
 [] instanceof Math;
-[ g() ] instanceof Object;
+[g()] instanceof Object;
 function f(Object) {
-[] instanceof Object;
+  [] instanceof Object;
 }
 ```
 
@@ -84,4 +84,19 @@ function f(Object) {
 
 ```
 x instanceof Object,{__proto__:p}instanceof Object,[]instanceof Map,[]instanceof Math,[g()]instanceof Object;function f(Object){[]instanceof Object}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[] instanceof Object;
+({ a: 1 }) instanceof Array;
+1 instanceof Date;
+x instanceof Object;
+({ __proto__: p }) instanceof Object;
+[] instanceof Map;
+[] instanceof Math;
+[g()] instanceof Object;
+function f(Object) { [] instanceof Object; }
+
 ```

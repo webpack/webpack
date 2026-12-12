@@ -43,12 +43,18 @@ Program[0,95] sourceType="module"
 
 ```
 export function f(a) {
-var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
-return a + b;
+  var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
+  return a + b;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+export function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;return a+b}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 export function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;return a+b}

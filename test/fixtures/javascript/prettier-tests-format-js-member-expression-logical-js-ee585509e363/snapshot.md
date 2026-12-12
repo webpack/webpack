@@ -28,11 +28,23 @@ Program[0,132] sourceType="module"
 
 ```
 (veryLongVeryLongVeryLong || e).prop;
-(veryLongVeryLongVeryLong || anotherVeryLongVeryLongVeryLong || veryVeryVeryLongError).prop;
+(
+    veryLongVeryLongVeryLong ||
+    anotherVeryLongVeryLongVeryLong || veryVeryVeryLongError
+  ).prop;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (veryLongVeryLongVeryLong||e).prop;(veryLongVeryLongVeryLong||anotherVeryLongVeryLongVeryLong||veryVeryVeryLongError).prop;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(veryLongVeryLongVeryLong || e).prop;
+
+(veryLongVeryLongVeryLong || anotherVeryLongVeryLongVeryLong || veryVeryVeryLongError).prop;
+
 ```

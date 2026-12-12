@@ -153,24 +153,24 @@ Program[0,431] sourceType="module"
 
 ```
 function logical(a) {
-a && a.in == 1;
-a || a.out === 2;
-a ?? a.value != 3;
-a && !a.flag;
-return typeof void (a && a.in == 1, 0);
+  a && a.in == 1;
+  a || a.out === 2;
+  a ?? a.value != 3;
+  a && !a.flag;
+  return typeof void (a && a.in == 1, 0);
 }
 function branches(a, b) {
-a ? b.c == 1 : console.log("no");
-a ? console.log("yes") : typeof b.d;
+  a ? b.c == 1 : console.log("no");
+  a ? console.log("yes") : typeof b.d;
 }
 function kept(a, b, c) {
-a && b === c;
-!a.in && console.log("left");
+  a && b === c;
+  !a.in && console.log("left");
 }
-console.log(logical({in: 1}), logical(0));
-branches(true, {c: 1});
-branches(false, {d: 2});
-kept({in: 0}, 1, 2);
+console.log(logical({ in: 1 }), logical(0));
+branches(true, { c: 1 });
+branches(false, { d: 2 });
+kept({ in: 0 }, 1, 2);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -189,4 +189,29 @@ function logical(a){return a&&a.in,a||a.out,a??a.value,a&&a.flag,typeof void(a&&
 
 ```
 function logical(a){return a&&a.in,a||a.out,a??a.value,a&&a.flag,typeof void(a&&a.in)}function branches(a,o){a?o.c:console.log("no"),a?console.log("yes"):o.d}function kept(a,o,n){a.in||console.log("left")}console.log(logical({in:1}),logical(0)),branches(!0,{c:1}),branches(!1,{d:2}),kept({in:0});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function logical(a) {
+	a && a.in == 1;
+	a || a.out === 2;
+	a ?? a.value != 3;
+	a && !a.flag;
+	return typeof void (a && a.in == 1, 0);
+}
+function branches(a, b) {
+	a ? b.c == 1 : console.log("no");
+	a ? console.log("yes") : typeof b.d;
+}
+function kept(a, b, c) {
+	a && b === c;
+	!a.in && console.log("left");
+}
+console.log(logical({ in: 1 }), logical(0));
+branches(true, { c: 1 });
+branches(false, { d: 2 });
+kept({ in: 0 }, 1, 2);
+
 ```

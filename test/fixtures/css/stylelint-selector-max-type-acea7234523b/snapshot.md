@@ -23,8 +23,7 @@ Stylesheet[0,24]
 
 ```
 @scope (.foo) {
-div {
-}
+  div {}
 }
 ```
 
@@ -32,4 +31,10 @@ div {
 
 ```
 @scope(.foo){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (.foo) { div {} }
 ```

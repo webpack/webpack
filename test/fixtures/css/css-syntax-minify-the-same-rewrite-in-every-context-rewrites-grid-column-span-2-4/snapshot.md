@@ -31,10 +31,10 @@ Stylesheet[0,70]
 
 ```
 @supports (display:grid) {
-.a {
-grid-column: span 2/3;
-grid-column-start: 1;
-}
+  .a {
+    grid-column: span 2/3;
+    grid-column-start: 1;
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ grid-column-start: 1;
 
 ```
 @supports(display:grid){.a{grid-column:1/3}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{grid-column:span 2/3;grid-column-start:1}}
 ```

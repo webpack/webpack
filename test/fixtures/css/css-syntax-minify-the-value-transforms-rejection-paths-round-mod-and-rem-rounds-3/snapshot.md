@@ -23,7 +23,7 @@ Stylesheet[0,24]
 
 ```
 a {
-x: round(up,4.5px,2px);
+  x: round(up,4.5px,2px);
 }
 ```
 
@@ -31,4 +31,10 @@ x: round(up,4.5px,2px);
 
 ```
 a{x:6px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:round(up,4.5px,2px)}
 ```

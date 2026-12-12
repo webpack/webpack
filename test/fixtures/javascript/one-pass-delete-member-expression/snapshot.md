@@ -20,3 +20,10 @@ Program[0,13] sourceType="module"
 ```
 delete obj.x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+delete obj.x
+
+```

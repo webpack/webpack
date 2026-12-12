@@ -19,7 +19,7 @@ Stylesheet[0,33]
 
 ```
 a {
-background: url("data:t,a%23b");
+  background: url("data:t,a%23b");
 }
 ```
 
@@ -27,4 +27,10 @@ background: url("data:t,a%23b");
 
 ```
 a{background:url(data:t,a%23b)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:url("data:t,a%23b")}
 ```

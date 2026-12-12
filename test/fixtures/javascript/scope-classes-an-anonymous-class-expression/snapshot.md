@@ -21,13 +21,21 @@ Program[0,42] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class extends Base {
-constructor() {}
-});
+(
+  class extends Base {
+    constructor() {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (class extends Base{constructor(){}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(class extends Base { constructor() {} });
 ```

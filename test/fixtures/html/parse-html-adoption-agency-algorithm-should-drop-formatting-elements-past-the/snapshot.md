@@ -7,7 +7,7 @@ open[0,3|1,2] open[3,6|4,5] open[6,9|7,8] open[9,12|10,11] open[12,16|13,15] ope
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,25]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -35,4 +35,10 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[20,24]:adoption-agency-1
 
 ```
 <b><i><u><s><em></em></s></u></i></b><u><s><em><p><b>x</b>y</p></em></s></u>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<b><i><u><s><em><p>x</b>y
 ```

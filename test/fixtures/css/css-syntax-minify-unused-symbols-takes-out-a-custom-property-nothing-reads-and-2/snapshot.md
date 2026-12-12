@@ -19,7 +19,7 @@ Stylesheet[0,17]
 
 ```
 :root {
---gone: red;
+  --gone: red;
 }
 ```
 
@@ -30,6 +30,12 @@ Stylesheet[0,17]
 ```
 
 ## prints {"mode":"minify","unusedSymbols":["gone"]}: code
+
+```
+:root{--gone:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :root{--gone:red}

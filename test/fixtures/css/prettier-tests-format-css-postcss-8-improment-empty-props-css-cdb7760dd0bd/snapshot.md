@@ -22,10 +22,10 @@ Stylesheet[0,82]
 
 ```
 :root {
---empty: ;
---one-space: ;
---two-space: ;
---many-space: ;
+  --empty: ;
+  --one-space: ;
+  --two-space: ;
+  --many-space: ;
 }
 ```
 
@@ -33,4 +33,16 @@ Stylesheet[0,82]
 
 ```
 :root{--empty:;--one-space:;--two-space:;--many-space:}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:root {
+  --empty:;
+     --one-space: ;
+  --two-space:  ;
+--many-space:       ;
+}
+
 ```

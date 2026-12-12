@@ -21,8 +21,8 @@ Stylesheet[0,52]
 
 ```
 a {
-border-top-left-radius: 0;
-overflow-x: hidden;
+  border-top-left-radius: 0;
+  overflow-x: hidden;
 }
 ```
 
@@ -30,4 +30,10 @@ overflow-x: hidden;
 
 ```
 a{border-top-left-radius:0;overflow-x:hidden}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-top-left-radius: 0; overflow-x: hidden; }
 ```

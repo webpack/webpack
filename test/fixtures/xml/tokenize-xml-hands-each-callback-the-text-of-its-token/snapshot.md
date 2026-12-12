@@ -36,3 +36,10 @@ Document[0,100]
 ```
 comment "xml version=\"1.0\"" doctype "<!DOCTYPE a [<!ENTITY e \"x\">]>" attr "b" value "1" attr "c" value "2" attr "d" open "a" comment "<d>" comment "e" text "f&e;" close "a" text "\n"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0"?><!DOCTYPE a [<!ENTITY e "x">]><a b="1" c='2' d><![CDATA[<d>]]><!--e-->f&e;</a>
+
+```

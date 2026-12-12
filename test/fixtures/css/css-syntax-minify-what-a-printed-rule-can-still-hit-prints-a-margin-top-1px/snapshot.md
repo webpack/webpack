@@ -28,12 +28,12 @@ Stylesheet[0,93]
 
 ```
 a {
-margin-top: 1px;
-margin-right: 1px;
-margin-bottom: 1px;
-margin-left: 1px;
-grid-row: 1;
-grid-column: 2;
+  margin-top: 1px;
+  margin-right: 1px;
+  margin-bottom: 1px;
+  margin-left: 1px;
+  grid-row: 1;
+  grid-column: 2;
 }
 ```
 
@@ -41,4 +41,10 @@ grid-column: 2;
 
 ```
 a{grid-area:1/2;margin:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin-top:1px;margin-right:1px;margin-bottom:1px;margin-left:1px;grid-row:1;grid-column:2}
 ```

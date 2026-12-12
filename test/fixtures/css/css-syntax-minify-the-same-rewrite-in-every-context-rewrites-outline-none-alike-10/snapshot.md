@@ -23,9 +23,9 @@ Stylesheet[0,25]
 
 ```
 .p {
-&:hover {
-outline: none;
-}
+  &:hover {
+    outline: none;
+  }
 }
 ```
 
@@ -36,6 +36,12 @@ outline: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.p{&:hover{outline:none}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .p{&:hover{outline:none}}

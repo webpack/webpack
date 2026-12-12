@@ -30,12 +30,6 @@ Program[0,44] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log([ ,  ].concat().concat(1).join());
-```
-
-## prints {"mode":"minify"}: code
-
-```
 console.log([,].concat().concat(1).join());
 ```
 
@@ -43,4 +37,11 @@ console.log([,].concat().concat(1).join());
 
 ```
 console.log([,].concat(1).join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log([,].concat().concat(1).join());
+
 ```

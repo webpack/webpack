@@ -291,72 +291,72 @@ Program[0,895] sourceType="module"
 
 ```
 function a([x, y, z]) {
-return y;
+  return y;
 }
 function b() {
-var [x, y, {p, q}] = [ 1, 2, {q: 3} ];
-return [ y, q ];
+  var [x, y, { p, q }] = [1, 2, { q: 3 }];
+  return [y, q];
 }
 function c(o) {
-var [x = g(), y] = o;
-return y;
+  var [x = g(), y] = o;
+  return y;
 }
 function d(o) {
-var [x = 1, y] = o;
-return y;
+  var [x = 1, y] = o;
+  return y;
 }
 function e(o) {
-var [x, ...y] = o;
-return y;
+  var [x, ...y] = o;
+  return y;
 }
 function f(o) {
-var [x, [y]] = o;
-return x;
+  var [x, [y]] = o;
+  return x;
 }
 function h(o) {
-var [x, y] = o;
-return x;
+  var [x, y] = o;
+  return x;
 }
 try {
-t();
+  t();
 } catch ([u, v]) {
-w(v);
+  w(v);
 }
 function i(o) {
-var [x, ...y] = o;
-return y;
+  var [x, ...y] = o;
+  return y;
 }
 function j() {
-var [a, [b, c]] = [ 1, [ 2, 3 ] ];
-return [ a, c ];
+  var [a, [b, c]] = [1, [2, 3]];
+  return [a, c];
 }
 function k() {
-var [a, {p, q}] = [ ...s, {q: 1} ];
-return q;
+  var [a, { p, q }] = [...s, { q: 1 }];
+  return q;
 }
 function l() {
-var [a, {p, q}] = [ 1 ];
-return q;
+  var [a, { p, q }] = [1];
+  return q;
 }
 function m() {
-var [a, {p, q}] = [ , {q: 1} ];
-return q;
+  var [a, { p, q }] = [, { q: 1 }];
+  return q;
 }
 function n(o) {
-var [x, y, , ] = o;
-return x;
+  var [x, y, ,] = o;
+  return x;
 }
 function o(o) {
-var [x, y, z] = o;
-return [ x, z ];
+  var [x, y, z] = o;
+  return [x, z];
 }
 function p(o) {
-var {y: [a, b]} = o;
-return b;
+  var { y: [a, b] } = o;
+  return b;
 }
 function q(o) {
-var [[a, b] = []] = o;
-return b;
+  var [[a, b] = []] = o;
+  return b;
 }
 var r = ([e, t]) => t;
 ```
@@ -371,4 +371,28 @@ function a([x,y,z]){return y}function b(){var[x,y,{p,q}]=[1,2,{q:3}];return[y,q]
 
 ```
 function a([r,n,o]){return n}function b(){var[,n,{q:t}]=[1,2,{q:3}];return[n,t]}function c(r){var[n=g(),o]=r;return o}function d(r){var[n=1,o]=r;return o}function e(r){var[n,...o]=r;return o}function f(r){var[n,[o]]=r;return n}function h(r){var[n,o]=r;return n}try{t()}catch([r,n]){w(n)}function i(r){var[n,...o]=r;return o}function j(){var[r,[,o]]=[1,[2,3]];return[r,o]}function k(){var[,{p:n,q:o}]=[...s,{q:1}];return o}function l(){var[,{p:n,q:o}]=[1];return o}function m(){var[,{p:n,q:o}]=[,{q:1}];return o}function n(r){var[n,o,,]=r;return n}function o(r){var[n,o,t]=r;return[n,t]}function p(r){var{y:[n,o]}=r;return o}function q(r){var[[n,o]=[]]=r;return o}var r=([r,n])=>n;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function a([x, y, z]) { return y; }
+function b() { var [x, y, { p, q }] = [1, 2, { q: 3 }]; return [y, q]; }
+function c(o) { var [x = g(), y] = o; return y; }
+function d(o) { var [x = 1, y] = o; return y; }
+function e(o) { var [x, ...y] = o; return y; }
+function f(o) { var [x, [y]] = o; return x; }
+function h(o) { var [x, y] = o; return x; }
+try { t(); } catch ([u, v]) { w(v); }
+function i(o) { var [x, ...y] = o; return y; }
+function j() { var [a, [b, c]] = [1, [2, 3]]; return [a, c]; }
+function k() { var [a, { p, q }] = [...s, { q: 1 }]; return q; }
+function l() { var [a, { p, q }] = [1]; return q; }
+function m() { var [a, { p, q }] = [, { q: 1 }]; return q; }
+function n(o) { var [x, y, , ] = o; return x; }
+function o(o) { var [x, y, z] = o; return [x, z]; }
+function p(o) { var { y: [a, b] } = o; return b; }
+function q(o) { var [[a, b] = []] = o; return b; }
+var r = ([e, t]) => t;
+
 ```

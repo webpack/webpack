@@ -41,11 +41,11 @@ Stylesheet[0,84]
 
 ```
 a::before {
-color: red;
+  color: red;
 }a {
-color: red;
+  color: red;
 }a:hover a:hover::before {
-color: red;
+  color: red;
 }
 ```
 
@@ -53,4 +53,10 @@ color: red;
 
 ```
 a,a:before,a:hover a:hover:before{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { color: red; } a { color: red; } a:hover a:hover::before { color: red; } 
 ```

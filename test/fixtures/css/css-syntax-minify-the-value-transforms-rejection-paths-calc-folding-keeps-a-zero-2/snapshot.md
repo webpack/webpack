@@ -26,7 +26,7 @@ Stylesheet[0,24]
 
 ```
 a {
-x: calc((1em + 1px)*0);
+  x: calc((1em + 1px)*0);
 }
 ```
 
@@ -34,4 +34,10 @@ x: calc((1em + 1px)*0);
 
 ```
 a{x:calc(0em + 0px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc((1em + 1px)*0)}
 ```

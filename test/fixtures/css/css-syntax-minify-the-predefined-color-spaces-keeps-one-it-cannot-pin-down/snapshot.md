@@ -25,11 +25,17 @@ Stylesheet[0,26]
 
 ```
 a {
-color: color(--my 1 2 3);
+  color: color(--my 1 2 3);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:color(--my 1 2 3)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:color(--my 1 2 3)}

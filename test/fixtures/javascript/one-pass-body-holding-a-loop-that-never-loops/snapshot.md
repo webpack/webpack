@@ -68,14 +68,14 @@ Program[0,185] sourceType="module"
 ```
 var c = 0;
 function bump() {
-c++;
-return 0;
+  c++;
+  return 0;
 }
 for (var k in {}) {
-for (var b = 5; bump(), 0; ) ;
+  for (var b = 5; bump(), 0;) ;
 }
 if (c) {
-for (var d = 5; bump(), 0; ) ;
+  for (var d = 5; bump(), 0;) ;
 } else console.log("else");
 console.log(c);
 ```
@@ -90,4 +90,22 @@ var c=0;function bump(){c++;return 0}for(var k in{}){for(var b=5;bump(),0;);}if(
 
 ```
 var c=0;function bump(){return c++,0}for(var k in{}){var b=5;bump()}if(c){var d=5;bump()}else console.log("else");console.log(c);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var c = 0;
+function bump() {
+	c++;
+	return 0;
+}
+for (var k in {}) {
+	for (var b = 5; bump(), 0; );
+}
+if (c) {
+	for (var d = 5; bump(), 0; );
+} else console.log("else");
+console.log(c);
+
 ```

@@ -23,7 +23,7 @@ Stylesheet[0,39]
 
 ```
 a {
-background: #cccccc,white,#12345a;
+  background: #cccccc,white,#12345a;
 }
 ```
 
@@ -31,4 +31,10 @@ background: #cccccc,white,#12345a;
 
 ```
 a{background:#ccc,#fff,#12345a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background:#cccccc,white,#12345a; }
 ```

@@ -7,7 +7,7 @@ open[0,10|1,9] close[10,21|12,20] close[21,32|23,31] attr[38,42|44,45|43,44|45,4
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,47]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,10] name="frameset" name[1,9] content[10,10] startTag[0,10]
@@ -30,4 +30,10 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[21,32]:unexpected-end-t
 
 ```
 <html lang=x><frameset></frameset></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<frameset></frameset></frameset><html lang='x'>
 ```

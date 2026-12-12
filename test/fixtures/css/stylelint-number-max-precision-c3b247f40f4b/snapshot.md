@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-color: ONE(1.1);
+  color: ONE(1.1);
 }
 ```
 
@@ -28,4 +28,10 @@ color: ONE(1.1);
 
 ```
 a{color:one(1.1)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: ONE(1.1); }
 ```

@@ -67,38 +67,38 @@ Program[0,210] sourceType="module"
 
 ```
 function f() {
-try {
-return;
-} catch (e) {
-throw 9;
-} finally {
-return;
-}
+  try {
+    return;
+  } catch (e) {
+    throw 9;
+  } finally {
+    return;
+  }
 }
 function g() {
-try {
-return;
-} finally {
-h();
-return;
-}
+  try {
+    return;
+  } finally {
+    h();
+    return;
+  }
 }
 function k() {
-try {
-return;
-} catch (e) {
-var q;
-} finally {
-return;
-}
+  try {
+    return;
+  } catch (e) {
+    var q;
+  } finally {
+    return;
+  }
 }
 for (;;) try {
-continue;
+  continue;
 } catch (e) {
-h();
+  h();
 } finally {
-g();
-continue;
+  g();
+  continue;
 }
 ```
 
@@ -112,4 +112,10 @@ function f(){try{return}catch(e){throw 9}finally{return}}function g(){try{return
 
 ```
 function f(){}function g(){h()}function k(){try{}catch(e){}finally{return}}for(;;){g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){try{return}catch(e){throw 9}finally{return}}function g(){try{return}finally{h();return}}function k(){try{return}catch(e){var q}finally{return}}for(;;)try{continue}catch(e){h()}finally{g();continue}
 ```

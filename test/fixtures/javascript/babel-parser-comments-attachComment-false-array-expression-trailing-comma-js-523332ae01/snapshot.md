@@ -30,13 +30,37 @@ Program[0,230] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const nonTrailing = [ "One", "Two" ];
-const trailingAfterComma = [ "One", "Two" ];
-const trailingAfterArray = [ "One" ];
+const nonTrailing = ["One", "Two"];
+const trailingAfterComma = ["One", "Two"];
+const trailingAfterArray = ["One"];
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const nonTrailing=["One","Two"];const trailingAfterComma=["One","Two"];const trailingAfterArray=["One"];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const nonTrailing = [
+  "One", // One
+   // Two
+  "Two" // Three
+  // Four
+]
+
+const trailingAfterComma = [
+  "One", // One
+   // Two
+  "Two", // Three
+  // Four
+]
+
+const trailingAfterArray = [
+  "One", // One
+   // Two
+] // Three
+
 ```

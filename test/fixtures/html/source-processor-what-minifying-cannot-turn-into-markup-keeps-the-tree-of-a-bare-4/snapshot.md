@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] attr[18,19|21,21|20,21|21,22]" warning[23,24]:un
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,50]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -36,6 +36,12 @@ warning[23,24]:unexpected-equals-sign-before-attribute-name warning[41,42]:unexp
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+<!doctype html><b x="" =y></b><p><b x="" =y>a</b>b
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 <!doctype html><b x="" =y></b><p><b x="" =y>a</b>b

@@ -33,11 +33,11 @@ Stylesheet[0,68]
 
 ```
 .a {
-border-top-width: 0;
+  border-top-width: 0;
 }.b {
-border: 1px solid red;
+  border: 1px solid red;
 }.c {
-border-top-width: 0;
+  border-top-width: 0;
 }
 ```
 
@@ -48,6 +48,12 @@ border-top-width: 0;
 ```
 
 ## prints {"mode":"minify","mergeDistantRules":true}: code
+
+```
+.a{border-top-width:0}.b{border:1px solid red}.c{border-top-width:0}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{border-top-width:0}.b{border:1px solid red}.c{border-top-width:0}

@@ -132,16 +132,16 @@ const load = name => import("./" + name);
 const chained = name => import("./" + name);
 const made = name => import("./" + name);
 const tagged = name => import("./" + name);
-const json = name => import("./" + name, {with: {type: "json"}});
+const json = name => import("./" + name, { with: { type: "json" } });
 function later(run, done) {
-if (run) {
-load("a").then(done);
-chained("b")?.then(done);
-new (made("c"));
-tagged("d")`e`;
-json("f").then(done);
-}
-console.log("loaded");
+  if (run) {
+    load("a").then(done);
+    chained("b")?.then(done);
+    new (made("c"));
+    tagged("d")`e`;
+    json("f").then(done);
+  }
+  console.log("loaded");
 }
 later(Math.random() < 0, console.log);
 ```
@@ -162,4 +162,26 @@ const load=name=>import("./"+name);const chained=name=>import("./"+name);const m
 
 ```
 !function(run,done){if(run)import("./a").then(done),import("./b")?.then(done),new(import("./c")),import("./d")`e`,import("./f",{with:{type:"json"}}).then(done);console.log("loaded")}(Math.random()<0,console.log);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const load = (name) => import("./" + name);
+const chained = (name) => import("./" + name);
+const made = (name) => import("./" + name);
+const tagged = (name) => import("./" + name);
+const json = (name) => import("./" + name, { with: { type: "json" } });
+function later(run, done) {
+	if (run) {
+		load("a").then(done);
+		chained("b")?.then(done);
+		new (made("c"))();
+		tagged("d")`e`;
+		json("f").then(done);
+	}
+	console.log("loaded");
+}
+later(Math.random() < 0, console.log);
+
 ```

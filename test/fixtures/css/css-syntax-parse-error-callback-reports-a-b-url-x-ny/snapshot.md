@@ -24,12 +24,19 @@ warning[9,10]:invalid-escape
 
 ```
 a {
-b: url(x\
+  b: url(x\
 y);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{b:url(x\
+y)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{b:url(x\

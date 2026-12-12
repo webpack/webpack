@@ -31,10 +31,10 @@ Program[0,82] sourceType="module"
 
 ```
 class Foo {
-static #x=1;
-static test() {
-return Foo?.#x.toFixed;
-}
+  static #x=1;
+  static test() {
+    return Foo?.#x.toFixed;
+  }
 }
 ```
 
@@ -42,4 +42,17 @@ return Foo?.#x.toFixed;
 
 ```
 class Foo{static#x=1;static test(){return Foo?.#x.toFixed}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  static #x = 1;
+
+  static test() {
+    return Foo?.#x.toFixed;
+  }
+}
+
 ```

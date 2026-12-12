@@ -27,13 +27,11 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-x {
-}a b {
-width: 1;
-color: red;
+x {}a b {
+  width: 1;
+  color: red;
 }c {
-d {
-}
+  d {}
 }
 ```
 
@@ -51,4 +49,10 @@ a b{color:red;width:1}
 ["QualifiedRule",["fieldNamed",[3,"color"],{"@":1}],[".index",[],0],["children",[],[{"@":2},{"@":3},{"@":4}]],["source",[{"@":2}],"a"],["source",[{"@":3}]," "],["source",[{"@":4}],"b"],["child",[0],{"@":2}],["child",[0],{"@":2}],["source",[{"@":2}],"a"],["child",[9],0],["fieldCount",[1],3],["fieldCount",[2],0],["fieldCount",[3],2],["fieldCount",[4],0],["field",[0,1],{"@":2}],["source",[{"@":2}],"a"],["field",[0,4],0],["field",[1,3],{"@":1}],["field",[1,3],{"@":1}],["source",[{"@":1}],"color:red"],["field",[-1,3],0],["field",[5,3],0],["source",[{"@":1}],"color:red"],["fieldNamed",[3,"nope"],0],[".node",[],{"@":5}],["source",[{"@":5}],"a b{width:1;color:red}"]]
 ["QualifiedRule",["fieldNamed",[3,"color"],0],[".index",[],0],["children",[],[{"@":1}]],["source",[{"@":1}],"c"],["child",[0],{"@":1}],["child",[0],{"@":1}],["source",[{"@":1}],"c"],["child",[9],0],["fieldCount",[1],1],["fieldCount",[2],0],["fieldCount",[3],0],["fieldCount",[4],1],["field",[0,1],{"@":1}],["source",[{"@":1}],"c"],["field",[0,4],{"@":2}],["field",[0,4],{"@":2}],["source",[{"@":2}],"d{}"],["field",[1,3],0],["field",[-1,3],0],["field",[5,3],0],["fieldNamed",[3,"nope"],0],[".node",[],{"@":3}],["source",[{"@":3}],"c{d{}}"]]
 ["QualifiedRule",["fieldNamed",[3,"color"],0],[".index",[],0],["children",[],[{"@":1}]],["source",[{"@":1}],"d"],["child",[0],{"@":1}],["child",[0],{"@":1}],["source",[{"@":1}],"d"],["child",[9],0],["fieldCount",[1],1],["fieldCount",[2],0],["fieldCount",[3],0],["fieldCount",[4],0],["field",[0,1],{"@":1}],["source",[{"@":1}],"d"],["field",[0,4],0],["field",[1,3],0],["field",[-1,3],0],["field",[5,3],0],["fieldNamed",[3,"nope"],0],[".node",[],{"@":2}],["source",[{"@":2}],"d{}"]]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x{} a b{width:1;color:red} c{d{}}
 ```

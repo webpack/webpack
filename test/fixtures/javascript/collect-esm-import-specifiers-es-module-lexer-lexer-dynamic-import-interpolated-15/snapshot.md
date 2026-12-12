@@ -26,11 +26,17 @@ Program[0,49] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import(`./p/${x}.js`, {with: {type: "json"}});
+import(`./p/${x}.js`, { with: { type: "json" } });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 import(`./p/${x}.js`,{with:{type:"json"}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`./p/${x}.js`, { with: { type: "json" } })
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,39]
 
 ```
 a {
-transition: -webkit-Transform 2s;
+  transition: -webkit-Transform 2s;
 }
 ```
 
@@ -29,4 +29,10 @@ transition: -webkit-Transform 2s;
 
 ```
 a{transition:-webkit-Transform 2s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: -webkit-Transform 2s; }
 ```

@@ -34,8 +34,8 @@ Stylesheet[0,78]
 
 ```
 a {
-color: #fb2c3680;
-color: color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000);
+  color: #fb2c3680;
+  color: color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000);
 }
 ```
 
@@ -46,6 +46,12 @@ a{color:#fb2c3680;color:color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+a{color:#fb2c3680;color:color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:#fb2c3680;color:color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000)}

@@ -24,7 +24,7 @@ Stylesheet[0,37]
 
 ```
 pre {
-font: 1em monospace, monospace;
+  font: 1em monospace, monospace;
 }
 ```
 
@@ -32,4 +32,10 @@ font: 1em monospace, monospace;
 
 ```
 pre{font:1em monospace,monospace}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+pre { font: 1em monospace, monospace}
 ```

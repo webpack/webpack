@@ -23,7 +23,7 @@ Stylesheet[0,28]
 
 ```
 a {
-border: 5px solid red;
+  border: 5px solid red;
 }
 ```
 
@@ -31,4 +31,10 @@ border: 5px solid red;
 
 ```
 a{border:5px solid red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border: 5px solid red; }
 ```

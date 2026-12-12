@@ -35,19 +35,19 @@ Stylesheet[0,89]
 
 ```
 @media screen {
-@-webkit-keyframes s {
-to {
-opacity: 1;
-}
-}
-a {
-color: red;
-}
-@keyframes s {
-to {
-opacity: 1;
-}
-}
+  @-webkit-keyframes s {
+    to {
+      opacity: 1;
+    }
+  }
+  a {
+    color: red;
+  }
+  @keyframes s {
+    to {
+      opacity: 1;
+    }
+  }
 }
 ```
 
@@ -61,4 +61,10 @@ opacity: 1;
 
 ```
 @media screen{a{color:red}@keyframes s{to{opacity:1}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen{@-webkit-keyframes s{to{opacity:1}}a{color:red}@keyframes s{to{opacity:1}}}
 ```

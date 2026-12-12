@@ -23,9 +23,8 @@ Stylesheet[0,34]
 
 ```
 a {
-@media all {
-}
---foo: red;
+  @media all {}
+  --foo: red;
 }
 ```
 
@@ -33,4 +32,13 @@ a {
 
 ```
 a{--foo:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+ @media all {} 
+
+ --foo: red;}
 ```

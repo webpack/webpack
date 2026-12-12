@@ -7,7 +7,7 @@ open[0,8|1,7] open[8,11|9,10] text[11,12] end=12
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,12]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -26,4 +26,10 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[12,12]:expected-closing-
 
 ```
 <applet><a>x</a></applet>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<applet><a>x
 ```

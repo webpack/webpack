@@ -21,7 +21,7 @@ Stylesheet[0,38]
 
 ```
 input::-webkit-slider-thumb {
-width: 1px;
+  width: 1px;
 }
 ```
 
@@ -32,6 +32,12 @@ input::-webkit-slider-thumb{width:1px}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
+
+```
+input::-webkit-slider-thumb{width:1px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 input::-webkit-slider-thumb{width:1px}

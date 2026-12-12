@@ -20,8 +20,8 @@ Stylesheet[0,51]
 
 ```
 a {
--moz-text-size-adjust: none;
-text-size-adjust: none;
+  -moz-text-size-adjust: none;
+  text-size-adjust: none;
 }
 ```
 
@@ -32,6 +32,12 @@ a{-moz-text-size-adjust:none;text-size-adjust:none}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["firefox 130"]}}: code
+
+```
+a{-moz-text-size-adjust:none;text-size-adjust:none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{-moz-text-size-adjust:none;text-size-adjust:none}

@@ -20,7 +20,7 @@ Stylesheet[0,35]
 
 ```
 a {
-text-decoration: underline dotted;
+  text-decoration: underline dotted;
 }
 ```
 
@@ -43,6 +43,12 @@ a{text-decoration:underline dotted}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 57"]}}: code
+
+```
+a{text-decoration:underline dotted}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{text-decoration:underline dotted}

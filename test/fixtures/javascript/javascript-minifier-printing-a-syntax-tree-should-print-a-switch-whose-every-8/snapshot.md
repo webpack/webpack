@@ -24,9 +24,9 @@ Program[0,35] sourceType="module"
 
 ```
 switch (x()) {
-default:
-if (a) break;
-g();
+  default:
+  if (a) break;
+  g();
 }
 ```
 
@@ -37,6 +37,12 @@ switch(x()){default:if(a)break;g()}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
+
+```
+switch(x()){default:if(a)break;g()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 switch(x()){default:if(a)break;g()}

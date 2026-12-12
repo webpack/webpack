@@ -18,7 +18,7 @@ Root[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
 title: "ABC 漢字 🇯🇵"
 ---
@@ -44,4 +44,15 @@ title: "ABC 漢字 🇯🇵"
 ---
 
 ## Retrospective
+```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+title: "ABC 漢字 🇯🇵"
+---
+
+## Retrospective
+
 ```

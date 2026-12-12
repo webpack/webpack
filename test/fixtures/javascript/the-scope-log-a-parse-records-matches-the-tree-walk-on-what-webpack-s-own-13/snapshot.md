@@ -36,3 +36,9 @@ export class H {}
 ```
 export const e=1;export function g(){}export class H{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const e = 1; export function g() {} export class H {}
+```

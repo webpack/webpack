@@ -22,13 +22,19 @@ Stylesheet[0,36]
 
 ```
 a {
-grid-template-areas: "a b\ ";
+  grid-template-areas: "a b\ ";
 }c {
-d: e;
+  d: e;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-template-areas:"a b\ "}c{d:e}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-template-areas:"a b\ "}c{d:e}

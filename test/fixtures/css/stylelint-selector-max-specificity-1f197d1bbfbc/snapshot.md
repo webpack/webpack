@@ -32,9 +32,14 @@ Stylesheet[0,32]
 
 ```
 .cd {
-.de {
-&:hover > .fg {
+  .de {
+    &:hover > .fg {}
+  }
 }
-}
-}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.cd { .de { &:hover > .fg {} } }
 ```

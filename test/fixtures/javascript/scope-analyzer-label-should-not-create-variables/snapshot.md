@@ -23,9 +23,9 @@ Program[0,42] sourceType="module"
 
 ```
 function bar() {
-q: for (;;) {
-break q;
-}
+  q: for (;;) {
+    break q;
+  }
 }
 ```
 
@@ -33,4 +33,10 @@ break q;
 
 ```
 function bar(){q:for(;;){break q}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function bar() { q: for(;;) { break q; } }
 ```

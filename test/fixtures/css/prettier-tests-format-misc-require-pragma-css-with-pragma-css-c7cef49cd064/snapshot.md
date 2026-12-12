@@ -20,7 +20,7 @@ Stylesheet[16,50]
 
 ```
 .class {
-display: none;
+  display: none;
 }
 ```
 
@@ -28,4 +28,13 @@ display: none;
 
 ```
 .class{display:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/** @prettier */
+
+.class {    display: none;    }
+
 ```

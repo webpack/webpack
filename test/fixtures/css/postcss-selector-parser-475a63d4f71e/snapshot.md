@@ -23,11 +23,17 @@ Stylesheet[0,25]
 
 ```
 [href=foo=bar] {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+[href=foo=bar]{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 [href=foo=bar]{color:red}

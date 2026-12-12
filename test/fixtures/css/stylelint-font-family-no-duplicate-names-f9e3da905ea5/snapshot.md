@@ -25,7 +25,7 @@ Stylesheet[0,56]
 
 ```
 pre {
-font-family: "your-font", "YOUR-font", sans-serif;
+  font-family: "your-font", "YOUR-font", sans-serif;
 }
 ```
 
@@ -33,4 +33,10 @@ font-family: "your-font", "YOUR-font", sans-serif;
 
 ```
 pre{font-family:your-font,YOUR-font,sans-serif}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+pre { font-family: "your-font", "YOUR-font", sans-serif}
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-top: 15px;
+  top: 15px;
 }
 ```
 
@@ -27,4 +27,12 @@ top: 15px;
 
 ```
 a{top:15px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+/* comment */ top: 15px;
+}
 ```

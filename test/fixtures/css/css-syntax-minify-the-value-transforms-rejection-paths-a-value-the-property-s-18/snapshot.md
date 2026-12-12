@@ -20,11 +20,17 @@ Stylesheet[0,34]
 
 ```
 a {
-place-content: baseline baseline;
+  place-content: baseline baseline;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{place-content:baseline baseline}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{place-content:baseline baseline}

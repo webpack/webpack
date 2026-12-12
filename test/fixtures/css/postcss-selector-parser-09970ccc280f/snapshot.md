@@ -21,11 +21,17 @@ Stylesheet[0,45]
 
 ```
 -moz-osx-font-smoothing: grayscale {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+-moz-osx-font-smoothing: grayscale{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 -moz-osx-font-smoothing: grayscale{color:red}

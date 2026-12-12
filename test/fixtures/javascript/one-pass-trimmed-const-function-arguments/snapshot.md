@@ -91,15 +91,22 @@ Program[0,451] sourceType="module"
 
 ```
 const first = (a, b) => a + "!";
-const both = function(a, b) {
-return a + b;
-};
-const counted = function() {
-return arguments.length;
-};
+const both =
+  function(a, b) {
+    return a + b;
+  };
+const counted =
+  function() {
+    return arguments.length;
+  };
 let local = a => a * 2;
 function run(value) {
-return [ first(value, 2, 3), both(value, "b", "c"), counted(1, 2), local(value, 9) ];
+  return [
+    first(value, 2, 3),
+    both(value, "b", "c"),
+    counted(1, 2),
+    local(value, 9)
+  ];
 }
 console.log(run("x"));
 console.log(run(1));
@@ -121,4 +128,25 @@ let counted=function(){return arguments.length};function run(value){return[(a=>a
 
 ```
 const first=(a,b)=>a+"!",both=function(a,b){return a+b},counted=function(){return arguments.length};let local=a=>a*2;function run(value){return[first(value),both(value,"b"),counted(1,2),local(value,9)]}console.log(run("x")),console.log(run(1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A call of a function a `let` or `const` nothing writes is set to drops the
+// pure arguments trailing what its parameters read.
+const first = (a, b) => a + "!";
+const both = function (a, b) {
+	return a + b;
+};
+const counted = function () {
+	return arguments.length;
+};
+let local = (a) => a * 2;
+function run(value) {
+	return [first(value, 2, 3), both(value, "b", "c"), counted(1, 2), local(value, 9)];
+}
+console.log(run("x"));
+console.log(run(1));
+
 ```

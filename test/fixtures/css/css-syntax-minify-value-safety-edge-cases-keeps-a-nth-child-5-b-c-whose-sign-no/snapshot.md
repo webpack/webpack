@@ -23,11 +23,17 @@ Stylesheet[0,21]
 
 ```
 a:nth-child(- 5) {
-b: c;
+  b: c;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a:nth-child(- 5){b:c}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:nth-child(- 5){b:c}

@@ -44,7 +44,7 @@ Program[0,65] sourceType="module"
 
 ```
 var a, b;
-console.log(0 || ([a] = [ 1 ]), a, 1 && ({b} = {b: 2}), b);
+console.log(0 || ([a] = [1]), a, 1 && ({ b } = { b: 2 }), b);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -57,4 +57,10 @@ var a,b;console.log(0||([a]=[1]),a,1&&({b}={b:2}),b);
 
 ```
 var a,b;console.log([a]=[1],a,({b}={b:2}),b);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var a, b; console.log(0 || ([a] = [1]), a, 1 && ({b} = {b:2}), b)
 ```

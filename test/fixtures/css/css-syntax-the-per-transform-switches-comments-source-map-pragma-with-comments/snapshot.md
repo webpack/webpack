@@ -18,7 +18,7 @@ Stylesheet[0,35]
 
 ```
 a {
-b: c;
+  b: c;
 }
 ```
 
@@ -74,4 +74,10 @@ a{b:c}
 
 ```
 a{b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}/*# sourceMappingURL=x.map */
 ```

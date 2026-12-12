@@ -25,9 +25,8 @@ Stylesheet[0,39]
 
 ```
 .a {
-color: red;
-}@\73 upports (color:red) {
-}
+  color: red;
+}@\73 upports (color:red) {}
 ```
 
 ## prints {"mode":"minify"}: code
@@ -40,4 +39,10 @@ color: red;
 
 ```
 .a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red}@\73 upports (color:red){}
 ```

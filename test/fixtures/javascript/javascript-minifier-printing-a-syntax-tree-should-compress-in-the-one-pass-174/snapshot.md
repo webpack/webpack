@@ -33,8 +33,8 @@ Program[0,36] sourceType="module"
 
 ```
 function f(a) {
-var b = {x: a()};
-b.y, g();
+  var b = { x: a() };
+  b.y, g();
 }
 ```
 
@@ -48,4 +48,10 @@ function f(a){var b={x:a()};b.y,g()}
 
 ```
 function f(a){({x:a()}).y,g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){var b={x:a()};b.y,g()}
 ```

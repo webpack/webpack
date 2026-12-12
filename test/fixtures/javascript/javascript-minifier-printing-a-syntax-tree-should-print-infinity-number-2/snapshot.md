@@ -57,14 +57,14 @@ Program[0,139] sourceType="module"
 
 ```
 try {
-Infinity();
+  Infinity();
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 try {
-new Infinity;
+  new Infinity;
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 console.log(Infinity.toString(), typeof Infinity);
 ```
@@ -79,4 +79,10 @@ try{Infinity()}catch(e){console.log(e.name)}try{new Infinity}catch(e){console.lo
 
 ```
 try{(1/0)()}catch(n){console.log(n.name)}try{new(1/0)}catch(n){console.log(n.name)}console.log("Infinity","number");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+try{Infinity()}catch(e){console.log(e.name)}try{new Infinity}catch(e){console.log(e.name)}console.log(Infinity.toString(), typeof Infinity)
 ```

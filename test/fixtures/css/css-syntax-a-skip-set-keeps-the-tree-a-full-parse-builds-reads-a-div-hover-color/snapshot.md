@@ -22,13 +22,19 @@ Stylesheet[0,23]
 
 ```
 a {
-div:hover {
-color: red;
-}
+  div:hover {
+    color: red;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{div:hover{color:red}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{div:hover{color:red}}

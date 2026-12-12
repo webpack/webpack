@@ -19,7 +19,7 @@ Stylesheet[0,35]
 
 ```
 a {
-animation-timeline: scroll();
+  animation-timeline: scroll();
 }
 ```
 
@@ -27,4 +27,10 @@ animation-timeline: scroll();
 
 ```
 a{animation-timeline:scroll()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-timeline: scroll(); }
 ```

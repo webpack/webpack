@@ -43,20 +43,20 @@ Stylesheet[0,81]
 
 ```
 @layer x {
-.s {
-color: red;
-}
-@supports (x:y) {
-.s {
-color: blue;
-}
-}
-.s {
-color: red;
-}
-.s {
-opacity: .8;
-}
+  .s {
+    color: red;
+  }
+  @supports (x:y) {
+    .s {
+      color: blue;
+    }
+  }
+  .s {
+    color: red;
+  }
+  .s {
+    opacity: .8;
+  }
 }
 ```
 
@@ -70,4 +70,10 @@ opacity: .8;
 
 ```
 @layer x{@supports(x:y){.s{color:blue}}.s{color:red;opacity:.8}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer x{.s{color:red}@supports (x:y){.s{color:blue}}.s{color:red}.s{opacity:.8}}
 ```

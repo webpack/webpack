@@ -19,11 +19,18 @@ Program[0,55] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function foo([foo, , ]) {}
+function foo([foo, ,]) {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 function foo([foo,,]){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function foo([foo, /* not used */, /* not used */]) {
+}
 ```

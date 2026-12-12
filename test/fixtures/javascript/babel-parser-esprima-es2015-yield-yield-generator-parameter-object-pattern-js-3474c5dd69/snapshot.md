@@ -20,11 +20,18 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function* g({yield: y}) {}
+function* g({ yield: y }) {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 function*g({yield:y}){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function *g({yield: y}){}
+
 ```

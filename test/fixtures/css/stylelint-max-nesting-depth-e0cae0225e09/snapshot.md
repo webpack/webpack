@@ -32,11 +32,11 @@ Stylesheet[0,38]
 
 ```
 a {
-b {
-&:hover, &:focus {
-top: 0;
-}
-}
+  b {
+    &:hover, &:focus {
+      top: 0;
+    }
+  }
 }
 ```
 
@@ -44,4 +44,10 @@ top: 0;
 
 ```
 a{b{&:focus,&:hover{top:0}}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { &:hover, &:focus { top: 0; }}}
 ```

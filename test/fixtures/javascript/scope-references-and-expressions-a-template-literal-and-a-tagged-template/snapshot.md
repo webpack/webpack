@@ -38,3 +38,9 @@ tag`${d}`;
 ```
 `${a}${b.c}`;tag`${d}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`${a}${b.c}`; tag`${d}`;
+```

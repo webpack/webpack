@@ -19,7 +19,7 @@ Stylesheet[0,42]
 
 ```
 a {
--webkit-font-smoothing: antialiased;
+  -webkit-font-smoothing: antialiased;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-webkit-font-smoothing:antialiased}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-font-smoothing: antialiased; }
 ```

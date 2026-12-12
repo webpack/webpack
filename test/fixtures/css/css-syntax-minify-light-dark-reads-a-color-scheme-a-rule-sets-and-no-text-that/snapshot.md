@@ -23,8 +23,8 @@ Stylesheet[0,54]
 
 ```
 a {
-content: "color-scheme:x";
-color: light-dark(red,blue);
+  content: "color-scheme:x";
+  color: light-dark(red,blue);
 }
 ```
 
@@ -38,4 +38,10 @@ a{content:"color-scheme:x";color:light-dark(red,blue)}
 
 ```
 a{content:"color-scheme:x";color:var(--webpack-light,red)var(--webpack-dark,blue)}:where(:root){--webpack-light:initial;--webpack-dark:}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"color-scheme:x";color:light-dark(red,blue)}
 ```

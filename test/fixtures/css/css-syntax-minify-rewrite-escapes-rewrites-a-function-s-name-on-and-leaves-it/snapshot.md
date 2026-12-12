@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-transform: rot\61 te(1turn);
+  transform: rot\61 te(1turn);
 }
 ```
 
@@ -39,4 +39,10 @@ a{transform:rot\61 te(1turn)}
 
 ```
 a{transform:rotate(1turn)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:rot\61 te(1turn)}
 ```

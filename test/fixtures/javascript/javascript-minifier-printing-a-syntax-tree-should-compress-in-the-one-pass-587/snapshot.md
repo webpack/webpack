@@ -32,8 +32,8 @@ Program[0,47] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (0; c; ) f();
-for (a.b, 1; c; ) f();
+for (0; c;) f();
+for (a.b, 1; c;) f();
 for (0; ;) ;
 ```
 
@@ -47,4 +47,10 @@ for(0;c;)f();for(a.b,1;c;)f();for(0;;);
 
 ```
 for(;c;)f();for(a.b;c;)f();for(/*! c */0;;);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+for(0;c;)f();for(a.b,1;c;)f();for(/*! c */0;;);
 ```

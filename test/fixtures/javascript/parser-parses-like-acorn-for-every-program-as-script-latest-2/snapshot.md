@@ -25,7 +25,7 @@ Program[0,36] sourceType="module"
 
 ```
 if (a) b; else if (c) d; else {
-e;
+  e;
 }
 ```
 
@@ -33,4 +33,10 @@ e;
 
 ```
 if(a)b;else if(c)d;else{e}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) b; else if (c) d; else { e; }
 ```

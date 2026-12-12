@@ -7,7 +7,7 @@ open[0,8|1,7] text[8,13] close[13,22|15,21] end=22
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,22]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,22] name="script" name[1,7] content[8,13] startTag[0,8] endTag[13,22]

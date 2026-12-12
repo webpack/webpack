@@ -22,13 +22,19 @@ Stylesheet[0,58]
 
 ```
 a {
-outline-width: 3px;
-outline-style: auto;
-outline-color: auto;
+  outline-width: 3px;
+  outline-style: auto;
+  outline-color: auto;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{outline-width:3px;outline-style:auto;outline-color:auto}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{outline-width:3px;outline-style:auto;outline-color:auto}

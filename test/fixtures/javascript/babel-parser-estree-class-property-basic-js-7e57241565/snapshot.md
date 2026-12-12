@@ -29,10 +29,10 @@ Program[0,92] sourceType="module"
 
 ```
 class A {
-foo="bar";
-[bar]=foo;
-static qux="quux";
-static [quux]="qux";
+  foo="bar";
+  [bar]=foo;
+  static qux="quux";
+  static [quux]="qux";
 }
 ```
 
@@ -40,4 +40,16 @@ static [quux]="qux";
 
 ```
 class A{foo="bar";[bar]=foo;static qux="quux";static[quux]="qux"}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  foo = "bar";
+  [bar] = foo;
+  static "qux" = "quux";
+  static [quux] = "qux";
+}
+
 ```

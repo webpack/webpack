@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 a:nth-child(n-5) {
-b: c;
+  b: c;
 }
 ```
 
@@ -29,4 +29,10 @@ b: c;
 
 ```
 a:nth-child(n){b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-child(n-5){b:c}
 ```

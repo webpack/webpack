@@ -26,13 +26,13 @@ Stylesheet[0,60]
 
 ```
 @starting-style {
-.b {
-color: red;
-}
+  .b {
+    color: red;
+  }
 }@starting-style {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ color: red;
 
 ```
 @starting-style{.a,.b{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.b{color:red}}@starting-style{.a{color:red}}
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 [\31 \#\32 |href] {
-color: red;
+  color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ color: red;
 
 ```
 [\31\#2|href]{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[\31 \#\32 |href]{color:red}
 ```

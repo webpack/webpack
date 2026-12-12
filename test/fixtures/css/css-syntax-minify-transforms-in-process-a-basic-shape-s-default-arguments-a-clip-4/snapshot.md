@@ -25,7 +25,7 @@ Stylesheet[0,55]
 
 ```
 a {
-clip-path: ellipse(closest-side closest-side at left);
+  clip-path: ellipse(closest-side closest-side at left);
 }
 ```
 
@@ -33,4 +33,10 @@ clip-path: ellipse(closest-side closest-side at left);
 
 ```
 a{clip-path:ellipse(at left)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:ellipse(closest-side closest-side at left)}
 ```

@@ -27,3 +27,11 @@ const x = 5 / 10;
 ```
 const x=5/10;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+       const x = 5. / 10;
+    
+```

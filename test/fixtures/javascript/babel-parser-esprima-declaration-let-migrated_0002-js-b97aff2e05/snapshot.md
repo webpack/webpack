@@ -19,7 +19,7 @@ Program[0,15] sourceType="module"
 
 ```
 {
-let x = 42;
+  let x = 42;
 }
 ```
 
@@ -27,4 +27,11 @@ let x = 42;
 
 ```
 {let x=42}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{ let x = 42 }
+
 ```

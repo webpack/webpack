@@ -26,7 +26,7 @@ Stylesheet[0,60]
 
 ```
 a {
-background: -WEBKIT-radial-gradient(red, green, blue);
+  background: -WEBKIT-radial-gradient(red, green, blue);
 }
 ```
 
@@ -34,4 +34,10 @@ background: -WEBKIT-radial-gradient(red, green, blue);
 
 ```
 a{background:-webkit-radial-gradient(red,green,blue)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: -WEBKIT-radial-gradient(red, green, blue); }
 ```

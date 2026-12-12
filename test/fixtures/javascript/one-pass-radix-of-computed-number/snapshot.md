@@ -78,16 +78,16 @@ Program[0,214] sourceType="module"
 
 ```
 function f() {
-var a = [ 94, 173, 190, 239 ];
-var b = 0;
-b |= a[0];
-b <<= 8;
-b |= a[1];
-b <<= 8;
-b |= a[2];
-b <<= 8;
-b |= a[3];
-return b;
+  var a = [94, 173, 190, 239];
+  var b = 0;
+  b |= a[0];
+  b <<= 8;
+  b |= a[1];
+  b <<= 8;
+  b |= a[2];
+  b <<= 8;
+  b |= a[3];
+  return b;
 }
 console.log(f().toString(16));
 ```
@@ -108,4 +108,23 @@ console.log("5eadbeef");
 
 ```
 console.log("5eadbeef");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+    var a = [0x5e, 0xad, 0xbe, 0xef];
+    var b = 0;
+    b |= a[0];
+    b <<= 8;
+    b |= a[1];
+    b <<= 8;
+    b |= a[2];
+    b <<= 8;
+    b |= a[3];
+    return b;
+}
+console.log(f().toString(16));
+
 ```

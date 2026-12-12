@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] open[21,27|22,26] open[27,34|2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,72]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[15,72] name="html" name[16,20] content[21,65] startTag[15,21] endTag[65,72]
     childNodes[0]: Element[21,43] name="head" name[22,26] content[27,43] startTag[21,27]
@@ -32,7 +32,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,72]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[15,72] name="html" name[16,20] content[21,65] startTag[15,21] endTag[65,72]
     childNodes[0]: Element[21,43] name="head" name[22,26] content[27,43] startTag[21,27]
@@ -43,7 +43,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,72]
   childNodes: Element[15,72] name="html" name[16,20] content[21,65] startTag[15,21] endTag[65,72]
     childNodes[0]: Element[21,43] name="head" name[22,26] content[27,43] startTag[21,27]
       childNodes: Element[27,43] name="title" name[28,33] content[34,35] startTag[27,34] endTag[35,43]
@@ -55,7 +55,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"comments":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,72]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[15,72] name="html" name[16,20] content[21,65] startTag[15,21] endTag[65,72]
     childNodes[0]: Element[21,43] name="head" name[22,26] content[27,43] startTag[21,27]
@@ -66,7 +66,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,72]
   childNodes: Element[15,72] name="html" name[16,20] content[21,65] startTag[15,21] endTag[65,72]
     childNodes[0]: Element[21,43] name="head" name[22,26] content[27,43] startTag[21,27]
       childNodes: Element[27,43] name="title" name[28,33] content[34,35] startTag[27,34] endTag[35,43]
@@ -76,7 +76,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"comments":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,72]
   childNodes: Element[15,72] name="html" name[16,20] content[21,65] startTag[15,21] endTag[65,72]
     childNodes[0]: Element[21,43] name="head" name[22,26] content[27,43] startTag[21,27]
       childNodes: Element[27,43] name="title" name[28,33] content[34,35] startTag[27,34] endTag[35,43]
@@ -88,7 +88,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"comments":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,72]
   childNodes: Element[15,72] name="html" name[16,20] content[21,65] startTag[15,21] endTag[65,72]
     childNodes[0]: Element[21,43] name="head" name[22,26] content[27,43] startTag[21,27]
       childNodes: Element[27,43] name="title" name[28,33] content[34,35] startTag[27,34] endTag[35,43]

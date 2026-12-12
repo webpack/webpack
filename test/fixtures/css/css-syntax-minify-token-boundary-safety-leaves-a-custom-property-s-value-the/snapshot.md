@@ -19,7 +19,7 @@ Stylesheet[0,13]
 
 ```
 a {
---x: lab(50%);
+  --x: lab(50%);
 }
 ```
 
@@ -33,4 +33,10 @@ a{--x:lab(50%
 
 ```
 a{--x:lab(50%)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:lab(50%
 ```

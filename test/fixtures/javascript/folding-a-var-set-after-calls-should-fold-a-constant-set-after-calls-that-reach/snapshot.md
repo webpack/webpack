@@ -43,18 +43,26 @@ Program[0,74] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-init();
-var A = 4, B = 5;
-function f(x) {
-return x & (A | B);
-}
-window.f = f;
-})();
+(
+  function() {
+    init();
+    var A = 4, B = 5;
+    function f(x) {
+      return x & (A | B);
+    }
+    window.f = f;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function(){init();var A=4,B=5;function f(x){return x&(A|B)}window.f=f})();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){init();var A=4,B=5;function f(x){return x&(A|B)}window.f=f})()
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 a {
-p: ElemenT(#foo);
+  p: ElemenT(#foo);
 }
 ```
 
@@ -27,4 +27,10 @@ p: ElemenT(#foo);
 
 ```
 a{p:element(#foo)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:ElemenT(#foo)}
 ```

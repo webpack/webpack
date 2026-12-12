@@ -49,11 +49,17 @@ Stylesheet[0,61]
 
 ```
 a {
-transform: matrix3d(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16);
+  transform: matrix3d(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:matrix3d(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{transform:matrix3d(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16)}

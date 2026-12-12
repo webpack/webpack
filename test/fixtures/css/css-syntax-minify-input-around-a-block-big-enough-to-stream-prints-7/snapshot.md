@@ -33,48 +33,44 @@ warning[4,5]:unexpected-right-curly-bracket warning[5,6]:unexpected-right-curly-
 ## prints {"mode":"beautify"}: code
 
 ```
-length 24136, sha256 288e995b44c14e8e
+length 26536, sha256 f3c637186f544dc8
 .p {
-);
+  );
 }}.c0>d0 {
-color: red;
-margin: 1px;
+  color: red;
+  margin: 1px;
 }.c1>d1 {
-color: red;
-margin: 2px;
+  color: red;
+  margin: 2px;
 }.c2>d2 {
-color: red;
-margin: 3px;
+  color: red;
+  margin: 3px;
 }.c3>d3 {
-color: red;
-margin: 4px;
+  color: red;
+  margin: 4px;
 }.c4>d4 {
-color: red;
-margin: 5px;
-}.c5>d5 {
-color:
+  color: red;
+  margin:
 …
-;
-margin: 592px;
-}.c592>d592 {
-color: red;
-margin: 593px;
+
+  color: red;
+  margin: 593px;
 }.c593>d593 {
-color: red;
-margin: 594px;
+  color: red;
+  margin: 594px;
 }.c594>d594 {
-color: red;
-margin: 595px;
+  color: red;
+  margin: 595px;
 }@layer x {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }d {
-e: f;
+  e: f;
 }@layer x {
-g {
-h: i;
-}
+  g {
+    h: i;
+  }
 }
 ```
 
@@ -85,4 +81,13 @@ length 19936, sha256 eb3b6f9f75c91a56
 .p{)}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color:red;margin:6px}.c6>d6{color:red;margin:7p
 …
 x}.c590>d590{color:red;margin:591px}.c591>d591{color:red;margin:592px}.c592>d592{color:red;margin:593px}.c593>d593{color:red;margin:594px}.c594>d594{color:red;margin:595px}@layer x{a{b:c}g{h:i}}d{e:f}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 19947, sha256 4c21481177b09183
+.p{)}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color:red;margin:6px}.c6>d6{color:red;margin:7p
+…
+0{color:red;margin:591px}.c591>d591{color:red;margin:592px}.c592>d592{color:red;margin:593px}.c593>d593{color:red;margin:594px}.c594>d594{color:red;margin:595px}@layer x{a{b:c}}d{e:f}@layer x{g{h:i}}}
 ```

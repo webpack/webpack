@@ -37,13 +37,19 @@ Stylesheet[0,117]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --narrow-window (max-width: 30em);@media (--narrow-window) {
-}@media (--narrow-window) and (script) {
-}
+@custom-media --narrow-window (max-width: 30em);@media (--narrow-window) {}@media (--narrow-window) and (script) {}
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @custom-media --narrow-window (width<=30em);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --narrow-window (max-width: 30em);
+@media (--narrow-window) {}
+@media (--narrow-window) and (script) {}
 ```

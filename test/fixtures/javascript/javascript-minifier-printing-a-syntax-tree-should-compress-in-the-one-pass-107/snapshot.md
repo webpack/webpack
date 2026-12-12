@@ -48,18 +48,18 @@ Program[0,140] sourceType="module"
 
 ```
 function f(a, b) {
-if (a) return b, 1;
-return 2;
+  if (a) return b, 1;
+  return 2;
 }
 function g(a) {
-if (a) {
-return 1;
-}
-return void 0;
+  if (a) {
+    return 1;
+  }
+  return void 0;
 }
 function h(a) {
-if (a) return;
-return 1;
+  if (a) return;
+  return 1;
 }
 ```
 
@@ -73,4 +73,10 @@ function f(a,b){if(a)return b,1;return 2}function g(a){if(a){return 1}return voi
 
 ```
 function f(n,r){return n?1:2}function g(n){if(n)return 1}function h(n){if(!n)return 1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b){ if (a) return b, 1; return 2 } function g(a){ if (a) { return 1 } return void 0 } function h(a){ if (a) return; return 1 }
 ```

@@ -42,3 +42,9 @@ a ** -b;
 ```
 !x;y++;--z;typeof w;a**-b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+!x; y++; --z; typeof w; a ** -b;
+```

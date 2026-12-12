@@ -55,3 +55,12 @@ let s="PASS";if(typeof x=="undefined")console.log(s);if(typeof y!="undefined")co
 ```
 let s=`PASS`;typeof x>`u`&&console.log(s),typeof y<`u`&&console.log(y);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let s = "PASS";
+if (typeof x == "undefined") console.log(s);
+if (typeof y != "undefined") console.log(y);
+
+```

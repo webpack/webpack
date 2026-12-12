@@ -27,11 +27,17 @@ Stylesheet[0,39]
 
 ```
 a {
-clip-path: inset(1px 2px 3px 4px 5px);
+  clip-path: inset(1px 2px 3px 4px 5px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{clip-path:inset(1px 2px 3px 4px 5px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{clip-path:inset(1px 2px 3px 4px 5px)}

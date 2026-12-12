@@ -19,7 +19,7 @@ Stylesheet[0,20]
 
 ```
 a {
-font: inherit;
+  font: inherit;
 }
 ```
 
@@ -27,4 +27,10 @@ font: inherit;
 
 ```
 a{font:inherit}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: inherit; }
 ```

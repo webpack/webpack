@@ -21,11 +21,17 @@ Stylesheet[0,32]
 
 ```
 :matches(var(--test)) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:matches(var(--test)){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :matches(var(--test)){color:red}

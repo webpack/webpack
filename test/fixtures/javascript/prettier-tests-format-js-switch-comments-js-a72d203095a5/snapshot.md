@@ -67,56 +67,56 @@ Program[0,568] sourceType="module"
 
 ```
 switch (true) {
-case true:
-case false:
+  case true:
+  case false:
 }
 switch (true) {
-case true:
-case false:
+  case true:
+  case false:
 }
 switch (x) {
-case x:
-{}
-case y:
-{}
+  case x:
+  {}
+  case y:
+  {}
 }
 switch (x) {
-default:
-break;
+  default:
+  break;
 }
 switch (x) {
-default:
-{
-break;
-}
-}
-switch (x) {
-default:
-{
-break;
-}
+  default:
+  {
+    break;
+  }
 }
 switch (x) {
-default:
-break;
+  default:
+  {
+    break;
+  }
 }
 switch (x) {
-default:
-{
-break;
-}
+  default:
+  break;
 }
 switch (x) {
-default:
-{
-break;
-}
+  default:
+  {
+    break;
+  }
 }
 switch (x) {
-default:
-{
-break;
+  default:
+  {
+    break;
+  }
 }
+switch (x) {
+  default:
+  {
+    break;
+  }
 }
 ```
 
@@ -124,4 +124,68 @@ break;
 
 ```
 switch(true){case true:case false:}switch(true){case true:case false:}switch(x){case x:{}case y:{}}switch(x){default:break}switch(x){default:{break}}switch(x){default:{break}}switch(x){default:break}switch(x){default:{break}}switch(x){default:{break}}switch(x){default:{break}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (true) {
+  case true:
+  // Good luck getting here
+
+  case false:
+}
+
+switch (true) {
+  case true:
+
+  // Good luck getting here
+  case false:
+}
+
+switch(x) {
+  case x: {
+  }
+
+  // other
+
+  case y: {
+  }
+}
+
+switch(x) {
+  default: // comment
+    break;
+}
+
+switch(x) {
+  default: // comment
+    {break;}
+}
+
+switch(x) {
+  default: {// comment
+    break;}
+}
+
+switch(x) {
+  default: /* comment */
+    break;
+}
+
+switch(x) {
+  default: /* comment */
+    {break;}
+}
+
+switch(x) {
+  default: {/* comment */
+    break;}
+}
+
+switch(x) {
+  default: /* comment */ {
+    break;}
+}
+
 ```

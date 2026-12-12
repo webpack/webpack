@@ -22,11 +22,17 @@ Stylesheet[0,27]
 
 ```
 a:nth-last-child(-n+3) {
-b: c;
+  b: c;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a:nth-last-child(-n+3){b:c}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:nth-last-child(-n+3){b:c}

@@ -47,18 +47,44 @@ Program[0,350] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({import(not1) {}});
+({ import(not1) {} });
 {
-import(is1);
+  import(is1);
 }
 a.import(not2);
 a.b();
 import(is2);
-const myObject = {import: () => import(some_url)};
+const myObject = { import: () => import(some_url) };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 ({import(not1){}});{import(is1)}a.import(not2);a.b();import(is2);const myObject={import:()=>import(some_url)};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      ({
+        // not a dynamic import!
+        import(not1) {}
+      });
+      {
+        // is a dynamic import!
+        import(is1);
+      }
+      a.
+      // not a dynamic import!
+      import(not2);
+      a.
+      b()
+      // is a dynamic import!
+      import(is2);
+
+      const myObject = {
+        import: ()=> import(some_url)
+      }
+    
 ```

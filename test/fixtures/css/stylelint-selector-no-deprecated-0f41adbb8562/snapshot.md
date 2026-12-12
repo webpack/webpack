@@ -18,6 +18,5 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
-shadow:fullscreen-ancestor {
-}
+shadow:fullscreen-ancestor {}
 ```

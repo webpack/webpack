@@ -36,13 +36,13 @@ Stylesheet[0,74]
 
 ```
 @container (width>0px) {
-.b {
-color: red;
-}
+  .b {
+    color: red;
+  }
 }@container (width>0px) {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 
@@ -50,4 +50,10 @@ color: red;
 
 ```
 @container(width>0px){.a,.b{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@container (width>0px){.b{color:red}}@container (width>0px){.a{color:red}}
 ```

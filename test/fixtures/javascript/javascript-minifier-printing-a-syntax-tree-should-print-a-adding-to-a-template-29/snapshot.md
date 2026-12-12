@@ -28,7 +28,7 @@ Program[0,39] sourceType="module"
 
 ```
 function f(x, y, g) {
-return [ `a${x}` + null ];
+  return [`a${x}` + null];
 }
 ```
 
@@ -39,6 +39,12 @@ function f(x,y,g){return[`a${x}`+null]}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
+
+```
+function f(x,y,g){return[`a${x}`+null]}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(x,y,g){return[`a${x}`+null]}

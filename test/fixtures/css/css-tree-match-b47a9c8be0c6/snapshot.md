@@ -18,7 +18,7 @@ Stylesheet[0,12]
 
 ```
 a {
-p: #aBcDeF;
+  p: #aBcDeF;
 }
 ```
 
@@ -26,4 +26,10 @@ p: #aBcDeF;
 
 ```
 a{p:#abcdef}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:#aBcDeF}
 ```

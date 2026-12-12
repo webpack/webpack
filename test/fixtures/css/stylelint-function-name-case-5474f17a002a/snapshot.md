@@ -38,9 +38,9 @@ Stylesheet[0,77]
 
 ```
 @media (max-width: 10px) {
-a {
-color: COLOR(RGB(0, 0, 0) LIGHTNESS(50%));
-}
+  a {
+    color: COLOR(RGB(0, 0, 0) LIGHTNESS(50%));
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ color: COLOR(RGB(0, 0, 0) LIGHTNESS(50%));
 
 ```
 @media (width<=10px){a{color:color(#000 lightness(50%))}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (max-width: 10px) { a { color: COLOR(RGB(0, 0, 0) LIGHTNESS(50%)); } }
 ```

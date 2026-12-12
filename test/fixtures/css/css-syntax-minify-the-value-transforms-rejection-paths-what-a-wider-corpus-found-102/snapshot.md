@@ -38,9 +38,9 @@ Stylesheet[0,72]
 
 ```
 .a:-webkit-autofill,.b:-webkit-autofill {
-x: 1;
+  x: 1;
 }.a:autofill,.b:autofill {
-x: 1;
+  x: 1;
 }
 ```
 
@@ -51,6 +51,12 @@ x: 1;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+.a:-webkit-autofill,.b:-webkit-autofill{x:1}.a:autofill,.b:autofill{x:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a:-webkit-autofill,.b:-webkit-autofill{x:1}.a:autofill,.b:autofill{x:1}

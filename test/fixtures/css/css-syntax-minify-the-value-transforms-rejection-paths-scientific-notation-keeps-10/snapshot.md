@@ -18,7 +18,7 @@ Stylesheet[0,14]
 
 ```
 a {
-z-index: 0e3;
+  z-index: 0e3;
 }
 ```
 
@@ -26,4 +26,10 @@ z-index: 0e3;
 
 ```
 a{z-index:0e0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{z-index:0e3}
 ```

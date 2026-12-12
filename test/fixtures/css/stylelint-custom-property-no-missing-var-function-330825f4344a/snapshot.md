@@ -28,9 +28,9 @@ Stylesheet[0,48]
 
 ```
 :root {
---foo: pink;
+  --foo: pink;
 }a {
-color: --foo, red;
+  color: --foo, red;
 }
 ```
 
@@ -38,4 +38,10 @@ color: --foo, red;
 
 ```
 :root{--foo:pink}a{color:--foo,red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:root { --foo: pink; }  a { color: --foo, red; }
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 a {
--moz-columns: 2;
+  -moz-columns: 2;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-moz-columns:2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -moz-columns: 2; }
 ```

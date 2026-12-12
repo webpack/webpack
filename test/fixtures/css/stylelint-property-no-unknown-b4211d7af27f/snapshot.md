@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 .foo {
---bg-color: white;
+  --bg-color: white;
 }
 ```
 
@@ -28,4 +28,10 @@ Stylesheet[0,27]
 
 ```
 .foo{--bg-color:white}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { --bg-color: white; }
 ```

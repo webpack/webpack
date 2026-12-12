@@ -22,8 +22,8 @@ Stylesheet[0,32]
 
 ```
 a {
-font: bold serif;
-line-height: 2;
+  font: bold serif;
+  line-height: 2;
 }
 ```
 
@@ -34,6 +34,12 @@ a{font:bold serif;line-height:2}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{font:bold serif;line-height:2}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font:bold serif;line-height:2}

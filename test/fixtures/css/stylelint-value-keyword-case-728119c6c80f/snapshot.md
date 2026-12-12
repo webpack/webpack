@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-animation: INHERIT;
+  animation: INHERIT;
 }
 ```
 
@@ -27,4 +27,10 @@ animation: INHERIT;
 
 ```
 a{animation:INHERIT}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: INHERIT; }
 ```

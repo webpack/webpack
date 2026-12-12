@@ -38,8 +38,8 @@ Stylesheet[0,69]
 
 ```
 a {
-box-shadow: 0 0#215db000;
-box-shadow: 0 0 oklch(from #215db0 l c h/0);
+  box-shadow: 0 0#215db000;
+  box-shadow: 0 0 oklch(from #215db0 l c h/0);
 }
 ```
 
@@ -50,6 +50,12 @@ a{box-shadow:0 0#215db000;box-shadow:0 0 oklch(from #215db0 l c h/0)}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
+
+```
+a{box-shadow:0 0#215db000;box-shadow:0 0 oklch(from #215db0 l c h/0)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{box-shadow:0 0#215db000;box-shadow:0 0 oklch(from #215db0 l c h/0)}

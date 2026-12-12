@@ -26,7 +26,7 @@ Stylesheet[0,51]
 
 ```
 a {
-font-family: Gill Sans Extrabold, SANS-SERIF;
+  font-family: Gill Sans Extrabold, SANS-SERIF;
 }
 ```
 
@@ -34,4 +34,10 @@ font-family: Gill Sans Extrabold, SANS-SERIF;
 
 ```
 a{font-family:Gill Sans Extrabold,SANS-SERIF}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Gill Sans Extrabold, SANS-SERIF; }
 ```

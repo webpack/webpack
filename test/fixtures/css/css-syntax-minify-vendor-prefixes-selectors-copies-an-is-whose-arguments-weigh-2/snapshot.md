@@ -28,7 +28,7 @@ Stylesheet[0,39]
 
 ```
 :is([data-value="a,b"],.b) c {
-color: red;
+  color: red;
 }
 ```
 
@@ -42,4 +42,10 @@ color: red;
 
 ```
 :-webkit-any([data-value="a,b"],.b) c{color:red}:-moz-any([data-value="a,b"],.b) c{color:red}:is([data-value="a,b"],.b) c{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is([data-value="a,b"],.b) c{color:red}
 ```

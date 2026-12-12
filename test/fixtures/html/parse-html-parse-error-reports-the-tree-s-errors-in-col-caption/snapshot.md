@@ -7,7 +7,7 @@ open[0,5|1,4] close[5,15|7,14] end=15
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,15]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -22,7 +22,7 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[0,5]:unexpected-start-ta
 ## parses {"options":{"fragmentContext":"caption"}}: tree
 
 ```
-Document[0,0]
+Document[0,15]
   childNodes: Element[0,0] name="html"
 ```
 
@@ -30,4 +30,10 @@ Document[0,0]
 
 ```
 warning[0,5]:unexpected-start-tag warning[5,15]:unexpected-end-tag
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<col></caption>
 ```

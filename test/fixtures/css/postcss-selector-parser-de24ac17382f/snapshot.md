@@ -22,11 +22,17 @@ Stylesheet[0,23]
 
 ```
 a:global(.b) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a:global(.b){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a:global(.b){color:red}

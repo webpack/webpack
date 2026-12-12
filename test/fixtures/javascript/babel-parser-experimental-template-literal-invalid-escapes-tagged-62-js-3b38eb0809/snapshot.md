@@ -22,3 +22,9 @@ Program[0,28] sourceType="module"
 ```
 sampleTag`\u{\u{0}${0}right`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+sampleTag`\u{\u{0}${0}right`
+```

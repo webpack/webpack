@@ -30,16 +30,22 @@ Program[0,41] sourceType="module"
 
 ```
 class A extends B {
-constructor() {
-a;
-}
-m() {
-a;
-}
+  constructor() {
+    a;
+  }
+  m() {
+    a;
+  }
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+class A extends B{constructor(){a}m(){a}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 class A extends B{constructor(){a}m(){a}}

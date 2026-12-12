@@ -23,7 +23,7 @@ Stylesheet[0,41]
 
 ```
 a {
--webkit-animation: foo 0.8s linear;
+  -webkit-animation: foo 0.8s linear;
 }
 ```
 
@@ -31,4 +31,10 @@ a {
 
 ```
 a{-webkit-animation:foo.8s linear}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-animation: foo 0.8s linear; }
 ```

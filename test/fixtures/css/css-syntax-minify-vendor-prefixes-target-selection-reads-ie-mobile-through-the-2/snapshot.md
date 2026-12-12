@@ -20,8 +20,8 @@ Stylesheet[0,27]
 
 ```
 a {
--ms-flex-order: 1;
-order: 1;
+  -ms-flex-order: 1;
+  order: 1;
 }
 ```
 
@@ -32,6 +32,12 @@ a{-ms-flex-order:1;order:1}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["ie_mob 10"]}}: code
+
+```
+a{-ms-flex-order:1;order:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{-ms-flex-order:1;order:1}

@@ -49,6 +49,35 @@ Stylesheet[0,240]
 
 ```
 a {
+  color: #000000;
+  color: #ffffff;
+  color: #FFFFFF;
+  color: #0000ffcc;
+  color: #0000FFCC;
+  color: #000;
+  color: #fff;
+  color: #FFF;
+  color: #0000;
+  color: #ffff;
+  color: #FFFF;
+  color: #1;
+  color: #FF;
+  color: #123456789;
+  color: #abc;
+  color: #aa\61;
+}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{color:#1;color:#FF;color:#123456789;color:#abc;color:#aa\61}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
 color: #000000;
 color: #ffffff;
 color: #FFFFFF;
@@ -66,10 +95,4 @@ color: #123456789;
 color: #abc;
 color: #aa\61;
 }
-```
-
-## prints {"mode":"minify"}: code
-
-```
-a{color:#1;color:#FF;color:#123456789;color:#abc;color:#aa\61}
 ```

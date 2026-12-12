@@ -43,7 +43,14 @@ Program[0,143] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ "abcNaNdef".indexOf(NaN), (-Infinity).toString(), String.fromCharCode(Infinity), isFinite(-Infinity), "a function".indexOf(typeof function() {}) ];
+x =
+  [
+    "abcNaNdef".indexOf(NaN),
+    (-Infinity).toString(),
+    String.fromCharCode(Infinity),
+    isFinite(-Infinity),
+    "a function".indexOf(typeof function() {})
+  ];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -56,4 +63,10 @@ x=["abcNaNdef".indexOf(NaN),(-Infinity).toString(),String.fromCharCode(Infinity)
 
 ```
 x=[3,"-Infinity","\0",!1,2];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=["abcNaNdef".indexOf(NaN),(-Infinity).toString(),String.fromCharCode(Infinity),isFinite(-Infinity),"a function".indexOf(typeof function(){})]
 ```

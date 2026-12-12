@@ -81,26 +81,33 @@ Program[0,235] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(function x() {
-var x = 1;
-return x;
-}(), function y() {
-const y = 2;
-return y;
-}(), function z() {
-function z() {}
-return typeof z;
-}(), function p(p) {
-return p;
-}(5), function q() {
-{
-let q = 1;
-}
-return typeof q;
-}(), typeof function r(a = r) {
-var r;
-return a;
-}());
+console.log(
+  function x() {
+    var x = 1;
+    return x;
+  }(),
+  function y() {
+    const y = 2;
+    return y;
+  }(),
+  function z() {
+    function z() {}
+    return typeof z;
+  }(),
+  function p(p) {
+    return p;
+  }(5),
+  function q() {
+    {
+      let q = 1;
+    }
+    return typeof q;
+  }(),
+  typeof function r(a = r) {
+    var r;
+    return a;
+  }()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -113,4 +120,10 @@ console.log(function x(){var x=1;return x}(),function y(){const y=2;return y}(),
 
 ```
 console.log(1,2,"function",5,function q(){return typeof q}(),typeof function r(a=r){var r;return a}());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(function x(){var x=1;return x}(),function y(){const y=2;return y}(),function z(){function z(){}return typeof z}(),function p(p){return p}(5),function q(){{let q=1}return typeof q}(),typeof function r(a=r){var r;return a}())
 ```

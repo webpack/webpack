@@ -45,7 +45,15 @@ Program[0,107] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ /a\b/gi.toString(), 1n.toString(), 255n.toString(16), NaN.toString(2), Infinity.toString(3), .5.toString(3) ];
+x =
+  [
+    /a\b/gi.toString(),
+    1n.toString(),
+    255n.toString(16),
+    NaN.toString(2),
+    Infinity.toString(3),
+    .5.toString(3)
+  ];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -58,4 +66,11 @@ x=[/a\b/gi.toString(),1n.toString(),255n.toString(16),NaN.toString(2),Infinity.t
 
 ```
 x=["/a\\b/gi","1","ff","NaN","Infinity",.5.toString(3)];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[/a\b/ig.toString(),1n.toString(),255n.toString(16),NaN.toString(2),Infinity.toString(3),.5.toString(3)]
+
 ```

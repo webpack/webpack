@@ -30,8 +30,8 @@ Program[0,34] sourceType="module"
 
 ```
 function f(x) {
-x = x + (a - b);
-h(x);
+  x = x + (a - b);
+  h(x);
 }
 ```
 
@@ -45,4 +45,10 @@ function f(x){x=x+(a-b);h(x)}
 
 ```
 function f(x){h(x+(/*k*/a-b))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){x=x+(/*k*/a-b);h(x)}
 ```

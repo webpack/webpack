@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-border-top-left-radius: 0;
+  border-top-left-radius: 0;
 }
 ```
 
@@ -27,4 +27,10 @@ border-top-left-radius: 0;
 
 ```
 a{border-top-left-radius:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-top-left-radius: 0; }
 ```

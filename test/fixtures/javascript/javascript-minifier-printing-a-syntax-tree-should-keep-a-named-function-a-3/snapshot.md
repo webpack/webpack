@@ -28,11 +28,12 @@ Program[0,79] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-result = function f() {
-return function() {
-return eval("typeof f");
-};
-}()();
+result =
+  function f() {
+    return function() {
+      return eval("typeof f");
+    };
+  }()();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -45,4 +46,10 @@ result=function f(){return function(){return eval("typeof f")}}()();
 
 ```
 result=function f(){return function(){return eval("typeof f")}}()();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+result = (function f() { return function () { return eval("typeof f") } })()();
 ```

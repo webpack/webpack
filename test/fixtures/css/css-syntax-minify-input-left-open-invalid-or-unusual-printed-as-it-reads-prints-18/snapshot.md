@@ -26,13 +26,13 @@ Stylesheet[0,54]
 
 ```
 @layer x {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }/*! banner */@lax {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }/*! banner */
 ```
 
@@ -46,4 +46,10 @@ b: c;
 
 ```
 @layer x{a{b:c}}/*! banner */@lax{a{b:c}}/*! banner */
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer x{/*! banner */a{b:c}}@lax{/*! banner */a{b:c}}
 ```

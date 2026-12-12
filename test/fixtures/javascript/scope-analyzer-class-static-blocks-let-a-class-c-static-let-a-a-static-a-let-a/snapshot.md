@@ -33,14 +33,14 @@ Program[0,60] sourceType="module"
 ```
 let a;
 class C {
-static {
-let a;
-a;
-}
-static {
-a;
-let a;
-}
+  static {
+    let a;
+    a;
+  }
+  static {
+    a;
+    let a;
+  }
 }
 ```
 
@@ -48,4 +48,10 @@ let a;
 
 ```
 let a;class C{static{let a;a}static{a;let a}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; class C { static { let a; a; } static { a; let a; } }
 ```

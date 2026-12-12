@@ -117,16 +117,16 @@ Program[0,252] sourceType="module"
 
 ```
 function f(a, b, c, x) {
-a ? b(a) : b(c);
-a ? b(c) : b(a);
-a ? b(a) : b(c = 1);
-if (a) b(a); else b(c);
-a ? x = a : x = c;
-a ? x = c : x = a;
-if (a) x = a; else x = c();
-if (a) x = a; else x = c ? 1 : 2;
-a ? x.y = a : x.y = c;
-return x;
+  a ? b(a) : b(c);
+  a ? b(c) : b(a);
+  a ? b(a) : b(c = 1);
+  if (a) b(a); else b(c);
+  a ? x = a : x = c;
+  a ? x = c : x = a;
+  if (a) x = a; else x = c();
+  if (a) x = a; else x = c ? 1 : 2;
+  a ? x.y = a : x.y = c;
+  return x;
 }
 ```
 
@@ -140,4 +140,25 @@ function f(a,b,c,x){a?b(a):b(c);a?b(c):b(a);a?b(a):b(c=1);if(a)b(a);else b(c);a?
 
 ```
 function f(a,b,c,x){return b(a||c),b(a&&c),b(a?a:c=1),b(a||c),x=a||c,x=a&&c,x=a||c(),x=a?a:c?1:2,x.y=a||c,x}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b, c, x) {
+	a ? b(a) : b(c);
+	a ? b(c) : b(a);
+	a ? b(a) : b(c = 1);
+	if (a) b(a);
+	else b(c);
+	a ? x = a : x = c;
+	a ? x = c : x = a;
+	if (a) x = a;
+	else x = c();
+	if (a) x = a;
+	else x = c ? 1 : 2;
+	a ? x.y = a : x.y = c;
+	return x;
+}
+
 ```

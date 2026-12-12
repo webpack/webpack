@@ -37,14 +37,14 @@ Stylesheet[0,47]
 
 ```
 a {
-d: e;
-.b {
-x: y;
-}
+  d: e;
+  .b {
+    x: y;
+  }
 }@namespace url(x);a {
-d: e;
+  d: e;
 }a .b {
-x: y;
+  x: y;
 }
 ```
 
@@ -58,4 +58,10 @@ a{d:e;.b{x:y}}@namespace url(x);a{d:e}a .b{x:y}
 
 ```
 a{d:e}@namespace url(x);a{d:e}a .b{x:y}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{d:e;.b{x:y}}@namespace url(x);a{d:e}a .b{x:y}
 ```

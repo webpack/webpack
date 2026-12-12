@@ -11,19 +11,31 @@ Root[0,33]
   children: List[0,33]
     children[0]: ListItem[0,16]
       children: Paragraph[2,16]
-        children: Text[2,15] value="1\n      foo"
+        children[0]: Text[2,3] value="1"
+        children[1]: Text[3,4] value="\n"
+        children[2]: Text[12,15] value="foo"
     children[1]: ListItem[16,33]
       children: Paragraph[18,33]
         children[0]: Text[18,19] value="2"
         children[1]: Break[19,21]
-        children[2]: Text[23,32] value="      bar"
+        children[2]: Text[29,32] value="bar"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
 - 1
+  foo
+- 2\
+  bar
+```
+
+## prints {"mode":"copy"}: code
+
+```
+- 1
         foo
 - 2\
         bar
+
 ```

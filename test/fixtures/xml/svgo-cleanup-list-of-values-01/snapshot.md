@@ -18,7 +18,10 @@ Document[0,147]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.2132 500.213823642" enable-background="new 0 0 500.224551535 500.213262">
+<svg
+  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.2132 500.213823642"
+  enable-background="new 0 0 500.224551535 500.213262"
+>
     test
 </svg>
 ```
@@ -29,4 +32,21 @@ Document[0,147]
 <svg viewBox="0 0 500.2132 500.213823642" xmlns="http://www.w3.org/2000/svg">
     test
 </svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.2132 500.213823642" enable-background="new 0 0 500.224551535 500.213262">
+    test
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.2132 500.213823642" enable-background="new 0 0 500.224551535 500.213262">
+    test
+</svg>
+
 ```

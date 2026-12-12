@@ -36,8 +36,8 @@ Program[0,65] sourceType="module"
 
 ```
 var zKey = read();
-var {zOther} = zKey;
-sink({zKey: zKey, zOther: zOther});
+var { zOther } = zKey;
+sink({ zKey: zKey, zOther: zOther });
 ```
 
 ## prints {"mode":"minify"}: code
@@ -50,4 +50,10 @@ var zKey=read();var{zOther}=zKey;sink({zKey:zKey,zOther:zOther});
 
 ```
 var zKey=read(),{K:zOther}=zKey;sink({v:zKey,K:zOther});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var zKey = read(); var { zOther } = zKey; sink({ zKey, zOther });
 ```

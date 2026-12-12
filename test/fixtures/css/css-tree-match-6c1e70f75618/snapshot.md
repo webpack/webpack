@@ -19,11 +19,17 @@ Stylesheet[0,12]
 
 ```
 a {
-p: acos(2);
+  p: acos(2);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:acos(2)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:acos(2)}

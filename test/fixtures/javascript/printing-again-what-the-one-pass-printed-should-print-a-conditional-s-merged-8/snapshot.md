@@ -33,9 +33,11 @@ Program[0,50] sourceType="module"
 
 ```
 function w(a) {
-x = y * function(b) {
-return b;
-}(a || g());
+  x =
+    y *
+    function(b) {
+      return b;
+    }(a || g());
 }
 ```
 
@@ -43,4 +45,10 @@ return b;
 
 ```
 function w(a){x=y*function(b){return b}(a||g())}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function w(a){x=y*(function(b){return b})(a||g())}
 ```

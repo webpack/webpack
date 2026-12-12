@@ -26,7 +26,7 @@ warning[12,13]:newline-in-string
 
 ```
 a {
-p: foo 'asd
+  p: foo 'asd
 ;
 }
 ```
@@ -35,5 +35,12 @@ p: foo 'asd
 
 ```
 a{p:foo'asd
+}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:foo 'asd
 }
 ```

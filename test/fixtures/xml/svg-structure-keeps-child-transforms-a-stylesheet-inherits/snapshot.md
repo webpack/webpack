@@ -33,3 +33,10 @@ Document[0,250]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.i{transform:inherit}</style><g opacity=".8"><g opacity=".5" transform="translate(10)"><rect class="i" width="10" height="10"/></g><g opacity=".6" transform="translate(10)"><circle r="5"/></g></g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><style>.i{transform:inherit}</style><g opacity=".8"><g opacity=".5" transform="translate(10)"><rect class="i" width="10" height="10"/></g><g opacity=".6" transform="translate(10)"><circle r="5"/></g></g></svg>
+
+```

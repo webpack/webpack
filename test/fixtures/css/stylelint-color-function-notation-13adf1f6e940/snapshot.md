@@ -25,7 +25,7 @@ Stylesheet[0,35]
 
 ```
 a {
-color: rgb(var(--foo) / 0.5);
+  color: rgb(var(--foo) / 0.5);
 }
 ```
 
@@ -33,4 +33,10 @@ color: rgb(var(--foo) / 0.5);
 
 ```
 a{color:rgb(var(--foo) / .5)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgb(var(--foo) / 0.5); }
 ```

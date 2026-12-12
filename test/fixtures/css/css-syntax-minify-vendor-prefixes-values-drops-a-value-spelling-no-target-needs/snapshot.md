@@ -20,8 +20,8 @@ Stylesheet[0,35]
 
 ```
 a {
-display: -ms-flexbox;
-display: flex;
+  display: -ms-flexbox;
+  display: flex;
 }
 ```
 
@@ -38,6 +38,12 @@ a{display:flex}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["ie 10"]}}: code
+
+```
+a{display:-ms-flexbox;display:flex}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{display:-ms-flexbox;display:flex}

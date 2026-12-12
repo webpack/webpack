@@ -63,17 +63,17 @@ Program[0,204] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import a, * as b from "c"with{type: "json"};
+import a, * as b from "c"with{ type: "json" };
 export { a };
 export * from "d";
 class E {
-#f=1;
-static {
-super.g?.();
-}
+  #f=1;
+  static {
+    super.g?.();
+  }
 }
 label: for await (const [h, ...i] of j) {
-break label;
+  break label;
 }
 import.meta;
 `k${l}`;
@@ -83,4 +83,10 @@ import.meta;
 
 ```
 import a,*as b from"c"with{type:"json"};export{a};export*from"d";class E{#f=1;static{super.g?.()}}label:for await(const[h,...i]of j){break label}import.meta;`k${l}`;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import a, * as b from 'c' with { type: 'json' }; export { a }; export * from 'd'; class E { #f = 1; static { super.g?.(); } } label: for await (const [h, ...i] of j) { break label; } import.meta; `k${l}`;
 ```

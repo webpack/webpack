@@ -7,7 +7,7 @@ text[0,1] open[1,9|2,8] text[9,28] close[28,37|30,36] text[37,39] open[39,47|40,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,78]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[1,37] name="script" name[2,8] content[9,28] startTag[1,9] endTag[28,37]
@@ -54,4 +54,22 @@ alert(1)
 alert(2)
 //-->
 </script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+
+<script>
+<!--
+alert(1)
+-->
+</script>
+
+<script>
+<!--
+alert(2)
+//-->
+</script>
+
 ```

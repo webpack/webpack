@@ -22,13 +22,19 @@ Stylesheet[0,49]
 
 ```
 a {
-margin: 0;
-margin-block-start: 2px;
-margin-top: 1px;
+  margin: 0;
+  margin-block-start: 2px;
+  margin-top: 1px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{margin:0;margin-block-start:2px;margin-top:1px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{margin:0;margin-block-start:2px;margin-top:1px}

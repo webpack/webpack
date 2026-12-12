@@ -31,8 +31,8 @@ Program[0,48] sourceType="module"
 
 ```
 function f(a, o) {
-if (a) return;
-for (var k in o) g(k);
+  if (a) return;
+  for (var k in o) g(k);
 }
 ```
 
@@ -46,4 +46,10 @@ function f(a,o){if(a)return;for(var k in o)g(k)}
 
 ```
 function f(f,n){if(!f)for(var o in n)g(o)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,o){if(a)return;for(var k in o)g(k)}
 ```

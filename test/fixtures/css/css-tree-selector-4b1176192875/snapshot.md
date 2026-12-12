@@ -18,11 +18,17 @@ Stylesheet[0,21]
 
 ```
 \123456zzz {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+\123456zzz{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 \123456zzz{color:red}

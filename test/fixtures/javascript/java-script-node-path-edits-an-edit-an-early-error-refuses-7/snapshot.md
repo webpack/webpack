@@ -23,7 +23,7 @@ Program[0,33] sourceType="module"
 ```
 x();
 function f() {
-return 1;
+  return 1;
 }
 ```
 
@@ -31,4 +31,14 @@ return 1;
 
 ```
 x();function f(){return 1}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x();
+function f() {
+	return 1;
+}
+
 ```

@@ -23,13 +23,19 @@ Stylesheet[0,25]
 
 ```
 a {
---x: 1px/*!c*/2px;
+  --x: 1px/*!c*/2px;
 }b {
-c: 1;
+  c: 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:1px/*!c*/2px}b{c:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--x:1px/*!c*/2px}b{c:1}

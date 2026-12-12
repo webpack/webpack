@@ -24,7 +24,7 @@ Stylesheet[0,28]
 
 ```
 a {
-color: lab(70 0.1 241);
+  color: lab(70 0.1 241);
 }
 ```
 
@@ -32,4 +32,10 @@ color: lab(70 0.1 241);
 
 ```
 a{color:lab(70 .1 241)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: lab(70 0.1 241) }
 ```

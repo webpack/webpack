@@ -25,7 +25,7 @@ Stylesheet[0,46]
 
 ```
 a {
-container: foo-bar foo-baz / inline-size;
+  container: foo-bar foo-baz / inline-size;
 }
 ```
 
@@ -33,4 +33,10 @@ container: foo-bar foo-baz / inline-size;
 
 ```
 a{container:foo-bar foo-baz/inline-size}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { container: foo-bar foo-baz / inline-size }
 ```

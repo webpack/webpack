@@ -21,11 +21,17 @@ warning[9,10]:unexpected-right-curly-bracket
 
 ```
 @media {
-.a;
+  .a;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@media{.a}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media{.a}

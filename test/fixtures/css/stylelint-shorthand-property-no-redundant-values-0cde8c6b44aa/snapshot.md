@@ -25,7 +25,7 @@ Stylesheet[0,32]
 
 ```
 a {
-property: 1px 1px 1px 1px;
+  property: 1px 1px 1px 1px;
 }
 ```
 
@@ -33,4 +33,10 @@ property: 1px 1px 1px 1px;
 
 ```
 a{property:1px 1px 1px 1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { property: 1px 1px 1px 1px; }
 ```

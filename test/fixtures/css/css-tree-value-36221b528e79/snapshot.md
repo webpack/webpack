@@ -20,11 +20,17 @@ Stylesheet[0,22]
 
 ```
 a {
-p: (#123456"string");
+  p: (#123456"string");
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:(#123456"string")}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:(#123456"string")}

@@ -57,16 +57,16 @@ Program[0,141] sourceType="module"
 
 ```
 class A {
-#x=1;
-static t(make) {
-make()?.#x;
-console.log("read");
-}
+  #x=1;
+  static t(make) {
+    make()?.#x;
+    console.log("read");
+  }
 }
 try {
-A.t(() => ({}));
+  A.t(() => ({}));
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 
@@ -80,4 +80,22 @@ class A{#x=1;static t(make){make()?.#x;console.log("read")}}try{A.t(()=>({}))}ca
 
 ```
 class A{#x=1;static t(make){make()?.#x,console.log("read")}}try{A.t(()=>({}))}catch(e){console.log(e.name)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+	#x = 1;
+	static t(make) {
+		make()?.#x;
+		console.log("read");
+	}
+}
+try {
+	A.t(() => ({}));
+} catch (e) {
+	console.log(e.name);
+}
+
 ```

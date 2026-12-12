@@ -22,11 +22,17 @@ Stylesheet[0,31]
 
 ```
 a {
-grid-auto-flow: row row dense;
+  grid-auto-flow: row row dense;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-auto-flow:row row dense}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-auto-flow:row row dense}

@@ -27,10 +27,10 @@ Program[0,29] sourceType="module"
 
 ```
 function f() {
-{
-var y = g();
-}
-h(y);
+  {
+    var y = g();
+  }
+  h(y);
 }
 ```
 
@@ -44,4 +44,10 @@ function f(){{var y=g()}h(y)}
 
 ```
 function f(){h(g())}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){{var y=g()}h(y)}
 ```

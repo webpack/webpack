@@ -32,11 +32,11 @@ Stylesheet[0,56]
 
 ```
 :is(.foo) {
-color: red;
+  color: red;
 }:host {
-.bar {
-color: red;
-}
+  .bar {
+    color: red;
+  }
 }
 ```
 
@@ -44,4 +44,10 @@ color: red;
 
 ```
 .foo{color:red}:host{.bar{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(.foo) { color: red; } :host { .bar { color: red; } }
 ```

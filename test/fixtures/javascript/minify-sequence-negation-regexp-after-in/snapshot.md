@@ -80,16 +80,22 @@ Program[0,283] sourceType="module"
 
 ```
 function negationAfterIn(a, b, c, k, x) {
-if (a(), !b(x in /'x/) ? k() : 0, !c(x in /'x/)) k();
+  if (a(), !b(x in /'x/) ? k() : 0, !c(x in /'x/)) k();
 }
 var kept = [];
-negationAfterIn(function() {}, function() {
-return 0;
-}, function() {
-return 0;
-}, function() {
-kept.push("k");
-}, "q");
+negationAfterIn(
+  function() {},
+  function() {
+    return 0;
+  },
+  function() {
+    return 0;
+  },
+  function() {
+    kept.push("k");
+  },
+  "q"
+);
 console.log(kept.join());
 ```
 
@@ -103,4 +109,28 @@ function negationAfterIn(a,b,c,k,x){if(a(),!b(x in/'x/)?k():0,!c(x in/'x/))k()}v
 
 ```
 function negationAfterIn(n,t,i,o,e){n(),!t(e in/'x/)&&o(),i(e in/'x/)||o()}var kept=[];negationAfterIn(function(){},function(){return 0},function(){return 0},function(){kept.push("k")},"q"),console.log(kept.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function negationAfterIn(a, b, c, k, x) {
+	if ((a(), !b(x in /'x/) ? k() : 0, !c(x in /'x/))) k();
+}
+var kept = [];
+negationAfterIn(
+	function () {},
+	function () {
+		return 0;
+	},
+	function () {
+		return 0;
+	},
+	function () {
+		kept.push("k");
+	},
+	"q"
+);
+console.log(kept.join());
+
 ```

@@ -146,40 +146,40 @@ Program[0,797] sourceType="module"
 ```
 var log = [];
 function late() {
-let size = 3;
-function read() {
-return size * 2;
-}
-return read() + read();
+  let size = 3;
+  function read() {
+    return size * 2;
+  }
+  return read() + read();
 }
 function early() {
-try {
-read();
-} catch (error) {
-log.push(error.name);
-}
-let size = 3;
-function read() {
-return size * 2;
-}
-return read() + read();
+  try {
+    read();
+  } catch (error) {
+    log.push(error.name);
+  }
+  let size = 3;
+  function read() {
+    return size * 2;
+  }
+  return read() + read();
 }
 function nested(run) {
-function other() {
-return read() + read();
-}
-if (run) {
-try {
-other();
-} catch (error) {
-log.push(error.name);
-}
-}
-let size = 3;
-function read() {
-return size * 2;
-}
-return other();
+  function other() {
+    return read() + read();
+  }
+  if (run) {
+    try {
+      other();
+    } catch (error) {
+      log.push(error.name);
+    }
+  }
+  let size = 3;
+  function read() {
+    return size * 2;
+  }
+  return other();
 }
 log.push(late(), early(), nested(false), nested(true));
 console.log(JSON.stringify(log));
@@ -201,4 +201,52 @@ var log=[];function late(){function read(){return 6}return read()+read()}functio
 
 ```
 var log=[];function late(){function read(){return 6}return read()+read()}function early(){try{read()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return read()+read()}function nested(run){function other(){return read()+read()}if(run)try{other()}catch(error){log.push(error.name)}let size=3;function read(){return size*2}return other()}log.push(late(),early(),nested(!1),nested(!0)),console.log(JSON.stringify(log));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+// A function called only after the `let` is set reads its constant.
+function late() {
+	let size = 3;
+	function read() {
+		return size * 2;
+	}
+	return read() + read();
+}
+// A call before the declarator would throw, so the read stays.
+function early() {
+	try {
+		read();
+	} catch (error) {
+		log.push(error.name);
+	}
+	let size = 3;
+	function read() {
+		return size * 2;
+	}
+	return read() + read();
+}
+// A call from another function may run before the declarator.
+function nested(run) {
+	function other() {
+		return read() + read();
+	}
+	if (run) {
+		try {
+			other();
+		} catch (error) {
+			log.push(error.name);
+		}
+	}
+	let size = 3;
+	function read() {
+		return size * 2;
+	}
+	return other();
+}
+log.push(late(), early(), nested(false), nested(true));
+console.log(JSON.stringify(log));
+
 ```

@@ -7,7 +7,7 @@ attr[10,22|24,33|23,24|33,34]' attr[39,51|53,62|52,53|62,63]" attr[68,80|82,102|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,112]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -25,10 +25,9 @@ warning[0,105]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div 
-    smart-quotes='123 " 456'
-    smart-quotes="123 ' 456"
-    smart-quotes='123 &apos;&quot; 456'
+<div
+  smart-quotes='123 " 456' smart-quotes="123 ' 456"
+  smart-quotes='123 &apos;&quot; 456'
 ></div>
 
 ```
@@ -37,5 +36,16 @@ warning[0,105]:expected-doctype-but-got-start-tag
 
 ```
 <div smart-quotes='123 " 456'></div>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div 
+    smart-quotes='123 " 456'
+    smart-quotes="123 ' 456"
+    smart-quotes='123 &apos;&quot; 456'
+></div>
 
 ```

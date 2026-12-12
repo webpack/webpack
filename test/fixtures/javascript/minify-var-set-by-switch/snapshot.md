@@ -118,39 +118,45 @@ Program[0,547] sourceType="module"
 
 ```
 function chosen(node) {
-var kind;
-switch (node.tag) {
-case 5:
-kind = "five";
-break;
-default:
-kind = "other";
-}
-return kind;
+  var kind;
+  switch (node.tag) {
+    case 5:
+    kind = "five";
+    break;
+    default:
+    kind = "other";
+  }
+  return kind;
 }
 function chosenLet(node) {
-let kind;
-switch (node.tag) {
-case 5:
-kind = "five";
-break;
-default:
-kind = "other";
-break;
-}
-return kind;
+  let kind;
+  switch (node.tag) {
+    case 5:
+    kind = "five";
+    break;
+    default:
+    kind = "other";
+    break;
+  }
+  return kind;
 }
 function fallsThrough(node) {
-var kind;
-switch (node.tag) {
-case 5:
-kind = "five";
-default:
-kind = "other";
+  var kind;
+  switch (node.tag) {
+    case 5:
+    kind = "five";
+    default:
+    kind = "other";
+  }
+  return kind;
 }
-return kind;
-}
-console.log(chosen({tag: 5}), chosen({}), chosenLet({tag: 5}), chosenLet({}), fallsThrough({tag: 5}));
+console.log(
+  chosen({ tag: 5 }),
+  chosen({}),
+  chosenLet({ tag: 5 }),
+  chosenLet({}),
+  fallsThrough({ tag: 5 })
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -169,4 +175,44 @@ function chosen(node){return node.tag===5?"five":"other"}function chosenLet(node
 
 ```
 function chosen(node){return node.tag===5?`five`:`other`}function chosenLet(node){return node.tag===5?`five`:`other`}function fallsThrough(node){var kind;if(node.tag===5)kind=`five`;kind=`other`;return kind}console.log(chosen({tag:5}),chosen({}),chosenLet({tag:5}),chosenLet({}),fallsThrough({tag:5}));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function chosen(node) {
+	var kind;
+	switch (node.tag) {
+		case 5:
+			kind = "five";
+			break;
+		default:
+			kind = "other";
+	}
+	return kind;
+}
+function chosenLet(node) {
+	let kind;
+	switch (node.tag) {
+		case 5:
+			kind = "five";
+			break;
+		default:
+			kind = "other";
+			break;
+	}
+	return kind;
+}
+function fallsThrough(node) {
+	var kind;
+	switch (node.tag) {
+		case 5:
+			kind = "five";
+		default:
+			kind = "other";
+	}
+	return kind;
+}
+console.log(chosen({ tag: 5 }), chosen({}), chosenLet({ tag: 5 }), chosenLet({}), fallsThrough({ tag: 5 }));
+
 ```

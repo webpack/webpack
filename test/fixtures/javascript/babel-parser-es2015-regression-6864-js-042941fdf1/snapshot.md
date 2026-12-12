@@ -32,9 +32,9 @@ Program[0,86] sourceType="module"
 
 ```
 function* f() {
-yield a => a;
-yield async a => a;
-yield async a => a;
+  yield a => a;
+  yield async a => a;
+  yield async a => a;
 }
 ```
 
@@ -42,4 +42,15 @@ yield async a => a;
 
 ```
 function*f(){yield a=>a;yield async a=>a;yield async a=>a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function *f() {
+  (yield a => a);
+  (yield async a => a);
+  (yield async (a) => a);
+}
+
 ```

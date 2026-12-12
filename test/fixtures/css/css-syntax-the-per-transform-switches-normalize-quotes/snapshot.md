@@ -18,7 +18,7 @@ Stylesheet[0,14]
 
 ```
 a {
-content: 'x';
+  content: 'x';
 }
 ```
 
@@ -29,6 +29,12 @@ a{content:"x"}
 ```
 
 ## prints {"mode":"minify","transforms":{"normalizeQuotes":false}}: code
+
+```
+a{content:'x'}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{content:'x'}

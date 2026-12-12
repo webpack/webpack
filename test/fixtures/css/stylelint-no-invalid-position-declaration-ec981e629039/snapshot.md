@@ -20,7 +20,7 @@ Stylesheet[0,21]
 
 ```
 :root {
---foo: red;
+  --foo: red;
 }
 ```
 
@@ -28,4 +28,10 @@ Stylesheet[0,21]
 
 ```
 :root{--foo:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:root { --foo: red; }
 ```

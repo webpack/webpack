@@ -23,10 +23,10 @@ Program[0,33] sourceType="module"
 
 ```
 class C {
-static {
-for (;;) break;
-g();
-}
+  static {
+    for (;;) break;
+    g();
+  }
 }
 ```
 
@@ -40,4 +40,10 @@ class C{static{for(;;)break;g()}}
 
 ```
 class C{static{g()}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C{static{for(;;)break;g()}}
 ```

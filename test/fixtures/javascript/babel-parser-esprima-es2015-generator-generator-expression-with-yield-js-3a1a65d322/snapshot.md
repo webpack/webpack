@@ -19,13 +19,22 @@ Program[0,27] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function*() {
-yield 3;
-});
+(
+  function*() {
+    yield 3;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (function*(){yield 3});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function*() { yield 3; })
+
 ```

@@ -25,7 +25,11 @@ Document[0,189]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="20.000001 -19.99999 17.123456 70.708090" width="50.12356%" height="20px" x=".2655" y="-.2346">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="20.000001 -19.99999 17.123456 70.708090" width="50.12356%"
+  height="20px" x=".2655" y="-.2346"
+>
     <rect width="1in" height="12pt"/>
 </svg>
 ```
@@ -34,4 +38,21 @@ Document[0,189]
 
 ```
 <svg height="20" width="50.12356%" viewBox="20.000001 -19.99999 17.123456 70.70809" x=".2655" xmlns="http://www.w3.org/2000/svg" y="-.2346"><rect height="12pt" width="1in"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20.000001 -19.99999 17.123456 70.708090" width="50.12356%" height="20px" x=".2655" y="-.2346">
+    <rect width="1in" height="12pt"/>
+</svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20.000001 -19.99999 17.123456 70.708090" width="50.12356%" height="20px" x=".2655" y="-.2346">
+    <rect width="1in" height="12pt"/>
+</svg>
+
 ```

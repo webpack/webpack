@@ -22,11 +22,17 @@ warning[118,119]:unexpected-right-curly-bracket
 
 ```
 a {
-*filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale');
+  *filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale');
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{*filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale')}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{*filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale')}

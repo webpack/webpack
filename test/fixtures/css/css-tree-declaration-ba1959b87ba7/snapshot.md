@@ -18,11 +18,17 @@ Stylesheet[0,18]
 
 ```
 a {
-_property: value;
+  _property: value;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{_property:value}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{_property:value}

@@ -29,3 +29,12 @@ Program[0,70] sourceType="module"
 ```
 /(?ims:^[a-z])/u;/(?-ims:^[a-z].)(^[a-z].)/imsu;/(?ims:^[a-z].1$)/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/(?ims:^[a-z])/u;
+/(?-ims:^[a-z].)(^[a-z].)/uims;
+/(?ims:^[a-z].1$)/;
+
+```

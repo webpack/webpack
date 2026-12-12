@@ -30,3 +30,13 @@ var foo;
 ```
 try{}catch(foo){}var foo;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try {
+} catch (foo) {
+}
+var foo;
+
+```

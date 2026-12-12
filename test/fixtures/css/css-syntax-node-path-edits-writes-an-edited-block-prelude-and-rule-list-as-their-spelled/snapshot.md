@@ -22,12 +22,18 @@ Stylesheet[0,25]
 
 ```
 @media x {
-@layer y;
-b: blue;
+  @layer y;
+  b: blue;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+@media x{@layer y;b:blue}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @media x{@layer y;b:blue}

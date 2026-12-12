@@ -60,11 +60,11 @@ Program[0,140] sourceType="module"
 
 ```
 function f(a, b) {
-if (a) return 1; else if (g(b)) return 2; else return 2;
-h();
+  if (a) return 1; else if (g(b)) return 2; else return 2;
+  h();
 }
 function g(x) {
-return x;
+  return x;
 }
 function h() {}
 console.log(f(0, 0), f(1, 0), f(0, 1));
@@ -80,4 +80,10 @@ function f(a,b){if(a)return 1;else if(g(b))return 2;else return 2;h()}function g
 
 ```
 function f(a,b){return a?1:g(b)?2:2;h()}function g(x){return x}function h(){}console.log(f(0,0),f(1,0),f(0,1));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){if(a)return 1;else if(g(b))return 2;else return 2;h()}function g(x){return x}function h(){}console.log(f(0,0),f(1,0),f(0,1))
 ```

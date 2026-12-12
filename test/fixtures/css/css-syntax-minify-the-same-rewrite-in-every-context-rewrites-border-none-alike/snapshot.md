@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 .a {
-border: none;
+  border: none;
 }
 ```
 
@@ -30,6 +30,12 @@ border: none;
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+.a{border:none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a{border:none}

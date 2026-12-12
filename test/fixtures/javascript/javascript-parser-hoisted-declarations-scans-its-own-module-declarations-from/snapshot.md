@@ -36,3 +36,12 @@ export default 1;
 ```
 import a from"./a";export*from"./b";export{a};export default 1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a from './a';
+export * from './b';
+export { a };
+export default 1;
+```

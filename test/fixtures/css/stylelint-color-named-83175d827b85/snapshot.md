@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-my-other-property: blue;
+  my-other-property: blue;
 }
 ```
 
@@ -27,4 +27,10 @@ my-other-property: blue;
 
 ```
 a{my-other-property:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { my-other-property: blue; }
 ```

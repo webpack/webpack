@@ -18,7 +18,7 @@ Stylesheet[0,13]
 
 ```
 a {
-p: "te\"st";
+  p: "te\"st";
 }
 ```
 
@@ -26,4 +26,10 @@ p: "te\"st";
 
 ```
 a{p:'te"st'}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:"te\"st"}
 ```

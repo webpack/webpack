@@ -19,3 +19,9 @@ Stylesheet[0,27]
 ```
 @charset "utf-8";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset /* foo */ "utf-8";
+```

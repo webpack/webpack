@@ -26,10 +26,12 @@ Program[0,49] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-class C extends(null || 1){}
-g();
-})();
+(
+  function() {
+    class C extends(null || 1){}
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -42,4 +44,10 @@ g();
 
 ```
 {class C extends(1){}g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){class C extends (null || 1){} g()})()
 ```

@@ -37,13 +37,13 @@ Program[0,71] sourceType="module"
 
 ```
 function t(a, b) {
-try {
-a();
-} catch (e) {
-b(e);
-}
-var c = b;
-return c;
+  try {
+    a();
+  } catch (e) {
+    b(e);
+  }
+  var c = b;
+  return c;
 }
 ```
 
@@ -81,4 +81,10 @@ function t(c,t){try{c()}catch(a){t(a)}return t}
 
 ```
 function t(c,t){try{c()}catch(a){t(a)}return t}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function t(a, b) { try { a() } catch (e) { b(e) } var c = b; return c }
 ```

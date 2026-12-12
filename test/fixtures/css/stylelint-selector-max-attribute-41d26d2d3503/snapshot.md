@@ -31,6 +31,5 @@ Stylesheet[0,72]
 ## prints {"mode":"beautify"}: code
 
 ```
-[type="text"][name="message"][data-attribute="value"]:not([disabled]) {
-}
+[type="text"][name="message"][data-attribute="value"]:not([disabled]) {}
 ```

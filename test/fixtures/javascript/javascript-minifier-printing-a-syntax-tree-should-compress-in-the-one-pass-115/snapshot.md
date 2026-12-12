@@ -34,9 +34,9 @@ Program[0,53] sourceType="module"
 
 ```
 function f(a) {
-if (a) x(); else y();
-Math.PI;
-a - 1;
+  if (a) x(); else y();
+  Math.PI;
+  a - 1;
 }
 ```
 
@@ -50,4 +50,10 @@ function f(a){if(a)x();else y();Math.PI;a-1}
 
 ```
 function f(a){a?x():y()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ if (a) x(); else y(); Math.PI; a - 1 }
 ```

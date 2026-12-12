@@ -186,73 +186,85 @@ Root[0,1294]
 
 ## prints {"mode":"beautify"}: code
 
-```
+````
 - foo
 
-    top level indented code block
+```
+top level indented code block
+```
 
----
+***
 
 - foo
   
   list item text
 
----
+***
 
 - foo
 
-       top level indented code block
+```
+   top level indented code block
+```
 
----
+***
 
 - foo
   
       indented code block in bullet
 
----
+***
 
 1. foo
 
-     top level indented code block
+```
+ top level indented code block
+```
 
----
+***
 
 1. foo
    
    list item text
 
----
+***
 
 1. foo
 
-        top level indented code block
+```
+    top level indented code block
+```
 
----
+***
 
 1. foo
    
        indented code block in numbered item
 
----
+***
 
 - [ ] foo
 
-    top level indented code block
+```
+top level indented code block
+```
 
----
+***
 
 - [ ]    foo
   
       indented code block in checkbox item
 
----
+***
 
 - item 1
 - item 2
 
-     top level indented code block
+```
+ top level indented code block
+```
 
----
+***
 
 - item 1
   
@@ -261,24 +273,28 @@ Root[0,1294]
   
   naive paragraph in item 1
 
----
+***
 
 - item 1
   - item 1-1
   - item 1-2
 
-    top level indented code block
+```
+top level indented code block
+```
 
----
+***
 
 - item 1
   - item 1-1
   - item 1-2
 - item 2
 
-       top level indented code block
+```
+   top level indented code block
+```
 
----
+***
 
 1. item 1
    
@@ -287,16 +303,18 @@ Root[0,1294]
    
    naive paragraph in item 1
 
----
+***
 
 1. item 1
    1. item 1-1
    2. item 1-2
 2. item 1
 
-    top level indented code block
+```
+top level indented code block
+```
 
----
+***
 
 - item 1
   
@@ -304,302 +322,169 @@ Root[0,1294]
   
   text
 
-    top level indented code block
+```
+top level indented code block
+```
 
----
+***
 
 - item 1
   
   - item 1-1
   - item 1-2
   
-      indented code block
+  ```
+  indented code block
+  ```
 
-    top level indented code block
+```
+top level indented code block
+```
 
----
+***
 
 - one
 
-     two
 ```
+ two
+```
+````
 
-## prints {"mode":"beautify","dialect":"gfm","frontmatter":true}: code
+## prints {"mode":"copy"}: code
 
 ```
-- foo
+-    foo
 
     top level indented code block
 
 ---
 
-- foo
-  
-  list item text
+-    foo
+
+     list item text
 
 ---
 
-- foo
+   -    foo
 
        top level indented code block
 
 ---
 
-- foo
-  
-      indented code block in bullet
+ -  foo
+
+        indented code block in bullet
 
 ---
 
-1. foo
+1.    foo
 
      top level indented code block
 
 ---
 
-1. foo
-   
-   list item text
+1.    foo
+
+      list item text
 
 ---
 
-1. foo
+   1.    foo
 
         top level indented code block
 
----
-
-1. foo
-   
-       indented code block in numbered item
 
 ---
 
-- [ ] foo
+  1.  foo
+
+          indented code block in numbered item
+
+---
+
+-    [ ] foo
 
     top level indented code block
 
 ---
 
-- [ ] foo
-  
-      indented code block in checkbox item
+   - [ ]    foo
+
+         indented code block in checkbox item
 
 ---
 
-- item 1
-- item 2
+ -    item 1
+ -    item 2
 
      top level indented code block
 
 ---
 
 - item 1
-  
-  - item 1-1
-  - item 1-2
-  
-  naive paragraph in item 1
+    - item 1-1
+    - item 1-2
+
+    naive paragraph in item 1
 
 ---
 
-- item 1
-  - item 1-1
-  - item 1-2
+   -    item 1
+        - item 1-1
+        - item 1-2
 
     top level indented code block
 
 ---
 
-- item 1
-  - item 1-1
-  - item 1-2
-- item 2
+
+   -    item 1
+        - item 1-1
+        - item 1-2
+   -    item 2
 
        top level indented code block
 
 ---
 
 1. item 1
-   
-   1. item 1-1
-   2. item 1-2
-   
+    1. item 1-1
+    2. item 1-2
+
    naive paragraph in item 1
 
 ---
 
 1. item 1
-   1. item 1-1
-   2. item 1-2
-2. item 1
+    1. item 1-1
+    2. item 1-2
+100. item 1
 
     top level indented code block
 
 ---
 
-- item 1
-  
-  > quote
-  
-  text
+   -    item 1
+        > quote
+
+        text
 
     top level indented code block
 
 ---
 
-- item 1
-  
-  - item 1-1
-  - item 1-2
-  
-      indented code block
+   -    item 1
+        -    item 1-1
+        -    item 1-2
+
+            indented code block
 
     top level indented code block
 
 ---
 
-- one
+ -    one
 
      two
-```
 
-## prints {"mode":"minify","dialect":"gfm","frontmatter":true}: code
-
-```
-- foo
-
-    top level indented code block
-
----
-
-- foo
-  
-  list item text
-
----
-
-- foo
-
-       top level indented code block
-
----
-
-- foo
-  
-      indented code block in bullet
-
----
-
-1. foo
-
-     top level indented code block
-
----
-
-1. foo
-   
-   list item text
-
----
-
-1. foo
-
-        top level indented code block
-
----
-
-1. foo
-   
-       indented code block in numbered item
-
----
-
-- [ ] foo
-
-    top level indented code block
-
----
-
-- [ ] foo
-  
-      indented code block in checkbox item
-
----
-
-- item 1
-- item 2
-
-     top level indented code block
-
----
-
-- item 1
-  
-  - item 1-1
-  - item 1-2
-  
-  naive paragraph in item 1
-
----
-
-- item 1
-  - item 1-1
-  - item 1-2
-
-    top level indented code block
-
----
-
-- item 1
-  - item 1-1
-  - item 1-2
-- item 2
-
-       top level indented code block
-
----
-
-1. item 1
-   
-   1. item 1-1
-   2. item 1-2
-   
-   naive paragraph in item 1
-
----
-
-1. item 1
-   1. item 1-1
-   2. item 1-2
-2. item 1
-
-    top level indented code block
-
----
-
-- item 1
-  
-  > quote
-  
-  text
-
-    top level indented code block
-
----
-
-- item 1
-  
-  - item 1-1
-  - item 1-2
-  
-      indented code block
-
-    top level indented code block
-
----
-
-- one
-
-     two
 ```

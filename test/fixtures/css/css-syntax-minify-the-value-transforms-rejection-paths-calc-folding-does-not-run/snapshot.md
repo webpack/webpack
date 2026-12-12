@@ -23,11 +23,17 @@ Stylesheet[0,24]
 
 ```
 a {
---gap: calc(1px + 2px);
+  --gap: calc(1px + 2px);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{--gap:calc(1px + 2px)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{--gap:calc(1px + 2px)}

@@ -23,11 +23,17 @@ Stylesheet[0,20]
 
 ```
 .a:hover:before {
-x: 1;
+  x: 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a:hover:before{x:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a:hover:before{x:1}

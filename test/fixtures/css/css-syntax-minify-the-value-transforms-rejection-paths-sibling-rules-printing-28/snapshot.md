@@ -22,9 +22,9 @@ Stylesheet[0,23]
 
 ```
 a {
-color: red;
+  color: red;
 }a {
-margin: 0;
+  margin: 0;
 }
 ```
 
@@ -32,4 +32,10 @@ margin: 0;
 
 ```
 a{color:red;margin:0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red}a{margin:0}
 ```

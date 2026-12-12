@@ -79,22 +79,22 @@ Program[0,301] sourceType="module"
 
 ```
 function outer() {
-function first() {
-function inner() {
-var count = 2;
-while (console.log(count) && --count > 0) ;
-}
-inner(0);
-}
-first();
-function second() {
-function inner() {
-var other = 2;
-while (console.log(other) && --other > 0) ;
-}
-inner(0);
-}
-second();
+  function first() {
+    function inner() {
+      var count = 2;
+      while (console.log(count) && --count > 0) ;
+    }
+    inner(0);
+  }
+  first();
+  function second() {
+    function inner() {
+      var other = 2;
+      while (console.log(other) && --other > 0) ;
+    }
+    inner(0);
+  }
+  second();
 }
 outer(0);
 ```
@@ -109,4 +109,29 @@ function outer(){function first(){function inner(){var count=2;while(console.log
 
 ```
 for(var n=2;console.log(n)&&--n>0;);for(var n=2;console.log(n)&&--n>0;);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function outer() {
+	function first() {
+		function inner() {
+			var count = 2;
+			while (console.log(count) && --count > 0);
+		}
+		inner(0);
+	}
+	first();
+	function second() {
+		function inner() {
+			var other = 2;
+			while (console.log(other) && --other > 0);
+		}
+		inner(0);
+	}
+	second();
+}
+outer(0);
+
 ```

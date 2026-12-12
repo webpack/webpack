@@ -18,7 +18,7 @@ Stylesheet[0,11]
 
 ```
 a {
-x: 0.75pt;
+  x: 0.75pt;
 }
 ```
 
@@ -32,4 +32,10 @@ a{x:.75pt}
 
 ```
 a{x:1px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:0.75pt}
 ```

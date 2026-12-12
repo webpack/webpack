@@ -32,10 +32,10 @@ Stylesheet[0,67]
 
 ```
 @starting-style {
-.a {
-color: red;
-color: if(style(--x:1):red;else:blue);
-}
+  .a {
+    color: red;
+    color: if(style(--x:1):red;else:blue);
+  }
 }
 ```
 
@@ -46,6 +46,12 @@ color: if(style(--x:1):red;else:blue);
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+@starting-style{.a{color:red;color:if(style(--x:1):red;else:blue)}}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 @starting-style{.a{color:red;color:if(style(--x:1):red;else:blue)}}

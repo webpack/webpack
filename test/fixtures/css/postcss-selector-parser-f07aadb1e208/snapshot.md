@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 postcss|* {
-color: red;
+  color: red;
 }
 ```
 
@@ -28,4 +28,10 @@ color: red;
 
 ```
 postcss|*{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+   postcss|*{color:red}
 ```

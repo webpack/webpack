@@ -29,10 +29,10 @@ Program[0,44] sourceType="module"
 
 ```
 function f() {
-a();
-b();
-if (c) return 1;
-return 2;
+  a();
+  b();
+  if (c) return 1;
+  return 2;
 }
 ```
 
@@ -52,4 +52,10 @@ function f(){return a(),b(),c?1:2}
 
 ```
 function f(){return a(),b(),c?1:2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){a();b();if(c)return 1;return 2}
 ```

@@ -22,11 +22,17 @@ Stylesheet[0,22]
 
 ```
 a {
-translate: 1px 0 2px;
+  translate: 1px 0 2px;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{translate:1px 0 2px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{translate:1px 0 2px}

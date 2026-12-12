@@ -24,11 +24,17 @@ Stylesheet[0,43]
 
 ```
 a {
-background-color: var(--a,var(--b,white));
+  background-color: var(--a,var(--b,white));
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{background-color:var(--a,var(--b,white))}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{background-color:var(--a,var(--b,white))}

@@ -68,17 +68,17 @@ Stylesheet[0,131]
 
 ```
 .a .b .c {
-color: red;
+  color: red;
 }.b .c {
-color: red;
+  color: red;
 }.c {
-color: red;
+  color: red;
 }.d .b .c {
-color: red;
+  color: red;
 }.b .c {
-color: red;
+  color: red;
 }.c {
-color: red;
+  color: red;
 }
 ```
 
@@ -86,4 +86,10 @@ color: red;
 
 ```
 .a .b .c,.b .c,.c,.d .b .c{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.a .b .c { color: red; } .b .c { color: red; } .c { color: red; } .d .b .c { color: red; } .b .c { color: red; } .c { color: red; }
 ```

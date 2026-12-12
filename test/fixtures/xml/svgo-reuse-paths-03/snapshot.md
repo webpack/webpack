@@ -34,3 +34,14 @@ Document[0,114]
         text element
     </text></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <text>
+        text element
+    </text>
+</svg>
+
+```

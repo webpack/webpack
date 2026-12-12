@@ -21,7 +21,7 @@ Program[0,35] sourceType="module"
 
 ```
 function* bar() {
-yield class {};
+  yield class {};
 }
 ```
 
@@ -29,4 +29,11 @@ yield class {};
 
 ```
 function*bar(){yield class{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* bar() { yield class {} }
+
 ```

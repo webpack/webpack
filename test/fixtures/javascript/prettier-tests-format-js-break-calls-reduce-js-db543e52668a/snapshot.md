@@ -45,12 +45,29 @@ Program[0,207] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const [first1] = array.reduce(() => [ accumulator, element, accumulator, element ], [ fullName ]);
-const [first2] = array.reduce((accumulator, element) => [ accumulator, element ], [ fullName ]);
+const [first1] =
+  array.reduce(() => [accumulator, element, accumulator, element], [fullName]);
+const [first2] =
+  array.reduce((accumulator, element) => [accumulator, element], [fullName]);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const[first1]=array.reduce(()=>[accumulator,element,accumulator,element],[fullName]);const[first2]=array.reduce((accumulator,element)=>[accumulator,element],[fullName]);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const [ first1 ] = array.reduce(
+  () => [accumulator, element, accumulator, element],
+  [fullName]
+);
+
+const [ first2 ] = array.reduce(
+  (accumulator, element, ) => [accumulator, element],
+  [fullName]
+);
+
 ```

@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 a {
-display: -ms-flexbox;
+  display: -ms-flexbox;
 }
 ```
 
@@ -29,6 +29,12 @@ a{display:-ms-flexbox}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
+
+```
+a{display:-ms-flexbox}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{display:-ms-flexbox}

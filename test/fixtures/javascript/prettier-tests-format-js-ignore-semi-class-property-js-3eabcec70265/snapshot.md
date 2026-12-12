@@ -42,12 +42,12 @@ Program[0,181] sourceType="module"
 
 ```
 class NeedsSemicolon {
-a=1 + 2;
-[b]=2;
-c=1 + 2;
-* d() {}
-#e=1 + 2;
-[f]=2;
+  a=1 + 2;
+  [b]=2;
+  c=1 + 2;
+  * d() {}
+  #e=1 + 2;
+  [f]=2;
 }
 ```
 
@@ -55,4 +55,21 @@ c=1 + 2;
 
 ```
 class NeedsSemicolon{a=1+2;[b]=2;c=1+2;*d(){}#e=1+2;[f]=2}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class NeedsSemicolon {
+  // prettier-ignore
+  a   =   1  +2   ;
+  [b] = 2;
+  // prettier-ignore
+  c   =   1  +2   ;
+  *d() {}
+  // prettier-ignore
+  #e   =   1  +2   ;
+  [f] = 2;
+}
+
 ```

@@ -27,9 +27,9 @@ Stylesheet[0,46]
 
 ```
 a {
-margin: 0 0 0-15px;
-padding: 0;
-list-style: none;
+  margin: 0 0 0-15px;
+  padding: 0;
+  list-style: none;
 }
 ```
 
@@ -40,6 +40,12 @@ a{margin:0 0 0-15px;padding:0;list-style:none}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{margin:0 0 0-15px;padding:0;list-style:none}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{margin:0 0 0-15px;padding:0;list-style:none}

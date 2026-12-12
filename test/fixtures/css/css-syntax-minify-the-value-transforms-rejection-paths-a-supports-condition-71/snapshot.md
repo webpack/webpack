@@ -28,9 +28,9 @@ Stylesheet[0,47]
 
 ```
 @supports sel\65 ctor(.\61  > .b) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -38,4 +38,10 @@ color: red;
 
 ```
 @supports selector(.a>.b){a{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports sel\65 ctor(.\61  > .b){a{color:red}}
 ```

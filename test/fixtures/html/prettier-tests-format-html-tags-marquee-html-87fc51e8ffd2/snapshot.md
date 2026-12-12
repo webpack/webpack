@@ -7,7 +7,7 @@ open[0,9|1,8] text[9,49] close[49,59|51,58] text[59,61] attr[70,79|81,83|80,81|8
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,318]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -46,11 +46,9 @@ warning[0,9]:expected-doctype-but-got-start-tag
 <marquee direction="up">This text will scroll from bottom to top</marquee>
 
 <marquee
-  direction="down"
-  width="250"
-  height="200"
-  behavior="alternate"
-  style="border:solid">
+  direction="down" width="250" height="200" behavior="alternate"
+  style="border:solid"
+>
   <marquee behavior="alternate"> This text will bounce </marquee>
 </marquee>
 
@@ -65,6 +63,24 @@ warning[0,9]:expected-doctype-but-got-start-tag
 
 <marquee direction=down width=250 height=200 behavior=alternate style=border:solid>
   <marquee behavior=alternate> This text will bounce </marquee>
+</marquee>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<marquee>This text will scroll from right to left</marquee>
+
+<marquee direction="up">This text will scroll from bottom to top</marquee>
+
+<marquee
+  direction="down"
+  width="250"
+  height="200"
+  behavior="alternate"
+  style="border:solid">
+  <marquee behavior="alternate"> This text will bounce </marquee>
 </marquee>
 
 ```

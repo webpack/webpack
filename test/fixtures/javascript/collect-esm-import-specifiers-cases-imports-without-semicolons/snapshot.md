@@ -31,3 +31,12 @@ export * from "./c";
 ```
 import a from"./a";import"./b";export*from"./c";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a from "./a"
+import "./b"
+export * from "./c"
+
+```

@@ -22,11 +22,17 @@ Stylesheet[0,28]
 
 ```
 a {
-font-family: My Font,serif;
+  font-family: My Font,serif;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{font-family:My Font,serif}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{font-family:My Font,serif}

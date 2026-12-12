@@ -20,7 +20,7 @@ Stylesheet[0,32]
 
 ```
 a {
-display: bar(--camelCase);
+  display: bar(--camelCase);
 }
 ```
 
@@ -28,4 +28,10 @@ display: bar(--camelCase);
 
 ```
 a{display:bar(--camelCase)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: bar(--camelCase); }
 ```

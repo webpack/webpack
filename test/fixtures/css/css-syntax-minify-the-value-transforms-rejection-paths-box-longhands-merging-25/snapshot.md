@@ -20,8 +20,8 @@ Stylesheet[0,44]
 
 ```
 a {
-text-emphasis: dot;
-text-emphasis-color: red;
+  text-emphasis: dot;
+  text-emphasis-color: red;
 }
 ```
 
@@ -29,4 +29,10 @@ text-emphasis-color: red;
 
 ```
 a{text-emphasis:dot red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-emphasis:dot;text-emphasis-color:red}
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
--moz-align-self: center;
+  -moz-align-self: center;
 }
 ```
 
@@ -27,4 +27,10 @@ a {
 
 ```
 a{-moz-align-self:center}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -moz-align-self: center; }
 ```

@@ -26,7 +26,7 @@ Program[0,30] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ Math.abs(-1), parseInt("1") ];
+x = [Math.abs(-1), parseInt("1")];
 ```
 
 ## prints {"mode":"minify"}: code
@@ -39,4 +39,10 @@ x=[Math.abs(-1),parseInt("1")];
 
 ```
 x=[1,1];
+```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[Math.abs(-1),parseInt("1")]
 ```

@@ -184,41 +184,51 @@ Program[0,858] sourceType="module"
 
 ```
 function splitLength() {
-const s = "a,b";
-return s.split(",").length;
+  const s = "a,b";
+  return s.split(",").length;
 }
 function splitIndex() {
-const s = "a,b";
-return s.split(",")[1];
+  const s = "a,b";
+  return s.split(",")[1];
 }
 function splitLimit() {
-const s = "a,b";
-return s.split(",", 1)[0];
+  const s = "a,b";
+  return s.split(",", 1)[0];
 }
 function splitIndexLength() {
-const s = "a,b";
-return s.split(",")[1].length;
+  const s = "a,b";
+  return s.split(",")[1].length;
 }
 function splitJoin() {
-const s = "a,b";
-return s.split(",").join("-");
+  const s = "a,b";
+  return s.split(",").join("-");
 }
 function splitTemplate() {
-const s = `a,b`;
-return s.split(",")[1];
+  const s = `a,b`;
+  return s.split(",")[1];
 }
 function splitTemplateDirect() {
-return `a,${"b"}`.split(",")[1];
+  return `a,${"b"}`.split(",")[1];
 }
 function splitTemplateDynamic(x) {
-const s = `a,${x}`;
-return s.split(",")[1];
+  const s = `a,${x}`;
+  return s.split(",")[1];
 }
 function splitCompare() {
-const s = "a,b";
-return s.split(",")[1] === "b";
+  const s = "a,b";
+  return s.split(",")[1] === "b";
 }
-console.log(splitLength(), splitIndex(), splitLimit(), splitIndexLength(), splitJoin(), splitTemplate(), splitTemplateDirect(), splitTemplateDynamic("b"), splitCompare());
+console.log(
+  splitLength(),
+  splitIndex(),
+  splitLimit(),
+  splitIndexLength(),
+  splitJoin(),
+  splitTemplate(),
+  splitTemplateDirect(),
+  splitTemplateDynamic("b"),
+  splitCompare()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -237,4 +247,56 @@ console.log(2,"b","a",1,"a-b","b","b","b",!0);
 
 ```
 function splitLength(){return 2}function splitIndex(){return"b"}function splitLimit(){return"a"}function splitIndexLength(){return 1}function splitJoin(){return"a-b"}function splitTemplate(){return"b"}function splitTemplateDirect(){return"b"}function splitTemplateDynamic(x){return`a,${x}`.split(",")[1]}function splitCompare(){return!0}console.log(splitLength(),splitIndex(),splitLimit(),splitIndexLength(),splitJoin(),splitTemplate(),splitTemplateDirect(),splitTemplateDynamic("b"),splitCompare());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function splitLength() {
+	const s = "a,b";
+	return s.split(",").length;
+}
+function splitIndex() {
+	const s = "a,b";
+	return s.split(",")[1];
+}
+function splitLimit() {
+	const s = "a,b";
+	return s.split(",", 1)[0];
+}
+function splitIndexLength() {
+	const s = "a,b";
+	return s.split(",")[1].length;
+}
+function splitJoin() {
+	const s = "a,b";
+	return s.split(",").join("-");
+}
+function splitTemplate() {
+	const s = `a,b`;
+	return s.split(",")[1];
+}
+function splitTemplateDirect() {
+	return `a,${"b"}`.split(",")[1];
+}
+function splitTemplateDynamic(x) {
+	const s = `a,${x}`;
+	return s.split(",")[1];
+}
+function splitCompare() {
+	const s = "a,b";
+	return s.split(",")[1] === "b";
+}
+console.log(
+	splitLength(),
+	splitIndex(),
+	splitLimit(),
+	splitIndexLength(),
+	splitJoin(),
+	splitTemplate(),
+	splitTemplateDirect(),
+	splitTemplateDynamic("b"),
+	splitCompare()
+);
+
 ```

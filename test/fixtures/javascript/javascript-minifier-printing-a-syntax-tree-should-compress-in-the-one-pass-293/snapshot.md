@@ -32,13 +32,13 @@ Program[0,52] sourceType="module"
 
 ```
 function f() {
-d();
-function c() {
-x();
-}
-function d() {
-c();
-}
+  d();
+  function c() {
+    x();
+  }
+  function d() {
+    c();
+  }
 }
 ```
 
@@ -52,4 +52,10 @@ function f(){d();function c(){x()}function d(){c()}}
 
 ```
 function f(){x()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){d();function c(){x()}function d(){c()}}
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-appearance: searchfield;
+  appearance: searchfield;
 }
 ```
 
@@ -27,4 +27,10 @@ appearance: searchfield;
 
 ```
 a{appearance:searchfield}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { appearance: searchfield; }
 ```

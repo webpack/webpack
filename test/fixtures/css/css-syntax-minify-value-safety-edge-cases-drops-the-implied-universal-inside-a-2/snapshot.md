@@ -27,7 +27,7 @@ Stylesheet[0,18]
 
 ```
 a:is(*.g,*.h) {
-b: c;
+  b: c;
 }
 ```
 
@@ -35,4 +35,10 @@ b: c;
 
 ```
 a:is(.g,.h){b:c}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:is(*.g,*.h){b:c}
 ```

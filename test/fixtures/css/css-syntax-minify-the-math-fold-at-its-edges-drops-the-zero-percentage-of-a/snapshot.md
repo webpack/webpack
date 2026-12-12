@@ -38,7 +38,7 @@ Stylesheet[0,64]
 
 ```
 a {
---x: translate(calc(0% - -5px),calc(0% - +5px),calc(0% - 5px));
+  --x: translate(calc(0% - -5px),calc(0% - +5px),calc(0% - 5px));
 }
 ```
 
@@ -52,4 +52,10 @@ a{--x:translate(calc(0% - -5px),calc(0% - +5px),calc(0% - 5px))}
 
 ```
 a{--x:translate(5px,-5px,-5px)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:translate(calc(0% - -5px),calc(0% - +5px),calc(0% - 5px))}
 ```

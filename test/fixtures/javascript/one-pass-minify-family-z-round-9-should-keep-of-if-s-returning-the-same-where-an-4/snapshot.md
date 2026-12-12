@@ -30,13 +30,19 @@ Program[0,71] sourceType="module"
 
 ```
 function f(a, value) {
-if (a) return value;
-if (value) return value;
-return g();
+  if (a) return value;
+  if (value) return value;
+  return g();
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+function f(a,value){if(a)return value;if(value)return value;return g()}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 function f(a,value){if(a)return value;if(value)return value;return g()}

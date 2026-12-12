@@ -40,17 +40,17 @@ Stylesheet[0,114]
 
 ```
 @-webkit-keyframes identifier {
-0% {
-top: 0;
-left: 0;
-}
-30% {
-top: 50px;
-}
-68%, 100% {
-top: 100px;
-left: 100%;
-}
+  0% {
+    top: 0;
+    left: 0;
+  }
+  30% {
+    top: 50px;
+  }
+  68%, 100% {
+    top: 100px;
+    left: 100%;
+  }
 }
 ```
 
@@ -58,4 +58,10 @@ left: 100%;
 
 ```
 @-webkit-keyframes identifier{0%{top:0;left:0}30%{top:50px}68%,to{top:100px;left:100%}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@-webkit-keyframes identifier { 0% { top: 0; left: 0; } 30% { top: 50px; } 68%, 100% { top: 100px; left: 100%; } }
 ```

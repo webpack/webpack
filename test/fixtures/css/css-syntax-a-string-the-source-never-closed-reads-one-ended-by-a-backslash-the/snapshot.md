@@ -18,7 +18,7 @@ Stylesheet[0,10]
 
 ```
 a {
-b: 'a\\';
+  b: 'a\\';
 }
 ```
 
@@ -32,4 +32,10 @@ a{b:"a\\"}
 
 ```
 String[4,9] value="a\\"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:'a\\'}
 ```

@@ -93,18 +93,24 @@ Program[0,332] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const trap = new Proxy({}, {has(target, key) {
-console.log("trap", key);
-return true;
-}});
-"x" in {__proto__: trap};
-"y" in {__proto__: trap};
-let handed = {a: 1};
+const trap =
+  new Proxy(
+    {},
+    {
+      has(target, key) {
+        console.log("trap", key);
+        return true;
+      }
+    }
+  );
+"x" in { __proto__: trap };
+"y" in { __proto__: trap };
+let handed = { a: 1 };
 Object.setPrototypeOf(handed, trap);
 "z" in handed;
-let passed = {a: 1};
+let passed = { a: 1 };
 function give(p) {
-Reflect.setPrototypeOf(p, trap);
+  Reflect.setPrototypeOf(p, trap);
 }
 give(passed);
 "w" in passed;
@@ -126,4 +132,20 @@ let trap=new Proxy({},{has:(target,key)=>(console.log("trap",key),!0)});"x"in{__
 
 ```
 const trap=new Proxy({},{has:(target,key)=>(console.log("trap",key),!0)});"x"in{__proto__:trap},"y"in{__proto__:trap};let handed={a:1};Object.setPrototypeOf(handed,trap),"z"in handed;let passed={a:1};function give(p){Reflect.setPrototypeOf(p,trap)}give(passed),"w"in passed;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const trap = new Proxy({}, { has(target, key) { console.log("trap", key); return true; } });
+"x" in { __proto__: trap };
+"y" in { "__proto__": trap };
+let handed = { a: 1 };
+Object.setPrototypeOf(handed, trap);
+"z" in handed;
+let passed = { a: 1 };
+function give(p) { Reflect.setPrototypeOf(p, trap); }
+give(passed);
+"w" in passed;
+
 ```

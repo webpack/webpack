@@ -24,3 +24,10 @@ Document[0,137]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>rect:not(:first-child){fill:red}</style><defs><rect id="r"/></defs><use href="#r"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><style>rect:not(:first-child){fill:red}</style><defs><rect id="r"/></defs><use href="#r"/></svg>
+
+```

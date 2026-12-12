@@ -18,3 +18,12 @@ Root[0,38]
 console.log("hello world");
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+```js
+console.log("hello world");
+```
+
+````

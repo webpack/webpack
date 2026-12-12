@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 \123456 123 {
-color: red;
+  color: red;
 }
 ```
 
@@ -26,4 +26,10 @@ color: red;
 
 ```
 \123456123{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+\123456 123{color:red}
 ```

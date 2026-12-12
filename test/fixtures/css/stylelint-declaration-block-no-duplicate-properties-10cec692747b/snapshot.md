@@ -21,8 +21,8 @@ Stylesheet[0,31]
 
 ```
 p {
-color: red;
-color: green;
+  color: red;
+  color: green;
 }
 ```
 
@@ -30,4 +30,10 @@ color: green;
 
 ```
 p{color:green}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+p { color: red; color: green; }
 ```

@@ -25,7 +25,7 @@ Stylesheet[0,26]
 
 ```
 a:is(:hover,.x) {
-color: red;
+  color: red;
 }
 ```
 
@@ -39,4 +39,10 @@ a:is(:hover,.x){color:red}
 
 ```
 a:is(.hovered,.x){color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a:is(:hover,.x){color:red}
 ```

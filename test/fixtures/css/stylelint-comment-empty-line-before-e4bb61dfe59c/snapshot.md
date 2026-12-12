@@ -19,7 +19,7 @@ Stylesheet[0,37]
 
 ```
 a {
-color: pink;
+  color: pink;
 }
 ```
 
@@ -27,4 +27,14 @@ color: pink;
 
 ```
 a{color:pink}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+
+  /* comment */
+  color: pink;
+}
 ```

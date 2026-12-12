@@ -35,9 +35,9 @@ Program[0,41] sourceType="module"
 
 ```
 function f(a) {
-var c = {}.x;
-var b = c + 1;
-b, g();
+  var c = {}.x;
+  var b = c + 1;
+  b, g();
 }
 ```
 
@@ -51,4 +51,10 @@ function f(a){var c={}.x;var b=c+1;b,g()}
 
 ```
 function f(a){g()}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){var c={}.x;var b=c+1;b,g()}
 ```

@@ -22,11 +22,17 @@ Stylesheet[0,24]
 
 ```
 :not(:not(a)) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+:not(:not(a)){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 :not(:not(a)){color:red}

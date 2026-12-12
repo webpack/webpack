@@ -29,7 +29,7 @@ Program[0,55] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const xyz = [ ...abc("xyz"), cde ];
+const xyz = [...abc("xyz"), cde];
 Math.max(...fgh);
 ```
 
@@ -37,4 +37,11 @@ Math.max(...fgh);
 
 ```
 const xyz=[...abc("xyz"),cde];Math.max(...fgh);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const xyz = [...abc("xyz"), cde];
+				Math.max(...fgh);
 ```

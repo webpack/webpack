@@ -36,7 +36,7 @@ Stylesheet[0,49]
 
 ```
 a {
-padding: calc(1in + 0in * 2)) 0 calc(0px) 0;
+  padding: calc(1in + 0in * 2)) 0 calc(0px) 0;
 }
 ```
 
@@ -44,4 +44,10 @@ padding: calc(1in + 0in * 2)) 0 calc(0px) 0;
 
 ```
 a{padding:1in)0 0}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: calc(1in + 0in * 2)) 0 calc(0px) 0 }
 ```

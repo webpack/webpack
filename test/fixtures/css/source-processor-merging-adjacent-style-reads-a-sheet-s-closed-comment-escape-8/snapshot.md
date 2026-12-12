@@ -21,9 +21,8 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[x] {
-}c {
-color: #00f;
+a[x] {}c {
+  color: #00f;
 }
 ```
 
@@ -31,4 +30,10 @@ color: #00f;
 
 ```
 c{color:#00f}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a[x]{}c{color:#00f}
 ```

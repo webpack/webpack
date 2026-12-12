@@ -33,15 +33,15 @@ Stylesheet[0,74]
 
 ```
 @\6b eyframes k {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }.b {
-margin: 0;
+  margin: 0;
 }@\6b eyframes k {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }
 ```
 
@@ -55,4 +55,10 @@ opacity: 0;
 
 ```
 @keyframes k{to{opacity:1}}.b{margin:0}@keyframes k{0%{opacity:0}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@\6b eyframes k{to{opacity:1}}.b{margin:0}@\6b eyframes k{from{opacity:0}}
 ```

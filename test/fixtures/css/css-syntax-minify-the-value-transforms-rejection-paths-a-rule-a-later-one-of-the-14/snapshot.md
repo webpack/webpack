@@ -29,15 +29,15 @@ Stylesheet[0,34]
 
 ```
 @media all {
-a {
---x: 1;
-}
-b {
-x: 1;
-}
-a {
---x: 2;
-}
+  a {
+    --x: 1;
+  }
+  b {
+    x: 1;
+  }
+  a {
+    --x: 2;
+  }
 }
 ```
 
@@ -45,4 +45,10 @@ a {
 
 ```
 @media all{b{x:1}a{--x:2}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{a{--x:1}b{x:1}a{--x:2}}
 ```

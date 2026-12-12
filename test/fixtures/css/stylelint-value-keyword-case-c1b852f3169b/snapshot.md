@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 a {
-content: attr(value-string);
+  content: attr(value-string);
 }
 ```
 
@@ -28,4 +28,10 @@ content: attr(value-string);
 
 ```
 a{content:attr(value-string)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: attr(value-string); }
 ```

@@ -31,3 +31,9 @@ fourth;
 ```
 first;second+third;fourth;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(((first))); second + ((third)); ((fourth));
+```

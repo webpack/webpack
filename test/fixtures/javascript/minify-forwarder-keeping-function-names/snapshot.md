@@ -59,18 +59,21 @@ Program[0,226] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-function read(value) {
-try {
-value.check();
-} catch (error) {}
-return value.size;
-}
-var wrapper = function(value) {
-return read(value);
-};
-console.log(wrapper.name, wrapper({size: 3}));
-})();
+(
+  function() {
+    function read(value) {
+      try {
+        value.check();
+      } catch (error) {}
+      return value.size;
+    }
+    var wrapper =
+      function(value) {
+        return read(value);
+      };
+    console.log(wrapper.name, wrapper({ size: 3 }));
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -83,4 +86,22 @@ console.log(wrapper.name, wrapper({size: 3}));
 
 ```
 !function(){var wrapper=function(value){return function read(value){try{value.check()}catch(error){}return value.size}(value)};console.log(wrapper.name,wrapper({size:3}))}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	function read(value) {
+		try {
+			value.check();
+		} catch (error) {}
+		return value.size;
+	}
+	var wrapper = function (value) {
+		return read(value);
+	};
+	console.log(wrapper.name, wrapper({ size: 3 }));
+})();
+
 ```

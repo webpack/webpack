@@ -94,21 +94,26 @@ Program[0,354] sourceType="module"
 
 ```
 function product(a, b) {
-return 1 + +(a * b);
+  return 1 + +(a * b);
 }
 if (typeof BigInt === "function") {
-try {
-product(BigInt(2), {valueOf() {
-console.log("coerce");
-return BigInt(3);
-}});
-} catch (e) {
-console.log(e.name);
-}
+  try {
+    product(
+      BigInt(2),
+      {
+        valueOf() {
+          console.log("coerce");
+          return BigInt(3);
+        }
+      }
+    );
+  } catch (e) {
+    console.log(e.name);
+  }
 }
 console.log(product(2, 3));
 function numericProduct(value) {
-return 1 + +(2 * value);
+  return 1 + +(2 * value);
 }
 console.log(numericProduct(3));
 ```
@@ -123,4 +128,30 @@ function product(a,b){return 1+ +(a*b)}if(typeof BigInt==="function"){try{produc
 
 ```
 function product(a,b){return+(a*b)+1}if("function"==typeof BigInt)try{product(BigInt(2),{valueOf:()=>(console.log("coerce"),BigInt(3))})}catch(e){console.log(e.name)}console.log(product(2,3));function numericProduct(value){return+2*value+1}console.log(numericProduct(3));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function product(a, b) {
+	return 1 + +(a * b);
+}
+if (typeof BigInt === "function") {
+	try {
+		product(BigInt(2), {
+			valueOf() {
+				console.log("coerce");
+				return BigInt(3);
+			}
+		});
+	} catch (e) {
+		console.log(e.name);
+	}
+}
+console.log(product(2, 3));
+function numericProduct(value) {
+	return 1 + +(2 * value);
+}
+console.log(numericProduct(3));
+
 ```

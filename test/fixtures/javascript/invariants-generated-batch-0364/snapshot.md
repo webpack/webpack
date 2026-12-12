@@ -37,3 +37,12 @@ export default m364 + 16;
 ```
 const n364=364;const m364=n364*2;export default m364+16;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n364 = 364;
+const m364 = n364 * 2;
+export default m364 + 16;
+
+```

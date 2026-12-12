@@ -20,8 +20,8 @@ Stylesheet[0,26]
 
 ```
 a {
-color: red;
-display: block;
+  color: red;
+  display: block;
 }
 ```
 
@@ -32,6 +32,12 @@ a{color:red;display:block}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{color:red;display:block}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{color:red;display:block}

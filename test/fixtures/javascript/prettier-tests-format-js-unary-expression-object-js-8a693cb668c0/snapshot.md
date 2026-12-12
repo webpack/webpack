@@ -21,11 +21,21 @@ Program[0,45] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-state = {hoverColumn: -1};
+state = { hoverColumn: -1 };
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 state={hoverColumn:-1};
+```
+
+## prints {"mode":"copy"}: code
+
+```
+state = {
+  // students
+  hoverColumn: -1
+};
+
 ```

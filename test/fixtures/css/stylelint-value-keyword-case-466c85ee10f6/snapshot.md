@@ -19,7 +19,7 @@ Stylesheet[0,31]
 
 ```
 ol {
-list-style-type: SOMALI;
+  list-style-type: SOMALI;
 }
 ```
 
@@ -27,4 +27,10 @@ list-style-type: SOMALI;
 
 ```
 ol{list-style-type:SOMALI}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+ol { list-style-type: SOMALI; }
 ```

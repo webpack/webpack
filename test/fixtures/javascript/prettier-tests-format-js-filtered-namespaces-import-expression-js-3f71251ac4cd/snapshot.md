@@ -27,11 +27,18 @@ Program[0,72] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {format} = await import("my-library", {exports: [ "format" ]});
+const { format } = await import("my-library", { exports: ["format"] });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const{format}=await import("my-library",{exports:["format"]});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const { format } = await import("my-library", { exports: ["format"] });
+
 ```

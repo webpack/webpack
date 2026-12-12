@@ -25,7 +25,7 @@ Program[0,73] sourceType="module"
 
 ```
 !function(xyz) {
-xyz("test");
+  xyz("test");
 }(abc);
 ```
 
@@ -33,4 +33,13 @@ xyz("test");
 
 ```
 !function(xyz){xyz("test")}(abc);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// @ts-expect-error
+				!(function (xyz) {
+					xyz("test");
+				})(abc);
 ```

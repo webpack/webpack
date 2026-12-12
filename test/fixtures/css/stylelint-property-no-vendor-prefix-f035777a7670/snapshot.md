@@ -21,7 +21,7 @@ Stylesheet[0,39]
 
 ```
 a {
--webkit-background-size: 1px 2px;
+  -webkit-background-size: 1px 2px;
 }
 ```
 
@@ -29,4 +29,10 @@ a {
 
 ```
 a{-webkit-background-size:1px 2px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-background-size: 1px 2px; }
 ```

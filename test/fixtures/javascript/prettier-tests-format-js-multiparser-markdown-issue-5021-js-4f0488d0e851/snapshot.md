@@ -30,7 +30,7 @@ Program[0,176] sourceType="module"
 
 ```
 if (true) {
-md`
+  md`
 text1
 - 123
   - 456
@@ -45,7 +45,7 @@ text3
 `;
 }
 if (true) {
-md`
+  md`
 text1
 
 - 123
@@ -95,4 +95,44 @@ text3
 - 123
   - 456
   `}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+if (true) {
+  md`
+text1
+- 123
+  - 456
+
+text2
+- 123
+  - 456
+
+text3
+- 123
+  - 456
+`;
+}
+
+if (true) {
+  md`
+text1
+
+- 123
+  - 456
+
+text2
+
+- 123
+  - 456
+
+text3
+
+- 123
+  - 456
+  `;
+}
+
 ```

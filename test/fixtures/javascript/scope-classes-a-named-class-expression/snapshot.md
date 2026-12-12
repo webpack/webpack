@@ -22,13 +22,21 @@ Program[0,50] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class Derived extends Base {
-constructor() {}
-});
+(
+  class Derived extends Base {
+    constructor() {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (class Derived extends Base{constructor(){}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(class Derived extends Base { constructor() {} });
 ```

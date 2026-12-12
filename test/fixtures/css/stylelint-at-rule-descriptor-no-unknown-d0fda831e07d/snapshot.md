@@ -20,9 +20,9 @@ Stylesheet[0,41]
 
 ```
 @page {
-@top-center {
-content: "foo";
-}
+  @top-center {
+    content: "foo";
+  }
 }
 ```
 
@@ -30,4 +30,10 @@ content: "foo";
 
 ```
 @page{@top-center{content:"foo"}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page { @top-center { content: "foo"; } }
 ```

@@ -31,12 +31,20 @@ Program[0,41] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(d) {
-return d.b;
-})({a: 1}) ? x() : y();
+(
+  function(d) {
+    return d.b;
+  }
+)({ a: 1 }) ? x() : y();
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+(function(d){return d.b})({a:1})?x():y();
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 (function(d){return d.b})({a:1})?x():y();

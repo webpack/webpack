@@ -130,27 +130,27 @@ Program[0,486] sourceType="module"
 
 ```
 function plain() {
-const make = () => (console.log("made"), 2);
-var holder = {value: make?.()};
-return holder.value;
+  const make = () => (console.log("made"), 2);
+  var holder = { value: make?.() };
+  return holder.value;
 }
 console.log(plain());
 function declared() {
-function add(a) {
-console.log("add", a);
-return a + 1;
-}
-return [ add?.(4) ];
+  function add(a) {
+    console.log("add", a);
+    return a + 1;
+  }
+  return [add?.(4)];
 }
 console.log(declared()[0]);
 function chained() {
-const make = () => ({x: 3});
-return make?.().x;
+  const make = () => ({ x: 3 });
+  return make?.().x;
 }
 console.log(chained());
 function kept() {
-let make = () => 12;
-return [ make?.(), typeof make ];
+  let make = () => 12;
+  return [make?.(), typeof make];
 }
 console.log(kept().join());
 ```
@@ -171,4 +171,37 @@ console.log({value:(console.log("made"),2)}.value),console.log([function(a){retu
 
 ```
 function plain(){return{value:(console.log("made"),2)}.value}console.log(plain());function declared(){return[function(a){return console.log("add",a),a+1}?.(4)]}console.log(declared()[0]);function chained(){return(()=>({x:3}))().x}console.log(chained());function kept(){let make=()=>12;return[make?.(),"function"]}console.log(kept().join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function plain() {
+	const make = () => (console.log("made"), 2);
+	var holder = { value: make?.() };
+	return holder.value;
+}
+console.log(plain());
+
+function declared() {
+	function add(a) {
+		console.log("add", a);
+		return a + 1;
+	}
+	return [add?.(4)];
+}
+console.log(declared()[0]);
+
+function chained() {
+	const make = () => ({ x: 3 });
+	return make?.().x;
+}
+console.log(chained());
+
+function kept() {
+	let make = () => 12;
+	return [make?.(), typeof make];
+}
+console.log(kept().join());
+
 ```

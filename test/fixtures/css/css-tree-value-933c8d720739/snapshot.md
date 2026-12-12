@@ -19,11 +19,17 @@ Stylesheet[0,12]
 
 ```
 a {
-p: test(n);
+  p: test(n);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:test(n)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:test(n)}

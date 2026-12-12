@@ -209,22 +209,22 @@ Stylesheet[0,675]
 
 ```
 :is(ol, ul, menu:unsupported) :is(ol, ul) {
-color: green;
+  color: green;
 }:is(ol, ul) :is(ol, ul) ol {
-list-style-type: lower-greek;
-color: chocolate;
+  list-style-type: lower-greek;
+  color: chocolate;
 }:is(ol, ul, menu, dir) :is(ol, ul, menu, dir) :is(ul, menu, dir) {
-list-style-type: square;
+  list-style-type: square;
 }h1 {
-font-size: 30px;
+  font-size: 30px;
 }:is(section, article, aside, nav) h1 {
-font-size: 25px;
+  font-size: 25px;
 }:is(section, article, aside, nav) :is(section, article, aside, nav) h1 {
-font-size: 20px;
+  font-size: 20px;
 }:is(section, article, aside, nav) :is(section, article, aside, nav) :is(section, article, aside, nav) h1 {
-font-size: 15px;
+  font-size: 15px;
 }some-element:is(::before, ::after) {
-display: block;
+  display: block;
 }
 ```
 
@@ -232,4 +232,43 @@ display: block;
 
 ```
 :is(ol,ul,menu:unsupported) :is(ol,ul){color:green}:is(ol,ul) :is(ol,ul) ol{color:#d2691e;list-style-type:lower-greek}:is(ol,ul,menu,dir) :is(ol,ul,menu,dir) :is(ul,menu,dir){list-style-type:square}h1{font-size:30px}:is(section,article,aside,nav) h1{font-size:25px}:is(section,article,aside,nav) :is(section,article,aside,nav) h1{font-size:20px}:is(section,article,aside,nav) :is(section,article,aside,nav) :is(section,article,aside,nav) h1{font-size:15px}some-element:is(:before,:after){display:block}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(ol, ul, menu:unsupported) :is(ol, ul) {
+    color: green;
+}
+
+:is(ol, ul) :is(ol, ul) ol {
+    list-style-type: lower-greek;
+    color: chocolate;
+}
+
+:is(ol, ul, menu, dir) :is(ol, ul, menu, dir) :is(ul, menu, dir) {
+  list-style-type: square;
+}
+
+/* Level 0 */
+h1 {
+  font-size: 30px;
+}
+/* Level 1 */
+:is(section, article, aside, nav) h1 {
+  font-size: 25px;
+}
+/* Level 2 */
+:is(section, article, aside, nav) :is(section, article, aside, nav) h1 {
+  font-size: 20px;
+}
+/* Level 3 */
+:is(section, article, aside, nav)  :is(section, article, aside, nav)  :is(section, article, aside, nav)  h1 {
+  font-size: 15px;
+}
+
+some-element:is(::before, ::after) {
+  display: block;
+}
+
 ```

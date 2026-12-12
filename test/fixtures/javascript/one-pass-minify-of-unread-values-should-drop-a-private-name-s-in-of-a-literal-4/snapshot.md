@@ -27,12 +27,14 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-#x;
-static {
-#x in {get a() {}};
-}
-});
+(
+  class {
+    #x;
+    static {
+      #x in { get a() {} };
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -45,4 +47,10 @@ static {
 
 ```
 (class{#x;static{#x in{get a(){}}}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{#x;static{#x in{get a(){}}}})
 ```

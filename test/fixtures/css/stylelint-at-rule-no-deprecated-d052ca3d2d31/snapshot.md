@@ -27,10 +27,8 @@ Stylesheet[0,33]
 
 ```
 a {
-@nest .foo {
-}
-@nest .bar {
-}
+  @nest .foo {}
+  @nest .bar {}
 }
 ```
 
@@ -38,4 +36,10 @@ a {
 
 ```
 a{@nest .foo{}@nest .bar{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @nest .foo {} @nest .bar {} }
 ```

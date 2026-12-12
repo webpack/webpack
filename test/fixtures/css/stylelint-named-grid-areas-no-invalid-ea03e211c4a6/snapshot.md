@@ -19,7 +19,7 @@ Stylesheet[0,66]
 
 ```
 a {
-grid-template-areas: none;
+  grid-template-areas: none;
 }
 ```
 
@@ -27,4 +27,12 @@ grid-template-areas: none;
 
 ```
 a{grid-template-areas:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	grid-template-areas: /* "comment" */ none /* "comment " */;
+}
 ```

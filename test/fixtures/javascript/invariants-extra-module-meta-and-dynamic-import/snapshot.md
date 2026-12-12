@@ -58,8 +58,8 @@ Program[0,208] sourceType="module"
 ```
 export const url = import.meta.url;
 export function load(flag) {
-if (!flag) return null;
-return import("./dep.js").then(mod => mod.default || mod.named);
+  if (!flag) return null;
+  return import("./dep.js").then(mod => mod.default || mod.named);
 }
 export const ready = Promise.resolve(true);
 ```
@@ -68,4 +68,18 @@ export const ready = Promise.resolve(true);
 
 ```
 export const url=import.meta.url;export function load(flag){if(!flag)return null;return import("./dep.js").then(mod=>mod.default||mod.named)}export const ready=Promise.resolve(true);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+export const url = import.meta.url;
+
+export function load(flag) {
+  if (!flag) return null;
+  return import("./dep.js").then((mod) => mod.default || mod.named);
+}
+
+export const ready = Promise.resolve(true);
+
 ```

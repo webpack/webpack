@@ -24,11 +24,17 @@ Stylesheet[0,12]
 
 ```
 a {
-p: a b b b;
+  p: a b b b;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{p:a b b b}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{p:a b b b}

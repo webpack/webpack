@@ -80,19 +80,19 @@ Program[0,175] sourceType="module"
 
 ```
 !function() {
-function foo(x) {
-console.log("foo", x);
-if (x) bar(x - 1);
-}
-function bar(x) {
-console.log("bar", x);
-if (x) qux(x - 1);
-}
-function qux(x) {
-console.log("qux", x);
-if (x) foo(x - 1);
-}
-qux(4);
+  function foo(x) {
+    console.log("foo", x);
+    if (x) bar(x - 1);
+  }
+  function bar(x) {
+    console.log("bar", x);
+    if (x) qux(x - 1);
+  }
+  function qux(x) {
+    console.log("qux", x);
+    if (x) foo(x - 1);
+  }
+  qux(4);
 }();
 ```
 
@@ -106,4 +106,10 @@ qux(4);
 
 ```
 !function(){function o(x){console.log("qux",x),x&&function(x){console.log("foo",x),x&&function(x){console.log("bar",x),x&&o(x-1)}(x-1)}(x-1)}o(4)}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+!function(){function foo(x){console.log("foo",x);if(x)bar(x-1)}function bar(x){console.log("bar",x);if(x)qux(x-1)}function qux(x){console.log("qux",x);if(x)foo(x-1)}qux(4)}();
 ```

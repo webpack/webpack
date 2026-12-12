@@ -19,7 +19,7 @@ Stylesheet[23,41]
 
 ```
 a {
-color: red;
+  color: red;
 }
 ```
 
@@ -27,4 +27,11 @@ color: red;
 
 ```
 a{color:red}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/* @charset 'utf-8'; */
+a { color: red; }
 ```

@@ -7,7 +7,7 @@ attr[8,12|14,29|13,14|29,30]" open[0,31|1,7] text[31,40] close[40,49|42,48] end=
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,49]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,49] name="script" name[1,7] content[31,40] startTag[0,31] endTag[40,49]
@@ -40,12 +40,6 @@ warning[0,31]:expected-doctype-but-got-start-tag
 <script>var a = 1</script>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-javascript/script:"var a = 1"
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
 
 ```
@@ -56,4 +50,10 @@ javascript/script:"var a = 1"
 
 ```
 <script type=text/javascript>var a = 1</script>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+javascript/script:"var a = 1"
 ```

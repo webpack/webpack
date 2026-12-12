@@ -52,13 +52,13 @@ Program[0,134] sourceType="module"
 
 ```
 function* g() {
-console.log("a");
-yield "b";
+  console.log("a");
+  yield "b";
 }
 async function f() {
-console.log(await "c");
+  console.log(await "c");
 }
-console.log([ ...g() ].join(""));
+console.log([...g()].join(""));
 f();
 ```
 
@@ -72,4 +72,19 @@ function*g(){console.log("a");yield"b"}async function f(){console.log(await"c")}
 
 ```
 function*g(){console.log(`a`),yield`b`}async function f(){console.log(await`c`)}console.log([...g()].join(``)),f();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function* g() {
+	console.log("a");
+	yield "b";
+}
+async function f() {
+	console.log(await "c");
+}
+console.log([...g()].join(""));
+f();
+
 ```

@@ -25,9 +25,9 @@ Stylesheet[6,58]
 
 ```
 /*!t*/a {
---x: 1px/*!k*/2px;
---y: 3px/*c*/4px;
---z: 5px/*!j*/6px;
+  --x: 1px/*!k*/2px;
+  --y: 3px/*c*/4px;
+  --z: 5px/*!j*/6px;
 }
 ```
 
@@ -35,4 +35,10 @@ Stylesheet[6,58]
 
 ```
 /*!t*/a{--x:1px/*!k*/2px;--y:3px 4px;--z:5px/*!j*/6px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*!t*/a{--x:1px/*!k*/2px;--y:3px/*c*/4px;--z:5px/*!j*/6px}
 ```

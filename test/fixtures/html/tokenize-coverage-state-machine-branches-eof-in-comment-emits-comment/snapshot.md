@@ -7,7 +7,7 @@ text[0,1] error[7,7]:eof-in-comment comment[1,7|5,7|1,5]<!-- end=7
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,7]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -31,4 +31,10 @@ a<!-- x-->
 
 ```
 a
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a<!-- x
 ```

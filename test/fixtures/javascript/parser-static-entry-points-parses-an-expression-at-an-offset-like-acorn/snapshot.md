@@ -28,3 +28,9 @@ let x = a ? b : c;
 ```
 let x=a?b:c;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let x = a ? b : c; // rest
+```

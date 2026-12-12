@@ -29,11 +29,17 @@ Program[0,35] sourceType="module"
 
 ```
 const a = 1;
-({a: a, b: a, [a]: a});
+({ a: a, b: a, [a]: a });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 const a=1;({a:a,b:a,[a]:a});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = 1; ({ a, b: a, [a]: a });
 ```

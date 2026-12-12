@@ -23,11 +23,17 @@ Stylesheet[0,15]
 
 ```
 .a:hover>b {
-x: 1;
+  x: 1;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.a:hover>b{x:1}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .a:hover>b{x:1}

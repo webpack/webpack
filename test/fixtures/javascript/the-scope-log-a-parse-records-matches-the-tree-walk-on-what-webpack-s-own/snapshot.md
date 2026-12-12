@@ -37,7 +37,7 @@ Program[0,49] sourceType="module"
 
 ```
 [a = b] = c;
-({d = e} = f);
+({ d = e } = f);
 for ([g = h] of i) ;
 ```
 
@@ -45,4 +45,10 @@ for ([g = h] of i) ;
 
 ```
 [a=b]=c;({d=e}=f);for([g=h]of i);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+[a = b] = c; ({ d = e } = f); for ([g = h] of i);
 ```

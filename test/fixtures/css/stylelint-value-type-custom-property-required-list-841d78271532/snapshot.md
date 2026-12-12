@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 a {
-opacity: 0.5;
+  opacity: 0.5;
 }
 ```
 
@@ -27,4 +27,10 @@ opacity: 0.5;
 
 ```
 a{opacity:.5}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { opacity: 0.5; }
 ```

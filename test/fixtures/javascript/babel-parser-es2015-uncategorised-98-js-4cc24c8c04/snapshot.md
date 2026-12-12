@@ -25,3 +25,9 @@ import * as crypto from "crypto";
 ```
 import*as crypto from"crypto";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import * as crypto from "crypto"
+```

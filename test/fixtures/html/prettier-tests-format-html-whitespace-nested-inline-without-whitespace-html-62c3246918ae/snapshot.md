@@ -7,7 +7,7 @@ attr[3,7|9,31|8,9|31,32]" attr[33,38|40,56|39,40|56,57]" open[0,58|1,2] text[58,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,780]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -85,5 +85,21 @@ warning[0,58]:expected-doctype-but-got-start-tag
 <a href=/wiki/Help:IPA/English title=Help:IPA/English>/<span style="border-bottom:1px dotted"><span title="/ˌ/: secondary stress follows">ˌ</span><span title="/ɪ/: 'i' in 'kit'">ɪ</span><span title="'l' in 'lie'">l</span><span title="/ə/: 'a' in 'about'">ə</span><span title="/ˈ/: primary stress follows">ˈ</span><span title="'n' in 'nigh'">n</span><span title="/ɔɪ/: 'oi' in 'choice'">ɔɪ</span></span>/</a>
 
 <span class=word><span class=syllable><span class="letter vowel">i</span><span class="letter consonant">p</span></span><span class=syllable><span class="letter consonant onset">s</span><span class="letter vowel">u</span><span class="letter consonant">m</span></span></span>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<a href="/wiki/Help:IPA/English" title="Help:IPA/English">/<span style="border-bottom:1px dotted"><span title="/ˌ/: secondary stress follows">ˌ</span
+><span title="/ɪ/: &#39;i&#39; in &#39;kit&#39;">ɪ</span
+><span title="&#39;l&#39; in &#39;lie&#39;">l</span
+><span title="/ə/: &#39;a&#39; in &#39;about&#39;">ə</span
+><span title="/ˈ/: primary stress follows">ˈ</span
+><span title="&#39;n&#39; in &#39;nigh&#39;">n</span
+><span title="/ɔɪ/: &#39;oi&#39; in &#39;choice&#39;">ɔɪ</span></span>/</a>
+
+<span class="word"><span class="syllable"><span class="letter vowel">i</span><span class="letter consonant">p</span></span
+><span class="syllable"><span class="letter consonant onset">s</span><span class="letter vowel">u</span><span class="letter consonant">m</span></span></span>
 
 ```

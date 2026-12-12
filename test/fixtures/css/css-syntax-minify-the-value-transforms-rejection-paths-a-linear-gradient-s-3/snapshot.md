@@ -25,7 +25,7 @@ Stylesheet[0,59]
 
 ```
 a {
-background: repeating-linear-gradient(to bottom,red,blue);
+  background: repeating-linear-gradient(to bottom,red,blue);
 }
 ```
 
@@ -33,4 +33,10 @@ background: repeating-linear-gradient(to bottom,red,blue);
 
 ```
 a{background:repeating-linear-gradient(red,blue)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:repeating-linear-gradient(to bottom,red,blue)}
 ```

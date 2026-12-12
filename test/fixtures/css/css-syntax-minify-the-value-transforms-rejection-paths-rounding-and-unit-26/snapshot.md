@@ -18,7 +18,7 @@ Stylesheet[0,10]
 
 ```
 a {
-x: 400ms;
+  x: 400ms;
 }
 ```
 
@@ -26,4 +26,10 @@ x: 400ms;
 
 ```
 a{x:.4s}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:400ms}
 ```

@@ -47,9 +47,15 @@ Program[0,99] sourceType="module"
 
 ```
 function g(a) {
-(a, function() {
-h(this);
-})(), x = (a, function() {})(), new (a, function() {})(1), new (a, class {});
+  (
+    a,
+    function() {
+      h(this);
+    }
+  )(),
+  x = (a, function() {})(),
+  new (a, function() {})(1),
+  new (a, class {});
 }
 ```
 
@@ -63,4 +69,10 @@ function g(a){(a,function(){h(this)})(),x=(a,function(){})(),new(a,function(){})
 
 ```
 function g(a){(function(){h(this)})(),x=function(){}(),new function(){}(1),new class{}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(a){(a,function(){h(this)})(),x=(a,function(){})(),new(a,function(){})(1),new(a,class{})}
 ```

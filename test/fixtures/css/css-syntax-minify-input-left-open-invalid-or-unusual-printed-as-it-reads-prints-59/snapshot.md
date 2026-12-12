@@ -28,12 +28,12 @@ warning[30,31]:missing-qualified-rule-block warning[69,70]:missing-qualified-rul
 
 ```
 A {
-border-radius: 1px;
-BORDER-RAD;
-A {
--webkit-border-radius: 1px;
-BORDER-RAD;
-}
+  border-radius: 1px;
+  BORDER-RAD;
+  A {
+    -webkit-border-radius: 1px;
+    BORDER-RAD;
+  }
 }
 ```
 
@@ -47,4 +47,10 @@ A{border-radius:1px;BORDER-RAD;A{-webkit-border-radius:1px;BORDER-RAD}}
 
 ```
 A{border-radius:1px;BORDER-RAD;A{-webkit-border-radius:1px;BORDER-RAD}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+A{border-radius:1px;BORDER-RAD;A{-webkit-border-radius:1px;BORDER-RAD;
 ```

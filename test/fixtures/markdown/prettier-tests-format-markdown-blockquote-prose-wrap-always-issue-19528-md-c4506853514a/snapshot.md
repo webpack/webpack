@@ -8,15 +8,17 @@ enter:block-quote[0,29] enter:block-quote-prefix[0,2] exit:block-quote-prefix[0,
 
 ```
 Root[0,29]
-  children: Blockquote[0,29]
-    children[0]: Paragraph[2,9]
+  children[0]: Blockquote[0,9]
+    children: Paragraph[2,9]
       children[0]: Text[2,6] value="test"
       children[1]: Text[6,8] value=">"
-    children[1]: Paragraph[12,23]
+  children[1]: Blockquote[10,23]
+    children: Paragraph[12,23]
       children[0]: Strong[12,20]
         children: Text[14,18] value="test"
       children[1]: Text[20,22] value=">"
-    children[2]: Paragraph[26,29]
+  children[2]: Blockquote[24,29]
+    children: Paragraph[26,29]
       children: Text[26,28] value=">"
 ```
 
@@ -24,8 +26,19 @@ Root[0,29]
 
 ```
 > test\>
->
+
 > **test**\>
->
+
 > \>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+> test\>
+
+> **test**\>
+
+> \>
+
 ```

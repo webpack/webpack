@@ -39,14 +39,20 @@ Root[0,772]
     children[1]: Html[280,330] value="<img src=\"https://example.test/image?a=1&amp;b=2\">"
     children[2]: Html[330,334] value="</a>"
   children[7]: Paragraph[336,477]
-    children[0]: Text[336,355] value="| Link |\n| --- |\n| "
-    children[1]: Link[355,390] url[363,389]
+    children[0]: Text[336,344] value="| Link |"
+    children[1]: Text[344,345] value="\n"
+    children[2]: Text[345,352] value="| --- |"
+    children[3]: Text[352,353] value="\n"
+    children[4]: Text[353,355] value="| "
+    children[5]: Link[355,390] url[363,389]
       children: Text[356,361] value="table"
-    children[2]: Text[390,395] value=" |\n| "
-    children[3]: InlineCode[395,438] value="[code](https://example.test/ignored-cell)"
-    children[4]: Text[438,443] value=" and "
-    children[5]: Text[443,445] value="["
-    children[6]: Text[445,476] value="escaped](./ignored-escape.md) |"
+    children[6]: Text[390,392] value=" |"
+    children[7]: Text[392,393] value="\n"
+    children[8]: Text[393,395] value="| "
+    children[9]: InlineCode[395,438] value="[code](https://example.test/ignored-cell)"
+    children[10]: Text[438,443] value=" and "
+    children[11]: Text[443,445] value="["
+    children[12]: Text[445,476] value="escaped](./ignored-escape.md) |"
   children[8]: Paragraph[478,524]
     children: InlineCode[478,523] value="[code](https://example.test/ignored-inline)"
   children[9]: Code[525,580] name="md" value="[fenced](https://example.test/ignored-fence)\n" lang[528,530]
@@ -99,4 +105,42 @@ Visit www.example.test/literal.
 ![alt [ignored](./ignored-alt-reference.md)][image]
 
 [image]: ./image.svg
+````
+
+## prints {"mode":"copy"}: code
+
+````
+# Documentation links
+
+[inline](https://example.test/ok) and ![image](./image.svg).
+
+[reference][target] and [target].
+
+[target]: https://example.test/missing "title"
+
+<https://example.test/redirect> and <user@example.test>.
+
+Visit www.example.test/literal.
+
+<a href="./guide.md"><img src="https://example.test/image?a=1&amp;b=2"></a>
+
+| Link |
+| --- |
+| [table](https://example.test/table) |
+| `[code](https://example.test/ignored-cell)` and \[escaped](./ignored-escape.md) |
+
+`[code](https://example.test/ignored-inline)`
+
+```md
+[fenced](https://example.test/ignored-fence)
+```
+
+<!-- <a href="https://example.test/ignored-comment">hidden</a> -->
+
+![alt [ignored](./ignored-alt.md)](./image.svg)
+
+![alt [ignored](./ignored-alt-reference.md)][image]
+
+[image]: ./image.svg
+
 ````

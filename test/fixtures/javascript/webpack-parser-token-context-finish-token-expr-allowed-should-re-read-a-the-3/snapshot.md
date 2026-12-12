@@ -23,10 +23,10 @@ Program[0,40] sourceType="module"
 
 ```
 class A {
-static {
-class B {}
-/=a/g;
-}
+  static {
+    class B {}
+    /=a/g;
+  }
 }
 ```
 
@@ -34,4 +34,10 @@ class B {}
 
 ```
 class A{static{class B{}/=a/g}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static { class B {} /=a/g; } }
 ```

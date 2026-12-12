@@ -22,8 +22,8 @@ Stylesheet[0,57]
 
 ```
 a {
--webkit-border-before: 1px solid;
-border-right-width: 2px;
+  -webkit-border-before: 1px solid;
+  border-right-width: 2px;
 }
 ```
 
@@ -34,6 +34,12 @@ a{-webkit-border-before:1px solid;border-right-width:2px}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{-webkit-border-before:1px solid;border-right-width:2px}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{-webkit-border-before:1px solid;border-right-width:2px}

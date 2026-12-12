@@ -60,19 +60,21 @@ Program[0,223] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-Number.prototype.label = "number";
-function packed() {
-var b = 0;
-b |= 5;
-return b;
-}
-function constant() {
-var value = 7;
-return value;
-}
-console.log(packed().label, constant().label);
-})();
+(
+  function() {
+    Number.prototype.label = "number";
+    function packed() {
+      var b = 0;
+      b |= 5;
+      return b;
+    }
+    function constant() {
+      var value = 7;
+      return value;
+    }
+    console.log(packed().label, constant().label);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -91,4 +93,23 @@ Number.prototype.label="number",console.log(5..label,7..label);
 
 ```
 Number.prototype.label=`number`,console.log(5..label,7..label);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	Number.prototype.label = "number";
+	function packed() {
+		var b = 0;
+		b |= 5;
+		return b;
+	}
+	function constant() {
+		var value = 7;
+		return value;
+	}
+	console.log(packed().label, constant().label);
+})();
+
 ```

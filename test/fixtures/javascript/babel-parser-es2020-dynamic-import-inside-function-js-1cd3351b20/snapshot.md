@@ -24,7 +24,7 @@ Program[0,66] sourceType="module"
 
 ```
 function loadImport(file) {
-return import(`test/${file}.js`);
+  return import(`test/${file}.js`);
 }
 ```
 
@@ -32,4 +32,13 @@ return import(`test/${file}.js`);
 
 ```
 function loadImport(file){return import(`test/${file}.js`)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function loadImport(file) {
+  return import(`test/${file}.js`);
+}
+
 ```

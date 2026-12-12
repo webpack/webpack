@@ -24,7 +24,7 @@ Stylesheet[0,26]
 
 ```
 a {
-height: calc(2 * 2);
+  height: calc(2 * 2);
 }
 ```
 
@@ -32,4 +32,10 @@ height: calc(2 * 2);
 
 ```
 a{height:4}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: calc(2 * 2); }
 ```

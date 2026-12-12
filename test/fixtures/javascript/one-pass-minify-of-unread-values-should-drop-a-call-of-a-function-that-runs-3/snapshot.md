@@ -30,11 +30,14 @@ Program[0,67] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-function t() {}
-return t;
-})(), function(...r) {
-return r;
+(
+  function() {
+    function t() {}
+    return t;
+  }
+)(),
+function(...r) {
+  return r;
 }();
 ```
 
@@ -42,4 +45,10 @@ return r;
 
 ```
 (function(){function t(){}return t})(),function(...r){return r}();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){function t(){}return t})(),(function(...r){return r})()
 ```

@@ -22,7 +22,7 @@ Program[0,29] sourceType="module"
 
 ```
 class A {
-static #a=A.#a;
+  static #a=A.#a;
 }
 ```
 
@@ -30,4 +30,10 @@ static #a=A.#a;
 
 ```
 class A{static#a=A.#a}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static #a = A.#a; }
 ```

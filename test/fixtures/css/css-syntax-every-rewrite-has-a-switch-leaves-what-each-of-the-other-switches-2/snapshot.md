@@ -45,13 +45,13 @@ Stylesheet[0,85]
 
 ```
 @media all and (min-width:100px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }@supports (a:b) and (a:b) {
-c {
-color: red;
-}
+  c {
+    color: red;
+  }
 }
 ```
 
@@ -71,4 +71,10 @@ color: red;
 
 ```
 @media (width>=100px){a{color:red}}@supports(a:b){c{color:red}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all and (min-width:100px){a{color:red}}@supports (a:b) and (a:b){c{color:red}}
 ```

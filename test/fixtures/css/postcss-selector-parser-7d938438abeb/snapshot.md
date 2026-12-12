@@ -28,11 +28,17 @@ Stylesheet[0,55]
 
 ```
 .btn-group>.btn:last-child:not(:first-child) {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+.btn-group>.btn:last-child:not(:first-child){color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 .btn-group>.btn:last-child:not(:first-child){color:red}

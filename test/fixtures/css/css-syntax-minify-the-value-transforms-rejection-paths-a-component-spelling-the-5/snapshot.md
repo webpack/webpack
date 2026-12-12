@@ -20,11 +20,17 @@ Stylesheet[0,30]
 
 ```
 a {
-grid-auto-flow: column dense;
+  grid-auto-flow: column dense;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-auto-flow:column dense}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{grid-auto-flow:column dense}

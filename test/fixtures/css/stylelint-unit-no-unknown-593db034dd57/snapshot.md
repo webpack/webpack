@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-width: YoUr-func(1x);
+  width: YoUr-func(1x);
 }
 ```
 
@@ -28,4 +28,10 @@ width: YoUr-func(1x);
 
 ```
 a{width:your-func(1x)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: YoUr-func(1x); }
 ```

@@ -22,11 +22,17 @@ Stylesheet[0,19]
 
 ```
 a/deep/b {
-color: red;
+  color: red;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a/deep/b{color:red}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a/deep/b{color:red}

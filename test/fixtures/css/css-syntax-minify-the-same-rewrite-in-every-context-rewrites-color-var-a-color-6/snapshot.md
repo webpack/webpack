@@ -32,10 +32,10 @@ Stylesheet[0,65]
 
 ```
 @container card (width>=400px) {
-.a {
-color: var(--a);
-color: var(--b);
-}
+  .a {
+    color: var(--a);
+    color: var(--b);
+  }
 }
 ```
 
@@ -49,4 +49,10 @@ color: var(--b);
 
 ```
 @container card (width>=400px){.a{color:var(--b)}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@container card (width>=400px){.a{color:var(--a);color:var(--b)}}
 ```

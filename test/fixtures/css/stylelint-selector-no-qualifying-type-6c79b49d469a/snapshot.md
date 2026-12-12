@@ -20,6 +20,5 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-[attribute]:is(a) {
-}
+[attribute]:is(a) {}
 ```

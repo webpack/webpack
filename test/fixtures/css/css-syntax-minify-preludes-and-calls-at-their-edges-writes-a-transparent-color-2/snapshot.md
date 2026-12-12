@@ -25,11 +25,17 @@ Stylesheet[0,44]
 
 ```
 a {
--webkit-tap-highlight-color: rgba(0,0,0,0);
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{-webkit-tap-highlight-color:rgba(0,0,0,0)}
+```
+
+## prints {"mode":"copy"}: code
 
 ```
 a{-webkit-tap-highlight-color:rgba(0,0,0,0)}

@@ -13,12 +13,20 @@ Root[0,16]
       children: Paragraph[5,9]
         children: Text[5,8] value="foo"
     children[1]: ListItem[9,16]
-      children: Code[11,16] value="foo\n" indented
+      children: Code[10,16] value="  foo\n" indented
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
 - foo
--     foo
+-       foo
+```
+
+## prints {"mode":"copy"}: code
+
+```
+-    foo
+-		foo
+
 ```

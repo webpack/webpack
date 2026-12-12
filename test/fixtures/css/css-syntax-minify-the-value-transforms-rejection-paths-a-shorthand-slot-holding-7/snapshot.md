@@ -22,7 +22,7 @@ Stylesheet[0,41]
 
 ```
 a {
-background: padding-box border-box none;
+  background: padding-box border-box none;
 }
 ```
 
@@ -30,4 +30,10 @@ background: padding-box border-box none;
 
 ```
 a{background:none}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:padding-box border-box none}
 ```

@@ -20,11 +20,18 @@ Program[0,39] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import.source("foo", {type: "bar"});
+import.source("foo", { type: "bar" });
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 import.source("foo",{type:"bar"});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+import.source("foo", { type: "bar" });
+
 ```

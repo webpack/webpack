@@ -171,53 +171,57 @@ Program[0,953] sourceType="module"
 ```
 var log = [];
 try {
-early();
+  early();
 } catch (error) {
-log.push(error.name);
+  log.push(error.name);
 }
-let first = function() {
-log.push("first");
-};
+let first =
+  function() {
+    log.push("first");
+  };
 function early() {
-first();
+  first();
 }
 early();
 try {
-arrow();
+  arrow();
 } catch (error) {
-log.push(error.name);
+  log.push(error.name);
 }
-const second = () => {
-log.push("second");
-};
+const second =
+  () => {
+    log.push("second");
+  };
 function arrow() {
-second();
+  second();
 }
 arrow();
 function chosen(key) {
-switch (key) {
-case 0:
-let third = function() {
-log.push("third");
-};
-function inCase() {
-third();
-}
-case 1:
-try {
-inCase();
-} catch (error) {
-log.push(error.name);
-}
-}
+  switch (key) {
+    case 0:
+    let third =
+      function() {
+        log.push("third");
+      };
+    function inCase() {
+      third();
+    }
+    case 1:
+    try {
+      inCase();
+    } catch (error) {
+      log.push(error.name);
+    }
+  }
 }
 chosen(1);
 chosen(0);
-const fourth = function() {
-log.push("fourth");
-};
+const fourth =
+  function() {
+    log.push("fourth");
+  };
 function late() {
-fourth();
+  fourth();
 }
 late();
 console.log(log.join());
@@ -245,4 +249,67 @@ var log=[];try{early()}catch(error){log.push(error.name)}let first=function(){lo
 
 ```
 var o=[];try{n()}catch(r){o.push(r.name)}let r=function(){o.push("first")};function n(){r()}n();try{e()}catch(r){o.push(r.name)}let t=()=>{o.push("second")};function e(){t()}e();function c(r){switch(r){case 0:let t=function(){o.push("third")};function n(){t()}case 1:try{n()}catch(e){o.push(e.name)}}}c(1),c(0),o.push("fourth"),console.log(o.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+// A function a `let` or `const` holds, read once in a function declaration,
+// moves there only where that declaration is called after the declarator:
+// called before, the read throws in the dead zone.
+var log = [];
+try {
+	early();
+} catch (error) {
+	log.push(error.name);
+}
+let first = function () {
+	log.push("first");
+};
+function early() {
+	first();
+}
+early();
+try {
+	arrow();
+} catch (error) {
+	log.push(error.name);
+}
+const second = () => {
+	log.push("second");
+};
+function arrow() {
+	second();
+}
+arrow();
+function chosen(key) {
+	switch (key) {
+		case 0:
+			let third = function () {
+				log.push("third");
+			};
+			function inCase() {
+				third();
+			}
+		// falls through
+		case 1:
+			try {
+				inCase();
+			} catch (error) {
+				log.push(error.name);
+			}
+	}
+}
+chosen(1);
+chosen(0);
+// Moved: called only after the declarator.
+const fourth = function () {
+	log.push("fourth");
+};
+function late() {
+	fourth();
+}
+late();
+console.log(log.join());
+
 ```
