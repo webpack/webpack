@@ -438,7 +438,9 @@ for module in &chunk.modules { chunk.add(module); } // E0502
 `Uint32Array` hold `i8`, `u8`, `i16`, `u16`, `i32` and `u32` elements. An index
 is an `i32` and `length` is an `i32`. A value stored has the element's type, or
 is any integer: an 8- or 16-bit array wraps it as JavaScript does, and as
-`store8` and `store16` do.
+`store8` and `store16` do. `fill(value, start, end)` and `set(source, offset)`
+take negative or left-out bounds as JavaScript does, as Rust's `fill` and
+`copy_from_slice` on a slice; a `set` past the end stops the program.
 
 A typed array is owned by the `const` its `new` initializes, as a Rust `Vec`
 is: it is released when that binding's scope ends, on every way out of it. A
@@ -550,7 +552,8 @@ new array or object lent, `["a", "b"].includes(x)`, is Rust's temporary,
 released when the statement ends. A `for…of` over a `T | null` iterates what
 it holds, `null` stopping the program. A top-level constant cast,
 `/** @type {T} */ (Object.freeze({…}))`, takes the cast's type, and an
-optional string parameter takes an `undefined` as if left out.
+optional string parameter takes an `undefined` as if left out. A left-out
+`boolean` parameter is `false`.
 
 A function returning `T | null` of an owned `T` returns `null`, or a
 `cond ? new T() : null`, as Rust's `None` and `Some`. A namespace's function

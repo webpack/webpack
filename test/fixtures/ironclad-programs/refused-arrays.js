@@ -48,7 +48,7 @@ function temporary() {
  */
 function property() {
 	const column = new Int32Array(1);
-	column.fill(1);
+	column.reverse();
 	return 0;
 }
 
