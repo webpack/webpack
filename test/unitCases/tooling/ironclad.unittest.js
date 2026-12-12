@@ -2951,6 +2951,7 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("temporary", [[]]),
 				...callsOf("grouped", [["ab ac b ab"], ["x"]]),
 				...callsOf("groupedInField", [["ab ac b ab"], ["x"]]),
+				...callsOf("pagedIds", [["0 5"], ["9 1 0"], [""]]),
 				...callsOf("zeros", [[0], [-0], [0 / 0], [1.5]]),
 				...callsOf("wide", [[0], [3], [40]]),
 				...callsOf("chunk", [[0], [7], [30]]),
