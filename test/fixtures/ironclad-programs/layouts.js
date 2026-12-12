@@ -186,4 +186,58 @@ function places(given) {
 	return given === 0 ? placed() : placed({ parent: given, before: 0 });
 }
 
-module.exports = { marks, places, tokens };
+class Tree {
+	constructor() {
+		/** @type {Place} */
+		this.shared = { parent: 0, before: 0 };
+	}
+}
+
+// One place every insertion reuses, as the HTML parser's `S._sharedPlace`.
+/** @mut */
+const TREE = new Tree();
+
+/**
+ * @param {i32} parent a parent
+ * @returns {Place} the shared place, lent back as Rust's `&'static mut Place`
+ */
+const sharedAt = (parent) => {
+	const tree = TREE;
+	tree.shared.parent = parent;
+	return tree.shared;
+};
+
+/**
+ * @param {i32} parent a parent
+ * @returns {Place} what `sharedAt` lends back
+ */
+const chosenAt = (parent) => sharedAt(parent);
+
+/**
+ * @param {Place=} place a place, the shared one when left out
+ * @returns {i32} its parent
+ * @borrow place
+ */
+const placedAt = (place) => {
+	const chosen = place || chosenAt(9);
+	return chosen.parent;
+};
+
+/**
+ * @param {i32} given a parent
+ * @returns {i32} what the shared place and a given one read as
+ */
+function shared(given) {
+	const { parent: first } = chosenAt(given);
+	const lent = chosenAt(given + 1);
+	const second = lent.parent;
+	return (
+		first +
+		second * 10 +
+		placedAt() * 100 +
+		placedAt({ parent: 4, before: 0 }) * 1000 +
+		parentOf(chosenAt(5)) * 10000
+	);
+}
+
+module.exports = { marks, places, shared, tokens };

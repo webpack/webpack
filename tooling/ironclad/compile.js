@@ -2907,6 +2907,139 @@ const compile = async (
 				}
 			};
 
+			// Each file's functions returning only a static's field, by their map of functions.
+			/** @type {WeakMap<Map<string, number>, Set<string>>} */
+			const staticReturnersByFile = new WeakMap();
+
+			/**
+			 * A function whose every `return` gives a static's field, `S.place`, or what
+			 * such a function returns, lends it back as Rust's `&'static mut T`.
+			 * @param {JavascriptPath} site the path
+			 * @param {Map<string, number>} functions every function the file declares
+			 * @returns {Set<string>} the names of those that do
+			 */
+			const staticReturnersOf = (site, functions) => {
+				const known = staticReturnersByFile.get(functions);
+				if (known !== undefined) return known;
+				/** @type {Set<string>} */
+				const found = new Set();
+				staticReturnersByFile.set(functions, found);
+				/**
+				 * @param {number} node a node
+				 * @param {number[]} returned where each `return` it holds gives a value, outside nested functions
+				 * @param {Set<string>} aliases each `const x = S` naming a static
+				 * @param {Set<string>} shadowed each other name it declares, which no static is
+				 * @returns {boolean} whether every `return` gives one
+				 */
+				const collect = (node, returned, aliases, shadowed) => {
+					for (const child of site.children(node)) {
+						const type = site.type(child);
+						if (type === NodeType.ReturnStatement) {
+							const argument = site.field(0, Field.argument, child);
+							if (argument === 0) return false;
+							returned.push(argument);
+							continue;
+						}
+						if (
+							type === NodeType.FunctionDeclaration ||
+							type === NodeType.FunctionExpression ||
+							type === NodeType.ArrowFunctionExpression
+						) {
+							continue;
+						}
+						if (type === NodeType.VariableDeclarator) {
+							const id = site.field(0, Field.id, child);
+							const init = site.field(0, Field.init, child);
+							if (
+								site.type(id) === NodeType.Identifier &&
+								init !== 0 &&
+								site.type(init) === NodeType.Identifier &&
+								globals.has(site.name(init))
+							) {
+								aliases.add(site.name(id));
+							} else if (site.type(id) === NodeType.Identifier) {
+								shadowed.add(site.name(id));
+							}
+						}
+						if (!collect(child, returned, aliases, shadowed)) return false;
+					}
+					return true;
+				};
+				/** @type {Map<string, { returned: number[], aliases: Set<string>, shadowed: Set<string> }>} */
+				const candidates = new Map();
+				for (const [name, fn] of functions) {
+					const body = site.field(0, Field.body, fn);
+					/** @type {number[]} */
+					const returned = [];
+					// An arrow's expression body is what it returns.
+					if (site.type(body) !== NodeType.BlockStatement) returned.push(body);
+					/** @type {Set<string>} */
+					const aliases = new Set();
+					/** @type {Set<string>} */
+					const shadowed = new Set();
+					for (let i = 0; i < site.fieldCount(Field.params, fn); i++) {
+						const parameter = site.field(i, Field.params, fn);
+						if (site.type(parameter) === NodeType.Identifier) {
+							shadowed.add(site.name(parameter));
+						}
+					}
+					if (
+						(returned.length > 0 ||
+							collect(body, returned, aliases, shadowed)) &&
+						returned.length > 0
+					) {
+						candidates.set(name, { returned, aliases, shadowed });
+					}
+				}
+				/**
+				 * @param {number} node a returned value
+				 * @param {Set<string>} aliases the function's names for statics
+				 * @param {Set<string>} shadowed the function's other names
+				 * @returns {boolean} whether it is a static's field, or what a function found returns
+				 */
+				const isStaticField = (node, aliases, shadowed) => {
+					if (site.type(node) === NodeType.CallExpression) {
+						const callee = site.field(0, Field.callee, node);
+						return (
+							site.type(callee) === NodeType.Identifier &&
+							found.has(site.name(callee))
+						);
+					}
+					if (
+						site.type(node) !== NodeType.MemberExpression ||
+						site.flag(Flag.computed, node)
+					) {
+						return false;
+					}
+					let root = site.field(0, Field.object, node);
+					while (
+						site.type(root) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, root)
+					) {
+						root = site.field(0, Field.object, root);
+					}
+					return (
+						site.type(root) === NodeType.Identifier &&
+						(aliases.has(site.name(root)) ||
+							(globals.has(site.name(root)) && !shadowed.has(site.name(root))))
+					);
+				};
+				// Until nothing changes: a function returning another's call follows it.
+				for (let changed = true; changed;) {
+					changed = false;
+					for (const [name, { returned, aliases, shadowed }] of candidates) {
+						if (
+							!found.has(name) &&
+							returned.every((node) => isStaticField(node, aliases, shadowed))
+						) {
+							found.add(name);
+							changed = true;
+						}
+					}
+				}
+				return found;
+			};
+
 			/**
 			 * @param {JavascriptPath} site the path
 			 * @param {number} fn a function declaration, or a method's function
@@ -3007,6 +3140,17 @@ const compile = async (
 					});
 					parameterTypes.push(wasmType(type, binaryen));
 				}
+				const staticReturners = staticReturnersOf(site, functions);
+				const lendsStatic = staticReturners.has(name);
+				/**
+				 * @param {number} node an expression
+				 * @returns {boolean} whether it calls a function lending a static's field back
+				 */
+				const isStaticCall = (node) =>
+					site.type(node) === NodeType.CallExpression &&
+					site.type(site.field(0, Field.callee, node)) ===
+						NodeType.Identifier &&
+					staticReturners.has(site.name(site.field(0, Field.callee, node)));
 				const returns = signature.returns;
 				if (returns === null) {
 					throw new Refusal(
@@ -4010,8 +4154,13 @@ const compile = async (
 						}
 						case NodeType.CallExpression: {
 							const result = lowerCall(node);
-							// `map.get(key)` lends the map's value; any other call makes one.
-							if (isOwned(result.type) && tableReceiver(node) === node) {
+							// `map.get(key)` lends the map's value, as a function returning a
+							// static's field lends it; any other call makes one.
+							if (
+								isOwned(result.type) &&
+								tableReceiver(node) === node &&
+								!isStaticCall(node)
+							) {
 								throw new Refusal(
 									"a call's new array or object needs a `const` to own it",
 									site.start(node)
@@ -7725,6 +7874,7 @@ const compile = async (
 						site.type(node) === NodeType.MemberExpression
 							? site.field(0, Field.object, node)
 							: tableReceiver(node);
+					if (isStaticCall(node)) return staticValue(node, type);
 					const binding = bindingOf(holder);
 					// A new array or object lent, `[…].includes(x)`, or one a function
 					// returns: Rust's temporary, released when the statement ends.
@@ -8373,10 +8523,21 @@ const compile = async (
 				};
 
 				/**
+				 * @param {number} node a static's field, or a call lending one back
+				 * @param {string} type its type
+				 * @returns {ExpressionRef} its address, lent with no loan, as Rust leaves a `static mut` unchecked
+				 */
+				const staticValue = (node, type) =>
+					isStaticCall(node)
+						? lowerCall(node).expression
+						: lendValue(node, type, "borrowMut", []);
+
+				/**
 				 * @param {number} node one side of `?:`
 				 * @returns {boolean} whether it lends what it reads: a module instance, a borrow, or a field
 				 */
 				const isLendable = (node) => {
+					if (isStaticCall(node)) return true;
 					if (site.type(node) === NodeType.MemberExpression) {
 						return !site.flag(Flag.computed, node);
 					}
@@ -9080,6 +9241,153 @@ const compile = async (
 				};
 
 				/**
+				 * `const [a, b] = f()` or `const { a, b: c } = record`: Rust's
+				 * `let (a, b) = f();` or `let R { a, b: c, .. } = &record;`. What is taken
+				 * apart is held once, owned when new, else lent; each name binds a field
+				 * or an item, an owned one lent, a string with a reference of its own.
+				 * @param {number} pattern an array or object pattern
+				 * @param {number} init what it takes apart
+				 * @param {number} declared where the declaration ends, after which its names are used
+				 * @param {boolean} isLet whether it is a `let`
+				 */
+				const lowerPattern = (pattern, init, declared, isLet) => {
+					const written = facts.types.get(rangeKey(site, init));
+					const type = typeof written === "string" ? written : "";
+					const shape = layouts.get(type);
+					const listed = listElement(type);
+					if (shape === undefined && listed === null) {
+						throw new Refusal(
+							"a pattern takes apart a record, a tuple or an array",
+							site.start(init)
+						);
+					}
+					/** @type {[number, string][]} */
+					const names = [];
+					if (site.type(pattern) === NodeType.ArrayPattern) {
+						const count = site.fieldCount(Field.elements, pattern);
+						for (let i = 0; i < count; i++) {
+							const name = site.field(i, Field.elements, pattern);
+							// A hole, as in `[, b]`, binds nothing.
+							if (name === 0) continue;
+							if (site.type(name) !== NodeType.Identifier) {
+								throw notSupported(name);
+							}
+							names.push([name, String(i)]);
+						}
+					} else {
+						const count = site.fieldCount(Field.properties, pattern);
+						for (let i = 0; i < count; i++) {
+							const property = site.field(i, Field.properties, pattern);
+							const name =
+								site.type(property) === NodeType.Property
+									? site.field(0, Field.value, property)
+									: 0;
+							if (
+								name === 0 ||
+								site.flag(Flag.computed, property) ||
+								site.type(name) !== NodeType.Identifier
+							) {
+								throw notSupported(property);
+							}
+							names.push([name, site.name(site.field(0, Field.key, property))]);
+						}
+					}
+					const lent = names.some(([name]) =>
+						facts.lentMutably.has(rangeKey(site, name))
+					)
+						? "borrowMut"
+						: "borrow";
+					const holder = addLocal(binaryen.i32);
+					const fresh =
+						site.type(init) === NodeType.ArrayExpression ||
+						site.type(init) === NodeType.ObjectExpression ||
+						site.type(init) === NodeType.NewExpression ||
+						(site.type(init) === NodeType.CallExpression &&
+							tableReceiver(init) === init &&
+							!isStaticCall(init));
+					if (fresh) {
+						current.code.push(module.local.set(holder, ownedValue(init, type)));
+						declare(
+							scopes[scopes.length - 1],
+							`#pattern ${site.start(pattern)}`,
+							{
+								index: holder,
+								type,
+								global: null,
+								owned: true,
+								mode: "value",
+								mutable: false,
+								name: "",
+								start: site.start(pattern)
+							}
+						);
+					} else {
+						current.code.push(
+							module.local.set(holder, lendValue(init, type, lent, []))
+						);
+						const place = placeName(init);
+						for (const [name] of place === null ? [] : names) {
+							loans.push({
+								place: /** @type {string} */ (place),
+								lentAt: (at) => usedAfter(site.name(name), declared, at)
+							});
+						}
+					}
+					for (const [name, key] of names) {
+						const bound = facts.types.get(rangeKey(site, name));
+						const field =
+							shape === undefined ? undefined : shape.fields.get(key);
+						if (
+							bound === undefined ||
+							bound === null ||
+							(shape !== undefined && field === undefined)
+						) {
+							throw new Refusal(
+								"a variable needs a number type and an initial value",
+								site.start(name)
+							);
+						}
+						const address =
+							field === undefined
+								? module.call(
+										`${ARRAYS_PREFIX}arraySlot`,
+										[
+											module.local.get(holder, binaryen.i32),
+											module.i32.const(Number(key))
+										],
+										binaryen.i32
+									)
+								: module.i32.add(
+										module.local.get(holder, binaryen.i32),
+										module.i32.const(field.offset)
+									);
+						const wasm = wasmType(bound, binaryen);
+						const local = addLocal(wasm);
+						current.code.push(module.local.set(local, loadAt(bound, address)));
+						if (isText(bound)) {
+							current.code.push(
+								module.if(
+									module.local.get(local, wasm),
+									stringCall("stringRetain", [module.local.get(local, wasm)])
+								)
+							);
+						}
+						const owned = isOwned(bound);
+						declare(scopes[scopes.length - 1], site.name(name), {
+							index: local,
+							type: bound,
+							global: null,
+							owned: isText(bound),
+							mode: owned ? lent : "value",
+							mutable: owned ? lent === "borrowMut" : isLet,
+							name: site.name(name),
+							start: site.start(name)
+						});
+					}
+					flushTemps();
+				};
+
+				/**
 				 * @param {number} node what an owning binding is initialized with, or a function returns
 				 * @param {string} type a typed array or class
 				 * @returns {ExpressionRef} a new array or instance, or one a call moves out
@@ -9431,6 +9739,12 @@ const compile = async (
 					}
 					const sized = arrayOfLength(node, type);
 					if (sized !== null) return sized;
+					if (isStaticCall(node)) {
+						throw new Refusal(
+							"error[E0507]: cannot move out of a static's field, which its function lends back",
+							site.start(node)
+						);
+					}
 					if (site.type(node) === NodeType.CallExpression) {
 						const result = lowerCall(node);
 						if (result.type === type || result.type === optionalBase(type)) {
@@ -11206,7 +11520,10 @@ const compile = async (
 						argument !== 0 &&
 						site.type(argument) === NodeType.ThisExpression &&
 						signature.lendsThis === true;
+					// A static's field lent back, as Rust's `&'static mut T`: nothing moves.
+					const lendsField = argument !== 0 && lendsStatic;
 					const moved =
+						!lendsField &&
 						argument !== 0 &&
 						isOwned(returns) &&
 						site.type(argument) === NodeType.Identifier
@@ -11234,13 +11551,15 @@ const compile = async (
 							? null
 							: lendsBack
 								? module.local.get(0, binaryen.i32)
-								: moved !== null
-									? module.local.get(moved.index, binaryen.i32)
-									: isOwned(returns)
-										? ownedValue(argument, returns)
-										: isText(returns)
-											? ownedString(argument, returns)
-											: valueAs(argument, returns);
+								: lendsField
+									? staticValue(argument, returns)
+									: moved !== null
+										? module.local.get(moved.index, binaryen.i32)
+										: isOwned(returns)
+											? ownedValue(argument, returns)
+											: isText(returns)
+												? ownedString(argument, returns)
+												: valueAs(argument, returns);
 					if (
 						value !== null &&
 						(ownsAny(0) ||
@@ -11295,6 +11614,19 @@ const compile = async (
 								}
 								const id = site.field(0, Field.id, declarator);
 								const init = site.field(0, Field.init, declarator);
+								if (
+									init !== 0 &&
+									(site.type(id) === NodeType.ObjectPattern ||
+										site.type(id) === NodeType.ArrayPattern)
+								) {
+									lowerPattern(
+										id,
+										init,
+										site.end(declarator),
+										site.textOf(Part.kind, node) === "let"
+									);
+									continue;
+								}
 								if (site.type(id) !== NodeType.Identifier) {
 									throw notSupported(id);
 								}
@@ -11357,6 +11689,24 @@ const compile = async (
 								const lent = facts.lentMutably.has(rangeKey(site, id))
 									? "borrowMut"
 									: "borrow";
+								if (owned && isStaticCall(init)) {
+									const local = addLocal(binaryen.i32);
+									current.code.push(
+										module.local.set(local, staticValue(init, type))
+									);
+									declare(scopes[scopes.length - 1], site.name(id), {
+										index: local,
+										type,
+										global: null,
+										owned: false,
+										mode: "borrowMut",
+										mutable: true,
+										raw: true,
+										name: site.name(id),
+										start: site.start(id)
+									});
+									continue;
+								}
 								if (owned && field) {
 									const local = addLocal(binaryen.i32);
 									current.code.push(
@@ -11379,24 +11729,40 @@ const compile = async (
 									});
 									continue;
 								}
-								// `c ? A : x.f`, each side lent: Rust's `if c { &A } else { &x.f }`.
+								// `c ? A : x.f`, each side lent: Rust's `if c { &A } else { &x.f }`;
+								// `a || f()` the same, `a` tested.
+								const choice =
+									site.type(init) === NodeType.ConditionalExpression
+										? [
+												site.field(0, Field.test, init),
+												site.field(0, Field.consequent, init),
+												site.field(0, Field.alternate, init)
+											]
+										: site.type(init) === NodeType.LogicalExpression &&
+											  site.textOf(Part.operator, init) === "||"
+											? [
+													site.field(0, Field.left, init),
+													site.field(0, Field.left, init),
+													site.field(0, Field.right, init)
+												]
+											: null;
 								if (
 									owned &&
-									site.type(init) === NodeType.ConditionalExpression &&
-									[Field.consequent, Field.alternate].every((side) =>
-										isLendable(site.field(0, side, init))
-									)
+									choice !== null &&
+									isLendable(choice[1]) &&
+									isLendable(choice[2])
 								) {
 									const local = addLocal(binaryen.i32);
 									const declared = site.end(declarator);
 									/** @type {ExpressionRef[]} */
 									const sides = [];
-									for (const side of [Field.consequent, Field.alternate]) {
-										const branch = site.field(0, side, init);
+									for (const branch of choice.slice(1)) {
 										sides.push(
-											site.type(branch) === NodeType.MemberExpression
-												? lendValue(branch, type, "borrow", [])
-												: valueAs(branch, type)
+											isStaticCall(branch)
+												? staticValue(branch, type)
+												: site.type(branch) === NodeType.MemberExpression
+													? lendValue(branch, type, "borrow", [])
+													: valueAs(branch, type)
 										);
 										const place = placeName(branch);
 										if (place !== null) {
@@ -11409,11 +11775,7 @@ const compile = async (
 									current.code.push(
 										module.local.set(
 											local,
-											module.if(
-												truthOf(site.field(0, Field.test, init)),
-												sides[0],
-												sides[1]
-											)
+											module.if(truthOf(choice[0]), sides[0], sides[1])
 										)
 									);
 									declare(scopes[scopes.length - 1], site.name(id), {

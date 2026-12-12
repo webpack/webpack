@@ -571,6 +571,15 @@ A record that is `null` goes where `T | null | undefined` is taken, and a
 function's returned record lent to a call is a temporary, released when the
 statement ends.
 
+`const [a, b] = f()` and `const { a, b: c } = record` are Rust's
+`let (a, b) = f();` and `let R { a, b: c, .. } = &record;`: a new value is
+held until the scope ends, another is lent, and each name binds a field or an
+item, an owned one lent (mutably under `@bm`), a string with a reference of
+its own. Defaults, rest elements and nested patterns are refused. A function
+whose every `return` gives a static's field, `S.place`, or what such a
+function returns, lends it back as Rust's `&'static mut T`: its result is
+borrowed unchecked, never moved.
+
 A field typed `T | undefined`, for an owned `T`, is Rust's `Option<Box<T>>`: a
 pointer that is null for `undefined`. `=== undefined` and `!== undefined` test
 it; writing `undefined` releases what it held. Using it as its `T`, as
