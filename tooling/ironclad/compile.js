@@ -8226,6 +8226,25 @@ const compile = async (
 				 * @returns {ExpressionRef} a new array or instance, or one a call moves out
 				 */
 				const ownedValue = (node, type) => {
+					// `T | null` of something owned is Rust's `Option<Box<T>>`: a pointer,
+					// null for `None`, the same one as a `T` for `Some`.
+					const held = optionalBase(type);
+					if (held !== null && isUndefined(node)) return module.i32.const(0);
+					if (
+						held !== null &&
+						(site.type(node) === NodeType.ObjectExpression ||
+							site.type(node) === NodeType.ArrayExpression ||
+							site.type(node) === NodeType.NewExpression)
+					) {
+						return ownedValue(node, held);
+					}
+					if (site.type(node) === NodeType.ConditionalExpression) {
+						return module.if(
+							truthOf(site.field(0, Field.test, node)),
+							ownedValue(site.field(0, Field.consequent, node), type),
+							ownedValue(site.field(0, Field.alternate, node), type)
+						);
+					}
 					if (site.type(node) === NodeType.Identifier) {
 						return moveValue(node, []);
 					}

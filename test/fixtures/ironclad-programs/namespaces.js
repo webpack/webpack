@@ -10,6 +10,25 @@ const steps = {};
 
 steps.double = (value) => value * 2;
 
+/** @typedef {{ size: i32 }} Sized */
+
+/** @type {Record<string, (sized: Sized) => i32>} */
+const measures = {};
+
+// Typed by the namespace alone, it borrows what it is given.
+measures.size = (sized) => sized.size;
+
+/** @typedef {{ name: string }} Named */
+
+/**
+ * @param {i32} n a number
+ * @returns {Named | null} a record for a positive number, else none
+ */
+function named(n) {
+	if (n === 0) return null;
+	return n > 0 ? { name: `n${n}` } : null;
+}
+
 /**
  * @param {i32} value a value
  * @returns {i32} it doubled, plus one
@@ -28,7 +47,16 @@ function run(n) {
 	const memo = new Map();
 	memo.set("a", { text: "x", cost: n });
 	const found = memo.get("a");
-	return steps.next(n) + (found === undefined ? 0 : found.cost + found.text.length);
+	/** @type {Sized} */
+	const sized = { size: n };
+	const made = named(n);
+	return (
+		steps.next(n) +
+		(found === undefined ? 0 : found.cost + found.text.length) +
+		measures.size(sized) +
+		measures.size(sized) +
+		(made === null ? 100 : made.name.length)
+	);
 }
 
 module.exports = { run };

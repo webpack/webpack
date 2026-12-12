@@ -1768,6 +1768,12 @@ const checkNumbers = (code, filename, facts) => {
 						written === "" ? `/** @type {${found.type}} */` : written,
 						null
 					);
+					// Typed by its namespace's `F` alone, it borrows what it is given,
+					// as a callback written in place does: Rust's `fn(&T)`.
+					const signature = signatures.get(found.name);
+					if (written === "" && signature !== undefined) {
+						signature.modes = signature.modes.map(() => "borrow");
+					}
 				}
 			})
 			.process(code, { sourceType: "script" });
