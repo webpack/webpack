@@ -185,6 +185,36 @@ describe("compileBooleanMatcher", () => {
 		expect(num("chunkId")).toBe("42 == chunkId");
 	});
 
+	it("should compare as strings where another item reads as the same number", () => {
+		/**
+		 * Runs a matcher's code against a chunk id, which is a number for numeric ids.
+		 * @param {string} code the matcher's code
+		 * @param {string | number} value the chunk id
+		 * @returns {boolean} whether the matcher matches it
+		 */
+		const evaluate = (code, value) =>
+			/** @type {(chunkId: string | number) => boolean} */ (
+				new Function("chunkId", `return ${code}`)
+			)(value);
+
+		const positive = compileBooleanMatcher.fromLists(["0"], ["00"]);
+		expect(positive("chunkId")).toBe('"0" == chunkId + ""');
+		expect(evaluate(positive("chunkId"), 0)).toBe(true);
+		expect(evaluate(positive("chunkId"), "00")).toBe(false);
+
+		const exponent = compileBooleanMatcher.fromLists(["1e1"], ["10"]);
+		expect(evaluate(exponent("chunkId"), "1e1")).toBe(true);
+		expect(evaluate(exponent("chunkId"), 10)).toBe(false);
+
+		const negative = compileBooleanMatcher.fromLists(["00", "1"], ["0"]);
+		expect(negative("chunkId")).toBe('"0" != chunkId + ""');
+		expect(evaluate(negative("chunkId"), "00")).toBe(true);
+		expect(evaluate(negative("chunkId"), 0)).toBe(false);
+
+		const unrelated = compileBooleanMatcher.fromLists(["0"], ["1"]);
+		expect(unrelated("chunkId")).toBe("0 == chunkId");
+	});
+
 	it("should escape line terminators in regular expressions", () => {
 		const positive = compileBooleanMatcher({
 			"a\nb": true,
