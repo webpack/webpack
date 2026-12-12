@@ -33,6 +33,11 @@ module.exports = {
 			test: /vendors\.js$/
 		}),
 		new webpack.BannerPlugin({
+			banner: "Match each filename",
+			test: /\.js$/g,
+			include: /(?:bundle0|vendors)\.js$/y
+		}),
+		new webpack.BannerPlugin({
 			banner: "Match glob",
 			test: { glob: ["*.js", "!bundle0.js"] }
 		}),
