@@ -30,7 +30,22 @@ Program[0,84] sourceType="module"
         arguments: Literal[77,80] value="a" raw="\"a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function wrap(value) {
+  return { value: value };
+}
+console.log(wrap(1), wrap("a"));
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function wrap(value){return{value:value}}console.log(wrap(1),wrap("a"));
+```
+
+## prints {"mode":"minify","compress":{},"ecma":5,"mangle":false}: code
 
 ```
 function wrap(value){return{value:value}}console.log(wrap(1),wrap("a"));
@@ -40,19 +55,4 @@ function wrap(value){return{value:value}}console.log(wrap(1),wrap("a"));
 
 ```
 function wrap(value){return{value}}console.log(wrap(1),wrap(`a`));
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-function wrap(value) {
-return {value: value};
-}
-console.log(wrap(1), wrap("a"));
-```
-
-## prints {"mode":"minify","compress":{},"ecma":5,"mangle":false}: code
-
-```
-function wrap(value){return{value:value}}console.log(wrap(1),wrap("a"));
 ```

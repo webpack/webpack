@@ -26,19 +26,21 @@ Program[0,82] sourceType="module"
                 callee: Identifier[65,71] name="mapped"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(
+  () => {
+    function mapped() {
+      return "mapped";
+    }
+    console.log(mapped());
+  }
+)();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 (()=>{function mapped(){return"mapped"}console.log(mapped())})();
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-(() => {
-function mapped() {
-return "mapped";
-}
-console.log(mapped());
-})();
 ```

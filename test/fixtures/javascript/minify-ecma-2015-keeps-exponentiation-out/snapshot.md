@@ -37,6 +37,16 @@ Program[0,107] sourceType="module"
           argument: Literal[102,103] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function square(value) {
+  value = Math.pow(value, 2);
+  return value;
+}
+console.log(square(3), square(-2));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -53,14 +63,4 @@ function square(value){return Math.pow(value,2)}console.log(square(3),square(-2)
 
 ```
 function square(value){return value**2}console.log(square(3),square(-2));
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-function square(value) {
-value = Math.pow(value, 2);
-return value;
-}
-console.log(square(3), square(-2));
 ```

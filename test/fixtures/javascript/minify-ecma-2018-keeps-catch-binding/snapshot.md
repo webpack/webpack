@@ -43,6 +43,30 @@ Program[0,190] sourceType="module"
               argument: Literal[179,183] value="ok" raw="\"ok\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function attempt(run) {
+  try {
+    return run();
+  } catch (error) {
+    return "failed";
+  }
+}
+console.log(
+  attempt(
+    function() {
+      throw new Error("x");
+    }
+  ),
+  attempt(
+    function() {
+      return "ok";
+    }
+  )
+);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -59,21 +83,4 @@ function attempt(run){try{return run()}catch(error){return`failed`}}console.log(
 
 ```
 function attempt(run){try{return run()}catch{return`failed`}}console.log(attempt(function(){throw Error(`x`)}),attempt(function(){return`ok`}));
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-function attempt(run) {
-try {
-return run();
-} catch (error) {
-return "failed";
-}
-}
-console.log(attempt(function() {
-throw new Error("x");
-}), attempt(function() {
-return "ok";
-}));
 ```

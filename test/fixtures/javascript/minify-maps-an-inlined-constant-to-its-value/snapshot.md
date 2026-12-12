@@ -28,18 +28,18 @@ Program[0,62] sourceType="module"
       arguments: Identifier[52,59] name="exports"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-function m(e){const X="module";e.d(X)}m(exports);
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 function m(e) {
-const X = "module";
-e.d(X);
+  const X = "module";
+  e.d(X);
 }
 m(exports);
+```
+
+## prints {"mode":"minify"}: code
+
+```
+function m(e){const X="module";e.d(X)}m(exports);
 ```

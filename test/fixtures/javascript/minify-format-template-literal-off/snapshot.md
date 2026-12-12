@@ -60,6 +60,19 @@ Program[0,292] sourceType="module"
       arguments[4]: Identifier[282,289] name="written"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function missing(request) {
+  return "Cannot find module '" + request + "'";
+}
+const plain = "plain";
+const joined = "prefix-".concat(Math.random() < 2);
+const lines = "a\nb\nc\nd\ne\nf\ng\nh\ni\nj";
+const written = `kept ${plain}`;
+console.log(missing("./x"), plain, joined, lines, written);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -76,17 +89,4 @@ function missing(request){return`Cannot find module '`+request+`'`}const plain=`
 
 ```
 function missing(request){return"Cannot find module '"+request+"'"}const plain="plain",joined="prefix-".concat(Math.random()<2),lines="a\nb\nc\nd\ne\nf\ng\nh\ni\nj",written="kept plain";console.log(missing("./x"),plain,joined,lines,written);
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-function missing(request) {
-return "Cannot find module '" + request + "'";
-}
-const plain = "plain";
-const joined = "prefix-".concat(Math.random() < 2);
-const lines = "a\nb\nc\nd\ne\nf\ng\nh\ni\nj";
-const written = `kept ${plain}`;
-console.log(missing("./x"), plain, joined, lines, written);
 ```

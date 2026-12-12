@@ -68,6 +68,26 @@ Program[0,247] sourceType="module"
         arguments: Literal[239,243] raw="null"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function read(object) {
+  return object != null ? object.value : undefined;
+}
+function call(object) {
+  if (object != null) object.run();
+}
+call(
+  {
+    run: function() {
+      console.log("ran");
+    }
+  }
+);
+call(null);
+console.log(read({ value: 1 }), read(null));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -84,20 +104,4 @@ function read(object){return object!=null?object.value:void 0}function call(obje
 
 ```
 function read(object){return object?.value}function call(object){object?.run()}call({run:function(){console.log(`ran`)}}),call(null),console.log(read({value:1}),read(null));
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-function read(object) {
-return object != null ? object.value : undefined;
-}
-function call(object) {
-if (object != null) object.run();
-}
-call({run: function() {
-console.log("ran");
-}});
-call(null);
-console.log(read({value: 1}), read(null));
 ```
