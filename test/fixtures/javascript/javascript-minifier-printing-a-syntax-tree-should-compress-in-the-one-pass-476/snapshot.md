@@ -92,7 +92,7 @@ for(;;){if(b){x();continue}y()}function f(a){if(a){x();return}y()}function g(a){
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"format":{"comments":"all"}}: code
 
 ```
-for(;;)b?x():y();function f(n){if(n){x();return}/*c*/y()}function g(n){if(n)x();else if(n)x()}
+for(;;)b?x():y();function f(n){if(n){x();return}/*c*/y()}function g(n){if(n)x();else n&&x()}
 ```
 
 ## prints {"mode":"copy"}: code

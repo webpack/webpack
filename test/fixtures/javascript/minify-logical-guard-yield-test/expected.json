@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ")if(b===2)if(a===2)foo();b()}",
+		"contains": "if(!(yield 1))e.push(\"ran\")}();e.push(r.next().value),r.next(0);",
 		"presets": [
 			"default"
 		],

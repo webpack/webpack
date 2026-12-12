@@ -54,7 +54,7 @@ if(a){if(c)switch(b){case 2:switch(a){case 2:foo()}}b()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-if(a){if(c)if(b===2)if(a===2)foo();b()}
+if(a)c&&b===2&&a===2&&foo(),b();
 ```
 
 ## prints {"mode":"copy"}: code

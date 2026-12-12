@@ -133,7 +133,7 @@ function f(){var x;(x=o.m)()}function g(){var x;(x=eval)("1")}function h(){var x
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){(0,o.m)()}function g(){(0,eval)("1")}function h(){var n;return typeof(n=y)}function k(){m(n())}if(a)do{if(b)x()}while(0);else y();function p(n,f){if(f&&q(n))r(),s()}
+function f(){(0,o.m)()}function g(){(0,eval)("1")}function h(){var n;return typeof(n=y)}function k(){m(n())}if(a)b&&x();else y();function p(n,f){if(f&&q(n))r(),s()}
 ```
 
 ## prints {"mode":"copy"}: code

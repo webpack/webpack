@@ -116,7 +116,7 @@ v=!(a||!0);v=!(a&&!1);if(!!a||!!b)throw 0;x=a||!0;if(a&&(b?!0:c))d();if(a&&(x&&!
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-v=!(a||1),v=!(a&&0);if(a||b)throw 0;x=a||!0;if(a&&(b||c))d();if(a&&x)f();x=a??!0;if(a??!!b)g();h();
+v=!(a||1),v=!(a&&0);if(a||b)throw 0;x=a||!0,a&&(b||c)&&d(),a&&x&&f(),x=a??!0;if(a??!!b)g();h();
 ```
 
 ## prints {"mode":"copy"}: code

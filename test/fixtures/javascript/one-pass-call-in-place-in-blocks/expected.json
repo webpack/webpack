@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "{console.log(\"labeled\");if(e)console.log(\"flag\")}e||console.log(\"not b",
+		"contains": ";e||console.log(\"not broken\")}r(!0),r(!1),function(){function e(",
 		"presets": [
 			"default"
 		],
