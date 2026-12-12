@@ -30427,6 +30427,27 @@ type OutputNormalizedWithDefaults = OutputNormalized & {
 };
 
 /**
+ * The scope log a module's build parse wrote, packed to keep on the module, so
+ * concatenation reads its generated code's scopes without parsing it again.
+ */
+declare interface PackedScopeLog {
+	/**
+	 * 32-bit integers: the event, scope and shorthand counts, each event's info, start and end, each scope's kind, block start, from, to, flags and parameter boundary, then each shorthand's start
+	 */
+	data: Buffer;
+
+	/**
+	 * each scope kind: its type and the type of the node opening it, joined by a space
+	 */
+	kinds: string[];
+
+	/**
+	 * event index and name pairs for the names their source text spells otherwise, as an escape does
+	 */
+	names?: (string | number)[];
+}
+
+/**
  * Defines the parameterized comparator type used by this module.
  */
 declare interface ParameterizedComparator<TArg extends object, T> {
@@ -35716,6 +35737,17 @@ declare class ScopeLog {
 	read(start: number, end: number, name: string): void;
 
 	/**
+	 * Logs a name a `var`, `let` or `const` declares, as the parse logs one.
+	 */
+	declare(
+		start: number,
+		end: number,
+		name: string,
+		hoisted: boolean,
+		reads: number
+	): void;
+
+	/**
 	 * Counts one more read of each name declared from `from` to `to`, as an
 	 * initializer or a loop head writes them.
 	 */
@@ -35729,6 +35761,7 @@ declare class ScopeLog {
 		flags: number,
 		paramBoundary: number
 	): void;
+	static declares(info: number): boolean;
 }
 declare interface ScopeLogData {
 	/**
@@ -41639,6 +41672,11 @@ declare namespace exports {
 		 * what a TypeScript module's parse skipped, as the syntax parser's `typeRanges`, which its generated code blanks
 		 */
 		typeScriptRanges?: number[];
+
+		/**
+		 * the names and scopes an ES module's parse logged, which concatenation reads in place of parsing its generated code again
+		 */
+		scopeLog?: PackedScopeLog;
 	}
 
 	/**
