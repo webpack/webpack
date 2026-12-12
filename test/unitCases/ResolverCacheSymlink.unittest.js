@@ -12,9 +12,10 @@ const webpack = require("../..");
 /**
  * @param {string} directory build directory
  * @param {"development" | "production"} mode build mode
+ * @param {boolean} hashOnly use only hashes for resolve snapshots
  * @returns {Promise<string>} emitted bundle
  */
-const build = (directory, mode) =>
+const build = (directory, mode, hashOnly) =>
 	new Promise((resolve, reject) => {
 		const bundle = path.join(directory, "dist", "main.js");
 		webpack(
@@ -22,6 +23,9 @@ const build = (directory, mode) =>
 				context: directory,
 				mode,
 				devtool: false,
+				snapshot: hashOnly
+					? { resolve: { hash: true, timestamp: false } }
+					: undefined,
 				entry: "./src/index.js",
 				cache: {
 					type: "filesystem",
@@ -42,8 +46,12 @@ const build = (directory, mode) =>
 (process.platform === "win32" ? describe.skip : describe)(
 	"filesystem cache with a retargeted file symlink",
 	() => {
-		for (const mode of /** @type {const} */ (["development", "production"])) {
-			it(`resolves the new target in ${mode} mode`, async () => {
+		for (const [label, mode, hashOnly] of /** @type {const} */ ([
+			["development mode", "development", false],
+			["production mode", "production", false],
+			["hash-only snapshot mode", "development", true]
+		])) {
+			it(`resolves the new target in ${label}`, async () => {
 				const directory = fs.mkdtempSync(
 					path.join(os.tmpdir(), "webpack-link-")
 				);
@@ -69,11 +77,13 @@ const build = (directory, mode) =>
 						);
 					}
 					fs.symlinkSync("../first/entry.js", link);
-					expect(await build(directory, mode)).toContain("first-symlink-value");
+					expect(await build(directory, mode, hashOnly)).toContain(
+						"first-symlink-value"
+					);
 
 					fs.unlinkSync(link);
 					fs.symlinkSync("../second/entry.js", link);
-					const bundle = await build(directory, mode);
+					const bundle = await build(directory, mode, hashOnly);
 					expect(bundle).toContain("second-symlink-value");
 					expect(bundle).not.toContain("first-symlink-value");
 				} finally {
