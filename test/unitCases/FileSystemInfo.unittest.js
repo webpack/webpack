@@ -1,6 +1,6 @@
 "use strict";
 
-/** @import { ResolveBuildDependenciesResult, Snapshot, SnapshotOptions } from "../../lib/fs/FileSystemInfo" */
+/** @import { FileSystemInfoEntry, ResolveBuildDependenciesResult, Snapshot, SnapshotOptions } from "../../lib/fs/FileSystemInfo" */
 /** @import WebpackError from "../../lib/errors/WebpackError" */
 /** @import { IFs } from "memfs" */
 /** @import { InputFileSystem } from "../../lib/fs/fs" */
@@ -2357,6 +2357,26 @@ ${details(snapshot)}`)
 	});
 
 	describe("read errors abort snapshot creation", () => {
+		it("hash mode: stores `too large` for a file too large to read", (done) => {
+			const fs = createFs();
+			const fsInfo = createFsInfo(fs);
+			jest.spyOn(fs, "readFile").mockImplementation((p, cb) => {
+				const err = /** @type {Error & { code: string }} */ (
+					new Error("too large")
+				);
+				err.code = "ERR_FS_FILE_TOO_LARGE";
+				/** @type {(err: Error & { code: string }) => void} */ (cb)(err);
+			});
+			fsInfo.getFileHash("/path/file.txt", (err, hash) => {
+				if (err) return done(err);
+				expect(hash).toBe("too large");
+				expect(fsInfo.warn).toEqual([
+					"Ignoring /path/file.txt for hashing as it's very large"
+				]);
+				done();
+			});
+		});
+
 		it("hash mode: stores `directory` for a directory and aborts on read error", (done) => {
 			const fs = createFs();
 			const fsInfo = createFsInfo(fs);
@@ -2385,10 +2405,10 @@ ${details(snapshot)}`)
 			});
 		});
 
-		it("timestamp mode: aborts when stat fails with a non-ENOENT error", (done) => {
+		it("timestamp mode: aborts when lstat fails with a non-ENOENT error", (done) => {
 			const fs = createFs();
 			const fsInfo = createFsInfo(fs);
-			jest.spyOn(fs, "stat").mockImplementation((p, cb) => {
+			jest.spyOn(fs, "lstat").mockImplementation((p, cb) => {
 				const err = /** @type {Error & { code: string }} */ (
 					new Error("denied")
 				);
@@ -2407,5 +2427,148 @@ ${details(snapshot)}`)
 				}
 			);
 		});
+	});
+
+	describe("symlink targets", () => {
+		/**
+		 * Creates a file system with `/path/link.txt` pointing to `/path/a/file.txt`.
+		 * @returns {IFs} file system with two targets of equal content and mtime
+		 */
+		const createLinkFs = () => {
+			const fs = createFs();
+			for (const directory of ["/path/a", "/path/b"]) {
+				fs.mkdirSync(directory);
+				fs.writeFileSync(`${directory}/file.txt`, "Same");
+				fs.utimesSync(`${directory}/file.txt`, 1000, 1000);
+			}
+			fs.symlinkSync("a/file.txt", "/path/link.txt");
+			return fs;
+		};
+
+		for (const [mode, options] of /** @type {const} */ ([
+			["timestamp", { timestamp: true }],
+			["timestamp and hash", { timestamp: true, hash: true }],
+			["hash", { hash: true }]
+		])) {
+			it(`${mode} mode: invalidates the snapshot when a symlink is retargeted`, (done) => {
+				const fs = createLinkFs();
+				createFsInfo(fs).createSnapshot(
+					Date.now() + 10000,
+					["/path/link.txt"],
+					[],
+					[],
+					options,
+					(err, snapshot) => {
+						if (err) return done(err);
+						const snap = /** @type {InstanceType<Snapshot>} */ (snapshot);
+						createFsInfo(fs).checkSnapshotValid(snap, (err, valid) => {
+							if (err) return done(err);
+							expect(valid).toBe(true);
+							fs.unlinkSync("/path/link.txt");
+							fs.symlinkSync("b/file.txt", "/path/link.txt");
+							createFsInfo(fs).checkSnapshotValid(snap, (err, valid) => {
+								if (err) return done(err);
+								expect(valid).toBe(false);
+								done();
+							});
+						});
+					}
+				);
+			});
+		}
+
+		it("keeps the link target of a symlinked directory", (done) => {
+			const fs = createFs();
+			createFsInfo(fs).getFileTimestamp("/path/circular", (err, entry) => {
+				if (err) return done(err);
+				expect(entry).toEqual({
+					safeTime: 0,
+					timestamp: undefined,
+					symlinkTarget: "/path"
+				});
+				done();
+			});
+		});
+
+		it("ignores the target when the other entry comes from a watcher", (done) => {
+			const fs = createLinkFs();
+			const fsInfo = createFsInfo(fs);
+			fsInfo.createSnapshot(
+				Date.now() + 10000,
+				["/path/link.txt"],
+				[],
+				[],
+				{ timestamp: true },
+				(err, snapshot) => {
+					if (err) return done(err);
+					const snap = /** @type {InstanceType<Snapshot>} */ (snapshot);
+					const entry = /** @type {FileSystemInfoEntry} */ (
+						[
+							.../** @type {Map<string, FileSystemInfoEntry>} */ (
+								snap.fileTimestamps
+							).values()
+						][0]
+					);
+					expect(entry.symlinkTarget).toBe("a/file.txt");
+					const watcher = createFsInfo(fs);
+					watcher.addFileTimestamps(
+						new Map([
+							[
+								"/path/link.txt",
+								{ safeTime: entry.safeTime, timestamp: entry.timestamp }
+							]
+						]),
+						false
+					);
+					watcher.checkSnapshotValid(snap, (err, valid) => {
+						if (err) return done(err);
+						expect(valid).toBe(true);
+						done();
+					});
+				}
+			);
+		});
+
+		for (const method of /** @type {const} */ ([
+			"getFileTimestamp",
+			"getFileHash"
+		])) {
+			it(`${method}: reads a link like a file without lstat`, (done) => {
+				const fs = createLinkFs();
+				const withLstat = createFsInfo(fs);
+				const withoutLstat = new FileSystemInfo(
+					{ .../** @type {InputFileSystem & IFs} */ (fs), lstat: undefined },
+					{ logger: createThrowingLogger(), hashFunction: "sha256" }
+				);
+				withLstat[method]("/path/a/file.txt", (err, expected) => {
+					if (err) return done(err);
+					withoutLstat[method]("/path/link.txt", (err, actual) => {
+						if (err) return done(err);
+						expect(actual).toEqual(expected);
+						done();
+					});
+				});
+			});
+
+			it(`${method}: reads a link like a file when readlink fails`, (done) => {
+				const fs = createLinkFs();
+				const fsInfo = createFsInfo(fs);
+				fsInfo[method]("/path/a/file.txt", (err, expected) => {
+					if (err) return done(err);
+					jest.spyOn(fs, "readlink").mockImplementation((p, cb) => {
+						const err = /** @type {Error & { code: string }} */ (
+							new Error("not a link")
+						);
+						err.code = "EINVAL";
+						/** @type {(err: Error & { code: string }) => void} */ (cb)(err);
+					});
+					createFsInfo(fs)[method]("/path/link.txt", (err, actual) => {
+						if (err) return done(err);
+						expect(actual).toEqual(expected);
+						done();
+					});
+				});
+			});
+		}
 	});
 });
