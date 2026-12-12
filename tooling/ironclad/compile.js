@@ -1315,6 +1315,13 @@ const compile = async (
 			) {
 				return;
 			}
+			// A string `let x;` starts empty, though E0381 keeps that unread.
+			if (
+				site.type(node) === NodeType.VariableDeclarator &&
+				site.field(0, Field.init, node) === 0
+			) {
+				literalAddress("");
+			}
 			// `String(flag)` gives one of these.
 			if (
 				site.type(node) === NodeType.CallExpression &&
@@ -6337,7 +6344,32 @@ const compile = async (
 				const lowerList = (node, field) => {
 					const count = site.fieldCount(field, node);
 					for (let i = 0; i < count; i++) {
-						lowerStatement(site.field(i, field, node));
+						const statement = site.field(i, field, node);
+						// `let x;`: each read needs an assignment first, on every path.
+						if (site.type(statement) === NodeType.VariableDeclaration) {
+							for (
+								let j = 0;
+								j < site.fieldCount(Field.declarations, statement);
+								j++
+							) {
+								const declarator = site.field(j, Field.declarations, statement);
+								const id = site.field(0, Field.id, declarator);
+								const type =
+									site.type(id) === NodeType.Identifier
+										? facts.types.get(rangeKey(site, id))
+										: undefined;
+								// One that may be `undefined` starts so, as JavaScript's does.
+								if (
+									site.field(0, Field.init, declarator) === 0 &&
+									type !== undefined &&
+									type !== null &&
+									!type.endsWith(" | undefined")
+								) {
+									checkAssigned(site.name(id), node, field, i + 1);
+								}
+							}
+						}
+						lowerStatement(statement);
 						flushTemps();
 					}
 				};
@@ -6644,6 +6676,268 @@ const compile = async (
 					refused.push(
 						new Refusal(`error[${code}]: ${message}`, site.start(node))
 					);
+				};
+
+				/**
+				 * Rust's E0381: reports a read of `name`, declared `let name;`, that some
+				 * path reaches before an assignment does. A state is whether it is assigned.
+				 * @param {string} name the binding
+				 * @param {number} block what declares it
+				 * @param {number} field the `Field` holding its statements
+				 * @param {number} from the index of the first statement after it
+				 */
+				const checkAssigned = (name, block, field, from) => {
+					// Each enclosing `switch` or loop, with the states each `break` and `continue` leaves with.
+					/** @type {{ loop: boolean, breaks: boolean[], continues: boolean[] }[]} */
+					const targets = [];
+					let reported = false;
+					/**
+					 * @param {number} node a read of the binding
+					 * @param {boolean} assigned whether it is assigned there
+					 */
+					const read = (node, assigned) => {
+						if (assigned || reported) return;
+						reported = true;
+						borrowError(
+							"E0381",
+							`used binding \`${name}\` is possibly-uninitialized`,
+							node
+						);
+					};
+					/**
+					 * @param {number} node an expression, or `0`
+					 * @param {boolean} assigned the state before it
+					 * @returns {boolean} the state after it
+					 */
+					const expression = (node, assigned) => {
+						if (node === 0) return assigned;
+						switch (site.type(node)) {
+							case NodeType.Identifier:
+								if (site.name(node) === name) read(node, assigned);
+								return assigned;
+							case NodeType.AssignmentExpression: {
+								const left = site.field(0, Field.left, node);
+								const right = site.field(0, Field.right, node);
+								if (
+									site.type(left) === NodeType.Identifier &&
+									site.name(left) === name
+								) {
+									if (site.textOf(Part.operator, node) !== "=") {
+										read(left, assigned);
+									}
+									expression(right, assigned);
+									return true;
+								}
+								return expression(right, expression(left, assigned));
+							}
+							case NodeType.MemberExpression: {
+								const after = expression(
+									site.field(0, Field.object, node),
+									assigned
+								);
+								return site.flag(Flag.computed, node)
+									? expression(site.field(0, Field.property, node), after)
+									: after;
+							}
+							case NodeType.Property: {
+								const after = site.flag(Flag.computed, node)
+									? expression(site.field(0, Field.key, node), assigned)
+									: assigned;
+								return expression(site.field(0, Field.value, node), after);
+							}
+							case NodeType.ConditionalExpression: {
+								const tested = expression(
+									site.field(0, Field.test, node),
+									assigned
+								);
+								const consequent = expression(
+									site.field(0, Field.consequent, node),
+									tested
+								);
+								return (
+									expression(site.field(0, Field.alternate, node), tested) &&
+									consequent
+								);
+							}
+							case NodeType.LogicalExpression: {
+								const tested = expression(
+									site.field(0, Field.left, node),
+									assigned
+								);
+								expression(site.field(0, Field.right, node), tested);
+								return tested;
+							}
+							case NodeType.ArrowFunctionExpression:
+							case NodeType.FunctionExpression:
+								// A closure may run later or never: its reads need the state here.
+								statement(site.field(0, Field.body, node), assigned);
+								return assigned;
+							default: {
+								let after = assigned;
+								for (let i = 0; i < site.childCount(node); i++) {
+									after = expression(site.child(i, node), after);
+								}
+								return after;
+							}
+						}
+					};
+					/**
+					 * @param {number} node a statement holding a list
+					 * @param {number} list the `Field` holding it
+					 * @param {boolean} assigned the state before it
+					 * @param {number=} start the first statement
+					 * @returns {boolean} the state after it
+					 */
+					const statements = (node, list, assigned, start = 0) => {
+						let after = assigned;
+						for (let i = start; i < site.fieldCount(list, node); i++) {
+							after = statement(site.field(i, list, node), after);
+						}
+						return after;
+					};
+					/**
+					 * @param {number} node a statement, or `0`
+					 * @param {boolean} assigned the state before it
+					 * @returns {boolean} the state after it; `true` where no path goes on
+					 */
+					const statement = (node, assigned) => {
+						if (node === 0) return assigned;
+						const field = (/** @type {number} */ which) =>
+							site.field(0, which, node);
+						switch (site.type(node)) {
+							case NodeType.BlockStatement:
+								return statements(node, Field.body, assigned);
+							case NodeType.ExpressionStatement:
+								return expression(field(Field.expression), assigned);
+							case NodeType.VariableDeclaration: {
+								let after = assigned;
+								for (
+									let i = 0;
+									i < site.fieldCount(Field.declarations, node);
+									i++
+								) {
+									after = expression(
+										site.field(
+											0,
+											Field.init,
+											site.field(i, Field.declarations, node)
+										),
+										after
+									);
+								}
+								return after;
+							}
+							case NodeType.ReturnStatement:
+							case NodeType.ThrowStatement:
+								expression(field(Field.argument), assigned);
+								return true;
+							case NodeType.ContinueStatement:
+							case NodeType.BreakStatement: {
+								// One leaving the declaring block ends the path: nothing after reads.
+								const loop = site.type(node) === NodeType.ContinueStatement;
+								for (let i = targets.length - 1; i >= 0; i--) {
+									if (loop && !targets[i].loop) continue;
+									(loop ? targets[i].continues : targets[i].breaks).push(
+										assigned
+									);
+									break;
+								}
+								return true;
+							}
+							case NodeType.IfStatement: {
+								const tested = expression(field(Field.test), assigned);
+								return (
+									statement(field(Field.consequent), tested) &&
+									statement(field(Field.alternate), tested)
+								);
+							}
+							case NodeType.SwitchStatement: {
+								const tested = expression(field(Field.discriminant), assigned);
+								/** @type {boolean[]} */
+								const states = [];
+								targets.push({ loop: false, breaks: states, continues: [] });
+								// Before the first case nothing falls through.
+								let fallen = true;
+								let covered = false;
+								for (let i = 0; i < site.fieldCount(Field.cases, node); i++) {
+									const entry = site.field(i, Field.cases, node);
+									const test = site.field(0, Field.test, entry);
+									if (test === 0) covered = true;
+									expression(test, tested);
+									fallen = statements(
+										entry,
+										Field.consequent,
+										tested && fallen
+									);
+								}
+								targets.pop();
+								return fallen && (covered || tested) && states.every(Boolean);
+							}
+							case NodeType.TryStatement: {
+								const tried = statement(field(Field.block), assigned);
+								const handler = field(Field.handler);
+								const caught =
+									handler === 0
+										? true
+										: statement(site.field(0, Field.body, handler), assigned);
+								return (
+									statement(field(Field.finalizer), assigned) ||
+									(tried && caught)
+								);
+							}
+							case NodeType.WhileStatement:
+							case NodeType.DoWhileStatement:
+							case NodeType.ForStatement:
+							case NodeType.ForOfStatement:
+							case NodeType.ForInStatement: {
+								// A loop leaves where its test fails, unless it is `true`, and at each `break`.
+								const kind = site.type(node);
+								const before =
+									kind === NodeType.ForStatement
+										? statement(field(Field.init), assigned)
+										: kind === NodeType.ForOfStatement ||
+											  kind === NodeType.ForInStatement
+											? expression(field(Field.right), assigned)
+											: assigned;
+								const test =
+									kind === NodeType.ForOfStatement ||
+									kind === NodeType.ForInStatement
+										? 0
+										: field(Field.test);
+								const endless =
+									kind !== NodeType.ForOfStatement &&
+									kind !== NodeType.ForInStatement &&
+									(test === 0 ||
+										(site.type(test) === NodeType.Literal &&
+											site.value(test) === true));
+								const tested =
+									kind === NodeType.DoWhileStatement
+										? before
+										: expression(test, before);
+								const target = {
+									loop: true,
+									breaks: /** @type {boolean[]} */ ([]),
+									continues: /** @type {boolean[]} */ ([])
+								};
+								targets.push(target);
+								const body = statement(field(Field.body), tested);
+								targets.pop();
+								const next = expression(field(Field.update), body);
+								// A `do…while` tests after its body, or after a `continue`.
+								const ended =
+									kind === NodeType.DoWhileStatement
+										? expression(test, next && target.continues.every(Boolean))
+										: tested;
+								return (endless || ended) && target.breaks.every(Boolean);
+							}
+							case NodeType.FunctionDeclaration:
+								statement(field(Field.body), assigned);
+								return assigned;
+							default:
+								return expression(node, assigned);
+						}
+					};
+					statements(block, field, false, from);
 				};
 
 				/**
@@ -9700,11 +9994,42 @@ const compile = async (
 									lowerClosure(id, init);
 									continue;
 								}
-								if (type === undefined || type === null || init === 0) {
+								if (type === undefined || type === null) {
 									throw new Refusal(
 										"a variable needs a number type and an initial value",
 										site.start(id)
 									);
+								}
+								// `let x;`: E0381 holds each read until a write, so its start is unread.
+								if (init === 0) {
+									if (isOwned(type)) {
+										throw new Refusal(
+											"an array or object declared with no value is not supported yet: give it one",
+											site.start(id)
+										);
+									}
+									const index = addLocal(wasmType(type, binaryen));
+									current.code.push(
+										module.local.set(
+											index,
+											optionalBase(type) !== null
+												? absentValue(type)
+												: isText(type)
+													? module.i32.const(literalAddress(""))
+													: constant(type, 0)
+										)
+									);
+									declare(scopes[scopes.length - 1], site.name(id), {
+										index,
+										type,
+										global: null,
+										owned: isText(type),
+										mode: "value",
+										mutable: true,
+										name: site.name(id),
+										start: site.start(id)
+									});
+									continue;
 								}
 								const owned = isOwned(type);
 								const map = tableReceiver(init);
