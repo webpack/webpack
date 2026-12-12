@@ -378,6 +378,7 @@ const STRING_METHODS = new Map(
 		["toLowerCase", [], "string"],
 		["split", ["string"], "Array<string>"],
 		["charAt", ["i32"], "string"],
+		["codePointAt", ["i32"], "i32 | undefined"],
 		["endsWith", ["string", "i32"], "bool"],
 		["lastIndexOf", ["string", "i32"], "i32"],
 		["repeat", ["i32"], "string"],
@@ -444,6 +445,13 @@ const MATH_CONSTANTS = new Map([
 	["SQRT2", Math.SQRT2]
 ]);
 
+// The constants of `Math` and `Number`, by owner, then name.
+/** @type {Map<string, Map<string, number>>} */
+const GLOBAL_CONSTANTS = new Map([
+	["Math", MATH_CONSTANTS],
+	["Number", new Map([["NaN", Number.NaN]])]
+]);
+
 // A closure's type, its function's range after it: the key of its signature too.
 const CLOSURE = "closure:";
 
@@ -459,6 +467,20 @@ const CALLBACK_METHODS = new Map([
 	["some", "bool"],
 	["sort", null]
 ]);
+
+/**
+ * @param {string} type a type
+ * @returns {boolean} whether a value of it is copied, not owned: a number, a boolean or a string, which may be `undefined`
+ */
+const isValueType = (type) => {
+	const base = optionalBase(type) || type;
+	return (
+		DOUBLES.has(base) ||
+		BIG_INTEGERS.has(base) ||
+		base === "string" ||
+		base === "bool"
+	);
+};
 
 /**
  * @param {string | null} type a type
@@ -547,7 +569,12 @@ const valueType = (written, filename) => {
 	) {
 		return "string";
 	}
-	return trimmed === "boolean" ? "bool" : trimmed === "void" ? "void" : null;
+	// `t is X`, a type predicate, gives a `boolean`; `never`, of a call that
+	// always throws, nothing, as Rust's `!` goes where `()` does.
+	if (trimmed === "boolean" || /^[A-Za-z_$][\w$]*\s+is\s/.test(trimmed)) {
+		return "bool";
+	}
+	return trimmed === "void" || trimmed === "never" ? "void" : null;
 };
 
 /**
@@ -2725,6 +2752,20 @@ const checkNumbers = (code, filename, facts) => {
 				storeArguments(node, args, namespaced);
 				return of(namespaced.returns);
 			}
+			if (
+				owner === "String" &&
+				(property === "fromCharCode" || property === "fromCodePoint") &&
+				args.length === 1
+			) {
+				store("i32", args[0], site.field(0, Field.arguments, node));
+				return of("string");
+			}
+			if (
+				owner === "Number" &&
+				(property === "parseInt" || property === "parseFloat")
+			) {
+				return of("f64");
+			}
 			// `Object.keys(table)`: a dictionary's keys, in the order they were set.
 			if (owner === "Object" && property === "keys" && args.length === 1) {
 				const keys = mapTypes(args[0].type);
@@ -2743,9 +2784,32 @@ const checkNumbers = (code, filename, facts) => {
 			const receiver = unwrapped(typeOf(object).type);
 			const listed = listElement(receiver);
 			if (listed !== null) {
-				if (property === "push" && args.length === 1) {
-					store(listed, args[0], site.field(0, Field.arguments, node));
+				if (property === "push" && args.length > 0) {
+					for (const [i, arg] of args.entries()) {
+						store(listed, arg, site.field(i, Field.arguments, node));
+					}
 					return of("i32");
+				}
+				// Searching and removing copied items: no item moves out.
+				if (
+					(property === "includes" || property === "indexOf") &&
+					args.length === 1 &&
+					isValueType(listed) &&
+					optionalBase(listed) === null
+				) {
+					store(listed, args[0], site.field(0, Field.arguments, node));
+					return of(property === "includes" ? "bool" : "i32");
+				}
+				if (
+					property === "splice" &&
+					args.length === 2 &&
+					isValueType(listed) &&
+					optionalBase(listed) === null
+				) {
+					for (const [i, arg] of args.entries()) {
+						store("i32", arg, site.field(i, Field.arguments, node));
+					}
+					return of("void");
 				}
 				return property === "pop" && args.length === 0 ? of(listed) : UNKNOWN;
 			}
@@ -3112,12 +3176,14 @@ const checkNumbers = (code, filename, facts) => {
 								)
 							: undefined;
 					if (member !== undefined) return of(member);
-					// `Math.PI` and the other constants of `Math`.
+					// `Math.PI`, `Number.NaN` and the other constants of `Math` and `Number`.
 					if (
 						site.type(object) === NodeType.Identifier &&
-						site.name(object) === "Math" &&
+						GLOBAL_CONSTANTS.has(site.name(object)) &&
 						!site.flag(Flag.computed, node) &&
-						MATH_CONSTANTS.has(site.name(site.field(0, Field.property, node)))
+						/** @type {Map<string, number>} */ (
+							GLOBAL_CONSTANTS.get(site.name(object))
+						).has(site.name(site.field(0, Field.property, node)))
 					) {
 						return of("f64");
 					}
@@ -3426,9 +3492,15 @@ const checkNumbers = (code, filename, facts) => {
 				? "map"
 				: site.name(site.field(0, Field.property, callee));
 			const fn = site.field(from ? 1 : 0, Field.arguments, node);
+			// A callback written in place, or a function of the file named, `some(isEmpty)`.
+			const named =
+				site.type(fn) === NodeType.Identifier && lookup(site.name(fn)) === null
+					? signatures.get(site.name(fn))
+					: undefined;
 			if (
 				!CALLBACK_METHODS.has(property) ||
-				(site.type(fn) !== NodeType.ArrowFunctionExpression &&
+				(named === undefined &&
+					site.type(fn) !== NodeType.ArrowFunctionExpression &&
 					site.type(fn) !== NodeType.FunctionExpression)
 			) {
 				return null;
@@ -3439,11 +3511,19 @@ const checkNumbers = (code, filename, facts) => {
 			const listed = listElement(receiver);
 			if (listed === null) return null;
 			const sorting = property === "sort";
-			const returns = checkCallback(
-				fn,
-				[listed, sorting ? listed : "i32"],
-				/** @type {string | null} */ (CALLBACK_METHODS.get(property))
-			);
+			const returns =
+				named === undefined
+					? checkCallback(
+							fn,
+							[listed, sorting ? listed : "i32"],
+							/** @type {string | null} */ (CALLBACK_METHODS.get(property))
+						)
+					: checkNamedCallback(
+							fn,
+							named,
+							[listed, sorting ? listed : "i32"],
+							/** @type {string | null} */ (CALLBACK_METHODS.get(property))
+						);
 			if (property === "map") {
 				return of(returns === null ? null : `Array<${returns}>`);
 			}
@@ -3452,6 +3532,44 @@ const checkNumbers = (code, filename, facts) => {
 			if (property === "findIndex") return of("i32");
 			if (property === "some" || property === "every") return of("bool");
 			return of("void");
+		};
+
+		/**
+		 * A named function given as a callback: it takes the items, lent, as its
+		 * first parameters, as a callback written in place would.
+		 * @param {number} fn its name
+		 * @param {Signature} named its signature
+		 * @param {string[]} parameters the types it is called with
+		 * @param {string | null} returns what it must return, `null` for anything
+		 * @returns {string | null} what it returns
+		 */
+		const checkNamedCallback = (fn, named, parameters, returns) => {
+			for (const [i, type] of named.parameters.entries()) {
+				if (i >= parameters.length || type === null) {
+					report(
+						"mismatched-types",
+						site.start(fn),
+						`\`${site.name(fn)}\` takes ${parameters.length} arguments at most here`
+					);
+					continue;
+				}
+				store(type, of(parameters[i]), fn);
+				if (!isValueType(parameters[i]) && named.modes[i] !== "borrow") {
+					report(
+						"mismatched-types",
+						site.start(fn),
+						`\`${site.name(fn)}\` is given items lent: it needs \`@borrow\` on its parameter`
+					);
+				}
+			}
+			if (returns !== null && named.returns !== returns) {
+				report(
+					"mismatched-types",
+					site.start(fn),
+					`expected \`${returns}\`, found \`${named.returns}\``
+				);
+			}
+			return named.returns;
 		};
 
 		/**
@@ -3948,6 +4066,7 @@ module.exports = {
 	CALLBACK_METHODS,
 	CLOSURE,
 	ERRORS_FILE,
+	GLOBAL_CONSTANTS,
 	LAYOUTS,
 	MATCH,
 	MATH_CONSTANTS,

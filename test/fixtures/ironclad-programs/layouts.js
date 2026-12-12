@@ -18,6 +18,21 @@ const END = 3;
 
 /**
  * @param {Token} token a token
+ * @returns {token is MarkToken} whether it is a mark
+ * @borrow token
+ */
+const isMark = (token) => token.type === MARK;
+
+/**
+ * @param {string} part what could not be read
+ * @returns {never} nothing: it always throws
+ */
+const refuse = (part) => {
+	throw new Error(`unreadable: ${part}`);
+};
+
+/**
+ * @param {Token} token a token
  * @returns {string} what it reads as
  * @borrow token
  */
@@ -26,7 +41,7 @@ function describe(token) {
 		const word = /** @type {WordToken} */ (token);
 		return `${word.text}@${word.span.start}+${word.span.count}`;
 	}
-	if (token.type === MARK) {
+	if (isMark(token)) {
 		const mark = /** @type {MarkToken} */ (token);
 		return mark.closing === true ? `/${mark.text}` : mark.text;
 	}
@@ -53,6 +68,7 @@ function tokens(text, spaced) {
 	const kept = [];
 	for (const part of text.split(" ")) {
 		if (part === "") continue;
+		if (part === "!") refuse(part);
 		const marked = part.startsWith("<");
 		reused.type = marked ? MARK : WORD;
 		reused.text = marked ? part.slice(1) : part;
