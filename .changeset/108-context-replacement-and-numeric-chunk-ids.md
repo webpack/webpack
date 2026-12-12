@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Match global regular expressions in ContextReplacementPlugin and tell chunk "01" from chunk 1.
+Fix ContextReplacementPlugin path matching and chunk "01" matching chunk 1.
