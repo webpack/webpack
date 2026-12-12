@@ -284,7 +284,6 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc drops a redundant last `return`, `break` or `continue`, as oxc's `peephole/minimize_exit_points.rs` tests show",
 		[
 			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:65455001",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:89835515"
 		]
 	],
