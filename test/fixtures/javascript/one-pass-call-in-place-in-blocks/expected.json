@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";e||console.log(\"not broken\")}r(!0),r(!1),function(){function e(",
+		"contains": "e(e){return e}function n(n,o){if(n===\"a\"){let n=e(()=>n);console",
 		"presets": [
 			"default"
 		],
