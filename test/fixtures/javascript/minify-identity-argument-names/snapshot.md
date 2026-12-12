@@ -194,30 +194,63 @@ Program[0,826] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-function identity(value) {
-return value;
-}
-const define = value => value;
-const component = identity({setup(props) {
-const size = Math.abs(props);
-return size > 3 && size < 9 ? "in" : "out";
-}});
-const options = define({base: {compute: n => n * 30}, derived: {compute: n => {
-const base = options.base.compute(n);
-return base >= 100 && base <= 199 ? 3 : 2;
-}}});
-const list = identity([ n => {
-const twice = n * 2;
-return () => twice + twice;
-} ]);
-const extra = identity({run(n) {
-const before = Math.floor(n);
-n++;
-return before + n;
-}}, {unread: true});
-console.log(component.setup(5), component.setup(1), options.derived.compute(5), options.derived.compute(1), list[0](2)(), extra.run(2.5));
-})();
+(
+  () => {
+    function identity(value) {
+      return value;
+    }
+    const define = value => value;
+    const component =
+      identity(
+        {
+          setup(props) {
+            const size = Math.abs(props);
+            return size > 3 && size < 9 ? "in" : "out";
+          }
+        }
+      );
+    const options =
+      define(
+        {
+          base: { compute: n => n * 30 },
+          derived: {
+            compute: n => {
+              const base = options.base.compute(n);
+              return base >= 100 && base <= 199 ? 3 : 2;
+            }
+          }
+        }
+      );
+    const list =
+      identity(
+        [
+          n => {
+            const twice = n * 2;
+            return () => twice + twice;
+          }
+        ]
+      );
+    const extra =
+      identity(
+        {
+          run(n) {
+            const before = Math.floor(n);
+            n++;
+            return before + n;
+          }
+        },
+        { unread: true }
+      );
+    console.log(
+      component.setup(5),
+      component.setup(1),
+      options.derived.compute(5),
+      options.derived.compute(1),
+      list[0](2)(),
+      extra.run(2.5)
+    );
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code
@@ -230,4 +263,55 @@ console.log(component.setup(5), component.setup(1), options.derived.compute(5), 
 
 ```
 {let e={setup(e){let t=Math.abs(e);return t>3&&t<9?"in":"out"}},t={base:{compute:e=>e*30},derived:{compute:e=>{let n=t.base.compute(e);return n>=100&&n<=199?3:2}}},n=[e=>{let t=e*2;return()=>t+t}],o={run(e){let t=Math.floor(e);return e++,t+e}};console.log(e.setup(5),e.setup(1),t.derived.compute(5),t.derived.compute(1),n[0](2)(),o.run(2.5))}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(() => {
+	function identity(value) {
+		return value;
+	}
+	const define = (value) => value;
+	const component = identity({
+		setup(props) {
+			const size = Math.abs(props);
+			return size > 3 && size < 9 ? "in" : "out";
+		}
+	});
+	const options = define({
+		base: { compute: (n) => n * 30 },
+		derived: {
+			compute: (n) => {
+				const base = options.base.compute(n);
+				return base >= 100 && base <= 199 ? 3 : 2;
+			}
+		}
+	});
+	const list = identity([
+		(n) => {
+			const twice = n * 2;
+			return () => twice + twice;
+		}
+	]);
+	const extra = identity(
+		{
+			run(n) {
+				const before = Math.floor(n);
+				n++;
+				return before + n;
+			}
+		},
+		{ unread: true }
+	);
+	console.log(
+		component.setup(5),
+		component.setup(1),
+		options.derived.compute(5),
+		options.derived.compute(1),
+		list[0](2)(),
+		extra.run(2.5)
+	);
+})();
+
 ```
