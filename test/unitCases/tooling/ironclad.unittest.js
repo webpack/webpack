@@ -2545,7 +2545,9 @@ describe("ironclad/compiled programs", () => {
 				"refused-layouts.js:178:10: a variable needs a number type and an initial value",
 				"refused-layouts.js:205:9: error[E0507]: cannot move out of a static's field, which its function lends back",
 				"refused-layouts.js:214:10: RestElement is not supported yet",
-				"refused-layouts.js:222:18: a pattern takes apart a record, a tuple or an array"
+				"refused-layouts.js:222:18: a pattern takes apart a record, a tuple or an array",
+				"refused-layouts.js:235:27: error[E0502]: cannot borrow `holder.inner` as mutable because it is also borrowed as immutable",
+				"refused-layouts.js:246:2: AssignmentExpression is not supported yet"
 			].join("\n")
 		);
 	});
