@@ -9,7 +9,7 @@ const configurations = [
 	{
 		name: "native-neutral",
 		target: ["browserslist: chrome 140", "node25"],
-		output: { module: true }
+		output: { chunkFormat: "array-push", chunkLoading: false }
 	},
 	{
 		name: "native-explicit",
@@ -27,7 +27,7 @@ const configurations = [
 	{
 		name: "legacy-neutral",
 		target: ["web", "node25"],
-		output: { module: true }
+		output: { chunkFormat: "array-push", chunkLoading: false }
 	}
 ];
 

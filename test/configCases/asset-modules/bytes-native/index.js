@@ -3,8 +3,15 @@ import one from "data:application/octet-stream;base64,/w==" with { type: "bytes"
 import two from "data:application/octet-stream;base64,/v8=" with { type: "bytes" };
 import three from "data:application/octet-stream;base64,AP7/" with { type: "bytes" };
 import six from "data:application/octet-stream;base64,AAEC/f7/" with { type: "bytes" };
+import buildTime from "./loader.js!./build-time.js";
+
+it("should use a host-compatible decoder during loader execution", () => {
+	expect(buildTime.default).toEqual([0, 1, 2, 253, 254, 255]);
+	expect(buildTime.usesNativeDecoder).toBe(false);
+});
 
 it("should decode empty, padded and unpadded assets", () => {
+	if (EXPECT_NO_BUFFER) expect(typeof Buffer).toBe("undefined");
 	expect(Array.from(empty)).toEqual([]);
 	expect(Array.from(one)).toEqual([255]);
 	expect(Array.from(two)).toEqual([254, 255]);
