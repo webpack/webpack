@@ -2,7 +2,11 @@
 
 const onPoolThread = require("../../../helpers/onPoolThread");
 
-/** @type {import("../../../../").LoaderDefinition} */
+/**
+ * @type {import("../../../../").LoaderDefinition}
+ * @param {string} source resource source
+ * @returns {string} module source
+ */
 module.exports = function loader(source) {
 	return `module.exports = ${JSON.stringify({
 		source: String(source),

@@ -8,6 +8,10 @@ module.exports = {
 	experiments: { threads: { max: 1 } },
 	plugins: [
 		{
+			/**
+			 * @param {import("../../../../").Compiler} compiler compiler
+			 * @returns {void}
+			 */
 			apply(compiler) {
 				compiler.hooks.compilation.tap("loader-context-fs", (compilation) => {
 					NormalModule.getCompilationHooks(compilation).loader.tap(
@@ -16,30 +20,16 @@ module.exports = {
 							if (module.resource.endsWith("value.txt")) {
 								loaderContext.fs =
 									/** @type {import("../../../../").InputFileSystem} */ (
-										new Proxy(
-											/** @type {import("../../../../").InputFileSystem} */ (
-												compiler.inputFileSystem
-											),
-											{
-												get(target, property) {
-													if (property === "readFile") {
-														/**
-														 * @param {string} _resourcePath path
-														 * @param {(error: Error | null, data?: Buffer) => void} callback callback
-														 * @returns {void}
-														 */
-														const readFile = (_resourcePath, callback) => {
-															callback(null, Buffer.from("custom-fs-content"));
-														};
-														return readFile;
-													}
-													const value = Reflect.get(target, property, target);
-													return typeof value === "function"
-														? value.bind(target)
-														: value;
-												}
+										Object.assign(Object.create(compiler.inputFileSystem), {
+											/**
+											 * @param {string} _resourcePath path
+											 * @param {(error: Error | null, data?: Buffer) => void} callback callback
+											 * @returns {void}
+											 */
+											readFile(_resourcePath, callback) {
+												callback(null, Buffer.from("custom-fs-content"));
 											}
-										)
+										})
 									);
 							}
 						}
