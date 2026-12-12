@@ -1,6 +1,6 @@
 "use strict";
 
-/** @type {import("webpack").Configuration} */
+/** @type {import("../../../../").Configuration} */
 module.exports = {
 	mode: "development",
 	experiments: { threads: { max: 1 } },
@@ -8,8 +8,8 @@ module.exports = {
 	infrastructureLogging: { level: "none" },
 	module: {
 		rules: [
-			{ test: /bytes\.txt$/, loader: "./bytes-loader", threads: true },
-			{ test: /point\.txt$/, loader: "./point-loader", threads: true }
+			{ test: /kept\.txt$/, loader: "./kept-loader", threads: true },
+			{ test: /changed\.txt$/, loader: "./changed-loader", threads: true }
 		]
 	}
 };

@@ -1,3 +1,4 @@
 "use strict";
 
-module.exports = require("../../../helpers/supportsWorker");
+module.exports = () =>
+	require("../../../../lib/worker/WorkerPool").isThreadingAvailable();
