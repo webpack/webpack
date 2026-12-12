@@ -98,6 +98,7 @@
     "test:test262": "yarn test:base --testMatch \"<rootDir>/test/specCases/test262.spectest.js\"",
     "test:test262-parser": "yarn test:base --testMatch \"<rootDir>/test/specCases/test262-parser.spectest.js\"",
     "test:minify-corpora": "yarn test:base --testMatch \"<rootDir>/test/specCases/minify-corpora.spectest.js\"",
+    "test:prettier": "yarn test:base --testMatch \"<rootDir>/test/specCases/prettier.spectest.js\"",
     "test:js-fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/js-fuzz.spectest.js\"",
     "test:xml-fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/xml-fuzz.spectest.js\"",
     "test:syntax-fuzz": "yarn test:base --testMatch \"<rootDir>/test/specCases/syntax-fuzz.spectest.js\"",
@@ -134,7 +135,7 @@
     "cover:minify-fuzz": "yarn cover:base --testMatch \"<rootDir>/test/specCases/js-fuzz.spectest.js\" --coverage",
     "cover:test262-parser": "yarn cover:base --testMatch \"<rootDir>/test/specCases/test262-parser.spectest.js\" --coverage",
     "cover:xmlconf": "yarn cover:base --testMatch \"<rootDir>/test/specCases/xmlconf.spectest.js\" --coverage",
-    "cover:spec": "yarn cover:base --testMatch \"<rootDir>/test/specCases/cssParsing-webpack.spectest.js\" \"<rootDir>/test/specCases/html5lib.spectest.js\" \"<rootDir>/test/specCases/xmlconf.spectest.js\" \"<rootDir>/test/specCases/test262-parser.spectest.js\" \"<rootDir>/test/specCases/minify-corpora.spectest.js\" \"<rootDir>/test/specCases/js-fuzz.spectest.js\" \"<rootDir>/test/specCases/lazy-barrel-fuzz.spectest.js\" --coverage"
+    "cover:spec": "yarn cover:base --testMatch \"<rootDir>/test/specCases/cssParsing-webpack.spectest.js\" \"<rootDir>/test/specCases/html5lib.spectest.js\" \"<rootDir>/test/specCases/xmlconf.spectest.js\" \"<rootDir>/test/specCases/test262-parser.spectest.js\" \"<rootDir>/test/specCases/minify-corpora.spectest.js\" \"<rootDir>/test/specCases/js-fuzz.spectest.js\" \"<rootDir>/test/specCases/lazy-barrel-fuzz.spectest.js\" \"<rootDir>/test/specCases/prettier.spectest.js\" --coverage"
   },
   "lint-staged": {
     "*.{js,cjs,mjs}": [
@@ -173,6 +174,7 @@
     "@changesets/get-github-info": "^1.0.1",
     "@codspeed/core": "^6.1.0",
     "@mdn/browser-compat-data": "^8.1.4",
+    "@prettier/plugin-xml": "3.4.1",
     "@swc-next/parser": "^0.9.1",
     "@types/convert-source-map": "^2.0.3",
     "@types/graceful-fs": "^4.1.9",

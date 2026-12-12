@@ -1,0 +1,1226 @@
+{
+  "prettier-tests-format-markdown-blockquote-check-accidental-md-df7f5aaa5ad4/width-80-tab-2": {
+    "sha256": "3cdbcadbcaf1a90f13a2fd0021fdc5a0474c124703f3cc92b0bb0330012620d5",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-blockquote-code-md-7bef74056877/width-80-tab-2": {
+    "sha256": "228a8c8c972bbfe5b4422262f98b45c8165c1624f0b9e69d82e68551b4bb7fe0",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-blockquote-ignore-code-md-71885e11e928/width-80-tab-2": {
+    "sha256": "c86795c421775c3518aea17b28099463d3eb203309b260216007fec3acc187fb",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-blockquote-interrupt-others-md-131ffb6803a2/width-80-tab-2": {
+    "sha256": "2e47b28f7d1ee8c3f144cdf253c9689693547dd3d175231596f86ca18c921be9",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-blockquote-issue-14228-md-fd41aa453c9c/width-80-tab-2": {
+    "sha256": "baa42406eb29424f4b5934254b1e2caf0134759753b070aa20417310efc172c5",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-blockquote-list-md-0c441dfc5eef/width-80-tab-2": {
+    "sha256": "1657df65e3f0b9af323189f8fc88d19c7658d068d7c05e4a8a15745c60934268",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-blockquote-nested-md-5caacd341bc9/width-80-tab-2": {
+    "sha256": "18c9671ed9e34d3458ec275bea4b6c13d60b730b55ac00cc9799e25a866581ee",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-blockquote-notext-end-md-be5b03fafc6f/width-80-tab-2": {
+    "sha256": "b62b45c159ebad0c5f0d2307d9f5af847cbc0d3f985abec3e9bab2a3107e8c07",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-blockquote-paragraph-md-7eeb3b8a8d6d/width-80-tab-2": {
+    "sha256": "4351ef8bf364cb11be8c3573dbfa6dfb42c6f0a484a2ee81ec2968052f9f2978",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-blockquote-prose-wrap-always-encoded-greater-than--664dd5fcb94d/width-80-tab-2": {
+    "sha256": "f49b0071f443f0148884d49a8f5b49cc206cf951199acef96bab38bc55aa8594",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-blockquote-prose-wrap-always-encoded-newline-md-a62eab6071ae/width-80-tab-2": {
+    "sha256": "455730df1bd11a018edb2bdbcab624ac05a4ab2f92029c7aa5496a7a135bb9c2",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-blockquote-prose-wrap-always-escaped-greater-than--ed24a3fce706/width-80-tab-2": {
+    "sha256": "d2e182babbb698952c0ff4e003a14a4f22e669e83aa8061966881464cfe74d9d",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-blockquote-prose-wrap-always-indented-greater-than-76f6746eb113/width-80-tab-2": {
+    "sha256": "6d29d0ebaeb022aa309b88ef10c6e2f5590a2abd1cd6162f290bbcdc6a005cff",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-blockquote-prose-wrap-always-issue-19528-md-c4506853514a/width-80-tab-2": {
+    "sha256": "6c64f7ec2a882369897d7b4f92f48d5c2ccd5f31b56c8e7c5bd7f3fae0c28822",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-blockquote-simple-md-c78c7260b7a8/width-80-tab-2": {
+    "sha256": "8e0c283a28bcec4bb62b2483831271ef09858675e100e609037f1dc2edd640a4",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-break-list-item-list-item-md-f27a6f527e20/width-80-tab-2": {
+    "sha256": "7e4ce7f1433dafab16d350b7f0cd22866270727caefac61757985732eb935b74",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-break-simple-md-de55be9bdcfa/width-80-tab-2": {
+    "sha256": "b3c577cb964def7ad46e64901ba224ce54b6a98e9fc943d5a7118f5cc125bbee",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-break-wrap-md-9717dc0a9576/width-80-tab-2": {
+    "sha256": "a0873a256cdb7a2506fec3459f1cba21ac766a711012d0e1b454856999ee6c78",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-broken-plugins-missing-comments-md-b82b8ed6cb15/width-80-tab-2": {
+    "sha256": "96f9ca9c0c3d27612ee83aed6a8c279488366b8eabd103fa93b57425003294a6",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-code-0-indent-js-md-287dd95a6396/width-80-tab-2": {
+    "sha256": "6b532acb5705c288c5ec43199a529a2d6a6bcec97b673fe43fc89b916cda6f4c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-additional-space-md-ca92635b8a55/width-80-tab-2": {
+    "sha256": "452b550e677d5e3af5bd2c9ffddbfc0aa26f6aff39e62497c04f388b8769c201",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-angular-angular-html-invalid-md-430a6921f826/width-80-tab-2": {
+    "sha256": "996b9f93384b4783bb3bac6bc3e8afa066793a01774f2b15929602c840a6641f",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-code-angular-angular-html-md-d79210175608/width-80-tab-2": {
+    "sha256": "872d402980fda5629ac08dbe0c041f2824eaf0077c245d3faf6882e720b66d6a",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-angular-angular-ts-invalid-md-f54560739682/width-80-tab-2": {
+    "sha256": "78eb62b234fb3ca474a1496f7bbe4990aadb5f90d3f19401307d6ded9f84cea1",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-code-angular-angular-ts-md-2dc718c0f911/width-80-tab-2": {
+    "sha256": "ca72fff0b77275a0ef8f35075bee6cb1b3806fc00b92a55b262045c46a38026e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-backtick-md-4df02d66a7a3/width-80-tab-2": {
+    "sha256": "d13e9ca757f2f292fd19a1ffe8fa9642459adfead7bcfa62b2686f3e57fd39e5",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-code-format-md-74391b8d6e8a/width-80-tab-2": {
+    "sha256": "bed71345adbaecc5017f55fe248a36e5989eb10949e7171102f580d02e4c942f",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-indent-md-73e35f941ccf/width-80-tab-2": {
+    "sha256": "da2dfeb7ec10c07a603c65f2c7f5814b66ecc7af6b96e47a6908eb9a5cb82afd",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-lang-md-4ef3a9edb4f5/width-80-tab-2": {
+    "sha256": "5c5d628e4814305a328be9c5a8ae159918800e1bee7231bcf306f992215e52c5",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-code-leading-trailing-newlines-md-0d577094ffa4/width-80-tab-2": {
+    "sha256": "32af9dc39b0b10c701d78fe9f907c736adbcb7b932e7c302b401da3f84502940",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-code-lwc-lwc-invalid-md-9a6f993e5d21/width-80-tab-2": {
+    "sha256": "5363575182864e2d8853aecbfb8233d60f5817773dde63fb627cabeb3be5e112",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-code-lwc-lwc-md-6e0c825eaa07/width-80-tab-2": {
+    "sha256": "d70ff4e079cc554dbc2c0ca6f09d73958b62fa2dea76809c5a4b3597d6d36fc9",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-auth-api-md-93dc0d19214e/width-80-tab-2": {
+    "sha256": "7b9a9dcf8c253ce1b9b28a08c887ec069bb5d27290da52b5a29ddf12c50e13ae",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-background-1-md-a163c0de633c/width-80-tab-2": {
+    "sha256": "348166117da0e4cc2c56eb2c4c4657d67f0aebd4b51c81915b613a3f1e831aba",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-background-2-md-c627d86cb1ed/width-80-tab-2": {
+    "sha256": "3e5934cb3e442152603bc8af0f8d021a3b9c8cf054bcd6c2c7ee7c9459ac42e7",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-background-3-md-9b57c81348f2/width-80-tab-2": {
+    "sha256": "ed5658a1c9ce8f726e870906eebcea1425f73cac9493884ff4dac395496be2f5",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-background-4-md-301e158b8aac/width-80-tab-2": {
+    "sha256": "ad002c232a20b7f32c0b33aac7a4e9532bf87f323f40832fa60887584abb6f9d",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-background-5-md-bf3d60762e25/width-80-tab-2": {
+    "sha256": "d24459336e57618617199aa6f194bcde6abafe66b057b52d6169ad6656be7125",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-background-6-md-1d805b8a944d/width-80-tab-2": {
+    "sha256": "170d50fb859021e3fc644dd59ce57b582ed8cc84e865347dad8c26dfc3f2b302",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-background-7-md-f39058643ebe/width-80-tab-2": {
+    "sha256": "f16eac9683a659876a7a9adff60916344fccb1034d2c72fbd2cc205cab020b06",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-background-8-md-e9e5b680bf58/width-80-tab-2": {
+    "sha256": "2b483b2a763b69d5d3d44ede70fe5335b0c073c0ea420c2bea4194143dd6d4e3",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-background-9-md-411c8b0f85ab/width-80-tab-2": {
+    "sha256": "337b3cef9c7be44552b322b36ac4a7f8eb24fb87a34c7383bb328568a9409bbb",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-filter-1-md-392c3b2d997a/width-80-tab-2": {
+    "sha256": "55bef67fd08d5e0d81423773b35923273a6f656d69d0984ca4891b865a09f3b5",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-filter-2-md-ab81a7f88b45/width-80-tab-2": {
+    "sha256": "82c3c669578824ec33fd1ec82e509cd63ec03db35c8bfa2ea9797267da0b5e28",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-font-face-1-md-9722a7db452d/width-80-tab-2": {
+    "sha256": "df929a8cc304058c8e0d32a23bb2741c00f16edf0fed16d462f6c35a652afa34",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-font-face-2-md-961c84dfc5cc/width-80-tab-2": {
+    "sha256": "888890bab57f1ac70760ab136f216e59a95e30243f01cf592d663d7245025281",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-grid-auto-columns-md-5ddd5f106692/width-80-tab-2": {
+    "sha256": "e30ac2ffed2d7c3fd9a72af00f411cb4ca4386a0640cccafaf4f587326882a3f",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-import-md-6792606a1d3a/width-80-tab-2": {
+    "sha256": "b3e4ed7c2b8fab6bb5b48d834360f93aeb35be4bff2a5c92cbfbb28369ac345d",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-mask-image-md-860d1ecb5162/width-80-tab-2": {
+    "sha256": "72743600976734166d966408b49b42ebd139669722c0990d6cf56fcc21699d00",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-padding-1-md-d08b496be0ac/width-80-tab-2": {
+    "sha256": "7c759d59642dae6cc7690738ca8094e4f60fedb35d7fec992799d28ed25547da",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-padding-2-md-816707ae0690/width-80-tab-2": {
+    "sha256": "0a8eacd28f78ed1c494b54d5f0d3ce170988a69e84276004d4e88897c300dccb",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-transform-md-d7fb0745d066/width-80-tab-2": {
+    "sha256": "09bbf06e519e42ac6c3446ed9783df10d9b76e00b71f7b6c07b5e89ebe2ed565",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-mdn-unicode-range-md-08f30e016d1c/width-80-tab-2": {
+    "sha256": "fe50fc4142c8ddb8c210ffc843cdf9dca087c87438151f03adbe38d8c2101ace",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-simple-md-35666b98492e/width-80-tab-2": {
+    "sha256": "1d345b9f909e836ff67ca3dda734d902dfe103682ee16386c4d146458620c66d",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-code-ts-trailing-comma-md-a6fa314abd6c/width-80-tab-2": {
+    "sha256": "cdeb4afc531a90a49bb41d2b82f89f2b0a44ec02bb27cb03e4b60313b8cc225f",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-code-tsx-trailing-comma-md-3df9d9dd991e/width-80-tab-2": {
+    "sha256": "7d963701266cc52e915c67cb1b9719d244b4ca11be6d6002a23359c5caf2c4dc",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-cursor-17227-md-f5cc979971b5/width-80-tab-2": {
+    "sha256": "2316de3d600d4dad6770e27b8a892377e704363d3aa09de4da23863279507014",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-definition-simple-md-12d31dbc0953/width-80-tab-2": {
+    "sha256": "519caf48154fad2a25e32eef1d66f4f9a8ae0909b24c4277309bc26f3993675b",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-definition-space-md-aea2c01739d7/width-80-tab-2": {
+    "sha256": "aa02b1d4a24235543801aeb400537a87e157017750a6cdd387377cf1b04b4676",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-definition-title-md-6c455e0aab9a/width-80-tab-2": {
+    "sha256": "6eeec4253aa995824bf81751fe97afe33fa6840feca1f4eacd3cc5903f59321e",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-delete-simple-md-ef7e66a20f71/width-80-tab-2": {
+    "sha256": "5f8dcf00466980479cd96e389f8d333942d224c58c64257bf22cd6bf784e151d",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-delete-single-tilde-md-fbdba697a4a2/width-80-tab-2": {
+    "sha256": "a43051a9ce8567f1a1261f5ec36b92c1e545bca31b0080238ef568507815d9ea",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-emphasis-asterisk-md-71f20cca921c/width-80-tab-2": {
+    "sha256": "f35d5aad4d4f412b7051f514f1b09c63e2a1123d3ab541220c0de65743b66b26",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-emphasis-complex-md-1535a2d50440/width-80-tab-2": {
+    "sha256": "523363b9a90188afcd6a5e65732f60417963b6af7ff82b39f7960499d167ded6",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-emphasis-issue-15032-md-1cc4575bd8d9/width-80-tab-2": {
+    "sha256": "432c15880c123727f1016df224c7aac90fcf78dd06057a41ea2b6704688149b4",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-emphasis-issue-16160-md-5d2262b633ef/width-80-tab-2": {
+    "sha256": "c13381504dee561dd83a197bc1991692f9286c8cb43d187f1a506b6293de0097",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-emphasis-issue-17286-md-0dadb68151c5/width-80-tab-2": {
+    "sha256": "93575b5e1c346268fb4ef5ce802ee46a2276da28d487e0399512f21f3201946d",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-emphasis-issue-3837-md-402cf24c0b9c/width-80-tab-2": {
+    "sha256": "7670c06b3e7c853b2547c67d02e295008e16ec69b19138d6b6568a7502b5b61d",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-emphasis-issue-6112-md-4c9dbf565421/width-80-tab-2": {
+    "sha256": "f37d50e623f83b67b00b0f1e9c5748e41eb99926349a2a59ae52eb8fb4412a62",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-emphasis-nbsp-md-b2cf39162637/width-80-tab-2": {
+    "sha256": "29889d0bf3f13d38f510ada3cbf4a44d2b06c60af0e5663cf414479b35c3a41b",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-emphasis-special-md-714233a31a80/width-80-tab-2": {
+    "sha256": "ef3a30a8517028da8071f35fb7aa8e7c13eac6b21f1a52146d2e215cb487124e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-emphasis-underscore-md-54fcc1b75178/width-80-tab-2": {
+    "sha256": "86cfed154bf3d28bf3ad5c04d3b265e3d55daf104959c3e7ae8d571be687795e",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-fenced-code-block-issue-17300-md-b2209b13a618/width-80-tab-2": {
+    "sha256": "395ea89a9312f6383fd1bc2143f5d92af30d27c486f00e4fe23e5f87b76c882c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-footnote-footnote-md-ea0049460a81/width-80-tab-2": {
+    "sha256": "b07d8a1dc56c17572e3303503ec80a576bc45c5e2f6ec546821a19a21d525230",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-footnote-simple-md-00ad2c1946e9/width-80-tab-2": {
+    "sha256": "252478d04c00bc7cbe933f723b0f3c1041afacfda1c6b5488a15d461500ee03a",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-footnotedefinition-long-md-9e1b1973f0cb/width-80-tab-2": {
+    "sha256": "4df9085f6c0152cfdc6a39b1e11f658f0b06327653a73a3f20f22801a17b9813",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-footnotedefinition-multiline-md-4cc60d6ae5c7/width-80-tab-2": {
+    "sha256": "18c52b98a416f14dba5b858a0519fa38ce878480545f5d2454a2ca8b8b2d3d65",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-footnotedefinition-sibling-md-b7d2f516636d/width-80-tab-2": {
+    "sha256": "25ae8ce3618a34effd3dfe85e6aec3efcc4d72ef8d23e0c9a4138fef9aa0676b",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-footnotedefinition-simple-md-59c42e960eeb/width-80-tab-2": {
+    "sha256": "a4b050a91831035b376bc82e75f713d9598222b0934ca67882bd24cf4116b059",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-footnotereference-simple-md-1bd55bd45600/width-80-tab-2": {
+    "sha256": "5008b5fb5396dd74f85cc7bfc1bbabd86621708949a8014e6ec016540b106e14",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-front-matter-custom-parser-md-bace2bf37c09/width-80-tab-2": {
+    "sha256": "7cc5ca091292702616da8772a85aa09e391abd0c51af81246c2c7a9b2bd1ec55",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-front-matter-empty-2-md-46f66b9eb42d/width-80-tab-2": {
+    "sha256": "57d0908b42c41a213cdcac667755eb7101381c5dc6c01fcb50e91e0b24921b3b",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-front-matter-empty-md-65f029000af4/width-80-tab-2": {
+    "sha256": "41dba800e9c981acc4816abd5cce419265b25d7af4db75b5a58df94597cca542",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-front-matter-unicode-md-8acd76b080a1/width-80-tab-2": {
+    "sha256": "6897c4410494d27338e3ba5e94b63cd5f981c4f3691d9eef352ee18d2561f8e6",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-heading-atx-md-2094607325f1/width-80-tab-2": {
+    "sha256": "2226e337b03df28dedae4b05dc649148ebf7f7ae590c4e2f8a4abf892491037c",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-heading-hash-sign-md-000583506a99/width-80-tab-2": {
+    "sha256": "35fd9fa1af6347bf3092c47a5cf392d283aef0c85cd46c2c6134046827391b7d",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-heading-long-heading-md-3fce533b5dc9/width-80-tab-2": {
+    "sha256": "172c1069e784d96c0a898926adfadd1e4f74e40ed5e89edab6d62421543d5c22",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-heading-mixed-md-9ee20e91bcaa/width-80-tab-2": {
+    "sha256": "e0a1ce7119c86623d5c510ee6b21024c93868af43b889a846a5afd1c6754df92",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-heading-setext-blockquote-md-7357bc7d99da/width-80-tab-2": {
+    "sha256": "587a1dac1c8bdf78e325100589483da08eb12bc8b7b39fba690c881bf310fbe9",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-heading-setext-child-md-b81a934acf69/width-80-tab-2": {
+    "sha256": "570fa35bc4fa8b233df230d80a6caa8f527dddefb88c94cc515bc1bd5fd16da5",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-heading-setext-definition-before-md-46d719a01f59/width-80-tab-2": {
+    "sha256": "6f6612fa8e95323c12d9d18504867c5d267fbfa3645034a445b9466f3e130979",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-heading-setext-issue-19148-md-34337d781fac/width-80-tab-2": {
+    "sha256": "e79e17e19077d517c17d4f58bc4ea9048c6997749a7183a29a8a6473fc5c2264",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-heading-setext-issue-6013-2-md-9bda83448597/width-80-tab-2": {
+    "sha256": "3be36b28f22f29d89aa4ce625f45ab0bfc2187ae1f65d358eef2c93138370127",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-heading-setext-issue-6013-md-0c1804afbecf/width-80-tab-2": {
+    "sha256": "f61a7e0fed27727758f6e828c4527db86918bfac094d32bbbfaaf3b61b723848",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-heading-setext-not-header-md-d22ac49296aa/width-80-tab-2": {
+    "sha256": "25baa79a9c16dbebf627434e55fef1f19704d40f2a39290ccff4c17231a2941e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-heading-setext-setext-md-2c328a266e6e/width-80-tab-2": {
+    "sha256": "e99a057cbf95b2a73092b8a935167dac234b1de082095ed87c0fe01ec23b87fc",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-heading-unbreakable-md-498c59946968/width-80-tab-2": {
+    "sha256": "636d1223a9895e1e13341156285a2c523a5434796c2145cb27328752d54537bc",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-html-beginning-tag-after-a-list-item-md-8fee523e3cd3/width-80-tab-2": {
+    "sha256": "5d973d6928198fba625710380c11ac76e8c805d7cb39916edacb1c0aec4283e1",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-html-blank-line-between-htmls-md-b74d4dccffbd/width-80-tab-2": {
+    "sha256": "c68cea7107a98faf7cb155428ae8a38c717cb5c0e0892b8288876bad0024cc9c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-html-html-multiline-2-md-e96a2d9afd6e/width-80-tab-2": {
+    "sha256": "a4a21859fa40acdaef97d0474f8e9f3bf05ba1a756091a2b0c70202af3ac0e17",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-html-html-multiline-md-341bb155fa77/width-80-tab-2": {
+    "sha256": "fdbf1a5b36cffa195edc34697399d3d1f4b75514aaa779bbcf0cf8b8e88d61c4",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-html-html-problematic-1-md-d37b3ebff106/width-80-tab-2": {
+    "sha256": "bccea56254b679906dab3f964d47983672ba698c276f3ed27e2a74d54a875136",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-html-html-problematic-2-md-498d0f6f62f8/width-80-tab-2": {
+    "sha256": "561904b3713af33ca7ec651054891edd50b12caa5eddc6938cb0e1cfa52440eb",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-html-html-problematic-3-md-fbf559bb582e/width-80-tab-2": {
+    "sha256": "26d7fd86c72fa65a620298bec5ad53cc13c27afd9d23af1f22adbe9ee96cdde8",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-html-html-problematic-4-md-28fa1468b0a3/width-80-tab-2": {
+    "sha256": "1fd27687935ea877390d412a81060693a25068bce80a74cb31949d1da2f2c50e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-html-inline-html-md-e4632016d755/width-80-tab-2": {
+    "sha256": "f9cb952d173cff513a062c2713661543a8145f5dfa34f25ae761f17d28fa3719",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-html-inline-vs-block-md-cc73fe939a3a/width-80-tab-2": {
+    "sha256": "8f3d68b03dd63d477322a7600da5e8f64c5f13b3ca8f2342906361d36a43192e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-html-multiline-attribute-md-1bfceca09500/width-80-tab-2": {
+    "sha256": "25693405d540d76b2f312ad6325497c4a55702545c605a11f9344801ce7a238e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-html-multiline-with-trailing-space-md-1d8092a9038b/width-80-tab-2": {
+    "sha256": "585624aad82af32080afbcc8d8b10748f07e22dcec95aa5294d5842cbdfc0739",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-html-multiline-md-cc73ea201383/width-80-tab-2": {
+    "sha256": "430e14853f9fcdecde1d35057184b7bba37cd9ce4daa65304623b9c4f5c66026",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-html-simple-md-9ef3f62f697d/width-80-tab-2": {
+    "sha256": "eb4481681c76b982bfb6f8aff44dba39b57adacfae96f4b9734e6938741d251a",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-ignore-indented-md-5ca6bc81d137/width-80-tab-2": {
+    "sha256": "7e0eda9aad849eaf69609a3db8d2f84b8e342a7237e3187e279eb6f2be4af879",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-ignore-simple-md-77a3eb340da1/width-80-tab-2": {
+    "sha256": "566fbbc07ae17f5b897ba84b008bfc134ba24c973f8cc0b1fbf188a80f756367",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-ignore-top-level-range-md-f10827d68d50/width-80-tab-2": {
+    "sha256": "38591b1a36011500f8567389ccf51e2bce39e24f807e69983cc9a18fc9dbbbdc",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-image-alt-md-b2558e740dae/width-80-tab-2": {
+    "sha256": "a353b5fdfe3f01fdb9d68fb0b4890189b16ac87411dee5561b5b842764f2c49c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-image-simple-md-39144d4b3d91/width-80-tab-2": {
+    "sha256": "324207e1fea5efb69a934e0285c55a0ea0ba6630a3d5e3f3cbb6049e843b6ae3",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-image-title-md-e2f6856f8e6a/width-80-tab-2": {
+    "sha256": "60db7c534c9c9278db7ed0c942574f2cde542c2af5c9cde80b5270129c550e77",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-imagereference-collapsed-md-261001ebb1bd/width-80-tab-2": {
+    "sha256": "a5a0ffbd5782fcac209c6b692fc9b4d1f655043dfcafe83c45127ffb9e69691c",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-imagereference-full-no-alt-md-8cc58af2c377/width-80-tab-2": {
+    "sha256": "514163536d8400e2eb796f8c032b94701f8f547c9eaf5dfea87647d506162208",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-imagereference-full-md-b18ca4d296d0/width-80-tab-2": {
+    "sha256": "6b600e5abbc50c7ac56fd28f99559c6f27f19a34522ee276b2d9cba42da75a56",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-imagereference-shortcut-md-72b938ec0d76/width-80-tab-2": {
+    "sha256": "bdfffdf068c49c42f4aed6fbe13764ab66bafdd789158a22f5e3ac0ce760502d",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-indentation-example-md-7bf1fdaca65e/width-80-tab-2": {
+    "sha256": "fc4adf8a2812cd30a4806547d6edb61c1b3e2f1b5a2b019cbf17f048af131893",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-inlinecode-backtick-md-61aeb5e8d667/width-80-tab-2": {
+    "sha256": "98b0bd46b6843489803d5a6883c998ffe5c1e5b929c8a30cefefa929ca056348",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-inlinecode-cjk-md-77adb67baa45/width-80-tab-2": {
+    "sha256": "7c9c70e40ca293c68d6002d5512821e9edd0c6e1ce4aeaca95d85e2e52a37376",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-inlinecode-escape-md-3a61f8274b64/width-80-tab-2": {
+    "sha256": "e569a09dab72e634f81162d331cbfdf844da2ddfbaca62f9dd423e60b889e67f",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-inlinecode-inline-code-multiple-spaces-md-6e7553e91dbf/width-80-tab-2": {
+    "sha256": "89bd6501864fcc803f5d60066845f69253a682866ff25a3e9a4f425755aef936",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-inlinecode-inline-code-newline-md-1ef44fedd577/width-80-tab-2": {
+    "sha256": "0983af68f236cb41c2660d415f53e57e72cd9d2d6bab1fa069dd17f5a1597f36",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-inlinecode-long-md-1d79faab9d18/width-80-tab-2": {
+    "sha256": "a038a9eab314acc71e575877ad7cd221a5c4923ef00a00986d8e7707a0458245",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-inlinecode-simple-md-eeebd25f0426/width-80-tab-2": {
+    "sha256": "055cc1a6868ce05d3f90006118695014fea9e4effb704da0b45e41ad5b42e1ee",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-jsx-semi-semi-md-f7eece33e18f/width-80-tab-2": {
+    "sha256": "67464dada3874c2c8f744499c104e39cbc1fc2bc1b5c982e838c0871c614d387",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-link-autolink-md-d16afd5af913/width-80-tab-2": {
+    "sha256": "023a5e1812e4a58ce0451d020334c624df5e533ac28fddaf16673ce4443ce8fe",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-link-empty-url-md-92f83c1af8f7/width-80-tab-2": {
+    "sha256": "9d9665311a3298f22ab7f37661dd578c3b006a364167cc80b421eb3498180dee",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-link-encodedlink-md-07096d7c72eb/width-80-tab-2": {
+    "sha256": "5797d9976005535f08bcd8cf4552f37a5f5428b0564af56470fb15e4a48a8bbb",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-link-entity-md-c426b38d2b4f/width-80-tab-2": {
+    "sha256": "4621347a10108933c3ae43654e0b46aae9019339288c9243a1bab3fbad6cae17",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-link-long-md-1e1c603cffb0/width-80-tab-2": {
+    "sha256": "8fa65276dbaa268f8558cbccb9fa9cddf8c3a0f94780130b98687ad89574478b",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-link-parser-regression-isssue-17682-md-d1335687bc31/width-80-tab-2": {
+    "sha256": "d66d61a9f99e5dad8907a6f0801e826eb2aa20de63fb3f89199539833f7b161e",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-link-parser-regression-issue-6078-md-c19b405fdbfe/width-80-tab-2": {
+    "sha256": "8a2a3e3362707fc979d0a9f2ef10b06a722f7a13f0597aa6e1c339ad8bc0c3e1",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-link-quotes-escape-in-link-md-3095f15efd1c/width-80-tab-2": {
+    "sha256": "b751638437a4d1ecf3a3f11b6516a9b7e18e8c9f2c60f58f7135b55467e0fe21",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-link-quotes-title-md-2212c0bed189/width-80-tab-2": {
+    "sha256": "998835bbff547e4ae42deb5ef1f915c8fab9ef2415f6442c8cd20060320d1509",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-link-simple-md-7ee3977ea358/width-80-tab-2": {
+    "sha256": "dacf6c686e47d40ae14e7d6faee0fe0edca1eb188a38afd1a140ba9dac0c10ce",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-link-url-md-457bee467d87/width-80-tab-2": {
+    "sha256": "e59cbfd145f1b0065f3b947697ef593ef923d5f3bd41431dffc5a9d5b7bb8e3e",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-linkreference-case-and-space-case-and-space-md-9af14b75dd67/width-80-tab-2": {
+    "sha256": "df51d1ebddc54eedfa0b4d9d897f0d9cc537d33208975b285b2778f224505dc9",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-linkreference-case-and-space-issue-3835-md-642f7cac2126/width-80-tab-2": {
+    "sha256": "aa010f65a962f4ff1b1b761461f1f05c0e7d5fba6aab02737ccbdf926cca85f6",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-linkreference-case-and-space-issue-7118-md-bb64df8ed212/width-80-tab-2": {
+    "sha256": "45119283e0cb019b1305c5bf9cf175d05fa3388d1b05861a9b4a3fcfcad2b31c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-linkreference-cjk-md-602d512ae34c/width-80-tab-2": {
+    "sha256": "60fed103ceeb8fbbb8280aae6e50984383efad96e649e85948c6ec2757f49618",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-linkreference-collapsed-md-1f16465fec51/width-80-tab-2": {
+    "sha256": "586961ac5adcd824c639f1b79831b34bbd42ef9f4d3d57cb79f2ab2aeefabf6e",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-linkreference-definition-md-dc6941a389ee/width-80-tab-2": {
+    "sha256": "2bc1b668443553a7a89711b8b4cd97493c944f3a914a763941583922130b4d09",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-linkreference-full-md-36360bf53417/width-80-tab-2": {
+    "sha256": "77db48c965c79f9e4fd9fa3a4e31c5e93756eac03027d5f8fd991e0a190e999c",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-linkreference-shortcut-md-c563c4eb92e8/width-80-tab-2": {
+    "sha256": "74d8a2b44f8f5172c40aaacc7f3b7c4a2fb4482ae700d10f55c2d597012af329",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-linkreference-title-md-ed330f7d71b7/width-80-tab-2": {
+    "sha256": "5846eba8cba20117eb268c91fb01910e0770827dd1c61d6c4a32591dd9c8e0ce",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-linkreference-wrap-md-a32bdac71b72/width-80-tab-2": {
+    "sha256": "2f072d1acb3726e25a76bf5dd44691392bf192173373d159969a3ecb9e74cf61",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-liquid-character-after-closing-tokens-md-ece8116a1361/width-80-tab-2": {
+    "sha256": "67e34f13fbc270cc5f9a9dc9b694af3bb249af07ac26805695684a700eae10dc",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-liquid-example-1-md-7544aa1c9c6c/width-80-tab-2": {
+    "sha256": "04b5f9fb244c89f12b91d2924abcef2b3fcabd4a0606c733ef8d13e15ff92148",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-liquid-example-2-md-313351b9c88d/width-80-tab-2": {
+    "sha256": "aff46e15e5ee1670614c8b49a6622e3cd6de3bf6a17e011090f68a95bf8214b3",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-liquid-issue-19386-md-428da04f904f/width-80-tab-2": {
+    "sha256": "4c59289e3dc4640bce394a90e69f006f70c41d67a097b8d68882c62d27c2d320",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-liquid-issue-19488-md-2a558934d71b/width-80-tab-2": {
+    "sha256": "49a307ea712f83aaa4325d396fd88fdcbfbf33dce047195296a73df922fa3447",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-liquid-issue-19724-md-198ea66a8596/width-80-tab-2": {
+    "sha256": "5c8ab42e22fd947d13e1f9d30eff592afdc40b8609e270a404d8fc1899be37b4",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-liquid-issue-19985-md-5afdf1ed8b5f/width-80-tab-2": {
+    "sha256": "91315ab89cb3efdd869508abd5e012f8800d1936fed34d4c5b5ae99a6adfe788",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-liquid-issue-20083-md-2264798bf36e/width-80-tab-2": {
+    "sha256": "874f522d15d8118bc93609280489c6f67a5d05c98ef7eead12c45ece779371e9",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-liquid-unbalanced-mismatched-braces-md-7cfd1006058d/width-80-tab-2": {
+    "sha256": "02261e20da06ab711ef9695a86a3ffc240869992be4b2f1be05b8029835c08f8",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-liquid-unbalanced-object-close-only-md-442435735e50/width-80-tab-2": {
+    "sha256": "fe2fb202caf527eb0ebd6b7c7fc477b42b393d9c0de5438f88fac855a1959a59",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-liquid-unbalanced-object-open-only-md-ef84cef9a612/width-80-tab-2": {
+    "sha256": "a56ae4de3e5c165ba271e4510373b26c42e2b21c6e8068a0ea811b0508950dc3",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-liquid-unbalanced-template-close-only-md-85d421316065/width-80-tab-2": {
+    "sha256": "5a724070cf9cd132373adb90452a8a52c2749b4b39e79be6c0aca7f8627f685e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-liquid-unbalanced-template-open-only-md-2885fb767c63/width-80-tab-2": {
+    "sha256": "4f221e3b3f6f7dff2100362e6ae68482b2865fcaa97c7f0c22ebbab7e9fe1f84",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-align-md-58ffa74bb690/width-80-tab-2": {
+    "sha256": "abbb031c990139ef9d8653595bda629551140999eba06567a1deef21a34fb7eb",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-blank-lines-issue-17746-code-before-list-md-a95abd213503/width-80-tab-2": {
+    "sha256": "59307c11cc485d27c9f158ca0347017730d94a983aff52a7043e2ec2a6d17116",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-list-blank-lines-issue-17746-code-sibling-nested-l-d6c0c85187f8/width-80-tab-2": {
+    "sha256": "b6dde6bcc6a15dee4f3f8fb17f4990c81c95d5efa4ccc48cd7cd1708fbe9a7fb",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-blank-lines-issue-17746-fenced-code-then-nest-6307d2e6c738/width-80-tab-2": {
+    "sha256": "e555f67067a14e797ece4b22cb200d7dbf8e248d6c995312c2a69e796e699006",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-blank-lines-issue-17746-indented-code-then-ne-53c117da8bb8/width-80-tab-2": {
+    "sha256": "eed62148d5383cc227f2cf8af56a92fd26952c8f192dfdedf0454fecbef0f18f",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-blank-lines-issue-17746-md-1c8b648069c3/width-80-tab-2": {
+    "sha256": "2058a5db08c8892bc7631014be62ffa4ec24d3e963b43387eea420e08cab5979",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-checkbox-md-9dbc021a54d5/width-80-tab-2": {
+    "sha256": "b6a59f95a388129d499113a8a48abc0b7bbd4ab95d1066ae5cc68a13f782410c",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-list-codeblock-md-c2f2eac4e01e/width-80-tab-2": {
+    "sha256": "89b6acfba085fa30bc74d8946ee4e3d9c93f9ee5b785e485a96116c2c81487b2",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-combined-lists-md-62e8350181d4/width-80-tab-2": {
+    "sha256": "0738adf1e98a59bc709ce4d932a0d38c2f08eefe3101c1302f73ce858fa5d38c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-followed-by-indented-things-md-1eca1418bd40/width-80-tab-2": {
+    "sha256": "dbd8867ece1437a9e14ec2e083666c5354f8af3a2c39289172b37891180fbc37",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-git-diff-friendly-md-9759cd6e8c80/width-80-tab-2": {
+    "sha256": "10074bad460a384b52fc8319236f53d0317eb9e53ed0f264bc9fd2625a5e728a",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-html-before-nested-list-html-block-md-2b80e0ec6ef9/width-80-tab-2": {
+    "sha256": "ae75b4030f67d7502aadeff0e2e30b76125d4b5f2724f4b76da4422b3a6b5b63",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-html-before-nested-list-html-comment-md-4cef171280d3/width-80-tab-2": {
+    "sha256": "21bc12f90826efdfb7ae0d79d69e0373145f9aa3046f1b1ae9a481209084a1a5",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-html-before-nested-list-issue-17738-md-f4001f8134df/width-80-tab-2": {
+    "sha256": "e5b593e5bd569b6fbc643dac14f1f02c5a163039139a43e235666372dacba625",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-html-indent-issue-19986-uneven-indent-md-5360e9976809/width-80-tab-2": {
+    "sha256": "242f2388cb500d226c1f952add50770b212b8d535c18d82602cda295c1793df9",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-html-indent-issue-19986-md-bd7fde8b4a39/width-80-tab-2": {
+    "sha256": "c621f3365536dc0d96bc29d30d1ff45e7a759707e094c7aec2f1f3b1fdfac91b",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-huge-first-number-huge-first-number-md-7f5ce03b752f/width-80-tab-2": {
+    "sha256": "bd2f957a9492af81e94ad11a6c9d8234d66f955b9fc53a38e0c47d6ccd05bb54",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-indent-indent-md-1fb126e6461b/width-80-tab-2": {
+    "sha256": "9ab8078e9618d95c2747390fa6991a7360c53b7ad9c3f36e1528db20c4342935",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-interrupt-md-a4ebd3f49d28/width-80-tab-2": {
+    "sha256": "6ab9d9a7423d25fe69324bf1360cb31cc299f2a18260f29b26c8989df61f94ff",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-issue-17652-md-49a2c1036d75/width-80-tab-2": {
+    "sha256": "cb0eee33405066f6414db4d51240af9367bb57ec20e4c97dd3c4ab9103c44365",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-issue-19644-md-b9adf3dfc1fb/width-80-tab-2": {
+    "sha256": "59f823744fb7c2f92c7372fad0abe3cce3488cd1a5f9c222873d85a0ca6b4c3a",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-issue-7846-md-662485f7ef87/width-80-tab-2": {
+    "sha256": "8f41e57a57f8d9337bc6a350a49c4094b576b941cf1bdff3e60ff1b55a23d8ff",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-issue-8004-md-c285f26dba95/width-80-tab-2": {
+    "sha256": "0921a275e0e4bdf577878b23b364241615c7380c5e6162674a5a40f473953744",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-list-long-paragraph-md-837e2b3cb949/width-80-tab-2": {
+    "sha256": "61d42cb8483c58a6be0eea66830686aecffd776f6a7ba84cc564f1ef633245e3",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-list-loose-md-1d85eea07c85/width-80-tab-2": {
+    "sha256": "5eb5921e5c9c66f605ed85ae18f878fdba6598c855b0fc60d11643e1ac02fe51",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-multiline-md-805133e4513a/width-80-tab-2": {
+    "sha256": "78d0945d7f5259575d46db8f8c2f82a5565945eb807b9307264cc4815b1018f5",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-list-nested-checkbox-md-4bade8e9aa21/width-80-tab-2": {
+    "sha256": "5053b1a7ac12704d2d9105bbe9eade3fcdf2bb6d6d77b72773f2519cb16d3766",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-nested-tab-md-c39ed0d40b99/width-80-tab-2": {
+    "sha256": "621f4e7279b20f5ed56af0e0c44fc33c719f925aa658d221d5021ccc3c3aa073",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-nested-md-1600487fff17/width-80-tab-2": {
+    "sha256": "78a2205ce75c69982acc39a75458e17544bb264bf414720accee676a7d3b2528",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-list-ordered-md-b67892219f77/width-80-tab-2": {
+    "sha256": "9933b091c8edc153cb0f332bf4f9aeec50d7a92cd559532ab87e8cdb1c4eb1df",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-parser-regression-issue-10063-md-80a2ff565faf/width-80-tab-2": {
+    "sha256": "a7b143985acb3ceac88cdee8e2356d92d122fb2a44588639e5c661144a186259",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-parser-regression-issue-11202-md-b1a5870178c3/width-80-tab-2": {
+    "sha256": "bccbd1f05eda82e8c418de480a398c62ccafccbd2deec2d7c2acb62d2814b34c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-parser-regression-issue-12677-md-663822dcb0ca/width-80-tab-2": {
+    "sha256": "8605252944a2df3372022bf1ddcff22857105310ee4db5b457347ced1eb14eba",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-list-parser-regression-issue-17778-md-cdd9f1f583b1/width-80-tab-2": {
+    "sha256": "950a28e9b07359e7412c4ae45a87711dcdf750372d2ac6103d27a8f1d3728977",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-parser-regression-issue-19146-md-2fa0bd6bb65e/width-80-tab-2": {
+    "sha256": "8e0e1c3cf1ba702140567f6642b6d88669388e769b343de31ce1907347ff4897",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-list-parser-regression-issue-19152-md-806708aad426/width-80-tab-2": {
+    "sha256": "9f6468ab23cf59ef8befa9abc80cacb547be325868bc52c4c3672611ecacb8a7",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-list-parser-regression-issue-7474-md-9651d58b9433/width-80-tab-2": {
+    "sha256": "603bb23ae3ffb61382f935b2508da51742744af642a32c8efa1cb5025f262d0e",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-list-parser-regression-issue-9314-md-34a583a7b85b/width-80-tab-2": {
+    "sha256": "ab42e5c6e3e78d99596480a96ecbb8450a45658b4a4e5ce33a2c67be52e1f237",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-separate-md-6d8c1f040f3c/width-80-tab-2": {
+    "sha256": "38904245ea1b5af25295442847d1b3c64ac12b25c31121f66c54398556c64026",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-list-simple-md-f66c791d7ed7/width-80-tab-2": {
+    "sha256": "d1ee2a7ed41372cb58181b1e523a82c27275162046370606624e43f23f3f79be",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-list-start-md-e3b47b678fef/width-80-tab-2": {
+    "sha256": "276149368fe8dbde9633cfebb004138a7e1627cfb27279e52f7009808aacbe80",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-tab-width-indented-code-block-md-e33194a72991/width-80-tab-2": {
+    "sha256": "e0ba4094f77f51bc9487747e7336963da320f690e433e14f864daea6cf42416e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-tab-md-d5bd7a2f25f7/width-80-tab-2": {
+    "sha256": "86c3e34dae1915cfcca5267c1734cdc8bd79750b3047d31ded60c82dbf46aa33",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-list-task-list-in-html-md-6f8c72666744/width-80-tab-2": {
+    "sha256": "d7f434bccd8c270db733199f1957ead63b67f8ffa857a860ebf54aa5b8afd817",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-list-unordered-md-881173681e91/width-80-tab-2": {
+    "sha256": "2173b9f6c0e3f12876bf113aafd444ade9b42dfec9a6274186ba645f69af47f4",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-long-table-long-table-md-3998c89b2761/width-80-tab-2": {
+    "sha256": "bb21518b43748f1aa2abc77d16be4c8202fccc6e64b39fe239995e704d2824bb",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-markdown-real-world-case-md-bdfcb6856f8f/width-80-tab-2": {
+    "sha256": "af2a1dff549c69ee17cab6cf6a1fb0589e3c65ca5a0482f2cc83ba4595be1efc",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-markdown-test-case-md-4429ddf71408/width-80-tab-2": {
+    "sha256": "bf3250cc8e25f06b75ac8c1361f79d4f4f715a14ce054b25d7aafda210e81ddc",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-math-dollar-sign-md-d76a7afe2676/width-80-tab-2": {
+    "sha256": "0864f457354f755ada55764ba81867126e129de3e1f54d5390cac204e482b6b9",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-math-empty-block-md-a50ed25d46d0/width-80-tab-2": {
+    "sha256": "f05fb08cc5a639618b30019b016dde6eec641ae64a4e6d780ce5aa33a18f030c",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-math-issue-12793-md-ff0e64a5dcf5/width-80-tab-2": {
+    "sha256": "7fd4dbf50837d3d49b5de1393757ffef15e01844ae699cb5392eea0da587b0ef",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-math-issue-16664-md-c4eea0e1c98b/width-80-tab-2": {
+    "sha256": "3e536f7a65863888927532180d88d6ed9b1c991ec78e7548ecf4865607d65de1",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-math-issue-20135-md-ffd01cc18a97/width-80-tab-2": {
+    "sha256": "526ba31668eca6551855f343f71668002c68ff4ab8c069db0260bae9274e238e",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-math-math-like-md-79befdcdfe56/width-80-tab-2": {
+    "sha256": "cffe4b086aa76c802a53596eeb7730231a0b450625240513fa7b31e9216e54f7",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-math-remark-math-md-ba81dffdda1a/width-80-tab-2": {
+    "sha256": "021b815ac551eb85c07723c1849c9049c5883a948959432be39e124e01e4855e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-multiparser-css-css-comment-md-05d25e80a346/width-80-tab-2": {
+    "sha256": "a90f998ad7c5cd79a37253a7bf298821d26e32806d6d1ea36a55e7ab401f3458",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-multiparser-js-9734-md-e7c98bbf664c/width-80-tab-2": {
+    "sha256": "312a2ef20d7d3e9abaf3bb3404efad52affd86dac1d60f778ac04fe7fe558522",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-multiparser-js-jsx-comment-md-4396d9ea2843/width-80-tab-2": {
+    "sha256": "89902443ffb26f36cdc754703ceabf92d646caf08624e52dbc65969bb0393c16",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-multiparser-js-meta-in-code-block-md-4833d24f2bd3/width-80-tab-2": {
+    "sha256": "9a2ffb44a54580ec2b647612320026d5eeabfa8cff638c04b533faea711b052d",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-multiparser-js-trailing-comma-md-09ba6c821cda/width-80-tab-2": {
+    "sha256": "e7747e3072d2fa56c2f6b925b3589317eb61a99776608124bf5594f6605dbae9",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-multiparser-json-invalid-json-md-57b093956bc8/width-80-tab-2": {
+    "sha256": "7a7582b5d606781f6148e49094a14543b7d2599918f6179d04f02ed9f2b9f6dc",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-multiparser-json-jsonc-md-b1ae62580e45/width-80-tab-2": {
+    "sha256": "668f48dbf1ecdd67c19eccaad0130f0f71703fb5b1f69daf360fcfd3076324d6",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-multiparser-json-trailing-comma-md-2963c3f181ed/width-80-tab-2": {
+    "sha256": "f1fc4a946e3cf5c9cd7e796459b95c6bd7b1312eb4e26867d317be2a3c70ef79",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-paragraph-cjk-md-c42c7b3f6a02/width-80-tab-2": {
+    "sha256": "d6bb3306ffb8d164d47568e249ac396fa412554325c99be7a7bb3e62b0a44ca5",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-paragraph-inline-nodes-md-74126aa299ba/width-80-tab-2": {
+    "sha256": "5462ab1bb9f20a1a129f5bd383f23f3df275738d5bb628efcfb85505716f63f0",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-paragraph-lorem-md-48ec92773fa6/width-80-tab-2": {
+    "sha256": "3c86789bd644b9afa4755cbd84706bec67508a969e4cacdaa89d655cb61e71ef",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-paragraph-simple-md-bac0395e7b35/width-80-tab-2": {
+    "sha256": "7667bd315aa7489b9b17fbf28b3ba2a0f422a3c3fde195daac12264694950197",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-paragraph-special-prefix-md-6849ec445f7a/width-80-tab-2": {
+    "sha256": "48d1c755243b82f1a7716ded7fe39c88984ce329a3b21fcded3f19bae009859d",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-paragraph-whitespace-md-48e048e54a95/width-80-tab-2": {
+    "sha256": "bae4945b84fcfef5f989cd940aca36a7560d5192a0e40322ffe30c8a78c2e67d",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-spec-legacy-commonmark-0-30-example-334-md-819819b7524f/width-80-tab-2": {
+    "sha256": "61ab2ad4270f4d778adb20e04b1005cd9e04ee79a077e13db72fb170ab69b7ac",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-spec-legacy-example-11-md-729b05124f56/width-80-tab-2": {
+    "sha256": "1fbfe53a6350034e08173e57856d41100bf945bed4362ffc4c96bc43bca85986",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-spec-legacy-example-15-md-2a7a58bfdf21/width-80-tab-2": {
+    "sha256": "ad4a729df31fab7ff36fad8c97d7dc5321a36f19a4df7f8099d94c0d091ab167",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-spec-legacy-example-215-md-ca2d040bfa87/width-80-tab-2": {
+    "sha256": "9da7eee7efd418ee5dd2537a2627af4f5d35b4884b7395cd3d0ad779a01deb70",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-spec-legacy-example-46-md-53bd750034ad/width-80-tab-2": {
+    "sha256": "ecb6ad537973c926074700ad6107f372ffde32c8c5078608d511bd591d883ac5",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-splitcjktext-chinese-japanese-md-5bc1f7183bff/width-80-tab-2": {
+    "sha256": "39c4aaa41a73542ae0e0598a9fd7a878184b53702486df07226766a181e71f94",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-splitcjktext-cjkmixed-md-115441d9f291/width-80-tab-2": {
+    "sha256": "f92a51598278eb7c053bbac42ec0356b8a1e4a24e7e6bd548c82ed0a2d2334af",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-splitcjktext-han-kana-alnum-md-e00d6978eb98/width-80-tab-2": {
+    "sha256": "742b2640f6712fecea56fa6a521be98f1f0b178076fe9a312b678dfd355551fc",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-splitcjktext-korean-md-019c027c2e19/width-80-tab-2": {
+    "sha256": "a99ab9a6210095a282cc57c05af4db606ec021fc568f5cedd44a0942a03f0c86",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-splitcjktext-link-md-25da19cb6987/width-80-tab-2": {
+    "sha256": "b71a12171f419d37188fa3982f6875410c0b764d945c18e288bd0dd2cffb4ec3",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-splitcjktext-mixed-md-ea6a544592b8/width-80-tab-2": {
+    "sha256": "3decf2e631d3bfefbba680bb5726b6231f400e371418e6944875e5712087996f",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-splitcjktext-space-md-126a1ffd4a48/width-80-tab-2": {
+    "sha256": "b21dca757d3fd3af53710a27d8efe22f06b8062e272255076028e5a3cca31a52",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-splitcjktext-symbolspacenewline-md-5344349412aa/width-80-tab-2": {
+    "sha256": "b2b2620c29ac7cbf7fc18772945f92d06c8018a8394f2df56076473daf1aab48",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-strong-asterisk-md-d7f74ab43917/width-80-tab-2": {
+    "sha256": "8bb16ef277ff39052986a5dafa01f62bcac667d3541c6517d0bdf136d77f42da",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-strong-underscore-md-0f5cc670e845/width-80-tab-2": {
+    "sha256": "d3a4c04d3a183c8d2f920be5a67887bf7eb7a79c4b4026e1dfd1679616434fb5",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-table-align-md-d363eca3cf83/width-80-tab-2": {
+    "sha256": "397841c8f2765967634f8803bd0e0c482724dc4d83a98c456729d48349a8828e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-table-cjk-md-47a32a5cbf7d/width-80-tab-2": {
+    "sha256": "c5b725609cb893bc5ea0186079e7029446a30413d846fbcb0312390b6215ef93",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-table-emoji-md-9c2a398a296a/width-80-tab-2": {
+    "sha256": "8c3a123584ad0e3d8270e699266d06487fc431c05940e5d1658abc1de0544999",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-table-empty-table-empty-table-md-97dc6b6ed930/width-80-tab-2": {
+    "sha256": "327decbd25bb5c6a44e67fb33ccbfc05693e753a64c05169e220f323e7939003",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-table-empty-md-5eefdd9468d9/width-80-tab-2": {
+    "sha256": "2661557d91a04d586050be6d364ff3f12f989ffdbc5a030281d062cc60c148a9",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-table-escape-md-08c897bb704d/width-80-tab-2": {
+    "sha256": "ec13d5c66daf3592f46af0be0821025ff74df7bdebc138f4df17a0b98837ad41",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-table-html-md-83325f1ab788/width-80-tab-2": {
+    "sha256": "4b57319c4f357ef2ad779e27d94e1279c0658d8608d679082065cf2e4fd577da",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-table-issue-15572-md-01142fc1d878/width-80-tab-2": {
+    "sha256": "d19e3208fc7d1174b849676853fc62570415f837b80f8ef2fded32650f93f37e",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-table-simple-md-097d81253908/width-80-tab-2": {
+    "sha256": "f794a2188af44945ce03f96a948c447cd5887ca45b767ece1007146c1e445335",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-table-table-md-8a8357f5537e/width-80-tab-2": {
+    "sha256": "28460473bab6d6e3b333a25b94ec7c7c1409b5fe0c2ef7635f6b2dd30c6c46d2",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-thematicbreak-list-md-36c2f6d1dc7f/width-80-tab-2": {
+    "sha256": "b6443257c7aa7a0a330121e617c3b1c48f0ae7c1783f81225ad246c95390f765",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-thematicbreak-simple-md-05d9b44c39ec/width-80-tab-2": {
+    "sha256": "d74d81a691ea61a605c5b588ba06e23c3d04ac0618fc8399c9a0d12fad644279",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-toml-empty-md-de25941b4551/width-80-tab-2": {
+    "sha256": "c0082baf2e5735874303caa28847a1b1766c3af49b8980ff91d80ec1a7b7ba22",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-toml-simple-md-2c8460ec39cb/width-80-tab-2": {
+    "sha256": "e09c323877b2aab56bdd9e890958e238b6c38b09bb06488abe4c7f50acfd4859",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-wiki-link-additional-spacing-md-28d3ba6275ad/width-80-tab-2": {
+    "sha256": "8941c97bcead374a86503061137f09a2fc8b2077a63233e6ab02134eaff9a4ca",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-wiki-link-alias-issue-19525-md-f9caad34bc60/width-80-tab-2": {
+    "sha256": "6c6a07c120ee68a65b0bdab2d2f41f46ad43facf28b92fee14f632dc284da5c2",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-wiki-link-end-of-line-md-029a136bb071/width-80-tab-2": {
+    "sha256": "0672b2ea818fb6f07da57d279cdc5183094e217d323e88d6fe1ed392a47a8063",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-wiki-link-exceeds-line-length-in-prose-broken-md-c340517adf38/width-80-tab-2": {
+    "sha256": "f4bfaa305023d6d68514db8db35ade58d8695d9464e7ea9a9d36d9ffd3d07e5a",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-wiki-link-exceeds-line-length-in-prose-md-15f592138a18/width-80-tab-2": {
+    "sha256": "d7e0bf5351c7ddc9a552e9c89450fbacfbc470f8e585beda5d7967d87d4279d2",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-wiki-link-exceeds-line-length-md-693856870f50/width-80-tab-2": {
+    "sha256": "10b7dc0a12ac6b51bfb67da838c0a88b7790bfe277ad463d3d46782b07b8224f",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-wiki-link-extra-brackets-leading-md-683b402ab3cb/width-80-tab-2": {
+    "sha256": "6c7d64b2f5fdb0be742148db952bbdf7bb9d1465efdd2a7d8fb89c4c0931f5a3",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-wiki-link-extra-brackets-trailing-md-07d0807ecb4b/width-80-tab-2": {
+    "sha256": "3976ef7e1cc5b5985250d9de81c931db3f91749668e134da282653bf7a6044cb",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-wiki-link-extra-brackets-md-5d00d4b3464f/width-80-tab-2": {
+    "sha256": "47c661f9adda65ae7c99de00a1aafd8f56872e200ee23f58698210bb01aeb63d",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-wiki-link-multi-line-md-3473a457654e/width-80-tab-2": {
+    "sha256": "d1325f8d375f9b119a4c026446476fec788a52c680edba536c62feedd96dbd14",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-wiki-link-nested-link-md-5e859830dcba/width-80-tab-2": {
+    "sha256": "80c75119bcc56ee91571fa71ed9628cf4340aaa69fb6bc07b38dc5f67a29fbf9",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-wiki-link-simple-md-eb6a92798304/width-80-tab-2": {
+    "sha256": "9d61072269eb5d5c9f528e2dc77f52155e58ebbd9727cc8c5b9b8c705f2ebca2",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-wiki-link-with-whitespace-md-473bc2d1b94a/width-80-tab-2": {
+    "sha256": "117a0d509d425a263d28aea535d88a4c810308df223145f4a7425b1757a0f337",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-word-escape-md-b08e5f44ab90/width-80-tab-2": {
+    "sha256": "b2781094fa769ddd4bbe82e272ff24a45b18e4fdfe6ef73fd675a319accd118f",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-yaml-complex-md-9bff5df68a20/width-80-tab-2": {
+    "sha256": "647adcbe96fc871f2e6a234c851d1ee2d5e9b2ee2566abbe89f4a2f9f953c380",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-markdown-yaml-empty-2-md-7a9ffd74488c/width-80-tab-2": {
+    "sha256": "abbe5c65ee29fd3f0f947a40cbfd4a6529624d15aa523d22ac0c81a09d45aa4e",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-yaml-empty-md-3e6913523cc3/width-80-tab-2": {
+    "sha256": "43d8652bd4939221a830902c1d7b5c501fdddbcdc5040d0123f8eaaecd9f20fd",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-yaml-simple-2-md-0d21ae30b426/width-80-tab-2": {
+    "sha256": "1d51c50bbd8826a5387059269dc3193fc44a01c3ec73129ec252402589bb4b78",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-yaml-simple-md-a56993d69be2/width-80-tab-2": {
+    "sha256": "0ea56a1398af3608b25ac47c5f821560f4807388fadfc55d5574c1b12a23ad16",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-markdown-yaml-trailing-spaces-md-7bceed86c8c5/width-80-tab-2": {
+    "sha256": "35bcaeb247fda44b61b773fdc501214602c9eeaf1a9a68b1826f516de21e0f67",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-disabled-markdown-front-matter-wit-53341e0ee4ed/width-80-tab-2": {
+    "sha256": "ad8ed5de88375cac6643bfc5d001a710e90ebdd3b8f99ddbd623b21358d05fe9",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-disabled-markdown-front-matter-wit-1efe1aed5497/width-80-tab-2": {
+    "sha256": "1a6ce0856cd0af569a7d7dab77c5596c70d58d7e7ae91675b0c90185bb81ed12",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-disabled-markdown-with-noformat-pr-320ba5ebf385/width-80-tab-2": {
+    "sha256": "19af59b106c4d2d4f9706620bd633d71d693a0ba06e173adb047859ef8c353e1",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-disabled-markdown-with-noprettier--b2149f294052/width-80-tab-2": {
+    "sha256": "392510756567dfc0865e312f3e216d08f32248b2b19f771abfad01a13bae27df",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-markdown-front-matter-with-noforma-55e874547927/width-80-tab-2": {
+    "sha256": "141f3e4d1a39e73ddd10a4fbd031b4effe69d01cd48d31699922ef359e36d424",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-markdown-front-matter-with-noprett-7801f6eb2ce5/width-80-tab-2": {
+    "sha256": "1d2e6e0adca585042cda66328e16f9cbbd5316518de748a3d4767d12f07e0c1d",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-markdown-with-noformat-pragma-md-1c771a75d84d/width-80-tab-2": {
+    "sha256": "a6ad9975b223b61f0507358b74ced65aa15bcef467d81a7fc05658c7048e36a4",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-markdown-with-noprettier-pragma-md-2e381f6b3aff/width-80-tab-2": {
+    "sha256": "85dfa095da57c26e655205b3c56e92f2b91ff1188cc86a9509b613e0be2cd02b",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-check-ignore-pragma-markdown-without-pragma-md-42c1cbc9522c/width-80-tab-2": {
+    "sha256": "33441150b92feba53ca028203d222420e2bc0d022619cb4e139d111ca536cacf",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-embedded-language-formatting-in-markdown-front-matter--3f51073e3177/width-80-tab-2": {
+    "sha256": "d4cfa062e9f08e4e0356315cd01a0993c410400a6a04f23dfe6cb3af88da19d3",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-misc-embedded-language-formatting-in-markdown-front-matter--8bfeaa1cde57/width-80-tab-2": {
+    "sha256": "4a840afbfdfb1dd5c47d6c7de83501e44fd34b3e915c7aa32431723d07ad728c",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-embedded-language-formatting-in-markdown-issue-16342-m-891b0bd6e184/width-80-tab-2": {
+    "sha256": "01b34d02e66964d58009860bc1480314885612e2470e70f80c177982cd9361d3",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-misc-embedded-language-formatting-in-markdown-test-md-ed58c5a0d9f0/width-80-tab-2": {
+    "sha256": "95b8d7ccce2f38f56b7a14f305ab40c28379b99dd3caf95e3992046f8e4d0625",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-insert-pragma-markdown-front-matter-md-894c6377e2f8/width-80-tab-2": {
+    "sha256": "f3a529d31a11807486f47b95274d0be9c136038153830461367224a0d6a052b7",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-misc-insert-pragma-markdown-simple-md-d56d748f0495/width-80-tab-2": {
+    "sha256": "eb2b1a2dc14d7bab994c7d44cca72c31012605e0c345e68c2620216ac37084c5",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-misc-insert-pragma-markdown-start-with-comment-md-a1316ec022f9/width-80-tab-2": {
+    "sha256": "cc2443b93ae9708caec8962300498621fa453bffeb186feef1ade7f729daba3c",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-misc-plugins-embed-async-printer-with-aync-printer-code-blo-ab2bc51fb9d6/width-80-tab-2": {
+    "sha256": "de35d88397ed3e59fa9a284ca5160675e68fe27990c4217160ae0d0f3f4973ed",
+    "why": "Prettier adds a final line break."
+  },
+  "prettier-tests-format-misc-require-pragma-markdown-empty-front-matter-with-pragma-f4540491cb29/width-80-tab-2": {
+    "sha256": "c12d1940ec5bc5dee0939b62f6f31de9c88f4faf593b9b29a34c2c75aaa1eb35",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-require-pragma-markdown-empty-front-matter-without-pra-a47156da2547/width-80-tab-2": {
+    "sha256": "72383744a0cd074dfc6bfc21e0a58e4df714b84676ec83edd5eb8b1bc0a5eddf",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-require-pragma-markdown-front-matter-with-pragma-md-c7974d8c5d0d/width-80-tab-2": {
+    "sha256": "804669aae604a35157cb6c9e299aed738962f069d767dc4c96cc9ed8f7176753",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-require-pragma-markdown-front-matter-without-pragma-md-2a8ef2353aee/width-80-tab-2": {
+    "sha256": "58eccd97bdcdfbd2159d26e45484b4a58ffd7666a7791bfd030a3aa2799c43bb",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-require-pragma-markdown-with-pragma-in-multiline-md-07cba994fc62/width-80-tab-2": {
+    "sha256": "0947dab5547f3d84245afa36b408d7744226c9c5b4fbd4066427f7e73a0c34a4",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-require-pragma-markdown-with-pragma-md-36e29ca5d85c/width-80-tab-2": {
+    "sha256": "a6bda0fb6d49c5255f7add413e837ff1e7a403305e819d04c9ca23594bcf382b",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-tests-format-misc-require-pragma-markdown-without-pragma-md-3bdc4b8a52c9/width-80-tab-2": {
+    "sha256": "f224f787836e4245e2c73a969dda13c0cadddfe28766d4c46a1476a9f4da874f",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  }
+}

@@ -415,7 +415,7 @@ jobs:
       # WPT is 161k files, so it is checked out one commit deep: it carries the
       # tree-construction corpus html5lib-tests dropped.
       - name: Check out the corpora
-        run: node tooling/retry.js git submodule update --init --depth 1 test/external/css-parsing-tests test/external/html5lib-tests test/external/wpt test/external/xml-conformance-suite test/external/test262-cases test/external/terser test/external/swc test/external/oxc
+        run: node tooling/retry.js git submodule update --init --depth 1 test/external/css-parsing-tests test/external/html5lib-tests test/external/wpt test/external/xml-conformance-suite test/external/test262-cases test/external/terser test/external/swc test/external/oxc test/external/prettier
 
       - name: Use Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
