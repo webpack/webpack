@@ -317,7 +317,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:3b945dbb",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:cfe1e0d2",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:76b7c300",
 			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:14732ddb",
 			"oxc minifier: peephole/minimize_statements.rs:test_inline_single_use_function_declaration:0f3efe27"
 		]
@@ -369,12 +368,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:9457a854",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:b1a58ea3",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:265af62b"
-		]
-	],
-	[
-		"oxc goes further than webpack on what oxc's `peephole/minimize_not_expression.rs` tests cover",
-		[
-			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_de_morgan_comparison_chains:4fb663e6"
 		]
 	],
 	[
