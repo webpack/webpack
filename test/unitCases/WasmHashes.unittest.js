@@ -1,6 +1,7 @@
 "use strict";
 
 const { createHash, randomBytes } = require("crypto");
+const { MAX_SHORT_STRING } = require("../../lib/util/hash/wasm-hash");
 
 /** @typedef {import("../../lib/util/Hash")} Hash */
 
@@ -68,6 +69,16 @@ for (const name of Object.keys(wasmHashes)) {
 	const { createHash, createReferenceHash, regExp } = wasmHashes[name]();
 
 	describe(name, () => {
+		it("should preserve surrogate pairs across internal string boundaries", () => {
+			const prefix = "x".repeat(MAX_SHORT_STRING - 1);
+			for (const point of [0x1f600, 0x1f601]) {
+				const input = prefix + String.fromCodePoint(point);
+				expect(createHash().update(input).digest("hex")).toBe(
+					createHash().update(Buffer.from(input)).digest("hex")
+				);
+			}
+		});
+
 		const sizes = [
 			1,
 			2,
