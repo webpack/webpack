@@ -51,6 +51,31 @@ const docBefore = (code, comments, position) => {
 };
 
 /**
+ * Every comment run up against a declaration counts, a marker's own beside
+ * its JSDoc's, as `instrument.js` reads them.
+ * @param {string} code the source
+ * @param {{ type: string, start: number, end: number }[]} comments its comments, in order
+ * @param {number} position where the declaration starts
+ * @param {string=} wanted the marker, `mut` (Rust's `mut`) or `borrowMut` (`&mut`)
+ * @returns {boolean} whether one of them marks it so
+ */
+const markedMut = (code, comments, position, wanted = "mut") => {
+	const markers = new RegExp(MARKER_REGEXP.source, "g");
+	for (let index = comments.length - 1; index >= 0; index--) {
+		const comment = comments[index];
+		if (comment.end > position) continue;
+		if (!/^\s*$/.test(code.slice(comment.end, position))) return false;
+		for (const found of code
+			.slice(comment.start, comment.end)
+			.matchAll(markers)) {
+			if (marker(found[1]) === wanted) return true;
+		}
+		position = comment.start;
+	}
+	return false;
+};
+
+/**
  * @param {string} doc a function's JSDoc
  * @param {string[]} names its parameters' names
  * @returns {number} how many leading ones a call must pass: those before the first written `{T=}`
@@ -852,6 +877,7 @@ const emptyFacts = () => ({
 	parents: new Map(),
 	hosts: new Map(),
 	mutable: new Set(),
+	lentMutably: new Set(),
 	constants: new Map(),
 	origins: new Map()
 });
@@ -919,6 +945,7 @@ const moduleFactsOf = (filename) => {
  * @property {Map<string, string>} parents each class that extends another, with the class it extends
  * @property {Map<string, Map<string, HostMember>>} hosts each object type a host passes in, a `@typedef {object}`, with each property code reads, by type name
  * @property {Set<string>} mutable each binding declared `@mut`, by its `start:end` range
+ * @property {Set<string>} lentMutably each binding declared `@bm`, Rust's `let b = &mut x.field`, by its `start:end` range
  * @property {Map<string, string | null>} constants each top-level constant's type by name, an enum member's as `Enum.member`
  * @property {Map<string, { filename: string, name: string }>} origins each name another file declares, with that file and the name it has there
  */
@@ -2065,10 +2092,7 @@ const checkNumbers = (code, filename, facts) => {
 						if (facts) {
 							facts.types.set(rangeKey(site, id), type);
 							// `@mut` on a module's own binding is Rust's `static mut`.
-							const found = MARKER_REGEXP.exec(
-								docBefore(code, comments, site.start(statement))
-							);
-							if (found !== null && marker(found[1]) === "mut") {
+							if (markedMut(code, comments, site.start(statement))) {
 								facts.mutable.add(rangeKey(site, id));
 							}
 						}
@@ -3551,10 +3575,11 @@ const checkNumbers = (code, filename, facts) => {
 							}
 							if (facts) {
 								facts.types.set(rangeKey(site, id), type);
-								const doc = docBefore(code, comments, site.start(node));
-								const found = MARKER_REGEXP.exec(doc);
-								if (found !== null && marker(found[1]) === "mut") {
+								if (markedMut(code, comments, site.start(node))) {
 									facts.mutable.add(rangeKey(site, id));
+								}
+								if (markedMut(code, comments, site.start(node), "borrowMut")) {
+									facts.lentMutably.add(rangeKey(site, id));
 								}
 							}
 						}

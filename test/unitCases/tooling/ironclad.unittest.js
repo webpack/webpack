@@ -2384,7 +2384,8 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("named", [[3], [4]]),
 				...callsOf("spare", [[3], [5]]),
 				["held", []],
-				["held", []]
+				["held", []],
+				...callsOf("lentField", [[5], [9]])
 			])
 		).toEqual([]);
 		const { compile } = require("../../../tooling/ironclad/compile");
