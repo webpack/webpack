@@ -10254,7 +10254,7 @@ declare interface EmbeddedSourceInfo {
 	module: Module;
 
 	/**
-	 * which of that language's productions this is, where more than one can be embedded - a `style=""` holds `"block-contents"`, an inline `<style>` an `"embedded-stylesheet"`. Absent where the language has only one
+	 * which of that language's productions this is, where more than one can be embedded - a `style=""` holds `"block-contents"`, an inline `<style>` an `"embedded-stylesheet"`, and an HTML fragment names the element it is the inner HTML of (`parser.html.as`). Absent where the language has only one
 	 */
 	as?: string;
 }
@@ -13286,6 +13286,11 @@ type GivenCompressOptions = Partial<CompressOptions> &
  */
 declare interface GivenFormatOptions {
 	code?: boolean;
+
+	/**
+	 * whether a string the source writes quoted may print as a template literal, undefined until read from `ecma`
+	 */
+	templateLiteral?: boolean;
 	ast?: boolean;
 
 	/**
@@ -14386,11 +14391,11 @@ declare interface HtmlParserOptions {
 							| "css-url"
 							| "stylesheet"
 							| "script-module"
-							| "srcdoc"
 							| "src"
 							| "srcset"
 							| "stylesheet-style"
-							| "stylesheet-style-attribute";
+							| "stylesheet-style-attribute"
+							| "srcdoc";
 				  }
 		  )[];
 
@@ -36854,11 +36859,11 @@ type SourceType =
 	| "preload"
 	| "script-module"
 	| "modulepreload"
-	| "srcdoc"
 	| "src"
 	| "srcset"
 	| "stylesheet-style"
 	| "stylesheet-style-attribute"
+	| "srcdoc"
 	| "msapplication-task";
 type SourceTypeOrResolver =
 	| "html"
@@ -36869,11 +36874,11 @@ type SourceTypeOrResolver =
 	| "preload"
 	| "script-module"
 	| "modulepreload"
-	| "srcdoc"
 	| "src"
 	| "srcset"
 	| "stylesheet-style"
 	| "stylesheet-style-attribute"
+	| "srcdoc"
 	| "msapplication-task"
 	| ((attrs: Map<string, string>, css: boolean) => SourceType);
 type SourceValue = string | Buffer;
@@ -41610,6 +41615,11 @@ declare namespace exports {
 		 * `../` per `<base href>` path segment, prepended to the auto-public-path undo path so a relative base doesn't misdirect bundled URLs
 		 */
 		baseUrlPrefix?: string;
+
+		/**
+		 * the element whose inner HTML the page is, as `parser.html.as` names it; absent for a whole document
+		 */
+		fragmentContext?: string;
 	}
 
 	/**
@@ -43998,7 +44008,7 @@ declare namespace exports {
 				HtmlPrintOptions,
 				"renderEmbeddedSource" | "deferEmbeddedSource"
 			> & {
-				as?: "srcdoc";
+				as?: string;
 				environment?: CssEnvironment;
 				css?: {
 					convertLengthUnits?: boolean;

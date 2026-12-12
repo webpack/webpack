@@ -23,8 +23,8 @@ Program[0,4174] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 186167, sha256 7c62e48936377fae
-import a from "b"with{ type: "json" };
+length 186169, sha256 e6b816ea8563b434
+import a from "b"assert{ type: "json" };
 export function f(p) {
   p++;
   p++;
@@ -45,7 +45,7 @@ export function f(p) {
   p++;
   p++;
   p++;
-  p++
+  p
 …
                   ]
                         ]
@@ -65,8 +65,8 @@ export function f(p) {
 ## prints {"mode":"minify"}: code
 
 ```
-length 3458, sha256 9c6809b5fc79f8be
-import a from"b"with{type:"json"};export function f(p){p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p
+length 3460, sha256 8383e210275a7e72
+import a from"b"assert{type:"json"};export function f(p){p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++;p++
 …
 ]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]];
 ```
