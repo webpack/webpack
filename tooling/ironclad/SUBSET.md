@@ -591,7 +591,15 @@ written as a number or boolean literal is passed where a call leaves it out. An
 override written with `number` where what it overrides has an integer, or
 without its `@mut this`, takes that signature, as a Rust trait's impl does. A
 function returning a static's field or `null` lends an
-`Option<&'static mut T>`. `Boolean(x)` is whether JavaScript reads `x` as
+`Option<&'static mut T>`. A map's `get` of a number, a string or a boolean gives `undefined` for a
+missing key, as Rust's `get` gives `None`.
+
+A module-level `new Map(…)` or `new Set(…)` built from what is not a list
+written in place, `new Map(Object.entries(NAMES).map(…))`, is folded when the
+program compiles, as Rust's `build.rs` writes a table: its top-level code runs
+in Node.js, in a sandbox holding only the constants it reads, and the program
+starts with its entries. They are all strings, all numbers or all booleans,
+keys and values each; anything else is refused at the declaration. `Boolean(x)` is whether JavaScript reads `x` as
 true. The `stubs` compile option names functions that may stay refused though
 reached: each traps when called, and the result lists them in `trapped`.
 
