@@ -65,9 +65,10 @@ const createData = (overrides = {}) => ({
 
 /**
  * @param {Record<string, (args: CloneableValue[]) => CloneableValue>=} handlers main-thread handlers
+ * @param {boolean=} validatedOptions whether another thread already validated the options
  * @returns {{ context: LoaderContext, calls: [string, CloneableValue[]][], emitted: [string, string][] }} the RPC context, what it received and the files emitted
  */
-const createContext = (handlers = {}) => {
+const createContext = (handlers = {}, validatedOptions = false) => {
 	/** @type {[string, CloneableValue[]][]} */
 	const calls = [];
 	// Plain stand-ins for webpack's objects: the server only reads and writes keys
@@ -108,8 +109,7 @@ const createContext = (handlers = {}) => {
 			},
 			// The real proxy round trip, minus the thread: a structured clone each way
 			callMainSync: (method, args) => {
-				// No other thread validated these loader options yet
-				if (method === "isValidatedOptions") return false;
+				if (method === "isValidatedOptions") return validatedOptions;
 				if (method !== "remote") {
 					throw new Error(`unexpected synchronous main call: ${method}`);
 				}
@@ -219,6 +219,23 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 			})
 		);
 		expect(firstValue(query)).toContain(":8");
+	});
+
+	it("runs a custom option check when another thread validated the options", async () => {
+		const { context } = createContext({}, true);
+		const result = await runLoaders(
+			context,
+			createData({
+				loaders: [
+					{
+						loader: path.join(FIXTURE, "options-check.js"),
+						options: { name: "value" }
+					}
+				]
+			})
+		);
+
+		expect(firstValue(result)).toMatch(/:true:custom check ran$/);
 	});
 
 	it("forwards logger calls with child names", async () => {
