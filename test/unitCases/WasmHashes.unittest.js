@@ -76,6 +76,10 @@ for (const name of Object.keys(wasmHashes)) {
 				const expected = createHash().update(Buffer.from(input)).digest("hex");
 				expect(createHash().update(input).digest("hex")).toBe(expected);
 				expect(createHash().update(input, "utf8").digest("hex")).toBe(expected);
+				// latin1 writes one byte per code unit, so the cut must stay put
+				expect(createHash().update(input, "latin1").digest("hex")).toBe(
+					createHash().update(Buffer.from(input, "latin1")).digest("hex")
+				);
 			}
 		});
 
