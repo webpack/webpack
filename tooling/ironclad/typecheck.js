@@ -148,7 +148,7 @@ const declarationTypes = (code, filename) => {
 	 * @param {string} written the JSDoc documenting it
 	 */
 	const addFunction = (site, fn, name, start, written) => {
-		const doc = withFunctionTags(written, site, fn);
+		const doc = withFunctionTags(written, site, fn, filename);
 		const count = site.fieldCount(Field.params, fn);
 		for (let i = 0; i < count; i++) {
 			let parameter = site.field(i, Field.params, fn);
@@ -288,6 +288,7 @@ const isPropertyName = (site) => {
  * @property {string=} thisType the class a function declared `@this {C}` takes as `this`, first, as `call` passes it
  * @property {boolean=} rest whether its last parameter is a rest parameter, an `Array<T>` of what is passed from there on
  * @property {boolean=} lendsThis whether a method returns only `this`, lent back to the caller as Rust's `&Self`
+ * @property {(number | boolean | undefined)[]=} defaults each parameter's default written as a number or boolean literal, passed when a call leaves it out
  */
 
 /** @typedef {"move" | "moveMut" | "borrow" | "borrowMut"} ParameterMode */
@@ -1102,18 +1103,47 @@ const returnsThis = (site, node) => {
 };
 
 /**
+ * `NonNullable<T>` and `Options["key"]` written for a function type, read as
+ * the function type they name.
+ * @param {string} written a type
+ * @param {string} filename the file it is written in
+ * @returns {string} what it names, or itself
+ */
+const namedFunctionType = (written, filename) => {
+	let type = written.trim();
+	for (;;) {
+		const nonNullable = /^NonNullable<([^]*)>$/.exec(type);
+		const indexed = /^([A-Za-z_$][\w$]*)\[["']([^"']+)["']\]$/.exec(type);
+		const optional = /^\(([^]*)\) \| undefined$/.exec(type);
+		const found = nonNullable
+			? nonNullable[1]
+			: indexed
+				? types.propertyType(indexed[1], indexed[2], filename)
+				: optional
+					? optional[1]
+					: null;
+		if (found === null) return type;
+		type = found.trim();
+	}
+};
+
+/**
  * A function typed as a whole, `@type {(a: A, b: B) => R}`, documented as its
  * own tags would; one with a block body returning no value returns `void`.
  * @param {string} doc the JSDoc before a function
  * @param {JavascriptPath} site the path
  * @param {number} fn the function
+ * @param {string} filename the file it is in
  * @returns {string} the JSDoc, with the tags its function type writes
  */
-const withFunctionTags = (doc, site, fn) => {
+const withFunctionTags = (doc, site, fn, filename) => {
 	const written = /@(?:param|returns?)\b/.test(doc)
 		? null
 		: types.tagType(doc, "type");
-	const typed = written === null ? null : functionType(written);
+	const typed =
+		written === null
+			? null
+			: functionType(namedFunctionType(written, filename));
 	if (typed !== null) {
 		const tags = parameterNames(site, fn)
 			.slice(0, typed.parameters.length)
@@ -1705,7 +1735,7 @@ const checkNumbers = (code, filename, facts) => {
 	 * @returns {{ names: string[], signature: Signature }} its parameters' names and its signature
 	 */
 	const signatureOf = (site, fn, written) => {
-		const doc = withFunctionTags(written, site, fn);
+		const doc = withFunctionTags(written, site, fn, filename);
 		/** @type {string[]} */
 		const names = [];
 		/** @type {(string | null)[]} */
@@ -1761,6 +1791,24 @@ const checkNumbers = (code, filename, facts) => {
 				parameters[i] = `${type} | undefined`;
 			}
 		}
+		/** @type {(number | boolean | undefined)[]} */
+		const defaults = [];
+		for (let i = 0; i < count; i++) {
+			const written = site.field(i, Field.params, fn);
+			const value =
+				site.type(written) === NodeType.AssignmentPattern
+					? site.field(0, Field.right, written)
+					: 0;
+			const literal =
+				value !== 0 && site.type(value) === NodeType.Literal
+					? site.value(value)
+					: undefined;
+			defaults.push(
+				typeof literal === "number" || typeof literal === "boolean"
+					? literal
+					: undefined
+			);
+		}
 		const drops = /(?:^|[\s*])@drop\b/.test(doc);
 		const body = site.field(0, Field.body, fn);
 		const lendsThis =
@@ -1776,7 +1824,8 @@ const checkNumbers = (code, filename, facts) => {
 				drops,
 				required,
 				...(rest && { rest }),
-				...(lendsThis && { lendsThis })
+				...(lendsThis && { lendsThis }),
+				...(defaults.some((value) => value !== undefined) && { defaults })
 			}
 		};
 	};
@@ -2031,6 +2080,47 @@ const checkNumbers = (code, filename, facts) => {
 		}
 		signatures.set(name, signature);
 	});
+
+	// An override written with `number` where what it overrides has an integer,
+	// or without its `@mut this`, takes that signature, as a Rust trait's impl does.
+	for (const [name, signature] of signatures) {
+		const dot = name.indexOf(".");
+		if (dot === -1 || name.endsWith(".constructor") || name.includes(":")) {
+			continue;
+		}
+		let base = parents.get(name.slice(0, dot));
+		/** @type {Signature | undefined} */
+		let overridden;
+		while (base !== undefined && overridden === undefined) {
+			overridden = signatures.get(`${base}${name.slice(dot)}`);
+			base = parents.get(base);
+		}
+		/**
+		 * @param {string | null} written the override's type
+		 * @param {string | null} wanted what it overrides has
+		 * @returns {boolean} whether the override's is that, or a JavaScript number for an integer
+		 */
+		const loose = (written, wanted) =>
+			written === wanted ||
+			(written === "f64" && wanted !== null && NUMBER_TYPES.has(wanted));
+		if (
+			overridden !== undefined &&
+			(!signature.mutatesThis || overridden.mutatesThis) &&
+			overridden.parameters.length === signature.parameters.length &&
+			signature.parameters.every((type, i) =>
+				loose(type, overridden.parameters[i])
+			) &&
+			loose(signature.returns, overridden.returns)
+		) {
+			signatures.set(name, {
+				...signature,
+				parameters: overridden.parameters,
+				returns: overridden.returns,
+				modes: overridden.modes,
+				mutatesThis: overridden.mutatesThis
+			});
+		}
+	}
 
 	/**
 	 * @param {JavascriptPath} site the path
@@ -2465,6 +2555,27 @@ const checkNumbers = (code, filename, facts) => {
 				return;
 			}
 			if (target === null || target === "void") return;
+			// `c ? { … } : undefined`: each literal side shaped as what it is stored as.
+			if (site.type(node) === NodeType.ConditionalExpression) {
+				const sides = [
+					site.field(0, Field.consequent, node),
+					site.field(0, Field.alternate, node)
+				];
+				if (
+					sides.every(
+						(side) =>
+							isAbsentLiteral(side) ||
+							objectItems.has(side) ||
+							arrayItems.has(side)
+					)
+				) {
+					for (const side of sides) {
+						if (!isAbsentLiteral(side)) store(target, value, side);
+					}
+					if (facts) facts.types.set(rangeKey(site, node), target);
+					return;
+				}
+			}
 			const thawed = frozen.get(node);
 			if (thawed !== undefined) {
 				store(target, value, thawed);

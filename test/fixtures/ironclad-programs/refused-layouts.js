@@ -246,7 +246,23 @@ const doubled = (holder) => {
 	holder.inner.label ||= "b";
 };
 
+/**
+ * @typedef {object} Callbacks
+ * @property {((value: i32) => i32)=} known a callback
+ */
+
+/** @type {Callbacks["unknown"]} */
+const unknownCallback = (value) => value;
+
+/**
+ * @returns {i32} a call of a function typed as a property no type has
+ */
+function calledUnknown() {
+	return unknownCallback(1);
+}
+
 module.exports = {
+	calledUnknown,
 	doubled,
 	gathered,
 	relabeled,

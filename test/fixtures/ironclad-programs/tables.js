@@ -236,7 +236,63 @@ function temporary() {
 	return made().has(1);
 }
 
+/**
+ * @param {string} text words
+ * @returns {i32} how many groups by first letter, and how many words each held when one came
+ */
+function grouped(text) {
+	/** @mut */
+	/** @type {Map<string, Map<string, i32>>} */
+	const groups = new Map();
+	let seen = 0;
+	for (const word of text.split(" ")) {
+		const key = word.slice(0, 1);
+		// Rust's `groups.entry(key).or_insert_with(Map::new)`.
+		/** @bm */
+		let group = groups.get(key);
+		if (group === undefined) {
+			group = new Map();
+			groups.set(key, group);
+		}
+		if (!group.has(word)) group.set(word, word.length);
+		seen += group.size;
+	}
+	return groups.size * 1000 + seen;
+}
+
+class Groups {
+	constructor() {
+		/** @type {Map<string, Map<string, i32>> | null} */
+		this.byKey = null;
+	}
+}
+
+/**
+ * @param {string} text words
+ * @returns {i32} how many words each group held when one came, the map a field that starts `null`
+ */
+function groupedInField(text) {
+	/** @mut */
+	const groups = new Groups();
+	groups.byKey = new Map();
+	let seen = 0;
+	for (const word of text.split(" ")) {
+		const key = word.slice(0, 1);
+		/** @bm */
+		let group = groups.byKey.get(key);
+		if (group === undefined) {
+			group = new Map();
+			groups.byKey.set(key, group);
+		}
+		if (!group.has(word)) group.set(word, word.length);
+		seen += group.size;
+	}
+	return seen;
+}
+
 module.exports = {
+	grouped,
+	groupedInField,
 	chunk,
 	churn,
 	lent,

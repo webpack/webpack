@@ -3000,6 +3000,13 @@ const compile = async (
 				 * @returns {boolean} whether it is a static's field, or what a function found returns
 				 */
 				const isStaticField = (node, aliases, shadowed) => {
+					// `null` is Rust's `None` of an `Option<&'static mut T>`.
+					if (
+						site.type(node) === NodeType.Literal &&
+						site.value(node) === null
+					) {
+						return true;
+					}
 					if (site.type(node) === NodeType.CallExpression) {
 						const callee = site.field(0, Field.callee, node);
 						return (
@@ -3032,6 +3039,11 @@ const compile = async (
 					for (const [name, { returned, aliases, shadowed }] of candidates) {
 						if (
 							!found.has(name) &&
+							returned.some(
+								(node) =>
+									site.type(node) !== NodeType.Literal ||
+									site.value(node) !== null
+							) &&
 							returned.every((node) => isStaticField(node, aliases, shadowed))
 						) {
 							found.add(name);
@@ -7045,13 +7057,156 @@ const compile = async (
 							}
 						}
 						const next = i + 1 < count ? site.field(i + 1, field, node) : 0;
-						if (lowerTake(statement, next)) {
+						if (lowerTake(statement, next) || lowerEntry(statement, next)) {
 							i++;
 							continue;
 						}
 						lowerStatement(statement);
 						flushTemps();
 					}
+				};
+
+				/**
+				 * @param {number} node an expression
+				 * @returns {string} its type, or what it holds when it may be absent
+				 */
+				const heldType = (node) => optionalBase(typeAt(node)) || typeAt(node);
+
+				/**
+				 * `let x = map.get(k); if (x === undefined) { x = v; map.set(k, x); }`:
+				 * Rust's `let x = map.entry(k).or_insert_with(|| v);`. `x` is lent from
+				 * the map, but not while it is absent, so the insert in between is free.
+				 * @param {number} statement a statement
+				 * @param {number} next the one after it, `0` for none
+				 * @returns {boolean} whether the two were that, and lowered
+				 */
+				const lowerEntry = (statement, next) => {
+					if (
+						site.type(statement) !== NodeType.VariableDeclaration ||
+						site.fieldCount(Field.declarations, statement) !== 1 ||
+						next === 0 ||
+						site.type(next) !== NodeType.IfStatement ||
+						site.field(0, Field.alternate, next) !== 0
+					) {
+						return false;
+					}
+					const declarator = site.field(0, Field.declarations, statement);
+					const id = site.field(0, Field.id, declarator);
+					const init = site.field(0, Field.init, declarator);
+					const map = tableReceiver(init);
+					const test = site.field(0, Field.test, next);
+					const body = site.field(0, Field.consequent, next);
+					if (
+						site.type(id) !== NodeType.Identifier ||
+						map === init ||
+						keyOf(optionalBase(typeAt(map)) || typeAt(map)) === null ||
+						site.type(test) !== NodeType.BinaryExpression ||
+						site.textOf(Part.operator, test) !== "===" ||
+						site.type(site.field(0, Field.left, test)) !==
+							NodeType.Identifier ||
+						site.name(site.field(0, Field.left, test)) !== site.name(id) ||
+						!isUndefined(site.field(0, Field.right, test)) ||
+						site.type(body) !== NodeType.BlockStatement ||
+						site.fieldCount(Field.body, body) !== 2
+					) {
+						return false;
+					}
+					const assign = site.field(
+						0,
+						Field.expression,
+						site.field(0, Field.body, body)
+					);
+					const insert = site.field(1, Field.body, body);
+					const call =
+						site.type(insert) === NodeType.ExpressionStatement
+							? site.field(0, Field.expression, insert)
+							: 0;
+					const callee =
+						call !== 0 && site.type(call) === NodeType.CallExpression
+							? site.field(0, Field.callee, call)
+							: 0;
+					const inserted =
+						callee !== 0 && site.fieldCount(Field.arguments, call) === 2
+							? site.field(1, Field.arguments, call)
+							: 0;
+					if (
+						assign === 0 ||
+						site.type(assign) !== NodeType.AssignmentExpression ||
+						site.type(site.field(0, Field.left, assign)) !==
+							NodeType.Identifier ||
+						site.name(site.field(0, Field.left, assign)) !== site.name(id) ||
+						callee === 0 ||
+						site.type(callee) !== NodeType.MemberExpression ||
+						site.name(site.field(0, Field.property, callee)) !== "set" ||
+						placeName(site.field(0, Field.object, callee)) !== placeName(map) ||
+						inserted === 0 ||
+						site.type(inserted) !== NodeType.Identifier ||
+						site.name(inserted) !== site.name(id)
+					) {
+						return false;
+					}
+					lowerStatement(statement);
+					flushTemps();
+					const lent = lookup(site.name(id), id);
+					// Its loan, the last one taken, rests while it is absent.
+					const loan = loans[loans.length - 1];
+					const { lentAt } = loan;
+					let absent = false;
+					loan.lentAt = (at) => !absent && lentAt(at);
+					const insertBlock = newBlock();
+					const joinBlock = newBlock();
+					current.terminator = {
+						kind: "branch",
+						condition: module.i32.eqz(
+							module.local.get(lent.index, binaryen.i32)
+						),
+						ifTrue: insertBlock,
+						ifFalse: joinBlock
+					};
+					current = insertBlock;
+					absent = true;
+					const value = addLocal(binaryen.i32);
+					current.code.push(
+						module.local.set(
+							value,
+							ownedValue(site.field(0, Field.right, assign), lent.type)
+						)
+					);
+					current.events.push({
+						kind: "init",
+						index: value,
+						name: lent.name,
+						start: site.start(assign)
+					});
+					// The new value, under its name, moves into the map.
+					scopes.push(new Map());
+					declare(scopes[scopes.length - 1], site.name(id), {
+						...lent,
+						index: value,
+						owned: false,
+						mode: "own"
+					});
+					lowerStatement(insert);
+					flushTemps();
+					scopes.pop();
+					// Then it is lent from there, as `or_insert` gives `&mut V`.
+					current.code.push(
+						module.local.set(
+							lent.index,
+							lowerTableCall(
+								init,
+								map,
+								heldType(map),
+								"get",
+								[site.field(0, Field.arguments, init)],
+								true
+							).expression
+						)
+					);
+					absent = false;
+					jump(joinBlock);
+					current = joinBlock;
+					return true;
 				};
 
 				/**
@@ -7894,7 +8049,11 @@ const compile = async (
 						const called = facts.signatures.get(method);
 						return called !== undefined && called.lendsThis ? object : node;
 					}
-					return property === "get" && mapTypes(type) !== null ? object : node;
+					// A map that may be `null` lends its value too, read as its `unwrap` would.
+					return property === "get" &&
+						mapTypes(optionalBase(String(type)) || type) !== null
+						? object
+						: node;
 				};
 
 				/**
@@ -7989,6 +8148,19 @@ const compile = async (
 				 * @returns {ExpressionRef} the value lent
 				 */
 				const lendValue = (node, type, kind, lent, activates, fields) => {
+					/**
+					 * @param {number} side an expression
+					 * @returns {boolean} whether it is `c ? { … } : undefined`, each side a new record or absent
+					 */
+					const isFresh = (side) =>
+						site.type(side) === NodeType.ConditionalExpression &&
+						[Field.consequent, Field.alternate].every((part) => {
+							const value = site.field(0, part, side);
+							return (
+								isUndefined(value) ||
+								site.type(value) === NodeType.ObjectExpression
+							);
+						});
 					// Nothing lent, `f(null)` to a `T | null`: the null pointer.
 					if (isUndefined(node) && optionalBase(type) !== null) {
 						return module.i32.const(0);
@@ -8007,7 +8179,8 @@ const compile = async (
 					if (
 						binding === null &&
 						holder === node &&
-						(site.type(node) === NodeType.ArrayExpression ||
+						(isFresh(node) ||
+							site.type(node) === NodeType.ArrayExpression ||
 							site.type(node) === NodeType.ObjectExpression ||
 							site.type(node) === NodeType.NewExpression ||
 							(site.type(node) === NodeType.CallExpression &&
@@ -8108,7 +8281,13 @@ const compile = async (
 						if (called.rest === true && i === called.parameters.length - 1) {
 							return restArray(args.slice(i), type);
 						}
-						// An optional parameter left out is `undefined`, which a pointer holds as `0`.
+						// A default written as a literal is passed; an optional parameter
+						// left out is `undefined`, which a pointer holds as `0`.
+						const given =
+							called.defaults === undefined ? undefined : called.defaults[i];
+						if (i >= args.length && given !== undefined) {
+							return constant(type, Number(given));
+						}
 						if (i >= args.length) return module.i32.const(0);
 						const arg = args[i];
 						const mode = called.modes[i];
@@ -8170,7 +8349,9 @@ const compile = async (
 						count >= called.required &&
 						parameters.slice(count).every(
 							// A boolean left out is `false`, as `undefined` reads in a condition.
-							(type) =>
+							(type, i) =>
+								(called.defaults !== undefined &&
+									called.defaults[count + i] !== undefined) ||
 								type === "string" ||
 								type === "bool" ||
 								isOwned(type) ||
@@ -8670,7 +8851,8 @@ const compile = async (
 				 * @returns {boolean} whether it lends what it reads: a module instance, a borrow, or a field
 				 */
 				const isLendable = (node) => {
-					if (isStaticCall(node)) return true;
+					// Nothing lent: the null pointer, as Rust's `None`.
+					if (isStaticCall(node) || isUndefined(node)) return true;
 					if (site.type(node) === NodeType.MemberExpression) {
 						return !site.flag(Flag.computed, node);
 					}
@@ -11999,12 +12181,12 @@ const compile = async (
 									current.code.push(
 										module.local.set(
 											local,
-											keyOf(typeAt(map)) === null
+											keyOf(heldType(map)) === null
 												? lowerCall(init).expression
 												: lowerTableCall(
 														init,
 														map,
-														typeAt(map),
+														heldType(map),
 														"get",
 														[site.field(0, Field.arguments, init)],
 														true
@@ -12021,8 +12203,8 @@ const compile = async (
 										type,
 										global: null,
 										owned: false,
-										mode: "borrow",
-										mutable: false,
+										mode: lent,
+										mutable: lent === "borrowMut",
 										name: site.name(id),
 										start: site.start(id)
 									});
