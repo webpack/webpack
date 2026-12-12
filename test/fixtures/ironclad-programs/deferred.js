@@ -91,4 +91,19 @@ function kinds(value) {
 	return `${sign}/${shown}/${named}/${flag}/${counted}/${caught}/${early}`;
 }
 
-module.exports = { escaped, kinds };
+/**
+ * The shape of the parser's end-tag match: a name found on one path, or none.
+ * @param {string} top the open element's name
+ * @param {string} tag the end tag's name
+ * @returns {string} the name matched, or what was read
+ */
+function matched(top, tag) {
+	let name;
+	if (top !== "") {
+		if (top === tag) name = top;
+	}
+	if (name === undefined) name = `<${tag}>`;
+	return name;
+}
+
+module.exports = { escaped, kinds, matched };
