@@ -29,7 +29,6 @@ const {
 	DOUBLES,
 	ERRORS_FILE,
 	GLOBAL_CONSTANTS,
-	LAYOUTS,
 	MATCH,
 	MODULE_EXPORT,
 	checkSubset,
@@ -647,6 +646,10 @@ const HOST_MATH = new Set([
 	"tan",
 	"tanh"
 ]);
+
+// The handle of an empty object a host gives no property of: a parameter's `= {}`
+// where a call leaves it out.
+const EMPTY_HANDLE = -1;
 
 // What `throw` throws: a pointer to an instance of `Error` or a class extending it.
 const ERROR_TAG = "ironclad.error";
@@ -3718,14 +3721,9 @@ const compile = async (
 					if (fromBase === null && toBase !== null) {
 						return boxValue(convert(expression, from, toBase, node), toBase);
 					}
-					if (fromBase !== null && toBase !== null) {
-						return convert(
-							boxValue(unwrapValue(expression, from), fromBase),
-							fromBase,
-							toBase,
-							node
-						);
-					}
+					// One that may be absent to another of the same base, as the checker allows:
+					// `null` and `undefined` are one value, so it stays as it is.
+					if (fromBase !== null && toBase !== null) return expression;
 					// Down a family only where `instanceof` narrowed it, as the checker reads it.
 					if (extendsClass(from, to) || extendsClass(to, from)) {
 						return expression;
@@ -9287,8 +9285,9 @@ const compile = async (
 				};
 
 				/**
-				 * `array.length = n`: Rust's `truncate`, each item past `n` released;
-				 * a longer length, holes in JavaScript, stops the program.
+				 * `array.length = n`: Rust's `truncate`, each item past `n` released; a
+				 * longer one Rust's `resize`, each new item its type's default (`""`, `0`,
+				 * absent) where JavaScript leaves a hole, an owned one stopping the program.
 				 * @param {number} target `array.length`
 				 * @param {number} right the new length
 				 * @returns {Lowered} its code, a statement
@@ -9318,9 +9317,29 @@ const compile = async (
 						expression: module.block(null, [
 							module.local.set(array, lendValue(object, type, "borrowMut", [])),
 							module.local.set(wanted, valueAs(right, "i32")),
-							module.if(
-								module.i32.gt_u(get(wanted), length()),
-								module.unreachable()
+							module.loop(
+								`${label}.grow`,
+								module.if(
+									module.i32.gt_u(get(wanted), length()),
+									module.block(null, [
+										isOwned(listed) && optionalBase(listed) === null
+											? module.unreachable()
+											: storeAt(
+													listed,
+													module.call(
+														`${ARRAYS_PREFIX}arrayPush`,
+														[get(array)],
+														binaryen.i32
+													),
+													optionalBase(listed) !== null
+														? absentValue(listed)
+														: isText(listed)
+															? module.i32.const(literalAddress(""))
+															: constant(listed, 0)
+												),
+										module.br(`${label}.grow`)
+									])
+								)
 							),
 							module.loop(
 								label,
@@ -9518,20 +9537,41 @@ const compile = async (
 					const get = (/** @type {number} */ local) =>
 						module.local.get(local, binaryen.i32);
 					if (property === "splice") {
+						// The added items are read before the array changes, as JavaScript does.
+						const wasm = wasmType(listed, binaryen);
+						const added = args.slice(2).map(() => addLocal(wasm));
+						const slot = addLocal(binaryen.i32);
 						return {
 							expression: module.block(null, [
 								module.local.set(
 									array,
 									lendValue(object, type, "borrowMut", [])
 								),
-								module.call(
-									`${ARRAYS_PREFIX}arrayRemove`,
-									[
-										get(array),
-										valueAs(args[0], "i32"),
-										valueAs(args[1], "i32")
-									],
-									binaryen.none
+								...added.map((local, i) =>
+									module.local.set(local, valueAs(args[i + 2], listed))
+								),
+								module.local.set(
+									slot,
+									module.call(
+										`${ARRAYS_PREFIX}arraySplice`,
+										[
+											get(array),
+											valueAs(args[0], "i32"),
+											valueAs(args[1], "i32"),
+											module.i32.const(added.length)
+										],
+										binaryen.i32
+									)
+								),
+								...added.map((local, i) =>
+									storeAt(
+										listed,
+										module.i32.add(
+											get(slot),
+											module.i32.const(i * slotOf(listed))
+										),
+										module.local.get(local, wasm)
+									)
 								)
 							]),
 							type: "void"
@@ -9972,22 +10012,54 @@ const compile = async (
 							module.i32.const(offset)
 						);
 					if (isOwned(type)) {
-						if (!LAYOUTS.has(typeAt(spread))) {
+						const base = optionalBase(type) || type;
+						if (!base.startsWith("record#")) {
 							throw new Refusal(
-								`a spread copies numbers and strings only: its field of \`${recordShape(type)}\` would need a clone`,
+								`a spread copies numbers, strings and records: its field of \`${recordShape(type)}\` would need a clone`,
 								site.start(spread)
 							);
 						}
-						// A union's layout: another member's field, empty, or the program stops.
-						return module.if(
-							loadAt(type, at()),
-							module.unreachable(),
+						// A record field is cloned: shared, it would be freed twice.
+						const { size, fields } =
+							/** @type {{ size: number, fields: Map<string, { offset: number, type: string | null }> }} */ (
+								layouts.get(base)
+							);
+						const held = addLocal(binaryen.i32);
+						const made = addLocal(binaryen.i32);
+						const get = (/** @type {number} */ local) =>
+							module.local.get(local, binaryen.i32);
+						return module.block(null, [
+							module.local.set(held, loadAt(type, at())),
+							module.local.set(made, module.i32.const(0)),
+							module.if(
+								get(held),
+								module.block(null, [
+									module.local.set(
+										made,
+										module.call(
+											`${HEAP_PREFIX}allocate`,
+											[module.i32.const(size)],
+											binaryen.i32
+										)
+									),
+									module.if(module.i32.eqz(get(made)), module.unreachable()),
+									...[...fields.values()].map((field) =>
+										copiedField(
+											/** @type {string} */ (field.type),
+											held,
+											field.offset,
+											get(made),
+											spread
+										)
+									)
+								])
+							),
 							storeAt(
 								type,
 								module.i32.add(record, module.i32.const(offset)),
-								constant(type, 0)
+								get(made)
 							)
-						);
+						]);
 					}
 					if (!isText(type)) {
 						return storeAt(
@@ -12938,6 +13010,18 @@ const compile = async (
 				};
 
 				const body = startup ? 0 : site.field(0, Field.body, fn);
+				/**
+				 * @param {string} tableName a module-level table the start function built
+				 */
+				const publish = (tableName) => {
+					const built = /** @type {Binding} */ (scopes[0].get(tableName));
+					current.code.push(
+						module.global.set(
+							prefix + tableName,
+							module.local.get(built.index, binaryen.i32)
+						)
+					);
+				};
 				if (startup) {
 					// The tables are owned and writable while top-level code runs, then kept for good.
 					for (const statement of statementsOf(site)) {
@@ -12976,9 +13060,13 @@ const compile = async (
 									name,
 									start: site.start(statement)
 								});
+								publish(name);
 								continue;
 							}
 							lowerStatement(statement);
+							// Published as soon as it is built: a function the rest of the
+							// top-level code calls reads it, as Rust's statics are set first.
+							if (table !== null) publish(table);
 						} catch (err) {
 							if (!(err instanceof Refusal) || table === null) throw err;
 							// A table its start cannot build is left out: code reading it refuses.
@@ -12994,16 +13082,32 @@ const compile = async (
 						}
 					}
 					for (const tableName of statics.keys()) {
-						const table = /** @type {Binding} */ (scopes[0].get(tableName));
-						current.code.push(
-							module.global.set(
-								prefix + tableName,
-								module.local.get(table.index, binaryen.i32)
-							)
-						);
-						table.owned = false;
+						/** @type {Binding} */ (scopes[0].get(tableName)).owned = false;
 					}
 				} else {
+					// `options = {}` of an object a host passes: left out, an empty one.
+					for (const [i, place] of places.entries()) {
+						const written = site.field(place, Field.params, fn);
+						const fallback =
+							site.type(written) === NodeType.AssignmentPattern
+								? site.field(0, Field.right, written)
+								: 0;
+						const type = signature.parameters[i];
+						if (
+							site.type(fallback) === NodeType.ObjectExpression &&
+							site.fieldCount(Field.properties, fallback) === 0 &&
+							type !== null &&
+							hostTypes.has(type)
+						) {
+							const index = i + shift;
+							current.code.push(
+								module.if(
+									module.i32.eqz(module.local.get(index, binaryen.i32)),
+									module.local.set(index, module.i32.const(EMPTY_HANDLE))
+								)
+							);
+						}
+					}
 					for (const [pattern, hidden] of patternParameters) {
 						lowerPattern(
 							pattern,
@@ -14059,7 +14163,7 @@ const WIDE_REGEXP = /[^\0-\xFF]/;
 const instantiate = (compiled) => {
 	// The objects a host passes in, by the handle the program holds for each.
 	/** @type {Map<number, Record<string, unknown>>} */
-	const objects = new Map();
+	const objects = new Map([[EMPTY_HANDLE, Object.freeze({})]]);
 	let nextHandle = 1;
 	// The strings an exported call copied in, by address: handed back as they came.
 	/** @type {Map<number, string>} */
@@ -14133,7 +14237,7 @@ const instantiate = (compiled) => {
 	 * @returns {unknown} the value WebAssembly takes for that type; a string a new copy the program releases
 	 */
 	const toWasm = (type, value) => {
-		if (type === "string") {
+		if (type === "string" || type === "string | undefined") {
 			return value === undefined ? 0 : copyIn(String(value));
 		}
 		if (type === "bool") return value ? 1 : 0;
