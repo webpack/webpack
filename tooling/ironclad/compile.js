@@ -26,8 +26,8 @@ const {
 	CALLBACK_METHODS,
 	CLOSURE,
 	ERRORS_FILE,
+	GLOBAL_CONSTANTS,
 	MATCH,
-	MATH_CONSTANTS,
 	MODULE_EXPORT,
 	checkSubset,
 	emptyFacts,
@@ -4521,13 +4521,14 @@ const compile = async (
 				const lowerMember = (node) => {
 					refuseLeftOut(node);
 					const owner = site.field(0, Field.object, node);
-					if (
+					const constants =
 						site.type(owner) === NodeType.Identifier &&
-						site.name(owner) === "Math" &&
-						!lookupLocal("Math") &&
+						!lookupLocal(site.name(owner)) &&
 						!site.flag(Flag.computed, node)
-					) {
-						const value = MATH_CONSTANTS.get(
+							? GLOBAL_CONSTANTS.get(site.name(owner))
+							: undefined;
+					if (constants !== undefined) {
+						const value = constants.get(
 							site.name(site.field(0, Field.property, node))
 						);
 						if (value !== undefined) {
@@ -4959,6 +4960,15 @@ const compile = async (
 					) {
 						if (operator !== "=") throw notSupported(node);
 						return lowerOwnedFieldWrite(left, right);
+					}
+					if (
+						operator === "=" &&
+						site.type(left) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, left) &&
+						site.name(site.field(0, Field.property, left)) === "length" &&
+						listElement(typeAt(site.field(0, Field.object, left))) !== null
+					) {
+						return lowerTruncate(left, right);
 					}
 					if (site.type(left) === NodeType.MemberExpression) {
 						// An integer keeps its type, for a typed array to wrap.
@@ -5546,11 +5556,23 @@ const compile = async (
 									site.field(0, Field.property, callee)
 								)}`
 							: null;
+					// `Number.parseInt` and `Number.parseFloat` are the global functions.
+					const global =
+						namespaced === "Number.parseInt" ||
+						namespaced === "Number.parseFloat"
+							? namespaced.slice(7)
+							: null;
 					if (
 						site.type(callee) === NodeType.Identifier ||
+						global !== null ||
 						(namespaced !== null && functions.has(namespaced))
 					) {
-						const name = namespaced === null ? site.name(callee) : namespaced;
+						const name =
+							global !== null
+								? global
+								: namespaced === null
+									? site.name(callee)
+									: namespaced;
 						const named = lookupLocal(name) ? lookup(name, callee) : null;
 						if (named !== null && named.closure !== undefined) {
 							return lowerClosureCall(named, args, node);
@@ -5760,7 +5782,10 @@ const compile = async (
 						listed !== null &&
 						CALLBACK_METHODS.has(property) &&
 						(site.type(callback) === NodeType.ArrowFunctionExpression ||
-							site.type(callback) === NodeType.FunctionExpression)
+							site.type(callback) === NodeType.FunctionExpression ||
+							(site.type(callback) === NodeType.Identifier &&
+								!lookupLocal(site.name(callback)) &&
+								functions.has(site.name(callback))))
 					) {
 						return lowerArrayCallback(
 							node,
@@ -5769,6 +5794,21 @@ const compile = async (
 							listed,
 							property,
 							callback
+						);
+					}
+					if (
+						listed !== null &&
+						(property === "includes" ||
+							property === "indexOf" ||
+							property === "splice")
+					) {
+						return lowerArraySearch(
+							node,
+							object,
+							/** @type {string} */ (receiver),
+							listed,
+							property,
+							args
 						);
 					}
 					if (listed !== null && (property === "push" || property === "pop")) {
@@ -5781,13 +5821,13 @@ const compile = async (
 							"borrowMut",
 							[]
 						);
-						if (property === "push" && count === 1) {
+						if (property === "push") {
 							return {
 								expression: module.block(
 									null,
 									[
 										module.local.set(array, lent),
-										pushItem(get(), args[0], listed),
+										...args.map((arg) => pushItem(get(), arg, listed)),
 										module.call(
 											`${ARRAYS_PREFIX}arrayLength`,
 											[get()],
@@ -5950,6 +5990,32 @@ const compile = async (
 								};
 							case "split":
 								return lowerSplit(text, valueAs(args[0], "string"));
+							case "codePointAt": {
+								// `-1` past the end is `undefined`.
+								const point = addLocal(binaryen.i32);
+								const read = () => module.local.get(point, binaryen.i32);
+								return {
+									expression: module.block(
+										null,
+										[
+											module.local.set(
+												point,
+												stringCall("stringCodePointAt", [
+													text,
+													argument(0, "i32", 0)
+												])
+											),
+											module.if(
+												module.i32.eq(read(), module.i32.const(-1)),
+												absentValue("i32 | undefined"),
+												module.i64.extend_s(read())
+											)
+										],
+										binaryen.i64
+									),
+									type: "i32 | undefined"
+								};
+							}
 							case "charAt":
 								return {
 									expression: stringCall("stringCharAt", [
@@ -6136,6 +6202,22 @@ const compile = async (
 						TEXT_NUMBERS.has(receiver)
 					) {
 						return stringOf(object, node);
+					}
+					if (
+						owner === "String" &&
+						(property === "fromCharCode" || property === "fromCodePoint") &&
+						count === 1
+					) {
+						return {
+							expression: stringCall(
+								property === "fromCharCode"
+									? "stringFromCharCode"
+									: "stringFromCodePoint",
+								[valueAs(args[0], "i32")]
+							),
+							type: "string",
+							fresh: true
+						};
 					}
 					// `Object.keys(table)`: a new array of a dictionary's keys.
 					if (owner === "Object" && property === "keys" && count === 1) {
@@ -7747,6 +7829,189 @@ const compile = async (
 				};
 
 				/**
+				 * `array.length = n`: Rust's `truncate`, each item past `n` released;
+				 * a longer length, holes in JavaScript, stops the program.
+				 * @param {number} target `array.length`
+				 * @param {number} right the new length
+				 * @returns {Lowered} its code, a statement
+				 */
+				const lowerTruncate = (target, right) => {
+					usesLists = true;
+					const object = site.field(0, Field.object, target);
+					const type = typeAt(object);
+					const listed = /** @type {string} */ (listElement(type));
+					const array = addLocal(binaryen.i32);
+					const wanted = addLocal(binaryen.i32);
+					const get = (/** @type {number} */ local) =>
+						module.local.get(local, binaryen.i32);
+					const length = () =>
+						module.call(
+							`${ARRAYS_PREFIX}arrayLength`,
+							[get(array)],
+							binaryen.i32
+						);
+					const popped = module.call(
+						`${ARRAYS_PREFIX}arrayPop`,
+						[get(array)],
+						binaryen.i32
+					);
+					const label = `#truncate${site.start(target)}`;
+					return {
+						expression: module.block(null, [
+							module.local.set(array, lendValue(object, type, "borrowMut", [])),
+							module.local.set(wanted, valueAs(right, "i32")),
+							module.if(
+								module.i32.gt_u(get(wanted), length()),
+								module.unreachable()
+							),
+							module.loop(
+								label,
+								module.if(
+									module.i32.gt_u(length(), get(wanted)),
+									module.block(null, [
+										isOwned(listed) || isText(listed)
+											? releaseValue(listed, loadAt(listed, popped))
+											: module.drop(popped),
+										module.br(label)
+									])
+								)
+							)
+						]),
+						type: "void"
+					};
+				};
+
+				/**
+				 * `includes`, `indexOf` and `splice(start, count)` over copied items: a
+				 * loop comparing as JavaScript does, or the items after moved down.
+				 * @param {number} node the call
+				 * @param {number} object the array
+				 * @param {string} type its type
+				 * @param {string} listed its item type
+				 * @param {string} property the method
+				 * @param {number[]} args what the call passes
+				 * @returns {Lowered} the call
+				 */
+				const lowerArraySearch = (
+					node,
+					object,
+					type,
+					listed,
+					property,
+					args
+				) => {
+					usesLists = true;
+					const array = addLocal(binaryen.i32);
+					const get = (/** @type {number} */ local) =>
+						module.local.get(local, binaryen.i32);
+					if (property === "splice") {
+						return {
+							expression: module.block(null, [
+								module.local.set(
+									array,
+									lendValue(object, type, "borrowMut", [])
+								),
+								module.call(
+									`${ARRAYS_PREFIX}arrayRemove`,
+									[
+										get(array),
+										valueAs(args[0], "i32"),
+										valueAs(args[1], "i32")
+									],
+									binaryen.none
+								)
+							]),
+							type: "void"
+						};
+					}
+					const wasm = wasmType(listed, binaryen);
+					const sought = addLocal(wasm);
+					const index = addLocal(binaryen.i32);
+					const found = addLocal(binaryen.i32);
+					const label = `#search${site.start(node)}`;
+					const current = addLocal(wasm);
+					const item = () => module.local.get(current, wasm);
+					const value = () => module.local.get(sought, wasm);
+					const float = listed === "f64" ? module.f64 : module.f32;
+					// `includes` finds a NaN, as SameValueZero does; `indexOf` never does.
+					const equal =
+						listed === "string"
+							? stringCall("stringEquals", [item(), value()])
+							: listed === "f64" || listed === "f32"
+								? property === "includes"
+									? module.i32.or(
+											float.eq(item(), value()),
+											module.i32.and(
+												float.ne(item(), item()),
+												float.ne(value(), value())
+											)
+										)
+									: float.eq(item(), value())
+								: wasm === binaryen.i64
+									? module.i64.eq(item(), value())
+									: module.i32.eq(item(), value());
+					const done = `${label}.done`;
+					const search = module.block(done, [
+						module.local.set(index, module.i32.const(0)),
+						module.local.set(found, module.i32.const(-1)),
+						module.loop(
+							label,
+							module.block(null, [
+								module.br(
+									done,
+									module.i32.ge_s(
+										get(index),
+										module.call(
+											`${ARRAYS_PREFIX}arrayLength`,
+											[get(array)],
+											binaryen.i32
+										)
+									)
+								),
+								module.local.set(
+									current,
+									loadAt(
+										listed,
+										module.call(
+											`${ARRAYS_PREFIX}arraySlot`,
+											[get(array), get(index)],
+											binaryen.i32
+										)
+									)
+								),
+								module.if(
+									equal,
+									module.block(null, [
+										module.local.set(found, get(index)),
+										module.br(done)
+									])
+								),
+								module.local.set(
+									index,
+									module.i32.add(get(index), module.i32.const(1))
+								),
+								module.br(label)
+							])
+						)
+					]);
+					return {
+						expression: module.block(
+							null,
+							[
+								module.local.set(array, lendValue(object, type, "borrow", [])),
+								module.local.set(sought, valueAs(args[0], listed)),
+								search,
+								property === "includes"
+									? module.i32.ne(get(found), module.i32.const(-1))
+									: get(found)
+							],
+							binaryen.i32
+						),
+						type: property === "includes" ? "bool" : "i32"
+					};
+				};
+
+				/**
 				 * `text.split(separator)`: each piece between two separators, a new
 				 * string the array owns; an empty separator stops the program.
 				 * @param {ExpressionRef} text the text
@@ -9307,9 +9572,21 @@ const compile = async (
 							lendValue(object, type, sorting ? "borrowMut" : "borrow", [])
 						)
 					];
-					const lifted = lowerClosure(0, fn);
-					const { parameters } = lifted.signature;
-					const returnType = /** @type {string} */ (lifted.signature.returns);
+					// A function of the file named, `some(isEmpty)`, is called directly.
+					const named =
+						site.type(fn) === NodeType.Identifier
+							? /** @type {Signature} */ (facts.signatures.get(site.name(fn)))
+							: null;
+					const lifted = named === null ? lowerClosure(0, fn) : null;
+					const { parameters } =
+						named === null
+							? /** @type {LiftedClosure} */ (lifted).signature
+							: named;
+					const returnType = /** @type {string} */ (
+						named === null
+							? /** @type {LiftedClosure} */ (lifted).signature.returns
+							: named.returns
+					);
 					const slot = (/** @type {ExpressionRef} */ at) =>
 						module.call(
 							`${ARRAYS_PREFIX}arraySlot`,
@@ -9327,8 +9604,17 @@ const compile = async (
 					 * @returns {ExpressionRef} the call, given what it declares
 					 */
 					const call = (given) =>
-						callClosure(lifted, given.slice(0, parameters.length), node)
-							.expression;
+						named === null
+							? callClosure(
+									/** @type {LiftedClosure} */ (lifted),
+									given.slice(0, parameters.length),
+									node
+								).expression
+							: module.call(
+									prefix + site.name(fn),
+									given.slice(0, parameters.length),
+									wasmType(returnType, binaryen)
+								);
 					/**
 					 * @param {ExpressionRef} value what a comparator returned
 					 * @returns {ExpressionRef} whether it is above zero
@@ -10317,10 +10603,18 @@ const compile = async (
 							break;
 						case NodeType.ThrowStatement: {
 							const argument = site.field(0, Field.argument, node);
-							const value = ownedValue(argument, typeAt(argument));
+							// The error is made before the strings it read are released.
+							const thrown = addLocal(binaryen.i32);
+							current.code.push(
+								module.local.set(thrown, ownedValue(argument, typeAt(argument)))
+							);
 							flushTemps();
 							usesErrors = true;
-							current.code.push(module.throw(ERROR_TAG, [value]));
+							current.code.push(
+								module.throw(ERROR_TAG, [
+									module.local.get(thrown, binaryen.i32)
+								])
+							);
 							current.terminator = { kind: "unreachable" };
 							current = newBlock();
 							break;
