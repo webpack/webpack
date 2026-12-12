@@ -44,3 +44,12 @@ it("data-uri: should require json module from base64 data-uri", function () {
 	expect(mod.it).toBe("works");
 	expect(mod.number).toBe(42);
 });
+
+it("data-uri: should decode escaped base64 padding in a JSON module", () => {
+	expect(require("data:application/json;base64,NDI%3D")).toBe(42);
+});
+
+it("data-uri: should preserve an unchanged escaped base64 URL", () => {
+	const url = new URL("data:application/octet-stream;base64,%2B%2F8%3D", import.meta.url);
+	expect(url.href).toBe("data:application/octet-stream;base64,%2B%2F8%3D");
+});

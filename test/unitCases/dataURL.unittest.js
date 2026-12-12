@@ -22,6 +22,13 @@ describe("dataURL", () => {
 		expect(/** @type {Buffer} */ (decoded).toString()).toBe("hi");
 	});
 
+	it("should percent-decode the payload before decoding base64", () => {
+		const decoded = decodeDataURI(
+			"data:application/octet-stream;base64,%2B%2F8%3D"
+		);
+		expect(decoded).toEqual(Buffer.from([0xfb, 0xff]));
+	});
+
 	it("should percent-decode plain-text payloads as utf-8", () => {
 		const decoded = decodeDataURI("data:text/plain,hello%20world");
 		expect(/** @type {Buffer} */ (decoded).toString()).toBe("hello world");
