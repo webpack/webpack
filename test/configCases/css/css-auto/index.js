@@ -7,8 +7,8 @@ import * as style5 from "./style5.module.css!=!./loader.js!./style4.js";
 
 it("should correctly compile css/auto", () => {
 	const style = getComputedStyle(document.body);
-	expect(style.getPropertyValue("color")).toBe(" green");
-	expect(style.getPropertyValue("background")).toBe(" #f00");
+	expect(style.getPropertyValue("color")).toBe("green");
+	expect(style.getPropertyValue("background")).toBe("#f00");
 	expect(style1.class).toBe("style1_module_less-class");
 	expect(style2.class).toBe("style2_modules_less-class");
 	expect(style3.class).toBe("style3_module_less-class");
