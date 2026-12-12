@@ -64,7 +64,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/jquery/23/input.js",
 			"swc minifier: fixture/projects/jquery/28/input.js",
 			"swc minifier: fixture/projects/jquery/9/input.js",
-			"swc minifier: fixture/projects/next/extra/if_return/.3/input.js",
 			"terser compress: block-scope/switch_block_scope_mangler",
 			"terser compress: class-properties/private_properties_can_be_mangled",
 			"terser compress: collapse_vars/boolean_binary_1",
@@ -149,6 +148,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
 		[
+			"swc minifier: fixture/issues/do-while-false-terminal-jump/labels/input.js",
 			"swc exec: terser_reduce_vars_unsafe_evaluate_escaped",
 			"terser compress: reduce_vars/unsafe_evaluate_escaped",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_eval_alias_stays_indirect:a6d4c905",
@@ -244,8 +244,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:de00fe20",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:faa2a526",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding:77f8dcfe",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:70723a6d",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:3ea05d0a",
 			"swc minifier: fixture/issues/7749/input.js"
 		]
 	],
@@ -268,12 +266,10 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what swc's `exec.rs` tests cover",
 		[
-			"swc exec: next_feedback_1_capture_1",
 			"swc exec: emotion_react_1",
 			"swc exec: terser_drop_unused_issue_t161_top_retain_15",
 			"swc exec: terser_destructuring_destructuring_assign_of_computed_key",
 			"swc exec: terser_issue_1639_issue_1639_1",
-			"swc exec: terser_arrays_for_loop",
 			"swc exec: terser_functions_issue_2898",
 			"swc exec: terser_functions_issue_2783",
 			"swc exec: issue_11078_math_constant_folding"
@@ -699,10 +695,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:0c0ecc1b",
 			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:a598b493"
 		]
-	],
-	[
-		"oxc goes further than webpack on what terser's `arrays` tests cover",
-		["terser compress: arrays/for_loop"]
 	],
 	[
 		"oxc goes further than webpack on what terser's `issue-1006` tests cover",
