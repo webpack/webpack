@@ -2710,7 +2710,7 @@ describe("ironclad/compiled programs", () => {
 
 	it("matches Node.js on a namespace of functions and a map of records", async () => {
 		expect(
-			await differences("namespaces", callsOf("run", [[3], [-1]]))
+			await differences("namespaces", callsOf("run", [[3], [-1], [0]]))
 		).toEqual([]);
 	});
 
