@@ -147,6 +147,25 @@ describe("itemsToRegexp", () => {
 });
 
 describe("compileBooleanMatcher", () => {
+	it("should distinguish numeric chunk ids from names with leading zeros", () => {
+		for (const positive of [["1"], ["1", "other"], ["01"], ["01", "other"]]) {
+			const negative = ["1", "01", "other"].filter(
+				(id) => !positive.includes(id)
+			);
+			const code = compileBooleanMatcher.fromLists(
+				positive,
+				negative
+			)("chunkId");
+			const matches = /** @type {(id: string | number) => boolean} */ (
+				new Function("chunkId", `return ${code}`)
+			);
+			expect(matches(1)).toBe(positive.includes("1"));
+			expect(matches("1")).toBe(positive.includes("1"));
+			expect(matches("01")).toBe(positive.includes("01"));
+			expect(matches("other")).toBe(positive.includes("other"));
+		}
+	});
+
 	it("should quote non-finite numeric strings like NaN and Infinity", () => {
 		const positive = compileBooleanMatcher({ NaN: true, other: false });
 		expect(typeof positive).toBe("function");
