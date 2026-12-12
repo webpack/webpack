@@ -46,20 +46,6 @@ function notPair() {
 }
 
 /**
- * @returns {Set<i32>} a new set, moved out
- */
-function made() {
-	return new Set([1]);
-}
-
-/**
- * @returns {boolean} what a lookup in a temporary set would give
- */
-function temporary() {
-	return made().has(1);
-}
-
-/**
  * @param {i32} key a key
  * @returns {i32} a value a map lends, read after the map changed
  */
@@ -87,6 +73,13 @@ function changedInLoop(key) {
 	return total;
 }
 
+/**
+ * @returns {boolean} a lookup in a temporary array a method returns
+ */
+function splitTemporary() {
+	return "a b".split(" ").includes("a");
+}
+
 module.exports = {
 	WORDS,
 	changedInLoop,
@@ -96,5 +89,5 @@ module.exports = {
 	notPair,
 	otherItems,
 	PAIRS,
-	temporary
+	splitTemporary
 };

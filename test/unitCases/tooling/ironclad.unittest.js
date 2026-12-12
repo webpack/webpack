@@ -1274,10 +1274,10 @@ describe("ironclad/compiled programs", () => {
 				"refused-tables.js:25:2: CallExpression is not supported yet",
 				"refused-tables.js:35:16: NewExpression is not supported yet",
 				"refused-tables.js:44:26: ArrayExpression is not supported yet",
-				"refused-tables.js:59:9: a borrowed array or object needs a binding: a temporary waits for drops",
-				"refused-tables.js:70:2: error[E0502]: cannot borrow `lists` as mutable because it is also borrowed as immutable",
-				"refused-tables.js:85:3: error[E0502]: cannot borrow `lists` as mutable because it is also borrowed as immutable",
-				"refused-tables.js:98:2: `PAIRS`: ArrayExpression is not supported yet"
+				"refused-tables.js:56:2: error[E0502]: cannot borrow `lists` as mutable because it is also borrowed as immutable",
+				"refused-tables.js:71:3: error[E0502]: cannot borrow `lists` as mutable because it is also borrowed as immutable",
+				"refused-tables.js:80:9: a borrowed array or object needs a binding: a temporary waits for drops",
+				"refused-tables.js:91:2: `PAIRS`: ArrayExpression is not supported yet"
 			].join("\n")
 		);
 	});
@@ -2500,7 +2500,9 @@ describe("ironclad/compiled programs", () => {
 					["", 1],
 					["a !", 0],
 					["<br <p", 1]
-				])
+				]),
+				...callsOf("marks", [["p"], ["/p"], ["//p"], ["/"], ["//"], ["/br"]]),
+				...callsOf("places", [[0], [2]])
 			])
 		).toEqual([]);
 	});
@@ -2520,7 +2522,10 @@ describe("ironclad/compiled programs", () => {
 				"refused-layouts.js:69:2: error[E0506]: cannot assign to `box.value` because it is borrowed",
 				"refused-layouts.js:81:9: `kindOf` is left out: it needs a type for each parameter and for what it returns",
 				"refused-layouts.js:90:9: `pendingOf` is left out: it needs a type for each parameter and for what it returns",
-				"refused-layouts.js:107:9: `unknowable` is left out: it needs a type for each parameter and for what it returns"
+				"refused-layouts.js:107:9: `unknowable` is left out: it needs a type for each parameter and for what it returns",
+				"refused-layouts.js:117:20: a spread copies numbers and strings only: its field of `{ label: string }` would need a clone",
+				"refused-layouts.js:127:34: `{ kind: string }` has no field `extra` (mismatched-types)",
+				"refused-layouts.js:140:20: a spread copies numbers and strings only: its field of `{ label: string } | undefined` would need a clone"
 			].join("\n")
 		);
 	});
@@ -2858,6 +2863,7 @@ describe("ironclad/compiled programs", () => {
 					["a a a a a a a a a a a a"]
 				]),
 				...callsOf("churn", [[0], [10], [100]]),
+				...callsOf("temporary", [[]]),
 				...callsOf("zeros", [[0], [-0], [0 / 0], [1.5]]),
 				...callsOf("wide", [[0], [3], [40]]),
 				...callsOf("chunk", [[0], [7], [30]]),

@@ -107,4 +107,38 @@ function unknown() {
 	return unknowable(1, 2);
 }
 
-module.exports = { both, plainly, replaced, unknown };
+/**
+ * @returns {i32} a holder copied by a spread, its inner record needing a clone
+ */
+function copied() {
+	/** @type {Holder} */
+	const holder = { size: 1, inner: { label: "a" } };
+	/** @type {Holder} */
+	const copy = { ...holder, size: 2 };
+	return copy.size;
+}
+
+/**
+ * @returns {i32} a spread given a field its record does not have
+ */
+function widened() {
+	/** @type {Named} */
+	const named = { kind: "a" };
+	const copy = { ...named, extra: 1 };
+	return copy.kind.length;
+}
+
+/** @typedef {{ size: i32, inner?: { label: string } }} MaybeHolder */
+
+/**
+ * @returns {i32} a record copied by a spread, its inner record that may be left out needing a clone
+ */
+function maybeCopied() {
+	/** @type {MaybeHolder} */
+	const holder = { size: 1 };
+	/** @type {MaybeHolder} */
+	const copy = { ...holder, size: 2 };
+	return copy.size;
+}
+
+module.exports = { both, copied, maybeCopied, plainly, replaced, unknown, widened };
