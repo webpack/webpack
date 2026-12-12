@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Minify a write collapsed into a binary or logical operand, as oxc and swc do.
+Fold compound assignment values and collapse writes into binary operands.
