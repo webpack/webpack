@@ -58,9 +58,9 @@ function external(a) {
  * @returns {void} nothing
  */
 function uninitialized() {
-	/** @type {i32} */
+	// Nothing it is given has a type.
 	let value;
-	value = 1;
+	value = undefined;
 }
 
 /**

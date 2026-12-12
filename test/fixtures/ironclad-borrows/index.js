@@ -389,6 +389,42 @@ function assignWhileIterating() {
 	for (const module of bundle.modules) bundle.modules = [module];
 }
 
+/**
+ * @param {i32} value a value
+ * @returns {i32} rejected: E0381, only one branch assigns it
+ */
+function unassignedOnOnePath(value) {
+	let sign;
+	if (value > 0) sign = 1;
+	return sign;
+}
+
+/**
+ * @param {i32} value a value
+ * @returns {i32} rejected: E0381, a `switch` with no `default` may assign nothing
+ */
+function unassignedPastSwitch(value) {
+	let kind;
+	switch (value) {
+		case 1:
+			kind = 10;
+			break;
+		case 2:
+			kind = 20;
+	}
+	return kind;
+}
+
+/**
+ * @param {i32} value a count
+ * @returns {i32} rejected: E0381, a loop may run its body no time
+ */
+function unassignedPastLoop(value) {
+	let last;
+	for (let i = 0; i < value; i++) last = i;
+	return last;
+}
+
 module.exports = {
 	borrowMutAliased,
 	borrowMutTwice,

@@ -542,8 +542,18 @@ its fields own; any facade reached from it throws once it is released. A
 ## Functions and control flow
 
 Allowed: `function` declarations, `const` and `let`, `if`, `while`, `do…while`,
-`for`, `for…of`, `switch`, `break`, `continue` (labels too), `return`, `throw`,
-`try`, `catch` and `finally`. A `finally` runs on a `return`, after the
+`for`, `for…of`, `switch`, `break`, `continue`, `return`, `throw`, `try`,
+`catch` and `finally`; a label is refused.
+
+A `let x;` of a number, boolean or string is Rust's `let x: T;`: its JSDoc
+type, or its first assignment's, types it, and a read some path reaches before
+an assignment is refused as E0381 (`used binding is possibly-uninitialized`),
+as rustc's flow check does: an `if` assigns it when both branches do, a
+`switch` when every case that ends it does and it has a `default`, a loop
+only where its test fails or it breaks, and a closure needs it assigned where
+it is made. One typed `T | undefined` starts as `undefined`, as JavaScript's
+does, and is read freely. An array or object needs its value where it is
+declared. A `finally` runs on a `return`, after the
 return's value is computed, when the block falls through and when an error
 passes through it; leaving it by `break` or `continue` is refused for now.
 
