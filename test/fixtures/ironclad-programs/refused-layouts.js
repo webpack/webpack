@@ -141,4 +141,96 @@ function maybeCopied() {
 	return copy.size;
 }
 
-module.exports = { both, copied, maybeCopied, plainly, replaced, unknown, widened };
+/**
+ * @returns {i32} a pattern taking apart what is no record
+ */
+function unpatterned() {
+	const { length } = "abc";
+	return length;
+}
+
+/**
+ * @returns {i32} a pattern with a default
+ */
+function defaulted() {
+	/** @type {Named} */
+	const named = { kind: "a" };
+	const { kind = "b" } = named;
+	return kind.length;
+}
+
+/**
+ * @returns {i32} a nested pattern
+ */
+function nested() {
+	/** @type {[i32, i32][]} */
+	const pairs = [[1, 2]];
+	const [[inner]] = pairs;
+	return inner;
+}
+
+/**
+ * @returns {i32} a pattern naming no field
+ */
+function unnamed() {
+	/** @type {Named} */
+	const named = { kind: "a" };
+	const { missing } = named;
+	return missing;
+}
+
+/** @typedef {{ parent: i32 }} Spot */
+
+class Spots {
+	constructor() {
+		/** @type {Spot} */
+		this.shared = { parent: 0 };
+	}
+}
+
+/** @mut */
+const SPOTS = new Spots();
+
+/**
+ * @returns {Spot} the shared spot, lent back
+ */
+const sharedSpot = () => SPOTS.shared;
+
+/**
+ * @param {i32} fresh 1 for a new spot
+ * @returns {Spot} a new spot, or the shared one moved out
+ */
+const mixedSpot = (fresh) => {
+	if (fresh === 1) return { parent: 1 };
+	return sharedSpot();
+};
+
+/**
+ * @returns {i32} a pattern gathering the rest
+ */
+function gathered() {
+	/** @type {Named} */
+	const named = { kind: "a" };
+	const { ...rest } = named;
+	return rest.kind.length;
+}
+
+/**
+ * @returns {i32} a pattern taking apart what has no type
+ */
+function untyped() {
+	const [first] = unknowable(1, 2);
+	return first;
+}
+
+module.exports = {
+	gathered,
+	mixedSpot,
+	untyped,
+	both,
+	copied,
+	defaulted,
+	maybeCopied,
+	nested,
+	unnamed,
+	unpatterned, plainly, replaced, unknown, widened };
