@@ -586,7 +586,10 @@ borrowed unchecked, never moved.
 `const x = holder.field; holder.field = null;` is Rust's
 `let x = holder.field.take().unwrap();`: the value moves out whole, and an
 absent one stops the program. `let x = map.get(k); if (x === undefined) { x = v;
-map.set(k, x); }` is Rust's `map.entry(k).or_insert_with(|| v)`. A default
+map.set(k, x); }` is Rust's `map.entry(k).or_insert_with(|| v)`, and an
+array's `items[i]` put back by `items[i] = x` is `get_or_insert_with`. An
+array's item is lent as a field is. `new Array(n)` of items that may be absent
+is Rust's `vec![None; n]`. A default
 written as a number or boolean literal is passed where a call leaves it out. An
 override written with `number` where what it overrides has an integer, or
 without its `@mut this`, takes that signature, as a Rust trait's impl does. A
