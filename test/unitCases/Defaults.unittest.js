@@ -219,6 +219,7 @@ describe("snapshots", () => {
 		      "symbol": true,
 		      "templateLiteral": true,
 		      "topLevelAwait": true,
+		      "uint8ArrayFromBase64": false,
 		    },
 		    "target": "web",
 		  },
@@ -804,6 +805,7 @@ describe("snapshots", () => {
 		      "symbol": true,
 		      "templateLiteral": true,
 		      "topLevelAwait": true,
+		      "uint8ArrayFromBase64": false,
 		    },
 		    "filename": "[name].js",
 		    "globalObject": "self",
@@ -6853,6 +6855,65 @@ describe("futureDefaults module output", () => {
 		).toBe(false);
 		expect(getDefaultConfig({ mode: "none" }).output.module).toBe(false);
 	});
+});
+
+describe("output.environment.uint8ArrayFromBase64", () => {
+	/** @type {[NonNullable<Configuration["target"]>, boolean][]} */
+	const targets = [
+		["web", false],
+		["node", false],
+		["node24", false],
+		["node25", true],
+		["async-node25", true],
+		["deno2.4", false],
+		["deno2.5", true],
+		["bun", false],
+		["bun1.1", false],
+		["bun1.2", true],
+		["electron37-renderer", false],
+		["electron38-renderer", true],
+		["electron38-main", true],
+		["nwjs0.102", false],
+		["nwjs0.103", true],
+		["browserslist: chrome 139", false],
+		["browserslist: chrome 140", true],
+		["browserslist: firefox 132", false],
+		["browserslist: firefox 133", true],
+		["browserslist: safari 18.1", false],
+		["browserslist: safari 18.2", true],
+		[["browserslist: chrome 140", "node25"], true],
+		[["browserslist: chrome 140", "node24"], false],
+		[["web", "node25"], false],
+		[["web", "es2026"], false]
+	];
+	it.each(targets)(
+		"should infer the capability for %j as %s",
+		(target, expected) => {
+			expect(
+				getDefaultConfig({ target }).output.environment.uint8ArrayFromBase64
+			).toBe(expected);
+		}
+	);
+	it.each([
+		["es2025", false],
+		["es2026", true]
+	])("should infer the capability for %s as %s", (target, expected) => {
+		const config = getDefaultConfig({
+			target,
+			output: { chunkFormat: "array-push" }
+		});
+		expect(config.output.environment.uint8ArrayFromBase64).toBe(expected);
+	});
+	it.each([true, false])(
+		"should preserve an explicit %s through normalization",
+		(value) => {
+			const config = getDefaultConfig({
+				target: value ? "web" : "node25",
+				output: { environment: { uint8ArrayFromBase64: value } }
+			});
+			expect(config.output.environment.uint8ArrayFromBase64).toBe(value);
+		}
+	);
 });
 
 describe("cache.buildDependencies.defaultWebpack", () => {
