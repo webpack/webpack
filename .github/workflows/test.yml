@@ -826,13 +826,15 @@ jobs:
           # A Jest worker crashing out of memory leaves no JavaScript stack in
           # the log; the report Node.js writes on a fatal error keeps it.
           NODE_OPTIONS: ${{ matrix.node-version == '18.x' && format('--report-on-fatalerror --report-directory={0}', runner.temp) || '' }}
+          WEBPACK_TEST_CASE_LOG: ${{ matrix.node-version == '18.x' && format('{0}/cases.log', runner.temp) || '' }}
 
       - name: Print the fatal error reports
         if: failure() && matrix.node-version == '18.x'
         shell: bash
         run: |
-          tail -c 20000 "$RUNNER_TEMP/memory.log" || true
-          for report in "$RUNNER_TEMP"/report.*.json; do
+          tail -c 6000 "$RUNNER_TEMP/memory.log" || true
+          tail -n 60 "$RUNNER_TEMP/cases.log" || true
+          for report in "$RUNNER_TEMP"/report.*.json report.*.json; do
             [ -e "$report" ] || continue
             head -c 6000 "$report"
           done

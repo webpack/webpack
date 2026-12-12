@@ -467,6 +467,14 @@ const describeCases = (config) => {
 							`${testName} should compile`,
 							(done) => {
 								infraStructureLog.length = 0;
+								// WHY: a worker that dies out of memory names no case, so CI
+								// sets this to learn which compile was running in which process.
+								if (process.env.WEBPACK_TEST_CASE_LOG) {
+									fs.appendFileSync(
+										process.env.WEBPACK_TEST_CASE_LOG,
+										`${process.pid} ${config.name} ${category.name}/${testName}\n`
+									);
+								}
 
 								const webpack = require("../..");
 
