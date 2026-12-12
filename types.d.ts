@@ -12905,6 +12905,11 @@ declare abstract class FileSystemInfo {
 declare interface FileSystemInfoEntry {
 	safeTime: number;
 	timestamp?: number;
+
+	/**
+	 * destination of the path when it is a symlink, as `readlink` returns it
+	 */
+	symlinkTarget?: string;
 }
 type FileTimestamp =
 	null | "ignore" | FileSystemInfoEntry | ExistenceOnlyTimeEntryFileSystemInfo;
@@ -38966,6 +38971,11 @@ declare interface ThreadsResourceLimits {
 declare interface TimestampAndHash {
 	safeTime: number;
 	timestamp?: number;
+
+	/**
+	 * destination of the path when it is a symlink, as `readlink` returns it
+	 */
+	symlinkTarget?: string;
 	hash: string;
 }
 
