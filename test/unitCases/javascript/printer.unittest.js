@@ -614,6 +614,30 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		expect(segments.get(39)).toEqual([4, 8]);
 	});
 
+	it("should map an inlined constant to the value it was declared with", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const inlined = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(
+				fixture("javascript", "minify-maps-an-inlined-constant-to-its-value"),
+				{ mode: "minify", mangle: false, source: "a.js" }
+			)
+		);
+		expect(inlined.code).toBe('function m(e){e.d("module")}m(exports);');
+		expect(decodeLine(inlined.map.mappings).get(18)).toEqual([1, 12]);
+	});
+
+	it("should map a folded call to the value its function returns", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const folded = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(
+				fixture("javascript", "minify-maps-a-folded-return-to-its-value"),
+				{ mode: "minify", mangle: false, source: "a.js" }
+			)
+		);
+		expect(folded.code).toBe('console.log("mapped");');
+		expect(decodeLine(folded.map.mappings).get(12)).toEqual([2, 9]);
+	});
+
 	it("should map a call joining the next value without its parentheses", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
 		const joined = /** @type {{ code: string, map: { mappings: string } }} */ (
@@ -1164,8 +1188,9 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 			{ mode: "minify", ...options, wrap: "lib", source: "a.js" }
 		);
 		expect(wrapped.code).toMatchSnapshot();
-		// Only the source's own names map, from its second line.
-		expect(wrapped.map.names).toEqual(["exports", "longName", "g"]);
+		// Only the source's own names map; `longName`, printed as its `1`, maps
+		// to that `1` with no name.
+		expect(wrapped.map.names).toEqual(["exports", "g"]);
 		expect(wrapped.map.mappings).toMatchSnapshot();
 		expect(
 			minifyOnePass(

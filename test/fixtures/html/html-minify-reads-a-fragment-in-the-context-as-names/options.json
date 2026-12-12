@@ -1,0 +1,14 @@
+[
+	{
+		"print": "htmlMinify",
+		"as": "tbody"
+	},
+	{
+		"print": "htmlMinify",
+		"as": "template"
+	},
+	{
+		"print": "htmlMinify",
+		"as": "document"
+	}
+]
