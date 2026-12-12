@@ -35,6 +35,14 @@ Program[0,65] sourceType="module"
             quasis: TemplateElement[60,61] value={"raw":"y","cooked":"y"} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (!ready) tag`x`;
+if (done) tag`${value}`;
+result = !tag`y`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -47,10 +55,11 @@ if(!ready)tag`x`;if(done)tag`${value}`;result=!tag`y`;
 ready||tag`x`,done&&tag`${value}`,result=!tag`y`;
 ```
 
-## prints {"mode":"beautify"}: code
+## prints {"mode":"copy"}: code
 
 ```
 if (!ready) tag`x`;
 if (done) tag`${value}`;
-result = !tag`y`;
+result = !(tag`y`);
+
 ```

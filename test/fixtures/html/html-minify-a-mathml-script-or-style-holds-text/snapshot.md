@@ -26,7 +26,23 @@ Document[0,165]
       childNodes[3]: Text[164,165] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><math><script>More MathML text.</script><style>a { color: red }</style></math>
+<svg><script>let a = 1;</script><style>a { color: red }</style></svg>
+
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<!doctype html><math><script>More MathML text.</script><style>a { color: red }</style></math>
+<svg><script>let a = 1;</script><style>a { color: red }</style></svg>
+
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
 <!doctype html><math><script>More MathML text.</script><style>a { color: red }</style></math>
@@ -48,18 +64,11 @@ javascript/script:"let a = 1;" css/embedded-stylesheet:"a { color: red }" svg/fo
 
 ```
 
-## prints {"mode":"beautify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!DOCTYPE html><math><script>More MathML text.</script><style>a { color: red }</style></math>
-<svg><script>let a = 1;</script><style>a { color: red }</style></svg>
-
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<!doctype html><math><script>More MathML text.</script><style>a { color: red }</style></math>
+<!DOCTYPE html>
+<math><script>More MathML text.</script><style>a { color: red }</style></math>
 <svg><script>let a = 1;</script><style>a { color: red }</style></svg>
 
 ```

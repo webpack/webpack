@@ -44,3 +44,15 @@ Program[0,82] sourceType="module"
 ```
 (()=>{function mapped(){return"mapped"}console.log(mapped())})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(() => {
+	function mapped() {
+		return "mapped";
+	}
+	console.log(mapped());
+})();
+
+```

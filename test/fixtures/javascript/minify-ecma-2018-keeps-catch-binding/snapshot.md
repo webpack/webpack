@@ -84,3 +84,17 @@ function attempt(run){try{return run()}catch(error){return`failed`}}console.log(
 ```
 function attempt(run){try{return run()}catch{return`failed`}}console.log(attempt(function(){throw Error(`x`)}),attempt(function(){return`ok`}));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function attempt(run) {
+	try {
+		return run();
+	} catch (error) {
+		return "failed";
+	}
+}
+console.log(attempt(function () { throw new Error("x"); }), attempt(function () { return "ok"; }));
+
+```

@@ -37,6 +37,14 @@ Program[0,97] sourceType="module"
           property: Identifier[88,94] name="source"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (!ready) report(/}/);
+if (!done) check(/[\]}]/, flag);
+if (!seen) record(a / b, /\)/.source);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -49,10 +57,11 @@ if(!ready)report(/}/);if(!done)check(/[\]}]/,flag);if(!seen)record(a/b,/\)/.sour
 ready||report(/}/),done||check(/[\]}]/,flag),seen||record(a/b,"\\)");
 ```
 
-## prints {"mode":"beautify"}: code
+## prints {"mode":"copy"}: code
 
 ```
 if (!ready) report(/}/);
 if (!done) check(/[\]}]/, flag);
 if (!seen) record(a / b, /\)/.source);
+
 ```

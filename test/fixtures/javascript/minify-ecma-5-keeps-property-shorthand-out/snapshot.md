@@ -56,3 +56,13 @@ function wrap(value){return{value:value}}console.log(wrap(1),wrap("a"));
 ```
 function wrap(value){return{value}}console.log(wrap(1),wrap(`a`));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function wrap(value) {
+	return { value: value };
+}
+console.log(wrap(1), wrap("a"));
+
+```

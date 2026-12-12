@@ -58,3 +58,15 @@ var object={read(){return 1}};console.log(object.read());
 ```
 var object={read:()=>1};console.log(object.read());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var object = {
+	read() {
+		return 1;
+	}
+};
+console.log(object.read());
+
+```

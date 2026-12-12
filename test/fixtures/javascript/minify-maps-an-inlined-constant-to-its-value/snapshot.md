@@ -43,3 +43,14 @@ m(exports);
 ```
 function m(e){const X="module";e.d(X)}m(exports);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(e) {
+	const X = ("module");
+	e.d(X);
+}
+m(exports);
+
+```

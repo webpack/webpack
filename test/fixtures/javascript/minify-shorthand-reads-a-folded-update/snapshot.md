@@ -164,3 +164,38 @@ function postfix(){return{count:1}}function prefix(){return{count:1}}function co
 ```
 function postfix(){return{count:1}}function prefix(){return{count:1}}function compound(){return{count:6}}function concatenated(){return{count:`ab`}}function repeated(){return{first:1,count:2}}console.log(JSON.stringify([postfix(),prefix(),compound(),concatenated(),repeated()]));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function postfix() {
+	let count = 0;
+	count++;
+	return { count };
+}
+function prefix() {
+	let count = 0;
+	++count;
+	return { count };
+}
+function compound() {
+	let count = 2;
+	count *= 3;
+	return { count };
+}
+function concatenated() {
+	let count = "a";
+	count += "b";
+	return { count };
+}
+function repeated() {
+	let count = 0;
+	count++;
+	++count;
+	return { first: 1, count };
+}
+console.log(
+	JSON.stringify([postfix(), prefix(), compound(), concatenated(), repeated()])
+);
+
+```
