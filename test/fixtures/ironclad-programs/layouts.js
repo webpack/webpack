@@ -240,4 +240,36 @@ function shared(given) {
 	);
 }
 
-module.exports = { marks, places, shared, tokens };
+/** @typedef {{ list: i32[], total: i32 }} Pending */
+
+class Buffer {
+	constructor() {
+		/** @type {Pending | null} */
+		this.pending = null;
+	}
+}
+
+// What is buffered between tokens, as the HTML parser's `S._pendingTableChars`.
+/** @mut */
+const BUFFER = new Buffer();
+
+/**
+ * @param {i32} a a number
+ * @param {i32} b another
+ * @returns {i32} what was buffered, taken out as Rust's `take()`
+ */
+function buffered(a, b) {
+	BUFFER.pending = { list: [a, b], total: a + b };
+	/** @bm */
+	const pending = /** @type {Pending} */ (BUFFER.pending);
+	pending.list.push(a * b);
+	/** @mut */
+	const taken = /** @type {Pending} */ (BUFFER.pending);
+	BUFFER.pending = null;
+	taken.list.push(0);
+	return (
+		taken.list.length * 100 + taken.total + (BUFFER.pending === null ? 1000 : 0)
+	);
+}
+
+module.exports = { buffered, marks, places, shared, tokens };
