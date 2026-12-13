@@ -4621,7 +4621,7 @@ const compile = async (
 							? lookup(site.name(node), node).closure !== undefined
 							: functions.has(site.name(node)))
 					) {
-						return lowerFunctionValue(node);
+						return lowerFunctionValue(node, type);
 					}
 					const lowered = lower(node, type);
 					// A new string only read here is released when its statement ends.
@@ -5983,6 +5983,44 @@ const compile = async (
 							type: "void"
 						};
 					}
+					// A borrow of a `@shared` instance borrows another: its holders keep both.
+					if (
+						isShared(type) &&
+						operator === "=" &&
+						written.global === null &&
+						(written.mode === "borrow" || written.mode === "borrowMut") &&
+						(site.type(right) === NodeType.Identifier ||
+							site.type(right) === NodeType.MemberExpression)
+					) {
+						return {
+							expression: module.local.set(written.index, valueAs(right, type)),
+							type: "void"
+						};
+					}
+					// A `@shared` holder takes the new one and lets go of the old, as
+					// `Rc` assignment does.
+					if (
+						isShared(type) &&
+						operator === "=" &&
+						written.global === null &&
+						written.mode === "own"
+					) {
+						const next = addLocal(binaryen.i32);
+						return {
+							expression: module.block(null, [
+								module.local.set(next, ownedValue(right, type)),
+								releaseValue(
+									type,
+									module.local.get(written.index, binaryen.i32)
+								),
+								module.local.set(
+									written.index,
+									module.local.get(next, binaryen.i32)
+								)
+							]),
+							type: "void"
+						};
+					}
 					if (isOwned(type)) {
 						throw new Refusal(
 							"reassigning an owning binding is not supported yet: declare a new `const`",
@@ -6840,6 +6878,39 @@ const compile = async (
 					const owner =
 						site.type(object) === NodeType.Identifier ? site.name(object) : "";
 					const property = site.name(site.field(0, Field.property, callee));
+					// `update.call(self, …)` of a function value: `self` its first argument.
+					const valueBinding =
+						property === "call" && owner !== "" && lookupLocal(owner)
+							? lookup(owner, object)
+							: null;
+					if (
+						valueBinding !== null &&
+						functionOf(unwrapped(valueBinding.type)) !== null
+					) {
+						const read = () =>
+							module.local.get(valueBinding.index, binaryen.i64);
+						const call = callValue(
+							owner,
+							/** @type {string} */ (unwrapped(valueBinding.type)),
+							read,
+							args,
+							node
+						);
+						return {
+							...call,
+							expression: module.block(
+								null,
+								[
+									module.if(
+										module.i64.eq(read(), module.i64.const(ABSENT_FUNCTION)),
+										module.unreachable()
+									),
+									call.expression
+								],
+								wasmType(call.type, binaryen)
+							)
+						};
+					}
 					// `fn.call(self, …)`: a function declared `@this {C}`, `self` lent first.
 					const bound = property === "call" ? boundThis(owner) : null;
 					if (bound !== null && functions.has(owner) && count > 0) {
@@ -9048,7 +9119,7 @@ const compile = async (
 						if (i >= args.length) return leftOutArgument(called, i);
 						const arg = args[i];
 						const mode = called.modes[i];
-						if (functionOf(type) !== null) return lowerFunctionValue(arg);
+						if (functionOf(type) !== null) return lowerFunctionValue(arg, type);
 						// An optional string's `undefined` is the `0` a left-out one is.
 						if (
 							i >= called.required &&
@@ -10778,11 +10849,19 @@ const compile = async (
 								? site.field(0, Field.argument, first)
 								: 0;
 						const source = spread === 0 ? -1 : addLocal(binaryen.i32);
+						// `{ ...options }` of an `options` that may be absent: none of its fields.
+						const absentSource =
+							spread !== 0 && optionalBase(typeAt(spread)) === type;
 						/** @type {ExpressionRef[]} */
 						const code = [
 							...(spread === 0
 								? []
-								: [module.local.set(source, valueAs(spread, type))]),
+								: [
+										module.local.set(
+											source,
+											valueAs(spread, absentSource ? typeAt(spread) : type)
+										)
+									]),
 							module.local.set(
 								record,
 								module.call(
@@ -10796,24 +10875,43 @@ const compile = async (
 						for (const [name, { offset, type: field }] of fields) {
 							const fieldType = /** @type {string} */ (field);
 							const item = written.get(name);
+							const leftOut = () =>
+								storeAt(
+									fieldType,
+									module.i32.add(get(), module.i32.const(offset)),
+									optionalBase(fieldType) !== null
+										? absentValue(fieldType)
+										: // A union's layout: another member's field, never read,
+											// zero as every release skips one.
+											constant(fieldType, 0)
+								);
 							if (item === undefined && spread !== 0) {
+								const copied = copiedField(
+									fieldType,
+									source,
+									offset,
+									get(),
+									spread
+								);
 								code.push(
-									copiedField(fieldType, source, offset, get(), spread)
+									absentSource
+										? module.if(
+												module.i32.eqz(module.local.get(source, binaryen.i32)),
+												leftOut(),
+												copied
+											)
+										: copied
 								);
 								continue;
 							}
 							code.push(
-								storeAt(
-									fieldType,
-									module.i32.add(get(), module.i32.const(offset)),
-									item !== undefined
-										? ownedItem(item, fieldType)
-										: optionalBase(fieldType) !== null
-											? absentValue(fieldType)
-											: // A union's layout: another member's field, never read,
-												// zero as every release skips one.
-												constant(fieldType, 0)
-								)
+								item === undefined
+									? leftOut()
+									: storeAt(
+											fieldType,
+											module.i32.add(get(), module.i32.const(offset)),
+											ownedItem(item, fieldType)
+										)
 							);
 						}
 						code.push(get());
@@ -11811,22 +11909,31 @@ const compile = async (
 				/**
 				 * @param {string} functionName a top-level function
 				 * @param {Signature} passed its signature
+				 * @param {string[]=} ignored the types of parameters past its own it takes and drops
 				 * @returns {string} a function calling it that takes a frame first, as a closure does
 				 */
-				const trampolineOf = (functionName, passed) => {
-					const trampoline = `${prefix}${functionName}~value`;
+				const trampolineOf = (functionName, passed, ignored = []) => {
+					const trampoline = `${prefix}${functionName}~value${
+						ignored.length === 0 ? "" : `+${ignored.length}`
+					}`;
 					if (!trampolines.has(trampoline)) {
 						trampolines.add(trampoline);
-						const types = passed.parameters.map((type) =>
-							wasmType(/** @type {string} */ (type), binaryen)
-						);
+						// A `@this` function takes its `this` first, as `call` passes it.
+						const types = [
+							...(passed.thisType === undefined ? [] : [passed.thisType]),
+							...passed.parameters
+						].map((type) => wasmType(/** @type {string} */ (type), binaryen));
 						const result = wasmType(
 							/** @type {string} */ (passed.returns),
 							binaryen
 						);
 						module.addFunction(
 							trampoline,
-							binaryen.createType([binaryen.i32, ...types]),
+							binaryen.createType([
+								binaryen.i32,
+								...types,
+								...ignored.map((type) => wasmType(type, binaryen))
+							]),
 							result,
 							[],
 							module.call(
@@ -11843,9 +11950,10 @@ const compile = async (
 				 * A function passed as a value: a closure, a callback written in
 				 * place, a top-level function or a function-typed parameter.
 				 * @param {number} node what is passed
+				 * @param {string=} wanted the function type it goes where, perhaps `| undefined`
 				 * @returns {ExpressionRef} the function value
 				 */
-				const lowerFunctionValue = (node) => {
+				const lowerFunctionValue = (node, wanted) => {
 					/** @type {LiftedClosure | null} */
 					let lifted = null;
 					if (
@@ -11873,8 +11981,20 @@ const compile = async (
 								);
 							}
 							lendsOnly(passed, node);
+							// Where more parameters are taken, the rest are dropped, as JavaScript does.
+							const taken =
+								wanted === undefined ? null : functionOf(unwrapped(wanted));
+							const own =
+								passed.parameters.length +
+								(passed.thisType === undefined ? 0 : 1);
 							return packFunction(
-								tableIndexOf(trampolineOf(valueName, passed)),
+								tableIndexOf(
+									trampolineOf(
+										valueName,
+										passed,
+										taken === null ? [] : taken.parameters.slice(own)
+									)
+								),
 								module.i32.const(0)
 							);
 						}

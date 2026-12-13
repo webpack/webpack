@@ -3088,6 +3088,16 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on acorn's token types: options left out, a namespace of shared instances and `this` hooks", async () => {
+		expect(
+			await differences("token-types", [
+				["read", ["{+i}f{"]],
+				["read", [""]],
+				["read", ["}}"]]
+			])
+		).toEqual([]);
+	});
+
 	it("refuses a `@shared` class in a family or with a `@drop` method", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const filename = path.join(
