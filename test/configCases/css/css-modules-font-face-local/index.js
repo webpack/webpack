@@ -33,3 +33,8 @@ it("should still rewrite the CSS Modules `local()` / `global()` outside `@font-f
 	expect(css).toContain(" spin 3s");
 	expect(css).toContain(`${style.fly} 6s`);
 });
+
+it("should still unwrap `global()` in an `@font-face` descriptor", () => {
+	expect(css).toContain("font-family: GlobalFont;");
+	expect(css).not.toContain("global(GlobalFont)");
+});

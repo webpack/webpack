@@ -11,6 +11,11 @@
 		url("./font.woff2") format("woff2");
 }
 
+@font-face {
+	font-family: global(GlobalFont);
+	src: url("./font.woff2") format("woff2");
+}
+
 @media screen {
 	@font-face {
 		font-family: "In Media";
