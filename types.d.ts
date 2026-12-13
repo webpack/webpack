@@ -145,6 +145,7 @@ import {
 	internString,
 	isDualStringBufferCachingEnabled
 } from "webpack-sources/types/helpers/stringBufferUtils";
+import { ResourceLimits } from "worker_threads";
 type Profile = import("inspector").Profiler.Profile;
 type SetSamplingIntervalParameterType =
 	import("inspector").Profiler.SetSamplingIntervalParameterType;
@@ -4761,6 +4762,13 @@ declare class Compiler {
 	 * Processes the provided compilation.
 	 */
 	compile(callback: CallbackWebpack<Compilation, void>): void;
+
+	/**
+	 * Returns the compiler's pool: threads with `experiments.threads`, otherwise calls run directly on the main thread, so callers keep one code path.
+	 * @since 5.114.0
+	 * @experimental
+	 */
+	getWorkerPool(): WorkerPool;
 
 	/**
 	 * Returns a worker bound to `workerPath`. The pool behind it is shared by the compiler and ended on close. Without `experiments.threads`, calls run directly on the main thread unless `options.numWorkers` asks for threads; without `worker_threads`, they always do.
@@ -31139,6 +31147,42 @@ declare interface PlatformTargetProperties {
 	 */
 	universal?: null | boolean;
 }
+declare interface PoolStats {
+	/**
+	 * live threads
+	 */
+	workers: number;
+
+	/**
+	 * threads with nothing in flight
+	 */
+	idle: number;
+
+	/**
+	 * calls waiting for a thread
+	 */
+	queued: number;
+
+	/**
+	 * calls in flight, remote and inline
+	 */
+	running: number;
+
+	/**
+	 * calls settled since the pool was created
+	 */
+	completed: number;
+
+	/**
+	 * threads started since the pool was created
+	 */
+	spawned: number;
+
+	/**
+	 * threads that exited with a call in flight
+	 */
+	crashed: number;
+}
 
 /**
  * A `{ line, column }` pair, as `options.locations` reports one.
@@ -34416,6 +34460,59 @@ type RuleSetUseItem =
 				| RuleSetLogicalConditions
 				| RuleSetCondition[];
 	  };
+declare interface RunJobOptions {
+	/**
+	 * the input buffers the caller surrenders
+	 */
+	transferList?: ReadonlyArray<ArrayBuffer>;
+
+	/**
+	 * handler for a loader job's main-thread calls
+	 */
+	rpc?: (
+		method: string,
+		args: CloneableValue[]
+	) =>
+		| undefined
+		| null
+		| string
+		| number
+		| bigint
+		| boolean
+		| RegExp
+		| ArrayBuffer
+		| Error
+		| Date
+		| ArrayBufferView
+		| CloneableValue[]
+		| CloneableObject
+		| Promise<CloneableValue>;
+
+	/**
+	 * calls allowed beside this job on one thread
+	 */
+	parallelJobs?: number;
+
+	/**
+	 * times the call is sent to another thread when its thread exits, before it runs inline; defaults to the pool's
+	 */
+	maxRetries?: number;
+
+	/**
+	 * told when the call runs inline after its retries; defaults to the pool's
+	 */
+	onFallback?: (error: Error) => void;
+
+	/**
+	 * modules the job loads on its thread (a loader chain): threads that already loaded them are preferred, so Babel or Sass load on fewer threads
+	 */
+	affinity?: string[];
+
+	/**
+	 * calls of the module with this key run on the thread that ran the first of them, while it lives, so state the module keeps (a TypeScript program) stays warm; they wait for it when it is busy
+	 */
+	key?: string;
+}
 
 /**
  * what a run hands its visitors as `path.state`
@@ -40978,6 +41075,114 @@ declare interface WorkerOptions {
 		method: string,
 		...args: CloneableValue[]
 	) => undefined | null | string;
+}
+
+/**
+ * A pool of threads that runs CommonJS module methods. A thread runs one plain call at a time and may run several loader jobs; without `worker_threads`, or with `max: 0`, every call runs inline.
+ */
+declare abstract class WorkerPool {
+	options: Required<WorkerPoolOptions>;
+
+	/**
+	 * Runs one method of one module, on a thread when possible.
+	 */
+	run(
+		module: string,
+		method: string,
+		args?: CloneableValue[]
+	): Promise<CloneableValue>;
+
+	/**
+	 * Runs one method of one module and, for loader jobs, routes the worker's main-thread calls through `options.rpc`.
+	 */
+	runJob(
+		module: string,
+		method: string,
+		args?: CloneableValue[],
+		options?: RunJobOptions
+	): Promise<CloneableValue>;
+
+	/**
+	 * Spawns up to `workers` threads and preloads the modules in each.
+	 */
+	warmup(modules: string[], workers?: number): Promise<void>;
+
+	/**
+	 * Whether `end()` was called; an ending pool takes no new work.
+	 */
+	get ending(): boolean;
+
+	/**
+	 * Keeps idle threads alive while on, so the next task of any module reuses them; turning it off restarts their idle timers.
+	 */
+	setKeepAlive(keepAlive: boolean): void;
+
+	/**
+	 * Starts a round for `releaseUnused()`: every thread counts as unused until it runs a call.
+	 */
+	markUnused(): void;
+
+	/**
+	 * Retires idle threads that ran no call since `markUnused()`, so the pool keeps only what the work needed. Without any used thread nothing was learned, and every thread stays.
+	 */
+	releaseUnused(): void;
+
+	/**
+	 * Releases idle threads. Calls in flight finish, then their threads retire; the pool stays usable.
+	 */
+	release(): Promise<void>;
+
+	/**
+	 * Ends the pool. Queued calls reject; in-flight calls finish until the deadline, then their threads are terminated.
+	 */
+	end(options?: { force?: boolean }): Promise<void>;
+	get stats(): PoolStats;
+}
+declare interface WorkerPoolOptions {
+	/**
+	 * upper bound of threads; `0` runs every call inline
+	 */
+	max: number;
+
+	/**
+	 * milliseconds an idle thread survives after a plain call
+	 */
+	idleTimeout: number;
+
+	/**
+	 * milliseconds an idle thread survives after a loader job
+	 */
+	loaderPoolTimeout: number;
+
+	/**
+	 * jobs a thread may run at once for loader work
+	 */
+	loaderParallelJobs: number;
+
+	/**
+	 * clone arguments and results on the inline path
+	 */
+	strictClone: boolean;
+
+	/**
+	 * default times a call whose thread exits is sent to another thread before it runs inline
+	 */
+	maxRetries: number;
+
+	/**
+	 * default for being told when a call runs inline after its retries
+	 */
+	onFallback: (error: Error) => void;
+
+	/**
+	 * V8 resource limits for each thread; undefined keeps the Node default
+	 */
+	resourceLimits?: ResourceLimits;
+
+	/**
+	 * bytes after a call above which an idle thread is retired; `0` retires after every call, undefined disables
+	 */
+	idleMemoryLimit?: number;
 }
 type WorkerResultValue<T> = T extends TransferResult<infer V> ? V : T;
 
