@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const webpack = require("../../../../");
 
-/** @import { Configuration } from "../../../../" */
+/** @import { Compiler, Configuration } from "../../../../" */
 
 // A page parsed as a `<tbody>`'s inner HTML is minified in that context too:
 // read as a whole document, its bare `<tr><td>` would be dropped.
@@ -35,6 +35,10 @@ module.exports = {
 	},
 	plugins: [
 		{
+			/**
+			 * @param {Compiler} compiler the compiler
+			 * @returns {void}
+			 */
 			apply(compiler) {
 				// The page holds no `it()` of its own, so the test runs from a copy.
 				compiler.hooks.compilation.tap("Test", (compilation) => {
