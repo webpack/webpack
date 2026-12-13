@@ -205,6 +205,24 @@ module.exports.mapped = [
 		]
 	},
 	{
+		title: "an anonymous default export function with parameters named by an edit",
+		original: "export default function(name) {\n\treturn name;\n}\n",
+		edits: [
+			[0, 14, "/* harmony default export */ "],
+			[0, 14, ""],
+			[15, 23, "function __WEBPACK_DEFAULT_EXPORT__("]
+		]
+	},
+	{
+		title: "an anonymous default export generator named by an edit",
+		original: "export default function* () {\n\tyield c;\n}\n",
+		edits: [
+			[0, 14, "/* harmony default export */ "],
+			[0, 14, ""],
+			[15, 27, "function* __WEBPACK_DEFAULT_EXPORT__() "]
+		]
+	},
+	{
 		title: "statements a generator writes around the original",
 		original: declared,
 		edits: [],
@@ -745,6 +763,11 @@ const refused = [
 		title: "a named function head put before a block that is no function's body",
 		original: "if (c) {\n\td();\n}\n",
 		edits: [[0, 6, "0;\nfunction f() "]]
+	},
+	{
+		title: "a named function head put before parentheses that are no function's parameters",
+		original: "if (c) {\n\td();\n}\n",
+		edits: [[0, 4, "0;\nfunction f("]]
 	},
 	{
 		title: "a sequence put in place of a declarator's value",
