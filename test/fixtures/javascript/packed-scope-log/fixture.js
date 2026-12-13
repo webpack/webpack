@@ -514,6 +514,86 @@ module.exports.mapped.push({
 	]
 });
 
+const valued = "export const v = X;\n";
+/**
+ * @param {string} title the case's title
+ * @param {string} text text put in place of the value `X`
+ * @returns {EditCase} the case
+ */
+const valuedBy = (title, text) => ({
+	title,
+	original: valued,
+	edits: [[17, 17, text]]
+});
+/**
+ * @param {string} title the case's title
+ * @param {string} prefix statements before the original
+ * @returns {EditCase} the case
+ */
+const prefixed = (title, prefix) => ({
+	title,
+	original: "b;\n",
+	edits: [],
+	prefix
+});
+
+module.exports.mapped.push(
+	valuedBy("an operator before a line break", "((x) => typeof\nx)(1)"),
+	valuedBy(
+		"a prefix increment after a line break",
+		"(() => { const f = (y) => true\n++y; return f; })()"
+	),
+	valuedBy(
+		"a statement ending inside a declarator's value",
+		"(() => { const a = (() => { return 1; })(), b = 2; return b; })()"
+	),
+	valuedBy(
+		"a declaration in a declarator's value",
+		"(() => { const a = (() => { const z = 1; return z; })(), b = 2; return b; })()"
+	),
+	prefixed("a loop with an empty block", "for (const k in o) {} f(k);\n"),
+	prefixed(
+		"a loop whose body holds an object",
+		"for (const k in o) r[k] = { v: k }.v + k;\n"
+	)
+);
+
+/** @type {EditCase[]} */
+const refusedByScan = [
+	{
+		title: "a line comment running past the edit",
+		original: "export const value = VALUE + externalName\n;\n",
+		edits: [[21, 25, "1 // note"]]
+	},
+	valuedBy("a grouped operand starting an arrow's body", "(() => (a) + b)"),
+	valuedBy(
+		"a line break after `return`",
+		"(function () { use(f); return\nfunction f() {} })()"
+	),
+	valuedBy(
+		"a label after an optional chain",
+		"(function () { x?.y; lbl: f(); })()"
+	),
+	prefixed("a loop's body before `else`", "for (const k in o) if (k) f(k); else g(k);\n"),
+	prefixed(
+		"a loop's body before `else` after a block",
+		"for (const k in o) if (k) { f(k); } else g(k);\n"
+	),
+	prefixed("a loop's body in a `try` block", "for (const k in o) try { f(k); } finally {}\n"),
+	prefixed(
+		"a head inside another head",
+		"for (const k in o) if (f(() => { if (x) g(); }))\nh(k);\n"
+	),
+	{
+		title: "a comma after original text closed what an edit opened",
+		original: "export const a = (x) + y;\n",
+		edits: [
+			[17, 17, "f("],
+			[23, 23, "0, b = 2"]
+		]
+	}
+];
+
 /** @type {EditCase[]} */
 const refused = [
 	{
@@ -738,10 +818,12 @@ for (const [title, prefix] of [
 	});
 }
 
-module.exports.refused = refused;
+module.exports.refused = [...refused, ...refusedByScan];
 
 /** A name spelled with an escape, whose packed log keeps its spelling. */
 module.exports.escaped = "const \\u0061b = 1;\nexport default ab;\n";
 
 /** A source no edit touches. */
 module.exports.declared = declared;
+// a module the build parses, which a render hook may rewrite
+module.exports.rendered = "const value = 42;\nconsume(value);\n";
