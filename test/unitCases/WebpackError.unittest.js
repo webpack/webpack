@@ -1,5 +1,6 @@
 "use strict";
 
+const util = require("util");
 const WebpackError = require("../../lib/errors/WebpackError");
 
 describe("WebpackError", () => {
@@ -19,5 +20,6 @@ describe("WebpackError", () => {
 		const error = new CustomError();
 		expect(error.toString()).toContain("CustomError: CustomMessage");
 		expect(error.stack).toContain(__filename);
+		expect(util.inspect(error)).toBe(`${error.stack}\nCustomDetails`);
 	});
 });
