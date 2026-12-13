@@ -2625,7 +2625,7 @@ const kebabCase = (name) =>
 const collectRaisedMessages = () => {
 	/** @type {Set<string>} */
 	const messages = new Set();
-	for (const file of ["syntax-parser.js", "regexp.js"]) {
+	for (const file of ["syntax-core.js", "syntax-parser.js", "regexp.js"]) {
 		const source = fs.readFileSync(
 			path.resolve(__dirname, "../lib/javascript", file),
 			"utf8"

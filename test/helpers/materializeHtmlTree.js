@@ -6,8 +6,8 @@ const {
 	Flag,
 	NodeType,
 	Part,
-	_attributeList,
-	_namespaceOf,
+	attributeList,
+	namespaceOf,
 	parseHtml: parseHtmlRefs
 } = require("../../lib/html/syntax-parser");
 
@@ -68,8 +68,8 @@ const materialize = (ref) => {
 			return {
 				type,
 				tagName: A.name(ref),
-				namespace: _namespaceOf(ref),
-				attributes: _attributeList(ref),
+				namespace: namespaceOf(ref),
+				attributes: attributeList(ref),
 				children: childrenOf(ref).map(materialize),
 				selfClosing: A.flag(Flag.selfClosing, ref),
 				start: A.start(ref),

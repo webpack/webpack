@@ -30,9 +30,9 @@ const {
 	Field,
 	Namespace,
 	NodeType,
-	_attributeList,
-	_namespaceOf,
+	attributeList,
 	decodeEntities,
+	namespaceOf,
 	parseHtml
 } = require("../../lib/html/syntax-parser");
 const expectNoDeprecations = require("../helpers/expectNoDeprecations");
@@ -1624,10 +1624,9 @@ const domShapeOf = (source) => {
 			if (A.type(child) !== NodeType.Element) continue;
 			const tag = A.name(child);
 			const namespace =
-				/** @type {Record<number, string>} */ (NS_PREFIX)[
-					_namespaceOf(child)
-				] || "";
-			const written = _attributeList(child)
+				/** @type {Record<number, string>} */ (NS_PREFIX)[namespaceOf(child)] ||
+				"";
+			const written = attributeList(child)
 				.map((attribute) => {
 					const name = attribute.serializedName || attribute.name;
 					// The printer may rewrite these — a boolean written bare, an enumerated value

@@ -289,11 +289,11 @@ describe("SVG data URLs", () => {
 // `invariants.unittest.js`'s snapshot; these hold the helpers the printer uses.
 describe("SourceProcessor — XML printing", () => {
 	it("should write a rendered stylesheet in the shortest character data", () => {
-		const { _xmlCharacterData } = require("../../../lib/html/syntax-parser");
-		expect(_xmlCharacterData("a>b{}")).toBe("a>b{}");
-		expect(_xmlCharacterData("a]]>b\r")).toBe("a]]&gt;b&#13;");
-		expect(_xmlCharacterData("a<b&c")).toBe("<![CDATA[a<b&c]]>");
-		expect(_xmlCharacterData("a<b]]>")).toBe("a&lt;b]]&gt;");
+		const { xmlCharacterData } = require("../../../lib/html/syntax-parser");
+		expect(xmlCharacterData("a>b{}")).toBe("a>b{}");
+		expect(xmlCharacterData("a]]>b\r")).toBe("a]]&gt;b&#13;");
+		expect(xmlCharacterData("a<b&c")).toBe("<![CDATA[a<b&c]]>");
+		expect(xmlCharacterData("a<b]]>")).toBe("a&lt;b]]&gt;");
 	});
 
 	it("should tell XML text well-formed as written from text a strict parser refuses", () => {

@@ -32,7 +32,7 @@ const { pathToFileURL } = require("url");
 
 const htmlMinify = require("../lib/html/htmlMinify");
 const { SourceProcessor } = require("../lib/html/syntax");
-const { Field, NodeType, Part, _namespaceOf } =
+const { Field, NodeType, Part, namespaceOf } =
 	require("../lib/html/syntax").parser;
 const {
 	AGGRESSIVE_OPTIONS,
@@ -1045,7 +1045,7 @@ const PARSE5_NAMESPACES = {
 	"http://www.w3.org/2000/svg": "svg"
 };
 
-// webpack's namespace bits, in the order `_namespaceOf` numbers them.
+// webpack's namespace bits, in the order `namespaceOf` numbers them.
 const NAMESPACE_NAMES = ["html", "math", "svg", "xml"];
 
 /**
@@ -1187,7 +1187,7 @@ const webpackTree = (html, scripting = false) => {
 				events.open(
 					nodePath.name(),
 					startOf(
-						NAMESPACE_NAMES[_namespaceOf(nodePath.node)],
+						NAMESPACE_NAMES[namespaceOf(nodePath.node)],
 						nodePath.name(),
 						attributes
 					)

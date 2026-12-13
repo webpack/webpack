@@ -10,7 +10,7 @@ const {
 	Flag: CssFlag,
 	NodeType: CssNodeType,
 	Part: CssPart,
-	_blockTokenOf
+	blockTokenOf
 } = require("../../lib/css/syntax-parser");
 const {
 	SourceProcessor: HtmlSourceProcessor
@@ -1579,7 +1579,7 @@ describe("SourceProcessor", () => {
 			const css = [];
 			new CssSourceProcessor()
 				.use([CssNodeType.Dimension], (path) => {
-					css.push(path.name(), _blockTokenOf(path.node));
+					css.push(path.name(), blockTokenOf(path.node));
 				})
 				// An escape the input ends inside is U+FFFD (CSS Syntax §4.3.7).
 				.process(

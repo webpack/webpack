@@ -319,7 +319,7 @@ describe("CssSyntax — parser entry points", () => {
 });
 
 describe("CssSyntax — substitution span searches", () => {
-	const { _hasSubstitutionInSpan } = require("../../../lib/css/syntax-parser");
+	const { hasSubstitutionInSpan } = require("../../../lib/css/syntax-parser");
 
 	it.each([
 		[
@@ -345,7 +345,7 @@ describe("CssSyntax — substitution span searches", () => {
 						const search = jest.spyOn(String.prototype, "indexOf");
 						try {
 							const results = spans.map(([from, length]) =>
-								_hasSubstitutionInSpan(from, from + length)
+								hasSubstitutionInSpan(from, from + length)
 							);
 							const calls = search.mock.calls.filter(
 								([value]) => value === "("
@@ -374,13 +374,13 @@ describe("CssSyntax — substitution span searches", () => {
 		new SourceProcessor()
 			.use({
 				[NodeType.QualifiedRule]: () => {
-					expect(_hasSubstitutionInSpan(first, opening)).toBe(false);
-					expect(_hasSubstitutionInSpan(first, opening + 1)).toBe(true);
-					expect(_hasSubstitutionInSpan(opening, opening + 1)).toBe(false);
-					expect(_hasSubstitutionInSpan(second, last)).toBe(true);
-					expect(_hasSubstitutionInSpan(first, second)).toBe(true);
-					expect(_hasSubstitutionInSpan(last, css.length)).toBe(false);
-					expect(_hasSubstitutionInSpan(second, last)).toBe(true);
+					expect(hasSubstitutionInSpan(first, opening)).toBe(false);
+					expect(hasSubstitutionInSpan(first, opening + 1)).toBe(true);
+					expect(hasSubstitutionInSpan(opening, opening + 1)).toBe(false);
+					expect(hasSubstitutionInSpan(second, last)).toBe(true);
+					expect(hasSubstitutionInSpan(first, second)).toBe(true);
+					expect(hasSubstitutionInSpan(last, css.length)).toBe(false);
+					expect(hasSubstitutionInSpan(second, last)).toBe(true);
 				}
 			})
 			.process(css);
@@ -428,7 +428,7 @@ describe("CssSyntax — substitution span searches", () => {
 			new SourceProcessor()
 				.use({
 					[NodeType.QualifiedRule]: () => {
-						expect(_hasSubstitutionInSpan(2, css.length - 1)).toBe(expected);
+						expect(hasSubstitutionInSpan(2, css.length - 1)).toBe(expected);
 					}
 				})
 				.process(css);
@@ -1585,5 +1585,55 @@ describe("CssSyntax — what a minifying print reads off the parse", () => {
 			"css-syntax-what-a-minifying-print-reads-off-the-parse-collects-a-block-of"
 		);
 		expect(minify(css)).toMatchSnapshot();
+	});
+});
+
+describe("CssSyntax — the node helpers the parser exposes", () => {
+	const {
+		closeAtEof,
+		hasSubstitutionInSpan,
+		rulesOf
+	} = require("../../../lib/css/syntax-parser");
+
+	it("reads no rules on a node whose id a rule used before", () => {
+		parseAStylesheet(
+			fixture("css", "css-syntax-node-helpers-a-rule-holding-a-rule")
+		);
+		const values = /** @type {number[]} */ (
+			parseAListOfComponentValues(
+				fixture("css", "css-syntax-node-helpers-identifiers-on-recycled-ids")
+			)
+		);
+		expect(values.map((node) => rulesOf(node))).toEqual(values.map(() => null));
+	});
+
+	it("keeps a parse's errors to its own input when a callback closes other text", () => {
+		const css = fixture("css", "css-syntax-node-helpers-a-string-left-open");
+		const other = fixture("css", "css-syntax-node-helpers-a-comment-left-open");
+		/** @type {string[]} */
+		const inputs = [];
+		parseAStylesheet(css, 0, {
+			parseError: (input) => {
+				inputs.push(input);
+				expect(closeAtEof(other)).toBe(`${other}*/`);
+			}
+		});
+		expect(inputs.length).toBeGreaterThan(0);
+		expect(new Set(inputs)).toEqual(new Set([css]));
+	});
+
+	it("answers a span of a tree read again from that tree's own source", () => {
+		const substitution = fixture(
+			"css",
+			"css-syntax-node-helpers-a-substitution"
+		);
+		const plain = fixture("css", "css-syntax-node-helpers-a-plain-call");
+		parseAListOfComponentValues(substitution);
+		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
+		parseAListOfComponentValues(plain);
+		expect(hasSubstitutionInSpan(0, plain.length)).toBe(false);
+		readParsedTree(tree);
+		expect(hasSubstitutionInSpan(0, substitution.length)).toBe(true);
+		tree.release();
 	});
 });

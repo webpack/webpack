@@ -207,7 +207,7 @@ describe("SourceProcessor — merging adjacent <style>", () => {
 	 */
 
 	it("closes a sheet as its end of input closes it", () => {
-		const { _sheetClosing } = require("../../../lib/html/syntax-parser");
+		const { sheetClosing } = require("../../../lib/html/syntax-parser");
 
 		for (const [sheet, closing] of /** @type {[string, string | null][]} */ ([
 			// §4.3.6: whitespace may open and end a url; a bad one runs to a `)`.
@@ -380,7 +380,7 @@ describe("SourceProcessor — merging adjacent <style>", () => {
 				'")}'
 			]
 		])) {
-			expect({ sheet, closing: _sheetClosing(sheet) }).toEqual({
+			expect({ sheet, closing: sheetClosing(sheet) }).toEqual({
 				sheet,
 				closing
 			});
