@@ -38,7 +38,7 @@
     "lint:class-names": "node tooling/check-class-names.js",
     "lint:latin1": "node tooling/latin1-source.js",
     "lint:module-loading": "node tooling/check-module-loading.js",
-    "lint:code": "node node_modules/eslint/bin/eslint.js --cache --concurrency auto .",
+    "lint:code": "node node_modules/eslint/bin/eslint.js --cache --cache-strategy content --concurrency auto .",
     "lint:type-casts": "node tooling/check-type-casts.js",
     "lint:syntax-test-inputs": "node tooling/check-syntax-test-inputs.js",
     "lint:special": "node tooling/generate-runtime-code.js && node tooling/generate-wasm-code.js && node tooling/generate-css-data.js && node tooling/generate-html-data.js && node tooling/generate-js-data.js && node tooling/generate-schemas.js && node tooling/precompile-schemas.js && node tooling/generate-types.js --no-template-literals && node tooling/generate-internal-serializables.js",
