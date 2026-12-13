@@ -1,13 +1,21 @@
 import sheet from "./sheet-only.sheet.css";
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 const STATS = __STATS__.children[__STATS_I__];
 
 it("should concatenate a css-style-sheet-export css module", () => {
 	expect(sheet).toBeInstanceOf(CSSStyleSheet);
 	expect(sheet._cssText).toContain(".sheet-only");
-	// @charset prepended at byte 0.
-	expect(sheet._cssText.match(/@charset/g)).toEqual(["@charset"]);
-	expect(sheet._cssText.startsWith('@charset "UTF-8";\n')).toBe(true);
+	// @charset prepended at byte 0; the minimizer declares one only where the text
+	// needs it, and this is ASCII.
+	if (MINIMIZE) {
+		expect(sheet._cssText).not.toContain("@charset");
+	} else {
+		expect(sheet._cssText.match(/@charset/g)).toEqual(["@charset"]);
+		expect(sheet._cssText.startsWith('@charset "UTF-8";\n')).toBe(true);
+	}
 });
 
 it("should fold the css-style-sheet module into a single concatenated module", () => {
@@ -26,8 +34,7 @@ it("should not include the require runtime in the css-style-sheet bundle", () =>
 	);
 
 	// The webpack require runtime template defines a private cache variable, so that
-	// name detects whether the runtime was pulled in. Assembled at runtime so this
-	// file's own source does not match itself once inlined.
-	const marker = `__webpack_${"module"}_cache__`;
-	expect(source).not.toContain(marker);
+	// name detects whether the runtime was pulled in. The class keeps the pattern from
+	// matching this file's own source once inlined.
+	expect(source).not.toMatch(/__webpack_module_[c]ache__/);
 });

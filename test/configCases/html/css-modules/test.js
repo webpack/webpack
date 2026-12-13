@@ -1,22 +1,27 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
-const page = fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8");
+const raw = fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8");
+const page = quoteAttributes(raw);
 const body = page.slice(page.indexOf("<body"));
 
 it("should scope a <style module> body", () => {
-	expect(page).toMatch(/\.m_btn \{\s*color: red;\s*\}/);
-	expect(page).toMatch(/#m_main \{\s*padding: 0;\s*\}/);
-	expect(page).toMatch(/\.shell \{\s*color: black;\s*\}/);
+	expect(page).toMatch(/\.m_btn\s*\{\s*color:\s*red;?\s*\}/);
+	expect(page).toMatch(/#m_main\s*\{\s*padding:\s*0;?\s*\}/);
+	expect(page).toMatch(/\.shell\s*\{\s*color:\s*(?:black|#000);?\s*\}/);
 	// A plain `<style>` stays global.
-	expect(page).toMatch(/\.plain \{\s*color: gray;\s*\}/);
+	expect(page).toMatch(/\.plain\s*\{\s*color:\s*gray;?\s*\}/);
 });
 
 it("should run a <style module lang> body through its language's loader", () => {
 	expect(page).toContain("css data:text/less;page=page;base64,");
-	expect(page).toMatch(/\.m_less-scoped \{\s*color: green;\s*\}/);
+	expect(page).toMatch(/\.m_less-scoped\s*\{\s*color:\s*green;?\s*\}/);
 	expect(page).toContain("css data:text/x-scss;page=page;base64,");
-	expect(page).toMatch(/\.m_scss-scoped \{\s*color: purple;\s*\}/);
+	expect(page).toMatch(/\.m_scss-scoped\s*\{\s*color:\s*purple;?\s*\}/);
 });
 
 it("should rewrite the page's class and id with the module names", () => {
@@ -29,10 +34,10 @@ it("should rewrite the page's class and id with the module names", () => {
 		'<div class="a_card m_less-scoped m_scss-scoped plain global">'
 	);
 	// The linked `card.module.css` comes first, so its `.card` wins.
-	expect(body).toContain("<div class=a_card>three</div>");
+	expect(raw).toContain("<div class=a_card>three</div>");
 	// A character reference is decoded before the name is looked up.
 	expect(body).toContain('<div id="other" class="m_btn">four</div>');
-	expect(body).toContain('<div style="color: red" class="">five</div>');
+	expect(body).toMatch(/<div style="color:\s*red" class(="")?>five<\/div>/);
 	// An unquoted value is quoted once `composes` gives it a space.
 	expect(body).toContain('<div class="m_primary m_base">six</div>');
 	// A stylesheet its rule makes a CSS module, marked `module`, scopes it too.
@@ -44,11 +49,11 @@ it("should rewrite the ids other attributes refer to", () => {
 	// Each id of a list is rewritten; an unknown one stays, and `composes`
 	// gives an id reference only its own name.
 	expect(body).toContain(
-		'<input aria-describedby="m_help  m_main unknown" aria-labelledby="unknown" aria-controls="m_primary" list=m_help>'
+		'<input aria-describedby="m_help  m_main unknown" aria-labelledby="unknown" aria-controls="m_primary" list="m_help">'
 	);
 	expect(body).toContain('<output for="m_help m_main" form="m_main">nine</output>');
 	expect(body).toContain(
-		'<button popovertarget=m_help commandfor="m_help">ten</button>'
+		'<button popovertarget="m_help" commandfor="m_help">ten</button>'
 	);
 	// A same-page fragment links to an id; another URL's does not.
 	expect(body).toContain('<a href="#m_help">eleven</a>');
@@ -60,7 +65,8 @@ it("should rewrite the ids other attributes refer to", () => {
 	expect(body).toContain('<a href="#%E0%A4%A">bad-percent</a>');
 	// The page's own literal id wins over the percent-decoded one.
 	expect(body).toContain('<a href="#%68elp" id="%68elp">literal-percent</a>');
-	expect(body).toContain('<a href="&amp;help">not-fragment</a>');
+	// The minifier writes an `&` that starts no character reference as is
+	expect(body).toMatch(/<a href="&(?:amp;)?help">not-fragment<\/a>/);
 	expect(body).toContain('<a href="https://example.com/#help">fourteen</a>');
 	expect(body).toContain(
 		'<svg><use href="#m_help"></use><use xlink:href="#m_main"></use></svg>'
@@ -69,7 +75,7 @@ it("should rewrite the ids other attributes refer to", () => {
 });
 
 it("should scope a page whose only CSS module is one by its rule", () => {
-	const ruled = fs.readFileSync(path.resolve(__dirname, "ruled.html"), "utf-8");
+	const ruled = quoteAttributes(fs.readFileSync(path.resolve(__dirname, "ruled.html"), "utf-8"));
 	expect(ruled).toContain('<div class="m_ruled global" id="m_ruled">one</div>');
 	expect(ruled).toContain('<label for="m_ruled">two</label>');
 	expect(ruled).toContain('<a href="#m_ruled">three</a>');
@@ -77,16 +83,16 @@ it("should scope a page whose only CSS module is one by its rule", () => {
 });
 
 it("should leave a webpackIgnore'd element's names as written", () => {
-	const ruled = fs.readFileSync(
+	const ruled = quoteAttributes(fs.readFileSync(
 		path.resolve(__dirname, "ruled-ignore.html"),
 		"utf-8"
-	);
+	));
 	expect(ruled).toContain('<div class="m_ruled">one</div>');
 	expect(ruled).toContain('<div class="ruled">two</div>');
 });
 
 it("should leave a page linking only global sheets", () => {
-	const global = fs.readFileSync(path.resolve(__dirname, "global.html"), "utf-8");
+	const global = quoteAttributes(fs.readFileSync(path.resolve(__dirname, "global.html"), "utf-8"));
 	expect(global).toContain('<div class="global ruled" id="ruled">one</div>');
 });
 
@@ -95,16 +101,18 @@ it("should scope a linked CSS module and leave a linked global sheet", () => {
 		path.resolve(__dirname, "card.module.css"),
 		"utf-8"
 	);
-	expect(card).toMatch(/\.a_card \{\s*color: pink;\s*\}/);
+	expect(card).toMatch(/\.a_card\s*\{\s*color:\s*pink;?\s*\}/);
 	const global = fs.readFileSync(path.resolve(__dirname, "global.css"), "utf-8");
-	expect(global).toMatch(/\.global \{\s*color: gray;\s*\}/);
+	expect(global).toMatch(/\.global\s*\{\s*color:\s*gray;?\s*\}/);
 });
 
 it("should generate the page and the linked sheets", () => {
-	expect(page).toMatchSnapshot();
-	for (const name of ["card.module.css", "by-rule.css", "global.css"]) {
-		expect(
-			fs.readFileSync(path.resolve(__dirname, name), "utf-8")
-		).toMatchSnapshot(name);
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(raw).toMatchSnapshot();
+		for (const name of ["card.module.css", "by-rule.css", "global.css"]) {
+			expect(
+				fs.readFileSync(path.resolve(__dirname, name), "utf-8")
+			).toMatchSnapshot(name);
+		}
 	}
 });

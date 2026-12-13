@@ -1,14 +1,18 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("should bundle <script> inside <iframe srcdoc> as an entry chunk", () => {
 	expect(typeof page).toBe("string");
-	expect(page).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageSource).toMatchSnapshot();
+	}
 
 	// External `<script src="./app.js">` is rewritten away from the source path
 	// to a bundled chunk URL — the same pipeline as a top-level `<script src>`.
 	expect(page).not.toContain("./app.js");
 	expect(page).toMatch(
-		/srcdoc="<script[^"]*src=&quot;[^"]+\.js&quot;[^"]*><\/script>"/
+		/srcdoc="<script[^"]*src=(&quot;)?[^"]+\.js(&quot;)?[^"]*><\/script>"/
 	);
 
 	// Inline `<script>var marker = 1;</script>` body is bundled too (it passes the

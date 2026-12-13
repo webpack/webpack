@@ -19,5 +19,8 @@ const steps = [
 it("should refresh every kind of inlined literal in a restored consumer", () => {
 	const [expected, literal] = steps[Number(WATCH_STEP)];
 	expect(value).toBe(expected);
-	expect(emitted("bundle.js")).toContain(`inlined export .VALUE */${literal}`);
+	// a minimized build strips the comment this reads
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(emitted("bundle.js")).toContain(`inlined export .VALUE */${literal}`);
+	}
 });

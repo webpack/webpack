@@ -9,14 +9,14 @@ const stats = __STATS__.children[__INDEX__];
 // Found rather than named: the chunk's filename may carry a content hash.
 const chunk = () => {
 	const dir = path.join(stats.outputPath, __CHUNK_DIR__);
-	const file = fs.readdirSync(dir).find((name) => name.startsWith("lazy"));
+	const file = fs.readdirSync(dir).find((name) => !name.endsWith(".LICENSE.txt") && name.startsWith("lazy"));
 
 	return fs.readFileSync(path.join(dir, file), "utf8");
 };
 
 if (__BAKED__) {
 	it("should bake the compilation hash into the binary's url", () => {
-		const url = chunk().match(/new URL\("https:\/\/example\.com\/([^/]+)\//);
+		const url = chunk().match(/new URL\(["']https:\/\/example\.com\/([^/]+)\//);
 
 		expect(url).not.toBe(null);
 		if (__HASH_FREE__) {
@@ -36,12 +36,12 @@ if (__BAKED__) {
 
 	it("should not assemble the binary's url at runtime", () => {
 		// Needle built at runtime so it is not a source string literal here.
-		expect(chunk()).not.toContain(`new URL(${"__webpack_require__"}.p + `);
+		expect(chunk()).not.toMatch(/new URL\([\w$]+\.p\s*\+/);
 	});
 } else {
 	it("should keep the runtime form when the public path cannot be filled in", () => {
-		expect(chunk()).not.toMatch(/new URL\("https:/);
+		expect(chunk()).not.toMatch(/new URL\(["'`]https:/);
 		// The loader names the binary from the module id and hash instead.
-		expect(chunk()).toContain(`${"__webpack_require__"}.v(exports, module.id, "`);
+		expect(chunk()).toMatch(/[\w$]+\.v\([\w$]+,\s*[\w$]+\.id,\s*["']/);
 	});
 }

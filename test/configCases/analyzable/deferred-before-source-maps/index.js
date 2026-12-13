@@ -54,14 +54,17 @@ it("should keep the mappings past the specifier on the columns they name", () =>
 	// A source checked out with CRLF puts a `\r` after the statement, which the
 	// mappings do not name — drop it so the last column is the same on every platform.
 	const lines = code.split("\n").map((text) => text.replace(/\r$/, ""));
+	// The minimizer may requote the specifier.
 	const line = lines.findIndex((text) =>
-		/"\.\/asset\.[0-9a-f]+\.txt"/.test(text)
+		/["'`]\.\/asset\.[0-9a-f]+\.txt["'`]/.test(text)
 	);
 
 	expect(line).not.toBe(-1);
-	const specifier = /"(\.\/asset\.[0-9a-f]+\.txt)"/.exec(lines[line]);
+	const specifier = /["'`](\.\/asset\.[0-9a-f]+\.txt)["'`]/.exec(lines[line]);
 
 	expect(fs.existsSync(path.join(dir, specifier[1].slice(2)))).toBe(true);
+	// The minimizer writes a map of its own, with no column at the statement's end.
+	if (process.env.WEBPACK_TEST_MINIMIZE) return;
 
 	const columns = generatedColumns(map.mappings, line + 1);
 

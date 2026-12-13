@@ -9,10 +9,14 @@ const deep = () => import(/* webpackChunkName: "nested/deep" */ "./deep");
 export const own = new URL("./asset.txt", import.meta.url);
 
 const stats = __STATS__.children[__INDEX__];
+// The minimizer drops the marker comment and may requote the specifier.
+const baked = process.env.WEBPACK_TEST_MINIMIZE
+	? /new URL\(["'`]([^"'`]+)["'`],\s*import\.meta\.url\)/
+	: /asset import \*\/ "([^"]+)"/;
 const read = (...parts) =>
 	fs
 		.readFileSync(path.join(stats.outputPath, ...parts), "utf8")
-		.match(/asset import \*\/ "([^"]+)"/)[1];
+		.match(baked)[1];
 const specifier = (name) => read(__DIR__, name);
 
 it("should keep both chunks referenced", () => {

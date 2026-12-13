@@ -35,7 +35,13 @@ module.exports = [
 	plugins: [
 		new webpack.DefinePlugin({
 			GLOBAL_COUNTER: "counter",
-			MINIFIED: JSON.stringify(Boolean(optimization.minimize))
+			MINIFIED: JSON.stringify(
+				Boolean(optimization.minimize || process.env.WEBPACK_TEST_MINIMIZE)
+			),
+			// the test run's default minimizer renames bindings, `name` included
+			KEEPS_NAMES: JSON.stringify(
+				!process.env.WEBPACK_TEST_MINIMIZE || Boolean(optimization.minimizer)
+			)
 		}),
 		/**
 		 * Fails the build when a module whose bindings are live reports them as copies.

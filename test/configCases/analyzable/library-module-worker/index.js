@@ -15,7 +15,14 @@ it("should emit an analyzable new URL for a worker in a module library", () => {
 	);
 	// The worker chunk is referenced by a literal `new URL(..., import.meta.url)`
 	// instead of the runtime publicPath + getChunkScriptFilename form.
-	expect(bundle).toContain("/* worker import */");
-	expect(bundle).toContain("new URL(/* worker import */");
+	if (process.env.WEBPACK_TEST_MINIMIZE) {
+		// The minimizer drops the marker comment and may requote the specifier.
+		expect(bundle).toMatch(
+			/new URL\(["'`][^"'`]*worker[^"'`]*\.mjs["'`],\s*import\.meta\.url\)/
+		);
+	} else {
+		expect(bundle).toContain("/* worker import */");
+		expect(bundle).toContain("new URL(/* worker import */");
+	}
 	expect(bundle).toMatch(/export\s*\{/);
 });

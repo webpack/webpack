@@ -24,7 +24,7 @@ it("should work", async function (done) {
 					.replace(/^https:\/\/test\.cases\/path\//, "")
 					.replace(/^https:\/\/example\.com\//, "");
 				let sheet = getFile(href);
-				expect(sheet).toContain("color: red;");
+				expect(sheet).toMatch(/color:\s*red\b/);
 
 				module.hot.accept("./style.css", () => {
 					const links = window.document.getElementsByTagName("link");
@@ -35,7 +35,7 @@ it("should work", async function (done) {
 						.replace(/^https:\/\/example\.com\//, "")
 						.split("?")[0];
 					let sheet = getFile(href);
-					expect(sheet).toContain("color: blue;");
+					expect(sheet).toMatch(/color:\s*blue\b/);
 					done();
 				});
 

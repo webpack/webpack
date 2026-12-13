@@ -23,5 +23,8 @@ it("should write the stylesheet url out for a runtime that can be updated", () =
 	expect(bundle).toContain(`new URL("./${__NAME__}-lazy_css.css"`);
 	expect(bundle).toContain("const url = cssUrls[chunkId]();");
 	// The hot handler still re-loads a stylesheet by id, so the lookup ships for it.
-	expect(bundle).toContain(`${"__webpack_require__"}.k = `);
+	// The minimizer mangles runtime names and folds these needles into literals.
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(bundle).toContain(`${"__webpack_require__"}.k = `);
+	}
 });

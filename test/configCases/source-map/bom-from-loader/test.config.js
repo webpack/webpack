@@ -31,6 +31,18 @@ module.exports = {
 		// Stripping the BOM must not shift the mappings: the first line of the
 		// module has to point at the column the module's code actually starts on.
 		const lines = bundle.split("\n");
+		// a minimizer renames and moves the declaration, so there map it back
+		if (process.env.WEBPACK_TEST_MINIMIZE) {
+			const declaration =
+				/(?:const|let|var)\s+[\w$]+\s*=\s*"BOM_SOURCE_MAP_TOKEN"/;
+			const line = lines.findIndex((text) => declaration.test(text)) + 1;
+			expect(line).toBeGreaterThan(0);
+			const column = lines[line - 1].search(declaration);
+			expect(
+				new SourceMapConsumer(map).originalPositionFor({ line, column })
+			).toMatchObject({ source, line: 1, column: 0 });
+			return;
+		}
 		const line =
 			lines.findIndex((text) =>
 				text.includes('const VALUE = "BOM_SOURCE_MAP_TOKEN";')

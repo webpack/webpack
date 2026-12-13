@@ -17,6 +17,13 @@ it("should keep the loader and the call site on the same form", () => {
 	);
 	const runtime = fs.readFileSync(path.join(dir, "bundle0.mjs"), "utf8");
 
-	expect(callSite).toContain(`${"__webpack_require__"}.v(exports, module.id`);
-	expect(runtime).toContain(`readFile(new ${"URL"}(`);
+	expect(callSite).toMatch(/[\w$]+\.v\([\w$]+,\s*[\w$]+\.id\b/);
+	if (process.env.WEBPACK_TEST_MINIMIZE) {
+		// minified, the destructured `readFile` and `URL` bindings are renamed
+		expect(runtime).toMatch(
+			/\{readFile:([\w$]+)\},\{URL:([\w$]+)\}[\s\S]*?\b\1\(new \2\(/
+		);
+	} else {
+		expect(runtime).toMatch(/readFile\(new URL\(/);
+	}
 });

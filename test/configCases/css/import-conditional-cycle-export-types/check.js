@@ -36,23 +36,25 @@ export default (a, c) => {
 			const css = getStyles();
 			if (CASE.first === "a") {
 				// `b` runs inside `a` first, where its import of `a` is a cycle
-				expect(css.match(/\.a \{/g)).toHaveLength(1);
+				expect(css.match(/\.a\s*\{/g)).toHaveLength(1);
 				expect(css).not.toMatch(/@media/);
 			} else {
-				expect(css.match(/\.a \{/g)).toHaveLength(2);
-				expect(css).toMatch(/@media screen \{\s*\.a \{/);
+				expect(css.match(/\.a\s*\{/g)).toHaveLength(2);
+				// The `(?:[^{}]*\{…\})*?` groups skip the sibling rules the minifier merges
+				// into the same `@media` block.
+				expect(css).toMatch(/@media screen\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*?\s*\.a\s*\{/);
 			}
-			expect(css.match(/\.b \{/g)).toHaveLength(1);
+			expect(css.match(/\.b\s*\{/g)).toHaveLength(1);
 			return;
 		}
 		const aCss = CASE.exportType === "link" ? readCss("a") : getText(a);
 		const cCss = CASE.exportType === "link" ? readCss("c") : getText(c);
-		expect(aCss.match(/\.a \{/g)).toHaveLength(1);
-		expect(aCss.match(/\.b \{/g)).toHaveLength(1);
+		expect(aCss.match(/\.a\s*\{/g)).toHaveLength(1);
+		expect(aCss.match(/\.b\s*\{/g)).toHaveLength(1);
 		expect(aCss).not.toMatch(/@media/);
-		expect(cCss.match(/\.a \{/g)).toHaveLength(1);
-		expect(cCss.match(/\.b \{/g)).toHaveLength(1);
-		expect(cCss).toMatch(/@media screen \{\s*\.a \{/);
-		expect(cCss).not.toMatch(/@media screen \{\s*\.b \{/);
+		expect(cCss.match(/\.a\s*\{/g)).toHaveLength(1);
+		expect(cCss.match(/\.b\s*\{/g)).toHaveLength(1);
+		expect(cCss).toMatch(/@media screen\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*?\s*\.a\s*\{/);
+		expect(cCss).not.toMatch(/@media screen\s*\{\s*\.b\s*\{/);
 	});
 };

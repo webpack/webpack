@@ -1,5 +1,7 @@
 "use strict";
 
+const exportNames = require("../_helpers/exportNames");
+
 /** @import { Compiler, Configuration } from "../../../../" */
 
 /**
@@ -19,6 +21,12 @@ const assertLiveBindings = (assetName, binding) =>
 		this.hooks.compilation.tap("testcase", (compilation) => {
 			compilation.hooks.afterProcessAssets.tap("testcase", (assets) => {
 				const source = assets[assetName].source();
+				expect(exportNames(String(source))).toContain(binding);
+				// a minimizer renames the runtime, so look for its helpers' calls
+				if (process.env.WEBPACK_TEST_MINIMIZE) {
+					expect(source).not.toMatch(/[\w$]\.[dro]\(/);
+					return;
+				}
 				expect(source).not.toMatch(/const __webpack_exports__\w+ =/);
 				expect(source).toMatch(new RegExp(`export \\{[^}]*\\b${binding}\\b`));
 				expect(source).not.toMatch(/__webpack_require__/);

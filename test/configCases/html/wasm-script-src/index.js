@@ -2,13 +2,17 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 it("should emit a <script type=application/wasm src> as a bundled wasm asset and rewrite its src", () => {
 	expect(typeof page).toBe("string");
-	expect(page).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageSource).toMatchSnapshot();
+	}
 	// A `<script type="application/wasm">` is not executable JS, so it is not
 	// bundled as an entry; its `src` is emitted as a hashed wasm asset, like
 	// a wasm module referenced from JS.

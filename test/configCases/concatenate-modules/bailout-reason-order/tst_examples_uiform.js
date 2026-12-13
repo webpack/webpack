@@ -4,7 +4,11 @@ const path = require("path");
 it("should list the modules of a bailout reason in a stable order", () => {
 	require("./vendors").UiSelectButton();
 	require("./vendors").UiSelectButton2();
-	const source = fs.readFileSync(path.join(__dirname, "vendors.js"), "utf-8");
+	// a minimizer extracts the `/*!` pathinfo comments into `*.LICENSE.txt`
+	const file = process.env.WEBPACK_TEST_MINIMIZE
+		? "vendors.js.LICENSE.txt"
+		: "vendors.js";
+	const source = fs.readFileSync(path.join(__dirname, file), "utf-8");
 	const reason = /uuid\.js is runtime-dependent referenced by these modules: (.*) \*\//.exec(
 		source
 	)[1];

@@ -1,4 +1,6 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("svg-presentation-url: should resolve url() references in SVG presentation attributes", () => {
 	expect(page).not.toContain("./paint.svg");
@@ -10,8 +12,10 @@ it("svg-presentation-url: should resolve url() references in SVG presentation at
 	// Internal FuncIRI references stay untouched
 	expect(page).toContain('clip-path="url(#clip)"');
 	// Values with no url(), no value or an empty url() are left alone
-	expect(page).toContain('<rect fill="red" stroke mask="url()"/>');
+	expect(page).toMatch(/<rect fill="red" stroke mask="url\(\)"\s*\/>/);
 	// The url() is read decoded, so an entity in it reaches the request
 	expect(page).toMatch(/marker="url\([0-9a-f]+\.svg\?a&b#z\)"/);
-	expect(page).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageSource).toMatchSnapshot();
+	}
 });

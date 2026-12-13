@@ -1,9 +1,15 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
 for (const name of ["classic.html", "module.html"]) {
 	it(`should leave a remote script or preload pinned by integrity as written (${name})`, () => {
-		const html = fs.readFileSync(path.resolve(__dirname, name), "utf-8");
+		const html = quoteAttributes(
+			fs.readFileSync(path.resolve(__dirname, name), "utf-8")
+		);
 		expect(html).toContain(
 			'<link rel="modulepreload" href="https://cdn.example.com/preloaded.js" integrity="sha384-preloadPin" crossorigin>'
 		);

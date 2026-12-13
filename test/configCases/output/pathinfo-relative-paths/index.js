@@ -10,10 +10,16 @@ it("should name modules in pathinfo comments relative to the context", () =>
 		expect(pkg).toBe("pkg");
 		expect(b).toBe("b");
 
-		const main = fs.readFileSync(__filename, "utf-8");
-		const chunk = fs.readFileSync(path.join(__dirname, "async.js"), "utf-8");
+		// a minimizer moves the pathinfo comments into a license file
+		const MINIMIZE = process.env.WEBPACK_TEST_MINIMIZE;
+		const read = (file) =>
+			fs.readFileSync(MINIMIZE ? `${file}.LICENSE.txt` : file, "utf-8");
+		const main = read(__filename);
+		const chunk = read(path.join(__dirname, "async.js"));
 
-		expect(main).toMatch(/__webpack_require__\(\/\*! \.\/a \*\/ /);
+		expect(main).toMatch(
+			MINIMIZE ? /\/\*! \.\/a \*\// : /__webpack_require__\(\/\*! \.\/a \*\/ /
+		);
 		expect(main).toContain("!*** ./node_modules/pkg/index.js ***!");
 		expect(chunk).toContain("!*** ./async.js ***!");
 		expect(chunk).toContain("!*** ./b.js ***!");

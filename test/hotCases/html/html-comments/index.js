@@ -4,8 +4,11 @@ it("should ignore <body> / <title> markers that appear inside HTML comments", (d
 	// Sanity: the source has decoy tags inside comments — they survive
 	// into the rewritten HTML because dependencies don't rewrite comment
 	// bodies. The HMR shim must NOT pick them up.
-	expect(html).toContain("fake-title-1");
-	expect(html).toContain("fake body 1");
+	// A minimized build strips the comments, decoys included.
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(html).toContain("fake-title-1");
+		expect(html).toContain("fake body 1");
+	}
 
 	// Initial DOM setup, just like the html-extract test.
 	document.body.innerHTML = "<h1>real body v1</h1>";
@@ -28,9 +31,11 @@ it("should ignore <body> / <title> markers that appear inside HTML comments", (d
 			// The real comment inside `<body>` is preserved verbatim — masking only hides
 			// comment contents from the tag-boundary regexps, exactly as a full page reload
 			// would render the body.
-			expect(document.body.innerHTML).toContain(
-				"<!-- another decoy <body>decoy</body> -->"
-			);
+			if (!process.env.WEBPACK_TEST_MINIMIZE) {
+				expect(document.body.innerHTML).toContain(
+					"<!-- another decoy <body>decoy</body> -->"
+				);
+			}
 			// Head sans title is stable (just the static <meta>), so
 			// the shim took the DOM-patch path, not the reload path.
 			expect(window.location.__reloadCount__ || 0).toBe(0);

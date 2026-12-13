@@ -1,5 +1,8 @@
-import page from "./page.html";
-import utf8Page from "./utf8-page.html";
+import pageSource from "./page.html";
+import utf8PageSource from "./utf8-page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
+const utf8Page = quoteAttributes(utf8PageSource);
 
 it("should keep the next attribute apart when a quoted type=module with no space after it is dropped", () => {
 	expect(page).not.toContain("type=");

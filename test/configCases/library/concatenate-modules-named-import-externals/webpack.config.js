@@ -42,7 +42,19 @@ module.exports = {
 						"testcase",
 						(/** @type {Record<string, Source>} */ assets) => {
 							const source = assets["test.js"].source();
-							expect(source).toMatchSnapshot();
+							for (const name of ["externals0", "externals1", "externals2"]) {
+								expect(source).toMatch(
+									new RegExp(`from\\s*["'\`]${name}["'\`]`)
+								);
+							}
+							expect(source).toMatch(
+								/import\s*\*\s*as\s*[\w$]+\s*from\s*["'`]externals3["'`]/
+							);
+							expect(source).toMatch(/import\s*["'`]externals4["'`]/);
+							// the snapshot holds the unminified code
+							if (!process.env.WEBPACK_TEST_MINIMIZE) {
+								expect(source).toMatchSnapshot();
+							}
 						}
 					);
 				}

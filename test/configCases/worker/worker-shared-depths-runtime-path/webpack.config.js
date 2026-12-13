@@ -1,5 +1,7 @@
 "use strict";
 
+const minifiedFlag = require("../_helpers/minifiedFlag");
+
 /** @import { Configuration } from "../../../../" */
 
 // A stand-in may only be written into an asset not named by its own content. Here the
@@ -7,6 +9,7 @@
 
 /** @type {Configuration} */
 module.exports = {
+	plugins: [minifiedFlag()],
 	target: "node14",
 	mode: "development",
 	devtool: false,

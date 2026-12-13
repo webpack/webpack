@@ -44,8 +44,15 @@ module.exports = {
 					compilation.hooks.afterProcessAssets.tap(
 						"testcase",
 						(/** @type {Record<string, Source>} */ assets) => {
-							const source = assets["entry.mjs"].source();
-							expect(source).toMatchSnapshot();
+							const source = String(assets["entry.mjs"].source());
+							const first = source.search(/from\s*["'`]externals0["'`]/);
+							const second = source.search(/from\s*["'`]externals1["'`]/);
+							expect(first).toBeGreaterThan(-1);
+							expect(second).toBeGreaterThan(first);
+							// the snapshot holds the unminified code
+							if (!process.env.WEBPACK_TEST_MINIMIZE) {
+								expect(source).toMatchSnapshot();
+							}
 						}
 					);
 				}

@@ -13,11 +13,14 @@ it("should keep export names with line breaks inside one comment line", () => {
 		.filter((file) => file.endsWith(".js"))
 		.map((file) => fs.readFileSync(path.join(__dirname, file), "utf-8"))
 		.join("\n");
-	const comments = source.match(/\/\/ UNUSED EXPORTS: .*/g);
-	expect(comments).toHaveLength(1);
-	expect(comments[0]).toContain("a\\nx = 1");
-	expect(comments[0]).toContain("b\\rx = 1");
-	expect(comments[0]).toContain("c\\u2028x = 1");
-	expect(comments[0]).toContain("d\\u2029x = 1");
-	expect(source).not.toMatch(/^x = 1/m);
+	expect(source).not.toMatch(/^x\s*=\s*1/m);
+	// a minimizer drops the comment
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		const comments = source.match(/\/\/ UNUSED EXPORTS: .*/g);
+		expect(comments).toHaveLength(1);
+		expect(comments[0]).toContain("a\\nx = 1");
+		expect(comments[0]).toContain("b\\rx = 1");
+		expect(comments[0]).toContain("c\\u2028x = 1");
+		expect(comments[0]).toContain("d\\u2029x = 1");
+	}
 });

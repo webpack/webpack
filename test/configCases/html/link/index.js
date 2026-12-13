@@ -1,9 +1,13 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 import "./style.css";
 import "./alt-style.css";
 
 it("should handle link tag", () => {
-	expect(page).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageSource).toMatchSnapshot();
+	}
 
 	// webpackIgnore leaves the stylesheet link untouched.
 	expect(page).toContain('<link rel="stylesheet" href="./ignored.css">');
@@ -15,5 +19,7 @@ it("should handle link tag", () => {
 		css.push(link.sheet.css);
 	}
 
-	expect(css).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(css).toMatchSnapshot();
+	}
 });

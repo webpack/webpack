@@ -9,5 +9,8 @@ it("avoids the per-entry IIFE for multiple concatenated entries without collisio
 	// the no-collision check runs without re-parsing the entries
 	expect(read("concat-true.mjs")).not.toContain(MARKER);
 	// ...and the per-entry IIFE is kept when the optimization is disabled
-	expect(read("concat-false.mjs")).toContain(MARKER);
+	// a minimizer drops the comment naming why the entry is wrapped
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(read("concat-false.mjs")).toContain(MARKER);
+	}
 });

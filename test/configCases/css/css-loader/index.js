@@ -38,6 +38,9 @@ import * as styles31 from "./path-placeholder.module.css";
 import * as styles32 from "./at-value-extra.module.css";
 import * as styles33 from "./composes-circular.module.css";
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 const EXPORT_TYPE = process.env.EXPORT_TYPE;
 
 // Read `default` via Reflect.get so webpack's ESMImportSpecifier analysis
@@ -117,7 +120,8 @@ if (EXPORT_TYPE === "link") {
 			css.push(link.sheet.css);
 		}
 
-		expect(css).toMatchSnapshot();
+		// The snapshot is of unminified output.
+		if (!MINIMIZE) expect(css).toMatchSnapshot();
 	});
 
 	it("should not provide a `default` export for the link exportType", () => {

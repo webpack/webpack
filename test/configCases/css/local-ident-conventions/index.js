@@ -11,7 +11,7 @@ const css = fs.readFileSync(path.join(__dirname, "bundle0.css"), "utf-8");
  * @returns {string} its emitted value
  */
 const valueOf = (rule, property) =>
-	new RegExp(`\\.${rule}\\s*\\{[^}]*${property}:\\s*([^;}]+)`)
+	new RegExp(`\\.${rule}(?:,[^{}]*)?\\s*\\{[^}]*${property}:\\s*([^;}]+)`)
 		.exec(css)[1]
 		.trim();
 
@@ -20,10 +20,10 @@ for (const [convention, styles, prefix] of [
 	["dashes-only", dashes, "dashes"]
 ]) {
 	it(`should fill [local] with the written name under ${convention}`, () => {
-		expect(css).toContain(`.${prefix}-foo-bar {`);
-		expect(css).toContain(`.${prefix}-fooBar {`);
-		expect(css).toContain(`@keyframes ${prefix}-fade-in {`);
-		expect(css).toContain(`@keyframes ${prefix}-fadeIn {`);
+		expect(css).toMatch(new RegExp(`\\.${prefix}-foo-bar\\s*\\{`));
+		expect(css).toMatch(new RegExp(`\\.${prefix}-fooBar\\s*\\{`));
+		expect(css).toMatch(new RegExp(`@keyframes ${prefix}-fade-in\\s*\\{`));
+		expect(css).toMatch(new RegExp(`@keyframes ${prefix}-fadeIn\\s*\\{`));
 		expect(valueOf(styles.first, "animation-name")).toBe(`${prefix}-fade-in`);
 		expect(valueOf(styles.second, "animation-name")).toBe(`${prefix}-fadeIn`);
 	});

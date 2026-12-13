@@ -3,7 +3,9 @@
 // references inside an inline `<style>` must resolve against the HTML
 // file's directory, not against the compiler context — otherwise
 // `sub/pixel.png` would not be findable.
-import page from "./sub/page.html";
+import pageSource from "./sub/page.html";
+import quoteAttributes from "../../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("style-tag-context: should resolve inline-style url() relative to the HTML file directory", () => {
 	expect(typeof page).toBe("string");

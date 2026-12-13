@@ -140,12 +140,10 @@ it(`should emit a single merged source map covering every @imported file for exp
 it(`should keep no runtime merge helper for exportType="${exportType}"`, () => {
 	const bundle = readBundle();
 	// The old path generated a runtime helper at `<require>.<mcs>` plus a runtime
-	// module announcing the merge; static merging makes both unnecessary. The needles
-	// are split so they do not appear verbatim in the bundled test source.
-	const mcsCall = `${"__webpack" + "_require__"}.${"m" + "cs"}(`;
-	const runtimeHeader = `${"css " + "merge"} ${"stylesheets"}`;
-	expect(bundle.includes(mcsCall)).toBe(false);
-	expect(bundle.includes(runtimeHeader)).toBe(false);
+	// module announcing the merge; static merging makes both unnecessary. The
+	// brackets keep the needles from matching the bundled test source.
+	expect(bundle).not.toMatch(/[\w$][.]mcs[(]/);
+	expect(bundle).not.toMatch(/css [m]erge stylesheets/);
 });
 
 it(`should evaluate the merged CSS at runtime for exportType="${exportType}"`, () => {

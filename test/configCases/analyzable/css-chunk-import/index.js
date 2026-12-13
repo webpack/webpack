@@ -20,7 +20,9 @@ it("should emit the analyzable literal for a chunk carrying css", () => {
 		"utf8"
 	);
 
-	expect(bundle).toContain(`${"chunkImports"} = {`);
+	expect(bundle).toMatch(
+		process.env.WEBPACK_TEST_MINIMIZE ? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/ : /\bchunkImports = \{/
+	);
 	expect(bundle).toContain('import("./lazy_js.mjs")');
 });
 
@@ -31,6 +33,8 @@ it("should carry the handler map without the runtime chunk loader", () => {
 	);
 	const require_ = "__webpack_require__";
 
+	// The minimizer mangles the runtime names these spell.
+	if (process.env.WEBPACK_TEST_MINIMIZE) return;
 	// `.f.css` needs the map to attach to, and `.e` dispatches every handler on it.
 	expect(bundle).toContain(`${require_}.f = {}`);
 	expect(bundle).toContain(`${require_}.f.css =`);

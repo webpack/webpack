@@ -50,7 +50,9 @@ const config = (suffix, minimizer) => ({
 		html: true,
 		css: true
 	},
-	plugins: [copyTest]
+	// One compiler writes `test.js`: the first minifies it and the second
+	// doesn't, so two writes to one path could interleave.
+	plugins: suffix === "" ? [copyTest] : []
 });
 
 /** @type {Configuration[]} */

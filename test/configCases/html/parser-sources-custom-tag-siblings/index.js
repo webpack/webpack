@@ -1,4 +1,6 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("should emit a real classic <script> sibling (not a cloned custom element) for a `script` source with runtimeChunk", () => {
 	// The custom element's own `src` is rewritten in place to its entry chunk.

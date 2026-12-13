@@ -18,12 +18,15 @@ it("should bake the import for every glob match", () => {
 		"utf8"
 	);
 
-	const importMap = `${"chunkImports"} = {`;
-	const start = bundle.indexOf(importMap);
+	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
+	const importMap = process.env.WEBPACK_TEST_MINIMIZE
+		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
+		: /\bchunkImports = \{/;
+	const start = bundle.search(importMap);
 
 	expect(start).not.toBe(-1);
 	// One entry per match, and no name built from a chunk id beside them.
-	const region = bundle.slice(start, bundle.indexOf("};", start));
+	const region = bundle.slice(start, bundle.indexOf("}", start));
 
 	expect(region.split("import(")).toHaveLength(3);
 });

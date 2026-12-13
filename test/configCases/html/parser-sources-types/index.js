@@ -1,4 +1,6 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("should bundle a `script`-typed attribute as a classic chunk entry", () => {
 	// `./classic.js` was bundled into a chunk; the original `<my-script

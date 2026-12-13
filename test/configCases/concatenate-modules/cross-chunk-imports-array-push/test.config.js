@@ -18,7 +18,12 @@ module.exports = {
 		const shared = fs.readFileSync(path.join(dir, "shared.chunk.js"), "utf8");
 		const pageB = fs.readFileSync(path.join(dir, "page-b.chunk.js"), "utf8");
 		// only the module chunk format renders a linked scope
-		expect(shared).toContain("const formatValue = ");
-		expect(pageB).not.toContain("__webpack_linked_");
+		expect(shared).toMatch(/\.push\(\s*\[\s*\[/);
+		expect(pageB).not.toMatch(/\bimport\s*\{/);
+		// a minimizer renames the declarations
+		if (!process.env.WEBPACK_TEST_MINIMIZE) {
+			expect(shared).toContain("const formatValue = ");
+			expect(pageB).not.toContain("__webpack_linked_");
+		}
 	}
 };

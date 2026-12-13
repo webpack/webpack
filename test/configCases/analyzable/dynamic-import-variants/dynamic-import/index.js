@@ -16,12 +16,21 @@ it("dynamic-import: should emit an analyzable literal import() for module output
 	);
 	// The loader imports a statically-named specifier a foreign bundler can follow;
 	// the importing module names only the chunk id.
-	const importMap = `${"chunkImports"} = {`;
+	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
+	const importMap = process.env.WEBPACK_TEST_MINIMIZE
+		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
+		: /\bchunkImports = \{/;
 
-	expect(bundle).toContain(importMap);
+	expect(bundle).toMatch(importMap);
 	expect(bundle).toContain('import("./dynamic.mjs")');
-	expect(bundle).toContain(`${"__webpack_require__"}.e(`);
+	// The minimizer mangles runtime names and folds these needles into literals.
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(bundle).toContain(`${"__webpack_require__"}.e(`);
+	}
 	// Every chunk the loader can be asked for is named here, so it builds no url from
 	// a chunk id and the table mapping one to a filename is not emitted.
-	expect(bundle).not.toContain(`${"__webpack_require__"}.u =`);
+	// The minimizer mangles runtime names and folds these needles into literals.
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(bundle).not.toContain(`${"__webpack_require__"}.u =`);
+	}
 });

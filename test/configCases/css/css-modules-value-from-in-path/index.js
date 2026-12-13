@@ -1,5 +1,8 @@
 import * as style from "./style.module.css";
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
@@ -16,7 +19,10 @@ it("should split `@value ... from <source>` on the keyword when the source path 
 
 	// The imported values must be substituted into the declaration, proving the
 	// `./from-colors.module.css` request resolved.
-	expect(cssContent).toMatch(/color:\s*rebeccapurple/);
+	// The minimizer spells a color its shortest way.
+	expect(cssContent).toMatch(
+		MINIMIZE ? /color:\s*#639\b/ : /color:\s*rebeccapurple/
+	);
 	expect(cssContent).toMatch(/padding:\s*10px/);
 
 	// The identifiers must not survive unsubstituted.

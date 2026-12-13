@@ -3,7 +3,8 @@ const path = require("path");
 
 const read = (name) => fs.readFileSync(path.join(__dirname, name), "utf8");
 
-const MINIFIED = __dirname.endsWith("min");
+const MINIFIED =
+	__dirname.endsWith("min") || Boolean(process.env.WEBPACK_TEST_MINIMIZE);
 
 it("should resolve the mark inside an escaped srcdoc", () => {
 	if (MINIFIED) return;

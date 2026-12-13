@@ -36,26 +36,28 @@ export default (a, c) => {
 			const css = getStyles();
 			if (CASE.first === "a") {
 				// `b` runs inside `a` first, where its import of `a` is a cycle
-				expect(css.match(/\.a \{/g)).toHaveLength(1);
+				expect(css.match(/\.a\s*\{/g)).toHaveLength(1);
 				expect(css).not.toMatch(/@media print/);
 			} else {
-				expect(css.match(/\.a \{/g)).toHaveLength(2);
-				expect(css).toMatch(/@media print \{\s*\.a \{/);
+				expect(css.match(/\.a\s*\{/g)).toHaveLength(2);
+				// The `(?:[^{}]*\{…\})*?` groups skip the sibling rules the minifier merges
+				// into the same `@media` block.
+				expect(css).toMatch(/@media print\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*?\s*\.a\s*\{/);
 			}
-			expect(css.match(/\.b \{/g)).toHaveLength(1);
-			expect(css).toMatch(/@media screen \{\s*\.b \{/);
+			expect(css.match(/\.b\s*\{/g)).toHaveLength(1);
+			expect(css).toMatch(/@media screen\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*?\s*\.b\s*\{/);
 			return;
 		}
 		const aCss = CASE.exportType === "link" ? readCss("a") : getText(a);
 		const cCss = CASE.exportType === "link" ? readCss("c") : getText(c);
-		expect(aCss.match(/\.a \{/g)).toHaveLength(1);
-		expect(aCss).not.toMatch(/@media [^{]*\{\s*\.a \{/);
+		expect(aCss.match(/\.a\s*\{/g)).toHaveLength(1);
+		expect(aCss).not.toMatch(/@media [^{]*\{\s*\.a\s*\{/);
 		expect(aCss).not.toMatch(/print/);
-		expect(aCss.match(/\.b \{/g)).toHaveLength(1);
-		expect(aCss).toMatch(/@media screen \{\s*\.b \{/);
-		expect(cCss.match(/\.a \{/g)).toHaveLength(1);
-		expect(cCss).toMatch(/@media screen \{\s*@media print \{\s*\.a \{/);
-		expect(cCss.match(/\.b \{/g)).toHaveLength(1);
-		expect(cCss).toMatch(/@media screen \{\s*\.b \{/);
+		expect(aCss.match(/\.b\s*\{/g)).toHaveLength(1);
+		expect(aCss).toMatch(/@media screen\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*?\s*\.b\s*\{/);
+		expect(cCss.match(/\.a\s*\{/g)).toHaveLength(1);
+		expect(cCss).toMatch(/@media screen\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*?\s*@media print\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*?\s*\.a\s*\{/);
+		expect(cCss.match(/\.b\s*\{/g)).toHaveLength(1);
+		expect(cCss).toMatch(/@media screen\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*?\s*\.b\s*\{/);
 	});
 };

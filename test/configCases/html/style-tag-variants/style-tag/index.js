@@ -1,8 +1,12 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("style-tag: should process inline <style> tags through the CSS pipeline", () => {
 	expect(typeof page).toBe("string");
-	expect(page).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageSource).toMatchSnapshot();
+	}
 
 	// Original CSS selectors still appear in the output (CSS pipeline
 	// passes them through unchanged, only resolving url() references).
@@ -21,7 +25,7 @@ it("style-tag: should process inline <style> tags through the CSS pipeline", () 
 	// Non-ASCII CSS round-trips intact — the inline body is base64-encoded
 	// as UTF-8 into the data URI, so `decodeDataURI` reconstructs it
 	// without the ASCII-truncation mojibake an URL-encoded body would hit.
-	expect(page).toContain('content: "café →"');
+	expect(page).toMatch(/content:\s*"café →"/);
 
 	// The original `<style>` tag wrappers survive — the close-tag count
 	// matches the four `<style>` openings.

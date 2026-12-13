@@ -8,7 +8,7 @@ it("should hot-update an HTML module whose inline <script> body changed", (done)
 	// rewritten HTML references them via `<script src=…>` (so the body
 	// itself doesn't appear verbatim in the exported string).
 	expect(html).toContain("<title>inline script v1</title>");
-	expect(html).toMatch(/<script src="[^"]+\.js"/);
+	expect(html).toMatch(/<script src="?[^"\s>]+\.js"?/);
 
 	NEXT(
 		require("../../update")(done, true, () => {

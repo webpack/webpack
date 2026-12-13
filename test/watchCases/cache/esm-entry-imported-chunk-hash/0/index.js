@@ -14,7 +14,7 @@ it("should import the current file name of every imported chunk", () => {
 			path.join(stats.outputPath, name),
 			"utf8"
 		);
-		const importPattern = /from "\.\/([^"]+)"/g;
+		const importPattern = /from\s*"\.\/([^"]+)"/g;
 		let match;
 		while ((match = importPattern.exec(source)) !== null) {
 			imports.push(match[1]);

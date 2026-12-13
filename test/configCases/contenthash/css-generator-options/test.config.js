@@ -7,8 +7,11 @@ const allBundles = new Set();
 
 module.exports = {
 	findBundle(i, options) {
-		const bundle = findOutputFiles(options, new RegExp(`^bundle${i}`))[0];
-		const async = findOutputFiles(options, /\.js/, `css${i}`);
+		const bundle = findOutputFiles(
+			options,
+			new RegExp(`^bundle${i}.*\\.js$`)
+		)[0];
+		const async = findOutputFiles(options, /\.js$/, `css${i}`);
 		allBundles.add(/\.([^.]+)\./.exec(bundle)[1]);
 		const css = findOutputFiles(options, /^.*\.[^.]*\.css$/, `css${i}`)[0];
 		allCss.add(css);

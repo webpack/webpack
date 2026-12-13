@@ -14,19 +14,29 @@ it("should keep the asset referenced", () => {
 
 if (__BAKED__) {
 	it("should bake the value the function returns", () => {
+		// The minimizer drops the marker comment and may requote the specifier.
 		const specifier = bundle().match(
-			/asset import \*\/ "(https:\/\/cdn\.example\.com\/[^"]+)"/
+			process.env.WEBPACK_TEST_MINIMIZE
+				? /new URL\(["'`](https:\/\/cdn\.example\.com\/[^"'`]+)["'`],\s*import\.meta\.url\)/
+				: /asset import \*\/ "(https:\/\/cdn\.example\.com\/[^"]+)"/
 		);
 
 		expect(specifier).not.toBe(null);
 		expect(specifier[1]).toBe(
 			`https://cdn.example.com/${__HASHED__ ? `${stats.hash}/` : ""}asset.txt`
 		);
-		expect(bundle()).not.toContain(`${"__webpack_require__"}.b`);
+		if (!process.env.WEBPACK_TEST_MINIMIZE) {
+			expect(bundle()).not.toContain(`${"__webpack_require__"}.b`);
+		}
 	});
 } else {
 	it("should keep the runtime form when the value moves with the hash", () => {
-		expect(bundle()).not.toMatch(/\/\* asset import \*\/ "https:/);
-		expect(bundle()).toContain(`${"__webpack_require__"}.b`);
+		expect(bundle()).not.toMatch(
+			/new URL\((?:\/\* asset import \*\/ )?["'`]https:/
+		);
+		// The minimizer mangles the runtime name.
+		if (!process.env.WEBPACK_TEST_MINIMIZE) {
+			expect(bundle()).toContain(`${"__webpack_require__"}.b`);
+		}
 	});
 }

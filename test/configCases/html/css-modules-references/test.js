@@ -1,14 +1,20 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
 const read = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name), "utf-8");
-const page = read("page.html");
+const raw = read("page.html");
+const page = quoteAttributes(raw);
 const body = page.slice(page.indexOf("<body"));
 
 it("should name an inline module after its page in development", () => {
-	expect(page).toMatch(/\.page_html-style-1-btn \{\s*color: red;/);
-	expect(page).toMatch(/\.page_html-style-2-btn \{\s*color: white;/);
+	expect(page).toMatch(/\.page_html-style-1-btn\s*\{\s*color:\s*red[;}]/);
+	// The minifier writes `white` as `#fff`
+	expect(page).toMatch(/\.page_html-style-2-btn\s*\{\s*color:\s*(?:white|#fff)[;}]/);
 	expect(page).not.toMatch(/data_text_css/);
 });
 
@@ -38,8 +44,11 @@ it("should not let a <template> id keep a fragment from its decoded target", () 
 });
 
 it("should rewrite url(#id) references", () => {
+	// The minifier quotes a value holding `"` with `'` instead of `&quot;`
 	expect(body).toContain(
-		`<circle fill="url(#page_html-style-1-grad)" stroke="red" clip-path="url('#page_html-style-1-clip')" mask="url(#unknown)" filter="URL( &quot;#page_html-style-1-grad&quot; )">`
+		process.env.WEBPACK_TEST_MINIMIZE
+			? `<circle fill="url(#page_html-style-1-grad)" stroke="red" clip-path="url('#page_html-style-1-clip')" mask="url(#unknown)" filter='URL( "#page_html-style-1-grad" )'>`
+			: `<circle fill="url(#page_html-style-1-grad)" stroke="red" clip-path="url('#page_html-style-1-clip')" mask="url(#unknown)" filter="URL( &quot;#page_html-style-1-grad&quot; )">`
 	);
 	expect(body).toContain('<rect fill="freeze">');
 });
@@ -56,13 +65,23 @@ it("should rewrite the fragment of a link to the page's own file", () => {
 		'<a href="./page.html#page_html-style-2-field">self-2</a>'
 	);
 	expect(body).toContain('<a href="page.html#page_html-style-1-help">self-3</a>');
-	expect(body).toContain("<a href='page.html#page_html-style-1-help'>self-4</a>");
+	// The minifier drops the quotes, which `quoteAttributes` writes back as `"`
+	expect(body).toContain(
+		process.env.WEBPACK_TEST_MINIMIZE
+			? '<a href="page.html#page_html-style-1-help">self-4</a>'
+			: "<a href='page.html#page_html-style-1-help'>self-4</a>"
+	);
 	// An unquoted value is scoped in place, writing a character reference for
 	// what it cannot hold.
-	expect(body).toContain("<a href=page.html#page_html-style-1-help>self-5</a>");
-	expect(body).toContain(
-		"<a href=page.html#page_html-style-1-a&#62;b>self-14</a>"
-	);
+	expect(raw).toContain("<a href=page.html#page_html-style-1-help>self-5</a>");
+	// The minifier decodes the reference, so the value needs its quotes back
+	if (process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(body).toContain('<a href="page.html#page_html-style-1-a>b">self-14</a>');
+	} else {
+		expect(raw).toContain(
+			"<a href=page.html#page_html-style-1-a&#62;b>self-14</a>"
+		);
+	}
 	// A query, another page, another origin and a root-relative path stay as
 	// written.
 	expect(body).toContain('<a href="page.html?x=1#help">self-6</a>');
@@ -71,9 +90,9 @@ it("should rewrite the fragment of a link to the page's own file", () => {
 		'<a href="https://example.com/page.html#help">self-8</a>'
 	);
 	expect(body).toContain('<a href="/page.html#help">self-9</a>');
-	// A URL's leading whitespace is no part of it.
-	expect(body).toContain(
-		'<a href=" page.html#page_html-style-1-help">self-10</a>'
+	// A URL's leading whitespace is no part of it, so the minifier drops it.
+	expect(body).toMatch(
+		/<a href=" ?page\.html#page_html-style-1-help">self-10<\/a>/
 	);
 	// No value, or one that doesn't decode: nothing to scope.
 	expect(body).toContain("<a href>self-11</a>");
@@ -84,7 +103,7 @@ it("should rewrite the fragment of a link to the page's own file", () => {
 });
 
 it("should read ./ as a link to an index.html, on a page that finds its names again", () => {
-	const index = read("index.html");
+	const index = quoteAttributes(read("index.html"));
 	expect(index).toContain('<a href="./#by-rule_css-target">two</a>');
 	expect(index).toContain('<a href="index.html#by-rule_css-target">three</a>');
 	expect(index).toContain('<a href="./index.html#by-rule_css-target">four</a>');
@@ -92,23 +111,23 @@ it("should read ./ as a link to an index.html, on a page that finds its names ag
 });
 
 it("should leave a self-link of a page requested with a query as written", () => {
-	const query = read("query.html");
-	expect(query).toContain("#query_html_v_1-style-1-help { color: teal; }");
+	const query = quoteAttributes(read("query.html"));
+	expect(query).toMatch(/#query_html_v_1-style-1-help\s*\{\s*color:\s*teal;?\s*\}/);
 	expect(query).toContain('<a href="query.html#help">one</a>');
 });
 
 it("should scope a page whose only reference is a self-link", () => {
-	expect(read("only-self.html")).toContain(
+	expect(quoteAttributes(read("only-self.html"))).toContain(
 		'<a href="only-self.html#only-self_html-style-1-help">one</a>'
 	);
 });
 
 it("should leave a link to the page's file under a <base> as written", () => {
-	const base = read("base.html");
+	const base = quoteAttributes(read("base.html"));
 	expect(base).toContain('<div id="base_html-style-1-help">one</div>');
 	expect(base).toContain('<a href="base.html#help">two</a>');
 	// A `webpackIgnore`d `<base>` still redirects the link.
-	const ignored = read("ignored-base.html");
+	const ignored = quoteAttributes(read("ignored-base.html"));
 	expect(ignored).toContain('<div id="ignored-base_html-style-1-help">one</div>');
 	expect(ignored).toContain('<a href="ignored-base.html#help">two</a>');
 });
@@ -120,7 +139,7 @@ it("should rewrite the attributes an option adds", () => {
 });
 
 it("should find a page's names again as its parse did", () => {
-	const rescan = read("rescan.html");
+	const rescan = quoteAttributes(read("rescan.html"));
 	expect(rescan).toContain(
 		'<div class="by-rule_css-ruled" id="by-rule_css-target" data-target="by-rule_css-target">one</div>'
 	);
@@ -132,16 +151,26 @@ it("should find a page's names again as its parse did", () => {
 });
 
 it("should find a fragment page's names again in its context", () => {
-	const fragment = read("fragment.html");
+	const fragment = quoteAttributes(read("fragment.html"));
 	expect(fragment).toContain(
 		'<tr><td class="by-rule_css-ruled" data-target="by-rule_css-target">one</td></tr>'
 	);
 });
 
 it("should generate the pages", () => {
-	expect(page).toMatchSnapshot("page");
-	expect(read("rescan.html")).toMatchSnapshot("rescan");
-	expect(read("fragment.html")).toMatchSnapshot("fragment");
-	expect(read("index.html")).toMatchSnapshot("index");
-	expect(read("base.html")).toMatchSnapshot("base");
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(raw).toMatchSnapshot("page");
+	}
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(read("rescan.html")).toMatchSnapshot("rescan");
+	}
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(read("fragment.html")).toMatchSnapshot("fragment");
+	}
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(read("index.html")).toMatchSnapshot("index");
+	}
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(read("base.html")).toMatchSnapshot("base");
+	}
 });

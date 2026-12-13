@@ -8,24 +8,27 @@ it("should load the hashed chunk whichever form is emitted", async () => {
 
 it("should bake a name that is really on disk", () => {
 	const dir = __STATS__.children[0].outputPath;
-	// Needles built at runtime so they are not source string literals here.
-	const importMap = `${"chunkImports"} = {`;
+	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
+	const importMap = process.env.WEBPACK_TEST_MINIMIZE
+		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
+		: /\bchunkImports = \{/;
 	const bundle = fs.readFileSync(
 		path.join(dir, `bundle${__INDEX__}.mjs`),
 		"utf8"
 	);
 
 	if (!__ANALYZABLE__) {
-		expect(bundle).not.toContain(importMap);
+		expect(bundle).not.toMatch(importMap);
 		return;
 	}
-	expect(bundle).toContain(importMap);
+	expect(bundle).toMatch(importMap);
 	// No stand-in may reach the bundle, cached rebuild included.
-	expect(bundle).not.toContain(`@@${"webpackAnalyzableChunk"}:`);
+	// The class keeps this pattern from matching its own source in the bundle.
+	expect(bundle).not.toMatch(/@@webpackAnalyzable[C]hunk:/);
 
 	// Anchored past the map so the pattern cannot match its own source below.
 	const specifier = /import\((?:\/\*[^*]*\*\/\s*)?"([^"]+)"\)/.exec(
-		bundle.slice(bundle.indexOf(importMap))
+		bundle.slice(bundle.search(importMap))
 	);
 
 	expect(specifier).not.toBe(null);

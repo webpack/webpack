@@ -1,6 +1,8 @@
 import fs from "fs";
 import path from "path";
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("should contain [path] of a page outside of the context", () => {
 	// the linked page lives above `context`, so its `[path]` starts with ".."

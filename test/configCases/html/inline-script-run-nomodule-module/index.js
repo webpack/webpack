@@ -1,7 +1,9 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("should leave a nomodule script as written with module output", () => {
-	expect(page).toContain("<script nomodule>window.MARK_B = 2;</script>");
+	expect(page).toMatch(/<script nomodule>window\.MARK_B\s*=\s*2;?<\/script>/);
 	expect(page).toMatch(/<script nomodule src="[^"]+\.js"><\/script>/);
 	expect(page).not.toContain('type="module" nomodule');
 	// It stays where it was written, between the two module scripts.

@@ -23,13 +23,16 @@ it("should add and drop the inlined literal as the value crosses the size limit"
 	const expected = EXPECTED[WATCH_STEP];
 	expect(SHORT).toBe(expected.short);
 	expect(NUM).toBe(expected.num);
-	if (expected.inlined) {
-		expect(source).toContain(
-			`(/* ${MARK} .SHORT */${JSON.stringify(expected.short)})`
-		);
-		expect(source).toContain(`(/* ${MARK} .NUM */${expected.num})`);
-	} else {
-		expect(source).not.toContain(`${MARK} .SHORT`);
-		expect(source).not.toContain(`${MARK} .NUM`);
+	// a minimized build strips the comment this reads
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		if (expected.inlined) {
+			expect(source).toContain(
+				`(/* ${MARK} .SHORT */${JSON.stringify(expected.short)})`
+			);
+			expect(source).toContain(`(/* ${MARK} .NUM */${expected.num})`);
+		} else {
+			expect(source).not.toContain(`${MARK} .SHORT`);
+			expect(source).not.toContain(`${MARK} .NUM`);
+		}
 	}
 });

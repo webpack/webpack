@@ -93,7 +93,7 @@ it("should read a page and a stylesheet starting with a byte order mark as UTF-8
 	expect(css).toContain("café");
 	// the stylesheet's own mark declares UTF-8, which the minifier drops
 	// where the page loading it is in UTF-8
-	if (__dirname.endsWith("min")) {
+	if (__dirname.endsWith("min") || require("process").env.WEBPACK_TEST_MINIMIZE) {
 		expect(css).not.toContain("@charset");
 	} else {
 		expect(css).toMatch(/^@charset "UTF-8";/);

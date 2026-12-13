@@ -1,7 +1,9 @@
 const fs = require("fs");
 const path = require("path");
 
-const home = require("./home.html");
+const homeSource = require("./home.html");
+const quoteAttributes = require("../_helpers/quoteAttributes");
+const home = quoteAttributes(homeSource);
 
 const readFile = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name), "utf-8");
@@ -12,7 +14,7 @@ it("links a second page through a `type: html` href", () => {
 });
 
 it("handles a script and stylesheet shared between the two pages", () => {
-	const about = readFile("about.html");
+	const about = quoteAttributes(readFile("about.html"));
 	// Both pages are processed as their own page; the script and stylesheet
 	// they share are each emitted and referenced from both pages, with no
 	// entry-name collision and no dangling reference.
@@ -24,5 +26,7 @@ it("handles a script and stylesheet shared between the two pages", () => {
 		expect(exists(js[1])).toBe(true);
 		expect(exists(css[1])).toBe(true);
 	}
-	expect(about).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(readFile("about.html")).toMatchSnapshot();
+	}
 });

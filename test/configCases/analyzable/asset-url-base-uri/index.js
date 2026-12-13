@@ -15,6 +15,8 @@ it("should resolve the asset against the entry's baseUri", () => {
 for (const [name, entryBase] of Object.entries(__BASES__)) {
 	it(`should settle ${name}'s own url rather than read it from the runtime`, () => {
 		const source = read(name);
+		// The minimizer drops the comment, mangles the runtime name and folds the needles.
+		if (process.env.WEBPACK_TEST_MINIMIZE) return;
 		expect(source).not.toContain(`${"__webpack_require__"}.b`);
 		expect(source).toContain(
 			// One resolving against the output root keeps the relative name it already has.

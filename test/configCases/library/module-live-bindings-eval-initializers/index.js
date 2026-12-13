@@ -14,7 +14,7 @@ it("should keep eval results when initializing several exports", () => {
 });
 
 it("should keep direct eval inside exported arrow initializers", () => {
-	expect(library.arrow.name).toBe("arrow");
+	if (KEEPS_NAMES) expect(library.arrow.name).toBe("arrow");
 	expect(library.arrow()).toBe(42);
 	expect(library.nested()()).toBe(7);
 	expect(library.update(45)).toBe(46);

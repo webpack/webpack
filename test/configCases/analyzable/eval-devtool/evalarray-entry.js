@@ -23,17 +23,27 @@ it("should write the runtime module urls out but not a module's own", () => {
 	);
 
 	// A runtime module is emitted beside the wrappers, so its maps are written out.
-	expect(bundle).toContain(`${"chunk"}Urls = {`);
-	expect(bundle).toContain(`${"css"}Urls = {`);
+	// The minimizer renames both maps, so only unminified names them.
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(bundle).toContain(`${"chunk"}Urls = {`);
+		expect(bundle).toContain(`${"css"}Urls = {`);
+	}
 	// A literal `import()` parses inside the wrapper, so chunks are still imported
 	// by name.
 	expect(bundle).toContain(`import("./${__NAME__}-lazy.mjs")`);
 	// Module code is wrapped, where `import.meta` is a syntax error, so it keeps the
 	// runtime form.
-	expect(bundle).not.toContain(`"./${__NAME__}-thing.txt", import.meta.url)`);
+	expect(bundle).not.toMatch(
+		new RegExp(`["'\`]\\./${__NAME__}-thing\\.txt["'\`],\\s*import\\.meta\\.url\\)`)
+	);
 	// Quotes inside the wrapper are escaped, so this asserts on the unquoted tail:
 	// the module builds its url against the runtime baseURI instead.
 	expect(bundle).toContain(`${"__webpack_require__"}.b)`);
 	// The startup hint is written by a runtime module, so its href is written out.
-	expect(bundle).toContain(`"./${__NAME__}-hint.png", import.meta.url).href`);
+	// The minimizer may requote it and drops the space.
+	expect(bundle).toMatch(
+		new RegExp(
+			`["'\`]\\./${__NAME__}-hint\\.png["'\`],\\s*import\\.meta\\.url\\)\\.href`
+		)
+	);
 });

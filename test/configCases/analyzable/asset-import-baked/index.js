@@ -8,6 +8,11 @@ it("should bake the wrapper's url and shed the public-path runtime", () => {
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
 	);
-	expect(source).toContain(`${"module"}.exports = new URL("./asset.txt"`);
-	expect(source).not.toContain(`${"__webpack_require__"}.p`);
+	expect(source).toMatch(
+		/\.exports\s*=\s*new URL\(["'`]\.\/asset\.txt["'`],\s*import\.meta\.url\)/
+	);
+	// The minimizer mangles the runtime name and folds this needle into a literal.
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(source).not.toContain(`${"__webpack_require__"}.p`);
+	}
 });

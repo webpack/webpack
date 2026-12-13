@@ -8,6 +8,6 @@ it("should declare cascade layers in the order of their first import", () => {
 });
 
 it("should render a repeated stylesheet at its first and last position", () => {
-	const selectors = text.match(/\.[a-z]+(?= \{)/g);
+	const selectors = text.match(/\.[a-z]+(?=\s*\{)/g);
 	expect(selectors).toEqual([".shared", ".theme", ".shared", ".main"]);
 });

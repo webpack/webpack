@@ -20,11 +20,14 @@ it("should add and drop an inlined literal across the size limit", () => {
 	const [short, num, inlined] = steps[Number(WATCH_STEP)];
 	expect(values).toEqual([short, num]);
 	const bundle = emitted("bundle.js");
-	if (inlined) {
-		expect(bundle).toContain(`${marker("SHORT")} */${JSON.stringify(short)}`);
-		expect(bundle).toContain(`${marker("NUM")} */${num}`);
-	} else {
-		expect(bundle).not.toContain(marker("SHORT"));
-		expect(bundle).not.toContain(marker("NUM"));
+	// a minimized build strips the comment this reads
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		if (inlined) {
+			expect(bundle).toContain(`${marker("SHORT")} */${JSON.stringify(short)}`);
+			expect(bundle).toContain(`${marker("NUM")} */${num}`);
+		} else {
+			expect(bundle).not.toContain(marker("SHORT"));
+			expect(bundle).not.toContain(marker("NUM"));
+		}
 	}
 });

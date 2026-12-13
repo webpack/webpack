@@ -5,6 +5,9 @@ import * as cycleA from "./cycle-a.module.css";
 import * as layout from "./layout.module.css";
 import * as limit from "./limit.module.css";
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
@@ -18,22 +21,35 @@ const css = fs.readFileSync(path.join(__dirname, "bundle0.css"), "utf-8");
  */
 const declarationValue = (className, property) => {
 	const rule = new RegExp(
-		`\\.[^\\s{}]*_css-${className}\\s*\\{[^}]*?[\\s{;]${property}:\\s*([^;\\n]+)`
+		`\\.[^\\s{}]*_css-${className}(?:,[^{}]*)?\\s*\\{(?:[^}]*?[\\s;])?${property}:\\s*([^;}\\n]+)`
 	).exec(css);
 	expect(rule).not.toBe(null);
 	return rule[1].trim();
 };
 
+/**
+ * The value expected in the emitted stylesheet, which the minimizer folds.
+ * @param {string} plain the value as substituted
+ * @param {string} minified the same value once `calc()` is folded and spaces dropped
+ * @returns {string} the one this run emits
+ */
+const emitted = (plain, minified) =>
+	MINIMIZE ? minified : plain;
+
 it("should resolve a local @value named in a media query @value", () => {
-	expect(css).toMatch(/@media only screen and \(min-width: 1000px\)\s*\{/);
+	expect(css).toMatch(/@media only screen and \(min-width:\s*1000px\)\s*\{/);
 	expect(style.lgWide).toBe("only screen and (min-width: 1000px)");
 });
 
 it("should resolve a local @value named in a declaration @value", () => {
-	expect(declarationValue("decl", "width")).toBe("calc(1000px * 2)");
-	expect(declarationValue("decl", "height")).toBe("calc(1000px * 2)");
+	expect(declarationValue("decl", "width")).toBe(
+		emitted("calc(1000px * 2)", "2000px")
+	);
+	expect(declarationValue("decl", "height")).toBe(
+		emitted("calc(1000px * 2)", "2000px")
+	);
 	expect(declarationValue("decl", "margin")).toBe(
-		"calc((1000px) + max(1000px, 10px))"
+		emitted("calc((1000px) + max(1000px, 10px))", "2000px")
 	);
 	expect(style.double).toBe("calc(1000px * 2)");
 	expect(style.doubleAlias).toBe("calc(1000px * 2)");
@@ -41,13 +57,18 @@ it("should resolve a local @value named in a declaration @value", () => {
 
 it("should leave strings, url(), dashed idents, longer idents and class selectors as written", () => {
 	expect(declarationValue("decl", "content")).toBe(
-		'"lg" url(lg.png) var(--lg) lg-x lgWide-x .lg ./**/lg'
+		emitted(
+			'"lg" url(lg.png) var(--lg) lg-x lgWide-x .lg ./**/lg',
+			'"lg" url(lg.png) var(--lg) lg-x lgWide-x.lg.lg'
+		)
 	);
 });
 
 it("should use the definition in effect where the @value is declared", () => {
 	expect(style.lg).toBe("500px");
-	expect(declarationValue("decl", "padding")).toBe("calc(500px * 3)");
+	expect(declarationValue("decl", "padding")).toBe(
+		emitted("calc(500px * 3)", "1500px")
+	);
 });
 
 it("should stop expanding a local @value past the size limit", () => {
@@ -66,9 +87,11 @@ it("should resolve a local @value named in url() inside a @value", () => {
 
 it("should resolve an imported @value named in a local @value", () => {
 	expect(css).toMatch(
-		/@media \(min-width: 768px\) and \(max-width: 1000px\)\s*\{\s*\.[^\s{]*_css-betweenRule/
+		/@media \(min-width:\s*768px\) and \(max-width:\s*1000px\)\s*\{\s*\.[^\s{]*_css-betweenRule/
 	);
-	expect(declarationValue("spacingRule", "margin")).toBe("calc(8px * 2) 8px");
+	expect(declarationValue("spacingRule", "margin")).toBe(
+		emitted("calc(8px * 2) 8px", "16px 8px")
+	);
 	expect(layout.between).toBe("(min-width: 768px) and (max-width: 1000px)");
 	expect(layout.spacing).toBe("calc(8px * 2) 8px");
 	expect(layout.reexported).toBe("(min-width: 768px)");
@@ -81,10 +104,14 @@ it("should resolve an imported @value named in a local @value", () => {
 
 it("should resolve an imported @value through the module importing it", () => {
 	expect(css).toMatch(
-		/@media \(min-width: 768px\) and \(max-width: 1000px\) and \(orientation: landscape\)\s*\{/
+		/@media \(min-width:\s*768px\) and \(max-width:\s*1000px\) and \(orientation:\s*landscape\)\s*\{/
 	);
-	expect(declarationValue("consumer", "padding")).toBe("calc(8px * 2) 8px");
-	expect(declarationValue("consumer", "width")).toBe("calc(768px - 8px)");
+	expect(declarationValue("consumer", "padding")).toBe(
+		emitted("calc(8px * 2) 8px", "16px 8px")
+	);
+	expect(declarationValue("consumer", "width")).toBe(
+		emitted("calc(768px - 8px)", "760px")
+	);
 	expect(consumer.wide).toBe(
 		"(min-width: 768px) and (max-width: 1000px) and (orientation: landscape)"
 	);

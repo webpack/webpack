@@ -2,6 +2,9 @@ import sheet from "./basic.css" with { type: "css" };
 import sheetAssert from "./basic.css" assert { type: "css" };
 import otherSheet from "./other-style.txt" with { type: "css" };
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 it("should import CSS as CSSStyleSheet with 'with' syntax", () => {
 	expect(sheet).toBeInstanceOf(CSSStyleSheet);
 	expect(sheet.cssRules.length).toBeGreaterThan(0);
@@ -52,10 +55,12 @@ it("should handle url() for images in CSSStyleSheet", () => {
 
 it("should handle CSS nesting in CSSStyleSheet", () => {
 	const rules = Array.from(sheet.cssRules);
-	// CSS nesting syntax (& .child) should be preserved in cssText
-	const nestedRule = rules.find(rule => rule.cssText.includes("& .child"));
+	// CSS nesting syntax (& .child) should be preserved in cssText; the
+	// minifier writes the nested rule out as `.test .child`.
+	const nested = MINIMIZE ? ".test .child" : "& .child";
+	const nestedRule = rules.find(rule => rule.cssText.includes(nested));
 	expect(nestedRule).toBeDefined();
-	expect(nestedRule.cssText).toContain("color: green");
+	expect(nestedRule.cssText).toMatch(/color:\s*green/);
 });
 
 it("should parse a file of another extension as CSS with 'with' syntax", () => {

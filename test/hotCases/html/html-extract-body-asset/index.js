@@ -12,7 +12,7 @@ it("should DOM-patch a body <script src> chunk URL on hot update of an extracted
 	// both gone by the time the HTML reaches the runtime.
 	expect(html).not.toContain("./external.js");
 	expect(html).not.toContain("__WEBPACK_HTML_CHUNK_URL__");
-	expect(html).toMatch(/<script src="[^"]+\.js"><\/script>/);
+	expect(html).toMatch(/<script src="?[^"\s>]+\.js"?><\/script>/);
 
 	NEXT(
 		require("../../update")(done, true, () => {
@@ -22,7 +22,7 @@ it("should DOM-patch a body <script src> chunk URL on hot update of an extracted
 			expect(document.body.innerHTML).not.toContain("version 1");
 			expect(document.body.innerHTML).not.toContain("__WEBPACK_HTML_CHUNK_URL__");
 			expect(document.body.innerHTML).toMatch(
-				/<script src="[^"]+\.js"><\/script>/
+				/<script src="?[^"\s>]+\.js"?><\/script>/
 			);
 			// Body/title-only change DOM-patches in place — no full reload.
 			expect(window.location.__reloadCount__ || 0).toBe(0);

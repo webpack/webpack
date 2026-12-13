@@ -14,14 +14,20 @@ it("should keep the loaders behind the fake-map slot", () => {
 		"utf8"
 	);
 
-	const importMap = `${"chunkImports"} = {`;
-	const start = bundle.indexOf(importMap);
+	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
+	const importMap = process.env.WEBPACK_TEST_MINIMIZE
+		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
+		: /\bchunkImports = \{/;
+	const start = bundle.search(importMap);
 
 	expect(start).not.toBe(-1);
-	const region = bundle.slice(start, bundle.indexOf("};", start));
+	const region = bundle.slice(start, bundle.indexOf("}", start));
 
 	expect(region.split("import(")).toHaveLength(3);
 	// The exports type sits at 1, so the loaders moved one along.
 	expect(bundle).toContain("return ids[2][0]()");
-	expect(bundle).toContain(`${"__webpack_require__"}.e =`);
+	// The minimizer mangles runtime names and folds these needles into literals.
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(bundle).toContain(`${"__webpack_require__"}.e =`);
+	}
 });

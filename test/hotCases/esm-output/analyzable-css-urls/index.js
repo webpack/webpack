@@ -14,8 +14,9 @@ it("should bake the stylesheet urls and follow a new one after an update", (done
 			expect(hasStylesheet("lazy_css.chunk.css")).toBe(true);
 			// The loader reads the baked map rather than building a url from the id.
 			const loader = __webpack_require__.f.css.toString();
-			expect(loader).toContain("cssUrls[chunkId]()");
-			expect(loader).not.toContain(".k(chunkId)");
+			// `cssUrls[chunkId]()` and `.k(chunkId)`, whatever a minimized build renames
+			expect(loader).toMatch(/[\w$]+\[[\w$]+\]\(\)/);
+			expect(loader).not.toMatch(/\.k\([\w$]+\)/);
 
 			NEXT(
 				update(done, true, () => {

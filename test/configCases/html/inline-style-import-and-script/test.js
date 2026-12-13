@@ -9,10 +9,10 @@ it("should write a stylesheet an inline style imports into the page alone", () =
 	expect(files.sort()).toEqual(["page.html", "page.js", "test.js"]);
 
 	const html = fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8");
-	expect(html).toContain(".imported { color: green; }");
-	expect(html).toContain('<script src="page.js"');
+	expect(html).toMatch(/\.imported\s*\{\s*color:\s*green;?\s*\}/);
+	expect(html).toMatch(/<script src="?page\.js"?/);
 
 	const js = fs.readFileSync(path.resolve(__dirname, "page.js"), "utf-8");
-	expect(js).toContain("window.inlineScript = true");
+	expect(js).toMatch(/window\.inlineScript\s*=\s*(?:true|!0)/);
 	expect(js).not.toContain(".imported");
 });

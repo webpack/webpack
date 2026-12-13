@@ -9,7 +9,17 @@ it("should preserve renamed and unchanged external exports", () => {
 });
 
 it("should remap external exports only when names change", () => {
-	expect(
-		readFileSync(join(__dirname, `external${__STATS_I__}.js`), "utf8")
-	).toMatchSnapshot();
+	const source = readFileSync(join(__dirname, `external${__STATS_I__}.js`), "utf8");
+	if (__STATS_I__ === 0) {
+		expect(source).toMatch(
+			/^module\.exports\s*=\s*__WEBPACK_EXTERNAL_MODULE_external__;?$/
+		);
+	} else {
+		// `b` reads the export under its external name
+		expect(source).toMatch(/\.longName\b/);
+	}
+	// a minimizer reprints the emitted code
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(source).toMatchSnapshot();
+	}
 });

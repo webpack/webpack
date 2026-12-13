@@ -2,6 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const vm = require("vm");
 
 module.exports = {
 	afterExecute(options) {
@@ -15,10 +16,13 @@ module.exports = {
 			expect(/[\u2028\u2029]/.test(code)).toBe(false);
 			// The exports the HMR code compares across updates are the module's own.
 			const exports = [];
-			const regExp = /__webpack_css_exports__ = ("(?:[^"\\]|\\.)*");/g;
+			// The variable is the string read right before `hot.data`; the minifier
+			// renames it and may switch its quotes.
+			const regExp =
+				/[=]\s*("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\$]|\\.)*`);(?:\s*\/\/[^\n]*)?\s*(?:if\s*\()?[\w$.]*hot\.data(?:\?\.|\s*&&\s*[\w$.]+\.)__webpack_css_exports__/g;
 			let match;
 			while ((match = regExp.exec(source)) !== null) {
-				exports.push(JSON.parse(JSON.parse(match[1])));
+				exports.push(JSON.parse(vm.runInNewContext(match[1])));
 			}
 			expect(exports).toContainEqual({
 				"a\u2028b": "style_module_css-a\u2028b",

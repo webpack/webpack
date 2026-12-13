@@ -46,14 +46,23 @@ it("should emit the analyzable literal for hinted new URL() refs", () => {
 	// Needles are built at runtime so they are not source string literals here.
 	const marker = `/* asset ${"import"} */`;
 
-	// The hint's magic comment is preserved before the substituted literal.
-	expect(bundle).toContain(
-		`${marker} "https://example.com/public/image.png", import.meta.url)`
+	// a minimizer drops the comments and re-quotes the literal
+	expect(bundle).toMatch(
+		/new URL\((?:\/\*[^*]*\*\/\s*)*["'`]https:\/\/example\.com\/public\/image\.png["'`],\s*import\.meta\.url\)/
 	);
-	expect(bundle).toContain(
-		`${marker} "https://example.com/public/font.woff2", import.meta.url)`
+	expect(bundle).toMatch(
+		/new URL\((?:\/\*[^*]*\*\/\s*)*["'`]https:\/\/example\.com\/public\/font\.woff2["'`],\s*import\.meta\.url\)/
 	);
-	// The asset's JS wrapper is dropped — nothing requires the asset module.
-	expect(bundle).not.toContain(`${"__webpack_require__"}(/*! ./image.png`);
-	expect(bundle).not.toContain(`${"__webpack_require__"}(/*! ./font.woff2`);
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		// The hint's magic comment is preserved before the substituted literal.
+		expect(bundle).toContain(
+			`${marker} "https://example.com/public/image.png", import.meta.url)`
+		);
+		expect(bundle).toContain(
+			`${marker} "https://example.com/public/font.woff2", import.meta.url)`
+		);
+		// The asset's JS wrapper is dropped — nothing requires the asset module.
+		expect(bundle).not.toContain(`${"__webpack_require__"}(/*! ./image.png`);
+		expect(bundle).not.toContain(`${"__webpack_require__"}(/*! ./font.woff2`);
+	}
 });

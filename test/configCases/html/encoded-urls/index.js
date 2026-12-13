@@ -1,9 +1,13 @@
-import page from "./page.html";
-import base from "./base.html";
-import external from "./external.html";
+import pageSource from "./page.html";
+import baseSource from "./base.html";
+import externalSource from "./external.html";
 
 const fs = require("fs");
 const path = require("path");
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
+const base = quoteAttributes(baseSource);
+const external = quoteAttributes(externalSource);
 
 /**
  * @param {string} url emitted asset URL
@@ -27,7 +31,7 @@ it("should decode asset paths in src and srcset exactly once", () => {
 		"bang"
 	]);
 	const srcset = page.match(/srcset="([^"]+)"/)[1];
-	expect(srcset.split(", ").map(candidate => readAsset(candidate.split(" ")[0])))
+	expect(srcset.split(/\s*,\s*/).map(candidate => readAsset(candidate.split(" ")[0])))
 		.toEqual(["space", "hash"]);
 });
 

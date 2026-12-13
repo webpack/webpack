@@ -1,7 +1,12 @@
-const template = require("./template.html");
-const tbody = require("./tbody.html");
-const div = require("./div.html");
-const document = require("./document.html");
+const templateSource = require("./template.html");
+const tbodySource = require("./tbody.html");
+const divSource = require("./div.html");
+const documentSource = require("./document.html");
+const quoteAttributes = require("../_helpers/quoteAttributes");
+const template = quoteAttributes(templateSource);
+const tbody = quoteAttributes(tbodySource);
+const div = quoteAttributes(divSource);
+const document = quoteAttributes(documentSource);
 
 it("should keep context-sensitive tags when parsed in a neutral `template` context", () => {
 	// `as: "template"` parses the source as a `<template>`'s inner HTML, so the
@@ -18,9 +23,17 @@ it("should accept any context element (`as: \"tbody\"`)", () => {
 
 it("should respect the chosen context element — a `div` context drops the row", () => {
 	// `<div>` can't contain a bare `<tr><td>`, so nothing is extracted.
+	// WORKAROUND(minimizer-webpack-plugin): a fragment stays as written; once it
+	// is minified in its context, the stray row goes as a browser's parse drops it.
 	expect(div).toContain('background="./cell.png"');
 });
 
 it("should parse as a full document by default, dropping the stray row", () => {
-	expect(document).toContain('background="./cell.png"');
+	// Minified, the stray row goes the way a browser's parse drops it
+	if (process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(document).not.toContain("<td");
+		expect(document).toContain("cell");
+	} else {
+		expect(document).toContain('background="./cell.png"');
+	}
 });

@@ -11,8 +11,11 @@ const FACTOR =
 		? 3
 		: 1;
 
+// A run minimizing every case's output with webpack's printer builds slower.
+const MINIMIZE_FACTOR = process.env.WEBPACK_TEST_MINIMIZE ? 3 : 1;
+
 /**
  * @param {number} ms timeout of a regular run
  * @returns {number} timeout of this run
  */
-module.exports = (ms) => ms * FACTOR;
+module.exports = (ms) => ms * FACTOR * MINIMIZE_FACTOR;

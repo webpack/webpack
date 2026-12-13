@@ -18,12 +18,14 @@ it("should bake a specifier that is a file on disk", () => {
 		path.join(__STATS__.outputPath, "main.mjs"),
 		"utf8"
 	);
-	// Needle built at runtime so it is not a source string literal here.
-	const importMap = `${"chunkImports"} = {`;
+	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
+	const importMap = process.env.WEBPACK_TEST_MINIMIZE
+		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
+		: /\bchunkImports = \{/;
 
-	expect(bundle).toContain(importMap);
+	expect(bundle).toMatch(importMap);
 	const specifier = /import\((?:\/\*[^*]*\*\/\s*)?"([^"]+)"\)/.exec(
-		bundle.slice(bundle.indexOf(importMap))
+		bundle.slice(bundle.search(importMap))
 	);
 
 	expect(specifier).not.toBe(null);
@@ -35,6 +37,11 @@ it("should bake a specifier that is a file on disk", () => {
 	);
 
 	for (const decoy of DECOYS) {
-		expect(bundle).toContain(decoy.replace("@@webpack", "@\\u0040webpack"));
+		// The minimizer prints the escape back as the character it stands for.
+		expect(bundle).toContain(
+			process.env.WEBPACK_TEST_MINIMIZE
+				? decoy
+				: decoy.replace("@@webpack", "@\\u0040webpack")
+		);
 	}
 });

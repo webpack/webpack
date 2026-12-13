@@ -22,5 +22,12 @@ it("should not ship a chunk loader when the context has no chunk to load", () =>
 		"utf8"
 	);
 
-	expect(bundle).not.toContain(`${"__webpack_require__"}.e =`);
+	// no `.e` (ensure chunk) assignment, under any runtime variable name
+	expect(bundle).not.toMatch(/[\w$]\.e\s*=[^=]/);
+	// a minimizer renames the runtime; a local function keeps it from folding
+	// the needle into a literal this bundle would then contain
+	const join = (...parts) => parts.join("");
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(bundle).not.toContain(join("__webpack_require__", ".e ="));
+	}
 });

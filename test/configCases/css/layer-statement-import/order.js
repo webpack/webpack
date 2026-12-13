@@ -10,6 +10,6 @@ const css = fs
 
 it("should keep earlier layer statements ahead of a hoisted one", () => {
 	expect(css).toMatch(
-		/^@layer oa, ob;\s*@layer ob, oa;\s*@import url\("https:\/\/example\.com\/order\.css"\);/
+		/^@layer oa,\s*ob;\s*@layer ob,\s*oa;\s*@import url\("?https:\/\/example\.com\/order\.css"?\);/
 	);
 });

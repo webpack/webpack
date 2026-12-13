@@ -15,8 +15,11 @@ it("should settle the whole url rather than read the base from the runtime", () 
 		path.join(__STATS__.outputPath, "main.mjs"),
 		"utf8"
 	);
-	expect(source).toContain(`${baked}${expected}"`);
-	expect(source).not.toContain(`${"__webpack_require__"}.b`);
 	// The stand-in must not survive into the bundle.
-	expect(source).not.toContain(`${"webpackAnalyzable"}Chunk`);
+	expect(source).not.toMatch(/webpackAnalyzable[C]hunk/);
+	// The minimizer drops the comment, mangles the runtime name and folds the needles.
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(source).toContain(`${baked}${expected}"`);
+		expect(source).not.toContain(`${"__webpack_require__"}.b`);
+	}
 });

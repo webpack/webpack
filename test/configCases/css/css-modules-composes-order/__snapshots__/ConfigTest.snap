@@ -1,6 +1,13 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`ConfigTestCases css css-modules-composes-order exported tests orders composes-from-file imports topologically across rules 1`] = `
+Object {
+  "first": "entry_modules_css-first y_modules_css-y",
+  "second": "entry_modules_css-second x_modules_css-x y_modules_css-y",
+}
+`;
+
+exports[`ConfigTestCases css css-modules-composes-order exported tests orders composes-from-file imports topologically across rules 2`] = `
 "/*!***************************!*\\\\
   !*** css ./x.modules.css ***!
   \\\\***************************/
@@ -39,11 +46,4 @@ exports[`ConfigTestCases css css-modules-composes-order exported tests orders co
 
 
 /*# sourceMappingURL=bundle0.css.map*/"
-`;
-
-exports[`ConfigTestCases css css-modules-composes-order exported tests orders composes-from-file imports topologically across rules 2`] = `
-Object {
-  "first": "entry_modules_css-first y_modules_css-y",
-  "second": "entry_modules_css-second x_modules_css-x y_modules_css-y",
-}
 `;

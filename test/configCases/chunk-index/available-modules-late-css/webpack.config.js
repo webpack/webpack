@@ -49,7 +49,14 @@ module.exports = [false, true].map((late, index) => ({
 							const asset = compilation.getAsset(`child-${index}.css`);
 							const css = asset ? asset.source.source().toString() : "";
 							// The late build must keep the order of the build without growth.
-							if (!/color: blue;[\s\S]*color: red;/.test(css)) {
+							const colors = (css.match(/color:\s*\w+/g) || []).map((color) =>
+								color.replace(/\s/g, "")
+							);
+							// a minimizer merges the two rules into the one that wins
+							const expected = process.env.WEBPACK_TEST_MINIMIZE
+								? "color:red"
+								: "color:blue,color:red";
+							if (colors.join(",") !== expected) {
 								compilation.errors.push(
 									new WebpackError(`b.css should come before a.css:\n${css}`)
 								);

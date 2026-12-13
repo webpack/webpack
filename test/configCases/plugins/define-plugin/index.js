@@ -2,6 +2,20 @@ function donotcallme() {
 	expect("asi unsafe call happened").toBe(false);
 }
 
+// a minimizer reprints a function, so there compare what it does, not its text
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+const outcome = (fn) => {
+	try {
+		return { value: fn() };
+	} catch (error) {
+		return { error: error.constructor };
+	}
+};
+const expectPrinted = (fn, text) => {
+	if (!MINIMIZE) return expect(fn.toString()).toBe(text);
+	expect(outcome(fn)).toEqual(outcome(new Function(`return (${text})`)()));
+};
+
 it("should define FALSE", function () {
 	expect(FALSE).toBe(false);
 	expect(typeof FALSE).toBe("boolean");
@@ -158,8 +172,8 @@ it("should replace unknown member access with undefined (issue 15559)", function
 	expect(typeof OBJECT.UNKNOWN).toBe("undefined");
 	const a = function () { return OBJECT.UNKNOWN; };
 	const b = function () { return OBJECT.SUB1.UNKNOWN; };
-	expect(a.toString()).toBe("function () { return (void 0); }");
-	expect(b.toString()).toBe("function () { return (void 0); }");
+	expectPrinted(a, "function () { return (void 0); }");
+	expectPrinted(b, "function () { return (void 0); }");
 	expect(OBJECT.SUB1.a).toBe(1);
 	expect(OBJECT.SUB2.a).toBe(1);
 	expect(OBJECT.SUB2.b).toBe(undefined);
@@ -173,8 +187,8 @@ it("should resolve unknown member access on a dotted object key (issue 15559)", 
 	const a = function () { return OBJECT.SUB2.b; };
 	// dotted key whose root is only ever a dotted define (no inlining of the object)
 	const b = function () { return NOT_DEFINED.SUB2.b; };
-	expect(a.toString()).toBe("function () { return (void 0); }");
-	expect(b.toString()).toBe("function () { return (void 0); }");
+	expectPrinted(a, "function () { return (void 0); }");
+	expectPrinted(b, "function () { return (void 0); }");
 });
 it("should keep a non-optional read past an unknown member throwing (issue 22014)", function () {
 	const a = function () { return OBJECT.UNKNOWN.A; };
@@ -182,11 +196,11 @@ it("should keep a non-optional read past an unknown member throwing (issue 22014
 	const c = function () { return OBJECT.SUB1.UNKNOWN["a"]; };
 	const d = function () { return OBJECT.SUB1.UNKNOWN.a.b; };
 	const e = function () { return NOT_DEFINED.SUB2.b.deep; };
-	expect(a.toString()).toBe("function () { return (void 0).A; }");
-	expect(b.toString()).toBe("function () { return (void 0).a; }");
-	expect(c.toString()).toBe('function () { return (void 0)["a"]; }');
-	expect(d.toString()).toBe("function () { return (void 0).a.b; }");
-	expect(e.toString()).toBe("function () { return (void 0).deep; }");
+	expectPrinted(a, "function () { return (void 0).A; }");
+	expectPrinted(b, "function () { return (void 0).a; }");
+	expectPrinted(c, 'function () { return (void 0)["a"]; }');
+	expectPrinted(d, "function () { return (void 0).a.b; }");
+	expectPrinted(e, "function () { return (void 0).deep; }");
 	expect(a).toThrow(TypeError);
 	expect(b).toThrow(TypeError);
 	expect(c).toThrow(TypeError);
@@ -197,9 +211,9 @@ it("should not inline the object when calling an unknown member (issue 15559)", 
 	const a = function () { return OBJECT.SUB1.UNKNOWN(); };
 	const b = function () { return (OBJECT.SUB1.UNKNOWN)(); };
 	const c = function () { return new OBJECT.SUB1.UNKNOWN(); };
-	expect(a.toString()).toBe("function () { return (void 0)(); }");
-	expect(b.toString()).toBe("function () { return ((void 0))(); }");
-	expect(c.toString()).toBe("function () { return new (void 0)(); }");
+	expectPrinted(a, "function () { return (void 0)(); }");
+	expectPrinted(b, "function () { return ((void 0))(); }");
+	expectPrinted(c, "function () { return new (void 0)(); }");
 	// the object is not inlined; calling an undefined member still throws
 	expect(() => OBJECT.SUB1.UNKNOWN()).toThrow();
 	expect(() => new OBJECT.SUB1.UNKNOWN()).toThrow();
@@ -207,7 +221,7 @@ it("should not inline the object when calling an unknown member (issue 15559)", 
 it("should keep inherited members of a defined object accessible (issue 15559)", function () {
 	// resolved via `in` (not own-property), so inherited members stay reachable
 	const a = function () { return OBJECT.SUB1.toString; };
-	expect(a.toString()).toBe('function () { return ({"a":1}).toString; }');
+	expectPrinted(a, 'function () { return ({"a":1}).toString; }');
 	expect(OBJECT.SUB1.toString()).toBe("[object Object]");
 	expect(OBJECT.SUB1.hasOwnProperty("a")).toBe(true);
 });

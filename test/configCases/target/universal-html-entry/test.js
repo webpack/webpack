@@ -1,7 +1,10 @@
 const fs = require("fs");
 const path = require("path");
 
-const html = fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8");
+// a minimizer drops the attribute quotes it can, so put them back
+const html = fs
+	.readFileSync(path.resolve(__dirname, "page.html"), "utf-8")
+	.replace(/(\s[\w-]+)=([^\s"'`=<>]+)/g, '$1="$2"');
 
 it("emits the html entry page for a universal target", () => {
 	expect(html).toContain("<title>Universal</title>");
@@ -38,6 +41,6 @@ it("extracts css of a universal html page into a stylesheet link", () => {
 			)
 		)
 		.join("");
-	expect(css).toContain("color: red");
-	expect(css).toContain("color: green");
+	expect(css).toMatch(/color:\s*red/);
+	expect(css).toMatch(/color:\s*green/);
 });

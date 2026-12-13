@@ -40,9 +40,16 @@ if (__STATS_I__ !== 1) {
 			"utf-8"
 		);
 		// the init function receives the runtime from its importer
-		expect(shared).toMatch(/^var __webpack_require__;$/m);
-		expect(shared).toMatch(/^function paths_init\(\w+\) \{$/m);
-		expect(shared).toMatch(/^function uses_paths_init\(\w+\) \{$/m);
+		const initFunctions = shared.match(
+			/function ([\w$]+)\(\w+\)\s*\{\s*\1\s*=\s*\w+\s*=>\s*\{\s*\}/g
+		);
+		expect(initFunctions.length).toBeGreaterThanOrEqual(2);
+		// a minimizer renames the runtime and the init functions
+		if (!process.env.WEBPACK_TEST_MINIMIZE) {
+			expect(shared).toMatch(/^var __webpack_require__;$/m);
+			expect(shared).toMatch(/^function paths_init\(\w+\) \{$/m);
+			expect(shared).toMatch(/^function uses_paths_init\(\w+\) \{$/m);
+		}
 		// a module that reads no runtime value stays evaluated at the chunk's load
 		expect(shared).not.toMatch(/plain_init/);
 	});

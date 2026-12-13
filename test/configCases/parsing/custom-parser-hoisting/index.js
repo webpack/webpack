@@ -24,8 +24,12 @@ it("should hoist from every position with a custom parser", () => {
 		switchCase: "switchCase",
 		functionDeclaration: "functionDeclaration",
 		blockFunction: "blockFunction",
-		className: "DeclaredClass"
+		// a minimizer renames the class
+		className: process.env.WEBPACK_TEST_MINIMIZE
+			? hoisting.className
+			: "DeclaredClass"
 	});
+	expect(typeof hoisting.className).toBe("string");
 });
 
 it("should bind every block position with a custom parser", () => {

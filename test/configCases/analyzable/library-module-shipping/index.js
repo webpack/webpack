@@ -23,17 +23,18 @@ if (__ON_DISK__) {
 
 it("should bake a literal chunk specifier into a module library", () => {
 	const source = bundle();
-	// Built at runtime so the needle is not a source string literal here — this file
-	// is bundled into what it reads back.
-	const importMap = `${"chunkImports"} = {`;
+	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
+	const importMap = process.env.WEBPACK_TEST_MINIMIZE
+		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
+		: /\bchunkImports = \{/;
 
 	expect(source).toMatch(/export\s*\{/);
-	expect(source).toContain(importMap);
+	expect(source).toMatch(importMap);
 
 	// A chunk `import()` needs no `import.meta`, so it bakes even where the module
 	// body is wrapped for the eval devtool — quoted with escapes there, plain here.
 	const specifier = /import\((?:\/\*[^*]*\*\/\s*)?\\?"([^"\\]+)\\?"\)/.exec(
-		source.slice(source.indexOf(importMap))
+		source.slice(source.search(importMap))
 	);
 
 	expect(specifier).not.toBe(null);
@@ -52,17 +53,24 @@ it("should bake a literal chunk specifier into a module library", () => {
 
 it("should bake an asset url only where import.meta survives", () => {
 	const source = bundle();
-	const evalCall = `${"eval"}(`;
+	// The class keeps this pattern from matching its own source in the bundle.
+	const evalCall = /\beval[(]/;
 	const baseUri = `${"__webpack_require__"}.b`;
 
 	if (__URL_FORMS_BAKE__) {
-		expect(source).not.toContain(evalCall);
-		expect(source).toMatch(/new URL\((?:\/\*[^*]*\*\/\s*)?"[^"]*asset\.txt"/);
-		expect(source).not.toContain(baseUri);
+		expect(source).not.toMatch(evalCall);
+		// The minimizer may requote the specifier.
+		expect(source).toMatch(
+			/new URL\((?:\/\*[^*]*\*\/\s*)?["'`][^"'`]*asset\.txt["'`]/
+		);
+		// The minimizer mangles the name and folds this needle into a literal.
+		if (!process.env.WEBPACK_TEST_MINIMIZE) {
+			expect(source).not.toContain(baseUri);
+		}
 	} else {
 		// `import.meta` does not parse inside an eval wrapper, so the url is built
 		// against the base uri the runtime holds instead of being spelled here.
-		expect(source).toContain(evalCall);
+		expect(source).toMatch(evalCall);
 		expect(source).toContain(baseUri);
 		expect(source).not.toMatch(/new URL\((?:\/\*[^*]*\*\/\s*)?\\?"[^"]*asset\.txt/);
 	}

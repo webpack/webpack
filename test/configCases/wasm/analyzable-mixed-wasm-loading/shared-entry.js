@@ -12,7 +12,7 @@ const read = (chunk) =>
 	);
 
 it("should keep the runtime form for the binary both runtimes reach", () => {
-	expect(read("shared-lazy.mjs")).toContain(__RUNTIME_FORM__);
+	expect(read("shared-lazy.mjs")).toMatch(__RUNTIME_FORM__);
 });
 
 // Joined at runtime: this file is the web entry, so a needle written whole would be
@@ -24,6 +24,11 @@ it("should write the settled public path into the loader that names it", () => {
 
 	// `fetch` reads both the inlined path and the global against the document, so a
 	// settled one is written out and the runtime module that sets it is not emitted.
-	expect(source).toContain(needle("fetch(", '"./"', " + "));
-	expect(source).not.toContain(needle("__webpack", "_require__.p = "));
+	if (__MINIFIED__) {
+		expect(source).toMatch(/fetch\(["'`]\.\/[^"'`]*["'`]\s*\+/);
+		expect(source).not.toMatch(/[\w$]\.p\s*=(?!=)/);
+	} else {
+		expect(source).toContain(needle("fetch(", '"./"', " + "));
+		expect(source).not.toContain(needle("__webpack", "_require__.p = "));
+	}
 });

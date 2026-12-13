@@ -59,15 +59,29 @@ if (__STATS_I__ === 0) {
 			path.join(__dirname, "shared-0.chunk.mjs"),
 			"utf-8"
 		);
-		// pure.js has no side effects, but it reads what declarations.js sets
-		for (const name of ["declarations", "default", "pure", "expression"]) {
-			expect(shared).toMatch(new RegExp(`^function ${name}_init\\(\\) \\{$`, "m"));
-		}
-		// a function declaration stays outside its module's init function
-		expect(shared).toMatch(/^function hoisted\(\) \{$/m);
-		// expression.js's init function calls deep.js's, which the deep chunk exports
-		expect(shared).toMatch(
-			/^import \{ _\$\d+ as __webpack_linked_\S+ \} from "\.\/deep-0\.chunk\.mjs";$/m
+		// an init function replaces itself on its first call
+		const initFunctions = shared.match(
+			/function ([\w$]+)\(\w*\)\s*\{\s*\1\s*=\s*\w+\s*=>\s*\{\s*\}/g
 		);
+		expect(initFunctions.length).toBeGreaterThanOrEqual(4);
+		expect(shared).toMatch(
+			/function [\w$]+\(\)\s*\{\s*return\s*["'`]hoisted["'`]/
+		);
+		expect(shared).toMatch(
+			/import\s*\{\s*_\$\d+(?: as [\w$]+)?\s*\}\s*from\s*["'`]\.\/deep-0\.chunk\.mjs["'`]/
+		);
+		// a minimizer renames the init functions and reprints the import
+		if (!process.env.WEBPACK_TEST_MINIMIZE) {
+			// pure.js has no side effects, but it reads what declarations.js sets
+			for (const name of ["declarations", "default", "pure", "expression"]) {
+				expect(shared).toMatch(new RegExp(`^function ${name}_init\\(\\) \\{$`, "m"));
+			}
+			// a function declaration stays outside its module's init function
+			expect(shared).toMatch(/^function hoisted\(\) \{$/m);
+			// expression.js's init function calls deep.js's, which the deep chunk exports
+			expect(shared).toMatch(
+				/^import \{ _\$\d+ as __webpack_linked_\S+ \} from "\.\/deep-0\.chunk\.mjs";$/m
+			);
+		}
 	});
 }

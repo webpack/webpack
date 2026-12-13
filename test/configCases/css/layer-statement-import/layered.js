@@ -10,7 +10,7 @@ const css = fs
 
 it("should write a statement in a named layer ahead of the remote import it precedes", () => {
 	expect(css).toMatch(
-		/^@layer foo\.a, foo\.b;\s*@import url\("https:\/\/example\.com\/lib\.css"\) layer\(foo\);/
+		/^@layer foo\.a,\s*foo\.b;\s*@import url\("?https:\/\/example\.com\/lib\.css"?\) layer\(foo\);/
 	);
 	expect(css.lastIndexOf("@import")).toBeLessThan(css.indexOf("{"));
 });

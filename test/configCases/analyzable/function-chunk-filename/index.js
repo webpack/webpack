@@ -11,14 +11,16 @@ it("should bake the literal only when the name holds no hash", () => {
 		path.join(__STATS__.children[0].outputPath, `bundle${__INDEX__}.mjs`),
 		"utf8"
 	);
-	// Needle built at runtime so it is not a source string literal here.
-	const importMap = `${"chunkImports"} = {`;
+	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
+	const importMap = process.env.WEBPACK_TEST_MINIMIZE
+		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
+		: /\bchunkImports = \{/;
 
 	if (__ANALYZABLE__) {
-		expect(bundle).toContain(importMap);
+		expect(bundle).toMatch(importMap);
 		// Whatever the name holds, what is baked has to be a file on disk.
 		const specifier = /import\((?:\/\*[^*]*\*\/\s*)?"([^"]+)"\)/.exec(
-			bundle.slice(bundle.indexOf(importMap))
+			bundle.slice(bundle.search(importMap))
 		);
 
 		expect(specifier).not.toBe(null);
@@ -26,6 +28,6 @@ it("should bake the literal only when the name holds no hash", () => {
 			fs.existsSync(path.join(__STATS__.children[0].outputPath, specifier[1]))
 		).toBe(true);
 	} else {
-		expect(bundle).not.toContain(importMap);
+		expect(bundle).not.toMatch(importMap);
 	}
 });

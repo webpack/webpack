@@ -12,7 +12,11 @@ it("should emit manifest with expected entries and paths with string publicPath"
 	const { entrypoints, assets } = manifest;
 
 	expect(entrypoints).toStrictEqual({ main: { imports: ["main.js"] } });
-	expect(Object.keys(assets).sort()).toEqual(
+	// a minimizer moves the pathinfo comments into license files
+	const keys = Object.keys(assets).filter(
+		(key) => !process.env.WEBPACK_TEST_MINIMIZE || !key.endsWith(".LICENSE.txt")
+	);
+	expect(keys.sort()).toEqual(
 		[
 			"main.js",
 			"module_js.js",

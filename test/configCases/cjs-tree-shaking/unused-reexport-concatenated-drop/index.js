@@ -6,5 +6,8 @@ it("drops an unused SEF reexport when concatenateModules is enabled", () => {
 	const src = Object.keys(__webpack_modules__)
 		.map((id) => String(__webpack_modules__[id]))
 		.join("\n");
-	expect(src).toMatch(/\/\* unused reexport \*\/ 0/);
+	// a minimizer drops the comment and the unused value
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(src).toMatch(/\/\* unused reexport \*\/ 0/);
+	}
 });

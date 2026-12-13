@@ -4,6 +4,7 @@
 // url its own loader reads, unless a shared binary leaves one literal serving both.
 
 const webpack = require("../../../../");
+const { MINIFIED, needle } = require("../_helpers/minifiedNeedle");
 
 /** @import { Configuration } from "../../../../" */
 
@@ -48,9 +49,10 @@ const base = (index, name, second, nodeRef) => ({
 		new webpack.DefinePlugin({
 			__INDEX__: JSON.stringify(index),
 			__NAME__: JSON.stringify(name),
-			__NODE_REF__: JSON.stringify(INSTANTIATE + nodeRef),
-			__BAKED__: JSON.stringify(`${INSTANTIATE}new URL("./`),
-			__RUNTIME_FORM__: JSON.stringify(`${INSTANTIATE}module.id, `)
+			__MINIFIED__: JSON.stringify(MINIFIED),
+			__NODE_REF__: needle(INSTANTIATE + nodeRef),
+			__BAKED__: needle(`${INSTANTIATE}new URL("./`),
+			__RUNTIME_FORM__: needle(`${INSTANTIATE}module.id, `)
 		})
 	]
 });

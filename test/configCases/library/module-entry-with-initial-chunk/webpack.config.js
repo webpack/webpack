@@ -1,5 +1,7 @@
 "use strict";
 
+const exportNames = require("../_helpers/exportNames");
+
 /** @import { Compiler, Configuration } from "../../../../" */
 
 /**
@@ -13,6 +15,11 @@ const assertExportNames = (assetName) =>
 		this.hooks.compilation.tap("testcase", (compilation) => {
 			compilation.hooks.afterProcessAssets.tap("testcase", (assets) => {
 				const source = assets[assetName].source().toString();
+				const names = exportNames(source);
+				if (/export\s+default\b/.test(source)) names.push("default");
+				expect(names).toEqual(expect.arrayContaining(["default", "keep"]));
+				// a minimizer drops `as` where the local name is the exported one
+				if (process.env.WEBPACK_TEST_MINIMIZE) return;
 				expect(source).toContain("as default");
 				expect(source).toContain("as keep");
 			});

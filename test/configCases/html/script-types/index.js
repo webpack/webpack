@@ -1,7 +1,9 @@
 const fs = require("fs");
 const path = require("path");
 
-const page = require("./page.html");
+const pageSource = require("./page.html");
+const quoteAttributes = require("../_helpers/quoteAttributes");
+const page = quoteAttributes(pageSource);
 
 // `import page` is typed loosely through the html module type; normalize once.
 const pageContent = typeof page === "string" ? page : "";
@@ -25,7 +27,7 @@ it("should bundle every executable JavaScript script type", () => {
 		.map((name) => fs.readFileSync(path.resolve(__dirname, name), "utf-8"))
 		.join("\n");
 	for (let i = 0; i < 21; i++) {
-		expect(bundled).toContain(`window.__t${i} = true`);
+		expect(bundled).toMatch(new RegExp(`window\\.__t${i}\\s*=\\s*(?:true|!0)`));
 	}
 });
 
@@ -38,6 +40,12 @@ it("should leave a data block inline", () => {
 	expect(pageContent).toContain('<script type="importmap">');
 	expect(pageContent).toContain('<script type="application/wasm">');
 	// Only ASCII whitespace is trimmed off a type, never NBSP.
-	expect(pageContent).toContain('<script type="&nbsp;text/javascript">');
-	expect(pageContent).toContain('<script type="module&#xA0;">');
+	// The minifier writes the no-break spaces out as characters
+	if (process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageContent).toContain('<script type="\u00a0text/javascript">');
+		expect(pageContent).toContain('<script type="module\u00a0">');
+	} else {
+		expect(pageContent).toContain('<script type="&nbsp;text/javascript">');
+		expect(pageContent).toContain('<script type="module&#xA0;">');
+	}
 });
