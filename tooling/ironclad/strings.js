@@ -127,6 +127,23 @@ function stringEquals(first, second) {
 }
 
 /**
+ * Orders two strings as JavaScript's `<` does: unit by unit, a prefix first.
+ * @param {i32} first a string
+ * @param {i32} second another
+ * @returns {i32} below 0 when `first` comes first, 0 when they are equal, above 0 when it comes after
+ */
+function stringCompare(first, second) {
+	const firstLength = load32(first + LENGTH);
+	const secondLength = load32(second + LENGTH);
+	const shorter = firstLength < secondLength ? firstLength : secondLength;
+	for (let i = 0; i < shorter; i++) {
+		const difference = unitAt(first, i) - unitAt(second, i);
+		if (difference !== 0) return difference;
+	}
+	return firstLength - secondLength;
+}
+
+/**
  * @param {i32} text a string
  * @param {i32} index a position, in range
  * @returns {i32} how many units the code point there takes: 2 for a surrogate pair, else 1
@@ -498,6 +515,7 @@ module.exports = {
 	stringCharAt,
 	stringCharCodeAt,
 	stringCodePointAt,
+	stringCompare,
 	stringConcat,
 	stringEndsWith,
 	stringEquals,
