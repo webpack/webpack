@@ -450,12 +450,26 @@ const optionalBase = (type) =>
 	type === null
 		? null
 		: type.endsWith(" | null | undefined")
-			? type.slice(0, -19)
+			? unparenthesized(type.slice(0, -19))
 			: type.endsWith(" | undefined")
-				? type.slice(0, -12)
+				? unparenthesized(type.slice(0, -12))
 				: type.endsWith(" | null")
-					? type.slice(0, -7)
+					? unparenthesized(type.slice(0, -7))
 					: null;
+
+/**
+ * @param {string} type a type
+ * @returns {string} it without the parentheses a function type takes in a union
+ */
+const unparenthesized = (type) => {
+	if (!type.startsWith("(") || !type.endsWith(")")) return type;
+	let depth = 0;
+	for (let i = 0; i < type.length - 1; i++) {
+		if (type[i] === "(") depth++;
+		else if (type[i] === ")" && --depth === 0) return type;
+	}
+	return type.slice(1, -1);
+};
 
 // What `exec` gives, owned: a match's text and its captures.
 const MATCH = "RegExpExecArray";
@@ -1541,8 +1555,10 @@ const checkNumbers = (code, filename, facts) => {
 			if (!hosts.has(typeName)) hosts.set(typeName, members);
 		}
 		for (const [exported, local] of imported.names) {
-			const name = theirs.exports.get(exported);
-			if (name === undefined) continue;
+			const written = theirs.exports.get(exported);
+			if (written === undefined) continue;
+			// Another name the file gives one of its functions names that function.
+			const name = theirs.facts.aliases.get(written) || written;
 			if (theirs.facts.classes.has(name)) {
 				// A class keeps its name: types name it, and class names are unique in `lib/`.
 				if (local !== name) continue;
@@ -1947,8 +1963,9 @@ const checkNumbers = (code, filename, facts) => {
 					? null
 					: declared.endsWith("=") &&
 						  site.type(written) !== NodeType.AssignmentPattern &&
-						  NUMBER_TYPE_NAMES.test(declared.slice(0, -1))
-						? `${declared.slice(0, -1)} | undefined`
+						  (NUMBER_TYPE_NAMES.test(declared.slice(0, -1)) ||
+								functionType(declared.slice(0, -1)) !== null)
+						? `(${declared.slice(0, -1)}) | undefined`
 						: declared.replace(/[=]$/, "");
 			parameters.push(
 				type === null
@@ -2359,9 +2376,12 @@ const checkNumbers = (code, filename, facts) => {
 									);
 									return place < required ||
 										type === null ||
-										optionalBase(type) !== null
+										optionalBase(type) !== null ||
+										hosts.has(type)
 										? type
-										: `${type} | undefined`;
+										: functionOf(type) === null
+											? `${type} | undefined`
+											: `(${type}) | undefined`;
 								}),
 								returns: typeIn(
 									types.tagType(doc, "returns") || types.tagType(doc, "return")
@@ -2538,6 +2558,24 @@ const checkNumbers = (code, filename, facts) => {
 		if (value !== null) return value.type;
 		if (charCodeLiteral(site, node) !== null) return "i32";
 		switch (site.type(node)) {
+			// `NodeType.AtRule`, a member of an enum.
+			case NodeType.MemberExpression: {
+				const object = site.field(0, Field.object, node);
+				if (
+					site.flag(Flag.computed, node) ||
+					site.type(object) !== NodeType.Identifier
+				) {
+					return null;
+				}
+				const type = constants.get(
+					`${site.name(object)}.${site.name(site.field(0, Field.property, node))}`
+				);
+				return type === undefined ||
+					type === null ||
+					!NUMBER_TYPE_NAMES.test(type)
+					? null
+					: type;
+			}
 			case NodeType.Identifier: {
 				const type = constants.get(site.name(node));
 				// A table, an enum or a `bool` is no number.
@@ -2932,6 +2970,14 @@ const checkNumbers = (code, filename, facts) => {
 					// What is passed fits what the copy takes, as Rust picks an impl.
 					const given = typeOf(site.field(place, Field.arguments, call));
 					const wanted = copied.parameters[index];
+					// A host's function goes where a function type is taken.
+					if (
+						given.type === "Function" &&
+						wanted !== null &&
+						functionOf(optionalBase(wanted) || wanted) !== null
+					) {
+						continue;
+					}
 					if (
 						given.type !== null &&
 						wanted !== null &&

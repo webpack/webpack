@@ -2175,6 +2175,20 @@ const compile = async (
 					}
 					case NodeType.CallExpression:
 						return charCodeLiteral(site, node);
+					case NodeType.MemberExpression: {
+						// `NodeType.AtRule`, a member of an enum.
+						const object = site.field(0, Field.object, node);
+						if (
+							site.flag(Flag.computed, node) ||
+							site.type(object) !== NodeType.Identifier
+						) {
+							return null;
+						}
+						const value = globalValues.get(
+							`${site.name(object)}.${site.name(site.field(0, Field.property, node))}`
+						);
+						return value === undefined ? null : value;
+					}
 					case NodeType.UnaryExpression: {
 						const value = foldConstant(
 							site,
@@ -5704,12 +5718,21 @@ const compile = async (
 						};
 					}
 					// No code reads a left-out field, so a write of a value that costs
-					// nothing to read, `undefined`, a literal or a name, is dropped.
+					// nothing to read, `undefined`, a literal, a name or an empty `[]` or
+					// `{}` however cast, is dropped.
+					let dropped = right;
+					while (site.type(dropped) === NodeType.ParenthesizedExpression) {
+						dropped = site.field(0, Field.expression, dropped);
+					}
 					if (
 						operator === "=" &&
 						leftOutField(left) !== null &&
-						(site.type(right) === NodeType.Identifier ||
-							site.type(right) === NodeType.Literal)
+						(site.type(dropped) === NodeType.Identifier ||
+							site.type(dropped) === NodeType.Literal ||
+							(site.type(dropped) === NodeType.ArrayExpression &&
+								site.fieldCount(Field.elements, dropped) === 0) ||
+							(site.type(dropped) === NodeType.ObjectExpression &&
+								site.fieldCount(Field.properties, dropped) === 0))
 					) {
 						return { expression: module.nop(), type: "void" };
 					}

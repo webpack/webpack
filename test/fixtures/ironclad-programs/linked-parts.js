@@ -46,4 +46,7 @@ function orDash(text) {
 	return "-";
 }
 
-module.exports = { Color, Counter, LIMIT, SQUARES, add, orDash };
+// Another name for the function, which a file requiring it calls by.
+const orHyphen = orDash;
+
+module.exports = { Color, Counter, LIMIT, SQUARES, add, orDash, orHyphen };

@@ -29,7 +29,8 @@ property's type, and `NonNullable<T>` is `T` without its `undefined`.
 `(T | undefined)[]`, and `Array.from({ length: n }, () => value)` is Rust's
 `vec![value; n]`. V8's `Error.stackTraceLimit` reads and writes a number:
 compiled errors capture no stack, as Rust's do not. A class field no code can
-read, as it has no type, drops a write of a name or a literal.
+read, as it has no type, drops a write of a name, a literal or an empty `[]`
+or `{}`, cast or not.
 
 An object type, `{ a: T, b?: U }` written in place or named by a `@typedef`,
 is a record: a class of those fields, one for each shape, as a Rust `struct`;
@@ -157,7 +158,8 @@ literals and earlier constants (`UPPER | LOWER`), is a constant every
 function reads, as Rust's `const`; it takes its JSDoc type or its operands'.
 The compiler folds it and makes it an immutable WebAssembly global. An object
 literal of such constants is an enum: `Quote.Double` reads as a constant, in
-expressions and `case` tests alike. A `const` holding an arrow function or a
+expressions and `case` tests alike, and a top-level `const` holding one is
+that constant too. A `const` holding an arrow function or a
 function expression is a function.
 
 A top-level `const` holding `new Class(…)` is an instance the module owns,
@@ -640,7 +642,11 @@ a constant, not a parameter, and what the copy's constants and parameter types
 decide is decided when the program compiles: `typeof x === "string"`, a
 constant, `!`, `&&`, `||`, `c ? a : b` and a `const` holding one. The branch a
 decided `if` or `c ? a : b` never takes is neither checked nor compiled. A file
-requiring such a function calls its copies as the file declaring it does.
+requiring such a function calls its copies as the file declaring it does, by
+any name the file declaring it gives it. In a copy, a function parameter
+written `{F=}` is Rust's `Option<Box<dyn Fn>>`, a host object written `{H=}`
+with `= {}` an empty one where left out, and a host's function fits where a
+copy takes a function.
 `const g = f` names a function `f` by another name, and so does
 `const g = makeCacheable(f)`, which calls `f` when given no object to cache
 on. A module-level `"x".charCodeAt(0)` is an `i32` constant, and a number

@@ -79,13 +79,46 @@ const among = (target) => {
 };
 
 /**
+ * @typedef {object} Hooks
+ * @property {((text: string) => number)=} measure what a text weighs
+ */
+
+/**
+ * @param {string} text a text
+ * @param {((text: string) => number)=} weigh what a text weighs
+ * @returns {number} its length, where nothing weighs it
+ */
+const weighed = (text, weigh) => (weigh === undefined ? text.length : -1);
+
+/**
+ * @overload
+ * @param {string} target a text
+ * @param {Hooks=} hooks what weighs a text
+ * @returns {number} its weight
+ */
+/**
+ * @overload
+ * @param {Set<string>} target texts
+ * @param {Hooks=} hooks what weighs a text
+ * @returns {number} how many
+ */
+/**
+ * @param {string | Set<string>} target a text, or texts
+ * @param {Hooks=} hooks what weighs a text
+ * @returns {number} its weight, or how many
+ * @borrow target
+ */
+const weight = (target, hooks = {}) =>
+	typeof target === "string" ? weighed(target, hooks.measure) : target.size;
+
+/**
  * @param {string} word a word
  * @returns {string} what each copy makes of it
  */
 function overloads(word) {
 	const mapped = shout(word, true, true);
 	const marks = mapped.map === undefined ? "none" : String(mapped.map.length);
-	return `${shout(word)},${loud(word, true)},${mapped.text}:${marks},${among(word)},${among(GROUP)}`;
+	return `${shout(word)},${loud(word, true)},${mapped.text}:${marks},${among(word)},${among(GROUP)},${weight(word)},${weight(GROUP)}`;
 }
 
 module.exports = { overloads };
