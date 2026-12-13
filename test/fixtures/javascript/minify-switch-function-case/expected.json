@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "if(function()",
+		"presets": ["default"],
+		"why": "known bug: the first pass uses an if to keep the function expression in expression position. A second pass can use a conditional by parenthesizing the function."
+	}
+]

@@ -183,7 +183,7 @@ exports[`one-pass minify of reads and calls on literals should drop the trailing
 
 exports[`one-pass minify of reads and calls on literals should fold a value read only by its null check into the optional chain it prints as 1`] = `"function f(){return g()?.b}function h(){return g()?.b.c[d](e)}function k(a){return a?.b}function l(){let a=o.m;return a?.()}function n(){return g()?.(1)}function p(){return o.m?.x()}"`;
 
-exports[`one-pass minify of reads and calls on literals should fold a value read only by its null check into the optional chain it prints as 2`] = `"function f(){let a=g();return a!=null?a.b:void 0}function h(){let a=g();return a==null?void 0:a?.b.c[d](e)}function k(a){return a!=null?a.b:void 0}function l(){let a=o.m;return a!=null?a():void 0}function n(){let a=g();return null!=a?a(1):void 0}function p(){let a=o.m;return a!=null?a.x():void 0}"`;
+exports[`one-pass minify of reads and calls on literals should fold a value read only by its null check into the optional chain it prints as 2`] = `"function f(){let a=g();return a!=null?a.b:void 0}function h(){let a=g();return a==null?void 0:a?.b.c[d](e)}function k(a){return a!=null?a.b:void 0}function l(){let a=o.m;return a!=null?a():void 0}function n(){let a=g();return a!=null?a(1):void 0}function p(){let a=o.m;return a!=null?a.x():void 0}"`;
 
 exports[`one-pass minify of reads and calls on literals should fold a value read only by its null check into the optional chain it prints as 3`] = `"function s(){let a=x+y;return a?.b}function t(){let a=g();return a!=null?a.b:1}function u(){let a=g();return a!=null?b.c(a):void 0}function v(){let a=g();return a!=null&&x?a.b:void 0}function w(){let a=g();return a??void 0}function y(){let a=g();return b!=null?a.b(a):void 0}function z(){let a=g();return a===b?a.b:void 0}"`;
 
@@ -438,7 +438,7 @@ exports[`one-pass minify, family X round 9 should print an \`if\` setting one me
 
 exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 2`] = `"function f(u,t,o){u?g():o.a=t?1:2}"`;
 
-exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 3`] = `"function f(t,o){t()?o.a=x():o.a=y()}"`;
+exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 3`] = `"function f(t,o){o.a=t()?x():y()}"`;
 
 exports[`one-pass minify, family X round 9 should print an \`if\` setting one member alike in both branches as one assignment of \`?:\` 4`] = `"function f(t,o){o.a=t?x+y+z:1}"`;
 

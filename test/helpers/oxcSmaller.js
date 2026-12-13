@@ -44,8 +44,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: issue_6903_3",
 			"swc exec: terser_collapse_vars_may_throw_2",
 			"swc exec: terser_hoist_props_issue_3046",
-			"swc minifier: benches-full/moment.js",
-			"swc minifier: benches-full/victory.js",
 			"swc minifier: fixture/issues/11082/input.js",
 			"swc minifier: fixture/issues/12223/nested-function-control/input.js",
 			"swc minifier: fixture/issues/12566/defaults/input.js",
@@ -58,7 +56,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/react/hooks/4/input.js",
 			"swc minifier: fixture/next/47005/input.js",
 			"swc minifier: fixture/next/66237/input.js",
-			"swc minifier: fixture/next/regression-1/framework-798bab57daac3897/input.js",
 			"swc minifier: fixture/projects/backbone/11/input.js",
 			"swc minifier: fixture/projects/backbone/2/input.js",
 			"swc minifier: fixture/projects/backbone/5/input.js",
@@ -205,11 +202,8 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: export/name_cache_import_star_as_name_from_module",
 			"terser compress: collapse_vars/cond_branch_2",
 			"terser compress: issue-1656/f7",
-			"swc minifier: benches-full/echarts.js",
 			"swc minifier: benches-full/three.js",
-			"swc minifier: benches-full/vue.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
-			"swc minifier: fixture/projects/next/.archive-4/framework-054ead69ea8124b4cb27/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/projects/underscore/10/input.js",
 			"swc minifier: fixture/projects/underscore/18/input.js",
@@ -225,7 +219,11 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: conditionals/cond_9",
 			"terser compress: transform/if_return",
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:65b22dd2",
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:ce98c659"
+			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:ce98c659",
+			"terser compress: collapse_vars/issue_2908",
+			"swc minifier: fixture/issues/10473/input.js",
+			"swc minifier: pass-1/4/input.js",
+			"swc minifier: pass-1/5/input.js"
 		]
 	],
 	[
@@ -236,10 +234,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:8aac6e9f",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:78c9bc9b"
 		]
-	],
-	[
-		"real-world code, where no one transform above accounts for half the gap: several cut opposite ways, or the rival restructures the program too far for a token diff to attribute",
-		["swc minifier: benches-full/terser.js"]
 	],
 	[
 		"oxc substitutes shorter syntax, as oxc's `peephole/substitute_alternate_syntax.rs` tests show",
@@ -488,8 +482,7 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc goes further than webpack on what terser's `evaluate` tests cover",
 		[
 			"terser compress: evaluate/issue_2207_3",
-			"terser compress: evaluate/bitwise_1",
-			"terser compress: evaluate/issue_2535_3"
+			"terser compress: evaluate/bitwise_1"
 		]
 	],
 	[

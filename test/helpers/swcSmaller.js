@@ -107,7 +107,10 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/non-finite-number-method-call/input.js",
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/alias-outside.6e8773c7/input.js",
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/index.5a544c41/input.js",
-			"swc minifier: full/helpers/1/input.js"
+			"swc minifier: full/helpers/1/input.js",
+			"swc minifier: pass-1/4/input.js",
+			"swc minifier: pass-1/5/input.js",
+			"terser compress: switch/if_else8"
 		]
 	],
 	[
@@ -266,8 +269,7 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/next/66378/input.js",
 			"swc minifier: fixture/next/feedback-1/reduced/1/input.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
-			"swc minifier: fixture/next/octokit/static/chunks/357-72bd409f1472b1b8/input.js",
-			"swc minifier: fixture/next/styled-components/1/input.js"
+			"swc minifier: fixture/next/octokit/static/chunks/357-72bd409f1472b1b8/input.js"
 		]
 	],
 	[

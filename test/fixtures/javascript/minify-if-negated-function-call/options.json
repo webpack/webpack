@@ -1,0 +1,1 @@
+[{"mode":"minify","compress":{"conditionals":false,"evaluate":false,"negate_iife":false,"reduce_vars":true,"sequences":false,"side_effects":false},"mangle":false,"behavior":true}]

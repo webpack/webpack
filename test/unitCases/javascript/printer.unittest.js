@@ -4419,7 +4419,7 @@ describe("printing again what the one pass printed", () => {
 					"javascript",
 					"printing-again-what-the-one-pass-printed-should-print-a-conditional-s-merged-2"
 				),
-				"function f(i,a){return 3*Math.abs(0!==i?i:a)}"
+				"function f(i,a){return 3*Math.abs(i!==0?i:a)}"
 			],
 			[
 				fixture(
