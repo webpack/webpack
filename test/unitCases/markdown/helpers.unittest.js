@@ -233,6 +233,11 @@ testFuzz("Markdown fuzz-control helpers", () => {
 					"commonmark: HTML in beautify",
 					"commonmark: parser"
 				]);
+				for (const report of reports) {
+					expect(report.body.split("\n", 1)[0]).toBe(
+						"Replay: FUZZ_SEED=7 FUZZ_RUNS=50 FUZZ_FINDINGS=2 yarn test:unit --testPathPatterns=markdown/fuzz --testNamePattern=commonmark"
+					);
+				}
 			});
 		});
 	});
@@ -255,7 +260,9 @@ testFuzz("Markdown fuzz-control helpers", () => {
 				const added = reports[1];
 				if (added === undefined) throw new Error("Missing appended report");
 				expect(added.finding).toBe("commonmark: parser");
-				expect(added.body).toContain("Replay: FUZZ_SEED=7");
+				expect(added.body).toContain(
+					"Replay: FUZZ_SEED=7 FUZZ_RUNS=50 FUZZ_FINDINGS=1"
+				);
 				expect(added.body).toContain("Shrink path:");
 				expect(added.body).toContain("Original input (JSON):");
 				expect(added.body).toContain("Minimized input (JSON):");

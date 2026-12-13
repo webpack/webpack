@@ -6,7 +6,7 @@ const { fixture } = require("../../helpers/fixture");
 
 /** @import { JsonValue } from "../../helpers/fixture.js" */
 
-/** @type {[string, number, number][]} */
+/** @type {[string, number, number, number?][]} */
 const cases = [
 	["review-list-thematic-progress", 1, 1],
 	["review-list-thematic-star-progress", 1, 1],
@@ -22,13 +22,16 @@ const cases = [
 	["review-list-html-inline-control", 1, 1],
 	["review-list-html-setext-control", 0, 1],
 	["review-list-html-generic-thematic", 1, 1],
-	["review-list-html-closed-control", 5, 1]
+	["review-list-html-closed-control", 5, 1],
+	["review-list-thematic-after-blank", 1, 1],
+	["review-opaque-fence-inline", 0, 1, 2],
+	["review-opaque-html-inline", 0, 1, 2]
 ];
 
 describe("Markdown tokenizer progress", () => {
 	it.each(cases)(
 		"finishes and classifies %s",
-		(name, thematicBreaks, lists) => {
+		(name, thematicBreaks, lists, strong = 0) => {
 			const root = path.resolve(__dirname, "../../..");
 			const result = spawnSync(
 				process.execPath,
@@ -50,7 +53,8 @@ describe("Markdown tokenizer progress", () => {
 			expect(parsed).toEqual({
 				end: fixture("markdown", name).length,
 				thematicBreaks,
-				lists
+				lists,
+				strong
 			});
 		},
 		10000

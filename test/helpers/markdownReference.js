@@ -151,6 +151,7 @@ const loadMarkdownReference = async () => {
 			return raw;
 		}
 		for (let i = 0; i + 1 < expected.children.length; i++) {
+			if (i >= actual.children.length) return raw;
 			const node = expected.children[i];
 			if (mdastFirstDiff(actual.children[i], node) !== null || hasHtml(node)) {
 				break;

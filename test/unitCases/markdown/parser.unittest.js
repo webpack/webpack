@@ -135,6 +135,27 @@ testReference("Markdown reference fidelity", () => {
 		};
 		expect(parserDifference(source, changed, {})).not.toBeNull();
 	});
+	it.each([0, 1])(
+		"keeps the raw mismatch for a candidate with %s root children",
+		(count) => {
+			const source = fixture("markdown", "review-reference-short-candidate");
+			const actual = toMdast(source);
+			if (actual.children === undefined) {
+				throw new Error("Root children are missing");
+			}
+			const candidate = {
+				...actual,
+				children: actual.children.slice(0, count)
+			};
+			const expected = parseReference(source, {});
+			const difference = mdastFirstDiff(candidate, expected);
+			expect(difference).not.toBeNull();
+			const compared = compareReference(source, candidate, {});
+			expect(compared.difference).toBe(difference);
+			expect(compared.tree).toEqual(expected);
+			expect(compared.html).toBe(renderReference(source, {}));
+		}
+	);
 	it.each([
 		"_shared/oracle-boundary-definition",
 		"_shared/oracle-boundary-nested-definition",
