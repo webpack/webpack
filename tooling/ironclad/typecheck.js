@@ -5151,6 +5151,14 @@ const checkNumbers = (code, filename, facts) => {
 			}
 			return;
 		}
+		// A default made in the callee, `t = ts.next()`, is typed as its parameter.
+		const parameterCount = site.fieldCount(Field.params, fn);
+		for (let i = 0; i < parameterCount; i++) {
+			const parameter = site.field(i, Field.params, fn);
+			if (site.type(parameter) !== NodeType.AssignmentPattern) continue;
+			const fallback = site.field(0, Field.right, parameter);
+			if (site.type(fallback) !== NodeType.Literal) typeOf(fallback);
+		}
 		const body = site.field(0, Field.body, fn);
 		if (site.type(body) === NodeType.BlockStatement) {
 			checkList(body, Field.body);

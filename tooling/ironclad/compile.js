@@ -11024,6 +11024,22 @@ const compile = async (
 						if (result.type === type || result.type === optionalBase(type)) {
 							return result.expression;
 						}
+						// `T | null` cast to `T`: `null` stops the program, as Rust's `unwrap`.
+						if (optionalBase(result.type) === type) {
+							const held = addLocal(binaryen.i32);
+							return module.block(
+								null,
+								[
+									module.local.set(held, result.expression),
+									module.if(
+										module.i32.eqz(module.local.get(held, binaryen.i32)),
+										module.unreachable()
+									),
+									module.local.get(held, binaryen.i32)
+								],
+								binaryen.i32
+							);
+						}
 					}
 					const callee =
 						site.type(node) === NodeType.NewExpression
@@ -13534,16 +13550,23 @@ const compile = async (
 							fallback !== 0 &&
 							type !== null &&
 							isOwned(type) &&
-							optionalBase(type) === null &&
-							(signature.modes[i] === "move" ||
-								signature.modes[i] === "moveMut")
+							!isUndefined(fallback)
 						) {
-							// `p = new C(…)`, owned: made here when a call leaves it out, the `0` it passes.
+							// `p = new C(…)` owned, or `t = ts.next()` lent: made here when a
+							// call leaves it out or passes `undefined`, the `0` it passes.
+							const owning =
+								signature.modes[i] === "move" ||
+								signature.modes[i] === "moveMut";
 							const index = i + shift;
 							current.code.push(
 								module.if(
 									module.i32.eqz(module.local.get(index, binaryen.i32)),
-									module.local.set(index, ownedValue(fallback, type))
+									module.local.set(
+										index,
+										owning
+											? ownedValue(fallback, type)
+											: valueAs(fallback, type)
+									)
 								)
 							);
 						}

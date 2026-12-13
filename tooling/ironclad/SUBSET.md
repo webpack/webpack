@@ -664,8 +664,10 @@ on. A module-level `"x".charCodeAt(0)` is an `i32` constant, and a number
 or function parameter written `{T=}` with no default, or `= undefined`, is a
 `T | undefined` a call may leave out; a `{F=}` one is called once tested,
 `if (f) f(x)`, and takes a function's name, `sink = f` included. An owned
-parameter's default, `p = new C(…)`, is made in the callee where a call,
-`new` and `super(…)` among them, leaves it out. A union of names for one
+parameter's default, `p = new C(…)`, or a lent one, `t = ts.next()`, is made
+in the callee where a call, `new` and `super(…)` among them, leaves it out or
+passes `undefined`. A call's `T | null` cast to `T` is Rust's `unwrap`: `null`
+stops the program. A union of names for one
 type, `A | B` of two aliases of `number`, is that type. An owner given a new value
 drops its old one, as Rust's assignment does, and `let x;` of a `T | undefined`
 owned is Rust's `let mut x: Option<T> = None`. A string's `text[i]` is its
