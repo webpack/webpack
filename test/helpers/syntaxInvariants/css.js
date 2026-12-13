@@ -1112,6 +1112,8 @@ const LAYOUT_SPACE = /^(?:Comma|Colon|Semicolon|Declaration|QualifiedRule|AtRule
 const LAYOUT_SPACE_BEFORE = /^(?:Comma|Semicolon|Declaration|QualifiedRule|AtRule)\b|^Delim [>+~-]$/;
 // Outside a selector, whitespace beside these is what a math function needs.
 const SIGN = /^Delim [+-]$/;
+// Rules and declarations are block contents, not at-rule prelude components.
+const RULE_BLOCK_CONTENT = /^(?:Declaration|QualifiedRule|AtRule)\b/;
 
 /**
  * Whether whitespace beside a part says something outside a selector: a sign
@@ -1176,7 +1178,7 @@ const cssMeaning = (css) => {
 					siblings.push(" ");
 					return;
 				}
-				const parts = withLayout(children, selector);
+				const parts = withLayout(children, selector, kind);
 				siblings.push([meaningHead(nodePath, kind, parts.length), ...parts]);
 			}
 		};
@@ -1215,9 +1217,10 @@ const meaningHead = (nodePath, kind, children) => {
  * beside a sign or a substitution alone.
  * @param {MeaningPart[]} children a node's parts, a space for each whitespace run
  * @param {boolean} selector whether the node reads its whitespace as a selector does
+ * @param {number=} kind the enclosing node's type
  * @returns {MeaningPart[]} them, with only the spaces that say something
  */
-const withLayout = (children, selector) => {
+const withLayout = (children, selector, kind) => {
 	/** @type {MeaningPart[]} */
 	const out = [];
 	for (let index = 0; index < children.length; index++) {
@@ -1233,7 +1236,8 @@ const withLayout = (children, selector) => {
 				after === children.length ||
 				(selector
 					? LAYOUT_SPACE.test(before[0]) || LAYOUT_SPACE_BEFORE.test(next[0])
-					: !readsSpace(before) && !readsSpace(next))
+					: (kind === NodeType.AtRule && RULE_BLOCK_CONTENT.test(next[0])) ||
+						(!readsSpace(before) && !readsSpace(next)))
 			) {
 				continue;
 			}

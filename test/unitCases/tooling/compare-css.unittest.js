@@ -157,6 +157,36 @@ describe("compare-css-tools — the notices relation", () => {
 });
 
 describe("compare-css-tools — the meaning relation", () => {
+	it("ignores layout before an at-rule block without losing meaningful space", () => {
+		const beautify = { mode: /** @type {const} */ ("beautify") };
+		for (const source of [
+			"@import+{{",
+			"@x+{a:b}",
+			"@x+{@foo;}",
+			"@x var(--op){a{}}"
+		]) {
+			const printed = new SourceProcessor().process(source, beautify).code;
+			expect(meaningReports(source, printed, beautify)).toEqual([]);
+		}
+		expect(
+			meaningReports(".item.active {}", ".item .active {}", beautify)
+		).toHaveLength(1);
+		expect(
+			meaningReports("@x a + b{a:b}", "@x a +b{a:b}", beautify)
+		).toHaveLength(1);
+		expect(
+			meaningReports(
+				"@x calc(1px + 2px){a:b}",
+				"@x calc(1px+ 2px){a:b}",
+				beautify
+			)
+		).toHaveLength(1);
+		expect(meaningReports("a{--x:+ {}}", "a{--x:+{}}", beautify)).toHaveLength(
+			1
+		);
+		expect(meaningReports("a{b:1 px}", "a{b:1px}", beautify)).toHaveLength(1);
+	});
+
 	it("should read the space before a pseudo-class as the combinator it is", () => {
 		const beautify = { mode: /** @type {const} */ ("beautify") };
 		expect(meaningReports(".a :hover{}", ".a:hover{}", beautify)).toHaveLength(
