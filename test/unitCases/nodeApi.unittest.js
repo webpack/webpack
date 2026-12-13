@@ -139,3 +139,95 @@ describe("config defaults without the Node.js API", () => {
 		);
 	});
 });
+
+describe("nodeApi process helpers", () => {
+	const { getEnv, hrtime, nextTick } = require("../../lib/util/nodeApi");
+
+	afterEach(() => {
+		jest.restoreAllMocks();
+	});
+
+	it("should call process.nextTick at call time with the Node.js API", () => {
+		const spy = jest.spyOn(process, "nextTick");
+		const callback = () => {};
+		nextTick(callback);
+		expect(spy).toHaveBeenCalledWith(callback);
+	});
+
+	it("should call process.hrtime with the Node.js API", () => {
+		const spy = jest.spyOn(process, "hrtime");
+		const start = hrtime();
+		const elapsed = hrtime(start);
+		expect(spy.mock.calls).toEqual([[undefined], [start]]);
+		expect(elapsed[0]).toBeGreaterThanOrEqual(0);
+	});
+
+	it("should return process.env with the Node.js API", () => {
+		expect(getEnv()).toBe(process.env);
+	});
+
+	describe("without the Node.js API", () => {
+		const nodeApi = loadWithoutNodeApi(() => require("../../lib/util/nodeApi"));
+
+		it("should run nextTick callbacks as microtasks, in order", async () => {
+			/** @type {number[]} */
+			const order = [];
+			nodeApi.nextTick(() => order.push(1));
+			nodeApi.nextTick(() => order.push(2));
+			expect(order).toEqual([]);
+			await Promise.resolve();
+			expect(order).toEqual([1, 2]);
+		});
+
+		it("should fall back to a promise without queueMicrotask", async () => {
+			const descriptor =
+				/** @type {PropertyDescriptor} */
+				(Object.getOwnPropertyDescriptor(globalThis, "queueMicrotask"));
+			Reflect.deleteProperty(globalThis, "queueMicrotask");
+			try {
+				const { nextTick: nextTickWithPromise } = loadWithoutNodeApi(() =>
+					require("../../lib/util/nodeApi")
+				);
+				/** @type {number[]} */
+				const order = [];
+				nextTickWithPromise(() => order.push(1));
+				expect(order).toEqual([]);
+				await Promise.resolve();
+				expect(order).toEqual([1]);
+			} finally {
+				Object.defineProperty(globalThis, "queueMicrotask", descriptor);
+			}
+		});
+
+		it("should build hrtime tuples from performance.now", () => {
+			const now = jest.spyOn(performance, "now");
+			now.mockReturnValueOnce(1500.25).mockReturnValueOnce(3000.5);
+			const start = nodeApi.hrtime();
+			expect(start).toEqual([1, 500250000]);
+			expect(nodeApi.hrtime(start)).toEqual([1, 500250000]);
+		});
+
+		it("should borrow a second when the nanoseconds go negative", () => {
+			jest.spyOn(performance, "now").mockReturnValueOnce(2100);
+			expect(nodeApi.hrtime([1, 900000000])).toEqual([0, 200000000]);
+		});
+
+		it("should build hrtime tuples from Date.now without performance", () => {
+			const descriptor =
+				/** @type {PropertyDescriptor} */
+				(Object.getOwnPropertyDescriptor(globalThis, "performance"));
+			Reflect.deleteProperty(globalThis, "performance");
+			try {
+				jest.spyOn(Date, "now").mockReturnValueOnce(2500);
+				expect(nodeApi.hrtime()).toEqual([2, 500000000]);
+			} finally {
+				Object.defineProperty(globalThis, "performance", descriptor);
+			}
+		});
+
+		it("should return an empty, frozen env", () => {
+			expect(nodeApi.getEnv()).toEqual({});
+			expect(Object.isFrozen(nodeApi.getEnv())).toBe(true);
+		});
+	});
+});
