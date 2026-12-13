@@ -2965,6 +2965,15 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on a module's constant error thrown again and again, caught as that constant", async () => {
+		expect(
+			await differences("thrown-constant", [
+				...callsOf("thrownConstant", [[3], [-1], [12], [-1]]),
+				...callsOf("rethrownConstant", [[-1], [12], [2]])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on what an `@overload` copy decides when the program compiles", async () => {
 		expect(
 			await differences("folding", [...callsOf("folding", [[3], [0], [-2]])])
@@ -3121,7 +3130,7 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
-	it("refuses a `@shared` class in a family or with a `@drop` method", async () => {
+	it("refuses a `@shared` class extending one that is not, or with a `@drop` method", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const filename = path.join(
 			__dirname,
@@ -3147,12 +3156,12 @@ describe("ironclad/compiled programs", () => {
 			);
 		await expect(
 			compiled(
-				["/** @shared */", "class Base {}", "class Child extends Base {}"].join(
+				["class Base {}", "/** @shared */", "class Child extends Base {}"].join(
 					"\n"
 				)
 			)
 		).rejects.toThrow(
-			"the class `Base` is `@shared` and extends or is extended: a shared class stands alone yet"
+			"the class `Child` is `@shared` and extends `Base`, which is not: a family is counted from its root"
 		);
 		await expect(
 			compiled(

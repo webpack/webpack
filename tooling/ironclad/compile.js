@@ -1611,14 +1611,29 @@ const compile = async (
 					}
 				}
 			}
-			for (const [className, fields] of programClasses) {
-				if (programShared.has(className) && classIds.has(className)) {
+			// A class extending a `@shared` one is counted too: a holder may see it as its parent.
+			const marked = new Set(programShared);
+			for (const className of programClasses.keys()) {
+				let root = className;
+				for (
+					let owner = programParents.get(className);
+					owner !== undefined;
+					owner = programParents.get(owner)
+				) {
+					root = owner;
+				}
+				if (marked.has(root)) {
+					programShared.add(className);
+				} else if (marked.has(className)) {
 					throw new Error(
-						`the class \`${className}\` is \`@shared\` and extends or is extended: a shared class stands alone yet`
+						`the class \`${className}\` is \`@shared\` and extends \`${root}\`, which is not: a family is counted from its root`
 					);
 				}
+			}
+			for (const [className, fields] of programClasses) {
 				let size =
-					classIds.has(className) || programShared.has(className) ? 4 : 0;
+					(classIds.has(className) ? 4 : 0) +
+					(programShared.has(className) ? 4 : 0);
 				/** @type {Map<string, { offset: number, type: string | null }>} */
 				const placed = new Map();
 				for (const [field, type] of fields) {
@@ -1851,6 +1866,13 @@ const compile = async (
 			 */
 			const isShared = (type) =>
 				type !== null && programShared.has(optionalBase(type) || type);
+
+			/**
+			 * @param {string} type a `@shared` class, or `T | null` of one
+			 * @returns {number} where its count of holders is: after the class id of a family
+			 */
+			const holdersAt = (type) =>
+				classIds.has(optionalBase(type) || type) ? 4 : 0;
 
 			/**
 			 * @param {string} className a class
@@ -2723,7 +2745,8 @@ const compile = async (
 				);
 				if (shared) {
 					// The glue of a `@shared` instance lets go of one holder; the last frees it.
-					const count = () => module.i32.load(0, 4, instance());
+					const at = holdersAt(className);
+					const count = () => module.i32.load(at, 4, instance());
 					module.addFunction(
 						glueOf(className),
 						binaryen.i32,
@@ -2734,12 +2757,16 @@ const compile = async (
 							module.if(
 								module.i32.gt_s(count(), module.i32.const(1)),
 								module.i32.store(
-									0,
+									at,
 									4,
 									instance(),
 									module.i32.sub(count(), module.i32.const(1))
 								),
-								module.call(free, [instance()], binaryen.none)
+								module.call(
+									family ? `${free}.family` : free,
+									[instance()],
+									binaryen.none
+								)
 							)
 						])
 					);
@@ -2748,7 +2775,7 @@ const compile = async (
 				// The glue of a class in a family frees by what the instance is, as a vtable's drop does.
 				const id = () => module.i32.load(0, 4, instance());
 				module.addFunction(
-					glueOf(className),
+					shared ? `${free}.family` : glueOf(className),
 					binaryen.i32,
 					binaryen.none,
 					[],
@@ -9003,6 +9030,7 @@ const compile = async (
 				const sharedCopy = (node) => {
 					const held = addLocal(binaryen.i32);
 					const get = () => module.local.get(held, binaryen.i32);
+					const at = holdersAt(typeAt(node));
 					return module.block(
 						null,
 						[
@@ -9010,11 +9038,11 @@ const compile = async (
 							module.if(
 								get(),
 								module.i32.store(
-									0,
+									at,
 									4,
 									get(),
 									module.i32.add(
-										module.i32.load(0, 4, get()),
+										module.i32.load(at, 4, get()),
 										module.i32.const(1)
 									)
 								)
@@ -11441,17 +11469,19 @@ const compile = async (
 						);
 					}
 					const id = classIds.get(made);
-					if (id !== undefined || programShared.has(made)) {
-						// A class's id, or a `@shared` instance's count of holders: its first.
+					// A class's id first, then a `@shared` instance's count of holders.
+					if (programShared.has(made)) {
 						code.splice(
 							3,
 							0,
-							module.i32.store(
-								0,
-								4,
-								get(),
-								module.i32.const(id === undefined ? 1 : id)
-							)
+							module.i32.store(holdersAt(made), 4, get(), module.i32.const(1))
+						);
+					}
+					if (id !== undefined) {
+						code.splice(
+							3,
+							0,
+							module.i32.store(0, 4, get(), module.i32.const(id))
 						);
 					}
 					code.push(get());

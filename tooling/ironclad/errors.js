@@ -11,6 +11,11 @@
 // gives that throw them, linked into every file that names one, as Rust's
 // prelude is: each error keeps its name and message, as JavaScript's do.
 
+/**
+ * Counted, as Rust's `Rc<T>`: a module's constant error is thrown again and
+ * again, and the one caught is still that constant.
+ * @shared
+ */
 class Error {
 	/**
 	 * @param {string} message what went wrong
