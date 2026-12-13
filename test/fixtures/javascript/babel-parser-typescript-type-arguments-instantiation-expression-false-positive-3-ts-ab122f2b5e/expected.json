@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "<=17;",
+		"contains": ">!0,f<T,f<T;",
 		"presets": [
 			"default"
 		],
