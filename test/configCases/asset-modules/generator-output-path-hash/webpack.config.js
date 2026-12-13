@@ -78,5 +78,12 @@ module.exports = [
 		6,
 		{ outputPath: "[contenthash:hex]/" },
 		{ hashFunction: "xxhash64", hashDigest: "base26" }
-	)
+	),
+	createConfig(
+		7,
+		{ filename: "a.png", outputPath: "x" },
+		{ publicPath: "/cdn/" }
+	),
+	createConfig(8, { filename: "x/a.pnga.png" }, { publicPath: "/cdn/" }),
+	createConfig(9, { outputPath: "[modulehash]/" })
 ];
