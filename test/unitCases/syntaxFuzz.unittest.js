@@ -37,6 +37,29 @@ const syntax = {
 };
 
 describe("syntaxFuzz", () => {
+	/** @type {Record<string, string | undefined>} */
+	const saved = {};
+
+	// The workflow's settings would change which sources the run samples.
+	beforeEach(() => {
+		for (const name of [
+			"FUZZ_SEED",
+			"FUZZ_RUNS",
+			"FUZZ_FINDINGS",
+			"FUZZ_REPORT"
+		]) {
+			saved[name] = process.env[name];
+			delete process.env[name];
+		}
+	});
+
+	afterEach(() => {
+		for (const [name, value] of Object.entries(saved)) {
+			if (value === undefined) delete process.env[name];
+			else process.env[name] = value;
+		}
+	});
+
 	it("shows the pass a relation ran again, not a reprint", () => {
 		expect(() => fuzzSyntax(syntax, ["a"], { maxLength: 1 })).toThrow(
 			/then compressed again, as JSON strings:\n\n```\nsource: {2}"a"\nprinted: "a"\nagain: {3}""\n```\n\nThe two prints part at offset 0: "a" became ""\./

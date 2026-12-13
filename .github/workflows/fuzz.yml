@@ -113,10 +113,16 @@ jobs:
       - name: File the findings
         shell: bash
         run: |
+          # A job that failed before fuzzing, as on a failed install, uploads
+          # nothing: that is no finding, and its own red run reports it.
+          reports=(reports/fuzz-*.json)
+          if [ ! -f "${reports[0]}" ]; then
+            echo "No fuzz report was uploaded: no finding to file."
+            exit 0
+          fi
           {
             echo "The scheduled \`Fuzz\` run found sources that break the invariants: ${RUN_URL}"
             for report in reports/fuzz-*.json; do
-              [ -f "$report" ] || continue
               syntax="$(jq -r .syntax "$report")"
               seed="$(jq -r .seed "$report")"
               echo
