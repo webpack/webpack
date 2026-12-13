@@ -1,6 +1,7 @@
 "use strict";
 
 const util = require("util");
+const loadWithoutNodeApi = require("../helpers/loadWithoutNodeApi");
 const { deprecate } = require("../../lib/util/deprecation");
 
 describe("deprecate", () => {
@@ -8,25 +9,11 @@ describe("deprecate", () => {
 		jest.restoreAllMocks();
 	});
 
-	it("should use util.deprecate when process.getBuiltinModule exists", () => {
-		if (typeof process.getBuiltinModule !== "function") return;
+	it("should use util.deprecate with the Node.js API", () => {
 		const spy = jest.spyOn(util, "deprecate");
 		const fn = () => 1;
-		deprecate(fn, "message", "DEP_TEST_BUILTIN");
-		expect(spy).toHaveBeenCalledWith(fn, "message", "DEP_TEST_BUILTIN");
-	});
-
-	it("should use util.deprecate through require without process.getBuiltinModule", () => {
-		const spy = jest.spyOn(util, "deprecate");
-		const getBuiltinModule = process.getBuiltinModule;
-		Reflect.set(process, "getBuiltinModule", undefined);
-		try {
-			const fn = () => 1;
-			deprecate(fn, "message", "DEP_TEST_REQUIRE");
-			expect(spy).toHaveBeenCalledWith(fn, "message", "DEP_TEST_REQUIRE");
-		} finally {
-			process.getBuiltinModule = getBuiltinModule;
-		}
+		deprecate(fn, "message", "DEP_TEST_NODE");
+		expect(spy).toHaveBeenCalledWith(fn, "message", "DEP_TEST_NODE");
 	});
 
 	it("should warn through process.emitWarning when util resolves to false, as in a universal bundle", () => {
@@ -47,20 +34,14 @@ describe("deprecate", () => {
 		}
 	});
 
-	describe("without process.emitWarning", () => {
-		const emitWarning = process.emitWarning;
-
-		beforeEach(() => {
-			Reflect.set(process, "emitWarning", undefined);
-		});
-
-		afterEach(() => {
-			process.emitWarning = emitWarning;
-		});
+	describe("without the Node.js API", () => {
+		const { deprecate: deprecateInBrowser } = loadWithoutNodeApi(() =>
+			require("../../lib/util/deprecation")
+		);
 
 		it("should warn once per code through console.warn", () => {
 			const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
-			const deprecated = deprecate(
+			const deprecated = deprecateInBrowser(
 				/**
 				 * @this {{ base: number }}
 				 * @param {number} value value
@@ -75,7 +56,11 @@ describe("deprecate", () => {
 			const receiver = { base: 1, add: deprecated };
 			expect(receiver.add(2)).toBe(3);
 			expect(receiver.add(3)).toBe(4);
-			const sameCode = deprecate(() => 0, "other", "DEP_TEST_FALLBACK");
+			const sameCode = deprecateInBrowser(
+				() => 0,
+				"other",
+				"DEP_TEST_FALLBACK"
+			);
 			expect(sameCode()).toBe(0);
 			expect(warn.mock.calls).toEqual([
 				["[DEP_TEST_FALLBACK] DeprecationWarning: add is deprecated"]
@@ -96,7 +81,7 @@ describe("deprecate", () => {
 					return new Point(0);
 				}
 			}
-			const DeprecatedPoint = deprecate(
+			const DeprecatedPoint = deprecateInBrowser(
 				Point,
 				"Point is deprecated",
 				"DEP_TEST_FALLBACK_CLASS"
