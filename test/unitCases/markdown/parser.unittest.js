@@ -3,12 +3,19 @@
 const fs = require("fs");
 const path = require("path");
 const { markdown } = require("webpack");
-const { fixtures, unexplained } = require("../../helpers/fixture");
+const { fixture, fixtures, unexplained } = require("../../helpers/fixture");
 const {
 	toMdast,
 	mdastEqual,
 	mdastFirstDiff
 } = require("../../helpers/markdownMdast");
+
+const { loadMarkdownReference } = require("../../helpers/markdownReference");
+const {
+	loadMarkdownCorpus,
+	checkMarkdownCorpus,
+	updateMarkdownCorpus
+} = require("../../helpers/markdownCorpus");
 
 /** @typedef {import("../../../lib/markdown/syntax-parser").MarkdownParseOptions} MarkdownParseOptions */
 
@@ -29,51 +36,88 @@ testReference("Markdown reference fidelity", () => {
 	let renderReference = () => {
 		throw new Error("Reference renderer was not loaded");
 	};
+	/** @type {(html: string) => string} */
+	let canonicalHtml = () => {
+		throw new Error("HTML reference was not loaded");
+	};
 
 	beforeAll(async () => {
-		const [mdast, micromark, gfmSyntax, gfmTree, matterSyntax, matterTree] =
-			await Promise.all([
-				import("mdast-util-from-markdown"),
-				import("micromark"),
-				import("micromark-extension-gfm"),
-				import("mdast-util-gfm"),
-				import("micromark-extension-frontmatter"),
-				import("mdast-util-frontmatter")
-			]);
-		parseReference = (source, options) => {
-			const matters =
-				options.frontmatter === true ? "yaml" : options.frontmatter;
-			return mdast.fromMarkdown(source, {
-				extensions: [
-					...(options.dialect === "gfm" ? [gfmSyntax.gfm()] : []),
-					...(matters ? [matterSyntax.frontmatter(matters)] : [])
-				],
-				mdastExtensions: [
-					...(options.dialect === "gfm" ? [gfmTree.gfmFromMarkdown()] : []),
-					...(matters ? [matterTree.frontmatterFromMarkdown(matters)] : [])
-				]
+		const reference = await loadMarkdownReference();
+		parseReference = reference.parse;
+		renderReference = reference.render;
+		canonicalHtml = reference.canonicalHtml;
+	});
+
+	it("keeps code whitespace significant in the published HTML comparison", () => {
+		const html = loadMarkdownCorpus().cases[0].html;
+		expect(canonicalHtml(html)).not.toBe(
+			canonicalHtml(html.replace("foo", "foo "))
+		);
+	});
+	it("keeps URLs significant in the published HTML comparison", () => {
+		const html = renderReference(
+			fixture("markdown", "reference-entity-escaped-ampersand-url"),
+			{}
+		);
+		expect(canonicalHtml(html)).not.toBe(
+			canonicalHtml(html.replace('href="', 'href="changed'))
+		);
+	});
+	it("ignores only table layout whitespace in the published HTML comparison", () => {
+		const html = renderReference(
+			fixture("markdown", "reference-gfm-table-inline-code-gap"),
+			{ dialect: "gfm" }
+		);
+		expect(canonicalHtml(html)).toBe(
+			canonicalHtml(html.replace("<tbody>", "<tbody>\n\t"))
+		);
+	});
+
+	describe("CommonMark/GFM specification corpus", () => {
+		const corpus =
+			process.env.WEBPACK_UPDATE_MARKDOWN_CORPUS === "1"
+				? updateMarkdownCorpus()
+				: loadMarkdownCorpus();
+		it("keeps every example from the pinned upstream sources", () => {
+			checkMarkdownCorpus();
+			expect(corpus.cases.length).toBe(1324);
+		});
+		for (const testCase of corpus.cases) {
+			const label = `${testCase.source} example ${testCase.example}: ${testCase.section}`;
+			const options = { dialect: testCase.source };
+			it(`${label} matches the reference parser`, () => {
+				expect(
+					mdastFirstDiff(
+						toMdast(testCase.markdown, options),
+						parseReference(testCase.markdown, options)
+					)
+				).toBeNull();
 			});
-		};
-		renderReference = (source, options) => {
-			const matters =
-				options.frontmatter === true ? "yaml" : options.frontmatter;
-			const html = micromark.micromark(source, {
-				// Retain raw HTML and URLs so the reference cannot hide lost content.
-				allowDangerousHtml: true,
-				allowDangerousProtocol: true,
-				defaultLineEnding: "\n",
-				extensions: [
-					...(options.dialect === "gfm" ? [gfmSyntax.gfm()] : []),
-					...(matters ? [matterSyntax.frontmatter(matters)] : [])
-				],
-				htmlExtensions: [
-					...(options.dialect === "gfm" ? [gfmSyntax.gfmHtml()] : []),
-					...(matters ? [matterSyntax.frontmatterHtml(matters)] : [])
-				]
+			it(`${label} agrees with the published HTML`, () => {
+				expect(canonicalHtml(renderReference(testCase.markdown, options))).toBe(
+					canonicalHtml(testCase.html)
+				);
 			});
-			// Printing normalizes line endings and omits the final document newline.
-			return html.replace(/\r\n?/g, "\n").replace(/\n$/, "");
-		};
+			for (const mode of /** @type {const} */ ([
+				"beautify",
+				"minify",
+				"copy"
+			])) {
+				it(`${label} preserves micromark HTML in ${mode} mode`, () => {
+					const processor = new markdown.syntax.SourceProcessor();
+					const { code } =
+						mode === "copy"
+							? processor.process(testCase.markdown, {
+									...options,
+									mode: "copy"
+								})
+							: processor.process(testCase.markdown, { ...options, mode });
+					expect(renderReference(code, options)).toBe(
+						renderReference(testCase.markdown, options)
+					);
+				});
+			}
+		}
 	});
 
 	for (const { name, dir, source, expected } of fixtures("markdown")) {

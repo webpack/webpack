@@ -23,13 +23,13 @@
 
 const fs = require("fs");
 const path = require("path");
-/* eslint-disable import-x/no-extraneous-dependencies -- transitive via remark / eslint markdown; local compare only */
+
 const { fromMarkdown } = require("mdast-util-from-markdown");
 const { frontmatterFromMarkdown } = require("mdast-util-frontmatter");
 const { gfmFromMarkdown } = require("mdast-util-gfm");
 const { frontmatter } = require("micromark-extension-frontmatter");
 const { gfm } = require("micromark-extension-gfm");
-/* eslint-enable import-x/no-extraneous-dependencies */
+
 const {
 	mdastDigest,
 	mdastEqual,

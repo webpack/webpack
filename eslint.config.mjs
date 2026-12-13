@@ -301,6 +301,15 @@ export default defineConfig([
 		}
 	},
 	{
+		files: ["test/helpers/markdownReference.js"],
+		// The reference packages are ESM and only run on modern Node.js.
+		languageOptions: { ecmaVersion: 2020 }
+	},
+	{
+		files: ["test/helpers/markdownFuzz.js"],
+		settings: { "import-x/core-modules": ["webpack"] }
+	},
+	{
 		// The equivalence helpers are installed into the page, so they run in the
 		// browser rather than in Node. So does what the color measurement hands to
 		// `page.evaluate`.

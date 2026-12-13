@@ -6,6 +6,43 @@ const { SourceProcessor, parser } = markdown.syntax;
 const { A, Field, NodeType, parseMarkdown } = parser;
 
 describe("Markdown syntax editor", () => {
+	it("parses mixed emphasis widths in replacement fragments", () => {
+		/** @type {number[]} */
+		const seen = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Text]: (path) => {
+					if (path.value() === "old") {
+						path.replaceWith(
+							fixture("markdown", "spec-mixed-delimiters").split("\n\n")[0]
+						);
+					}
+				},
+				[NodeType.Emphasis]: () => seen.push(NodeType.Emphasis),
+				[NodeType.Strong]: () => seen.push(NodeType.Strong)
+			})
+			.process(fixture("markdown", "editor-old"), { mode: "beautify" });
+		expect(seen).toEqual([NodeType.Emphasis, NodeType.Strong]);
+	});
+
+	it("rejects an outer link around a link in replacement fragments", () => {
+		/** @type {string[]} */
+		const seen = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Text]: (path) => {
+					if (path.value() === "old") {
+						path.replaceWith(
+							fixture("markdown", "spec-nested-links").split("\n\n")[0]
+						);
+					}
+				},
+				[NodeType.Link]: (path) => seen.push(path.textOf(parser.Part.url) || "")
+			})
+			.process(fixture("markdown", "editor-old"), { mode: "beautify" });
+		expect(seen).toEqual(["c"]);
+	});
+
 	it("replaces inline nodes and visits the replacement", () => {
 		/** @type {(string | number)[]} */
 		const seen = [];

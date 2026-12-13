@@ -72,3 +72,5 @@ test/fixtures/*/prettier-*/*.json eol=lf
 test/fixtures/*/_shared/prettier*/manifest.json eol=lf
 test/fixtures/*/_shared/prettier*/README.md eol=lf
 test/fixtures/*/_shared/prettier*/LICENSE -text
+test/fixtures/markdown/_shared/commonmark-spec/LICENSE -text
+test/fixtures/markdown/_shared/cmark-gfm/COPYING -text

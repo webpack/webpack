@@ -155,7 +155,7 @@ const toMdastNode = (n) => {
 			const meta = A.textOf(Part.meta, n);
 			let value = String(A.value(n));
 			// mdast drops the final newline of a fenced/indented body.
-			if (value.endsWith("\n")) value = value.slice(0, -1);
+			value = value.replace(/(?:\r\n?|\n)$/, "");
 			return {
 				type: "code",
 				lang: lang === "" ? null : lang,
@@ -279,7 +279,7 @@ const toMdastNode = (n) => {
 		}
 		case NodeType.Html: {
 			let value = String(A.value(n));
-			if (value.endsWith("\n")) value = value.slice(0, -1);
+			value = value.replace(/(?:\r\n?|\n)$/, "");
 			return { type: "html", value };
 		}
 		default:
