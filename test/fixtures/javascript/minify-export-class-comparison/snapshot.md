@@ -38,3 +38,11 @@ export default"x"==class{};export const marker=1;
 ```
 export default(class{})=="x";export const marker=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default "x" == (class {});
+export const marker = 1;
+
+```

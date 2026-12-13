@@ -64,3 +64,19 @@ var key="call";switch(1){case function(){return 1}[key]():console.log("matched")
 ```
 var key=`call`;if(function(){return 1}[key]()===1)console.log(`matched`);else console.log(`missed`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var key = "call";
+switch (1) {
+	case function () {
+		return 1;
+	}[key]():
+		console.log("matched");
+		break;
+	default:
+		console.log("missed");
+}
+
+```

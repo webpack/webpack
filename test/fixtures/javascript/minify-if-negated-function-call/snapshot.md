@@ -66,3 +66,15 @@ if(console.log("outer")===undefined){console.log("before");if(!function(){consol
 ```
 if(console.log("outer")===void 0){console.log("before");if(!function(){console.log("test")}())console.log("after")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (console.log("outer") === undefined) {
+	console.log("before");
+	if (!function () {
+		console.log("test");
+	}()) console.log("after");
+}
+
+```
