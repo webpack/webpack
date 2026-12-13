@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "behavior",
-		"contains": "class heritage element threw TypeError",
+		"contains": "class heritage element function class heritage boolean threw",
 		"why": "a class is taken to extend a constructor, as esbuild and oxc assume: one whose heritage is no constructor, making which throws, may go or fold all the same"
 	},
 	{

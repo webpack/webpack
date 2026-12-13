@@ -19,7 +19,13 @@
 		if (third()) return calls.length * 10;
 		return value();
 	}
+	function nullish(first, second, third) {
+		if (first()) return value();
+		if (!(second() ?? third())) return value();
+		return value();
+	}
 	console.log(
+		nullish(check("l", 0), check("m", null), check("n", 0)),
 		two(check("a", 0), check("b", 1)),
 		three(check("c", 1), check("d", 0), check("e", 0)),
 		mixed(check("f", 1), check("g", 0), check("h", 1)),
