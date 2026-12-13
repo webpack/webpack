@@ -37,3 +37,8 @@ it("keeps a re-export written onto a re-exported object", () => {
 	require("./currency-require");
 	expect(require("./settings-require").extra).toBe("extra");
 });
+
+it("keeps the re-exported member a write lands on", () => {
+	require("./member");
+	expect(require("./settings-member").read()).toBe(true);
+});
