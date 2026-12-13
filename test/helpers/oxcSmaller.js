@@ -131,10 +131,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_throwing_global_calls:2ecf7f15",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_array_expression:2e79a050",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:322c59dc",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:647ab395",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:6b2ace17",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:8bf3ec35",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:dc49b3e8",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_throwing_global_calls:252e9263",
 			"swc minifier: fixture/issues/9460/side-effects/input.js"
 		]
@@ -218,10 +214,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc drops more unused expressions, as oxc's `peephole/remove_unused_expression.rs` tests show",
 		[
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_assignment_expression:8afc5079",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:466a2c39",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:8aac6e9f",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:78c9bc9b"
+			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_assignment_expression:8afc5079"
 		]
 	],
 	[
@@ -363,8 +356,7 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc goes further than webpack on what terser's `drop-unused` tests cover",
 		[
 			"terser compress: drop-unused/issue_t161_top_retain_14",
-			"terser compress: drop-unused/issue_t161_top_retain_15",
-			"terser compress: drop-unused/unused_class_which_extends_might_throw"
+			"terser compress: drop-unused/issue_t161_top_retain_15"
 		]
 	],
 	[
@@ -373,8 +365,7 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/remove_unused_declaration.rs:keep_class_cycle_with_wrapped_arrow_heritage:289c61a1",
 			"oxc minifier: peephole/remove_unused_declaration.rs:regenerated_var_links_enclosing_catch:6442c2c3",
 			"oxc minifier: peephole/remove_unused_declaration.rs:regenerated_var_preserves_surviving_catch_binding:ab4d900a",
-			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_variable_declaration:0eed9e73",
-			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_class_identifier_heritage_under_assumptions:f76f0549"
+			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_variable_declaration:0eed9e73"
 		]
 	],
 	[
@@ -565,10 +556,7 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc drops what nothing reads or what has no effect: unused variables, functions, parameters and pure expressions",
 		[
 			"terser compress: reduce_vars/issue_t1382",
-			"terser compress: typescript/typescript_disabled_interface",
-			"swc minifier: fixture/issues/11730_class_expr/input.js",
-			"swc minifier: fixture/issues/cycle-1/input.js",
-			"swc minifier: fixture/issues/cycle-2/input.js"
+			"terser compress: typescript/typescript_disabled_interface"
 		]
 	],
 	[
@@ -723,16 +711,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what swc's `fixture/simple` tests cover",
 		["swc minifier: fixture/simple/sequences/.0001/input.js"]
-	],
-	[
-		"oxc's output differs: it drops a class whose static member's computed key may be `\"prototype\"`, which throws a TypeError as the class is defined",
-		[
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:5090748d",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:1858505e",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:3d0fe40c",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:0afd5ce2",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:2f9eb778"
-		]
 	],
 	[
 		"oxc goes further than webpack on what oxc's `peephole/manual_pure_functions.rs` tests cover",

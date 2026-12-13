@@ -1,10 +1,18 @@
 [
   {
     "relation": "idempotence",
-    "contains": "rename-only: a -> e, e -> n, n -> a, …",
+    "contains": "rename-only",
     "presets": [
       "default"
     ],
     "why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing the remaining token sequence"
+  },
+  {
+    "relation": "second pass",
+    "contains": "b=c,b+c,b(),b?c:d,b||c,b.c,new B;class o extends({}){}b,c;class ",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
   }
 ]

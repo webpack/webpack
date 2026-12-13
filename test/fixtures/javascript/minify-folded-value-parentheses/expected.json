@@ -1,5 +1,10 @@
 [
 	{
+		"relation": "behavior",
+		"contains": "class heritage element threw TypeError",
+		"why": "a class is taken to extend a constructor, as esbuild and oxc assume: one whose heritage is no constructor, making which throws, may go or fold all the same"
+	},
+	{
 		"relation": "second pass",
 		"contains": "?.x}),n(\"sequence new\",function(){return new(0,void 0)}),n(\"",
 		"presets": [
