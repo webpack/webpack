@@ -104,6 +104,113 @@ describe("nodeApi format", () => {
 			expect(formatInBrowser(42, "items")).toBe("42 items");
 		});
 
+		// WHY: util.format() prints objects and functions with util.inspect(), and
+		// strings under %o and %O quoted by it; without Node.js the fallback prints
+		// String() and JSON instead, so only the values below must match exactly.
+		const VALUES = [
+			"text",
+			"",
+			"42",
+			"-0",
+			"0x10",
+			"4.5e3",
+			" 7 ",
+			"abc",
+			42,
+			-0,
+			0,
+			4.5,
+			-1.5,
+			1e21,
+			Number.NaN,
+			Infinity,
+			-Infinity,
+			true,
+			false,
+			null,
+			undefined,
+			BigInt(10),
+			BigInt(-3),
+			Symbol("s"),
+			"%s",
+			"%%"
+		];
+		const FORMATS = [
+			"%s",
+			"%d",
+			"%i",
+			"%f",
+			"%j",
+			"%o",
+			"%O",
+			"%c",
+			"%%",
+			"%x",
+			"%",
+			"100%",
+			"%%s",
+			"%s%s",
+			"a %s b %d c",
+			"no placeholders"
+		];
+
+		it.each(FORMATS)("should match util.format for %j", (template) => {
+			/** @type {string[]} */
+			const differences = [];
+			for (const value of VALUES) {
+				const quoted =
+					typeof value === "string" && /^%[oO]$/.test(template.trim());
+				if (quoted) continue;
+				/** @type {[string, ...EXPECTED_ANY[]][]} */
+				const calls = [
+					[template, value],
+					[template, value, value],
+					[template, value, "rest", value]
+				];
+				for (const args of calls) {
+					/** @type {string} */
+					let expected;
+					try {
+						expected = util.format(...args);
+					} catch (_err) {
+						expect(() => formatInBrowser(...args)).toThrow(/./);
+						continue;
+					}
+					if (formatInBrowser(...args) !== expected) {
+						differences.push(util.inspect(args));
+					}
+				}
+			}
+			expect(differences).toEqual([]);
+		});
+
+		it("should match util.format for a non-string first value", () => {
+			for (const value of VALUES) {
+				expect(formatInBrowser(value, "x", value)).toBe(
+					util.format(value, "x", value)
+				);
+			}
+		});
+
+		it("should print an error by its stack and survive a value String() refuses", () => {
+			const error = new Error("failed");
+			expect(formatInBrowser("%s", error)).toBe(error.stack);
+			expect(formatInBrowser("value", Object.create(null))).toBe(
+				"value [object Object]"
+			);
+			expect(formatInBrowser("%s", { toString: () => "custom" })).toBe(
+				"custom"
+			);
+		});
+
+		it("should throw for %j as util.format does, unless the value is circular", () => {
+			expect(() => util.format("%j", BigInt(1))).toThrow(/./);
+			expect(() => formatInBrowser("%j", BigInt(1))).toThrow(/./);
+			expect(formatInBrowser("%o", BigInt(1))).toBe(
+				util.format("%o", BigInt(1))
+			);
+		});
+
 		it("should print a circular value as [Circular]", () => {
 			/** @type {{ self?: object }} */
 			const circular = {};
@@ -210,6 +317,39 @@ describe("nodeApi process helpers", () => {
 		it("should borrow a second when the nanoseconds go negative", () => {
 			jest.spyOn(performance, "now").mockReturnValueOnce(2100);
 			expect(nodeApi.hrtime([1, 900000000])).toEqual([0, 200000000]);
+		});
+
+		it("should carry nanoseconds that round up to a whole second", () => {
+			jest.spyOn(performance, "now").mockReturnValueOnce(999.9999999996);
+			expect(nodeApi.hrtime()).toEqual([1, 0]);
+		});
+
+		it("should keep hrtime tuples in range and exact against BigInt math", () => {
+			let seed = 7;
+			const random = () =>
+				(seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+			const now = jest.spyOn(performance, "now");
+			for (let i = 0; i < 10000; i++) {
+				const startMilliseconds = random() * 1e7;
+				const endMilliseconds = startMilliseconds + random() * 1e5;
+				now
+					.mockReturnValueOnce(startMilliseconds)
+					.mockReturnValueOnce(endMilliseconds);
+				const start = nodeApi.hrtime();
+				const elapsed = nodeApi.hrtime(start);
+				for (const [seconds, nanoseconds] of [start, elapsed]) {
+					expect(Number.isInteger(seconds) && seconds >= 0).toBe(true);
+					expect(Number.isInteger(nanoseconds)).toBe(true);
+					expect(nanoseconds >= 0 && nanoseconds < 1e9).toBe(true);
+				}
+				const toNanoseconds = (/** @type {number} */ milliseconds) =>
+					BigInt(Math.round(milliseconds * 1e6));
+				const expected =
+					toNanoseconds(endMilliseconds) - toNanoseconds(startMilliseconds);
+				const actual = BigInt(elapsed[0]) * BigInt(1e9) + BigInt(elapsed[1]);
+				expect(Number(actual - expected)).toBeLessThanOrEqual(1);
+				expect(Number(expected - actual)).toBeLessThanOrEqual(1);
+			}
 		});
 
 		it("should build hrtime tuples from Date.now without performance", () => {
