@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fold recursive classes, loop sources, and single-use assignments.
+Fold single-use values, compound writes, recursive classes and empty literals.
