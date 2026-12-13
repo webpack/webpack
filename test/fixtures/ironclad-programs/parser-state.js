@@ -24,6 +24,9 @@ class State {
 		this.run = { start: 1, count: 2 };
 		// A field of no type, left out: a swap passes it by.
 		this.loose = undefined;
+		// Another, written an empty object cast to what it holds, as the CSS parser's
+		// `_walkVisitors` is.
+		this.visitors = /** @type {Record<string, () => void>} */ ({});
 		/** @type {i32} */
 		this.tag = 0;
 	}
