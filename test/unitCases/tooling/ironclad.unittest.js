@@ -2560,7 +2560,7 @@ describe("ironclad/compiled programs", () => {
 		expect(trapped).toEqual(["unsupported"]);
 	});
 
-	it("matches Node.js on the HTML parser compiled whole, its tree walkers left as traps", async () => {
+	it("matches Node.js on the HTML and XML parser compiled whole, its tree walkers left as traps", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const { compare } = require("../../../tooling/ironclad/compare");
 		const filename = path.join(
@@ -2585,7 +2585,17 @@ describe("ironclad/compiled programs", () => {
 		let built;
 		const mismatches = await compare(
 			filename,
-			documents.map((input) => ["parsed", [input]]),
+			/** @type {import("../../../tooling/ironclad/compare").Call[]} */ ([
+				...documents.map((input) => ["parsed", [input]]),
+				[
+					"parsedWith",
+					[
+						'<?xml version="1.0"?><r a="1"><c/>t<![CDATA[<d>]]></r>',
+						{ xml: true }
+					]
+				],
+				["parsedWith", ["<svg><c/>t", {}]]
+			]),
 			{
 				compile: async (code, file) => {
 					const compiled = await compile(code, file, filename, {

@@ -1452,45 +1452,71 @@ const checkNumbers = (code, filename, facts) => {
 				filename: imported.filename,
 				name
 			};
+		/**
+		 * Copies each record a type names, and the records their fields name, from the required file.
+		 * @param {string | null} type a type an imported function or constant has
+		 */
+		const recordsOf = (type) => {
+			if (type === null) return;
+			for (const [record] of type.matchAll(/record#\d+/g)) {
+				const fields = theirs.facts.classes.get(record);
+				if (classes.has(record) || fields === undefined) continue;
+				classes.set(record, new Map(fields));
+				for (const field of fields.values()) recordsOf(field);
+			}
+		};
+		/**
+		 * Copies the required file's classes, their bases and their methods' signatures.
+		 */
+		const copyClasses = () => {
+			for (const [className, fields] of theirs.facts.classes) {
+				if (classes.has(className)) continue;
+				classes.set(className, new Map(fields));
+				origins.set(className, originOf(className));
+				const parent = theirs.facts.parents.get(className);
+				if (parent !== undefined) parents.set(className, parent);
+			}
+			for (const [key, signature] of theirs.facts.signatures) {
+				const dot = key.indexOf(".");
+				if (
+					dot > 0 &&
+					theirs.facts.classes.has(key.slice(0, dot)) &&
+					!signatures.has(key)
+				) {
+					signatures.set(key, signature);
+				}
+			}
+		};
+		// Its host object types, which a function of this file may take and pass on.
+		for (const [typeName, members] of theirs.facts.hosts) {
+			if (!hosts.has(typeName)) hosts.set(typeName, members);
+		}
 		for (const [exported, local] of imported.names) {
 			const name = theirs.exports.get(exported);
 			if (name === undefined) continue;
 			if (theirs.facts.classes.has(name)) {
 				// A class keeps its name: types name it, and class names are unique in `lib/`.
 				if (local !== name) continue;
-				for (const [className, fields] of theirs.facts.classes) {
-					if (classes.has(className)) continue;
-					classes.set(className, new Map(fields));
-					origins.set(className, originOf(className));
-					const parent = theirs.facts.parents.get(className);
-					if (parent !== undefined) parents.set(className, parent);
-				}
-				for (const [key, signature] of theirs.facts.signatures) {
-					const dot = key.indexOf(".");
-					if (
-						dot > 0 &&
-						theirs.facts.classes.has(key.slice(0, dot)) &&
-						!signatures.has(key)
-					) {
-						signatures.set(key, signature);
-					}
-				}
-				for (const [typeName, members] of theirs.facts.hosts) {
-					if (!hosts.has(typeName)) hosts.set(typeName, members);
-				}
+				copyClasses();
 				continue;
 			}
 			const signature = theirs.facts.signatures.get(name);
 			if (signature !== undefined) {
+				for (const type of signature.parameters) recordsOf(type);
+				recordsOf(signature.returns);
 				signatures.set(local, signature);
 				origins.set(local, originOf(name));
 				continue;
 			}
 			if (!theirs.facts.constants.has(name)) continue;
-			constants.set(
-				local,
-				/** @type {string | null} */ (theirs.facts.constants.get(name))
+			const constantType = /** @type {string | null} */ (
+				theirs.facts.constants.get(name)
 			);
+			// An instance the file owns, `A`: its class's methods come with it.
+			if (constantType !== null && theirs.facts.classes.has(constantType)) {
+				copyClasses();
+			}
+			constants.set(local, constantType);
 			// An enum's members, `Enum.member`, come with it.
 			for (const [key, type] of theirs.facts.constants) {
 				if (key.startsWith(`${name}.`)) {
@@ -1602,7 +1628,12 @@ const checkNumbers = (code, filename, facts) => {
 			}
 			return addRecord(fields);
 		}
-		if (classes.has(trimmed) || hostTypes.has(trimmed) || trimmed === MATCH) {
+		if (
+			classes.has(trimmed) ||
+			hostTypes.has(trimmed) ||
+			hosts.has(trimmed) ||
+			trimmed === MATCH
+		) {
 			return trimmed;
 		}
 		// `(name: A, other: B) => R`, its names dropped: `(A, B) => R`.
