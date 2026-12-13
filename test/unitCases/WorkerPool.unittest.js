@@ -654,7 +654,24 @@ describe("WorkerPool", () => {
 			);
 
 			expect(() => compiler.worker(TARGET)).toThrow(/after compiler\.close/);
-			expect(compiler._getWorkerPool()).toBeUndefined();
+			expect(() => compiler.getWorkerPool()).toThrow(/after compiler\.close/);
+		});
+
+		it("returns a pool that runs on the main thread without experiments.threads", async () => {
+			const webpack = require("../../lib/webpack");
+			const compiler = webpack({ entry: "data:text/javascript,1" });
+			try {
+				const pool = compiler.getWorkerPool();
+				expect(pool.options.max).toBe(0);
+				expect(await pool.run(TARGET, "info", [])).toEqual(callerThread());
+			} finally {
+				await /** @type {Promise<void>} */ (
+					new Promise((resolve, reject) => {
+						compiler.close((err) => (err ? reject(err) : resolve(undefined)));
+					})
+				);
+			}
+			expect(() => compiler.getWorkerPool()).toThrow(/after compiler\.close/);
 		});
 
 		it("keeps a worker created in a plugin's apply on the compiler's farm", async () => {
@@ -3243,9 +3260,7 @@ describe("WorkerPool", () => {
 			});
 			try {
 				await run(compiler);
-				const pool = /** @type {import("../../lib/worker/WorkerPool")} */ (
-					compiler._getWorkerPool()
-				);
+				const pool = compiler.getWorkerPool();
 				expect(new Set(threadIds).size).toBe(1);
 				expect(pool.stats.spawned).toBe(1);
 				// after `done` the idle timer runs again
@@ -3546,7 +3561,7 @@ describe("WorkerPool", () => {
 					).run({ method: "info", args: [] })
 				).toEqual(callerThread());
 				// the configured pool is still the inline one
-				expect(compiler._getWorkerPool()).toBe(inline._pool);
+				expect(compiler.getWorkerPool()).toBe(inline._pool);
 			} finally {
 				await close(compiler);
 			}

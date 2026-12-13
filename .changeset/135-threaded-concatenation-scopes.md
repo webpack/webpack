@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Parse the scopes of concatenated modules on threads.
+Parse concatenated scopes and stringify large source maps on threads.
