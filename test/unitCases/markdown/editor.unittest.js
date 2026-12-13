@@ -6,6 +6,37 @@ const { SourceProcessor, parser } = markdown.syntax;
 const { A, Field, NodeType, parseMarkdown } = parser;
 
 describe("Markdown syntax editor", () => {
+	it.each([false, true])(
+		"keeps code fences separate from edited literal backticks, reverse %s",
+		(reverse) => {
+			const parts = [
+				fixture("markdown", "spec-literal-backtick"),
+				fixture("markdown", "spec-code-fence-fragment")
+			];
+			if (reverse) parts.reverse();
+			const { code } = new SourceProcessor()
+				.use({
+					[NodeType.Text]: (path) => {
+						if (path.value() === "old") path.replaceWith(parts);
+					}
+				})
+				.process(fixture("markdown", "editor-old"), { mode: "beautify" });
+			const root = parseMarkdown(code);
+			const paragraph = A.child(0, root);
+			expect(A.childCount(paragraph)).toBe(2);
+			const first = A.child(0, paragraph);
+			const second = A.child(1, paragraph);
+			expect([A.type(first), A.type(second)]).toEqual(
+				reverse
+					? [NodeType.InlineCode, NodeType.Text]
+					: [NodeType.Text, NodeType.InlineCode]
+			);
+			expect([A.value(first), A.value(second)]).toEqual(
+				reverse ? ["bar", "`"] : ["`", "bar"]
+			);
+		}
+	);
+
 	it("parses mixed emphasis widths in replacement fragments", () => {
 		/** @type {number[]} */
 		const seen = [];

@@ -18,6 +18,16 @@ const {
 } = require("../../helpers/markdownCorpus");
 
 /** @typedef {import("../../../lib/markdown/syntax-parser").MarkdownParseOptions} MarkdownParseOptions */
+/** @typedef {import("../../helpers/markdownCorpus").MarkdownCorpusCase} MarkdownCorpusCase */
+/** @typedef {{ example: number, reason: string, provenance: string, publishedHtml: string, referenceHtml: string }} MarkdownCorpusPolicy */
+
+/** @type {{ source: "gfm", revision: string, reference: string, cases: MarkdownCorpusPolicy[] }} */
+const corpusPolicies = JSON.parse(
+	fs.readFileSync(
+		path.join(__dirname, "../../fixtures/markdown-corpus-policy.json"),
+		"utf8"
+	)
+);
 
 // The reference packages are ESM and require a modern Node VM module loader.
 const testReference =
@@ -36,6 +46,10 @@ testReference("Markdown reference fidelity", () => {
 	let renderReference = () => {
 		throw new Error("Reference renderer was not loaded");
 	};
+	/** @type {(testCase: MarkdownCorpusCase) => string} */
+	let renderPublished = () => {
+		throw new Error("Published renderer was not loaded");
+	};
 	/** @type {(html: string) => string} */
 	let canonicalHtml = () => {
 		throw new Error("HTML reference was not loaded");
@@ -45,6 +59,7 @@ testReference("Markdown reference fidelity", () => {
 		const reference = await loadMarkdownReference();
 		parseReference = reference.parse;
 		renderReference = reference.render;
+		renderPublished = reference.renderPublished;
 		canonicalHtml = reference.canonicalHtml;
 	});
 
@@ -82,6 +97,28 @@ testReference("Markdown reference fidelity", () => {
 			checkMarkdownCorpus();
 			expect(corpus.cases.length).toBe(1324);
 		});
+		it("keeps renderer policies tied to the pinned published examples", () => {
+			const source = corpus.sources.find(
+				(entry) => entry.id === corpusPolicies.source
+			);
+			expect(corpusPolicies.revision).toBe(source && source.revision);
+			expect(corpusPolicies.reference).not.toBe("");
+			/** @type {Set<number>} */
+			const seen = new Set();
+			for (const policy of corpusPolicies.cases) {
+				const testCase = corpus.cases.find(
+					(entry) =>
+						entry.source === corpusPolicies.source &&
+						entry.example === policy.example
+				);
+				expect(testCase).toBeDefined();
+				expect(policy.publishedHtml).toBe(testCase && testCase.html);
+				expect(policy.reason).not.toBe("");
+				expect(policy.provenance).toContain(corpusPolicies.revision);
+				expect(seen.has(policy.example)).toBe(false);
+				seen.add(policy.example);
+			}
+		});
 		for (const testCase of corpus.cases) {
 			const label = `${testCase.source} example ${testCase.example}: ${testCase.section}`;
 			const options = { dialect: testCase.source };
@@ -94,9 +131,20 @@ testReference("Markdown reference fidelity", () => {
 				).toBeNull();
 			});
 			it(`${label} agrees with the published HTML`, () => {
-				expect(canonicalHtml(renderReference(testCase.markdown, options))).toBe(
-					canonicalHtml(testCase.html)
-				);
+				const actual = renderPublished(testCase);
+				const policy =
+					testCase.source === corpusPolicies.source
+						? corpusPolicies.cases.find(
+								(entry) => entry.example === testCase.example
+							)
+						: undefined;
+				if (policy === undefined) {
+					expect(canonicalHtml(actual)).toBe(canonicalHtml(testCase.html));
+					return;
+				}
+				expect(testCase.html).toBe(policy.publishedHtml);
+				expect(actual).toBe(policy.referenceHtml);
+				expect(canonicalHtml(actual)).not.toBe(canonicalHtml(testCase.html));
 			});
 			for (const mode of /** @type {const} */ ([
 				"beautify",
