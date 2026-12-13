@@ -43,6 +43,39 @@ describe("Markdown syntax editor", () => {
 		expect(seen).toEqual(["c"]);
 	});
 
+	/** @type {[number, string[]][]} */
+	const scopeReplacements = [
+		[6, ["~~*a~~", "*c*"]],
+		[7, ["*b~~ c*"]],
+		[8, ["_b~~ c_d_"]]
+	];
+	it.each(scopeReplacements)(
+		"keeps GFM emphasis scope in replacement fragment %s",
+		(index, expected) => {
+			/** @type {string[]} */
+			const seen = [];
+			new SourceProcessor()
+				.use({
+					[NodeType.Text]: (path) => {
+						if (path.value() === "old") {
+							path.replaceWith(
+								fixture("markdown", "spec-gfm-delete-emphasis-scope")
+									.trimEnd()
+									.split("\n\n")[index]
+							);
+						}
+					},
+					[NodeType.Delete]: (path) => seen.push(path.source()),
+					[NodeType.Emphasis]: (path) => seen.push(path.source())
+				})
+				.process(fixture("markdown", "editor-old"), {
+					mode: "beautify",
+					dialect: "gfm"
+				});
+			expect(seen).toEqual(expected);
+		}
+	);
+
 	it("replaces inline nodes and visits the replacement", () => {
 		/** @type {(string | number)[]} */
 		const seen = [];
