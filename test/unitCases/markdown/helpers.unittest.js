@@ -202,12 +202,15 @@ testFuzz("Markdown fuzz-control helpers", () => {
 		withFuzzEnvironment(() => {
 			process.env[name] = value;
 			withTinyCorpus(({ fuzzMarkdown }) => {
-				const reference = controlledReference(() => false);
-				const compare = jest.fn(reference.compare);
-				expect(() =>
-					fuzzMarkdown({ ...reference, compare }, "commonmark")
-				).toThrow(`${name} must be an integer`);
-				expect(compare).not.toHaveBeenCalled();
+				let comparisons = 0;
+				const reference = controlledReference(() => {
+					comparisons++;
+					return false;
+				});
+				expect(() => fuzzMarkdown(reference, "commonmark")).toThrow(
+					`${name} must be an integer`
+				);
+				expect(comparisons).toBe(0);
 			});
 		});
 	});

@@ -13,7 +13,16 @@ const cases = [
 	["review-list-thematic-underscore-progress", 1, 1],
 	["review-list-thematic-root-boundary", 1, 2],
 	["review-list-nested-control", 0, 2],
-	["review-list-setext-control", 0, 1]
+	["review-list-setext-control", 0, 1],
+	["review-list-fenced-thematic", 0, 1],
+	["review-list-fenced-thematic-continuation", 1, 1],
+	["review-list-html-thematic", 0, 1],
+	["review-list-html-thematic-continuation", 1, 1],
+	["review-list-html-explicit-thematic", 5, 1],
+	["review-list-html-inline-control", 1, 1],
+	["review-list-html-setext-control", 0, 1],
+	["review-list-html-generic-thematic", 1, 1],
+	["review-list-html-closed-control", 5, 1]
 ];
 
 describe("Markdown tokenizer progress", () => {
