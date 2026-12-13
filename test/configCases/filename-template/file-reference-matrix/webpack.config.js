@@ -26,7 +26,7 @@ const LOADERS = [
 /**
  * Filename shapes, each spelled for a chunk and a WebAssembly binary under `dir`, which
  * keeps the files of the builds sharing the output directory apart.
- * An empty `publicPath` leaves a name-first URL to read as a scheme (`it's ü:x`).
+ * An empty `publicPath` leaves a name-first URL to read as a scheme (`it:x`).
  * @type {{ name: string, chunk: (dir: string, ext: string) => string | (() => string), wasm: (dir: string) => string, publicPath?: string }[]}
  */
 const SHAPES = [
@@ -97,6 +97,8 @@ for (const loader of LOADERS) {
 			experiments: { asyncWebAssembly: true, css: Boolean(loader.css) },
 			plugins: [
 				new webpack.DefinePlugin({
+					// Windows forbids `:` in a file name
+					COLON: JSON.stringify(process.platform !== "win32"),
 					CSS: JSON.stringify(Boolean(loader.css)),
 					WORKER: JSON.stringify(Boolean(loader.worker))
 				})

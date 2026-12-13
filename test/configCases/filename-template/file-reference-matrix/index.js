@@ -11,9 +11,14 @@ const lazyChunk = (name, load) =>
 lazyChunk("a space and a percent sign", () =>
 	import(/* webpackChunkName: "a b%41" */ "./value")
 );
-lazyChunk("a quote, a non-ASCII letter and a colon", () =>
-	import(/* webpackChunkName: "it's ü:x" */ "./value?quote")
+lazyChunk("a quote and a non-ASCII letter", () =>
+	import(/* webpackChunkName: "it's ü" */ "./value?quote")
 );
+if (COLON) {
+	lazyChunk("a colon", () =>
+		import(/* webpackChunkName: "it:x" */ "./value?colon")
+	);
+}
 lazyChunk("a query and a fragment delimiter", () =>
 	import(/* webpackChunkName: "q?x#y" */ "./value?delimiters")
 );
