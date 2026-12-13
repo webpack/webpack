@@ -14,7 +14,7 @@ Touching `schemas/**`, `lib/config/**` or anything `yarn fix:special` generates 
 
 **A generated file is stale as soon as any JSDoc it copies changes — prose included.** `types.d.ts` carries the comment above `process()`, not just its signature; a reworded comment, or a signature edited without its doc paragraph, fails `lint` with the same `types.d.ts need to be updated` a missing member gives. After splicing your hunks, diff your file against the generator's whole output for that symbol's **region**, not just the lines you meant to change.
 
-`yarn lint` runs `lint:agents` and `lint:special` in sequence and the rest in parallel, so `lint:special` tripping on sandbox drift hides every later stage. If it reports declarations "need to be updated" that `main` reports too, run the rest by hand: `lint:agents`, `lint:code`, `lint:class-names`, `lint:module-loading`, `lint:type-casts`, `lint:types`, `lint:types-test`, `lint:types-benchmark`, `lint:types-module-test`, `lint:types-hot`, `fmt:check`, `lint:spellcheck`. `lint:types-test` catches `tsc` errors in `test/`; skipping it is how a red `lint` survives "lint passed locally".
+`yarn lint` runs `lint:agents` first and every other stage in parallel, so `lint:special` tripping on sandbox drift (declarations "need to be updated" that `main` reports too) hides no other stage: read each stage's own result. `lint:types-test` catches `tsc` errors in `test/`; skipping it is how a red `lint` survives "lint passed locally".
 
 ## Long runs
 
@@ -51,7 +51,7 @@ When the only proof a change works is a check that takes longer than a few minut
 - **The same goes for other large reports** (benchmark comparisons, coverage, bot review bodies): save or filter them before reading.
 - **GitHub and CodSpeed tool results count too**: list check runs or pull requests with `gh api … --jq` into a file (failing checks only) or pass `minimal_output: true`, save CodSpeed comparisons to a file, and never call `list_triggers` (one call returns about 30k characters).
 
-Traps: a step is not a job — `Run yarn lint` sits inside the `lint` job, and a step's id fetches the wrong log, so select the object with a `steps` array. And `yarn lint` stops at its first failing stage, so a CI failure in `lint:code` says nothing about later stages — just as a local `lint:special` complaint `main` also makes says nothing about CI.
+Traps: a step is not a job — `Run yarn lint` sits inside the `lint` job, and a step's id fetches the wrong log, so select the object with a `steps` array. And `yarn lint` stops when `lint:agents` fails, before any other stage runs — and a local `lint:special` complaint `main` also makes says nothing about CI.
 
 ## A failure with no error
 
