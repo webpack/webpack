@@ -14,6 +14,6 @@ module.exports = {
 		filename: "[name].mjs",
 		chunkFilename: "[name].chunk.mjs",
 		hotUpdateChunkFilename: "hot%41 d/[id].[fullhash].hot-update.mjs?v=1",
-		hotUpdateMainFilename: "hot%41 d/[runtime].[fullhash].hot-update.json#m"
+		hotUpdateMainFilename: "hot%41 d/[runtime].[fullhash].hot-update.json.mjs#m"
 	}
 };

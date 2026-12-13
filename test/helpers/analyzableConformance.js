@@ -188,11 +188,15 @@ const placeOf = (specifier, fromDirectory) => {
 const assetNamed = (place, assets) => {
 	/** @type {string | undefined} */
 	let best;
+	let bestLength = -1;
 	for (const asset of assets) {
 		// the file the emit writes, which folds `//` and a leading `/` as a URL does
 		const file = getAssetFile(asset) || asset;
 		if (place !== file && !place.endsWith(`/${file}`)) continue;
-		if (best === undefined || asset.length > best.length) best = asset;
+		if (file.length > bestLength) {
+			best = asset;
+			bestLength = file.length;
+		}
 	}
 	return best;
 };
