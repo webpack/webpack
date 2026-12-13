@@ -641,9 +641,17 @@ class TestRunner {
 				),
 				importScripts: (/** @type {string} */ url) => {
 					// a relative url resolves against the worker's location, as in a browser
-					const { href } = new URL(url, "https://test.cases/path/index.js");
-					expect(href).toMatch(/^https:\/\/test\.cases\/path\//);
-					this.require(this.outputDirectory, urlToRelativePath(href));
+					const { origin, pathname, search, hash } = new URL(
+						url,
+						"https://test.cases/path/index.js"
+					);
+					expect(origin).toBe("https://test.cases");
+					// a chunk may sit above the output directory (`allowOutside`)
+					const file = path.posix.relative("/path", pathname);
+					this.require(
+						this.outputDirectory,
+						urlToRelativePath(`${file}${search}${hash}`)
+					);
 				},
 				module: mod,
 				exports: mod.exports,
