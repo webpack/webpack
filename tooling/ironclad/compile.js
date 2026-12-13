@@ -1681,7 +1681,7 @@ const compile = async (
 		/** @type {Map<string, string>} */
 		const filePrefixes = new Map();
 		// Each program file's prefix and module-level constants, by path, for the files importing them.
-		/** @type {Map<string, { prefix: string, globals: Map<string, string>, values: Map<string, number | bigint>, texts: Map<string, string>, enums: Set<string>, unreadable: Map<string, string> }>} */
+		/** @type {Map<string, { prefix: string, globals: Map<string, string>, values: Map<string, number | bigint>, texts: Map<string, string>, enums: Set<string>, unreadable: Map<string, string>, mutable: Set<string> }>} */
 		const fileGlobals = new Map();
 
 		/**
@@ -2108,6 +2108,8 @@ const compile = async (
 					}
 					const why = theirs.unreadable.get(origin.name);
 					if (why !== undefined) unreadable.set(local, why);
+					// A `@mut` static stays one under the name this file gives it.
+					if (theirs.mutable.has(origin.name)) mutableStatics.add(local);
 					if (theirs.enums.has(origin.name)) enums.add(local);
 				}
 			};
@@ -2971,8 +2973,8 @@ const compile = async (
 			const staticReturnersByFile = new WeakMap();
 
 			/**
-			 * A function whose every `return` gives a static's field, `S.place`, or what
-			 * such a function returns, lends it back as Rust's `&'static mut T`.
+			 * A function whose every `return` gives a static or its field, `S.place`, or
+			 * what such a function returns, lends it back as Rust's `&'static mut T`.
 			 * @param {JavascriptPath} site the path
 			 * @param {Map<string, number>} functions every function the file declares
 			 * @returns {Set<string>} the names of those that do
@@ -3054,7 +3056,7 @@ const compile = async (
 				 * @param {number} node a returned value
 				 * @param {Set<string>} aliases the function's names for statics
 				 * @param {Set<string>} shadowed the function's other names
-				 * @returns {boolean} whether it is a static's field, or what a function found returns
+				 * @returns {boolean} whether it is a static, a static's field, or what a function found returns
 				 */
 				const isStaticField = (node, aliases, shadowed) => {
 					// `null` is Rust's `None` of an `Option<&'static mut T>`.
@@ -3063,6 +3065,15 @@ const compile = async (
 						site.value(node) === null
 					) {
 						return true;
+					}
+					// The static itself, `return S`, owned by the module.
+					if (site.type(node) === NodeType.Identifier) {
+						const name = site.name(node);
+						const type = globals.get(name);
+						return (
+							!shadowed.has(name) &&
+							(aliases.has(name) || (type !== undefined && isOwned(type)))
+						);
 					}
 					if (site.type(node) === NodeType.CallExpression) {
 						const callee = site.field(0, Field.callee, node);
@@ -13861,7 +13872,8 @@ const compile = async (
 				values: globalValues,
 				texts: textValues,
 				enums,
-				unreadable
+				unreadable,
+				mutable: mutableStatics
 			});
 			return exports;
 		};
@@ -14354,7 +14366,12 @@ const instantiate = (compiled) => {
 				break;
 		}
 		const pointer = memory.readInt32LE(at);
-		if (pointer === 0) return undefined;
+		// Nothing reads as the declared one: `null` for a `T | null`.
+		if (pointer === 0) {
+			return /\|\s*null\b/.test(type) && !/\bundefined\b/.test(type)
+				? null
+				: undefined;
+		}
 		if (named === "string") return read(pointer);
 		const View = VIEWS[named];
 		if (View !== undefined) {
