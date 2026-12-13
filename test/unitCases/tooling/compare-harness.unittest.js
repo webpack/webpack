@@ -250,6 +250,30 @@ describe("compare-tools-harness", () => {
 		expect(ordered[0]).toBe(adapters[3]);
 	});
 
+	it("puts webpack first, then its variants, while keeping other tools in their original order", () => {
+		const base = TOOLS[0];
+		const adapters = [
+			{ ...base, name: "other first", stage: "parse" },
+			{ ...base, name: "webpack printer", stage: "print:minify" },
+			{ ...base, name: "other second", stage: "minify" },
+			{ ...base, name: "webpack+target", stage: "minify" },
+			{ ...base, name: "webpack", stage: "minify" },
+			{ ...base, name: "webpack (GFM)", stage: "parse" },
+			{ ...base, name: "webpack", stage: "parse" }
+		];
+		expect(
+			comparisonTools(adapters).map(({ name, stage }) => [name, stage])
+		).toEqual([
+			["webpack", "parse"],
+			["webpack", "minify"],
+			["webpack printer", "print:minify"],
+			["webpack+target", "minify"],
+			["webpack (GFM)", "parse"],
+			["other first", "parse"],
+			["other second", "minify"]
+		]);
+	});
+
 	it("labels parser, copy, beautify, minify and combined rows with consistent columns", async () => {
 		const base = { wall: 2, cpu: 3, peak: 4096, second: undefined };
 		const tool = {
@@ -266,8 +290,8 @@ describe("compare-tools-harness", () => {
 		expect(columns).toEqual([
 			"example",
 			"Parse",
-			"2",
-			"3",
+			"2.00",
+			"3.00",
 			"4",
 			"-",
 			"-",
@@ -285,7 +309,7 @@ describe("compare-tools-harness", () => {
 					? `Print ${stage.slice(6)}`
 					: `Parse + print ${stage}`
 			);
-			expect(fields.slice(2, 5)).toEqual(["2", "3", "4"]);
+			expect(fields.slice(2, 5)).toEqual(["2.00", "3.00", "4"]);
 			expect(fields[5]).toMatch(/KB \/ .*KB \/ .*KB \/ .*KB/);
 			expect(row.lastIndexOf("-\n")).toBe(parser.indexOf("reference"));
 		}
@@ -943,10 +967,27 @@ describe("compare-tools-harness", () => {
 	});
 
 	describe("formatCost", () => {
+		it.each(
+			/** @type {[number, number, string, string][]} */ ([
+				[0.1234, 0.5678, "0.123", "0.568"],
+				[0.0004, 0, "<0.001", "<res"],
+				[1234.5, 2456.7, "1235", "2457"]
+			])
+		)(
+			"keeps small measurements visible (%s ms, %s ms)",
+			(wall, cpu, shownWall, shownCpu) => {
+				expect(formatCost({ wall, cpu, peak: 4096 })).toEqual({
+					wall: shownWall,
+					cpu: shownCpu,
+					peak: "4 MB"
+				});
+			}
+		);
+
 		it("rounds the three cells", () => {
 			expect(formatCost({ wall: 12.4, cpu: 30.6, peak: 71024 })).toEqual({
-				wall: "12",
-				cpu: "31",
+				wall: "12.40",
+				cpu: "30.60",
 				peak: "69 MB"
 			});
 		});
@@ -955,7 +996,7 @@ describe("compare-tools-harness", () => {
 		// worker cannot see them, so neither is reported as a number.
 		it("withholds cpu and peak from a tool that works out of process", () => {
 			expect(formatCost({ wall: 22.2, cpu: 1.6, peak: 71024 }, true)).toEqual({
-				wall: "22",
+				wall: "22.20",
 				cpu: "-",
 				peak: "-"
 			});

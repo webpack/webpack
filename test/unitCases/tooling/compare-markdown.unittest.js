@@ -22,6 +22,8 @@ const { SourceProcessor } = require("../../../lib/markdown/syntax");
 const { toMdast, mdastEqual } = require("../../helpers/markdownMdast");
 const { fixture } = require("../../helpers/fixture");
 
+/** @import { Measurement } from "../../../tooling/compare-tools-harness" */
+
 /**
  * Run the Node benchmark worker with an isolated package loader.
  * @param {"setup" | "missing" | "fallback"} mode isolated dependency condition
@@ -71,7 +73,9 @@ describe("the Markdown tool comparison", () => {
 
 	it("rejects a root dependency substituted for the missing corpus package", () => {
 		expect(
-			JSON.parse(isolatedWorker("fallback", "prettier (GFM)", "beautify"))
+			/** @type {Measurement} */ (
+				JSON.parse(isolatedWorker("fallback", "prettier (GFM)", "beautify"))
+			)
 		).toHaveProperty(
 			"error",
 			expect.stringContaining("not installed in the Markdown corpus")
@@ -89,7 +93,11 @@ describe("the Markdown tool comparison", () => {
 		["ironmark block AST (CommonMark)", "print:beautify"],
 		["ironmark block AST (CommonMark)", "beautify"]
 	])("reports a missing %s loader as a %s row error", (tool, stage) => {
-		expect(JSON.parse(isolatedWorker("missing", tool, stage))).toHaveProperty(
+		expect(
+			/** @type {Measurement} */ (
+				JSON.parse(isolatedWorker("missing", tool, stage))
+			)
+		).toHaveProperty(
 			"error",
 			expect.stringContaining("missing pinned package")
 		);

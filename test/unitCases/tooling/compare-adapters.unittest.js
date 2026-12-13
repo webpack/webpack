@@ -6,7 +6,7 @@ const { fixture } = require("../../helpers/fixture");
 /** @typedef {"css" | "html" | "js" | "xml"} Language */
 /** @typedef {"script" | "module"} Goal */
 /** @typedef {{ sourceType: Goal, ecmaVersion?: "latest" }} ParseOptions */
-/** @typedef {{ source: string, toString: jest.Mock<string, []>, pretty: jest.Mock<string, []> }} StandInTree */
+/** @typedef {{ source: string, toString: jest.Mock<string, [], void>, pretty: jest.Mock<string, [], void> }} StandInTree */
 /** @typedef {(tree: StandInTree) => string} Serializer */
 /** @typedef {{ language: Language, name: string, goal: Goal, wrapped: boolean }} AdapterCase */
 
@@ -15,6 +15,7 @@ let lastTree;
 /** @type {boolean} */
 let wrappedExports = true;
 
+/** @type {jest.Mock<StandInTree, [source: string, options?: ParseOptions | "text/xml"], void>} */
 const read = jest.fn(
 	/**
 	 * @param {string} source parsed input
@@ -30,6 +31,7 @@ const read = jest.fn(
 		return lastTree;
 	}
 );
+/** @type {jest.Mock<string, [tree: StandInTree, stringify?: Serializer], void>} */
 const write = jest.fn(
 	/**
 	 * @param {StandInTree} tree prepared tree
@@ -38,9 +40,11 @@ const write = jest.fn(
 	 */
 	(tree, _stringify) => tree.source
 );
+/** @type {jest.Mock<{ code: string }, [StandInTree], void>} */
 const generate = jest.fn((/** @type {StandInTree} */ tree) => ({
 	code: write(tree)
 }));
+/** @type {jest.Mock<StandInTree, [string, string, number, boolean, number], void>} */
 const createSourceFile = jest.fn(
 	/**
 	 * @param {string} _file source filename
@@ -52,6 +56,7 @@ const createSourceFile = jest.fn(
 	 */
 	(_file, source, _target, _parents, _kind) => read(source)
 );
+/** @type {jest.Mock<{ printFile: typeof write }, [{ removeComments: boolean }], void>} */
 const createPrinter = jest.fn(
 	(/** @type {{ removeComments: boolean }} */ _options) => ({
 		printFile: write
@@ -121,6 +126,7 @@ const mockLoad = (name) => {
 		return { default: generate };
 	return PACKAGES[name];
 };
+/** @type {jest.Mock<Promise<void>, [Tool[]], void>} */
 const mockMeasure = jest.fn((/** @type {Tool[]} */ _tools) =>
 	Promise.resolve()
 );

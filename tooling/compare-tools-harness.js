@@ -99,7 +99,16 @@ const comparisonTools = (tools) => {
 	}
 	/** @type {Tool[]} */
 	const ordered = [];
-	for (const operations of groups.values()) {
+	const toolGroups = [...groups];
+	toolGroups.sort(([first], [second]) => {
+		if (first === "webpack" || second === "webpack") {
+			return Number(second === "webpack") - Number(first === "webpack");
+		}
+		return (
+			Number(second.startsWith("webpack")) - Number(first.startsWith("webpack"))
+		);
+	});
+	for (const [, operations] of toolGroups) {
 		for (const stage of STAGES) {
 			const tool = operations.get(stage);
 			if (tool !== undefined) ordered.push(tool);
@@ -602,6 +611,16 @@ const measure = async (tools) => {
 };
 
 /**
+ * @param {number} value measured milliseconds
+ * @returns {string} a duration without rounding a small measurement to zero
+ */
+const formatMilliseconds = (value) => {
+	if (value === 0) return "<res";
+	if (value < 0.001) return "<0.001";
+	return value.toFixed(value < 1 ? 3 : value < 100 ? 2 : 0);
+};
+
+/**
  * The three cost cells, as text. A tool that works in a service process of its
  * own spends its cpu and its memory there, where nothing here can see them.
  * @param {{ wall: number, cpu: number, peak: number }} result one measurement
@@ -609,8 +628,8 @@ const measure = async (tools) => {
  * @returns {{ wall: string, cpu: string, peak: string }} the cells
  */
 const formatCost = (result, external) => ({
-	wall: result.wall.toFixed(0),
-	cpu: external ? "-" : result.cpu.toFixed(0),
+	wall: formatMilliseconds(result.wall),
+	cpu: external ? "-" : formatMilliseconds(result.cpu),
 	peak: external ? "-" : `${(result.peak / 1024).toFixed(0)} MB`
 });
 

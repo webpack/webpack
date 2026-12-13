@@ -4,7 +4,7 @@
 
 ## Shared output for every language
 
-CSS, HTML, JavaScript, XML and Markdown print one table per input, grouped by tool. Every row names its operation explicitly and uses the same columns:
+CSS, HTML, JavaScript, XML and Markdown print one table per input, grouped by tool. Webpack appears first, followed by its variants; other tools retain their registry order. Every row names its operation explicitly and uses the same columns:
 
 | Tool | Operation | Wall ms | CPU ms | Peak MB | Raw / gzip / brotli / zstd | 2nd | Checks |
 | ---- | --------- | ------: | -----: | ------: | -------------------------- | --- | ------ |
@@ -28,6 +28,8 @@ Parser rows use `-` for sizes and second-pass changes. Failed rows keep the same
 A printer-only sample receives a fresh AST before every warm-up and measured call. Parsing, tree preparation and disposal sit outside its wall/CPU timer. This supports printers that consume or mutate their trees. The worker's peak RSS includes loading and preparation; it is process memory, not isolated printer memory. A source-only formatter or minifier appears only in a combined table. Printer libraries such as astring receive an AST from the parser named in their row. The second-pass check always reparses the printed bytes through the combined adapter.
 
 Every row reports best-of-three wall/CPU measurements after bounded warm-up. `PROFILE=1` samples an additional warmed call after preparing its input, so printer profiles exclude parsing too. `STAGE=parse`, `STAGE=print`, and `STAGE=parse+print` select the three operations; `STAGE=copy`, `STAGE=beautify` or `STAGE=minify` selects both printing operations for that mode. `STAGE=print:copy` selects only source-preserving printing, and `STAGE=print:beautify` selects only the readable printer. Combined worker stages are `copy`, `beautify`, and `minify`; the existing `beautify` and `minify` names stay compatible.
+
+Times below 1 ms show three decimal places; times below 100 ms show two. A positive duration below 0.001 ms appears as `<0.001`. A counter reporting no measurable delta appears as `<res`, rather than a zero-duration claim.
 
 [Captured output for all five languages](./COMPARISON_OUTPUT.md) shows the shared layout.
 
