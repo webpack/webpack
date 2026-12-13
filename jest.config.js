@@ -25,6 +25,7 @@ const config = {
 		"<rootDir>/test/*.basictest.js",
 		"<rootDir>/test/*.longtest.js",
 		"<rootDir>/test/unitCases/**/*.unittest.js",
+		"<rootDir>/test/unitCases/**/*.nodetest.js",
 		"<rootDir>/test/specCases/*.spectest.js"
 	],
 	watchPathIgnorePatterns: [
