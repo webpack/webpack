@@ -583,10 +583,6 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc goes further than webpack on what terser's `class-properties` tests cover",
-		["terser compress: class-properties/same_name_public_private"]
-	],
-	[
 		"oxc goes further than webpack on what terser's `try-catch` tests cover",
 		["terser compress: try-catch/catch_destructuring_with_sequence"]
 	],

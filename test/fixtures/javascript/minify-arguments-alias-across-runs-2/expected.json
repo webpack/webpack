@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var a=5;console.log(a);",
+		"contains": "for(;Reflect.set(e,0,5)&&!1;)return!0;return!1}",
 		"presets": [
 			"default"
 		],
