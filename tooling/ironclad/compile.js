@@ -2160,6 +2160,9 @@ const compile = async (
 			// Why each module-level constant was refused, raised only where it is read.
 			/** @type {Map<string, string>} */
 			const unreadable = new Map();
+			// Each module-level constant that is `null`, so a `let` it starts reads as absent.
+			/** @type {Set<string>} */
+			const nullConstants = new Set();
 			// Each constant another program file declares, by its name here: its global there.
 			/** @type {Map<string, string>} */
 			const foreignGlobals = new Map();
@@ -2355,6 +2358,13 @@ const compile = async (
 						site.type(id) === NodeType.Identifier
 							? facts.types.get(rangeKey(site, id))
 							: undefined;
+					if (
+						site.type(id) === NodeType.Identifier &&
+						site.type(init) === NodeType.Literal &&
+						site.value(init) === null
+					) {
+						nullConstants.add(site.name(id));
+					}
 					// An object of a dictionary or record type is a table, built once at start.
 					if (
 						site.type(init) === NodeType.ObjectExpression &&
@@ -2586,7 +2596,9 @@ const compile = async (
 						isOwned(type) &&
 						(init === 0 ||
 							(site.type(init) === NodeType.Literal &&
-								site.value(init) === null))
+								site.value(init) === null) ||
+							(site.type(init) === NodeType.Identifier &&
+								nullConstants.has(site.name(init))))
 					) {
 						globals.set(name, type);
 						mutableGlobals.add(prefix + name);
@@ -8194,8 +8206,9 @@ const compile = async (
 				 */
 				const isUndefined = (node) =>
 					(site.type(node) === NodeType.Identifier &&
-						site.name(node) === "undefined" &&
-						!lookupLocal("undefined")) ||
+						(site.name(node) === "undefined" ||
+							nullConstants.has(site.name(node))) &&
+						!lookupLocal(site.name(node))) ||
 					(site.type(node) === NodeType.Literal && site.value(node) === null);
 
 				/**

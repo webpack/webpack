@@ -2836,15 +2836,18 @@ const checkNumbers = (code, filename, facts) => {
 						// Or a cast of its value, `/** @type {T} */ (Object.freeze({…}))`.
 						const opened =
 							init === 0 ? "" : code.slice(0, site.start(init)).trimEnd();
-						const declared =
+						const castTo =
 							written !== null || !opened.endsWith("(")
-								? written
-								: typeIn(
-										types.tagType(
-											docBefore(code, comments, opened.length - 1),
-											"type"
-										)
+								? null
+								: types.tagType(
+										docBefore(code, comments, opened.length - 1),
+										"type"
 									);
+						// `/** @type {never} */ (null)` is `null` that fits any type: read as written.
+						const declared =
+							castTo === null || castTo.trim() === "never"
+								? written
+								: typeIn(castTo);
 						if (init === 0) {
 							constants.set(site.name(id), declared);
 							if (facts) facts.types.set(rangeKey(site, id), declared);

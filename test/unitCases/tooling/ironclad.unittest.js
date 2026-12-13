@@ -2965,6 +2965,17 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on module state starting as a constant `null`, allocated on first use", async () => {
+		// Module state behind a raw pointer stays allocated, as Rust's `static mut` does.
+		expect(
+			(
+				await differences("null-constant-state", [
+					...callsOf("counted", [[1], [1], [7], [1]])
+				])
+			).filter((line) => !line.startsWith("ironclad.liveBlocks"))
+		).toEqual([]);
+	});
+
 	it("matches Node.js on a module's constant error thrown again and again, caught as that constant", async () => {
 		expect(
 			await differences("thrown-constant", [
