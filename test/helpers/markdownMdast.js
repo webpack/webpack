@@ -117,10 +117,9 @@ const plainText = (nodes) =>
  * @returns {boolean} whether a raw flow still needs its closer
  */
 const unclosedHtmlFlow = (value) => {
-	const raw = /^[ \t]*<(script|pre|style|textarea)(?=[\t\r\n >]|$)/i.exec(
-		value
-	);
-	if (raw !== null) return !new RegExp(`</${raw[1]}>`, "i").test(value);
+	if (/^[ \t]*<(?:script|pre|style|textarea)(?=[\t\r\n >]|$)/i.test(value)) {
+		return !/<\/(?:script|pre|style|textarea)>/i.test(value);
+	}
 	let start = 0;
 	while (value.charCodeAt(start) === 32 || value.charCodeAt(start) === 9) {
 		start++;
