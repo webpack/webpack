@@ -35854,7 +35854,7 @@ declare abstract class RuntimeTemplate {
 		 */
 		request?: string;
 	}): string;
-	moduleFactoryFnHeader(__0: {
+	moduleFactoryFnHeader(options: {
 		/**
 		 * the module the body belongs to
 		 */
@@ -35880,6 +35880,37 @@ declare abstract class RuntimeTemplate {
 		 */
 		shorthand?: boolean;
 	}): string;
+
+	/**
+	 * The names the header `moduleFactoryFnHeader` renders binds around the
+	 * body: its parameters, and `arguments` unless it is an arrow function.
+	 */
+	moduleFactoryFnBindings(options: {
+		/**
+		 * the module the body belongs to
+		 */
+		module: Module;
+		/**
+		 * whether the body reads `module`
+		 */
+		needModule: boolean;
+		/**
+		 * whether the body reads `exports`
+		 */
+		needExports: boolean;
+		/**
+		 * whether the body reads `__webpack_require__`
+		 */
+		needRequire: boolean;
+		/**
+		 * whether the body reads `this` as exports
+		 */
+		needThisAsExports: boolean;
+		/**
+		 * render as a method shorthand, without the `function` keyword
+		 */
+		shorthand?: boolean;
+	}): string[];
 
 	/**
 	 * Define es module flag statement.

@@ -138,8 +138,60 @@ module.exports.mapped = [
 	}
 ];
 
+for (const [title, prefix] of [
+	[
+		"getters defining exports",
+		'__webpack_require__.d(e, { "b": () => (b), c: function () { return c; }, });\n'
+	],
+	["a guarded statement", "if(o(c, \"d\")) d(e, {});\n"],
+	["an empty block", "{}\n"],
+	["`import.meta`", "f(import.meta.url, c);\n"],
+	["a function expression", "void (function () {});\n"]
+]) {
+	module.exports.mapped.push({
+		title: `a prefix with ${title}`,
+		original: declared,
+		edits: [],
+		prefix
+	});
+}
+
+for (const [title, text] of [
+	["an arrow's parenthesized body", "f(() => (c))"],
+	["a nested arrow", "f(() => (g(() => (c))))"]
+]) {
+	const at = declared.indexOf("1");
+	module.exports.mapped.push({
+		title: `inserted text with ${title}`,
+		original: declared,
+		edits: [[at, at, text]]
+	});
+}
+
+const pattern = "const { a } = o;\nexport { a };\n";
+const live = "export let a = 1;\n";
+const field = `${imported}export class C {\n\tstatic n = a;\n}\n`;
+
 /** @type {EditCase[]} */
 const refused = [
+	{
+		title: "a declaring keyword cut off its name",
+		original: live,
+		edits: [
+			[0, 10, ""],
+			[11, 11, "b"]
+		]
+	},
+	{
+		title: "a reference put in place of the value a class field's scope opens on",
+		original: field,
+		edits: [[field.lastIndexOf("a;"), field.lastIndexOf("a;"), "R._"]]
+	},
+	{
+		title: "a pattern's shorthand turned into `key: value`",
+		original: pattern,
+		edits: [[pattern.indexOf("a }"), pattern.indexOf("a }"), "a: b"]]
+	},
 	{
 		title: "other text put in place of a shorthand property",
 		original: keyed,
@@ -209,7 +261,7 @@ const refused = [
 		title: "a suffix only a parse reads",
 		original: "b;\n",
 		edits: [],
-		suffix: "{}"
+		suffix: "{ c }"
 	}
 ];
 
@@ -217,7 +269,10 @@ for (const [title, text] of [
 	["a brace", "({ c })"],
 	["an arrow", "(() => c)"],
 	["an arrow's parameter", "(c => c)"],
-	["a keyword", "(function () {})"],
+	["a keyword", "(class {})"],
+	["a function's parameter", "(function (c) { return c; })"],
+	["a statement in an edit", "if(c) d"],
+	["an object after a statement", ";{ a: c }"],
 	["a key", "(c ? c : 1)"],
 	["a division", "(4 / 2)"],
 	["an unclosed string", '"c'],
