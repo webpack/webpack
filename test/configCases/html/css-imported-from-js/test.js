@@ -10,9 +10,7 @@ const readFile = (name) =>
 
 it("should emit a <link rel=stylesheet> for the entry chunk's CSS file, copying CSP/fetch attributes from the originating <script>", () => {
 	const extracted = quoteAttributes(readFile("page.html"));
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(readFile("page.html")).toMatchSnapshot();
-	}
+	expect(readFile("page.html")).toMatchSnapshot();
 
 	// The entry chunk emits both the JS chunk and a sibling `.css` —
 	// both must be referenced from the extracted HTML.

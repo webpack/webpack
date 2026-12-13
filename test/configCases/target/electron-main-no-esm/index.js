@@ -10,9 +10,7 @@ it("should externalize electron built-ins as node-commonjs when ESM is unsupport
 	expect(content).not.toMatch(/from\s*["'`]electron["'`]/);
 	// a minimizer renames the created require and may change the quotes
 	const required = (name) =>
-		process.env.WEBPACK_TEST_MINIMIZE
-			? new RegExp(`\\b[\\w$]+\\(\\s*["'\`]${name}["'\`]\\s*\\)`)
-			: `__WEBPACK_EXTERNAL_createRequire_require("${name}")`;
+		new RegExp(`\\b[\\w$]+\\(\\s*["'\`]${name}["'\`]\\s*\\)`);
 	expect(content).toMatch(required("electron"));
 	expect(content).toMatch(required("app"));
 });

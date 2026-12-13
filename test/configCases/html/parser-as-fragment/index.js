@@ -29,11 +29,5 @@ it("should respect the chosen context element — a `div` context drops the row"
 });
 
 it("should parse as a full document by default, dropping the stray row", () => {
-	// Minified, the stray row goes the way a browser's parse drops it
-	if (process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(document).not.toContain("<td");
-		expect(document).toContain("cell");
-	} else {
-		expect(document).toContain('background="./cell.png"');
-	}
+	expect(document).toContain('background="./cell.png"');
 });

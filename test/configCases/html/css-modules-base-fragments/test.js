@@ -28,10 +28,7 @@ it("should keep rewriting local ID references and CSS fragment URLs under a base
 	expect(html).toContain('aria-labelledby="scoped-target"');
 	expect(html).toContain('fill="url(#scoped-target)"');
 	expect(html).toContain('href="#target" xlink:href="#target"');
-	// The minifier decodes the references, so only an unminified page keeps them
 	expect(html).toContain(
-		process.env.WEBPACK_TEST_MINIMIZE
-			? '<a href="#target">Encoded</a>'
-			: '<a href="&#35;t&#97;rget">Encoded</a>'
+		'<a href="&#35;t&#97;rget">Encoded</a>'
 	);
 });

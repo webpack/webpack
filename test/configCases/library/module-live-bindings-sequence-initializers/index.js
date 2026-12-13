@@ -5,8 +5,7 @@ it("should preserve sequence initializer values and side effects", () => {
 	expect(library.value).toBe(42);
 	expect(library.zero).toBe(0);
 	expect(library.callback()).toBe(42);
-	// A minifier drops the `0,`, so the function takes the binding's name, as terser does.
-	if (!__MINIFIED__) expect(library.callback.name).toBe("");
+	expect(library.callback.name).toBe("");
 	expect(library.read()).toEqual([42, 0, 42]);
 });
 

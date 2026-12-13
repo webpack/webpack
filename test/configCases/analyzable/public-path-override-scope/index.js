@@ -3,10 +3,7 @@ import path from "path";
 
 const read = (name) =>
 	fs.readFileSync(path.join(__STATS__.outputPath, name), "utf8");
-// The minimizer renames the map, so find it by its first `id: () => import(` entry.
-const importMap = process.env.WEBPACK_TEST_MINIMIZE
-	? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
-	: /\bchunkImports = \{/;
+const importMap = /\bchunkImports = \{/;
 
 it("should keep the runtime form in the entry that reassigns the public path", () => {
 	expect(read("overriding.mjs")).not.toMatch(importMap);

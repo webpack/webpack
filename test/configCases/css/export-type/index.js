@@ -10,15 +10,9 @@ import icssText, { button as icssTextButton } from "./icss-text.modules.css";
 import icssStylesheet, { "sheet-button" as icssStylesheetButton } from "./icss-stylesheet.modules.css";
 import fooStylesheet from "./foo.css" with { type: "css" };
 
-// `process` is no global for a web target; the runner's `require` still has it.
-const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
-
 it("should export CSS text as default when exportType is text (css/module)", () => {
 	expect(typeof moduleText).toBe("string");
-	// The snapshot is of unminified output.
-	if (!MINIMIZE) {
-		expect(moduleText).toMatchSnapshot();
-	}
+	expect(moduleText).toMatchSnapshot();
 
 	expect(moduleTextClass).toBeTruthy();
 });
@@ -35,10 +29,7 @@ it("should export CSS text when exportType is text and esModule is false (css/mo
 	// Named export, warn
 	expect(moduleTextNoEsm["no-esm-text"]).toBeTruthy();
 	expect(moduleTextNoEsm.default["no-esm-text"]).toBeTruthy();
-	// The snapshot is of unminified output.
-	if (!MINIMIZE) {
-		expect(moduleTextNoEsm).toMatchSnapshot();
-	}
+	expect(moduleTextNoEsm).toMatchSnapshot();
 });
 
 
@@ -51,10 +42,7 @@ it("should export CSS text when exportType is text and esModule is false (css/au
 it("should handle @import with layer, supports, and media queries", () => {
 	expect(typeof moduleWithImports).toBe("string");
 	expect(typeof parentModuleWithImports).toBe("string");
-	// The snapshot is of unminified output.
-	if (!MINIMIZE) {
-		expect(parentModuleWithImports).toMatchSnapshot();
-	}
+	expect(parentModuleWithImports).toMatchSnapshot();
 });
 
 it("should handle ICSS :import with exportType text", () => {
@@ -74,7 +62,7 @@ it("should handle ICSS :import with exportType css-style-sheet", () => {
 	const buttonRule = rules.find(rule => rule.selectorText && rule.selectorText.includes("sheet-button"));
 	expect(buttonRule).toBeDefined();
 	expect(buttonRule.style["background-color"]).toBe("#007bff");
-	expect(buttonRule.style.color).toBe(MINIMIZE ? "#fff" : "white");
+	expect(buttonRule.style.color).toBe("white");
 	
 	const badgeRule = rules.find(rule => rule.selectorText && rule.selectorText.includes("sheet-badge"));
 	expect(badgeRule).toBeDefined();
@@ -90,7 +78,7 @@ it("should export CSSStyleSheet when exportType is css-style-sheet (css/auto)", 
 	const stylesheetRule = rules.find(rule => rule.selectorText === ".stylesheet-class");
 	expect(stylesheetRule).toBeDefined();
 	expect(stylesheetRule.style.color).toBe("purple");
-	expect(stylesheetRule.style["font-weight"]).toBe(MINIMIZE ? "700" : "bold");
+	expect(stylesheetRule.style["font-weight"]).toBe("bold");
 });
 
 it("should export CSSStyleSheet when exportType is css-style-sheet (css/module)", () => {

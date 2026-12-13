@@ -6,8 +6,6 @@ it("should pass an empty dependency array to define", function() {
 
 	// a minimizer drops the quotes and spaces it can
 	expect(source).toMatch(
-		process.env.WEBPACK_TEST_MINIMIZE
-			? /window(?:\.clientContainer|\[["'`]clientContainer["'`]\])\.define\(\s*\[\]\s*,\s*(?:function\s*)?\(/
-			: /window\['clientContainer'\]\.define\(\[\], (function)?\(/
+		/window(?:\.clientContainer|\[["'`]clientContainer["'`]\])\.define\(\s*\[\]\s*,\s*(?:function\s*)?\(/
 	);
 });

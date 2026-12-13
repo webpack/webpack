@@ -1,7 +1,5 @@
 "use strict";
 
-const webpack = require("../../../../");
-
 /** @import { Configuration } from "../../../../" */
 
 /** @type {Configuration} */
@@ -25,11 +23,6 @@ module.exports = {
 		module: true,
 		publicPath: "auto"
 	},
-	plugins: [
-		new webpack.DefinePlugin({
-			__MINIFIED__: JSON.stringify(Boolean(process.env.WEBPACK_TEST_MINIMIZE))
-		})
-	],
 	experiments: {
 		asyncWebAssembly: true
 	}

@@ -8,7 +8,5 @@ it("legacy-background: should resolve the deprecated `background` attribute on b
 	expect(page).toMatch(/<table background="[0-9a-f]+\.png">/);
 	expect(page).toMatch(/<th background="[0-9a-f]+\.png">/);
 	expect(page).toMatch(/<td background="[0-9a-f]+\.png">/);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

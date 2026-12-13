@@ -9,7 +9,5 @@ it("svg-namespace: should rewrite svg-namespace fill/stroke urls but skip html e
 	// SVG-namespace circle: fill IS rewritten to hashed asset
 	expect(page).not.toContain('fill="url(./icon.svg)" cx');
 	expect(page).toMatch(/fill="url\([a-f0-9]+\.svg\)"/);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

@@ -1,7 +1,5 @@
 "use strict";
 
-const webpack = require("../../../../");
-
 /** @import { Configuration } from "../../../../types.d.ts" */
 
 /** @type {Configuration} */
@@ -23,11 +21,6 @@ module.exports = {
 		concatenateModules: true,
 		usedExports: true
 	},
-	plugins: [
-		new webpack.DefinePlugin({
-			__MINIFIED__: JSON.stringify(Boolean(process.env.WEBPACK_TEST_MINIMIZE))
-		})
-	],
 	externalsType: "module-import",
 	externals: [
 		function externals({ request }, callback) {

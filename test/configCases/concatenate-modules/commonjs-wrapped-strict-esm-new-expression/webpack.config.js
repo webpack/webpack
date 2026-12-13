@@ -24,10 +24,7 @@ module.exports = {
 		(compiler) => {
 			compiler.hooks.compilation.tap(PLUGIN_NAME, (compilation) => {
 				compilation.hooks.afterProcessAssets.tap(PLUGIN_NAME, (assets) => {
-					// the printed code only reads like this unminified
-					if (!process.env.WEBPACK_TEST_MINIMIZE) {
-						expect(assets["bundle0.js"].source()).toMatchSnapshot();
-					}
+					expect(assets["bundle0.js"].source()).toMatchSnapshot();
 				});
 			});
 		}

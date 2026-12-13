@@ -6,8 +6,6 @@ it("should name require", function() {
 
 	// a minimizer drops the quotes and spaces it can
 	expect(source).toMatch(
-		process.env.WEBPACK_TEST_MINIMIZE
-			? /require\(\s*\[[^\]]*\]\s*,\s*(?:function\s*)?\(/
-			: /require\(\[[^\]]*\], (function)?\(/
+		/require\(\s*\[[^\]]*\]\s*,\s*(?:function\s*)?\(/
 	);
 });

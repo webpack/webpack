@@ -10,9 +10,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 
 it("should emit a <script type=application/wasm src> as a bundled wasm asset and rewrite its src", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 	// A `<script type="application/wasm">` is not executable JS, so it is not
 	// bundled as an entry; its `src` is emitted as a hashed wasm asset, like
 	// a wasm module referenced from JS.

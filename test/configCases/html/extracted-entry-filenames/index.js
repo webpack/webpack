@@ -5,11 +5,9 @@ const path = require("path");
 const outputRoot = path.resolve(__dirname, "..");
 
 it("should name a page's script and link entries after their urls", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(
-			fs.readFileSync(path.resolve(outputRoot, "page.html"), "utf-8")
-		).toMatchSnapshot();
-	}
+	expect(
+		fs.readFileSync(path.resolve(outputRoot, "page.html"), "utf-8")
+	).toMatchSnapshot();
 });
 
 it("should keep the directory each filename template asked for", () => {

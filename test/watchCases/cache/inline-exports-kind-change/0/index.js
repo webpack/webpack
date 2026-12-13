@@ -19,8 +19,5 @@ it("should refresh the inlined literal when the exported value changes kind", ()
 	);
 	const expected = EXPECTED[WATCH_STEP];
 	expect(VALUE).toBe(expected.value);
-	// a minimized build strips the comment this reads
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(source).toContain(`(/* inlined export .VALUE */${expected.literal})`);
-	}
+	expect(source).toContain(`(/* inlined export .VALUE */${expected.literal})`);
 });

@@ -8,8 +8,8 @@ const quoteAttributes = require(
 const readHtml = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name)).toString("utf-8");
 
-// Two rules share one url, and the minifier merges them
-const URL_COUNT = process.env.WEBPACK_TEST_MINIMIZE ? 1 : 2;
+// Two rules share one url
+const URL_COUNT = 2;
 
 const scriptTags = (html) => html.match(/<script\b[^>]*>/g) || [];
 const linkTags = (html) => html.match(/<link\b[^>]*>/g) || [];
@@ -147,10 +147,7 @@ it("JS importing HTML module does not leave inline sentinel in the JS chunk", ()
 	const scripts = inlineScripts(html);
 	expect(scripts.length).toBeGreaterThan(0);
 	expect(scripts.join("")).toMatch(/console\.log/);
-	// The minifier drops the module's path comment
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(scripts.join("")).toContain("main-with-html");
-	}
+	expect(scripts.join("")).toContain("main-with-html");
 	expect(html).not.toContain("__WEBPACK_HTML_INLINE__");
 });
 

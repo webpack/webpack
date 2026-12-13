@@ -1,7 +1,5 @@
 "use strict";
 
-const MINIFIED = Boolean(process.env.WEBPACK_TEST_MINIMIZE);
-
 /**
  * Matches the minified form of unminified runtime text: renamed `__webpack_require__`,
  * `module` and `exports`, dropped spaces; a url literal must stay a quoted string.
@@ -19,9 +17,8 @@ const pattern = (text) =>
 
 /**
  * @param {string} text expected unminified text
- * @returns {string} code for a `DefinePlugin` needle: the text, or a regexp when minified
+ * @returns {string} code for a `DefinePlugin` needle: a regexp matching the text minified or not
  */
-const needle = (text) =>
-	MINIFIED ? String(pattern(text)) : JSON.stringify(text);
+const needle = (text) => String(pattern(text));
 
-module.exports = { MINIFIED, needle, pattern };
+module.exports = { needle, pattern };

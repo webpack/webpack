@@ -17,10 +17,9 @@ it("should re-encode character references in remote URLs", () => {
 	// `&amp;copy;` is decoded to `&copy;` when the page is parsed; written back
 	// bare, the browser would read `©`. A decoded `&quot;` would end the value.
 	expect(fragment).toContain('src="https://example.com/q.png?a=1&amp;copy;=2"');
-	// WORKAROUND(minimizer-webpack-plugin): a fragment stays as written; once it
-	// is minified, a value holding `"` is quoted with `'` instead.
-	expect(fragment).toContain(
-		'src="https://example.com/quote.png?q=&quot;x&quot;"'
+	// A minified fragment quotes a value holding `"` with `'` instead.
+	expect(fragment).toMatch(
+		/src=(?:"https:\/\/example\.com\/quote\.png\?q=&quot;x&quot;"|'https:\/\/example\.com\/quote\.png\?q="x"')/
 	);
 });
 

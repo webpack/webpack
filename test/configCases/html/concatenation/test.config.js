@@ -1,7 +1,6 @@
 "use strict";
 
-const exposeMinimizeFlag = require("../_helpers/exposeMinimizeFlag");
-
 module.exports = {
-	moduleScope: exposeMinimizeFlag
+	// The case snapshots the page webpack generates.
+	unminified: true
 };

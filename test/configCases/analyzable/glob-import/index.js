@@ -18,10 +18,7 @@ it("should bake the import for every glob match", () => {
 		"utf8"
 	);
 
-	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
-	const importMap = process.env.WEBPACK_TEST_MINIMIZE
-		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
-		: /\bchunkImports = \{/;
+	const importMap = /\bchunkImports = \{/;
 	const start = bundle.search(importMap);
 
 	expect(start).not.toBe(-1);

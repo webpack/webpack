@@ -11,9 +11,6 @@ import text from "./statements.text.css";
 import sheet from "./statements.css-style-sheet.css";
 import "./statements.style.css";
 
-// `process` is no global for a web target; the runner's `require` still has it.
-const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
-
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
@@ -23,18 +20,12 @@ const chunkCss = withoutComments(
 );
 
 it("should write a layer statement ahead of the rules its imports bring", () => {
-	// The minifier merges `.own` and `.first` into one rule, and drops the
-	// `@layer b;` the `@layer b` block right after it repeats.
 	expect(chunkCss).toMatch(
-		MINIMIZE
-			? /@layer low,high;@layer high\{\.blue[^}]*\}\}@layer low\{\.red[^}]*\}\}\.first,\.own\{[^}]*\}@layer b\{\.in-b[^}]*\}\}@layer kept;\.between/
-			: /@layer low,\s*high;\s*@layer high\s*\{\s*\.blue[^}]*\}\s*\}\s*@layer low\s*\{\s*\.red[^}]*\}\s*\}\s*\.own/
+		/@layer low,\s*high;\s*@layer high\s*\{\s*\.blue[^}]*\}\s*\}\s*@layer low\s*\{\s*\.red[^}]*\}\s*\}\s*\.own/
 	);
-	if (!MINIMIZE) {
-		expect(chunkCss).toMatch(
-			/\.first[^}]*\}\s*@layer b;\s*@layer b\s*\{\s*\.in-b[^}]*\}\s*\}\s*@layer kept;\s*\.between/
-		);
-	}
+	expect(chunkCss).toMatch(
+		/\.first[^}]*\}\s*@layer b;\s*@layer b\s*\{\s*\.in-b[^}]*\}\s*\}\s*@layer kept;\s*\.between/
+	);
 });
 
 it("should keep a layer statement naming a CSS Modules value where it is written", () => {
@@ -44,12 +35,7 @@ it("should keep a layer statement naming a CSS Modules value where it is written
 });
 
 it("should keep a layer statement with escaped names in its layer", () => {
-	// The minifier merges the two `@layer esc` blocks.
-	expect(chunkCss).toMatch(
-		MINIMIZE
-			? /@layer esc\{@layer a\\,b;@layer c\{/
-			: /@layer esc\s*\{\s*@layer a\\,b;\s*\}/
-	);
+	expect(chunkCss).toMatch(/@layer esc\s*\{\s*@layer a\\,b;\s*\}/);
 });
 
 it("should keep a remote import whole after a layer statement left open", () => {
@@ -65,11 +51,8 @@ it("should keep a layer statement after the rules written before it", () => {
 });
 
 it("should keep a layer statement inside a media condition ahead of its imports", () => {
-	// The minifier merges the two `@media screen` blocks.
 	expect(chunkCss).toMatch(
-		MINIMIZE
-			? /@media screen\{@layer m;@layer m\{\.in-m/
-			: /@media screen\s*\{\s*@layer m;\s*\}\s*@media screen\s*\{\s*@layer m\s*\{\s*\.in-m/
+		/@media screen\s*\{\s*@layer m;\s*\}\s*@media screen\s*\{\s*@layer m\s*\{\s*\.in-m/
 	);
 });
 
@@ -77,11 +60,8 @@ it("should keep a layer statement with its stylesheet in an anonymous layer, and
 	expect(chunkCss).toMatch(
 		/@layer\s*\{\s*@layer x\s*\{\s*\.in-x[^}]*\}\s*\}\s*\}\s*@layer\s*\{\s*@layer x[;}]/
 	);
-	// The minifier merges the two `@layer outer` blocks.
 	expect(chunkCss).toMatch(
-		MINIMIZE
-			? /@layer outer\{@layer c1,c2;@layer c2\{\.in-c/
-			: /@layer outer\s*\{\s*@layer c1,\s*c2;\s*\}\s*@layer outer\s*\{\s*@layer c2\s*\{\s*\.in-c/
+		/@layer outer\s*\{\s*@layer c1,\s*c2;\s*\}\s*@layer outer\s*\{\s*@layer c2\s*\{\s*\.in-c/
 	);
 });
 

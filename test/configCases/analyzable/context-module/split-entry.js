@@ -16,10 +16,7 @@ it("should write one static import per chunk of the request", () => {
 
 	// Two candidates plus the chunk they share, each named once — the map is keyed
 	// by chunk id, so a shared chunk is not repeated per request.
-	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
-	const importMap = process.env.WEBPACK_TEST_MINIMIZE
-		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
-		: /\bchunkImports = \{/;
+	const importMap = /\bchunkImports = \{/;
 	const start = bundle.search(importMap);
 
 	expect(start).not.toBe(-1);
@@ -28,11 +25,8 @@ it("should write one static import per chunk of the request", () => {
 	expect(region.split("import(")).toHaveLength(4);
 	expect(bundle).toContain(`import("./${__NAME__}-shared.mjs")`);
 	expect(bundle).toContain(`import("./${__NAME__}-split_de_js.mjs")`);
-	// The minimizer mangles runtime names and folds these needles into literals.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(bundle).toContain(
-			`Promise.all(ids[1].map((id) => (${"__webpack_require__"}.e(id))))`
-		);
-		expect(bundle).toContain(`${"__webpack_require__"}.e =`);
-	}
+	expect(bundle).toContain(
+		`Promise.all(ids[1].map((id) => (${"__webpack_require__"}.e(id))))`
+	);
+	expect(bundle).toContain(`${"__webpack_require__"}.e =`);
 });

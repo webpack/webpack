@@ -21,10 +21,7 @@ it("should keep dispatching the other chunk loading handlers", () => {
 		"utf8"
 	);
 
-	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
-	const importMap = process.env.WEBPACK_TEST_MINIMIZE
-		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
-		: /\bchunkImports = \{/;
+	const importMap = /\bchunkImports = \{/;
 	const start = bundle.search(importMap);
 
 	expect(start).not.toBe(-1);
@@ -32,9 +29,6 @@ it("should keep dispatching the other chunk loading handlers", () => {
 
 	expect(region.split("import(")).toHaveLength(3);
 	// The css of the chunk rides on its own handler, which `.e` dispatches too.
-	// The minimizer mangles runtime names and folds these needles into literals.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(bundle).toContain(`${"__webpack_require__"}.f.css =`);
-		expect(bundle).toContain(`Object.keys(${"__webpack_require__"}.f).reduce(`);
-	}
+	expect(bundle).toContain(`${"__webpack_require__"}.f.css =`);
+	expect(bundle).toContain(`Object.keys(${"__webpack_require__"}.f).reduce(`);
 });

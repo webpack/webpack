@@ -1,8 +1,5 @@
 import * as styles from "./style.module.css";
 
-// `process` is no global for a web target; the runner's `require` still has it.
-const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
-
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
@@ -67,8 +64,5 @@ it("should keep a predefined counter style global", () => {
 });
 
 it("should emit the stylesheet", () => {
-	// The snapshot is of unminified output.
-	if (!MINIMIZE) {
-		expect(css()).toMatchSnapshot();
-	}
+	expect(css()).toMatchSnapshot();
 });

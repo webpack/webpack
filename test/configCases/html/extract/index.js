@@ -12,9 +12,7 @@ const readFile = (name) =>
 // basename, so two HTML modules in one chunk do not collide.
 it("should emit page.html with rewritten URLs alongside the JS bundle", () => {
 	const extracted = quoteAttributes(readFile("page.html"));
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(readFile("page.html")).toMatchSnapshot();
-	}
+	expect(readFile("page.html")).toMatchSnapshot();
 	// URLs were rewritten — no original relative paths remain.
 	expect(extracted).not.toContain('src="./entry.js"');
 	expect(extracted).not.toContain('href="./icon.png"');

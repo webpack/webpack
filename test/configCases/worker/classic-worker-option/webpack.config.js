@@ -1,12 +1,9 @@
 "use strict";
 
-const minifiedFlag = require("../_helpers/minifiedFlag");
-
 /** @import { Configuration } from "../../../../" */
 
 /** @type {Configuration} */
 module.exports = {
-	plugins: [minifiedFlag()],
 	target: "web",
 	devtool: false,
 	output: {

@@ -1,7 +1,5 @@
 "use strict";
 
-const minifiedFlag = require("../_helpers/minifiedFlag");
-
 /** @import { Configuration } from "../../../../" */
 
 // A worker's hint fires its `<link>` from chunk startup, naming the same file the
@@ -9,7 +7,6 @@ const minifiedFlag = require("../_helpers/minifiedFlag");
 
 /** @type {Configuration} */
 module.exports = {
-	plugins: [minifiedFlag()],
 	output: { module: true },
 	target: ["web", "node"]
 };

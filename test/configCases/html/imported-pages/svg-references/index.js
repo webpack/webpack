@@ -9,7 +9,5 @@ it("svg-references: should resolve external textPath and mpath references", () =
 	// Fragment-only references stay untouched
 	expect(page).toContain('xlink:href="#local-path"');
 	expect(page).toContain('xlink:href="#local-motion"');
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

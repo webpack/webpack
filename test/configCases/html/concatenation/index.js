@@ -4,7 +4,5 @@ const page = quoteAttributes(pageSource);
 
 it("should concatenate HTML module", () => {
 	expect(Object.keys(__webpack_modules__).length).toBe(1);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

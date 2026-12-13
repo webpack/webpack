@@ -20,10 +20,7 @@ it("should write the hint urls out for a runtime that can be updated", () => {
 	expect(bundle).toMatch(
 		new RegExp(`new URL\\(["'\`]\\./${__NAME__}-a\\.mjs["'\`]`)
 	);
-	// The minimizer renames the map and the runtime, so only unminified names them.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(bundle).toContain("link.href = chunkUrls[chunkId]();");
-		// The hot handler still builds the update's url from the id.
-		expect(bundle).toContain(`${"__webpack_require__"}.hu = `);
-	}
+	expect(bundle).toContain("link.href = chunkUrls[chunkId]();");
+	// The hot handler still builds the update's url from the id.
+	expect(bundle).toContain(`${"__webpack_require__"}.hu = `);
 });

@@ -7,8 +7,6 @@ it("should pass an empty dependency array to define", function() {
 	// Without it, loaders such as Dojo scan the factory text for require("...")
 	// a minimizer drops the quotes and spaces it can
 	expect(source).toMatch(
-		process.env.WEBPACK_TEST_MINIMIZE
-			? /define\(\s*\[\]\s*,\s*(?:function\s*)?\(/
-			: /define\(\[\], (function)?\(/
+		/define\(\s*\[\]\s*,\s*(?:function\s*)?\(/
 	);
 });

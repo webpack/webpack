@@ -44,11 +44,8 @@ it("should not let a <template> id keep a fragment from its decoded target", () 
 });
 
 it("should rewrite url(#id) references", () => {
-	// The minifier quotes a value holding `"` with `'` instead of `&quot;`
 	expect(body).toContain(
-		process.env.WEBPACK_TEST_MINIMIZE
-			? `<circle fill="url(#page_html-style-1-grad)" stroke="red" clip-path="url('#page_html-style-1-clip')" mask="url(#unknown)" filter='URL( "#page_html-style-1-grad" )'>`
-			: `<circle fill="url(#page_html-style-1-grad)" stroke="red" clip-path="url('#page_html-style-1-clip')" mask="url(#unknown)" filter="URL( &quot;#page_html-style-1-grad&quot; )">`
+		`<circle fill="url(#page_html-style-1-grad)" stroke="red" clip-path="url('#page_html-style-1-clip')" mask="url(#unknown)" filter="URL( &quot;#page_html-style-1-grad&quot; )">`
 	);
 	expect(body).toContain('<rect fill="freeze">');
 });
@@ -65,23 +62,15 @@ it("should rewrite the fragment of a link to the page's own file", () => {
 		'<a href="./page.html#page_html-style-2-field">self-2</a>'
 	);
 	expect(body).toContain('<a href="page.html#page_html-style-1-help">self-3</a>');
-	// The minifier drops the quotes, which `quoteAttributes` writes back as `"`
 	expect(body).toContain(
-		process.env.WEBPACK_TEST_MINIMIZE
-			? '<a href="page.html#page_html-style-1-help">self-4</a>'
-			: "<a href='page.html#page_html-style-1-help'>self-4</a>"
+		"<a href='page.html#page_html-style-1-help'>self-4</a>"
 	);
 	// An unquoted value is scoped in place, writing a character reference for
 	// what it cannot hold.
 	expect(raw).toContain("<a href=page.html#page_html-style-1-help>self-5</a>");
-	// The minifier decodes the reference, so the value needs its quotes back
-	if (process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(body).toContain('<a href="page.html#page_html-style-1-a>b">self-14</a>');
-	} else {
-		expect(raw).toContain(
-			"<a href=page.html#page_html-style-1-a&#62;b>self-14</a>"
-		);
-	}
+	expect(raw).toContain(
+		"<a href=page.html#page_html-style-1-a&#62;b>self-14</a>"
+	);
 	// A query, another page, another origin and a root-relative path stay as
 	// written.
 	expect(body).toContain('<a href="page.html?x=1#help">self-6</a>');
@@ -158,19 +147,9 @@ it("should find a fragment page's names again in its context", () => {
 });
 
 it("should generate the pages", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(raw).toMatchSnapshot("page");
-	}
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(read("rescan.html")).toMatchSnapshot("rescan");
-	}
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(read("fragment.html")).toMatchSnapshot("fragment");
-	}
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(read("index.html")).toMatchSnapshot("index");
-	}
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(read("base.html")).toMatchSnapshot("base");
-	}
+	expect(raw).toMatchSnapshot("page");
+	expect(read("rescan.html")).toMatchSnapshot("rescan");
+	expect(read("fragment.html")).toMatchSnapshot("fragment");
+	expect(read("index.html")).toMatchSnapshot("index");
+	expect(read("base.html")).toMatchSnapshot("base");
 });

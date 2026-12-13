@@ -21,9 +21,7 @@ const collectMatches = (str, regex) => {
 
 it("should rewrite script src attributes without changing the type attribute when output.module is off", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 	// Original source paths were rewritten.
 	expect(page).not.toContain('src="./entry.js"');
 	expect(page).not.toContain('src="./other.js"');
@@ -49,18 +47,13 @@ it("should emit classic IIFE-wrapped chunks for <script src>", () => {
 		/<script src="(entry\.js)">/
 	)[1];
 	const classicChunk = readChunk(classicChunkName);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(classicChunk).toMatchSnapshot();
-	}
+	expect(classicChunk).toMatchSnapshot();
 	// Classic format: IIFE bootstrap wraps the runtime + entry module.
 	expect(classicChunk).toMatch(IIFE);
 	// CommonJS source flows through.
 	expect(classicChunk).toMatch(/\bexports\s*=\s*["'`]first entry["'`]/);
-	// The minifier drops comments and rewrites the code
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(classicChunk).toContain("// webpackBootstrap");
-		expect(classicChunk).toContain('module.exports = "first entry";');
-	}
+	expect(classicChunk).toContain("// webpackBootstrap");
+	expect(classicChunk).toContain('module.exports = "first entry";');
 });
 
 it("should emit IIFE-wrapped chunks for <script type=module src> too (still valid as ES modules)", () => {
@@ -75,14 +68,10 @@ it("should emit IIFE-wrapped chunks for <script type=module src> too (still vali
 	const moduleChunkUrl = allChunkUrls.find((url) => /^module-entry\./.test(url));
 	const moduleChunk = moduleChunkUrl && readChunk(moduleChunkUrl);
 	expect(moduleChunk).toBeDefined();
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(moduleChunk).toMatchSnapshot();
-	}
+	expect(moduleChunk).toMatchSnapshot();
 	// Chunk format follows output.module (off here) → IIFE. Minified, the
 	// chunk holds no code, as nothing in it has a side effect.
 	expect(moduleChunk).not.toMatch(/(?:^|[;}])\s*(?:export|import)\b/);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(moduleChunk).toMatch(IIFE);
-		expect(moduleChunk).toContain("// webpackBootstrap");
-	}
+	expect(moduleChunk).toMatch(IIFE);
+	expect(moduleChunk).toContain("// webpackBootstrap");
 });

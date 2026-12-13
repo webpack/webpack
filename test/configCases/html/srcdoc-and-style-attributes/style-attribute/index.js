@@ -4,9 +4,7 @@ const page = quoteAttributes(pageSource);
 
 it("style-attribute: should resolve url() references inside `style` attributes", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 
 	// The CSS declarations themselves pass through unchanged.
 	expect(page).toMatch(/color:\s*red/);
@@ -22,10 +20,7 @@ it("style-attribute: should resolve url() references inside `style` attributes",
 
 	// A `style` attribute with no URL-bearing function is left untouched.
 	expect(page).toMatch(/style="color:\s*blue;?"/);
-	// The minifier still minifies it as a declaration list
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(page).toContain('style="color: blue;"');
-	}
+	expect(page).toContain('style="color: blue;"');
 });
 
 it("style-attribute: should decode character references and re-escape on write-back", () => {
@@ -35,11 +30,8 @@ it("style-attribute: should decode character references and re-escape on write-b
 	// A decoded `"` (from `&quot;`) is re-escaped when the processed CSS is
 	// written back into the attribute (quotes are escaped for any quoting
 	// context), keeping the HTML valid.
-	// The minifier writes `'` as is: only `"` closes the quoted value
 	expect(page).toMatch(
-		process.env.WEBPACK_TEST_MINIMIZE
-			? /style="--quote:\s*'&quot;';[^"]*"/
-			: /style="--quote: &#39;&quot;&#39;;[^"]*"/
+		/style="--quote: &#39;&quot;&#39;;[^"]*"/
 	);
 
 	// The url() pre-filter runs on the decoded value, so `&#117;rl(` is

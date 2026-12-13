@@ -3,7 +3,5 @@ import quoteAttributes from "../_helpers/quoteAttributes";
 const page = quoteAttributes(pageSource);
 
 it("should ignore input tags when fragment context is select", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

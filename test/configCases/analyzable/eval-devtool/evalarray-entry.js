@@ -23,11 +23,8 @@ it("should write the runtime module urls out but not a module's own", () => {
 	);
 
 	// A runtime module is emitted beside the wrappers, so its maps are written out.
-	// The minimizer renames both maps, so only unminified names them.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(bundle).toContain(`${"chunk"}Urls = {`);
-		expect(bundle).toContain(`${"css"}Urls = {`);
-	}
+	expect(bundle).toContain(`${"chunk"}Urls = {`);
+	expect(bundle).toContain(`${"css"}Urls = {`);
 	// A literal `import()` parses inside the wrapper, so chunks are still imported
 	// by name.
 	expect(bundle).toContain(`import("./${__NAME__}-lazy.mjs")`);

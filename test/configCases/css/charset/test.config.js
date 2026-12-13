@@ -1,6 +1,8 @@
 "use strict";
 
 module.exports = {
+	// The case reads the `@charset` and stylesheets webpack generates.
+	unminified: true,
 	setupDocument(document) {
 		const link = document.createElement("link");
 		link.rel = "stylesheet";

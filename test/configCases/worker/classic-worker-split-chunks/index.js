@@ -18,15 +18,13 @@ it("should keep a classic worker's code in its own script", () => {
 	expect(upper("ok")).toBe("OK");
 	const classic = read("classic.mjs");
 	// a minimizer may fold the shared helper's call into its result
-	expect(classic).toMatch(__MINIFIED__ ? /toUpperCase|["'`]OK["'`]/ : /toUpperCase/);
+	expect(classic).toMatch(/toUpperCase|["'`]OK["'`]/);
 	expect(classic).not.toMatch(/^(\/\*{6}\/)?\s*(import|export)\s/m);
 });
 
 it("should still split a module worker's code", () => {
 	// minified, the import statement shares a line with the runtime
 	expect(read("module.mjs")).toMatch(
-		__MINIFIED__
-			? /(?:^|[;}])\s*import\s*[*{\w][^;]*from\s*["'`]/m
-			: /^(\/\*{6}\/)?\s*import\s/m
+		/(?:^|[;}])(?:\/\*{6}\/)?\s*import\s*[*{\w][^;]*from\s*["'`]/m
 	);
 });

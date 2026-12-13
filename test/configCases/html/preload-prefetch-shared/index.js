@@ -6,9 +6,7 @@ const page = quoteAttributes(pageSource);
 
 it("should build a preload/prefetch target that is also used in code and as a real entry", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 
 	// The real `<script src>` entry is rewritten to its chunk URL.
 	expect(page).not.toContain('src="./shared.js"');

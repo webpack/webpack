@@ -10,9 +10,7 @@ const readFile = (name) =>
 
 it("should mix a <link rel=stylesheet> entry with CSS imported from a <script src> entry", () => {
 	const extracted = quoteAttributes(readFile("page.html"));
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(readFile("page.html")).toMatchSnapshot();
-	}
+	expect(readFile("page.html")).toMatchSnapshot();
 
 	// Order in the source HTML is link first, then script. The cascade
 	// must keep that — the linked CSS dominates everything the script-

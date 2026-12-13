@@ -31,9 +31,7 @@ const RUNTIME = "Cannot find module";
 
 it("should bundle multiple classic and module scripts in one HTML", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 	expect(page).not.toContain('src="./classic-a.js"');
 	expect(page).not.toContain('src="./classic-b.js"');
 	expect(page).not.toContain('src="./module-a.js"');
@@ -44,12 +42,8 @@ it("should bundle multiple classic and module scripts in one HTML", () => {
 it("should chain multiple classic <script src> via dependOn", () => {
 	const classicA = chunkContaining("classic-a value");
 	const classicB = chunkContaining("classic-b value");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(classicA).toMatchSnapshot();
-	}
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(classicB).toMatchSnapshot();
-	}
+	expect(classicA).toMatchSnapshot();
+	expect(classicB).toMatchSnapshot();
 	// classic-a is the classic-group leader and owns the runtime.
 	expect(classicA).toContain(RUNTIME);
 	// classic-b consumes the leader's runtime via dependOn.
@@ -61,17 +55,11 @@ it("should chain multiple <script type=module src> via dependOn and share module
 	const moduleB = scriptChunkUrls
 		.map(readChunk)
 		.find((c) => c.includes("module-b sees:"));
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(moduleA).toMatchSnapshot();
-	}
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(moduleB).toMatchSnapshot();
-	}
+	expect(moduleA).toMatchSnapshot();
+	expect(moduleB).toMatchSnapshot();
 	// module-a is the esm-script-group leader and owns the runtime.
 	expect(moduleA).toContain(RUNTIME);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(moduleA).toContain("harmony export");
-	}
+	expect(moduleA).toContain("harmony export");
 	// module-b shares the runtime via dependOn — no own bootstrap.
 	expect(moduleB).not.toContain(RUNTIME);
 	// And module-a's source is NOT duplicated into module-b's chunk — the

@@ -9,7 +9,5 @@ it("meta-twitter-player-stream: should resolve the twitter:player:stream meta co
 	);
 	// A non-asset twitter meta stays untouched.
 	expect(page).toContain('<meta name="twitter:card" content="player">');
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

@@ -19,12 +19,6 @@ it("should emit the analyzable literal form for module output", () => {
 	const marker = `/* asset ${"import"} */`;
 	const baseURI = `${"__webpack_require__"}.b`;
 
-	// a minimizer drops the marker, re-quotes and renames the runtime
-	expect(bundle).toMatch(/new URL\((?:\/\*[^*]*\*\/\s*)*["'`]\.\/file\.png["'`],\s*import\.meta\.url\)/);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(bundle).toContain(
-			`new URL(${marker} "./file.png", import.meta.url)`
-		);
-		expect(bundle).not.toContain(baseURI);
-	}
+	expect(bundle).toContain(`new URL(${marker} "./file.png", import.meta.url)`);
+	expect(bundle).not.toContain(baseURI);
 });

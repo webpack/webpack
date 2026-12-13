@@ -9,6 +9,8 @@ const BOM = "\uFEFF";
 const TOKEN = '"BOM_CSS_TOKEN"';
 
 module.exports = {
+	// The case reads the source maps webpack generates.
+	unminified: true,
 	afterExecute(options) {
 		const dir = options.output.path;
 		const css = fs.readFileSync(path.join(dir, "bundle0.css"), "utf8");
@@ -34,17 +36,6 @@ module.exports = {
 		// The extracted stylesheet lost its BOM, so its map must not count one:
 		// both segments of the first line point at the columns the rule occupies.
 		const consumer = new SourceMapConsumer(map);
-
-		// a minimizer maps a rule as a whole, so there map its start back
-		if (process.env.WEBPACK_TEST_MINIMIZE) {
-			expect(
-				consumer.originalPositionFor({
-					line,
-					column: lines[line - 1].indexOf(".token")
-				})
-			).toMatchObject({ source, line: 1, column: 0 });
-			return;
-		}
 
 		expect(
 			consumer.generatedPositionFor({ source, line: 1, column: 0 })

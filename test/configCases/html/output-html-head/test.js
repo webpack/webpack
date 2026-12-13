@@ -121,27 +121,17 @@ it("authored base-only: base inserted at head start when no charset present", ()
 
 it("special chars: $-patterns in option values are not expanded", () => {
 	const html = quoteAttributes(read("page-special-chars.html"));
-	// The minifier decodes the character references the injector writes
-	if (process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(html).toContain("<title>Save $$$ now & more</title>");
-		expect(html).toContain(
-			'<meta name="description" content="worth $& to $` you">'
-		);
-		expect(html).toContain('<meta name="line-break" content="a\nb">');
-	} else {
-		expect(html).toContain("<title>Save $$$ now &amp; more</title>");
-		expect(html).toContain(
-			'<meta name="description" content="worth $&amp; to $` you">'
-		);
-		expect(html).toContain('<meta name="line-break" content="a&#10;b">');
-	}
+	expect(html).toContain("<title>Save $$$ now &amp; more</title>");
+	expect(html).toContain(
+		'<meta name="description" content="worth $&amp; to $` you">'
+	);
+	expect(html).toContain('<meta name="line-break" content="a&#10;b">');
 });
 
 it("implicit head: tags injected into implicit head, not inside <header>", () => {
 	const html = quoteAttributes(read("page-implicit-head.html"));
-	// The minifier drops the optional `<html>` start tag
 	expect(html).toContain(
-		`${process.env.WEBPACK_TEST_MINIMIZE ? "" : "<html>"}<meta charset="utf-8"><base href="/x/"><title>No Head Doc</title><body>`
+		`<html><meta charset="utf-8"><base href="/x/"><title>No Head Doc</title><body>`
 	);
 	expect(html).toContain('<header class="top">x</header>');
 });
@@ -164,9 +154,7 @@ it("existing metas win: same-name/property option metas are skipped", () => {
 	expect(html).toContain('content="width=device-width"');
 	expect(html.match(/<meta[^>]*description/g)).toHaveLength(1);
 	expect(html).toContain(
-		process.env.WEBPACK_TEST_MINIMIZE
-			? 'content="authored"'
-			: "content='authored'"
+		"content='authored'"
 	);
 	expect(html.match(/<meta[^>]*keywords/g)).toHaveLength(1);
 	expect(html.match(/<meta[^>]*og:title/g)).toHaveLength(1);
@@ -197,9 +185,7 @@ it("doctype without html/head tags: tags injected inside the implicit head", () 
 it("synthetic: newline in title is entity-encoded and builds successfully", () => {
 	const html = quoteAttributes(read("synthetic-newline.html"));
 	expect(html).toContain(
-		process.env.WEBPACK_TEST_MINIMIZE
-			? "<title>Line1\nLine2</title>"
-			: "<title>Line1&#10;Line2</title>"
+		"<title>Line1&#10;Line2</title>"
 	);
 });
 
@@ -208,10 +194,7 @@ it("commented-out tags do not count as existing", () => {
 	expect(html).toContain("<title>Comment Proof</title>");
 	expect(html).toContain('<base href="/real/">');
 	expect(html).toContain('<meta charset="utf-8">');
-	// The minifier drops comments
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(html).toContain("<!-- <title>Fake</title>");
-	}
+	expect(html).toContain("<!-- <title>Fake</title>");
 });
 
 it("template contents are inert, metas after the template still count", () => {

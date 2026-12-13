@@ -10,9 +10,7 @@ const readFile = (name) =>
 
 it("should reference split CSS chunks with <link rel=stylesheet> and the JS chunk with <script>", () => {
 	const extracted = quoteAttributes(readFile("page.html"));
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(readFile("page.html")).toMatchSnapshot();
-	}
+	expect(readFile("page.html")).toMatchSnapshot();
 
 	// One `<script>` tag for the JS entry chunk.
 	const scriptSrcRe = /<script src="([^"]+)">/g;

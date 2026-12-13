@@ -48,8 +48,6 @@ it("should write the hint urls out and drop what built them", () => {
 	expect(bundle.match(bakedUrl(`${__NAME__}-shared.mjs`))).toHaveLength(1);
 	// Nothing hints at it, so it is not in the map.
 	expect(bundle).not.toMatch(bakedUrl(`${__NAME__}-plain.mjs`));
-	// The minimizer renames the map and the runtime, so only unminified names them.
-	if (process.env.WEBPACK_TEST_MINIMIZE) return;
 	expect(bundle).toContain("link.href = chunkUrls[chunkId]();");
 	// Nothing reads the id-keyed lookup or the public path any more, so neither ships.
 	expect(bundle).not.toContain(`${"__webpack_require__"}.u = `);
@@ -57,8 +55,6 @@ it("should write the hint urls out and drop what built them", () => {
 });
 
 it("should write a url out for every id a trigger can hand a handler", () => {
-	// The maps read below are found by the names the minimizer renames.
-	if (process.env.WEBPACK_TEST_MINIMIZE) return;
 	// Built from pieces so this file's own source, inlined into the bundle, is not
 	// what the patterns find.
 	const source = fs

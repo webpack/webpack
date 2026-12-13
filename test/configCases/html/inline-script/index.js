@@ -22,9 +22,7 @@ const scriptChunkUrls = [
 
 it("should bundle inline <script> bodies as entry chunks and rewrite their tags to `<script src>`", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageContent).toMatchSnapshot();
-	}
+	expect(pageContent).toMatchSnapshot();
 
 	// The inline JS bodies that were executable JS are gone from the HTML —
 	// they live in entry chunks now, referenced by `src`.
@@ -70,16 +68,13 @@ it("should bundle the head's inline bodies into one run's chunk", () => {
 	expect(chunks[0]).toContain("<b>hello</b>");
 	expect(chunks[0]).toContain("__inlineModuleSum");
 	expect(chunks[1]).toContain("createTextNode");
-	// The minifier drops comments and unused declarations and rewrites the rest
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(chunks[0]).toContain('console.log("<b>hello</b>")');
-		expect(chunks[0]).toContain('var greeting = "hi"');
-		expect(chunks[0]).toContain("var counter");
-		expect(chunks[0]).toContain('"<div><span>nested</span></div>"');
-		expect(chunks[0]).toContain("return a < b");
-		expect(chunks[1]).toContain("/* second script */");
-		expect(chunks[1]).toContain('document.createTextNode("done")');
-	}
+	expect(chunks[0]).toContain('console.log("<b>hello</b>")');
+	expect(chunks[0]).toContain('var greeting = "hi"');
+	expect(chunks[0]).toContain("var counter");
+	expect(chunks[0]).toContain('"<div><span>nested</span></div>"');
+	expect(chunks[0]).toContain("return a < b");
+	expect(chunks[1]).toContain("/* second script */");
+	expect(chunks[1]).toContain('document.createTextNode("done")');
 });
 
 it("should bundle inline <script type=module> as an ES-module chunk", () => {
@@ -120,8 +115,6 @@ it("should bundle a script typed with a legacy JavaScript MIME essence", () => {
 	const chunk = readChunk(scriptChunkUrls[1]);
 	expect(chunk).toContain("__legacyTyped");
 	expect(chunk).toContain("createTextNode");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(chunk).toContain("/* second script */");
-	}
+	expect(chunk).toContain("/* second script */");
 	expect(pageContent).not.toContain("__legacyTyped");
 });

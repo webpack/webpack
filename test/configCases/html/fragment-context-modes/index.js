@@ -9,16 +9,8 @@ const scriptdata = quoteAttributes(scriptdataSource);
 const plaintext = quoteAttributes(plaintextSource);
 
 it("should parse fragments using RCDATA, RAWTEXT, script-data and plaintext modes", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(rcdataSource).toMatchSnapshot();
-	}
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(rawtextSource).toMatchSnapshot();
-	}
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(scriptdataSource).toMatchSnapshot();
-	}
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(plaintextSource).toMatchSnapshot();
-	}
+	expect(rcdataSource).toMatchSnapshot();
+	expect(rawtextSource).toMatchSnapshot();
+	expect(scriptdataSource).toMatchSnapshot();
+	expect(plaintextSource).toMatchSnapshot();
 });

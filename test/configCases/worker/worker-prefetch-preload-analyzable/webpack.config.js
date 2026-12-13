@@ -7,11 +7,8 @@
 // chunk startup instead of wrapping the href (which would stop the specifier being a
 // literal). `devtool: false` so the analyzable form is actually emitted.
 
-const minifiedFlag = require("../_helpers/minifiedFlag");
-
 /** @type {Configuration} */
 module.exports = {
-	plugins: [minifiedFlag()],
 	mode: "development",
 	target: "web",
 	devtool: false,

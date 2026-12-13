@@ -19,16 +19,11 @@ it("should hand the baked url straight to the loader", () => {
 		"utf8"
 	);
 
-	if (__MINIFIED__) {
-		// The minifier may rename the destructured `readFile` binding.
-		const alias = /readFile:([\w$]+)/.exec(runtime);
-		const name = (alias ? alias[1] : "readFile").replace(/\$/g, "\\$");
-		expect(runtime).toMatch(new RegExp(`[^\\w$.]${name}\\([\\w$]+,`));
-		expect(runtime).not.toMatch(new RegExp(`[^\\w$.]${name}\\(new URL\\(`));
-	} else {
-		expect(runtime).toContain(`readFile(${"wasmModuleUrl"},`);
-		expect(runtime).not.toContain(`readFile(new URL(${"wasmModuleUrl"}`);
-	}
+	// The minifier may rename the destructured `readFile` binding.
+	const alias = /readFile:([\w$]+)/.exec(runtime);
+	const name = (alias ? alias[1] : "readFile").replace(/\$/g, "\\$");
+	expect(runtime).toMatch(new RegExp(`[^\\w$.]${name}\\([\\w$]+,`));
+	expect(runtime).not.toMatch(new RegExp(`[^\\w$.]${name}\\(new URL\\(`));
 });
 
 it("should reference the wasm binary in the expected form", () => {

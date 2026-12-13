@@ -9,7 +9,5 @@ it("should match user-configured sources against adjusted camelCase SVG tag name
 	expect(page).toContain('<foreignObject data-src="image.png">');
 	// Defaults are disabled (no "..."), so <img src> stays untouched
 	expect(page).toContain('<img src="./image.png"');
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

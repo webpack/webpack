@@ -1,9 +1,8 @@
 "use strict";
 
-const exposeMinimizeFlag = require("../_helpers/exposeMinimizeFlag");
-
 module.exports = {
-	moduleScope: exposeMinimizeFlag,
+	// The case reads the error comment webpack writes into the page.
+	unminified: true,
 	findBundle() {
 		return ["./test.js"];
 	}

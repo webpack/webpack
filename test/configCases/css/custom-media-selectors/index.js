@@ -1,9 +1,6 @@
 import "./style.css";
 import * as mod from "./comp.module.css";
 
-// `process` is no global for a web target; the runner's `require` still has it.
-const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
-
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
@@ -40,10 +37,7 @@ it("should resolve each ref in a comma-separated media-query list", () => {
 });
 
 it("should keep a calc() media feature while scanning for refs", () => {
-	// The minifier folds the `calc()`.
-	expect(readBundle()).toContain(
-		squash(MINIMIZE ? "(min-width: 2px)" : "calc(1px + 1px)")
-	);
+	expect(readBundle()).toContain(squash("calc(1px + 1px)"));
 });
 
 it("should inline a media-type @custom-media value", () => {
@@ -88,8 +82,7 @@ it("should leave an undefined custom selector untouched", () => {
 });
 
 it("should not scope the selector list of a @custom-selector in a css module", () => {
-	// The minifier unwraps an `:is()` of one compound selector.
-	expect(readBundle()).toContain(MINIMIZE ? ".button{" : ":is(.button)");
+	expect(readBundle()).toContain(":is(.button)");
 });
 
 it("should scope regular class names in a css module while resolving custom-media", () => {
@@ -145,11 +138,8 @@ it("should keep a value of `and` terms as written inside another `and`", () => {
 it("should read no name in a string or after an escape", () => {
 	const css = readBundle();
 	expect(css).toContain(
-		// The minifier picks the quote that needs no escape.
 		squash(
-			MINIMIZE
-				? ":is([title='a\" :--nested-heading'] .x\\:--nested-heading, :--undefined-name)"
-				: ':is([title="a\\" :--nested-heading"] .x\\:--nested-heading, :--undefined-name)'
+			':is([title="a\\" :--nested-heading"] .x\\:--nested-heading, :--undefined-name)'
 		)
 	);
 	expect(css).toContain(

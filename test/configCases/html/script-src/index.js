@@ -19,9 +19,7 @@ const scriptChunkUrls = [
 
 it("should bundle classic and module <script src> as separate entry chunks and rewrite their src attributes", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 	// Originals replaced
 	expect(page).not.toContain('src="./entry.js"');
 	expect(page).not.toContain('src="./other.js"');
@@ -57,17 +55,12 @@ it("should bundle <script src=data:...> inline JS into chunks", () => {
 it("should bundle classic <script src> through CommonJS resolution", () => {
 	// First script in document order is `./entry.js` (classic, `module.exports = …`).
 	const classicChunk = readChunk(scriptChunkUrls[0]);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(classicChunk).toMatchSnapshot();
-	}
+	expect(classicChunk).toMatchSnapshot();
 	expect(classicChunk).toMatch(/\bexports\s*=\s*["'`]first entry["'`]/);
-	// The minifier renames the runtime's identifiers
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(classicChunk).toContain('module.exports = "first entry";');
-		expect(classicChunk).toMatch(
-			/(?:var|let|const) __webpack_exports__ = __webpack_require__/
-		);
-	}
+	expect(classicChunk).toContain('module.exports = "first entry";');
+	expect(classicChunk).toMatch(
+		/(?:var|let|const) __webpack_exports__ = __webpack_require__/
+	);
 	expect(classicChunk).not.toContain(
 		"__webpack_require__.r(__webpack_exports__)"
 	);
@@ -79,13 +72,9 @@ it("should bundle <script type=module src> through ESM resolution alongside clas
 	const moduleChunkUrl = scriptChunkUrls.find((url) => /^module-entry\./.test(url));
 	const moduleChunk = moduleChunkUrl && readChunk(moduleChunkUrl);
 	expect(moduleChunk).toBeDefined();
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(moduleChunk).toMatchSnapshot();
-	}
+	expect(moduleChunk).toMatchSnapshot();
 	// ESM-parsed: harmony hints, no CommonJS-style module.exports.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(moduleChunk).toContain("unused harmony");
-	}
+	expect(moduleChunk).toContain("unused harmony");
 	expect(moduleChunk).not.toContain("module.exports =");
 	// Chunk format follows `output.module` — no IIFE bootstrap.
 	expect(moduleChunk).not.toContain("// webpackBootstrap");

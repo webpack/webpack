@@ -17,9 +17,5 @@ it("should include only one use strict per module", function() {
 
 	matches.sort();
 
-	expect(matches).toHaveLength(1);
-	// the bootstrap comment that follows only exists unminified
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(matches).toEqual(["/******/ 	var __webpack_modules__ = ({"]);
-	}
+	expect(matches).toEqual(["/******/ 	var __webpack_modules__ = ({"]);
 });

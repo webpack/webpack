@@ -26,9 +26,7 @@ it("should write a run's chunk into the tag a `webpackInline` comment marks", ()
 
 it("should leave an unmarked page fetching its chunk", () => {
 	const html = quoteAttributes(read("plain.html"));
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(read("plain.html")).toMatchSnapshot();
-	}
+	expect(read("plain.html")).toMatchSnapshot();
 	const match = html.match(/<script[^>]*\bsrc="([^"]+)"/);
 	expect(match).not.toBe(null);
 	expect(html).not.toContain("plain-body");

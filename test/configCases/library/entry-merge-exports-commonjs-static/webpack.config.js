@@ -21,9 +21,7 @@ function expectExportNames() {
 			const source = assets["main.js"].source().toString();
 			// `matchAll` is newer than the Node baseline the harness runs on.
 			// a minimizer renames `__webpack_exports__`
-			const regexp = process.env.WEBPACK_TEST_MINIMIZE
-				? /exports\.([\w$]+)\s*=\s*[\w$]+\./g
-				: /exports\.(\w+) = __webpack_exports__\./g;
+			const regexp = /exports\.([\w$]+)\s*=\s*[\w$]+\./g;
 			/** @type {Set<string>} */
 			const assigned = new Set();
 			let match;

@@ -29,7 +29,7 @@ it("should name a mutually importing pair from one place", () => {
 
 	const bundle = read("bundle0");
 	const start = bundle.search(
-		process.env.WEBPACK_TEST_MINIMIZE ? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/ : /\bchunkImports = \{/
+		/\bchunkImports = \{/
 	);
 
 	expect(start).not.toBe(-1);

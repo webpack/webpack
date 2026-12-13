@@ -1,9 +1,8 @@
 "use strict";
 
-const exposeMinimizeFlag = require("../_helpers/exposeMinimizeFlag");
-
 module.exports = {
-	moduleScope: exposeMinimizeFlag,
+	// The case reads the comments its loaders write into the page's styles.
+	unminified: true,
 	findBundle() {
 		return ["./test.js"];
 	}

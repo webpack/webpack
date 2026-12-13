@@ -9,10 +9,7 @@ it("should strip the types of a <script lang=\"ts\"> body with no configuration"
 	const script = fs.readFileSync(path.resolve(__dirname, match[1]), "utf-8");
 	expect(script).toMatch(/window\.inlineTypeScriptAnswer\s*=/);
 	expect(script).not.toContain(": number");
-	// The minifier drops the module comment and folds `answer` to its value
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(script).toContain("data:text/typescript;base64,");
-		expect(script).toContain("window.inlineTypeScriptAnswer = answer");
-		expect(script).toContain("value * 2");
-	}
+	expect(script).toContain("data:text/typescript;base64,");
+	expect(script).toContain("window.inlineTypeScriptAnswer = answer");
+	expect(script).toContain("value * 2");
 });

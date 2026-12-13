@@ -5,7 +5,7 @@
 // followed statically, instead of being assembled by the generic runtime helper.
 
 const webpack = require("../../../../");
-const { MINIFIED, needle, pattern } = require("../_helpers/minifiedNeedle");
+const { needle, pattern } = require("../_helpers/minifiedNeedle");
 
 /** @import { WebpackPluginInstance, Compiler, Configuration } from "../../../../" */
 
@@ -19,7 +19,6 @@ const INSTANTIATE = "__webpack_require__.v(exports, ";
 const expectations = (chunkFile, wasmRef) =>
 	new webpack.DefinePlugin({
 		__WASM_CHUNK__: JSON.stringify(chunkFile),
-		__MINIFIED__: JSON.stringify(MINIFIED),
 		__WASM_REF__: needle(INSTANTIATE + wasmRef)
 	});
 
@@ -34,9 +33,7 @@ const assertChunk = (chunkFile, needle) =>
 	function apply() {
 		this.hooks.compilation.tap("testcase", (compilation) => {
 			compilation.hooks.afterProcessAssets.tap("testcase", (assets) => {
-				expect(String(assets[chunkFile].source())).toMatch(
-					MINIFIED ? pattern(needle) : needle
-				);
+				expect(String(assets[chunkFile].source())).toMatch(pattern(needle));
 			});
 		});
 	};

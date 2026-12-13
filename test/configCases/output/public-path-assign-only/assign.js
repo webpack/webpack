@@ -13,18 +13,11 @@ it("should ship the publicPath runtime module only where something reads it", ()
 		"main.mjs"
 	);
 	const source = fs.readFileSync(file, "utf-8");
-	// a minimizer renames the runtime and drops its comments, so there match
-	// the code of the module that computes an `auto` public path
-	const MINIMIZE = process.env.WEBPACK_TEST_MINIMIZE;
-	const publicPathModule = MINIMIZE
-		? /\.replace\(\/\^blob:/
-		: /webpack\/runtime\/publicPath/;
+	// a minimizer renames the runtime and drops its comments, so match the
+	// code of the module that computes an `auto` public path
+	const publicPathModule = /\.replace\(\/\^blob:/;
 
 	// The assignment itself survives either way.
-	expect(source).toMatch(
-		MINIMIZE
-			? /[\w$]\.p\s*=\s*["'`]\/from-runtime\/["'`]/
-			: /__webpack_require__\.p = "\/from-runtime\/"/
-	);
+	expect(source).toMatch(/[\w$]\.p\s*=\s*["'`]\/from-runtime\/["'`]/);
 	expect(publicPathModule.test(source)).toBe(__READS__);
 });

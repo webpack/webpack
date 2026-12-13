@@ -16,9 +16,6 @@ it("should work", async () => {
 
 	// the copied asset is a `.js` file, so a minimizer reprints it
 	expect(jsFileContent.trim()).toMatch(/^export default\s*(["'`])test\1;?$/);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(jsFileContent.trim()).toBe("export default \"test\";");
-	}
 
 	const cssFile = (await import(/* webpackIgnore: true */ "./file.css", { with: { type: "bytes" } })).default;
 	const cssFileContent = decoder.decode(cssFile);
@@ -26,9 +23,6 @@ it("should work", async () => {
 	expect(cssFileContent.replace(/\s/g, "").replace(/;\}/g, "}")).toBe(
 		"body{color:red}"
 	);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(cssFileContent.trim()).toBe("body { color: red; }");
-	}
 
 	const htmlFile = (await import(/* webpackIgnore: true */ "./file.html", { with: { type: "bytes" } })).default;
 	const htmlFileContent = decoder.decode(htmlFile);

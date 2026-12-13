@@ -23,9 +23,6 @@ it("should give each chunk the path right where it is read from", () => {
 	expect(read("c/on-demand.mjs")).toMatch(
 		/new URL\((?:\/\* asset import \*\/ )?["'`]\.\.\/asset\.txt["'`]/
 	);
-	// The minimizer mangles the runtime name and folds the needle into a literal.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(read("bundle0.mjs")).not.toContain(runtimeForm);
-		expect(read("c/on-demand.mjs")).not.toContain(runtimeForm);
-	}
+	expect(read("bundle0.mjs")).not.toContain(runtimeForm);
+	expect(read("c/on-demand.mjs")).not.toContain(runtimeForm);
 });

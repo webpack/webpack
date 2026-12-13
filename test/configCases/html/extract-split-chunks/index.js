@@ -9,9 +9,7 @@ const readFile = (name) =>
 
 it("should reference both the split-out vendor chunk and the entry chunk", () => {
 	const extracted = quoteAttributes(readFile("page.html"));
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(readFile("page.html")).toMatchSnapshot();
-	}
+	expect(readFile("page.html")).toMatchSnapshot();
 	// Use exec()-in-a-loop instead of String.prototype.matchAll for
 	// compatibility with legacy Node.js.
 	const scriptSrcRe = /<script src="([^"]+)">/g;

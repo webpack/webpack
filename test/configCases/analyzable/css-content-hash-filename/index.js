@@ -18,10 +18,7 @@ it("should bake a specifier that is a file on disk", () => {
 		path.join(__STATS__.outputPath, "main.mjs"),
 		"utf8"
 	);
-	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
-	const importMap = process.env.WEBPACK_TEST_MINIMIZE
-		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
-		: /\bchunkImports = \{/;
+	const importMap = /\bchunkImports = \{/;
 
 	expect(bundle).toMatch(importMap);
 	const specifier = /import\((?:\/\*[^*]*\*\/\s*)?"([^"]+)"\)/.exec(
@@ -37,11 +34,8 @@ it("should bake a specifier that is a file on disk", () => {
 	);
 
 	for (const decoy of DECOYS) {
-		// The minimizer prints the escape back as the character it stands for.
 		expect(bundle).toContain(
-			process.env.WEBPACK_TEST_MINIMIZE
-				? decoy
-				: decoy.replace("@@webpack", "@\\u0040webpack")
+			decoy.replace("@@webpack", "@\\u0040webpack")
 		);
 	}
 });

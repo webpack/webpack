@@ -22,9 +22,7 @@ const scriptUrls = (html) =>
 
 it("should name a chunk after the comment before its tag", () => {
 	const html = quoteAttributes(read("page.html"));
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(read("page.html")).toMatchSnapshot();
-	}
+	expect(read("page.html")).toMatchSnapshot();
 	// The comment wins over `output.html.chunkName`, which would have named
 	// these `<page>-option-<index>`.
 	expect(scriptUrls(html)).toEqual([

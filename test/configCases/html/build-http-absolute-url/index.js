@@ -4,9 +4,7 @@ const page = quoteAttributes(pageSource);
 
 it("should bundle an absolute http(s) URL referenced from HTML when experiments.buildHttp is enabled", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 	// The remote URL is fetched (from the lockfile cache) and rewritten to a
 	// local, hashed asset — like any other asset URL.
 	expect(page).not.toContain("https://raw.githubusercontent.com");

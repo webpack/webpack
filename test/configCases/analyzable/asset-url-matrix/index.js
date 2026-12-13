@@ -9,10 +9,7 @@ const deep = () => import(/* webpackChunkName: "nested/deep" */ "./deep");
 export const own = new URL("./asset.txt", import.meta.url);
 
 const stats = __STATS__.children[__INDEX__];
-// The minimizer drops the marker comment and may requote the specifier.
-const baked = process.env.WEBPACK_TEST_MINIMIZE
-	? /new URL\(["'`]([^"'`]+)["'`],\s*import\.meta\.url\)/
-	: /asset import \*\/ "([^"]+)"/;
+const baked = /asset import \*\/ "([^"]+)"/;
 const read = (...parts) =>
 	fs
 		.readFileSync(path.join(stats.outputPath, ...parts), "utf8")

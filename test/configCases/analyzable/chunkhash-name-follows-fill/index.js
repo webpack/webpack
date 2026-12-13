@@ -15,10 +15,7 @@ it("should bake the name into a chunk its own content names", async () => {
 
 	// Nothing repairs `[chunkhash]` after a fill, so the literal is only sound because
 	// the fold put it into this chunk's hash first.
-	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
-	const importMap = process.env.WEBPACK_TEST_MINIMIZE
-		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
-		: /\bchunkImports = \{/;
+	const importMap = /\bchunkImports = \{/;
 	const start = source.search(importMap);
 
 	expect(start).not.toBe(-1);
@@ -26,8 +23,5 @@ it("should bake the name into a chunk its own content names", async () => {
 	const region = source.slice(start, source.indexOf("}", start));
 
 	expect(region).toContain(`"./${lazy}"`);
-	// The minimizer mangles runtime names and folds these needles into literals.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(source).not.toContain(`${"__webpack_require__"}.u(`);
-	}
+	expect(source).not.toContain(`${"__webpack_require__"}.u(`);
 });

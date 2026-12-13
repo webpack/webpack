@@ -135,11 +135,8 @@ it("should leave a `@keyframes` name, which is not a class", () => {
 });
 
 it("should split a class list on ASCII whitespace only and match an id whole", () => {
-	// The minifier writes the no-break spaces out as characters
 	expect(tagOf("a no-break space is part of a name")).toBe(
-		process.env.WEBPACK_TEST_MINIMIZE
-			? '<p class="local\u00a0x" id="\u00a0anchor">'
-			: '<p class="local&nbsp;x" id="&nbsp;anchor">'
+		'<p class="local&nbsp;x" id="&nbsp;anchor">'
 	);
 });
 
@@ -164,10 +161,8 @@ it("should scope a name only an attribute selector scopes", () => {
 });
 
 it("should generate the page and the linked sheet", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8")).toMatchSnapshot();
-		expect(
-			fs.readFileSync(path.resolve(__dirname, "linked.module.css"), "utf-8")
-		).toMatchSnapshot();
-	}
+	expect(fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8")).toMatchSnapshot();
+	expect(
+		fs.readFileSync(path.resolve(__dirname, "linked.module.css"), "utf-8")
+	).toMatchSnapshot();
 });

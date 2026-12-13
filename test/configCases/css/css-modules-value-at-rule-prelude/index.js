@@ -2,9 +2,6 @@ import * as style from "./style.module.css";
 import "./no-scoping.module.css";
 import "./global.css";
 
-// `process` is no global for a web target; the runner's `require` still has it.
-const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
-
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
@@ -82,12 +79,8 @@ const declarationsOf = (body) =>
 const keyframesCount = (name) =>
 	(css.match(new RegExp(`@keyframes ${name}\\s*\\{`, "g")) || []).length;
 
-// The minimizer spells a color its shortest way.
-const minimized = Boolean(MINIMIZE);
-
 it("should emit the whole stylesheet with every prelude ident replaced once", () => {
-	// The snapshot is of unminified output.
-	if (!minimized) expect(css).toMatchSnapshot();
+	expect(css).toMatchSnapshot();
 });
 
 it("should give @keyframes and its animation references the same @value-derived name", () => {
@@ -240,8 +233,7 @@ it("should resolve a @value standing in for a selector and then localize it", ()
 });
 
 it("should substitute a @value naming a richer selector verbatim", () => {
-	// The minimizer drops this rule: a later one with the same selector overrides it.
-	if (!minimized) expect(css).toMatch(/\.outer \.inner\s*\{\s*color:\s*gray\s*[;}]/);
+	expect(css).toMatch(/\.outer \.inner\s*\{\s*color:\s*gray\s*[;}]/);
 });
 
 it("should resolve then localize an imported @value used as a selector, as a local one", () => {
@@ -251,11 +243,7 @@ it("should resolve then localize an imported @value used as a selector, as a loc
 	expect(style.importedCls).toBe(
 		"value-at-rule-prelude-style_module_css-importedCls"
 	);
-	expect(css).toMatch(
-		minimized
-			? /\.outer \.inner\s*\{\s*color:\s*#fff\s*[;}]/
-			: /\.outer \.inner\s*\{\s*color:\s*white\s*[;}]/
-	);
+	expect(css).toMatch(/\.outer \.inner\s*\{\s*color:\s*white\s*[;}]/);
 });
 
 it("should keep substituting a @value used as a whole @media query", () => {
@@ -283,9 +271,7 @@ it("should substitute a @value prelude name once in global mode", () => {
 	expect(css).toMatch(/@keyframes globalPulse\s*\{/);
 	expect(css).toMatch(/@counter-style globalCounter\s*\{/);
 	expect(css).toMatch(
-		minimized
-			? /\.global-anim\s*\{[^}]*color:\s*#639\s*[;}]/
-			: /\.global-anim\s*\{[^}]*color:\s*rebeccapurple\s*[;}]/
+		/\.global-anim\s*\{[^}]*color:\s*rebeccapurple\s*[;}]/
 	);
 	expect(css).toMatch(
 		/\.global-anim\s*\{[^}]*--animation-name:\s*globalPulse\s*[;}]/

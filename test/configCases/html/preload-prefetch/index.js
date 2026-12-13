@@ -4,9 +4,7 @@ const page = quoteAttributes(pageSource);
 
 it("should rewrite <link rel=preload/prefetch> of a bundled script/style to chunk URLs", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 
 	// `as="script"` preload/prefetch → JS chunk URL, tag otherwise kept.
 	expect(page).not.toContain('href="./preload-script.js"');

@@ -29,11 +29,7 @@ it("should emit assets and workers referenced with import.meta.url and keep bare
 	expect(bundle).toMatch(
 		/new URL\((?:\/\* worker import \*\/ )?["'`]\.\/[^"'`]+\.mjs["'`],\s*import\.meta\.url\)/
 	);
-	expect(bundle).toMatch(
-		process.env.WEBPACK_TEST_MINIMIZE
-			? /=\s*import\.meta\.url\b/
-			: join("const moduleUrl = ", "import.meta", ".url;")
-	);
+	expect(bundle).toMatch(/=\s*import\.meta\.url\b/);
 	expect(bundle).not.toContain(join("file", "://"));
 });
 

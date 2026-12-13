@@ -25,15 +25,10 @@ it("import.meta.env behaves like process.env", async (done) => {
         // ignore
     }
     const fs = await eval("import('fs')");
-    const source = fs.readFileSync(__filename, "utf-8");
-    // every env read through import.meta is replaced; only test names name it
-    const code = source.replace(/\bit\((["'`]).*?\1/g, "");
-    // a local function, so a minimizer can't fold the needle into one literal
-    const join = (...parts) => parts.join(".");
-    expect(code).not.toContain(join("import", "meta", "env"));
-    // the snapshot holds the unminified code
-    if (!process.env.WEBPACK_TEST_MINIMIZE) {
-        expect(source).toMatchSnapshot();
-    }
+    // dotenv also exposes the harness's own `WEBPACK_TEST_*` variables
+    const source = fs
+        .readFileSync(__filename, "utf-8")
+        .replace(/"WEBPACK_TEST_\w+":"[^"]*",/g, "");
+    expect(source).toMatchSnapshot();
     done();
 });

@@ -9,9 +9,7 @@ it("should strip a UTF-8 BOM from the HTML source", () => {
 	expect(page).toMatch(/<!DOCTYPE html>/i);
 	// Offsets are taken after the BOM, so the rewrite lands on the value itself
 	expect(page).toMatch(/<img src="[0-9a-f]+\.svg" alt="after-bom">/);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });
 
 it("should strip a BOM a loader puts in front of the HTML", () => {

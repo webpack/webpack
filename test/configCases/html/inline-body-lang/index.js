@@ -86,8 +86,5 @@ it("should type a <script lang> body as its language's files", () => {
 	expect(scripts).toMatch(/window\.inlineScriptPlain\s*=\s*["'`]plain["'`]/);
 	expect(scripts).toMatch(/window\.inlineScriptJs\s*=\s*["'`]js["'`]/);
 	expect(scripts).toMatch(/window\.inlineScriptInvalid\s*=\s*["'`]invalid["'`]/);
-	// The minifier drops the module comment naming the source
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(scripts).toContain("data:text/x-upper;base64,");
-	}
+	expect(scripts).toContain("data:text/x-upper;base64,");
 });

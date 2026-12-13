@@ -18,10 +18,7 @@ it("should work", () => {
 			idx = found + 37;
 		} else break;
 	}
-	// a minimizer drops the comments along with the unused expressions
-	if (!__non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE) {
-		expect(count).toBe(3);
-	}
+	expect(count).toBe(3);
 	expect(foo).toBe("foo");
 	expect(global.foo).toBe("foo");
 });

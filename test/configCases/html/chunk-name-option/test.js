@@ -22,9 +22,7 @@ const scriptUrls = (html) =>
 
 it("should name every extracted chunk from the template", () => {
 	const html = quoteAttributes(read("page.html"));
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(read("page.html")).toMatchSnapshot();
-	}
+	expect(read("page.html")).toMatchSnapshot();
 
 	// `[page]_[name]_[type]_[index]`: the run's leader, the async tag and the
 	// `src` tag, each at the position its tag holds in the document. Only the
@@ -52,9 +50,7 @@ it("should merge a run under the name its leader claimed", () => {
 
 it("should name a chunk with what the function returned", () => {
 	const html = quoteAttributes(read("fn.html"));
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(read("fn.html")).toMatchSnapshot();
-	}
+	expect(read("fn.html")).toMatchSnapshot();
 
 	// The function is handed the page, the tag's own basename (empty for an
 	// inline body), its position and what it is extracted as.

@@ -17,7 +17,5 @@ it("svg-paint-server-references: should resolve external SVG paint-server and co
 	// Fragment-only references stay untouched
 	expect(page).toMatch(/<linearGradient id="g3" href="#g1"\s*\/>/);
 	expect(page).toContain('fill="url(#g1)"');
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

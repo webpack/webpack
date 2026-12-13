@@ -18,9 +18,6 @@ it("should bake the specifier each depth needs", () => {
 		/["'`]\.\.\/asset\.txt["'`],\s*import\.meta\.url/
 	);
 	// No `__webpack_require__.b` — the runtime form resolves against the base uri.
-	// The minimizer mangles that name, so only the unminified output can show it.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(read("flat.mjs")).not.toContain(`${"__webpack_require__"}.b`);
-		expect(read("nested/deep.mjs")).not.toContain(`${"__webpack_require__"}.b`);
-	}
+	expect(read("flat.mjs")).not.toContain(`${"__webpack_require__"}.b`);
+	expect(read("nested/deep.mjs")).not.toContain(`${"__webpack_require__"}.b`);
 });

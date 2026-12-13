@@ -107,12 +107,10 @@ it("should scope a linked CSS module and leave a linked global sheet", () => {
 });
 
 it("should generate the page and the linked sheets", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(raw).toMatchSnapshot();
-		for (const name of ["card.module.css", "by-rule.css", "global.css"]) {
-			expect(
-				fs.readFileSync(path.resolve(__dirname, name), "utf-8")
-			).toMatchSnapshot(name);
-		}
+	expect(raw).toMatchSnapshot();
+	for (const name of ["card.module.css", "by-rule.css", "global.css"]) {
+		expect(
+			fs.readFileSync(path.resolve(__dirname, name), "utf-8")
+		).toMatchSnapshot(name);
 	}
 });

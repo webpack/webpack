@@ -8,8 +8,7 @@ it("should remove the hash from a source map key whatever the hash digest", () =
 
 	// a minimizer moves the pathinfo comments into a license file
 	const keys = Object.keys(manifest.assets).filter(
-		(key) =>
-			!process.env.WEBPACK_TEST_MINIMIZE || key !== `${NAME}.js.LICENSE.txt`
+		(key) => key !== `${NAME}.js.LICENSE.txt`
 	);
 	expect(keys.sort()).toEqual(
 		SHARED

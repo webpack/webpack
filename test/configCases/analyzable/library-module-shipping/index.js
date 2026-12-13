@@ -23,10 +23,7 @@ if (__ON_DISK__) {
 
 it("should bake a literal chunk specifier into a module library", () => {
 	const source = bundle();
-	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
-	const importMap = process.env.WEBPACK_TEST_MINIMIZE
-		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
-		: /\bchunkImports = \{/;
+	const importMap = /\bchunkImports = \{/;
 
 	expect(source).toMatch(/export\s*\{/);
 	expect(source).toMatch(importMap);
@@ -63,10 +60,7 @@ it("should bake an asset url only where import.meta survives", () => {
 		expect(source).toMatch(
 			/new URL\((?:\/\*[^*]*\*\/\s*)?["'`][^"'`]*asset\.txt["'`]/
 		);
-		// The minimizer mangles the name and folds this needle into a literal.
-		if (!process.env.WEBPACK_TEST_MINIMIZE) {
-			expect(source).not.toContain(baseUri);
-		}
+		expect(source).not.toContain(baseUri);
 	} else {
 		// `import.meta` does not parse inside an eval wrapper, so the url is built
 		// against the base uri the runtime holds instead of being spelled here.

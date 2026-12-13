@@ -16,10 +16,7 @@ it("should refresh a literal reached through a chain of re-exports", () => {
 	const expected = Number(WATCH_STEP) + 1;
 	expect(LEAF).toBe(expected);
 	expect(NAMED).toBe(expected);
-	// a minimized build strips the comment this reads
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		// A renamed re-export still renders under the name the leaf exports
-		expect(source).toContain(`(/* ${MARK} .LEAF */${expected})`);
-		expect(source).not.toContain(`(/* ${MARK} .LEAF */${expected - 1})`);
-	}
+	// A renamed re-export still renders under the name the leaf exports
+	expect(source).toContain(`(/* ${MARK} .LEAF */${expected})`);
+	expect(source).not.toContain(`(/* ${MARK} .LEAF */${expected - 1})`);
 });

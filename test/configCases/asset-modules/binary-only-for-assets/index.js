@@ -7,11 +7,8 @@ it("should apply `module.generator` `binary: false` to an asset", () => {
 	const map = JSON.parse(
 		fs.readFileSync(path.join(__dirname, "asset.css.map"), "utf-8")
 	);
-	// sources only the loader's map names; the minimizer drops unmapped ones
-	expect(map.sources).toContain("webpack:///asset.scss");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(map.sources).toContain("http://example.com/index.js.map");
-	}
+	// a source only the loader's map names
+	expect(map.sources).toContain("http://example.com/index.js.map");
 });
 
 it("should keep the loader's source map of a JavaScript module", () => {

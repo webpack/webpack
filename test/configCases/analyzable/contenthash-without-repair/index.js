@@ -13,10 +13,7 @@ it("should bake the name with no repair pass behind it", async () => {
 	).name;
 	const source = fs.readFileSync(path.join(dir, entry), "utf8");
 
-	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
-	const importMap = process.env.WEBPACK_TEST_MINIMIZE
-		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
-		: /\bchunkImports = \{/;
+	const importMap = /\bchunkImports = \{/;
 	const start = source.search(importMap);
 
 	expect(start).not.toBe(-1);
@@ -24,8 +21,5 @@ it("should bake the name with no repair pass behind it", async () => {
 	const region = source.slice(start, source.indexOf("}", start));
 
 	expect(region).toContain(`"./${lazy}"`);
-	// The minimizer mangles runtime names and folds these needles into literals.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(source).not.toContain(`${"__webpack_require__"}.u(`);
-	}
+	expect(source).not.toContain(`${"__webpack_require__"}.u(`);
 });

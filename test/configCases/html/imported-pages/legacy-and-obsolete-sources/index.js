@@ -18,7 +18,5 @@ it("legacy-and-obsolete-sources: should resolve legacy and obsolete source attri
 	expect(page).toMatch(/<mglyph src="[0-9a-f]+\.png">/);
 	// A <param> without valuetype="ref" is an opaque string, left untouched
 	expect(page).toContain('value="./skip.png"');
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

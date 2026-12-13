@@ -9,9 +9,7 @@ it("should bundle SVG <script xlink:href> and <script href> as entry chunks", ()
 	expect(page).not.toContain("./entry2.js");
 	expect(page).toMatch(/<script xlink:href="entry\.js">/);
 	expect(page).toMatch(/<script href="entry2\.js">/);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });
 
 it("should not inline script content when href is present", () => {

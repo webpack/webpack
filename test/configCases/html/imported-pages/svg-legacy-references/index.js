@@ -15,7 +15,5 @@ it("svg-legacy-references: should resolve references in legacy SVG elements (fon
 	expect(page).toMatch(/<glyphRef xlink:href="[0-9a-f]+\.svg#gr"\s*\/>/);
 	// A fragment-only reference stays untouched.
 	expect(page).toMatch(/<use xlink:href="#local"\s*\/>/);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

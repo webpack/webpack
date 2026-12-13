@@ -4,9 +4,7 @@ const page = quoteAttributes(pageSource);
 
 it("style-tag: should process inline <style> tags through the CSS pipeline", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 
 	// Original CSS selectors still appear in the output (CSS pipeline
 	// passes them through unchanged, only resolving url() references).

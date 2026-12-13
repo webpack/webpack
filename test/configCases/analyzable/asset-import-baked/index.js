@@ -11,8 +11,5 @@ it("should bake the wrapper's url and shed the public-path runtime", () => {
 	expect(source).toMatch(
 		/\.exports\s*=\s*new URL\(["'`]\.\/asset\.txt["'`],\s*import\.meta\.url\)/
 	);
-	// The minimizer mangles the runtime name and folds this needle into a literal.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(source).not.toContain(`${"__webpack_require__"}.p`);
-	}
+	expect(source).not.toContain(`${"__webpack_require__"}.p`);
 });

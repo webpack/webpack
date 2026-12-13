@@ -1,7 +1,5 @@
 "use strict";
 
-const minifiedFlag = require("../_helpers/minifiedFlag");
-
 /** @import { Configuration } from "../../../../" */
 
 // The worker chunk is named by its own content, so its name is reserved and filled
@@ -9,7 +7,6 @@ const minifiedFlag = require("../_helpers/minifiedFlag");
 
 /** @type {Configuration} */
 module.exports = {
-	plugins: [minifiedFlag()],
 	target: "node14",
 	mode: "development",
 	devtool: false,

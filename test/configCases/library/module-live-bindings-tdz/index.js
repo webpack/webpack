@@ -7,13 +7,17 @@ it("should throw where a module uses a binding above its declaration", () => {
 });
 
 it("should keep the binding live once declared", () => {
-	const ShapeBefore = library.Shape;
-	expect([library.count, library.read()]).toEqual([0, 0]);
-	if (KEEPS_NAMES) expect(library.Shape.name).toBe("Shape");
+	expect([library.count, library.read(), library.Shape.name]).toEqual([
+		0,
+		0,
+		"Shape"
+	]);
 	library.bump();
-	expect([library.count, library.read()]).toEqual([1, 1]);
-	expect(library.Shape).not.toBe(ShapeBefore);
-	if (KEEPS_NAMES) expect(library.Shape.name).toBe("Square");
+	expect([library.count, library.read(), library.Shape.name]).toEqual([
+		1,
+		1,
+		"Square"
+	]);
 });
 
 it("should leave another runtime's instance of the module as it is", () => {

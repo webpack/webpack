@@ -4,6 +4,8 @@ const fs = require("fs");
 const path = require("path");
 
 module.exports = {
+	// The case reads the stylesheets webpack generates.
+	unminified: true,
 	findBundle() {
 		return ["basic.js"];
 	},
@@ -11,14 +13,11 @@ module.exports = {
 		// Sort: readdirSync order is filesystem-dependent (differs on Bun).
 		const files = fs
 			.readdirSync(options.output.path)
-			// The minimizer adds a license file beside each asset it extracts comments from.
-			.filter((item) => !/stats/.test(item) && !item.endsWith(".LICENSE.txt"))
+			.filter((item) => !/stats/.test(item))
 			.sort();
 
 		expect(files).toMatchSnapshot();
 
-		// The snapshots are of unminified output.
-		if (process.env.WEBPACK_TEST_MINIMIZE) return;
 		for (const file of files) {
 			if (!/\.css/.test(file)) continue;
 

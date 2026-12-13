@@ -9,9 +9,7 @@ const readFile = (name) =>
 
 it("should load the shared runtime chunk exactly once even when multiple <script src> entries chain via dependOn", () => {
 	const extracted = quoteAttributes(readFile("page.html"));
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(readFile("page.html")).toMatchSnapshot();
-	}
+	expect(readFile("page.html")).toMatchSnapshot();
 	// Three <script src> tags total — runtime + leader entry + dependant
 	// entry. Use exec()-in-a-loop instead of String.prototype.matchAll for
 	// compatibility with legacy Node.js.
@@ -28,9 +26,7 @@ it("should load the shared runtime chunk exactly once even when multiple <script
 	expect(scriptSrcMatches[1]).toMatch(/entry\.js/);
 	expect(scriptSrcMatches[2]).toMatch(/other\.js/);
 	// All referenced chunks were emitted to disk.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(readFile(scriptSrcMatches[0])).toContain("__webpack_require__");
-	}
+	expect(readFile(scriptSrcMatches[0])).toContain("__webpack_require__");
 	expect(readFile(scriptSrcMatches[1])).toMatch(/exports\s*=\s*["'`]entry["'`]/);
 	expect(readFile(scriptSrcMatches[2])).toMatch(/exports\s*=\s*["'`]other["'`]/);
 });

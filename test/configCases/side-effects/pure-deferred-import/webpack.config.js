@@ -13,10 +13,7 @@ const snapshotBundle = (name) => (compiler) => {
 				(/** @type {Record<string, Source>} */ assets) => {
 					// Named: the two compilers run concurrently, so an unnamed snapshot
 					// would key on call order and the two bundles could swap places.
-					// the snapshot holds the unminified code; index.js checks behavior
-					if (!process.env.WEBPACK_TEST_MINIMIZE) {
-						expect(assets[name].source()).toMatchSnapshot(name);
-					}
+					expect(assets[name].source()).toMatchSnapshot(name);
 				}
 			);
 		}

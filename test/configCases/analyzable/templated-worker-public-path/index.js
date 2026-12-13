@@ -13,11 +13,8 @@ it("should bake a worker's own templated public path", () => {
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
 	);
-	// The minimizer drops the marker comment and may requote the specifier.
 	const specifier = bundle.match(
-		process.env.WEBPACK_TEST_MINIMIZE
-			? /new URL\(["'`](https:\/\/cdn\.example\.com\/[^"'`]+)["'`],\s*import\.meta\.url\)/
-			: /\/\* worker import \*\/ "(https:\/\/cdn\.example\.com\/[^"]+)"/
+		/\/\* worker import \*\/ "(https:\/\/cdn\.example\.com\/[^"]+)"/
 	);
 
 	expect(specifier).not.toBe(null);

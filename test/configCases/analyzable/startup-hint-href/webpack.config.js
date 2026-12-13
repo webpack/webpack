@@ -38,11 +38,8 @@ module.exports = {
 				expect(source).toMatch(
 					/\.LA\(new URL\(["'`]\.\/a\.txt["'`],\s*import\.meta\.url\)\.href,\s*["'`]fetch["'`]/
 				);
-				// The minimizer mangles both names, so only unminified output shows them.
-				if (!process.env.WEBPACK_TEST_MINIMIZE) {
-					expect(source).not.toContain(publicPath);
-					expect(source).not.toContain(chunkFilename);
-				}
+				expect(source).not.toContain(publicPath);
+				expect(source).not.toContain(chunkFilename);
 			});
 		}
 	]

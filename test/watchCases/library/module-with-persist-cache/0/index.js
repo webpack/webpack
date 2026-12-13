@@ -18,8 +18,5 @@ it("should retain module library exports after a cached rebuild", () => {
 		expect(source).toMatch(
 			new RegExp(`\\b${binding}:\\s*\\(\\)\\s*=>\\s*[(\\w$]`)
 		);
-		if (!process.env.WEBPACK_TEST_MINIMIZE) {
-			expect(source).toContain(`${binding}: () => (/* binding */ ${binding})`);
-		}
 	});
 });

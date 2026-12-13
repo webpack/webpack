@@ -12,6 +12,8 @@ const INLINE_MAP =
 	/\/\/# sourceMappingURL=data:application\/json;charset=utf-8;base64,([A-Za-z0-9+/=]+)/;
 
 module.exports = {
+	// The case reads the source maps webpack generates.
+	unminified: true,
 	afterExecute(options) {
 		for (let i = 0; i < VARIANTS.length; i++) {
 			const [, devtool] = VARIANTS[i];
@@ -62,15 +64,11 @@ module.exports = {
 				line,
 				column: lines[line - 1].indexOf(MARKER)
 			});
-			// a cheap map holds one mapping per generated line, and a minimizer
-			// prints the bundle on one line, so there only the source is known
-			const lineOnly =
-				process.env.WEBPACK_TEST_MINIMIZE && devtool.includes("cheap");
 			expect({ devtool, source: position.source, line: position.line }).toEqual(
 				{
 					devtool,
 					source: consumer.sources.find((name) => /module\.js$/.test(name)),
-					line: lineOnly ? position.line : 3
+					line: 3
 				}
 			);
 		}

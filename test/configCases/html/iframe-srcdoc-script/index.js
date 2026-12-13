@@ -4,9 +4,7 @@ const page = quoteAttributes(pageSource);
 
 it("should bundle <script> inside <iframe srcdoc> as an entry chunk", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 
 	// External `<script src="./app.js">` is rewritten away from the source path
 	// to a bundled chunk URL — the same pipeline as a top-level `<script src>`.

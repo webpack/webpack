@@ -9,9 +9,7 @@ const page = quoteAttributes(pageSource);
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 it("webmanifest-icons: should parse a <link rel=manifest> webmanifest and bundle its icon URLs", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 	// The manifest href is rewritten to the emitted, hashed manifest.
 	const hrefMatch = page.match(/<link rel="manifest" href="([^"]+\.webmanifest)">/);
 	expect(hrefMatch).not.toBeNull();

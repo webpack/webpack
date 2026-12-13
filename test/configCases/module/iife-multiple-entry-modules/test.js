@@ -9,8 +9,5 @@ it("resolves the colliding declaration by renaming instead of an IIFE", () => {
 	// avoidEntryIife the collision is renamed away and no IIFE is emitted...
 	expect(read("avoid.mjs")).not.toContain(MARKER);
 	// ...while disabling the optimization keeps the per-entry IIFE.
-	// a minimizer drops the comment naming why the entry is wrapped
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(read("keep.mjs")).toContain(MARKER);
-	}
+	expect(read("keep.mjs")).toContain(MARKER);
 });

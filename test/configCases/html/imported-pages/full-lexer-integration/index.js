@@ -4,7 +4,5 @@ const page = quoteAttributes(pageSource);
 
 it("full-lexer-integration: should compile a kitchen-sink HTML document through all lexer states", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

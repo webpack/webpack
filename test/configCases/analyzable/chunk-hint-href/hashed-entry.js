@@ -17,10 +17,7 @@ it("should fill the reserved names in once the hashes exist", () => {
 	);
 	const emitted = fs.readdirSync(outputPath);
 
-	// The minimizer renames the map, so only unminified names it.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(bundle).toContain("link.href = chunkUrls[chunkId]();");
-	}
+	expect(bundle).toContain("link.href = chunkUrls[chunkId]();");
 
 	// Every config shares this directory, so each name has to be this one's shape as
 	// well as a file that exists — a stand-in never filled in is neither.

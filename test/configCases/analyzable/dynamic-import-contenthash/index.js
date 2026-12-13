@@ -14,10 +14,7 @@ it("should bake a hashed chunk name the deferred pass fills in", () => {
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
 	);
-	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
-	const importMap = process.env.WEBPACK_TEST_MINIMIZE
-		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
-		: /\bchunkImports = \{/;
+	const importMap = /\bchunkImports = \{/;
 
 	expect(bundle).toMatch(importMap);
 	// No stand-in may reach the bundle, and what is baked has to be on disk.

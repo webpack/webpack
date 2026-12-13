@@ -4,9 +4,7 @@ const page = quoteAttributes(pageSource);
 
 it("should process CSS inside <iframe srcdoc> (@import, url(), and <link>)", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 
 	// `<style>@import "./imported.css"</style>` has no `=` and no `url(`, so it
 	// survives the `SRCDOC_ASSET_REGEXP` pre-filter only via `@import`; the

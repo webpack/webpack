@@ -36,7 +36,5 @@ it("webpack-ignore: should support webpackIgnore magic comment in html modules",
 	expect(page).toMatch(
 		/<img src="[a-f0-9]+\.png" alt="bogus-comment-not-magic">/
 	);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

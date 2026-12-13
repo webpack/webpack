@@ -10,9 +10,7 @@ const readFile = (name) =>
 
 it("should preserve runtime -> vendor -> entry script order while still emitting CSS <link>s before the scripts", () => {
 	const extracted = quoteAttributes(readFile("page.html"));
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(readFile("page.html")).toMatchSnapshot();
-	}
+	expect(readFile("page.html")).toMatchSnapshot();
 
 	const scriptSrcRe = /<script src="([^"]+)">/g;
 	const scriptSrcs = [];

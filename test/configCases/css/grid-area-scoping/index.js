@@ -1,8 +1,5 @@
 import * as styles from "./style.module.css";
 
-// `process` is no global for a web target; the runner's `require` still has it.
-const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
-
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
@@ -73,8 +70,7 @@ it("should read an escape as part of the cell it opens", () => {
 
 it("should leave a null cell alone", () => {
 	expect(css()).toContain(`"${styles.head} ."`);
-	// The minifier shortens a run of dots, which is one null cell, to `.`.
-	expect(css()).toContain(`"${MINIMIZE ? "." : "..."} ${styles.foot}"`);
+	expect(css()).toContain(`"... ${styles.foot}"`);
 });
 
 it("should not read padding as a cell", () => {
@@ -129,8 +125,5 @@ it("should strip a whole run of -start / -end suffixes, case-sensitively", () =>
 });
 
 it("should emit the stylesheet", () => {
-	// The snapshot is of unminified output.
-	if (!MINIMIZE) {
-		expect(css()).toMatchSnapshot();
-	}
+	expect(css()).toMatchSnapshot();
 });

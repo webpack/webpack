@@ -2,9 +2,6 @@ import * as initial from "./initial.modules.css";
 import * as initialChain from "./chain-middle.modules.css";
 import * as initialCustom from "./initial-custom.modules.css";
 
-// `process` is no global for a web target; the runner's `require` still has it.
-const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
-
 it("should resolve :import/:export in the initial chunk", () => {
 	expect(initial).toEqual(
 		nsObj({
@@ -18,10 +15,7 @@ it("should resolve :import/:export in the initial chunk", () => {
 	const links = Array.from(document.getElementsByTagName("link"));
 	const css = links.map((link) => link.sheet.css);
 
-	// The snapshot is of unminified output.
-	if (!MINIMIZE) {
-		expect(css).toMatchSnapshot();
-	}
+	expect(css).toMatchSnapshot();
 });
 
 it("should resolve :import/:export when async chunk imports the same module as the initial chunk", (done) => {

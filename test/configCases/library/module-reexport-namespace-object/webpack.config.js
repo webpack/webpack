@@ -1,7 +1,5 @@
 "use strict";
 
-const exportNames = require("../_helpers/exportNames");
-
 /** @import { Compilation, Compiler } from "../../../../" */
 /** @import { Configuration } from "../../../../types.d.ts" */
 
@@ -16,12 +14,7 @@ const expectNamespaceReexport = (name) =>
 		 */
 		const handler = (compilation) => {
 			compilation.hooks.afterProcessAssets.tap("testcase", (assets) => {
-				const source = String(assets[name].source());
-				expect(exportNames(source)).toContain("ns");
-				// a minimizer drops `as` where the local name is the exported one
-				if (!process.env.WEBPACK_TEST_MINIMIZE) {
-					expect(source).toMatch(/ as ns[,\s}]/);
-				}
+				expect(assets[name].source()).toMatch(/ as ns[,\s}]/);
 			});
 		};
 		this.hooks.compilation.tap("testcase", handler);

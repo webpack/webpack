@@ -35,10 +35,7 @@ it("should bake the import even though the block names no module of its own", ()
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
 	);
-	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
-	const importMap = process.env.WEBPACK_TEST_MINIMIZE
-		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
-		: /\bchunkImports = \{/;
+	const importMap = /\bchunkImports = \{/;
 	const start = bundle.search(importMap);
 
 	expect(start).not.toBe(-1);
@@ -48,8 +45,5 @@ it("should bake the import even though the block names no module of its own", ()
 	for (const name of ["ensured", "amd_js", "ctx"]) {
 		expect([name, region.includes(name)]).toEqual([name, true]);
 	}
-	// The minimizer mangles runtime names and folds these needles into literals.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(bundle).toContain(`${"__webpack_require__"}.e(`);
-	}
+	expect(bundle).toContain(`${"__webpack_require__"}.e(`);
 });

@@ -5,9 +5,7 @@ const page = quoteAttributes(pageSource);
 it("style-tag-body: should hand the CSS pipeline the whole <style> body, across an HTML comment", () => {
 	expect(page).toContain(".first");
 	expect(page).toContain(".second");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });
 
 it("style-tag-body: should leave an empty or whitespace-only <style> out of the CSS pipeline", () => {

@@ -8,26 +8,16 @@ it("entities: should decode character references in attribute URLs before resolv
 	expect(page).not.toContain("a&amp;b.png");
 	expect(page).not.toContain("./image.png?x=1&amp;y=2");
 	// References decoding to fragment-only or whitespace-only URLs are left alone
-	// The minifier decodes the references and trims the whitespace-only URL
-	if (process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(page).toContain('src="#foo"');
-		expect(page).toMatch(/<img src(="")? alt="decodes to whitespace-only/);
-	} else {
-		expect(page).toContain('src="&num;foo"');
-		expect(page).toContain('src="&#32;&#32;"');
-	}
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(page).toContain('src="&num;foo"');
+	expect(page).toContain('src="&#32;&#32;"');
+	expect(pageSource).toMatchSnapshot();
 });
 
 it("entities: should treat entity-encoded whitespace as candidate separators in srcset", () => {
 	// `&#32;` is a space after decoding, so the value is two candidates; the
 	// URLs are rewritten in place while the entity text stays raw around them.
 	expect(page).toMatch(
-		process.env.WEBPACK_TEST_MINIMIZE
-			? /srcset="[^"&]+\.png 1x,\s*[^"&]+\.png 2x" alt="entity-encoded/
-			: /srcset="[^"&]+\.png&#32;1x,&#32;[^"&]+\.png 2x"/
+		/srcset="[^"&]+\.png&#32;1x,&#32;[^"&]+\.png 2x"/
 	);
 });
 

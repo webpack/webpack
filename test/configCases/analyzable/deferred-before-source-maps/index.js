@@ -63,8 +63,6 @@ it("should keep the mappings past the specifier on the columns they name", () =>
 	const specifier = /["'`](\.\/asset\.[0-9a-f]+\.txt)["'`]/.exec(lines[line]);
 
 	expect(fs.existsSync(path.join(dir, specifier[1].slice(2)))).toBe(true);
-	// The minimizer writes a map of its own, with no column at the statement's end.
-	if (process.env.WEBPACK_TEST_MINIMIZE) return;
 
 	const columns = generatedColumns(map.mappings, line + 1);
 

@@ -8,7 +8,5 @@ it("case-insensitive: extracts assets from upper- and mixed-case tags and attrib
 	expect(page).not.toContain("./image.png");
 	// One rewritten reference per source attribute in page.html.
 	expect(page.match(/[a-f0-9]+\.png/g)).toHaveLength(9);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

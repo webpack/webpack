@@ -12,7 +12,5 @@ it("svg-marker-cursor-references: should resolve url() references in SVG marker 
 	expect(page).toMatch(/\bcursor="url\([0-9a-f]+\.svg\)"/);
 	// Internal FuncIRI references stay untouched
 	expect(page).toContain('marker-start="url(#arrow)"');
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

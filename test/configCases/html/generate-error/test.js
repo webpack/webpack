@@ -7,9 +7,6 @@ const quoteAttributes = require(
 
 it("should emit an HTML error comment when the module build fails", () => {
 	const html = quoteAttributes(fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8"));
-	// The minifier drops comments, the error comment included
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(html).toMatch(/<!--\s*webpack error:/);
-	}
+	expect(html).toMatch(/<!--\s*webpack error:/);
 	expect(html).not.toContain("<error>");
 });

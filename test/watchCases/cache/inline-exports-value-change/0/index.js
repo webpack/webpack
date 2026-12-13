@@ -19,16 +19,13 @@ it("should refresh the inlined constants a cached build baked into consumers", (
 	expect(REEXPORTED_NUM).toBe(expectedNum);
 	expect(Object.is(ZERO, expectedZero)).toBe(true);
 	expect(1 / ZERO).toBe(1 / expectedZero);
-	// a minimized build strips the comment this reads
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(source).toContain(
-			`(/* inlined export .FLAG */${JSON.stringify(expectedFlag)})`
-		);
-		expect(source).toContain(`(/* inlined export .NUM */${expectedNum})`);
-		expect(source).toContain(
-			`(/* inlined export .ZERO */${Object.is(expectedZero, -0) ? "-0" : "0"})`
-		);
-	}
+	expect(source).toContain(
+		`(/* inlined export .FLAG */${JSON.stringify(expectedFlag)})`
+	);
+	expect(source).toContain(`(/* inlined export .NUM */${expectedNum})`);
+	expect(source).toContain(
+		`(/* inlined export .ZERO */${Object.is(expectedZero, -0) ? "-0" : "0"})`
+	);
 });
 
 it("should refresh the literal a re-exporter with side effects bakes into its getter", () =>

@@ -8,10 +8,7 @@ it("should load the hashed chunk whichever form is emitted", async () => {
 
 it("should bake a name that is really on disk", () => {
 	const dir = __STATS__.children[0].outputPath;
-	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
-	const importMap = process.env.WEBPACK_TEST_MINIMIZE
-		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
-		: /\bchunkImports = \{/;
+	const importMap = /\bchunkImports = \{/;
 	const bundle = fs.readFileSync(
 		path.join(dir, `bundle${__INDEX__}.mjs`),
 		"utf8"

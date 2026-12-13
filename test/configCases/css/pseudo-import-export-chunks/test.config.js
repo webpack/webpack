@@ -1,6 +1,8 @@
 "use strict";
 
 module.exports = {
+	// The case reads the stylesheet webpack generates.
+	unminified: true,
 	findBundle() {
 		return [
 			"async-shared_modules_css.chunk.js",

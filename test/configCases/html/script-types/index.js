@@ -40,12 +40,6 @@ it("should leave a data block inline", () => {
 	expect(pageContent).toContain('<script type="importmap">');
 	expect(pageContent).toContain('<script type="application/wasm">');
 	// Only ASCII whitespace is trimmed off a type, never NBSP.
-	// The minifier writes the no-break spaces out as characters
-	if (process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageContent).toContain('<script type="\u00a0text/javascript">');
-		expect(pageContent).toContain('<script type="module\u00a0">');
-	} else {
-		expect(pageContent).toContain('<script type="&nbsp;text/javascript">');
-		expect(pageContent).toContain('<script type="module&#xA0;">');
-	}
+	expect(pageContent).toContain('<script type="&nbsp;text/javascript">');
+	expect(pageContent).toContain('<script type="module&#xA0;">');
 });

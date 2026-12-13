@@ -23,9 +23,6 @@ const requireScopeReg = new RegExp(
 	"(?:var|let|const)\\s+" + RuntimeGlobals_Require + "\\s*=\\s*\\{"
 );
 const isNoConcat = /-no-concat\.mjs$/.test(__filename);
-// a minimizer renames the runtime, so match its helpers by shape
-const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
-const requireFunctionReg = /\.exports\s*;\s*var\s+[\w$]+\s*=\s*[\w$]+\[[\w$]+\]\s*=\s*\{/;
 
 it("should compile and run", () => {
 	// Only inspect the prelude - the runtime helpers always appear before
@@ -34,14 +31,7 @@ it("should compile and run", () => {
 	const content = stripModuleMarkers(getFile());
 	expect(concat).toEqual({});
 
-	if (MINIMIZE) {
-		if (isNoConcat) {
-			expect(content).toMatch(requireFunctionReg);
-		} else {
-			expect(content).not.toMatch(requireFunctionReg);
-			expect(content).not.toMatch(/[\w$]\.[do]\s*=/);
-		}
-	} else if (isNoConcat) {
+	if (isNoConcat) {
 		expect(content).toMatch(exportsReg);
 	} else {
 		expect(content).not.toMatch(exportsReg);

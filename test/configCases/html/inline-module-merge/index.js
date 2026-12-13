@@ -48,9 +48,7 @@ const scriptChunkUrls = collectMatches(
 );
 
 it("should bundle a run of inline <script type=module> tags into one chunk", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageContent).toMatchSnapshot();
-	}
+	expect(pageContent).toMatchSnapshot();
 
 	// Six executable inline scripts in three runs: the async tag ends the
 	// first, and everything after it shares the third.
@@ -92,9 +90,7 @@ it("should leave no inline JS body in the page", () => {
 });
 
 it("should drop a run member the input ended before closing", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(unclosedContent).toMatchSnapshot();
-	}
+	expect(unclosedContent).toMatchSnapshot();
 
 	const urls = collectMatches(
 		unclosedContent,
@@ -119,9 +115,7 @@ it("should keep two pages of the same basename apart", () => {
 });
 
 it("should bundle a run of classic inline scripts into one chunk", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(classicContent).toMatchSnapshot();
-	}
+	expect(classicContent).toMatchSnapshot();
 
 	const urls = collectMatches(
 		classicContent,
@@ -140,9 +134,7 @@ it("should bundle a run of classic inline scripts into one chunk", () => {
 });
 
 it("should end a run at an ignored script", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(ignoredContent).toMatchSnapshot();
-	}
+	expect(ignoredContent).toMatchSnapshot();
 
 	// The ignored tag stays in the document and runs where it stands, so the
 	// bodies on either side of it cannot share a chunk.

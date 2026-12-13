@@ -24,10 +24,7 @@ it("should emit the analyzable literal for the shared chunks", () => {
 		"utf8"
 	);
 	// Needles are built at runtime so they are not source string literals here.
-	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
-	const importMap = process.env.WEBPACK_TEST_MINIMIZE
-		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
-		: /\bchunkImports = \{/;
+	const importMap = /\bchunkImports = \{/;
 
 	expect(bundle).toMatch(importMap);
 	expect(bundle).toContain('import("./one_js.mjs")');

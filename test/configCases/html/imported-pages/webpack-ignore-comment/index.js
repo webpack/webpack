@@ -11,7 +11,5 @@ it("webpack-ignore-comment: should handle webpackIgnore comments on img src attr
 	expect(page).toMatch(/<img src="[a-f0-9]+\.png" alt="d">/);
 	// a magic comment without `webpackIgnore` neither ignores nor warns
 	expect(page).toMatch(/<img src="[a-f0-9]+\.png" alt="e">/);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

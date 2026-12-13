@@ -15,7 +15,5 @@ it("svg-presentation-url: should resolve url() references in SVG presentation at
 	expect(page).toMatch(/<rect fill="red" stroke mask="url\(\)"\s*\/>/);
 	// The url() is read decoded, so an entity in it reaches the request
 	expect(page).toMatch(/marker="url\([0-9a-f]+\.svg\?a&b#z\)"/);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 });

@@ -19,8 +19,6 @@ it("Should keep top-level `__` variable name in the entry module", () => {
 		ecmaVersion: "latest"
 	});
 
-	// a minimizer renames top-level bindings
-	if (process.env.WEBPACK_TEST_MINIMIZE) return;
 	expect(
 		ast.body.some(
 			(node) =>

@@ -26,7 +26,5 @@ it("handles a script and stylesheet shared between the two pages", () => {
 		expect(exists(js[1])).toBe(true);
 		expect(exists(css[1])).toBe(true);
 	}
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(readFile("about.html")).toMatchSnapshot();
-	}
+	expect(readFile("about.html")).toMatchSnapshot();
 });

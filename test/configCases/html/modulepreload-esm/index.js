@@ -18,9 +18,7 @@ const chunkFor = (regex) => {
 
 it("should rewrite <link rel=modulepreload> and <script type=module src> to chunk URLs", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 	expect(page).not.toContain('href="./preload.js"');
 	expect(page).not.toContain('href="./preload-other.js"');
 	expect(page).not.toContain('src="./entry.js"');
@@ -40,25 +38,18 @@ it("should emit module-format chunks (no IIFE wrapper) when output.module is ena
 		/<link rel="modulepreload" href="([\w-]+\.mjs)">/
 	);
 	const preloadChunk = readChunk(preloadChunkName);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(preloadChunk).toMatchSnapshot();
-	}
+	expect(preloadChunk).toMatchSnapshot();
 	// No IIFE wrapper because output.module is on.
 	expect(preloadChunk).not.toContain("// webpackBootstrap");
 	expect(preloadChunk).not.toMatch(/^\/\*+\/ \(\(\) => \{/);
 	expect(preloadChunk).toMatch(/globalThis\.__preloadLoaded\s*=/);
-	// The minifier drops the unused default export
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(preloadChunk).toContain('"preload module"');
-	}
+	expect(preloadChunk).toContain('"preload module"');
 
 	const entryChunkName = chunkFor(
 		/<script type="module" src="([\w-]+\.mjs)">/
 	);
 	const entryChunk = readChunk(entryChunkName);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(entryChunk).toMatchSnapshot();
-	}
+	expect(entryChunk).toMatchSnapshot();
 	expect(entryChunk).not.toContain("// webpackBootstrap");
 });
 

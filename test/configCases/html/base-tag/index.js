@@ -36,17 +36,13 @@ it("should resolve relative URLs against a relative <base href>", () => {
 	// A scheme URL is left untouched entirely.
 	expect(relative).toContain("data:image/png;base64,");
 	expect(relative).toContain('<base href="nested/">');
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(relativeSource).toMatchSnapshot();
-	}
+	expect(relativeSource).toMatchSnapshot();
 });
 
 it("should prefix one `../` per segment of a deep relative base", () => {
 	// `<base href="assets/img/">` is two segments deep.
 	expect(deep).toMatch(/<img src="\.\.\/\.\.\/[^"]+\.png" alt="resolved two levels deep">/);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(deepSource).toMatchSnapshot();
-	}
+	expect(deepSource).toMatchSnapshot();
 });
 
 it("should normalize dot-segments in the base href", () => {
@@ -56,18 +52,14 @@ it("should normalize dot-segments in the base href", () => {
 	expect(dotseg).toMatch(
 		/<img src="\.\.\/[^"]+\.png" alt="dot-segment normalized base">/
 	);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(dotsegSource).toMatchSnapshot();
-	}
+	expect(dotsegSource).toMatchSnapshot();
 });
 
 it("should leave URLs untouched under an absolute <base href>", () => {
 	// The base points outside the build, so `remote-only.png` is not bundled —
 	// it stays verbatim and the browser loads it from the external base.
 	expect(external).toContain('src="remote-only.png"');
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(externalSource).toMatchSnapshot();
-	}
+	expect(externalSource).toMatchSnapshot();
 });
 
 it("should leave URLs untouched under a protocol-relative <base href>", () => {
@@ -79,9 +71,7 @@ it("should resolve relative URLs against the page under a root-relative <base hr
 	// `abs.png` is bundled from beside the page, as without a base.
 	expect(root).not.toContain('src="abs.png"');
 	expect(root).toMatch(/<img src="[^"]+\.png" alt="resolved beside the page">/);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(rootSource).toMatchSnapshot();
-	}
+	expect(rootSource).toMatchSnapshot();
 	expect(rootDir).not.toContain('src="abs.png"');
 	expect(rootDir).toMatch(/<img src="[^"]+\.png" alt="resolved against the page">/);
 });
@@ -92,9 +82,7 @@ it("should handle a base that escapes above the document dir without warning", (
 	// on any warning. The scheme URL stays untouched.
 	expect(escape).toContain("data:image/png;base64,");
 	expect(escape).toContain('<base href="../up/">');
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(escapeSource).toMatchSnapshot();
-	}
+	expect(escapeSource).toMatchSnapshot();
 });
 
 it("should drop a base's query and fragment and decode its entities", () => {

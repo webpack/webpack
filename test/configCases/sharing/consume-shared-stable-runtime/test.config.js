@@ -7,6 +7,8 @@ const findOutputFiles = require("../../../helpers/findOutputFiles");
 const regex = /^[^\n]*?\b(\d+):\s*\(\)/gm;
 
 module.exports = {
+	// The case reads the code webpack generates.
+	unminified: true,
 	findBundle(i, options) {
 		const runtime = findOutputFiles(options, /^runtime\.js$/)[0];
 		const src = fs.readFileSync(
@@ -14,22 +16,16 @@ module.exports = {
 			"utf8"
 		);
 
-		// a minimizer renames the mapping and joins its lines, so there read
-		// every handler the runtime keys by module id
-		const block = process.env.WEBPACK_TEST_MINIMIZE
-			? [src, src]
-			: /(?:var|let|const) moduleToHandlerMapping = \{([\s\S]*?)^[^\n]*?\};/m.exec(
-					src
-				);
+		const block =
+			/(?:var|let|const) moduleToHandlerMapping = \{([\s\S]*?)^[^\n]*?\};/m.exec(
+				src
+			);
 		expect(block).not.toBeNull();
 
 		const ids = [];
 		let match;
-		const idRegex = process.env.WEBPACK_TEST_MINIMIZE
-			? /\b(\d+):\s*\(\)\s*=>/g
-			: regex;
 
-		while ((match = idRegex.exec(block[1])) !== null) {
+		while ((match = regex.exec(block[1])) !== null) {
 			ids.push(Number(match[1]));
 		}
 

@@ -13,9 +13,6 @@ import "./g.css";
 import "./a7.css";
 import "./h.css";
 
-// `process` is no global for a web target; the runner's `require` still has it.
-const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
-
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
@@ -77,8 +74,5 @@ it("should close what a module left open before the next module", () => {
 		".h"
 	]);
 	// A `;` starts a top-level rule's prelude, which must not take the next module's selector.
-	// The minifier drops the invalid `;{}` rule this closes it with.
-	if (!MINIMIZE) {
-		expect(css).toMatch(/\.a7\s*\{[^}]*\}\s*;\s*\{\s*\}/);
-	}
+	expect(css).toMatch(/\.a7\s*\{[^}]*\}\s*;\s*\{\s*\}/);
 });

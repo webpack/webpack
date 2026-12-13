@@ -45,10 +45,7 @@ module.exports = {
 				if (!compiler.watchMode) return;
 				const files = fs.readdirSync(outside).sort().join(",");
 				const name = NAMES[Number(currentWatchStep.step)];
-				// a minimized build extracts each chunk's header comments beside it
-				const expected = process.env.WEBPACK_TEST_MINIMIZE
-					? `${name}.css,${name}.css.LICENSE.txt,${name}.js,${name}.js.LICENSE.txt`
-					: `${name}.css,${name}.js`;
+				const expected = `${name}.css,${name}.js`;
 				if (files !== expected) {
 					compilation.errors.push(
 						new compiler.webpack.WebpackError(

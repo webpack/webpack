@@ -2,9 +2,6 @@ import composes from "./composes.module.css";
 import values from "./values.module.css";
 import icss from "./icss.module.css";
 
-// `process` is no global for a web target; the runner's `require` still has it.
-const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
-
 const css = () =>
 	document
 		.getElementsByTagName("link")
@@ -68,14 +65,7 @@ it("follows @value aliases and re-exports at any depth", () => {
 	expect(hasRule(text, ".via-import", "color:blue;background:blue;")).toBe(true);
 	expect(text).toContain("@keyframesspin{");
 	expect(hasRule(text, ".animated", "animation:spin1s;")).toBe(true);
-	// The minimizer spells a color its shortest way.
-	expect(
-		hasRule(
-			text,
-			".picked",
-			MINIMIZE ? "color:#000;" : "color:black;"
-		)
-	).toBe(true);
+	expect(hasRule(text, ".picked", "color:#000;")).toBe(true);
 });
 
 it("follows ICSS :import/:export re-exports at any depth", () => {

@@ -23,9 +23,7 @@ it("should copy quoted, bare and unquoted CSP/fetch attributes byte-exact onto t
 	expect(linkTag).toContain(
 		' nonce="tok-1" crossorigin referrerpolicy="origin"'
 	);
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(raw).toContain(' nonce="tok-1" crossorigin referrerpolicy=origin');
-	}
+	expect(raw).toContain(' nonce="tok-1" crossorigin referrerpolicy=origin');
 	// `defer` is not a copyable attribute, so it must not leak onto the link.
 	expect(linkTag).not.toContain("defer");
 

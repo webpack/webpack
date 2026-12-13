@@ -8,9 +8,4 @@ it("should include all async imports in the main chunk", async () => {
 	const needle = (...parts) => parts.join("");
 	expect(source).toContain(needle("ASYNC_", "CHUNK_MARKER"));
 	expect(source).toContain(needle("NESTED_", "CHUNK_MARKER"));
-	// a minimizer drops the comments; `process` is no global on the web target
-	if (!__non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE) {
-		expect(source).toContain("This is the async chunk");
-		expect(source).toContain("This is the nested async chunk");
-	}
 });

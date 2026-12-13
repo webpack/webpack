@@ -10,10 +10,9 @@ const webpack = require("../../../../");
 /** @import { Configuration } from "../../../../" */
 
 // Built here so the needles are not source literals the search would find; a
-// minimizer renames the runtime, so there match its shape.
-const MINIMIZE = process.env.WEBPACK_TEST_MINIMIZE;
-const CALL = MINIMIZE ? /[\w$]\.tu\(/ : "__webpack_require__.tu(";
-const DEFINE = MINIMIZE ? /[\w$]\.tu\s*=/ : "__webpack_require__.tu =";
+// minimizer renames the runtime, so match its shape.
+const CALL = /[\w$]\.tu\(/;
+const DEFINE = /[\w$]\.tu\s*=/;
 
 /**
  * @param {number} index position of this config, so it finds its own bundle

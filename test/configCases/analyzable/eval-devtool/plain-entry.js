@@ -22,11 +22,8 @@ it("should write every url out when no devtool wraps a module", () => {
 	);
 
 	// The runtime module maps, and the asset url a module holds.
-	// The minimizer renames both maps, so only unminified names them.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(bundle).toContain(`${"chunk"}Urls = {`);
-		expect(bundle).toContain(`${"css"}Urls = {`);
-	}
+	expect(bundle).toContain(`${"chunk"}Urls = {`);
+	expect(bundle).toContain(`${"css"}Urls = {`);
 	expect(bundle).toMatch(
 		new RegExp(`["'\`]\\./${__NAME__}-thing\\.txt["'\`],\\s*import\\.meta\\.url\\)`)
 	);

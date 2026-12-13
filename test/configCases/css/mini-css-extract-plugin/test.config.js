@@ -1,6 +1,8 @@
 "use strict";
 
 module.exports = {
+	// The case reads the stylesheets webpack generates.
+	unminified: true,
 	findBundle() {
 		return [
 			"asset-modules_css.chunk.js",

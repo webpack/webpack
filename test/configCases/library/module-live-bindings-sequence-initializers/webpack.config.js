@@ -1,7 +1,5 @@
 "use strict";
 
-const webpack = require("../../../../");
-
 /** @import { Configuration } from "../../../../" */
 
 /** @type {Configuration[]} */
@@ -24,14 +22,7 @@ for (const target of ["node14", "web", "universal"]) {
 			output: { module: true, filename: `[name]-${index}.mjs` },
 			externalsType: "module",
 			externals: { "./library.mjs": `./library-${index}.mjs` },
-			optimization,
-			plugins: [
-				new webpack.DefinePlugin({
-					__MINIFIED__: JSON.stringify(
-						Boolean(process.env.WEBPACK_TEST_MINIMIZE)
-					)
-				})
-			]
+			optimization
 		});
 	}
 }

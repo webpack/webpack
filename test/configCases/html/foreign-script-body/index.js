@@ -11,9 +11,7 @@ const page = quoteAttributes(pageSource);
 const pageContent = typeof page === "string" ? page : "";
 
 it("should read a foreign script body as character data", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageContent).toMatchSnapshot();
-	}
+	expect(pageContent).toMatchSnapshot();
 
 	// The chunk is found by the `href` the page carries rather than by matching
 	// the tag around it, which reads as an HTML filter and is never one.
@@ -27,10 +25,7 @@ it("should read a foreign script body as character data", () => {
 	vm.runInNewContext(chunk, sandbox);
 	expect(sandbox.window.__svgLess).toBe(true);
 	expect(sandbox.window.__svgCopy).toBe("\u00a9=1");
-	// The minifier folds the comparison to `!0`
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(chunk).toContain("1 < 2");
-	}
+	expect(chunk).toContain("1 < 2");
 	expect(chunk).not.toContain("&lt;");
 	expect(chunk).not.toMatch(/\blt\b/);
 	// Character data decodes a named reference the `=` after it would keep in

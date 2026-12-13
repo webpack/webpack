@@ -5,9 +5,6 @@ import * as pure from "./postcss-modules-local-by-default.pure.modules.css";
 import * as scope from "./postcss-modules-scope.modules.css";
 import * as values from "./postcss-modules-values.modules.css";
 
-// `process` is no global for a web target; the runner's `require` still has it.
-const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
-
 it("should work", () => {
 	const links = document.getElementsByTagName("link");
 	const css = [];
@@ -22,8 +19,5 @@ it("should work", () => {
 	expect(pure).toMatchSnapshot();
 	expect(scope).toMatchSnapshot();
 	expect(values).toMatchSnapshot();
-	// The snapshot is of unminified output.
-	if (!MINIMIZE) {
-		expect(css).toMatchSnapshot();
-	}
+	expect(css).toMatchSnapshot();
 });

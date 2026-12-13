@@ -15,11 +15,8 @@ it("dynamic-import-fetch-priority: should still emit the analyzable form when a 
 	// A native `import()` cannot carry the hint, but `ensureChunk` hands it to every
 	// handler, one of which puts it on a `modulepreload` link.
 	expect(bundle).toMatch(
-		process.env.WEBPACK_TEST_MINIMIZE ? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/ : /\bchunkImports = \{/
+		/\bchunkImports = \{/
 	);
-	// The minimizer mangles runtime names and folds these needles into literals.
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(bundle).toContain(`${"__webpack_require__"}.e(`);
-	}
+	expect(bundle).toContain(`${"__webpack_require__"}.e(`);
 	expect(bundle).toContain(`${'"hi'}${'gh"'}`);
 });

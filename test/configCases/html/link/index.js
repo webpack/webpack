@@ -5,9 +5,7 @@ import "./style.css";
 import "./alt-style.css";
 
 it("should handle link tag", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 
 	// webpackIgnore leaves the stylesheet link untouched.
 	expect(page).toContain('<link rel="stylesheet" href="./ignored.css">');
@@ -19,7 +17,5 @@ it("should handle link tag", () => {
 		css.push(link.sheet.css);
 	}
 
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(css).toMatchSnapshot();
-	}
+	expect(css).toMatchSnapshot();
 });

@@ -18,9 +18,7 @@ it("webmanifest-parsing: should rewrite icon URLs in a manifest with a BOM, unqu
 	const manifest = manifestOf(page)
 		.replace("﻿", "<BOM>")
 		.replace(/\b[0-9a-f]{16,}\.png\b/g, "<hash>.png");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(manifest).toMatchSnapshot();
-	}
+	expect(manifest).toMatchSnapshot();
 });
 
 it("webmanifest-parsing: should emit the bundled icon and skip the other URLs", () => {

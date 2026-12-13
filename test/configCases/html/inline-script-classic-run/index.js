@@ -20,9 +20,7 @@ const collectMatches = (str, regex) => {
 };
 
 it("should merge only tags a classic script runs straight through", () => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageContent).toMatchSnapshot();
-	}
+	expect(pageContent).toMatchSnapshot();
 
 	const urls = collectMatches(
 		pageContent,

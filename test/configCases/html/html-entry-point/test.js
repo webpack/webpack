@@ -10,9 +10,7 @@ const readFile = (name) =>
 
 it("should emit page.html for an HTML entry without explicit extract: true", () => {
 	const extracted = quoteAttributes(readFile("page.html"));
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(readFile("page.html")).toMatchSnapshot();
-	}
+	expect(readFile("page.html")).toMatchSnapshot();
 	expect(extracted).not.toContain('src="./script.js"');
 	expect(extracted).not.toContain('src="./image.png"');
 	expect(extracted).toMatch(/<script src="script\.js">/);

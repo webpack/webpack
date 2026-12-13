@@ -15,17 +15,10 @@ const assertRuntime = () =>
 					.filter((file) => file.endsWith(".mjs"))
 					.map((file) => String(assets[file].source()))
 					.join("\n");
-				if (process.env.WEBPACK_TEST_MINIMIZE) {
-					expect(source).toMatch(
-						/process\.getBuiltinModule\(["'`]node:fs["'`]\)\.readFile\(/
-					);
-					expect(source).not.toMatch(/import\(["'`]fs["'`]\)/);
-				} else {
-					expect(source).toContain(
-						'process.getBuiltinModule("node:fs").readFile('
-					);
-					expect(source).not.toContain("import('fs')");
-				}
+				expect(source).toMatch(
+					/process\.getBuiltinModule\(["'`]node:fs["'`]\)\.readFile\(/
+				);
+				expect(source).not.toMatch(/import\(["'`]fs["'`]\)/);
 			});
 		});
 	};

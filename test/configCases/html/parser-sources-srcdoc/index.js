@@ -4,9 +4,7 @@ const page = quoteAttributes(pageSource);
 
 it("applies the `srcdoc` source type to iframe[srcdoc] and a custom tag/attribute", () => {
 	expect(typeof page).toBe("string");
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		expect(pageSource).toMatchSnapshot();
-	}
+	expect(pageSource).toMatchSnapshot();
 
 	expect(page).not.toContain("./pixel.png");
 

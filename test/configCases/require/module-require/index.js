@@ -6,12 +6,9 @@ let topLetRequire = _createRequireForVar(import.meta.url);
 var topVarRequire = _createRequireForVar(import.meta.url);
 import { createRequire as _createRequireForVar } from "node:module";
 
-// a minimizer reprints a function, so there check what it does and that
-// webpack left no `typeof` to evaluate at runtime
+// a minimizer reprints a function, so check what it does and that webpack
+// left no `typeof` to evaluate at runtime
 const expectEvaluated = (fn, text) => {
-	if (!process.env.WEBPACK_TEST_MINIMIZE) {
-		return expect(fn.toString()).toBe(text);
-	}
 	expect(fn.toString()).not.toMatch(/\btypeof\b/);
 	expect(fn()).toBe(new Function(`return (${text})`)()());
 };

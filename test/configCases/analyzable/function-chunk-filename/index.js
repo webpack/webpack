@@ -11,10 +11,7 @@ it("should bake the literal only when the name holds no hash", () => {
 		path.join(__STATS__.children[0].outputPath, `bundle${__INDEX__}.mjs`),
 		"utf8"
 	);
-	// The minimizer renames the map, so find it by its first `id: () => import(` entry.
-	const importMap = process.env.WEBPACK_TEST_MINIMIZE
-		? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/
-		: /\bchunkImports = \{/;
+	const importMap = /\bchunkImports = \{/;
 
 	if (__ANALYZABLE__) {
 		expect(bundle).toMatch(importMap);
