@@ -42,3 +42,14 @@ it("keeps the re-exported member a write lands on", () => {
 	require("./member");
 	expect(require("./settings-member").read()).toBe(true);
 });
+
+it("reads the old value in a compound write through a re-export", () => {
+	require("./compound");
+	expect(require("./settings-compound").read()).toBe(3);
+});
+
+it("overwrites an export another module reads through a re-export", () => {
+	require("./overwrite");
+	const { currency } = require("./settings-mangle");
+	expect(currency).toBe("CZK");
+});
