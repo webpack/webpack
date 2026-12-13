@@ -413,7 +413,7 @@ declare abstract class AssetBytesGenerator extends Generator<AssetNormalModule> 
 		generateContext: GenerateContext
 	): null | Source;
 }
-declare abstract class AssetBytesParser extends Parser<BuiltAssetModule> {}
+declare abstract class AssetBytesParser extends Parser<AssetNormalModule> {}
 declare interface AssetDependencyMeta {
 	sourceType: "asset-url" | "css-url";
 }
@@ -524,7 +524,7 @@ declare interface AssetModulesPluginOptions {
 	sideEffectFree?: boolean;
 }
 type AssetNormalModule = NormalModule & { buildInfo?: AssetModuleBuildInfo };
-declare abstract class AssetParser extends Parser<BuiltAssetModule> {
+declare abstract class AssetParser extends Parser<AssetNormalModule> {
 	dataUrlCondition?:
 		| boolean
 		| AssetParserDataUrlOptions
@@ -598,7 +598,7 @@ declare abstract class AssetSourceGenerator extends Generator<AssetNormalModule>
 		generateContext: GenerateContext
 	): null | Source;
 }
-declare abstract class AssetSourceParser extends Parser<BuiltAssetModule> {}
+declare abstract class AssetSourceParser extends Parser<AssetNormalModule> {}
 
 /**
  * Where an asset which is a symbolic link points, as the link itself spells it.
@@ -713,6 +713,13 @@ declare abstract class AsyncQueue<T, K, R> {
 	isDone(item: T): boolean;
 	clear(): void;
 }
+
+/**
+ * Module class for `webassembly/async` modules. Wasm-specific properties should live here instead of `NormalModule`.
+ */
+declare abstract class AsyncWasmModule extends NormalModule {
+	phase?: "defer" | "source" | "evaluation";
+}
 declare class AsyncWebAssemblyModulesPlugin {
 	/**
 	 * Creates an instance of AsyncWebAssemblyModulesPlugin.
@@ -745,7 +752,7 @@ declare interface AsyncWebAssemblyModulesPluginOptions {
 	 */
 	mangleImports?: boolean;
 }
-declare abstract class AsyncWebAssemblyParser extends Parser<BuiltAsyncWasmModule> {}
+declare abstract class AsyncWebAssemblyParser extends Parser<AsyncWasmModule> {}
 type Attached<T extends RuntimeModule = RuntimeModule> = T & {
 	compilation: Compilation;
 	chunk: Chunk;
@@ -1467,34 +1474,6 @@ type BuildMeta = exports.KnownBuildMeta & Record<string, any>;
 type Built<T extends Module = Module> = T & {
 	buildInfo: Exclude<T["buildInfo"], undefined>;
 	buildMeta: Exclude<T["buildMeta"], undefined>;
-};
-type BuiltAssetModule = NormalModule & {
-	buildInfo: AssetModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltAsyncWasmModule = NormalModule & {
-	buildInfo: NormalModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltCssModule = NormalModule & {
-	buildInfo: CssModuleBuildInfo;
-	buildMeta: CssModuleBuildMeta;
-};
-type BuiltHtmlModule = NormalModule & {
-	buildInfo: HtmlModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltJavascriptModule = NormalModule & {
-	buildInfo: JavascriptModuleBuildInfo;
-	buildMeta: JavascriptModuleBuildMeta;
-};
-type BuiltJsonModule = NormalModule & {
-	buildInfo: JsonModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltSyncWasmModule = NormalModule & {
-	buildInfo: NormalModuleBuildInfo;
-	buildMeta: SyncWasmModuleBuildMeta;
 };
 type BuiltinEmbeddedRendererOptions = Pick<
 	CssProcessOptions,
@@ -7245,7 +7224,7 @@ declare interface CssParseOptions {
 		severity: ParseErrorSeverity
 	) => void;
 }
-declare abstract class CssParser extends Parser<BuiltCssModule> {
+declare abstract class CssParser extends Parser<CssNormalModule> {
 	defaultMode: "global" | "auto" | "local" | "pure";
 	selectorNames: boolean;
 	options: {
@@ -14314,7 +14293,7 @@ declare interface HtmlParseOptions {
 		severity: ParseErrorSeverity
 	) => void;
 }
-declare abstract class HtmlParser extends Parser<BuiltHtmlModule> {
+declare abstract class HtmlParser extends Parser<HtmlNormalModule> {
 	magicCommentContext: ContextImport;
 	template?: (source: string, context: HtmlTemplateContext) => string;
 	fragmentContext?: string;
@@ -17476,7 +17455,7 @@ declare interface JavascriptParseOptions {
 	 */
 	onTrailingComma?: (lastTokEnd: number) => void;
 }
-declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
+declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Creates an instance of JavascriptParser.
 	 */
@@ -20253,7 +20232,7 @@ declare interface JavascriptParserOptions {
 	wrappedContextRegExp?: RegExp;
 }
 type JavascriptParserState = exports.KnownParserState & {
-	module: Built<BuiltJavascriptModule>;
+	module: Built<JavascriptNormalModule>;
 } & Record<string, any> &
 	exports.KnownJavascriptParserState;
 type JavascriptParserTag<T = TagData> = symbol & { readonly __tagData?: T };
@@ -21295,7 +21274,7 @@ declare interface JsonObjectResolver {
 		| JsonObjectResolver
 		| JsonValueResolver[];
 }
-declare abstract class JsonParser extends Parser<BuiltJsonModule> {
+declare abstract class JsonParser extends Parser<JsonNormalModule> {
 	options: JsonParserOptions;
 }
 
@@ -30601,8 +30580,8 @@ declare class Parser<TModule extends NormalModule = NormalModule> {
 			| string
 			| Buffer
 			| exports.KnownPreparsedAsts[keyof exports.KnownPreparsedAsts],
-		state: ParserState<NormalModule>
-	): ParserState<NormalModule>;
+		state: ParserState<TModule>
+	): ParserState<TModule>;
 
 	/**
 	 * Whether this parser reads its source as text, so a source fetched with a declared
@@ -38459,6 +38438,9 @@ declare interface SyncModuleIdsPluginOptions {
 type SyncWasmModuleBuildMeta = exports.KnownBuildMeta &
 	Record<string, any> &
 	exports.KnownSyncWasmModuleBuildMeta;
+type SyncWasmNormalModule = NormalModule & {
+	buildMeta?: SyncWasmModuleBuildMeta;
+};
 
 /**
  * Defines the synthetic dependency location type used by this module.
@@ -40029,7 +40011,7 @@ declare abstract class WeakTupleMap<K extends TupleElement[], V> {
 	 */
 	clear(): void;
 }
-declare abstract class WebAssemblyParser extends Parser<BuiltSyncWasmModule> {}
+declare abstract class WebAssemblyParser extends Parser<SyncWasmNormalModule> {}
 
 /**
  * Defines the web assembly render context type used by this module.
