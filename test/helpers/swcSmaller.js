@@ -583,7 +583,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc goes further than webpack on what swc's `fixture/issues` tests cover",
 		[
-			"swc minifier: fixture/issues/12643/input.js",
 			"swc minifier: fixture/issues/12669/another/input.js",
 			"swc minifier: fixture/issues/12669/class-methods/input.js",
 			"swc minifier: fixture/issues/12669/constructor-default/input.js",
