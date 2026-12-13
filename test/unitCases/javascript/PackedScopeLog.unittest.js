@@ -3,7 +3,8 @@
 const { ReplaceSource, RawSource } = require("webpack-sources");
 const {
 	packScopeLog,
-	scopeLogOfEdited
+	scopeLogOfEdited,
+	scopeLogOfSource
 } = require("../../../lib/javascript/PackedScopeLog");
 const analyzeScope = require("../../../lib/javascript/ScopeAnalyzer");
 const { parseProgram, ScopeLog } =
@@ -12,7 +13,8 @@ const {
 	mapped,
 	refused,
 	escaped,
-	declared
+	declared,
+	rendered
 } = require("../../fixtures/javascript/packed-scope-log/fixture");
 
 /** @typedef {import("../../fixtures/javascript/packed-scope-log/fixture").Edit} Edit */
@@ -120,6 +122,38 @@ describe("PackedScopeLog", () => {
 				0
 			).moduleScope
 		).toEqual(analyzeParsed(escaped).moduleScope);
+	});
+
+	it("should map only edits of the source the build parsed", () => {
+		const text = rendered;
+		const parsed = new RawSource(text);
+		const buildLog = new ScopeLog();
+		parseProgram(text, 0, { sourceType: "module", scopes: buildLog });
+		const packed = packScopeLog(buildLog);
+		const own = new ReplaceSource(parsed);
+		expect(scopeLogOfSource(packed, own, text, parsed)).toBeDefined();
+		// a render hook's edits of other text at the same offsets
+		const other = "      value = 42;\nconsume(value);\n";
+		const hooked = new ReplaceSource(new RawSource(other));
+		expect(scopeLogOfSource(packed, hooked, other, parsed)).toBeUndefined();
+		// white space blanking parts of the parsed text keeps every offset
+		const blanked = new ReplaceSource(parsed);
+		blanked.replace(0, 4, "     ");
+		const blankedCode = /** @type {string} */ (blanked.source());
+		const ownOfBlanked = new ReplaceSource(blanked);
+		expect(
+			scopeLogOfSource(packed, ownOfBlanked, blankedCode, parsed)
+		).toBeDefined();
+		const rewritten = new ReplaceSource(parsed);
+		rewritten.replace(0, 4, "let  ");
+		expect(
+			scopeLogOfSource(
+				packed,
+				new ReplaceSource(rewritten),
+				/** @type {string} */ (rewritten.source()),
+				parsed
+			)
+		).toBeUndefined();
 	});
 
 	it("should refuse code that does not hold the edited original", () => {
