@@ -88,9 +88,8 @@ const oxcParse = (sourceCode, options) => {
 		experimentalRawTransfer: true
 	});
 
-	const comments =
-		/** @type {(Comment & { start: number, end: number })[]} */
-		(result.comments);
+	/** @type {(Comment & { start: number, end: number })[]} */
+	const comments = result.comments;
 
 	// webpack's magic-comment lookup reads `comment.range`
 	for (const comment of comments) {
@@ -138,9 +137,8 @@ export default function swcNextParse(sourceCode, options) {
 		comments: options.comments ? "all" : "none"
 	});
 
-	const comments =
-		/** @type {(Comment & { start: number, end: number })[]} */
-		(result.comments);
+	/** @type {(Comment & { start: number, end: number })[]} */
+	const comments = result.comments;
 
 	// webpack's magic-comment lookup reads `comment.range`
 	for (const comment of comments) {
@@ -426,8 +424,8 @@ chunk (runtime: main) output.js (main) 457 bytes (javascript) 5.27 KiB (runtime)
     entry ./example.js main
 webpack X.X.X compiled successfully
 
-asset output.js 1.99 KiB [compared for emit] [minimized] (name: main)
-asset 655.output.js 153 bytes [compared for emit] [minimized]
+asset output.js 1.99 KiB [emitted] [minimized] (name: main)
+asset 655.output.js 153 bytes [emitted] [minimized]
 chunk (runtime: main) 655.output.js 24 bytes [rendered]
   > ./async-loaded ./example.js 6:0-24
   ./async-loaded.js 24 bytes [built] [code generated]
