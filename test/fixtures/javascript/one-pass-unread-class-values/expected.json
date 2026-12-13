@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "let e=\"FAIL\";e=\"PASS\",console.log(e);class t{}{class e{}clas",
+		"contains": "let e=\"FAIL\";e=\"PASS\",console.log(e);class t{}let l=0;(()=>{l++}",
 		"presets": [
 			"default"
 		],

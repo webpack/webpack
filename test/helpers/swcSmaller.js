@@ -471,7 +471,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12204/nullish-arguments/input.js",
 			"swc minifier: fixture/issues/11684/identifier-side-effects/input.js",
 			"swc minifier: fixture/issues/11684/side-effects/input.js",
-			"swc minifier: fixture/issues/11730_class_expr/input.js",
 			"swc minifier: fixture/issues/9741_global_objects/input.js",
 			"swc minifier: fixture/projects/jquery/5/input.js"
 		]
@@ -533,10 +532,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc's output is wrong: it keeps only `getObject()` of `#value in getObject()`, losing the TypeError a non-object throws",
 		["swc minifier: fixture/pr/11814_class_effect_guards/input.js"]
-	],
-	[
-		"swc's output is wrong: dropping unused classes loses the TypeError of extending a non-constructor and the order of key effects",
-		["swc minifier: fixture/pr/11814_class_effect_order/input.js"]
 	],
 	[
 		"swc drops `1 instanceof 1`, which throws; only the `1 in 1` before it, throwing first, hides that",

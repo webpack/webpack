@@ -2763,7 +2763,8 @@ describe("one-pass minify of reads and calls on literals", () => {
 				{ compress: {}, mangle: false }
 			).code
 		).toMatchSnapshot();
-		// Beside a key that runs code, a static `prototype` keeps the class too, as making it throws.
+		// Beside a key that runs code, a static `prototype` keeps the class too, as making it throws;
+		// a key not known is taken to name no `prototype`, as esbuild and oxc take it.
 		const throwing = fixture(
 			"javascript",
 			"one-pass-minify-of-reads-and-calls-on-literals-should-keep-only-what-the-5"
@@ -2777,7 +2778,7 @@ describe("one-pass minify of reads and calls on literals", () => {
 		);
 		expect(
 			runProgram(minifyOnePass(program, { compress: {}, mangle: false }).code)
-		).toBe("TypeError\nTypeError\nTypeError");
+		).toBe("TypeError\nTypeError");
 	});
 
 	it("should fold a value read only by its null check into the optional chain it prints as", () => {

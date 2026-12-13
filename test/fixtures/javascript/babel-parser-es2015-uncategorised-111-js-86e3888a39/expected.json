@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";(class extends s{});g();",
+		"contains": "(class extends B{});",
 		"presets": [
 			"default"
 		],
