@@ -2957,6 +2957,14 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on an options parameter an `@overload` narrows with `& { p?: undefined }`", async () => {
+		expect(
+			await differences("narrowed-options", [
+				...callsOf("narrowedOptions", [["a"], ["bc"]])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on what an `@overload` copy decides when the program compiles", async () => {
 		expect(
 			await differences("folding", [...callsOf("folding", [[3], [0], [-2]])])
