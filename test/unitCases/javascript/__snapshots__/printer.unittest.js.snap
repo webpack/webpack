@@ -137,7 +137,7 @@ exports[`JavaScript minifier printing a SyntaxTree should read terser's compress
 
 exports[`JavaScript minifier printing a SyntaxTree should wrap or enclose the source, mapping what it printed of it 1`] = `"!function(e){e.a=1+g()}(typeof lib>\\"u\\"?lib={}:lib);"`;
 
-exports[`JavaScript minifier printing a SyntaxTree should wrap or enclose the source, mapping what it printed of it 2`] = `"aACAA,IAAYC,EAAWC"`;
+exports[`JavaScript minifier printing a SyntaxTree should wrap or enclose the source, mapping what it printed of it 2`] = `"aACAA,IADe,EACQC"`;
 
 exports[`JavaScript minifier printing a SyntaxTree should wrap or enclose the source, mapping what it printed of it 3`] = `"window.v=8;"`;
 

@@ -32,11 +32,11 @@ Program[0,176] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export { default as foo2 } from "foo.json"with{ type: "json" };
-export * from "foo.json"with{
+export { default as foo2 } from "foo.json"assert{ type: "json" };
+export * from "foo.json"assert{
   type: "json"
 };
-export * as foo3 from "foo.json"with{
+export * as foo3 from "foo.json"assert{
   type: "json"
 };
 ```
@@ -44,7 +44,7 @@ export * as foo3 from "foo.json"with{
 ## prints {"mode":"minify"}: code
 
 ```
-export{default as foo2}from"foo.json"with{type:"json"};export*from"foo.json"with{type:"json"};export*as foo3 from"foo.json"with{type:"json"};
+export{default as foo2}from"foo.json"assert{type:"json"};export*from"foo.json"assert{type:"json"};export*as foo3 from"foo.json"assert{type:"json"};
 ```
 
 ## prints {"mode":"copy"}: code

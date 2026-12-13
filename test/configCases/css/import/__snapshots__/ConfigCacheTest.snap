@@ -2073,7 +2073,10 @@ style2.css?foo=9
 @import url(style2.css)  screen and (orientation:landscape);
 @import url(style2.css) screen and (orientation:landscape);
 @import url(style2.css) (min-width: 100px);
-@import url(https://test.cases/path/../../../../configCases/css/import/external.css);
+body {
+	externally-imported: true;
+}
+
 @import url(https://test.cases/path/../../../../configCases/css/import/external.css) screen and (orientation:landscape);
 @import \\"//example.com/style.css\\";
 @import url('test.css?foo=1&bar=1');

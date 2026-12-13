@@ -799,7 +799,7 @@ webpack X.X.X compiled successfully
 asset main.js 2.22 KiB [emitted] [javascript module] [minimized] (name: main)
 asset chat.js 1.17 KiB [emitted] [javascript module] [minimized] (name: chat)
 asset workers/fibonacci.js 887 bytes [emitted] [javascript module] [minimized] (name: fibonacci)
-asset 936.js 172 bytes [emitted] [javascript module] [minimized]
+asset 936.js 170 bytes [emitted] [javascript module] [minimized]
 asset 129.js 151 bytes [emitted] [javascript module] [minimized]
 chunk (runtime: 9a81d90cfd0dfd13d748, main) 129.js 103 bytes [rendered]
   > ./fibonacci ./fib-worker.js 2:29-50

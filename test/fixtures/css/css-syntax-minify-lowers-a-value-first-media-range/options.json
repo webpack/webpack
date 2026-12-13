@@ -1,0 +1,8 @@
+[
+	{
+		"mode": "minify",
+		"environment": {
+			"browsers": ["chrome 80", "safari 12"]
+		}
+	}
+]

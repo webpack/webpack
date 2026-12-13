@@ -6557,7 +6557,7 @@ declare class CssLoadingRuntimeModule extends RuntimeModule {
 	 */
 	static getSourceBasicTypes(module: Module): ReadonlySet<string>;
 }
-declare abstract class CssModule extends NormalModule {
+declare abstract class CssModule extends NormalModule<CssModuleState> {
 	cssLayer: CssLayer;
 	supports: Supports;
 	media: Media;
@@ -6717,6 +6717,10 @@ declare interface CssModuleParserOptions {
 	 */
 	urlHints?: UrlHintRule[];
 }
+type CssModuleState = ModuleState & { buildInfo: NormalModuleBuildInfo } & {
+	buildInfo: CssModuleBuildInfo;
+	buildMeta: CssModuleBuildMeta;
+};
 declare class CssModulesPlugin {
 	constructor();
 
@@ -10258,7 +10262,7 @@ declare interface EmbeddedSourceInfo {
 	module: Module;
 
 	/**
-	 * which of that language's productions this is, where more than one can be embedded - a `style=""` holds `"block-contents"`, an inline `<style>` an `"embedded-stylesheet"`. Absent where the language has only one
+	 * which of that language's productions this is, where more than one can be embedded - a `style=""` holds `"block-contents"`, an inline `<style>` an `"embedded-stylesheet"`, and an HTML fragment names the element it is the inner HTML of (`parser.html.as`). Absent where the language has only one
 	 */
 	as?: string;
 }
@@ -10927,6 +10931,12 @@ declare interface Environment {
 	 * @since 5.111.0
 	 */
 	topLevelAwait?: boolean;
+
+	/**
+	 * The environment supports `Uint8Array.fromBase64()`.
+	 * @since 5.114.0
+	 */
+	uint8ArrayFromBase64?: boolean;
 }
 declare class EnvironmentPlugin {
 	/**
@@ -12158,7 +12168,7 @@ declare interface ExternalItemValueWithOptions {
 	 */
 	sideEffects?: boolean;
 }
-declare class ExternalModule extends Module {
+declare class ExternalModule extends Module<ExternalModuleState> {
 	/**
 	 * Creates an instance of ExternalModule.
 	 */
@@ -12339,6 +12349,7 @@ declare interface ExternalModuleInfo {
 	linkedImports?: Map<string, string>;
 }
 type ExternalModuleRequest = string | string[] | RequestRecord;
+type ExternalModuleState = ModuleState & { buildInfo: ExternalModuleBuildInfo };
 type Externals =
 	| string
 	| RegExp
@@ -13285,6 +13296,11 @@ type GivenCompressOptions = Partial<CompressOptions> &
  */
 declare interface GivenFormatOptions {
 	code?: boolean;
+
+	/**
+	 * whether a string the source writes quoted may print as a template literal, undefined until read from `ecma`
+	 */
+	templateLiteral?: boolean;
 	ast?: boolean;
 
 	/**
@@ -14385,11 +14401,11 @@ declare interface HtmlParserOptions {
 							| "css-url"
 							| "stylesheet"
 							| "script-module"
-							| "srcdoc"
 							| "src"
 							| "srcset"
 							| "stylesheet-style"
-							| "stylesheet-style-attribute";
+							| "stylesheet-style-attribute"
+							| "srcdoc";
 				  }
 		  )[];
 
@@ -23050,6 +23066,11 @@ declare abstract class LocConverter {
 	pos: number;
 
 	/**
+	 * The length of the text it reads positions in.
+	 */
+	get inputLength(): number;
+
+	/**
 	 * Sets `line` and `column` to those of a position: a `\n` is the last column
 	 * of its own line. The `\n`s are found once, a lookup is a binary search.
 	 */
@@ -24677,7 +24698,9 @@ declare interface MkdirSync {
 		options?: null | string | number | MakeDirectoryOptions
 	): undefined | string;
 }
-declare class Module extends DependenciesBlock {
+declare class Module<
+	TState extends ModuleState = ModuleState
+> extends DependenciesBlock {
 	/**
 	 * Creates an instance of Module.
 	 */
@@ -24691,8 +24714,8 @@ declare class Module extends DependenciesBlock {
 	factoryMeta?: FactoryMeta;
 	useSourceMap: boolean;
 	useSimpleSourceMap: boolean;
-	buildMeta?: BuildMeta;
-	buildInfo?: BuildInfo;
+	buildMeta?: TState["buildMeta"];
+	buildInfo?: TState["buildInfo"];
 	presentationalDependencies?: Dependency[];
 	codeGenerationDependencies?: Dependency[];
 
@@ -26409,18 +26432,6 @@ declare interface ModuleSettings {
 	type?: string;
 
 	/**
-	 * Options for parsing.
-	 */
-	parser?:
-		| AssetParserOptions
-		| EmptyParserOptions
-		| CssParserOptions
-		| CssModuleParserOptions
-		| JavascriptParserOptions
-		| JsonParserOptions
-		| { [index: string]: any };
-
-	/**
 	 * The options for the module generator.
 	 */
 	generator?:
@@ -26430,6 +26441,18 @@ declare interface ModuleSettings {
 		| CssModuleGeneratorOptions
 		| HtmlGeneratorOptions
 		| JsonGeneratorOptions
+		| { [index: string]: any };
+
+	/**
+	 * Options for parsing.
+	 */
+	parser?:
+		| AssetParserOptions
+		| EmptyParserOptions
+		| CssParserOptions
+		| CssModuleParserOptions
+		| JavascriptParserOptions
+		| JsonParserOptions
 		| { [index: string]: any };
 
 	/**
@@ -26453,6 +26476,14 @@ declare interface ModuleSettings {
 	 * @experimental
 	 */
 	threads?: boolean;
+}
+
+/**
+ * The property types a module subclass can specialize.
+ */
+declare interface ModuleState {
+	buildInfo: BuildInfo;
+	buildMeta: BuildMeta;
 }
 declare abstract class ModuleTemplate {
 	type: string;
@@ -27207,13 +27238,15 @@ declare interface NodeTemplatePluginOptions {
 }
 type NodeWebpackOptions = false | NodeOptions;
 type NonNullable<T> = T & {};
-declare class NormalModule extends Module {
+declare class NormalModule<
+	TState extends NormalModuleState = NormalModuleState
+> extends Module<TState> {
 	constructor(__0: NormalModuleCreateData<string>);
 	request: string;
 	userRequest: string;
 	rawRequest: string;
 	binary: boolean;
-	parser?: Parser;
+	parser?: Parser<NormalModule>;
 	parserOptions?:
 		| AssetParserOptions
 		| EmptyParserOptions
@@ -27222,7 +27255,7 @@ declare class NormalModule extends Module {
 		| JavascriptParserOptions
 		| JsonParserOptions
 		| { [index: string]: any };
-	generator?: Generator;
+	generator?: Generator<NormalModule>;
 	generatorOptions?:
 		| AssetGeneratorOptions
 		| EmptyGeneratorOptions
@@ -27660,6 +27693,7 @@ declare class NormalModuleReplacementPlugin {
 	 */
 	apply(compiler: Compiler): void;
 }
+type NormalModuleState = ModuleState & { buildInfo: NormalModuleBuildInfo };
 declare abstract class NormalReexportItem {
 	name: string;
 	ids: string[];
@@ -31377,6 +31411,12 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 	retract(index: number): void;
 
 	/**
+	 * Follow a cut out of a retractable piece's text with its mappings: those
+	 * into what went are dropped, those past it move back by its length.
+	 */
+	cutMappings(index: number, from: number, length: number): void;
+
+	/**
 	 * Whether the output after a piece holds a character outside ASCII, the
 	 * comments still waiting to be placed included.
 	 */
@@ -34656,6 +34696,7 @@ declare abstract class RuntimeTemplate {
 	supportsObjectHasOwn(): boolean;
 	supportsSymbol(): boolean;
 	supportsObjectAssign(): boolean;
+	supportsUint8ArrayFromBase64(): undefined | boolean;
 	supportsDomIterable(): boolean;
 	supportsDomAppendRemove(): boolean;
 	supportsForOf(): boolean;
@@ -36860,11 +36901,11 @@ type SourceType =
 	| "preload"
 	| "script-module"
 	| "modulepreload"
-	| "srcdoc"
 	| "src"
 	| "srcset"
 	| "stylesheet-style"
 	| "stylesheet-style-attribute"
+	| "srcdoc"
 	| "msapplication-task";
 type SourceTypeOrResolver =
 	| "html"
@@ -36875,11 +36916,11 @@ type SourceTypeOrResolver =
 	| "preload"
 	| "script-module"
 	| "modulepreload"
-	| "srcdoc"
 	| "src"
 	| "srcset"
 	| "stylesheet-style"
 	| "stylesheet-style-attribute"
+	| "srcdoc"
 	| "msapplication-task"
 	| ((attrs: Map<string, string>, css: boolean) => SourceType);
 type SourceValue = string | Buffer;
@@ -41617,6 +41658,11 @@ declare namespace exports {
 		 * `../` per `<base href>` path segment, prepended to the auto-public-path undo path so a relative base doesn't misdirect bundled URLs
 		 */
 		baseUrlPrefix?: string;
+
+		/**
+		 * the element whose inner HTML the page is, as `parser.html.as` names it; absent for a whole document
+		 */
+		fragmentContext?: string;
 	}
 
 	/**
@@ -44005,7 +44051,7 @@ declare namespace exports {
 				HtmlPrintOptions,
 				"renderEmbeddedSource" | "deferEmbeddedSource"
 			> & {
-				as?: "srcdoc";
+				as?: string;
 				environment?: CssEnvironment;
 				css?: {
 					convertLengthUnits?: boolean;
@@ -44981,7 +45027,9 @@ declare namespace exports {
 		JsonModuleBuildInfo,
 		BuildInfo,
 		BuildMeta,
+		ModuleState,
 		NormalModuleBuildInfo,
+		NormalModuleState,
 		ConcatenatedModuleBuildInfo,
 		SyncWasmModuleBuildMeta,
 		Asset,

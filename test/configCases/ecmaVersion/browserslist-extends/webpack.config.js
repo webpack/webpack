@@ -40,6 +40,7 @@ module.exports = {
 			  "symbol": false,
 			  "templateLiteral": false,
 			  "topLevelAwait": false,
+			  "uint8ArrayFromBase64": false,
 			}
 		`);
 				expect(compilation.options.externalsPresets).toMatchInlineSnapshot(`

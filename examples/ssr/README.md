@@ -494,7 +494,7 @@ client:
   assets by path *.css 440 bytes
     asset main.css 231 bytes [emitted] [minimized] (name: main)
     asset page_js-page_css.css 209 bytes [emitted] [minimized]
-  Entrypoint main 217 KiB = main.js 216 KiB main.css 231 bytes
+  Entrypoint main 216 KiB = main.js 216 KiB main.css 231 bytes
   chunk (runtime: main) main.js, main.css (main) 650 KiB (javascript) 176 bytes (css) 9.15 KiB (runtime) [entry] [rendered]
     > ./example.js main
     runtime modules 9.15 KiB 11 modules
@@ -518,7 +518,7 @@ client:
   client (webpack X.X.X) compiled successfully
 
 server:
-  asset main.mjs 4.59 KiB [emitted] [javascript module] [minimized] (name: main)
+  asset main.mjs 4.48 KiB [emitted] [javascript module] [minimized] (name: main)
   asset page_js-page_css.mjs 591 bytes [emitted] [javascript module] [minimized]
   asset page_js-page_css.css 209 bytes [emitted] [minimized]
   chunk (runtime: main) main.mjs (main) 5.07 KiB (javascript) 6.06 KiB (runtime) [entry] [rendered]

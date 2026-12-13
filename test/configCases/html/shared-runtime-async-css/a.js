@@ -4,5 +4,5 @@ it("should load a stylesheet that is initial only for another page", async () =>
 	const links = document.getElementsByTagName("link");
 	expect(links).toHaveLength(1);
 	expect(links[0].href).toContain("shared.css");
-	expect(getComputedStyle(document.body).getPropertyValue("color")).toBe(" red");
+	expect(getComputedStyle(document.body).getPropertyValue("color")).toBe("red");
 });

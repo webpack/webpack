@@ -7,7 +7,7 @@ it("should load the stylesheet its hashed name points at", async () => {
 	// The neutral runtime guards the DOM, so the stylesheet only lands where there is one.
 	if (typeof document !== "undefined") {
 		expect(getComputedStyle(document.body).getPropertyValue("background")).toBe(
-			" red"
+			"red"
 		);
 	}
 });

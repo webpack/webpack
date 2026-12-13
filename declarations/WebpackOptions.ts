@@ -1307,6 +1307,11 @@ export interface Environment {
 	 * @since 5.111.0
 	 */
 	topLevelAwait?: boolean;
+	/**
+	 * The environment supports `Uint8Array.fromBase64()`.
+	 * @since 5.114.0
+	 */
+	uint8ArrayFromBase64?: boolean;
 }
 
 /**

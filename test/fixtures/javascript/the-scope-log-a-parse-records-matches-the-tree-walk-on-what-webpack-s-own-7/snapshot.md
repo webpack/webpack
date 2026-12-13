@@ -30,15 +30,15 @@ Program[0,106] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import j from "./a.json"with{ type: "json" };
-export { k } from "./b.json"with{ type: "json" };
+import j from "./a.json"assert{ type: "json" };
+export { k } from "./b.json"assert{ type: "json" };
 j;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-import j from"./a.json"with{type:"json"};export{k}from"./b.json"with{type:"json"};j;
+import j from"./a.json"assert{type:"json"};export{k}from"./b.json"assert{type:"json"};j;
 ```
 
 ## prints {"mode":"copy"}: code

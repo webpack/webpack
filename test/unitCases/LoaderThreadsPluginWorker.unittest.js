@@ -5,7 +5,8 @@ const LoaderThreadsPlugin = require("../../lib/loaders/LoaderThreadsPlugin");
 const DeferredTransferResult = require("../../lib/worker/DeferredTransferResult");
 const v8 = require("v8");
 const { createRemoteServer } = require("../../lib/loaders/remoteObjects");
-const { decodeError } = require("../../lib/worker/protocol");
+const WorkerJobCloneError = require("../../lib/errors/WorkerJobCloneError");
+const { decodeError, encodeError } = require("../../lib/worker/protocol");
 
 const FIXTURE = path.resolve(__dirname, "../fixtures/loader-worker");
 const RESOURCE = path.join(FIXTURE, "value.js");
@@ -27,6 +28,18 @@ const runLoaders = async (context, data) => {
 /** @typedef {import("../../lib/worker/protocol").RpcContext} LoaderContext */
 /** @typedef {import("../../lib/worker/protocol").EncodedError} EncodedError */
 /** @typedef {import("../../lib/worker/protocol").CloneableValue} CloneableValue */
+/** @typedef {import("../../lib/loaders/LoaderThreadsPlugin").LoaderDiagnostic} LoaderDiagnostic */
+
+/**
+ * @param {LoaderDiagnostic[]} diagnostics what a job's loaders emitted
+ * @returns {[string, string, number | undefined][]} each one's kind, message and loader index
+ */
+const readDiagnostics = (diagnostics) =>
+	diagnostics.map(([kind, error, index]) => [
+		kind,
+		decodeError(error).message,
+		index
+	]);
 
 /**
  * @param {Partial<LoaderWorkerData>=} overrides data overrides
@@ -65,9 +78,10 @@ const createData = (overrides = {}) => ({
 
 /**
  * @param {Record<string, (args: CloneableValue[]) => CloneableValue>=} handlers main-thread handlers
+ * @param {boolean=} validatedOptions whether another thread already validated the options
  * @returns {{ context: LoaderContext, calls: [string, CloneableValue[]][], emitted: [string, string][] }} the RPC context, what it received and the files emitted
  */
-const createContext = (handlers = {}) => {
+const createContext = (handlers = {}, validatedOptions = false) => {
 	/** @type {[string, CloneableValue[]][]} */
 	const calls = [];
 	// Plain stand-ins for webpack's objects: the server only reads and writes keys
@@ -108,8 +122,7 @@ const createContext = (handlers = {}) => {
 			},
 			// The real proxy round trip, minus the thread: a structured clone each way
 			callMainSync: (method, args) => {
-				// No other thread validated these loader options yet
-				if (method === "isValidatedOptions") return false;
+				if (method === "isValidatedOptions") return validatedOptions;
 				if (method !== "remote") {
 					throw new Error(`unexpected synchronous main call: ${method}`);
 				}
@@ -192,6 +205,33 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 		expect(result.cacheable).toBe(true);
 	});
 
+	it("lets compiler.options.loader set fs", async () => {
+		const { context } = createContext();
+		const result = await runLoaders(
+			context,
+			createData({
+				loader: { fs: "custom" },
+				loaders: [{ loader: path.join(FIXTURE, "fs.js"), options: undefined }]
+			})
+		);
+
+		expect(firstValue(result)).toBe('module.exports = "custom";');
+	});
+
+	it("gives loaders an uncached CachedInputFileSystem by default", async () => {
+		const { context } = createContext();
+		const result = await runLoaders(
+			context,
+			createData({
+				loaders: [
+					{ loader: path.join(FIXTURE, "fs-methods.js"), options: undefined }
+				]
+			})
+		);
+
+		expect(firstValue(result)).toBe("function:function");
+	});
+
 	it("parses JSON and query-string loader options", async () => {
 		const { context } = createContext();
 		const json = await runLoaders(
@@ -219,6 +259,23 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 			})
 		);
 		expect(firstValue(query)).toContain(":8");
+	});
+
+	it("runs a custom option check when another thread validated the options", async () => {
+		const { context } = createContext({}, true);
+		const result = await runLoaders(
+			context,
+			createData({
+				loaders: [
+					{
+						loader: path.join(FIXTURE, "options-check.js"),
+						options: { name: "value" }
+					}
+				]
+			})
+		);
+
+		expect(firstValue(result)).toMatch(/:true:custom check ran$/);
 	});
 
 	it("forwards logger calls with child names", async () => {
@@ -253,28 +310,26 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 		]);
 	});
 
-	it("forwards warnings and errors with the loader index", async () => {
+	it("returns warnings and errors with the loader index", async () => {
 		const { context, calls } = createContext();
-		await runLoaders(
-			context,
-			createData({
-				loaders: [{ loader: path.join(FIXTURE, "warn.js"), options: undefined }]
-			})
-		);
+		const result =
+			/** @type {import("../../lib/loaders/LoaderThreadsPlugin").WorkerLoaderResult} */ (
+				await runLoaders(
+					context,
+					createData({
+						loaders: [
+							{ loader: path.join(FIXTURE, "warn.js"), options: undefined }
+						]
+					})
+				)
+			);
 
-		const warning = firstCall(calls, "emitWarning");
-		if (warning === undefined) throw new Error("no warning forwarded");
-		expect(decodeError(/** @type {EncodedError} */ (warning[0])).message).toBe(
-			"worker warning"
-		);
-		expect(warning[1]).toBe(0);
-
-		const error = firstCall(calls, "emitError");
-		if (error === undefined) throw new Error("no error forwarded");
-		expect(decodeError(/** @type {EncodedError} */ (error[0])).message).toBe(
-			"worker error"
-		);
-		expect(error[1]).toBe(0);
+		expect(readDiagnostics(result.diagnostics)).toEqual([
+			["warning", "worker warning", 0],
+			["error", "worker error", 0]
+		]);
+		// sent with the outcome, so an attempt that falls back leaves none
+		expect(calls).toHaveLength(0);
 	});
 
 	it("bridges resolve, getResolve, loadModule, importModule and exec", async () => {
@@ -439,6 +494,59 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 		expect(error.message).toMatch(/Passing a function to webpack's objects/);
 	});
 
+	it("rejects a job whose imported module's exports cannot be copied", async () => {
+		const { context } = createContext({
+			importModule: () => {
+				// what the main thread's clone failure arrives as
+				throw decodeError(
+					encodeError(new WorkerJobCloneError("could not be cloned"))
+				);
+			}
+		});
+		const error = /** @type {Error & { loaderThreadUnsupported?: boolean }} */ (
+			await runLoaders(
+				context,
+				createData({
+					loaders: [
+						{
+							loader: path.join(FIXTURE, "import-module.js"),
+							options: undefined
+						}
+					]
+				})
+			).catch((err) => err)
+		);
+		expect(error.loaderThreadUnsupported).toBe(true);
+		expect(error.message).toMatch(
+			/Importing a module whose exports cannot be copied/
+		);
+	});
+
+	it.each(["getNumberOfWarnings", "clearWarningsAndErrors"])(
+		"rejects a job whose loader calls this._module.%s after emitting",
+		async (method) => {
+			const { context } = createContext();
+			const error =
+				/** @type {Error & { loaderThreadUnsupported?: boolean }} */ (
+					await runLoaders(
+						context,
+						createData({
+							loaders: [
+								{
+									loader: path.join(FIXTURE, "module-diagnostics.js"),
+									options: { method }
+								}
+							]
+						})
+					).catch((err) => err)
+				);
+			expect(error.loaderThreadUnsupported).toBe(true);
+			expect(error.message).toContain(
+				`Reading \`this._module.${method}\` after emitting a warning or an error is not supported`
+			);
+		}
+	);
+
 	it("copies plain data plugins added and keeps the thread's own keys", async () => {
 		const { context } = createContext();
 		/**
@@ -568,7 +676,7 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 	});
 
 	it("warns with the main-thread prefix when a source map cannot be read", async () => {
-		const { context, calls } = createContext({
+		const { context } = createContext({
 			readResource: () => {
 				throw new Error("missing.map not found");
 			}
@@ -587,13 +695,14 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 			})
 		);
 
-		const warning = firstCall(calls, "emitWarning");
-		if (warning === undefined) throw new Error("no warning forwarded");
-		expect(
-			decodeError(/** @type {EncodedError} */ (warning[0])).message
-		).toMatch(/^Failed to parse source map\./);
+		const [warning] = readDiagnostics(
+			/** @type {import("../../lib/loaders/LoaderThreadsPlugin").WorkerLoaderResult} */ (
+				result
+			).diagnostics
+		);
+		expect(warning[1]).toMatch(/^Failed to parse source map\./);
 		// no loader owns this warning; the main thread adds it module-level
-		expect(warning.length).toBe(1);
+		expect(warning).toEqual(["warning", warning[1], undefined]);
 		expect(firstValue(result)).toContain("sourceMappingURL");
 	});
 });

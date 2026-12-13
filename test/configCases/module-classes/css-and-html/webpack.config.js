@@ -6,14 +6,15 @@ const HtmlModule = require("../../../../lib/html/HtmlModule");
 /** @import { Configuration } from "../../../../" */
 /** @import NormalModule from "../../../../lib/module/NormalModule.js" */
 
-/** @type {Map<string, abstract new (...args: never[]) => NormalModule>} */
-const expectedClasses = new Map([
+/** @type {[string, abstract new (...args: never[]) => NormalModule][]} */
+const expectedClassEntries = [
 	["css", CssModule],
 	["css/auto", CssModule],
 	["css/global", CssModule],
 	["css/module", CssModule],
 	["html", HtmlModule]
-]);
+];
+const expectedClasses = new Map(expectedClassEntries);
 
 /** @type {Configuration} */
 module.exports = {

@@ -35,7 +35,7 @@ module.exports = {
 - `experiments.threads` must be on; otherwise the rule flag is ignored and every chain runs on the main thread.
 - `module.rules[].threads` defaults to `false`: with `experiments.threads` on, a module runs its whole loader chain in a worker only when a matching rule sets `threads: true`, and a later matching rule can set it back with `threads: false`. Modules without loaders never go to a thread.
 - Each thread keeps one options object per distinct loader options and hands it to every job, as the main thread hands every module of a rule the same object: loaders such as babel-loader cache what they build from their options by the object, and a fresh copy per job would make `@babel/core` load its presets again for every module.
-- Once a thread finds a loader's options valid for its schema (`this.getOptions(schema)`), it tells the main thread, and other threads skip validating the same loader, schema and options: compiling a schema costs a fresh thread 110-150ms, the time of 20-30 Babel jobs.
+- Once a thread finds a loader's options valid for its schema (`this.getOptions(schema)`), it tells the main thread, and other threads skip validating the same loader, schema and options: compiling a schema costs a fresh thread 110-150ms, the time of 20-30 Babel jobs. A custom `check` passed as the second or third argument runs on every job and is never cached, as on the main thread. Options are keyed by content on every call, so a loader that changes them gets them validated again; only plain data can be cached.
 - A job prefers a thread that already loaded its loaders: an idle one first and, with every thread running, one up to 10 jobs busier than a thread that would load them again. Babel or Sass then load on fewer threads (a project with 100 JSX and 20 SCSS files ran about 10% faster).
 - Loader jobs run on the same threads as `compiler.worker`, so `experiments.threads.max` limits both. Compilers in one process share one pool, which grows to the largest effective `max` any of them asks for (each `max` is capped at one less than the CPU count): `max` is not a per-compiler cap. A compiler with `max: 0` runs its loaders on the main thread instead of sharing that pool.
 
@@ -73,7 +73,7 @@ These send the module to the main thread, so the build still works:
 
 - a custom `inputFileSystem` / memfs (the module falls back to the main thread)
 - a `loaderContext.fs` replaced through `loader.fs`, the `loader` hook or `beforeLoaders` (the module falls back to the main thread)
-- a `readResource` hook for the module's initial resource (the module falls back to the main thread; source maps use the main-thread hook)
+- a `readResource` tap or interceptor for the module's initial resource (the module falls back to the main thread; source maps use the main-thread hook)
 - functions or symbols inside loader options
 - passing one of the loader's own functions (not one it got from them), a symbol or an unsupported class instance to `this._module`, `this._compilation` or `this._compiler`, such as a hook tap (the module falls back to the main thread)
 

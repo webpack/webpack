@@ -36,21 +36,6 @@ const { getTargetProperties } = require("../../lib/config/target");
 // same, so a higher number would only buy leniency acorn should not have.
 const CEILING = 2030;
 
-// Each version at which `esX` changes its answer, newest first. Anything
-// between two rungs is the lower one, which is what makes the search below a
-// plain descending scan.
-const ES_VERSIONS = (() => {
-	/** @type {number[]} */
-	const versions = [];
-	let previous;
-	for (let version = 2015; version <= CEILING; version++) {
-		const signature = JSON.stringify(getTargetProperties(`es${version}`, "/"));
-		if (signature !== previous) versions.push(version);
-		previous = signature;
-	}
-	return [5, ...versions].reverse();
-})();
-
 /**
  * Syntax `output.environment` states the availability of, by the shape the
  * parser gives it. A flag missing from here and from `NON_SYNTAX` below is a
@@ -135,7 +120,8 @@ const NON_SYNTAX = new Set([
 	"globalThis",
 	"hasOwn",
 	"objectAssign",
-	"symbol"
+	"symbol",
+	"uint8ArrayFromBase64"
 ]);
 
 // Syntax a target can lack whatever its ECMAScript version — `electron10-main`
@@ -144,6 +130,24 @@ const NON_SYNTAX = new Set([
 const VERSION_INDEPENDENT = new Set(["dynamicImport", "module"]);
 
 const SYNTAX_FLAGS = new Set(SYNTAX.map(([flag]) => flag));
+
+// Library APIs and version-independent flags must not raise the grammar tier.
+// Each rung is the first version with that syntax, newest first.
+const ES_VERSIONS = (() => {
+	/** @type {number[]} */
+	const versions = [];
+	let previous;
+	for (let version = 2015; version <= CEILING; version++) {
+		const signature = JSON.stringify(
+			Object.entries(getTargetProperties(`es${version}`, "/")).filter(
+				([flag]) => !NON_SYNTAX.has(flag) && !VERSION_INDEPENDENT.has(flag)
+			)
+		);
+		if (signature !== previous) versions.push(version);
+		previous = signature;
+	}
+	return [5, ...versions].reverse();
+})();
 
 // A new `esX` flag is a decision — grammar or library — that only a person can
 // make, so make forgetting it loud rather than silent.

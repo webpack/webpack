@@ -6,7 +6,7 @@ it("should load the stylesheet of a mixed chunk that is initial for another entr
 		expect(links).toHaveLength(1);
 		expect(links[0].href).toContain("shared.");
 		expect(getComputedStyle(document.body).getPropertyValue("color")).toBe(
-			" red"
+			"red"
 		);
 		await import("./feature.js");
 		expect(document.getElementsByTagName("link")).toHaveLength(1);
