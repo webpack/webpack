@@ -12,9 +12,9 @@ exports[`ConfigTestCases optimization minify-javascript exported tests minify-tr
 
 exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve assignments when joining bare declarations across blocks 2`] = `"function e(e,a){if(e)var r=a.push(1);a.push(2);var o=a.push(3);return[a.push(4),r,o]}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve captured values beside nested functions with their own variables 1`] = `"function capture(make){var source=make();return[function(){var copy=source;return copy.value+copy.value},function(){var source=make();for(var index=0;index<source.value;index++)var copy=index;return copy},()=>make().value]}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve captured values beside nested functions with their own variables 1`] = `"function capture(make){var source=make();return[function(){var copy=source;return copy.value+copy.value},function(){for(var source=make(),index=0;index<source.value;index++)var copy=index;return copy},()=>make().value]}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve captured values beside nested functions with their own variables 2`] = `"function e(e){var a=e();return[function(){var e=a;return e.value+e.value},function(){var a=e();for(var t=0;t<a.value;t++)var r=t;return r},()=>e().value]}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve captured values beside nested functions with their own variables 2`] = `"function e(e){var a=e();return[function(){var e=a;return e.value+e.value},function(){for(var a=e(),t=0;t<a.value;t++)var r=t;return r},()=>e().value]}"`;
 
 exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies of variables initialized inside a loop 1`] = `"function capture(values){let readers=[];for(var index=0;index<values.length;index++){var source=values[index];!function(){var copy=source;readers.push(()=>copy.value+copy.value)}()}return readers}"`;
 
