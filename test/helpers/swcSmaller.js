@@ -11,7 +11,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"a second pass of webpack's own output closes it, which the one pass is still to do: `JS_PASSES=2` measures it",
 		[
-			"swc minifier: fixture/check/1/input.js",
 			"swc minifier: fixture/issues/11083/input.js",
 			"swc minifier: fixture/issues/11512/input.js",
 			"swc minifier: fixture/issues/11977/input.js",
@@ -87,7 +86,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: global_defs/mixed",
 			"swc minifier: fixture/issues/8228/input.js",
 			"swc minifier: fixture/issues/drop-console-value-refs/input.js",
-			"swc minifier: fixture/projects/yui/3/input.js",
 			"swc minifier: fixture/issues/6957/exponential/input.js",
 			"swc minifier: fixture/issues/6957/number-tostring/input.js",
 			"swc minifier: fixture/issues/8465/input.js",
@@ -201,14 +199,11 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc writes a variable's value at its one read and drops the variable, an alias of another binding or an assignment folded into its next read included",
 		[
-			"swc minifier: fixture/issues/7402/input.js",
 			"swc minifier: fixture/issues/react-countup/2/input.js",
 			"swc minifier: fixture/pr/11446/input.js",
 			"swc minifier: fixture/projects/yui/11/input.js",
-			"terser compress: classes/class_duplication_2",
 			"terser compress: collapse_vars/collapse_vars_array",
 			"terser compress: drop-unused/issue_2768",
-			"terser compress: drop-unused/issue_t161_top_retain_13",
 			"terser compress: functions/duplicate_argnames",
 			"terser compress: functions/issue_2663_1",
 			"terser compress: functions/issue_2663_3",
@@ -224,18 +219,11 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/5693/input.js",
 			"swc minifier: fixture/issues/7739/1/input.js",
 			"swc minifier: fixture/issues/7847/input.js",
-			"swc minifier: fixture/issues/8718/2/input.js",
-			"swc minifier: fixture/issues/8718/5/input.js",
-			"swc minifier: fixture/issues/8718/6/input.js",
 			"swc minifier: fixture/next/66237/input.js",
 			"swc minifier: fixture/projects/next/extra/if_return/.3/input.js",
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/index.ddc4110d/input.js",
 			"swc minifier: full/size/6d52ebcc72a64f1f1ef2594baecb5dcab49b1a32/input.js"
 		]
-	],
-	[
-		"swc goes further than webpack on what terser's `drop-unused` tests cover",
-		["terser compress: drop-unused/issue_t161_top_retain_14"]
 	],
 	[
 		"swc goes further than webpack on what terser's `collapse_vars` tests cover",
@@ -254,7 +242,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/next/46887-2/input.js",
 			"swc minifier: fixture/next/54192/1/input.js",
 			"swc minifier: fixture/next/66378/input.js",
-			"swc minifier: fixture/next/feedback-1/reduced/1/input.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
 			"swc minifier: fixture/next/octokit/static/chunks/357-72bd409f1472b1b8/input.js"
 		]
@@ -333,8 +320,7 @@ const SWC_SMALLER_BY_REASON = [
 		"swc goes further than webpack on what swc's `fixture/simple` tests cover",
 		[
 			"swc minifier: fixture/simple/if/var/input.js",
-			"swc minifier: fixture/simple/inline/4/input.js",
-			"swc minifier: fixture/simple/inline/6/input.js"
+			"swc minifier: fixture/simple/inline/4/input.js"
 		]
 	],
 	[
@@ -435,10 +421,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"where a declaration goes: a `let`, `var` or function declaration placed earlier or later, or its first value assigned apart",
-		[
-			"swc minifier: fixture/issues/12192/input.js",
-			"swc minifier: fixture/projects/mootools/7/input.js"
-		]
+		["swc minifier: fixture/issues/12192/input.js"]
 	],
 	[
 		"mangled-name choice: the same program with other mangled names, or one name given to other bindings",
@@ -596,6 +579,10 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: switch/issue_441_1",
 			"terser compress: switch/issue_441_2"
 		]
+	],
+	[
+		"swc takes a relation of unknown operands, and a class's static computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
+		["swc minifier: fixture/pr/11814_class_effect_order/input.js"]
 	]
 ];
 

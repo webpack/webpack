@@ -271,8 +271,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what oxc's `peephole/minimize_statements.rs` tests cover",
 		[
-			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:3b945dbb",
-			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:cfe1e0d2",
 			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:14732ddb",
 			"oxc minifier: peephole/minimize_statements.rs:test_inline_single_use_function_declaration:0f3efe27"
 		]
@@ -295,10 +293,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc goes further than webpack on what terser's `collapse_vars` tests cover",
-		[
-			"terser compress: collapse_vars/collapse_vars_switch",
-			"terser compress: collapse_vars/cascade_if_1"
-		]
+		["terser compress: collapse_vars/collapse_vars_switch"]
 	],
 	[
 		"mangled-name choice: the same program with other mangled names, or one name given to other bindings",
@@ -679,6 +674,31 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/minimize_conditions.rs:test_substitute_return:a8ef0b7a",
 			"oxc minifier: peephole/minimize_conditions.rs:test_substitute_break_for_throw:8e4078ea"
+		]
+	],
+	[
+		"oxc takes a relation of unknown operands, and a class's static computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
+		[
+			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:058afa31",
+			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:7bd2777e",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:1858505e",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:5090748d",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:05b9c5f0",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:322c59dc",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:3a822217",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:92dd079c",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:d5113039",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:3d0fe40c",
+			"oxc minifier: ecmascript/value_type.rs:binary_tests:058afa31",
+			"oxc minifier: ecmascript/value_type.rs:binary_tests:7bd2777e",
+			"oxc minifier: peephole/manual_pure_functions.rs:relational:b7ef1faa",
+			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:0afd5ce2",
+			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:2f9eb778",
+			"swc minifier: fixture/simple/sequences/.0001/input.js",
+			"terser compress: issue-143/transformation_sort_order_greater_or_equal",
+			"terser compress: issue-143/transformation_sort_order_lesser_or_equal",
+			"terser compress: pure_funcs/relational",
+			"terser compress: typescript/typescript_disabled_call_type_parameters_are_valid_js"
 		]
 	]
 ];
