@@ -354,6 +354,31 @@ describe("path against the running Node.js", () => {
 			expect(differences).toEqual([]);
 		});
 
+		it("should read every ASCII character in a file URL as Node.js does", () => {
+			/** @type {string[]} */
+			const differences = [];
+			for (let code = 0; code < 128; code++) {
+				const char = String.fromCharCode(code);
+				for (const windows of [false, true]) {
+					for (const href of [
+						`file:///C:/a${char}b`,
+						`file:///a/${char}`,
+						`file:///${char}/b`,
+						`file:///a/.${char}/b`,
+						`file:///a/${char}./b`
+					]) {
+						if (
+							outcome(() => ours.fileURLToPath(href, { windows })) !==
+							outcome(() => url.fileURLToPath(href, { windows }))
+						) {
+							differences.push(describeCall("fileURLToPath", [href]));
+						}
+					}
+				}
+			}
+			expect(differences).toEqual([]);
+		});
+
 		it("should use the current directory and platform of Node.js", () => {
 			expect(ours.path.resolve("a")).toBe(nodePath.resolve("a"));
 			expect(ours.path.resolve()).toBe(nodePath.resolve());
