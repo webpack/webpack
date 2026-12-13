@@ -39,6 +39,9 @@ const Mode = {
 	Both: OR | AND
 };
 
+// A member of the enum read into a constant, as the CSS parser's `NODE_TYPE_AT_RULE` is.
+const MODE_ON = Mode.On;
+
 /**
  * @returns {i32} the folded constants, together
  */
@@ -94,7 +97,7 @@ function mode(mode) {
 	switch (mode) {
 		case Mode.Off:
 			return 1;
-		case Mode.On:
+		case MODE_ON:
 			return 2;
 		case Mode.Both:
 			return 3;

@@ -5,7 +5,14 @@
 
 /** @import { i32 } from "../../../tooling/ironclad/numbers" */
 
-const { Color, Counter, LIMIT, SQUARES, orDash } = require("./linked-parts");
+const {
+	Color,
+	Counter,
+	LIMIT,
+	SQUARES,
+	orDash,
+	orHyphen
+} = require("./linked-parts");
 const twice = require("./linked-twice");
 const { viaEntry } = require("./linked-cycle");
 
@@ -58,7 +65,7 @@ function cycle(value) {
  */
 function decoded(text) {
 	try {
-		return decodeURIComponent(orDash(text));
+		return decodeURIComponent(orHyphen(orDash(text)));
 	} catch (_err) {
 		return `!${text}`;
 	}
