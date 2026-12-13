@@ -106,6 +106,9 @@ module.exports = (env, { testPath }) => [
 			fields: { import: "./fields.html", html: { integrity: false } }
 		},
 		output: {
+			// the test harness turns it off on Node.js < 14 unless a build sets it,
+			// which would read chrome 100 as ES2017 and report the class field
+			environment: { optionalChaining: true },
 			crossOriginLoading: "anonymous",
 			html: { nomodule: true, integrity: true }
 		},
