@@ -33,14 +33,15 @@ const customParse = (code, options) => {
 };
 
 /**
- * @param {number} expectedParses number of entries requiring scope analysis
- * @returns {WebpackPluginInstance} counting plugin
+ * Checks that renaming the colliding entries reads the scopes their builds
+ * logged, so rendering parses nothing.
+ * @type {WebpackPluginInstance}
  */
-const createCountEntryParsesPlugin = (expectedParses) => ({
+const noEntryParsesPlugin = {
 	apply(compiler) {
-		compiler.hooks.compilation.tap("CountEntryParsesPlugin", (compilation) => {
+		compiler.hooks.compilation.tap("NoEntryParsesPlugin", (compilation) => {
 			compilation.hooks.renderManifest.tap(
-				{ name: "CountEntryParsesPlugin", stage: Infinity },
+				{ name: "NoEntryParsesPlugin", stage: Infinity },
 				(entries) => {
 					for (const entry of entries) {
 						const render = entry.render;
@@ -56,16 +57,11 @@ const createCountEntryParsesPlugin = (expectedParses) => ({
 								const source = render();
 								expect({
 									compiler: compiler.name,
-									parses: parsedSources.length
+									parsedSources
 								}).toEqual({
 									compiler: compiler.name,
-									parses: expectedParses
+									parsedSources: []
 								});
-								expect(
-									parsedSources.some((code) =>
-										code.includes("const shorthand = { value }")
-									)
-								).toBe(true);
 								return source;
 							} finally {
 								JavascriptParser._parseScopes = parse;
@@ -77,7 +73,7 @@ const createCountEntryParsesPlugin = (expectedParses) => ({
 			);
 		});
 	}
-});
+};
 
 /** @type {Configuration} */
 const base = {
@@ -98,7 +94,7 @@ module.exports = [
 		name: "collide-true",
 		output: { ...base.output, filename: "collide-true.mjs", pathinfo: false },
 		optimization: { ...base.optimization, avoidEntryIife: true },
-		plugins: [createCountEntryParsesPlugin(1)]
+		plugins: [noEntryParsesPlugin]
 	},
 	{
 		...base,
@@ -118,7 +114,7 @@ module.exports = [
 		module: {
 			parser: { javascript: { parse: customParse } }
 		},
-		plugins: [createCountEntryParsesPlugin(2)]
+		plugins: [noEntryParsesPlugin]
 	},
 	{
 		...base,
@@ -130,7 +126,7 @@ module.exports = [
 		},
 		optimization: { ...base.optimization, avoidEntryIife: true },
 		plugins: [
-			createCountEntryParsesPlugin(2),
+			noEntryParsesPlugin,
 			{
 				apply(compiler) {
 					compiler.hooks.compilation.tap(
@@ -166,7 +162,7 @@ module.exports = [
 		},
 		devtool: "source-map",
 		optimization: { ...base.optimization, avoidEntryIife: true },
-		plugins: [createCountEntryParsesPlugin(2)]
+		plugins: [noEntryParsesPlugin]
 	},
 	{
 		name: "test-output",
