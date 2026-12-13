@@ -1,0 +1,82 @@
+"use strict";
+
+const { RawSource } = require("webpack-sources");
+
+/** @import { Configuration, Compiler } from "../../../../" */
+
+/**
+ * @param {number} index config index
+ * @param {{ filename?: string, outputPath?: string, publicPath?: string }} generator asset generator options
+ * @param {Configuration["output"]=} extraOutput extra output options
+ * @returns {Configuration} webpack configuration
+ */
+const createConfig = (index, generator, extraOutput = {}) => ({
+	mode: "production",
+	node: {
+		__dirname: false
+	},
+	output: {
+		assetModuleFilename: "[name][ext]",
+		...extraOutput
+	},
+	module: {
+		rules: [
+			{
+				test: /\.png$/,
+				type: "asset/resource",
+				generator
+			}
+		]
+	},
+	plugins: [
+		/**
+		 * @param {Compiler} compiler compiler
+		 */
+		(compiler) => {
+			compiler.hooks.thisCompilation.tap(
+				"RecordAssetModuleHashPlugin",
+				(compilation) => {
+					compilation.hooks.processAssets.tap(
+						{
+							name: "RecordAssetModuleHashPlugin",
+							stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_REPORT
+						},
+						() => {
+							const assetModule = [...compilation.modules].find(
+								(m) => m.type === "asset/resource"
+							);
+							const chunk = compilation.chunks.values().next().value;
+							const moduleHash = compilation.chunkGraph.getModuleHash(
+								/** @type {NonNullable<typeof assetModule>} */ (assetModule),
+								/** @type {NonNullable<typeof chunk>} */ (chunk).runtime
+							);
+							compilation.emitAsset(
+								`module-hash-${index}.json`,
+								new RawSource(JSON.stringify(moduleHash))
+							);
+						}
+					);
+				}
+			);
+		}
+	]
+});
+
+/** @type {Configuration[]} */
+module.exports = [
+	createConfig(0, { outputPath: "dir-a/" }),
+	createConfig(1, { outputPath: "dir-b/" }),
+	createConfig(2, { publicPath: "" }, { publicPath: "/cdn/" }),
+	createConfig(3, {}, { publicPath: "/cdn/" }),
+	createConfig(
+		4,
+		{ filename: "file.png", outputPath: "x" },
+		{ publicPath: "/cdn/" }
+	),
+	createConfig(5, { filename: "x/file.png" }, { publicPath: "/cdn/" }),
+	createConfig(
+		6,
+		{ outputPath: "[contenthash:hex]/" },
+		{ hashFunction: "xxhash64", hashDigest: "base26" }
+	)
+];

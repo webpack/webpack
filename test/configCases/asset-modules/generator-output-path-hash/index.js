@@ -1,0 +1,43 @@
+import fs from "fs";
+import path from "path";
+import png from "../_images/file.png";
+
+it("should include outputPath and empty publicPath in AssetGenerator hash", () => {
+	if (__STATS_I__ === 0) {
+		expect(
+			__STATS__.children[0].assets.some((a) => a.name === "dir-a/file.png")
+		).toBe(true);
+		expect(
+			__STATS__.children[1].assets.some((a) => a.name === "dir-b/file.png")
+		).toBe(true);
+		expect(__STATS__.children[0].hash).not.toBe(__STATS__.children[1].hash);
+	} else if (__STATS_I__ === 2) {
+		expect(png).toBe("file.png");
+	} else if (__STATS_I__ === 3) {
+		expect(png).toBe("/cdn/file.png");
+	} else if (__STATS_I__ === 4) {
+		expect(png).toBe("/cdn/file.png");
+	} else if (__STATS_I__ === 5) {
+		expect(png).toBe("/cdn/x/file.png");
+	} else if (__STATS_I__ === 6) {
+		expect(__STATS__.children[6].errors).toHaveLength(0);
+		expect(
+			__STATS__.children[6].assets.some((a) =>
+				/^[a-f0-9]+\/file\.png$/.test(a.name)
+			)
+		).toBe(true);
+	}
+
+	if (__STATS_I__ === 6) {
+		const readHash = (index) =>
+			JSON.parse(
+				fs.readFileSync(
+					path.join(__dirname, `module-hash-${index}.json`),
+					"utf8"
+				)
+			);
+		expect(readHash(0)).not.toBe(readHash(1));
+		expect(readHash(2)).not.toBe(readHash(3));
+		expect(readHash(4)).not.toBe(readHash(5));
+	}
+});
