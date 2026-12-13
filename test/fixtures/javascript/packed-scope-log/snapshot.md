@@ -45,3 +45,12 @@ export const b = f(a);
 ```
 import{a}from"./a";function f(x){return a+x}export const b=f(a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { a } from "./a";
+function f(x) { return a + x; }
+export const b = f(a);
+
+```
