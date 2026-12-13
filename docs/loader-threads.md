@@ -73,7 +73,7 @@ These send the module to the main thread, so the build still works:
 
 - a custom `inputFileSystem` / memfs (the module falls back to the main thread)
 - a `loaderContext.fs` replaced through `loader.fs`, the `loader` hook or `beforeLoaders` (the module falls back to the main thread)
-- a `readResource` hook for the module's initial resource (the module falls back to the main thread; source maps use the main-thread hook)
+- a `readResource` tap or interceptor for the module's initial resource (the module falls back to the main thread; source maps use the main-thread hook)
 - functions or symbols inside loader options
 - passing one of the loader's own functions (not one it got from them), a symbol or an unsupported class instance to `this._module`, `this._compilation` or `this._compiler`, such as a hook tap (the module falls back to the main thread)
 
