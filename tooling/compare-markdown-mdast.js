@@ -78,12 +78,12 @@ const readCompareOptions = (file) => {
 /**
  * @param {string} source markdown
  * @param {{ dialect?: "commonmark" | "gfm", frontmatter?: boolean | "yaml" | "toml" | ("yaml" | "toml")[] }} options parse options
- * @returns {unknown} mdast from micromark
+ * @returns {import("mdast").Root} mdast from micromark
  */
 const fromMarkdownWithOptions = (source, options) => {
-	/** @type {unknown[]} */
+	/** @type {import("micromark-util-types").Extension[]} */
 	const extensions = [];
-	/** @type {unknown[]} */
+	/** @type {(import("mdast-util-from-markdown").Extension | import("mdast-util-from-markdown").Extension[])[]} */
 	const mdastExtensions = [];
 	if (options.frontmatter) {
 		/** @type {import("micromark-extension-frontmatter").Options} */
@@ -102,8 +102,8 @@ const fromMarkdownWithOptions = (source, options) => {
 	}
 	if (extensions.length === 0) return fromMarkdown(source);
 	return fromMarkdown(source, {
-		extensions: /** @type {never} */ (extensions),
-		mdastExtensions: /** @type {never} */ (mdastExtensions)
+		extensions,
+		mdastExtensions
 	});
 };
 
