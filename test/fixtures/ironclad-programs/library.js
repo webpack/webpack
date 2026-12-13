@@ -194,7 +194,16 @@ function ordered(a, b) {
 	return `${a < b} ${a <= b} ${a > b} ${a >= b}`;
 }
 
+/**
+ * @param {string} text some text
+ * @returns {boolean} whether it holds a Latin-1 letter, a class taking some units past ASCII
+ */
+function accented(text) {
+	return /[\u00c0-\u00ff]/.test(text);
+}
+
 module.exports = {
+	accented,
 	arrays,
 	chosen,
 	filled,

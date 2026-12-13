@@ -117,15 +117,26 @@ const requiredCount = (doc, names) => {
  * @returns {string | null} the type its `@param` tag writes
  */
 const parameterType = (doc, name) => {
+	const written = writtenParameterType(doc, name);
+	return written === null ? null : written.replace(/[=]$/, "");
+};
+
+// The number types a JSDoc names, which an optional parameter may leave out.
+const NUMBER_TYPE_NAMES = /^(?:number|[iu](?:8|16|32|64|size)|f(?:32|64))$/;
+
+/**
+ * @param {string} doc a function's JSDoc
+ * @param {string} name a parameter's name
+ * @returns {string | null} its `@param` type as written, `T=` for one a call may leave out
+ */
+const writtenParameterType = (doc, name) => {
 	const regexp = /@param\s*(?=\{)/g;
 	for (let match = regexp.exec(doc); match !== null; match = regexp.exec(doc)) {
 		const type = types.tagType(doc.slice(match.index), "param");
 		if (type === null) continue;
 		const after = doc.slice(match.index + match[0].length + type.length + 2);
 		const written = /^\s*\[?([A-Za-z_$][\w$]*)/.exec(after);
-		if (written !== null && written[1] === name) {
-			return type.replace(/[=]$/, "");
-		}
+		if (written !== null && written[1] === name) return type;
 	}
 	return null;
 };
@@ -801,6 +812,40 @@ const literalOf = (site, node) => {
 	const raw = /** @type {string} */ (site.textOf(Part.raw, node));
 	const float = !/^0[xXbBoO]/.test(raw) && /[.eE]/.test(raw);
 	return { type: float ? "f64" : "i32", literal: value, float };
+};
+
+/**
+ * A character code written as a string literal's, `"\\n".charCodeAt(0)`, as
+ * JavaScript computes it.
+ * @param {JavascriptPath} site the path
+ * @param {number} node an expression
+ * @returns {number | null} its code, `null` when it is no such call or reads past the string
+ */
+const charCodeLiteral = (site, node) => {
+	if (site.type(node) !== NodeType.CallExpression) return null;
+	const callee = site.field(0, Field.callee, node);
+	if (
+		site.type(callee) !== NodeType.MemberExpression ||
+		site.flag(Flag.computed, callee) ||
+		site.name(site.field(0, Field.property, callee)) !== "charCodeAt" ||
+		site.fieldCount(Field.arguments, node) !== 1
+	) {
+		return null;
+	}
+	const text = site.field(0, Field.object, callee);
+	const index = site.field(0, Field.arguments, node);
+	if (
+		site.type(text) !== NodeType.Literal ||
+		typeof site.value(text) !== "string" ||
+		site.type(index) !== NodeType.Literal ||
+		typeof site.value(index) !== "number"
+	) {
+		return null;
+	}
+	const code = /** @type {string} */ (site.value(text)).charCodeAt(
+		/** @type {number} */ (site.value(index))
+	);
+	return Number.isNaN(code) ? null : code;
 };
 
 // The export name of what `module.exports = x` exports, and of `x` in `const x = require("./file")`.
@@ -1895,7 +1940,16 @@ const checkNumbers = (code, filename, facts) => {
 					? site.name(parameter)
 					: "";
 			names.push(name);
-			const type = name ? parameterType(doc, name) : null;
+			const declared = name ? writtenParameterType(doc, name) : null;
+			// A number `{T=}` with no default is a `T` a call may leave out: `T | undefined`.
+			const type =
+				declared === null
+					? null
+					: declared.endsWith("=") &&
+						  site.type(written) !== NodeType.AssignmentPattern &&
+						  NUMBER_TYPE_NAMES.test(declared.slice(0, -1))
+						? `${declared.slice(0, -1)} | undefined`
+						: declared.replace(/[=]$/, "");
 			parameters.push(
 				type === null
 					? null
@@ -2240,13 +2294,22 @@ const checkNumbers = (code, filename, facts) => {
 							: declarator === 0
 								? 0
 								: site.field(0, Field.id, declarator);
-					// `const decode = decodeEntities`: another name for a function.
+					// `const decode = decodeEntities`: another name for a function, as is
+					// `makeCacheable(f)`, which calls `f` when given no object to cache on.
+					const named =
+						site.type(init) === NodeType.CallExpression &&
+						site.type(site.field(0, Field.callee, init)) ===
+							NodeType.Identifier &&
+						site.name(site.field(0, Field.callee, init)) === "makeCacheable" &&
+						site.fieldCount(Field.arguments, init) === 1
+							? site.field(0, Field.arguments, init)
+							: init;
 					if (
-						site.type(init) === NodeType.Identifier &&
+						site.type(named) === NodeType.Identifier &&
 						site.type(id) === NodeType.Identifier &&
-						signatures.has(site.name(init))
+						signatures.has(site.name(named))
 					) {
-						aliases.set(site.name(id), site.name(init));
+						aliases.set(site.name(id), site.name(named));
 						continue;
 					}
 					const fn =
@@ -2473,6 +2536,7 @@ const checkNumbers = (code, filename, facts) => {
 	const constantType = (site, node) => {
 		const value = literalOf(site, node);
 		if (value !== null) return value.type;
+		if (charCodeLiteral(site, node) !== null) return "i32";
 		switch (site.type(node)) {
 			case NodeType.Identifier: {
 				const type = constants.get(site.name(node));
@@ -5150,6 +5214,7 @@ module.exports = {
 	MODULE_EXPORT,
 	RULES,
 	STRING_METHODS,
+	charCodeLiteral,
 	checkNumbers,
 	checkSubset,
 	declarationTypes,

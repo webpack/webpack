@@ -2653,6 +2653,31 @@ describe("ironclad/compiled programs", () => {
 		expect(trapped.sort()).toEqual(["enterNode", "exitNode", "walkRun"]);
 	}, 240000);
 
+	it("matches Node.js on the CSS tokenizer compiled whole, its token lent through every lexing function", async () => {
+		const { compare } = require("../../../tooling/ironclad/compare");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/css-tokens.js"
+		);
+		const sources = [
+			"",
+			"a{color:red}/*c*/ url(x) 12px #id +2n @",
+			// A run past ASCII: the ident class takes every unit past 0x7F.
+			"a\u00e9}b\ufffd",
+			"url(abc   ",
+			"\\000075\\000072\\00006c(a.png) .005s 1-px -->",
+			"@media (min-width:0){a::before{content:'x\\'}}"
+		];
+		expect(
+			(
+				await compare(
+					filename,
+					sources.map((source) => ["tokens", [source]])
+				)
+			).map(formatMismatch)
+		).toEqual([]);
+	}, 240000);
+
 	it("parses through a facade of the parser's own API, its path reading WebAssembly's memory", async () => {
 		const { loadHtmlParser } = require("../../../tooling/ironclad/html-parser");
 		const real = require("../../../lib/html/syntax-parser");
@@ -2812,6 +2837,33 @@ describe("ironclad/compiled programs", () => {
 		expect(
 			await differences("folding", [...callsOf("folding", [[3], [0], [-2]])])
 		).toEqual([]);
+	});
+
+	it("folds a literal's character code into an `i32` constant, and nothing else read so", () => {
+		const {
+			checkSubset,
+			emptyFacts
+		} = require("../../../tooling/ironclad/typecheck");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/codes.js"
+		);
+		const source = [
+			'"use strict";',
+			'const NEWLINE = "\\n".charCodeAt(0);',
+			'const PAST = "a".charCodeAt(1);',
+			'const WORD = "ab";',
+			"const FIRST = WORD.charCodeAt(0);",
+			'const SPLIT = "ab".charCodeAt(0, 1);',
+			"module.exports = { FIRST, NEWLINE, PAST, SPLIT };"
+		].join("\n");
+		const facts = emptyFacts();
+		checkSubset(source, filename, facts);
+		expect(
+			["NEWLINE", "PAST", "FIRST", "SPLIT"].map((name) =>
+				facts.constants.get(name)
+			)
+		).toEqual(["i32", null, null, null]);
 	});
 
 	it("leaves undecided what a copy cannot decide: `??`, an optional's `typeof`, a side of no type", () => {
@@ -2982,6 +3034,7 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("inserted", [[0], [1], [4]]),
 				...callsOf("chosen", [[1], [2], [-1]]),
 				...callsOf("widened", [[1], [0]]),
+				...callsOf("accented", [["caf\u00e9"], ["cafe"], ["\u0100"]]),
 				...callsOf("ordered", [
 					["a", "b"],
 					["b", "a"],
