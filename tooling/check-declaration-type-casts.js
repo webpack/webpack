@@ -13,9 +13,9 @@ const fs = require("fs");
 const path = require("path");
 const ts = require("typescript");
 const { root, write } = require("./argv");
-const createTypeScriptProgram = require("./typescript-program");
+const { getSharedTypeScriptProgram } = require("./typescript-program");
 
-const program = createTypeScriptProgram("tsconfig.json");
+const program = getSharedTypeScriptProgram("tsconfig.json");
 const checker = program.getTypeChecker();
 
 /**
@@ -371,12 +371,6 @@ for (;;) {
 	const rewrittenChecker = rewrittenProgram.getTypeChecker();
 	let changed = false;
 	for (const [sourceFile, casts] of byFile) {
-		/** @type {Map<string, number>} */
-		const baseline = new Map();
-		for (const diagnostic of program.getSemanticDiagnostics(sourceFile)) {
-			const key = diagnosticKey(diagnostic);
-			baseline.set(key, (baseline.get(key) || 0) + 1);
-		}
 		const file = /** @type {ts.SourceFile} */ (
 			rewrittenProgram.getSourceFile(sourceFile.fileName)
 		);
@@ -395,7 +389,21 @@ for (;;) {
 		) {
 			for (const cast of casts) if (cast.union) kept.add(cast);
 		}
-		for (const diagnostic of rewrittenProgram.getSemanticDiagnostics(file)) {
+		// Checking a file is most of the run: skip it once nothing can move, and
+		// read the original's errors only when there are new ones to match
+		const diagnostics =
+			kept.size < casts.length
+				? rewrittenProgram.getSemanticDiagnostics(file)
+				: [];
+		/** @type {Map<string, number>} */
+		const baseline = new Map();
+		if (diagnostics.length > 0) {
+			for (const diagnostic of program.getSemanticDiagnostics(sourceFile)) {
+				const key = diagnosticKey(diagnostic);
+				baseline.set(key, (baseline.get(key) || 0) + 1);
+			}
+		}
+		for (const diagnostic of diagnostics) {
 			const key = diagnosticKey(diagnostic);
 			const count = baseline.get(key) || 0;
 			if (count > 0) {
