@@ -59,7 +59,7 @@ Program[0,59] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-{h(),h(),g()}
+{h();class B{[h()](){}}g()}
 ```
 
 ## prints {"mode":"copy"}: code

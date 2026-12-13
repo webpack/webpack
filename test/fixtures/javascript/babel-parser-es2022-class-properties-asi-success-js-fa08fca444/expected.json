@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: o -> s",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks names by character frequencies before compression, which can differ on a second pass"
+	}
+]

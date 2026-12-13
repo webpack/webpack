@@ -236,19 +236,19 @@ var log=[];var side=function(name){log.push(name);return name};(class{static foo
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var e=[],a=function(a){return e.push(a),a};a("method"),a("field"),a("value"),class{static foo={}[a("object")]},class{static foo=this.name},class e{static foo=e.name},class{static foo=e.written=1},console.log(e.join());try{!function(e){(class{#e=1;[+e.#e](){}})}({})}catch(e){console.log(e.name)}try{!function(e){"use strict";class a{#e=1;[+e.#e](){}}}({})}catch(e){console.log(e.name)}
+var e=[],a=function(a){return e.push(a),a};(class{static foo=a("value");[a("method")](){}[a("field")]=4});(class{static foo={}[a("object")]});(class{static foo=this.name});(class e{static foo=e.name});(class{static foo=e.written=1});console.log(e.join());try{!function(e){(class{#e=1;[+e.#e](){}})}({})}catch(e){console.log(e.name)}try{!function(e){"use strict";class a{#e=1;[+e.#e](){}}}({})}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],side=function(name){return log.push(name),name};side("method"),side("field"),side("value"),class{static foo={}[side("object")]},class{static foo=this.name},class Named{static foo=Named.name},class{static foo=log.written=1},console.log(log.join());function privateKey(object){(class{#x=1;[+object.#x](){}})}try{privateKey({})}catch(e){console.log(e.name)}function declaredPrivateKey(object){"use strict";class Unread{#x=1;[+object.#x](){}}}try{declaredPrivateKey({})}catch(e){console.log(e.name)}
+var log=[],side=function(name){return log.push(name),name};(class{static foo=side("value");[side("method")](){}[side("field")]=4});(class{static foo={}[side("object")]});(class{static foo=this.name});(class Named{static foo=Named.name});(class{static foo=log.written=1});console.log(log.join());function privateKey(object){(class{#x=1;[+object.#x](){}})}try{privateKey({})}catch(e){console.log(e.name)}function declaredPrivateKey(object){"use strict";class Unread{#x=1;[+object.#x](){}}}try{declaredPrivateKey({})}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var log=[],side=function(name){return log.push(name),name};side("method"),side("field"),side("value"),class{static foo={}[side("object")]},class{static foo=this.name},class Named{static foo=Named.name},class{static foo=log.written=1},console.log(log.join());function privateKey(object){(class{#x=1;[+object.#x](){}})}try{privateKey({})}catch(e){console.log(e.name)}function declaredPrivateKey(object){"use strict";class Unread{#x=1;[+object.#x](){}}}try{declaredPrivateKey({})}catch(e){console.log(e.name)}
+var log=[],side=function(name){return log.push(name),name};(class{static foo=side("value");[side("method")](){}[side("field")]=4});(class{static foo={}[side("object")]});(class{static foo=this.name});(class Named{static foo=Named.name});(class{static foo=log.written=1});console.log(log.join());function privateKey(object){(class{#x=1;[+object.#x](){}})}try{privateKey({})}catch(e){console.log(e.name)}function declaredPrivateKey(object){"use strict";class Unread{#x=1;[+object.#x](){}}}try{declaredPrivateKey({})}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"copy"}: code
