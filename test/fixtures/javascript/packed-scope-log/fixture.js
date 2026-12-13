@@ -87,6 +87,11 @@ module.exports.mapped = [
 		edits: [[arrow.indexOf("("), arrow.indexOf("("), "("]]
 	},
 	{
+		title: "scopes of several kinds",
+		original: "const f = () => 1;\nfunction g() {}\nconst h = () => 2;\nexport { f, g, h };\n",
+		edits: []
+	},
+	{
 		title: "a declaration after a comment put before it",
 		original: classDeclaration,
 		edits: [[0, 6, "/* a */ /* b */ "]]
