@@ -5526,3 +5526,16 @@ describe("one-pass minify of a deleted template", () => {
 		expect(calls).toBe(1);
 	});
 });
+
+describe("what a function's body names, across runs", () => {
+	it("should keep an alias an `arguments` write passes whatever ran before", () => {
+		const options = { compress: {}, mangle: true };
+		const name = "minify-arguments-alias-across-runs";
+		// Its function is numbered as the next one's and names no `arguments`.
+		minifyOnePass(fixture("javascript", `${name}-2`), options);
+		const source = fixture("javascript", name);
+		expect(runProgram(minifyOnePass(source, options).code)).toBe(
+			runProgram(source)
+		);
+	});
+});
