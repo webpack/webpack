@@ -37,9 +37,23 @@ it("should include outputPath and empty publicPath in AssetGenerator hash", () =
 				/^[a-f0-9]+\/file\.png$/.test(a.name)
 			)
 		).toBe(true);
+	} else if (__STATS_I__ === 10) {
+		expect(__STATS__.children[10].errors).toHaveLength(0);
+		expect(
+			__STATS__.children[10].assets.some((a) =>
+				/^[a-f0-9]+\/file\.png$/.test(a.name)
+			)
+		).toBe(true);
+	} else if (__STATS_I__ === 11) {
+		expect(__STATS__.children[11].errors).toHaveLength(0);
+		expect(
+			__STATS__.children[11].assets.some((a) =>
+				/^[a-f0-9]+-alt\/file\.png$/.test(a.name)
+			)
+		).toBe(true);
 	}
 
-	if (__STATS_I__ === 9) {
+	if (__STATS_I__ === 11) {
 		const readHash = (index) =>
 			JSON.parse(
 				fs.readFileSync(
@@ -51,5 +65,6 @@ it("should include outputPath and empty publicPath in AssetGenerator hash", () =
 		expect(readHash(2)).not.toBe(readHash(3));
 		expect(readHash(4)).not.toBe(readHash(5));
 		expect(readHash(7)).not.toBe(readHash(8));
+		expect(readHash(10)).not.toBe(readHash(11));
 	}
 });

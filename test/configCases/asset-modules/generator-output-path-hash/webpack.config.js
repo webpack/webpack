@@ -6,7 +6,7 @@ const { RawSource } = require("webpack-sources");
 
 /**
  * @param {number} index config index
- * @param {{ filename?: string, outputPath?: string, publicPath?: string }} generator asset generator options
+ * @param {{ filename?: string, outputPath?: string | ((pathData: { contentHash?: string }) => string), publicPath?: string }} generator asset generator options
  * @param {Configuration["output"]=} extraOutput extra output options
  * @returns {Configuration} webpack configuration
  */
@@ -85,5 +85,17 @@ module.exports = [
 		{ publicPath: "/cdn/" }
 	),
 	createConfig(8, { filename: "x/a.pnga.png" }, { publicPath: "/cdn/" }),
-	createConfig(9, { outputPath: "[modulehash]/" })
+	createConfig(9, { outputPath: "[modulehash]/" }),
+	createConfig(10, {
+		outputPath: ({ contentHash }) =>
+			Buffer.from(/** @type {string} */ (contentHash), "hex")
+				.readUInt32BE(0)
+				.toString(16)
+	}),
+	createConfig(11, {
+		outputPath: ({ contentHash }) =>
+			`${Buffer.from(/** @type {string} */ (contentHash), "hex")
+				.readUInt32BE(0)
+				.toString(16)}-alt`
+	})
 ];
