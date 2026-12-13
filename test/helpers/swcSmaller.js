@@ -455,7 +455,6 @@ const SWC_SMALLER_BY_REASON = [
 		"an `if` printed as `||` or `&&` compresses larger than the `if`",
 		[
 			"swc minifier: fixture/issues/8643/input.js",
-			"swc minifier: fixture/issues/react-countup/1/input.js",
 			"swc minifier: fixture/projects/backbone/19/input.js",
 			"terser compress: blocks/keep_some_blocks",
 			"terser compress: dead-code/throw_assignment"
