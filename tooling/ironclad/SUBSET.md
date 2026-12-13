@@ -292,6 +292,12 @@ file, and two files of a program may not declare classes of the same name;
 `require("./file").name` and a `require` memoized in a `let` are not linked
 yet.
 
+What a required name brings with it:
+
+- **A function:** the records its parameters and return name, so their fields can be read.
+- **A constant holding an instance:** its class and that class's methods, as `A.type(node)` calls them.
+- **Any name:** the file's host object types, `@typedef {object}`s with a function among their properties, which a function may take and pass on. Reading their properties still needs the `@typedef` in the same file.
+
 ## Memory
 
 `memory.js` gives a program linear memory: `load8`, `load32`, `store8`,
