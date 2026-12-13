@@ -65,6 +65,11 @@ program leaves live. `instantiate` returns the exports as
 JavaScript sees them: a `boolean` as `true` or `false`, a `u32` unsigned. Every module is validated;
 `compile(code, file, filename, { optimize: true })` also runs Binaryen's
 optimizer. `measure-html.js` times the compiled HTML tokenizer against Node.js.
+`html-parser.js` is the HTML parser compiled behind the API of
+`lib/html/syntax-parser.js`: `loadHtmlParser()` gives its exports with
+`parseHtml` and `tokenize` running in WebAssembly, and its path `A` reading the
+tree through views over the module's memory; `html-parser-entry.js` is what it
+compiles. A trap ends that instance, and the next call gets a fresh one.
 
 ```sh
 node tooling/ironclad/compile.js <file> -o <module.wasm>

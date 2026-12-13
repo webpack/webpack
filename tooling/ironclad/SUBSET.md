@@ -606,7 +606,8 @@ written as a number or boolean literal is passed where a call leaves it out. An
 override written with `number` where what it overrides has an integer, or
 without its `@mut this`, takes that signature, as a Rust trait's impl does. A
 function returning a static's field or `null` lends an
-`Option<&'static mut T>`. A map's `get` of a number, a string or a boolean gives `undefined` for a
+`Option<&'static mut T>`; one returning the static itself, `return S`, lends
+it whole. A `@mut` static stays one in a file that requires it by another name. A map's `get` of a number, a string or a boolean gives `undefined` for a
 missing key, as Rust's `get` gives `None`. `c ? f() : b`, where `f` may give
 nothing, may too, as an `Option`; a name or field may give nothing only where
 it was never tested, so a branch reading one is what it holds.
@@ -679,7 +680,8 @@ instance where it is, so code written for the JavaScript object reads it
 unchanged. A typed array field is a view over the module's memory, not a
 copy; a string field is read into a JavaScript string; an `Array<T>` field
 is a read-only array read on access; a field holding an instance is a facade
-too. `release()` on the facade a call returned frees the instance and what
+too; nothing in a `T | null` field reads as `null`. An export lending a static
+hands JavaScript its facade too, read while the module runs. `release()` on the facade a call returned frees the instance and what
 its fields own; any facade reached from it throws once it is released. A
 `Map` or `Set` field, and a method call through a facade, are not shared yet.
 
