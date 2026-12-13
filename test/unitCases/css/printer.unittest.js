@@ -2312,7 +2312,7 @@ describe("CssSyntax — the node accessors a print reads", () => {
 	const syntaxParser = require("../../../lib/css/syntax-parser");
 
 	it("reads an at-rule without a block as having no rules and no bracket", () => {
-		/** @type {(ReturnType<typeof syntaxParser._rulesOf> | ReturnType<typeof syntaxParser._blockTokenOf>)[]} */
+		/** @type {(ReturnType<typeof syntaxParser.rulesOf> | ReturnType<typeof syntaxParser.blockTokenOf>)[]} */
 		const seen = [];
 		new SourceProcessor()
 			.use({
@@ -2320,8 +2320,8 @@ describe("CssSyntax — the node accessors a print reads", () => {
 					/** @type {import("../../../lib/css/syntax-parser").CssPath} */ path
 				) => {
 					seen.push(
-						syntaxParser._rulesOf(path.node),
-						syntaxParser._blockTokenOf(path.node)
+						syntaxParser.rulesOf(path.node),
+						syntaxParser.blockTokenOf(path.node)
 					);
 				}
 			})

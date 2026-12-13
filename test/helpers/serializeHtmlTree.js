@@ -6,9 +6,9 @@ const {
 	Namespace,
 	NodeType,
 	Part,
-	_attributeList,
-	_namespaceOf,
-	decodeEntities
+	attributeList,
+	decodeEntities,
+	namespaceOf
 } = require("../../lib/html/syntax-parser");
 
 /** @import { HtmlNodeRef } from "../../lib/html/syntax-parser.js" */
@@ -77,10 +77,10 @@ const writeHtmlTree = (root, line) => {
 			continue;
 		}
 		const prefix =
-			/** @type {Record<number, string>} */ (NS_PREFIX)[_namespaceOf(node)] ||
+			/** @type {Record<number, string>} */ (NS_PREFIX)[namespaceOf(node)] ||
 			"";
 		line(depth, `<${prefix}${A.name(node)}>`);
-		const attrs = _attributeList(node).sort((a, b) => {
+		const attrs = attributeList(node).sort((a, b) => {
 			const an = a.serializedName || a.name;
 			const bn = b.serializedName || b.name;
 			return an < bn ? -1 : an > bn ? 1 : 0;

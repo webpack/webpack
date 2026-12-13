@@ -13866,6 +13866,36 @@ declare interface HtmlAstSkip {
 	 */
 	doctype?: boolean;
 }
+
+/**
+ * A materialized attribute as returned by `A.attributes` (tests/tooling) -
+ * the parser-facing representation is an id into the attribute columns, read
+ * through the scalar `A.attr*` accessors.
+ */
+declare interface HtmlAttribute {
+	/**
+	 * lowercased (and, in foreign content, adjusted) attribute name
+	 */
+	name: string;
+	value: string;
+
+	/**
+	 * name used by the html5lib tree serializer (foreign-namespaced)
+	 */
+	serializedName?: string;
+
+	/**
+	 * source offset, or -1 on adoption-agency clones
+	 */
+	nameStart: number;
+	nameEnd: number;
+
+	/**
+	 * source offset, or -1 when valueless / on clones
+	 */
+	valueStart: number;
+	valueEnd: number;
+}
 declare interface HtmlChunkNameData {
 	/**
 	 * the page's path, escaped for use in a name
@@ -36103,6 +36133,7 @@ declare class SideEffectsFlagPlugin {
 	): undefined | boolean;
 }
 type SideEffectsFlagValue = undefined | string | boolean | string[];
+type SimpleBlockToken = "{" | "(" | "[";
 type SimpleType = "string" | "number" | "boolean";
 declare class SizeOnlySource extends Source {
 	constructor(size: number);
@@ -40558,17 +40589,100 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 * Check a target that may only be an identifier or member expression, and
 	 * record the binding it introduces.
 	 */
-	checkLValSimple(expr?: any, bindingType?: number, checkClashes?: any): void;
-	checkLValPattern(expr?: any, bindingType?: number, checkClashes?: any): void;
+	checkLValSimple(
+		expr?: any,
+		bindingType?: number,
+		checkClashes?: null | false | Set<string>
+	): void;
+	checkLValPattern(
+		expr?: any,
+		bindingType?: number,
+		checkClashes?: null | false | Set<string>
+	): void;
 	checkLValInnerPattern(
 		expr?: any,
 		bindingType?: number,
-		checkClashes?: any
+		checkClashes?: null | false | Set<string>
 	): void;
 	canInsertSemicolon(): boolean;
 	startNode(): any;
 	startNodeAt(pos: number, loc?: null | PositionLike): any;
-	finishNode(node: any, type: string): any;
+	finishNode<
+		T extends
+			| "CatchClause"
+			| "ClassBody"
+			| "Identifier"
+			| "Literal"
+			| "MethodDefinition"
+			| "PrivateIdentifier"
+			| "Program"
+			| "Property"
+			| "PropertyDefinition"
+			| "SpreadElement"
+			| "Super"
+			| "SwitchCase"
+			| "TemplateElement"
+			| "VariableDeclarator"
+			| "ArrayExpression"
+			| "ArrowFunctionExpression"
+			| "AssignmentExpression"
+			| "AwaitExpression"
+			| "BinaryExpression"
+			| "CallExpression"
+			| "ChainExpression"
+			| "ClassExpression"
+			| "ConditionalExpression"
+			| "FunctionExpression"
+			| "ImportExpression"
+			| "LogicalExpression"
+			| "MemberExpression"
+			| "MetaProperty"
+			| "NewExpression"
+			| "ObjectExpression"
+			| "SequenceExpression"
+			| "TaggedTemplateExpression"
+			| "TemplateLiteral"
+			| "ThisExpression"
+			| "UnaryExpression"
+			| "UpdateExpression"
+			| "YieldExpression"
+			| "ClassDeclaration"
+			| "FunctionDeclaration"
+			| "VariableDeclaration"
+			| "ImportDeclaration"
+			| "ExportNamedDeclaration"
+			| "ExportAllDeclaration"
+			| "ExportDefaultDeclaration"
+			| "ExpressionStatement"
+			| "BlockStatement"
+			| "StaticBlock"
+			| "EmptyStatement"
+			| "DebuggerStatement"
+			| "WithStatement"
+			| "ReturnStatement"
+			| "LabeledStatement"
+			| "BreakStatement"
+			| "ContinueStatement"
+			| "IfStatement"
+			| "SwitchStatement"
+			| "ThrowStatement"
+			| "TryStatement"
+			| "WhileStatement"
+			| "DoWhileStatement"
+			| "ForStatement"
+			| "ForInStatement"
+			| "ForOfStatement"
+			| "ParenthesizedExpression"
+			| "ImportSpecifier"
+			| "ImportDefaultSpecifier"
+			| "ImportNamespaceSpecifier"
+			| "ExportSpecifier"
+			| "ObjectPattern"
+			| "ArrayPattern"
+			| "RestElement"
+			| "AssignmentPattern"
+			| "ImportAttribute"
+	>(node: any, type: T): any;
 
 	/**
 	 * Whether the token before the current one is a `.` or a `?.`, read from
@@ -40615,15 +40729,15 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		exitStrict?: boolean
 	): any;
 	parseLabeledStatement(
-		node?: any,
-		maybeName?: any,
+		node: any,
+		maybeName: string,
 		expr?: any,
 		context?: null | string
 	): any;
-	parseSpread(refDestructuringErrors?: any): any;
+	parseSpread(refDestructuringErrors?: null | DestructuringErrors): any;
 	parseMaybeConditional(
 		forInit?: string | boolean,
-		refDestructuringErrors?: any
+		refDestructuringErrors?: null | DestructuringErrors
 	): any;
 	parseArrowExpression(
 		node: any,
@@ -40654,7 +40768,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	toAssignable(
 		node?: any,
 		isBinding?: boolean,
-		refDestructuringErrors?: any
+		refDestructuringErrors?: null | DestructuringErrors
 	): any;
 	toAssignableList(exprList: any[], isBinding?: boolean): any[];
 	parseMaybeDefault(
@@ -40665,7 +40779,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	parseRestBinding(): any;
 	parseBindingAtom(): any;
 	parseExprSubscripts(
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		forInit?: string | boolean
 	): any;
 	parseBindingList(
@@ -40688,7 +40802,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		notNext?: boolean
 	): undefined | boolean;
 	checkExpressionErrors(
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		andThrow?: boolean
 	): undefined | boolean;
 
@@ -40698,7 +40812,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 */
 	parseExpression(
 		forInit?: string | boolean,
-		refDestructuringErrors?: any
+		refDestructuringErrors?: null | DestructuringErrors
 	): any;
 
 	/**
@@ -40709,17 +40823,20 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	parseTemplateElement(opts: { isTagged: boolean }): any;
 	parseTemplate(opts?: { isTagged?: boolean }): any;
 	parseMaybeUnary(
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		sawUnary?: boolean,
 		incDec?: boolean,
 		forInit?: string | boolean
 	): any;
 	parseMaybeAssign(
 		forInit?: string | boolean,
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		afterLeftParse?: any
 	): any;
-	parseExprOps(forInit?: string | boolean, refDestructuringErrors?: any): any;
+	parseExprOps(
+		forInit?: string | boolean,
+		refDestructuringErrors?: null | DestructuringErrors
+	): any;
 
 	/**
 	 * Read binary operators by precedence climbing, stopping where an operator
@@ -40737,7 +40854,32 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		startLoc: undefined | null | PositionLike,
 		left: any,
 		right: any,
-		op: any,
+		op:
+			| "/"
+			| "*"
+			| "||"
+			| "&&"
+			| "|"
+			| "^"
+			| "&"
+			| "%"
+			| "**"
+			| "??"
+			| "in"
+			| "instanceof"
+			| "=="
+			| "!="
+			| "==="
+			| "!=="
+			| "<"
+			| "<="
+			| ">"
+			| ">="
+			| "<<"
+			| ">>"
+			| ">>>"
+			| "+"
+			| "-",
 		logical: boolean
 	): any;
 
@@ -40746,12 +40888,18 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 * expression on its own, or one that punctuation encloses.
 	 */
 	parseExprAtom(
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		forInit?: string | boolean,
 		forNew?: boolean
 	): any;
-	parseObj(isPattern: boolean, refDestructuringErrors?: any): any;
-	parseProperty(isPattern: boolean, refDestructuringErrors?: any): any;
+	parseObj<P extends boolean>(
+		isPattern: P,
+		refDestructuringErrors?: null | DestructuringErrors
+	): any;
+	parseProperty(
+		isPattern: boolean,
+		refDestructuringErrors?: null | DestructuringErrors
+	): any;
 	parseClass(node?: any, isStatement?: string | boolean): any;
 	parseClassElement(constructorAllowsSuper: boolean): any;
 	parseClassElementName(element?: any): void;
@@ -40780,7 +40928,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		isAsync: undefined | boolean,
 		startPos: undefined | number,
 		startLoc: undefined | null | PositionLike,
-		refDestructuringErrors: any,
+		refDestructuringErrors: undefined | null | DestructuringErrors,
 		containsEsc: boolean
 	): void;
 	isAsyncProp(prop?: any): boolean;
@@ -40792,7 +40940,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	checkPropClash(
 		prop?: any,
 		propHash?: any,
-		refDestructuringErrors?: any
+		refDestructuringErrors?: null | DestructuringErrors
 	): void;
 	parseLiteral(value?: any): any;
 	exitScope(): void;
@@ -41081,7 +41229,7 @@ declare interface _functionDefineConfig {
 	 */
 	<T extends MaybePromise<Configuration | MultiConfiguration>>(config: T): T;
 }
-declare interface _functionSyntaxParserFunction_1 {
+declare interface _functionSyntaxCoreFunction_1 {
 	/**
 	 * Parse a program, ECMA-262 §16.1 or §16.2, into a `SyntaxTree` read through
 	 * `A`, its node ids valid until the next JavaScript parse.
@@ -41097,7 +41245,7 @@ declare interface _functionSyntaxParserFunction_1 {
 		options?: JavascriptParseOptions
 	): undefined | number;
 }
-declare interface _functionSyntaxParserFunction_2 {
+declare interface _functionSyntaxCoreFunction_2 {
 	/**
 	 * Decode HTML character references in a string. Handles all numeric
 	 * references (with WHATWG remap of 0x00, surrogates, out-of-range, and the
@@ -43258,7 +43406,7 @@ declare namespace exports {
 					pos?: number,
 					strict?: boolean
 				) => string;
-				export let parseProgram: _functionSyntaxParserFunction_1;
+				export let parseProgram: _functionSyntaxCoreFunction_1;
 				export let parsedTree: () => null | JavascriptSyntaxTree;
 				export let printEarlyIn: (early: Map<number, number>) => void;
 				export let readParsedTree: (
@@ -43916,7 +44064,10 @@ declare namespace exports {
 					lit: string
 				) => boolean;
 				export let asciiLowercaseName: (s: string) => string;
+				export let blockTokenOf: (n: number) => SimpleBlockToken;
 				export let buildSkipSet: (nodeTypes: number[]) => Uint8Array;
+				export let closeAtEof: (text: string) => string;
+				export let closePreludeAtEof: (text: string) => string;
 				export let consumeExtraNewline: (
 					cc: number,
 					input: string,
@@ -43935,6 +44086,7 @@ declare namespace exports {
 					options: CssProcessOptions,
 					path?: CssSyntaxPath
 				) => undefined | CssSyntaxTree;
+				export let hasSubstitutionInSpan: (from: number, to: number) => boolean;
 				export let isAsciiWhitespace: (cc: number) => boolean;
 				export let isDashedIdentifier: (identifier: string) => boolean;
 				export let isDigit: (cc: number) => boolean;
@@ -44005,6 +44157,7 @@ declare namespace exports {
 					pos: number,
 					out: MutableToken
 				) => undefined | MutableToken;
+				export let rulesOf: (n: number) => null | number[];
 				export let skipEscape: (input: string, pos: number) => number;
 				export let takeParsedTree: () => null | CssSyntaxTree;
 				export let terminateIdentifier: (identifier: string) => string;
@@ -44014,6 +44167,7 @@ declare namespace exports {
 					pos?: number,
 					callbacks?: CssTokenCallbacks
 				) => number;
+				export let trimCssWhiteSpace: (text: string) => string;
 				export let unescapeIdentifier: MakeCacheableResult<string> & {
 					bindCache: BindCache<string>;
 				};
@@ -44144,6 +44298,7 @@ declare namespace exports {
 					export let Single: 2;
 				}
 				export let asciiLowercase: (value: string) => string;
+				export let attributeList: (n: number) => HtmlAttribute[];
 				export let baseTag: (
 					base:
 						| string
@@ -44165,7 +44320,7 @@ declare namespace exports {
 					input: string
 				) => undefined | "utf8" | "other";
 				export let declaresUtf8: (input: string) => boolean;
-				export let decodeEntities: _functionSyntaxParserFunction_2;
+				export let decodeEntities: _functionSyntaxCoreFunction_2;
 				export let decodeXmlAttribute: (value: string) => string;
 				export let decodeXmlEntities: (value: string) => string;
 				export let escapeAttribute: (
@@ -44195,6 +44350,7 @@ declare namespace exports {
 					dropsText?: boolean
 				) => string;
 				export let metaTag: (name: string, content: string) => string;
+				export let namespaceOf: (el: number) => number;
 				export let parseCssUrls: (input: string) => [string, number, number][];
 				export let parseHtml: (
 					input: string,
@@ -44210,6 +44366,10 @@ declare namespace exports {
 					options: HtmlTransformOptions
 				) => undefined | HtmlTransformOptions;
 				export let readParsedTree: (tree: HtmlSyntaxTree) => void;
+				export let sheetClosing: (
+					css: string,
+					closesCustom?: boolean
+				) => null | string;
 				export let startsWithAsciiWhitespace: (s: string) => boolean;
 				export let stripAsciiWhitespace: (value: string) => string;
 				export let takeParsedTree: () => null | HtmlSyntaxTree;
@@ -44223,6 +44383,7 @@ declare namespace exports {
 					pos?: number,
 					callbacks?: HtmlTokenCallbacks
 				) => number;
+				export let xmlCharacterData: (text: string, cdata?: boolean) => string;
 				export { HtmlSyntaxParser as Parser };
 			}
 			/** exposed as `webpack.html.syntax.printer`; unstable API @experimental */ export namespace printer {

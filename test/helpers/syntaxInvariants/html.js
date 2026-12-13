@@ -16,7 +16,7 @@ const {
 	NodeType,
 	Part,
 	Quote,
-	_namespaceOf,
+	namespaceOf,
 	decodeEntities,
 	pickTransforms,
 	tokenize
@@ -573,7 +573,7 @@ const FORMATTING_ELEMENTS = new Set(
  */
 const fragmentContextOf = (nodePath) => {
 	if (nodePath.type() !== NodeType.Element) return "";
-	const namespace = _namespaceOf(nodePath.node);
+	const namespace = namespaceOf(nodePath.node);
 	if (namespace === Namespace.SVG) return `svg ${nodePath.name()}`;
 	if (namespace === Namespace.MathML) return `math ${nodePath.name()}`;
 	return nodePath.name();
@@ -619,7 +619,7 @@ const htmlNodeRuns = (html, fragmentContext) => {
 				const cloned =
 					nodePath.type() === NodeType.Element &&
 					nodePath.rangeOf(Part.startTag) === null &&
-					_namespaceOf(nodePath.node) === Namespace.HTML &&
+					namespaceOf(nodePath.node) === Namespace.HTML &&
 					FORMATTING_ELEMENTS.has(nodePath.name());
 				stack.push({
 					held: 0,
@@ -873,7 +873,7 @@ const htmlPurityDigest = (html, print) => {
 		const type = nodePath.type();
 		digest.update(`${NODE_TYPE_NAMES[type]}[${nodePath.range().join(",")})`);
 		if (type === NodeType.Element) {
-			digest.update(`|<${nodePath.name()}>|${_namespaceOf(nodePath.node)}`);
+			digest.update(`|<${nodePath.name()}>|${namespaceOf(nodePath.node)}`);
 			const count = nodePath.fieldCount(Field.attributes);
 			for (let index = 0; index < count; index++) {
 				const attribute = nodePath.field(index, Field.attributes);
@@ -1013,7 +1013,7 @@ const htmlMeaning = (html, tree, cssOptions, edgesDrop, sheetsDrop) => {
 					names.push(nodePath.name(nodePath.field(index, Field.attributes)));
 				}
 				said.push(
-					`<${_namespaceOf(nodePath.node)}:${nodePath.name()} ${names
+					`<${namespaceOf(nodePath.node)}:${nodePath.name()} ${names
 						.sort()
 						.join(" ")}>`
 				);

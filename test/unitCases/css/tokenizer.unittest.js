@@ -245,7 +245,7 @@ describe("CssSyntax — code point and substitution helpers", () => {
 });
 
 describe("CssSyntax — the token stream", () => {
-	const { _S } = require("../../../lib/css/syntax-parser");
+	const { S } = require("../../../lib/css/syntax-core");
 
 	/**
 	 * @param {Tokenizer} stream a stream
@@ -289,7 +289,7 @@ describe("CssSyntax — the token stream", () => {
 		 */
 		const openCommentOf = (src) => {
 			parseAListOfComponentValues(src);
-			return _S._openCommentStart;
+			return S._openCommentStart;
 		};
 		expect(
 			openCommentOf(
@@ -450,7 +450,7 @@ describe("CssSyntax — name and range helpers", () => {
 	const webpack = require("webpack");
 	const { terminateIdentifier, unescapeIdentifier } = webpack.css.syntax.parser;
 	const {
-		_trimCssWhiteSpace,
+		trimCssWhiteSpace,
 		asciiLowercaseName,
 		isDashedIdentifier,
 		isSimpleIdentifier,
@@ -479,11 +479,11 @@ describe("CssSyntax — name and range helpers", () => {
 	});
 
 	it("trims only the whitespace CSS skips", () => {
-		expect(_trimCssWhiteSpace(" \t\na\n\f ")).toBe("a");
-		expect(_trimCssWhiteSpace("   ")).toBe("");
+		expect(trimCssWhiteSpace(" \t\na\n\f ")).toBe("a");
+		expect(trimCssWhiteSpace("   ")).toBe("");
 		// U+00A0 is an ident code point, not whitespace.
-		expect(_trimCssWhiteSpace(" x ")).toBe(" x ");
-		expect(_trimCssWhiteSpace("ab")).toBe("ab");
+		expect(trimCssWhiteSpace(" x ")).toBe(" x ");
+		expect(trimCssWhiteSpace("ab")).toBe("ab");
 	});
 
 	it("matches a source range against a literal", () => {

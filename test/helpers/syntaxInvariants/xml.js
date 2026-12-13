@@ -14,7 +14,7 @@ const {
 	Field,
 	NodeType,
 	Part,
-	_attributeList,
+	attributeList,
 	decodeXmlAttribute,
 	tokenizeXml
 } = require("../../../lib/html/syntax-parser");
@@ -560,7 +560,7 @@ const xmlInnerRanges = (nodePath) => {
 			nodePath.endOf(Part.startTag)
 		]
 	];
-	for (const attribute of _attributeList(nodePath.node)) {
+	for (const attribute of attributeList(nodePath.node)) {
 		if (attribute.nameStart === -1) continue;
 		inner.push(["attribute name", attribute.nameStart, attribute.nameEnd]);
 		inner.push(["attribute value", attribute.valueStart, attribute.valueEnd]);

@@ -761,7 +761,8 @@ describe("tokenize", () => {
 	});
 
 	it("releases the input when a handler throws", () => {
-		const { _S, parseHtml } = require("../../../lib/html/syntax-parser");
+		const { parseHtml } = require("../../../lib/html/syntax-parser");
+		const { S } = require("../../../lib/html/syntax-core");
 		expect(() =>
 			parseHtml(
 				fixture(
@@ -776,7 +777,7 @@ describe("tokenize", () => {
 				}
 			)
 		).toThrow("stop");
-		expect(_S._source).toBe("");
+		expect(S._source).toBe("");
 	});
 });
 
