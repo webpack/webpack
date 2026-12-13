@@ -1775,6 +1775,16 @@ const checkNumbers = (code, filename, facts) => {
 			const [owner] = owners;
 			if (owners.size === 1 && owner !== null) return typeIn(owner);
 		}
+		// `A & { p?: undefined }`: `A`, whose `p` reads as `undefined` either way.
+		const narrowed = /^([A-Za-z_$][\w$]*)\s*&\s*\{([^]*)\}$/.exec(trimmed);
+		if (
+			narrowed !== null &&
+			recordMembers(narrowed[2]).every((member) =>
+				/^(?:readonly\s+)?[A-Za-z_$][\w$]*\?\s*:\s*undefined$/.test(member)
+			)
+		) {
+			return typeIn(narrowed[1]);
+		}
 		// `{ a: T, b?: U }`: a record, compiled as a class of those fields.
 		if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
 			/** @type {[string, string][]} */
