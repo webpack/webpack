@@ -1221,14 +1221,14 @@ describe("ironclad/compiled programs", () => {
 				"refused-arrays.js:51:2: CallExpression is not supported yet",
 				"refused-arrays.js:61:1: a class may extend only a class of the program",
 				"refused-arrays.js:71:3: `Counter` is left out: only constructors and methods are supported in a class yet",
-				"refused-arrays.js:77:2: only constructors and methods are supported in a class yet",
-				"refused-arrays.js:94:9: a call's new array or object needs a `const` to own it",
-				"refused-arrays.js:112:1: the field `closer` holds a value with `@drop`, which only its holder's `@drop` could run: not supported yet",
-				"refused-arrays.js:147:9: `Square.area` overrides `Shape.area` with another signature: an override takes and returns what it overrides, and borrows `this` alike",
-				"refused-arrays.js:155:9: CallExpression is not supported yet",
-				"refused-arrays.js:160:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
-				"refused-arrays.js:161:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
-				"refused-arrays.js:162:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet"
+				"refused-arrays.js:81:2: only constructors and methods are supported in a class yet",
+				"refused-arrays.js:96:9: a call's new array or object needs a `const` to own it",
+				"refused-arrays.js:114:1: the field `closer` holds a value with `@drop`, which only its holder's `@drop` could run: not supported yet",
+				"refused-arrays.js:149:9: `Square.area` overrides `Shape.area` with another signature: an override takes and returns what it overrides, and borrows `this` alike",
+				"refused-arrays.js:157:9: CallExpression is not supported yet",
+				"refused-arrays.js:162:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
+				"refused-arrays.js:163:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
+				"refused-arrays.js:164:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet"
 			].join("\n")
 		);
 	});
@@ -2367,7 +2367,7 @@ describe("ironclad/compiled programs", () => {
 					"\tconstructor() {",
 					"\t\tthis.value = undefined;",
 					"\t}",
-					"\tstatic make() {}",
+					"\tsize = 1;",
 					"}",
 					"/** @returns {number} one, from a box */",
 					"function made() {",

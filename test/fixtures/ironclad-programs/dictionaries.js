@@ -21,7 +21,7 @@ const adjusted = (names) => {
 const ADJUST = adjusted(["altGlyph", "clipPath"]);
 
 /** @type {Record<string, string>} */
-const ESCAPES = { $: "&#36;", "<": "&lt;" };
+const ESCAPES = { $: "&#36;", "<": "&lt;", 9: "&#57;" };
 
 /** @type {Record<string, string>} */
 const DEFAULTS = Object.assign(Object.create(null), {
