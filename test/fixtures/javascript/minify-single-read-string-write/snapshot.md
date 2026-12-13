@@ -85,15 +85,18 @@ Program[0,278] sourceType="module"
 
 ```
 function format(input) {
-var text, sign = input < 0 ? "-" : "";
-text = Math.abs(input).toFixed(2);
-var parts = (text += "").split(".");
-return sign + parts[0];
+  var text, sign = input < 0 ? "-" : "";
+  text = Math.abs(input).toFixed(2);
+  var parts = (text += "").split(".");
+  return sign + parts[0];
 }
-const input = {valueOf() {
-console.log("coerce");
-return -2;
-}};
+const input =
+  {
+    valueOf() {
+      console.log("coerce");
+      return -2;
+    }
+  };
 console.log(format(input), format(7));
 ```
 
@@ -107,4 +110,23 @@ function format(input){var text,sign=input<0?"-":"";text=Math.abs(input).toFixed
 
 ```
 function format(input){return(input<0?"-":"")+(Math.abs(input).toFixed(2)+"").split(".")[0]}console.log(format({valueOf:()=>(console.log("coerce"),-2)}),format(7));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function format(input) {
+	var text, sign = input < 0 ? "-" : "";
+	text = Math.abs(input).toFixed(2);
+	var parts = (text += "").split(".");
+	return sign + parts[0];
+}
+const input = {
+	valueOf() {
+		console.log("coerce");
+		return -2;
+	}
+};
+console.log(format(input), format(7));
+
 ```

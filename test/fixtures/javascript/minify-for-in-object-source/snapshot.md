@@ -201,38 +201,42 @@ Program[0,744] sourceType="module"
 
 ```
 {
-var name = "name1";
-const source = {foo: 1};
-name = "name2";
-for (var name in source) console.log(name);
-console.log(name);
+  var name = "name1";
+  const source = { foo: 1 };
+  name = "name2";
+  for (var name in source) console.log(name);
+  console.log(name);
 }
 {
-const source = {bar: 1};
-name = "name3";
-for (name in source) console.log(name);
-console.log(name);
+  const source = { bar: 1 };
+  name = "name3";
+  for (name in source) console.log(name);
+  console.log(name);
 }
 {
-let key = "outer";
-const source = {[key]: 1};
-for (let key in source) console.log(key);
+  let key = "outer";
+  const source = { [key]: 1 };
+  for (let key in source) console.log(key);
 }
 {
-const source = {first: 1};
-let seen = "";
-seen = "before";
-for (let seen in source) console.log(seen);
-console.log(seen);
+  const source = { first: 1 };
+  let seen = "";
+  seen = "before";
+  for (let seen in source) console.log(seen);
+  console.log(seen);
 }
-const receiver = {set items(value) {
-console.log("set", Object.keys(value).length);
-}, list() {
-this.items = {};
-for (const key in {blocked: 1}) console.log(key);
-this.items = {};
-for (var key in {allowed: 1}) console.log(key);
-}};
+const receiver =
+  {
+    set items(value) {
+      console.log("set", Object.keys(value).length);
+    },
+    list() {
+      this.items = {};
+      for (const key in { blocked: 1 }) console.log(key);
+      this.items = {};
+      for (var key in { allowed: 1 }) console.log(key);
+    }
+  };
 receiver.list();
 ```
 
@@ -246,4 +250,47 @@ receiver.list();
 
 ```
 var name=`name1`;for(var name in name=`name2`,{foo:1})console.log(name);console.log(name);for(name in name=`name3`,{bar:1})console.log(name);console.log(name);{let e={outer:1};for(let o in e)console.log(o)}{let e={first:1};for(let o in e)console.log(o);console.log(`before`)}const receiver={set items(e){console.log(`set`,Object.keys(e).length)},list(){this.items={};for(let e in{blocked:1})console.log(e);for(var e in this.items={},{allowed:1})console.log(e)}};receiver.list();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+	var name = "name1";
+	const source = { foo: 1 };
+	name = "name2";
+	for (var name in source) console.log(name);
+	console.log(name);
+}
+{
+	const source = { bar: 1 };
+	name = "name3";
+	for (name in source) console.log(name);
+	console.log(name);
+}
+{
+	let key = "outer";
+	const source = { [key]: 1 };
+	for (let key in source) console.log(key);
+}
+{
+	const source = { first: 1 };
+	let seen = "";
+	seen = "before";
+	for (let seen in source) console.log(seen);
+	console.log(seen);
+}
+const receiver = {
+	set items(value) {
+		console.log("set", Object.keys(value).length);
+	},
+	list() {
+		this.items = {};
+		for (const key in { blocked: 1 }) console.log(key);
+		this.items = {};
+		for (var key in { allowed: 1 }) console.log(key);
+	}
+};
+receiver.list();
+
 ```

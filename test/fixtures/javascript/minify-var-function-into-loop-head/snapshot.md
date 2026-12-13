@@ -71,15 +71,16 @@ Program[0,231] sourceType="module"
 
 ```
 function run(values) {
-var seen = [];
-var visit = function() {
-seen.push(values[index]);
-console.log(index);
-};
-for (var index = 0; index < values.length; index++) visit();
-return seen.join();
+  var seen = [];
+  var visit =
+    function() {
+      seen.push(values[index]);
+      console.log(index);
+    };
+  for (var index = 0; index < values.length; index++) visit();
+  return seen.join();
 }
-console.log(run([ 4, 5 ]));
+console.log(run([4, 5]));
 ```
 
 ## prints {"mode":"minify"}: code
@@ -92,4 +93,20 @@ function run(values){var seen=[];var visit=function(){seen.push(values[index]);c
 
 ```
 function run(n){for(var e=[],i=function(){e.push(n[s]),console.log(s)},s=0;s<n.length;s++)i();return e.join()}console.log(run([4,5]));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function run(values) {
+	var seen = [];
+	var visit = function () {
+		seen.push(values[index]);
+		console.log(index);
+	};
+	for (var index = 0; index < values.length; index++) visit();
+	return seen.join();
+}
+console.log(run([4, 5]));
+
 ```

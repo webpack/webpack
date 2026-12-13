@@ -59,9 +59,9 @@ Program[0,149] sourceType="module"
 const g = () => y;
 globalThis.evaluate = g;
 try {
-console.log(g());
+  console.log(g());
 } catch (error) {
-console.log(error.name);
+  console.log(error.name);
 }
 const y = 3;
 console.log(y, g());
@@ -77,4 +77,19 @@ const g=()=>y;globalThis.evaluate=g;try{console.log(g())}catch(error){console.lo
 
 ```
 let g=()=>y;globalThis.evaluate=g;try{console.log(g())}catch(error){console.log(error.name)}let y=3;console.log(3,3);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+const g = () => y;
+globalThis.evaluate = g;
+try {
+	console.log(g());
+} catch (error) {
+	console.log(error.name);
+}
+const y = 3;
+console.log(y, g());
+
 ```

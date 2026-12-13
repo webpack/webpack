@@ -155,20 +155,20 @@ Program[0,456] sourceType="module"
 
 ```
 var log = [];
-var tree = {children: []};
-var stack = [ tree.children ];
+var tree = { children: [] };
+var stack = [tree.children];
 tree.children.push("a");
 log.push(stack.length, stack[0][0], tree.children[0]);
-var once = {items: {}};
+var once = { items: {} };
 log.push(JSON.stringify(once.items));
-var shared = {list: []};
+var shared = { list: [] };
 function add(value) {
-shared.list.push(value);
+  shared.list.push(value);
 }
 add(1);
 add(2);
 log.push(shared.list.join("+"));
-var kept = {list: [], size: 0};
+var kept = { list: [], size: 0 };
 kept.list.push(kept.size);
 log.push(kept.list.length);
 console.log(log.join());
@@ -190,4 +190,28 @@ var log=[],tree=[],stack=[tree];tree.push("a"),log.push(stack.length,stack[0][0]
 
 ```
 var log=[],tree=[],stack=[tree];tree.push(`a`),log.push(stack.length,stack[0][0],tree[0]),log.push(JSON.stringify({}));var shared=[];function add(value){shared.push(value)}add(1),add(2),log.push(shared.join(`+`));var kept={list:[],size:0};kept.list.push(kept.size),log.push(kept.list.length),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+var tree = { children: [] };
+var stack = [tree.children];
+tree.children.push("a");
+log.push(stack.length, stack[0][0], tree.children[0]);
+var once = { items: {} };
+log.push(JSON.stringify(once.items));
+var shared = { list: [] };
+function add(value) {
+	shared.list.push(value);
+}
+add(1);
+add(2);
+log.push(shared.list.join("+"));
+var kept = { list: [], size: 0 };
+kept.list.push(kept.size);
+log.push(kept.list.length);
+console.log(log.join());
+
 ```

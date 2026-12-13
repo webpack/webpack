@@ -75,14 +75,14 @@ Program[0,273] sourceType="module"
 
 ```
 class Retained {
-value() {
-return word;
-}
+  value() {
+    return word;
+  }
 }
 class Word {
-value() {
-return word;
-}
+  value() {
+    return word;
+  }
 }
 const word = "yes";
 console.log((new Retained).value(), (new Word).value());
@@ -107,4 +107,25 @@ class Word{value(){return word}}class Name{}globalThis.Name=Name;let word="yes";
 
 ```
 class Retained{value(){return word}}let word="yes";console.log((new Retained).value(),(new class{value(){return word}}).value());class Name{}let prefix=[];console.log(prefix,prefix,(new Name).constructor.name);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class Retained {
+	value() {
+		return word;
+	}
+}
+class Word {
+	value() {
+		return word;
+	}
+}
+const word = "yes";
+console.log(new Retained().value(), new Word().value());
+class Name {}
+const prefix = Object.keys({});
+console.log(prefix, prefix, new Name().constructor.name);
+
 ```

@@ -91,26 +91,27 @@ Program[0,399] sourceType="module"
 
 ```
 function makeCounter() {
-return function() {
-const state = [ 0 ];
-return function() {
-return ++state[0];
-};
-}();
+  return function() {
+    const state = [0];
+    return function() {
+      return ++state[0];
+    };
+  }();
 }
 const first = makeCounter();
 const second = makeCounter();
 console.log(first(), first(), second(), first.name);
-const assign = function() {
-const state = [];
-return function() {
-state = [];
-};
-}();
+const assign =
+  function() {
+    const state = [];
+    return function() {
+      state = [];
+    };
+  }();
 try {
-assign();
+  assign();
 } catch (error) {
-console.log(error.name);
+  console.log(error.name);
 }
 ```
 
@@ -130,4 +131,33 @@ function makeCounter(){return function(state){return function(){return++state[0]
 
 ```
 function makeCounter(){return(state=>function(){return++state[0]})([0])}const first=makeCounter(),second=makeCounter();console.log(first(),first(),second(),first.name);const assign=function(){const state=[];return function(){state=[]}}();try{assign()}catch(error){console.log(error.name)}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function makeCounter() {
+	return (function () {
+		const state = [0];
+		return function () {
+			return ++state[0];
+		};
+	})();
+}
+const first = makeCounter();
+const second = makeCounter();
+console.log(first(), first(), second(), first.name);
+
+const assign = (function () {
+	const state = [];
+	return function () {
+		state = [];
+	};
+})();
+try {
+	assign();
+} catch (error) {
+	console.log(error.name);
+}
+
 ```

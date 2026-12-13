@@ -46,12 +46,12 @@ Program[0,141] sourceType="module"
 
 ```
 function check(Class) {
-console.log((new Class).next().constructor === Class);
+  console.log((new Class).next().constructor === Class);
 }
 class Foo {
-next() {
-return new Foo;
-}
+  next() {
+    return new Foo;
+  }
 }
 check(Foo);
 ```
@@ -66,4 +66,19 @@ function check(Class){console.log((new Class).next().constructor===Class)}class 
 
 ```
 !function(Class){console.log((new Class).next().constructor===Class)}(class Foo{next(){return new Foo}});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function check(Class) {
+	console.log(new Class().next().constructor === Class);
+}
+class Foo {
+	next() {
+		return new Foo();
+	}
+}
+check(Foo);
+
 ```
