@@ -685,7 +685,9 @@ type, `A | B` of two aliases of `number`, is that type. An owner given a new val
 drops its old one, as Rust's assignment does, and `let x;` of a `T | undefined`
 owned is Rust's `let mut x: Option<T> = None`. A string's `text[i]` is its
 character, `undefined` past either end. `Boolean(x)` is whether JavaScript reads `x` as
-true. The `stubs` compile option names functions that may stay refused though
+true. A file only a `require` inside a function reaches, whose top-level code the
+compiler refuses, is left out: a function requiring it refuses, which matters
+only where the program reaches it. The `stubs` compile option names functions that may stay refused though
 reached: each traps when called, and the result lists them in `trapped`.
 
 A field typed `T | undefined`, for an owned `T`, is Rust's `Option<Box<T>>`: a

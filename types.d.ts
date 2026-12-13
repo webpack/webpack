@@ -41416,6 +41416,10 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	): void;
 	checkYieldAwaitInDefaultParams(): void;
 	isSimpleAssignTarget(expr?: any): boolean;
+
+	/**
+	 * A parenthesized expression, its parentheses read and left out.
+	 */
 	parseParenExpression(): any;
 	isUsing(isFor?: boolean): boolean;
 	isAwaitUsing(isFor?: boolean): boolean;
