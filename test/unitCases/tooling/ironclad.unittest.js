@@ -3088,6 +3088,17 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on an enum read by a name, module state starting absent and a class extending an alias", async () => {
+		expect(
+			await differences("enum-names", [
+				["kindOf", ["Beta"]],
+				["kindOf", ["x"]],
+				["kindOf", ["Alpha"]],
+				["forget", []]
+			])
+		).toEqual([]);
+	});
+
 	it("leaves out a file only a function requires whose top-level code refuses, and copies a map's string entry", async () => {
 		expect(await differences("lazy-left-out", [["entry", ["a"]]])).toEqual([]);
 	});

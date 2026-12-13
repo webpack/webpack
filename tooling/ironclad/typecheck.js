@@ -1505,9 +1505,23 @@ const checkNumbers = (code, filename, facts) => {
 		hostTypes.set(named[1], properties);
 		if (!hosts.has(named[1])) hosts.set(named[1], new Map());
 	}
+	// Each `const Base = Class` naming a class by another name, which `extends` may use.
+	/** @type {Map<string, string>} */
+	const classAliases = new Map();
 	// Classes first, so a JSDoc type can name one.
 	new JavascriptSourceProcessor()
 		.use({
+			[NodeType.VariableDeclarator]: (site) => {
+				const id = site.field(0, Field.id, site.node);
+				const init = site.field(0, Field.init, site.node);
+				if (
+					site.type(id) === NodeType.Identifier &&
+					init !== 0 &&
+					site.type(init) === NodeType.Identifier
+				) {
+					classAliases.set(site.name(id), site.name(init));
+				}
+			},
 			[NodeType.ClassDeclaration]: (site) => {
 				// A class declaration always has a name in a script.
 				const id = site.field(0, Field.id, site.node);
@@ -1527,6 +1541,16 @@ const checkNumbers = (code, filename, facts) => {
 			}
 		})
 		.process(code, { sourceType: "script" });
+	// `class Parser extends BaseParser` of `const BaseParser = SyntaxParser`.
+	for (const [child, parent] of parents) {
+		let named = parent;
+		for (let hops = 0; !classes.has(named) && hops < 8; hops++) {
+			const aliased = classAliases.get(named);
+			if (aliased === undefined) break;
+			named = aliased;
+		}
+		if (classes.has(named)) parents.set(child, named);
+	}
 
 	// What other files give, before any JSDoc type is read: one may name an imported class.
 	/** @type {Import[]} */
@@ -2622,6 +2646,21 @@ const checkNumbers = (code, filename, facts) => {
 				? signatures.get(site.name(callee))
 				: undefined;
 		return called === undefined ? null : called.returns;
+	};
+
+	/**
+	 * @param {string} name a module-level object
+	 * @returns {string | null} the type every member of it shares when it is an enum, `null` otherwise
+	 */
+	const enumMemberType = (name) => {
+		/** @type {string | null} */
+		let shared = null;
+		for (const [key, type] of constants) {
+			if (!key.startsWith(`${name}.`)) continue;
+			if (type === null || (shared !== null && shared !== type)) return null;
+			shared = type;
+		}
+		return shared;
 	};
 
 	/**
@@ -4325,6 +4364,19 @@ const checkNumbers = (code, filename, facts) => {
 								)
 							: undefined;
 					if (member !== undefined) return of(member);
+					// `NodeType[name]`, an enum by a name known only when it runs.
+					const byName =
+						site.type(object) === NodeType.Identifier &&
+						site.flag(Flag.computed, node) &&
+						scopes.slice(1).every((scope) => !scope.has(site.name(object)))
+							? enumMemberType(site.name(object))
+							: null;
+					if (
+						byName !== null &&
+						typeOf(site.field(0, Field.property, node)).type === "string"
+					) {
+						return of(`${byName} | undefined`);
+					}
 					// V8's `Error.stackTraceLimit`, a number a program may set.
 					if (isStackTraceLimit(site, node)) return of("f64");
 					// `Math.PI`, `Number.NaN` and the other constants of `Math` and `Number`.

@@ -161,8 +161,12 @@ function reads, as Rust's `const`; it takes its JSDoc type or its operands'.
 The compiler folds it and makes it an immutable WebAssembly global. An object
 literal of such constants is an enum: `Quote.Double` reads as a constant, in
 expressions and `case` tests alike, and a top-level `const` holding one is
-that constant too. A `const` holding an arrow function or a
-function expression is a function.
+that constant too; read by a name known only when the program runs,
+`Kind[name]`, it is the member of that name or `undefined`, as a Rust `match`
+on the name. A `const` holding an arrow function or a
+function expression is a function. A `let` of a string or number that may be
+absent starts so where it has no value or `undefined`; a class may extend
+another through a `const` naming it, `const Base = Parser`.
 
 A class marked `@shared` is Rust's `Rc<RefCell<T>>`, as the CSS parser's
 `LocConverter` is: its instance counts its holders in its first word.
