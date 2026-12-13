@@ -47,7 +47,11 @@ const braced = (text, start) => {
 	let depth = 0;
 	for (let index = start; index < text.length; index++) {
 		const char = text[index];
-		if (char === "{") {
+		if (char === '"' || char === "'") {
+			// A string literal type's braces are its text, `"{"`.
+			const close = text.indexOf(char, index + 1);
+			if (close !== -1) index = close;
+		} else if (char === "{") {
 			depth++;
 		} else if (char === "}" && --depth === 0) {
 			return [text.slice(start + 1, index).trim(), index + 1];

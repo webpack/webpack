@@ -23979,6 +23979,11 @@ declare class LoaderTargetPlugin {
 	 */
 	apply(compiler: Compiler): void;
 }
+
+/**
+ * Line and column of an offset, for one input. A tokenizer, its parser's state
+ * and a tree taken out of it may all keep the same one.
+ */
 declare abstract class LocConverter {
 	line: number;
 	column: number;

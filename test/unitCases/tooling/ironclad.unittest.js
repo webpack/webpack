@@ -2678,6 +2678,63 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	}, 240000);
 
+	it("matches Node.js on the CSS parser compiled whole, its streaming printer left as traps", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const { compare } = require("../../../tooling/ironclad/compare");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/css-parse.js"
+		);
+		const stubs = [
+			"heldForLayerGather",
+			"streamActivate",
+			"streamFinishBlock",
+			"streamKeepsDeclarations",
+			"streamOnNode"
+		];
+		/** @type {string[]} */
+		const trapped = [];
+		const stylesheets = [
+			"",
+			"%",
+			"a{b:c} @x y; d{}",
+			"a{b",
+			"--a:{x:1} b{}",
+			"@media (min-width:0){a{c:1 !important}b{d:calc(1px + 2px)}}",
+			'a\0b{c:"x\0"}',
+			"/* c */ a > b:not(.c)[d=e] { color: rgb(0 0 0 / 50%); }"
+		];
+		/** @type {Awaited<ReturnType<typeof compile>> | undefined} */
+		let built;
+		const mismatches = await compare(
+			filename,
+			stylesheets.map((input) => ["parsed", [input]]),
+			{
+				compile: async (code, file) => {
+					const compiled = await compile(code, file, filename, { stubs });
+					trapped.push(...compiled.trapped);
+					built = compiled;
+					return compiled;
+				}
+			}
+		);
+		// The parser keeps its last stylesheet in module state, as on Node.js.
+		expect(
+			mismatches
+				.filter(({ call }) => call[0] !== "ironclad.liveBlocks")
+				.map(formatMismatch)
+		).toEqual([]);
+		const { instantiate } = require("../../../tooling/ironclad/compile");
+		const parser = instantiate(
+			/** @type {Awaited<ReturnType<typeof compile>>} */ (built)
+		);
+		for (const input of stylesheets) parser.parsed(input);
+		const live = parser["ironclad.liveBlocks"]();
+		for (const input of stylesheets) parser.parsed(input);
+		expect(parser["ironclad.liveBlocks"]()).toBe(live);
+		expect(trapped.sort()).toEqual(stubs);
+	}, 240000);
+
 	it("parses through a facade of the parser's own API, its path reading WebAssembly's memory", async () => {
 		const { loadHtmlParser } = require("../../../tooling/ironclad/html-parser");
 		const real = require("../../../lib/html/syntax-parser");
@@ -2938,6 +2995,80 @@ describe("ironclad/compiled programs", () => {
 				"refused-overloads.js:44:3: error[E0506]: cannot assign to `items` because it is borrowed",
 				"refused-overloads.js:67:9: no `@overload` of `strictly` takes these arguments (mismatched-types)"
 			].join("\n")
+		);
+	});
+
+	it("matches Node.js on a `@shared` class, its instance kept by several holders and freed by the last", async () => {
+		expect(
+			await differences("shared", [
+				...callsOf("lines", [
+					["a\nb\nc", 3],
+					["x", 0]
+				]),
+				["kept", []],
+				["forget", []],
+				["kept", []]
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on parameters a call leaves out: literal and owned defaults, `super` and optional callbacks", async () => {
+		expect(
+			await differences("defaults", [
+				["boxes", ["x"]],
+				["boxes", [""]]
+			])
+		).toEqual([]);
+	});
+
+	it("refuses a `@shared` class in a family or with a `@drop` method", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-shared.js"
+		);
+		/**
+		 * @param {string} body the classes
+		 * @returns {Promise<unknown>} the compile
+		 */
+		const compiled = (body) =>
+			compile(
+				[
+					'"use strict";',
+					body,
+					"/** @returns {number} one */",
+					"function one() {",
+					"	return 1;",
+					"}",
+					"module.exports = { one };"
+				].join("\n"),
+				"refused-shared.js",
+				filename
+			);
+		await expect(
+			compiled(
+				["/** @shared */", "class Base {}", "class Child extends Base {}"].join(
+					"\n"
+				)
+			)
+		).rejects.toThrow(
+			"the class `Base` is `@shared` and extends or is extended: a shared class stands alone yet"
+		);
+		await expect(
+			compiled(
+				[
+					"/** @shared */",
+					"class Held {",
+					"	/**",
+					"	 * @returns {void}",
+					"	 * @drop",
+					"	 */",
+					"	close() {}",
+					"}"
+				].join("\n")
+			)
+		).rejects.toThrow(
+			"the class `Held` is `@shared` and has a `@drop` method: its last holder frees it"
 		);
 	});
 
