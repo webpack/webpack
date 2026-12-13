@@ -6,7 +6,7 @@ import * as style3 from './style4.modules.css'
 
 it("should not parse css modules in type: css", () => {
     const style = getComputedStyle(document.body);
-    expect(style.getPropertyValue("color")).toBe(" red");
+    expect(style.getPropertyValue("color")).toBe("red");
     const links = document.getElementsByTagName("link");
     const css = links[0].sheet.css;
 
@@ -17,21 +17,21 @@ it("should not parse css modules in type: css", () => {
 it("should compile type: css/module", () => {
     const element = document.createElement(".class2");
     const style = getComputedStyle(element);
-    expect(style.getPropertyValue("background")).toBe(" green");
+    expect(style.getPropertyValue("background")).toBe("green");
     expect(style1.class1).toBe('style1_local_css-class1');
 });
 
 it("should compile type: css/global", (done) => {
     const element = document.createElement(".class3");
     const style = getComputedStyle(element);
-    expect(style.getPropertyValue("color")).toBe(" red");
+    expect(style.getPropertyValue("color")).toBe("red");
     expect(style2.class4).toBe('style2_global_css-class4');
     done()
 });
 
 it("should not parse css modules in type: css/auto", () => {
 	const style = getComputedStyle(document.body);
-	expect(style.getPropertyValue("background")).toBe(" red");
+	expect(style.getPropertyValue("background")).toBe("red");
 	const links = document.getElementsByTagName("link");
 	const css = links[0].sheet.css;
 	expect(css).toMatch(/\:local\(\.baz\)/);
@@ -41,6 +41,6 @@ it("should not parse css modules in type: css/auto", () => {
 it("should parse css modules in type: css/auto", () => {
 	const element = document.createElement(".class3");
 	const style = getComputedStyle(element);
-	expect(style.getPropertyValue("color")).toBe(" red");
+	expect(style.getPropertyValue("color")).toBe("red");
 	expect(style3.class3).toBe('style4_modules_css-class3');
 });

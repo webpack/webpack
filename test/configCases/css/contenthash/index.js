@@ -12,16 +12,16 @@ it("should work with css", done => {
 
 	const computedStyle = getComputedStyle(document.body);
 
-	expect(computedStyle.getPropertyValue("background")).toBe(" green");
-	expect(computedStyle.getPropertyValue("color")).toBe(" yellow");
+	expect(computedStyle.getPropertyValue("background")).toBe("green");
+	expect(computedStyle.getPropertyValue("color")).toBe("yellow");
 
 	import("./async.css").then(x => {
 		expect(x).toEqual({});
 
 		const style = getComputedStyle(document.body);
 
-		expect(style.getPropertyValue("background")).toBe(" yellow");
-		expect(style.getPropertyValue("color")).toBe(" green");
+		expect(style.getPropertyValue("background")).toBe("yellow");
+		expect(style.getPropertyValue("color")).toBe("green");
 
 		done();
 	}, done);

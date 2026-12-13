@@ -1897,6 +1897,92 @@ describe("cssMinify export", () => {
 		expect(code).toMatchInlineSnapshot('"a{color:red}"');
 	});
 
+	/**
+	 * @param {string} code the minified sheet
+	 * @param {SourceMap} map its one-line source map
+	 * @param {string} css the source sheet
+	 * @returns {string[]} for each mapping, the output and source text it joins
+	 */
+	const anchoredText = (code, map, css) => {
+		const BASE64 =
+			"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+		const lines = css.split("\n");
+		/** @type {string[]} */
+		const anchored = [];
+		// One generated line, so each segment's columns accumulate from the first.
+		const fields = [0, 0, 0, 0];
+		for (const segment of map.mappings.split(",")) {
+			let field = 0;
+			let value = 0;
+			let shift = 0;
+			for (const char of segment) {
+				const digit = BASE64.indexOf(char);
+				value += (digit & 31) << shift;
+				shift += 5;
+				if (digit & 32) continue;
+				fields[field++] += value & 1 ? -(value >> 1) : value >> 1;
+				value = 0;
+				shift = 0;
+			}
+			anchored.push(
+				`${code.slice(fields[0], fields[0] + 6)} <- ${lines[fields[2]].slice(fields[3], fields[3] + 6)}`
+			);
+		}
+		return anchored;
+	};
+
+	it("maps every rule nested in a block to where its source starts", async () => {
+		const { cssMinify } = require("../../..").css;
+		const css = fixture(
+			"css",
+			"css-minify-export-maps-every-rule-nested-in-a-block"
+		);
+		const { code, map } = await cssMinify({ "a.css": css });
+		// cspell:ignore conta, opac
+		expect(anchoredText(code, /** @type {SourceMap} */ (map), css)).toEqual([
+			"@layer <- @layer",
+			"a{colo <- a { co",
+			"@media <- @media",
+			"b{colo <- b { co",
+			"@suppo <- @suppo",
+			"i{colo <- i { co",
+			"@conta <- @conta",
+			"u{colo <- u { co",
+			"@scope <- @scope",
+			"s{colo <- s { co",
+			"@start <- @start",
+			"q{opac <- q { op",
+			"p{colo <- p {",
+			"&:hove <- &:hove",
+			"@media <- @media",
+			"body{b <- body {"
+		]);
+	});
+
+	it("maps the rules after one a later copy cut out of its block", async () => {
+		const { cssMinify } = require("../../..").css;
+		const css = fixture(
+			"css",
+			"css-minify-export-maps-a-rule-after-a-later-copy-cut-one-out"
+		);
+		const { code, map } = await cssMinify({ "a.css": css }, undefined, {
+			mergeRules: false,
+			removeDeadRules: true
+		});
+		expect(code).toMatchInlineSnapshot(
+			'"@media screen{b{color:blue}c{margin:0}}z{padding:0}@media screen{a{color:red}}"'
+		);
+		// cspell:ignore marg, padd
+		expect(anchoredText(code, /** @type {SourceMap} */ (map), css)).toEqual([
+			"@media <- @media",
+			"b{colo <- b { co",
+			"c{marg <- c { ma",
+			"z{padd <- z { pa",
+			"@media <- @media",
+			"a{colo <- a { co"
+		]);
+	});
+
 	it("keeps a leading character in an embedded stylesheet", async () => {
 		const { cssMinify } = require("../../..").css;
 		const css = fixture(
@@ -3842,6 +3928,29 @@ describe("CssSyntax — node path edits", () => {
 			[2, 0, 2, 9],
 			[3, 8, 3, 17]
 		]);
+	});
+
+	it("leaves the rules an edit inserts unmapped", () => {
+		const css = fixture(
+			"css",
+			"css-syntax-node-path-edits-leaves-rules-it-inserts-unmapped"
+		);
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.QualifiedRule]: (path) => {
+					if (path.source().startsWith("a")) {
+						path.insert("after", "b{color:blue}c{color:green}");
+					}
+				}
+			})
+			.process(css, { mode: "minify", source: "s.css", content: css });
+		expect(result.code).toBe(
+			"@media x{a{color:red}b{color:blue}c{color:green}}"
+		);
+		// Only `@media` and `a` have a source; the inserted rules read past it.
+		expect(/** @type {{ mappings: string }} */ (result.map).mappings).toBe(
+			"AAAA,SAAS"
+		);
 	});
 
 	it("refuses what the stylesheet cannot hold", () => {
