@@ -1113,6 +1113,10 @@ const LAYOUT_SPACE_BEFORE = /^(?:Comma|Semicolon|Declaration|QualifiedRule|AtRul
 // Outside a selector, whitespace beside these is what a math function needs.
 const SIGN = /^Delim [+-]$/;
 
+// A node a block holds. Whitespace before one only parts it from what came
+// first, such as the space beautify writes between a prelude and its opening brace.
+const BLOCK_CONTENT = /^(?:Declaration|QualifiedRule|AtRule)\b/;
+
 /**
  * Whether whitespace beside a part says something outside a selector: a sign
  * needs it, and a substitution may stand for one.
@@ -1233,7 +1237,8 @@ const withLayout = (children, selector) => {
 				after === children.length ||
 				(selector
 					? LAYOUT_SPACE.test(before[0]) || LAYOUT_SPACE_BEFORE.test(next[0])
-					: !readsSpace(before) && !readsSpace(next))
+					: BLOCK_CONTENT.test(next[0]) ||
+						(!readsSpace(before) && !readsSpace(next)))
 			) {
 				continue;
 			}
