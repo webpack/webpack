@@ -28,6 +28,16 @@ const corpusPolicies = JSON.parse(
 		"utf8"
 	)
 );
+/** @type {{ revision: string, verification: string, cases: { fixture: string, cmarkHtml: string, micromarkHtml: string }[] }} */
+const boundaryPolicies = JSON.parse(
+	fs.readFileSync(
+		path.join(
+			__dirname,
+			"../../fixtures/markdown/_shared/reference-boundary-policy.json"
+		),
+		"utf8"
+	)
+);
 
 // The reference packages are ESM and require a modern Node VM module loader.
 const testReference =
@@ -46,6 +56,10 @@ testReference("Markdown reference fidelity", () => {
 	let parserDifference = () => {
 		throw new Error("Reference parser was not loaded");
 	};
+	/** @type {Awaited<ReturnType<typeof loadMarkdownReference>>["compare"]} */
+	let compareReference = () => {
+		throw new Error("Reference comparer was not loaded");
+	};
 	/** @type {(source: string, options: MarkdownParseOptions) => string} */
 	let renderReference = () => {
 		throw new Error("Reference renderer was not loaded");
@@ -63,6 +77,7 @@ testReference("Markdown reference fidelity", () => {
 		const reference = await loadMarkdownReference();
 		parseReference = reference.parse;
 		parserDifference = reference.parserDifference;
+		compareReference = reference.compare;
 		renderReference = reference.render;
 		renderPublished = reference.renderPublished;
 		canonicalHtml = reference.canonicalHtml;
@@ -113,20 +128,109 @@ testReference("Markdown reference fidelity", () => {
 		const changed = {
 			...actual,
 			children: actual.children.map((node, index) =>
-				index === 0 ? { ...node, value: "changed code" } : node
+				index === 1
+					? { ...node, children: [{ type: "text", value: "changed text" }] }
+					: node
 			)
 		};
 		expect(parserDifference(source, changed, {})).not.toBeNull();
 	});
 	it.each([
 		"_shared/oracle-boundary-definition",
-		"_shared/oracle-boundary-nested-definition"
-	])("declines isolated parsing across definitions in %s", (name) => {
-		const source = fixture("markdown", name);
+		"_shared/oracle-boundary-nested-definition",
+		"_shared/oracle-boundary-later-definition",
+		"_shared/oracle-boundary-html-prefix"
+	])(
+		"declines isolated parsing across global or HTML context in %s",
+		(name) => {
+			const source = fixture("markdown", name);
+			const actual = toMdast(source);
+			const raw = mdastFirstDiff(actual, parseReference(source, {}));
+			expect(raw).not.toBeNull();
+			expect(parserDifference(source, actual, {})).toBe(raw);
+			expect(compareReference(source, actual, {}).html).toBe(
+				renderReference(source, {})
+			);
+		}
+	);
+	it("keeps boundary HTML policies pinned to their independent renderer", () => {
+		const source = loadMarkdownCorpus().sources.find(
+			(entry) => entry.id === "gfm"
+		);
+		expect(boundaryPolicies.revision).toBe(source && source.revision);
+		expect(boundaryPolicies.verification).not.toBe("");
+	});
+	it.each(boundaryPolicies.cases)(
+		"matches pinned cmark HTML for $fixture",
+		(policy) => {
+			const source = fixture("markdown", policy.fixture);
+			const options = /** @type {const} */ ({ dialect: "gfm" });
+			const actual = toMdast(source, options);
+			expect(renderReference(source, options)).toBe(policy.micromarkHtml);
+			expect(policy.micromarkHtml).not.toBe(policy.cmarkHtml);
+			expect(compareReference(source, actual, options).html).toBe(
+				policy.cmarkHtml
+			);
+		}
+	);
+	it("keeps changed text significant in the boundary HTML profile", () => {
+		const source = fixture(
+			"markdown",
+			"spec-paragraph-nested-list-interruption"
+		);
+		const changed = fixture("markdown", "_shared/oracle-boundary-changed-text");
 		const actual = toMdast(source);
-		const raw = mdastFirstDiff(actual, parseReference(source, {}));
-		expect(raw).not.toBeNull();
-		expect(parserDifference(source, actual, {})).toBe(raw);
+		expect(compareReference(changed, actual, {}).difference).not.toBeNull();
+		expect(compareReference(changed, actual, {}).html).not.toBe(
+			compareReference(source, actual, {}).html
+		);
+	});
+	it("rejects an unresolved prefix when a fresh suffix exposes a definition", () => {
+		const source = fixture(
+			"markdown",
+			"_shared/oracle-boundary-emergent-definition"
+		);
+		const actual = toMdast(source);
+		if (actual.children === undefined) {
+			throw new Error("Root children are missing");
+		}
+		expect(
+			actual.children[0].children && actual.children[0].children[0].type
+		).toBe("linkReference");
+		const wrong = {
+			...actual,
+			children: [
+				{
+					type: "paragraph",
+					children: [{ type: "text", value: "[text][id]" }]
+				},
+				...actual.children.slice(1)
+			]
+		};
+		expect(parserDifference(source, wrong, {})).not.toBeNull();
+		expect(compareReference(source, wrong, {}).html).toBe(
+			renderReference(source, {})
+		);
+	});
+	it("does not split a non-interrupting ordered marker from its paragraph", () => {
+		const source = fixture(
+			"markdown",
+			"spec-paragraph-interruption-boundary-control"
+		);
+		const actual = toMdast(source);
+		const wrong = {
+			type: "root",
+			children: [
+				...(toMdast(fixture("markdown", "_shared/oracle-line-paragraph"))
+					.children || []),
+				...(toMdast(fixture("markdown", "_shared/oracle-line-ordered-two"))
+					.children || []),
+				...(toMdast(fixture("markdown", "_shared/oracle-line-nested-list"))
+					.children || [])
+			]
+		};
+		expect(parserDifference(source, actual, {})).toBeNull();
+		expect(parserDifference(source, wrong, {})).not.toBeNull();
 	});
 	it.each(["code", "start", "text", "checked"])(
 		"keeps %s differences significant at an indented-code boundary",
@@ -160,6 +264,7 @@ testReference("Markdown reference fidelity", () => {
 		}
 	);
 	const boundaryCases = /** @type {const} */ ([
+		["spec-paragraph-nested-list-interruption", 3, 2],
 		["spec-gfm-nested-list-check-state", 3, 2],
 		["spec-indented-code-ordered-two", 1, 0],
 		["spec-indented-code-nested-two", 2, 1],
@@ -299,10 +404,11 @@ testReference("Markdown reference fidelity", () => {
 				mode: "beautify",
 				...options
 			});
+			const actual = toMdast(source, options);
 			expect(
 				mdastEqual(
-					parseReference(code, options),
-					parseReference(source, options)
+					compareReference(code, actual, options).tree,
+					compareReference(source, actual, options).tree
 				)
 			).toBe(true);
 		});
@@ -314,8 +420,9 @@ testReference("Markdown reference fidelity", () => {
 					mode === "copy"
 						? processor.process(source, { mode: "copy", ...options })
 						: processor.process(source, { mode, ...options });
-				expect(renderReference(code, options)).toBe(
-					renderReference(source, options)
+				const actual = toMdast(source, options);
+				expect(compareReference(code, actual, options).html).toBe(
+					compareReference(source, actual, options).html
 				);
 			});
 		}

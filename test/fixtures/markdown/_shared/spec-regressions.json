@@ -268,6 +268,31 @@
         1
       ],
       "changes": "Concatenated the two inputs and changed line endings to CRLF, as minimized by the seeded fuzzer."
+    },
+    {
+      "fixture": "spec-paragraph-nested-list-interruption",
+      "source": "gfm",
+      "examples": [
+        342,
+        277
+      ],
+      "changes": "Concatenated the two inputs: the original, unshrunk seed-7 counterexample at path 49."
+    },
+    {
+      "fixture": "_shared/oracle-line-paragraph",
+      "source": "gfm",
+      "examples": [
+        342
+      ],
+      "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "_shared/oracle-line-nested-list",
+      "source": "gfm",
+      "examples": [
+        277
+      ],
+      "changes": "Unchanged extracted input."
     }
   ]
 }

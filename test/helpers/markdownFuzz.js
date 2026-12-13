@@ -33,13 +33,11 @@ const integerFrom = (name, fallback, minimum) => {
  * @returns {{ finding: string, message: string } | null} its first disagreement
  */
 const markdownDifference = (reference, source, options) => {
-	const difference = reference.parserDifference(
-		source,
-		toMdast(source, options),
-		options
-	);
-	if (difference !== null) return { finding: "parser", message: difference };
-	const expected = reference.render(source, options);
+	const actualTree = toMdast(source, options);
+	const expected = reference.compare(source, actualTree, options);
+	if (expected.difference !== null) {
+		return { finding: "parser", message: expected.difference };
+	}
 	for (const mode of /** @type {const} */ (["beautify", "minify", "copy"])) {
 		const processor = new markdown.syntax.SourceProcessor();
 		// Copy and print have separate overloads, so narrow before each call.
@@ -50,11 +48,11 @@ const markdownDifference = (reference, source, options) => {
 		} else {
 			code = processor.process(source, { mode, ...options }).code;
 		}
-		const actual = reference.render(code, options);
-		if (actual !== expected) {
+		const actual = reference.compare(code, actualTree, options);
+		if (actual.html !== expected.html) {
 			return {
 				finding: `HTML in ${mode}`,
-				message: `Printed: ${JSON.stringify(code)}\nExpected HTML: ${JSON.stringify(expected)}\nActual HTML: ${JSON.stringify(actual)}`
+				message: `Printed: ${JSON.stringify(code)}\nExpected HTML: ${JSON.stringify(expected.html)}\nActual HTML: ${JSON.stringify(actual.html)}`
 			};
 		}
 	}
@@ -89,10 +87,15 @@ const fuzzMarkdown = (reference, dialect) => {
 	/** @type {MarkdownFuzzReport[]} */
 	const reports = [];
 	while (reports.length < most) {
+		/** @type {string | undefined} */
+		let originalSource;
 		const result = fc.check(
 			fc.property(documents, (source) => {
 				const difference = markdownDifference(reference, source, { dialect });
 				if (difference !== null && !named.has(difference.finding)) {
+					if (originalSource === undefined) {
+						originalSource = source;
+					}
 					throw new Error(`${difference.finding}\n${difference.message}`);
 				}
 			}),
@@ -114,7 +117,7 @@ const fuzzMarkdown = (reference, dialect) => {
 		named.add(finding);
 		reports.push({
 			finding: `${dialect}: ${finding}`,
-			body: `Replay: FUZZ_SEED=${seed} FUZZ_RUNS=${numRuns} yarn test:unit --testPathPatterns=markdown/fuzz --testNamePattern=${dialect}\nShrink path: ${result.counterexamplePath}\n\nInput (JSON):\n${JSON.stringify(source)}\n\n${message}`
+			body: `Replay: FUZZ_SEED=${seed} FUZZ_RUNS=${numRuns} yarn test:unit --testPathPatterns=markdown/fuzz --testNamePattern=${dialect}\nShrink path: ${result.counterexamplePath}\n\nOriginal input (JSON):\n${JSON.stringify(originalSource === undefined ? source : originalSource)}\n\nMinimized input (JSON):\n${JSON.stringify(source)}\n\n${message}`
 		});
 	}
 	if (reports.length === 0) return;

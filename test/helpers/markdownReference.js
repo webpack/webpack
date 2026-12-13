@@ -6,6 +6,7 @@ const { mdastFirstDiff } = require("./markdownMdast");
 /** @import { DefaultTreeAdapterTypes } from "parse5" */
 /** @import { MarkdownCorpusCase } from "./markdownCorpus.js" */
 /** @import { MdastNode } from "./markdownMdast.js" */
+/** @typedef {{ tree: import("mdast").Root, html: string, difference: string | null }} MarkdownComparison */
 
 /**
  * @param {import("mdast").Nodes} node a reference node
@@ -17,6 +18,13 @@ const hasDefinition = (node) =>
 	("children" in node && node.children.some(hasDefinition));
 
 /**
+ * @param {import("mdast").Nodes} node a reference node
+ * @returns {boolean} whether a prefix contains raw HTML
+ */
+const hasHtml = (node) =>
+	node.type === "html" || ("children" in node && node.children.some(hasHtml));
+
+/**
  * Ignore only the printer's physical line endings and document terminator.
  * @param {string} html rendered HTML
  * @returns {string} HTML with consistent line endings
@@ -25,7 +33,7 @@ const normalizeHtml = (html) => html.replace(/\r\n?/g, "\n").replace(/\n$/, "");
 
 /**
  * Load the ESM reference packages once for a Markdown suite.
- * @returns {Promise<{ parse: (source: string, options: MarkdownParseOptions) => import("mdast").Root, parserDifference: (source: string, actual: MdastNode, options: MarkdownParseOptions) => string | null, render: (source: string, options: MarkdownParseOptions) => string, renderPublished: (testCase: MarkdownCorpusCase) => string, canonicalHtml: (source: string) => string }>} the reference parsers and renderer
+ * @returns {Promise<{ parse: (source: string, options: MarkdownParseOptions) => import("mdast").Root, parserDifference: (source: string, actual: MdastNode, options: MarkdownParseOptions) => string | null, compare: (source: string, actual: MdastNode, options: MarkdownParseOptions) => MarkdownComparison, render: (source: string, options: MarkdownParseOptions) => string, renderPublished: (testCase: MarkdownCorpusCase) => string, canonicalHtml: (source: string) => string }>} the reference parsers and renderer
  */
 const loadMarkdownReference = async () => {
 	const [
@@ -96,6 +104,105 @@ const loadMarkdownReference = async () => {
 		});
 	};
 	/**
+	 * @param {string} source Markdown
+	 * @param {MarkdownParseOptions} options fixture options
+	 * @returns {string} unmodified reference HTML
+	 */
+	const render = (source, options) => {
+		const matters = options.frontmatter === true ? "yaml" : options.frontmatter;
+		return normalizeHtml(
+			micromark.micromark(source, {
+				// Retain raw HTML and URLs so the reference cannot hide lost content.
+				allowDangerousHtml: true,
+				allowDangerousProtocol: true,
+				defaultLineEnding: "\n",
+				extensions: extensions(options),
+				htmlExtensions: [
+					...(options.dialect === "gfm" ? [gfmSyntax.gfmHtml()] : []),
+					...(matters ? [matterSyntax.frontmatterHtml(matters)] : [])
+				]
+			})
+		);
+	};
+	/**
+	 * Micromark carries old interruption state through new containers after
+	 * paragraphs and indented code. Verify that boundary independently.
+	 * @param {string} source Markdown
+	 * @param {MdastNode} actual native semantic tree
+	 * @param {MarkdownParseOptions} options fixture options
+	 * @returns {MarkdownComparison} one exact tree and HTML profile
+	 */
+	const compare = (source, actual, options) => {
+		const expected = parse(source, options);
+		const difference = mdastFirstDiff(actual, expected);
+		const raw = { tree: expected, html: render(source, options), difference };
+		if (
+			difference === null ||
+			actual.children === undefined ||
+			options.frontmatter ||
+			expected.children.some(hasDefinition)
+		) {
+			return raw;
+		}
+		for (let i = 0; i + 1 < expected.children.length; i++) {
+			const node = expected.children[i];
+			if (mdastFirstDiff(actual.children[i], node) !== null || hasHtml(node)) {
+				break;
+			}
+			if (node.position === undefined) continue;
+			const start = node.position.start.offset;
+			const offset = node.position.end.offset;
+			if (
+				start === undefined ||
+				offset === undefined ||
+				!(
+					node.type === "paragraph" ||
+					(node.type === "code" &&
+						/^(?: {4}| {0,3}\t)/.test(source.slice(start)))
+				)
+			) {
+				continue;
+			}
+			const suffix = source.slice(offset);
+			if (
+				!/^(?:[ \t]*(?:\r\n|\n|\r(?!\n)))* {0,3}(?:>|(?:[*+-]|\d{1,9}[.)])(?=[ \t\r\n]|$))/.test(
+					suffix
+				)
+			) {
+				continue;
+			}
+			const independent = parse(suffix, options);
+			if (independent.children.some(hasDefinition)) {
+				continue;
+			}
+			const prefix = source.slice(0, offset);
+			if (
+				mdastFirstDiff(
+					{ type: "root", children: expected.children.slice(0, i + 1) },
+					parse(prefix, options)
+				) !== null
+			) {
+				continue;
+			}
+			/** @type {import("mdast").Root} */
+			const tree = {
+				type: "root",
+				children: [
+					...expected.children.slice(0, i + 1),
+					...independent.children
+				]
+			};
+			if (mdastFirstDiff(actual, tree) === null) {
+				return {
+					tree,
+					html: `${render(prefix, options)}\n${render(suffix, options)}`,
+					difference: null
+				};
+			}
+		}
+		return raw;
+	};
+	/**
 	 * Canonicalize attributes and table layout whitespace, keeping text exact.
 	 * @param {DefaultTreeAdapterTypes.Node} node an HTML fragment node
 	 * @returns {void}
@@ -120,95 +227,16 @@ const loadMarkdownReference = async () => {
 	};
 	return {
 		parse,
+		compare,
+		render,
 		/**
-		 * Micromark retains paragraph-interruption state after indented code.
-		 * Verify that boundary independently, keeping every tree field exact.
 		 * @param {string} source Markdown
 		 * @param {MdastNode} actual native semantic tree
 		 * @param {MarkdownParseOptions} options fixture options
 		 * @returns {string | null} an unexplained parser difference
 		 */
-		parserDifference: (source, actual, options) => {
-			const expected = parse(source, options);
-			const difference = mdastFirstDiff(actual, expected);
-			if (
-				difference === null ||
-				actual.children === undefined ||
-				options.frontmatter
-			) {
-				return difference;
-			}
-			let definitions = false;
-			for (let i = 0; i + 1 < expected.children.length; i++) {
-				const node = expected.children[i];
-				definitions = definitions || hasDefinition(node);
-				if (
-					definitions ||
-					node.type !== "code" ||
-					node.position === undefined
-				) {
-					continue;
-				}
-				const start = node.position.start.offset;
-				const offset = node.position.end.offset;
-				if (
-					start === undefined ||
-					offset === undefined ||
-					!/^(?: {4}| {0,3}\t)/.test(source.slice(start))
-				) {
-					continue;
-				}
-				const suffix = source.slice(offset);
-				if (
-					!/^(?:[ \t]*(?:\r\n|\n|\r(?!\n)))* {0,3}(?:>|(?:[*+-]|\d{1,9}[.)])(?=[ \t\r\n]|$))/.test(
-						suffix
-					)
-				) {
-					continue;
-				}
-				const prefix = expected.children.slice(0, i + 1);
-				if (
-					mdastFirstDiff(
-						{ type: "root", children: actual.children.slice(0, i + 1) },
-						{ type: "root", children: prefix }
-					) !== null
-				) {
-					continue;
-				}
-				const independent = parse(suffix, options);
-				if (
-					mdastFirstDiff(actual, {
-						type: "root",
-						children: [...prefix, ...independent.children]
-					}) === null
-				) {
-					return null;
-				}
-			}
-			return difference;
-		},
-		/**
-		 * @param {string} source Markdown
-		 * @param {MarkdownParseOptions} options fixture options
-		 * @returns {string} rendered HTML
-		 */
-		render: (source, options) => {
-			const matters =
-				options.frontmatter === true ? "yaml" : options.frontmatter;
-			return normalizeHtml(
-				micromark.micromark(source, {
-					// Retain raw HTML and URLs so the reference cannot hide lost content.
-					allowDangerousHtml: true,
-					allowDangerousProtocol: true,
-					defaultLineEnding: "\n",
-					extensions: extensions(options),
-					htmlExtensions: [
-						...(options.dialect === "gfm" ? [gfmSyntax.gfmHtml()] : []),
-						...(matters ? [matterSyntax.frontmatterHtml(matters)] : [])
-					]
-				})
-			);
-		},
+		parserDifference: (source, actual, options) =>
+			compare(source, actual, options).difference,
 		/**
 		 * Render with the upstream example's individually enabled extensions.
 		 * @param {MarkdownCorpusCase} testCase one published example
