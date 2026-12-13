@@ -798,6 +798,10 @@ class TestRunner {
 						module,
 						importAttributes
 					) => {
+						const request = specifier.replace(
+							/https:\/\/example.com\/public\/path\//,
+							"./"
+						);
 						// `require` maps a test URL to its file itself; decoding it here too
 						// would read `%2541` as `A`
 						const normalizedSpecifier = specifier.startsWith("file:")
@@ -805,14 +809,9 @@ class TestRunner {
 									path.dirname(identifier),
 									fileURLToPath(specifier)
 								)}`
-							: specifier.startsWith("https://test.")
-								? specifier
-								: toServedPath(
-										specifier.replace(
-											/https:\/\/example.com\/public\/path\//,
-											"./"
-										)
-									);
+							: isRelativePath(request)
+								? toServedPath(request)
+								: request;
 
 						const res = await this.require(
 							path.dirname(identifier),
