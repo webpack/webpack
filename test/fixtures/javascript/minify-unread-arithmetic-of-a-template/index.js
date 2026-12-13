@@ -1,9 +1,8 @@
 var log = [];
-var a = {
-	toString: function () {
-		log.push("a");
-		return "a";
-	}
+var a = {};
+a[Symbol.toPrimitive] = function () {
+	log.push("a");
+	return "a";
 };
 var o = {
 	valueOf: function () {

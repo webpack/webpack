@@ -1,125 +1,129 @@
 ## tokenizes: tokens
 
 ```
-var[0,3] name[4,7] =[8,9] [[10,11] ][11,12] ;[12,13] var[14,17] name[18,19] =[20,21] {[22,23] name[25,33] :[33,34] function[35,43] ([44,45] )[45,46] {[47,48] name[51,54] .[54,55] name[55,59] ([59,60] string[60,63|61,62]="a" )[63,64] ;[64,65] return[68,74] string[75,78|76,77]="a" ;[78,79] }[81,82] }[83,84] ;[84,85] var[86,89] name[90,91] =[92,93] {[94,95] name[97,104] :[104,105] function[106,114] ([115,116] )[116,117] {[118,119] name[122,125] .[125,126] name[126,130] ([130,131] string[131,140|132,139]="valueOf" )[140,141] ;[141,142] return[145,151] num[152,153] ;[153,154] }[156,157] }[158,159] ;[159,160] function[161,169] name[170,173] ([173,174] )[174,175] {[176,177] name[179,182] .[182,183] name[183,187] ([187,188] string[188,193|189,192]="foo" )[193,194] ;[194,195] return[197,203] name[204,205] ;[205,206] }[207,208] `[209,210] template[210,211] ${[211,213] name[213,214] }[214,215] template[215,215] `[215,216] +/-[217,218] true[219,223] ;[223,224] false[225,230] +/-[231,232] `[233,234] template[234,235] ${[235,237] name[237,238] }[238,239] template[239,239] `[239,240] ;[240,241] `[242,243] template[243,244] ${[244,246] name[246,247] }[247,248] template[248,248] `[248,249] +/-[250,251] !/~[252,253] num[253,254] ;[254,255] ([256,257] `[257,258] template[258,259] ${[259,261] !/~[261,262] name[262,265] ([265,266] )[266,267] }[267,268] template[268,268] `[268,269] |[270,271] num[272,273] )[273,274] |[275,276] num[277,278] ;[278,279] ([280,281] `[281,282] template[282,283] ${[283,285] !/~[285,286] name[286,289] ([289,290] )[290,291] }[291,292] template[292,292] `[292,293] |[294,295] num[296,297] )[297,298] |[299,300] num[301,302] ;[302,303] name[304,311] .[311,312] name[312,315] ([315,316] name[316,319] .[319,320] name[320,324] ([324,325] )[325,326] )[326,327] ;[327,328] end=329
+var[0,3] name[4,7] =[8,9] [[10,11] ][11,12] ;[12,13] var[14,17] name[18,19] =[20,21] {[22,23] }[23,24] ;[24,25] name[26,27] [[27,28] name[28,34] .[34,35] name[35,46] ][46,47] =[48,49] function[50,58] ([59,60] )[60,61] {[62,63] name[65,68] .[68,69] name[69,73] ([73,74] string[74,77|75,76]="a" )[77,78] ;[78,79] return[81,87] string[88,91|89,90]="a" ;[91,92] }[93,94] ;[94,95] var[96,99] name[100,101] =[102,103] {[104,105] name[107,114] :[114,115] function[116,124] ([125,126] )[126,127] {[128,129] name[132,135] .[135,136] name[136,140] ([140,141] string[141,150|142,149]="valueOf" )[150,151] ;[151,152] return[155,161] num[162,163] ;[163,164] }[166,167] }[168,169] ;[169,170] function[171,179] name[180,183] ([183,184] )[184,185] {[186,187] name[189,192] .[192,193] name[193,197] ([197,198] string[198,203|199,202]="foo" )[203,204] ;[204,205] return[207,213] name[214,215] ;[215,216] }[217,218] `[219,220] template[220,221] ${[221,223] name[223,224] }[224,225] template[225,225] `[225,226] +/-[227,228] true[229,233] ;[233,234] false[235,240] +/-[241,242] `[243,244] template[244,245] ${[245,247] name[247,248] }[248,249] template[249,249] `[249,250] ;[250,251] `[252,253] template[253,254] ${[254,256] name[256,257] }[257,258] template[258,258] `[258,259] +/-[260,261] !/~[262,263] num[263,264] ;[264,265] ([266,267] `[267,268] template[268,269] ${[269,271] !/~[271,272] name[272,275] ([275,276] )[276,277] }[277,278] template[278,278] `[278,279] |[280,281] num[282,283] )[283,284] |[285,286] num[287,288] ;[288,289] ([290,291] `[291,292] template[292,293] ${[293,295] !/~[295,296] name[296,299] ([299,300] )[300,301] }[301,302] template[302,302] `[302,303] |[304,305] num[306,307] )[307,308] |[309,310] num[311,312] ;[312,313] name[314,321] .[321,322] name[322,325] ([325,326] name[326,329] .[329,330] name[330,334] ([334,335] )[335,336] )[336,337] ;[337,338] end=339
 ```
 
 ## parses: tree
 
 ```
-Program[0,329] sourceType="module"
+Program[0,339] sourceType="module"
   body[0]: VariableDeclaration[0,13] kind="var"
     declarations: VariableDeclarator[4,12]
       id: Identifier[4,7] name="log"
       init: ArrayExpression[10,12]
-  body[1]: VariableDeclaration[14,85] kind="var"
-    declarations: VariableDeclarator[18,84]
+  body[1]: VariableDeclaration[14,25] kind="var"
+    declarations: VariableDeclarator[18,24]
       id: Identifier[18,19] name="a"
-      init: ObjectExpression[22,84]
-        properties: Property[25,82] kind="init"
-          key: Identifier[25,33] name="toString"
-          value: FunctionExpression[35,82]
-            body: BlockStatement[47,82]
-              body[0]: ExpressionStatement[51,65]
-                expression: CallExpression[51,64]
-                  callee: MemberExpression[51,59]
-                    object: Identifier[51,54] name="log"
-                    property: Identifier[55,59] name="push"
-                  arguments: Literal[60,63] value="a" raw="\"a\""
-              body[1]: ReturnStatement[68,79]
-                argument: Literal[75,78] value="a" raw="\"a\""
-  body[2]: VariableDeclaration[86,160] kind="var"
-    declarations: VariableDeclarator[90,159]
-      id: Identifier[90,91] name="o"
-      init: ObjectExpression[94,159]
-        properties: Property[97,157] kind="init"
-          key: Identifier[97,104] name="valueOf"
-          value: FunctionExpression[106,157]
-            body: BlockStatement[118,157]
-              body[0]: ExpressionStatement[122,142]
-                expression: CallExpression[122,141]
-                  callee: MemberExpression[122,130]
-                    object: Identifier[122,125] name="log"
-                    property: Identifier[126,130] name="push"
-                  arguments: Literal[131,140] value="valueOf" raw="\"valueOf\""
-              body[1]: ReturnStatement[145,154]
-                argument: Literal[152,153] value=1 raw="1"
-  body[3]: FunctionDeclaration[161,208]
-    id: Identifier[170,173] name="foo"
-    body: BlockStatement[176,208]
-      body[0]: ExpressionStatement[179,195]
-        expression: CallExpression[179,194]
-          callee: MemberExpression[179,187]
-            object: Identifier[179,182] name="log"
-            property: Identifier[183,187] name="push"
-          arguments: Literal[188,193] value="foo" raw="\"foo\""
-      body[1]: ReturnStatement[197,206]
-        argument: Identifier[204,205] name="o"
-  body[4]: ExpressionStatement[209,224]
-    expression: BinaryExpression[209,223] operator="+"
-      left: TemplateLiteral[209,216]
-        quasis[0]: TemplateElement[210,211] value={"raw":"x","cooked":"x"}
-        quasis[1]: TemplateElement[215,215] value={"raw":"","cooked":""} tail
-        expressions: Identifier[213,214] name="a"
-      right: Literal[219,223] value=true raw="true"
-  body[5]: ExpressionStatement[225,241]
-    expression: BinaryExpression[225,240] operator="+"
-      left: Literal[225,230] value=false raw="false"
-      right: TemplateLiteral[233,240]
-        quasis[0]: TemplateElement[234,235] value={"raw":"y","cooked":"y"}
-        quasis[1]: TemplateElement[239,239] value={"raw":"","cooked":""} tail
-        expressions: Identifier[237,238] name="a"
-  body[6]: ExpressionStatement[242,255]
-    expression: BinaryExpression[242,254] operator="-"
-      left: TemplateLiteral[242,249]
-        quasis[0]: TemplateElement[243,244] value={"raw":"z","cooked":"z"}
-        quasis[1]: TemplateElement[248,248] value={"raw":"","cooked":""} tail
-        expressions: Identifier[246,247] name="a"
-      right: UnaryExpression[252,254] prefix operator="!"
-        argument: Literal[253,254] value=0 raw="0"
-  body[7]: ExpressionStatement[256,279]
-    expression: BinaryExpression[256,278] operator="|"
-      left: BinaryExpression[257,273] operator="|"
-        left: TemplateLiteral[257,269]
-          quasis[0]: TemplateElement[258,259] value={"raw":"x","cooked":"x"}
-          quasis[1]: TemplateElement[268,268] value={"raw":"","cooked":""} tail
-          expressions: UnaryExpression[261,267] prefix operator="!"
-            argument: CallExpression[262,267]
-              callee: Identifier[262,265] name="foo"
-        right: Literal[272,273] value=1 raw="1"
-      right: Literal[277,278] value=2 raw="2"
-  body[8]: ExpressionStatement[280,303]
-    expression: BinaryExpression[280,302] operator="|"
-      left: BinaryExpression[281,297] operator="|"
-        left: TemplateLiteral[281,293]
-          quasis[0]: TemplateElement[282,283] value={"raw":"y","cooked":"y"}
-          quasis[1]: TemplateElement[292,292] value={"raw":"","cooked":""} tail
-          expressions: UnaryExpression[285,291] prefix operator="!"
-            argument: CallExpression[286,291]
-              callee: Identifier[286,289] name="foo"
-        right: Literal[296,297] value=1 raw="1"
-      right: Literal[301,302] value=2 raw="2"
-  body[9]: ExpressionStatement[304,328]
-    expression: CallExpression[304,327]
-      callee: MemberExpression[304,315]
-        object: Identifier[304,311] name="console"
-        property: Identifier[312,315] name="log"
-      arguments: CallExpression[316,326]
-        callee: MemberExpression[316,324]
-          object: Identifier[316,319] name="log"
-          property: Identifier[320,324] name="join"
+      init: ObjectExpression[22,24]
+  body[2]: ExpressionStatement[26,95]
+    expression: AssignmentExpression[26,94] operator="="
+      left: MemberExpression[26,47] computed
+        object: Identifier[26,27] name="a"
+        property: MemberExpression[28,46]
+          object: Identifier[28,34] name="Symbol"
+          property: Identifier[35,46] name="toPrimitive"
+      right: FunctionExpression[50,94]
+        body: BlockStatement[62,94]
+          body[0]: ExpressionStatement[65,79]
+            expression: CallExpression[65,78]
+              callee: MemberExpression[65,73]
+                object: Identifier[65,68] name="log"
+                property: Identifier[69,73] name="push"
+              arguments: Literal[74,77] value="a" raw="\"a\""
+          body[1]: ReturnStatement[81,92]
+            argument: Literal[88,91] value="a" raw="\"a\""
+  body[3]: VariableDeclaration[96,170] kind="var"
+    declarations: VariableDeclarator[100,169]
+      id: Identifier[100,101] name="o"
+      init: ObjectExpression[104,169]
+        properties: Property[107,167] kind="init"
+          key: Identifier[107,114] name="valueOf"
+          value: FunctionExpression[116,167]
+            body: BlockStatement[128,167]
+              body[0]: ExpressionStatement[132,152]
+                expression: CallExpression[132,151]
+                  callee: MemberExpression[132,140]
+                    object: Identifier[132,135] name="log"
+                    property: Identifier[136,140] name="push"
+                  arguments: Literal[141,150] value="valueOf" raw="\"valueOf\""
+              body[1]: ReturnStatement[155,164]
+                argument: Literal[162,163] value=1 raw="1"
+  body[4]: FunctionDeclaration[171,218]
+    id: Identifier[180,183] name="foo"
+    body: BlockStatement[186,218]
+      body[0]: ExpressionStatement[189,205]
+        expression: CallExpression[189,204]
+          callee: MemberExpression[189,197]
+            object: Identifier[189,192] name="log"
+            property: Identifier[193,197] name="push"
+          arguments: Literal[198,203] value="foo" raw="\"foo\""
+      body[1]: ReturnStatement[207,216]
+        argument: Identifier[214,215] name="o"
+  body[5]: ExpressionStatement[219,234]
+    expression: BinaryExpression[219,233] operator="+"
+      left: TemplateLiteral[219,226]
+        quasis[0]: TemplateElement[220,221] value={"raw":"x","cooked":"x"}
+        quasis[1]: TemplateElement[225,225] value={"raw":"","cooked":""} tail
+        expressions: Identifier[223,224] name="a"
+      right: Literal[229,233] value=true raw="true"
+  body[6]: ExpressionStatement[235,251]
+    expression: BinaryExpression[235,250] operator="+"
+      left: Literal[235,240] value=false raw="false"
+      right: TemplateLiteral[243,250]
+        quasis[0]: TemplateElement[244,245] value={"raw":"y","cooked":"y"}
+        quasis[1]: TemplateElement[249,249] value={"raw":"","cooked":""} tail
+        expressions: Identifier[247,248] name="a"
+  body[7]: ExpressionStatement[252,265]
+    expression: BinaryExpression[252,264] operator="-"
+      left: TemplateLiteral[252,259]
+        quasis[0]: TemplateElement[253,254] value={"raw":"z","cooked":"z"}
+        quasis[1]: TemplateElement[258,258] value={"raw":"","cooked":""} tail
+        expressions: Identifier[256,257] name="a"
+      right: UnaryExpression[262,264] prefix operator="!"
+        argument: Literal[263,264] value=0 raw="0"
+  body[8]: ExpressionStatement[266,289]
+    expression: BinaryExpression[266,288] operator="|"
+      left: BinaryExpression[267,283] operator="|"
+        left: TemplateLiteral[267,279]
+          quasis[0]: TemplateElement[268,269] value={"raw":"x","cooked":"x"}
+          quasis[1]: TemplateElement[278,278] value={"raw":"","cooked":""} tail
+          expressions: UnaryExpression[271,277] prefix operator="!"
+            argument: CallExpression[272,277]
+              callee: Identifier[272,275] name="foo"
+        right: Literal[282,283] value=1 raw="1"
+      right: Literal[287,288] value=2 raw="2"
+  body[9]: ExpressionStatement[290,313]
+    expression: BinaryExpression[290,312] operator="|"
+      left: BinaryExpression[291,307] operator="|"
+        left: TemplateLiteral[291,303]
+          quasis[0]: TemplateElement[292,293] value={"raw":"y","cooked":"y"}
+          quasis[1]: TemplateElement[302,302] value={"raw":"","cooked":""} tail
+          expressions: UnaryExpression[295,301] prefix operator="!"
+            argument: CallExpression[296,301]
+              callee: Identifier[296,299] name="foo"
+        right: Literal[306,307] value=1 raw="1"
+      right: Literal[311,312] value=2 raw="2"
+  body[10]: ExpressionStatement[314,338]
+    expression: CallExpression[314,337]
+      callee: MemberExpression[314,325]
+        object: Identifier[314,321] name="console"
+        property: Identifier[322,325] name="log"
+      arguments: CallExpression[326,336]
+        callee: MemberExpression[326,334]
+          object: Identifier[326,329] name="log"
+          property: Identifier[330,334] name="join"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
 var log = [];
-var a =
-  {
-    toString: function() {
-      log.push("a");
-      return "a";
-    }
+var a = {};
+a[Symbol.toPrimitive] =
+  function() {
+    log.push("a");
+    return "a";
   };
 var o =
   {
@@ -143,18 +147,17 @@ console.log(log.join());
 ## prints {"mode":"minify"}: code
 
 ```
-var log=[];var a={toString:function(){log.push("a");return"a"}};var o={valueOf:function(){log.push("valueOf");return 1}};function foo(){log.push("foo");return o}`x${a}`+true;false+`y${a}`;`z${a}`-!0;`x${!foo()}`|1|2;`y${!foo()}`|1|2;console.log(log.join());
+var log=[];var a={};a[Symbol.toPrimitive]=function(){log.push("a");return"a"};var o={valueOf:function(){log.push("valueOf");return 1}};function foo(){log.push("foo");return o}`x${a}`+true;false+`y${a}`;`z${a}`-!0;`x${!foo()}`|1|2;`y${!foo()}`|1|2;console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 var log = [];
-var a = {
-	toString: function () {
-		log.push("a");
-		return "a";
-	}
+var a = {};
+a[Symbol.toPrimitive] = function () {
+	log.push("a");
+	return "a";
 };
 var o = {
 	valueOf: function () {
