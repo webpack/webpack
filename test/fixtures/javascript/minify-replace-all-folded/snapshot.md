@@ -34,7 +34,7 @@ x="abcde".replaceAll("bcd","c");
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-x="abcde".replaceAll("bcd","c");
+x="ace";
 ```
 
 ## prints {"mode":"copy"}: code

@@ -84,12 +84,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc evaluates built-in calls and reads on literals at build time",
 		[
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:8d4a579b",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:5926825e",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:3cce8249",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:924ca433",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:13e1cbc6",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all:7f69fc60",
 			"oxc minifier: peephole/replace_known_methods.rs:test_to_upper:63c4a2f8",
 			"oxc minifier: peephole/replace_known_methods.rs:test_to_lower:2fc970c5",
 			"oxc minifier: peephole/replace_known_methods.rs:test_to_lower:42cac38a",
@@ -99,11 +93,7 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_concat_chaining:fa28ffb8",
 			"oxc minifier: peephole/replace_known_methods.rs:string_concat_preserves_coercion_order:afe13551",
 			"oxc minifier: peephole/replace_known_methods.rs:string_concat_preserves_coercion_order:0c2bd958",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:5adcb588",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:cfb85828",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:efa535b2",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:8dd4465c",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:da69683e",
 			"oxc minifier: peephole/replace_known_methods.rs:string_concat_chains_preserve_call_boundaries:381d0bbf"
 		]
 	],
