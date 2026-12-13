@@ -7,6 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const acorn = require("acorn");
 const ConcatenatedModule = require("../../lib/optimize/ConcatenatedModule");
+const { getAssetFile } = require("../../lib/util/identifier");
 const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
 
 /** @import Chunk from "../../lib/graph/Chunk.js" */
@@ -188,7 +189,9 @@ const assetNamed = (place, assets) => {
 	/** @type {string | undefined} */
 	let best;
 	for (const asset of assets) {
-		if (place !== asset && !place.endsWith(`/${asset}`)) continue;
+		// the file the emit writes, which folds `//` and a leading `/` as a URL does
+		const file = getAssetFile(asset) || asset;
+		if (place !== file && !place.endsWith(`/${file}`)) continue;
 		if (best === undefined || asset.length > best.length) best = asset;
 	}
 	return best;

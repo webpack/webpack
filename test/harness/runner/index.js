@@ -640,8 +640,10 @@ class TestRunner {
 					this.require
 				),
 				importScripts: (/** @type {string} */ url) => {
-					expect(url).toMatch(/^https:\/\/test\.cases\/path\//);
-					this.require(this.outputDirectory, urlToRelativePath(url));
+					// a relative url resolves against the worker's location, as in a browser
+					const { href } = new URL(url, "https://test.cases/path/index.js");
+					expect(href).toMatch(/^https:\/\/test\.cases\/path\//);
+					this.require(this.outputDirectory, urlToRelativePath(href));
 				},
 				module: mod,
 				exports: mod.exports,

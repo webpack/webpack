@@ -8,20 +8,26 @@ const webpack = require("../../../../");
 
 /** @import { Configuration } from "../../../../" */
 
-/** @type {{ name: string, target: string, module?: boolean, css?: boolean }[]} */
+/**
+ * Each target with the loaders it picks; `css` and `worker` add a stylesheet chunk and a
+ * web worker, which loads its chunks with `importScripts` or `import()`.
+ * @type {{ name: string, target: string | string[], module?: boolean, css?: boolean, worker?: boolean }[]}
+ */
 const LOADERS = [
-	{ name: "jsonp", target: "web", css: true },
-	{ name: "import", target: "web", module: true, css: true },
+	{ name: "jsonp", target: "web", css: true, worker: true },
+	{ name: "import", target: "web", module: true, css: true, worker: true },
 	{ name: "import-scripts", target: "webworker" },
 	{ name: "require", target: "node" },
 	{ name: "async-node", target: "async-node" },
-	{ name: "node-import", target: "node", module: true }
+	{ name: "node-import", target: "node", module: true },
+	{ name: "universal", target: ["web", "node"], module: true }
 ];
 
 /**
  * Filename shapes, each spelled for a chunk and a WebAssembly binary under `dir`, which
  * keeps the files of the builds sharing the output directory apart.
- * @type {{ name: string, chunk: (dir: string, ext: string) => string | (() => string), wasm: (dir: string) => string }[]}
+ * An empty `publicPath` leaves a name-first URL to read as a scheme (`it's ü:x`).
+ * @type {{ name: string, chunk: (dir: string, ext: string) => string | (() => string), wasm: (dir: string) => string, publicPath?: string }[]}
  */
 const SHAPES = [
 	{
@@ -38,6 +44,17 @@ const SHAPES = [
 		name: "percent",
 		chunk: (dir, ext) => `${dir}/p%41 d/[name].[id].${ext}`,
 		wasm: (dir) => `${dir}/p%41 d/[hash].wasm`
+	},
+	{
+		name: "encoded",
+		chunk: (dir, ext) => `${dir}/ü %25 d/[name].${ext}`,
+		wasm: (dir) => `${dir}/ü %25 d/[hash].wasm`
+	},
+	{
+		name: "name-first",
+		chunk: (dir, ext) => `[name].${dir}.${ext}`,
+		wasm: (dir) => `[hash].${dir}.wasm`,
+		publicPath: ""
 	},
 	{
 		name: "function",
@@ -71,12 +88,18 @@ for (const loader of LOADERS) {
 				module: loader.module,
 				chunkFilename: shape.chunk(name, ext),
 				cssChunkFilename: shape.chunk(name, "css"),
-				webassemblyModuleFilename: shape.wasm(name)
+				webassemblyModuleFilename: shape.wasm(name),
+				...(shape.publicPath !== undefined && { publicPath: shape.publicPath })
 			},
 			optimization: { chunkIds: "named" },
+			// the `q?x#y` chunk is named `q_x_y` on purpose, which webpack warns about
+			ignoreWarnings: [/contains '\?' or '#'/],
 			experiments: { asyncWebAssembly: true, css: Boolean(loader.css) },
 			plugins: [
-				new webpack.DefinePlugin({ CSS: JSON.stringify(Boolean(loader.css)) })
+				new webpack.DefinePlugin({
+					CSS: JSON.stringify(Boolean(loader.css)),
+					WORKER: JSON.stringify(Boolean(loader.worker))
+				})
 			]
 		});
 	}

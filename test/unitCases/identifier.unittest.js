@@ -583,6 +583,32 @@ describe("util/identifier", () => {
 		}
 	});
 
+	describe("toFileReference contract", () => {
+		const { toServedPath } = require("../harness/runner/RunnerHelpers");
+
+		// A URL loader and a disk loader must reach the same emitted file, so the file a
+		// server serves for the URL spelling is the path spelling, for every shape.
+		for (const filename of [
+			"plain.js",
+			"a b%41.js",
+			"%25 literal.js",
+			"100%.js",
+			"%zz.js",
+			"ü/it's:x.js",
+			"l\u2028s.js",
+			"dir%41/a.js?v=%41&x#frag%41",
+			"a.js#only-fragment",
+			"a.js?",
+			"s//t.js"
+		]) {
+			it(`should reach the same file for ${JSON.stringify(filename)}`, () => {
+				expect(
+					toServedPath(identifierUtil.toFileReference(filename, "url"))
+				).toBe(identifierUtil.toFileReference(filename, "path"));
+			});
+		}
+	});
+
 	describe("getFileReference", () => {
 		// Each built-in loading type is a `case` of its enabling plugin's switch, so
 		// adding a loader there without saying how it reaches a file fails here.
