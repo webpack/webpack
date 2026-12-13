@@ -1394,6 +1394,9 @@ const compile = async (
 					);
 					if (site.type(key) === NodeType.Identifier) {
 						literalAddress(site.name(key));
+					} else if (site.type(key) === NodeType.Literal) {
+						// `{ 9: … }` is keyed `"9"`.
+						literalAddress(String(site.value(key)));
 					}
 				}
 			}
@@ -3009,16 +3012,20 @@ const compile = async (
 				for (let i = 0; i < count; i++) {
 					const member = site.field(i, Field.body, body);
 					const key = site.field(0, Field.key, member);
-					if (
-						site.type(member) !== NodeType.MethodDefinition ||
-						site.flag(Flag.static, member) ||
-						site.flag(Flag.computed, member) ||
-						site.type(key) !== NodeType.Identifier
-					) {
+					if (site.type(member) !== NodeType.MethodDefinition) {
 						throw new Refusal(
 							"only constructors and methods are supported in a class yet",
 							site.start(member)
 						);
+					}
+					// A static method or one of a computed name, `[Symbol.iterator]()`, is
+					// left out: no compiled call names it.
+					if (
+						site.flag(Flag.static, member) ||
+						site.flag(Flag.computed, member) ||
+						site.type(key) !== NodeType.Identifier
+					) {
+						continue;
 					}
 					const kind = site.textOf(Part.kind, member);
 					// An accessor is a method named for what it does: `get:length`, `set:length`.
@@ -7324,6 +7331,36 @@ const compile = async (
 					) {
 						return stringOf(object, node);
 					}
+					// `String.fromCharCode(a, b)`: each unit's string, joined.
+					if (
+						owner === "String" &&
+						(property === "fromCharCode" || property === "fromCodePoint") &&
+						count > 1
+					) {
+						const call =
+							property === "fromCharCode"
+								? "stringFromCharCode"
+								: "stringFromCodePoint";
+						/**
+						 * @param {number} arg a unit or code point
+						 * @returns {ExpressionRef} its string, released when the statement ends
+						 */
+						const unit = (arg) =>
+							kept({
+								expression: stringCall(call, [valueAs(arg, "i32")]),
+								type: "string",
+								fresh: true
+							});
+						let joined = unit(args[0]);
+						for (let i = 1; i < count; i++) {
+							const next = stringCall("stringConcat", [joined, unit(args[i])]);
+							joined =
+								i === count - 1
+									? next
+									: kept({ expression: next, type: "string", fresh: true });
+						}
+						return { expression: joined, type: "string", fresh: true };
+					}
 					if (
 						owner === "String" &&
 						(property === "fromCharCode" || property === "fromCodePoint") &&
@@ -10865,7 +10902,7 @@ const compile = async (
 										literalAddress(
 											site.type(key) === NodeType.Identifier
 												? site.name(key)
-												: /** @type {string} */ (site.value(key))
+												: String(site.value(key))
 										)
 									),
 									site.field(0, Field.value, property)

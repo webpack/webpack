@@ -27,6 +27,23 @@ class ParserPosition {
 	offset(n) {
 		return new ParserPosition(this.line, this.column + n);
 	}
+
+	// Left out, as no compiled call names them: a static method and one of a
+	// computed name, as the JavaScript tokenizer's `[Symbol.iterator]()`.
+	/**
+	 * @returns {ParserPosition} the first position
+	 */
+	static first() {
+		return new ParserPosition(1, 0);
+	}
+
+	/**
+	 * @returns {Iterator<number>} its line and column
+	 */
+	*[Symbol.iterator]() {
+		yield this.line;
+		yield this.column;
+	}
 }
 
 /**

@@ -77,6 +77,8 @@ class Counter {
 	static shared() {
 		return 1;
 	}
+
+	label = "counter";
 }
 
 /**

@@ -82,7 +82,10 @@ function arrays(count, sought) {
 function strings(text, at) {
 	const point = text.codePointAt(at);
 	const shown = point === undefined ? "none" : String(point);
-	const made = String.fromCharCode(65 + at) + String.fromCodePoint(0x1f600 + at);
+	const made =
+		String.fromCharCode(65 + at) +
+		String.fromCodePoint(0x1f600 + at) +
+		String.fromCharCode(0xd83d, 0xde00 + at, 66);
 	const parsed = Number.parseInt("42px", 10) + Number.parseFloat("1.5e1");
 	return `${shown}|${made}|${parsed}`;
 }

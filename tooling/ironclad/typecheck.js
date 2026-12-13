@@ -3663,9 +3663,11 @@ const checkNumbers = (code, filename, facts) => {
 			if (
 				owner === "String" &&
 				(property === "fromCharCode" || property === "fromCodePoint") &&
-				args.length === 1
+				args.length > 0
 			) {
-				store("i32", args[0], site.field(0, Field.arguments, node));
+				for (const [i, arg] of args.entries()) {
+					store("i32", arg, site.field(i, Field.arguments, node));
+				}
 				return of("string");
 			}
 			if (
