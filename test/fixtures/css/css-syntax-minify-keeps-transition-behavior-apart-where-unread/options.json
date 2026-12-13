@@ -1,0 +1,14 @@
+[
+	{
+		"mode": "minify",
+		"environment": {
+			"browsers": ["chrome 110", "safari 16"]
+		}
+	},
+	{
+		"mode": "minify",
+		"environment": {
+			"browsers": ["chrome 120"]
+		}
+	}
+]

@@ -1,0 +1,4 @@
+.foo {
+	transition: opacity 1s;
+	transition-behavior: allow-discrete;
+}
