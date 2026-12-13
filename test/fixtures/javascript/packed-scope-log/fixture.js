@@ -351,7 +351,11 @@ for (const [title, text] of [
 	],
 	["computed string keys", '({ ["a"]: () => (c), [\'b\']: 1 })'],
 	["a template", "`c`"],
-	["an arrow", "(() => c)"]
+	["an arrow", "(() => c)"],
+	["an arrow's parameter", "(c => c)"],
+	["arrows' bodies of literals", "f(() => 1, (d) => \"e\", g => [g], h => !h, k => (k))"],
+	["a spread in an object", "({ ...c, d: 1, ...(e) })"],
+	["a function wrapping an object with spread", "((o) => (typeof o === \"string\" ? { name: o } : { ...(o), type: void 0 }))(c)"]
 ]) {
 	const at = declared.indexOf("1");
 	module.exports.mapped.push({
@@ -363,6 +367,8 @@ for (const [title, text] of [
 
 const pattern = "const { a } = o;\nexport { a };\n";
 const live = "export let a = 1;\n";
+const destructured = "export let { x: a, b: [c = (d) => d] } = o;\n";
+const property = `${imported}export const b = a.class;\n`;
 const field = `${imported}export class C {\n\tstatic n = a;\n}\n`;
 
 module.exports.mapped.push(
@@ -375,6 +381,39 @@ module.exports.mapped.push(
 		title: "a field's value an import made an indirect callee",
 		original: field,
 		edits: [[...rangeOf(field, "a;\n}"), "(0,_a__WEBPACK_IMPORTED_MODULE_0__.a)"]]
+	}
+);
+
+module.exports.mapped.push(
+	{
+		title: "a declaring keyword cut off its names",
+		original: "export let a = 1, b = [c];\nexport var d = a;\n",
+		edits: [
+			[0, 10, ""],
+			[11, 11, "A"],
+			[18, 18, "B"],
+			[27, 37, ""],
+			[38, 38, "D"]
+		]
+	},
+	{
+		title: "a declaring keyword cut off a name holding a function",
+		original: "export let a = (d) => d;\n",
+		edits: [
+			[0, 10, ""],
+			[11, 11, "A"]
+		]
+	},
+	{
+		title: "a property named as a declaring keyword",
+		original: property,
+		edits: [
+			[
+				property.indexOf("a.class"),
+				property.lastIndexOf(";") - 1,
+				"_a__WEBPACK_IMPORTED_MODULE_0__.a.class"
+			]
+		]
 	}
 );
 
@@ -563,10 +602,29 @@ const refused = [
 		edits: [[called.indexOf("f("), called.indexOf(";") - 1, "g(c), d"]]
 	},
 	{
-		title: "a declaring keyword cut off its name",
-		original: live,
+		title: "a declaring keyword cut where a line break ends the declaration",
+		original: "export let a = 1\n",
 		edits: [
 			[0, 10, ""],
+			[11, 11, "b"]
+		]
+	},
+	{
+		title: "a declaring keyword cut off a pattern",
+		original: destructured,
+		edits: [
+			[0, 10, ""],
+			[11, 10, "("],
+			[...rangeOf(destructured, "a,"), "A"],
+			[...rangeOf(destructured, "c ="), "C"],
+			[destructured.indexOf(";"), destructured.indexOf(";") - 1, ")"]
+		]
+	},
+	{
+		title: "a declaring keyword replaced by other text",
+		original: live,
+		edits: [
+			[7, 10, "/* let */ "],
 			[11, 11, "b"]
 		]
 	},
@@ -647,7 +705,6 @@ const refused = [
 
 for (const [title, text] of [
 	["a brace", "({ c })"],
-	["an arrow's parameter", "(c => c)"],
 	["a statement in an edit", "if(c) d"],
 	["an object after a statement", ";{ a: c }"],
 	["a label", "0;\nc: d"],
