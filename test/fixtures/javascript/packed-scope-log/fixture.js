@@ -29,6 +29,8 @@ const keyed = `${imported}export const o = { a };\n`;
 const twice = `${imported}export const o = { a };\nexport const p = { a };\n`;
 const arrow = "export const f = () => 1;\n";
 const guarded = "export const f = (a, b) => a && b;\n";
+const called = "export const b = f(c, d);\n";
+const defaultFunction = "export default function() {\n\tc();\n}\n";
 const arrowRead = "export const f = () => o;\n";
 const classDeclaration = "export class A {}\n";
 const read = "export const b = c;\n";
@@ -37,8 +39,129 @@ const references = `${imported}${Array.from(
 	(_, index) => `export const x${index} = a;\n`
 ).join("")}`;
 
+/**
+ * @param {string} original a default export of an expression
+ * @param {string} open the text put in place of `export default `
+ * @param {string=} close the text put after the export
+ * @returns {EditCase} the export made a declarator's parenthesized value
+ */
+const wrapped = (original, open, close = ");") => {
+	const end = original.lastIndexOf("}") + 1;
+	return {
+		title: `a default export of ${original.slice(15, end)} made an operand`,
+		original,
+		edits: [
+			[0, 14, open],
+			[end, end - 1, close]
+		]
+	};
+};
+const templated = "export const f = (x) => import(`./dir/${x}.js`);\n";
+const declaratorOpen =
+	"/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (";
+const method = "export const o = {\n\trecord(entry) {\n\t\treturn entry;\n\t}\n};\n";
+
 /** @type {EditCase[]} */
 module.exports.mapped = [
+	wrapped("export default class {\n\tm() {\n\t\treturn c;\n\t}\n}\n", declaratorOpen),
+	wrapped("export default function () {\n\treturn c;\n}\n", declaratorOpen),
+	wrapped("export default function* () {\n\tyield c;\n}\n", "f(c, "),
+	wrapped("export default (e) => {\n\treturn e;\n}\n", declaratorOpen),
+	wrapped("export default class {}\n", "/* x */ const d = [(", ")];"),
+	{
+		title: "an anonymous class made an operand",
+		original: "export default class {}\n",
+		edits: [
+			[0, 14, "const D = null && ("],
+			[23, 22, ")"]
+		]
+	},
+	{
+		title: "a destructured shorthand given a key",
+		original: "const { value, other } = o;\nexport default value + other;\n",
+		edits: [
+			[8, 12, '/* value */ "U": value'],
+			[15, 19, "/* other */ b: other"]
+		]
+	},
+	{
+		title: "statements removed as dead code",
+		original:
+			'import { a } from "./a";\nif (false) {\n\tconst b = a;\n\tf(b);\n}\nvar c = 1;\nexport { c };\n',
+		edits: [
+			[0, 23, ";"],
+			[36, 59, "// removed by dead control flow\n{}"],
+			[61, 70, "// removed by dead control flow\n var c; "]
+		]
+	},
+	{
+		title: "a template's head replaced",
+		original: templated,
+		edits: [[templated.indexOf("`"), templated.indexOf("$") - 1, "`./"]]
+	},
+	{
+		title: "a template's tail replaced",
+		original: templated,
+		edits: [[templated.indexOf("}") + 1, templated.lastIndexOf("`"), "`"]]
+	},
+	{
+		title: "a call one edit opens and another gives arguments",
+		original: "export let b = 1;\nexport const f = () => {\n\tb = 2;\n};\n",
+		edits: [
+			[44, 43, "s(("],
+			[49, 48, "), c)"]
+		]
+	},
+	{
+		title: "a list one edit opens and another ends",
+		original: called,
+		edits: [
+			[17, 16, "Object.assign({}, ["],
+			[24, 23, "], { d: c })"]
+		]
+	},
+	{
+		title: "a method's key renamed",
+		original: method,
+		edits: [[method.indexOf("record"), method.indexOf("record") + 5, "g"]]
+	},
+	{
+		title: "an anonymous default export function named by an edit",
+		original: defaultFunction,
+		edits: [
+			[0, 14, "/* harmony default export */ "],
+			[0, 14, ""],
+			[15, 25, "function __WEBPACK_DEFAULT_EXPORT__() "]
+		]
+	},
+	{
+		title: "statements a generator writes around the original",
+		original: declared,
+		edits: [],
+		prefix:
+			"function g(req) {\n\ttry {\n\t\tif (!h(req)) { return { d: 1 }; } else { const e = 1; throw e; }\n\t} catch (err) { return err; } finally { k(); }\n}\n",
+		suffix:
+			"\ntry { const q = 1; } catch (e) { const r = e; }\nif (q) { w(); } else if (r) { v(); }\n"
+	},
+	{
+		title: "guarded blocks around the original, one declaring lexically",
+		original: declared,
+		edits: [],
+		prefix: "if (q) { w(); }\n",
+		suffix: "\nif (q) { let e = 1; throw e; }\n"
+	},
+	{
+		title: "a call's arguments replaced by a list",
+		original: called,
+		edits: [
+			[called.indexOf("c, d"), called.indexOf("c, d") + 3, "/* list */ x.p + y, z"]
+		]
+	},
+	{
+		title: "a call closed by text that opens another call with arguments",
+		original: called,
+		edits: [[called.indexOf("d)"), called.indexOf("d)") + 1, "d).bind(null, e)"]]
+	},
 	{
 		title: "an arrow's body replaced by text that opens with a space and a comment",
 		original: guarded,
@@ -171,7 +294,17 @@ for (const [title, prefix] of [
 for (const [title, text] of [
 	["an arrow's parenthesized body", "f(() => (c))"],
 	["a nested arrow", "f(() => (g(() => (c))))"],
-	["an arrow's block body", "f(() => {\n\treturn c;\n})"]
+	["a declared helper with parameters", "0;\nfunction h(r, v) {\n\tg = v ? r : w;\n\treturn r;\n}\n"],
+	[
+		"a named function expression that throws",
+		"Object(function m() { const e = new Error(\"x\"); e.code = 1; throw e; }())"
+	],
+	["a function with a parameter", "(function (c) { return c; })"],
+	["a conditional expression", "(c ? c : 1)"],
+	["arrows with parameters", "import(\"x\").then((m, n) => ({ d: m })).then((q) => { return q; })"],
+	["an empty class expression", "f(q || class {})"],
+	["an arrow's block body", "f(() => {\n\treturn c;\n})"],
+	["a template", "`c`"]
 ]) {
 	const at = declared.indexOf("1");
 	module.exports.mapped.push({
@@ -185,8 +318,60 @@ const pattern = "const { a } = o;\nexport { a };\n";
 const live = "export let a = 1;\n";
 const field = `${imported}export class C {\n\tstatic n = a;\n}\n`;
 
+module.exports.mapped.push(
+	{
+		title: "a prefix with a second declarator",
+		original: "b;\n",
+		edits: [],
+		prefix: "const c = 1, d = 2;\n"
+	},
+	{
+		title: "a block suffix",
+		original: "b;\n",
+		edits: [],
+		suffix: "{ c }"
+	}
+);
+
 /** @type {EditCase[]} */
 const refused = [
+	{
+		title: "a field's value made an operand",
+		original: "export class A {\n\tstatic v = c ? 1 : () => {};\n}\n",
+		edits: [
+			[29, 28, "(null && ("],
+			[46, 45, "))"]
+		]
+	},
+	{
+		title: "a sequence after a group an edit closes and did not open",
+		original: "export const f = () => (c);\n",
+		edits: [[25, 25, "), d)"]]
+	},
+	{
+		title: "a template's head replaced by one reading a name",
+		original: templated,
+		edits: [[templated.indexOf("`"), templated.indexOf("$") - 1, "`${c}/"]]
+	},
+	{
+		title: "a template's tail replaced by one with a substitution",
+		original: templated,
+		edits: [[templated.indexOf("}") + 1, templated.lastIndexOf("`"), "${c}`"]]
+	},
+	wrapped("export default class A {\n\tm() {}\n}\n", declaratorOpen),
+	wrapped("export default function f() {\n\treturn c;\n}\n", declaratorOpen),
+	wrapped("export default class {}\n", "const d = 1 + ", ";"),
+	wrapped("export default function () {}\n", "const d = c <= ", ";"),
+	{
+		title: "a named function head put before a block that is no function's body",
+		original: "if (c) {\n\td();\n}\n",
+		edits: [[0, 6, "0;\nfunction f() "]]
+	},
+	{
+		title: "a sequence put in place of a declarator's value",
+		original: called,
+		edits: [[called.indexOf("f("), called.indexOf(";") - 1, "g(c), d"]]
+	},
 	{
 		title: "a declaring keyword cut off its name",
 		original: live,
@@ -250,15 +435,12 @@ const refused = [
 	{
 		title: "text put in place of a declared name",
 		original: "const { value } = o;\nexport default value;\n",
-		edits: [[8, 12, '/* value */ "U": value']]
+		edits: [[8, 12, '/* value */ "U": v']]
 	},
 	{
-		title: "text turning a declaration into an expression",
-		original: "export default class {}\n",
-		edits: [
-			[0, 14, "const D = null && ("],
-			[23, 22, ")"]
-		]
+		title: "text put in place of a declarator after a comma",
+		original: "let a = 1, b = 2;\nexport { a, b };\n",
+		edits: [[11, 15, "c"]]
 	},
 	{
 		title: "a sequence put in an arrow's body",
@@ -274,7 +456,7 @@ const refused = [
 		title: "a suffix only a parse reads",
 		original: "b;\n",
 		edits: [],
-		suffix: "{ c }"
+		suffix: "{ a: c }"
 	}
 ];
 
@@ -282,16 +464,14 @@ for (const [title, text] of [
 	["a brace", "({ c })"],
 	["an arrow", "(() => c)"],
 	["an arrow's parameter", "(c => c)"],
-	["a keyword", "(class {})"],
-	["a function's parameter", "(function (c) { return c; })"],
 	["a statement in an edit", "if(c) d"],
 	["an object after a statement", ";{ a: c }"],
-	["a key", "(c ? c : 1)"],
+	["a label", "0;\nc: d"],
 	["a division", "(4 / 2)"],
 	["an unclosed string", '"c'],
 	["a line break in a string", '"c\n"'],
 	["an unclosed comment", "/* c"],
-	["a template", "`c`"],
+	["a template's substitution", "`${c}`"],
 	["a trailing dot", "c."]
 ]) {
 	const at = declared.indexOf("1");
@@ -303,7 +483,6 @@ for (const [title, text] of [
 }
 
 for (const [title, prefix] of [
-	["a second declarator", "const c = 1, d = 2;\n"],
 	["a string while declaring", 'const "c";\n'],
 	["a keyword declared", "const in = 1;\n"],
 	["a dangling declaration", "var"],
