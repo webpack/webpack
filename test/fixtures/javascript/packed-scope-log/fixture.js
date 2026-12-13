@@ -28,6 +28,7 @@ const declared = "export const b = 1;\n";
 const keyed = `${imported}export const o = { a };\n`;
 const twice = `${imported}export const o = { a };\nexport const p = { a };\n`;
 const arrow = "export const f = () => 1;\n";
+const guarded = "export const f = (a, b) => a && b;\n";
 const arrowRead = "export const f = () => o;\n";
 const classDeclaration = "export class A {}\n";
 const read = "export const b = c;\n";
@@ -38,6 +39,17 @@ const references = `${imported}${Array.from(
 
 /** @type {EditCase[]} */
 module.exports.mapped = [
+	{
+		title: "an arrow's body replaced by text that opens with a space and a comment",
+		original: guarded,
+		edits: [
+			[
+				guarded.indexOf("a && b"),
+				guarded.indexOf("a && b") + 5,
+				" /* evaluated */ false && 0"
+			]
+		]
+	},
 	{
 		title: "renames and removed imports",
 		original: renamed,
@@ -158,7 +170,8 @@ for (const [title, prefix] of [
 
 for (const [title, text] of [
 	["an arrow's parenthesized body", "f(() => (c))"],
-	["a nested arrow", "f(() => (g(() => (c))))"]
+	["a nested arrow", "f(() => (g(() => (c))))"],
+	["an arrow's block body", "f(() => {\n\treturn c;\n})"]
 ]) {
 	const at = declared.indexOf("1");
 	module.exports.mapped.push({
