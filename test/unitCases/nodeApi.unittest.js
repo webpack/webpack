@@ -150,6 +150,9 @@ describe("nodeApi format", () => {
 			"100%",
 			"%%s",
 			"%s%s",
+			"%s %% %s",
+			"%s%",
+			"%%%s%%",
 			"a %s b %d c",
 			"no placeholders"
 		];
@@ -163,6 +166,7 @@ describe("nodeApi format", () => {
 				if (quoted) continue;
 				/** @type {[string, ...EXPECTED_ANY[]][]} */
 				const calls = [
+					[template],
 					[template, value],
 					[template, value, value],
 					[template, value, "rest", value]
