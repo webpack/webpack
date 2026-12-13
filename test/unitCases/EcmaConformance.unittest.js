@@ -49,7 +49,8 @@ describe("ecmaVersionOf", () => {
 		["es2017", 2017],
 		["es2018", 2018],
 		["es2020", 2020],
-		["es2022", 2022]
+		["es2022", 2022],
+		["es2026", 2022]
 	]) {
 		it(`should read ${target} back as ES${version}`, () => {
 			expect(ecmaVersionOf(environmentOf(/** @type {string} */ (target)))).toBe(
@@ -65,6 +66,15 @@ describe("ecmaVersionOf", () => {
 			ecmaVersionOf({ ...environmentOf("es2022"), globalThis: false })
 		).toBe(2022);
 	});
+
+	it.each([true, false])(
+		"should ignore native Base64 support set to %s",
+		(uint8ArrayFromBase64) => {
+			expect(
+				ecmaVersionOf({ ...environmentOf("es2022"), uint8ArrayFromBase64 })
+			).toBe(2022);
+		}
+	);
 
 	it("should ignore what a target can lack at any version", () => {
 		// electron 10 cannot load an ES module, which must not drag it down to ES5;
