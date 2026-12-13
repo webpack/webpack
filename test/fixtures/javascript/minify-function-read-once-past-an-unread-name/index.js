@@ -21,4 +21,14 @@ log.push(
 		{ skip: true, extra: 1 }
 	)
 );
+// Read in its dead zone, the name throws before it is set.
+(function (consume) {
+	try {
+		let early = late;
+		const late = () => 1;
+		consume(late);
+	} catch (error) {
+		log.push(error.name);
+	}
+})((fn) => log.push(fn()));
 console.log(log.join());
