@@ -293,6 +293,56 @@
         277
       ],
       "changes": "Unchanged extracted input."
+    },
+    {
+      "fixture": "spec-gfm-composed-nested-links",
+      "source": "gfm",
+      "examples": [
+        439,
+        527
+      ],
+      "changes": "Concatenated the two inputs: the original seed-7 counterexample at path 61."
+    },
+    {
+      "fixture": "spec-gfm-composed-nested-links-crlf",
+      "source": "gfm",
+      "examples": [
+        439,
+        527
+      ],
+      "changes": "Concatenated the two inputs and changed line endings to CRLF."
+    },
+    {
+      "fixture": "spec-nested-link-emphasis-scope",
+      "source": "gfm",
+      "examples": [
+        527
+      ],
+      "changes": "Added earlier emphasis and an opener crossing a rejected outer link."
+    },
+    {
+      "fixture": "spec-nested-link-reference-delimiters",
+      "source": "gfm",
+      "examples": [
+        527
+      ],
+      "changes": "Used full references, added earlier delimiters, and covered strikethrough."
+    },
+    {
+      "fixture": "spec-gfm-nested-link-deletion",
+      "source": "gfm",
+      "examples": [
+        527
+      ],
+      "changes": "Used strikethrough delimiters with earlier and crossing openers."
+    },
+    {
+      "fixture": "spec-gfm-link-delimiter-shielding",
+      "source": "gfm",
+      "examples": [
+        527
+      ],
+      "changes": "Added valid link and image controls with nested brackets and crossing delimiters."
     }
   ]
 }
