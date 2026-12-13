@@ -16,6 +16,7 @@ require("../helpers/warmup-webpack");
  * @typedef {object} WatchTestConfig
  * @property {((i: number, options: Configuration) => string)=} findBundle
  * @property {boolean=} noTests
+ * @property {boolean=} unminified keep the output unminified in a `WEBPACK_TEST_MINIMIZE` run, as the case's tests read the code webpack generates
  * @property {boolean=} restartCompiler close the compiler after each step and start a new one
  * @property {boolean=} strictWatchDependencies require identical dependency sets for history-independent fixtures
  * @property {((error: Error, compiler: Compiler | MultiCompiler) => void | Promise<void>)=} watchError check a watch or comparison error and request recovery on the same compiler
@@ -39,6 +40,7 @@ const createLazyTestEnv = require("../helpers/createLazyTestEnv");
 const deprecationTracking = require("../helpers/deprecationTracking");
 const loadWatchConfig = require("../helpers/loadWatchConfig");
 const minimizeInline = require("../helpers/minimizeInline");
+const minimizesCase = require("../helpers/minimizesCase");
 const prepareOptions = require("../helpers/prepareOptions");
 const { remove } = require("../helpers/remove");
 
@@ -230,7 +232,7 @@ const describeCases = (config) => {
 								/** @type {number} */ idx
 							) => {
 								if (!options.mode) options.mode = "development";
-								if (process.env.WEBPACK_TEST_MINIMIZE) {
+								if (minimizesCase(testDirectory)) {
 									if (!options.optimization) options.optimization = {};
 									if (!options.optimization.minimize) {
 										options.optimization.minimize = true;

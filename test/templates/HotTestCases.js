@@ -15,6 +15,7 @@ require("../helpers/warmup-webpack");
  * @typedef {object} HotTestConfig
  * @property {((scope: ModuleScope, options: Configuration) => void)=} moduleScope
  * @property {TestConfig["setupDocument"]=} setupDocument prepare the page once per run, before any bundle executes
+ * @property {boolean=} unminified keep the output unminified in a `WEBPACK_TEST_MINIMIZE` run, as the case's tests read the code webpack generates
  */
 /** @typedef {(err: Error | null, stats?: StatsCompilation) => void} RunCallback */
 
@@ -28,6 +29,7 @@ const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
 const deprecationTracking = require("../helpers/deprecationTracking");
 const minimizeInline = require("../helpers/minimizeInline");
+const minimizesCase = require("../helpers/minimizesCase");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
 const testTimeout = require("../helpers/testTimeout");
@@ -173,7 +175,7 @@ const describeCases = (config) => {
 								options.optimization.moduleIds = "named";
 							}
 							if (
-								process.env.WEBPACK_TEST_MINIMIZE &&
+								minimizesCase(testDirectory) &&
 								!options.optimization.minimize
 							) {
 								options.optimization.minimize = true;

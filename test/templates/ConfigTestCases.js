@@ -22,6 +22,7 @@ require("../helpers/warmup-webpack");
  * @property {number=} timeout
  * @property {number=} compileTimeout the least time each compile of the case gets, for a case a slow runtime takes past the defaults
  * @property {boolean=} noTests
+ * @property {boolean=} unminified keep the output unminified in a `WEBPACK_TEST_MINIMIZE` run, as the case's tests read the code webpack generates
  * @property {boolean=} ecmaConformance hold every emitted asset to `output.environment`, not only webpack's runtime modules — the case's own sources must then stay within it too
  * @property {RegExp[]=} ecmaConformanceExpected findings the case declares deliberate, each with the reason next to it; an entry that stops matching fails the case
  * @property {RegExp[]=} analyzableConformanceExpected ESM output a foreign bundler cannot follow that the case declares deliberate, each with the reason next to it; an entry that stops matching fails the case
@@ -53,6 +54,7 @@ const {
 } = require("../helpers/ecmaConformance");
 const filterInfraStructureErrors = require("../helpers/infrastructureLogErrors");
 const minimizeInline = require("../helpers/minimizeInline");
+const minimizesCase = require("../helpers/minimizesCase");
 const prepareOptions = require("../helpers/prepareOptions");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
@@ -192,7 +194,7 @@ const describeCases = (config) => {
 								if (!options.context) options.context = testDirectory;
 								if (!options.mode) options.mode = "production";
 								if (!options.optimization) options.optimization = {};
-								if (process.env.WEBPACK_TEST_MINIMIZE) {
+								if (minimizesCase(testDirectory)) {
 									// webpack's default minimizer prints with its own JavaScript printer
 									if (!options.optimization.minimize) {
 										options.optimization.minimize = true;
