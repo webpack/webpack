@@ -36587,6 +36587,11 @@ declare class SourceMapDevToolPlugin {
 	 * Applies the plugin by registering its hooks on the compiler.
 	 */
 	apply(compiler: Compiler): void;
+
+	/**
+	 * Stringifies the `sourcesContent` of a source map; webpack's threads run it for large maps.
+	 */
+	static stringifySourcesContent(sourcesContent: (null | string)[]): string;
 }
 declare interface SourceMapDevToolPluginOptions {
 	/**
