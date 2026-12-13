@@ -289,9 +289,7 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/dead_code_elimination.rs:preserve_at_license_legal_comment_when_dce_removes_anchor:1d03f03f",
 			"oxc minifier: peephole/dead_code_elimination.rs:preserve_annotation_comments_when_inlining_single_use_variable:8026e914",
 			"oxc minifier: peephole/dead_code_elimination.rs:preserve_annotation_comments_when_inlining_single_use_variable:b3f37918",
-			"oxc minifier: peephole/dead_code_elimination.rs:preserve_annotation_comments_when_inlining_single_use_variable:5419038f",
-			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:2d581bea",
-			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:7229043b"
+			"oxc minifier: peephole/dead_code_elimination.rs:preserve_annotation_comments_when_inlining_single_use_variable:5419038f"
 		]
 	],
 	[
@@ -387,10 +385,13 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/inline.rs:small_value:36d4255e",
 			"oxc minifier: peephole/inline.rs:small_value:4ea70421",
 			"oxc minifier: peephole/inline.rs:small_value:ff51252e",
-			"oxc minifier: peephole/inline.rs:unconditional_var_declarator_positions_still_inline:bf87dce3",
-			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:94241331",
-			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:cbef8531",
-			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:d101145e"
+			"oxc minifier: peephole/inline.rs:unconditional_var_declarator_positions_still_inline:bf87dce3"
+		]
+	],
+	[
+		"oxc keeps an unset binding a value's place reads twice, where `void 0` at each read gzips bigger",
+		[
+			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:d4f132e4"
 		]
 	],
 	[
@@ -671,13 +672,6 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc reads a module's `let` nothing sets as `undefined` inside an exported function, which an importer in a cycle may call before the `let` runs, where the input throws a ReferenceError",
-		[
-			"oxc minifier: peephole/dead_code_elimination.rs:fold_optional_chain_on_undefined_let_binding:0c0ecc1b",
-			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:a598b493"
-		]
-	],
-	[
 		"oxc goes further than webpack on what terser's `issue-1006` tests cover",
 		["terser compress: issue-1006/issue_1006"]
 	],
@@ -742,7 +736,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what swc's `fixture/issues` tests cover",
 		[
-			"swc minifier: fixture/issues/12643/input.js",
 			"swc minifier: fixture/issues/12643/runtime/input.js",
 			"swc minifier: fixture/issues/12669/class-methods/input.js",
 			"swc minifier: fixture/issues/12669/function-kinds/input.js",
