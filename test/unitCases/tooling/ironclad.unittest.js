@@ -2803,6 +2803,73 @@ describe("ironclad/compiled programs", () => {
 		expect(facade.tokenize(source)).toBe(real.tokenize(source));
 	}, 240000);
 
+	it("parses CSS through a facade of the parser's own API, its path reading WebAssembly's memory", async () => {
+		const { loadCssParser } = require("../../../tooling/ironclad/css-parser");
+		const real = require("../../../lib/css/syntax-parser");
+		const { fixture } = require("../../helpers/fixture");
+		const facade = await loadCssParser();
+		/**
+		 * @param {typeof real} parser the parser whose path reads the tree
+		 * @param {number} node a node
+		 * @returns {string[]} it and each node under it: its type, name, value and place
+		 */
+		const read = (parser, node) => {
+			const { A } = parser;
+			/** @type {string[]} */
+			const lines = [
+				`${A.type(node)} ${A.name(node)} ${A.value(node)} ${A.loc(node)}`
+			];
+			for (let i = 0; i < A.childCount(node); i++) {
+				lines.push(...read(parser, A.child(i, node)));
+			}
+			return lines;
+		};
+		/**
+		 * @param {typeof real} parser the parser
+		 * @param {string} source a stylesheet
+		 * @returns {string[]} what each entry point reads of it, and the parse errors reported
+		 */
+		const parses = (parser, source) => {
+			/** @type {string[]} */
+			const errors = [];
+			const options = {
+				/**
+				 * @param {string} input the input
+				 * @param {string} code the error
+				 * @param {number} start where it starts
+				 */
+				parseError: (input, code, start) => {
+					errors.push(`${code}@${start}`);
+				}
+			};
+			const { decls, rules } = parser.parseABlocksContents(source, 0, options);
+			const rule = parser.parseARule(source, 0, options);
+			return [
+				...read(parser, parser.parseAStylesheet(source, 0, options)),
+				...[...decls, ...rules].flatMap((node) => read(parser, node)),
+				...parser
+					.parseAListOfComponentValues(source, 0, options)
+					.flatMap((node) => read(parser, node)),
+				rule === undefined ? "no rule" : read(parser, rule).join(","),
+				String(parser.parseADeclaration(source, 0, options)),
+				String(parser.parseAComponentValue(source, 0, options)),
+				...errors
+			];
+		};
+		const names = [
+			"a-sign-a-comment-parts-from-its-operand",
+			"css-syntax-5-parsing-algorithms-drops-a-top-level-name-rule-whose-name-is",
+			"compare-css-tools-agreeing-with-css-tree-reads-a-nested-at-rule-the-input-ends"
+		];
+		for (const name of names) {
+			const source = fixture("css", name);
+			expect(parses(facade, source)).toEqual(parses(real, source));
+		}
+		// A token stream is the JavaScript parser's own object, which WebAssembly cannot read.
+		const stream = new real.Tokenizer(fixture("css", names[0]));
+		expect(() => facade.parseAStylesheet(stream)).toThrow(TypeError);
+	}, 240000);
+
 	it("matches Node.js on what the html5lib and xmlconf harnesses call, compiled with the parser", async () => {
 		const {
 			compile,
