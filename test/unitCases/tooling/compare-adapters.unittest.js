@@ -1,0 +1,265 @@
+"use strict";
+
+const { fixture } = require("../../helpers/fixture");
+
+/** @import { Tool } from "../../../tooling/compare-tools-harness" */
+/** @typedef {"css" | "html" | "js" | "xml"} Language */
+/** @typedef {"script" | "module"} Goal */
+/** @typedef {{ sourceType: Goal, ecmaVersion?: "latest" }} ParseOptions */
+/** @typedef {{ source: string, toString: jest.Mock<string, []>, pretty: jest.Mock<string, []> }} StandInTree */
+/** @typedef {(tree: StandInTree) => string} Serializer */
+/** @typedef {{ language: Language, name: string, goal: Goal, wrapped: boolean }} AdapterCase */
+
+/** @type {StandInTree | undefined} */
+let lastTree;
+/** @type {boolean} */
+let wrappedExports = true;
+
+const read = jest.fn(
+	/**
+	 * @param {string} source parsed input
+	 * @param {ParseOptions | "text/xml"=} _options parser options
+	 * @returns {StandInTree} opaque tree retained by the adapter
+	 */
+	(source, _options) => {
+		lastTree = {
+			source,
+			toString: jest.fn(() => source),
+			pretty: jest.fn(() => source)
+		};
+		return lastTree;
+	}
+);
+const write = jest.fn(
+	/**
+	 * @param {StandInTree} tree prepared tree
+	 * @param {Serializer=} _stringify serializer callback
+	 * @returns {string} printed source
+	 */
+	(tree, _stringify) => tree.source
+);
+const generate = jest.fn((/** @type {StandInTree} */ tree) => ({
+	code: write(tree)
+}));
+const createSourceFile = jest.fn(
+	/**
+	 * @param {string} _file source filename
+	 * @param {string} source parsed input
+	 * @param {number} _target language target
+	 * @param {boolean} _parents parent links
+	 * @param {number} _kind script kind
+	 * @returns {StandInTree} parsed tree
+	 */
+	(_file, source, _target, _parents, _kind) => read(source)
+);
+const createPrinter = jest.fn(
+	(/** @type {{ removeComments: boolean }} */ _options) => ({
+		printFile: write
+	})
+);
+
+class DOMParser {
+	/**
+	 * @param {string} source XML input
+	 * @param {"text/xml"} mime parser mode
+	 * @returns {StandInTree} document
+	 */
+	parseFromString(source, mime) {
+		return read(source, mime);
+	}
+}
+class XMLSerializer {
+	/**
+	 * @param {StandInTree} tree document
+	 * @returns {string} serialized document
+	 */
+	serializeToString(tree) {
+		return write(tree);
+	}
+}
+
+/**
+ * @param {StandInTree} tree Stylis node
+ * @returns {string} serialized node
+ */
+const stringify = (tree) => tree.source;
+
+const PACKAGES = {
+	postcss: { parse: read },
+	"@adobe/css-tools": { parse: read, stringify: write },
+	crass: { parse: read },
+	"css-tree": { parse: read, generate: write },
+	stylis: { compile: read, serialize: write, stringify },
+	parse5: { parse: read, serialize: write },
+	htmlparser2: { parseDocument: read },
+	"dom-serializer": write,
+	"node-html-parser": { parse: read },
+	linkedom: {
+		parseHTML: (/** @type {string} */ source) => ({ document: read(source) })
+	},
+	acorn: { parse: read },
+	astring: { generate: write },
+	escodegen: { generate: write },
+	"@babel/parser": { parse: read },
+	"@babel/generator": generate,
+	typescript: {
+		createSourceFile,
+		createPrinter,
+		ScriptTarget: { Latest: 99 },
+		ScriptKind: { JS: 7 }
+	},
+	"@xmldom/xmldom": { DOMParser, XMLSerializer }
+};
+
+/**
+ * @param {keyof typeof PACKAGES} name requested comparison package
+ * @returns {typeof PACKAGES[keyof typeof PACKAGES] | { default: typeof write | typeof generate }} tested export shape
+ */
+const mockLoad = (name) => {
+	if (wrappedExports && name === "dom-serializer") return { default: write };
+	if (wrappedExports && name === "@babel/generator")
+		return { default: generate };
+	return PACKAGES[name];
+};
+const mockMeasure = jest.fn((/** @type {Tool[]} */ _tools) =>
+	Promise.resolve()
+);
+
+// Corpus packages live outside the unit CI job. These stand-ins check each
+// adapter's API contract without a network install or root-version fallback.
+jest.mock("../../../tooling/compare-tools-harness", () => ({
+	...jest.requireActual("../../../tooling/compare-tools-harness"),
+	loaderFor: () => mockLoad,
+	measure: mockMeasure
+}));
+
+const PROGRAMS = {
+	css: require("../../../tooling/compare-css-tools"),
+	html: require("../../../tooling/compare-html-tools"),
+	js: require("../../../tooling/compare-js-tools"),
+	xml: require("../../../tooling/compare-xml-tools")
+};
+const SOURCES = {
+	css: fixture(
+		"css",
+		"css-syntax-minify-token-boundary-safety-consumes-a-crlf-pair-as-one-escape"
+	),
+	html: fixture(
+		"html",
+		"builtin-embedded-renderer-what-it-loads-keeps-the-css-parser-out-of-an-html-or-2"
+	),
+	js: fixture("javascript", "one-pass-dead-zone-moved-read"),
+	xml: fixture(
+		"xml",
+		"source-processor-node-path-edits-edits-a-template-s-content-and-an-xml-document"
+	)
+};
+
+/** @type {AdapterCase[]} */
+const CASES = [];
+for (const [language, names] of /** @type {[Language, string[]][]} */ ([
+	["css", ["postcss", "@adobe/css-tools", "crass", "css-tree", "stylis"]],
+	["html", ["parse5", "htmlparser2", "node-html-parser", "linkedom"]],
+	["xml", ["@xmldom/xmldom (serialize)"]],
+	["js", ["typescript"]]
+])) {
+	for (const name of names) {
+		CASES.push({ language, name, goal: "script", wrapped: true });
+	}
+}
+CASES.push({
+	language: "html",
+	name: "htmlparser2",
+	goal: "script",
+	wrapped: false
+});
+for (const goal of /** @type {Goal[]} */ (["script", "module"])) {
+	for (const name of ["acorn+astring", "acorn+escodegen", "@babel/generator"]) {
+		CASES.push({ language: "js", name, goal, wrapped: true });
+	}
+	CASES.push({
+		language: "js",
+		name: "@babel/generator",
+		goal,
+		wrapped: false
+	});
+}
+
+/** @type {Map<string, Tool[]>} */
+const registries = new Map();
+/** @type {string | undefined} */
+let previousGoal;
+
+beforeAll(async () => {
+	for (const [language, program] of Object.entries(PROGRAMS)) {
+		await program.runMode("--measure");
+		const call = mockMeasure.mock.calls.pop();
+		if (!call) throw new Error("comparison did not dispatch to the worker");
+		registries.set(language, call[0]);
+	}
+});
+
+beforeEach(() => {
+	jest.clearAllMocks();
+	lastTree = undefined;
+	previousGoal = process.env.COMPARE_JS_SOURCE_TYPE;
+});
+afterEach(() => {
+	if (previousGoal === undefined) delete process.env.COMPARE_JS_SOURCE_TYPE;
+	else process.env.COMPARE_JS_SOURCE_TYPE = previousGoal;
+});
+
+it.each(CASES)(
+	"prints the prepared $language $name tree ($goal, wrapped=$wrapped)",
+	async ({ language, name, goal, wrapped }) => {
+		process.env.COMPARE_JS_SOURCE_TYPE = goal;
+		wrappedExports = wrapped;
+		const mode = name === "postcss" ? "copy" : "beautify";
+		const tool = registries
+			.get(language)
+			?.find((tool) => tool.name === name && tool.stage === `print:${mode}`);
+		if (!tool || !tool.prepare) throw new Error("missing prepared adapter");
+		const source = SOURCES[language];
+		const prepared = await tool.prepare(source);
+		const tree = lastTree;
+		if (!tree) throw new Error("prepare did not parse the source");
+		expect(await prepared.run()).toBe(source);
+		expect(await prepared.run()).toBe(source);
+		expect(read).toHaveBeenCalledTimes(1);
+		if (name === "crass") expect(tree.pretty).toHaveBeenCalledTimes(2);
+		else if (["postcss", "node-html-parser", "linkedom"].includes(name)) {
+			expect(tree.toString).toHaveBeenCalledTimes(2);
+		} else {
+			expect(write.mock.calls).toEqual(
+				name === "stylis"
+					? [
+							[tree, stringify],
+							[tree, stringify]
+						]
+					: [[tree], [tree]]
+			);
+		}
+		expect(await tool.create()(source)).toBe(source);
+		expect(read).toHaveBeenCalledTimes(2);
+		/** @type {(string | ParseOptions)[]} */
+		const args = [source];
+		if (language === "js" && name !== "typescript") {
+			args.push(
+				name === "@babel/generator"
+					? { sourceType: goal }
+					: { sourceType: goal, ecmaVersion: "latest" }
+			);
+		} else if (language === "xml") args.push("text/xml");
+		expect(read.mock.calls).toEqual([args, args]);
+		if (name === "typescript") {
+			expect(createSourceFile.mock.calls).toEqual([
+				["input.js", source, 99, false, 7],
+				["input.js", source, 99, false, 7]
+			]);
+			expect(createPrinter.mock.calls).toEqual([
+				[{ removeComments: true }],
+				[{ removeComments: true }]
+			]);
+		}
+	}
+);

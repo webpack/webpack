@@ -49,6 +49,13 @@ const CASES = [
 		"",
 		fixture("markdown", "atx-heading-paragraph-emphasis-and-fenced-code"),
 		"Hello"
+	],
+	[
+		"markdown",
+		"webpack (GFM)",
+		"",
+		fixture("markdown", "atx-heading-paragraph-emphasis-and-fenced-code"),
+		"Hello"
 	]
 ];
 
@@ -72,7 +79,7 @@ describe("comparison stages across languages", () => {
 	});
 
 	it.each(CASES)(
-		"prints a freshly prepared %s AST and matches the combined operation",
+		"prints a freshly prepared %s AST with %s and matches the combined operation",
 		async (language, readable, compact, source, expected) => {
 			const entry = path.resolve(
 				__dirname,

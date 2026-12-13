@@ -12,8 +12,7 @@
 const fs = require("fs");
 const path = require("path");
 const { pathToFileURL } = require("url");
-// eslint-disable-next-line import-x/no-extraneous-dependencies -- tooling measures this checkout through its public API
-const { markdown } = require("webpack");
+const { markdown } = require("..");
 const {
 	mdastEqual,
 	mdastFirstDiff,
@@ -93,8 +92,13 @@ const IRONMARK_OPTIONS = {
  * @param {K} name package name
  * @returns {Promise<MarkdownModules[K]>} package namespace
  */
-const importPackage = (name) =>
-	import(pathToFileURL(require.resolve(name, { paths: [CACHE] })).href);
+const importPackage = async (name) => {
+	const file = require.resolve(name, { paths: [CACHE] });
+	if (!file.startsWith(`${path.join(CACHE, "node_modules")}${path.sep}`)) {
+		throw new Error(`${name} is not installed in the Markdown corpus`);
+	}
+	return import(pathToFileURL(file).href);
+};
 
 /**
  * @returns {Promise<string>} the installed cache directory
@@ -167,17 +171,18 @@ for (const dialect of /** @type {MarkdownDialect[]} */ ([
 			name: `micromark (${suffix})`,
 			stage: "parse",
 			create: () => {
-				const micromark = importPackage("micromark");
-				const extensions =
+				const ready = Promise.all([
+					importPackage("micromark"),
 					dialect === "gfm"
 						? importPackage("micromark-extension-gfm").then(({ gfm }) => [
 								gfm()
 							])
-						: Promise.resolve([]);
+						: Promise.resolve([])
+				]);
 				return async (source) => {
-					const { parse, postprocess, preprocess } = await micromark;
+					const [{ parse, postprocess, preprocess }, extensions] = await ready;
 					return postprocess(
-						parse({ extensions: await extensions })
+						parse({ extensions })
 							.document()
 							.write(preprocess()(source, undefined, true))
 					);
@@ -196,11 +201,12 @@ for (const dialect of /** @type {MarkdownDialect[]} */ ([
 				return { run: () => print(tree) };
 			},
 			create: () => {
-				const ready = Promise.all([
-					mdastFor(dialect),
-					mdastPrinterFor(dialect)
-				]);
+				/** @type {Promise<[(source: string) => Root, (tree: Root) => string]> | undefined} */
+				let ready;
 				return async (source) => {
+					if (ready === undefined) {
+						ready = Promise.all([mdastFor(dialect), mdastPrinterFor(dialect)]);
+					}
 					const [parse, print] = await ready;
 					return print(parse(source));
 				};
@@ -248,10 +254,14 @@ for (const dialect of /** @type {MarkdownDialect[]} */ ([
 				return { run: () => processor.stringify(tree) };
 			},
 			create: () => {
-				const processor = remarkFor(dialect).then(async (ready) =>
-					ready.use((await importPackage("remark-stringify")).default)
-				);
+				/** @type {Promise<import("unified").Processor<Root, undefined, undefined, Root, string>> | undefined} */
+				let processor;
 				return async (source) => {
+					if (processor === undefined) {
+						processor = remarkFor(dialect).then(async (ready) =>
+							ready.use((await importPackage("remark-stringify")).default)
+						);
+					}
 					const ready = await processor;
 					return ready.stringify(ready.parse(source));
 				};
@@ -324,8 +334,12 @@ TOOLS.push(
 			return { run: () => defaultMarkdownSerializer.serialize(tree) };
 		},
 		create: () => {
-			const module = importPackage("prosemirror-markdown");
+			/** @type {Promise<MarkdownModules["prosemirror-markdown"]> | undefined} */
+			let module;
 			return async (source) => {
+				if (module === undefined) {
+					module = importPackage("prosemirror-markdown");
+				}
 				const { defaultMarkdownParser, defaultMarkdownSerializer } =
 					await module;
 				return defaultMarkdownSerializer.serialize(
@@ -353,8 +367,10 @@ TOOLS.push(
 			return { run: () => astToMarkdown(tree) };
 		},
 		create: () => {
-			const module = importPackage("ironmark/ast");
+			/** @type {Promise<MarkdownModules["ironmark/ast"]> | undefined} */
+			let module;
 			return async (source) => {
+				if (module === undefined) module = importPackage("ironmark/ast");
 				const { markdownToAst, astToMarkdown } = await module;
 				return astToMarkdown(markdownToAst(source, IRONMARK_OPTIONS));
 			};

@@ -31,7 +31,6 @@ const fs = require("fs");
 const path = require("path");
 const { parse: acornParse } = require("acorn");
 const {
-	SourceProcessor,
 	parser: { parseProgram }
 } = require("../lib/javascript/syntax");
 const ACORN_CORPUS = require("../test/fixtures/acorn-corpus.json");
@@ -283,6 +282,8 @@ const TOOLS = withPrintStages([
 		name: "webpack printer (format only)",
 		stage: "minify",
 		prepare: (source) => {
+			const { SourceProcessor } = require("../lib/javascript/syntax");
+
 			const processor = new SourceProcessor();
 			const options = {
 				mode: /** @type {const} */ ("minify"),
@@ -295,6 +296,8 @@ const TOOLS = withPrintStages([
 			};
 		},
 		create: () => {
+			const { SourceProcessor } = require("../lib/javascript/syntax");
+
 			const processor = new SourceProcessor();
 			return (source) =>
 				processor.process(source, {
@@ -307,6 +310,8 @@ const TOOLS = withPrintStages([
 		name: "webpack printer (format only)",
 		stage: "beautify",
 		prepare: (source) => {
+			const { SourceProcessor } = require("../lib/javascript/syntax");
+
 			const processor = new SourceProcessor();
 			const options = {
 				mode: /** @type {const} */ ("beautify"),
@@ -319,6 +324,8 @@ const TOOLS = withPrintStages([
 			};
 		},
 		create: () => {
+			const { SourceProcessor } = require("../lib/javascript/syntax");
+
 			const processor = new SourceProcessor();
 			return (source) =>
 				processor.process(source, {

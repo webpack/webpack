@@ -1,5 +1,7 @@
 "use strict";
 
+const { execFileSync } = require("child_process");
+
 /** @type {jest.Mock<Promise<string>, [string]>} */
 const installed = jest.fn((/** @type {string} */ _name) =>
 	Promise.resolve("markdown-tool-comparison")
@@ -20,7 +22,79 @@ const { SourceProcessor } = require("../../../lib/markdown/syntax");
 const { toMdast, mdastEqual } = require("../../helpers/markdownMdast");
 const { fixture } = require("../../helpers/fixture");
 
+/**
+ * Run the Node benchmark worker with an isolated package loader.
+ * @param {"setup" | "missing" | "fallback"} mode isolated dependency condition
+ * @param {string=} tool adapter measured in the child
+ * @param {string=} stage measured operation
+ * @returns {string} worker output, with unhandled rejections failing the test
+ */
+const isolatedWorker = (mode, tool = "", stage = "print:beautify") =>
+	execFileSync(
+		"node",
+		[
+			"-e",
+			`const Module = require("module");
+const path = require("path");
+const [entry, mode, tool, stage] = process.argv.slice(1);
+const cache = path.join(path.dirname(entry), "../node_modules/.cache/markdown-tool-comparison");
+const resolve = Module._resolveFilename;
+const fallback = require.resolve("prettier");
+Module._resolveFilename = function (request, parent, main, options) {
+	if (request === "webpack") throw new Error("no webpack self-link");
+	if (options && options.paths && options.paths[0] === cache) {
+		if (mode === "missing") throw new Error("missing pinned package: " + request);
+		if (mode === "fallback" && request === "prettier") return fallback;
+	}
+	return resolve.apply(this, arguments);
+};
+require(path.join(path.dirname(entry), "compare-tools-harness")).installPackages =
+	() => Promise.resolve("setup reached");
+const comparison = require(entry);
+process.argv = [process.execPath, entry, "--measure", stage, tool];
+comparison.runMode(mode === "setup" ? "--setup" : "--measure").then(
+	value => { if (mode === "setup") process.stdout.write(value); },
+	error => { console.error(error); process.exitCode = 1; }
+);`,
+			require.resolve("../../../tooling/compare-markdown-tools"),
+			mode,
+			tool,
+			stage
+		],
+		{ input: fixture("markdown", "editor-body"), encoding: "utf8" }
+	);
+
 describe("the Markdown tool comparison", () => {
+	it("reaches setup without a webpack self-link", () => {
+		expect(isolatedWorker("setup")).toBe("setup reached");
+	});
+
+	it("rejects a root dependency substituted for the missing corpus package", () => {
+		expect(
+			JSON.parse(isolatedWorker("fallback", "prettier (GFM)", "beautify"))
+		).toHaveProperty(
+			"error",
+			expect.stringContaining("not installed in the Markdown corpus")
+		);
+	});
+
+	it.each([
+		["micromark (GFM)", "parse"],
+		["remark (CommonMark)", "print:beautify"],
+		["remark (CommonMark)", "beautify"],
+		["mdast-util-to-markdown (CommonMark)", "print:beautify"],
+		["mdast-util-to-markdown (CommonMark)", "beautify"],
+		["ProseMirror (CommonMark)", "print:beautify"],
+		["ProseMirror (CommonMark)", "beautify"],
+		["ironmark block AST (CommonMark)", "print:beautify"],
+		["ironmark block AST (CommonMark)", "beautify"]
+	])("reports a missing %s loader as a %s row error", (tool, stage) => {
+		expect(JSON.parse(isolatedWorker("missing", tool, stage))).toHaveProperty(
+			"error",
+			expect.stringContaining("missing pinned package")
+		);
+	});
+
 	it("should start nothing when required", () => {
 		expect(installed).not.toHaveBeenCalled();
 	});
@@ -102,6 +176,27 @@ describe("the Markdown tool comparison", () => {
 			);
 		}
 	});
+
+	it.each(/** @type {const} */ (["commonmark", "gfm"]))(
+		"prints and releases the prepared webpack tree under %s",
+		async (dialect) => {
+			const tool = toolsFor("print:beautify", dialect).find(({ name }) =>
+				name.startsWith("webpack")
+			);
+			if (!tool || !tool.prepare) throw new Error("missing prepared adapter");
+			const source = fixture(
+				"markdown",
+				"atx-heading-paragraph-emphasis-and-fenced-code"
+			);
+			const prepared = await tool.prepare(source);
+			try {
+				expect(prepared.run()).toBe(await tool.create()(source));
+			} finally {
+				if (prepared.dispose) prepared.dispose();
+			}
+			expect(() => prepared.run()).toThrow(/released/);
+		}
+	);
 
 	it.each(/** @type {const} */ (["commonmark", "gfm"]))(
 		"should benchmark the %s parser without printing",
