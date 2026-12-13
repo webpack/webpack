@@ -1,6 +1,7 @@
 "use strict";
 
 const onPoolThread = require("../../../helpers/onPoolThread");
+const link = require("./link");
 
 /** @type {import("../../../../").LoaderDefinition} */
 module.exports = async function () {
@@ -17,11 +18,11 @@ module.exports = async function () {
 		() => false,
 		() => true
 	);
-	return `module.exports = ${JSON.stringify({
+	return link("kept", {
 		thrown,
 		thread: onPoolThread(),
-		key: plain.map.get("key"),
+		key: /** @type {number[]} */ (plain.map.get("key")),
 		value: esm.value,
 		default: esm.default
-	})};`;
+	});
 };

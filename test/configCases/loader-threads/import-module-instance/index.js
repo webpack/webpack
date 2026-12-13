@@ -1,5 +1,20 @@
+/** @typedef {Record<string, string | number | boolean | number[] | string[] | null>} Result */
+/** @typedef {{ name: string, result: Result, next: Link | null }} Link */
+
+// A loader's import still pending sends every module that starts meanwhile to
+// the main thread unasked, so the modules build one after another
+/** @type {Map<string, Result>} */
+const results = new Map();
+for (
+	let link = /** @type {Link | null} */ (require("./kept.txt"));
+	link;
+	link = link.next
+) {
+	results.set(link.name, link.result);
+}
+
 it("keeps on a thread a loader whose imports a clone keeps as they are", () => {
-	expect(require("./kept.txt")).toEqual({
+	expect(results.get("kept")).toEqual({
 		thread: true,
 		thrown: true,
 		key: [1],
@@ -9,53 +24,53 @@ it("keeps on a thread a loader whose imports a clone keeps as they are", () => {
 });
 
 it("builds on the main thread a loader importing point.js", () => {
-	expect(require("./changed.txt?point")).toEqual({ thread: false, read: 1 });
+	expect(results.get("point")).toEqual({ thread: false, read: 1 });
 });
 
 it("builds on the main thread a loader importing bytes.js", () => {
-	expect(require("./changed.txt?bytes")).toEqual({ thread: false, read: true });
+	expect(results.get("bytes")).toEqual({ thread: false, read: true });
 });
 
 it("builds on the main thread a loader importing nested.js", () => {
-	expect(require("./changed.txt?nested")).toEqual({ thread: false, read: true });
+	expect(results.get("nested")).toEqual({ thread: false, read: true });
 });
 
 it("builds on the main thread a loader importing registry.js", () => {
-	expect(require("./changed.txt?registry")).toEqual({ thread: false, read: "Registry" });
+	expect(results.get("registry")).toEqual({ thread: false, read: "Registry" });
 });
 
 it("builds on the main thread a loader importing bag.js", () => {
-	expect(require("./changed.txt?bag")).toEqual({ thread: false, read: "Bag" });
+	expect(results.get("bag")).toEqual({ thread: false, read: "Bag" });
 });
 
 it("builds on the main thread a loader importing coded.js", () => {
-	expect(require("./changed.txt?coded")).toEqual({ thread: false, read: "E_CODE" });
+	expect(results.get("coded")).toEqual({ thread: false, read: "E_CODE" });
 });
 
 it("builds on the main thread a loader importing hidden.js", () => {
-	expect(require("./changed.txt?hidden")).toEqual({ thread: false, read: "E_HIDDEN" });
+	expect(results.get("hidden")).toEqual({ thread: false, read: "E_HIDDEN" });
 });
 
 it("builds on the main thread a loader importing caused.js", () => {
-	expect(require("./changed.txt?caused")).toEqual({ thread: false, read: "cause" });
+	expect(results.get("caused")).toEqual({ thread: false, read: "cause" });
 });
 
 it("builds on the main thread a loader importing custom.js", () => {
-	expect(require("./changed.txt?custom")).toEqual({ thread: false, read: "CustomError" });
+	expect(results.get("custom")).toEqual({ thread: false, read: "CustomError" });
 });
 
 it("builds on the main thread a loader importing pattern.js", () => {
-	expect(require("./changed.txt?pattern")).toEqual({ thread: false, read: 3 });
+	expect(results.get("pattern")).toEqual({ thread: false, read: 3 });
 });
 
 it("builds on the main thread a loader importing empty.js", () => {
-	expect(require("./changed.txt?empty")).toEqual({ thread: false, read: null });
+	expect(results.get("empty")).toEqual({ thread: false, read: null });
 });
 
 it("builds on the main thread a loader importing list.js", () => {
-	expect(require("./changed.txt?list")).toEqual({ thread: false, read: "List" });
+	expect(results.get("list")).toEqual({ thread: false, read: "List" });
 });
 
 it("builds on the main thread a loader importing getter.js", () => {
-	expect(require("./changed.txt?getter")).toEqual({ thread: false, read: ["thrown"] });
+	expect(results.get("getter")).toEqual({ thread: false, read: ["thrown"] });
 });

@@ -1,20 +1,6 @@
 "use strict";
 
-const NAMES = [
-	"point",
-	"bytes",
-	"nested",
-	"registry",
-	"bag",
-	"coded",
-	"hidden",
-	"caused",
-	"custom",
-	"pattern",
-	"empty",
-	"list",
-	"getter"
-];
+const NAMES = require("./names");
 
 /** @type {import("../../../../").Configuration} */
 module.exports = {

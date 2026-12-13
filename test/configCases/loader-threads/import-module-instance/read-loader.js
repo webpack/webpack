@@ -1,6 +1,7 @@
 "use strict";
 
 const onPoolThread = require("../../../helpers/onPoolThread");
+const link = require("./link");
 
 /** @typedef {string | number | boolean | string[] | null} Read */
 
@@ -37,8 +38,5 @@ module.exports = (name) =>
 		const value = /** @type {never} */ (
 			await this.importModule(`./${name}.js`)
 		);
-		return `module.exports = ${JSON.stringify({
-			thread: onPoolThread(),
-			read: READ[name](value)
-		})};`;
+		return link(name, { thread: onPoolThread(), read: READ[name](value) });
 	};
