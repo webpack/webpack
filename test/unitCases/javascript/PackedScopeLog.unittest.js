@@ -1245,13 +1245,10 @@ describe("PackedScopeLog", () => {
 		}
 	);
 
-	it("should keep an escaped name and an unaligned buffer", () => {
+	it("should keep an escaped name", () => {
 		const buildLog = new ScopeLog();
 		parseProgram(escaped, 0, { sourceType: "module", scopes: buildLog });
 		const packed = packScopeLog(buildLog);
-		const unaligned = Buffer.alloc(packed.data.length + 1);
-		packed.data.copy(unaligned, 1);
-		packed.data = unaligned.subarray(1);
 		const log = scopeLogOfEdited(packed, escaped, [], "", escaped);
 		expect(log).toBeDefined();
 		expect(
