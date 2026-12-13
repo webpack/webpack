@@ -409,7 +409,7 @@ declare abstract class AssetBytesGenerator extends Generator<AssetNormalModule> 
 	 */
 	generateError(
 		error: Error,
-		module: AssetNormalModule,
+		module: Built<AssetNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -458,7 +458,7 @@ declare abstract class AssetGenerator extends Generator<AssetNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: AssetNormalModule,
+		module: Built<AssetNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -594,7 +594,7 @@ declare abstract class AssetSourceGenerator extends Generator<AssetNormalModule>
 	 */
 	generateError(
 		error: Error,
-		module: AssetNormalModule,
+		module: Built<AssetNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -1459,6 +1459,10 @@ declare interface BuildDiagnostics {
 }
 type BuildInfo = exports.KnownBuildInfo & Record<string, any>;
 type BuildMeta = exports.KnownBuildMeta & Record<string, any>;
+type Built<T extends Module = Module> = T & {
+	buildInfo: Exclude<T["buildInfo"], undefined>;
+	buildMeta: Exclude<T["buildMeta"], undefined>;
+};
 type BuiltAssetModule = NormalModule & {
 	buildInfo: AssetModuleBuildInfo;
 	buildMeta: BuildMeta;
@@ -1524,7 +1528,7 @@ declare abstract class ByTypeGenerator<
 	map: { [index: string]: undefined | Generator };
 	generateError?: (
 		error: Error,
-		module: NormalModule,
+		module: Built<NormalModule>,
 		generateContext: GenerateContext
 	) => null | Source;
 }
@@ -6465,7 +6469,7 @@ declare abstract class CssGenerator extends Generator<CssNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: CssNormalModule,
+		module: Built<CssNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -13040,13 +13044,13 @@ declare class Generator<TModule extends NormalModule = NormalModule> {
 	/**
 	 * Generates generated code for this runtime module.
 	 */
-	generate(module: TModule, __1: GenerateContext): null | Source;
+	generate(module: Built<TModule>, __1: GenerateContext): null | Source;
 
 	/**
 	 * Returns the reason this module cannot be concatenated, when one exists.
 	 */
 	getConcatenationBailoutReason(
-		module: TModule,
+		module: Built<TModule>,
 		context: ConcatenationBailoutReasonContext
 	): undefined | string;
 
@@ -13989,7 +13993,7 @@ declare abstract class HtmlGenerator extends Generator<HtmlNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: HtmlNormalModule,
+		module: Built<HtmlNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -16606,7 +16610,7 @@ declare abstract class JavascriptGenerator extends Generator<JavascriptNormalMod
 	 */
 	generateError(
 		error: Error,
-		module: JavascriptNormalModule,
+		module: Built<JavascriptNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -20244,7 +20248,7 @@ declare interface JavascriptParserOptions {
 	wrappedContextRegExp?: RegExp;
 }
 type JavascriptParserState = exports.KnownParserState & {
-	module: BuiltJavascriptModule;
+	module: Built<BuiltJavascriptModule>;
 } & Record<string, any> &
 	exports.KnownJavascriptParserState;
 type JavascriptParserTag<T = TagData> = symbol & { readonly __tagData?: T };
@@ -21240,7 +21244,7 @@ declare abstract class JsonGenerator extends Generator<JsonNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: JsonNormalModule,
+		module: Built<JsonNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -25048,6 +25052,7 @@ declare class Module<
 	 * Returns the reason this module cannot be concatenated, when one exists.
 	 */
 	getConcatenationBailoutReason(
+		this: Built<Module>,
 		context: ConcatenationBailoutReasonContext
 	): undefined | string;
 
@@ -25065,7 +25070,10 @@ declare class Module<
 	/**
 	 * Generates code and runtime requirements for this module.
 	 */
-	codeGeneration(context: CodeGenerationContext): CodeGenerationResult;
+	codeGeneration(
+		this: Built<Module>,
+		context: CodeGenerationContext
+	): CodeGenerationResult;
 
 	/**
 	 * Generates code like `codeGeneration`, or returns a promise of a function
@@ -25073,6 +25081,7 @@ declare class Module<
 	 * `Compilation` calls this one.
 	 */
 	deferrableCodeGeneration(
+		this: Built<Module>,
 		context: CodeGenerationContext
 	): CodeGenerationResult | Promise<() => CodeGenerationResult>;
 
@@ -30753,7 +30762,7 @@ declare class ParserSourceLocation {
 	source?: string;
 }
 type ParserState<TModule extends NormalModule = NormalModule> =
-	exports.KnownParserState & { module: TModule } & Record<string, any>;
+	exports.KnownParserState & { module: Built<TModule> } & Record<string, any>;
 type PartOf<R, M extends Record<number, number>, D> = number extends (R & {
 	readonly __nodeType: number;
 })["__nodeType"]
@@ -45013,6 +45022,7 @@ declare namespace exports {
 		JsonModuleBuildInfo,
 		BuildInfo,
 		BuildMeta,
+		Built,
 		ModuleState,
 		NormalModuleBuildInfo,
 		NormalModuleState,
