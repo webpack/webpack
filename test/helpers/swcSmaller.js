@@ -247,6 +247,7 @@ const SWC_SMALLER_BY_REASON = [
 		"swc goes further than webpack on what swc's `fixture/next` tests cover",
 		[
 			"swc minifier: fixture/next/33265/static/chunks/d6e1aeb5-38a8d7ae57119c23/input.js",
+			"swc minifier: fixture/next/33265/static/chunks/pages/index-cb36c1bf7f830e3c/input.js",
 			"swc minifier: fixture/next/46887-2/input.js",
 			"swc minifier: fixture/next/54192/1/input.js",
 			"swc minifier: fixture/next/66378/input.js",

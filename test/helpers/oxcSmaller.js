@@ -218,8 +218,7 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:6ef0e0fe",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:de00fe20",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:faa2a526",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding:77f8dcfe",
-			"swc minifier: fixture/issues/7749/input.js"
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding:77f8dcfe"
 		]
 	],
 	[
@@ -476,15 +475,8 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc's output is wrong: it writes `x -= 1` as `--x` and `x -= -1` as `++x` on a name or property that may hold a BigInt, where the input throws a TypeError and the update does not; webpack, like swc, rewrites only a name holding only numbers",
 		[
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_property_write_side_effects_support:3718a312",
-			"oxc minifier: ecmascript/value_type.rs:assignment_tests:600fd3c4",
-			"oxc minifier: peephole/minimize_conditions.rs:test_fold_assignments:7af226b8",
-			"oxc minifier: peephole/minimize_conditions.rs:test_fold_assignments:435b962b",
-			"oxc minifier: peephole/minimize_conditions.rs:test_fold_assignments:a9d9fb5b",
 			"oxc minifier: peephole/obscure_edge_cases.rs:test_assignment_optimization_edge_cases:441d72d5",
-			"oxc minifier: peephole/real_world_patterns.rs:test_assignment_optimization:441d72d5",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_subtraction_assignment:d7492cb5",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_subtraction_assignment:c929bbf6"
+			"oxc minifier: peephole/real_world_patterns.rs:test_assignment_optimization:441d72d5"
 		]
 	],
 	[
