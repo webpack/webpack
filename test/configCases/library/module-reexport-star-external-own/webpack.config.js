@@ -12,13 +12,18 @@ module.exports = [
 	mode: minimize ? "production" : "development",
 	entry: {
 		main: "./index.js",
+		conflict: { import: "./conflict.js", library: { type } },
+		explicit: { import: "./explicit.js", library: { type } },
 		library: { import: "./library.js", library: { type } }
 	},
 	output: { module: true, filename: `[name]${index}.mjs` },
 	externalsType: "module",
 	externals: {
+		"./conflict.mjs": `./conflict${index}.mjs`,
+		"./explicit.mjs": `./explicit${index}.mjs`,
 		"./library.mjs": `./library${index}.mjs`,
 		external: "external"
 	},
-	optimization: { minimize }
+	module: { parser: { javascript: { reexportExportsPresence: "warn" } } },
+	optimization: { minimize, concatenateModules: minimize }
 }));
