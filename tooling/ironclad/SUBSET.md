@@ -607,7 +607,13 @@ override written with `number` where what it overrides has an integer, or
 without its `@mut this`, takes that signature, as a Rust trait's impl does. A
 function returning a static's field or `null` lends an
 `Option<&'static mut T>`; one returning the static itself, `return S`, lends
-it whole. A `@mut` static stays one in a file that requires it by another name. A map's `get` of a number, a string or a boolean gives `undefined` for a
+it whole. A `@mut` static stays one in a file that requires it by another name.
+A function returning something owned lends back, the same way and as unchecked,
+a `@borrowMut` parameter it returns, `Option<&'a mut T>` in Rust; a method
+lends a field of `this` so; and a binding holding such a call's result, or a
+call of such a function in another file, lends what the call does. A borrow
+given what such a call lends borrows that instead, as a Rust reborrow does. An
+owned optional returns `undefined` as it returns `null`. A map's `get` of a number, a string or a boolean gives `undefined` for a
 missing key, as Rust's `get` gives `None`. `c ? f() : b`, where `f` may give
 nothing, may too, as an `Option`; a name or field may give nothing only where
 it was never tested, so a branch reading one is what it holds.
@@ -635,7 +641,11 @@ decide is decided when the program compiles: `typeof x === "string"`, a
 constant, `!`, `&&`, `||`, `c ? a : b` and a `const` holding one. The branch a
 decided `if` or `c ? a : b` never takes is neither checked nor compiled. A file
 requiring such a function calls its copies as the file declaring it does.
-`const g = f` names a function `f` by another name. An owner given a new value
+`const g = f` names a function `f` by another name, and so does
+`const g = makeCacheable(f)`, which calls `f` when given no object to cache
+on. A module-level `"x".charCodeAt(0)` is an `i32` constant, and a number
+parameter written `{T=}` with no default is a `T | undefined` a call may
+leave out. An owner given a new value
 drops its old one, as Rust's assignment does, and `let x;` of a `T | undefined`
 owned is Rust's `let mut x: Option<T> = None`. A string's `text[i]` is its
 character, `undefined` past either end. `Boolean(x)` is whether JavaScript reads `x` as
