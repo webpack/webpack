@@ -103,11 +103,12 @@ const markedMut = (code, comments, position, wanted = "mut") => {
  * @returns {number} how many leading ones a call must pass: those before the first written `{T=}`
  */
 const requiredCount = (doc, names) => {
-	const first = names.findIndex(
-		(name) =>
-			name !== "" &&
-			new RegExp(`@param\\s*\\{[^}]*=\\}\\s*\\[?${name}\\b`).test(doc)
-	);
+	const first = names.findIndex((name) => {
+		if (name === "") return false;
+		// Read by its braces, so `{{ a?: T }=}` is one a call may leave out too.
+		const written = writtenParameterType(doc, name);
+		return written !== null && written.endsWith("=");
+	});
 	return first === -1 ? names.length : first;
 };
 
@@ -653,6 +654,16 @@ const fits = (target, value) => {
 		return target === "f64";
 	}
 	if (value.type === target || value.type === optionalBase(target)) return true;
+	// A function taking fewer parameters, the first the same, as JavaScript drops the rest.
+	const wanted = functionType(optionalBase(target) || target);
+	const given = value.type === null ? null : functionType(value.type);
+	if (wanted !== null && given !== null) {
+		return (
+			given.parameters.length < wanted.parameters.length &&
+			given.parameters.every((type, i) => type === wanted.parameters[i]) &&
+			given.returns === wanted.returns
+		);
+	}
 	const wider = WIDENS_TO.get(/** @type {string} */ (value.type));
 	return wider !== undefined && wider.includes(target);
 };
@@ -2319,6 +2330,15 @@ const checkNumbers = (code, filename, facts) => {
 					site.type(callee) === NodeType.Identifier ? site.name(callee) : "";
 				if (ARRAY_ELEMENTS.has(name) || classes.has(name)) type = name;
 			}
+			// `Boolean(x)` is a `bool` whatever `x` is.
+			if (
+				type === null &&
+				site.type(right) === NodeType.CallExpression &&
+				site.type(site.field(0, Field.callee, right)) === NodeType.Identifier &&
+				site.name(site.field(0, Field.callee, right)) === "Boolean"
+			) {
+				type = "bool";
+			}
 			if (type === null) {
 				const literal = literalOf(site, right);
 				type = literal === null ? null : literal.type;
@@ -2605,6 +2625,45 @@ const checkNumbers = (code, filename, facts) => {
 	};
 
 	/**
+	 * A module-level object literal of instances, `{ num: new TokenType(…) }`, as
+	 * acorn's `tokTypes` is: a record built once at start, each member a field.
+	 * @param {JavascriptPath} site the path
+	 * @param {number} node a module-level constant's value
+	 * @returns {string | null} the record, `null` unless every member's value is an instance, a call returning one or a constant
+	 */
+	const namespaceType = (site, node) => {
+		if (site.type(node) !== NodeType.ObjectExpression) return null;
+		/** @type {[string, string][]} */
+		const fields = [];
+		const count = site.fieldCount(Field.properties, node);
+		for (let i = 0; i < count; i++) {
+			const property = site.field(i, Field.properties, node);
+			const key = site.field(0, Field.key, property);
+			if (
+				site.type(property) !== NodeType.Property ||
+				site.flag(Flag.computed, property) ||
+				site.type(key) !== NodeType.Identifier
+			) {
+				return null;
+			}
+			const value = site.field(0, Field.value, property);
+			const callee =
+				site.type(value) === NodeType.NewExpression
+					? site.field(0, Field.callee, value)
+					: 0;
+			const type =
+				callee !== 0 &&
+				site.type(callee) === NodeType.Identifier &&
+				classes.has(site.name(callee))
+					? site.name(callee)
+					: returnedBy(site, value);
+			if (type === null || !classes.has(type)) return null;
+			fields.push([site.name(key), type]);
+		}
+		return fields.length === 0 ? null : addRecord(fields);
+	};
+
+	/**
 	 * @param {JavascriptPath} site the path
 	 * @param {number} node a module-level constant's value
 	 * @returns {string | null} its number type when it is a literal, a constant, or an operator over them
@@ -2672,6 +2731,8 @@ const checkNumbers = (code, filename, facts) => {
 	const addEnum = (site, name, init) => {
 		if (site.type(init) !== NodeType.ObjectExpression) return false;
 		const count = site.fieldCount(Field.properties, init);
+		// `{}` names no constants: a table its type says, filled later.
+		if (count === 0) return false;
 		/** @type {[string, number, string][]} */
 		const members = [];
 		for (let i = 0; i < count; i++) {
@@ -2757,7 +2818,12 @@ const checkNumbers = (code, filename, facts) => {
 								? "RegExp"
 								: foldedTables.get(site.name(id)) ||
 									tableType(site, init, declared);
-						if (table === null && addEnum(site, site.name(id), init)) {
+						// One whose type is written is what it says, an enum otherwise.
+						if (
+							table === null &&
+							declared === null &&
+							addEnum(site, site.name(id), init)
+						) {
 							constants.set(site.name(id), null);
 							continue;
 						}
@@ -2767,7 +2833,9 @@ const checkNumbers = (code, filename, facts) => {
 								: declared !== null
 									? declared
 									: value === null
-										? constantType(site, init) || returnedBy(site, init)
+										? constantType(site, init) ||
+											returnedBy(site, init) ||
+											namespaceType(site, init)
 										: value.type;
 						if (value !== null && type !== null && !fits(type, value)) {
 							const range = value.literal !== null && sameKind(type, value);
@@ -3558,6 +3626,30 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				return of(bound.returns);
 			}
+			// `update.call(self, …)` of a function value: `self` its first parameter.
+			const valueType =
+				site.type(callee) === NodeType.MemberExpression &&
+				!site.flag(Flag.computed, callee) &&
+				site.type(site.field(0, Field.object, callee)) ===
+					NodeType.Identifier &&
+				site.name(site.field(0, Field.property, callee)) === "call"
+					? lookup(site.name(site.field(0, Field.object, callee)))
+					: null;
+			const valueFunction =
+				valueType === null ? null : functionOf(unwrapped(valueType));
+			if (valueFunction !== null) {
+				for (let i = 0; i < count; i++) {
+					const argument = site.field(i, Field.arguments, node);
+					store(
+						i < valueFunction.parameters.length
+							? valueFunction.parameters[i]
+							: null,
+						typeOf(argument),
+						argument
+					);
+				}
+				return of(valueFunction.returns);
+			}
 			/** @type {Typed[]} */
 			const args = [];
 			for (let i = 0; i < count; i++) {
@@ -4037,8 +4129,19 @@ const checkNumbers = (code, filename, facts) => {
 						return of("f64");
 					}
 					const named = type === null ? signatures.get(name) : undefined;
-					// A function named as a value: its function type.
-					return of(named === undefined ? type : functionTypeOf(named));
+					// A function named as a value: its function type, a `@this` one's `this` first.
+					return of(
+						named === undefined
+							? type
+							: functionTypeOf(
+									named.thisType === undefined
+										? named
+										: {
+												...named,
+												parameters: [named.thisType, ...named.parameters]
+											}
+								)
+					);
 				}
 				case NodeType.UnaryExpression: {
 					const operator = site.textOf(Part.operator, node);
@@ -4101,12 +4204,25 @@ const checkNumbers = (code, filename, facts) => {
 					// Rust's `if truthy(a) { a } else { b }`; an absent `a` gives `b`.
 					const base = optionalBase(left.type) || left.type;
 					// An owned record that may be absent, or another: Rust's `a.unwrap_or_else(|| b)`.
+					const rightNode = site.field(0, Field.right, node);
 					if (
 						site.textOf(Part.operator, node) === "||" &&
 						RECORD_SHAPES.has(/** @type {string} */ (base)) &&
-						right.type === base
+						(right.type === base ||
+							// `conf || {}`: one with every field left out.
+							(site.type(rightNode) === NodeType.ObjectExpression &&
+								site.fieldCount(Field.properties, rightNode) === 0))
 					) {
-						return right;
+						return of(base);
+					}
+					// `a || null` of a number or string: `null` where `a` is false.
+					if (
+						site.textOf(Part.operator, node) === "||" &&
+						site.type(rightNode) === NodeType.Literal &&
+						site.value(rightNode) === null &&
+						(base === "string" || DOUBLES.has(/** @type {string} */ (base)))
+					) {
+						return of(`${base} | null`);
 					}
 					return site.textOf(Part.operator, node) === "||" &&
 						right.type !== null &&
@@ -4361,10 +4477,16 @@ const checkNumbers = (code, filename, facts) => {
 					const items = [];
 					// `{ ...r, k: v }` is Rust's `R { k: v, ..r.clone() }`: a record of `r`'s type.
 					const first = count > 0 ? site.field(0, Field.properties, node) : 0;
-					const spread =
+					const spreadType =
 						first !== 0 && site.type(first) === NodeType.SpreadElement
 							? typeOf(site.field(0, Field.argument, first)).type
 							: null;
+					// Spreading one that may be absent spreads no fields where it is.
+					const spread =
+						spreadType !== null &&
+						RECORD_SHAPES.has(/** @type {string} */ (optionalBase(spreadType)))
+							? optionalBase(spreadType)
+							: spreadType;
 					const updated =
 						spread !== null && RECORD_SHAPES.has(spread)
 							? classes.get(spread)
