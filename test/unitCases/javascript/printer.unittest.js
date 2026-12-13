@@ -2630,10 +2630,13 @@ describe("one-pass minify of reads and calls on literals", () => {
 			"javascript",
 			"one-pass-minify-of-reads-and-calls-on-literals-should-keep-only-what-the-sides"
 		);
-		// A relation throws on a symbol, which `==` does not: it stays.
+		// Unknown operands of a relation may run code when converted.
 		expect(
 			minifyOnePass(source, { compress: {}, mangle: false }).code
 		).toMatchSnapshot();
+		expect(
+			minifyOnePass(source, { compress: { unsafe: true }, mangle: false }).code
+		).toBe("a,b,c(),d,a(),b;");
 		// An object's `valueOf` may run where conversions are not taken as pure.
 		expect(
 			minifyOnePass(source, {
@@ -2796,8 +2799,7 @@ describe("one-pass minify of reads and calls on literals", () => {
 				{ compress: {}, mangle: false }
 			).code
 		).toMatchSnapshot();
-		// Beside a key that runs code, a static `prototype` keeps the class too, as making it throws;
-		// a key not known is taken to name no `prototype`, as esbuild and oxc take it.
+		// A static key can run conversion code or evaluate to `prototype`.
 		const throwing = fixture(
 			"javascript",
 			"one-pass-minify-of-reads-and-calls-on-literals-should-keep-only-what-the-5"
@@ -2811,6 +2813,12 @@ describe("one-pass minify of reads and calls on literals", () => {
 		);
 		expect(
 			runProgram(minifyOnePass(program, { compress: {}, mangle: false }).code)
+		).toBe("TypeError\nTypeError\nTypeError");
+		expect(
+			runProgram(
+				minifyOnePass(program, { compress: { unsafe: true }, mangle: false })
+					.code
+			)
 		).toBe("TypeError\nTypeError");
 	});
 

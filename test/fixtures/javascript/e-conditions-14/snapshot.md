@@ -90,7 +90,7 @@ a+""==(b|c);typeof a!=b+"";(a|0)<(b|0);!a==!b;f()===(g(),h());a==b;a+""<b;x=a+""
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-a+"",b|c,b+"",a|0,b|0,a,b,f(),g(),h(),a,b,a+"",b,x=a+""==(b|c);
+a+"",b|c,b+"",a|0,b|0,a,b,f(),g(),h(),a,b,a+""<b,x=a+""==(b|c);
 ```
 
 ## prints {"mode":"copy"}: code
