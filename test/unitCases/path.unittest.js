@@ -1,5 +1,6 @@
 "use strict";
 
+const fs = require("fs");
 const nodePath = require("path");
 const url = require("url");
 const loadWithoutNodeApi = require("../helpers/loadWithoutNodeApi");
@@ -10,6 +11,9 @@ const NODE_MAJOR = Number(process.versions.node.split(".")[0]);
 // security fixes included; older versions differ on reserved names and lack
 // the `windows` option of the url functions, so only the fixed tables run there.
 const describeAgainstNode = NODE_MAJOR >= 22 ? describe : describe.skip;
+// the recorded cases also hold `xn--` hosts, which Node.js 24 reads differently
+const describeAgainstRecordingNode =
+	NODE_MAJOR >= 24 ? describe : describe.skip;
 
 /**
  * @param {number} seed starting state
@@ -126,7 +130,169 @@ const WIN32_QUIRKS = [
 	["extname", ["c:x\\y.js"], ".js"]
 ];
 
+/** @typedef {[string, string, EXPECTED_ANY[], unknown]} RecordedCase module, function, arguments: any values as recorded in JSON, and the result */
+
+/** @type {{ node: string, cases: RecordedCase[] }} */
+const RECORDED = JSON.parse(
+	fs.readFileSync(
+		nodePath.join(__dirname, "../fixtures/path/cases.json"),
+		"utf8"
+	)
+);
+
+/**
+ * @param {import("../../lib/util/path")} module our path module
+ * @param {RecordedCase} recorded case to run
+ * @returns {unknown} the result, the href of a URL, or the name of the error thrown
+ */
+const runRecorded = (module, [moduleName, name, args]) => {
+	try {
+		if (moduleName === "url") {
+			const result =
+				name === "pathToFileURL"
+					? module.pathToFileURL(args[0], args[1])
+					: module.fileURLToPath(args[0], args[1]);
+			return typeof result === "string" ? result : result.href;
+		}
+		const functions = module[/** @type {"posix" | "win32"} */ (moduleName)];
+		return /** @type {(...args: EXPECTED_ANY[]) => unknown} */ (
+			functions[/** @type {"join"} */ (name)]
+		)(...args);
+	} catch (err) {
+		return { throws: /** @type {Error} */ (err).name };
+	}
+};
+
+/**
+ * @param {RecordedCase} recorded case to run
+ * @returns {unknown} what Node.js returns now, in the recorded form
+ */
+const runNode = ([moduleName, name, args]) => {
+	try {
+		if (moduleName === "url") {
+			const result =
+				name === "pathToFileURL"
+					? url.pathToFileURL(args[0], args[1])
+					: url.fileURLToPath(args[0], args[1]);
+			return typeof result === "string" ? result : result.href;
+		}
+		const functions = nodePath[/** @type {"posix" | "win32"} */ (moduleName)];
+		return /** @type {(...args: EXPECTED_ANY[]) => unknown} */ (
+			functions[/** @type {"join"} */ (name)]
+		)(...args);
+	} catch (err) {
+		return { throws: /** @type {Error} */ (err).name };
+	}
+};
+
+/** @type {Map<string, RecordedCase[]>} */
+const RECORDED_GROUPS = new Map();
+for (const recorded of RECORDED.cases) {
+	const key = `${recorded[0]}.${recorded[1]}`;
+	const group = RECORDED_GROUPS.get(key);
+	if (group) group.push(recorded);
+	else RECORDED_GROUPS.set(key, [recorded]);
+}
+
+/**
+ * @param {import("../../lib/util/path")} module our path module
+ * @param {RecordedCase[]} group cases to run
+ * @returns {string[]} the cases where `module` returns something else
+ */
+const recordedDifferences = (module, group) =>
+	group
+		.filter(
+			(recorded) =>
+				JSON.stringify(runRecorded(module, recorded)) !==
+				JSON.stringify(recorded[3])
+		)
+		.map((recorded) => JSON.stringify(recorded));
+
 describe("path", () => {
+	describe(`recorded from Node.js (${RECORDED.cases.length} cases)`, () => {
+		const browser = loadWithoutNodeApi(() => require("../../lib/util/path"));
+		/** @type {import("../../lib/util/path")} */
+		let windows;
+		beforeAll(() => {
+			const platform =
+				/** @type {PropertyDescriptor} */
+				(Object.getOwnPropertyDescriptor(process, "platform"));
+			Object.defineProperty(process, "platform", { value: "win32" });
+			try {
+				jest.isolateModules(() => {
+					windows = require("../../lib/util/path");
+				});
+			} finally {
+				Object.defineProperty(process, "platform", platform);
+			}
+		});
+
+		it("should record many cases of every function", () => {
+			expect(RECORDED.cases.length).toBeGreaterThan(4000);
+			expect([...RECORDED_GROUPS.keys()].sort()).toEqual([
+				"posix.basename",
+				"posix.dirname",
+				"posix.extname",
+				"posix.isAbsolute",
+				"posix.join",
+				"posix.normalize",
+				"posix.relative",
+				"posix.resolve",
+				"url.fileURLToPath",
+				"url.pathToFileURL",
+				"win32.basename",
+				"win32.dirname",
+				"win32.extname",
+				"win32.isAbsolute",
+				"win32.join",
+				"win32.normalize",
+				"win32.relative",
+				"win32.resolve"
+			]);
+		});
+
+		it.each([...RECORDED_GROUPS.keys()])("should match %s", (key) => {
+			const group = /** @type {RecordedCase[]} */ (RECORDED_GROUPS.get(key));
+			expect(recordedDifferences(ours, group)).toEqual([]);
+		});
+
+		it.each([...RECORDED_GROUPS.keys()])(
+			"should match %s without the Node.js API",
+			(key) => {
+				const group = /** @type {RecordedCase[]} */ (RECORDED_GROUPS.get(key));
+				expect(recordedDifferences(browser, group)).toEqual([]);
+			}
+		);
+
+		it.each([...RECORDED_GROUPS.keys()])(
+			"should match %s on Windows",
+			(key) => {
+				const group = /** @type {RecordedCase[]} */ (RECORDED_GROUPS.get(key));
+				expect(recordedDifferences(windows, group)).toEqual([]);
+			}
+		);
+
+		describeAgainstRecordingNode("against the running Node.js", () => {
+			it.each([...RECORDED_GROUPS.keys()])(
+				"should still record what Node.js returns for %s",
+				(key) => {
+					const group = /** @type {RecordedCase[]} */ (
+						RECORDED_GROUPS.get(key)
+					);
+					expect(
+						group
+							.filter(
+								(recorded) =>
+									JSON.stringify(runNode(recorded)) !==
+									JSON.stringify(recorded[3])
+							)
+							.map((recorded) => JSON.stringify(recorded))
+					).toEqual([]);
+				}
+			);
+		});
+	});
+
 	it("should pick the functions of the platform", () => {
 		expect(ours.path).toBe(
 			process.platform === "win32" ? ours.win32 : ours.posix
@@ -386,32 +552,35 @@ describe("path", () => {
 			expect(browser.pathToFileURL("a/b.js").href).toBe("file:///a/b.js");
 		});
 
-		it("should match Node.js with the root as the current directory", () => {
-			// Node.js reads the cwd of the real process, so pass the root to it instead
-			const roots = { posix: "/", win32: "\\" };
-			const random = createRandom(6);
-			/** @type {string[][]} */
-			const differences = [];
-			for (let i = 0; i < RUNS; i++) {
-				const args = Array.from({ length: Math.floor(random() * 4) }, () =>
-					randomString(random, 5)
-				);
-				const [from = "", to = ""] = args;
-				for (const platform of PLATFORMS) {
-					const node = nodePath[platform];
-					const root = roots[platform];
-					if (
-						browser[platform].resolve(...args) !==
-							node.resolve(root, ...args) ||
-						browser[platform].relative(from, to) !==
-							node.relative(node.resolve(root, from), node.resolve(root, to))
-					) {
-						differences.push([platform, ...args]);
+		(NODE_MAJOR >= 22 ? it : it.skip)(
+			"should match Node.js with the root as the current directory",
+			() => {
+				// Node.js reads the cwd of the real process, so pass the root to it instead
+				const roots = { posix: "/", win32: "\\" };
+				const random = createRandom(6);
+				/** @type {string[][]} */
+				const differences = [];
+				for (let i = 0; i < RUNS; i++) {
+					const args = Array.from({ length: Math.floor(random() * 4) }, () =>
+						randomString(random, 5)
+					);
+					const [from = "", to = ""] = args;
+					for (const platform of PLATFORMS) {
+						const node = nodePath[platform];
+						const root = roots[platform];
+						if (
+							browser[platform].resolve(...args) !==
+								node.resolve(root, ...args) ||
+							browser[platform].relative(from, to) !==
+								node.relative(node.resolve(root, from), node.resolve(root, to))
+						) {
+							differences.push([platform, ...args]);
+						}
 					}
 				}
+				expect(differences).toEqual([]);
 			}
-			expect(differences).toEqual([]);
-		});
+		);
 
 		it("should accept a localhost host that the URL of Chromium keeps", () => {
 			const chromiumUrl = new URL("file:///a%20b");
