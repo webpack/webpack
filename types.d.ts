@@ -339,6 +339,22 @@ declare interface AggressiveSplittingPluginOptions {
 	 */
 	minSize?: number;
 }
+
+/**
+ * What the stand-ins one module's code generation wrote ask of the hashing, stored
+ * beside its result so a restored module answers without its code being read.
+ */
+declare interface AnalyzableDemand {
+	/**
+	 * whether one is spelled out of the compilation hash
+	 */
+	carriesFullHash: boolean;
+
+	/**
+	 * the ids of the chunks they name
+	 */
+	names: string[];
+}
 type AnalyzableForm =
 	"import" | "url" | "url-runtime" | "url-inline" | "wasm" | "wasm-relative";
 type AnyLoaderContext = NormalModuleLoaderContext<never> &
@@ -3439,6 +3455,7 @@ type CodeGenerationResultData = Omit<
 		| [{ shareScope: string; initStage: number; init: string }]
 		| InitFragment<ChunkRenderContextJavascriptModulesPlugin>[]
 		| { javascript?: string; "asset-url"?: string }
+		| { carriesFullHash: boolean; names: string[] }
 		| Map<string, string>
 	>,
 	"get" | "set" | "has" | "delete"
@@ -34863,10 +34880,35 @@ declare abstract class RuntimeTemplate {
 	beginAnalyzableBailouts(module: Module): void;
 
 	/**
+	 * Starts collecting the stand-ins a code generation writes, for
+	 * `finishAnalyzableDemand` to hand back with what `earlier` already holds.
+	 */
+	beginAnalyzableDemand(earlier?: AnalyzableDemand): void;
+
+	/**
 	 * Ends the collection `beginAnalyzableBailouts` started, so the reasons can be
 	 * stored beside the result and reapplied when the cache restores it.
 	 */
 	finishAnalyzableBailouts(): undefined | string[];
+
+	/**
+	 * Hands back the stand-ins written since `beginAnalyzableDemand`, to be stored
+	 * beside the result; call it before `finishAnalyzableBailouts`, which drops them.
+	 */
+	finishAnalyzableDemand(): undefined | AnalyzableDemand;
+
+	/**
+	 * Asks a question the runtime module that writes the answer asks again when it is
+	 * generated, so the stand-ins it reserves here count only once they are written.
+	 * Its answer may only decide what to write, never be written itself.
+	 */
+	probeAnalyzable<T>(question: () => T): T;
+
+	/**
+	 * Notes that a cached code generation result was stored with stand-ins, so the fill
+	 * pass reads the assets it lands in although nothing generated it again.
+	 */
+	restoreAnalyzableDemand(): void;
 
 	/**
 	 * Reapplies the bailouts a cached code generation result was stored with, so a
@@ -41623,6 +41665,11 @@ declare namespace exports {
 		analyzableBailouts: string[];
 
 		/**
+		 * what the stand-ins a module's code wrote ask of the hashing, kept beside a cached result so its code is never read for them
+		 */
+		analyzableDemand: { carriesFullHash: boolean; names: string[] };
+
+		/**
 		 * a content hash for asset modules
 		 */
 		contentHash: string;
@@ -42059,6 +42106,11 @@ declare namespace exports {
 		 * what a TypeScript module's parse skipped, as the syntax parser's `typeRanges`, which its generated code blanks
 		 */
 		typeScriptRanges?: number[];
+
+		/**
+		 * whether the module's text spells a name ESM output reserves for its fill pass, read off the text when it is parsed for ESM output
+		 */
+		reservedNames?: boolean;
 	}
 
 	/**
