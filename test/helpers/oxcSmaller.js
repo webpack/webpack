@@ -78,8 +78,7 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: reduce_vars/reduce_funcs_in_array_2",
 			"terser compress: reduce_vars/reduce_funcs_in_object_literal_2",
 			"terser compress: reduce_vars/unsafe_evaluate_side_effect_free_2",
-			"terser compress: sequences/side_effects_cascade_3",
-			"terser compress: typescript/typescript_disabled_call_type_parameters_are_valid_js"
+			"terser compress: sequences/side_effects_cascade_3"
 		]
 	],
 	[
@@ -130,7 +129,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_proxy_sensitive_object_methods:7e4b6bf9",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_throwing_global_calls:2ecf7f15",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_array_expression:2e79a050",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:322c59dc",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_throwing_global_calls:252e9263",
 			"swc minifier: fixture/issues/9460/side-effects/input.js"
 		]
@@ -169,14 +167,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: terser_issue_1321_issue_1321_no_debug",
 			"swc exec: terser_issue_1321_issue_1321_with_quoted",
 			"swc exec: terser_issue_1321_issue_1321_debug",
-			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:058afa31",
-			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:7bd2777e",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:05b9c5f0",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:d5113039",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:92dd079c",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:3a822217",
-			"oxc minifier: ecmascript/value_type.rs:binary_tests:058afa31",
-			"oxc minifier: ecmascript/value_type.rs:binary_tests:7bd2777e",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_break_preserves_block_function_scope_in_module:b6a43d73",
 			"swc exec: terser_arguments_modified",
 			"swc minifier: fixture/issues/10412/input.js",
@@ -502,10 +492,6 @@ const OXC_SMALLER_BY_REASON = [
 		["terser compress: harmony/class_extends"]
 	],
 	[
-		"oxc goes further than webpack on what terser's `pure_funcs` tests cover",
-		["terser compress: pure_funcs/relational"]
-	],
-	[
 		"oxc goes further than webpack on what swc's `fixture/next` tests cover",
 		["swc minifier: fixture/next/react-chartjs/input.js"]
 	],
@@ -700,21 +686,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_parse_numbers:624d93e7"
 		]
-	],
-	[
-		"oxc goes further than webpack on what terser's `issue-143` tests cover",
-		[
-			"terser compress: issue-143/transformation_sort_order_lesser_or_equal",
-			"terser compress: issue-143/transformation_sort_order_greater_or_equal"
-		]
-	],
-	[
-		"oxc goes further than webpack on what swc's `fixture/simple` tests cover",
-		["swc minifier: fixture/simple/sequences/.0001/input.js"]
-	],
-	[
-		"oxc goes further than webpack on what oxc's `peephole/manual_pure_functions.rs` tests cover",
-		["oxc minifier: peephole/manual_pure_functions.rs:relational:b7ef1faa"]
 	],
 	[
 		"oxc goes further than webpack on what swc's `fixture/issues` tests cover",
