@@ -11,6 +11,7 @@ const ModuleParseError = require("../../lib/errors/ModuleParseError");
 /** @import RuntimeTemplate from "../../lib/template/RuntimeTemplate" */
 /** @import { GenerateContext } from "../../lib/module/Generator" */
 /** @import { CssNormalModule } from "../../lib/css/CssModule" */
+/** @import { Built } from "../../lib/module/Module" */
 
 const requestShortener = new RequestShortener("/project");
 const repositoryShortener = new RequestShortener(path.join(__dirname, "../.."));
@@ -111,7 +112,7 @@ describe("CssGenerator.generateError", () => {
 		const source = /** @type {import("webpack-sources").Source} */ (
 			generator.generateError(
 				error,
-				/** @type {CssNormalModule} */ ({}),
+				/** @type {Built<CssNormalModule>} */ ({}),
 				/** @type {GenerateContext} */ ({
 					type: CSS_TYPE,
 					runtimeTemplate: /** @type {RuntimeTemplate} */ ({ requestShortener })

@@ -10,7 +10,7 @@ const acorn = require("acorn");
 const { getTargetProperties } = require("../../lib/config/target");
 
 /** @import { AnyNode as AstNode, Program, SourceLocation, ecmaVersion as acornEcmaVersion } from "acorn" */
-/** @import { Compilation, Compiler, Configuration } from "../../" */
+/** @import { Attached, Compilation, Compiler, Configuration } from "../../" */
 
 /**
  * @template N
@@ -355,7 +355,9 @@ const collectGeneratedCode = (optionsArr, options = {}) => {
 								)) {
 									let code;
 									try {
-										code = runtimeModule.getGeneratedCode();
+										code = /** @type {Attached} */ (
+											runtimeModule
+										).getGeneratedCode();
 									} catch (_err) {
 										// A runtime module that cannot render is already one of
 										// the build's errors; there is no code to read.

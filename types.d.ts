@@ -409,11 +409,11 @@ declare abstract class AssetBytesGenerator extends Generator<AssetNormalModule> 
 	 */
 	generateError(
 		error: Error,
-		module: AssetNormalModule,
+		module: Built<AssetNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
-declare abstract class AssetBytesParser extends Parser<BuiltAssetModule> {}
+declare abstract class AssetBytesParser extends Parser<AssetNormalModule> {}
 declare interface AssetDependencyMeta {
 	sourceType: "asset-url" | "css-url";
 }
@@ -458,7 +458,7 @@ declare abstract class AssetGenerator extends Generator<AssetNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: AssetNormalModule,
+		module: Built<AssetNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -524,7 +524,7 @@ declare interface AssetModulesPluginOptions {
 	sideEffectFree?: boolean;
 }
 type AssetNormalModule = NormalModule & { buildInfo?: AssetModuleBuildInfo };
-declare abstract class AssetParser extends Parser<BuiltAssetModule> {
+declare abstract class AssetParser extends Parser<AssetNormalModule> {
 	dataUrlCondition?:
 		| boolean
 		| AssetParserDataUrlOptions
@@ -594,11 +594,11 @@ declare abstract class AssetSourceGenerator extends Generator<AssetNormalModule>
 	 */
 	generateError(
 		error: Error,
-		module: AssetNormalModule,
+		module: Built<AssetNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
-declare abstract class AssetSourceParser extends Parser<BuiltAssetModule> {}
+declare abstract class AssetSourceParser extends Parser<AssetNormalModule> {}
 
 /**
  * Where an asset which is a symbolic link points, as the link itself spells it.
@@ -713,6 +713,13 @@ declare abstract class AsyncQueue<T, K, R> {
 	isDone(item: T): boolean;
 	clear(): void;
 }
+
+/**
+ * Module class for `webassembly/async` modules. Wasm-specific properties should live here instead of `NormalModule`.
+ */
+declare abstract class AsyncWasmModule extends NormalModule {
+	phase?: "defer" | "source" | "evaluation";
+}
 declare class AsyncWebAssemblyModulesPlugin {
 	/**
 	 * Creates an instance of AsyncWebAssemblyModulesPlugin.
@@ -745,7 +752,12 @@ declare interface AsyncWebAssemblyModulesPluginOptions {
 	 */
 	mangleImports?: boolean;
 }
-declare abstract class AsyncWebAssemblyParser extends Parser<BuiltAsyncWasmModule> {}
+declare abstract class AsyncWebAssemblyParser extends Parser<AsyncWasmModule> {}
+type Attached<T extends RuntimeModule = RuntimeModule> = T & {
+	compilation: Compilation;
+	chunk: Chunk;
+	chunkGraph: ChunkGraph;
+};
 
 /**
  * Records modules from one compilation and adds them back as prefetch
@@ -1459,33 +1471,9 @@ declare interface BuildDiagnostics {
 }
 type BuildInfo = exports.KnownBuildInfo & Record<string, any>;
 type BuildMeta = exports.KnownBuildMeta & Record<string, any>;
-type BuiltAssetModule = NormalModule & {
-	buildInfo: AssetModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltAsyncWasmModule = NormalModule & {
-	buildInfo: NormalModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltCssModule = NormalModule & {
-	buildInfo: CssModuleBuildInfo;
-	buildMeta: CssModuleBuildMeta;
-};
-type BuiltHtmlModule = NormalModule & {
-	buildInfo: HtmlModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltJavascriptModule = NormalModule & {
-	buildInfo: JavascriptModuleBuildInfo;
-	buildMeta: JavascriptModuleBuildMeta;
-};
-type BuiltJsonModule = NormalModule & {
-	buildInfo: JsonModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltSyncWasmModule = NormalModule & {
-	buildInfo: NormalModuleBuildInfo;
-	buildMeta: SyncWasmModuleBuildMeta;
+type Built<T extends Module = Module> = T & {
+	buildInfo: Exclude<T["buildInfo"], undefined>;
+	buildMeta: Exclude<T["buildMeta"], undefined>;
 };
 type BuiltinEmbeddedRendererOptions = Pick<
 	CssProcessOptions,
@@ -1524,7 +1512,7 @@ declare abstract class ByTypeGenerator<
 	map: { [index: string]: undefined | Generator };
 	generateError?: (
 		error: Error,
-		module: NormalModule,
+		module: Built<NormalModule>,
 		generateContext: GenerateContext
 	) => null | Source;
 }
@@ -2268,7 +2256,7 @@ declare class ChunkGraph {
 	/**
 	 * Gets chunk modules iterable.
 	 */
-	getChunkModulesIterable(chunk: Chunk): Iterable<Module>;
+	getChunkModulesIterable(chunk: Chunk): Iterable<Built>;
 
 	/**
 	 * Gets chunk modules iterable by source type.
@@ -2276,7 +2264,7 @@ declare class ChunkGraph {
 	getChunkModulesIterableBySourceType(
 		chunk: Chunk,
 		sourceType: string
-	): undefined | Iterable<Module>;
+	): undefined | Iterable<Built>;
 
 	/**
 	 * Sets chunk module source types.
@@ -2303,7 +2291,7 @@ declare class ChunkGraph {
 	getOrderedChunkModulesIterable(
 		chunk: Chunk,
 		comparator: (a: Module, b: Module) => 0 | 1 | -1
-	): Iterable<Module>;
+	): Iterable<Built>;
 
 	/**
 	 * Gets ordered chunk modules iterable by source type.
@@ -2312,12 +2300,12 @@ declare class ChunkGraph {
 		chunk: Chunk,
 		sourceType: string,
 		comparator: (a: Module, b: Module) => 0 | 1 | -1
-	): undefined | Iterable<Module>;
+	): undefined | Iterable<Built>;
 
 	/**
 	 * Gets chunk modules.
 	 */
-	getChunkModules(chunk: Chunk): Module[];
+	getChunkModules(chunk: Chunk): Built[];
 
 	/**
 	 * Gets ordered chunk modules.
@@ -2325,7 +2313,7 @@ declare class ChunkGraph {
 	getOrderedChunkModules(
 		chunk: Chunk,
 		comparator: (a: Module, b: Module) => 0 | 1 | -1
-	): Module[];
+	): Built[];
 
 	/**
 	 * Gets chunk module id map.
@@ -2381,7 +2369,7 @@ declare class ChunkGraph {
 	/**
 	 * Gets chunk root modules.
 	 */
-	getChunkRootModules(chunk: Chunk): Module[];
+	getChunkRootModules(chunk: Chunk): Built[];
 
 	/**
 	 * Returns total size of the chunk.
@@ -2478,7 +2466,7 @@ declare class ChunkGraph {
 	/**
 	 * Gets chunk entry modules iterable.
 	 */
-	getChunkEntryModulesIterable(chunk: Chunk): Iterable<Module>;
+	getChunkEntryModulesIterable(chunk: Chunk): Iterable<Built>;
 
 	/**
 	 * Gets chunk entry dependent chunks iterable.
@@ -3723,7 +3711,7 @@ declare class Compilation {
 		prepareModuleExecution: AsyncParallelHook<
 			[ExecuteModuleArgument, ExecuteModuleContext]
 		>;
-		finishModules: AsyncSeriesHook<[Iterable<Module>]>;
+		finishModules: AsyncSeriesHook<[Iterable<Built>]>;
 		finishRebuildingModule: AsyncSeriesHook<[Module]>;
 		unseal: SyncHook<[]>;
 		seal: SyncHook<[]>;
@@ -3734,23 +3722,23 @@ declare class Compilation {
 		 * inspect, analyze, and/or modify the chunk graph.
 		 */
 		afterChunks: SyncHook<[Iterable<Chunk>]>;
-		optimizeDependencies: SyncBailHook<[Iterable<Module>], boolean | void>;
-		afterOptimizeDependencies: SyncHook<[Iterable<Module>]>;
+		optimizeDependencies: SyncBailHook<[Iterable<Built>], boolean | void>;
+		afterOptimizeDependencies: SyncHook<[Iterable<Built>]>;
 		optimize: SyncHook<[]>;
-		optimizeModules: SyncBailHook<[Iterable<Module>], boolean | void>;
-		afterOptimizeModules: SyncHook<[Iterable<Module>]>;
+		optimizeModules: SyncBailHook<[Iterable<Built>], boolean | void>;
+		afterOptimizeModules: SyncHook<[Iterable<Built>]>;
 		optimizeChunks: SyncBailHook<
 			[Iterable<Chunk>, ChunkGroup[]],
 			boolean | void
 		>;
 		afterOptimizeChunks: SyncHook<[Iterable<Chunk>, ChunkGroup[]]>;
-		optimizeTree: AsyncSeriesHook<[Iterable<Chunk>, Iterable<Module>]>;
-		afterOptimizeTree: SyncHook<[Iterable<Chunk>, Iterable<Module>]>;
+		optimizeTree: AsyncSeriesHook<[Iterable<Chunk>, Iterable<Built>]>;
+		afterOptimizeTree: SyncHook<[Iterable<Chunk>, Iterable<Built>]>;
 		optimizeChunkModules: AsyncSeriesBailHook<
-			[Iterable<Chunk>, Iterable<Module>],
+			[Iterable<Chunk>, Iterable<Built>],
 			void
 		>;
-		afterOptimizeChunkModules: SyncHook<[Iterable<Chunk>, Iterable<Module>]>;
+		afterOptimizeChunkModules: SyncHook<[Iterable<Chunk>, Iterable<Built>]>;
 		shouldRecord: SyncBailHook<[], boolean | void>;
 		additionalChunkRuntimeRequirements: SyncHook<
 			[Chunk, Set<string>, RuntimeRequirementsContext]
@@ -3759,10 +3747,10 @@ declare class Compilation {
 			SyncBailHook<[Chunk, Set<string>, RuntimeRequirementsContext], void>
 		>;
 		additionalModuleRuntimeRequirements: SyncHook<
-			[Module, Set<string>, RuntimeRequirementsContext]
+			[Built, Set<string>, RuntimeRequirementsContext]
 		>;
 		runtimeRequirementInModule: HookMap<
-			SyncBailHook<[Module, Set<string>, RuntimeRequirementsContext], void>
+			SyncBailHook<[Built, Set<string>, RuntimeRequirementsContext], void>
 		>;
 		additionalTreeRuntimeRequirements: SyncHook<
 			[Chunk, Set<string>, RuntimeRequirementsContext]
@@ -3774,19 +3762,19 @@ declare class Compilation {
 			>
 		>;
 		runtimeModule: SyncHook<[RuntimeModule, Chunk]>;
-		reviveModules: SyncHook<[Iterable<Module>, Records]>;
-		beforeModuleIds: SyncHook<[Iterable<Module>]>;
-		moduleIds: SyncHook<[Iterable<Module>]>;
-		optimizeModuleIds: SyncHook<[Iterable<Module>]>;
-		afterOptimizeModuleIds: SyncHook<[Iterable<Module>]>;
+		reviveModules: SyncHook<[Iterable<Built>, Records]>;
+		beforeModuleIds: SyncHook<[Iterable<Built>]>;
+		moduleIds: SyncHook<[Iterable<Built>]>;
+		optimizeModuleIds: SyncHook<[Iterable<Built>]>;
+		afterOptimizeModuleIds: SyncHook<[Iterable<Built>]>;
 		reviveChunks: SyncHook<[Iterable<Chunk>, Records]>;
 		beforeChunkIds: SyncHook<[Iterable<Chunk>]>;
 		chunkIds: SyncHook<[Iterable<Chunk>]>;
 		optimizeChunkIds: SyncHook<[Iterable<Chunk>]>;
 		afterOptimizeChunkIds: SyncHook<[Iterable<Chunk>]>;
-		recordModules: SyncHook<[Iterable<Module>, Records]>;
+		recordModules: SyncHook<[Iterable<Built>, Records]>;
 		recordChunks: SyncHook<[Iterable<Chunk>, Records]>;
-		optimizeCodeGeneration: SyncHook<[Iterable<Module>]>;
+		optimizeCodeGeneration: SyncHook<[Iterable<Built>]>;
 		beforeModuleHash: SyncHook<[]>;
 		afterModuleHash: SyncHook<[]>;
 		beforeCodeGeneration: SyncHook<[]>;
@@ -3890,7 +3878,7 @@ declare class Compilation {
 		 * @since 5.113.0
 		 */
 		chunkHashDependencies: SyncHook<[Chunk, Set<Chunk>]>;
-		moduleAsset: SyncHook<[Module, string]>;
+		moduleAsset: SyncHook<[Built, string]>;
 		chunkAsset: SyncHook<[Chunk, string]>;
 		assetPath: SyncWaterfallHook<
 			[string, PathData, undefined | AssetInfo],
@@ -6465,7 +6453,7 @@ declare abstract class CssGenerator extends Generator<CssNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: CssNormalModule,
+		module: Built<CssNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -7236,7 +7224,7 @@ declare interface CssParseOptions {
 		severity: ParseErrorSeverity
 	) => void;
 }
-declare abstract class CssParser extends Parser<BuiltCssModule> {
+declare abstract class CssParser extends Parser<CssNormalModule> {
 	defaultMode: "global" | "auto" | "local" | "pure";
 	selectorNames: boolean;
 	options: {
@@ -13040,13 +13028,13 @@ declare class Generator<TModule extends NormalModule = NormalModule> {
 	/**
 	 * Generates generated code for this runtime module.
 	 */
-	generate(module: TModule, __1: GenerateContext): null | Source;
+	generate(module: Built<TModule>, __1: GenerateContext): null | Source;
 
 	/**
 	 * Returns the reason this module cannot be concatenated, when one exists.
 	 */
 	getConcatenationBailoutReason(
-		module: TModule,
+		module: Built<TModule>,
 		context: ConcatenationBailoutReasonContext
 	): undefined | string;
 
@@ -13989,7 +13977,7 @@ declare abstract class HtmlGenerator extends Generator<HtmlNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: HtmlNormalModule,
+		module: Built<HtmlNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -14305,7 +14293,7 @@ declare interface HtmlParseOptions {
 		severity: ParseErrorSeverity
 	) => void;
 }
-declare abstract class HtmlParser extends Parser<BuiltHtmlModule> {
+declare abstract class HtmlParser extends Parser<HtmlNormalModule> {
 	magicCommentContext: ContextImport;
 	template?: (source: string, context: HtmlTemplateContext) => string;
 	fragmentContext?: string;
@@ -16606,7 +16594,7 @@ declare abstract class JavascriptGenerator extends Generator<JavascriptNormalMod
 	 */
 	generateError(
 		error: Error,
-		module: JavascriptNormalModule,
+		module: Built<JavascriptNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -17467,7 +17455,7 @@ declare interface JavascriptParseOptions {
 	 */
 	onTrailingComma?: (lastTokEnd: number) => void;
 }
-declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
+declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Creates an instance of JavascriptParser.
 	 */
@@ -20244,7 +20232,7 @@ declare interface JavascriptParserOptions {
 	wrappedContextRegExp?: RegExp;
 }
 type JavascriptParserState = exports.KnownParserState & {
-	module: BuiltJavascriptModule;
+	module: Built<JavascriptNormalModule>;
 } & Record<string, any> &
 	exports.KnownJavascriptParserState;
 type JavascriptParserTag<T = TagData> = symbol & { readonly __tagData?: T };
@@ -21240,7 +21228,7 @@ declare abstract class JsonGenerator extends Generator<JsonNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: JsonNormalModule,
+		module: Built<JsonNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -21286,7 +21274,7 @@ declare interface JsonObjectResolver {
 		| JsonObjectResolver
 		| JsonValueResolver[];
 }
-declare abstract class JsonParser extends Parser<BuiltJsonModule> {
+declare abstract class JsonParser extends Parser<JsonNormalModule> {
 	options: JsonParserOptions;
 }
 
@@ -25048,6 +25036,7 @@ declare class Module<
 	 * Returns the reason this module cannot be concatenated, when one exists.
 	 */
 	getConcatenationBailoutReason(
+		this: Built<Module>,
 		context: ConcatenationBailoutReasonContext
 	): undefined | string;
 
@@ -25065,7 +25054,10 @@ declare class Module<
 	/**
 	 * Generates code and runtime requirements for this module.
 	 */
-	codeGeneration(context: CodeGenerationContext): CodeGenerationResult;
+	codeGeneration(
+		this: Built<Module>,
+		context: CodeGenerationContext
+	): CodeGenerationResult;
 
 	/**
 	 * Generates code like `codeGeneration`, or returns a promise of a function
@@ -25073,6 +25065,7 @@ declare class Module<
 	 * `Compilation` calls this one.
 	 */
 	deferrableCodeGeneration(
+		this: Built<Module>,
 		context: CodeGenerationContext
 	): CodeGenerationResult | Promise<() => CodeGenerationResult>;
 
@@ -30587,8 +30580,8 @@ declare class Parser<TModule extends NormalModule = NormalModule> {
 			| string
 			| Buffer
 			| exports.KnownPreparsedAsts[keyof exports.KnownPreparsedAsts],
-		state: ParserState<NormalModule>
-	): ParserState<NormalModule>;
+		state: ParserState<TModule>
+	): ParserState<TModule>;
 
 	/**
 	 * Whether this parser reads its source as text, so a source fetched with a declared
@@ -30753,7 +30746,7 @@ declare class ParserSourceLocation {
 	source?: string;
 }
 type ParserState<TModule extends NormalModule = NormalModule> =
-	exports.KnownParserState & { module: TModule } & Record<string, any>;
+	exports.KnownParserState & { module: Built<TModule> } & Record<string, any>;
 type PartOf<R, M extends Record<number, number>, D> = number extends (R & {
 	readonly __nodeType: number;
 })["__nodeType"]
@@ -34477,12 +34470,12 @@ declare class RuntimeModule extends Module {
 	/**
 	 * Generates runtime code for this runtime module.
 	 */
-	generate(): null | string;
+	generate(this: Attached<RuntimeModule>): null | string;
 
 	/**
 	 * Gets generated code.
 	 */
-	getGeneratedCode(): null | string;
+	getGeneratedCode(this: Attached<RuntimeModule>): null | string;
 
 	/**
 	 * Returns true, if the runtime module should get it's own scope.
@@ -38445,6 +38438,9 @@ declare interface SyncModuleIdsPluginOptions {
 type SyncWasmModuleBuildMeta = exports.KnownBuildMeta &
 	Record<string, any> &
 	exports.KnownSyncWasmModuleBuildMeta;
+type SyncWasmNormalModule = NormalModule & {
+	buildMeta?: SyncWasmModuleBuildMeta;
+};
 
 /**
  * Defines the synthetic dependency location type used by this module.
@@ -40015,7 +40011,7 @@ declare abstract class WeakTupleMap<K extends TupleElement[], V> {
 	 */
 	clear(): void;
 }
-declare abstract class WebAssemblyParser extends Parser<BuiltSyncWasmModule> {}
+declare abstract class WebAssemblyParser extends Parser<SyncWasmNormalModule> {}
 
 /**
  * Defines the web assembly render context type used by this module.
@@ -45013,6 +45009,8 @@ declare namespace exports {
 		JsonModuleBuildInfo,
 		BuildInfo,
 		BuildMeta,
+		Built,
+		Attached,
 		ModuleState,
 		NormalModuleBuildInfo,
 		NormalModuleState,
