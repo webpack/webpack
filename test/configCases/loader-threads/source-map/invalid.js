@@ -1,0 +1,2 @@
+module.exports = "invalid";
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIm9yaWdpbmFsLmpzIl0sInNvdXJjZXNDb250ZW50IjpbImV4cG9ydCBkZWZhdWx0IDE7Il0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOlsxLDJdfQ==
