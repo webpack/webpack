@@ -3088,6 +3088,10 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("leaves out a file only a function requires whose top-level code refuses, and copies a map's string entry", async () => {
+		expect(await differences("lazy-left-out", [["entry", ["a"]]])).toEqual([]);
+	});
+
 	it("matches Node.js on acorn's token types: options left out, a namespace of shared instances and `this` hooks", async () => {
 		expect(
 			await differences("token-types", [
