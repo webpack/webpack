@@ -113,6 +113,14 @@ module.exports.mapped = [
 		]
 	},
 	{
+		title: "a call's arguments split over edits",
+		original: called,
+		edits: [
+			[17, 16, "!(r = "],
+			[24, 23, ", q = (c))"]
+		]
+	},
+	{
 		title: "a list one edit opens and another ends",
 		original: called,
 		edits: [
@@ -279,6 +287,12 @@ for (const [title, prefix] of [
 		'__webpack_require__.d(e, { "b": () => (b), c: function () { return c; }, });\n'
 	],
 	["a guarded statement", "if(o(c, \"d\")) d(e, {});\n"],
+	[
+		"a star reexport's loop",
+		'var r = {};\nfor(const k in o) if(["default"].indexOf(k) < 0) r[k] = () => o[k]\n/* x */ d(e, r);\n'
+	],
+	["a loop with a block", "for (let k of o) {\n\tconst v = k;\n\tg(v);\n}\n"],
+	["arrows with expression bodies", "f(() => c, (d) => d.e, () => g(c) || c);\n"],
 	["an empty block", "{}\n"],
 	["`import.meta`", "f(import.meta.url, c);\n"],
 	["a function expression", "void (function () {});\n"]
@@ -304,7 +318,8 @@ for (const [title, text] of [
 	["arrows with parameters", "import(\"x\").then((m, n) => ({ d: m })).then((q) => { return q; })"],
 	["an empty class expression", "f(q || class {})"],
 	["an arrow's block body", "f(() => {\n\treturn c;\n})"],
-	["a template", "`c`"]
+	["a template", "`c`"],
+	["an arrow", "(() => c)"]
 ]) {
 	const at = declared.indexOf("1");
 	module.exports.mapped.push({
@@ -336,11 +351,37 @@ module.exports.mapped.push(
 /** @type {EditCase[]} */
 const refused = [
 	{
+		title: "a prefix with an arrow's body in a conditional",
+		original: "b;\n",
+		edits: [],
+		prefix: "f(c ? () => d : 1);\n"
+	},
+	{
+		title: "a prefix with a loop over a declared name",
+		original: "b;\n",
+		edits: [],
+		prefix: "for (var k in o) g(k);\n"
+	},
+	{
+		title: "a prefix with a loop its line break does not end",
+		original: "b;\n",
+		edits: [],
+		prefix: "for (const k in o) if (k)\ng(k)\n"
+	},
+	{
 		title: "a field's value made an operand",
 		original: "export class A {\n\tstatic v = c ? 1 : () => {};\n}\n",
 		edits: [
 			[29, 28, "(null && ("],
 			[46, 45, "))"]
+		]
+	},
+	{
+		title: "a sequence after the group an earlier edit opened",
+		original: called,
+		edits: [
+			[17, 16, "("],
+			[24, 23, "), d"]
 		]
 	},
 	{
@@ -462,7 +503,6 @@ const refused = [
 
 for (const [title, text] of [
 	["a brace", "({ c })"],
-	["an arrow", "(() => c)"],
 	["an arrow's parameter", "(c => c)"],
 	["a statement in an edit", "if(c) d"],
 	["an object after a statement", ";{ a: c }"],
