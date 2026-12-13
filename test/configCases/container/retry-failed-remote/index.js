@@ -1,5 +1,7 @@
 "use strict";
 
+const fs = __non_webpack_require__("fs");
+const path = __non_webpack_require__("path");
 const oldWarn = console.warn;
 const warnings = /** @type {string[]} */ ([]);
 
@@ -37,7 +39,23 @@ it("should reject again when the remote container itself is missing", async () =
 	await expect(import("invalid/module")).rejects.toThrow(error);
 });
 
-it("should still load an existing remote module after failed imports", async () => {
+it("should still load an existing remote module after a failed import", async () => {
+	await expect(import("remote/gone")).rejects.toThrow(
+		/does not exist in container/
+	);
 	const { value } = await import("remote/module");
 	expect(value).toBe(42);
+});
+
+it("should load a remote module on the next import once its chunk is back", async () => {
+	const chunk = path.join(__dirname, "recover_js.js");
+	const hidden = `${chunk}.hidden`;
+	fs.renameSync(chunk, hidden);
+	try {
+		await expect(import("remote/recover")).rejects.toThrow(/ENOENT/);
+	} finally {
+		fs.renameSync(hidden, chunk);
+	}
+	const { value } = await import("remote/recover");
+	expect(value).toBe(43);
 });

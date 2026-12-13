@@ -2,7 +2,10 @@
 
 const { ModuleFederationPlugin } = require("../../../../").container;
 
-module.exports = {
+module.exports = /** @type {import("../../../../").Configuration} */ ({
+	output: {
+		chunkFilename: "[id].js"
+	},
 	optimization: {
 		chunkIds: "named",
 		moduleIds: "named"
@@ -12,11 +15,11 @@ module.exports = {
 			name: "container",
 			library: { type: "commonjs-module" },
 			filename: "container.js",
-			exposes: ["./module"],
+			exposes: ["./module", "./recover"],
 			remotes: {
 				remote: "./container.js",
 				invalid: "./invalid.js"
 			}
 		})
 	]
-};
+});
