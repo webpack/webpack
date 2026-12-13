@@ -41400,6 +41400,11 @@ declare namespace exports {
 		charset?: string;
 
 		/**
+		 * the element an HTML page is the inner HTML of, as `parser.html.as` names it, so a minimizer reads the page in that context; absent for a whole document
+		 */
+		fragmentContext?: string;
+
+		/**
 		 * the name a content-hashed HTML page was emitted as, kept until `RealContentHashPlugin` has renamed it
 		 */
 		htmlPageEmittedName?: string;
@@ -44075,7 +44080,8 @@ declare namespace exports {
 				| {
 						condition?:
 							string | boolean | RegExp | ((...args: never[]) => boolean);
-				  }
+				  },
+			info?: AssetInfo
 		): Promise<{
 			code: string;
 			extractedComments?: string[];
