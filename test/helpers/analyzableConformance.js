@@ -193,7 +193,11 @@ const assetNamed = (place, assets) => {
 		// the file the emit writes, which folds `//` and a leading `/` as a URL does
 		const file = getAssetFile(asset) || asset;
 		if (place !== file && !place.endsWith(`/${file}`)) continue;
-		if (file.length > bestLength) {
+		// on a tie, the name the file is written under beats a query alias of it
+		if (
+			file.length > bestLength ||
+			(file.length === bestLength && asset === file)
+		) {
 			best = asset;
 			bestLength = file.length;
 		}
