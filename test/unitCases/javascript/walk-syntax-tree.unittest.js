@@ -306,7 +306,13 @@ const evaluations = (source, preparsed, strictOutput) => {
 			});
 	}
 	const state = strictOutput
-		? { source, compilation: { runtimeTemplate: { isModule: () => true } } }
+		? {
+				source,
+				compilation: {
+					options: { optimization: {}, output: {} },
+					runtimeTemplate: { isModule: () => true }
+				}
+			}
 		: { source };
 	parser.parse(
 		preparsed ? preparsedAst(source) : source,
