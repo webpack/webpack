@@ -6,24 +6,7 @@ const { reportedFor } = require("../../../helpers/minimizerCases");
 
 const tooDeep = /Not enough stack space to parse input \(1:\d+\)/;
 
-/**
- * Whether this Node.js loads `worker_threads` without a flag, as 10.x does not.
- * @returns {boolean} true when it does
- */
-const hasWorkerThreads = () => {
-	try {
-		require("worker_threads");
-		return true;
-	} catch (_err) {
-		return false;
-	}
-};
-
-// WORKAROUND(minimizer-webpack-plugin): without worker threads its child
-// processes pass a returned Error on as JSON, which drops the message.
-const minimizerReport = hasWorkerThreads()
-	? [reportedFor("page.html"), tooDeep]
-	: [reportedFor("page.html")];
+const minimizerReport = [reportedFor("page.html"), tooDeep];
 const buildFailed =
 	/Module parse failed: Not enough stack space to parse input \(1:\d+\)/;
 
