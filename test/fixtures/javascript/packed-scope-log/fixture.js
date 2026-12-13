@@ -65,6 +65,41 @@ const method = "export const o = {\n\trecord(entry) {\n\t\treturn entry;\n\t}\n}
 
 /** @type {EditCase[]} */
 module.exports.mapped = [
+	{
+		title: "an AMD define made a sequence",
+		original: "define([\"./a\"], function (a) {\n\treturn a;\n});\n",
+		edits: [
+			[0, 6, "!(__WEBPACK_AMD_DEFINE_ARRAY__ = "],
+			[8, 12, "__webpack_require__(/*! ./a */ 1)"],
+			[14, 15, ", __WEBPACK_AMD_DEFINE_RESULT__ = ("],
+			[
+				43,
+				43,
+				").apply(exports, __WEBPACK_AMD_DEFINE_ARRAY__),\n__WEBPACK_AMD_DEFINE_RESULT__ !== undefined && (module.exports = __WEBPACK_AMD_DEFINE_RESULT__))"
+			]
+		],
+		prefix: "var __WEBPACK_AMD_DEFINE_ARRAY__, __WEBPACK_AMD_DEFINE_RESULT__;\n"
+	},
+	{
+		title: "an argument added before a call's `)`",
+		original: "new Worker(new URL(\"./w.js\", import.meta.url));\n",
+		edits: [[45, 44, ', { type: "module" }']]
+	},
+	{
+		title: "an object with a shorthand removed as dead code",
+		original: "const val = 1;\nexport const p = c ? { val } : {};\n",
+		edits: [[36, 42, "0"]]
+	},
+	{
+		title: "a shorthand made a spread",
+		original: "const x = 1;\nexport default { x };\n",
+		edits: [[30, 30, "...void (x)"]]
+	},
+	{
+		title: "a shorthand made a computed key",
+		original: "const __proto__ = 1;\nexport const o = { __proto__ };\n",
+		edits: [[40, 48, '["__proto__"]: y']]
+	},
 	wrapped("export default class {\n\tm() {\n\t\treturn c;\n\t}\n}\n", declaratorOpen),
 	wrapped("export default function () {\n\treturn c;\n}\n", declaratorOpen),
 	wrapped("export default function* () {\n\tyield c;\n}\n", "f(c, "),
@@ -555,11 +590,49 @@ module.exports.mapped.push(
 	prefixed(
 		"a loop whose body holds an object",
 		"for (const k in o) r[k] = { v: k }.v + k;\n"
+	),
+	prefixed(
+		"contextual words as names",
+		"const get = (m) => m, of = 1;\nf({ get: () => get, set: of }, get(of));\n"
+	),
+	prefixed("a getter", "f({ get v() { return get; } });\n"),
+	prefixed("a loop over a declared name", "for (var k in o) g(k);\n"),
+	prefixed(
+		"a counting loop in a helper's body",
+		"f(() => {\n\tif (a) {\n\t\tfor (var k = Object.keys(a), i = 0; i < k.length; i++) g(k[i]);\n\t} else h();\n\treturn i;\n});\n"
+	),
+	prefixed(
+		"a declaration its brackets end",
+		"f(() => { const a = 1 }, g([1, y]));\n"
+	),
+	prefixed("a `while` loop", "let i = 0;\nwhile (i < 3) { const j = i; i += j + 1; }\n"),
+	prefixed(
+		"an async wrapper awaiting names",
+		"f(async (deps, done) => { try {\nconst a = await deps;\nawait 1, await a;\ndone(); } catch (e) { done(e); } });\n"
 	)
 );
 
 /** @type {EditCase[]} */
 const refusedByScan = [
+	{
+		title: "a shorthand replaced by a list",
+		original: "const val = 1;\nexport const p = c ? { val } : {};\n",
+		edits: [[38, 40, "0, b"]]
+	},
+	{
+		title: "an argument added before a parameter list's `)`",
+		original: "export function f(a) { return b; }\n",
+		edits: [[19, 18, ", b"]]
+	},
+	{
+		title: "a comma after a renamed read and kept text closed what an edit opened",
+		original: "export const a = (x) + y + z;\n",
+		edits: [
+			[17, 17, "f("],
+			[23, 23, "w"],
+			[28, 27, ", b = 2"]
+		]
+	},
 	{
 		title: "a line comment running past the edit",
 		original: "export const value = VALUE + externalName\n;\n",
@@ -574,6 +647,9 @@ const refusedByScan = [
 		"a label after an optional chain",
 		"(function () { x?.y; lbl: f(); })()"
 	),
+	prefixed("a loop declaring lexically", "for (let i = 0; i < 1; i++) g(i);\n"),
+	prefixed("an `await` before a parenthesis", "const v = await (p);\n"),
+	prefixed("an `await` before a line break", "const v = await\np;\n"),
 	prefixed("a loop's body before `else`", "for (const k in o) if (k) f(k); else g(k);\n"),
 	prefixed(
 		"a loop's body before `else` after a block",
@@ -623,12 +699,6 @@ const refused = [
 		original: "b;\n",
 		edits: [],
 		prefix: "f(c ? () => d : 1);\n"
-	},
-	{
-		title: "a prefix with a loop over a declared name",
-		original: "b;\n",
-		edits: [],
-		prefix: "for (var k in o) g(k);\n"
 	},
 	{
 		title: "a prefix with a loop its line break does not end",
