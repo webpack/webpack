@@ -5629,6 +5629,7 @@ declare class ConstDependency extends NullDependency {
 		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
+		| "html-inline-script"
 		| "html-inline-style"
 		| "html-css-module"
 		| "webassembly-import"
@@ -8649,6 +8650,7 @@ declare class Dependency {
 			| "import-meta-resolve"
 			| "html-source"
 			| "html-entry"
+			| "html-inline-script"
 			| "html-inline-style"
 			| "html-css-module"
 			| "webassembly-import"
@@ -8828,6 +8830,7 @@ declare class Dependency {
 		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
+		| "html-inline-script"
 		| "html-inline-style"
 		| "html-css-module"
 		| "webassembly-import"
@@ -9685,6 +9688,7 @@ declare class ESMImportDependency extends ModuleDependency {
 		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
+		| "html-inline-script"
 		| "html-inline-style"
 		| "html-css-module"
 		| "webassembly-import"
@@ -10446,6 +10450,7 @@ declare class EntryDependency extends ModuleDependency {
 		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
+		| "html-inline-script"
 		| "html-inline-style"
 		| "html-css-module"
 		| "webassembly-import"
@@ -25212,6 +25217,7 @@ declare class ModuleDependency extends Dependency {
 		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
+		| "html-inline-script"
 		| "html-inline-style"
 		| "html-css-module"
 		| "webassembly-import"
@@ -27729,6 +27735,7 @@ declare class NullDependency extends Dependency {
 		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
+		| "html-inline-script"
 		| "html-inline-style"
 		| "html-css-module"
 		| "webassembly-import"
@@ -30061,7 +30068,7 @@ declare interface OutputHtmlOptions {
 	meta?: { [index: string]: string };
 
 	/**
-	 * Also build a classic script for each `<script type="module">` a page loads, added as `<script nomodule>` for browsers without ES modules. `true` always builds it, `false` never does. Left unset, it is built with a warning when `output.module` is on and the browserslist targets include browsers without ES modules.
+	 * Also build a classic script for each `<script type="module">` a page loads, added as `<script nomodule>` for browsers without ES modules. Only ES module output (`output.module`) gets it: `true` always builds it, `false` never does, and left unset it is built with a warning when the browserslist targets include browsers without ES modules. Classic output ignores `true` with a warning.
 	 * @since 5.114.0
 	 */
 	nomodule?: boolean;
@@ -37484,6 +37491,7 @@ declare class StaticExportsDependency extends NullDependency {
 		| "import-meta-resolve"
 		| "html-source"
 		| "html-entry"
+		| "html-inline-script"
 		| "html-inline-style"
 		| "html-css-module"
 		| "webassembly-import"

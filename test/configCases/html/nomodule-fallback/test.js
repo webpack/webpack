@@ -6,6 +6,16 @@ const vm = require("vm");
 const build = path.basename(__dirname);
 
 /**
+ * @typedef {object} FallbackWindow
+ * @property {string=} app set by the page's script
+ * @property {number=} count how often a module both scripts import ran
+ * @property {string=} inline set by the page's inline script
+ * @property {string=} plain set by a classic script ES module output upgrades
+ * @property {string=} inlinePlain set by an inline classic script it upgrades
+ * @property {string=} loaded set by a script an inline loader writes
+ */
+
+/**
  * @param {string} name emitted file
  * @returns {string} its content
  */
@@ -40,7 +50,33 @@ const nomoduleScripts = (html) =>
 const fallbackFiles = () =>
 	fs.readdirSync(__dirname).filter((file) => file.endsWith(".legacy.js"));
 
-if (build === "implicit" || build === "enabled") {
+/**
+ * Runs a page's `nomodule` scripts in order, as a browser without ES modules.
+ * @param {string} html the page
+ * @returns {FallbackWindow} the window they ran in
+ */
+const runFallback = (html) => {
+	/** @type {FallbackWindow} */
+	const window = {};
+	const context = vm.createContext({
+		window,
+		self: window,
+		document: {
+			currentScript: { tagName: "SCRIPT", src: "https://test.cases/page.js" },
+			head: { append() {}, appendChild() {} },
+			createElement: () => ({ setAttribute() {} }),
+			getElementsByTagName: () => []
+		},
+		setTimeout: () => 0,
+		clearTimeout() {}
+	});
+	for (const file of nomoduleScripts(html)) {
+		vm.runInContext(read(file), context);
+	}
+	return window;
+};
+
+if (build === "implicit" || build === "enabled" || build === "web") {
 	it("should load a classic fallback ahead of each module script", () => {
 		const html = read("page.html");
 		expect(nomoduleScripts(html)).toEqual(["app.legacy.js", "page.legacy.js"]);
@@ -54,13 +90,14 @@ if (build === "implicit" || build === "enabled") {
 		]);
 	});
 
-	it("should write the fallback as classic scripts loading chunks over JSONP", () => {
+	it("should write the fallback as classic scripts sharing one runtime", () => {
 		expect(read("app.legacy.js")).not.toMatch(/^\s*(?:import|export)\b/m);
 		expect(read("lazy_js.chunk.legacy.js")).toContain("webpackChunk");
-		/** @type {Record<string, unknown>} */
-		const window = {};
-		vm.runInNewContext(read("page.legacy.js"), { window, self: window });
+		const window = runFallback(read("page.html"));
+		expect(window.app).toBe("app");
 		expect(window.inline).toBe("dep");
+		// a module both scripts import runs once
+		expect(window.count).toBe(1);
 	});
 }
 
@@ -72,10 +109,16 @@ if (build === "implicit") {
 	});
 }
 
-if (build === "disabled" || build === "classic") {
+if (build === "disabled" || build === "classic" || build === "classic-enabled") {
 	it("should build no fallback", () => {
 		expect(nomoduleScripts(read("page.html"))).toEqual([]);
 		expect(fallbackFiles()).toEqual([]);
+	});
+}
+
+if (build === "classic-enabled") {
+	it("should keep the classic output for every target", () => {
+		expect(read("app.js")).not.toMatch(/=>/);
 	});
 }
 
@@ -86,12 +129,6 @@ if (build === "safari") {
 		expect(html.indexOf('"onbeforeload"in')).toBeLessThan(
 			html.indexOf("<script nomodule")
 		);
-	});
-}
-
-if (build === "syntax") {
-	it("should load the fallback of code its browsers can't parse", () => {
-		expect(nomoduleScripts(read("arrow.html"))).toEqual(["arrow.legacy.js"]);
 	});
 }
 
@@ -116,5 +153,61 @@ if (build === "shared") {
 					.digest("base64")
 			);
 		}
+	});
+
+	it("should drop the fallback's integrity on a page opting out", () => {
+		const html = read("fields.html");
+		expect(nomoduleScripts(html)).toEqual([
+			"runtime.legacy.js",
+			"fields.legacy.js"
+		]);
+		expect(html).not.toContain("integrity");
+		expect(html).not.toContain("__WEBPACK_");
+	});
+}
+
+if (build === "syntax") {
+	it("should load the fallback of code its browsers can't parse", () => {
+		expect(nomoduleScripts(read("arrow.html"))).toEqual(["arrow.legacy.js"]);
+	});
+}
+
+if (build === "extra") {
+	it("should load a fallback for scripts ES module output upgrades", () => {
+		const html = read("extra.html");
+		expect(nomoduleScripts(html)).toEqual([
+			"plain.legacy.js",
+			"extra.legacy.js",
+			"message.legacy.js"
+		]);
+		const window = runFallback(html);
+		expect(window.plain).toBe("plain");
+		expect(window.inlinePlain).toBe("plain");
+	});
+
+	it("should keep the module script's nonce", () => {
+		expect(read("extra.html")).toContain(
+			'<script nomodule defer src="plain.legacy.js" nonce="abc"></script>'
+		);
+	});
+
+	it("should apply the loaders a request names inline", () => {
+		expect(runFallback(read("extra.html")).loaded).toBe("HELLO");
+	});
+
+	it("should give each frame its own fallback, escaped for its attribute", () => {
+		const frames = matchAll(read("extra.html"), /<iframe srcdoc="([^"]*)"/g);
+		expect(frames).toHaveLength(2);
+		for (const [, srcdoc] of frames) {
+			expect(srcdoc).toContain(
+				"<script nomodule defer src=&quot;extra1.legacy.js&quot;></script>"
+			);
+		}
+	});
+}
+
+if (build === "collision") {
+	it("should keep the module build's file", () => {
+		expect(read("app.legacy.js")).toContain("window.plain");
 	});
 }

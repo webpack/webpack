@@ -1,1 +1,2 @@
-window.arrow = () => "arrow";
+import("./arrow-lazy.js");
+window.arrow = "arrow";

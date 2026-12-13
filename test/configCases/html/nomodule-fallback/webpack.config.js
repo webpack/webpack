@@ -8,6 +8,11 @@ const webpack = require("../../../../");
 
 /** @type {WebpackPluginInstance} */
 const copyTest = {
+	/**
+	 * Emits the assertions beside the page.
+	 * @param {import("../../../../").Compiler} compiler the compiler
+	 * @returns {void}
+	 */
 	apply(compiler) {
 		compiler.hooks.compilation.tap("Test", (compilation) => {
 			compilation.hooks.processAssets.tap(
@@ -77,6 +82,16 @@ module.exports = (env, { testPath }) => [
 			chunkFilename: "[name].chunk.js"
 		}
 	}),
+	// asked for with classic output: ignored with a warning, the output kept for ie 11
+	config("classic-enabled", testPath, {
+		target: MIXED,
+		output: {
+			module: false,
+			filename: "[name].js",
+			chunkFilename: "[name].chunk.js",
+			html: { nomodule: true }
+		}
+	}),
 	// Safari 10.1 runs module and `nomodule` scripts alike
 	config("safari", testPath, {
 		target: "browserslist:safari 10.1, ie 11",
@@ -85,6 +100,11 @@ module.exports = (env, { testPath }) => [
 	// a runtime two module scripts share, loaded once, with integrity
 	config("shared", testPath, {
 		target: "browserslist:chrome 100",
+		// a page opting out of integrity, with syntax past ES2020 its browsers read
+		entry: {
+			page: "./page.html",
+			fields: { import: "./fields.html", html: { integrity: false } }
+		},
 		output: {
 			crossOriginLoading: "anonymous",
 			html: { nomodule: true, integrity: true }
@@ -96,5 +116,26 @@ module.exports = (env, { testPath }) => [
 		target: MIXED,
 		entry: { arrow: "./arrow.html" },
 		output: { html: { nomodule: true } }
+	}),
+	// asked for without browserslist targets
+	config("web", testPath, {
+		target: "web",
+		output: { html: { nomodule: true } }
+	}),
+	// scripts ES module output upgrades, a nonce, an inline loader and frames
+	config("extra", testPath, {
+		target: MIXED,
+		entry: { extra: "./extra.html" },
+		output: { html: { nomodule: true } }
+	}),
+	// a fallback named as a file of the module build is an error
+	config("collision", testPath, {
+		target: "browserslist:chrome 100",
+		entry: { page: "./page.html", "app.legacy": "./plain.js" },
+		output: {
+			filename: "[name].js",
+			chunkFilename: "[name].chunk.js",
+			html: { nomodule: true }
+		}
 	})
 ];

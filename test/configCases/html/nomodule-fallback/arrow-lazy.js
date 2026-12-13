@@ -1,0 +1,1 @@
+window.lazyArrow = () => "arrow";

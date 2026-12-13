@@ -1,8 +1,13 @@
 "use strict";
 
 module.exports = {
-	// The page is the entry, so the assertions run from an asset emitted beside
-	// it, in each build's own directory.
+	/**
+	 * The page is the entry, so the assertions run from an asset emitted beside
+	 * it, in each build's own directory.
+	 * @param {number} i the build's index
+	 * @param {{ name: string }} options the build's options
+	 * @returns {string[]} the bundles to run
+	 */
 	findBundle(i, options) {
 		return [`./${options.name}/test.js`];
 	},

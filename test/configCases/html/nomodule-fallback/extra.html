@@ -1,0 +1,12 @@
+<!doctype html>
+<html>
+	<body>
+		<script src="./plain.js" nonce="abc"></script>
+		<script>
+			window.inlinePlain = "plain";
+		</script>
+		<script type="module" src="./upper-loader.js!./message.txt"></script>
+		<iframe srcdoc="<script type=&quot;module&quot;>window.framed = 1;</script>"></iframe>
+		<iframe srcdoc="<script type=&quot;module&quot;>window.framed = 1;</script>"></iframe>
+	</body>
+</html>
