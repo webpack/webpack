@@ -31,6 +31,7 @@ const {
 	GLOBAL_CONSTANTS,
 	MATCH,
 	MODULE_EXPORT,
+	charCodeLiteral,
 	checkSubset,
 	emptyFacts,
 	exportsOf,
@@ -449,7 +450,14 @@ const oneClassOf = (regexp) => {
 			bits[unit >> 5] |= 1 << (unit & 31);
 		}
 	}
-	return { bits, beyond: found[1] === "^", sticky };
+	// The units past ASCII, which an escape such as `\\u0080-\\uFFFF` names in
+	// ASCII text: one bit holds them only when the class takes all or none.
+	let past = 0;
+	for (let unit = 128; unit < 0x10000; unit++) {
+		if (oneClass.test(String.fromCharCode(unit))) past++;
+	}
+	if (past !== 0 && past !== 0x10000 - 128) return null;
+	return { bits, beyond: past !== 0, sticky };
 };
 
 /**
@@ -1681,6 +1689,9 @@ const compile = async (
 		/** @type {Map<string, string>} */
 		const filePrefixes = new Map();
 		// Each program file's prefix and module-level constants, by path, for the files importing them.
+		// Each program file's functions lending what they return, by path.
+		/** @type {Map<string, Set<string>>} */
+		const lendersByFile = new Map();
 		/** @type {Map<string, { prefix: string, globals: Map<string, string>, values: Map<string, number | bigint>, texts: Map<string, string>, enums: Set<string>, unreadable: Map<string, string>, mutable: Set<string> }>} */
 		const fileGlobals = new Map();
 
@@ -2162,6 +2173,8 @@ const compile = async (
 						const value = globalValues.get(site.name(node));
 						return value === undefined ? null : value;
 					}
+					case NodeType.CallExpression:
+						return charCodeLiteral(site, node);
 					case NodeType.UnaryExpression: {
 						const value = foldConstant(
 							site,
@@ -2973,8 +2986,9 @@ const compile = async (
 			const staticReturnersByFile = new WeakMap();
 
 			/**
-			 * A function whose every `return` gives a static or its field, `S.place`, or
-			 * what such a function returns, lends it back as Rust's `&'static mut T`.
+			 * A function whose every `return` gives a static or its field, `S.place`, a
+			 * borrowed parameter, or what such a function returns, lends it back as
+			 * Rust's `&'static mut T`.
 			 * @param {JavascriptPath} site the path
 			 * @param {Map<string, number>} functions every function the file declares
 			 * @returns {Set<string>} the names of those that do
@@ -2990,9 +3004,10 @@ const compile = async (
 				 * @param {number[]} returned where each `return` it holds gives a value, outside nested functions
 				 * @param {Set<string>} aliases each `const x = S` naming a static
 				 * @param {Set<string>} shadowed each other name it declares, which no static is
+				 * @param {Map<string, number>} bound each `const x = f()` it declares, with its call
 				 * @returns {boolean} whether every `return` gives one
 				 */
-				const collect = (node, returned, aliases, shadowed) => {
+				const collect = (node, returned, aliases, shadowed, bound) => {
 					for (const child of site.children(node)) {
 						const type = site.type(child);
 						if (type === NodeType.ReturnStatement) {
@@ -3018,16 +3033,28 @@ const compile = async (
 								globals.has(site.name(init))
 							) {
 								aliases.add(site.name(id));
+							} else if (
+								site.type(id) === NodeType.Identifier &&
+								init !== 0 &&
+								site.type(init) === NodeType.CallExpression
+							) {
+								// `const t = this.next()`: lent when the call lends.
+								bound.set(site.name(id), init);
 							} else if (site.type(id) === NodeType.Identifier) {
 								shadowed.add(site.name(id));
 							}
 						}
-						if (!collect(child, returned, aliases, shadowed)) return false;
+						if (!collect(child, returned, aliases, shadowed, bound)) {
+							return false;
+						}
 					}
 					return true;
 				};
-				/** @type {Map<string, { returned: number[], aliases: Set<string>, shadowed: Set<string> }>} */
+				/** @type {Map<string, { returned: number[], aliases: Set<string>, shadowed: Set<string>, bound: Map<string, number> }>} */
 				const candidates = new Map();
+				// Each function returning something owned, which alone may lend a parameter or field.
+				/** @type {Set<string>} */
+				const ownedReturners = new Set();
 				for (const [name, fn] of functions) {
 					const body = site.field(0, Field.body, fn);
 					/** @type {number[]} */
@@ -3038,27 +3065,43 @@ const compile = async (
 					const aliases = new Set();
 					/** @type {Set<string>} */
 					const shadowed = new Set();
+					const written = facts.signatures.get(name);
+					// Only what is owned is lent back; a number is returned as it is.
+					const returnsOwned =
+						written !== undefined &&
+						written.returns !== null &&
+						isOwned(optionalBase(written.returns) || written.returns);
+					if (returnsOwned) ownedReturners.add(name);
 					for (let i = 0; i < site.fieldCount(Field.params, fn); i++) {
 						const parameter = site.field(i, Field.params, fn);
-						if (site.type(parameter) === NodeType.Identifier) {
+						if (site.type(parameter) !== NodeType.Identifier) continue;
+						// A `@borrowMut` parameter is lent back as Rust's `&'a mut T` is, unchecked.
+						if (returnsOwned && written.modes[i] === "borrowMut") {
+							aliases.add(site.name(parameter));
+						} else {
 							shadowed.add(site.name(parameter));
 						}
 					}
+					/** @type {Map<string, number>} */
+					const bound = new Map();
 					if (
 						(returned.length > 0 ||
-							collect(body, returned, aliases, shadowed)) &&
+							collect(body, returned, aliases, shadowed, bound)) &&
 						returned.length > 0
 					) {
-						candidates.set(name, { returned, aliases, shadowed });
+						candidates.set(name, { returned, aliases, shadowed, bound });
 					}
 				}
 				/**
 				 * @param {number} node a returned value
 				 * @param {Set<string>} aliases the function's names for statics
 				 * @param {Set<string>} shadowed the function's other names
+				 * @param {string} name the function's name, `Class.method` for a method
+				 * @param {Map<string, number>} bound each `const x = f()` it declares, with its call
 				 * @returns {boolean} whether it is a static, a static's field, or what a function found returns
 				 */
-				const isStaticField = (node, aliases, shadowed) => {
+				const isStaticField = (node, aliases, shadowed, name, bound) => {
+					const dot = name.indexOf(".");
 					// `null` is Rust's `None` of an `Option<&'static mut T>`.
 					if (
 						site.type(node) === NodeType.Literal &&
@@ -3068,18 +3111,35 @@ const compile = async (
 					}
 					// The static itself, `return S`, owned by the module.
 					if (site.type(node) === NodeType.Identifier) {
-						const name = site.name(node);
-						const type = globals.get(name);
+						const call = bound.get(site.name(node));
+						if (call !== undefined) {
+							return isStaticField(call, aliases, shadowed, name, bound);
+						}
+						const named = site.name(node);
+						if (named === "undefined" && !shadowed.has(named)) return true;
+						const type = globals.get(named);
 						return (
-							!shadowed.has(name) &&
-							(aliases.has(name) || (type !== undefined && isOwned(type)))
+							!shadowed.has(named) &&
+							(aliases.has(named) || (type !== undefined && isOwned(type)))
 						);
 					}
 					if (site.type(node) === NodeType.CallExpression) {
 						const callee = site.field(0, Field.callee, node);
+						if (site.type(callee) === NodeType.Identifier) {
+							return found.has(site.name(callee));
+						}
+						// `this.method()` of a method lending its own field.
 						return (
-							site.type(callee) === NodeType.Identifier &&
-							found.has(site.name(callee))
+							dot > 0 &&
+							site.type(callee) === NodeType.MemberExpression &&
+							!site.flag(Flag.computed, callee) &&
+							site.type(site.field(0, Field.object, callee)) ===
+								NodeType.ThisExpression &&
+							found.has(
+								`${name.slice(0, dot)}.${site.name(
+									site.field(0, Field.property, callee)
+								)}`
+							)
 						);
 					}
 					if (
@@ -3095,6 +3155,10 @@ const compile = async (
 					) {
 						root = site.field(0, Field.object, root);
 					}
+					// A method's own field, `this.place`, lent as Rust's `&mut self.place`.
+					if (site.type(root) === NodeType.ThisExpression) {
+						return dot > 0 && ownedReturners.has(name);
+					}
 					return (
 						site.type(root) === NodeType.Identifier &&
 						(aliases.has(site.name(root)) ||
@@ -3104,15 +3168,24 @@ const compile = async (
 				// Until nothing changes: a function returning another's call follows it.
 				for (let changed = true; changed;) {
 					changed = false;
-					for (const [name, { returned, aliases, shadowed }] of candidates) {
+					for (const [
+						name,
+						{ returned, aliases, shadowed, bound }
+					] of candidates) {
 						if (
 							!found.has(name) &&
 							returned.some(
 								(node) =>
-									site.type(node) !== NodeType.Literal ||
-									site.value(node) !== null
+									(site.type(node) !== NodeType.Literal ||
+										site.value(node) !== null) &&
+									!(
+										site.type(node) === NodeType.Identifier &&
+										site.name(node) === "undefined"
+									)
 							) &&
-							returned.every((node) => isStaticField(node, aliases, shadowed))
+							returned.every((node) =>
+								isStaticField(node, aliases, shadowed, name, bound)
+							)
 						) {
 							found.add(name);
 							changed = true;
@@ -3248,16 +3321,35 @@ const compile = async (
 					parameterTypes.push(wasmType(type, binaryen));
 				}
 				const staticReturners = staticReturnersOf(site, functions);
+				lendersByFile.set(filename, staticReturners);
 				const lendsStatic = staticReturners.has(name);
 				/**
 				 * @param {number} node an expression
 				 * @returns {boolean} whether it calls a function lending a static's field back
 				 */
-				const isStaticCall = (node) =>
-					site.type(node) === NodeType.CallExpression &&
-					site.type(site.field(0, Field.callee, node)) ===
-						NodeType.Identifier &&
-					staticReturners.has(site.name(site.field(0, Field.callee, node)));
+				const isStaticCall = (node) => {
+					if (site.type(node) !== NodeType.CallExpression) return false;
+					const callee = site.field(0, Field.callee, node);
+					if (site.type(callee) === NodeType.Identifier) {
+						if (staticReturners.has(site.name(callee))) return true;
+						// Another file's function lends as it does there.
+						const origin = facts.origins.get(site.name(callee));
+						if (origin === undefined) return false;
+						const theirs = lendersByFile.get(origin.filename);
+						return theirs !== undefined && theirs.has(origin.name);
+					}
+					// `this.method()` lending its own field.
+					return (
+						thisType !== null &&
+						site.type(callee) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, callee) &&
+						site.type(site.field(0, Field.object, callee)) ===
+							NodeType.ThisExpression &&
+						staticReturners.has(
+							`${thisType}.${site.name(site.field(0, Field.property, callee))}`
+						)
+					);
+				};
 				const returns = signature.returns;
 				if (returns === null) {
 					throw new Refusal(
@@ -5769,6 +5861,23 @@ const compile = async (
 									module.local.get(next, binaryen.i32)
 								)
 							]),
+							type: "void"
+						};
+					}
+					// A borrow given what a call lends back borrows that instead, as a
+					// Rust reborrow does, unchecked as the call's lending is.
+					if (
+						isOwned(type) &&
+						operator === "=" &&
+						written.global === null &&
+						(written.mode === "borrow" || written.mode === "borrowMut") &&
+						isStaticCall(right)
+					) {
+						return {
+							expression: module.local.set(
+								written.index,
+								staticValue(right, type)
+							),
 							type: "void"
 						};
 					}
@@ -12428,7 +12537,8 @@ const compile = async (
 						!lendsField &&
 						argument !== 0 &&
 						isOwned(returns) &&
-						site.type(argument) === NodeType.Identifier
+						site.type(argument) === NodeType.Identifier &&
+						!isUndefined(argument)
 							? lookup(site.name(argument), argument)
 							: null;
 					if (moved !== null && !moved.owned) {
