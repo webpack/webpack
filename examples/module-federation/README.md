@@ -725,7 +725,7 @@ module.exports = new Promise((resolve, reject) => {
 /******/ 		}
 /******/ 		var versionLt = (a, b) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			var e=parseVersion(a),r=parseVersion(b),t=0;for(;;){if(t>=e.length)return t<r.length&&(typeof r[t])[0]!="u";var u=e[t],p=(typeof u)[0];if(t>=r.length)return p=="u";var i=r[t],s=(typeof i)[0];if(p==s){if(p!="o"&&p!="u"&&u!=i)return u<i;t++}else return p=="o"&&s=="n"?!0:s=="s"||p=="u"}
+/******/ 			for(var e=parseVersion(a),r=parseVersion(b),t=0;;){if(t>=e.length)return t<r.length&&(typeof r[t])[0]!="u";var u=e[t],p=(typeof u)[0];if(t>=r.length)return p=="u";var i=r[t],s=(typeof i)[0];if(p==s){if(p!="o"&&p!="u"&&u!=i)return u<i;t++}else return p=="o"&&s=="n"?!0:s=="s"||p=="u"}
 /******/ 		}
 /******/ 		var rangeToString = (range) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
@@ -1217,7 +1217,7 @@ __webpack_require__.d(exports, {
 /******/ 		}
 /******/ 		var versionLt = (a, b) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			var e=parseVersion(a),r=parseVersion(b),t=0;for(;;){if(t>=e.length)return t<r.length&&(typeof r[t])[0]!="u";var u=e[t],p=(typeof u)[0];if(t>=r.length)return p=="u";var i=r[t],s=(typeof i)[0];if(p==s){if(p!="o"&&p!="u"&&u!=i)return u<i;t++}else return p=="o"&&s=="n"?!0:s=="s"||p=="u"}
+/******/ 			for(var e=parseVersion(a),r=parseVersion(b),t=0;;){if(t>=e.length)return t<r.length&&(typeof r[t])[0]!="u";var u=e[t],p=(typeof u)[0];if(t>=r.length)return p=="u";var i=r[t],s=(typeof i)[0];if(p==s){if(p!="o"&&p!="u"&&u!=i)return u<i;t++}else return p=="o"&&s=="n"?!0:s=="s"||p=="u"}
 /******/ 		}
 /******/ 		var rangeToString = (range) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
@@ -1733,7 +1733,7 @@ __webpack_require__.d(exports, {
 /******/ 		}
 /******/ 		var versionLt = (a, b) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
-/******/ 			var e=parseVersion(a),r=parseVersion(b),t=0;for(;;){if(t>=e.length)return t<r.length&&(typeof r[t])[0]!="u";var u=e[t],p=(typeof u)[0];if(t>=r.length)return p=="u";var i=r[t],s=(typeof i)[0];if(p==s){if(p!="o"&&p!="u"&&u!=i)return u<i;t++}else return p=="o"&&s=="n"?!0:s=="s"||p=="u"}
+/******/ 			for(var e=parseVersion(a),r=parseVersion(b),t=0;;){if(t>=e.length)return t<r.length&&(typeof r[t])[0]!="u";var u=e[t],p=(typeof u)[0];if(t>=r.length)return p=="u";var i=r[t],s=(typeof i)[0];if(p==s){if(p!="o"&&p!="u"&&u!=i)return u<i;t++}else return p=="o"&&s=="n"?!0:s=="s"||p=="u"}
 /******/ 		}
 /******/ 		var rangeToString = (range) => {
 /******/ 			// see webpack/lib/sharing/semver.js for original code
@@ -2136,7 +2136,7 @@ app:
   app (webpack X.X.X) compiled successfully
 
 mfe-b:
-  asset vendors-node_modules_date-fns_index_js.js 70.2 KiB [emitted] [minimized] (id hint: vendors)
+  asset vendors-node_modules_date-fns_index_js.js 70.1 KiB [emitted] [minimized] (id hint: vendors)
   asset node_modules_react_index_js.js 7.84 KiB [emitted] [minimized] 1 related asset
   asset mfeBBB.js 6.33 KiB [emitted] [minimized] (name: mfeBBB)
   asset src-b_Component_js.js 712 bytes [emitted] [minimized] 1 related asset
@@ -2163,7 +2163,7 @@ mfe-b:
   mfe-b (webpack X.X.X) compiled successfully
 
 mfe-c:
-  asset vendors-node_modules_date-fns_index_js.js 70.2 KiB [emitted] [minimized] (id hint: vendors)
+  asset vendors-node_modules_date-fns_index_js.js 70.1 KiB [emitted] [minimized] (id hint: vendors)
   asset mfeCCC.js 6.98 KiB [emitted] [minimized] (name: mfeCCC)
   asset node_modules_lodash_random_js.js 3.1 KiB [emitted] [minimized]
   asset src-c_LazyComponent_js.js 763 bytes [emitted] [minimized] 1 related asset

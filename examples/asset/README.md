@@ -302,7 +302,7 @@ module.exports = __webpack_require__.tb("PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmc
 /******/ 	
 /******/ 	/* webpack/runtime/jsonp chunk loading */
 /******/ 	(() => {
-/******/ 		__webpack_require__.b = (typeof document !== 'undefined' && typeof document.baseURI === 'string' && document.baseURI) || location.href;
+/******/ 		__webpack_require__.b = (typeof document !== 'undefined' && typeof document.baseURI === 'string' && document.baseURI) || self.location.href;
 /******/ 		
 /******/ 		// no installed chunks
 /******/ 		
