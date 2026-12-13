@@ -450,26 +450,12 @@ const optionalBase = (type) =>
 	type === null
 		? null
 		: type.endsWith(" | null | undefined")
-			? unparenthesized(type.slice(0, -19))
+			? withoutParentheses(type.slice(0, -19))
 			: type.endsWith(" | undefined")
-				? unparenthesized(type.slice(0, -12))
+				? withoutParentheses(type.slice(0, -12))
 				: type.endsWith(" | null")
-					? unparenthesized(type.slice(0, -7))
+					? withoutParentheses(type.slice(0, -7))
 					: null;
-
-/**
- * @param {string} type a type
- * @returns {string} it without the parentheses a function type takes in a union
- */
-const unparenthesized = (type) => {
-	if (!type.startsWith("(") || !type.endsWith(")")) return type;
-	let depth = 0;
-	for (let i = 0; i < type.length - 1; i++) {
-		if (type[i] === "(") depth++;
-		else if (type[i] === ")" && --depth === 0) return type;
-	}
-	return type.slice(1, -1);
-};
 
 // What `exec` gives, owned: a match's text and its captures.
 const MATCH = "RegExpExecArray";
@@ -764,6 +750,45 @@ const wrapped = (type) => {
 };
 
 /**
+ * @param {string} type a type
+ * @returns {string} it without the parentheses around it, as a function type takes in a union
+ */
+const withoutParentheses = (type) => (wrapped(type) ? type.slice(1, -1) : type);
+
+/**
+ * @param {string} type a type
+ * @returns {string[]} its members, split at the `|`s outside brackets
+ */
+const unionMembers = (type) => {
+	/** @type {string[]} */
+	const parts = [];
+	let depth = 0;
+	let from = 0;
+	for (let i = 0; i < type.length; i++) {
+		const character = type[i];
+		if (character === '"' || character === "'") {
+			// A string literal's brackets are its text.
+			const close = type.indexOf(character, i + 1);
+			if (close !== -1) i = close;
+		} else if ("<[({".includes(character)) {
+			depth++;
+		} else if (
+			(character === ">" && type[i - 1] !== "=") ||
+			character === "]" ||
+			character === ")" ||
+			character === "}"
+		) {
+			depth--;
+		} else if (character === "|" && depth === 0) {
+			parts.push(type.slice(from, i).trim());
+			from = i + 1;
+		}
+	}
+	parts.push(type.slice(from).trim());
+	return parts;
+};
+
+/**
  * @param {string} inner what is between an object type's braces
  * @returns {string[]} its members, split at the commas and semicolons outside brackets
  */
@@ -1023,7 +1048,8 @@ const emptyFacts = () => ({
 	origins: new Map(),
 	specializations: new Map(),
 	calls: new Map(),
-	aliases: new Map()
+	aliases: new Map(),
+	shared: new Set()
 });
 
 /**
@@ -1093,8 +1119,9 @@ const moduleFactsOf = (filename) => {
  * @property {Map<string, string | null>} constants each top-level constant's type by name, an enum member's as `Enum.member`
  * @property {Map<string, { filename: string, name: string }>} origins each name another file declares, with that file and the name it has there
  * @property {Map<string, Specialization[]>} specializations each function written with `@overload`s, its copies, by name
- * @property {Map<string, string>} calls each call of such a function, by its `start:end` range, with the copy it calls
+ * @property {Map<string, string>} calls each call of such a function, by its `start:end` range, after `name#k@` in a copy, with the copy it calls
  * @property {Map<string, string>} aliases each top-level `const a = f` naming a function, with the function
+ * @property {Set<string>} shared each class marked `@shared`, whose instances are counted as Rust's `Rc<T>`
  */
 
 /**
@@ -1478,6 +1505,14 @@ const checkNumbers = (code, filename, facts) => {
 				if (parent !== 0 && site.type(parent) === NodeType.Identifier) {
 					parents.set(site.name(id), site.name(parent));
 				}
+				if (
+					facts &&
+					/(?:^|[\s*])@shared\b/.test(
+						docBefore(code, comments, site.start(site.node))
+					)
+				) {
+					facts.shared.add(site.name(id));
+				}
 			}
 		})
 		.process(code, { sourceType: "script" });
@@ -1662,6 +1697,20 @@ const checkNumbers = (code, filename, facts) => {
 		if (trimmed.startsWith("readonly ")) return typeIn(trimmed.slice(9));
 		// `(T)`: the type in parentheses, as `(string | undefined)[]` writes one.
 		if (wrapped(trimmed)) return typeIn(trimmed.slice(1, -1));
+		// `A | B` of names for one type, as the CSS parser's node kinds name a `number`.
+		const members = unionMembers(trimmed);
+		if (
+			members.length > 1 &&
+			members.every((member) => member !== "undefined" && member !== "null")
+		) {
+			const first = typeIn(members[0]);
+			if (
+				first !== null &&
+				members.every((member, i) => i === 0 || typeIn(member) === first)
+			) {
+				return first;
+			}
+		}
 		// `NonNullable<T>`: `T` without its `undefined` or `null`.
 		const nonNull = /^NonNullable<(.+)>$/.exec(trimmed);
 		if (nonNull !== null) {
@@ -1957,13 +2006,20 @@ const checkNumbers = (code, filename, facts) => {
 					: "";
 			names.push(name);
 			const declared = name ? writtenParameterType(doc, name) : null;
-			// A number `{T=}` with no default is a `T` a call may leave out: `T | undefined`.
+			// A number or function `{T=}` with no default, or `= undefined`, is a `T` a
+			// call may leave out: `T | undefined`.
+			const leftOut =
+				site.type(written) !== NodeType.AssignmentPattern ||
+				(site.type(site.field(0, Field.right, written)) ===
+					NodeType.Identifier &&
+					site.name(site.field(0, Field.right, written)) === "undefined");
 			const type =
 				declared === null
 					? null
 					: declared.endsWith("=") &&
-						  site.type(written) !== NodeType.AssignmentPattern &&
+						  leftOut &&
 						  (NUMBER_TYPE_NAMES.test(declared.slice(0, -1)) ||
+								NUMBER_TYPE_NAMES.test(typeIn(declared.slice(0, -1)) || "") ||
 								functionType(declared.slice(0, -1)) !== null)
 						? `(${declared.slice(0, -1)}) | undefined`
 						: declared.replace(/[=]$/, "");
@@ -3547,7 +3603,13 @@ const checkNumbers = (code, filename, facts) => {
 						);
 						return UNKNOWN;
 					}
-					if (facts) facts.calls.set(rangeKey(site, node), chosen.name);
+					// Keyed by the copy it is in too: each copy of the caller may choose its own.
+					if (facts) {
+						facts.calls.set(
+							`${copy === undefined ? "" : `${copy.name}@`}${rangeKey(site, node)}`,
+							chosen.name
+						);
+					}
 					const copied = /** @type {Signature} */ (signatures.get(chosen.name));
 					for (const [i, place] of chosen.positions.entries()) {
 						if (place >= args.length) break;

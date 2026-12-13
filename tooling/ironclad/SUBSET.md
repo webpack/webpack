@@ -29,8 +29,10 @@ property's type, and `NonNullable<T>` is `T` without its `undefined`.
 `(T | undefined)[]`, and `Array.from({ length: n }, () => value)` is Rust's
 `vec![value; n]`. V8's `Error.stackTraceLimit` reads and writes a number:
 compiled errors capture no stack, as Rust's do not. A class field no code can
-read, as it has no type, drops a write of a name, a literal or an empty `[]`
-or `{}`, cast or not.
+read, as it has no type, drops a write that costs nothing but memory, into it
+or an item of it: a name, a literal, an empty `[]`, `new Map()`, `Set` or
+`WeakMap`, an object of such values, cast or not, or
+`Array.from({ length: n }, () => …)` of one. Its `clear()` does nothing.
 
 An object type, `{ a: T, b?: U }` written in place or named by a `@typedef`,
 is a record: a class of those fields, one for each shape, as a Rust `struct`;
@@ -161,6 +163,13 @@ literal of such constants is an enum: `Quote.Double` reads as a constant, in
 expressions and `case` tests alike, and a top-level `const` holding one is
 that constant too. A `const` holding an arrow function or a
 function expression is a function.
+
+A class marked `@shared` is Rust's `Rc<RefCell<T>>`, as the CSS parser's
+`LocConverter` is: its instance counts its holders in its first word.
+Passing, storing or binding one copies it, one holder more, and each holder's
+drop lets go of one; the last frees it. Its fields are written through any
+holder, unchecked. A shared class neither extends nor is extended, and has no
+`@drop` method.
 
 A top-level `const` holding `new Class(…)` is an instance the module owns,
 built when the program starts, as Rust's `static`: functions borrow it and
@@ -613,7 +622,8 @@ it whole. A `@mut` static stays one in a file that requires it by another name.
 A function returning something owned lends back, the same way and as unchecked,
 a `@borrowMut` parameter it returns, `Option<&'a mut T>` in Rust; a method
 lends a field of `this` so; and a binding holding such a call's result, or a
-call of such a function in another file, lends what the call does. A borrow
+call of such a function in another file, lends what the call does, and so does
+`holder.method()` where the holder's class says its method lends. A borrow
 given what such a call lends borrows that instead, as a Rust reborrow does. An
 owned optional returns `undefined` as it returns `null`. A map's `get` of a number, a string or a boolean gives `undefined` for a
 missing key, as Rust's `get` gives `None`. `c ? f() : b`, where `f` may give
@@ -646,12 +656,17 @@ requiring such a function calls its copies as the file declaring it does, by
 any name the file declaring it gives it. In a copy, a function parameter
 written `{F=}` is Rust's `Option<Box<dyn Fn>>`, a host object written `{H=}`
 with `= {}` an empty one where left out, and a host's function fits where a
-copy takes a function.
+copy takes a function. Each copy of a caller calls the copy its own
+arguments fit.
 `const g = f` names a function `f` by another name, and so does
 `const g = makeCacheable(f)`, which calls `f` when given no object to cache
 on. A module-level `"x".charCodeAt(0)` is an `i32` constant, and a number
-parameter written `{T=}` with no default is a `T | undefined` a call may
-leave out. An owner given a new value
+or function parameter written `{T=}` with no default, or `= undefined`, is a
+`T | undefined` a call may leave out; a `{F=}` one is called once tested,
+`if (f) f(x)`, and takes a function's name, `sink = f` included. An owned
+parameter's default, `p = new C(…)`, is made in the callee where a call,
+`new` and `super(…)` among them, leaves it out. A union of names for one
+type, `A | B` of two aliases of `number`, is that type. An owner given a new value
 drops its old one, as Rust's assignment does, and `let x;` of a `T | undefined`
 owned is Rust's `let mut x: Option<T> = None`. A string's `text[i]` is its
 character, `undefined` past either end. `Boolean(x)` is whether JavaScript reads `x` as

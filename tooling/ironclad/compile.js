@@ -1490,6 +1490,7 @@ const compile = async (
 				}
 				programClasses.set(className, fields);
 				classPrefixes.set(className, prefix);
+				if (facts.shared.has(className)) programShared.add(className);
 				const parent = facts.parents.get(className);
 				if (parent !== undefined) programParents.set(className, parent);
 			}
@@ -1529,6 +1530,10 @@ const compile = async (
 		// Each class's `@drop` method, by class name.
 		/** @type {Map<string, string>} */
 		const dropMethods = new Map();
+		// Each `@shared` class, whose instances count their holders as Rust's `Rc<T>`:
+		// the count is the instance's first word, and the last release frees it.
+		/** @type {Set<string>} */
+		const programShared = new Set();
 		// Each field, `Class.field`, its constructor sets to a static: Rust's `&'static`.
 		/** @type {Set<string>} */
 		const staticFields = new Set();
@@ -1559,7 +1564,13 @@ const compile = async (
 				}
 			}
 			for (const [className, fields] of programClasses) {
-				let size = classIds.has(className) ? 4 : 0;
+				if (programShared.has(className) && classIds.has(className)) {
+					throw new Error(
+						`the class \`${className}\` is \`@shared\` and extends or is extended: a shared class stands alone yet`
+					);
+				}
+				let size =
+					classIds.has(className) || programShared.has(className) ? 4 : 0;
 				/** @type {Map<string, { offset: number, type: string | null }>} */
 				const placed = new Map();
 				for (const [field, type] of fields) {
@@ -1573,6 +1584,11 @@ const compile = async (
 			for (const [name, signature] of programMethods) {
 				const dot = name.indexOf(".");
 				if (signature.drops) {
+					if (programShared.has(name.slice(0, dot))) {
+						throw new Error(
+							`the class \`${name.slice(0, dot)}\` is \`@shared\` and has a \`@drop\` method: its last holder frees it`
+						);
+					}
 					dropMethods.set(name.slice(0, dot), name.slice(dot + 1));
 				}
 			}
@@ -1777,6 +1793,13 @@ const compile = async (
 			 */
 			const isText = (type) =>
 				type === "string" || (type !== null && optionalBase(type) === "string");
+
+			/**
+			 * @param {string | null} type a type
+			 * @returns {boolean} whether it is a `@shared` class, or `T | null` of one: counted holders
+			 */
+			const isShared = (type) =>
+				type !== null && programShared.has(optionalBase(type) || type);
 
 			/**
 			 * @param {string} className a class
@@ -2588,15 +2611,38 @@ const compile = async (
 					module.call(`${HEAP_PREFIX}release`, [instance()], binaryen.none)
 				);
 				const family = classIds.has(className);
+				const shared = programShared.has(className);
+				const free = `${classPrefix(className)}ironclad.free.${className}`;
 				module.addFunction(
-					family
-						? `${classPrefix(className)}ironclad.free.${className}`
-						: glueOf(className),
+					family || shared ? free : glueOf(className),
 					binaryen.i32,
 					binaryen.none,
 					[],
 					module.block(null, code)
 				);
+				if (shared) {
+					// The glue of a `@shared` instance lets go of one holder; the last frees it.
+					const count = () => module.i32.load(0, 4, instance());
+					module.addFunction(
+						glueOf(className),
+						binaryen.i32,
+						binaryen.none,
+						[],
+						module.block(null, [
+							module.if(module.i32.eqz(instance()), module.return()),
+							module.if(
+								module.i32.gt_s(count(), module.i32.const(1)),
+								module.i32.store(
+									0,
+									4,
+									instance(),
+									module.i32.sub(count(), module.i32.const(1))
+								),
+								module.call(free, [instance()], binaryen.none)
+							)
+						])
+					);
+				}
 				if (!family) return;
 				// The glue of a class in a family frees by what the instance is, as a vtable's drop does.
 				const id = () => module.i32.load(0, 4, instance());
@@ -3352,17 +3398,37 @@ const compile = async (
 						const theirs = lendersByFile.get(origin.filename);
 						return theirs !== undefined && theirs.has(origin.name);
 					}
+					if (
+						site.type(callee) !== NodeType.MemberExpression ||
+						site.flag(Flag.computed, callee)
+					) {
+						return false;
+					}
+					const object = site.field(0, Field.object, callee);
+					const method = site.name(site.field(0, Field.property, callee));
 					// `this.method()` lending its own field.
-					return (
-						thisType !== null &&
-						site.type(callee) === NodeType.MemberExpression &&
-						!site.flag(Flag.computed, callee) &&
-						site.type(site.field(0, Field.object, callee)) ===
-							NodeType.ThisExpression &&
-						staticReturners.has(
-							`${thisType}.${site.name(site.field(0, Field.property, callee))}`
-						)
-					);
+					if (site.type(object) === NodeType.ThisExpression) {
+						return (
+							thisType !== null && staticReturners.has(`${thisType}.${method}`)
+						);
+					}
+					// `holder.method()` lending a field of its receiver, where its class says.
+					const holder = facts.types.get(rangeKey(site, object));
+					for (
+						let owner = holder ? unwrapped(holder) : undefined;
+						owner !== undefined && owner !== null;
+						owner = programParents.get(owner)
+					) {
+						const origin = facts.origins.get(owner);
+						const theirs =
+							origin === undefined
+								? staticReturners
+								: lendersByFile.get(origin.filename);
+						if (theirs !== undefined && theirs.has(`${owner}.${method}`)) {
+							return true;
+						}
+					}
+					return false;
 				};
 				const returns = signature.returns;
 				if (returns === null) {
@@ -4540,6 +4606,16 @@ const compile = async (
 				const valueAs = (node, type) => {
 					const hosted = hostFunctionValue(node, type);
 					if (hosted !== null) return hosted;
+					// A function's name, or a closure's, where a function value goes.
+					if (
+						functionOf(unwrapped(type)) !== null &&
+						site.type(node) === NodeType.Identifier &&
+						(lookupLocal(site.name(node))
+							? lookup(site.name(node), node).closure !== undefined
+							: functions.has(site.name(node)))
+					) {
+						return lowerFunctionValue(node);
+					}
 					const lowered = lower(node, type);
 					// A new string only read here is released when its statement ends.
 					if (lowered.fresh) {
@@ -5718,21 +5794,17 @@ const compile = async (
 						};
 					}
 					// No code reads a left-out field, so a write of a value that costs
-					// nothing to read, `undefined`, a literal, a name or an empty `[]` or
-					// `{}` however cast, is dropped.
-					let dropped = right;
-					while (site.type(dropped) === NodeType.ParenthesizedExpression) {
-						dropped = site.field(0, Field.expression, dropped);
-					}
+					// nothing to make is dropped, into the field or an item of it.
+					const item =
+						site.type(left) === NodeType.MemberExpression &&
+						site.flag(Flag.computed, left) &&
+						readsOnly(site.field(0, Field.property, left))
+							? site.field(0, Field.object, left)
+							: left;
 					if (
 						operator === "=" &&
-						leftOutField(left) !== null &&
-						(site.type(dropped) === NodeType.Identifier ||
-							site.type(dropped) === NodeType.Literal ||
-							(site.type(dropped) === NodeType.ArrayExpression &&
-								site.fieldCount(Field.elements, dropped) === 0) ||
-							(site.type(dropped) === NodeType.ObjectExpression &&
-								site.fieldCount(Field.properties, dropped) === 0))
+						leftOutField(item) !== null &&
+						costsNothing(right)
 					) {
 						return { expression: module.nop(), type: "void" };
 					}
@@ -6422,6 +6494,16 @@ const compile = async (
 					for (let i = 0; i < count; i++) {
 						args.push(site.field(i, Field.arguments, node));
 					}
+					// No code reads a left-out field, so emptying one does nothing.
+					if (
+						count === 0 &&
+						site.type(callee) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, callee) &&
+						site.name(site.field(0, Field.property, callee)) === "clear" &&
+						leftOutField(site.field(0, Field.object, callee)) !== null
+					) {
+						return { expression: module.nop(), type: "void" };
+					}
 					if (site.type(callee) === NodeType.Super) {
 						// `super(…)`: the base's constructor runs on this instance.
 						const parent = /** @type {string} */ (
@@ -6439,12 +6521,15 @@ const compile = async (
 								methodName(constructorName),
 								[
 									module.local.get(0, binaryen.i32),
-									...args.map((arg, i) =>
-										valueAs(
-											arg,
-											/** @type {string} */ (constructor.parameters[i])
-										)
-									)
+									// One it leaves out is passed as a call leaving it out passes it.
+									...(args.length < constructor.parameters.length
+										? argumentsOf(args, constructor, [])
+										: args.map((arg, i) =>
+												valueAs(
+													arg,
+													/** @type {string} */ (constructor.parameters[i])
+												)
+											))
 								],
 								binaryen.none
 							),
@@ -6510,7 +6595,9 @@ const compile = async (
 							? namespaced.slice(7)
 							: null;
 					// An `@overload` copy the checker chose: its constants are not passed.
-					const chosen = facts.calls.get(rangeKey(site, node));
+					const chosen = facts.calls.get(
+						`${copy === undefined ? "" : `${copy.name}@`}${rangeKey(site, node)}`
+					);
 					if (chosen !== undefined) {
 						const copy = /** @type {Specialization} */ (copyNamed(chosen));
 						const copied = /** @type {Signature} */ (
@@ -6560,6 +6647,31 @@ const compile = async (
 						}
 						if (named !== null && functionOf(named.type) !== null) {
 							return lowerValueCall(named, args, node);
+						}
+						// `(F) | undefined`, tested first: absent, it stops the program, as JavaScript throws.
+						if (named !== null && functionOf(unwrapped(named.type)) !== null) {
+							const read = () => module.local.get(named.index, binaryen.i64);
+							const call = callValue(
+								named.name,
+								/** @type {string} */ (unwrapped(named.type)),
+								read,
+								args,
+								node
+							);
+							return {
+								...call,
+								expression: module.block(
+									null,
+									[
+										module.if(
+											module.i64.eq(read(), module.i64.const(ABSENT_FUNCTION)),
+											module.unreachable()
+										),
+										call.expression
+									],
+									wasmType(call.type, binaryen)
+								)
+							};
 						}
 						const intrinsic = intrinsics.get(name);
 						if (intrinsic !== undefined && !lookupLocal(name)) {
@@ -8537,6 +8649,128 @@ const compile = async (
 				};
 
 				/**
+				 * @param {number} node an expression
+				 * @returns {boolean} whether it only reads: names, literals, fields and items of them, and operators over those
+				 */
+				const readsOnly = (node) => {
+					switch (site.type(node)) {
+						case NodeType.Identifier:
+						case NodeType.Literal:
+						case NodeType.ThisExpression:
+							return true;
+						case NodeType.ParenthesizedExpression:
+							return readsOnly(site.field(0, Field.expression, node));
+						case NodeType.MemberExpression:
+							return (
+								readsOnly(site.field(0, Field.object, node)) &&
+								(!site.flag(Flag.computed, node) ||
+									readsOnly(site.field(0, Field.property, node)))
+							);
+						case NodeType.BinaryExpression:
+							return (
+								readsOnly(site.field(0, Field.left, node)) &&
+								readsOnly(site.field(0, Field.right, node))
+							);
+						default:
+							return false;
+					}
+				};
+
+				/**
+				 * @param {number} node an expression
+				 * @returns {boolean} whether making its value costs nothing but memory: `undefined`, a literal, a name, an empty `[]`, an empty `new Map()`, `Set` or `WeakMap`, an object of such values however cast, or `Array.from({ length: n }, () => …)` of one
+				 */
+				const costsNothing = (node) => {
+					while (site.type(node) === NodeType.ParenthesizedExpression) {
+						node = site.field(0, Field.expression, node);
+					}
+					switch (site.type(node)) {
+						case NodeType.Identifier:
+						case NodeType.Literal:
+							return true;
+						case NodeType.NewExpression: {
+							// An empty `new Map()`, `new Set()` or `new WeakMap()`.
+							const made = site.field(0, Field.callee, node);
+							return (
+								site.fieldCount(Field.arguments, node) === 0 &&
+								site.type(made) === NodeType.Identifier &&
+								(site.name(made) === "Map" ||
+									site.name(made) === "Set" ||
+									site.name(made) === "WeakMap")
+							);
+						}
+						case NodeType.ArrayExpression:
+							return site.fieldCount(Field.elements, node) === 0;
+						case NodeType.ObjectExpression: {
+							// Or of properties each costing nothing, `{ writer: undefined }`.
+							const count = site.fieldCount(Field.properties, node);
+							for (let i = 0; i < count; i++) {
+								const property = site.field(i, Field.properties, node);
+								if (
+									site.type(property) !== NodeType.Property ||
+									site.flag(Flag.computed, property) ||
+									!costsNothing(site.field(0, Field.value, property))
+								) {
+									return false;
+								}
+							}
+							return true;
+						}
+						case NodeType.CallExpression: {
+							const callee = site.field(0, Field.callee, node);
+							const made = site.field(1, Field.arguments, node);
+							return (
+								site.type(callee) === NodeType.MemberExpression &&
+								!site.flag(Flag.computed, callee) &&
+								site.type(site.field(0, Field.object, callee)) ===
+									NodeType.Identifier &&
+								site.name(site.field(0, Field.object, callee)) === "Array" &&
+								site.name(site.field(0, Field.property, callee)) === "from" &&
+								site.fieldCount(Field.arguments, node) === 2 &&
+								site.type(site.field(0, Field.arguments, node)) ===
+									NodeType.ObjectExpression &&
+								site.type(made) === NodeType.ArrowFunctionExpression &&
+								site.fieldCount(Field.params, made) === 0 &&
+								site.flag(Flag.expression, made) &&
+								costsNothing(site.field(0, Field.body, made))
+							);
+						}
+						default:
+							return false;
+					}
+				};
+
+				/**
+				 * A `@shared` instance read where it is held, one more holder counted.
+				 * @param {number} node a name or a field holding one, perhaps `null`
+				 * @returns {ExpressionRef} the instance, held once more
+				 */
+				const sharedCopy = (node) => {
+					const held = addLocal(binaryen.i32);
+					const get = () => module.local.get(held, binaryen.i32);
+					return module.block(
+						null,
+						[
+							module.local.set(held, lower(node).expression),
+							module.if(
+								get(),
+								module.i32.store(
+									0,
+									4,
+									get(),
+									module.i32.add(
+										module.i32.load(0, 4, get()),
+										module.i32.const(1)
+									)
+								)
+							),
+							get()
+						],
+						binaryen.i32
+					);
+				};
+
+				/**
 				 * Moves an owned value out of where it is: a binding, set to `0` as
 				 * Rust's drop flag, so its scope's end releases nothing; or a new value.
 				 * @param {number} node what moves
@@ -8546,6 +8780,8 @@ const compile = async (
 				const moveValue = (node, lent) => {
 					const binding = bindingOf(node);
 					if (binding === null) return ownedValue(node, typeAt(node));
+					// A `@shared` instance is copied, one more holder, as Rust's `Rc::clone`.
+					if (isShared(typeAt(node))) return sharedCopy(node);
 					const empty =
 						binding.global === null ? undefined : emptyArrays.get(binding.name);
 					if (empty !== undefined) {
@@ -8743,6 +8979,23 @@ const compile = async (
 				};
 
 				/**
+				 * What a call passes for a parameter it leaves out: a default written as
+				 * a literal, else `undefined`, which a pointer holds as `0`.
+				 * @param {Signature} called what it calls
+				 * @param {number} i the parameter's place
+				 * @returns {ExpressionRef} the value passed
+				 */
+				const leftOutArgument = (called, i) => {
+					const type = /** @type {string} */ (called.parameters[i]);
+					const given =
+						called.defaults === undefined ? undefined : called.defaults[i];
+					if (given !== undefined) return constant(type, Number(given));
+					return optionalBase(type) !== null && !isOwned(type)
+						? absentValue(type)
+						: module.i32.const(0);
+				};
+
+				/**
 				 * @param {number[]} args a call's arguments
 				 * @param {Signature} called what it calls
 				 * @param {{ index: number, name: string, kind: string }[]} lent what the call borrows already, its receiver's borrow
@@ -8755,18 +9008,7 @@ const compile = async (
 						if (called.rest === true && i === called.parameters.length - 1) {
 							return restArray(args.slice(i), type);
 						}
-						// A default written as a literal is passed; an optional parameter
-						// left out is `undefined`, which a pointer holds as `0`.
-						const given =
-							called.defaults === undefined ? undefined : called.defaults[i];
-						if (i >= args.length && given !== undefined) {
-							return constant(type, Number(given));
-						}
-						if (i >= args.length) {
-							return optionalBase(type) !== null && !isOwned(type)
-								? absentValue(type)
-								: module.i32.const(0);
-						}
+						if (i >= args.length) return leftOutArgument(called, i);
 						const arg = args[i];
 						const mode = called.modes[i];
 						if (functionOf(type) !== null) return lowerFunctionValue(arg);
@@ -10441,6 +10683,12 @@ const compile = async (
 					if (site.type(node) === NodeType.Identifier) {
 						return moveValue(node, []);
 					}
+					if (
+						site.type(node) === NodeType.MemberExpression &&
+						isShared(typeAt(node))
+					) {
+						return sharedCopy(node);
+					}
 					if (site.type(node) === NodeType.LogicalExpression) {
 						const left = site.field(0, Field.left, node);
 						return module.if(
@@ -10851,7 +11099,7 @@ const compile = async (
 					const count = site.fieldCount(Field.arguments, node);
 					const parameters =
 						constructor === undefined ? [] : constructor.parameters;
-					if (count !== parameters.length) throw notSupported(node);
+					if (count > parameters.length) throw notSupported(node);
 					const layout = /** @type {{ size: number }} */ (layouts.get(made));
 					const instance = addLocal(binaryen.i32);
 					const get = () => module.local.get(instance, binaryen.i32);
@@ -10875,14 +11123,13 @@ const compile = async (
 					if (constructor !== undefined) {
 						/** @type {ExpressionRef[]} */
 						const args = [get()];
+						/** @type {number[]} */
+						const given = [];
 						for (let i = 0; i < count; i++) {
-							args.push(
-								valueAs(
-									site.field(i, Field.arguments, node),
-									/** @type {string} */ (parameters[i])
-								)
-							);
+							given.push(site.field(i, Field.arguments, node));
 						}
+						// Moved, lent or copied as each parameter takes it, as any call's.
+						args.push(...argumentsOf(given, constructor, []));
 						code.push(
 							module.call(
 								methodName(/** @type {string} */ (constructorName)),
@@ -10892,11 +11139,17 @@ const compile = async (
 						);
 					}
 					const id = classIds.get(made);
-					if (id !== undefined) {
+					if (id !== undefined || programShared.has(made)) {
+						// A class's id, or a `@shared` instance's count of holders: its first.
 						code.splice(
 							3,
 							0,
-							module.i32.store(0, 4, get(), module.i32.const(id))
+							module.i32.store(
+								0,
+								4,
+								get(),
+								module.i32.const(id === undefined ? 1 : id)
+							)
 						);
 					}
 					code.push(get());
@@ -11560,6 +11813,12 @@ const compile = async (
 							const passed = /** @type {Signature} */ (
 								facts.signatures.get(valueName)
 							);
+							if (passed.parameters.includes(null) || passed.returns === null) {
+								throw new Refusal(
+									`\`${valueName}\` is left out: it needs a type for each parameter and for what it returns`,
+									site.start(node)
+								);
+							}
 							lendsOnly(passed, node);
 							return packFunction(
 								tableIndexOf(trampolineOf(valueName, passed)),
@@ -13269,6 +13528,22 @@ const compile = async (
 								module.if(
 									module.i32.eqz(module.local.get(index, binaryen.i32)),
 									module.local.set(index, module.i32.const(EMPTY_HANDLE))
+								)
+							);
+						} else if (
+							fallback !== 0 &&
+							type !== null &&
+							isOwned(type) &&
+							optionalBase(type) === null &&
+							(signature.modes[i] === "move" ||
+								signature.modes[i] === "moveMut")
+						) {
+							// `p = new C(…)`, owned: made here when a call leaves it out, the `0` it passes.
+							const index = i + shift;
+							current.code.push(
+								module.if(
+									module.i32.eqz(module.local.get(index, binaryen.i32)),
+									module.local.set(index, ownedValue(fallback, type))
 								)
 							);
 						}
