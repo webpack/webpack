@@ -70,6 +70,9 @@ optimizer. `measure-html.js` times the compiled HTML tokenizer against Node.js.
 `parseHtml` and `tokenize` running in WebAssembly, and its path `A` reading the
 tree through views over the module's memory; `html-parser-entry.js` is what it
 compiles. A trap ends that instance, and the next call gets a fresh one.
+`css-parser.js` does the same for `lib/css/syntax-parser.js`: `loadCssParser()`
+gives its exports with the `parseA*` entry points running in WebAssembly on a
+source string, from `css-parser-entry.js`.
 
 ```sh
 node tooling/ironclad/compile.js <file> -o <module.wasm>
