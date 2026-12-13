@@ -1,5 +1,6 @@
 "use strict";
 
+const fs = require("fs");
 const path = require("path");
 const { pathToFileURL } = require("url");
 const identifierUtil = require("../../lib/util/identifier");
@@ -562,5 +563,57 @@ describe("util/identifier", () => {
 				expect(identifierUtil.getAssetFile(asset)).toBe(expected);
 			});
 		}
+	});
+
+	describe("toFileReference", () => {
+		/** @type {[string | number, "url" | "path" | undefined, string | number][]} */
+		const cases = [
+			["a%41 b.js?v=%41#f", "url", "a%2541 b.js?v=%41#f"],
+			["a%41 b.js?v=%41#f", "path", "a%41 b.js"],
+			["dir/a.js#f", "path", "dir/a.js"],
+			["a%41.js?v=1", undefined, "a%41.js?v=1"],
+			[42, "url", 42]
+		];
+		for (const [filename, reference, expected] of cases) {
+			it(`should spell ${filename} for a ${reference} loader as ${expected}`, () => {
+				expect(identifierUtil.toFileReference(filename, reference)).toBe(
+					expected
+				);
+			});
+		}
+	});
+
+	describe("getFileReference", () => {
+		// Each built-in loading type is a `case` of its enabling plugin's switch, so
+		// adding a loader there without saying how it reaches a file fails here.
+		for (const plugin of [
+			"javascript/EnableChunkLoadingPlugin.js",
+			"wasm/EnableWasmLoadingPlugin.js"
+		]) {
+			const source = fs.readFileSync(
+				path.resolve(__dirname, "../../lib", plugin),
+				"utf8"
+			);
+			const types = Array.from(
+				source.matchAll(/^\s*case "([^"]+)":/gm),
+				(match) => match[1]
+			);
+			it(`should find the loading types of ${plugin}`, () => {
+				expect(types.length).toBeGreaterThan(1);
+			});
+			for (const type of types) {
+				it(`should know how ${type} from ${plugin} reaches a file`, () => {
+					expect(["url", "path"]).toContain(
+						identifierUtil.getFileReference(type)
+					);
+				});
+			}
+		}
+
+		it("should leave a custom loading type's filenames as written", () => {
+			expect(identifierUtil.getFileReference("custom")).toBeUndefined();
+			expect(identifierUtil.getFileReference("constructor")).toBeUndefined();
+			expect(identifierUtil.getFileReference(false)).toBeUndefined();
+		});
 	});
 });

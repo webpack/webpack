@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 const { fileURLToPath } = require("url");
 const vm = require("vm");
-const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
+const { toServedPath } = require("../harness/runner/RunnerHelpers");
 
 /** @import { Blob as BufferBlob } from "buffer" */
 
@@ -21,7 +21,7 @@ module.exports = (
 		} else if (/^file:/i.test(url)) {
 			return fileURLToPath(url);
 		}
-		return path.resolve(outputDirectory, `./${decodeUrlPath(url)}`);
+		return path.resolve(outputDirectory, `./${toServedPath(url)}`);
 	};
 
 	/**

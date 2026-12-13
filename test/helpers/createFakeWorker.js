@@ -84,12 +84,12 @@ Object.defineProperty(self, "location", {
 			: resource.toString()
 	)})
 });
-const urlToPath = url => {
-  if (/^file:/i.test(url)) return fileURLToPath(url);
-	if (url.startsWith("https://test.cases/path/")) url = url.slice(24);
-	try { url = decodeURIComponent(url); } catch (_err) {}
-	return path.resolve(${JSON.stringify(outputDirectory)}, \`./\${url}\`);
-};
+const { urlToPath: urlToOutputPath } = require(${JSON.stringify(
+				path.join(__dirname, "../harness/runner/RunnerHelpers.js")
+			)});
+const urlToPath = url => /^file:/i.test(url)
+	? fileURLToPath(url)
+	: urlToOutputPath(String(url), ${JSON.stringify(outputDirectory)});
 // A worker can create workers of its own, of either type; Deno needs its
 // worker patch in this thread too.
 require(${JSON.stringify(

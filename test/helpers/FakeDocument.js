@@ -2,7 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
+const { toServedPath } = require("../harness/runner/RunnerHelpers");
 
 // A minifier drops the quotes around a url where it can.
 const IMPORT_URL = /@import url\((?:"([^"]*)"|'([^']*)'|([^"')\s]+))\);/g;
@@ -685,20 +685,28 @@ class FakeSheet {
 		this._cssRules = undefined;
 	}
 
+	/**
+	 * The stylesheet file a server sends for the link's href.
+	 * @returns {string | URL} the file path, or its `file:` URL
+	 */
+	_hrefFile() {
+		const href = /** @type {string} */ (this._element.href);
+		return /file:\/\//.test(href)
+			? new URL(href)
+			: path.resolve(
+					this._basePath,
+					toServedPath(
+						href
+							.replace(/^https:\/\/test\.cases\/path\//, "")
+							.replace(/^https:\/\/example\.com\/public\/path\//, "")
+							.replace(/^https:\/\/example\.com\//, "")
+					)
+				);
+	}
+
 	get css() {
 		if (this._css) return this._css;
-		let css = fs.readFileSync(
-			path.resolve(
-				this._basePath,
-				decodeUrlPath(
-					/** @type {string} */ (this._element.href)
-						.replace(/^https:\/\/test\.cases\/path\//, "")
-						.replace(/^https:\/\/example\.com\//, "")
-						.split("?", 1)[0] // Remove query parameters (e.g., ?hmr=timestamp)
-				)
-			),
-			"utf8"
-		);
+		let css = fs.readFileSync(this._hrefFile(), "utf8");
 
 		css = css.replace(IMPORT_URL, (match, double, single, bare) => {
 			const url = importUrl(double, single, bare);
@@ -743,19 +751,7 @@ class FakeSheet {
 				currentRule[property] = value;
 			}
 		};
-		const href = /** @type {string} */ (this._element.href).split("?", 1)[0]; // Remove query parameters (e.g., ?hmr=timestamp)
-		const filepath = /file:\/\//.test(href)
-			? new URL(href)
-			: path.resolve(
-					this._basePath,
-					decodeUrlPath(
-						href
-							.replace(/^https:\/\/test\.cases\/path\//, "")
-							.replace(/^https:\/\/example\.com\/public\/path\//, "")
-							.replace(/^https:\/\/example\.com\//, "")
-					)
-				);
-		let css = fs.readFileSync(filepath, "utf8");
+		let css = fs.readFileSync(this._hrefFile(), "utf8");
 		css = css
 			// Remove comments
 			.replace(/\/\*[\s\S]*?\*\//g, "")

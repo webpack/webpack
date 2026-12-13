@@ -19,7 +19,7 @@ const {
 	getNodeVersion,
 	getSubPath,
 	isRelativePath,
-	decodeUrlPath,
+	toServedPath,
 	urlToPath,
 	urlToRelativePath
 } = require("./RunnerHelpers");
@@ -788,17 +788,21 @@ class TestRunner {
 						module,
 						importAttributes
 					) => {
+						// `require` maps a test URL to its file itself; decoding it here too
+						// would read `%2541` as `A`
 						const normalizedSpecifier = specifier.startsWith("file:")
 							? `./${path.relative(
 									path.dirname(identifier),
 									fileURLToPath(specifier)
 								)}`
-							: decodeUrlPath(
-									specifier.replace(
-										/https:\/\/example.com\/public\/path\//,
-										"./"
-									)
-								);
+							: specifier.startsWith("https://test.")
+								? specifier
+								: toServedPath(
+										specifier.replace(
+											/https:\/\/example.com\/public\/path\//,
+											"./"
+										)
+									);
 
 						const res = await this.require(
 							path.dirname(identifier),
@@ -858,9 +862,7 @@ class TestRunner {
 										)
 								),
 								// a static import names a URL, so its escapes are decoded
-								isRelativePath(specifier)
-									? decodeUrlPath(specifier)
-									: specifier,
+								isRelativePath(specifier) ? toServedPath(specifier) : specifier,
 								{ esmReturnStatus: ESModuleStatus.Unlinked }
 							),
 							referencingModule.context,
