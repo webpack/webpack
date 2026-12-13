@@ -29,6 +29,8 @@ import { value as definedArrowParameter } from "./defined-arrow-parameter";
 import { value as definedNameBeforeColon } from "./defined-name-before-colon";
 import { value as definedEscape } from "./defined-escape";
 
+const commonjs = require("./commonjs");
+
 const local = "index";
 
 it("should keep every module's own top-level names apart", () => {
@@ -71,4 +73,8 @@ it("should read the values a define inserts", () => {
 	expect(definedArrowParameter(3)).toBe(3);
 	expect(definedNameBeforeColon).toBe(Math);
 	expect(definedEscape).toBe("A");
+});
+
+it("should keep a wrapped CommonJS body's free names global", () => {
+	expect(commonjs.max).toBe(2);
 });
