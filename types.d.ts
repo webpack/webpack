@@ -40589,100 +40589,17 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 * Check a target that may only be an identifier or member expression, and
 	 * record the binding it introduces.
 	 */
-	checkLValSimple(
-		expr?: any,
-		bindingType?: number,
-		checkClashes?: null | false | Set<string>
-	): void;
-	checkLValPattern(
-		expr?: any,
-		bindingType?: number,
-		checkClashes?: null | false | Set<string>
-	): void;
+	checkLValSimple(expr?: any, bindingType?: number, checkClashes?: any): void;
+	checkLValPattern(expr?: any, bindingType?: number, checkClashes?: any): void;
 	checkLValInnerPattern(
 		expr?: any,
 		bindingType?: number,
-		checkClashes?: null | false | Set<string>
+		checkClashes?: any
 	): void;
 	canInsertSemicolon(): boolean;
 	startNode(): any;
 	startNodeAt(pos: number, loc?: null | PositionLike): any;
-	finishNode<
-		T extends
-			| "CatchClause"
-			| "ClassBody"
-			| "Identifier"
-			| "Literal"
-			| "MethodDefinition"
-			| "PrivateIdentifier"
-			| "Program"
-			| "Property"
-			| "PropertyDefinition"
-			| "SpreadElement"
-			| "Super"
-			| "SwitchCase"
-			| "TemplateElement"
-			| "VariableDeclarator"
-			| "ArrayExpression"
-			| "ArrowFunctionExpression"
-			| "AssignmentExpression"
-			| "AwaitExpression"
-			| "BinaryExpression"
-			| "CallExpression"
-			| "ChainExpression"
-			| "ClassExpression"
-			| "ConditionalExpression"
-			| "FunctionExpression"
-			| "ImportExpression"
-			| "LogicalExpression"
-			| "MemberExpression"
-			| "MetaProperty"
-			| "NewExpression"
-			| "ObjectExpression"
-			| "SequenceExpression"
-			| "TaggedTemplateExpression"
-			| "TemplateLiteral"
-			| "ThisExpression"
-			| "UnaryExpression"
-			| "UpdateExpression"
-			| "YieldExpression"
-			| "ClassDeclaration"
-			| "FunctionDeclaration"
-			| "VariableDeclaration"
-			| "ImportDeclaration"
-			| "ExportNamedDeclaration"
-			| "ExportAllDeclaration"
-			| "ExportDefaultDeclaration"
-			| "ExpressionStatement"
-			| "BlockStatement"
-			| "StaticBlock"
-			| "EmptyStatement"
-			| "DebuggerStatement"
-			| "WithStatement"
-			| "ReturnStatement"
-			| "LabeledStatement"
-			| "BreakStatement"
-			| "ContinueStatement"
-			| "IfStatement"
-			| "SwitchStatement"
-			| "ThrowStatement"
-			| "TryStatement"
-			| "WhileStatement"
-			| "DoWhileStatement"
-			| "ForStatement"
-			| "ForInStatement"
-			| "ForOfStatement"
-			| "ParenthesizedExpression"
-			| "ImportSpecifier"
-			| "ImportDefaultSpecifier"
-			| "ImportNamespaceSpecifier"
-			| "ExportSpecifier"
-			| "ObjectPattern"
-			| "ArrayPattern"
-			| "RestElement"
-			| "AssignmentPattern"
-			| "ImportAttribute"
-	>(node: any, type: T): any;
+	finishNode(node: any, type: string): any;
 
 	/**
 	 * Whether the token before the current one is a `.` or a `?.`, read from
@@ -40729,15 +40646,15 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		exitStrict?: boolean
 	): any;
 	parseLabeledStatement(
-		node: any,
-		maybeName: string,
+		node?: any,
+		maybeName?: any,
 		expr?: any,
 		context?: null | string
 	): any;
-	parseSpread(refDestructuringErrors?: null | DestructuringErrors): any;
+	parseSpread(refDestructuringErrors?: any): any;
 	parseMaybeConditional(
 		forInit?: string | boolean,
-		refDestructuringErrors?: null | DestructuringErrors
+		refDestructuringErrors?: any
 	): any;
 	parseArrowExpression(
 		node: any,
@@ -40768,7 +40685,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	toAssignable(
 		node?: any,
 		isBinding?: boolean,
-		refDestructuringErrors?: null | DestructuringErrors
+		refDestructuringErrors?: any
 	): any;
 	toAssignableList(exprList: any[], isBinding?: boolean): any[];
 	parseMaybeDefault(
@@ -40779,7 +40696,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	parseRestBinding(): any;
 	parseBindingAtom(): any;
 	parseExprSubscripts(
-		refDestructuringErrors?: null | DestructuringErrors,
+		refDestructuringErrors?: any,
 		forInit?: string | boolean
 	): any;
 	parseBindingList(
@@ -40802,7 +40719,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		notNext?: boolean
 	): undefined | boolean;
 	checkExpressionErrors(
-		refDestructuringErrors?: null | DestructuringErrors,
+		refDestructuringErrors?: any,
 		andThrow?: boolean
 	): undefined | boolean;
 
@@ -40812,7 +40729,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 */
 	parseExpression(
 		forInit?: string | boolean,
-		refDestructuringErrors?: null | DestructuringErrors
+		refDestructuringErrors?: any
 	): any;
 
 	/**
@@ -40823,20 +40740,17 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	parseTemplateElement(opts: { isTagged: boolean }): any;
 	parseTemplate(opts?: { isTagged?: boolean }): any;
 	parseMaybeUnary(
-		refDestructuringErrors?: null | DestructuringErrors,
+		refDestructuringErrors?: any,
 		sawUnary?: boolean,
 		incDec?: boolean,
 		forInit?: string | boolean
 	): any;
 	parseMaybeAssign(
 		forInit?: string | boolean,
-		refDestructuringErrors?: null | DestructuringErrors,
+		refDestructuringErrors?: any,
 		afterLeftParse?: any
 	): any;
-	parseExprOps(
-		forInit?: string | boolean,
-		refDestructuringErrors?: null | DestructuringErrors
-	): any;
+	parseExprOps(forInit?: string | boolean, refDestructuringErrors?: any): any;
 
 	/**
 	 * Read binary operators by precedence climbing, stopping where an operator
@@ -40854,32 +40768,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		startLoc: undefined | null | PositionLike,
 		left: any,
 		right: any,
-		op:
-			| "/"
-			| "*"
-			| "||"
-			| "&&"
-			| "|"
-			| "^"
-			| "&"
-			| "%"
-			| "**"
-			| "??"
-			| "in"
-			| "instanceof"
-			| "=="
-			| "!="
-			| "==="
-			| "!=="
-			| "<"
-			| "<="
-			| ">"
-			| ">="
-			| "<<"
-			| ">>"
-			| ">>>"
-			| "+"
-			| "-",
+		op: any,
 		logical: boolean
 	): any;
 
@@ -40888,18 +40777,12 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 * expression on its own, or one that punctuation encloses.
 	 */
 	parseExprAtom(
-		refDestructuringErrors?: null | DestructuringErrors,
+		refDestructuringErrors?: any,
 		forInit?: string | boolean,
 		forNew?: boolean
 	): any;
-	parseObj<P extends boolean>(
-		isPattern: P,
-		refDestructuringErrors?: null | DestructuringErrors
-	): any;
-	parseProperty(
-		isPattern: boolean,
-		refDestructuringErrors?: null | DestructuringErrors
-	): any;
+	parseObj(isPattern: boolean, refDestructuringErrors?: any): any;
+	parseProperty(isPattern: boolean, refDestructuringErrors?: any): any;
 	parseClass(node?: any, isStatement?: string | boolean): any;
 	parseClassElement(constructorAllowsSuper: boolean): any;
 	parseClassElementName(element?: any): void;
@@ -40928,7 +40811,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		isAsync: undefined | boolean,
 		startPos: undefined | number,
 		startLoc: undefined | null | PositionLike,
-		refDestructuringErrors: undefined | null | DestructuringErrors,
+		refDestructuringErrors: any,
 		containsEsc: boolean
 	): void;
 	isAsyncProp(prop?: any): boolean;
@@ -40940,7 +40823,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	checkPropClash(
 		prop?: any,
 		propHash?: any,
-		refDestructuringErrors?: null | DestructuringErrors
+		refDestructuringErrors?: any
 	): void;
 	parseLiteral(value?: any): any;
 	exitScope(): void;
@@ -41229,23 +41112,7 @@ declare interface _functionDefineConfig {
 	 */
 	<T extends MaybePromise<Configuration | MultiConfiguration>>(config: T): T;
 }
-declare interface _functionSyntaxCoreFunction_1 {
-	/**
-	 * Parse a program, ECMA-262 §16.1 or §16.2, into a `SyntaxTree` read through
-	 * `A`, its node ids valid until the next JavaScript parse.
-	 */
-	(
-		input: string,
-		pos?: number,
-		options?: JavascriptParseOptions & { parseError?: undefined }
-	): number;
-	(
-		input: string,
-		pos?: number,
-		options?: JavascriptParseOptions
-	): undefined | number;
-}
-declare interface _functionSyntaxCoreFunction_2 {
+declare interface _functionSyntaxCore {
 	/**
 	 * Decode HTML character references in a string. Handles all numeric
 	 * references (with WHATWG remap of 0x00, surrogates, out-of-range, and the
@@ -41269,6 +41136,22 @@ declare interface _functionSyntaxCoreFunction_2 {
 		isAttribute: undefined | boolean,
 		withMap: true
 	): DecodedEntitiesWithMap;
+}
+declare interface _functionSyntaxParser {
+	/**
+	 * Parse a program, ECMA-262 §16.1 or §16.2, into a `SyntaxTree` read through
+	 * `A`, its node ids valid until the next JavaScript parse.
+	 */
+	(
+		input: string,
+		pos?: number,
+		options?: JavascriptParseOptions & { parseError?: undefined }
+	): number;
+	(
+		input: string,
+		pos?: number,
+		options?: JavascriptParseOptions
+	): undefined | number;
 }
 declare interface _functionSyntaxPrinter {
 	/**
@@ -43406,7 +43289,7 @@ declare namespace exports {
 					pos?: number,
 					strict?: boolean
 				) => string;
-				export let parseProgram: _functionSyntaxCoreFunction_1;
+				export let parseProgram: _functionSyntaxParser;
 				export let parsedTree: () => null | JavascriptSyntaxTree;
 				export let printEarlyIn: (early: Map<number, number>) => void;
 				export let readParsedTree: (
@@ -44320,7 +44203,7 @@ declare namespace exports {
 					input: string
 				) => undefined | "utf8" | "other";
 				export let declaresUtf8: (input: string) => boolean;
-				export let decodeEntities: _functionSyntaxCoreFunction_2;
+				export let decodeEntities: _functionSyntaxCore;
 				export let decodeXmlAttribute: (value: string) => string;
 				export let decodeXmlEntities: (value: string) => string;
 				export let escapeAttribute: (
