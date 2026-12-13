@@ -97,12 +97,6 @@ console.log(prefix, prefix, (new Name).constructor.name);
 class Retained{value(){return word}}class Word{value(){return word}}const word="yes";console.log((new Retained).value(),(new Word).value());class Name{}const prefix=Object.keys({});console.log(prefix,prefix,(new Name).constructor.name);
 ```
 
-## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
-
-```
-class Word{value(){return word}}class Name{}globalThis.Name=Name;let word="yes";console.log((new Word).value(),(new Name).constructor.name);
-```
-
 ## prints {"mode":"minify","compress":{"top_retain":"Retained"},"mangle":false}: code
 
 ```
