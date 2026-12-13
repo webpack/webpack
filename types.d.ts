@@ -746,6 +746,11 @@ declare interface AsyncWebAssemblyModulesPluginOptions {
 	mangleImports?: boolean;
 }
 declare abstract class AsyncWebAssemblyParser extends Parser<BuiltAsyncWasmModule> {}
+type Attached<T extends RuntimeModule = RuntimeModule> = T & {
+	compilation: Compilation;
+	chunk: Chunk;
+	chunkGraph: ChunkGraph;
+};
 
 /**
  * Records modules from one compilation and adds them back as prefetch
@@ -34486,12 +34491,12 @@ declare class RuntimeModule extends Module {
 	/**
 	 * Generates runtime code for this runtime module.
 	 */
-	generate(): null | string;
+	generate(this: Attached<RuntimeModule>): null | string;
 
 	/**
 	 * Gets generated code.
 	 */
-	getGeneratedCode(): null | string;
+	getGeneratedCode(this: Attached<RuntimeModule>): null | string;
 
 	/**
 	 * Returns true, if the runtime module should get it's own scope.
@@ -45023,6 +45028,7 @@ declare namespace exports {
 		BuildInfo,
 		BuildMeta,
 		Built,
+		Attached,
 		ModuleState,
 		NormalModuleBuildInfo,
 		NormalModuleState,

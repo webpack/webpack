@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Type code generation, generators and parsers with a built module type.
+Type code generation, generators, parsers and runtime modules with built and attached module types.
