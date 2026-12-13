@@ -169,7 +169,20 @@ A class marked `@shared` is Rust's `Rc<RefCell<T>>`, as the CSS parser's
 Passing, storing or binding one copies it, one holder more, and each holder's
 drop lets go of one; the last frees it. Its fields are written through any
 holder, unchecked. A shared class neither extends nor is extended, and has no
-`@drop` method.
+`@drop` method. A binding holding one may be given another: an owning one
+takes a holder on the new and lets go of the old, a borrowing one borrows it.
+
+A module-level object of instances, `{ num: new TokenType(…), _if: kw("if") }`
+as acorn's `tokTypes`, is a record the program builds at start; one whose type
+is written, `/** @type {Options} */ ({ beforeExpr: true })`, is that type
+rather than an enum, and an empty `{}` is the table its type says. A
+`@this {C}` function goes where a function value goes with its `this` first,
+`update.call(self, x)` calls such a value, and a function taking fewer
+parameters fits where more are passed, the rest dropped. `conf || {}` of a
+record that may be absent is one with every field left out, and
+`{ ...conf, k: v }` spreads none of its fields where it is absent. `a || null`
+of a number or string is `T | null`. A field written `Boolean(x)` is a `bool`.
+A static method, or a method of a computed name, is left out of its class.
 
 A top-level `const` holding `new Class(…)` is an instance the module owns,
 built when the program starts, as Rust's `static`: functions borrow it and
