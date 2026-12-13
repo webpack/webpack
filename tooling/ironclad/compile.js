@@ -4640,10 +4640,26 @@ const compile = async (
 						if (operator === "!==") {
 							return { expression: module.i32.eqz(equal), type: "bool" };
 						}
-						throw new Refusal(
-							`\`${operator}\` on strings is not supported yet`,
-							site.start(node)
-						);
+						/** @type {Record<string, (a: ExpressionRef, b: ExpressionRef) => ExpressionRef>} */
+						const orders = {
+							"<": module.i32.lt_s,
+							"<=": module.i32.le_s,
+							">": module.i32.gt_s,
+							">=": module.i32.ge_s
+						};
+						if (orders[operator] === undefined) {
+							throw new Refusal(
+								`\`${operator}\` on strings is not supported yet`,
+								site.start(node)
+							);
+						}
+						return {
+							expression: orders[operator](
+								stringCall("stringCompare", [a, b]),
+								module.i32.const(0)
+							),
+							type: "bool"
+						};
 					}
 					const big = type === "i64" || type === "u64";
 					const unsigned = UNSIGNED.has(type);
@@ -6358,9 +6374,14 @@ const compile = async (
 							facts.signatures.get(chosen)
 						);
 						const returnType = /** @type {string} */ (copied.returns);
+						// A copy another file declares is called under that file's prefix.
+						const origin = facts.origins.get(chosen);
 						return {
 							expression: module.call(
-								prefix + chosen,
+								origin === undefined
+									? prefix + chosen
+									: /** @type {string} */ (filePrefixes.get(origin.filename)) +
+											origin.name,
 								argumentsOf(
 									copy.positions
 										.filter((place) => place < count)

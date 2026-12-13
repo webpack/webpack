@@ -1258,6 +1258,34 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("refuses an operator on strings other than `+`, a comparison or an equality", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/subtracted.js"
+		);
+		await expect(
+			compile(
+				[
+					'"use strict";',
+					"/**",
+					" * @param {string} a a string",
+					" * @param {string} b another",
+					" * @returns {string} what `-` gives",
+					" */",
+					"function f(a, b) {",
+					"\treturn `${a - b}`;",
+					"}",
+					"module.exports = { f };"
+				].join("\n"),
+				"subtracted.js",
+				file
+			)
+		).rejects.toThrow(
+			"subtracted.js:8:12: `-` on strings is not supported yet"
+		);
+	});
+
 	it("refuses what maps and sets leave out yet, each with where and why", async () => {
 		const fs = require("fs");
 		const { compile } = require("../../../tooling/ironclad/compile");
@@ -2625,6 +2653,85 @@ describe("ironclad/compiled programs", () => {
 		expect(trapped.sort()).toEqual(["enterNode", "exitNode", "walkRun"]);
 	}, 240000);
 
+	it("matches Node.js on what the html5lib and xmlconf harnesses call, compiled with the parser", async () => {
+		const {
+			compile,
+			instantiate
+		} = require("../../../tooling/ironclad/compile");
+		const { compare } = require("../../../tooling/ironclad/compare");
+		const { tokenize } = require("../../../lib/html/syntax-parser");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/html-conformance.js"
+		);
+		/** @type {Awaited<ReturnType<typeof compile>> | undefined} */
+		let built;
+		const mismatches = await compare(
+			filename,
+			/** @type {import("../../../tooling/ironclad/compare").Call[]} */ ([
+				["tree", ["<p b=&amp; a=1>x<svg viewbox=1>", {}, false]],
+				// A fragment's stack holds one node, so `<body>` finds no second.
+				["tree", ["<body>X", { fragmentContext: "svg desc" }, true]],
+				["tree", ["<form><form>", { fragmentContext: "template" }, true]],
+				[
+					"canonicalOf",
+					[
+						'<?xml version="1.0"?><r b="2" a="x&amp;">t<?pi d?><e/></r>',
+						{ xml: true }
+					]
+				]
+			]),
+			{
+				compile: async (code, file) => {
+					built = await compile(code, file, filename, {
+						stubs: ["enterNode", "exitNode", "walkRun"]
+					});
+					return built;
+				}
+			}
+		);
+		expect(
+			mismatches
+				.filter(({ call }) => call[0] !== "ironclad.liveBlocks")
+				.map(formatMismatch)
+		).toEqual([]);
+		// The tokenizer reports to the host's callbacks, compiled as on Node.js.
+		/**
+		 * @param {string[]} log where each call is written
+		 * @returns {import("../../../lib/html/syntax-tokenizer").HtmlTokenCallbacks} callbacks writing to it
+		 */
+		const recorder = (log) => ({
+			text: (source, start, end) => {
+				log.push(`text ${start} ${end}`);
+				return end;
+			},
+			attribute: (source, nameStart, nameEnd, valueStart, valueEnd) => {
+				log.push(`attribute ${nameStart} ${valueEnd}`);
+				return valueStart === -1 ? nameEnd : valueEnd;
+			},
+			openTag: (source, start, end) => {
+				log.push(`open ${start} ${end}`);
+				return end;
+			},
+			closeTag: (source, start, end) => {
+				log.push(`close ${start} ${end}`);
+				return end;
+			}
+		});
+		const { fixture } = require("../../helpers/fixture");
+		const source = fixture("html", "minimize-collapse-whitespace");
+		/** @type {string[]} */
+		const expected = [];
+		tokenize(source, 0, recorder(expected));
+		/** @type {string[]} */
+		const got = [];
+		instantiate(
+			/** @type {Awaited<ReturnType<typeof compile>>} */ (built)
+		).tokens(source, recorder(got));
+		expect(got.length).toBeGreaterThan(10);
+		expect(got).toEqual(expected);
+	}, 240000);
+
 	it("matches Node.js on functions written with `@overload`s, a copy compiled for each", async () => {
 		expect(
 			await differences("overloads", [
@@ -2806,7 +2913,15 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("filled", [[2], [0]]),
 				...callsOf("inserted", [[0], [1], [4]]),
 				...callsOf("chosen", [[1], [2], [-1]]),
-				...callsOf("widened", [[1], [0]])
+				...callsOf("widened", [[1], [0]]),
+				...callsOf("ordered", [
+					["a", "b"],
+					["b", "a"],
+					["ab", "a"],
+					["a", "ab"],
+					["", ""],
+					["\u{1f600}", "\uffff"]
+				])
 			])
 		).toEqual([]);
 		// A copy past a typed array's end throws a `RangeError`; compiled, it stops.
@@ -4465,6 +4580,29 @@ describe("ironclad/strings", () => {
 			})
 		);
 		strings.stringRelease(text);
+		expect(heap.liveBlocks()).toBe(live);
+	});
+
+	it("runs on Node.js: orders strings unit by unit, as `<` does", () => {
+		const live = heap.liveBlocks();
+		const pairs = [
+			["a", "b"],
+			["b", "a"],
+			["ab", "a"],
+			["a", "ab"],
+			["", ""],
+			["\u{1f600}", "\uffff"]
+		];
+		expect(
+			pairs.map(([a, b]) => {
+				const first = make(a);
+				const second = make(b);
+				const order = Math.sign(strings.stringCompare(first, second));
+				strings.stringRelease(first);
+				strings.stringRelease(second);
+				return order;
+			})
+		).toEqual(pairs.map(([a, b]) => (a < b ? -1 : a > b ? 1 : 0)));
 		expect(heap.liveBlocks()).toBe(live);
 	});
 

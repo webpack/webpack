@@ -296,6 +296,7 @@ What a required name brings with it:
 
 - **A function:** the records its parameters and return name, so their fields can be read.
 - **A constant holding an instance:** its class and that class's methods, as `A.type(node)` calls them.
+- **A function written with `@overload`s:** its copies, as above.
 - **Any name:** the file's host object types, `@typedef {object}`s with a function among their properties, which a function may take and pass on. Reading their properties still needs the `@typedef` in the same file.
 
 ## Memory
@@ -321,7 +322,8 @@ character fits, else with two (UTF-16); literals are placed once, before the
 heap, and never freed. `strings.js`, written in this subset over `memory.js`
 and `heap.js`, does the work.
 
-The subset has `+` between strings, `===` and `!==`, `length`, `charCodeAt`,
+The subset has `+` between strings, `===` and `!==`, `<`, `<=`, `>` and `>=`
+ordering them unit by unit as JavaScript does, `length`, `charCodeAt`,
 `charAt`, `slice`, `indexOf`, `lastIndexOf`, `startsWith`, `endsWith`,
 `includes`, `repeat`, `trim`, `trimStart`, `trimEnd`, `toLowerCase` and
 `toUpperCase`, template literals, and `switch` on string literals. A template,
@@ -630,7 +632,8 @@ a copy, a parameter the overload types as a literal (`{true}`) or leaves out is
 a constant, not a parameter, and what the copy's constants and parameter types
 decide is decided when the program compiles: `typeof x === "string"`, a
 constant, `!`, `&&`, `||`, `c ? a : b` and a `const` holding one. The branch a
-decided `if` or `c ? a : b` never takes is neither checked nor compiled.
+decided `if` or `c ? a : b` never takes is neither checked nor compiled. A file
+requiring such a function calls its copies as the file declaring it does.
 `const g = f` names a function `f` by another name. An owner given a new value
 drops its old one, as Rust's assignment does, and `let x;` of a `T | undefined`
 owned is Rust's `let mut x: Option<T> = None`. A string's `text[i]` is its
