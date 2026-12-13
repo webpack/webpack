@@ -49,6 +49,30 @@ const mapEdits = (original, edits, prefix = "", suffix = "") => {
 const analyzeParsed = (code) =>
 	analyzeScope(parseProgram(code, 0, { sourceType: "module", scopes: true }));
 
+/**
+ * @param {InstanceType<typeof ScopeLog>} log a log
+ * @returns {number} how many of its events start before an event logged earlier
+ */
+const lateEvents = (log) => {
+	let late = 0;
+	let last = -1;
+	for (let i = 0; i < log.count; i++) {
+		if (log.starts[i] < last) late++;
+		else last = log.starts[i];
+	}
+	return late;
+};
+
+/**
+ * @param {string} code generated code
+ * @returns {InstanceType<typeof ScopeLog>} the log its parse writes
+ */
+const logOfParse = (code) => {
+	const log = new ScopeLog();
+	parseProgram(code, 0, { sourceType: "module", scopes: log });
+	return log;
+};
+
 describe("PackedScopeLog", () => {
 	it.each(mapped)(
 		"should map a log through $title",
@@ -67,6 +91,10 @@ describe("PackedScopeLog", () => {
 				parsed.shorthandIdentifierStarts
 			);
 			expect(analysis.moduleScope).toEqual(parsed.moduleScope);
+			// the analysis sorts events by start, in linear time when few come late
+			expect(
+				lateEvents(/** @type {InstanceType<typeof ScopeLog>} */ (log))
+			).toBeLessThanOrEqual(lateEvents(logOfParse(code)));
 		}
 	);
 

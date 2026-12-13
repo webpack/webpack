@@ -1,3 +1,7 @@
+/**
+ * @param {number} id a number
+ * @returns {number} twice the number
+ */
 function __webpack_require__(id) {
 	return id * 2;
 }

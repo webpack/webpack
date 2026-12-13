@@ -31,6 +31,10 @@ const arrow = "export const f = () => 1;\n";
 const arrowRead = "export const f = () => o;\n";
 const classDeclaration = "export class A {}\n";
 const read = "export const b = c;\n";
+const references = `${imported}${Array.from(
+	{ length: 20 },
+	(_, index) => `export const x${index} = a;\n`
+).join("")}`;
 
 /** @type {EditCase[]} */
 module.exports.mapped = [
@@ -74,6 +78,14 @@ module.exports.mapped = [
 		]
 	},
 	{
+		title: "a shorthand property replaced by its key and a reference",
+		original: keyed,
+		edits: [
+			[0, imported.length - 1, ""],
+			[keyed.lastIndexOf("a }"), keyed.lastIndexOf("a }"), "a: REF._"]
+		]
+	},
+	{
 		title: "a shorthand property kept or renamed",
 		original: twice,
 		edits: [
@@ -85,6 +97,34 @@ module.exports.mapped = [
 		title: "a scope opening on an edit's text",
 		original: arrow,
 		edits: [[arrow.indexOf("("), arrow.indexOf("("), "("]]
+	},
+	{
+		title: "a line comment ending at a carriage return",
+		original: declared,
+		edits: [],
+		suffix: "\nvoid (c // x\r + d);\n"
+	},
+	{
+		title: "references put in place of names after the declarations reading them",
+		original: references,
+		edits: references
+			.split("")
+			.map((char, index) => index)
+			.filter(
+				(index) =>
+					index >= imported.length &&
+					references[index] === "a" &&
+					references[index - 1] === " " &&
+					references[index + 1] === ";"
+			)
+			.map((index) => [index, index, "REF._"])
+	},
+	{
+		title: "a reference put in place of an arrow's body",
+		original: arrowRead,
+		edits: [
+			[arrowRead.indexOf("o;"), arrowRead.indexOf("o;"), "REF._"]
+		]
 	},
 	{
 		title: "scopes of several kinds",
@@ -104,6 +144,11 @@ const refused = [
 		title: "other text put in place of a shorthand property",
 		original: keyed,
 		edits: [[keyed.lastIndexOf("a }"), keyed.lastIndexOf("a }"), "A_ref "]]
+	},
+	{
+		title: "an edit cutting into a shorthand property",
+		original: "const value = 1;\nexport const o = { value };\n",
+		edits: [[37, 37, "L"]]
 	},
 	{
 		title: "a scope opening inside an edit's text",
