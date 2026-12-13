@@ -39,9 +39,16 @@ const {
 
 const ROOT = path.resolve(__dirname, "..");
 
-// What a comparison measures, in the order the tables are printed. `parse`
-// builds the tree and stops; the other two print it back out.
-const STAGES = ["parse", "beautify", "minify"];
+// Keep the existing combined-stage names for command-line filters.
+const STAGES = [
+	"parse",
+	"print:copy",
+	"print:beautify",
+	"print:minify",
+	"copy",
+	"beautify",
+	"minify"
+];
 
 /**
  * What a tool hands back: a tree, printed code or a promise of either. The
@@ -50,13 +57,56 @@ const STAGES = ["parse", "beautify", "minify"];
  * @typedef {{ toString(): string } | undefined} ToolOutput
  */
 
+/** @typedef {{ run: () => ToolOutput, dispose?: () => void }} PreparedCall */
+
 /**
  * @typedef {object} Tool
  * @property {string} name how the row is labelled
  * @property {string} stage which table it belongs to
  * @property {() => ((source: string) => ToolOutput)} create builds the callable, loading only what it needs
+ * @property {((source: string) => PreparedCall | Promise<PreparedCall>)=} prepare builds a fresh AST outside each printer-only sample; ignored by combined rows
  * @property {boolean=} external whether it works in a service process of its own
  */
+
+/**
+ * Add printer-only rows only for tools exposing a separate AST printer.
+ * @param {Tool[]} tools parser and combined adapters
+ * @returns {Tool[]} adapters for all supported stages
+ */
+const withPrintStages = (tools) => [
+	...tools,
+	...tools
+		.filter((tool) => tool.prepare !== undefined)
+		.map((tool) => ({ ...tool, stage: `print:${tool.stage}` }))
+];
+
+/**
+ * Group a tool's supported operations in the order shown by every comparison.
+ * @param {Tool[]} tools selected adapters
+ * @returns {Tool[]} one row per tool and operation
+ */
+const comparisonTools = (tools) => {
+	/** @type {Map<string, Map<string, Tool>>} */
+	const groups = new Map();
+	for (const tool of tools) {
+		let operations = groups.get(tool.name);
+		if (operations === undefined) {
+			operations = new Map();
+			groups.set(tool.name, operations);
+		}
+		// The worker dispatches to the first adapter with this name and stage.
+		if (!operations.has(tool.stage)) operations.set(tool.stage, tool);
+	}
+	/** @type {Tool[]} */
+	const ordered = [];
+	for (const operations of groups.values()) {
+		for (const stage of STAGES) {
+			const tool = operations.get(stage);
+			if (tool !== undefined) ordered.push(tool);
+		}
+	}
+	return ordered;
+};
 
 /**
  * @param {string} message progress line
@@ -412,7 +462,7 @@ const profiled = async (run) => {
 };
 
 /**
- * The lines `PROFILE` prints under a row: where its timed runs spent the CPU.
+ * The lines `PROFILE` prints under a row: where its warmed sample spent CPU.
  * @param {Measurement} result one measurement
  * @returns {string} the lines, empty when nothing was sampled
  */
@@ -485,6 +535,13 @@ const measure = async (tools) => {
 	let report;
 	try {
 		const call = tool.create();
+		/**
+		 * @returns {Promise<PreparedCall>} one fresh input, outside the timer
+		 */
+		const prepare = async () =>
+			stage.startsWith("print:") && tool.prepare !== undefined
+				? tool.prepare(source)
+				: { run: () => call(source) };
 		// Timing from cold reports a JavaScript tool's warm-up rather than its
 		// throughput, and a build processes many assets in one process.
 
@@ -492,22 +549,42 @@ const measure = async (tools) => {
 		// not multiplied while a fast one still reaches its steady state.
 		const warmStarted = process.hrtime.bigint();
 		for (let i = 0; i < 8; i++) {
-			sink = await call(source);
+			const prepared = await prepare();
+			try {
+				sink = await prepared.run();
+			} finally {
+				if (prepared.dispose) prepared.dispose();
+			}
 			if (Number(process.hrtime.bigint() - warmStarted) / 1e6 > 500) break;
 		}
 		let wall = Infinity;
 		let cpu = Infinity;
-		const profile = await profiled(async () => {
-			for (let i = 0; i < 3; i++) {
+		for (let i = 0; i < 3; i++) {
+			const prepared = await prepare();
+			try {
 				const cpuStarted = process.cpuUsage();
 				const started = process.hrtime.bigint();
-				sink = await call(source);
+				sink = await prepared.run();
 				wall = Math.min(wall, Number(process.hrtime.bigint() - started) / 1e6);
 				const used = process.cpuUsage(cpuStarted);
 				cpu = Math.min(cpu, (used.user + used.system) / 1e3);
+			} finally {
+				if (prepared.dispose) prepared.dispose();
 			}
-		});
-		// A parse hands back a tree, which is measured but never reported; the two
+		}
+		/** @type {ProfileShares | undefined} */
+		let profile;
+		if (process.env.PROFILE) {
+			const prepared = await prepare();
+			try {
+				profile = await profiled(async () => {
+					sink = await prepared.run();
+				});
+			} finally {
+				if (prepared.dispose) prepared.dispose();
+			}
+		}
+		// A parse hands back a tree, which is measured but never reported;
 		// printing stages must hand back the text they wrote.
 		const code = stage === "parse" ? undefined : String(sink);
 		report = {
@@ -536,6 +613,50 @@ const formatCost = (result, external) => ({
 	cpu: external ? "-" : result.cpu.toFixed(0),
 	peak: external ? "-" : `${(result.peak / 1024).toFixed(0)} MB`
 });
+
+/**
+ * @param {string} reference parser used for agreement
+ * @returns {string} the common table header
+ */
+const comparisonHeader = (reference) =>
+	`  Parser reference: ${reference}\n  ${"Tool".padEnd(40)} ${"Operation".padEnd(27)}${"Wall ms".padStart(8)}${"CPU ms".padStart(8)}${"Peak MB".padStart(9)}  ${"Raw / gzip / brotli / zstd".padEnd(48)}${"2nd".padStart(8)}  Checks\n`;
+
+/**
+ * @param {string} stage worker stage
+ * @returns {string} the operation's table label
+ */
+const comparisonOperation = (stage) => {
+	if (stage === "parse") return "Parse";
+	if (stage.startsWith("print:")) return `Print ${stage.slice(6)}`;
+	return `Parse + print ${stage}`;
+};
+
+/**
+ * Keep columns identical across languages; each language supplies its checks.
+ * @param {Tool} tool measured adapter
+ * @param {Measurement} result worker result
+ * @param {string=} details agreement or output checks
+ * @returns {Promise<string>} the row and optional profile
+ */
+const comparisonRow = async (tool, result, details = "-") => {
+	const prefix = `  ${tool.name.padEnd(40)} ${comparisonOperation(tool.stage).padEnd(27)}`;
+	if ("error" in result) {
+		return `${prefix}${"-".padStart(8)}${"-".padStart(8)}${"-".padStart(9)}  ${"-".padEnd(48)}${"-".padStart(8)}  ${result.timedOut ? "" : "rejects it: "}${result.error}\n`;
+	}
+	const cost = formatCost(result, tool.external);
+	const output =
+		result.code === undefined
+			? undefined
+			: await compress(Buffer.from(result.code));
+	const sizes =
+		output === undefined
+			? "-"
+			: [output.raw, output.gzip, output.brotli, output.zstd]
+					.map(kb)
+					.join(" / ");
+	const peak = tool.external ? "-" : (result.peak / 1024).toFixed(0);
+	return `${prefix}${cost.wall.padStart(8)}${cost.cpu.padStart(8)}${peak.padStart(9)}  ${sizes.padEnd(48)}${formatSecond(result.second).padStart(8)}  ${details}\n${formatProfile(result)}`;
+};
 
 // A worker's whole run (load, warm-up, the timed runs and the second pass):
 // one slow tool on one large input, such as `@adobe/css-tools` on Bulma, would
@@ -611,7 +732,16 @@ const filterFrom = (variable) => {
 	const wanted = process.env[variable];
 	if (!wanted) return () => true;
 	const lowered = wanted.toLowerCase();
-	return (value) => value.toLowerCase().includes(lowered);
+	return (value) => {
+		if (variable === "STAGE") {
+			if (lowered === "parse") return value === "parse";
+			if (lowered === "print") return value.startsWith("print:");
+			if (lowered === "parse+print") {
+				return value === "copy" || value === "beautify" || value === "minify";
+			}
+		}
+		return value.toLowerCase().includes(lowered);
+	};
 };
 
 /**
@@ -1310,6 +1440,9 @@ module.exports = {
 	agreementInvariant,
 	behaviorSweep,
 	collectFiles,
+	comparisonHeader,
+	comparisonRow,
+	comparisonTools,
 	compress,
 	cutsAt,
 	exists,
@@ -1345,5 +1478,6 @@ module.exports = {
 	thrownText,
 	treeDifferences,
 	wantedExpectations,
-	wantedRespelling
+	wantedRespelling,
+	withPrintStages
 };

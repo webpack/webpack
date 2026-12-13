@@ -6,14 +6,15 @@
 "use strict";
 
 // Compare webpack's own CSS parser and printer against the ecosystem's, over
-// real framework stylesheets, in the three stages a tool can be asked for.
+// real framework stylesheets, in the operations its public API supports.
 
 //   node tooling/compare-css-tools.js
 
-// `parse` builds the tree and stops; `beautify` and `minify` print it back out.
+// `parse` builds a tree; `print:*` prints a prepared tree; `beautify` and
+// `minify` include parsing. All languages share their table columns.
 // Every table reports best-of-3 wall/cpu ms and the worker's own peak RSS.
 
-// The two printing tables add what the output weighs — raw and under the
+// Printing tables add what the output weighs — raw and under the
 // encodings a CDN serves — and whether it still matches every class it did.
 
 // The run opens with the invariants webpack's own printer owes its output,
@@ -57,19 +58,18 @@ const {
 	tokenStream
 } = require("../test/helpers/syntaxInvariants/css");
 const {
-	STAGES,
 	TreeEvents,
 	agreement,
 	agreementInvariant,
 	behaviorSweep,
 	collectFiles,
+	comparisonHeader,
+	comparisonRow,
+	comparisonTools,
 	compress,
 	exists,
 	filterFrom,
 	findingGroups,
-	formatCost,
-	formatProfile,
-	formatSecond,
 	idempotence,
 	installPackages,
 	kb,
@@ -85,7 +85,8 @@ const {
 	sweepExitCode,
 	sweepMode,
 	wantedExpectations,
-	wantedRespelling
+	wantedRespelling,
+	withPrintStages
 } = require("./compare-tools-harness");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -539,7 +540,25 @@ const fixtures = () => [
 // Each entry builds its callable on demand, so the measuring worker loads only
 // the one tool it measures — anything else would land in that tool's peak RSS.
 /** @type {Tool[]} */
-const TOOLS = [
+const TOOLS = withPrintStages([
+	{
+		name: "webpack printer",
+		stage: "minify",
+		prepare: (source) => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("minify") };
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("minify") };
+			return (source) => processor.process(source, options).code;
+		}
+	},
 	{
 		// `process` with no mode walks the whole stylesheet and prints nothing,
 		// which is exactly the parse stage.
@@ -590,14 +609,26 @@ const TOOLS = [
 	{
 		name: "webpack",
 		stage: "beautify",
+		prepare: (source) => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("beautify") };
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
 		create: () => (css) =>
 			new SourceProcessor().process(css, { mode: "beautify" }).code
 	},
 	{
-		// postcss keeps every raw it parsed, so its print reproduces the input —
-		// the round-trip floor the other printers are read against.
+		// PostCSS preserves authored spelling and layout in its AST's raw fields.
 		name: "postcss",
-		stage: "beautify",
+		stage: "copy",
+		prepare: (source) => {
+			const tree = load("postcss").parse(source);
+			return { run: () => tree.toString() };
+		},
 		create: () => {
 			const postcss = load("postcss");
 			return (css) => postcss.parse(css).toString();
@@ -656,6 +687,11 @@ const TOOLS = [
 	{
 		name: "@adobe/css-tools",
 		stage: "beautify",
+		prepare: (source) => {
+			const adobe = load("@adobe/css-tools");
+			const tree = adobe.parse(source);
+			return { run: () => adobe.stringify(tree) };
+		},
 		create: () => {
 			const adobe = load("@adobe/css-tools");
 			return (css) => adobe.stringify(adobe.parse(css));
@@ -664,6 +700,10 @@ const TOOLS = [
 	{
 		name: "crass",
 		stage: "beautify",
+		prepare: (source) => {
+			const tree = load("crass").parse(source);
+			return { run: () => tree.pretty() };
+		},
 		create: () => {
 			const crass = load("crass");
 			return (css) => crass.parse(css).pretty();
@@ -674,6 +714,11 @@ const TOOLS = [
 		// weigh a bare round-trip: parse and print, no transform.
 		name: "css-tree",
 		stage: "beautify",
+		prepare: (source) => {
+			const cssTree = load("css-tree");
+			const tree = cssTree.parse(source);
+			return { run: () => cssTree.generate(tree) };
+		},
 		create: () => {
 			const cssTree = load("css-tree");
 			return (css) => cssTree.generate(cssTree.parse(css));
@@ -682,6 +727,11 @@ const TOOLS = [
 	{
 		name: "stylis",
 		stage: "beautify",
+		prepare: (source) => {
+			const stylis = load("stylis");
+			const tree = stylis.compile(source);
+			return { run: () => stylis.serialize(tree, stylis.stringify) };
+		},
 		create: () => {
 			const stylis = load("stylis");
 			return (css) => stylis.serialize(stylis.compile(css), stylis.stringify);
@@ -857,7 +907,7 @@ const TOOLS = [
 			return (css) => crass.parse(css).optimize({ o1: true }).toString();
 		}
 	}
-];
+]);
 
 /**
  * Every class a stylesheet's selectors mention. Both layers are real parsers —
@@ -1602,71 +1652,35 @@ const main = async () => {
 				input.brotli
 			)} brotli, ${kb(input.zstd)} zstd), ${before.size} classes\n`
 		);
-		for (const stage of STAGES) {
-			if (!wantedStage(stage)) continue;
-
-			const tools = TOOLS.filter(
-				(tool) => tool.stage === stage && wantedTool(tool.name)
-			);
-			if (tools.length === 0) continue;
-			process.stdout.write(
-				stage === "parse"
-					? `  ${"parse".padEnd(26)}${"ms".padStart(8)}${"cpu".padStart(
-							7
-						)}${"peak".padStart(9)}   agrees with ${REFERENCE_PARSER}\n`
-					: `  ${stage.padEnd(26)}${"out".padStart(10)}${"gzip".padStart(
-							9
-						)}${"saved".padStart(8)}${"brotli".padStart(9)}${"zstd".padStart(
-							9
-						)}${"ms".padStart(7)}${"cpu".padStart(6)}${"peak".padStart(
-							8
-						)}${"2nd".padStart(7)}   lost\n`
-			);
-			for (const tool of tools) {
-				const result = await measureInWorker(__filename, stage, tool.name, css);
-				if ("error" in result) {
-					// A tool rejecting the stylesheet outright is a comparison result too.
-					process.stdout.write(
-						`  ${tool.name.padEnd(26)} ${
-							result.timedOut ? "" : "rejects it: "
-						}${result.error}\n`
-					);
-					continue;
-				}
-				const cost = formatCost(result, tool.external);
-				if (stage === "parse") {
-					process.stdout.write(
-						`  ${
-							tool.name.padEnd(26) +
-							cost.wall.padStart(8) +
-							cost.cpu.padStart(7) +
-							cost.peak.padStart(9)
-						}   ${await agrees(tool.name)}\n`
-					);
-					process.stdout.write(formatProfile(result));
-					continue;
-				}
-				const code = /** @type {string} */ (result.code);
-				const after = classSelectors(postcss, selectorParser, code);
-				const lost = [...before].filter((name) => !after.has(name));
-				const notices = noticesBefore - legalNotices(code);
-				const out = await compress(Buffer.from(code));
-				process.stdout.write(
-					`  ${
-						tool.name.padEnd(26) +
-						kb(out.raw).padStart(10) +
-						kb(out.gzip).padStart(9) +
-						`${(100 - (out.gzip / input.gzip) * 100).toFixed(1)}%`.padStart(8) +
-						kb(out.brotli).padStart(9) +
-						kb(out.zstd).padStart(9) +
-						cost.wall.padStart(7) +
-						cost.cpu.padStart(6) +
-						cost.peak.padStart(8) +
-						formatSecond(result.second).padStart(7)
-					}   ${lossColumn(lost.length, lost.slice(0, 3), notices)}\n`
-				);
-				process.stdout.write(formatProfile(result));
+		const tools = comparisonTools(
+			TOOLS.filter((tool) => wantedStage(tool.stage) && wantedTool(tool.name))
+		);
+		if (tools.length === 0) continue;
+		process.stdout.write(comparisonHeader(REFERENCE_PARSER));
+		for (const tool of tools) {
+			const stage = tool.stage;
+			const result = await measureInWorker(__filename, stage, tool.name, css);
+			if ("error" in result) {
+				process.stdout.write(await comparisonRow(tool, result));
+				continue;
 			}
+			if (stage === "parse") {
+				process.stdout.write(
+					await comparisonRow(tool, result, await agrees(tool.name))
+				);
+				continue;
+			}
+			const code = /** @type {string} */ (result.code);
+			const after = classSelectors(postcss, selectorParser, code);
+			const lost = [...before].filter((name) => !after.has(name));
+			const notices = noticesBefore - legalNotices(code);
+			process.stdout.write(
+				await comparisonRow(
+					tool,
+					result,
+					lossColumn(lost.length, lost.slice(0, 3), notices)
+				)
+			);
 		}
 	}
 };
