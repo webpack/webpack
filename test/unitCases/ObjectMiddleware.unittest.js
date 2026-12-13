@@ -225,6 +225,17 @@ describe("ObjectMiddleware", () => {
 		expect(result[1]).toStrictEqual(buffer);
 	});
 
+	it("keeps different buffers of the same length apart", () => {
+		// 17 buffers of 64 bytes go past the array and into the hashed map
+		const buffers = Array.from({ length: 17 }, (_, i) => Buffer.alloc(64, i));
+		const values = [
+			...buffers,
+			Buffer.from(buffers[0]),
+			Buffer.from(buffers[16])
+		];
+		expect(roundTrip(values)).toStrictEqual(values);
+	});
+
 	it("round-trips a lazy value", () => {
 		// Targets another middleware, as a real lazy targets the binary one
 		/** @type {import("../../lib/serialization/SerializerMiddleware").LazyFunction<{ inside: string }[], PrimitiveSerializableType[], LazyTarget, undefined>} */
