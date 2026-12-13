@@ -5,12 +5,20 @@ require("./helpers/warmup-webpack");
 const fs = require("fs");
 const path = require("path");
 const rimraf = require("rimraf");
-const { byCase, collect, snapshot } = require("./helpers/leakCheck");
+const {
+	activeResources,
+	byCase,
+	collect,
+	leftOpen,
+	snapshot,
+	trackBuild
+} = require("./helpers/leakCheck");
 const loadWatchConfig = require("./helpers/loadWatchConfig");
 const supportsObjectHasOwn = require("./helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("./helpers/supportsOptionalChaining");
 
-/** @import { Compilation, Compiler, Configuration } from ".." */
+/** @import { Tracked } from "./helpers/leakCheck.js" */
+/** @import { Compiler, Configuration } from ".." */
 /** @typedef {{ name: string, target: string | string[] }} Suite */
 /** @typedef {Configuration | ((env: { config: Suite }) => Configuration)} HotConfig */
 
@@ -84,7 +92,7 @@ const closeOrFail = (compiler) =>
  * @param {string} outputDirectory where it emits
  * @param {string} name `category/name`, for its heap snapshot
  * @param {Suite} suite the hot case runner's variant the case runs under
- * @returns {Promise<{ heldPrevious: number, all: WeakRef<Compiler | Compilation>[] }>} how many earlier builds' compilations the open compiler kept after the last update, and everything the builds made
+ * @returns {Promise<{ heldPrevious: number, all: Tracked[] }>} how many earlier builds' compilations the open compiler kept after the last update, and everything the builds made
  */
 const buildUpdates = async (testDirectory, outputDirectory, name, suite) => {
 	const webpack = require("..");
@@ -162,16 +170,20 @@ const buildUpdates = async (testDirectory, outputDirectory, name, suite) => {
 	}
 	options.infrastructureLogging = { level: "none" };
 
-	/** @type {WeakRef<Compiler | Compilation>[]} */
+	/** @type {Tracked[]} */
 	const all = [];
-	/** @type {WeakRef<Compilation>[]} */
-	const compilations = [];
+	/** @type {Tracked[][]} */
+	const builds = [];
 	const compiler = webpack(options);
 	all.push(new WeakRef(compiler));
 	compiler.hooks.thisCompilation.tap("LeakHotCases", (compilation) => {
-		const ref = new WeakRef(compilation);
-		all.push(ref);
-		compilations.push(ref);
+		/** @type {Tracked[]} */
+		const build = [];
+		builds.push(build);
+		trackBuild(compilation, (ref) => {
+			all.push(ref);
+			build.push(ref);
+		});
 	});
 	try {
 		const updates = countUpdates(testDirectory);
@@ -180,7 +192,7 @@ const buildUpdates = async (testDirectory, outputDirectory, name, suite) => {
 			await run(compiler);
 		}
 		// the compiler may keep its last build, and nothing before it
-		const heldPrevious = await collect(compilations.slice(0, -1));
+		const heldPrevious = await collect(builds.slice(0, -1).flat());
 		if (heldPrevious > 0) snapshot("LeakHotCases", `${name}-rebuild`);
 		return { heldPrevious, all };
 	} finally {
@@ -192,9 +204,10 @@ const buildUpdates = async (testDirectory, outputDirectory, name, suite) => {
  * @param {string} testDirectory the case
  * @param {string} name `category/name`
  * @param {Suite} suite the hot case runner's variant the case runs under
- * @returns {Promise<{ heldPrevious: number, alive: number }>} how many earlier builds' compilations an update kept, and how many compilers and compilations outlived closing
+ * @returns {Promise<{ heldPrevious: number, alive: number, open: string[] }>} how many earlier builds' compilations an update kept, how many compilers and compilations outlived closing, and what it left running
  */
 const leaked = async (testDirectory, name, suite) => {
+	const before = activeResources();
 	const outputDirectory = path.join(__dirname, "js", "LeakHotCases", name);
 	rimraf.sync(outputDirectory);
 	fs.mkdirSync(outputDirectory, { recursive: true });
@@ -206,7 +219,7 @@ const leaked = async (testDirectory, name, suite) => {
 	);
 	const alive = await collect(all);
 	if (alive > 0) snapshot("LeakHotCases", name);
-	return { heldPrevious, alive };
+	return { heldPrevious, alive, open: leftOpen(before) };
 };
 
 describe("LeakHotCases", () => {
@@ -245,7 +258,8 @@ describe("LeakHotCases", () => {
 					async () => {
 						expect(await leaked(testDirectory, name, suite)).toEqual({
 							heldPrevious: 0,
-							alive: 0
+							alive: 0,
+							open: []
 						});
 					},
 					120000
