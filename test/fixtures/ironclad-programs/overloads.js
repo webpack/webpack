@@ -79,6 +79,23 @@ const among = (target) => {
 };
 
 /**
+ * @overload
+ * @param {string} target a name
+ * @returns {string} whether it is a name, said
+ */
+/**
+ * @overload
+ * @param {Set<string>} target names
+ * @returns {string} whether one of them is a name, said
+ */
+/**
+ * @param {string | Set<string>} target a name, or names
+ * @returns {string} whether it, or one of them, is a name, said: each copy calls its own copy of `among`
+ * @borrow target
+ */
+const said = (target) => (among(target) ? "yes" : "no");
+
+/**
  * @typedef {object} Hooks
  * @property {((text: string) => number)=} measure what a text weighs
  */
@@ -118,7 +135,7 @@ const weight = (target, hooks = {}) =>
 function overloads(word) {
 	const mapped = shout(word, true, true);
 	const marks = mapped.map === undefined ? "none" : String(mapped.map.length);
-	return `${shout(word)},${loud(word, true)},${mapped.text}:${marks},${among(word)},${among(GROUP)},${weight(word)},${weight(GROUP)}`;
+	return `${shout(word)},${loud(word, true)},${mapped.text}:${marks},${among(word)},${among(GROUP)},${weight(word)},${weight(GROUP)},${said(word)},${said(GROUP)}`;
 }
 
 module.exports = { overloads };
