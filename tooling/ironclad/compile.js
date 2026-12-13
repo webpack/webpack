@@ -2596,6 +2596,28 @@ const compile = async (
 						)
 							? null
 							: foldConstant(site, init, type);
+					// A string or number that may be absent starts so: `let input;`.
+					const absent =
+						type !== undefined &&
+						type !== null &&
+						optionalBase(type) !== null &&
+						(isText(type) || !isOwned(type)) &&
+						(init === 0 ||
+							(site.type(init) === NodeType.Identifier &&
+								site.name(init) === "undefined") ||
+							(site.type(init) === NodeType.Literal &&
+								site.value(init) === null));
+					if (absent) {
+						globals.set(name, type);
+						mutableGlobals.add(prefix + name);
+						module.addGlobal(
+							prefix + name,
+							wasmType(type, binaryen),
+							true,
+							absentConstant(type)
+						);
+						continue;
+					}
 					if (typeof text !== "string" && number === null) {
 						unreadable.set(
 							name,
@@ -2617,6 +2639,24 @@ const compile = async (
 								)
 					);
 				}
+			};
+
+			/**
+			 * A `T | undefined`'s `undefined` as a constant a global starts with, as
+			 * the code reading it marks one.
+			 * @param {string} type a `T | undefined`
+			 * @returns {ExpressionRef} the constant
+			 */
+			const absentConstant = (type) => {
+				const base = /** @type {string} */ (optionalBase(type));
+				if (functionOf(base) !== null) return module.i64.const(ABSENT_FUNCTION);
+				if (base === "f64" || base === "f32") {
+					return module.f64.const_bits(ABSENT_FLOAT_BITS);
+				}
+				if (OPTIONAL_INTEGERS.has(base)) {
+					return module.i64.const(ABSENT_INTEGER);
+				}
+				return module.i32.const(base === "bool" ? ABSENT_BOOL : 0);
 			};
 
 			/**
@@ -2751,6 +2791,12 @@ const compile = async (
 				if (dispatchers.has(name)) return name;
 				dispatchers.add(name);
 				const signature = /** @type {Signature} */ (programMethods.get(own));
+				if (signature.parameters.includes(null) || signature.returns === null) {
+					throw new Refusal(
+						`\`${own}\` is left out: it needs a type for each parameter and for what it returns`,
+						start
+					);
+				}
 				for (const run of runs) {
 					const other = /** @type {Signature} */ (programMethods.get(run));
 					if (
@@ -2771,10 +2817,7 @@ const compile = async (
 						wasmType(/** @type {string} */ (type), binaryen)
 					)
 				];
-				const returns = wasmType(
-					/** @type {string} */ (signature.returns),
-					binaryen
-				);
+				const returns = wasmType(signature.returns, binaryen);
 				const args = () =>
 					parameters.map((type, index) => module.local.get(index, type));
 				module.addFunction(
@@ -5389,6 +5432,44 @@ const compile = async (
 							return { expression: module.f64.const(value), type: "f64" };
 						}
 					}
+					// `NodeType[name]`: each member's name compared in turn, `undefined`
+					// where none is it, as a Rust `match` on the name.
+					const key = site.field(0, Field.property, node);
+					if (
+						site.flag(Flag.computed, node) &&
+						site.type(owner) === NodeType.Identifier &&
+						!lookupLocal(site.name(owner)) &&
+						enums.has(site.name(owner)) &&
+						typeAt(key) === "string"
+					) {
+						const type = typeAt(node);
+						const base = /** @type {string} */ (optionalBase(type));
+						const name = addLocal(binaryen.i32);
+						let result = absentValue(type);
+						const members = [...globalValues].filter(([member]) =>
+							member.startsWith(`${site.name(owner)}.`)
+						);
+						for (const [member, value] of members.reverse()) {
+							result = module.if(
+								stringCall("stringEquals", [
+									module.local.get(name, binaryen.i32),
+									module.i32.const(
+										literalAddress(member.slice(site.name(owner).length + 1))
+									)
+								]),
+								convert(constant(base, value), base, type, node),
+								result
+							);
+						}
+						return {
+							expression: module.block(
+								null,
+								[module.local.set(name, valueAs(key, "string")), result],
+								wasmType(type, binaryen)
+							),
+							type
+						};
+					}
 					// `text[i]`: its character, `undefined` past either end.
 					if (site.flag(Flag.computed, node) && typeAt(owner) === "string") {
 						const text = addLocal(binaryen.i32);
@@ -6706,7 +6787,13 @@ const compile = async (
 						const copied = /** @type {Signature} */ (
 							facts.signatures.get(chosen)
 						);
-						const returnType = /** @type {string} */ (copied.returns);
+						if (copied.parameters.includes(null) || copied.returns === null) {
+							throw new Refusal(
+								`\`${chosen}\` is left out: it needs a type for each parameter and for what it returns`,
+								site.start(node)
+							);
+						}
+						const returnType = copied.returns;
 						// A copy another file declares is called under that file's prefix.
 						const origin = facts.origins.get(chosen);
 						return {
@@ -9828,7 +9915,11 @@ const compile = async (
 				const isLentPlace = (node) =>
 					site.type(node) === NodeType.MemberExpression &&
 					(!site.flag(Flag.computed, node) ||
-						listElement(typeAt(site.field(0, Field.object, node))) !== null);
+						listElement(
+							facts.types.get(
+								rangeKey(site, site.field(0, Field.object, node))
+							) || null
+						) !== null);
 
 				/**
 				 * @param {number} node a static's field, or a call lending one back
