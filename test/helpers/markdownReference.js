@@ -125,8 +125,14 @@ const loadMarkdownReference = async () => {
 		);
 	};
 	/**
-	 * Micromark carries old interruption state through new containers after
-	 * paragraphs and indented code. Verify that boundary independently.
+	 * WORKAROUND(micromark): old interruption state crosses new containers after
+	 * paragraphs and indented code. This test-only profile proves full trees and
+	 * exact HTML with independent prefix and suffix references.
+	 * Upstream issues: https://github.com/micromark/micromark/issues/252 and
+	 * https://github.com/micromark/micromark/issues/272.
+	 * Pending fixes: https://github.com/micromark/micromark/pull/253 and
+	 * https://github.com/micromark/micromark/pull/273.
+	 * Remove once raw paragraph and indented-code regression checks pass.
 	 * @param {string} source Markdown
 	 * @param {MdastNode} actual native semantic tree
 	 * @param {MarkdownParseOptions} options fixture options
