@@ -1,8 +1,20 @@
 "use strict";
 
+const { mdastFirstDiff } = require("./markdownMdast");
+
 /** @import { MarkdownParseOptions } from "../../lib/markdown/syntax-parser.js" */
 /** @import { DefaultTreeAdapterTypes } from "parse5" */
 /** @import { MarkdownCorpusCase } from "./markdownCorpus.js" */
+/** @import { MdastNode } from "./markdownMdast.js" */
+
+/**
+ * @param {import("mdast").Nodes} node a reference node
+ * @returns {boolean} whether a definition could affect a later block
+ */
+const hasDefinition = (node) =>
+	node.type === "definition" ||
+	node.type === "footnoteDefinition" ||
+	("children" in node && node.children.some(hasDefinition));
 
 /**
  * Ignore only the printer's physical line endings and document terminator.
@@ -13,7 +25,7 @@ const normalizeHtml = (html) => html.replace(/\r\n?/g, "\n").replace(/\n$/, "");
 
 /**
  * Load the ESM reference packages once for a Markdown suite.
- * @returns {Promise<{ parse: (source: string, options: MarkdownParseOptions) => import("mdast").Root, render: (source: string, options: MarkdownParseOptions) => string, renderPublished: (testCase: MarkdownCorpusCase) => string, canonicalHtml: (source: string) => string }>} the reference parsers and renderer
+ * @returns {Promise<{ parse: (source: string, options: MarkdownParseOptions) => import("mdast").Root, parserDifference: (source: string, actual: MdastNode, options: MarkdownParseOptions) => string | null, render: (source: string, options: MarkdownParseOptions) => string, renderPublished: (testCase: MarkdownCorpusCase) => string, canonicalHtml: (source: string) => string }>} the reference parsers and renderer
  */
 const loadMarkdownReference = async () => {
 	const [
@@ -69,6 +81,21 @@ const loadMarkdownReference = async () => {
 					: extension
 			);
 	/**
+	 * @param {string} source Markdown
+	 * @param {MarkdownParseOptions} options fixture options
+	 * @returns {import("mdast").Root} unmodified reference tree
+	 */
+	const parse = (source, options) => {
+		const matters = options.frontmatter === true ? "yaml" : options.frontmatter;
+		return mdast.fromMarkdown(source, {
+			extensions: extensions(options),
+			mdastExtensions: [
+				...(options.dialect === "gfm" ? [gfmTreeExtensions()] : []),
+				...(matters ? [matterTree.frontmatterFromMarkdown(matters)] : [])
+			]
+		});
+	};
+	/**
 	 * Canonicalize attributes and table layout whitespace, keeping text exact.
 	 * @param {DefaultTreeAdapterTypes.Node} node an HTML fragment node
 	 * @returns {void}
@@ -92,21 +119,73 @@ const loadMarkdownReference = async () => {
 		if ("content" in node) normalizeTree(node.content);
 	};
 	return {
+		parse,
 		/**
+		 * Micromark retains paragraph-interruption state after indented code.
+		 * Verify that boundary independently, keeping every tree field exact.
 		 * @param {string} source Markdown
+		 * @param {MdastNode} actual native semantic tree
 		 * @param {MarkdownParseOptions} options fixture options
-		 * @returns {import("mdast").Root} reference tree
+		 * @returns {string | null} an unexplained parser difference
 		 */
-		parse: (source, options) => {
-			const matters =
-				options.frontmatter === true ? "yaml" : options.frontmatter;
-			return mdast.fromMarkdown(source, {
-				extensions: extensions(options),
-				mdastExtensions: [
-					...(options.dialect === "gfm" ? [gfmTreeExtensions()] : []),
-					...(matters ? [matterTree.frontmatterFromMarkdown(matters)] : [])
-				]
-			});
+		parserDifference: (source, actual, options) => {
+			const expected = parse(source, options);
+			const difference = mdastFirstDiff(actual, expected);
+			if (
+				difference === null ||
+				actual.children === undefined ||
+				options.frontmatter
+			) {
+				return difference;
+			}
+			let definitions = false;
+			for (let i = 0; i + 1 < expected.children.length; i++) {
+				const node = expected.children[i];
+				definitions = definitions || hasDefinition(node);
+				if (
+					definitions ||
+					node.type !== "code" ||
+					node.position === undefined
+				) {
+					continue;
+				}
+				const start = node.position.start.offset;
+				const offset = node.position.end.offset;
+				if (
+					start === undefined ||
+					offset === undefined ||
+					!/^(?: {4}| {0,3}\t)/.test(source.slice(start))
+				) {
+					continue;
+				}
+				const suffix = source.slice(offset);
+				if (
+					!/^(?:[ \t]*(?:\r\n|\n|\r(?!\n)))* {0,3}(?:>|(?:[*+-]|\d{1,9}[.)])(?=[ \t\r\n]|$))/.test(
+						suffix
+					)
+				) {
+					continue;
+				}
+				const prefix = expected.children.slice(0, i + 1);
+				if (
+					mdastFirstDiff(
+						{ type: "root", children: actual.children.slice(0, i + 1) },
+						{ type: "root", children: prefix }
+					) !== null
+				) {
+					continue;
+				}
+				const independent = parse(suffix, options);
+				if (
+					mdastFirstDiff(actual, {
+						type: "root",
+						children: [...prefix, ...independent.children]
+					}) === null
+				) {
+					return null;
+				}
+			}
+			return difference;
 		},
 		/**
 		 * @param {string} source Markdown

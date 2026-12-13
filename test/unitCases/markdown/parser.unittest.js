@@ -42,6 +42,10 @@ testReference("Markdown reference fidelity", () => {
 	let parseReference = () => {
 		throw new Error("Reference parser was not loaded");
 	};
+	/** @type {Awaited<ReturnType<typeof loadMarkdownReference>>["parserDifference"]} */
+	let parserDifference = () => {
+		throw new Error("Reference parser was not loaded");
+	};
 	/** @type {(source: string, options: MarkdownParseOptions) => string} */
 	let renderReference = () => {
 		throw new Error("Reference renderer was not loaded");
@@ -58,6 +62,7 @@ testReference("Markdown reference fidelity", () => {
 	beforeAll(async () => {
 		const reference = await loadMarkdownReference();
 		parseReference = reference.parse;
+		parserDifference = reference.parserDifference;
 		renderReference = reference.render;
 		renderPublished = reference.renderPublished;
 		canonicalHtml = reference.canonicalHtml;
@@ -87,6 +92,100 @@ testReference("Markdown reference fidelity", () => {
 			canonicalHtml(html.replace("<tbody>", "<tbody>\n\t"))
 		);
 	});
+	it("verifies indented-code boundaries without changing the raw reference", () => {
+		const source = fixture("markdown", "spec-gfm-nested-list-check-state");
+		const options = /** @type {const} */ ({ dialect: "gfm" });
+		const actual = toMdast(source, options);
+		expect(
+			mdastFirstDiff(actual, parseReference(source, options))
+		).not.toBeNull();
+		expect(parserDifference(source, actual, options)).toBeNull();
+		expect(
+			parserDifference(source, actual, { ...options, frontmatter: true })
+		).not.toBeNull();
+	});
+	it("rejects a tree error across many CRLF blank lines", () => {
+		const source = fixture("markdown", "spec-oracle-boundary-blank-lines");
+		const actual = toMdast(source);
+		if (actual.children === undefined) {
+			throw new Error("Root children are missing");
+		}
+		const changed = {
+			...actual,
+			children: actual.children.map((node, index) =>
+				index === 0 ? { ...node, value: "changed code" } : node
+			)
+		};
+		expect(parserDifference(source, changed, {})).not.toBeNull();
+	});
+	it.each([
+		"_shared/oracle-boundary-definition",
+		"_shared/oracle-boundary-nested-definition"
+	])("declines isolated parsing across definitions in %s", (name) => {
+		const source = fixture("markdown", name);
+		const actual = toMdast(source);
+		const raw = mdastFirstDiff(actual, parseReference(source, {}));
+		expect(raw).not.toBeNull();
+		expect(parserDifference(source, actual, {})).toBe(raw);
+	});
+	it.each(["code", "start", "text", "checked"])(
+		"keeps %s differences significant at an indented-code boundary",
+		(field) => {
+			const source = fixture("markdown", "spec-gfm-nested-list-check-state");
+			const options = /** @type {const} */ ({ dialect: "gfm" });
+			/**
+			 * @param {import("../../helpers/markdownMdast").MdastNode} node a native node
+			 * @returns {import("../../helpers/markdownMdast").MdastNode} a tree with one deliberate semantic error
+			 */
+			const change = (node) => ({
+				...node,
+				...(field === "code" && node.type === "code"
+					? { value: "changed code" }
+					: {}),
+				...(field === "start" && node.type === "list" && node.start === 2
+					? { start: 3 }
+					: {}),
+				...(field === "text" && node.type === "text"
+					? { value: "changed text" }
+					: {}),
+				...(field === "checked" && node.type === "listItem"
+					? { checked: true }
+					: {}),
+				children:
+					node.children === undefined ? undefined : node.children.map(change)
+			});
+			expect(
+				parserDifference(source, change(toMdast(source, options)), options)
+			).not.toBeNull();
+		}
+	);
+	const boundaryCases = /** @type {const} */ ([
+		["spec-gfm-nested-list-check-state", 3, 2],
+		["spec-indented-code-ordered-two", 1, 0],
+		["spec-indented-code-nested-two", 2, 1],
+		["spec-indented-code-empty-marker", 2, 1]
+	]);
+	it.each(boundaryCases)(
+		"keeps the pinned cmark list structure for %s",
+		(name, nativeLists, referenceLists) => {
+			const source = fixture("markdown", name);
+			/**
+			 * @param {import("mdast").Nodes | import("../../helpers/markdownMdast").MdastNode} node a semantic tree
+			 * @returns {number} its list count
+			 */
+			const countLists = (node) => {
+				let count = node.type === "list" ? 1 : 0;
+				if ("children" in node && node.children !== undefined) {
+					for (const child of node.children) count += countLists(child);
+				}
+				return count;
+			};
+			// cmark-gfm 7fe8904, CommonMark list items: only paragraphs restrict starts.
+			expect(countLists(toMdast(source))).toBe(nativeLists);
+			// A dependency fix makes this policy stale instead of silently retaining it.
+			expect(countLists(parseReference(source, {}))).toBe(referenceLists);
+		}
+	);
 
 	describe("CommonMark/GFM specification corpus", () => {
 		const corpus =
@@ -175,8 +274,7 @@ testReference("Markdown reference fidelity", () => {
 		);
 		it(`${name} matches the reference parser`, () => {
 			const actual = toMdast(source, options);
-			const reference = parseReference(source, options);
-			const diff = mdastFirstDiff(actual, reference);
+			const diff = parserDifference(source, actual, options);
 			expect(
 				unexplained(
 					diff === null

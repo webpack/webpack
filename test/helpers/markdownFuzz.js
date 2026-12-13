@@ -4,7 +4,7 @@ const fs = require("fs");
 const { markdown } = require("webpack");
 const fc = require("fast-check");
 const { loadMarkdownCorpus } = require("./markdownCorpus");
-const { mdastFirstDiff, toMdast } = require("./markdownMdast");
+const { toMdast } = require("./markdownMdast");
 
 /** @import { MarkdownParseOptions } from "../../lib/markdown/syntax-parser.js" */
 /** @typedef {Awaited<ReturnType<import("./markdownReference").loadMarkdownReference>>} MarkdownReference */
@@ -33,9 +33,10 @@ const integerFrom = (name, fallback, minimum) => {
  * @returns {{ finding: string, message: string } | null} its first disagreement
  */
 const markdownDifference = (reference, source, options) => {
-	const difference = mdastFirstDiff(
+	const difference = reference.parserDifference(
+		source,
 		toMdast(source, options),
-		reference.parse(source, options)
+		options
 	);
 	if (difference !== null) return { finding: "parser", message: difference };
 	const expected = reference.render(source, options);

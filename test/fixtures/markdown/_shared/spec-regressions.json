@@ -250,6 +250,24 @@
         1
       ],
       "changes": "Concatenated the two inputs, as minimized by the seeded fuzzer."
+    },
+    {
+      "fixture": "spec-gfm-nested-list-check-state",
+      "source": "gfm",
+      "examples": [
+        1,
+        277
+      ],
+      "changes": "Concatenated the two inputs, as minimized by the seeded fuzzer."
+    },
+    {
+      "fixture": "spec-crlf-fence-body",
+      "source": "gfm",
+      "examples": [
+        93,
+        1
+      ],
+      "changes": "Concatenated the two inputs and changed line endings to CRLF, as minimized by the seeded fuzzer."
     }
   ]
 }
