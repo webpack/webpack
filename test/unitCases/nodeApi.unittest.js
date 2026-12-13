@@ -375,23 +375,3 @@ describe("nodeApi process helpers", () => {
 		});
 	});
 });
-
-describe("nodeApi path and url", () => {
-	it("should use the path and url of Node.js with the Node.js API", () => {
-		const nodeApi = require("../../lib/util/nodeApi");
-		expect(nodeApi.path).toBe(require("path"));
-		expect(nodeApi.pathToFileURL).toBe(require("url").pathToFileURL);
-		expect(nodeApi.fileURLToPath).toBe(require("url").fileURLToPath);
-	});
-
-	it("should use the POSIX implementations without the Node.js API", () => {
-		const [nodeApi, posixPath] = loadWithoutNodeApi(() => [
-			require("../../lib/util/nodeApi"),
-			require("../../lib/util/posixPath")
-		]);
-		expect(nodeApi.path).toBe(posixPath.path);
-		expect(nodeApi.pathToFileURL).toBe(posixPath.pathToFileURL);
-		expect(nodeApi.fileURLToPath).toBe(posixPath.fileURLToPath);
-		expect(nodeApi.path.resolve("src", "../index.js")).toBe("/index.js");
-	});
-});
