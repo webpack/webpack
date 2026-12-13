@@ -9,6 +9,16 @@ it("should keep exported bindings live, whatever their name or position", async 
 	expect(library.readCommonJs()).toBe(1);
 });
 
+it("should keep a live `{ __proto__ }` shorthand an own property", async () => {
+	const library = await loading;
+	const object = library.protoSnapshot();
+	expect(Object.keys(object)).toEqual(["__proto__"]);
+	expect(Object.getPrototypeOf(object)).toBe(Object.prototype);
+	expect(Object.getOwnPropertyDescriptor(object, "__proto__").value).toEqual({
+		proto: 2
+	});
+});
+
 it("should keep a free global of another module unshadowed", async () => {
 	const library = await loading;
 	expect(library.readGlobals()).toEqual(["global", "global"]);
