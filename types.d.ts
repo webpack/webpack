@@ -2256,7 +2256,7 @@ declare class ChunkGraph {
 	/**
 	 * Gets chunk modules iterable.
 	 */
-	getChunkModulesIterable(chunk: Chunk): Iterable<Module>;
+	getChunkModulesIterable(chunk: Chunk): Iterable<Built>;
 
 	/**
 	 * Gets chunk modules iterable by source type.
@@ -2264,7 +2264,7 @@ declare class ChunkGraph {
 	getChunkModulesIterableBySourceType(
 		chunk: Chunk,
 		sourceType: string
-	): undefined | Iterable<Module>;
+	): undefined | Iterable<Built>;
 
 	/**
 	 * Sets chunk module source types.
@@ -2291,7 +2291,7 @@ declare class ChunkGraph {
 	getOrderedChunkModulesIterable(
 		chunk: Chunk,
 		comparator: (a: Module, b: Module) => 0 | 1 | -1
-	): Iterable<Module>;
+	): Iterable<Built>;
 
 	/**
 	 * Gets ordered chunk modules iterable by source type.
@@ -2300,12 +2300,12 @@ declare class ChunkGraph {
 		chunk: Chunk,
 		sourceType: string,
 		comparator: (a: Module, b: Module) => 0 | 1 | -1
-	): undefined | Iterable<Module>;
+	): undefined | Iterable<Built>;
 
 	/**
 	 * Gets chunk modules.
 	 */
-	getChunkModules(chunk: Chunk): Module[];
+	getChunkModules(chunk: Chunk): Built[];
 
 	/**
 	 * Gets ordered chunk modules.
@@ -2313,7 +2313,7 @@ declare class ChunkGraph {
 	getOrderedChunkModules(
 		chunk: Chunk,
 		comparator: (a: Module, b: Module) => 0 | 1 | -1
-	): Module[];
+	): Built[];
 
 	/**
 	 * Gets chunk module id map.
@@ -2369,7 +2369,7 @@ declare class ChunkGraph {
 	/**
 	 * Gets chunk root modules.
 	 */
-	getChunkRootModules(chunk: Chunk): Module[];
+	getChunkRootModules(chunk: Chunk): Built[];
 
 	/**
 	 * Returns total size of the chunk.
@@ -2466,7 +2466,7 @@ declare class ChunkGraph {
 	/**
 	 * Gets chunk entry modules iterable.
 	 */
-	getChunkEntryModulesIterable(chunk: Chunk): Iterable<Module>;
+	getChunkEntryModulesIterable(chunk: Chunk): Iterable<Built>;
 
 	/**
 	 * Gets chunk entry dependent chunks iterable.
@@ -3711,7 +3711,7 @@ declare class Compilation {
 		prepareModuleExecution: AsyncParallelHook<
 			[ExecuteModuleArgument, ExecuteModuleContext]
 		>;
-		finishModules: AsyncSeriesHook<[Iterable<Module>]>;
+		finishModules: AsyncSeriesHook<[Iterable<Built>]>;
 		finishRebuildingModule: AsyncSeriesHook<[Module]>;
 		unseal: SyncHook<[]>;
 		seal: SyncHook<[]>;
@@ -3722,23 +3722,23 @@ declare class Compilation {
 		 * inspect, analyze, and/or modify the chunk graph.
 		 */
 		afterChunks: SyncHook<[Iterable<Chunk>]>;
-		optimizeDependencies: SyncBailHook<[Iterable<Module>], boolean | void>;
-		afterOptimizeDependencies: SyncHook<[Iterable<Module>]>;
+		optimizeDependencies: SyncBailHook<[Iterable<Built>], boolean | void>;
+		afterOptimizeDependencies: SyncHook<[Iterable<Built>]>;
 		optimize: SyncHook<[]>;
-		optimizeModules: SyncBailHook<[Iterable<Module>], boolean | void>;
-		afterOptimizeModules: SyncHook<[Iterable<Module>]>;
+		optimizeModules: SyncBailHook<[Iterable<Built>], boolean | void>;
+		afterOptimizeModules: SyncHook<[Iterable<Built>]>;
 		optimizeChunks: SyncBailHook<
 			[Iterable<Chunk>, ChunkGroup[]],
 			boolean | void
 		>;
 		afterOptimizeChunks: SyncHook<[Iterable<Chunk>, ChunkGroup[]]>;
-		optimizeTree: AsyncSeriesHook<[Iterable<Chunk>, Iterable<Module>]>;
-		afterOptimizeTree: SyncHook<[Iterable<Chunk>, Iterable<Module>]>;
+		optimizeTree: AsyncSeriesHook<[Iterable<Chunk>, Iterable<Built>]>;
+		afterOptimizeTree: SyncHook<[Iterable<Chunk>, Iterable<Built>]>;
 		optimizeChunkModules: AsyncSeriesBailHook<
-			[Iterable<Chunk>, Iterable<Module>],
+			[Iterable<Chunk>, Iterable<Built>],
 			void
 		>;
-		afterOptimizeChunkModules: SyncHook<[Iterable<Chunk>, Iterable<Module>]>;
+		afterOptimizeChunkModules: SyncHook<[Iterable<Chunk>, Iterable<Built>]>;
 		shouldRecord: SyncBailHook<[], boolean | void>;
 		additionalChunkRuntimeRequirements: SyncHook<
 			[Chunk, Set<string>, RuntimeRequirementsContext]
@@ -3747,10 +3747,10 @@ declare class Compilation {
 			SyncBailHook<[Chunk, Set<string>, RuntimeRequirementsContext], void>
 		>;
 		additionalModuleRuntimeRequirements: SyncHook<
-			[Module, Set<string>, RuntimeRequirementsContext]
+			[Built, Set<string>, RuntimeRequirementsContext]
 		>;
 		runtimeRequirementInModule: HookMap<
-			SyncBailHook<[Module, Set<string>, RuntimeRequirementsContext], void>
+			SyncBailHook<[Built, Set<string>, RuntimeRequirementsContext], void>
 		>;
 		additionalTreeRuntimeRequirements: SyncHook<
 			[Chunk, Set<string>, RuntimeRequirementsContext]
@@ -3762,19 +3762,19 @@ declare class Compilation {
 			>
 		>;
 		runtimeModule: SyncHook<[RuntimeModule, Chunk]>;
-		reviveModules: SyncHook<[Iterable<Module>, Records]>;
-		beforeModuleIds: SyncHook<[Iterable<Module>]>;
-		moduleIds: SyncHook<[Iterable<Module>]>;
-		optimizeModuleIds: SyncHook<[Iterable<Module>]>;
-		afterOptimizeModuleIds: SyncHook<[Iterable<Module>]>;
+		reviveModules: SyncHook<[Iterable<Built>, Records]>;
+		beforeModuleIds: SyncHook<[Iterable<Built>]>;
+		moduleIds: SyncHook<[Iterable<Built>]>;
+		optimizeModuleIds: SyncHook<[Iterable<Built>]>;
+		afterOptimizeModuleIds: SyncHook<[Iterable<Built>]>;
 		reviveChunks: SyncHook<[Iterable<Chunk>, Records]>;
 		beforeChunkIds: SyncHook<[Iterable<Chunk>]>;
 		chunkIds: SyncHook<[Iterable<Chunk>]>;
 		optimizeChunkIds: SyncHook<[Iterable<Chunk>]>;
 		afterOptimizeChunkIds: SyncHook<[Iterable<Chunk>]>;
-		recordModules: SyncHook<[Iterable<Module>, Records]>;
+		recordModules: SyncHook<[Iterable<Built>, Records]>;
 		recordChunks: SyncHook<[Iterable<Chunk>, Records]>;
-		optimizeCodeGeneration: SyncHook<[Iterable<Module>]>;
+		optimizeCodeGeneration: SyncHook<[Iterable<Built>]>;
 		beforeModuleHash: SyncHook<[]>;
 		afterModuleHash: SyncHook<[]>;
 		beforeCodeGeneration: SyncHook<[]>;
@@ -3878,7 +3878,7 @@ declare class Compilation {
 		 * @since 5.113.0
 		 */
 		chunkHashDependencies: SyncHook<[Chunk, Set<Chunk>]>;
-		moduleAsset: SyncHook<[Module, string]>;
+		moduleAsset: SyncHook<[Built, string]>;
 		chunkAsset: SyncHook<[Chunk, string]>;
 		assetPath: SyncWaterfallHook<
 			[string, PathData, undefined | AssetInfo],
