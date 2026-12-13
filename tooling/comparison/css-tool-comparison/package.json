@@ -18,7 +18,7 @@
     "@radix-ui/themes": "3.3.0",
     "@shoelace-style/shoelace": "2.20.1",
     "@swc/css": "0.0.28",
-    "@tabler/core": "1.7.5",
+    "@tabler/core": "1.8.2",
     "@tailwindcss/cli": "4.3.5",
     "@tdewolff/minify": "2.24.8",
     "animate.css": "4.1.1",
@@ -29,7 +29,7 @@
     "clean-css": "5.3.3",
     "crass": "0.12.3",
     "css-tree": "3.2.1",
-    "cssnano": "9.9.0",
+    "cssnano": "10.1.1",
     "cssnano-preset-advanced": "10.0.0",
     "csso": "5.0.5",
     "daisyui": "5.8.3",
@@ -44,7 +44,7 @@
     "open-props": "1.7.23",
     "postcss": "8.5.34",
     "postcss-selector-parser": "7.2.1",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "purecss": "3.1.0",
     "sanitize.css": "13.0.0",
     "semantic-ui-css": "2.5.0",
@@ -53,8 +53,8 @@
     "swiper": "14.5.0",
     "tachyons": "4.12.0",
     "tailwindcss": "4.3.5",
-    "uikit": "3.25.31",
-    "video.js": "10.7.0",
+    "uikit": "3.25.33",
+    "video.js": "10.8.0",
     "water.css": "2.1.1"
   }
 }
