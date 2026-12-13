@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "{console.log(\"labeled\");if(e)console.log(\"flag\")}e||console.log(\"not b",
+		"contains": "e(e){return e}function n(n,o){if(n===\"a\"){let n=e(()=>n);console",
 		"presets": [
 			"default"
 		],

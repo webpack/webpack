@@ -80,26 +80,26 @@ for(;;);while(a);for(x in y);for(x of y);a:;b:{break b}c:for(;;)continue c;switc
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-for(;;);while(a);for(x in y);for(x of y);for(;;)continue;a;switch(a){case 1:case 2:b()}
+for(;;);for(;a;);for(x in y);for(x of y);for(;;)continue;a;switch(a){case 1:case 2:b()}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-for(;;);while(a);for(x in y);for(x of y);for(;;)continue;a;switch(a){case 1:case 2:b()}
+for(;;);for(;a;);for(x in y);for(x of y);for(;;)continue;a;switch(a){case 1:case 2:b()}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
 
 ```
-for(;;);while(a);for(x in y);for(x of y);for(;;)continue;a;switch(a){case 1:case 2:b()}
+for(;;);for(;a;);for(x in y);for(x of y);for(;;)continue;a;switch(a){case 1:case 2:b()}
 ```
 
 ## prints {"mode":"minify","mangle":true,"format":{"comments":"all","wrap_iife":true,"wrap_func_args":true,"webkit":true,"semicolons":false,"preserve_annotations":true,"ie8":true,"safari10":true,"preamble":"/* p */"},"sourceType":"script"}: code
 
 ```
 /* p */
-for(;;);while(a);for(x in y);for(x of y);for(;;)continue
+for(;;);for(;a;);for(x in y);for(x of y);for(;;)continue
 a
 switch(a){case 1:case 2:b()}
 ```
@@ -107,13 +107,13 @@ switch(a){case 1:case 2:b()}
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-for(;;);while(a);for(x in y);for(x of y);for(;;)continue;a;switch(a){case 1:case 2:b()}
+for(;;);for(;a;);for(x in y);for(x of y);for(;;)continue;a;switch(a){case 1:case 2:b()}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-for(;;);while(a);for(x in y);for(x of y);for(;;)continue;a;switch(a){case 1:case 2:b()}
+for(;;);for(;a;);for(x in y);for(x of y);for(;;)continue;a;switch(a){case 1:case 2:b()}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,10 +1,10 @@
 [
-  {
-    "relation": "idempotence",
-    "contains": "rename-only: c -> b",
-    "presets": [
-      "default"
-    ],
-    "why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing the remaining token sequence"
-  }
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: c -> b",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the mangler ranks names before compression, which can change their order on a second pass"
+	}
 ]

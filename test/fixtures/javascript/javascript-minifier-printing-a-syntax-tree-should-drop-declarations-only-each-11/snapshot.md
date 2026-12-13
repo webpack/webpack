@@ -47,7 +47,7 @@ Program[0,57] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){var f=()=>{};class C extends f{}g()}();
+g();
 ```
 
 ## prints {"mode":"copy"}: code

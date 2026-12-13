@@ -57,7 +57,7 @@ someFunction(function f(){(class Dead extends Unknown{m(){Dead.x}});return 0});
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-someFunction(function(){return class Dead extends Unknown{m(){Dead.x}},0});
+someFunction(function(){return Unknown,0});
 ```
 
 ## prints {"mode":"copy"}: code

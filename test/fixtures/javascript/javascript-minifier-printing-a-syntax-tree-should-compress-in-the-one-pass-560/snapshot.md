@@ -94,7 +94,7 @@ if(q)for(;;){if(y)z()}else w();if(q)for(;;){if(x)break;else if(y)z()}else w();if
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-if(q)for(;;){if(y)z()}else w();if(q)for(;!x;){if(y)z()}else w();if(q)while(a){if(y)z()}else w();if(q)while(a)y?z():v();else w();
+if(q)for(;;)y&&z();else w();if(q)for(;!x;)y&&z();else w();if(q)for(;a;)y&&z();else w();if(q)for(;a;)y?z():v();else w();
 ```
 
 ## prints {"mode":"copy"}: code

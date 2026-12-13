@@ -115,11 +115,11 @@ throws: Unexpected token (2:11)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function unread(flag){console.log("unread",flag)}unread(0),unread(1);function other(flag){if(!flag)console.log("else")}other(0),other(1);function read(flag){if(flag)function helper(){return 1}return typeof helper}console.log(read(0),read(1));function evaluated(flag){if(flag)function helper(){}return eval("typeof helper")}console.log(evaluated(0),evaluated(1));
+function unread(flag){console.log("unread",flag)}unread(0),unread(1);function other(flag){flag||console.log("else")}other(0),other(1);function read(flag){if(flag)function helper(){return 1}return typeof helper}console.log(read(0),read(1));function evaluated(flag){if(flag)function helper(){}return eval("typeof helper")}console.log(evaluated(0),evaluated(1));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function unread(flag){console.log("unread",flag)}unread(0),unread(1);function other(flag){if(!flag)console.log("else")}other(0),other(1);function read(flag){if(flag)function helper(){return 1}return typeof helper}console.log(read(0),read(1));function evaluated(flag){if(flag)function helper(){}return eval("typeof helper")}console.log(evaluated(0),evaluated(1));
+function unread(flag){console.log("unread",flag)}unread(0),unread(1);function other(flag){flag||console.log("else")}other(0),other(1);function read(flag){if(flag)function helper(){return 1}return typeof helper}console.log(read(0),read(1));function evaluated(flag){if(flag)function helper(){}return eval("typeof helper")}console.log(evaluated(0),evaluated(1));
 ```

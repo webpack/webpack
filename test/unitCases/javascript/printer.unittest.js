@@ -579,6 +579,39 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		expect(decodeLine(joined.map.mappings).get(4)).toEqual([2, 1]);
 	});
 
+	it("should print a while as for(;t;) alike with a source map, mapping its test", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = fixture(
+			"javascript",
+			"minify-while-as-for-with-a-source-map"
+		);
+		const plain = new SourceProcessor().process(source, {
+			mode: "minify",
+			compress: { toplevel: false },
+			mangle: false
+		});
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(source, {
+				mode: "minify",
+				compress: { toplevel: false },
+				mangle: false,
+				source: "a.js"
+			})
+		);
+		expect(mapped.code).toBe(plain.code);
+		expect(mapped.code).toContain("for(log(queue);queue.length>1;)");
+		const segments = decodeLine(mapped.map.mappings);
+		// The `;` put after `for(` moves the test's names on by one.
+		expect(
+			["queue.length", "queue.pop"].map((part) =>
+				segments.get(mapped.code.indexOf(part))
+			)
+		).toEqual([
+			[2, 8],
+			[2, 30]
+		]);
+	});
+
 	it("should map what a reduced call holds where a loop's head cuts its parentheses", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
 		const unwrapped =
@@ -591,10 +624,10 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 					{ mode: "minify", mangle: false, source: "a.js" }
 				)
 			);
-		expect(unwrapped.code).toBe("while(tick(),ready())work();");
+		expect(unwrapped.code).toBe("for(;tick(),ready();)work();");
 		const segments = decodeLine(unwrapped.map.mappings);
-		expect(segments.get(6)).toEqual([2, 2]);
-		expect(segments.get(13)).toEqual([3, 9]);
+		expect(segments.get(5)).toEqual([2, 2]);
+		expect(segments.get(12)).toEqual([3, 9]);
 		expect(segments.get(21)).toEqual([6, 1]);
 	});
 
@@ -2597,10 +2630,13 @@ describe("one-pass minify of reads and calls on literals", () => {
 			"javascript",
 			"one-pass-minify-of-reads-and-calls-on-literals-should-keep-only-what-the-sides"
 		);
-		// A relation throws on a symbol, which `==` does not: it stays.
+		// Unknown operands of a relation may run code when converted.
 		expect(
 			minifyOnePass(source, { compress: {}, mangle: false }).code
 		).toMatchSnapshot();
+		expect(
+			minifyOnePass(source, { compress: { unsafe: true }, mangle: false }).code
+		).toBe("a,b,c(),d,a(),b;");
 		// An object's `valueOf` may run where conversions are not taken as pure.
 		expect(
 			minifyOnePass(source, {
@@ -2763,7 +2799,7 @@ describe("one-pass minify of reads and calls on literals", () => {
 				{ compress: {}, mangle: false }
 			).code
 		).toMatchSnapshot();
-		// Beside a key that runs code, a static `prototype` keeps the class too, as making it throws.
+		// A static key can run conversion code or evaluate to `prototype`.
 		const throwing = fixture(
 			"javascript",
 			"one-pass-minify-of-reads-and-calls-on-literals-should-keep-only-what-the-5"
@@ -2778,6 +2814,12 @@ describe("one-pass minify of reads and calls on literals", () => {
 		expect(
 			runProgram(minifyOnePass(program, { compress: {}, mangle: false }).code)
 		).toBe("TypeError\nTypeError\nTypeError");
+		expect(
+			runProgram(
+				minifyOnePass(program, { compress: { unsafe: true }, mangle: false })
+					.code
+			)
+		).toBe("TypeError\nTypeError");
 	});
 
 	it("should fold a value read only by its null check into the optional chain it prints as", () => {
@@ -5524,5 +5566,18 @@ describe("one-pass minify of a deleted template", () => {
 			return "";
 		});
 		expect(calls).toBe(1);
+	});
+});
+
+describe("what a function's body names, across runs", () => {
+	it("should keep an alias an `arguments` write passes whatever ran before", () => {
+		const options = { compress: {}, mangle: true };
+		const name = "minify-arguments-alias-across-runs";
+		// Its function is numbered as the next one's and names no `arguments`.
+		minifyOnePass(fixture("javascript", `${name}-2`), options);
+		const source = fixture("javascript", name);
+		expect(runProgram(minifyOnePass(source, options).code)).toBe(
+			runProgram(source)
+		);
 	});
 });

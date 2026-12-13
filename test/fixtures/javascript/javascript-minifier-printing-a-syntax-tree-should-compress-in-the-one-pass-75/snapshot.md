@@ -75,7 +75,7 @@ a=[Infinity][0]/x;b=[Infinity][0]**x;c=-[Infinity][0];d=[Infinity][0]?.toFixed()
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-a=[1/0][0]/x,b=[1/0][0]**x,c=-[1/0][0],d=[1/0][0]?.toFixed(),e=x/[1/0][0];
+a=[1/0][0]/x,b=[1/0][0]**x,c=-[1/0][0],d="Infinity",e=x/[1/0][0];
 ```
 
 ## prints {"mode":"copy"}: code

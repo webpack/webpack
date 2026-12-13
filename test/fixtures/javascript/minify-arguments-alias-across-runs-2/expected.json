@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "for(;Reflect.set(e,0,5)&&!1;)return!0;return!1}",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

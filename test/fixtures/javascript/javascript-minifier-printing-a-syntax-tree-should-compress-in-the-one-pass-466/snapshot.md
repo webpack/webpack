@@ -45,7 +45,7 @@ if(p){if(c)switch(d){case 1:x()}}else z();
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-if(p){if(c)if(d===1)x()}else z();
+if(p)c&&d===1&&x();else z();
 ```
 
 ## prints {"mode":"copy"}: code

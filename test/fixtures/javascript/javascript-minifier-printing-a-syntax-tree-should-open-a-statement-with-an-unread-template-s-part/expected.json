@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(function(){h()||g()})()}}new n,g()||((function(",
+		"contains": "class n{constructor({a:n,...t}={}){if(g())return;",
 		"presets": [
 			"default"
 		],

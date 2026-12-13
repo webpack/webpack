@@ -138,13 +138,13 @@ function block(){let unset;return typeof unset}function loop(limit){var seen=[];
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function block(){return"undefined"}function loop(limit){var seen=[];for(var i=0;i<limit;i++)seen.push("undefined","undefined");return seen}function commented(){return"undefined"}function early(){try{return typeof later}catch(error){return error.name}}console.log(block(),loop(2),commented(),early());
+function block(){return"undefined"}function loop(limit){for(var seen=[],i=0;i<limit;i++)seen.push("undefined","undefined");return seen}function commented(){return"undefined"}function early(){try{return typeof later}catch(error){return error.name}}console.log(block(),loop(2),commented(),early());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function block(){return"undefined"}function loop(e){var t=[];for(var o=0;o<e;o++)t.push("undefined","undefined");return t}function commented(){return"undefined"}function early(){try{return typeof later}catch(e){return e.name}}console.log(block(),loop(2),commented(),early());
+function block(){return"undefined"}function loop(e){for(var t=[],o=0;o<e;o++)t.push("undefined","undefined");return t}function commented(){return"undefined"}function early(){try{return typeof later}catch(e){return e.name}}console.log(block(),loop(2),commented(),early());
 ```
 
 ## prints {"mode":"copy"}: code
