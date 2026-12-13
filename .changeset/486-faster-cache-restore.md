@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Speed up restoring the persistent cache.
+Speed up storing and restoring the persistent cache.
