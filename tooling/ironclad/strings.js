@@ -60,10 +60,12 @@ function stringSetUnit(text, index, code) {
 }
 
 /**
- * @param {i32} text a string
+ * Takes one more reference; an absent string, `0`, has none to count.
+ * @param {i32} text a string, or `0` for none
  * @returns {void}
  */
 function stringRetain(text) {
+	if (text === 0) return;
 	const count = load32(text);
 	if (count > 0) store32(text, count + 1);
 }

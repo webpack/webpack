@@ -159,4 +159,4 @@ const compare = async (file, calls, options = {}) => {
 	return mismatches;
 };
 
-module.exports = { compare, formatMismatch };
+module.exports = { compare, formatMismatch, loadFresh };

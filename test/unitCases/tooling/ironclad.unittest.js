@@ -2653,6 +2653,74 @@ describe("ironclad/compiled programs", () => {
 		expect(trapped.sort()).toEqual(["enterNode", "exitNode", "walkRun"]);
 	}, 240000);
 
+	it("parses through a facade of the parser's own API, its path reading WebAssembly's memory", async () => {
+		const { loadHtmlParser } = require("../../../tooling/ironclad/html-parser");
+		const real = require("../../../lib/html/syntax-parser");
+		const { fixture } = require("../../helpers/fixture");
+		const facade = await loadHtmlParser();
+		/**
+		 * @param {typeof real} parser the parser whose path reads the tree
+		 * @param {number} node a node
+		 * @returns {string[]} each node under it: its type, name, value and attributes
+		 */
+		const read = (parser, node) => {
+			const { A, Field, Part } = parser;
+			/** @type {string[]} */
+			const lines = [];
+			for (
+				let i = 0, child = A.child(0, node);
+				child !== 0;
+				child = A.child(++i, node)
+			) {
+				let line = `${A.type(child)} ${A.name(child)} ${A.value(child)} ${A.textOf(Part.publicId, child)}`;
+				for (let k = 0; k < A.fieldCount(Field.attributes, child); k++) {
+					const attribute = A.field(k, Field.attributes, child);
+					line += ` ${A.name(attribute)}=${A.value(attribute)}`;
+				}
+				lines.push(line, ...read(parser, child));
+			}
+			return lines;
+		};
+		/** @type {[import("../../helpers/fixture").FixtureLanguage, string, Record<string, boolean>][]} */
+		const documents = [
+			["html", "minimize-collapse-whitespace", {}],
+			["xml", "invariants-extra-internal-subset-and-entities", { xml: true }],
+			["xml", "svg-minification-stylesheet-pi", { xml: true }]
+		];
+		for (const [lang, name, options] of documents) {
+			const source = fixture(lang, name);
+			expect(read(facade, facade.parseHtml(source, 0, options))).toEqual(
+				read(real, real.parseHtml(source, 0, options))
+			);
+		}
+		// A trap ends that instance, and the next parse gets a fresh one.
+		const source = fixture("html", "minimize-collapse-whitespace");
+		expect(() =>
+			facade.parseHtml(source, 0, { fragmentContext: "t\u00e9" })
+		).toThrow(WebAssembly.RuntimeError);
+		expect(read(facade, facade.parseHtml(source))).toEqual(
+			read(real, real.parseHtml(source))
+		);
+		/**
+		 * @param {string[]} log where each token is written
+		 * @returns {import("../../../lib/html/syntax-tokenizer").HtmlTokenCallbacks} callbacks writing to it
+		 */
+		const recorder = (log) => ({
+			openTag: (input, start, end) => {
+				log.push(`open ${start} ${end}`);
+				return end;
+			}
+		});
+		/** @type {string[]} */
+		const expected = [];
+		real.tokenize(source, 0, recorder(expected));
+		/** @type {string[]} */
+		const got = [];
+		facade.tokenize(source, 0, recorder(got));
+		expect(got).toEqual(expected);
+		expect(facade.tokenize(source)).toBe(real.tokenize(source));
+	}, 240000);
+
 	it("matches Node.js on what the html5lib and xmlconf harnesses call, compiled with the parser", async () => {
 		const {
 			compile,
@@ -4581,6 +4649,13 @@ describe("ironclad/strings", () => {
 		);
 		strings.stringRelease(text);
 		expect(heap.liveBlocks()).toBe(live);
+	});
+
+	it("runs on Node.js: retains nothing for an absent string, leaving the heap's own words alone", () => {
+		const bump = memory.load32(0);
+		strings.stringRetain(0);
+		strings.stringRelease(0);
+		expect(memory.load32(0)).toBe(bump);
 	});
 
 	it("runs on Node.js: orders strings unit by unit, as `<` does", () => {
