@@ -2247,7 +2247,10 @@ const secondPassReports = (minify, mangle, compress, printed, module) => {
 	};
 	const renamed = again(mangle);
 	if (renamed !== null && renamed !== printed) {
-		reports.push(renameReport(printed, renamed, module));
+		reports.push({
+			...renameReport(printed, renamed, module),
+			again: { pass: "mangled", text: renamed }
+		});
 	}
 	// The one pass owes all it compresses: a second one finds nothing more.
 	const compressed = again(compress);
@@ -2257,7 +2260,8 @@ const secondPassReports = (minify, mangle, compress, printed, module) => {
 		reports.push({
 			relation: "second pass",
 			what: `${delta < 0 ? "shrinks" : delta > 0 ? "grows" : "changes"}, ${signed(delta)}`,
-			repro: `    ${oneLine(printed.slice(at, at + 70), 70)}\n      -> ${oneLine(compressed.slice(at, at + 70), 70)}`
+			repro: `    ${oneLine(printed.slice(at, at + 70), 70)}\n      -> ${oneLine(compressed.slice(at, at + 70), 70)}`,
+			again: { pass: "compressed", text: compressed }
 		});
 	}
 	const left = residues(printed, module);

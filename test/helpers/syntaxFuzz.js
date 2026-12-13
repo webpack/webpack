@@ -142,11 +142,13 @@ const shown = (read) => {
  * @param {InvariantFinding} finding what broke
  * @returns {string[]} Markdown lines, none for a parse finding or a cut source
  */
-const printedLines = (syntax, source, { label, preset }) => {
+const printedLines = (syntax, source, { label, preset, report }) => {
 	if (label !== "fuzz" || preset === "parse") return [];
 	const printer = syntax.printers(source).find(({ name }) => name === preset);
 	if (printer === undefined) return [];
-	const reprint = printer.reprint || printer.minify;
+	const pass = report.again;
+	// The relation's own second pass where it ran one, as a reprint never moves it.
+	const reprint = pass ? () => pass.text : printer.reprint || printer.minify;
 	/** @type {string | null} */
 	let printed = null;
 	/** @type {string | null} */
@@ -158,7 +160,7 @@ const printedLines = (syntax, source, { label, preset }) => {
 		// `shown` below reports what threw.
 	}
 	const lines = [
-		`Printed under \`${preset}\`, then printed again, as JSON strings:`,
+		`Printed under \`${preset}\`, then ${pass ? pass.pass : "printed"} again, as JSON strings:`,
 		codeBlock(
 			[
 				`source:  ${JSON.stringify(source)}`,

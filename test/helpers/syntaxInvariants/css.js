@@ -1112,6 +1112,8 @@ const LAYOUT_SPACE = /^(?:Comma|Colon|Semicolon|Declaration|QualifiedRule|AtRule
 const LAYOUT_SPACE_BEFORE = /^(?:Comma|Semicolon|Declaration|QualifiedRule|AtRule)\b|^Delim [>+~-]$/;
 // Outside a selector, whitespace beside these is what a math function needs.
 const SIGN = /^Delim [+-]$/;
+// An at-rule's block items follow its prelude: whitespace before one ends it.
+const BLOCK_ITEM = /^(?:Declaration|QualifiedRule|AtRule)\b/;
 
 /**
  * Whether whitespace beside a part says something outside a selector: a sign
@@ -1140,7 +1142,8 @@ const readsSpace = (part) => {
  * mean the same apart or juxtaposed, as a comment between them prints as a
  * space, but for a `+` or `-`: `calc(1px+ 2px)` is invalid, and a custom
  * property keeps the space for the `calc()` it is substituted into. A `var()`
- * may stand for a sign, so the space beside one is kept as well.
+ * may stand for a sign, so the space beside one is kept as well. A space
+ * before a block's first item ends a prelude: `@a+ {}` is `@a+{}`.
  * @param {string} css a stylesheet
  * @returns {string} its meaning, as the JSON of each node's head and parts
  */
@@ -1233,7 +1236,8 @@ const withLayout = (children, selector) => {
 				after === children.length ||
 				(selector
 					? LAYOUT_SPACE.test(before[0]) || LAYOUT_SPACE_BEFORE.test(next[0])
-					: !readsSpace(before) && !readsSpace(next))
+					: BLOCK_ITEM.test(next[0]) ||
+						(!readsSpace(before) && !readsSpace(next)))
 			) {
 				continue;
 			}
