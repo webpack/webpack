@@ -979,6 +979,7 @@ const checkFile = (code, filename, runtime) => {
  * @property {string} filename its absolute path
  * @property {string} file its name, for messages
  * @property {string} prefix put before its functions and globals, `""` for the entry
+ * @property {boolean} lazy whether only a `require` inside a function reaches it, so a refusal of its top-level code leaves it out
  */
 
 /**
@@ -1035,15 +1036,27 @@ const isCompileTimeOnly = (site, statement, compileTimeOnly) => {
 /**
  * @param {string} source a file's source
  * @param {string} at its absolute path
- * @returns {string[]} each program file it requires, in order: runtime files and `memory.js` left out
+ * @returns {{ filename: string, lazy: boolean }[]} each program file it requires, in order, and whether only from inside a function: runtime files and `memory.js` left out
  */
 const requiredFiles = (source, at) => {
-	/** @type {string[]} */
+	/** @type {{ filename: string, lazy: boolean }[]} */
 	const required = [];
 	const compileTimeOnly = compileTimeOnlyOf(source, at);
+	// Where each function is, met before what it holds.
+	/** @type {[number, number][]} */
+	const functionRanges = [];
+	/**
+	 * @param {JavascriptPath} site the path
+	 */
+	const enter = (site) => {
+		functionRanges.push([site.start(site.node), site.end(site.node)]);
+	};
 	// In order, those in functions too: linked, a late `require` runs with the rest.
 	new JavascriptSourceProcessor()
 		.use({
+			[NodeType.FunctionDeclaration]: enter,
+			[NodeType.FunctionExpression]: enter,
+			[NodeType.ArrowFunctionExpression]: enter,
 			[NodeType.VariableDeclaration]: (site) => {
 				if (isCompileTimeOnly(site, site.node, compileTimeOnly)) return;
 				const count = site.fieldCount(Field.declarations, site.node);
@@ -1058,14 +1071,22 @@ const requiredFiles = (source, at) => {
 						imported.filename !== MEMORY_FILE &&
 						!RUNTIME_FILES.has(imported.filename)
 					) {
-						required.push(imported.filename);
+						const start = site.start(site.node);
+						required.push({
+							filename: imported.filename,
+							lazy: functionRanges.some(
+								([from, to]) => from <= start && start < to
+							)
+						});
 					}
 				}
 			}
 		})
 		.process(source, { sourceType: "script" });
 	// The error classes it names come from the prelude, linked before it.
-	if (preludeOf(source) !== null) required.unshift(ERRORS_FILE);
+	if (preludeOf(source) !== null) {
+		required.unshift({ filename: ERRORS_FILE, lazy: false });
+	}
 	return required;
 };
 
@@ -1078,21 +1099,45 @@ const programFiles = (code, filename) => {
 	/** @type {ProgramFile[]} */
 	const files = [];
 	const seen = new Set([filename]);
+	// Each file a top-level `require` reaches from the entry, through others alike.
+	const eager = new Set([filename]);
+	/** @type {Map<string, string[]>} */
+	const eagerEdges = new Map();
 	/**
 	 * @param {string} source a file's source
 	 * @param {string} at its absolute path
 	 */
 	const visit = (source, at) => {
-		for (const required of requiredFiles(source, at)) {
+		/** @type {string[]} */
+		const edges = [];
+		eagerEdges.set(at, edges);
+		for (const { filename: required, lazy } of requiredFiles(source, at)) {
+			if (!lazy) edges.push(required);
 			if (seen.has(required)) continue;
 			seen.add(required);
 			const text = fs.readFileSync(required, "utf8");
 			visit(text, required);
-			files.push({ code: text, filename: required, file: "", prefix: "" });
+			files.push({
+				code: text,
+				filename: required,
+				file: "",
+				prefix: "",
+				lazy: true
+			});
 		}
 	};
 	visit(code, filename);
-	files.push({ code, filename, file: "", prefix: "" });
+	const queue = [filename];
+	while (queue.length > 0) {
+		for (const next of eagerEdges.get(/** @type {string} */ (queue.pop())) ||
+			[]) {
+			if (eager.has(next)) continue;
+			eager.add(next);
+			queue.push(next);
+		}
+	}
+	for (const file of files) file.lazy = !eager.has(file.filename);
+	files.push({ code, filename, file: "", prefix: "", lazy: false });
 	return files;
 };
 
@@ -1698,6 +1743,9 @@ const compile = async (
 		// Why each class left out was, by name: code using it refuses.
 		/** @type {Map<string, string>} */
 		const leftOutClasses = new Map();
+		// Why each file left out was, by its path: a function requiring it refuses.
+		/** @type {Map<string, string>} */
+		const leftOutFiles = new Map();
 		// Each record whose drop glue is in the module.
 		/** @type {Set<string>} */
 		const gluedRecords = new Set();
@@ -2110,6 +2158,16 @@ const compile = async (
 					// A class is named by its own name, its methods behind its file's prefix.
 					if (programClasses.has(local)) continue;
 					const origin = facts.origins.get(local);
+					const leftOut =
+						origin === undefined
+							? undefined
+							: leftOutFiles.get(origin.filename);
+					if (leftOut !== undefined) {
+						throw new Refusal(
+							`\`${local}\` is in a file left out: ${leftOut}`,
+							start
+						);
+					}
 					const theirPrefix =
 						origin === undefined
 							? undefined
@@ -7790,6 +7848,8 @@ const compile = async (
 					const body = site.field(0, Field.consequent, next);
 					if (
 						site.type(id) !== NodeType.Identifier ||
+						// A number or string the map copies out needs no entry held.
+						!isOwned(optionalBase(typeAt(id)) || typeAt(id)) ||
 						(!array &&
 							(map === init ||
 								keyOf(optionalBase(typeAt(map)) || typeAt(map)) === null)) ||
@@ -14495,13 +14555,25 @@ const compile = async (
 		let exports = {};
 		// Dependencies first, as Node.js runs them: a file reads what it imports already lowered.
 		for (const program of files) {
-			const lowered = lowerFile(
-				program.code,
-				program.file,
-				program.filename,
-				program.prefix,
-				false
-			);
+			const started = starts.length;
+			/** @type {Record<string, Signature>} */
+			let lowered;
+			try {
+				lowered = lowerFile(
+					program.code,
+					program.file,
+					program.filename,
+					program.prefix,
+					false
+				);
+			} catch (err) {
+				// A file only a function requires, whose top-level code refuses, is left
+				// out: a function requiring it refuses, which matters where it is reached.
+				if (!program.lazy || !(err instanceof Error)) throw err;
+				starts.length = started;
+				leftOutFiles.set(program.filename, err.message.split("\n", 1)[0]);
+				continue;
+			}
 			if (program.prefix === "") exports = lowered;
 		}
 		// An export's types are known: the checker refuses one that is not.
