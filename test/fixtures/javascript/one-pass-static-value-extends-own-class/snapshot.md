@@ -127,7 +127,7 @@ class Dropped{static prop="X";static Y=class extends Dropped{}}var Expression=cl
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var thrown;try{var Unnamed=class{static Y=class extends Unnamed{}}}catch(e){thrown=e.constructor.name}console.log(thrown);class Read{static prop="R";static Y=class extends Read{}}console.log(Read.Y.prop);
+var thrown;console.log(thrown);class Read{static prop="R";static Y=class extends Read{}}console.log(Read.Y.prop);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

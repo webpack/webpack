@@ -105,7 +105,7 @@ function q(){if(a)return;if(c)return;b()}function r(){if(a<1)return;if(c)return;
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function q(){if(!a&&!c)b()}function r(){if(!(a<1||c))b()}function s(){if(!a&&!c&&t)x()}function u(){if(!(a.b||f()||x==1))b()}
+function q(){if(!a&&!c)b()}function r(){a<1||c||b()}function s(){if(!a&&!c&&t)x()}function u(){a.b||f()||x==1||b()}
 ```
 
 ## prints {"mode":"copy"}: code

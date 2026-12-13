@@ -1,0 +1,1 @@
+[{"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020,"behavior":true}]

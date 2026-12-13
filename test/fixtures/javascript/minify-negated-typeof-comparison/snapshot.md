@@ -130,7 +130,7 @@ export function check(type){if(typeof type==="function"){}else if(typeof type!==
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-export function check(type){if("function"!=typeof type)if("object"!=typeof type||type.kind!==1)return;console.log(type)}export function loose(value){if(value!=null)console.log(value);return"string"!=typeof value}console.log("function"),check(1),check({kind:1}),console.log(loose(null),loose("x"));
+export function check(type){if("function"!=typeof type)if("object"!=typeof type||type.kind!==1)return;console.log(type)}export function loose(value){value==null||console.log(value);return"string"!=typeof value}console.log("function"),check(1),check({kind:1}),console.log(loose(null),loose("x"));
 ```
 
 ## prints {"mode":"copy"}: code

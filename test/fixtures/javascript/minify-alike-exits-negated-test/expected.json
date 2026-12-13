@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "idempotence",
-		"contains": "(function(){r.push(\"read\")}(),e()),1}",
+		"contains": "(r.push(\"read\"),e()),1}",
 		"presets": [
 			"default"
 		],

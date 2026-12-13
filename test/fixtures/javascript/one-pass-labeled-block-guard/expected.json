@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "{t.push(\"a\");o||t.push(\"b\")}return t.join(\",\")}c",
+		"contains": "o.push(\"start\");if(!e)o.push(\"rest\"),o.push(\"end\");return o.join",
 		"presets": [
 			"default"
 		],

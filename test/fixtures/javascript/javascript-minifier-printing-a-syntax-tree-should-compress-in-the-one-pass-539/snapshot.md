@@ -99,7 +99,7 @@ if(xxx){foo}else if(false){bar}if(xxx){foo}else if(false){bar}else{baz}if(xxx){f
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-if(xxx)foo;xxx?foo:baz,xxx?foo:bar;if(x)a();else var q;
+xxx&&foo,xxx?foo:baz,xxx?foo:bar;if(x)a();else var q;
 ```
 
 ## prints {"mode":"copy"}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";t||e.push(\"two\");if(t){e.push(\"bare\");if(e.leng",
+		"contains": "{e.push(\"bare\");if(e.length)e.push(\"again\")}e.push(\"try\");if(t)r",
 		"presets": [
 			"default"
 		],

@@ -71,7 +71,7 @@ function f(){let i;for(;g();)i=0}for(let j;g();)j=h();while(g())1;for(x in y)2;f
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-function f(){for(;g(););}for(;g();)h();while(g());for(x in y);for(;g();)a;
+function f(){for(;g(););}for(;g();)h();for(;g(););for(x in y);for(;g();)a;
 ```
 
 ## prints {"mode":"copy"}: code

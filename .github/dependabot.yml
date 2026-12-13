@@ -42,6 +42,7 @@ updates:
       - "/tooling/comparison/html-tool-comparison"
       - "/tooling/comparison/js-tool-comparison"
       - "/tooling/comparison/xml-tool-comparison"
+      - "/tooling/comparison/markdown-tool-comparison"
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 3

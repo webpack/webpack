@@ -395,7 +395,7 @@ Program[0,1799] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(global,factory){module.exports=factory()}(0,function(){if(Array.prototype.some)return isUndefined(function(){(function(){!function(key){if(!isArray(key))for(loadLocale(),l=isoDates.length;i<l;)if(isoDates[i][1].exec())isoTimes[i][1].exec()}(config._l)}().isValid())}._locale),extend(function(){if(firstTime)for(i=0;arguments.length;)if("object"==typeof arguments[i])for(key in arguments[0])hasOwnProp()});"Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday".split();function loadLocale(name){module.exports;if(key)if(isUndefined(values))globalLocale=data;else if(console.warn)console.warn()}deprecate()});
+!function(global,factory){module.exports=factory()}(0,function(){if(Array.prototype.some)return isUndefined(function(){(function(){!function(key){if(!isArray(key))for(loadLocale(),l=isoDates.length;i<l;)isoDates[i][1].exec()&&isoTimes[i][1].exec()}(config._l)}().isValid())}._locale),extend(function(){if(firstTime)for(i=0;arguments.length;)if("object"==typeof arguments[i])for(key in arguments[0])hasOwnProp()});"Sunday_Monday_Tuesday_Wednesday_Thursday_Friday_Saturday".split();function loadLocale(name){module.exports;if(key)isUndefined(values)?globalLocale=data:console.warn&&console.warn()}deprecate()});
 ```
 
 ## prints {"mode":"copy"}: code

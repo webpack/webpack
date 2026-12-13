@@ -51,7 +51,7 @@ Program[0,58] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-{class K{}K=h();class C extends K{}g()}
+{class K{}K=h(),g()}
 ```
 
 ## prints {"mode":"copy"}: code

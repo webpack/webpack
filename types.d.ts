@@ -145,6 +145,7 @@ import {
 	internString,
 	isDualStringBufferCachingEnabled
 } from "webpack-sources/types/helpers/stringBufferUtils";
+import { ResourceLimits } from "worker_threads";
 type Profile = import("inspector").Profiler.Profile;
 type SetSamplingIntervalParameterType =
 	import("inspector").Profiler.SetSamplingIntervalParameterType;
@@ -409,11 +410,11 @@ declare abstract class AssetBytesGenerator extends Generator<AssetNormalModule> 
 	 */
 	generateError(
 		error: Error,
-		module: AssetNormalModule,
+		module: Built<AssetNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
-declare abstract class AssetBytesParser extends Parser<BuiltAssetModule> {}
+declare abstract class AssetBytesParser extends Parser<AssetNormalModule> {}
 declare interface AssetDependencyMeta {
 	sourceType: "asset-url" | "css-url";
 }
@@ -458,7 +459,7 @@ declare abstract class AssetGenerator extends Generator<AssetNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: AssetNormalModule,
+		module: Built<AssetNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -524,7 +525,7 @@ declare interface AssetModulesPluginOptions {
 	sideEffectFree?: boolean;
 }
 type AssetNormalModule = NormalModule & { buildInfo?: AssetModuleBuildInfo };
-declare abstract class AssetParser extends Parser<BuiltAssetModule> {
+declare abstract class AssetParser extends Parser<AssetNormalModule> {
 	dataUrlCondition?:
 		| boolean
 		| AssetParserDataUrlOptions
@@ -594,11 +595,11 @@ declare abstract class AssetSourceGenerator extends Generator<AssetNormalModule>
 	 */
 	generateError(
 		error: Error,
-		module: AssetNormalModule,
+		module: Built<AssetNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
-declare abstract class AssetSourceParser extends Parser<BuiltAssetModule> {}
+declare abstract class AssetSourceParser extends Parser<AssetNormalModule> {}
 
 /**
  * Where an asset which is a symbolic link points, as the link itself spells it.
@@ -713,6 +714,13 @@ declare abstract class AsyncQueue<T, K, R> {
 	isDone(item: T): boolean;
 	clear(): void;
 }
+
+/**
+ * Module class for `webassembly/async` modules. Wasm-specific properties should live here instead of `NormalModule`.
+ */
+declare abstract class AsyncWasmModule extends NormalModule {
+	phase?: "defer" | "source" | "evaluation";
+}
 declare class AsyncWebAssemblyModulesPlugin {
 	/**
 	 * Creates an instance of AsyncWebAssemblyModulesPlugin.
@@ -745,7 +753,12 @@ declare interface AsyncWebAssemblyModulesPluginOptions {
 	 */
 	mangleImports?: boolean;
 }
-declare abstract class AsyncWebAssemblyParser extends Parser<BuiltAsyncWasmModule> {}
+declare abstract class AsyncWebAssemblyParser extends Parser<AsyncWasmModule> {}
+type Attached<T extends RuntimeModule = RuntimeModule> = T & {
+	compilation: Compilation;
+	chunk: Chunk;
+	chunkGraph: ChunkGraph;
+};
 
 /**
  * Records modules from one compilation and adds them back as prefetch
@@ -1459,33 +1472,9 @@ declare interface BuildDiagnostics {
 }
 type BuildInfo = exports.KnownBuildInfo & Record<string, any>;
 type BuildMeta = exports.KnownBuildMeta & Record<string, any>;
-type BuiltAssetModule = NormalModule & {
-	buildInfo: AssetModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltAsyncWasmModule = NormalModule & {
-	buildInfo: NormalModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltCssModule = NormalModule & {
-	buildInfo: CssModuleBuildInfo;
-	buildMeta: CssModuleBuildMeta;
-};
-type BuiltHtmlModule = NormalModule & {
-	buildInfo: HtmlModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltJavascriptModule = NormalModule & {
-	buildInfo: JavascriptModuleBuildInfo;
-	buildMeta: JavascriptModuleBuildMeta;
-};
-type BuiltJsonModule = NormalModule & {
-	buildInfo: JsonModuleBuildInfo;
-	buildMeta: BuildMeta;
-};
-type BuiltSyncWasmModule = NormalModule & {
-	buildInfo: NormalModuleBuildInfo;
-	buildMeta: SyncWasmModuleBuildMeta;
+type Built<T extends Module = Module> = T & {
+	buildInfo: Exclude<T["buildInfo"], undefined>;
+	buildMeta: Exclude<T["buildMeta"], undefined>;
 };
 type BuiltinEmbeddedRendererOptions = Pick<
 	CssProcessOptions,
@@ -1524,7 +1513,7 @@ declare abstract class ByTypeGenerator<
 	map: { [index: string]: undefined | Generator };
 	generateError?: (
 		error: Error,
-		module: NormalModule,
+		module: Built<NormalModule>,
 		generateContext: GenerateContext
 	) => null | Source;
 }
@@ -2268,7 +2257,7 @@ declare class ChunkGraph {
 	/**
 	 * Gets chunk modules iterable.
 	 */
-	getChunkModulesIterable(chunk: Chunk): Iterable<Module>;
+	getChunkModulesIterable(chunk: Chunk): Iterable<Built>;
 
 	/**
 	 * Gets chunk modules iterable by source type.
@@ -2276,7 +2265,7 @@ declare class ChunkGraph {
 	getChunkModulesIterableBySourceType(
 		chunk: Chunk,
 		sourceType: string
-	): undefined | Iterable<Module>;
+	): undefined | Iterable<Built>;
 
 	/**
 	 * Sets chunk module source types.
@@ -2303,7 +2292,7 @@ declare class ChunkGraph {
 	getOrderedChunkModulesIterable(
 		chunk: Chunk,
 		comparator: (a: Module, b: Module) => 0 | 1 | -1
-	): Iterable<Module>;
+	): Iterable<Built>;
 
 	/**
 	 * Gets ordered chunk modules iterable by source type.
@@ -2312,12 +2301,12 @@ declare class ChunkGraph {
 		chunk: Chunk,
 		sourceType: string,
 		comparator: (a: Module, b: Module) => 0 | 1 | -1
-	): undefined | Iterable<Module>;
+	): undefined | Iterable<Built>;
 
 	/**
 	 * Gets chunk modules.
 	 */
-	getChunkModules(chunk: Chunk): Module[];
+	getChunkModules(chunk: Chunk): Built[];
 
 	/**
 	 * Gets ordered chunk modules.
@@ -2325,7 +2314,7 @@ declare class ChunkGraph {
 	getOrderedChunkModules(
 		chunk: Chunk,
 		comparator: (a: Module, b: Module) => 0 | 1 | -1
-	): Module[];
+	): Built[];
 
 	/**
 	 * Gets chunk module id map.
@@ -2381,7 +2370,7 @@ declare class ChunkGraph {
 	/**
 	 * Gets chunk root modules.
 	 */
-	getChunkRootModules(chunk: Chunk): Module[];
+	getChunkRootModules(chunk: Chunk): Built[];
 
 	/**
 	 * Returns total size of the chunk.
@@ -2478,7 +2467,7 @@ declare class ChunkGraph {
 	/**
 	 * Gets chunk entry modules iterable.
 	 */
-	getChunkEntryModulesIterable(chunk: Chunk): Iterable<Module>;
+	getChunkEntryModulesIterable(chunk: Chunk): Iterable<Built>;
 
 	/**
 	 * Gets chunk entry dependent chunks iterable.
@@ -3723,7 +3712,7 @@ declare class Compilation {
 		prepareModuleExecution: AsyncParallelHook<
 			[ExecuteModuleArgument, ExecuteModuleContext]
 		>;
-		finishModules: AsyncSeriesHook<[Iterable<Module>]>;
+		finishModules: AsyncSeriesHook<[Iterable<Built>]>;
 		finishRebuildingModule: AsyncSeriesHook<[Module]>;
 		unseal: SyncHook<[]>;
 		seal: SyncHook<[]>;
@@ -3734,23 +3723,23 @@ declare class Compilation {
 		 * inspect, analyze, and/or modify the chunk graph.
 		 */
 		afterChunks: SyncHook<[Iterable<Chunk>]>;
-		optimizeDependencies: SyncBailHook<[Iterable<Module>], boolean | void>;
-		afterOptimizeDependencies: SyncHook<[Iterable<Module>]>;
+		optimizeDependencies: SyncBailHook<[Iterable<Built>], boolean | void>;
+		afterOptimizeDependencies: SyncHook<[Iterable<Built>]>;
 		optimize: SyncHook<[]>;
-		optimizeModules: SyncBailHook<[Iterable<Module>], boolean | void>;
-		afterOptimizeModules: SyncHook<[Iterable<Module>]>;
+		optimizeModules: SyncBailHook<[Iterable<Built>], boolean | void>;
+		afterOptimizeModules: SyncHook<[Iterable<Built>]>;
 		optimizeChunks: SyncBailHook<
 			[Iterable<Chunk>, ChunkGroup[]],
 			boolean | void
 		>;
 		afterOptimizeChunks: SyncHook<[Iterable<Chunk>, ChunkGroup[]]>;
-		optimizeTree: AsyncSeriesHook<[Iterable<Chunk>, Iterable<Module>]>;
-		afterOptimizeTree: SyncHook<[Iterable<Chunk>, Iterable<Module>]>;
+		optimizeTree: AsyncSeriesHook<[Iterable<Chunk>, Iterable<Built>]>;
+		afterOptimizeTree: SyncHook<[Iterable<Chunk>, Iterable<Built>]>;
 		optimizeChunkModules: AsyncSeriesBailHook<
-			[Iterable<Chunk>, Iterable<Module>],
+			[Iterable<Chunk>, Iterable<Built>],
 			void
 		>;
-		afterOptimizeChunkModules: SyncHook<[Iterable<Chunk>, Iterable<Module>]>;
+		afterOptimizeChunkModules: SyncHook<[Iterable<Chunk>, Iterable<Built>]>;
 		shouldRecord: SyncBailHook<[], boolean | void>;
 		additionalChunkRuntimeRequirements: SyncHook<
 			[Chunk, Set<string>, RuntimeRequirementsContext]
@@ -3759,10 +3748,10 @@ declare class Compilation {
 			SyncBailHook<[Chunk, Set<string>, RuntimeRequirementsContext], void>
 		>;
 		additionalModuleRuntimeRequirements: SyncHook<
-			[Module, Set<string>, RuntimeRequirementsContext]
+			[Built, Set<string>, RuntimeRequirementsContext]
 		>;
 		runtimeRequirementInModule: HookMap<
-			SyncBailHook<[Module, Set<string>, RuntimeRequirementsContext], void>
+			SyncBailHook<[Built, Set<string>, RuntimeRequirementsContext], void>
 		>;
 		additionalTreeRuntimeRequirements: SyncHook<
 			[Chunk, Set<string>, RuntimeRequirementsContext]
@@ -3774,19 +3763,19 @@ declare class Compilation {
 			>
 		>;
 		runtimeModule: SyncHook<[RuntimeModule, Chunk]>;
-		reviveModules: SyncHook<[Iterable<Module>, Records]>;
-		beforeModuleIds: SyncHook<[Iterable<Module>]>;
-		moduleIds: SyncHook<[Iterable<Module>]>;
-		optimizeModuleIds: SyncHook<[Iterable<Module>]>;
-		afterOptimizeModuleIds: SyncHook<[Iterable<Module>]>;
+		reviveModules: SyncHook<[Iterable<Built>, Records]>;
+		beforeModuleIds: SyncHook<[Iterable<Built>]>;
+		moduleIds: SyncHook<[Iterable<Built>]>;
+		optimizeModuleIds: SyncHook<[Iterable<Built>]>;
+		afterOptimizeModuleIds: SyncHook<[Iterable<Built>]>;
 		reviveChunks: SyncHook<[Iterable<Chunk>, Records]>;
 		beforeChunkIds: SyncHook<[Iterable<Chunk>]>;
 		chunkIds: SyncHook<[Iterable<Chunk>]>;
 		optimizeChunkIds: SyncHook<[Iterable<Chunk>]>;
 		afterOptimizeChunkIds: SyncHook<[Iterable<Chunk>]>;
-		recordModules: SyncHook<[Iterable<Module>, Records]>;
+		recordModules: SyncHook<[Iterable<Built>, Records]>;
 		recordChunks: SyncHook<[Iterable<Chunk>, Records]>;
-		optimizeCodeGeneration: SyncHook<[Iterable<Module>]>;
+		optimizeCodeGeneration: SyncHook<[Iterable<Built>]>;
 		beforeModuleHash: SyncHook<[]>;
 		afterModuleHash: SyncHook<[]>;
 		beforeCodeGeneration: SyncHook<[]>;
@@ -3890,7 +3879,7 @@ declare class Compilation {
 		 * @since 5.113.0
 		 */
 		chunkHashDependencies: SyncHook<[Chunk, Set<Chunk>]>;
-		moduleAsset: SyncHook<[Module, string]>;
+		moduleAsset: SyncHook<[Built, string]>;
 		chunkAsset: SyncHook<[Chunk, string]>;
 		assetPath: SyncWaterfallHook<
 			[string, PathData, undefined | AssetInfo],
@@ -4773,6 +4762,13 @@ declare class Compiler {
 	 * Processes the provided compilation.
 	 */
 	compile(callback: CallbackWebpack<Compilation, void>): void;
+
+	/**
+	 * Returns the compiler's pool: threads with `experiments.threads`, otherwise calls run directly on the main thread, so callers keep one code path.
+	 * @since 5.114.0
+	 * @experimental
+	 */
+	getWorkerPool(): WorkerPool;
 
 	/**
 	 * Returns a worker bound to `workerPath`. The pool behind it is shared by the compiler and ended on close. Without `experiments.threads`, calls run directly on the main thread unless `options.numWorkers` asks for threads; without `worker_threads`, they always do.
@@ -6466,7 +6462,7 @@ declare abstract class CssGenerator extends Generator<CssNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: CssNormalModule,
+		module: Built<CssNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -7237,7 +7233,7 @@ declare interface CssParseOptions {
 		severity: ParseErrorSeverity
 	) => void;
 }
-declare abstract class CssParser extends Parser<BuiltCssModule> {
+declare abstract class CssParser extends Parser<CssNormalModule> {
 	defaultMode: "global" | "auto" | "local" | "pure";
 	selectorNames: boolean;
 	options: {
@@ -13045,13 +13041,13 @@ declare class Generator<TModule extends NormalModule = NormalModule> {
 	/**
 	 * Generates generated code for this runtime module.
 	 */
-	generate(module: TModule, __1: GenerateContext): null | Source;
+	generate(module: Built<TModule>, __1: GenerateContext): null | Source;
 
 	/**
 	 * Returns the reason this module cannot be concatenated, when one exists.
 	 */
 	getConcatenationBailoutReason(
-		module: TModule,
+		module: Built<TModule>,
 		context: ConcatenationBailoutReasonContext
 	): undefined | string;
 
@@ -13883,6 +13879,36 @@ declare interface HtmlAstSkip {
 	 */
 	doctype?: boolean;
 }
+
+/**
+ * A materialized attribute as returned by `A.attributes` (tests/tooling) -
+ * the parser-facing representation is an id into the attribute columns, read
+ * through the scalar `A.attr*` accessors.
+ */
+declare interface HtmlAttribute {
+	/**
+	 * lowercased (and, in foreign content, adjusted) attribute name
+	 */
+	name: string;
+	value: string;
+
+	/**
+	 * name used by the html5lib tree serializer (foreign-namespaced)
+	 */
+	serializedName?: string;
+
+	/**
+	 * source offset, or -1 on adoption-agency clones
+	 */
+	nameStart: number;
+	nameEnd: number;
+
+	/**
+	 * source offset, or -1 when valueless / on clones
+	 */
+	valueStart: number;
+	valueEnd: number;
+}
 declare interface HtmlChunkNameData {
 	/**
 	 * the page's path, escaped for use in a name
@@ -13994,7 +14020,7 @@ declare abstract class HtmlGenerator extends Generator<HtmlNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: HtmlNormalModule,
+		module: Built<HtmlNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -14310,7 +14336,7 @@ declare interface HtmlParseOptions {
 		severity: ParseErrorSeverity
 	) => void;
 }
-declare abstract class HtmlParser extends Parser<BuiltHtmlModule> {
+declare abstract class HtmlParser extends Parser<HtmlNormalModule> {
 	magicCommentContext: ContextImport;
 	template?: (source: string, context: HtmlTemplateContext) => string;
 	fragmentContext?: string;
@@ -16611,7 +16637,7 @@ declare abstract class JavascriptGenerator extends Generator<JavascriptNormalMod
 	 */
 	generateError(
 		error: Error,
-		module: JavascriptNormalModule,
+		module: Built<JavascriptNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -17472,7 +17498,7 @@ declare interface JavascriptParseOptions {
 	 */
 	onTrailingComma?: (lastTokEnd: number) => void;
 }
-declare class JavascriptParser extends Parser<BuiltJavascriptModule> {
+declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	/**
 	 * Creates an instance of JavascriptParser.
 	 */
@@ -20249,7 +20275,7 @@ declare interface JavascriptParserOptions {
 	wrappedContextRegExp?: RegExp;
 }
 type JavascriptParserState = exports.KnownParserState & {
-	module: BuiltJavascriptModule;
+	module: Built<JavascriptNormalModule>;
 } & Record<string, any> &
 	exports.KnownJavascriptParserState;
 type JavascriptParserTag<T = TagData> = symbol & { readonly __tagData?: T };
@@ -21245,7 +21271,7 @@ declare abstract class JsonGenerator extends Generator<JsonNormalModule> {
 	 */
 	generateError(
 		error: Error,
-		module: JsonNormalModule,
+		module: Built<JsonNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
 }
@@ -21291,7 +21317,7 @@ declare interface JsonObjectResolver {
 		| JsonObjectResolver
 		| JsonValueResolver[];
 }
-declare abstract class JsonParser extends Parser<BuiltJsonModule> {
+declare abstract class JsonParser extends Parser<JsonNormalModule> {
 	options: JsonParserOptions;
 }
 
@@ -25053,6 +25079,7 @@ declare class Module<
 	 * Returns the reason this module cannot be concatenated, when one exists.
 	 */
 	getConcatenationBailoutReason(
+		this: Built<Module>,
 		context: ConcatenationBailoutReasonContext
 	): undefined | string;
 
@@ -25070,7 +25097,10 @@ declare class Module<
 	/**
 	 * Generates code and runtime requirements for this module.
 	 */
-	codeGeneration(context: CodeGenerationContext): CodeGenerationResult;
+	codeGeneration(
+		this: Built<Module>,
+		context: CodeGenerationContext
+	): CodeGenerationResult;
 
 	/**
 	 * Generates code like `codeGeneration`, or returns a promise of a function
@@ -25078,6 +25108,7 @@ declare class Module<
 	 * `Compilation` calls this one.
 	 */
 	deferrableCodeGeneration(
+		this: Built<Module>,
 		context: CodeGenerationContext
 	): CodeGenerationResult | Promise<() => CodeGenerationResult>;
 
@@ -30600,8 +30631,8 @@ declare class Parser<TModule extends NormalModule = NormalModule> {
 			| string
 			| Buffer
 			| exports.KnownPreparsedAsts[keyof exports.KnownPreparsedAsts],
-		state: ParserState<NormalModule>
-	): ParserState<NormalModule>;
+		state: ParserState<TModule>
+	): ParserState<TModule>;
 
 	/**
 	 * Whether this parser reads its source as text, so a source fetched with a declared
@@ -30766,7 +30797,7 @@ declare class ParserSourceLocation {
 	source?: string;
 }
 type ParserState<TModule extends NormalModule = NormalModule> =
-	exports.KnownParserState & { module: TModule } & Record<string, any>;
+	exports.KnownParserState & { module: Built<TModule> } & Record<string, any>;
 type PartOf<R, M extends Record<number, number>, D> = number extends (R & {
 	readonly __nodeType: number;
 })["__nodeType"]
@@ -31158,6 +31189,42 @@ declare interface PlatformTargetProperties {
 	 * universal ESM target spanning both web and node (target `"universal"` or `["web", "node"]`)
 	 */
 	universal?: null | boolean;
+}
+declare interface PoolStats {
+	/**
+	 * live threads
+	 */
+	workers: number;
+
+	/**
+	 * threads with nothing in flight
+	 */
+	idle: number;
+
+	/**
+	 * calls waiting for a thread
+	 */
+	queued: number;
+
+	/**
+	 * calls in flight, remote and inline
+	 */
+	running: number;
+
+	/**
+	 * calls settled since the pool was created
+	 */
+	completed: number;
+
+	/**
+	 * threads started since the pool was created
+	 */
+	spawned: number;
+
+	/**
+	 * threads that exited with a call in flight
+	 */
+	crashed: number;
 }
 
 /**
@@ -34436,6 +34503,59 @@ type RuleSetUseItem =
 				| RuleSetLogicalConditions
 				| RuleSetCondition[];
 	  };
+declare interface RunJobOptions {
+	/**
+	 * the input buffers the caller surrenders
+	 */
+	transferList?: ReadonlyArray<ArrayBuffer>;
+
+	/**
+	 * handler for a loader job's main-thread calls
+	 */
+	rpc?: (
+		method: string,
+		args: CloneableValue[]
+	) =>
+		| undefined
+		| null
+		| string
+		| number
+		| bigint
+		| boolean
+		| RegExp
+		| ArrayBuffer
+		| Error
+		| Date
+		| ArrayBufferView
+		| CloneableValue[]
+		| CloneableObject
+		| Promise<CloneableValue>;
+
+	/**
+	 * calls allowed beside this job on one thread
+	 */
+	parallelJobs?: number;
+
+	/**
+	 * times the call is sent to another thread when its thread exits, before it runs inline; defaults to the pool's
+	 */
+	maxRetries?: number;
+
+	/**
+	 * told when the call runs inline after its retries; defaults to the pool's
+	 */
+	onFallback?: (error: Error) => void;
+
+	/**
+	 * modules the job loads on its thread (a loader chain): threads that already loaded them are preferred, so Babel or Sass load on fewer threads
+	 */
+	affinity?: string[];
+
+	/**
+	 * calls of the module with this key run on the thread that ran the first of them, while it lives, so state the module keeps (a TypeScript program) stays warm; they wait for it when it is busy
+	 */
+	key?: string;
+}
 
 /**
  * what a run hands its visitors as `path.state`
@@ -34490,12 +34610,12 @@ declare class RuntimeModule extends Module {
 	/**
 	 * Generates runtime code for this runtime module.
 	 */
-	generate(): null | string;
+	generate(this: Attached<RuntimeModule>): null | string;
 
 	/**
 	 * Gets generated code.
 	 */
-	getGeneratedCode(): null | string;
+	getGeneratedCode(this: Attached<RuntimeModule>): null | string;
 
 	/**
 	 * Returns true, if the runtime module should get it's own scope.
@@ -36123,6 +36243,7 @@ declare class SideEffectsFlagPlugin {
 	): undefined | boolean;
 }
 type SideEffectsFlagValue = undefined | string | boolean | string[];
+type SimpleBlockToken = "{" | "(" | "[";
 type SimpleType = "string" | "number" | "boolean";
 declare class SizeOnlySource extends Source {
 	constructor(size: number);
@@ -36607,6 +36728,11 @@ declare class SourceMapDevToolPlugin {
 	 * Applies the plugin by registering its hooks on the compiler.
 	 */
 	apply(compiler: Compiler): void;
+
+	/**
+	 * Stringifies the `sourcesContent` of a source map; webpack's threads run it for large maps.
+	 */
+	static stringifySourcesContent(sourcesContent: (null | string)[]): string;
 }
 declare interface SourceMapDevToolPluginOptions {
 	/**
@@ -38459,6 +38585,9 @@ declare interface SyncModuleIdsPluginOptions {
 type SyncWasmModuleBuildMeta = exports.KnownBuildMeta &
 	Record<string, any> &
 	exports.KnownSyncWasmModuleBuildMeta;
+type SyncWasmNormalModule = NormalModule & {
+	buildMeta?: SyncWasmModuleBuildMeta;
+};
 
 /**
  * Defines the synthetic dependency location type used by this module.
@@ -39308,6 +39437,11 @@ declare interface TreeNames {
 	movedFunctions: null | number[];
 
 	/**
+	 * for the one pass, the other read of a moved function, setting a name nothing reads, which prints `void 0`
+	 */
+	deadFunctionReads: null | number[];
+
+	/**
 	 * for the one pass, names the definitions but those it finds no name of prints, once it found what prints and how many reads of each go
 	 */
 	nameDefinitions:
@@ -40029,7 +40163,7 @@ declare abstract class WeakTupleMap<K extends TupleElement[], V> {
 	 */
 	clear(): void;
 }
-declare abstract class WebAssemblyParser extends Parser<BuiltSyncWasmModule> {}
+declare abstract class WebAssemblyParser extends Parser<SyncWasmNormalModule> {}
 
 /**
  * Defines the web assembly render context type used by this module.
@@ -40571,17 +40705,100 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 * Check a target that may only be an identifier or member expression, and
 	 * record the binding it introduces.
 	 */
-	checkLValSimple(expr?: any, bindingType?: number, checkClashes?: any): void;
-	checkLValPattern(expr?: any, bindingType?: number, checkClashes?: any): void;
+	checkLValSimple(
+		expr?: any,
+		bindingType?: number,
+		checkClashes?: null | false | Set<string>
+	): void;
+	checkLValPattern(
+		expr?: any,
+		bindingType?: number,
+		checkClashes?: null | false | Set<string>
+	): void;
 	checkLValInnerPattern(
 		expr?: any,
 		bindingType?: number,
-		checkClashes?: any
+		checkClashes?: null | false | Set<string>
 	): void;
 	canInsertSemicolon(): boolean;
 	startNode(): any;
 	startNodeAt(pos: number, loc?: null | PositionLike): any;
-	finishNode(node: any, type: string): any;
+	finishNode<
+		T extends
+			| "CatchClause"
+			| "ClassBody"
+			| "Identifier"
+			| "Literal"
+			| "MethodDefinition"
+			| "PrivateIdentifier"
+			| "Program"
+			| "Property"
+			| "PropertyDefinition"
+			| "SpreadElement"
+			| "Super"
+			| "SwitchCase"
+			| "TemplateElement"
+			| "VariableDeclarator"
+			| "ArrayExpression"
+			| "ArrowFunctionExpression"
+			| "AssignmentExpression"
+			| "AwaitExpression"
+			| "BinaryExpression"
+			| "CallExpression"
+			| "ChainExpression"
+			| "ClassExpression"
+			| "ConditionalExpression"
+			| "FunctionExpression"
+			| "ImportExpression"
+			| "LogicalExpression"
+			| "MemberExpression"
+			| "MetaProperty"
+			| "NewExpression"
+			| "ObjectExpression"
+			| "SequenceExpression"
+			| "TaggedTemplateExpression"
+			| "TemplateLiteral"
+			| "ThisExpression"
+			| "UnaryExpression"
+			| "UpdateExpression"
+			| "YieldExpression"
+			| "ClassDeclaration"
+			| "FunctionDeclaration"
+			| "VariableDeclaration"
+			| "ImportDeclaration"
+			| "ExportNamedDeclaration"
+			| "ExportAllDeclaration"
+			| "ExportDefaultDeclaration"
+			| "ExpressionStatement"
+			| "BlockStatement"
+			| "StaticBlock"
+			| "EmptyStatement"
+			| "DebuggerStatement"
+			| "WithStatement"
+			| "ReturnStatement"
+			| "LabeledStatement"
+			| "BreakStatement"
+			| "ContinueStatement"
+			| "IfStatement"
+			| "SwitchStatement"
+			| "ThrowStatement"
+			| "TryStatement"
+			| "WhileStatement"
+			| "DoWhileStatement"
+			| "ForStatement"
+			| "ForInStatement"
+			| "ForOfStatement"
+			| "ParenthesizedExpression"
+			| "ImportSpecifier"
+			| "ImportDefaultSpecifier"
+			| "ImportNamespaceSpecifier"
+			| "ExportSpecifier"
+			| "ObjectPattern"
+			| "ArrayPattern"
+			| "RestElement"
+			| "AssignmentPattern"
+			| "ImportAttribute"
+	>(node: any, type: T): any;
 
 	/**
 	 * Whether the token before the current one is a `.` or a `?.`, read from
@@ -40628,15 +40845,15 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		exitStrict?: boolean
 	): any;
 	parseLabeledStatement(
-		node?: any,
-		maybeName?: any,
+		node: any,
+		maybeName: string,
 		expr?: any,
 		context?: null | string
 	): any;
-	parseSpread(refDestructuringErrors?: any): any;
+	parseSpread(refDestructuringErrors?: null | DestructuringErrors): any;
 	parseMaybeConditional(
 		forInit?: string | boolean,
-		refDestructuringErrors?: any
+		refDestructuringErrors?: null | DestructuringErrors
 	): any;
 	parseArrowExpression(
 		node: any,
@@ -40667,7 +40884,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	toAssignable(
 		node?: any,
 		isBinding?: boolean,
-		refDestructuringErrors?: any
+		refDestructuringErrors?: null | DestructuringErrors
 	): any;
 	toAssignableList(exprList: any[], isBinding?: boolean): any[];
 	parseMaybeDefault(
@@ -40678,7 +40895,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	parseRestBinding(): any;
 	parseBindingAtom(): any;
 	parseExprSubscripts(
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		forInit?: string | boolean
 	): any;
 	parseBindingList(
@@ -40701,7 +40918,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		notNext?: boolean
 	): undefined | boolean;
 	checkExpressionErrors(
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		andThrow?: boolean
 	): undefined | boolean;
 
@@ -40711,7 +40928,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 */
 	parseExpression(
 		forInit?: string | boolean,
-		refDestructuringErrors?: any
+		refDestructuringErrors?: null | DestructuringErrors
 	): any;
 
 	/**
@@ -40722,17 +40939,20 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	parseTemplateElement(opts: { isTagged: boolean }): any;
 	parseTemplate(opts?: { isTagged?: boolean }): any;
 	parseMaybeUnary(
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		sawUnary?: boolean,
 		incDec?: boolean,
 		forInit?: string | boolean
 	): any;
 	parseMaybeAssign(
 		forInit?: string | boolean,
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		afterLeftParse?: any
 	): any;
-	parseExprOps(forInit?: string | boolean, refDestructuringErrors?: any): any;
+	parseExprOps(
+		forInit?: string | boolean,
+		refDestructuringErrors?: null | DestructuringErrors
+	): any;
 
 	/**
 	 * Read binary operators by precedence climbing, stopping where an operator
@@ -40750,7 +40970,32 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		startLoc: undefined | null | PositionLike,
 		left: any,
 		right: any,
-		op: any,
+		op:
+			| "/"
+			| "*"
+			| "||"
+			| "&&"
+			| "|"
+			| "^"
+			| "&"
+			| "%"
+			| "**"
+			| "??"
+			| "in"
+			| "instanceof"
+			| "=="
+			| "!="
+			| "==="
+			| "!=="
+			| "<"
+			| "<="
+			| ">"
+			| ">="
+			| "<<"
+			| ">>"
+			| ">>>"
+			| "+"
+			| "-",
 		logical: boolean
 	): any;
 
@@ -40759,12 +41004,18 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 * expression on its own, or one that punctuation encloses.
 	 */
 	parseExprAtom(
-		refDestructuringErrors?: any,
+		refDestructuringErrors?: null | DestructuringErrors,
 		forInit?: string | boolean,
 		forNew?: boolean
 	): any;
-	parseObj(isPattern: boolean, refDestructuringErrors?: any): any;
-	parseProperty(isPattern: boolean, refDestructuringErrors?: any): any;
+	parseObj<P extends boolean>(
+		isPattern: P,
+		refDestructuringErrors?: null | DestructuringErrors
+	): any;
+	parseProperty(
+		isPattern: boolean,
+		refDestructuringErrors?: null | DestructuringErrors
+	): any;
 	parseClass(node?: any, isStatement?: string | boolean): any;
 	parseClassElement(constructorAllowsSuper: boolean): any;
 	parseClassElementName(element?: any): void;
@@ -40793,7 +41044,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		isAsync: undefined | boolean,
 		startPos: undefined | number,
 		startLoc: undefined | null | PositionLike,
-		refDestructuringErrors: any,
+		refDestructuringErrors: undefined | null | DestructuringErrors,
 		containsEsc: boolean
 	): void;
 	isAsyncProp(prop?: any): boolean;
@@ -40805,7 +41056,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	checkPropClash(
 		prop?: any,
 		propHash?: any,
-		refDestructuringErrors?: any
+		refDestructuringErrors?: null | DestructuringErrors
 	): void;
 	parseLiteral(value?: any): any;
 	exitScope(): void;
@@ -40992,6 +41243,114 @@ declare interface WorkerOptions {
 		...args: CloneableValue[]
 	) => undefined | null | string;
 }
+
+/**
+ * A pool of threads that runs CommonJS module methods. A thread runs one plain call at a time and may run several loader jobs; without `worker_threads`, or with `max: 0`, every call runs inline.
+ */
+declare abstract class WorkerPool {
+	options: Required<WorkerPoolOptions>;
+
+	/**
+	 * Runs one method of one module, on a thread when possible.
+	 */
+	run(
+		module: string,
+		method: string,
+		args?: CloneableValue[]
+	): Promise<CloneableValue>;
+
+	/**
+	 * Runs one method of one module and, for loader jobs, routes the worker's main-thread calls through `options.rpc`.
+	 */
+	runJob(
+		module: string,
+		method: string,
+		args?: CloneableValue[],
+		options?: RunJobOptions
+	): Promise<CloneableValue>;
+
+	/**
+	 * Spawns up to `workers` threads and preloads the modules in each.
+	 */
+	warmup(modules: string[], workers?: number): Promise<void>;
+
+	/**
+	 * Whether `end()` was called; an ending pool takes no new work.
+	 */
+	get ending(): boolean;
+
+	/**
+	 * Keeps idle threads alive while on, so the next task of any module reuses them; turning it off restarts their idle timers.
+	 */
+	setKeepAlive(keepAlive: boolean): void;
+
+	/**
+	 * Starts a round for `releaseUnused()`: every thread counts as unused until it runs a call.
+	 */
+	markUnused(): void;
+
+	/**
+	 * Retires idle threads that ran no call since `markUnused()`, so the pool keeps only what the work needed. Without any used thread nothing was learned, and every thread stays.
+	 */
+	releaseUnused(): void;
+
+	/**
+	 * Releases idle threads. Calls in flight finish, then their threads retire; the pool stays usable.
+	 */
+	release(): Promise<void>;
+
+	/**
+	 * Ends the pool. Queued calls reject; in-flight calls finish until the deadline, then their threads are terminated.
+	 */
+	end(options?: { force?: boolean }): Promise<void>;
+	get stats(): PoolStats;
+}
+declare interface WorkerPoolOptions {
+	/**
+	 * upper bound of threads; `0` runs every call inline
+	 */
+	max: number;
+
+	/**
+	 * milliseconds an idle thread survives after a plain call
+	 */
+	idleTimeout: number;
+
+	/**
+	 * milliseconds an idle thread survives after a loader job
+	 */
+	loaderPoolTimeout: number;
+
+	/**
+	 * jobs a thread may run at once for loader work
+	 */
+	loaderParallelJobs: number;
+
+	/**
+	 * clone arguments and results on the inline path
+	 */
+	strictClone: boolean;
+
+	/**
+	 * default times a call whose thread exits is sent to another thread before it runs inline
+	 */
+	maxRetries: number;
+
+	/**
+	 * default for being told when a call runs inline after its retries
+	 */
+	onFallback: (error: Error) => void;
+
+	/**
+	 * V8 resource limits for each thread; undefined keeps the Node default
+	 */
+	resourceLimits?: ResourceLimits;
+
+	/**
+	 * bytes after a call above which an idle thread is retired; `0` retires after every call, undefined disables
+	 */
+	idleMemoryLimit?: number;
+}
 type WorkerResultValue<T> = T extends TransferResult<infer V> ? V : T;
 
 /**
@@ -41094,7 +41453,7 @@ declare interface _functionDefineConfig {
 	 */
 	<T extends MaybePromise<Configuration | MultiConfiguration>>(config: T): T;
 }
-declare interface _functionSyntaxParserFunction_1 {
+declare interface _functionSyntaxCoreFunction_1 {
 	/**
 	 * Parse a program, ECMA-262 §16.1 or §16.2, into a `SyntaxTree` read through
 	 * `A`, its node ids valid until the next JavaScript parse.
@@ -41110,7 +41469,7 @@ declare interface _functionSyntaxParserFunction_1 {
 		options?: JavascriptParseOptions
 	): undefined | number;
 }
-declare interface _functionSyntaxParserFunction_2 {
+declare interface _functionSyntaxCoreFunction_2 {
 	/**
 	 * Decode HTML character references in a string. Handles all numeric
 	 * references (with WHATWG remap of 0x00, surrogates, out-of-range, and the
@@ -41412,6 +41771,11 @@ declare namespace exports {
 		 * the charset the asset is read in, lowercase: what its page declares, for a file a page loads (a minimizer writes no `@charset` where `utf-8`)
 		 */
 		charset?: string;
+
+		/**
+		 * the element an HTML page is the inner HTML of, as `parser.html.as` names it, so a minimizer reads the page in that context; absent for a whole document
+		 */
+		fragmentContext?: string;
 
 		/**
 		 * the name a content-hashed HTML page was emitted as, kept until `RealContentHashPlugin` has renamed it
@@ -43266,7 +43630,7 @@ declare namespace exports {
 					pos?: number,
 					strict?: boolean
 				) => string;
-				export let parseProgram: _functionSyntaxParserFunction_1;
+				export let parseProgram: _functionSyntaxCoreFunction_1;
 				export let parsedTree: () => null | JavascriptSyntaxTree;
 				export let printEarlyIn: (early: Map<number, number>) => void;
 				export let readParsedTree: (
@@ -43924,7 +44288,10 @@ declare namespace exports {
 					lit: string
 				) => boolean;
 				export let asciiLowercaseName: (s: string) => string;
+				export let blockTokenOf: (n: number) => SimpleBlockToken;
 				export let buildSkipSet: (nodeTypes: number[]) => Uint8Array;
+				export let closeAtEof: (text: string) => string;
+				export let closePreludeAtEof: (text: string) => string;
 				export let consumeExtraNewline: (
 					cc: number,
 					input: string,
@@ -43943,6 +44310,7 @@ declare namespace exports {
 					options: CssProcessOptions,
 					path?: CssSyntaxPath
 				) => undefined | CssSyntaxTree;
+				export let hasSubstitutionInSpan: (from: number, to: number) => boolean;
 				export let isAsciiWhitespace: (cc: number) => boolean;
 				export let isDashedIdentifier: (identifier: string) => boolean;
 				export let isDigit: (cc: number) => boolean;
@@ -44013,6 +44381,7 @@ declare namespace exports {
 					pos: number,
 					out: MutableToken
 				) => undefined | MutableToken;
+				export let rulesOf: (n: number) => null | number[];
 				export let skipEscape: (input: string, pos: number) => number;
 				export let takeParsedTree: () => null | CssSyntaxTree;
 				export let terminateIdentifier: (identifier: string) => string;
@@ -44022,6 +44391,7 @@ declare namespace exports {
 					pos?: number,
 					callbacks?: CssTokenCallbacks
 				) => number;
+				export let trimCssWhiteSpace: (text: string) => string;
 				export let unescapeIdentifier: MakeCacheableResult<string> & {
 					bindCache: BindCache<string>;
 				};
@@ -44089,7 +44459,8 @@ declare namespace exports {
 				| {
 						condition?:
 							string | boolean | RegExp | ((...args: never[]) => boolean);
-				  }
+				  },
+			info?: AssetInfo
 		): Promise<{
 			code: string;
 			extractedComments?: string[];
@@ -44151,6 +44522,7 @@ declare namespace exports {
 					export let Single: 2;
 				}
 				export let asciiLowercase: (value: string) => string;
+				export let attributeList: (n: number) => HtmlAttribute[];
 				export let baseTag: (
 					base:
 						| string
@@ -44172,7 +44544,7 @@ declare namespace exports {
 					input: string
 				) => undefined | "utf8" | "other";
 				export let declaresUtf8: (input: string) => boolean;
-				export let decodeEntities: _functionSyntaxParserFunction_2;
+				export let decodeEntities: _functionSyntaxCoreFunction_2;
 				export let decodeXmlAttribute: (value: string) => string;
 				export let decodeXmlEntities: (value: string) => string;
 				export let escapeAttribute: (
@@ -44202,6 +44574,7 @@ declare namespace exports {
 					dropsText?: boolean
 				) => string;
 				export let metaTag: (name: string, content: string) => string;
+				export let namespaceOf: (el: number) => number;
 				export let parseCssUrls: (input: string) => [string, number, number][];
 				export let parseHtml: (
 					input: string,
@@ -44217,6 +44590,10 @@ declare namespace exports {
 					options: HtmlTransformOptions
 				) => undefined | HtmlTransformOptions;
 				export let readParsedTree: (tree: HtmlSyntaxTree) => void;
+				export let sheetClosing: (
+					css: string,
+					closesCustom?: boolean
+				) => null | string;
 				export let startsWithAsciiWhitespace: (s: string) => boolean;
 				export let stripAsciiWhitespace: (value: string) => string;
 				export let takeParsedTree: () => null | HtmlSyntaxTree;
@@ -44230,6 +44607,7 @@ declare namespace exports {
 					pos?: number,
 					callbacks?: HtmlTokenCallbacks
 				) => number;
+				export let xmlCharacterData: (text: string, cdata?: boolean) => string;
 				export { HtmlSyntaxParser as Parser };
 			}
 			/** exposed as `webpack.html.syntax.printer`; unstable API @experimental */ export namespace printer {
@@ -45027,6 +45405,8 @@ declare namespace exports {
 		JsonModuleBuildInfo,
 		BuildInfo,
 		BuildMeta,
+		Built,
+		Attached,
 		ModuleState,
 		NormalModuleBuildInfo,
 		NormalModuleState,

@@ -6,14 +6,15 @@
 "use strict";
 
 // Compare webpack's own HTML parser and printer against the ecosystem's, over
-// real documents, in the three stages a tool can be asked for.
+// real documents, in the operations its public API supports.
 
 //   node tooling/compare-html-tools.js
 
-// `parse` builds the tree and stops; `beautify` and `minify` print it back out.
+// `parse` builds a tree; `print:*` prints a prepared tree; `beautify` and
+// `minify` include parsing. All languages share their table columns.
 // Every table reports best-of-3 wall/cpu ms and the worker's own peak RSS.
 
-// The two printing tables add what the output weighs and whether the DOM it
+// Printing tables add what the output weighs and whether the DOM it
 // parses back to still says what the input's did.
 
 // The run opens with the invariants webpack's own printer owes its output,
@@ -31,7 +32,7 @@ const { pathToFileURL } = require("url");
 
 const htmlMinify = require("../lib/html/htmlMinify");
 const { SourceProcessor } = require("../lib/html/syntax");
-const { Field, NodeType, Part, _namespaceOf } =
+const { Field, NodeType, Part, namespaceOf } =
 	require("../lib/html/syntax").parser;
 const {
 	AGGRESSIVE_OPTIONS,
@@ -53,19 +54,18 @@ const {
 	tokenStream
 } = require("../test/helpers/syntaxInvariants/html");
 const {
-	STAGES,
 	TreeEvents,
 	agreement,
 	agreementInvariant,
 	behaviorSweep,
 	collectFiles,
+	comparisonHeader,
+	comparisonRow,
+	comparisonTools,
 	compress,
 	cutsAt,
 	filterFrom,
 	findingGroups,
-	formatCost,
-	formatProfile,
-	formatSecond,
 	idempotence,
 	installPackages,
 	kb,
@@ -77,7 +77,8 @@ const {
 	purityRelation,
 	sweepExitCode,
 	sweepMode,
-	wantedExpectations
+	wantedExpectations,
+	withPrintStages
 } = require("./compare-tools-harness");
 
 const ROOT = path.resolve(__dirname, "..");
@@ -549,7 +550,25 @@ const fixtures = async () => {
 // Each entry builds its callable on demand, so the measuring worker loads only
 // the one tool it measures — anything else would land in that tool's peak RSS.
 /** @type {Tool[]} */
-const TOOLS = [
+const TOOLS = withPrintStages([
+	{
+		name: "webpack printer",
+		stage: "minify",
+		prepare: (source) => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("minify") };
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("minify") };
+			return (source) => processor.process(source, options).code;
+		}
+	},
 	{
 		// `process` with no mode walks the whole document and prints nothing,
 		// which is exactly the parse stage.
@@ -600,7 +619,47 @@ const TOOLS = [
 	},
 	{
 		name: "webpack",
+		stage: "copy",
+		prepare: (source) => {
+			const CopyProcessor = require("../lib/util/SourceProcessor");
+			const { grammar, A } = require("../lib/html/syntax").parser;
+
+			const { tree } = new SourceProcessor().process(source, {
+				tree: true,
+				scripting: true
+			});
+			/** @type {import("../lib/html/syntax").SourceProcessor} */
+			const copier = new CopyProcessor(
+				(_source, visitors, writer, options, path) =>
+					grammar(tree, visitors, writer, options, path),
+				undefined,
+				undefined,
+				A
+			);
+			return {
+				run: () =>
+					copier.process(source, { mode: "copy", scripting: true }).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const processor = new SourceProcessor();
+			return (source) =>
+				processor.process(source, { mode: "copy", scripting: true }).code;
+		}
+	},
+	{
+		name: "webpack",
 		stage: "beautify",
+		prepare: (source) => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("beautify") };
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
 		create: () => (html) =>
 			new SourceProcessor().process(html, { mode: "beautify" }).code
 	},
@@ -609,6 +668,11 @@ const TOOLS = [
 		// round-trip floor the other printers are read against.
 		name: "parse5",
 		stage: "beautify",
+		prepare: (source) => {
+			const parse5 = load("parse5");
+			const tree = parse5.parse(source);
+			return { run: () => parse5.serialize(tree) };
+		},
 		create: () => {
 			const parse5 = load("parse5");
 			return (html) => parse5.serialize(parse5.parse(html));
@@ -617,6 +681,12 @@ const TOOLS = [
 	{
 		name: "htmlparser2",
 		stage: "beautify",
+		prepare: (source) => {
+			const tree = load("htmlparser2").parseDocument(source);
+			const serializer = load("dom-serializer");
+			const render = serializer.default || serializer;
+			return { run: () => render(tree) };
+		},
 		create: () => {
 			const htmlparser2 = load("htmlparser2");
 			const serializer = load("dom-serializer");
@@ -627,6 +697,10 @@ const TOOLS = [
 	{
 		name: "node-html-parser",
 		stage: "beautify",
+		prepare: (source) => {
+			const tree = load("node-html-parser").parse(source);
+			return { run: () => tree.toString() };
+		},
 		create: () => {
 			const nodeHtmlParser = load("node-html-parser");
 			return (html) => nodeHtmlParser.parse(html).toString();
@@ -635,6 +709,10 @@ const TOOLS = [
 	{
 		name: "linkedom",
 		stage: "beautify",
+		prepare: (source) => {
+			const { document } = load("linkedom").parseHTML(source);
+			return { run: () => document.toString() };
+		},
 		create: () => {
 			const { parseHTML } = load("linkedom");
 			return (html) => parseHTML(html).document.toString();
@@ -834,7 +912,7 @@ const TOOLS = [
 				).code;
 		}
 	}
-];
+]);
 
 // Text these elements hold is data, not markup whitespace, so a minifier that
 // reflows it changes the rendered page.
@@ -967,7 +1045,7 @@ const PARSE5_NAMESPACES = {
 	"http://www.w3.org/2000/svg": "svg"
 };
 
-// webpack's namespace bits, in the order `_namespaceOf` numbers them.
+// webpack's namespace bits, in the order `namespaceOf` numbers them.
 const NAMESPACE_NAMES = ["html", "math", "svg", "xml"];
 
 /**
@@ -1109,7 +1187,7 @@ const webpackTree = (html, scripting = false) => {
 				events.open(
 					nodePath.name(),
 					startOf(
-						NAMESPACE_NAMES[_namespaceOf(nodePath.node)],
+						NAMESPACE_NAMES[namespaceOf(nodePath.node)],
 						nodePath.name(),
 						attributes
 					)
@@ -1627,82 +1705,40 @@ const main = async () => {
 				input.brotli
 			)} brotli, ${kb(input.zstd)} zstd), ${before.elements.size} tags\n`
 		);
-		for (const stage of STAGES) {
-			if (!wantedStage(stage)) continue;
-
-			const tools = TOOLS.filter(
-				(tool) => tool.stage === stage && wantedTool(tool.name)
-			);
-			if (tools.length === 0) continue;
-			// `saved` reads off gzip — what a user downloads — with raw the tiebreak.
-			process.stdout.write(
-				stage === "parse"
-					? `  ${"parse".padEnd(34)}${"ms".padStart(8)}${"cpu".padStart(
-							7
-						)}${"peak".padStart(9)}   agrees with ${REFERENCE_PARSER}\n`
-					: `  ${stage.padEnd(34)}${"out".padStart(10)}${"gzip".padStart(
-							9
-						)}${"saved".padStart(8)}${"brotli".padStart(9)}${"zstd".padStart(
-							9
-						)}${"ms".padStart(7)}${"cpu".padStart(6)}${"peak".padStart(
-							8
-						)}${"2nd".padStart(7)}   differs\n`
-			);
-			for (const tool of tools) {
-				const result = await measureInWorker(
-					__filename,
-					stage,
-					tool.name,
-					html
-				);
-				if ("error" in result) {
-					// A tool rejecting the document outright is a comparison result too.
-					process.stdout.write(
-						`  ${tool.name.padEnd(34)} ${
-							result.timedOut ? "" : "rejects it: "
-						}${result.error}\n`
-					);
-					continue;
-				}
-				const cost = formatCost(result, tool.external);
-				if (stage === "parse") {
-					process.stdout.write(
-						`  ${
-							tool.name.padEnd(34) +
-							cost.wall.padStart(8) +
-							cost.cpu.padStart(7) +
-							cost.peak.padStart(9)
-						}   ${await agrees(tool.name)}\n`
-					);
-					process.stdout.write(formatProfile(result));
-					continue;
-				}
-				const code = /** @type {string} */ (result.code);
-				const after = fingerprint(parse5, code);
-				const notes = [
-					...missing(before.elements, after.elements, before.empty).map(
-						(entry) => `<${entry}`
-					),
-					...missing(before.attributes, after.attributes, before.empty)
-				];
-				if (before.text !== after.text) notes.push("text");
-				const out = await compress(Buffer.from(code));
-				process.stdout.write(
-					`  ${
-						tool.name.padEnd(34) +
-						kb(out.raw).padStart(10) +
-						kb(out.gzip).padStart(9) +
-						`${(100 - (out.gzip / input.gzip) * 100).toFixed(1)}%`.padStart(8) +
-						kb(out.brotli).padStart(9) +
-						kb(out.zstd).padStart(9) +
-						cost.wall.padStart(7) +
-						cost.cpu.padStart(6) +
-						cost.peak.padStart(8) +
-						formatSecond(result.second).padStart(7)
-					}   ${notes.length === 0 ? "-" : notes.slice(0, 4).join(", ")}\n`
-				);
-				process.stdout.write(formatProfile(result));
+		const tools = comparisonTools(
+			TOOLS.filter((tool) => wantedStage(tool.stage) && wantedTool(tool.name))
+		);
+		if (tools.length === 0) continue;
+		process.stdout.write(comparisonHeader(REFERENCE_PARSER));
+		for (const tool of tools) {
+			const stage = tool.stage;
+			const result = await measureInWorker(__filename, stage, tool.name, html);
+			if ("error" in result) {
+				process.stdout.write(await comparisonRow(tool, result));
+				continue;
 			}
+			if (stage === "parse") {
+				process.stdout.write(
+					await comparisonRow(tool, result, await agrees(tool.name))
+				);
+				continue;
+			}
+			const code = /** @type {string} */ (result.code);
+			const after = fingerprint(parse5, code);
+			const notes = [
+				...missing(before.elements, after.elements, before.empty).map(
+					(entry) => `<${entry}`
+				),
+				...missing(before.attributes, after.attributes, before.empty)
+			];
+			if (before.text !== after.text) notes.push("text");
+			process.stdout.write(
+				await comparisonRow(
+					tool,
+					result,
+					notes.length === 0 ? "-" : notes.slice(0, 4).join(", ")
+				)
+			);
 		}
 	}
 };

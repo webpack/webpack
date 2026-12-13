@@ -10,7 +10,8 @@
 
 //   node tooling/compare-js-tools.js
 
-// `parse` builds the tree and stops; `beautify` and `minify` print it back out.
+// `parse` builds a tree; `print:*` prints a prepared tree; `beautify` and
+// `minify` include parsing. All languages share their table columns.
 // Every table reports best-of-3 wall/cpu ms and the worker's own peak RSS.
 
 // The parse table also says whether a tree agrees with acorn's, which is what
@@ -29,7 +30,9 @@ const { spawn } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const { parse: acornParse } = require("acorn");
-const { parseProgram } = require("../lib/javascript/syntax").parser;
+const {
+	parser: { parseProgram }
+} = require("../lib/javascript/syntax");
 const ACORN_CORPUS = require("../test/fixtures/acorn-corpus.json");
 const { estree: webpackParse } = require("../test/helpers/javascriptParse");
 // Acorn's own suite, recorded case by case: what `javascript/parser.unittest.js`
@@ -55,15 +58,14 @@ const {
 	tokenMeaning
 } = require("../test/helpers/syntaxInvariants/javascript");
 const {
-	STAGES,
 	collectFiles,
+	comparisonHeader,
+	comparisonRow,
+	comparisonTools,
 	compress,
 	cutsAt,
 	filterFrom,
 	findingGroups,
-	formatCost,
-	formatProfile,
-	formatSecond,
 	idempotence,
 	installPackages,
 	kb,
@@ -79,7 +81,8 @@ const {
 	sweepMode,
 	thrownText,
 	wantedExpectations,
-	wantedRespelling
+	wantedRespelling,
+	withPrintStages
 } = require("./compare-tools-harness");
 
 /** @import { Tool, Expected, PackageLoader } from "./compare-tools-harness.js" */
@@ -274,7 +277,100 @@ const readOxcResult = (result) => {
 // Each entry builds its callable on demand, so the measuring worker loads only
 // the one tool it measures — anything else would land in that tool's peak RSS.
 /** @type {Tool[]} */
-const TOOLS = [
+const TOOLS = withPrintStages([
+	{
+		name: "webpack",
+		stage: "copy",
+		prepare: (source) => {
+			const CopyProcessor = require("../lib/util/SourceProcessor");
+			const {
+				SourceProcessor,
+				parser: { grammar, A }
+			} = require("../lib/javascript/syntax");
+
+			const options = { sourceType: sourceType() };
+			const { tree } = new SourceProcessor().process(source, {
+				...options,
+				tree: true
+			});
+			/** @type {import("../lib/javascript/JavascriptSourceProcessor")} */
+			const copier = new CopyProcessor(
+				(_source, visitors, writer, options, path) =>
+					grammar(tree, visitors, writer, options, path),
+				undefined,
+				undefined,
+				A
+			);
+			return {
+				run: () => copier.process(source, { ...options, mode: "copy" }).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const { SourceProcessor } = require("../lib/javascript/syntax");
+
+			const processor = new SourceProcessor();
+			return (source) =>
+				processor.process(source, { sourceType: sourceType(), mode: "copy" })
+					.code;
+		}
+	},
+	{
+		name: "webpack printer (format only)",
+		stage: "minify",
+		prepare: (source) => {
+			const { SourceProcessor } = require("../lib/javascript/syntax");
+
+			const processor = new SourceProcessor();
+			const options = {
+				mode: /** @type {const} */ ("minify"),
+				sourceType: sourceType()
+			};
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const { SourceProcessor } = require("../lib/javascript/syntax");
+
+			const processor = new SourceProcessor();
+			return (source) =>
+				processor.process(source, {
+					mode: /** @type {const} */ ("minify"),
+					sourceType: sourceType()
+				}).code;
+		}
+	},
+	{
+		name: "webpack printer (format only)",
+		stage: "beautify",
+		prepare: (source) => {
+			const { SourceProcessor } = require("../lib/javascript/syntax");
+
+			const processor = new SourceProcessor();
+			const options = {
+				mode: /** @type {const} */ ("beautify"),
+				sourceType: sourceType()
+			};
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const { SourceProcessor } = require("../lib/javascript/syntax");
+
+			const processor = new SourceProcessor();
+			return (source) =>
+				processor.process(source, {
+					mode: /** @type {const} */ ("beautify"),
+					sourceType: sourceType()
+				}).code;
+		}
+	},
 	{
 		// What a build asks for: a syntax tree, whose objects are built only
 		// where something reads one, which the eager rows below pay for up front.
@@ -397,6 +493,14 @@ const TOOLS = [
 		// is the printer rather than the parser feeding it.
 		name: "acorn+astring",
 		stage: "beautify",
+		prepare: (source) => {
+			const tree = load("acorn").parse(source, {
+				sourceType: sourceType(),
+				ecmaVersion: "latest"
+			});
+			const printer = load("astring");
+			return { run: () => printer.generate(tree) };
+		},
 		create: () => {
 			const acorn = load("acorn");
 			const astring = load("astring");
@@ -412,6 +516,14 @@ const TOOLS = [
 	{
 		name: "acorn+escodegen",
 		stage: "beautify",
+		prepare: (source) => {
+			const tree = load("acorn").parse(source, {
+				sourceType: sourceType(),
+				ecmaVersion: "latest"
+			});
+			const printer = load("escodegen");
+			return { run: () => printer.generate(tree) };
+		},
 		create: () => {
 			const acorn = load("acorn");
 			const escodegen = load("escodegen");
@@ -427,6 +539,14 @@ const TOOLS = [
 	{
 		name: "@babel/generator",
 		stage: "beautify",
+		prepare: (source) => {
+			const tree = load("@babel/parser").parse(source, {
+				sourceType: sourceType()
+			});
+			const exported = load("@babel/generator");
+			const generate = exported.default || exported;
+			return { run: () => generate(tree).code };
+		},
 		create: () => {
 			const babel = load("@babel/parser");
 			const exported = load("@babel/generator");
@@ -471,6 +591,18 @@ const TOOLS = [
 	{
 		name: "typescript",
 		stage: "beautify",
+		prepare: (source) => {
+			const ts = load("typescript");
+			const tree = ts.createSourceFile(
+				"input.js",
+				source,
+				ts.ScriptTarget.Latest,
+				false,
+				ts.ScriptKind.JS
+			);
+			const printer = ts.createPrinter({ removeComments: true });
+			return { run: () => printer.printFile(tree) };
+		},
 		create: () => {
 			const ts = load("typescript");
 			const printer = ts.createPrinter({ removeComments: true });
@@ -614,7 +746,7 @@ const TOOLS = [
 			return (code) => minify("text/javascript", code);
 		}
 	}
-];
+]);
 
 // The parsers that answer in ESTree, so their trees are comparable with
 // acorn's. The rest speak a dialect of their own and are not held to it.
@@ -1450,23 +1582,6 @@ const reportInvariantsOnly = async () => {
 	process.exitCode = 1;
 };
 
-/**
- * @param {string} stage which table
- * @returns {string} its header line
- */
-const header = (stage) =>
-	stage === "parse"
-		? `  ${"parse".padEnd(22)}${"ms".padStart(8)}${"cpu".padStart(
-				7
-			)}${"peak".padStart(9)}   agrees with acorn\n`
-		: `  ${stage.padEnd(22)}${"out".padStart(10)}${"gzip".padStart(
-				9
-			)}${"saved".padStart(8)}${"brotli".padStart(9)}${"zstd".padStart(
-				9
-			)}${"ms".padStart(7)}${"cpu".padStart(6)}${"peak".padStart(
-				8
-			)}${"2nd".padStart(7)}   round-trip\n`;
-
 const main = async () => {
 	// Before the install: the relations are webpack's own, so they answer
 	// whether or not there is anything to compare against yet.
@@ -1490,61 +1605,32 @@ const main = async () => {
 				before.size
 			} property names\n`
 		);
-		for (const stage of STAGES) {
-			if (!wantedStage(stage)) continue;
-
-			const tools = TOOLS.filter(
-				(tool) => tool.stage === stage && wantedTool(tool.name)
-			);
-			if (tools.length === 0) continue;
-			process.stdout.write(header(stage));
-			for (const tool of tools) {
-				const result = await measureInWorker(
-					__filename,
-					stage,
-					tool.name,
-					code
-				);
-				if ("error" in result) {
-					// A tool rejecting the source outright is a comparison result too.
-					process.stdout.write(
-						`  ${tool.name.padEnd(22)} ${
-							result.timedOut ? "" : "rejects it: "
-						}${result.error}\n`
-					);
-					continue;
-				}
-				const cost = formatCost(result, tool.external);
-				if (stage === "parse") {
-					process.stdout.write(
-						`  ${
-							tool.name.padEnd(22) +
-							cost.wall.padStart(8) +
-							cost.cpu.padStart(7) +
-							cost.peak.padStart(9)
-						}   ${await agreement(tool.name, code)}\n`
-					);
-					process.stdout.write(formatProfile(result));
-					continue;
-				}
-				const printed = /** @type {string} */ (result.code);
-				const out = await compress(Buffer.from(printed));
-				process.stdout.write(
-					`  ${
-						tool.name.padEnd(22) +
-						kb(out.raw).padStart(10) +
-						kb(out.gzip).padStart(9) +
-						`${(100 - (out.gzip / input.gzip) * 100).toFixed(1)}%`.padStart(8) +
-						kb(out.brotli).padStart(9) +
-						kb(out.zstd).padStart(9) +
-						cost.wall.padStart(7) +
-						cost.cpu.padStart(6) +
-						cost.peak.padStart(8) +
-						formatSecond(result.second).padStart(7)
-					}   ${roundTrip(acorn, before, notices, printed, goal)}\n`
-				);
-				process.stdout.write(formatProfile(result));
+		const tools = comparisonTools(
+			TOOLS.filter((tool) => wantedStage(tool.stage) && wantedTool(tool.name))
+		);
+		if (tools.length === 0) continue;
+		process.stdout.write(comparisonHeader("acorn"));
+		for (const tool of tools) {
+			const stage = tool.stage;
+			const result = await measureInWorker(__filename, stage, tool.name, code);
+			if ("error" in result) {
+				process.stdout.write(await comparisonRow(tool, result));
+				continue;
 			}
+			if (stage === "parse") {
+				process.stdout.write(
+					await comparisonRow(tool, result, await agreement(tool.name, code))
+				);
+				continue;
+			}
+			const printed = /** @type {string} */ (result.code);
+			process.stdout.write(
+				await comparisonRow(
+					tool,
+					result,
+					roundTrip(acorn, before, notices, printed, goal)
+				)
+			);
 		}
 	}
 };

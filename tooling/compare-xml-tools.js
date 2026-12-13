@@ -6,15 +6,15 @@
 "use strict";
 
 // Compare webpack's own XML parser and printer (`parseHtml(…, { xml: true })`)
-// against the ecosystem's, over real documents, in the three stages a tool can
-// be asked for.
+// against the ecosystem's, over real documents, in the operations its public API supports.
 //
 //   node tooling/compare-xml-tools.js
 //
-// `parse` builds the tree and stops; `beautify` and `minify` print it back out.
+// `parse` builds a tree; `print:*` prints a prepared tree; `beautify` and
+// `minify` include parsing. All languages share their table columns.
 // Every table reports best-of-3 wall/cpu ms and the worker's own peak RSS.
 //
-// The two printing tables add what the output weighs, whether a strict XML
+// Printing tables add what the output weighs, whether a strict XML
 // parser still accepts it, and whether the tree it reads back to still says
 // what the input's did.
 //
@@ -61,13 +61,13 @@ const {
 	agreementInvariant,
 	behaviorSweep,
 	collectFiles,
+	comparisonHeader,
+	comparisonRow,
+	comparisonTools,
 	compress,
 	cutsAt,
 	filterFrom,
 	findingGroups,
-	formatCost,
-	formatProfile,
-	formatSecond,
 	idempotence,
 	installPackages,
 	kb,
@@ -79,7 +79,8 @@ const {
 	purityRelation,
 	sweepExitCode,
 	sweepMode,
-	wantedExpectations
+	wantedExpectations,
+	withPrintStages
 } = require("./compare-tools-harness");
 
 /** @import { HtmlPath } from "../lib/html/syntax-parser.js" */
@@ -363,7 +364,33 @@ const fixtures = async () => {
 // Each entry builds its callable on demand, so the measuring worker loads only
 // the one tool it measures — anything else would land in that tool's peak RSS.
 /** @type {Tool[]} */
-const TOOLS = [
+const TOOLS = withPrintStages([
+	{
+		name: "webpack printer",
+		stage: "minify",
+		prepare: (source) => {
+			const processor = new SourceProcessor();
+			const options = {
+				mode: /** @type {const} */ ("minify"),
+				xml: true,
+				renderEmbeddedSource: builtinEmbeddedRenderer()
+			};
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const processor = new SourceProcessor();
+			const options = {
+				mode: /** @type {const} */ ("minify"),
+				xml: true,
+				renderEmbeddedSource: builtinEmbeddedRenderer()
+			};
+			return (source) => processor.process(source, options).code;
+		}
+	},
 	{
 		name: "webpack",
 		stage: "parse",
@@ -446,13 +473,58 @@ const TOOLS = [
 	},
 	{
 		name: "webpack",
+		stage: "copy",
+		prepare: (source) => {
+			const CopyProcessor = require("../lib/util/SourceProcessor");
+			const { grammar, A } = require("../lib/html/syntax").parser;
+
+			const { tree } = new SourceProcessor().process(source, {
+				tree: true,
+				xml: true
+			});
+			/** @type {import("../lib/html/syntax").SourceProcessor} */
+			const copier = new CopyProcessor(
+				(_source, visitors, writer, options, path) =>
+					grammar(tree, visitors, writer, options, path),
+				undefined,
+				undefined,
+				A
+			);
+			return {
+				run: () => copier.process(source, { mode: "copy", xml: true }).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const processor = new SourceProcessor();
+			return (source) =>
+				processor.process(source, { mode: "copy", xml: true }).code;
+		}
+	},
+	{
+		name: "webpack",
 		stage: "beautify",
+		prepare: (source) => {
+			const processor = new SourceProcessor();
+			const options = { mode: /** @type {const} */ ("beautify"), xml: true };
+			const { tree } = processor.process(source, { ...options, tree: true });
+			return {
+				run: () => processor.process(tree, options).code,
+				dispose: () => tree.release()
+			};
+		},
 		create: () => (xml) => printXml(xml, "beautify")
 	},
 	{
 		// A round trip that reformats nothing: the floor the others are read against.
 		name: "@xmldom/xmldom (serialize)",
 		stage: "beautify",
+		prepare: (source) => {
+			const { DOMParser, XMLSerializer } = load("@xmldom/xmldom");
+			const tree = new DOMParser().parseFromString(source, "text/xml");
+			const serializer = new XMLSerializer();
+			return { run: () => serializer.serializeToString(tree) };
+		},
 		create: () => {
 			const { DOMParser, XMLSerializer } = load("@xmldom/xmldom");
 			return (xml) =>
@@ -649,7 +721,7 @@ const TOOLS = [
 				});
 		}
 	}
-];
+]);
 
 // A tool built for one vocabulary, whose output for any other document says
 // nothing about how it reads XML: svgo drops what an SVG renderer ignores.
@@ -1333,84 +1405,48 @@ const main = async () => {
 						)} elements`
 			}\n`
 		);
-		for (const stage of STAGES) {
-			if (!wantedStage(stage)) {
+		const tools = comparisonTools(
+			STAGES.filter(wantedStage).flatMap((stage) => toolsFor(stage, xml))
+		);
+		if (tools.length === 0) continue;
+		process.stdout.write(comparisonHeader(REFERENCE_PARSER));
+		for (const tool of tools) {
+			const stage = tool.stage;
+			const result = await measureInWorker(__filename, stage, tool.name, xml);
+			if ("error" in result) {
+				process.stdout.write(await comparisonRow(tool, result));
 				continue;
 			}
-
-			const tools = toolsFor(stage, xml);
-			if (tools.length === 0) continue;
-			process.stdout.write(
-				stage === "parse"
-					? `  ${"parse".padEnd(40)}${"ms".padStart(8)}${"cpu".padStart(
-							7
-						)}${"peak".padStart(9)}   agrees with ${REFERENCE_PARSER}\n`
-					: `  ${stage.padEnd(40)}${"out".padStart(10)}${"gzip".padStart(
-							9
-						)}${"saved".padStart(8)}${"brotli".padStart(9)}${"zstd".padStart(
-							9
-						)}${"ms".padStart(7)}${"cpu".padStart(6)}${"peak".padStart(
-							8
-						)}${"2nd".padStart(7)}   differs\n`
-			);
-			for (const tool of tools) {
-				const result = await measureInWorker(__filename, stage, tool.name, xml);
-				if ("error" in result) {
-					// A tool rejecting the document outright is a comparison result too.
-					process.stdout.write(
-						`  ${tool.name.padEnd(40)} ${
-							result.timedOut ? "" : "rejects it: "
-						}${result.error}\n`
-					);
-					continue;
-				}
-				const cost = formatCost(result, tool.external);
-				if (stage === "parse") {
-					process.stdout.write(
-						`  ${
-							tool.name.padEnd(40) +
-							cost.wall.padStart(8) +
-							cost.cpu.padStart(7) +
-							cost.peak.padStart(9)
-						}   ${await agrees(tool.name)}\n`
-					);
-					process.stdout.write(formatProfile(result));
-					continue;
-				}
-				const code = /** @type {string} */ (result.code);
-				const after = fingerprint(parseXml, code);
-				/** @type {string[]} */
-				const notes = [];
-				if (typeof after === "string") {
-					if (typeof before !== "string") {
-						notes.push(`not well-formed: ${after}`);
-					}
-				} else if (typeof before !== "string") {
-					notes.push(
-						...missing(before.elements, after.elements).map(
-							(entry) => `<${entry}`
-						),
-						...missing(before.attributes, after.attributes)
-					);
-					if (before.text !== after.text) notes.push("text");
-				}
-				const out = await compress(Buffer.from(code));
+			if (stage === "parse") {
 				process.stdout.write(
-					`  ${
-						tool.name.padEnd(40) +
-						kb(out.raw).padStart(10) +
-						kb(out.gzip).padStart(9) +
-						`${(100 - (out.gzip / input.gzip) * 100).toFixed(1)}%`.padStart(8) +
-						kb(out.brotli).padStart(9) +
-						kb(out.zstd).padStart(9) +
-						cost.wall.padStart(7) +
-						cost.cpu.padStart(6) +
-						cost.peak.padStart(8) +
-						formatSecond(result.second).padStart(7)
-					}   ${notes.length === 0 ? "-" : notes.slice(0, 4).join(", ")}\n`
+					await comparisonRow(tool, result, await agrees(tool.name))
 				);
-				process.stdout.write(formatProfile(result));
+				continue;
 			}
+			const code = /** @type {string} */ (result.code);
+			const after = fingerprint(parseXml, code);
+			/** @type {string[]} */
+			const notes = [];
+			if (typeof after === "string") {
+				if (typeof before !== "string") {
+					notes.push(`not well-formed: ${after}`);
+				}
+			} else if (typeof before !== "string") {
+				notes.push(
+					...missing(before.elements, after.elements).map(
+						(entry) => `<${entry}`
+					),
+					...missing(before.attributes, after.attributes)
+				);
+				if (before.text !== after.text) notes.push("text");
+			}
+			process.stdout.write(
+				await comparisonRow(
+					tool,
+					result,
+					notes.length === 0 ? "-" : notes.slice(0, 4).join(", ")
+				)
+			);
 		}
 	}
 };

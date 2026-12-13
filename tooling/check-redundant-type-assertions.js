@@ -13,9 +13,9 @@ const fs = require("fs");
 const path = require("path");
 const ts = require("typescript");
 const { root, write } = require("./argv");
-const createTypeScriptProgram = require("./typescript-program");
+const { getSharedTypeScriptProgram } = require("./typescript-program");
 
-const program = createTypeScriptProgram("tsconfig.json");
+const program = getSharedTypeScriptProgram("tsconfig.json");
 const checker = program.getTypeChecker();
 
 /**

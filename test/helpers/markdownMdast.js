@@ -22,6 +22,9 @@ const {
 	referenceTypeOf
 } = require("../../lib/markdown/syntax").parser;
 
+/** @import { Nodes as ReferenceNode } from "mdast" */
+/** @import { JsonValue } from "../../lib/fs/fs.js" */
+
 /**
  * A plain mdast node this helper emits (no `position`).
  * @typedef {{
@@ -44,6 +47,14 @@ const {
  * children?: MdastNode[],
  * }} MdastNode
  */
+
+/**
+ * A value inside a tree, this helper's or micromark's; `undefined` where a
+ * field is absent.
+ * @typedef {MdastNode | ReferenceNode | JsonValue | undefined | TreeArray | TreeObject} TreeValue
+ */
+/** @typedef {TreeValue[]} TreeArray */
+/** @typedef {{ [Key in string]?: TreeValue }} TreeObject */
 
 /**
  * @param {number} n a SoA node id
@@ -315,23 +326,21 @@ const normalizeInlineCodeValue = (raw) => {
 /**
  * Drop `position` and rebuild objects with sorted keys so two trees compare
  * on meaning, not key insertion order.
- * @param {unknown} value any JSON-like value
- * @returns {unknown} a clone without positions
+ * @param {TreeValue} value a tree or a value in one
+ * @returns {TreeValue} a clone without positions
  */
 const stripPositions = (value) => {
 	if (value === null || typeof value !== "object") return value;
 	if (Array.isArray(value)) {
-		/** @type {unknown[]} */
+		/** @type {TreeArray} */
 		const out = [];
 		for (let i = 0; i < value.length; i++) out.push(stripPositions(value[i]));
 		return out;
 	}
-	/** @type {Record<string, unknown>} */
+	/** @type {TreeObject} */
 	const out = {};
-	const keys = Object.keys(
-		/** @type {Record<string, unknown>} */ (value)
-	).sort();
-	const record = /** @type {Record<string, unknown>} */ (value);
+	const record = /** @type {TreeObject} */ (value);
+	const keys = Object.keys(record).sort();
 	for (let i = 0; i < keys.length; i++) {
 		const key = keys[i];
 		if (key === "position") continue;
@@ -382,7 +391,7 @@ const normalizeMdast = (node) => {
 
 /**
  * Stable JSON for a mdast tree (no positions, sorted keys).
- * @param {unknown} tree a mdast tree
+ * @param {TreeValue} tree a mdast tree
  * @returns {string} the digest
  */
 const mdastDigest = (tree) =>
@@ -390,8 +399,8 @@ const mdastDigest = (tree) =>
 
 /**
  * Deep equality for plain mdast objects after stripping positions.
- * @param {unknown} a left
- * @param {unknown} b right
+ * @param {TreeValue} a left
+ * @param {TreeValue} b right
  * @returns {boolean} whether they match
  */
 const mdastEqual = (a, b) =>
@@ -402,8 +411,8 @@ const mdastEqual = (a, b) =>
 
 /**
  * A short path through a mdast tree where `a` and `b` first disagree.
- * @param {unknown} a left
- * @param {unknown} b right
+ * @param {TreeValue} a left
+ * @param {TreeValue} b right
  * @param {string=} path current path
  * @returns {string | null} a path, or null when equal
  */
@@ -415,8 +424,8 @@ const mdastFirstDiff = (a, b, path = "$") => {
 };
 
 /**
- * @param {unknown} a left (already stripped)
- * @param {unknown} b right (already stripped)
+ * @param {TreeValue} a left (already stripped)
+ * @param {TreeValue} b right (already stripped)
  * @param {string} path current path
  * @returns {string | null} a path, or null when equal
  */
@@ -441,8 +450,8 @@ const mdastFirstDiffRaw = (a, b, path) => {
 		}
 		return `${path}: array contents differ`;
 	}
-	const leftObj = /** @type {Record<string, unknown>} */ (a);
-	const rightObj = /** @type {Record<string, unknown>} */ (b);
+	const leftObj = /** @type {TreeObject} */ (a);
+	const rightObj = /** @type {TreeObject} */ (b);
 	const ak = Object.keys(leftObj);
 	const bk = Object.keys(rightObj);
 	const keys = new Set([...ak, ...bk]);

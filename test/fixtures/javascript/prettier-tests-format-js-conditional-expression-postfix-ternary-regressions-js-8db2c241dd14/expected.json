@@ -9,10 +9,10 @@
   },
   {
     "relation": "second pass",
-    "contains": "https://marmelab.com/posters/avatar/longer-word-that-breaks-consequent",
+    "contains": ",(e||input.value",
     "presets": [
       "default"
     ],
-    "why": "known bug: a conditional made unread by dropping its binding retains branch string data until another pass keeps only needed effects"
+    "why": "known bug: the one pass keeps apart two statements left of dropped `const` declarations, which a second pass joins into one sequence, `;(` printing `,(`"
   }
 ]

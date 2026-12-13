@@ -1,5 +1,8 @@
 "use strict";
 
+const { execFileSync } = require("child_process");
+const { fixture } = require("../../helpers/fixture");
+
 const CACHE_NAME = "js-tool-comparison";
 
 /** @typedef {typeof import("../../../tooling/compare-js-tools")} CompareJsTools */
@@ -32,6 +35,29 @@ const {
 // Read before anything clears the mock: an unguarded script installs while
 // being required, and a `beforeEach` would erase exactly that evidence.
 const callsWhileRequiring = installed.mock.calls.length;
+
+it("keeps the visitor coordinator out of parser-only workers", () => {
+	expect(() =>
+		execFileSync(
+			"node",
+			[
+				"-e",
+				`const [entry, coordinator] = process.argv.slice(1);
+const comparison = require(entry);
+process.argv = [process.execPath, entry, "--measure", "parse", "acorn"];
+comparison.runMode("--measure").then(() => {
+	if (require.cache[coordinator]) throw new Error("loaded visitor coordinator");
+});`,
+				require.resolve("../../../tooling/compare-js-tools"),
+				require.resolve("../../../lib/util/SourceProcessor")
+			],
+			{
+				input: fixture("javascript", "one-pass-dead-zone-moved-read"),
+				stdio: "pipe"
+			}
+		)
+	).not.toThrow();
+});
 
 describe("the JavaScript tool comparison — a program cut short", () => {
 	/** @type {{ sourceType: "module", ecmaVersion: "latest", ranges: boolean, allowHashBang: boolean }} */
