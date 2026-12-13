@@ -10,5 +10,5 @@ it("renames colliding names of modules whose scopes were parsed on a thread", ()
 	expect(nextA()).toBe("a2");
 	expect(shorthand).toEqual({ name: "b", counter: 10 });
 	expect(name).toBe("index");
-	expect(c()).toBe("c");
+	expect(c().next().value).toBe("c");
 });

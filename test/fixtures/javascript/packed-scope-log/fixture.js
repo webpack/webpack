@@ -57,6 +57,8 @@ const wrapped = (original, open, close = ");") => {
 	};
 };
 const templated = "export const f = (x) => import(`./dir/${x}.js`);\n";
+const deadElse =
+	"export function f(g) {\n\tif (g) {\n\t\th();\n\t} else {\n\t\tvar i = 1, a = { b: 2 };\n\t\th(i, a);\n\t}\n\treturn i;\n}\n";
 const declaratorOpen =
 	"/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (";
 const method = "export const o = {\n\trecord(entry) {\n\t\treturn entry;\n\t}\n};\n";
@@ -127,6 +129,31 @@ module.exports.mapped = [
 			[17, 16, "Object.assign({}, ["],
 			[24, 23, "], { d: c })"]
 		]
+	},
+	{
+		title: "statements after a comment and `else` removed as dead code",
+		original:
+			"export function f(g) {\n\tif (g) {\n\t\th();\n\t} else {\n\t\tconst { a } = g;\n\t\th(a);\n\t}\n\t// a comment\n\tg.forEach((x) => h(x));\n}\n",
+		edits: [
+			[48, 78, "// removed by dead control flow\n{}"],
+			[95, 117, "// removed by dead control flow\n"]
+		]
+	},
+	{
+		title: "a dead `else` block keeping its `var` names",
+		original: deadElse,
+		edits: [
+			[
+				deadElse.indexOf("{\n\t\tvar"),
+				deadElse.indexOf("}\n\treturn"),
+				"// removed by dead control flow\n{ var i, a; }"
+			]
+		]
+	},
+	{
+		title: "a statement replaced after a comment ending in a dot",
+		original: "// it runs.\nexports.e = [];\n",
+		edits: [[12, 20, "exports.U"]]
 	},
 	{
 		title: "a method's key renamed",
@@ -318,6 +345,11 @@ for (const [title, text] of [
 	["arrows with parameters", "import(\"x\").then((m, n) => ({ d: m })).then((q) => { return q; })"],
 	["an empty class expression", "f(q || class {})"],
 	["an arrow's block body", "f(() => {\n\treturn c;\n})"],
+	[
+		"accessors and methods",
+		'({ get d() { return c; }, set d(_) { throw new TypeError("x"); }, m(e, f) { return e(f); } })'
+	],
+	["computed string keys", '({ ["a"]: () => (c), [\'b\']: 1 })'],
 	["a template", "`c`"],
 	["an arrow", "(() => c)"]
 ]) {
@@ -335,6 +367,19 @@ const field = `${imported}export class C {\n\tstatic n = a;\n}\n`;
 
 module.exports.mapped.push(
 	{
+		title: "a field's value an import made a member",
+		original: field,
+		edits: [[...rangeOf(field, "a;\n}"), "_a__WEBPACK_IMPORTED_MODULE_0__.a"]]
+	},
+	{
+		title: "a field's value an import made an indirect callee",
+		original: field,
+		edits: [[...rangeOf(field, "a;\n}"), "(0,_a__WEBPACK_IMPORTED_MODULE_0__.a)"]]
+	}
+);
+
+module.exports.mapped.push(
+	{
 		title: "a prefix with a second declarator",
 		original: "b;\n",
 		edits: [],
@@ -348,8 +393,112 @@ module.exports.mapped.push(
 	}
 );
 
+module.exports.mapped.push(
+	{
+		title: "a field's call whose callee an import made a member",
+		original: `${imported}export class C {\n\tstatic n = a();\n}\n`,
+		edits: [[54, 54, "_a__WEBPACK_IMPORTED_MODULE_0__.a"]]
+	},
+	{
+		title: "a field's call whose callee an import made an indirect callee",
+		original: `${imported}export class C {\n\tstatic n = a.b + 1;\n}\n`,
+		edits: [[54, 54, "(0,_a__WEBPACK_IMPORTED_MODULE_0__.a)"]]
+	}
+);
+const statements = "const b = c;\nfunction d() {}\nd(b);\n";
+const varStatements = "var b = c;\nd(b);\n";
+module.exports.mapped.push(
+	{
+		title: "an anonymous default class put in an object a later edit closes",
+		original: "export default class {\n\tm() {}\n}\n",
+		edits: [
+			[0, 14, "/* harmony default export */ const D = { default: ("],
+			[32, 31, ") }.default;"]
+		]
+	},
+	{
+		title: "a string put in an object a later edit closes",
+		original: 'export const w = f("chat");\n',
+		edits: [
+			[19, 18, "{ name: "],
+			[25, 24, ', type: "module" }']
+		]
+	},
+	{
+		title: "statements in a try block text around them opens and closes",
+		original: statements,
+		edits: [],
+		prefix: "f(function (r) { try {\n",
+		suffix: "\n} catch (e) { r(e); } });\n"
+	},
+	{
+		title: "`var` statements in a try block text around them opens and closes",
+		original: varStatements,
+		edits: [],
+		prefix: "f(function (r) { try {\n",
+		suffix: "\n} catch (e) { r(e); } });\n"
+	},
+	{
+		title: "an async module's arrow wrapper",
+		original: `${statements}await d(b);\n`,
+		edits: [],
+		prefix: "a(module, async (h, r) => { try {\n",
+		suffix: "\nr();\n} catch(e) { r(e); } }, 1);\n"
+	},
+	{
+		title: "an async module's function wrapper",
+		original: varStatements,
+		edits: [],
+		prefix: "a(module, async function (h, r) { try {\n",
+		suffix: "\nr();\n} catch(e) { r(e); } }, 1);\n"
+	},
+	{
+		title: "a function body one edit opens and another closes",
+		original: 'require(["a"], function (a) {\n\tconst b = a;\n});\n',
+		edits: [
+			[0, 7, "Promise.resolve().then(function() { "],
+			[8, 7, "var A = "],
+			[8, 12, "[r(1)]"],
+			[13, 14, "; ("],
+			[45, 45, ").apply(null, A);})"]
+		]
+	}
+);
+module.exports.mapped.push({
+	title: "an unused pure field value wrapped",
+	original: "export class A {\n\tstatic v = () => c;\n\tw = d;\n}\n",
+	edits: [
+		[29, 28, "(/* unused pure expression or super */ null && ("],
+		[36, 35, "))"],
+		[43, 42, "(/* unused pure expression or super */ null && ("],
+		[44, 43, "))"]
+	]
+});
+
 /** @type {EditCase[]} */
 const refused = [
+	{
+		title: "inserted text with a computed key reading a name",
+		original: declared,
+		edits: [[declared.indexOf("1"), declared.indexOf("1"), "({ [c]: 1 })"]]
+	},
+	{
+		title: "a prefix calling a function named `async`",
+		original: "b;\n",
+		edits: [],
+		prefix: "async(c);\n"
+	},
+	{
+		title: "a prefix opening a body nothing closes",
+		original: "b;\n",
+		edits: [],
+		prefix: "f(function () {\n"
+	},
+	{
+		title: "a field's value replaced by a call",
+		original: field,
+		edits: [[...rangeOf(field, "a;\n}"), "f(a)"]]
+	},
 	{
 		title: "a prefix with an arrow's body in a conditional",
 		original: "b;\n",
@@ -420,11 +569,6 @@ const refused = [
 			[0, 10, ""],
 			[11, 11, "b"]
 		]
-	},
-	{
-		title: "a reference put in place of the value a class field's scope opens on",
-		original: field,
-		edits: [[field.lastIndexOf("a;"), field.lastIndexOf("a;"), "R._"]]
 	},
 	{
 		title: "a pattern's shorthand turned into `key: value`",
