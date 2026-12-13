@@ -279,6 +279,43 @@ const readOxcResult = (result) => {
 /** @type {Tool[]} */
 const TOOLS = withPrintStages([
 	{
+		name: "webpack",
+		stage: "copy",
+		prepare: (source) => {
+			const CopyProcessor = require("../lib/util/SourceProcessor");
+			const {
+				SourceProcessor,
+				parser: { grammar, A }
+			} = require("../lib/javascript/syntax");
+
+			const options = { sourceType: sourceType() };
+			const { tree } = new SourceProcessor().process(source, {
+				...options,
+				tree: true
+			});
+			/** @type {import("../lib/javascript/JavascriptSourceProcessor")} */
+			const copier = new CopyProcessor(
+				(_source, visitors, writer, options, path) =>
+					grammar(tree, visitors, writer, options, path),
+				undefined,
+				undefined,
+				A
+			);
+			return {
+				run: () => copier.process(source, { ...options, mode: "copy" }).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const { SourceProcessor } = require("../lib/javascript/syntax");
+
+			const processor = new SourceProcessor();
+			return (source) =>
+				processor.process(source, { sourceType: sourceType(), mode: "copy" })
+					.code;
+		}
+	},
+	{
 		name: "webpack printer (format only)",
 		stage: "minify",
 		prepare: (source) => {

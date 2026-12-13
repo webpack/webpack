@@ -473,6 +473,36 @@ const TOOLS = withPrintStages([
 	},
 	{
 		name: "webpack",
+		stage: "copy",
+		prepare: (source) => {
+			const CopyProcessor = require("../lib/util/SourceProcessor");
+			const { grammar, A } = require("../lib/html/syntax").parser;
+
+			const { tree } = new SourceProcessor().process(source, {
+				tree: true,
+				xml: true
+			});
+			/** @type {import("../lib/html/syntax").SourceProcessor} */
+			const copier = new CopyProcessor(
+				(_source, visitors, writer, options, path) =>
+					grammar(tree, visitors, writer, options, path),
+				undefined,
+				undefined,
+				A
+			);
+			return {
+				run: () => copier.process(source, { mode: "copy", xml: true }).code,
+				dispose: () => tree.release()
+			};
+		},
+		create: () => {
+			const processor = new SourceProcessor();
+			return (source) =>
+				processor.process(source, { mode: "copy", xml: true }).code;
+		}
+	},
+	{
+		name: "webpack",
 		stage: "beautify",
 		prepare: (source) => {
 			const processor = new SourceProcessor();

@@ -227,6 +227,36 @@ for (const dialect of /** @type {MarkdownDialect[]} */ ([
 		},
 		{
 			name: `webpack (${suffix})`,
+			stage: "copy",
+			prepare: (source) => {
+				const CopyProcessor = require("../lib/util/SourceProcessor");
+
+				const { grammar, A } = markdown.syntax.parser;
+				const { tree } = new SourceProcessor().process(source, {
+					dialect,
+					tree: true
+				});
+				/** @type {import("../lib/markdown/syntax").SourceProcessor} */
+				const copier = new CopyProcessor(
+					(_source, visitors, writer, options, path) =>
+						grammar(tree, visitors, writer, options, path),
+					undefined,
+					undefined,
+					A
+				);
+				return {
+					run: () => copier.process(source, { dialect, mode: "copy" }).code,
+					dispose: () => tree.release()
+				};
+			},
+			create: () => {
+				const processor = new SourceProcessor();
+				return (source) =>
+					processor.process(source, { dialect, mode: "copy" }).code;
+			}
+		},
+		{
+			name: `webpack (${suffix})`,
 			stage: "beautify",
 			prepare: (source) => {
 				const processor = new SourceProcessor();

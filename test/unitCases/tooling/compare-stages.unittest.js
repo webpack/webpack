@@ -60,6 +60,24 @@ const CASES = [
 ];
 
 describe("comparison stages across languages", () => {
+	it.each(CASES)(
+		"copies %s source exactly through its webpack copy adapters (%s)",
+		async (language, readable, _compact, source) => {
+			const entry = path.resolve(
+				__dirname,
+				`../../../tooling/compare-${language}-tools.js`
+			);
+			const name = language === "js" ? "webpack" : readable;
+			for (const stage of ["print:copy", "copy"]) {
+				const result = await measureInWorker(entry, stage, name, source);
+				expect(result).not.toHaveProperty("error");
+				if ("error" in result) throw new Error(result.error);
+				expect(result.code).toBe(source);
+				expect(result.second).toEqual({ stable: true, delta: 0 });
+			}
+		}
+	);
+
 	it("copies the parsed PostCSS tree without changing escapes or CRLF layout", async () => {
 		const entry = path.resolve(
 			__dirname,

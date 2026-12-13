@@ -2,8 +2,9 @@
 
 const { fixture } = require("../../helpers/fixture");
 
-/** @import { Tool } from "../../../tooling/compare-tools-harness" */
-/** @typedef {"css" | "html" | "js" | "xml"} Language */
+/** @import { Tool, PreparedCall } from "../../../tooling/compare-tools-harness" */
+/** @import { KeptTree } from "../../../lib/util/SourceProcessor" */
+/** @typedef {"css" | "html" | "js" | "xml" | "markdown"} Language */
 /** @typedef {"script" | "module"} Goal */
 /** @typedef {{ sourceType: Goal, ecmaVersion?: "latest" }} ParseOptions */
 /** @typedef {{ source: string, toString: jest.Mock<string, [], void>, pretty: jest.Mock<string, [], void> }} StandInTree */
@@ -143,7 +144,8 @@ const PROGRAMS = {
 	css: require("../../../tooling/compare-css-tools"),
 	html: require("../../../tooling/compare-html-tools"),
 	js: require("../../../tooling/compare-js-tools"),
-	xml: require("../../../tooling/compare-xml-tools")
+	xml: require("../../../tooling/compare-xml-tools"),
+	markdown: require("../../../tooling/compare-markdown-tools")
 };
 const SOURCES = {
 	css: fixture(
@@ -158,6 +160,10 @@ const SOURCES = {
 	xml: fixture(
 		"xml",
 		"source-processor-node-path-edits-edits-a-template-s-content-and-an-xml-document"
+	),
+	markdown: fixture(
+		"markdown",
+		"atx-heading-paragraph-emphasis-and-fenced-code"
 	)
 };
 
@@ -267,5 +273,69 @@ it.each(CASES)(
 				[{ removeComments: true }]
 			]);
 		}
+	}
+);
+
+it.each(
+	/** @type {[Language, string][]} */ ([
+		["css", "webpack"],
+		["html", "webpack"],
+		["xml", "webpack"],
+		["js", "webpack"],
+		["markdown", "webpack (CommonMark)"],
+		["markdown", "webpack (GFM)"]
+	])
+)(
+	"copies the prepared %s grammar without reparsing (%s)",
+	async (language, name) => {
+		const syntax =
+			language === "xml" ? "html" : language === "js" ? "javascript" : language;
+		/** @type {typeof import("../../../lib/css/syntax").parser | typeof import("../../../lib/html/syntax").parser | typeof import("../../../lib/javascript/syntax").parser | typeof import("../../../lib/markdown/syntax").parser} */
+		const parser = require(`../../../lib/${syntax}/syntax`).parser;
+		const tool = registries
+			.get(language)
+			?.find((tool) => tool.name === name && tool.stage === "print:copy");
+		if (!tool || !tool.prepare)
+			throw new Error("missing prepared copy adapter");
+		const grammar = jest.spyOn(parser, "grammar");
+		/** @type {PreparedCall | undefined} */
+		let prepared;
+		/** @type {jest.SpyInstance<void, [], KeptTree> | undefined} */
+		let release;
+		try {
+			prepared = await tool.prepare(SOURCES[language]);
+			expect(grammar).toHaveBeenCalledTimes(1);
+			expect(grammar.mock.calls[0][0]).toBe(SOURCES[language]);
+			expect(await prepared.run()).toBe(SOURCES[language]);
+			expect(await prepared.run()).toBe(SOURCES[language]);
+			expect(grammar).toHaveBeenCalledTimes(3);
+			const tree = grammar.mock.calls[1][0];
+			if (typeof tree === "string")
+				throw new Error("copy parsed the source again");
+			expect(grammar.mock.calls[2][0]).toBe(tree);
+			release = jest.spyOn(tree, "release");
+			expect(prepared.dispose).toEqual(expect.any(Function));
+			const options =
+				language === "html"
+					? { scripting: true }
+					: language === "xml"
+						? { xml: true }
+						: language === "js"
+							? { sourceType: "script" }
+							: language === "markdown"
+								? { dialect: name.includes("GFM") ? "gfm" : "commonmark" }
+								: {};
+			for (const call of grammar.mock.calls)
+				expect(call[3]).toMatchObject(options);
+			expect(grammar.mock.calls.slice(1).map((call) => call[2])).toEqual([
+				undefined,
+				undefined
+			]);
+		} finally {
+			if (prepared && prepared.dispose) prepared.dispose();
+			grammar.mockRestore();
+		}
+		expect(release).toHaveBeenCalledTimes(1);
+		if (release) release.mockRestore();
 	}
 );
