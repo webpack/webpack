@@ -29,6 +29,24 @@ describe("deprecate", () => {
 		}
 	});
 
+	it("should warn through process.emitWarning when util resolves to false, as in a universal bundle", () => {
+		const emitWarning = jest
+			.spyOn(process, "emitWarning")
+			.mockImplementation(() => {});
+		const getBuiltinModule = process.getBuiltinModule;
+		Reflect.set(process, "getBuiltinModule", () => false);
+		try {
+			const first = deprecate(() => 1, "first", "DEP_TEST_BUNDLED");
+			const second = deprecate(() => 2, "second", "DEP_TEST_BUNDLED");
+			expect([first(), first(), second()]).toEqual([1, 1, 2]);
+			expect(emitWarning.mock.calls).toEqual([
+				["first", "DeprecationWarning", "DEP_TEST_BUNDLED"]
+			]);
+		} finally {
+			process.getBuiltinModule = getBuiltinModule;
+		}
+	});
+
 	describe("without process.emitWarning", () => {
 		const emitWarning = process.emitWarning;
 
