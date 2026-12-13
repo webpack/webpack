@@ -21,6 +21,7 @@ it("should not export the font names written in `local()`", () => {
 		"jump",
 		"rotate",
 		"spin",
+		"supported",
 		"text"
 	]);
 });
@@ -37,4 +38,13 @@ it("should still rewrite the CSS Modules `local()` / `global()` outside `@font-f
 it("should still unwrap `global()` in an `@font-face` descriptor", () => {
 	expect(css).toContain("font-family: GlobalFont;");
 	expect(css).not.toContain("global(GlobalFont)");
+});
+
+it("should match an escaped `src` descriptor name", () => {
+	expect(css).toContain("local(EscapedFont)");
+});
+
+it("should still rewrite `local()` in an at-rule prelude after an `@font-face`", () => {
+	expect(css).toContain(`@supports (animation-name: ${style.bounce})`);
+	expect(css).not.toContain("@supports (animation-name: local(bounce))");
 });

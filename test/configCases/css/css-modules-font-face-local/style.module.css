@@ -16,6 +16,17 @@
 	src: url("./font.woff2") format("woff2");
 }
 
+@font-face {
+	font-family: "Escaped";
+	sr\63 : local(EscapedFont);
+}
+
+@supports (animation-name: local(bounce)) {
+	.supported {
+		color: red;
+	}
+}
+
 @media screen {
 	@font-face {
 		font-family: "In Media";
