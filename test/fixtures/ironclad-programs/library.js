@@ -185,4 +185,22 @@ function widened(n) {
 	return orDash(labeled);
 }
 
-module.exports = { arrays, chosen, filled, grow, inserted, strings, widened };
+/**
+ * @param {string} a a string
+ * @param {string} b another
+ * @returns {string} how `<`, `<=`, `>` and `>=` order them, unit by unit
+ */
+function ordered(a, b) {
+	return `${a < b} ${a <= b} ${a > b} ${a >= b}`;
+}
+
+module.exports = {
+	arrays,
+	chosen,
+	filled,
+	grow,
+	inserted,
+	ordered,
+	strings,
+	widened
+};

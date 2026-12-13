@@ -13,11 +13,6 @@ const {
 
 /** @import { HtmlNodeRef } from "../../lib/html/syntax-parser.js" */
 
-const NS_PREFIX = {
-	[Namespace.SVG]: "svg ",
-	[Namespace.MathML]: "math "
-};
-
 /**
  * Write a tree's html5lib lines one at a time, each as its depth and its text
  * after the `| ` and indent, so a tree too deep for one string can be digested.
@@ -28,31 +23,37 @@ const NS_PREFIX = {
 const writeHtmlTree = (root, line) => {
 	// Depth first from a stack of its own, so a tree nested past the call
 	// stack serializes too; children go on in reverse to come off in order.
-	/** @type {[HtmlNodeRef, number][]} */
-	const stack = [];
+	// Each entry is a node and its depth, kept in two columns.
+	/** @mut @type {HtmlNodeRef[]} */
+	const nodes = [];
+	/** @mut @type {number[]} */
+	const depths = [];
 	/**
 	 * @param {HtmlNodeRef} parent the node whose children are next
 	 * @param {number} depth their depth
 	 * @returns {void}
 	 */
 	const pushChildren = (parent, depth) => {
-		const start = stack.length;
+		const start = nodes.length;
 		for (
 			let cIndex = 0, c = A.child(0, parent);
 			c !== 0;
 			c = A.child(++cIndex, parent)
 		) {
-			stack.push([c, depth]);
+			nodes.push(c);
+			depths.push(depth);
 		}
-		for (let i = start, j = stack.length - 1; i < j; i++, j--) {
-			const swap = stack[i];
-			stack[i] = stack[j];
-			stack[j] = swap;
+		for (let i = start, j = nodes.length - 1; i < j; i++) {
+			const swap = nodes[i];
+			nodes[i] = nodes[j];
+			nodes[j] = swap;
+			j--;
 		}
 	};
 	pushChildren(root, 0);
-	while (stack.length > 0) {
-		const [node, depth] = /** @type {[HtmlNodeRef, number]} */ (stack.pop());
+	while (nodes.length > 0) {
+		const node = /** @type {HtmlNodeRef} */ (nodes.pop());
+		const depth = /** @type {number} */ (depths.pop());
 		const type = A.type(node);
 		if (type === NodeType.Doctype) {
 			let s = `<!DOCTYPE ${A.name(node) || ""}`;
@@ -76,11 +77,17 @@ const writeHtmlTree = (root, line) => {
 			line(depth, `"${A.value(node)}"`);
 			continue;
 		}
+		const namespace = namespaceOf(node);
 		const prefix =
-			/** @type {Record<number, string>} */ (NS_PREFIX)[namespaceOf(node)] ||
-			"";
+			namespace === Namespace.SVG
+				? "svg "
+				: namespace === Namespace.MathML
+					? "math "
+					: "";
 		line(depth, `<${prefix}${A.name(node)}>`);
-		const attrs = attributeList(node).sort((a, b) => {
+		/** @mut */
+		const attrs = attributeList(node);
+		attrs.sort((a, b) => {
 			const an = a.serializedName || a.name;
 			const bn = b.serializedName || b.name;
 			return an < bn ? -1 : an > bn ? 1 : 0;
@@ -109,12 +116,11 @@ const writeHtmlTree = (root, line) => {
  * @returns {string} serialized tree
  */
 const serializeHtmlTree = (root) => {
-	/** @type {string[]} */
-	const lines = [];
+	let out = "";
 	writeHtmlTree(root, (depth, text) => {
-		lines.push(`| ${"  ".repeat(depth)}${text}`);
+		out += `${out === "" ? "" : "\n"}| ${"  ".repeat(depth)}${text}`;
 	});
-	return lines.join("\n");
+	return out;
 };
 
 module.exports = serializeHtmlTree;

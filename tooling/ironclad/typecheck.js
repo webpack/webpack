@@ -1331,6 +1331,10 @@ const checkNumbers = (code, filename, facts) => {
 	const signatures = facts ? facts.signatures : new Map();
 	/** @type {Map<string, Map<string, string | null>>} */
 	const classes = facts ? facts.classes : new Map();
+	// Each top-level function written with `@overload`s: a copy for each, its
+	// literal-typed and left-out parameters constants there.
+	/** @type {Map<string, Specialization[]>} */
+	const specializations = facts ? facts.specializations : new Map();
 
 	/**
 	 * @param {[string, string][]} fields a record's fields and their types
@@ -1499,6 +1503,20 @@ const checkNumbers = (code, filename, facts) => {
 				if (local !== name) continue;
 				copyClasses();
 				continue;
+			}
+			// A function of `@overload`s: its copies, each called by its own name there.
+			const copies = theirs.facts.specializations.get(name);
+			if (copies !== undefined) {
+				specializations.set(local, copies);
+				for (const copy of copies) {
+					const copied = /** @type {Signature} */ (
+						theirs.facts.signatures.get(copy.name)
+					);
+					for (const type of copied.parameters) recordsOf(type);
+					recordsOf(copied.returns);
+					signatures.set(copy.name, copied);
+					origins.set(copy.name, originOf(copy.name));
+				}
 			}
 			const signature = theirs.facts.signatures.get(name);
 			if (signature !== undefined) {
@@ -2201,10 +2219,6 @@ const checkNumbers = (code, filename, facts) => {
 		signatures.set(name, signature);
 	});
 
-	// Each top-level function written with `@overload`s: a copy for each, its
-	// literal-typed and left-out parameters constants there.
-	/** @type {Map<string, Specialization[]>} */
-	const specializations = facts ? facts.specializations : new Map();
 	/** @type {Map<string, string>} */
 	const aliases = facts ? facts.aliases : new Map();
 	new JavascriptSourceProcessor()
