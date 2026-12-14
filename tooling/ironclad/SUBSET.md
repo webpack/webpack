@@ -204,6 +204,12 @@ getter caching what it reads does. A host's array of a class's instances is
 lent empty and written back as plain objects: each field but the slots, and
 each getter of a string, number or boolean.
 
+`boolean | C` of a class is one pointer whose spare values are `undefined`
+(0), `true` (1) and `false` (2), as Rust packs `Option<Box<T>>`: `instanceof
+C` tests for an instance and narrows to it, `=== true` for the boolean. A
+module `let` of a `@shared` class holds its instance, one holder more, and
+lets go of the old one it held.
+
 `Omit<T, "k">`, `Partial<T>` and either `& { … }` read as a record of the
 typedef's fields; one of a type the compiler does not read is left out, and
 a literal writes it only `undefined`. A host's object is taken apart,

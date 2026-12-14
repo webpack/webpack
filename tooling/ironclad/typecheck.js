@@ -455,6 +455,16 @@ const floatLiteralOf = (type) => {
 
 /**
  * @param {string | null} type a type
+ * @returns {string | null} the class of `bool | C`, one pointer whose spare values are `undefined`, `true` and `false`, else `null`
+ */
+const boolClassOf = (type) => {
+	const found =
+		type === null ? null : /^bool \| ([A-Za-z_$][\w$]*)$/.exec(type);
+	return found === null ? null : found[1];
+};
+
+/**
+ * @param {string | null} type a type
  * @returns {string | null} what it holds when it is `T | undefined` or `T | null`, else `null`
  */
 const optionalBase = (type) =>
@@ -1766,6 +1776,15 @@ const checkNumbers = (code, filename, facts) => {
 		// `(T)`: the type in parentheses, as `(string | undefined)[]` writes one.
 		if (wrapped(trimmed)) return typeIn(trimmed.slice(1, -1));
 		const members = unionMembers(trimmed);
+		// `boolean | C`: one pointer, `true` and `false` values no instance is at.
+		const objects = members.filter((member) => member !== "boolean");
+		if (
+			members.length === 2 &&
+			objects.length === 1 &&
+			classes.has(objects[0])
+		) {
+			return `bool | ${objects[0]}`;
+		}
 		// Numbers and one string, `3 | 5 | "latest"`: an `f64`, the string its own NaN.
 		const strings = members.filter((member) => /^"[^"\\]*"$/.test(member));
 		if (
@@ -1929,6 +1948,8 @@ const checkNumbers = (code, filename, facts) => {
 		const optional = /^(.+?)\s*\|\s*(undefined|null)$/.exec(trimmed);
 		if (optional !== null) {
 			const base = typeIn(optional[1]);
+			// `bool | C` holds `undefined` already, as no pointer.
+			if (boolClassOf(base) !== null) return base;
 			// `T | null | undefined`: one value holding both kinds of nothing alike.
 			if (
 				base !== null &&
@@ -3599,6 +3620,13 @@ const checkNumbers = (code, filename, facts) => {
 		 */
 		const unify = (written, other, node) => {
 			if (written.type === null || other.type === null) return UNKNOWN;
+			// `log === true` of a `bool | C`: compared as the boolean it may be.
+			if (
+				(boolClassOf(written.type) !== null && other.type === "bool") ||
+				(boolClassOf(other.type) !== null && written.type === "bool")
+			) {
+				return of("bool");
+			}
 			// The string of a number union meets the union: `f64 | "latest"`.
 			for (const [text, union] of [
 				[written, other],
@@ -5714,6 +5742,7 @@ module.exports = {
 	MODULE_EXPORT,
 	RULES,
 	STRING_METHODS,
+	boolClassOf,
 	charCodeLiteral,
 	checkNumbers,
 	checkSubset,
