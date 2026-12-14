@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){`${e}`}()",
+		"contains": "()=>{})(`${e}`)",
 		"presets": [
 			"default"
 		],
-		"why": "known gap: the no-return function containing a template conversion stays called in the first output; a second pass replaces that call with void while preserving the conversion"
+		"why": "known gap: an empty arrow called with a template conversion stays called in the first output; a second pass keeps only the conversion"
 	}
 ]

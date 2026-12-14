@@ -199,12 +199,11 @@ console.log(sequenced(2), state);
 console.log(nested(3), state);
 console.log(compound(4), state);
 (
-  function() {
+  function () {
     var label = "moved";
-    var write =
-      function(x) {
-        return void console.log(label, x);
-      };
+    var write = function (x) {
+      return void console.log(label, x);
+    };
     function shaped() {
       var value = { count: 1 };
       console.log("body", value);
