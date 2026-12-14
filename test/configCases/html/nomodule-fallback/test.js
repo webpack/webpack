@@ -70,8 +70,9 @@ const runFallback = (html) => {
 		setTimeout: () => 0,
 		clearTimeout() {}
 	});
-	for (const file of nomoduleScripts(html)) {
-		vm.runInContext(read(file), context);
+	// a server decodes the url once to find the file
+	for (const url of nomoduleScripts(html)) {
+		vm.runInContext(read(decodeURIComponent(url)), context);
 	}
 	return window;
 };
@@ -98,6 +99,22 @@ if (build === "implicit" || build === "enabled" || build === "web") {
 		expect(window.inline).toBe("dep");
 		// a module both scripts import runs once
 		expect(window.count).toBe(1);
+	});
+}
+
+if (build === "percent") {
+	it("should escape `%` in the url of each fallback", () => {
+		const html = read("page%50.html");
+		expect(nomoduleScripts(html)).toEqual([
+			"app%2550.legacy.js",
+			"page%2550.legacy.js"
+		]);
+		expect(fallbackFiles().sort()).toEqual([
+			"app%50.legacy.js",
+			"lazy_js%50.chunk.legacy.js",
+			"page%50.legacy.js"
+		]);
+		expect(runFallback(html).app).toBe("app");
 	});
 }
 

@@ -131,6 +131,15 @@ module.exports = (env, { testPath }) => [
 		entry: { extra: "./extra.html" },
 		output: { html: { nomodule: true } }
 	}),
+	// a browser decodes `%50` in a url, so the fallback's `%` is written as `%25`
+	config("percent", testPath, {
+		target: MIXED,
+		output: {
+			filename: "[name]%50.mjs",
+			chunkFilename: "[name]%50.chunk.mjs",
+			html: { nomodule: true }
+		}
+	}),
 	// a fallback named as a file of the module build is an error
 	config("collision", testPath, {
 		target: "browserslist:chrome 100",
