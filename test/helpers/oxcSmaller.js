@@ -70,9 +70,7 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/esbuild.rs:test_flatten_values:d803dae3",
 			"oxc minifier: peephole/esbuild.rs:test_flatten_values:06f6d234",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:1a1f3881",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:df2f02a8",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:c510d843",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:d4e00d4f",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:e5203c2d",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:76380dab",
 			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1",
@@ -152,7 +150,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc writes conditions shorter, as oxc's `peephole/minimize_conditions.rs` tests show",
 		[
-			"oxc minifier: peephole/minimize_conditions.rs:test_dont_remove_duplicate_statements_without_normalization:aba12567",
 			"oxc minifier: peephole/minimize_conditions.rs:test_compress_conditional_expression_inside:3cdfe4ac",
 			"oxc minifier: peephole/minimize_conditions.rs:test_derived_constructor_this_captured_by_arrow:7be56e2e"
 		]
@@ -190,7 +187,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what oxc's `peephole/minimize_statements.rs` tests cover",
 		[
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:14732ddb",
 			"oxc minifier: peephole/minimize_statements.rs:test_inline_single_use_function_declaration:0f3efe27"
 		]
 	],

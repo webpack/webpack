@@ -10,6 +10,18 @@
 /** @type {["OXC_SMALLER" | "SWC_SMALLER", string, string[]][]} */
 const BY_DESIGN = [
 	[
+		"SWC_SMALLER",
+		"A script global can have a setter and getter. Reading the switch case can yield a different value from the initializer.",
+		["terser compress: issue-1750/case_2"]
+	],
+	[
+		"OXC_SMALLER",
+		"Math.random can replace alert before the selected branch reads it. Factoring the call reads alert first.",
+		[
+			"oxc minifier: peephole/minimize_conditions.rs:test_dont_remove_duplicate_statements_without_normalization:aba12567"
+		]
+	],
+	[
 		"OXC_SMALLER",
 		"The unreachable Annex B block function still creates a var binding. Without it the call throws ReferenceError instead of TypeError in a fresh script.",
 		["oxc minifier: peephole/esbuild.rs:test_remove_dead_expr_other:d7a1df5d"]
