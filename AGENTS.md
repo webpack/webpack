@@ -45,7 +45,7 @@ Share the plan in the reply, then continue unless a question in it blocks the wo
 
 > [!REQUIRED]
 
-- **CI repair first.** A failing check freezes unrelated work until its repair is pushed. Follow [the named failure](#read-ci-rather-than-re-running-it); do not expand the repair into optimization research.
+- **CI repair first.** A failing check freezes unrelated work until its repair is pushed. Follow the [retry and reporting exception](./docs/pull-requests.md#after-opening-the-pr--every-check-ends-green) for infrastructure failures before any test runs. Follow [the named failure](#read-ci-rather-than-re-running-it); do not expand the repair into optimization research.
 - **Revert known regressions first.** When `git log` shows the commit that introduced one, undo that part, push and let CI report what moved (corpus tables, snapshots, sizes); measure or improve only afterwards, in follow-up commits.
 - **Two candidates per cause.** Try at most two candidate fixes before reassessing the evidence and scope. Do not keep generating variants without a new finding.
 - **Push after targeted checks.** Once required fast checks pass, push the reviewable repair. Leave long checks to CI, including broad local suites the requester stopped.
@@ -239,7 +239,7 @@ A local failure is yours only if it doesn't reproduce on `main` (check in a work
 
 > [!REQUIRED]
 
-**When CI is red, fetch the failing job's log once per attempt and read its failure before any local run**: it names the failing case and why (an assertion diff, a size over a reference, a crashed worker). Then reproduce **only the named case**; never run a long suite locally (a spec corpus, the integration matrix, the full unit run) to find a failure CI already names. Save logs and large reports to a file and grep them, never inline; re-fetch check runs only when a push, re-run or CI event changed them. Commands and traps (a step is not a job; `yarn lint` stops early only when `lint:agents` fails): [docs/verifying.md](./docs/verifying.md#read-ci-rather-than-re-running-it).
+**When CI is red, fetch the failing job's log once per attempt (widen an incomplete fetch if needed) and read its failure before any local run**: it names the failing case and why (an assertion diff, a size over a reference, a crashed worker). Then reproduce **only the named case**; never run a long suite locally (a spec corpus, the integration matrix, the full unit run) to find a failure CI already names. Save logs and large reports to a file and grep them, never inline; re-fetch check runs only when a push, re-run or CI event changed them. Commands and traps (a step is not a job; `yarn lint` stops early only when `lint:agents` fails): [docs/verifying.md](./docs/verifying.md#read-ci-rather-than-re-running-it).
 
 **A red check on the PR's head is the PR's until a base run of the same job shows it too**: never assume a flake and wait for a re-run.
 
