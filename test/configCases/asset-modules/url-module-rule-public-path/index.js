@@ -15,7 +15,8 @@ it("should resolve the rule's public path against the entry base URI", () => {
 
 // Root-relative reaches the same place from any base, as `output.publicPath` does.
 it("should keep a root-relative public path", () => {
-	expect(new URL("../_images/file.svg", import.meta.url).pathname).toBe(
-		"/images/file.svg"
+	// A `file:` url on Windows keeps the drive: `/D:/images/file.svg`.
+	expect(new URL("../_images/file.svg", import.meta.url).pathname).toMatch(
+		/^(\/[A-Za-z]:)?\/images\/file\.svg$/
 	);
 });
