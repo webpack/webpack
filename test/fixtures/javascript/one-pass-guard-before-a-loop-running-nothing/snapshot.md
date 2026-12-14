@@ -108,13 +108,13 @@ var calls=0;function check(){calls++;return calls>1}function alone(){if(check())
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var calls=0;function check(){return calls++,calls>1}function alone(){check()}function before(log){check()||log.push(calls)}var log=[];alone(),alone(),before(log),console.log(calls,log);
+var calls=0;function check(){return calls++,calls>1}function alone(){check()}function before(log){check()||log.push(calls)}var log=[];alone();alone(),before(log),console.log(calls,log);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var calls=0;function check(){return calls++,calls>1}function alone(){check()}function before(l){check()||l.push(calls)}var log=[];alone(),alone(),before(log),console.log(calls,log);
+var calls=0;function check(){return calls++,calls>1}function alone(){check()}function before(l){check()||l.push(calls)}var log=[];alone();alone(),before(log),console.log(calls,log);
 ```
 
 ## prints {"mode":"copy"}: code

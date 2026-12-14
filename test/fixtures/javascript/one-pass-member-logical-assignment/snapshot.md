@@ -194,7 +194,7 @@ function defaults(options){options.name||=`anonymous`;options.list??=[];options.
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2021}: code
 
 ```
-function defaults(e){e.name||=`anonymous`;e.list??=[];e.flag&&=`on`;return e}function cached(e,o){return e.store||={key:o}}var counter={reads:0,get value(){return this.reads++,0},set value(e){}};function accessor(){return counter.value||(counter.value=1),counter.reads}var cache={};cached(cache,1),console.log(defaults({flag:1}),defaults({name:`x`,list:[1]}),cached(cache,2),accessor());
+function defaults(e){e.name||=`anonymous`;e.list??=[];e.flag&&=`on`;return e}function cached(e,a){return e.store||={key:a}}var counter={reads:0,get value(){return this.reads++,0},set value(e){}};function accessor(){return counter.value||(counter.value=1),counter.reads}var cache={};cached(cache,1),console.log(defaults({flag:1}),defaults({name:`x`,list:[1]}),cached(cache,2),accessor());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

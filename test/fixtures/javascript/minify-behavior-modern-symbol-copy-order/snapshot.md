@@ -251,19 +251,19 @@ const events=[];const symbol=Symbol("entry");const target={first:1,get second(){
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-const events=[],symbol=Symbol("entry"),target={first:1,get second(){return events.push("getter"),delete this.third,2},third:3,[symbol]:4},object=new Proxy(target,{ownKeys:value=>(events.push("keys"),Reflect.ownKeys(value)),getOwnPropertyDescriptor:(value,key)=>(events.push("descriptor:"+String(key)),Reflect.getOwnPropertyDescriptor(value,key)),get:(value,key,receiver)=>(events.push("get:"+String(key)),Reflect.get(value,key,receiver))}),{first,...rest}=object;console.log(first,Object.keys(rest).join("|"),rest[symbol],events.join("|")),events.length=0,target.third=3;const copy={...object};console.log(Object.keys(copy).join("|"),copy[symbol],events.join("|"));
+const events=[],symbol=Symbol("entry"),target={first:1,get second(){return events.push("getter"),delete this.third,2},third:3,[symbol]:4},object=new Proxy(target,{ownKeys(value){return events.push("keys"),Reflect.ownKeys(value)},getOwnPropertyDescriptor(value,key){return events.push("descriptor:"+String(key)),Reflect.getOwnPropertyDescriptor(value,key)},get(value,key,receiver){return events.push("get:"+String(key)),Reflect.get(value,key,receiver)}}),{first,...rest}=object;console.log(first,Object.keys(rest).join("|"),rest[symbol],events.join("|")),events.length=0,target.third=3;const copy={...object};console.log(Object.keys(copy).join("|"),copy[symbol],events.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=[],t=Symbol("entry"),s={first:1,get second(){return e.push("getter"),delete this.third,2},third:3,[t]:4},r=new Proxy(s,{ownKeys:t=>(e.push("keys"),Reflect.ownKeys(t)),getOwnPropertyDescriptor:(t,s)=>(e.push("descriptor:"+String(s)),Reflect.getOwnPropertyDescriptor(t,s)),get:(t,s,r)=>(e.push("get:"+String(s)),Reflect.get(t,s,r))}),{first:o,...n}=r;console.log(o,Object.keys(n).join("|"),n[t],e.join("|")),e.length=0,s.third=3;let c={...r};console.log(Object.keys(c).join("|"),c[t],e.join("|"));
+let e=[],t=Symbol("entry"),s={first:1,get second(){return e.push("getter"),delete this.third,2},third:3,[t]:4},r=new Proxy(s,{ownKeys(t){return e.push("keys"),Reflect.ownKeys(t)},getOwnPropertyDescriptor(t,s){return e.push("descriptor:"+String(s)),Reflect.getOwnPropertyDescriptor(t,s)},get(t,s,r){return e.push("get:"+String(s)),Reflect.get(t,s,r)}}),{first:o,...n}=r;console.log(o,Object.keys(n).join("|"),n[t],e.join("|")),e.length=0,s.third=3;let c={...r};console.log(Object.keys(c).join("|"),c[t],e.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-const events=[],symbol=Symbol("entry"),target={first:1,get second(){return events.push("getter"),delete this.third,2},third:3,[symbol]:4},object=new Proxy(target,{ownKeys:value=>(events.push("keys"),Reflect.ownKeys(value)),getOwnPropertyDescriptor:(value,key)=>(events.push("descriptor:"+String(key)),Reflect.getOwnPropertyDescriptor(value,key)),get:(value,key,receiver)=>(events.push("get:"+String(key)),Reflect.get(value,key,receiver))}),{first,...rest}=object;console.log(first,Object.keys(rest).join("|"),rest[symbol],events.join("|")),events.length=0,target.third=3;const copy={...object};console.log(Object.keys(copy).join("|"),copy[symbol],events.join("|"));
+const events=[],symbol=Symbol("entry"),target={first:1,get second(){return events.push("getter"),delete this.third,2},third:3,[symbol]:4},object=new Proxy(target,{ownKeys(value){return events.push("keys"),Reflect.ownKeys(value)},getOwnPropertyDescriptor(value,key){return events.push("descriptor:"+String(key)),Reflect.getOwnPropertyDescriptor(value,key)},get(value,key,receiver){return events.push("get:"+String(key)),Reflect.get(value,key,receiver)}}),{first,...rest}=object;console.log(first,Object.keys(rest).join("|"),rest[symbol],events.join("|")),events.length=0,target.third=3;const copy={...object};console.log(Object.keys(copy).join("|"),copy[symbol],events.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
@@ -271,7 +271,10 @@ const events=[],symbol=Symbol("entry"),target={first:1,get second(){return event
 ```
 const events=[],symbol=Symbol("entry"),target={first:1,get second(){events.push("getter")
 delete this.third
-return 2},third:3,[symbol]:4},object=new Proxy(target,{ownKeys:e=>(events.push("keys"),Reflect.ownKeys(e)),getOwnPropertyDescriptor:(e,t)=>(events.push("descriptor:"+String(t)),Reflect.getOwnPropertyDescriptor(e,t)),get:(e,t,s)=>(events.push("get:"+String(t)),Reflect.get(e,t,s))}),{first,...rest}=object
+return 2},third:3,[symbol]:4},object=new Proxy(target,{ownKeys(e){events.push("keys")
+return Reflect.ownKeys(e)},getOwnPropertyDescriptor(e,t){events.push("descriptor:"+String(t))
+return Reflect.getOwnPropertyDescriptor(e,t)},get(e,t,s){events.push("get:"+String(t))
+return Reflect.get(e,t,s)}}),{first,...rest}=object
 console.log(first,Object.keys(rest).join("|"),rest[symbol],events.join("|"))
 events.length=0
 target.third=3

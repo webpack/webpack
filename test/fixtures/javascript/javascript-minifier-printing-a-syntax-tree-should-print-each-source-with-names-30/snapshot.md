@@ -94,13 +94,13 @@ c=()=>({}),d=()=>({}.x),e=async a=>a,g=(...a)=>a,h=([a])=>a,i=()=>{}
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
 
 ```
-c=()=>({}),d=()=>({}.x),e=async a=>a,g=(...a)=>a,h=([a])=>a,i=()=>{};
+c=()=>({}),d=()=>({}.x),e=async c=>c,g=(...c)=>c,h=([c])=>c,i=()=>{};
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
-c=()=>({}),d=()=>({}.x),e=async a=>a,g=(...a)=>a,h=([a])=>a,i=()=>{};
+c=()=>({}),d=()=>({}.x),e=async c=>c,g=(...c)=>c,h=([c])=>c,i=()=>{};
 ```
 
 ## prints {"mode":"copy"}: code

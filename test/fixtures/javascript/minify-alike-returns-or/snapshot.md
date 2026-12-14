@@ -247,13 +247,13 @@ var log=[];function once(state){if(state.ran)return state.value;state.ran=true;s
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function once(state){return state.ran||(state.ran=!0,state.value=log.length,log.push("ran")),state.value}function single(list){return list.length>1||list.push(0),list.length}function wrapped(state,flag){return flag||(state.count=flag?1:2),state.count}var reads=0;function read(){return++reads}function chained(a,b){return a?2:b?read():(log.push("tail"),read())}var state={};once(state),once(state),console.log(chained(1,0),chained(0,1),chained(0,0),reads),console.log(state.value,single([1,2]),single([1]),wrapped({count:5},1),wrapped({},0),log.join());
+var log=[];function once(state){return state.ran||(state.ran=!0,state.value=log.length,log.push("ran")),state.value}function single(list){return list.length>1||list.push(0),list.length}function wrapped(state,flag){return flag||(state.count=flag?1:2),state.count}var reads=0;function read(){return++reads}function chained(a,b){return a?2:b?read():(log.push("tail"),read())}var state={};once(state);once(state),console.log(chained(1,0),chained(0,1),chained(0,0),reads),console.log(state.value,single([1,2]),single([1]),wrapped({count:5},1),wrapped({},0),log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function once(state){return state.ran||(state.ran=!0,state.value=log.length,log.push(`ran`)),state.value}function single(list){return list.length>1||list.push(0),list.length}function wrapped(state,flag){return flag||(state.count=flag?1:2),state.count}var reads=0;function read(){return++reads}function chained(a,b){return a?2:b?read():(log.push(`tail`),read())}var state={};once(state),once(state),console.log(chained(1,0),chained(0,1),chained(0,0),reads),console.log(state.value,single([1,2]),single([1]),wrapped({count:5},1),wrapped({},0),log.join());
+var log=[];function once(state){return state.ran||(state.ran=!0,state.value=log.length,log.push(`ran`)),state.value}function single(list){return list.length>1||list.push(0),list.length}function wrapped(state,flag){return flag||(state.count=flag?1:2),state.count}var reads=0;function read(){return++reads}function chained(a,b){return a?2:b?read():(log.push(`tail`),read())}var state={};once(state);once(state),console.log(chained(1,0),chained(0,1),chained(0,0),reads),console.log(state.value,single([1,2]),single([1]),wrapped({count:5},1),wrapped({},0),log.join());
 ```
 
 ## prints {"mode":"copy"}: code

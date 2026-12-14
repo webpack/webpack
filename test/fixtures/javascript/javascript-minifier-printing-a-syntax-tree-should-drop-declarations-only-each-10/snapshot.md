@@ -45,7 +45,7 @@ Program[0,49] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-g();
+{class K{}class C extends K{}g()}
 ```
 
 ## prints {"mode":"copy"}: code

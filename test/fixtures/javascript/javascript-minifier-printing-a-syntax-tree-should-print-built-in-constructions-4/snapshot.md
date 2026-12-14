@@ -93,7 +93,7 @@ x=[Array(-0),new Array(-0),Array(-1),Array(...[3],...[]),Array(...[],2),Array(..
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=[[],[],Array(-1),[,,,],[,,],[],Array(6),Array(1.5),Array(3,...a),Array(...[/*! c */3])];
+x=[[],[],Array(-1),[,,,],[,,],[],[,,,,,,],Array(1.5),Array(3,...a),Array(...[/*! c */3])];
 ```
 
 ## prints {"mode":"copy"}: code

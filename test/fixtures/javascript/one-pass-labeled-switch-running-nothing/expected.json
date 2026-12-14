@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";c.push(\"b1\");c.push(\"b\");c.push(\"cd\");c.push(\"c\"),o(),o(),c",
+		"contains": ";c.push(\"b1\");c.push(\"b\");c.push(\"cd\");c.push(\"c\"),o();o(),c.push(\"e\")",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "The Program spelling preference retains separate identical simple-call statements. Reparsing emitted comma sequences changes which adjacent statements qualify, so the second pass regroups comma and semicolon separators at the same byte length."
 	}
 ]

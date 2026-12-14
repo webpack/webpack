@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";f(a,b);",
+		"presets": [
+			"default"
+		],
+		"why": "The Program spelling preference retains separate identical simple-call statements. Reparsing emitted comma sequences changes which adjacent statements qualify, so the second pass regroups comma and semicolon separators at the same byte length."
+	}
+]

@@ -333,30 +333,31 @@ const events=[];function iterable(values,throws){return{[Symbol.iterator](){let 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-const events=[];function iterable(values,throws){return{[Symbol.iterator](){let index=0;events.push("iterator");return{next:()=>(events.push("next:"+index),{value:values[index],done:index++>=values.length}),get return(){return events.push("get return"),function(){events.push("return");if(throws)throw RangeError("closing");return{done:!0}}}}}}}function fail(){events.push("default");throw TypeError("default")}const[first]=iterable([1,2],!1);console.log(first,events.join("|")),events.length=0;try{let[value=fail()]=iterable([void 0],!0);console.log(value)}catch(error){console.log(error.name,events.join("|"))}events.length=0;try{for(let value of iterable([1,2],!0)){events.push(value);break}}catch(error){console.log(error.name,events.join("|"))}events.length=0;try{for(let value of iterable([1,2],!0)){events.push(value);throw TypeError("body")}}catch(error){console.log(error.name,events.join("|"))}
+const events=[];function iterable(values,throws){return{[Symbol.iterator](){let index=0;events.push("iterator");return{next(){events.push("next:"+index);return{value:values[index],done:index++>=values.length}},get return(){return events.push("get return"),function(){events.push("return");if(throws)throw RangeError("closing");return{done:!0}}}}}}}function fail(){events.push("default");throw TypeError("default")}const[first]=iterable([1,2],!1);console.log(first,events.join("|")),events.length=0;try{let[value=fail()]=iterable([void 0],!0);console.log(value)}catch(error){console.log(error.name,events.join("|"))}events.length=0;try{for(let value of iterable([1,2],!0)){events.push(value);break}}catch(error){console.log(error.name,events.join("|"))}events.length=0;try{for(let value of iterable([1,2],!0)){events.push(value);throw TypeError("body")}}catch(error){console.log(error.name,events.join("|"))}
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=[];function r(r,t){return{[Symbol.iterator](){let n=0;e.push("iterator");return{next:()=>(e.push("next:"+n),{value:r[n],done:n++>=r.length}),get return(){return e.push("get return"),function(){e.push("return");if(t)throw RangeError("closing");return{done:!0}}}}}}}let[t]=r([1,2],!1);console.log(t,e.join("|")),e.length=0;try{let[t=function(){e.push("default");throw TypeError("default")}()]=r([void 0],!0);console.log(t)}catch(r){console.log(r.name,e.join("|"))}e.length=0;try{for(let t of r([1,2],!0)){e.push(t);break}}catch(r){console.log(r.name,e.join("|"))}e.length=0;try{for(let t of r([1,2],!0)){e.push(t);throw TypeError("body")}}catch(r){console.log(r.name,e.join("|"))}
+let e=[];function r(r,t){return{[Symbol.iterator](){let n=0;e.push("iterator");return{next(){e.push("next:"+n);return{value:r[n],done:n++>=r.length}},get return(){return e.push("get return"),function(){e.push("return");if(t)throw RangeError("closing");return{done:!0}}}}}}}let[t]=r([1,2],!1);console.log(t,e.join("|")),e.length=0;try{let[t=function(){e.push("default");throw TypeError("default")}()]=r([void 0],!0);console.log(t)}catch(r){console.log(r.name,e.join("|"))}e.length=0;try{for(let t of r([1,2],!0)){e.push(t);break}}catch(r){console.log(r.name,e.join("|"))}e.length=0;try{for(let t of r([1,2],!0)){e.push(t);throw TypeError("body")}}catch(r){console.log(r.name,e.join("|"))}
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-const events=[];function iterable(values,throws){return{[Symbol.iterator](){let index=0;events.push("iterator");return{next:()=>(events.push("next:"+index),{value:values[index],done:index++>=values.length}),get return(){return events.push("get return"),function(){events.push("return");if(throws)throw RangeError("closing");return{done:!0}}}}}}}function fail(){events.push("default");throw TypeError("default")}const[first]=iterable([1,2],!1);console.log(first,events.join("|")),events.length=0;try{let[value=fail()]=iterable([void 0],!0);console.log(value)}catch(error){console.log(error.name,events.join("|"))}events.length=0;try{for(let value of iterable([1,2],!0)){events.push(value);break}}catch(error){console.log(error.name,events.join("|"))}events.length=0;try{for(let value of iterable([1,2],!0)){events.push(value);throw TypeError("body")}}catch(error){console.log(error.name,events.join("|"))}
+const events=[];function iterable(values,throws){return{[Symbol.iterator](){let index=0;events.push("iterator");return{next(){events.push("next:"+index);return{value:values[index],done:index++>=values.length}},get return(){return events.push("get return"),function(){events.push("return");if(throws)throw RangeError("closing");return{done:!0}}}}}}}function fail(){events.push("default");throw TypeError("default")}const[first]=iterable([1,2],!1);console.log(first,events.join("|")),events.length=0;try{let[value=fail()]=iterable([void 0],!0);console.log(value)}catch(error){console.log(error.name,events.join("|"))}events.length=0;try{for(let value of iterable([1,2],!0)){events.push(value);break}}catch(error){console.log(error.name,events.join("|"))}events.length=0;try{for(let value of iterable([1,2],!0)){events.push(value);throw TypeError("body")}}catch(error){console.log(error.name,events.join("|"))}
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
 
 ```
 const events=[]
-function iterable(e,r){return{[Symbol.iterator](){let t=0
+function iterable(e,t){return{[Symbol.iterator](){let n=0
 events.push("iterator")
-return{next:()=>(events.push("next:"+t),{value:e[t],done:t++>=e.length}),get return(){events.push("get return")
+return{next(){events.push("next:"+n)
+return{value:e[n],done:n++>=e.length}},get return(){events.push("get return")
 return function(){events.push("return")
-if(r)throw RangeError("closing")
+if(t)throw RangeError("closing")
 return{done:!0}}}}}}}function fail(){events.push("default")
 throw TypeError("default")}const[first]=iterable([1,2],!1)
 console.log(first,events.join("|"))

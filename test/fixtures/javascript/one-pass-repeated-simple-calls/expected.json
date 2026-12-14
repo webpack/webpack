@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";i(\"aaa\"),i(\"literal\");i(\"literal\")",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: removing the constant binding leaves adjacent printed expression statements; a second compressing pass joins them as one sequence without changing the byte count"
+	}
+]

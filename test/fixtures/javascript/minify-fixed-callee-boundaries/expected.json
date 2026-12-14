@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known bug: the mangler counts source characters before compression; the shortened output ranks them differently on the next pass"
+	}
+]

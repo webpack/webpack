@@ -179,27 +179,29 @@ const events=[];const iterable={[Symbol.asyncIterator](){let value=0;return{asyn
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-const events=[],iterable={[Symbol.asyncIterator](){let value=0;return{next:async()=>(events.push("next"),{value:++value,done:!1}),return:()=>(events.push("return"),{then(resolve){events.push("close then"),resolve({done:!0})}})}}};(async()=>{try{for await(let value of iterable){events.push("body:"+value);break}events.push("after loop")}finally{events.push("finally")}console.log(events.join("|"))})();
+const events=[],iterable={[Symbol.asyncIterator](){let value=0;return{async next(){events.push("next");return{value:++value,done:!1}},return(){events.push("return");return{then(resolve){events.push("close then"),resolve({done:!0})}}}}}};(async()=>{try{for await(let value of iterable){events.push("body:"+value);break}events.push("after loop")}finally{events.push("finally")}console.log(events.join("|"))})();
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=[],n={[Symbol.asyncIterator](){let n=0;return{next:async()=>(e.push("next"),{value:++n,done:!1}),return:()=>(e.push("return"),{then(n){e.push("close then"),n({done:!0})}})}}};(async()=>{try{for await(let t of n){e.push("body:"+t);break}e.push("after loop")}finally{e.push("finally")}console.log(e.join("|"))})();
+let e=[],n={[Symbol.asyncIterator](){let n=0;return{async next(){e.push("next");return{value:++n,done:!1}},return(){e.push("return");return{then(n){e.push("close then"),n({done:!0})}}}}}};(async()=>{try{for await(let t of n){e.push("body:"+t);break}e.push("after loop")}finally{e.push("finally")}console.log(e.join("|"))})();
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-const events=[],iterable={[Symbol.asyncIterator](){let value=0;return{next:async()=>(events.push("next"),{value:++value,done:!1}),return:()=>(events.push("return"),{then(resolve){events.push("close then"),resolve({done:!0})}})}}};(async()=>{try{for await(let value of iterable){events.push("body:"+value);break}events.push("after loop")}finally{events.push("finally")}console.log(events.join("|"))})();
+const events=[],iterable={[Symbol.asyncIterator](){let value=0;return{async next(){events.push("next");return{value:++value,done:!1}},return(){events.push("return");return{then(resolve){events.push("close then"),resolve({done:!0})}}}}}};(async()=>{try{for await(let value of iterable){events.push("body:"+value);break}events.push("after loop")}finally{events.push("finally")}console.log(events.join("|"))})();
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
 
 ```
 const events=[],iterable={[Symbol.asyncIterator](){let e=0
-return{next:async()=>(events.push("next"),{value:++e,done:!1}),return:()=>(events.push("return"),{then(e){events.push("close then")
-e({done:!0})}})}}};(async()=>{try{for await(let e of iterable){events.push("body:"+e)
+return{async next(){events.push("next")
+return{value:++e,done:!1}},return(){events.push("return")
+return{then(e){events.push("close then")
+e({done:!0})}}}}}};(async()=>{try{for await(let e of iterable){events.push("body:"+e)
 break}events.push("after loop")}finally{events.push("finally")}console.log(events.join("|"))})()
 
 ```

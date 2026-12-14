@@ -249,7 +249,7 @@ receiver.list();
 ## prints {"mode":"minify","compress":{"passes":2,"ecma":2020},"mangle":true,"module":false,"ecma":2020}: code
 
 ```
-var name=`name1`;for(var name in name=`name2`,{foo:1})console.log(name);console.log(name);for(name in name=`name3`,{bar:1})console.log(name);console.log(name);{let e={outer:1};for(let o in e)console.log(o)}{let e={first:1};for(let o in e)console.log(o);console.log(`before`)}const receiver={set items(e){console.log(`set`,Object.keys(e).length)},list(){this.items={};for(let e in{blocked:1})console.log(e);for(var e in this.items={},{allowed:1})console.log(e)}};receiver.list();
+var name=`name1`;for(var name in name=`name2`,{foo:1})console.log(name);console.log(name);for(name in name=`name3`,{bar:1})console.log(name);console.log(name);{let o={outer:1};for(let e in o)console.log(e)}{let o={first:1};for(let e in o)console.log(e);console.log(`before`)}const receiver={set items(o){console.log(`set`,Object.keys(o).length)},list(){this.items={};for(let o in{blocked:1})console.log(o);for(var o in this.items={},{allowed:1})console.log(o)}};receiver.list();
 ```
 
 ## prints {"mode":"copy"}: code
