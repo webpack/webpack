@@ -3075,6 +3075,12 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on records kept in pools, one copy of `acquire` per kind", async () => {
+		expect(
+			await differences("record-pools", callsOf("use", [[0], [2], [3]]))
+		).toEqual([]);
+	});
+
 	it("matches Node.js on the forms the JavaScript parser is written in", async () => {
 		expect(
 			await differences("parser-forms", [
@@ -3086,7 +3092,12 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("colors", [[]]),
 				...callsOf("initForms", [[0], [1], [2]]),
 				...callsOf("kept", [[0], [1], [2]]),
-				...callsOf("lengthOf", [["bb"], ["x"]])
+				...callsOf("lengthOf", [["bb"], ["x"]]),
+				...callsOf("atMostTwo", [[1], [3]]),
+				...callsOf("marks", [
+					["a b a", 2],
+					["", 0]
+				])
 			])
 		).toEqual([]);
 	});
