@@ -15,6 +15,7 @@ require("../helpers/warmup-webpack");
  * @typedef {object} HotTestConfig
  * @property {((scope: ModuleScope, options: Configuration) => void)=} moduleScope
  * @property {TestConfig["setupDocument"]=} setupDocument prepare the page once per run, before any bundle executes
+ * @property {boolean=} unminified keep the output unminified in a `WEBPACK_TEST_MINIMIZE` run, as the case's tests read the code webpack generates
  */
 /** @typedef {(err: Error | null, stats?: StatsCompilation) => void} RunCallback */
 
@@ -23,9 +24,12 @@ const fs = require("graceful-fs");
 /** @type {{ sync: (p: string) => void }} */
 const rimraf = require("rimraf");
 const { TestRunner } = require("../harness/runner");
+const capMinimizeEcma = require("../helpers/capMinimizeEcma");
 const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
 const deprecationTracking = require("../helpers/deprecationTracking");
+const minimizeInline = require("../helpers/minimizeInline");
+const minimizesCase = require("../helpers/minimizesCase");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
 const testTimeout = require("../helpers/testTimeout");
@@ -169,6 +173,14 @@ const describeCases = (config) => {
 							if (!options.optimization) options.optimization = {};
 							if (!options.optimization.moduleIds) {
 								options.optimization.moduleIds = "named";
+							}
+							if (
+								minimizesCase(testDirectory) &&
+								!options.optimization.minimize
+							) {
+								options.optimization.minimize = true;
+								capMinimizeEcma(options);
+								minimizeInline(options);
 							}
 							if (!options.module) options.module = {};
 							if (!options.module.rules) options.module.rules = [];

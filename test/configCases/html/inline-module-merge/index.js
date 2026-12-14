@@ -53,7 +53,7 @@ it("should bundle a run of inline <script type=module> tags into one chunk", () 
 	// Both bodies run from one chunk, in the order their tags stood in.
 	expect(merged.indexOf("module-1")).toBeLessThan(merged.indexOf("module-2"));
 	// The shared import is one module in the merged chunk, not one per tag.
-	expect(merged.match(/const push = \(name\)/g)).toHaveLength(1);
+	expect(merged.match(/globalThis\.__inlineOrder\s*=/g)).toHaveLength(1);
 });
 
 it("should keep an async inline module out of the run", () => {

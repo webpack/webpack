@@ -266,6 +266,30 @@ jobs:
         env:
           TEST_CROSS_CHUNK_IMPORTS: 1
 
+  # every case suite again, its output minimized by webpack's own printer
+  minimize:
+    needs: [lint, basic, unit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: yarn
+
+      - run: node tooling/retry.js yarn --frozen-lockfile
+
+      - run: yarn link --frozen-lockfile || true
+
+      - run: yarn link webpack --frozen-lockfile
+
+      - run: yarn test:base --testMatch "<rootDir>/test/*TestCases*.{basictest,longtest,test}.js" --ci
+        env:
+          WEBPACK_TEST_MINIMIZE: 1
+
   # every case built twice and closed, checking nothing outlives it
   leak:
     needs: [lint, basic, unit]

@@ -48,13 +48,13 @@ it("should pick each worker's type from the option and its comment", () => {
 		"utf8"
 	);
 	const workerRegExp =
-		/new Worker\([^;]*?worker import \*\/ "\.\/([^".]+)[^;]*?(\{[^}]*\})/g;
+		/new Worker\([^;]*?(?:worker import \*\/ |URL\()["'`]\.\/([^"'`.]+)[^;]*?(\{[^}]*\})/g;
 	const types = {};
 	let match;
 	while ((match = workerRegExp.exec(bundle)) !== null) {
 		// the last `type` in the options is the one the worker gets
-		const found = match[2].match(/"?type"?: "\w+"/g);
-		types[match[1]] = /"(\w+)"$/.exec(found[found.length - 1])[1];
+		const found = match[2].match(/["'`]?type["'`]?:\s*["'`]\w+["'`]/g);
+		types[match[1]] = /(\w+)["'`]$/.exec(found[found.length - 1])[1];
 	}
 	expect(types).toEqual({
 		default: "module",

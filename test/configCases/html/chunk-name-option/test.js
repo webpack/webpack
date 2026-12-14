@@ -38,7 +38,7 @@ it("should merge a run under the name its leader claimed", () => {
 	expect(merged).toContain("second");
 	expect(merged.indexOf("first")).toBeLessThan(merged.indexOf("second"));
 	// One chunk for the run, so its import is bundled once.
-	expect(merged.match(/const push = \(name\)/g)).toHaveLength(1);
+	expect(merged.match(/shared:/g)).toHaveLength(1);
 	// The async tag and the `src` tag stay chunks of their own.
 	expect(read(urls[1])).toContain("async");
 	expect(read(urls[2])).toContain("external");

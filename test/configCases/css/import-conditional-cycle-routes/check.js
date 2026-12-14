@@ -13,7 +13,7 @@ const readCss = (name) =>
  * @returns {string[]} its rules in order, each with the condition it is under
  */
 const rules = (css) => {
-	const pattern = /(?:(@layer foo|@media screen) \{\s*)?\.([a-z]+) \{/g;
+	const pattern = /(?:(@layer foo|@media screen)\s*\{\s*)?\.([a-z]+)\s*\{/g;
 	/** @type {string[]} */
 	const found = [];
 	let match;

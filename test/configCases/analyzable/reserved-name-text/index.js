@@ -33,7 +33,8 @@ it("should keep text that looks like a reserved name in an asset/source module a
 });
 
 it("should keep text that looks like a reserved name in CSS exported as text", () => {
-	expect(css).toContain(`content: "${FULL_HASH}@@";`);
+	// The minimizer drops the space and the last semicolon.
+	expect(css).toMatch(new RegExp(`content:\\s*"${FULL_HASH}@@"\\s*(?:;|\\})`));
 });
 
 it("should keep text that looks like a reserved name in a CSS module export as data", () => {

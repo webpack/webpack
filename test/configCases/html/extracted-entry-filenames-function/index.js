@@ -7,9 +7,7 @@ import { fileURLToPath } from "url";
 const out = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 it("should name a page's script and link entries after their urls", () => {
-	expect(
-		fs.readFileSync(path.resolve(out, "page.html"), "utf-8")
-	).toMatchSnapshot();
+	expect(fs.readFileSync(path.resolve(out, "page.html"), "utf-8")).toMatchSnapshot();
 });
 
 it("should keep the directory the filename function returned", () => {

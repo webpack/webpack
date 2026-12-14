@@ -1,1 +1,1 @@
-{"version":3,"sources":["block-original.js"],"sourcesContent":["export function block() { return 'block'; }"],"names":[],"mappings":"AAAA"}
+{"version":3,"sources":["block-original.js"],"sourcesContent":["export function block() { return 'block'; }"],"names":[],"mappings":";;;AAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA;AAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA,CAAA"}

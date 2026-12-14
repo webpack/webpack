@@ -16,9 +16,9 @@ it("dynamic-import: should emit an analyzable literal import() for module output
 	);
 	// The loader imports a statically-named specifier a foreign bundler can follow;
 	// the importing module names only the chunk id.
-	const importMap = `${"chunkImports"} = {`;
+	const importMap = /\bchunkImports = \{/;
 
-	expect(bundle).toContain(importMap);
+	expect(bundle).toMatch(importMap);
 	expect(bundle).toContain('import("./dynamic.mjs")');
 	expect(bundle).toContain(`${"__webpack_require__"}.e(`);
 	// Every chunk the loader can be asked for is named here, so it builds no url from

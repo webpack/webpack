@@ -10,7 +10,7 @@ const read = () =>
 
 const backgroundOf = (css, className) => {
 	const match = new RegExp(
-		`\\.[^\\s{]*${className} \\{\\s*background(?:-image)?: ([^;]+);`
+		`\\.[^\\s{]*${className}(?:,[^{}]*)?\\s*\\{(?:[^}]*?;)?\\s*background(?:-image)?:\\s*([^;}]+)`
 	).exec(css);
 	return match && match[1];
 };
@@ -41,8 +41,8 @@ it("should resolve an imported url() value in the module that defines it", () =>
 			"url(./img/shape.png)"
 		);
 	}
-	expect(css).toMatch(/color: red;/);
-	expect(css).toMatch(/color: blue;/);
+	expect(css).toMatch(/color:\s*red\s*[;}]/);
+	expect(css).toMatch(/color:\s*blue\s*[;}]/);
 });
 
 it("should keep the exported values as written", () => {

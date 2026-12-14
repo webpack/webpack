@@ -24,9 +24,9 @@ it("should emit the analyzable literal for the shared chunks", () => {
 		"utf8"
 	);
 	// Needles are built at runtime so they are not source string literals here.
-	const importMap = `${"chunkImports"} = {`;
+	const importMap = /\bchunkImports = \{/;
 
-	expect(bundle).toContain(importMap);
+	expect(bundle).toMatch(importMap);
 	expect(bundle).toContain('import("./one_js.mjs")');
 	expect(bundle).toContain('import("./vendor.mjs")');
 });

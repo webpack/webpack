@@ -26,7 +26,9 @@ if (__BAKED__) {
 	});
 } else {
 	it("should keep the runtime form when the value moves with the hash", () => {
-		expect(bundle()).not.toMatch(/\/\* asset import \*\/ "https:/);
+		expect(bundle()).not.toMatch(
+			/new URL\((?:\/\* asset import \*\/ )?["'`]https:/
+		);
 		expect(bundle()).toContain(`${"__webpack_require__"}.b`);
 	});
 }

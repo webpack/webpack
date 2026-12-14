@@ -4,6 +4,7 @@
 // `fetch` loading — `readFile` takes a `file:` URL alone, so it stays chunk-relative.
 
 const webpack = require("../../../../");
+const { needle } = require("../_helpers/minifiedNeedle");
 
 /** @import { Configuration } from "../../../../" */
 
@@ -41,7 +42,7 @@ const base = (name, wasmLoading, wasmChunk, wasmRef) => ({
 	plugins: [
 		new webpack.DefinePlugin({
 			__WASM_CHUNK__: JSON.stringify(`${name}-chunks/${wasmChunk}.mjs`),
-			__WASM_REF__: JSON.stringify(wasmRef)
+			__WASM_REF__: needle(wasmRef)
 		})
 	]
 });

@@ -6,19 +6,19 @@ import attribute from "./attribute.scss" with { type: "css" };
 
 it("should export the default of a css-style-sheet module that is not concatenated", () => {
 	expect(sheet).toBeInstanceOf(CSSStyleSheet);
-	expect(sheet._cssText).toContain("color: red");
+	expect(sheet._cssText).toMatch(/color:\s*red/);
 	expect(attribute).toBeInstanceOf(CSSStyleSheet);
-	expect(attribute._cssText).toContain("color: orange");
+	expect(attribute._cssText).toMatch(/color:\s*orange/);
 });
 
 it("should export the default of a text module that is not concatenated", () => {
-	expect(text).toContain("color: blue");
+	expect(text).toMatch(/color:\s*blue/);
 });
 
 it("should export the default of a module without named exports", () => {
 	expect(sheetDefaultObject).toBeInstanceOf(CSSStyleSheet);
-	expect(sheetDefaultObject._cssText).toContain("color: green");
-	expect(textDefaultObject).toContain("color: purple");
+	expect(sheetDefaultObject._cssText).toMatch(/color:\s*green/);
+	expect(textDefaultObject).toMatch(/color:\s*purple/);
 });
 
 it("should export the same default from a lazy chunk", () =>

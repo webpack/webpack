@@ -14,7 +14,7 @@ const findOurLink = () => {
 it("should not touch non-stylesheet, data:, anchor or external links during CSS HMR", (done) => {
 	const head = window.document.head;
 
-	expect(findOurLink().sheet.css).toContain("color: red;");
+	expect(findOurLink().sheet.css).toMatch(/color:\s*red\b/);
 
 	const iconWithDataUrl = window.document.createElement("link");
 	iconWithDataUrl.rel = "shortcut icon";
@@ -37,7 +37,7 @@ it("should not touch non-stylesheet, data:, anchor or external links during CSS 
 
 	NEXT(
 		require("../../update")(done, true, () => {
-			expect(findOurLink().sheet.css).toContain("color: blue;");
+			expect(findOurLink().sheet.css).toMatch(/color:\s*blue\b/);
 			expect(iconWithDataUrl.parentNode).toBe(head);
 			expect(iconWithAnchor.parentNode).toBe(head);
 			expect(iconWithoutHref.parentNode).toBe(head);
@@ -45,7 +45,7 @@ it("should not touch non-stylesheet, data:, anchor or external links during CSS 
 
 			NEXT(
 				require("../../update")(done, true, () => {
-					expect(findOurLink().sheet.css).toContain("color: yellow;");
+					expect(findOurLink().sheet.css).toMatch(/color:\s*(?:yellow|#ff0)\b/);
 					expect(iconWithDataUrl.parentNode).toBe(head);
 					expect(iconWithAnchor.parentNode).toBe(head);
 					expect(iconWithoutHref.parentNode).toBe(head);

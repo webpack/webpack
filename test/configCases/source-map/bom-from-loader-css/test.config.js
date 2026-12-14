@@ -9,6 +9,8 @@ const BOM = "\uFEFF";
 const TOKEN = '"BOM_CSS_TOKEN"';
 
 module.exports = {
+	// The case reads the source maps webpack generates.
+	unminified: true,
 	afterExecute(options) {
 		const dir = options.output.path;
 		const css = fs.readFileSync(path.join(dir, "bundle0.css"), "utf8");

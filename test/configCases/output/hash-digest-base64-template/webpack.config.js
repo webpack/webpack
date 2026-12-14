@@ -42,8 +42,9 @@ module.exports = [
 			function apply() {
 				this.hooks.compilation.tap("Test", (compilation) => {
 					compilation.hooks.processAssets.tap("Test", () => {
-						const name = Object.keys(compilation.assets).find((name) =>
-							name.startsWith("deleted.")
+						const name = Object.keys(compilation.assets).find(
+							(name) =>
+								!name.endsWith(".LICENSE.txt") && name.startsWith("deleted.")
 						);
 						expect(name).toBeDefined();
 						delete compilation.assets[/** @type {string} */ (name)];

@@ -32,12 +32,14 @@ const getCss = (x) => {
 export default (x) => {
 	it(`should end import cycles through copies of their own (${CASE.exportType})`, () => {
 		const css = getCss(x);
-		expect(css.match(/\.a \{/g)).toHaveLength(1);
-		expect(css.match(/\.b \{/g)).toHaveLength(1);
-		expect(css.match(/\.d \{/g)).toHaveLength(1);
-		expect(css).toMatch(/@media screen \{\s*\.a \{/);
-		expect(css).toMatch(/@media screen \{\s*@media print \{\s*\.b \{/);
-		expect(css).toMatch(/@media screen \{\s*@media print \{\s*\.d \{/);
+		expect(css.match(/\.a\s*\{/g)).toHaveLength(1);
+		expect(css.match(/\.b\s*\{/g)).toHaveLength(1);
+		expect(css.match(/\.d\s*\{/g)).toHaveLength(1);
+		// The `(?:[^{}]*\{…\})*?` groups skip the sibling rules the minifier merges
+		// into the same `@media` block.
+		expect(css).toMatch(/@media screen\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*?\s*\.a\s*\{/);
+		expect(css).toMatch(/@media screen\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*?\s*@media print\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*?\s*\.b\s*\{/);
+		expect(css).toMatch(/@media screen\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*?\s*@media print\s*\{(?:[^{}]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\})*?\s*\.d\s*\{/);
 		expect(css).not.toMatch(/min-width/);
 	});
 };

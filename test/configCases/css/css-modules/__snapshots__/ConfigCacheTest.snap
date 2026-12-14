@@ -58,7 +58,7 @@ Object {
 }
 `;
 
-exports[`ConfigCacheTestCases css css-modules exported tests should allow to create css modules: dev 2`] = `
+exports[`ConfigCacheTestCases css css-modules exported tests should allow to create css modules: dev css 1`] = `
 "/*!*******************************!*\\\\
   !*** css ./colors.module.css ***!
   \\\\*******************************/
@@ -2811,7 +2811,7 @@ p:not(#my-app-style_module_css-main-paragraph) {
 /*# sourceMappingURL=use-style_js.bundle0.css.map*/"
 `;
 
-exports[`ConfigCacheTestCases css css-modules exported tests should allow to create css modules: dev 3`] = `
+exports[`ConfigCacheTestCases css css-modules exported tests should allow to create css modules: dev 2`] = `
 Object {
   "UsedClassName": "my-app-identifiers_module_css-UsedClassName",
   "VARS": "--my-app-style_module_css-LOCAL-COLOR my-app-style_module_css-VARS undefined my-app-style_module_css-globalVarsUpperCase",
@@ -2917,7 +2917,7 @@ Object {
 }
 `;
 
-exports[`ConfigCacheTestCases css css-modules exported tests should allow to create css modules: global dev 2`] = `
+exports[`ConfigCacheTestCases css css-modules exported tests should allow to create css modules: global dev css 1`] = `
 "/*!*******************************!*\\\\
   !*** css ./colors.module.css ***!
   \\\\*******************************/
@@ -5649,7 +5649,7 @@ Object {
 }
 `;
 
-exports[`ConfigCacheTestCases css css-modules exported tests should allow to create css modules: global prod 2`] = `
+exports[`ConfigCacheTestCases css css-modules exported tests should allow to create css modules: global prod css 1`] = `
 "/*!*******************************!*\\\\
   !*** css ./colors.module.css ***!
   \\\\*******************************/
@@ -8390,7 +8390,7 @@ Object {
 }
 `;
 
-exports[`ConfigCacheTestCases css css-modules exported tests should allow to create css modules: prod 2`] = `
+exports[`ConfigCacheTestCases css css-modules exported tests should allow to create css modules: prod css 1`] = `
 "/*!*******************************!*\\\\
   !*** css ./colors.module.css ***!
   \\\\*******************************/
@@ -11142,7 +11142,7 @@ p:not(#dBVRDQ) {
 "
 `;
 
-exports[`ConfigCacheTestCases css css-modules exported tests should allow to create css modules: prod 3`] = `
+exports[`ConfigCacheTestCases css css-modules exported tests should allow to create css modules: prod 2`] = `
 Object {
   "UsedClassName": "_7t7sag",
   "VARS": "--vZ1yis ZREh1J undefined BOGpjq",

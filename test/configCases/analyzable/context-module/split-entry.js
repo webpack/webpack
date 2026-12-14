@@ -16,11 +16,11 @@ it("should write one static import per chunk of the request", () => {
 
 	// Two candidates plus the chunk they share, each named once — the map is keyed
 	// by chunk id, so a shared chunk is not repeated per request.
-	const importMap = `${"chunkImports"} = {`;
-	const start = bundle.indexOf(importMap);
+	const importMap = /\bchunkImports = \{/;
+	const start = bundle.search(importMap);
 
 	expect(start).not.toBe(-1);
-	const region = bundle.slice(start, bundle.indexOf("};", start));
+	const region = bundle.slice(start, bundle.indexOf("}", start));
 
 	expect(region.split("import(")).toHaveLength(4);
 	expect(bundle).toContain(`import("./${__NAME__}-shared.mjs")`);

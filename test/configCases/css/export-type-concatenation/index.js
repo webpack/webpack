@@ -8,20 +8,20 @@ import "./style-b.css";
 
 it("should concatenate text exportType modules", () => {
 	expect(typeof textA).toBe("string");
-	expect(textA).toContain("color: red");
-	expect(textA).toContain("font-size: 12px");
+	expect(textA).toMatch(/color:\s*red/);
+	expect(textA).toMatch(/font-size:\s*12px/);
 
 	expect(typeof textB).toBe("string");
-	expect(textB).toContain("color: blue");
+	expect(textB).toMatch(/color:\s*blue/);
 });
 
 it("should concatenate css-style-sheet exportType modules", () => {
 	expect(sheetA).toBeInstanceOf(CSSStyleSheet);
-	expect(sheetA._cssText).toContain("color: green");
-	expect(sheetA._cssText).toContain("font-weight: bold");
+	expect(sheetA._cssText).toMatch(/color:\s*green/);
+	expect(sheetA._cssText).toMatch(/font-weight:\s*(?:bold|700)/);
 
 	expect(sheetB).toBeInstanceOf(CSSStyleSheet);
-	expect(sheetB._cssText).toContain("color: purple");
+	expect(sheetB._cssText).toMatch(/color:\s*purple/);
 });
 
 it("should concatenate link exportType (CSS modules) and export class names", (done) => {
@@ -31,8 +31,8 @@ it("should concatenate link exportType (CSS modules) and export class names", (d
 	const links = [...document.getElementsByTagName("link")];
 	expect(links.length).toBeGreaterThan(0);
 	const allCss = links.map(l => l.sheet.css).join("\n");
-	expect(allCss).toContain("text-align: center");
-	expect(allCss).toContain("letter-spacing: 1px");
+	expect(allCss).toMatch(/text-align:\s*center/);
+	expect(allCss).toMatch(/letter-spacing:\s*1px/);
 
 	import(/* webpackChunkName: "link-b" */ "./link-b.module.css").then(({ "link-b-class": linkBClass }) => {
 		expect(typeof linkBClass).toBe("string");
@@ -41,7 +41,7 @@ it("should concatenate link exportType (CSS modules) and export class names", (d
 
 		const allLinks = [...document.getElementsByTagName("link")];
 		const allCss = allLinks.map(l => l.sheet.css).join("\n");
-		expect(allCss).toContain("text-align: right");
+		expect(allCss).toMatch(/text-align:\s*right/);
 		done();
 	}, done);
 });
@@ -49,9 +49,9 @@ it("should concatenate link exportType (CSS modules) and export class names", (d
 it("should concatenate style exportType modules and inject <style> tags", () => {
 	const styles = [...document.getElementsByTagName("style")];
 	const allCss = styles.map(s => s.textContent).join("\n");
-	expect(allCss).toContain("color: orange");
-	expect(allCss).toContain("font-style: italic");
-	expect(allCss).toContain("color: magenta");
+	expect(allCss).toMatch(/color:\s*orange/);
+	expect(allCss).toMatch(/font-style:\s*italic/);
+	expect(allCss).toMatch(/color:\s*(?:magenta|#f0f)/);
 });
 
 it("should concatenate all modules into one concatenated module", () => {

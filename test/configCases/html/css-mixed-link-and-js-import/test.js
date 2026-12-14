@@ -6,7 +6,7 @@ const readFile = (name) =>
 
 it("should mix a <link rel=stylesheet> entry with CSS imported from a <script src> entry", () => {
 	const extracted = readFile("page.html");
-	expect(extracted).toMatchSnapshot();
+	expect(readFile("page.html")).toMatchSnapshot();
 
 	// Order in the source HTML is link first, then script. The cascade
 	// must keep that — the linked CSS dominates everything the script-
@@ -45,21 +45,21 @@ it("should mix a <link rel=stylesheet> entry with CSS imported from a <script sr
 	const jsBundleCss = readFile(importedHref);
 
 	// The link's CSS came from `./linked.css`, nothing else.
-	expect(linkedCss).toContain('content: "linked"');
-	expect(linkedCss).not.toContain('content: "imported"');
-	expect(linkedCss).not.toContain('content: "imports-shared"');
-	expect(linkedCss).not.toContain('content: "shared"');
+	expect(linkedCss).toMatch(/content:\s*"linked"/);
+	expect(linkedCss).not.toMatch(/content:\s*"imported"/);
+	expect(linkedCss).not.toMatch(/content:\s*"imports-shared"/);
+	expect(linkedCss).not.toMatch(/content:\s*"shared"/);
 
 	// The JS-side bundle holds everything entry.js pulled in, including `shared.css`
 	// through the `@import` inside `imports-shared.css`. Module order within the chunk
 	// follows source import order, so `shared.css` precedes the rule that pulled it.
-	expect(jsBundleCss).toContain('content: "imported"');
-	expect(jsBundleCss).toContain('content: "imports-shared"');
-	expect(jsBundleCss).toContain('content: "shared"');
+	expect(jsBundleCss).toMatch(/content:\s*"imported"/);
+	expect(jsBundleCss).toMatch(/content:\s*"imports-shared"/);
+	expect(jsBundleCss).toMatch(/content:\s*"shared"/);
 
 	// `.hero` cascade: linked.css declares it red and imported.css green. linked.css
 	// loads first, so green wins — checked by linked.css holding the red declaration
 	// and the JS-side bundle the green one.
-	expect(linkedCss).toContain("color: red");
-	expect(jsBundleCss).toContain("color: green");
+	expect(linkedCss).toMatch(/color:\s*red/);
+	expect(jsBundleCss).toMatch(/color:\s*green/);
 });

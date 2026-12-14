@@ -24,5 +24,7 @@ it("should write every url out when no devtool wraps a module", () => {
 	// The runtime module maps, and the asset url a module holds.
 	expect(bundle).toContain(`${"chunk"}Urls = {`);
 	expect(bundle).toContain(`${"css"}Urls = {`);
-	expect(bundle).toContain(`"./${__NAME__}-thing.txt", import.meta.url)`);
+	expect(bundle).toMatch(
+		new RegExp(`["'\`]\\./${__NAME__}-thing\\.txt["'\`],\\s*import\\.meta\\.url\\)`)
+	);
 });

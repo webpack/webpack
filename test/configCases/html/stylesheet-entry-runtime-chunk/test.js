@@ -1,11 +1,15 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
 const readFile = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name), "utf-8");
 
 it("should not emit a <link rel=stylesheet> for the JS-only runtime chunk", () => {
-	const html = readFile("page.html");
+	const html = quoteAttributes(readFile("page.html"));
 	const files = fs.readdirSync(__dirname);
 	const re = /<link\s+rel="stylesheet"\s+href="([^"]+)"/g;
 	const hrefs = [];

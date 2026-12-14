@@ -31,6 +31,8 @@ const bgAssetRe = () => /^bg\.[a-f0-9]+\.png$/;
 const iconAssetRe = () => /^icon\.[a-f0-9]+\.png$/;
 
 module.exports = {
+	// The case reads the runtime webpack generates.
+	unminified: true,
 	findBundle(i, options) {
 		const dir = `cfg${i}`;
 		const bundle = findOutputFiles(options, bundleRe(), dir)[0];

@@ -52,7 +52,7 @@ it("should work with css modules", async () => {
 
 	const links = [...document.getElementsByTagName("link")];
 
-	expect(links.find((item) => /style_module_css/.test(item.href)).sheet.css).toMatchSnapshot();
+	expect(links.find((item) => /style_module_css/.test(item.href)).sheet.css).toMatchSnapshot("css");
 	expect(styles).toMatchSnapshot();
 });
 
@@ -61,7 +61,7 @@ it("should work with css modules when named export false", async () => {
 
 	const links = [...document.getElementsByTagName("link")];
 
-	expect(links.find((item) => /style_module_css/.test(item.href)).sheet.css).toMatchSnapshot();
+	expect(links.find((item) => /style_module_css/.test(item.href)).sheet.css).toMatchSnapshot("css");
 	expect(styles).toMatchSnapshot();
 });
 

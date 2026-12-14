@@ -13,7 +13,10 @@ module.exports = {
 			"utf8"
 		);
 
-		if (!/ReadFile \+ VM\.run chunk loading for javascript/.test(workerCode)) {
+		// a minimizer drops the runtime module's banner comment, so match its code
+		const loader =
+			/require\(["'`]fs["'`]\)\.readFile\([\s\S]*require\(["'`]vm["'`]\)\.runInThisContext\(/;
+		if (!loader.test(workerCode)) {
 			throw new Error(
 				"require('fs').readFile(...) and require('vm').runInThisContext were not found in the worker code for loading async chunks"
 			);

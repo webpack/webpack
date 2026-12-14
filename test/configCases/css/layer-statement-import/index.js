@@ -21,7 +21,7 @@ const chunkCss = withoutComments(
 
 it("should write a layer statement ahead of the rules its imports bring", () => {
 	expect(chunkCss).toMatch(
-		/@layer low, high;\s*@layer high\s*\{\s*\.blue[^}]*\}\s*\}\s*@layer low\s*\{\s*\.red[^}]*\}\s*\}\s*\.own/
+		/@layer low,\s*high;\s*@layer high\s*\{\s*\.blue[^}]*\}\s*\}\s*@layer low\s*\{\s*\.red[^}]*\}\s*\}\s*\.own/
 	);
 	expect(chunkCss).toMatch(
 		/\.first[^}]*\}\s*@layer b;\s*@layer b\s*\{\s*\.in-b[^}]*\}\s*\}\s*@layer kept;\s*\.between/
@@ -40,7 +40,7 @@ it("should keep a layer statement with escaped names in its layer", () => {
 
 it("should keep a remote import whole after a layer statement left open", () => {
 	expect(withoutComments(open)).toMatch(
-		/^@import url\("https:\/\/example\.com\/remote\.css"\);\s*@layer o/
+		/^@import url\("?https:\/\/example\.com\/remote\.css"?\);\s*@layer o/
 	);
 });
 
@@ -58,7 +58,7 @@ it("should keep a layer statement inside a media condition ahead of its imports"
 
 it("should keep a layer statement with its stylesheet in an anonymous layer, and in a commented one ahead of its imports", () => {
 	expect(chunkCss).toMatch(
-		/@layer\s*\{\s*@layer x\s*\{\s*\.in-x[^}]*\}\s*\}\s*\}\s*@layer\s*\{\s*@layer x;/
+		/@layer\s*\{\s*@layer x\s*\{\s*\.in-x[^}]*\}\s*\}\s*\}\s*@layer\s*\{\s*@layer x[;}]/
 	);
 	expect(chunkCss).toMatch(
 		/@layer outer\s*\{\s*@layer c1,\s*c2;\s*\}\s*@layer outer\s*\{\s*@layer c2\s*\{\s*\.in-c/
@@ -67,13 +67,13 @@ it("should keep a layer statement with its stylesheet in an anonymous layer, and
 
 it("should write a layer statement first in a text export", () => {
 	expect(withoutComments(text)).toMatch(
-		/^@layer low, high;\s*@import url\("https:\/\/example\.com\/remote\.css"\);\s*@layer high\s*\{\s*\.blue[^}]*\}\s*\}\s*@layer low\s*\{\s*\.red/
+		/^@layer low,\s*high;\s*@import url\("?https:\/\/example\.com\/remote\.css"?\);\s*@layer high\s*\{\s*\.blue[^}]*\}\s*\}\s*@layer low\s*\{\s*\.red/
 	);
 });
 
 it("should write a layer statement first in a CSSStyleSheet export", () => {
 	expect(withoutComments(sheet._cssText)).toMatch(
-		/^@layer low, high;\s*@layer high\s*\{\s*\.blue[^}]*\}\s*\}\s*@layer low\s*\{\s*\.red/
+		/^@layer low,\s*high;\s*@layer high\s*\{\s*\.blue[^}]*\}\s*\}\s*@layer low\s*\{\s*\.red/
 	);
 });
 
@@ -81,7 +81,9 @@ it("should inject a layer statement before the styles its imports bring", () => 
 	const styles = [...document.getElementsByTagName("style")].map((style) =>
 		withoutComments(style.textContent)
 	);
-	const statement = styles.indexOf("@layer low, high;");
+	const statement = styles.findIndex((css) =>
+		/^@layer low,\s*high;$/.test(css)
+	);
 	expect(statement).toBeGreaterThan(-1);
 	expect(
 		styles.findIndex((css) => /@layer high\s*\{\s*\.blue/.test(css))

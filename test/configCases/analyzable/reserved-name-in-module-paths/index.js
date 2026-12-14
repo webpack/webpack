@@ -6,8 +6,13 @@ const AT = "@@";
 const HASH_DIRECTORY = `hash*${AT}webpackFullHash-0@@`;
 const CHUNK_DIRECTORY = `${AT}webpackAnalyzableChunk:W1sibGl0ZXJhbCIsIiovIl1d@@`;
 
+// The minimizer moves the `/*!` module headers into the license file beside it.
 const readBundle = () =>
-	fs.readFileSync(path.join(__STATS__.outputPath, "bundle0.mjs"), "utf-8");
+	["bundle0.mjs", "bundle0.mjs.LICENSE.txt"]
+		.map((name) => path.join(__STATS__.outputPath, name))
+		.filter((file) => fs.existsSync(file))
+		.map((file) => fs.readFileSync(file, "utf-8"))
+		.join("\n");
 
 it("should keep a module header comment naming a reserved name closed", () => {
 	const bundle = readBundle();

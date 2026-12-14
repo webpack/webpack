@@ -17,7 +17,9 @@ it("should write the hint urls out for a runtime that can be updated", () => {
 
 	// Every url here is settled at build time, so an update that changes the map
 	// re-ships the runtime module holding it, and the hint reads the map.
-	expect(bundle).toContain(`new URL("./${__NAME__}-a.mjs"`);
+	expect(bundle).toMatch(
+		new RegExp(`new URL\\(["'\`]\\./${__NAME__}-a\\.mjs["'\`]`)
+	);
 	expect(bundle).toContain("link.href = chunkUrls[chunkId]();");
 	// The hot handler still builds the update's url from the id.
 	expect(bundle).toContain(`${"__webpack_require__"}.hu = `);

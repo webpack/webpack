@@ -8,14 +8,18 @@ const css = () =>
 	fs.readFileSync(path.join(__dirname, "bundle0.css"), "utf-8");
 
 /**
+ * The minifier drops the spaces around `/`; put them back to match either way.
  * @param {string} rule scoped class of the rule
  * @param {string} property grid property to read
  * @returns {string} its emitted value
  */
 const valueOf = (rule, property) =>
-	new RegExp(`\\.${rule}\\s*\\{[^}]*${property}:\\s*([^;}]+)`)
+	new RegExp(
+		`\\.${rule}(?:,[^{}]*)?\\s*\\{(?:[^}]*?[\\s;])?${property}:\\s*([^;}]+)`
+	)
 		.exec(css())[1]
-		.trim();
+		.trim()
+		.replace(/\s*\/\s*/g, " / ");
 
 it("should scope an imported area and its implicit lines in the declaring module", () => {
 	expect(valueOf(styles["use-area"], "grid-area")).toBe(lib.area);

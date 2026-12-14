@@ -12,7 +12,7 @@ it("handles upper- and mixed-case CSS names case-insensitively", (done) => {
 	expect(styles.box.split(" ")).toContain(styles.base.split(" ")[0]);
 	// `@KEYFRAMES Spin` is scoped, so the exported animation name is not the
 	// verbatim `Spin` and `Animation-Name` references the scoped identifier.
-	expect(css.join("\n")).toContain("Animation-Name:");
+	expect(css.join("\n")).toMatch(/Animation-Name:/);
 
 	expect(css).toMatchSnapshot("css");
 	expect(styles).toMatchSnapshot("classes");

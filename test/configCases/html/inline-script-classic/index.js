@@ -3,6 +3,9 @@ const path = require("path");
 
 const page = require("./page.html");
 
+// An IIFE after the bootstrap's or the license's leading comments
+const IIFE = /^(?:\/\*[\s\S]*?\*\/\s*)*\(\(\)\s*=>\s*\{/;
+
 const readChunk = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name), "utf-8");
 
@@ -58,9 +61,10 @@ it("should emit classic IIFE-wrapped chunks for inline <script> bodies", () => {
 	// `hasOwnProperty` shorthand follows the Node the case runs under.
 	const classicChunk = readChunk(classicChunkName);
 	// Classic format: IIFE bootstrap wraps the runtime + entry module.
-	expect(classicChunk).toMatch(/^\/\*+\/ \(\(\) => \{/);
-	expect(classicChunk).toContain("// webpackBootstrap");
+	expect(classicChunk).toMatch(IIFE);
 	// The original inline JS is preserved inside the chunk.
+	expect(classicChunk).toContain("<b>hello</b>");
+	expect(classicChunk).toContain("// webpackBootstrap");
 	expect(classicChunk).toContain('console.log("<b>hello</b>")');
 	expect(classicChunk).toContain('var greeting = "hi"');
 });
@@ -77,11 +81,11 @@ it("should emit IIFE-wrapped chunks for inline <script type=module> too (no outp
 	expect(moduleChunk).toMatchSnapshot();
 	// Chunk format follows `output.module` (off here) → IIFE wrap, regardless
 	// of the original `<script type="module">` annotation.
-	expect(moduleChunk).toMatch(/^\/\*+\/ \(\(\) => \{/);
+	expect(moduleChunk).toMatch(IIFE);
 	expect(moduleChunk).toContain("// webpackBootstrap");
 	// The original ESM source still appears verbatim in the bundled chunk.
 	expect(moduleChunk).toContain("__inlineModuleSum");
-	expect(moduleChunk).toContain("[1, 2, 3]");
+	expect(moduleChunk).toMatch(/\[1,\s*2,\s*3\]/);
 });
 
 it("should emit classic chunks for every inline-script body when output.module is off (mixed case)", () => {
@@ -98,9 +102,8 @@ it("should emit classic chunks for every inline-script body when output.module i
 	// push follower.
 	for (const chunk of chunks) {
 		const isLeader =
-			/^\/\*+\/ \(\(\) => \{/.test(chunk) &&
-			chunk.includes("// webpackBootstrap");
-		const isFollower = chunk.includes('self["webpackChunk"]');
+			IIFE.test(chunk) && chunk.includes("// webpackBootstrap");
+		const isFollower = /self(?:\["webpackChunk"\]|\.webpackChunk)/.test(chunk);
 		expect(isLeader || isFollower).toBe(true);
 		expect(chunk).not.toMatch(/^import\s/m);
 		expect(chunk).not.toMatch(/^export\s/m);

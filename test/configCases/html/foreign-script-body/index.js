@@ -1,4 +1,5 @@
 const fs = require("fs");
+const vm = require("vm");
 const path = require("path");
 
 const page = require("./page.html");
@@ -18,6 +19,10 @@ it("should read a foreign script body as character data", () => {
 	// `<svg><script>` holds character data, so `&lt;` names the `<` the author
 	// wrote. Kept as its source the body reads `1 & lt < 2`, which parses but
 	// throws on an undefined `lt`.
+	const sandbox = { window: {} };
+	vm.runInNewContext(chunk, sandbox);
+	expect(sandbox.window.__svgLess).toBe(true);
+	expect(sandbox.window.__svgCopy).toBe("\u00a9=1");
 	expect(chunk).toContain("1 < 2");
 	expect(chunk).not.toContain("&lt;");
 	expect(chunk).not.toMatch(/\blt\b/);

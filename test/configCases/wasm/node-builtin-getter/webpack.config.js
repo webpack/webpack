@@ -15,10 +15,10 @@ const assertRuntime = () =>
 					.filter((file) => file.endsWith(".mjs"))
 					.map((file) => String(assets[file].source()))
 					.join("\n");
-				expect(source).toContain(
-					'process.getBuiltinModule("node:fs").readFile('
+				expect(source).toMatch(
+					/process\.getBuiltinModule\(["'`]node:fs["'`]\)\.readFile\(/
 				);
-				expect(source).not.toContain("import('fs')");
+				expect(source).not.toMatch(/import\(["'`]fs["'`]\)/);
 			});
 		});
 	};

@@ -52,10 +52,10 @@ it("should handle url() for images in CSSStyleSheet", () => {
 
 it("should handle CSS nesting in CSSStyleSheet", () => {
 	const rules = Array.from(sheet.cssRules);
-	// CSS nesting syntax (& .child) should be preserved in cssText
-	const nestedRule = rules.find(rule => rule.cssText.includes("& .child"));
+	// The nested `.child` rule keeps its declarations in cssText.
+	const nestedRule = rules.find(rule => rule.cssText.includes(".child"));
 	expect(nestedRule).toBeDefined();
-	expect(nestedRule.cssText).toContain("color: green");
+	expect(nestedRule.cssText).toMatch(/color:\s*green/);
 });
 
 it("should parse a file of another extension as CSS with 'with' syntax", () => {

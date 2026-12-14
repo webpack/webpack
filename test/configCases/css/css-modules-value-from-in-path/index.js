@@ -16,7 +16,7 @@ it("should split `@value ... from <source>` on the keyword when the source path 
 
 	// The imported values must be substituted into the declaration, proving the
 	// `./from-colors.module.css` request resolved.
-	expect(cssContent).toMatch(/color:\s*rebeccapurple/);
+	expect(cssContent).toMatch(/color:\s*#639\b/);
 	expect(cssContent).toMatch(/padding:\s*10px/);
 
 	// The identifiers must not survive unsubstituted.

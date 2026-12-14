@@ -25,7 +25,7 @@ it("should allow to create css modules", done => {
 					path.join(__dirname, cssOutputFilename),
 					"utf-8"
 				);
-				expect(cssContent).toMatchSnapshot(prod ? "prod" : "dev");
+				expect(cssContent).toMatchSnapshot(prod ? "prod css" : "dev css");
 			}
 		} catch (e) {
 			return done(e);

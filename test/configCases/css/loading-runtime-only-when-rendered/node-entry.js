@@ -14,6 +14,6 @@ it("should not ship the css chunk filename without a stylesheet to load", async 
 	expect(lazy).toBe("lazy");
 	const { outputPath } = __STATS__.children[__STATS_I__];
 	const source = fs.readFileSync(path.join(outputPath, "node/main.mjs"), "utf-8");
-	expect(source).not.toContain(CSS_FILENAME_MODULE);
-	expect(source).not.toContain(CSS_FILENAME_HELPER);
+	expect(source).not.toMatch(CSS_FILENAME_MODULE);
+	expect(source).not.toMatch(CSS_FILENAME_HELPER);
 });

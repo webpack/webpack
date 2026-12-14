@@ -5,8 +5,9 @@ import prefix from "./prefix.html";
 const fs = __non_webpack_require__("fs");
 
 it("should keep marker text in html exported to js", () => {
-	expect(fragment).toBe(
-		'<p integrity="__WEBPACK_HTML_INTEGRITY__00__css__END__">__WEBPACK_HTML_INLINE__00__css__END__</p>\n'
+	// A minimized page may leave the attribute value unquoted.
+	expect(fragment).toMatch(
+		/^<p integrity="?__WEBPACK_HTML_INTEGRITY__00__css__END__"?>__WEBPACK_HTML_INLINE__00__css__END__<\/p>\n$/
 	);
 });
 

@@ -26,8 +26,9 @@ module.exports = {
 		for (const file of stylesheets) {
 			const source = fs.readFileSync(path.resolve(outputPath, file), "utf8");
 
-			expect(source).toContain(".first::after");
-			expect(source).toContain(".second::after");
+			// The minimizer prints a CSS2 pseudo-element with the single colon.
+			expect(source).toMatch(/\.first::?after/);
+			expect(source).toMatch(/\.second::?after/);
 		}
 	}
 };

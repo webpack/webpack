@@ -22,8 +22,11 @@ const names = [
 it("should scope and export the rule after a `;`-terminated at-rule", () => {
 	for (const name of names) {
 		expect(style[name]).toBe(`mode-leaks-style_module_css-${name}`);
-		expect(css).toContain(`.mode-leaks-style_module_css-${name} {`);
-		expect(css).not.toMatch(new RegExp(`\\.${name} \\{`));
+		// The minimizer drops the space and may merge rules into a selector list.
+		expect(css).toMatch(
+			new RegExp(`\\.mode-leaks-style_module_css-${name}\\s*[{,]`)
+		);
+		expect(css).not.toMatch(new RegExp(`\\.${name}\\s*[{,]`));
 	}
 });
 
@@ -49,8 +52,10 @@ it("should keep a bare `:global` to its own rule, not later or nested rules", ()
 		"globalParent",
 		"scopeParent"
 	]) {
-		expect(css).toContain(`.${name} {`);
+		expect(css).toMatch(new RegExp(`\\.${name}\\s*[{,]`));
 	}
-	expect(css).toContain(".mode-leaks-nested-global_module_css-nestedInGlobal {");
-	expect(css).toContain("animation-name: globalAnimation;");
+	expect(css).toMatch(
+		/\.mode-leaks-nested-global_module_css-nestedInGlobal\s*[{,]/
+	);
+	expect(css).toMatch(/animation-name:\s*globalAnimation\s*[;}]/);
 });

@@ -3,6 +3,9 @@ const path = require("path");
 
 const page = require("./page.html");
 
+// An IIFE after the bootstrap's or the license's leading comments
+const IIFE = /^(?:\/\*[\s\S]*?\*\/\s*)*\(\(\)\s*=>\s*\{/;
+
 const readChunk = (name) => fs.readFileSync(path.resolve(__dirname, name), "utf-8");
 
 // `String.prototype.matchAll` requires Node 12+; this test runs on Node
@@ -44,26 +47,29 @@ it("should emit classic IIFE-wrapped chunks for <script src>", () => {
 	const classicChunk = readChunk(classicChunkName);
 	expect(classicChunk).toMatchSnapshot();
 	// Classic format: IIFE bootstrap wraps the runtime + entry module.
-	expect(classicChunk).toMatch(/^\/\*+\/ \(\(\) => \{/);
-	expect(classicChunk).toContain("// webpackBootstrap");
+	expect(classicChunk).toMatch(IIFE);
 	// CommonJS source flows through.
+	expect(classicChunk).toMatch(/\bexports\s*=\s*["'`]first entry["'`]/);
+	expect(classicChunk).toContain("// webpackBootstrap");
 	expect(classicChunk).toContain('module.exports = "first entry";');
 });
 
 it("should emit IIFE-wrapped chunks for <script type=module src> too (still valid as ES modules)", () => {
 	// `type="module"` is dropped from the rewritten tag when
 	// output.module is off, so we can't discriminate the module-origin
-	// chunk by tag shape anymore — find it by content instead.
+	// chunk by tag shape anymore — find it by file name instead, as the
+	// minifier drops the unused export holding its text.
 	const allChunkUrls = collectMatches(
 		page,
 		/<script[^>]*\bsrc="([\w-]+\.js)"/g
 	).map((m) => m[1]);
-	const moduleChunk = allChunkUrls
-		.map(readChunk)
-		.find((c) => c.includes('"module entry"'));
+	const moduleChunkUrl = allChunkUrls.find((url) => /^module-entry\./.test(url));
+	const moduleChunk = moduleChunkUrl && readChunk(moduleChunkUrl);
 	expect(moduleChunk).toBeDefined();
 	expect(moduleChunk).toMatchSnapshot();
-	// Chunk format follows output.module (off here) → IIFE.
-	expect(moduleChunk).toMatch(/^\/\*+\/ \(\(\) => \{/);
+	// Chunk format follows output.module (off here) → IIFE. Minified, the
+	// chunk holds no code, as nothing in it has a side effect.
+	expect(moduleChunk).not.toMatch(/(?:^|[;}])\s*(?:export|import)\b/);
+	expect(moduleChunk).toMatch(IIFE);
 	expect(moduleChunk).toContain("// webpackBootstrap");
 });

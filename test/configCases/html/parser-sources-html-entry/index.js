@@ -19,5 +19,5 @@ it("should process the linked page through the HTML pipeline as its own page", (
 	// was rewritten to the bundled asset.
 	expect(about).toContain('<img src="image.png" alt="logo">');
 	expect(about).not.toContain("./image.png");
-	expect(about).toMatchSnapshot();
+	expect(readFile("about.html")).toMatchSnapshot();
 });

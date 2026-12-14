@@ -7,12 +7,13 @@ const css = () =>
 	fs.readFileSync(path.join(__dirname, "bundle0.css"), "utf-8");
 
 /**
+ * The value of a declaration in the rule holding the given scoped class.
  * @param {string} rule scoped class of the rule
  * @param {string} property declaration to read, as spelled in the output
  * @returns {string} its emitted value
  */
 const valueOf = (rule, property) =>
-	new RegExp(`\\.${rule}\\s*\\{[^}]*${property}:\\s*([^;}]+)`)
+	new RegExp(`\\.${rule}(?:,[^{}]*)?\\s*\\{[^}]*${property}:\\s*([^;}]+)`)
 		.exec(css())[1]
 		.trim();
 

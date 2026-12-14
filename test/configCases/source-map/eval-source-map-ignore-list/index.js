@@ -5,7 +5,7 @@ import fs from "fs";
 const getSourceMap = () => {
 	const source = fs.readFileSync(__filename, "utf-8");
 	const match =
-		/\/\/# sourceMappingURL\s*=\s*data:application\/json;charset=utf-8;base64,(.*)\\n\/\/#/.exec(
+		/\/\/# sourceMappingURL\s*=\s*data:application\/json;charset=utf-8;base64,([A-Za-z0-9+/=]*)\\n\/\/#/.exec(
 			source
 		);
 	const mapString = Buffer.from(match[1], "base64").toString("utf-8");

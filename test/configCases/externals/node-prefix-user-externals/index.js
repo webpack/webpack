@@ -7,9 +7,10 @@ const source = fs.readFileSync(
 	"utf-8"
 );
 
-// Built dynamically so the forbidden phrase never appears verbatim in this file,
-// which is itself embedded into the bundle being inspected.
-const ext = (name) => `module.exports = require(${JSON.stringify(name)})`;
+// A pattern, so the phrase never appears verbatim in this file, which is itself
+// embedded into the bundle being inspected; a minimizer renames and re-quotes.
+const ext = (name) =>
+	new RegExp(`exports\\s*=\\s*require\\(["'\`]${name}["'\`]\\)`);
 const prefixed = (name) => `${"node"}:${name}`;
 
 it("should resolve the developer-provided node externals at runtime", () => {
@@ -19,21 +20,21 @@ it("should resolve the developer-provided node externals at runtime", () => {
 
 if (__STATS_I__ === 0) {
 	it("should strip `node:` from external values when the target lacks support", () => {
-		expect(source).toContain(ext("fs"));
-		expect(source).toContain(ext("path"));
-		expect(source).not.toContain(ext(prefixed("fs")));
-		expect(source).not.toContain(ext(prefixed("path")));
+		expect(source).toMatch(ext("fs"));
+		expect(source).toMatch(ext("path"));
+		expect(source).not.toMatch(ext(prefixed("fs")));
+		expect(source).not.toMatch(ext(prefixed("path")));
 	});
 } else if (__STATS_I__ === 1) {
 	it("should keep the developer-provided `node:` value when supported", () => {
-		expect(source).toContain(ext(prefixed("fs")));
-		expect(source).toContain(ext(prefixed("path")));
+		expect(source).toMatch(ext(prefixed("fs")));
+		expect(source).toMatch(ext(prefixed("path")));
 	});
 } else {
 	it("should keep a bare external value bare when supported", () => {
-		expect(source).toContain(ext("fs"));
-		expect(source).toContain(ext("path"));
-		expect(source).not.toContain(ext(prefixed("fs")));
-		expect(source).not.toContain(ext(prefixed("path")));
+		expect(source).toMatch(ext("fs"));
+		expect(source).toMatch(ext("path"));
+		expect(source).not.toMatch(ext(prefixed("fs")));
+		expect(source).not.toMatch(ext(prefixed("path")));
 	});
 }

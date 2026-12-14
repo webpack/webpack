@@ -60,7 +60,7 @@ it("does not override a page that already declares a CSP", () => {
 	expect(cspMeta(html)).toEqual(["default-src 'none'"]);
 	// byte-identical to `src/has-csp.html`
 	expect(html).toBe(
-		"<!doctype html><html><head><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'\"><title>Has</title></head><body></body></html>"
+		`<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'"><title>Has</title></head><body></body></html>`
 	);
 });
 

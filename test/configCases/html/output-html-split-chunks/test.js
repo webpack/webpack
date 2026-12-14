@@ -1,5 +1,9 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 const vm = require("vm");
 
 const read = (file) => fs.readFileSync(path.resolve(__dirname, file), "utf-8");
@@ -15,7 +19,7 @@ const scriptSrcs = (html) => {
 };
 
 it("injects the runtime and vendor chunks before the entry chunk", () => {
-	const srcs = scriptSrcs(read("app.html"));
+	const srcs = scriptSrcs(quoteAttributes(read("app.html")));
 	// runtime, vendor, app
 	expect(srcs).toHaveLength(3);
 	expect(srcs[0]).toMatch(/runtime/);
@@ -23,7 +27,7 @@ it("injects the runtime and vendor chunks before the entry chunk", () => {
 });
 
 it("executes with the split chunks loaded in order", () => {
-	const contents = scriptSrcs(read("app.html")).map(read);
+	const contents = scriptSrcs(quoteAttributes(read("app.html"))).map(read);
 	const sandbox = {};
 	sandbox.self = sandbox;
 	vm.createContext(sandbox);

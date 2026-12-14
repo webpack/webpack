@@ -6,12 +6,15 @@
  */
 const expectStyles = (removedLoaded, lateLoaded = false, sharedLoaded = true) => {
 	if (typeof document === "undefined") {
-		expect(__webpack_css_server_styles__.includes("color: red")).toBe(removedLoaded);
-		expect(__webpack_css_server_styles__).toContain("color: blue");
-		expect(__webpack_css_server_styles__).toContain("color: purple");
-		expect(__webpack_css_server_styles__).toContain("color: teal");
-		expect(__webpack_css_server_styles__).not.toContain("color: green");
-		expect(__webpack_css_server_styles__.includes("color: orange")).toBe(lateLoaded);
+		// a minimized build drops the space after the colon
+		const has = color =>
+			new RegExp(`color:\\s*${color}`).test(__webpack_css_server_styles__);
+		expect(has("red")).toBe(removedLoaded);
+		expect(has("blue")).toBe(true);
+		expect(has("purple")).toBe(true);
+		expect(has("teal")).toBe(true);
+		expect(has("green")).toBe(false);
+		expect(has("orange")).toBe(lateLoaded);
 	} else {
 		const links = Array.from(document.getElementsByTagName("link"));
 		expect(links.some(link => link.href.includes("/removed."))).toBe(removedLoaded);

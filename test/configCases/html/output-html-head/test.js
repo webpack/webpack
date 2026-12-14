@@ -18,7 +18,7 @@ it("synthetic: base element injected with href and target", () => {
 
 it("synthetic: non-charset metas injected with correct attribute", () => {
 	const html = read("synthetic-all.html");
-	expect(html).toMatch(/<meta name="viewport" content="width=device-width, initial-scale=1">/);
+	expect(html).toMatch(/<meta name="viewport" content="width=device-width,\s*initial-scale=1">/);
 	expect(html).toMatch(/<meta name="description" content="A test page">/);
 });
 
@@ -75,7 +75,7 @@ it("authored: base injected when none existed", () => {
 
 it("authored: viewport meta injected before </head>", () => {
 	const html = read("page.html");
-	expect(html).toMatch(/<meta name="viewport" content="width=device-width, initial-scale=1">/);
+	expect(html).toMatch(/<meta name="viewport" content="width=device-width,\s*initial-scale=1">/);
 });
 
 it("authored: title injected when none existed", () => {
@@ -127,7 +127,7 @@ it("special chars: $-patterns in option values are not expanded", () => {
 it("implicit head: tags injected into implicit head, not inside <header>", () => {
 	const html = read("page-implicit-head.html");
 	expect(html).toContain(
-		'<html><meta charset="utf-8"><base href="/x/"><title>No Head Doc</title><body>'
+		`<html><meta charset="utf-8"><base href="/x/"><title>No Head Doc</title><body>`
 	);
 	expect(html).toContain('<header class="top">x</header>');
 });
@@ -149,7 +149,9 @@ it("existing metas win: same-name/property option metas are skipped", () => {
 	expect(html.match(/<meta[^>]*viewport/g)).toHaveLength(1);
 	expect(html).toContain('content="width=device-width"');
 	expect(html.match(/<meta[^>]*description/g)).toHaveLength(1);
-	expect(html).toContain("content='authored'");
+	expect(html).toContain(
+		"content='authored'"
+	);
 	expect(html.match(/<meta[^>]*keywords/g)).toHaveLength(1);
 	expect(html.match(/<meta[^>]*og:title/g)).toHaveLength(1);
 	expect(html).toContain('content="Authored OG"');
@@ -178,7 +180,9 @@ it("doctype without html/head tags: tags injected inside the implicit head", () 
 
 it("synthetic: newline in title is entity-encoded and builds successfully", () => {
 	const html = read("synthetic-newline.html");
-	expect(html).toContain("<title>Line1&#10;Line2</title>");
+	expect(html).toContain(
+		"<title>Line1&#10;Line2</title>"
+	);
 });
 
 it("commented-out tags do not count as existing", () => {

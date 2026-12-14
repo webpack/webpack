@@ -4,7 +4,7 @@ import { value } from "./shared";
 
 // The import the `__dirname` replacement pulls in; line-anchored so this file's own source never matches.
 const FILE_URL_TO_PATH_IMPORT =
-	/^import \{[^}]*fileURLToPath[^}]*\} from "(?:node:)?url";/m;
+	/^import\s*\{[^}]*fileURLToPath[^}]*\}\s*from\s*"(?:node:)?url";/m;
 
 it("should drop the init fragments of a removed dependency", () => {
 	const source = fs.readFileSync(

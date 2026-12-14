@@ -12,6 +12,8 @@ const INLINE_MAP =
 	/\/\/# sourceMappingURL=data:application\/json;charset=utf-8;base64,([A-Za-z0-9+/=]+)/;
 
 module.exports = {
+	// The case reads the source maps webpack generates.
+	unminified: true,
 	afterExecute(options) {
 		for (let i = 0; i < VARIANTS.length; i++) {
 			const [, devtool] = VARIANTS[i];

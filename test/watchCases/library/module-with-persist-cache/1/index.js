@@ -14,6 +14,9 @@ it("should retain module library exports after a cached rebuild", () => {
 	);
 
 	["answer", "twice"].forEach((binding) => {
-		expect(source).toContain(`${binding}: () => (/* binding */ ${binding})`);
+		// a getter for the export, whatever a minimized build renames it to
+		expect(source).toMatch(
+			new RegExp(`\\b${binding}:\\s*\\(\\)\\s*=>\\s*[(\\w$]`)
+		);
 	});
 });

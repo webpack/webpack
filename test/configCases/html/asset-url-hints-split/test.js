@@ -1,8 +1,14 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
 const dir = __dirname;
-const page = fs.readFileSync(path.resolve(dir, "page.html"), "utf-8");
+const page = quoteAttributes(
+	fs.readFileSync(path.resolve(dir, "page.html"), "utf-8")
+);
 
 it("should emit both entry-chunk and vendor-chunk asset hints into HTML head", () => {
 	// `webpackPreload` on font (entry chunk).

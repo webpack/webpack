@@ -4,6 +4,9 @@ const path = require("path");
 const readHtml = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name)).toString("utf-8");
 
+// Two rules share one url
+const URL_COUNT = 2;
+
 const scriptTags = (html) => html.match(/<script\b[^>]*>/g) || [];
 const linkTags = (html) => html.match(/<link\b[^>]*>/g) || [];
 const inlineScripts = (html) => html.match(/<script>[\s\S]*?<\/script>/g) || [];
@@ -139,6 +142,7 @@ it("JS importing HTML module does not leave inline sentinel in the JS chunk", ()
 	const html = readHtml("js-imports-html-wrapper.html");
 	const scripts = inlineScripts(html);
 	expect(scripts.length).toBeGreaterThan(0);
+	expect(scripts.join("")).toMatch(/console\.log/);
 	expect(scripts.join("")).toContain("main-with-html");
 	expect(html).not.toContain("__WEBPACK_HTML_INLINE__");
 });
@@ -181,7 +185,8 @@ it("inline: true escapes <!-- so a following <script can't hide the close", () =
 	expect(inlineScripts(html).some((s) => s.includes("__INLINE_MARKER__"))).toBe(
 		true
 	);
-	expect(html).toContain("<\\!--");
+	// The minifier's printer escapes it as `\x3c!--` itself
+	expect(html).toMatch(/<\\!--|\\x3c!--/);
 });
 
 it("inline: true rebases relative CSS url() to the HTML location", () => {
@@ -190,7 +195,7 @@ it("inline: true rebases relative CSS url() to the HTML location", () => {
 	// The .css lived in styles/, so its `url(./img)` was emitted as `../assets/…`;
 	// inlined into the root HTML it must be rebased to `assets/…` (root-relative,
 	// like the page's own urls). Both source urls point at the one asset.
-	expect(style.match(/url\(assets\//g) || []).toHaveLength(2);
+	expect(style.match(/url\(assets\//g) || []).toHaveLength(URL_COUNT);
 	expect(style).not.toMatch(/url\(\.\.\//);
 	// A `data:` URI is absolute and must be left untouched.
 	expect(style).toContain("url(data:image/png;base64,AAAA)");
@@ -200,14 +205,14 @@ it("inline: true rebases root CSS url() when the HTML is in a subdirectory", () 
 	const html = readHtml("sub/css-rebase-sub.html");
 	const style = inlineStyles(html)[0] || "";
 	// css sits at the root (`assets/…`); from the sub/ page it must gain `../`.
-	expect(style.match(/url\(\.\.\/assets\//g) || []).toHaveLength(2);
+	expect(style.match(/url\(\.\.\/assets\//g) || []).toHaveLength(URL_COUNT);
 	expect(style).toContain("url(data:image/png;base64,AAAA)");
 });
 
 it("inline: true leaves absolute publicPath CSS urls unrebased", () => {
 	const html = readHtml("css-publicpath.html");
 	const style = inlineStyles(html)[0] || "";
-	expect(style.match(/url\(\/pub\/assets\//g) || []).toHaveLength(2);
+	expect(style.match(/url\(\/pub\/assets\//g) || []).toHaveLength(URL_COUNT);
 	expect(style).not.toMatch(/url\(\.\.?\//);
 });
 
@@ -231,7 +236,7 @@ it("inline: true deletes a now-unreferenced inlined chunk file", () => {
 	// ... and its standalone file is no longer emitted
 	const leftover = fs
 		.readdirSync(__dirname)
-		.filter((f) => f.startsWith("delcheck-runtime."));
+		.filter((f) => !f.endsWith(".LICENSE.txt") && f.startsWith("delcheck-runtime."));
 	expect(leftover).toHaveLength(0);
 });
 

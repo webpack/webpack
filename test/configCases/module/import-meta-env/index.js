@@ -25,6 +25,10 @@ it("import.meta.env behaves like process.env", async (done) => {
         // ignore
     }
     const fs = await eval("import('fs')");
-    expect(fs.readFileSync(__filename, "utf-8")).toMatchSnapshot();
+    // dotenv also exposes the harness's own `WEBPACK_TEST_*` variables
+    const source = fs
+        .readFileSync(__filename, "utf-8")
+        .replace(/"WEBPACK_TEST_\w+":"[^"]*",/g, "");
+    expect(source).toMatchSnapshot();
     done();
 });

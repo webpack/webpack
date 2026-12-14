@@ -27,9 +27,9 @@ function expectQuotedExportNames() {
 				(Object.keys(assets).find((assetName) => assetName.endsWith(".mjs")));
 			const source = assets[name].source().toString();
 			for (const stringName of STRING_NAMES) {
-				expect(source).toContain(`as "${stringName}"`);
+				expect(source).toMatch(new RegExp(`as\\s*(["'])${stringName}\\1`));
 				// The unquoted form is a syntax error
-				expect(source).not.toContain(`as ${stringName}`);
+				expect(source).not.toMatch(new RegExp(`as\\s+${stringName}`));
 			}
 			// Redeclaring a generated binding is a syntax error
 			const declared = (

@@ -14,14 +14,14 @@ it("should bake a hashed chunk name the deferred pass fills in", () => {
 		path.join(__STATS__.outputPath, "bundle0.mjs"),
 		"utf8"
 	);
-	// Needle built at runtime so it is not a source string literal here.
-	const importMap = `${"chunkImports"} = {`;
+	const importMap = /\bchunkImports = \{/;
 
-	expect(bundle).toContain(importMap);
+	expect(bundle).toMatch(importMap);
 	// No stand-in may reach the bundle, and what is baked has to be on disk.
-	expect(bundle).not.toContain(`@@${"webpackAnalyzableChunk"}:`);
+	// The class keeps this pattern from matching its own source in the bundle.
+	expect(bundle).not.toMatch(/@@webpackAnalyzable[C]hunk:/);
 	const specifier = /import\((?:\/\*[^*]*\*\/\s*)?"([^"]+)"\)/.exec(
-		bundle.slice(bundle.indexOf(importMap))
+		bundle.slice(bundle.search(importMap))
 	);
 
 	expect(specifier).not.toBe(null);

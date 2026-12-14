@@ -74,7 +74,7 @@
 	color: onlyInA;
 }
 
-@value onlyInA: black;
+@value onlyInA: #000;
 
 .local-after-import {
 	color: onlyInA;

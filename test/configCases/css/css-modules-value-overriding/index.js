@@ -47,7 +47,7 @@ it("should let a later @value import override an earlier local @value with the s
 it("should let a later local @value override an earlier @value import with the same name", () => {
 	const cssContent = readBundle();
 	matchClassDecl(cssContent, "import-only-a", "lime");
-	matchClassDecl(cssContent, "local-after-import", "black");
+	matchClassDecl(cssContent, "local-after-import", "#000");
 });
 
 it("should re-resolve a chained @value alias after the source name is re-defined", () => {

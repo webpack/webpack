@@ -8,6 +8,8 @@ const { SourceMapConsumer } = require("source-map");
 const BOM = "\uFEFF";
 
 module.exports = {
+	// The case reads the source maps webpack generates.
+	unminified: true,
 	afterExecute(options) {
 		const dir = options.output.path;
 		const bundle = fs.readFileSync(path.join(dir, "bundle0.js"), "utf8");

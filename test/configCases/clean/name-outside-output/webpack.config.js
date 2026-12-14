@@ -48,12 +48,13 @@ module.exports = (env, { testPath }) => {
 					expect(
 						fs.existsSync(path.join(parent, "neighbour", "file.txt"))
 					).toBe(true);
-					expect(fs.readdirSync(outputPath).sort()).toEqual([
-						"a",
-						"bundle0.js",
-						"inside.txt",
-						"picture.txt"
-					]);
+					expect(
+						fs
+							.readdirSync(outputPath)
+							// a minimizer extracts comments into `*.LICENSE.txt`
+							.filter((file) => !file.endsWith(".LICENSE.txt"))
+							.sort()
+					).toEqual(["a", "bundle0.js", "inside.txt", "picture.txt"]);
 					expect(fs.readdirSync(path.join(outputPath, "a"))).toEqual(["c.txt"]);
 				});
 			}

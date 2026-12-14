@@ -13,7 +13,7 @@ const css = fs.readFileSync(path.join(__dirname, "bundle0.css"), "utf-8");
  */
 const declarationValue = (className, property) => {
 	const rule = new RegExp(
-		`\\.[^\\s{}]*_css-${className}\\s*\\{[^}]*?[\\s{;]${property}:\\s*([^;\\n]+)`
+		`\\.[^\\s{}]*_css-${className}\\s*\\{(?:[^}]*?[\\s;])?${property}:\\s*([^;}\\n]+)`
 	).exec(css);
 	expect(rule).not.toBe(null);
 	return rule[1].trim();

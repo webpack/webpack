@@ -16,6 +16,7 @@ it("should bake a public path built from the compilation hash", () => {
 	).name;
 	const source = fs.readFileSync(path.join(__STATS__.outputPath, entry), "utf8");
 	// The literal spells this build's own hash, and nothing reads it at runtime.
-	expect(source).toContain(`"/cdn/${hash}/asset.txt"`);
+	// The minimizer may requote it.
+	expect(source).toMatch(new RegExp(`["'\`]/cdn/${hash}/asset\\.txt["'\`]`));
 	expect(source).not.toContain(`${"__webpack_require__"}.p +`);
 });

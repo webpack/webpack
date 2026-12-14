@@ -20,11 +20,11 @@ it("injects styles into the DOM on web and collects them for SSR on node", () =>
 		const allCSS = Array.from(
 			window.document.getElementsByTagName("style")
 		).map((s) => s.textContent);
-		expect(allCSS.some((c) => c.includes("color: red"))).toBe(true);
+		expect(allCSS.some((c) => /color:\s*red/.test(c))).toBe(true);
 	} else {
 		// node: styles collected on the global registry instead of dropped
 		const registry = collectedCss();
 		expect(registry).toBeTruthy();
-		expect(Object.values(registry).join("\n")).toContain("color: red");
+		expect(Object.values(registry).join("\n")).toMatch(/color:\s*red/);
 	}
 });

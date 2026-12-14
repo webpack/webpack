@@ -22,6 +22,7 @@ require("../helpers/warmup-webpack");
  * @property {number=} timeout
  * @property {number=} compileTimeout the least time each compile of the case gets, for a case a slow runtime takes past the defaults
  * @property {boolean=} noTests
+ * @property {boolean=} unminified keep the output unminified in a `WEBPACK_TEST_MINIMIZE` run, as the case's tests read the code webpack generates
  * @property {boolean=} ecmaConformance hold every emitted asset to `output.environment`, not only webpack's runtime modules — the case's own sources must then stay within it too
  * @property {RegExp[]=} ecmaConformanceExpected findings the case declares deliberate, each with the reason next to it; an entry that stops matching fails the case
  * @property {RegExp[]=} analyzableConformanceExpected ESM output a foreign bundler cannot follow that the case declares deliberate, each with the reason next to it; an entry that stops matching fails the case
@@ -36,13 +37,13 @@ const path = require("path");
 const fs = require("graceful-fs");
 /** @type {{ sync: (p: string) => void }} */
 const rimraf = require("rimraf");
-const InternalCompilation = require("../../lib/Compilation");
 const { parseResource } = require("../../lib/util/identifier");
 const { TestRunner } = require("../harness/runner");
 const { registerPerCaseSnapshotHooks } = require("../harness/snapshot");
 const {
 	reportAnalyzableConformance
 } = require("../helpers/analyzableConformance");
+const capMinimizeEcma = require("../helpers/capMinimizeEcma");
 const captureStdio = require("../helpers/captureStdio");
 const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
@@ -52,6 +53,8 @@ const {
 	reportEcmaConformance
 } = require("../helpers/ecmaConformance");
 const filterInfraStructureErrors = require("../helpers/infrastructureLogErrors");
+const minimizeInline = require("../helpers/minimizeInline");
+const minimizesCase = require("../helpers/minimizesCase");
 const prepareOptions = require("../helpers/prepareOptions");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
@@ -191,15 +194,24 @@ const describeCases = (config) => {
 								if (!options.context) options.context = testDirectory;
 								if (!options.mode) options.mode = "production";
 								if (!options.optimization) options.optimization = {};
-								if (options.optimization.minimize === undefined) {
-									options.optimization.minimize = false;
-								}
-								if (options.optimization.minimizer === undefined) {
-									options.optimization.minimizer = [
-										new (require("minimizer-webpack-plugin"))({
-											parallel: false
-										})
-									];
+								if (minimizesCase(testDirectory)) {
+									// webpack's default minimizer prints with its own JavaScript printer
+									if (!options.optimization.minimize) {
+										options.optimization.minimize = true;
+									}
+									capMinimizeEcma(options);
+									minimizeInline(options);
+								} else {
+									if (options.optimization.minimize === undefined) {
+										options.optimization.minimize = false;
+									}
+									if (options.optimization.minimizer === undefined) {
+										options.optimization.minimizer = [
+											new (require("minimizer-webpack-plugin"))({
+												parallel: false
+											})
+										];
+									}
 								}
 								if (!options.entry) options.entry = "./index.js";
 								if (!options.target) options.target = "async-node";
@@ -457,7 +469,7 @@ const describeCases = (config) => {
 											infrastructureLogErrors.length &&
 											checkArrayExpectation(
 												testDirectory,
-												{ infrastructureLogs: infrastructureLogErrors },
+												{ infrastructureLogs: infrastructureLogErrors, run: 1 },
 												"infrastructureLog",
 												"infrastructure-log",
 												"InfrastructureLog",
@@ -558,7 +570,7 @@ const describeCases = (config) => {
 											infrastructureLogErrors.length &&
 											checkArrayExpectation(
 												testDirectory,
-												{ infrastructureLogs: infrastructureLogErrors },
+												{ infrastructureLogs: infrastructureLogErrors, run: 2 },
 												"infrastructureLog",
 												"infrastructure-log",
 												"InfrastructureLog",
@@ -663,7 +675,7 @@ const describeCases = (config) => {
 									infrastructureLogErrors.length &&
 									checkArrayExpectation(
 										testDirectory,
-										{ infrastructureLogs: infrastructureLogErrors },
+										{ infrastructureLogs: infrastructureLogErrors, run: 3 },
 										"infrastructureLog",
 										"infrastructure-log",
 										"InfrastructureLog",
@@ -695,6 +707,10 @@ const describeCases = (config) => {
 								 * @returns {void}
 								 */
 								const addCompilation = (compilation, name) => {
+									// Loaded here: `Compilation` wraps hooks with `util.deprecate` on load,
+									// which must happen after `deprecationTracking` patches it.
+									const InternalCompilation = require("../../lib/Compilation");
+
 									// `types.d.ts` leaves out what the check reads of webpack's own class
 									if (!(compilation instanceof InternalCompilation)) {
 										throw new Error("the stats hold a compilation webpack did not make");

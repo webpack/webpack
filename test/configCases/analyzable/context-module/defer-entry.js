@@ -14,11 +14,11 @@ it("should keep the loaders ahead of the deferred slot", () => {
 		"utf8"
 	);
 
-	const importMap = `${"chunkImports"} = {`;
-	const start = bundle.indexOf(importMap);
+	const importMap = /\bchunkImports = \{/;
+	const start = bundle.search(importMap);
 
 	expect(start).not.toBe(-1);
-	const region = bundle.slice(start, bundle.indexOf("};", start));
+	const region = bundle.slice(start, bundle.indexOf("}", start));
 
 	expect(region.split("import(")).toHaveLength(3);
 	expect(bundle).toContain(`return ${"__webpack_require__"}.e(ids[1][0])`);

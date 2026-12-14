@@ -26,9 +26,11 @@ it("should keep the composed class in the composing one's value", () => {
 it("should shake the composed and unrelated names from the JS exports", () => {
 	const fs = __non_webpack_require__("fs");
 	const path = __non_webpack_require__("path");
-	const section = extractCssSection(
-		fs.readFileSync(path.join(__dirname, `bundle${__STATS_I__}.js`), "utf-8")
+	const js = fs.readFileSync(
+		path.join(__dirname, `bundle${__STATS_I__}.js`),
+		"utf-8"
 	);
+	const section = extractCssSection(js);
 	// split, so this file's own source cannot satisfy the match
 	const composed = "ba" + "se";
 	const unrelated = "oth" + "er";

@@ -3,6 +3,8 @@
 /** @import { Configuration } from "../../../../" */
 
 module.exports = {
+	// The case snapshots the decoder runtime webpack generates.
+	unminified: true,
 	/**
 	 * Supply the API on older test hosts without changing their global objects.
 	 * @param {{ Uint8Array?: typeof Uint8Array, Buffer?: typeof Buffer, EXPECT_NATIVE?: boolean, EXPECT_NO_BUFFER?: boolean, nativeDecodeCalls?: () => number }} scope module scope

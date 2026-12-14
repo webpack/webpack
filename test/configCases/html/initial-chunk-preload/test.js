@@ -1,10 +1,14 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
 const readFile = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name), "utf-8");
 
-const page = readFile("page.html");
+const page = quoteAttributes(readFile("page.html"));
 
 it("should preload the entry's initial dependency chunks with <link rel=preload as=script>", () => {
 	// The runtime chunk is an initial sibling — preloaded, with SRI + CORS.

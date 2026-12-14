@@ -4,19 +4,21 @@ const same = require("./same.html");
 const other = require("./other.html");
 
 it("scopes a fragment when the base names the emitted page", () => {
-	const html = fs.readFileSync(path.join(__dirname, "pages", "same.out.html"), "utf8");
+	const raw = fs.readFileSync(path.join(__dirname, "pages", "same.out.html"), "utf8");
+	const html = raw;
 	expect(html).toContain('id="scoped-target"');
 	expect(html).toContain('href="#scoped-target"');
-	expect(html).toContain("href=#scoped-target");
-	expect(html).toContain("href=&quot;#scoped-target&quot;");
+	expect(raw).toContain("href=#scoped-target");
+	expect(raw).toContain("href=&quot;#scoped-target&quot;");
 	expect(html).toContain("__WEBPACK_HTML_FRAGMENT__61__62__63__0__END__");
 });
 
 it("keeps a fragment when the base names the source but not the emitted page", () => {
-	const html = fs.readFileSync(path.join(__dirname, "pages", "other.out.html"), "utf8");
+	const raw = fs.readFileSync(path.join(__dirname, "pages", "other.out.html"), "utf8");
+	const html = raw;
 	expect(html).toContain('id="scoped-target"');
 	expect(html).toContain('href="#target"');
-	expect(html).toContain("href=&#35;target");
+	expect(raw).toContain("href=&#35;target");
 });
 
 it("scopes a fragment when a root-relative base names the emitted page", () => {

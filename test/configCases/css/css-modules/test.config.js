@@ -15,6 +15,8 @@ const findDeterministicBundle = (dir, i) => {
 };
 
 module.exports = {
+	// The case reads the stylesheets webpack generates.
+	unminified: true,
 	findBundle(i, options) {
 		if (i === 6) {
 			return [`bundle${i}.js`];

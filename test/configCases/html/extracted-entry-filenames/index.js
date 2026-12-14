@@ -13,7 +13,12 @@ it("should name a page's script and link entries after their urls", () => {
 it("should keep the directory each filename template asked for", () => {
 	// `js/bundle.js` lends its `js/` and `.js`, `styles.css` its root and
 	// `.css` — neither template is consulted for `output.chunkFilename`.
-	expect(fs.readdirSync(path.resolve(outputRoot, "js")).sort()).toEqual([
+	expect(
+		fs
+			.readdirSync(path.resolve(outputRoot, "js"))
+			.filter((file) => !file.endsWith(".LICENSE.txt"))
+			.sort()
+	).toEqual([
 		"a.js",
 		"b.js",
 		"bundle.js"

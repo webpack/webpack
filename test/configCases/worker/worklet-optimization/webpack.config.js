@@ -22,7 +22,7 @@ class AssertImportMetaPublicPathPlugin {
 					let workletUsesImportMeta = false;
 					for (const name of Object.keys(assets)) {
 						const source = assets[name].source().toString();
-						if (source.includes("scriptUrl = import.meta.url")) {
+						if (/[\w$]+\s*=\s*import\.meta\.url\b/.test(source)) {
 							workletUsesImportMeta = true;
 						}
 						if (source.includes("importScripts is not available")) {

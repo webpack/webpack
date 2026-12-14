@@ -21,7 +21,11 @@ it("should keep what builds the url when no literal can name it", () => {
 		"utf8"
 	);
 
-	expect(bundle).not.toContain(`new URL("./${__NAME__}-lazy_css.css"`);
+	// A pattern, not a needle: the minimizer may requote, and folds a needle into a
+	// literal that would match itself.
+	expect(bundle).not.toMatch(
+		new RegExp(`new URL\\(["'\`]\\./${__NAME__}-lazy_css\\.css`)
+	);
 	// The loader still reaches for both, so both have to ship.
 	expect(bundle).toContain(`${"__webpack_require__"}.k = `);
 	expect(bundle).toContain(`${"__webpack_require__"}.p = `);

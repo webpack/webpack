@@ -8,7 +8,7 @@ it("should bundle <script> inside <iframe srcdoc> as an entry chunk", () => {
 	// to a bundled chunk URL — the same pipeline as a top-level `<script src>`.
 	expect(page).not.toContain("./app.js");
 	expect(page).toMatch(
-		/srcdoc="<script[^"]*src=&quot;[^"]+\.js&quot;[^"]*><\/script>"/
+		/srcdoc="<script[^"]*src=(&quot;)?[^"]+\.js(&quot;)?[^"]*><\/script>"/
 	);
 
 	// Inline `<script>var marker = 1;</script>` body is bundled too (it passes the

@@ -9,7 +9,7 @@ it("should hot-update an HTML module with a <script src> reference", (done) => {
 	// the HTML string.
 	expect(html).toContain("script src v1");
 	expect(html).not.toContain("./external.js");
-	expect(html).toMatch(/<script src="[^"]+\.js"/);
+	expect(html).toMatch(/<script src="?[^"\s>]+\.js"?/);
 
 	NEXT(
 		require("../../update")(done, true, () => {
@@ -19,7 +19,7 @@ it("should hot-update an HTML module with a <script src> reference", (done) => {
 			const updated = require("./page.html");
 			expect(updated).toContain("script src v2");
 			expect(updated).not.toContain("script src v1");
-			expect(updated).toMatch(/<script src="[^"]+\.js"/);
+			expect(updated).toMatch(/<script src="?[^"\s>]+\.js"?/);
 			done();
 		})
 	);

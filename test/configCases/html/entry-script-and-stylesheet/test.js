@@ -6,7 +6,7 @@ const readFile = (name) =>
 
 it("should emit page.html referencing both the bundled JS and CSS chunks", () => {
 	const html = readFile("page.html");
-	expect(html).toMatchSnapshot();
+	expect(readFile("page.html")).toMatchSnapshot();
 	// Original source references were rewritten away.
 	expect(html).not.toContain('src="./app.js"');
 	expect(html).not.toContain('href="./styles.css"');
