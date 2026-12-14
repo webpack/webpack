@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Recognize aliases used by requests with a resource query in unused config hints.
+Recognize alias use with resource queries or fragments in unused config hints.
