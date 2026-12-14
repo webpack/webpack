@@ -5,6 +5,7 @@
 // with Node.js 24 or newer: node test/fixtures/path/record.js
 
 const fs = require("fs");
+const os = require("os");
 const nodePath = require("path");
 const url = require("url");
 
@@ -76,11 +77,19 @@ const cases = [];
 const record = (module, name, args, run) => {
 	const result = outcome(() => run(...args));
 	// a drive-relative path on another drive reads the current directory
-	if (JSON.stringify(result).includes(CWD_SEGMENT)) return;
+	const cwd = process.cwd();
+	process.chdir(OTHER_CWD);
+	try {
+		if (JSON.stringify(outcome(() => run(...args))) !== JSON.stringify(result)) {
+			return;
+		}
+	} finally {
+		process.chdir(cwd);
+	}
 	cases.push([module, name, args, result]);
 };
 
-const CWD_SEGMENT = nodePath.basename(process.cwd());
+const OTHER_CWD = fs.mkdtempSync(nodePath.join(os.tmpdir(), "path-record-"));
 
 /**
  * @param {string} input path given to url.pathToFileURL()
@@ -175,4 +184,5 @@ fs.writeFileSync(
 		.map((entry) => `\t\t${JSON.stringify(entry)}`)
 		.join(",\n")}\n\t]\n}\n`
 );
+fs.rmdirSync(OTHER_CWD);
 console.log(`${cases.length} cases recorded with Node.js ${process.version}`);

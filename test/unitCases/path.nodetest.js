@@ -386,12 +386,53 @@ describe("path against the running Node.js", () => {
 			expect(differences).toEqual([]);
 		});
 
+		it("should decode the punycode of a UNC host as Node.js does", () => {
+			const random = createRandom(8);
+			const ascii = "abcdefghijklmnopqrstuvwxyz0123456789-";
+			const unicode = ["é", "ß", "́", "и", "א"];
+			unicode.push("‍", "。", "ａ", "日", "💩");
+			/** @type {string[]} */
+			const differences = [];
+			for (let i = 0; i < RUNS; i++) {
+				/** @type {string[]} */
+				const labels = [];
+				for (let label = random() < 0.8 ? 1 : 2; label > 0; label--) {
+					let text = "";
+					const length = 1 + Math.floor(random() * 8);
+					const tokens = random() < 0.5 ? ascii : unicode.concat("a", "-");
+					for (let index = 0; index < length; index++) {
+						text += tokens[Math.floor(random() * tokens.length)];
+					}
+					/** @type {string} */
+					let encoded;
+					try {
+						encoded =
+							tokens === ascii
+								? `xn--${text}`
+								: new URL(`http://${text}/`).hostname;
+					} catch (_err) {
+						continue;
+					}
+					labels.push(encoded);
+				}
+				const input = `file://${labels.join(".")}/a`;
+				if (
+					outcome(() => ours.fileURLToPath(input, { windows: true })) !==
+					outcome(() => url.fileURLToPath(input, { windows: true }))
+				) {
+					differences.push(describeCall("fileURLToPath", [input]));
+				}
+			}
+			expect(differences).toEqual([]);
+		});
+
 		it("should refuse what isn't a string or URL as Node.js does", () => {
 			class Custom {}
 			const values = [
 				...[null, undefined, 0, -0, 1.5, NaN, 1n, true, Symbol("s")],
 				...[() => {}, function named() {}, {}, [], new Custom()],
-				...[Object.create(null), new URL("http://a/"), { href: "x" }]
+				...[Object.create(null), new URL("http://a/"), { href: "x" }],
+				...[{ constructor: "x" }, { constructor: { name: "" } }, new (class {})()]
 			];
 			/** @type {string[]} */
 			const differences = [];
@@ -471,6 +512,9 @@ describe("path against the running Node.js", () => {
 						);
 						const [from = "", to = ""] = args;
 						for (const platform of PLATFORMS) {
+							// WHY: on Windows, Node.js takes the drive of `win32` paths from the real
+							// process, even for `C:a`; the Linux `node` job covers them instead
+							if (platform === "win32" && process.platform === "win32") continue;
 							const node = nodePath[platform];
 							const root = roots[platform];
 							if (

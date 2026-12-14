@@ -156,7 +156,11 @@ describe("path", () => {
 		[Symbol("s"), "type symbol (Symbol(s))"],
 		[function named() {}, "function named"],
 		[new (class Custom {})(), "an instance of Custom"],
-		[Object.create(null), "[Object: null prototype] {}"]
+		[Object.create(null), "[Object: null prototype] {}"],
+		[Object.assign(Object.create(null), { a: 1 }), "[Object: null prototype]"],
+		[{ constructor: "x" }, "[Object]"],
+		[{ constructor: { name: "" } }, "[Object]"],
+		[new (class {})(), "{}"]
 	])("should describe %p as Node.js does", (value, received) => {
 		expect(() =>
 			ours.posix.normalize(
@@ -326,6 +330,34 @@ describe("path", () => {
 			ours.fileURLToPath("file://server/share/a%20b", { windows: true })
 		).toBe("\\\\server\\share\\a b");
 	});
+
+	// cspell:ignore aagokeh dqo историк
+	it.each([
+		["xn--h1aagokeh", "\\\\историк\\a"],
+		["a.xn--ls8h", "\\\\a.💩\\a"],
+		// non-canonical punycode, which Node.js still decodes
+		["xn---dqo34k", "\\\\䫔䖱\\a"],
+		// decodes to U+0080, which UTS #46 refuses
+		["xn--abc", "\\\\xn--abc\\a"],
+		// decodes to the mapped `É`
+		["xn--dca", "\\\\xn--dca\\a"],
+		// decodes past U+10FFFF
+		["xn--g4953g", "\\\\xn--g4953g\\a"]
+	])(
+		"should decode the UNC host %s as Node.js 24 does",
+		(hostname, expected) => {
+			// a URL-like object, since only newer URL parsers accept some of these hosts
+			const fileUrl = /** @type {URL} */ (
+				/** @type {unknown} */ ({
+					href: `file://${hostname}/a`,
+					protocol: "file:",
+					hostname,
+					pathname: "/a"
+				})
+			);
+			expect(ours.fileURLToPath(fileUrl, { windows: true })).toBe(expected);
+		}
+	);
 
 	describe("without the Node.js API", () => {
 		const browser = loadWithoutNodeApi(() => require("../../lib/util/path"));

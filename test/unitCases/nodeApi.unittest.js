@@ -18,6 +18,7 @@ describe("nodeApi", () => {
 			return util;
 		});
 		try {
+			/** @type {jest.Mock<typeof util, [], void>} */
 			const load = jest.fn(() => util);
 			expect(getNodeBuiltin("util", load)).toBe(util);
 			expect(ids).toEqual(["node:util"]);
@@ -39,6 +40,7 @@ describe("nodeApi", () => {
 
 	it("should report no Node.js API and load nothing without process.versions.node", () => {
 		const nodeApi = loadWithoutNodeApi(() => require("../../lib/util/nodeApi"));
+		/** @type {jest.Mock<typeof util, [], void>} */
 		const load = jest.fn(() => util);
 		expect(nodeApi.HAS_NODE_API).toBe(false);
 		expect(nodeApi.getNodeBuiltin("util", load)).toBeUndefined();
@@ -62,6 +64,21 @@ describe("nodeApi TextDecoder", () => {
 					util.TextDecoder
 				);
 			});
+		} finally {
+			Object.defineProperty(globalThis, "TextDecoder", descriptor);
+		}
+	});
+
+	it("should load without a TextDecoder in a runtime with neither", () => {
+		const descriptor =
+			/** @type {PropertyDescriptor} */
+			(Object.getOwnPropertyDescriptor(globalThis, "TextDecoder"));
+		Reflect.deleteProperty(globalThis, "TextDecoder");
+		try {
+			const nodeApi = loadWithoutNodeApi(() =>
+				require("../../lib/util/nodeApi")
+			);
+			expect(nodeApi.TextDecoder).toBeUndefined();
 		} finally {
 			Object.defineProperty(globalThis, "TextDecoder", descriptor);
 		}
@@ -212,6 +229,10 @@ describe("nodeApi format", () => {
 			expect(() => formatInBrowser("%j", BigInt(1))).toThrow(/./);
 			expect(formatInBrowser("%o", BigInt(1))).toBe(
 				util.format("%o", BigInt(1))
+			);
+			// JSON can't print a BigInt inside an object, which util.format() prints
+			expect(formatInBrowser("%o %O", { a: BigInt(1) }, [BigInt(2)])).toBe(
+				"[object Object] 2"
 			);
 		});
 

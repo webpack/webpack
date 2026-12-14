@@ -25,7 +25,6 @@ const config = {
 		"<rootDir>/test/*.basictest.js",
 		"<rootDir>/test/*.longtest.js",
 		"<rootDir>/test/unitCases/**/*.unittest.js",
-		"<rootDir>/test/unitCases/**/*.nodetest.js",
 		"<rootDir>/test/specCases/*.spectest.js"
 	],
 	watchPathIgnorePatterns: [
@@ -106,7 +105,10 @@ const autoParts = () => {
 	if (limit > 0 && limit < memory) memory = limit;
 	const count = Math.max(1, Math.min(cores, Math.floor(memory / PART_MEMORY)));
 	process.stderr.write(
-		`--parts=auto: ${count} parts for ${cores} cores and ${(memory / 1024 ** 3).toFixed(1)} GiB\n`
+		`--parts=auto: ${count} parts for ${cores} cores and ${(
+			memory /
+			1024 ** 3
+		).toFixed(1)} GiB\n`
 	);
 	return count;
 };
