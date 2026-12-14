@@ -41622,6 +41622,16 @@ declare namespace exports {
 		externalReexport: string;
 
 		/**
+		 * what the export definitions left out on demand ask for, held apart only while their module generates
+		 */
+		exportsRuntimeRequirements: Set<string>;
+
+		/**
+		 * whether a javascript module's code without the export definitions left out on demand calls a `__webpack_require__.` helper
+		 */
+		bodyRuntimeHelpers: boolean;
+
+		/**
 		 * export definitions left out of a javascript module's source on demand (see `KnownMeta.onDemandExports`), to be placed before its body where it is wrapped
 		 */
 		exportsSource: string;
