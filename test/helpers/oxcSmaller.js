@@ -13,7 +13,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: ecmascript/is_literal_value.rs:test_object_expression:d354a195",
 			"oxc minifier: ecmascript/value_type.rs:logical_tests:a75ae814",
-			"oxc minifier: peephole/compression_pass.rs:redeclarations_with_synthetic_spans:d7caf3c1",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:91bc3c40",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:b7f227f5",
 			"oxc minifier: peephole/inline.rs:inline_constant_iife_arguments:dfbac248",
@@ -25,8 +24,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:b7551dcf",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_template_literal_drop_walks_removed_element_refs:939506c1",
 			"oxc minifier: peephole/statement_fusion.rs:fuse_into_label:0b9d916c",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding_after_removed_var:3f7efff2",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding_after_removed_var:d7caf3c1",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:27442282",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:8e3f76ac",
 			"swc exec: issue_11517_continue",

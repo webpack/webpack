@@ -5783,3 +5783,34 @@ describe("one-pass returned omitted parameter types", () => {
 		}
 	);
 });
+
+describe("one-pass dead catch redeclarations", () => {
+	it("should discard unused catch redeclarations in dead branches", () => {
+		const source = fixture("javascript", "one-pass-dead-catch-redeclarations");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		expect(code).not.toContain("if(0)");
+		expect(runProgram(source)).toBe("nested caught\nbare undefined");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should preserve function bindings and live catch values", () => {
+		const source = fixture("javascript", "minify-dead-catch-hoist-bindings");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const expected = runProgram(source);
+		let code = source;
+		for (let i = 0; i < 3; i++) {
+			const next = minifyOnePass(code, options).code;
+			expect(runProgram(next)).toBe(expected);
+			expect(
+				minifyOnePass(code, { ...options, source: "input.js", content: code })
+					.code
+			).toBe(next);
+			code = next;
+		}
+	});
+});
