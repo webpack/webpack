@@ -22282,6 +22282,15 @@ declare interface KeptTree {
 	 */
 	release: () => void;
 }
+
+/**
+ * What a property, a method and a field share: the key `parsePropertyName`
+ * reads into them, and whether it was computed.
+ */
+declare abstract class KeyedLocNode extends LazyLocNode {
+	computed: boolean;
+	key: null | number | any;
+}
 declare interface KnownContext {
 	/**
 	 * environments
@@ -32998,6 +33007,21 @@ declare interface ProgressPluginOptionsProgressBarBranch3Object {
 }
 
 /**
+ * Pre-shaped `PropertyDefinition` - `kind`-less, matching acorn's key set, so
+ * it cannot share `MethodDefinitionNode`'s shape: `value` lands in
+ * `parseClassField`, `finishNode` sets `type` and `end`.
+ */
+declare abstract class PropertyDefinitionNode extends KeyedLocNode {
+	static: boolean;
+	value: any;
+
+	/**
+	 * Clears the record for the next field read at its depth.
+	 */
+	reset(start: number): void;
+}
+
+/**
  * `mangle.properties` options, as `propertyNames` defaults them.
  */
 declare interface PropertyMangleOptions {
@@ -42374,12 +42398,12 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	parseClassElement(constructorAllowsSuper: boolean): any;
 	parseClassElementName(element?: any): void;
 	parseClassMethod(
-		method: any,
+		method: MethodDefinitionNode,
 		isGenerator: boolean,
 		isAsync: boolean,
 		allowsDirectSuper: boolean
-	): any;
-	parseClassField(field?: any): any;
+	): void;
+	parseClassField(field: PropertyDefinitionNode): void;
 	parseClassStaticBlock(start: number): any;
 	parseClassId(node?: any, isStatement?: string | boolean): void;
 	parseClassSuper(node?: any): void;
