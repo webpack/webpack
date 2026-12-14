@@ -1,6 +1,24 @@
 "use strict";
 
-const { getSourceMappingURL } = require("../../lib/module/extractSourceMap");
+const path = require("path");
+const { pathToFileURL } = require("url");
+const extractSourceMap = require("../../lib/module/extractSourceMap");
+const { getSourceMappingURL } = extractSourceMap;
+
+it("should decode percent signs in a file source map URL once", async () => {
+	const file = path.join(__dirname, "bundle%50.js");
+	const map = `${file}.map`;
+	const source = `console.log("mapped");\n//# sourceMappingURL=${pathToFileURL(
+		map
+	)}`;
+	const read = jest.fn(async () =>
+		JSON.stringify({ version: 3, sources: [], names: [], mappings: "" })
+	);
+	const result = await extractSourceMap(source, file, read);
+	expect(read).toHaveBeenCalledTimes(1);
+	expect(read).toHaveBeenCalledWith(map);
+	expect(result.sourceMap).toBeDefined();
+});
 
 describe("getSourceMappingURL", () => {
 	const cases = [
