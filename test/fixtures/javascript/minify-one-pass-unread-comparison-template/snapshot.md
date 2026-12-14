@@ -122,7 +122,7 @@ var log=[];function g(value){log.push(value);return value}var a=1;a==`x${g(2)}`;
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function g(value){return log.push(value),value}var a=1;`${g(2)}`,`${g(3)}`,`${g(4)}${g(5)}`,`${g(6)}`,g(7),g(8),g(9),console.log(log.join());
+var log=[];function g(value){return log.push(value),value}var a=1;a==`x${g(2)}`,`${g(3)}`,`${g(4)}${g(5)}`,a==`x${g(6)}`,g(7),g(8),g(9),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -51,7 +51,7 @@ t(function(undefined,x){undefined==x;null==x;void 0==x});
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-t(function(n,d){});
+t(function(n,d){n==d});
 ```
 
 ## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":{}}: code

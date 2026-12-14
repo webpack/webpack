@@ -74,13 +74,13 @@ var log=[];function a(){log.push("a");return 1}1,function(){log.push("iife")}()=
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function a(){return log.push("a"),1}log.push("iife"),a(),console.log(log.join());
+var log=[];function a(){return log.push("a"),1}1,function(){log.push("iife")}()==a(),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function a(){return log.push("a"),1}log.push("iife"),a(),console.log(log.join());
+var log=[];function a(){return log.push("a"),1}1,function(){log.push("iife")}()==a(),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -581,8 +581,12 @@ const SWC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"swc takes a relation of unknown operands, and a class's static computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
-		["swc minifier: fixture/pr/11814_class_effect_order/input.js"]
+		"swc takes a comparison of unknown operands, and a class's computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
+		[
+			"swc minifier: fixture/pr/11814_class_effect_order/input.js",
+			"terser compress: class-properties/class_expression_properties_side_effects",
+			"terser compress: reduce_vars/side_effects_assign"
+		]
 	]
 ];
 
