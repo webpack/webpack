@@ -6116,9 +6116,10 @@ const compile = async (
 				 * @param {Operand} given its left operand
 				 * @param {Operand} other its right operand
 				 * @param {number} node where it is written
+				 * @param {boolean=} append whether `+` of strings gives up the left's reference, as `+=` does
 				 * @returns {Lowered} its code and type
 				 */
-				const lowerBinary = (operator, given, other, node) => {
+				const lowerBinary = (operator, given, other, node, append) => {
 					// `number | "latest"` in arithmetic or an order is its number.
 					const numeric = operator !== "===" && operator !== "!==";
 					const left = numeric
@@ -6142,7 +6143,10 @@ const compile = async (
 						const b = right.emit(type);
 						if (operator === "+") {
 							return {
-								expression: stringCall("stringConcat", [a, b]),
+								expression: stringCall(
+									append === true ? "stringAppend" : "stringConcat",
+									[a, b]
+								),
 								type,
 								fresh: true
 							};
@@ -7085,6 +7089,7 @@ const compile = async (
 					}
 					const where = addLocal(binaryen.i32);
 					const value = addLocal(binaryen.i32);
+					const appends = site.textOf(Part.operator, node) === "+=";
 					return {
 						expression: module.block(
 							null,
@@ -7092,7 +7097,7 @@ const compile = async (
 								module.local.set(where, address),
 								module.local.set(
 									value,
-									site.textOf(Part.operator, node) === "+="
+									appends
 										? lowerBinary(
 												"+",
 												{
@@ -7111,14 +7116,22 @@ const compile = async (
 														)
 												},
 												operandOf(right),
-												node
+												node,
+												type === "string"
 											).expression
 										: ownedItem(right, type)
 								),
-								releaseValue(
-									type,
-									module.i32.load(0, 4, module.local.get(where, binaryen.i32))
-								),
+								// `stringAppend` gave the old string's reference up already.
+								appends && type === "string"
+									? module.nop()
+									: releaseValue(
+											type,
+											module.i32.load(
+												0,
+												4,
+												module.local.get(where, binaryen.i32)
+											)
+										),
 								module.i32.store(
 									0,
 									4,
@@ -7609,7 +7622,8 @@ const compile = async (
 									emit: () => readBinding(written, wasm)
 								},
 								operandOf(right),
-								node
+								node,
+								type === "string"
 							).expression;
 						} else {
 							throw notSupported(node);
@@ -7619,7 +7633,10 @@ const compile = async (
 								null,
 								[
 									module.local.set(next, value),
-									releaseValue(type, readBinding(written, wasm)),
+									// `stringAppend` gave the old string's reference up already.
+									operator === "+=" && type === "string"
+										? module.nop()
+										: releaseValue(type, readBinding(written, wasm)),
 									writeBinding(written, module.local.get(next, wasm)),
 									module.local.get(next, wasm)
 								],
@@ -14617,7 +14634,7 @@ const compile = async (
 
 				/**
 				 * @param {LiftedClosure} lifted a closure
-				 * @param {ExpressionRef} frame its frame
+				 * @param {number} frame the local holding its frame
 				 * @param {ExpressionRef[]} values its arguments
 				 * @returns {ExpressionRef} the call, given a method's `this` from the frame
 				 */
@@ -14625,8 +14642,15 @@ const compile = async (
 					module.call(
 						prefix + lifted.name,
 						[
-							...(thisType === null ? [] : [thisFrom(frame, lifted.level)]),
-							frame,
+							...(thisType === null
+								? []
+								: [
+										thisFrom(
+											module.local.get(frame, binaryen.i32),
+											lifted.level
+										)
+									]),
+							module.local.get(frame, binaryen.i32),
 							...values
 						],
 						wasmType(/** @type {string} */ (lifted.signature.returns), binaryen)
@@ -14655,7 +14679,7 @@ const compile = async (
 						[],
 						callFromFrame(
 							lifted,
-							module.local.get(0, binaryen.i32),
+							0,
 							types.map((type, i) => module.local.get(i + 1, type))
 						)
 					);
@@ -14747,13 +14771,13 @@ const compile = async (
 							result,
 							lifted === null
 								? module.call(prefix + functionName, parts, binaryen.i32)
-								: callFromFrame(
-										lifted,
-										module.local.get(0, binaryen.i32),
-										parts
-									)
+								: callFromFrame(lifted, 0, parts)
 						),
-						...parts.map((part) => stringCall("stringRelease", [part])),
+						...parts.map((_part, i) =>
+							stringCall("stringRelease", [
+								module.local.get(3 + i, binaryen.i32)
+							])
+						),
 						module.local.get(result, binaryen.i32)
 					);
 					module.addFunction(
@@ -15579,15 +15603,13 @@ const compile = async (
 							type: "bool"
 						};
 					}
-					const id = module.i32.load(
-						0,
-						4,
-						module.local.get(instance, binaryen.i32)
-					);
+					// A node of its own per test: Binaryen's passes rewrite nodes in place.
+					const id = () =>
+						module.i32.load(0, 4, module.local.get(instance, binaryen.i32));
 					const matched = familyOf(tested)
 						.map((member) =>
 							module.i32.eq(
-								id,
+								id(),
 								module.i32.const(/** @type {number} */ (classIds.get(member)))
 							)
 						)
@@ -16712,7 +16734,7 @@ const compile = async (
 				const framed = frameIndex !== -1 && frameSize > 0;
 				if (framed) {
 					usesHeap = true;
-					const pointer = module.local.get(frameIndex, binaryen.i32);
+					const pointer = () => module.local.get(frameIndex, binaryen.i32);
 					blocks[0].code.unshift(
 						module.local.set(
 							frameIndex,
@@ -16722,7 +16744,7 @@ const compile = async (
 								binaryen.i32
 							)
 						),
-						module.if(module.i32.eqz(pointer), module.unreachable()),
+						module.if(module.i32.eqz(pointer()), module.unreachable()),
 						...(level === 0
 							? tree.thisOffset === -1
 								? []
@@ -16730,7 +16752,7 @@ const compile = async (
 										module.i32.store(
 											tree.thisOffset,
 											4,
-											pointer,
+											pointer(),
 											module.local.get(0, binaryen.i32)
 										)
 									]
@@ -16738,7 +16760,7 @@ const compile = async (
 									module.i32.store(
 										0,
 										4,
-										pointer,
+										pointer(),
 										module.local.get(parentIndex, binaryen.i32)
 									)
 								])
