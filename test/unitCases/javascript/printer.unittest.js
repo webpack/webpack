@@ -5814,3 +5814,40 @@ describe("one-pass dead catch redeclarations", () => {
 		}
 	});
 });
+
+describe("one-pass discarded collapsed literals", () => {
+	it("should discount the reads of a pure literal that disappears", () => {
+		const source = fixture(
+			"javascript",
+			"one-pass-discarded-collapsed-literals"
+		);
+		const options = { compress: {}, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		expect(code).not.toContain("metric");
+		expect(runProgram(source)).toBe("1\n2");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should preserve extracted effects and reads of escaping values", () => {
+		const source = fixture("javascript", "minify-collapsed-literal-effects");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const expected = runProgram(source);
+		expect(expected).toContain("retained keep");
+		expect(expected).toContain("saved keep");
+		expect(expected).not.toContain("Error");
+		let code = source;
+		for (let index = 0; index < 3; index++) {
+			const next = minifyOnePass(code, options).code;
+			expect(runProgram(next)).toBe(expected);
+			expect(
+				minifyOnePass(code, { ...options, source: "input.js", content: code })
+					.code
+			).toBe(next);
+			code = next;
+		}
+	});
+});
