@@ -645,6 +645,7 @@ const ABSENT_INTEGER = BigInt(4294967296);
 const ABSENT_FLOAT_BITS = BigInt("0x7ff4000000000001");
 // A boxed value's string and record: a pointer in a NaN of its own, as an
 // engine boxes a JavaScript value; its number is the double itself.
+const BOXED_BOOL = 0x7ff3;
 const BOXED_STRING = 0x7ff6;
 const BOXED_POINTER = 0x7ff7;
 
@@ -2295,7 +2296,13 @@ const compile = async (
 						module.return()
 					)
 				];
-				if (isOwned(element) || isText(element)) {
+				const boxed = boxedOf(optionalBase(element) || element) !== null;
+				if (isOwned(element) || isText(element) || boxed) {
+					const slot = module.call(
+						`${ARRAYS_PREFIX}arraySlot`,
+						[array(), index()],
+						binaryen.i32
+					);
 					code.push(
 						module.block("done", [
 							module.loop(
@@ -2312,18 +2319,13 @@ const compile = async (
 											)
 										)
 									),
-									releaseValue(
-										element,
-										module.i32.load(
-											0,
-											4,
-											module.call(
-												`${ARRAYS_PREFIX}arraySlot`,
-												[array(), index()],
-												binaryen.i32
+									boxed
+										? module.call(
+												boxedGlue(element),
+												[module.f64.load(0, 8, slot)],
+												binaryen.none
 											)
-										)
-									),
+										: releaseValue(element, module.i32.load(0, 4, slot)),
 									module.local.set(
 										1,
 										module.i32.add(index(), module.i32.const(1))
@@ -2689,6 +2691,30 @@ const compile = async (
 					case NodeType.MemberExpression: {
 						// `NodeType.AtRule`, a member of an enum.
 						const object = site.field(0, Field.object, node);
+						// `Object.keys(Field).length`: how many members it has.
+						const callee =
+							site.type(object) === NodeType.CallExpression &&
+							site.fieldCount(Field.arguments, object) === 1
+								? site.field(0, Field.callee, object)
+								: 0;
+						const argument =
+							callee !== 0 &&
+							site.type(callee) === NodeType.MemberExpression &&
+							site.name(site.field(0, Field.object, callee)) === "Object" &&
+							site.name(site.field(0, Field.property, callee)) === "keys"
+								? site.field(0, Field.arguments, object)
+								: 0;
+						if (
+							argument !== 0 &&
+							site.type(argument) === NodeType.Identifier &&
+							site.name(site.field(0, Field.property, node)) === "length"
+						) {
+							const prefix = `${site.name(argument)}.`;
+							const count = [...globalValues.keys()].filter((key) =>
+								key.startsWith(prefix)
+							).length;
+							return count === 0 ? null : count;
+						}
 						if (
 							site.flag(Flag.computed, node) ||
 							site.type(object) !== NodeType.Identifier
@@ -2844,6 +2870,29 @@ const compile = async (
 							true,
 							module.i32.const(0)
 						);
+						continue;
+					}
+					// `const TreeType = /** @type {T} */ (NodeType)`: an enum by another
+					// name, its members the same constants.
+					let aliased = init;
+					while (site.type(aliased) === NodeType.ParenthesizedExpression) {
+						aliased = site.field(0, Field.expression, aliased);
+					}
+					if (
+						site.type(aliased) === NodeType.Identifier &&
+						enums.has(site.name(aliased))
+					) {
+						const named = site.name(aliased);
+						const alias = site.name(id);
+						enums.add(alias);
+						for (const [member, memberType] of globals) {
+							if (!member.startsWith(`${named}.`)) continue;
+							const here = alias + member.slice(named.length);
+							globals.set(here, memberType);
+							foreignGlobals.set(here, globalName(member));
+							const value = globalValues.get(member);
+							if (value !== undefined) globalValues.set(here, value);
+						}
 						continue;
 					}
 					const text =
@@ -3730,14 +3779,19 @@ const compile = async (
 					}
 				}
 				/**
-				 * @param {number} node a returned value
+				 * @param {number} given a returned value
 				 * @param {Set<string>} aliases the function's names for statics
 				 * @param {Set<string>} shadowed the function's other names
 				 * @param {string} name the function's name, `Class.method` for a method
 				 * @param {Map<string, number>} bound each `const x = f()` it declares, with its call
 				 * @returns {boolean} whether it is a static, a static's field, or what a function found returns
 				 */
-				const isStaticField = (node, aliases, shadowed, name, bound) => {
+				const isStaticField = (given, aliases, shadowed, name, bound) => {
+					// What a cast returns, `return /** @type {T[]} */ (x)`: `x`.
+					let node = given;
+					while (site.type(node) === NodeType.ParenthesizedExpression) {
+						node = site.field(0, Field.expression, node);
+					}
 					const dot = name.indexOf(".");
 					// `null` is Rust's `None` of an `Option<&'static mut T>`.
 					if (
@@ -3745,6 +3799,14 @@ const compile = async (
 						site.value(node) === null
 					) {
 						return true;
+					}
+					// `return (S = value)`: the static, given its value first.
+					if (
+						site.type(node) === NodeType.AssignmentExpression &&
+						site.textOf(Part.operator, node) === "=" &&
+						site.type(site.field(0, Field.left, node)) === NodeType.Identifier
+					) {
+						node = site.field(0, Field.left, node);
 					}
 					// The static itself, `return S`, owned by the module.
 					if (site.type(node) === NodeType.Identifier) {
@@ -3793,6 +3855,17 @@ const compile = async (
 					// an item of one, `this.stack[i]`, as an item is lent as a field is.
 					if (site.type(root) === NodeType.ThisExpression) {
 						return dot > 0 && ownedReturners.has(name);
+					}
+					// `stack[i]` of `const stack = this.stack`: lent as the field is.
+					const via =
+						site.type(root) === NodeType.Identifier
+							? bound.get(site.name(root))
+							: undefined;
+					if (
+						via !== undefined &&
+						site.type(via) === NodeType.MemberExpression
+					) {
+						return isStaticField(via, aliases, shadowed, name, bound);
 					}
 					if (site.flag(Flag.computed, node)) return false;
 					return (
@@ -4293,6 +4366,21 @@ const compile = async (
 				const lookupLocal = (name) => scopes.some((scope) => scope.has(name));
 
 				/**
+				 * @param {number} node an expression, perhaps a cast, `(NodeType)`
+				 * @returns {string | null} the module-level enum it names, no local hiding it
+				 */
+				const enumNamed = (node) => {
+					while (site.type(node) === NodeType.ParenthesizedExpression) {
+						node = site.field(0, Field.expression, node);
+					}
+					return site.type(node) === NodeType.Identifier &&
+						!lookupLocal(site.name(node)) &&
+						enums.has(site.name(node))
+						? site.name(node)
+						: null;
+				};
+
+				/**
 				 * @param {number} node an identifier written to
 				 * @returns {Binding} its local
 				 */
@@ -4486,6 +4574,18 @@ const compile = async (
 				 */
 				const convert = (expression, from, to, node) => {
 					if (from === to) return expression;
+					// An array of `T` as one of `T | null`, held alike: the same array.
+					const fromItem = listElement(unwrapped(from) || from);
+					const toItem = listElement(unwrapped(to) || to);
+					if (
+						fromItem !== null &&
+						toItem !== null &&
+						(optionalBase(toItem) === fromItem ||
+							optionalBase(fromItem) === toItem) &&
+						wasmType(fromItem, binaryen) === wasmType(toItem, binaryen)
+					) {
+						return expression;
+					}
 					// One form of a record family to another: one layout.
 					const fromRecord = unwrapped(from) || from;
 					const toRecord = unwrapped(to) || to;
@@ -4561,6 +4661,12 @@ const compile = async (
 					}
 					if (boxedTo !== null && optionalBase(from) === "f64") {
 						return expression;
+					}
+					if (boxedTo !== null && boxedTo.bool && from === "bool") {
+						return boxPointer(expression, BOXED_BOOL);
+					}
+					if (boxedFrom !== null && boxedFrom.bool && to === "bool") {
+						return module.i32.wrap(module.i64.reinterpret(expression));
 					}
 					if (
 						boxedTo !== null &&
@@ -4673,7 +4779,7 @@ const compile = async (
 
 				/**
 				 * @param {ExpressionRef} pointer a string's or record's address
-				 * @param {number} tag `BOXED_STRING` or `BOXED_POINTER`
+				 * @param {number} tag `BOXED_STRING`, `BOXED_POINTER` or `BOXED_BOOL`
 				 * @returns {ExpressionRef} it boxed: a NaN whose payload is the address
 				 */
 				const boxPointer = (pointer, tag) =>
@@ -4791,6 +4897,33 @@ const compile = async (
 				 */
 				const truthOfValue = (read, type) => {
 					if (type === "bool") return read();
+					if (boxedOf(type) !== null) {
+						const tag = () =>
+							module.i64.shr_u(
+								module.i64.reinterpret(read()),
+								module.i64.const(BigInt(48))
+							);
+						const tagIs = (/** @type {number} */ wanted) =>
+							module.i64.eq(tag(), module.i64.const(BigInt(wanted)));
+						return module.if(
+							tagIs(BOXED_STRING),
+							module.i32.ne(
+								stringCall("stringLength", [
+									module.i32.wrap(module.i64.reinterpret(read()))
+								]),
+								module.i32.const(0)
+							),
+							module.if(
+								tagIs(BOXED_POINTER),
+								module.i32.const(1),
+								module.if(
+									tagIs(BOXED_BOOL),
+									module.i32.wrap(module.i64.reinterpret(read())),
+									truthOfValue(read, "f64")
+								)
+							)
+						);
+					}
 					if (SMALL_INTEGER_BITS.has(type)) {
 						return module.i32.ne(read(), module.i32.const(0));
 					}
@@ -5166,19 +5299,24 @@ const compile = async (
 											? boxedIs(get(), BOXED_STRING)
 											: wanted === "object"
 												? boxedIs(get(), BOXED_POINTER)
-												: wanted === "undefined"
-													? absent
-													: wanted === "number"
-														? module.i32.eqz(
-																module.i32.or(
+												: wanted === "boolean"
+													? boxedIs(get(), BOXED_BOOL)
+													: wanted === "undefined"
+														? absent
+														: wanted === "number"
+															? module.i32.eqz(
 																	module.i32.or(
-																		boxedIs(get(), BOXED_STRING),
-																		boxedIs(get(), BOXED_POINTER)
-																	),
-																	absent
+																		module.i32.or(
+																			boxedIs(get(), BOXED_STRING),
+																			boxedIs(get(), BOXED_POINTER)
+																		),
+																		module.i32.or(
+																			boxedIs(get(), BOXED_BOOL),
+																			absent
+																		)
+																	)
 																)
-															)
-														: module.i32.const(0);
+															: module.i32.const(0);
 									const same = module.block(
 										null,
 										[
@@ -5270,10 +5408,17 @@ const compile = async (
 												],
 												binaryen.i32
 											)
-										: module.f64.eq(
-												valueAs(box, boxType),
-												valueAs(held, "f64")
-											);
+										: heldType === "bool"
+											? module.i64.eq(
+													module.i64.reinterpret(valueAs(box, boxType)),
+													module.i64.reinterpret(
+														boxPointer(valueAs(held, "bool"), BOXED_BOOL)
+													)
+												)
+											: module.f64.eq(
+													valueAs(box, boxType),
+													valueAs(held, "f64")
+												);
 								return {
 									expression: operator === "===" ? same : module.i32.eqz(same),
 									type: "bool"
@@ -5628,6 +5773,13 @@ const compile = async (
 						return lowerFunctionValue(node, type);
 					}
 					const lowered = lower(node, type);
+					// A cast number that may be absent: its double as it is, a NaN where absent.
+					if (
+						facts.rawCasts.has(rangeKey(site, node)) &&
+						optionalBase(lowered.type) === "f64"
+					) {
+						return convert(lowered.expression, "f64", type, node);
+					}
 					// A new string only read here is released when its statement ends.
 					if (lowered.fresh) {
 						const temporary = addLocal(binaryen.i32);
@@ -6197,9 +6349,10 @@ const compile = async (
 
 				/**
 				 * @param {number} node `array[index]` or `instance.field`
+				 * @param {boolean=} writes whether it is written, where an array's length appends
 				 * @returns {{ address: ExpressionRef, element: string }} where the value is, and its type
 				 */
-				const placeOf = (node) => {
+				const placeOf = (node, writes = false) => {
 					const object = site.field(0, Field.object, node);
 					const written = typeAt(object);
 					const base = optionalBase(written);
@@ -6227,8 +6380,9 @@ const compile = async (
 					if (listed !== null && site.flag(Flag.computed, node)) {
 						usesLists = true;
 						return {
+							// A write at the length appends, as JavaScript's does.
 							address: module.call(
-								`${ARRAYS_PREFIX}arraySlot`,
+								`${ARRAYS_PREFIX}${writes ? "arraySlotForWrite" : "arraySlot"}`,
 								[holder(), valueAs(site.field(0, Field.property, node), "i32")],
 								binaryen.i32
 							),
@@ -6439,26 +6593,23 @@ const compile = async (
 					// `NodeType[name]`: each member's name compared in turn, `undefined`
 					// where none is it, as a Rust `match` on the name.
 					const key = site.field(0, Field.property, node);
-					if (
-						site.flag(Flag.computed, node) &&
-						site.type(owner) === NodeType.Identifier &&
-						!lookupLocal(site.name(owner)) &&
-						enums.has(site.name(owner)) &&
-						typeAt(key) === "string"
-					) {
+					const enumName = site.flag(Flag.computed, node)
+						? enumNamed(owner)
+						: null;
+					if (enumName !== null && typeAt(key) === "string") {
 						const type = typeAt(node);
 						const base = /** @type {string} */ (optionalBase(type));
 						const name = addLocal(binaryen.i32);
 						let result = absentValue(type);
 						const members = [...globalValues].filter(([member]) =>
-							member.startsWith(`${site.name(owner)}.`)
+							member.startsWith(`${enumName}.`)
 						);
 						for (const [member, value] of members.reverse()) {
 							result = module.if(
 								stringCall("stringEquals", [
 									module.local.get(name, binaryen.i32),
 									module.i32.const(
-										literalAddress(member.slice(site.name(owner).length + 1))
+										literalAddress(member.slice(enumName.length + 1))
 									)
 								]),
 								convert(constant(base, value), base, type, node),
@@ -6731,7 +6882,7 @@ const compile = async (
 				 */
 				const lowerElementWrite = (target, compute, returnsOld) => {
 					checkWritable(target);
-					const { address, element } = placeOf(target);
+					const { address, element } = placeOf(target, true);
 					const wasm = wasmType(element, binaryen);
 					const where = addLocal(binaryen.i32);
 					const old = addLocal(wasm);
@@ -6788,7 +6939,7 @@ const compile = async (
 				const lowerOwnedFieldWrite = (target, right, node) => {
 					checkWritable(target);
 					const type = typeAt(target);
-					const { address } = placeOf(target);
+					const { address } = placeOf(target, true);
 					const holder = typeAt(site.field(0, Field.object, target));
 					const field = site.name(site.field(0, Field.property, target));
 					// An `@unsafe` field takes the pointer as it is: nothing moves, nothing is let go.
@@ -8797,6 +8948,49 @@ const compile = async (
 							fresh: true
 						};
 					}
+					// `Object.keys(Enum)`: a new array of its members' names.
+					const keyed =
+						owner === "Object" && property === "keys" && count === 1
+							? enumNamed(args[0])
+							: null;
+					if (keyed !== null) {
+						const array = addLocal(binaryen.i32);
+						const get = () => module.local.get(array, binaryen.i32);
+						usesLists = true;
+						return {
+							expression: module.block(
+								null,
+								[
+									module.local.set(
+										array,
+										module.call(
+											`${ARRAYS_PREFIX}arrayNew`,
+											[module.i32.const(slotOf("string"))],
+											binaryen.i32
+										)
+									),
+									...[...globalValues.keys()]
+										.filter((member) => member.startsWith(`${keyed}.`))
+										.map((member) =>
+											storeAt(
+												"string",
+												module.call(
+													`${ARRAYS_PREFIX}arrayPush`,
+													[get()],
+													binaryen.i32
+												),
+												module.i32.const(
+													literalAddress(member.slice(keyed.length + 1))
+												)
+											)
+										),
+									get()
+								],
+								binaryen.i32
+							),
+							type: "Array<string>"
+						};
+					}
 					// `Object.keys(table)`: a new array of a dictionary's keys.
 					if (owner === "Object" && property === "keys" && count === 1) {
 						const type = typeAt(node);
@@ -9327,11 +9521,17 @@ const compile = async (
 				const lowerTake = (statement, next) => {
 					/**
 					 * @param {number} node an expression
-					 * @returns {boolean} whether it is `[]`
+					 * @returns {boolean} whether it is `[]`, `new Map()` or `new Set()`
 					 */
 					const isEmptyArray = (node) =>
-						site.type(node) === NodeType.ArrayExpression &&
-						site.fieldCount(Field.elements, node) === 0;
+						(site.type(node) === NodeType.ArrayExpression &&
+							site.fieldCount(Field.elements, node) === 0) ||
+						(site.type(node) === NodeType.NewExpression &&
+							site.fieldCount(Field.arguments, node) === 0 &&
+							site.type(site.field(0, Field.callee, node)) ===
+								NodeType.Identifier &&
+							(site.name(site.field(0, Field.callee, node)) === "Map" ||
+								site.name(site.field(0, Field.callee, node)) === "Set"));
 					if (
 						site.type(statement) !== NodeType.VariableDeclaration ||
 						site.fieldCount(Field.declarations, statement) !== 1 ||
@@ -9376,11 +9576,14 @@ const compile = async (
 						module.local.set(local, module.i32.load(0, 4, get(where))),
 						...(isEmptyArray(right)
 							? [module.i32.store(0, 4, get(where), ownedValue(right, type))]
-							: [
-									// A cast past `null`, as `unwrap`: an absent one stops the program.
-									module.if(module.i32.eqz(get(local)), module.unreachable()),
-									module.i32.store(0, 4, get(where), module.i32.const(0))
-								])
+							: optionalBase(type) !== null
+								? // Rust's `take()`: an `Option` left `None`, what it held moved out.
+									[module.i32.store(0, 4, get(where), module.i32.const(0))]
+								: [
+										// A cast past `null`, as `unwrap`: an absent one stops the program.
+										module.if(module.i32.eqz(get(local)), module.unreachable()),
+										module.i32.store(0, 4, get(where), module.i32.const(0))
+									])
 					);
 					declare(scopes[scopes.length - 1], site.name(id), {
 						index: local,
@@ -11230,6 +11433,26 @@ const compile = async (
 				 */
 				const staticValue = (node, type) => {
 					if (isStaticCall(node)) return lowerCall(node).expression;
+					// `(S = value)`: the static given its value, then lent.
+					let bare = node;
+					while (site.type(bare) === NodeType.ParenthesizedExpression) {
+						bare = site.field(0, Field.expression, bare);
+					}
+					if (site.type(bare) === NodeType.AssignmentExpression) {
+						return module.block(
+							null,
+							[
+								lower(bare, "void").expression,
+								lendValue(
+									site.field(0, Field.left, bare),
+									type,
+									"borrowMut",
+									[]
+								)
+							],
+							binaryen.i32
+						);
+					}
 					let root = node;
 					while (site.type(root) === NodeType.MemberExpression) {
 						root = site.field(0, Field.object, root);
@@ -11394,9 +11617,19 @@ const compile = async (
 								)
 							: module.i32.load(0, 4, get(array));
 					if (typed === undefined) usesLists = true;
+					// `new Int8Array(n).fill(-1)`: the new array, filled, is the value.
+					const fresh =
+						typed !== undefined &&
+						property === "fill" &&
+						site.type(object) === NodeType.NewExpression;
 					/** @type {ExpressionRef[]} */
 					const code = [
-						module.local.set(array, lendValue(object, type, "borrowMut", []))
+						module.local.set(
+							array,
+							fresh
+								? ownedValue(object, type)
+								: lendValue(object, type, "borrowMut", [])
+						)
 					];
 					if (property === "set") {
 						const source = addLocal(binaryen.i32);
@@ -11486,6 +11719,13 @@ const compile = async (
 							)
 						)
 					);
+					if (fresh) {
+						code.push(get(array));
+						return {
+							expression: module.block(null, code, binaryen.i32),
+							type
+						};
+					}
 					return { expression: module.block(null, code), type: "void" };
 				};
 
@@ -12365,6 +12605,53 @@ const compile = async (
 							ownedValue(site.field(0, Field.alternate, node), type)
 						);
 					}
+					// A module's constant record where one is owned, `push(LOOP_LABEL)`:
+					// a copy, as Rust's `LOOP_LABEL.clone()`.
+					if (
+						site.type(node) === NodeType.Identifier &&
+						!lookupLocal(site.name(node)) &&
+						globals.has(site.name(node)) &&
+						!mutableStatics.has(site.name(node)) &&
+						type.startsWith("record#") &&
+						layouts.has(type)
+					) {
+						const { size, fields } =
+							/** @type {{ size: number, fields: Map<string, { offset: number, type: string | null }> }} */ (
+								layouts.get(type)
+							);
+						const held = addLocal(binaryen.i32);
+						const made = addLocal(binaryen.i32);
+						return module.block(
+							null,
+							[
+								module.local.set(
+									held,
+									module.global.get(globalName(site.name(node)), binaryen.i32)
+								),
+								module.local.set(
+									made,
+									module.call(
+										`${HEAP_PREFIX}allocate`,
+										[module.i32.const(size)],
+										binaryen.i32
+									)
+								),
+								...[...fields.values()]
+									.filter((field) => field.type !== null)
+									.map((field) =>
+										copiedField(
+											/** @type {string} */ (field.type),
+											held,
+											field.offset,
+											module.local.get(made, binaryen.i32),
+											node
+										)
+									),
+								module.local.get(made, binaryen.i32)
+							],
+							binaryen.i32
+						);
+					}
 					if (site.type(node) === NodeType.Identifier) {
 						return moveValue(node, []);
 					}
@@ -12794,7 +13081,7 @@ const compile = async (
 					if (
 						holding !== null &&
 						holding.mode === "own" &&
-						holding.type.startsWith("record#")
+						String(unwrapped(holding.type)).startsWith("record#")
 					) {
 						const { address } = placeOf(node);
 						const where = addLocal(binaryen.i32);
@@ -12818,10 +13105,40 @@ const compile = async (
 							binaryen.i32
 						);
 					}
-					const callee =
+					const written =
 						site.type(node) === NodeType.NewExpression
 							? site.field(0, Field.callee, node)
 							: 0;
+					// `new (array.constructor)(n)`: another typed array of its own type.
+					let callee = written;
+					while (
+						callee !== 0 &&
+						site.type(callee) === NodeType.ParenthesizedExpression
+					) {
+						callee = site.field(0, Field.expression, callee);
+					}
+					const sameKind =
+						callee !== 0 &&
+						site.type(callee) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, callee) &&
+						site.name(site.field(0, Field.property, callee)) === "constructor"
+							? unwrapped(typeAt(site.field(0, Field.object, callee)))
+							: null;
+					if (
+						sameKind !== null &&
+						sameKind === type &&
+						ARRAY_ELEMENTS.has(sameKind)
+					) {
+						usesArrayHelpers = true;
+						return module.call(
+							NEW_ARRAY,
+							[
+								valueAs(site.field(0, Field.arguments, node), "i32"),
+								module.i32.const(shiftOf(sameKind))
+							],
+							binaryen.i32
+						);
+					}
 					if (
 						callee === 0 ||
 						site.type(callee) !== NodeType.Identifier ||
@@ -13272,7 +13589,19 @@ const compile = async (
 						site.type(source) === NodeType.ArrayExpression ||
 						site.type(source) === NodeType.NewExpression ||
 						(site.type(source) === NodeType.CallExpression &&
-							tableReceiver(source) === source)
+							tableReceiver(source) === source) ||
+						// `c ? [] : text.split(" ")`: each side made for the loop.
+						(site.type(source) === NodeType.ConditionalExpression &&
+							[Field.consequent, Field.alternate].every((part) => {
+								const side = site.field(0, part, source);
+								return (
+									site.type(side) === NodeType.ArrayExpression ||
+									site.type(side) === NodeType.NewExpression ||
+									(site.type(side) === NodeType.CallExpression &&
+										tableReceiver(side) === side &&
+										!isStaticCall(side))
+								);
+							}))
 					) {
 						// One made for the loop is owned by it, released when it ends.
 						current.code.push(
@@ -13777,9 +14106,15 @@ const compile = async (
 				 * @param {string} functionName a top-level function
 				 * @param {Signature} passed its signature
 				 * @param {string[]=} ignored the types of parameters past its own it takes and drops
+				 * @param {string=} target the function it calls, a method's or its dispatcher's
 				 * @returns {string} a function calling it that takes a frame first, as a closure does
 				 */
-				const trampolineOf = (functionName, passed, ignored = []) => {
+				const trampolineOf = (
+					functionName,
+					passed,
+					ignored = [],
+					target = prefix + functionName
+				) => {
 					const trampoline = `${prefix}${functionName}~value${
 						ignored.length === 0 ? "" : `+${ignored.length}`
 					}`;
@@ -13804,7 +14139,7 @@ const compile = async (
 							result,
 							[],
 							module.call(
-								prefix + functionName,
+								target,
 								types.map((type, i) => module.local.get(i + 1, type)),
 								result
 							)
@@ -13866,6 +14201,46 @@ const compile = async (
 								module.i32.const(0)
 							);
 						}
+					}
+					// A method as a value, `this.readWord`: called with its instance first.
+					const receiver =
+						lifted === null &&
+						site.type(node) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, node)
+							? unwrapped(typeAt(site.field(0, Field.object, node)))
+							: null;
+					const method =
+						receiver === null || !layouts.has(receiver)
+							? null
+							: methodOf(
+									receiver,
+									site.name(site.field(0, Field.property, node))
+								);
+					if (receiver !== null && method !== null) {
+						const passed = {
+							.../** @type {Signature} */ (programMethods.get(method)),
+							thisType: receiver
+						};
+						lendsOnly(passed, node);
+						const taken =
+							wanted === undefined ? null : functionOf(unwrapped(wanted));
+						return packFunction(
+							tableIndexOf(
+								trampolineOf(
+									`${receiver}.${site.name(site.field(0, Field.property, node))}`,
+									passed,
+									taken === null
+										? []
+										: taken.parameters.slice(passed.parameters.length + 1),
+									methodTarget(
+										receiver,
+										site.name(site.field(0, Field.property, node)),
+										site.start(node)
+									)
+								)
+							),
+							module.i32.const(0)
+						);
 					}
 					if (lifted === null) {
 						throw new Refusal(
@@ -14880,7 +15255,11 @@ const compile = async (
 							type: "bool"
 						};
 					}
-					const type = written;
+					// One that may be absent: `undefined` is an instance of nothing.
+					const absentToo = optionalBase(written) !== null;
+					const type = absentToo
+						? /** @type {string} */ (unwrapped(written))
+						: written;
 					if (!programClasses.has(type) || !programClasses.has(tested)) {
 						throw new Refusal(
 							"`instanceof` tests an instance against a class of the program",
@@ -14888,14 +15267,19 @@ const compile = async (
 						);
 					}
 					const instance = addLocal(binaryen.i32);
-					const read = valueAs(left, type);
+					const read = valueAs(left, written);
 					if (!classIds.has(tested)) {
 						return {
 							expression: module.block(
 								null,
 								[
 									module.local.set(instance, read),
-									module.i32.const(extendsClass(type, tested) ? 1 : 0)
+									absentToo && extendsClass(type, tested)
+										? module.i32.ne(
+												module.local.get(instance, binaryen.i32),
+												module.i32.const(0)
+											)
+										: module.i32.const(extendsClass(type, tested) ? 1 : 0)
 								],
 								binaryen.i32
 							),
@@ -14907,21 +15291,26 @@ const compile = async (
 						4,
 						module.local.get(instance, binaryen.i32)
 					);
+					const matched = familyOf(tested)
+						.map((member) =>
+							module.i32.eq(
+								id,
+								module.i32.const(/** @type {number} */ (classIds.get(member)))
+							)
+						)
+						.reduce((either, next) => module.i32.or(either, next));
 					return {
 						expression: module.block(
 							null,
 							[
 								module.local.set(instance, read),
-								familyOf(tested)
-									.map((member) =>
-										module.i32.eq(
-											id,
-											module.i32.const(
-												/** @type {number} */ (classIds.get(member))
-											)
+								absentToo
+									? module.if(
+											module.local.get(instance, binaryen.i32),
+											matched,
+											module.i32.const(0)
 										)
-									)
-									.reduce((either, next) => module.i32.or(either, next))
+									: matched
 							],
 							binaryen.i32
 						),
@@ -15412,13 +15801,14 @@ const compile = async (
 								) {
 									const local = addLocal(binaryen.i32);
 									current.code.push(module.local.set(local, sharedCopy(init)));
+									// Written through as Rust's `RefCell` is, with no `mut` binding.
 									declare(scopes[scopes.length - 1], site.name(id), {
 										index: local,
 										type,
 										global: null,
 										owned: true,
 										mode: "own",
-										mutable: site.textOf(Part.kind, node) === "let",
+										mutable: true,
 										name: site.name(id),
 										start: site.start(id)
 									});
@@ -15700,8 +16090,14 @@ const compile = async (
 							const argument = site.field(0, Field.argument, node);
 							// The error is made before the strings it read are released.
 							const thrown = addLocal(binaryen.i32);
+							const thrownType = typeAt(argument);
 							current.code.push(
-								module.local.set(thrown, ownedValue(argument, typeAt(argument)))
+								module.local.set(
+									thrown,
+									optionalBase(thrownType) === null
+										? ownedValue(argument, thrownType)
+										: unwrapValue(ownedValue(argument, thrownType), thrownType)
+								)
 							);
 							flushTemps();
 							usesErrors = true;
