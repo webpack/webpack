@@ -3448,6 +3448,7 @@ type CodeGenerationResultData = Omit<
 	Map<
 		keyof exports.AllCodeGenerationSchemas,
 		| string
+		| boolean
 		| AssetInfo
 		| string[]
 		| Record<string, string>
@@ -41678,6 +41679,11 @@ declare namespace exports {
 		 * what each class or id name of a CSS module becomes, for an HTML page that names them
 		 */
 		cssLocals: Map<string, string>;
+
+		/**
+		 * whether a CSS module's generated CSS holds a public path placeholder, so rendering it reads the text only then
+		 */
+		cssPublicPathPlaceholders: boolean;
 
 		/**
 		 * the stand-in for marker text an HTML module spells itself, put back once its page resolves the markers
