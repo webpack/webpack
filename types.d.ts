@@ -3283,6 +3283,23 @@ declare abstract class ChunkTemplate {
 }
 
 /**
+ * Pre-shaped `ClassDeclaration`/`ClassExpression`: acorn fills class nodes
+ * through shared subroutines (`parseClassId`/`parseClassSuper`), so like
+ * `FunctionNode` the fields are declared up-front in acorn's write order -
+ * one hidden class for both node types, no transitions.
+ */
+declare abstract class ClassNode extends LazyLocNode {
+	id: any;
+	superClass: any;
+	body: any;
+
+	/**
+	 * Clears the record for the next class read at its depth.
+	 */
+	reset(start: number): void;
+}
+
+/**
  * Advanced options for cleaning assets.
  */
 declare interface CleanOptions {
@@ -41525,7 +41542,11 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 		exprList: any[],
 		forInit?: string | boolean
 	): any;
-	parseParenItem(item?: any): any;
+
+	/**
+	 * The `AfterLeftParse` hook a parenthesized item is read with.
+	 */
+	parseParenItem(item: any, startPos: number, startLoc?: Position): any;
 	parseAssignableListItem(allowModifiers?: boolean): any;
 	parseBindingListItem(param?: any): any;
 	parseCatchClauseParam(): any;
@@ -41892,8 +41913,8 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	parseClassField(field: PropertyDefinitionNode): void;
 	parseClassStaticBlock(start: number): any;
 	parseClassId(node?: any, isStatement?: string | boolean): void;
-	parseClassSuper(node?: any): void;
-	enterClassBody(): any;
+	parseClassSuper(node: ClassNode): void;
+	enterClassBody(): void;
 	exitClassBody(): void;
 	parseMethod(
 		isGenerator?: boolean,
