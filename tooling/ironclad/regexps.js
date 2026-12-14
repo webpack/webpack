@@ -545,7 +545,25 @@ function regexpMatch(program, text, start, sticky) {
 			? Math.min(start, text.length)
 			: text.length;
 	const unicode = word(program, UNICODE) === 1;
+	// A match must start with the unit or class that opens the program: the
+	// positions that cannot are skipped without running it.
+	const op = unicode || last < text.length ? -1 : word(program, HEADER);
 	for (let from = start; from <= last; from += step(text, from, unicode)) {
+		if (op === OP_CHAR) {
+			const unit = word(program, HEADER + 1);
+			while (from < text.length && text.charCodeAt(from) !== unit) from++;
+			if (from === text.length) break;
+		} else if (op === OP_CLASS) {
+			const table = word(program, HEADER + 1);
+			const negate = word(program, HEADER + 2) === 1;
+			while (
+				from < text.length &&
+				inClass(program, table, text.charCodeAt(from)) === negate
+			) {
+				from++;
+			}
+			if (from === text.length) break;
+		}
 		for (let slot = 0; slot < slots.length; slot++) slots[slot] = -1;
 		const end = run(program, text, HEADER, from, slots, registers, stack);
 		if (end !== -1) {

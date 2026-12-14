@@ -13,7 +13,7 @@
 
 /** @import { i32 } from "./numbers.d.ts" */
 
-const { allocate, release } = require("./heap");
+const { allocate, allocatePermanent, blockSize, release } = require("./heap");
 const {
 	find16,
 	find8,
@@ -31,6 +31,8 @@ const LENGTH = 4;
 const WIDTH = 8;
 const CHARACTERS = 12;
 const LITERAL = -1;
+// The word after the heap's free lists: the table of one-unit strings.
+const STRING_TABLE = 344;
 // What `slice` gets for an end left out: past any string's end.
 const TO_END = 2147483647;
 
@@ -46,6 +48,33 @@ function stringNew(length, width) {
 	store32(text + LENGTH, length);
 	store32(text + WIDTH, width);
 	return text;
+}
+
+/**
+ * A one-byte unit as a string made once and never freed, as V8 keeps a table
+ * of them: `"a"` sliced from a name costs no allocation.
+ * @param {i32} unit a unit below 256
+ * @returns {i32} its string, counted as a literal
+ */
+function stringOfByte(unit) {
+	let table = load32(STRING_TABLE);
+	if (table === 0) {
+		table = allocatePermanent(256 * 4);
+		if (table === 0) trap();
+		for (let i = 0; i < 256; i++) store32(table + i * 4, 0);
+		store32(STRING_TABLE, table);
+	}
+	let single = load32(table + unit * 4);
+	if (single === 0) {
+		single = allocatePermanent(CHARACTERS + 1);
+		if (single === 0) trap();
+		store32(single, LITERAL);
+		store32(single + LENGTH, 1);
+		store32(single + WIDTH, 1);
+		store8(single + CHARACTERS, unit);
+		store32(table + unit * 4, single);
+	}
+	return single;
 }
 
 /**
@@ -214,6 +243,32 @@ function stringConcat(first, second) {
 }
 
 /**
+ * `first += second`: the reference to `first` is given up for the result. Held
+ * alone, with room left in its block, `first` grows in place, as Rust's
+ * `String::push_str` does; a block's size class doubles past 1024 bytes.
+ * @param {i32} first a string, its reference given up
+ * @param {i32} second another
+ * @returns {i32} a string, the two one after the other
+ */
+function stringAppend(first, second) {
+	const firstLength = load32(first + LENGTH);
+	const secondLength = load32(second + LENGTH);
+	const width = load32(first + WIDTH);
+	if (
+		load32(first) === 1 &&
+		width >= load32(second + WIDTH) &&
+		CHARACTERS + (firstLength + secondLength) * width <= blockSize(first)
+	) {
+		copyUnits(second, 0, secondLength, first, firstLength);
+		store32(first + LENGTH, firstLength + secondLength);
+		return first;
+	}
+	const text = stringConcat(first, second);
+	stringRelease(first);
+	return text;
+}
+
+/**
  * @param {i32} index an index as `slice` takes it, negative from the end
  * @param {i32} length the string's length
  * @returns {i32} the index, within the string
@@ -227,13 +282,16 @@ function relativeIndex(index, length) {
  * @param {i32} text a string
  * @param {i32} start where the slice starts
  * @param {i32} end where it ends, `TO_END` for the string's end
- * @returns {i32} a new string, as `String.prototype.slice` gives
+ * @returns {i32} a string, as `String.prototype.slice` gives: one unit below 256 the shared `stringOfByte`
  */
 function stringSlice(text, start, end) {
 	const length = load32(text + LENGTH);
 	const from = relativeIndex(start, length);
 	const to = relativeIndex(end, length);
 	const count = to > from ? to - from : 0;
+	if (count === 1 && unitAt(text, from) < 256) {
+		return stringOfByte(unitAt(text, from));
+	}
 	const slice = stringNew(count, load32(text + WIDTH));
 	copyUnits(text, from, count, slice, 0);
 	return slice;
@@ -313,16 +371,13 @@ function stringToLowerCase(text) {
 
 /**
  * @param {i32} code a UTF-16 unit, wrapped to 16 bits as `String.fromCharCode` does
- * @returns {i32} a new string of that one unit
+ * @returns {i32} a string of that one unit, the shared `stringOfByte` below 256
  */
 function stringFromCharCode(code) {
 	const unit = code & 0xffff;
-	const single = stringNew(1, unit > 0xff ? 2 : 1);
-	if (unit > 0xff) {
-		store16(single + CHARACTERS, unit);
-	} else {
-		store8(single + CHARACTERS, unit);
-	}
+	if (unit < 256) return stringOfByte(unit);
+	const single = stringNew(1, 2);
+	store16(single + CHARACTERS, unit);
 	return single;
 }
 
@@ -375,17 +430,14 @@ function stringToUpperCase(text) {
 /**
  * @param {i32} text a string
  * @param {i32} index a position
- * @returns {i32} a new string of the unit there, empty out of range, as `String.prototype.charAt` gives
+ * @returns {i32} a string of the unit there, the shared `stringOfByte` below 256, empty out of range, as `String.prototype.charAt` gives
  */
 function stringCharAt(text, index) {
 	if (index >>> 0 >= load32(text + LENGTH) >>> 0) return stringNew(0, 1);
 	const unit = unitAt(text, index);
-	const single = stringNew(1, unit > 0xff ? 2 : 1);
-	if (unit > 0xff) {
-		store16(single + CHARACTERS, unit);
-	} else {
-		store8(single + CHARACTERS, unit);
-	}
+	if (unit < 256) return stringOfByte(unit);
+	const single = stringNew(1, 2);
+	store16(single + CHARACTERS, unit);
 	return single;
 }
 
@@ -517,6 +569,7 @@ module.exports = {
 	CHARACTERS,
 	LITERAL,
 	TO_END,
+	stringAppend,
 	stringCharAt,
 	stringCharCodeAt,
 	stringCodePointAt,

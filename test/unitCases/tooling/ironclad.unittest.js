@@ -2711,7 +2711,9 @@ describe("ironclad/compiled programs", () => {
 			),
 			{
 				compile: async (code, file) => {
+					// Optimized: Binaryen's passes stop on a node the module holds twice.
 					const compiled = await compile(code, file, filename, {
+						optimize: true,
 						stubs: [
 							"Tokenizer.collectComment",
 							"Tokenizer.readRegexp",
@@ -5492,6 +5494,49 @@ describe("ironclad/strings", () => {
 		).toEqual([1, 2, 1, 1, 1, 1]);
 		strings.stringRelease(text);
 		expect(heap.liveBlocks()).toBe(live);
+	});
+
+	it("runs on Node.js: grows a string held alone in place, as `push_str` does", () => {
+		const live = heap.liveBlocks();
+		const head = make("a");
+		const space = make(" ");
+		const tail = make("b ");
+		const text = strings.stringConcat(head, space);
+		// A 2-unit string's 16-byte block has room for 2 more: `+=` writes after it.
+		const grown = strings.stringAppend(text, tail);
+		expect(grown).toBe(text);
+		expect(read(grown)).toBe("a b ");
+		// A string held twice is copied, and the reference given up released.
+		strings.stringRetain(grown);
+		const copied = strings.stringAppend(grown, grown);
+		expect(copied).not.toBe(grown);
+		expect([read(copied), read(grown)]).toEqual(["a b a b ", "a b "]);
+		// A wide unit does not fit a one-byte string's units: it is copied too.
+		const wide = make("\u2192");
+		const widened = strings.stringAppend(grown, wide);
+		expect(read(widened)).toBe("a b \u2192");
+		for (const done of [head, space, tail, copied, wide, widened]) {
+			strings.stringRelease(done);
+		}
+		expect(heap.liveBlocks()).toBe(live);
+	});
+
+	it("runs on Node.js: one unit below 256 is one shared string, never freed", () => {
+		const text = make("ab\u00ff\u2192");
+		const live = heap.liveBlocks();
+		const first = strings.stringSlice(text, 0, 1);
+		expect(strings.stringSlice(text, 0, 1)).toBe(first);
+		expect(strings.stringCharAt(text, 0)).toBe(first);
+		expect(strings.stringFromCharCode(97)).toBe(first);
+		expect(read(strings.stringFromCharCode(0xff))).toBe("\u00ff");
+		strings.stringRelease(first);
+		expect(read(first)).toBe("a");
+		// Past 255 each is a string of its own.
+		const arrow = strings.stringCharAt(text, 3);
+		expect(read(arrow)).toBe("\u2192");
+		strings.stringRelease(arrow);
+		expect(heap.liveBlocks()).toBe(live);
+		strings.stringRelease(text);
 	});
 
 	it("runs on Node.js as String.prototype does, and frees each string once", () => {
