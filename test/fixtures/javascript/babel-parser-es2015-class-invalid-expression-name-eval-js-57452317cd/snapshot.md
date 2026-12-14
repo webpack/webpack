@@ -17,18 +17,11 @@ Program[0,17] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class eval {});
+throws: Binding eval in strict mode (1:7)
 ```
 
-## prints {"mode":"minify"}: code
+## parses: errors
 
 ```
-(class eval{});
-```
-
-## prints {"mode":"copy"}: code
-
-```
-(class eval {});
-
+warning[7,11]:strict-eval-arguments-binding
 ```

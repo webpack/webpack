@@ -13,11 +13,11 @@ undefined
 ## parses: errors
 
 ```
-error[22,23]:unexpected-token
+error[22,23]:declaration-missing-initializer
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-throws: Unexpected token (2:14)
+throws: Complex binding patterns require an initialization value (2:14)
 ```

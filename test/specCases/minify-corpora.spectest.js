@@ -1134,8 +1134,6 @@ const AUTO_ACCESSOR =
 	"`accessor` fields are a proposal; the spec reads `accessor` as a field name, which a name may not follow";
 const INVALID_PATTERN =
 	"a regular expression literal must hold a valid pattern";
-const ARGUMENTS_LABEL =
-	"a label named `arguments` is no reference to it, which acorn refuses in a class field or static block, as webpack's parser does";
 const FOR_OF_SEQUENCE =
 	"the right of `for…of` is an AssignmentExpression, never a comma sequence";
 
@@ -1253,9 +1251,7 @@ const REFUSED_BY_WEBPACK = {
 	"terser compress: yield/yield_as_identifier_outside_strict_mode": REDECLARED,
 	"test262: grammar-field-accessor.js": AUTO_ACCESSOR,
 	"test262: private-auto-accessor.js": AUTO_ACCESSOR,
-	"test262: public-auto-accessor.js": AUTO_ACCESSOR,
-	"test262: arrow-body-arguments-label.js": ARGUMENTS_LABEL,
-	"test262: static-init-arguments-label.js": ARGUMENTS_LABEL
+	"test262: public-auto-accessor.js": AUTO_ACCESSOR
 };
 /* cspell:enable */
 

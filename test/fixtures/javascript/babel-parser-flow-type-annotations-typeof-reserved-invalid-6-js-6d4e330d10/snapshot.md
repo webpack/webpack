@@ -13,11 +13,11 @@ undefined
 ## parses: errors
 
 ```
-error[16,17]:unexpected-token
+error[16,17]:declaration-missing-initializer
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-throws: Unexpected token (2:7)
+throws: Missing initializer in const declaration (2:7)
 ```

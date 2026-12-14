@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Handle JavaScript edge cases in parsing, printing, and dependency scanning.
+Fix JavaScript parsing, printing, dependency scans and webpack-sources types.

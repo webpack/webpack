@@ -2409,6 +2409,13 @@ const PATTERNS = fixtures("javascript")
 	.filter(({ name }) => /^reg-exp-validator-pattern(-\d+)?$/.test(name))
 	.map(({ source }) => source);
 
+// Acorn 8.19.2 treats groups in sequential disjunctions as alternatives.
+// Both captures can participate, so the validator and host must reject them.
+const ACORN_SEQUENTIAL_GROUPS = [
+	"reg-exp-validator-pattern-35",
+	"reg-exp-validator-pattern-40"
+].map((name) => fixture("javascript", name));
+
 /**
  * What a parser makes of a regexp literal: `parsed`, or the error it threw.
  * @template T
@@ -2451,11 +2458,38 @@ describe("RegExpValidator", () => {
 				if (ours !== theirs) differences.push({ source, ours, theirs });
 				if (theirs !== "parsed") rejected++;
 			}
-			expect(differences).toEqual([]);
+			expect(differences).toEqual(
+				ecmaVersion === "latest" || ecmaVersion >= 2025
+					? ACORN_SEQUENTIAL_GROUPS.map((source) => ({
+							source,
+							ours: `Invalid regular expression: ${source.slice(0, source.lastIndexOf("/") + 1)}: Duplicate capture group name (1:1)`,
+							theirs: "parsed"
+						}))
+					: []
+			);
 			// the corpus is meant to exercise the error paths, not only the happy ones
 			expect(rejected).toBeGreaterThan(PATTERNS.length / 4);
 		});
 	}
+
+	it.each(ACORN_SEQUENTIAL_GROUPS)(
+		"rejects duplicate names in sequential groups: %s",
+		(source) => {
+			expect(
+				() =>
+					new (require("vm").Script)(
+						fixture("javascript", "reg-exp-validator-pattern-39")
+					)
+			).not.toThrow();
+			expect(() => new (require("vm").Script)(source)).toThrow();
+			expect(() => tokenizeAll(source, { ecmaVersion: "latest" })).toThrow(
+				/Duplicate capture group name/
+			);
+			expect(() =>
+				acorn.parse(source, { ecmaVersion: "latest" })
+			).not.toThrow();
+		}
+	);
 
 	it("reports the flag errors before reading the pattern", () => {
 		// the pattern is malformed too, so the flag error has to win the race
@@ -5834,6 +5868,22 @@ const outcomeOf = (parse, source, options) => {
 };
 
 describe("Parser", () => {
+	it.each([
+		{
+			name: "const-destructuring-missing-initializer",
+			error: /Complex binding patterns require an initialization value \(1:9\)/
+		},
+		{
+			name: "parenthesized-pattern-before-assignment-default",
+			error: /Assigning to rvalue \(1:1\)/
+		}
+	])("rejects $name", ({ name, error }) => {
+		const source = fixture("javascript", name);
+		expect(() => estree(source, { ecmaVersion: "latest" })).toThrow(error);
+		expect(() => acorn.parse(source, { ecmaVersion: "latest" })).toThrow(error);
+		expect(() => new (require("vm").Script)(source)).toThrow();
+	});
+
 	describe("parses like acorn", () => {
 		for (const [name, options] of OPTION_SETS) {
 			it(`for every program as ${name}`, () => {

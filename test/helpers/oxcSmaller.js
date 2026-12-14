@@ -129,10 +129,8 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: object/concise_methods_with_various_property_names",
 			"terser compress: object/getter_setter",
 			"terser compress: mangleprops-mangleprop-annotation/mangleprop_annotation",
-			"terser compress: harmony/export_default_object_expression",
 			"terser compress: arrow/issue_3092b",
 			"terser compress: arrow/async_object_literal",
-			"terser compress: arrow/export_default_object_expression",
 			"swc minifier: fixture/issues/11684/bindings/input.js",
 			"terser compress: issue-1321/issue_1321_no_debug",
 			"terser compress: issue-1321/issue_1321_debug",
@@ -151,7 +149,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/yui/13/input.js",
 			"terser compress: asm/asm_mixed",
 			"terser compress: collapse_vars/collapse_rhs_conditional_2",
-			"terser compress: export/name_cache_import_star_as_name_from_module",
 			"terser compress: collapse_vars/cond_branch_2",
 			"terser compress: issue-1656/f7",
 			"swc minifier: benches-full/three.js",
@@ -465,12 +462,11 @@ const OXC_SMALLER_BY_REASON = [
 		["terser compress: transform/while_if_break"]
 	],
 	[
-		"oxc drops an unread deferred or source-phase import, assuming its load cannot fail, where webpack keeps it as oxc's `invalid_import_side_effects` does, since it still fetches and links its module",
+		"oxc removes unused functions containing direct `eval` before shortening and renaming their enclosing scopes; webpack keeps those functions and scopes pinned",
 		[
-			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_import_source_statement:40d2f5a2",
-			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_import_source_statement:c8f0f937",
-			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_import_defer_statements:760e89a5",
-			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_import_defer_statements:3852fa64"
+			"oxc minifier: peephole/minimize_statements.rs:test_inline_single_use_function_declaration:f1f8cb9d",
+			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_import_specifiers:8fcb166c",
+			"swc minifier: fixture/next/43052/input.js"
 		]
 	],
 	[
@@ -497,10 +493,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc drops what nothing reads or what has no effect: unused variables, functions, parameters and pure expressions",
-		[
-			"terser compress: reduce_vars/issue_t1382",
-			"terser compress: typescript/typescript_disabled_interface"
-		]
+		["terser compress: typescript/typescript_disabled_interface"]
 	],
 	[
 		"oxc writes `const` as `let` and joins neighboring declarations",
@@ -535,8 +528,7 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc writes a variable's value at its one read and drops the variable, or an alias of another binding",
 		[
 			"swc minifier: fixture/issues/10807/input.js",
-			"swc minifier: fixture/issues/firebase/dist/1/input.js",
-			"terser compress: harmony/module_enabled"
+			"swc minifier: fixture/issues/firebase/dist/1/input.js"
 		]
 	],
 	[

@@ -26,11 +26,11 @@ Program[0,71] sourceType="module"
 ## parses: errors
 
 ```
-warning[52,61]:strict-eval-arguments-binding
+warning[23,27]:strict-eval-arguments-binding warning[52,61]:strict-eval-arguments-binding
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-throws: Binding arguments in strict mode (3:10)
+throws: Binding eval in strict mode (1:23)
 ```
