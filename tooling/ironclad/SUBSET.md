@@ -799,7 +799,12 @@ Set<string> | null`, and `@ironclad C & Fields` adds a typedef's fields to `C`,
 absent until set, as an intersection written in place does. A method's new
 value passed where one is lent, `f(this.startNode())`, is a temporary. A
 function returning `const cached = stack[i]` of a `stack` bound to a field, or
-`(stack[i] = value)`, lends it as it lends the field.
+`(stack[i] = value)`, lends it as it lends the field, and an `@overload`ed one
+lends from each copy so; a loan ends at a `return` written alone. `return
+f()` of a call that never returns, TypeScript's `never`, stands for any type,
+Rust's `!`. A template with only a bound, `@template {Node | null} T`, is its
+bound. A `||` or `&&` whose left side its type decides, `typeof x ===
+"number" || …` of a number, leaves the right side unread.
 
 A module-level `new Map(…)` or `new Set(…)` built from what is not a list
 written in place, `new Map(Object.entries(NAMES).map(…))`, is folded when the

@@ -128,4 +128,111 @@ const lengthOf = (word) => {
 	return length === undefined ? -1 : length;
 };
 
-module.exports = { kind, labels, colors, initForms, kept, lengthOf };
+/**
+ * @typedef {{ count?: i32, label?: string }} ExtraFields
+ */
+
+/**
+ * @typedef {{ start: number, count?: number, label?: string }} Marked a mark as JavaScript reads it
+ * @ironclad Mark & ExtraFields
+ */
+
+class Mark {
+	/**
+	 * @param {i32} start where it starts
+	 */
+	constructor(start) {
+		/** @type {i32} */
+		this.start = start;
+	}
+}
+
+/**
+ * @typedef {Set<string> | false | null} Seen where names are tracked, or nowhere
+ * @ironclad Set<string> | null
+ */
+
+/**
+ * @param {string} name a name
+ * @param {Seen=} seen where names are tracked
+ * @returns {boolean} whether it was seen before
+ * @borrowMut seen
+ */
+const seenBefore = (name, seen) => {
+	if (!seen) return false;
+	if (seen.has(name)) return true;
+	seen.add(name);
+	return false;
+};
+
+/**
+ * @template {number | null} T
+ * @param {T} value a value
+ * @param {(number | null)=} fallback what stands for `null`
+ * @returns {number} it, or the fallback
+ */
+const orFallback = (value, fallback) =>
+	value === null ? /** @type {number} */ (fallback) | 0 : value;
+
+/**
+ * @param {string} message what went wrong
+ * @returns {never} never returns
+ */
+const fail = (message) => {
+	throw new Error(message);
+};
+
+/**
+ * @param {i32} n which
+ * @returns {i32} it, or an error past 2
+ */
+const atMostTwo = (n) => {
+	if (n <= 2) return n;
+	return fail("too many");
+};
+
+/**
+ * @param {(at: i32, note?: string) => i32} report what reports
+ * @returns {i32} what it gave
+ */
+const callShort = (report) => report(4);
+
+/**
+ * @param {string} words space-separated words, read twice each
+ * @param {i32} start where the mark starts
+ * @returns {string} what was seen, a mark's fields and the forms decided by type
+ */
+const marks = (words, start) => {
+	/**
+	 * @type {Set<string>}
+	 * @mut
+	 */
+	const seen = new Set();
+	let out = "";
+	for (const word of words.split(" ")) {
+		out += `${seenBefore(word, seen) ? 1 : 0}${seenBefore(word, null) ? 1 : 0}`;
+	}
+	/**
+	 * @type {Marked}
+	 * @mut
+	 */
+	const mark = new Mark(start);
+	mark.count = 3;
+	const value = /** @type {number} */ (start);
+	const decided =
+		typeof value === "number" || /** @type {{ x: number }} */ (value).x > 0;
+	out += ` ${mark.start}:${mark.count}:${mark.label === undefined} ${decided}`;
+	out += ` ${orFallback(null, 7)}:${orFallback(start)}:${orFallback(null)}`;
+	return `${out} ${callShort((at, note) => at + start + (note === undefined ? 0 : 10))}`;
+};
+
+module.exports = {
+	kind,
+	labels,
+	colors,
+	initForms,
+	kept,
+	lengthOf,
+	atMostTwo,
+	marks
+};
