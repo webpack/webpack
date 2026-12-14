@@ -219,7 +219,9 @@ A number, a string and at most one record or class, `string | number | bigint
 | R | null`, is one NaN-boxed double, as an engine holds a JavaScript value:
 a number is itself, a string or record a pointer in a NaN of its own, a
 bigint its digits. `typeof x === "string"`, `"number"` and `"object"` tell
-them apart and narrow `x`; `x === word` compares the string it holds. A
+them apart and narrow `x`, and of `string | number` the side where one
+fails, an `else` or `?:`, reads the other; `x === word` compares the string
+it holds. A
 boxed field holds its string once more and owns its record, letting go of
 the old value when written; `null` and `undefined` are one value there.
 
@@ -509,7 +511,8 @@ items' one type, as `vec![…]` does; an empty one needs `@type`. The subset has
 `[…]`, `a[i]`, `a[i] = v`, `length`, `push` of one item or more, and `pop`.
 Over numbers, booleans and strings it has `includes` and `indexOf`, which
 compare as JavaScript does (`includes` finds a `NaN`, `indexOf` never), and
-`splice(start, count, ...items)`, whose result is not read. `a.length = n` is
+`splice(start, count, ...items)`, whose result is not read. Over numbers and
+booleans `slice(start, end)` copies the items between into a new array. `a.length = n` is
 Rust's `truncate`, each item past `n` released; a longer one is Rust's
 `resize`, each new item `0`, `""` or absent. **Holes differ:** Node.js reads
 one as `undefined`; over owned items a longer length stops the program. A callback may be a function of the file named,
@@ -802,7 +805,7 @@ function returning `const cached = stack[i]` of a `stack` bound to a field, or
 `(stack[i] = value)`, lends it as it lends the field, and an `@overload`ed one
 lends from each copy so; a loan ends at a `return` written alone. `return
 f()` of a call that never returns, TypeScript's `never`, stands for any type,
-Rust's `!`. A template with only a bound, `@template {Node | null} T`, is its
+Rust's `!`, as does such a call on one side of `?:`. A template with only a bound, `@template {Node | null} T`, is its
 bound. A `||` or `&&` whose left side its type decides, `typeof x ===
 "number" || …` of a number, leaves the right side unread.
 
