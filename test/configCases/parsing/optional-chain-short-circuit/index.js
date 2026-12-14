@@ -24,6 +24,17 @@ it("should keep the side effects of a nullish receiver", () => {
 	expect(calls).toBe(2);
 });
 
+it("should not add dependencies from a short-circuited chain", () => {
+	let calls = 0;
+	expect(([calls++] && null)?.(require("./missing"))).toBeUndefined();
+	expect(NULL_VALUE?.(require("./missing")) ** 0).toBe(1);
+	expect(() => {
+		class Derived extends NULL_VALUE?.(require("./missing")) {}
+		return Derived;
+	}).toThrow(TypeError);
+	expect(calls).toBe(1);
+});
+
 it("should delete a short-circuited chain in strict mode", () => {
 	expect(deleted).toBe(true);
 	expect(deletedChain).toBe(true);
@@ -47,5 +58,7 @@ it("should keep a short-circuited chain valid as an operand", () => {
 it("should keep a short-circuited chain apart from the line before it", () => {
 	let value = 1
 	NULL_VALUE?.a.b()
-	expect(value).toBe(1);
+	let other = 1 // extends
+	NULL_VALUE?.a
+	expect(value + other).toBe(2);
 });
