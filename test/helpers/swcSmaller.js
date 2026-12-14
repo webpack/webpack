@@ -270,13 +270,6 @@ const SWC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"swc goes further than webpack on what terser's `destructuring` tests cover",
-		[
-			"terser compress: destructuring/empty_object_destructuring_3",
-			"terser compress: destructuring/empty_object_destructuring_4"
-		]
-	],
-	[
 		"swc goes further than webpack on what terser's `loops` tests cover",
 		["terser compress: loops/issue_2740_1"]
 	],
@@ -436,8 +429,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/11730/input.js",
 			"swc minifier: fixture/issues/12204/empty-controls/input.js",
 			"swc minifier: fixture/issues/12204/nullish-arguments/input.js",
-			"swc minifier: fixture/issues/11684/identifier-side-effects/input.js",
-			"swc minifier: fixture/issues/11684/side-effects/input.js",
 			"swc minifier: fixture/issues/9741_global_objects/input.js",
 			"swc minifier: fixture/projects/jquery/5/input.js"
 		]
