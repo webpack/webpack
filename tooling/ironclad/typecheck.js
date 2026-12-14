@@ -1501,8 +1501,16 @@ const checkNumbers = (code, filename, facts) => {
 	// Each `@typedef {object}`'s properties as written, which `Omit` and `Partial` read.
 	/** @type {Map<string, Map<string, string>>} */
 	const typedefProperties = new Map();
+	// Each `@typedef` tagged `@ironclad T`: compiled as `T`, the type its values are.
+	/** @type {Map<string, string>} */
+	const compiledTypedefs = new Map();
 	for (const comment of comments) {
 		const text = code.slice(comment.start, comment.end);
+		const retyped =
+			/@typedef\s*\{[^]*?\}\s*([A-Za-z_$][\w$]*)[^]*?@ironclad\s+([A-Za-z_$][\w$]*)/.exec(
+				text
+			);
+		if (retyped !== null) compiledTypedefs.set(retyped[1], retyped[2]);
 		const named = /@typedef\s*\{object\}\s*([A-Za-z_$][\w$]*)/.exec(text);
 		if (named === null) continue;
 		/** @type {Map<string, string>} */
@@ -1753,6 +1761,8 @@ const checkNumbers = (code, filename, facts) => {
 			);
 		}
 		if (trimmed.startsWith("readonly ")) return typeIn(trimmed.slice(9));
+		const compiledAs = compiledTypedefs.get(trimmed);
+		if (compiledAs !== undefined) return typeIn(compiledAs);
 		// `(T)`: the type in parentheses, as `(string | undefined)[]` writes one.
 		if (wrapped(trimmed)) return typeIn(trimmed.slice(1, -1));
 		const members = unionMembers(trimmed);
@@ -2493,8 +2503,34 @@ const checkNumbers = (code, filename, facts) => {
 		}
 	};
 
+	// Each symbol-keyed slot, `/** @ironclad T */ const kText = Symbol("text")`,
+	// which compiling reads as the field `$kText`: its type, absent at first.
+	/** @type {Map<string, string>} */
+	const slotTypes = new Map();
+	for (const slot of code.matchAll(
+		/\/\*\*\s*@ironclad\s+([^*]+?)\s*\*\/\s*const\s+([A-Za-z_$][\w$]*)\s*=\s*Symbol\(/g
+	)) {
+		slotTypes.set(`$${slot[2]}`, slot[1]);
+	}
+
 	eachFunction((site, fn, name, doc, thisType) => {
 		const { signature } = signatureOf(site, fn, doc);
+		// A class reading or writing a slot holds it, as each instance's own field.
+		if (thisType !== null && slotTypes.size > 0) {
+			const text = code.slice(site.start(fn), site.end(fn));
+			const fields = classes.get(thisType);
+			for (const [slot, written] of slotTypes) {
+				if (
+					fields !== undefined &&
+					!fields.has(slot) &&
+					text.includes(`this.${slot}`)
+				) {
+					fields.set(slot, typeIn(written));
+					// A slot caches what a getter reads, set through `&self` as Rust's `Cell`.
+					markCells(thisType, new Set([slot]));
+				}
+			}
+		}
 		// A constructor returns nothing; `new` gives the instance.
 		if (thisType !== null && name === `${thisType}.constructor`) {
 			signature.returns = "void";

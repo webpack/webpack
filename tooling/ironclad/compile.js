@@ -76,6 +76,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @typedef {object} SharedClass
  * @property {string} drop the export freeing an instance and what its fields own
  * @property {{ name: string, offset: number, type: string }[]} fields each field, its offset and type
+ * @property {{ name: string, exported: string, returns: string }[]} getters each getter a copy for JavaScript reads, of a class a host's lent array holds
  */
 
 /**
@@ -628,6 +629,21 @@ const OPTIONAL_INTEGERS = new Set(["i8", "i16", "i32", "u8", "u16", "u32"]);
 const ABSENT_INTEGER = BigInt(4294967296);
 const ABSENT_FLOAT_BITS = BigInt("0x7ff4000000000001");
 
+// What a getter a copy for JavaScript reads returns: a string, a boolean or a 32-bit number.
+const COPIED_RETURNS = new Set([
+	"string",
+	"string | undefined",
+	"bool",
+	"i8",
+	"i16",
+	"i32",
+	"u8",
+	"u16",
+	"u32",
+	"f32",
+	"f64"
+]);
+
 /**
  * @param {string} text the string of a number union, `"latest"` of `f64 | "latest"`
  * @returns {bigint} the NaN that stands for it: no arithmetic makes one, nor `undefined`'s
@@ -1133,17 +1149,30 @@ const requiredFiles = (source, at) => {
  * Each function whose JSDoc says `@ironclad <value>` compiles as returning that
  * value, as Rust's `#[cfg]` picks code per target: Node.js runs the body as
  * written, which may use what no WebAssembly holds. Offsets and lines stay.
- * @param {string} source a file's source
+ * @param {string} written a file's source
  * @returns {string} it with those bodies replaced
  */
-const withCompiledBodies = (source) => {
-	if (!source.includes("@ironclad ")) return source;
+const withCompiledBodies = (written) => {
+	if (!written.includes("@ironclad ")) return written;
+	let source = written;
+	// `obj[kText]` of a module's `const kText = Symbol("text")` reads the field
+	// `$kText`: one character for another, so offsets and lines stay.
+	for (const [, name] of source.matchAll(
+		/^const\s+([A-Za-z_$][\w$]*)\s*=\s*Symbol\(/gm
+	)) {
+		source = source.replace(
+			new RegExp(`(?<=[\\w$)\\]])\\[${name.replace(/\$/g, "\\$")}\\]`, "g"),
+			`.$${name}`
+		);
+	}
 	// Where each tagged function's declaration starts, and what it returns there.
 	/** @type {Map<number, string>} */
 	const tagged = new Map();
 	const doc =
 		/\/\*\*(?:[^*]|\*(?!\/))*?@ironclad\s+([^\s*]+)(?:[^*]|\*(?!\/))*\*\//g;
 	for (let found = doc.exec(source); found !== null; found = doc.exec(source)) {
+		// A typedef's tag retypes it, which the checker reads.
+		if (found[0].includes("@typedef")) continue;
 		const after = /\S/g;
 		after.lastIndex = doc.lastIndex;
 		const next = after.exec(source);
@@ -1870,6 +1899,7 @@ const compile = async (
 			const drop = `ironclad.drop:${named}`;
 			sharedClasses[named] = {
 				drop,
+				getters: [],
 				fields: Array.from(layout.fields, ([name, field]) => ({
 					name,
 					offset: field.offset,
@@ -1883,6 +1913,31 @@ const compile = async (
 			// A class's fields are typed: `addClass` refuses one that is not.
 			for (const field of layout.fields.values()) {
 				share(/** @type {string} */ (field.type));
+			}
+		};
+
+		/**
+		 * Shares a class a host's lent array holds, with its getters of a string,
+		 * number or boolean, which the copy written back for JavaScript reads.
+		 * @param {string} type an `Array<C>`, perhaps `undefined`
+		 */
+		const shareCopied = (type) => {
+			share(type);
+			const named = listElement(optionalBase(type) || type);
+			if (named === null || !(named in sharedClasses)) return;
+			const { getters } = sharedClasses[named];
+			if (getters.length > 0) return;
+			for (const [method, signature] of programMethods) {
+				if (!method.startsWith(`${named}.get:`)) continue;
+				const returns = signature.returns;
+				if (returns === null || !COPIED_RETURNS.has(returns)) continue;
+				const exported = `ironclad.get:${method}`;
+				getters.push({
+					name: method.slice(named.length + 5),
+					exported,
+					returns
+				});
+				module.addFunctionExport(methodName(method), exported);
 			}
 		};
 
@@ -2243,6 +2298,8 @@ const compile = async (
 				) {
 					usesLentArrays = true;
 					usesLists = true;
+					// Its instances are copied for JavaScript when written back.
+					shareCopied(member.type);
 				}
 				hostImports[base] = {
 					kind,
@@ -11823,6 +11880,29 @@ const compile = async (
 							)
 						);
 					}
+					// A symbol's slot, `$kText`, starts `undefined`: zero, but for a number's own sentinel.
+					const { fields: slots } =
+						/** @type {{ fields: Map<string, { offset: number, type: string | null }> }} */ (
+							layouts.get(made)
+						);
+					for (const [slot, { offset, type: held }] of slots) {
+						if (
+							slot.startsWith("$") &&
+							held !== null &&
+							optionalBase(held) !== null &&
+							wasmType(held, binaryen) !== binaryen.i32
+						) {
+							code.splice(
+								3,
+								0,
+								storeAt(
+									held,
+									module.i32.add(get(), module.i32.const(offset)),
+									absentValue(held)
+								)
+							);
+						}
+					}
 					const id = classIds.get(made);
 					// A class's id first, then a `@shared` instance's count of holders.
 					if (programShared.has(made)) {
@@ -15473,6 +15553,11 @@ const instantiate = (compiled) => {
 	const lendArray = (array, element) => {
 		const known = lentArrays.get(array);
 		if (known !== undefined) return known.address;
+		if (element in compiled.classes && array.length > 0) {
+			throw new Error(
+				`ironclad: a host's array of \`${element}\` instances is lent empty; the program fills it`
+			);
+		}
 		const slot = slotOf(element);
 		const address = /** @type {(slot: number, length: number) => number} */ (
 			raw["ironclad.arrayLend"]
@@ -15500,6 +15585,36 @@ const instantiate = (compiled) => {
 		return address;
 	};
 	/**
+	 * @param {SharedClass} shape a class's layout
+	 * @param {number} address an instance the program made
+	 * @returns {Record<string, unknown>} a plain copy of its fields and getters, the instance freed
+	 */
+	const copyOut = (shape, address) => {
+		/** @type {Record<string, unknown>} */
+		const copy = {};
+		const root = { live: true };
+		for (const { name, offset, type } of shape.fields) {
+			// A symbol's slot, `$kText`, stays out, as the symbol keeps it out of JavaScript's keys.
+			if (!name.startsWith("$")) {
+				copy[name] = readAt(type, address + offset, root);
+			}
+		}
+		for (const { name, exported, returns } of shape.getters) {
+			const value = /** @type {(address: number) => unknown} */ (raw[exported])(
+				address
+			);
+			if (returns === "string" || returns === "string | undefined") {
+				copy[name] =
+					value === 0 ? undefined : read(/** @type {number} */ (value));
+				if (value !== 0) release(/** @type {number} */ (value));
+			} else {
+				copy[name] = fromWasm(returns, value);
+			}
+		}
+		/** @type {(address: number) => void} */ (raw[shape.drop])(address);
+		return copy;
+	};
+	/**
 	 * Writes each lent array back to the host's, then frees its copy.
 	 */
 	const returnArrays = () => {
@@ -15511,7 +15626,12 @@ const instantiate = (compiled) => {
 			const data = view.getInt32(address + 12, true);
 			const slot = slotOf(element);
 			array.length = length;
+			const shape = compiled.classes[element];
 			for (let i = 0; i < length; i++) {
+				if (shape !== undefined) {
+					array[i] = copyOut(shape, view.getInt32(data + i * slot, true));
+					continue;
+				}
 				array[i] = readItem(element, view, data + i * slot);
 			}
 			if (element === "string") {
