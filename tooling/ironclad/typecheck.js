@@ -1681,8 +1681,9 @@ const checkNumbers = (code, filename, facts) => {
 	const compiledTypedefs = new Map();
 	for (const comment of comments) {
 		const text = code.slice(comment.start, comment.end);
+		// A union on the rest of the tag's line too, `@ironclad Set<string> | null`.
 		const retyped =
-			/@typedef\s*\{[^]*?\}\s*([A-Za-z_$][\w$]*)[^]*?@ironclad\s+([A-Za-z_$][\w$]*)/.exec(
+			/@typedef\s*\{[^]*?\}\s*([A-Za-z_$][\w$]*)[^]*?@ironclad\s+([A-Za-z_$][^\n]*?)\s*(?:\*\/)?\s*(?:\n|$)/.exec(
 				text
 			);
 		if (retyped !== null) compiledTypedefs.set(retyped[1], retyped[2]);
@@ -2456,8 +2457,22 @@ const checkNumbers = (code, filename, facts) => {
 			if (owners.size === 1 && owner !== null) return typeIn(owner);
 		}
 		// `C & { pos: number }` of a class: `C` with those fields too, absent until set,
-		// as acorn adds `pos` and `raisedAt` to the `SyntaxError` it throws.
-		const widened = /^([A-Za-z_$][\w$]*)\s*&\s*\{([^]*)\}$/.exec(trimmed);
+		// as acorn adds `pos` and `raisedAt` to the `SyntaxError` it throws; or
+		// `C & Fields`, a typedef of those fields.
+		const fieldsNamed = /^([A-Za-z_$][\w$]*)\s*&\s*([A-Za-z_$][\w$]*)$/.exec(
+			trimmed
+		);
+		const fieldsText =
+			fieldsNamed === null
+				? ""
+				: String(types.recordType(fieldsNamed[2], filename) || "")
+						.replace(/\n\s*\*/g, "\n")
+						.trim();
+		const widened = /^([A-Za-z_$][\w$]*)\s*&\s*\{([^]*)\}$/.exec(
+			fieldsNamed !== null && fieldsText.startsWith("{")
+				? `${fieldsNamed[1]} & ${fieldsText}`
+				: trimmed
+		);
 		if (
 			widened !== null &&
 			classes.has(widened[1]) &&
@@ -2921,8 +2936,8 @@ const checkNumbers = (code, filename, facts) => {
 					: "";
 			names.push(name);
 			const declared = name ? writtenParameterType(doc, name) : null;
-			// A number or function `{T=}` with no default, or `= undefined`, is a `T` a
-			// call may leave out: `T | undefined`.
+			// A number, function or `T | null` `{T=}` with no default, or `= undefined`,
+			// is a `T` a call may leave out: `T | undefined`.
 			const leftOut =
 				site.type(written) !== NodeType.AssignmentPattern ||
 				(site.type(site.field(0, Field.right, written)) ===
@@ -2935,7 +2950,9 @@ const checkNumbers = (code, filename, facts) => {
 						  leftOut &&
 						  (NUMBER_TYPE_NAMES.test(declared.slice(0, -1)) ||
 								NUMBER_TYPE_NAMES.test(typeIn(declared.slice(0, -1)) || "") ||
-								functionType(declared.slice(0, -1)) !== null)
+								(typeIn(declared.slice(0, -1)) || "").endsWith(" | null") ||
+								functionType(declared.slice(0, -1)) !== null ||
+								functionType(typeIn(declared.slice(0, -1)) || "") !== null)
 						? `(${declared.slice(0, -1)}) | undefined`
 						: declared.replace(/[=]$/, "");
 			parameters.push(
@@ -4181,6 +4198,45 @@ const checkNumbers = (code, filename, facts) => {
 					return truth;
 				}
 			}
+			// `typeof x !== "object" || x === null` of a number that may be absent: no
+			// object, so true.
+			if (
+				site.type(test) === NodeType.LogicalExpression &&
+				site.textOf(Part.operator, test) === "||"
+			) {
+				const left = site.field(0, Field.left, test);
+				const right = site.field(0, Field.right, test);
+				const tested =
+					site.type(left) === NodeType.BinaryExpression &&
+					site.textOf(Part.operator, left) === "!==" &&
+					site.type(site.field(0, Field.left, left)) ===
+						NodeType.UnaryExpression &&
+					site.textOf(Part.operator, site.field(0, Field.left, left)) ===
+						"typeof" &&
+					site.type(site.field(0, Field.right, left)) === NodeType.Literal &&
+					site.value(site.field(0, Field.right, left)) === "object"
+						? site.field(0, Field.argument, site.field(0, Field.left, left))
+						: 0;
+				const path = tested === 0 ? null : pathOf(tested);
+				const type = tested === 0 ? null : typeOf(tested).type;
+				if (
+					path !== null &&
+					type !== null &&
+					DOUBLES.has(String(optionalBase(type))) &&
+					site.type(right) === NodeType.BinaryExpression &&
+					site.textOf(Part.operator, right) === "===" &&
+					pathOf(site.field(0, Field.left, right)) === path &&
+					isAbsentLiteral(site.field(0, Field.right, right))
+				) {
+					if (facts) {
+						(copy === undefined ? facts.cfgFolded : copy.folded).set(
+							rangeKey(site, test),
+							true
+						);
+					}
+					return true;
+				}
+			}
 			// `typeof x === "number"` of a number, decided by its type, `#[cfg]` as above.
 			if (
 				site.type(test) === NodeType.BinaryExpression &&
@@ -4506,11 +4562,14 @@ const checkNumbers = (code, filename, facts) => {
 			) {
 				return;
 			}
-			// `T | null` into `T | null | undefined`, which holds both nothings alike.
+			// `T | null` or `T | undefined` into `T | null | undefined`, which holds
+			// both nothings alike.
 			if (
 				value.type !== null &&
-				value.type.endsWith(" | null") &&
-				target === `${value.type} | undefined`
+				(value.type.endsWith(" | null")
+					? target === `${value.type} | undefined`
+					: value.type.endsWith(" | undefined") &&
+						target === `${value.type.slice(0, -12)} | null | undefined`)
 			) {
 				return;
 			}
