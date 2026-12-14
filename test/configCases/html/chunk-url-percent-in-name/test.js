@@ -15,8 +15,11 @@ it("should escape `%` in the entrypoint hints in stats", () => {
 	const stats = JSON.parse(
 		fs.readFileSync(path.resolve(__dirname, "stats.json"), "utf-8")
 	);
-	const hints = Object.values(stats.entrypoints).flatMap(
-		(entrypoint) => entrypoint.resourceHints || []
+	// no `flatMap` on Node.js 10
+	const hints = [].concat(
+		...Object.keys(stats.entrypoints).map(
+			(name) => stats.entrypoints[name].resourceHints || []
+		)
 	);
 	expect(hints).toContainEqual(
 		expect.objectContaining({ href: "runtime%2550.mjs" })
