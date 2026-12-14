@@ -76,6 +76,7 @@ Added a blank line before `</example>`
   - [Manual verification instructions steps]
 
 </example>
+
 ```
 
 ## prints {"mode":"copy"}: code

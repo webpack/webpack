@@ -25,6 +25,7 @@ Root[0,81]
    
       <img alt="example">
     </p>
+
 ```
 
 ## prints {"mode":"copy"}: code

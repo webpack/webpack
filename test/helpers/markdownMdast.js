@@ -11,6 +11,8 @@
  * Used by round-trip tests and tooling/compare-markdown-mdast.js.
  */
 
+const { decodeHTMLStrict } = require("entities");
+
 const {
 	A,
 	Field,
@@ -102,10 +104,57 @@ const mergeAdjacentText = (nodes) => {
  */
 const plainText = (nodes) =>
 	nodes
-		.map((node) =>
-			node.value === undefined ? plainText(node.children || []) : node.value
-		)
+		.map((node) => {
+			if (node.value !== undefined) return node.value;
+			if (node.alt !== undefined) return node.alt;
+			return plainText(node.children || []);
+		})
 		.join("");
+
+/**
+ * Whether this flow's required terminator is absent at the document end.
+ * @param {string} value an HTML node's text
+ * @returns {boolean} whether a raw flow still needs its closer
+ */
+const unclosedHtmlFlow = (value) => {
+	if (/^[ \t]*<(?:script|pre|style|textarea)(?=[\t\r\n >]|$)/i.test(value)) {
+		return !/<\/(?:script|pre|style|textarea)>/i.test(value);
+	}
+	let start = 0;
+	while (value.charCodeAt(start) === 32 || value.charCodeAt(start) === 9) {
+		start++;
+	}
+	if (value.startsWith("<!--", start)) {
+		return !value.includes("-->", start + 4);
+	}
+	if (value.startsWith("<?", start)) {
+		return !value.includes("?>", start + 2);
+	}
+	if (value.startsWith("<![CDATA[", start)) {
+		return !value.includes("]]>", start + 9);
+	}
+	if (/^<![A-Z]/.test(value.slice(start))) {
+		return !value.includes(">", start + 3);
+	}
+	return false;
+};
+
+/**
+ * Decode label escapes and semicolon character references in one pass.
+ * @param {string} label the raw reference label
+ * @returns {string} its mdast label
+ */
+const decodeLabel = (label) =>
+	label.replace(
+		/\\([!-/:-@[-`{-~])|&(?:#(?:[xX][\dA-Fa-f]{1,6}|\d{1,7})|[A-Za-z][A-Za-z0-9]{0,31});/g,
+		/**
+		 * @param {string} match the whole escape or character reference
+		 * @param {string | undefined} escaped the backslash-escaped punctuation
+		 * @returns {string} the decoded token
+		 */
+		(match, escaped) =>
+			escaped === undefined ? decodeHTMLStrict(match) : escaped
+	);
 
 /**
  * One SoA node as a plain mdast node.
@@ -155,7 +204,7 @@ const toMdastNode = (n) => {
 			const meta = A.textOf(Part.meta, n);
 			let value = String(A.value(n));
 			// mdast drops the final newline of a fenced/indented body.
-			if (value.endsWith("\n")) value = value.slice(0, -1);
+			value = value.replace(/(?:\r\n?|\n)$/, "");
 			return {
 				type: "code",
 				lang: lang === "" ? null : lang,
@@ -228,7 +277,7 @@ const toMdastNode = (n) => {
 		}
 		case NodeType.Definition: {
 			const title = A.textOf(Part.title, n);
-			const label = String(A.value(n));
+			const label = decodeLabel(String(A.value(n)));
 			return {
 				type: "definition",
 				identifier: A.name(n),
@@ -238,7 +287,7 @@ const toMdastNode = (n) => {
 			};
 		}
 		case NodeType.LinkReference: {
-			const label = String(A.value(n));
+			const label = decodeLabel(String(A.value(n)));
 			return {
 				type: "linkReference",
 				identifier: A.name(n),
@@ -248,7 +297,7 @@ const toMdastNode = (n) => {
 			};
 		}
 		case NodeType.ImageReference: {
-			const label = String(A.value(n));
+			const label = decodeLabel(String(A.value(n)));
 			const alt = plainText(mdastChildren(n));
 			return {
 				type: "imageReference",
@@ -279,7 +328,10 @@ const toMdastNode = (n) => {
 		}
 		case NodeType.Html: {
 			let value = String(A.value(n));
-			if (value.endsWith("\n")) value = value.slice(0, -1);
+			const end = A.range(n)[1];
+			if (A.source(end, end + 1) !== "" || !unclosedHtmlFlow(value)) {
+				value = value.replace(/(?:\r\n?|\n)$/, "");
+			}
 			return { type: "html", value };
 		}
 		default:
@@ -358,7 +410,7 @@ const stripPositions = (value) => {
 };
 
 /**
- * Canonicalize formatting choices and implicit GFM body cells.
+ * Canonicalize formatting choices and the rendered width of GFM body rows.
  * @param {MdastNode} node a position-free mdast node
  * @returns {MdastNode} the semantic projection
  */
@@ -378,6 +430,7 @@ const normalizeMdast = (node) => {
 		for (let i = 1; i < out.children.length; i++) {
 			const cells = out.children[i].children;
 			if (cells === undefined) continue;
+			if (cells.length > out.align.length) cells.length = out.align.length;
 			while (cells.length < out.align.length) {
 				cells.push({ children: [], type: "tableCell" });
 			}

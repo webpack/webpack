@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-enter:paragraph[0,186] enter:chunk-text[0,185] enter:data[0,134] exit:data[0,134] enter:data[134,171] exit:data[134,171] enter:data[171,185] exit:data[171,185] exit:chunk-text[0,185] exit:paragraph[0,186] enter:line-ending-blank[186,187] exit:line-ending-blank[186,187] enter:html-flow[187,367] exit:html-flow[187,367] enter:line-ending-blank[367,368] exit:line-ending-blank[367,368] enter:paragraph[368,549] enter:chunk-text[368,548] enter:data[368,497] exit:data[368,497] enter:data[497,534] exit:data[497,534] enter:data[534,548] exit:data[534,548] exit:chunk-text[368,548] exit:paragraph[368,549] end=549
+enter:paragraph[0,186] enter:chunk-text[0,185] enter:html-text[0,185] exit:html-text[0,185] exit:chunk-text[0,185] exit:paragraph[0,186] enter:line-ending-blank[186,187] exit:line-ending-blank[186,187] enter:html-flow[187,367] exit:html-flow[187,367] enter:line-ending-blank[367,368] exit:line-ending-blank[367,368] enter:paragraph[368,549] enter:chunk-text[368,548] enter:html-text[368,548] exit:html-text[368,548] exit:chunk-text[368,548] exit:paragraph[368,549] end=549
 ```
 
 ## parses: tree
@@ -38,6 +38,7 @@ path="adev/src/content/examples/signal-forms/src/login-validation-complete/app/a
 visibleLines="[21,22,23,24,25,26,27]"
 highlight="[23,24,26]"
 />
+
 ```
 
 ## prints {"mode":"copy"}: code

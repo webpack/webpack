@@ -19,13 +19,5 @@ Root[0,65]
 <!-- @noformat -->
 
 I     should      be      formatted       !!
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<!-- @noformat -->
-
-I     should      be      formatted       !!
 
 ```

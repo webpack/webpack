@@ -21,6 +21,7 @@ x
 </script>
 
 text
+
 ```
 
 ## prints {"mode":"copy"}: code

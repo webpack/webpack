@@ -19,6 +19,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
 
       - name: Use Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -35,11 +36,19 @@ jobs:
       - name: Generate the declarations the type check reads
         run: yarn fix:special
 
-      # The escape-hatch counts compare with the pull request's base commit.
+      # The merge ref can advance while a run waits for a runner. Its first
+      # parent is the base actually tested; the event's base SHA can be older.
+      - name: Read the tested base commit
+        id: base
+        run: |
+          tested_base_sha="$(git rev-parse HEAD^1)"
+          echo "sha=$tested_base_sha" >> "$GITHUB_OUTPUT"
+
+      # The escape-hatch counts compare with the tested merge's base commit.
       - name: Fetch the base commit
         run: git fetch --no-tags --depth=1 origin "$BASE_SHA"
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ steps.base.outputs.sha }}
 
       # The same script, run on the base commit's tree, counts its untyped identifiers.
       - name: Collect the base commit's untyped identifiers
@@ -48,7 +57,7 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/base/node_modules"
           node tooling/type-coverage.js --root "$RUNNER_TEMP/base" > /dev/null
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ steps.base.outputs.sha }}
 
       # Renders the report too: overall typed lines, the escape hatches, `any` and
       # untyped identifiers this pull request adds or removes, and the files that still have some.
@@ -56,7 +65,7 @@ jobs:
       - name: Collect types coverage
         run: node tooling/type-coverage.js --base "$BASE_SHA" --base-counts "$RUNNER_TEMP/base/coverage/type-counts.json"
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ steps.base.outputs.sha }}
 
       # Still publish when collection failed on an untyped increase: the script
       # already wrote the reports, and the commenter needs them.

@@ -25,6 +25,7 @@ Root[0,74]
 <!-- @prettier -->
 
 I     should      be      formatted       !!
+
 ```
 
 ## prints {"mode":"beautify","dialect":"gfm","frontmatter":true}: code
@@ -36,6 +37,7 @@ I     should      be      formatted       !!
 <!-- @prettier -->
 
 I     should      be      formatted       !!
+
 ```
 
 ## prints {"mode":"minify","dialect":"gfm","frontmatter":true}: code
@@ -47,6 +49,7 @@ I     should      be      formatted       !!
 <!-- @prettier -->
 
 I     should      be      formatted       !!
+
 ```
 
 ## prints {"mode":"copy"}: code

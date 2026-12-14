@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-enter:list-unordered[0,7] enter:list-item[0,7] enter:list-item-prefix[0,1] enter:list-item-marker[0,1] exit:list-item-marker[0,1] exit:list-item-prefix[0,1] enter:chunk-text[2,6] enter:data[2,6] exit:data[2,6] exit:chunk-text[2,6] exit:list-item[0,7] exit:list-unordered[0,7] end=7
+enter:list-unordered[0,7] enter:list-item[0,7] enter:list-item-prefix[0,1] enter:list-item-marker[0,1] exit:list-item-marker[0,1] exit:list-item-prefix[0,1] enter:chunk-text[1,6] enter:data[1,6] exit:data[1,6] exit:chunk-text[1,6] exit:list-item[0,7] exit:list-unordered[0,7] end=7
 ```
 
 ## parses: tree

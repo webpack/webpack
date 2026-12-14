@@ -11,6 +11,42 @@ const { SourceProcessor, parser } = markdown.syntax;
 const { A, NodeType, Part, parseMarkdown } = parser;
 
 describe("Markdown review regressions", () => {
+	it("keeps literal code markers scoped to their inline block and print", () => {
+		const source = fixture("markdown", "spec-code-fence-scopes");
+		const processor = new SourceProcessor();
+		expect(processor.process(source, { mode: "beautify" }).code).toBe(source);
+		const code = fixture("markdown", "spec-code-fence-fragment");
+		expect(processor.process(code, { mode: "beautify" }).code).toBe(code);
+	});
+
+	/** @type {[string, number][]} */
+	const nestedTabInputs = [
+		[
+			"prettier-tests-format-markdown-list-parser-regression-issue-19146-md-2fa0bd6bb65e",
+			0
+		],
+		["spec-nested-tab-offset", 7]
+	];
+	it.each(nestedTabInputs)("keeps partial tabs in %s from %s", (name, from) => {
+		const input = fixture("markdown", name);
+		/** @type {number[]} */
+		const levels = [];
+		let depth = 0;
+		parser.tokenize(input, from, {
+			enter: (original, type, start, end) => {
+				expect(original).toBe(input);
+				expect(start).toBeGreaterThanOrEqual(from);
+				expect(end).toBeLessThanOrEqual(input.length);
+				if (type === parser.TokenType.listUnordered) levels.push(depth++);
+			},
+			exit: (_original, type) => {
+				if (type === parser.TokenType.listUnordered) depth--;
+			}
+		});
+		expect(levels).toEqual([0, 1, 2]);
+		expect(depth).toBe(0);
+	});
+
 	it.each(["\n", "\r\n", "\r"])(
 		"keeps soft-break copy edits inside the ending %j",
 		(ending) => {

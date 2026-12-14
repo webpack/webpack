@@ -5,7 +5,285 @@ const { markdown } = require("webpack");
 const { SourceProcessor, parser } = markdown.syntax;
 const { A, Field, NodeType, parseMarkdown } = parser;
 
+/**
+ * Read the surviving literal text and code values through the public parser.
+ * @param {string} source edited Markdown
+ * @returns {{ text: string, code: string[] }} its inline values
+ */
+const inlineValues = (source) => {
+	const root = parseMarkdown(source);
+	const paragraph = A.child(0, root);
+	let text = "";
+	/** @type {string[]} */
+	const code = [];
+	for (let i = 0; i < A.childCount(paragraph); i++) {
+		const child = A.child(i, paragraph);
+		if (A.type(child) === NodeType.Text) text += String(A.value(child));
+		else if (A.type(child) === NodeType.InlineCode)
+			code.push(String(A.value(child)));
+		else throw new Error("Unexpected edited inline node");
+	}
+	return { text, code };
+};
+
+/**
+ * Read literal label text split at escaped punctuation.
+ * @param {number} node the label's parent
+ * @returns {string} its joined text
+ */
+const textChildrenValue = (node) => {
+	let value = "";
+	for (let i = 0; i < A.childCount(node); i++) {
+		const child = A.child(i, node);
+		if (A.type(child) !== NodeType.Text)
+			throw new Error("Expected literal text");
+		value += String(A.value(child));
+	}
+	return value;
+};
+
 describe("Markdown syntax editor", () => {
+	for (const mode of /** @type {const} */ (["beautify", "minify"])) {
+		it.each(["formatted", "literal"])(
+			`keeps autolink label structure for %s edits in ${mode}`,
+			(edit) => {
+				const source = fixture(
+					"markdown",
+					"review-autolink-label-collision"
+				).trimEnd();
+				const body = fixture(
+					"markdown",
+					"review-autolink-label-collision-body"
+				).trimEnd();
+				const { code } = new SourceProcessor()
+					.use({
+						[NodeType.Link]: (path) => {
+							path.setText(parser.Part.url, "/next");
+						},
+						[NodeType.Text]: (path) => {
+							if (
+								edit === "formatted" &&
+								path.within(NodeType.Link) &&
+								path.value() === body
+							)
+								path.replaceWith(body);
+						}
+					})
+					.process(source, { mode });
+				const expected = edit === "formatted" ? "formatted" : "literal";
+				expect(code).toBe(
+					fixture(
+						"markdown",
+						`review-autolink-label-collision-${expected}-expected`
+					).trimEnd()
+				);
+				const link = A.child(0, A.child(0, parseMarkdown(code)));
+				expect(A.type(link)).toBe(NodeType.Link);
+				expect(A.textOf(parser.Part.url, link)).toBe("/next");
+				if (edit === "formatted") {
+					expect(
+						A.children(link).some((node) => A.type(node) === NodeType.Emphasis)
+					).toBe(true);
+				} else {
+					expect(textChildrenValue(link)).toBe(body);
+				}
+			}
+		);
+	}
+
+	for (const mode of /** @type {const} */ (["beautify", "minify"])) {
+		it(`keeps literal autolink labels after destination edits in ${mode}`, () => {
+			const source = fixture(
+				"markdown",
+				"review-gfm-autolink-label-entity-tail"
+			)
+				.split("\n\n")[2]
+				.trimEnd();
+			const { code } = new SourceProcessor()
+				.use({
+					[NodeType.Link]: (path) => path.setText(parser.Part.url, "/next")
+				})
+				.process(source, { mode, dialect: "gfm" });
+			expect(code).toBe(
+				fixture(
+					"markdown",
+					"review-autolink-edited-destination-expected"
+				).trimEnd()
+			);
+			const link = A.child(
+				0,
+				A.child(0, parseMarkdown(code, 0, { dialect: "gfm" }))
+			);
+			expect(A.type(link)).toBe(NodeType.Link);
+			expect(A.textOf(parser.Part.url, link)).toBe("/next");
+			expect(textChildrenValue(link)).toBe(source);
+		});
+		it.each(["value", "fragment"])(
+			`keeps an edited autolink body %s in ${mode}`,
+			(edit) => {
+				const source = fixture(
+					"markdown",
+					"review-gfm-autolink-label-entity-tail"
+				)
+					.split("\n\n")[2]
+					.trimEnd();
+				const body = fixture("markdown", "spec-mixed-delimiters").split(
+					"\n\n"
+				)[0];
+				const { code } = new SourceProcessor()
+					.use({
+						[NodeType.Text]: (path) => {
+							if (path.within(NodeType.Link) && path.value() === source) {
+								if (edit === "value") path.setValue(body);
+								else path.replaceWith(body);
+							}
+						}
+					})
+					.process(source, { mode, dialect: "gfm" });
+				expect(code).toBe(
+					fixture(
+						"markdown",
+						`review-autolink-edited-${edit}-expected`
+					).trimEnd()
+				);
+				const link = A.child(
+					0,
+					A.child(0, parseMarkdown(code, 0, { dialect: "gfm" }))
+				);
+				expect(A.type(link)).toBe(NodeType.Link);
+				expect(A.textOf(parser.Part.url, link)).toBe(source);
+				const child = A.child(0, link);
+				expect(A.type(child)).toBe(
+					edit === "value" ? NodeType.Text : NodeType.Emphasis
+				);
+				if (edit === "value") expect(textChildrenValue(link)).toBe(body);
+			}
+		);
+	}
+
+	for (const mode of /** @type {const} */ (["beautify", "minify", "copy"])) {
+		it.each([
+			"review-joined-literal-backticks",
+			"review-joined-literal-backticks-chain"
+		])(`keeps literal runs joined by removal in %s, ${mode}`, (name) => {
+			const source = fixture("markdown", name);
+			const expected = fixture("markdown", `${name}-expected`);
+			const processor = new SourceProcessor().use({
+				[NodeType.Emphasis]: (path) => {
+					if (mode === "copy") path.replaceText("");
+					else path.remove();
+				}
+			});
+			const { code } =
+				mode === "copy"
+					? processor.process(source, { mode: "copy" })
+					: processor.process(source, { mode });
+			expect(inlineValues(code)).toEqual(inlineValues(expected));
+			if (mode === "copy") expect(code).toBe(expected);
+		});
+	}
+
+	it.each([false, true])(
+		"keeps code fences separate from edited literal backticks, reverse %s",
+		(reverse) => {
+			const parts = [
+				fixture("markdown", "spec-literal-backtick"),
+				fixture("markdown", "spec-code-fence-fragment")
+			];
+			if (reverse) parts.reverse();
+			const { code } = new SourceProcessor()
+				.use({
+					[NodeType.Text]: (path) => {
+						if (path.value() === "old") path.replaceWith(parts);
+					}
+				})
+				.process(fixture("markdown", "editor-old"), { mode: "beautify" });
+			const root = parseMarkdown(code);
+			const paragraph = A.child(0, root);
+			expect(A.childCount(paragraph)).toBe(2);
+			const first = A.child(0, paragraph);
+			const second = A.child(1, paragraph);
+			expect([A.type(first), A.type(second)]).toEqual(
+				reverse
+					? [NodeType.InlineCode, NodeType.Text]
+					: [NodeType.Text, NodeType.InlineCode]
+			);
+			expect([A.value(first), A.value(second)]).toEqual(
+				reverse ? ["bar", "`"] : ["`", "bar"]
+			);
+		}
+	);
+
+	it("parses mixed emphasis widths in replacement fragments", () => {
+		/** @type {number[]} */
+		const seen = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Text]: (path) => {
+					if (path.value() === "old") {
+						path.replaceWith(
+							fixture("markdown", "spec-mixed-delimiters").split("\n\n")[0]
+						);
+					}
+				},
+				[NodeType.Emphasis]: () => seen.push(NodeType.Emphasis),
+				[NodeType.Strong]: () => seen.push(NodeType.Strong)
+			})
+			.process(fixture("markdown", "editor-old"), { mode: "beautify" });
+		expect(seen).toEqual([NodeType.Emphasis, NodeType.Strong]);
+	});
+
+	it("rejects an outer link around a link in replacement fragments", () => {
+		/** @type {string[]} */
+		const seen = [];
+		new SourceProcessor()
+			.use({
+				[NodeType.Text]: (path) => {
+					if (path.value() === "old") {
+						path.replaceWith(
+							fixture("markdown", "spec-nested-links").split("\n\n")[0]
+						);
+					}
+				},
+				[NodeType.Link]: (path) => seen.push(path.textOf(parser.Part.url) || "")
+			})
+			.process(fixture("markdown", "editor-old"), { mode: "beautify" });
+		expect(seen).toEqual(["c"]);
+	});
+
+	/** @type {[number, string[]][]} */
+	const scopeReplacements = [
+		[6, ["~~*a~~", "*c*"]],
+		[7, ["*b~~ c*"]],
+		[8, ["_b~~ c_d_"]]
+	];
+	it.each(scopeReplacements)(
+		"keeps GFM emphasis scope in replacement fragment %s",
+		(index, expected) => {
+			/** @type {string[]} */
+			const seen = [];
+			new SourceProcessor()
+				.use({
+					[NodeType.Text]: (path) => {
+						if (path.value() === "old") {
+							path.replaceWith(
+								fixture("markdown", "spec-gfm-delete-emphasis-scope")
+									.trimEnd()
+									.split("\n\n")[index]
+							);
+						}
+					},
+					[NodeType.Delete]: (path) => seen.push(path.source()),
+					[NodeType.Emphasis]: (path) => seen.push(path.source())
+				})
+				.process(fixture("markdown", "editor-old"), {
+					mode: "beautify",
+					dialect: "gfm"
+				});
+			expect(seen).toEqual(expected);
+		}
+	);
+
 	it("replaces inline nodes and visits the replacement", () => {
 		/** @type {(string | number)[]} */
 		const seen = [];
