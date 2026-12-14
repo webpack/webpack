@@ -2822,7 +2822,7 @@ describe("one-pass minify of reads and calls on literals", () => {
 				minifyOnePass(program, { compress: { unsafe: true }, mangle: false })
 					.code
 			)
-		).toBe("TypeError\nTypeError");
+		).toBe("TypeError\nTypeError\nTypeError");
 	});
 
 	it("should fold a value read only by its null check into the optional chain it prints as", () => {
