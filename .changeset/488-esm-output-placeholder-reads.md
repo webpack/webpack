@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Read emitted JavaScript and CSS for placeholders only when a build wrote one.
+Read emitted JavaScript, CSS and HTML for placeholders only when a build wrote one.

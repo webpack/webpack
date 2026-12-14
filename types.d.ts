@@ -3448,6 +3448,7 @@ type CodeGenerationResultData = Omit<
 	Map<
 		keyof exports.AllCodeGenerationSchemas,
 		| string
+		| number
 		| boolean
 		| AssetInfo
 		| string[]
@@ -41684,6 +41685,11 @@ declare namespace exports {
 		 * whether a CSS module's generated CSS holds a public path placeholder, so rendering it reads the text only then
 		 */
 		cssPublicPathPlaceholders: boolean;
+
+		/**
+		 * the sentinel kinds an HTML module's generated code holds, as `HtmlGenerator.SENTINELS` bits, so passes that resolve one kind read the text only then
+		 */
+		htmlSentinels: number;
 
 		/**
 		 * the stand-in for marker text an HTML module spells itself, put back once its page resolves the markers
