@@ -3009,6 +3009,29 @@ describe("ironclad/compiled programs", () => {
 		expect(runs(compiled)).toEqual(runs(javascript));
 	});
 
+	it("matches Node.js on the parser's settings, word sets, record pools and cached spans", async () => {
+		expect(
+			await differences("parser-pools", [
+				...callsOf("scan", [
+					["if let x import", 0, false, false],
+					["if let x import", 5, true, true],
+					["if let x import", 3, false, true],
+					["var class", 5, false, false]
+				]),
+				...callsOf("pooled", [[0], [1], [3]]),
+				...callsOf("spans", [
+					[0, 0],
+					[3, 9]
+				]),
+				...callsOf("tagged", [
+					[4, "box"],
+					[0, ""]
+				]),
+				...callsOf("release", [[]])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on an option that is a callback or an array, one 64-bit value told apart by `Array.isArray`", async () => {
 		const fs = require("fs");
 		const {
