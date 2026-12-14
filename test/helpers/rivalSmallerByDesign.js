@@ -10,6 +10,11 @@
 /** @type {["OXC_SMALLER" | "SWC_SMALLER", string, string[]][]} */
 const BY_DESIGN = [
 	[
+		"OXC_SMALLER",
+		"The equivalent short-circuit guards trade gzip bytes as the mangled names change. The rival gains one gzip byte while adding one raw byte.",
+		["swc minifier: fixture/projects/underscore/8/input.js"]
+	],
+	[
 		"SWC_SMALLER",
 		"A script global can have a setter and getter. Reading the switch case can yield a different value from the initializer.",
 		["terser compress: issue-1750/case_2"]

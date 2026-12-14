@@ -1,126 +1,130 @@
 ## tokenizes: tokens
 
 ```
-function[0,8] name[9,12] ([12,13] )[13,14] {[15,16] name[18,21] name[22,25] =[26,27] num[28,29] ;[29,30] name[32,35] name[36,41] =[42,43] name[44,52] .[52,53] name[53,58] ;[58,59] for[61,64] ([65,66] name[66,69] [[70,71] name[71,75] ,[75,76] name[77,82] ][82,83] name[84,86] name[87,92] )[92,93] name[94,97] _=[98,100] name[101,105] +/-[106,107] name[108,113] ;[113,114] return[116,122] name[123,126] ;[126,127] }[128,129] function[130,138] name[139,147] ([147,148] )[148,149] {[150,151] name[153,156] name[157,160] =[161,162] num[163,164] ;[164,165] name[167,170] name[171,176] =[177,178] name[179,187] .[187,188] name[188,193] ;[193,194] for[196,199] ([200,201] name[201,204] [[205,206] name[206,214] ,[214,215] name[216,221] ][221,222] name[223,225] name[226,231] )[231,232] name[233,236] _=[237,239] name[240,248] +/-[249,250] name[251,256] ;[256,257] return[259,265] name[266,269] ;[269,270] }[271,272] name[273,283] .[283,284] name[284,292] =[293,294] {[295,296] name[298,301] name[302,307] ([307,308] )[308,309] {[310,311] name[314,321] .[321,322] name[322,325] ([325,326] string[326,332|327,331]="read" )[332,333] ;[333,334] return[337,343] [[344,345] [[345,346] num[346,347] ,[347,348] num[349,350] ][350,351] ,[351,352] [[353,354] num[354,355] ,[355,356] num[357,358] ][358,359] ][359,360] ;[360,361] }[363,364] }[365,366] ;[366,367] name[368,375] .[375,376] name[376,379] ([379,380] name[380,383] ([383,384] )[384,385] ,[385,386] name[387,395] ([395,396] )[396,397] )[397,398] ;[398,399] name[400,407] .[407,408] name[408,411] ([411,412] name[412,415] ([415,416] )[416,417] ,[417,418] name[419,427] ([427,428] )[428,429] )[429,430] ;[430,431] end=432
+export[0,6] function[7,15] name[16,19] ([19,20] )[20,21] {[22,23] name[25,28] name[29,32] =[33,34] num[35,36] ;[36,37] name[39,42] name[43,48] =[49,50] name[51,59] .[59,60] name[60,65] ;[65,66] for[68,71] ([72,73] name[73,76] [[77,78] name[78,82] ,[82,83] name[84,89] ][89,90] name[91,93] name[94,99] )[99,100] name[101,104] _=[105,107] name[108,112] +/-[113,114] name[115,120] ;[120,121] return[123,129] name[130,133] ;[133,134] }[135,136] export[137,143] function[144,152] name[153,161] ([161,162] )[162,163] {[164,165] name[167,170] name[171,174] =[175,176] num[177,178] ;[178,179] name[181,184] name[185,190] =[191,192] name[193,201] .[201,202] name[202,207] ;[207,208] for[210,213] ([214,215] name[215,218] [[219,220] name[220,228] =[229,230] num[231,232] ,[232,233] name[234,239] ][239,240] name[241,243] name[244,249] )[249,250] name[251,254] _=[255,257] name[258,266] +/-[267,268] name[269,274] ;[274,275] return[277,283] name[284,287] ;[287,288] }[289,290] name[291,301] .[301,302] name[302,310] =[311,312] {[313,314] name[316,319] name[320,325] ([325,326] )[326,327] {[328,329] name[332,339] .[339,340] name[340,343] ([343,344] string[344,350|345,349]="read" )[350,351] ;[351,352] return[355,361] [[362,363] [[363,364] num[364,365] ,[365,366] num[367,368] ][368,369] ,[369,370] [[371,372] num[372,373] ,[373,374] num[375,376] ][376,377] ][377,378] ;[378,379] }[381,382] }[383,384] ;[384,385] name[386,393] .[393,394] name[394,397] ([397,398] name[398,401] ([401,402] )[402,403] ,[403,404] name[405,413] ([413,414] )[414,415] )[415,416] ;[416,417] name[418,425] .[425,426] name[426,429] ([429,430] name[430,433] ([433,434] )[434,435] ,[435,436] name[437,445] ([445,446] )[446,447] )[447,448] ;[448,449] end=450
 ```
 
 ## parses: tree
 
 ```
-Program[0,432] sourceType="module"
-  body[0]: FunctionDeclaration[0,129]
-    id: Identifier[9,12] name="sum"
-    body: BlockStatement[15,129]
-      body[0]: VariableDeclaration[18,30] kind="let"
-        declarations: VariableDeclarator[22,29]
-          id: Identifier[22,25] name="sum"
-          init: Literal[28,29] value=0 raw="0"
-      body[1]: VariableDeclaration[32,59] kind="let"
-        declarations: VariableDeclarator[36,58]
-          id: Identifier[36,41] name="pairs"
-          init: MemberExpression[44,58]
-            object: Identifier[44,52] name="fixtures"
-            property: Identifier[53,58] name="pairs"
-      body[2]: ForOfStatement[61,114]
-        left: VariableDeclaration[66,83] kind="let"
-          declarations: VariableDeclarator[70,83]
-            id: ArrayPattern[70,83]
-              elements[0]: Identifier[71,75] name="left"
-              elements[1]: Identifier[77,82] name="right"
-        right: Identifier[87,92] name="pairs"
-        body: ExpressionStatement[94,114]
-          expression: AssignmentExpression[94,113] operator="+="
-            left: Identifier[94,97] name="sum"
-            right: BinaryExpression[101,113] operator="+"
-              left: Identifier[101,105] name="left"
-              right: Identifier[108,113] name="right"
-      body[3]: ReturnStatement[116,127]
-        argument: Identifier[123,126] name="sum"
-  body[1]: FunctionDeclaration[130,272]
-    id: Identifier[139,147] name="shadowed"
-    body: BlockStatement[150,272]
-      body[0]: VariableDeclaration[153,165] kind="let"
-        declarations: VariableDeclarator[157,164]
-          id: Identifier[157,160] name="sum"
-          init: Literal[163,164] value=0 raw="0"
-      body[1]: VariableDeclaration[167,194] kind="let"
-        declarations: VariableDeclarator[171,193]
-          id: Identifier[171,176] name="pairs"
-          init: MemberExpression[179,193]
-            object: Identifier[179,187] name="fixtures"
-            property: Identifier[188,193] name="pairs"
-      body[2]: ForOfStatement[196,257]
-        left: VariableDeclaration[201,222] kind="let"
-          declarations: VariableDeclarator[205,222]
-            id: ArrayPattern[205,222]
-              elements[0]: Identifier[206,214] name="fixtures"
-              elements[1]: Identifier[216,221] name="right"
-        right: Identifier[226,231] name="pairs"
-        body: ExpressionStatement[233,257]
-          expression: AssignmentExpression[233,256] operator="+="
-            left: Identifier[233,236] name="sum"
-            right: BinaryExpression[240,256] operator="+"
-              left: Identifier[240,248] name="fixtures"
-              right: Identifier[251,256] name="right"
-      body[3]: ReturnStatement[259,270]
-        argument: Identifier[266,269] name="sum"
-  body[2]: ExpressionStatement[273,367]
-    expression: AssignmentExpression[273,366] operator="="
-      left: MemberExpression[273,292]
-        object: Identifier[273,283] name="globalThis"
-        property: Identifier[284,292] name="fixtures"
-      right: ObjectExpression[295,366]
-        properties: Property[298,364] kind="get"
-          key: Identifier[302,307] name="pairs"
-          value: FunctionExpression[307,364]
-            body: BlockStatement[310,364]
-              body[0]: ExpressionStatement[314,334]
-                expression: CallExpression[314,333]
-                  callee: MemberExpression[314,325]
-                    object: Identifier[314,321] name="console"
-                    property: Identifier[322,325] name="log"
-                  arguments: Literal[326,332] value="read" raw="\"read\""
-              body[1]: ReturnStatement[337,361]
-                argument: ArrayExpression[344,360]
-                  elements[0]: ArrayExpression[345,351]
-                    elements[0]: Literal[346,347] value=1 raw="1"
-                    elements[1]: Literal[349,350] value=2 raw="2"
-                  elements[1]: ArrayExpression[353,359]
-                    elements[0]: Literal[354,355] value=3 raw="3"
-                    elements[1]: Literal[357,358] value=4 raw="4"
-  body[3]: ExpressionStatement[368,399]
-    expression: CallExpression[368,398]
-      callee: MemberExpression[368,379]
-        object: Identifier[368,375] name="console"
-        property: Identifier[376,379] name="log"
-      arguments[0]: CallExpression[380,385]
-        callee: Identifier[380,383] name="sum"
-      arguments[1]: CallExpression[387,397]
-        callee: Identifier[387,395] name="shadowed"
-  body[4]: ExpressionStatement[400,431]
-    expression: CallExpression[400,430]
-      callee: MemberExpression[400,411]
-        object: Identifier[400,407] name="console"
-        property: Identifier[408,411] name="log"
-      arguments[0]: CallExpression[412,417]
-        callee: Identifier[412,415] name="sum"
-      arguments[1]: CallExpression[419,429]
-        callee: Identifier[419,427] name="shadowed"
+Program[0,450] sourceType="module"
+  body[0]: ExportNamedDeclaration[0,136]
+    declaration: FunctionDeclaration[7,136]
+      id: Identifier[16,19] name="sum"
+      body: BlockStatement[22,136]
+        body[0]: VariableDeclaration[25,37] kind="let"
+          declarations: VariableDeclarator[29,36]
+            id: Identifier[29,32] name="sum"
+            init: Literal[35,36] value=0 raw="0"
+        body[1]: VariableDeclaration[39,66] kind="let"
+          declarations: VariableDeclarator[43,65]
+            id: Identifier[43,48] name="pairs"
+            init: MemberExpression[51,65]
+              object: Identifier[51,59] name="fixtures"
+              property: Identifier[60,65] name="pairs"
+        body[2]: ForOfStatement[68,121]
+          left: VariableDeclaration[73,90] kind="let"
+            declarations: VariableDeclarator[77,90]
+              id: ArrayPattern[77,90]
+                elements[0]: Identifier[78,82] name="left"
+                elements[1]: Identifier[84,89] name="right"
+          right: Identifier[94,99] name="pairs"
+          body: ExpressionStatement[101,121]
+            expression: AssignmentExpression[101,120] operator="+="
+              left: Identifier[101,104] name="sum"
+              right: BinaryExpression[108,120] operator="+"
+                left: Identifier[108,112] name="left"
+                right: Identifier[115,120] name="right"
+        body[3]: ReturnStatement[123,134]
+          argument: Identifier[130,133] name="sum"
+  body[1]: ExportNamedDeclaration[137,290]
+    declaration: FunctionDeclaration[144,290]
+      id: Identifier[153,161] name="shadowed"
+      body: BlockStatement[164,290]
+        body[0]: VariableDeclaration[167,179] kind="let"
+          declarations: VariableDeclarator[171,178]
+            id: Identifier[171,174] name="sum"
+            init: Literal[177,178] value=0 raw="0"
+        body[1]: VariableDeclaration[181,208] kind="let"
+          declarations: VariableDeclarator[185,207]
+            id: Identifier[185,190] name="pairs"
+            init: MemberExpression[193,207]
+              object: Identifier[193,201] name="fixtures"
+              property: Identifier[202,207] name="pairs"
+        body[2]: ForOfStatement[210,275]
+          left: VariableDeclaration[215,240] kind="let"
+            declarations: VariableDeclarator[219,240]
+              id: ArrayPattern[219,240]
+                elements[0]: AssignmentPattern[220,232]
+                  left: Identifier[220,228] name="fixtures"
+                  right: Literal[231,232] value=0 raw="0"
+                elements[1]: Identifier[234,239] name="right"
+          right: Identifier[244,249] name="pairs"
+          body: ExpressionStatement[251,275]
+            expression: AssignmentExpression[251,274] operator="+="
+              left: Identifier[251,254] name="sum"
+              right: BinaryExpression[258,274] operator="+"
+                left: Identifier[258,266] name="fixtures"
+                right: Identifier[269,274] name="right"
+        body[3]: ReturnStatement[277,288]
+          argument: Identifier[284,287] name="sum"
+  body[2]: ExpressionStatement[291,385]
+    expression: AssignmentExpression[291,384] operator="="
+      left: MemberExpression[291,310]
+        object: Identifier[291,301] name="globalThis"
+        property: Identifier[302,310] name="fixtures"
+      right: ObjectExpression[313,384]
+        properties: Property[316,382] kind="get"
+          key: Identifier[320,325] name="pairs"
+          value: FunctionExpression[325,382]
+            body: BlockStatement[328,382]
+              body[0]: ExpressionStatement[332,352]
+                expression: CallExpression[332,351]
+                  callee: MemberExpression[332,343]
+                    object: Identifier[332,339] name="console"
+                    property: Identifier[340,343] name="log"
+                  arguments: Literal[344,350] value="read" raw="\"read\""
+              body[1]: ReturnStatement[355,379]
+                argument: ArrayExpression[362,378]
+                  elements[0]: ArrayExpression[363,369]
+                    elements[0]: Literal[364,365] value=1 raw="1"
+                    elements[1]: Literal[367,368] value=2 raw="2"
+                  elements[1]: ArrayExpression[371,377]
+                    elements[0]: Literal[372,373] value=3 raw="3"
+                    elements[1]: Literal[375,376] value=4 raw="4"
+  body[3]: ExpressionStatement[386,417]
+    expression: CallExpression[386,416]
+      callee: MemberExpression[386,397]
+        object: Identifier[386,393] name="console"
+        property: Identifier[394,397] name="log"
+      arguments[0]: CallExpression[398,403]
+        callee: Identifier[398,401] name="sum"
+      arguments[1]: CallExpression[405,415]
+        callee: Identifier[405,413] name="shadowed"
+  body[4]: ExpressionStatement[418,449]
+    expression: CallExpression[418,448]
+      callee: MemberExpression[418,429]
+        object: Identifier[418,425] name="console"
+        property: Identifier[426,429] name="log"
+      arguments[0]: CallExpression[430,435]
+        callee: Identifier[430,433] name="sum"
+      arguments[1]: CallExpression[437,447]
+        callee: Identifier[437,445] name="shadowed"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-function sum() {
+export function sum() {
   let sum = 0;
   let pairs = fixtures.pairs;
   for (let [left, right] of pairs) sum += left + right;
   return sum;
 }
-function shadowed() {
+export function shadowed() {
   let sum = 0;
   let pairs = fixtures.pairs;
-  for (let [fixtures, right] of pairs) sum += fixtures + right;
+  for (let [fixtures = 0, right] of pairs) sum += fixtures + right;
   return sum;
 }
 globalThis.fixtures =
@@ -137,7 +141,7 @@ console.log(sum(), shadowed());
 ## prints {"mode":"minify"}: code
 
 ```
-function sum(){let sum=0;let pairs=fixtures.pairs;for(let[left,right]of pairs)sum+=left+right;return sum}function shadowed(){let sum=0;let pairs=fixtures.pairs;for(let[fixtures,right]of pairs)sum+=fixtures+right;return sum}globalThis.fixtures={get pairs(){console.log("read");return[[1,2],[3,4]]}};console.log(sum(),shadowed());console.log(sum(),shadowed());
+export function sum(){let sum=0;let pairs=fixtures.pairs;for(let[left,right]of pairs)sum+=left+right;return sum}export function shadowed(){let sum=0;let pairs=fixtures.pairs;for(let[fixtures=0,right]of pairs)sum+=fixtures+right;return sum}globalThis.fixtures={get pairs(){console.log("read");return[[1,2],[3,4]]}};console.log(sum(),shadowed());console.log(sum(),shadowed());
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
@@ -149,16 +153,16 @@ function sum(){let sum=0;for(let[left,right]of fixtures.pairs)sum+=left+right;re
 ## prints {"mode":"copy"}: code
 
 ```
-function sum() {
+export function sum() {
 	let sum = 0;
 	let pairs = fixtures.pairs;
 	for (let [left, right] of pairs) sum += left + right;
 	return sum;
 }
-function shadowed() {
+export function shadowed() {
 	let sum = 0;
 	let pairs = fixtures.pairs;
-	for (let [fixtures, right] of pairs) sum += fixtures + right;
+	for (let [fixtures = 0, right] of pairs) sum += fixtures + right;
 	return sum;
 }
 globalThis.fixtures = {
@@ -170,4 +174,10 @@ globalThis.fixtures = {
 console.log(sum(), shadowed());
 console.log(sum(), shadowed());
 
+```
+
+## prints {"mode":"minify","compress":{"passes":2},"mangle":false,"module":true}: code
+
+```
+export function sum(){let sum=0;for(let[left,right]of fixtures.pairs)sum+=left+right;return sum}export function shadowed(){let sum=0,pairs=fixtures.pairs;for(let[fixtures=0,right]of pairs)sum+=fixtures+right;return sum}globalThis.fixtures={get pairs(){console.log("read");return[[1,2],[3,4]]}},console.log(sum(),shadowed()),console.log(sum(),shadowed());
 ```
