@@ -7,6 +7,15 @@ const {
 /** @import { Compiler, Configuration, ParserState } from "../../../../" */
 /** @import { PreparsedAst } from "../../../../lib/module/Parser.js" */
 
+/**
+ * Waits for a timer, so the work after it is truly asynchronous.
+ * @returns {Promise<void>} resolves after the timer fires
+ */
+const nextTimer = () =>
+	new Promise((resolve) => {
+		setTimeout(resolve, 1);
+	});
+
 class AsyncJavascriptParser extends JavascriptParser {
 	/**
 	 * @param {string | Buffer | PreparsedAst} source input source
@@ -14,9 +23,7 @@ class AsyncJavascriptParser extends JavascriptParser {
 	 * @returns {Promise<ParserState>} state
 	 */
 	async parse(source, state) {
-		await new Promise((resolve) => {
-			setTimeout(resolve, 1);
-		});
+		await nextTimer();
 		if (/rejected\.js$/.test(state.module.resource)) {
 			throw new Error("async parse boom");
 		}

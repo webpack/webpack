@@ -2,6 +2,15 @@
 
 /** @import { Compiler, Configuration, Generator } from "../../../../" */
 
+/**
+ * Waits for a timer, so the work after it is truly asynchronous.
+ * @returns {Promise<void>} resolves after the timer fires
+ */
+const nextTimer = () =>
+	new Promise((resolve) => {
+		setTimeout(resolve, 1);
+	});
+
 /** @type {Configuration} */
 module.exports = {
 	module: {
@@ -35,9 +44,7 @@ module.exports = {
 							const generate = generator.generate.bind(generator);
 							/** @type {Generator["generate"]} */
 							generator.generate = async (module, generateContext) => {
-								await new Promise((resolve) => {
-									setTimeout(resolve, 1);
-								});
+								await nextTimer();
 								if (/rejected\.js$/.test(module.resource)) {
 									throw new Error("async generate boom");
 								}
