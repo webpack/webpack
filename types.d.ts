@@ -41728,6 +41728,11 @@ declare namespace exports {
 		contentHash: string;
 
 		/**
+		 * set when an asset module's url comes from its rule's own public path
+		 */
+		rulePublicPath: true;
+
+		/**
 		 * what each class or id name of a CSS module becomes, for an HTML page that names them
 		 */
 		cssLocals: Map<string, string>;
