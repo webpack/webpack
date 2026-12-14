@@ -5,6 +5,21 @@ type EXPECTED_OBJECT = object;
 // `unknown` is its real type and the coverage report leaves it out.
 type ThrownValue = unknown;
 
+// Ironclad's number types (tooling/ironclad/SUBSET.md): each is what it holds on
+// Node.js to TypeScript, and the width the compiler gives it.
+type i8 = number;
+type i16 = number;
+type i32 = number;
+type i64 = bigint;
+type u8 = number;
+type u16 = number;
+type u32 = number;
+type u64 = bigint;
+type isize = number;
+type usize = number;
+type f32 = number;
+type f64 = number;
+
 /**
  * What a loader keeps between its pitch and normal phase, by key. webpack keeps
  * none of its own, so it starts empty, which only an interface can be.
