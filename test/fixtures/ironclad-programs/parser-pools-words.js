@@ -94,4 +94,13 @@ const releaseWords = () => {
 	wordLists.clear();
 };
 
-module.exports = { WordList, editionOf, releaseWords, wordsMatcher };
+// A line terminator, as the tokenizer's `lineBreak` another file tests with.
+const lineBreak = /\r\n?|\n|\u2028|\u2029/;
+
+module.exports = {
+	WordList,
+	editionOf,
+	lineBreak,
+	releaseWords,
+	wordsMatcher
+};

@@ -741,7 +741,14 @@ function owns moves out of it, Rust's partial move, the field left empty for
 the record's drop. `const x = items[i];` tested next by `if (x === undefined)`
 is Rust's `items.get(i)`: past the end it gives none. A borrowed `@shared`
 value returned is one holder more, `Rc::clone`. `Map#clear` frees the table's
-blocks too. `let x = map.get(k); if (x === undefined) { x = v;
+blocks too. A call's new array or object read in place, `stack().top`, is
+Rust's temporary, released when its statement ends, and one whose result is
+unused, `stack.pop();`, is let go at once. A `@shared` field bound to a name,
+`const prevType = this.type`, is one holder more, so the field may be written
+meanwhile. A labeled loop is left or continued by its label, `continue
+outer`, and `a, b` runs both, giving `b`. A regular expression another file
+declares is run as it runs there, unless it keeps a `lastIndex`.
+`let x = map.get(k); if (x === undefined) { x = v;
 map.set(k, x); }` is Rust's `map.entry(k).or_insert_with(|| v)`, and an
 array's `items[i]` put back by `items[i] = x` is `get_or_insert_with`. An
 array's item is lent as a field is. `new Array(n)` of items that may be absent
