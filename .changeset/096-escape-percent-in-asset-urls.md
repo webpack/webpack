@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Escape percent signs in asset, page, hint and source map URLs.
+Escape percent signs in asset, page, hint, source map and CSS HMR URLs.
