@@ -17,9 +17,12 @@ const SINKS = { onWord: undefined };
 /**
  * @param {string} text words
  * @param {SinkOptions=} options where they go
- * @returns {i32} how many words were read
+ * @returns {i32} how many words were read, times 100, and how many the array held before
  */
 const read = (text, options = {}) => {
+	const { onWord } = options;
+	// How many words the array held before, as a failed parse takes back what it wrote.
+	const before = Array.isArray(onWord) ? onWord.length : -1;
 	SINKS.onWord = options.onWord;
 	let count = 0;
 	let start = 0;
@@ -37,7 +40,7 @@ const read = (text, options = {}) => {
 		}
 	}
 	SINKS.onWord = undefined;
-	return count;
+	return count * 100 + before;
 };
 
 module.exports = { read };

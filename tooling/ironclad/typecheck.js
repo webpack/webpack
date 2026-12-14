@@ -1146,7 +1146,8 @@ const emptyFacts = () => ({
 	specializations: new Map(),
 	calls: new Map(),
 	aliases: new Map(),
-	shared: new Set()
+	shared: new Set(),
+	widened: new Map()
 });
 
 /**
@@ -1219,6 +1220,7 @@ const moduleFactsOf = (filename) => {
  * @property {Map<string, string>} calls each call of such a function, by its `start:end` range, after `name#k@` in a copy, with the copy it calls
  * @property {Map<string, string>} aliases each top-level `const a = f` naming a function, with the function
  * @property {Set<string>} shared each class marked `@shared`, whose instances are counted as Rust's `Rc<T>`
+ * @property {Map<string, Map<string, string | null>>} widened each class another file declares, with the fields an intersection `C & { … }` here adds to it
  */
 
 /**
@@ -1846,6 +1848,11 @@ const checkNumbers = (code, filename, facts) => {
 		if (trimmed.startsWith("readonly ")) return typeIn(trimmed.slice(9));
 		const compiledAs = compiledTypedefs.get(trimmed);
 		if (compiledAs !== undefined) return typeIn(compiledAs);
+		// `typeof C` of a class: the class as a value, which `new` makes a `C` of.
+		const classValue = /^typeof\s+([A-Za-z_$][\w$]*)$/.exec(trimmed);
+		if (classValue !== null && classes.has(classValue[1])) {
+			return `typeof ${classValue[1]}`;
+		}
 		// `(T)`: the type in parentheses, as `(string | undefined)[]` writes one.
 		if (wrapped(trimmed)) return typeIn(trimmed.slice(1, -1));
 		const members = unionMembers(trimmed);
@@ -1941,6 +1948,34 @@ const checkNumbers = (code, filename, facts) => {
 			const [owner] = owners;
 			if (owners.size === 1 && owner !== null) return typeIn(owner);
 		}
+		// `C & { pos: number }` of a class: `C` with those fields too, absent until set,
+		// as acorn adds `pos` and `raisedAt` to the `SyntaxError` it throws.
+		const widened = /^([A-Za-z_$][\w$]*)\s*&\s*\{([^]*)\}$/.exec(trimmed);
+		if (
+			widened !== null &&
+			classes.has(widened[1]) &&
+			!typedefProperties.has(widened[1])
+		) {
+			const fields = /** @type {Map<string, string | null>} */ (
+				classes.get(widened[1])
+			);
+			for (const member of recordMembers(widened[2])) {
+				const field =
+					/^(?:readonly\s+)?([A-Za-z_$][\w$]*)\??\s*:\s*([^]+)$/.exec(member);
+				if (field === null || fields.has(field[1])) continue;
+				const type = typeIn(`(${field[2]}) | undefined`);
+				fields.set(field[1], type);
+				if (facts) {
+					let added = facts.widened.get(widened[1]);
+					if (added === undefined) {
+						added = new Map();
+						facts.widened.set(widened[1], added);
+					}
+					added.set(field[1], type);
+				}
+			}
+			return widened[1];
+		}
 		// `A & { p?: undefined }`: `A`, whose `p` reads as `undefined` either way.
 		const narrowed = /^([A-Za-z_$][\w$]*)\s*&\s*\{([^]*)\}$/.exec(trimmed);
 		if (
@@ -1957,6 +1992,17 @@ const checkNumbers = (code, filename, facts) => {
 			/^(?:(Omit|Partial)<\s*([A-Za-z_$][\w$]*)\s*(?:,\s*([^<>]+))?>|([A-Za-z_$][\w$]*))\s*(?:&\s*\{([^]*)\})?$/.exec(
 				trimmed
 			);
+		// `Partial<R>` of a record already read: that record, whose fields stay as they are.
+		if (
+			derived !== null &&
+			derived[1] === "Partial" &&
+			derived[3] === undefined &&
+			derived[5] === undefined &&
+			!typedefProperties.has(derived[2])
+		) {
+			const record = typeIn(derived[2]);
+			if (record !== null && record.startsWith("record#")) return record;
+		}
 		const base =
 			derived === null
 				? undefined
@@ -4439,7 +4485,11 @@ const checkNumbers = (code, filename, facts) => {
 						site.name(key)
 					);
 					const read =
-						member === null || member.parameters !== null ? null : member.type;
+						member === null ||
+						(member.parameters !== null &&
+							arrayOrFunctionOf(unwrapped(member.type)) === null)
+							? null
+							: member.type;
 					if (fallback !== 0) typeOf(fallback);
 					names.push([
 						name,
@@ -4471,6 +4521,26 @@ const checkNumbers = (code, filename, facts) => {
 		const typeOf = (node) => {
 			const value = typeOfNode(node);
 			if (facts) facts.types.set(rangeKey(site, node), value.type);
+			// A cast down a class family, `/** @type {SyntaxError} */ (error)`, reads it as that class.
+			if (
+				(site.type(node) === NodeType.Identifier ||
+					site.type(node) === NodeType.MemberExpression ||
+					site.type(node) === NodeType.NewExpression) &&
+				value.type !== null &&
+				classes.has(value.type)
+			) {
+				// Read for the fields it adds too, `SyntaxError & { pos: number }`.
+				const down = castOf(node);
+				if (
+					down !== null &&
+					down !== value.type &&
+					classes.has(down) &&
+					extendsClass(down, value.type)
+				) {
+					if (facts) facts.types.set(rangeKey(site, node), down);
+					return of(down);
+				}
+			}
 			// A literal cast, `/** @type {T} */ ([…])`, is shaped as a `T`.
 			const cast =
 				site.type(node) === NodeType.ArrayExpression ||
@@ -4529,6 +4599,10 @@ const checkNumbers = (code, filename, facts) => {
 				case NodeType.Identifier: {
 					const name = site.name(node);
 					const type = lookup(name);
+					// A class named as a value: `typeof C`, which `new` makes a `C` of.
+					if (type === null && classes.has(name) && !signatures.has(name)) {
+						return of(`typeof ${name}`);
+					}
 					// The global `NaN` and `Infinity`, which no local hides.
 					if (type === null && (name === "NaN" || name === "Infinity")) {
 						return of("f64");
@@ -4554,6 +4628,8 @@ const checkNumbers = (code, filename, facts) => {
 					if (operator === "!") return of("bool");
 					if (operator === "~") return of("i32");
 					if (operator === "+") return of("f64");
+					// `typeof x`, compared with a literal: what the compiler tells from the type.
+					if (operator === "typeof") return of("string");
 					if (operator === "-") {
 						return argument.literal === null
 							? argument
@@ -4695,8 +4771,15 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				case NodeType.NewExpression: {
 					const callee = site.field(0, Field.callee, node);
-					const name =
+					const called =
 						site.type(callee) === NodeType.Identifier ? site.name(callee) : "";
+					// A binding of `typeof C`, a class passed as a value: it makes a `C`.
+					const bound = called === "" ? null : lookup(called);
+					const name =
+						bound !== null && bound.startsWith("typeof ")
+							? bound.slice(7)
+							: called;
+					if (bound !== null && name !== called) typeOf(callee);
 					if (classes.has(name)) {
 						checkArguments(node, methodOf(name, "constructor"));
 						return of(name);
@@ -4995,6 +5078,18 @@ const checkNumbers = (code, filename, facts) => {
 					condition(site.field(0, Field.test, node));
 					const consequent = site.field(0, Field.consequent, node);
 					const alternate = site.field(0, Field.alternate, node);
+					// `Array.isArray(x) ? x.length : 0`: the test narrows the first side, as `if` does.
+					const narrowed = narrowingOf(site.field(0, Field.test, node));
+					if (
+						narrowed !== null &&
+						!isAbsentLiteral(consequent) &&
+						!isAbsentLiteral(alternate)
+					) {
+						scopes.push(narrowed);
+						const first = typeOf(consequent);
+						scopes.pop();
+						return unify(first, typeOf(alternate), node);
+					}
 					// One branch `undefined` or `null`: Rust's `Option`, `None` on that side.
 					for (const [absent, present] of [
 						[consequent, alternate],

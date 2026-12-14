@@ -1724,7 +1724,17 @@ const compile = async (
 		 */
 		const addProgramClasses = (facts, prefix, file) => {
 			for (const [className, fields] of facts.classes) {
-				if (facts.origins.has(className)) continue;
+				if (facts.origins.has(className)) {
+					// Fields an intersection here adds to a class another file declares.
+					const declared = programClasses.get(className);
+					const added = facts.widened.get(className);
+					if (declared !== undefined && added !== undefined) {
+						for (const [field, type] of added) {
+							if (!declared.has(field)) declared.set(field, type);
+						}
+					}
+					continue;
+				}
 				// A record's shape is one class, whichever file writes it.
 				if (className.startsWith("record#") && classPrefixes.has(className)) {
 					continue;
@@ -4743,6 +4753,13 @@ const compile = async (
 						case NodeType.Identifier: {
 							// The global `NaN` and `Infinity`, which no local hides.
 							const named = site.name(node);
+							// A class named as a value, `typeof C`: nothing to hold, `new` makes a `C`.
+							if (programClasses.has(named) && !lookupLocal(named)) {
+								return {
+									expression: module.i32.const(0),
+									type: `typeof ${named}`
+								};
+							}
 							if (
 								(named === "NaN" || named === "Infinity") &&
 								!lookupLocal(named)
@@ -4835,6 +4852,65 @@ const compile = async (
 								return {
 									expression:
 										operator === "===" ? absent : module.i32.eqz(absent),
+									type: "bool"
+								};
+							}
+							// `typeof x === "number"`: told from `x`'s type, absent or not where it may be.
+							for (const [asked, literal] of [
+								[left, right],
+								[right, left]
+							]) {
+								if (
+									(operator !== "===" && operator !== "!==") ||
+									site.type(asked) !== NodeType.UnaryExpression ||
+									site.textOf(Part.operator, asked) !== "typeof" ||
+									site.type(literal) !== NodeType.Literal ||
+									typeof site.value(literal) !== "string"
+								) {
+									continue;
+								}
+								const argument = site.field(0, Field.argument, asked);
+								const type = typeAt(argument);
+								const base = optionalBase(type);
+								const named = (/** @type {string} */ held) =>
+									held === "string" || isText(held)
+										? "string"
+										: held === "bool"
+											? "boolean"
+											: SMALL_INTEGER_BITS.has(held) ||
+												  held === "f64" ||
+												  held === "f32"
+												? "number"
+												: functionOf(held) !== null
+													? "function"
+													: "object";
+								const wanted = site.value(literal);
+								/** @type {ExpressionRef} */
+								let same;
+								if (base === null) {
+									same = module.block(
+										null,
+										[
+											module.drop(valueAs(argument, type)),
+											module.i32.const(named(type) === wanted ? 1 : 0)
+										],
+										binaryen.i32
+									);
+								} else {
+									const absent = isAbsent(valueAs(argument, type), type);
+									same =
+										wanted === "undefined"
+											? absent
+											: named(base) === wanted
+												? module.i32.eqz(absent)
+												: module.block(
+														null,
+														[module.drop(absent), module.i32.const(0)],
+														binaryen.i32
+													);
+								}
+								return {
+									expression: operator === "===" ? same : module.i32.eqz(same),
 									type: "bool"
 								};
 							}
@@ -5162,6 +5238,17 @@ const compile = async (
 						[handle],
 						kind === "has" ? binaryen.i32 : wasmType(type, binaryen)
 					);
+				};
+
+				/**
+				 * @param {number} callee what `new` is given
+				 * @returns {string} the class it makes: its name, or a binding's `typeof C`
+				 */
+				const classNamed = (callee) => {
+					const name = site.name(callee);
+					if (!lookupLocal(name)) return name;
+					const { type } = lookup(name, callee);
+					return type.startsWith("typeof ") ? type.slice(7) : name;
 				};
 
 				/**
@@ -11368,21 +11455,42 @@ const compile = async (
 						) {
 							throw notSupported(property);
 						}
-						const { name: imported } = hostImport("get", type, site.name(key));
-						if (isText(read.type)) usesStrings = true;
 						const wasm = wasmType(bound, binaryen);
 						const local = addLocal(wasm);
-						current.code.push(
-							module.local.set(
-								local,
-								hostGet(
-									imported,
-									module.local.get(holder, binaryen.i32),
-									read.type,
-									"get"
+						const either = arrayOrFunctionOf(unwrapped(read.type) || read.type);
+						if (either !== null) {
+							current.code.push(
+								module.local.set(
+									local,
+									hostEither(
+										holder,
+										type,
+										site.name(key),
+										/** @type {{ parameters: string[] }} */ (
+											functionOf(either.fn)
+										).parameters
+									)
 								)
-							)
-						);
+							);
+						} else {
+							const { name: imported } = hostImport(
+								"get",
+								type,
+								site.name(key)
+							);
+							if (isText(read.type)) usesStrings = true;
+							current.code.push(
+								module.local.set(
+									local,
+									hostGet(
+										imported,
+										module.local.get(holder, binaryen.i32),
+										read.type,
+										"get"
+									)
+								)
+							);
+						}
 						// A string the host gives is new; one it leaves out is the default.
 						if (fallback !== 0) {
 							current.code.push(
@@ -12023,7 +12131,7 @@ const compile = async (
 					if (
 						callee === 0 ||
 						site.type(callee) !== NodeType.Identifier ||
-						!extendsClass(site.name(callee), type)
+						!extendsClass(classNamed(callee), type)
 					) {
 						throw new Refusal(
 							"an owning binding needs a `new` value, a call that returns one, or a binding to move",
@@ -12031,7 +12139,7 @@ const compile = async (
 						);
 					}
 					// A subclass's instance may be owned as its base, as `Box<dyn Base>`.
-					const made = site.name(callee);
+					const made = classNamed(callee);
 					if (ARRAY_ELEMENTS.has(made)) {
 						usesArrayHelpers = true;
 						const items = site.field(0, Field.arguments, node);
@@ -12129,14 +12237,14 @@ const compile = async (
 							)
 						);
 					}
-					// A symbol's slot, `$kText`, starts `undefined`: zero, but for a number's own sentinel.
+					// A field that may be absent starts so, as a symbol's slot or an added field does:
+					// zero, but for a number's own sentinel; the constructor sets the rest.
 					const { fields: slots } =
 						/** @type {{ fields: Map<string, { offset: number, type: string | null }> }} */ (
 							layouts.get(made)
 						);
-					for (const [slot, { offset, type: held }] of slots) {
+					for (const { offset, type: held } of slots.values()) {
 						if (
-							slot.startsWith("$") &&
 							held !== null &&
 							optionalBase(held) !== null &&
 							wasmType(held, binaryen) !== binaryen.i32
@@ -13043,6 +13151,60 @@ const compile = async (
 				};
 
 				/**
+				 * A host's member that is a function or an array: its array lent, else its
+				 * function through a trampoline taking `wanted`, else `undefined`.
+				 * @param {number} handle a local holding the host's object
+				 * @param {string} host its type
+				 * @param {string} property the member
+				 * @param {string[]} wanted the parameters a call passes
+				 * @returns {ExpressionRef} the 64-bit value
+				 */
+				const hostEither = (handle, host, property, wanted) => {
+					const read = () => module.local.get(handle, binaryen.i32);
+					const pointer = addLocal(binaryen.i32);
+					return module.block(
+						null,
+						[
+							module.local.set(
+								pointer,
+								module.call(
+									hostImport("get", host, property).name,
+									[read()],
+									binaryen.i32
+								)
+							),
+							module.if(
+								module.local.get(pointer, binaryen.i32),
+								module.i64.or(
+									module.i64.const(ARRAY_VARIANT),
+									module.i64.extend_u(module.local.get(pointer, binaryen.i32))
+								),
+								module.if(
+									module.call(
+										hostImport("has", host, property).name,
+										[read()],
+										binaryen.i32
+									),
+									module.i64.or(
+										module.i64.shl(
+											module.i64.extend_u(
+												module.i32.const(
+													tableIndexOf(hostTrampoline(host, property, wanted))
+												)
+											),
+											module.i64.const(BigInt(32))
+										),
+										module.i64.extend_u(read())
+									),
+									module.i64.const(ABSENT_FUNCTION)
+								)
+							)
+						],
+						binaryen.i64
+					);
+				};
+
+				/**
 				 * A host's function kept as a value, `options.parseError`: the table
 				 * index of a function calling the host's, with the host object's handle
 				 * as its frame, as Rust's `Box<dyn Fn>` holds what it calls; absent when
@@ -13919,6 +14081,22 @@ const compile = async (
 				 */
 				const lowerReturn = (given) => {
 					const argument = given === 0 ? 0 : liveOf(given);
+					// `return undefined` in an `@overload` copy whose type has no `undefined`:
+					// the overload says it is never reached, Rust's `unreachable!()`.
+					if (
+						argument !== 0 &&
+						copy !== undefined &&
+						isUndefined(argument) &&
+						returns !== "void" &&
+						optionalBase(returns) === null &&
+						!isOwned(returns) &&
+						!isText(returns)
+					) {
+						current.code.push(module.unreachable());
+						current.terminator = { kind: "unreachable" };
+						current = newBlock();
+						return;
+					}
 					// `return f()` in a function returning nothing: the call runs, then nothing returns.
 					if (argument !== 0 && returns === "void") {
 						lowerEffect(argument);

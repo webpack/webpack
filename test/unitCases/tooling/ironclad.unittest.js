@@ -2965,6 +2965,14 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on acorn's forms: fields added to an error, a cast down, `typeof`, a class as a value, `Partial` of a record and an overload's unreached `return undefined`", async () => {
+		expect(
+			await differences("acorn-forms", [
+				...callsOf("forms", [[4], [3], [-1], [0]])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on an option that is a callback or an array, one 64-bit value told apart by `Array.isArray`", async () => {
 		const fs = require("fs");
 		const {
