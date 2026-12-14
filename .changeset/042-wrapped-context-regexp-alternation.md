@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Apply filename boundaries to every alternative in dynamic import contexts.
+Fix context regexps from cloned `new RegExp` calls and wrapped alternatives.
