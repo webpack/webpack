@@ -352,6 +352,25 @@ jobs:
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
+  # `*.nodetest.js` hold webpack's own path and file URL functions to those of
+  # the running Node.js, so they run on the latest LTS alone; `unit` covers the
+  # same lines through cases recorded from Node.js, so this job uploads nothing.
+  node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Use Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+          cache: yarn
+
+      - run: node tooling/retry.js yarn --frozen-lockfile
+
+      - run: yarn test:node --ci
+
   # Every suite from here down is held behind the three cheap ones, which are
   # also the three a merge needs: each costs tens of runner-minutes, and a tree
   # that fails `lint`, `basic` or `unit` is not going to land on what they say.
