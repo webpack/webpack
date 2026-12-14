@@ -16,7 +16,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12404/input.js",
 			"swc minifier: fixture/issues/12643/runtime/input.js",
 			"swc minifier: fixture/issues/2558/1/input.js",
-			"swc minifier: fixture/issues/5280/input.js",
 			"swc minifier: fixture/issues/6422/1/input.js",
 			"swc minifier: fixture/issues/7287/1/input.js",
 			"swc minifier: fixture/issues/8718/3/input.js",
@@ -587,6 +586,14 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc takes a relation of unknown operands, and a class's static computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
 		["swc minifier: fixture/pr/11814_class_effect_order/input.js"]
+	],
+	[
+		"webpack keeps loop tests whose operands it has not proven primitive",
+		["terser compress: loops/issue_2740_4"]
+	],
+	[
+		"swc factors identical call tails across a relational test where webpack currently needs a test without effects",
+		["swc minifier: fixture/projects/angular/4/input.js"]
 	]
 ];
 

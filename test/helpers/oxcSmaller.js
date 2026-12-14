@@ -118,11 +118,7 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/do-while-false-terminal-jump/labels/input.js",
 			"swc exec: terser_reduce_vars_unsafe_evaluate_escaped",
 			"terser compress: reduce_vars/unsafe_evaluate_escaped",
-			"swc exec: terser_properties_join_object_assignments_undefined_1",
-			"swc exec: terser_properties_join_object_assignments_undefined_2",
 			"swc minifier: full/size/54531ba076299b43c00a0d234240369f93371a41/input.js",
-			"terser compress: properties/join_object_assignments_undefined_2",
-			"terser compress: properties/join_object_assignments_undefined_1",
 			"swc minifier: fixture/next/feeback-plotly/1/input.js",
 			"swc minifier: fixture/issues/9186/1/input.js",
 			"swc minifier: fixture/issues/12213/shadowed-object/input.js",
@@ -726,6 +722,12 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc takes a relation of unknown operands, and a class's static computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
 		[
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:6707edcf",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:94cacb1f",
+			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:ffca1351",
+			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:1e74211c",
+			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:84b30fc1",
+			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:308ef147",
 			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:058afa31",
 			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:7bd2777e",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:1858505e",
@@ -747,6 +749,10 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: pure_funcs/relational",
 			"terser compress: typescript/typescript_disabled_call_type_parameters_are_valid_js"
 		]
+	],
+	[
+		"oxc factors identical call tails across a relational test where webpack currently needs a test without effects",
+		["swc minifier: fixture/projects/angular/4/input.js"]
 	]
 ];
 

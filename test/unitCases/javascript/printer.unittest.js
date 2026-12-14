@@ -5851,3 +5851,170 @@ describe("one-pass discarded collapsed literals", () => {
 		}
 	});
 });
+
+describe("one-pass readonly copies of straight values", () => {
+	it("should propagate a readonly copy after its source value folds", () => {
+		const source = fixture("javascript", "one-pass-readonly-straight-copy");
+		const options = { compress: {}, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		expect(code).toContain("console.log(6,1,1)");
+		expect(runProgram(source)).toBe("6 1 1");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should preserve scope, rollback and reference-sensitive reads", () => {
+		const source = fixture("javascript", "minify-readonly-copy-boundaries");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const expected = runProgram(source);
+		expect(expected).toContain("global 5 7");
+		expect(expected).toContain("captured 5,7");
+		expect(expected).toContain("before ReferenceError");
+		expect(expected).toContain("delete false");
+		expect(expected).toContain("heritage TypeError");
+		let code = source;
+		for (let index = 0; index < 3; index++) {
+			const next = minifyOnePass(code, options).code;
+			expect(runProgram(next)).toBe(expected);
+			expect(
+				minifyOnePass(code, { ...options, source: "input.js", content: code })
+					.code
+			).toBe(next);
+			code = next;
+		}
+	});
+});
+
+describe("discarded relational conversions", () => {
+	it("should keep swapped comparison parentheses stable after discarded sequence items", () => {
+		const source = fixture(
+			"javascript",
+			"minify-swapped-comparison-sequence-start"
+		);
+		const options = { compress: {}, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(minifyOnePass(code, options).code).toBe(code);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should keep conversions through replaced prototype methods", () => {
+		const source = fixture(
+			"javascript",
+			"minify-relational-prototype-conversions"
+		);
+		const expected = runProgram(source);
+		expect(expected).toBe("regexp value\nregexp string\narray value\ndone");
+		for (const compress of [{}, { unsafe: true, pureConversions: false }]) {
+			const options = { compress, mangle: false };
+			let input = source;
+			for (let index = 0; index < 3; index++) {
+				const { code } = minifyOnePass(input, options);
+				expect(runProgram(code)).toBe(expected);
+				expect(
+					minifyOnePass(input, {
+						...options,
+						source: "input.js",
+						content: input
+					}).code
+				).toBe(code);
+				input = code;
+			}
+		}
+	});
+
+	it("should preserve observable conversions before removing unread expressions", () => {
+		const source = fixture(
+			"javascript",
+			"minify-discarded-relational-conversions"
+		);
+		const expected = runProgram(source);
+		expect(expected).toBe(
+			"convert\nconvert\nconvert\nconvert\nconvert\n1\nconvert\nconvert\ndone"
+		);
+		for (const compress of [
+			{},
+			{ pureConversions: true },
+			{ unsafe: true, pureConversions: false }
+		]) {
+			const options = { compress, mangle: false };
+			let input = source;
+			for (let index = 0; index < 3; index++) {
+				const { code } = minifyOnePass(input, options);
+				expect(runProgram(code)).toBe(expected);
+				expect(
+					minifyOnePass(input, {
+						...options,
+						source: "input.js",
+						content: input
+					}).code
+				).toBe(code);
+				input = code;
+			}
+		}
+		const unsafe = minifyOnePass(source, {
+			compress: { unsafe: true },
+			mangle: false
+		}).code;
+		expect(runProgram(unsafe)).toBe("1\ndone");
+	});
+});
+
+describe("short computed undefined keys", () => {
+	it("should preserve bound keys, conversion effects and inferred names", () => {
+		const source = fixture(
+			"javascript",
+			"minify-computed-undefined-boundaries"
+		);
+		const options = { ecma: 2020, compress: {}, mangle: false };
+		const expected = runProgram(source);
+		expect(expected).toBe("convert\n2 3 4\nundefined");
+		let input = source;
+		for (let index = 0; index < 3; index++) {
+			const { code } = minifyOnePass(input, options);
+			expect(runProgram(code)).toBe(expected);
+			expect(
+				minifyOnePass(input, { ...options, source: "input.js", content: input })
+					.code
+			).toBe(code);
+			input = code;
+		}
+	});
+
+	it("should retain the shorter primitive key spelling on modern targets", () => {
+		const source = fixture("javascript", "one-pass-computed-undefined-key");
+		const options = { ecma: 2020, compress: {}, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("{[void 0]:1}");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(minifyOnePass(code, options).code).toBe(code);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const legacy = minifyOnePass(source, { ...options, ecma: 5 }).code;
+		expect(legacy).toContain("{undefined:1}");
+		expect(runProgram(legacy)).toBe(runProgram(source));
+		for (const compress of [
+			{ ie8: true },
+			{ computedProps: false },
+			{ globalDefs: { undefined: "undefined" } }
+		]) {
+			const { code: kept } = minifyOnePass(source, { ...options, compress });
+			expect(kept).not.toContain("{[void 0]:1}");
+			expect(runProgram(kept)).toBe(runProgram(source));
+		}
+		const withDefinitions = minifyOnePass(source, {
+			...options,
+			compress: { globalDefs: { other: 1 } }
+		}).code;
+		expect(withDefinitions).toContain("{[void 0]:1}");
+		expect(runProgram(withDefinitions)).toBe(runProgram(source));
+	});
+});

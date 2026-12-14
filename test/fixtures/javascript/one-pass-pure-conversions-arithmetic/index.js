@@ -1,5 +1,5 @@
-// Unless `pure_conversions` is false no `valueOf` or `toString` runs, as
-// terser and swc assume, so an unread operation drops; a bigint mix may throw.
+// Arithmetic conversions follow `pure_conversions`; a BigInt mix may throw.
+// Relations and loose equality retain possible operand conversion by default.
 function unread(a, b) {
 	a + b;
 	a < b;

@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Reduce JavaScript minifier gaps while preserving class heritage checks.
+Reduce JavaScript minifier gaps while preserving coercion and heritage checks.

@@ -1,11 +1,11 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "(n(l>1?\"c\":\"d\"))",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: a dropped call's one argument, a conditional, takes parentheses before it prints, though it prints as a call its branches merge into, which a second pass leaves bare"
+		"why": "known gap: removing calls and retaining relational effects changes the source characters ranked for mangling on another pass"
 	},
 	{
 		"relation": "second pass",

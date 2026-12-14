@@ -113,7 +113,7 @@ function f(a,b){var p=a+b,q=-a,r=a in b,s=a instanceof b,t=`${a}`,u=!a,v=typeof 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a,b){-a,a in b,a instanceof b,`${a}`,+a,a==b,~a}
+function f(a,b){-a,a in b,a instanceof b,`${a}`,a<b,+a,a==b,~a}
 ```
 
 ## prints {"mode":"copy"}: code
