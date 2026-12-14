@@ -13052,10 +13052,10 @@ const compile = async (
 				 * @returns {ExpressionRef | null} the value, `null` when it is no host's function
 				 */
 				const hostFunctionValue = (node, type) => {
+					const target = unwrapped(type) || type;
+					const called = functionOf(target);
 					if (
-						functionOf(unwrapped(type)) === null ||
-						// A function or an array is read as either, its array lent first.
-						arrayOrFunctionOf(unwrapped(type) || type) !== null ||
+						called === null ||
 						site.type(node) !== NodeType.MemberExpression ||
 						site.flag(Flag.computed, node)
 					) {
@@ -13068,31 +13068,72 @@ const compile = async (
 						property
 					);
 					if (member === undefined || member.parameters === null) return null;
+					if (member.parameters.includes(null) || member.returns === null) {
+						throw new Refusal(
+							`the host's \`${property}\` needs a type for each parameter and for what it returns`,
+							site.start(node)
+						);
+					}
+					// A function or an array is read as one where one goes, its array lent first.
+					const either =
+						member.type === null
+							? null
+							: arrayOrFunctionOf(unwrapped(member.type) || member.type);
+					if ((either === null) !== (arrayOrFunctionOf(target) === null)) {
+						return null;
+					}
 					const host = /** @type {string} */ (holder);
 					const handle = addLocal(binaryen.i32);
 					const read = () => module.local.get(handle, binaryen.i32);
+					// The host's function, through a trampoline taking what a call here passes.
+					const function_ = module.if(
+						module.call(
+							hostImport("has", host, property).name,
+							[read()],
+							binaryen.i32
+						),
+						module.i64.or(
+							module.i64.shl(
+								module.i64.extend_u(
+									module.i32.const(
+										tableIndexOf(
+											hostTrampoline(host, property, called.parameters)
+										)
+									)
+								),
+								module.i64.const(BigInt(32))
+							),
+							module.i64.extend_u(read())
+						),
+						module.i64.const(ABSENT_FUNCTION)
+					);
+					if (either === null) {
+						return module.block(
+							null,
+							[module.local.set(handle, valueAs(object, host)), function_],
+							binaryen.i64
+						);
+					}
+					const pointer = addLocal(binaryen.i32);
 					return module.block(
 						null,
 						[
 							module.local.set(handle, valueAs(object, host)),
-							module.if(
+							module.local.set(
+								pointer,
 								module.call(
-									hostImport("has", host, property).name,
+									hostImport("get", host, property).name,
 									[read()],
 									binaryen.i32
-								),
+								)
+							),
+							module.if(
+								module.local.get(pointer, binaryen.i32),
 								module.i64.or(
-									module.i64.shl(
-										module.i64.extend_u(
-											module.i32.const(
-												tableIndexOf(hostTrampoline(host, property))
-											)
-										),
-										module.i64.const(BigInt(32))
-									),
-									module.i64.extend_u(read())
+									module.i64.const(ARRAY_VARIANT),
+									module.i64.extend_u(module.local.get(pointer, binaryen.i32))
 								),
-								module.i64.const(ABSENT_FUNCTION)
+								function_
 							)
 						],
 						binaryen.i64
@@ -13102,14 +13143,22 @@ const compile = async (
 				/**
 				 * @param {string} host a host's object type
 				 * @param {string} property one of its functions
+				 * @param {string[]=} wanted the parameters a call passes, when fewer than it takes
 				 * @returns {string} a function of the module calling it, given the object's handle as its frame
 				 */
-				const hostTrampoline = (host, property) => {
-					const name = `ironclad.host.fn:${host}.${property}`;
+				const hostTrampoline = (host, property, wanted) => {
+					const { name: imported, member } = hostImport("call", host, property);
+					const all = /** @type {string[]} */ (member.parameters);
+					// Called with fewer, those past them are absent, as JavaScript leaves them.
+					const parameters =
+						wanted === undefined || wanted.length >= all.length
+							? all
+							: all.slice(0, wanted.length);
+					const name = `ironclad.host.fn:${host}.${property}${
+						parameters === all ? "" : `/${parameters.length}`
+					}`;
 					if (hostTrampolines.has(name)) return name;
 					hostTrampolines.add(name);
-					const { name: imported, member } = hostImport("call", host, property);
-					const parameters = /** @type {string[]} */ (member.parameters);
 					const returns = /** @type {string} */ (member.returns);
 					module.addFunction(
 						name,
@@ -13124,9 +13173,18 @@ const compile = async (
 							[
 								module.local.get(0, binaryen.i32),
 								module.i32.const(parameters.length),
-								...parameters.map((type, i) =>
-									module.local.get(i + 1, wasmType(type, binaryen))
-								)
+								...all.map((type, i) => {
+									const wasm = wasmType(type, binaryen);
+									if (i < parameters.length) {
+										return module.local.get(i + 1, wasm);
+									}
+									// Not passed: the host sees only as many as the count says.
+									return wasm === binaryen.i64
+										? module.i64.const(BigInt(0))
+										: wasm === binaryen.f64
+											? module.f64.const(0)
+											: module.i32.const(0);
+								})
 							],
 							wasmType(returns, binaryen)
 						)
