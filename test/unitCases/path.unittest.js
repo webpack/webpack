@@ -135,12 +135,39 @@ describe("path", () => {
 			expect(() => functions.resolve(invalid)).toThrow(TypeError);
 			expect(() => functions.relative("a", invalid)).toThrow(TypeError);
 			expect(() => functions.basename("a", invalid)).toThrow(
-				'The "suffix" argument must be of type string. Received number'
+				expect.objectContaining({
+					code: "ERR_INVALID_ARG_TYPE",
+					message:
+						'The "suffix" argument must be of type string. Received type number (42)'
+				})
 			);
 		}
 		expect(() =>
 			ours.pathToFileURL(/** @type {string} */ (/** @type {unknown} */ (null)))
 		).toThrow('The "path" argument must be of type string. Received null');
+	});
+
+	it.each([
+		[null, "null"],
+		[undefined, "undefined"],
+		[-0, "type number (-0)"],
+		[BigInt(1), "type bigint (1n)"],
+		[true, "type boolean (true)"],
+		[Symbol("s"), "type symbol (Symbol(s))"],
+		[function named() {}, "function named"],
+		[new (class Custom {})(), "an instance of Custom"],
+		[Object.create(null), "[Object: null prototype] {}"]
+	])("should describe %p as Node.js does", (value, received) => {
+		expect(() =>
+			ours.posix.normalize(
+				/** @type {string} */ (/** @type {unknown} */ (value))
+			)
+		).toThrow(
+			expect.objectContaining({
+				code: "ERR_INVALID_ARG_TYPE",
+				message: `The "path" argument must be of type string. Received ${received}`
+			})
+		);
 	});
 
 	it.each(WIN32_QUIRKS)(
@@ -206,22 +233,92 @@ describe("path", () => {
 	});
 
 	it.each([
-		["\\\\server", "Missing UNC resource path"],
-		["\\\\\\a", "Empty UNC servername"],
-		["\\\\C:\\a", "Invalid URL"],
-		["\\\\ a\\b", "Invalid URL"]
-	])("should refuse the UNC path %j", (input, message) => {
-		expect(() => ours.pathToFileURL(input, { windows: true })).toThrow(message);
+		[
+			"\\\\server",
+			"ERR_INVALID_ARG_VALUE",
+			"The argument 'path' Missing UNC resource path. Received '\\\\\\\\server'"
+		],
+		[
+			"\\\\\\it's",
+			"ERR_INVALID_ARG_VALUE",
+			"The argument 'path' Empty UNC servername. Received \"\\\\\\\\\\\\it's\""
+		],
+		["\\\\C:\\a", "ERR_INVALID_URL", "Invalid URL"],
+		["\\\\ a\\b", "ERR_INVALID_URL", "Invalid URL"],
+		["\\\\a b\\c", "ERR_INVALID_URL", "Invalid URL"]
+	])("should refuse the UNC path %j with %s", (input, code, message) => {
+		expect(() => ours.pathToFileURL(input, { windows: true })).toThrow(
+			expect.objectContaining({ code, message })
+		);
 	});
 
 	it.each([
-		["http://example.com/a", false, "The URL must be of scheme file"],
-		["file://host/a", false, 'File URL host must be "localhost" or empty'],
-		["file:///a%2fb", false, "must not include encoded / characters"],
-		["file:///C:/a%5Cb", true, "must not include encoded \\ or / characters"],
-		["file:///a/b", true, "File URL path must be absolute"]
-	])("should refuse %j with windows: %s", (input, windows, message) => {
-		expect(() => ours.fileURLToPath(input, { windows })).toThrow(message);
+		["\\\\a\"b'c", "`\\\\\\\\a\"b'c`"],
+		["\\\\a`b\"c'", "'\\\\\\\\a`b\"c\\''"],
+		["\\\\a\"b'c`${", "'\\\\\\\\a\"b\\'c`${'"],
+		[
+			"\\\\\t\u0001\u007f\u0085\ud800\ud83d\ude00\b\f\r\u000b",
+			"'\\\\\\\\\\t\\x01\\x7F\\x85\\ud800\ud83d\ude00\\b\\f\\r\\x0B'"
+		],
+		[
+			`\\\\${"x".repeat(40)}\n${"y".repeat(40)}\n`,
+			`'\\\\\\\\${"x".repeat(40)}\\n' +\n  '${"y".repeat(40)}\\n'`
+		],
+		[`\\\\${"z".repeat(200)}`, `'\\\\\\\\${"z".repeat(123)}...`]
+	])(
+		"should quote the refused UNC path %j as Node.js does",
+		(input, received) => {
+			expect(() => ours.pathToFileURL(input, { windows: true })).toThrow(
+				expect.objectContaining({
+					message: `The argument 'path' Missing UNC resource path. Received ${received}`
+				})
+			);
+		}
+	);
+
+	it.each([
+		[
+			"http://example.com/a",
+			false,
+			"ERR_INVALID_URL_SCHEME",
+			"must be of scheme"
+		],
+		[
+			"file://host/a",
+			false,
+			"ERR_INVALID_FILE_URL_HOST",
+			'"localhost" or empty'
+		],
+		[
+			"file:///a%2fb",
+			false,
+			"ERR_INVALID_FILE_URL_PATH",
+			"encoded / characters"
+		],
+		["file:///C:/a%5Cb", true, "ERR_INVALID_FILE_URL_PATH", "encoded \\ or /"],
+		["file:///a/b", true, "ERR_INVALID_FILE_URL_PATH", "path must be absolute"]
+	])("should refuse %j with windows: %s", (input, windows, code, message) => {
+		expect(() => ours.fileURLToPath(input, { windows })).toThrow(
+			expect.objectContaining({
+				code,
+				message: expect.stringContaining(message)
+			})
+		);
+	});
+
+	it("should give the parts of a refused UNC URL as Node.js does", () => {
+		expect(() => ours.pathToFileURL("\\\\a b\\c", { windows: true })).toThrow(
+			expect.objectContaining({ input: "\\c", base: "a b" })
+		);
+	});
+
+	it("should give a refused file URL path as Node.js does", () => {
+		expect(() => ours.fileURLToPath(new URL("file:///a%2F"))).toThrow(
+			expect.objectContaining({ input: "file:///a%2F" })
+		);
+		expect(() =>
+			ours.fileURLToPath(/** @type {string} */ (/** @type {unknown} */ (42)))
+		).toThrow(expect.objectContaining({ code: "ERR_INVALID_ARG_TYPE" }));
 	});
 
 	it("should read a UNC file URL as a UNC path", () => {

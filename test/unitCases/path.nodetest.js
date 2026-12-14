@@ -53,13 +53,22 @@ const RUNS = 20000;
 
 /**
  * @param {() => string | boolean} run call to make
- * @returns {string | boolean} its result, or the name of the error it threw
+ * @returns {string | boolean} its result, or the error it threw: name, code, message and URL parts
  */
 const outcome = (run) => {
 	try {
 		return run();
 	} catch (err) {
-		return `throws ${/** @type {Error} */ (err).name}`;
+		const error =
+			/** @type {Error & { code?: string, input?: string, base?: string }} */
+			(err);
+		return `throws ${JSON.stringify([
+			error.name,
+			error.code,
+			error.message,
+			error.input,
+			error.base
+		])}`;
 	}
 };
 
@@ -348,6 +357,60 @@ describe("path against the running Node.js", () => {
 						) {
 							differences.push(value);
 						}
+					}
+				}
+			}
+			expect(differences).toEqual([]);
+		});
+
+		it("should quote a refused UNC path in its error as Node.js does", () => {
+			const random = createRandom(7);
+			const tokens = ALPHABET.filter(
+				(token) => !token.includes("/") && !token.includes("\\")
+			);
+			/** @type {string[]} */
+			const differences = [];
+			for (let i = 0; i < RUNS / 10; i++) {
+				let value = "\\\\";
+				const length = Math.floor(random() * (random() < 0.2 ? 120 : 8));
+				for (let token = 0; token < length; token++) {
+					value += tokens[Math.floor(random() * tokens.length)];
+				}
+				if (
+					outcome(() => ours.pathToFileURL(value, { windows: true }).href) !==
+					outcome(() => url.pathToFileURL(value, { windows: true }).href)
+				) {
+					differences.push(describeCall("pathToFileURL", [value]));
+				}
+			}
+			expect(differences).toEqual([]);
+		});
+
+		it("should refuse what isn't a string or URL as Node.js does", () => {
+			class Custom {}
+			const values = [
+				...[null, undefined, 0, -0, 1.5, NaN, 1n, true, Symbol("s")],
+				...[() => {}, function named() {}, {}, [], new Custom()],
+				...[Object.create(null), new URL("http://a/"), { href: "x" }]
+			];
+			/** @type {string[]} */
+			const differences = [];
+			for (const value of values) {
+				const input = /** @type {string} */ (/** @type {unknown} */ (value));
+				for (const [name, ourFunction, nodeFunction] of [
+					["fileURLToPath", ours.fileURLToPath, url.fileURLToPath],
+					["pathToFileURL", ours.pathToFileURL, url.pathToFileURL],
+					["normalize", ours.posix.normalize, nodePath.posix.normalize]
+				]) {
+					const call = /** @type {(value: string) => unknown} */ (ourFunction);
+					const nodeCall = /** @type {(value: string) => unknown} */ (
+						nodeFunction
+					);
+					if (
+						outcome(() => String(call(input))) !==
+						outcome(() => String(nodeCall(input)))
+					) {
+						differences.push(`${name}(${String(value)})`);
 					}
 				}
 			}
