@@ -19,7 +19,7 @@ const {
 	getNodeVersion,
 	getSubPath,
 	isRelativePath,
-	decodeUrlPath,
+	toServedPath,
 	urlToPath,
 	urlToRelativePath
 } = require("./RunnerHelpers");
@@ -640,8 +640,18 @@ class TestRunner {
 					this.require
 				),
 				importScripts: (/** @type {string} */ url) => {
-					expect(url).toMatch(/^https:\/\/test\.cases\/path\//);
-					this.require(this.outputDirectory, urlToRelativePath(url));
+					// a relative url resolves against the worker's location, as in a browser
+					const { origin, pathname, search, hash } = new URL(
+						url,
+						"https://test.cases/path/index.js"
+					);
+					expect(origin).toBe("https://test.cases");
+					// a chunk may sit above the output directory (`allowOutside`)
+					const file = path.posix.relative("/path", pathname);
+					this.require(
+						this.outputDirectory,
+						urlToRelativePath(`${file}${search}${hash}`)
+					);
 				},
 				module: mod,
 				exports: mod.exports,
@@ -788,17 +798,20 @@ class TestRunner {
 						module,
 						importAttributes
 					) => {
+						const request = specifier.replace(
+							/https:\/\/example.com\/public\/path\//,
+							"./"
+						);
+						// `require` maps a test URL to its file itself; decoding it here too
+						// would read `%2541` as `A`
 						const normalizedSpecifier = specifier.startsWith("file:")
 							? `./${path.relative(
 									path.dirname(identifier),
 									fileURLToPath(specifier)
 								)}`
-							: decodeUrlPath(
-									specifier.replace(
-										/https:\/\/example.com\/public\/path\//,
-										"./"
-									)
-								);
+							: isRelativePath(request)
+								? toServedPath(request)
+								: request;
 
 						const res = await this.require(
 							path.dirname(identifier),
@@ -858,9 +871,7 @@ class TestRunner {
 										)
 								),
 								// a static import names a URL, so its escapes are decoded
-								isRelativePath(specifier)
-									? decodeUrlPath(specifier)
-									: specifier,
+								isRelativePath(specifier) ? toServedPath(specifier) : specifier,
 								{ esmReturnStatus: ESModuleStatus.Unlinked }
 							),
 							referencingModule.context,

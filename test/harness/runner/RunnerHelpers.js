@@ -46,14 +46,14 @@ const decodeUrlPath = (url) => {
 };
 
 /**
- * @param {string} url url
- * @param {string} outputDirectory outputDirectory
- * @returns {string} absolute path
+ * The file path a server reads for a URL path: cut at its query or fragment,
+ * then percent-decoded, so the harness finds exactly the files a server would.
+ * @param {string} url url path, maybe with a query or fragment
+ * @returns {string} the decoded file path
  */
-const urlToPath = (url, outputDirectory) => {
-	if (url.startsWith("https://test.cases/path/")) url = url.slice(24);
-	else if (url.startsWith("https://test.cases/")) url = url.slice(19);
-	return path.resolve(outputDirectory, `./${decodeUrlPath(url)}`);
+const toServedPath = (url) => {
+	const end = url.search(/[?#]/);
+	return decodeUrlPath(end === -1 ? url : url.slice(0, end));
 };
 
 /**
@@ -63,8 +63,16 @@ const urlToPath = (url, outputDirectory) => {
 const urlToRelativePath = (url) => {
 	if (url.startsWith("https://test.cases/path/")) url = url.slice(24);
 	else if (url.startsWith("https://test.cases/")) url = url.slice(19);
-	return `./${decodeUrlPath(url)}`;
+	return `./${toServedPath(url)}`;
 };
+
+/**
+ * @param {string} url url
+ * @param {string} outputDirectory outputDirectory
+ * @returns {string} absolute path
+ */
+const urlToPath = (url, outputDirectory) =>
+	path.resolve(outputDirectory, urlToRelativePath(url));
 
 /**
  * @returns {number[]} version arr
@@ -89,6 +97,7 @@ module.exports = {
 	getSubPath,
 	isRelativePath,
 	decodeUrlPath,
+	toServedPath,
 	urlToPath,
 	urlToRelativePath
 };
