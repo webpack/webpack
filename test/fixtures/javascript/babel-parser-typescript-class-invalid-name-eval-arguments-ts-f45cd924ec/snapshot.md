@@ -13,7 +13,7 @@ undefined
 ## parses: errors
 
 ```
-warning[6,10]:strict-eval-arguments-binding error[45,50]:unexpected-token
+warning[6,10]:strict-eval-arguments-binding warning[21,30]:strict-eval-arguments-binding error[45,50]:unexpected-token
 ```
 
 ## prints {"mode":"beautify"}: code

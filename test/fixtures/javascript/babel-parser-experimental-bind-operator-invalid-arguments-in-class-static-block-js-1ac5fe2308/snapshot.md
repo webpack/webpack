@@ -13,11 +13,11 @@ undefined
 ## parses: errors
 
 ```
-error[25,34]:arguments-in-class
+error[35,36]:unexpected-token
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-throws: Cannot use arguments in class static initialization block (3:4)
+throws: Unexpected token (3:14)
 ```

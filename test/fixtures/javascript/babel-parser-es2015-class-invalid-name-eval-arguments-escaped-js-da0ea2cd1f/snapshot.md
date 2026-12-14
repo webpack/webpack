@@ -20,7 +20,7 @@ Program[0,46] sourceType="module"
 ## parses: errors
 
 ```
-warning[6,15]:strict-eval-arguments-binding
+warning[6,15]:strict-eval-arguments-binding warning[26,40]:strict-eval-arguments-binding
 ```
 
 ## prints {"mode":"beautify"}: code

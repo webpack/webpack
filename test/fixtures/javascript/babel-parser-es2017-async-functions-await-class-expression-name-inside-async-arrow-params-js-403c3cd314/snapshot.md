@@ -13,7 +13,7 @@ undefined
 ## parses: errors
 
 ```
-warning[17,22]:await-not-in-async-context warning[17,22]:unexpected-reserved-word error[17,22]:await-binding-identifier
+warning[17,22]:await-not-in-async-context warning[17,22]:unexpected-reserved-word warning[17,22]:strict-eval-arguments-binding error[17,22]:await-binding-identifier
 ```
 
 ## prints {"mode":"beautify"}: code

@@ -7,31 +7,17 @@ const[0,5] name[6,7] name[8,10] end=11
 ## parses: tree
 
 ```
-Program[0,11] sourceType="module"
-  body[0]: VariableDeclaration[0,7] kind="const"
-    declarations: VariableDeclarator[6,7]
-      id: Identifier[6,7] name="x"
-  body[1]: ExpressionStatement[8,10]
-    expression: Identifier[8,10] name="of"
+undefined
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-const x;
-of;
+throws: Missing initializer in const declaration (1:7)
 ```
 
-## prints {"mode":"minify"}: code
+## parses: errors
 
 ```
-const x;of;
-```
-
-## prints {"mode":"copy"}: code
-
-```
-const x
-of
-
+error[7,7]:declaration-missing-initializer
 ```

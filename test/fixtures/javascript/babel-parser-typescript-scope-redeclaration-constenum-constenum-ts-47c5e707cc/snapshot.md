@@ -13,7 +13,7 @@ undefined
 ## parses: errors
 
 ```
-warning[6,10]:unexpected-reserved-word warning[6,10]:strict-eval-arguments-binding error[11,14]:unexpected-token
+warning[6,10]:unexpected-reserved-word warning[6,10]:strict-eval-arguments-binding error[10,10]:declaration-missing-initializer
 ```
 
 ## prints {"mode":"beautify"}: code
