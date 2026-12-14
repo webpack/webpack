@@ -201,8 +201,12 @@ A `@typedef` tagged `@ironclad C` is read as the class `C` its values are, as
 `CollectedComment` is the parser's `LazyComment`. `obj[kText]` of a module's
 `const kText = Symbol("text")` is the field `$kText`; one tagged
 `/** @ironclad T */` is a slot of that type that every class touching it
-holds, `undefined` at first and set through `&self` as Rust's `Cell`, as a
-getter caching what it reads does. A host's array of a class's instances is
+holds, `undefined` at first and set through `&self` as Rust's `Cell`, or
+`OnceCell` for an array or instance, as a getter caching what it reads does;
+a getter of `&self` lends a field it returns shared, `&T`. A `@typedef` tagged
+`@ironclad C` in another file reads as `C` too, its class coming with a
+function that takes or gives one, as `wordsRegexp`'s `RegExp` compiles as an
+interned word set. A host's array of a class's instances is
 lent empty and written back as plain objects: each field but the slots, and
 each getter of a string, number or boolean.
 
@@ -233,8 +237,17 @@ copy whose type has no `undefined` is never reached, Rust's `unreachable!()`.
 Every form derived from one typedef, `T`, `Omit<T, "k">`, `Partial<T>` and
 `T & { … }`, is one record family laid out as one record, the union of their
 fields, a field two forms type apart taking the wider; `T & { p?: undefined
-}` only narrows. A branded number, `number & { readonly treeNode?: T }`, and
-a generic alias giving one, `TreeOf<Program>`, are the number.
+}` only narrows. A family is one record across the program's files: a file
+deriving a form of another file's typedef reads its fields as written there,
+each name that file gives inlined or imported. A branded number, `number & {
+readonly treeNode?: T }`, and a generic alias giving one, `TreeOf<Program>`,
+are the number. A generic `@typedef {object}`, `@template R`, named with its
+types, `Pool<Slot>`, is a record of its own, as Rust's `Pool<T>` is one per
+`T`; `Pick<T, "a" | "b">` of a class or record is a record of those fields;
+and a record type's key may be a number or a string, `{ 5: string, "5module":
+string }`. `f64 | "latest"` meets a number as a double, its string's NaN
+comparing and adding as JavaScript's `NaN` does, and `x === true` of `boolean
+| "never"` compares it as the boolean it may be.
 
 A closure stored in a field or module state outlives its function, as
 Rust's `move` closure: it takes a copy of its function's frame, what it
@@ -703,7 +716,13 @@ borrowed unchecked, never moved.
 
 `const x = holder.field; holder.field = null;` is Rust's
 `let x = holder.field.take().unwrap();`: the value moves out whole, and an
-absent one stops the program. `let x = map.get(k); if (x === undefined) { x = v;
+absent one stops the program; with `= []` in place of `null`, it is Rust's
+`mem::take`, a new empty array left behind. `saved.field` of a record a
+function owns moves out of it, Rust's partial move, the field left empty for
+the record's drop. `const x = items[i];` tested next by `if (x === undefined)`
+is Rust's `items.get(i)`: past the end it gives none. A borrowed `@shared`
+value returned is one holder more, `Rc::clone`. `Map#clear` frees the table's
+blocks too. `let x = map.get(k); if (x === undefined) { x = v;
 map.set(k, x); }` is Rust's `map.entry(k).or_insert_with(|| v)`, and an
 array's `items[i]` put back by `items[i] = x` is `get_or_insert_with`. An
 array's item is lent as a field is. `new Array(n)` of items that may be absent

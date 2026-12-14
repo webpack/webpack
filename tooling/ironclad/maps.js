@@ -221,16 +221,22 @@ function mapGet(map, low, high) {
 }
 
 /**
- * Empties a table, keeping its blocks; its keys and values are released before, by their type.
+ * Empties a table and frees its blocks; its keys and values are released before, by their type.
  * @param {i32} map a table
  * @returns {void}
  */
 function mapClear(map) {
-	const buckets = load32(map + BUCKETS);
-	const capacity = load32(map + CAPACITY);
-	for (let i = 0; i < capacity; i++) store32(buckets + i * 4, 0);
+	// Its blocks go back too, as V8 gives a cleared `Map` a new small table.
+	const entries = load32(map + ENTRIES);
+	if (entries !== 0) {
+		release(entries);
+		release(load32(map + BUCKETS));
+	}
 	store32(map + SIZE, 0);
 	store32(map + USED, 0);
+	store32(map + CAPACITY, 0);
+	store32(map + BUCKETS, 0);
+	store32(map + ENTRIES, 0);
 }
 
 /**

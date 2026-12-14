@@ -21373,7 +21373,7 @@ declare class JavascriptSyntaxParser extends JavascriptTokenizer {
 	awaitPos: number;
 	yieldPos: number;
 	labels: LabelLike[];
-	undefinedExports: Record<string, NodeLike>;
+	undefinedExports: Record<string, number>;
 	scopeStack: ParserScope[];
 	privateNameStack: any[];
 	enterScope(flags: number): void;
