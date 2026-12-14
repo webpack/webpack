@@ -1,6 +1,5 @@
 const fs = require("fs");
 const path = require("path");
-const quoteAttributes = require("../_helpers/quoteAttributes");
 
 require("./page.html");
 
@@ -8,7 +7,7 @@ const readFile = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name), "utf-8");
 
 it("should load the shared runtime chunk exactly once even when multiple <script src> entries chain via dependOn", () => {
-	const extracted = quoteAttributes(readFile("page.html"));
+	const extracted = readFile("page.html");
 	expect(readFile("page.html")).toMatchSnapshot();
 	// Three <script src> tags total — runtime + leader entry + dependant
 	// entry. Use exec()-in-a-loop instead of String.prototype.matchAll for
@@ -32,7 +31,7 @@ it("should load the shared runtime chunk exactly once even when multiple <script
 });
 
 it("should propagate safe attributes onto the sibling runtime <script> tag and drop integrity", () => {
-	const extracted = quoteAttributes(readFile("page.html"));
+	const extracted = readFile("page.html");
 	// The runtime chunk's <script> sibling inherits the original tag's
 	// CSP/CORS attributes — without these, browsers would block the
 	// runtime under a strict CSP that whitelists nonces.

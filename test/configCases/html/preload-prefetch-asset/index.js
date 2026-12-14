@@ -1,13 +1,11 @@
 import fs from "fs";
 import path from "path";
 
-import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("should rewrite <link rel=preload/prefetch> of asset-module targets to asset URLs", () => {
 	expect(typeof page).toBe("string");
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 
 	// Every asset href is rewritten off the source path to the emitted URL.
 	expect(page).not.toContain('href="./img.png"');

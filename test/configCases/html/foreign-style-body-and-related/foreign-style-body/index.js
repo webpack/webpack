@@ -1,9 +1,7 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("foreign-style-body: should read a foreign style body as character data", () => {
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 
 	// An HTML-namespace `<style>` body is raw text, so `&amp;` is the five
 	// characters the author wrote and the declaration keeps them.

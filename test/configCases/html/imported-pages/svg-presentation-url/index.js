@@ -1,6 +1,4 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("svg-presentation-url: should resolve url() references in SVG presentation attributes", () => {
 	expect(page).not.toContain("./paint.svg");
@@ -15,5 +13,5 @@ it("svg-presentation-url: should resolve url() references in SVG presentation at
 	expect(page).toMatch(/<rect fill="red" stroke mask="url\(\)"\s*\/>/);
 	// The url() is read decoded, so an entity in it reaches the request
 	expect(page).toMatch(/marker="url\([0-9a-f]+\.svg\?a&b#z\)"/);
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });

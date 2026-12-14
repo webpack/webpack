@@ -1,7 +1,5 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("adoption-agency-table: should handle formatting elements misnested inside table context", () => {
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });

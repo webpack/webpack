@@ -1,9 +1,5 @@
 const fs = require("fs");
 const path = require("path");
-// `test.js` runs from the output directory, so load the helper from source
-const quoteAttributes = require(
-	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
-);
 
 const read = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name)).toString("utf-8");
@@ -21,8 +17,8 @@ const scriptUrls = (html) =>
 	collectMatches(html, /<script[^>]*\bsrc="([^"]+)"/g);
 
 it("should name every extracted chunk from the template", () => {
-	const html = quoteAttributes(read("page.html"));
-	expect(read("page.html")).toMatchSnapshot();
+	const html = read("page.html");
+	expect(html).toMatchSnapshot();
 
 	// `[page]_[name]_[type]_[index]`: the run's leader, the async tag and the
 	// `src` tag, each at the position its tag holds in the document. Only the
@@ -36,7 +32,7 @@ it("should name every extracted chunk from the template", () => {
 });
 
 it("should merge a run under the name its leader claimed", () => {
-	const urls = scriptUrls(quoteAttributes(read("page.html")));
+	const urls = scriptUrls(read("page.html"));
 	const merged = read(urls[0]);
 	expect(merged).toContain("first");
 	expect(merged).toContain("second");
@@ -49,8 +45,8 @@ it("should merge a run under the name its leader claimed", () => {
 });
 
 it("should name a chunk with what the function returned", () => {
-	const html = quoteAttributes(read("fn.html"));
-	expect(read("fn.html")).toMatchSnapshot();
+	const html = read("fn.html");
+	expect(html).toMatchSnapshot();
 
 	// The function is handed the page, the tag's own basename (empty for an
 	// inline body), its position and what it is extracted as.

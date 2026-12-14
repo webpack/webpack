@@ -1,9 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const pageSource = require("./page.html");
-const quoteAttributes = require("../_helpers/quoteAttributes");
-const page = quoteAttributes(pageSource);
+const page = require("./page.html");
 
 // `import page` is typed loosely through the html module type; normalize once.
 const pageContent = typeof page === "string" ? page : "";

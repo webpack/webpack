@@ -1,7 +1,5 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("skip-behavior: should silently skip whitespace-only source attribute values", () => {
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });

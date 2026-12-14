@@ -1,11 +1,9 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("style-tag-body: should hand the CSS pipeline the whole <style> body, across an HTML comment", () => {
 	expect(page).toContain(".first");
 	expect(page).toContain(".second");
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });
 
 it("style-tag-body: should leave an empty or whitespace-only <style> out of the CSS pipeline", () => {

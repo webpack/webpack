@@ -1,15 +1,12 @@
-import pageSource from "./page.html";
-import namespaceSource from "./namespace.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
-const namespace = quoteAttributes(namespaceSource);
+import page from "./page.html";
+import namespace from "./namespace.html";
 
 it("should bundle SVG <script xlink:href> and <script href> as entry chunks", () => {
 	expect(page).not.toContain("./entry.js");
 	expect(page).not.toContain("./entry2.js");
 	expect(page).toMatch(/<script xlink:href="entry\.js">/);
 	expect(page).toMatch(/<script href="entry2\.js">/);
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });
 
 it("should not inline script content when href is present", () => {

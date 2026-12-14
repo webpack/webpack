@@ -1,11 +1,9 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 import "./style.css";
 import "./alt-style.css";
 
 it("should handle link tag", () => {
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 
 	// webpackIgnore leaves the stylesheet link untouched.
 	expect(page).toContain('<link rel="stylesheet" href="./ignored.css">');

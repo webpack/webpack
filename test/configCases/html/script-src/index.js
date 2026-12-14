@@ -2,9 +2,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -19,7 +17,7 @@ const scriptChunkUrls = [
 
 it("should bundle classic and module <script src> as separate entry chunks and rewrite their src attributes", () => {
 	expect(typeof page).toBe("string");
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 	// Originals replaced
 	expect(page).not.toContain('src="./entry.js"');
 	expect(page).not.toContain('src="./other.js"');

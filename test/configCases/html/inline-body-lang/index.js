@@ -1,8 +1,7 @@
 const fs = require("fs");
 const path = require("path");
-const quoteAttributes = require("../_helpers/quoteAttributes");
 
-const page = quoteAttributes(fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8"));
+const page = fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8");
 
 /**
  * @param {string} selector class selector of the rule

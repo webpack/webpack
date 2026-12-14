@@ -2,14 +2,12 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 it("webmanifest-icons: should parse a <link rel=manifest> webmanifest and bundle its icon URLs", () => {
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 	// The manifest href is rewritten to the emitted, hashed manifest.
 	const hrefMatch = page.match(/<link rel="manifest" href="([^"]+\.webmanifest)">/);
 	expect(hrefMatch).not.toBeNull();

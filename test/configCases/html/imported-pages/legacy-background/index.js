@@ -1,6 +1,4 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("legacy-background: should resolve the deprecated `background` attribute on body/table/td/th", () => {
 	expect(page).not.toContain("./bg.png");
@@ -8,5 +6,5 @@ it("legacy-background: should resolve the deprecated `background` attribute on b
 	expect(page).toMatch(/<table background="[0-9a-f]+\.png">/);
 	expect(page).toMatch(/<th background="[0-9a-f]+\.png">/);
 	expect(page).toMatch(/<td background="[0-9a-f]+\.png">/);
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });

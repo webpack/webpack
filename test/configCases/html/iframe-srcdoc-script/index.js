@@ -1,10 +1,8 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("should bundle <script> inside <iframe srcdoc> as an entry chunk", () => {
 	expect(typeof page).toBe("string");
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 
 	// External `<script src="./app.js">` is rewritten away from the source path
 	// to a bundled chunk URL — the same pipeline as a top-level `<script src>`.

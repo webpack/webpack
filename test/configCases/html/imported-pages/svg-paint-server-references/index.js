@@ -1,6 +1,4 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("svg-paint-server-references: should resolve external SVG paint-server and color-profile references", () => {
 	expect(page).not.toContain("./defs.svg");
@@ -17,5 +15,5 @@ it("svg-paint-server-references: should resolve external SVG paint-server and co
 	// Fragment-only references stay untouched
 	expect(page).toMatch(/<linearGradient id="g3" href="#g1"\s*\/>/);
 	expect(page).toContain('fill="url(#g1)"');
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });

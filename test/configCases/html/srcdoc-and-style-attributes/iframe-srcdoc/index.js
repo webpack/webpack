@@ -1,6 +1,4 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 /**
  * @returns {string[]} the document of each `srcdoc`, decoded, with its own unquoted attribute values quoted
@@ -12,14 +10,14 @@ const srcdocs = () => {
 	while ((match = srcdocRegExp.exec(page)) !== null) {
 		const value = match[1] !== undefined ? match[1] : match[2];
 		docs.push(
-			quoteAttributes(
+			
 				value
 					.replace(/&quot;/g, '"')
 					.replace(/&#39;/g, "'")
 					.replace(/&lt;/g, "<")
 					.replace(/&gt;/g, ">")
 					.replace(/&amp;/g, "&")
-			)
+			
 		);
 	}
 	return docs;
@@ -27,7 +25,7 @@ const srcdocs = () => {
 
 it("iframe-srcdoc: should rewrite asset URLs inside <iframe srcdoc>", () => {
 	expect(typeof page).toBe("string");
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 
 	// No original (unresolved) asset URL survives.
 	expect(page).not.toContain("./pixel.png");

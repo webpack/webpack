@@ -2,11 +2,8 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import brokenPageSource from "./broken-page.html";
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const brokenPage = quoteAttributes(brokenPageSource);
-const page = quoteAttributes(pageSource);
+import brokenPage from "./broken-page.html";
+import page from "./page.html";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const read = (file) => fs.readFileSync(path.resolve(here, file), "utf-8");

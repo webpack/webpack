@@ -1,6 +1,4 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("should match user-configured sources against adjusted camelCase SVG tag names", () => {
 	// `tag` given lowercase, AST carries `feImage`
@@ -9,5 +7,5 @@ it("should match user-configured sources against adjusted camelCase SVG tag name
 	expect(page).toContain('<foreignObject data-src="image.png">');
 	// Defaults are disabled (no "..."), so <img src> stays untouched
 	expect(page).toContain('<img src="./image.png"');
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });

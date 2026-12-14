@@ -1,9 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const pageSource = require("./page.html");
-const quoteAttributes = require("../_helpers/quoteAttributes");
-const page = quoteAttributes(pageSource);
+const page = require("./page.html");
 
 // The HTML module type is opaque to static analysis, so the imported page is
 // normalized to a concrete string once.

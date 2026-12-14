@@ -1,6 +1,4 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("meta-twitter-player-stream: should resolve the twitter:player:stream meta content as an asset", () => {
 	expect(page).not.toContain('content="./video.mp4"');
@@ -9,5 +7,5 @@ it("meta-twitter-player-stream: should resolve the twitter:player:stream meta co
 	);
 	// A non-asset twitter meta stays untouched.
 	expect(page).toContain('<meta name="twitter:card" content="player">');
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });

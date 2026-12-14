@@ -2,9 +2,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -31,7 +29,7 @@ const RUNTIME = "Cannot find module";
 
 it("should bundle multiple classic and module scripts in one HTML", () => {
 	expect(typeof page).toBe("string");
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 	expect(page).not.toContain('src="./classic-a.js"');
 	expect(page).not.toContain('src="./classic-b.js"');
 	expect(page).not.toContain('src="./module-a.js"');

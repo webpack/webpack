@@ -1,6 +1,4 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("webpack-ignore: should support webpackIgnore magic comment in html modules", () => {
 	expect(typeof page).toBe("string");
@@ -36,5 +34,5 @@ it("webpack-ignore: should support webpackIgnore magic comment in html modules",
 	expect(page).toMatch(
 		/<img src="[a-f0-9]+\.png" alt="bogus-comment-not-magic">/
 	);
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });

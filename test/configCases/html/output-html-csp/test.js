@@ -1,10 +1,6 @@
 const crypto = require("crypto");
 const fs = require("fs");
 const path = require("path");
-// `test.js` runs from the output directory, so load the helper from source
-const quoteAttributes = require(
-	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
-);
 
 const readHtml = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name), "utf-8");
@@ -26,11 +22,11 @@ const bodyOf = (html, tag) => {
 const inlineStyle = (html) => bodyOf(html, "style");
 
 it("injects no CSP by default", () => {
-	expect(cspMeta(quoteAttributes(readHtml("default.html")))).toHaveLength(0);
+	expect(cspMeta(readHtml("default.html"))).toHaveLength(0);
 });
 
 it("injects a strict baseline plus a hash of the inline <style>", () => {
-	const html = quoteAttributes(readHtml("hash.html"));
+	const html = readHtml("hash.html");
 	const [policy] = cspMeta(html);
 	expect(policy).toBeDefined();
 	expect(policy).toContain("script-src 'self'");
@@ -41,14 +37,14 @@ it("injects a strict baseline plus a hash of the inline <style>", () => {
 });
 
 it("adds a nonce to injected tags and to the policy", () => {
-	const html = quoteAttributes(readHtml("nonce.html"));
+	const html = readHtml("nonce.html");
 	const [policy] = cspMeta(html);
 	expect(policy).toContain("'nonce-__NONCE__'");
 	expect(html).toMatch(/<style nonce="__NONCE__"/);
 });
 
 it("merges a custom directive and honors hashFunction", () => {
-	const html = quoteAttributes(readHtml("policy.html"));
+	const html = readHtml("policy.html");
 	const [policy] = cspMeta(html);
 	expect(policy).toContain("img-src 'self' data:");
 	// baseline still present
@@ -59,7 +55,7 @@ it("merges a custom directive and honors hashFunction", () => {
 });
 
 it("does not override a page that already declares a CSP", () => {
-	const html = quoteAttributes(readHtml("existing.html"));
+	const html = readHtml("existing.html");
 	// exactly the author's policy, untouched — no injected baseline
 	expect(cspMeta(html)).toEqual(["default-src 'none'"]);
 	// byte-identical to `src/has-csp.html`
@@ -69,7 +65,7 @@ it("does not override a page that already declares a CSP", () => {
 });
 
 it("injects CSP past a non-CSP <meta charset>", () => {
-	const html = quoteAttributes(readHtml("charset.html"));
+	const html = readHtml("charset.html");
 	const metas = cspMeta(html);
 	expect(metas).toHaveLength(1);
 	expect(metas[0]).toContain(sha("sha256", inlineStyle(html)));
@@ -77,7 +73,7 @@ it("injects CSP past a non-CSP <meta charset>", () => {
 });
 
 it("covers an external injected <script src> by 'self' without hashing it", () => {
-	const html = quoteAttributes(readHtml("external-script.html"));
+	const html = readHtml("external-script.html");
 	const [policy] = cspMeta(html);
 	expect(html).toContain('src="external-script.js"');
 	expect(policy).toContain("script-src 'self'");
@@ -85,13 +81,13 @@ it("covers an external injected <script src> by 'self' without hashing it", () =
 });
 
 it("adds the nonce to an injected inline <script>", () => {
-	const html = quoteAttributes(readHtml("nonce-script.html"));
+	const html = readHtml("nonce-script.html");
 	expect(html).toMatch(/<script nonce="__NONCE__">/);
 	expect(cspMeta(html)[0]).toContain("'nonce-__NONCE__'");
 });
 
 it("hashes an inlined <script> body into script-src", () => {
-	const html = quoteAttributes(readHtml("inline-script.html"));
+	const html = readHtml("inline-script.html");
 	const [policy] = cspMeta(html);
 	const scriptBody = bodyOf(html, "script");
 	expect(policy).toContain(sha("sha256", scriptBody));
@@ -109,7 +105,7 @@ it("keeps the page's options when realContentHash renames a hashed page", () => 
 });
 
 it("prepends the CSP meta on a fragment with no <head>", () => {
-	const html = quoteAttributes(readHtml("fragment.html"));
+	const html = readHtml("fragment.html");
 	const [policy] = cspMeta(html);
 	// the meta is prepended (before the fragment's own content)
 	expect(html.indexOf("Content-Security-Policy")).toBeLessThan(
@@ -120,7 +116,7 @@ it("prepends the CSP meta on a fragment with no <head>", () => {
 });
 
 it("hashes tags as transformTags left them (removed dropped, kept hashed)", () => {
-	const html = quoteAttributes(readHtml("transform.html"));
+	const html = readHtml("transform.html");
 	const [policy] = cspMeta(html);
 	// the 2nd <style> was removed — only one <style> remains
 	expect(html.match(/<style/g)).toHaveLength(1);
@@ -141,7 +137,7 @@ for (const name of ["csp-in-body", "csp-without-content", "csp-in-noscript"]) {
 }
 
 it("places the CSP meta after the doctype when <head> is implied", () => {
-	const html = quoteAttributes(readHtml("no-head.html"));
+	const html = readHtml("no-head.html");
 	expect(html.startsWith("<!doctype html>")).toBe(true);
 	expect(html.indexOf("Content-Security-Policy")).toBeLessThan(
 		html.indexOf("<title>")
@@ -150,7 +146,7 @@ it("places the CSP meta after the doctype when <head> is implied", () => {
 });
 
 it("leaves the body of a <noscript> as written", () => {
-	const html = quoteAttributes(readHtml("noscript.html"));
+	const html = readHtml("noscript.html");
 	expect(html).toContain("<noscript><style>");
 	expect(html).toContain(
 		"<noscript><script>window.flag = 1;</script></noscript>"

@@ -1,6 +1,4 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("should leave inline <style> bodies untouched without the CSS experiment", () => {
 	expect(typeof page).toBe("string");

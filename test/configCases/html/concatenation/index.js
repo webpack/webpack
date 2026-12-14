@@ -1,8 +1,6 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("should concatenate HTML module", () => {
 	expect(Object.keys(__webpack_modules__).length).toBe(1);
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });

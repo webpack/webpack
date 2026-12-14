@@ -1,6 +1,4 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("entities: should decode character references in attribute URLs before resolving", () => {
 	// Original encoded URLs are all rewritten
@@ -10,7 +8,7 @@ it("entities: should decode character references in attribute URLs before resolv
 	// References decoding to fragment-only or whitespace-only URLs are left alone
 	expect(page).toContain('src="&num;foo"');
 	expect(page).toContain('src="&#32;&#32;"');
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });
 
 it("entities: should treat entity-encoded whitespace as candidate separators in srcset", () => {

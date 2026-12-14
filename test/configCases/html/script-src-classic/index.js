@@ -1,9 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const pageSource = require("./page.html");
-const quoteAttributes = require("../_helpers/quoteAttributes");
-const page = quoteAttributes(pageSource);
+const page = require("./page.html");
 
 // An IIFE after the bootstrap's or the license's leading comments
 const IIFE = /^(?:\/\*[\s\S]*?\*\/\s*)*\(\(\)\s*=>\s*\{/;
@@ -21,7 +19,7 @@ const collectMatches = (str, regex) => {
 
 it("should rewrite script src attributes without changing the type attribute when output.module is off", () => {
 	expect(typeof page).toBe("string");
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 	// Original source paths were rewritten.
 	expect(page).not.toContain('src="./entry.js"');
 	expect(page).not.toContain('src="./other.js"');

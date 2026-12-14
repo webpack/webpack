@@ -1,10 +1,8 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("rewrites type=module in place when cloning a native module <script> sibling", () => {
 	expect(typeof page).toBe("string");
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 
 	// The split-out runtime is injected as a sibling <script>, cloned from the
 	// original `<script type="module" src>`. Its `src` is swapped and its `type`

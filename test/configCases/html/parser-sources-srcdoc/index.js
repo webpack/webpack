@@ -1,10 +1,8 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("applies the `srcdoc` source type to iframe[srcdoc] and a custom tag/attribute", () => {
 	expect(typeof page).toBe("string");
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 
 	expect(page).not.toContain("./pixel.png");
 

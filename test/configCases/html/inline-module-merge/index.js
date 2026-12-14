@@ -2,21 +2,13 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import pageSource from "./page.html";
-import unclosedSource from "./unclosed.html";
-import subPageSource from "./sub/page.html";
-import classicPageSource from "./classic.html";
-import ignoredPageSource from "./ignored.html";
-import dashPageSource from "./sub-page.html";
-import plusPageSource from "./sub+page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
-const unclosed = quoteAttributes(unclosedSource);
-const subPage = quoteAttributes(subPageSource);
-const classicPage = quoteAttributes(classicPageSource);
-const ignoredPage = quoteAttributes(ignoredPageSource);
-const dashPage = quoteAttributes(dashPageSource);
-const plusPage = quoteAttributes(plusPageSource);
+import page from "./page.html";
+import unclosed from "./unclosed.html";
+import subPage from "./sub/page.html";
+import classicPage from "./classic.html";
+import ignoredPage from "./ignored.html";
+import dashPage from "./sub-page.html";
+import plusPage from "./sub+page.html";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 

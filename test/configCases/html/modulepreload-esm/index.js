@@ -2,9 +2,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
-import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -18,7 +16,7 @@ const chunkFor = (regex) => {
 
 it("should rewrite <link rel=modulepreload> and <script type=module src> to chunk URLs", () => {
 	expect(typeof page).toBe("string");
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 	expect(page).not.toContain('href="./preload.js"');
 	expect(page).not.toContain('href="./preload-other.js"');
 	expect(page).not.toContain('src="./entry.js"');

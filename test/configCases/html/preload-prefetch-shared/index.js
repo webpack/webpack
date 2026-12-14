@@ -1,12 +1,10 @@
 import { state } from "./counter.js";
 import "./used.js";
-import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("should build a preload/prefetch target that is also used in code and as a real entry", () => {
 	expect(typeof page).toBe("string");
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 
 	// The real `<script src>` entry is rewritten to its chunk URL.
 	expect(page).not.toContain('src="./shared.js"');

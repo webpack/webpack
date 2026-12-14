@@ -1,26 +1,14 @@
-import relativeSource from "./relative.html";
-import deepSource from "./deep.html";
-import dotsegSource from "./dotseg.html";
-import externalSource from "./external.html";
-import rootSource from "./root.html";
-import rootDirSource from "./root-dir.html";
-import protocolRelativeSource from "./protocol-relative.html";
-import escapeSource from "./escape.html";
-import querySource from "./query.html";
-import entitySource from "./entity.html";
-import noscriptSource from "./noscript.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const relative = quoteAttributes(relativeSource);
-const deep = quoteAttributes(deepSource);
-const dotseg = quoteAttributes(dotsegSource);
-const external = quoteAttributes(externalSource);
-const root = quoteAttributes(rootSource);
-const rootDir = quoteAttributes(rootDirSource);
-const protocolRelative = quoteAttributes(protocolRelativeSource);
-const escape = quoteAttributes(escapeSource);
-const query = quoteAttributes(querySource);
-const entity = quoteAttributes(entitySource);
-const noscript = quoteAttributes(noscriptSource);
+import relative from "./relative.html";
+import deep from "./deep.html";
+import dotseg from "./dotseg.html";
+import external from "./external.html";
+import root from "./root.html";
+import rootDir from "./root-dir.html";
+import protocolRelative from "./protocol-relative.html";
+import escape from "./escape.html";
+import query from "./query.html";
+import entity from "./entity.html";
+import noscript from "./noscript.html";
 
 it("should resolve relative URLs against a relative <base href>", () => {
 	// `logo.png` only exists under `nested/`; a successful build with a rewritten
@@ -36,13 +24,13 @@ it("should resolve relative URLs against a relative <base href>", () => {
 	// A scheme URL is left untouched entirely.
 	expect(relative).toContain("data:image/png;base64,");
 	expect(relative).toContain('<base href="nested/">');
-	expect(relativeSource).toMatchSnapshot();
+	expect(relative).toMatchSnapshot();
 });
 
 it("should prefix one `../` per segment of a deep relative base", () => {
 	// `<base href="assets/img/">` is two segments deep.
 	expect(deep).toMatch(/<img src="\.\.\/\.\.\/[^"]+\.png" alt="resolved two levels deep">/);
-	expect(deepSource).toMatchSnapshot();
+	expect(deep).toMatchSnapshot();
 });
 
 it("should normalize dot-segments in the base href", () => {
@@ -52,14 +40,14 @@ it("should normalize dot-segments in the base href", () => {
 	expect(dotseg).toMatch(
 		/<img src="\.\.\/[^"]+\.png" alt="dot-segment normalized base">/
 	);
-	expect(dotsegSource).toMatchSnapshot();
+	expect(dotseg).toMatchSnapshot();
 });
 
 it("should leave URLs untouched under an absolute <base href>", () => {
 	// The base points outside the build, so `remote-only.png` is not bundled —
 	// it stays verbatim and the browser loads it from the external base.
 	expect(external).toContain('src="remote-only.png"');
-	expect(externalSource).toMatchSnapshot();
+	expect(external).toMatchSnapshot();
 });
 
 it("should leave URLs untouched under a protocol-relative <base href>", () => {
@@ -71,7 +59,7 @@ it("should resolve relative URLs against the page under a root-relative <base hr
 	// `abs.png` is bundled from beside the page, as without a base.
 	expect(root).not.toContain('src="abs.png"');
 	expect(root).toMatch(/<img src="[^"]+\.png" alt="resolved beside the page">/);
-	expect(rootSource).toMatchSnapshot();
+	expect(root).toMatchSnapshot();
 	expect(rootDir).not.toContain('src="abs.png"');
 	expect(rootDir).toMatch(/<img src="[^"]+\.png" alt="resolved against the page">/);
 });
@@ -82,7 +70,7 @@ it("should handle a base that escapes above the document dir without warning", (
 	// on any warning. The scheme URL stays untouched.
 	expect(escape).toContain("data:image/png;base64,");
 	expect(escape).toContain('<base href="../up/">');
-	expect(escapeSource).toMatchSnapshot();
+	expect(escape).toMatchSnapshot();
 });
 
 it("should drop a base's query and fragment and decode its entities", () => {

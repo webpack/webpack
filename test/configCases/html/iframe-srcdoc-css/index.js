@@ -1,10 +1,8 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("should process CSS inside <iframe srcdoc> (@import, url(), and <link>)", () => {
 	expect(typeof page).toBe("string");
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 
 	// `<style>@import "./imported.css"</style>` has no `=` and no `url(`, so it
 	// survives the `SRCDOC_ASSET_REGEXP` pre-filter only via `@import`; the

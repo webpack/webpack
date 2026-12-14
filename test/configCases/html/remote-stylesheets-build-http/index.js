@@ -1,9 +1,8 @@
 const fs = require("fs");
 const path = require("path");
-const quoteAttributes = require("../_helpers/quoteAttributes");
 
 it("should bundle remote stylesheets when HTTP builds are enabled", () => {
-	const html = quoteAttributes(fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8"));
+	const html = fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8");
 	const sheet = fs.readFileSync(path.resolve(__dirname, "print.css"), "utf-8");
 	expect(fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8")).toMatchSnapshot();
 	expect(sheet).toMatchSnapshot();

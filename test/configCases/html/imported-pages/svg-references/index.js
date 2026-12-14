@@ -1,6 +1,4 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("svg-references: should resolve external textPath and mpath references", () => {
 	expect(page).not.toContain("./refs.svg");
@@ -9,5 +7,5 @@ it("svg-references: should resolve external textPath and mpath references", () =
 	// Fragment-only references stay untouched
 	expect(page).toContain('xlink:href="#local-path"');
 	expect(page).toContain('xlink:href="#local-motion"');
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });

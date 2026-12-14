@@ -1,14 +1,11 @@
 const fs = require("fs");
 const path = require("path");
-const sameSource = require("./same.html");
-const otherSource = require("./other.html");
-const quoteAttributes = require("../_helpers/quoteAttributes");
-const same = quoteAttributes(sameSource);
-const other = quoteAttributes(otherSource);
+const same = require("./same.html");
+const other = require("./other.html");
 
 it("scopes a fragment when the base names the emitted page", () => {
 	const raw = fs.readFileSync(path.join(__dirname, "pages", "same.out.html"), "utf8");
-	const html = quoteAttributes(raw);
+	const html = raw;
 	expect(html).toContain('id="scoped-target"');
 	expect(html).toContain('href="#scoped-target"');
 	expect(raw).toContain("href=#scoped-target");
@@ -18,14 +15,14 @@ it("scopes a fragment when the base names the emitted page", () => {
 
 it("keeps a fragment when the base names the source but not the emitted page", () => {
 	const raw = fs.readFileSync(path.join(__dirname, "pages", "other.out.html"), "utf8");
-	const html = quoteAttributes(raw);
+	const html = raw;
 	expect(html).toContain('id="scoped-target"');
 	expect(html).toContain('href="#target"');
 	expect(raw).toContain("href=&#35;target");
 });
 
 it("scopes a fragment when a root-relative base names the emitted page", () => {
-	const html = quoteAttributes(fs.readFileSync(path.join(__dirname, "pages", "root.out.html"), "utf8"));
+	const html = fs.readFileSync(path.join(__dirname, "pages", "root.out.html"), "utf8");
 	expect(html).toContain('id="scoped-target"');
 	expect(html).toContain('href="#scoped-target"');
 });

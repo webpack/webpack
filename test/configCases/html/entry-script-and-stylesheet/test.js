@@ -1,15 +1,11 @@
 const fs = require("fs");
 const path = require("path");
-// `test.js` runs from the output directory, so load the helper from source
-const quoteAttributes = require(
-	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
-);
 
 const readFile = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name), "utf-8");
 
 it("should emit page.html referencing both the bundled JS and CSS chunks", () => {
-	const html = quoteAttributes(readFile("page.html"));
+	const html = readFile("page.html");
 	expect(readFile("page.html")).toMatchSnapshot();
 	// Original source references were rewritten away.
 	expect(html).not.toContain('src="./app.js"');

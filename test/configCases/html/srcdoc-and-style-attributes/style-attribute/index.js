@@ -1,10 +1,8 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("style-attribute: should resolve url() references inside `style` attributes", () => {
 	expect(typeof page).toBe("string");
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 
 	// The CSS declarations themselves pass through unchanged.
 	expect(page).toMatch(/color:\s*red/);

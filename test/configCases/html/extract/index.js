@@ -1,7 +1,6 @@
 const fs = require("fs");
 const path = require("path");
 
-const quoteAttributes = require("../_helpers/quoteAttributes");
 const page = require("./page.html");
 
 const readFile = (name) =>
@@ -11,7 +10,7 @@ const readFile = (name) =>
 // `.html`, mirroring the CSS pipeline. `[name]` resolves to the HTML source's
 // basename, so two HTML modules in one chunk do not collide.
 it("should emit page.html with rewritten URLs alongside the JS bundle", () => {
-	const extracted = quoteAttributes(readFile("page.html"));
+	const extracted = readFile("page.html");
 	expect(readFile("page.html")).toMatchSnapshot();
 	// URLs were rewritten — no original relative paths remain.
 	expect(extracted).not.toContain('src="./entry.js"');

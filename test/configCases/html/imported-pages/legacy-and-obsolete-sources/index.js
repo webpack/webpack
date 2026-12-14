@@ -1,6 +1,4 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("legacy-and-obsolete-sources: should resolve legacy and obsolete source attributes", () => {
 	expect(page).not.toContain("./ref.png");
@@ -18,5 +16,5 @@ it("legacy-and-obsolete-sources: should resolve legacy and obsolete source attri
 	expect(page).toMatch(/<mglyph src="[0-9a-f]+\.png">/);
 	// A <param> without valuetype="ref" is an opaque string, left untouched
 	expect(page).toContain('value="./skip.png"');
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });

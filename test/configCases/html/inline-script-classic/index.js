@@ -1,9 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const pageSource = require("./page.html");
-const quoteAttributes = require("../_helpers/quoteAttributes");
-const page = quoteAttributes(pageSource);
+const page = require("./page.html");
 
 // An IIFE after the bootstrap's or the license's leading comments
 const IIFE = /^(?:\/\*[\s\S]*?\*\/\s*)*\(\(\)\s*=>\s*\{/;

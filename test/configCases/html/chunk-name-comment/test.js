@@ -1,9 +1,5 @@
 const fs = require("fs");
 const path = require("path");
-// `test.js` runs from the output directory, so load the helper from source
-const quoteAttributes = require(
-	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
-);
 
 const read = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name)).toString("utf-8");
@@ -21,8 +17,8 @@ const scriptUrls = (html) =>
 	collectMatches(html, /<script[^>]*\bsrc="([^"]+)"/g);
 
 it("should name a chunk after the comment before its tag", () => {
-	const html = quoteAttributes(read("page.html"));
-	expect(read("page.html")).toMatchSnapshot();
+	const html = read("page.html");
+	expect(html).toMatchSnapshot();
 	// The comment wins over `output.html.chunkName`, which would have named
 	// these `<page>-option-<index>`.
 	expect(scriptUrls(html)).toEqual([
@@ -50,7 +46,7 @@ it("should name an external tag's chunk too", () => {
 });
 
 it("should warn and fall back when the comment names nothing usable", () => {
-	const html = quoteAttributes(read("bad.html"));
+	const html = read("bad.html");
 	// The value is not a string, so the option names the chunk instead.
 	expect(scriptUrls(html)).toEqual(["bad-option-0.mjs"]);
 	expect(read("bad-option-0.mjs")).toContain("unnamed");
@@ -59,23 +55,23 @@ it("should warn and fall back when the comment names nothing usable", () => {
 });
 
 it("should name a linked page's own file too", () => {
-	const html = quoteAttributes(read("linked.html"));
+	const html = read("linked.html");
 	// The page is emitted under the name the link asked for, and the link is
 	// rewritten to it rather than to `other.html`.
 	expect(html).toContain('href="docs.html"');
 	expect(fs.existsSync(path.resolve(__dirname, "other.html"))).toBe(false);
-	expect(quoteAttributes(read("docs.html"))).toContain("<title>Linked page</title>");
+	expect(read("docs.html")).toContain("<title>Linked page</title>");
 });
 
 it("should emit one page when two of them link it under one name", () => {
 	// The second link claims a name the same page already holds, so it shares
 	// that page rather than asking for a second copy of it.
-	expect(quoteAttributes(read("linked2.html"))).toContain('href="docs.html"');
-	expect(quoteAttributes(read("docs.html"))).toContain("<title>Linked page</title>");
+	expect(read("linked2.html")).toContain('href="docs.html"');
+	expect(read("docs.html")).toContain("<title>Linked page</title>");
 });
 
 it("should keep names apart when the page asks for one twice", () => {
-	const urls = scriptUrls(quoteAttributes(read("collide.html")));
+	const urls = scriptUrls(read("collide.html"));
 	// The third tag asks for a taken name, and the position it falls back to
 	// is taken by the first, so it counts on from there.
 	expect(urls).toEqual(["dup-2.mjs", "dup.mjs", "dup-3.mjs"]);

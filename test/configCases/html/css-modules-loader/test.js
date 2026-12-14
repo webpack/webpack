@@ -1,11 +1,7 @@
 const fs = require("fs");
 const path = require("path");
-// `test.js` runs from the output directory, so load the helper from source
-const quoteAttributes = require(
-	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
-);
 
-const page = quoteAttributes(fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8"));
+const page = fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8");
 const styles = page.slice(page.indexOf("<style"), page.indexOf("</head>"));
 const [moduleStyle, scssStyle, plainStyle] = styles.split("</style>");
 

@@ -1,6 +1,4 @@
-import pageSource from "./page.html";
-import quoteAttributes from "../../_helpers/quoteAttributes";
-const page = quoteAttributes(pageSource);
+import page from "./page.html";
 
 it("svg-legacy-references: should resolve references in legacy SVG elements (font-face-uri, cursor, altGlyph, tref, glyphRef)", () => {
 	expect(page).not.toContain("./font.ttf");
@@ -15,5 +13,5 @@ it("svg-legacy-references: should resolve references in legacy SVG elements (fon
 	expect(page).toMatch(/<glyphRef xlink:href="[0-9a-f]+\.svg#gr"\s*\/>/);
 	// A fragment-only reference stays untouched.
 	expect(page).toMatch(/<use xlink:href="#local"\s*\/>/);
-	expect(pageSource).toMatchSnapshot();
+	expect(page).toMatchSnapshot();
 });
