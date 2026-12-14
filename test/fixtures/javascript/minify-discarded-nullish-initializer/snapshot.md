@@ -101,19 +101,19 @@ export{};function skipped(){throw new Error("must not run")}var object={}??skipp
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-export{};({}),(function(){}),(class{});for(let index=0;index<2;index++){({value:1});console.log(index)}console.log("done");
+export{};({}),function(){},class{};for(let index=0;index<2;index++){({value:1});console.log(index)}console.log("done");
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true,"module":true}: code
 
 ```
-export{};({}),(function(){}),(class{});for(let e=0;e<2;e++){({value:1});console.log(e)}console.log("done");
+export{};({}),function(){},class{};for(let e=0;e<2;e++){({value:1});console.log(e)}console.log("done");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true,"format":{"semicolons":false}}: code
 
 ```
-export{};({}),(function(){}),(class{})
+export{};({}),function(){},class{}
 for(let e=0;e<2;e++){({value:1})
 console.log(e)}console.log("done")
 

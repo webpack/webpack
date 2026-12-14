@@ -1,13 +1,5 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known gap: removing the omitted-parameter calls changes the source characters ranked for mangling on another pass"
-	},
-	{
 		"relation": "second pass",
 		"contains": "argument()",
 		"presets": [

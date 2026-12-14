@@ -688,6 +688,19 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		expect(segments.get(78)).toEqual([6, 5]);
 	});
 
+	it("should map folded initializers joining as expression statements", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const joined = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(
+				fixture("javascript", "minify-discarded-nullish-initializer"),
+				{ mode: "minify", module: true, mangle: false, source: "a.js" }
+			)
+		);
+		const segments = decodeLine(joined.map.mappings);
+		expect(segments.get(joined.code.indexOf("function"))).toEqual([7, 16]);
+		expect(segments.get(joined.code.indexOf("class"))).toEqual([8, 19]);
+	});
+
 	it("should refuse an option it does not know, and a module statement off the top level", () => {
 		expect(() =>
 			minifyOnePass(

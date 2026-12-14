@@ -1,13 +1,7 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "function(){},class{}",
-		"presets": ["default"],
-		"why": "known bug: printing a sequence again removes redundant parentheses around its later function and class values"
-	},
-	{
 		"relation": "second pass",
-		"contains": "({}),(function(){}),(class{})",
+		"contains": "({}),function(){},class{}",
 		"presets": ["default"],
 		"why": "known bug: the one pass leaves folded initializers that a second compressing pass drops"
 	},
