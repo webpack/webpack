@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: u -> o",
+		"presets": ["default"],
+		"why": "known gap: removing the discarded closures changes the character frequencies used to choose mangled names"
+	}
+]

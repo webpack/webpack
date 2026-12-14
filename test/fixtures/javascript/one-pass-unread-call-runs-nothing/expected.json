@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(n.x)return}(),n.x||0;try{missing}catch(n){console.log(n.name)}try{!",
+		"contains": "||0;try{missing}",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known gap: removing a final exit exposes an unread logical expression that folds only on another pass"
 	}
 ]

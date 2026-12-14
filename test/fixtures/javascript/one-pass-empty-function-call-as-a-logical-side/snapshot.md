@@ -134,7 +134,7 @@ var c=1;var calls=[];function log(name){calls.push(name)}function run(x){functio
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var c=1,calls=[];function log(name){calls.push(name)}function run(x){function empty(){}return x>=0&&(c=0),x||(c=2),x&&(c=3),x&&(log("a"),log("b")),x&&(log(x>1?"c":"d")),c}console.log(run(0),run(2),calls);
+var c=1,calls=[];function log(name){calls.push(name)}function run(x){function empty(){}return x>=0&&(c=0),x||(c=2),x&&(c=3),x&&(log("a"),log("b")),x&&(x>1?log("c"):log("d")),c}console.log(run(0),run(2),calls);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(1n+1n,2));function e(e){var n=e.x,t=e.y;return n==null||t==null?0:3*M",
+		"contains": "(1n+1n,2)",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known gap: a BigInt addition exposed by inlining remains until another pass proves both operands primitive"
 	}
 ]

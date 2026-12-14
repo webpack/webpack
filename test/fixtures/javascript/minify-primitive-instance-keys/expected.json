@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known bug: the mangler counts source characters before unused classes disappear, so another pass ranks names differently"
+	}
+]

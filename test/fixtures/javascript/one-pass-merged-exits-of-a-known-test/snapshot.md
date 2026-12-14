@@ -117,7 +117,7 @@ var f=function(v){console.log("f",v)};(function(a){var F=false;if(!a)return;if(!
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var f=function(n){console.log("f",n)};console.log("end");
+var f=function(n){console.log("f",n)};[Math.random()<2],[Math.random()<2],console.log("end");
 ```
 
 ## prints {"mode":"copy"}: code

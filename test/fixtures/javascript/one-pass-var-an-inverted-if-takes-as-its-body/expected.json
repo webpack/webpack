@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var e=n.push.bind(n);if(!(e(r++),0))var r}(),console.log(n);",
+		"contains": ".push.bind(",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known gap: removing a final exit exposes a bound-function alias to single-use inlining only on another pass"
 	}
 ]

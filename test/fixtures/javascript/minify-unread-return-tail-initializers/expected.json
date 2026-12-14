@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known gap: removing unused bindings changes the source characters ranked for mangling on another pass"
+	},
+	{
+		"relation": "second pass",
+		"contains": "++>0",
+		"presets": ["default"],
+		"why": "known gap: an effectful initializer keeps its early exit, and another pass sees the inverted guard as a logical expression"
+	}
+]

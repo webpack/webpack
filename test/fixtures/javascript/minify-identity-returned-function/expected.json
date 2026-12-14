@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function(e){return e}",
+		"presets": ["default"],
+		"why": "known gap: an identity wrapper's body simplifies after the parent call is collected, so another pass can remove the remaining wrapper"
+	}
+]

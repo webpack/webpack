@@ -12,12 +12,10 @@ const SWC_SMALLER_BY_REASON = [
 		"a second pass of webpack's own output closes it, which the one pass is still to do: `JS_PASSES=2` measures it",
 		[
 			"swc minifier: fixture/issues/11083/input.js",
-			"swc minifier: fixture/issues/11512/input.js",
 			"swc minifier: fixture/issues/11977/input.js",
 			"swc minifier: fixture/issues/12404/input.js",
 			"swc minifier: fixture/issues/12643/runtime/input.js",
 			"swc minifier: fixture/issues/2558/1/input.js",
-			"swc minifier: fixture/issues/5280/input.js",
 			"swc minifier: fixture/issues/6422/1/input.js",
 			"swc minifier: fixture/issues/7287/1/input.js",
 			"swc minifier: fixture/issues/8718/3/input.js",
@@ -42,7 +40,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: collapse_vars/issue_2364_5",
 			"terser compress: conditionals/cond_7",
 			"terser compress: drop-console/unexpected_side_effects_dropping_console",
-			"terser compress: functions/function_returning_constant_literal",
 			"terser compress: functions/issue_2601_1",
 			"terser compress: functions/issue_2620_2",
 			"terser compress: functions/issue_2657",
@@ -51,9 +48,7 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: identity/inline_identity_inline_function",
 			"terser compress: issue-t292/no_flatten_with_arg_colliding_with_arg_value_inner_scope",
 			"terser compress: reduce_vars/defun_var_3",
-			"terser compress: reduce_vars/issue_2757_2",
-			"terser compress: reduce_vars/redefine_farg_2",
-			"terser compress: reduce_vars/redefine_farg_3"
+			"terser compress: reduce_vars/issue_2757_2"
 		]
 	],
 	[
@@ -238,7 +233,6 @@ const SWC_SMALLER_BY_REASON = [
 		"swc goes further than webpack on what swc's `fixture/next` tests cover",
 		[
 			"swc minifier: fixture/next/33265/static/chunks/d6e1aeb5-38a8d7ae57119c23/input.js",
-			"swc minifier: fixture/next/33265/static/chunks/pages/index-cb36c1bf7f830e3c/input.js",
 			"swc minifier: fixture/next/46887-2/input.js",
 			"swc minifier: fixture/next/54192/1/input.js",
 			"swc minifier: fixture/next/66378/input.js",
@@ -563,7 +557,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc goes further than webpack on what swc's `fixture/issues` tests cover",
 		[
-			"swc minifier: fixture/issues/12669/another/input.js",
 			"swc minifier: fixture/issues/12669/class-methods/input.js",
 			"swc minifier: fixture/issues/12669/constructor-default/input.js",
 			"swc minifier: fixture/issues/12669/destructured-array/input.js",
@@ -581,12 +574,26 @@ const SWC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"swc takes a comparison of unknown operands, and a class's computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
+		"swc drops unread `==` and `!=` after keeping their operands' effects; webpack keeps possible operand conversion by default unless one side is `null` or `undefined`",
+		["terser compress: reduce_vars/side_effects_assign"]
+	],
+	[
+		"swc extracts an unused class's instance computed keys without converting them to property keys; webpack keeps the class where those keys are not known primitives",
 		[
-			"swc minifier: fixture/pr/11814_class_effect_order/input.js",
-			"terser compress: class-properties/class_expression_properties_side_effects",
-			"terser compress: reduce_vars/side_effects_assign"
+			"terser compress: class-properties/class_expression_properties_side_effects"
 		]
+	],
+	[
+		"swc takes a relation of unknown operands, and a class's static computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
+		["swc minifier: fixture/pr/11814_class_effect_order/input.js"]
+	],
+	[
+		"webpack keeps loop tests whose operands it has not proven primitive",
+		["terser compress: loops/issue_2740_4"]
+	],
+	[
+		"swc factors identical call tails across a relational test where webpack currently needs a test without effects",
+		["swc minifier: fixture/projects/angular/4/input.js"]
 	]
 ];
 

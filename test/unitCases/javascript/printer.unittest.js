@@ -20,7 +20,7 @@ const { createUnicode } = require("../../../lib/javascript/syntax").printer;
 /**
  * The one-pass minify: one JavaScript `SourceProcessor` run.
  * @param {string} source the source
- * @param {import("../../../lib/javascript/syntax-parser").JavascriptProcessOptions} options its options, `compress` or `mangle` among them
+ * @param {ProcessOptions & Partial<import("../../../lib/util/SourceProcessor").SourceMapOptions>} options its process options and optional source map input
  * @returns {{ code: string }} the minified code
  */
 const minifyOnePass = (source, options) => {
@@ -5581,5 +5581,440 @@ describe("what a function's body names, across runs", () => {
 		expect(runProgram(minifyOnePass(source, options).code)).toBe(
 			runProgram(source)
 		);
+	});
+});
+
+describe("one-pass bare return chains", () => {
+	it("should print a nested bare exit as undefined while preserving async generators", () => {
+		const source = fixture("javascript", "minify-bare-return-chain");
+		const options = {
+			compress: { inline: false, unused: false },
+			mangle: false
+		};
+		const code = minifyOnePass(source, options).code;
+		expect(code).toContain("function choose(d,a,b,c){return d?a?b:void 0:c}");
+		expect(code).toContain(
+			"function chooseElse(d,a,b,c){return d?a?b:void 0:c}"
+		);
+		expect(code).toContain(
+			"function chooseEffect(d,a,value){return d?a?value():void 0:value()}"
+		);
+		expect(code).toContain(
+			"async function*chooseAsync(d,a,b,c){if(d){if(a)return b;return}return c}"
+		);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("one-pass primitive instance keys", () => {
+	it("should keep key effects and exceptions after dropping unused classes", () => {
+		const source = fixture("javascript", "minify-primitive-instance-keys");
+		const options = { compress: {}, module: true, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		for (const name of ["UpdateKey", "AfterKey", "BeforeKey"]) {
+			expect(code).not.toContain(`class ${name}`);
+		}
+		for (const name of [
+			"ObjectKey",
+			"StaticKey",
+			"InvalidHeritage",
+			"UnknownHeritage"
+		]) {
+			expect(code).toContain(`class ${name}`);
+		}
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("one-pass mapped folds", () => {
+	it.each([
+		"one-pass-bare-catch-redeclaration",
+		"one-pass-discarded-closure-writes",
+		"one-pass-folded-call-template",
+		"one-pass-unused-redeclared-bindings",
+		"minify-folded-call-heritage",
+		"minify-identity-returned-function"
+	])("should print %s the same with a source map", (name) => {
+		const source = fixture("javascript", name);
+		const options = {
+			compress: { toplevel: true },
+			module: true,
+			mangle: false
+		};
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(minifyOnePass(source, options).code);
+	});
+});
+
+describe("one-pass unread return tails", () => {
+	it("should keep an early exit guarding a retained initializer", () => {
+		const source = fixture(
+			"javascript",
+			"minify-unread-return-tail-initializers"
+		);
+		const options = { compress: { toplevel: true }, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should drop pure exits only when no live statements follow them", () => {
+		const source = fixture("javascript", "minify-unread-return-tail");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		expect(code).not.toMatch(/return[^;}]*a\+\+\+[^;}]*\?1:void 0/);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("one-pass returned defaults and objects", () => {
+	it("should return the original outer function through an unused default binding", () => {
+		const source = fixture(
+			"javascript",
+			"one-pass-returned-default-identifier"
+		);
+		const options = { compress: { toplevel: true }, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		expect(code).not.toContain("callback=sharedLoad");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should fold primitive properties of a returned constant object", () => {
+		const source = fixture("javascript", "one-pass-returned-constant-object");
+		const options = {
+			compress: {
+				defaults: false,
+				inline: true,
+				properties: true,
+				reduce_funcs: true,
+				reduce_vars: true,
+				side_effects: true,
+				toplevel: true,
+				unused: true
+			},
+			mangle: false
+		};
+		const code = minifyOnePass(source, options).code;
+		expect(code).toContain('console.log("Hello there")');
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("one-pass returned default references", () => {
+	it("should keep a returned default as a value through enclosing inline calls", () => {
+		const source = fixture("javascript", "one-pass-returned-default-reference");
+		const options = {
+			compress: { toplevel: true },
+			mangle: false,
+			module: false
+		};
+		const code = minifyOnePass(source, options).code;
+		expect(runProgram(source)).toBe("true\nReferenceError");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("one-pass returned omitted parameter types", () => {
+	it.each([false, true])(
+		"should fold the retained type after an alias goes (collapse_vars: %s)",
+		(collapseVars) => {
+			const source = fixture(
+				"javascript",
+				"one-pass-returned-omitted-parameter-typeof"
+			);
+			const options = {
+				compress: {
+					defaults: false,
+					collapse_vars: collapseVars,
+					evaluate: true,
+					inline: true,
+					keep_fargs: false,
+					reduce_funcs: true,
+					reduce_vars: true,
+					sequences: collapseVars,
+					side_effects: true,
+					toplevel: true,
+					unused: true
+				},
+				mangle: false,
+				module: false,
+				format: { comments: "some" }
+			};
+			const code = minifyOnePass(source, options).code;
+			expect(code).toContain('console.log("omitted","undefined")');
+			expect(code).toContain("keep-returned-typeof");
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	);
+});
+
+describe("one-pass dead catch redeclarations", () => {
+	it("should discard unused catch redeclarations in dead branches", () => {
+		const source = fixture("javascript", "one-pass-dead-catch-redeclarations");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		expect(code).not.toContain("if(0)");
+		expect(runProgram(source)).toBe("nested caught\nbare undefined");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should preserve function bindings and live catch values", () => {
+		const source = fixture("javascript", "minify-dead-catch-hoist-bindings");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const expected = runProgram(source);
+		let code = source;
+		for (let i = 0; i < 3; i++) {
+			const next = minifyOnePass(code, options).code;
+			expect(runProgram(next)).toBe(expected);
+			expect(
+				minifyOnePass(code, { ...options, source: "input.js", content: code })
+					.code
+			).toBe(next);
+			code = next;
+		}
+	});
+});
+
+describe("one-pass discarded collapsed literals", () => {
+	it("should discount the reads of a pure literal that disappears", () => {
+		const source = fixture(
+			"javascript",
+			"one-pass-discarded-collapsed-literals"
+		);
+		const options = { compress: {}, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		expect(code).not.toContain("metric");
+		expect(runProgram(source)).toBe("1\n2");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should preserve extracted effects and reads of escaping values", () => {
+		const source = fixture("javascript", "minify-collapsed-literal-effects");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const expected = runProgram(source);
+		expect(expected).toContain("retained keep");
+		expect(expected).toContain("saved keep");
+		expect(expected).not.toContain("Error");
+		let code = source;
+		for (let index = 0; index < 3; index++) {
+			const next = minifyOnePass(code, options).code;
+			expect(runProgram(next)).toBe(expected);
+			expect(
+				minifyOnePass(code, { ...options, source: "input.js", content: code })
+					.code
+			).toBe(next);
+			code = next;
+		}
+	});
+});
+
+describe("one-pass readonly copies of straight values", () => {
+	it("should propagate a readonly copy after its source value folds", () => {
+		const source = fixture("javascript", "one-pass-readonly-straight-copy");
+		const options = { compress: {}, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		expect(code).toContain("console.log(6,1,1)");
+		expect(runProgram(source)).toBe("6 1 1");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should preserve scope, rollback and reference-sensitive reads", () => {
+		const source = fixture("javascript", "minify-readonly-copy-boundaries");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const expected = runProgram(source);
+		expect(expected).toContain("global 5 7");
+		expect(expected).toContain("captured 5,7");
+		expect(expected).toContain("before ReferenceError");
+		expect(expected).toContain("delete false");
+		expect(expected).toContain("heritage TypeError");
+		let code = source;
+		for (let index = 0; index < 3; index++) {
+			const next = minifyOnePass(code, options).code;
+			expect(runProgram(next)).toBe(expected);
+			expect(
+				minifyOnePass(code, { ...options, source: "input.js", content: code })
+					.code
+			).toBe(next);
+			code = next;
+		}
+	});
+});
+
+describe("discarded relational conversions", () => {
+	it("should keep swapped comparison parentheses stable after discarded sequence items", () => {
+		const source = fixture(
+			"javascript",
+			"minify-swapped-comparison-sequence-start"
+		);
+		const options = { compress: {}, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(minifyOnePass(code, options).code).toBe(code);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should keep conversions through replaced prototype methods", () => {
+		const source = fixture(
+			"javascript",
+			"minify-relational-prototype-conversions"
+		);
+		const expected = runProgram(source);
+		expect(expected).toBe("regexp value\nregexp string\narray value\ndone");
+		for (const compress of [{}, { unsafe: true, pureConversions: false }]) {
+			const options = { compress, mangle: false };
+			let input = source;
+			for (let index = 0; index < 3; index++) {
+				const { code } = minifyOnePass(input, options);
+				expect(runProgram(code)).toBe(expected);
+				expect(
+					minifyOnePass(input, {
+						...options,
+						source: "input.js",
+						content: input
+					}).code
+				).toBe(code);
+				input = code;
+			}
+		}
+	});
+
+	it("should preserve observable conversions before removing unread expressions", () => {
+		const source = fixture(
+			"javascript",
+			"minify-discarded-relational-conversions"
+		);
+		const expected = runProgram(source);
+		expect(expected).toBe(
+			"convert\nconvert\nconvert\nconvert\nconvert\n1\nconvert\nconvert\ndone"
+		);
+		for (const compress of [
+			{},
+			{ pureConversions: true },
+			{ unsafe: true, pureConversions: false }
+		]) {
+			const options = { compress, mangle: false };
+			let input = source;
+			for (let index = 0; index < 3; index++) {
+				const { code } = minifyOnePass(input, options);
+				expect(runProgram(code)).toBe(expected);
+				expect(
+					minifyOnePass(input, {
+						...options,
+						source: "input.js",
+						content: input
+					}).code
+				).toBe(code);
+				input = code;
+			}
+		}
+		const unsafe = minifyOnePass(source, {
+			compress: { unsafe: true },
+			mangle: false
+		}).code;
+		expect(runProgram(unsafe)).toBe("1\ndone");
+	});
+});
+
+describe("short computed undefined keys", () => {
+	it("should preserve bound keys, conversion effects and inferred names", () => {
+		const source = fixture(
+			"javascript",
+			"minify-computed-undefined-boundaries"
+		);
+		const options = { ecma: 2020, compress: {}, mangle: false };
+		const expected = runProgram(source);
+		expect(expected).toBe("convert\n2 3 4\nundefined");
+		let input = source;
+		for (let index = 0; index < 3; index++) {
+			const { code } = minifyOnePass(input, options);
+			expect(runProgram(code)).toBe(expected);
+			expect(
+				minifyOnePass(input, { ...options, source: "input.js", content: input })
+					.code
+			).toBe(code);
+			input = code;
+		}
+	});
+
+	it("should retain the shorter primitive key spelling on modern targets", () => {
+		const source = fixture("javascript", "one-pass-computed-undefined-key");
+		const options = { ecma: 2020, compress: {}, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("{[void 0]:1}");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(minifyOnePass(code, options).code).toBe(code);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const legacy = minifyOnePass(source, { ...options, ecma: 5 }).code;
+		expect(legacy).toContain("{undefined:1}");
+		expect(runProgram(legacy)).toBe(runProgram(source));
+		for (const compress of [
+			{ ie8: true },
+			{ computedProps: false },
+			{ globalDefs: { undefined: "undefined" } }
+		]) {
+			const { code: kept } = minifyOnePass(source, { ...options, compress });
+			expect(kept).not.toContain("{[void 0]:1}");
+			expect(runProgram(kept)).toBe(runProgram(source));
+		}
+		const withDefinitions = minifyOnePass(source, {
+			...options,
+			compress: { globalDefs: { other: 1 } }
+		}).code;
+		expect(withDefinitions).toContain("{[void 0]:1}");
+		expect(runProgram(withDefinitions)).toBe(runProgram(source));
 	});
 });

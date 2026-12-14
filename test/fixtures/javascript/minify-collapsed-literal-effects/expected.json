@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: removing unused literal dependencies changes the source characters ranked for mangling on another pass"
+	},
+	{
+		"relation": "second pass",
+		"contains": "({item:console.log(",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: collapsing an impure literal leaves its wrapper around the initializer effects until another pass"
+	}
+]

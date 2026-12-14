@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: removing primitive copies changes the source characters ranked for mangling on another pass"
+	},
+	{
+		"relation": "second pass",
+		"contains": "}),console.checkCopy(\"written\"",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: bindings with earlier dead-zone reads or newly folded copy initializers keep later reads until another pass sees their constant values"
+	}
+]
