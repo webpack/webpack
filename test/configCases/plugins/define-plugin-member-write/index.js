@@ -3,13 +3,11 @@ import { save as saveCommonJs, saveSource } from "./cjs";
 const NODE_ENV = '({"NODE_ENV":"test"})';
 
 // the shape `debug/src/node.js` writes `process.env.DEBUG` in (issue 24086)
-function save(namespaces) {
-	process.env.DEBUG = namespaces;
-}
+function save(namespaces) { process.env.DEBUG = namespaces; }
 
 it("should keep an assignment to a missing member a member target in an ES module (issue 24086)", function () {
 	expect(save.toString()).toBe(
-		`function save(namespaces) {\n\t${NODE_ENV}.DEBUG = namespaces;\n}`
+		`function save(namespaces) { ${NODE_ENV}.DEBUG = namespaces; }`
 	);
 	expect(() => save("x")).not.toThrow();
 	expect((process.env.DEBUG = "x")).toBe("x");
