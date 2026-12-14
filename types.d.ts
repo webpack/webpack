@@ -42421,6 +42421,11 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 */
 	declareName(name: string, bindingType: number, pos: number): void;
 	checkLocalExport(id?: any): void;
+
+	/**
+	 * Reads a `with` clause, or a legacy `assert` one, which it records in
+	 * `_legacyAssert` for the declaration writing it into the tree.
+	 */
 	parseWithClause(): any[];
 	parseImportAttribute(): any;
 	parseModuleExportName(): any;
