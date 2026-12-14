@@ -355,25 +355,25 @@ console.log(
 var callable=(value=>value)(function(first,second){return 1});var constructor=(value=>value)(class{});var arrow=(value=>value)((first,second)=>first);console.log("returned",callable.name,callable.length,constructor.name,arrow.name,arrow.length);var object=function(value){return{value:value}}(function(){});var classObject=function(value){return{value:value}}(class{});console.log("properties",object.value.name,classObject.value.name);(function(value=(item=>item)(function(){})){console.log("default",value.name)})();class Holder{value=(item=>item)(function(){});static value=(item=>item)(class{})}console.log("fields",(new Holder).value.name,Holder.value.name);var observed=(value=>value)(class{static initial=this.name});console.log("class initialization",observed.name,observed.initial);function identity(value){return value}var indirect=identity(function(){});console.log("declaration",indirect.name);var prefixed=function(value){console.log("prefix");return value}(function(){});console.log("prefix value",prefixed.name);var direct=function(){};var named=function Original(){};var DirectClass=class{static initial=this.name};console.log("kept",direct.name,named.name,DirectClass.name,DirectClass.initial);
 ```
 
-## prints {"mode":"minify","compress":{"keep_fnames":true,"keep_classnames":true,"keep_fargs":true,"pure_getters":false,"pure_conversions":false},"mangle":false,"toplevel":true}: code
+## prints {"mode":"minify","compress":{"keep_fnames":true,"keep_classnames":true,"keep_fargs":true,"pure_getters":false,"pure_conversions":false},"mangle":false,"toplevel":true,"keep_fnames":true,"keep_classnames":true}: code
 
 ```
 var callable=(0,function(first,second){return 1}),constructor=(0,class{}),arrow=(0,(first,second)=>first);console.log("returned",callable.name,callable.length,constructor.name,arrow.name,arrow.length);var object={value:(0,function(){})},classObject={value:(0,class{})};console.log("properties",object.value.name,classObject.value.name),function(value=(0,function(){})){console.log("default",value.name)}();class Holder{value=(0,function(){});static value=(0,class{})}console.log("fields",(new Holder).value.name,Holder.value.name);var observed=(0,class{static initial=this.name});console.log("class initialization",observed.name,observed.initial);var indirect=(0,function(){});console.log("declaration",indirect.name);var prefixed=function(value){return console.log("prefix"),value}(function(){});console.log("prefix value",prefixed.name);var direct=function(){},DirectClass=class{static initial=this.name};console.log("kept",direct.name,function Original(){}.name,DirectClass.name,DirectClass.initial);
 ```
 
-## prints {"mode":"minify","compress":{"keep_fnames":true,"keep_classnames":true,"keep_fargs":true,"passes":2},"mangle":true,"toplevel":true}: code
+## prints {"mode":"minify","compress":{"keep_fnames":true,"keep_classnames":true,"keep_fargs":true,"passes":2},"mangle":true,"toplevel":true,"keep_fnames":true,"keep_classnames":true}: code
 
 ```
-var e=(0,function(e,a){return 1}),a=(0,class{}),l=(0,(e,a)=>e);console.log("returned",e.name,e.length,a.name,l.name,l.length);var n={value:(0,function(){})},t={value:(0,class{})};console.log("properties",n.value.name,t.value.name),function(e=(0,function(){})){console.log("default",e.name)}();class i{value=(0,function(){});static value=(0,class{})}console.log("fields",(new i).value.name,i.value.name);var o=(0,class{static initial=this.name});console.log("class initialization",o.name,o.initial);var r=(0,function(){});console.log("declaration",r.name);var c=function(e){return console.log("prefix"),e}(function(){});console.log("prefix value",c.name);var s=function(){},u=class{static initial=this.name};console.log("kept",s.name,function e(){}.name,u.name,u.initial);
+var e=(0,function(e,a){return 1}),a=(0,class{}),l=(0,(e,a)=>e);console.log("returned",e.name,e.length,a.name,l.name,l.length);var n={value:(0,function(){})},t={value:(0,class{})};console.log("properties",n.value.name,t.value.name),function(e=(0,function(){})){console.log("default",e.name)}();class Holder{value=(0,function(){});static value=(0,class{})}console.log("fields",(new Holder).value.name,Holder.value.name);var i=(0,class{static initial=this.name});console.log("class initialization",i.name,i.initial);var o=(0,function(){});console.log("declaration",o.name);var r=function(e){return console.log("prefix"),e}(function(){});console.log("prefix value",r.name);var direct=function(){},DirectClass=class{static initial=this.name};console.log("kept",direct.name,function Original(){}.name,DirectClass.name,DirectClass.initial);
 ```
 
-## prints {"mode":"minify","compress":{"keep_fnames":true,"keep_classnames":true,"keep_fargs":true,"reduce_funcs":false},"mangle":false}: code
+## prints {"mode":"minify","compress":{"keep_fnames":true,"keep_classnames":true,"keep_fargs":true,"reduce_funcs":false},"mangle":false,"keep_fnames":true,"keep_classnames":true}: code
 
 ```
 var callable=(0,function(first,second){return 1}),constructor=(0,class{}),arrow=(0,(first,second)=>first);console.log("returned",callable.name,callable.length,constructor.name,arrow.name,arrow.length);var object={value:(0,function(){})},classObject={value:(0,class{})};console.log("properties",object.value.name,classObject.value.name),function(value=(0,function(){})){console.log("default",value.name)}();class Holder{value=(0,function(){});static value=(0,class{})}console.log("fields",(new Holder).value.name,Holder.value.name);var observed=(0,class{static initial=this.name});console.log("class initialization",observed.name,observed.initial);function identity(value){return value}var indirect=identity(function(){});console.log("declaration",indirect.name);var prefixed=function(value){return console.log("prefix"),value}(function(){});console.log("prefix value",prefixed.name);var direct=function(){},named=function Original(){},DirectClass=class{static initial=this.name};console.log("kept",direct.name,named.name,DirectClass.name,DirectClass.initial);
 ```
 
-## prints {"mode":"minify","compress":{"keep_fnames":true,"keep_classnames":true,"keep_fargs":true},"mangle":true,"format":{"semicolons":false}}: code
+## prints {"mode":"minify","compress":{"keep_fnames":true,"keep_classnames":true,"keep_fargs":true},"mangle":true,"format":{"semicolons":false},"keep_fnames":true,"keep_classnames":true}: code
 
 ```
 var callable=(0,function(e,a){return 1}),constructor=(0,class{}),arrow=(0,(e,a)=>e)
@@ -388,7 +388,7 @@ function identity(e){return e}var indirect=identity(function(){})
 console.log("declaration",indirect.name)
 var prefixed=function(e){return console.log("prefix"),e}(function(){})
 console.log("prefix value",prefixed.name)
-var direct=function(){},named=function e(){},DirectClass=class{static initial=this.name}
+var direct=function(){},named=function Original(){},DirectClass=class{static initial=this.name}
 console.log("kept",direct.name,named.name,DirectClass.name,DirectClass.initial)
 
 ```
@@ -434,43 +434,5 @@ var direct = function () {};
 var named = function Original() {};
 var DirectClass = class { static initial = this.name; };
 console.log("kept", direct.name, named.name, DirectClass.name, DirectClass.initial);
-
-```
-
-## prints {"mode":"minify","compress":{"keep_fnames":true,"keep_classnames":true,"keep_fargs":true,"pure_getters":false,"pure_conversions":false},"mangle":false,"toplevel":true,"keep_fnames":true,"keep_classnames":true}: code
-
-```
-var callable=(0,function(first,second){return 1}),constructor=(0,class{}),arrow=(0,(first,second)=>first);console.log("returned",callable.name,callable.length,constructor.name,arrow.name,arrow.length);var object={value:(0,function(){})},classObject={value:(0,class{})};console.log("properties",object.value.name,classObject.value.name),function(value=(0,function(){})){console.log("default",value.name)}();class Holder{value=(0,function(){});static value=(0,class{})}console.log("fields",(new Holder).value.name,Holder.value.name);var observed=(0,class{static initial=this.name});console.log("class initialization",observed.name,observed.initial);var indirect=(0,function(){});console.log("declaration",indirect.name);var prefixed=function(value){return console.log("prefix"),value}(function(){});console.log("prefix value",prefixed.name);var direct=function(){},DirectClass=class{static initial=this.name};console.log("kept",direct.name,function Original(){}.name,DirectClass.name,DirectClass.initial);
-```
-
-## prints {"mode":"minify","compress":{"keep_fnames":true,"keep_classnames":true,"keep_fargs":true,"passes":2},"mangle":true,"toplevel":true,"keep_fnames":true,"keep_classnames":true}: code
-
-```
-var e=(0,function(e,a){return 1}),a=(0,class{}),l=(0,(e,a)=>e);console.log("returned",e.name,e.length,a.name,l.name,l.length);var n={value:(0,function(){})},t={value:(0,class{})};console.log("properties",n.value.name,t.value.name),function(e=(0,function(){})){console.log("default",e.name)}();class Holder{value=(0,function(){});static value=(0,class{})}console.log("fields",(new Holder).value.name,Holder.value.name);var i=(0,class{static initial=this.name});console.log("class initialization",i.name,i.initial);var o=(0,function(){});console.log("declaration",o.name);var r=function(e){return console.log("prefix"),e}(function(){});console.log("prefix value",r.name);var direct=function(){},DirectClass=class{static initial=this.name};console.log("kept",direct.name,function Original(){}.name,DirectClass.name,DirectClass.initial);
-```
-
-## prints {"mode":"minify","compress":{"keep_fnames":true,"keep_classnames":true,"keep_fargs":true,"reduce_funcs":false},"mangle":false,"keep_fnames":true,"keep_classnames":true}: code
-
-```
-var callable=(0,function(first,second){return 1}),constructor=(0,class{}),arrow=(0,(first,second)=>first);console.log("returned",callable.name,callable.length,constructor.name,arrow.name,arrow.length);var object={value:(0,function(){})},classObject={value:(0,class{})};console.log("properties",object.value.name,classObject.value.name),function(value=(0,function(){})){console.log("default",value.name)}();class Holder{value=(0,function(){});static value=(0,class{})}console.log("fields",(new Holder).value.name,Holder.value.name);var observed=(0,class{static initial=this.name});console.log("class initialization",observed.name,observed.initial);function identity(value){return value}var indirect=identity(function(){});console.log("declaration",indirect.name);var prefixed=function(value){return console.log("prefix"),value}(function(){});console.log("prefix value",prefixed.name);var direct=function(){},named=function Original(){},DirectClass=class{static initial=this.name};console.log("kept",direct.name,named.name,DirectClass.name,DirectClass.initial);
-```
-
-## prints {"mode":"minify","compress":{"keep_fnames":true,"keep_classnames":true,"keep_fargs":true},"mangle":true,"format":{"semicolons":false},"keep_fnames":true,"keep_classnames":true}: code
-
-```
-var callable=(0,function(e,a){return 1}),constructor=(0,class{}),arrow=(0,(e,a)=>e)
-console.log("returned",callable.name,callable.length,constructor.name,arrow.name,arrow.length)
-var object={value:(0,function(){})},classObject={value:(0,class{})}
-console.log("properties",object.value.name,classObject.value.name),function(e=(0,function(){})){console.log("default",e.name)}()
-class Holder{value=(0,function(){})
-static value=(0,class{})}console.log("fields",(new Holder).value.name,Holder.value.name)
-var observed=(0,class{static initial=this.name})
-console.log("class initialization",observed.name,observed.initial)
-function identity(e){return e}var indirect=identity(function(){})
-console.log("declaration",indirect.name)
-var prefixed=function(e){return console.log("prefix"),e}(function(){})
-console.log("prefix value",prefixed.name)
-var direct=function(){},named=function Original(){},DirectClass=class{static initial=this.name}
-console.log("kept",direct.name,named.name,DirectClass.name,DirectClass.initial)
 
 ```
