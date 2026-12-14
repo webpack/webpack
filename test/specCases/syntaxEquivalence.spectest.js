@@ -269,6 +269,10 @@ const FILED_CONFIG_CSS_OPT_IN_DEFECTS = new Map([
 const FILED_BENCHMARK_HTML_OPT_IN_DEFECTS = new Map();
 const FILED_BENCHMARK_CSS_OPT_IN_DEFECTS = new Map([
 	[
+		"Tabler 1",
+		"not a printer defect — `convertApproximateColors` clips `oklch(56% .15 71.02deg)` to `#a96100` before its nested `color-mix()` reads it, and quantizes `oklch(54.12% .1497 131.53deg)` to `#4d7f00` before its relative color reads it; Chromium 156 paints the reduced warning mix 190,178,164 against 190,178,167 and the lime text 64,104,7 against 64,104,9, beyond the one-byte tolerance, as the option permits"
+	],
+	[
 		"Tailwind 4 + daisyUI 5",
 		"chrome, firefox, webkit only: not a printer defect — `convertApproximateColors` clips `oklch(71% .194 13.428)`, outside sRGB, before `color-mix(in oklab, … 80%, #000)` reads it, which is what the option documents; every engine pinned paints the mix of the clipped color a byte or two from the clipped mix (WebKit 190,71,91 against 192,71,92; Chrome 156 and Firefox 157 the same `.link-error` under hover)"
 	]
@@ -637,6 +641,17 @@ const STYLE_CONTROLS = new Map([
 		[".a{color:red}.b{color:blue}", ".b{color:blue}.a{color:red}"]
 	],
 	["bad state", [".a:hover{color:red}", ".a:hover{color:blue}"]],
+	[
+		"bad adjacent states",
+		[".a:user-valid:checked{color:red}", ".a:user-valid:checked{color:blue}"]
+	],
+	[
+		"good unwrapped adjacent states",
+		[
+			".a:is(:user-valid):checked:focus{color:red}",
+			".a:user-valid:checked:focus{color:red}"
+		]
+	],
 	[
 		"bad media threshold",
 		[

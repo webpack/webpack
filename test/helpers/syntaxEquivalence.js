@@ -1680,20 +1680,20 @@ const compareStyles = async ({ pairs, types }) => {
 	// neither frame, so a printer's defect there would compare equal. Both sheets
 	// read each as an attribute instead — rewritten in what the engine serialized,
 	// so the two spellings of one selector are rewritten alike.
+	// The prefix stays zero-width so adjacent states are all rewritten.
 	const STATES =
-		/(^|[^:\\]):(hover|active|focus|focus-visible|focus-within|visited|link|any-link|local-link|target|target-within|checked|indeterminate|default|disabled|enabled|required|optional|valid|invalid|user-valid|user-invalid|in-range|out-of-range|placeholder-shown|autofill|-webkit-autofill|read-only|read-write|open|closed|popover-open|modal|fullscreen|picture-in-picture|playing|paused|seeking|buffering|stalled|muted|volume-locked|current|past|future|blank|defined)(?![\w-])/gi;
+		/(?<![:\\]):(hover|active|focus|focus-visible|focus-within|visited|link|any-link|local-link|target|target-within|checked|indeterminate|default|disabled|enabled|required|optional|valid|invalid|user-valid|user-invalid|in-range|out-of-range|placeholder-shown|autofill|-webkit-autofill|read-only|read-write|open|closed|popover-open|modal|fullscreen|picture-in-picture|playing|paused|seeking|buffering|stalled|muted|volume-locked|current|past|future|blank|defined)(?![\w-])/gi;
 	/**
 	 * A `STATES` match's replacement: the attribute built for its pseudo.
 	 * Selectors 4 names `:-webkit-autofill` a legacy alias of `:autofill`.
 	 * @param {string} match the whole match
-	 * @param {string} before what `STATES` captured before the pseudo
 	 * @param {string} name the pseudo's name
 	 * @returns {string} the attribute selector naming it
 	 */
-	const stateAttribute = (match, before, name) =>
+	const stateAttribute = (match, name) =>
 		/^-webkit-autofill$/i.test(name)
-			? `${before}[data-eq-autofill]`
-			: `${before}[data-eq-${name}]`;
+			? "[data-eq-autofill]"
+			: `[data-eq-${name}]`;
 	// WHY: a theme is a class on `html` or `body`, and a document has one of
 	// each — so both sheets also let a built `div` stand for one, at the same
 	// specificity, which is what reaches `body.dark` beside `body.light`.
