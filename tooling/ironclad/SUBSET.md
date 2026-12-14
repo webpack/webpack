@@ -740,7 +740,15 @@ borrowed unchecked, never moved.
 `let x = holder.field.take().unwrap();`: the value moves out whole, and an
 absent one stops the program; with `= []` in place of `null`, it is Rust's
 `mem::take`, a new empty array left behind; with a call making one of its
-type, or a local of it, it is `mem::replace`. `saved.field` of a record a
+type, or a local of it, it is `mem::replace`. A field's string or boxed value passed
+to a call is held once more until the statement ends, so the callee may write
+the field, and a local record passed where a boxed value goes moves in.
+`String(x)` of a boxed value writes its string, number or boolean.
+**`null` differs there:** a boxed `null` is its `undefined`, so `String`
+writes `"undefined"` where Node.js writes `"null"`. A cast of a boxed value to
+its string or record reads `0`, nothing, where it holds another kind. A
+function that ends without `return`, of a type that may be `undefined`, gives
+`undefined`. `saved.field` of a record a
 function owns moves out of it, Rust's partial move, the field left empty for
 the record's drop. `const x = items[i];` tested next by `if (x === undefined)`
 is Rust's `items.get(i)`: past the end it gives none. A borrowed `@shared`
