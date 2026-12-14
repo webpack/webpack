@@ -1091,6 +1091,104 @@ const requiredFiles = (source, at) => {
 };
 
 /**
+ * Each function whose JSDoc says `@ironclad <value>` compiles as returning that
+ * value, as Rust's `#[cfg]` picks code per target: Node.js runs the body as
+ * written, which may use what no WebAssembly holds. Offsets and lines stay.
+ * @param {string} source a file's source
+ * @returns {string} it with those bodies replaced
+ */
+const withCompiledBodies = (source) => {
+	if (!source.includes("@ironclad ")) return source;
+	// Where each tagged function's declaration starts, and what it returns there.
+	/** @type {Map<number, string>} */
+	const tagged = new Map();
+	const doc =
+		/\/\*\*(?:[^*]|\*(?!\/))*?@ironclad\s+([^\s*]+)(?:[^*]|\*(?!\/))*\*\//g;
+	for (let found = doc.exec(source); found !== null; found = doc.exec(source)) {
+		const after = /\S/g;
+		after.lastIndex = doc.lastIndex;
+		const next = after.exec(source);
+		if (next !== null) tagged.set(next.index, found[1]);
+	}
+	/** @type {[number, number, string, boolean][]} */
+	const bodies = [];
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @param {number} owner where the declaration starts
+	 * @param {number} fn the function
+	 */
+	const take = (site, owner, fn) => {
+		const value = tagged.get(owner);
+		if (value === undefined) return;
+		const body = site.field(0, Field.body, fn);
+		bodies.push([
+			site.start(body),
+			site.end(body),
+			value,
+			site.type(body) === NodeType.BlockStatement
+		]);
+	};
+	new JavascriptSourceProcessor()
+		.use({
+			[NodeType.FunctionDeclaration]: (site) =>
+				take(site, site.start(site.node), site.node),
+			[NodeType.MethodDefinition]: (site) =>
+				take(
+					site,
+					site.start(site.node),
+					site.field(0, Field.value, site.node)
+				),
+			[NodeType.VariableDeclaration]: (site) => {
+				for (
+					let i = 0;
+					i < site.fieldCount(Field.declarations, site.node);
+					i++
+				) {
+					const init = site.field(
+						0,
+						Field.init,
+						site.field(i, Field.declarations, site.node)
+					);
+					if (
+						init !== 0 &&
+						(site.type(init) === NodeType.ArrowFunctionExpression ||
+							site.type(init) === NodeType.FunctionExpression)
+					) {
+						take(site, site.start(site.node), init);
+					}
+				}
+			}
+		})
+		.process(source, { sourceType: "script" });
+	let out = source;
+	for (const [start, end, value, block] of bodies.sort((a, b) => b[0] - a[0])) {
+		// The braces or parentheses stay where they were, the value on the longest line.
+		const inner = block ? `return ${value};` : value;
+		const blank = source.slice(start + 1, end - 1).replace(/[^\n]/g, " ");
+		let at = -1;
+		let longest = 0;
+		for (let from = 0; from <= blank.length;) {
+			const newline = blank.indexOf("\n", from);
+			const to = newline === -1 ? blank.length : newline;
+			if (to - from > longest) {
+				longest = to - from;
+				at = from;
+			}
+			from = to + 1;
+		}
+		if (longest < inner.length + 2) {
+			throw new Error(
+				`\`@ironclad ${value}\` needs a longer body to stand in for`
+			);
+		}
+		out = `${out.slice(0, start + 1)}${blank.slice(0, at + 1)}${inner}${blank.slice(
+			at + 1 + inner.length
+		)}${out.slice(end - 1)}`;
+	}
+	return out;
+};
+
+/**
  * @param {string} code the entry file's source
  * @param {string} filename its absolute path
  * @returns {ProgramFile[]} every file it requires, at any depth, each after what it requires, as Node.js runs them; the entry last
@@ -1115,7 +1213,7 @@ const programFiles = (code, filename) => {
 			if (!lazy) edges.push(required);
 			if (seen.has(required)) continue;
 			seen.add(required);
-			const text = fs.readFileSync(required, "utf8");
+			const text = withCompiledBodies(fs.readFileSync(required, "utf8"));
 			visit(text, required);
 			files.push({
 				code: text,
@@ -1126,7 +1224,8 @@ const programFiles = (code, filename) => {
 			});
 		}
 	};
-	visit(code, filename);
+	const entry = withCompiledBodies(code);
+	visit(entry, filename);
 	const queue = [filename];
 	while (queue.length > 0) {
 		for (const next of eagerEdges.get(/** @type {string} */ (queue.pop())) ||
@@ -1137,7 +1236,7 @@ const programFiles = (code, filename) => {
 		}
 	}
 	for (const file of files) file.lazy = !eager.has(file.filename);
-	files.push({ code, filename, file: "", prefix: "", lazy: false });
+	files.push({ code: entry, filename, file: "", prefix: "", lazy: false });
 	return files;
 };
 
@@ -11158,8 +11257,21 @@ const compile = async (
 							module.if(module.i32.eqz(get()), module.unreachable())
 						];
 						for (const [name, { offset, type: field }] of fields) {
-							const fieldType = /** @type {string} */ (field);
 							const item = written.get(name);
+							// A field of no type the compiler has stays zero; only `undefined` is written to it.
+							if (field === null) {
+								if (item !== undefined && !isUndefined(item)) {
+									throw new Refusal(
+										`the field \`${name}\` is left out: it needs a type, a number, a string, an array, a table or a class`,
+										site.start(item)
+									);
+								}
+								code.push(
+									module.i32.store(offset, 4, get(), module.i32.const(0))
+								);
+								continue;
+							}
+							const fieldType = field;
 							const leftOut = () =>
 								storeAt(
 									fieldType,

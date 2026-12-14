@@ -17,6 +17,7 @@
  * @property {i32} width how wide
  * @property {i32} height how high
  * @property {string=} name what it is called
+ * @property {(i32 | "all")=} limit how many, of no type the compiler reads yet
  */
 
 /**
@@ -44,7 +45,7 @@ function described(text) {
  */
 function boxed(width, depth) {
 	/** @type {Omit<Shape, "height"> & { depth: i32 }} */
-	const box = { width, name: undefined, depth };
+	const box = { width, name: undefined, depth, limit: undefined };
 	/** @type {Partial<Shape>} */
 	const part = { width: depth, height: undefined, name: "part" };
 	return `${box.width}x${box.depth}:${box.name === undefined ? "-" : box.name}:${

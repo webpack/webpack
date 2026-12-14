@@ -2965,6 +2965,14 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on a fast path only Node.js takes, compiled by `@ironclad <value>` as its fallback", async () => {
+		expect(
+			await differences("compiled-bodies", [
+				...callsOf("squared", [[3], [3], [-4]])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on a host's options taken apart with defaults, and records derived by `Omit` and `Partial`", async () => {
 		expect(
 			await differences("derived-types", [
