@@ -736,7 +736,10 @@ const fits = (target, value) => {
 	// A function taking fewer parameters, the first the same, as JavaScript drops the rest;
 	// or more, those past the ones passed able to be absent, as JavaScript leaves them.
 	const wanted = functionType(optionalBase(target) || target);
-	const given = value.type === null ? null : functionType(value.type);
+	const given =
+		value.type === null
+			? null
+			: functionType(optionalBase(value.type) || value.type);
 	if (wanted !== null && given !== null) {
 		const shared = Math.min(given.parameters.length, wanted.parameters.length);
 		return (
@@ -1621,6 +1624,35 @@ const checkNumbers = (code, filename, facts) => {
 		hostTypes.set(named[1], properties);
 		if (!hosts.has(named[1])) hosts.set(named[1], new Map());
 	}
+	// Each `@typedef {object}` another type is derived from, `Omit<T, "k">`, `Partial<T>`
+	// or `T & { … }`: one record family, every form of it laid out as one record.
+	/** @type {Set<string>} */
+	const familyBases = new Set();
+	for (const [, name] of code.matchAll(
+		/(?:Omit|Partial)<\s*([A-Za-z_$][\w$]*)/g
+	)) {
+		if (name !== undefined && typedefProperties.has(name)) {
+			familyBases.add(name);
+		}
+	}
+	// `T & { p?: undefined }` only narrows `T`, adding nothing.
+	for (const [, name, inner] of code.matchAll(
+		/([A-Za-z_$][\w$]*)\s*&\s*\{([^{}]*)\}/g
+	)) {
+		if (
+			typedefProperties.has(name) &&
+			recordMembers(inner).some(
+				(member) =>
+					!/^(?:readonly\s+)?[A-Za-z_$][\w$]*\?\s*:\s*undefined$/.test(member)
+			)
+		) {
+			familyBases.add(name);
+		}
+	}
+	for (const name of familyBases) {
+		hostTypes.delete(name);
+		hosts.delete(name);
+	}
 	// Each `const Base = Class` naming a class by another name, which `extends` may use.
 	/** @type {Map<string, string>} */
 	const classAliases = new Map();
@@ -1830,6 +1862,38 @@ const checkNumbers = (code, filename, facts) => {
 	const constantFields = [];
 
 	/**
+	 * A record family's one record, given the fields one of its forms has: a field
+	 * two forms type apart takes the wider, the one that may be `undefined`.
+	 * @param {string} base the typedef the family derives from
+	 * @param {Map<string, string | null>} fields a form's fields
+	 * @returns {string} the family's record
+	 */
+	const familyRecord = (base, fields) => {
+		const name = `record#${base}`;
+		let known = classes.get(name);
+		if (known === undefined) {
+			known = new Map();
+			classes.set(name, known);
+		}
+		for (const [field, type] of fields) {
+			const had = known.get(field);
+			if (
+				had === undefined ||
+				had === null ||
+				(type !== null &&
+					type !== had &&
+					(optionalBase(type) === had ||
+						(optionalBase(type) !== null &&
+							optionalBase(type) === optionalBase(had) &&
+							type.endsWith(" | undefined"))))
+			) {
+				known.set(field, type);
+			}
+		}
+		return name;
+	};
+
+	/**
 	 * @param {string | null} written a JSDoc type
 	 * @returns {string | null} the type the checker reads it as, a class of this file included
 	 */
@@ -1848,6 +1912,56 @@ const checkNumbers = (code, filename, facts) => {
 		if (trimmed.startsWith("readonly ")) return typeIn(trimmed.slice(9));
 		const compiledAs = compiledTypedefs.get(trimmed);
 		if (compiledAs !== undefined) return typeIn(compiledAs);
+		// A family's typedef named alone: its fields as written, in the family's record.
+		if (familyBases.has(trimmed) && !resolving.has(trimmed)) {
+			resolving.add(trimmed);
+			try {
+				/** @type {Map<string, string | null>} */
+				const own = new Map();
+				for (const [name, written] of /** @type {Map<string, string>} */ (
+					typedefProperties.get(trimmed)
+				)) {
+					const left = written.trimEnd().endsWith("=");
+					own.set(
+						name,
+						typeIn(
+							left ? `(${written.trim().slice(0, -1)}) | undefined` : written
+						)
+					);
+				}
+				return familyRecord(trimmed, own);
+			} finally {
+				resolving.delete(trimmed);
+			}
+		}
+		// A branded number, `number & { readonly treeNode?: T }`: the number.
+		const branded = /^(number|string)\s*&\s*\{[^]*\}$/.exec(trimmed);
+		if (branded !== null) return typeIn(branded[1]);
+		// A generic alias of one, `TreeOf<Program>`, or of a conditional giving one.
+		const aliasCall = /^([A-Za-z_$][\w$]*)<[^]*>$/.exec(trimmed);
+		const genericAlias =
+			aliasCall === null ||
+			resolving.has(aliasCall[1]) ||
+			/^(?:Array|Map|Set|Record|Readonly\w*|Partial|Omit|NonNullable|ReturnType|Iterable)$/.test(
+				aliasCall[1]
+			)
+				? null
+				: types.aliasOf(aliasCall[1], filename);
+		if (genericAlias !== null) {
+			const chosen = /\?\s*([A-Za-z_$][\w$]*(?:<[^]*>)?)\s*:\s*never\s*$/.exec(
+				genericAlias.type
+			);
+			const aliased = chosen === null ? genericAlias.type : chosen[1];
+			const called = /** @type {RegExpExecArray} */ (aliasCall)[1];
+			if (/^(?:number|string)\s*&\s*\{/.test(aliased) || chosen !== null) {
+				resolving.add(called);
+				try {
+					return typeIn(aliased);
+				} finally {
+					resolving.delete(called);
+				}
+			}
+		}
 		// `typeof C` of a class: the class as a value, which `new` makes a `C` of.
 		const classValue = /^typeof\s+([A-Za-z_$][\w$]*)$/.exec(trimmed);
 		if (classValue !== null && classes.has(classValue[1])) {
@@ -2050,7 +2164,10 @@ const checkNumbers = (code, filename, facts) => {
 				if (field === null) return null;
 				addField(field[1], field[3], field[2] === "?");
 			}
-			return addRecord(/** @type {[string, string][]} */ ([...fields]));
+			const named = derived[2] || derived[4];
+			return familyBases.has(named)
+				? familyRecord(named, fields)
+				: addRecord(/** @type {[string, string][]} */ ([...fields]));
 		}
 		// `{ a: T, b?: U }`: a record, compiled as a class of those fields.
 		if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
@@ -3742,8 +3859,13 @@ const checkNumbers = (code, filename, facts) => {
 				store(target, { ...value, type: held }, node);
 				return;
 			}
-			// `null` and `undefined` are one `None` of a record's pointer.
-			if (base !== null && held !== null && RECORD_SHAPES.has(base)) {
+			// `null` and `undefined` are one `None` of a pointer: a record's, an array's, an instance's.
+			if (
+				base !== null &&
+				held !== null &&
+				(RECORD_SHAPES.has(base) ||
+					(base === held && (listElement(base) !== null || classes.has(base))))
+			) {
 				store(base, { ...value, type: held }, node);
 				return;
 			}

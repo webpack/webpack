@@ -11,7 +11,12 @@
  * @property {(((word: string, note?: string) => void) | string[])=} onWord where each word goes, a note the reader never passes
  */
 
-/** @mut @type {Omit<SinkOptions, "onWord"> & { onWord?: ((word: string) => void) | string[] }} where words go while a text is read */
+/**
+ * @typedef {object} Sinks
+ * @property {(((word: string) => void) | string[])=} onWord where each word goes, its callback taking one
+ */
+
+/** @mut @type {Partial<Sinks>} where words go while a text is read */
 const SINKS = { onWord: undefined };
 
 /**

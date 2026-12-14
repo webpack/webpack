@@ -39,6 +39,13 @@ function described(text) {
 }
 
 /**
+ * @param {Shape} shape a shape, of any form derived from it: one record family
+ * @returns {i32} how wide it is
+ * @borrow shape
+ */
+const widthOf = (shape) => shape.width;
+
+/**
  * @param {i32} width how wide
  * @param {i32} depth how deep
  * @returns {string} a box's sizes, its height left out and its name optional
@@ -48,7 +55,7 @@ function boxed(width, depth) {
 	const box = { width, name: undefined, depth, limit: undefined };
 	/** @type {Partial<Shape>} */
 	const part = { width: depth, height: undefined, name: "part" };
-	return `${box.width}x${box.depth}:${box.name === undefined ? "-" : box.name}:${
+	return `${widthOf(box)}/${widthOf(part)}:${box.width}x${box.depth}:${box.name === undefined ? "-" : box.name}:${
 		part.height === undefined ? -1 : part.height
 	}:${part.name}`;
 }
