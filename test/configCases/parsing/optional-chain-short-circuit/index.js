@@ -49,6 +49,7 @@ it("should not read a local named undefined", () => {
 it("should keep a short-circuited chain valid as an operand", () => {
 	expect(null?.a ** 0).toBe(1);
 	expect(NULL_VALUE?.a /* exponent */ ** 2).toBeNaN();
+	expect(require("./script")).toEqual([1, 1]);
 	expect(() => {
 		class Derived extends NULL_VALUE?.a {}
 		return Derived;
