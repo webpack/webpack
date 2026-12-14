@@ -185,6 +185,11 @@ WebAssembly has no way to write, and compiled code takes the fallback. A
 module `let` of an object may start as a constant `null`, `NO_CACHE`, and is
 allocated on first use.
 
+Numbers and one string, `3 | 5 | 2015 | "latest"`, are an `f64` whose string
+is a NaN of its own, as `undefined` of `f64 | undefined` is: `=== "latest"`
+tests for it, and arithmetic reads the union as its number, stopping the
+program on the string as `unwrap` does. A host's value crosses as its bits.
+
 `Omit<T, "k">`, `Partial<T>` and either `& { … }` read as a record of the
 typedef's fields; one of a type the compiler does not read is left out, and
 a literal writes it only `undefined`. A host's object is taken apart,

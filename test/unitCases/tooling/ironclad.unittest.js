@@ -2965,6 +2965,15 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on a union of numbers and one string, compiled as an `f64` whose string is its own NaN", async () => {
+		expect(
+			await differences("literal-unions", [
+				...callsOf("editionOf", [[0], [2016], [6]]),
+				...callsOf("editions", [[2015], [0]])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on a fast path only Node.js takes, compiled by `@ironclad <value>` as its fallback", async () => {
 		expect(
 			await differences("compiled-bodies", [
