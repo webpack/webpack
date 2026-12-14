@@ -10788,6 +10788,91 @@ const compile = async (
 				};
 
 				/**
+				 * `const { a, b = "x" } = options` of a host's object: each name reads
+				 * its member, a string the host leaves out taking the default.
+				 * @param {number} pattern an object pattern
+				 * @param {number} init the host's object
+				 * @param {string} type its host type
+				 * @param {boolean} isLet whether it is a `let`
+				 */
+				const lowerHostPattern = (pattern, init, type, isLet) => {
+					const holder = addLocal(binaryen.i32);
+					current.code.push(module.local.set(holder, valueAs(init, type)));
+					const members =
+						/** @type {Map<string, import("./typecheck").HostMember>} */ (
+							facts.hosts.get(type)
+						);
+					const count = site.fieldCount(Field.properties, pattern);
+					for (let i = 0; i < count; i++) {
+						const property = site.field(i, Field.properties, pattern);
+						const key =
+							site.type(property) === NodeType.Property
+								? site.field(0, Field.key, property)
+								: 0;
+						if (
+							key === 0 ||
+							site.flag(Flag.computed, property) ||
+							site.type(key) !== NodeType.Identifier
+						) {
+							throw notSupported(property);
+						}
+						const value = site.field(0, Field.value, property);
+						const fallback =
+							site.type(value) === NodeType.AssignmentPattern
+								? site.field(0, Field.right, value)
+								: 0;
+						const name =
+							fallback === 0 ? value : site.field(0, Field.left, value);
+						const read = members.get(site.name(key));
+						const bound = facts.types.get(rangeKey(site, name));
+						if (
+							site.type(name) !== NodeType.Identifier ||
+							read === undefined ||
+							read.type === null ||
+							bound === undefined ||
+							bound === null ||
+							(fallback !== 0 && !isText(read.type))
+						) {
+							throw notSupported(property);
+						}
+						const { name: imported } = hostImport("get", type, site.name(key));
+						if (isText(read.type)) usesStrings = true;
+						const wasm = wasmType(bound, binaryen);
+						const local = addLocal(wasm);
+						current.code.push(
+							module.local.set(
+								local,
+								module.call(
+									imported,
+									[module.local.get(holder, binaryen.i32)],
+									wasmType(read.type, binaryen)
+								)
+							)
+						);
+						// A string the host gives is new; one it leaves out is the default.
+						if (fallback !== 0) {
+							current.code.push(
+								module.if(
+									module.i32.eqz(module.local.get(local, wasm)),
+									module.local.set(local, ownedString(fallback, bound))
+								)
+							);
+						}
+						declare(scopes[scopes.length - 1], site.name(name), {
+							index: local,
+							type: bound,
+							global: null,
+							owned: isText(bound),
+							mode: "value",
+							mutable: isLet,
+							name: site.name(name),
+							start: site.start(name)
+						});
+					}
+					flushTemps();
+				};
+
+				/**
 				 * `const [a, b] = f()` or `const { a, b: c } = record`: Rust's
 				 * `let (a, b) = f();` or `let R { a, b: c, .. } = &record;`. What is taken
 				 * apart is held once, owned when new, else lent; each name binds a field
@@ -10804,6 +10889,14 @@ const compile = async (
 							? facts.types.get(rangeKey(site, init))
 							: given.type;
 					const type = typeof written === "string" ? written : "";
+					if (
+						given === undefined &&
+						facts.hosts.has(type) &&
+						site.type(pattern) === NodeType.ObjectPattern
+					) {
+						lowerHostPattern(pattern, init, type, isLet);
+						return;
+					}
 					const shape = layouts.get(type);
 					const listed = listElement(type);
 					if (shape === undefined && listed === null) {

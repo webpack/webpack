@@ -2965,6 +2965,18 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on a host's options taken apart with defaults, and records derived by `Omit` and `Partial`", async () => {
+		expect(
+			await differences("derived-types", [
+				...callsOf("described", [["a"], [""]]),
+				...callsOf("boxed", [
+					[2, 3],
+					[0, 7]
+				])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on module state starting as a constant `null`, allocated on first use", async () => {
 		// Module state behind a raw pointer stays allocated, as Rust's `static mut` does.
 		expect(

@@ -1479,6 +1479,9 @@ const checkNumbers = (code, filename, facts) => {
 	// an object a host passes in. One holding data alone is a record.
 	/** @type {Map<string, Map<string, string>>} */
 	const hostTypes = new Map();
+	// Each `@typedef {object}`'s properties as written, which `Omit` and `Partial` read.
+	/** @type {Map<string, Map<string, string>>} */
+	const typedefProperties = new Map();
 	for (const comment of comments) {
 		const text = code.slice(comment.start, comment.end);
 		const named = /@typedef\s*\{object\}\s*([A-Za-z_$][\w$]*)/.exec(text);
@@ -1499,6 +1502,7 @@ const checkNumbers = (code, filename, facts) => {
 				properties.set(name[1], text.slice(tag.lastIndex, end - 1));
 			}
 		}
+		typedefProperties.set(named[1], properties);
 		if ([...properties.values()].every((type) => !type.includes("=>"))) {
 			continue;
 		}
@@ -1784,6 +1788,61 @@ const checkNumbers = (code, filename, facts) => {
 			)
 		) {
 			return typeIn(narrowed[1]);
+		}
+		// `Omit<A, "k">`, `Partial<A>` or either `& { … }`: a record of `A`'s fields,
+		// one of no type the compiler reads left out, as a class's is.
+		const derived =
+			/^(?:(Omit|Partial)<\s*([A-Za-z_$][\w$]*)\s*(?:,\s*([^<>]+))?>|([A-Za-z_$][\w$]*))\s*(?:&\s*\{([^]*)\})?$/.exec(
+				trimmed
+			);
+		const base =
+			derived === null
+				? undefined
+				: typedefProperties.get(derived[2] || derived[4]);
+		if (
+			derived !== null &&
+			base !== undefined &&
+			(derived[1] !== undefined || derived[5] !== undefined) &&
+			(derived[1] !== "Partial" || derived[3] === undefined)
+		) {
+			const omitted = new Set(
+				derived[3] === undefined
+					? []
+					: unionMembers(derived[3].trim()).map((key) =>
+							key.trim().replace(/^["']|["']$/g, "")
+						)
+			);
+			/** @type {Map<string, string | null>} */
+			const fields = new Map();
+			/**
+			 * @param {string} name a field
+			 * @param {string} written its type as written
+			 * @param {boolean} optional whether it may be left out
+			 */
+			const addField = (name, written, optional) => {
+				fields.set(
+					name,
+					typeIn(optional ? `(${written}) | undefined` : written)
+				);
+			};
+			for (const [name, written] of base) {
+				if (omitted.has(name)) continue;
+				const left = written.trimEnd().endsWith("=");
+				addField(
+					name,
+					left ? written.trim().slice(0, -1) : written,
+					left || derived[1] === "Partial"
+				);
+			}
+			for (const member of derived[5] === undefined
+				? []
+				: recordMembers(derived[5])) {
+				const field =
+					/^(?:readonly\s+)?([A-Za-z_$][\w$]*)(\??)\s*:\s*([^]+)$/.exec(member);
+				if (field === null) return null;
+				addField(field[1], field[3], field[2] === "?");
+			}
+			return addRecord(/** @type {[string, string][]} */ ([...fields]));
 		}
 		// `{ a: T, b?: U }`: a record, compiled as a class of those fields.
 		if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
@@ -4091,12 +4150,42 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				return names;
 			}
+			// A host's object taken apart reads each member, a default where it is left out.
+			const host = type === null ? undefined : hostTypes.get(type);
 			const count = site.fieldCount(Field.properties, pattern);
 			for (let i = 0; i < count; i++) {
 				const property = site.field(i, Field.properties, pattern);
 				if (site.type(property) !== NodeType.Property) continue;
 				const key = site.field(0, Field.key, property);
-				const name = site.field(0, Field.value, property);
+				const value = site.field(0, Field.value, property);
+				if (
+					host !== undefined &&
+					!site.flag(Flag.computed, property) &&
+					site.type(key) === NodeType.Identifier
+				) {
+					const fallback =
+						site.type(value) === NodeType.AssignmentPattern
+							? site.field(0, Field.right, value)
+							: 0;
+					const name =
+						fallback === 0 ? value : site.field(0, Field.left, value);
+					if (site.type(name) !== NodeType.Identifier) continue;
+					const member = hostMember(
+						/** @type {string} */ (type),
+						site.name(key)
+					);
+					const read =
+						member === null || member.parameters !== null ? null : member.type;
+					if (fallback !== 0) typeOf(fallback);
+					names.push([
+						name,
+						read !== null && fallback !== 0 && read === "string | undefined"
+							? "string"
+							: read
+					]);
+					continue;
+				}
+				const name = value;
 				if (
 					site.flag(Flag.computed, property) ||
 					site.type(key) !== NodeType.Identifier ||
