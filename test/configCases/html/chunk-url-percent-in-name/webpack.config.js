@@ -7,12 +7,13 @@ module.exports = {
 	entry: {
 		main: "./index.js",
 		page: "./page.html",
-		"inlined-page": "./inlined.html",
+		"inlined-page": { import: "./inlined.html", filename: "[name].js" },
 		client: "./client.js"
 	},
 	output: {
 		filename: "[name]%50.js",
 		chunkFilename: "[name]%50.js",
+		cssFilename: "[name]%50.css",
 		cssChunkFilename: "[name]%50.css",
 		htmlFilename: "[name]%50.html",
 		resourceHints: true

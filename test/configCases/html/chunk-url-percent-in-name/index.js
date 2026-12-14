@@ -53,7 +53,8 @@ it("should keep a chunk one page inlines while another loads it by url", () => {
 	const loaded = urls(read("page%50.html")).map(decodeURIComponent);
 	expect(loaded.length).toBeGreaterThan(0);
 	expect(files).toEqual(expect.arrayContaining(loaded));
-	expect(files.filter((name) => name.startsWith("inlined-app"))).toEqual([]);
+	expect(files).not.toContain(url("app", "js"));
+	expect(files).not.toContain(`app%${2550}%50.css`);
 });
 
 it("should escape the file names in the resource hints of the stats", () => {
