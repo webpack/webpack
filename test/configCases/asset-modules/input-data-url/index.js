@@ -36,6 +36,16 @@ it("should re-encode a base64 payload with extra padding", () => {
 	expect(url.href).toBe("data:application/octet-stream;base64,SGk=");
 });
 
+it("should re-encode a base64 payload with three padding characters", () => {
+	const url = new URL("data:application/octet-stream;base64,SGk===", import.meta.url);
+	expect(url.href).toBe("data:application/octet-stream;base64,SGk=");
+});
+
+it("should re-encode a base64 payload with data after its padding", () => {
+	const url = new URL("data:application/octet-stream;base64,SGk=a", import.meta.url);
+	expect(url.href).toBe("data:application/octet-stream;base64,SGk=");
+});
+
 it("should re-encode a base64 payload with a dangling character", () => {
 	const url = new URL("data:application/octet-stream;base64,SGkhS", import.meta.url);
 	expect(url.href).toBe("data:application/octet-stream;base64,SGkh");
