@@ -99,6 +99,7 @@ Root[0,718]
 - ![   Image alt with [[square brackets]]   ](a.png)
 - ![   Image alt with [ square brackets ]   ][Image-reference]
 - ![   Image alt with [[square brackets]]   ][Image-reference]
+
 ```
 
 ## prints {"mode":"copy"}: code

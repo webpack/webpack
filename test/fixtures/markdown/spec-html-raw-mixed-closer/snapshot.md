@@ -16,12 +16,5 @@ Root[0,18]
 ```
 <style>
 </script>
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<style>
-</script>
 
 ```

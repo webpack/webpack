@@ -37,6 +37,7 @@ bar
 
 bar
 ===
+
 ```
 
 ## prints {"mode":"copy"}: code

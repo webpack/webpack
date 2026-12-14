@@ -20,14 +20,5 @@ Root[0,14]
 x
 
 text
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<div>
-x
-
-text
 
 ```

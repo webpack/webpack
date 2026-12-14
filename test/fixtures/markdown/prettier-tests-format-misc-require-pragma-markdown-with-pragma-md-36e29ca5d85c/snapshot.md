@@ -19,13 +19,5 @@ Root[0,65]
 <!-- @prettier -->
 
 I     should      be      formatted       !!
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<!-- @prettier -->
-
-I     should      be      formatted       !!
 
 ```

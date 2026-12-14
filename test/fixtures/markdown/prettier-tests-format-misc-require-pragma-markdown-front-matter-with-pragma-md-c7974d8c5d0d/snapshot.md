@@ -27,6 +27,7 @@ something
 <!-- @prettier -->
 
 I     should      be      formatted       !!
+
 ```
 
 ## prints {"mode":"beautify","dialect":"gfm","frontmatter":true}: code
@@ -39,6 +40,7 @@ something
 <!-- @prettier -->
 
 I     should      be      formatted       !!
+
 ```
 
 ## prints {"mode":"minify","dialect":"gfm","frontmatter":true}: code
@@ -51,6 +53,7 @@ something
 <!-- @prettier -->
 
 I     should      be      formatted       !!
+
 ```
 
 ## prints {"mode":"copy"}: code

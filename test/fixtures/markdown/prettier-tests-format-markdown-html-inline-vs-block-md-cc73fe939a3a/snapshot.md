@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-enter:list-unordered[0,70] enter:list-item[0,34] enter:list-item-prefix[0,1] enter:list-item-marker[0,1] exit:list-item-marker[0,1] exit:list-item-prefix[0,1] enter:chunk-text[2,33] enter:data[2,33] exit:data[2,33] exit:chunk-text[2,33] exit:list-item[0,34] enter:list-item[34,70] enter:list-item-prefix[34,35] enter:list-item-marker[34,35] exit:list-item-marker[34,35] exit:list-item-prefix[34,35] enter:chunk-text[36,69] enter:data[36,69] exit:data[36,69] exit:chunk-text[36,69] exit:list-item[34,70] exit:list-unordered[0,70] end=70
+enter:list-unordered[0,70] enter:list-item[0,34] enter:list-item-prefix[0,1] enter:list-item-marker[0,1] exit:list-item-marker[0,1] exit:list-item-prefix[0,1] enter:chunk-text[2,33] enter:data[2,33] exit:data[2,33] exit:chunk-text[2,33] exit:list-item[0,34] enter:list-item[34,70] enter:list-item-prefix[34,35] enter:list-item-marker[34,35] exit:list-item-marker[34,35] exit:list-item-prefix[34,35] enter:chunk-text[36,69] enter:html-text[36,42] exit:html-text[36,42] enter:data[42,46] exit:data[42,46] enter:html-text[46,53] exit:html-text[46,53] enter:data[53,69] exit:data[53,69] exit:chunk-text[36,69] exit:list-item[34,70] exit:list-unordered[0,70] end=70
 ```
 
 ## parses: tree
@@ -20,13 +20,6 @@ Root[0,70]
 ```
 
 ## prints {"mode":"beautify"}: code
-
-```
-- <div>html</div>            text
-- <span>html</span>            text
-```
-
-## prints {"mode":"copy"}: code
 
 ```
 - <div>html</div>            text

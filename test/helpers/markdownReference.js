@@ -25,11 +25,24 @@ const hasHtml = (node) =>
 	node.type === "html" || ("children" in node && node.children.some(hasHtml));
 
 /**
- * Ignore only the printer's physical line endings and document terminator.
+ * Normalize physical line endings and remove one formatting newline at the root.
  * @param {string} html rendered HTML
  * @returns {string} HTML with consistent line endings
  */
-const normalizeHtml = (html) => html.replace(/\r\n?/g, "\n").replace(/\n$/, "");
+const normalizeHtml = (html) => {
+	const normalized = html.replace(/\r\n?/g, "\n");
+	if (!normalized.endsWith("\n")) return normalized;
+
+	const fragment = require("parse5").parseFragment(normalized);
+
+	const last = fragment.childNodes[fragment.childNodes.length - 1];
+	return last !== undefined &&
+		last.nodeName === "#text" &&
+		"value" in last &&
+		/^[\t\n\f ]*$/.test(last.value)
+		? normalized.slice(0, -1)
+		: normalized;
+};
 
 /**
  * Load the ESM reference packages once for a Markdown suite.
@@ -56,7 +69,7 @@ const loadMarkdownReference = async () => {
 		import("mdast-util-gfm"),
 		import("micromark-extension-frontmatter"),
 		import("mdast-util-frontmatter"),
-		import("parse5"),
+		Promise.resolve(require("parse5")),
 		import("micromark-extension-gfm-autolink-literal"),
 		import("micromark-extension-gfm-strikethrough"),
 		import("micromark-extension-gfm-table"),

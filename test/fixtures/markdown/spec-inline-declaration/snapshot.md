@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-enter:paragraph[0,24] enter:chunk-text[0,23] enter:data[0,23] exit:data[0,23] exit:chunk-text[0,23] exit:paragraph[0,24] end=24
+enter:paragraph[0,24] enter:chunk-text[0,23] enter:data[0,4] exit:data[0,4] enter:html-text[4,23] exit:html-text[4,23] exit:chunk-text[0,23] exit:paragraph[0,24] end=24
 ```
 
 ## parses: tree
@@ -14,12 +14,6 @@ Root[0,24]
 ```
 
 ## prints {"mode":"beautify"}: code
-
-```
-foo <!ELEMENT br EMPTY>
-```
-
-## prints {"mode":"copy"}: code
 
 ```
 foo <!ELEMENT br EMPTY>

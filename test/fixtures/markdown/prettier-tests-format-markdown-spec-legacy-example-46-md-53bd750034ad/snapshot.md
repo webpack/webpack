@@ -25,6 +25,7 @@ Root[0,96]
 ## foo
 
 ***
+
 ```
 
 ## prints {"mode":"copy"}: code

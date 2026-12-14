@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-enter:paragraph[0,199] enter:chunk-text[0,198] enter:data[0,76] exit:data[0,76] enter:code-text[76,84] enter:code-text-sequence[76,77] exit:code-text-sequence[76,77] enter:code-text-data[77,83] exit:code-text-data[77,83] enter:code-text-sequence[83,84] exit:code-text-sequence[83,84] exit:code-text[76,84] enter:data[84,198] exit:data[84,198] exit:chunk-text[0,198] exit:paragraph[0,199] end=199
+enter:paragraph[0,199] enter:chunk-text[0,198] enter:data[0,76] exit:data[0,76] enter:code-text[76,84] enter:code-text-sequence[76,77] exit:code-text-sequence[76,77] enter:code-text-data[77,83] exit:code-text-data[77,83] enter:code-text-sequence[83,84] exit:code-text-sequence[83,84] exit:code-text[76,84] enter:data[84,87] exit:data[84,87] enter:html-text[87,93] exit:html-text[87,93] enter:data[93,134] exit:data[93,134] enter:html-text[134,141] exit:html-text[134,141] enter:data[141,144] exit:data[141,144] enter:html-text[144,150] exit:html-text[144,150] enter:data[150,191] exit:data[150,191] enter:html-text[191,198] exit:html-text[191,198] exit:chunk-text[0,198] exit:paragraph[0,199] end=199
 ```
 
 ## parses: tree
@@ -38,6 +38,7 @@ Root[0,199]
 Default | CLI Override | API Override
 --------|--------------|-------------
 `"none"` | <code>--trailing-comma <none&#124;es5&#124;all></code> | <code>trailingComma: "<none&#124;es5&#124;all>"</code>
+
 ```
 
 ## prints {"mode":"beautify","dialect":"gfm","frontmatter":true}: code
@@ -46,6 +47,7 @@ Default | CLI Override | API Override
 | Default | CLI Override | API Override |
 | --- | --- | --- |
 | `"none"` | <code>--trailing-comma <none&#124;es5&#124;all></code> | <code>trailingComma: "<none&#124;es5&#124;all>"</code> |
+
 ```
 
 ## prints {"mode":"minify","dialect":"gfm","frontmatter":true}: code
@@ -54,13 +56,5 @@ Default | CLI Override | API Override
 | Default | CLI Override | API Override |
 | --- | --- | --- |
 | `"none"` | <code>--trailing-comma <none&#124;es5&#124;all></code> | <code>trailingComma: "<none&#124;es5&#124;all>"</code> |
-```
-
-## prints {"mode":"copy"}: code
-
-```
-Default | CLI Override | API Override
---------|--------------|-------------
-`"none"` | <code>--trailing-comma <none&#124;es5&#124;all></code> | <code>trailingComma: "<none&#124;es5&#124;all>"</code>
 
 ```

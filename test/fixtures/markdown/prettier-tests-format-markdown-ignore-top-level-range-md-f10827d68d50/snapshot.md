@@ -63,6 +63,7 @@ Root[0,386]
 > <!-- some tool end -->
 >
 > <!-- prettier-ignore-end -->
+
 ```
 
 ## prints {"mode":"beautify","dialect":"gfm","frontmatter":true}: code
@@ -93,6 +94,7 @@ Root[0,386]
 > <!-- some tool end -->
 >
 > <!-- prettier-ignore-end -->
+
 ```
 
 ## prints {"mode":"minify","dialect":"gfm","frontmatter":true}: code
@@ -123,6 +125,7 @@ Root[0,386]
 > <!-- some tool end -->
 >
 > <!-- prettier-ignore-end -->
+
 ```
 
 ## prints {"mode":"copy"}: code

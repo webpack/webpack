@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-enter:list-unordered[0,19] enter:list-item[0,19] enter:list-item-prefix[0,1] enter:list-item-marker[0,1] exit:list-item-marker[0,1] exit:list-item-prefix[0,1] enter:chunk-text[2,3] enter:data[2,3] exit:data[2,3] exit:chunk-text[2,3] enter:chunk-text[6,12] enter:data[6,12] exit:data[6,12] exit:chunk-text[6,12] enter:thematic-break[15,19] exit:thematic-break[15,19] exit:list-item[0,19] exit:list-unordered[0,19] end=19
+enter:list-unordered[0,19] enter:list-item[0,19] enter:list-item-prefix[0,1] enter:list-item-marker[0,1] exit:list-item-marker[0,1] exit:list-item-prefix[0,1] enter:chunk-text[2,3] enter:data[2,3] exit:data[2,3] exit:chunk-text[2,3] enter:chunk-text[6,12] enter:html-text[6,12] exit:html-text[6,12] exit:chunk-text[6,12] enter:thematic-break[15,19] exit:thematic-break[15,19] exit:list-item[0,19] exit:list-unordered[0,19] end=19
 ```
 
 ## parses: tree
@@ -23,6 +23,7 @@ Root[0,19]
 - a
   <span>
   ***
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -19,13 +19,5 @@ Root[0,23]
 - <div>
   ___
   </div>
-```
-
-## prints {"mode":"copy"}: code
-
-```
-- <div>
-  ___
-  </div>
 
 ```

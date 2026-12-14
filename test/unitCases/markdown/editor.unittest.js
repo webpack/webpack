@@ -5,7 +5,50 @@ const { markdown } = require("webpack");
 const { SourceProcessor, parser } = markdown.syntax;
 const { A, Field, NodeType, parseMarkdown } = parser;
 
+/**
+ * Read the surviving literal text and code values through the public parser.
+ * @param {string} source edited Markdown
+ * @returns {{ text: string, code: string[] }} its inline values
+ */
+const inlineValues = (source) => {
+	const root = parseMarkdown(source);
+	const paragraph = A.child(0, root);
+	let text = "";
+	/** @type {string[]} */
+	const code = [];
+	for (let i = 0; i < A.childCount(paragraph); i++) {
+		const child = A.child(i, paragraph);
+		if (A.type(child) === NodeType.Text) text += String(A.value(child));
+		else if (A.type(child) === NodeType.InlineCode)
+			code.push(String(A.value(child)));
+		else throw new Error("Unexpected edited inline node");
+	}
+	return { text, code };
+};
+
 describe("Markdown syntax editor", () => {
+	for (const mode of /** @type {const} */ (["beautify", "minify", "copy"])) {
+		it.each([
+			"review-joined-literal-backticks",
+			"review-joined-literal-backticks-chain"
+		])(`keeps literal runs joined by removal in %s, ${mode}`, (name) => {
+			const source = fixture("markdown", name);
+			const expected = fixture("markdown", `${name}-expected`);
+			const processor = new SourceProcessor().use({
+				[NodeType.Emphasis]: (path) => {
+					if (mode === "copy") path.replaceText("");
+					else path.remove();
+				}
+			});
+			const { code } =
+				mode === "copy"
+					? processor.process(source, { mode: "copy" })
+					: processor.process(source, { mode });
+			expect(inlineValues(code)).toEqual(inlineValues(expected));
+			if (mode === "copy") expect(code).toBe(expected);
+		});
+	}
+
 	it.each([false, true])(
 		"keeps code fences separate from edited literal backticks, reverse %s",
 		(reverse) => {

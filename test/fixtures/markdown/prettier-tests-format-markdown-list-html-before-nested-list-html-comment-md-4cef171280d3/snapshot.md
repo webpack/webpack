@@ -39,6 +39,7 @@ Root[0,61]
 - c
   <!-- comment -->
   - d
+
 ```
 
 ## prints {"mode":"copy"}: code

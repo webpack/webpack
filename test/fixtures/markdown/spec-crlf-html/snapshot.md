@@ -17,7 +17,7 @@ Root[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<div>\r\n*foo*\r\n\n*bar*"
+"<div>\r\n*foo*\r\n\n*bar*\n"
 ```
 
 ## prints {"mode":"copy"}: code

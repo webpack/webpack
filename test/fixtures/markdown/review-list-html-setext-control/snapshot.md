@@ -22,14 +22,5 @@ Root[0,25]
   ===
   <span>
   ___
-```
-
-## prints {"mode":"copy"}: code
-
-```
-- a
-  ===
-  <span>
-  ___
 
 ```
