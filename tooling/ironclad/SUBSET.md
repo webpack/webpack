@@ -739,7 +739,8 @@ borrowed unchecked, never moved.
 `const x = holder.field; holder.field = null;` is Rust's
 `let x = holder.field.take().unwrap();`: the value moves out whole, and an
 absent one stops the program; with `= []` in place of `null`, it is Rust's
-`mem::take`, a new empty array left behind. `saved.field` of a record a
+`mem::take`, a new empty array left behind; with a call making one of its
+type, or a local of it, it is `mem::replace`. `saved.field` of a record a
 function owns moves out of it, Rust's partial move, the field left empty for
 the record's drop. `const x = items[i];` tested next by `if (x === undefined)`
 is Rust's `items.get(i)`: past the end it gives none. A borrowed `@shared`
@@ -747,8 +748,8 @@ value returned is one holder more, `Rc::clone`. `Map#clear` frees the table's
 blocks too. A call's new array or object read in place, `stack().top`, is
 Rust's temporary, released when its statement ends, and one whose result is
 unused, `stack.pop();`, is let go at once. A `@shared` field bound to a name,
-`const prevType = this.type`, is one holder more, so the field may be written
-meanwhile. A labeled loop is left or continued by its label, `continue
+`const prevType = this.type`, or an item, `const context = stack[i]`, is one
+holder more, so the field may be written meanwhile. A labeled loop is left or continued by its label, `continue
 outer`, and `a, b` runs both, giving `b`. A regular expression another file
 declares is run as it runs there, unless it keeps a `lastIndex`.
 `let x = map.get(k); if (x === undefined) { x = v;
@@ -791,11 +792,12 @@ text.split(" ")` is a new array either way, owned by the loop it feeds. A
 `T | null` cast to one of `T` is the same array; a number that may be absent
 cast to a number is its double as it is, a NaN where absent, which `| 0`
 reads as 0. A boxed value also holds a boolean, and `boolean | string`, as
-acorn's `forInit` is, is held boxed; a cast of one to a type it holds reads
-it as that type, unchecked. `instanceof` of a value that may be absent is
+acorn's `forInit` is, is held boxed; a cast of one to a type it holds, or to
+a boxed type holding less, reads it as that type, unchecked. `instanceof` of a value that may be absent is
 false for `undefined`, and `throw` of one unwraps it. `typeof x !== "object" ||
 x === null` of a number that may be absent is true. A `{(T | null)=}`
-parameter may be left out, and `T | undefined` goes where `T | null |
+parameter, or `{R=}` of a record or class, may be left out or given
+`undefined`, and `T | undefined` goes where `T | null |
 undefined` does; a function value's trailing parameters that may be
 `undefined` may be left out too. `@ironclad` takes a union, `@ironclad
 Set<string> | null`, and `@ironclad C & Fields` adds a typedef's fields to `C`,

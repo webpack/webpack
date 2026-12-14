@@ -2961,7 +2961,9 @@ const checkNumbers = (code, filename, facts) => {
 								NUMBER_TYPE_NAMES.test(typeIn(declared.slice(0, -1)) || "") ||
 								(typeIn(declared.slice(0, -1)) || "").endsWith(" | null") ||
 								functionType(declared.slice(0, -1)) !== null ||
-								functionType(typeIn(declared.slice(0, -1)) || "") !== null)
+								functionType(typeIn(declared.slice(0, -1)) || "") !== null ||
+								String(typeIn(declared.slice(0, -1))).startsWith("record#") ||
+								classes.has(String(typeIn(declared.slice(0, -1)))))
 						? `(${declared.slice(0, -1)}) | undefined`
 						: declared.replace(/[=]$/, "");
 			parameters.push(
@@ -5489,11 +5491,17 @@ const checkNumbers = (code, filename, facts) => {
 					: boxedOf(unwrapped(value.type) || value.type);
 			if (box !== null) {
 				const down = castOf(node);
+				// Or to a boxed type holding less, `string | number` of a token's value.
+				const narrower =
+					down === null ? null : boxedOf(unwrapped(down) || down);
 				if (
 					down === "string" ||
 					down === "f64" ||
 					(down === "bool" && box.bool) ||
-					(down !== null && down === box.pointer)
+					(down !== null && down === box.pointer) ||
+					(narrower !== null &&
+						(!narrower.bool || box.bool) &&
+						(narrower.pointer === null || narrower.pointer === box.pointer))
 				) {
 					if (facts) facts.types.set(rangeKey(site, node), down);
 					return of(down);

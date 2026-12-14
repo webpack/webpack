@@ -9545,7 +9545,8 @@ const compile = async (
 				/**
 				 * `const x = holder.field; holder.field = null;`: Rust's
 				 * `let x = holder.field.take().unwrap();`, the value moved out whole.
-				 * With `= []` in place of `null`, Rust's `mem::take`: a new empty one stays.
+				 * With `= []` in place of `null`, Rust's `mem::take`: a new empty one stays;
+				 * with a call making one of its type or a local moving in, `mem::replace`.
 				 * @param {number} statement a statement
 				 * @param {number} next the one after it, `0` for none
 				 * @returns {boolean} whether the two were that, and lowered
@@ -9580,6 +9581,18 @@ const compile = async (
 						site.type(id) === NodeType.Identifier
 							? facts.types.get(rangeKey(site, id))
 							: null;
+					const replacement =
+						site.type(write) === NodeType.AssignmentExpression
+							? site.field(0, Field.right, write)
+							: 0;
+					const replacing =
+						replacement !== 0 &&
+						((site.type(replacement) === NodeType.CallExpression &&
+							!isStaticCall(replacement) &&
+							typeAt(replacement) === type) ||
+							(site.type(replacement) === NodeType.Identifier &&
+								lookupLocal(site.name(replacement)) &&
+								lookup(site.name(replacement), replacement).type === type));
 					if (
 						typeof type !== "string" ||
 						!isOwned(type) ||
@@ -9589,7 +9602,8 @@ const compile = async (
 						site.textOf(Part.operator, write) !== "=" ||
 						!(
 							isUndefined(site.field(0, Field.right, write)) ||
-							isEmptyArray(site.field(0, Field.right, write))
+							isEmptyArray(site.field(0, Field.right, write)) ||
+							replacing
 						) ||
 						placeName(init) === null ||
 						placeName(site.field(0, Field.left, write)) !== placeName(init)
@@ -9606,7 +9620,7 @@ const compile = async (
 					current.code.push(
 						module.local.set(where, address),
 						module.local.set(local, module.i32.load(0, 4, get(where))),
-						...(isEmptyArray(right)
+						...(isEmptyArray(right) || replacing
 							? [module.i32.store(0, 4, get(where), ownedValue(right, type))]
 							: optionalBase(type) !== null
 								? // Rust's `take()`: an `Option` left `None`, what it held moved out.
@@ -10821,6 +10835,10 @@ const compile = async (
 							return valueAs(arg, `${type} | undefined`);
 						}
 						if (!isOwned(type)) return valueAs(arg, type);
+						// `undefined` where an owner may be left out: the null pointer, `None`.
+						if (optionalBase(type) !== null && isUndefined(arg)) {
+							return module.i32.const(0);
+						}
 						if (mode === "borrow" || mode === "borrowMut") {
 							return lendValue(arg, type, mode, lent);
 						}
@@ -15794,11 +15812,13 @@ const compile = async (
 									});
 									continue;
 								}
-								// A `@shared` field is taken as one holder more, below.
+								// A `@shared` field or array item is taken as one holder more, below.
 								const sharedField =
 									isShared(type) &&
 									site.type(init) === NodeType.MemberExpression &&
-									!site.flag(Flag.computed, init);
+									(!site.flag(Flag.computed, init) ||
+										listElement(typeAt(site.field(0, Field.object, init))) !==
+											null);
 								if (owned && field && !sharedField) {
 									const local = addLocal(binaryen.i32);
 									current.code.push(
@@ -15882,16 +15902,15 @@ const compile = async (
 									});
 									continue;
 								}
-								// A `@shared` instance of module state, `let tree = spareTree`, or of a
-								// field, `const prevType = this.type`: one holder more, owned, as
-								// Rust's `Rc::clone`, so the field may be written meanwhile.
+								// A `@shared` instance of module state, `let tree = spareTree`, of a
+								// field, `const prevType = this.type`, or an item: one holder more,
+								// owned, as Rust's `Rc::clone`, so the field may be written meanwhile.
 								if (
-									isShared(type) &&
-									((site.type(init) === NodeType.Identifier &&
+									sharedField ||
+									(isShared(type) &&
+										site.type(init) === NodeType.Identifier &&
 										!lookupLocal(site.name(init)) &&
-										globals.has(site.name(init))) ||
-										(site.type(init) === NodeType.MemberExpression &&
-											!site.flag(Flag.computed, init)))
+										globals.has(site.name(init)))
 								) {
 									const local = addLocal(binaryen.i32);
 									current.code.push(module.local.set(local, sharedCopy(init)));
