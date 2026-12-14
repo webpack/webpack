@@ -230,6 +230,12 @@ from `x`'s type; `typeof C` is a class passed as a value, which `new` makes a
 narrows its first side as `if` does; and `return undefined` in an `@overload`
 copy whose type has no `undefined` is never reached, Rust's `unreachable!()`.
 
+Every form derived from one typedef, `T`, `Omit<T, "k">`, `Partial<T>` and
+`T & { … }`, is one record family laid out as one record, the union of their
+fields, a field two forms type apart taking the wider; `T & { p?: undefined
+}` only narrows. A branded number, `number & { readonly treeNode?: T }`, and
+a generic alias giving one, `TreeOf<Program>`, are the number.
+
 `Omit<T, "k">`, `Partial<T>` and either `& { … }` read as a record of the
 typedef's fields; one of a type the compiler does not read is left out, and
 a literal writes it only `undefined`. A host's object is taken apart,

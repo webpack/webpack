@@ -6319,7 +6319,10 @@ const compile = async (
 					const { address } = placeOf(target);
 					const holder = typeAt(site.field(0, Field.object, target));
 					const field = site.name(site.field(0, Field.property, target));
-					if (isStaticField(/** @type {string} */ (unwrapped(holder)), field)) {
+					if (
+						isStaticField(/** @type {string} */ (unwrapped(holder)), field) &&
+						!isShared(type)
+					) {
 						// A `&'static` field takes a static, as no drop ends one.
 						if (
 							site.type(right) !== NodeType.Identifier ||
@@ -14394,6 +14397,33 @@ const compile = async (
 										owned: false,
 										mode: "borrow",
 										mutable: false,
+										name: site.name(id),
+										start: site.start(id)
+									});
+									continue;
+								}
+								// A `@shared` instance of module state, `let tree = spareTree`: one holder more, owned.
+								if (
+									isShared(type) &&
+									site.type(init) === NodeType.Identifier &&
+									!lookupLocal(site.name(init)) &&
+									globals.has(site.name(init))
+								) {
+									const local = addLocal(binaryen.i32);
+									current.code.push(module.local.set(local, sharedCopy(init)));
+									declare(scopes[scopes.length - 1], site.name(id), {
+										index: local,
+										type,
+										global: null,
+										owned: true,
+										mode: "own",
+										mutable: site.textOf(Part.kind, node) === "let",
+										name: site.name(id),
+										start: site.start(id)
+									});
+									current.events.push({
+										kind: "init",
+										index: local,
 										name: site.name(id),
 										start: site.start(id)
 									});
