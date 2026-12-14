@@ -73,13 +73,6 @@ function changedInLoop(key) {
 	return total;
 }
 
-/**
- * @returns {boolean} a lookup in a temporary array a method returns
- */
-function splitTemporary() {
-	return "a b".split(" ").includes("a");
-}
-
 module.exports = {
 	WORDS,
 	changedInLoop,
@@ -89,5 +82,4 @@ module.exports = {
 	notPair,
 	otherItems,
 	PAIRS,
-	splitTemporary
 };

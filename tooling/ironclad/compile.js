@@ -3721,7 +3721,10 @@ const compile = async (
 								(site.type(init) === NodeType.CallExpression ||
 									(site.type(init) === NodeType.MemberExpression &&
 										rootOf(init) !== 0 &&
-										site.type(rootOf(init)) === NodeType.ThisExpression))
+										(site.type(rootOf(init)) === NodeType.ThisExpression ||
+											// `const cached = stack[i]` of a `stack` bound so.
+											(site.type(rootOf(init)) === NodeType.Identifier &&
+												bound.has(site.name(rootOf(init)))))))
 							) {
 								// `const t = this.next()`: lent when the call lends; `const s =
 								// this.stack[i]`, a field of `this`, lent as the field is.
@@ -3800,11 +3803,10 @@ const compile = async (
 					) {
 						return true;
 					}
-					// `return (S = value)`: the static, given its value first.
+					// `return (S = value)`: the static, or its place, given its value first.
 					if (
 						site.type(node) === NodeType.AssignmentExpression &&
-						site.textOf(Part.operator, node) === "=" &&
-						site.type(site.field(0, Field.left, node)) === NodeType.Identifier
+						site.textOf(Part.operator, node) === "="
 					) {
 						node = site.field(0, Field.left, node);
 					}
@@ -10646,8 +10648,10 @@ const compile = async (
 							site.type(node) === NodeType.ObjectExpression ||
 							site.type(node) === NodeType.NewExpression ||
 							(site.type(node) === NodeType.CallExpression &&
-								site.type(site.field(0, Field.callee, node)) ===
-									NodeType.Identifier))
+								(site.type(site.field(0, Field.callee, node)) ===
+									NodeType.Identifier ||
+									// `this.parseClass(this.startNode())`: a method's new value.
+									isOwned(typeAt(node)))))
 					) {
 						const temporary = addLocal(binaryen.i32);
 						pendingOwned.push([temporary, type]);
@@ -14711,6 +14715,11 @@ const compile = async (
 						/** @type {{ parameters: string[], returns: string }} */ (
 							functionOf(type)
 						);
+					// Trailing parameters that may be `undefined` may be left out, `loc?: T`.
+					let required = types.length;
+					while (required > 0 && types[required - 1].endsWith(" | undefined")) {
+						required--;
+					}
 					/** @type {Signature} */
 					const calledSignature = {
 						parameters: types,
@@ -14718,7 +14727,7 @@ const compile = async (
 						modes: types.map(() => /** @type {ParameterMode} */ ("borrow")),
 						mutatesThis: false,
 						drops: false,
-						required: types.length
+						required
 					};
 					if (!passes(args.length, calledSignature)) {
 						throw arityError(name, calledSignature, node);
