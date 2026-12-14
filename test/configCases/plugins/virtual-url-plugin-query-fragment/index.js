@@ -6,6 +6,8 @@ import normalText from "virtual:data";
 import rawText from "virtual:data?raw";
 import fragText from "virtual:fragTarget#special";
 import loaderInfo from "virtual:loaderTarget?k=v#h";
+import escapedLoaderInfo from "virtual:loaderTarget?x=\0#v";
+import svgAsset from "virtual:logo.svg?x";
 import { value as versionedValue } from "virtual:versioned?v=1#s";
 
 it("should resolve virtual modules with query and fragment", () => {
@@ -28,4 +30,16 @@ it("should expose resourceQuery and resourceFragment on loader context", () => {
 		resourceQuery: "?k=v",
 		resourceFragment: "#h"
 	});
+	expect(escapedLoaderInfo).toEqual({
+		resourcePath: "virtual:loaderTarget",
+		resourceQuery: "?x=#v",
+		resourceFragment: ""
+	});
+});
+
+it("should sanitize virtual asset filenames when a query is present", () => {
+	expect(svgAsset).toBe("__virtual__logo.svg");
+	expect(
+		__STATS__.assets.some((a) => a.name === "__virtual__logo.svg")
+	).toBe(true);
 });

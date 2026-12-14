@@ -29,6 +29,12 @@ const config = {
 			loaderTarget() {
 				return "placeholder";
 			},
+			"logo.svg": {
+				type: ".svg",
+				source() {
+					return "<svg />";
+				}
+			},
 			versioned: {
 				version: "v1",
 				source(loaderContext) {
@@ -48,6 +54,10 @@ const config = {
 				type: "asset/source"
 			},
 			{
+				test: /\.svg/,
+				type: "asset/resource"
+			},
+			{
 				test: /loaderTarget$/,
 				use: [
 					{
@@ -56,6 +66,9 @@ const config = {
 				]
 			}
 		]
+	},
+	output: {
+		assetModuleFilename: "[name][ext]"
 	},
 	validate: true
 };
