@@ -280,9 +280,9 @@ const PRINTERS = {
 };
 
 // The files the per-fixture tests are split into, so Jest runs them on as
-// many workers; a fixture's file follows from its name alone, so adding one
-// moves no other fixture's snapshots.
-const SHARDS = 4;
+// many workers and Bun's `--smol` heap holds each; a fixture's file follows
+// from its name alone, so adding one moves no other fixture's snapshots.
+const SHARDS = 8;
 const SKIPS_BABEL_CORPUS = process.versions.deno !== undefined;
 
 /**
