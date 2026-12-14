@@ -427,7 +427,12 @@ const numberType = (type, filename, depth = 0) => {
 			: numberType(alias, filename, depth + 1);
 	}
 	const imported = types.imports.get(written);
-	if (imported === undefined) return null;
+	if (imported === undefined) {
+		// Neither declared nor imported: a global, as the repository's
+		// `declarations.d.ts` declares each of `numbers.d.ts` for TypeScript.
+		const numbers = fileTypes(NUMBERS_FILE);
+		return numbers !== null && numbers.aliases.has(written) ? written : null;
+	}
 	const target = resolveRequest(filename, imported.request);
 	return target === null ? null : numberType(imported.name, target, depth + 1);
 };
