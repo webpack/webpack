@@ -27,13 +27,14 @@ function getSharedConfig(name) {
 }
 
 // The JSDoc tags `eslint-config-webpack` defines, and ironclad's markers
-// (`@mut`, `@borrow`, …), which `tooling/ironclad` reads off the same comments.
+// (`@mut`, `@borrow`, …) and tags, which `tooling/ironclad` reads off the same comments.
 const definedTags = [
 	...config
 		.flat(Infinity)
 		.filter((entry) => entry.rules && entry.rules["jsdoc/check-tag-names"])
 		.flatMap((entry) => entry.rules["jsdoc/check-tag-names"][1].definedTags),
-	...ironcladMarkers.MARKER_ALIASES.keys()
+	...ironcladMarkers.MARKER_ALIASES.keys(),
+	...ironcladMarkers.COMPILER_TAGS
 ];
 
 export default defineConfig([
