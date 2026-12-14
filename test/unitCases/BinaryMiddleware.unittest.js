@@ -222,6 +222,26 @@ describe("BinaryMiddleware", () => {
 		}
 	});
 
+	describe("lazies", () => {
+		it("should let a lazy read the values it is serialized with", () => {
+			/** @type {PrimitiveSerializableType[]} */
+			const data = [Buffer.from("x")];
+			// the lazy is called while its section is written
+			data.push(SerializerMiddleware.createLazy(() => [data[0]], mw));
+			const result =
+				/** @type {import("../../lib/serialization/BinaryMiddleware").DeserializedType} */ (
+					mw.deserialize(
+						/** @type {Buffer[]} */
+						(mw.serialize(data, {})),
+						{}
+					)
+				);
+			expect(resolveLazy(result[1])).toEqual({
+				resolvesTo: [Buffer.from("x")]
+			});
+		});
+	});
+
 	describe("measured regions", () => {
 		it("keeps a lazy of a section a measure operation closes", () => {
 			// the measure symbols are handled, though the input type leaves them out
