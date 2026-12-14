@@ -1,6 +1,10 @@
 "use strict";
 
-/** @import { Compiler, Configuration, Generator } from "../../../../" */
+const {
+	sources: { RawSource }
+} = require("../../../../");
+
+/** @import { Compiler, Built, Configuration, Generator, Module } from "../../../../" */
 
 /**
  * Waits for a timer, so the work after it is truly asynchronous.
@@ -58,11 +62,28 @@ module.exports = {
 							/** @type {Generator["generate"]} */
 							generator.generate = (module, generateContext) =>
 								/concatenated\.js$/.test(module.resource)
-									? Promise.resolve(generate(module, generateContext))
+									? Promise.reject(new Error("concatenated boom"))
 									: generate(module, generateContext);
 						});
 				}
 			);
+			compiler.hooks.compilation.tap("AsyncGeneratorTest", (compilation) => {
+				compilation.hooks.succeedModule.tap("AsyncGeneratorTest", (module) => {
+					if (!/overridden\.js$/.test(module.nameForCondition() || "")) return;
+					// a module that succeeded is built
+					const built = /** @type {Built<Module>} */ (module);
+					const codeGeneration = built.codeGeneration.bind(built);
+					/** @type {Module["codeGeneration"]} */
+					module.codeGeneration = (context) => {
+						const result = codeGeneration(context);
+						result.sources.set(
+							"javascript",
+							new RawSource('module.exports = "replaced by codeGeneration";')
+						);
+						return result;
+					};
+				});
+			});
 		}
 	]
 };
