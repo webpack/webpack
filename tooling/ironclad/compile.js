@@ -35,6 +35,7 @@ const {
 	checkSubset,
 	emptyFacts,
 	exportsOf,
+	floatLiteralOf,
 	foldedTableType,
 	functionOf,
 	importOf,
@@ -319,8 +320,7 @@ const slotOf = (element) => {
 	// A `T | undefined` of a number takes eight bytes, an `i64` or `f64`.
 	const base = optionalBase(element);
 	if (base !== null) {
-		return base === "f64" ||
-			base === "f32" ||
+		return isFloatHeld(base) ||
 			OPTIONAL_INTEGERS.has(base) ||
 			base.startsWith("(")
 			? 8
@@ -606,7 +606,7 @@ const wasmType = (type, binaryen) => {
 	// A `T | undefined` of a number keeps a value its `T` never holds for `undefined`.
 	const base = optionalBase(type);
 	if (base !== null) {
-		if (base === "f64" || base === "f32") return binaryen.f64;
+		if (isFloatHeld(base)) return binaryen.f64;
 		return OPTIONAL_INTEGERS.has(base) || base.startsWith("(")
 			? binaryen.i64
 			: binaryen.i32;
@@ -627,6 +627,45 @@ const TABLE = "ironclad.table";
 const OPTIONAL_INTEGERS = new Set(["i8", "i16", "i32", "u8", "u16", "u32"]);
 const ABSENT_INTEGER = BigInt(4294967296);
 const ABSENT_FLOAT_BITS = BigInt("0x7ff4000000000001");
+
+/**
+ * @param {string} text the string of a number union, `"latest"` of `f64 | "latest"`
+ * @returns {bigint} the NaN that stands for it: no arithmetic makes one, nor `undefined`'s
+ */
+const literalFloatBits = (text) => {
+	let hash = 2166136261;
+	for (let i = 0; i < text.length; i++) {
+		hash = Math.imul(hash ^ text.charCodeAt(i), 16777619) >>> 0;
+	}
+	return BigInt("0x7ff5000000000000") + BigInt(hash);
+};
+
+/**
+ * @param {string} type a type
+ * @returns {boolean} whether it is held in an `f64`: a float, a number union with a string, or either that may be `undefined`
+ */
+const isFloatHeld = (type) =>
+	type === "f64" ||
+	type === "f32" ||
+	floatLiteralOf(type) !== null ||
+	(optionalBase(type) !== null &&
+		floatLiteralOf(/** @type {string} */ (optionalBase(type))) !== null);
+
+/**
+ * @param {string} type a type a host gives
+ * @returns {boolean} whether it crosses as an `f64`'s bits: a NaN of its own may not survive JavaScript
+ */
+const isBitsAcross = (type) =>
+	isFloatHeld(type) && type !== "f64" && type !== "f32";
+
+/**
+ * @param {string} type a `T | undefined`, or a number union with a string
+ * @returns {bigint} the bits of its `undefined`, or of its string
+ */
+const absentFloatBits = (type) => {
+	const text = floatLiteralOf(type);
+	return text === null ? ABSENT_FLOAT_BITS : literalFloatBits(text);
+};
 const ABSENT_BOOL = 2;
 
 // What `Math` computes that WebAssembly has no instruction for, imported from the host's.
@@ -2211,12 +2250,15 @@ const compile = async (
 					binaryen.createType(parameters),
 					kind === "has"
 						? binaryen.i32
-						: wasmType(
-								/** @type {string} */ (
-									kind === "get" ? member.type : member.returns
-								),
-								binaryen
-							)
+						: kind === "get" &&
+							  isBitsAcross(/** @type {string} */ (member.type))
+							? binaryen.i64
+							: wasmType(
+									/** @type {string} */ (
+										kind === "get" ? member.type : member.returns
+									),
+									binaryen
+								)
 				);
 				return { name, member };
 			};
@@ -2783,8 +2825,8 @@ const compile = async (
 			const absentConstant = (type) => {
 				const base = /** @type {string} */ (optionalBase(type));
 				if (functionOf(base) !== null) return module.i64.const(ABSENT_FUNCTION);
-				if (base === "f64" || base === "f32") {
-					return module.f64.const_bits(ABSENT_FLOAT_BITS);
+				if (isFloatHeld(base)) {
+					return module.f64.const_bits(absentFloatBits(type));
 				}
 				if (OPTIONAL_INTEGERS.has(base)) {
 					return module.i64.const(ABSENT_INTEGER);
@@ -4230,8 +4272,10 @@ const compile = async (
 					if (functionOf(base) !== null) {
 						return module.i64.const(ABSENT_FUNCTION);
 					}
-					if (base === "f64" || base === "f32") {
-						return module.f64.reinterpret(module.i64.const(ABSENT_FLOAT_BITS));
+					if (isFloatHeld(base)) {
+						return module.f64.reinterpret(
+							module.i64.const(absentFloatBits(type))
+						);
 					}
 					if (OPTIONAL_INTEGERS.has(base)) {
 						return module.i64.const(ABSENT_INTEGER);
@@ -4249,10 +4293,10 @@ const compile = async (
 					if (functionOf(base) !== null) {
 						return module.i64.eq(value, module.i64.const(ABSENT_FUNCTION));
 					}
-					if (base === "f64" || base === "f32") {
+					if (isFloatHeld(base)) {
 						return module.i64.eq(
 							module.i64.reinterpret(value),
-							module.i64.const(ABSENT_FLOAT_BITS)
+							module.i64.const(absentFloatBits(type))
 						);
 					}
 					if (OPTIONAL_INTEGERS.has(base)) {
@@ -4627,6 +4671,26 @@ const compile = async (
 									type: "bool"
 								};
 							}
+							// `x === "latest"` of `f64 | "latest"`: whether it holds that string's NaN.
+							for (const [union, text] of [
+								[left, right],
+								[right, left]
+							]) {
+								const unionType = typeAt(union);
+								const kept =
+									operator === "===" || operator === "!=="
+										? keptLiteralOf(text, unionType)
+										: null;
+								if (kept === null) continue;
+								const same = module.i64.eq(
+									module.i64.reinterpret(valueAs(union, unionType)),
+									module.i64.const(literalFloatBits(kept))
+								);
+								return {
+									expression: operator === "===" ? same : module.i32.eqz(same),
+									type: "bool"
+								};
+							}
 							if (
 								(operator === "===" || operator === "!==") &&
 								(optionalBase(typeAt(left)) !== null ||
@@ -4850,6 +4914,12 @@ const compile = async (
 				 * @returns {ExpressionRef} its code, converted to that type
 				 */
 				const valueAs = (node, type) => {
+					const kept = keptLiteralOf(node, type);
+					if (kept !== null) {
+						return module.f64.reinterpret(
+							module.i64.const(literalFloatBits(kept))
+						);
+					}
 					const hosted = hostFunctionValue(node, type);
 					if (hosted !== null) return hosted;
 					// A function's name, or a closure's, where a function value goes.
@@ -4876,6 +4946,47 @@ const compile = async (
 						);
 					}
 					return convert(lowered.expression, lowered.type, type, node);
+				};
+
+				/**
+				 * @param {string} name the host's import
+				 * @param {ExpressionRef} handle the host's object
+				 * @param {string} type what it reads, `Function` for whether a function is there
+				 * @param {string} kind `get` or `has`
+				 * @returns {ExpressionRef} the member read, a NaN of its own passed as its bits
+				 */
+				const hostGet = (name, handle, type, kind) => {
+					if (kind === "get" && isBitsAcross(type)) {
+						return module.f64.reinterpret(
+							module.call(name, [handle], binaryen.i64)
+						);
+					}
+					return module.call(
+						name,
+						[handle],
+						kind === "has" ? binaryen.i32 : wasmType(type, binaryen)
+					);
+				};
+
+				/**
+				 * @param {number} node an expression
+				 * @param {string | null} type the type it goes in as
+				 * @returns {string | null} the string it is when that is the number union's own, `"latest"` of `f64 | "latest"`
+				 */
+				const keptLiteralOf = (node, type) => {
+					if (
+						type === null ||
+						site.type(node) !== NodeType.Literal ||
+						typeof site.value(node) !== "string" ||
+						!isFloatHeld(type)
+					) {
+						return null;
+					}
+					const base = optionalBase(type);
+					const text =
+						floatLiteralOf(type) ||
+						(base === null ? null : floatLiteralOf(base));
+					return text === site.value(node) ? text : null;
 				};
 
 				/**
@@ -5661,11 +5772,7 @@ const compile = async (
 							kind === "has" ? "Function" : /** @type {string} */ (read.type);
 						if (type === "string") usesStrings = true;
 						return {
-							expression: module.call(
-								name,
-								[valueAs(object, holder)],
-								kind === "has" ? binaryen.i32 : wasmType(type, binaryen)
-							),
+							expression: hostGet(name, valueAs(object, holder), type, kind),
 							type,
 							// A string the host gives is a new one, the caller's to release.
 							fresh: isText(type)
@@ -10941,10 +11048,11 @@ const compile = async (
 						current.code.push(
 							module.local.set(
 								local,
-								module.call(
+								hostGet(
 									imported,
-									[module.local.get(holder, binaryen.i32)],
-									wasmType(read.type, binaryen)
+									module.local.get(holder, binaryen.i32),
+									read.type,
+									"get"
 								)
 							)
 						);
@@ -15269,6 +15377,18 @@ const instantiate = (compiled) => {
 	 * @returns {unknown} the value WebAssembly takes for that type; a string a new copy the program releases
 	 */
 	const toWasm = (type, value) => {
+		// A number union's string, or `undefined`, is a NaN of its own, passed as its bits.
+		if (type !== null && isBitsAcross(type)) {
+			if (typeof value === "number") {
+				const bits = new DataView(new ArrayBuffer(8));
+				bits.setFloat64(0, value);
+				return bits.getBigInt64(0);
+			}
+			return BigInt.asIntN(
+				64,
+				typeof value === "string" ? literalFloatBits(value) : ABSENT_FLOAT_BITS
+			);
+		}
 		if (type === "string" || type === "string | undefined") {
 			return value === undefined ? 0 : copyIn(String(value));
 		}
