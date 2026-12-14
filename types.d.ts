@@ -41500,7 +41500,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	get allowReturn(): boolean;
 	get allowSuper(): boolean;
 	get allowDirectSuper(): boolean;
-	get treatFunctionsAsVar(): number | boolean;
+	get treatFunctionsAsVar(): boolean;
 	get allowNewDotTarget(): boolean;
 	get allowUsing(): boolean;
 	get inClassStaticBlock(): boolean;

@@ -5169,6 +5169,18 @@ const checkNumbers = (code, filename, facts) => {
 					store(listed, args[0], site.field(0, Field.arguments, node));
 					return of(property === "includes" ? "bool" : "i32");
 				}
+				// `items.slice(start, end)`: a new array of the copied items between.
+				if (
+					property === "slice" &&
+					args.length <= 2 &&
+					isValueType(listed) &&
+					(optionalBase(listed) || listed) !== "string"
+				) {
+					for (const [i, arg] of args.entries()) {
+						store("i32", arg, site.field(i, Field.arguments, node));
+					}
+					return of(`Array<${listed}>`);
+				}
 				if (
 					property === "splice" &&
 					args.length >= 2 &&
@@ -5482,6 +5494,22 @@ const checkNumbers = (code, filename, facts) => {
 					down === "f64" ||
 					(down === "bool" && box.bool) ||
 					(down !== null && down === box.pointer)
+				) {
+					if (facts) facts.types.set(rangeKey(site, node), down);
+					return of(down);
+				}
+			}
+			// An array of `T | null` cast to one of `T`, held alike: read as it, unchecked.
+			const item = listElement(value.type);
+			if (item !== null && optionalBase(item) !== null) {
+				const down = castOf(node);
+				const narrowed = down === null ? null : listElement(down);
+				if (
+					narrowed !== null &&
+					optionalBase(item) === narrowed &&
+					(narrowed === "f64" ||
+						classes.has(narrowed) ||
+						narrowed.startsWith("record#"))
 				) {
 					if (facts) facts.types.set(rangeKey(site, node), down);
 					return of(down);
@@ -6117,17 +6145,34 @@ const checkNumbers = (code, filename, facts) => {
 					condition(site.field(0, Field.test, node));
 					const consequent = site.field(0, Field.consequent, node);
 					const alternate = site.field(0, Field.alternate, node);
+					// `c ? a : this.unexpected()`: a side that never returns is the other's type.
+					for (const [never, other] of [
+						[alternate, consequent],
+						[consequent, alternate]
+					]) {
+						if (diverges(never)) {
+							typeOf(never);
+							return typeOf(other);
+						}
+					}
 					// `Array.isArray(x) ? x.length : 0`: the test narrows the first side, as `if` does.
 					const narrowed = narrowingOf(site.field(0, Field.test, node));
+					const otherwise = typeofNarrowing(
+						site.field(0, Field.test, node),
+						false
+					);
 					if (
-						narrowed !== null &&
+						(narrowed !== null || otherwise !== null) &&
 						!isAbsentLiteral(consequent) &&
 						!isAbsentLiteral(alternate)
 					) {
-						scopes.push(narrowed);
+						if (narrowed !== null) scopes.push(narrowed);
 						const first = typeOf(consequent);
-						scopes.pop();
-						return unify(first, typeOf(alternate), node);
+						if (narrowed !== null) scopes.pop();
+						if (otherwise !== null) scopes.push(otherwise);
+						const second = typeOf(alternate);
+						if (otherwise !== null) scopes.pop();
+						return unify(first, second, node);
 					}
 					// One branch `undefined` or `null`: Rust's `Option`, `None` on that side.
 					for (const [absent, present] of [
@@ -6269,6 +6314,58 @@ const checkNumbers = (code, filename, facts) => {
 
 		/**
 		 * @param {number} test a condition
+		 * @param {boolean} holds whether it is read where it holds or where it fails
+		 * @returns {Map<string, string | null> | null} the binding `typeof x === "string"` or `!==` tests, as the type its tag leaves there
+		 */
+		const typeofNarrowing = (test, holds) => {
+			const operator =
+				site.type(test) === NodeType.BinaryExpression
+					? site.textOf(Part.operator, test)
+					: "";
+			if (operator === "===" || operator === "!==") {
+				const asked = site.field(0, Field.left, test);
+				const literal = site.field(0, Field.right, test);
+				const tested =
+					site.type(asked) === NodeType.UnaryExpression &&
+					site.textOf(Part.operator, asked) === "typeof"
+						? site.field(0, Field.argument, asked)
+						: 0;
+				const path = tested === 0 ? null : pathOf(tested);
+				const boxed =
+					path === null ? null : boxedOf(unwrapped(typeOf(tested).type));
+				const wanted =
+					site.type(literal) === NodeType.Literal ? site.value(literal) : null;
+				if (path !== null && boxed !== null && (operator === "===") !== holds) {
+					// Not that tag: of `f64 | string`, the other one.
+					const other =
+						boxed.bool || boxed.pointer !== null
+							? null
+							: wanted === "string"
+								? "f64"
+								: wanted === "number"
+									? "string"
+									: null;
+					return other === null ? null : new Map([[path, other]]);
+				}
+				if (path !== null && boxed !== null) {
+					const held =
+						wanted === "string"
+							? "string"
+							: wanted === "number"
+								? "f64"
+								: wanted === "boolean" && boxed.bool
+									? "bool"
+									: wanted === "object"
+										? boxed.pointer
+										: null;
+					if (held !== null) return new Map([[path, held]]);
+				}
+			}
+			return null;
+		};
+
+		/**
+		 * @param {number} test a condition
 		 * @returns {Map<string, string | null> | null} the binding it tests with `instanceof`, as the class tested
 		 */
 		const narrowingOf = (test) => {
@@ -6285,37 +6382,8 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				return left;
 			}
-			// `typeof x === "string"` of a boxed value: what that tag holds.
-			if (
-				site.type(test) === NodeType.BinaryExpression &&
-				site.textOf(Part.operator, test) === "==="
-			) {
-				const asked = site.field(0, Field.left, test);
-				const literal = site.field(0, Field.right, test);
-				const tested =
-					site.type(asked) === NodeType.UnaryExpression &&
-					site.textOf(Part.operator, asked) === "typeof"
-						? site.field(0, Field.argument, asked)
-						: 0;
-				const path = tested === 0 ? null : pathOf(tested);
-				const boxed =
-					path === null ? null : boxedOf(unwrapped(typeOf(tested).type));
-				const wanted =
-					site.type(literal) === NodeType.Literal ? site.value(literal) : null;
-				if (path !== null && boxed !== null) {
-					const held =
-						wanted === "string"
-							? "string"
-							: wanted === "number"
-								? "f64"
-								: wanted === "boolean" && boxed.bool
-									? "bool"
-									: wanted === "object"
-										? boxed.pointer
-										: null;
-					if (held !== null) return new Map([[path, held]]);
-				}
-			}
+			const tagged = typeofNarrowing(test, true);
+			if (tagged !== null) return tagged;
 			// `Array.isArray(x)` or `Array.isArray(a.x)` of a function or an array: the array.
 			if (
 				site.type(test) === NodeType.CallExpression &&
@@ -6628,9 +6696,18 @@ const checkNumbers = (code, filename, facts) => {
 			const value = typeOf(argument);
 			// `return this.unexpected()`: a call that never returns, as TypeScript
 			// lets a `never` one stand for any type, Rust's `!`.
+			if (diverges(argument)) return;
+			store(signature.returns, value, argument);
+		};
+
+		/**
+		 * @param {number} node an expression
+		 * @returns {boolean} whether it is a call that never returns, written `@returns {never}`, recorded for the compiler
+		 */
+		const diverges = (node) => {
 			const callee =
-				site.type(argument) === NodeType.CallExpression
-					? site.field(0, Field.callee, argument)
+				site.type(node) === NodeType.CallExpression
+					? site.field(0, Field.callee, node)
 					: 0;
 			const called =
 				callee === 0
@@ -6646,11 +6723,9 @@ const checkNumbers = (code, filename, facts) => {
 									site.name(site.field(0, Field.property, callee))
 								)
 							: undefined;
-			if (called !== undefined && called.diverges === true) {
-				if (facts) facts.diverging.add(rangeKey(site, argument));
-				return;
-			}
-			store(signature.returns, value, argument);
+			if (called === undefined || called.diverges !== true) return false;
+			if (facts) facts.diverging.add(rangeKey(site, node));
+			return true;
 		};
 
 		/**
@@ -6885,7 +6960,10 @@ const checkNumbers = (code, filename, facts) => {
 					if (narrowed !== null) scopes.push(narrowed);
 					check(site.field(0, Field.consequent, node));
 					if (narrowed !== null) scopes.pop();
+					const otherwise = typeofNarrowing(test, false);
+					if (otherwise !== null) scopes.push(otherwise);
 					check(site.field(0, Field.alternate, node));
+					if (otherwise !== null) scopes.pop();
 					break;
 				}
 				case NodeType.WhileStatement:

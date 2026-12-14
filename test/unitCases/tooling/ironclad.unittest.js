@@ -3075,6 +3075,22 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on `slice` of an array, `typeof` narrowing both sides and a `?:` side that throws", async () => {
+		expect(
+			await differences("array-slices", [
+				...callsOf("sliced", [
+					[4, 1, 3],
+					[4, -3, -1],
+					[4, 3, 1],
+					[1, 0, 9],
+					[6, 2, 100]
+				]),
+				...callsOf("named", [[0], [4]]),
+				...callsOf("last", [[0], [3]])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on records kept in pools, one copy of `acquire` per kind", async () => {
 		expect(
 			await differences("record-pools", callsOf("use", [[0], [2], [3]]))

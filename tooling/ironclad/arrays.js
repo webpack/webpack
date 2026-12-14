@@ -159,6 +159,35 @@ function arraySplice(array, start, count, added) {
 }
 
 /**
+ * Copies the items between two positions into a new array, as `slice(start,
+ * end)` does: each counts from the end when negative and is clamped.
+ * @param {i32} array an array of copied items
+ * @param {i32} start the first position
+ * @param {i32} end the position after the last
+ * @returns {i32} the new array
+ */
+function arraySlice(array, start, end) {
+	const length = load32(array + LENGTH);
+	let from = start;
+	if (from < 0) from = length + from < 0 ? 0 : length + from;
+	if (from > length) from = length;
+	let to = end;
+	if (to < 0) to = length + to < 0 ? 0 : length + to;
+	if (to > length) to = length;
+	const slot = load32(array + SLOT);
+	const copy = arrayNew(slot);
+	if (to <= from) return copy;
+	reserve(copy, to - from);
+	const source = load32(array + DATA) + from * slot;
+	const target = load32(copy + DATA);
+	for (let offset = 0; offset < (to - from) * slot; offset += 4) {
+		store32(target + offset, load32(source + offset));
+	}
+	store32(copy + LENGTH, to - from);
+	return copy;
+}
+
+/**
  * Frees an array's blocks; its items are released before, by their type.
  * @param {i32} array an array, or `0` for none
  * @returns {void}
@@ -211,6 +240,7 @@ module.exports = {
 	arrayPop,
 	arrayPush,
 	arrayReturn,
+	arraySlice,
 	arraySlot,
 	arraySlotForWrite,
 	arraySplice

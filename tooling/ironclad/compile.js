@@ -631,7 +631,8 @@ const wasmType = (type, binaryen) => {
 	}
 	if (type === "i64" || type === "u64") return binaryen.i64;
 	if (type === "f32") return binaryen.f32;
-	if (type === "f64") return binaryen.f64;
+	// A number union with a string: one NaN-boxed double.
+	if (type === "f64" || boxedOf(type) !== null) return binaryen.f64;
 	return binaryen.i32;
 };
 
@@ -5592,11 +5593,20 @@ const compile = async (
 						}
 						case NodeType.ConditionalExpression: {
 							const type = hint || typeAt(node);
+							// A side that never returns runs, then the program cannot go on.
+							const side = (/** @type {number} */ branch) =>
+								facts.diverging.has(rangeKey(site, branch))
+									? module.block(
+											null,
+											[lowerCall(branch).expression, module.unreachable()],
+											wasmType(type, binaryen)
+										)
+									: valueAs(branch, type);
 							return {
 								expression: module.if(
 									truthOf(site.field(0, Field.test, node)),
-									valueAs(site.field(0, Field.consequent, node), type),
-									valueAs(site.field(0, Field.alternate, node), type)
+									side(site.field(0, Field.consequent, node)),
+									side(site.field(0, Field.alternate, node))
 								),
 								type
 							};
@@ -8486,7 +8496,8 @@ const compile = async (
 						listed !== null &&
 						(property === "includes" ||
 							property === "indexOf" ||
-							property === "splice")
+							property === "splice" ||
+							property === "slice")
 					) {
 						return lowerArraySearch(
 							node,
@@ -11759,8 +11770,8 @@ const compile = async (
 				};
 
 				/**
-				 * `includes`, `indexOf` and `splice(start, count)` over copied items: a
-				 * loop comparing as JavaScript does, or the items after moved down.
+				 * `includes`, `indexOf`, `slice` and `splice(start, count)` over copied
+				 * items: a loop comparing as JavaScript does, a copy or the items moved.
 				 * @param {number} node the call
 				 * @param {number} object the array
 				 * @param {string} type its type
@@ -11781,6 +11792,34 @@ const compile = async (
 					const array = addLocal(binaryen.i32);
 					const get = (/** @type {number} */ local) =>
 						module.local.get(local, binaryen.i32);
+					if (property === "slice") {
+						return {
+							expression: module.block(
+								null,
+								[
+									module.local.set(
+										array,
+										lendValue(object, type, "borrow", [])
+									),
+									module.call(
+										`${ARRAYS_PREFIX}arraySlice`,
+										[
+											get(array),
+											args.length > 0
+												? valueAs(args[0], "i32")
+												: module.i32.const(0),
+											args.length > 1
+												? valueAs(args[1], "i32")
+												: module.i32.const(0x7fffffff)
+										],
+										binaryen.i32
+									)
+								],
+								binaryen.i32
+							),
+							type: `Array<${listed}>`
+						};
+					}
 					if (property === "splice") {
 						// The added items are read before the array changes, as JavaScript does.
 						const wasm = wasmType(listed, binaryen);
@@ -13075,6 +13114,19 @@ const compile = async (
 					if (site.type(node) === NodeType.CallExpression) {
 						const result = lowerCall(node);
 						if (result.type === type || result.type === optionalBase(type)) {
+							return result.expression;
+						}
+						// An array of `T` owned as one of `T | null`, or cast back, held
+						// alike: the same array.
+						const made = listElement(result.type);
+						const wanted = listElement(type);
+						if (
+							made !== null &&
+							wanted !== null &&
+							(optionalBase(wanted) === made ||
+								optionalBase(made) === wanted) &&
+							wasmType(made, binaryen) === wasmType(wanted, binaryen)
+						) {
 							return result.expression;
 						}
 						// `T | null` cast to `T`: `null` stops the program, as Rust's `unwrap`.
