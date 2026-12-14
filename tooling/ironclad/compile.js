@@ -1637,7 +1637,7 @@ const compile = async (
 			) {
 				literalAddress("");
 			}
-			// `String(flag)` gives one of these.
+			// `String(flag)` gives one of these, and `String(value)` of a boxed one too.
 			if (
 				site.type(node) === NodeType.CallExpression &&
 				site.type(site.field(0, Field.callee, node)) === NodeType.Identifier &&
@@ -1645,6 +1645,7 @@ const compile = async (
 			) {
 				literalAddress("true");
 				literalAddress("false");
+				literalAddress("undefined");
 			}
 			// A dictionary literal's keys are strings, `{ opacity: "1" }` as `"opacity"`;
 			// an export list's names are none.
@@ -4697,12 +4698,56 @@ const compile = async (
 							from === "string" ? BOXED_STRING : BOXED_POINTER
 						);
 					}
+					// Read as its string or record, unchecked: `0` where it holds another
+					// kind, as a JavaScript cast of `null` gives nothing to dereference.
 					if (
 						boxedFrom !== null &&
 						(to === "string" ||
 							(boxedFrom.pointer !== null && to === boxedFrom.pointer))
 					) {
-						return module.i32.wrap(module.i64.reinterpret(expression));
+						const held = addLocal(binaryen.f64);
+						const get = () => module.local.get(held, binaryen.f64);
+						return module.block(
+							null,
+							[
+								module.local.set(held, expression),
+								module.if(
+									boxedIs(
+										get(),
+										to === "string" ? BOXED_STRING : BOXED_POINTER
+									),
+									module.i32.wrap(module.i64.reinterpret(get())),
+									module.i32.const(0)
+								)
+							],
+							binaryen.i32
+						);
+					}
+					// Read as a string or record that may be absent: its pointer, `0` otherwise.
+					const absentTo = optionalBase(to);
+					if (
+						boxedFrom !== null &&
+						absentTo !== null &&
+						(absentTo === "string" ||
+							(boxedFrom.pointer !== null && absentTo === boxedFrom.pointer))
+					) {
+						const held = addLocal(binaryen.f64);
+						const get = () => module.local.get(held, binaryen.f64);
+						return module.block(
+							null,
+							[
+								module.local.set(held, expression),
+								module.if(
+									boxedIs(
+										get(),
+										absentTo === "string" ? BOXED_STRING : BOXED_POINTER
+									),
+									module.i32.wrap(module.i64.reinterpret(get())),
+									module.i32.const(0)
+								)
+							],
+							binaryen.i32
+						);
 					}
 					// `f64 | "latest"` and a number: one double, the string a NaN of its own.
 					const floatUnion = (/** @type {string} */ type) =>
@@ -5885,12 +5930,19 @@ const compile = async (
 				 */
 				const ownedString = (node, type = "string") => {
 					const lowered = lower(node, type);
-					if (lowered.fresh) return lowered.expression;
+					// A boxed value read as its string: unboxed, then a reference of its own.
+					const expression = convert(
+						lowered.expression,
+						lowered.type,
+						type,
+						node
+					);
+					if (lowered.fresh) return expression;
 					const text = addLocal(binaryen.i32);
 					return module.block(
 						null,
 						[
-							module.local.set(text, lowered.expression),
+							module.local.set(text, expression),
 							stringCall("stringRetain", [
 								module.local.get(text, binaryen.i32)
 							]),
@@ -5947,6 +5999,16 @@ const compile = async (
 					value: isLiteral(node) ? literalValue(node) : undefined,
 					emit: (as) => valueAs(node, as)
 				});
+
+				/**
+				 * @param {string} type an operand's type
+				 * @returns {string} it, or `f64` where it is a number or word held in a
+				 * double, `number | "latest"`, as arithmetic reads it
+				 */
+				const numericOf = (type) => {
+					const base = optionalBase(type) || type;
+					return type !== "f64" && floatLiteralOf(base) !== null ? "f64" : type;
+				};
 
 				/**
 				 * @param {Operand} operand an operand of a bitwise operator
@@ -6048,12 +6110,20 @@ const compile = async (
 
 				/**
 				 * @param {string} operator a binary operator
-				 * @param {Operand} left its left operand
-				 * @param {Operand} right its right operand
+				 * @param {Operand} given its left operand
+				 * @param {Operand} other its right operand
 				 * @param {number} node where it is written
 				 * @returns {Lowered} its code and type
 				 */
-				const lowerBinary = (operator, left, right, node) => {
+				const lowerBinary = (operator, given, other, node) => {
+					// `number | "latest"` in arithmetic or an order is its number.
+					const numeric = operator !== "===" && operator !== "!==";
+					const left = numeric
+						? { ...given, type: numericOf(given.type) }
+						: given;
+					const right = numeric
+						? { ...other, type: numericOf(other.type) }
+						: other;
 					if (operator === ">>>") {
 						return {
 							expression: module.i32.shr_u(
@@ -7300,7 +7370,8 @@ const compile = async (
 					) {
 						checkWritable(left);
 						const type = typeAt(left);
-						const { address } = placeOf(left);
+						// An item written at the length is appended, as a number `0` to let go.
+						const { address } = placeOf(left, true);
 						const where = addLocal(binaryen.i32);
 						const next = addLocal(binaryen.f64);
 						const get = () => module.local.get(next, binaryen.f64);
@@ -10822,7 +10893,8 @@ const compile = async (
 							functionOf(type) !== null ||
 							(functionOf(unwrapped(type)) !== null &&
 								(site.type(arg) === NodeType.ArrowFunctionExpression ||
-									site.type(arg) === NodeType.FunctionExpression))
+									site.type(arg) === NodeType.FunctionExpression ||
+									isMethodValue(arg)))
 						) {
 							return lowerFunctionValue(arg, type);
 						}
@@ -10834,6 +10906,27 @@ const compile = async (
 						) {
 							return valueAs(arg, `${type} | undefined`);
 						}
+						// A field's string, or boxed value, held for the call: the callee may
+						// write the field, as the parser's `next()` does `this.value`.
+						if (
+							site.type(liveOf(arg)) === NodeType.MemberExpression &&
+							(isText(type) || boxedOf(unwrapped(type) || type) !== null)
+						) {
+							return heldArgument(arg, type);
+						}
+						// A local record passed where a boxed value goes moves in, as it
+						// does into a boxed field: the callee keeps it.
+						const boxedParameter = boxedOf(unwrapped(type) || type);
+						if (
+							boxedParameter !== null &&
+							boxedParameter.pointer !== null &&
+							site.type(arg) === NodeType.Identifier &&
+							lookupLocal(site.name(arg)) &&
+							(unwrapped(lookup(site.name(arg), arg).type) ||
+								lookup(site.name(arg), arg).type) === boxedParameter.pointer
+						) {
+							return boxPointer(moveValue(arg, lent), BOXED_POINTER);
+						}
 						if (!isOwned(type)) return valueAs(arg, type);
 						// `undefined` where an owner may be left out: the null pointer, `None`.
 						if (optionalBase(type) !== null && isUndefined(arg)) {
@@ -10844,6 +10937,64 @@ const compile = async (
 						}
 						return moveValue(arg, lent);
 					});
+
+				/**
+				 * @param {number} node an expression
+				 * @returns {boolean} whether it names a method of its receiver, `this.parseParenItem`
+				 */
+				const isMethodValue = (node) => {
+					if (
+						site.type(node) !== NodeType.MemberExpression ||
+						site.flag(Flag.computed, node)
+					) {
+						return false;
+					}
+					const receiver = unwrapped(typeAt(site.field(0, Field.object, node)));
+					return (
+						receiver !== null &&
+						layouts.has(receiver) &&
+						methodOf(
+							receiver,
+							site.name(site.field(0, Field.property, node))
+						) !== null
+					);
+				};
+
+				/**
+				 * @param {number} arg a field read passed to a string or boxed parameter
+				 * @param {string} type the parameter's type
+				 * @returns {ExpressionRef} it, its string held once more until the statement ends
+				 */
+				const heldArgument = (arg, type) => {
+					const text = addLocal(binaryen.i32);
+					pendingTemps.push(text);
+					unwound(text, "string");
+					if (isText(type)) {
+						return module.local.tee(text, ownedString(arg, type), binaryen.i32);
+					}
+					const held = addLocal(binaryen.f64);
+					const get = () => module.local.get(held, binaryen.f64);
+					return module.block(
+						null,
+						[
+							module.local.set(held, valueAs(arg, type)),
+							module.if(
+								boxedIs(get(), BOXED_STRING),
+								module.block(null, [
+									module.local.set(
+										text,
+										module.i32.wrap(module.i64.reinterpret(get()))
+									),
+									stringCall("stringRetain", [
+										module.local.get(text, binaryen.i32)
+									])
+								])
+							),
+							get()
+						],
+						binaryen.f64
+					);
+				};
 
 				/**
 				 * @param {number[]} items what a call passes to a rest parameter
@@ -11217,7 +11368,14 @@ const compile = async (
 							type: "bool"
 						};
 					}
-					if (lends && valueType !== null) {
+					// A copied value, a number, string or boolean, is read as `get` reads it.
+					const copied =
+						valueType !== null &&
+						optionalBase(valueType) === null &&
+						(valueType === "string" ||
+							valueType === "bool" ||
+							DOUBLES.has(valueType));
+					if (lends && valueType !== null && !copied) {
 						const entry = addLocal(binaryen.i32);
 						const at = () => module.local.get(entry, binaryen.i32);
 						code.push(
@@ -11236,14 +11394,7 @@ const compile = async (
 							type: `${valueType} | undefined`
 						};
 					}
-					if (
-						property === "get" &&
-						valueType !== null &&
-						optionalBase(valueType) === null &&
-						(valueType === "string" ||
-							valueType === "bool" ||
-							DOUBLES.has(valueType))
-					) {
+					if ((property === "get" || lends) && copied) {
 						// A missing key gives `undefined`, as Rust's `get` gives `None`.
 						const optional = `${valueType} | undefined`;
 						const entry = addLocal(binaryen.i32);
@@ -11338,11 +11489,36 @@ const compile = async (
 					if (isText(type)) return ownedString(node, type);
 					const base = optionalBase(type);
 					if (base !== null && isOwned(base)) {
-						return isUndefined(node)
-							? module.i32.const(0)
-							: ownedValue(node, base);
+						if (isUndefined(node)) return module.i32.const(0);
+						// One that may be absent itself, `this.here()`, stays so: never unwrapped.
+						const given = facts.types.get(rangeKey(site, liveOf(node)));
+						return ownedValue(
+							node,
+							typeof given === "string" && optionalBase(given) === base
+								? type
+								: base
+						);
 					}
 					if (isOwned(type)) return ownedValue(node, type);
+					// A boxed value's string is held once more, as a boxed field's is.
+					if (boxedOf(unwrapped(type) || type) !== null) {
+						const held = addLocal(binaryen.f64);
+						const get = () => module.local.get(held, binaryen.f64);
+						return module.block(
+							null,
+							[
+								module.local.set(held, valueAs(node, type)),
+								module.if(
+									boxedIs(get(), BOXED_STRING),
+									stringCall("stringRetain", [
+										module.i32.wrap(module.i64.reinterpret(get()))
+									])
+								),
+								get()
+							],
+							binaryen.f64
+						);
+					}
 					return valueAs(node, type);
 				};
 
@@ -15434,6 +15610,67 @@ const compile = async (
 					if (type === "string") {
 						return { expression: valueAs(value, "string"), type };
 					}
+					// A boxed value: its string with a reference of its own, a boolean's
+					// name, `undefined`, or a number's text; a record stops the program.
+					const boxed = boxedOf(type);
+					if (boxed !== null) {
+						usesNumerals = true;
+						const held = addLocal(binaryen.f64);
+						const get = () => module.local.get(held, binaryen.f64);
+						const text = addLocal(binaryen.i32);
+						const payload = () =>
+							module.i32.wrap(module.i64.reinterpret(get()));
+						const literal = (/** @type {string} */ word) =>
+							module.i32.const(literalAddress(word));
+						return {
+							expression: module.block(
+								null,
+								[
+									module.local.set(held, valueAs(value, typeAt(value))),
+									module.if(
+										boxedIs(get(), BOXED_STRING),
+										module.block(null, [
+											module.local.set(text, payload()),
+											stringCall("stringRetain", [
+												module.local.get(text, binaryen.i32)
+											])
+										]),
+										module.local.set(
+											text,
+											module.if(
+												boxedIs(get(), BOXED_BOOL),
+												module.select(
+													payload(),
+													literal("true"),
+													literal("false")
+												),
+												module.if(
+													module.i64.eq(
+														module.i64.reinterpret(get()),
+														module.i64.const(ABSENT_FLOAT_BITS)
+													),
+													literal("undefined"),
+													module.if(
+														boxedIs(get(), BOXED_POINTER),
+														module.unreachable(),
+														module.call(
+															`${NUMERALS_PREFIX}stringFromNumber`,
+															[get()],
+															binaryen.i32
+														)
+													)
+												)
+											)
+										)
+									),
+									module.local.get(text, binaryen.i32)
+								],
+								binaryen.i32
+							),
+							type: "string",
+							fresh: true
+						};
+					}
 					if (type === "bool") {
 						return {
 							expression: module.select(
@@ -16411,10 +16648,14 @@ const compile = async (
 				}
 				if (current.terminator === null) releaseDownTo(0);
 				if (current.terminator === null) {
+					// Falling off the end gives `undefined`, where the type has it.
 					current.terminator =
 						returns === "void"
 							? { kind: "return", value: null }
-							: { kind: "unreachable" };
+							: optionalBase(returns) !== null &&
+								  returns.endsWith(" | undefined")
+								? { kind: "return", value: absentValue(returns) }
+								: { kind: "unreachable" };
 				}
 
 				checkMoves(blocks);

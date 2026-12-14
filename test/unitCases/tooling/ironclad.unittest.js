@@ -2650,6 +2650,82 @@ describe("ironclad/compiled programs", () => {
 		expect(trapped.sort()).toEqual(["enterNode", "exitNode", "walkRun"]);
 	}, 240000);
 
+	it("matches Node.js on the JavaScript parser compiled whole, comments, regular expressions and error reports left as traps", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const { compare } = require("../../../tooling/ironclad/compare");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/js-parse.js"
+		);
+		/** @type {string[]} */
+		const trapped = [];
+		/** @type {Awaited<ReturnType<typeof compile>> | undefined} */
+		let built;
+		const programs = [
+			"a;",
+			"",
+			"let x = 1 + 2 * 3;",
+			"function f(a, b) { return a ? b : [a, ...b]; }",
+			"class A extends B { #x = 1; static m() { super.m(); } get y() { return this.#x; } }",
+			'import a, { b as c } from "m"; export default async () => { await a`t${c}`; };',
+			"for (const [k, v] of o) { if (k) break; else continue; }",
+			"x = { a, b: 2, [c]: d, ...e, get f() {}, async *g() {} };",
+			"switch (x) { case 1: y(); default: z: while (1) break z; }",
+			"try { throw new Error(1); } catch ({ message }) {} finally { x?.y?.(z) ?? w; }",
+			"label: for (let i = 0; i < 10; i += 2) { if (i in o) continue label; }",
+			'export const { p, q: [r = 1] } = s; export * from "m"; export { t as u }; var t;',
+			'(function* g() { yield* h(); })(); import.meta; import("x"); function n() { new.target; }',
+			"a = b => b ** 2, c = async (d, ...e) => { for await (const f of e) {} };",
+			// A word read to the end of the input, past the 12 characters the word cache keys hold.
+			"x;[y,z]; abcdefghijklm",
+			"let q"
+		];
+		const mismatches = await compare(
+			filename,
+			/** @type {import("../../../tooling/ironclad/compare").Call[]} */ (
+				programs.map((input) => ["parsed", [input]])
+			),
+			{
+				compile: async (code, file) => {
+					const compiled = await compile(code, file, filename, {
+						stubs: [
+							"Tokenizer.collectComment",
+							"Tokenizer.readRegexp",
+							"WebpackParser._parseRegexpLiteral",
+							"WebpackParser.readRegexp",
+							"reportParseError"
+						]
+					});
+					trapped.push(...compiled.trapped);
+					built = compiled;
+					return compiled;
+				}
+			}
+		);
+		// The parser keeps its last tree and pools in module state, as on Node.js:
+		// a leak shows instead as a heap that grows when the same programs parse again.
+		expect(
+			mismatches
+				.filter(({ call }) => call[0] !== "ironclad.liveBlocks")
+				.map(formatMismatch)
+		).toEqual([]);
+		const { instantiate } = require("../../../tooling/ironclad/compile");
+		const parser = instantiate(
+			/** @type {Awaited<ReturnType<typeof compile>>} */ (built)
+		);
+		for (const input of programs) parser.parsed(input);
+		const live = parser["ironclad.liveBlocks"]();
+		for (const input of programs) parser.parsed(input);
+		expect(parser["ironclad.liveBlocks"]()).toBe(live);
+		expect(trapped.sort()).toEqual([
+			"Tokenizer.collectComment",
+			"Tokenizer.readRegexp",
+			"WebpackParser._parseRegexpLiteral",
+			"WebpackParser.readRegexp",
+			"reportParseError"
+		]);
+	}, 240000);
+
 	it("matches Node.js on the CSS tokenizer compiled whole, its token lent through every lexing function", async () => {
 		const { compare } = require("../../../tooling/ironclad/compare");
 		const filename = path.join(
@@ -3088,6 +3164,12 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("named", [[0], [4]]),
 				...callsOf("last", [[0], [3]])
 			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on a token's value handed on: read as its string, written out, passed while its field changes, moved into a list", async () => {
+		expect(
+			await differences("boxed-handoffs", callsOf("read", [[0], [1], [3], [6]]))
 		).toEqual([]);
 	});
 
