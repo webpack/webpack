@@ -195,6 +195,15 @@ Vec<T>`: copied in on its first read, the same copy each read after, held as
 owned while its drop does nothing, and written back to the host's when the
 call returns or throws. Its items are numbers, booleans or strings.
 
+A `@typedef` tagged `@ironclad C` is read as the class `C` its values are, as
+`CollectedComment` is the parser's `LazyComment`. `obj[kText]` of a module's
+`const kText = Symbol("text")` is the field `$kText`; one tagged
+`/** @ironclad T */` is a slot of that type that every class touching it
+holds, `undefined` at first and set through `&self` as Rust's `Cell`, as a
+getter caching what it reads does. A host's array of a class's instances is
+lent empty and written back as plain objects: each field but the slots, and
+each getter of a string, number or boolean.
+
 `Omit<T, "k">`, `Partial<T>` and either `& { … }` read as a record of the
 typedef's fields; one of a type the compiler does not read is left out, and
 a literal writes it only `undefined`. A host's object is taken apart,

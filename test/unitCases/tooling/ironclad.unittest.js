@@ -2965,6 +2965,14 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on slots keyed by a module's symbols and a typedef read as the class its values are", async () => {
+		expect(
+			await differences("symbol-slots", [
+				...callsOf("firstWord", [["ab cd"], ["one"], [""]])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on a host's arrays lent for one call: pushed to, cut, kept in module state and written back", async () => {
 		const fs = require("fs");
 		const {
@@ -2994,11 +3002,19 @@ describe("ironclad/compiled programs", () => {
 			 * @returns {unknown[]} what it gave, and the arrays after
 			 */
 			const run = (collect) => {
+				/** @type {{ at: number, near: string }[]} */
+				const marks = [];
 				const options = {
 					found: found === undefined ? undefined : [...found],
-					words: words === undefined ? undefined : [...words]
+					words: words === undefined ? undefined : [...words],
+					marks
 				};
-				return [collect(text, options), options.found, options.words];
+				return [
+					collect(text, options),
+					options.found,
+					options.words,
+					marks.map(({ at, near }) => ({ at, near }))
+				];
 			};
 			expect(
 				run(
