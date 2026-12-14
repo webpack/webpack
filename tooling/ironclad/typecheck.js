@@ -2247,6 +2247,8 @@ const checkNumbers = (code, filename, facts) => {
 		if (classValue !== null && classes.has(classValue[1])) {
 			return `typeof ${classValue[1]}`;
 		}
+		// A bigint is held as its digits, as a literal writes them.
+		if (trimmed === "bigint") return "string";
 		// `(T)`: the type in parentheses, as `(string | undefined)[]` writes one.
 		if (wrapped(trimmed)) return typeIn(trimmed.slice(1, -1));
 		const members = unionMembers(trimmed);
@@ -3115,9 +3117,29 @@ const checkNumbers = (code, filename, facts) => {
 		);
 		const { names } = signatureOf(site, fn, "");
 		const body = site.field(0, Field.body, fn);
-		const count = site.fieldCount(Field.body, body);
-		for (let i = 0; i < count; i++) {
-			const statement = site.field(i, Field.body, body);
+		// Each statement, those an `if` runs among them: a field only some
+		// instances get is one that may be `undefined`, as JavaScript reads it.
+		/** @type {[number, boolean][]} */
+		const statements = [];
+		/**
+		 * @param {number} node a statement
+		 * @param {boolean} conditional whether an `if` runs it
+		 */
+		const gather = (node, conditional) => {
+			if (node === 0) return;
+			if (site.type(node) === NodeType.BlockStatement) {
+				for (let i = 0; i < site.fieldCount(Field.body, node); i++) {
+					gather(site.field(i, Field.body, node), conditional);
+				}
+			} else if (site.type(node) === NodeType.IfStatement) {
+				gather(site.field(0, Field.consequent, node), true);
+				gather(site.field(0, Field.alternate, node), true);
+			} else {
+				statements.push([node, conditional]);
+			}
+		};
+		gather(body, false);
+		for (const [statement, conditional] of statements) {
 			if (site.type(statement) !== NodeType.ExpressionStatement) continue;
 			const assignment = site.field(0, Field.expression, statement);
 			if (site.type(assignment) !== NodeType.AssignmentExpression) continue;
@@ -3138,6 +3160,12 @@ const checkNumbers = (code, filename, facts) => {
 				facts.rawFields.add(`${className}.${field}`);
 			}
 			let type = typeIn(types.tagType(fieldDoc, "type"));
+			if (conditional) {
+				if (type !== null && optionalBase(type) !== null) {
+					fields.set(field, type);
+				}
+				continue;
+			}
 			if (type === null && site.type(right) === NodeType.Identifier) {
 				const index = names.indexOf(site.name(right));
 				type = index === -1 ? null : signature.parameters[index];
@@ -4266,11 +4294,15 @@ const checkNumbers = (code, filename, facts) => {
 				return;
 			}
 			// A number, a string or the record a boxed value holds goes in boxed.
-			const boxed = boxedOf(target);
+			const boxed = boxedOf(unwrapped(target));
 			if (boxed !== null) {
+				const held = /** @type {string} */ (unwrapped(value.type));
+				const inner = boxedOf(held);
 				if (
-					value.type === "string" ||
-					NUMBER_TYPES.has(/** @type {string} */ (unwrapped(value.type)))
+					held === "string" ||
+					NUMBER_TYPES.has(held) ||
+					(inner !== null &&
+						(inner.pointer === null || inner.pointer === boxed.pointer))
 				) {
 					return;
 				}
@@ -4845,11 +4877,12 @@ const checkNumbers = (code, filename, facts) => {
 					}
 					return of("i32");
 				}
-				// Searching and removing copied items: no item moves out.
+				// Searching and removing copied items: no item moves out. An instance
+				// is found by its address, as JavaScript compares objects.
 				if (
 					(property === "includes" || property === "indexOf") &&
 					args.length === 1 &&
-					isValueType(listed) &&
+					(isValueType(listed) || classes.has(listed)) &&
 					optionalBase(listed) === null
 				) {
 					store(listed, args[0], site.field(0, Field.arguments, node));
@@ -6550,6 +6583,12 @@ const checkNumbers = (code, filename, facts) => {
 							init !== 0 &&
 							(site.type(init) === NodeType.CallExpression ||
 								site.type(init) === NodeType.ObjectExpression ||
+								(site.type(init) === NodeType.ArrayExpression &&
+									classes.has(
+										String(
+											listElement(/** @type {string} */ (lookup(site.name(id))))
+										)
+									)) ||
 								(site.type(read) === NodeType.MemberExpression &&
 									!site.flag(Flag.computed, read) &&
 									classes.has(
