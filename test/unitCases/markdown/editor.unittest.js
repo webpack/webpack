@@ -26,7 +26,93 @@ const inlineValues = (source) => {
 	return { text, code };
 };
 
+/**
+ * Read literal label text split at escaped punctuation.
+ * @param {number} node the label's parent
+ * @returns {string} its joined text
+ */
+const textChildrenValue = (node) => {
+	let value = "";
+	for (let i = 0; i < A.childCount(node); i++) {
+		const child = A.child(i, node);
+		if (A.type(child) !== NodeType.Text)
+			throw new Error("Expected literal text");
+		value += String(A.value(child));
+	}
+	return value;
+};
+
 describe("Markdown syntax editor", () => {
+	for (const mode of /** @type {const} */ (["beautify", "minify"])) {
+		it(`keeps literal autolink labels after destination edits in ${mode}`, () => {
+			const source = fixture(
+				"markdown",
+				"review-gfm-autolink-label-entity-tail"
+			)
+				.split("\n\n")[2]
+				.trimEnd();
+			const { code } = new SourceProcessor()
+				.use({
+					[NodeType.Link]: (path) => path.setText(parser.Part.url, "/next")
+				})
+				.process(source, { mode, dialect: "gfm" });
+			expect(code).toBe(
+				fixture(
+					"markdown",
+					"review-autolink-edited-destination-expected"
+				).trimEnd()
+			);
+			const link = A.child(
+				0,
+				A.child(0, parseMarkdown(code, 0, { dialect: "gfm" }))
+			);
+			expect(A.type(link)).toBe(NodeType.Link);
+			expect(A.textOf(parser.Part.url, link)).toBe("/next");
+			expect(textChildrenValue(link)).toBe(source);
+		});
+		it.each(["value", "fragment"])(
+			`keeps an edited autolink body %s in ${mode}`,
+			(edit) => {
+				const source = fixture(
+					"markdown",
+					"review-gfm-autolink-label-entity-tail"
+				)
+					.split("\n\n")[2]
+					.trimEnd();
+				const body = fixture("markdown", "spec-mixed-delimiters").split(
+					"\n\n"
+				)[0];
+				const { code } = new SourceProcessor()
+					.use({
+						[NodeType.Text]: (path) => {
+							if (path.within(NodeType.Link) && path.value() === source) {
+								if (edit === "value") path.setValue(body);
+								else path.replaceWith(body);
+							}
+						}
+					})
+					.process(source, { mode, dialect: "gfm" });
+				expect(code).toBe(
+					fixture(
+						"markdown",
+						`review-autolink-edited-${edit}-expected`
+					).trimEnd()
+				);
+				const link = A.child(
+					0,
+					A.child(0, parseMarkdown(code, 0, { dialect: "gfm" }))
+				);
+				expect(A.type(link)).toBe(NodeType.Link);
+				expect(A.textOf(parser.Part.url, link)).toBe(source);
+				const child = A.child(0, link);
+				expect(A.type(child)).toBe(
+					edit === "value" ? NodeType.Text : NodeType.Emphasis
+				);
+				if (edit === "value") expect(textChildrenValue(link)).toBe(body);
+			}
+		);
+	}
+
 	for (const mode of /** @type {const} */ (["beautify", "minify", "copy"])) {
 		it.each([
 			"review-joined-literal-backticks",

@@ -132,3 +132,85 @@ describe("Markdown literal HTML flow in lists", () => {
 		expect(insideFlow).toEqual([]);
 	});
 });
+
+/** @type {{ name: string, code: [number, number][], emphasis: [number, number][], data: [number, number][], lists?: [number, number][] }[]} */
+const partialTabCases = [
+	{
+		name: "spec-empty-list-padding",
+		code: [],
+		emphasis: [],
+		data: [[7, 10]],
+		lists: [[0, 11]]
+	},
+	{
+		name: "review-list-padding-control",
+		code: [],
+		emphasis: [[2, 11]],
+		data: [[3, 10]]
+	},
+	{
+		name: "review-list-partial-tab-code",
+		code: [[1, 14]],
+		emphasis: [],
+		data: [[1, 13]]
+	},
+	{
+		name: "review-list-partial-tab-code-boundary",
+		code: [[1, 14]],
+		emphasis: [[14, 21]],
+		data: [
+			[1, 13],
+			[15, 20]
+		],
+		lists: [[0, 14]]
+	},
+	{
+		name: "review-quote-list-padding-control",
+		code: [],
+		emphasis: [[3, 12]],
+		data: [
+			[1, 3],
+			[4, 11]
+		]
+	},
+	{
+		name: "review-quote-list-partial-tab-code",
+		code: [[2, 16]],
+		emphasis: [],
+		data: [[1, 15]]
+	}
+];
+
+describe("Markdown first-line list padding", () => {
+	it.each(partialTabCases)("keeps physical ranges in $name", (expected) => {
+		const source = fixture("markdown", expected.name);
+		const document = parser.parseMarkdown(source);
+		/** @type {[number, number][]} */
+		const code = [];
+		const pending = [document];
+		while (pending.length > 0) {
+			const node = pending.pop();
+			if (node === undefined) break;
+			if (A.type(node) === NodeType.Code) code.push(A.range(node));
+			pending.push(...A.children(node));
+		}
+		expect(code).toEqual(expected.code);
+		/** @type {[number, number][]} */
+		const emphasis = [];
+		/** @type {[number, number][]} */
+		const data = [];
+		/** @type {[number, number][]} */
+		const lists = [];
+		const end = parser.tokenize(source, 0, {
+			enter: (_input, type, start, end) => {
+				if (type === TokenType.emphasis) emphasis.push([start, end]);
+				if (type === TokenType.data) data.push([start, end]);
+				if (type === TokenType.listUnordered) lists.push([start, end]);
+			}
+		});
+		expect(end).toBe(source.length);
+		expect(emphasis).toEqual(expected.emphasis);
+		expect(data).toEqual(expected.data);
+		if (expected.lists !== undefined) expect(lists).toEqual(expected.lists);
+	});
+});
