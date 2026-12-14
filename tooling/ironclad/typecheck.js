@@ -1150,7 +1150,10 @@ const emptyFacts = () => ({
 	calls: new Map(),
 	aliases: new Map(),
 	shared: new Set(),
-	widened: new Map()
+	widened: new Map(),
+	cfgFolded: new Map(),
+	cfgNull: new Set(),
+	rawFields: new Set()
 });
 
 /**
@@ -1224,6 +1227,9 @@ const moduleFactsOf = (filename) => {
  * @property {Map<string, string>} aliases each top-level `const a = f` naming a function, with the function
  * @property {Set<string>} shared each class marked `@shared`, whose instances are counted as Rust's `Rc<T>`
  * @property {Map<string, Map<string, string | null>>} widened each class another file declares, with the fields an intersection `C & { … }` here adds to it
+ * @property {Map<string, boolean>} cfgFolded each condition a `@ironclad null` function decides, `x !== null` of its result, by its `start:end` range
+ * @property {Set<string>} rawFields each field tagged `@unsafe`, `Class.field`: a raw pointer to what another owns, Rust's `*mut T`
+ * @property {Set<string>} cfgNull each `const` holding a `@ironclad null` function's result, by its `start:end` range: never built
  */
 
 /**
@@ -1623,6 +1629,14 @@ const checkNumbers = (code, filename, facts) => {
 		}
 		hostTypes.set(named[1], properties);
 		if (!hosts.has(named[1])) hosts.set(named[1], new Map());
+	}
+	// Each function tagged `@ironclad null`, whose result compiled code never has.
+	/** @type {Set<string>} */
+	const cfgNullFunctions = new Set();
+	for (const [, name] of code.matchAll(
+		/@ironclad\s+null\b[^]*?\*\/\s*(?:const\s+|function\s+)([A-Za-z_$][\w$]*)/g
+	)) {
+		cfgNullFunctions.add(name);
 	}
 	// Each `@typedef {object}` another type is derived from, `Omit<T, "k">`, `Partial<T>`
 	// or `T & { … }`: one record family, every form of it laid out as one record.
@@ -2771,9 +2785,12 @@ const checkNumbers = (code, filename, facts) => {
 			}
 			const field = site.name(site.field(0, Field.property, left));
 			if (fields.has(field)) continue;
-			let type = typeIn(
-				types.tagType(docBefore(code, comments, site.start(statement)), "type")
-			);
+			const fieldDoc = docBefore(code, comments, site.start(statement));
+			// `@unsafe`: a raw pointer to what another owns, never freed by this one.
+			if (facts && /(?:^|[\s*])@unsafe\b/.test(fieldDoc)) {
+				facts.rawFields.add(`${className}.${field}`);
+			}
+			let type = typeIn(types.tagType(fieldDoc, "type"));
 			if (type === null && site.type(right) === NodeType.Identifier) {
 				const index = names.indexOf(site.name(right));
 				type = index === -1 ? null : signature.parameters[index];
@@ -3629,11 +3646,33 @@ const checkNumbers = (code, filename, facts) => {
 			return count <= copy.written.length;
 		};
 
+		// Each `const` holding a `@ironclad null` function's result in this body.
+		/** @type {Set<string>} */
+		const knownNull = new Set();
 		/**
 		 * @param {number} test a condition
 		 * @returns {boolean | undefined} its truth when the copy decides it, recorded for the compiler
 		 */
 		const decide = (test) => {
+			// `x !== null` of a `const x = f()` whose `f` compiles as `null`: decided, as `#[cfg]`.
+			if (
+				site.type(test) === NodeType.BinaryExpression &&
+				(site.textOf(Part.operator, test) === "!==" ||
+					site.textOf(Part.operator, test) === "===")
+			) {
+				const left = site.field(0, Field.left, test);
+				const right = site.field(0, Field.right, test);
+				if (
+					site.type(left) === NodeType.Identifier &&
+					knownNull.has(site.name(left)) &&
+					site.type(right) === NodeType.Literal &&
+					site.value(right) === null
+				) {
+					const truth = site.textOf(Part.operator, test) === "===";
+					if (facts) facts.cfgFolded.set(rangeKey(site, test), truth);
+					return truth;
+				}
+			}
 			const truth = decidedTruth(test);
 			if (copy !== undefined && truth !== undefined) {
 				copy.folded.set(rangeKey(site, test), truth);
@@ -3772,9 +3811,11 @@ const checkNumbers = (code, filename, facts) => {
 				return;
 			}
 			const fields = objectItems.get(node);
-			const record = RECORD_SHAPES.has(target)
-				? classes.get(target)
-				: undefined;
+			// A record of a shape, or a family's.
+			const record =
+				RECORD_SHAPES.has(target) || target.startsWith("record#")
+					? classes.get(target)
+					: undefined;
 			if (
 				fields !== undefined &&
 				record !== undefined &&
@@ -3793,9 +3834,11 @@ const checkNumbers = (code, filename, facts) => {
 					}
 				}
 				for (const [name, field] of record) {
-					// A field of no type the compiler reads is left out: absent, it stays so.
+					// A field of no type the compiler reads is left out: absent, it stays so;
+					// a family's record holds every form's fields, one form's literal some.
 					if (
 						field !== null &&
+						/^record#\d+$/.test(target) &&
 						optionalBase(field) === null &&
 						!LAYOUTS.has(target) &&
 						fields.every(([written]) => written !== name)
@@ -3878,6 +3921,23 @@ const checkNumbers = (code, filename, facts) => {
 				value = of(functionTypeOf(closure));
 			}
 			if (fits(target, value)) return;
+			// A function taking a base class goes where one taking its subclass is called.
+			const wantedCall = functionOf(unwrapped(target));
+			const givenCall =
+				value.type === null ? null : functionOf(unwrapped(value.type));
+			if (
+				wantedCall !== null &&
+				givenCall !== null &&
+				wantedCall.parameters.length === givenCall.parameters.length &&
+				wantedCall.returns === givenCall.returns &&
+				givenCall.parameters.every(
+					(type, i) =>
+						type === wantedCall.parameters[i] ||
+						extendsClass(wantedCall.parameters[i], type)
+				)
+			) {
+				return;
+			}
 			// A number goes where an integer goes, checked when it runs: an exact
 			// integer, or the program stops, as Rust's `try_into().unwrap()` does.
 			if (
@@ -4827,6 +4887,19 @@ const checkNumbers = (code, filename, facts) => {
 					) {
 						return of(`${base} | null`);
 					}
+					// `f || null` of a function or instance that may be absent: one `None` for both.
+					if (
+						site.textOf(Part.operator, node) === "||" &&
+						site.type(rightNode) === NodeType.Literal &&
+						site.value(rightNode) === null &&
+						base !== null &&
+						left.type !== base &&
+						(functionOf(base) !== null || classes.has(base))
+					) {
+						return of(
+							functionOf(base) !== null ? `(${base}) | null` : `${base} | null`
+						);
+					}
 					return site.textOf(Part.operator, node) === "||" &&
 						right.type !== null &&
 						(base === "string" || DOUBLES.has(/** @type {string} */ (base)))
@@ -4835,7 +4908,29 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				case NodeType.AssignmentExpression: {
 					const left = site.field(0, Field.left, node);
-					const right = typeOf(site.field(0, Field.right, node));
+					const given = site.field(0, Field.right, node);
+					// A closure given to a field or name: checked as the function type it goes in as.
+					const closureType =
+						site.type(given) === NodeType.ArrowFunctionExpression ||
+						site.type(given) === NodeType.FunctionExpression
+							? functionOf(unwrapped(typeOf(left).type))
+							: null;
+					if (closureType !== null) {
+						checkCallback(
+							given,
+							closureType.parameters,
+							closureType.returns,
+							true
+						);
+						const type = `(${closureType.parameters.join(", ")}) => ${closureType.returns}`;
+						if (facts) facts.types.set(rangeKey(site, given), type);
+					}
+					const right =
+						closureType !== null
+							? of(
+									`(${closureType.parameters.join(", ")}) => ${closureType.returns}`
+								)
+							: typeOf(given);
 					// A write ends what a test narrowed `a.x` to: it holds what is written.
 					const written = pathOf(left);
 					if (written !== null && written.includes(".")) {
@@ -5552,9 +5647,10 @@ const checkNumbers = (code, filename, facts) => {
 		 * @param {number} fn a callback written in place
 		 * @param {string[]} parameters the types it is called with
 		 * @param {string | null} returns what it returns, `null` to infer from its first `return`
+		 * @param {boolean=} mutable whether it may write what it is given, as a closure kept in a field may
 		 * @returns {string | null} what it returns
 		 */
-		const checkCallback = (fn, parameters, returns) => {
+		const checkCallback = (fn, parameters, returns, mutable = false) => {
 			/** @type {string[]} */
 			const names = [];
 			const count = site.fieldCount(Field.params, fn);
@@ -5572,7 +5668,11 @@ const checkNumbers = (code, filename, facts) => {
 					i < parameters.length ? parameters[i] : null
 				),
 				returns,
-				modes: names.map(() => /** @type {ParameterMode} */ ("borrow")),
+				modes: names.map(() =>
+					mutable
+						? /** @type {ParameterMode} */ ("borrowMut")
+						: /** @type {ParameterMode} */ ("borrow")
+				),
 				mutatesThis: false,
 				drops: false,
 				required: names.length
@@ -5701,6 +5801,20 @@ const checkNumbers = (code, filename, facts) => {
 						const declarator = site.field(i, Field.declarations, node);
 						const id = site.field(0, Field.id, declarator);
 						const init = site.field(0, Field.init, declarator);
+						// `const x = f()` of an `f` that compiles as `null`: never built, `x` known `null`.
+						if (
+							site.type(id) === NodeType.Identifier &&
+							init !== 0 &&
+							site.textOf(Part.kind, node) === "const" &&
+							site.type(init) === NodeType.CallExpression &&
+							site.type(site.field(0, Field.callee, init)) ===
+								NodeType.Identifier &&
+							cfgNullFunctions.has(site.name(site.field(0, Field.callee, init)))
+						) {
+							knownNull.add(site.name(id));
+							if (facts) facts.cfgNull.add(rangeKey(site, declarator));
+							continue;
+						}
 						if (
 							site.type(id) === NodeType.Identifier &&
 							(site.type(init) === NodeType.ArrowFunctionExpression ||

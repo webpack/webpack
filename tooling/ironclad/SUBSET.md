@@ -236,6 +236,18 @@ fields, a field two forms type apart taking the wider; `T & { p?: undefined
 }` only narrows. A branded number, `number & { readonly treeNode?: T }`, and
 a generic alias giving one, `TreeOf<Program>`, are the number.
 
+A closure stored in a field or module state outlives its function, as
+Rust's `move` closure: it takes a copy of its function's frame, what it
+captured copied in, kept for good until function values have a drop. A
+field tagged `@unsafe` is a raw pointer to what another owns, Rust's `*mut
+T`: writes copy the pointer and let nothing go, reads lend it unchecked, and
+its class's drop skips it, as the parser's fields of the caller's arrays are.
+A `const x = f()` of an `f` tagged `@ironclad null` is never built, and `x
+!== null` decides its branch, never built either. `f || null` of a function
+or instance that may be absent is the one `None` of both; a callback taking
+a base class goes where one taking its subclass is called; and a host's
+callback given an instance reads it through a facade, live while it runs.
+
 `Omit<T, "k">`, `Partial<T>` and either `& { … }` read as a record of the
 typedef's fields; one of a type the compiler does not read is left out, and
 a literal writes it only `undefined`. A host's object is taken apart,
