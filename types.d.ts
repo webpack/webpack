@@ -42024,7 +42024,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	currentScope(): ParserScope;
 	currentVarScope(): ParserScope;
 	currentThisScope(): ParserScope;
-	treatFunctionsAsVarInScope(scope: { flags: number }): number | boolean;
+	treatFunctionsAsVarInScope(scope: ParserScope): boolean;
 	get inFunction(): boolean;
 	get inGenerator(): boolean;
 	get inAsync(): boolean;
