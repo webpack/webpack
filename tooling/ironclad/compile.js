@@ -33,6 +33,7 @@ const {
 	MODULE_EXPORT,
 	arrayOrFunctionOf,
 	boolClassOf,
+	boxedOf,
 	charCodeLiteral,
 	checkSubset,
 	emptyFacts,
@@ -642,6 +643,10 @@ const TABLE = "ironclad.table";
 const OPTIONAL_INTEGERS = new Set(["i8", "i16", "i32", "u8", "u16", "u32"]);
 const ABSENT_INTEGER = BigInt(4294967296);
 const ABSENT_FLOAT_BITS = BigInt("0x7ff4000000000001");
+// A boxed value's string and record: a pointer in a NaN of its own, as an
+// engine boxes a JavaScript value; its number is the double itself.
+const BOXED_STRING = 0x7ff6;
+const BOXED_POINTER = 0x7ff7;
 
 // What a getter a copy for JavaScript reads returns: a string, a boolean or a 32-bit number.
 const COPIED_RETURNS = new Set([
@@ -677,6 +682,8 @@ const literalFloatBits = (text) => {
 const isFloatHeld = (type) =>
 	type === "f64" ||
 	type === "f32" ||
+	boxedOf(type) !== null ||
+	boxedOf(optionalBase(type)) !== null ||
 	floatLiteralOf(type) !== null ||
 	(optionalBase(type) !== null &&
 		floatLiteralOf(/** @type {string} */ (optionalBase(type))) !== null);
@@ -2224,6 +2231,49 @@ const compile = async (
 			};
 
 			/**
+			 * A boxed value's drop glue: its string let go, its record freed; a
+			 * number or nothing holds nothing.
+			 * @param {string} type a boxed type, perhaps `| undefined`
+			 * @returns {string} the glue's name, the glue added the first time
+			 */
+			const boxedGlue = (type) => {
+				const box = /** @type {{ pointer: string | null }} */ (
+					boxedOf(optionalBase(type) || type)
+				);
+				const name = `ironclad.drop.boxed:${box.pointer || "string"}`;
+				if (module.getFunction(name) !== 0) return name;
+				usesStrings = true;
+				const value = () => module.local.get(0, binaryen.f64);
+				const tag = () =>
+					module.i32.wrap(
+						module.i64.shr_u(
+							module.i64.reinterpret(value()),
+							module.i64.const(BigInt(48))
+						)
+					);
+				const pointer = () => module.i32.wrap(module.i64.reinterpret(value()));
+				module.addFunction(
+					name,
+					binaryen.f64,
+					binaryen.none,
+					[],
+					module.block(null, [
+						module.if(
+							module.i32.eq(tag(), module.i32.const(BOXED_STRING)),
+							releaseValue("string", pointer()),
+							box.pointer === null
+								? module.nop()
+								: module.if(
+										module.i32.eq(tag(), module.i32.const(BOXED_POINTER)),
+										releaseValue(box.pointer, pointer())
+									)
+						)
+					])
+				);
+				return name;
+			};
+
+			/**
 			 * Each array type's drop glue: its items released by their type, then its blocks.
 			 * @param {string} type an `Array<T>`
 			 * @returns {string} the glue's name, the glue added the first time
@@ -3081,6 +3131,16 @@ const compile = async (
 				/** @type {ExpressionRef[]} */
 				const code = [module.if(module.i32.eqz(instance()), module.return())];
 				for (const [field, { offset, type }] of fields) {
+					if (type !== null && boxedOf(optionalBase(type) || type) !== null) {
+						code.push(
+							module.call(
+								boxedGlue(type),
+								[module.f64.load(offset, 8, instance())],
+								binaryen.none
+							)
+						);
+						continue;
+					}
 					if (!isOwned(type) && !isText(type)) continue;
 					if (isStaticField(className, field)) continue;
 					if (isRawField(className, field)) continue;
@@ -4446,6 +4506,26 @@ const compile = async (
 					) {
 						return expression;
 					}
+					// A boxed value: a string or record goes in tagged, comes out by its pointer.
+					const boxedTo = boxedOf(unwrapped(to) || to);
+					const boxedFrom = boxedOf(unwrapped(from) || from);
+					if (
+						boxedTo !== null &&
+						(from === "string" ||
+							(boxedTo.pointer !== null && from === boxedTo.pointer))
+					) {
+						return boxPointer(
+							expression,
+							from === "string" ? BOXED_STRING : BOXED_POINTER
+						);
+					}
+					if (
+						boxedFrom !== null &&
+						(to === "string" ||
+							(boxedFrom.pointer !== null && to === boxedFrom.pointer))
+					) {
+						return module.i32.wrap(module.i64.reinterpret(expression));
+					}
 					// `f64 | "latest"` and a number: one double, the string a NaN of its own.
 					const floatUnion = (/** @type {string} */ type) =>
 						isFloatHeld(type) && type !== "f64" && type !== "f32";
@@ -4537,6 +4617,33 @@ const compile = async (
 						site.start(node)
 					);
 				};
+
+				/**
+				 * @param {ExpressionRef} pointer a string's or record's address
+				 * @param {number} tag `BOXED_STRING` or `BOXED_POINTER`
+				 * @returns {ExpressionRef} it boxed: a NaN whose payload is the address
+				 */
+				const boxPointer = (pointer, tag) =>
+					module.f64.reinterpret(
+						module.i64.or(
+							module.i64.const(BigInt(tag) << BigInt(48)),
+							module.i64.extend_u(pointer)
+						)
+					);
+
+				/**
+				 * @param {ExpressionRef} value a boxed value
+				 * @param {number} tag `BOXED_STRING` or `BOXED_POINTER`
+				 * @returns {ExpressionRef} whether it holds that kind
+				 */
+				const boxedIs = (value, tag) =>
+					module.i64.eq(
+						module.i64.shr_u(
+							module.i64.reinterpret(value),
+							module.i64.const(BigInt(48))
+						),
+						module.i64.const(BigInt(tag))
+					);
 
 				/**
 				 * @param {string} type a `T | undefined`
@@ -4992,6 +5099,47 @@ const compile = async (
 								}
 								const argument = site.field(0, Field.argument, asked);
 								const type = typeAt(argument);
+								// A boxed value: told by its tag, a number by none.
+								if (boxedOf(unwrapped(type) || type) !== null) {
+									const boxLocal = addLocal(binaryen.f64);
+									const get = () => module.local.get(boxLocal, binaryen.f64);
+									const wanted = site.value(literal);
+									const absent = module.i64.eq(
+										module.i64.reinterpret(get()),
+										module.i64.const(ABSENT_FLOAT_BITS)
+									);
+									const tagged =
+										wanted === "string"
+											? boxedIs(get(), BOXED_STRING)
+											: wanted === "object"
+												? boxedIs(get(), BOXED_POINTER)
+												: wanted === "undefined"
+													? absent
+													: wanted === "number"
+														? module.i32.eqz(
+																module.i32.or(
+																	module.i32.or(
+																		boxedIs(get(), BOXED_STRING),
+																		boxedIs(get(), BOXED_POINTER)
+																	),
+																	absent
+																)
+															)
+														: module.i32.const(0);
+									const same = module.block(
+										null,
+										[
+											module.local.set(boxLocal, valueAs(argument, type)),
+											tagged
+										],
+										binaryen.i32
+									);
+									return {
+										expression:
+											operator === "===" ? same : module.i32.eqz(same),
+										type: "bool"
+									};
+								}
 								const base = optionalBase(type);
 								const named = (/** @type {string} */ held) =>
 									held === "string" || isText(held)
@@ -5030,6 +5178,49 @@ const compile = async (
 														binaryen.i32
 													);
 								}
+								return {
+									expression: operator === "===" ? same : module.i32.eqz(same),
+									type: "bool"
+								};
+							}
+							// `value === word` of a boxed value: a string it holds, equal; a
+							// number, the same double.
+							for (const [box, held] of [
+								[left, right],
+								[right, left]
+							]) {
+								const boxType = typeAt(box);
+								if (
+									(operator !== "===" && operator !== "!==") ||
+									boxedOf(unwrapped(boxType) || boxType) === null ||
+									boxedOf(unwrapped(typeAt(held)) || typeAt(held)) !== null
+								) {
+									continue;
+								}
+								const boxLocal = addLocal(binaryen.f64);
+								const get = () => module.local.get(boxLocal, binaryen.f64);
+								const heldType = typeAt(held);
+								const same =
+									heldType === "string"
+										? module.block(
+												null,
+												[
+													module.local.set(boxLocal, valueAs(box, boxType)),
+													module.if(
+														boxedIs(get(), BOXED_STRING),
+														stringCall("stringEquals", [
+															module.i32.wrap(module.i64.reinterpret(get())),
+															valueAs(held, "string")
+														]),
+														module.i32.const(0)
+													)
+												],
+												binaryen.i32
+											)
+										: module.f64.eq(
+												valueAs(box, boxType),
+												valueAs(held, "f64")
+											);
 								return {
 									expression: operator === "===" ? same : module.i32.eqz(same),
 									type: "bool"
@@ -5309,6 +5500,15 @@ const compile = async (
 				 * @returns {ExpressionRef} its code, converted to that type
 				 */
 				const valueAs = (node, type) => {
+					// A record written in place goes in a boxed value as its pointer.
+					const boxed = boxedOf(unwrapped(type) || type);
+					if (
+						boxed !== null &&
+						boxed.pointer !== null &&
+						site.type(liveOf(node)) === NodeType.ObjectExpression
+					) {
+						return boxPointer(ownedValue(node, boxed.pointer), BOXED_POINTER);
+					}
 					const kept = keptLiteralOf(node, type);
 					if (kept !== null) {
 						return isBoolLiteral(type)
@@ -6819,6 +7019,46 @@ const compile = async (
 										node
 									)
 						);
+					}
+					// A boxed field: a string written is held once more, a record moves in,
+					// and the old value is let go.
+					if (
+						site.type(left) === NodeType.MemberExpression &&
+						operator === "=" &&
+						boxedOf(unwrapped(typeAt(left)) || typeAt(left)) !== null
+					) {
+						checkWritable(left);
+						const type = typeAt(left);
+						const { address } = placeOf(left);
+						const where = addLocal(binaryen.i32);
+						const next = addLocal(binaryen.f64);
+						const get = () => module.local.get(next, binaryen.f64);
+						return {
+							expression: module.block(null, [
+								module.local.set(where, address),
+								module.local.set(next, valueAs(right, type)),
+								module.if(
+									boxedIs(get(), BOXED_STRING),
+									stringCall("stringRetain", [
+										module.i32.wrap(module.i64.reinterpret(get()))
+									])
+								),
+								module.call(
+									boxedGlue(type),
+									[
+										module.f64.load(0, 8, module.local.get(where, binaryen.i32))
+									],
+									binaryen.none
+								),
+								module.f64.store(
+									0,
+									8,
+									module.local.get(where, binaryen.i32),
+									get()
+								)
+							]),
+							type: "void"
+						};
 					}
 					if (
 						site.type(left) === NodeType.MemberExpression &&
