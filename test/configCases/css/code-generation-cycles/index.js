@@ -31,21 +31,8 @@ const declarationOf = (css, className) => {
 };
 
 it("should generate modules that read a cycle after the cycle", () => {
-	const { order } = JSON.parse(read("code-generation.json"));
-	/**
-	 * @param {string} dependency file generated first
-	 * @param {string} consumer file generated after it, when it is generated
-	 * @returns {void}
-	 */
-	const expectBefore = (dependency, consumer) => {
-		if (!order.includes(consumer)) return;
-		expect(order.indexOf(dependency)).toBeGreaterThanOrEqual(0);
-		expect(order.indexOf(dependency)).toBeLessThan(order.indexOf(consumer));
-	};
-	expectBefore("left.module.css", "bridge.module.css");
-	expectBefore("bridge.module.css", "consumer.module.css");
-	expectBefore("right.module.css", "other.module.css");
-	expectBefore("self.module.css", "self-consumer.module.css");
+	const { outOfOrder } = JSON.parse(read("code-generation.json"));
+	expect(outOfOrder).toEqual([]);
 
 	const css = read(`bundle${__STATS_I__}.css`);
 	expect(declarationOf(css, "bridge-consumer")).toBe("width: 1px");

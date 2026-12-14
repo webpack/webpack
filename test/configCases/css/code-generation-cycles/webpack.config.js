@@ -7,9 +7,17 @@ const webpack = require("../../../../");
 
 const RING_SIZE = 200;
 
+// Each dependency must be generated before the consumer that reads it.
+const GENERATED_BEFORE = [
+	["left.module.css", "bridge.module.css"],
+	["bridge.module.css", "consumer.module.css"],
+	["right.module.css", "other.module.css"],
+	["self.module.css", "self-consumer.module.css"]
+];
+
 /**
- * Emits the order modules were generated in and how often code generation
- * asked the module graph for a module.
+ * Emits the dependencies generated after a consumer that reads them, and how
+ * often code generation asked the module graph for a module.
  * @param {Compiler} compiler compiler
  * @returns {void}
  */
@@ -37,9 +45,18 @@ const recordCodeGeneration = (compiler) => {
 			moduleGraph.getModule = getModule;
 		});
 		compilation.hooks.processAssets.tap("RecordCodeGeneration", () => {
+			// the full order follows resolution timing, so only the pairs are emitted
+			const outOfOrder = GENERATED_BEFORE.filter(
+				([dependency, consumer]) =>
+					order.includes(consumer) &&
+					!(
+						order.includes(dependency) &&
+						order.indexOf(dependency) < order.indexOf(consumer)
+					)
+			).map(([dependency, consumer]) => `${dependency} < ${consumer}`);
 			compilation.emitAsset(
 				"code-generation.json",
-				new webpack.sources.RawSource(JSON.stringify({ calls, order }))
+				new webpack.sources.RawSource(JSON.stringify({ calls, outOfOrder }))
 			);
 		});
 	});
