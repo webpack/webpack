@@ -26,6 +26,7 @@ module.exports = {
 	},
 	optimization: {
 		chunkIds: "named",
+		runtimeChunk: "single",
 		splitChunks: {
 			cacheGroups: {
 				shared: {

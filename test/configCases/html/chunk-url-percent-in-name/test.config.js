@@ -2,6 +2,6 @@
 
 module.exports = {
 	findBundle() {
-		return ["main%50.js", "client%50.js"];
+		return ["runtime%50.js", "main%50.js", "client%50.js"];
 	}
 };
