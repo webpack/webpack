@@ -42110,6 +42110,11 @@ declare namespace exports {
 		usingPublicPathOverride?: boolean;
 
 		/**
+		 * module code reads `__webpack_require__` itself, so it may call any of its helpers, using in APIPlugin
+		 */
+		usingWebpackRequire?: boolean;
+
+		/**
 		 * names of locally declared functions known to be free of side effects
 		 */
 		pureFunctions?: Set<string>;
