@@ -10,8 +10,27 @@
  * @typedef {object} CollectOptions
  * @property {i32[]=} found where each `!` goes
  * @property {string[]=} words where each word goes
+ * @property {Mark[]=} marks where each `!` goes, as a mark the program makes
  * @property {((count: i32) => void)=} report told how many were found
  */
+
+class Mark {
+	/**
+	 * @param {i32} at where it is
+	 * @param {string} source the text it is in
+	 */
+	constructor(at, source) {
+		this.at = at;
+		this._source = source;
+	}
+
+	/**
+	 * @returns {string} the text from it on, two characters at most
+	 */
+	get near() {
+		return this._source.slice(this.at, this.at + 2);
+	}
+}
 
 /**
  * @typedef {object} Kept
@@ -31,6 +50,8 @@ const collect = (text, options = {}) => {
 	/** @borrowMut */
 	const words = options.words;
 	/** @borrowMut */
+	const marks = options.marks;
+	/** @borrowMut */
 	const found = KEPT.found;
 	if (found === undefined) return -1;
 	const before = found.length;
@@ -41,6 +62,7 @@ const collect = (text, options = {}) => {
 			start = i + 1;
 		} else if (text.charCodeAt(i) === 33) {
 			found.push(i);
+			if (marks !== undefined) marks.push(new Mark(i, text));
 		}
 	}
 	// A text with `?` takes back what it pushed, as a parse that fails does.
