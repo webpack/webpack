@@ -68,14 +68,14 @@ var a=1;function f(a){return a}
 
 ```
 var a=1;
-/*! keep */function f(a){return a}
+/*! keep */function f(n){return n}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
 
 ```
 var a=1;
-/*! keep */function f(a){return a}
+/*! keep */function f(n){return n}
 ```
 
 ## prints {"mode":"copy"}: code

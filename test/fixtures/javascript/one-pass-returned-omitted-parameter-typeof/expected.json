@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "idempotence",
-		"contains": "rename-only",
+		"contains": "rename-only:",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+		"why": "Known rename-only difference: character frequencies are ranked from each source before its one-pass reductions. Reparsing the printed code changes that ranking and binding names while leaving the remaining syntax unchanged."
 	}
 ]

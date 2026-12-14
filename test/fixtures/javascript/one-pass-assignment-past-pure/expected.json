@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n=o,console.log(n),n}));",
+		"contains": ";a(),console.log([3,4].map(function(o){var n=1;return n=o,console.log(",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known second-pass reduction: reanalysis combines the exposed local assignment and console.log read as console.log(n=o); the earlier repeated call also changes separator grouping."
 	}
 ]

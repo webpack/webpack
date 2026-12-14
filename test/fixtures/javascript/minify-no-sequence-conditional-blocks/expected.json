@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "missingConstructor",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: late class-effect extraction exposes an expression-only conditional on the next pass"
+	}
+]

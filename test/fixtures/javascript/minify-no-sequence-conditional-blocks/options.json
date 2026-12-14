@@ -1,0 +1,30 @@
+[
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"compress": {
+			"sequences": false,
+			"pure_conversions": false
+		},
+		"mangle": false,
+		"format": {
+			"braces": true
+		},
+		"behavior": true,
+		"module": true
+	},
+	{
+		"mode": "minify",
+		"ecma": 2020,
+		"compress": {
+			"sequences": false,
+			"pure_conversions": false
+		},
+		"mangle": true,
+		"format": {
+			"braces": true
+		},
+		"behavior": true,
+		"module": true
+	}
+]

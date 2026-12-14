@@ -145,55 +145,55 @@ var o={toString(){return"custom"},valueOf(){return 42},length:3,zLen:4,innerHTML
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{"props":{}}}}}: code
 
 ```
-var o={toString:()=>"custom",valueOf:()=>42,length:3,o:4,innerHTML:5},base={i:1},p={__proto__:base,u:2};console.log(String(o),o+1,o.length,o.o,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.i,p.u,Object.getPrototypeOf(p)===base);
+var o={toString(){return"custom"},valueOf(){return 42},length:3,o:4,innerHTML:5},base={i:1},p={__proto__:base,u:2};console.log(String(o),o+1,o.length,o.o,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.i,p.u,Object.getPrototypeOf(p)===base);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{"props":{}}}}}: code
 
 ```
-var o={toString:()=>"custom",valueOf:()=>42,length:3,o:4,innerHTML:5},base={i:1},p={__proto__:base,u:2};console.log(String(o),o+1,o.length,o.o,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.i,p.u,Object.getPrototypeOf(p)===base);
+var o={toString(){return"custom"},valueOf(){return 42},length:3,o:4,innerHTML:5},base={i:1},p={__proto__:base,u:2};console.log(String(o),o+1,o.length,o.o,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.i,p.u,Object.getPrototypeOf(p)===base);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{"props":{}}}}}: code
 
 ```
-var o={toString:()=>"custom",valueOf:()=>42,length:3,o:4,innerHTML:5},base={i:1},p={__proto__:base,u:2};console.log(String(o),o+1,o.length,o.o,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.i,p.u,Object.getPrototypeOf(p)===base);
+var o={toString(){return"custom"},valueOf(){return 42},length:3,o:4,innerHTML:5},base={i:1},p={__proto__:base,u:2};console.log(String(o),o+1,o.length,o.o,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.i,p.u,Object.getPrototypeOf(p)===base);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{"props":{}}}}}: code
 
 ```
-var o={toString:()=>"custom",valueOf:()=>42,length:3,o:4,innerHTML:5},base={i:1},p={__proto__:base,u:2};console.log(String(o),o+1,o.length,o.o,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.i,p.u,Object.getPrototypeOf(p)===base);
+var o={toString(){return"custom"},valueOf(){return 42},length:3,o:4,innerHTML:5},base={i:1},p={__proto__:base,u:2};console.log(String(o),o+1,o.length,o.o,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.i,p.u,Object.getPrototypeOf(p)===base);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":"^(zAlpha|zLit|zValue)$","cache":{"props":{}}}}}: code
 
 ```
-var o={toString:()=>"custom",valueOf:()=>42,length:3,zLen:4,innerHTML:5},base={zInherited:1},p={__proto__:base,zOwn:2};console.log(String(o),o+1,o.length,o.zLen,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.zInherited,p.zOwn,Object.getPrototypeOf(p)===base);
+var o={toString(){return"custom"},valueOf(){return 42},length:3,zLen:4,innerHTML:5},base={zInherited:1},p={__proto__:base,zOwn:2};console.log(String(o),o+1,o.length,o.zLen,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.zInherited,p.zOwn,Object.getPrototypeOf(p)===base);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":true,"cache":{"props":{}}}}}: code
 
 ```
-var o={toString:()=>"custom",valueOf:()=>42,length:3,_$zLen$_:4,innerHTML:5},base={_$zInherited$_:1},p={__proto__:base,_$zOwn$_:2};console.log(String(o),o+1,o.length,o._$zLen$_,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p._$zInherited$_,p._$zOwn$_,Object.getPrototypeOf(p)===base);
+var o={toString(){return"custom"},valueOf(){return 42},length:3,_$zLen$_:4,innerHTML:5},base={_$zInherited$_:1},p={__proto__:base,_$zOwn$_:2};console.log(String(o),o+1,o.length,o._$zLen$_,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p._$zInherited$_,p._$zOwn$_,Object.getPrototypeOf(p)===base);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":"S","cache":{"props":{}}}}}: code
 
 ```
-var o={toString:()=>"custom",valueOf:()=>42,length:3,_$zLen$S_:4,innerHTML:5},base={_$zInherited$S_:1},p={__proto__:base,_$zOwn$S_:2};console.log(String(o),o+1,o.length,o._$zLen$S_,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p._$zInherited$S_,p._$zOwn$S_,Object.getPrototypeOf(p)===base);
+var o={toString(){return"custom"},valueOf(){return 42},length:3,_$zLen$S_:4,innerHTML:5},base={_$zInherited$S_:1},p={__proto__:base,_$zOwn$S_:2};console.log(String(o),o+1,o.length,o._$zLen$S_,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p._$zInherited$S_,p._$zOwn$S_,Object.getPrototypeOf(p)===base);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{"props":{}}}}}: code
 
 ```
-var o={toString:()=>"custom",valueOf:()=>42,length:3,o:4,innerHTML:5},base={i:1},p={__proto__:base,u:2};console.log(String(o),o+1,o.length,o.o,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.i,p.u,Object.getPrototypeOf(p)===base);
+var o={toString(){return"custom"},valueOf(){return 42},length:3,o:4,innerHTML:5},base={i:1},p={__proto__:base,u:2};console.log(String(o),o+1,o.length,o.o,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.i,p.u,Object.getPrototypeOf(p)===base);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"only_annotated":true,"cache":{"props":{}}}}}: code
 
 ```
-var o={toString:()=>"custom",valueOf:()=>42,length:3,zLen:4,innerHTML:5},base={zInherited:1},p={__proto__:base,zOwn:2};console.log(String(o),o+1,o.length,o.zLen,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.zInherited,p.zOwn,Object.getPrototypeOf(p)===base);
+var o={toString(){return"custom"},valueOf(){return 42},length:3,zLen:4,innerHTML:5},base={zInherited:1},p={__proto__:base,zOwn:2};console.log(String(o),o+1,o.length,o.zLen,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.zInherited,p.zOwn,Object.getPrototypeOf(p)===base);
 ```
 
 ## prints {"mode":"copy"}: code

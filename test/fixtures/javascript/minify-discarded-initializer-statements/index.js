@@ -6,4 +6,11 @@ var unused = function () {
 		console.log(error.name);
 	}
 }();
-console.log("done");
+function folded(value) {
+	var inner = (function () {
+		console.log("first");
+		return console.log("second");
+	})({});
+	return value;
+}
+console.log("done", folded(1), folded(2));

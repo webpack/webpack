@@ -55,7 +55,7 @@ Program[0,73] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-h(),g();
+!function(){var B=class{};B=h();(class extends B{});g()}();
 ```
 
 ## prints {"mode":"copy"}: code

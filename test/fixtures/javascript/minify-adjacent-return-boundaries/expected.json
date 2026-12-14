@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "s.method",
+		"presets": ["default"],
+		"why": "known gap: late identical-branch folding leaves unused parameters and call arguments for the next pass"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known bug: source character frequencies change after compression, so the next pass chooses different mangled names"
+	}
+]

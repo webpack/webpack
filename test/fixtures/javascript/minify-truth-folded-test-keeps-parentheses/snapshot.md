@@ -248,7 +248,7 @@ function guarded(a,b,c){if(a&&(b||c))return`guarded`}function nullish(a,b,c){if(
 ## prints {"mode":"minify","compress":{"passes":2},"ecma":2020,"mangle":true}: code
 
 ```
-function guarded(e,n,c){if(e&&(n||c))return`guarded`}function nullish(e,n,c){if(e&&(n??c))return`nullish`}function compared(e,n,c){if(e&&(n==c||c))return`compared`}function nested(e,n,c){if(e&&(n||c))return`nested`}function operand(e,n,c){return e&&(n||c)?1:2}function negated(e,n,c){return!(!n&&!c)}const values=[0,1,null],results=[];for(let e of values)for(let n of values)for(let c of values)results.push(guarded(e,n,c),nullish(e,n,c),compared(e,n,c),nested(e,n,c),operand(e,n,c),negated(e,n,c));console.log(results.join());
+function guarded(e,n,r){if(e&&(n||r))return`guarded`}function nullish(e,n,r){if(e&&(n??r))return`nullish`}function compared(e,n,r){if(e&&(n==r||r))return`compared`}function nested(e,n,r){if(e&&(n||r))return`nested`}function operand(e,n,r){return e&&(n||r)?1:2}function negated(e,n,r){return!(!n&&!r)}const values=[0,1,null],results=[];for(let e of values)for(let n of values)for(let r of values)results.push(guarded(e,n,r),nullish(e,n,r),compared(e,n,r),nested(e,n,r),operand(e,n,r),negated(e,n,r));console.log(results.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -237,19 +237,19 @@ console.log(kept(1), kept(2), values(Object));
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-"use strict";function f(n){return console.log("f",n),n}function declared(x){return f(1),f(2),x&&f(3),f(4)}function heads(){return f(5),f(6),f(7),8}function classes(){f(9),f(10)}function kept(x){return f(11),f(12),f(13),x}console.log(declared({a:1}),declared(0),heads(),heads(),classes(),classes()),console.log(kept(1),kept(2),function(){return f(14),f(15),16}());
+"use strict";function f(n){return console.log("f",n),n}function declared(x){return f(1),f(2),x&&f(3),f(4)}function heads(){return f(5),f(6),f(7),8}function classes(){f(9),f(10)}function kept(x){return f(11),f(12),f(13),x}console.log(declared({a:1}),declared(0),heads(),heads(),classes(),classes()),console.log(kept(1),kept(2),function(B){return f(14),class extends B{},f(15),16}(Object));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-"use strict";var o={a:1};function f(n){return console.log("f",n),n}function declared(x){return f(1),f(2),x&&f(3),f(4)}function heads(){return f(5),f(6),f(7),8}function classes(){f(9),f(10)}function kept(x){return f(11),f(12),f(13),x}function values(B){return f(14),f(15),16}console.log(declared(o),declared(0),heads(),heads(),classes(),classes()),console.log(kept(1),kept(2),values());
+"use strict";var o={a:1};function f(n){return console.log("f",n),n}function declared(x){return f(1),f(2),x&&f(3),f(4)}function heads(){return f(5),f(6),f(7),8}function classes(){f(9),f(10)}function kept(x){return f(11),f(12),f(13),x}function values(B){return f(14),class extends B{},f(15),16}console.log(declared(o),declared(0),heads(),heads(),classes(),classes()),console.log(kept(1),kept(2),values(Object));
 ```
 
 ## prints {"mode":"minify","compress":{"keep_fnames":true},"mangle":{"keep_fnames":true}}: code
 
 ```
-"use strict";var o={a:1};function f(e){return console.log("f",e),e}function declared(e){return f(1),f(2),e&&f(3),f(4)}function heads(){return f(5),f(6),f(7),8}function classes(){f(9),f(10)}function kept(e){return f(11),f(12),f(13),e}function values(e){return f(14),f(15),16}console.log(declared(o),declared(0),heads(),heads(),classes(),classes()),console.log(kept(1),kept(2),values());
+"use strict";var o={a:1};function f(e){return console.log("f",e),e}function declared(e){return f(1),f(2),e&&f(3),f(4)}function heads(){return f(5),f(6),f(7),8}function classes(){f(9),f(10)}function kept(e){return f(11),f(12),f(13),e}function values(e){return f(14),class extends e{},f(15),16}console.log(declared(o),declared(0),heads(),heads(),classes(),classes()),console.log(kept(1),kept(2),values(Object));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -44,7 +44,7 @@ function f(a,b){if(a)return 1;else if(g(b))return 2;else return 2}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(a,b){return a?1:g(b)?2:2}
+function f(a,b){return a?1:(g(b),2)}
 ```
 
 ## prints {"mode":"copy"}: code

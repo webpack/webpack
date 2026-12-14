@@ -173,13 +173,13 @@ var log=[];var object={valueOf(){log.push("valueOf");return 2},toString(){log.pu
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],object={valueOf:()=>(log.push("valueOf"),2),toString:()=>(log.push("toString"),"text")};function size(value){return value+"px"}function call(read){return read()+"!"}function kept(value,other){return[""+value+other,""+value+1,""+value,""+(value+other)+"c",""+(value?1:2)+"c"]}console.log(size(3),size(object),call(()=>4),kept(1,2),kept(object,1),log);
+var log=[],object={valueOf(){return log.push("valueOf"),2},toString(){log.push("toString");return"text"}};function size(value){return value+"px"}function call(read){return read()+"!"}function kept(value,other){return[""+value+other,""+value+1,""+value,""+(value+other)+"c",""+(value?1:2)+"c"]}console.log(size(3),size(object),call(()=>4),kept(1,2),kept(object,1),log);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[],object={valueOf:()=>(log.push("valueOf"),2),toString:()=>(log.push("toString"),"text")};function size(e){return e+"px"}function call(e){return e()+"!"}function kept(e,t){return[""+e+t,""+e+1,""+e,""+(e+t)+"c",""+(e?1:2)+"c"]}console.log(size(3),size(object),call(()=>4),kept(1,2),kept(object,1),log);
+var log=[],object={valueOf(){return log.push("valueOf"),2},toString(){log.push("toString");return"text"}};function size(e){return e+"px"}function call(e){return e()+"!"}function kept(e,t){return[""+e+t,""+e+1,""+e,""+(e+t)+"c",""+(e?1:2)+"c"]}console.log(size(3),size(object),call(()=>4),kept(1,2),kept(object,1),log);
 ```
 
 ## prints {"mode":"copy"}: code

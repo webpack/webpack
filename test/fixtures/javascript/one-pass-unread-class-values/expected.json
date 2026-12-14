@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "let e=\"FAIL\";e=\"PASS\",console.log(e);class t{}let l=0;(()=>{l++}",
+		"contains": "let e=\"FAIL\";e=\"PASS\",console.log(e);class t{}class l{}class o extends",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known second-pass reduction: extracting the static field initializer exposes an adjacent assignment and console.log read. Reanalysis propagates the PASS string and removes the state binding."
 	}
 ]

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Known rename-only difference: character frequencies are ranked before compression, so changed object-method and statement spellings make remangling choose different names without changing the remaining syntax."
+	}
+]

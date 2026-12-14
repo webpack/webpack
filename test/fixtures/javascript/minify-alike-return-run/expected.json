@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "?r():n()?r():t()?e.length*10:r()}console.log(function(e,c,n){ret",
+		"contains": "!(c()??n()),r()}",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known gap: factoring the shared return emits an unread negation of a nullish test as a logical operand; a second compressing pass drops that negation"
 	}
 ]

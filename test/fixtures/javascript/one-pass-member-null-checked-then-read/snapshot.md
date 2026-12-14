@@ -207,7 +207,7 @@ function length(options){return options.items?.length}function called(options){r
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020}: code
 
 ```
-function length(t){return t.items?.length}function called(t){return t.handler?.(2)}function method(t){return t.target?.name()}var counter={count:0,get next(){return{value:++this.count}}};function getter(){return counter.next!=null?counter.next.value:void 0}console.log(length({items:[1,2]}),length({items:null}),called({handler:t=>t*2}),called({}),method({target:{label:`t`,name(){return this.label}}}),getter());
+function length(e){return e.items?.length}function called(e){return e.handler?.(2)}function method(e){return e.target?.name()}var counter={count:0,get next(){return{value:++this.count}}};function getter(){return counter.next!=null?counter.next.value:void 0}console.log(length({items:[1,2]}),length({items:null}),called({handler:e=>e*2}),called({}),method({target:{label:`t`,name(){return this.label}}}),getter());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

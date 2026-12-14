@@ -49,7 +49,7 @@ f(()=>{a();if(t)return 1;return 2;var z});
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-f(()=>{a();return t?1:2});
+f(()=>(a(),t?1:2));
 ```
 
 ## prints {"mode":"copy"}: code

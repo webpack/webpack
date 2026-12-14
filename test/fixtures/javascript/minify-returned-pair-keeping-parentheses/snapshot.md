@@ -236,13 +236,13 @@ var steps=0;function again(){return steps++<2}function declared(obj){for(var x=f
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var steps=0;function again(){return steps++<2}function declared(obj){for(var x=("p"in obj?1:2);again();)x++;return x}function assigned(obj){for(var x=("p"in obj?1:2);again();)x++;return x}function joined(a,b){return a||(b?2:3)}var used=0;function use(){used++}function tested(target,fallback){return(target.key?target.value:fallback)&&use(),used}console.log(declared({p:1}),assigned({}),joined(1,0),joined(0,1),tested({key:1,value:1},0),tested({},0));
+var steps=0;function again(){return steps++<2}function declared(obj){for(var x=("p"in obj?1:2);again();)x++;return x}function assigned(obj){for(var x=("p"in obj?1:2);again();)x++;return x}function joined(a,b){return a?a:b?2:3}var used=0;function use(){used++}function tested(target,fallback){if(target.key?target.value:fallback)use();return used}console.log(declared({p:1}),assigned({}),joined(1,0),joined(0,1),tested({key:1,value:1},0),tested({},0));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var steps=0;function again(){return steps++<2}function declared(obj){for(var x=(`p`in obj?1:2);again();)x++;return x}function assigned(obj){for(var x=(`p`in obj?1:2);again();)x++;return x}function joined(a,b){return a||(b?2:3)}var used=0;function use(){used++}function tested(target,fallback){return(target.key?target.value:fallback)&&use(),used}console.log(declared({p:1}),assigned({}),joined(1,0),joined(0,1),tested({key:1,value:1},0),tested({},0));
+var steps=0;function again(){return steps++<2}function declared(obj){for(var x=(`p`in obj?1:2);again();)x++;return x}function assigned(obj){for(var x=(`p`in obj?1:2);again();)x++;return x}function joined(a,b){return a?a:b?2:3}var used=0;function use(){used++}function tested(target,fallback){if(target.key?target.value:fallback)use();return used}console.log(declared({p:1}),assigned({}),joined(1,0),joined(0,1),tested({key:1,value:1},0),tested({},0));
 ```
 
 ## prints {"mode":"copy"}: code

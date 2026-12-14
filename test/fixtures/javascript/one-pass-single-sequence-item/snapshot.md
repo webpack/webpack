@@ -166,7 +166,7 @@ var calls=0;function count(){calls++;return calls}function run(){var unset;retur
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var calls=0;function count(){return calls++,calls}function run(){return count()}function fail(){throw Error("thrown "+count())}console.log(run(),run());try{fail()}catch(error){console.log(error.message,!0)}function pick(flag,other){return flag?1:other+2}function call(flag,other){return flag?count():other+2}console.log(pick(1,0),pick(0,0),call(1,0),call(0,0));
+var calls=0;function count(){return calls++,calls}function run(){return count()}function fail(){throw Error("thrown "+count())}console.log(run(),run());try{fail()}catch(error){console.log(error.message,!0)}function call(flag,other){return flag?count():other+2}console.log(1,2,call(1,0),call(0,0));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

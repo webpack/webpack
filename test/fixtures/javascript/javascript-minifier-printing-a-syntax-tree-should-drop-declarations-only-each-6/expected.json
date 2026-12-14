@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "extends(null){}g()}",
+		"presets": [
+			"default"
+		],
+		"why": "Known second-pass reduction: the original logical heritage prints as null only after the default constructor-validity check has retained the class. Reanalysis sees a literal null base and removes the unused class."
+	}
+]

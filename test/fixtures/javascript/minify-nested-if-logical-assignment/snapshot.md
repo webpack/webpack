@@ -154,7 +154,7 @@ var value=2;function run(){if(value=0){if({})return 0}else console.log(`else`)}r
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":true,"toplevel":true,"ecma":2024}: code
 
 ```
-var n=2;!function(){if(n=0){if({})return}else console.log(`else`)}(),console.log(n);function e(e){try{throw e}catch(e){if(e)console.log(`caught`,e);else if(n=0)return 0}}e(1),e(0);function u(n){n||=3;return n}console.log(u(0),u(2));
+var o=2;!function(){if(o=0){if({})return}else console.log(`else`)}(),console.log(o);function e(e){try{throw e}catch(e){if(e)console.log(`caught`,e);else if(o=0)return 0}}e(1),e(0);function n(o){o||=3;return o}console.log(n(0),n(2));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true,"ecma":2026,"format":{"semicolons":false}}: code
@@ -162,10 +162,10 @@ var n=2;!function(){if(n=0){if({})return}else console.log(`else`)}(),console.log
 ```
 var value=2
 function run(){if(value=0){if({})return 0}else console.log("else")}run(),console.log(value)
-function caught(n){try{throw n}catch(n){if(n)console.log("caught",n)
+function caught(e){try{throw e}catch(e){if(e)console.log("caught",e)
 else if(value=0)return 0}}caught(1),caught(0)
-function assigned(n){n||=3
-return n}console.log(assigned(0),assigned(2))
+function assigned(e){e||=3
+return e}console.log(assigned(0),assigned(2))
 
 ```
 

@@ -40,7 +40,7 @@ Program[0,38] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(class{static{f()}});
+(class{static{class D extends(f()){}}});
 ```
 
 ## prints {"mode":"copy"}: code

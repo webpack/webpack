@@ -5,6 +5,6 @@
 		"presets": [
 			"default"
 		],
-		"why": "known bug: name ranking counts source characters before compression, so remangling can choose other names without changing behavior"
+		"why": "Known rename-only difference: the remaining source and fixed spellings change character frequencies after compression, so reparsing chooses other binding names without changing the program."
 	}
 ]

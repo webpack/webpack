@@ -92,7 +92,7 @@ Program[0,107] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-g(class{a(){return 1}get b(){return 2}static c(){return 3}},{m:()=>4,get n(){return 5}});
+g(class{a(){return 1}get b(){return 2}static c(){return 3}},{m(){return 4},get n(){return 5}});
 ```
 
 ## prints {"mode":"copy"}: code

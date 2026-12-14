@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "let c=\"before\";c=\"after\",console.log(c)",
+		"presets": [
+			"default"
+		],
+		"why": "known gap: inlining mutate exposes one immediate assignment to the mutable let; a second pass forwards its final value to console.log and removes the binding"
+	}
+]

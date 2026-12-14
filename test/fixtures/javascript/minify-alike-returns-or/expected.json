@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n?s():(t.push(\"tail\"),s())}var u={};e(u),e(u),console.log(l(1,0)",
+		"contains": "n?s():(t.push(\"tail\"),s())}var u={};e(u);e(u),console.log(l(1,0),l(0,1",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known second-pass reduction: reparsing the conditional exit chain lets the shared final read() call become one call after a logical-or prefix."
 	}
 ]

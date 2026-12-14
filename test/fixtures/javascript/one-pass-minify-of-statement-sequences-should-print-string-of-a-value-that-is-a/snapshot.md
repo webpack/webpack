@@ -134,7 +134,7 @@ var x=1,o={toString(){return"t"},valueOf(){return"v"}};var a=String(x+"str"),b=[
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var x=1,o={toString:()=>"t",valueOf:()=>"v"},a=x+"str",b=["str"+o,`a${x}`,"q"];console.log(a,b,String(x+"s").length,String(x),String(o+"!",2),"f"+(x+"s"));
+var x=1,o={toString(){return"t"},valueOf(){return"v"}},a=x+"str",b=["str"+o,`a${x}`,"q"];console.log(a,b,String(x+"s").length,String(x),String(o+"!",2),"f"+(x+"s"));
 ```
 
 ## prints {"mode":"copy"}: code
