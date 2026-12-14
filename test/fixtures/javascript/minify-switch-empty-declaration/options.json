@@ -1,0 +1,5 @@
+[
+	{ "mode": "minify", "compress": { "dead_code": false }, "mangle": false, "format": { "comments": "all" }, "behavior": true },
+	{ "mode": "minify", "compress": { "dead_code": false }, "mangle": true, "toplevel": true, "behavior": true },
+	{ "mode": "minify", "compress": { "dead_code": false }, "mangle": true, "format": { "semicolons": false }, "behavior": true }
+]

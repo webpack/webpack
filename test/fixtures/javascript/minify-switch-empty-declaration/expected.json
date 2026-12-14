@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "retained declaration notice",
+		"presets": ["default"],
+		"why": "known bug: folding the switch keeps a block around the declaration notice until another compressing pass unwraps it"
+	}
+]
