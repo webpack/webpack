@@ -568,7 +568,10 @@ const arrayOrFunctionOf = (type) => {
 const boolClassOf = (type) => {
 	const found =
 		type === null ? null : /^bool \| ([A-Za-z_$][\w$]*)$/.exec(type);
-	return found === null ? null : found[1];
+	// `bool | undefined` is a boolean that may be absent, no class
+	return found === null || found[1] === "undefined" || found[1] === "null"
+		? null
+		: found[1];
 };
 
 /**
@@ -2859,9 +2862,11 @@ const checkNumbers = (code, filename, facts) => {
 				BIG_INTEGERS.has(type) ||
 				type === "f32" ||
 				type === "f64");
-		// A string or array the host may leave out is `undefined` there, Rust's `Option<T>`.
+		// A string, boolean or array the host may leave out is `undefined` there,
+		// Rust's `Option<T>`.
 		const held =
 			(type === "string" ||
+				type === "bool" ||
 				(type !== null &&
 					(unionLiteralOf(type) !== null || listElement(type) !== null))) &&
 			optional !== written.trim()

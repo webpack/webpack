@@ -2650,7 +2650,7 @@ describe("ironclad/compiled programs", () => {
 		expect(trapped.sort()).toEqual(["enterNode", "exitNode", "walkRun"]);
 	}, 240000);
 
-	it("matches Node.js on the JavaScript parser compiled whole, comments, regular expressions and error reports left as traps", async () => {
+	it("matches Node.js on the JavaScript parser compiled whole, its comments collected and an invalid pattern and error callbacks left as traps", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const { compare } = require("../../../tooling/ironclad/compare");
 		const filename = path.join(
@@ -2678,12 +2678,36 @@ describe("ironclad/compiled programs", () => {
 			"a = b => b ** 2, c = async (d, ...e) => { for await (const f of e) {} };",
 			// A word read to the end of the input, past the 12 characters the word cache keys hold.
 			"x;[y,z]; abcdefghijklm",
-			"let q"
+			"let q",
+			"0x1fn; 0b11n; 1.5e3; .5; 1_000; 0o7; 1e-7; 123456789012345678901234567890n; 1e21; 2166136261; 0xffffffff",
+			"x = \"a\\nb\" + 'q' + `t${1}`;",
+			// A regular expression literal, which a `/` after an operand never starts.
+			"x = /a[/]b/gimsu; y = a / b / c; f(/(?<n>\\p{L})\\k<n>/v, /x/dy)"
+		];
+		// Each error as Node.js reports it: the message, its line and column.
+		const invalid = [
+			"(",
+			"x = ;",
+			"let let = 1;",
+			'"use strict"; with (a) {}',
+			"for (let x of y, z) {}",
+			"break;",
+			"new.target",
+			'import x from "m"; import x from "m";',
+			"export { y };",
+			'"unterminated',
+			"1x",
+			"#x in y",
+			"class A { m() { this.#x } }",
+			"class A { constructor() {} constructor() {} }",
+			"/a/gg",
+			"/a/uv",
+			"/a"
 		];
 		const mismatches = await compare(
 			filename,
 			/** @type {import("../../../tooling/ironclad/compare").Call[]} */ (
-				programs.map((input) => ["parsed", [input]])
+				[...programs, ...invalid].map((input) => ["parsed", [input]])
 			),
 			{
 				compile: async (code, file) => {
@@ -2691,8 +2715,6 @@ describe("ironclad/compiled programs", () => {
 						stubs: [
 							"Tokenizer.collectComment",
 							"Tokenizer.readRegexp",
-							"WebpackParser._parseRegexpLiteral",
-							"WebpackParser.readRegexp",
 							"reportParseError"
 						]
 					});
@@ -2717,11 +2739,41 @@ describe("ironclad/compiled programs", () => {
 		const live = parser["ironclad.liveBlocks"]();
 		for (const input of programs) parser.parsed(input);
 		expect(parser["ironclad.liveBlocks"]()).toBe(live);
+		// Comments land in the host's array, each written back as a plain object.
+		const commented = [
+			'/*! keep */ import(/* webpackChunkName: "x" */ "y"); // end',
+			"#!/usr/bin/env node\n/* a */ x",
+			"a /* b\n */ c",
+			"a // \u00e9\n/* \ud83d\ude00 */ b\r\n/*\r\n*/"
+		];
+		const javascript = require(filename);
+		for (const input of commented) {
+			/** @type {{ comments: import("../../../lib/javascript/syntax-parser").CollectedComment[] }} */
+			const expected = { comments: [] };
+			/** @type {{ comments: import("../../../lib/javascript/syntax-parser").CollectedComment[] }} */
+			const actual = { comments: [] };
+			expect(parser.parsedWith(input, actual)).toBe(
+				javascript.parsedWith(input, expected)
+			);
+			expect(
+				actual.comments.map(({ type, value, start, end }) => ({
+					type,
+					value,
+					start,
+					end
+				}))
+			).toEqual(
+				expected.comments.map(({ type, value, start, end }) => ({
+					type,
+					value,
+					start,
+					end
+				}))
+			);
+		}
 		expect(trapped.sort()).toEqual([
 			"Tokenizer.collectComment",
 			"Tokenizer.readRegexp",
-			"WebpackParser._parseRegexpLiteral",
-			"WebpackParser.readRegexp",
 			"reportParseError"
 		]);
 	}, 240000);
@@ -3170,6 +3222,12 @@ describe("ironclad/compiled programs", () => {
 	it("matches Node.js on a token's value handed on: read as its string, written out, passed while its field changes, moved into a list", async () => {
 		expect(
 			await differences("boxed-handoffs", callsOf("read", [[0], [1], [3], [6]]))
+		).toEqual([]);
+	});
+
+	it("matches Node.js on a string parameter written to, then returned or thrown", async () => {
+		expect(
+			await differences("string-parameters", callsOf("run", [[0], [1], [5]]))
 		).toEqual([]);
 	});
 
@@ -5464,7 +5522,9 @@ describe("ironclad/strings", () => {
 		expect(strings.stringEquals(slice, make("\u2192no"))).toBe(false);
 		expect(strings.stringEquals(slice, narrow)).toBe(false);
 		expect(strings.stringEquals(slice, slice)).toBe(true);
-		expect(() => strings.stringCharCodeAt(slice, 3)).toThrow("unreachable");
+		// At the length it reads 0, as a `NaN` compared to a code; past it, a trap.
+		expect(strings.stringCharCodeAt(slice, 3)).toBe(0);
+		expect(() => strings.stringCharCodeAt(slice, 4)).toThrow("unreachable");
 		strings.stringRetain(slice);
 		strings.stringRelease(slice);
 		expect(read(slice)).toBe("\u2192ok");

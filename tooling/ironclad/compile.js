@@ -4384,6 +4384,9 @@ const compile = async (
 				 * @returns {boolean} whether a local or parameter has it, hiding any global
 				 */
 				const lookupLocal = (name) => scopes.some((scope) => scope.has(name));
+				// Each `const` holding a `@ironclad null` result: never built, it reads as `null`.
+				/** @type {Set<string>} */
+				const nullLocals = new Set();
 
 				/**
 				 * @param {number} node an expression, perhaps a cast, `(NodeType)`
@@ -9372,6 +9375,15 @@ const compile = async (
 								rangeKey(site, site.field(0, Field.declarations, statement))
 							)
 						) {
+							nullLocals.add(
+								site.name(
+									site.field(
+										0,
+										Field.id,
+										site.field(0, Field.declarations, statement)
+									)
+								)
+							);
 							continue;
 						}
 						const next = i + 1 < count ? site.field(i + 1, field, node) : 0;
@@ -9781,7 +9793,8 @@ const compile = async (
 				const isUndefined = (node) =>
 					(site.type(node) === NodeType.Identifier &&
 						(site.name(node) === "undefined" ||
-							nullConstants.has(site.name(node))) &&
+							nullConstants.has(site.name(node)) ||
+							nullLocals.has(site.name(node))) &&
 						!lookupLocal(site.name(node))) ||
 					(site.type(node) === NodeType.Literal && site.value(node) === null);
 
@@ -15904,7 +15917,12 @@ const compile = async (
 									continue;
 								}
 								// A `@ironclad null` function's result: never built, read only where it decides.
-								if (facts.cfgNull.has(rangeKey(site, declarator))) continue;
+								if (facts.cfgNull.has(rangeKey(site, declarator))) {
+									nullLocals.add(
+										site.name(site.field(0, Field.id, declarator))
+									);
+									continue;
+								}
 								const id = site.field(0, Field.id, declarator);
 								const given = site.field(0, Field.init, declarator);
 								const init = given === 0 ? 0 : liveOf(given);
@@ -16630,6 +16648,31 @@ const compile = async (
 								)
 							);
 						}
+					}
+					// A string parameter the body assigns takes a reference of its own, as a
+					// string local holds one: the caller's is only lent.
+					for (let i = 0; i < site.fieldCount(Field.params, fn); i++) {
+						const parameter = site.field(i, Field.params, fn);
+						if (site.type(parameter) !== NodeType.Identifier) continue;
+						const parameterName = site.name(parameter);
+						const binding = scopes[0].get(parameterName);
+						if (
+							binding === undefined ||
+							binding.owned ||
+							binding.mode !== "value" ||
+							binding.index < 0 ||
+							!isText(binding.type) ||
+							!assignsTo(fn, parameterName)
+						) {
+							continue;
+						}
+						current.code.push(
+							stringCall("stringRetain", [
+								module.local.get(binding.index, binaryen.i32)
+							])
+						);
+						binding.owned = true;
+						ownedLocals.push(binding);
 					}
 					for (const [pattern, hidden] of patternParameters) {
 						lowerPattern(
@@ -17802,6 +17845,10 @@ const instantiate = (compiled) => {
 			return Array.isArray(value)
 				? lendArray(value, /** @type {string} */ (listElement(either.list)))
 				: 0;
+		}
+		// A boolean that may be left out: `undefined` 2.
+		if (type === "bool | undefined") {
+			return typeof value === "boolean" ? (value ? 1 : 0) : ABSENT_BOOL;
 		}
 		// A boolean union's string is 3, `undefined` 2.
 		if (type !== null && isBoolLiteral(type)) {

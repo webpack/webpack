@@ -106,10 +106,13 @@ function unitAt(text, index) {
 /**
  * @param {i32} text a string
  * @param {i32} index a position
- * @returns {i32} the UTF-16 unit there; out of range stops the program
+ * @returns {i32} the UTF-16 unit there, `0` at the length, where a scan
+ * stops; further out of range stops the program
  */
 function stringCharCodeAt(text, index) {
-	if (index >>> 0 >= load32(text + LENGTH) >>> 0) trap();
+	const length = load32(text + LENGTH);
+	if (index === length) return 0;
+	if (index >>> 0 >= length >>> 0) trap();
 	return unitAt(text, index);
 }
 
