@@ -6,7 +6,7 @@ const path = require("path");
 const webpack = require("../..");
 const assertModuleGraph = require("./assertModuleGraph");
 
-/** @import { Compilation, Compiler, Configuration, MultiCompiler, MultiStats, Stats, StatsError } from "../../" */
+/** @import { Compilation, Compiler, Configuration, MultiCompiler, MultiStats, Stats, StatsError, WebpackError } from "../../" */
 /** @typedef {{ name: string, content: Buffer }[]} Assets */
 
 /**
@@ -31,6 +31,35 @@ const captureAssets = (compiler) => {
 		assert(result, "Compilation assets were not captured");
 		return result;
 	};
+};
+
+/**
+ * Describes what the watch build was told changed and what it rebuilt, for a
+ * failure only the watcher's timing explains.
+ * @param {Compiler} compiler watch compiler
+ * @param {Compilation} compilation the compared watch compilation
+ * @returns {string} the files the watcher reported and, per module with an error, whether it was rebuilt
+ */
+const describeWatchBuild = (compiler, compilation) => {
+	/** @type {string[]} */
+	const modules = [];
+	for (const error of compilation.errors) {
+		const { module } = /** @type {WebpackError} */ (error);
+		if (!module) continue;
+		const resource = module.nameForCondition();
+		const timestamp =
+			resource && compiler.fileTimestamps
+				? compiler.fileTimestamps.get(resource)
+				: undefined;
+		modules.push(
+			`${resource}: rebuilt ${compilation.builtModules.has(module)}, watcher timestamp ${JSON.stringify(timestamp)}`
+		);
+	}
+	return [
+		`modified: ${JSON.stringify([...(compiler.modifiedFiles || [])])}`,
+		`removed: ${JSON.stringify([...(compiler.removedFiles || [])])}`,
+		...modules
+	].join("\n");
 };
 
 /**
@@ -191,9 +220,15 @@ const compareWatchCompilation = (
 								);
 								const actualDiagnostics = getDiagnostics(result);
 								const expectedDiagnostics = getDiagnostics(freshStats);
-								expect(actualDiagnostics.errors).toEqual(
-									expectedDiagnostics.errors
-								);
+								try {
+									expect(actualDiagnostics.errors).toEqual(
+										expectedDiagnostics.errors
+									);
+								} catch (error) {
+									/** @type {Error} */ (error).message +=
+										`\n${describeWatchBuild(compilers[index], result.compilation)}`;
+									throw error;
+								}
 								if (!comparison.skipFreshWarnings) {
 									expect(actualDiagnostics.warnings).toEqual(
 										expectedDiagnostics.warnings
