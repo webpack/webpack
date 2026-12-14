@@ -7,7 +7,6 @@ function kept(source) {
 	const { g, ...rest } = source;
 	const { [console.log("key")]: h, i } = source;
 	const { j: { k } } = source;
-	const { caller } = Function;
 	return rest;
 }
 function nullish() {
@@ -20,3 +19,15 @@ function nullish() {
 }
 console.log(unread({}), kept({ g: 1, m: 2, j: {} }));
 nullish();
+function readsCaller() {
+	const { caller } = Function;
+}
+function poisoned() {
+	try {
+		readsCaller();
+		console.log("no error");
+	} catch (error) {
+		console.log(error.name);
+	}
+}
+poisoned();

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "{c:n,e:c=console.log(\"default\"),f:r}={}",
+		"contains": "{c:r,e:n=console.log(\"default\"),f:c}={}",
 		"presets": [
 			"default"
 		],
@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "c:n,e:c=console.log(\"default\"),f:r}={};return\"b\"}(),function(o){let{g:",
+		"contains": "c:r,e:n=console.log(\"default\"),f:c}={};return\"b\"}(),function(o){let{g:",
 		"presets": [
 			"default"
 		],
