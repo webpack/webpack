@@ -9484,6 +9484,18 @@ declare interface DotenvPluginOptions {
 	 */
 	template?: string[];
 }
+type DraftOptions = Omit<
+	ResolvedOptionsSyntaxParser,
+	| "ecmaVersion"
+	| "allowReserved"
+	| "allowAwaitOutsideFunction"
+	| "allowSuperOutsideMethod"
+> & {
+	ecmaVersion: null | number | "latest";
+	allowReserved: null | boolean | "never";
+	allowAwaitOutsideFunction: null | boolean;
+	allowSuperOutsideMethod: null | boolean;
+};
 
 /**
  * `mangle` options, as `minify` defaults them.
@@ -20932,7 +20944,7 @@ type JavascriptParserState = exports.KnownParserState & {
 	exports.KnownJavascriptParserState;
 type JavascriptParserTag<T = TagData> = symbol & { readonly __tagData?: T };
 type JavascriptProcessOptions = JavascriptReadOptions &
-	Omit<MinifyOptions, "format" | "output" | "sourceMap" | "sourceType">;
+	Omit<MinifyOptions, "sourceType" | "format" | "output" | "sourceMap">;
 
 /**
  * what the JavaScript `SourceProcessor` reads its source as, and prints it with
@@ -21818,6 +21830,32 @@ declare abstract class JavascriptTokenizer {
 	 */
 	raiseRecoverable(pos: number, message: string): void;
 	curPosition(): undefined | Position;
+
+	/**
+	 * Hands a comment to `options.onComment`: pushed onto its array, or passed
+	 * to its callback, as Rust matches an `enum`.
+	 */
+	reportComment(
+		block: boolean,
+		text: string,
+		start: number,
+		end: number,
+		startLoc?: null | Position,
+		endLoc?: null | Position
+	): void;
+
+	/**
+	 * Pushes a comment onto `options.onComment`'s array, as acorn's callback for
+	 * an array does.
+	 */
+	collectComment(
+		block: boolean,
+		text: string,
+		start: number,
+		end: number,
+		startLoc?: null | Position,
+		endLoc?: null | Position
+	): void;
 	skipLineComment(startSkip: number): void;
 	curContext(): TokContextLike;
 
@@ -30202,7 +30240,7 @@ declare interface OptionsSyntaxParser {
 	/**
 	 * where tokens are reported
 	 */
-	onToken?: ((token: Token) => void) | Token[];
+	onToken?: Token[] | ((token: Token) => void);
 
 	/**
 	 * the parser itself at each token, for a reader that copies what it needs rather than taking a token of its own
@@ -34291,7 +34329,7 @@ declare interface ResolvedOptionsSyntaxParser {
 	/**
 	 * where tokens are reported
 	 */
-	onToken: null | ((token: Token) => void);
+	onToken: null | ((token: Token) => void) | Token[];
 
 	/**
 	 * the parser itself at each token
@@ -34310,7 +34348,8 @@ declare interface ResolvedOptionsSyntaxParser {
 				end: number,
 				startLoc?: null | Position,
 				endLoc?: null | Position
-		  ) => void);
+		  ) => void)
+		| CollectedComment[];
 
 	/**
 	 * whether nodes carry `range`
@@ -44320,27 +44359,7 @@ declare namespace exports {
 					source: string,
 					options?: { typescript?: boolean }
 				) => Map<string, boolean>;
-				export namespace defaultOptions {
-					export let ecmaVersion: null;
-					export let sourceType: string;
-					export let strict: boolean;
-					export let onInsertedSemicolon: null;
-					export let onTrailingComma: null;
-					export let allowReserved: null;
-					export let allowReturnOutsideFunction: boolean;
-					export let allowImportExportEverywhere: boolean;
-					export let allowAwaitOutsideFunction: null;
-					export let allowSuperOutsideMethod: null;
-					export let allowHashBang: boolean;
-					export let checkPrivateFields: boolean;
-					export let locations: boolean;
-					export let onToken: null;
-					export let onTokenRead: null;
-					export let onComment: null;
-					export let ranges: boolean;
-					export let sourceFile: null;
-					export let preserveParens: boolean;
-				}
+				export let defaultOptions: DraftOptions;
 				export let fromEstreeObject: (
 					program: Program,
 					input: string

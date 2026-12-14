@@ -234,13 +234,14 @@ const templatesOf = (name, filename) => {
 /**
  * @param {string} name a type name, perhaps imported
  * @param {string} filename the file it is written in
- * @returns {string | null} the class its values compile as, when the `@typedef` declaring it is tagged `@ironclad C`
+ * @returns {{ className: string, filename: string } | null} the class its values compile as, when the `@typedef` declaring it is tagged `@ironclad C`, and the file declaring the typedef
  */
 const compiledAs = (name, filename) => {
 	const types = fileTypes(filename);
 	if (types === null) return null;
 	const own = types.compiled.get(name);
-	if (own !== undefined || types.aliases.has(name)) return own || null;
+	if (own !== undefined) return { className: own, filename };
+	if (types.aliases.has(name)) return null;
 	const imported = types.imports.get(name);
 	if (imported === undefined) return null;
 	const target = resolveRequest(filename, imported.request);

@@ -3032,6 +3032,20 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on options filled in as the parser does: family forms, a loop copying given fields, a kept callback and `super`", async () => {
+		expect(
+			await differences("parser-options", [
+				...callsOf("settled", [
+					[0, false, ""],
+					[1, true, "a.js"],
+					[3, false, ""],
+					[2020, true, "x"]
+				]),
+				...callsOf("counted", [[0], [1], [4]])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on an option that is a callback or an array, one 64-bit value told apart by `Array.isArray`", async () => {
 		const fs = require("fs");
 		const {
