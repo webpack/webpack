@@ -15,10 +15,11 @@ the compiler does not handle yet (a class, `for…of`, a closure) is not a rule:
 | `typed-parameter` | Every function parameter has a `@param` type                                          | `fn f(a: i32)` needs the type   |
 | `typed-return`    | A function returning a value has a `@returns` type; one returning none returns `void` | `-> i32`, or `()` left implicit |
 
-Number types come from `numbers.d.ts`; a plain `number` is an `f64`. A file
-outside `tooling/` may declare one itself, holding what `numbers.d.ts` gives it:
-`/** @typedef {number} i32 */` is `i32` to the checker and `number` to
-TypeScript, so `types.d.ts` does not change. A local variable may leave its type
+Number types come from `numbers.d.ts`; a plain `number` is an `f64`. The
+repository's `declarations.d.ts` declares each one globally for TypeScript, so
+`lib/` writes `@param {i32} pos` with no import: `i32` to the checker and
+`number` to TypeScript, so `types.d.ts` does not change. A file may also declare
+one itself, `/** @typedef {number} i32 */`. A local variable may leave its type
 out: it takes its initializer's, as `let` does in Rust. A union of string
 literals is a `string` until such unions are enums. A union of number literals,
 `0 | 1`, and `typeof LIMIT` are `number`, as TypeScript reads them where a
