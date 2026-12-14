@@ -101,7 +101,13 @@ for (const loader of LOADERS) {
 					// Windows forbids `:` in a file name
 					COLON: JSON.stringify(process.platform !== "win32"),
 					CSS: JSON.stringify(Boolean(loader.css)),
-					WORKER: JSON.stringify(Boolean(loader.worker) && supportsWorker())
+					// Bun imports a module worker's relative specifier as a path, so it
+					// reads `%25` and `?v=` literally instead of as a URL's
+					WORKER: JSON.stringify(
+						Boolean(loader.worker) &&
+							supportsWorker() &&
+							!(loader.module && process.versions.bun)
+					)
 				})
 			]
 		});
