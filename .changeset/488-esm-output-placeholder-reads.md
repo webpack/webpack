@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Read emitted code for ESM output placeholders only when a build wrote one.
+Read emitted JavaScript and CSS for placeholders only when a build wrote one.
