@@ -2973,6 +2973,42 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on a closure kept in a field past its function, an `@unsafe` field and a fast path never compiled", async () => {
+		const fs = require("fs");
+		const {
+			compile,
+			instantiate
+		} = require("../../../tooling/ironclad/compile");
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/stored-closures.js"
+		);
+		const compiled = instantiate(
+			await compile(fs.readFileSync(file, "utf8"), "stored-closures.js", file)
+		);
+		const javascript = require(file);
+		/**
+		 * @param {Record<string, (...args: unknown[]) => unknown>} program the program
+		 * @returns {unknown[]} what it gave, the starts found and what the callback was told
+		 */
+		const runs = (program) => {
+			/** @type {number[]} */
+			const found = [];
+			/** @type {number[]} */
+			const told = [];
+			return [
+				program.readWords("ab c  de", { found }),
+				program.readWords("x yz", {
+					onRead: (/** @type {{ at: number }} */ reader) => told.push(reader.at)
+				}),
+				program.readWords("q", {}),
+				found,
+				told
+			];
+		};
+		expect(runs(compiled)).toEqual(runs(javascript));
+	});
+
 	it("matches Node.js on an option that is a callback or an array, one 64-bit value told apart by `Array.isArray`", async () => {
 		const fs = require("fs");
 		const {

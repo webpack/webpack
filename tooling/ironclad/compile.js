@@ -1259,6 +1259,18 @@ const withCompiledBodies = (written) => {
 		.process(source, { sourceType: "script" });
 	let out = source;
 	for (const [start, end, value, block] of bodies.sort((a, b) => b[0] - a[0])) {
+		// An expression body is the value itself, its lines kept.
+		if (!block) {
+			const rest = source.slice(start, end).replace(/[^\n]/g, " ");
+			const line = rest.indexOf("\n");
+			if ((line === -1 ? rest.length : line) < value.length + 2) {
+				throw new Error(
+					`\`@ironclad ${value}\` needs a longer body to stand in for`
+				);
+			}
+			out = `${out.slice(0, start)}(${value})${rest.slice(value.length + 2)}${out.slice(end)}`;
+			continue;
+		}
 		// The braces or parentheses stay where they were, the value on the longest line.
 		const inner = block ? `return ${value};` : value;
 		const blank = source.slice(start + 1, end - 1).replace(/[^\n]/g, " ");
@@ -1747,6 +1759,9 @@ const compile = async (
 				programClasses.set(className, fields);
 				classPrefixes.set(className, prefix);
 				if (facts.shared.has(className)) programShared.add(className);
+				for (const raw of facts.rawFields) {
+					if (raw.startsWith(`${className}.`)) rawFields.add(raw);
+				}
 				const parent = facts.parents.get(className);
 				if (parent !== undefined) programParents.set(className, parent);
 			}
@@ -1806,6 +1821,26 @@ const compile = async (
 				owner = programParents.get(owner)
 			) {
 				if (staticFields.has(`${owner}.${field}`)) return true;
+			}
+			return false;
+		};
+
+		// Each field tagged `@unsafe`, `Class.field`: a raw pointer to what another owns.
+		/** @type {Set<string>} */
+		const rawFields = new Set();
+
+		/**
+		 * @param {string} className a class
+		 * @param {string} field one of its fields
+		 * @returns {boolean} whether the field is `@unsafe`, its class's or a base's: a raw pointer
+		 */
+		const isRawField = (className, field) => {
+			for (
+				let owner = /** @type {string | undefined} */ (className);
+				owner !== undefined;
+				owner = programParents.get(owner)
+			) {
+				if (rawFields.has(`${owner}.${field}`)) return true;
 			}
 			return false;
 		};
@@ -2344,6 +2379,14 @@ const compile = async (
 					usesLists = true;
 					// Its instances are copied for JavaScript when written back.
 					shareCopied(eitherMember === null ? member.type : eitherMember.list);
+				}
+				// An instance a host's callback is given is read through a facade.
+				if (kind === "call" && member.parameters !== null) {
+					for (const type of member.parameters) {
+						if (type !== null && programClasses.has(unwrapped(type) || type)) {
+							share(type);
+						}
+					}
 				}
 				hostImports[base] = {
 					kind,
@@ -2997,6 +3040,7 @@ const compile = async (
 				for (const [field, { offset, type }] of fields) {
 					if (!isOwned(type) && !isText(type)) continue;
 					if (isStaticField(className, field)) continue;
+					if (isRawField(className, field)) continue;
 					code.push(
 						releaseValue(
 							/** @type {string} */ (type),
@@ -3730,8 +3774,8 @@ const compile = async (
 								(_, i) => i
 							);
 				const parameterCount = places.length;
-				// The conditions the copy decides, by range.
-				const folded = copy === undefined ? null : copy.folded;
+				// The conditions the copy decides, by range, or a `@ironclad null` result does.
+				const folded = copy === undefined ? facts.cfgFolded : copy.folded;
 				// Each parameter written as a pattern, with its hidden binding's name.
 				/** @type {[number, string][]} */
 				const patternParameters = [];
@@ -3921,6 +3965,11 @@ const compile = async (
 				const parentIndex = shift - 1;
 				let frameIndex = -1;
 				let frameSize = level === 0 ? 0 : 8;
+				// Each frame size a closure's frame copy is made with, set once the frame is laid out.
+				/** @type {ExpressionRef[]} */
+				const frameSizes = [];
+				// The closure a field or module state is being given now, which outlives its function.
+				const escaping = { node: 0 };
 				// A closure's copies of what it captures, written back when it returns.
 				/** @type {Binding[]} */
 				const held = [];
@@ -5194,6 +5243,15 @@ const compile = async (
 					}
 					const hosted = hostFunctionValue(node, type);
 					if (hosted !== null) return hosted;
+					// A closure written in place where it outlives its function: a copy of its frame.
+					if (
+						escaping.node === node &&
+						functionOf(unwrapped(type) || type) !== null &&
+						(site.type(node) === NodeType.ArrowFunctionExpression ||
+							site.type(node) === NodeType.FunctionExpression)
+					) {
+						return lowerFunctionValue(node, type, true);
+					}
 					// A function's name, or a closure's, where a function value goes.
 					if (
 						functionOf(unwrapped(type)) !== null &&
@@ -6319,6 +6377,23 @@ const compile = async (
 					const { address } = placeOf(target);
 					const holder = typeAt(site.field(0, Field.object, target));
 					const field = site.name(site.field(0, Field.property, target));
+					// An `@unsafe` field takes the pointer as it is: nothing moves, nothing is let go.
+					if (isRawField(/** @type {string} */ (unwrapped(holder)), field)) {
+						return {
+							expression: module.i32.store(
+								0,
+								4,
+								address,
+								isUndefined(right)
+									? module.i32.const(0)
+									: site.type(right) === NodeType.MemberExpression &&
+										  isLentPlace(right)
+										? lendValue(right, type, "borrow", [])
+										: valueAs(right, type)
+							),
+							type: "void"
+						};
+					}
 					if (
 						isStaticField(/** @type {string} */ (unwrapped(holder)), field) &&
 						!isShared(type)
@@ -6544,6 +6619,14 @@ const compile = async (
 				const lowerAssignment = (node) => {
 					const left = site.field(0, Field.left, node);
 					const right = site.field(0, Field.right, node);
+					// A closure stored in a field or module state outlives its function.
+					if (
+						site.type(left) === NodeType.MemberExpression ||
+						(site.type(left) === NodeType.Identifier &&
+							!lookupLocal(site.name(left)))
+					) {
+						escaping.node = right;
+					}
 					const operator = /** @type {string} */ (
 						site.textOf(Part.operator, node)
 					);
@@ -8507,6 +8590,15 @@ const compile = async (
 									checkAssigned(site.name(id), node, field, i + 1);
 								}
 							}
+						}
+						// A `@ironclad null` function's result is never built.
+						if (
+							site.type(statement) === NodeType.VariableDeclaration &&
+							facts.cfgNull.has(
+								rangeKey(site, site.field(0, Field.declarations, statement))
+							)
+						) {
+							continue;
 						}
 						const next = i + 1 < count ? site.field(i + 1, field, node) : 0;
 						if (lowerTake(statement, next) || lowerEntry(statement, next)) {
@@ -12927,9 +13019,10 @@ const compile = async (
 				 * place, a top-level function or a function-typed parameter.
 				 * @param {number} node what is passed
 				 * @param {string=} wanted the function type it goes where, perhaps `| undefined`
+				 * @param {boolean=} moved whether it outlives its function, stored in a field or module state
 				 * @returns {ExpressionRef} the function value
 				 */
-				const lowerFunctionValue = (node, wanted) => {
+				const lowerFunctionValue = (node, wanted, moved = false) => {
 					/** @type {LiftedClosure | null} */
 					let lifted = null;
 					if (
@@ -12983,9 +13076,67 @@ const compile = async (
 					}
 					lendsOnly(lifted.signature, node);
 					useReads(lifted, node);
-					return packFunction(
-						tableIndexOf(valueTarget(lifted)),
-						framePointer(lifted.level)
+					if (!moved) {
+						return packFunction(
+							tableIndexOf(valueTarget(lifted)),
+							framePointer(lifted.level)
+						);
+					}
+					// Stored past its function, as Rust's `move` closure: its own copy of the
+					// frame, what it captured copied in; kept for good, no drop of it yet.
+					if (lifted.level !== level) {
+						throw new Refusal(
+							"a closure stored past its function captures only its function's own names yet",
+							site.start(node)
+						);
+					}
+					usesHeap = true;
+					const copy = addLocal(binaryen.i32);
+					const allocated = module.i32.const(0);
+					const copied = module.i32.const(0);
+					frameSizes.push(allocated, copied);
+					const frame = framePointer(lifted.level);
+					// What has a slot is kept in locals until a call: stored before the copy.
+					/** @type {ExpressionRef[]} */
+					const stored = [];
+					for (const scope of scopes) {
+						for (const binding of scope.values()) {
+							if (tree.homes.has(binding)) stored.push(frameStore(binding));
+						}
+					}
+					return module.block(
+						null,
+						[
+							...stored,
+							module.local.set(copy, module.i32.const(0)),
+							module.if(
+								frame,
+								module.block(null, [
+									module.local.set(
+										copy,
+										module.call(
+											`${HEAP_PREFIX}allocate`,
+											[allocated],
+											binaryen.i32
+										)
+									),
+									module.if(
+										module.i32.eqz(module.local.get(copy, binaryen.i32)),
+										module.unreachable()
+									),
+									module.memory.copy(
+										module.local.get(copy, binaryen.i32),
+										framePointer(lifted.level),
+										copied
+									)
+								])
+							),
+							packFunction(
+								tableIndexOf(valueTarget(lifted)),
+								module.local.get(copy, binaryen.i32)
+							)
+						],
+						binaryen.i64
 					);
 				};
 
@@ -14205,6 +14356,8 @@ const compile = async (
 									bindImports(imported, site.start(declarator));
 									continue;
 								}
+								// A `@ironclad null` function's result: never built, read only where it decides.
+								if (facts.cfgNull.has(rangeKey(site, declarator))) continue;
 								const id = site.field(0, Field.id, declarator);
 								const given = site.field(0, Field.init, declarator);
 								const init = given === 0 ? 0 : liveOf(given);
@@ -14305,6 +14458,36 @@ const compile = async (
 									const local = addLocal(binaryen.i32);
 									current.code.push(
 										module.local.set(local, staticValue(init, type))
+									);
+									declare(scopes[scopes.length - 1], site.name(id), {
+										index: local,
+										type,
+										global: null,
+										owned: false,
+										mode: "borrowMut",
+										mutable: true,
+										raw: true,
+										name: site.name(id),
+										start: site.start(id)
+									});
+									continue;
+								}
+								// An `@unsafe` field's pointer is lent as it is, mutably, unchecked.
+								const raw =
+									owned &&
+									field &&
+									site.type(init) === NodeType.MemberExpression &&
+									!site.flag(Flag.computed, init) &&
+									isRawField(
+										/** @type {string} */ (
+											unwrapped(typeAt(site.field(0, Field.object, init)))
+										),
+										site.name(site.field(0, Field.property, init))
+									);
+								if (raw) {
+									const local = addLocal(binaryen.i32);
+									current.code.push(
+										module.local.set(local, lendValue(init, type, "borrow", []))
 									);
 									declare(scopes[scopes.length - 1], site.name(id), {
 										index: local,
@@ -14906,6 +15089,12 @@ const compile = async (
 
 				checkMoves(blocks);
 				// Closures of a top-level function that capture nothing get a null frame, never read.
+				// Binaryen's typings leave out the constant's setter its API has.
+				const constants =
+					/** @type {{ setValueI32: (expression: number, value: number) => void }} */ (
+						Reflect.get(binaryen, "Const")
+					);
+				for (const size of frameSizes) constants.setValueI32(size, frameSize);
 				const framed = frameIndex !== -1 && frameSize > 0;
 				if (framed) {
 					usesHeap = true;
@@ -16222,25 +16411,33 @@ const instantiate = (compiled) => {
 				: kind === "get"
 					? (handle) => toWasm(type, objectOf(handle)[property])
 					: (handle, count, ...args) => {
-							// The callback sees as many arguments as the call passed.
-							const values = args
-								.slice(0, count)
-								.map((arg, i) =>
-									parameters[i] === "string"
-										? read(arg)
-										: fromWasm(/** @type {string} */ (parameters[i]), arg)
-								);
+							// The callback sees as many arguments as the call passed; an
+							// instance through a facade, live while the call runs.
+							const lent = { live: true };
+							const values = args.slice(0, count).map((arg, i) => {
+								const type = /** @type {string} */ (parameters[i]);
+								if (type === "string") return read(arg);
+								const named = optionalBase(type) || type;
+								if (named in compiled.classes) {
+									return arg === 0 ? null : facade(named, arg, lent);
+								}
+								return fromWasm(type, arg);
+							});
 							const object = objectOf(handle);
-							return toWasm(
-								returns,
-								Reflect.apply(
-									/** @type {(...args: unknown[]) => unknown} */ (
-										object[property]
-									),
-									object,
-									values
-								)
-							);
+							try {
+								return toWasm(
+									returns,
+									Reflect.apply(
+										/** @type {(...args: unknown[]) => unknown} */ (
+											object[property]
+										),
+										object,
+										values
+									)
+								);
+							} finally {
+								lent.live = false;
+							}
 						};
 	}
 	// A typed array field, a view over linear memory: each type's constructor.
