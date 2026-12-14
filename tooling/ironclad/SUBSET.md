@@ -217,7 +217,9 @@ A function or an array, `((token: Token) => void) | Token[]` as acorn's
 index no function has: `Array.isArray(x)` or `Array.isArray(a.x)` tells them
 apart and narrows to the array, and a call reads it as its function, whose
 array traps as `undefined` does. A host's value is its array lent, else its
-function.
+function. A function whose parameters past those a call passes may be absent,
+`(text, start, end, startLoc?: Position | null) => void`, fits where fewer
+are passed: a host's is called through a trampoline taking only those.
 
 `Omit<T, "k">`, `Partial<T>` and either `& { … }` read as a record of the
 typedef's fields; one of a type the compiler does not read is left out, and

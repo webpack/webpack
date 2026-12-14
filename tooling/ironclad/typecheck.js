@@ -716,13 +716,37 @@ const fits = (target, value) => {
 		return target === "f64";
 	}
 	if (value.type === target || value.type === optionalBase(target)) return true;
-	// A function taking fewer parameters, the first the same, as JavaScript drops the rest.
+	// A function or an array goes where another goes of the same array and a function it fits.
+	const wantedEither = arrayOrFunctionOf(optionalBase(target) || target);
+	const givenEither =
+		value.type === null
+			? null
+			: arrayOrFunctionOf(optionalBase(value.type) || value.type);
+	if (wantedEither !== null && givenEither !== null) {
+		return (
+			wantedEither.list === givenEither.list &&
+			(wantedEither.fn === givenEither.fn ||
+				fits(wantedEither.fn, {
+					type: givenEither.fn,
+					literal: null,
+					float: false
+				}))
+		);
+	}
+	// A function taking fewer parameters, the first the same, as JavaScript drops the rest;
+	// or more, those past the ones passed able to be absent, as JavaScript leaves them.
 	const wanted = functionType(optionalBase(target) || target);
 	const given = value.type === null ? null : functionType(value.type);
 	if (wanted !== null && given !== null) {
+		const shared = Math.min(given.parameters.length, wanted.parameters.length);
 		return (
-			given.parameters.length < wanted.parameters.length &&
-			given.parameters.every((type, i) => type === wanted.parameters[i]) &&
+			given.parameters.length !== wanted.parameters.length &&
+			given.parameters
+				.slice(0, shared)
+				.every((type, i) => type === wanted.parameters[i]) &&
+			given.parameters
+				.slice(shared)
+				.every((type) => optionalBase(type) !== null) &&
 			given.returns === wanted.returns
 		);
 	}
@@ -1244,9 +1268,20 @@ const functionType = (written) => {
 		parameters:
 			inner === ""
 				? []
-				: typeArguments(inner).map((parameter) =>
-						parameter.replace(/^[A-Za-z_$][\w$]*\??\s*:\s*/, "")
-					),
+				: typeArguments(inner).map((parameter) => {
+						// `note?: T` may be left out: `T | undefined`, as JavaScript passes it;
+						// a number or boolean keeps its type, as a call passing fewer leaves it.
+						const named = /^[A-Za-z_$][\w$]*(\??)\s*:\s*/.exec(parameter);
+						if (named === null) return parameter;
+						const type = parameter.slice(named[0].length);
+						return named[1] === "?" &&
+							!/\|\s*undefined\s*$/.test(type) &&
+							!/^(?:[iuf](?:8|16|32|64)|[iu]size|number|boolean)$/.test(
+								type.trim()
+							)
+							? `(${type}) | undefined`
+							: type;
+					}),
 		returns: rest.slice(2).trim()
 	};
 };

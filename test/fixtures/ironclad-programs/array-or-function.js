@@ -8,10 +8,10 @@
 
 /**
  * @typedef {object} SinkOptions
- * @property {(((word: string) => void) | string[])=} onWord where each word goes
+ * @property {(((word: string, note?: string) => void) | string[])=} onWord where each word goes, a note the reader never passes
  */
 
-/** @mut @type {Partial<SinkOptions>} where words go while a text is read */
+/** @mut @type {Omit<SinkOptions, "onWord"> & { onWord?: ((word: string) => void) | string[] }} where words go while a text is read */
 const SINKS = { onWord: undefined };
 
 /**
