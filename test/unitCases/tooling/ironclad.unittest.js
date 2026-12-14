@@ -3046,6 +3046,24 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on a token's value, a number, string or record NaN-boxed in one double and told apart by `typeof`", async () => {
+		expect(
+			await differences("boxed-values", [
+				...callsOf("carried", [
+					[""],
+					["a"],
+					["1"],
+					["/x/g"],
+					["a 1 /x/g  b 22 /y/ z"]
+				]),
+				...callsOf("kept", [
+					["w", 0],
+					["w", 3]
+				])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on an option that is a callback or an array, one 64-bit value told apart by `Array.isArray`", async () => {
 		const fs = require("fs");
 		const {

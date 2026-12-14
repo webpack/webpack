@@ -215,6 +215,14 @@ warning compiled code has no console to print. A host's array of a class's insta
 lent empty and written back as plain objects: each field but the slots, and
 each getter of a string, number or boolean.
 
+A number, a string and at most one record or class, `string | number | bigint
+| R | null`, is one NaN-boxed double, as an engine holds a JavaScript value:
+a number is itself, a string or record a pointer in a NaN of its own, a
+bigint its digits. `typeof x === "string"`, `"number"` and `"object"` tell
+them apart and narrow `x`; `x === word` compares the string it holds. A
+boxed field holds its string once more and owns its record, letting go of
+the old value when written; `null` and `undefined` are one value there.
+
 `boolean | C` of a class is one pointer whose spare values are `undefined`
 (0), `true` (1) and `false` (2), as Rust packs `Option<Box<T>>`: `instanceof
 C` tests for an instance and narrows to it, `=== true` for the boolean. A
