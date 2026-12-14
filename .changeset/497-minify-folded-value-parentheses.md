@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep parentheses on folded values where JavaScript syntax requires them.
+Keep parentheses on folded values, including values read through an alias.
