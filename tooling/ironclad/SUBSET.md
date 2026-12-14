@@ -221,6 +221,15 @@ function. A function whose parameters past those a call passes may be absent,
 `(text, start, end, startLoc?: Position | null) => void`, fits where fewer
 are passed: a host's is called through a trampoline taking only those.
 
+acorn's forms compile as written: `C & { pos: number }` of a class adds those
+fields to `C`, absent until set, as acorn adds `pos` and `raisedAt` to the
+`SyntaxError` it throws; a cast down a class family, `/** @type {SyntaxError}
+*/ (error)`, reads the value as that class; `typeof x === "number"` is told
+from `x`'s type; `typeof C` is a class passed as a value, which `new` makes a
+`C` of; `Partial<R>` of a record is that record; `Array.isArray(x) ? … : …`
+narrows its first side as `if` does; and `return undefined` in an `@overload`
+copy whose type has no `undefined` is never reached, Rust's `unreachable!()`.
+
 `Omit<T, "k">`, `Partial<T>` and either `& { … }` read as a record of the
 typedef's fields; one of a type the compiler does not read is left out, and
 a literal writes it only `undefined`. A host's object is taken apart,
