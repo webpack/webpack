@@ -51,9 +51,29 @@ it("should include outputPath and empty publicPath in AssetGenerator hash", () =
 				/^[a-f0-9]+-alt\/file\.png$/.test(a.name)
 			)
 		).toBe(true);
+	} else if (__STATS_I__ === 12) {
+		expect(png).toBe("xa.png");
+		expect(
+			__STATS__.children[12].assets.some((a) => a.name === "xa.png")
+		).toBe(true);
+	} else if (__STATS_I__ === 13) {
+		expect(png).toBe("xa.png");
+		expect(
+			__STATS__.children[13].assets.some((a) => a.name === "a.png")
+		).toBe(true);
+	} else if (__STATS_I__ === 14) {
+		expect(png).toBe("x/a/b.png");
+		expect(
+			__STATS__.children[14].assets.some((a) => a.name === "b.png")
+		).toBe(true);
+	} else if (__STATS_I__ === 15) {
+		expect(png).toBe("x/a/b.png");
+		expect(
+			__STATS__.children[15].assets.some((a) => a.name === "a/b.png")
+		).toBe(true);
 	}
 
-	if (__STATS_I__ === 11) {
+	if (__STATS_I__ === 15) {
 		const readHash = (index) =>
 			JSON.parse(
 				fs.readFileSync(
@@ -66,5 +86,7 @@ it("should include outputPath and empty publicPath in AssetGenerator hash", () =
 		expect(readHash(4)).not.toBe(readHash(5));
 		expect(readHash(7)).not.toBe(readHash(8));
 		expect(readHash(10)).not.toBe(readHash(11));
+		expect(readHash(12)).not.toBe(readHash(13));
+		expect(readHash(14)).not.toBe(readHash(15));
 	}
 });

@@ -97,5 +97,9 @@ module.exports = [
 			`${Buffer.from(/** @type {string} */ (contentHash), "hex")
 				.readUInt32BE(0)
 				.toString(16)}-alt`
-	})
+	}),
+	createConfig(12, { publicPath: "", filename: "xa.png" }),
+	createConfig(13, { publicPath: "x", filename: "a.png" }),
+	createConfig(14, { publicPath: "x/a/", filename: "b.png" }),
+	createConfig(15, { publicPath: "x/", filename: "a/b.png" })
 ];
