@@ -309,6 +309,7 @@ const isPropertyName = (site) => {
  * @property {string | null} type its type (`i32`, `f64`, `bool`, …), `null` when not known
  * @property {number | bigint | null} literal its value, when it is a number literal
  * @property {boolean} float whether that literal is written with a fraction or an exponent
+ * @property {string=} text its text, when it is a string literal
  */
 
 /**
@@ -444,19 +445,30 @@ const listElement = (type) =>
 		: null;
 
 /**
+ * @param {string} type a type
+ * @returns {string | null} the string of a number union with one, `f64 | "latest"`, kept apart by its own NaN, else `null`
+ */
+const floatLiteralOf = (type) => {
+	const found = /^f64 \| "([^"\\]*)"$/.exec(type);
+	return found === null ? null : found[1];
+};
+
+/**
  * @param {string | null} type a type
  * @returns {string | null} what it holds when it is `T | undefined` or `T | null`, else `null`
  */
 const optionalBase = (type) =>
 	type === null
 		? null
-		: type.endsWith(" | null | undefined")
-			? withoutParentheses(type.slice(0, -19))
-			: type.endsWith(" | undefined")
-				? withoutParentheses(type.slice(0, -12))
-				: type.endsWith(" | null")
-					? withoutParentheses(type.slice(0, -7))
-					: null;
+		: floatLiteralOf(type) !== null
+			? "f64"
+			: type.endsWith(" | null | undefined")
+				? withoutParentheses(type.slice(0, -19))
+				: type.endsWith(" | undefined")
+					? withoutParentheses(type.slice(0, -12))
+					: type.endsWith(" | null")
+						? withoutParentheses(type.slice(0, -7))
+						: null;
 
 // What `exec` gives, owned: a match's text and its captures.
 const MATCH = "RegExpExecArray";
@@ -633,6 +645,13 @@ const valueType = (written, filename) => {
  */
 const fits = (target, value) => {
 	const { literal } = value;
+	// The string of a number union, `"latest"` of `f64 | "latest"`, is its own NaN.
+	if (value.text !== undefined) {
+		const base = optionalBase(target);
+		const kept =
+			floatLiteralOf(target) || (base === null ? null : floatLiteralOf(base));
+		if (kept !== null) return value.text === kept;
+	}
 	if (literal !== null) {
 		const big = BIG_INTEGERS.get(target);
 		if (big !== undefined) {
@@ -856,7 +875,7 @@ const literalOf = (site, node) => {
 		return { type: "i64", literal: value, float: false };
 	}
 	if (typeof value === "string") {
-		return { type: "string", literal: null, float: false };
+		return { type: "string", literal: null, float: false, text: value };
 	}
 	if (typeof value !== "number") return null;
 	const raw = /** @type {string} */ (site.textOf(Part.raw, node));
@@ -1736,8 +1755,24 @@ const checkNumbers = (code, filename, facts) => {
 		if (trimmed.startsWith("readonly ")) return typeIn(trimmed.slice(9));
 		// `(T)`: the type in parentheses, as `(string | undefined)[]` writes one.
 		if (wrapped(trimmed)) return typeIn(trimmed.slice(1, -1));
-		// `A | B` of names for one type, as the CSS parser's node kinds name a `number`.
 		const members = unionMembers(trimmed);
+		// Numbers and one string, `3 | 5 | "latest"`: an `f64`, the string its own NaN.
+		const strings = members.filter((member) => /^"[^"\\]*"$/.test(member));
+		if (
+			strings.length > 0 &&
+			strings.length < members.length &&
+			new Set(strings).size === 1 &&
+			members.every(
+				(member) =>
+					strings.includes(member) ||
+					/^-?\d+(?:\.\d+)?$/.test(member) ||
+					member === "number" ||
+					DOUBLES.has(String(typeIn(member)))
+			)
+		) {
+			return `f64 | ${strings[0]}`;
+		}
+		// `A | B` of names for one type, as the CSS parser's node kinds name a `number`.
 		if (
 			members.length > 1 &&
 			members.every((member) => member !== "undefined" && member !== "null")
@@ -1903,6 +1938,7 @@ const checkNumbers = (code, filename, facts) => {
 					setElement(base) !== null ||
 					base === "string" ||
 					base === "bool" ||
+					floatLiteralOf(base) !== null ||
 					(NUMBER_TYPES.has(base) && !BIG_INTEGERS.has(base)))
 				? `${base} | ${optional[2]}`
 				: base !== null && functionOf(base) !== null
@@ -1935,6 +1971,20 @@ const checkNumbers = (code, filename, facts) => {
 			return addRecord(
 				parts.map((type, i) => [String(i), /** @type {string} */ (type)])
 			);
+		}
+		// A name for numbers and one string is that union, not the number it would read as.
+		const named =
+			resolving.has(trimmed) || !/^[A-Za-z_$][\w$]*$/.test(trimmed)
+				? null
+				: types.aliasOf(trimmed, filename);
+		if (named !== null && named.type.includes('"')) {
+			resolving.add(trimmed);
+			try {
+				const union = typeIn(named.type);
+				if (union !== null && floatLiteralOf(union) !== null) return union;
+			} finally {
+				resolving.delete(trimmed);
+			}
 		}
 		const value = valueType(written, filename);
 		if (value !== null || resolving.has(trimmed)) return value;
@@ -2050,8 +2100,9 @@ const checkNumbers = (code, filename, facts) => {
 				type === "f64");
 		// A string the host may leave out is `undefined` there, Rust's `Option<String>`.
 		const held =
-			type === "string" && optional !== written.trim()
-				? "string | undefined"
+			(type === "string" || (type !== null && floatLiteralOf(type) !== null)) &&
+			optional !== written.trim()
+				? `${type} | undefined`
 				: type;
 		/** @type {HostMember} */
 		const member =
@@ -3449,6 +3500,8 @@ const checkNumbers = (code, filename, facts) => {
 			if (value.type === null) return;
 			// A value goes where it may be `undefined`, as `Some(value)` does; one
 			// that may be `undefined` goes where it may not as what it holds, as `unwrap`.
+			// The string of a number union goes in as the union's own NaN.
+			if (value.text !== undefined && fits(target, value)) return;
 			const base = optionalBase(target);
 			const held = optionalBase(value.type);
 			if (base !== null && held === null) {
@@ -3508,6 +3561,19 @@ const checkNumbers = (code, filename, facts) => {
 		 */
 		const unify = (written, other, node) => {
 			if (written.type === null || other.type === null) return UNKNOWN;
+			// The string of a number union meets the union: `f64 | "latest"`.
+			for (const [text, union] of [
+				[written, other],
+				[other, written]
+			]) {
+				const base = optionalBase(union.type);
+				const kept =
+					floatLiteralOf(/** @type {string} */ (union.type)) ||
+					(base === null ? null : floatLiteralOf(base));
+				if (text.text !== undefined && kept !== null && text.text === kept) {
+					return of(`f64 | "${kept}"`);
+				}
+			}
 			// A value that may be `undefined` is used as what it holds, as `unwrap` reads it.
 			const left = {
 				...written,
@@ -5616,6 +5682,7 @@ module.exports = {
 	declarationTypes,
 	emptyFacts,
 	exportsOf,
+	floatLiteralOf,
 	foldedTableType,
 	functionOf,
 	importOf,
