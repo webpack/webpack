@@ -44,6 +44,54 @@ const textChildrenValue = (node) => {
 
 describe("Markdown syntax editor", () => {
 	for (const mode of /** @type {const} */ (["beautify", "minify"])) {
+		it.each(["formatted", "literal"])(
+			`keeps autolink label structure for %s edits in ${mode}`,
+			(edit) => {
+				const source = fixture(
+					"markdown",
+					"review-autolink-label-collision"
+				).trimEnd();
+				const body = fixture(
+					"markdown",
+					"review-autolink-label-collision-body"
+				).trimEnd();
+				const { code } = new SourceProcessor()
+					.use({
+						[NodeType.Link]: (path) => {
+							path.setText(parser.Part.url, "/next");
+						},
+						[NodeType.Text]: (path) => {
+							if (
+								edit === "formatted" &&
+								path.within(NodeType.Link) &&
+								path.value() === body
+							)
+								path.replaceWith(body);
+						}
+					})
+					.process(source, { mode });
+				const expected = edit === "formatted" ? "formatted" : "literal";
+				expect(code).toBe(
+					fixture(
+						"markdown",
+						`review-autolink-label-collision-${expected}-expected`
+					).trimEnd()
+				);
+				const link = A.child(0, A.child(0, parseMarkdown(code)));
+				expect(A.type(link)).toBe(NodeType.Link);
+				expect(A.textOf(parser.Part.url, link)).toBe("/next");
+				if (edit === "formatted") {
+					expect(
+						A.children(link).some((node) => A.type(node) === NodeType.Emphasis)
+					).toBe(true);
+				} else {
+					expect(textChildrenValue(link)).toBe(body);
+				}
+			}
+		);
+	}
+
+	for (const mode of /** @type {const} */ (["beautify", "minify"])) {
 		it(`keeps literal autolink labels after destination edits in ${mode}`, () => {
 			const source = fixture(
 				"markdown",
