@@ -1736,6 +1736,20 @@ const compile = async (
 		 */
 		const addProgramClasses = (facts, prefix, file) => {
 			for (const [className, fields] of facts.classes) {
+				// A family, `record#Options`, holds every field any file gives it.
+				const family =
+					className.startsWith("record#") && !/^record#\d+$/.test(className);
+				if (family && programClasses.has(className)) {
+					const declared = /** @type {Map<string, string | null>} */ (
+						programClasses.get(className)
+					);
+					for (const [field, type] of fields) {
+						if (!declared.has(field) || declared.get(field) === null) {
+							declared.set(field, type);
+						}
+					}
+					continue;
+				}
 				if (facts.origins.has(className)) {
 					// Fields an intersection here adds to a class another file declares.
 					const declared = programClasses.get(className);
@@ -4391,6 +4405,19 @@ const compile = async (
 					) {
 						return expression;
 					}
+					// `f64 | "latest"` and a number: one double, the string a NaN of its own.
+					const floatUnion = (/** @type {string} */ type) =>
+						isFloatHeld(type) && type !== "f64" && type !== "f32";
+					if (floatUnion(to) && (from === "f64" || floatUnion(from))) {
+						return expression;
+					}
+					if (
+						floatUnion(to) &&
+						(SMALL_INTEGER_BITS.has(from) || from === "f32")
+					) {
+						return convert(expression, from, "f64", node);
+					}
+					if (floatUnion(from) && to === "f64") return expression;
 					const fromBase = optionalBase(from);
 					const toBase = optionalBase(to);
 					// Used as what it holds, a `T | undefined` stops the program at `undefined`, as `unwrap`.
@@ -4789,6 +4816,10 @@ const compile = async (
 								throw notSupported(node);
 							}
 							const type = hint || typeAt(node);
+							// A number written where `f64 | "latest"` goes: its double.
+							if (isFloatHeld(type) && type !== "f32") {
+								return { expression: module.f64.const(Number(value)), type };
+							}
 							// A number written where it may be `undefined`.
 							const base = optionalBase(type);
 							if (base !== null) {
@@ -4963,7 +4994,8 @@ const compile = async (
 									type: "bool"
 								};
 							}
-							// `log === true` of a `bool | C`: `true` is 1 and `false` 2 there.
+							// `log === true` of a `bool | C`: `true` is 1 and `false` 2 there;
+							// of a `bool | "never"`, 1 and 0, as a boolean.
 							for (const [union, flag] of [
 								[left, right],
 								[right, left]
@@ -4971,14 +5003,17 @@ const compile = async (
 								const unionType = typeAt(union);
 								if (
 									(operator !== "===" && operator !== "!==") ||
-									boolClassOf(unionType) === null ||
+									(boolClassOf(unionType) === null &&
+										!isBoolLiteral(unionType)) ||
 									typeAt(flag) !== "bool"
 								) {
 									continue;
 								}
 								const same = module.i32.eq(
 									valueAs(union, unionType),
-									module.i32.sub(module.i32.const(2), valueAs(flag, "bool"))
+									isBoolLiteral(unionType)
+										? valueAs(flag, "bool")
+										: module.i32.sub(module.i32.const(2), valueAs(flag, "bool"))
 								);
 								return {
 									expression: operator === "===" ? same : module.i32.eqz(same),
@@ -6001,6 +6036,55 @@ const compile = async (
 				 */
 				const lowerMember = (node) => {
 					refuseLeftOut(node);
+					if (testedItems.has(node)) {
+						const element = /** @type {string} */ (
+							listElement(typeAt(site.field(0, Field.object, node)))
+						);
+						usesLists = true;
+						const array = addLocal(binaryen.i32);
+						const index = addLocal(binaryen.i32);
+						const get = (/** @type {number} */ local) =>
+							module.local.get(local, binaryen.i32);
+						return {
+							expression: module.block(
+								null,
+								[
+									module.local.set(
+										array,
+										valueAs(
+											site.field(0, Field.object, node),
+											typeAt(site.field(0, Field.object, node))
+										)
+									),
+									module.local.set(
+										index,
+										valueAs(site.field(0, Field.property, node), "i32")
+									),
+									module.if(
+										module.i32.lt_u(
+											get(index),
+											module.call(
+												`${ARRAYS_PREFIX}arrayLength`,
+												[get(array)],
+												binaryen.i32
+											)
+										),
+										loadAt(
+											element,
+											module.call(
+												`${ARRAYS_PREFIX}arraySlot`,
+												[get(array), get(index)],
+												binaryen.i32
+											)
+										),
+										constant(element, 0)
+									)
+								],
+								wasmType(element, binaryen)
+							),
+							type: element
+						};
+					}
 					if (isStackTraceLimit(site, node)) {
 						return {
 							expression: module.global.get(stackTraceLimit(), binaryen.f64),
@@ -8601,6 +8685,7 @@ const compile = async (
 							continue;
 						}
 						const next = i + 1 < count ? site.field(i + 1, field, node) : 0;
+						markTestedItem(statement, next);
 						if (lowerTake(statement, next) || lowerEntry(statement, next)) {
 							i++;
 							continue;
@@ -8653,6 +8738,46 @@ const compile = async (
 						site.type(right) === NodeType.Identifier &&
 						site.name(right) === site.name(id)
 					);
+				};
+
+				// Each `items[i]` a `const` holds that the next statement tests for
+				// `undefined`: read as Rust's `items.get(i)`, past the end giving none.
+				/** @type {Set<number>} */
+				const testedItems = new Set();
+
+				/**
+				 * Marks `const x = items[i]; if (x === undefined) …`'s item read.
+				 * @param {number} statement a statement
+				 * @param {number} next the one after it, `0` for none
+				 */
+				const markTestedItem = (statement, next) => {
+					if (
+						site.type(statement) !== NodeType.VariableDeclaration ||
+						site.fieldCount(Field.declarations, statement) !== 1 ||
+						next === 0 ||
+						site.type(next) !== NodeType.IfStatement
+					) {
+						return;
+					}
+					const declarator = site.field(0, Field.declarations, statement);
+					const id = site.field(0, Field.id, declarator);
+					const init = site.field(0, Field.init, declarator);
+					const test = site.field(0, Field.test, next);
+					if (
+						init !== 0 &&
+						site.type(id) === NodeType.Identifier &&
+						site.type(init) === NodeType.MemberExpression &&
+						site.flag(Flag.computed, init) &&
+						listElement(typeAt(site.field(0, Field.object, init))) !== null &&
+						site.type(test) === NodeType.BinaryExpression &&
+						site.textOf(Part.operator, test) === "===" &&
+						site.type(site.field(0, Field.left, test)) ===
+							NodeType.Identifier &&
+						site.name(site.field(0, Field.left, test)) === site.name(id) &&
+						isUndefined(site.field(0, Field.right, test))
+					) {
+						testedItems.add(init);
+					}
 				};
 
 				/**
@@ -8764,6 +8889,12 @@ const compile = async (
 					});
 					lowerStatement(insert);
 					flushTemps();
+					// A `@shared` value the insert copied, one holder more: this one lets go.
+					if (isShared(lent.type)) {
+						current.code.push(
+							releaseValue(lent.type, module.local.get(value, binaryen.i32))
+						);
+					}
 					scopes.pop();
 					// Then it is lent from there, as `or_insert` gives `&mut V`.
 					current.code.push(
@@ -8795,11 +8926,19 @@ const compile = async (
 				/**
 				 * `const x = holder.field; holder.field = null;`: Rust's
 				 * `let x = holder.field.take().unwrap();`, the value moved out whole.
+				 * With `= []` in place of `null`, Rust's `mem::take`: a new empty one stays.
 				 * @param {number} statement a statement
 				 * @param {number} next the one after it, `0` for none
 				 * @returns {boolean} whether the two were that, and lowered
 				 */
 				const lowerTake = (statement, next) => {
+					/**
+					 * @param {number} node an expression
+					 * @returns {boolean} whether it is `[]`
+					 */
+					const isEmptyArray = (node) =>
+						site.type(node) === NodeType.ArrayExpression &&
+						site.fieldCount(Field.elements, node) === 0;
 					if (
 						site.type(statement) !== NodeType.VariableDeclaration ||
 						site.fieldCount(Field.declarations, statement) !== 1 ||
@@ -8823,7 +8962,10 @@ const compile = async (
 						site.flag(Flag.computed, init) ||
 						site.type(write) !== NodeType.AssignmentExpression ||
 						site.textOf(Part.operator, write) !== "=" ||
-						!isUndefined(site.field(0, Field.right, write)) ||
+						!(
+							isUndefined(site.field(0, Field.right, write)) ||
+							isEmptyArray(site.field(0, Field.right, write))
+						) ||
 						placeName(init) === null ||
 						placeName(site.field(0, Field.left, write)) !== placeName(init)
 					) {
@@ -8835,12 +8977,17 @@ const compile = async (
 					const local = addLocal(binaryen.i32);
 					const get = (/** @type {number} */ index) =>
 						module.local.get(index, binaryen.i32);
+					const right = site.field(0, Field.right, write);
 					current.code.push(
 						module.local.set(where, address),
 						module.local.set(local, module.i32.load(0, 4, get(where))),
-						// A cast past `null`, as `unwrap`: an absent one stops the program.
-						module.if(module.i32.eqz(get(local)), module.unreachable()),
-						module.i32.store(0, 4, get(where), module.i32.const(0))
+						...(isEmptyArray(right)
+							? [module.i32.store(0, 4, get(where), ownedValue(right, type))]
+							: [
+									// A cast past `null`, as `unwrap`: an absent one stops the program.
+									module.if(module.i32.eqz(get(local)), module.unreachable()),
+									module.i32.store(0, 4, get(where), module.i32.const(0))
+								])
 					);
 					declare(scopes[scopes.length - 1], site.name(id), {
 						index: local,
@@ -10681,10 +10828,18 @@ const compile = async (
 				 * @param {string} type its type
 				 * @returns {ExpressionRef} its address, lent with no loan, as Rust leaves a `static mut` unchecked
 				 */
-				const staticValue = (node, type) =>
-					isStaticCall(node)
-						? lowerCall(node).expression
-						: lendValue(node, type, "borrowMut", []);
+				const staticValue = (node, type) => {
+					if (isStaticCall(node)) return lowerCall(node).expression;
+					let root = node;
+					while (site.type(root) === NodeType.MemberExpression) {
+						root = site.field(0, Field.object, root);
+					}
+					// A field of `&self` is lent back shared, Rust's `&T` from `fn f(&self)`.
+					const shared =
+						site.type(root) === NodeType.ThisExpression &&
+						signature.mutatesThis !== true;
+					return lendValue(node, type, shared ? "borrow" : "borrowMut", []);
+				};
 
 				/**
 				 * @param {number} node one side of `?:`
@@ -11860,8 +12015,12 @@ const compile = async (
 							for (let i = 0; i < count; i++) {
 								const property = site.field(i, Field.properties, node);
 								if (site.type(property) === NodeType.SpreadElement) continue;
+								const key = site.field(0, Field.key, property);
+								// A key written as a number or a string, `5:` or `"5module":`.
 								written.set(
-									site.name(site.field(0, Field.key, property)),
+									site.type(key) === NodeType.Identifier
+										? site.name(key)
+										: String(site.value(key)),
 									site.field(0, Field.value, property)
 								);
 							}
@@ -12218,6 +12377,46 @@ const compile = async (
 								binaryen.i32
 							);
 						}
+					}
+					// `saved.field` of an owned record: Rust's partial move out of a
+					// binding it owns, the field left `0` so the record's drop skips it.
+					const holder =
+						site.type(node) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, node)
+							? site.field(0, Field.object, node)
+							: 0;
+					const holding =
+						holder !== 0 &&
+						site.type(holder) === NodeType.Identifier &&
+						lookupLocal(site.name(holder))
+							? lookup(site.name(holder), holder)
+							: null;
+					if (
+						holding !== null &&
+						holding.mode === "own" &&
+						holding.type.startsWith("record#")
+					) {
+						const { address } = placeOf(node);
+						const where = addLocal(binaryen.i32);
+						const taken = addLocal(binaryen.i32);
+						return module.block(
+							null,
+							[
+								module.local.set(where, address),
+								module.local.set(
+									taken,
+									module.i32.load(0, 4, module.local.get(where, binaryen.i32))
+								),
+								module.i32.store(
+									0,
+									4,
+									module.local.get(where, binaryen.i32),
+									module.i32.const(0)
+								),
+								module.local.get(taken, binaryen.i32)
+							],
+							binaryen.i32
+						);
 					}
 					const callee =
 						site.type(node) === NodeType.NewExpression
@@ -14265,7 +14464,7 @@ const compile = async (
 						signature.lendsThis === true;
 					// A static's field lent back, as Rust's `&'static mut T`: nothing moves.
 					const lendsField = argument !== 0 && lendsStatic;
-					const moved =
+					const named =
 						!lendsField &&
 						argument !== 0 &&
 						isOwned(returns) &&
@@ -14273,6 +14472,9 @@ const compile = async (
 						!isUndefined(argument)
 							? lookup(site.name(argument), argument)
 							: null;
+					// A borrowed `@shared` value returned is one holder more, Rust's `Rc::clone`.
+					const cloned = named !== null && !named.owned && isShared(named.type);
+					const moved = cloned ? null : named;
 					if (moved !== null && !moved.owned) {
 						borrowError(
 							"E0507",
@@ -14295,15 +14497,17 @@ const compile = async (
 							? null
 							: lendsBack
 								? module.local.get(0, binaryen.i32)
-								: lendsField
-									? staticValue(argument, returns)
-									: moved !== null
-										? module.local.get(moved.index, binaryen.i32)
-										: isOwned(returns)
-											? ownedValue(argument, returns)
-											: isText(returns)
-												? ownedString(argument, returns)
-												: valueAs(argument, returns);
+								: cloned
+									? sharedCopy(argument)
+									: lendsField
+										? staticValue(argument, returns)
+										: moved !== null
+											? module.local.get(moved.index, binaryen.i32)
+											: isOwned(returns)
+												? ownedValue(argument, returns)
+												: isText(returns)
+													? ownedString(argument, returns)
+													: valueAs(argument, returns);
 					if (
 						value !== null &&
 						(ownsAny(0) ||

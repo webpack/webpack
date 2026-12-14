@@ -27,6 +27,8 @@ const path = require("path");
  * @property {Map<string, Map<string, Property>>} properties each `@typedef {object}`'s `@property` tags, by name
  * @property {Map<string, { request: string, name: string }>} imports each name an `@import` brings in, by its local name
  * @property {Map<string, Set<string>>} cells each `@typedef`'s fields its comment marks `@cell`, by name
+ * @property {Map<string, string[]>} templates each generic `@typedef`'s `@template` names, in order, by name
+ * @property {Map<string, string>} compiled each `@typedef` tagged `@ironclad C`, with the class `C` its values compile as, by name
  */
 
 /** @type {Map<string, FileTypes | null>} */
@@ -125,7 +127,9 @@ const fileTypes = (filename) => {
 		aliases: new Map(),
 		properties: new Map(),
 		imports: new Map(),
-		cells: new Map()
+		cells: new Map(),
+		templates: new Map(),
+		compiled: new Map()
 	};
 	if (filename.endsWith(".d.ts")) {
 		const aliasRegexp = /^export type ([A-Za-z_$][\w$]*) = ([^;]+);/gm;
@@ -171,6 +175,10 @@ const fileTypes = (filename) => {
 		if (cells.length > 0) {
 			types.cells.set(name[1], new Set(cells.map((cell) => cell[1])));
 		}
+		const retyped = /@ironclad\s+([A-Za-z_$][\w$]*)\s/.exec(comment);
+		if (retyped !== null) types.compiled.set(name[1], retyped[1]);
+		const templates = templateNames(comment);
+		if (templates.length > 0) types.templates.set(name[1], templates);
 		/** @type {Map<string, Property>} */
 		const properties = new Map();
 		const propertyRegexp = /@property\s*(?=\{)/g;
@@ -194,6 +202,49 @@ const fileTypes = (filename) => {
 	}
 	cache.set(filename, types);
 	return types;
+};
+
+/**
+ * @param {string} comment a JSDoc block
+ * @returns {string[]} each name its `@template` tags declare, in order
+ */
+const templateNames = (comment) =>
+	[
+		...comment.matchAll(
+			/@template\s+(?:\{(?:[^{}]|\{[^{}]*\})*\}\s*)?([A-Za-z_$][\w$]*(?:\s*,\s*[A-Za-z_$][\w$]*)*)/g
+		)
+	].flatMap((found) => found[1].split(/\s*,\s*/));
+
+/**
+ * @param {string} name a generic `@typedef`'s name, perhaps imported
+ * @param {string} filename the file it is written in
+ * @returns {string[]} its `@template` names, in order; none for one that is not generic
+ */
+const templatesOf = (name, filename) => {
+	const types = fileTypes(filename);
+	if (types === null) return [];
+	const own = types.templates.get(name);
+	if (own !== undefined || types.aliases.has(name)) return own || [];
+	const imported = types.imports.get(name);
+	if (imported === undefined) return [];
+	const target = resolveRequest(filename, imported.request);
+	return target === null ? [] : templatesOf(imported.name, target);
+};
+
+/**
+ * @param {string} name a type name, perhaps imported
+ * @param {string} filename the file it is written in
+ * @returns {string | null} the class its values compile as, when the `@typedef` declaring it is tagged `@ironclad C`
+ */
+const compiledAs = (name, filename) => {
+	const types = fileTypes(filename);
+	if (types === null) return null;
+	const own = types.compiled.get(name);
+	if (own !== undefined || types.aliases.has(name)) return own || null;
+	const imported = types.imports.get(name);
+	if (imported === undefined) return null;
+	const target = resolveRequest(filename, imported.request);
+	return target === null ? null : compiledAs(imported.name, target);
 };
 
 /**
@@ -252,6 +303,22 @@ const lookupProperties = (name, filename) => {
 	if (imported === undefined) return null;
 	const target = resolveRequest(filename, imported.request);
 	return target === null ? null : lookupProperties(imported.name, target);
+};
+
+/**
+ * @param {string} name a `@typedef {object}` name, perhaps imported
+ * @param {string} filename the file it is written in
+ * @returns {{ properties: Map<string, string>, filename: string } | null} each property's type as written, `=` after one that may be left out, and the file declaring them
+ */
+const typedefProperties = (name, filename) => {
+	const found = lookupProperties(name, filename);
+	if (found === null) return null;
+	/** @type {Map<string, string>} */
+	const properties = new Map();
+	for (const [key, { type, optional }] of found.properties) {
+		properties.set(key, optional ? `${type}=` : type);
+	}
+	return { properties, filename: found.filename };
 };
 
 /**
@@ -463,6 +530,7 @@ module.exports = {
 	aliasOf,
 	allowsUndefined,
 	cellFields,
+	compiledAs,
 	layoutOwner,
 	layoutUnion,
 	literalUnion,
@@ -470,5 +538,8 @@ module.exports = {
 	numberType,
 	propertyType,
 	recordType,
-	tagType
+	tagType,
+	templateNames,
+	templatesOf,
+	typedefProperties
 };
