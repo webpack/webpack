@@ -30,6 +30,10 @@ const MARKER_ALIASES = new Map([
 	["unsafe", "unsafe"]
 ]);
 
+// Tags the compiler reads that are no ownership marker: `@ironclad <value>`,
+// a function compiled as returning that value.
+const COMPILER_TAGS = ["ironclad"];
+
 // Longest first, so `borrowMut` is never read as `borrow` followed by `Mut`.
 const MARKER_ALTERNATION = [...MARKER_ALIASES.keys()]
 	.sort((a, b) => b.length - a.length)
@@ -70,6 +74,7 @@ const OBJECT_SITE_TYPES = new Set([
 const marker = (alias) => /** @type {string} */ (MARKER_ALIASES.get(alias));
 
 module.exports = {
+	COMPILER_TAGS,
 	LIFETIME_REGEXP,
 	MARKER_ALIASES,
 	MARKER_ALTERNATION,

@@ -172,9 +172,24 @@ A class marked `@shared` is Rust's `Rc<RefCell<T>>`, as the CSS parser's
 `LocConverter` is: its instance counts its holders in its first word.
 Passing, storing or binding one copies it, one holder more, and each holder's
 drop lets go of one; the last frees it. Its fields are written through any
-holder, unchecked. A shared class neither extends nor is extended, and has no
-`@drop` method. A binding holding one may be given another: an owning one
-takes a holder on the new and lets go of the old, a borrowing one borrows it.
+holder, unchecked. A class extending a shared one is shared too, its count
+after its class id, as `Error` and its subclasses are: a module's constant
+error is thrown again and again and caught as that constant. A shared class
+extends no class that is not shared, and has no `@drop` method. A binding
+holding one may be given another: an owning one takes a holder on the new and
+lets go of the old, a borrowing one borrows it.
+
+A function tagged `@ironclad <value>` compiles as returning that value, as
+Rust's `#[cfg]` picks code per target: Node.js runs its body, a fast path
+WebAssembly has no way to write, and compiled code takes the fallback. A
+module `let` of an object may start as a constant `null`, `NO_CACHE`, and is
+allocated on first use.
+
+`Omit<T, "k">`, `Partial<T>` and either `& { … }` read as a record of the
+typedef's fields; one of a type the compiler does not read is left out, and
+a literal writes it only `undefined`. A host's object is taken apart,
+`const { mode = "plain", label } = options`, each name reading its member, a
+string left out taking its default.
 
 A module-level object of instances, `{ num: new TokenType(…), _if: kw("if") }`
 as acorn's `tokTypes`, is a record the program builds at start; one whose type

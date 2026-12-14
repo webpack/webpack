@@ -3403,7 +3403,9 @@ const checkNumbers = (code, filename, facts) => {
 					}
 				}
 				for (const [name, field] of record) {
+					// A field of no type the compiler reads is left out: absent, it stays so.
 					if (
+						field !== null &&
 						optionalBase(field) === null &&
 						!LAYOUTS.has(target) &&
 						fields.every(([written]) => written !== name)
