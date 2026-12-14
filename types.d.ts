@@ -41908,7 +41908,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	/**
 	 * Reads the current token, a private name, as every caller checked.
 	 */
-	parsePrivateIdent(): any;
+	parsePrivateIdent(): TreeNode<"PrivateIdentifier">;
 	parseImportSpecifiers(): any[];
 	parseDynamicImport(start: number, phase?: "defer" | "source"): any;
 	parseExprImport(forNew?: boolean): any;
