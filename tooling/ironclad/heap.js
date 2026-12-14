@@ -15,7 +15,8 @@
 
 const { growMemory, load32, memoryPages, store32, trap } = require("./memory");
 
-// The heap's first bytes: the bump pointer, the live count, then 84 free lists.
+// The heap's first bytes: the bump pointer, the live count, 84 free lists,
+// then at 344 the word `strings.js` keeps its one-unit strings in.
 const BUMP = 0;
 const LIVE = 4;
 const FREE_LISTS = 8;
@@ -79,6 +80,17 @@ function allocate(size) {
 }
 
 /**
+ * A block never given back, as a Rust `static`: left out of `liveBlocks`.
+ * @param {i32} size how many bytes are needed
+ * @returns {i32} the address of a block holding them, `0` when memory runs out
+ */
+function allocatePermanent(size) {
+	const address = allocate(size);
+	if (address !== 0) store32(LIVE, load32(LIVE) - 1);
+	return address;
+}
+
+/**
  * Gives a block back; giving one back twice stops the program.
  * @param {i32} address what `allocate` returned, or `0` for nothing
  * @returns {void}
@@ -95,10 +107,26 @@ function release(address) {
 }
 
 /**
+ * @param {i32} address what `allocate` returned
+ * @returns {i32} how many bytes the block holds: at least what was asked, as
+ * its size class rounds up
+ */
+function blockSize(address) {
+	return classSize(load32(address - HEADER));
+}
+
+/**
  * @returns {i32} how many blocks are allocated and not yet released
  */
 function liveBlocks() {
 	return load32(LIVE);
 }
 
-module.exports = { HEAP_START, allocate, liveBlocks, release };
+module.exports = {
+	HEAP_START,
+	allocate,
+	allocatePermanent,
+	blockSize,
+	liveBlocks,
+	release
+};
