@@ -48,4 +48,35 @@ function editions(year) {
 	return `${fromOptions()}:${editionOf(year)}`;
 }
 
-module.exports = { editionOf, editions };
+/**
+ * @typedef {object} ReservedOptions
+ * @property {(boolean | "never")=} reserved whether reserved words name things
+ * @property {((count: i32) => void)=} report told how many were read
+ */
+
+/**
+ * @param {boolean | "never"} reserved whether reserved words name things
+ * @returns {string} what it says
+ */
+const reservedName = (reserved) =>
+	reserved === "never" ? "never" : reserved === true ? "yes" : "no";
+
+/**
+ * @param {ReservedOptions=} options what to read
+ * @returns {string} what the options say, `unset` when they say nothing
+ */
+const fromReserved = (options = {}) =>
+	options.reserved === undefined ? "unset" : reservedName(options.reserved);
+
+/**
+ * @param {i32} flag 0 for `false`, 1 for `true`, 2 for `"never"`
+ * @returns {string} what it says, whether it is true, and what no options say
+ */
+function reservations(flag) {
+	/** @type {boolean | "never"} */
+	let reserved = flag === 1;
+	if (flag === 2) reserved = "never";
+	return `${reservedName(reserved)}:${reserved ? 1 : 0}:${fromReserved()}`;
+}
+
+module.exports = { editionOf, editions, reservations };

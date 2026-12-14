@@ -3062,11 +3062,12 @@ describe("ironclad/compiled programs", () => {
 		expect(compiled["ironclad.liveBlocks"]()).toBe(kept);
 	});
 
-	it("matches Node.js on a union of numbers and one string, compiled as an `f64` whose string is its own NaN", async () => {
+	it("matches Node.js on a number or boolean union with one string, its string a value of its own", async () => {
 		expect(
 			await differences("literal-unions", [
 				...callsOf("editionOf", [[0], [2016], [6]]),
-				...callsOf("editions", [[2015], [0]])
+				...callsOf("editions", [[2015], [0]]),
+				...callsOf("reservations", [[0], [1], [2]])
 			])
 		).toEqual([]);
 	});

@@ -47,6 +47,7 @@ const {
 	preludeOf,
 	recordShape,
 	setElement,
+	unionLiteralOf,
 	unwrapped
 } = require("./typecheck");
 
@@ -674,6 +675,21 @@ const isFloatHeld = (type) =>
  */
 const isBitsAcross = (type) =>
 	isFloatHeld(type) && type !== "f64" && type !== "f32";
+
+/**
+ * @param {string} type a type
+ * @returns {boolean} whether it is a boolean union with a string, or that may be `undefined`
+ */
+const isBoolLiteral = (type) => {
+	const base = optionalBase(type);
+	return /^bool \| "/.test(type) || (base !== null && /^bool \| "/.test(base));
+};
+
+/**
+ * @param {string} type a `bool | undefined`, a boolean union with a string, or that may be `undefined`
+ * @returns {number} the value of its `undefined`, or of its string: 2, or 3
+ */
+const absentBool = (type) => (/^bool \| "[^"]*"$/.test(type) ? 3 : ABSENT_BOOL);
 
 /**
  * @param {string} type a `T | undefined`, or a number union with a string
@@ -2907,7 +2923,9 @@ const compile = async (
 				if (OPTIONAL_INTEGERS.has(base)) {
 					return module.i64.const(ABSENT_INTEGER);
 				}
-				return module.i32.const(base === "bool" ? ABSENT_BOOL : 0);
+				return module.i32.const(
+					base === "bool" || isBoolLiteral(type) ? absentBool(type) : 0
+				);
 			};
 
 			/**
@@ -4367,7 +4385,9 @@ const compile = async (
 					if (OPTIONAL_INTEGERS.has(base)) {
 						return module.i64.const(ABSENT_INTEGER);
 					}
-					return module.i32.const(base === "bool" ? ABSENT_BOOL : 0);
+					return module.i32.const(
+						base === "bool" || isBoolLiteral(type) ? absentBool(type) : 0
+					);
 				};
 
 				/**
@@ -4389,8 +4409,8 @@ const compile = async (
 					if (OPTIONAL_INTEGERS.has(base)) {
 						return module.i64.eq(value, module.i64.const(ABSENT_INTEGER));
 					}
-					return base === "bool"
-						? module.i32.eq(value, module.i32.const(ABSENT_BOOL))
+					return base === "bool" || isBoolLiteral(type)
+						? module.i32.eq(value, module.i32.const(absentBool(type)))
 						: module.i32.eqz(value);
 				};
 
@@ -4517,6 +4537,22 @@ const compile = async (
 					const wasm = wasmType(type, binaryen);
 					const read = () => module.local.get(local, wasm);
 					const base = optionalBase(type);
+					// The string of a number or boolean union is true, as any but `""` is.
+					const text = unionLiteralOf(type);
+					if (text !== null) {
+						return module.if(
+							isAbsent(read(), type),
+							module.i32.const(text === "" ? 0 : 1),
+							truthOfValue(read, /** @type {string} */ (base))
+						);
+					}
+					if (base !== null && unionLiteralOf(base) !== null) {
+						return module.if(
+							isAbsent(read(), type),
+							module.i32.const(0),
+							truthOfLocal(local, base)
+						);
+					}
 					return base === null
 						? truthOfValue(read, type)
 						: module.if(
@@ -4791,10 +4827,15 @@ const compile = async (
 										? keptLiteralOf(text, unionType)
 										: null;
 								if (kept === null) continue;
-								const same = module.i64.eq(
-									module.i64.reinterpret(valueAs(union, unionType)),
-									module.i64.const(literalFloatBits(kept))
-								);
+								const same = isBoolLiteral(unionType)
+									? module.i32.eq(
+											valueAs(union, unionType),
+											module.i32.const(3)
+										)
+									: module.i64.eq(
+											module.i64.reinterpret(valueAs(union, unionType)),
+											module.i64.const(literalFloatBits(kept))
+										);
 								return {
 									expression: operator === "===" ? same : module.i32.eqz(same),
 									type: "bool"
@@ -5025,9 +5066,11 @@ const compile = async (
 				const valueAs = (node, type) => {
 					const kept = keptLiteralOf(node, type);
 					if (kept !== null) {
-						return module.f64.reinterpret(
-							module.i64.const(literalFloatBits(kept))
-						);
+						return isBoolLiteral(type)
+							? module.i32.const(3)
+							: module.f64.reinterpret(
+									module.i64.const(literalFloatBits(kept))
+								);
 					}
 					const hosted = hostFunctionValue(node, type);
 					if (hosted !== null) return hosted;
@@ -5087,14 +5130,14 @@ const compile = async (
 						type === null ||
 						site.type(node) !== NodeType.Literal ||
 						typeof site.value(node) !== "string" ||
-						!isFloatHeld(type)
+						(!isFloatHeld(type) && !isBoolLiteral(type))
 					) {
 						return null;
 					}
 					const base = optionalBase(type);
 					const text =
-						floatLiteralOf(type) ||
-						(base === null ? null : floatLiteralOf(base));
+						unionLiteralOf(type) ||
+						(base === null ? null : unionLiteralOf(base));
 					return text === site.value(node) ? text : null;
 				};
 
@@ -15596,6 +15639,11 @@ const instantiate = (compiled) => {
 	 * @returns {unknown} the value WebAssembly takes for that type; a string a new copy the program releases
 	 */
 	const toWasm = (type, value) => {
+		// A boolean union's string is 3, `undefined` 2.
+		if (type !== null && isBoolLiteral(type)) {
+			if (typeof value === "boolean") return value ? 1 : 0;
+			return typeof value === "string" ? 3 : ABSENT_BOOL;
+		}
 		// `bool | C`: `undefined` 0, `true` 1, `false` 2, else the instance a facade reads.
 		if (boolClassOf(type) !== null) {
 			if (value === undefined || value === null) return 0;
