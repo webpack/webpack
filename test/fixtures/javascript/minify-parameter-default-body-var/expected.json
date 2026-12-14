@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: a -> o",
+		"presets": ["default"],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "var e;e=",
+		"presets": ["default"],
+		"why": "known bug: setter inlining leaves a declaration and assignment for the next compressing pass to join"
+	}
+]

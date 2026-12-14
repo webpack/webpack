@@ -1331,7 +1331,7 @@ _print(${name}.m(), ${name}.t, ${name}[${key}], new ${name}().g, typeof new ${na
 
 	/**
 	 * Compiler and library patterns: rest forwarding, lowered syntax, enums,
-	 * iterator closing, lexical parameter defaults and folding statement values.
+	 * iterator closing, parameter scopes, class keys and folding statement values.
 	 * @param {Context} context the context
 	 * @returns {string} a statement
 	 */
@@ -1341,7 +1341,7 @@ _print(${name}.m(), ${name}.t, ${name}[${key}], new ${name}().g, typeof new ${na
 		const n = fresh("n");
 		const k = fresh("k");
 		const temp = fresh("_a");
-		switch (below(15)) {
+		switch (below(18)) {
 			case 0: {
 				const from = below(2);
 				return `(function (p) { ${guard()} for (var ${n} = arguments.length, ${rest} = Array(${
@@ -1389,6 +1389,12 @@ _print(${name}.m(), ${name}.t, ${name}[${key}], new ${name}().g, typeof new ${na
 				return `var ${k} = 2; _print(!function () { if (${k}-- <= 0) return; "x".charAt(0); }(), ${k});`;
 			case 13:
 				return `(function () { var ${temp} = (${pick(["{}", "function () {}", "class {}", "{ value: 1 }"])}) ?? _print("unreachable"); _print("initializer"); })();`;
+			case 14:
+				return `(function (${n} = ${literal()}, ${rest} = () => ${n}) { var ${n}; ${n}++; _print(${rest}(), ${n}); })();`;
+			case 15:
+				return '(function () { _print(Object.getOwnPropertyNames(class { [arguments[0]]() {} }.prototype).join("|")); })("method");';
+			case 16:
+				return `var ${temp} = function () { for (let ${k} in { value: ${literal()} }) _print(${k}); }(); _print("initializer");`;
 			default: {
 				const subject = fresh("s");
 				return `var ${subject} = ${expression(context, 2)}; _print(${subject} === null || ${subject} === undefined, ${subject} !== null && ${subject} !== void 0, ${subject} == null || ${subject} === 0, Object.keys(${object(context, 1)}).length, String.fromCharCode(65, 66), Array.of(1, ${literal()}).length, new Map([[1, ${literal()}]]).size); Object.freeze({}); new Set([1]);`;
