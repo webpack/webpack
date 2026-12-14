@@ -212,6 +212,13 @@ C` tests for an instance and narrows to it, `=== true` for the boolean. A
 module `let` of a `@shared` class holds its instance, one holder more, and
 lets go of the old one it held.
 
+A function or an array, `((token: Token) => void) | Token[]` as acorn's
+`onToken`, is one 64-bit value as a function value is, its array at a table
+index no function has: `Array.isArray(x)` or `Array.isArray(a.x)` tells them
+apart and narrows to the array, and a call reads it as its function, whose
+array traps as `undefined` does. A host's value is its array lent, else its
+function.
+
 `Omit<T, "k">`, `Partial<T>` and either `& { … }` read as a record of the
 typedef's fields; one of a type the compiler does not read is left out, and
 a literal writes it only `undefined`. A host's object is taken apart,

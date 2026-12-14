@@ -2965,6 +2965,44 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on an option that is a callback or an array, one 64-bit value told apart by `Array.isArray`", async () => {
+		const fs = require("fs");
+		const {
+			compile,
+			instantiate
+		} = require("../../../tooling/ironclad/compile");
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/array-or-function.js"
+		);
+		const compiled = instantiate(
+			await compile(fs.readFileSync(file, "utf8"), "array-or-function.js", file)
+		);
+		const javascript = require(file);
+		const kept = compiled["ironclad.liveBlocks"]();
+		/**
+		 * @param {Record<string, (...args: unknown[]) => unknown>} program the program
+		 * @returns {unknown[]} what each kind of option gives, and where the words went
+		 */
+		const runs = (program) => {
+			/** @type {string[]} */
+			const called = [];
+			/** @type {string[]} */
+			const pushed = ["x"];
+			return [
+				program.read("a bc d", { onWord: pushed }),
+				program.read("ef g", {
+					onWord: (/** @type {string} */ word) => called.push(word)
+				}),
+				program.read("h i", {}),
+				pushed,
+				called
+			];
+		};
+		expect(runs(compiled)).toEqual(runs(javascript));
+		expect(compiled["ironclad.liveBlocks"]()).toBe(kept);
+	});
+
 	it("matches Node.js on a `boolean | C` option, one pointer with spare values, its instance shared by its holders", async () => {
 		const fs = require("fs");
 		const {

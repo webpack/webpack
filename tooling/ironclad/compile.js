@@ -31,6 +31,7 @@ const {
 	GLOBAL_CONSTANTS,
 	MATCH,
 	MODULE_EXPORT,
+	arrayOrFunctionOf,
 	boolClassOf,
 	charCodeLiteral,
 	checkSubset,
@@ -255,6 +256,8 @@ const ARRAYS_FILE = path.join(__dirname, "arrays.js");
 const ARRAYS_PREFIX = "ironclad.arrays.";
 // An absent function value: its table index, the high word, is never all ones.
 const ABSENT_FUNCTION = -1;
+// The table index of a function or an array that holds the array, which no function has.
+const ARRAY_VARIANT = BigInt("0xfffffffe00000000");
 // The global standing for V8's `Error.stackTraceLimit`.
 const STACK_TRACE_LIMIT = "ironclad.stackTraceLimit";
 
@@ -325,12 +328,17 @@ const slotOf = (element) => {
 	if (base !== null) {
 		return isFloatHeld(base) ||
 			OPTIONAL_INTEGERS.has(base) ||
+			arrayOrFunctionOf(base) !== null ||
 			base.startsWith("(")
 			? 8
 			: 4;
 	}
-	// A function value, an `i64`, takes eight too.
-	return element.endsWith("64") || element.startsWith("(") ? 8 : 4;
+	// A function value, an `i64`, takes eight too, as a function or an array does.
+	return element.endsWith("64") ||
+		element.startsWith("(") ||
+		arrayOrFunctionOf(element) !== null
+		? 8
+		: 4;
 };
 
 /**
@@ -610,12 +618,16 @@ const wasmType = (type, binaryen) => {
 	const base = optionalBase(type);
 	if (base !== null) {
 		if (isFloatHeld(base)) return binaryen.f64;
-		return OPTIONAL_INTEGERS.has(base) || base.startsWith("(")
+		return OPTIONAL_INTEGERS.has(base) ||
+			base.startsWith("(") ||
+			arrayOrFunctionOf(base) !== null
 			? binaryen.i64
 			: binaryen.i32;
 	}
-	// A function value: its table index above its frame's pointer.
-	if (type.startsWith("(")) return binaryen.i64;
+	// A function value: its table index above its frame's pointer; or an array in its place.
+	if (type.startsWith("(") || arrayOrFunctionOf(type) !== null) {
+		return binaryen.i64;
+	}
 	if (type === "i64" || type === "u64") return binaryen.i64;
 	if (type === "f32") return binaryen.f32;
 	if (type === "f64") return binaryen.f64;
@@ -2308,15 +2320,20 @@ const compile = async (
 				const name = `ironclad.host.${base}`;
 				if (hostImports[base] !== undefined) return { name, member };
 				// A host's array is lent for the call, copied in and written back.
+				const eitherMember =
+					member.type === null
+						? null
+						: arrayOrFunctionOf(unwrapped(member.type) || member.type);
 				if (
 					kind === "get" &&
 					member.type !== null &&
-					listElement(optionalBase(member.type) || member.type) !== null
+					(listElement(optionalBase(member.type) || member.type) !== null ||
+						eitherMember !== null)
 				) {
 					usesLentArrays = true;
 					usesLists = true;
 					// Its instances are copied for JavaScript when written back.
-					shareCopied(member.type);
+					shareCopied(eitherMember === null ? member.type : eitherMember.list);
 				}
 				hostImports[base] = {
 					kind,
@@ -2340,7 +2357,7 @@ const compile = async (
 					"ironclad.host",
 					base,
 					binaryen.createType(parameters),
-					kind === "has"
+					kind === "has" || (kind === "get" && eitherMember !== null)
 						? binaryen.i32
 						: kind === "get" &&
 							  isBitsAcross(/** @type {string} */ (member.type))
@@ -4277,6 +4294,33 @@ const compile = async (
 				 */
 				const convert = (expression, from, to, node) => {
 					if (from === to) return expression;
+					// A function or an array narrowed to its array, or an array going in one.
+					const fromEither = arrayOrFunctionOf(unwrapped(from) || from);
+					const toEither = arrayOrFunctionOf(unwrapped(to) || to);
+					if (fromEither !== null && to === fromEither.list) {
+						return module.i32.wrap(expression);
+					}
+					if (
+						toEither !== null &&
+						(from === toEither.list || optionalBase(from) === toEither.list)
+					) {
+						const pointer = addLocal(binaryen.i32);
+						return module.block(
+							null,
+							[
+								module.local.set(pointer, expression),
+								module.if(
+									module.local.get(pointer, binaryen.i32),
+									module.i64.or(
+										module.i64.const(ARRAY_VARIANT),
+										module.i64.extend_u(module.local.get(pointer, binaryen.i32))
+									),
+									module.i64.const(ABSENT_FUNCTION)
+								)
+							],
+							binaryen.i64
+						);
+					}
 					// `bool | C` where `instanceof` narrowed it, or a `C` going in one: the same pointer.
 					const held = boolClassOf(from) || boolClassOf(to);
 					if (
@@ -5918,6 +5962,61 @@ const compile = async (
 								facts.hosts.get(holder)
 							).get(property);
 						if (read === undefined) throw notSupported(node);
+						// A function or an array: the array lent when it is one, else the function.
+						const either =
+							read.type === null
+								? null
+								: arrayOrFunctionOf(unwrapped(read.type) || read.type);
+						if (either !== null) {
+							const handle = addLocal(binaryen.i32);
+							const pointer = addLocal(binaryen.i32);
+							const get = (/** @type {number} */ local) =>
+								module.local.get(local, binaryen.i32);
+							return {
+								expression: module.block(
+									null,
+									[
+										module.local.set(handle, valueAs(object, holder)),
+										module.local.set(
+											pointer,
+											module.call(
+												hostImport("get", holder, property).name,
+												[get(handle)],
+												binaryen.i32
+											)
+										),
+										module.if(
+											get(pointer),
+											module.i64.or(
+												module.i64.const(ARRAY_VARIANT),
+												module.i64.extend_u(get(pointer))
+											),
+											module.if(
+												module.call(
+													hostImport("has", holder, property).name,
+													[get(handle)],
+													binaryen.i32
+												),
+												module.i64.or(
+													module.i64.shl(
+														module.i64.extend_u(
+															module.i32.const(
+																tableIndexOf(hostTrampoline(holder, property))
+															)
+														),
+														module.i64.const(BigInt(32))
+													),
+													module.i64.extend_u(get(handle))
+												),
+												module.i64.const(ABSENT_FUNCTION)
+											)
+										)
+									],
+									binaryen.i64
+								),
+								type: /** @type {string} */ (read.type)
+							};
+						}
 						const kind = read.parameters === null ? "get" : "has";
 						const { name } = hostImport(kind, holder, property);
 						const type =
@@ -7959,6 +8058,34 @@ const compile = async (
 					}
 					if (owner === "Number" && count === 1 && NUMBER_TESTS.has(property)) {
 						return numberTest(property, args[0]);
+					}
+					// `Array.isArray(x)`: of a function or an array, whether its table index is the array's.
+					if (owner === "Array" && count === 1 && property === "isArray") {
+						const type = typeAt(args[0]);
+						const base = unwrapped(type) || type;
+						if (arrayOrFunctionOf(base) !== null) {
+							return {
+								expression: module.i64.eq(
+									module.i64.and(
+										valueAs(args[0], type),
+										module.i64.const(BigInt("0xffffffff00000000"))
+									),
+									module.i64.const(ARRAY_VARIANT)
+								),
+								type: "bool"
+							};
+						}
+						return {
+							expression: module.block(
+								null,
+								[
+									module.drop(valueAs(args[0], type)),
+									module.i32.const(listElement(base) === null ? 0 : 1)
+								],
+								binaryen.i32
+							),
+							type: "bool"
+						};
 					}
 					if (
 						(property === "toFixed" || property === "toPrecision") &&
@@ -12927,6 +13054,8 @@ const compile = async (
 				const hostFunctionValue = (node, type) => {
 					if (
 						functionOf(unwrapped(type)) === null ||
+						// A function or an array is read as either, its array lent first.
+						arrayOrFunctionOf(unwrapped(type) || type) !== null ||
 						site.type(node) !== NodeType.MemberExpression ||
 						site.flag(Flag.computed, node)
 					) {
@@ -15639,6 +15768,14 @@ const instantiate = (compiled) => {
 	 * @returns {unknown} the value WebAssembly takes for that type; a string a new copy the program releases
 	 */
 	const toWasm = (type, value) => {
+		// A function or an array: the array lent, else nothing; the program asks for the function.
+		const either =
+			type === null ? null : arrayOrFunctionOf(unwrapped(type) || type);
+		if (either !== null) {
+			return Array.isArray(value)
+				? lendArray(value, /** @type {string} */ (listElement(either.list)))
+				: 0;
+		}
 		// A boolean union's string is 3, `undefined` 2.
 		if (type !== null && isBoolLiteral(type)) {
 			if (typeof value === "boolean") return value ? 1 : 0;

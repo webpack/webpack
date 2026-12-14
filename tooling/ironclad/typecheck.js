@@ -467,6 +467,27 @@ const floatLiteralOf = (type) => {
 
 /**
  * @param {string | null} type a type
+ * @returns {{ list: string, fn: string } | null} the array and the function of `Array<T> | (F)`, as `onToken` takes either, else `null`
+ */
+const arrayOrFunctionOf = (type) => {
+	if (type === null || !type.startsWith("Array<") || !type.endsWith(")")) {
+		return null;
+	}
+	let depth = 0;
+	for (let i = 0; i < type.length; i++) {
+		if (type[i] === "<") {
+			depth++;
+		} else if (type[i] === ">" && --depth === 0) {
+			return type.startsWith(" | (", i + 1)
+				? { list: type.slice(0, i + 1), fn: type.slice(i + 5, -1) }
+				: null;
+		}
+	}
+	return null;
+};
+
+/**
+ * @param {string | null} type a type
  * @returns {string | null} the class of `bool | C`, one pointer whose spare values are `undefined`, `true` and `false`, else `null`
  */
 const boolClassOf = (type) => {
@@ -1192,8 +1213,8 @@ const moduleFactsOf = (filename) => {
 /**
  * A property of an object a host passes in: a value, or a function it may leave out.
  * @typedef {object} HostMember
- * @property {string | null} type a value's type; `null` for a function
- * @property {(string | null)[] | null} parameters a function's parameter types; `null` for a value
+ * @property {string | null} type a value's type; `null` for a function; for a function or an array, the union
+ * @property {(string | null)[] | null} parameters a function's parameter types, of a union's function too; `null` for a value
  * @property {string | null} returns a function's return type
  */
 
@@ -1396,7 +1417,12 @@ const parameterNames = (site, fn) => {
  * @param {string | null} type a type
  * @returns {{ parameters: string[], returns: string } | null} its parameters and return when it is a function type
  */
-const functionOf = (type) => (type === null ? null : functionType(type));
+const functionOf = (type) => {
+	if (type === null) return null;
+	// A function or an array is called as its function; its array, at no table index, traps.
+	const either = arrayOrFunctionOf(type);
+	return functionType(either === null ? type : either.fn);
+};
 
 /**
  * @param {Signature} signature a function's or closure's signature
@@ -1788,6 +1814,23 @@ const checkNumbers = (code, filename, facts) => {
 		// `(T)`: the type in parentheses, as `(string | undefined)[]` writes one.
 		if (wrapped(trimmed)) return typeIn(trimmed.slice(1, -1));
 		const members = unionMembers(trimmed);
+		// A function or an array, as acorn's `onToken`: one 64-bit value, as a function value is.
+		if (members.length === 2) {
+			const [first, second] = members.map(typeIn);
+			for (const [list, fn] of [
+				[first, second],
+				[second, first]
+			]) {
+				if (
+					list !== null &&
+					fn !== null &&
+					listElement(list) !== null &&
+					functionOf(fn) !== null
+				) {
+					return `${list} | (${fn})`;
+				}
+			}
+		}
 		// `boolean | C`: one pointer, `true` and `false` values no instance is at.
 		const objects = members.filter((member) => member !== "boolean");
 		if (
@@ -1990,6 +2033,7 @@ const checkNumbers = (code, filename, facts) => {
 					base === "string" ||
 					base === "bool" ||
 					unionLiteralOf(base) !== null ||
+					arrayOrFunctionOf(base) !== null ||
 					(NUMBER_TYPES.has(base) && !BIG_INTEGERS.has(base)))
 				? `${base} | ${optional[2]}`
 				: base !== null && functionOf(base) !== null
@@ -2139,6 +2183,24 @@ const checkNumbers = (code, filename, facts) => {
 		).get(property);
 		if (written === undefined) return null;
 		const optional = written.trim().replace(/[=]$/, "");
+		// A function or an array, `onToken`: read as the union, called as its function.
+		const either = arrayOrFunctionOf(typeIn(optional));
+		if (either !== null) {
+			const called = /** @type {{ parameters: string[], returns: string }} */ (
+				functionType(either.fn)
+			);
+			/** @type {HostMember} */
+			const member = {
+				type: `${typeIn(optional)}${optional !== written.trim() ? " | undefined" : ""}`,
+				parameters: called.parameters,
+				returns: called.returns
+			};
+			/** @type {Map<string, HostMember>} */ (hosts.get(typeName)).set(
+				property,
+				member
+			);
+			return member;
+		}
 		const fn = functionType(optional);
 		const type = fn === null ? typeIn(optional) : null;
 		// A number the host may leave out would be `undefined`, which no number type holds.
@@ -4249,6 +4311,9 @@ const checkNumbers = (code, filename, facts) => {
 				return of(method.returns);
 			}
 			if (owner === "Number" && NUMBER_TESTS.has(property)) return of("bool");
+			if (owner === "Array" && property === "isArray" && args.length === 1) {
+				return of("bool");
+			}
 			// A number's `toString()`, `toFixed(digits)` and `toPrecision(digits)`: its decimal text.
 			if (
 				receiver !== null &&
@@ -4538,6 +4603,11 @@ const checkNumbers = (code, filename, facts) => {
 				case NodeType.AssignmentExpression: {
 					const left = site.field(0, Field.left, node);
 					const right = typeOf(site.field(0, Field.right, node));
+					// A write ends what a test narrowed `a.x` to: it holds what is written.
+					const written = pathOf(left);
+					if (written !== null && written.includes(".")) {
+						for (const scope of scopes) scope.delete(written);
+					}
 					const pending =
 						site.type(left) === NodeType.Identifier
 							? unassigned.get(site.name(left))
@@ -4618,6 +4688,14 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				case NodeType.MemberExpression: {
 					const object = site.field(0, Field.object, node);
+					// `a.x` a test narrowed, as `Array.isArray(options.onToken)` does.
+					const path = pathOf(node);
+					const narrowedPath =
+						path !== null && path.includes(".") ? lookup(path) : null;
+					if (narrowedPath !== null) {
+						typeOf(object);
+						return of(narrowedPath);
+					}
 					// `Quote.Double`, a member of a module-level enum no local hides.
 					const member =
 						site.type(object) === NodeType.Identifier &&
@@ -4670,7 +4748,12 @@ const checkNumbers = (code, filename, facts) => {
 						);
 						return read === null
 							? UNKNOWN
-							: of(read.parameters === null ? read.type : "Function");
+							: of(
+									read.parameters === null ||
+										arrayOrFunctionOf(unwrapped(read.type)) !== null
+										? read.type
+										: "Function"
+								);
 					}
 					const property = site.field(0, Field.property, node);
 					// `text[i]`: its character, `undefined` past its end, as `.at` without wrapping.
@@ -4969,10 +5052,61 @@ const checkNumbers = (code, filename, facts) => {
 		};
 
 		/**
+		 * @param {number} node an expression
+		 * @returns {string | null} the name it reads, `x` or `a.x` of a local or `this`, which a test may narrow
+		 */
+		const pathOf = (node) => {
+			if (site.type(node) === NodeType.Identifier) return site.name(node);
+			if (
+				site.type(node) !== NodeType.MemberExpression ||
+				site.flag(Flag.computed, node)
+			) {
+				return null;
+			}
+			const object = site.field(0, Field.object, node);
+			const owner =
+				site.type(object) === NodeType.ThisExpression
+					? "this"
+					: site.type(object) === NodeType.Identifier
+						? site.name(object)
+						: null;
+			return owner === null
+				? null
+				: `${owner}.${site.name(site.field(0, Field.property, node))}`;
+		};
+
+		/**
 		 * @param {number} test a condition
 		 * @returns {Map<string, string | null> | null} the binding it tests with `instanceof`, as the class tested
 		 */
 		const narrowingOf = (test) => {
+			// `Array.isArray(x)` or `Array.isArray(a.x)` of a function or an array: the array.
+			if (
+				site.type(test) === NodeType.CallExpression &&
+				site.fieldCount(Field.arguments, test) === 1
+			) {
+				const callee = site.field(0, Field.callee, test);
+				const tested = site.field(0, Field.arguments, test);
+				const path = pathOf(tested);
+				const testedType =
+					path === null
+						? null
+						: facts
+							? facts.types.get(rangeKey(site, tested)) || null
+							: lookup(path);
+				const union = arrayOrFunctionOf(unwrapped(testedType));
+				if (
+					site.type(callee) === NodeType.MemberExpression &&
+					site.type(site.field(0, Field.object, callee)) ===
+						NodeType.Identifier &&
+					site.name(site.field(0, Field.object, callee)) === "Array" &&
+					site.name(site.field(0, Field.property, callee)) === "isArray" &&
+					path !== null &&
+					union !== null
+				) {
+					return new Map([[path, union.list]]);
+				}
+			}
 			if (
 				site.type(test) !== NodeType.BinaryExpression ||
 				site.textOf(Part.operator, test) !== "instanceof"
@@ -5772,6 +5906,7 @@ module.exports = {
 	MODULE_EXPORT,
 	RULES,
 	STRING_METHODS,
+	arrayOrFunctionOf,
 	boolClassOf,
 	charCodeLiteral,
 	checkNumbers,
