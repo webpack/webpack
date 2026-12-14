@@ -80,7 +80,7 @@ yarn fmt
 This performs linting on:
 
 - eslint (lint:code script)
-- dependencies (lint:yarn script)
+- spelling (lint:spellcheck script)
 - types (lint:types script)
 - schema + format + generated files (lint:special script)
 
