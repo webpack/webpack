@@ -323,6 +323,7 @@ const isPropertyName = (site) => {
  * @property {string=} thisType the class a function declared `@this {C}` takes as `this`, first, as `call` passes it
  * @property {boolean=} rest whether its last parameter is a rest parameter, an `Array<T>` of what is passed from there on
  * @property {boolean=} lendsThis whether a method returns only `this`, lent back to the caller as Rust's `&Self`
+ * @property {boolean=} diverges whether it never returns, written `@returns {never}`: Rust's `!`
  * @property {(number | boolean | undefined)[]=} defaults each parameter's default written as a number or boolean literal, passed when a call leaves it out
  */
 
@@ -1229,7 +1230,8 @@ const emptyFacts = () => ({
 	cfgFolded: new Map(),
 	cfgNull: new Set(),
 	rawFields: new Set(),
-	rawCasts: new Set()
+	rawCasts: new Set(),
+	diverging: new Set()
 });
 
 /**
@@ -1304,6 +1306,7 @@ const moduleFactsOf = (filename) => {
  * @property {Set<string>} shared each class marked `@shared`, whose instances are counted as Rust's `Rc<T>`
  * @property {Map<string, Map<string, string | null>>} widened each class another file declares, with the fields an intersection `C & { … }` here adds to it
  * @property {Map<string, string>} families each named form of a record family, `record#DraftOptions`, with the family's record it is laid out as
+ * @property {Set<string>} diverging each `return f()` of a call that never returns, by the call's `start:end` range
  * @property {Set<string>} rawCasts each cast of a number that may be absent to a number, by its `start:end` range: its double read as it is
  * @property {Map<string, boolean>} cfgFolded each condition a `@ironclad null` function decides, `x !== null` of its result, by its `start:end` range
  * @property {Set<string>} rawFields each field tagged `@unsafe`, `Class.field`: a raw pointer to what another owns, Rust's `*mut T`
@@ -2898,9 +2901,15 @@ const checkNumbers = (code, filename, facts) => {
 	 * @returns {{ names: string[], signature: Signature }} its parameters' names and its signature
 	 */
 	const signatureOf = (site, fn, written) => {
-		// A template with a default, `@template [T=Node]`, is that default.
+		// A template with a default, `@template [T=Node]`, is that default; one
+		// with only a bound, `@template {Node | null} T`, is its bound.
 		const defaulted = [
-			...written.matchAll(/@template\s+\[([A-Za-z_$][\w$]*)=([^\]]+)\]/g)
+			...written.matchAll(/@template\s+\[([A-Za-z_$][\w$]*)=([^\]]+)\]/g),
+			...[
+				...written.matchAll(
+					/@template\s+\{([^{}]+)\}\s+([A-Za-z_$][\w$]*)[ \t]*(?:\n|\*\/|$)/g
+				)
+			].map((found) => [found[0], found[2], found[1]])
 		];
 		const doc = withFunctionTags(
 			defaulted.length === 0
@@ -3010,6 +3019,7 @@ const checkNumbers = (code, filename, facts) => {
 		const body = site.field(0, Field.body, fn);
 		const lendsThis =
 			site.type(body) === NodeType.BlockStatement && returnsThis(site, body);
+		const diverges = String(types.tagType(doc, "returns")).trim() === "never";
 		return {
 			names,
 			signature: {
@@ -3022,6 +3032,7 @@ const checkNumbers = (code, filename, facts) => {
 				required,
 				...(rest && { rest }),
 				...(lendsThis && { lendsThis }),
+				...(diverges && { diverges }),
 				...(defaults.some((value) => value !== undefined) && { defaults })
 			}
 		};
@@ -5632,6 +5643,22 @@ const checkNumbers = (code, filename, facts) => {
 					);
 				}
 				case NodeType.LogicalExpression: {
+					// `typeof x === "number" || …` of a number: the left decides, and the
+					// right is never read, as an `if` it decides leaves a branch.
+					const operator = site.textOf(Part.operator, node);
+					const leftTruth =
+						operator === "??"
+							? undefined
+							: decide(site.field(0, Field.left, node));
+					if (leftTruth === (operator === "||")) {
+						if (facts) {
+							(copy === undefined ? facts.cfgFolded : copy.folded).set(
+								rangeKey(site, node),
+								leftTruth
+							);
+						}
+						return of("bool");
+					}
 					const left = typeOf(site.field(0, Field.left, node));
 					const right = typeOf(site.field(0, Field.right, node));
 					if (left.type === "bool" && right.type === "bool") return of("bool");
@@ -6344,6 +6371,17 @@ const checkNumbers = (code, filename, facts) => {
 				site.type(node) === NodeType.LogicalExpression &&
 				site.textOf(Part.operator, node) !== "??"
 			) {
+				// A left side its type decides leaves the right one unread.
+				const truth = decide(site.field(0, Field.left, node));
+				if (truth === (site.textOf(Part.operator, node) === "||")) {
+					if (facts) {
+						(copy === undefined ? facts.cfgFolded : copy.folded).set(
+							rangeKey(site, node),
+							truth
+						);
+					}
+					return;
+				}
 				condition(site.field(0, Field.left, node));
 				condition(site.field(0, Field.right, node));
 				return;
@@ -6585,9 +6623,34 @@ const checkNumbers = (code, filename, facts) => {
 		const returnOf = (argument) => {
 			if (inferring && signature.returns === null) {
 				signature.returns = typeOf(argument).type;
-			} else {
-				store(signature.returns, typeOf(argument), argument);
+				return;
 			}
+			const value = typeOf(argument);
+			// `return this.unexpected()`: a call that never returns, as TypeScript
+			// lets a `never` one stand for any type, Rust's `!`.
+			const callee =
+				site.type(argument) === NodeType.CallExpression
+					? site.field(0, Field.callee, argument)
+					: 0;
+			const called =
+				callee === 0
+					? undefined
+					: site.type(callee) === NodeType.Identifier
+						? signatures.get(site.name(callee))
+						: site.type(callee) === NodeType.MemberExpression &&
+							  !site.flag(Flag.computed, callee) &&
+							  site.type(site.field(0, Field.object, callee)) ===
+									NodeType.ThisExpression
+							? methodOf(
+									thisType,
+									site.name(site.field(0, Field.property, callee))
+								)
+							: undefined;
+			if (called !== undefined && called.diverges === true) {
+				if (facts) facts.diverging.add(rangeKey(site, argument));
+				return;
+			}
+			store(signature.returns, value, argument);
 		};
 
 		/**

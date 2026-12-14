@@ -3722,9 +3722,11 @@ const compile = async (
 									(site.type(init) === NodeType.MemberExpression &&
 										rootOf(init) !== 0 &&
 										(site.type(rootOf(init)) === NodeType.ThisExpression ||
-											// `const cached = stack[i]` of a `stack` bound so.
+											// `const cached = stack[i]` of a `stack` bound so, or
+											// of a static or a lent parameter.
 											(site.type(rootOf(init)) === NodeType.Identifier &&
-												bound.has(site.name(rootOf(init)))))))
+												(bound.has(site.name(rootOf(init))) ||
+													aliases.has(site.name(rootOf(init))))))))
 							) {
 								// `const t = this.next()`: lent when the call lends; `const s =
 								// this.stack[i]`, a field of `this`, lent as the field is.
@@ -3754,7 +3756,11 @@ const compile = async (
 					const aliases = new Set();
 					/** @type {Set<string>} */
 					const shadowed = new Set();
-					const written = facts.signatures.get(name);
+					// An `@overload`ed function reads as its copies are written.
+					const copies = facts.specializations.get(name);
+					const written = facts.signatures.get(
+						copies === undefined ? name : copies[0].name
+					);
 					// Only what is owned is lent back; a number is returned as it is.
 					const returnsOwned =
 						written !== undefined &&
@@ -3869,7 +3875,16 @@ const compile = async (
 					) {
 						return isStaticField(via, aliases, shadowed, name, bound);
 					}
-					if (site.flag(Flag.computed, node)) return false;
+					// An item of a static or a lent parameter, `pool.records[i]`.
+					if (
+						site.flag(Flag.computed, node) &&
+						!(
+							site.type(root) === NodeType.Identifier &&
+							aliases.has(site.name(root))
+						)
+					) {
+						return false;
+					}
 					return (
 						site.type(root) === NodeType.Identifier &&
 						(aliases.has(site.name(root)) ||
@@ -4033,7 +4048,8 @@ const compile = async (
 				}
 				const staticReturners = staticReturnersOf(site, functions);
 				lendersByFile.set(filename, staticReturners);
-				const lendsStatic = staticReturners.has(name);
+				// A copy of an `@overload`ed function lends as the function does.
+				const lendsStatic = staticReturners.has(name.replace(/#\d+$/, ""));
 				/**
 				 * @param {number} node an expression
 				 * @returns {boolean} whether it calls a function lending a static's field back
@@ -4959,7 +4975,10 @@ const compile = async (
 				 * @returns {ExpressionRef} whether it holds
 				 */
 				const truthOf = (given) => {
-					const node = liveOf(given);
+					let node = liveOf(given);
+					while (site.type(node) === NodeType.ParenthesizedExpression) {
+						node = liveOf(site.field(0, Field.expression, node));
+					}
 					// A condition, or part of one, the copy decides.
 					const decided =
 						folded === null ? undefined : folded.get(rangeKey(site, node));
@@ -10284,11 +10303,13 @@ const compile = async (
 								count > 0
 									? site.type(site.field(count - 1, Field.body, child))
 									: 0;
-							// A `continue` ends the turn of a loop the binding is declared in.
+							// A `continue` ends the turn of a loop the binding is declared in; a
+							// `return` written alone, `if (x) return (…)`, ends the path too.
 							if (
 								site.start(child) <= at &&
 								at < site.end(child) &&
 								(last === NodeType.ReturnStatement ||
+									type === NodeType.ReturnStatement ||
 									(last === NodeType.ContinueStatement && loopEnd === -1))
 							) {
 								cuts.push(child);
@@ -15458,6 +15479,14 @@ const compile = async (
 						lowerEffect(argument);
 						flushTemps();
 						lowerReturn(0);
+						return;
+					}
+					// `return this.unexpected()`: a call that never returns, Rust's `!`.
+					if (argument !== 0 && facts.diverging.has(rangeKey(site, argument))) {
+						lowerEffect(argument);
+						current.code.push(module.unreachable());
+						current.terminator = { kind: "unreachable" };
+						current = newBlock();
 						return;
 					}
 					// A method returning only `this` lends it back, as Rust's `&Self`.
