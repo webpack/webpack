@@ -12,33 +12,59 @@ describe("nodeApi", () => {
 		expect(HAS_NODE_API).toBe(true);
 	});
 
-	it("should load a built-in through process.getBuiltinModule", () => {
-		const getBuiltinModule = process.getBuiltinModule;
-		/** @type {string[]} */
-		const ids = [];
-		Reflect.set(process, "getBuiltinModule", (/** @type {string} */ id) => {
-			ids.push(id);
-			return util;
+	/**
+	 * Runs `fn` while `process.getBuiltinModule` is `value`, then restores it.
+	 * @param {((id: string) => unknown) | undefined} value the stand-in
+	 * @param {() => void} fn the code to run
+	 */
+	const withGetBuiltinModule = (value, fn) => {
+		const descriptor = Object.getOwnPropertyDescriptor(
+			process,
+			"getBuiltinModule"
+		);
+		// WHY: under Jest on Deno it is an accessor whose setter doesn't change what
+		// its getter returns, so an assignment would leave the real one in place
+		Object.defineProperty(process, "getBuiltinModule", {
+			value,
+			writable: true,
+			configurable: true
 		});
 		try {
-			/** @type {jest.Mock<typeof util, [], void>} */
-			const load = jest.fn(() => util);
-			expect(getNodeBuiltin("util", load)).toBe(util);
-			expect(ids).toEqual(["node:util"]);
-			expect(load).not.toHaveBeenCalled();
+			fn();
 		} finally {
-			process.getBuiltinModule = getBuiltinModule;
+			if (descriptor) {
+				Object.defineProperty(process, "getBuiltinModule", descriptor);
+			} else {
+				Reflect.deleteProperty(process, "getBuiltinModule");
+			}
 		}
+	};
+
+	it("should load a built-in through process.getBuiltinModule", () => {
+		/** @type {string[]} */
+		const ids = [];
+		withGetBuiltinModule(
+			(id) => {
+				ids.push(id);
+				return util;
+			},
+			() => {
+				/** @type {jest.Mock<typeof util, [], void>} */
+				const load = jest.fn(() => util);
+				expect(getNodeBuiltin("util", load)).toBe(util);
+				expect(ids).toEqual(["node:util"]);
+				expect(load).not.toHaveBeenCalled();
+			}
+		);
 	});
 
 	it("should call load without process.getBuiltinModule", () => {
-		const getBuiltinModule = process.getBuiltinModule;
-		Reflect.set(process, "getBuiltinModule", undefined);
-		try {
-			expect(getNodeBuiltin("util", () => require("util"))).toBe(util);
-		} finally {
-			process.getBuiltinModule = getBuiltinModule;
-		}
+		withGetBuiltinModule(undefined, () => {
+			/** @type {jest.Mock<typeof util, [], void>} */
+			const load = jest.fn(() => util);
+			expect(getNodeBuiltin("util", load)).toBe(util);
+			expect(load).toHaveBeenCalledTimes(1);
+		});
 	});
 
 	it("should report no Node.js API and load nothing without process.versions.node", () => {
