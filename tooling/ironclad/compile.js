@@ -2093,7 +2093,7 @@ const compile = async (
 		// Each program file's functions lending what they return, by path.
 		/** @type {Map<string, Set<string>>} */
 		const lendersByFile = new Map();
-		/** @type {Map<string, { prefix: string, globals: Map<string, string>, values: Map<string, number | bigint>, texts: Map<string, string>, enums: Set<string>, unreadable: Map<string, string>, mutable: Set<string> }>} */
+		/** @type {Map<string, { prefix: string, globals: Map<string, string>, values: Map<string, number | bigint>, texts: Map<string, string>, enums: Set<string>, unreadable: Map<string, string>, mutable: Set<string>, regexps: Map<string, RegExpEntry> }>} */
 		const fileGlobals = new Map();
 
 		/**
@@ -2627,6 +2627,12 @@ const compile = async (
 					// A `@mut` static stays one under the name this file gives it.
 					if (theirs.mutable.has(origin.name)) mutableStatics.add(local);
 					if (theirs.enums.has(origin.name)) enums.add(local);
+					// A regular expression another file declares, run as it runs there;
+					// one keeping a `lastIndex` keeps it there, which this file cannot reach.
+					const regexp = theirs.regexps.get(origin.name);
+					if (regexp !== undefined && !regexp.sticky && !regexp.global) {
+						regexps.set(local, regexp);
+					}
 				}
 			};
 			// Each function of `memory.js` in scope, by its local name.
@@ -3616,6 +3622,17 @@ const compile = async (
 				const found = new Set();
 				staticReturnersByFile.set(functions, found);
 				/**
+				 * @param {number} node a member chain, `a.b[c].d`
+				 * @returns {number} what it starts from
+				 */
+				const rootOf = (node) => {
+					let root = node;
+					while (site.type(root) === NodeType.MemberExpression) {
+						root = site.field(0, Field.object, root);
+					}
+					return root;
+				};
+				/**
 				 * @param {number} node a node
 				 * @param {number[]} returned where each `return` it holds gives a value, outside nested functions
 				 * @param {Set<string>} aliases each `const x = S` naming a static
@@ -3652,9 +3669,13 @@ const compile = async (
 							} else if (
 								site.type(id) === NodeType.Identifier &&
 								init !== 0 &&
-								site.type(init) === NodeType.CallExpression
+								(site.type(init) === NodeType.CallExpression ||
+									(site.type(init) === NodeType.MemberExpression &&
+										rootOf(init) !== 0 &&
+										site.type(rootOf(init)) === NodeType.ThisExpression))
 							) {
-								// `const t = this.next()`: lent when the call lends.
+								// `const t = this.next()`: lent when the call lends; `const s =
+								// this.stack[i]`, a field of `this`, lent as the field is.
 								bound.set(site.name(id), init);
 							} else if (site.type(id) === NodeType.Identifier) {
 								shadowed.add(site.name(id));
@@ -3758,10 +3779,7 @@ const compile = async (
 							)
 						);
 					}
-					if (
-						site.type(node) !== NodeType.MemberExpression ||
-						site.flag(Flag.computed, node)
-					) {
+					if (site.type(node) !== NodeType.MemberExpression) {
 						return false;
 					}
 					let root = site.field(0, Field.object, node);
@@ -3771,10 +3789,12 @@ const compile = async (
 					) {
 						root = site.field(0, Field.object, root);
 					}
-					// A method's own field, `this.place`, lent as Rust's `&mut self.place`.
+					// A method's own field, `this.place`, lent as Rust's `&mut self.place`;
+					// an item of one, `this.stack[i]`, as an item is lent as a field is.
 					if (site.type(root) === NodeType.ThisExpression) {
 						return dot > 0 && ownedReturners.has(name);
 					}
+					if (site.flag(Flag.computed, node)) return false;
 					return (
 						site.type(root) === NodeType.Identifier &&
 						(aliases.has(site.name(root)) ||
@@ -4199,8 +4219,18 @@ const compile = async (
 					}
 				}
 				// The innermost last; a `switch` has no `continueTo`.
-				/** @type {{ breakTo: Block, continueTo: Block | null, depth: number }[]} */
+				/** @type {{ breakTo: Block, continueTo: Block | null, depth: number, label?: string | null }[]} */
 				const loops = [];
+				// The label a `name: while (…)` gives the loop pushed next.
+				/** @type {string | null} */
+				let pendingLabel = null;
+				/**
+				 * @param {{ breakTo: Block, continueTo: Block | null, depth: number }} loop a loop or `switch` entered
+				 */
+				const pushLoop = (loop) => {
+					loops.push({ ...loop, label: pendingLabel });
+					pendingLabel = null;
+				};
 
 				/**
 				 * @param {Block} target where to go
@@ -4509,6 +4539,29 @@ const compile = async (
 					// A boxed value: a string or record goes in tagged, comes out by its pointer.
 					const boxedTo = boxedOf(unwrapped(to) || to);
 					const boxedFrom = boxedOf(unwrapped(from) || from);
+					// One boxed value to another holding more, or nothing to its `undefined`.
+					if (boxedTo !== null && boxedFrom !== null) return expression;
+					if (boxedTo !== null && isText(from) && from !== "string") {
+						const text = addLocal(binaryen.i32);
+						return module.block(
+							null,
+							[
+								module.local.set(text, expression),
+								module.if(
+									module.local.get(text, binaryen.i32),
+									boxPointer(
+										module.local.get(text, binaryen.i32),
+										BOXED_STRING
+									),
+									module.f64.reinterpret(module.i64.const(ABSENT_FLOAT_BITS))
+								)
+							],
+							binaryen.f64
+						);
+					}
+					if (boxedTo !== null && optionalBase(from) === "f64") {
+						return expression;
+					}
 					if (
 						boxedTo !== null &&
 						(from === "string" ||
@@ -5344,6 +5397,33 @@ const compile = async (
 						}
 						case NodeType.AssignmentExpression:
 							return lowerAssignment(node);
+						// `a, b`: each runs, the last gives the value.
+						case NodeType.SequenceExpression: {
+							const count = site.fieldCount(Field.expressions, node);
+							/** @type {ExpressionRef[]} */
+							const code = [];
+							for (let i = 0; i < count - 1; i++) {
+								const { expression, type } = lower(
+									site.field(i, Field.expressions, node)
+								);
+								code.push(
+									type === "void" ? expression : module.drop(expression)
+								);
+							}
+							const last = lower(
+								site.field(count - 1, Field.expressions, node),
+								hint
+							);
+							code.push(last.expression);
+							return {
+								expression: module.block(
+									null,
+									code,
+									wasmType(last.type, binaryen)
+								),
+								type: last.type
+							};
+						}
 						case NodeType.ConditionalExpression: {
 							const type = hint || typeAt(node);
 							return {
@@ -5359,15 +5439,24 @@ const compile = async (
 							const result = lowerCall(node);
 							// `map.get(key)` lends the map's value, as a function returning a
 							// static's field lends it; any other call makes one.
+							// A new array or object read in place, `stack().top`: Rust's
+							// temporary, released when the statement ends.
 							if (
 								isOwned(result.type) &&
 								tableReceiver(node) === node &&
 								!isStaticCall(node)
 							) {
-								throw new Refusal(
-									"a call's new array or object needs a `const` to own it",
-									site.start(node)
-								);
+								const temporary = addLocal(binaryen.i32);
+								pendingOwned.push([temporary, result.type]);
+								unwound(temporary, result.type);
+								return {
+									expression: module.local.tee(
+										temporary,
+										result.expression,
+										binaryen.i32
+									),
+									type: result.type
+								};
 							}
 							return result;
 						}
@@ -8902,6 +8991,23 @@ const compile = async (
 				 * @param {number} node an expression whose value is not used
 				 */
 				const lowerEffect = (node) => {
+					// A call giving something owned whose result is unused: it is let go,
+					// as Rust drops a temporary, `stack.pop();`.
+					if (
+						site.type(node) === NodeType.CallExpression &&
+						tableReceiver(node) === node &&
+						!isStaticCall(node)
+					) {
+						const result = lowerCall(node);
+						current.code.push(
+							result.type === "void"
+								? result.expression
+								: isOwned(result.type)
+									? releaseValue(result.type, result.expression)
+									: module.drop(result.expression)
+						);
+						return;
+					}
 					const { expression, type } = lower(node);
 					current.code.push(
 						type === "void" ? expression : module.drop(expression)
@@ -9515,7 +9621,7 @@ const compile = async (
 						}
 						jump(fallback);
 					}
-					loops.push({ breakTo: exit, continueTo: null, depth: scopes.length });
+					pushLoop({ breakTo: exit, continueTo: null, depth: scopes.length });
 					scopes.push(new Map());
 					if (held !== -1) {
 						declare(scopes[scopes.length - 1], "", {
@@ -13257,7 +13363,7 @@ const compile = async (
 						lentAt: () => true
 					};
 					if (place !== null) loans.push(loan);
-					loops.push({
+					pushLoop({
 						breakTo: exit,
 						continueTo: update,
 						depth: scopes.length
@@ -15205,7 +15311,12 @@ const compile = async (
 									});
 									continue;
 								}
-								if (owned && field) {
+								// A `@shared` field is taken as one holder more, below.
+								const sharedField =
+									isShared(type) &&
+									site.type(init) === NodeType.MemberExpression &&
+									!site.flag(Flag.computed, init);
+								if (owned && field && !sharedField) {
 									const local = addLocal(binaryen.i32);
 									current.code.push(
 										module.local.set(local, lendValue(init, type, lent, []))
@@ -15288,12 +15399,16 @@ const compile = async (
 									});
 									continue;
 								}
-								// A `@shared` instance of module state, `let tree = spareTree`: one holder more, owned.
+								// A `@shared` instance of module state, `let tree = spareTree`, or of a
+								// field, `const prevType = this.type`: one holder more, owned, as
+								// Rust's `Rc::clone`, so the field may be written meanwhile.
 								if (
 									isShared(type) &&
-									site.type(init) === NodeType.Identifier &&
-									!lookupLocal(site.name(init)) &&
-									globals.has(site.name(init))
+									((site.type(init) === NodeType.Identifier &&
+										!lookupLocal(site.name(init)) &&
+										globals.has(site.name(init))) ||
+										(site.type(init) === NodeType.MemberExpression &&
+											!site.flag(Flag.computed, init)))
 								) {
 									const local = addLocal(binaryen.i32);
 									current.code.push(module.local.set(local, sharedCopy(init)));
@@ -15491,7 +15606,7 @@ const compile = async (
 								ifTrue: body,
 								ifFalse: exit
 							};
-							loops.push({
+							pushLoop({
 								breakTo: exit,
 								continueTo: header,
 								depth: scopes.length
@@ -15508,7 +15623,7 @@ const compile = async (
 							const test = newBlock();
 							const exit = newBlock();
 							jump(body);
-							loops.push({
+							pushLoop({
 								breakTo: exit,
 								continueTo: test,
 								depth: scopes.length
@@ -15556,7 +15671,7 @@ const compile = async (
 											ifTrue: body,
 											ifFalse: exit
 										};
-							loops.push({
+							pushLoop({
 								breakTo: exit,
 								continueTo: update,
 								depth: scopes.length
@@ -15602,11 +15717,18 @@ const compile = async (
 						case NodeType.TryStatement:
 							lowerTry(node);
 							break;
+						case NodeType.LabeledStatement:
+							pendingLabel = site.name(site.field(0, Field.label, node));
+							lowerStatement(site.field(0, Field.body, node));
+							break;
 						case NodeType.BreakStatement:
 						case NodeType.ContinueStatement: {
-							// Labels are refused before, so the target is the innermost one.
+							// The innermost loop, or the one a label names, `continue outer`.
+							const label = site.field(0, Field.label, node);
 							let target = loops.length - 1;
-							if (site.type(node) === NodeType.ContinueStatement) {
+							if (label !== 0) {
+								while (loops[target].label !== site.name(label)) target--;
+							} else if (site.type(node) === NodeType.ContinueStatement) {
 								while (loops[target].continueTo === null) target--;
 							}
 							if (finalizers.some(({ loops: depth }) => depth > target)) {
@@ -15627,16 +15749,12 @@ const compile = async (
 									)
 								);
 							}
-							if (site.type(node) === NodeType.BreakStatement) {
-								const target = loops[loops.length - 1];
-								releaseDownTo(target.depth);
-								jump(target.breakTo);
-							} else {
-								let i = loops.length - 1;
-								while (loops[i].continueTo === null) i--;
-								releaseDownTo(loops[i].depth);
-								jump(/** @type {Block} */ (loops[i].continueTo));
-							}
+							releaseDownTo(loops[target].depth);
+							jump(
+								site.type(node) === NodeType.BreakStatement
+									? loops[target].breakTo
+									: /** @type {Block} */ (loops[target].continueTo)
+							);
 							current = newBlock();
 							break;
 						}
@@ -16506,7 +16624,8 @@ const compile = async (
 				texts: textValues,
 				enums,
 				unreadable,
-				mutable: mutableStatics
+				mutable: mutableStatics,
+				regexps
 			});
 			return exports;
 		};

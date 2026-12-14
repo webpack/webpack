@@ -926,7 +926,6 @@ describe("ironclad/compile", () => {
 			[
 				"refused.js:6:1: CallExpression is not supported yet",
 				"refused.js:30:9: `**` on `i32` is not supported yet",
-				"refused.js:37:2: LabeledStatement is not supported yet",
 				"refused.js:46:2: `count` is not a local of a number type",
 				"refused.js:54:9: CallExpression is not supported yet",
 				"refused.js:62:6: a variable needs a number type and an initial value",
@@ -942,7 +941,7 @@ describe("ironclad/compile", () => {
 				"refused.js:149:2: CallExpression is not supported yet",
 				"refused.js:159:2: `limit` is a module-level constant",
 				"refused.js:169:2: `MAXIMUM_PAGES` of memory.js is not supported yet",
-				"refused.js:201:2: a call's new array or object needs a `const` to own it",
+				"refused.js:202:9: an expression needs a number type",
 				"refused.js:213:15: leaving a `try` by `break` or `continue` is not supported yet",
 				"refused.js:235:9: an expression needs a number type",
 				"refused.js:243:9: MemberExpression is not supported yet",
@@ -1222,7 +1221,6 @@ describe("ironclad/compiled programs", () => {
 				"refused-arrays.js:61:1: a class may extend only a class of the program",
 				"refused-arrays.js:71:3: `Counter` is left out: only constructors and methods are supported in a class yet",
 				"refused-arrays.js:81:2: only constructors and methods are supported in a class yet",
-				"refused-arrays.js:96:9: a call's new array or object needs a `const` to own it",
 				"refused-arrays.js:114:1: the field `closer` holds a value with `@drop`, which only its holder's `@drop` could run: not supported yet",
 				"refused-arrays.js:149:9: `Square.area` overrides `Shape.area` with another signature: an override takes and returns what it overrides, and borrows `this` alike",
 				"refused-arrays.js:157:9: CallExpression is not supported yet",
@@ -3059,6 +3057,19 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("kept", [
 					["w", 0],
 					["w", 3]
+				])
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on scanning as the parser does: labeled loops, another file's regular expression and temporaries", async () => {
+		expect(
+			await differences("parser-scanning", [
+				...callsOf("lines", [["a\nb"], ["a\n  \nb\n"], [""], ["\r\n\u2028x"]]),
+				...callsOf("contexts", [
+					["({[", 1],
+					["(", 3],
+					["{{", 0]
 				])
 			])
 		).toEqual([]);

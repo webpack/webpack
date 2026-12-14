@@ -21385,7 +21385,7 @@ declare class JavascriptSyntaxParser extends JavascriptTokenizer {
 	awaitPos: number;
 	yieldPos: number;
 	labels: LabelLike[];
-	undefinedExports: Record<string, number>;
+	undefinedExports: Map<string, number>;
 	scopeStack: ParserScope[];
 	privateNameStack: any[];
 	enterScope(flags: number): void;
@@ -32159,13 +32159,9 @@ declare abstract class ParserScope {
 	firstLexical?: string;
 	hoisted?: (number | NodeLike)[];
 }
-
-/**
- * The `loc` a node carries when `options.locations` is on.
- */
 declare class ParserSourceLocation {
 	constructor(
-		p: { sourceFile: null | string },
+		p: SourceNamer,
 		start?: null | PositionLike,
 		end?: null | PositionLike
 	);
@@ -38547,6 +38543,13 @@ declare class SourceMapSource extends Source {
 }
 
 /**
+ * what names a location's source: the parser, or any object with its `sourceFile`
+ */
+declare interface SourceNamer {
+	sourceFile: null | string;
+}
+
+/**
  * Defines the source position type used by this module.
  */
 declare interface SourcePosition {
@@ -40949,7 +40952,7 @@ declare class Token {
 	start: number;
 	end: number;
 	loc?: ParserSourceLocation;
-	range?: number[];
+	range?: [number, number];
 }
 
 /**
