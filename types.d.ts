@@ -41439,23 +41439,7 @@ declare interface _functionDefineConfig {
 	 */
 	<T extends MaybePromise<Configuration | MultiConfiguration>>(config: T): T;
 }
-declare interface _functionSyntaxCoreFunction_1 {
-	/**
-	 * Parse a program, ECMA-262 §16.1 or §16.2, into a `SyntaxTree` read through
-	 * `A`, its node ids valid until the next JavaScript parse.
-	 */
-	(
-		input: string,
-		pos?: number,
-		options?: JavascriptParseOptions & { parseError?: undefined }
-	): number;
-	(
-		input: string,
-		pos?: number,
-		options?: JavascriptParseOptions
-	): undefined | number;
-}
-declare interface _functionSyntaxCoreFunction_2 {
+declare interface _functionSyntaxCore {
 	/**
 	 * Decode HTML character references in a string. Handles all numeric
 	 * references (with WHATWG remap of 0x00, surrogates, out-of-range, and the
@@ -41479,6 +41463,22 @@ declare interface _functionSyntaxCoreFunction_2 {
 		isAttribute: undefined | boolean,
 		withMap: true
 	): DecodedEntitiesWithMap;
+}
+declare interface _functionSyntaxParser {
+	/**
+	 * Parse a program, ECMA-262 §16.1 or §16.2, into a `SyntaxTree` read through
+	 * `A`, its node ids valid until the next JavaScript parse.
+	 */
+	(
+		input: string,
+		pos?: number,
+		options?: JavascriptParseOptions & { parseError?: undefined }
+	): number;
+	(
+		input: string,
+		pos?: number,
+		options?: JavascriptParseOptions
+	): undefined | number;
 }
 declare interface _functionSyntaxPrinter {
 	/**
@@ -43616,7 +43616,7 @@ declare namespace exports {
 					pos?: number,
 					strict?: boolean
 				) => string;
-				export let parseProgram: _functionSyntaxCoreFunction_1;
+				export let parseProgram: _functionSyntaxParser;
 				export let parsedTree: () => null | JavascriptSyntaxTree;
 				export let printEarlyIn: (early: Map<number, number>) => void;
 				export let readParsedTree: (
@@ -44530,7 +44530,7 @@ declare namespace exports {
 					input: string
 				) => undefined | "utf8" | "other";
 				export let declaresUtf8: (input: string) => boolean;
-				export let decodeEntities: _functionSyntaxCoreFunction_2;
+				export let decodeEntities: _functionSyntaxCore;
 				export let decodeXmlAttribute: (value: string) => string;
 				export let decodeXmlEntities: (value: string) => string;
 				export let escapeAttribute: (
