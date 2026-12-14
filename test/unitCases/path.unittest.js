@@ -35,6 +35,22 @@ const runRecorded = (module, [moduleName, name, args]) => {
 	}
 };
 
+// WHY: the `URL` of Deno departs from the URL standard for `file:` URLs (it drops an
+// empty segment, keeps `C|` and refuses some hosts), so cases that reach it can't
+// match what Node.js recorded; Node.js, Bun and browsers follow the standard
+const URL_FOLLOWS_STANDARD = new URL("file:////a").pathname === "//a";
+const NONSTANDARD_URL_CASES = new Set(
+	[
+		["fileURLToPath", "file:///C|/a", false],
+		["fileURLToPath", "file:///C|/a", true],
+		["fileURLToPath", "file:////a", false],
+		["fileURLToPath", "file://xn----/a", true],
+		["pathToFileURL", "\\\\a\\\\b\\c", true]
+	].map(([name, input, windows]) =>
+		JSON.stringify(["url", name, [input, { windows }]])
+	)
+);
+
 /**
  * @param {import("../../lib/util/path")} module our path module
  * @param {RecordedCase[]} group cases to run
@@ -44,8 +60,10 @@ const recordedDifferences = (module, group) =>
 	group
 		.filter(
 			(recorded) =>
+				(URL_FOLLOWS_STANDARD ||
+					!NONSTANDARD_URL_CASES.has(JSON.stringify(recorded.slice(0, 3)))) &&
 				JSON.stringify(runRecorded(module, recorded)) !==
-				JSON.stringify(recorded[3])
+					JSON.stringify(recorded[3])
 		)
 		.map((recorded) => JSON.stringify(recorded));
 
