@@ -1,0 +1,8 @@
+[
+	{
+		"mode": "minify",
+		"compress": { "inline": false, "unused": false },
+		"mangle": false,
+		"behavior": true
+	}
+]

@@ -12,7 +12,6 @@ const SWC_SMALLER_BY_REASON = [
 		"a second pass of webpack's own output closes it, which the one pass is still to do: `JS_PASSES=2` measures it",
 		[
 			"swc minifier: fixture/issues/11083/input.js",
-			"swc minifier: fixture/issues/11512/input.js",
 			"swc minifier: fixture/issues/11977/input.js",
 			"swc minifier: fixture/issues/12404/input.js",
 			"swc minifier: fixture/issues/12643/runtime/input.js",
@@ -581,12 +580,18 @@ const SWC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"swc takes a comparison of unknown operands, and a class's computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
+		"swc drops unread `==` and `!=` after keeping their operands' effects; webpack keeps possible operand conversion by default unless one side is `null` or `undefined`",
+		["terser compress: reduce_vars/side_effects_assign"]
+	],
+	[
+		"swc extracts an unused class's instance computed keys without converting them to property keys; webpack keeps the class where those keys are not known primitives",
 		[
-			"swc minifier: fixture/pr/11814_class_effect_order/input.js",
-			"terser compress: class-properties/class_expression_properties_side_effects",
-			"terser compress: reduce_vars/side_effects_assign"
+			"terser compress: class-properties/class_expression_properties_side_effects"
 		]
+	],
+	[
+		"swc takes a relation of unknown operands, and a class's static computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
+		["swc minifier: fixture/pr/11814_class_effect_order/input.js"]
 	]
 ];
 

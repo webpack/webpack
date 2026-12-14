@@ -13,12 +13,9 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: ecmascript/is_literal_value.rs:test_object_expression:d354a195",
 			"oxc minifier: ecmascript/value_type.rs:logical_tests:a75ae814",
-			"oxc minifier: peephole/compression_pass.rs:redeclarations_with_synthetic_spans:7c0ead91",
 			"oxc minifier: peephole/compression_pass.rs:redeclarations_with_synthetic_spans:d7caf3c1",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:91bc3c40",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:b7f227f5",
-			"oxc minifier: peephole/fold_constants.rs:test_fold_object_spread_drop_walks_argument_refs:2dfff3ce",
-			"oxc minifier: peephole/fold_constants.rs:test_fold_object_spread_drop_walks_argument_refs:f3c4025e",
 			"oxc minifier: peephole/inline.rs:inline_constant_iife_arguments:dfbac248",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:c33cbaec",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_dont_test_block_scoped_variables_in_loops:4e4b6818",
@@ -29,7 +26,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/remove_unused_expression.rs:test_template_literal_drop_walks_removed_element_refs:939506c1",
 			"oxc minifier: peephole/statement_fusion.rs:fuse_into_label:0b9d916c",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding_after_removed_var:3f7efff2",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding_after_removed_var:a684d82d",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding_after_removed_var:d7caf3c1",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:27442282",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:8e3f76ac",
@@ -236,8 +232,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc drops a redundant last `return`, `break` or `continue`, as oxc's `peephole/minimize_exit_points.rs` tests show",
 		[
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:89835515"
+			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839"
 		]
 	],
 	[
@@ -503,6 +498,13 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
+		"webpack's `?:` return chain with `void 0` is four raw bytes shorter here, but oxc's `if` and bare `return` spelling gzips one byte smaller",
+		[
+			"terser compress: hoist_props/issue_3021",
+			"swc exec: terser_hoist_props_issue_3021"
+		]
+	],
+	[
 		"constant folding: webpack writes a computed value (a string, `NaN`, an element) where the rival keeps the expression that makes it",
 		[
 			"terser compress: template-string/template_string_with_predefined_constants"
@@ -677,72 +679,84 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc takes a comparison of unknown operands, and a class's computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
+		"oxc drops unread `==` and `!=` after keeping their operands' effects; webpack keeps possible operand conversion by default unless one side is `null` or `undefined`",
 		[
-			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:058afa31",
 			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:555ee678",
-			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:7bd2777e",
 			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:cf3a7dde",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:156dadf3",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:1858505e",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:1d67a2fc",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:369df498",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:394a686b",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:5090748d",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:a492ec49",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:b6119d66",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:cabc043b",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:d4988615",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:efc0b045",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:05b9c5f0",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:322c59dc",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:39cbe30b",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:3a822217",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:7e88047a",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:815d85c1",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:9208254b",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:92dd079c",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:aaaa534d",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:b09fd6d1",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:d5113039",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:f8f69924",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:3d0fe40c",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:c151d708",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:ed6fc98f",
-			"oxc minifier: ecmascript/value_type.rs:binary_tests:058afa31",
 			"oxc minifier: ecmascript/value_type.rs:binary_tests:555ee678",
-			"oxc minifier: ecmascript/value_type.rs:binary_tests:7bd2777e",
 			"oxc minifier: ecmascript/value_type.rs:binary_tests:cf3a7dde",
 			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:7e88047a",
 			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:9208254b",
 			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:b547ada5",
 			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:f215918a",
-			"oxc minifier: peephole/manual_pure_functions.rs:relational:b7ef1faa",
-			"oxc minifier: peephole/minimize_conditions.rs:test_derived_constructor_this_in_nested_class_computed_key:61c56af4",
-			"oxc minifier: peephole/minimize_conditions.rs:test_derived_constructor_this_in_nested_class_computed_key:baf7b14b",
 			"oxc minifier: peephole/remove_dead_code.rs:test_fold_block:737815d1",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:0afd5ce2",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:2f9eb778",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:70ad205b",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:73a182af",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:8aac6e9f",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:e35a5f70",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:22c4b3b4",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_binary_expression:4fa0b744",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_remove_unused_this:1fd47091",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_update_expression_respects_property_read_side_effects:d5c96150",
 			"swc exec: terser_reduce_vars_side_effects_assign",
-			"swc minifier: fixture/simple/sequences/.0001/input.js",
-			"terser compress: drop-unused/unused_class_which_might_throw_2",
-			"terser compress: drop-unused/unused_class_which_might_throw_3",
-			"terser compress: drop-unused/unused_class_which_might_throw_4",
 			"terser compress: issue-143/transformation_sort_order_equal",
-			"terser compress: issue-143/transformation_sort_order_greater_or_equal",
-			"terser compress: issue-143/transformation_sort_order_lesser_or_equal",
 			"terser compress: issue-143/transformation_sort_order_unequal",
 			"terser compress: lhs_constants/lhs_constants",
+			"terser compress: reduce_vars/side_effects_assign"
+		]
+	],
+	[
+		"oxc extracts an unused class's instance computed keys without converting them to property keys; webpack keeps the class where those keys are not known primitives",
+		[
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:156dadf3",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:1d67a2fc",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:369df498",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:394a686b",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:a492ec49",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:b6119d66",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:cabc043b",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:d4988615",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:efc0b045",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:c151d708",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:ed6fc98f",
+			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:70ad205b",
+			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:73a182af",
+			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:e35a5f70",
+			"oxc minifier: peephole/remove_unused_expression.rs:test_remove_unused_this:1fd47091",
+			"terser compress: drop-unused/unused_class_which_might_throw_2",
+			"terser compress: drop-unused/unused_class_which_might_throw_3",
+			"terser compress: drop-unused/unused_class_which_might_throw_4"
+		]
+	],
+	[
+		"oxc extracts an unused class's heritage and computed keys as bare reads; webpack keeps the class's heritage validation and key conversions",
+		[
+			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:8aac6e9f"
+		]
+	],
+	[
+		"oxc takes a relation of unknown operands, and a class's static computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
+		[
+			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:058afa31",
+			"oxc minifier: ecmascript/is_int32_or_uint32.rs:binary_tests:7bd2777e",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:1858505e",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:5090748d",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:05b9c5f0",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:322c59dc",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:3a822217",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:92dd079c",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_binary_expressions:d5113039",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:3d0fe40c",
+			"oxc minifier: ecmascript/value_type.rs:binary_tests:058afa31",
+			"oxc minifier: ecmascript/value_type.rs:binary_tests:7bd2777e",
+			"oxc minifier: peephole/manual_pure_functions.rs:relational:b7ef1faa",
+			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:0afd5ce2",
+			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:2f9eb778",
+			"swc minifier: fixture/simple/sequences/.0001/input.js",
+			"terser compress: issue-143/transformation_sort_order_greater_or_equal",
+			"terser compress: issue-143/transformation_sort_order_lesser_or_equal",
 			"terser compress: pure_funcs/relational",
-			"terser compress: reduce_vars/side_effects_assign",
 			"terser compress: typescript/typescript_disabled_call_type_parameters_are_valid_js"
 		]
 	]

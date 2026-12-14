@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known bug: names are ranked before unused classes disappear, so another pass ranks source characters differently"
+	}
+]

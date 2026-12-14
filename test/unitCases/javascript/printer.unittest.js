@@ -20,7 +20,7 @@ const { createUnicode } = require("../../../lib/javascript/syntax").printer;
 /**
  * The one-pass minify: one JavaScript `SourceProcessor` run.
  * @param {string} source the source
- * @param {import("../../../lib/javascript/syntax-parser").JavascriptProcessOptions} options its options, `compress` or `mangle` among them
+ * @param {ProcessOptions & Partial<import("../../../lib/util/SourceProcessor").SourceMapOptions>} options its process options and optional source map input
  * @returns {{ code: string }} the minified code
  */
 const minifyOnePass = (source, options) => {
@@ -5581,5 +5581,76 @@ describe("what a function's body names, across runs", () => {
 		expect(runProgram(minifyOnePass(source, options).code)).toBe(
 			runProgram(source)
 		);
+	});
+});
+
+describe("one-pass bare return chains", () => {
+	it("should print a nested bare exit as undefined while preserving async generators", () => {
+		const source = fixture("javascript", "minify-bare-return-chain");
+		const options = {
+			compress: { inline: false, unused: false },
+			mangle: false
+		};
+		const code = minifyOnePass(source, options).code;
+		expect(code).toContain("function choose(d,a,b,c){return d?a?b:void 0:c}");
+		expect(code).toContain(
+			"function chooseElse(d,a,b,c){return d?a?b:void 0:c}"
+		);
+		expect(code).toContain(
+			"function chooseEffect(d,a,value){return d?a?value():void 0:value()}"
+		);
+		expect(code).toContain(
+			"async function*chooseAsync(d,a,b,c){if(d){if(a)return b;return}return c}"
+		);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("one-pass primitive instance keys", () => {
+	it("should keep key effects and exceptions after dropping unused classes", () => {
+		const source = fixture("javascript", "minify-primitive-instance-keys");
+		const options = { compress: {}, module: true, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		for (const name of ["UpdateKey", "AfterKey", "BeforeKey"]) {
+			expect(code).not.toContain(`class ${name}`);
+		}
+		for (const name of [
+			"ObjectKey",
+			"StaticKey",
+			"InvalidHeritage",
+			"UnknownHeritage"
+		]) {
+			expect(code).toContain(`class ${name}`);
+		}
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("one-pass mapped folds", () => {
+	it.each([
+		"one-pass-bare-catch-redeclaration",
+		"one-pass-discarded-closure-writes",
+		"one-pass-folded-call-template",
+		"one-pass-unused-redeclared-bindings",
+		"minify-folded-call-heritage"
+	])("should print %s the same with a source map", (name) => {
+		const source = fixture("javascript", name);
+		const options = {
+			compress: { toplevel: true },
+			module: true,
+			mangle: false
+		};
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(minifyOnePass(source, options).code);
 	});
 });

@@ -139,13 +139,13 @@ var first,first;console.log(typeof first);var set=1,set;console.log(set);functio
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("undefined"),console.log(1),console.log(",2"),console.log(function(){try{throw 1}catch(error){var error;return error}}()),console.log(3);
+console.log("undefined"),console.log(1),console.log(",2"),console.log(function(){try{throw 1}catch(error){return error}}()),console.log(3);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var first;console.log(typeof first);var set=1;console.log(set);function local(){return",2"}console.log(local());function caught(){try{throw 1}catch(error){var error;return error}}console.log(caught());function parameter(value){return value}console.log(parameter(3));
+var first;console.log(typeof first);var set=1;console.log(set);function local(){return",2"}console.log(local());function caught(){try{throw 1}catch(error){return error}}console.log(caught());function parameter(value){return value}console.log(parameter(3));
 ```
 
 ## prints {"mode":"copy"}: code
