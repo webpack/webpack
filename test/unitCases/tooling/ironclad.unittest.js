@@ -2965,6 +2965,41 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on a `boolean | C` option, one pointer with spare values, its instance shared by its holders", async () => {
+		const fs = require("fs");
+		const {
+			compile,
+			instantiate
+		} = require("../../../tooling/ironclad/compile");
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/bool-or-class.js"
+		);
+		const compiled = instantiate(
+			await compile(fs.readFileSync(file, "utf8"), "bool-or-class.js", file)
+		);
+		const javascript = require(file);
+		const kept = compiled["ironclad.liveBlocks"]();
+		/**
+		 * @param {Record<string, (...args: unknown[]) => unknown>} program the program
+		 * @returns {unknown[]} what each kind of option gives
+		 */
+		const runs = (program) => {
+			const log = /** @type {{ release?: () => void }} */ (program.makeLog());
+			const results = [
+				program.run("a b", { log: true }),
+				program.run("a b", { log: false }),
+				program.run("a b", {}),
+				program.run("c d e", { log }),
+				program.run("f", { log })
+			];
+			if (log.release !== undefined) log.release();
+			return results;
+		};
+		expect(runs(compiled)).toEqual(runs(javascript));
+		expect(compiled["ironclad.liveBlocks"]()).toBe(kept);
+	});
+
 	it("matches Node.js on slots keyed by a module's symbols and a typedef read as the class its values are", async () => {
 		expect(
 			await differences("symbol-slots", [

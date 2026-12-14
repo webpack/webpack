@@ -31,6 +31,7 @@ const {
 	GLOBAL_CONSTANTS,
 	MATCH,
 	MODULE_EXPORT,
+	boolClassOf,
 	charCodeLiteral,
 	checkSubset,
 	emptyFacts,
@@ -4258,6 +4259,17 @@ const compile = async (
 				 */
 				const convert = (expression, from, to, node) => {
 					if (from === to) return expression;
+					// `bool | C` where `instanceof` narrowed it, or a `C` going in one: the same pointer.
+					const held = boolClassOf(from) || boolClassOf(to);
+					if (
+						held !== null &&
+						(held === to ||
+							held === from ||
+							optionalBase(to) === held ||
+							optionalBase(from) === held)
+					) {
+						return expression;
+					}
 					const fromBase = optionalBase(from);
 					const toBase = optionalBase(to);
 					// Used as what it holds, a `T | undefined` stops the program at `undefined`, as `unwrap`.
@@ -4743,6 +4755,28 @@ const compile = async (
 								return {
 									expression:
 										operator === "===" ? absent : module.i32.eqz(absent),
+									type: "bool"
+								};
+							}
+							// `log === true` of a `bool | C`: `true` is 1 and `false` 2 there.
+							for (const [union, flag] of [
+								[left, right],
+								[right, left]
+							]) {
+								const unionType = typeAt(union);
+								if (
+									(operator !== "===" && operator !== "!==") ||
+									boolClassOf(unionType) === null ||
+									typeAt(flag) !== "bool"
+								) {
+									continue;
+								}
+								const same = module.i32.eq(
+									valueAs(union, unionType),
+									module.i32.sub(module.i32.const(2), valueAs(flag, "bool"))
+								);
+								return {
+									expression: operator === "===" ? same : module.i32.eqz(same),
 									type: "bool"
 								};
 							}
@@ -6136,6 +6170,51 @@ const compile = async (
 						site.type(right) === NodeType.Identifier && !isUndefined(right)
 							? lookup(site.name(right), right)
 							: null;
+					// A `@shared` instance: the module holds it, one holder more, letting go of the old.
+					if (isShared(target.type)) {
+						const next = addLocal(binaryen.i32);
+						const get = () => module.local.get(next, binaryen.i32);
+						const at = holdersAt(target.type);
+						const global = /** @type {string} */ (target.global);
+						/** @type {ExpressionRef[]} */
+						const code = [];
+						if (isUndefined(right)) {
+							code.push(module.local.set(next, module.i32.const(0)));
+						} else if (from !== null && from.mode !== "own") {
+							code.push(
+								module.local.set(next, readBinding(from, binaryen.i32)),
+								module.if(
+									get(),
+									module.i32.store(
+										at,
+										4,
+										get(),
+										module.i32.add(
+											module.i32.load(at, 4, get()),
+											module.i32.const(1)
+										)
+									)
+								)
+							);
+						} else {
+							code.push(
+								module.local.set(
+									next,
+									from !== null
+										? moveValue(right, [])
+										: ownedValue(right, target.type)
+								)
+							);
+						}
+						code.push(
+							releaseValue(
+								target.type,
+								module.global.get(global, binaryen.i32)
+							),
+							module.global.set(global, get())
+						);
+						return module.block(null, code);
+					}
 					return module.global.set(
 						/** @type {string} */ (target.global),
 						isUndefined(right)
@@ -13434,9 +13513,29 @@ const compile = async (
 				 * @returns {Lowered} whether it is one
 				 */
 				const lowerInstanceOf = (left, right) => {
-					const type = typeAt(left);
+					const written = typeAt(left);
 					const tested =
 						site.type(right) === NodeType.Identifier ? site.name(right) : "";
+					// `bool | C` holds an instance where it is no spare value, at 4 or past.
+					const held = boolClassOf(written);
+					if (held !== null && programClasses.has(tested)) {
+						const value = addLocal(binaryen.i32);
+						const narrowed = extendsClass(held, tested)
+							? module.i32.ge_u(
+									module.local.get(value, binaryen.i32),
+									module.i32.const(4)
+								)
+							: module.i32.const(0);
+						return {
+							expression: module.block(
+								null,
+								[module.local.set(value, valueAs(left, written)), narrowed],
+								binaryen.i32
+							),
+							type: "bool"
+						};
+					}
+					const type = written;
 					if (!programClasses.has(type) || !programClasses.has(tested)) {
 						throw new Refusal(
 							"`instanceof` tests an instance against a class of the program",
@@ -15497,6 +15596,18 @@ const instantiate = (compiled) => {
 	 * @returns {unknown} the value WebAssembly takes for that type; a string a new copy the program releases
 	 */
 	const toWasm = (type, value) => {
+		// `bool | C`: `undefined` 0, `true` 1, `false` 2, else the instance a facade reads.
+		if (boolClassOf(type) !== null) {
+			if (value === undefined || value === null) return 0;
+			if (typeof value === "boolean") return value ? 1 : 2;
+			const lent = facades.get(/** @type {Record<string, unknown>} */ (value));
+			if (lent === undefined || !lent.root.live) {
+				throw new Error(
+					"ironclad: only a live instance a call returned is passed in"
+				);
+			}
+			return lent.address;
+		}
 		const element =
 			type === null ? null : listElement(optionalBase(type) || type);
 		if (element !== null) {
