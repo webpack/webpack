@@ -1531,7 +1531,7 @@ declare abstract class ByTypeGenerator<
 		error: Error,
 		module: Built<NormalModule>,
 		generateContext: GenerateContext
-	) => null | Source;
+	) => null | Source | Promise<null | Source>;
 }
 declare const CIRCULAR_CONNECTION: unique symbol;
 
@@ -13054,8 +13054,12 @@ declare class Generator<TModule extends NormalModule = NormalModule> {
 
 	/**
 	 * Generates generated code for this runtime module.
+	 * Returns the code, or a promise of it when generation is asynchronous.
 	 */
-	generate(module: Built<TModule>, __1: GenerateContext): null | Source;
+	generate(
+		module: Built<TModule>,
+		__1: GenerateContext
+	): null | Source | Promise<null | Source>;
 
 	/**
 	 * Returns the reason this module cannot be concatenated, when one exists.
