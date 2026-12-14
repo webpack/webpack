@@ -2965,6 +2965,52 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on a host's arrays lent for one call: pushed to, cut, kept in module state and written back", async () => {
+		const fs = require("fs");
+		const {
+			compile,
+			instantiate
+		} = require("../../../tooling/ironclad/compile");
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/host-arrays.js"
+		);
+		const compiled = instantiate(
+			await compile(fs.readFileSync(file, "utf8"), "host-arrays.js", file)
+		);
+		const javascript = require(file);
+		// What the module's state holds from its start on, not a leak.
+		const kept = compiled["ironclad.liveBlocks"]();
+		/** @type {[string, number[] | undefined, string[] | undefined][]} */
+		const cases = [
+			["a! b!! c", [7], []],
+			["x? y!", [1, 2], ["w"]],
+			["plain words", [], undefined],
+			["no array", undefined, ["z"]]
+		];
+		for (const [text, found, words] of cases) {
+			/**
+			 * @param {(text: string, options: object) => unknown} collect the function
+			 * @returns {unknown[]} what it gave, and the arrays after
+			 */
+			const run = (collect) => {
+				const options = {
+					found: found === undefined ? undefined : [...found],
+					words: words === undefined ? undefined : [...words]
+				};
+				return [collect(text, options), options.found, options.words];
+			};
+			expect(
+				run(
+					/** @type {(text: string, options: object) => unknown} */ (
+						compiled.collect
+					)
+				)
+			).toEqual(run(javascript.collect));
+		}
+		expect(compiled["ironclad.liveBlocks"]()).toBe(kept);
+	});
+
 	it("matches Node.js on a union of numbers and one string, compiled as an `f64` whose string is its own NaN", async () => {
 		expect(
 			await differences("literal-unions", [
@@ -5864,7 +5910,7 @@ describe("ironclad/runtime linking", () => {
 		await expect(
 			compile(readFileSync(LISTS, "utf8"), "lists.js", LISTS)
 		).rejects.toThrow(
-			"arrays.js:166:1: ExpressionStatement is not supported yet"
+			`arrays.js:${changed.split("\n").length - 1}:1: ExpressionStatement is not supported yet`
 		);
 	});
 

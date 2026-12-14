@@ -1375,6 +1375,8 @@ const compile = async (
 		let usesMatches = false;
 		// Whether a program uses `Array<T>`, so `arrays.js` is compiled in with it.
 		let usesLists = false;
+		// Whether a host's array is lent in, for `instantiate` to copy in and write back.
+		let usesLentArrays = false;
 		/** @type {Set<string>} */
 		const listGlues = new Set();
 		// Each exported function's parameter defaults, for the host to give when a call leaves one out.
@@ -2063,7 +2065,14 @@ const compile = async (
 				const array = () => module.local.get(0, binaryen.i32);
 				const index = () => module.local.get(1, binaryen.i32);
 				/** @type {ExpressionRef[]} */
-				const code = [module.if(module.i32.eqz(array()), module.return())];
+				const code = [
+					module.if(module.i32.eqz(array()), module.return()),
+					// A host's array lent for the call is `instantiate`'s to write back and free.
+					module.if(
+						module.call(`${ARRAYS_PREFIX}arrayLent`, [array()], binaryen.i32),
+						module.return()
+					)
+				];
 				if (isOwned(element) || isText(element)) {
 					code.push(
 						module.block("done", [
@@ -2226,6 +2235,15 @@ const compile = async (
 				const base = `${kind}:${typeName}.${property}`;
 				const name = `ironclad.host.${base}`;
 				if (hostImports[base] !== undefined) return { name, member };
+				// A host's array is lent for the call, copied in and written back.
+				if (
+					kind === "get" &&
+					member.type !== null &&
+					listElement(optionalBase(member.type) || member.type) !== null
+				) {
+					usesLentArrays = true;
+					usesLists = true;
+				}
 				hostImports[base] = {
 					kind,
 					property,
@@ -6252,7 +6270,9 @@ const compile = async (
 						site.type(left) === NodeType.MemberExpression &&
 						!site.flag(Flag.computed, left) &&
 						site.name(site.field(0, Field.property, left)) === "length" &&
-						listElement(typeAt(site.field(0, Field.object, left))) !== null
+						listElement(
+							unwrapped(typeAt(site.field(0, Field.object, left))) || ""
+						) !== null
 					) {
 						return lowerTruncate(left, right);
 					}
@@ -10207,7 +10227,8 @@ const compile = async (
 				const lowerTruncate = (target, right) => {
 					usesLists = true;
 					const object = site.field(0, Field.object, target);
-					const type = typeAt(object);
+					// An array that may be `undefined` is cut as what it holds, as `unwrap` reads it.
+					const type = /** @type {string} */ (unwrapped(typeAt(object)));
 					const listed = /** @type {string} */ (listElement(type));
 					const array = addLocal(binaryen.i32);
 					const wanted = addLocal(binaryen.i32);
@@ -11288,6 +11309,14 @@ const compile = async (
 						isShared(typeAt(node))
 					) {
 						return sharedCopy(node);
+					}
+					// A host's array, lent for the call: held as owned, its drop doing nothing.
+					if (
+						site.type(node) === NodeType.MemberExpression &&
+						facts.hosts.has(typeAt(site.field(0, Field.object, node))) &&
+						listElement(optionalBase(type) || type) !== null
+					) {
+						return lower(node, type).expression;
 					}
 					if (site.type(node) === NodeType.LogicalExpression) {
 						const left = site.field(0, Field.left, node);
@@ -15114,6 +15143,17 @@ const compile = async (
 				"ironclad.liveBlocks"
 			);
 		}
+		// What `instantiate` lends a host's arrays with, and frees them once written back.
+		if (usesLentArrays) {
+			module.addFunctionExport(
+				`${ARRAYS_PREFIX}arrayLend`,
+				"ironclad.arrayLend"
+			);
+			module.addFunctionExport(
+				`${ARRAYS_PREFIX}arrayReturn`,
+				"ironclad.arrayReturn"
+			);
+		}
 		if (usesToInt32) addToInt32(module, binaryen);
 		if (usesArrayHelpers) addArrayHelpers(module, binaryen);
 		if (usesFind) addFindHelpers(module, binaryen);
@@ -15377,6 +15417,13 @@ const instantiate = (compiled) => {
 	 * @returns {unknown} the value WebAssembly takes for that type; a string a new copy the program releases
 	 */
 	const toWasm = (type, value) => {
+		const element =
+			type === null ? null : listElement(optionalBase(type) || type);
+		if (element !== null) {
+			return value === undefined || value === null
+				? 0
+				: lendArray(/** @type {unknown[]} */ (value), element);
+		}
 		// A number union's string, or `undefined`, is a NaN of its own, passed as its bits.
 		if (type !== null && isBitsAcross(type)) {
 			if (typeof value === "number") {
@@ -15395,6 +15442,89 @@ const instantiate = (compiled) => {
 		if (type === "bool") return value ? 1 : 0;
 		if (type === "void") return undefined;
 		return value === undefined ? 0 : value;
+	};
+	// The host's arrays lent this call, each copied in once and written back when it ends.
+	/** @type {Map<unknown[], { address: number, element: string }>} */
+	const lentArrays = new Map();
+	// How deep exported calls are: a callback may call one again.
+	const calls = { depth: 0 };
+	/**
+	 * @param {string} element an array's item type
+	 * @param {DataView} view the memory
+	 * @param {number} at an item's address
+	 * @returns {unknown} the item, as JavaScript holds it
+	 */
+	const readItem = (element, view, at) => {
+		if (element === "f64" || element === "f32") {
+			return view.getFloat64(at, true);
+		}
+		if (element === "string") {
+			const text = view.getInt32(at, true);
+			return text === 0 ? undefined : read(text);
+		}
+		const word = view.getInt32(at, true);
+		return element === "bool" ? word !== 0 : fromWasm(element, word);
+	};
+	/**
+	 * @param {unknown[]} array a host's array
+	 * @param {string} element its item type
+	 * @returns {number} a copy in linear memory, lent until the call ends
+	 */
+	const lendArray = (array, element) => {
+		const known = lentArrays.get(array);
+		if (known !== undefined) return known.address;
+		const slot = slotOf(element);
+		const address = /** @type {(slot: number, length: number) => number} */ (
+			raw["ironclad.arrayLend"]
+		)(slot, array.length);
+		const items = array.map((item) =>
+			element === "string"
+				? item === undefined
+					? 0
+					: copyIn(String(item))
+				: element === "bool"
+					? item
+						? 1
+						: 0
+					: item
+		);
+		const view = new DataView(
+			/** @type {WebAssembly.Memory} */ (raw.memory).buffer
+		);
+		const data = view.getInt32(address + 12, true);
+		for (let i = 0; i < items.length; i++) {
+			if (slot === 8) view.setFloat64(data + i * 8, Number(items[i]), true);
+			else view.setInt32(data + i * 4, Number(items[i]), true);
+		}
+		lentArrays.set(array, { address, element });
+		return address;
+	};
+	/**
+	 * Writes each lent array back to the host's, then frees its copy.
+	 */
+	const returnArrays = () => {
+		for (const [array, { address, element }] of lentArrays) {
+			const view = new DataView(
+				/** @type {WebAssembly.Memory} */ (raw.memory).buffer
+			);
+			const length = view.getInt32(address, true);
+			const data = view.getInt32(address + 12, true);
+			const slot = slotOf(element);
+			array.length = length;
+			for (let i = 0; i < length; i++) {
+				array[i] = readItem(element, view, data + i * slot);
+			}
+			if (element === "string") {
+				for (let i = 0; i < length; i++) {
+					const text = view.getInt32(data + i * 4, true);
+					if (text !== 0) release(text);
+				}
+			}
+			/** @type {(array: number) => void} */ (raw["ironclad.arrayReturn"])(
+				address
+			);
+		}
+		lentArrays.clear();
 	};
 	/** @type {Record<string, (...args: number[]) => unknown>} */
 	const host = {};
@@ -15684,6 +15814,7 @@ const instantiate = (compiled) => {
 				copies.push(copy);
 				return copy;
 			});
+			calls.depth++;
 			try {
 				const result = callRaising(fn, values);
 				// A returned instance moves to JavaScript: its facade owns it until released.
@@ -15701,6 +15832,8 @@ const instantiate = (compiled) => {
 				release(/** @type {number} */ (result));
 				return text;
 			} finally {
+				calls.depth--;
+				if (calls.depth === 0 && lentArrays.size > 0) returnArrays();
 				for (const copy of copies) {
 					pinned.delete(copy);
 					release(copy);

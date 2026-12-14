@@ -2098,9 +2098,11 @@ const checkNumbers = (code, filename, facts) => {
 				BIG_INTEGERS.has(type) ||
 				type === "f32" ||
 				type === "f64");
-		// A string the host may leave out is `undefined` there, Rust's `Option<String>`.
+		// A string or array the host may leave out is `undefined` there, Rust's `Option<T>`.
 		const held =
-			(type === "string" || (type !== null && floatLiteralOf(type) !== null)) &&
+			(type === "string" ||
+				(type !== null &&
+					(floatLiteralOf(type) !== null || listElement(type) !== null))) &&
 			optional !== written.trim()
 				? `${type} | undefined`
 				: type;
