@@ -1,0 +1,43 @@
+"use strict";
+
+// An option that is a callback or an array to push to, as acorn's `onToken`:
+// one 64-bit value, as a function value is, the array a table index no
+// function has; `Array.isArray` tells them apart.
+
+/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+
+/**
+ * @typedef {object} SinkOptions
+ * @property {(((word: string) => void) | string[])=} onWord where each word goes
+ */
+
+/** @mut @type {Partial<SinkOptions>} where words go while a text is read */
+const SINKS = { onWord: undefined };
+
+/**
+ * @param {string} text words
+ * @param {SinkOptions=} options where they go
+ * @returns {i32} how many words were read
+ */
+const read = (text, options = {}) => {
+	SINKS.onWord = options.onWord;
+	let count = 0;
+	let start = 0;
+	for (let i = 0; i <= text.length; i++) {
+		if (i === text.length || text.charCodeAt(i) === 32) {
+			if (i > start) {
+				count++;
+				const word = text.slice(start, i);
+				/** @borrowMut */
+				const sink = SINKS.onWord;
+				if (Array.isArray(sink)) sink.push(word);
+				else if (sink !== undefined) sink(word);
+			}
+			start = i + 1;
+		}
+	}
+	SINKS.onWord = undefined;
+	return count;
+};
+
+module.exports = { read };
