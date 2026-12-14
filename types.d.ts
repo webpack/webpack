@@ -478,11 +478,6 @@ declare abstract class AssetGenerator extends Generator<AssetNormalModule> {
 		module: Built<AssetNormalModule>,
 		generateContext: GenerateContext
 	): null | Source;
-
-	/**
-	 * Whether the rule's public path may need the entry base URI.
-	 */
-	publicPathNeedsRuntimeBase(module: AssetNormalModule): boolean;
 }
 
 /**
@@ -41731,11 +41726,6 @@ declare namespace exports {
 		 * a content hash for asset modules
 		 */
 		contentHash: string;
-
-		/**
-		 * set when an asset module keeps its javascript url because a rule's public path needs the base URI
-		 */
-		publicPathNeedsRuntimeBase: true;
 
 		/**
 		 * what each class or id name of a CSS module becomes, for an HTML page that names them
