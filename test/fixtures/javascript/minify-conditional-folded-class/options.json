@@ -1,0 +1,33 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"sequences": false,
+			"unused": false
+		},
+		"mangle": false,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"sequences": false,
+			"unused": false,
+			"passes": 2
+		},
+		"mangle": true,
+		"toplevel": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"sequences": false
+		},
+		"mangle": true,
+		"format": {
+			"semicolons": false
+		},
+		"behavior": true
+	}
+]

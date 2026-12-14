@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking counts source characters before compression, so remangling can choose other names without changing behavior"
+	}
+]

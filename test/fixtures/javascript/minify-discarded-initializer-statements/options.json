@@ -1,0 +1,5 @@
+[
+	{ "mode": "minify", "compress": {}, "mangle": false, "toplevel": true, "behavior": true },
+	{ "mode": "minify", "compress": { "passes": 2 }, "mangle": true, "toplevel": true, "behavior": true },
+	{ "mode": "minify", "compress": {}, "mangle": true, "toplevel": true, "format": { "semicolons": false }, "behavior": true }
+]

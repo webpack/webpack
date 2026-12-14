@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "?.length",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a second compressing pass removes optional access after the receiver folds to a boolean"
+	}
+]

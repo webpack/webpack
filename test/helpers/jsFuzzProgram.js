@@ -515,7 +515,13 @@ const createProgramGenerator = (seed) => {
 				properties.push(`...${expression(context, depth - 1)}`);
 			} else if (kind === 3) {
 				const binding = pickBinding(context, isPlainValue);
-				properties.push(binding ? binding.name : `${key}: ${value}`);
+				properties.push(
+					binding
+						? chance(0.5)
+							? binding.name
+							: `${binding.name}: ${binding.name}`
+						: `${key}: ${value}`
+				);
 			} else if (kind === 4) {
 				const body = functionContext(context);
 				properties.push(
@@ -1324,8 +1330,8 @@ _print(${name}.m(), ${name}.t, ${name}[${key}], new ${name}().g, typeof new ${na
 	};
 
 	/**
-	 * What compilers write: Babel's and TypeScript's rest parameters, `??` and
-	 * `?.` lowered, an enum, a run of assignments to a fresh object.
+	 * Compiler and library patterns: rest forwarding, lowered syntax, enums,
+	 * iterator closing, parameter scopes, class keys and folding statement values.
 	 * @param {Context} context the context
 	 * @returns {string} a statement
 	 */
@@ -1335,7 +1341,7 @@ _print(${name}.m(), ${name}.t, ${name}[${key}], new ${name}().g, typeof new ${na
 		const n = fresh("n");
 		const k = fresh("k");
 		const temp = fresh("_a");
-		switch (below(9)) {
+		switch (below(25)) {
 			case 0: {
 				const from = below(2);
 				return `(function (p) { ${guard()} for (var ${n} = arguments.length, ${rest} = Array(${
@@ -1368,6 +1374,41 @@ _print(${name}.m(), ${name}.t, ${name}[${key}], new ${name}().g, typeof new ${na
 				const name = fresh("E");
 				return `var ${name}; (function (${name}) { ${name}[${name}["A"] = 0] = "A"; ${name}[${name}["B"] = ${literal()}] = "B"; })(${name} || (${name} = {})); _print(${name}.A, ${name}[0], ${name}.B);`;
 			}
+			case 8: {
+				const key = chance(0.5) ? rest : "options";
+				const passed = chance(0.5) ? "" : args;
+				return `var ${temp} = (function (...${rest}) { return () => ({ ${key}: ${rest} }); })(${passed}); _print(JSON.stringify(${temp}()));`;
+			}
+			case 9:
+				return `var ${temp} = { [Symbol.iterator]() { _print("iterator"); return { next() { _print("next"); return { value: ${literal()}, done: false }; }, return() { _print("close"); return { done: true }; } }; } }; var [${k}] = ${temp}; _print(${k});`;
+			case 10:
+				return `var ${k} = 2; (function () { if (${k}-- <= 0) return; ({ value: "ff".split("").length }); })(); _print(${k});`;
+			case 11:
+				return `(function () { _print(((${n} = arguments[0]) => ${n})()); })(${chance(0.5) ? "" : literal()});`;
+			case 12:
+				return `var ${k} = 2; _print(!function () { if (${k}-- <= 0) return; "x".charAt(0); }(), ${k});`;
+			case 13:
+				return `(function () { var ${temp} = (${pick(["{}", "function () {}", "class {}", "{ value: 1 }"])}) ?? _print("unreachable"); _print("initializer"); })();`;
+			case 14:
+				return `(function (${n} = ${literal()}, ${rest} = () => ${n}) { var ${n}; ${n}++; _print(${rest}(), ${n}); })();`;
+			case 15:
+				return '(function () { _print(Object.getOwnPropertyNames(class { [arguments[0]]() {} }.prototype).join("|")); })("method");';
+			case 16:
+				return `var ${temp} = function () { for (let ${k} in { value: ${literal()} }) _print(${k}); }(); _print("initializer");`;
+			case 17:
+				return `(function (${n}) { Object.defineProperty(arguments, "0", { writable: false }); ${n} = ${literal()}; _print(${n}, arguments[0]); })(${literal()});`;
+			case 18:
+				return `(function () { var ${rest} = ${literal()}, ${n} = 0; var ${temp} = { get value() { ${n}++; return ${rest}; }, set value(v) { ${n}++; ${rest} = v; } }; function ${k}() { ${n}++; return "value"; } ${temp}[${k}()] ||= ${literal()}; _print(${rest}, ${n}); })();`;
+			case 19:
+				return `(function (${n}) { var ${temp} = { value: ${n}, read: function () { return this.value; } }; _print(${temp}?.read?.(), null?.[${n}++], ${n}); })(${literal()});`;
+			case 20:
+				return `(function () { var ${n} = 0, ${temp} = { [Symbol.toPrimitive]: function () { ${n}++; return ${below(7) - 3}; } }; _print("" + ${temp}, ${temp} + 1, ${temp} < 3, ${n}); })();`;
+			case 21:
+				return `(function () { class ${temp} { #value = ${literal()}; read() { return () => this.#value; } has(v) { return #value in v; } } var ${rest} = new ${temp}(); _print(${rest}.read().call({}), ${rest}.has(${rest}), ${rest}.has({})); })();`;
+			case 22:
+				return `(function () { function* ${temp}() { try { yield ${literal()}; return ${literal()}; } finally { _print("finally"); yield ${literal()}; } } var ${rest} = ${temp}(); _print(${rest}.next(), ${rest}.return(${literal()}), ${rest}.next()); })();`;
+			case 23:
+				return `(async function () { var ${temp} = { then: function (resolve) { _print("thenable"); resolve(${literal()}); } }; _print("awaited", await ${temp}); })();`;
 			default: {
 				const subject = fresh("s");
 				return `var ${subject} = ${expression(context, 2)}; _print(${subject} === null || ${subject} === undefined, ${subject} !== null && ${subject} !== void 0, ${subject} == null || ${subject} === 0, Object.keys(${object(context, 1)}).length, String.fromCharCode(65, 66), Array.of(1, ${literal()}).length, new Map([[1, ${literal()}]]).size); Object.freeze({}); new Set([1]);`;

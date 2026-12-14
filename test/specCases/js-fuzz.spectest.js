@@ -86,6 +86,7 @@ const OPTION_SETS = [
 		}
 	},
 	{ safari10: true },
+	{ ecma: 2026 },
 	{ compress: { reduce_funcs: false } },
 	{ compress: { passes: 2 }, mangle: true },
 	STRONGEST
@@ -132,7 +133,7 @@ const FORMAT_CHOICES = [
 	["braces", [true, false]],
 	["comments", [false, "all", "some"]],
 	["indent_level", [0, 2, 4]],
-	["ecma", [5, 2015, 2020]],
+	["ecma", [5, 2015, 2020, 2021, 2024, 2026]],
 	["keep_numbers", [true, false]],
 	["keep_quoted_props", [true, false]],
 	["max_line_len", [false, 60]],
@@ -163,7 +164,7 @@ const randomOptions = (random) => {
 	}
 	if (random() < 0.3) compress.passes = pick([1, 2, 3]);
 	if (random() < 0.3) compress.inline = pick([0, 1, 2, 3]);
-	if (random() < 0.3) compress.ecma = pick([5, 2015, 2020]);
+	if (random() < 0.3) compress.ecma = pick([5, 2015, 2020, 2021, 2024, 2026]);
 	if (random() < 0.2) compress.pure_conversions = false;
 	if (random() < 0.2) compress.sequences = pick([true, false, 3]);
 	if (random() < 0.2) compress.drop_debugger = pick([true, false]);

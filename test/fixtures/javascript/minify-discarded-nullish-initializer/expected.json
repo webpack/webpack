@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "({}),function(){},class{}",
+		"presets": ["default"],
+		"why": "known bug: the one pass leaves folded initializers that a second compressing pass drops"
+	},
+	{
+		"relation": "residue",
+		"contains": "({value:1})",
+		"presets": ["default"],
+		"why": "known bug: initializers folded during printing remain until the next compressing pass"
+	}
+]
