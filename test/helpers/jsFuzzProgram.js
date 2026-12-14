@@ -1341,7 +1341,7 @@ _print(${name}.m(), ${name}.t, ${name}[${key}], new ${name}().g, typeof new ${na
 		const n = fresh("n");
 		const k = fresh("k");
 		const temp = fresh("_a");
-		switch (below(18)) {
+		switch (below(25)) {
 			case 0: {
 				const from = below(2);
 				return `(function (p) { ${guard()} for (var ${n} = arguments.length, ${rest} = Array(${
@@ -1395,6 +1395,20 @@ _print(${name}.m(), ${name}.t, ${name}[${key}], new ${name}().g, typeof new ${na
 				return '(function () { _print(Object.getOwnPropertyNames(class { [arguments[0]]() {} }.prototype).join("|")); })("method");';
 			case 16:
 				return `var ${temp} = function () { for (let ${k} in { value: ${literal()} }) _print(${k}); }(); _print("initializer");`;
+			case 17:
+				return `(function (${n}) { Object.defineProperty(arguments, "0", { writable: false }); ${n} = ${literal()}; _print(${n}, arguments[0]); })(${literal()});`;
+			case 18:
+				return `(function () { var ${rest} = ${literal()}, ${n} = 0; var ${temp} = { get value() { ${n}++; return ${rest}; }, set value(v) { ${n}++; ${rest} = v; } }; function ${k}() { ${n}++; return "value"; } ${temp}[${k}()] ||= ${literal()}; _print(${rest}, ${n}); })();`;
+			case 19:
+				return `(function (${n}) { var ${temp} = { value: ${n}, read: function () { return this.value; } }; _print(${temp}?.read?.(), null?.[${n}++], ${n}); })(${literal()});`;
+			case 20:
+				return `(function () { var ${n} = 0, ${temp} = { [Symbol.toPrimitive]: function () { ${n}++; return ${below(7) - 3}; } }; _print("" + ${temp}, ${temp} + 1, ${temp} < 3, ${n}); })();`;
+			case 21:
+				return `(function () { class ${temp} { #value = ${literal()}; read() { return () => this.#value; } has(v) { return #value in v; } } var ${rest} = new ${temp}(); _print(${rest}.read().call({}), ${rest}.has(${rest}), ${rest}.has({})); })();`;
+			case 22:
+				return `(function () { function* ${temp}() { try { yield ${literal()}; return ${literal()}; } finally { _print("finally"); yield ${literal()}; } } var ${rest} = ${temp}(); _print(${rest}.next(), ${rest}.return(${literal()}), ${rest}.next()); })();`;
+			case 23:
+				return `(async function () { var ${temp} = { then: function (resolve) { _print("thenable"); resolve(${literal()}); } }; _print("awaited", await ${temp}); })();`;
 			default: {
 				const subject = fresh("s");
 				return `var ${subject} = ${expression(context, 2)}; _print(${subject} === null || ${subject} === undefined, ${subject} !== null && ${subject} !== void 0, ${subject} == null || ${subject} === 0, Object.keys(${object(context, 1)}).length, String.fromCharCode(65, 66), Array.of(1, ${literal()}).length, new Map([[1, ${literal()}]]).size); Object.freeze({}); new Set([1]);`;
