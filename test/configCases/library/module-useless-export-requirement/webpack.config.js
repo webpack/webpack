@@ -35,6 +35,10 @@ const configs = [
 		name: "entry4",
 		entry: "./entry4.js",
 		css: true
+	},
+	{
+		name: "entry5",
+		entry: "./entry5.js"
 	}
 ];
 
