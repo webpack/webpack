@@ -1,0 +1,8 @@
+{
+	"name": "consume-provide-layer",
+	"version": "1.0.0",
+	"dependencies": {
+		"auto-pkg": "^1.0.0",
+		"mf-pkg": "^1.0.0"
+	}
+}

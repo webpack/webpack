@@ -1,7 +1,11 @@
 "use strict";
 
 const ProvideSharedModule = require("../../lib/sharing/ProvideSharedModule");
-const { normalizeVersion } = require("../../lib/sharing/utils");
+const {
+	addMatchedConfig,
+	findMatchingConfig,
+	normalizeVersion
+} = require("../../lib/sharing/utils");
 const { makePathsRelative } = require("../../lib/util/identifier");
 
 describe("ProvideSharedModule identifier", () => {
@@ -26,6 +30,49 @@ describe("ProvideSharedModule identifier", () => {
 		expect(makePathsRelative("/runner-a/project", a)).toBe(
 			makePathsRelative("/runner-b/project", b)
 		);
+	});
+
+	it("keeps layered and plain identifiers distinct", () => {
+		const plain = new ProvideSharedModule(
+			"default",
+			"x",
+			"1.0.0",
+			"/project/node_modules/x/index.js",
+			false
+		);
+		const layered = new ProvideSharedModule(
+			"default",
+			"x",
+			"1.0.0",
+			"/project/node_modules/x/index.js",
+			false,
+			"rsc"
+		);
+		expect(layered.layer).toBe("rsc");
+		expect(layered.identifier()).not.toBe(plain.identifier());
+	});
+});
+
+describe("findMatchingConfig", () => {
+	it("prefers an exact issuerLayer match over an unrestricted fallback", () => {
+		/** @type {Map<string, { shareScope: string, issuerLayer?: string }[]>} */
+		const map = new Map();
+		addMatchedConfig(map, "react", { shareScope: "default" });
+		addMatchedConfig(map, "react", {
+			shareScope: "rsc",
+			issuerLayer: "rsc"
+		});
+		const configs =
+			/** @type {{ shareScope: string, issuerLayer?: string }[]} */ (
+				map.get("react")
+			);
+		expect(findMatchingConfig(configs, "rsc")).toEqual({
+			shareScope: "rsc",
+			issuerLayer: "rsc"
+		});
+		expect(findMatchingConfig(configs, null)).toEqual({
+			shareScope: "default"
+		});
 	});
 });
 

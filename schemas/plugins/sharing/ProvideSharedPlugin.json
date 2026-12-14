@@ -37,6 +37,16 @@
         "include": {
           "$ref": "#/definitions/SharedModuleFilter"
         },
+        "issuerLayer": {
+          "description": "Match only modules imported from the specified layer.",
+          "type": "string",
+          "minLength": 1
+        },
+        "layer": {
+          "description": "Layer in which the provided shared module should be placed.",
+          "type": "string",
+          "minLength": 1
+        },
         "shareKey": {
           "description": "Key in the share scope under which the shared modules should be stored.",
           "type": "string",

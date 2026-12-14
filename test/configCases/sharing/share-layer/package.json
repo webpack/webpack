@@ -1,0 +1,10 @@
+{
+	"name": "share-layer",
+	"version": "1.0.0",
+	"dependencies": {
+		"forced-layer-pkg": "^1.0.0",
+		"lib": "^1.0.0",
+		"rsc-only": "^1.0.0",
+		"shared-pkg": "^1.0.0"
+	}
+}

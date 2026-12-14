@@ -5689,6 +5689,16 @@ declare interface ConsumesConfig {
 	include?: SharedModuleFilter;
 
 	/**
+	 * Match only modules imported from the specified layer.
+	 */
+	issuerLayer?: string;
+
+	/**
+	 * Layer in which the consumed shared module should be placed.
+	 */
+	layer?: string;
+
+	/**
 	 * Package name to determine required version from description file. This is only needed when package name can't be automatically determined from request.
 	 */
 	packageName?: string;
@@ -31958,6 +31968,16 @@ declare interface ProvidesConfig {
 	include?: SharedModuleFilter;
 
 	/**
+	 * Match only modules imported from the specified layer.
+	 */
+	issuerLayer?: string;
+
+	/**
+	 * Layer in which the provided shared module should be placed.
+	 */
+	layer?: string;
+
+	/**
 	 * Key in the share scope under which the shared modules should be stored.
 	 */
 	shareKey?: string;
@@ -36149,6 +36169,16 @@ declare interface SharedConfig {
 	 */
 	import?: string | false;
 	include?: SharedModuleFilter;
+
+	/**
+	 * Match only modules imported from the specified layer.
+	 */
+	issuerLayer?: string;
+
+	/**
+	 * Layer in which the shared module should be placed.
+	 */
+	layer?: string;
 
 	/**
 	 * Package name to determine required version from description file. This is only needed when package name can't be automatically determined from request.
