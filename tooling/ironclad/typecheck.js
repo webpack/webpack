@@ -519,6 +519,22 @@ const floatLiteralOf = (type) => {
 	return found === null || found[1] !== "f64" ? null : found[2];
 };
 
+// A number, a string and perhaps one record or class: one NaN-boxed double.
+const BOXED = /^f64 \| string(?: \| ([^|()]+))?$/;
+
+/**
+ * @param {string | null} type a type
+ * @returns {{ pointer: string | null } | null} the record or class `f64 | string | R` may hold, as JavaScript's own values are held, else `null`
+ */
+const boxedOf = (type) => {
+	if (type === null) return null;
+	const found = BOXED.exec(type);
+	if (found === null || found[1] === "undefined" || found[1] === "null") {
+		return null;
+	}
+	return { pointer: found[1] || null };
+};
+
 /**
  * @param {string | null} type a type
  * @returns {{ list: string, fn: string } | null} the array and the function of `Array<T> | (F)`, as `onToken` takes either, else `null`
@@ -1743,7 +1759,16 @@ const checkNumbers = (code, filename, facts) => {
 			(word) => {
 				if (types.aliasOf(word, filename) !== null) return word;
 				const there = types.aliasOf(word, declared);
-				if (there === null) return word;
+				if (there === null) {
+					// A record the declaring file names, written in place.
+					const record =
+						types.recordType(word, filename) === null
+							? types.recordType(word, declared)
+							: null;
+					return record === null || depth > 4
+						? word
+						: `(${qualifyFrom(record, declared, depth + 1)})`;
+				}
 				return there.type === "object" || depth > 4
 					? `import(${JSON.stringify(request)}).${word}`
 					: `(${qualifyFrom(there.type, there.filename, depth + 1)})`;
@@ -2275,6 +2300,48 @@ const checkNumbers = (code, filename, facts) => {
 		) {
 			return `f64 | ${strings[0]}`;
 		}
+		// A number, a string or one record, `string | number | bigint | R`: one
+		// NaN-boxed double, as an engine holds a JavaScript value; a bigint is
+		// held as its digits.
+		if (members.length > 1 && strings.length === 0 && !resolving.has(trimmed)) {
+			resolving.add(trimmed);
+			try {
+				const present = members.filter(
+					(member) => member !== "null" && member !== "undefined"
+				);
+				const absent = present.length < members.length ? " | undefined" : "";
+				const read = present.map((member) =>
+					member === "bigint" ? "string" : typeIn(member)
+				);
+				const pointers = [
+					...new Set(
+						read.filter(
+							(type) =>
+								type !== null &&
+								(type.startsWith("record#") || classes.has(type))
+						)
+					)
+				];
+				if (
+					!read.includes(null) &&
+					read.some((type) => NUMBER_TYPES.has(/** @type {string} */ (type))) &&
+					read.includes("string") &&
+					pointers.length <= 1 &&
+					read.every(
+						(type) =>
+							type === "string" ||
+							pointers.includes(/** @type {string} */ (type)) ||
+							NUMBER_TYPES.has(/** @type {string} */ (type))
+					)
+				) {
+					return pointers.length === 0
+						? `f64 | string${absent}`
+						: `f64 | string | ${pointers[0]}${absent}`;
+				}
+			} finally {
+				resolving.delete(trimmed);
+			}
+		}
 		// `A | B` of names for one type, as the CSS parser's node kinds name a `number`.
 		if (
 			members.length > 1 &&
@@ -2436,8 +2503,15 @@ const checkNumbers = (code, filename, facts) => {
 					field === null
 						? null
 						: typeIn(field[3] === "?" ? `${field[4]} | undefined` : field[4]);
-				if (field === null || type === null) return null;
-				fields.push([field[1] === undefined ? field[2] : field[1], type]);
+				// A `RegExp` value compiled code never builds: the field is left out,
+				// refused where it is read.
+				if (field === null || (type === null && !/\bRegExp\b/.test(field[4]))) {
+					return null;
+				}
+				fields.push([
+					field[1] === undefined ? field[2] : field[1],
+					/** @type {string} */ (type)
+				]);
 			}
 			return addRecord(fields);
 		}
@@ -2476,6 +2550,9 @@ const checkNumbers = (code, filename, facts) => {
 			) {
 				return `${base} | undefined`;
 			}
+			// A boxed value holds `undefined` as a NaN of its own.
+			if (boxedOf(base) !== null) return `${base} | undefined`;
+			if (boxedOf(optionalBase(base)) !== null) return base;
 			// Or of a string, boolean or number but a 64-bit integer, which has no spare value.
 			return base !== null &&
 				(classes.has(base) ||
@@ -4188,6 +4265,20 @@ const checkNumbers = (code, filename, facts) => {
 				store(base, { ...value, type: held }, node);
 				return;
 			}
+			// A number, a string or the record a boxed value holds goes in boxed.
+			const boxed = boxedOf(target);
+			if (boxed !== null) {
+				if (
+					value.type === "string" ||
+					NUMBER_TYPES.has(/** @type {string} */ (unwrapped(value.type)))
+				) {
+					return;
+				}
+				if (boxed.pointer !== null) {
+					store(boxed.pointer, value, node);
+					return;
+				}
+			}
 			// One form of a record family goes where another goes: one layout.
 			if (
 				familyOf(target) !== null &&
@@ -4284,6 +4375,20 @@ const checkNumbers = (code, filename, facts) => {
 					return of(
 						unionLiteralOf(type) === null ? /** @type {string} */ (base) : type
 					);
+				}
+			}
+			// A boxed value meets a number or a string as the value it may hold.
+			for (const [box, held] of [
+				[written, other],
+				[other, written]
+			]) {
+				if (
+					boxedOf(unwrapped(box.type)) !== null &&
+					(held.type === "string" ||
+						held.literal !== null ||
+						NUMBER_TYPES.has(/** @type {string} */ (unwrapped(held.type))))
+				) {
+					return of(/** @type {string} */ (box.type));
 				}
 			}
 			// `f64 | "latest"` meets a number as a number: the string's NaN compares
@@ -5743,6 +5848,48 @@ const checkNumbers = (code, filename, facts) => {
 		 * @returns {Map<string, string | null> | null} the binding it tests with `instanceof`, as the class tested
 		 */
 		const narrowingOf = (test) => {
+			// `a && b`: what each narrows.
+			if (
+				site.type(test) === NodeType.LogicalExpression &&
+				site.textOf(Part.operator, test) === "&&"
+			) {
+				const left = narrowingOf(site.field(0, Field.left, test));
+				const right = narrowingOf(site.field(0, Field.right, test));
+				if (left === null) return right;
+				if (right !== null) {
+					for (const [path, type] of right) left.set(path, type);
+				}
+				return left;
+			}
+			// `typeof x === "string"` of a boxed value: what that tag holds.
+			if (
+				site.type(test) === NodeType.BinaryExpression &&
+				site.textOf(Part.operator, test) === "==="
+			) {
+				const asked = site.field(0, Field.left, test);
+				const literal = site.field(0, Field.right, test);
+				const tested =
+					site.type(asked) === NodeType.UnaryExpression &&
+					site.textOf(Part.operator, asked) === "typeof"
+						? site.field(0, Field.argument, asked)
+						: 0;
+				const path = tested === 0 ? null : pathOf(tested);
+				const boxed =
+					path === null ? null : boxedOf(unwrapped(typeOf(tested).type));
+				const wanted =
+					site.type(literal) === NodeType.Literal ? site.value(literal) : null;
+				if (path !== null && boxed !== null) {
+					const held =
+						wanted === "string"
+							? "string"
+							: wanted === "number"
+								? "f64"
+								: wanted === "object"
+									? boxed.pointer
+									: null;
+					if (held !== null) return new Map([[path, held]]);
+				}
+			}
 			// `Array.isArray(x)` or `Array.isArray(a.x)` of a function or an array: the array.
 			if (
 				site.type(test) === NodeType.CallExpression &&
@@ -6603,6 +6750,7 @@ module.exports = {
 	STRING_METHODS,
 	arrayOrFunctionOf,
 	boolClassOf,
+	boxedOf,
 	charCodeLiteral,
 	checkNumbers,
 	checkSubset,
