@@ -20366,6 +20366,7 @@ declare class JavascriptSyntaxParser extends JavascriptTokenizer {
 		startPos?: number
 	);
 	potentialArrowAt: number;
+	statementStart: number;
 	awaitIdentPos: number;
 	awaitPos: number;
 	yieldPos: number;
@@ -29543,7 +29544,7 @@ declare interface OriginRecord {
 }
 declare class OriginalSource extends Source {
 	constructor(
-		value: string | Buffer,
+		value: string | Uint8Array,
 		name: string,
 		scopeBindings?: Map<string, string>
 	);
@@ -31253,7 +31254,7 @@ declare class PrefetchPlugin {
 	apply(compiler: Compiler): void;
 }
 declare class PrefixSource extends Source {
-	constructor(prefix: string, source: string | Buffer | Source);
+	constructor(prefix: string, source: string | Source | Uint8Array);
 	getPrefix(): string;
 	original(): Source;
 	streamChunks(
@@ -32023,7 +32024,7 @@ declare interface RawLoaderDefinitionFunction<
 	): string | void | Buffer | Promise<string | Buffer>;
 }
 declare class RawSource extends Source {
-	constructor(value: string | Buffer, convertToString?: boolean);
+	constructor(value: string | Uint8Array, convertToString?: boolean);
 	isBuffer(): boolean;
 	streamChunks(
 		options: OptionsStreamChunks,
@@ -36605,8 +36606,33 @@ declare class SortableSet<T, C = never> extends Set<T> {
 declare class Source {
 	constructor();
 	source(): SourceValue;
+
+	/**
+	 * The represented code as utf8 bytes, as a Node.js `Buffer` (a plain
+	 * `Uint8Array` where `Buffer` does not exist, e.g. in browsers).
+	 * Prefer {@link Source#bytes } in new code.
+	 */
 	buffer(): Buffer;
 	buffers(): Buffer[];
+
+	/**
+	 * The represented code as utf8 bytes. Unlike {@link Source#buffer }, the
+	 * contract is a `Uint8Array`, so nothing may rely on `Buffer` methods. In
+	 * Node.js the result is the same `Buffer` object `buffer()` returns (a
+	 * `Buffer` is a `Uint8Array`), so it costs nothing extra.
+	 * The built-in sources use the very same function for `bytes` and
+	 * `buffer` (and for `bytesList` and `buffers`), so a subclass of one of
+	 * them that overrides `buffer()` / `buffers()` must override `bytes()` /
+	 * `bytesList()` too. This base implementation delegates, so direct
+	 * subclasses of `Source` get them for free.
+	 */
+	bytes(): Uint8Array;
+
+	/**
+	 * Like {@link Source#bytes }, but as a list of chunks, which avoids joining
+	 * the children of composite sources (see {@link Source#buffers }).
+	 */
+	bytesList(): Uint8Array[];
 	size(): number;
 	map(options?: MapOptions): null | RawSourceMap;
 	sourceAndMap(options?: MapOptions): SourceAndMap;
@@ -36659,6 +36685,16 @@ declare interface SourceLike {
 	 * buffers
 	 */
 	buffers?: () => Buffer[];
+
+	/**
+	 * bytes
+	 */
+	bytes?: () => Uint8Array;
+
+	/**
+	 * list of bytes
+	 */
+	bytesList?: () => Uint8Array[];
 
 	/**
 	 * size
@@ -36817,11 +36853,11 @@ declare interface SourceMapOptions {
 }
 declare class SourceMapSource extends Source {
 	constructor(
-		value: string | Buffer,
+		value: string | Uint8Array,
 		name: string,
-		sourceMap?: string | Buffer | RawSourceMap,
-		originalSource?: string | Buffer,
-		innerSourceMap?: null | string | Buffer | RawSourceMap,
+		sourceMap?: string | RawSourceMap | Uint8Array,
+		originalSource?: string | Uint8Array,
+		innerSourceMap?: null | string | RawSourceMap | Uint8Array,
 		removeOriginalSource?: boolean
 	);
 	getArgsAsBuffers(): [

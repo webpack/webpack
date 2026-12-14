@@ -1128,15 +1128,15 @@ describe("Parser.tokenizer", () => {
 			]);
 		});
 
-		it("should read division after an async function expression, unlike acorn", () => {
+		it("should read division after an async function expression", () => {
 			const source = fixture(
 				"javascript",
 				"parser-tokenizer-parser-decided-contexts-should-report-the-same-tokens-as-acorn"
 			);
 			expect(() => new (require("vm").Script)(source)).not.toThrow();
-			expect(() =>
-				acorn.Parser.parse(source, { ecmaVersion: "latest" })
-			).toThrow(/Invalid regular expression flag/);
+			expect(parsedTokens(source, { ecmaVersion: "latest" })).toEqual(
+				acornTokens(source, { ecmaVersion: "latest" })
+			);
 			const tokens = /** @type {{ type: { label: string } }[]} */ (
 				parsedTokens(source, { ecmaVersion: "latest" })
 			);
@@ -1226,6 +1226,24 @@ describe("Parser.tokenizer", () => {
 	});
 
 	describe("token stream", () => {
+		it("reads escaped relational keywords as identifier tokens", () => {
+			const source = fixture(
+				"javascript",
+				"babel-parser-es2022-class-properties-escaped-in-after-initializer-js-efd53a425d"
+			);
+			const tokens = [...Parser.tokenizer(source, { ecmaVersion: "latest" })];
+			expect(
+				tokens
+					.filter(
+						(token) => token.value === "in" || token.value === "instanceof"
+					)
+					.map((token) => token.type.label)
+			).toEqual(["name", "name", "name"]);
+			expect(tokenized(Parser, source, { ecmaVersion: "latest" })).toEqual(
+				tokenized(acornPort.Parser, source, { ecmaVersion: "latest" })
+			);
+		});
+
 		it("should stop iterating at eof and keep returning eof", () => {
 			const tokenizer = Parser.tokenizer(
 				fixture(
@@ -1422,6 +1440,19 @@ describe("Parser.tokenizer", () => {
 	});
 
 	describe("directive prologues", () => {
+		it.each([
+			"strict-directive-before-addition",
+			"strict-directive-before-subtraction"
+		])("keeps %s as a binary expression", (name) => {
+			const source = fixture("javascript", name);
+			expect(Parser.tokenizer(source, { ecmaVersion: "latest" }).strict).toBe(
+				false
+			);
+			expect(tokenized(Parser, source, { ecmaVersion: "latest" })).toEqual(
+				tokenized(acornPort.Parser, source, { ecmaVersion: "latest" })
+			);
+		});
+
 		it("should read a script strict as acorn does from its prologue", () => {
 			for (const source of [
 				fixture(

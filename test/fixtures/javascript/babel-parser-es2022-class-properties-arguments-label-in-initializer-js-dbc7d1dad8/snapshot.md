@@ -31,14 +31,33 @@ Program[0,134] sourceType="module"
                 expression: Literal[124,125] value=1 raw="1"
 ```
 
-## parses: errors
-
-```
-warning[28,37]:arguments-in-class warning[54,63]:arguments-in-class warning[69,78]:arguments-in-class warning[98,107]:arguments-in-class warning[113,122]:arguments-in-class
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
-throws: Cannot use 'arguments' in class field initializer (3:4)
+class C {
+  x=() => {
+    arguments: for (;;) break arguments;
+    arguments: for (;;) continue arguments;
+    arguments: 1;
+  };
+}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+class C{x=()=>{arguments:for(;;)break arguments;arguments:for(;;)continue arguments;arguments:1}}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  x = () => {
+    arguments: for (;;) break arguments;
+    arguments: for (;;) continue arguments;
+    arguments: 1;
+  };
+}
+
 ```

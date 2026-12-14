@@ -13,11 +13,11 @@ undefined
 ## parses: errors
 
 ```
-error[25,34]:arguments-in-class
+error[36,45]:arguments-in-class
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-throws: Cannot use arguments in class static initialization block (3:4)
+throws: Cannot use arguments in class static initialization block (3:15)
 ```

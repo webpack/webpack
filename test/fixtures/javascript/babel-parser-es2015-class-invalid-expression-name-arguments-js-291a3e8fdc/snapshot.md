@@ -17,18 +17,11 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class arguments {});
+throws: Binding arguments in strict mode (1:7)
 ```
 
-## prints {"mode":"minify"}: code
+## parses: errors
 
 ```
-(class arguments{});
-```
-
-## prints {"mode":"copy"}: code
-
-```
-(class arguments {});
-
+warning[7,16]:strict-eval-arguments-binding
 ```
