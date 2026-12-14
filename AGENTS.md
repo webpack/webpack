@@ -2,7 +2,7 @@
 
 ## Conventions in this guide
 
-A `> [!REQUIRED]` callout under a heading makes the whole section **mandatory**: follow it exactly, never paraphrase, skip it or swap in a similar convention from other tooling. A skipped or partly filled REQUIRED section (above all the [Pull request body](./docs/pull-requests.md#pull-request-body)) blocks the PR, so re-read each one in full whenever it applies, not from memory or an earlier task's output. Sections without the callout are guidance: use judgement.
+A `> [!REQUIRED]` callout under a heading makes the whole section **mandatory**: follow it exactly, never paraphrase, skip it or swap in a similar convention from other tooling. A skipped or partly filled REQUIRED section (above all the [Pull request body](./docs/pull-requests.md#pull-request-body)) blocks the PR. Read applicable instructions in full once per conversation; record their paths, content hashes and applicable constraints in the scratch ledger below. Re-read changed or missing sections; compaction alone is not a reason to reload whole documents. Sections without the callout are guidance: use judgement.
 
 **Editing this guide.** Every session loads this file whole, so each line costs every task. Keep changes short and simple:
 
@@ -39,9 +39,19 @@ Share the plan in the reply, then continue unless a question in it blocks the wo
 - **Surgical changes.** Every changed line traces to the request. Don't "improve" adjacent code, comments or formatting; match the existing style. Remove imports, variables and functions your change made unused. Remove other dead code only when nothing uses it (no class, function, method or test) and it isn't public API (exported or re-exported, in `types.d.ts`, reachable through `package.json` `exports`, or a deep import `yarn find-deep-imports:check` reports); when unsure, ask.
 - **Push back.** Say when a simpler approach exists or the request looks wrong.
 
-**Keep the context lean**: hand read-heavy investigation (transcripts, large logs, wide searches) to a subagent so the reading stays out of this context. Run anything longer than about ten minutes once, in the background, with its output in a file and no progress polls. Never read a generated or very large file whole (type declarations, generated tables, snapshots): search for the symbol, then read that range.
+**Keep the context lean**: hand read-heavy investigation (transcripts, large logs, wide searches) to a subagent so the reading stays out of this context. Give each task minimal context and one bounded deliverable; never duplicate an investigation across agents. Run anything longer than about ten minutes once, in the background, with its output in a file and no progress polls. Never read a generated or very large file whole (type declarations, generated tables, snapshots): search for the symbol, then read that range.
 
-**A regression with a known cause in history is reverted first.** When `git log` shows the commit that introduced it, undo that part, push and let CI report what moved (corpus tables, snapshots, sizes); measure or improve only afterwards, in follow-up commits.
+### Execution limits
+
+> [!REQUIRED]
+
+- **CI repair first.** A failing check freezes unrelated work until its repair is pushed. Follow [the named failure](#read-ci-rather-than-re-running-it); do not expand the repair into optimization research.
+- **Revert known regressions first.** When `git log` shows the commit that introduced one, undo that part, push and let CI report what moved (corpus tables, snapshots, sizes); measure or improve only afterwards, in follow-up commits.
+- **Two candidates per cause.** Try at most two candidate fixes before reassessing the evidence and scope. Do not keep generating variants without a new finding.
+- **Push after targeted checks.** Once required fast checks pass, push the reviewable repair. Leave long checks to CI, including broad local suites the requester stopped.
+- **Reuse measurements.** Keep baseline outputs with their commit, inputs, options and dependency versions. Invalidate them when those change; measure again after the final edit, not after every intermediate variant.
+- **Count net progress.** Report closures and new regressions separately, with their net reduction. Exclude upstream fixes and catalog-only retirements from your own gains.
+- **Keep a scratch ledger.** Record HEAD, the failing case, commands and results, the next action, and instruction paths and hashes. Resume from this evidence after compaction instead of repeating reads and checks.
 
 ### Write plainly
 
@@ -229,7 +239,7 @@ A local failure is yours only if it doesn't reproduce on `main` (check in a work
 
 > [!REQUIRED]
 
-**When CI is red, read the failing job's log first, before any local run**: it names the failing case and why (an assertion diff, a size over a reference, a crashed worker). Then reproduce **only the named case**; never run a long suite locally (a spec corpus, the integration matrix, the full unit run) to find a failure CI already names. Save logs and large reports to a file and grep them, never inline; re-fetch check runs only when a push, re-run or CI event changed them. Commands and traps (a step is not a job; `yarn lint` stops early only when `lint:agents` fails): [docs/verifying.md](./docs/verifying.md#read-ci-rather-than-re-running-it).
+**When CI is red, fetch the failing job's log once per attempt and read its failure before any local run**: it names the failing case and why (an assertion diff, a size over a reference, a crashed worker). Then reproduce **only the named case**; never run a long suite locally (a spec corpus, the integration matrix, the full unit run) to find a failure CI already names. Save logs and large reports to a file and grep them, never inline; re-fetch check runs only when a push, re-run or CI event changed them. Commands and traps (a step is not a job; `yarn lint` stops early only when `lint:agents` fails): [docs/verifying.md](./docs/verifying.md#read-ci-rather-than-re-running-it).
 
 **A red check on the PR's head is the PR's until a base run of the same job shows it too**: never assume a flake and wait for a re-run.
 
@@ -245,7 +255,7 @@ Read [docs/performance.md](./docs/performance.md) before claiming or measuring a
 
 > [!REQUIRED]
 
-**Read [docs/pull-requests.md](./docs/pull-requests.md) in full once per session, before branching, committing or opening a PR** (PR events don't need a re-read): changeset format, branch and commit conventions, the PR body template and driving the PR to green. It enforces:
+**Read [docs/pull-requests.md](./docs/pull-requests.md) in full once per conversation, before branching, committing or opening a PR** (reuse the scratch ledger's record while unchanged): changeset format, branch and commit conventions, the PR body template and driving the PR to green. It enforces:
 
 - **Changeset**: every user-facing change needs one in `.changeset/`: one sentence, one per PR.
 - **Branch** `<type>/<short-description>`, the type picked from the diff and matching the PR's "What kind of change…" answer; never a `claude/`, `bot/`, `ai/` or other tool prefix. Rename before the first push; a task leaves one branch on `origin` and ends with a `Branches on origin:` line.
