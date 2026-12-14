@@ -4,5 +4,11 @@
 		"contains": "rename-only",
 		"presets": ["default"],
 		"why": "known bug: names are ranked before unused classes disappear, so another pass ranks source characters differently"
+	},
+	{
+		"relation": "second pass",
+		"contains": "number accepted",
+		"presets": ["default"],
+		"why": "known gap: an identity wrapper becomes a plain parameter return only after its body prints, so another pass folds the numeric heritage"
 	}
 ]

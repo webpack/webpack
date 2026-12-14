@@ -122,7 +122,7 @@ function identity(value){return value}function first(value,other,last){return va
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function identity(value){return value}console.saved=identity,console.log("2 2 3 3"),console.log(`${identity(4,console.log("extra"))} \${`);
+function identity(value){return value}function forward(value){return value}console.saved=identity,console.log(`2 2 ${forward(3)} 3`),console.log(`${identity(4,console.log("extra"))} ${forward("$")}{`);
 ```
 
 ## prints {"mode":"copy"}: code

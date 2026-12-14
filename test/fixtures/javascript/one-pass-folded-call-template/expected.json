@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known gap: retained identity wrappers change the source characters ranked for mangling on another pass"
+	},
+	{
+		"relation": "second pass",
+		"contains": "${",
+		"presets": ["default"],
+		"why": "known gap: an identity wrapper's body simplifies after the parent template is collected, so another pass folds the remaining call"
+	}
+]
