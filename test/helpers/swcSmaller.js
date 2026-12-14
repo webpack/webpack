@@ -83,11 +83,7 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/drop-console-value-refs/input.js",
 			"swc minifier: fixture/issues/6957/exponential/input.js",
 			"swc minifier: fixture/issues/6957/number-tostring/input.js",
-			"swc minifier: fixture/issues/8465/input.js",
 			"swc minifier: fixture/issues/non-finite-number-method-call/input.js",
-			"swc minifier: fixture/projects/wmr/archive-1/chunks/alias-outside.6e8773c7/input.js",
-			"swc minifier: fixture/projects/wmr/archive-1/chunks/index.5a544c41/input.js",
-			"swc minifier: full/helpers/1/input.js",
 			"swc minifier: pass-1/4/input.js",
 			"swc minifier: pass-1/5/input.js",
 			"terser compress: switch/if_else8"
@@ -143,7 +139,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: issue-t292/no_flatten_with_var_colliding_with_arg_value_inner_scope",
 			"swc minifier: fixture/issues/11007/input.js",
 			"swc minifier: fixture/issues/11158/input.js",
-			"swc minifier: fixture/issues/11303/input.js",
 			"swc minifier: fixture/issues/11755/input.js",
 			"swc minifier: fixture/issues/11983/input.js",
 			"swc minifier: fixture/issues/12177/input.js",
@@ -188,10 +183,6 @@ const SWC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"swc goes further than webpack on what terser's `switch` tests cover",
-		["terser compress: switch/issue_1690_2"]
-	],
-	[
 		"swc writes a variable's value at its one read and drops the variable, an alias of another binding or an assignment folded into its next read included",
 		[
 			"swc minifier: fixture/issues/react-countup/2/input.js",
@@ -216,7 +207,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/7847/input.js",
 			"swc minifier: fixture/next/66237/input.js",
 			"swc minifier: fixture/projects/next/extra/if_return/.3/input.js",
-			"swc minifier: fixture/projects/wmr/archive-1/chunks/index.ddc4110d/input.js",
 			"swc minifier: full/size/6d52ebcc72a64f1f1ef2594baecb5dcab49b1a32/input.js"
 		]
 	],
@@ -494,13 +484,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"`if…return` chain vs `?:…void 0`: webpack folds the returns into one `return a?b:c?d:void 0` where the rival keeps `if(a)return b;if(c)return d`",
 		["swc minifier: fixture/projects/next/extra/if_return/.4/input.js"]
-	],
-	[
-		"swc merges imports of one module, drops unused specifiers, and folds a declaration into its `export default`",
-		[
-			"swc minifier: fixture/issues/11321/input.js",
-			"swc minifier: fixture/projects/wmr/archive-1/chunks/class-fields.43d5f69c/input.js"
-		]
 	],
 	[
 		"swc's `drop_console` also drops `console.error[\"capture\"](…)`, which throws in the input; terser keeps a call it cannot prove is console's",

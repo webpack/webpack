@@ -4932,7 +4932,7 @@ describe("folding a `var` set after calls", () => {
 					"javascript",
 					"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-10"
 				),
-				"init();var A=4;function f(){return A}export{f};console.log(f(),f());",
+				"init();var A=4;export function f(){return A}console.log(f(),f());",
 				"module"
 			],
 			[
