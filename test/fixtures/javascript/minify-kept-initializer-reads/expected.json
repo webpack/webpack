@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!function(){var t=(console.log(\"in\",t),4);return}();",
+		"contains": "console.log(\"in\",",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known gap: an unread initializer that reads its own binding keeps its function wrapper through the first call analysis"
 	}
 ]

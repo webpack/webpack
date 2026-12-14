@@ -5655,3 +5655,131 @@ describe("one-pass mapped folds", () => {
 		).toBe(minifyOnePass(source, options).code);
 	});
 });
+
+describe("one-pass unread return tails", () => {
+	it("should keep an early exit guarding a retained initializer", () => {
+		const source = fixture(
+			"javascript",
+			"minify-unread-return-tail-initializers"
+		);
+		const options = { compress: { toplevel: true }, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should drop pure exits only when no live statements follow them", () => {
+		const source = fixture("javascript", "minify-unread-return-tail");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		expect(code).not.toMatch(/return[^;}]*a\+\+\+[^;}]*\?1:void 0/);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("one-pass returned defaults and objects", () => {
+	it("should return the original outer function through an unused default binding", () => {
+		const source = fixture(
+			"javascript",
+			"one-pass-returned-default-identifier"
+		);
+		const options = { compress: { toplevel: true }, mangle: false };
+		const code = minifyOnePass(source, options).code;
+		expect(code).not.toContain("callback=sharedLoad");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should fold primitive properties of a returned constant object", () => {
+		const source = fixture("javascript", "one-pass-returned-constant-object");
+		const options = {
+			compress: {
+				defaults: false,
+				inline: true,
+				properties: true,
+				reduce_funcs: true,
+				reduce_vars: true,
+				side_effects: true,
+				toplevel: true,
+				unused: true
+			},
+			mangle: false
+		};
+		const code = minifyOnePass(source, options).code;
+		expect(code).toContain('console.log("Hello there")');
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("one-pass returned default references", () => {
+	it("should keep a returned default as a value through enclosing inline calls", () => {
+		const source = fixture("javascript", "one-pass-returned-default-reference");
+		const options = {
+			compress: { toplevel: true },
+			mangle: false,
+			module: false
+		};
+		const code = minifyOnePass(source, options).code;
+		expect(runProgram(source)).toBe("true\nReferenceError");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("one-pass returned omitted parameter types", () => {
+	it.each([false, true])(
+		"should fold the retained type after an alias goes (collapse_vars: %s)",
+		(collapseVars) => {
+			const source = fixture(
+				"javascript",
+				"one-pass-returned-omitted-parameter-typeof"
+			);
+			const options = {
+				compress: {
+					defaults: false,
+					collapse_vars: collapseVars,
+					evaluate: true,
+					inline: true,
+					keep_fargs: false,
+					reduce_funcs: true,
+					reduce_vars: true,
+					sequences: collapseVars,
+					side_effects: true,
+					toplevel: true,
+					unused: true
+				},
+				mangle: false,
+				module: false,
+				format: { comments: "some" }
+			};
+			const code = minifyOnePass(source, options).code;
+			expect(code).toContain('console.log("omitted","undefined")');
+			expect(code).toContain("keep-returned-typeof");
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	);
+});

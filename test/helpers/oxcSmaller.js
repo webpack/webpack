@@ -498,13 +498,6 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"webpack's `?:` return chain with `void 0` is four raw bytes shorter here, but oxc's `if` and bare `return` spelling gzips one byte smaller",
-		[
-			"terser compress: hoist_props/issue_3021",
-			"swc exec: terser_hoist_props_issue_3021"
-		]
-	],
-	[
 		"constant folding: webpack writes a computed value (a string, `NaN`, an element) where the rival keeps the expression that makes it",
 		[
 			"terser compress: template-string/template_string_with_predefined_constants"
@@ -660,7 +653,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/12643/runtime/input.js",
 			"swc minifier: fixture/issues/12669/class-methods/input.js",
-			"swc minifier: fixture/issues/12669/function-kinds/input.js",
 			"swc minifier: fixture/issues/12669/object-method/input.js"
 		]
 	],

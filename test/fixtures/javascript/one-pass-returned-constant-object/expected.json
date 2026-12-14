@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known gap: removed factory declarations change the source characters ranked for mangling on another pass"
+	},
+	{
+		"relation": "second pass",
+		"contains": "get value",
+		"presets": ["default"],
+		"why": "known gap: factories returning accessors or mutated objects stay outside the primitive return fold, so another pass sees the literals printed by call inlining"
+	}
+]

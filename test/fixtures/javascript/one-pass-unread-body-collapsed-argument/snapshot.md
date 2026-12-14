@@ -198,7 +198,7 @@ function fresh(){var c={};!function(x){console.log(typeof x,x===x)}(c)}function 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-!function(x){console.log(typeof x,2)}({}),!function(x){console.log(typeof x,x==x)}({}),!function(x){console.log(typeof x)}(function(){});!function(x){console.log(x,x==x)}([1]);console.log(2);
+!function(x){console.log(typeof x,2)}({}),!function(x){console.log(typeof x,x==x)}({}),!function(x){console.log(typeof x)}(function(){}),!function(x){console.log(x,x==x)}([1]),console.log(2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
