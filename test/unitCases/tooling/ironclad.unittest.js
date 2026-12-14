@@ -3052,12 +3052,62 @@ describe("ironclad/compiled programs", () => {
 					["a"],
 					["1"],
 					["/x/g"],
-					["a 1 /x/g  b 22 /y/ z"]
+					["a 1 /x/g  b 22 /y/ z"],
+					["true false 1 true"]
 				]),
+				...callsOf("truths", [["true false 0 1 - x xy 2 true"], ["false"]]),
 				...callsOf("kept", [
 					["w", 0],
 					["w", 3]
 				])
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on a typed array grown by `new (array.constructor)(n)`, one copy per type", async () => {
+		expect(
+			await differences("typed-columns", [
+				...callsOf("columns", [[1], [5], [100]]),
+				...callsOf("filled", [
+					[3, 0],
+					[3, 2]
+				])
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on the forms the JavaScript parser is written in", async () => {
+		expect(
+			await differences("parser-forms", [
+				...callsOf("kind", [[0], [1], [2]]),
+				...callsOf("labels", [
+					[0, "a"],
+					[2, "b"]
+				]),
+				...callsOf("colors", [[]]),
+				...callsOf("initForms", [[0], [1], [2]]),
+				...callsOf("kept", [[0], [1], [2]]),
+				...callsOf("lengthOf", [["bb"], ["x"]])
+			])
+		).toEqual([]);
+	});
+
+	it('matches Node.js on a loop over `c ? [] : text.split(" ")`', async () => {
+		expect(await differences("node-specs", callsOf("parts", [[]]))).toEqual([]);
+	});
+
+	it("matches Node.js on a number that may be absent cast to a number", async () => {
+		expect(
+			await differences("optional-casts", [
+				...callsOf("sum", [[0], [1], [3], [-2]])
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on a method passed as a value and called by `call`", async () => {
+		expect(
+			await differences("method-values", [
+				...callsOf("pieces", [["ab  c d"], [""], ["  x"], ["one"]])
 			])
 		).toEqual([]);
 	});
