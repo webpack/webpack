@@ -444,13 +444,25 @@ const listElement = (type) =>
 		? type.slice(6, -1)
 		: null;
 
+// A number or boolean union with one string, `f64 | "latest"` or `bool | "never"`.
+const LITERAL_UNION = /^(f64|bool) \| "([^"\\]*)"$/;
+
+/**
+ * @param {string} type a type
+ * @returns {string | null} the string of a number or boolean union with one, `"latest"` of `f64 | "latest"`, kept apart by a value of its own, else `null`
+ */
+const unionLiteralOf = (type) => {
+	const found = LITERAL_UNION.exec(type);
+	return found === null ? null : found[2];
+};
+
 /**
  * @param {string} type a type
  * @returns {string | null} the string of a number union with one, `f64 | "latest"`, kept apart by its own NaN, else `null`
  */
 const floatLiteralOf = (type) => {
-	const found = /^f64 \| "([^"\\]*)"$/.exec(type);
-	return found === null ? null : found[1];
+	const found = LITERAL_UNION.exec(type);
+	return found === null || found[1] !== "f64" ? null : found[2];
 };
 
 /**
@@ -470,8 +482,8 @@ const boolClassOf = (type) => {
 const optionalBase = (type) =>
 	type === null
 		? null
-		: floatLiteralOf(type) !== null
-			? "f64"
+		: unionLiteralOf(type) !== null
+			? /** @type {RegExpExecArray} */ (LITERAL_UNION.exec(type))[1]
 			: type.endsWith(" | null | undefined")
 				? withoutParentheses(type.slice(0, -19))
 				: type.endsWith(" | undefined")
@@ -659,7 +671,7 @@ const fits = (target, value) => {
 	if (value.text !== undefined) {
 		const base = optionalBase(target);
 		const kept =
-			floatLiteralOf(target) || (base === null ? null : floatLiteralOf(base));
+			unionLiteralOf(target) || (base === null ? null : unionLiteralOf(base));
 		if (kept !== null) return value.text === kept;
 	}
 	if (literal !== null) {
@@ -1787,6 +1799,14 @@ const checkNumbers = (code, filename, facts) => {
 		}
 		// Numbers and one string, `3 | 5 | "latest"`: an `f64`, the string its own NaN.
 		const strings = members.filter((member) => /^"[^"\\]*"$/.test(member));
+		// A boolean and one string, `boolean | "never"`: a `bool` whose string is 3.
+		if (
+			strings.length === 1 &&
+			members.length === 2 &&
+			members.includes("boolean")
+		) {
+			return `bool | ${strings[0]}`;
+		}
 		if (
 			strings.length > 0 &&
 			strings.length < members.length &&
@@ -1969,7 +1989,7 @@ const checkNumbers = (code, filename, facts) => {
 					setElement(base) !== null ||
 					base === "string" ||
 					base === "bool" ||
-					floatLiteralOf(base) !== null ||
+					unionLiteralOf(base) !== null ||
 					(NUMBER_TYPES.has(base) && !BIG_INTEGERS.has(base)))
 				? `${base} | ${optional[2]}`
 				: base !== null && functionOf(base) !== null
@@ -2012,7 +2032,7 @@ const checkNumbers = (code, filename, facts) => {
 			resolving.add(trimmed);
 			try {
 				const union = typeIn(named.type);
-				if (union !== null && floatLiteralOf(union) !== null) return union;
+				if (union !== null && unionLiteralOf(union) !== null) return union;
 			} finally {
 				resolving.delete(trimmed);
 			}
@@ -2133,7 +2153,7 @@ const checkNumbers = (code, filename, facts) => {
 		const held =
 			(type === "string" ||
 				(type !== null &&
-					(floatLiteralOf(type) !== null || listElement(type) !== null))) &&
+					(unionLiteralOf(type) !== null || listElement(type) !== null))) &&
 			optional !== written.trim()
 				? `${type} | undefined`
 				: type;
@@ -3561,6 +3581,14 @@ const checkNumbers = (code, filename, facts) => {
 			// that may be `undefined` goes where it may not as what it holds, as `unwrap`.
 			// The string of a number union goes in as the union's own NaN.
 			if (value.text !== undefined && fits(target, value)) return;
+			// A union with a string that may be `undefined` goes in as the union, as `unwrap`.
+			if (
+				value.type !== null &&
+				unionLiteralOf(target) !== null &&
+				optionalBase(value.type) === target
+			) {
+				return;
+			}
 			const base = optionalBase(target);
 			const held = optionalBase(value.type);
 			if (base !== null && held === null) {
@@ -3627,17 +3655,19 @@ const checkNumbers = (code, filename, facts) => {
 			) {
 				return of("bool");
 			}
-			// The string of a number union meets the union: `f64 | "latest"`.
+			// The string of a number or boolean union meets the union: `f64 | "latest"`.
 			for (const [text, union] of [
 				[written, other],
 				[other, written]
 			]) {
-				const base = optionalBase(union.type);
+				const type = /** @type {string} */ (union.type);
+				const base = optionalBase(type);
 				const kept =
-					floatLiteralOf(/** @type {string} */ (union.type)) ||
-					(base === null ? null : floatLiteralOf(base));
+					unionLiteralOf(type) || (base === null ? null : unionLiteralOf(base));
 				if (text.text !== undefined && kept !== null && text.text === kept) {
-					return of(`f64 | "${kept}"`);
+					return of(
+						unionLiteralOf(type) === null ? /** @type {string} */ (base) : type
+					);
 				}
 			}
 			// A value that may be `undefined` is used as what it holds, as `unwrap` reads it.
@@ -5760,5 +5790,6 @@ module.exports = {
 	preludeOf,
 	recordShape,
 	setElement,
+	unionLiteralOf,
 	unwrapped
 };
