@@ -99,5 +99,15 @@ module.exports = [
 				.toString(16)}-alt`
 	}),
 	createConfig(12, { publicPath: "", filename: "xa.png" }),
-	createConfig(13, { publicPath: "x", filename: "a.png" })
+	createConfig(13, { publicPath: "x", filename: "a.png" }),
+	createConfig(
+		14,
+		{ filename: "[contenthash:hex][ext]" },
+		{ hashFunction: "xxhash64", hashDigest: "base26" }
+	),
+	createConfig(
+		15,
+		{ filename: "[contenthash:hex][ext]" },
+		{ hashFunction: "xxhash64", hashDigest: "base36" }
+	)
 ];

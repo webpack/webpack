@@ -55,9 +55,12 @@ it("should include outputPath and empty publicPath in AssetGenerator hash", () =
 		expect(png).toBe("xa.png");
 	} else if (__STATS_I__ === 13) {
 		expect(png).toBe("xa.png");
+	} else if (__STATS_I__ === 14 || __STATS_I__ === 15) {
+		expect(__STATS__.children[__STATS_I__].errors).toHaveLength(0);
+		expect(png).toMatch(/^[a-f0-9]+\.png$/);
 	}
 
-	if (__STATS_I__ === 13) {
+	if (__STATS_I__ === 15) {
 		const readHash = (index) =>
 			JSON.parse(
 				fs.readFileSync(
