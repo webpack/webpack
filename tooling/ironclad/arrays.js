@@ -98,6 +98,19 @@ function arrayPush(array) {
 }
 
 /**
+ * @param {i32} array an array
+ * @param {i32} index a position, at most its length
+ * @returns {i32} the address of the item there, a new last one at its length, zeroed for the write to let go; past it stops the program
+ */
+function arraySlotForWrite(array, index) {
+	if (index !== load32(array + LENGTH)) return arraySlot(array, index);
+	const slot = arrayPush(array);
+	store32(slot, 0);
+	if (load32(array + SLOT) === 8) store32(slot + 4, 0);
+	return slot;
+}
+
+/**
  * Takes the last item off; the caller reads it from the address before the next push.
  * @param {i32} array an array
  * @returns {i32} where the item was; an empty array stops the program
@@ -199,5 +212,6 @@ module.exports = {
 	arrayPush,
 	arrayReturn,
 	arraySlot,
+	arraySlotForWrite,
 	arraySplice
 };

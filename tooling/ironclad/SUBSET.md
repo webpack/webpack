@@ -768,7 +768,29 @@ given what such a call lends borrows that instead, as a Rust reborrow does. An
 owned optional returns `undefined` as it returns `null`. A map's `get` of a number, a string or a boolean gives `undefined` for a
 missing key, as Rust's `get` gives `None`. `c ? f() : b`, where `f` may give
 nothing, may too, as an `Option`; a name or field may give nothing only where
-it was never tested, so a branch reading one is what it holds.
+it was never tested, so a branch reading one is what it holds. A nested `?:`
+that may give `null` gives it to the whole.
+
+The JavaScript parser's forms compile as Rust writes them. A method passed
+as a value, `this.scan(this.readWord)`, is a function value taking its
+instance first, called by `read.call(this, …)`. `return (S = value)` lends the
+static it fills, as `OnceCell::get_or_init` does. A module's constant record
+where one is owned, `labels.push(LOOP_LABEL)`, is a copy, Rust's `clone()`.
+`Object.keys(Enum)` gives the enum's names in order, and its `length` is a
+constant. `typeof x === "number"` of a number or string decides its branch
+when the program compiles, as an `@overload` copy does. `new
+(array.constructor)(n)` in a copy for one typed array makes another of that
+type, and `new Int8Array(n).fill(-1)` is the filled array. A write at an
+array's length appends, its slot empty for the old value let go. `c ? [] :
+text.split(" ")` is a new array either way, owned by the loop it feeds. A
+`@shared` holder bound to a name is written through without `@mut`, as a
+`RefCell` is. `T | null` goes where `T | null | undefined` does; an array of
+`T | null` cast to one of `T` is the same array; a number that may be absent
+cast to a number is its double as it is, a NaN where absent, which `| 0`
+reads as 0. A boxed value also holds a boolean, and `boolean | string`, as
+acorn's `forInit` is, is held boxed; a cast of one to a type it holds reads
+it as that type, unchecked. `instanceof` of a value that may be absent is
+false for `undefined`, and `throw` of one unwraps it.
 
 A module-level `new Map(…)` or `new Set(…)` built from what is not a list
 written in place, `new Map(Object.entries(NAMES).map(…))`, is folded when the

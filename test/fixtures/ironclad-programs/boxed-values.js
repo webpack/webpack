@@ -8,7 +8,7 @@
 
 /** @typedef {{ pattern: string, flags: string }} Pattern */
 
-/** @typedef {string | number | bigint | Pattern | null | undefined} Carried */
+/** @typedef {string | number | boolean | bigint | Pattern | null | undefined} Carried */
 
 class Reader {
 	constructor() {
@@ -35,6 +35,7 @@ class Reader {
 		const value = this.value;
 		if (typeof value === "string") return `s:${value}`;
 		if (typeof value === "number") return `n:${value + 1}`;
+		if (typeof value === "boolean") return value ? "yes" : "no";
 		if (value && typeof value === "object") {
 			return `p:/${value.pattern}/${value.flags}`;
 		}
@@ -53,6 +54,8 @@ const carried = (text) => {
 	for (const word of text.split(" ")) {
 		if (word === "") {
 			reader.finish();
+		} else if (word === "true" || word === "false") {
+			reader.finish(word === "true");
 		} else if (word.charCodeAt(0) >= 48 && word.charCodeAt(0) <= 57) {
 			reader.finish(Number(word));
 		} else if (word.charCodeAt(0) === 47) {
@@ -79,4 +82,28 @@ const kept = (word, times) => {
 	return reader.value === word;
 };
 
-module.exports = { carried, kept };
+/**
+ * @param {string} text space-separated words, `true` and `false` read as booleans
+ * @returns {string} for each word, whether it is true, and whether it is `true`
+ */
+const truths = (text) => {
+	/** @mut */
+	const reader = new Reader();
+	let out = "";
+	for (const word of text.split(" ")) {
+		if (word === "true" || word === "false") {
+			reader.finish(word === "true");
+		} else if (word === "-") {
+			reader.finish();
+		} else if (word.charCodeAt(0) >= 48 && word.charCodeAt(0) <= 57) {
+			reader.finish(Number(word));
+		} else {
+			reader.finish(word.slice(1));
+		}
+		const value = reader.value;
+		out += `${value ? 1 : 0}${value === true ? "t" : ""}${value === false ? "f" : ""}`;
+	}
+	return out;
+};
+
+module.exports = { carried, kept, truths };
