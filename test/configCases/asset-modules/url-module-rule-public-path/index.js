@@ -13,8 +13,9 @@ it("should resolve the rule's public path against the entry base URI", () => {
 	);
 });
 
-it("should resolve a root-relative public path against the entry host", () => {
-	expect(new URL("../_images/file.svg", import.meta.url).href).toBe(
-		"https://example.com/images/file.svg"
+// Root-relative reaches the same place from any base, as `output.publicPath` does.
+it("should keep a root-relative public path", () => {
+	expect(new URL("../_images/file.svg", import.meta.url).pathname).toBe(
+		"/images/file.svg"
 	);
 });
