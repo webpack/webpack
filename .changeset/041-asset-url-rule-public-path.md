@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Respect the asset rule's public path when resolving URLs in ESM output.
+Respect asset rule public paths and refresh hashed asset URLs in ESM output.
