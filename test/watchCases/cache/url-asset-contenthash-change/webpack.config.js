@@ -23,6 +23,8 @@ module.exports = [
 	},
 	output: {
 		module: true,
+		// both compilers share the output directory
+		clean: false,
 		assetModuleFilename: `[name]-${index}.[contenthash:8][ext]`
 	},
 	module: {
