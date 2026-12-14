@@ -10649,12 +10649,16 @@ const compile = async (
 							? site.field(0, Field.object, node)
 							: tableReceiver(node);
 					if (isStaticCall(node)) return staticValue(node, type);
-					// `S.items[i]` is lent through `S`, the place's root, as Rust borrows it.
+					// `S.items[i]` is lent through `S`, the place's root, as Rust borrows it;
+					// `this.stack[i].declared` through `this`, an array's item as a field.
 					let root = holder;
 					while (
 						root !== node &&
 						site.type(root) === NodeType.MemberExpression &&
-						!site.flag(Flag.computed, root)
+						(!site.flag(Flag.computed, root) ||
+							listElement(
+								unwrapped(typeAt(site.field(0, Field.object, root))) || ""
+							) !== null)
 					) {
 						root = site.field(0, Field.object, root);
 					}
