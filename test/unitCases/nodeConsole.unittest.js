@@ -148,7 +148,9 @@ describe("nodeConsole", () => {
 				status();
 			}
 		};
-		// The first batch settles what the runtime keeps once; a leak grows with each.
+		// Warm-up settles what the runtime keeps once; Bun's still grows by megabytes
+		// in its second batch, so measure from the third. A leak grows with each.
+		useConsoles();
 		useConsoles();
 		const before = heapUsed();
 		useConsoles();
