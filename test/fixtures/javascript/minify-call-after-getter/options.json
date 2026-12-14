@@ -1,0 +1,1 @@
+[{"mode":"minify","compress":{"pure_getters":"strict"},"mangle":false,"behavior":true}]

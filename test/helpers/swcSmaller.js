@@ -76,7 +76,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: harmony/shorthand_keywords",
 			"terser compress: loops/issue_186_beautify_braces",
 			"terser compress: loops/issue_186_braces",
-			"terser compress: pure_getters/set_immutable_5",
 			"terser compress: functions/issue_2476",
 			"terser compress: global_defs/mixed",
 			"swc minifier: fixture/issues/8228/input.js",
@@ -370,10 +369,6 @@ const SWC_SMALLER_BY_REASON = [
 		["terser compress: harmony/object_spread_unsafe"]
 	],
 	[
-		"swc resolves a `switch` on a known value at build time, and writes a one-case `switch` as an `if`",
-		["terser compress: issue-1750/case_2"]
-	],
-	[
 		"boolean and conditional forms: `!a&&b` vs `a?!1:b`, `!!a` vs `a&&!0`, `x||void 0` vs `if(x)`, an `if` with or without braces, a test's branches swapped",
 		[
 			"terser compress: conditionals/ternary_boolean_consequent",
@@ -384,10 +379,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		'swc folds arithmetic and concatenation of literals (`"1"+"2"`, `1+""`, `5+3`) that terser leaves as written',
 		["terser compress: dead-code/collapse_vars_misc1"]
-	],
-	[
-		"swc goes further than webpack on what terser's `transform` tests cover",
-		["terser compress: transform/while_if_break"]
 	],
 	[
 		"swc goes further than webpack on what swc's `fixture/reduced` tests cover",
