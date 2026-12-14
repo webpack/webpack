@@ -189,6 +189,8 @@ Numbers and one string, `3 | 5 | 2015 | "latest"`, are an `f64` whose string
 is a NaN of its own, as `undefined` of `f64 | undefined` is: `=== "latest"`
 tests for it, and arithmetic reads the union as its number, stopping the
 program on the string as `unwrap` does. A host's value crosses as its bits.
+A boolean and one string, `boolean | "never"`, is a `bool` whose string is 3
+and `undefined` 2; the string is true in a condition, as JavaScript reads it.
 
 A host's array, `options.typeRanges`, is lent for the call, as Rust's `&mut
 Vec<T>`: copied in on its first read, the same copy each read after, held as
