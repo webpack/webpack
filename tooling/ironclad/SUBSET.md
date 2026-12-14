@@ -190,6 +190,11 @@ is a NaN of its own, as `undefined` of `f64 | undefined` is: `=== "latest"`
 tests for it, and arithmetic reads the union as its number, stopping the
 program on the string as `unwrap` does. A host's value crosses as its bits.
 
+A host's array, `options.typeRanges`, is lent for the call, as Rust's `&mut
+Vec<T>`: copied in on its first read, the same copy each read after, held as
+owned while its drop does nothing, and written back to the host's when the
+call returns or throws. Its items are numbers, booleans or strings.
+
 `Omit<T, "k">`, `Partial<T>` and either `& { … }` read as a record of the
 typedef's fields; one of a type the compiler does not read is left out, and
 a literal writes it only `undefined`. A host's object is taken apart,

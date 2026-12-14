@@ -24,6 +24,9 @@ const DATA = 12;
 const HEADER = 16;
 // The capacity of an array's first data block.
 const FIRST_CAPACITY = 4;
+// A bit of the capacity word: the array is a host's, lent for one call, and
+// its drop does nothing, as `instantiate` writes it back and frees it after.
+const LENT = 0x40000000;
 
 /**
  * @param {i32} slot bytes per item, 4 or 8
@@ -64,7 +67,8 @@ function arraySlot(array, index) {
  * @returns {void}
  */
 function reserve(array, needed) {
-	const capacity = load32(array + CAPACITY);
+	const word = load32(array + CAPACITY);
+	const capacity = word & ~LENT;
 	if (needed <= capacity) return;
 	let grown = capacity === 0 ? FIRST_CAPACITY : capacity * 2;
 	while (grown < needed) grown *= 2;
@@ -78,7 +82,7 @@ function reserve(array, needed) {
 	}
 	if (old !== 0) release(old);
 	store32(array + DATA, data);
-	store32(array + CAPACITY, grown);
+	store32(array + CAPACITY, grown | (word & LENT));
 }
 
 /**
@@ -147,18 +151,53 @@ function arraySplice(array, start, count, added) {
  * @returns {void}
  */
 function arrayFree(array) {
-	if (array === 0) return;
+	if (array === 0 || arrayLent(array)) return;
 	const data = load32(array + DATA);
 	if (data !== 0) release(data);
 	release(array);
 }
 
+/**
+ * @param {i32} array an array
+ * @returns {boolean} whether it is a host's, lent for one call: its drop does nothing
+ */
+function arrayLent(array) {
+	return (load32(array + CAPACITY) & LENT) !== 0;
+}
+
+/**
+ * A host's array, copied in for one call: `instantiate` writes its items.
+ * @param {i32} slot bytes per item, 4 or 8
+ * @param {i32} length how many items it has
+ * @returns {i32} the array, its data block holding `length` items
+ */
+function arrayLend(slot, length) {
+	const array = arrayNew(slot);
+	reserve(array, length);
+	store32(array + LENGTH, length);
+	store32(array + CAPACITY, load32(array + CAPACITY) | LENT);
+	return array;
+}
+
+/**
+ * Frees a lent array once `instantiate` wrote it back; its items are released before.
+ * @param {i32} array a lent array
+ * @returns {void}
+ */
+function arrayReturn(array) {
+	store32(array + CAPACITY, load32(array + CAPACITY) & ~LENT);
+	arrayFree(array);
+}
+
 module.exports = {
 	arrayFree,
+	arrayLend,
 	arrayLength,
+	arrayLent,
 	arrayNew,
 	arrayPop,
 	arrayPush,
+	arrayReturn,
 	arraySlot,
 	arraySplice
 };
