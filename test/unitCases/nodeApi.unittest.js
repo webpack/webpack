@@ -4,6 +4,9 @@ const util = require("util");
 const loadWithoutNodeApi = require("../helpers/loadWithoutNodeApi");
 const { HAS_NODE_API, getNodeBuiltin } = require("../../lib/util/nodeApi");
 
+// WHY: under Jest on Bun a module still sees a global the test deleted
+const itWhereGlobalsDelete = process.versions.bun ? it.skip : it;
+
 describe("nodeApi", () => {
 	it("should detect the Node.js API", () => {
 		expect(HAS_NODE_API).toBe(true);
@@ -69,20 +72,23 @@ describe("nodeApi TextDecoder", () => {
 		}
 	});
 
-	it("should load without a TextDecoder in a runtime with neither", () => {
-		const descriptor =
-			/** @type {PropertyDescriptor} */
-			(Object.getOwnPropertyDescriptor(globalThis, "TextDecoder"));
-		Reflect.deleteProperty(globalThis, "TextDecoder");
-		try {
-			const nodeApi = loadWithoutNodeApi(() =>
-				require("../../lib/util/nodeApi")
-			);
-			expect(nodeApi.TextDecoder).toBeUndefined();
-		} finally {
-			Object.defineProperty(globalThis, "TextDecoder", descriptor);
+	itWhereGlobalsDelete(
+		"should load without a TextDecoder in a runtime with neither",
+		() => {
+			const descriptor =
+				/** @type {PropertyDescriptor} */
+				(Object.getOwnPropertyDescriptor(globalThis, "TextDecoder"));
+			Reflect.deleteProperty(globalThis, "TextDecoder");
+			try {
+				const nodeApi = loadWithoutNodeApi(() =>
+					require("../../lib/util/nodeApi")
+				);
+				expect(nodeApi.TextDecoder).toBeUndefined();
+			} finally {
+				Object.defineProperty(globalThis, "TextDecoder", descriptor);
+			}
 		}
-	});
+	);
 });
 
 describe("nodeApi format", () => {
@@ -377,18 +383,21 @@ describe("nodeApi process helpers", () => {
 			}
 		});
 
-		it("should build hrtime tuples from Date.now without performance", () => {
-			const descriptor =
-				/** @type {PropertyDescriptor} */
-				(Object.getOwnPropertyDescriptor(globalThis, "performance"));
-			Reflect.deleteProperty(globalThis, "performance");
-			try {
-				jest.spyOn(Date, "now").mockReturnValueOnce(2500);
-				expect(nodeApi.hrtime()).toEqual([2, 500000000]);
-			} finally {
-				Object.defineProperty(globalThis, "performance", descriptor);
+		itWhereGlobalsDelete(
+			"should build hrtime tuples from Date.now without performance",
+			() => {
+				const descriptor =
+					/** @type {PropertyDescriptor} */
+					(Object.getOwnPropertyDescriptor(globalThis, "performance"));
+				Reflect.deleteProperty(globalThis, "performance");
+				try {
+					jest.spyOn(Date, "now").mockReturnValueOnce(2500);
+					expect(nodeApi.hrtime()).toEqual([2, 500000000]);
+				} finally {
+					Object.defineProperty(globalThis, "performance", descriptor);
+				}
 			}
-		});
+		);
 
 		it("should return an empty, frozen env", () => {
 			expect(nodeApi.getEnv()).toEqual({});

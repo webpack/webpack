@@ -36,9 +36,17 @@ const runRecorded = (module, [moduleName, name, args]) => {
 };
 
 // WHY: the `URL` of Deno departs from the URL standard for `file:` URLs (it drops an
-// empty segment, keeps `C|` and refuses some hosts), so cases that reach it can't
-// match what Node.js recorded; Node.js, Bun and browsers follow the standard
-const URL_FOLLOWS_STANDARD = new URL("file:////a").pathname === "//a";
+// empty segment, keeps `C|` and refuses some hosts) and the `URL` of Bun refuses the
+// host `xn----`, so cases that reach them can't match what Node.js recorded
+const URL_FOLLOWS_STANDARD =
+	new URL("file:////a").pathname === "//a" &&
+	(() => {
+		try {
+			return new URL("file://xn----/a").hostname === "xn----";
+		} catch (_err) {
+			return false;
+		}
+	})();
 const NONSTANDARD_URL_CASES = new Set(
 	[
 		["fileURLToPath", "file:///C|/a", false],
