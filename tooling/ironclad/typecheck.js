@@ -1205,6 +1205,7 @@ const emptyFacts = () => ({
 	aliases: new Map(),
 	shared: new Set(),
 	widened: new Map(),
+	families: new Map(),
 	cfgFolded: new Map(),
 	cfgNull: new Set(),
 	rawFields: new Set()
@@ -1281,6 +1282,7 @@ const moduleFactsOf = (filename) => {
  * @property {Map<string, string>} aliases each top-level `const a = f` naming a function, with the function
  * @property {Set<string>} shared each class marked `@shared`, whose instances are counted as Rust's `Rc<T>`
  * @property {Map<string, Map<string, string | null>>} widened each class another file declares, with the fields an intersection `C & { … }` here adds to it
+ * @property {Map<string, string>} families each named form of a record family, `record#DraftOptions`, with the family's record it is laid out as
  * @property {Map<string, boolean>} cfgFolded each condition a `@ironclad null` function decides, `x !== null` of its result, by its `start:end` range
  * @property {Set<string>} rawFields each field tagged `@unsafe`, `Class.field`: a raw pointer to what another owns, Rust's `*mut T`
  * @property {Set<string>} cfgNull each `const` holding a `@ironclad null` function's result, by its `start:end` range: never built
@@ -1595,6 +1597,9 @@ const checkNumbers = (code, filename, facts) => {
 	const signatures = facts ? facts.signatures : new Map();
 	/** @type {Map<string, Map<string, string | null>>} */
 	const classes = facts ? facts.classes : new Map();
+	// The family's records: each named form's own, by its record.
+	/** @type {Map<string, string>} */
+	const families = facts ? facts.families : new Map();
 	// Each top-level function written with `@overload`s: a copy for each, its
 	// literal-typed and left-out parameters constants there.
 	/** @type {Map<string, Specialization[]>} */
@@ -1722,6 +1727,30 @@ const checkNumbers = (code, filename, facts) => {
 		hosts.delete(name);
 	}
 	/**
+	 * A type another file writes, as this file reads it: each name that file
+	 * gives and this one does not inlined, or imported for a record.
+	 * @param {string} written the type
+	 * @param {string} declared the file writing it
+	 * @param {number} depth how many of its names were inlined to reach it
+	 * @returns {string} the type
+	 */
+	const qualifyFrom = (written, declared, depth) => {
+		if (declared === filename) return written;
+		const relative = path.relative(path.dirname(filename), declared);
+		const request = relative.startsWith(".") ? relative : `./${relative}`;
+		return written.replace(
+			/(?<![\w$."'])[A-Za-z_$][\w$]*(?![\w$"'(])/g,
+			(word) => {
+				if (types.aliasOf(word, filename) !== null) return word;
+				const there = types.aliasOf(word, declared);
+				if (there === null) return word;
+				return there.type === "object" || depth > 4
+					? `import(${JSON.stringify(request)}).${word}`
+					: `(${qualifyFrom(there.type, there.filename, depth + 1)})`;
+			}
+		);
+	};
+	/**
 	 * @param {string} name a typedef name, this file's or imported
 	 * @returns {Map<string, string> | undefined} its properties as written, `=` after one that may be left out
 	 */
@@ -1731,27 +1760,10 @@ const checkNumbers = (code, filename, facts) => {
 		const found = types.typedefProperties(name, filename);
 		if (found === null) return undefined;
 		if (found.filename === filename) return found.properties;
-		// A name the declaring file gives, which this one may not: read there.
-		const relative = path.relative(path.dirname(filename), found.filename);
-		const request = relative.startsWith(".") ? relative : `./${relative}`;
-		/**
-		 * @param {string} written a type the declaring file writes
-		 * @param {number} depth how many of its names were inlined to reach it
-		 * @returns {string} it as this file reads it: an alias inlined, a record imported
-		 */
-		const qualify = (written, depth) =>
-			written.replace(/(?<![\w$."'])[A-Za-z_$][\w$]*(?![\w$"'(])/g, (word) => {
-				if (types.aliasOf(word, filename) !== null) return word;
-				const there = types.aliasOf(word, found.filename);
-				if (there === null) return word;
-				return there.type === "object" || depth > 4
-					? `import(${JSON.stringify(request)}).${word}`
-					: `(${qualify(there.type, depth + 1)})`;
-			});
 		/** @type {Map<string, string>} */
 		const qualified = new Map();
 		for (const [key, written] of found.properties) {
-			qualified.set(key, qualify(written, 0));
+			qualified.set(key, qualifyFrom(written, found.filename, 0));
 		}
 		return qualified;
 	};
@@ -1851,8 +1863,14 @@ const checkNumbers = (code, filename, facts) => {
 		 */
 		const recordsOf = (type) => {
 			if (type === null) return;
-			for (const [record] of type.matchAll(/record#\d+/g)) {
+			for (const [record] of type.matchAll(/record#[\w$]+/g)) {
 				const fields = theirs.facts.classes.get(record);
+				// A family's form comes with the family it is laid out as.
+				const family = theirs.facts.families.get(record);
+				if (family !== undefined && !families.has(record)) {
+					families.set(record, family);
+					recordsOf(family);
+				}
 				if (classes.has(record) || fields === undefined) continue;
 				classes.set(record, new Map(fields));
 				for (const field of fields.values()) recordsOf(field);
@@ -1942,6 +1960,7 @@ const checkNumbers = (code, filename, facts) => {
 				copyClasses();
 			}
 			constants.set(local, constantType);
+			recordsOf(constantType);
 			// An enum's members, `Enum.member`, come with it.
 			for (const [key, type] of theirs.facts.constants) {
 				if (key.startsWith(`${name}.`)) {
@@ -1990,13 +2009,49 @@ const checkNumbers = (code, filename, facts) => {
 	const constantFields = [];
 
 	/**
+	 * @param {string | null} type a type
+	 * @returns {string | null} the family's record it is laid out as, for a record family's form
+	 */
+	const familyOf = (type) => {
+		if (type === null || !type.startsWith("record#")) return null;
+		const family = families.get(type);
+		if (family !== undefined) return family;
+		return /^record#\d+$/.test(type) ? null : type;
+	};
+	// The typedef whose type `typeIn` reads next, which names a family's form.
+	/** @type {string | null} */
+	let formName = null;
+
+	/**
 	 * A record family's one record, given the fields one of its forms has: a field
-	 * two forms type apart takes the wider, the one that may be `undefined`.
+	 * two forms type apart takes the wider, the one that may be `undefined`. A
+	 * named form is a record of its own too, its fields typed as it writes them,
+	 * laid out as the family's.
 	 * @param {string} base the typedef the family derives from
 	 * @param {Map<string, string | null>} fields a form's fields
-	 * @returns {string} the family's record
+	 * @param {string | null=} form the typedef naming this form, if one does
+	 * @returns {string} the family's record, or the form's
 	 */
-	const familyRecord = (base, fields) => {
+	const familyRecord = (base, fields, form) => {
+		if (form && form !== base) {
+			// The family's record keeps its own types; a form adds only its fields.
+			const family = `record#${base}`;
+			// The family's own fields first, typed as its typedef writes them.
+			if (!classes.has(family) && !resolving.has(base)) typeIn(base);
+			const known = classes.get(family);
+			familyRecord(
+				base,
+				new Map(
+					[...fields].filter(
+						([field]) => known === undefined || !known.has(field)
+					)
+				)
+			);
+			const own = `record#${form}`;
+			classes.set(own, new Map(fields));
+			families.set(own, family);
+			return own;
+		}
 		const name = `record#${base}`;
 		let known = classes.get(name);
 		if (known === undefined) {
@@ -2026,6 +2081,9 @@ const checkNumbers = (code, filename, facts) => {
 	 * @returns {string | null} the type the checker reads it as, a class of this file included
 	 */
 	const typeIn = (written) => {
+		// A form's name applies to the type read first, not what that reads.
+		const form = formName;
+		formName = null;
 		if (written === null) return null;
 		const trimmed = written.trim();
 		// What is only read: an owner lends it, as Rust's `&T` does.
@@ -2038,12 +2096,32 @@ const checkNumbers = (code, filename, facts) => {
 			);
 		}
 		if (trimmed.startsWith("readonly ")) return typeIn(trimmed.slice(9));
+		const ownCompiled = compiledTypedefs.get(trimmed);
+		if (ownCompiled !== undefined) return typeIn(ownCompiled);
 		const compiledAs =
-			compiledTypedefs.get(trimmed) ||
-			(/^[A-Za-z_$][\w$]*$/.test(trimmed) && !typedefProperties.has(trimmed)
+			/^[A-Za-z_$][\w$]*$/.test(trimmed) && !typedefProperties.has(trimmed)
 				? types.compiledAs(trimmed, filename)
-				: null);
-		if (compiledAs) return typeIn(compiledAs);
+				: null;
+		if (compiledAs !== null) {
+			const { className } = compiledAs;
+			// A class of a file this one does not require, as the tokenizer the
+			// parser's: named, as Rust's `use` names another module's type.
+			if (
+				!classes.has(className) &&
+				compiledAs.filename !== filename &&
+				new RegExp(`^class ${className.replace(/\$/g, "\\$")}\\b`, "m").test(
+					fs.readFileSync(compiledAs.filename, "utf8")
+				)
+			) {
+				classes.set(className, new Map());
+				origins.set(className, {
+					filename: compiledAs.filename,
+					name: className
+				});
+			}
+			const read = typeIn(className);
+			if (read !== null) return read;
+		}
 		// A family's typedef named alone: its fields as written, in the family's record.
 		if (isFamily(trimmed) && !resolving.has(trimmed)) {
 			resolving.add(trimmed);
@@ -2086,6 +2164,13 @@ const checkNumbers = (code, filename, facts) => {
 		if (branded !== null) return typeIn(branded[1]);
 		// A generic alias of one, `TreeOf<Program>`, or of a conditional giving one.
 		const aliasCall = /^([A-Za-z_$][\w$]*)<([^]*)>$/.exec(trimmed);
+		// A generic typedef tagged `@ironclad T`, `TreeChild<Expression>`: `T`.
+		const compiledCall =
+			aliasCall === null ? null : types.compiledAs(aliasCall[1], filename);
+		if (compiledCall !== null) {
+			const read = typeIn(compiledCall.className);
+			if (read !== null) return read;
+		}
 		// A generic record, `RecordPool<PropertyNode>`: its fields with each
 		// template replaced, a record of its own, as Rust's `Pool<T>` is per `T`.
 		const templates =
@@ -2334,7 +2419,7 @@ const checkNumbers = (code, filename, facts) => {
 			}
 			const named = derived[2] || derived[4];
 			return isFamily(named)
-				? familyRecord(named, fields)
+				? familyRecord(named, fields, form)
 				: addRecord(/** @type {[string, string][]} */ ([...fields]));
 		}
 		// `{ a: T, b?: U }`: a record, compiled as a class of those fields.
@@ -2436,12 +2521,39 @@ const checkNumbers = (code, filename, facts) => {
 				parts.map((type, i) => [String(i), /** @type {string} */ (type)])
 			);
 		}
+		// Numbers and a union of numbers and one string, `EcmaVersion | number`:
+		// that union, every number held as it holds its own.
+		const parts = unionMembers(trimmed);
+		if (parts.length > 1 && !resolving.has(trimmed)) {
+			resolving.add(trimmed);
+			try {
+				const read = parts.map((part) => typeIn(part));
+				const literal = read.find(
+					(type) => type !== null && floatLiteralOf(type) !== null
+				);
+				if (
+					literal !== undefined &&
+					read.every(
+						(type) =>
+							type === literal || (type !== null && NUMBER_TYPES.has(type))
+					)
+				) {
+					return literal;
+				}
+			} finally {
+				resolving.delete(trimmed);
+			}
+		}
 		// A name for numbers and one string is that union, not the number it would read as.
 		const named =
 			resolving.has(trimmed) || !/^[A-Za-z_$][\w$]*$/.test(trimmed)
 				? null
 				: types.aliasOf(trimmed, filename);
-		if (named !== null && named.type.includes('"')) {
+		if (
+			named !== null &&
+			named.type.includes('"') &&
+			unionMembers(named.type).length > 1
+		) {
 			resolving.add(trimmed);
 			try {
 				const union = typeIn(named.type);
@@ -2457,7 +2569,8 @@ const checkNumbers = (code, filename, facts) => {
 		if (alias !== null && types.layoutUnion(trimmed, filename) === null) {
 			resolving.add(trimmed);
 			try {
-				return typeIn(alias.type);
+				formName = trimmed;
+				return typeIn(qualifyFrom(alias.type, alias.filename, 0));
 			} finally {
 				resolving.delete(trimmed);
 			}
@@ -3911,6 +4024,9 @@ const checkNumbers = (code, filename, facts) => {
 		// Each object literal's fields, typed, so one takes the record it is stored as.
 		/** @type {Map<number, [string, number, Typed][]>} */
 		const objectItems = new Map();
+		// Each object literal with a key written as a number: a record's, not a dictionary's.
+		/** @type {Set<number>} */
+		const numberKeyed = new Set();
 
 		/**
 		 * @param {string | null} target the type a value is stored as
@@ -3926,7 +4042,9 @@ const checkNumbers = (code, filename, facts) => {
 					: assigned.get(node);
 			const table = mapTypes(target);
 			if (entries !== undefined && table !== null) {
-				const items = objectItems.get(entries);
+				const items = numberKeyed.has(entries)
+					? undefined
+					: objectItems.get(entries);
 				if (items === undefined) {
 					report(
 						"mismatched-types",
@@ -4068,6 +4186,13 @@ const checkNumbers = (code, filename, facts) => {
 					(base === held && (listElement(base) !== null || classes.has(base))))
 			) {
 				store(base, { ...value, type: held }, node);
+				return;
+			}
+			// One form of a record family goes where another goes: one layout.
+			if (
+				familyOf(target) !== null &&
+				familyOf(target) === familyOf(value.type)
+			) {
 				return;
 			}
 			// A host's function, `options.parseError`, is kept as a function value.
@@ -4239,7 +4364,9 @@ const checkNumbers = (code, filename, facts) => {
 					continue;
 				}
 				if (isFunctionNodeAt(site, argument)) {
-					const parameter = functionOf(signature.parameters[i] || null);
+					const parameter = functionOf(
+						unwrapped(signature.parameters[i] || null)
+					);
 					if (parameter === null) {
 						report(
 							"mismatched-types",
@@ -4247,7 +4374,14 @@ const checkNumbers = (code, filename, facts) => {
 							"a callback is passed where no function goes"
 						);
 					} else {
-						checkCallback(argument, parameter.parameters, parameter.returns);
+						// One a constructor keeps is called later, lending its parameters
+						// writable, as a stored field's callback is.
+						checkCallback(
+							argument,
+							parameter.parameters,
+							parameter.returns,
+							site.type(node) === NodeType.NewExpression
+						);
 					}
 					continue;
 				}
@@ -5090,6 +5224,11 @@ const checkNumbers = (code, filename, facts) => {
 				case NodeType.AssignmentExpression: {
 					const left = site.field(0, Field.left, node);
 					const given = site.field(0, Field.right, node);
+					// A write ends what a test narrowed `a.x` to: it holds what is written.
+					const written = pathOf(left);
+					if (written !== null && written.includes(".")) {
+						for (const scope of scopes) scope.delete(written);
+					}
 					// A closure given to a field or name: checked as the function type it goes in as.
 					const closureType =
 						site.type(given) === NodeType.ArrowFunctionExpression ||
@@ -5112,11 +5251,6 @@ const checkNumbers = (code, filename, facts) => {
 									`(${closureType.parameters.join(", ")}) => ${closureType.returns}`
 								)
 							: typeOf(given);
-					// A write ends what a test narrowed `a.x` to: it holds what is written.
-					const written = pathOf(left);
-					if (written !== null && written.includes(".")) {
-						for (const scope of scopes) scope.delete(written);
-					}
 					const pending =
 						site.type(left) === NodeType.Identifier
 							? unassigned.get(site.name(left))
@@ -5413,10 +5547,11 @@ const checkNumbers = (code, filename, facts) => {
 						const key = site.field(0, Field.key, property);
 						const value = site.field(0, Field.value, property);
 						if (site.type(property) !== NodeType.Property) return UNKNOWN;
+						if (typeof site.value(key) === "number") numberKeyed.add(node);
 						const named =
 							site.type(key) === NodeType.Identifier
 								? site.name(key)
-								: site.value(key);
+								: String(site.value(key));
 						if (
 							site.flag(Flag.computed, property) ||
 							site.textOf(Part.kind, property) !== "init" ||
@@ -6255,11 +6390,24 @@ const checkNumbers = (code, filename, facts) => {
 						const declarator = site.field(j, Field.declarations, statement);
 						const id = site.field(0, Field.id, declarator);
 						const init = site.field(0, Field.init, declarator);
+						// A field of another module-level value, `tokContexts.bStat`, however cast.
+						let read = init;
+						while (
+							read !== 0 &&
+							site.type(read) === NodeType.ParenthesizedExpression
+						) {
+							read = site.field(0, Field.expression, read);
+						}
 						if (
 							site.type(id) === NodeType.Identifier &&
 							init !== 0 &&
 							(site.type(init) === NodeType.CallExpression ||
-								site.type(init) === NodeType.ObjectExpression) &&
+								site.type(init) === NodeType.ObjectExpression ||
+								(site.type(read) === NodeType.MemberExpression &&
+									!site.flag(Flag.computed, read) &&
+									classes.has(
+										/** @type {string} */ (lookup(site.name(id)))
+									))) &&
 							importOf(site, declarator, filename) === null
 						) {
 							store(lookup(site.name(id)), typeOf(init), init);
