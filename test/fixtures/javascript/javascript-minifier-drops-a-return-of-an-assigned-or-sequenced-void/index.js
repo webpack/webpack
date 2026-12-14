@@ -16,3 +16,17 @@ console.log(assigned(1), state);
 console.log(sequenced(2), state);
 console.log(nested(3), state);
 console.log(compound(4), state);
+
+// Moving a function to its one call keeps that call's undefined value.
+(function () {
+	var label = "moved";
+	var write = function (x) {
+		return void console.log(label, x);
+	};
+	function shaped() {
+		var value = { count: 1 };
+		console.log("body", value);
+		return void console.log("tail", value.count);
+	}
+	console.log(write(5), shaped());
+})();

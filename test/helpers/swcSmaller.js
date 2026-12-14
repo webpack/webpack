@@ -27,7 +27,8 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: functions/issue_2657",
 			"terser compress: issue-t292/no_flatten_with_arg_colliding_with_arg_value_inner_scope",
 			"terser compress: reduce_vars/defun_var_3",
-			"terser compress: reduce_vars/issue_2757_2"
+			"terser compress: reduce_vars/issue_2757_2",
+			"swc minifier: fixture/pr/12733/input.js"
 		]
 	],
 	[
@@ -57,8 +58,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/10876/1/input.js",
 			"swc minifier: fixture/issues/10876/2/input.js",
 			"swc minifier: fixture/issues/10876/3/input.js",
-			"swc minifier: fixture/issues/11512-exhaustive/fn-multi-use-default-side-effect/input.js",
-			"swc minifier: fixture/issues/11512-exhaustive/iife-default-side-effect/input.js",
 			"swc minifier: fixture/issues/11871/input.js",
 			"swc minifier: fixture/issues/12128/input.js",
 			"swc minifier: fixture/issues/12226/input.js",
@@ -113,7 +112,12 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/.compat.2f7d9500/input.js",
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/prerender.93c6f601/input.js",
 			"swc minifier: full/vercel/ms/1/input.js",
-			"swc minifier: fixture/issues/7568/1/input.js"
+			"swc minifier: fixture/issues/7568/1/input.js",
+			"swc minifier: fixture/issues/11512/exhaustive/fn-multi-use-default-side-effect/input.js",
+			"swc minifier: fixture/issues/11512/exhaustive/iife-default-side-effect/input.js",
+			"swc minifier: fixture/issues/12694/nested-destructuring/input.js",
+			"swc minifier: fixture/issues/12694/while-var/input.js",
+			"swc minifier: fixture/issues/nested-iife-return-not-last/block/input.js"
 		]
 	],
 	[
@@ -125,7 +129,9 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: functions/issue_2663_3",
 			"terser compress: issue-t120/issue_t120_1",
 			"terser compress: issue-t120/issue_t120_2",
-			"swc minifier: fixture/issues/10807/input.js"
+			"swc minifier: fixture/issues/10807/input.js",
+			"swc minifier: fixture/import-live-bindings/stable-aliases/input.js",
+			"swc minifier: fixture/issues/iife-loop-param-capture/input.js"
 		]
 	],
 	[
@@ -161,7 +167,10 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what terser's `issue-281` tests cover",
-		["terser compress: issue-281/safe_undefined"]
+		[
+			"terser compress: issue-281/safe_undefined",
+			"terser compress: issue-281/drop_fargs"
+		]
 	],
 	["swc goes further than webpack on what terser's `arrow` tests cover", []],
 	[
@@ -180,8 +189,7 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/10041/input.js",
 			"swc minifier: fixture/issues/4386/2/input.js",
-			"swc minifier: fixture/issues/moment/1/input.js",
-			"swc minifier: fixture/issues/vercel/006/input.js"
+			"swc minifier: fixture/issues/moment/1/input.js"
 		]
 	],
 	[
@@ -217,7 +225,8 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12669/destructured-object/input.js",
 			"swc minifier: fixture/issues/12669/object-method/input.js",
 			"swc minifier: fixture/issues/12669/parameter-scope/input.js",
-			"swc minifier: fixture/issues/12669/setter-default/input.js"
+			"swc minifier: fixture/issues/12669/setter-default/input.js",
+			"swc minifier: fixture/issues/9460/side-effects/input.js"
 		]
 	],
 	[
@@ -226,7 +235,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc takes a relation of unknown operands, and a class's static computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
-		["swc minifier: fixture/pr/11814_class_effect_order/input.js"]
+		["swc minifier: fixture/pr/11814/class_effect_order/input.js"]
 	],
 	[
 		"webpack keeps loop tests whose operands it has not proven primitive",
@@ -256,6 +265,34 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/8643/input.js",
 			"swc minifier: fixture/projects/backbone/19/input.js"
 		]
+	],
+	[
+		"swc drops what nothing reads or what has no effect: unused variables and destructuring, side-effect-free `new Map()` and pure calls, an empty constructor",
+		[
+			"swc minifier: fixture/issues/noop-sequence-calls/empty/input.js",
+			"swc minifier: fixture/pr/12816/pure/input.js"
+		]
+	],
+	[
+		"swc's output is wrong: it keeps only `getObject()` of `#value in getObject()`, losing the TypeError a non-object throws",
+		["swc minifier: fixture/pr/11814/class_effect_guards/input.js"]
+	],
+	[
+		"swc's output is wrong: dropping unused classes loses the TypeError of extending a non-constructor and the order of key effects",
+		["swc minifier: fixture/issues/12797/class-expression-strict/input.js"]
+	],
+	[
+		"swc drops an unused class whose heritage, computed keys or static initializers run code, keeping only that code, where webpack keeps the class",
+		[
+			"swc minifier: fixture/issues/12797/input.js",
+			"swc minifier: fixture/issues/12797/outer-context/input.js",
+			"swc minifier: fixture/issues/12797/runtime/input.js",
+			"swc minifier: fixture/issues/12797/sloppy-assign/input.js"
+		]
+	],
+	[
+		"webpack, as terser, parenthesizes a call a class extends, which `extends` reads bare",
+		["swc minifier: fixture/issues/12797/class-expression/input.js"]
 	]
 ];
 
