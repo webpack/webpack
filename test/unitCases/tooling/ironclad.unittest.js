@@ -1301,8 +1301,7 @@ describe("ironclad/compiled programs", () => {
 				"refused-tables.js:44:26: ArrayExpression is not supported yet",
 				"refused-tables.js:56:2: error[E0502]: cannot borrow `lists` as mutable because it is also borrowed as immutable",
 				"refused-tables.js:71:3: error[E0502]: cannot borrow `lists` as mutable because it is also borrowed as immutable",
-				"refused-tables.js:80:9: a borrowed array or object needs a binding: a temporary waits for drops",
-				"refused-tables.js:91:2: `PAIRS`: ArrayExpression is not supported yet"
+				"refused-tables.js:84:2: `PAIRS`: ArrayExpression is not supported yet"
 			].join("\n")
 		);
 	});
@@ -3093,7 +3092,15 @@ describe("ironclad/compiled programs", () => {
 	});
 
 	it('matches Node.js on a loop over `c ? [] : text.split(" ")`', async () => {
-		expect(await differences("node-specs", callsOf("parts", [[]]))).toEqual([]);
+		expect(
+			await differences("node-specs", [
+				...callsOf("parts", [[]]),
+				...callsOf("holds", [
+					["a b", "a"],
+					["a b", "c"]
+				])
+			])
+		).toEqual([]);
 	});
 
 	it("matches Node.js on a number that may be absent cast to a number", async () => {

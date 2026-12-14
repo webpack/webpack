@@ -18,4 +18,11 @@ const parts = () => {
 	return out;
 };
 
-module.exports = { parts };
+/**
+ * @param {string} text space-separated words
+ * @param {string} word a word
+ * @returns {boolean} whether the text holds it, looked up in a temporary array
+ */
+const holds = (text, word) => text.split(" ").includes(word);
+
+module.exports = { parts, holds };

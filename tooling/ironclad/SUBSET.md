@@ -790,7 +790,16 @@ cast to a number is its double as it is, a NaN where absent, which `| 0`
 reads as 0. A boxed value also holds a boolean, and `boolean | string`, as
 acorn's `forInit` is, is held boxed; a cast of one to a type it holds reads
 it as that type, unchecked. `instanceof` of a value that may be absent is
-false for `undefined`, and `throw` of one unwraps it.
+false for `undefined`, and `throw` of one unwraps it. `typeof x !== "object" ||
+x === null` of a number that may be absent is true. A `{(T | null)=}`
+parameter may be left out, and `T | undefined` goes where `T | null |
+undefined` does; a function value's trailing parameters that may be
+`undefined` may be left out too. `@ironclad` takes a union, `@ironclad
+Set<string> | null`, and `@ironclad C & Fields` adds a typedef's fields to `C`,
+absent until set, as an intersection written in place does. A method's new
+value passed where one is lent, `f(this.startNode())`, is a temporary. A
+function returning `const cached = stack[i]` of a `stack` bound to a field, or
+`(stack[i] = value)`, lends it as it lends the field.
 
 A module-level `new Map(…)` or `new Set(…)` built from what is not a list
 written in place, `new Map(Object.entries(NAMES).map(…))`, is folded when the

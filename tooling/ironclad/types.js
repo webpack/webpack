@@ -175,7 +175,9 @@ const fileTypes = (filename) => {
 		if (cells.length > 0) {
 			types.cells.set(name[1], new Set(cells.map((cell) => cell[1])));
 		}
-		const retyped = /@ironclad\s+([A-Za-z_$][\w$]*)\s/.exec(comment);
+		// `@ironclad T`, or a union of them on the rest of its line, `Set<string> | null`.
+		const retyped =
+			/@ironclad\s+([A-Za-z_$][^\n]*?)\s*(?:\*\/)?\s*(?:\n|$)/.exec(comment);
 		if (retyped !== null) types.compiled.set(name[1], retyped[1]);
 		const templates = templateNames(comment);
 		if (templates.length > 0) types.templates.set(name[1], templates);
