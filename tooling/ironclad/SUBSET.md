@@ -479,7 +479,9 @@ copies each argument into linear memory and releases it after the call, and
 copies a returned string out, then releases it.
 
 **Out of range differs:** `charCodeAt` past the end gives `NaN` on Node.js;
-compiled, it stops the program, as an array index does. `codePointAt` gives a
+compiled, at the length it gives `0`, which ends a scan as `NaN` does where
+the code compares the unit or looks it up, and further out it stops the
+program, as an array index does. `codePointAt` gives a
 `i32 | undefined`, as on Node.js; `String.fromCharCode` and
 `String.fromCodePoint` make a string of one code, the latter stopping the
 program past `0x10ffff` where Node.js throws a `RangeError`.
