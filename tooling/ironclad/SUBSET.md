@@ -206,7 +206,12 @@ holds, `undefined` at first and set through `&self` as Rust's `Cell`, or
 a getter of `&self` lends a field it returns shared, `&T`. A `@typedef` tagged
 `@ironclad C` in another file reads as `C` too, its class coming with a
 function that takes or gives one, as `wordsRegexp`'s `RegExp` compiles as an
-interned word set. A host's array of a class's instances is
+interned word set; one a file it does not require declares is named there, as
+Rust's `use` names another module's type. A typedef tagged `@ironclad number`
+is a number, as the parser's `Statement` and `Expression` are its tree ids in
+compiled code; a generic one, `TreeChild<N>`, too. `@ironclad undefined`
+compiles a function returning nothing as one doing nothing, as the parser's
+warning compiled code has no console to print. A host's array of a class's instances is
 lent empty and written back as plain objects: each field but the slots, and
 each getter of a string, number or boolean.
 
@@ -247,7 +252,13 @@ types, `Pool<Slot>`, is a record of its own, as Rust's `Pool<T>` is one per
 and a record type's key may be a number or a string, `{ 5: string, "5module":
 string }`. `f64 | "latest"` meets a number as a double, its string's NaN
 comparing and adding as JavaScript's `NaN` does, and `x === true` of `boolean
-| "never"` compares it as the boolean it may be.
+| "never"` compares it as the boolean it may be. A typedef naming a form,
+`@typedef {Omit<T, "k"> & { … }} Draft`, is a record of its own, each field
+typed as the form writes it and laid out as the family's, so a value goes
+from one form to another as it is. `for (const k of Object.keys(D)) if
+(Object.prototype.hasOwnProperty.call(S, k)) T[k] = S[k];` of records is
+unrolled over `D`'s fields when the program compiles, as Rust's struct
+update: a field `S` leaves `undefined` is not written.
 
 A closure stored in a field or module state outlives its function, as
 Rust's `move` closure: it takes a copy of its function's frame, what it

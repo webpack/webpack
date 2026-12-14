@@ -1719,6 +1719,10 @@ const compile = async (
 		// Every class of the program, whichever file declares it: a family spans files.
 		/** @type {Map<string, Map<string, string | null>>} */
 		const programClasses = new Map();
+		// Each named form of a record family, `record#DraftOptions`, with the
+		// family's record it is laid out as.
+		/** @type {Map<string, string>} */
+		const programForms = new Map();
 		/** @type {Map<string, string>} */
 		const programParents = new Map();
 		// Each method's signature, `Class.method`, as the file declaring its class has it.
@@ -1735,6 +1739,9 @@ const compile = async (
 		 * @param {string} file its name, for messages
 		 */
 		const addProgramClasses = (facts, prefix, file) => {
+			for (const [form, family] of facts.families) {
+				programForms.set(form, family);
+			}
 			for (const [className, fields] of facts.classes) {
 				// A family, `record#Options`, holds every field any file gives it.
 				const family =
@@ -1900,6 +1907,28 @@ const compile = async (
 					size += bytes;
 				}
 				layouts.set(className, { size: Math.max(size, 4), fields: placed });
+			}
+			// A family's form is laid out as its family, each field typed as it writes it.
+			for (const [form, family] of programForms) {
+				const base = layouts.get(family);
+				const own = programClasses.get(form);
+				if (base === undefined || own === undefined) continue;
+				/** @type {Map<string, { offset: number, type: string | null }>} */
+				const placed = new Map();
+				for (const [field, { offset, type }] of base.fields) {
+					const written = own.get(field);
+					placed.set(field, {
+						offset,
+						type:
+							written === undefined ||
+							written === null ||
+							type === null ||
+							wasmType(written, binaryen) !== wasmType(type, binaryen)
+								? type
+								: written
+					});
+				}
+				layouts.set(form, { size: base.size, fields: placed });
 			}
 			for (const [name, signature] of programMethods) {
 				const dot = name.indexOf(".");
@@ -4367,6 +4396,18 @@ const compile = async (
 				 */
 				const convert = (expression, from, to, node) => {
 					if (from === to) return expression;
+					// One form of a record family to another: one layout.
+					const fromRecord = unwrapped(from) || from;
+					const toRecord = unwrapped(to) || to;
+					if (
+						fromRecord.startsWith("record#") &&
+						toRecord.startsWith("record#") &&
+						(programForms.get(fromRecord) || fromRecord) ===
+							(programForms.get(toRecord) || toRecord) &&
+						(optionalBase(from) === null) === (optionalBase(to) === null)
+					) {
+						return expression;
+					}
 					// A function or an array narrowed to its array, or an array going in one.
 					const fromEither = arrayOrFunctionOf(unwrapped(from) || from);
 					const toEither = arrayOrFunctionOf(unwrapped(to) || to);
@@ -8237,7 +8278,13 @@ const compile = async (
 							site.type(object) === NodeType.Super
 								? methodName(/** @type {string} */ (implementation))
 								: methodTarget(receiver, property, site.start(node));
-						const returnType = /** @type {string} */ (method.returns);
+						if (method.returns === null) {
+							throw new Refusal(
+								`\`${property}\` is left out: it needs a type for each parameter and for what it returns`,
+								site.start(node)
+							);
+						}
+						const returnType = method.returns;
 						if (method.drops) {
 							// Rust's `drop(x)`: the instance moves in, the method runs, then it is freed.
 							const dropped = addLocal(binaryen.i32);
@@ -10168,7 +10215,14 @@ const compile = async (
 						if (i >= args.length) return leftOutArgument(called, i);
 						const arg = args[i];
 						const mode = called.modes[i];
-						if (functionOf(type) !== null) return lowerFunctionValue(arg, type);
+						if (
+							functionOf(type) !== null ||
+							(functionOf(unwrapped(type)) !== null &&
+								(site.type(arg) === NodeType.ArrowFunctionExpression ||
+									site.type(arg) === NodeType.FunctionExpression))
+						) {
+							return lowerFunctionValue(arg, type);
+						}
 						// An optional string's `undefined` is the `0` a left-out one is.
 						if (
 							i >= called.required &&
@@ -12575,12 +12629,212 @@ const compile = async (
 				};
 
 				/**
+				 * `for (const k of Object.keys(D)) if (Object.prototype.hasOwnProperty.call(S, k))
+				 * T[k] = S[k];` of records: unrolled over `D`'s fields when the program
+				 * compiles, each field `S` holds written to `T`, as Rust's struct update.
+				 * A field `S` holds as `undefined` is left as `T` has it.
+				 * @param {number} node a `for…of`
+				 * @returns {ExpressionRef | null} the copies, `null` when it is no such loop
+				 */
+				const lowerFieldCopy = (node) => {
+					/**
+					 * @param {number} at a node
+					 * @returns {number} it, past any parentheses a cast puts around it
+					 */
+					const bare = (at) => {
+						while (
+							at !== 0 &&
+							site.type(at) === NodeType.ParenthesizedExpression
+						) {
+							at = site.field(0, Field.expression, at);
+						}
+						return at;
+					};
+					/**
+					 * @param {number} at a node
+					 * @returns {number} the one statement it holds, or it
+					 */
+					const only = (at) =>
+						at !== 0 &&
+						site.type(at) === NodeType.BlockStatement &&
+						site.fieldCount(Field.body, at) === 1
+							? site.field(0, Field.body, at)
+							: at;
+					const left = site.field(0, Field.left, node);
+					const right = site.field(0, Field.right, node);
+					const key =
+						site.type(left) === NodeType.VariableDeclaration
+							? site.field(0, Field.id, site.field(0, Field.declarations, left))
+							: 0;
+					const test = only(site.field(0, Field.body, node));
+					if (
+						key === 0 ||
+						site.type(key) !== NodeType.Identifier ||
+						site.type(right) !== NodeType.CallExpression ||
+						sourceOf(
+							site.start(site.field(0, Field.callee, right)),
+							site.end(site.field(0, Field.callee, right))
+						) !== "Object.keys" ||
+						site.fieldCount(Field.arguments, right) !== 1 ||
+						site.type(test) !== NodeType.IfStatement ||
+						site.field(0, Field.alternate, test) !== 0
+					) {
+						return null;
+					}
+					const has = site.field(0, Field.test, test);
+					const statement = only(site.field(0, Field.consequent, test));
+					const write =
+						site.type(statement) === NodeType.ExpressionStatement
+							? site.field(0, Field.expression, statement)
+							: 0;
+					if (
+						site.type(has) !== NodeType.CallExpression ||
+						sourceOf(
+							site.start(site.field(0, Field.callee, has)),
+							site.end(site.field(0, Field.callee, has))
+						) !== "Object.prototype.hasOwnProperty.call" ||
+						site.fieldCount(Field.arguments, has) !== 2 ||
+						write === 0 ||
+						site.type(write) !== NodeType.AssignmentExpression ||
+						site.textOf(Part.operator, write) !== "="
+					) {
+						return null;
+					}
+					const source = bare(site.field(0, Field.arguments, has));
+					const target = bare(site.field(0, Field.left, write));
+					const read = bare(site.field(0, Field.right, write));
+					/**
+					 * @param {number} at a node
+					 * @returns {boolean} whether it names the loop's key
+					 */
+					const isKey = (at) =>
+						site.type(bare(at)) === NodeType.Identifier &&
+						site.name(bare(at)) === site.name(key);
+					if (
+						!isKey(site.field(1, Field.arguments, has)) ||
+						site.type(target) !== NodeType.MemberExpression ||
+						site.type(read) !== NodeType.MemberExpression ||
+						!isKey(site.field(0, Field.property, target)) ||
+						!isKey(site.field(0, Field.property, read)) ||
+						sourceOf(site.start(source), site.end(source)) !==
+							sourceOf(
+								site.start(bare(site.field(0, Field.object, read))),
+								site.end(bare(site.field(0, Field.object, read)))
+							)
+					) {
+						return null;
+					}
+					const written = bare(site.field(0, Field.object, target));
+					const keysType = unwrapped(
+						typeAt(site.field(0, Field.arguments, right))
+					);
+					const sourceType = unwrapped(typeAt(source));
+					const writtenType = unwrapped(typeAt(written));
+					const keys = keysType === null ? undefined : layouts.get(keysType);
+					const from =
+						sourceType === null ? undefined : layouts.get(sourceType);
+					const to =
+						writtenType === null ? undefined : layouts.get(writtenType);
+					if (keys === undefined || from === undefined || to === undefined) {
+						throw new Refusal(
+							"a loop copying fields by `Object.keys` copies between records",
+							site.start(node)
+						);
+					}
+					const theirs = addLocal(binaryen.i32);
+					const ours = addLocal(binaryen.i32);
+					/** @type {ExpressionRef[]} */
+					const code = [
+						module.local.set(
+							theirs,
+							valueAs(source, /** @type {string} */ (sourceType))
+						),
+						module.local.set(
+							ours,
+							lendValue(
+								written,
+								/** @type {string} */ (writtenType),
+								"borrowMut",
+								[]
+							)
+						)
+					];
+					for (const name of keys.fields.keys()) {
+						const given = from.fields.get(name);
+						const kept = to.fields.get(name);
+						if (
+							given === undefined ||
+							kept === undefined ||
+							given.type === null ||
+							kept.type === null
+						) {
+							continue;
+						}
+						if (isOwned(given.type) || isOwned(kept.type)) {
+							throw new Refusal(
+								`a loop copying fields by \`Object.keys\` copies numbers, booleans, strings and functions: \`${name}\` is owned`,
+								site.start(node)
+							);
+						}
+						const wasm = wasmType(given.type, binaryen);
+						const value = addLocal(wasm);
+						const get = () => module.local.get(value, wasm);
+						const stored = isText(kept.type)
+							? module.block(null, [
+									stringCall("stringRetain", [get()]),
+									// The string it held, let go.
+									stringCall("stringRelease", [
+										loadAt(
+											kept.type,
+											module.i32.add(
+												module.local.get(ours, binaryen.i32),
+												module.i32.const(kept.offset)
+											)
+										)
+									]),
+									storeAt(
+										kept.type,
+										module.i32.add(
+											module.local.get(ours, binaryen.i32),
+											module.i32.const(kept.offset)
+										),
+										convert(get(), given.type, kept.type, node)
+									)
+								])
+							: storeAt(
+									kept.type,
+									module.i32.add(
+										module.local.get(ours, binaryen.i32),
+										module.i32.const(kept.offset)
+									),
+									convert(get(), given.type, kept.type, node)
+								);
+						code.push(
+							module.local.set(
+								value,
+								loadAt(
+									given.type,
+									module.i32.add(
+										module.local.get(theirs, binaryen.i32),
+										module.i32.const(given.offset)
+									)
+								)
+							),
+							optionalBase(given.type) === null
+								? stored
+								: module.if(module.i32.eqz(isAbsent(get(), given.type)), stored)
+						);
+					}
+					return module.block(null, code);
+				};
+
+				/**
 				 * An index loop over an array's items, a string's code points or a
 				 * table's live entries, the collection lent while the body runs.
 				 * @param {number} node a `for…of`
 				 */
 				const lowerForOf = (node) => {
-					const swapped = lowerFieldSwap(node);
+					const swapped = lowerFieldSwap(node) || lowerFieldCopy(node);
 					if (swapped !== null) {
 						current.code.push(swapped);
 						return;
@@ -14448,6 +14702,11 @@ const compile = async (
 						current.code.push(module.unreachable());
 						current.terminator = { kind: "unreachable" };
 						current = newBlock();
+						return;
+					}
+					// `return undefined` in a function returning nothing returns nothing.
+					if (argument !== 0 && returns === "void" && isUndefined(argument)) {
+						lowerReturn(0);
 						return;
 					}
 					// `return f()` in a function returning nothing: the call runs, then nothing returns.
