@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import page from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
+import quoteAttributes from "../_helpers/quoteAttributes.mjs";
 
 const PLACEHOLDER = ["__WEBPACK", "CSS_PUBLIC_PATH_AUTO__"].join("_");
 const PRELOAD = /<link rel="preload" as="image" href="[a-f0-9]+\.png">/;

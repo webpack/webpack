@@ -1,5 +1,5 @@
 import homeSource from "./home.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
+import quoteAttributes from "../_helpers/quoteAttributes.mjs";
 const home = quoteAttributes(homeSource);
 
 it("should name a srcdoc's inline script after the page holding it", () => {

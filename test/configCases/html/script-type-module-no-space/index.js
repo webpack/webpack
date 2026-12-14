@@ -1,6 +1,6 @@
 import pageSource from "./page.html";
 import utf8PageSource from "./utf8-page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
+import quoteAttributes from "../_helpers/quoteAttributes.mjs";
 const page = quoteAttributes(pageSource);
 const utf8Page = quoteAttributes(utf8PageSource);
 

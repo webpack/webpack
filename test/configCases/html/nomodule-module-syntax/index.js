@@ -1,5 +1,5 @@
 import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
+import quoteAttributes from "../_helpers/quoteAttributes.mjs";
 const page = quoteAttributes(pageSource);
 
 it("should keep a plain nomodule script as written", () => {

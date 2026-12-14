@@ -4,7 +4,7 @@ import externalSource from "./external.html";
 
 const fs = require("fs");
 const path = require("path");
-import quoteAttributes from "../_helpers/quoteAttributes";
+import quoteAttributes from "../_helpers/quoteAttributes.mjs";
 const page = quoteAttributes(pageSource);
 const base = quoteAttributes(baseSource);
 const external = quoteAttributes(externalSource);

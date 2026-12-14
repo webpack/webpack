@@ -1,5 +1,5 @@
 import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
+import quoteAttributes from "../_helpers/quoteAttributes.mjs";
 const page = quoteAttributes(pageSource);
 
 it("should emit a real classic <script> sibling (not a cloned custom element) for a `script` source with runtimeChunk", () => {

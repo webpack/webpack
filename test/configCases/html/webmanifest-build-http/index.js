@@ -3,7 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
+import quoteAttributes from "../_helpers/quoteAttributes.mjs";
 const page = quoteAttributes(pageSource);
 
 const here = path.dirname(fileURLToPath(import.meta.url));

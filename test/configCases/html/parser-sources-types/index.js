@@ -1,5 +1,5 @@
 import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
+import quoteAttributes from "../_helpers/quoteAttributes.mjs";
 const page = quoteAttributes(pageSource);
 
 it("should bundle a `script`-typed attribute as a classic chunk entry", () => {

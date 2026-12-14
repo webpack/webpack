@@ -1,5 +1,5 @@
 import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
+import quoteAttributes from "../_helpers/quoteAttributes.mjs";
 const page = quoteAttributes(pageSource);
 
 it("should emit `type=module` <script> siblings for a custom `script` source under output.module", () => {

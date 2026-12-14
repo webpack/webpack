@@ -1,5 +1,5 @@
 import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
+import quoteAttributes from "../_helpers/quoteAttributes.mjs";
 const page = quoteAttributes(pageSource);
 
 it("should leave a relative <base href> too deep to follow to the browser", () => {

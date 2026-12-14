@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import pageSource from "./page.html";
-import quoteAttributes from "../_helpers/quoteAttributes";
+import quoteAttributes from "../_helpers/quoteAttributes.mjs";
 const page = quoteAttributes(pageSource);
 
 it("should contain [path] of a page outside of the context", () => {

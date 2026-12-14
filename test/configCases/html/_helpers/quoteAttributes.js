@@ -1,5 +1,7 @@
 "use strict";
 
+// `quoteAttributes.mjs` is the ES module copy; change both together.
+
 // HTML whitespace is ASCII only: a no-break space belongs to the value
 const TAG =
 	/<[a-zA-Z][^\t\n\f\r />]*(?:[\t\n\f\r ]+[^\t\n\f\r "'>/=]+(?:[\t\n\f\r ]*=[\t\n\f\r ]*(?:"[^"]*"|'[^']*'|[^\t\n\f\r "'=<>`]+))?)*[\t\n\f\r ]*\/?>/g;
