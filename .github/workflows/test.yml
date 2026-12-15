@@ -358,8 +358,9 @@ jobs:
       - name: Install the pinned browser
         run: node tooling/retry.js yarn setup:browsers chrome
 
-      - name: Cache jest result
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Restore jest result
+        id: jest-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .jest-cache
           key: jest-unit-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-${{ github.sha }}
@@ -375,6 +376,15 @@ jobs:
           flags: unit
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+      # Pull request runs restore what `main` saved: a copy saved per pull
+      # request commit is read by one later run at most and evicts `main`'s.
+      - name: Save jest result
+        if: github.event_name != 'pull_request' && steps.jest-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .jest-cache
+          key: ${{ steps.jest-cache.outputs.cache-primary-key }}
 
   # `*.nodetest.js` hold webpack's own path and file URL functions to those of
   # the running Node.js, so they run on the latest LTS alone; `unit` covers the
@@ -422,8 +432,9 @@ jobs:
 
       - run: yarn link webpack --frozen-lockfile
 
-      - name: Cache jest result
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Restore jest result
+        id: jest-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .jest-cache
           key: jest-test262-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-${{ github.sha }}
@@ -442,6 +453,13 @@ jobs:
           flags: test262
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+      - name: Save jest result
+        if: github.event_name != 'pull_request' && steps.jest-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .jest-cache
+          key: ${{ steps.jest-cache.outputs.cache-primary-key }}
 
   # One job per language, the way `runtimes` is one per runtime: each reads that
   # language's upstream corpus, and they differ only in which submodule they
@@ -476,8 +494,9 @@ jobs:
 
       - run: yarn link webpack --frozen-lockfile
 
-      - name: Cache jest result
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Restore jest result
+        id: jest-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .jest-cache
           key: jest-spec-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-${{ github.sha }}
@@ -493,6 +512,13 @@ jobs:
           flags: spec
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+      - name: Save jest result
+        if: github.event_name != 'pull_request' && steps.jest-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .jest-cache
+          key: ${{ steps.jest-cache.outputs.cache-primary-key }}
 
   # One job per engine, the way `runtimes` is one per runtime: a rewrite only
   # one engine reads differently is invisible to a suite that asks one, and
@@ -623,8 +649,9 @@ jobs:
           path: ~/apt-archives/*.deb
           key: ${{ steps.apt-held.outputs.key }}
 
-      - name: Cache jest result
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Restore jest result
+        id: jest-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .jest-cache
           key: jest-syntax-equivalence-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-${{ github.sha }}
@@ -645,6 +672,13 @@ jobs:
           flags: syntax-equivalence
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+      - name: Save jest result
+        if: github.event_name != 'pull_request' && steps.jest-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .jest-cache
+          key: ${{ steps.jest-cache.outputs.cache-primary-key }}
 
   # Run webpack's test suite under Deno and Bun (spec validation suites excluded).
   # Deno also leaves out the syntax invariant suites, which `unit` and Bun run:
@@ -845,8 +879,9 @@ jobs:
         if: steps.browser-build.outputs.id
         run: node tooling/retry.js yarn setup:browsers chrome
 
-      - name: Cache jest result
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Restore jest result
+        id: jest-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .jest-cache
           key: jest-integration-${{ runner.os }}-node-${{ matrix.node-version }}-${{ matrix.part }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-${{ github.sha }}
@@ -876,6 +911,13 @@ jobs:
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
         if: matrix.coverage || matrix.use_main_branches
+
+      - name: Save jest result
+        if: github.event_name != 'pull_request' && steps.jest-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .jest-cache
+          key: ${{ steps.jest-cache.outputs.cache-primary-key }}
 
   # Codecov holds its statuses and comment (`manual_trigger` in codecov.yml)
   # until this runs, so they are computed once, over every suite below. A new
