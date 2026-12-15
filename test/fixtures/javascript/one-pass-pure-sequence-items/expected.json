@@ -13,6 +13,6 @@
 		"presets": [
 			"default"
 		],
-		"why": "The Program spelling preference retains separate identical simple-call statements. Reparsing emitted comma sequences changes which adjacent statements qualify, so the second pass regroups comma and semicolon separators at the same byte length."
+		"why": "known bug: the Program spelling preference retains separate identical simple-call statements. Reparsing emitted comma sequences changes which adjacent statements qualify, so the second pass regroups comma and semicolon separators at the same byte length."
 	}
 ]

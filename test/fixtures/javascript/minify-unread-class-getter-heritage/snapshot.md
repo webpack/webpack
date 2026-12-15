@@ -98,7 +98,7 @@ Program[0,251] sourceType="module"
 ## prints {"mode":"minify","compress":{"pureGetters":false},"mangle":false}: code
 
 ```
-{let reads=[],Base=new Proxy(function(){},{get(target,key){return reads.push(String(key)),target[key]}});!function(Heritage){(class extends Heritage{})}(Base),console.log(reads.join())}
+{let reads=[],Base=new Proxy(function(){},{get:(target,key)=>(reads.push(String(key)),target[key])});!function(Heritage){(class extends Heritage{})}(Base),console.log(reads.join())}
 ```
 
 ## prints {"mode":"copy"}: code

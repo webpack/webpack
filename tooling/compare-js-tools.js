@@ -1147,6 +1147,7 @@ const EXPECTED = [
 	{
 		relation: "respelling hex",
 		contains: "      -> 0x",
+		what: "bytes, 0 B",
 		presets: ["default"],
 		why: "Equal-length source spelling preference: the printer retains an original hexadecimal literal when it ties the shortest decimal spelling, so respelling the input changes bytes without changing its number or output length"
 	},

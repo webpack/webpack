@@ -1228,6 +1228,22 @@ describe("compare-tools-harness", () => {
 			expect(written(groups).count).toBe(3);
 		});
 
+		it("expects only the outcome an entry names in `what`", () => {
+			const groups = findingGroups([
+				{ relation: "respelling", contains: "a ->", what: "bytes", why: "…" }
+			]);
+			groups.add(finding("respelling", "    a -> b"), "default", "one.html");
+			expect(written(groups).count).toBe(0);
+			groups.add(
+				{ relation: "respelling", what: "differs, 0 B", repro: "    a -> c" },
+				"default",
+				"two.html"
+			);
+			const { text, count } = written(groups);
+			expect(count).toBe(1);
+			expect(text).toContain("respelling — differs, 0 B");
+		});
+
 		it("reports an entry that matched nothing as stale", () => {
 			const groups = findingGroups([
 				{ relation: "idempotence", contains: "gone", why: "…" }

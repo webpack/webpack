@@ -4505,7 +4505,7 @@ describe("printing again what the one pass printed", () => {
 					"javascript",
 					"printing-again-what-the-one-pass-printed-should-print-a-conditional-s-merged-6"
 				),
-				'let flag=typeof Promise=="function";export const picked=await(flag?Promise.resolve(4):Promise.resolve(5));',
+				'let flag="function"==typeof Promise;export const picked=await(flag?Promise.resolve(4):Promise.resolve(5));',
 				"module"
 			],
 			// A call printing as the argument its parameter's one read evaluates parenthesizes it as that argument.
@@ -4949,7 +4949,7 @@ describe("folding a `var` set after calls", () => {
 					"javascript",
 					"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-12"
 				),
-				'function f(report){class C{static{report(value)}}var value=1;report(C)}f(function(v){console.log(typeof v=="function"?"fn":v)});'
+				'function f(report){class C{static{report(value)}}var value=1;report(C)}f(function(v){console.log("function"==typeof v?"fn":v)});'
 			],
 			// Unmangled, a value folds where it prints shorter than the name read.
 			[
@@ -5043,7 +5043,7 @@ describe("moving a value made of names", () => {
 					"javascript",
 					"moving-a-value-made-of-names-should-move-a-value-of-names-nothing-writes-to-its-4"
 				),
-				'function f(o,t){return g(),t.w=typeof o=="string"?!o:void 0,t}',
+				'function f(o,t){return g(),t.w="string"==typeof o?!o:void 0,t}',
 				CALL_F
 			],
 			[
@@ -6247,13 +6247,13 @@ describe("OXC gap reductions", () => {
 		}
 	});
 
-	it("should retain original methods in single-member and multi-member objects", () => {
+	it("should retain original methods in multi-member objects and expose a lone one as an arrow", () => {
 		const source = fixture("javascript", "one-pass-multi-member-methods");
 		for (const mangle of [false, true]) {
 			const options = { ecma: 2015, compress: {}, mangle };
 			const { code } = minifyOnePass(source, options);
 			expect(code).toContain("read(){return 4}");
-			expect(code).toContain("read(){return 1}");
+			expect(code).toContain("{read:()=>1}");
 			expect(runProgram(code)).toBe(runProgram(source));
 			expect(
 				minifyOnePass(source, {

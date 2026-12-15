@@ -13,6 +13,6 @@
 		"presets": [
 			"default"
 		],
-		"why": "Known second-pass reduction: reanalysis combines the exposed local assignment and console.log read as console.log(n=o); the earlier repeated call also changes separator grouping."
+		"why": "known bug: a second pass combines the exposed local assignment and console.log read as console.log(n=o); the earlier repeated call also changes separator grouping."
 	}
 ]
