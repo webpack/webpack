@@ -1,13 +1,5 @@
 [
   {
-    "relation": "meaning",
-    "presets": [
-      "beautify"
-    ],
-    "contains": "[\"Declaration a\",[\"Number 1\"],[\"Delim .\"]",
-    "why": "Beautify numeric recovery prints trailing-dot and dot-exponent spellings as numbers; the conservative token digest instead sees a number followed by a dot and possible exponent identifier."
-  },
-  {
     "relation": "respelling leading-zero",
     "presets": [
       "default"

@@ -30,7 +30,7 @@ Stylesheet[0,40]
 .a {
   unicode-range: U+0//**/*x;
 }
-/**/.next {
+.next {
   top: 0;
 }
 

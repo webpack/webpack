@@ -1,0 +1,22 @@
+@value localSize: 12px;
+@value importedSize, remoteColor as ImportedColor from "./values.css";
+@value (OtherSize: remoteSize) from "./values.css";
+:import("./colors.css") { ImportedName: remoteColor; RED: remoteRed; }
+.card {
+  width: localSize;
+  height: importedSize;
+  bottom: OtherSize;
+  color: ImportedName;
+  background: ImportedColor;
+  border-color: RED;
+  outline-color: ReD;
+  fill: #ABCDEF;
+  display: BLOCK;
+  animation-duration: calc(importedSize * 2);
+}
+@media (min-width: localSize) { .card { color: ImportedName; } }
+@value screenAlias: only screen and (min-width: 40rem);
+@media screenAlias { .card { display: BLOCK; } }
+:export { Token: ImportedName; }
+.scope:local(div\ )/* keep */ { color: RED; }
+.after { width: localSize; }

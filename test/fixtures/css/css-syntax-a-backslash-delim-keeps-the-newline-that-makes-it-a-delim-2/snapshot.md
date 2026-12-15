@@ -24,7 +24,8 @@ warning[8,9]:invalid-escape
 ## prints {"mode":"beautify"}: code
 
 ```
-@foo bar \;
+@foo bar \
+;
 
 ```
 

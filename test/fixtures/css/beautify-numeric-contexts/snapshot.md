@@ -172,7 +172,7 @@ Stylesheet[0,604]
   src: url("1.000.woff");
 }
 .c {
-  opacity: 1;
+  opacity: 1.;
   width: 1.e1px;
   color: rgb(1 2 3);
   transform: translate(1px, 0px);
@@ -223,7 +223,7 @@ Stylesheet[0,604]
   src: url("1.000.woff");
 }
 .c {
-  opacity: 1;
+  opacity: 1.;
   width: 1.e1px;
   color: rgb(1 2 3);
   transform: translate(1px, 0px);
@@ -271,7 +271,7 @@ Stylesheet[0,604]
     src: url("1.000.woff");
 }
 .c {
-    opacity: 1;
+    opacity: 1.;
     width: 1.e1px;
     color: rgb(1 2 3);
     transform: translate(1px, 0px);
@@ -340,7 +340,7 @@ Stylesheet[0,604]
   src: url("1.000.woff");
 }
 .c {
-  opacity: 1;
+  opacity: 1.;
   width: 1.e1px;
   color: rgb(1 2 3);
   transform: translate(1px, 0px);

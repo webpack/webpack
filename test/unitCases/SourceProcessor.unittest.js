@@ -566,11 +566,11 @@ describe("SourceProcessor", () => {
 			});
 
 			it("counts a generated line for each newline the output holds", () => {
-				// `;;;` is the three line breaks before `b`, found in the flat output
+				// `;;;;` is the four line breaks before `b`, found in the flat output
 				// rather than in the pieces it was built from.
 				expect(printed("beautify")).toEqual({
-					code: "a {\n  color: red;\n  color: blue;\n}b {\n  color: lime;\n}",
-					mappings: "AAAA;;;CAIA"
+					code: "a {\n  color: red;\n  color: blue;\n}\nb {\n  color: lime;\n}\n",
+					mappings: "AAAA;;;;AAIA" // cspell:ignore AAIA
 				});
 			});
 		});

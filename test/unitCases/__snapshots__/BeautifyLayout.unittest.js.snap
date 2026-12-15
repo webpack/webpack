@@ -27,8 +27,9 @@ last line\`
 `;
 
 exports[`beautify document layout preserves css meaning across widths and kept trees 1`] = `
-"@media (min-width:600px) {
-    .card,.panel {
+"@media (min-width: 600px) {
+    .card,
+    .panel {
         color: red;
         --tokens: first
   second;
@@ -38,7 +39,8 @@ second\\";
             margin: 0;
         }
     }
-}"
+}
+"
 `;
 
 exports[`beautify document layout preserves html meaning across widths and kept trees 1`] = `

@@ -25,6 +25,6 @@ a/*/
 ## prints {"mode":"beautify"}: code
 
 ```
-/*/
+/*/*/
 
 ```

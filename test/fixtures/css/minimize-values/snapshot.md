@@ -2771,7 +2771,7 @@ Stylesheet[556,28411]
 }
 /*! convert-values: should normalize a bare decimal point */
 .t14 {
-  opacity: 1;
+  opacity: 1.;
 }
 .t15 {
   opacity: 0;

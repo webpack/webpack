@@ -73,20 +73,20 @@ Stylesheet[0,190]
 
 ```
 a {
-  a: 1;
-  a: 1e1;
-  a: 1e1;
-  a: 0e60;
+  a: 1.;
+  a: 1.e1;
+  a: 1.E1;
+  a: 0.e60;
   a: 1.foo;
   a: 1.e+2px;
-  custom: func(1, 1e1);
+  custom: func(1., 1.e1);
   content: "1.e1" "0.e60";
   --text: "1.e1";
 }
 @unknown future(.5s, 1.e1);
 a {
   a: 1/* barrier */.;
-  a: 1e1;
+  a: 1.e1;
 }
 
 ```
@@ -101,20 +101,20 @@ a{a:1.E1;a:0.e60;a:1.foo;a:1.e 2px;custom:func(1.,1.e1);content:"1.e1""0.e60";--
 
 ```
 a {
-    a: 1;
-    a: 1e1;
-    a: 1e1;
-    a: 0e60;
+    a: 1.;
+    a: 1.e1;
+    a: 1.E1;
+    a: 0.e60;
     a: 1.foo;
     a: 1.e+2px;
-    custom: func(1, 1e1);
+    custom: func(1., 1.e1);
     content: "1.e1" "0.e60";
     --text: "1.e1";
 }
 @unknown future(.5s, 1.e1);
 a {
     a: 1/* barrier */.;
-    a: 1e1;
+    a: 1.e1;
 }
 
 ```
@@ -144,20 +144,20 @@ a { a:1/* barrier */.; a:1.0.e1; }
 
 ```
 a {
-  a: 1;
-  a: 1e1;
-  a: 1e1;
-  a: 0e60;
+  a: 1.;
+  a: 1.e1;
+  a: 1.E1;
+  a: 0.e60;
   a: 1.foo;
   a: 1.e+2px;
-  custom: func(1, 1e1);
+  custom: func(1., 1.e1);
   content: "1.e1" "0.e60";
   --text: "1.e1";
 }
 @unknown future(.5s, 1.e1);
 a {
   a: 1.;
-  a: 1e1;
+  a: 1.e1;
 }
 
 ```

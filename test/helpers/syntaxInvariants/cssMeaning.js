@@ -1,7 +1,7 @@
 "use strict";
 
 /** @import { CssNode, Declaration, Syntax } from "@eslint/css-tree" */
-/** @typedef {Pick<Syntax, "parse" | "walk" | "generate" | "toPlainObject" | "lexer"> & { ident: { decode: (name: string) => string } }} Reference */
+/** @typedef {Pick<Syntax, "parse" | "walk" | "generate" | "toPlainObject" | "lexer" | "tokenize"> & { ident: { decode: (name: string) => string }, tokenTypes: typeof import("@eslint/css-tree").tokenTypes }} Reference */
 
 /**
  * Fold ASCII letters without changing other Unicode code points.
@@ -13,9 +13,11 @@ const lower = (text) => text.replace(/[A-Z]/g, (char) => char.toLowerCase());
 /**
  * Canonicalize structural fields whose CSS grammar defines insensitive casing.
  * @param {CssNode} node the node to normalize
+ * @param {Set<string>} bindings case-sensitive module binding spellings
+ * @param {Reference} reference the independent grammar implementation
  * @returns {void}
  */
-const normalizeNode = (node) => {
+const normalizeNode = (node, bindings, reference) => {
 	if (
 		node.type === "Atrule" &&
 		lower(node.name) !== "charset" &&
@@ -28,7 +30,7 @@ const normalizeNode = (node) => {
 		(node.type === "PseudoClassSelector" ||
 			node.type === "PseudoElementSelector") &&
 		!node.name.startsWith("--") &&
-		!/^(?:import|export|local|global)$/i.test(node.name)
+		!/^(?:import|export)$/i.test(node.name)
 	) {
 		node.name = lower(node.name);
 		if (
@@ -50,13 +52,21 @@ const normalizeNode = (node) => {
 			/** @type {CssNode & { mediaType: string | null, modifier: string | null }} */ (
 				node
 			);
-		if (media.mediaType !== null && !media.mediaType.startsWith("--"))
+		if (
+			media.mediaType !== null &&
+			!media.mediaType.startsWith("--") &&
+			!bindings.has(reference.ident.decode(media.mediaType))
+		)
 			media.mediaType = lower(media.mediaType);
 		if (media.modifier !== null) media.modifier = lower(media.modifier);
 	}
 	if (node.type === "Feature" && !node.name.startsWith("--")) {
 		node.name = lower(node.name);
-		if (node.value !== null && node.value.type === "Identifier")
+		if (
+			node.value !== null &&
+			node.value.type === "Identifier" &&
+			!bindings.has(reference.ident.decode(node.value.name))
+		)
 			node.value.name = lower(node.value.name);
 	}
 	if (node.type === "FeatureRange") {
@@ -64,18 +74,159 @@ const normalizeNode = (node) => {
 			if (
 				part !== null &&
 				part.type === "Identifier" &&
-				!part.name.startsWith("--")
+				!part.name.startsWith("--") &&
+				!bindings.has(reference.ident.decode(part.name))
 			)
 				part.name = lower(part.name);
 	}
 	if (node.type === "FeatureFunction") node.feature = lower(node.feature);
 	if (node.type === "Condition") {
 		for (const child of node.children)
-			if (child.type === "Identifier" && /^(?:and|or|not)$/i.test(child.name))
+			if (
+				child.type === "Identifier" &&
+				!bindings.has(reference.ident.decode(child.name)) &&
+				/^(?:and|or|not)$/i.test(child.name)
+			)
 				child.name = lower(child.name);
 	}
 	if (node.type === "AttributeSelector" && node.flags !== null)
 		node.flags = lower(node.flags);
+};
+
+/**
+ * Tokenize module syntax without whitespace or comments.
+ * @param {Reference} reference the independent grammar implementation
+ * @param {string} source the module prelude
+ * @returns {{ type: number, text: string }[]} its significant tokens
+ */
+const moduleTokens = (reference, source) => {
+	/** @type {{ type: number, text: string }[]} */
+	const tokens = [];
+	reference.tokenize(source, (type, start, end) => {
+		if (
+			type !== reference.tokenTypes.WhiteSpace &&
+			type !== reference.tokenTypes.Comment
+		)
+			tokens.push({ type, text: source.slice(start, end) });
+	});
+	return tokens;
+};
+
+/**
+ * Recognize a single ICSS pseudo, retaining names hidden by escapes or comments.
+ * @param {Reference} reference the independent grammar implementation
+ * @param {CssNode} node the potential ICSS rule
+ * @returns {string} its import/export role, or an empty string
+ */
+const moduleRuleName = (reference, node) => {
+	if (node.type !== "Rule") return "";
+	if (node.prelude.type === "SelectorList") {
+		const selectors = node.prelude.children.toArray();
+		if (selectors.length !== 1 || selectors[0].type !== "Selector") return "";
+		const parts = selectors[0].children.toArray();
+		if (parts.length !== 1 || parts[0].type !== "PseudoClassSelector")
+			return "";
+		const pseudo = parts[0];
+		const name = lower(reference.ident.decode(pseudo.name));
+		return (name === "import" && pseudo.children !== null) ||
+			(name === "export" && pseudo.children === null)
+			? name
+			: "";
+	}
+	if (node.prelude.type !== "Raw") return "";
+	const tokens = moduleTokens(reference, node.prelude.value);
+	const { tokenTypes } = reference;
+	if (tokens.length < 2 || tokens[0].type !== tokenTypes.Colon) return "";
+	if (
+		tokens.length === 2 &&
+		tokens[1].type === tokenTypes.Ident &&
+		lower(reference.ident.decode(tokens[1].text)) === "export"
+	)
+		return "export";
+	if (
+		tokens[1].type !== tokenTypes.Function ||
+		lower(reference.ident.decode(tokens[1].text.slice(0, -1))) !== "import"
+	)
+		return "";
+	let depth = 0;
+	for (let i = 1; i < tokens.length; i++) {
+		const { type } = tokens[i];
+		if (type === tokenTypes.Function || type === tokenTypes.LeftParenthesis)
+			depth++;
+		else if (type === tokenTypes.RightParenthesis) {
+			depth--;
+			if (depth === 0 && i !== tokens.length - 1) return "";
+		}
+	}
+	return depth === 0 ? "import" : "";
+};
+
+/**
+ * Read case-sensitive CSS Modules names with the independent parser.
+ * @param {Reference} reference the independent grammar implementation
+ * @param {CssNode} ast the stylesheet tree
+ * @returns {{ bindings: Set<string>, rules: WeakSet<CssNode> }} declared names and ICSS rules
+ */
+const moduleBindings = (reference, ast) => {
+	/** @type {Set<string>} */
+	const bindings = new Set();
+	/** @type {WeakSet<CssNode>} */
+	const rules = new WeakSet();
+	reference.walk(ast, (node) => {
+		const role = moduleRuleName(reference, node);
+		if (role !== "") rules.add(node);
+		if (role === "import" && node.type === "Rule") {
+			for (const declaration of node.block.children) {
+				if (declaration.type === "Declaration")
+					bindings.add(reference.ident.decode(declaration.property));
+			}
+		}
+		if (
+			node.type !== "Atrule" ||
+			lower(node.name) !== "value" ||
+			node.prelude === null
+		)
+			return;
+		const source = reference.generate(node.prelude);
+		const { tokenTypes } = reference;
+		const tokens = moduleTokens(reference, source);
+		if (
+			tokens.length >= 2 &&
+			tokens[0].type === tokenTypes.Ident &&
+			tokens[1].type === tokenTypes.Colon
+		) {
+			bindings.add(reference.ident.decode(tokens[0].text));
+			return;
+		}
+		let name = "";
+		let alias = false;
+		let colon = false;
+		let depth = 0;
+		for (const token of tokens) {
+			if (token.type === tokenTypes.LeftParenthesis) {
+				depth++;
+			} else if (token.type === tokenTypes.RightParenthesis) {
+				depth--;
+			} else if (token.type === tokenTypes.Ident) {
+				const word = lower(reference.ident.decode(token.text));
+				if (depth === 0 && word === "from" && name !== "" && !alias) break;
+				if (word === "as" && name !== "") alias = true;
+				else if (!colon && (name === "" || alias)) {
+					name = token.text;
+					alias = false;
+				}
+			} else if (token.type === tokenTypes.Colon) {
+				colon = true;
+			} else if (token.type === tokenTypes.Comma) {
+				if (name !== "") bindings.add(reference.ident.decode(name));
+				name = "";
+				alias = false;
+				colon = false;
+			}
+		}
+		if (name !== "") bindings.add(reference.ident.decode(name));
+	});
+	return { bindings, rules };
 };
 
 /**
@@ -88,6 +239,7 @@ const normalizeNode = (node) => {
  */
 const canonicalMeaning = (reference, source, context = "stylesheet") => {
 	const ast = reference.parse(source, { context });
+	const { bindings, rules } = moduleBindings(reference, ast);
 	/** @type {CssNode[]} */
 	const stack = [];
 	/** @type {WeakSet<CssNode>} */
@@ -102,18 +254,22 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 	const keyframes = new WeakSet();
 	reference.walk(ast, {
 		enter(node) {
-			const inIcss = stack.some(
-				(parent) =>
-					parent.type === "Rule" &&
-					/^:(?:import\([\s\S]*\)|export)$/i.test(
-						reference.generate(parent.prelude)
-					)
-			);
+			const inIcss = stack.some((parent) => rules.has(parent));
 			const protectedValue = stack.some(
 				(parent) =>
 					parent.type === "Declaration" && parent.property.startsWith("--")
 			);
-			if (inIcss || protectedValue) opaque.add(node);
+			if (
+				inIcss ||
+				protectedValue ||
+				stack.some(
+					(parent) => parent.type === "Atrule" && lower(parent.name) === "value"
+				) ||
+				(node.type === "Identifier" &&
+					bindings.has(reference.ident.decode(node.name)))
+			) {
+				opaque.add(node);
+			}
 			if (
 				node.type === "Hash" &&
 				!inIcss &&
@@ -191,6 +347,8 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 					reference.walk(node.value, (value) => {
 						if (
 							value.type === "Raw" ||
+							(value.type === "Identifier" &&
+								bindings.has(reference.ident.decode(value.name))) ||
 							(value.type === "Function" &&
 								/^(?:var|env|attr)$/i.test(value.name))
 						)
@@ -268,7 +426,18 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 			/^(?:odd|even)$/i.test(node.nth.name)
 		)
 			node.nth.name = lower(node.nth.name);
-		normalizeNode(node);
+		if (
+			node.type === "AttributeSelector" &&
+			node.value !== null &&
+			node.value.type === "Identifier"
+		) {
+			node.value = {
+				type: "String",
+				loc: null,
+				value: reference.ident.decode(node.value.name)
+			};
+		}
+		normalizeNode(node, bindings, reference);
 		if (node.type === "Declaration" && invalid.has(node))
 			node.value = {
 				type: "Raw",
@@ -282,14 +451,21 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 		if (
 			node.type === "Atrule" &&
 			node.name === "custom-media" &&
-			node.prelude !== null &&
-			node.prelude.type === "Raw"
+			node.prelude !== null
 		) {
-			const named = /^(--[\w-]+)\s+([\s\S]*)$/.exec(node.prelude.value);
+			const named = /^(--[\w-]+)\s+([\s\S]*)$/.exec(
+				reference.generate(node.prelude)
+			);
 			if (named !== null) {
 				const query = reference.parse(named[2], { context: "mediaQueryList" });
-				reference.walk(query, (part) => normalizeNode(part));
-				node.prelude.value = `${named[1]} ${reference.generate(query)}`;
+				reference.walk(query, (part) =>
+					normalizeNode(part, bindings, reference)
+				);
+				node.prelude = {
+					type: "Raw",
+					loc: null,
+					value: `${named[1]} ${reference.generate(query)}`
+				};
 			}
 		}
 	});

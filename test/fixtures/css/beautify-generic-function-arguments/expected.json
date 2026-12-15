@@ -4,7 +4,7 @@
     "presets": [
       "beautify"
     ],
-    "contains": "[\"Dimension 20px\"],[\"Comma ,\"],\" \",[\"Delim +\"],\" \",[\"Dimension 20px\"]",
-    "why": "Beautify operator layout joins a separated unary + argument after a comma. This fixture also separates a string from its following var() component; the conservative digest records both changes."
+    "contains": "[\"Dimension 20px\"],[\"Comma ,\"],[\"Delim +\"],\" \",[\"Dimension 20px\"]",
+    "why": "Beautify operator layout joins a separated unary + argument after a comma."
   }
 ]

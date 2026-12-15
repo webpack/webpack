@@ -1327,13 +1327,29 @@ const cssMeaning = (css) => {
 					nodePath.name().toLowerCase() === "font-feature-values"
 				)
 					authoredNames = true;
-				if (kind === NodeType.QualifiedRule && nodePath.childCount() !== 0) {
-					const from = nodePath.start();
-					const to = nodePath.end(nodePath.child(nodePath.childCount() - 1));
+				if (kind === NodeType.QualifiedRule) {
+					const parts = nodePath.children();
 					if (
-						/^:(?:import\([\s\S]*\)|export)$/i.test(
-							nodePath.source(from, to).trim()
-						)
+						parts.length !== 0 &&
+						nodePath.type(parts[0]) === NodeType.Whitespace
+					)
+						parts.shift();
+					if (
+						parts.length !== 0 &&
+						nodePath.type(parts[parts.length - 1]) === NodeType.Whitespace
+					)
+						parts.pop();
+					if (
+						parts.length === 2 &&
+						nodePath.type(parts[0]) === NodeType.Colon &&
+						((nodePath.type(parts[1]) === NodeType.Function &&
+							/^import$/i.test(nodePath.name(parts[1]))) ||
+							(nodePath.type(parts[1]) === NodeType.Ident &&
+								/^export$/i.test(
+									unescapeIdentifier(
+										nodePath.source(...nodePath.range(parts[1]))
+									)
+								)))
 					)
 						authoredNames = true;
 				}
@@ -1413,7 +1429,7 @@ const cssMeaning = (css) => {
 					previous !== " " &&
 					previous[0] === "Colon :" &&
 					!ident.startsWith("--") &&
-					!/^(?:import|export|local|global)$/i.test(ident)
+					!/^(?:import|export)$/i.test(ident)
 				) {
 					head = `Ident ${ident.replace(/[A-Z]/g, (char) => char.toLowerCase())}`;
 				}
@@ -1501,7 +1517,9 @@ const withLayout = (children, selector, math = false, components = false) => {
 				after === children.length ||
 				(selector
 					? LAYOUT_SPACE.test(before[0]) || LAYOUT_SPACE_BEFORE.test(next[0])
-					: BLOCK_ITEM.test(next[0]) ||
+					: /^Comma\b|^Delim \/$/.test(before[0]) ||
+						/^Comma\b|^Delim \/$/.test(next[0]) ||
+						BLOCK_ITEM.test(next[0]) ||
 						componentSpace ||
 						(math &&
 							(/^Delim [*/]$/.test(before[0]) ||
@@ -1534,9 +1552,8 @@ const meaningReports = (css, printed, options) => {
 		before.replace(/[A-Z]/g, (char) => char.toLowerCase()) ===
 			after.replace(/[A-Z]/g, (char) => char.toLowerCase())
 	) {
-		const { CACHE } = require("../../../tooling/compare-css-tools");
 		/** @type {import("../../../tooling/compare-tools-harness").PackageLoader<{ "css-tree": import("./cssMeaning").Reference }>} */
-		const load = loaderFor(CACHE);
+		const load = loaderFor(__dirname);
 		try {
 			const reference = load("css-tree");
 			if (
