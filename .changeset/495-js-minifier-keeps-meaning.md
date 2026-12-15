@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Preserve JavaScript syntax and behavior during minification.
+Preserve JavaScript syntax, statement ends and behavior during minification.
