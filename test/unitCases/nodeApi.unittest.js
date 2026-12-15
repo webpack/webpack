@@ -363,12 +363,22 @@ describe("nodeApi process helpers", () => {
 			}
 		});
 
+		const hostNow = performance.now;
+
+		/** @type {{ descriptor: PropertyDescriptor | undefined } | undefined} */
+		let ownNow;
+
 		/**
 		 * Replaces `performance.now` with a mock until the test ends.
 		 * @returns {jest.Mock<number, []>} the mock
 		 */
 		const mockPerformanceNow = () => {
 			const now = jest.fn(() => 0);
+			if (ownNow === undefined) {
+				ownNow = {
+					descriptor: Object.getOwnPropertyDescriptor(performance, "now")
+				};
+			}
 			// WHY: Node.js 18 has a read-only `now` that no own property shadows, so the
 			// assignment `jest.spyOn` makes throws; a defined own property shadows it
 			Object.defineProperty(performance, "now", {
@@ -380,7 +390,24 @@ describe("nodeApi process helpers", () => {
 		};
 
 		afterEach(() => {
-			Reflect.deleteProperty(performance, "now");
+			if (ownNow === undefined) return;
+			// WHY: Bun keeps `now` as an own property, so deleting the mock alone
+			// would leave the worker without `performance.now`
+			if (ownNow.descriptor) {
+				Object.defineProperty(performance, "now", ownNow.descriptor);
+			} else {
+				Reflect.deleteProperty(performance, "now");
+			}
+			ownNow = undefined;
+		});
+
+		it("should put the host performance.now back after a mock", () => {
+			mockPerformanceNow();
+			expect(performance.now).not.toBe(hostNow);
+		});
+
+		it("should keep the host performance.now once a mock is gone", () => {
+			expect(performance.now).toBe(hostNow);
 		});
 
 		it("should build hrtime tuples from performance.now", () => {
