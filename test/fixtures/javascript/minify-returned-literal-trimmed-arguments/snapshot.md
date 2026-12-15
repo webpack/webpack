@@ -132,13 +132,13 @@ const decideZoomByAccuracy=range=>{const isUnder=accuracy=>range<=accuracy;if(is
 ## prints {"mode":"minify","ecma":2020,"compress":{"toplevel":true},"mangle":false}: code
 
 ```
-this.zoom=15,console.log(this.zoom),console.log((console.log(`argument`),3)),console.log(((value=console.log(`default`))=>4)()),console.log(((...values)=>values.length)(1,2));
+this.zoom=15,console.log(this.zoom),console.log((console.log(`argument`),3)),console.log(((value=console.log(`default`))=>4)()),console.log(2);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"toplevel":true},"mangle":true}: code
 
 ```
-this.zoom=15,console.log(this.zoom),console.log((console.log(`argument`),3)),console.log(((o=console.log(`default`))=>4)()),console.log(((...o)=>o.length)(1,2));
+this.zoom=15,console.log(this.zoom),console.log((console.log(`argument`),3)),console.log(((o=console.log(`default`))=>4)()),console.log(2);
 ```
 
 ## prints {"mode":"copy"}: code

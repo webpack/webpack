@@ -1,8 +1,0 @@
-[
-	{
-		"relation": "second pass",
-		"contains": "length)(1,2)",
-		"presets": ["default"],
-		"why": "The first pass expands the array spread after argument analysis. Reparsing then exposes the fixed arguments for rest-parameter length folding."
-	}
-]

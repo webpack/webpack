@@ -5,7 +5,7 @@
 		"presets": [
 			"default"
 		],
-		"why": "Known rename-only difference: compression changes the remaining character frequencies, so reparsing chooses another function binding name."
+		"why": "known bug: known rename-only difference: compression changes the remaining character frequencies, so reparsing chooses another function binding name."
 	},
 	{
 		"relation": "second pass",
@@ -13,6 +13,6 @@
 		"presets": [
 			"default"
 		],
-		"why": "The first pass removes the unused block-local binding after preparation. Reparsing then exposes a scope-free case block to the existing switch conditional fold."
+		"why": "known bug: the first pass removes the unused block-local binding after preparation. Reparsing then exposes a scope-free case block to the existing switch conditional fold."
 	}
 ]
