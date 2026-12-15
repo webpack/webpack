@@ -278,36 +278,36 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 		expect(firstValue(result)).toMatch(/:true:custom check ran$/);
 	});
 
-	it("forwards logger calls with child names", async () => {
+	it("returns log entries with child names", async () => {
 		const { context, calls } = createContext();
-		await runLoaders(
-			context,
-			createData({
-				loaders: [
-					{ loader: path.join(FIXTURE, "logger.js"), options: undefined }
-				]
-			})
-		);
+		const result =
+			/** @type {import("../../lib/loaders/LoaderThreadsPlugin").WorkerLoaderResult} */ (
+				await runLoaders(
+					context,
+					createData({
+						loaders: [
+							{ loader: path.join(FIXTURE, "logger.js"), options: undefined }
+						]
+					})
+				)
+			);
 
-		expect(
-			calls.filter(([method]) => method === "logger").map(([, args]) => args)
-		).toEqual([
+		expect(result.logs).toEqual([
 			["loader-thread-test", "info", ["worker info"], 0],
 			["loader-thread-test/child", "warn", ["worker child"], 0],
 			["loader-thread-test", "log", ["cached"], 0],
+			[
+				"loader-thread-test",
+				"time",
+				["timer", expect.any(Number), expect.any(Number)],
+				0
+			],
+			["loader-thread-test", "debug", [{ logged: true }], 0],
 			["webpack", "info", ["default logger"], 0],
 			["webpack/function-child", "warn", ["worker fn child"], 0]
 		]);
-		expect(
-			calls
-				.filter(([method]) => method === "getLogger")
-				.map(([, args]) => args[0])
-		).toEqual([
-			"loader-thread-test",
-			"loader-thread-test/child",
-			"webpack",
-			"webpack/function-child"
-		]);
+		// logs travel with the outcome, not as calls to the main thread
+		expect(calls.filter(([method]) => /logger/i.test(method))).toEqual([]);
 	});
 
 	it("returns warnings and errors with the loader index", async () => {
