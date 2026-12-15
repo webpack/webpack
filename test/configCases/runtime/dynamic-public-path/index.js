@@ -48,6 +48,6 @@ it("should use reassigned resolver on subsequent chunk loads", () => {
 	script.onload();
 
 	return promise.then((module) => {
-		expect(module).toEqual(nsObj({ default: "async" }));
+		expect(module).toEqual(nsObj({ default: "chunk-loaded" }));
 	});
 });
