@@ -23,4 +23,13 @@ Stylesheet[0,34]
 @media all {
   @charset "utf-8";
 }
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all {
+  @charset "utf-8";
+}
 ```

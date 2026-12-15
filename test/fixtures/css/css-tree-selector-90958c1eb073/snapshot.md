@@ -26,6 +26,7 @@ Stylesheet[0,23]
 a /deep/ b {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

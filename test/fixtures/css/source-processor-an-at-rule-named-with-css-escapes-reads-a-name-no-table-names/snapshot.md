@@ -26,7 +26,10 @@ Stylesheet[0,43]
 ```
 .a {
   color: red;
-}@\75 nknown-rule (color:red) {}
+}
+@\75 nknown-rule (color:red) {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

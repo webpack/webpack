@@ -22,11 +22,12 @@ Stylesheet[0,57]
 ## prints {"mode":"beautify"}: code
 
 ```
-@kEyFrAmEs important {
+@keyframes important {
   from {
     margin: 1px !important;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

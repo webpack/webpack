@@ -17,9 +17,11 @@ Stylesheet[38,73]
 ## prints {"mode":"beautify"}: code
 
 ```
-/*! banner *//* @license L */a {
+/*inert*/ /*! banner */ /* @license L */
+a {
   b: c;
-}
+} /*# sourceMappingURL=x.map */
+
 ```
 
 ## prints {"mode":"minify"}: code

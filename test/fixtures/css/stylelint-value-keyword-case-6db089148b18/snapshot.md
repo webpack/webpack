@@ -19,8 +19,9 @@ Stylesheet[0,36]
 
 ```
 a {
-  text-rendering: OptimizeSpeed;
+  text-rendering: optimizespeed;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

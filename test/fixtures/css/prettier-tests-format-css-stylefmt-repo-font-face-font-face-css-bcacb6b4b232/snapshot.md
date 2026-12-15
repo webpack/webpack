@@ -46,12 +46,17 @@ Stylesheet[0,299]
 
 ```
 @font-face {
-  font-family: 'HelveticaNeueW02-45Ligh';
+  font-family: "HelveticaNeueW02-45Ligh";
   src: url("/fonts/pictos-web.eot");
-  src: local("☺"),url("/fonts/pictos-web.woff") format("woff"),url("/fonts/pictos-web.ttf") format("truetype"),url("/fonts/pictos-web.svg#webfontIyfZbseF") format("svg");
+  src:
+    local("☺"),
+    url("/fonts/pictos-web.woff") format("woff"),
+    url("/fonts/pictos-web.ttf") format("truetype"),
+    url("/fonts/pictos-web.svg#webfontIyfZbseF") format("svg");
   font-weight: normal;
   font-style: normal;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -32,6 +32,7 @@ a {
   color: red;
   color: oklch(from red l c h);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

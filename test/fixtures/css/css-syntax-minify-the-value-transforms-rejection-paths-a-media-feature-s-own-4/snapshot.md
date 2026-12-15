@@ -25,11 +25,12 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (aspect-ratio:16/9) {
+@media (aspect-ratio: 16/9) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

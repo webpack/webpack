@@ -31,6 +31,7 @@ Stylesheet[0,48]
 a {
   color: color-mix(in xyz, #101010, #f0f0f0 30%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

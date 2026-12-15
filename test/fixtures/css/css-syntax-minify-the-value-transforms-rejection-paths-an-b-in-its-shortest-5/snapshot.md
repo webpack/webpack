@@ -20,9 +20,10 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-:nth-last-child(0n+2) {
+:nth-last-child(0n + 2) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

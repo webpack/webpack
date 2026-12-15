@@ -33,6 +33,7 @@ warning[37,38]:unexpected-character-in-url error[38,38]:eof-in-qualified-rule
   }
   url(x");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

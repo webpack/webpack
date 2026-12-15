@@ -27,8 +27,9 @@ Stylesheet[0,30]
 
 ```
 a {
-  color: hwb(194 0% 0% / .999);
+  color: hwb(194 0% 0% / 0.999);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

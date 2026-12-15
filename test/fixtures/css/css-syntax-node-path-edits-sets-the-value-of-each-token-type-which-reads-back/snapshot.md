@@ -32,6 +32,7 @@ Stylesheet[0,25]
 a {
   b: x "s" #h 1 50% 2px +;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,9 +25,11 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-:is(b,a) c,d {
+:is(b, a) c,
+d {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

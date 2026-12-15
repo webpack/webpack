@@ -69,27 +69,6 @@ Stylesheet[0,279]
   font-family: "Invariant Sans";
   src: url("./font.woff2") format("woff2");
   unicode-range: U+00-7F, U+4??;
-}ol {
-  counter-reset: item 7;
-}ol > li::before {
-  counter-increment: item 1;
-  content: attr(data-label) " — " counter(item, decimal-leading-zero);
-}
-```
-
-## prints {"mode":"minify"}: code
-
-```
-@font-face{font-family:Invariant Sans;src:url(./font.woff2)format("woff2");unicode-range:U+0-7F,U+4??}ol{counter-reset:item 7}ol>li:before{counter-increment:item 1;content:attr(data-label)" — "counter(item,decimal-leading-zero)}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-@font-face {
-  font-family: "Invariant Sans";
-  src: url("./font.woff2") format("woff2");
-  unicode-range: U+00-7F, U+4??;
 }
 
 ol {
@@ -101,4 +80,10 @@ ol > li::before {
   content: attr(data-label) " — " counter(item, decimal-leading-zero);
 }
 
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@font-face{font-family:Invariant Sans;src:url(./font.woff2)format("woff2");unicode-range:U+0-7F,U+4??}ol{counter-reset:item 7}ol>li:before{counter-increment:item 1;content:attr(data-label)" — "counter(item,decimal-leading-zero)}
 ```

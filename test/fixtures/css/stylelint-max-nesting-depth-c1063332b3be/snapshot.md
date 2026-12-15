@@ -30,12 +30,14 @@ Stylesheet[0,34]
 
 ```
 a {
-  &:hover, b {
+  &:hover,
+  b {
     c {
       top: 0;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

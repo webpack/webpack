@@ -15,3 +15,10 @@ Stylesheet[14,14]
 ```
 /* not foo- */
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* not foo- */
+
+```

@@ -18,11 +18,14 @@ Stylesheet[0,79]
 ## prints {"mode":"beautify"}: code
 
 ```
-@atrule {
-  s {
-    p: v;
-  }
+@atrule /*test*/ {
+  /*test*/
+  s/*test*/ {
+    /*test*/
+    p/*test*/:/*test*/ v /*test*/;
+  } /*test*/
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

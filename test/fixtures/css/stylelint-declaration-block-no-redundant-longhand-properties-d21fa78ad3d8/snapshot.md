@@ -24,6 +24,7 @@ a {
   padding-block-start: 1px;
   padding-block-end: 2px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

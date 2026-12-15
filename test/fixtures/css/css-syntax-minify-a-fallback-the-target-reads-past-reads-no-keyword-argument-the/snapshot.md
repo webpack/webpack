@@ -24,8 +24,9 @@ Stylesheet[0,46]
 ```
 a {
   color: red;
-  color: light-dark(canvastext,#000);
+  color: light-dark(canvastext, #000);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

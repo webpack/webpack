@@ -25,6 +25,7 @@ a {
   animation: x 1s;
   animation-name: y;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -38,15 +38,18 @@ Stylesheet[0,48]
   a {
     t: 0;
   }
-}@media x {
+}
+@media x {
   b {
     c: d;
   }
-}@media x {
+}
+@media x {
   i {
     c: d;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

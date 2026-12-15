@@ -18,5 +18,13 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
+unknown|tag {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 unknown|tag {}
 ```

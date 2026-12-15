@@ -25,7 +25,7 @@ Stylesheet[0,57810]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 99820, sha256 d37712feece739bf
+length 99821, sha256 4248318db2012d3b
 .root {
   color: red;
   & .m0 {
@@ -49,7 +49,7 @@ length 99820, sha256 d37712feece739bf
   & .m6 {
 
 …
-p: 2995px;
+: 2995px;
   }
   & .m2995 {
     top: 2996px;
@@ -68,6 +68,7 @@ p: 2995px;
   }
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

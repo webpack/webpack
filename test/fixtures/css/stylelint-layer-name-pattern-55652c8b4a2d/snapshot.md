@@ -23,6 +23,7 @@ Stylesheet[0,33]
 
 ```
 @import "foo.css" layer(foo, Bar);
+
 ```
 
 ## prints {"mode":"minify"}: code

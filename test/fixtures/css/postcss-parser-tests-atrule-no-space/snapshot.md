@@ -16,7 +16,8 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import"test.css";
+@import "test.css";
+
 ```
 
 ## prints {"mode":"copy"}: code
@@ -24,4 +25,10 @@ Stylesheet[0,18]
 ```
 @import"test.css"
 
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import"test.css";
 ```

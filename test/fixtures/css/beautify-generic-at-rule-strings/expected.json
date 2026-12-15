@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "agreement",
+    "presets": [
+      "parse"
+    ],
+    "contains": "css-tree rule content:'two'; --raw:'keep'; .item, tool content: 'two'",
+    "why": "Webpack reads the declarations and nested rule separately in this unknown at-rule block; css-tree includes their declaration-like prefixes in a rule prelude."
+  }
+]

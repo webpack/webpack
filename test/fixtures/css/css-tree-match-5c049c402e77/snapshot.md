@@ -24,6 +24,7 @@ Stylesheet[0,20]
 a {
   p: min(1deg, 2rad);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

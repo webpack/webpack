@@ -29,9 +29,11 @@ a {
   .x {
     color: red;
   }
-}.p {
+}
+.p {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,6 +22,7 @@ Stylesheet[0,41]
   src: url(a.woff);
   font-family: a;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

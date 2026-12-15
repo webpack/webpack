@@ -29,9 +29,12 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-.ab, .cd {
-  & > .ef {}
+.ab,
+.cd {
+  & > .ef {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

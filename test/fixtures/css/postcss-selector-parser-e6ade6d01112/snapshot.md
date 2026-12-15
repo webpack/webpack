@@ -23,6 +23,7 @@ Stylesheet[0,26]
 button::"after" {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

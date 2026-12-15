@@ -19,5 +19,13 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
+a::not-before {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a::not-before {}
 ```

@@ -24,8 +24,9 @@ Stylesheet[0,41]
 
 ```
 @media (min-width: 768px) {
-  color: Red;
+  color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

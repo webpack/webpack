@@ -32,7 +32,7 @@ error[59710,59710]:eof-in-qualified-rule
 ## prints {"mode":"beautify"}: code
 
 ```
-length 59782, sha256 991616fe380fa9a1
+length 59789, sha256 b788e4632eb21d9e
 @layer x {
   a {
     b: c;
@@ -40,18 +40,21 @@ length 59782, sha256 991616fe380fa9a1
   a {
     b: c;
   }
-  a,b {
+  a,
+  b {
     c: 1;
   }
-  b,b {
+  b,
+  b {
     c: 1;
   }
   a {
-    b(:1}a{b:c}a{b:c}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margi
+    b(:1}a{b:c}a{b:c}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red
 …
-x}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}a{top:calc(1px + 1%);right:anchor(top);bottom:calc(1px + 1%);left:anchor(top)}});
+}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}a{top:calc(1px + 1%);right:anchor(top);bottom:calc(1px + 1%);left:anchor(top)}});
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -41,9 +41,14 @@ Stylesheet[15,119]
 ## prints {"mode":"beautify"}: code
 
 ```
-div[class*="foo"], div[id*="foo"], div[data-foo*="foo"] {
+/* a comment */
+div[class*="foo"], /* a comment */
+div[id*="foo"],
+/* a comment */
+div[data-foo*="foo"] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,7 +25,10 @@ Stylesheet[0,28]
 ```
 .foo {
   width: 200px;
-}.bar {}
+}
+.bar {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

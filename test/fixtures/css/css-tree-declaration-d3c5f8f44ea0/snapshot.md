@@ -22,8 +22,9 @@ warning[17,18]:unexpected-right-curly-bracket
 
 ```
 a {
-  +property:value;
+  +property: value;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

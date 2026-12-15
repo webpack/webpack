@@ -33,15 +33,17 @@ Stylesheet[0,71]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (width:1px) {
-  a {
-    color: red;
-  }
-}@container style(--a:1px) {
+@media (width: 1px) {
   a {
     color: red;
   }
 }
+@container style(--a: 1px) {
+  a {
+    color: red;
+  }
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
@@ -53,15 +55,17 @@ Stylesheet[0,71]
 ## prints {"mode":"beautify","visit":{"types":["Dimension"],"at":[{"type":"Dimension","source":"1px","do":"replace","with":"2px"}]}}: code
 
 ```
-@media (width:2px) {
-  a {
-    color: red;
-  }
-}@container style(--a:2px) {
+@media (width: 2px) {
   a {
     color: red;
   }
 }
+@container style(--a: 2px) {
+  a {
+    color: red;
+  }
+}
+
 ```
 
 ## prints {"mode":"beautify","visit":{"types":["Dimension"],"at":[{"type":"Dimension","source":"1px","do":"replace","with":"2px"}]}}: visits

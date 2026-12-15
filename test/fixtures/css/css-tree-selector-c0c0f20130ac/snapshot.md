@@ -22,6 +22,7 @@ Stylesheet[0,19]
 ::before {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

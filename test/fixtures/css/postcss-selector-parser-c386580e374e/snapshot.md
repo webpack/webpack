@@ -23,6 +23,7 @@ Stylesheet[0,20]
 ::after {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

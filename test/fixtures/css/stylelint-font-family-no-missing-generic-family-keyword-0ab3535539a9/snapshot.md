@@ -25,6 +25,7 @@ Stylesheet[0,39]
 a {
   font-family: "font", var(--font);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

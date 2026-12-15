@@ -34,13 +34,15 @@ Stylesheet[0,78]
   to {
     opacity: 1;
   }
-}@media screen {
+}
+@media screen {
   @keyframes s {
     to {
-      opacity: .3;
+      opacity: 0.3;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -18,7 +18,9 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:-moz-placeholder {}
+a:-moz-placeholder {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

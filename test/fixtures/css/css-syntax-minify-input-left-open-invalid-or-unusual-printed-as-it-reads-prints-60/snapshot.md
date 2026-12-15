@@ -28,11 +28,13 @@ warning[32,33]:missing-qualified-rule-block
 
 ```
 A {
-  BORDER-RADIUS: 1PX;
-}A {
-  BORDER-RAD;
-  IUS: 1PX;
+  border-radius: 1px;
 }
+A {
+  BORDER-RAD;
+  ius: 1px;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

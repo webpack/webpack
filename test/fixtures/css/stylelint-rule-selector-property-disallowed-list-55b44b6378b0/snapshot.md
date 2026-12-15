@@ -22,6 +22,7 @@ Stylesheet[0,31]
 [data-foo] {
   font-size: 1rem;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

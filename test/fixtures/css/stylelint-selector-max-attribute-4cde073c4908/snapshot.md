@@ -33,5 +33,13 @@ Stylesheet[0,69]
 ## prints {"mode":"beautify"}: code
 
 ```
+[type="text"][name="message"]:not([type="number"][name="quality"]) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 [type="text"][name="message"]:not([type="number"][name="quality"]) {}
 ```

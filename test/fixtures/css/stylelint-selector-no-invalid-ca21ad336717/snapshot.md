@@ -27,5 +27,13 @@ Stylesheet[0,35]
 ## prints {"mode":"beautify"}: code
 
 ```
+.foo:has(:where(.bar:has(.baz))) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .foo:has(:where(.bar:has(.baz))) {}
 ```

@@ -24,10 +24,12 @@ Stylesheet[0,63]
 
 ```
 @media screen {
+  /* comment */
   .foo {
     display: none;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

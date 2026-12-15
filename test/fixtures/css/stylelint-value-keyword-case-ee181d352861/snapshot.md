@@ -19,8 +19,9 @@ Stylesheet[0,27]
 
 ```
 a {
-  display: SUPER-BLOCK;
+  display: super-block;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

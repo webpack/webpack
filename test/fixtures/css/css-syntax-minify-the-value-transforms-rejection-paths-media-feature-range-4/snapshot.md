@@ -30,11 +30,12 @@ Stylesheet[0,62]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-width:1200px) and (min-width:1300px) {
+@media (min-width: 1200px) and (min-width: 1300px) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

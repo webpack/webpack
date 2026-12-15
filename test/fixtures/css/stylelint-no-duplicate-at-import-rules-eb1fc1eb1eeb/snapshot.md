@@ -31,7 +31,9 @@ Stylesheet[0,69]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import "a.css" supports(display: flex) tv;@import "a.css" layer tv;
+@import "a.css" supports(display: flex) tv;
+@import "a.css" layer tv;
+
 ```
 
 ## prints {"mode":"minify"}: code

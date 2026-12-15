@@ -26,6 +26,7 @@ Stylesheet[0,36]
 a {
   background: none red repeat scroll;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,5 +25,13 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
+:is(&.foo, &.bar) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :is(&.foo, &.bar) {}
 ```

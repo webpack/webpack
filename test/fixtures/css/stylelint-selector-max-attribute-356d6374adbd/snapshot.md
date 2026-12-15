@@ -26,8 +26,10 @@ Stylesheet[0,37]
 
 ```
 [type="text"] {
-  [name="message"] {}
+  [name="message"] {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

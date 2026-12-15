@@ -32,6 +32,7 @@ a {
   }
   color: green;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

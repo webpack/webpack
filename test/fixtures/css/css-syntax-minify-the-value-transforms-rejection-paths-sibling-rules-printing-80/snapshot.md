@@ -38,12 +38,14 @@ a {
   & i {
     top: 1px;
   }
-}b {
+}
+b {
   top: 0;
   & i {
     top: 1px;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

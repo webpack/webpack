@@ -61,23 +61,29 @@ warning[80,81]:invalid-escape warning[144,145]:unexpected-character-in-url warni
 ```
 a {
   background-image: url(   ./image.jpg  a  );
-}div {
+}
+div {
   background: url(image.png\
 	);
-}a {
+}
+a {
   background: \url(te st);
-}div {
+}
+div {
   background: url(image(.png);
   color: red;
-}div {
+}
+div {
   background: url(image.
 	png);
   color: red;
-}p::before {
+}
+p::before {
   content: "tes
  t";
 ;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,6 +20,7 @@ Stylesheet[0,38]
 @view-transition {
   navigation: auto;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

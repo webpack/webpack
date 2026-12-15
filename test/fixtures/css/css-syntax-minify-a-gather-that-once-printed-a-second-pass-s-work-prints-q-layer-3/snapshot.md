@@ -43,7 +43,8 @@ Stylesheet[0,52]
       b: c;
     }
   }
-  @layer x {}
+  @layer x {
+  }
   t {
     u: v;
   }
@@ -53,6 +54,7 @@ Stylesheet[0,52]
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

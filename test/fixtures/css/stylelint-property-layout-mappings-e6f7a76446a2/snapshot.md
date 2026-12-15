@@ -29,6 +29,7 @@ Stylesheet[0,42]
 a {
   transition: var(--foo, left) 0 ease;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

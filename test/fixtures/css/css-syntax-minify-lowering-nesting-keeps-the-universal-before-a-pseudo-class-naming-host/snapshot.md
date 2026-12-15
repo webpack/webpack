@@ -92,29 +92,37 @@ Stylesheet[0,196]
 ## prints {"mode":"beautify"}: code
 
 ```
-:is(:host,.a) {
+:is(:host, .a) {
   *& {
     color: red;
   }
-}:where(:HOST) {
+}
+:where(:host) {
   &* {
     color: red;
   }
-}:not(.a) {
+}
+:not(.a) {
   *& {
     color: red;
   }
-}*:is(:host,.b) {
-  color: red;
-}*:not(.b) {
-  color: red;
-}*:hover:is(.c) {
-  color: red;
-}*:hover::host {
-  color: red;
-}*:hover:host {
+}
+*:is(:host, .b) {
   color: red;
 }
+*:not(.b) {
+  color: red;
+}
+*:hover:is(.c) {
+  color: red;
+}
+*:hover::host {
+  color: red;
+}
+*:hover:host {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

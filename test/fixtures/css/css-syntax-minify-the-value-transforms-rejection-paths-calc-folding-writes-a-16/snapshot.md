@@ -21,6 +21,7 @@ Stylesheet[0,17]
 a {
   opacity: log(1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

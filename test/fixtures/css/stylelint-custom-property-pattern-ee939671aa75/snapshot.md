@@ -22,6 +22,7 @@ Stylesheet[0,23]
 :root {
   --Foo-Bar: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

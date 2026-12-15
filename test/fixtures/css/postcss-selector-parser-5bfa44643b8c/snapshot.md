@@ -24,6 +24,7 @@ Stylesheet[0,21]
 [ns|href*] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

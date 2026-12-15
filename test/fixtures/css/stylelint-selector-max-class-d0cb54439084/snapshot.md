@@ -21,7 +21,10 @@ Stylesheet[0,12]
 ## prints {"mode":"beautify"}: code
 
 ```
-.ab, .cd {}
+.ab,
+.cd {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

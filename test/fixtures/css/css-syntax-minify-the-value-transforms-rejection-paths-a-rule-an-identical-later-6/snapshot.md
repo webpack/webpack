@@ -48,9 +48,11 @@ Stylesheet[0,41]
       d: 1;
     }
   }
-}.z {
+}
+.z {
   t: 1;
-}.a {
+}
+.a {
   w: 2;
   .b {
     .c {
@@ -58,6 +60,7 @@ Stylesheet[0,41]
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

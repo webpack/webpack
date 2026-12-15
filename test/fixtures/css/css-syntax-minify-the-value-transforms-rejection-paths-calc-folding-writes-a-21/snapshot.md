@@ -25,6 +25,7 @@ Stylesheet[0,27]
 a {
   column-count: calc(1 - 1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

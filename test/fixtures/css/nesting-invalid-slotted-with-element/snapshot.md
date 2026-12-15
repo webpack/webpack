@@ -34,12 +34,16 @@ Stylesheet[0,64]
 ## prints {"mode":"beautify"}: code
 
 ```
-[a="\""],::before,:slotted(a)#\  {
-   {}
+[a='"'],
+::before,
+:slotted(a)#\  {
+   {
+  }
   * {
     border-style: solid ridge;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

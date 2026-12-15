@@ -37,6 +37,7 @@ Stylesheet[0,28]
 a {
   p: calc(1 + 2 * 3 / 4 - 5);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

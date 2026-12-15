@@ -28,6 +28,7 @@ Stylesheet[0,61]
 ```
 a {
   color: pink;
+
   b {
     color: red;
   }
@@ -35,6 +36,7 @@ a {
     color: blue;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

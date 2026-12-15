@@ -28,10 +28,12 @@ k[53,65]
 
 ```
 .b {
-  background: linear-gradient(red,"x,"red 10% 20%);
-}.e {
+  background: linear-gradient(red, "x," red 10% 20%);
+}
+.e {
   color: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,6 +24,7 @@ Stylesheet[0,39]
 a\:before-none::before {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

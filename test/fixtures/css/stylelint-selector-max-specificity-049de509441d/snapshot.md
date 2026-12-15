@@ -30,5 +30,13 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
+.cd .de div span a > b {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .cd .de div span a > b {}
 ```

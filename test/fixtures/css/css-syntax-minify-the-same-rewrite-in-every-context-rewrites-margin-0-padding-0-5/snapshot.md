@@ -33,13 +33,14 @@ Stylesheet[0,73]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
     margin: 0 0 0-15px;
     padding: 0;
     list-style: none;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

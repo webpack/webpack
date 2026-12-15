@@ -30,9 +30,11 @@ Stylesheet[0,43]
 ```
 .foo {
   @media print {
-    #bar #baz #foo {}
+    #bar #baz #foo {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -27,6 +27,7 @@ Stylesheet[0,40]
 a {
   border-width: thin thin thin thin;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

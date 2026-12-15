@@ -23,6 +23,7 @@ Stylesheet[0,31]
 input::-ms-expand {
   display: none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

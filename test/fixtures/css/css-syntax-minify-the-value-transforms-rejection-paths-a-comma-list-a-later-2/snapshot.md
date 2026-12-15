@@ -26,9 +26,10 @@ Stylesheet[0,64]
 
 ```
 a {
-  font-family: -webkit-a,"x\",y";
-  font-family: a,-webkit-a,"x\",y";
+  font-family: -webkit-a, 'x",y';
+  font-family: a, -webkit-a, 'x",y';
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

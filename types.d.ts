@@ -8140,7 +8140,7 @@ declare interface CssTransformOptions {
 	rewriteEscapes?: boolean;
 
 	/**
-	 * which comments survive: `"some"` (the default) the ones that carry something, `true` / `"all"` every one, `false` none, or the ones a pattern matches / a predicate accepts, over the comment's own text
+	 * which comments survive: `"some"` (the minify default) the ones that carry something, `true` / `"all"` (the beautify default) every one, `false` none, or the ones a pattern matches / a predicate accepts, over the comment's own text
 	 */
 	comments?: string | boolean | RegExp | ((comment: string) => boolean);
 

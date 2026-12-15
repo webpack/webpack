@@ -40,9 +40,11 @@ warning[56,57]:newline-in-string
   initial-value: "a
 ;
   color: red;
-}b {
+}
+b {
   c: d;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

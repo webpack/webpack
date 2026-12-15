@@ -21,6 +21,7 @@ Stylesheet[0,15]
 a {
   p: log(1grad);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

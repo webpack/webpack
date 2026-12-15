@@ -19,9 +19,10 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-::PLACEHOLDER {
+::placeholder {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

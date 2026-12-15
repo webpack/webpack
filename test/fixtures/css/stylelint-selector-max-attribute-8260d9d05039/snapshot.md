@@ -17,5 +17,13 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
+[my-other-attr] {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 [my-other-attr] {}
 ```

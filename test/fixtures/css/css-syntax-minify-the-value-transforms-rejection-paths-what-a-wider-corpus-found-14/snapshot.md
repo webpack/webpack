@@ -25,6 +25,7 @@ a {
   animation: x 1s;
   animation-timing-function: ease;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

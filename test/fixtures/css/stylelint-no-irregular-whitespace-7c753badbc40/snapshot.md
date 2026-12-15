@@ -24,6 +24,7 @@ Stylesheet[0,41]
 .firstClass .secondClass {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

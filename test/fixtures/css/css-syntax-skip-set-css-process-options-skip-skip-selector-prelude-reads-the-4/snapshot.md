@@ -29,6 +29,7 @@ Stylesheet[0,25]
 .a .b :not(.x) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

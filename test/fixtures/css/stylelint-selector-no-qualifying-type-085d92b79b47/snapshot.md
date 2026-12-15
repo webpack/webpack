@@ -21,7 +21,9 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-div[target=_blank]#thing {}
+div[target="_blank"]#thing {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

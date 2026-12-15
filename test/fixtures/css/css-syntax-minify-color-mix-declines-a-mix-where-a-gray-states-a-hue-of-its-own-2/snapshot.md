@@ -32,8 +32,9 @@ Stylesheet[0,67]
 
 ```
 a {
-  color: color-mix(in hsl,#888 7.3%,oklch(.280497 .052616 353.043));
+  color: color-mix(in hsl, #888 7.3%, oklch(0.280497 0.052616 353.043));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

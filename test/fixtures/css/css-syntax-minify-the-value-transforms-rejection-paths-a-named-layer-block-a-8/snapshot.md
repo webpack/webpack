@@ -65,21 +65,24 @@ Stylesheet[0,129]
   }
   .chk {
     cursor: not-allowed;
-    opacity: .2;
+    opacity: 0.2;
   }
-}@layer a.b.c {
+}
+@layer a.b.c {
   .q {
     c: 2;
   }
-}@layer a.b {
+}
+@layer a.b {
   .rad {
     cursor: not-allowed;
-    opacity: .2;
+    opacity: 0.2;
   }
   .r {
     c: 3;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

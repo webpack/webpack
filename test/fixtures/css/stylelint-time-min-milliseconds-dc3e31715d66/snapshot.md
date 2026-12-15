@@ -30,8 +30,11 @@ Stylesheet[0,46]
 
 ```
 a {
-  animation: foo 0.8s ease, bar 20ms ease;
+  animation:
+    foo 0.8s ease,
+    bar 20ms ease;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

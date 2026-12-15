@@ -28,12 +28,13 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
     color: red;
     grid-area: 2/1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

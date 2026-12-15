@@ -25,6 +25,7 @@ Stylesheet[0,19]
 a {
   p: calc(2 * 1deg);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

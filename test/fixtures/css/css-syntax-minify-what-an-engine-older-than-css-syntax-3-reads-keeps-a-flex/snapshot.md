@@ -39,11 +39,14 @@ Stylesheet[0,45]
 ```
 a {
   flex: 1 1 0%;
-}b {
+}
+b {
   flex: 1 1 0px;
-}c {
+}
+c {
   flex: 0 0 auto;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

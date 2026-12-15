@@ -17,5 +17,13 @@ Stylesheet[0,12]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media tv {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media tv {}
 ```

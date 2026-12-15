@@ -19,5 +19,13 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
+::part(acronym) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 ::part(acronym) {}
 ```

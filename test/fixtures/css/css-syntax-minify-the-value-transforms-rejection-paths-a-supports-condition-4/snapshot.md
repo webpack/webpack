@@ -25,11 +25,12 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (width:calc(1px+2px)) {
+@supports (width: calc(1px+2px)) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

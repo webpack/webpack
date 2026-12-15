@@ -45,16 +45,11 @@ awesome string";
   a24: \123456
  B;
   test: url("./img.png");
-  test: url(
-
-
-	 ./img.png
-
-
-	);
+  test: url(./img.png);
   test: url("");
-  test: url('');
+  test: url("");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

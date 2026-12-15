@@ -26,11 +26,14 @@ Stylesheet[0,37]
 
 ```
 @laye x {
-  @layer x {}
   @layer x {
-    @layer x {}
+  }
+  @layer x {
+    @layer x {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

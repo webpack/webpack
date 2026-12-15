@@ -24,11 +24,12 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(:IS(.a)) {
+@supports selector(:is(.a)) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

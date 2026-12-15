@@ -18,8 +18,9 @@ Stylesheet[0,23]
 
 ```
 a {
-  white-space: PRE-WRAP;
+  white-space: pre-wrap;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

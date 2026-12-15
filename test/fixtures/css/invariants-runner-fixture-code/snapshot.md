@@ -26,10 +26,10 @@ Stylesheet[14,1394]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1674, sha256 8477d6b46880fb46
-"/*! license */.u::after {\n  content: \"\ud800\";\n}.r0 {\n  color: red;\n  margin: 0px;\n}.r1 {\n  color: red;\n  margin: 1px;\n}.r2 {\n  color: red;\n  margin: 2px;\n}.r3 {\n  color: red;\n  margin
+length 1771, sha256 0ba4805d2cd5720a
+"/*! license */\n/* plain */\n.u::after {\n  content: \"\ud800\";\n}\n.r0 {\n  color: red;\n  margin: 0px;\n}\n.r1 {\n  color: red;\n  margin: 1px;\n}\n.r2 {\n  color: red;\n  margin: 2px;\n}\n.r3 {\n
 …
-\n  color: red;\n  margin: 35px;\n}.r36 {\n  color: red;\n  margin: 36px;\n}.r37 {\n  color: red;\n  margin: 37px;\n}.r38 {\n  color: red;\n  margin: 38px;\n}.r39 {\n  color: red;\n  margin: 39px;\n}"
+ red;\n  margin: 35px;\n}\n.r36 {\n  color: red;\n  margin: 36px;\n}\n.r37 {\n  color: red;\n  margin: 37px;\n}\n.r38 {\n  color: red;\n  margin: 38px;\n}\n.r39 {\n  color: red;\n  margin: 39px;\n}\n"
 ```
 
 ## prints {"mode":"minify"}: code

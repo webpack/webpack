@@ -15,7 +15,9 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-@unknown-at-rule {}
+@unknown-at-rule {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

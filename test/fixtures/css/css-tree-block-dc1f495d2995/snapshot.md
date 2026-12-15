@@ -19,9 +19,11 @@ Stylesheet[0,17]
 
 ```
 a {
-  @foo {}
+  @foo {
+  }
   test: 123;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

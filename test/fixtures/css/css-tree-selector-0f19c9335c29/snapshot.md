@@ -23,6 +23,7 @@ Stylesheet[0,33]
 :-moz-any(var(--test)) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,9 +28,10 @@ Stylesheet[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a:is(:is(.b,::-ms-expand)) {
+.a:is(:is(.b, ::-ms-expand)) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

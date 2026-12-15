@@ -26,6 +26,7 @@ Stylesheet[0,26]
 .selected || td {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

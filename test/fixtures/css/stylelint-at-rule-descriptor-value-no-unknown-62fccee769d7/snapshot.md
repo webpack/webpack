@@ -22,6 +22,7 @@ Stylesheet[0,35]
 @property --foo {
   syntax: cyclic;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -74,11 +74,16 @@ Stylesheet[0,230]
   .layout > .item {
     padding-inline: clamp(0.5rem, 2cqw, 1rem);
   }
-}@scope (.dialog) to (.dialog__content) {
+}
+
+@scope (.dialog) to (.dialog__content) {
   :scope > .dialog__title {
-    font-variation-settings: "wght" 600, "opsz" 14;
+    font-variation-settings:
+      "wght" 600,
+      "opsz" 14;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

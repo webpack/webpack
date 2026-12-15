@@ -23,6 +23,7 @@ error[5,5]:eof-in-comment error[5,5]:eof-in-qualified-rule
  {
   &/*!*/;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

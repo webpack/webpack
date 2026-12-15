@@ -32,5 +32,13 @@ Stylesheet[0,69]
 ## prints {"mode":"beautify"}: code
 
 ```
+@container card (inline-size > 30em) and style(--responsive: true) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @container card (inline-size > 30em) and style(--responsive: true) {}
 ```

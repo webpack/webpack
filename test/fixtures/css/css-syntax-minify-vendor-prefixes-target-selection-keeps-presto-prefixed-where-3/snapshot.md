@@ -20,6 +20,7 @@ Stylesheet[0,25]
 a {
   text-overflow: ellipsis;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,8 +20,9 @@ Stylesheet[0,14]
 
 ```
 a {
-  FLEX: 1 AUTO;
+  flex: 1 auto;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,6 +22,7 @@ Stylesheet[0,32]
 @page {
   margin-block: 2px 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

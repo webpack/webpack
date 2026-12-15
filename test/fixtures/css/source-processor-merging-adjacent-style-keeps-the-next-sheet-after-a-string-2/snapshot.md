@@ -33,9 +33,11 @@ a {
   content: "x
 ;
   color: blue;
-}b {
+}
+b {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,6 +21,7 @@ Stylesheet[0,22]
 a {
   padding: calc();
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

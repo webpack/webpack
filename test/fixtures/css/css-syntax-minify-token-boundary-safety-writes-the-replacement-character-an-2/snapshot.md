@@ -26,6 +26,7 @@ error[11,12]:eof-in-escape
 a {
   color: foo�;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

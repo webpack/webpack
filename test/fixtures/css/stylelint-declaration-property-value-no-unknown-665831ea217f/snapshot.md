@@ -25,6 +25,7 @@ a {
   --bar: auto;
   padding: var(--bar);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

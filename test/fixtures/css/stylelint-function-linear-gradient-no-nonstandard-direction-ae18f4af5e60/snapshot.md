@@ -33,6 +33,7 @@ Stylesheet[0,77]
 .foo {
   background: -moz-linear-gradient(bottom, #fff, #000), url(foo.png);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

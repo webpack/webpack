@@ -23,10 +23,12 @@ Stylesheet[0,41]
 
 ```
 @-webkit-keyframes k {
-  from,50% {
+  from,
+  50% {
     opacity: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

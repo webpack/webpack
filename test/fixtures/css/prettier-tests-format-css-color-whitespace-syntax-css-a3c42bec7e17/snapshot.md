@@ -75,10 +75,11 @@ Stylesheet[0,185]
 .foo {
   color: rgba(51 170 51 / 0.4);
   color: rgba(51 170 51 / 40%);
-  color: hsl(270 60% 50% / .15);
-  color: hsla(240 100% 50% / .05);
+  color: hsl(270 60% 50% / 0.15);
+  color: hsla(240 100% 50% / 0.05);
   color: hsla(240 100% 50% / 5%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

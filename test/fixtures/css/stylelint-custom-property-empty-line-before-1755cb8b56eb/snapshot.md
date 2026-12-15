@@ -23,8 +23,10 @@ Stylesheet[0,48]
 ```
 a {
   @extends .class;
+
   --custom-prop: value;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

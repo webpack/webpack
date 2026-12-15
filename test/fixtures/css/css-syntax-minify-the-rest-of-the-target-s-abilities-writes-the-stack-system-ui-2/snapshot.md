@@ -20,6 +20,7 @@ Stylesheet[0,16]
 a {
   --x: system-ui;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

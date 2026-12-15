@@ -25,4 +25,17 @@ AtRule[0,9] name="import" name[1,7]
 
 ```
 @import x;
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import x;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import x;
 ```

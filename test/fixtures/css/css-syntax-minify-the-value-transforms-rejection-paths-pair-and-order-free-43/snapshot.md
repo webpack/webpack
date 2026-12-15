@@ -26,6 +26,7 @@ a {
   border-inline-start-style: solid;
   border-inline-start-color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -37,11 +37,15 @@ Stylesheet[0,130]
 ## prints {"mode":"beautify"}: code
 
 ```
-input::-webkit-input-placeholder,textarea::-webkit-input-placeholder {
-  color: red;
-}input::placeholder,textarea::placeholder {
+input::-webkit-input-placeholder,
+textarea::-webkit-input-placeholder {
   color: red;
 }
+input::placeholder,
+textarea::placeholder {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

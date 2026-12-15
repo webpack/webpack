@@ -27,11 +27,12 @@ Stylesheet[0,42]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media print,all and (color) {
+@media print, all and (color) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

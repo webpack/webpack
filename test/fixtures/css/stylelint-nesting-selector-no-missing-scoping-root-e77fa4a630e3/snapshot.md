@@ -28,8 +28,10 @@ Stylesheet[0,29]
 
 ```
 a {
-  @scope (&) to (.foo) {}
+  @scope (&) to (.foo) {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -37,6 +37,7 @@ Stylesheet[0,84]
 a {
   background-image: linear-gradient(to right, white calc(100px - 50em), silver);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,11 +28,12 @@ Stylesheet[0,52]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
-    width: calc(var(--w)*2);
+    width: calc(var(--w) * 2);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

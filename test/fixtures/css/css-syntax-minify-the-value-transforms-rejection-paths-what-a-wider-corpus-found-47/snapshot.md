@@ -42,6 +42,7 @@ Stylesheet[0,73]
   --t: var(--a) [x];
   --u: (1px) var(--a);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

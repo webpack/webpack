@@ -31,6 +31,7 @@ Stylesheet[0,39]
 section:not(:has(h1, h2)) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

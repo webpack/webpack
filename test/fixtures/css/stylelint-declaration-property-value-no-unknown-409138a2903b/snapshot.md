@@ -27,9 +27,11 @@ Stylesheet[0,72]
 ```
 @property --foo {
   syntax: "<color> | <length>";
-}a {
+}
+a {
   top: var(--foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -97,9 +97,90 @@ Stylesheet[0,252]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(a)))))))))))))))))))))))))))))))))))))))) {
+:not(
+  :not(
+    :not(
+      :not(
+        :not(
+          :not(
+            :not(
+              :not(
+                :not(
+                  :not(
+                    :not(
+                      :not(
+                        :not(
+                          :not(
+                            :not(
+                              :not(
+                                :not(
+                                  :not(
+                                    :not(
+                                      :not(
+                                        :not(
+                                          :not(
+                                            :not(
+                                              :not(
+                                                :not(
+                                                  :not(
+                                                    :not(
+                                                      :not(
+                                                        :not(
+                                                          :not(
+                                                            :not(
+                                                              :not(
+                                                                :not(
+                                                                  :not(
+                                                                    :not(
+                                                                      :not(
+                                                                        :not(
+                                                                          :not(
+                                                                            :not(
+                                                                              :not(
+                                                                                a
+                                                                              )
+                                                                            )
+                                                                          )
+                                                                        )
+                                                                      )
+                                                                    )
+                                                                  )
+                                                                )
+                                                              )
+                                                            )
+                                                          )
+                                                        )
+                                                      )
+                                                    )
+                                                  )
+                                                )
+                                              )
+                                            )
+                                          )
+                                        )
+                                      )
+                                    )
+                                  )
+                                )
+                              )
+                            )
+                          )
+                        )
+                      )
+                    )
+                  )
+                )
+              )
+            )
+          )
+        )
+      )
+    )
+  )
+) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

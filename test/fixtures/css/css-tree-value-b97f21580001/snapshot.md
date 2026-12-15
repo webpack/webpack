@@ -21,6 +21,7 @@ Stylesheet[0,20]
 a {
   p: -webkit-func(n);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

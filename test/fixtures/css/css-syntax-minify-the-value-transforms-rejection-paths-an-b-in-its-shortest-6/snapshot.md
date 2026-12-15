@@ -25,9 +25,10 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-:nth-child(0n+3 of .a) {
+:nth-child(0n + 3 of .a) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

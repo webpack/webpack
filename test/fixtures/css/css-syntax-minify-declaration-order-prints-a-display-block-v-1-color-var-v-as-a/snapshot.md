@@ -27,6 +27,7 @@ a {
   --v: 1;
   color: var(--v);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

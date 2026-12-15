@@ -2,4 +2,4 @@
 "webpack": minor
 ---
 
-Add shared document layout and width-aware wrapping to syntax beautify mode.
+Add shared syntax beautify layouts and normalize CSS formatting.

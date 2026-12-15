@@ -22,9 +22,10 @@ Stylesheet[0,62]
 
 ```
 a {
-  -webkit-transition: opacity .2s;
-  -webkit-transition-delay: .1s;
+  -webkit-transition: opacity 0.2s;
+  -webkit-transition-delay: 0.1s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,37 +25,36 @@ Stylesheet[0,74115]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110122, sha256 35917294ef9fa123
+length 113725, sha256 24277712310bf45a
 @function --f() {
-  .c0>d0:hover {
+  .c0 > d0:hover {
     color: red;
     margin: 1px;
   }
-  .c1>d1:hover {
+  .c1 > d1:hover {
     color: red;
     margin: 2px;
   }
-  .c2>d2:hover {
+  .c2 > d2:hover {
     color: red;
     margin: 3px;
   }
-  .c3>d3:hover {
-   
+  .c3 > d3:hov
 …
- {
-    color: red;
+color: red;
     margin: 1798px;
   }
-  .c1798>d1798:hover {
+  .c1798 > d1798:hover {
     color: red;
     margin: 1799px;
   }
-  .c1799>d1799:hover {
+  .c1799 > d1799:hover {
     color: red;
     margin: 1800px;
   }
-  result: rgb(255,0,0)0.50px;
+  result: rgb(255, 0, 0)0.50px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

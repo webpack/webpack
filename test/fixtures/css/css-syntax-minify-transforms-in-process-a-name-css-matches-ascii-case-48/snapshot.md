@@ -18,8 +18,9 @@ Stylesheet[0,15]
 
 ```
 a {
-  DISPLAY: GRID;
+  display: grid;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

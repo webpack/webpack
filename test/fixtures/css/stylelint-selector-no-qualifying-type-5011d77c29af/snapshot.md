@@ -20,7 +20,9 @@ Stylesheet[0,13]
 ## prints {"mode":"beautify"}: code
 
 ```
-div + #id {}
+div + #id {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

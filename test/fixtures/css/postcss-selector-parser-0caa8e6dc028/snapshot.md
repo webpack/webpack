@@ -34,9 +34,12 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-.one, .two, .three:not(.four, .five) {
+.one,
+.two,
+.three:not(.four, .five) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

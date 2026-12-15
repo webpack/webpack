@@ -32,29 +32,28 @@ warning[59652,59653]:unexpected-right-curly-bracket
 ## prints {"mode":"beautify"}: code
 
 ```
-length 107328, sha256 51c795c3569d033c
+length 110731, sha256 bb844e93c36607ad
 @layer x {
   @media print {
-    @LAYER X {
+    @layer X {
       A {
-        COLOR: C\OLOR-MIX(IN SRGB,#123,RED);
+        color: C\OLOR-MIX(in srgb, #123, red);
       }
     }
-    .c0>d0 {
+    .c0 > d0 {
       color: red;
       margin: 1px;
     }
-    .c1>d1 {
-      color: red;
- 
+    .c1 > d1 {
+      color: 
 …
-     margin: 1698px;
+margin: 1698px;
     }
-    .c1698>d1698 {
+    .c1698 > d1698 {
       color: red;
       margin: 1699px;
     }
-    .c1699>d1699 {
+    .c1699 > d1699 {
       color: red;
       margin: 1700px;
     }
@@ -64,6 +63,7 @@ length 107328, sha256 51c795c3569d033c
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

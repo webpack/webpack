@@ -18,9 +18,10 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-:bEfOrE {
+:before {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

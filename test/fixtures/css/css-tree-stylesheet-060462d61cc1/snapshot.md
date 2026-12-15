@@ -43,19 +43,28 @@ Stylesheet[0,154]
 ```
 x {
   p: v;
-}@media test {
+}
+
+@media test {
   a {
     p: v;
   }
+
+  /* comment */
+
   @page {
     p: v;
   }
+
   b {
     p: v;
   }
-}y {
+}
+
+y {
   p: v;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

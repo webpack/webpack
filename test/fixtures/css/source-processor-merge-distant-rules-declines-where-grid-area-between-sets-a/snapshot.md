@@ -36,11 +36,14 @@ Stylesheet[0,61]
 ```
 .a {
   grid-row-start: 1;
-}.b {
+}
+.b {
   grid-area: 2/2/2/2;
-}.c {
+}
+.c {
   grid-row-start: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

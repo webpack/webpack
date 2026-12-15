@@ -33,12 +33,13 @@ Stylesheet[0,62]
 ```
 @media print {
   a {
-    margin: var(--g)var(--g);
+    margin: var(--g) var(--g);
   }
   a {
-    margin: var(--g)var(-});
+    margin: var(--g) var(-});
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

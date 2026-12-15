@@ -1,0 +1,10 @@
+a {
+  color/*name*/:/*value*/blue/*tail*/;
+  transform: /* lead */
+  /* second */
+  /* third */translate(/* first */ /* second */ /* third */ 10px /* fourth */ /* fifth */ /* sixth */) /* after */ /* end */;
+  margin:/* multi
+   body */func(10px);
+}
+@media /*a*/screen/*b*/and/*c*/(/*d*/ min-width /*e*/: /*f*/ 1px /*g*/)/*h*/ { a { x: y; } }
+@supports (/*lead*/--foo /*name*/ : /*value*/var( --x , "a" "b" )  1.0 /*after*/) { a { x: y; } }

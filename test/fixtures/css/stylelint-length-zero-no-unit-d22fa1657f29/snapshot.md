@@ -26,6 +26,7 @@ Stylesheet[0,31]
 a {
   right: min(100vw, 0rem));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -72,9 +72,9 @@ div {
   margin: -moz-calc(100% - 320px);
   background: url(
     var( audience-network-checkbox-image) ) center no-repeat;
-  background-image: url(
-    ) center center no-repeat black;
+  background-image: url() center center no-repeat black;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

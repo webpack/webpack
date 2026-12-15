@@ -28,6 +28,7 @@ warning[12,13]:unexpected-character-in-url
 a {
   p: foo url((});
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

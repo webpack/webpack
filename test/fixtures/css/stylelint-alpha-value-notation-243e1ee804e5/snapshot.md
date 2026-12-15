@@ -21,6 +21,7 @@ Stylesheet[0,32]
 a {
   shape-image-threshold: 50%;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

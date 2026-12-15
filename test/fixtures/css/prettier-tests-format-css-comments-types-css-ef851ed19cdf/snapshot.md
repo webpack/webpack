@@ -10,7 +10,7 @@ comment[0,29|2,27|0,2]/* whitespace[29,31] comment[31,218|33,216|31,33]/* whites
 Stylesheet[29,1155]
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /* This is a basic comment */

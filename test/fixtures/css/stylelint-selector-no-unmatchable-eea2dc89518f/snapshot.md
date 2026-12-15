@@ -25,8 +25,10 @@ Stylesheet[0,22]
 
 ```
 a {
-  &:is(::after) {}
+  &:is(::after) {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

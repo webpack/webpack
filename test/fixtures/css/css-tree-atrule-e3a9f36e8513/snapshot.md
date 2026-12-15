@@ -34,11 +34,18 @@ Stylesheet[0,76]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url(test) layer(name) supports(foo:1) screen and (min-width: 100px);
+@import url(test) layer(name) supports(foo: 1) screen and (min-width: 100px);
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(test) layer(name) supports(foo:1) screen and (width>=100px);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(test) layer(name) supports(foo:1) screen and (min-width: 100px);
 ```

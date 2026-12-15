@@ -25,8 +25,9 @@ Stylesheet[0,32]
 
 ```
 a {
-  color: color(rec2020 .5 .2 .1);
+  color: color(rec2020 0.5 0.2 0.1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

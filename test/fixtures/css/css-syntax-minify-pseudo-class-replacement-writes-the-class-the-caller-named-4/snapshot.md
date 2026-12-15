@@ -19,9 +19,10 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:HOVER {
+a:hover {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

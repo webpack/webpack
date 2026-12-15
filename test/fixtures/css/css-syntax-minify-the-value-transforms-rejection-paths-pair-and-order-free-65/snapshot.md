@@ -29,6 +29,7 @@ a {
   column-rule-style: groove;
   column-rule-color: rebeccapurple;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

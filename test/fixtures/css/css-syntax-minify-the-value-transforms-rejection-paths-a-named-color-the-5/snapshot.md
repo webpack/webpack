@@ -20,6 +20,7 @@ Stylesheet[0,16]
 a {
   color: magenta;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

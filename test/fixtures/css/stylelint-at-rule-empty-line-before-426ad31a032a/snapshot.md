@@ -22,7 +22,11 @@ Stylesheet[0,72]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "UTF-8";@import url(x.css);@import url(y.css);
+@charset "UTF-8";
+
+@import url(x.css); /* comment */
+@import url(y.css);
+
 ```
 
 ## prints {"mode":"minify"}: code

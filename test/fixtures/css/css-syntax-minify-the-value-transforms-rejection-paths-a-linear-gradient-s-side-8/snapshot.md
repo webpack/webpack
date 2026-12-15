@@ -30,8 +30,9 @@ Stylesheet[0,61]
 
 ```
 a {
-  background: linear-gradient(to top,rgb(1 2 3),currentcolor);
+  background: linear-gradient(to top, rgb(1 2 3), currentcolor);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

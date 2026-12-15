@@ -23,6 +23,7 @@ Stylesheet[0,53]
   src: url(font.eof);
   src: url(font.woff);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

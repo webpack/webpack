@@ -21,10 +21,17 @@ AtKeyword[0,6] value="media" name[1,6]
 
 ```
 @media;
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @media
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@media;
 ```

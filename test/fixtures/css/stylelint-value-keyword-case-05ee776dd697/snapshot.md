@@ -26,8 +26,11 @@ Stylesheet[0,51]
 
 ```
 a {
-  font-family: Gill Sans Extrabold, sans-serif;
+  font-family:
+    Gill Sans Extrabold,
+    sans-serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

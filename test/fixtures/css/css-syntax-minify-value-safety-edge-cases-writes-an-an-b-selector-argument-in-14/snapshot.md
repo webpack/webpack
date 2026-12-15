@@ -23,6 +23,7 @@ Stylesheet[0,26]
 a:nth-last-of-type(1) {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

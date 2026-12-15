@@ -22,10 +22,12 @@ Stylesheet[0,30]
 
 ```
 a {
-  content: "x\"y";
-}b {
+  content: 'x"y';
+}
+b {
   color: #00f;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

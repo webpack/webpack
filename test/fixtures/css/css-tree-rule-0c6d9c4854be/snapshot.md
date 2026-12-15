@@ -24,6 +24,7 @@ s {
   p0: v0;
   p1: v1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

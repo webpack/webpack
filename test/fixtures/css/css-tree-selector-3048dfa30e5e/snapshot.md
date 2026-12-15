@@ -24,6 +24,7 @@ Stylesheet[0,23]
 x:not([ABC]) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

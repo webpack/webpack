@@ -33,11 +33,13 @@ Stylesheet[0,69]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --w (width>400px);@media screen and (--w) {
+@custom-media --w (width>400px);
+@media screen and (--w) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

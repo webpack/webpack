@@ -29,7 +29,9 @@ Stylesheet[0,61]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url("a.css") layer tv;@import url("a.css") layer tv;
+@import url("a.css") layer tv;
+@import url("a.css") layer tv;
+
 ```
 
 ## prints {"mode":"minify"}: code

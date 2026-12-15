@@ -18,5 +18,13 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
+svg animateColor {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 svg animateColor {}
 ```

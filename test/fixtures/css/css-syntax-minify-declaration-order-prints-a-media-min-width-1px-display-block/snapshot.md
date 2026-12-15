@@ -26,11 +26,12 @@ Stylesheet[0,50]
 
 ```
 a {
-  @media (min-width:1px) {
+  @media (min-width: 1px) {
     display: block;
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

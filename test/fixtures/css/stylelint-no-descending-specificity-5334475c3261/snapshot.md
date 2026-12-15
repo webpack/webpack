@@ -33,11 +33,13 @@ Stylesheet[0,56]
 ```
 :is(.foo) {
   color: red;
-}:host {
+}
+:host {
   .bar {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

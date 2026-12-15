@@ -24,9 +24,10 @@ Stylesheet[0,52]
 
 ```
 a {
-  transition: opacity .2s .1s;
+  transition: opacity 0.2s 0.1s;
   transition-duration: 0s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

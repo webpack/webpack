@@ -29,8 +29,9 @@ Stylesheet[0,60]
 ```
 a {
   border: medium none currentcolor;
-  transition: opacity .3s 0s;
+  transition: opacity 0.3s 0s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

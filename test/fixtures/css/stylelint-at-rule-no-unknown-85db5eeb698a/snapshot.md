@@ -26,8 +26,9 @@ Stylesheet[0,84]
 @counter-style win-list {
   system: fixed;
   symbols: url(gold-medal.svg);
-  suffix: ' ';
+  suffix: " ";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

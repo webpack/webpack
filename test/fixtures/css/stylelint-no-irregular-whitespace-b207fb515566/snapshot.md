@@ -20,5 +20,13 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
+a[class=" foo"] {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a[class=' foo'] {}
 ```

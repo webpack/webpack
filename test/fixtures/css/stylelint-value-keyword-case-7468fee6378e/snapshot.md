@@ -33,8 +33,9 @@ Stylesheet[0,68]
 
 ```
 a {
-  animation: 3s EASE-IN 1s 2 REVERSE BOTH PAUSED animation-name;
+  animation: 3s ease-in 1s 2 reverse both paused animation-name;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

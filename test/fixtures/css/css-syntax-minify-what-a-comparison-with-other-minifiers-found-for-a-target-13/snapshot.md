@@ -28,11 +28,12 @@ Stylesheet[0,58]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (-webkit-mask-image:none) or selector(a) {
+@supports (-webkit-mask-image: none) or selector(a) {
   a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

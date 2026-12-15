@@ -25,6 +25,7 @@ error[8,8]:eof-in-qualified-rule
 .f {
   &:is();
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

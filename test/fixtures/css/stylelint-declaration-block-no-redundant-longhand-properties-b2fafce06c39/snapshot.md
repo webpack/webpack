@@ -33,6 +33,7 @@ a {
   transition-timing-function: ease-in-out;
   transition-property: transform, visibility;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

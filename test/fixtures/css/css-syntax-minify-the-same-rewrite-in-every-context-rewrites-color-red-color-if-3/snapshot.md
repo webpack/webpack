@@ -36,12 +36,13 @@ Stylesheet[0,76]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
     color: red;
     color: if(style(--x:1):red;else:blue);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

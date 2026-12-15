@@ -32,11 +32,13 @@ Stylesheet[0,100]
 .a {
   margin-top: 1px;
   margin-right: 2px;
-}.a {
+}
+.a {
   margin-bottom: 3px;
   margin-left: 4px;
   background: url(./x\'y.png);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

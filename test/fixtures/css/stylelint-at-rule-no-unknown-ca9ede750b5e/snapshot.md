@@ -20,7 +20,8 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
-@CONTAINER (min-width: 500px);
+@container (min-width: 500px);
+
 ```
 
 ## prints {"mode":"minify"}: code

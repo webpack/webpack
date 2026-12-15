@@ -29,9 +29,11 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo, a:not(a = b) {
+.foo,
+a:not(a = b) {
   foo: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

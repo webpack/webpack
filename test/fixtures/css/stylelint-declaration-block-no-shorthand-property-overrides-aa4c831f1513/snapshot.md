@@ -24,6 +24,7 @@ a {
   font-variant-caps: small-caps;
   font-variant: normal;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

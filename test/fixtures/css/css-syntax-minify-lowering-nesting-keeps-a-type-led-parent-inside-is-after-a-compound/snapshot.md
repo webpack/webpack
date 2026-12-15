@@ -45,15 +45,18 @@ div {
   [x]& {
     color: red;
   }
-}p {
+}
+p {
   :not(.a)& {
     color: red;
   }
-}a {
-  b>[y]& {
+}
+a {
+  b > [y]& {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

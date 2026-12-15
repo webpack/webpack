@@ -23,9 +23,10 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-:is(a,b) c {
+:is(a, b) c {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

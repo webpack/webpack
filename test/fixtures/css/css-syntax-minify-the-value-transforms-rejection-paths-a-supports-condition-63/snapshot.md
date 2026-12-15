@@ -32,11 +32,18 @@ Stylesheet[0,61]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import "a.css" layer( x ) supports( display : grid ) screen;
+@import "a.css" layer( x ) supports(display: grid) screen;
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import "a.css" layer(x) supports(display:grid) screen;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import "a.css" layer( x ) supports( display : grid ) screen;
 ```

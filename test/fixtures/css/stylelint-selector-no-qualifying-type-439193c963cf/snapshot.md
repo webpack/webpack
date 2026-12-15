@@ -16,7 +16,9 @@ Stylesheet[0,7]
 ## prints {"mode":"beautify"}: code
 
 ```
-#id {}
+#id {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

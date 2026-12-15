@@ -20,6 +20,7 @@ Stylesheet[0,16]
 a {
   inset: inherit;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,8 +22,11 @@ Stylesheet[0,90]
 
 ```
 a {
-  background-image: url("data:image/svg+xml,<svg\ viewBox=\"0\ 0\ 10\ 10\"></svg>");
+  background-image: url(
+    'data:image/svg+xml,<svg\ viewBox="0\ 0\ 10\ 10"></svg>'
+  );
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,11 +23,12 @@ Stylesheet[0,35]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (mask-image:none) {
+@supports (mask-image: none) {
   a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

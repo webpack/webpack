@@ -18,9 +18,11 @@ Stylesheet[0,92]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* stylelint-disable-next-line number-max-precision */
 a {
   top: 0.123px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

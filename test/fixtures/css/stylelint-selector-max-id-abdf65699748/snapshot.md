@@ -19,5 +19,13 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:matches(#foo) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:matches(#foo) {}
 ```

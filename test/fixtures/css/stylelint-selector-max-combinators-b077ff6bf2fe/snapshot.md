@@ -25,5 +25,13 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
+foo bar baz quux:not(bat) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 foo bar baz quux:not(bat) {}
 ```

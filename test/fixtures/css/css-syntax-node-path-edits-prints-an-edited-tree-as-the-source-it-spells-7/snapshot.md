@@ -32,6 +32,7 @@ a {
   }
   f: g;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

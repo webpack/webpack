@@ -39,11 +39,13 @@ warning[76,77]:newline-in-string
   margin-top: 1px;
   margin-right: 2px;
   margin-bottom: 3px;
-}.a {
+}
+.a {
   margin-left: 4px;
   z: "x
 ;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

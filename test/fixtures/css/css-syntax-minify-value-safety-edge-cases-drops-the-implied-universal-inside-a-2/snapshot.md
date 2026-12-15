@@ -26,9 +26,10 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:is(*.g,*.h) {
+a:is(*.g, *.h) {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,5 +27,13 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media speech and (device-aspect-ratio: 16/9) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media speech and (device-aspect-ratio: 16/9) {}
 ```

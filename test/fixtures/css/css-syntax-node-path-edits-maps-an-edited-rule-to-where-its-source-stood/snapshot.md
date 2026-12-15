@@ -27,11 +27,15 @@ Stylesheet[0,34]
 ```
 a {
   x: 1;
-}b {
+}
+b {
   y: #f00;
-}/*! k */c {
+}
+/*! k */
+c {
   z: #f00;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

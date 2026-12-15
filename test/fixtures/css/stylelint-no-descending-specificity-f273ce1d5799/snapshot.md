@@ -43,12 +43,14 @@ a {
   .foo.bar & {
     color: red;
   }
-}a {
+}
+a {
   color: red;
   .foo & {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

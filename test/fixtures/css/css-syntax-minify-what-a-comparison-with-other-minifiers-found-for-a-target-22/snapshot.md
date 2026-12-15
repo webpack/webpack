@@ -33,11 +33,12 @@ Stylesheet[0,70]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports not ((-webkit-mask-image:none) or (mask-image:none)) {
+@supports not ((-webkit-mask-image: none) or (mask-image: none)) {
   a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

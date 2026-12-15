@@ -25,8 +25,9 @@ Stylesheet[0,67]
 
 ```
 a {
-  fOnT-fAmIlY: '  Lucida Grande ', "Lucida Grande", sans-serif;
+  font-family: "  Lucida Grande ", "Lucida Grande", sans-serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

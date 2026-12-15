@@ -23,7 +23,7 @@ Stylesheet[0,74903]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1114372, sha256 6c5f798634f728be
+length 1373573, sha256 d3609935f22de1eb
 @media m0 {
   @media m1 {
     @media m2 {
@@ -35,7 +35,7 @@ length 1114372, sha256 6c5f798634f728be
                 @media m8 {
                   @m
 …
-                 }
+                }
                         }
                       }
                     }
@@ -49,6 +49,7 @@ length 1114372, sha256 6c5f798634f728be
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

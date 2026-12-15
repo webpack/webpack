@@ -35,15 +35,17 @@ Stylesheet[0,72]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (color:red) {
+@supports (color: red) {
   .b {
     color: red;
   }
-}@supports (color:red) {
+}
+@supports (color: red) {
   .a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

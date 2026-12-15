@@ -30,5 +30,14 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
+.foo + .baz,
+.bar + baz {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .foo + .baz, .bar + baz {}
 ```

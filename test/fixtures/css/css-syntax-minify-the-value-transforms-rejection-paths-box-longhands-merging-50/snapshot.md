@@ -25,6 +25,7 @@ a {
   outline: 1px solid !important;
   outline-color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

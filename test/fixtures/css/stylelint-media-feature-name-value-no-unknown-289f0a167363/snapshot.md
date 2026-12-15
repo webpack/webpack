@@ -21,5 +21,13 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (resolution: 72dpi) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (resolution: 72dpi) {}
 ```

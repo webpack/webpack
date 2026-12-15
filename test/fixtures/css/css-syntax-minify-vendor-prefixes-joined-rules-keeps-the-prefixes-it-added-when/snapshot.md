@@ -31,11 +31,13 @@ Stylesheet[0,61]
   a {
     user-select: none;
   }
-}@media screen {
+}
+@media screen {
   b {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

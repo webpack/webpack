@@ -28,9 +28,11 @@ Stylesheet[0,57]
 ```
 html {
   color-scheme: only dark;
-}a {
-  color: light-dark(red,blue);
 }
+a {
+  color: light-dark(red, blue);
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

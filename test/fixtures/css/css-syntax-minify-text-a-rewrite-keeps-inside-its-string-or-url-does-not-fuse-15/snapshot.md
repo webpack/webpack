@@ -28,9 +28,11 @@ Stylesheet[0,56]
   &url(/*) {
     color: red;
   }
-}.w {
+}
+.w {
   content: "*/}.x{color:red}.z{";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

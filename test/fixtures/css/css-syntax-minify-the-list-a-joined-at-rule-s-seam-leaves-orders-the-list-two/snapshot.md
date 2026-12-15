@@ -39,11 +39,13 @@ Stylesheet[0,74]
   .b {
     color: red;
   }
-}@container (width>0px) {
+}
+@container (width>0px) {
   .a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

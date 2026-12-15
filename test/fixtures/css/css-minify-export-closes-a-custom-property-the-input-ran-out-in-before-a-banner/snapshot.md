@@ -24,9 +24,11 @@ error[22,22]:eof-in-string
 ## prints {"mode":"beautify"}: code
 
 ```
-/*! keep */.b {
+/*! keep */
+.b {
   --x: "foo";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

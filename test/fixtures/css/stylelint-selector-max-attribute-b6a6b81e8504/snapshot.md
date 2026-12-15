@@ -31,9 +31,11 @@ Stylesheet[0,54]
 ```
 [type="text"] {
   @media print {
-    [name="message"] {}
+    [name="message"] {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

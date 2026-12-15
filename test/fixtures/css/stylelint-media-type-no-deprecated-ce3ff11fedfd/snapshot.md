@@ -17,5 +17,13 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media embossed {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media embossed {}
 ```

@@ -31,6 +31,7 @@ error[40,40]:eof-in-qualified-rule
 a {
   grid-template-rows: 40px 4fr 0px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

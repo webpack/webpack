@@ -33,6 +33,7 @@ a {
   --bar: 0;
   width: anchor-size(--bar width, --foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,9 +25,10 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-:has(.a,.b.c) {
+:has(.a, .b.c) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,5 +21,13 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (overflow-inline: none) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (overflow-inline: none) {}
 ```

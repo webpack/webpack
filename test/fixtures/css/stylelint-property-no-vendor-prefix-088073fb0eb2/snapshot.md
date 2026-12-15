@@ -20,8 +20,9 @@ Stylesheet[0,42]
 
 ```
 a {
-  -WEBKIT-tranSFoRM: translateY(-50%);
+  -webkit-transform: translateY(-50%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

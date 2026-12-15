@@ -27,6 +27,7 @@ Stylesheet[0,65]
   inherits: false;
   initial-v\61 lue: #FFFFFF;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

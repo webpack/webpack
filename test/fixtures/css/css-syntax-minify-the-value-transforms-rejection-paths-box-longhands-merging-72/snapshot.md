@@ -23,9 +23,10 @@ Stylesheet[0,41]
 
 ```
 a {
-  transition: a b.2s;
-  transition-delay: .1s;
+  transition: a b 0.2s;
+  transition-delay: 0.1s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

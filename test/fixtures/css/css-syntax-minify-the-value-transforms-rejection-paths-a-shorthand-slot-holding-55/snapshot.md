@@ -21,6 +21,7 @@ Stylesheet[0,22]
 a {
   mask: url(a.svg)none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

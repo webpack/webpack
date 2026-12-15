@@ -21,6 +21,7 @@ Stylesheet[0,12]
 a {
   p: acos(2);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

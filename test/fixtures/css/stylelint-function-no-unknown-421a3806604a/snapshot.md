@@ -22,6 +22,7 @@ Stylesheet[0,31]
 a {
   transform: foo-func(1px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

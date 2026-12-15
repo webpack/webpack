@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Function round\",[\"Number 1.5\"]],\" \",[\"Delim +\"],\" \",[\"Number 2\"]",
+    "why": "Beautify operator layout separates an adjacent signed +number after a function into operator/number tokens and joins a separated unary + argument after a comma."
+  }
+]

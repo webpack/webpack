@@ -39,14 +39,26 @@ Stylesheet[19,265]
 ## prints {"mode":"beautify"}: code
 
 ```
+/*
+ * Comment 1
+ */
 #header {
+  /*
+     * Comment 2
+     */
   color: red;
-}@media only screen and (max-width: 600px) {
+}
+
+@media only screen and (max-width: 600px) {
+  /*
+     * Comment 3
+     */
   body {
-    background-color: lightblue;
-    color: red;
+    background-color: lightblue; /* Comment 4 */
+    color: red; /* Comment 5 */
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

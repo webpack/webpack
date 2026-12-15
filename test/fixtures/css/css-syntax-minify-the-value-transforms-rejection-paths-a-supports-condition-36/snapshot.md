@@ -25,11 +25,18 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url(a.css) all and (min-width:400px);
+@import url(a.css) all and (min-width: 400px);
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(a.css) (width>=400px);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(a.css) all and (min-width:400px);
 ```

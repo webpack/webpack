@@ -25,7 +25,7 @@ Ident[51744,51747] value="red"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 98011, sha256 3ab27ba80c6564c0
+length 98013, sha256 9beae4a9547418f5
 @layer x {
   .f0 {
     margin: 0;
@@ -50,7 +50,7 @@ length 98011, sha256 3ab27ba80c6564c0
   }
 
 …
-  .f3297 {
+.f3297 {
     margin: 0;
   }
   .f3298 {
@@ -65,12 +65,14 @@ length 98011, sha256 3ab27ba80c6564c0
   .a {
     padding: 0;
   }
-}@layer x {
+}
+@layer x {
   .b {
     color: red;
     padding: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -18,5 +18,13 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
+custom-element:checked {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 custom-element:checked {}
 ```

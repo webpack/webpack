@@ -24,6 +24,7 @@ p {
   content: "foo";
   content: "bar";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

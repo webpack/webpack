@@ -23,6 +23,7 @@ Stylesheet[0,41]
 @function --foo() {
   result: var(--bar);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

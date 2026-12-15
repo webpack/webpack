@@ -32,6 +32,7 @@ Stylesheet[0,40]
 a {
   height: clamp(1px, 2 + 3px, 10px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

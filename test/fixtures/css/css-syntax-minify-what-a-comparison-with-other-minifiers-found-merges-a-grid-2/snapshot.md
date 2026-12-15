@@ -24,8 +24,9 @@ Stylesheet[0,38]
 
 ```
 a {
-  grid-template: "a b""c d"1fr/1fr 2fr;
+  grid-template: "a b" "c d" 1fr/1fr 2fr;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

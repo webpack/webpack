@@ -18,7 +18,9 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-::selection {}
+::selection {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

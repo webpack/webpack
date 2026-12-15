@@ -31,11 +31,13 @@ Stylesheet[0,62]
   to {
     opacity: 1;
   }
-}@Keyframes s {
+}
+@keyframes s {
   to {
     opacity: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

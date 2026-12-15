@@ -28,8 +28,9 @@ Stylesheet[0,50]
 
 ```
 a {
-  font-family: 'Times', Times, "serif", serif;
+  font-family: "Times", Times, "serif", serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

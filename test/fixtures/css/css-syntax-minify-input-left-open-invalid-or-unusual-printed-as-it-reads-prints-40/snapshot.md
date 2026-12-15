@@ -27,10 +27,12 @@ Stylesheet[0,52]
 ```
 a:-webkit-autofill {
   color: blue;
-}a {
+}
+a {
   color: #fff;
   margin: 1p;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

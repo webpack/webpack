@@ -31,6 +31,7 @@ a {
   grid: auto/auto;
   grid-template-columns: 1fr;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

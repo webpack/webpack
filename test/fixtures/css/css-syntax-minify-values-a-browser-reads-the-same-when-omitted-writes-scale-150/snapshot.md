@@ -22,6 +22,7 @@ Stylesheet[0,18]
 a {
   scale: 150% 150%;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

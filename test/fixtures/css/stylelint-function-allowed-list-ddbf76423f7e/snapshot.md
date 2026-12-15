@@ -20,8 +20,9 @@ Stylesheet[0,29]
 
 ```
 a {
-  transform: rOtAtE(7deg);
+  transform: rotate(7deg);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,7 +21,9 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:unknown::before {}
+a:unknown::before {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

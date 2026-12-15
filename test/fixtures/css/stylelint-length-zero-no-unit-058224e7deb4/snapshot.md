@@ -30,8 +30,9 @@ Stylesheet[0,48]
 
 ```
 a {
-  font: normal normal 400 16px/ 0px cursive;
+  font: normal normal 400 16px/0px cursive;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

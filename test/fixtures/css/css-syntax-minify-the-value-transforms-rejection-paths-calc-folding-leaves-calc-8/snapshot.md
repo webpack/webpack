@@ -23,6 +23,7 @@ Stylesheet[0,16]
 a {
   x: calc(1px +);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

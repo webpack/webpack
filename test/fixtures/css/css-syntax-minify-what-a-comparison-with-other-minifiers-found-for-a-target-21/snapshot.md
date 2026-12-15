@@ -23,11 +23,12 @@ Stylesheet[0,35]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (position:sticky) {
+@supports (position: sticky) {
   a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

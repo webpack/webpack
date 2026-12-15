@@ -20,8 +20,9 @@ Stylesheet[0,37]
 
 ```
 a {
-  font-family: "Foo Bar","sans-serif";
+  font-family: "Foo Bar", "sans-serif";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

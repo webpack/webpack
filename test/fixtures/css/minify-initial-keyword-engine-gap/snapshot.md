@@ -85,31 +85,52 @@ Stylesheet[124,873]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* Each spells an initial the spec gives and an engine reads apart from
+   `initial`, so the keyword is not written back. */
 .a {
   outline-color: initial;
-}.b {
+}
+.b {
   text-emphasis-position: initial;
-}.c {
+}
+.c {
   overflow-block: initial;
-}.d {
+}
+.d {
   overflow-inline: initial;
-}.e {
+}
+.e {
   text-autospace: initial;
-}.i {
+}
+
+/* The same, found once Gecko and WebKit were asked as well — each is a
+   property the other two do not implement. The prefixed spelling rides on the
+   standard one, which is where the value rules are read. */
+.i {
   font-synthesis-position: initial;
-}.j {
+}
+.j {
   grid-auto-flow: initial;
-}.k {
+}
+.k {
   user-select: initial;
-}.l {
+}
+.l {
   -webkit-user-select: initial;
-}.f {
+}
+
+/* A property whose keyword the engine does read as `initial` still takes it.
+   Both are ones this engine implements, so the comparison can see them. */
+.f {
   text-fit: initial;
-}.g {
+}
+.g {
   caption-side: initial;
-}.h {
+}
+.h {
   empty-cells: initial;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

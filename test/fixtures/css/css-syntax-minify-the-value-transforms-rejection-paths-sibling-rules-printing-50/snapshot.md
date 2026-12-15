@@ -31,11 +31,13 @@ Stylesheet[0,32]
   a {
     t: 0;
   }
-}@media x {
+}
+@media x {
   a {
     c: d;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

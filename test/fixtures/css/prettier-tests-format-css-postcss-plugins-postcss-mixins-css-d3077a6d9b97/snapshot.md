@@ -107,7 +107,9 @@ Stylesheet[0,473]
 ```
 a {
   @mixin $(theme)-colors;
-}@define-mixin icon $network, $color: blue {
+}
+
+@define-mixin icon $network, $color: blue {
   .icon.is-$(network) {
     color: $color;
     @mixin-content;
@@ -116,18 +118,26 @@ a {
     color: white;
     background: $color;
   }
-}@mixin icon twitter {
+}
+
+@mixin icon twitter {
   background: url(twt.png);
-}@mixin icon youtube, red {
+}
+@mixin icon youtube, red {
   background: url(youtube.png);
-}.search {
+}
+
+.search {
   @mixin icon search;
-}a {
+}
+
+a {
   color: black;
   @mixin parent {
     @mixin child;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

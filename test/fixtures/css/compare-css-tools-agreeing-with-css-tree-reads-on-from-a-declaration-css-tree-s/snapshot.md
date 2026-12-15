@@ -29,11 +29,15 @@ Stylesheet[0,29]
 
 ```
 .a {
-  .b {}
+  .b {
+  }
   x: 1;
-  .c {}
-  @media (y) {}
+  .c {
+  }
+  @media (y) {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

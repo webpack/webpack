@@ -30,11 +30,13 @@ Stylesheet[0,101]
 ```
 a {
   --foo: 10px;
-}@property --foo {
+}
+@property --foo {
   syntax: "<color>";
   inherits: false;
   initial-value: #c0ffee;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,6 +24,7 @@ p {
   background-color: pink;
   background-color: orange;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

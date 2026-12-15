@@ -29,8 +29,14 @@ Stylesheet[0,227]
 
 ```
 @keyframes foo {
-  from, from, from {}
+  /* stylelint-disable-next-line keyframe-selector-notation */
+  from, /* stylelint-disable-next-line keyframe-selector-notation */
+  from,
+  /* stylelint-disable-next-line keyframe-selector-notation */
+  from {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

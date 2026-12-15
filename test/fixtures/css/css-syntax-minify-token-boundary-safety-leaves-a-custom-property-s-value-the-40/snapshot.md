@@ -23,9 +23,10 @@ Stylesheet[0,35]
 
 ```
 a {
-  color: light-dark(red,blue);
+  color: light-dark(red, blue);
   --x: f();
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

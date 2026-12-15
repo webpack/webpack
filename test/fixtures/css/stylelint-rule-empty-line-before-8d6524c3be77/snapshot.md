@@ -16,7 +16,10 @@ Stylesheet[9,14]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}
+/* foo */
+a {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

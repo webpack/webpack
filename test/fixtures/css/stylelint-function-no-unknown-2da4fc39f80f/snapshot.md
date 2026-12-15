@@ -23,6 +23,7 @@ Stylesheet[0,40]
 a {
   color: contrast-color(var(--qux));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,9 +24,10 @@ rations: Declaration[181796,181807] name="top" name[181796,181799] value[181800,
 ## prints {"mode":"beautify"}: code
 
 ```
-length 385823, sha256 42ff0fe83505548f
+length 385827, sha256 45b9076e25f5c689
 @layer u {
-  @layer {}
+  @layer {
+  }
   @layer {
     .f0 {
       top: 1px;
@@ -43,9 +44,9 @@ length 385823, sha256 42ff0fe83505548f
     .f4 {
       top: 5px;
     }
-    .f
+   
 …
-f10195 {
+10195 {
       top: 10196px;
     }
     .f10196 {
@@ -62,6 +63,7 @@ f10195 {
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

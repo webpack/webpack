@@ -22,5 +22,13 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
+:is(a, [attribute]) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :is(a, [attribute]) {}
 ```

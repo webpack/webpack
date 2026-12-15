@@ -20,11 +20,12 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-@MEDIA screen {
+@media screen {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

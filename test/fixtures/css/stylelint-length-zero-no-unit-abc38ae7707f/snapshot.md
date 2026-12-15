@@ -29,8 +29,9 @@ error[42,42]:eof-in-qualified-rule
 
 ```
 a {
-  grid-template-colUMns: 0px 0fr 1fr;
+  grid-template-columns: 0px 0fr 1fr;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

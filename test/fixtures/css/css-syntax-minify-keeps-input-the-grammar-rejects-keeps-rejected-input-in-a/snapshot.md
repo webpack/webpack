@@ -27,6 +27,7 @@ a {
   foo bar;
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

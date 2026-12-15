@@ -28,6 +28,7 @@ error[16,16]:eof-in-string
 a {
   --x: #f00 "open";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

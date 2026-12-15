@@ -123,39 +123,49 @@ Stylesheet[0,494]
   to {
     opacity: 1;
   }
-}@-webkit-keyframes fadeIn {
+}
+@-webkit-keyframes fadeIn {
   from {
     opacity: 0;
   }
   to {
     opacity: 1;
   }
-}@keyframes a {
+}
+@keyframes a {
   from {
     top: 0;
   }
-}@keyframes keptByProperty {
+}
+@keyframes keptByProperty {
   from {
     top: 0;
   }
-}@keyframes keptByFallback {
+}
+@keyframes keptByFallback {
   from {
     top: 0;
   }
-}@keyframes "quoted" {
+}
+@keyframes "quoted" {
   from {
     top: 0;
   }
-}.one {
+}
+.one {
   animation: fadeIn 1s ease-in;
   -webkit-animation-name: fadeIn;
-}.two {
+}
+.two {
   animation-name: missing, fadeIn;
-}.three {
+}
+.three {
   animation: var(--motion, keptByFallback) 1s;
-}:root {
+}
+:root {
   --motion: keptByProperty;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

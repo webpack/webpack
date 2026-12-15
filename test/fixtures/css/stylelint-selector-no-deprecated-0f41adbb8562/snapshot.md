@@ -18,5 +18,13 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
+shadow:fullscreen-ancestor {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 shadow:fullscreen-ancestor {}
 ```

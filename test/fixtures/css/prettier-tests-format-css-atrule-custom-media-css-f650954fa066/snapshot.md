@@ -272,45 +272,27 @@ Stylesheet[0,1136]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --small-viewport (max-width: 30em);@custom-media --small-viewport (max-width:30em);@custom-media --small-viewport (  max-width  :  30em  );@custom-media --small-viewport (max-width: 30em);@custom-media --small-viewport (
-        max-width: 30em
-    );@custom-media --small-viewport (
-max-width
-:
-30em
-);@custom-media --small-viewport (
+@custom-media --small-viewport (max-width: 30em);
+@custom-media --small-viewport (max-width: 30em);
+@custom-media --small-viewport (max-width: 30em);
+@custom-media --small-viewport (max-width: 30em);
+@custom-media --small-viewport (max-width: 30em);
+@custom-media --small-viewport (max-width: 30em);
+@custom-media --small-viewport (max-width: 30em);
+@custom-media --none not all;
+@custom-media --none not all;
+@custom-media --none not all;
+@custom-media --none not all;
+@custom-media --none not all;
+@custom-media --none not all;
+@custom-media --tablet (min-width: 768px) and (max-width: 1279px);
+@custom-media --tablet (min-width: 768px) and (max-width: 1279px);
+@custom-media --tablet (min-width: 768px) and (max-width: 1279px);
+@custom-media --tablet (min-width: 768px) and (max-width: 1279px);
+@custom-media --tablet (min-width: 768px) and (max-width: 1279px);
+@custom-media --tablet (min-width: 768px) and (max-width: 1279px);
+@custom-media --tablet (min-width: 768px) and (max-width: 1279px);
 
-max-width
-
-:
-
-30em
-
-);@custom-media --none not all;@custom-media --none not all;@custom-media --none not all;@custom-media --none not all;@custom-media --none not all;@custom-media --none not all;@custom-media --tablet (min-width: 768px) and (max-width: 1279px);@custom-media --tablet (min-width:768px) and (max-width:1279px);@custom-media --tablet (  min-width  :  768px  ) and (  max-width  :  1279px  );@custom-media --tablet (min-width: 768px) and (max-width: 1279px);@custom-media --tablet (min-width: 768px) and (max-width: 1279px);@custom-media --tablet (
-min-width
-:
-768px
-) and (
-max-width
-:
-1279px
-);@custom-media --tablet (
-
-min-width
-
-:
-
-768px
-
-) and (
-
-max-width
-
-:
-
-1279px
-
-);
 ```
 
 ## prints {"mode":"minify"}: code

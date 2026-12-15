@@ -66,9 +66,10 @@ Stylesheet[0,195]
 
 ```
 a {
-  margin: .2em 0 .2em .4em;
+  margin: 0.2em 0 0.2em 0.4em;
   margin-right: 2em;
-}b {
+}
+b {
   margin: 0 -2px;
   padding: calc(1px + 1em) 0;
   background: url(x.png) no-repeat;
@@ -78,6 +79,7 @@ a {
   width: 1.5px;
   --x: a)b;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,6 +24,7 @@ Stylesheet[0,26]
 a:before.\31\ 0 {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

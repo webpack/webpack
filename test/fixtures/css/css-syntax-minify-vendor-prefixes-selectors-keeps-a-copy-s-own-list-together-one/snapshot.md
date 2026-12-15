@@ -25,9 +25,11 @@ Stylesheet[0,51]
 ## prints {"mode":"beautify"}: code
 
 ```
-input::placeholder,textarea::placeholder {
+input::placeholder,
+textarea::placeholder {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

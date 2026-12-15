@@ -26,6 +26,7 @@ error[13,13]:eof-in-string
 a {
   content: "a";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

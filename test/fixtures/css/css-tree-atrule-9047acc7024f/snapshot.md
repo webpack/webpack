@@ -29,6 +29,7 @@ Stylesheet[0,23]
 @test x, y x(1+2) {
   p: v;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

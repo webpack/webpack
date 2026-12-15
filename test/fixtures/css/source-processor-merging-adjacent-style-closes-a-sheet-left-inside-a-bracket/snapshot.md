@@ -28,10 +28,12 @@ Stylesheet[0,33]
 
 ```
 a {
-  color: rgb(1,2,3});
-}b {
+  color: rgb(1, 2, 3});
+}
+b {
   color: #00f;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

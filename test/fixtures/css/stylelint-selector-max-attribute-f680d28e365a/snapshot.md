@@ -22,6 +22,7 @@ Stylesheet[0,25]
 [my-attr] {
   --foo: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

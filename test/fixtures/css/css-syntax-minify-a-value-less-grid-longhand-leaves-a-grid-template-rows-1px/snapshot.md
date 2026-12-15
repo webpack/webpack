@@ -25,6 +25,7 @@ a {
   grid-template-columns: ;
   grid-template-areas: none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

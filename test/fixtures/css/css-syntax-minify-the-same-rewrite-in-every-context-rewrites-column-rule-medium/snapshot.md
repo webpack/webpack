@@ -23,6 +23,7 @@ Stylesheet[0,27]
 .a {
   column-rule: medium none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

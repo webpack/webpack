@@ -27,6 +27,7 @@ a {
   text-decoration: underline blue;
   text-decoration: underline red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

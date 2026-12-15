@@ -41,7 +41,9 @@ Stylesheet[0,112]
 ## prints {"mode":"beautify"}: code
 
 ```
-@document url(http://www.w3.org/), url-prefix(http://www.w3.org/Style/), domain(mozilla.org), regexp('https:.*');
+@document url(http://www.w3.org/), url-prefix(http://www.w3.org/Style/),
+  domain(mozilla.org), regexp("https:.*");
+
 ```
 
 ## prints {"mode":"minify"}: code

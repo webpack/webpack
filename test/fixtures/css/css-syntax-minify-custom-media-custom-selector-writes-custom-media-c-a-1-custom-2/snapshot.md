@@ -47,11 +47,14 @@ Stylesheet[0,95]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --c (a:1);@custom-media --s screen;@media ((--c) or (x:1)) or (--s) {
+@custom-media --c (a:1);
+@custom-media --s screen;
+@media ((--c) or (x:1)) or (--s) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

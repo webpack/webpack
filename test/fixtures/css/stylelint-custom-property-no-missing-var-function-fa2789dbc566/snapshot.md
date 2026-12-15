@@ -23,9 +23,12 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --foo {}a {
+@property --foo {
+}
+a {
   color: var(--foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

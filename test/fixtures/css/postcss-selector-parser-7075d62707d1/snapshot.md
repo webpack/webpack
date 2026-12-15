@@ -26,6 +26,7 @@ Stylesheet[0,22]
 a /dee\p/ b {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

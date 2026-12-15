@@ -24,6 +24,7 @@ Stylesheet[0,18]
 a {
   p: max(30%, 40%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

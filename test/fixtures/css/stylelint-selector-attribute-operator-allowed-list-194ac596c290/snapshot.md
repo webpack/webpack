@@ -21,6 +21,7 @@ Stylesheet[0,20]
 html {
   --foo: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

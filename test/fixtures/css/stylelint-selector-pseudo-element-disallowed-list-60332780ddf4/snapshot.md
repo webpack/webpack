@@ -22,7 +22,10 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-a, b::before {}
+a,
+b::before {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

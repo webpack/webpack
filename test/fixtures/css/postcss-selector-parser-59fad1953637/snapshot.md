@@ -21,6 +21,7 @@ Stylesheet[0,21]
 .\3A hover {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

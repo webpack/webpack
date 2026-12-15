@@ -21,11 +21,18 @@ error[11,11]:eof-in-comment
 ## prints {"mode":"beautify"}: code
 
 ```
-@import[];
+@import[/*]*/];
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @import[/*]
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import[];
 ```

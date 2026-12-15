@@ -20,9 +20,10 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
-:nth-of-type(2n+1) {
+:nth-of-type(2n + 1) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

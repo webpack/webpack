@@ -34,11 +34,14 @@ Stylesheet[0,68]
 ```
 .a {
   border-top-width: 0;
-}.b {
+}
+.b {
   border: 1px solid red;
-}.c {
+}
+.c {
   border-top-width: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

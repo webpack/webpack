@@ -20,9 +20,10 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-[title="Something \"weird\""] {
+[title='Something "weird"'] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

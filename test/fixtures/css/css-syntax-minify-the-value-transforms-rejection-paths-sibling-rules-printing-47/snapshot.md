@@ -46,7 +46,8 @@ Stylesheet[0,54]
       t: 1px;
     }
   }
-}@media x {
+}
+@media x {
   b {
     t: 0;
     & i {
@@ -54,6 +55,7 @@ Stylesheet[0,54]
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

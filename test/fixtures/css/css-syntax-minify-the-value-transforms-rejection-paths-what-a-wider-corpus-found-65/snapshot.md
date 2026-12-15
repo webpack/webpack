@@ -18,8 +18,9 @@ Stylesheet[0,30]
 
 ```
 a {
-  outline-offset: -.10526316em;
+  outline-offset: -0.10526316em;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

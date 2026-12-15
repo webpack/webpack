@@ -23,10 +23,17 @@ Stylesheet[0,36]
 
 ```
 @import url("a.css") projection, tv;
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(a.css) projection,tv;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url("a.css") projection, tv;
 ```

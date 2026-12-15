@@ -22,8 +22,9 @@ Stylesheet[0,34]
 
 ```
 a::beforeblock {
-  display: BLOCK;
+  display: block;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,9 +23,12 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@kEyFrAmEs bar {}.baz {
+@keyframes bar {
+}
+.baz {
   animation-name: foo;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

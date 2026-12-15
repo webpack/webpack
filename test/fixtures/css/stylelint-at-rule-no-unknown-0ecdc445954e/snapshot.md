@@ -20,10 +20,17 @@ Stylesheet[0,35]
 
 ```
 @import url("fineprint.css") print;
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(fineprint.css) print;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url("fineprint.css") print;
 ```

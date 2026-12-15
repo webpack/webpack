@@ -36,6 +36,7 @@ Stylesheet[0,67]
 a {
   background: 0% 0% / auto repeat scroll padding-box border-box red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

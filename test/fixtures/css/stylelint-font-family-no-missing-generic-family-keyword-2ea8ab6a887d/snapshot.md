@@ -19,9 +19,10 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
-@FONT-PALETTE-VALUES --foo {
+@font-palette-values --foo {
   font-family: bar;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

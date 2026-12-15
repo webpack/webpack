@@ -45,6 +45,7 @@ a {
   border-left: 1px solid red;
   border-right: 1px solid red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

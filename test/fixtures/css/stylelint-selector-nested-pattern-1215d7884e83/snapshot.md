@@ -23,8 +23,10 @@ Stylesheet[0,19]
 
 ```
 .foo {
-  &:focus {}
+  &:focus {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -21,6 +21,7 @@ Stylesheet[0,19]
 a {
   filter: blur(2px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

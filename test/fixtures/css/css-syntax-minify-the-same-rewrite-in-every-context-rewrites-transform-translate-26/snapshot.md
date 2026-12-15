@@ -25,11 +25,12 @@ Stylesheet[0,55]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
     transform: translate(1rem);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

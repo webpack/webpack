@@ -26,9 +26,11 @@ Stylesheet[0,43]
 a {
   color: #ff0000;
   margin-top: 1px;
-}b {
+}
+b {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
@@ -84,9 +86,11 @@ QualifiedRule[43,49] source="i{x:y}"
 a {
   color: blue;
   margin-top: 1px;
-}b {
+}
+b {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"beautify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits

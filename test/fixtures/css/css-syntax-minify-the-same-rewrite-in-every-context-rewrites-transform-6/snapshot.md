@@ -44,9 +44,10 @@ Stylesheet[0,90]
 ```
 @container card (width>=400px) {
   .a {
-    transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
+    transform: translate3d(calc(0% + 1px), 0, calc(0% + 2px));
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

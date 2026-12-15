@@ -29,6 +29,7 @@ a {
   color: red;
   grid-template-columns: 1fr;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

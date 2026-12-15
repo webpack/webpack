@@ -1,0 +1,6 @@
+@media screen and (min-width:30em) { a { color:red; } }
+@media ( orientation : landscape ) and (max-width:  60em ) { b { color:blue; } }
+@media ( color ), (min-color:2), (aspect-ratio: 16 / 9) { c { display:block; } }
+@custom-media --Narrow ( min-width : CALC(1PX + 1EM) );
+@media (400px<width<=1200px) and (height>500px) { d { color: RED; } }
+@media SCREEN and (MIN-WIDTH:1.00E+00PX) { e { color: RED; } }

@@ -31,8 +31,9 @@ Stylesheet[0,55]
 
 ```
 a {
-  transform: translate(calc(0% - -5px),calc(0% - +5px));
+  transform: translate(calc(0% - -5px), calc(0% - +5px));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

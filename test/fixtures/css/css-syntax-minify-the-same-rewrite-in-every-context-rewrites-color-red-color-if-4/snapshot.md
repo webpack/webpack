@@ -45,6 +45,7 @@ Stylesheet[0,82]
     color: if(style(--x:1):red;else:blue);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

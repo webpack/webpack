@@ -23,9 +23,11 @@ Stylesheet[0,12]
 ```
 a {
   x: 1;
-}b {
+}
+b {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

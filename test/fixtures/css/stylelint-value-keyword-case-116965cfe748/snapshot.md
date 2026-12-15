@@ -19,8 +19,9 @@ Stylesheet[0,29]
 
 ```
 a {
-  font-family: MONOSPACE;
+  font-family: monospace;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

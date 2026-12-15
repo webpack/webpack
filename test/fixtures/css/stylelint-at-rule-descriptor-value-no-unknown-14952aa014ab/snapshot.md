@@ -21,6 +21,7 @@ Stylesheet[0,27]
 @page {
   size: var(--foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

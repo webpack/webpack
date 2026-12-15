@@ -28,6 +28,7 @@ warning[4,5]:missing-qualified-rule-block
   a;
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

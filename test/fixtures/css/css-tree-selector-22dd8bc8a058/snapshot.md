@@ -23,6 +23,7 @@ Stylesheet[0,27]
 :is(var(--test)) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

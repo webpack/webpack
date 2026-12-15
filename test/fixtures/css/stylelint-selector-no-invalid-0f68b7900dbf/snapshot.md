@@ -23,5 +23,14 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
+:dir(foo),
+:dir(bar) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :dir(foo), :DIR(bar) {}
 ```

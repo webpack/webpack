@@ -21,8 +21,10 @@ Stylesheet[0,40]
 ```
 a {
   top: 10px;
+
   --custom-prop: value;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -32,8 +32,14 @@ Stylesheet[0,82]
 
 ```
 .foo {
-  .bar, .bar, .bar {}
+  /* a comment */
+  .bar, /* a comment */
+  .bar,
+  /* a comment */
+  .bar {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

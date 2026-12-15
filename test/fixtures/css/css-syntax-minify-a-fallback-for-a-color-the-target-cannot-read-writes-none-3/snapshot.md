@@ -37,8 +37,9 @@ Stylesheet[0,64]
 
 ```
 a {
-  color: color-mix(in oklch,oklch(0.7 0.1 20),color(--my 1 0 0));
+  color: color-mix(in oklch, oklch(0.7 0.1 20), color(--my 1 0 0));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

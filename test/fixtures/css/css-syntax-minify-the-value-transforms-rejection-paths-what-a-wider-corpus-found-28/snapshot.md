@@ -18,8 +18,9 @@ Stylesheet[0,19]
 
 ```
 a {
-  scale: .166666667;
+  scale: 0.166666667;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

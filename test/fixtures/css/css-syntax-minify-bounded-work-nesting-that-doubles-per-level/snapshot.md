@@ -25,7 +25,7 @@ Stylesheet[0,129]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1456, sha256 50941573c0360ae2
+length 1457, sha256 a517d81c1e5cac25
 .x {
   & & {
     & & {
@@ -39,7 +39,7 @@ length 1456, sha256 50941573c0360ae2
                     & & {
                       & &
 …
-                 }
+                }
                         }
                       }
                     }
@@ -53,6 +53,7 @@ length 1456, sha256 50941573c0360ae2
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

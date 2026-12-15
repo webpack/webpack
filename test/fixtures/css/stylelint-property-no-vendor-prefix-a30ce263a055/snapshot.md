@@ -21,6 +21,7 @@ Stylesheet[0,36]
 a {
   -webkit-background-size: auto;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

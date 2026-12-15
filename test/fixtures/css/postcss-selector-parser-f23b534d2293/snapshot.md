@@ -25,6 +25,7 @@ Stylesheet[0,23]
 [*|bar] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

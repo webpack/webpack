@@ -31,11 +31,12 @@ Stylesheet[0,66]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports ((-webkit-mask-image:none) or (mask-image:none)) {
+@supports ((-webkit-mask-image: none) or (mask-image: none)) {
   a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

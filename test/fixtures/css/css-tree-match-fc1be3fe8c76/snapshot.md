@@ -19,6 +19,7 @@ Stylesheet[0,5]
 a {
   p: ;
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

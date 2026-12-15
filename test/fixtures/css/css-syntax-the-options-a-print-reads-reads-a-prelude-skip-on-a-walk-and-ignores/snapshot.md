@@ -24,7 +24,10 @@ Stylesheet[0,18]
 ```
 a b {
   c: d;
-}@media x {}
+}
+@media x {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

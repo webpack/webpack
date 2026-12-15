@@ -24,8 +24,9 @@ Stylesheet[0,61]
 
 ```
 a {
-  list-style: LOWER-ROMAN url('../img/dino.png') outside;
+  list-style: LOWER-ROMAN url("../img/dino.png") outside;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

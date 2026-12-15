@@ -23,8 +23,9 @@ Stylesheet[0,18]
 
 ```
 a {
-  p: calc(2 * 1hz);
+  p: calc(2 * 1Hz);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

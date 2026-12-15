@@ -31,6 +31,7 @@ a {
     background: url(lion.png);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

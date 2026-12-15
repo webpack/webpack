@@ -30,6 +30,7 @@ a {
   three: 3;
   last: var(--x);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,6 +21,7 @@ Stylesheet[0,23]
 a {
   anchor-name: foo;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,6 +23,7 @@ Stylesheet[0,36]
 :-webkit-any(var(--test)) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

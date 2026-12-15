@@ -26,6 +26,7 @@ a {
   border-top-style: solid;
   border-top-color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

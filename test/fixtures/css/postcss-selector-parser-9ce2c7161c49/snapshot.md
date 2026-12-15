@@ -23,9 +23,10 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-[href|='' i] {
+[href|="" i] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

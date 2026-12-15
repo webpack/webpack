@@ -31,41 +31,40 @@ error[70684,70684]:eof-in-qualified-rule
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110683, sha256 186b6dc7d5d8bcbd
+length 114684, sha256 bf0e6e2d2fba59cf
 a:b;.x {
-  .c0>d0 {
+  .c0 > d0 {
     color: red;
     margin: 1px;
   }
-  .c1>d1 {
+  .c1 > d1 {
     color: red;
     margin: 2px;
   }
-  .c2>d2 {
+  .c2 > d2 {
     color: red;
     margin: 3px;
   }
-  .c3>d3 {
+  .c3 > d3 {
     color: red;
-    margin: 4px;
-  }
+    margin: 
 …
-ed;
-    margin: 1997px;
+ margin: 1997px;
   }
-  .c1997>d1997 {
+  .c1997 > d1997 {
     color: red;
     margin: 1998px;
   }
-  .c1998>d1998 {
+  .c1998 > d1998 {
     color: red;
     margin: 1999px;
   }
-  .c1999>d1999 {
+  .c1999 > d1999 {
     color: red;
     margin: 2000px;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

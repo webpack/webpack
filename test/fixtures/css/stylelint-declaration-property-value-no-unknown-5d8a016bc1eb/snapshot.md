@@ -31,11 +31,13 @@ Stylesheet[0,107]
 ```
 a {
   --foo: var(--bar);
-}@property --foo {
+}
+@property --foo {
   syntax: "<color>";
   inherits: false;
   initial-value: #c0ffee;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

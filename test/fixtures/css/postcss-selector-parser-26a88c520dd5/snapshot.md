@@ -24,6 +24,7 @@ Stylesheet[0,29]
 label[for="email"] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

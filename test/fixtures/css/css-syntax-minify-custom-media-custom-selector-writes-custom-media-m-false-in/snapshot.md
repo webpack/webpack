@@ -33,11 +33,13 @@ Stylesheet[0,68]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m false;@media (--m) and (hover),print {
+@custom-media --m false;
+@media (--m) and (hover), print {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

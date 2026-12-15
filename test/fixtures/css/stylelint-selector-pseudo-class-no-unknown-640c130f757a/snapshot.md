@@ -22,5 +22,13 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
+::-webkit-scrollbar-button:horizontal:decrement {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 ::-webkit-scrollbar-button:horizontal:decrement {}
 ```

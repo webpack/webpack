@@ -22,9 +22,10 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-:is(.bar) {
+:is(.bar /* comment 3 */) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

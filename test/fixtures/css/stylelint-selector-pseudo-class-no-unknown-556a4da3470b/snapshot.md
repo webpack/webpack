@@ -18,7 +18,9 @@ Stylesheet[0,11]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:HOVER {}
+a:hover {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -20,22 +20,14 @@ Stylesheet[0,52]
 
 ```
 .blah {
+  /* hloow  */
   background-color: white;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 .blah{background-color:#fff}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-.blah {
-  /* hloow  */
-  background-color: white;
-}
-
 ```

@@ -21,8 +21,9 @@ Stylesheet[0,34]
 
 ```
 a {
-  grId-tEMplate-Rows: 0fr 1fr;
+  grid-template-rows: 0fr 1fr;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

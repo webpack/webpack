@@ -28,8 +28,9 @@ Stylesheet[0,59]
 
 ```
 a {
-  transition-timing-function: cubic-bezier(calc(1/2),0,1,1);
+  transition-timing-function: cubic-bezier(calc(1/2), 0, 1, 1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

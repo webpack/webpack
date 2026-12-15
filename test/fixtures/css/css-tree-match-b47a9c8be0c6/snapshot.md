@@ -18,8 +18,9 @@ Stylesheet[0,12]
 
 ```
 a {
-  p: #aBcDeF;
+  p: #abcdef;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

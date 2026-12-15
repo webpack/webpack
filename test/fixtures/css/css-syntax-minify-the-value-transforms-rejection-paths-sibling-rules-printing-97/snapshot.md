@@ -27,9 +27,11 @@ Stylesheet[0,30]
 ```
 a:future {
   top: 0;
-}b:future {
+}
+b:future {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

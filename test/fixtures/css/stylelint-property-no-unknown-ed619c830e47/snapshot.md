@@ -22,6 +22,7 @@ Stylesheet[0,31]
 :not-export {
   my-property: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

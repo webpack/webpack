@@ -40,6 +40,7 @@ Stylesheet[0,115]
 a {
   filter: progid: DXImageTransform.Microsoft.gradient(startColorstr='$start', endColorstr='$stop', GradientType=0);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

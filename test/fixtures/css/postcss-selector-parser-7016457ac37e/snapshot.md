@@ -22,6 +22,7 @@ Stylesheet[0,20]
 postcss|* {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

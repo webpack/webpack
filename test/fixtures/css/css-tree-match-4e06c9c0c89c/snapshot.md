@@ -27,6 +27,7 @@ Stylesheet[0,25]
 a {
   p: clamp(1px, 2px, 3px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

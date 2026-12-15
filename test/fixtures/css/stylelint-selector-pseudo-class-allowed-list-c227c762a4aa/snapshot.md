@@ -19,5 +19,13 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:nth-child(5) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:nth-child(5) {}
 ```

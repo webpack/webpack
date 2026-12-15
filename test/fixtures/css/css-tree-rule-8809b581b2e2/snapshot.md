@@ -19,10 +19,12 @@ Stylesheet[0,86]
 ## prints {"mode":"beautify"}: code
 
 ```
-s {
-  p0: v0;
-  p1: v1;
+s/*test*/ {
+  /*test*/
+  p0/*test*/:/*test*/ v0 /*test*/; /*test*/
+  p1/*test*/:/*test*/ v1 /*test*/;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

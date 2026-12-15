@@ -23,8 +23,9 @@ Stylesheet[0,33]
 
 ```
 a {
-  x: oklab(40.101% .1147% .0453%);
+  x: oklab(40.101% 0.1147% 0.0453%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

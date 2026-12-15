@@ -22,10 +22,17 @@ Stylesheet[0,36]
 
 ```
 @import url(test) supports(  2px  );
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(test) supports(2px);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(test) supports(  2px  );
 ```

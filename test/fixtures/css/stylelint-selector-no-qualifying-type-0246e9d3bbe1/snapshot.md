@@ -18,7 +18,9 @@ Stylesheet[0,11]
 ## prints {"mode":"beautify"}: code
 
 ```
-ul.list {}
+ul.list {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

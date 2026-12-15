@@ -26,6 +26,7 @@ Stylesheet[0,77]
 a {
   margin-top: calc(var(--some-variable) + var(--some-other-variable));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

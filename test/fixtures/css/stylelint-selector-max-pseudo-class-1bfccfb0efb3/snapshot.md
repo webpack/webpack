@@ -24,5 +24,13 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
+input[type="file"]:first-of-type:focus {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 input[type=file]:first-of-type:focus {}
 ```

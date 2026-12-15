@@ -22,7 +22,9 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports not (/*1*/flex :/*3*/1/*4*/) {}
+@supports not /*0*/(/*1*/ flex: /*3*/ 1 /*4*/)/*5*/ {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

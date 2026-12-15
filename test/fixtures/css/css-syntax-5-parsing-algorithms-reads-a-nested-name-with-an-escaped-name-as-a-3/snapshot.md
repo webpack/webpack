@@ -30,6 +30,7 @@ a {
   }
   c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

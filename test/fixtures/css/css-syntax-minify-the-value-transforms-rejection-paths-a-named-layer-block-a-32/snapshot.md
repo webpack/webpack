@@ -25,7 +25,7 @@ elude[1]: Ident[59039,59040] value="y"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 127117, sha256 05cfd72115c37c12
+length 127118, sha256 6f5f005f48567228
 @media all {
   @layer a {
     .x {
@@ -46,7 +46,7 @@ length 127117, sha256 05cfd72115c37c12
       top: 4px;
 
 …
-96 {
+6 {
       top: 3397px;
     }
     .f3397 {
@@ -65,6 +65,7 @@ length 127117, sha256 05cfd72115c37c12
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

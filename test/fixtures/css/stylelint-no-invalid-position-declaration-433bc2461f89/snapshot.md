@@ -18,6 +18,7 @@ Stylesheet[0,54]
 
 ```
 @import url("foo.css");
+
 ```
 
 ## prints {"mode":"minify"}: code

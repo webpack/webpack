@@ -25,11 +25,12 @@ Stylesheet[0,51]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(a:nth-child(2n+1)) {
+@supports selector(a:nth-child(2n + 1)) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,9 +21,11 @@ Stylesheet[0,69]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "utf-8";a {
+@charset "utf-8";
+a {
   background: url("data:image/svg+xml,<svg>é</svg>");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

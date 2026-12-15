@@ -26,6 +26,7 @@ Stylesheet[0,39]
 a::before {
   content: attr(data-foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

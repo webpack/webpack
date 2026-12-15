@@ -61,23 +61,24 @@ Stylesheet[0,151]
 
 ```
 @media screen {
-  .c0>d0:hover {
+  .c0 > d0:hover {
     color: red;
     margin: 1px;
   }
-  .c1>d1:hover {
+  .c1 > d1:hover {
     color: red;
     margin: 2px;
   }
-  .c2>d2:hover {
+  .c2 > d2:hover {
     color: red;
     margin: 3px;
   }
-  .c3>d3:hover {
+  .c3 > d3:hover {
     color: red;
     margin: 4px;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

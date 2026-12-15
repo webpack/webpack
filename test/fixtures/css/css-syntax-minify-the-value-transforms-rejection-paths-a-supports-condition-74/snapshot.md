@@ -31,11 +31,12 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(:IS(.a > .b)) {
+@supports selector(:is(.a > .b)) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -34,8 +34,9 @@ Stylesheet[0,51]
 
 ```
 a {
-  p: test(10px , 'test' test(x) , 89%);
+  p: test(10px, "test" test(x), 89%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

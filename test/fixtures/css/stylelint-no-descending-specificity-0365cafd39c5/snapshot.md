@@ -28,9 +28,11 @@ Stylesheet[0,53]
 ```
 p::-moz-focus-inner {
   color: red;
-}p {
+}
+p {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

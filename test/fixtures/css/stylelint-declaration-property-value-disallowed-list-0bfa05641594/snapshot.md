@@ -21,6 +21,7 @@ Stylesheet[0,45]
 a {
   animation-timing-function: ease-in-out;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

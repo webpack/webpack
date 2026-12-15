@@ -40,6 +40,7 @@ warning[44,45]:unexpected-right-curly-bracket
     !x/* c */;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

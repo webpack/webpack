@@ -26,5 +26,13 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media screen and (min-resolution > 2dpi) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media screen and (min-resolution >  2dpi) {}
 ```

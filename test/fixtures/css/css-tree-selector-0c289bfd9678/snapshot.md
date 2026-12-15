@@ -27,9 +27,10 @@ Stylesheet[0,35]
 ## prints {"mode":"beautify"}: code
 
 ```
-:-moz-any(.a , .b) {
+:-moz-any(  .a  ,  .b  ) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

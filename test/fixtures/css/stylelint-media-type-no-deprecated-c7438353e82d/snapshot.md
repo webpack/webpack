@@ -17,5 +17,13 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media braille {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media braille {}
 ```

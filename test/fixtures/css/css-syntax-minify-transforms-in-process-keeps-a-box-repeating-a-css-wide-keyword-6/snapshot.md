@@ -20,8 +20,9 @@ Stylesheet[0,25]
 
 ```
 a {
-  margin: INHERIT INHERIT;
+  margin: inherit inherit;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

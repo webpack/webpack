@@ -19,8 +19,9 @@ Stylesheet[0,18]
 
 ```
 a {
-  color: #fFf;
+  color: #fff;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

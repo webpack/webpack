@@ -20,4 +20,17 @@ Stylesheet[0,29]
 
 ```
 @import url(test) layer(foo);
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import url(test) layer(foo);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(test) layer(foo);
 ```

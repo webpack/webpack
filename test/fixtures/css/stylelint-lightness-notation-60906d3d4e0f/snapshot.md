@@ -31,6 +31,7 @@ Stylesheet[0,51]
 a {
   color: lch(var(--lightness) 19.86 200 / 100%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

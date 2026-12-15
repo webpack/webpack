@@ -28,10 +28,12 @@ Stylesheet[0,53]
 a {
   margin: 0;
   margin-top: #f00;
-}b {
+}
+b {
   margin: 0;
   margin-top: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

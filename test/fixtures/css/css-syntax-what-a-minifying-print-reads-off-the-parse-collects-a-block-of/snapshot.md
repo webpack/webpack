@@ -24,7 +24,7 @@ Stylesheet[0,198003]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 246005, sha256 c3f4a0f0dc9ff00c
+length 246006, sha256 f60f34b1f8f441d4
 a {
   margin-top: 1px;
   margin-right: 2px;
@@ -37,7 +37,7 @@ a {
   margin-top: 1px;
   margin-righ
 …
-n-bottom: 3px;
+-bottom: 3px;
   margin-left: 4px;
   margin-top: 1px;
   margin-right: 2px;
@@ -48,6 +48,7 @@ n-bottom: 3px;
   margin-bottom: 3px;
   margin-left: 4px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

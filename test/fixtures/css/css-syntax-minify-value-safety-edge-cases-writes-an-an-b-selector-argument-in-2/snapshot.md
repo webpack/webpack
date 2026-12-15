@@ -23,6 +23,7 @@ Stylesheet[0,22]
 a:nth-child(even) {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

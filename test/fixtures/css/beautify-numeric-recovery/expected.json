@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "respelling leading-zero",
+    "presets": [
+      "default"
+    ],
+    "contains": "-> 0.5s",
+    "why": "Pre-existing default-minifier gap: an unknown at-rule prelude preserves authored .5s rather than canonicalizing it to 0.5s."
+  }
+]

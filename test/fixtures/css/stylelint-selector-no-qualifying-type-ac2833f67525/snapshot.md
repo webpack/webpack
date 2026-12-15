@@ -22,8 +22,10 @@ Stylesheet[0,18]
 
 ```
 .class {
-  &#id {}
+  &#id {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

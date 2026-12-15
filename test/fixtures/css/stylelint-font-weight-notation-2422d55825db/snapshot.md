@@ -19,8 +19,9 @@ Stylesheet[0,27]
 
 ```
 a {
-  font-weight: INHERIT;
+  font-weight: inherit;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

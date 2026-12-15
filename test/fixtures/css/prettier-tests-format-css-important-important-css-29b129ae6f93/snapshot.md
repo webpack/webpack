@@ -35,17 +35,20 @@ Stylesheet[0,232]
 ```
 div {
   max-height: none !important;
-}a {
-  --x11:  !important;
-  --x12:  !important;
-  --x13:  !important;
-  --x21: ;
+}
+
+a {
+  --x11:!important;
+  --x12: !important;
+  --x13:          !important;
+  --x21:;
   --x22: ;
-  --x23: ;
+  --x23:          ;
   --x31: x !important;
   --x32: x !important;
   --x33: x !important;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

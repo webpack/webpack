@@ -20,5 +20,13 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:first:focus {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:first:focus {}
 ```

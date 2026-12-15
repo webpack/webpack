@@ -29,8 +29,10 @@ warning[7,8]:newline-in-string
 ```
 .x {
   a:"q
- {}
+ {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

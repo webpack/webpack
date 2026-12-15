@@ -19,8 +19,9 @@ Stylesheet[0,52]
 
 ```
 a {
-  text-decoration-line: blink;
+  text-decoration-line: /* foo */ blink /* bar */;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

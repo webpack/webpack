@@ -1,0 +1,11 @@
+@future;
+@future {}
+@future alpha,beta;
+@future alpha,beta { color:red; }
+@future first-parameter-with-a-long-name,second-parameter-with-a-long-name,third-parameter-with-a-long-name;
+@future first-parameter-with-a-long-name,second-parameter-with-a-long-name { color:red; .item { margin:0; } --raw:'keep'; }
+@future mode:dark,option(count:2);
+@future .item:hover,.other:focus;
+@future [one,two],(three,four);
+@future ,alpha,,beta,;
+@future alpha,beta { @next one,two; color:blue; @next three,four { padding:0; } }

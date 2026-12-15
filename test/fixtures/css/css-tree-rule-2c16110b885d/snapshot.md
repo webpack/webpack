@@ -21,10 +21,12 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-s0,s1 {
+s0,
+s1 {
   p0: v0;
   p1: v1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

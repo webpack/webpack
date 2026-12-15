@@ -26,7 +26,7 @@ Stylesheet[0,420668]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 828875, sha256 bccb0c76bf55add0
+length 858874, sha256 aa8d8c8a90460090
 @layer x {
   .f0 {
     margin: 0;
@@ -51,7 +51,7 @@ length 828875, sha256 bccb0c76bf55add0
   }
 
 …
- {
+{
       margin: 0;
     }
     .f5997 {
@@ -71,6 +71,7 @@ length 828875, sha256 bccb0c76bf55add0
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

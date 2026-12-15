@@ -20,9 +20,11 @@ Stylesheet[0,36]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "UTF-8";a {
+@charset "UTF-8";
+a {
   content: "\1F600";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

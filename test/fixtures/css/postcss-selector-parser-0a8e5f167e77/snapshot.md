@@ -20,9 +20,10 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-[href=test] {
+[href/* wow */=/* wow */test] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

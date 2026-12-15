@@ -27,8 +27,9 @@ Stylesheet[0,46]
 
 ```
 a {
-  color: \63olor-mix(in srgb,#ff0000 50%,blue);
+  color: \63olor-mix(in srgb, #ff0000 50%, blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

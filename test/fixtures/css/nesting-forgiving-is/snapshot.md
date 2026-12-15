@@ -34,11 +34,13 @@ Stylesheet[0,52]
 ## prints {"mode":"beautify"}: code
 
 ```
-.parent,:is(.other,:bad) {
+.parent,
+:is(.other, :bad) {
   .target {
-    color: rgb(1,2,3);
+    color: rgb(1, 2, 3);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

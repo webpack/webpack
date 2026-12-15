@@ -26,7 +26,7 @@ Stylesheet[0,59057]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 106687, sha256 6e2d296725f41dd6
+length 106688, sha256 12a4454db33ff83a
 @media all {
   ::-webkit-input-placeholder {
     color: red;
@@ -48,7 +48,6 @@ length 106687, sha256 6e2d296725f41dd6
   }
   .f5
 …
-
   .f3395 {
     top: 3396px;
   }
@@ -68,6 +67,7 @@ length 106687, sha256 6e2d296725f41dd6
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

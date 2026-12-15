@@ -22,6 +22,7 @@ Stylesheet[0,31]
 @mixin --foo() {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

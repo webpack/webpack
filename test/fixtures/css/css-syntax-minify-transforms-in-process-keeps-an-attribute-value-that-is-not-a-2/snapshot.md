@@ -24,6 +24,7 @@ Stylesheet[0,15]
 a[href=""] {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

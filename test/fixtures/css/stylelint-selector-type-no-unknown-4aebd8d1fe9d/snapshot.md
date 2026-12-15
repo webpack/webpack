@@ -19,5 +19,13 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:nth-of-type(n) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:nth-of-type(n) {}
 ```

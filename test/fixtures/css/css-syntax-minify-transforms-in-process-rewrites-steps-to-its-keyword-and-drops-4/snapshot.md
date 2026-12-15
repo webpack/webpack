@@ -21,8 +21,9 @@ Stylesheet[0,42]
 
 ```
 a {
-  transition-timing-function: steps(3,end);
+  transition-timing-function: steps(3, end);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

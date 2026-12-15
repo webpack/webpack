@@ -27,13 +27,17 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-b,c {
+b,
+c {
   color: blue;
-}b {
-  color: red;
-}c {
+}
+b {
   color: red;
 }
+c {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

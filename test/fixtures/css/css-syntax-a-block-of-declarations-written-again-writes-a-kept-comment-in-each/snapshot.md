@@ -24,10 +24,12 @@ Stylesheet[0,45]
 
 ```
 .a {
-  color: red;
-}/*!kept*/.b {
-  color: red;
-}/*!kept*/
+  color: red /*!kept*/;
+}
+.b {
+  color: red /*!kept*/;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

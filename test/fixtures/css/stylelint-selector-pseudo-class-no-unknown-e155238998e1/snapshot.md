@@ -22,7 +22,9 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
-input:not([type='submit']) {}
+input:not([type="submit"]) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

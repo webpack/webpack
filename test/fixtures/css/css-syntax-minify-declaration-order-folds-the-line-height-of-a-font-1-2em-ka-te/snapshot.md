@@ -28,9 +28,12 @@ Stylesheet[0,56]
 
 ```
 a {
-  font: 1.2em KaTeX_Main,Times New Roman;
+  font:
+    1.2em KaTeX_Main,
+    Times New Roman;
   line-height: 1.2;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

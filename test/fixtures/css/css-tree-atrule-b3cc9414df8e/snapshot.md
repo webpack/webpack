@@ -29,11 +29,18 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import 'test' all, screen and (min-width: 600px);
+@import "test" all, screen and (min-width: 600px);
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import "test" all,screen and (width>=600px);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import 'test' all, screen and (min-width: 600px);
 ```

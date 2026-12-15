@@ -18,8 +18,9 @@ Stylesheet[0,27]
 
 ```
 a {
-  -WEBKIT-USER-SELECT: NONE;
+  -webkit-user-select: none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

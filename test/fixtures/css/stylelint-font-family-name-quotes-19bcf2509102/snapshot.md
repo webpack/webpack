@@ -39,8 +39,15 @@ Stylesheet[0,101]
 
 ```
 a {
-  font-family: -apple-system, Hawaii 5-0, 'BlinkMacSystemFont', Segoe UI, 'Roboto', 'sans-serif';
+  font-family:
+    -apple-system,
+    Hawaii 5-0,
+    "BlinkMacSystemFont",
+    Segoe UI,
+    "Roboto",
+    "sans-serif";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

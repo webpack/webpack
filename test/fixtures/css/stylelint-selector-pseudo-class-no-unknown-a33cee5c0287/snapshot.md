@@ -32,7 +32,10 @@ Stylesheet[15,97]
 ## prints {"mode":"beautify"}: code
 
 ```
-@page :unknown, @page :unknown, @page :unknown {}
+/* a comment */
+@page :unknown, /* a comment */ @page :unknown, /* a comment */ @page :unknown {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

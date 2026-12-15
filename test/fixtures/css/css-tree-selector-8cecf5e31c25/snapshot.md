@@ -21,9 +21,10 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-:host(foo,bar) {
+:host(foo, bar) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

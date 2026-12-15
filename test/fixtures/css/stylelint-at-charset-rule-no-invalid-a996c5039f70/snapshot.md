@@ -16,4 +16,11 @@ Stylesheet[0,16]
 
 ```
 @charset"utf-8";
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset"utf-8";
 ```

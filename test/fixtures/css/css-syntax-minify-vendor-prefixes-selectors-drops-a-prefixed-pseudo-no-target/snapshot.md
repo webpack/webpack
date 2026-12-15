@@ -27,9 +27,11 @@ Stylesheet[0,62]
 ```
 ::placeholder {
   color: red;
-}::-webkit-input-placeholder {
+}
+::-webkit-input-placeholder {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

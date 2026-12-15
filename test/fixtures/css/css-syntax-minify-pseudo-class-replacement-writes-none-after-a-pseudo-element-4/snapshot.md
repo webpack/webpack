@@ -26,9 +26,11 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::before:hover,b:hover {
+a::before:hover,
+b:hover {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

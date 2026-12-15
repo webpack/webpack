@@ -43,13 +43,17 @@ Stylesheet[0,105]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a::-moz-placeholder,.b::-moz-placeholder {
+.a::-moz-placeholder,
+.b::-moz-placeholder {
   opacity: 1;
-}.a::placeholder {
+}
+.a::placeholder {
   color: red;
-}.b::placeholder {
+}
+.b::placeholder {
   color: #00f;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,5 +22,13 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
+#foo [lang^="en"] {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 #foo [lang^=en] {}
 ```

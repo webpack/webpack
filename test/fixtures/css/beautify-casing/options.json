@@ -1,0 +1,5 @@
+[
+  { "mode": "beautify", "source": "input.css" },
+  { "mode": "beautify", "transforms": { "foldCase": false }, "source": "input.css" },
+  { "mode": "minify", "source": "input.css" }
+]

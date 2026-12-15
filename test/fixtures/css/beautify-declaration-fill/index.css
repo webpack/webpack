@@ -1,0 +1,14 @@
+.example {
+  background: transparent url(/long/path/to/dummy-image.svg) 1000px center no-repeat;
+  background: transparent url(/long/path/to/dummy-image.svg) 1000px center no-repeat !important;
+  content: "quoted text with spaces" "another quoted text" "last quoted text";
+  border: calc(100px + 20px) solid red;
+  font-family: \61 b \63 d \65 f \67 h \69 j \6b l;
+  font-family: Family Family Family Family Family Family \61 !important;
+  --opaque: transparent url(/long/path/to/dummy-image.svg) 1000px center no-repeat;
+}
+@media print {
+  .nested {
+    background: transparent url(/long/path/to/dummy-image.svg) 1000px center no-repeat;
+  }
+}

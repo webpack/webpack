@@ -20,6 +20,7 @@ Stylesheet[0,21]
 a {
   font-smooth: always;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

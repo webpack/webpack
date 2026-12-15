@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Delim -\"],[\"SimpleBlock (\",[\"Number -1\"]]",
+    "why": "Beautify operator layout inserts gaps beside parenthesized operands, separates signed numbers after functions into operator/number tokens, and joins unary + arguments after commas; the conservative digest records these changes."
+  }
+]

@@ -18,9 +18,12 @@ Stylesheet[0,120]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* stylelint-disable block-no-empty */
 a {
   top: 0.123px;
 }
+/* stylelint-enable block-no-empty */
+
 ```
 
 ## prints {"mode":"minify"}: code

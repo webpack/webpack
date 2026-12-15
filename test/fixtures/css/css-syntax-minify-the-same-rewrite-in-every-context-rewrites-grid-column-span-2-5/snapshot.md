@@ -26,11 +26,12 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
     grid-column: 1/3;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

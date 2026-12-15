@@ -37,6 +37,7 @@ a {
   color: #a26757;
   color: rgb(from lch(50 30 40) r g b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

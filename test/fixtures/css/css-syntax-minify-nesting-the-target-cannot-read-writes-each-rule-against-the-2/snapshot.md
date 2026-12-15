@@ -33,11 +33,13 @@ x {
   & a {
     color: red;
   }
-}y {
+}
+y {
   & b {
     color: blue;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

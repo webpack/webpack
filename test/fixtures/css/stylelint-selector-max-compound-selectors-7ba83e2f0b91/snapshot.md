@@ -31,9 +31,10 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-a.class#id[type = "value"]::before {
+a.class#id[type="value"]::before {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

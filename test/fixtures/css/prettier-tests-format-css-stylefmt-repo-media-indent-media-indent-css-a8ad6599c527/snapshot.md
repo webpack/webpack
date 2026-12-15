@@ -26,10 +26,11 @@ Stylesheet[0,87]
 
 ```
 .foo {
-  @media (max-width:1000px) {
+  @media (max-width: 1000px) {
     display: none;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,8 +21,10 @@ Stylesheet[0,23]
 
 ```
 @--bar-baz qux {
-  & {}
+  & {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

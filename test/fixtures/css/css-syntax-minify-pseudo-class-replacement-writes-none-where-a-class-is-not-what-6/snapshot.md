@@ -24,6 +24,7 @@ Stylesheet[0,24]
 a:not(:focus) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,7 +30,9 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not(.foo ,:hover):not(a,div) {}
+:not(.foo, :hover):not(a, div) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -32,9 +32,13 @@ Stylesheet[0,82]
 ```
 :root {
   --foo-color: #f00;
-}a {
-  color: var(--boo-color), var(--boo-sub-color));
 }
+a {
+  color:
+    var(--boo-color),
+    var(--boo-sub-color));
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

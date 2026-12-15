@@ -22,6 +22,7 @@ Stylesheet[0,35]
 @example custom-ident {
   baz: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

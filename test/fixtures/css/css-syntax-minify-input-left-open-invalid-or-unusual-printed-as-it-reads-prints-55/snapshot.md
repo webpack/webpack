@@ -31,11 +31,14 @@ warning[16,17]:unexpected-right-curly-bracket
 ```
 a {
   b: c;
-}a {
+}
+a {
   widt.5px;
-}a {
+}
+a {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

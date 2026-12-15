@@ -22,9 +22,12 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-:lang(var(--test)) {} {
+:lang(var(--test)) {
+}
+ {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

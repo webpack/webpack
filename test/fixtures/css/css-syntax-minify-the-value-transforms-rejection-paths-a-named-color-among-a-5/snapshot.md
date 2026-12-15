@@ -23,8 +23,9 @@ Stylesheet[0,54]
 
 ```
 a {
-  background: -webkit-linear-gradient(top,black,white);
+  background: -webkit-linear-gradient(top, black, white);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

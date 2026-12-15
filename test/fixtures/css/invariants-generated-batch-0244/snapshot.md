@@ -41,12 +41,14 @@ Stylesheet[0,102]
 ```
 :root {
   --v-244: 50;
-}.x244 {
+}
+.x244 {
   margin: 10px;
   padding: calc(7px * 2);
   border-radius: 1px;
   color: rgb(244 222 178);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

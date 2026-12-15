@@ -22,11 +22,12 @@ Stylesheet[0,82]
 
 ```
 :root {
-  --empty: ;
+  --empty:;
   --one-space: ;
-  --two-space: ;
-  --many-space: ;
+  --two-space:  ;
+  --many-space:       ;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,6 +20,7 @@ Stylesheet[0,15]
 \7f  {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,7 +20,9 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[target="_blank"] {}
+a[target="_blank"] {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

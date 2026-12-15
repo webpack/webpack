@@ -21,8 +21,9 @@ Stylesheet[0,36]
 
 ```
 a {
-  transition: height.35s ease-in-out;
+  transition: height 0.35s ease-in-out;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

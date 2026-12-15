@@ -23,8 +23,9 @@ Stylesheet[0,35]
 
 ```
 a {
-  something: #000,#fff,#12345aa;
+  something: #000, #fff, #12345aa;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

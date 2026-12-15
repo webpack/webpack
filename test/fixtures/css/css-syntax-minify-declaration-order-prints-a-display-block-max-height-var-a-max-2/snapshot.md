@@ -28,6 +28,7 @@ a {
   max-size: var(--b);
   display: block;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

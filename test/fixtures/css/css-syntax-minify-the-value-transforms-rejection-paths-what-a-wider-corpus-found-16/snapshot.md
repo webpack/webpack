@@ -57,23 +57,27 @@ Stylesheet[0,118]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (x:y) {
+@supports (x: y) {
   .a {
     left: 1px;
   }
-}@supports (x:y) {
+}
+@supports (x: y) {
   .a {
     right: 1px;
   }
-}@supports (x:y) {
+}
+@supports (x: y) {
   .b {
     left: 1px;
   }
-}@supports (x:y) {
+}
+@supports (x: y) {
   .b {
     right: 1px;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

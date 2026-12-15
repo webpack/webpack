@@ -43,14 +43,21 @@ Stylesheet[126,253]
 ## prints {"mode":"beautify"}: code
 
 ```
-.t03-a, .t03-b {
+/* A pair over two blocks with a third rule overriding one of them: joining the
+   pair moves what the third stands beside. */
+.t03-a,
+.t03-b {
   position: absolute;
   display: block;
-}.t03-a, .t03-b {
+}
+.t03-a,
+.t03-b {
   transform: scale(0.6);
-}.t03-b {
+}
+.t03-b {
   transform: scale(1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -38,11 +38,12 @@ Stylesheet[0,56]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports ((a:b) and (c:d)) or (mask-image:none) {
+@supports ((a: b) and (c: d)) or (mask-image: none) {
   a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

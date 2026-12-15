@@ -30,6 +30,7 @@ Stylesheet[0,48]
 .a:is([href="),::-ms-x"])::-ms-expand {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

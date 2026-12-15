@@ -22,8 +22,9 @@ Stylesheet[0,27]
 
 ```
 a {
-  x: calc(sin(45deg)*100px);
+  x: calc(sin(45deg) * 100px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

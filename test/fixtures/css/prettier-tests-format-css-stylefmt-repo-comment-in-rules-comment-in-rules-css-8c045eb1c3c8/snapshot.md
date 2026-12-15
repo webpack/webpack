@@ -32,12 +32,19 @@ Stylesheet[0,139]
 ```
 .class {
   display: inline-block;
+  /* comment */
   float: left;
-}#id {
+}
+
+#id {
   font-size: 12px;
+
+  /* colors */
+
   color: pink;
   background: #fff;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

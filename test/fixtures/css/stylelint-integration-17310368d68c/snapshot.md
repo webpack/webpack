@@ -19,7 +19,11 @@ Stylesheet[77,85]
 ## prints {"mode":"beautify"}: code
 
 ```
-a, a {}
+/* stylelint-disable-line declaration-no-important, no-duplicate-selectors */
+a,
+a {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

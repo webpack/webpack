@@ -18,5 +18,13 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
+my-namespace|tag {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 my-namespace|tag {}
 ```

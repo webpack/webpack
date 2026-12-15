@@ -25,12 +25,13 @@ Stylesheet[0,181843]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 324677, sha256 405f73ff5d382f3e
+length 324680, sha256 281624fb825874e5
 @layer a {
   .x {
     color: red;
   }
-}@layer a.b {
+}
+@layer a.b {
   .f0 {
     top: 1px;
   }
@@ -47,10 +48,9 @@ length 324677, sha256 405f73ff5d382f3e
     top: 5px;
   }
   .f5 {
-    top: 6
+    top: 
 …
-
-    top: 10196px;
+   top: 10196px;
   }
   .f10196 {
     top: 10197px;
@@ -64,11 +64,13 @@ length 324677, sha256 405f73ff5d382f3e
   .f10199 {
     top: 10200px;
   }
-}@layer a {
+}
+@layer a {
   .y {
     color: #00f;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

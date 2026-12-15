@@ -39,6 +39,7 @@ a {
   font-variant-east-asian: foo6;
   font-variant-emoji: foo7;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

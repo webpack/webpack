@@ -23,6 +23,7 @@ a {
   width: 1px;
   width: "var(";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

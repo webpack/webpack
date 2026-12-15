@@ -25,6 +25,7 @@ a {
     padding: auto;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

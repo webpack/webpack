@@ -36,9 +36,10 @@ Stylesheet[0,69]
 @container card (width>=400px) {
   .a {
     width: 10px;
-    width: calc(var(--w)*2);
+    width: calc(var(--w) * 2);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

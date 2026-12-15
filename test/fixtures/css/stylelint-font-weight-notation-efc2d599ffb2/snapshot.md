@@ -29,8 +29,9 @@ Stylesheet[0,49]
 
 ```
 a {
-  fOnT: italic small-caps 400 16px/3 cursive;
+  font: italic small-caps 400 16px/3 cursive;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

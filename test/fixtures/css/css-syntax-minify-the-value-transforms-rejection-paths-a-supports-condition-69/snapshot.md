@@ -28,11 +28,18 @@ Stylesheet[0,49]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url(a.css) supports(selector( .a > .b ));
+@import url(a.css) supports(selector(.a > .b));
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(a.css) supports(selector(.a>.b));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(a.css) supports(selector( .a > .b ));
 ```

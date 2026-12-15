@@ -23,8 +23,9 @@ Stylesheet[0,48]
 
 ```
 a {
-  will-change: margin-left, width;
+  will-change: margin-left, /* foo */ width;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,6 +21,7 @@ Stylesheet[0,30]
 a {
   my-other-property: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

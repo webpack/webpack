@@ -22,5 +22,13 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
+foo bar baz quux {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 foo bar baz quux {}
 ```

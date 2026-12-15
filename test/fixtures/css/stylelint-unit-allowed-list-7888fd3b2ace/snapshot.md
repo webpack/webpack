@@ -24,6 +24,7 @@ Stylesheet[0,27]
 a::before {
   content: "10%";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

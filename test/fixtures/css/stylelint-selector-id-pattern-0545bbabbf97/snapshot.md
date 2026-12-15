@@ -30,7 +30,14 @@ Stylesheet[15,73]
 ## prints {"mode":"beautify"}: code
 
 ```
-a #foo, a #bar, a #foo {}
+/* a comment */
+a #foo, /* a comment */
+a #bar,
+/* a comment */
+  a
+  #foo {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

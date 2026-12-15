@@ -43,8 +43,9 @@ Stylesheet[0,74]
 
 ```
 a {
-  color: color-mix(in oklch, oklch(70% .3 30) 30%, oklch(50% .2 250 / .5));
+  color: color-mix(in oklch, oklch(70% 0.3 30) 30%, oklch(50% 0.2 250 / 0.5));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

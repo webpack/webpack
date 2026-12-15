@@ -23,6 +23,7 @@ error[4,4]:eof-in-comment error[4,4]:eof-in-qualified-rule
  {
   y/**/;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

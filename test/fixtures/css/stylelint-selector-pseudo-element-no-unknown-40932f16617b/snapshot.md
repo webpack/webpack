@@ -19,5 +19,13 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
+::picker(select) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 ::picker(select) {}
 ```

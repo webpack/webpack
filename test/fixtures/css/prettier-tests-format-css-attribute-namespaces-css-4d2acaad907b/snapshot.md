@@ -41,7 +41,16 @@ Stylesheet[0,88]
 ## prints {"mode":"beautify"}: code
 
 ```
-@namespace foo "http://www.example.com";[foo|att=val] {}[*|att] {}[|att] {}[att] {}
+@namespace foo "http://www.example.com";
+[foo|att="val"] {
+}
+[*|att] {
+}
+[|att] {
+}
+[att] {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

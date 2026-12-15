@@ -25,5 +25,13 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:nth-child(3n + - 6) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:nth-child(3n + - 6) {}
 ```

@@ -18,5 +18,13 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:-moz-first-node {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:-moz-first-node {}
 ```

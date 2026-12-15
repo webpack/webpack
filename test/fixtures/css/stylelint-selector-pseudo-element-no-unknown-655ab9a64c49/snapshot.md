@@ -19,7 +19,9 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::MY-other-pseudo {}
+a::my-other-pseudo {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

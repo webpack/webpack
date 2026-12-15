@@ -19,8 +19,9 @@ Stylesheet[0,32]
 
 ```
 a {
-  zOom: reset;
+  zoom: /*qux*/ reset /*baz*/;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

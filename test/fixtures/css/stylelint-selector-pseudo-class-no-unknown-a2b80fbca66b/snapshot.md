@@ -18,11 +18,19 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-@page :recto {}
+@page :recto {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @page :recto{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page :recto {}
 ```

@@ -24,7 +24,13 @@ Stylesheet[49,169]
 ## prints {"mode":"beautify"}: code
 
 ```
-#foo, #bar, #baz {}
+/* stylelint-disable-next-line selector-max-id */
+#foo, /* stylelint-disable-next-line selector-max-id */
+#bar,
+/* stylelint-disable-next-line selector-max-id */
+#baz {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

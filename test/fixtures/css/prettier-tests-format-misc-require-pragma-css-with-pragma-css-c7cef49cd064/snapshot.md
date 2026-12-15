@@ -19,9 +19,12 @@ Stylesheet[16,50]
 ## prints {"mode":"beautify"}: code
 
 ```
+/** @prettier */
+
 .class {
   display: none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

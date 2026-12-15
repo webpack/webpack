@@ -18,9 +18,12 @@ Stylesheet[0,90]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* stylelint-disable */
 a {
   top: 0.123px;
 }
+/* stylelint-enable */
+
 ```
 
 ## prints {"mode":"minify"}: code

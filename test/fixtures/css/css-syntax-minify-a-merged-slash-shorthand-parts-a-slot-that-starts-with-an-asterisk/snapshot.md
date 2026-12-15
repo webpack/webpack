@@ -46,17 +46,21 @@ Stylesheet[0,198]
 .a {
   grid-row-start: 1;
   grid-row-end: *;
-}.b {
+}
+.b {
   grid-template-rows: 1px;
   grid-template-columns: *;
   grid-template-areas: none;
-}.c {
+}
+.c {
   grid-template-rows: 1px;
   grid-template-columns: *;
   grid-template-areas: "a";
-}.d {
+}
+.d {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

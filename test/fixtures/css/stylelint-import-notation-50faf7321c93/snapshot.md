@@ -19,4 +19,17 @@ Stylesheet[0,27]
 
 ```
 @import url(foo.css) print;
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import url(foo.css) print;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(foo.css) print;
 ```

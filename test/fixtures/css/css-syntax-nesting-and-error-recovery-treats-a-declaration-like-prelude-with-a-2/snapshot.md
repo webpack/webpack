@@ -28,6 +28,7 @@ a {
     c: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

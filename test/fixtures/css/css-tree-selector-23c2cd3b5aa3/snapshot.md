@@ -22,6 +22,7 @@ Stylesheet[0,26]
 :nth-child(odd) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

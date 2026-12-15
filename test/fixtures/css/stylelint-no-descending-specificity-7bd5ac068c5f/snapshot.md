@@ -23,6 +23,7 @@ Stylesheet[0,26]
 .selector, {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

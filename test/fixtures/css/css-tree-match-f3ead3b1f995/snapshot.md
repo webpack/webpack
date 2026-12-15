@@ -21,6 +21,7 @@ Stylesheet[0,14]
 a {
   p: asin(0.5);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

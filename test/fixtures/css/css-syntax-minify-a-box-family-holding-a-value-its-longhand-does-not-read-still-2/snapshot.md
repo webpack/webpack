@@ -18,8 +18,9 @@ Stylesheet[0,16]
 
 ```
 a {
-  inset: INITIAL;
+  inset: initial;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

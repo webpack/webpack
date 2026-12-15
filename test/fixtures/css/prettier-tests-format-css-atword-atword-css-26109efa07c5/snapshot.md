@@ -24,9 +24,10 @@ Stylesheet[0,38]
 
 ```
 .test {
-  @color: red;
+  @color : red;
   color: @color;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,9 +27,10 @@ Stylesheet[0,57]
 ## prints {"mode":"beautify"}: code
 
 ```
-[type=file]::file-selector-button:is([aria-current]) {
+[type="file"]::file-selector-button:is([aria-current]) {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

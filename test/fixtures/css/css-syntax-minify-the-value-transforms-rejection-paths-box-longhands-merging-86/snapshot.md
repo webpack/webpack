@@ -23,9 +23,11 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a,input::-ms-expand {
+.a,
+input::-ms-expand {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

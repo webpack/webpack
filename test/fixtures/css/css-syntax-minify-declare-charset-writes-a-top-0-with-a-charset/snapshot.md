@@ -17,9 +17,11 @@ Stylesheet[8,16]
 ## prints {"mode":"beautify"}: code
 
 ```
-/*! 中 */a {
+/*! 中 */
+a {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

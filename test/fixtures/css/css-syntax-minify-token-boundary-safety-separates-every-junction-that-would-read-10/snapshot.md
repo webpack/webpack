@@ -19,8 +19,9 @@ Stylesheet[0,13]
 
 ```
 a {
-  b: \40  x;
+  b: \40/**/x;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

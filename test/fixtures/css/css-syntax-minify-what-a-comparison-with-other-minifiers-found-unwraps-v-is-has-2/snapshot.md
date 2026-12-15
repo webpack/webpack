@@ -25,9 +25,10 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-.v:has(.a)~.s {
+.v:has(.a) ~ .s {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

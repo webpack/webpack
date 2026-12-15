@@ -32,7 +32,15 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-input, div {}; textarea, section {}; textarea {}
+input,
+div {
+}
+; textarea,
+section {
+}
+; textarea {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

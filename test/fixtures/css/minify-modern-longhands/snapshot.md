@@ -1251,495 +1251,743 @@ Stylesheet[131,8265]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* Every property name the tables hold that no other stylesheet in the
+   corpus spells — a table entry with no page behind it.  */
 .m0 {
   -moz-binding: initial;
-}.m1 {
+}
+.m1 {
   -moz-border-bottom-colors: red;
-}.m2 {
+}
+.m2 {
   -moz-border-left-colors: red;
-}.m3 {
+}
+.m3 {
   -moz-border-right-colors: red;
-}.m4 {
+}
+.m4 {
   -moz-border-top-colors: red;
-}.m5 {
+}
+.m5 {
   -moz-context-properties: initial;
-}.m6 {
+}
+.m6 {
   -moz-float-edge: initial;
-}.m7 {
+}
+.m7 {
   -moz-force-broken-image-icon: initial;
-}.m8 {
+}
+.m8 {
   -moz-outline-radius: initial;
-}.m9 {
+}
+.m9 {
   -moz-stack-sizing: initial;
-}.m10 {
+}
+.m10 {
   -moz-text-blink: initial;
-}.m11 {
+}
+.m11 {
   -moz-user-focus: initial;
-}.m12 {
+}
+.m12 {
   -moz-user-input: initial;
-}.m13 {
+}
+.m13 {
   -moz-user-modify: initial;
-}.m14 {
+}
+.m14 {
   -moz-window-dragging: initial;
-}.m15 {
+}
+.m15 {
   -moz-window-shadow: initial;
-}.m16 {
+}
+.m16 {
   -ms-accelerator: initial;
-}.m17 {
+}
+.m17 {
   -ms-block-progression: initial;
-}.m18 {
+}
+.m18 {
   -ms-content-zoom-chaining: initial;
-}.m19 {
+}
+.m19 {
   -ms-content-zoom-limit: initial;
-}.m20 {
+}
+.m20 {
   -ms-content-zoom-snap: initial;
-}.m21 {
+}
+.m21 {
   -ms-content-zoom-snap-type: initial;
-}.m22 {
+}
+.m22 {
   -ms-content-zooming: initial;
-}.m23 {
+}
+.m23 {
   -ms-flow-from: initial;
-}.m24 {
+}
+.m24 {
   -ms-flow-into: initial;
-}.m25 {
+}
+.m25 {
   -ms-grid-rows: 2;
-}.m26 {
+}
+.m26 {
   -ms-hyphenate-limit-chars: 2;
-}.m27 {
+}
+.m27 {
   -ms-hyphenate-limit-lines: 2;
-}.m28 {
+}
+.m28 {
   -ms-ime-align: initial;
-}.m29 {
+}
+.m29 {
   -ms-scroll-limit: initial;
-}.m30 {
+}
+.m30 {
   -ms-scroll-limit-x-max: initial;
-}.m31 {
+}
+.m31 {
   -ms-scroll-limit-y-max: initial;
-}.m32 {
+}
+.m32 {
   -ms-scroll-rails: initial;
-}.m33 {
+}
+.m33 {
   -ms-scroll-snap-type: initial;
-}.m34 {
+}
+.m34 {
   -ms-scroll-snap-x: initial;
-}.m35 {
+}
+.m35 {
   -ms-scroll-snap-y: initial;
-}.m36 {
+}
+.m36 {
   -ms-scroll-translation: initial;
-}.m37 {
+}
+.m37 {
   -ms-scrollbar-3dlight-color: red;
-}.m38 {
+}
+.m38 {
   -ms-scrollbar-arrow-color: red;
-}.m39 {
+}
+.m39 {
   -ms-scrollbar-base-color: red;
-}.m40 {
+}
+.m40 {
   -ms-scrollbar-darkshadow-color: red;
-}.m41 {
+}
+.m41 {
   -ms-scrollbar-face-color: red;
-}.m42 {
+}
+.m42 {
   -ms-scrollbar-highlight-color: red;
-}.m43 {
+}
+.m43 {
   -ms-scrollbar-shadow-color: red;
-}.m44 {
+}
+.m44 {
   -ms-scrollbar-track-color: red;
-}.m45 {
+}
+.m45 {
   -ms-text-autospace: initial;
-}.m46 {
+}
+.m46 {
   -ms-touch-select: initial;
-}.m47 {
+}
+.m47 {
   -ms-wrap-flow: initial;
-}.m48 {
+}
+.m48 {
   -ms-wrap-through: initial;
-}.m49 {
+}
+.m49 {
   -webkit-border-after: red;
-}.m50 {
+}
+.m50 {
   -webkit-border-after-color: red;
-}.m51 {
+}
+.m51 {
   -webkit-border-after-style: initial;
-}.m52 {
+}
+.m52 {
   -webkit-border-before: red;
-}.m53 {
+}
+.m53 {
   -webkit-border-before-color: red;
-}.m54 {
+}
+.m54 {
   -webkit-border-before-style: initial;
-}.m55 {
+}
+.m55 {
   -webkit-border-end: red;
-}.m56 {
+}
+.m56 {
   -webkit-border-end-color: red;
-}.m57 {
+}
+.m57 {
   -webkit-border-end-style: initial;
-}.m58 {
+}
+.m58 {
   -webkit-border-start: red;
-}.m59 {
+}
+.m59 {
   -webkit-border-start-color: red;
-}.m60 {
+}
+.m60 {
   -webkit-border-start-style: initial;
-}.m61 {
+}
+.m61 {
   -webkit-line-clamp: 2;
-}.m62 {
+}
+.m62 {
   -webkit-mask-attachment: initial;
-}.m63 {
+}
+.m63 {
   -webkit-mask-clip: initial;
-}.m64 {
+}
+.m64 {
   -webkit-mask-composite: initial;
-}.m65 {
+}
+.m65 {
   -webkit-mask-origin: initial;
-}.m66 {
+}
+.m66 {
   -webkit-mask-repeat-x: initial;
-}.m67 {
+}
+.m67 {
   -webkit-mask-repeat-y: initial;
-}.m68 {
+}
+.m68 {
   -webkit-text-stroke-color: red;
-}.m69 {
+}
+.m69 {
   -webkit-user-modify: initial;
-}.m70 {
+}
+.m70 {
   align-tracks: initial;
-}.m71 {
+}
+.m71 {
   alignment-baseline: initial;
-}.m72 {
+}
+.m72 {
   animation-composition: initial;
-}.m73 {
+}
+.m73 {
   animation-range-end: initial;
-}.m74 {
+}
+.m74 {
   animation-range-start: initial;
-}.m75 {
-  animation-trigger: a,b;
-}.m76 {
+}
+.m75 {
+  animation-trigger: a, b;
+}
+.m76 {
   background-position-y: -5px;
-}.m77 {
+}
+.m77 {
   baseline-source: initial;
-}.m78 {
+}
+.m78 {
   border-block: red;
-}.m79 {
+}
+.m79 {
   border-block-color: red;
-}.m80 {
+}
+.m80 {
   border-block-start-color: red;
-}.m81 {
+}
+.m81 {
   border-inline: red;
-}.m82 {
+}
+.m82 {
   border-inline-color: red;
-}.m83 {
+}
+.m83 {
   border-shape: initial;
-}.m84 {
+}
+.m84 {
   box-align: initial;
-}.m85 {
+}
+.m85 {
   box-direction: initial;
-}.m86 {
+}
+.m86 {
   box-flex: initial;
-}.m87 {
+}
+.m87 {
   box-flex-group: 2;
-}.m88 {
+}
+.m88 {
   box-lines: initial;
-}.m89 {
+}
+.m89 {
   box-ordinal-group: 2;
-}.m90 {
+}
+.m90 {
   box-orient: initial;
-}.m91 {
+}
+.m91 {
   box-pack: initial;
-}.m92 {
+}
+.m92 {
   break-after: initial;
-}.m93 {
+}
+.m93 {
   break-before: initial;
-}.m94 {
+}
+.m94 {
   caret-animation: initial;
-}.m95 {
+}
+.m95 {
   caret-shape: initial;
-}.m96 {
+}
+.m96 {
   clip-rule: initial;
-}.m97 {
+}
+.m97 {
   color-interpolation-filters: initial;
-}.m98 {
+}
+.m98 {
   column-height: initial;
-}.m99 {
+}
+.m99 {
   column-wrap: initial;
-}.m100 {
+}
+.m100 {
   contain-intrinsic-block-size: initial;
-}.m101 {
+}
+.m101 {
   contain-intrinsic-height: initial;
-}.m102 {
+}
+.m102 {
   contain-intrinsic-inline-size: initial;
-}.m103 {
+}
+.m103 {
   contain-intrinsic-width: initial;
-}.m104 {
+}
+.m104 {
   corner-block-end-shape: initial;
-}.m105 {
+}
+.m105 {
   corner-block-start-shape: initial;
-}.m106 {
+}
+.m106 {
   corner-bottom-shape: initial;
-}.m107 {
+}
+.m107 {
   corner-end-end-shape: initial;
-}.m108 {
+}
+.m108 {
   corner-inline-end-shape: initial;
-}.m109 {
+}
+.m109 {
   corner-inline-start-shape: initial;
-}.m110 {
+}
+.m110 {
   corner-left-shape: initial;
-}.m111 {
+}
+.m111 {
   corner-right-shape: initial;
-}.m112 {
+}
+.m112 {
   corner-top-shape: initial;
-}.m113 {
+}
+.m113 {
   dominant-baseline: initial;
-}.m114 {
+}
+.m114 {
   dynamic-range-limit: initial;
-}.m115 {
+}
+.m115 {
   flex-line-count: 2;
-}.m116 {
+}
+.m116 {
   flood-color: red;
-}.m117 {
+}
+.m117 {
   font-kerning: initial;
-}.m118 {
+}
+.m118 {
   font-optical-sizing: initial;
-}.m119 {
+}
+.m119 {
   font-size-adjust: initial;
-}.m120 {
+}
+.m120 {
   font-smooth: initial;
-}.m121 {
+}
+.m121 {
   font-synthesis-position: initial;
-}.m122 {
+}
+.m122 {
   font-synthesis-small-caps: initial;
-}.m123 {
+}
+.m123 {
   font-synthesis-style: initial;
-}.m124 {
+}
+.m124 {
   font-synthesis-weight: initial;
-}.m125 {
-  font-variant-alternates: a,b;
-}.m126 {
+}
+.m125 {
+  font-variant-alternates: a, b;
+}
+.m126 {
   font-variant-caps: initial;
-}.m127 {
+}
+.m127 {
   font-variant-east-asian: initial;
-}.m128 {
+}
+.m128 {
   font-variant-emoji: initial;
-}.m129 {
+}
+.m129 {
   font-variant-ligatures: initial;
-}.m130 {
+}
+.m130 {
   font-variant-position: initial;
-}.m131 {
+}
+.m131 {
   font-width: initial;
-}.m132 {
+}
+.m132 {
   frame-sizing: initial;
-}.m133 {
+}
+.m133 {
   hanging-punctuation: initial;
-}.m134 {
+}
+.m134 {
   hyphenate-character: initial;
-}.m135 {
+}
+.m135 {
   hyphenate-limit-chars: 2;
-}.m136 {
+}
+.m136 {
   image-rendering: initial;
-}.m137 {
+}
+.m137 {
   ime-mode: initial;
-}.m138 {
+}
+.m138 {
   initial-letter: 2;
-}.m139 {
+}
+.m139 {
   initial-letter-align: initial;
-}.m140 {
+}
+.m140 {
   interactivity: initial;
-}.m141 {
+}
+.m141 {
   interest-delay: initial;
-}.m142 {
+}
+.m142 {
   interest-delay-end: initial;
-}.m143 {
+}
+.m143 {
   interest-delay-start: initial;
-}.m144 {
+}
+.m144 {
   justify-tracks: initial;
-}.m145 {
+}
+.m145 {
   lighting-color: red;
-}.m146 {
+}
+.m146 {
   line-clamp: 2;
-}.m147 {
+}
+.m147 {
   link-parameters: initial;
-}.m148 {
+}
+.m148 {
   marker-end: initial;
-}.m149 {
+}
+.m149 {
   marker-mid: initial;
-}.m150 {
+}
+.m150 {
   marker-start: initial;
-}.m151 {
+}
+.m151 {
   mask-border-mode: initial;
-}.m152 {
+}
+.m152 {
   mask-border-repeat: initial;
-}.m153 {
+}
+.m153 {
   mask-border-slice: initial;
-}.m154 {
+}
+.m154 {
   mask-border-source: initial;
-}.m155 {
+}
+.m155 {
   masonry-auto-flow: initial;
-}.m156 {
+}
+.m156 {
   math-depth: 2;
-}.m157 {
+}
+.m157 {
   math-shift: initial;
-}.m158 {
+}
+.m158 {
   math-style: initial;
-}.m159 {
+}
+.m159 {
   max-lines: 2;
-}.m160 {
+}
+.m160 {
   object-view-box: initial;
-}.m161 {
+}
+.m161 {
   offset: initial;
-}.m162 {
+}
+.m162 {
   offset-anchor: 50% 50%;
-}.m163 {
+}
+.m163 {
   offset-distance: -5px;
-}.m164 {
+}
+.m164 {
   offset-path: initial;
-}.m165 {
+}
+.m165 {
   offset-position: 50% 50%;
-}.m166 {
+}
+.m166 {
   offset-rotate: initial;
-}.m167 {
+}
+.m167 {
   overflow-clip-box: initial;
-}.m168 {
+}
+.m168 {
   overscroll-behavior-block: initial;
-}.m169 {
+}
+.m169 {
   overscroll-behavior-inline: initial;
-}.m170 {
+}
+.m170 {
   page-break-before: initial;
-}.m171 {
+}
+.m171 {
   paint-order: initial;
-}.m172 {
+}
+.m172 {
   path-length: initial;
-}.m173 {
+}
+.m173 {
   perspective-origin: -5px;
-}.m174 {
+}
+.m174 {
   position-visibility: initial;
-}.m175 {
+}
+.m175 {
   reading-flow: initial;
-}.m176 {
+}
+.m176 {
   reading-order: 2;
-}.m177 {
+}
+.m177 {
   ruby-align: initial;
-}.m178 {
+}
+.m178 {
   ruby-merge: initial;
-}.m179 {
+}
+.m179 {
   ruby-overhang: initial;
-}.m180 {
+}
+.m180 {
   rx: initial;
-}.m181 {
+}
+.m181 {
   ry: initial;
-}.m182 {
+}
+.m182 {
   scroll-initial-target: initial;
-}.m183 {
+}
+.m183 {
   scroll-margin-block: -5px;
-}.m184 {
+}
+.m184 {
   scroll-margin-block-end: initial;
-}.m185 {
+}
+.m185 {
   scroll-margin-bottom: -5px;
-}.m186 {
+}
+.m186 {
   scroll-margin-inline: -5px;
-}.m187 {
+}
+.m187 {
   scroll-margin-inline-end: initial;
-}.m188 {
+}
+.m188 {
   scroll-margin-left: -5px;
-}.m189 {
+}
+.m189 {
   scroll-margin-right: -5px;
-}.m190 {
+}
+.m190 {
   scroll-margin-top: -5px;
-}.m191 {
+}
+.m191 {
   scroll-marker-group: initial;
-}.m192 {
+}
+.m192 {
   scroll-padding-block: initial;
-}.m193 {
+}
+.m193 {
   scroll-padding-block-end: initial;
-}.m194 {
+}
+.m194 {
   scroll-padding-block-start: initial;
-}.m195 {
+}
+.m195 {
   scroll-padding-bottom: initial;
-}.m196 {
+}
+.m196 {
   scroll-padding-inline: initial;
-}.m197 {
+}
+.m197 {
   scroll-padding-inline-end: initial;
-}.m198 {
+}
+.m198 {
   scroll-padding-inline-start: initial;
-}.m199 {
+}
+.m199 {
   scroll-padding-left: initial;
-}.m200 {
+}
+.m200 {
   scroll-padding-right: initial;
-}.m201 {
+}
+.m201 {
   scroll-padding-top: initial;
-}.m202 {
+}
+.m202 {
   scroll-snap-coordinate: 50% 50%;
-}.m203 {
+}
+.m203 {
   scroll-snap-destination: 50% 50%;
-}.m204 {
+}
+.m204 {
   scroll-snap-points-x: initial;
-}.m205 {
+}
+.m205 {
   scroll-snap-points-y: initial;
-}.m206 {
+}
+.m206 {
   scroll-snap-type-x: initial;
-}.m207 {
+}
+.m207 {
   scroll-snap-type-y: initial;
-}.m208 {
+}
+.m208 {
   scroll-target-group: initial;
-}.m209 {
+}
+.m209 {
   scroll-timeline: initial;
-}.m210 {
+}
+.m210 {
   scroll-timeline-axis: initial;
-}.m211 {
+}
+.m211 {
   scroll-timeline-name: initial;
-}.m212 {
+}
+.m212 {
   shape-margin: initial;
-}.m213 {
+}
+.m213 {
   shape-outside: initial;
-}.m214 {
+}
+.m214 {
   shape-rendering: initial;
-}.m215 {
+}
+.m215 {
   stop-color: red;
-}.m216 {
+}
+.m216 {
   stroke-color: red;
-}.m217 {
+}
+.m217 {
   text-anchor: initial;
-}.m218 {
+}
+/* Spelled with their own keyword rather than `initial`: Chrome reads the
+   keyword the table names differently, which is a defect of its own. */
+.m218 {
   text-autospace: no-autospace;
-}.m219 {
+}
+.m219 {
   text-box: initial;
-}.m220 {
+}
+.m220 {
   text-box-edge: initial;
-}.m221 {
+}
+.m221 {
   text-box-trim: initial;
-}.m222 {
+}
+.m222 {
   text-emphasis-position: over;
-}.m223 {
+}
+.m223 {
   text-fit: initial;
-}.m224 {
+}
+.m224 {
   text-spacing-trim: initial;
-}.m225 {
+}
+.m225 {
   text-underline-position: initial;
-}.m226 {
+}
+.m226 {
   timeline-scope: initial;
-}.m227 {
+}
+.m227 {
   timeline-trigger: initial;
-}.m228 {
+}
+.m228 {
   timeline-trigger-activation-range: initial;
-}.m229 {
+}
+.m229 {
   timeline-trigger-activation-range-end: initial;
-}.m230 {
+}
+.m230 {
   timeline-trigger-activation-range-start: initial;
-}.m231 {
+}
+.m231 {
   timeline-trigger-active-range: initial;
-}.m232 {
+}
+.m232 {
   timeline-trigger-active-range-end: initial;
-}.m233 {
+}
+.m233 {
   timeline-trigger-active-range-start: initial;
-}.m234 {
-  timeline-trigger-name: a,b;
-}.m235 {
-  timeline-trigger-source: a,b;
-}.m236 {
-  trigger-scope: a,b;
-}.m237 {
+}
+.m234 {
+  timeline-trigger-name: a, b;
+}
+.m235 {
+  timeline-trigger-source: a, b;
+}
+.m236 {
+  trigger-scope: a, b;
+}
+.m237 {
   user-modify: initial;
-}.m238 {
+}
+.m238 {
   vector-effect: initial;
-}.m239 {
+}
+.m239 {
   view-timeline: initial;
-}.m240 {
+}
+.m240 {
   view-timeline-axis: initial;
-}.m241 {
+}
+.m241 {
   view-timeline-inset: initial;
-}.m242 {
+}
+.m242 {
   view-transition-scope: initial;
-}.m243 {
+}
+.m243 {
   white-space-collapse: initial;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,8 +23,9 @@ Stylesheet[0,41]
 
 ```
 a {
-  -wEbKiT-tRaNsFoRm: translate(0, 0);
+  -webkit-transform: translate(0, 0);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

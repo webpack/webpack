@@ -24,6 +24,7 @@ a {
   --foo: pink;
   bottom: 5px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

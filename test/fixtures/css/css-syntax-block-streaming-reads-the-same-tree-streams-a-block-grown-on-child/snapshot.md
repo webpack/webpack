@@ -26,55 +26,77 @@ Stylesheet[0,30006]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 54013, sha256 60350f3fb2b54895
+length 72014, sha256 38aa3eebc16c9e41
 a {
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
   b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b 
 …
-}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
-  b c {}
+b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
+  b c {
+  }
   d: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

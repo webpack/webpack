@@ -29,5 +29,13 @@ Stylesheet[0,55]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (min-width: theme(screens.md) and var(300px)) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (min-width: theme(screens.md) and var(300px)) {}
 ```

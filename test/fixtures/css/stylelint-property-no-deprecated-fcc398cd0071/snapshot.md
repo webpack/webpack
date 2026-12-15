@@ -19,8 +19,9 @@ Stylesheet[0,42]
 
 ```
 a {
-  page-break-before: always;
+  page-break-before: always /* foo */;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

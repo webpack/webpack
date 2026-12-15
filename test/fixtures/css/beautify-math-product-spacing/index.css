@@ -1,0 +1,6 @@
+.a { width:calc(100%*2); height:calc(100%/2); padding:calc((1px*2)/2); margin:calc(1px * 2/2); }
+.b { width:calc(100% - 1px*2); height:min(10px,calc(100%/2)); padding:calc(1px/* PRODUCT */*/* NUMBER */2); }
+.variable { width:calc(var(--size)*2); height:calc(var(--size)/2); }
+.opaque { --value:calc(100%*2); width:var(--value,calc(100%*2)); result:future(1px*2); }
+.invalid { width:calc(1px+2px); height:calc(1px * / 2); padding:calc(1px /); }
+.nested { width:calc((2 3)*4px); height:mystery(calc(calc(1px*2)/3)); padding:calc(pi*2); }

@@ -32,7 +32,9 @@ Stylesheet[0,61]
 ## prints {"mode":"beautify"}: code
 
 ```
-div.sidebar:has(*:nth-child(5)):not(:has(*:nth-child(6))) {}
+div.sidebar:has(*:nth-child(5)):not(:has(*:nth-child(6))) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

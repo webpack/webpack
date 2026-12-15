@@ -17,7 +17,7 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a {\n  p: \"te\\\r\nst\";\n}"
+"a {\n  p: \"te\\\r\nst\";\n}\n"
 ```
 
 ## prints {"mode":"minify"}: code

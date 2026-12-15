@@ -21,8 +21,9 @@ Stylesheet[0,15]
 
 ```
 .P {
-  @SUPPORTS (());
+  @supports (());
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

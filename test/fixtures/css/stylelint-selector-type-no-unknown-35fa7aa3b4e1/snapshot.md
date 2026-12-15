@@ -37,5 +37,20 @@ Stylesheet[0,83]
 ## prints {"mode":"beautify"}: code
 
 ```
+fencedframe,
+listbox,
+model,
+portal,
+selectlist,
+geolocation,
+usermedia,
+install {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 fencedframe, listbox, model, portal, selectlist, geolocation, usermedia, install {}
 ```

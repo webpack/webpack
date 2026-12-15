@@ -25,6 +25,7 @@ Stylesheet[0,39]
 a {
   container: initial / inline-size;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

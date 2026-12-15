@@ -23,6 +23,7 @@ Stylesheet[0,22]
 a {
   font: math math;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

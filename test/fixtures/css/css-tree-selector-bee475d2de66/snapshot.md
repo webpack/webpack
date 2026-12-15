@@ -25,9 +25,10 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-a b+c>d~e {
+a b + c > d ~ e {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

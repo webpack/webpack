@@ -22,6 +22,7 @@ Stylesheet[0,41]
 @counter-style thumbs {
   system: cyclic;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

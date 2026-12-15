@@ -41,6 +41,7 @@ a {
   background-origin: border-box;
   background-clip: text;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

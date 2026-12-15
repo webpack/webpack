@@ -23,6 +23,7 @@ Stylesheet[0,21]
 h1::before {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

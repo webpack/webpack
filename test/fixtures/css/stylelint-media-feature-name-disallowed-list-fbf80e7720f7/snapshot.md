@@ -36,7 +36,9 @@ Stylesheet[0,56]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (10em < max-width <= 50em) and (width > 50em) {}
+@media (10em < max-width <= 50em) and (width > 50em) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -21,9 +21,10 @@ Stylesheet[0,59]
 ## prints {"mode":"beautify"}: code
 
 ```
-:nth-child(2n+/**/1) {
+:nth-child(/*test*/2n/*test*/+/*test*/1/*test*/) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

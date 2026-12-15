@@ -20,10 +20,17 @@ Stylesheet[0,28]
 
 ```
 @import "foo.css" layer(bar);
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @import "foo.css" layer(bar)
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import "foo.css" layer(bar);
 ```

@@ -19,8 +19,9 @@ Stylesheet[0,29]
 
 ```
 a {
-  container-name: REVERT;
+  container-name: revert;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

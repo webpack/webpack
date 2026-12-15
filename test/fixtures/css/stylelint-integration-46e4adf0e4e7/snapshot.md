@@ -26,11 +26,16 @@ Stylesheet[0,86]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}b {
-  color: red;
-}c {
+a {
+}
+/* stylelint-disable-next-line color-named */
+b {
   color: red;
 }
+c {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,4 +25,19 @@ warning[5,6]:invalid-escape
 ```
 @foo \
 ;
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@foo \
+;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@foo \
+;
 ```

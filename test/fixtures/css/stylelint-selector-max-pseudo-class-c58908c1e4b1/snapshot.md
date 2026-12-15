@@ -24,5 +24,13 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
+.foo .bar:first-child:hover {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .foo .bar:first-child:hover {}
 ```

@@ -37,9 +37,10 @@ Stylesheet[0,73]
 ## prints {"mode":"beautify"}: code
 
 ```
-[href*="test.com"][rel='external'][id][class~="test"] > [name] {
+[href*="test.com"][rel="external"][id][class~="test"] > [name] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

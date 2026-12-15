@@ -22,7 +22,9 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (/* min-width: 50em */ max-width: 50em) {}
+@media (/* min-width: 50em */ max-width: 50em) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -28,6 +28,7 @@ Stylesheet[0,31]
   color: red;
   padding: 0 2px 2px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

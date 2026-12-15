@@ -23,6 +23,7 @@ a {
   --custom-prop: value;
   --custom-prop2: value;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

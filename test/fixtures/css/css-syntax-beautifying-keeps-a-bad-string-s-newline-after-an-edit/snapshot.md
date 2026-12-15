@@ -33,6 +33,7 @@ a {
 ;
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
@@ -51,6 +52,7 @@ a {
 ;
   b: c;
 }
+
 ```
 
 ## prints {"mode":"beautify","visit":{"types":["Declaration"],"fields":["name"],"at":[{"type":"Declaration","name":"color","do":"replace","with":"color:blue"}]}}: visits

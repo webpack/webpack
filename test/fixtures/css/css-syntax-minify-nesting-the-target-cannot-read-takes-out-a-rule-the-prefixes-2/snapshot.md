@@ -38,6 +38,7 @@ a {
     color: teal;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,5 +23,14 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
+.foo,
+[data-auto="1"] {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .foo, [data-auto="1"] {}
 ```

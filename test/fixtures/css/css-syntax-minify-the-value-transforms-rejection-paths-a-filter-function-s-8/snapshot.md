@@ -21,6 +21,7 @@ Stylesheet[0,19]
 a {
   filter: invert(1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -42,9 +42,10 @@ Stylesheet[0,81]
 ```
 .p {
   @media (width>=600px) {
-    transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
+    transform: translate3d(calc(0% + 1px), 0, calc(0% + 2px));
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

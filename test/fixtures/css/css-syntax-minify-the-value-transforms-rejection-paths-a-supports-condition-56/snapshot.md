@@ -23,11 +23,12 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:/* c */grid) {
+@supports (display: /* c */ grid) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

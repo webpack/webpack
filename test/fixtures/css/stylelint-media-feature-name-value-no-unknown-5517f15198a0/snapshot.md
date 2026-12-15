@@ -22,5 +22,13 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (hover: sin(90deg)) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (hover: sin(90deg)) {}
 ```

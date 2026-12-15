@@ -23,6 +23,7 @@ Stylesheet[0,37]
 a {
   grid-column: span somegridarea;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

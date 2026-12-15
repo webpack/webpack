@@ -19,9 +19,12 @@ Stylesheet[42,76]
 ## prints {"mode":"beautify"}: code
 
 ```
+/** @noprettier -- reason to not format */
+
 .class {
   display: none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,6 +30,7 @@ Stylesheet[0,33]
 a {
   color: hsl(from red 10 s l);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

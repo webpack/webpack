@@ -25,6 +25,7 @@ Stylesheet[0,21]
 a:nth-child(3) {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

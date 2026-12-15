@@ -23,6 +23,7 @@ Stylesheet[0,28]
 a {
   width: min(25vw+25vw);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

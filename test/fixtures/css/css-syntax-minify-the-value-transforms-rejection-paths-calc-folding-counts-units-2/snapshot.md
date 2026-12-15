@@ -25,6 +25,7 @@ Stylesheet[0,22]
 a {
   x: calc(2.5cm + 5mm);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

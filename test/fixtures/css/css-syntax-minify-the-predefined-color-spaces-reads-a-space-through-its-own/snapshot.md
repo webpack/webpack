@@ -25,8 +25,9 @@ Stylesheet[0,37]
 
 ```
 a {
-  color: color(prophoto-rgb .5 .2 .1);
+  color: color(prophoto-rgb 0.5 0.2 0.1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

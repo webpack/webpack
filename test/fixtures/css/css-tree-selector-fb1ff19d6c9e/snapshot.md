@@ -19,9 +19,10 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-:DiR(ltr) {
+:dir(ltr) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

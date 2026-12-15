@@ -53,18 +53,21 @@ Stylesheet[0,408]
 a {
   width: 1px !important;
   color: black !important;
-}p {
+}
+
+p {
   prop: important;
   color: red important;
   margin: 10px !important;
-  padding: 20px !important;
-  width: 100px !important;
-  height: 100px important;
+  padding: 20px !  /* test */   important;
+  width: 100px ! /*! test */ important;
+  height: 100px /*! test */ important;
   z-index: 1 "" !important;
-  padding: 1px !important;
+  padding: 1px /* sep */ !important;
   left: 10 !important;
   right: 10 !important;
-}/*! test *//*! test */
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

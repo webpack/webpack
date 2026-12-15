@@ -36,15 +36,19 @@ Stylesheet[0,93]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import "a.css";@media screen {
+@import "a.css";
+@media screen {
   a {
     color: red !important;
     width: 1px;
   }
-  b {}
-}c {
+  b {
+  }
+}
+c {
   d: f(1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

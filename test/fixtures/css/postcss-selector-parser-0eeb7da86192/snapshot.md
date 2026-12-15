@@ -22,6 +22,7 @@ Stylesheet[0,23]
 ::first-line {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

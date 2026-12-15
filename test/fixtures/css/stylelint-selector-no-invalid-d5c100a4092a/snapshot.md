@@ -23,5 +23,13 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
+:nth-child(2n of .foo) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :nth-child(2n of .foo) {}
 ```

@@ -25,8 +25,9 @@ Stylesheet[0,55]
 
 ```
 a {
-  transition-timing-function: cubic-bezier(.1,.2,.3,.4);
+  transition-timing-function: cubic-bezier(0.1, 0.2, 0.3, 0.4);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

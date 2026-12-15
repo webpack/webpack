@@ -23,6 +23,7 @@ a {
   stroke-width: 2;
   stroke-width: -1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

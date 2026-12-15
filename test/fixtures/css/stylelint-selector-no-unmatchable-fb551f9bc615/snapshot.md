@@ -20,5 +20,13 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
+input:required:valid {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 input:required:valid {}
 ```

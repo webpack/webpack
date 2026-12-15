@@ -19,11 +19,15 @@ Stylesheet[94,122]
 ## prints {"mode":"beautify"}: code
 
 ```
-/*!
+/*
+ * First comment
+ */ /*!
  * Second glued comment start with ! and followed with CSS Rule
- */.foo {
+ */
+.foo {
   display: block;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

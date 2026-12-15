@@ -26,9 +26,11 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a::placeholder , .b {
+.a::placeholder,
+.b {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

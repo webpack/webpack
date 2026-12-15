@@ -36,5 +36,13 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:is(:is(.b, .c), :is(.d, .e)) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:is(:is(.b, .c), :is(.d, .e)) {}
 ```

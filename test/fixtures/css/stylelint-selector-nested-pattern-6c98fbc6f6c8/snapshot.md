@@ -24,9 +24,11 @@ Stylesheet[0,25]
 ```
 a {
   DIV {
-    span {}
+    span {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

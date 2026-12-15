@@ -32,8 +32,9 @@ Stylesheet[0,50]
 
 ```
 a {
-  color: rgb(from blue 0 0 0 / 0.5);
+  color: rgb(from blue 0 0 0 / /*comment*/0.5);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

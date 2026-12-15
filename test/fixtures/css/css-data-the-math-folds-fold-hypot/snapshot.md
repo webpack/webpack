@@ -21,8 +21,9 @@ Stylesheet[0,23]
 
 ```
 a {
-  width: hypot(3px,4px);
+  width: hypot(3px, 4px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

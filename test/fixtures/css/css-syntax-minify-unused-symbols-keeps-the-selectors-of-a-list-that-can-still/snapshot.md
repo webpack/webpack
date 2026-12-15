@@ -21,9 +21,11 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-.gone,.kept {
+.gone,
+.kept {
   margin: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

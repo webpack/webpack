@@ -18,10 +18,17 @@ Stylesheet[0,36]
 
 ```
 @document url("http://www.w3.org/");
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @document url(http://www.w3.org/);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@document url("http://www.w3.org/");
 ```

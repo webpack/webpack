@@ -21,7 +21,10 @@ Stylesheet[0,59]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-width: 960%) {}
+@media (min-width: 960%) {
+  /* body { font-size: 13em } */
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

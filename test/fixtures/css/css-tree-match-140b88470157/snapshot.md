@@ -18,8 +18,9 @@ Stylesheet[0,9]
 
 ```
 a {
-  p: 1CQH;
+  p: 1cqh;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

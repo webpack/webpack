@@ -19,7 +19,9 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
-div::content {}
+div::content {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

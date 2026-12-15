@@ -19,8 +19,9 @@ Stylesheet[0,19]
 
 ```
 a {
-  content: ' ';
+  content: " ";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

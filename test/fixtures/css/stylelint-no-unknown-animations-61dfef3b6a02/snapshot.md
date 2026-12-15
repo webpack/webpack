@@ -29,8 +29,11 @@ Stylesheet[0,63]
 
 ```
 a {
-  animation: bAz 100Ms EaSe-In BaCkWaRdS;
-}@keyframes bAr {}
+  animation: bAz 100ms ease-in backwards;
+}
+@keyframes bAr {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

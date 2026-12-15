@@ -23,10 +23,12 @@ Stylesheet[0,24]
 
 ```
 @media print {
-  z,a {
+  z,
+  a {
     top: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

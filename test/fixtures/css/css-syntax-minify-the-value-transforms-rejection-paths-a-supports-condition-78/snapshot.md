@@ -27,11 +27,12 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(.a > .b) {
+@supports selector(.a/* c */  > .b) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

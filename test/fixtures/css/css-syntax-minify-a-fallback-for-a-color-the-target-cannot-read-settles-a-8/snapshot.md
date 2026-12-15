@@ -36,6 +36,7 @@ Stylesheet[0,54]
 a {
   color: rgb(from color(display-p3 0.2 0.5 0.6) r g b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

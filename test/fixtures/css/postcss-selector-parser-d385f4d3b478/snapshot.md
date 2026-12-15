@@ -28,6 +28,7 @@ Stylesheet[0,34]
 h1:not(.strudel, .food) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,6 +26,7 @@ error[5,6]:eof-in-escape
 a {
   b: c�;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

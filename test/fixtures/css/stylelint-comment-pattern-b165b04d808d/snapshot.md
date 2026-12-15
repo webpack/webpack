@@ -15,3 +15,10 @@ Stylesheet[19,19]
 ```
 /* foo-valid yay */
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* foo-valid yay */
+
+```

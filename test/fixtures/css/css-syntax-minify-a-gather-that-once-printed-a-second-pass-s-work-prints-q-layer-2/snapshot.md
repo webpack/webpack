@@ -31,7 +31,8 @@ Stylesheet[0,28]
 ```
 .q {
   @layer x {
-    a,e {
+    a,
+    e {
       b: c;
     }
   }
@@ -39,6 +40,7 @@ Stylesheet[0,28]
     u: v;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

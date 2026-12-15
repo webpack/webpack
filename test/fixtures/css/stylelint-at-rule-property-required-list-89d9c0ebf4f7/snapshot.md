@@ -17,9 +17,10 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-@FONT-FACE {
-  FONT-DISPLAY: AUTO;
+@font-face {
+  font-display: auto;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

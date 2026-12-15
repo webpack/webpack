@@ -21,9 +21,10 @@ Stylesheet[0,40]
 
 ```
 a {
-  pAdDiNg-lEfT: 10Px;
-  pAdDiNg: 20Px;
+  padding-left: 10px;
+  padding: 20px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

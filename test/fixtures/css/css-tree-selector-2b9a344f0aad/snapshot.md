@@ -22,9 +22,10 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-:lang(en) {
+:lang(en /* test */ ) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

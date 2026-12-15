@@ -20,9 +20,10 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::BEFORE {
+a::before {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

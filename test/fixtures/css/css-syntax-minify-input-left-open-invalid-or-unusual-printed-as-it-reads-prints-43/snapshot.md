@@ -27,9 +27,11 @@ warning[5,6]:unexpected-right-curly-bracket
 ```
 a {
   :1;
-}a {
+}
+a {
   b: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,3 +21,10 @@ error[7,7]:eof-in-comment
 ```
 /* open
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* open*/
+
+```

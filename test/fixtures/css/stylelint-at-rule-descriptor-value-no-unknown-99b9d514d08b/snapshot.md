@@ -25,6 +25,7 @@ Stylesheet[0,47]
   syntax: bar;
   inherits: baz;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

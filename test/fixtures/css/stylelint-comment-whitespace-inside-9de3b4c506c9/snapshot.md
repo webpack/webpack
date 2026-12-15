@@ -18,3 +18,13 @@ Stylesheet[33,33]
  *comment
  */
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/*comment
+ *comment
+ *comment
+ */
+
+```

@@ -35,8 +35,9 @@ Stylesheet[0,78]
 ```
 a {
   color: #fb2c3680;
-  color: color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000);
+  color: color-mix(in srgb, oklch(63.7% 0.237 25.331) 50%, #0000);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

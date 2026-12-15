@@ -14,4 +14,17 @@ Stylesheet[20,20]
 
 ```
 /*! Todo: comment */
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+/*! Todo: comment */
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! Todo: comment */
 ```

@@ -29,5 +29,13 @@ Stylesheet[0,85]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (-webkit-min-device-pixel-ratio: 0) and (-webkit-max-device-pixel-ratio: 2) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (-webkit-min-device-pixel-ratio: 0) and (-webkit-max-device-pixel-ratio: 2) {}
 ```

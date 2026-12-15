@@ -28,6 +28,7 @@ a {
   --foo: 10px;
   --foo: min(50%, 10px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

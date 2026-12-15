@@ -26,10 +26,12 @@ Stylesheet[0,37]
 
 ```
 @keyframes k {
-  [a=","],from {
+  [a=","],
+  from {
     opacity: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

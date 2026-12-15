@@ -21,6 +21,7 @@ Stylesheet[0,34]
 a {
   clip-path: circle(farthest-side);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,26 +27,16 @@ Stylesheet[0,66]
 ```
 @property --foo {
   syntax: "<color>";
-}:root {
-  --foo: red;
-}
-```
-
-## prints {"mode":"minify"}: code
-
-```
-@property --foo{syntax:"<color>"}:root{--foo:red}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-@property --foo {
-  syntax: "<color>";
 }
 
 :root {
   --foo: red;
 }
 
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@property --foo{syntax:"<color>"}:root{--foo:red}
 ```

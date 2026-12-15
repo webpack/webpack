@@ -31,6 +31,7 @@ a {
   grid-template-rows: auto;
   grid-template-areas: "left center right";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

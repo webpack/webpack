@@ -40,13 +40,19 @@ error[84,84]:eof-in-qualified-rule
 ```
 a {
   color: black;
-}aaa {
-  b: c;
-}a {
-  b: cc;
-}; a {
+}
+
+aaa {
   b: c;
 }
+a {
+  b: cc;
+}
+; a {
+  b: c;
+}
+/*     ^ */
+
 ```
 
 ## prints {"mode":"minify"}: code

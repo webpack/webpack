@@ -23,6 +23,7 @@ error[8,8]:eof-in-qualified-rule
  {
   y/**/ z;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,7 +24,8 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (width:16p{x){a}});
+@supports (width: 16p{x){a}});
+
 ```
 
 ## prints {"mode":"minify"}: code

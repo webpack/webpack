@@ -19,7 +19,9 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-div#thing:hover {}
+div#thing:hover {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

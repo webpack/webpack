@@ -155,15 +155,15 @@ div {
   prop: {value};
   prop: [value];
   prop: fn(value);
-  prop: fn(value)fn(value);
+  prop: fn(value) fn(value);
   prop: value, value;
-  prop: value ,value;
-  prop: value,value;
-  prop: value , value;
+  prop: value, value;
+  prop: value, value;
+  prop: value, value;
   prop: 100%100%;
-  prop: "string""string";
+  prop: "string" "string";
   prop: #ccc#ccc;
-  prop: url(img.png)url(img.png);
+  prop: url(img.png) url(img.png);
   prop: (value)(value);
   prop: {
     value;
@@ -181,15 +181,20 @@ div {
   prop: (;);
   prop: [;];
   prop: {;};
-}a {
+}
+a {
   color: a b;
-}a {
+}
+a {
   color: black;
-}a {
+}
+a {
   color: black;
-}a {
+}
+a {
   color: \\ red \\ blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

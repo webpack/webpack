@@ -23,13 +23,15 @@ Stylesheet[0,62]
 ## prints {"mode":"beautify"}: code
 
 ```
-@FONT-FEATURE-VALUES fancy {
-  @STYLESET {
+@font-feature-values fancy {
+  @styleset {
     Nice-Name: 1;
   }
-}a {
-  COLOR: RED;
 }
+a {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

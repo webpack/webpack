@@ -19,4 +19,17 @@ Stylesheet[0,15]
 
 ```
 @layer foo.bar;
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@layer foo.bar;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer foo.bar;
 ```

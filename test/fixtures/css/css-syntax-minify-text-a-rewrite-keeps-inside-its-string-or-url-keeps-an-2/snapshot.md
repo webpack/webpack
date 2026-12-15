@@ -24,9 +24,10 @@ Stylesheet[0,100]
 ```
 .a {
   color-scheme: light dark;
-  color: light-dark(red,blue);
+  color: light-dark(red, blue);
   background: url(data:image/svg+xml,%3Csvg/%3E);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

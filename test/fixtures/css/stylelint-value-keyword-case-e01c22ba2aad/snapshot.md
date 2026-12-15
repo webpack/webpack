@@ -23,8 +23,9 @@ Stylesheet[0,29]
 
 ```
 a {
-  grid-area: AUTO / AUTO;
+  grid-area: auto / auto;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,8 +19,11 @@ Stylesheet[0,42]
 
 ```
 a {
+  /* I am a comment */
+
   bottom: 5px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

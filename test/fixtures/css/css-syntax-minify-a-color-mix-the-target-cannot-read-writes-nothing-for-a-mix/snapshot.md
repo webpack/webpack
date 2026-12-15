@@ -25,8 +25,9 @@ Stylesheet[0,44]
 
 ```
 a {
-  color: color-mix(in srgb,currentcolor,red);
+  color: color-mix(in srgb, currentcolor, red);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

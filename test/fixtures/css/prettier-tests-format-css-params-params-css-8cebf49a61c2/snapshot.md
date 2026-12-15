@@ -32,23 +32,15 @@ Stylesheet[0,97]
 ## prints {"mode":"beautify"}: code
 
 ```
-.clusterPlannerDialog input[type="text"], .clusterPlannerDialog .uiTypeahead {
+.clusterPlannerDialog input[type="text"],
+.clusterPlannerDialog .uiTypeahead {
   width: 220px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 .clusterPlannerDialog .uiTypeahead,.clusterPlannerDialog input[type=text]{width:220px}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-.clusterPlannerDialog input[type="text"],
-.clusterPlannerDialog .uiTypeahead {
-  width: 220px;
-}
-
 ```

@@ -30,11 +30,14 @@ Stylesheet[0,52]
 ```
 .gone {
   color: red;
-}.kept {
+}
+.kept {
   color: green;
-}.other {
+}
+.other {
   color: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

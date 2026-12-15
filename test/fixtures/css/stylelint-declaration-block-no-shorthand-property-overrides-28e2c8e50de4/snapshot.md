@@ -24,6 +24,7 @@ a {
   background-repeat: no-repeat;
   background: url(lion.png);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

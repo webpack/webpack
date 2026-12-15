@@ -21,19 +21,11 @@ Stylesheet[0,24]
 a {
   color: #zzzzzz;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 a{color:#zzzzzz}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-a {
-  color: #zzzzzz;
-}
-
 ```

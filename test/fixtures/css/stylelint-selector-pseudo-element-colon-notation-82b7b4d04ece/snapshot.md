@@ -23,6 +23,7 @@ Stylesheet[0,24]
 a:after {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

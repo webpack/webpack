@@ -21,8 +21,9 @@ Stylesheet[0,55]
 ```
 @font-face {
   font-display: auto;
-  font-family: 'Arvo';
+  font-family: "Arvo";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

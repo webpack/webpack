@@ -29,9 +29,11 @@ x {
   a: 1;
   b: 2;
   c: 3;
-}y {
+} /* c */
+y {
   d: 4;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

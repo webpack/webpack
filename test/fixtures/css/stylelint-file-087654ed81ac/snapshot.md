@@ -23,11 +23,16 @@ Stylesheet[38,105]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* stylelint-disable block-no-empty */
 a {
   color: red;
-}a {
+}
+
+/* stylelint-disable foo */
+a {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

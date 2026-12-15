@@ -24,9 +24,10 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-p:not(:first-child,.lead) {
+p:not(:first-child, .lead) {
   margin-top: 1em;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

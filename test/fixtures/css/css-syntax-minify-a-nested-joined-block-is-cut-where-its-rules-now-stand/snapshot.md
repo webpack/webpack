@@ -63,7 +63,7 @@ Stylesheet[0,188]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   @media print {
     .x {
       color: red;
@@ -88,9 +88,11 @@ Stylesheet[0,188]
       color: green;
     }
   }
-}.app {
+}
+.app {
   color: black;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -17,3 +17,12 @@ Stylesheet[61,61]
 in multi line comments
 are allowed */
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* Irregular whitespace
+in multi line comments
+are allowed */
+
+```

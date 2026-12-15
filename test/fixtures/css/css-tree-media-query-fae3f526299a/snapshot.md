@@ -19,10 +19,17 @@ Stylesheet[0,12]
 
 ```
 @media (fo{});
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @media (fo{}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@media (fo{});
 ```

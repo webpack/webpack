@@ -23,6 +23,7 @@ Stylesheet[0,68]
 [data-weird-attr="Something=weird SomethingElse=weirder"] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

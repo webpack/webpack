@@ -45,9 +45,15 @@ a {
   display: flex;
   user-select: none;
   color: lab(50% 10 10);
-}::placeholder {
+}
+::placeholder {
   color: red;
-}@-webkit-keyframes k {}@keyframes k {}
+}
+@-webkit-keyframes k {
+}
+@keyframes k {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

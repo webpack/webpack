@@ -25,9 +25,10 @@ Stylesheet[0,43]
 ```
 @starting-style {
   .a {
-    width: calc(var(--w)*2);
+    width: calc(var(--w) * 2);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

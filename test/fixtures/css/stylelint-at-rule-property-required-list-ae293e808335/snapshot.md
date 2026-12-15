@@ -24,9 +24,10 @@ Stylesheet[0,82]
 ```
 @font-face {
   font-display: auto;
-  font-family: 'Arvo';
-  src: url('abc');
+  font-family: "Arvo";
+  src: url("abc"); /* IE9 */
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

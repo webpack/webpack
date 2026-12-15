@@ -40,10 +40,19 @@ Stylesheet[0,98]
 ## prints {"mode":"beautify"}: code
 
 ```
-.first {}@media screen {
-  .second {}
-  @supports (display: grid) {}
-}@layer example {}.\31  {}
+.first {
+}
+@media screen {
+  .second {
+  }
+  @supports (display: grid) {
+  }
+}
+@layer example {
+}
+.\31  {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
@@ -55,10 +64,19 @@ Stylesheet[0,98]
 ## prints {"mode":"beautify","tabWidth":4}: code
 
 ```
-.first {}@media screen {
-    .second {}
-    @supports (display: grid) {}
-}@layer example {}.\31  {}
+.first {
+}
+@media screen {
+    .second {
+    }
+    @supports (display: grid) {
+    }
+}
+@layer example {
+}
+.\31  {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

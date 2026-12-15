@@ -28,11 +28,20 @@ Stylesheet[0,63]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import "a.css" screen;@import "b.css" tv;@import "a.css" tv;
+@import "a.css" screen;
+@import "b.css" tv;
+@import "a.css" tv;
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @import "a.css" screen; @import "b.css" tv; @import "a.css" tv;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import "a.css" screen;@import "b.css" tv;@import "a.css" tv;
 ```

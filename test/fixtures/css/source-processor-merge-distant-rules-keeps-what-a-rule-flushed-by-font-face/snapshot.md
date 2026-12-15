@@ -35,14 +35,18 @@ Stylesheet[0,82]
 ```
 .a {
   color: red;
-}.b {
+}
+.b {
   color: blue;
-}@font-face {
+}
+@font-face {
   font-family: x;
   src: url(a.woff2);
-}.c {
+}
+.c {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

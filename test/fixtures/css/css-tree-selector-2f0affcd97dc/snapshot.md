@@ -28,9 +28,10 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-:lang('en', de-DE , "es") {
+:lang("en", de-DE , "es") {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -37,9 +37,10 @@ Stylesheet[0,72]
 ```
 @keyframes k {
   0% {
-    transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
+    transform: translate3d(calc(0% + 1px), 0, calc(0% + 2px));
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,9 +27,10 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-.v:is(:has(.a))~.s {
+.v:is(:has(.a)) ~ .s {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

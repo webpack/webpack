@@ -30,10 +30,11 @@ Stylesheet[0,42]
 a {
   b {
     &::selection {
-      color: #64FFDA;
+      color: #64ffda;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

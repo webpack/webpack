@@ -28,6 +28,7 @@ a {
   height: 10px;
   height: max(10px, 50%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

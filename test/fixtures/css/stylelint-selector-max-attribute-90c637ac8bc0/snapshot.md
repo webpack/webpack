@@ -34,5 +34,14 @@ Stylesheet[0,89]
 ## prints {"mode":"beautify"}: code
 
 ```
+[type="text"][name="message"][data-attribute="value"]
+  :not([data-attribute-2="value"]) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 [type="text"][name="message"][data-attribute="value"] :not([data-attribute-2="value"]) {}
 ```

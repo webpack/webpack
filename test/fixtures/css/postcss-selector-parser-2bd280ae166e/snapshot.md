@@ -24,6 +24,7 @@ Stylesheet[0,23]
 :global.foo] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

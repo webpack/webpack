@@ -25,11 +25,18 @@ error[19,19]:eof-in-string
 ## prints {"mode":"beautify"}: code
 
 ```
-@unknown [foo="bar"];
+@unknown [foo= "bar"];
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @unknown [foo="bar\
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@unknown [foo="bar"];
 ```

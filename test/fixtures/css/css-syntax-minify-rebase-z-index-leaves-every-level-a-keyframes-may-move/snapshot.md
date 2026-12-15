@@ -46,11 +46,14 @@ Stylesheet[0,101]
   to {
     z-index: 1000;
   }
-}.a {
+}
+.a {
   z-index: 10;
-}.b {
+}
+.b {
   z-index: 2000;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

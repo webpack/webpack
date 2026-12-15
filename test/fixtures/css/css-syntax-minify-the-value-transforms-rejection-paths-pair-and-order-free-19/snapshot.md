@@ -26,6 +26,7 @@ a {
   list-style-image: url(a.png);
   list-style-position: inside;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

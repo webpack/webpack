@@ -25,6 +25,7 @@ Stylesheet[0,39]
 a {
   container: foo-bar / inline-size;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

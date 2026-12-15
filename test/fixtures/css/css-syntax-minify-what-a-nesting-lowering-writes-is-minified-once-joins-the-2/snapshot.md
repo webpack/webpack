@@ -38,13 +38,16 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
-.k .l,.l .m {
+.k .l,
+.l .m {
   left: 0;
-}@media print {
+}
+@media print {
   .k .l {
     left: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

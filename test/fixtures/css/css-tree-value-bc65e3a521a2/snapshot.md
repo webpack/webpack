@@ -25,6 +25,7 @@ Stylesheet[0,22]
 a {
   p: expression(a = 5);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

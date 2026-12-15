@@ -90,29 +90,46 @@ Stylesheet[0,1064]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url("data:text/css,  .inner  {  color : red  ;  }  ");.svg {
-  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'>   <rect/>   </svg>");
-}.html {
+@import url("data:text/css,  .inner  {  color : red  ;  }  ");
+
+.svg {
+  background: url(
+    "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'>   <rect/>   </svg>"
+  );
+}
+.html {
   background: url("data:text/html,<p>   x   </p><p>   y   ");
-}.json {
+}
+.json {
   background: url('data:application/json,{ "a" :  1 , "b" : [ 1 , 2 ] }');
-}.javascript {
+}
+.javascript {
   background: url("data:text/javascript,var   a   =   1  ;");
-}.svg-base64 {
+}
+
+.svg-base64 {
   background: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnPiAgIDxyZWN0Lz4gICA8L3N2Zz4=);
-}.css-base64 {
+}
+.css-base64 {
   background: url(data:text/css;base64,ICAuaW5uZXIgIHsgIGNvbG9yIDogcmVkICA7ICB9ICA=);
-}.html-base64 {
+}
+.html-base64 {
   background: url(data:text/html;base64,PHA+ICAgeCAgIDwvcD48cD4gICB5ICAg);
-}.json-base64 {
+}
+.json-base64 {
   background: url(data:application/json;base64,eyAiYSIgOiAgMSAsICJiIiA6IFsgMSAsIDIgXSB9);
-}.javascript-base64 {
+}
+.javascript-base64 {
   background: url(data:text/javascript;base64,dmFyICAgYSAgID0gICAxICA7);
-}.png {
+}
+
+.png {
   background: url("data:image/png;base64,iVBORw0KGgo=");
-}.file {
+}
+.file {
   background: url("./img.png");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

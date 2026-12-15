@@ -36,7 +36,15 @@ Stylesheet[65,220]
 ## prints {"mode":"beautify"}: code
 
 ```
-a b c, a b c, a b c {}
+/* stylelint-disable-next-line selector-max-compound-selectors */
+a b c, /* stylelint-disable-next-line selector-max-compound-selectors */
+a b c,
+/* stylelint-disable-next-line selector-max-compound-selectors */
+  a
+  b
+  c {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

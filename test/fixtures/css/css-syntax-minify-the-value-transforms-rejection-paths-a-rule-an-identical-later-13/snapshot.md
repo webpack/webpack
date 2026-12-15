@@ -25,12 +25,13 @@ Stylesheet[0,49]
 
 ```
 @media all {
-  @import"a.css";
+  @import "a.css";
   b {
     top: 0;
   }
-  @import"a.css";
+  @import "a.css";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,9 +27,11 @@ Stylesheet[0,70]
 ```
 @property --foo {
   syntax: "<custom-ident>";
-}a {
+}
+a {
   color: var(--foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

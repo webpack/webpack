@@ -22,5 +22,13 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
+:where(.ab .ab) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :where(.ab .ab) {}
 ```

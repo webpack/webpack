@@ -19,8 +19,9 @@ Stylesheet[0,99]
 
 ```
 a {
-  top: red;
+  top: /* stylelint-disable-next-line declaration-property-value-no-unknown */ red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

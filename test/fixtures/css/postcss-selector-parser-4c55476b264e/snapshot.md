@@ -23,6 +23,7 @@ Stylesheet[0,22]
 p + {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

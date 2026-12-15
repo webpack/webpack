@@ -20,11 +20,12 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-@-wEbKiT-kEyFrAmEs {
+@-webkit-keyframes {
   0% {
     top: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

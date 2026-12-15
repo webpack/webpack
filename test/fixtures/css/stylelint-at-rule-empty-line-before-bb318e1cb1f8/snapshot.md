@@ -23,7 +23,11 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-@if (true) {}@if (false) {}
+@if (true) {
+}
+@if (false) {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

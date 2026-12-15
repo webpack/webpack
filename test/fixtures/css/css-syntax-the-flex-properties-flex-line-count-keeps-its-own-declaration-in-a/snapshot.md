@@ -30,11 +30,14 @@ Stylesheet[0,52]
 ```
 .a {
   flex-line-count: 2;
-}.b {
+}
+.b {
   flex: 1;
-}.c {
+}
+.c {
   flex-line-count: 2;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

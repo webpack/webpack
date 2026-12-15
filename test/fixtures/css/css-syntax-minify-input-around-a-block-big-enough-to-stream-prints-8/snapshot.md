@@ -25,42 +25,41 @@ Stylesheet[0,14127]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 22629, sha256 16a380f07779544c
+length 23480, sha256 571f3823f9bd07e6
 .p {
-  a.c0>d0 {
+  a.c0 > d0 {
     color: red;
     margin: 1px;
   }
-  .c1>d1 {
+  .c1 > d1 {
     color: red;
     margin: 2px;
   }
-  .c2>d2 {
+  .c2 > d2 {
     color: red;
     margin: 3px;
   }
-  .c3>d3 {
+  .c3 > d3 {
     color: red;
-    margin: 4px;
-  }
-  
+    margin: 4px
 …
-  color: red;
+: red;
     margin: 422px;
   }
-  .c422>d422 {
+  .c422 > d422 {
     color: red;
     margin: 423px;
   }
-  .c423>d423 {
+  .c423 > d423 {
     color: red;
     margin: 424px;
   }
-  .c424>d424 {
+  .c424 > d424 {
     color: red;
     margin: 425px;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

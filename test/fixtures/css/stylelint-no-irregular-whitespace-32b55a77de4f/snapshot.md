@@ -20,5 +20,13 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
+a[id="f oo"] {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a[id='f oo'] {}
 ```

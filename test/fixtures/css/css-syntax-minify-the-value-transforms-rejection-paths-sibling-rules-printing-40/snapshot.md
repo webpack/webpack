@@ -27,9 +27,11 @@ Stylesheet[0,44]
 ```
 a:focus-visible {
   top: 0;
-}b:focus-visible {
+}
+b:focus-visible {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

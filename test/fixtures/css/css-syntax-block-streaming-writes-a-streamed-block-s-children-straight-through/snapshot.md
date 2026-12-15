@@ -25,30 +25,30 @@ de[1]: Ident[74096,74098] value="z2"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110137, sha256 8d16a25d28036933
+length 113738, sha256 0d9f8faa0b9b576b
 @media all {
-  .c0>d0:hover {
+  .c0 > d0:hover {
     color: red;
     margin: 1px;
   }
-  .c1>d1:hover {
+  .c1 > d1:hover {
     color: red;
     margin: 2px;
   }
-  .c2>d2:hover {
+  .c2 > d2:hover {
     color: red;
     margin: 3px;
   }
-  .c3>d3:hover {
-    colo
+  .c3 > d3:hover {
+
 …
-   margin: 1798px;
+rgin: 1798px;
   }
-  .c1798>d1798:hover {
+  .c1798 > d1798:hover {
     color: red;
     margin: 1799px;
   }
-  .c1799>d1799:hover {
+  .c1799 > d1799:hover {
     color: red;
     margin: 1800px;
   }
@@ -59,6 +59,7 @@ length 110137, sha256 8d16a25d28036933
     left: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

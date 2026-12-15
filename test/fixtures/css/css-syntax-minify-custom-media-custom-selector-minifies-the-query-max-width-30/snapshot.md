@@ -30,11 +30,13 @@ Stylesheet[0,64]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m (MAX-WIDTH: 30.0em);@media (--m) {
+@custom-media --m (max-width: 30em);
+@media (--m) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

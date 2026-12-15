@@ -30,6 +30,7 @@ Stylesheet[0,33]
 h1:not(.one, .two) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

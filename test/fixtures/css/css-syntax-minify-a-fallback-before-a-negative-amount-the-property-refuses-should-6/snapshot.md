@@ -25,7 +25,7 @@ Stylesheet[0,309]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 452, sha256 ecb4cc5196a9784d
+length 453, sha256 265bc0fab7f444a5
 a {
   font-size: 12px;
   --p0: 0;
@@ -45,7 +45,7 @@ a {
   --p14: 14;
   
 …
---p19: 19;
+-p19: 19;
   --p20: 20;
   --p21: 21;
   --p22: 22;
@@ -61,6 +61,7 @@ a {
   --p32: 32;
   font-size: -1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

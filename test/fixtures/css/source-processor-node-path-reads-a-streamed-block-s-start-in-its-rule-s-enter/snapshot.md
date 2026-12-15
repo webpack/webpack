@@ -26,7 +26,7 @@ alue="."
 ## prints {"mode":"beautify"}: code
 
 ```
-length 54707, sha256 8c3f6529b0ae324f
+length 54708, sha256 507721f427796702
 @media screen {
   .c0 {
     color: red;
@@ -49,7 +49,7 @@ length 54707, sha256 8c3f6529b0ae324f
   .c6 {
     colo
 …
-or: red;
+r: red;
   }
   .c1794 {
     color: red;
@@ -70,6 +70,7 @@ or: red;
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

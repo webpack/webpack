@@ -21,9 +21,12 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-﻿ html {
+﻿/* Block comment */
+
+html {
   content: "#{1}";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

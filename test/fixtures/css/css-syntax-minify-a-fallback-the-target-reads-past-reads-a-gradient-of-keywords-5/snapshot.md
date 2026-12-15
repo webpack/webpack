@@ -24,8 +24,9 @@ Stylesheet[0,36]
 ```
 a {
   content: "a";
-  content: var(--c,"\)");
+  content: var(--c, "\)");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

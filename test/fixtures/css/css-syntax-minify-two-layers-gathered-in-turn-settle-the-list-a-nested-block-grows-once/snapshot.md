@@ -26,42 +26,47 @@ Stylesheet[0,943]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1655, sha256 741ac46c7d67a93c
+length 1690, sha256 d685020344474064
 @layer a {
   @media print {
     .a10 {
       color: red;
     }
   }
-}@layer b {
+}
+@layer b {
   @media print {
-    @supports (display:grid) {
+    @supports (display: grid) {
       .b10 {
         color: red;
       }
     }
   }
-}@layer a {
-  @media p
+}
+@layer a {
+  @medi
 …
- red;
-    }
+ }
   }
-}@layer a {
+}
+@layer a {
   @media print {
-    .c1,.c2 {
+    .c1,
+    .c2 {
       color: blue;
     }
   }
-}@layer b {
+}
+@layer b {
   @media screen {
-    @supports (display:grid) {
+    @supports (display: grid) {
       .d1 {
         color: red;
       }
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

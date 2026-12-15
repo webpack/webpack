@@ -25,9 +25,11 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-.b:autofill,.a:autofill {
+.b:autofill,
+.a:autofill {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

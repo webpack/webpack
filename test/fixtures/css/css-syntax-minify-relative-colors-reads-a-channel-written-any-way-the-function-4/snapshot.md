@@ -32,8 +32,9 @@ Stylesheet[0,44]
 
 ```
 a {
-  color: oklch(from oklch(70% .3 30) l c 70);
+  color: oklch(from oklch(70% 0.3 30) l c 70);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

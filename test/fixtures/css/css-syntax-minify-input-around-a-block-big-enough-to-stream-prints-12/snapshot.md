@@ -31,7 +31,7 @@ warning[39,40]:missing-qualified-rule-block warning[78,79]:missing-qualified-rul
 ## prints {"mode":"beautify"}: code
 
 ```
-length 121006, sha256 33b370a492131d37
+length 124407, sha256 2193fc4a61389b88
 @layer x {
   A {
     border-radius: 1px;
@@ -39,16 +39,15 @@ length 121006, sha256 33b370a492131d37
     A {
       -webkit-border-radius: 1px;
       BORDER-RAD;
-      .c0>d0 {
+      .c0 > d0 {
         color: red;
         margin: 1px;
       }
-      .c1>d1 {
-    
+      .c1 > d1 {
+
 …
-x;
       }
-      .c1699>d1699 {
+      .c1699 > d1699 {
         color: red;
         margin: 1700px;
       }
@@ -63,6 +62,7 @@ x;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

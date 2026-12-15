@@ -41,12 +41,14 @@ Stylesheet[0,98]
 ```
 :root {
   --v-265: 71;
-}.x265 {
+}
+.x265 {
   margin: 5px;
   padding: calc(7px * 2);
   border-radius: 4px;
   color: rgb(10 30 70);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

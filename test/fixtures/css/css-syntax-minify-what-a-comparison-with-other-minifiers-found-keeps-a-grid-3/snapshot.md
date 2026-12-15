@@ -28,6 +28,7 @@ a {
   grid-template-rows: [x]1fr;
   grid-template-columns: 1fr;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

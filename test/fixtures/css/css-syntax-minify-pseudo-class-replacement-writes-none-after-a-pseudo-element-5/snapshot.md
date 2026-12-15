@@ -25,6 +25,7 @@ Stylesheet[0,26]
 a:hover::before {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,9 +19,10 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-:lang('en') {
+:lang("en") {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

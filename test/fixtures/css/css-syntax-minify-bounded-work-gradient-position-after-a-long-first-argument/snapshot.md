@@ -24,12 +24,18 @@ Stylesheet[0,849]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 856, sha256 88595c5e579ea6e0
+length 882, sha256 b918a1765e262292
 .a {
-  background: radial-gradient("a                                                                                                                                                                   
+  background: radial-gradient(
+    "a                                                                                                                                                              
 …
-                                                                                                                                                                                       "f(),red,blue);
+                                                                                                                                                                  "
+      f(),
+    red,
+    blue
+  );
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

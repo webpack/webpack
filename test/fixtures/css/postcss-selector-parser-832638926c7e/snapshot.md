@@ -22,9 +22,10 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
-[postcss|href=test] {
+[postcss|href="test"] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

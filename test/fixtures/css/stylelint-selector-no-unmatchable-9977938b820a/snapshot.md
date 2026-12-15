@@ -23,5 +23,14 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
+label:enabled,
+p:checked {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 label:enabled, p:checked {}
 ```

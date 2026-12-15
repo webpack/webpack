@@ -18,5 +18,13 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (prefers-reduced-motion) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (prefers-reduced-motion) {}
 ```

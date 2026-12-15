@@ -30,11 +30,14 @@ Stylesheet[0,51]
 ```
 a {
   color: var(--e);
-}b {
-  color: var(--e);
-}c {
+}
+b {
   color: var(--e);
 }
+c {
+  color: var(--e);
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -18,9 +18,12 @@ Stylesheet[10,36]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* test */
 s {
   p: v;
 }
+/* test */
+
 ```
 
 ## prints {"mode":"minify"}: code

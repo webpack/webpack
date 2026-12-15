@@ -22,7 +22,8 @@ Stylesheet[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m (MAX-WIDTH: 30.0em);
+@custom-media --m (max-width: 30em);
+
 ```
 
 ## prints {"mode":"minify"}: code
@@ -35,4 +36,10 @@ Stylesheet[0,38]
 
 ```
 @custom-media --m (width<=30em);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m (MAX-WIDTH: 30.0em);
 ```

@@ -31,9 +31,11 @@ Stylesheet[0,54]
   background: url(a{b.png);
   color: red;
   top: 1px;
-}.a {
+}
+.a {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

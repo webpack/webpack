@@ -26,8 +26,11 @@ Stylesheet[0,47]
 
 ```
 a {
-  font: italic 2em fOnT-fAmIlY, SANS-SERIF;
+  font:
+    italic 2em fOnT-fAmIlY,
+    sans-serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

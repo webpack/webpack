@@ -19,8 +19,9 @@ Stylesheet[0,31]
 
 ```
 a {
-  margin-inline-start: 0VH;
+  margin-inline-start: 0vh;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,7 +22,9 @@ Stylesheet[0,52]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer default;@import url(theme.css) layer(theme);
+@layer default;
+@import url(theme.css) layer(theme);
+
 ```
 
 ## prints {"mode":"copy"}: code
@@ -30,4 +32,10 @@ Stylesheet[0,52]
 ```
 @layer default;
 @import url(theme.css) layer(theme);
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@layer default;@import url(theme.css) layer(theme);
 ```

@@ -26,6 +26,7 @@ Stylesheet[0,41]
 --- --- .class {
   display: none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

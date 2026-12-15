@@ -17,11 +17,18 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-@test x y;
+@test /*test*/x/*test*/ y;
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @test/*test*/x/*test*/ y;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@test x y;
 ```

@@ -28,7 +28,10 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-.cd .de, .ef > b {}
+.cd .de,
+.ef > b {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

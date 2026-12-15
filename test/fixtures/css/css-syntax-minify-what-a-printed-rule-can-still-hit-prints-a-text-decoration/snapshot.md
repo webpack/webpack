@@ -29,6 +29,7 @@ a {
   text-decoration-color: red;
   text-decoration-thickness: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

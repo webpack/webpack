@@ -51,12 +51,15 @@ Stylesheet[0,246]
 ```
 a {
   filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#80000000',endColorstr='#80000000');
-}b {
+}
+b {
   -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=50)";
   filter: PROGID:DXImageTransform.Microsoft.Alpha(Opacity=50);
-}c {
-  filter: NONE;
 }
+c {
+  filter: none;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,11 +30,12 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (a:b) and (c:d) {
+@supports (a: b) and (c: d) {
   a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

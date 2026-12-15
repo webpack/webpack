@@ -27,8 +27,9 @@ Stylesheet[0,40]
 
 ```
 a {
-  color: color-mix(in hsl,red 150%,#00f);
+  color: color-mix(in hsl, red 150%, #00f);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

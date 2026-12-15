@@ -24,7 +24,7 @@ Stylesheet[0,168021]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 168022, sha256 1b8cff7d05b83931
+length 168024, sha256 962b17329325bfe2
 a {
   color: red;
   color: red;
@@ -42,6 +42,7 @@ a {
   color: red;
 
 …
+color: red;
   color: red;
   color: red;
   color: red;
@@ -54,10 +55,11 @@ a {
   color: red;
   color: red;
   color: red;
-  color: red;
-}b {
+}
+b {
   top: 0px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

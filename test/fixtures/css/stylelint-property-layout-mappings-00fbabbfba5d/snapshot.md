@@ -19,8 +19,9 @@ Stylesheet[0,39]
 
 ```
 a {
-  TRANSITION-PROPERTY: MARGIN-LEFT;
+  transition-property: margin-left;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

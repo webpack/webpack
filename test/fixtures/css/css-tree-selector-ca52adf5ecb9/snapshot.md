@@ -23,6 +23,7 @@ Stylesheet[0,30]
 :where(var(--test)) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

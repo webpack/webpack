@@ -34,9 +34,10 @@ Stylesheet[0,56]
 ```
 .p {
   &:hover {
-    transform: translate3d(1px,0,calc(0% + 2px));
+    transform: translate3d(1px, 0, calc(0% + 2px));
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

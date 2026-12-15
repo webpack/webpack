@@ -25,6 +25,7 @@ Stylesheet[0,48]
 a {
   -webkit-animation: animation-name 1s ease;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

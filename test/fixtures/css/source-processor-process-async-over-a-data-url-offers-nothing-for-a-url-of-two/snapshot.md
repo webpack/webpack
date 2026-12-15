@@ -23,6 +23,7 @@ Stylesheet[0,50]
 a {
   background: url("data:image/svg+xml,<svg/>" "x");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

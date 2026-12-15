@@ -21,6 +21,7 @@ Stylesheet[0,26]
 a {
   -khtml-opacity: 0.5;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,6 +23,7 @@ Stylesheet[0,39]
 a {
   clip-path: ellipse(closest-side 10px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -1,0 +1,4 @@
+[
+	{ "mode": "beautify", "source": "input.css" },
+	{ "mode": "beautify", "printWidth": 40, "tabWidth": 4, "source": "input.css" }
+]

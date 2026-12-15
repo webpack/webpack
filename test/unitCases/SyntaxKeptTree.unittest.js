@@ -166,6 +166,126 @@ describe("kept tree", () => {
 		}
 	});
 
+	it.each([
+		"beautify-stylesheet-blank-lines",
+		"beautify-stylesheet-streamed-blank-lines"
+	])("maps and preserves document gaps in %s", (name) => {
+		const source = fixture("css", name);
+		const processor = new webpack.css.syntax.SourceProcessor();
+		const options = {
+			mode: /** @type {const} */ ("beautify"),
+			source: "input.css"
+		};
+		const direct = processor.process(source, options);
+		const { tree } = processor.process(source, { tree: true });
+		try {
+			expect(processor.process(tree, options)).toEqual(direct);
+			expect(processor.process(tree, options)).toEqual(direct);
+		} finally {
+			tree.release();
+		}
+	});
+
+	it("preserves source gaps when a rule is rewritten by a visitor", () => {
+		// cspell:ignore stylefmt
+		const source = fixture(
+			"css",
+			"prettier-tests-format-css-stylefmt-repo-attr-selector-attr-selector-css-7d5df02fdb5c"
+		);
+		const options = { mode: /** @type {const} */ ("beautify") };
+		const ordinary = new webpack.css.syntax.SourceProcessor().process(
+			source,
+			options
+		).code;
+		const { NodeType } = webpack.css.syntax.parser;
+		const processor = new webpack.css.syntax.SourceProcessor().use({
+			[NodeType.Ident]: (path) => {
+				if (path.value() === "pink") path.setValue("red");
+			}
+		});
+		expect(processor.process(source, options).code).toBe(
+			ordinary.replace("pink", "red")
+		);
+	});
+
+	it.each([
+		"beautify-declaration-fill",
+		"beautify-declaration-fill-streamed",
+		"beautify-declaration-comma-lists",
+		"beautify-declaration-comma-lists-streamed",
+		"beautify-declaration-empty-comma-items",
+		"beautify-escaped-url-layout",
+		"beautify-escaped-url-layout-streamed",
+		"beautify-escaped-url-comment-gap",
+		"beautify-escaped-url-printed-repair",
+		"beautify-declaration-source-gaps",
+		"beautify-declaration-source-gaps-streamed",
+		"beautify-url-padding-escapes",
+		"beautify-grid-source-rows",
+		"beautify-grid-source-rows-opaque",
+		"beautify-grid-source-rows-streamed",
+		"beautify-number-spelling",
+		"beautify-number-spelling-opaque",
+		"beautify-string-quotes",
+		"beautify-string-quotes-opaque",
+		"beautify-string-quotes-unfinished",
+		"beautify-string-quotes-continuations"
+	])("keeps value fill and maps identical for direct and kept %s", (name) => {
+		const source = fixture("css", name);
+		const processor = new webpack.css.syntax.SourceProcessor();
+		for (const printWidth of [40, 80, 120]) {
+			const options = {
+				mode: /** @type {const} */ ("beautify"),
+				printWidth,
+				source: "input.css"
+			};
+			const direct = processor.process(source, options);
+			const { tree } = processor.process(source, { tree: true });
+			try {
+				expect(processor.process(tree, options)).toEqual(direct);
+				expect(processor.process(tree, options)).toEqual(direct);
+				expect(processor.process(direct.code, options).code).toBe(direct.code);
+			} finally {
+				tree.release();
+			}
+		}
+	});
+
+	it("keeps stylesheet line breaks before an unfinished CSS value", () => {
+		const source = fixture("css", "beautify-stylesheet-lines-unfinished-value");
+		for (const mode of /** @type {const} */ (["beautify", "minify"])) {
+			for (const closeAtEnd of [false, true]) {
+				const processor = new webpack.css.syntax.SourceProcessor();
+				const options = { mode, closeAtEnd };
+				const direct = processor.process(source, options);
+				const { tree } = processor.process(source, { tree: true });
+				try {
+					expect(processor.process(tree, options).code).toBe(direct.code);
+					expect(direct.code.endsWith("\n")).toBe(mode === "beautify");
+				} finally {
+					tree.release();
+				}
+			}
+		}
+	});
+
+	it.each([
+		"beautify-stylesheet-open-comment",
+		"beautify-stylesheet-discarded-open-comment"
+	])("keeps the comment tail stable for %s", (name) => {
+		const source = fixture("css", name);
+		const processor = new webpack.css.syntax.SourceProcessor();
+		const options = { mode: /** @type {const} */ ("beautify") };
+		const direct = processor.process(source, options).code;
+		expect(processor.process(direct, options).code).toBe(direct);
+		const { tree } = processor.process(source, { tree: true });
+		try {
+			expect(processor.process(tree, options).code).toBe(direct);
+		} finally {
+			tree.release();
+		}
+	});
+
 	it("refuses a released tree", () => {
 		for (const lang of /** @type {const} */ (["css", "html", "javascript"])) {
 			const processor = PROCESSORS[lang]();

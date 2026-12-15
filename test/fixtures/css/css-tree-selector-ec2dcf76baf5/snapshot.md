@@ -22,9 +22,10 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-:where(.a,,) {
+:where(.a, ,) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

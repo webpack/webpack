@@ -21,6 +21,7 @@ Stylesheet[0,23]
 a {
   ime-mode: active;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

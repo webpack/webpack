@@ -29,11 +29,16 @@ Stylesheet[0,40]
 ```
 a {
   @media {
-    b {}
+    b {
+    }
   }
-  c {}
-  d {}
+
+  c {
+  }
+  d {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -27,20 +27,11 @@ div {
   margin-left: -@leftMargin;
   transform: translateY(-@offset);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 div{margin-left:-@leftMargin;transform:translateY(-@offset)}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-div {
-  margin-left: -@leftMargin;
-  transform: translateY(-@offset);
-}
-
 ```

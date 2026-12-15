@@ -38,13 +38,16 @@ Stylesheet[0,64]
   .b {
     color: red;
   }
-}.q {
+}
+.q {
   left: 0;
-}@media print {
+}
+@media print {
   .a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -18,9 +18,11 @@ Stylesheet[11,24]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* inert */
 .v {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

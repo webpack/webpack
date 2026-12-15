@@ -26,49 +26,58 @@ Stylesheet[0,480]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 831, sha256 2992b030fe130657
+length 850, sha256 370ef676bd517c49
 @layer a {
   .a0 {
     z-index: 0;
   }
-}@layer b {
+}
+@layer b {
   .b0 {
     z-index: 0;
   }
-}@layer a {
+}
+@layer a {
   .a1 {
     z-index: 1;
   }
-}@layer b {
+}
+@layer b {
   .b1 {
     z-index: 1;
   }
-}@layer a {
+}
+@layer a {
   .a2 {
     z-index: 2;
-  }
-}
+ 
 …
-  @media print {
+ia print {
     .m2 {
       top: 2px;
     }
   }
-}@layer b {
+}
+@layer b {
   @media print {
     .n2 {
       top: 2px;
     }
   }
-}@layer c {}@layer c {
+}
+@layer c {
+}
+@layer c {
   .x {
     top: 0;
   }
-}@layer c {
+}
+@layer c {
   .y {
     top: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

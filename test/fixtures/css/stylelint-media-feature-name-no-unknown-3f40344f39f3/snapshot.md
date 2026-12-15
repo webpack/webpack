@@ -21,5 +21,13 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (video-color-gamut: p3) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (video-color-gamut: p3) {}
 ```

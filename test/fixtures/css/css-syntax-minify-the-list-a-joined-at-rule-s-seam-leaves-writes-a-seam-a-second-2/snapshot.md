@@ -34,11 +34,13 @@ Stylesheet[0,80]
 ```
 @layer u {
   @starting-style {
-    .modal-toggle:checked+.modal,.modal:target {
+    .modal-toggle:checked + .modal,
+    .modal:target {
       opacity: 0;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

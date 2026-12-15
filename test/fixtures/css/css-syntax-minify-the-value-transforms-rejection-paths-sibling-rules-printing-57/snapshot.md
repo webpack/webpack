@@ -41,6 +41,7 @@ a {
     e: 3;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

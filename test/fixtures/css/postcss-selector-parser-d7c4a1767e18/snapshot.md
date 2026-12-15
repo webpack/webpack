@@ -20,9 +20,10 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-[name=james] {
+[name="james"] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,9 +25,11 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-selector :--h h1;::--h {
+@custom-selector :--h h1;
+::--h {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

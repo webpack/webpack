@@ -25,11 +25,12 @@ Stylesheet[0,62]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
     padding: env(safe-area-inset-top);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,5 +20,13 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
+a[data-x="foo    bar"] {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a[data-x='foo    bar'] {}
 ```

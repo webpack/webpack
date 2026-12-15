@@ -27,6 +27,7 @@ error[4013,4013]:eof-in-qualified-rule
 .a {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -42,6 +42,7 @@ Stylesheet[0,78]
     color: color(rgba(0, 0, 0) lightness(50%));
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

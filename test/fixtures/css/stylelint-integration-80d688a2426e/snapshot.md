@@ -25,6 +25,7 @@ Stylesheet[0,47]
 a {
   background: linear-gradient(#abc, #00fc);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,6 +22,7 @@ Stylesheet[0,27]
 .foo {
   display: -moz-box;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

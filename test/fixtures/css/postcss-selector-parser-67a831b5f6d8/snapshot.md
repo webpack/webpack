@@ -24,6 +24,7 @@ Stylesheet[0,25]
 svg:not(:root) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

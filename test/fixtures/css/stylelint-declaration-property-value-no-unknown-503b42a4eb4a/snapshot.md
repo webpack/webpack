@@ -29,10 +29,12 @@ Stylesheet[0,73]
 ```
 @property --foo {
   syntax: "<color>";
-}a {
+}
+a {
   --foo: 1px;
   top: var(--foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

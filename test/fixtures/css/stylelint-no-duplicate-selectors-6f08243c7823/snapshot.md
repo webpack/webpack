@@ -70,7 +70,14 @@ Stylesheet[0,76]
 ## prints {"mode":"beautify"}: code
 
 ```
-[a="b"i], [a="b"i], [a ="b"i], [a = "b"i], [a = "b" i], [a = "b" i] {}
+[a="b" i],
+[a="b" i],
+[a="b" i],
+[a="b" i],
+[a="b" i],
+[a="b" i] {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

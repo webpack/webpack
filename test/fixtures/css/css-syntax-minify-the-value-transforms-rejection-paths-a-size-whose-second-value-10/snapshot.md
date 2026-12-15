@@ -20,6 +20,7 @@ Stylesheet[0,24]
 a {
   background-size: cover;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

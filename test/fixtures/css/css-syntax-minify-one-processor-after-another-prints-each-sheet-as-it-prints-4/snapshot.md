@@ -35,11 +35,14 @@ a {
   &:hover {
     b: c;
   }
-}d {
+}
+d {
   e: f;
-}a:hover {
+}
+a:hover {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

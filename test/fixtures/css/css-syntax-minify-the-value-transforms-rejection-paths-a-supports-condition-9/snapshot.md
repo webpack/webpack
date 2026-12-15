@@ -22,11 +22,12 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(:HOVER) {
+@supports selector(:hover) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

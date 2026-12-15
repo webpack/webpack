@@ -21,6 +21,7 @@ Stylesheet[0,13]
 a {
   p: sqrt(1%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

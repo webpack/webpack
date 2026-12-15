@@ -15,3 +15,10 @@ Stylesheet[20,20]
 ```
 /* comment comment*/
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* comment comment*/
+
+```

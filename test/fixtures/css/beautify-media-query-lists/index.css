@@ -1,0 +1,6 @@
+@media screen and (min-width:768px),print and (orientation:landscape) { a { color:red; } }
+@media only screen and (min-width:1000px) and (max-width:1500px) and (orientation:landscape), print and (color), (prefers-reduced-motion:reduce) { b { display:block; } }
+@media screen { @media (min-width:30em), (max-width:60em), (orientation:landscape) { c { color:blue; } } }
+@custom-media --Wide screen and (min-width:768px),print and (orientation:landscape);
+@media screen and (min-width:768px),print and (orientation:landscape) {}
+@media screen and (min-width:768px),print and (orientation:landscape);

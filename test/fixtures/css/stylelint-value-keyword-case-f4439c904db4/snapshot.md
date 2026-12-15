@@ -22,9 +22,10 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-input[type=BLOCK] {
+input[type="BLOCK"] {
   display: block;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

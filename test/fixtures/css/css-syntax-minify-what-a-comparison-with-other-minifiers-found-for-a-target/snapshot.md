@@ -46,7 +46,7 @@ Stylesheet[0,81]
   .s {
     color: red;
   }
-  @supports (x:y) {
+  @supports (x: y) {
     .s {
       color: blue;
     }
@@ -55,9 +55,10 @@ Stylesheet[0,81]
     color: red;
   }
   .s {
-    opacity: .8;
+    opacity: 0.8;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

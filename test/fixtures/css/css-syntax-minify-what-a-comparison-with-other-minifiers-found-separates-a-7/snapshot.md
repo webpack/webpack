@@ -24,6 +24,7 @@ Stylesheet[0,28]
 a {
   padding: var(--a) var(--b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

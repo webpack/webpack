@@ -1,0 +1,21 @@
+a {
+custom:func(1px,1px,1px,func(1px,1px,1px,func(1px,1px,1px)));
+custom:func(1px,
+
+2px);
+custom:very-long-unknown-function(10px,20px,very-long-unknown-function(30px,40px,50px));
+custom:func(+20px, + 20px, -20px, - 20px);
+custom:func(1px+ 2px,1px +2px,1px + 2px);
+custom:func("a,b:c/* text */", "x""y");
+custom:func(/* first */
+/* second */1px,2px/* last */);
+custom:func(1px,,2px);
+custom:func(1px,);
+custom:func("a"var( --raw , "B"  "C" ));
+--raw:func(1px,1px,1px);
+custom:--call(1px,1px,1px);
+composes:foo from"x.css";
+filter:progid:DXImageTransform.Microsoft.Alpha(Opacity=50);
+color:gray(255,50%);
+background:-webkit-gradient(linear,left top,right bottom,from(red),to(blue));
+}

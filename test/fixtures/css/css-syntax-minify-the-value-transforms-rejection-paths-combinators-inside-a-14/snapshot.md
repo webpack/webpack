@@ -29,11 +29,12 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(.a:HOVER > .b) {
+@supports selector(.a:hover > .b) {
   c {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

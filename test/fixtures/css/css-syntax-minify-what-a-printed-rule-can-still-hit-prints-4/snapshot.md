@@ -26,42 +26,43 @@ Stylesheet[0,70699]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110717, sha256 8edf0e84e3e41b3d
+length 114719, sha256 1e28d1f0a9e7722a
 @layer x {
-  .c0>d0 {
+  .c0 > d0 {
     color: red;
     margin: 1px;
   }
-  .c1>d1 {
+  .c1 > d1 {
     color: red;
     margin: 2px;
   }
-  .c2>d2 {
+  .c2 > d2 {
     color: red;
     margin: 3px;
   }
-  .c3>d3 {
+  .c3 > d3 {
     color: red;
-    margin: 4px;
- 
+    margin
 …
-1997>d1997 {
+1997 {
     color: red;
     margin: 1998px;
   }
-  .c1998>d1998 {
+  .c1998 > d1998 {
     color: red;
     margin: 1999px;
   }
-  .c1999>d1999 {
+  .c1999 > d1999 {
     color: red;
     margin: 2000px;
   }
-}@layer x {
+}
+@layer x {
   a {
     b: c;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

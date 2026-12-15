@@ -23,6 +23,7 @@ a {
   margin-block-start: inherit;
   margin-block-end: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

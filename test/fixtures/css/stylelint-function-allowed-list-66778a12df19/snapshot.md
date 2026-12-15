@@ -28,6 +28,7 @@ a {
   width: min(50%, 10px);
   width: 10px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

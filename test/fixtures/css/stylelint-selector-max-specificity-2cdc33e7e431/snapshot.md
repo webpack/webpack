@@ -23,5 +23,13 @@ Stylesheet[0,58]
 ## prints {"mode":"beautify"}: code
 
 ```
+.navigation__item:nth-of-type(4n) .navigation__sub-list {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .navigation__item:nth-of-type(4n) .navigation__sub-list {}
 ```

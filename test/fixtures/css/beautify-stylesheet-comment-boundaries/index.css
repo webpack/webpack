@@ -1,0 +1,13 @@
+/**/-->a {}
+/* before import */<!--@import "x.css";
+b {}-->/* between */<!--c {}
+/* one */<!--/* two */-->/* three */d {}
+<!--/* first */--><!--/* second */-->@media screen {}
+@media screen { /**/-->a {} }
+.tokens {
+  content: "/**/-->" "<!--";
+  --raw:/**/-->;
+  --markers:<!-- -->;
+}
+@unknown /**/-->;
+.last {}<!--/* tail */-->

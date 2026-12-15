@@ -27,9 +27,11 @@ Stylesheet[0,60]
 ## prints {"mode":"beautify"}: code
 
 ```
-input::-moz-placeholder, input::placeholder {
+input::-moz-placeholder,
+input::placeholder {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

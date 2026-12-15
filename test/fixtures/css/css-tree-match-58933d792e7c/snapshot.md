@@ -20,6 +20,7 @@ Stylesheet[0,12]
 a {
   p: #abcdef;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,6 +20,7 @@ Stylesheet[0,15]
 @foo {
   bar: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

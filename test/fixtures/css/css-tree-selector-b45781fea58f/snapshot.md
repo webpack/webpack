@@ -21,9 +21,10 @@ Stylesheet[0,65]
 ## prints {"mode":"beautify"}: code
 
 ```
-:nth-last-child(+3n/**/-/**/2) {
+:nth-last-child(/*test*/+3n/*test*/-/*test*/2/*test*/) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

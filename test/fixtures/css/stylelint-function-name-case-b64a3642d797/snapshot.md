@@ -39,9 +39,10 @@ Stylesheet[0,77]
 ```
 @media (max-width: 10px) {
   a {
-    color: color(Rgb(0, 0, 0) lightness(50%));
+    color: color(rgb(0, 0, 0) lightness(50%));
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

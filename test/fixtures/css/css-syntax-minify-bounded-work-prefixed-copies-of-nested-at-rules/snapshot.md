@@ -24,7 +24,7 @@ Stylesheet[0,584]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1911, sha256 1d7a3dcfa0b36142
+length 1912, sha256 cd45b1d9dd1fd30b
 @document url-prefix() {
   @document url-prefix() {
     @document url-prefix() {
@@ -33,7 +33,7 @@ length 1911, sha256 1d7a3dcfa0b36142
           @document url-prefix() {
             @documen
 …
-                 }
+                }
                         }
                       }
                     }
@@ -47,6 +47,7 @@ length 1911, sha256 1d7a3dcfa0b36142
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

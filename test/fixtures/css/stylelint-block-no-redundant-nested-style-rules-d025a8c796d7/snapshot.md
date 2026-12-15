@@ -25,9 +25,11 @@ Stylesheet[0,25]
 ```
 a {
   @media all {
-    & {}
+    & {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

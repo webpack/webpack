@@ -18,5 +18,13 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:last-of-child {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:last-of-child {}
 ```

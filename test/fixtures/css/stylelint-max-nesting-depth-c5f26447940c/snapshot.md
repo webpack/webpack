@@ -32,12 +32,14 @@ Stylesheet[0,50]
 
 ```
 a {
-  &:hover, &:--custom-pseudo {
+  &:hover,
+  &:--custom-pseudo {
     b {
       top: 0;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

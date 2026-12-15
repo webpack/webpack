@@ -24,6 +24,7 @@ p {
   animation-name: red;
   animation-name: black;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

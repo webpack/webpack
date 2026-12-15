@@ -23,6 +23,7 @@ Stylesheet[0,30]
 view.foo {
   font-size: 14rpx;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

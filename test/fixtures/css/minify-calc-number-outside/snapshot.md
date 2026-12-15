@@ -80,25 +80,39 @@ Stylesheet[140,548]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* A bare number these read as a length of their own, where Gecko refuses the
+   same number inside a `calc()` — so the parentheses stay. */
 .a {
   stroke-width: calc(2);
-}.b {
+}
+.b {
   stroke-dasharray: calc(1000);
-}.c {
+}
+.c {
   stroke-dashoffset: calc(1.5);
-}.d {
+}
+.d {
   -webkit-perspective: calc(1000);
-}.e {
+}
+
+/* The same properties with a unit, and properties that read a number as a
+   number: the fold still writes those bare. */
+.e {
   stroke-width: calc(2px);
-}.f {
+}
+.f {
   stroke-width: calc(1px + 1px);
-}.g {
+}
+.g {
   opacity: calc(0.5);
-}.h {
+}
+.h {
   z-index: calc(2);
-}.i {
+}
+.i {
   width: calc(10px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

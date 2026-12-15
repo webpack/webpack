@@ -44,11 +44,14 @@ Stylesheet[0,161]
       @contents;
     }
   }
-}body {
+}
+
+body {
   @apply --qux-baz {
     ascent-override: foo;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

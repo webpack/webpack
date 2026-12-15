@@ -19,8 +19,9 @@ Stylesheet[0,25]
 
 ```
 a {
-  font-family: SERIF;
+  font-family: serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

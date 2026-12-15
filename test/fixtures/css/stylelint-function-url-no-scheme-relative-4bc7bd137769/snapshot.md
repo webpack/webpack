@@ -17,11 +17,18 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url('https://www.example.org/foo.css');
+@import url("https://www.example.org/foo.css");
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(https://www.example.org/foo.css);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url('https://www.example.org/foo.css');
 ```

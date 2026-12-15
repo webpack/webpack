@@ -28,6 +28,7 @@ a {
   transition-property: opacity;
   transition: opacity 1s linear;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

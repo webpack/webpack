@@ -23,6 +23,7 @@ a {
   --L: 1;
   --l: 2;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

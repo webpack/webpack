@@ -20,8 +20,9 @@ Stylesheet[0,34]
 
 ```
 a {
-  background-position: LEFT BOTTOM;
+  background-position: left bottom;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

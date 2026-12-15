@@ -216,38 +216,51 @@ Stylesheet[147,1108]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* A lowering that writes several rules still offers each one to the rules
+   around it: the join, and the drop of a rule a later copy restates. */
 .a {
   width: 1px;
   .x {
     color: red;
   }
-}.mid {
+}
+.mid {
   color: teal;
-}.a {
+}
+.a {
   height: 2px;
   .x {
     color: red;
   }
-}.p {
+}
+.p {
   color: blue;
-}.q {
+}
+.q {
   .r {
     color: blue;
   }
   .s {
     color: green;
   }
-}.t {
+}
+
+/* A lowering that empties its rule writes one a later copy can take back. */
+.t {
   .u {
     color: navy;
   }
-}.t {
+}
+.t {
   --c: 1;
   color: navy;
   .u {
     color: navy;
   }
-}.v {
+}
+
+/* A nested rule a later copy restates parts no declarations from the rules. */
+.v {
   .w {
     top: 0;
   }
@@ -255,36 +268,51 @@ Stylesheet[147,1108]
   .w {
     top: 0;
   }
-}.y {
+}
+
+/* A rule a cut shrinks into a copy of an earlier one makes that one dead. */
+.y {
   --c: 1;
   color: olive;
-}.z {
+}
+.z {
   top: 1px;
-}.y {
+}
+.y {
   --c: 1;
   .y {
     color: olive;
   }
   color: olive;
-}.y {
+}
+.y {
   .y {
     color: olive;
   }
   --c: 1;
   color: olive;
-}.k .l {
+}
+
+/* A block a later copy took out parts the two rules it stood between. */
+.k .l {
   left: 0;
-}@media print {
+}
+@media print {
   .k .l {
     left: 0;
   }
-}.l .m {
+}
+.l .m {
   left: 0;
-}@media print {
+}
+@media print {
   .k .l {
     left: 0;
   }
-}.e {
+}
+
+/* An empty selector in a list the printer keeps has no descendant to part. */
+.e {
   f: (1) [2], {
     g: h;
   }
@@ -292,6 +320,7 @@ Stylesheet[147,1108]
     top: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

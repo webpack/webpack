@@ -39,7 +39,17 @@ Stylesheet[0,84]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media ((a )) {}@container (/**/) {}@supports ()or é( )or () {}@media (é( )) {}a(a/**/a) {}
+@media ((a )) {
+}
+@container (/**/) {
+}
+@supports () or é( ) or () {
+}
+@media (é( )) {
+}
+a(a/**/a) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

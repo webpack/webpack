@@ -27,9 +27,11 @@ Stylesheet[0,41]
 ```
 :dir(rtl) {
   color: red;
-}:dir(ltr) {
+}
+:dir(ltr) {
   color: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -31,5 +31,13 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (width < 600px) and (height < 600px) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (width < 600px) and (height < 600px) {}
 ```

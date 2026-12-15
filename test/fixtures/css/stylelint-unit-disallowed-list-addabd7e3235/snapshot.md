@@ -20,8 +20,9 @@ Stylesheet[0,34]
 
 ```
 @font-face {
-  color: U+0100-024F;
+  color: u+0100-024F;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

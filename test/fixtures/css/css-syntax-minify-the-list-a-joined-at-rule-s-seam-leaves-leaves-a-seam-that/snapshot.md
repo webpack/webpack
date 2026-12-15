@@ -33,11 +33,13 @@ Stylesheet[0,55]
   .b {
     color: red;
   }
-}@media print {
+}
+@media print {
   .a {
     color: blue;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

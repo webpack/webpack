@@ -17,9 +17,11 @@ Stylesheet[16,29]
 ## prints {"mode":"beautify"}: code
 
 ```
+/*test comment*/
 h2 {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

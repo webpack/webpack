@@ -21,3 +21,10 @@ error[4,4]:eof-in-comment
 ```
 /* x
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* x*/
+
+```

@@ -24,7 +24,7 @@ s[33001]: Declaration[285901,285915] name="margin-top" name[285901,285911] value
 ## prints {"mode":"beautify"}: code
 
 ```
-length 417927, sha256 933b938d9307fea6
+length 417928, sha256 6a302b725dd75105
 a {
   margin: 0;
   x0: 1;
@@ -48,7 +48,7 @@ a {
   x18: 1;
   x
 …
-x32986: 1;
+32986: 1;
   x32987: 1;
   x32988: 1;
   x32989: 1;
@@ -64,6 +64,7 @@ x32986: 1;
   x32999: 1;
   margin-top: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

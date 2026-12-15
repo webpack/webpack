@@ -20,7 +20,9 @@ Stylesheet[0,12]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not(a) {}
+:not(a) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -23,11 +23,11 @@ Stylesheet[0,12]
 
 ```
 @v w x y z;
+
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
 @v w x y z;
-
 ```

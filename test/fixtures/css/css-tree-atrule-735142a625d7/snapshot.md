@@ -32,5 +32,13 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
+@supports (not (flex: 1)) or (grid: support) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @supports (not (flex: 1)) or (grid: support) {}
 ```

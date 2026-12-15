@@ -27,6 +27,7 @@ Stylesheet[0,45]
 a {
   content: attr(data-foo type(<string>));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,6 +24,7 @@ Stylesheet[0,32]
 a {
   anchor-name: --bar, --qux;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

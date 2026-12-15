@@ -19,8 +19,9 @@ Stylesheet[0,20]
 
 ```
 .foo {
-  color: #ABCDEF;
+  color: #abcdef;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

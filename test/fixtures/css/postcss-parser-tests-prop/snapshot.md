@@ -27,11 +27,12 @@ warning[22,23]:missing-qualified-rule-block warning[93,94]:missing-qualified-rul
 
 ```
 a {
-  *color : black;
+  *color: black;
   _background: white;
-  font-size: big;
+  font-size/**/: big;
   $(var)-size: 100%;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

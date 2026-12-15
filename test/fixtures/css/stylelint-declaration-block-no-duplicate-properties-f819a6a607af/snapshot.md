@@ -24,6 +24,7 @@ p {
   width: min-content;
   width: max-content;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

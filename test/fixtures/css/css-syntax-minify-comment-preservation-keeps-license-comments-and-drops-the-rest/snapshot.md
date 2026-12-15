@@ -17,9 +17,12 @@ Stylesheet[11,35]
 ## prints {"mode":"beautify"}: code
 
 ```
-/*! keep */a {
+/*! keep */
+/* drop */
+a {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

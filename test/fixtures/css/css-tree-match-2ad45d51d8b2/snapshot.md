@@ -23,8 +23,9 @@ Stylesheet[0,28]
 
 ```
 a {
-  p: -MOZ-CALC(1deg + 1grad);
+  p: -moz-calc(1deg + 1grad);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

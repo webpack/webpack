@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Colon :\"],[\"Ident none\"],[\"Semicolon ;\"]",
+    "why": "Beautify declaration-like brace-block formatting writes a terminator after the final inner declaration; the conservative component-value digest retains that semicolon."
+  }
+]

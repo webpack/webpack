@@ -23,6 +23,7 @@ Stylesheet[0,21]
 a:lang(en) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

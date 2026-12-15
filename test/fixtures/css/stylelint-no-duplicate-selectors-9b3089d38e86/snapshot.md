@@ -26,10 +26,15 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}@media print {
-  a {}
-  a {}
+a {
 }
+@media print {
+  a {
+  }
+  a {
+  }
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

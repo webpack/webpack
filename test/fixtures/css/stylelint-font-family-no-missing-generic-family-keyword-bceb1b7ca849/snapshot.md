@@ -28,8 +28,11 @@ Stylesheet[0,63]
 
 ```
 a {
-  font: normal 14px/32px -apple-system, BlinkMacSystemFont;
+  font:
+    normal 14px/32px -apple-system,
+    BlinkMacSystemFont;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

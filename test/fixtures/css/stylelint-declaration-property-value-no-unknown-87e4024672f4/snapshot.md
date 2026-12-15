@@ -30,6 +30,7 @@ Stylesheet[0,32]
 a {
   width: calc(10px * 2 / 2);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

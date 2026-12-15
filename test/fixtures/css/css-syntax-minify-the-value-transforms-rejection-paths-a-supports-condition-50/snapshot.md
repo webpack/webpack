@@ -25,11 +25,12 @@ Stylesheet[0,42]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports not (opacity:00.5) {
+@supports not (opacity: 00.5) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

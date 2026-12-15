@@ -21,6 +21,7 @@ Stylesheet[0,13]
 a {
   --x: lab(50%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

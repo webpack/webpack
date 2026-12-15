@@ -19,8 +19,9 @@ Stylesheet[0,11]
 
 ```
 a {
-  b: é é;
+  b: é/**/é;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

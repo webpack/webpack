@@ -32,11 +32,18 @@ Stylesheet[0,72]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import 'foo.css' supports(display: flex) screen and (max-width: 400px);
+@import "foo.css" supports(display: flex) screen and (max-width: 400px);
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import "foo.css" supports(display:flex) screen and (width<=400px);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import 'foo.css' supports(display: flex) screen and (max-width: 400px);
 ```

@@ -23,8 +23,10 @@ Stylesheet[0,28]
 
 ```
 [target] {
-  &[attribute] {}
+  &[attribute] {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

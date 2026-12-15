@@ -44,11 +44,14 @@ error[84,84]:eof-in-qualified-rule
 ```
 a:hover::before {
   color: red;
-}a::before {
-  color: red;
-}a {
+}
+a::before {
   color: red;
 }
+a {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

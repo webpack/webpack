@@ -20,6 +20,7 @@ Stylesheet[0,17]
 #ident {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

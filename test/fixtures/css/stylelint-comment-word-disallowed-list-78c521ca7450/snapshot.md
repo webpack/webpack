@@ -15,3 +15,10 @@ Stylesheet[16,16]
 ```
 /** bad-word **/
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/** bad-word **/
+
+```

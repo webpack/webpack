@@ -21,7 +21,9 @@ Stylesheet[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
-[data-style='value'][data-loading] {}
+[data-style="value"][data-loading] {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

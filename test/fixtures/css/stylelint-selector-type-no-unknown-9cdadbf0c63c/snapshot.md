@@ -16,5 +16,13 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
+feDropShadow {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 feDropShadow {}
 ```

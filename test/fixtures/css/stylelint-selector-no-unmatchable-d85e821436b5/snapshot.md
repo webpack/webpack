@@ -19,5 +19,13 @@ Stylesheet[0,10]
 ## prints {"mode":"beautify"}: code
 
 ```
+:host a {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :host a {}
 ```

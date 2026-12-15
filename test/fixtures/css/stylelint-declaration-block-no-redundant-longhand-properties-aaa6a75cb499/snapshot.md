@@ -34,10 +34,11 @@ Stylesheet[0,153]
 ```
 a {
   transition-delay: 500ms, 1s;
-  transition-duration: 250ms,2s;
+  transition-duration: 250ms, 2s;
   transition-timing-function: ease-in-out;
   transition-property: transform, visibility;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

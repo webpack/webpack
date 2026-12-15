@@ -42,6 +42,7 @@ a {
   --bar: 2;
   color: if(style(--foo: --bar): red; else: green;);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

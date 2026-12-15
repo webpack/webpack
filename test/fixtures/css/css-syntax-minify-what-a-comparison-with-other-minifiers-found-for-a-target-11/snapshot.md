@@ -30,11 +30,12 @@ Stylesheet[0,44]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (mask-image:none) or (x:y) {
+@supports (mask-image: none) or (x: y) {
   a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

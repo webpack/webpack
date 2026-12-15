@@ -25,6 +25,7 @@ Stylesheet[0,26]
 a {
   color: gray(0, 100%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

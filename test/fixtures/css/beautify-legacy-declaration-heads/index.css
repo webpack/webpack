@@ -1,0 +1,19 @@
+a {
+  +color:red;
+  *+color:red;
+  *zoom:1;
+  _width:200px;
+  +width  :  1px;
+  +\63 olor :red;
+  +content:/* lead */"a:b,c";
+  +content:  /* one */ /* two */  "a:b,c";
+  +custom:func( one,two ) url("https://example.test/a:b,c");
+  +empty:;
+  +comment:/* only */;
+  ++color:red;
+  + color:red;
+  +12:red;
+  +$name:red;
+  +--value:   raw;
+  .item:hover { color:red; }
+}

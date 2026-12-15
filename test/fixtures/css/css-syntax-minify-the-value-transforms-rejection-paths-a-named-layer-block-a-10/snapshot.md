@@ -31,11 +31,13 @@ Stylesheet[0,47]
   i {
     top: 0;
   }
-}/*! keep */@layer a {
+} /*! keep */
+@layer a {
   j {
     top: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

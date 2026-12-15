@@ -22,6 +22,7 @@ Stylesheet[0,22]
 a:autofill {
   color: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

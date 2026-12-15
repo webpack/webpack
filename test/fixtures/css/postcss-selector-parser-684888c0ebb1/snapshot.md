@@ -20,6 +20,7 @@ Stylesheet[0,12]
 * {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

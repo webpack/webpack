@@ -34,8 +34,9 @@ Stylesheet[0,53]
 
 ```
 a {
-  color: rgb(from color-mix(in oklch,red,blue) r g b);
+  color: rgb(from color-mix(in oklch, red, blue) r g b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,9 +23,11 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-z,@import "x";a {
+z,
+@import "x";a {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

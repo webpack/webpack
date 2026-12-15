@@ -15,3 +15,10 @@ Stylesheet[23,23]
 ```
 /* stylelint-disable */
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* stylelint-disable */
+
+```

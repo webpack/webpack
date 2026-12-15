@@ -34,11 +34,13 @@ warning[12,13]:newline-in-string
 ```
 a {
   --x: f("abc
-  y);
+ y);
   color: red;
-}b {
+}
+b {
   c: d;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

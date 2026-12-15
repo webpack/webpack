@@ -1,0 +1,7 @@
+@import "a.css" screen and (orientation:landscape);
+@import /* url */"a.css"/* media */screen and (orientation:landscape)/* end */;
+@import url("a.css") supports(display:grid) screen and (min-width:.5px), print and (min-width:.75px);
+@media only screen and (min-device-pixel-ratio:.5), only screen and (min-device-pixel-ratio : .5), print and (width : .75px) {}
+@custom-media --feature screen and (width : .5px), print and (width : .75px);
+@import "a.css" screen and (future-feature : .5);
+@media (future-feature : .5), (--custom: .5), (not all) {}

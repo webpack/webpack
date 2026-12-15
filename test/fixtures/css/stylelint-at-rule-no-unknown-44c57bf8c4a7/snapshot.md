@@ -17,4 +17,17 @@ Stylesheet[0,45]
 
 ```
 @namespace url(http://www.w3.org/1999/xhtml);
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@namespace url(http://www.w3.org/1999/xhtml);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@namespace url(http://www.w3.org/1999/xhtml);
 ```

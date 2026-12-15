@@ -27,6 +27,7 @@ a {
   b: url(x\
 y);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

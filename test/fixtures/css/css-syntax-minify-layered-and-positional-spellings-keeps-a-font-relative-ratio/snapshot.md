@@ -18,8 +18,9 @@ Stylesheet[0,20]
 
 ```
 a {
-  width: .27777778em;
+  width: 0.27777778em;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,9 +30,10 @@ Stylesheet[0,56]
 ```
 .p {
   @media (width>=600px) {
-    transform: translate(1px,-2vw);
+    transform: translate(1px, -2vw);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,10 +27,11 @@ Stylesheet[0,89]
 
 ```
 a {
-  grid-template-rows: repeat(2,1px);
+  grid-template-rows: repeat(2, 1px);
   grid-template-columns: 3px;
   grid-template-areas: "a" "b";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

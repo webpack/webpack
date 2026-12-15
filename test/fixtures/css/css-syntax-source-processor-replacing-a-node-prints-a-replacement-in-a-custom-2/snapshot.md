@@ -25,6 +25,7 @@ Stylesheet[0,28]
 a {
   --x: foo  #f00 bar(#f00);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
@@ -39,6 +40,7 @@ a{--x:foo #f00 bar(#f00)}
 a {
   --x: foo  blue bar(blue);
 }
+
 ```
 
 ## prints {"mode":"beautify","visit":{"types":["Hash"],"exit":false,"at":[{"type":"Hash","do":"replace","with":"blue"}]}}: visits

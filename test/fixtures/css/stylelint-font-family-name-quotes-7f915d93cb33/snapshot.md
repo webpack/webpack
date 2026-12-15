@@ -25,8 +25,9 @@ Stylesheet[0,50]
 
 ```
 a {
-  font-family: 'Hawaii 5-0', "Arial", cursive;
+  font-family: "Hawaii 5-0", "Arial", cursive;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

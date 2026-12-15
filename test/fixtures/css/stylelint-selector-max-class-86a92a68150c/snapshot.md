@@ -23,5 +23,13 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
+.ab.cd[disabled]:hover {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .ab.cd[disabled]:hover {}
 ```

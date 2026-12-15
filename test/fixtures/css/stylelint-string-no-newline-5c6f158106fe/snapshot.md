@@ -22,8 +22,9 @@ Stylesheet[0,34]
 
 ```
 a::before {
-  content: 'one\Atwo';
+  content: "one\Atwo";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

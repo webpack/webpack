@@ -25,6 +25,7 @@ Stylesheet[0,34]
 input[type=10px] {
   margin: 10em;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

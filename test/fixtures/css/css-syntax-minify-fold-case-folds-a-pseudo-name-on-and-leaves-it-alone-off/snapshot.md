@@ -19,9 +19,10 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-:NTH-CHILD(2n) {
+:nth-child(2n) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

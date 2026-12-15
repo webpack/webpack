@@ -25,6 +25,7 @@ Stylesheet[0,24]
     foo: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

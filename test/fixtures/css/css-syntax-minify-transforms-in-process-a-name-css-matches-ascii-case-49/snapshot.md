@@ -20,9 +20,10 @@ Stylesheet[0,31]
 
 ```
 a {
-  position: ABSOLUTE;
-  float: LEFT;
+  position: absolute;
+  float: left;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

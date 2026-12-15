@@ -27,9 +27,10 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-:nth-child(2n+1 of li,.test) {
+:nth-child(2n + 1 of li,.test) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

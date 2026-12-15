@@ -20,8 +20,9 @@ Stylesheet[0,31]
 
 ```
 .foo {
-  dIsPlAy: -webkit-flex;
+  display: -webkit-flex;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

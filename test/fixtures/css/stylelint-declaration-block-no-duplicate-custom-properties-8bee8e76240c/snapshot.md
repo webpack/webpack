@@ -24,6 +24,7 @@ a {
   --custom-property: 1;
   --cUstOm-prOpErtY: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

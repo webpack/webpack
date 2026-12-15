@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "respelling leading-zero",
+    "contains": "    .500PX\n      -> 0.500PX",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: unknown at-rule preludes preserve a leading zero added by respelling, exactly as before this change."
+  },
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Function not\",[\"Ident unknown\"]",
+    "why": "Beautify supports recovery separates not(unknown:1) into the condition keyword not and a parenthesized block."
+  }
+]

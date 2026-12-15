@@ -25,7 +25,7 @@ Stylesheet[0,245]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1107, sha256 b17c5e6a0df42f6a
+length 1108, sha256 40aefcfbdd3c75b7
 a:autofill {
   a:autofill {
     a:autofill {
@@ -37,7 +37,7 @@ a:autofill {
                 a:autofill {
            
 …
-                 }
+                }
                         }
                       }
                     }
@@ -51,6 +51,7 @@ a:autofill {
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

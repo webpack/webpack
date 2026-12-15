@@ -24,8 +24,9 @@ Stylesheet[0,45]
 
 ```
 a {
-  content: '[' counter(COUNTER-NAME) ']';
+  content: "[" counter(COUNTER-NAME) "]";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

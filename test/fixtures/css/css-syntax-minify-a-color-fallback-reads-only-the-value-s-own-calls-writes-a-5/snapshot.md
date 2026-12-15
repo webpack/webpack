@@ -31,9 +31,10 @@ Stylesheet[0,87]
 
 ```
 .a {
-  color: color-mix(in srgb,red,blue);
+  color: color-mix(in srgb, red, blue);
   background: url(x color-mix(in srgb,red,blue) "a");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

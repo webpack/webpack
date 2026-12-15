@@ -29,9 +29,11 @@ Stylesheet[0,33]
 a {
   --x: a /*! k */ b;
   y: #f00;
-}b {
+}
+b {
   c: d;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

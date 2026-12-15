@@ -22,6 +22,7 @@ Stylesheet[0,17]
 a {
   animation: x 1s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

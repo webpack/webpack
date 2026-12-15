@@ -26,9 +26,13 @@ Stylesheet[0,31]
 ```
 .a {
   x: 1;
-}@starting-style {}.b {
+}
+@starting-style {
+}
+.b {
   y: 2;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

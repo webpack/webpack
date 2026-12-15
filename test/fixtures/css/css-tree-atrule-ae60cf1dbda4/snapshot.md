@@ -21,8 +21,10 @@ Stylesheet[0,21]
 
 ```
 @font-face {
-  a:b {}
+  a:b {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

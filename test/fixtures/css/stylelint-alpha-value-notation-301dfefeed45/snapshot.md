@@ -35,6 +35,7 @@ Stylesheet[0,60]
 a {
   color: oklch(from #fff 56.29% 19.86 10 / var(--alpha));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

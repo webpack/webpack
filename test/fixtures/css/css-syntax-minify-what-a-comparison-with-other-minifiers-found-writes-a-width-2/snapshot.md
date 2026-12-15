@@ -27,8 +27,9 @@ Stylesheet[0,37]
 
 ```
 a {
-  width: calc(1px*calc(1 - var(--r)));
+  width: calc(1px * calc(1 - var(--r)));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

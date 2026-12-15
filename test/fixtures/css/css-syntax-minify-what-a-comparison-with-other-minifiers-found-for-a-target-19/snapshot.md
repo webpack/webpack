@@ -29,11 +29,12 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (selector(a)) or (x:y) {
+@supports (selector(a)) or (x: y) {
   a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

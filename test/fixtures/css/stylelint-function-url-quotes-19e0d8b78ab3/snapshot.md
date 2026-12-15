@@ -22,6 +22,7 @@ Stylesheet[0,54]
 a {
   background: url(foo.svg crossorigin(anonymous));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,6 +25,7 @@ a {
     opacity: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

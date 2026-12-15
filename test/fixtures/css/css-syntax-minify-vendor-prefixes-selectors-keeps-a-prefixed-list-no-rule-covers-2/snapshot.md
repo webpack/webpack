@@ -27,9 +27,11 @@ Stylesheet[0,52]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a::-moz-placeholder,.b::-moz-placeholder {
+.a::-moz-placeholder,
+.b::-moz-placeholder {
   opacity: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

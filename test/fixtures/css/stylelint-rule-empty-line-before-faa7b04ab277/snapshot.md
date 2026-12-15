@@ -29,10 +29,12 @@ Stylesheet[0,65]
 ```
 .foo {
   text-align: center;
+
   .bar {
     font-style: italic;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,8 +24,9 @@ error[6,6]:eof-in-string
 
 ```
 a {
-  b: '}';
+  b: "}";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

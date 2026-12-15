@@ -24,8 +24,10 @@ Stylesheet[0,14]
 a {
   b: 1;
   c: 2;
-  d {}
+  d {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

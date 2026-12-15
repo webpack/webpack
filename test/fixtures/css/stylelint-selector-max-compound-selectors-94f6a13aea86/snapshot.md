@@ -40,9 +40,11 @@ Stylesheet[0,49]
 ```
 .a {
   @nest .b:not(:hover, :focus) & {
-    & .c {}
+    & .c {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

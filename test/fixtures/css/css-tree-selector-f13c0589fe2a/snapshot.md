@@ -22,6 +22,7 @@ Stylesheet[0,18]
 :dir(1) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

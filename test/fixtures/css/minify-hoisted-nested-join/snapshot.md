@@ -213,6 +213,9 @@ Stylesheet[176,1485]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* Hoisting writes a nested rule out on its own, and two of them printing one
+   block are neighbors nowhere else — so the join is offered there or left to
+   a second pass. */
 .a {
   .x {
     top: 0;
@@ -220,7 +223,10 @@ Stylesheet[176,1485]
   .y {
     top: 0;
   }
-}.b {
+}
+
+/* A run of them ends as one list, in the printer's own order. */
+.b {
   .q {
     left: 0;
   }
@@ -230,7 +236,11 @@ Stylesheet[176,1485]
   .o {
     left: 0;
   }
-}.c {
+}
+
+/* The rule the hoist emptied stands in front of the run and prints the same
+   block, so it joins too. */
+.c {
   right: 0;
   .x {
     right: 0;
@@ -238,7 +248,10 @@ Stylesheet[176,1485]
   .y {
     right: 0;
   }
-}.d {
+}
+
+/* One that prints another block is left where it was written. */
+.d {
   bottom: 1px;
   .x {
     bottom: 0;
@@ -246,7 +259,10 @@ Stylesheet[176,1485]
   .y {
     bottom: 0;
   }
-}.e {
+}
+
+/* A rule printing another block parts the run. */
+.e {
   .x {
     margin: 0;
   }
@@ -256,7 +272,10 @@ Stylesheet[176,1485]
   .z {
     margin: 0;
   }
-}@media print {
+}
+
+/* Under the at-rule they were written in. */
+@media print {
   .f {
     .x {
       padding: 0;
@@ -265,40 +284,60 @@ Stylesheet[176,1485]
       padding: 0;
     }
   }
-}.g {
+}
+
+/* A declaration after a nested rule is read after it, so this block keeps its
+   nesting and there is no run to join. */
+.g {
   top: 0;
   .x {
     top: 0;
   }
   left: 0;
-}.h {
+}
+
+/* The hoist writes a rule out on its own, so what stands either side of it is
+   its neighbor — and neighbors printing one block are one rule. */
+.h {
   color: teal;
-}.i {
+}
+.i {
   .x {
     color: teal;
   }
-}.j {
+}
+
+/* Two hoists meeting, and a rule the hoist had nothing to do with. */
+.j {
   .x {
     outline-width: 1px;
   }
-}.k {
+}
+.k {
   .y {
     outline-width: 1px;
   }
-}.l {
+}
+.l {
   outline-color: red;
-}.m {
+}
+.m {
   .x {
     outline-color: red;
   }
-}.n {
+}
+
+/* A run that took its own parent in is one rule too. */
+.n {
   order: 3;
-}.o {
+}
+.o {
   order: 3;
   .x {
     order: 3;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

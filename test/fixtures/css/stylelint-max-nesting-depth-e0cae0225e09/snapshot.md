@@ -33,11 +33,13 @@ Stylesheet[0,38]
 ```
 a {
   b {
-    &:hover, &:focus {
+    &:hover,
+    &:focus {
       top: 0;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

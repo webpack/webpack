@@ -33,7 +33,13 @@ Stylesheet[73,256]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::before, a::before, a::before {}
+/* stylelint-disable-next-line selector-pseudo-element-disallowed-list */
+a::before, /* stylelint-disable-next-line selector-pseudo-element-disallowed-list */
+a::before,
+/* stylelint-disable-next-line selector-pseudo-element-disallowed-list */
+a::before {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

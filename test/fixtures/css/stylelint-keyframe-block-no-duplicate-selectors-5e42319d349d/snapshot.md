@@ -32,9 +32,16 @@ Stylesheet[0,269]
 
 ```
 @keyframes foo {
-  from {}
-  from, from, from {}
+  from {
+  }
+  /* stylelint-disable-next-line keyframe-block-no-duplicate-selectors */
+  from, /* stylelint-disable-next-line keyframe-block-no-duplicate-selectors */
+  from,
+  /* stylelint-disable-next-line keyframe-block-no-duplicate-selectors */
+  from {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

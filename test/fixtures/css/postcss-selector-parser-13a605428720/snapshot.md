@@ -20,9 +20,10 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not() {
+:not(/*c*/) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

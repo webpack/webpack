@@ -23,8 +23,10 @@ Stylesheet[0,16]
 
 ```
 a {
-  & :host {}
+  & :host {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

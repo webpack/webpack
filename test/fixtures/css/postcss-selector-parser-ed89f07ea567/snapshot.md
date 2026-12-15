@@ -20,6 +20,7 @@ Stylesheet[0,18]
 #\31 23 {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

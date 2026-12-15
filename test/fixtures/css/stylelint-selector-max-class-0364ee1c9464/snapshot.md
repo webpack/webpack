@@ -26,5 +26,13 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
+.ab.cd.ef :not(.gh) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .ab.cd.ef :not(.gh) {}
 ```

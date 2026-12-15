@@ -27,5 +27,13 @@ Stylesheet[0,62]
 ## prints {"mode":"beautify"}: code
 
 ```
+@supports (box-shadow: something var(--complex) !important) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @supports (box-shadow: something var(--complex) !important) {}
 ```

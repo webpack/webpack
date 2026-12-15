@@ -25,6 +25,7 @@ Stylesheet[0,51]
 a {
   background: url(red) no-repeat rebeccapurple;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

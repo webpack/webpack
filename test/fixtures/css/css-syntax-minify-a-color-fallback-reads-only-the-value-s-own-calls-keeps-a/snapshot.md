@@ -26,8 +26,9 @@ Stylesheet[0,50]
 
 ```
 .a {
-  background: "oklch(.7 .2 150)" oklch(.7 .2 150);
+  background: "oklch(.7 .2 150)" oklch(0.7 0.2 150);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

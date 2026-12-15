@@ -21,7 +21,9 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
-[href$=.pdf] {}
+[href$=.pdf] {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

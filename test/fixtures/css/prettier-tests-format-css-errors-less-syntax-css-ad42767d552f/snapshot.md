@@ -25,6 +25,7 @@ warning[14,15]:missing-qualified-rule-block
 a {
   .bordered();
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

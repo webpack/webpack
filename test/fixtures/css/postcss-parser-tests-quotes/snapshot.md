@@ -25,8 +25,9 @@ Stylesheet[0,63]
 ```
 a::before {
   content: ";'@ /**/\"";
-  content: '\'"\\';
+  content: "'\"\\";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

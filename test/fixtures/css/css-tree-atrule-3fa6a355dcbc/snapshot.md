@@ -15,5 +15,18 @@ Stylesheet[0,9]
 ## prints {"mode":"beautify"}: code
 
 ```
+@atrule !;
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@atrule!;
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @atrule!;
 ```

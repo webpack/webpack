@@ -29,11 +29,14 @@ Stylesheet[0,40]
 ```
 a {
   width: var(--a);
-}b {
+}
+b {
   x: 1;
-}a {
+}
+a {
   width: var(--b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

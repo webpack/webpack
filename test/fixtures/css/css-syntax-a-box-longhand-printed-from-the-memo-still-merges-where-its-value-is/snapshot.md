@@ -29,12 +29,14 @@ Stylesheet[0,85]
 ```
 a {
   margin-top: 1px;
-}b {
+}
+b {
   margin-top: 1px;
   margin-right: 2px;
   margin-bottom: 3px;
   margin-left: 4px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

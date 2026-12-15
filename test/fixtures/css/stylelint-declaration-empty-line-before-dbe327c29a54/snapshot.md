@@ -23,9 +23,12 @@ Stylesheet[0,34]
 
 ```
 a {
-  @media all {}
+  @media all {
+  }
+
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

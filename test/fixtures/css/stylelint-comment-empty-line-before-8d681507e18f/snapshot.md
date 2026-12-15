@@ -22,8 +22,10 @@ Stylesheet[0,48]
 ```
 a {
   color: pink;
+  /* ignore-at-start */
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

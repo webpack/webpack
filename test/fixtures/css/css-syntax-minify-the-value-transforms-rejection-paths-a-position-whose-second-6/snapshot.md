@@ -22,6 +22,7 @@ Stylesheet[0,26]
 a {
   object-position: 25% 50%;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,8 +28,9 @@ Stylesheet[0,46]
 
 ```
 a {
-  color: color(rgb(0,0,0) lightness(50%));
+  color: color(rgb(0, 0, 0) lightness(50%));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

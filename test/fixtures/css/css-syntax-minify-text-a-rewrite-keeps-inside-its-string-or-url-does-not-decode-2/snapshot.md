@@ -22,6 +22,7 @@ Stylesheet[0,65]
 .a {
   background: url("data:text/css,/* %2%41/ .x{color:red} /* */");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

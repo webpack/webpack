@@ -32,13 +32,16 @@ Stylesheet[0,55]
 ```
 .a {
   color: red;
-}@keyframes k {
+}
+@keyframes k {
   from {
     opacity: 0;
   }
-}.c {
+}
+.c {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

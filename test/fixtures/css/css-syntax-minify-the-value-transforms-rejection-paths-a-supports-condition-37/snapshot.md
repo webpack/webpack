@@ -28,11 +28,18 @@ Stylesheet[0,59]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url(a.css) (min-width:400px) and (max-width:800px);
+@import url(a.css) (min-width: 400px) and (max-width: 800px);
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(a.css) (400px<=width<=800px);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(a.css) (min-width:400px) and (max-width:800px);
 ```

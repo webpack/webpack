@@ -17,4 +17,17 @@ Stylesheet[0,18]
 
 ```
 @import "foo.css";
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import "foo.css";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import "foo.css";
 ```

@@ -24,6 +24,7 @@ Stylesheet[0,33]
 button:not([disabled]) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

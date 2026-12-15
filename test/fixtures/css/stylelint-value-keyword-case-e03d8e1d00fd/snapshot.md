@@ -21,6 +21,7 @@ Stylesheet[0,33]
 a {
   counter-increment: inherit;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

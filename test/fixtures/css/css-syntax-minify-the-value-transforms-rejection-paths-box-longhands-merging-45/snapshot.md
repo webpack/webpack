@@ -28,6 +28,7 @@ a {
   border-inline-start-color: red;
   border-left-color: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

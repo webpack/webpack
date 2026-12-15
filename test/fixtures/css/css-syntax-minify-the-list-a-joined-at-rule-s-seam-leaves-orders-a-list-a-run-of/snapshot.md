@@ -49,19 +49,23 @@ Stylesheet[0,108]
   .d {
     color: red;
   }
-}@media print {
+}
+@media print {
   .c {
     color: red;
   }
-}@media print {
+}
+@media print {
   .b {
     color: red;
   }
-}@media print {
+}
+@media print {
   .a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

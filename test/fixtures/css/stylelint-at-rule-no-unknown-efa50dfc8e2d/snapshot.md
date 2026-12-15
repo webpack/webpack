@@ -34,9 +34,10 @@ Stylesheet[0,84]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports ( (perspective: 10px) or (-webkit-perspective: 10px) ) {
+@supports ((perspective: 10px) or (-webkit-perspective: 10px)) {
   font-size: 10pt;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

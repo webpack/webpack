@@ -21,8 +21,9 @@ Stylesheet[0,19]
 
 ```
 a {
-  x: round(5px,2px);
+  x: round(5px, 2px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

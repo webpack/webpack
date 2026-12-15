@@ -31,8 +31,9 @@ Stylesheet[0,54]
 
 ```
 a {
-  background: linear-gradient(to top,rgb(1,2,3)x,blue);
+  background: linear-gradient(to top, rgb(1, 2, 3)x, blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

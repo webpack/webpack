@@ -28,7 +28,8 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports ((display:grid){.p{.lang-ko {}}});
+@supports ((display: grid){.p{.lang-ko {}}});
+
 ```
 
 ## prints {"mode":"minify"}: code

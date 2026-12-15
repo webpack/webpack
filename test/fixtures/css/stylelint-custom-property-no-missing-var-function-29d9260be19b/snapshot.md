@@ -35,6 +35,7 @@ a {
   --bar: 0;
   top: anchor(--bar calc(50% + --foo));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

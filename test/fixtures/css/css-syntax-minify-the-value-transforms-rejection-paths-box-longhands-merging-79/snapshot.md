@@ -22,8 +22,9 @@ Stylesheet[0,45]
 
 ```
 .opera-only :-o-prefocus {
-  word-spacing: -.43em;
+  word-spacing: -0.43em;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

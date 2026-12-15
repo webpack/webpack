@@ -46,7 +46,9 @@ Stylesheet[0,129]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url("a.css") layer(base) supports(display: grid) screen, tv;@import url("a.css") layer(base) supports(display: grid) tv;
+@import url("a.css") layer(base) supports(display: grid) screen, tv;
+@import url("a.css") layer(base) supports(display: grid) tv;
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,6 +21,7 @@ Stylesheet[0,29]
 a {
   font-family: @less-666;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

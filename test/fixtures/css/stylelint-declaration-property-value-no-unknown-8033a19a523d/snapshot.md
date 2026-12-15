@@ -20,6 +20,7 @@ Stylesheet[0,28]
 a {
   view-transition-name: ;
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

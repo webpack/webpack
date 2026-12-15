@@ -19,5 +19,13 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
+@container foo-bar () {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @container foo-bar () {}
 ```

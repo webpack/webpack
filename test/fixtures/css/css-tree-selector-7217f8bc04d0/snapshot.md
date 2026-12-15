@@ -22,9 +22,10 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-::slotted(,.b) {
+::slotted(, .b) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -34,13 +34,16 @@ Stylesheet[0,55]
   .a {
     color: red;
   }
-}.b {
+}
+.b {
   margin: 0;
-}@layer {
+}
+@layer {
   .c {
     color: blue;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

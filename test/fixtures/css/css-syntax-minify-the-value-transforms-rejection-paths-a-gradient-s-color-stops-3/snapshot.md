@@ -23,8 +23,9 @@ Stylesheet[0,45]
 
 ```
 a {
-  background: conic-gradient(red,blue 360deg);
+  background: conic-gradient(red, blue 360deg);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

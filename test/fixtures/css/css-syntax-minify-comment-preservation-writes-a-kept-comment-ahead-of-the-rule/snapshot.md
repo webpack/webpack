@@ -20,9 +20,12 @@ Stylesheet[8,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-/*! a */@import "x.css";a {
+/*! a */
+@import "x.css";
+a {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

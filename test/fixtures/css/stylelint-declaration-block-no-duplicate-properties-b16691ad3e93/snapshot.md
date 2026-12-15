@@ -24,6 +24,7 @@ a {
   color: pink;
   color: orange;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,6 +25,7 @@ Stylesheet[0,25]
 [href="foo" s] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

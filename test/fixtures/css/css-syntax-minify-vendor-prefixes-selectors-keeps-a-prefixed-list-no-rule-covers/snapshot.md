@@ -35,11 +35,14 @@ Stylesheet[0,78]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a::-moz-placeholder,.b::-moz-placeholder {
+.a::-moz-placeholder,
+.b::-moz-placeholder {
   opacity: 1;
-}.a::placeholder {
+}
+.a::placeholder {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

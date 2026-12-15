@@ -20,8 +20,9 @@ Stylesheet[0,12]
 
 ```
 a {
-  b: < !x;
+  b: </**/!x;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

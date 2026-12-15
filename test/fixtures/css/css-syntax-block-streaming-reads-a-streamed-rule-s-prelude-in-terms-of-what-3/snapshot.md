@@ -26,7 +26,7 @@ Stylesheet[0,57790]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 99792, sha256 4dc55cef0af283b6
+length 99793, sha256 772e4bd55bbcceaf
 .from {
   & .x0 {
     top: 1px;
@@ -50,7 +50,7 @@ length 99792, sha256 4dc55cef0af283b6
     top: 7px;
 
 …
-x2994 {
+2994 {
     top: 2995px;
   }
   & .x2995 {
@@ -69,6 +69,7 @@ x2994 {
     top: 3000px;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,11 +25,12 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media screen and/**/(min-width:1px) {
+@media screen/**/and/**/(min-width: 1px) {
   a {
     c: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

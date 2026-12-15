@@ -42,11 +42,14 @@ Stylesheet[0,84]
 ```
 a::before {
   color: red;
-}a {
-  color: red;
-}a:hover a:hover::before {
+}
+a {
   color: red;
 }
+a:hover a:hover::before {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,6 +28,7 @@ Stylesheet[0,36]
 a {
   color: color(display-p3 0 0 0);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

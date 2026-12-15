@@ -39,17 +39,23 @@ Stylesheet[0,52]
 ```
 a {
   x: 1;
-}b {
+}
+b {
   x: 1;
-}a {
-  content: "x";
-}a {
-  x: 1;
-}b {
-  x: 1;
-}a {
+}
+a {
   content: "x";
 }
+a {
+  x: 1;
+}
+b {
+  x: 1;
+}
+a {
+  content: "x";
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

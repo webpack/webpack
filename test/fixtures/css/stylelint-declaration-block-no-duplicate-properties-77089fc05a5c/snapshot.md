@@ -36,6 +36,7 @@ a {
   border-color: red green blue yellow;
   border-color: black white gray silver;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

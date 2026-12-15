@@ -16,5 +16,13 @@ Stylesheet[0,10]
 ## prints {"mode":"beautify"}: code
 
 ```
+acronym {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 acronym {}
 ```

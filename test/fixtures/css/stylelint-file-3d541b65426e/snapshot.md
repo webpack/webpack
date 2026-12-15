@@ -29,11 +29,23 @@ Stylesheet[38,286]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}a {}a {
-  color: red;
-}a {
-  color: red;
+/* stylelint-disable block-no-empty */
+a {
 }
+/* stylelint-enable */
+
+a {
+} /* stylelint-disable-line color-named */
+a {
+  color: red;
+} /* stylelint-disable-line block-no-empty */
+
+/* stylelint-disable block-no-empty */
+a {
+  color: red;
+} /* stylelint-disable-line */
+/* stylelint-enable */
+
 ```
 
 ## prints {"mode":"minify"}: code

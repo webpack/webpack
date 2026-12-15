@@ -30,6 +30,7 @@ a {
   color: red;
   color: color(display-p3 1 0 0);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

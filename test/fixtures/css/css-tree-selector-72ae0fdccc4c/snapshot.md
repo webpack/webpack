@@ -23,6 +23,7 @@ Stylesheet[0,29]
 :host(var(--test)) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

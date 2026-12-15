@@ -43,7 +43,8 @@ Stylesheet[0,51]
 
 ```
 @media x {
-  .a,.b {
+  .a,
+  .b {
     q: 1;
   }
   @media y {
@@ -58,6 +59,7 @@ Stylesheet[0,51]
     c: 2;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

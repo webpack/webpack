@@ -26,6 +26,7 @@ Stylesheet[0,34]
 a {
   box-shadow: 0 0 2px currentcolor;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

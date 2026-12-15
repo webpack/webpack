@@ -23,6 +23,7 @@ Stylesheet[0,29]
 a {
   margin: calc(max(50px));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

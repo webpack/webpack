@@ -38,11 +38,12 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports ((a:b) AND (c:d) and (e:f)) {
+@supports ((a: b) and (c: d) and (e: f)) {
   a {
     b: c;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -32,8 +32,9 @@ Stylesheet[0,55]
 
 ```
 a {
-  color: color-mix(in srgb,color(a98-rgb .5 .5 .5),red);
+  color: color-mix(in srgb, color(a98-rgb 0.5 0.5 0.5), red);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

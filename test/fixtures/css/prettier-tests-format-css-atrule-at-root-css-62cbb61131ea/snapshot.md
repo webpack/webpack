@@ -400,7 +400,8 @@ Stylesheet[0,2112]
       width: 200px;
     }
   }
-}.parent {
+}
+.parent {
   @at-root {
     .child1 {
       width: 100px;
@@ -409,7 +410,8 @@ Stylesheet[0,2112]
       width: 200px;
     }
   }
-}.parent {
+}
+.parent {
   @at-root {
     .child1 {
       width: 100px;
@@ -418,7 +420,8 @@ Stylesheet[0,2112]
       width: 200px;
     }
   }
-}.parent {
+}
+.parent {
   @at-root {
     .child1 {
       width: 100px;
@@ -427,7 +430,8 @@ Stylesheet[0,2112]
       width: 200px;
     }
   }
-}.parent {
+}
+.parent {
   @at-root {
     .child1 {
       width: 100px;
@@ -436,7 +440,8 @@ Stylesheet[0,2112]
       width: 200px;
     }
   }
-}.parent {
+}
+.parent {
   @at-root {
     .child1 {
       width: 100px;
@@ -445,114 +450,123 @@ Stylesheet[0,2112]
       width: 200px;
     }
   }
-}.parent {
+}
+.parent {
   @at-root .child {
     width: 100px;
   }
-}.parent {
+}
+.parent {
   @at-root .child {
     width: 100px;
   }
-}.parent {
+}
+.parent {
   @at-root .child {
     width: 100px;
   }
-}.parent {
+}
+.parent {
   @at-root .child {
     width: 100px;
   }
-}.parent {
+}
+.parent {
   @at-root .child {
     width: 100px;
   }
-}.parent {
+}
+.parent {
   @at-root .child {
     width: 100px;
   }
-}.parent {
-  @at-root input[
-type
-=
-'radio'
-] {
+}
+.parent {
+  @at-root input[type = "radio"] {
     color: red;
   }
-}@media print {
+}
+@media print {
   .page {
     width: 8in;
+
     @at-root (with: media) {
       color: red;
     }
   }
-}@media print {
+}
+@media print {
   .page {
     width: 8in;
+
     @at-root (with: media) {
       color: red;
     }
   }
-}@media print {
+}
+@media print {
   .page {
     width: 8in;
+
     @at-root (with:media) {
       color: red;
     }
   }
-}@media print {
+}
+@media print {
   .page {
     width: 8in;
-    @at-root ( with : media ) {
+
+    @at-root (with : media) {
       color: red;
     }
   }
-}@media print {
+}
+@media print {
   .page {
     width: 8in;
-    @at-root (  with  :  media  ) {
+
+    @at-root (with : media) {
       color: red;
     }
   }
-}@media print {
+}
+@media print {
   .page {
     width: 8in;
+
     @at-root (with: media) {
       color: red;
     }
   }
-}@media print {
+}
+@media print {
   .page {
     width: 8in;
-    @at-root (
-with
-:
-media
-) {
+    @at-root (with : media) {
       color: red;
     }
   }
-}@media print {
+}
+@media print {
   .page {
     width: 8in;
-    @at-root (
 
-with
-
-:
-
-media
-
-) {
+    @at-root (with : media) {
       color: red;
     }
   }
-}@media print {
+}
+@media print {
   .page {
     width: 8in;
+
     @at-root (without: media) {
       color: red;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

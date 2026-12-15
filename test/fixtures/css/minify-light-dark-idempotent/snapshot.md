@@ -80,25 +80,45 @@ Stylesheet[141,918]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* The lowering writes a pair of custom properties and a rule defaulting them.
+   Its own output has to be what a second pass would write. */
 .a {
   color: light-dark(#fff, #000);
-}:root {
+}
+
+/* A block that states the scheme carries the toggle instead. */
+:root {
   color-scheme: light dark;
   --own: 1;
-}.scheme-written {
+}
+
+/* One that already carries the pair is one a lowering pass wrote, so nothing
+   is added to it a second time. */
+.scheme-written {
   color-scheme: light dark;
   --webpack-light: initial;
   --webpack-dark: ;
-}.written {
+}
+.written {
   color: light-dark(#eee, #111);
-}.scheme-light-dark {
+}
+
+/* The name holds the same text the function does, and turns nothing on. */
+.scheme-light-dark {
   color: red;
-}.authored {
+}
+
+/* A name the author chose, not the pair this writes — the toggle still goes in. */
+.authored {
   color-scheme: light dark;
   --webpack-light: red;
-}.shouted {
-  color: LIGHT-DARK(#abc, #123);
 }
+
+/* The call, spelled as the spec allows: a function name is case-insensitive. */
+.shouted {
+  color: light-dark(#abc, #123);
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

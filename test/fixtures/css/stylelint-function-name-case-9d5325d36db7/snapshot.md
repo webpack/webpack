@@ -19,8 +19,9 @@ Stylesheet[0,24]
 
 ```
 a {
-  color: GetColor();
+  color: getcolor();
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

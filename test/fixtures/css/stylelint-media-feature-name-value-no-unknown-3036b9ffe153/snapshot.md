@@ -29,5 +29,13 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (color: purple) and (hover: pointer) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (color: purple) and (hover: pointer) {}
 ```

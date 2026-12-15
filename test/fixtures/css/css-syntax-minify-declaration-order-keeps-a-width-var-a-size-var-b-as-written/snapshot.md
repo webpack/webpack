@@ -25,6 +25,7 @@ a {
   width: var(--a);
   size: var(--b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,6 +23,7 @@ a {
   width: 1e999px;
   transition-duration: 1e999ms;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

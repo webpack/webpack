@@ -23,6 +23,7 @@ a {
   container-name: x;
   container-type: inline-size;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

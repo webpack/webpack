@@ -21,6 +21,7 @@ Stylesheet[0,24]
 a {
   filter: grayscale(50%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

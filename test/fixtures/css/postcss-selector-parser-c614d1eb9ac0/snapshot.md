@@ -30,9 +30,10 @@ Stylesheet[0,72]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-width:  700px) and (orientation:   landscape) {
+@media (min-width: 700px) and (orientation: landscape) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

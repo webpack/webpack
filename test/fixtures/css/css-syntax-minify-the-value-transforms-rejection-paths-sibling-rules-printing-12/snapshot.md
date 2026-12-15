@@ -54,16 +54,18 @@ Stylesheet[0,75]
 
 ```
 .p {
-  @supports (x:1) {
+  @supports (x: 1) {
     .a {
       q: 1;
     }
   }
   top: 0;
-}.z {
+}
+.z {
   t: 0;
-}.p {
-  @supports (x:1) {
+}
+.p {
+  @supports (x: 1) {
     .a {
       q: 1;
     }
@@ -72,6 +74,7 @@ Stylesheet[0,75]
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,8 +28,9 @@ Stylesheet[0,68]
 
 ```
 a {
-  font-family: "Lucida Grande", 'Arial', sans-serif, sans-serif;
+  font-family: "Lucida Grande", "Arial", sans-serif, sans-serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

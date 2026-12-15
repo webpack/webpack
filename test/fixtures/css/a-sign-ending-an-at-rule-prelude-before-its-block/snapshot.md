@@ -29,13 +29,17 @@ Stylesheet[0,45]
 ```
 @foo - {
   color: red;
-}@media+ {
+}
+@media + {
   a {
     b: c;
   }
-}@import+ {
-   {}
 }
+@import+ {
+   {
+  }
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

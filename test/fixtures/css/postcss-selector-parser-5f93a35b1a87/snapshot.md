@@ -25,6 +25,7 @@ Stylesheet[0,26]
 a:not(h2) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

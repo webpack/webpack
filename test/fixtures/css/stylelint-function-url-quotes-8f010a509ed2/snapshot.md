@@ -20,8 +20,9 @@ Stylesheet[0,29]
 
 ```
 a {
-  cursor: url('foo.png');
+  cursor: url("foo.png");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

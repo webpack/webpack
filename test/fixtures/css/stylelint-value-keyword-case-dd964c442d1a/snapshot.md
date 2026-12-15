@@ -22,6 +22,7 @@ Stylesheet[0,38]
 a {
   font-size: VAR(--some-fs-BLOCK);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,8 +25,9 @@ Stylesheet[0,51]
 
 ```
 a {
-  font-family: 'Arial', "Lucida Grande", Arial;
+  font-family: "Arial", "Lucida Grande", Arial;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,6 +21,7 @@ Stylesheet[0,33]
 a {
   color: get_default_color();
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

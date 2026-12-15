@@ -39,8 +39,9 @@ Stylesheet[0,102]
 
 ```
 a {
-  background: image-set('img1x.png' 1x, 'img2x.png' 2x) left 20x / 15% 60% repeat-x;
+  background: /* comment */ image-set("img1x.png" 1x, "img2x.png" 2x) left 20x / 15% 60% repeat-x;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

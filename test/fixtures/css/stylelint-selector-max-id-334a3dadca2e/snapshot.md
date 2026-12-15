@@ -28,9 +28,11 @@ Stylesheet[0,38]
 ```
 .foo {
   @media print {
-    #bar #baz {}
+    #bar #baz {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

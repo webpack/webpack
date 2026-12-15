@@ -31,38 +31,37 @@ warning[70710,70711]:missing-qualified-rule-block warning[70721,70722]:missing-q
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110778, sha256 de71f68117718e0e
+length 114787, sha256 a53407d850a8b954
 @layer x {
   .p {
-    @-webkit-keyframes k {}
+    @-webkit-keyframes k {
+    }
   }
-  .c0>d0 {
+  .c0 > d0 {
     color: red;
     margin: 1px;
   }
-  .c1>d1 {
+  .c1 > d1 {
     color: red;
     margin: 2px;
   }
-  .c2>d2 {
+  .c2 > d2 {
     color: red;
     margin: 3px;
-  }
-  .c3>
 …
-: red;
-    margin: 1998px;
+   margin: 1998px;
   }
-  .c1998>d1998 {
+  .c1998 > d1998 {
     color: red;
     margin: 1999px;
   }
-  .c1999>d1999 {
+  .c1999 > d1999 {
     color: red;
     margin: 2000px;
   }
   b,;
-  a,b {
+  a,
+  b {
     c: 1;
   }
   b,;
@@ -70,6 +69,7 @@ length 110778, sha256 de71f68117718e0e
     c: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,9 +30,12 @@ Stylesheet[0,57]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes foo {}a {
+@keyframes foo {
+}
+a {
   animation: steps(12, end) 2s foo;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

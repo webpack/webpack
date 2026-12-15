@@ -27,72 +27,97 @@ ck[179995,180000]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 390000, sha256 4463c4567ff3dfbe
+length 420000, sha256 2b3c38df7e663b00
 a {
   b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
- 
-…
- c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
-  b: c;
-}a {
+}
+a {
   b: c;
 }
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+
+…
+;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+a {
+  b: c;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

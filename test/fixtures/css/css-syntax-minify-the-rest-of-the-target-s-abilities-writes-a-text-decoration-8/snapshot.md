@@ -22,6 +22,7 @@ Stylesheet[0,32]
 a {
   text-decoration: underline foo;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

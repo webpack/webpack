@@ -26,5 +26,13 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
+:is(a, a::before):hover {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :is(a, a::before):hover {}
 ```

@@ -25,11 +25,18 @@ Stylesheet[0,49]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url(a.css) supp\6f rts( display : grid );
+@import url(a.css) supp\6f rts(display: grid);
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(a.css) supports(display:grid);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(a.css) supp\6f rts( display : grid );
 ```

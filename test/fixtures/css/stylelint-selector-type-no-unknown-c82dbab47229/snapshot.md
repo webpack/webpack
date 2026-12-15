@@ -19,5 +19,13 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
+::highlight(bar) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 ::highlight(bar) {}
 ```

@@ -16,5 +16,13 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
+foreignObject {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 foreignObject {}
 ```

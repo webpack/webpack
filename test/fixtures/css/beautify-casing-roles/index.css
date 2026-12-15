@@ -1,0 +1,12 @@
+a {
+  animation: LINEAR 1S STEPS(2), 1S LINEAR MyAnimation, 1s linear LINEAR, INFINITE 1s 2, 1s infinite INFINITE;
+  transition: OPACITY 1S EASE, --MyProperty 2S ALLOW-DISCRETE;
+  font: BOLD 400 12PX BOLD;
+  font: OBLIQUE 20DEG 12PX MyFont;
+  font: 16PX / NORMAL SERIF;
+  font: 16PX Some SERIF;
+  font: CAPTION;
+}
+a:NTH-CHILD(2N + 01 OF .OF#MyId):NTH-CHILD(ODD OF [title="OF"]):NTH-CHILD(2N OF .Thing OF #Name):NTH-CHILD(999999999999999999999N) {}
+[I][a=I][NS|Attr=BAR I][a='bar'I] {}
+@supports (FONT-FAMILY: MyFont) AND (COLOR: RED) AND (--Theme: RED 1PX) { a { COLOR: RED; } }

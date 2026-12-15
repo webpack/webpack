@@ -22,6 +22,7 @@ Stylesheet[0,26]
 a:focus-visible {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

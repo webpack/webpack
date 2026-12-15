@@ -21,6 +21,7 @@ Stylesheet[0,50]
 a {
   background: url(ftp://example.com/file.jpg);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

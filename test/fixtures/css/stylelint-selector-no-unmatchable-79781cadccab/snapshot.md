@@ -20,5 +20,13 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
+:is(::before) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :is(::before) {}
 ```

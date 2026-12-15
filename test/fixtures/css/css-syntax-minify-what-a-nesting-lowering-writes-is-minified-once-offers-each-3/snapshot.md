@@ -33,7 +33,8 @@ Stylesheet[0,47]
 ```
 .p {
   color: blue;
-}.q {
+}
+.q {
   .r {
     color: blue;
   }
@@ -41,6 +42,7 @@ Stylesheet[0,47]
     color: green;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

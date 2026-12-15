@@ -25,44 +25,45 @@ Stylesheet[0,70705]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110737, sha256 33214880dea2b3ae
+length 114739, sha256 576592091088c7ea
 @layer x {
-  .c0>d0 {
+  .c0 > d0 {
     color: red;
     margin: 1px;
   }
-  .c1>d1 {
+  .c1 > d1 {
     color: red;
     margin: 2px;
   }
-  .c2>d2 {
+  .c2 > d2 {
     color: red;
     margin: 3px;
   }
-  .c3>d3 {
+  .c3 > d3 {
     color: red;
-    margin: 4px;
- 
+    margin
 …
-or: red;
+d;
     margin: 1998px;
   }
-  .c1998>d1998 {
+  .c1998 > d1998 {
     color: red;
     margin: 1999px;
   }
-  .c1999>d1999 {
+  .c1999 > d1999 {
     color: red;
     margin: 2000px;
   }
   c {
     x: 1;
   }
-}@layer x {
+}
+@layer x {
   b {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

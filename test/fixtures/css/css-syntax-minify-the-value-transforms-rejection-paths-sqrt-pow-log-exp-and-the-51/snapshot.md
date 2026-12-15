@@ -22,8 +22,9 @@ Stylesheet[0,27]
 
 ```
 a {
-  x: calc(sin(.25turn)*1px);
+  x: calc(sin(0.25turn) * 1px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

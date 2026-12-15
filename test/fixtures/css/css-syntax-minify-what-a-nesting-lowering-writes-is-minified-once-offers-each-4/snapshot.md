@@ -32,11 +32,14 @@ Stylesheet[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
-.p,.q .r {
+.p,
+.q .r {
   color: blue;
-}.q .s {
+}
+.q .s {
   color: green;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

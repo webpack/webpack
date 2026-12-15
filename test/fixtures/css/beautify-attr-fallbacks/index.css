@@ -1,0 +1,6 @@
+.a { width:attr(data-size em,20); height:attr(data-size em,.01); padding:attr(data-size px, .5px); }
+.b { content:attr(data-name); width:attr(data-size type(<length>), .5px); height:attr(data-size %,50%); }
+.comments { width:attr(data-size /* UNIT */ em,/* FALLBACK */.5px); }
+.opaque { --value:attr(data-size em,.01); width:var(--value,attr(data-size em,.01)); }
+.malformed { width:attr(, .01); height:attr(data-size em em,.01); }
+.kinds { width:attr(data-size em,1.0); height:attr(data-size em,1e1); content:attr(data-name raw-string,1.00); padding:attr(data-size em,); }

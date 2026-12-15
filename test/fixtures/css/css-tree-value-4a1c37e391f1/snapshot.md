@@ -29,6 +29,7 @@ warning[9,10]:unexpected-character-in-url
 a {
   p: url(a(1).png);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

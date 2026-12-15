@@ -23,6 +23,7 @@ Stylesheet[0,24]
 one#two.three {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

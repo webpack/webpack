@@ -22,6 +22,7 @@ Stylesheet[0,30]
 a {
   color: foo(--camelCase);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

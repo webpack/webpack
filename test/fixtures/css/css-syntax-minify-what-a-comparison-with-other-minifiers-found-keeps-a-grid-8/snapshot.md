@@ -27,6 +27,7 @@ a {
   grid-template-rows: var(--r);
   grid-template-columns: 1fr;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

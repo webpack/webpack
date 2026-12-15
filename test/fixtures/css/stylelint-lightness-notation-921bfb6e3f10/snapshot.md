@@ -24,8 +24,9 @@ Stylesheet[0,41]
 
 ```
 a {
-  color: lch(52.9 0.1 241);
+  color: lch(52.9 0.1 241 /*comment*/);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

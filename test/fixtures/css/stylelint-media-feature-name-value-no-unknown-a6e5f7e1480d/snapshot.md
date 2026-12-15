@@ -21,5 +21,13 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (orientation: portrait) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (orientation: portrait) {}
 ```

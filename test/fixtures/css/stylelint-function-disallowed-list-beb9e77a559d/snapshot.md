@@ -20,8 +20,9 @@ Stylesheet[0,30]
 
 ```
 a {
-  transform: stewX(10deg);
+  transform: stewx(10deg);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

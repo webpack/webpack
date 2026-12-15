@@ -22,5 +22,13 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
+.foo :-webkit-full-screen a {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .foo :-webkit-full-screen a {}
 ```

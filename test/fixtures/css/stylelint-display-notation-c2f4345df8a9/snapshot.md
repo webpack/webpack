@@ -18,8 +18,9 @@ Stylesheet[0,27]
 
 ```
 a {
-  display: ;
+  display: /* block */ ;
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

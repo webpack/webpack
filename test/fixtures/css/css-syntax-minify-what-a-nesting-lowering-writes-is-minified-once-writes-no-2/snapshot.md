@@ -37,11 +37,14 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-.e,.e f:(1) [2] {
+.e,
+.e f:(1) [2] {
   g: h;
-}.e .i {
+}
+.e .i {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,9 +20,10 @@ Stylesheet[0,36]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a label {
+.a /*test comment*/label {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

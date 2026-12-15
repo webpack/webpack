@@ -44,11 +44,14 @@ Stylesheet[0,91]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m (a:1),(b:2);@custom-media --n screen;@media (--m) and (--n) {
+@custom-media --m (a:1), (b:2);
+@custom-media --n screen;
+@media (--m) and (--n) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,9 +22,10 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:NOT(b:HOVER) {
+a:not(b:hover) {
   c: d;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

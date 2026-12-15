@@ -23,10 +23,17 @@ error[8,9]:eof-in-escape
 
 ```
 @media a�;
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @media a\
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@media a�;
 ```

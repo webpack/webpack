@@ -41,6 +41,7 @@ Stylesheet[0,71]
 a {
   color: color-mix(in hsl, hsl(120deg 10% 20%) 25%, hsl(30deg 30% 40%));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

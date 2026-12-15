@@ -17,11 +17,19 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-@counter-style foo {}
+@counter-style foo {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @counter-style foo{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@counter-style foo {}
 ```

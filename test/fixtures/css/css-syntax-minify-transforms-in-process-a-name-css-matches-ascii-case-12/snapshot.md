@@ -23,11 +23,12 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (MIN-WIDTH:100PX) {
+@media (min-width: 100px) {
   a {
     b: c;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

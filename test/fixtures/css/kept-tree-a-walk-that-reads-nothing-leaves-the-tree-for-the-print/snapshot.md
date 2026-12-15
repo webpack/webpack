@@ -17,9 +17,11 @@ Stylesheet[5,18]
 ## prints {"mode":"beautify"}: code
 
 ```
+/*x*/
 a {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

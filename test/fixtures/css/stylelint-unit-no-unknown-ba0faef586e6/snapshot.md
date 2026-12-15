@@ -19,8 +19,9 @@ Stylesheet[0,25]
 
 ```
 a {
-  margin: URL(13pix);
+  margin: url(13pix);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,11 +27,13 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-[a=b s] {
-  top: 0;
-}[c] {
+[a="b" s] {
   top: 0;
 }
+[c] {
+  top: 0;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

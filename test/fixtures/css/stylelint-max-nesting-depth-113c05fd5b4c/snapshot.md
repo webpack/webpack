@@ -28,10 +28,11 @@ Stylesheet[0,50]
 a {
   b {
     .not-ignore-selector {
-      color: #64FFDA;
+      color: #64ffda;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

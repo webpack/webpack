@@ -24,9 +24,10 @@ warning[9,10]:missing-qualified-rule-block
 
 ```
 a {
-  *zoom:1;
+  *zoom: 1;
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

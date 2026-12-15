@@ -35,8 +35,9 @@ Stylesheet[0,55]
 ```
 a {
   color: #8f5305;
-  color: rgb(from oklab(.5 .05 .1) r g b);
+  color: rgb(from oklab(0.5 0.05 0.1) r g b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

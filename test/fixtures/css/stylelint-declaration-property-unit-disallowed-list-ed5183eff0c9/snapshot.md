@@ -26,8 +26,11 @@ Stylesheet[0,44]
 
 ```
 a {
-  background-position: top right, 0 10%;
+  background-position:
+    top right,
+    0 10%;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

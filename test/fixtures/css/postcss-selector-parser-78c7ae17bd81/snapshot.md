@@ -27,6 +27,7 @@ Stylesheet[0,48]
 :before:after:first-letter:first-line {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,6 +24,7 @@ Stylesheet[0,38]
 a {
   border-image: url(a.png) 30% stretch;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

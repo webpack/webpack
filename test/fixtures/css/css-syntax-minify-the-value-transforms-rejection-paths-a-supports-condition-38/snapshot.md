@@ -33,11 +33,18 @@ Stylesheet[0,77]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url(A.css) layer(Foo) supports(opacity:0.50) ALL and (min-width:1px);
+@import url(A.css) layer(Foo) supports(opacity: 0.5) all and (min-width: 1px);
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(A.css) layer(Foo) supports(opacity:.5) (width>=1px);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(A.css) layer(Foo) supports(opacity:0.50) ALL and (min-width:1px);
 ```

@@ -20,6 +20,7 @@ Stylesheet[0,14]
 @atrule {
   a: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

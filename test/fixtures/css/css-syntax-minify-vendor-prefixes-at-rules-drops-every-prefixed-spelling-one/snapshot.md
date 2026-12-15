@@ -33,11 +33,14 @@ Stylesheet[0,91]
 ```
 ::-webkit-input-placeholder {
   color: red;
-}::-moz-placeholder {
-  color: red;
-}::placeholder {
+}
+::-moz-placeholder {
   color: red;
 }
+::placeholder {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

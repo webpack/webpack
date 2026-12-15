@@ -15,3 +15,9 @@ Stylesheet[0,8]
 ```
 "\n /*\r\n*/"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+"/*\r\n*/\n"
+```

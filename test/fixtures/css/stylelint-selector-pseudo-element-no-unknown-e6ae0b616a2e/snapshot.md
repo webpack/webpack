@@ -20,7 +20,9 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::part(shadow-part) {}
+a::part(shadow-part) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

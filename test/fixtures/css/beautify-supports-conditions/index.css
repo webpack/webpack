@@ -1,0 +1,20 @@
+@supports (display:grid) and (transform-style:preserve-3d) and (backdrop-filter:blur(1px)) { a { color:red; } }
+@supports not ((color:red) or (display:block)) {}
+@supports ((display:grid) and (color:RED)) or (width:calc(100% - 1px)) { b { width:1px; } }
+@supports selector(.item>li:nth-child(2n+1)) { c {} }
+@supports (font-family:Some Brand) and (margin:1px 2px 3px 4px) {}
+@supports (z-index:1.0) { d { opacity:1.0; } }
+@supports (color:var(--red, BLUE)) {}
+@supports (--theme: RED  1.0 PX) {}
+@supports (\2d \2d THEME: RED  1.0 PX) {}
+@supports future( A  B ) or (display:grid) {}
+@supports not(display:grid) {}
+@supports (display: /* keep */ grid) and/**/(color:red) {}
+@supports (not (display:grid)) {}
+@supports (unknown) {}
+@supports ((display:grid) and or (color:red)) {}
+@supports (display:grid) and or (color:red) {}
+@supports not (display:grid) and (color:red) {}
+@supports ((display:grid) and (color:red) or (width:1px)) {}
+@supports (display:grid) and (color:red) or (width:1px) {}
+@supports (display:grid) and {}

@@ -27,6 +27,7 @@ Stylesheet[0,72]
   transition: opacity 1s;
   transition-behavior: allow-discrete;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,9 +28,11 @@ Stylesheet[0,42]
 ```
 a {
   color: red;
-}a::after {
+}
+a::after {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

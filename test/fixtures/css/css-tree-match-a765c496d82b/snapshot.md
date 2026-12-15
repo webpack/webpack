@@ -23,8 +23,9 @@ Stylesheet[0,24]
 
 ```
 a {
-  p: -MOZ-CALC(1px + 1%);
+  p: -moz-calc(1px + 1%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

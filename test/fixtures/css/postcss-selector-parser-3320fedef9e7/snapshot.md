@@ -21,9 +21,11 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
-.x,.z {
+.x,
+.z {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

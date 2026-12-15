@@ -21,6 +21,7 @@ Stylesheet[0,29]
 a {
   color: my-global-value;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

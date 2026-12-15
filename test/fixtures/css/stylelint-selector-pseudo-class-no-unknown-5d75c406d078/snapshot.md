@@ -25,5 +25,15 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
+:checked,
+:unchecked,
+:indeterminate {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :checked, :unchecked, :indeterminate {}
 ```

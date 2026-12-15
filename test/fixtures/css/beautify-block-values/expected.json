@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Ident color\"],[\"Colon :\"],[\"Function var\"",
+    "why": "Beautify declaration-like custom-block formatting inserts whitespace after color: before var(); the conservative custom-token digest retains that gap."
+  }
+]

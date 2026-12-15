@@ -42,13 +42,16 @@ Stylesheet[0,162]
   @supports (overflow-anchor: auto) {
     @contents;
   }
-}body {
+}
+
+body {
   @apply --qux-baz {
     @font-face {
       ascent-override: foo;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

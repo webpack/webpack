@@ -23,6 +23,7 @@ a {
   color: red;
   color: transparent;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

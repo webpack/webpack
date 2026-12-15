@@ -28,6 +28,7 @@ Stylesheet[0,26]
 :where(.a > .b) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

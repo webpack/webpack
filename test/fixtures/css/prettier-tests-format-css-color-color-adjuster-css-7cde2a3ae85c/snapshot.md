@@ -959,7 +959,7 @@ Stylesheet[0,4546]
   color: color(red red(- 20%));
   color: color(red red(- 128));
   color: color(red alpha(- 50%));
-  color: color(red alpha(- .75));
+  color: color(red alpha(- 0.75));
   color: color(red rgb(+ 0 255 0));
   color: color(red rgb(+ #0f0));
   color: color(red rgb(- 60% 0 0));
@@ -989,7 +989,7 @@ Stylesheet[0,4546]
   color: color(beige whiteness(20%));
   color: color(beige whiteness(+ 1%));
   color: color(beige whiteness(- 20%));
-  color: color(beige whiteness(* .5%));
+  color: color(beige whiteness(* 0.5%));
   color: color(red);
   color: color(red tint(0%));
   color: color(red shade(0%));
@@ -1051,19 +1051,23 @@ Stylesheet[0,4546]
   color: color(yellow contrast(50%));
   color: color(yellow contrast(75%));
   color: color(yellow contrast(100%));
-  color: color(color-mod(0deg blue(10%)) rgb(+ 0 10 0) hue(+ 10deg) tint(10%) lightness(+ 10%) saturation(+ 10%) blend(rebeccapurple 50%));
+  color: color(
+    color-mod(0deg blue(10%)) rgb(+ 0 10 0) hue(+ 10deg) tint(10%)
+      lightness(+ 10%) saturation(+ 10%) blend(rebeccapurple 50%)
+  );
   color: color(var(--color));
   color: color(var(--color) l(+ 20%));
-  color: color(red l(+20%));
-  color: color(red l(-20%));
+  color: color(red l(+20%)); /* interpreted as part of the number */
+  color: color(red l(-20%)); /* interpreted as part of the number */
   color: color(red hue(+20));
   color: color(red hue(+20deg));
   color: color(red hue(-20));
   color: color(red hue(-20deg));
-  color: color(red hue(*20));
-  color: color(red hue(*20deg));
+  color: color(red hue(* 20));
+  color: color(red hue(* 20deg));
   color: color(var(--highlightColor) blackness(+ 20%));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

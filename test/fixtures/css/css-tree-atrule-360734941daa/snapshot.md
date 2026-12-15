@@ -17,7 +17,8 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-@atrule url('..');
+@atrule url("..");
+
 ```
 
 ## prints {"mode":"minify"}: code

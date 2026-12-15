@@ -26,6 +26,7 @@ a {
   display: block;
   overflow-x: hidden;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

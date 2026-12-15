@@ -30,6 +30,7 @@ Stylesheet[0,57]
 a {
   background-color: color-mix(in unknown, red, blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

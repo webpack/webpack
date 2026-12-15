@@ -24,6 +24,7 @@ Stylesheet[0,26]
 .a :-khtml-gone {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

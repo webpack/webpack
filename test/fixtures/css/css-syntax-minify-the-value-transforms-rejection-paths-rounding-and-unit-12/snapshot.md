@@ -28,5 +28,18 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
+@import url(a.css) supports(color: rgba(0,0,0,.5));
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import url(a.css) supports(color:rgba(0,0,0,.5));
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @import url(a.css) supports(color:rgba(0,0,0,.5));
 ```

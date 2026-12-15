@@ -23,6 +23,7 @@ a {
   abcdefghijklmnopqrstuvwxyzabcdefgh: 1;
   margin: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,11 +27,13 @@ warning[60,61]:newline-in-string warning[65,66]:newline-in-string
 ## prints {"mode":"beautify"}: code
 
 ```
+/* stylelint-disable */
 .foo {
   content: "horse 
  "; }
-;
+ /* stylelint-enable */;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,8 +22,9 @@ Stylesheet[0,23]
 
 ```
 a {
-  top: calc(2vh*3);
+  top: calc(2vh * 3);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

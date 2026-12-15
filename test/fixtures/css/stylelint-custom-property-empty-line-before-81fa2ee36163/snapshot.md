@@ -38,15 +38,20 @@ Stylesheet[0,189]
 ```
 a {
   --custom-prop: value;
+
   --custom-prop2: value;
+  /* comment */
+
   --custom-prop3: value;
-  @extends 'x';
+
+  @extends "x";
   --custom-prop4: value;
   & b {
     prop: value;
   }
   --custom-prop5: value;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

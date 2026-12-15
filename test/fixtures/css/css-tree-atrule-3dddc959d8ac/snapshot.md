@@ -16,10 +16,17 @@ Stylesheet[0,7]
 
 ```
 @test;
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @test ;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@test;
 ```

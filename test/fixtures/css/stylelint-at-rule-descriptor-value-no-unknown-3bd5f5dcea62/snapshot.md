@@ -22,6 +22,7 @@ Stylesheet[0,32]
 @property --foo {
   system: bar;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

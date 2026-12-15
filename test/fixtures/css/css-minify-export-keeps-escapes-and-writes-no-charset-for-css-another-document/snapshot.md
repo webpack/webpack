@@ -27,9 +27,11 @@ Stylesheet[0,55]
 ```
 .a:after {
   content: "\1F903\\";
-}.b {
+}
+.b {
   content: ".x{color:red}";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,10 +25,11 @@ Stylesheet[0,66]
 ```
 a {
   padding-top: 0;
-  padding-bottom: .25;
+  padding-bottom: 0.25;
   padding-left: 0;
   padding-right: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,6 +25,7 @@ Stylesheet[0,38]
 a {
   transition: padding-left 0 ease;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

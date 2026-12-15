@@ -1,0 +1,19 @@
+@supports (display:/* note */grid) {}
+@supports (/* before */display:/* value */flex/* after */) {}
+@supports (font-family:"a:b/* text */") {}
+@supports (content:"("attr(title)")") {}
+@supports (background-image:linear-gradient(red,blue)) {}
+@media (width:/* width */40em) and (orientation:/* side */landscape) {}
+@media (min-aspect-ratio:/* ratio */16/9) {}
+@import "a.css" supports(display:/* value */grid) screen and (width:/* width */40em);
+@container card (width:/* width */40em) {}
+@container card style(--query: "a:b/* text */"  var( --raw ,  RED )) {}
+@supports (--custom: "a:b"  var( --raw ,  RED )) {}
+@supports (unknown(/* raw */a:b)) {}
+@supports selector(.a:hover) {}
+@container style(color:/* note */red) {}
+@supports (font-family:/* a */"A",/* b */"B") {}
+a { color:/* note */red; width:/* size */1px; }
+@import "x.css" supports(content:"("attr(title)")");
+@import "x.css" supports((display:grid) and (content:"("attr(title)")"));
+@container style(content:"("attr(title)")") {}

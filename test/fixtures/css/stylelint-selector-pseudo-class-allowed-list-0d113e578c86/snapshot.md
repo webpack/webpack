@@ -18,5 +18,13 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:first-node {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:first-node {}
 ```

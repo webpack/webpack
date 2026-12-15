@@ -36,9 +36,11 @@ Stylesheet[0,61]
 ```
 :where(a :is(b, i)) {
   color: red;
-}:where(a) {
+}
+:where(a) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

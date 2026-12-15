@@ -27,6 +27,7 @@ Stylesheet[0,33]
 .a:is([href="a'\")b"]) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

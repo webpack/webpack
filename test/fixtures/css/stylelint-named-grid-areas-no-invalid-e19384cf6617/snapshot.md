@@ -23,8 +23,12 @@ Stylesheet[0,114]
 
 ```
 a {
-  grid-template-areas: "header header header header" "main main . sidebar" "footer footer footer header";
+  grid-template-areas:
+    "header header header header"
+    "main main . sidebar"
+    "footer footer footer header";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

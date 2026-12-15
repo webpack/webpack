@@ -20,8 +20,9 @@ Stylesheet[0,26]
 
 ```
 a {
-  transform: BAR(1px);
+  transform: bar(1px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,6 +24,7 @@ error[4,4]:eof-in-qualified-rule
 .0 {
   a;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

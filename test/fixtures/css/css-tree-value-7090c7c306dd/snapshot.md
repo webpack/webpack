@@ -27,6 +27,7 @@ Stylesheet[0,26]
 a {
   p: var(--name, foo; bar);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

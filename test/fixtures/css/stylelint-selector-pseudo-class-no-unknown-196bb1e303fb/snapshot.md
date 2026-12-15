@@ -32,7 +32,10 @@ Stylesheet[66,250]
 ## prints {"mode":"beautify"}: code
 
 ```
-@page :unknown, @page :unknown, @page :unknown {}
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+@page :unknown, /* stylelint-disable-next-line selector-pseudo-class-no-unknown */ @page :unknown, /* stylelint-disable-next-line selector-pseudo-class-no-unknown */ @page :unknown {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

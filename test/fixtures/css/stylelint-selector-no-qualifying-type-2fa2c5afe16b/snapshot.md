@@ -23,5 +23,13 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:is([attribute] :hover) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:is([attribute] :hover) {}
 ```

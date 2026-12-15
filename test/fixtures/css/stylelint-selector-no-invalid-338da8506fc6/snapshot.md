@@ -21,5 +21,13 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
+::after::before {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 ::after::before {}
 ```

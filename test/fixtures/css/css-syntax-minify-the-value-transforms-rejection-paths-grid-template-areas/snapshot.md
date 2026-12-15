@@ -19,8 +19,9 @@ Stylesheet[0,45]
 
 ```
 a {
-  grid-template-areas: "head head""foot ....";
+  grid-template-areas: "head head" "foot ....";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

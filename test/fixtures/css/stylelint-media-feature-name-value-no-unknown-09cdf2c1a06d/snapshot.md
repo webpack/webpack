@@ -21,5 +21,13 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (vertical-viewport-segments: 3) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (vertical-viewport-segments: 3) {}
 ```

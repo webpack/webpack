@@ -26,6 +26,7 @@ Stylesheet[0,40]
 input::placeholder::selection {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

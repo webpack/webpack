@@ -36,5 +36,13 @@ Stylesheet[0,69]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media screen and (min-width: 600px), print and (max-width: 800px) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media screen and (min-width: 600px), print and (max-width: 800px) {}
 ```

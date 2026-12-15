@@ -27,6 +27,7 @@ a {
   --x: a  b;
   --y: c  #f00;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

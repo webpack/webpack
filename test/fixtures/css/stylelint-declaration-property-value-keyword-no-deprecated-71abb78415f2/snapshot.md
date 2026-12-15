@@ -27,6 +27,7 @@ Stylesheet[0,51]
 a {
   scrollbar-color: --foo(background, bar) menu;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

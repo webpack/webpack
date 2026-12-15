@@ -25,9 +25,11 @@ Stylesheet[0,27]
 ```
 div {
   div {
-    a#id {}
+    a#id {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

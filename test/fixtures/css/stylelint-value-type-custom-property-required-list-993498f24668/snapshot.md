@@ -30,6 +30,7 @@ a {
   --foo: 0;
   color: rgb(var(--foo) 0 0);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

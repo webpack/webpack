@@ -29,11 +29,12 @@ Stylesheet[0,52]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (hover) and (pointer:fine) {
+@media (hover) and /**/ (pointer: fine) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

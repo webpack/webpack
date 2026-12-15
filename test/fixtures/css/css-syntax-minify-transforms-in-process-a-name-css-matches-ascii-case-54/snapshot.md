@@ -22,8 +22,9 @@ Stylesheet[0,30]
 ```
 a {
   color: VAR(--x);
-  display: GRID;
+  display: grid;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

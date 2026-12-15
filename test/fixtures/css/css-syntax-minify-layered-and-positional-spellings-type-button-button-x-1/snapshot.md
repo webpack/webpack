@@ -22,9 +22,11 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-[type=button],button {
+[type="button"],
+button {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

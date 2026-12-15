@@ -33,7 +33,7 @@ Stylesheet[0,57]
 
 ```
 @media print {
-  @supports (a:b) {
+  @supports (a: b) {
     .a {
       color: red;
     }
@@ -42,6 +42,7 @@ Stylesheet[0,57]
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

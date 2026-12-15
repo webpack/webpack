@@ -22,8 +22,9 @@ Stylesheet[0,26]
 
 ```
 a {
-  x: calc(tan(180deg)*1px);
+  x: calc(tan(180deg) * 1px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

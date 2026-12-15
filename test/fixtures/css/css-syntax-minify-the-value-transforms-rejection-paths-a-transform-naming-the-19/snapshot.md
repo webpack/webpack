@@ -23,8 +23,9 @@ Stylesheet[0,33]
 
 ```
 a {
-  transform: translate3d(0,0,5px);
+  transform: translate3d(0, 0, 5px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

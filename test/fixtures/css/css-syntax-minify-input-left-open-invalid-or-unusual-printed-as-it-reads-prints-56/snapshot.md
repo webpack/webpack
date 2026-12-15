@@ -39,7 +39,8 @@ Stylesheet[0,52]
 ```
 a {
   b: c;
-}a {
+}
+a {
   width:0.50pa {
     b: c;
   }
@@ -47,12 +48,13 @@ a {
     b: c;
   }
   a {
-    width: 0.50px;
+    width: 0.5px;
   }
   a {
     b: c;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

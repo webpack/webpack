@@ -18,8 +18,9 @@ Stylesheet[0,9]
 
 ```
 a {
-  x: 1KHZ;
+  x: 1kHz;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

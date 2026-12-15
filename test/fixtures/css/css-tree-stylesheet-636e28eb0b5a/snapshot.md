@@ -29,13 +29,15 @@ Stylesheet[0,63]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (max-width:1000px) {
+@media (max-width: 1000px) {
   top: 0;
   left: 0;
   width: 100%;
-}* {
+}
+* {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

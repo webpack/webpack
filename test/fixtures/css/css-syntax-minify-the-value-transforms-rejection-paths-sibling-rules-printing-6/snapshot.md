@@ -37,11 +37,14 @@ Stylesheet[0,53]
 ```
 .a {
   color: red;
-}.a {
-  color: rgb(1 2 3/.5);
-}.a {
+}
+.a {
+  color: rgb(1 2 3/0.5);
+}
+.a {
   color: inherit;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

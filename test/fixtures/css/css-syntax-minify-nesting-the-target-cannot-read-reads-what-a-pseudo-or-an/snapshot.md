@@ -33,6 +33,7 @@ a:not(.x .y) {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

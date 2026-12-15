@@ -101,35 +101,42 @@ Stylesheet[0,581]
 a:-webkit-full-screen {
   color-scheme: light dark;
   --webpack-light: initial;
-  --webpack-dark: ;
-}a:fullscreen {
+  --webpack-dark:;
+}
+a:fullscreen {
   color-scheme: light dark;
   --webpack-light: initial;
-  --webpack-dark: ;
-}@media (prefers-color-scheme:dark) {
+  --webpack-dark:;
+}
+@media (prefers-color-scheme: dark) {
   a:-webkit-full-screen {
-    --webpack-light: ;
+    --webpack-light:;
     --webpack-dark: initial;
   }
   a:fullscreen {
-    --webpack-light: ;
+    --webpack-light:;
     --webpack-dark: initial;
   }
-}a:hover {
+}
+a:hover {
   color-scheme: light dark;
   --webpack-light: initial;
-  --webpack-dark: ;
-}@media (prefers-color-scheme:dark) {
+  --webpack-dark:;
+}
+@media (prefers-color-scheme: dark) {
   a:hover {
-    --webpack-light: ;
+    --webpack-light:;
     --webpack-dark: initial;
   }
-}b {
-  color: var(--webpack-light,red)var(--webpack-dark,blue);
-}:where(:root) {
-  --webpack-light: initial;
-  --webpack-dark: ;
 }
+b {
+  color: var(--webpack-light, red) var(--webpack-dark, blue);
+}
+:where(:root) {
+  --webpack-light: initial;
+  --webpack-dark:;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

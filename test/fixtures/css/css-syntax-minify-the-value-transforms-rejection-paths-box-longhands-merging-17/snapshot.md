@@ -25,6 +25,7 @@ a {
   flex: 1 auto;
   flex-shrink: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

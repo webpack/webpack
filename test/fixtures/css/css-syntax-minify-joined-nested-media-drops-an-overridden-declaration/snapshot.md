@@ -73,21 +73,23 @@ Stylesheet[0,228]
 ```
 a {
   color: red;
-  @media (forced-colors:active) {
+  @media (forced-colors: active) {
     outline: 2px solid transparent;
     outline-offset: 2px;
   }
-  @media (forced-colors:active) {
+  @media (forced-colors: active) {
     outline-offset: -2px;
   }
-}b {
+}
+b {
   @media (x) {
     c: 2 !important;
   }
   @media (x) {
     c: 3;
   }
-}d {
+}
+d {
   @media (x) {
     c: 2;
     e {
@@ -98,6 +100,7 @@ a {
     c: 3;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

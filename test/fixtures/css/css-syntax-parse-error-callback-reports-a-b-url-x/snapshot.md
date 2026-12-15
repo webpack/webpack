@@ -26,6 +26,7 @@ error[9,9]:eof-in-url
 a {
   b: url(x);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

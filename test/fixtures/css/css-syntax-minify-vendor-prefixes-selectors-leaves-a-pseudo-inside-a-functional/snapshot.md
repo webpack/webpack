@@ -23,6 +23,7 @@ Stylesheet[0,26]
 :not(:autofill) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

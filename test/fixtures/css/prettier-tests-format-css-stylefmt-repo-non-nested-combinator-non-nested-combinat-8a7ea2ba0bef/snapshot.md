@@ -48,13 +48,14 @@ Stylesheet[0,207]
   @include padding(null 1rem 1rem);
   background-color: $card-base-background-color;
   color: $meta-font-color;
-  .card-content--with-image+& {
+  .card-content--with-image + & {
     padding-top: 1rem;
   }
   a {
     color: inherit;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

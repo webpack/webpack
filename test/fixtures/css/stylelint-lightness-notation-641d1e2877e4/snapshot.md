@@ -28,8 +28,9 @@ Stylesheet[0,33]
 
 ```
 a {
-  color: lch(from red .5 c h);
+  color: lch(from red 0.5 c h);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

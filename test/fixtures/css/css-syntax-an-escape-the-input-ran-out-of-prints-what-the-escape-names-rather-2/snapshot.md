@@ -21,6 +21,7 @@ error[10,11]:eof-in-escape
 
 ```
 @\30 media�;
+
 ```
 
 ## prints {"mode":"minify"}: code

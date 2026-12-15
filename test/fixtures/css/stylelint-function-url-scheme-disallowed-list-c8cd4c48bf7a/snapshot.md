@@ -26,8 +26,9 @@ Stylesheet[0,79]
 
 ```
 a {
-  background: no-repeat center/80% url('https://www.example.com/file.jpg');
+  background: no-repeat center/80% url("https://www.example.com/file.jpg");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

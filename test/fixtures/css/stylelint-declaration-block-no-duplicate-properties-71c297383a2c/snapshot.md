@@ -21,9 +21,10 @@ Stylesheet[0,63]
 
 ```
 a {
-  -WEBKIT-border-radius: 12px;
-  -webkit-BORDER-radius: 10px;
+  -webkit-border-radius: 12px;
+  -webkit-border-radius: 10px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

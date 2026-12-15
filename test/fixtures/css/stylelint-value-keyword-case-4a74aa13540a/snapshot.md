@@ -23,8 +23,9 @@ Stylesheet[0,26]
 
 ```
 a {
-  margin: 10PX + 10px;
+  margin: 10px + 10px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

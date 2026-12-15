@@ -22,6 +22,7 @@ Stylesheet[0,30]
 :host-context(test) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

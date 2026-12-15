@@ -24,6 +24,7 @@ Stylesheet[0,17]
 a {
   p: progid : foo;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

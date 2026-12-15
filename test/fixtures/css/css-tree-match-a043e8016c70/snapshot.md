@@ -21,6 +21,7 @@ Stylesheet[0,12]
 a {
   p: func(a);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,7 +19,9 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::first-letter {}
+a::first-letter {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

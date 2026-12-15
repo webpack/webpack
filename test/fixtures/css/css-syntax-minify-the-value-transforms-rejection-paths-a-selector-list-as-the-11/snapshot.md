@@ -23,9 +23,11 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[title="x,y"],b {
+a[title="x,y"],
+b {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

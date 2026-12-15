@@ -19,7 +19,9 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::spelling-error {}
+a::spelling-error {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

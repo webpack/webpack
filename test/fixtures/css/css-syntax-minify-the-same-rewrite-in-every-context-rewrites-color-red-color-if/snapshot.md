@@ -34,6 +34,7 @@ Stylesheet[0,50]
   color: red;
   color: if(style(--x:1):red;else:blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

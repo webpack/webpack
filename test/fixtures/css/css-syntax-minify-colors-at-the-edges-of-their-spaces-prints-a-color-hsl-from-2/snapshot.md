@@ -34,6 +34,7 @@ Stylesheet[0,40]
 a {
   color: hsl(from red calc(h + 1px) s l);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

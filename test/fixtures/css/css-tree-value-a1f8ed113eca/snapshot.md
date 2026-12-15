@@ -24,8 +24,9 @@ Stylesheet[0,21]
 
 ```
 a {
-  p: var(--name,([)])});
+  p: var(--name, ([)])});
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

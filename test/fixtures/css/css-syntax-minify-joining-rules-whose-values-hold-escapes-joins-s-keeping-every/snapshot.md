@@ -27,9 +27,11 @@ Stylesheet[0,46]
 ```
 .a {
   margin: a\" ";color:red}.b{x:1;y:";
-}.a {
+}
+.a {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

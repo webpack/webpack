@@ -22,6 +22,7 @@ Stylesheet[0,23]
 DIV linearGradient {
   a: b;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

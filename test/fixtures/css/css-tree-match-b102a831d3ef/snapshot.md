@@ -30,6 +30,7 @@ Stylesheet[0,16]
 a {
   p: a b c d e f;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

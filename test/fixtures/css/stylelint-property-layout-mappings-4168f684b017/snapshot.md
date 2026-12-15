@@ -21,6 +21,7 @@ Stylesheet[0,23]
 a {
   margin-inline: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

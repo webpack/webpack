@@ -1,0 +1,12 @@
+
+
+@custom-media --small-viewport (max-width:30em);
+@media (      --small-viewport    ) { .rule { color:blue; } }
+@custom-selector :--heading h1,h2,h3;
+@custom-selector :--very-long-custom-heading-name .first-long-selector-name,.second-long-selector-name,.third-long-selector-name;
+@supports selector(:is(.first-long-selector-name,.second-long-selector-name,.third-long-selector-name)) { .rule { color:red; } }
+@media (future-token   :  x),screen and (width:10px) {}
+@unknown/* header */ {}
+@media (hover /* boolean */) and (/* leading */--small-viewport /* trailing */) {}
+@media (max-width  :30em) and ( min-width
+:768px) {}

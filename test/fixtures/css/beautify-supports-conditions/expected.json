@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Ident color\"],[\"Colon :\"],[\"Ident RED\"]",
+    "why": "Beautify supports recovery separates not(display:grid) into a keyword and block. The token change prevents the casing-only grammar check from discharging this earlier RED/red excerpt."
+  }
+]

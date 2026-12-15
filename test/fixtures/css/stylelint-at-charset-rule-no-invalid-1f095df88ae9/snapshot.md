@@ -17,4 +17,11 @@ Stylesheet[0,24]
 
 ```
 @charset "windows-1252";
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset "windows-1252";
 ```

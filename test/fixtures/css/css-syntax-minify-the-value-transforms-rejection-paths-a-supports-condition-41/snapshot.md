@@ -25,9 +25,10 @@ Stylesheet[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:NTH-CHILD(2n+1)[href="x"] {
+a:nth-child(2n + 1)[href="x"] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

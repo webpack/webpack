@@ -31,7 +31,7 @@ warning[64,65]:missing-qualified-rule-block error[59650,59650]:eof-in-qualified-
 ## prints {"mode":"beautify"}: code
 
 ```
-length 59719, sha256 bfff2905056e3ae9
+length 59720, sha256 53bdca73a2bcc89e
 @layer x {
   @media print {
     @scope (.x) {
@@ -40,11 +40,12 @@ length 59719, sha256 bfff2905056e3ae9
         BORDER-RAD;
         iu(s:1px}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margi
 …
-695{color:red;margin:1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}}});
+95{color:red;margin:1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}}});
       }
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

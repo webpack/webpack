@@ -31,31 +31,31 @@ error[70713,70713]:eof-in-comment
 ## prints {"mode":"beautify"}: code
 
 ```
-length 126762, sha256 404aa75936a5f075
+length 130763, sha256 a50980db8b248fe4
 @media print {
   a {
     b: 1;
   }
   a {
-    b.c0>d0 {
+    b.c0 > d0 {
       color: red;
       margin: 1px;
     }
-    .c1>d1 {
+    .c1 > d1 {
       color: red;
       margin: 2px;
     }
-    .c2>d2 {
+    .c2 > d2 {
       color: red;
-      margin: 3
+      mar
 …
- margin: 1998px;
+in: 1998px;
     }
-    .c1998>d1998 {
+    .c1998 > d1998 {
       color: red;
       margin: 1999px;
     }
-    .c1999>d1999 {
+    .c1999 > d1999 {
       color: red;
       margin: 2000px;
     }
@@ -64,6 +64,7 @@ length 126762, sha256 404aa75936a5f075
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

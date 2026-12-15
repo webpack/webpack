@@ -18,8 +18,10 @@ Stylesheet[0,7]
 
 ```
 a {
-  b {}
+  b {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

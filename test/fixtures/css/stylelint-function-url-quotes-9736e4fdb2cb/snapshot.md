@@ -19,8 +19,9 @@ Stylesheet[0,31]
 
 ```
 a {
-  background: uRl(foo.css);
+  background: url(foo.css);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

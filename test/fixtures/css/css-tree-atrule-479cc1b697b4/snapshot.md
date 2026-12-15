@@ -43,5 +43,13 @@ Stylesheet[0,59]
 ## prints {"mode":"beautify"}: code
 
 ```
+@container not (( a : 500px) and ( not ( b : 500px) )) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @container not ( ( a : 500px) and ( not ( b : 500px) ) ) {}
 ```

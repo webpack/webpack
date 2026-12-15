@@ -23,6 +23,7 @@ Stylesheet[0,27]
 a {
   text-stroke: 2px red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

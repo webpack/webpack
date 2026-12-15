@@ -25,9 +25,10 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-:is(.s,.s select) {
+:is(.s, .s select) {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

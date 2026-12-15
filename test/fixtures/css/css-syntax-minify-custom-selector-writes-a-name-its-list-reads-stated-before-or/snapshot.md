@@ -41,9 +41,12 @@ Stylesheet[0,84]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-selector :--a h1,h2;@custom-selector :--b :--a .x,:--a:hover;:--b {
+@custom-selector :--a h1, h2;
+@custom-selector :--b :--a .x, :--a:hover;
+:--b {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,9 +20,11 @@ Stylesheet[0,46]
 
 ```
 a {
-  p0: v0;
-  p1: v1;
+  /*test*/
+  p0: v0 /*test*/; /*test*/
+  p1: v1 /*test*/;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

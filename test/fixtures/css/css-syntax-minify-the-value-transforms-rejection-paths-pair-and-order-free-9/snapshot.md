@@ -26,6 +26,7 @@ a {
   outline-style: dashed;
   outline-color: #1234;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

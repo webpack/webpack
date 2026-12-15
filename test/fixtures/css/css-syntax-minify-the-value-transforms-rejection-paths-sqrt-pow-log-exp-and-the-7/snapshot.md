@@ -19,8 +19,9 @@ Stylesheet[0,13]
 
 ```
 a {
-  x: atan(.3);
+  x: atan(0.3);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

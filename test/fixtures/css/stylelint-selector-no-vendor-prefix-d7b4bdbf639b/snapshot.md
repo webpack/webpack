@@ -26,5 +26,13 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
+input::-ms-clear + input::-moz-placeholder {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 input::-ms-clear + input::-moz-placeholder {}
 ```

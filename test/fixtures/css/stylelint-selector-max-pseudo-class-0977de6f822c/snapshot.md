@@ -26,5 +26,13 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
+.foo > bar:nth-child(2):focus {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .foo > bar:nth-child(2):focus {}
 ```

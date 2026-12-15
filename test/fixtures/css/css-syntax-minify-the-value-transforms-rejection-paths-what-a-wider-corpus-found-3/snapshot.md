@@ -23,6 +23,7 @@ a {
   animation: ease;
   animation-timing-function: ease;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

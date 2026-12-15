@@ -75,7 +75,8 @@ Stylesheet[0,428]
   padding: 1px !important;
   prop: red !important;
   color: red !important;
-}/*! test *//*! test */
+} /*! test */ /*! test */
+
 ```
 
 ## prints {"mode":"minify"}: code

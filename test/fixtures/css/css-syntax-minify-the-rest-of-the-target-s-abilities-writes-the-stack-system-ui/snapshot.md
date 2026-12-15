@@ -20,8 +20,9 @@ Stylesheet[0,35]
 
 ```
 a {
-  font-family: system-ui,sans-serif;
+  font-family: system-ui, sans-serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

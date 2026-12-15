@@ -31,8 +31,9 @@ Stylesheet[0,71]
 
 ```
 a {
-  background-image: linear-gradient(hwb(120 20% 30%),oklch(0.7 0.1 20));
+  background-image: linear-gradient(hwb(120 20% 30%), oklch(0.7 0.1 20));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

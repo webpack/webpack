@@ -30,6 +30,7 @@ a {
   --foo: 1px;
   width: calc(100% - var(--foo));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

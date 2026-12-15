@@ -83,27 +83,39 @@ Stylesheet[69,552]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* The two at-rules that carry a vendor spelling and still gather. */
 @document url("https://a.test/") {
   .a {
     color: red;
   }
-}@document url("https://a.test/") {
+}
+@document url("https://a.test/") {
   .b {
     color: blue;
   }
-}@-moz-document url-prefix() {
+}
+@-moz-document url-prefix() {
   .c {
     color: green;
   }
-}.d {
+}
+
+/* Shorthands whose initial keyword is the whole value. */
+.d {
   mask-border: initial;
-}.e {
+}
+.e {
   text-emphasis: initial;
-}.f {
+}
+
+/* The gradient and image functions the tables name but nothing spells. */
+.f {
   background: repeating-radial-gradient(red 0%, blue 100%);
-}.g {
+}
+.g {
   background: cross-fade(url(a.png) 50%, url(b.png));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

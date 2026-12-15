@@ -24,6 +24,7 @@ a {
   opacity: 10%;
   shape-image-threshold: 50%;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

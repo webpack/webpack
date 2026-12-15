@@ -20,6 +20,7 @@ Stylesheet[0,18]
 -x-test {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

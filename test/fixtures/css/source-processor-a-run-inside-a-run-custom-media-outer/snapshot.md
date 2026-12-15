@@ -33,11 +33,15 @@ Stylesheet[0,156]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --small (max-width: 30em);@media (--small) {
+@custom-media --small (max-width: 30em);
+@media (--small) {
   a {
-    background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27/%3E");
+    background: url(
+      "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27/%3E"
+    );
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

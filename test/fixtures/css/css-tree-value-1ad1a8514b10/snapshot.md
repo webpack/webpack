@@ -21,8 +21,9 @@ Stylesheet[0,32]
 
 ```
 a {
-  p: var(--name,);
+  p: var(--name, /* 1 */ /* 2 */);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

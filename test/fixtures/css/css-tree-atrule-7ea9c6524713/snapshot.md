@@ -19,8 +19,10 @@ Stylesheet[0,19]
 
 ```
 @font-face {
-  a {}
+  a {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

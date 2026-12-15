@@ -29,8 +29,10 @@ Stylesheet[0,60]
 a {
   --foo: red;
   --bar: blue;
+
   color: var(--foo, --bar);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

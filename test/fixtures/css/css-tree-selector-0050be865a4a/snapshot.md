@@ -20,9 +20,10 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-:hOsT-cOntexT(.a) {
+:host-context(.a) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

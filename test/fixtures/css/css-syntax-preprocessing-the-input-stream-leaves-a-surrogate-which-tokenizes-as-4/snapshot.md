@@ -21,10 +21,17 @@ AtKeyword[0,4] value="a�b" name[1,4]
 
 ```
 @a�b;
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @a�b
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@a�b;
 ```

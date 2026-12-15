@@ -25,9 +25,10 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-:is(.café,.b) c {
+:is(.café, .b) c {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

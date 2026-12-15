@@ -28,6 +28,7 @@ error[17,17]:eof-in-qualified-rule
 color: {
   a: b;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

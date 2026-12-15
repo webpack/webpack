@@ -27,6 +27,7 @@ Stylesheet[0,30]
 h1:not(h2:not(h3))) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,5 +21,13 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (environment-blending: subtractive) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (environment-blending: subtractive) {}
 ```

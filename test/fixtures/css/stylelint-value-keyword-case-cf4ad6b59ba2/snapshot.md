@@ -20,9 +20,10 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:hoverBLOCK {
+a:hoverblock {
   display: block;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

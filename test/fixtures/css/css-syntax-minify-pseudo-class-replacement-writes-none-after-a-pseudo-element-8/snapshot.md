@@ -26,6 +26,7 @@ Stylesheet[0,26]
 a:not(.x):hover {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

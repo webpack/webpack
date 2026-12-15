@@ -29,6 +29,7 @@ Stylesheet[0,32]
 a {
   height: min(1px + 2, 5px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

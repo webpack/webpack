@@ -30,6 +30,7 @@ a {
   font-size: 1rem;
   color: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

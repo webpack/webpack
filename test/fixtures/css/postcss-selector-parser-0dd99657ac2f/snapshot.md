@@ -25,12 +25,89 @@ Stylesheet[0,180011]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 180017, sha256 c5a9fe14f99d3aae
-#a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a
+length 300016, sha256 c92a691ada6c3a6d
+#a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  
 …
-#a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a #a {
+a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a
+  #a {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

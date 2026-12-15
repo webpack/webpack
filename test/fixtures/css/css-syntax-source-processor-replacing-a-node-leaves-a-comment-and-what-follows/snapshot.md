@@ -21,11 +21,14 @@ Stylesheet[8,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-/*! x */a {
+/*! x */
+a {
   color: red;
-}b {
+}
+b {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

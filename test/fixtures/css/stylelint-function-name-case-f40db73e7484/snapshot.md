@@ -24,8 +24,9 @@ Stylesheet[0,30]
 
 ```
 a {
-  margin: Calc(5% - 10em);
+  margin: calc(5% - 10em);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

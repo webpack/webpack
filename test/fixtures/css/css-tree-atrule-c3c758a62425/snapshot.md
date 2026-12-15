@@ -23,11 +23,12 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (flex:1) {
+@supports (flex: 1) {
   selector {
     color: green;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

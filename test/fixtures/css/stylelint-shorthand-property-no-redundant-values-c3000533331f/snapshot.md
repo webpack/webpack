@@ -25,8 +25,9 @@ Stylesheet[0,68]
 
 ```
 a {
-  border-color: TRANSPARENT TRANSPARENT TRANSPARENT TRANSPARENT;
+  border-color: transparent transparent transparent transparent;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

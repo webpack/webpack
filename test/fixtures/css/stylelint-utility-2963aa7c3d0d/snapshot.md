@@ -27,10 +27,12 @@ Stylesheet[0,77]
 
 ```
 @media (min-width: 0px) {
+  /* comment */
   a {
     color: pink;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

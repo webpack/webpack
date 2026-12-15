@@ -142,49 +142,64 @@ Stylesheet[0,534]
   from {
     top: 0;
   }
-}@keyframes LINEAR {
+}
+@keyframes LINEAR {
   from {
     top: 0;
   }
-}@keyframes spin {
+}
+@keyframes spin {
   from {
     top: 0;
   }
-}@keyframes "spin" {
+}
+@keyframes "spin" {
   from {
     top: 1px;
   }
-}@keyframes slide {
+}
+@keyframes slide {
   from {
     top: 0;
   }
-}@keyframes unusedName {
+}
+@keyframes unusedName {
   from {
     top: 0;
   }
-}.a {
+}
+.a {
   animation-name: "fade\49 n";
-}.b {
-  animation: 1s LINEAR;
-}.c {
+}
+.b {
+  animation: 1s linear;
+}
+.c {
   animation: spin 1s;
-}.d {
+}
+.d {
   animation: slide v\61 r(--duration);
-}.e {
+}
+.e {
   animation: "\61";
-}@\6b eyframes bounceIn {
+}
+@\6b eyframes bounceIn {
   from {
     top: 0;
   }
-}.f {
+}
+.f {
   animation: 1s bounceIn;
-}@keyframes spinX {
+}
+@keyframes spinX {
   from {
     top: 0;
   }
-}.g {
+}
+.g {
   animation: spinX --duration();
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -43,13 +43,21 @@ Stylesheet[0,163]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes foo {}:root {
+@keyframes foo {
+}
+
+:root {
   --bar: red;
-}@property --baz {
+}
+
+@property --baz {
   syntax: "<color>";
   inherits: false;
   initial-value: red;
-}@custom-media --qux (width > 10em);
+}
+
+@custom-media --qux (width > 10em);
+
 ```
 
 ## prints {"mode":"minify"}: code

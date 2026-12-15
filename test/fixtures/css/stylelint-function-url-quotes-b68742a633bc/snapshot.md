@@ -26,8 +26,9 @@ Stylesheet[0,67]
 
 ```
 a {
-  background-image: url(foo.css), url(bar.css), url('baz.css');
+  background-image: url(foo.css), url(bar.css), url("baz.css");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

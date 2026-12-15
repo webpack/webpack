@@ -20,6 +20,7 @@ Stylesheet[0,17]
 @page {
   bar: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

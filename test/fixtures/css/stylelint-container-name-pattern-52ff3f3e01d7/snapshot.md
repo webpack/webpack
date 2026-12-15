@@ -17,5 +17,13 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
+@container FOO-bar {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @container FOO-bar {}
 ```

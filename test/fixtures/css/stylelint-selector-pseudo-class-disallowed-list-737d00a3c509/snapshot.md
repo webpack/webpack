@@ -19,7 +19,9 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-@page qux:first {}
+@page qux:first {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

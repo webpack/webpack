@@ -29,6 +29,7 @@ input {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

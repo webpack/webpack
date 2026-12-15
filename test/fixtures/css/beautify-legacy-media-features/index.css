@@ -1,0 +1,6 @@
+@media (min--moz-device-pixel-ratio: 2        ) {}
+@media (max--moz-device-pixel-ratio: 2        ) {}
+@media (-moz-device-pixel-ratio: 2        ) {}
+@media (MIN--MOZ-DEVICE-PIXEL-RATIO:2) {}
+@import "a.css" (min--moz-device-pixel-ratio: 2        );
+@media (min--unknown-feature: 2        ) {}

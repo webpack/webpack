@@ -21,6 +21,7 @@ error[4,5]:eof-in-escape
 
 ```
 @foo�;
+
 ```
 
 ## prints {"visit":true}: visits
@@ -39,4 +40,10 @@ AtRule[0,5] name="foo�" name[1,5]
 
 ```
 @foo\
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@foo�;
 ```

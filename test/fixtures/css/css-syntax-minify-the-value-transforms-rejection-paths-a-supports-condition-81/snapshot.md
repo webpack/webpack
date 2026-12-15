@@ -29,11 +29,12 @@ Stylesheet[0,49]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(a[href = "x"]) {
+@supports selector(a[href="x"]) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

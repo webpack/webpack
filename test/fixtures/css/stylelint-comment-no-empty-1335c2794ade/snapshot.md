@@ -15,3 +15,10 @@ Stylesheet[6,6]
 ```
 /*		*/
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/*		*/
+
+```

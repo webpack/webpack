@@ -29,8 +29,9 @@ Stylesheet[0,37]
 
 ```
 a {
-  color: hsla(270, 60%, 50%, .15);
+  color: hsla(270, 60%, 50%, 0.15);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

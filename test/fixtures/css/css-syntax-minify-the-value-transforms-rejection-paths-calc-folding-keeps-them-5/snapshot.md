@@ -22,8 +22,9 @@ Stylesheet[0,29]
 
 ```
 a {
-  x: STEPS(calc(1),JUMP-NONE);
+  x: steps(calc(1), jump-none);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

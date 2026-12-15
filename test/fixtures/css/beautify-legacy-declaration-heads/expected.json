@@ -1,0 +1,26 @@
+[
+  {
+    "relation": "respelling escape",
+    "presets": [
+      "default"
+    ],
+    "contains": "-> \\63 olor",
+    "why": "Raw legacy declaration heads retain their authored escapes in minify mode; the generic respelling probe cannot rewrite them."
+  },
+  {
+    "relation": "agreement",
+    "presets": [
+      "parse"
+    ],
+    "contains": "css-tree unparsed *+color:red;, tool nothing",
+    "why": "The invalid *+color prefix is dropped by the CSS declaration parser, while css-tree retains the statement as raw text."
+  },
+  {
+    "relation": "agreement",
+    "presets": [
+      "parse"
+    ],
+    "contains": "css-tree unparsed ++color:red;, tool nothing",
+    "why": "The invalid repeated ++ prefix is dropped by the CSS declaration parser, while css-tree retains the statement as raw text."
+  }
+]

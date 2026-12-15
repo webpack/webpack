@@ -28,6 +28,7 @@ a {
   color: red;
   color: lch(50% 130 20deg);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -37,11 +37,18 @@ Stylesheet[0,66]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url(a.css) supports(( display : grid ) and ( gap : 1px ));
+@import url(a.css) supports((display: grid) and (gap: 1px));
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(a.css) supports((display:grid) and (gap:1px));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(a.css) supports(( display : grid ) and ( gap : 1px ));
 ```

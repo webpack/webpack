@@ -19,4 +19,17 @@ Stylesheet[0,41]
 
 ```
 @namespace prefix url(XML-namespace-URL);
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@namespace prefix url(XML-namespace-URL);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@namespace prefix url(XML-namespace-URL);
 ```

@@ -30,6 +30,7 @@ Stylesheet[0,37]
 h1.class h2.class h3.class {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

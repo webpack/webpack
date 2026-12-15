@@ -19,9 +19,10 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-.bar {
+.bar /* comment 3 */ {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

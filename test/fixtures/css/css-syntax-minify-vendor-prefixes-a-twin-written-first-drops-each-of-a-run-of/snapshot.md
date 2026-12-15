@@ -45,19 +45,23 @@ Stylesheet[0,124]
   to {
     opacity: 1;
   }
-}@-webkit-keyframes b {
-  to {
-    opacity: 0;
-  }
-}@keyframes a {
-  to {
-    opacity: 1;
-  }
-}@keyframes b {
+}
+@-webkit-keyframes b {
   to {
     opacity: 0;
   }
 }
+@keyframes a {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes b {
+  to {
+    opacity: 0;
+  }
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

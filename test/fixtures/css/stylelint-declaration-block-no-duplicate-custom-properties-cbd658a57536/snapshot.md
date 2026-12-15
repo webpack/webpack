@@ -28,6 +28,7 @@ a {
     --custom-property: orange;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

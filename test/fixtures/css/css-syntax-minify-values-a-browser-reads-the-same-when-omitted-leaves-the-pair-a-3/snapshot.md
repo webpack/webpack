@@ -23,6 +23,7 @@ a {
   --webpack-light: 1;
   --webpack-light: 2;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

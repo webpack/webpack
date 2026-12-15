@@ -26,7 +26,7 @@ e="."
 ## prints {"mode":"beautify"}: code
 
 ```
-length 101427, sha256 49965a26a773cc75
+length 101428, sha256 9f8d50b5bbed137b
 @layer outer {
   .f0 {
     color: red;
@@ -49,7 +49,7 @@ length 101427, sha256 49965a26a773cc75
   .f6 {
     color
 …
-      color: teal;
+     color: teal;
     }
     .x {
       color: lime;
@@ -69,6 +69,7 @@ length 101427, sha256 49965a26a773cc75
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -29,6 +29,7 @@ Stylesheet[0,41]
 a {
   height: calc-size(foo, 10px * 1.5);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

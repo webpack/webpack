@@ -30,9 +30,12 @@ Stylesheet[0,65]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-selector :--h h1;:--h {
+@custom-selector :--h h1;
+:--h {
   color: red;
-}@custom-selector :--h h2;
+}
+@custom-selector :--h h2;
+
 ```
 
 ## prints {"mode":"minify"}: code

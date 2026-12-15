@@ -28,6 +28,7 @@ Stylesheet[0,24]
 :has(.a > .b) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

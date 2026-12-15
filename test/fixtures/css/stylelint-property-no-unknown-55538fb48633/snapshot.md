@@ -21,6 +21,7 @@ Stylesheet[0,30]
 a {
   -moz-align-self: center;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

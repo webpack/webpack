@@ -27,8 +27,9 @@ Stylesheet[0,86]
 a {
   grid-template-areas: none;
   grid-template-rows: 1fr;
-  grid-template-columns: repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

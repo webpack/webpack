@@ -30,8 +30,10 @@ Stylesheet[0,71]
 a {
   --foo: qux;
   --bar: baz;
+
   position: running(var(--foo, --bar));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

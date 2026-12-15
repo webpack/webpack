@@ -22,8 +22,9 @@ Stylesheet[0,53]
 ```
 @font-face {
   font-family: foo;
-  src: url('foo.ttf');
+  src: url("foo.ttf");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

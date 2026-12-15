@@ -27,6 +27,7 @@ Stylesheet[0,38]
 a {
   display: block var(--foo, flow);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

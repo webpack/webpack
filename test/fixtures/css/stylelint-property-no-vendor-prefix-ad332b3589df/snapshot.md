@@ -19,8 +19,9 @@ Stylesheet[0,34]
 
 ```
 a {
-  -WEBKIT-TOUCH-CALLOUT: none;
+  -webkit-touch-callout: none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

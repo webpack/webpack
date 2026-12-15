@@ -27,7 +27,13 @@ Stylesheet[59,232]
 ## prints {"mode":"beautify"}: code
 
 ```
-:-ms-fullscreen, :-ms-fullscreen, :-ms-fullscreen {}
+/* stylelint-disable-next-line selector-no-vendor-prefix */
+:-ms-fullscreen, /* stylelint-disable-next-line selector-no-vendor-prefix */
+:-ms-fullscreen,
+/* stylelint-disable-next-line selector-no-vendor-prefix */
+:-ms-fullscreen {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

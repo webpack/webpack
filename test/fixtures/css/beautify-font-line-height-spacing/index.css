@@ -1,0 +1,14 @@
+a {
+font:1rem/   1 sans-serif;
+font:calc(10px + 1vw)/   2 sans-serif;
+font:italic 600 1rem / 1.5 "A B",serif;
+font:1rem / /* line height */ 1.5 sans-serif;
+background:top left /   cover;
+border-radius:1px /   2px;
+aspect-ratio:16 /   9;
+width:calc(100%/2);
+--font:1rem/   1 sans-serif;
+}
+@supports (font:1rem/   1 sans-serif) {}
+a { font:--custom(1px) /   2 sans-serif; font:var(--size) /   2 sans-serif; font:unknown(1px) /   2 sans-serif; }
+@supports (font:--custom(1px) /   2 sans-serif) {}

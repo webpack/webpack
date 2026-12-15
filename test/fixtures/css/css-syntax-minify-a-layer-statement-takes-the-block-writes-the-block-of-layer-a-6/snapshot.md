@@ -41,15 +41,18 @@ Stylesheet[0,70]
   .x {
     color: red;
   }
-}@layer b {
+}
+@layer b {
   .y {
     color: blue;
   }
-}@layer c {
+}
+@layer c {
   .z {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

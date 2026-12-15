@@ -24,6 +24,7 @@ Stylesheet[0,22]
 a::dir(rtl) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

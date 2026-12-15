@@ -21,24 +21,15 @@ Stylesheet[0,68]
 
 ```
 foo {
-  thing: foo;
+  /* prettier-ignore */
+  thing:     foo;
   -ms-thing: foo;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 foo{thing:foo;-ms-thing:foo}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-foo {
-  /* prettier-ignore */
-  thing:     foo;
-  -ms-thing: foo;
-}
-
 ```

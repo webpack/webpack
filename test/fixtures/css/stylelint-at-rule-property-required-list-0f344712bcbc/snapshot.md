@@ -19,10 +19,11 @@ Stylesheet[0,55]
 ## prints {"mode":"beautify"}: code
 
 ```
-@FONT-FACE {
-  FONT-DISPLAY: AUTO;
-  FONT-FAMILY: 'ARVO';
+@font-face {
+  font-display: auto;
+  font-family: "ARVO";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

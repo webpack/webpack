@@ -18,5 +18,13 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
+@-moz-document url("https://example.com/") {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @-MOZ-DOCUMENT url("https://example.com/") {}
 ```

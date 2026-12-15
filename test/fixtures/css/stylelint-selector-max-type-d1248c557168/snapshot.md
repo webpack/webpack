@@ -20,5 +20,13 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
+custom-element::part(foo) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 custom-element::part(foo) {}
 ```

@@ -27,7 +27,13 @@ Stylesheet[15,100]
 ## prints {"mode":"beautify"}: code
 
 ```
-:-ms-fullscreen, :-ms-fullscreen, :-ms-fullscreen {}
+/* a comment */
+:-ms-fullscreen, /* a comment */
+:-ms-fullscreen,
+/* a comment */
+:-ms-fullscreen {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

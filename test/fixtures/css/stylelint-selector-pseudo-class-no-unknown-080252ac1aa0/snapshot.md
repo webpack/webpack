@@ -22,5 +22,13 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
+body:not(div):noot(span) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 body:not(div):noot(span) {}
 ```

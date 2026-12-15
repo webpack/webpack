@@ -32,9 +32,10 @@ Stylesheet[0,73]
 @media screen {
   color: green;
   @media (min-width: 768px) {
-    color: Red;
+    color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

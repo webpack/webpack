@@ -24,6 +24,7 @@ a {
   scroll-margin-block-start: 1px;
   scroll-margin-block-end: 2px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

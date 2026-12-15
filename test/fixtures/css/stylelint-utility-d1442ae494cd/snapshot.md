@@ -22,9 +22,15 @@ Stylesheet[0,108]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}a {
-  b {}
+/* stylelint-disable */
+a {
 }
+/* stylelint-enable */
+a {
+  b {
+  } /* stylelint-disable-line block-no-empty */
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

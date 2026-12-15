@@ -22,9 +22,12 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
-[var(--test)=foo] {} {
+[var(--test)=foo] {
+}
+ {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

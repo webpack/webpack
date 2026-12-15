@@ -25,6 +25,7 @@ Stylesheet[0,36]
 a {
   margin: var(--foo) var(--bar);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

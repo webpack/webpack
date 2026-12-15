@@ -15,11 +15,19 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-@not-my-at-rule {}
+@not-my-at-rule {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @not-my-at-rule{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@not-my-at-rule {}
 ```

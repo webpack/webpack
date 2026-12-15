@@ -30,9 +30,11 @@ Stylesheet[0,94]
 .a {
   background: url("data:image/svg+xml,<svg>\\</svg>");
   b: url("x.png");
-}.b {
+}
+.b {
   background: url(x.png);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

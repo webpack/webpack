@@ -21,3 +21,10 @@ error[11,11]:eof-in-qualified-rule
 ```
 a /* x */ b
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* x */
+
+```

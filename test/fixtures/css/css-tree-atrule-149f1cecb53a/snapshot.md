@@ -20,5 +20,13 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
+@container flex: 1 {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @container flex: 1 {}
 ```

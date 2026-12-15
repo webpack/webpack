@@ -21,6 +21,7 @@ Stylesheet[0,14]
 a {
   p: calc(1px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

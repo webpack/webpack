@@ -23,6 +23,7 @@ a {
   color: #fff;
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

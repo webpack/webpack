@@ -33,6 +33,7 @@ a {
     d: 2;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

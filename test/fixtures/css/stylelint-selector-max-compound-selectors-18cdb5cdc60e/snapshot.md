@@ -29,5 +29,13 @@ Stylesheet[0,57]
 ## prints {"mode":"beautify"}: code
 
 ```
+.foo::v-deep :-webkit-full-screen a ::-moz-placeholder {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .foo::v-deep :-webkit-full-screen a ::-moz-placeholder {}
 ```

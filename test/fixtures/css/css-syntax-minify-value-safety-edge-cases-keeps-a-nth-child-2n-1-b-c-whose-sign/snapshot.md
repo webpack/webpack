@@ -26,6 +26,7 @@ Stylesheet[0,24]
 a:nth-child(- 2n+1) {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

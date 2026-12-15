@@ -28,9 +28,11 @@ Stylesheet[0,37]
 .a {
   grid-area: a\;b;
   color: red;
-}.a {
+}
+.a {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

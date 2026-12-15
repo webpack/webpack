@@ -30,6 +30,7 @@ a {
   .b .c .d;
   width: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

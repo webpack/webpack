@@ -113,27 +113,33 @@ Stylesheet[0,297]
   a {
     top: 0;
   }
-}@supports not (display: grid) {
+}
+@supports not (display: grid) {
   b {
     top: 0;
   }
-}@container (width > 1px) {
+}
+@container (width > 1px) {
   c {
     top: 0;
   }
-}@container card (width > 1px) {
+}
+@container card (width > 1px) {
   d {
     top: 0;
   }
-}@media (min-width: 1px) {
+}
+@media (min-width: 1px) {
   e {
     top: 0;
   }
-}.f {
+}
+.f {
   @supports (display: grid) {
     top: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

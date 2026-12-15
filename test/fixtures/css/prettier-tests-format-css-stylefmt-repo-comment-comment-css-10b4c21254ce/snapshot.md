@@ -42,18 +42,39 @@ Stylesheet[18,255]
 ## prints {"mode":"beautify"}: code
 
 ```
+/**
+ * comment
+ */
+
 .class {
   padding: 10px;
-}.foo {
+}
+/*comment*/
+
+.foo {
   color: red;
-}@media only screen {
+}
+
+/*
+  at rule
+ */
+
+@media only screen {
+  /* inner at rule comment */
   .foo {
     display: none;
   }
+
+  /*
+   * another comment
+   */
+  /* in a row */
+
   .bar {
     color: yellow;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -18,10 +18,17 @@ Stylesheet[0,11]
 
 ```
 @bada boom!;
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @bada boom!
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@bada boom!;
 ```

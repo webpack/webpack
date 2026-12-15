@@ -26,14 +26,18 @@ Stylesheet[0,54]
 
 ```
 @layer x {
+  /*! banner */
   a {
     b: c;
   }
-}/*! banner */@lax {
+}
+@lax {
+  /*! banner */
   a {
     b: c;
   }
-}/*! banner */
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

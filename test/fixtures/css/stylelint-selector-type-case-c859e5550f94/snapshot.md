@@ -21,6 +21,7 @@ Stylesheet[0,22]
 myFoo {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

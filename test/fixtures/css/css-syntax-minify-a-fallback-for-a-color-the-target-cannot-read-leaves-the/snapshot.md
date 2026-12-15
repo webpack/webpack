@@ -28,6 +28,7 @@ a {
   color: red;
   color: oklch(0.7 0.1 20);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

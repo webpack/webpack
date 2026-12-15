@@ -17,4 +17,17 @@ Stylesheet[0,18]
 
 ```
 @directive ":foo";
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@directive ":foo";
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@directive ":foo";
 ```

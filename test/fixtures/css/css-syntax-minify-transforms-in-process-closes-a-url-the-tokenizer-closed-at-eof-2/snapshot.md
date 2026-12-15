@@ -26,6 +26,7 @@ error[22,23]:eof-in-escape error[23,23]:eof-in-url
 a {
   background: url(a.png�);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

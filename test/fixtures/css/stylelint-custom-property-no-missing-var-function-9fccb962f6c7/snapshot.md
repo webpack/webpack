@@ -55,8 +55,11 @@ Stylesheet[0,106]
 a {
   --foo: 1;
   --bar: 2;
-  color: if(style(--foo: 1): if(style(--bar: 2): red; else: blue;); else: green;);
+  color: if(
+    style(--foo: 1): if(style(--bar: 2): red; else: blue;); else: green;
+  );
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

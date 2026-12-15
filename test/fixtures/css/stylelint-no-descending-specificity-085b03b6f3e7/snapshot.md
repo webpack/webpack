@@ -49,9 +49,11 @@ Stylesheet[0,59]
 ```
 a b {
   color: red;
-}a b a b a b a b a b a b {
+}
+a b a b a b a b a b a b {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

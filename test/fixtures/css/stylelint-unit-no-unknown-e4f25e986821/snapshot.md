@@ -21,6 +21,7 @@ Stylesheet[0,25]
 root {
   --margin: 10pix;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

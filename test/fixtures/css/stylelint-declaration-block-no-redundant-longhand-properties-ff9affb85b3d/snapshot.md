@@ -24,6 +24,7 @@ div {
   justify-items: center;
   align-items: end;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

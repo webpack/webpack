@@ -19,8 +19,9 @@ Stylesheet[0,29]
 
 ```
 a {
-  OPACITY: 10%;
+  opacity: /*comment*/ 10%;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

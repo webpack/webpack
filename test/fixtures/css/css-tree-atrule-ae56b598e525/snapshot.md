@@ -14,11 +14,18 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
-@test;
+@test /*test*/;
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @test/*test*/;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@test;
 ```

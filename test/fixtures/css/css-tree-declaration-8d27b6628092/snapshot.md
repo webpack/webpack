@@ -24,6 +24,7 @@ warning[7,8]:unexpected-right-curly-bracket
 a {
   //: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

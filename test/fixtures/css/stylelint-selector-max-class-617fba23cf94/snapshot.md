@@ -23,5 +23,13 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
+.ab .cd .ef {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .ab .cd .ef {}
 ```

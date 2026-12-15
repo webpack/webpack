@@ -30,8 +30,9 @@ Stylesheet[0,52]
 
 ```
 a {
-  animation: .2s cubic-bezier(.38,0,.24,1)forwards x;
+  animation: 0.2s cubic-bezier(0.38, 0, 0.24, 1)forwards x;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,9 +30,10 @@ Stylesheet[0,41]
 .p {
   .a {
     width: 10px;
-    width: calc(var(--w)*2);
+    width: calc(var(--w) * 2);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

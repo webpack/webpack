@@ -27,8 +27,9 @@ Stylesheet[0,30]
 
 ```
 a {
-  color: lch(70% 40 20 / .999);
+  color: lch(70% 40 20 / 0.999);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

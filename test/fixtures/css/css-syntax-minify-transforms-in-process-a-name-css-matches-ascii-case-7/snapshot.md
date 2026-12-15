@@ -23,11 +23,12 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-@container style(--x:Foo) {
+@container style(--x: Foo) {
   a {
     b: c;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

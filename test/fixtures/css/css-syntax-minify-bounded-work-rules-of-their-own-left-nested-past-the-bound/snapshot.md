@@ -24,10 +24,10 @@ Stylesheet[0,36722]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 40342, sha256 5830fa898653899d
+length 40344, sha256 d2aa512aff8220cc
 .aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 …
-   top: 249px;
+  top: 249px;
   }
   .c250 {
     top: 250px;
@@ -48,6 +48,7 @@ length 40342, sha256 5830fa898653899d
     top: 255px;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

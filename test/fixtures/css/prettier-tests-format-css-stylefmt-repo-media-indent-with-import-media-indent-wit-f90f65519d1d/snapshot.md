@@ -33,11 +33,14 @@ Stylesheet[0,91]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import "foo";@import "bar";.wrapper {
+@import "foo";
+@import "bar";
+.wrapper {
   @media (min-width: 1025px) {
     max-width: 600px;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

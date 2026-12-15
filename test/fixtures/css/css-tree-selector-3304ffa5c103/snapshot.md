@@ -21,6 +21,7 @@ Stylesheet[0,16]
 :host {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

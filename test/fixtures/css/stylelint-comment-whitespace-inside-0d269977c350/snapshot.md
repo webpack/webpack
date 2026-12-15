@@ -15,3 +15,10 @@ Stylesheet[16,16]
 ```
 /*# sourcemap */
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/*# sourcemap */
+
+```

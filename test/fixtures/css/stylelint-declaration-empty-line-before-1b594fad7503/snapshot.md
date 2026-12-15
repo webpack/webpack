@@ -28,6 +28,7 @@ a {
   @extends .class;
   top: 15px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

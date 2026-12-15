@@ -20,5 +20,13 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
+svg|path:checked {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 svg|path:checked {}
 ```

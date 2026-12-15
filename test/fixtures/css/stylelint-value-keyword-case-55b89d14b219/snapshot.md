@@ -21,8 +21,9 @@ Stylesheet[0,38]
 
 ```
 a {
-  grid-column: SPAN SOMEGRIDAREA;
+  grid-column: span SOMEGRIDAREA;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

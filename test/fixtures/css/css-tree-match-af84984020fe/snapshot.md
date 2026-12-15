@@ -25,6 +25,7 @@ Stylesheet[0,18]
 a {
   p: calc(50% * 2);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

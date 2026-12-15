@@ -1,0 +1,17 @@
+@media (   not     all    ) and (   monochrome    ) {}
+@media (  not (   screen     and   (  color  )  )   ), print and (color) {}
+@media (not (future\20  )) {}
+@media (not (color )) {}
+@media (not ( color)) {}
+@media (  future-feature: .500PX  ) {}
+@media (  future("a:b/* literal */")   and   screen  ) {}
+@media (  not (  future("a:b/* literal */")  )  ) {}
+@media (  future (  --x:RED  )  ) {}
+@media (  not (  future (  --x:RED  )  )  ) {}
+@supports not(unknown:1) {}
+@supports (  FutureThing   MixCase  ) {}
+@supports (  future-feature: .500PX  ) {}
+@supports (--raw:  X  var( --x , RED )) {}
+@container style(--raw:  X  var( --x , RED )) {}
+@supports selector(.a,.b) {}
+@unknown (  future-feature: .500PX  ) {}

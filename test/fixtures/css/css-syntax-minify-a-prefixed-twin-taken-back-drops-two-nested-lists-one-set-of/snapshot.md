@@ -69,10 +69,12 @@ Stylesheet[0,156]
 
 ```
 .p {
-  .a::-moz-placeholder,.b::-moz-placeholder {
+  .a::-moz-placeholder,
+  .b::-moz-placeholder {
     x: 1;
   }
-  .a::-moz-placeholder,.c::-moz-placeholder {
+  .a::-moz-placeholder,
+  .c::-moz-placeholder {
     y: 1;
   }
   .a::placeholder {
@@ -85,6 +87,7 @@ Stylesheet[0,156]
     z: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

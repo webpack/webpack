@@ -29,6 +29,7 @@ Stylesheet[0,47]
 a {
   grid-template-areas: 1fr / auto 1fr auto;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,9 +27,11 @@ Stylesheet[0,41]
 ```
 a {
   color: red;
-}a:hover {
+}
+a:hover {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,6 +21,7 @@ Stylesheet[0,26]
 a {
   position: running();
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

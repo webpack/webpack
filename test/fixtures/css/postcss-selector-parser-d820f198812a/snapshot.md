@@ -39,9 +39,13 @@ Stylesheet[0,62]
 ## prints {"mode":"beautify"}: code
 
 ```
-[href*=test],[href^=test],[href$=test],[href|=test] {
+[href*="test"],
+[href^="test"],
+[href$="test"],
+[href|="test"] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

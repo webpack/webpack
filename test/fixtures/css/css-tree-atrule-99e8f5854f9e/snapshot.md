@@ -33,11 +33,12 @@ Stylesheet[0,55]
 ## prints {"mode":"beautify"}: code
 
 ```
-@atrule x , y f(  1    2  ) {
+@atrule x, y f(1 2) {
   s {
     p: v;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

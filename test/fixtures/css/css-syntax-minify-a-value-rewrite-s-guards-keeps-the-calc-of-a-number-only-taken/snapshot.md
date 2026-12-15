@@ -21,6 +21,7 @@ Stylesheet[0,23]
 a {
   stroke-width: calc(5);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

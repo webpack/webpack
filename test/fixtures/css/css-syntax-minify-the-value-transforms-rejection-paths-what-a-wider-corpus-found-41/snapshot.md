@@ -29,11 +29,13 @@ Stylesheet[0,84]
 ```
 .a {
   padding-top: 0 !important;
-}.a {
+}
+.a {
   padding-bottom: 2px;
   padding-left: 2px;
   padding-right: 2px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

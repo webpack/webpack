@@ -20,11 +20,12 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-@MEDIA print {
+@media print {
   a {
     b: c;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

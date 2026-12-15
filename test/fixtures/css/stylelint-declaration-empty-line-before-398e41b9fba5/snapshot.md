@@ -24,10 +24,20 @@ a {
   --foo: pink;
   top: 15px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 a{--foo:pink;top:15px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+  --foo: pink;
+  top: 15px;
+}
 ```

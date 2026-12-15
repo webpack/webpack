@@ -19,8 +19,9 @@ Stylesheet[0,25]
 
 ```
 a {
-  animation: INITIAL;
+  animation: initial;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

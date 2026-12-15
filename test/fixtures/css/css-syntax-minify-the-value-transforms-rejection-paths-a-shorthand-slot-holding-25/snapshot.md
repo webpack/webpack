@@ -22,6 +22,7 @@ Stylesheet[0,22]
 a {
   mask: none luminance;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,6 +21,7 @@ Stylesheet[0,26]
 a {
   --var: calc(1) !important;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

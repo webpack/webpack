@@ -37,11 +37,15 @@ Stylesheet[0,72]
 ## prints {"mode":"beautify"}: code
 
 ```
-.b:-webkit-autofill,.a:-webkit-autofill {
-  x: 1;
-}.a:autofill,.b:autofill {
+.b:-webkit-autofill,
+.a:-webkit-autofill {
   x: 1;
 }
+.a:autofill,
+.b:autofill {
+  x: 1;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

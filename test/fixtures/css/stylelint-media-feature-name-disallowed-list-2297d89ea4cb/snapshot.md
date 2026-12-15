@@ -25,7 +25,9 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media print and (/* a comment */max-width: 50em) {}
+@media print and (/* a comment */max-width: 50em) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code
