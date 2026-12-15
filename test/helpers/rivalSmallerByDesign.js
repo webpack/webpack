@@ -11,8 +11,23 @@
 const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
-		"The equivalent short-circuit guards trade gzip bytes as the mangled names change. The rival gains one gzip byte while adding one raw byte.",
-		["swc minifier: fixture/projects/underscore/8/input.js"]
+		"Math.pow coerces the imported base before the exponent. Applying unary plus to the exponent first reverses observable valueOf calls.",
+		["swc minifier: fixture/issues/d3-color/1/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"Reading Browser.version can replace the global setEngine before the branch calls it. Factoring the call reads the old function.",
+		["swc minifier: fixture/projects/mootools/8/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"Both forms use 600 bytes. Changing the local names reverses the one-byte gzip difference between the two placements of return and the string literal.",
+		["swc minifier: fixture/projects/jquery/15/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"Both forms use 389 bytes. Moving the assignment into the test saves one gzip byte. Renaming the locals reverses that advantage.",
+		["swc minifier: fixture/projects/backbone/17/input.js"]
 	],
 	[
 		"SWC_SMALLER",
