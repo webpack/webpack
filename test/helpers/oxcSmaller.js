@@ -71,7 +71,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/replace_known_methods.rs:test_to_upper:63c4a2f8",
 			"oxc minifier: peephole/replace_known_methods.rs:test_to_lower:2fc970c5",
-			"oxc minifier: peephole/replace_known_methods.rs:test_to_lower:42cac38a",
 			"oxc minifier: peephole/replace_known_methods.rs:test_to_lower:ff9f4d80",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_concat_chaining:c353c716",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_concat_chaining:a3b8a6ac",
@@ -201,8 +200,7 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: terser_drop_unused_issue_t161_top_retain_15",
 			"swc exec: terser_destructuring_destructuring_assign_of_computed_key",
 			"swc exec: terser_issue_1639_issue_1639_1",
-			"swc exec: terser_functions_issue_2783",
-			"swc exec: issue_11078_math_constant_folding"
+			"swc exec: terser_functions_issue_2783"
 		]
 	],
 	[
@@ -595,10 +593,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc simplifies numeric coercions and arithmetic constants",
-		[
-			"swc minifier: fixture/issues/12634/input.js",
-			"oxc minifier: ecmascript/is_literal_value.rs:test_binary_expressions:216308f1"
-		]
+		["swc minifier: fixture/issues/12634/input.js"]
 	],
 	[
 		"oxc turns switches and their shared return or throw into expressions",
