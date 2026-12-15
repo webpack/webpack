@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Reduce one-pass loop minifier gaps and preserve negation output with source maps.
+Reduce one-pass JavaScript minifier gaps in loops and undefined values while preserving source map output.

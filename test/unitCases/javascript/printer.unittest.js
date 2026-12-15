@@ -6597,6 +6597,47 @@ describe("adjacent return folds", () => {
 	});
 });
 
+describe("effectful undefined initializers", () => {
+	it("should keep initializer effects while publishing the undefined result", () => {
+		const source = fixture("javascript", "minify-effectful-undefined-values");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain("var b=");
+		expect(code).not.toContain("void(count=");
+		expect(code).toContain("foo.bar=void 0");
+		expect(code).toContain("]=void 0");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should retain captures, named deletes, eval and reassigned values", () => {
+		const source = fixture(
+			"javascript",
+			"minify-effectful-undefined-boundaries"
+		);
+		for (const compress of [{}, { unused: false }, { ie8: true }]) {
+			const options = {
+				compress,
+				mangle: false,
+				module: false,
+				ecma: 2020,
+				format: { comments: true }
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
 describe("negated test source maps", () => {
 	/** @type {[string, string, string, number, number][]} */
 	const cases = [

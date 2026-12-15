@@ -314,8 +314,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
 		[
-			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:97e094a0",
-			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:56aac854"
+			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:97e094a0"
 		]
 	],
 	[
