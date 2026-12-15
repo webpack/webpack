@@ -487,7 +487,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 					),
 					{
 						mode: "minify",
-						compress: { toplevel: false },
+						compress: { toplevel: false, negateIife: true },
 						mangle: false,
 						source: "a.js"
 					}
@@ -516,6 +516,56 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		expect(joined.map.mappings).toMatchSnapshot();
 	});
 
+	it("should map a conditional IIFE after removing its statement parentheses", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = fixture("javascript", "minify-conditional-iife-parentheses");
+		const options = { compress: {}, mangle: false };
+		const plain = minifyOnePass(source, options).code;
+		expect(plain).toContain("flag&&function(argument)");
+		expect(minifyOnePass(plain, options).code).toBe(plain);
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(source, {
+				...options,
+				mode: "minify",
+				source: "input.js",
+				content: source
+			})
+		);
+		expect(mapped.code).toBe(plain);
+		const segments = decodeLine(mapped.map.mappings);
+		expect(
+			["function(argument)", "console.log", "arguments.length"].map((part) =>
+				segments.get(plain.indexOf(part))
+			)
+		).toEqual([
+			[2, 9],
+			[3, 12],
+			[3, 24]
+		]);
+		expect(segments.get(plain.indexOf("(value)") + 1)).toEqual([4, 11]);
+	});
+	it("should map a dropped initializer after removing its expression parentheses", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = fixture(
+			"javascript",
+			"minify-second-pass-sequence-declarator-read-once"
+		);
+		const options = { compress: {}, mangle: false };
+		const plain = minifyOnePass(source, options).code;
+		expect(plain).toBe('{console.log("REQUIRE"),console.log(1)}');
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(source, {
+				...options,
+				mode: "minify",
+				source: "input.js",
+				content: source
+			})
+		);
+		expect(mapped.code).toBe(plain);
+		const segments = decodeLine(mapped.map.mappings);
+		expect(segments.get(plain.indexOf("console.log"))).toEqual([1, 11]);
+		expect(segments.get(plain.lastIndexOf("console.log"))).toEqual([2, 1]);
+	});
 	it("should map every statement a sequence joins, into a `return` too", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
 		const joined = /** @type {{ code: string, map: { mappings: string } }} */ (
@@ -4871,7 +4921,7 @@ describe("folding a `var` set after calls", () => {
 					"javascript",
 					"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-2"
 				),
-				"!function(){h();var A=4;function h(){console.log(A)}h()}();"
+				"(function(){h();var A=4;function h(){console.log(A)}h()})();"
 			],
 			// A name of a function read later names it there, made once the name is set.
 			[
@@ -4879,21 +4929,21 @@ describe("folding a `var` set after calls", () => {
 					"javascript",
 					"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-3"
 				),
-				"!function(){init();var A=4;console.log(function(){return A}())}();"
+				"(function(){init();var A=4;console.log(function(){return A}())})();"
 			],
 			[
 				fixture(
 					"javascript",
 					"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-4"
 				),
-				"!function(){var k=function(){return A};init(k);var A=4;console.log(k())}();"
+				"(function(){var k=function(){return A};init(k);var A=4;console.log(k())})();"
 			],
 			[
 				fixture(
 					"javascript",
 					"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-5"
 				),
-				"!function(){class C{m(){return A}}init(C);var A=4;console.log((new C).m())}();"
+				"(function(){class C{m(){return A}}init(C);var A=4;console.log((new C).m())})();"
 			],
 			// `eval` and a function no statement of the body declares may run anything.
 			[
@@ -4901,14 +4951,14 @@ describe("folding a `var` set after calls", () => {
 					"javascript",
 					"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-6"
 				),
-				'!function(){eval("g()");var A=4;function g(){return A}console.log(g(),g())}();'
+				'(function(){eval("g()");var A=4;function g(){return A}console.log(g(),g())})();'
 			],
 			[
 				fixture(
 					"javascript",
 					"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-7"
 				),
-				"!function(){if(init()){function g(){return A}}init(g);var A=4;console.log(g(),g())}();"
+				"(function(){if(init()){function g(){return A}}init(g);var A=4;console.log(g(),g())})();"
 			],
 			// A default runs before the body; one naming nothing of it leaves the fold.
 			[
@@ -4916,7 +4966,7 @@ describe("folding a `var` set after calls", () => {
 					"javascript",
 					"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-8"
 				),
-				"!function(x=init()){function g(){return 4}console.log(g(),g())}();"
+				"(function(x=init()){function g(){return 4}console.log(g(),g())})();"
 			],
 			// What a module exports an import cycle may call before its body runs.
 			[
@@ -4957,14 +5007,14 @@ describe("folding a `var` set after calls", () => {
 					"javascript",
 					"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-13"
 				),
-				'!function(){init(function(){});function g(a){return a==="transition"?1:a==="transition1"?2:"transition"}window.g=g,window.h=g}();'
+				'(function(){init(function(){});function g(a){return a==="transition"?1:a==="transition1"?2:"transition"}window.g=g,window.h=g})();'
 			],
 			[
 				fixture(
 					"javascript",
 					"folding-a-var-set-after-calls-should-fold-a-constant-set-after-calls-that-reach-14"
 				),
-				'!function(){init(function(){});var N="transition";function g(a){return a===N?1:a===N+1?2:N}window.g=g,window.h=g}();'
+				'(function(){init(function(){});var N="transition";function g(a){return a===N?1:a===N+1?2:N}window.g=g,window.h=g})();'
 			]
 		]) {
 			const settled =
@@ -6594,6 +6644,195 @@ describe("adjacent return folds", () => {
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code
 		).toBe(code);
+	});
+});
+
+describe("logical assignment bodies", () => {
+	it("should use the logical spelling for guarded assignments", () => {
+		const source = fixture("javascript", "minify-logical-assignment-bodies");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain("if(b)");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should preserve lexical scope, key conversion and throwing heritage", () => {
+		const source = fixture(
+			"javascript",
+			"minify-logical-assignment-boundaries"
+		);
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("dead nested catch var hoists", () => {
+	it("should keep the function binding while removing unreachable catch bodies", () => {
+		const source = fixture("javascript", "minify-dead-nested-catch-vars");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain("try{}catch");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should retain live catch writes, initialized bindings and global declarations", () => {
+		const source = fixture("javascript", "minify-dead-nested-catch-boundaries");
+		for (const compress of [
+			{},
+			{ unused: false },
+			{ ie8: true },
+			{ toplevel: true, topRetain: ["untouchedGlobal"] }
+		]) {
+			const options = { compress, mangle: false, module: false, ecma: 2020 };
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
+describe("parenthesized unread function calls", () => {
+	it("should keep parentheses by default and honor explicit IIFE negation", () => {
+		const source = fixture("javascript", "minify-parenthesized-iifes");
+		for (const compress of [
+			{},
+			{ negateIife: false },
+			{ negateIife: true },
+			{ negate_iife: true }
+		]) {
+			const options = { compress, mangle: false, module: false, ecma: 2020 };
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				code.startsWith(
+					compress.negateIife || compress.negate_iife
+						? "!function"
+						: "(function"
+				)
+			).toBe(true);
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
+describe("effectful undefined initializers", () => {
+	it("should keep initializer effects while publishing the undefined result", () => {
+		const source = fixture("javascript", "minify-effectful-undefined-values");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain("var b=");
+		expect(code).not.toContain("void(count=");
+		expect(code).toContain("foo.bar=void 0");
+		expect(code).toContain("]=void 0");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should retain captures, named deletes, eval and reassigned values", () => {
+		const source = fixture(
+			"javascript",
+			"minify-effectful-undefined-boundaries"
+		);
+		for (const compress of [{}, { unused: false }, { ie8: true }]) {
+			const options = {
+				compress,
+				mangle: false,
+				module: false,
+				ecma: 2020,
+				format: { comments: true }
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
+describe("negated test source maps", () => {
+	/** @type {[string, string, string, number, number][]} */
+	const cases = [
+		["minify-negated-test-maps", "a!==", "b!==", 10, 29],
+		["minify-negated-run-maps", "a&&", "c)", 9, 21]
+	];
+	it.each(cases)(
+		"should preserve negation output and operand mappings for %s",
+		(name, left, right, leftColumn, rightColumn) => {
+			const { SourceProcessor } = require("../../../lib/javascript/syntax");
+			const source = fixture("javascript", name);
+			const options = { compress: {}, mangle: false, ecma: 2020 };
+			const { code } = minifyOnePass(source, options);
+			const mapped =
+				/** @type {{ code: string, map: { mappings: string } }} */ (
+					new SourceProcessor().process(source, {
+						mode: "minify",
+						...options,
+						source: "input.js",
+						content: source
+					})
+				);
+			expect(mapped.code).toBe(code);
+			const segments = decodeLine(mapped.map.mappings);
+			expect(segments.get(code.indexOf(left, code.indexOf("if(")))).toEqual([
+				1,
+				leftColumn
+			]);
+			expect(segments.get(code.indexOf(right, code.indexOf("if(")))).toEqual([
+				1,
+				rightColumn
+			]);
+		}
+	);
+});
+
+describe("empty break loop bodies", () => {
+	it("should move a remaining break test and its leading effects into the header", () => {
+		const source = fixture("javascript", "minify-empty-break-loop-body");
+		const options = { compress: {}, mangle: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain(")break");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const boundaries = fixture(
+			"javascript",
+			"minify-empty-break-loop-body-boundaries"
+		);
+		expect(runProgram(minifyOnePass(boundaries, options).code)).toBe(
+			runProgram(boundaries)
+		);
 	});
 });
 

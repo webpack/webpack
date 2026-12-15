@@ -134,13 +134,13 @@ var exported={};(function(module){var UnicodeTrie,inflate;inflate=load(311);Unic
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var exported={};!function(module){var inflate=load(311);module.exports=function(){function UnicodeTrie(data){this.data=inflate(data)}return UnicodeTrie.prototype.get=function(){return this.data},UnicodeTrie}()}(exported);function load(id){return function(data){return data+id}}console.log(new exported.exports(1).get());
+var exported={};(function(module){var inflate=load(311);module.exports=function(){function UnicodeTrie(data){this.data=inflate(data)}return UnicodeTrie.prototype.get=function(){return this.data},UnicodeTrie}()})(exported);function load(id){return function(data){return data+id}}console.log(new exported.exports(1).get());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var exported={};!function(module){var inflate=load(311);module.exports=function(){function UnicodeTrie(data){this.data=inflate(data)}return UnicodeTrie.prototype.get=function(){return this.data},UnicodeTrie}()}(exported);function load(id){return function(data){return data+id}}console.log(new exported.exports(1).get());
+var exported={};(function(module){var inflate=load(311);module.exports=function(){function UnicodeTrie(data){this.data=inflate(data)}return UnicodeTrie.prototype.get=function(){return this.data},UnicodeTrie}()})(exported);function load(id){return function(data){return data+id}}console.log(new exported.exports(1).get());
 ```
 
 ## prints {"mode":"copy"}: code

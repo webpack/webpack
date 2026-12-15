@@ -114,7 +114,7 @@ try{const{arguments:a=0}=()=>{}}catch(e){console.log("arguments throws")}try{con
 ## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":true},"mangle":false}: code
 
 ```
-try{let{arguments:a=0}=()=>{}}catch(e){console.log("arguments throws")}try{let{caller}=class{}}catch(e){console.log("caller throws")}try{!function({arguments:unused,kept}){console.log(kept)}(()=>{})}catch(e){console.log("parameter throws")}
+try{let{arguments:a=0}=()=>{}}catch(e){console.log("arguments throws")}try{let{caller}=class{}}catch(e){console.log("caller throws")}try{(function({arguments:unused,kept}){console.log(kept)})(()=>{})}catch(e){console.log("parameter throws")}
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":true},"mangle":false}: code

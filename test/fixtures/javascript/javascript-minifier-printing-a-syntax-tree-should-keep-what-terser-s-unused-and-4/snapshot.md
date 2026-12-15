@@ -53,7 +53,7 @@ h(g());
 ## prints {"mode":"minify","compress":{"inline":false},"mangle":false}: code
 
 ```
-!function(){function f(){return g()}h(f())}();
+(function(){function f(){return g()}h(f())})();
 ```
 
 ## prints {"mode":"copy"}: code

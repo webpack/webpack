@@ -186,13 +186,13 @@ function alias(){const stable=1;let copy=stable;if(false)copy=2;return copy}func
 ## prints {"mode":"minify","compress":{"deadCode":false},"mangle":false}: code
 
 ```
-function alias(){if(0)stable=2;return 1}function update(){return 0&&stable++,1}function chain(){if(0)stable=2,stable=3;return 2}function nested(){return function(){if(0)stable=5;return 1}}function forIn(){if(0)for(stable in{q:1});return 1}console.log(alias(),update(),chain(),nested()(),forIn());
+function alias(){return 0&&(stable=2),1}function update(){return 0&&stable++,1}function chain(){return 0&&(stable=2,stable=3),2}function nested(){return function(){return 0&&(stable=5),1}}function forIn(){if(0)for(stable in{q:1});return 1}console.log(alias(),update(),chain(),nested()(),forIn());
 ```
 
 ## prints {"mode":"minify","compress":{"deadCode":false},"mangle":true}: code
 
 ```
-function alias(){if(0)stable=2;return 1}function update(){return 0&&stable++,1}function chain(){if(0)stable=2,stable=3;return 2}function nested(){return function(){if(0)stable=5;return 1}}function forIn(){if(0)for(stable in{q:1});return 1}console.log(alias(),update(),chain(),nested()(),forIn());
+function alias(){return 0&&(stable=2),1}function update(){return 0&&stable++,1}function chain(){return 0&&(stable=2,stable=3),2}function nested(){return function(){return 0&&(stable=5),1}}function forIn(){if(0)for(stable in{q:1});return 1}console.log(alias(),update(),chain(),nested()(),forIn());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

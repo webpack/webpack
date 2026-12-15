@@ -227,13 +227,13 @@ var out={};var log=[];function start(fiber){log.push("start",fiber.mode)}functio
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var out={},log=[];function start(fiber){log.push("start",fiber.mode)}function stop(fiber){log.push("stop",fiber.mode)}!function(){var BigZero=0n,BigMode=8n;out.exports={profiles:function(fiber){fiber.mode&8?start(fiber):stop(fiber);return!(fiber.lanes&8)},bigProfiles:function(fiber){return(fiber.lanes&BigMode)===BigZero}}}(),log.push(out.exports.profiles({mode:8,lanes:0}),out.exports.profiles({mode:1,lanes:24}),out.exports.bigProfiles({lanes:0n}),out.exports.bigProfiles({lanes:9n})),console.log(log.join());
+var out={},log=[];function start(fiber){log.push("start",fiber.mode)}function stop(fiber){log.push("stop",fiber.mode)}(function(){var BigZero=0n,BigMode=8n;out.exports={profiles:function(fiber){fiber.mode&8?start(fiber):stop(fiber);return!(fiber.lanes&8)},bigProfiles:function(fiber){return(fiber.lanes&BigMode)===BigZero}}})();log.push(out.exports.profiles({mode:8,lanes:0}),out.exports.profiles({mode:1,lanes:24}),out.exports.bigProfiles({lanes:0n}),out.exports.bigProfiles({lanes:9n})),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var out={},log=[];function start(fiber){log.push(`start`,fiber.mode)}function stop(fiber){log.push(`stop`,fiber.mode)}!function(){var BigZero=0n,BigMode=8n;out.exports={profiles:function(fiber){fiber.mode&8?start(fiber):stop(fiber);return!(fiber.lanes&8)},bigProfiles:function(fiber){return(fiber.lanes&BigMode)===BigZero}}}(),log.push(out.exports.profiles({mode:8,lanes:0}),out.exports.profiles({mode:1,lanes:24}),out.exports.bigProfiles({lanes:0n}),out.exports.bigProfiles({lanes:9n})),console.log(log.join());
+var out={},log=[];function start(fiber){log.push(`start`,fiber.mode)}function stop(fiber){log.push(`stop`,fiber.mode)}(function(){var BigZero=0n,BigMode=8n;out.exports={profiles:function(fiber){fiber.mode&8?start(fiber):stop(fiber);return!(fiber.lanes&8)},bigProfiles:function(fiber){return(fiber.lanes&BigMode)===BigZero}}})();log.push(out.exports.profiles({mode:8,lanes:0}),out.exports.profiles({mode:1,lanes:24}),out.exports.bigProfiles({lanes:0n}),out.exports.bigProfiles({lanes:9n})),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "minify",
+    "ecma": 2020,
+    "mangle": false,
+    "behavior": true
+  },
+  {
+    "mode": "minify",
+    "ecma": 2020,
+    "mangle": true,
+    "behavior": true
+  }
+]

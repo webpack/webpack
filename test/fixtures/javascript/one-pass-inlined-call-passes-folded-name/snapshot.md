@@ -117,7 +117,7 @@ function make(){console.log("made");return 3}function show(x){console.log(x)}var
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-!function(x){console.log(x)}([(console.log("made"),3)]),console.log([void 0]),console.log(void 0,void 0);
+(function(x){console.log(x)})([(console.log("made"),3)]);console.log([void 0]),console.log(void 0,void 0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

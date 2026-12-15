@@ -96,7 +96,7 @@ const strundefined="undefined";const kind="object";export function offset(elem){
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-export function offset(elem){var box={top:0};if(elem.getBoundingClientRect!==void 0)box=elem.getBoundingClientRect();return[box.top,"object"==typeof elem]}console.log(offset({getBoundingClientRect:()=>({top:2})}),offset({}));
+export function offset(elem){var box={top:0};elem.getBoundingClientRect!==void 0&&(box=elem.getBoundingClientRect());return[box.top,"object"==typeof elem]}console.log(offset({getBoundingClientRect:()=>({top:2})}),offset({}));
 ```
 
 ## prints {"mode":"copy"}: code

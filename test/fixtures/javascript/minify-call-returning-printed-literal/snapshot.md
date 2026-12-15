@@ -128,13 +128,13 @@ Program[0,367] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){var inPlace=6,returnsFunction=function(){return 1};console.log("5ead",inPlace,returnsFunction())}();
+(function(){var inPlace=6,returnsFunction=function(){return 1};console.log("5ead",inPlace,returnsFunction())})();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-!function(){var inPlace=6,returnsFunction=function(){return 1};console.log("5ead",inPlace,returnsFunction())}();
+(function(){var inPlace=6,returnsFunction=function(){return 1};console.log("5ead",inPlace,returnsFunction())})();
 ```
 
 ## prints {"mode":"copy"}: code

@@ -122,7 +122,7 @@ d(
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-!function(){w}(),a(),b(),c,d(void 0);
+(function(){w})();a(),b(),c,d(void 0);
 ```
 
 ## prints {"mode":"copy"}: code

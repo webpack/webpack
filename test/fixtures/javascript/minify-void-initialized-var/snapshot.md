@@ -188,7 +188,7 @@ function log(value){console.log(value);return value}function voided(){var empty=
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function log(value){return console.log(value),value}function voided(){log("first"),log("second")}function zero(){return(log("zero"),0)?"set":"unset"}function written(flag){var value=void 0;if(flag)value="written";value&&log(value)}function redeclared(){log("again")&&log("read")}function truthy(){(log("truthy"),1)&&log("kept")}voided(),console.log(zero()),written(!0),redeclared(),truthy();
+function log(value){return console.log(value),value}function voided(){log("first"),log("second")}function zero(){return(log("zero"),0)?"set":"unset"}function written(flag){var value=void 0;flag&&(value="written"),value&&log(value)}function redeclared(){log("again")&&log("read")}function truthy(){(log("truthy"),1)&&log("kept")}voided(),console.log(zero()),written(!0),redeclared(),truthy();
 ```
 
 ## prints {"mode":"copy"}: code

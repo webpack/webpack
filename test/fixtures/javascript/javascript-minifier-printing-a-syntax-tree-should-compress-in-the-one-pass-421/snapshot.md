@@ -45,7 +45,7 @@ function f(){if(a){{g();h()}}}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(a)g(),h()}
+function f(){a&&(g(),h())}
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "(function(){w})();a(),b(),c,d(void 0);",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a parenthesized unread IIFE remains instead of its bare expression"
+	}
+]

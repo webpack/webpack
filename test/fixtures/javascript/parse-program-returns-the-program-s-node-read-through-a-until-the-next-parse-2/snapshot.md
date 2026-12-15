@@ -22,7 +22,7 @@ g();
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true,"enclose":true}: code
 
 ```
-!function(){g()}();
+(function(){g()})();
 ```
 
 ## prints {"mode":"minify","compress":{},"format":{},"output":{}}: code

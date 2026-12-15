@@ -292,7 +292,7 @@ function WebGLClipping(properties){this.setState=function(material,camera,useCac
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-function WebGLClipping(properties){this.setState=function(material,camera,useCache){if(!localClippingEnabled||planes===null||planes.length===0||renderingShadows&&!clipShadows)if(renderingShadows)projectPlanes();else if(uniform.value!==globalState)uniform.value=globalState}}class WebGLRenderer{constructor(parameters={}){try{clipping=new WebGLClipping}catch(e){}}}export{WebGLRenderer};
+function WebGLClipping(properties){this.setState=function(material,camera,useCache){if(!localClippingEnabled||planes===null||planes.length===0||renderingShadows&&!clipShadows)if(renderingShadows)projectPlanes();else uniform.value!==globalState&&(uniform.value=globalState)}}class WebGLRenderer{constructor(parameters={}){try{clipping=new WebGLClipping}catch(e){}}}export{WebGLRenderer};
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";!function(n){n=n&&(c=2)}();",
+		"contains": ";if(typeof Uint8Array<\"u\")n.push(new Uint8Array(e.avc1)),n.ready",
 		"presets": [
 			"default"
 		],

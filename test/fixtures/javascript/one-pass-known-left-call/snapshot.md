@@ -129,7 +129,7 @@ var DEBUG=1;var label="PASS";var empty="";DEBUG&&function(){console.log("debug",
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-!function(){console.log("debug",typeof this)}(),console.log(1,2),console.log("or","PASS"),console.log("empty"),console.log("twice"),console.log("PASS");
+(function(){console.log("debug",typeof this)})();console.log(1,2),console.log("or","PASS"),console.log("empty"),console.log("twice"),console.log("PASS");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

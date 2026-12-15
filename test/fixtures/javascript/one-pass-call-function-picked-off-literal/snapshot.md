@@ -217,13 +217,13 @@ console.log(started.next().value);
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-!async function(){console.log("statement")}();var started=function*(){console.log("value"),yield 1}();console.log(started.next().value),{x:1,run:function(){for(console.log("this",this.x);;)return}}.run(),{run:function(){for(console.log("arguments",arguments.length);;)return}}.run(1,2),{x:2,run:function(){for(console.log("eval",eval("this.x"));;)return}}.run(),async function(){console.log("chained")}().then(function(){console.log("then")});
+({run:async function(){console.log("statement")}}).run();var started=function*(){console.log("value"),yield 1}();console.log(started.next().value),{x:1,run:function(){for(console.log("this",this.x);;)return}}.run(),{run:function(){for(console.log("arguments",arguments.length);;)return}}.run(1,2),{x:2,run:function(){for(console.log("eval",eval("this.x"));;)return}}.run(),{run:async function(){console.log("chained")}}.run().then(function(){console.log("then")});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!async function(){console.log("statement")}();var started=function*(){console.log("value"),yield 1}();console.log(started.next().value),{x:1,run:function(){for(console.log("this",this.x);;)return}}.run(),{run:function(){for(console.log("arguments",arguments.length);;)return}}.run(1,2),{x:2,run:function(){for(console.log("eval",eval("this.x"));;)return}}.run(),async function(){console.log("chained")}().then(function(){console.log("then")});
+({run:async function(){console.log("statement")}}).run();var started=function*(){console.log("value"),yield 1}();console.log(started.next().value),{x:1,run:function(){for(console.log("this",this.x);;)return}}.run(),{run:function(){for(console.log("arguments",arguments.length);;)return}}.run(1,2),{x:2,run:function(){for(console.log("eval",eval("this.x"));;)return}}.run(),{run:async function(){console.log("chained")}}.run().then(function(){console.log("then")});
 ```
 
 ## prints {"mode":"minify","compress":{"keep_fnames":true},"mangle":false}: code

@@ -252,13 +252,13 @@ function g(a,b){console.log(typeof a,b);return a}function h(){console.log("h");r
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function g(a,b){return console.log(typeof a,b),a}function h(){return console.log("h"),1}g(h()),g(h()),g(2),g(h()),console.log("after");var z=function(){g(h())}();console.log(z),h(),function(o){"use strict";g(this===void 0,o)}(h()),!function(){g(this,h())}(),g(6,5),function(o){g(o,o)}(h());
+function g(a,b){return console.log(typeof a,b),a}function h(){return console.log("h"),1}g(h()),g(h()),g(2),g(h()),console.log("after");(function(){g(h())})();console.log(void 0),h(),function(o){"use strict";g(this===void 0,o)}(h()),!function(){g(this,h())}(),g(6,5),function(o){g(o,o)}(h());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function g(a,b){return console.log(typeof a,b),a}function h(){return console.log("h"),1}!function(o){g(o)}(h()),!function(o){g(o),g(2)}(h()),function(o){g(o)}(h()),console.log("after");var z=function(o){g(o)}(h());console.log(z),h(),function(o){"use strict";g(this===void 0,o)}(h());var obj={m:function(){!function(o){g(this,o)}(h())}};obj.m();var y=5;g(y+1,y),function(o){g(o,o)}(h());
+function g(a,b){return console.log(typeof a,b),a}function h(){return console.log("h"),1}(function(o){g(o)})(h());!function(o){g(o),g(2)}(h()),function(o){g(o)}(h()),console.log("after");var z=function(o){g(o)}(h());console.log(z),h(),function(o){"use strict";g(this===void 0,o)}(h());var obj={m:function(){!function(o){g(this,o)}(h())}};obj.m();var y=5;g(y+1,y),function(o){g(o,o)}(h());
 ```
 
 ## prints {"mode":"copy"}: code

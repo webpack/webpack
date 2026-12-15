@@ -1,18 +1,18 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "var n=e();+1n}catch(e){r.push(e.name)}try{!function(){var r=e();+1n}()",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
-	},
-	{
 		"relation": "idempotence",
 		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
 		"why": "known gap: removing final exits changes the source characters ranked for mangling on another pass"
+	},
+	{
+		"relation": "second pass",
+		"contains": "var n=e();+1n}catch(e){r.push(e.name)}try{(function(){var r=e();+1n})(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

@@ -154,7 +154,7 @@ var value=2;function run(){if(value=0){if({})return 0}else console.log(`else`)}r
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":true,"toplevel":true,"ecma":2024}: code
 
 ```
-var o=2;!function(){if(o=0){if({})return}else console.log(`else`)}(),console.log(o);function e(e){try{throw e}catch(e){if(e)console.log(`caught`,e);else if(o=0)return 0}}e(1),e(0);function n(o){o||=3;return o}console.log(n(0),n(2));
+var o=2;(function(){if(o=0){if({})return}else console.log(`else`)})();console.log(o);function e(e){try{throw e}catch(e){if(e)console.log(`caught`,e);else if(o=0)return 0}}e(1),e(0);function n(o){o||=3;return o}console.log(n(0),n(2));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":true,"ecma":2026,"format":{"semicolons":false}}: code

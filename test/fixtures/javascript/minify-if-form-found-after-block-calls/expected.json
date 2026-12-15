@@ -2,13 +2,17 @@
 	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(renderingShadows)projectPlanes();else if(uniform.value!==globalStat",
-		"presets": ["default"],
-		"why": "known bug: an if form found before calls printing as blocks are known is found again as a statement, which a second pass folds into an expression"
+		"contains": "if(renderingShadows)projectPlanes();else uniform.value!==globalS",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

@@ -213,13 +213,13 @@ Program[0,806] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){function plugins(options){var ignored=options.ignore,list=[options.name];return ignored!==void 0&&ignored?{plugins:list}:{overrides:list}}function pick(target,fallback){var picked=target.key?target.value:fallback,doubled=target.key?target.value:fallback;return console.log(doubled*2),picked+1}console.log(plugins({name:"a"}),plugins({name:"b",ignore:!0}),pick({key:1,value:2},3),pick({},4),function(target){return target.key?target.value:5}({}))}();
+(function(){function plugins(options){var ignored=options.ignore,list=[options.name];return ignored!==void 0&&ignored?{plugins:list}:{overrides:list}}function pick(target,fallback){var picked=target.key?target.value:fallback,doubled=target.key?target.value:fallback;return console.log(doubled*2),picked+1}console.log(plugins({name:"a"}),plugins({name:"b",ignore:!0}),pick({key:1,value:2},3),pick({},4),function(target){return target.key?target.value:5}({}))})();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-!function(){function plugins(options){var ignored=options.ignore,list=[options.name];return ignored!==void 0&&ignored?{plugins:list}:{overrides:list}}function pick(target,fallback){var picked=target.key?target.value:fallback,doubled=target.key?target.value:fallback;return console.log(doubled*2),picked+1}console.log(plugins({name:`a`}),plugins({name:`b`,ignore:!0}),pick({key:1,value:2},3),pick({},4),function(target){return target.key?target.value:5}({}))}();
+(function(){function plugins(options){var ignored=options.ignore,list=[options.name];return ignored!==void 0&&ignored?{plugins:list}:{overrides:list}}function pick(target,fallback){var picked=target.key?target.value:fallback,doubled=target.key?target.value:fallback;return console.log(doubled*2),picked+1}console.log(plugins({name:`a`}),plugins({name:`b`,ignore:!0}),pick({key:1,value:2},3),pick({},4),function(target){return target.key?target.value:5}({}))})();
 ```
 
 ## prints {"mode":"copy"}: code

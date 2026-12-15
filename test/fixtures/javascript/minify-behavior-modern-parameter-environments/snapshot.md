@@ -224,32 +224,31 @@ console.log(callbacks.map(read => read()).join("|"));
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-!function(value=1,read=()=>value){var value;value++,console.log("separate",read(),value)}(),function({value=3}={},read=()=>value){var value=5;console.log("pattern",read(),value)}();try{!function(first=later,later=2){console.log(first,later)}()}catch(error){console.log("later",error.name)}!function(value=eval("2"),read=()=>value){var value;eval("value = 4"),console.log("eval",read(),value)}();let callbacks=[];for(let value of[1,2,3])callbacks.push(()=>value);console.log(callbacks.map(read=>read()).join("|"));
+(function(value=1,read=()=>value){var value;value++,console.log("separate",read(),value)})();(function({value=3}={},read=()=>value){var value=5;console.log("pattern",read(),value)})();try{(function(first=later,later=2){console.log(first,later)})()}catch(error){console.log("later",error.name)}(function(value=eval("2"),read=()=>value){var value;eval("value = 4"),console.log("eval",read(),value)})();let callbacks=[];for(let value of[1,2,3])callbacks.push(()=>value);console.log(callbacks.map(read=>read()).join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-!function(a=1,e=()=>a){var a;a++,console.log("separate",e(),a)}(),function({value:a=3}={},e=()=>a){var a=5;console.log("pattern",e(),a)}();try{!function(a=e,e=2){console.log(a,e)}()}catch(a){console.log("later",a.name)}!function(value=eval("2"),read=()=>value){var value;eval("value = 4"),console.log("eval",read(),value)}();let callbacks=[];for(let a of[1,2,3])callbacks.push(()=>a);console.log(callbacks.map(a=>a()).join("|"));
+(function(a=1,e=()=>a){var a;a++,console.log("separate",e(),a)})();(function({value:a=3}={},e=()=>a){var a=5;console.log("pattern",e(),a)})();try{(function(a=e,e=2){console.log(a,e)})()}catch(a){console.log("later",a.name)}(function(value=eval("2"),read=()=>value){var value;eval("value = 4"),console.log("eval",read(),value)})();let callbacks=[];for(let a of[1,2,3])callbacks.push(()=>a);console.log(callbacks.map(a=>a()).join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-!function(value=1,read=()=>value){var value;value++,console.log("separate",read(),value)}(),function({value=3}={},read=()=>value){var value=5;console.log("pattern",read(),value)}();try{!function(first=later,later=2){console.log(first,later)}()}catch(error){console.log("later",error.name)}!function(value=eval("2"),read=()=>value){var value;eval("value = 4"),console.log("eval",read(),value)}();let callbacks=[];for(let value of[1,2,3])callbacks.push(()=>value);console.log(callbacks.map(read=>read()).join("|"));
+(function(value=1,read=()=>value){var value;value++,console.log("separate",read(),value)})();(function({value=3}={},read=()=>value){var value=5;console.log("pattern",read(),value)})();try{(function(first=later,later=2){console.log(first,later)})()}catch(error){console.log("later",error.name)}(function(value=eval("2"),read=()=>value){var value;eval("value = 4"),console.log("eval",read(),value)})();let callbacks=[];for(let value of[1,2,3])callbacks.push(()=>value);console.log(callbacks.map(read=>read()).join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
 
 ```
-!function(l=1,a=()=>l){var l
+(function(l=1,a=()=>l){var l
 l++
-console.log("separate",a(),l)}()
-!function({value:l=3}={},a=()=>l){var l=5
-console.log("pattern",a(),l)}()
-try{!function(l=a,a=2){console.log(l,a)}()}catch(l){console.log("later",l.name)}!function(value=eval("2"),read=()=>value){var value
+console.log("separate",a(),l)})();(function({value:l=3}={},a=()=>l){var l=5
+console.log("pattern",a(),l)})()
+try{(function(l=a,a=2){console.log(l,a)})()}catch(l){console.log("later",l.name)}(function(value=eval("2"),read=()=>value){var value
 eval("value = 4")
-console.log("eval",read(),value)}()
+console.log("eval",read(),value)})()
 let callbacks=[]
 for(let l of[1,2,3])callbacks.push(()=>l)
 console.log(callbacks.map(l=>l()).join("|"))

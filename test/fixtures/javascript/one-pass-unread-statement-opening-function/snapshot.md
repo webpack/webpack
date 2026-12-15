@@ -96,13 +96,13 @@ var log=[];function show(x){log.push(x);return x}function run(){(function(f){f()
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function show(x){return log.push(x),x}function run(){!function(f){f()}(function(){show("called")}),show("after")}run();run(),console.log(log.join());
+var log=[];function show(x){return log.push(x),x}function run(){(function(f){f()})(function(){show("called")});show("after")}run();run(),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function show(x){return log.push(x),x}function run(){!function(f){f()}(function(){show("called")}),show("after")}run();run(),console.log(log.join());
+var log=[];function show(x){return log.push(x),x}function run(){(function(f){f()})(function(){show("called")});show("after")}run();run(),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

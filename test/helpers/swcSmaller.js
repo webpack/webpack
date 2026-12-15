@@ -154,7 +154,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/11755/input.js",
 			"swc minifier: fixture/issues/11983/input.js",
 			"swc minifier: fixture/issues/12177/input.js",
-			"swc minifier: fixture/issues/12222/input.js",
 			"swc minifier: fixture/issues/12311/input.js",
 			"swc minifier: fixture/issues/12492/input.js",
 			"swc minifier: fixture/issues/12545/iife_rest_escape_array/input.js",
@@ -420,8 +419,7 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/10041/input.js",
 			"swc minifier: fixture/issues/4386/2/input.js",
 			"swc minifier: fixture/issues/moment/1/input.js",
-			"swc minifier: fixture/issues/vercel/006/input.js",
-			"swc minifier: fixture/projects/mootools/6/input.js"
+			"swc minifier: fixture/issues/vercel/006/input.js"
 		]
 	],
 	[

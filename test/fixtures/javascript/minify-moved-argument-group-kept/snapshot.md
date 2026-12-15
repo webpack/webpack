@@ -105,13 +105,13 @@ var log=[];function run(){var box={value:1};function swap(){box={value:2};return
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function run(){var box={value:1};!function(read,written){read===written&&log.push("same"),log.push("tail")}(box.value,(box={value:2},2))}run(),console.log(log.join());
+var log=[];function run(){var box={value:1};(function(read,written){read===written&&log.push("same"),log.push("tail")})(box.value,(box={value:2},2))}run(),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function run(){var box={value:1};!function(read,written){read===written&&log.push(`same`),log.push(`tail`)}(box.value,(box={value:2},2))}run(),console.log(log.join());
+var log=[];function run(){var box={value:1};(function(read,written){read===written&&log.push(`same`),log.push(`tail`)})(box.value,(box={value:2},2))}run(),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

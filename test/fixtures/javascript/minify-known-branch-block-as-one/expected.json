@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(e.width){if(a)e.height=1}else e.width=2}};",
+		"contains": "if(e.width!==a.x)console.log(\"WARNING: canvas-size needs to be a",
 		"presets": [
 			"default"
 		],

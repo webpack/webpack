@@ -257,7 +257,7 @@ console.log([],[1],function(){return[2]}(),function(){return[3]}(),function(a){a
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function before(){return[]}function parameter(a){return[1]}function deadParameter(a){return[2]}function setAgain(a){return[3]}function mapped(a){a=[4];return[a,arguments[0]]}function later(a){var a=[6];return a=5,a}function effect(a){return console.log("effect"),7}console.log(before(),parameter(),deadParameter(),setAgain(),mapped(0),later(0),effect());var updated=[];!function(){var counted=1,counted={valueOf:function(){return updated.push("valueOf"),1}};counted++}(),console.log(updated);
+function before(){return[]}function parameter(a){return[1]}function deadParameter(a){return[2]}function setAgain(a){return[3]}function mapped(a){a=[4];return[a,arguments[0]]}function later(a){var a=[6];return a=5,a}function effect(a){return console.log("effect"),7}console.log(before(),parameter(),deadParameter(),setAgain(),mapped(0),later(0),effect());var updated=[];(function(){var counted=1,counted={valueOf:function(){return updated.push("valueOf"),1}};counted++})();console.log(updated);
 ```
 
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code

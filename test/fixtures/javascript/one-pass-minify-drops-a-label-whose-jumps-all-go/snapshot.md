@@ -249,7 +249,7 @@ var log=[];function dead(x){a:{if(false)break a;log.push("dead",x)}}function las
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];log.push("dead",1);log.push("last",1);!function(x){ab:for(;;)for(;;){if(x)break ab;log.push("prefixed"),x=1}log.push("after",x)}(0);a:log.push("break a"),log.push("quoted",1);a:{
+var log=[];log.push("dead",1);log.push("last",1);(function(x){ab:for(;;)for(;;){if(x)break ab;log.push("prefixed"),x=1}log.push("after",x)})(0);a:log.push("break a"),log.push("quoted",1);a:{
 /*! kept */
 if(0)break a;log.push("commented",1)}log.push("kept",0),console.log(log.join());
 ```

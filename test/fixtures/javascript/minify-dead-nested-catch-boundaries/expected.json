@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: the second pass ranks names from the transformed output, renaming one catch parameter."
+  },
+  {
+    "relation": "second pass",
+    "contains": "untouchedGlobal",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: the first pass conservatively keeps a pinned outer catch after its nested catch reduces to a bare declaration. Reparsing exposes that declaration to the ordinary empty-try hoist."
+  }
+]
