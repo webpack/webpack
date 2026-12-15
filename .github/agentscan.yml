@@ -1,0 +1,6 @@
+version: 1
+trusted-author-associations:
+  - owner
+  - collaborator
+  - member
+mode: labels
