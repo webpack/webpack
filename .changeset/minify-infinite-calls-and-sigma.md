@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Minify `Math.max()` as `-1/0`, `"Σ".toLowerCase()` and unread `a-0`.
+Fold JavaScript constants, loop guards and unreachable declarations.

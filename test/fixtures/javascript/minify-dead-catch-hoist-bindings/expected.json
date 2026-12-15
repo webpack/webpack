@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "=2)}return",
+		"contains": "var e;return e}),console.log(\"outside binding\"",
 		"presets": [
 			"default"
 		],
-		"why": "known gap: a surviving catch assignment is still counted before its read prints as a constant, so another pass removes the now-unused assignment"
+		"why": "known gap: the next pass drops the uninitialized var left by the dead catch and folds its return"
 	}
 ]

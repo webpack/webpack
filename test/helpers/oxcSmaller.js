@@ -138,7 +138,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/11684/identifier-preserved/input.js",
 			"swc minifier: fixture/issues/arguments-canonical-index/input.js",
 			"terser compress: asm/asm_mixed",
-			"terser compress: collapse_vars/collapse_rhs_conditional_2",
 			"terser compress: collapse_vars/cond_branch_2",
 			"terser compress: issue-1656/f7",
 			"swc minifier: benches-full/three.js",
@@ -156,8 +155,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_array_constructors:4a916cd2",
 			"terser compress: conditionals/cond_9",
 			"terser compress: transform/if_return",
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:65b22dd2",
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:ce98c659",
 			"terser compress: collapse_vars/issue_2908",
 			"swc minifier: fixture/issues/10473/input.js",
 			"swc minifier: pass-1/4/input.js",
@@ -176,8 +173,7 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:0450771d",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:6ef0e0fe",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:de00fe20",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:faa2a526",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding:77f8dcfe"
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:faa2a526"
 		]
 	],
 	[
@@ -297,7 +293,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc drops more unused declarations, as oxc's `peephole/remove_unused_declaration.rs` tests show",
 		[
-			"oxc minifier: peephole/remove_unused_declaration.rs:regenerated_var_links_enclosing_catch:6442c2c3",
 			"oxc minifier: peephole/remove_unused_declaration.rs:regenerated_var_preserves_surviving_catch_binding:ab4d900a",
 			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_variable_declaration:0eed9e73"
 		]
@@ -362,10 +357,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc's own integration cases, several transforms combined, as oxc's `peephole/oxc.rs` tests show",
-		[
-			"oxc minifier: peephole/oxc.rs:integration:a8444c20",
-			"oxc minifier: peephole/oxc.rs:integration:eaa0962c"
-		]
+		["oxc minifier: peephole/oxc.rs:integration:a8444c20"]
 	],
 	[
 		"oxc goes further than webpack on what terser's `evaluate` tests cover",

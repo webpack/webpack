@@ -104,7 +104,7 @@ var n=0;function inc(s){n++;return s}(inc(`,`),!n)?console.log("a",n):console.lo
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var n=0;function inc(s){return n++,s}inc(`,`),!n?console.log("a",n):console.log("b",n),inc(/,/),!n?console.log("c",n):console.log("d",n),inc(),n?console.log("e",n):console.log("f",n);
+var n=0;function inc(s){return n++,s}inc(`,`),n?console.log("b",n):console.log("a",n),inc(/,/),!n?console.log("c",n):console.log("d",n),inc(),n?console.log("e",n):console.log("f",n);
 ```
 
 ## prints {"mode":"copy"}: code
