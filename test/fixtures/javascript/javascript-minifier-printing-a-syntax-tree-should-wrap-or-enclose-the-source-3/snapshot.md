@@ -31,5 +31,5 @@ window.v=y;
 ## prints {"mode":"minify","compress":{},"mangle":{},"enclose":true}: code
 
 ```
-!function(){window.v=y}();
+(function(){window.v=y})();
 ```

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "e){e.set=\"set\"}(holder.item=holder.made),note(holder.item.set),functio",
+		"contains": "function(e){e.set=\"set\"})(holder.item=holder.made);note(holder.item.se",
 		"presets": [
 			"default"
 		],

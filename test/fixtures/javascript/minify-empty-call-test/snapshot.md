@@ -164,7 +164,7 @@ Program[0,504] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){var log=[],element={rect:function(){return log.push("rect"),1},get x(){return log.push("x"),2}};console.log(element.rect()),console.log(2,(element.x,4),async function(){}()?5:6,7),element.x,console.log(log.join())}();
+(function(){var log=[],element={rect:function(){return log.push("rect"),1},get x(){return log.push("x"),2}};console.log(element.rect()),console.log(2,(element.x,4),async function(){}()?5:6,7),element.x,console.log(log.join())})();
 ```
 
 ## prints {"mode":"copy"}: code

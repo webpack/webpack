@@ -184,13 +184,13 @@ var seen=[];(function(){for(var key in make({a:1,b:2}))seen.push(key);function m
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var seen=[];for(var key in seen.push("made"),{a:1,b:2})seen.push(key);for(var i=0,list=function(list){return list.concat(list)}([1]);i<list.length;i++)seen.push(list[i]);!function(){function f(){}for(var j=0;j<2;j++)for(var item of[f])seen.push(item);console.log(seen.slice(0,5).join(),seen[5]===seen[6])}();
+var seen=[];for(var key in seen.push("made"),{a:1,b:2})seen.push(key);for(var i=0,list=function(list){return list.concat(list)}([1]);i<list.length;i++)seen.push(list[i]);(function(){function f(){}for(var j=0;j<2;j++)for(var item of[f])seen.push(item);console.log(seen.slice(0,5).join(),seen[5]===seen[6])})();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[];!function(){for(var key in seen.push("made"),{a:1,b:2})seen.push(key)}(),function(){for(var i=0,list=function(list){return list.concat(list)}([1]);i<list.length;i++)seen.push(list[i])}(),function(){function f(){}for(var j=0;j<2;j++)for(var item of[f])seen.push(item);console.log(seen.slice(0,5).join(),seen[5]===seen[6])}();
+var seen=[];(function(){for(var key in seen.push("made"),{a:1,b:2})seen.push(key)})();(function(){for(var i=0,list=function(list){return list.concat(list)}([1]);i<list.length;i++)seen.push(list[i])})();(function(){function f(){}for(var j=0;j<2;j++)for(var item of[f])seen.push(item);console.log(seen.slice(0,5).join(),seen[5]===seen[6])})();
 ```
 
 ## prints {"mode":"copy"}: code

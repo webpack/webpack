@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "({p:arguments[0]}={p:6});return n+1}(1),4,function(n){var r=argu",
+		"contains": "var r=function(n){n[0]=9}(arguments);return n+r}(1),function(n){return",
 		"presets": [
 			"default"
 		],

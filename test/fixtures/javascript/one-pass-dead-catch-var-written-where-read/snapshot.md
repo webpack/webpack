@@ -72,7 +72,7 @@ var c=0;var list=[1];(function(){try{}catch(error){var value}switch(0){case valu
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var c=0,list=[1];!function(){try{}catch(a){var c}c=list[0]}(),console.log(c);
+var c=0,list=[1];(function(){try{}catch(a){var c}c=list[0]})();console.log(c);
 ```
 
 ## prints {"mode":"copy"}: code

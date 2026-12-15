@@ -143,13 +143,13 @@ var key=1;(function(value){return value[key]})(3);(function(value){value.length;
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("string");try{null.missing}catch(error){console.log(error.name)}!function(value){arguments[0]=null;try{value.x}catch(error){console.log("threw")}}(3),console.log(1);
+console.log("string");try{null.missing}catch(error){console.log(error.name)}(function(value){arguments[0]=null;try{value.x}catch(error){console.log("threw")}})(3);console.log(1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var key=1;console.log("string");try{null.missing}catch(error){console.log(error.name)}!function(value){arguments[0]=null;try{value.x}catch(error){console.log("threw")}}(3),console.log(key);
+var key=1;console.log("string");try{null.missing}catch(error){console.log(error.name)}(function(value){arguments[0]=null;try{value.x}catch(error){console.log("threw")}})(3);console.log(key);
 ```
 
 ## prints {"mode":"copy"}: code

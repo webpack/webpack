@@ -117,13 +117,13 @@ var log=[];(function(exports){exports.toBytes=toBytes;var Bytes=Array;function l
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];!function(exports){exports.toBytes=function(text){return new Bytes((log.push("length "+text),3))};var Bytes=Array;log.push(exports.toBytes("abcd").length)}({}),console.log(log.join());
+var log=[];(function(exports){exports.toBytes=function(text){return new Bytes((log.push("length "+text),3))};var Bytes=Array;log.push(exports.toBytes("abcd").length)})({});console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];!function(exports){exports.toBytes=function(text){return new Bytes((log.push(`length `+text),3))};var Bytes=Array;log.push(exports.toBytes(`abcd`).length)}({}),console.log(log.join());
+var log=[];(function(exports){exports.toBytes=function(text){return new Bytes((log.push(`length `+text),3))};var Bytes=Array;log.push(exports.toBytes(`abcd`).length)})({});console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

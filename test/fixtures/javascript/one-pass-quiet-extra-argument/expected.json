@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!function(){console.log(\"warn\")}(t)}catch(n){console.log(\"de",
+		"contains": "(function(){console.log(\"warn\")})(t)}catch(n){console.log(\"dead zone\")",
 		"presets": [
 			"default"
 		],

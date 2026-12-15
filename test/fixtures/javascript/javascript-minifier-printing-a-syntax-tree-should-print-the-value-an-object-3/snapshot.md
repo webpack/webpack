@@ -74,7 +74,7 @@ Program[0,101] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!function(){console.log(function(){var v={a:1}[k];return v+v}());var k="a"}();
+(function(){console.log(function(){var v={a:1}[k];return v+v}());var k="a"})();
 ```
 
 ## prints {"mode":"copy"}: code

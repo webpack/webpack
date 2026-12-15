@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(!(t=r))n(t)}(r)}export function w(r,n){!function(t){if(t)retu",
+		"contains": "(function(t){if(!(t=r))n(t)})(r)}export function w(r,n){(function(t){i",
 		"presets": [
 			"default"
 		],

@@ -39,7 +39,7 @@ Program[0,30] sourceType="module"
 ## prints {"mode":"minify","compress":{"global_defs":{"DEBUG":false,"VERSION":"1.2","@code":"x","O":{}}},"mangle":false}: code
 
 ```
-!function(DEBUG){g(DEBUG)}(h);
+(function(DEBUG){g(DEBUG)})(h);
 ```
 
 ## prints {"mode":"copy"}: code

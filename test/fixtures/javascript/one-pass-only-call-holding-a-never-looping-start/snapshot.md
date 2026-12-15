@@ -47,7 +47,7 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-!function(){var o=5;console.log(o)}();
+(function(){var o=5;console.log(o)})();
 ```
 
 ## prints {"mode":"copy"}: code

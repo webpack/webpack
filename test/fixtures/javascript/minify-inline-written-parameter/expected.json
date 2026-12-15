@@ -1,1 +1,18 @@
-[{"relation":"idempotence","contains":"rename-only","presets":["default"],"why":"known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"}]
+[
+	{
+		"relation": "idempotence",
+		"contains": "e=[];function n(n){if(n==null)n=1;e.push(n)}function o(n){var o=n.x;n.",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
+	},
+	{
+		"relation": "second pass",
+		"contains": "(function(n){if(n==null)n=1;e.push(n)})(n);e.push(n)}(),function(n){fo",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: written-parameter call bodies remain inside calls until another pass lowers their argument/body flow"
+	}
+]

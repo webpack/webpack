@@ -52,7 +52,7 @@ g(1);
 ## prints {"mode":"minify","compress":{"unused":false},"mangle":false}: code
 
 ```
-!function(){var a=1;function u(){}g(1)}();
+(function(){var a=1;function u(){}g(1)})();
 ```
 
 ## prints {"mode":"copy"}: code

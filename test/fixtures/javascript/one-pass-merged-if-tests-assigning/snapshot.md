@@ -114,7 +114,7 @@ var g=function(){console.log("g");return 0};var f=function(v){console.log("f",v)
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var g=function(){return console.log("g"),0},f=function(n){console.log("f",n)};!function(n){var o=0,e;(o=g())&&(e=n)?f(1):f(2),console.log("m",o)}(Math.random()<2);
+var g=function(){return console.log("g"),0},f=function(n){console.log("f",n)};(function(n){var o=0,e;(o=g())&&(e=n)?f(1):f(2),console.log("m",o)})(Math.random()<2);
 ```
 
 ## prints {"mode":"copy"}: code

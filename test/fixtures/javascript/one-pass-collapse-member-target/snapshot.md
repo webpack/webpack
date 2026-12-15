@@ -480,7 +480,7 @@ var target={};var log=[];function make(name){log.push(name);return target}functi
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var e={},n=[];function t(t){return n.push(t),e}function o(e){n.push(e);return"k"}console.log(t("a").set=1,e.set),t("b").added+=2,console.log(t("c")[o("d")]=3,e.k),console.log(t("e")[o("f")]);var c=o("g");t("h")[c]=4,console.log(function(){var e=t("i");return o("j")+e.k}()),console.log(1,n.join(""));var a={next:{next:{}}};!function(e){return()=>{(function(e){for(;e.next;)e=e.next;return e}(e)).value=3}}(a)(),console.log(a.next.next.value),console.log(function(e){for(;e.next;)e=e.next;return e}(a).value,function(n){return{last:4}[function(e){for(;e.next;)e=e.next;return e.name}(n)]}({next:{name:"last"}}));
+var e={},n=[];function t(t){return n.push(t),e}function o(e){n.push(e);return"k"}console.log(t("a").set=1,e.set),t("b").added+=2,console.log(t("c")[o("d")]=3,e.k),console.log(t("e")[o("f")]);var c=o("g");t("h")[c]=4,console.log(function(){var e=t("i");return o("j")+e.k}()),console.log(1,n.join(""));var a={next:{next:{}}};(function(e){return()=>{(function(e){for(;e.next;)e=e.next;return e}(e)).value=3}})(a)();console.log(a.next.next.value),console.log(function(e){for(;e.next;)e=e.next;return e}(a).value,function(n){return{last:4}[function(e){for(;e.next;)e=e.next;return e.name}(n)]}({next:{name:"last"}}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

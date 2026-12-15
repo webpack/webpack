@@ -153,7 +153,7 @@ b();
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-!function(){try{throw 1}finally{return}}(),x=function(){try{g()}finally{return 2}}(),function(){if(g())return;for(;;)h()}(),async function(){return g(),1}(),g(),h(),a(),g(),b(),function*(){return 1}().next();
+(function(){try{throw 1}finally{return}})();x=function(){try{g()}finally{return 2}}(),function(){if(g())return;for(;;)h()}(),async function(){return g(),1}(),g(),h(),a(),g(),b(),function*(){return 1}().next();
 ```
 
 ## prints {"mode":"copy"}: code
