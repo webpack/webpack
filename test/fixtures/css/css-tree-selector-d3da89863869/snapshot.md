@@ -21,6 +21,7 @@ Stylesheet[0,18]
 :before {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

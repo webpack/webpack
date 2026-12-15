@@ -30,6 +30,7 @@ a {
   grid-auto-flow: row;
   grid-column: 3/4;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

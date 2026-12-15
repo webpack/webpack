@@ -27,6 +27,7 @@ a {
   content: "x";
   color: #123;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -53,11 +53,13 @@ a {
     & {
       color: white;
     }
-    &, &:hover {
+    &,
+    &:hover {
       color: purple;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

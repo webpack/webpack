@@ -17,9 +17,11 @@ Stylesheet[18,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-/* @license MIT */a {
+/* @license MIT */
+a {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

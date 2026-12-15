@@ -25,6 +25,7 @@ Stylesheet[0,40]
 a {
   animation: animation-name 3s ease;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

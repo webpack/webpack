@@ -21,6 +21,7 @@ Stylesheet[0,46]
 a {
   list-style-type: -moz-ethiopic-halehame;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

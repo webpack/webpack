@@ -24,8 +24,11 @@ Stylesheet[0,30]
 
 ```
 @keyframes a {
-  0%, 48.59% {}
+  0%,
+  48.59% {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

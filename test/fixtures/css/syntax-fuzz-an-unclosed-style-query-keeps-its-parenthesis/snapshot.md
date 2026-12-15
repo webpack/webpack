@@ -18,10 +18,17 @@ Stylesheet[0,19]
 
 ```
 @container style(());
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @container style(()
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@container style(());
 ```

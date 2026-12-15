@@ -23,3 +23,11 @@ error[47,47]:eof-in-qualified-rule
 --foo: red;
 /* Another comment */
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* Comment */
+/* Another comment */
+
+```

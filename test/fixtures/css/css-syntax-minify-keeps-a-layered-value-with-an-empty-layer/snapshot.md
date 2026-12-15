@@ -23,8 +23,9 @@ Stylesheet[0,42]
 
 ```
 a {
-  background: ,none padding-box border-box;
+  background: , none padding-box border-box;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

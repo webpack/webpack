@@ -28,6 +28,7 @@ div {
   contain-intrinsic-height: auto 200px;
   contain-intrinsic-width: auto 300px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

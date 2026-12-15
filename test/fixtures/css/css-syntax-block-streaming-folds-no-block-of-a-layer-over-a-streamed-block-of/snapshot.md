@@ -26,7 +26,7 @@ Stylesheet[0,74150]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 124613, sha256 b2e592a38ed8dfb4
+length 128214, sha256 f595e856d4065166
 @layer outer {
   @layer a {
     .one {
@@ -34,20 +34,19 @@ length 124613, sha256 b2e592a38ed8dfb4
     }
   }
   @layer a {
-    .c0>d0:hover {
+    .c0 > d0:hover {
       color: red;
       margin: 1px;
     }
-    .c1>d1:hover {
+    .c1 > d1:hover {
       color: red;
-      margin: 2px;
-  
+      margin: 2px
 …
-  .c1798>d1798:hover {
+798 > d1798:hover {
       color: red;
       margin: 1799px;
     }
-    .c1799>d1799:hover {
+    .c1799 > d1799:hover {
       color: red;
       margin: 1800px;
     }
@@ -58,6 +57,7 @@ length 124613, sha256 b2e592a38ed8dfb4
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

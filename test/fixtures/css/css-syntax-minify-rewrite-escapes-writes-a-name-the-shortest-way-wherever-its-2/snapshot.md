@@ -18,9 +18,10 @@ Stylesheet[0,12]
 ## prints {"mode":"beautify"}: code
 
 ```
-.\62  {
+.\62   {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

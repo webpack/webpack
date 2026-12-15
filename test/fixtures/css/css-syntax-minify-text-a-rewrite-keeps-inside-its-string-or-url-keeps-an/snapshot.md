@@ -28,6 +28,7 @@ Stylesheet[0,72]
     background: url(data:image/svg+xml,%3Csvg/%3E);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,5 +24,13 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
+:not(a).foo:not(:empty) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :not(a).foo:not(:empty) {}
 ```

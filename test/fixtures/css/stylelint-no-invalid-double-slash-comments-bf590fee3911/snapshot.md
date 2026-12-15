@@ -15,3 +15,10 @@ Stylesheet[24,24]
 ```
 /* a { color: pink; } */
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* a { color: pink; } */
+
+```

@@ -57,11 +57,14 @@ Stylesheet[0,258]
       color: white;
     }
   }
-}@support selector(:focus-visible) {
+}
+
+@support selector(:focus-visible) {
   a:focus-visible {
     background: yellow;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

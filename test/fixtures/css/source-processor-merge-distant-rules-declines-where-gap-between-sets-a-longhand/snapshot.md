@@ -30,11 +30,14 @@ Stylesheet[0,39]
 ```
 .a {
   row-gap: 1px;
-}.b {
+}
+.b {
   gap: 0;
-}.c {
+}
+.c {
   row-gap: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

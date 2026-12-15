@@ -17,9 +17,11 @@ Stylesheet[13,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-/*@preserve*/a {
+/*@preserve*/
+a {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

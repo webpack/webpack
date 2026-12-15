@@ -22,5 +22,13 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:nth-child(5)::before {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:nth-child(5)::before {}
 ```

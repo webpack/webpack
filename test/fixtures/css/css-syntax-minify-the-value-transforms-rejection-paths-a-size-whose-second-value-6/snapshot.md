@@ -22,6 +22,7 @@ Stylesheet[0,31]
 a {
   background-size: contain auto;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

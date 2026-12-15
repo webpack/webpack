@@ -19,8 +19,9 @@ Stylesheet[0,26]
 
 ```
 a {
-  ANIMATION-NAME: foo;
+  animation-name: foo;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

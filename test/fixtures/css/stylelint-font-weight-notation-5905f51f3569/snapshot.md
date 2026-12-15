@@ -19,8 +19,9 @@ Stylesheet[0,26]
 
 ```
 a {
-  font-weight: nOrMaL;
+  font-weight: normal;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

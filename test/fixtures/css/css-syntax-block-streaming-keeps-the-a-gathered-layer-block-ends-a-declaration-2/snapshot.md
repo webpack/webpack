@@ -26,41 +26,43 @@ Stylesheet[0,74119]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110148, sha256 fd5abdd786b33ee7
+length 113751, sha256 ddb5f563699a3fb0
 @layer a {
-  .c0>d0:hover {
+  .c0 > d0:hover {
     color: red;
     margin: 1px;
   }
-  .c1>d1:hover {
+  .c1 > d1:hover {
     color: red;
     margin: 2px;
   }
-  .c2>d2:hover {
+  .c2 > d2:hover {
     color: red;
     margin: 3px;
   }
-  .c3>d3:hover {
-    color:
+  .c3 > d3:hover {
+  
 …
-98px;
-  }
-  .c1798>d1798:hover {
+ }
+  .c1798 > d1798:hover {
     color: red;
     margin: 1799px;
   }
-  .c1799>d1799:hover {
+  .c1799 > d1799:hover {
     color: red;
     margin: 1800px;
   }
   x: i;
-}@layer a {
+}
+@layer a {
   .q {
     top: 0;
   }
-}.w {
+}
+.w {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

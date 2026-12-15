@@ -34,11 +34,13 @@ Stylesheet[0,60]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --a (--a) and (x:1);@media (--a) {
+@custom-media --a (--a) and (x:1);
+@media (--a) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

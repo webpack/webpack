@@ -26,36 +26,43 @@ Stylesheet[0,23444]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 29398, sha256 a0e0096e365624bf
+length 31020, sha256 54a146f825fd5144
 a {
   b: 1;
-}.c0>d0:hover {
+}
+.c0 > d0:hover {
   color: #ff0000;
   margin: 1px;
-}.c1>d1:hover {
+}
+.c1 > d1:hover {
   color: #ff0000;
   margin: 2px;
-}.c2>d2:hover {
+}
+.c2 > d2:hover {
   color: #ff0000;
   margin: 3px;
-}.c3>d3:hover {
-  color: #ff0000;
-  margi
+}
+.c3 > d3:hover {
+  color: #ff0
 …
-00;
-  margin: 537px;
-}.c537>d537:hover {
+n: 537px;
+}
+.c537 > d537:hover {
   color: #ff0000;
   margin: 538px;
-}.c538>d538:hover {
+}
+.c538 > d538:hover {
   color: #ff0000;
   margin: 539px;
-}.c539>d539:hover {
+}
+.c539 > d539:hover {
   color: #ff0000;
   margin: 540px;
-}c {
+}
+c {
   d: 2;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

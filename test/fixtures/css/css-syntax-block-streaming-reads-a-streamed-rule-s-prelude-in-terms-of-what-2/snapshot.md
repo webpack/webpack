@@ -24,7 +24,7 @@ Stylesheet[0,57801]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 117810, sha256 133c0b0e26b28ec1
+length 117811, sha256 48986ce2a7ae1964
 @keyframes k {
   to {
     & .x0 {
@@ -44,7 +44,7 @@ length 117810, sha256 133c0b0e26b28ec1
     }
     & .x
 …
- .x2995 {
+.x2995 {
       top: 2996px;
     }
     & .x2996 {
@@ -61,6 +61,7 @@ length 117810, sha256 133c0b0e26b28ec1
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

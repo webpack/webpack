@@ -27,6 +27,7 @@ Stylesheet[0,26]
 a {
   color: rgb(from red r g);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

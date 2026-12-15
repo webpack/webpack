@@ -25,6 +25,7 @@ Stylesheet[0,23]
 a {
   top: --foo(1; 2);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

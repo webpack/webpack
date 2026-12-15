@@ -21,3 +21,10 @@ error[18,18]:eof-in-comment
 ```
 /* oops{color:red}
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* oops{color:red}*/
+
+```

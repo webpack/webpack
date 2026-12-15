@@ -23,10 +23,23 @@ Stylesheet[0,32]
 
 ```
 @custom-media --m (width<=30em);
+
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 90"]}}: code
 
 ```
 @custom-media --m (max-width:30em);
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@custom-media --m (width<=30em);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m (width<=30em);
 ```

@@ -23,6 +23,7 @@ Stylesheet[0,47]
 :import("path/to/file.css") {
   my-property: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

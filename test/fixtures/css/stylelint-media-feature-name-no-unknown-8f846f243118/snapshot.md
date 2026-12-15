@@ -29,7 +29,9 @@ Stylesheet[0,58]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (MIN-WIDTH: 700px) and (ORIENTATION: landscape) {}
+@media (min-width: 700px) and (orientation: landscape) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

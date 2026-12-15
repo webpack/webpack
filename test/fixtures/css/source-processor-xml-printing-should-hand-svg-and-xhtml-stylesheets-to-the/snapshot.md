@@ -38,12 +38,15 @@ Stylesheet[0,87]
 
 ```
 .a {
-  fill: #FFFFFF;
-}text > tspan {
+  fill: #ffffff;
+}
+text > tspan {
   stroke: red;
-}a[href="x&y"] {
+}
+a[href="x&y"] {
   fill: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

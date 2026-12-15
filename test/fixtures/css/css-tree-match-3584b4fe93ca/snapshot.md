@@ -25,6 +25,7 @@ Stylesheet[0,15]
 a {
   p: rgb(1 2 3);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -33,9 +33,11 @@ Stylesheet[0,100]
   syntax: "<color>";
   inherits: false;
   initial-value: red;
-}a {
+}
+a {
   color: var(--foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

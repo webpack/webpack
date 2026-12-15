@@ -21,6 +21,7 @@ Stylesheet[0,28]
 a {
   display: -wap-marquee;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

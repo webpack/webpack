@@ -23,6 +23,7 @@ Stylesheet[0,18]
 ! .body {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

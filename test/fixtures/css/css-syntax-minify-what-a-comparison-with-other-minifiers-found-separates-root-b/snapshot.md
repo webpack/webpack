@@ -25,6 +25,7 @@ Stylesheet[0,28]
 :root {
   --b: var(--w) var(--s);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

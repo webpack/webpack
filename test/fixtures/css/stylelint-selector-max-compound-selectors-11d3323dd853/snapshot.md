@@ -27,9 +27,11 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-a b, a b.c {
+a b,
+a b.c {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

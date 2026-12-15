@@ -34,11 +34,15 @@ Stylesheet[0,42]
   a {
     b: c;
   }
-}@layer x {}@layer x {
+}
+@layer x {
+}
+@layer x {
   d {
     e: f;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

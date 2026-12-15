@@ -22,8 +22,9 @@ Stylesheet[0,48]
 
 ```
 a {
-  -webkit-transition: background-color .25s ease;
+  -webkit-transition: background-color 0.25s ease;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

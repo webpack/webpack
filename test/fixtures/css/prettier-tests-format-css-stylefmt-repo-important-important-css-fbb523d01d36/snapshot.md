@@ -22,6 +22,7 @@ Stylesheet[0,41]
 .class {
   color: red !important;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

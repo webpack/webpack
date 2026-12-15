@@ -26,6 +26,7 @@ a {
   --foo: 1;
   top: var(--foo)px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

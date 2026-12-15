@@ -20,8 +20,9 @@ Stylesheet[0,29]
 
 ```
 a {
-  stroke-dasharray: 1px,200px;
+  stroke-dasharray: 1px, 200px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

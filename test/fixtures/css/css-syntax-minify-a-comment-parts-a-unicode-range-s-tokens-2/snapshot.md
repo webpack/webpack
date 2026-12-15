@@ -27,9 +27,11 @@ Stylesheet[0,48]
 ```
 @font-face {
   unicode-range: U+0//**/*x;
-}.next {
+}
+/**/.next {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

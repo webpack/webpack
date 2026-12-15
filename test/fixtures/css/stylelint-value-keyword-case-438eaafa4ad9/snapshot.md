@@ -21,8 +21,9 @@ Stylesheet[0,32]
 
 ```
 a:hoverblock {
-  display: BLOCK;
+  display: block;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

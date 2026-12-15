@@ -29,8 +29,9 @@ warning[20,21]:newline-in-string error[30,30]:eof-in-string
 ```
 a {
   content: "foo 	 
- bar"; }";
+ bar "; }";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

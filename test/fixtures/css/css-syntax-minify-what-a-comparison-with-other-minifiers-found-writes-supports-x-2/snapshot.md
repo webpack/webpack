@@ -23,11 +23,12 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (--x:a\(b) {
+@supports (--x: a\(b) {
   a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

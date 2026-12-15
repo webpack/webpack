@@ -24,8 +24,9 @@ Stylesheet[0,27]
 
 ```
 a {
-  x: hsl(var(--h),100%,50%);
+  x: hsl(var(--h), 100%, 50%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

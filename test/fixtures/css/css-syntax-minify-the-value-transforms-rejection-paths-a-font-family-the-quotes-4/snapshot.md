@@ -21,6 +21,7 @@ Stylesheet[0,27]
 a {
   font-family: foo("Arial");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

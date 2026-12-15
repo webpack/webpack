@@ -35,13 +35,17 @@ Stylesheet[0,51]
 ```
 .a {
   color: red;
-}.b {
+}
+.b {
   margin: 0;
-}.c {
-  color: red;
-}.a {
+}
+.c {
   color: red;
 }
+.a {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

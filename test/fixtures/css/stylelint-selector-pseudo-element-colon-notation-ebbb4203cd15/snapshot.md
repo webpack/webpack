@@ -24,6 +24,7 @@ Stylesheet[0,25]
 a::after {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

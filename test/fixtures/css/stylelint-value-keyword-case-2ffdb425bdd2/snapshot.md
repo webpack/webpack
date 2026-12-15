@@ -24,8 +24,9 @@ Stylesheet[0,70]
 
 ```
 a {
-  list-style: CUSTOM-COUNTER-STYLE url('../img/dino.png') OUTSIDE;
+  list-style: CUSTOM-COUNTER-STYLE url("../img/dino.png") OUTSIDE;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

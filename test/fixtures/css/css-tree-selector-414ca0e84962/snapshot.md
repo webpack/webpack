@@ -22,6 +22,7 @@ Stylesheet[0,17]
 ::test {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

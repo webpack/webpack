@@ -25,6 +25,7 @@ a {
   grid-template: auto/auto;
   grid-template-rows: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

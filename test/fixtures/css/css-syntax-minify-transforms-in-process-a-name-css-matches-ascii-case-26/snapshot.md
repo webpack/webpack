@@ -26,6 +26,7 @@ Stylesheet[0,29]
 a {
   width: CALC(1PX + var(--x));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

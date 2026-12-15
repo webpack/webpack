@@ -19,5 +19,13 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
+::view-transition-group(qux) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 ::view-transition-group(qux) {}
 ```

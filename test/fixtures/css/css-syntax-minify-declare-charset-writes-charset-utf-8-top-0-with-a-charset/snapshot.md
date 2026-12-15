@@ -21,9 +21,11 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "UTF-8";.😀 {
+@charset "UTF-8";
+.😀 {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -38,13 +38,16 @@ Stylesheet[0,98]
   0% {
     opacity: 0;
   }
-}.a {
+}
+.a {
   --Foo: 1;
   color: var(--Foo);
   animation-name: Spin;
-}#Abc {
+}
+#Abc {
   grid-area: Foot;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

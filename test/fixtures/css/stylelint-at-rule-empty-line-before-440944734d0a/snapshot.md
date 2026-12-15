@@ -19,7 +19,12 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-@if (true) {}@else-mixin {}
+@if (true) {
+}
+
+@else-mixin {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

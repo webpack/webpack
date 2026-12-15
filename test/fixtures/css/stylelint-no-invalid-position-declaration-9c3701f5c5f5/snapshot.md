@@ -26,6 +26,7 @@ Stylesheet[0,38]
 @supports (color: red) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

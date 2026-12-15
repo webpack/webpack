@@ -24,9 +24,10 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a:is(:hover)>b {
+.a:is(:hover) > b {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

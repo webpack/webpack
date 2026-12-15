@@ -24,6 +24,7 @@ a {
   inset-block-start: 1px;
   inset-block-end: 2px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,8 +25,9 @@ Stylesheet[0,25]
 
 ```
 a {
-  margin: 0 0 0 20Px;
+  margin: 0 0 0 20px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

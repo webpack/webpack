@@ -18,11 +18,19 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
-@scope .foo {}
+@scope .foo {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @scope .foo{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope .foo {}
 ```

@@ -25,8 +25,9 @@ Stylesheet[0,49]
 
 ```
 a {
-  background: radial-gradient(red at center,blue);
+  background: radial-gradient(red at center, blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

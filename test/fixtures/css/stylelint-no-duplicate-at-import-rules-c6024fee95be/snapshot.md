@@ -33,7 +33,9 @@ Stylesheet[0,91]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url("a.css") supports(display: grid);@import url("a.css") supports(display: grid);
+@import url("a.css") supports(display: grid);
+@import url("a.css") supports(display: grid);
+
 ```
 
 ## prints {"mode":"minify"}: code

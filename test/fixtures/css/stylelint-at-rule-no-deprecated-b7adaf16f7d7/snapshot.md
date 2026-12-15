@@ -25,8 +25,10 @@ Stylesheet[0,35]
 
 ```
 a {
-  @nest .foo & {}
+  @nest .foo /* comment */ & {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

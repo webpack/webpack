@@ -37,7 +37,12 @@ Stylesheet[0,118]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --narrow-window (max-width: 30em);@media (--narrow-windows) {}@media (--narrow-window) and (script) {}
+@custom-media --narrow-window (max-width: 30em);
+@media (--narrow-windows) {
+}
+@media (--narrow-window) and (script) {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

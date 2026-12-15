@@ -26,6 +26,7 @@ a {
   flex-shrink: inherit;
   flex-basis: auto;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

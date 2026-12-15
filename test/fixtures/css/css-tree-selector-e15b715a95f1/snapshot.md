@@ -24,6 +24,7 @@ Stylesheet[0,25]
 :-moz-any(,.b) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

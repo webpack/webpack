@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "respelling leading-zero",
+    "contains": "-> 0.5000",
+    "why": "The unknown @unknown prelude is preserved as authored; the CSS minifier does not canonicalize its numeric spelling.",
+    "presets": [
+      "default"
+    ]
+  }
+]

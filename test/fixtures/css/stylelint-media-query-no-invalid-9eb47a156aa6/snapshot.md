@@ -23,5 +23,13 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (width >= 600px) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (width >= 600px) {}
 ```

@@ -31,6 +31,7 @@ Stylesheet[0,40]
 a {
   clip-path: rect(0 1px 2px 3px round 0);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

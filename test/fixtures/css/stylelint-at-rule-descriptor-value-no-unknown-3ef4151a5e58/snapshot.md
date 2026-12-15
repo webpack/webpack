@@ -21,6 +21,7 @@ Stylesheet[0,39]
 @font-face {
   font-weight: var(--foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

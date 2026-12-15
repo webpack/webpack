@@ -23,6 +23,7 @@ Stylesheet[0,22]
 a {
   @import "a.css";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

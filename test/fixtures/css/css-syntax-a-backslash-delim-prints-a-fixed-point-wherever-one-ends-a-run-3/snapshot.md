@@ -23,6 +23,20 @@ warning[5,6]:invalid-escape
 ## prints {"mode":"beautify"}: code
 
 ```
+@foo \;
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@foo \
+;
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @foo \
 ;
 ```

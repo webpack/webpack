@@ -15,4 +15,19 @@ Stylesheet[10,10]
 ```
 /*!te
 st*/
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+/*!te
+st*/
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*!te
+st*/
 ```

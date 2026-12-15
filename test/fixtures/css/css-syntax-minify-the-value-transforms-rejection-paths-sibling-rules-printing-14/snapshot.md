@@ -27,11 +27,13 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-[a=b]:hover {
-  top: 0;
-}.b {
+[a="b"]:hover {
   top: 0;
 }
+.b {
+  top: 0;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

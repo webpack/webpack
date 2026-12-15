@@ -39,15 +39,20 @@ warning[78,79]:newline-in-string warning[83,84]:newline-in-string warning[160,16
 ## prints {"mode":"beautify"}: code
 
 ```
+/* stylelint-disable string-no-newline */
 .foo {
   content: "horse 
- "; }
- .foo {
+
+  "; }
+
+  /* stylelint-enable string-no-newline */
+  .foo {
     content: "horse 
  "; }
 ;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,8 +20,9 @@ Stylesheet[0,33]
 
 ```
 a {
-  color: Some-function(10px);
+  color: some-function(10px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

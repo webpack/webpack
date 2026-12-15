@@ -29,6 +29,7 @@ warning[21,22]:newline-in-string
   value: "string
 ;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

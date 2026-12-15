@@ -27,11 +27,15 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(.a , .b) {
+@supports selector(
+  .a,
+  .b
+) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,6 +27,7 @@ a {
   animation: placeholderShimmer 2s linear;
   animation-iteration-count: infinite;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

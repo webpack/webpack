@@ -33,11 +33,13 @@ Stylesheet[0,55]
   .a {
     color: red;
   }
-}@media screen {
+}
+@media screen {
   .a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

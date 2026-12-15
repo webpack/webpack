@@ -23,5 +23,13 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (aspect-ratio: 16/9) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (aspect-ratio: 16/9) {}
 ```

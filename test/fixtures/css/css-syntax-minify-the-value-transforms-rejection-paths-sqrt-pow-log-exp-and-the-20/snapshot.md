@@ -19,8 +19,9 @@ Stylesheet[0,13]
 
 ```
 a {
-  x: asin(.5);
+  x: asin(0.5);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

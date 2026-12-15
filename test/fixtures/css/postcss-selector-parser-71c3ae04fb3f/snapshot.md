@@ -24,6 +24,7 @@ Stylesheet[0,28]
 [postcss|href] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

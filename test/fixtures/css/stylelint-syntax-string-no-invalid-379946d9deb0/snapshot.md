@@ -20,6 +20,7 @@ Stylesheet[0,37]
 @property {
   syntax: "<alpha-value>";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

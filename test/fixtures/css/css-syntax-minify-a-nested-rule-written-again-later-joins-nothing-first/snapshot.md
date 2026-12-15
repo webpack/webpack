@@ -73,12 +73,13 @@ Stylesheet[0,109]
     b: c;
   }
   a {
-    width: .5px;
+    width: 0.5px;
   }
   a {
     b: c;
   }
-}.q {
+}
+.q {
   x {
     y: z;
   }
@@ -86,12 +87,13 @@ Stylesheet[0,109]
     b: c;
   }
   a {
-    width: .5px;
+    width: 0.5px;
   }
   a {
     b: c;
   }
-}.r {
+}
+.r {
   @media x {
     a {
       b: c;
@@ -106,6 +108,7 @@ Stylesheet[0,109]
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

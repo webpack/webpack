@@ -21,5 +21,13 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (scan: interlace) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (scan: interlace) {}
 ```

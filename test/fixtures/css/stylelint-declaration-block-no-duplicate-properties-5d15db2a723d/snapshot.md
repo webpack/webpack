@@ -33,6 +33,7 @@ p {
   font-size: 1rem;
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

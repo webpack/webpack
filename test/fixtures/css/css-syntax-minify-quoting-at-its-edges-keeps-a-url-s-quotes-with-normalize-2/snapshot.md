@@ -19,8 +19,9 @@ Stylesheet[0,49]
 
 ```
 a {
-  background: url('data:image/svg+xml,%3Csvg%3E');
+  background: url("data:image/svg+xml,%3Csvg%3E");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

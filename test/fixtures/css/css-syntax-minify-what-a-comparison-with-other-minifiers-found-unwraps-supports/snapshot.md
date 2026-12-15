@@ -30,6 +30,7 @@ Stylesheet[0,36]
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

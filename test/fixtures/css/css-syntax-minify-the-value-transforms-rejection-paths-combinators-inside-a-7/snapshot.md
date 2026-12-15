@@ -32,6 +32,7 @@ Stylesheet[0,36]
 :nth-child(2n of .a > .b) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

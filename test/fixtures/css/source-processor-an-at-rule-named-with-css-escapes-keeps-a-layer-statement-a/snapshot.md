@@ -29,13 +29,14 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (color:red) {
+@supports (color: red) {
   @\6c ayer a;
   s {
     p: v;
   }
   @\6c ayer a;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

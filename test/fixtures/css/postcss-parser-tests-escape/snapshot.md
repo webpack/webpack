@@ -100,11 +100,37 @@ a {
   background: url(a;a);
   background: url(a/*);
   background: \;a;
-}:not([foo=")"]) {}:not(div) {}:not(:nth-child(2n of [foo=")"])) {}[foo=\"] {}[foo=\{] {}[foo=\(] {}[foo=yes\:\(it\'s\ work\)] {}\@noat {}h1\\ {
+}
+
+:not([foo=")"]) {
+}
+:not(div/*)*/) {
+}
+:not(:nth-child(2n of [foo=")"])) {
+}
+[foo=\"] {
+}
+[foo=\{] {
+}
+[foo=\(] {
+}
+[foo=yes\:\(it\'s\ work\)] {
+}
+
+\@noat {
+}
+
+h1\\ {
   color: \\;
-}[attr=;] {}.prop {
+}
+
+[attr=;] {
+}
+
+.prop {
   \62 olor: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

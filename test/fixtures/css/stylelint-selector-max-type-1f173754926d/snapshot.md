@@ -16,5 +16,13 @@ Stylesheet[0,6]
 ## prints {"mode":"beautify"}: code
 
 ```
+div {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 div {}
 ```

@@ -129,39 +129,48 @@ Stylesheet[0,334]
   div {
     color: red;
   }
-}@scope (a) {
-  div {
-    color: red;
-  }
-}@scope to (a) {
-  div {
-    color: red;
-  }
-}@scope (a)to (b) {
-  div {
-    color: red;
-  }
-}@scope (a>*) to (~b) {
-  div {
-    color: red;
-  }
-}@scope (a,b) to (c,d) {
-  div {
-    color: red;
-  }
-}@scope a {
-  div {
-    color: red;
-  }
-}@scope to a {
-  div {
-    color: red;
-  }
-}@scope (a) to b {
+}
+@scope (a) {
   div {
     color: red;
   }
 }
+@scope to (a) {
+  div {
+    color: red;
+  }
+}
+@scope (a)to (b) {
+  div {
+    color: red;
+  }
+}
+@scope (a>*) to (~b) {
+  div {
+    color: red;
+  }
+}
+@scope (a,b) to (c,d) {
+  div {
+    color: red;
+  }
+}
+@scope a {
+  div {
+    color: red;
+  }
+}
+@scope to a {
+  div {
+    color: red;
+  }
+}
+@scope (a) to b {
+  div {
+    color: red;
+  }
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,6 +20,7 @@ Stylesheet[0,14]
 a {
   p: url(test);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

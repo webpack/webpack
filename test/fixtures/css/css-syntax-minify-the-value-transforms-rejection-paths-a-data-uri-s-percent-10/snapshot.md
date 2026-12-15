@@ -20,6 +20,7 @@ Stylesheet[0,31]
 a {
   background: url(x.png?a=%26b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

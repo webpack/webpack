@@ -24,6 +24,7 @@ Stylesheet[0,25]
 a {
   transition: all 1s ease;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

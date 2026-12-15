@@ -21,8 +21,9 @@ Stylesheet[0,37]
 
 ```
 a {
-  background-repeat: var(--x)var(--x);
+  background-repeat: var(--x) var(--x);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

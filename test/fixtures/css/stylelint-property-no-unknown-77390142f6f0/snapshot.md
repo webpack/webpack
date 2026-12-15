@@ -20,8 +20,9 @@ Stylesheet[0,20]
 
 ```
 .foo {
-  COLR: blue;
+  colr: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

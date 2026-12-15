@@ -14,4 +14,17 @@ Stylesheet[15,15]
 
 ```
 /*! bad-word */
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+/*! bad-word */
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! bad-word */
 ```

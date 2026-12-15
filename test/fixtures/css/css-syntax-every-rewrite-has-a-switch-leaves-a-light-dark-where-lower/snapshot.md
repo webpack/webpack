@@ -21,8 +21,9 @@ Stylesheet[0,40]
 
 ```
 button {
-  background: light-dark(#aaa,#444);
+  background: light-dark(#aaa, #444);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

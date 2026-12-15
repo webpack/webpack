@@ -30,7 +30,16 @@ Stylesheet[0,189]
 ## prints {"mode":"beautify"}: code
 
 ```
-a, b {}a, a, a {}
+a,
+b {
+}
+/* stylelint-disable-next-line no-duplicate-selectors */
+a, /* stylelint-disable-next-line no-duplicate-selectors */
+a,
+/* stylelint-disable-next-line no-duplicate-selectors */
+a {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

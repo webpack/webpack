@@ -31,13 +31,14 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (a:b) {
+@supports (a: b) {
   .a {
     &:hover {
       color: red;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -1,0 +1,26 @@
+[
+  {
+    "relation": "agreement",
+    "presets": [
+      "parse"
+    ],
+    "contains": "css-tree rule color:red; .item, tool color: red",
+    "why": "Webpack reads declarations and nested rules in this unknown at-rule block; css-tree reads the declaration-like prefix as part of a rule prelude."
+  },
+  {
+    "relation": "agreement",
+    "presets": [
+      "parse"
+    ],
+    "contains": "css-tree unparsed --raw:'keep';, tool --raw: 'keep'",
+    "why": "Webpack reads the custom declaration after the nested rule in this unknown at-rule block; css-tree retains it as unparsed rule-list text."
+  },
+  {
+    "relation": "agreement",
+    "presets": [
+      "parse"
+    ],
+    "contains": "css-tree rule color:blue; @next three,four, tool color: blue",
+    "why": "Webpack reads the declaration and following nested at-rule separately in this unknown at-rule block; css-tree includes the declaration-like prefix in a rule prelude."
+  }
+]

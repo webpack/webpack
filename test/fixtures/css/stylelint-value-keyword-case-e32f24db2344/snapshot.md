@@ -26,8 +26,9 @@ Stylesheet[0,34]
 
 ```
 a {
-  font: (ITALIC Bold 10px/8PX);
+  font: (ITALIC Bold 10px/8px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

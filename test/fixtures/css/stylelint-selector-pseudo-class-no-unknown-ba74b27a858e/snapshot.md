@@ -17,5 +17,13 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
+:popover-open {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :popover-open {}
 ```

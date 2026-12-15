@@ -20,11 +20,18 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url(A.css) LAYER ALL;
+@import url(A.css) LAYER all;
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(A.css) LAYER all;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(A.css) LAYER ALL;
 ```

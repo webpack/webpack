@@ -32,9 +32,11 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not(.foo), #foo > :matches(ol, ul) {
+:not(.foo),
+#foo > :matches(ol, ul) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

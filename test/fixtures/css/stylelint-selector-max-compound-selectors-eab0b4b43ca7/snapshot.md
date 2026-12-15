@@ -30,8 +30,10 @@ Stylesheet[0,29]
 
 ```
 .foo {
-  & ::v-deep > .bar {}
+  & ::v-deep > .bar {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

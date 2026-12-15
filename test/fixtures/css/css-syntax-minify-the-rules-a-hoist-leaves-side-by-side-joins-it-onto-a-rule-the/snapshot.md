@@ -27,11 +27,13 @@ Stylesheet[0,29]
 ```
 .p {
   color: red;
-}a {
+}
+a {
   .x {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

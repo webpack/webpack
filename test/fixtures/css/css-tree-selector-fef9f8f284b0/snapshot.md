@@ -27,9 +27,10 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-:matches(.a , .b) {
+:matches(  .a  ,  .b  ) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

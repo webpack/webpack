@@ -32,9 +32,10 @@ Stylesheet[0,61]
 ```
 @keyframes k {
   0% {
-    transform: translate3d(1px,0,calc(0% + 2px));
+    transform: translate3d(1px, 0, calc(0% + 2px));
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

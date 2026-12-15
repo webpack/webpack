@@ -21,6 +21,7 @@ Stylesheet[0,39]
 a {
   background: url(somefile.swvg#abc);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

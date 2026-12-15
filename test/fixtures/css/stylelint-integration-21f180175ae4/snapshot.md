@@ -26,6 +26,7 @@ Stylesheet[0,35]
 a {
   border: 1px solid var(--bar);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

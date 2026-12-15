@@ -32,11 +32,12 @@ Stylesheet[0,134]
 
 ```
 a {
-  -webkit-animation: x .6s linear;
-  animation: x .6s linear;
+  -webkit-animation: x 0.6s linear;
+  animation: x 0.6s linear;
   -webkit-animation-iteration-count: infinite;
   animation-iteration-count: infinite;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -33,7 +33,10 @@ Stylesheet[0,74]
 ## prints {"mode":"beautify"}: code
 
 ```
-[type="text"], [type="number"][name="quality"][data-attribute="value"] {}
+[type="text"],
+[type="number"][name="quality"][data-attribute="value"] {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -18,5 +18,13 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
+::before-custom {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 ::before-custom {}
 ```

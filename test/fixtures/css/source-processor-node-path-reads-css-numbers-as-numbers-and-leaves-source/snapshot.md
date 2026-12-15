@@ -36,11 +36,13 @@ error[44,45]:eof-in-escape
 a {
   w: 1\70x;
   p: 50%;
-  n: +1.50e1;
+  n: +1.5e1;
   i: a�b;
-}z {
+} /* c */
+z {
   y: q�;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

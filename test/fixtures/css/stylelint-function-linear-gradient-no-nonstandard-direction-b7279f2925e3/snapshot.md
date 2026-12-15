@@ -32,6 +32,7 @@ Stylesheet[0,64]
 .foo {
   background: -o-linear-gradient(to bottom, #fff, #000);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

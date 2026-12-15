@@ -19,8 +19,9 @@ Stylesheet[0,33]
 
 ```
 a {
-  background-url: URL(BLOCK);
+  background-url: url(BLOCK);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -33,11 +33,13 @@ a {
   color: red;
   top: 0;
   display: block;
-}c {
+}
+c {
   color: red;
   left: 0;
   display: block;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

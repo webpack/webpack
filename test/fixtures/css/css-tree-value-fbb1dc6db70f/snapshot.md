@@ -21,8 +21,9 @@ Stylesheet[0,25]
 
 ```
 a {
-  p: url('p (1).png');
+  p: url("p (1).png");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

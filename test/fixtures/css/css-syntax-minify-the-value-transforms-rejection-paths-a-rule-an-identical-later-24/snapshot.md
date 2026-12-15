@@ -49,11 +49,13 @@ Stylesheet[0,56]
   .b {
     c: 2;
   }
-}@media all {
+}
+@media all {
   .dup {
     c: 9;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

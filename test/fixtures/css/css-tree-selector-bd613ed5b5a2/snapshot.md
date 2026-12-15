@@ -20,9 +20,10 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-[a='b'] {
+[/*test*/a/*test*/=/*test*/"b"/*test*/] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

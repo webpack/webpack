@@ -20,6 +20,7 @@ Stylesheet[0,22]
 a {
   animation-name: Spin;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -18,8 +18,9 @@ Stylesheet[0,21]
 
 ```
 a {
-  opacity: .333333333;
+  opacity: 0.333333333;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

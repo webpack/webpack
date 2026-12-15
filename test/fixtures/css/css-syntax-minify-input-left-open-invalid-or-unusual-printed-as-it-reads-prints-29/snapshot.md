@@ -28,9 +28,11 @@ Stylesheet[0,45]
   a {
     width: 3px;
   }
-}/*! banner */a {
+} /*! banner */
+a {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

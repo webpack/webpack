@@ -27,5 +27,13 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (aspect-ratio : 1 / calc(pi)) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (aspect-ratio : 1 / calc(Pi)) {}
 ```

@@ -35,7 +35,11 @@ Stylesheet[0,47]
   a {
     b: url(c) 1px f(g);
   }
-}@import 'd';[h] {}
+}
+@import "d";
+[h] {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

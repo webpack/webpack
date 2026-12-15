@@ -23,6 +23,7 @@ Stylesheet[0,25]
 a {
   margin: 10px --foo;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

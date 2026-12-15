@@ -19,6 +19,7 @@ Stylesheet[0,7]
 
 ```
 @x } y;
+
 ```
 
 ## prints {"mode":"minify"}: code
@@ -37,4 +38,10 @@ AtRule[0,6] name="x" source="@x } y" childCount=4
 
 ```
 AtRule[0,6] name="x" source="@x } y" childCount=0
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@x } y;
 ```

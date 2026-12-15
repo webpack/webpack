@@ -19,8 +19,9 @@ Stylesheet[0,21]
 
 ```
 a {
-  height: 99vmIn;
+  height: 99vmin;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

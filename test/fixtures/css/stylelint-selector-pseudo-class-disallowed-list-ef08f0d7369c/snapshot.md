@@ -18,11 +18,19 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-@page :blank {}
+@page :blank {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @page :blank{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page :blank {}
 ```

@@ -22,6 +22,7 @@ Stylesheet[0,30]
 .foo {
   display: -webkit-box;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

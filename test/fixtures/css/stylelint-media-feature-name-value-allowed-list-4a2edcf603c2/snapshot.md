@@ -25,5 +25,13 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media screen and (resolution: 10.1dpcm) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media screen and (resolution: 10.1dpcm) {}
 ```

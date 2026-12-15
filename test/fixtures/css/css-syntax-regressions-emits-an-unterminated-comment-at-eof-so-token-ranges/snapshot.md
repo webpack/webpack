@@ -21,3 +21,10 @@ error[17,17]:eof-in-comment error[17,17]:eof-in-qualified-rule
 ```
 a /* unterminated
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* unterminated*/
+
+```

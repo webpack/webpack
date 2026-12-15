@@ -26,8 +26,10 @@ Stylesheet[0,20]
 
 ```
 a {
-  .foo & .bar {}
+  .foo & .bar {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

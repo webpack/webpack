@@ -20,19 +20,11 @@ Stylesheet[0,29]
 @font-face {
   src: url();
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @font-face{src:url()}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-@font-face {
-  src: url();
-}
-
 ```

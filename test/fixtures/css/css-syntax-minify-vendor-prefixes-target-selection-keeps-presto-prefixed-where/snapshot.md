@@ -22,6 +22,7 @@ Stylesheet[0,25]
 a {
   border-image: url(x) 30;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

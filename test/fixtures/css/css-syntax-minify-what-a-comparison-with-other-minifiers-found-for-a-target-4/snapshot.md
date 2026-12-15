@@ -24,6 +24,7 @@ a {
   color: red;
   color: avar(--b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

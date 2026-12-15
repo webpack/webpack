@@ -25,9 +25,13 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-h6,.h6,h5,.h5 {
+h6,
+.h6,
+h5,
+.h5 {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

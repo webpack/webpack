@@ -26,7 +26,7 @@ relude[1]: Ident[28011,28012] value="z"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 84048, sha256 f56a344ec018c712
+length 84049, sha256 0f52ddbe3c627875
 .p {
   .a {
     x: 1;
@@ -57,7 +57,7 @@ length 84048, sha256 f56a344ec018c712
   }
   .z {
 …
-w: 1;
+: 1;
   }
   .z {
     w: 1;
@@ -87,6 +87,7 @@ w: 1;
     w: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

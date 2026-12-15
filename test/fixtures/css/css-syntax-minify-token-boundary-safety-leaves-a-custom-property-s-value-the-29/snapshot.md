@@ -25,6 +25,7 @@ warning[9,10]:unexpected-right-curly-bracket
 .f {
   &:is();
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

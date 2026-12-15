@@ -25,6 +25,7 @@ Stylesheet[0,45]
 a {
   grid-template-columns: repeat(10, 0fr);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

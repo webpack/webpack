@@ -24,6 +24,7 @@ warning[17,18]:unexpected-right-curly-bracket
 a {
   $property:value;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

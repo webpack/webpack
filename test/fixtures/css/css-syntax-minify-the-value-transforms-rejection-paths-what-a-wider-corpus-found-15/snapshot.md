@@ -23,6 +23,7 @@ a {
   animation: x;
   animation-duration: 0s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

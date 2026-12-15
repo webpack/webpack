@@ -27,10 +27,13 @@ warning[23,24]:newline-in-string
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}b {
+a {
+}
+b {
   color: 'pink }
 ;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

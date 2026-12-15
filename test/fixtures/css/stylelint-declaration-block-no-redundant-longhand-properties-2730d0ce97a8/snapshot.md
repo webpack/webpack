@@ -45,6 +45,7 @@ a {
   transition-timing-function: ease-in-out;
   transition-property: transform, visibility, padding;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

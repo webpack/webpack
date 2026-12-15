@@ -21,8 +21,9 @@ Stylesheet[0,29]
 
 ```
 a {
-  min-width: var(--x,initial);
+  min-width: var(--x, initial);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

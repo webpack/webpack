@@ -38,15 +38,18 @@ Stylesheet[0,92]
   to {
     opacity: 1;
   }
-}@-o-keyframes s {
-  to {
-    opacity: 1;
-  }
-}@keyframes s {
+}
+@-o-keyframes s {
   to {
     opacity: 1;
   }
 }
+@keyframes s {
+  to {
+    opacity: 1;
+  }
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

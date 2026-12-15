@@ -26,12 +26,14 @@ Stylesheet[0,25]
 
 ```
 a {
-  .x {}
+  .x {
+  }
   color: red;
   .y {
     a: b;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

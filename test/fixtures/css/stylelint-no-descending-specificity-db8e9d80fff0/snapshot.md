@@ -42,11 +42,14 @@ Stylesheet[0,65]
 ```
 .a .b .c {
   color: red;
-}.b .c {
-  color: red;
-}.c {
+}
+.b .c {
   color: red;
 }
+.c {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

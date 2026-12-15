@@ -21,6 +21,7 @@ Stylesheet[0,18]
 a {
   width: 100%;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,6 +26,7 @@ error[24,24]:eof-in-url
 a {
   background: url(a.png\\);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

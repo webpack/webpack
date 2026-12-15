@@ -23,5 +23,14 @@ Stylesheet[0,42]
 ## prints {"mode":"beautify"}: code
 
 ```
+meter:low-value,
+meter:suboptimal-value {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 meter:low-value, meter:suboptimal-value {}
 ```

@@ -31,8 +31,9 @@ Stylesheet[0,58]
 
 ```
 a {
-  color: color-mix(in hsl shorter hue,#804d4d 30%,#4d8080);
+  color: color-mix(in hsl shorter hue, #804d4d 30%, #4d8080);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -31,6 +31,7 @@ Stylesheet[0,43]
 a {
   color: color-mix(in oklch, red 37%, blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -40,15 +40,20 @@ Stylesheet[0,107]
 ```
 .selector-long-enough-to-decline {
   a: b;
-}.q {
+}
+.q {
   margin: 0;
-}.c {
-  a: b;
-}.z {
-  margin: 1px;
-}.selector-long-enough-to-decline {
+}
+.c {
   a: b;
 }
+.z {
+  margin: 1px;
+}
+.selector-long-enough-to-decline {
+  a: b;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

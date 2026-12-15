@@ -33,11 +33,14 @@ Stylesheet[0,103]
 ```
 @property --foo {
   syntax: "<length>";
-}@property --bar {
+}
+@property --bar {
   syntax: "<color>";
-}a {
+}
+a {
   --bar: var(--foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

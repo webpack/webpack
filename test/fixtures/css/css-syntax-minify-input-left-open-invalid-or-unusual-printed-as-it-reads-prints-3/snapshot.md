@@ -20,8 +20,10 @@ Stylesheet[0,24]
 
 ```
 .p {
-  @-webk-keyframes k {}
+  @-webk-keyframes k {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

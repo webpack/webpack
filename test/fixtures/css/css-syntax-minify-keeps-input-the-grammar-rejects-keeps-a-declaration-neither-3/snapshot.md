@@ -28,10 +28,11 @@ warning[23,24]:missing-qualified-rule-block
 ```
 @media screen {
   a {
-    *zoom:1;
+    *zoom: 1;
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

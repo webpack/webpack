@@ -30,7 +30,7 @@ warning[42,43]:missing-qualified-rule-block
 ## prints {"mode":"beautify"}: code
 
 ```
-length 107308, sha256 60aee930f1d352e9
+length 110709, sha256 ccedbb7cca4268ff
 @media print {
   .p {
     a {
@@ -44,27 +44,27 @@ length 107308, sha256 60aee930f1d352e9
     a {
       b: c;
     }
-    .c0>d0 {
+    .c0 > d0 {
       color: red;
       margin: 1px;
     }
-    .c1>d1 {
- 
+    .c1 > d1
 …
-    .c1697>d1697 {
+697 > d1697 {
       color: red;
       margin: 1698px;
     }
-    .c1698>d1698 {
+    .c1698 > d1698 {
       color: red;
       margin: 1699px;
     }
-    .c1699>d1699 {
+    .c1699 > d1699 {
       color: red;
       margin: 1700px;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

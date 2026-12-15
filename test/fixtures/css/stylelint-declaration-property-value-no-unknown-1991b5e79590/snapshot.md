@@ -23,6 +23,7 @@ Stylesheet[0,32]
 a {
   font-family: "Foo" serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

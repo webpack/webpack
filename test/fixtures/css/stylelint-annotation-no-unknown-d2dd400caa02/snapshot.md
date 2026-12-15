@@ -22,8 +22,9 @@ Stylesheet[0,28]
 
 ```
 a {
-  color: green !ImPrTaNt;
+  color: green !imprtant;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

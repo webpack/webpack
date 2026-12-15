@@ -28,9 +28,10 @@ Stylesheet[0,41]
 ```
 @scope (.card) {
   .a {
-    width: calc(var(--w)*2);
+    width: calc(var(--w) * 2);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

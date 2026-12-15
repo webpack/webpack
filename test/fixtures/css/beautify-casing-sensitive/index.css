@@ -1,0 +1,37 @@
+@CHARSET 'UTF-8';
+@LAYER MyLayer;
+@CUSTOM-MEDIA --MyQuery (MIN-WIDTH: 1PX);
+@NAMESPACE Svg "http://www.w3.org/2000/svg";
+@FONT-FEATURE-VALUES MyFont {
+  @STYLESET { MyFeature: 1; }
+}
+@PROPERTY --Theme {
+  SYNTAX: "<color>";
+  INITIAL-VALUE: RED;
+}
+@FUNCTION --MyFunction() {
+  RESULT: RED;
+}
+.MyClass#MyId:--MySelector::PART(MyPart):STATE(MyState)[DATA-X=I S] {
+  --Theme: RED 1PX RGB(1, 2, 3);
+  COLOR: VAR(--Theme, RED);
+  ANIMATION-NAME: RED;
+  FONT-FAMILY: RED, MyFont;
+  GRID-ROW: MyLine;
+  CONTAINER-NAME: Card;
+  COUNTER-INCREMENT: MyCounter;
+  CONTENT: "RGB RED BLOCK /Case/Path";
+  BACKGROUND: URL(/Case/Path.PNG);
+  FILTER: progid:DXImageTransform.Microsoft.gradient(enabled='false',StartColorstr='#FFF');
+  CUSTOM: --MyFunction(MyArgument);
+}
+:import("./tokens.css") { localAlias: keyFromDep; }
+:export { exportedKey: exportedValue; color: RED; }
+a { font: CALC(16PX) MyFont SMALL; font: CALC(16PX) MyFont, SMALL; }
+@MEDIA SCREEN AND (  MIN-WIDTH /*keep*/ : 1.00E+00PX  ) { a {} }
+:EXPORT { MyKey: RED; }
+:IMPORT("./Tokens.css") { MyKey: MyValue; }
+:export { color: RED; nest: { myColor: BLUE; } }
+a { color: RED; }
+a { CONTAINER: NORMAL / SIZE; COUNTER-INCREMENT: PAGE List-Item; LIST-STYLE-TYPE: UPPER-ROMAN; }
+a { GRID-TEMPLATE-COLUMNS: [NONE] 1FR; GRID-COLUMN: NONE; GRID-TEMPLATE-AREAS: "NONE"; GRID-AREA: NONE; }

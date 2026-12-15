@@ -27,9 +27,11 @@ Stylesheet[0,25]
 ```
 .foo {
   .bar {
-    .baz {}
+    .baz {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

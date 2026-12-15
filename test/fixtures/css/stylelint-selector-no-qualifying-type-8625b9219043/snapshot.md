@@ -24,7 +24,9 @@ Stylesheet[0,35]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[href='place']:nth-child(2n+1) {}
+a[href="place"]:nth-child(2n + 1) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

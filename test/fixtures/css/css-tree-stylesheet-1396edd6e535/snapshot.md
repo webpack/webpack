@@ -13,5 +13,17 @@ Stylesheet[11,11]
 ## prints {"mode":"beautify"}: code
 
 ```
+"/*!te\r\nst*/\n"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+"/*!te\r\nst*/"
+```
+
+## prints {"mode":"copy"}: code
+
+```
 "/*!te\r\nst*/"
 ```

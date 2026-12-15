@@ -55,8 +55,11 @@ Stylesheet[0,147]
 .class {
   font: normal normal 24px/1 "myfont";
   font: normal normal normal 12px/20px myfont;
-  font: normal 300 0.875em/1.3 "myfont", sans-serif;
+  font:
+    normal 300 0.875em/1.3 "myfont",
+    sans-serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,7 +27,9 @@ warning[12,13]:newline-in-string error[19,19]:eof-in-string
 
 ```
 @import 'foo
- .css';';
+
+  .css";";
+
 ```
 
 ## prints {"mode":"minify"}: code

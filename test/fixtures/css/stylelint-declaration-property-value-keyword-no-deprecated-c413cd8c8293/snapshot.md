@@ -19,8 +19,9 @@ Stylesheet[0,30]
 
 ```
 a {
-  box-sizing: PADDING-BOX;
+  box-sizing: padding-box;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

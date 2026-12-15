@@ -25,10 +25,10 @@ warning[1,2]:invalid-escape
 ## prints {"mode":"beautify"}: code
 
 ```
-a/**/\
- {
+a/**/\ {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

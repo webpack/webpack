@@ -24,32 +24,42 @@ tions: Declaration[156002,156027] name="width" name[156002,156007] value[156008,
 ## prints {"mode":"beautify"}: code
 
 ```
-length 191028, sha256 c7d7a6af2b4336fc
+length 196028, sha256 24ba137922c5be9c
 .a0 {
   width: 0.14285714285714285em;
-}.a1 {
+}
+.a1 {
   width: 0.2857142857142857em;
-}.a2 {
+}
+.a2 {
   width: 0.42857142857142855em;
-}.a3 {
+}
+.a3 {
   width: 0.5714285714285714em;
-}.a4 {
+}
+.a4 {
   width: 0.7142857142857143em;
-}.a5 {
-  
+}
+.a5
 …
-285714286em;
-}.a4995 {
+286em;
+}
+.a4995 {
   width: 713.7142857142857em;
-}.a4996 {
+}
+.a4996 {
   width: 713.8571428571429em;
-}.a4997 {
+}
+.a4997 {
   width: 714em;
-}.a4998 {
+}
+.a4998 {
   width: 714.1428571428571em;
-}.a4999 {
+}
+.a4999 {
   width: 714.2857142857143em;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

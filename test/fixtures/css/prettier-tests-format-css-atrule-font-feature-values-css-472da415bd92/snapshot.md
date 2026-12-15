@@ -75,27 +75,34 @@ Stylesheet[0,447]
   @styleset {
     nice-style: 12;
   }
-}@font-feature-values Font One {
-  @styleset {
-    nice-style: 12;
-  }
-}@font-feature-values Font One {
-  @styleset {
-    nice-style: 12;
-  }
-}@font-feature-values Font One {
-  @styleset {
-    nice-style: 12;
-  }
-}@font-feature-values Font One {
-  @styleset {
-    nice-style: 12;
-  }
-}@font-feature-values Font One {
+}
+@font-feature-values Font One {
   @styleset {
     nice-style: 12;
   }
 }
+@font-feature-values Font One {
+  @styleset {
+    nice-style: 12;
+  }
+}
+@font-feature-values Font One {
+  @styleset {
+    nice-style: 12;
+  }
+}
+@font-feature-values Font One {
+  @styleset {
+    nice-style: 12;
+  }
+}
+
+@font-feature-values Font One {
+  @styleset {
+    nice-style: 12;
+  }
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

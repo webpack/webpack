@@ -29,11 +29,13 @@ a {
   i {
     y: 2;
   }
-}b {
+}
+b {
   i {
     y: 2;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

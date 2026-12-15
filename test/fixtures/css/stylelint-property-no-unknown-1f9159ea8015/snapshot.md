@@ -22,6 +22,7 @@ Stylesheet[0,21]
 .foo {
   fill: black;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

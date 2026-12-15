@@ -24,35 +24,39 @@ declarations[1]: Declaration[70723,70736] name="margin" name[70723,70729] value[
 ## prints {"mode":"beautify"}: code
 
 ```
-length 142788, sha256 63eff20ec95f35d6
-@supports (a:b) {
+length 146814, sha256 31feb9d98fbfce6c
+@supports (a: b) {
   @scope (.x) {
-    @layer l {}
-     {}
+    @layer l {
+    }
+     {
+    }
     @scope (.x) {
-      @layer l {}
-       {}
-      .c0>d0 {
+      @layer l {
+      }
+       {
+      }
+      .c0 > d0 {
         color: red;
         margin: 1px;
       }
-      .c1>d1 {
-        color: re
+     
 …
-olor: red;
+ red;
         margin: 1998px;
       }
-      .c1998>d1998 {
+      .c1998 > d1998 {
         color: red;
         margin: 1999px;
       }
-      .c1999>d1999 {
+      .c1999 > d1999 {
         color: red;
         margin: 2000px;
       }
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

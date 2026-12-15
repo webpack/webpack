@@ -30,9 +30,11 @@ Stylesheet[0,47]
 ```
 .a {
   --x: 1px /*!k*/ 2px;
-}.b {
-  content: 'y';
 }
+.b {
+  content: "y";
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

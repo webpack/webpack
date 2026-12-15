@@ -19,8 +19,9 @@ Stylesheet[0,33]
 
 ```
 a {
-  color: InactiveCaptionText;
+  color: inactivecaptiontext;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

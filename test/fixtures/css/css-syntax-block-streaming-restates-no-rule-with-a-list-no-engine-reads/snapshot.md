@@ -26,7 +26,7 @@ Stylesheet[0,94945]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 178977, sha256 acbb6be92bf2167e
+length 178982, sha256 b8cc57eb149a7e98
 @layer x {
   .f0 {
     margin: 0;
@@ -51,8 +51,7 @@ length 178977, sha256 acbb6be92bf2167e
   }
 
 …
-  }
-  .f5996 {
+ .f5996 {
     margin: 0;
   }
   .f5997 {
@@ -64,14 +63,17 @@ length 178977, sha256 acbb6be92bf2167e
   .f5999 {
     margin: 0;
   }
-  .a,:unknown {
+  .a,
+  :unknown {
     color: red;
   }
-}@layer x {
+}
+@layer x {
   .a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

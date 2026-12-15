@@ -25,6 +25,7 @@ Stylesheet[0,24]
 a {
   --x: oklch(0.7 0.1 20);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

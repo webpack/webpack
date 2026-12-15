@@ -21,7 +21,9 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:hover div#thing {}
+a:hover div#thing {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

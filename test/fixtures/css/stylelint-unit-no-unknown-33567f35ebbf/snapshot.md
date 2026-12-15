@@ -27,8 +27,9 @@ Stylesheet[0,68]
 
 ```
 a {
-  background-image: image-set('img1x.png' 1pix, 'img2x.png' 2x);
+  background-image: image-set("img1x.png" 1pix, "img2x.png" 2x);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,6 +27,7 @@ a {
   filter: none;
   filter: blur(1px) invert(1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,11 +22,18 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url('foo.css') print, screen;
+@import url("foo.css") print, screen;
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(foo.css) print,screen;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url('foo.css') print, screen;
 ```

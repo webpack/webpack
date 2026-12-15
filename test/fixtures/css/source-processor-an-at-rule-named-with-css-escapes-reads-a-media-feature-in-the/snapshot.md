@@ -24,11 +24,12 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-@\6d edia (min-width:1px) {
+@\6d edia (min-width: 1px) {
   .a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -32,9 +32,16 @@ Stylesheet[0,101]
 
 ```
 @keyframes foo {
-  from {}
-  from, from, from {}
+  from {
+  }
+  /* a comment */
+  from, /* a comment */
+  from,
+  /* a comment */
+  from {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

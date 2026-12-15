@@ -30,9 +30,11 @@ warning[12,13]:newline-in-string
 a {
   content: "x
 ;
-}b {
+}
+b {
   color: #00f;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

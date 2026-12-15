@@ -26,9 +26,12 @@ Stylesheet[0,48]
 ```
 a {
   color: red;
-}b {
+}
+b {
   color: red;
-}/*! c */@import "x.css";
+} /*! c */
+@import "x.css";
+
 ```
 
 ## prints {"mode":"minify"}: code

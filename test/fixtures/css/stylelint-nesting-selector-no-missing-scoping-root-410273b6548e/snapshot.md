@@ -29,8 +29,10 @@ Stylesheet[0,26]
 
 ```
 a {
-  :is(&.foo, &.bar) {}
+  :is(&.foo, &.bar) {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

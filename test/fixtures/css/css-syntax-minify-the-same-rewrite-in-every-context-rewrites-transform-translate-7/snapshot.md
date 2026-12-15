@@ -32,9 +32,10 @@ Stylesheet[0,65]
 ```
 @container card (width>=400px) {
   .a {
-    transform: translate(1px,-2vw);
+    transform: translate(1px, -2vw);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

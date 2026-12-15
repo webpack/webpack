@@ -1,0 +1,14 @@
+@future (  alpha,beta  );
+@future options(  alpha,beta  );
+@future option( count:2 ),mode:dark;
+@future outer( inner( 'one'two ) , ( alpha,beta ) );
+@future options( .5 , +20px, -2px );
+@future ( .5 );
+@future options( /* lead */ 'one' /* tail */ );
+@future ( /* lead */ 'one' /* tail */ );
+@future outer( url('a,b (c).png'), inner( "a:b"word ) );
+@future (  ) empty(  );
+@future var( --raw , ( 'one'word ) );
+@future --future(  alpha,beta );
+@future pair(  alpha,beta  ) { color:red; }
+@future ( 'x' /* raw)

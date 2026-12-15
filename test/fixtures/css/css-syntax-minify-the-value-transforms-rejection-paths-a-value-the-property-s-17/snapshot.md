@@ -22,6 +22,7 @@ Stylesheet[0,34]
 a {
   background-position: center 10px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

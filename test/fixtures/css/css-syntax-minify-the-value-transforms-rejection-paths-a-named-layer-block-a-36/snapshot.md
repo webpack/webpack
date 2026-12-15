@@ -24,9 +24,10 @@ ations: Declaration[373793,373805] name="left" name[373793,373797] value[373798,
 ## prints {"mode":"beautify"}: code
 
 ```
-length 781828, sha256 7c8d8aa33f1c99dc
+length 781832, sha256 052ffe072131482c
 @layer u {
-  @layer a {}
+  @layer a {
+  }
   @layer a {
     .f0 {
       top: 1px;
@@ -43,9 +44,8 @@ length 781828, sha256 7c8d8aa33f1c99dc
     .f4 {
       top: 5px;
     }
-  
 …
-5 {
+ {
       left: 10196px;
     }
     .g10196 {
@@ -62,6 +62,7 @@ length 781828, sha256 7c8d8aa33f1c99dc
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

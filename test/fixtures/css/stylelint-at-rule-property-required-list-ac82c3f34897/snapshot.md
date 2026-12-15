@@ -20,6 +20,7 @@ Stylesheet[0,24]
 @page {
   padding: 0.5cm;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

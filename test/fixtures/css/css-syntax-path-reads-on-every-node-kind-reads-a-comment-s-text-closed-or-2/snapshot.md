@@ -27,3 +27,10 @@ Comment[0,2] value=""
 ```
 /*
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/**/
+
+```

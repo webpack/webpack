@@ -19,8 +19,9 @@ Stylesheet[0,29]
 
 ```
 a {
-  grid-Auto-cOlUmns: 0fr;
+  grid-auto-columns: 0fr;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

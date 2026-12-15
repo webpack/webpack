@@ -25,6 +25,7 @@ Stylesheet[0,15]
 a:has(*.g) {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,9 +23,12 @@ Stylesheet[0,24]
 
 ```
 .p {
-  @layer l {}
-  @layer l {}
+  @layer l {
+  }
+  @layer l {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

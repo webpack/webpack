@@ -22,8 +22,9 @@ Stylesheet[0,27]
 
 ```
 a {
-  x: calc(cos(100grad)*1px);
+  x: calc(cos(100grad) * 1px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

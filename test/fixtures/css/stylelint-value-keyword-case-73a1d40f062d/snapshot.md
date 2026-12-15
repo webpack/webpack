@@ -19,8 +19,9 @@ Stylesheet[0,41]
 
 ```
 a {
-  text-rendering: OPTIMIZELEGIBILITY;
+  text-rendering: optimizelegibility;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

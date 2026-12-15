@@ -25,5 +25,13 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
+:matches(.b, .c.d) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :matches(.b, .c.d) {}
 ```

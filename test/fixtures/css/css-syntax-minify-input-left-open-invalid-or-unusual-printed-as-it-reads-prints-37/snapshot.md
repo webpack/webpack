@@ -45,20 +45,25 @@ Stylesheet[0,102]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   @laye x {
-    @layer x {}
     @layer x {
-      @layer x, {}
+    }
+    @layer x {
+      @layer x, {
+      }
       @laye x {
-        @layer x {}
         @layer x {
-          @layer x, {}
+        }
+        @layer x {
+          @layer x, {
+          }
         }
       }
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

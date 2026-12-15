@@ -33,6 +33,7 @@ Stylesheet[0,41]
 h1:not(.heading > .title) > h1 {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

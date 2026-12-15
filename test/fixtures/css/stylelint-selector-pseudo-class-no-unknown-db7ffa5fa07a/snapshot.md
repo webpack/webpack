@@ -21,5 +21,14 @@ Stylesheet[0,58]
 ## prints {"mode":"beautify"}: code
 
 ```
+:active-view-transition,
+:active-view-transition-type() {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :active-view-transition, :active-view-transition-type() {}
 ```

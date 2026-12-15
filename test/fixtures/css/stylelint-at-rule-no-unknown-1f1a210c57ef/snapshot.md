@@ -17,11 +17,19 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-@scroll-timeline foo {}
+@scroll-timeline foo {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @scroll-timeline foo{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@scroll-timeline foo {}
 ```

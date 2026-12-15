@@ -22,6 +22,7 @@ Stylesheet[0,30]
 .foo {
   my-other-property: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

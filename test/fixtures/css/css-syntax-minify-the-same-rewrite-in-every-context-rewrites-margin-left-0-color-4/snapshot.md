@@ -30,7 +30,7 @@ Stylesheet[0,91]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
     margin-left: 0;
     color: red;
@@ -38,6 +38,7 @@ Stylesheet[0,91]
     display: block;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

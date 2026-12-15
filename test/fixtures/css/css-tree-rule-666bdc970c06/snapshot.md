@@ -38,6 +38,7 @@ Stylesheet[0,144]
   filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale');
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

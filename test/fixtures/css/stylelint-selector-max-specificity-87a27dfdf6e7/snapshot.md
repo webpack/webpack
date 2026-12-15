@@ -40,11 +40,14 @@ Stylesheet[0,50]
 ```
 @media print {
   li {
-    & + .ab, .ef.ef {
-      .cd {}
+    & + .ab,
+    .ef.ef {
+      .cd {
+      }
     }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

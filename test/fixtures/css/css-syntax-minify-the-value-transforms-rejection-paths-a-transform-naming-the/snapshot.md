@@ -49,8 +49,9 @@ Stylesheet[0,60]
 
 ```
 a {
-  transform: matrix3d(20,20,0,0,40,40,0,0,0,0,1,0,80,80,0,1);
+  transform: matrix3d(20, 20, 0, 0, 40, 40, 0, 0, 0, 0, 1, 0, 80, 80, 0, 1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

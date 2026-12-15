@@ -18,5 +18,13 @@ Stylesheet[0,13]
 ## prints {"mode":"beautify"}: code
 
 ```
+::backdrop {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 ::backdrop {}
 ```

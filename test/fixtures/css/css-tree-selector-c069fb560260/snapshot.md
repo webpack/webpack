@@ -21,9 +21,10 @@ Stylesheet[0,59]
 ## prints {"mode":"beautify"}: code
 
 ```
-[a='b'i] {
+[/*test*/a/*test*/=/*test*/"b"/*test*/i/*test*/] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -45,9 +45,14 @@ Stylesheet[0,69]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo.bar, .foo.bar:focus {
-  @mixin: foo;
-}.baz.bar, .baz.bar:focus {}
+.foo.bar,
+.foo.bar:focus {
+  @mixin : foo;
+}
+.baz.bar,
+.baz.bar:focus {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

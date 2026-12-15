@@ -23,6 +23,7 @@ a {
   margin-inline-start: 1px;
   padding-inline-end: 2px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,11 +28,14 @@ warning[3,4]:unexpected-right-curly-bracket warning[8,9]:unexpected-right-curly-
 ```
 # {
   a;
-}# {
+}
+# {
   a;
-} {
+}
+ {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,8 +22,10 @@ Stylesheet[0,20]
 
 ```
 [target] {
-  &#id {}
+  &#id {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

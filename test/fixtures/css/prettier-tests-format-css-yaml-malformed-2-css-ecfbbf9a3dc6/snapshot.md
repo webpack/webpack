@@ -37,9 +37,12 @@ Stylesheet[0,57]
 ```
 --- foo: bar --- a {
   color: blue;
-}--- .b {
+}
+
+--- .b {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

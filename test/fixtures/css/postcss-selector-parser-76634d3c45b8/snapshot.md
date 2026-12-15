@@ -34,6 +34,7 @@ Stylesheet[0,43]
 [class] + *[href] *:not(*.green) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

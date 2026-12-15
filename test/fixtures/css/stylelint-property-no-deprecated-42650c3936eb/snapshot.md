@@ -29,8 +29,10 @@ Stylesheet[0,43]
 
 ```
 a {
+  /* comment */
   clip: rect(0, 0, 0, 0);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

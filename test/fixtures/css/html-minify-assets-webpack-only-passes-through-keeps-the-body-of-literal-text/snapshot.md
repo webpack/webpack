@@ -23,9 +23,10 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a[x='<'] {
+.a[x="<"] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

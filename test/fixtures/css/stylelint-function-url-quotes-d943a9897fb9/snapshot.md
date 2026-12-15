@@ -21,6 +21,7 @@ Stylesheet[0,27]
 a {
   cursor: url(foo.png);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

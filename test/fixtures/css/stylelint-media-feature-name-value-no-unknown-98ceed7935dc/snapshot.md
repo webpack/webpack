@@ -28,5 +28,13 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media screen and (-moz-min-resolution : 2dpcm) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media screen and ( -moz-min-resolution :  2dpcm ) {}
 ```

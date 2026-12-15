@@ -28,6 +28,7 @@ a {
   color: #c65d06;
   color: lab(50% 100 -100);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,6 +21,7 @@ Stylesheet[0,25]
 a {
   text-box-trim: foo;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,5 +23,13 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
+.ignored .foo .bar {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .ignored .foo .bar {}
 ```

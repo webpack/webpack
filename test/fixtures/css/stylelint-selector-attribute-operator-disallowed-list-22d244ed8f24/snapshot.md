@@ -20,7 +20,9 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-[title*="foo"] {}
+[title*="foo"] {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

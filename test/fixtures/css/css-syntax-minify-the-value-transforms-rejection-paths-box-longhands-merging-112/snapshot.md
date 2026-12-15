@@ -23,6 +23,7 @@ a {
   border-width: 0;
   border-bottom-width: 50%;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

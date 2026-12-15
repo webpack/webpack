@@ -46,18 +46,26 @@ Stylesheet[0,173]
 ```
 a {
   color: red;
-}div {
+}
+div {
   color: black;
-  background: red;
-}a {
-  color: black;
-}@media screen {}@media screen {}/*!test*//*!te
-st*//*!te
-
-
-st*//*!te**st*/.a {
   background: red;
 }
+a {
+  color: black;
+}
+@media screen {
+}
+@media screen {
+} /*!test*/ /*!te
+st*/ /*!te
+
+
+st*/ /*!te**st*/
+.a {
+  background: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

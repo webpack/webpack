@@ -24,7 +24,13 @@ Stylesheet[52,169]
 ## prints {"mode":"beautify"}: code
 
 ```
-A, A, A {}
+/* stylelint-disable-next-line selector-type-case */
+A, /* stylelint-disable-next-line selector-type-case */
+A,
+/* stylelint-disable-next-line selector-type-case */
+A {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

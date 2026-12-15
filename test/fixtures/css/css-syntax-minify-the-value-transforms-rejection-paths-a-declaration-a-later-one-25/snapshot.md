@@ -24,11 +24,13 @@ Stylesheet[0,37]
 
 ```
 a {
-  content: "a\";b";
+  content: 'a";b';
   color: red;
-}a {
+}
+a {
   left: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

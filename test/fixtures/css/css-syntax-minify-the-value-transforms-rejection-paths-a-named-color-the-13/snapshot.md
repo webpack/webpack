@@ -20,6 +20,7 @@ Stylesheet[0,23]
 a {
   animation-name: white;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

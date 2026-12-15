@@ -19,9 +19,18 @@ Stylesheet[55,89]
 ## prints {"mode":"beautify"}: code
 
 ```
+/**
+ * MIT LICENSE
+ * 
+ * bla bla bla
+ *
+ * @format
+ */
+
 .class {
   display: none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

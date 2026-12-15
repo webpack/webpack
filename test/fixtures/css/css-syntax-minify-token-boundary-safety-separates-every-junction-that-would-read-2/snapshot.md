@@ -19,8 +19,9 @@ Stylesheet[0,11]
 
 ```
 a {
-  b: . 5;
+  b: ./**/5;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

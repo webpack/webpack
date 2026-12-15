@@ -62,19 +62,26 @@ Stylesheet[0,226]
 ```
 a:fullscreen {
   color: red;
-}a:-webkit-full-screen {
-  color: red;
-}b:fullscreen {
-  color: red;
-}b:-webkit-full-screen {
-  color: blue;
-}c:fullscreen {
-  color-scheme: light dark;
-}c:-webkit-full-screen {
-  color-scheme: light dark;
-}d {
-  color: light-dark(red,blue);
 }
+a:-webkit-full-screen {
+  color: red;
+}
+b:fullscreen {
+  color: red;
+}
+b:-webkit-full-screen {
+  color: blue;
+}
+c:fullscreen {
+  color-scheme: light dark;
+}
+c:-webkit-full-screen {
+  color-scheme: light dark;
+}
+d {
+  color: light-dark(red, blue);
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

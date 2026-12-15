@@ -28,8 +28,10 @@ Stylesheet[0,57]
 
 ```
 @container my-layout (inline-size > 45em) {
-  selector {}
+  selector {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

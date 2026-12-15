@@ -22,7 +22,10 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-@bar 'bar.css';@baz 'bar.css';@import 'foo.css';
+@bar "bar.css";
+@baz "bar.css";
+@import "foo.css";
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,12 +30,15 @@ Stylesheet[0,54]
 ## prints {"mode":"beautify"}: code
 
 ```
-[a="\""],:slotted(a)#\  {
-   {}
+[a='"'],
+:slotted(a)#\  {
+   {
+  }
   * {
     border-style: solid ridge;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

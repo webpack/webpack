@@ -26,6 +26,7 @@ a {
   grid-template-columns: 3px !important;
   grid-template-areas: "a" !important;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -18,9 +18,11 @@ Stylesheet[33,47]
 ## prints {"mode":"beautify"}: code
 
 ```
+/*# sourceMappingURL=a.css.map */
 .v {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

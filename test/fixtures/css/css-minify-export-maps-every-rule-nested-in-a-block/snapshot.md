@@ -110,7 +110,8 @@ Stylesheet[0,368]
   a {
     color: green;
   }
-}@media screen {
+}
+@media screen {
   b {
     color: red;
   }
@@ -119,19 +120,23 @@ Stylesheet[0,368]
       color: blue;
     }
   }
-}@container x (min-width: 1px) {
+}
+@container x (min-width: 1px) {
   u {
     color: green;
   }
-}@scope (.a) {
+}
+@scope (.a) {
   s {
     color: green;
   }
-}@starting-style {
+}
+@starting-style {
   q {
     opacity: 0;
   }
-}p {
+}
+p {
   color: red;
   &:hover {
     color: green;
@@ -139,9 +144,11 @@ Stylesheet[0,368]
   @media print {
     color: blue;
   }
-}body {
+}
+body {
   background: red;
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

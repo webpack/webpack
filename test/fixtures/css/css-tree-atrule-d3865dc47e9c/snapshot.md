@@ -20,7 +20,9 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (--custom: 1) {}
+@supports (--custom: 1) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

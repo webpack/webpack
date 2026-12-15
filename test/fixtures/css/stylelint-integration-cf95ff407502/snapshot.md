@@ -27,11 +27,13 @@ warning[78,79]:newline-in-string warning[83,84]:newline-in-string
 ## prints {"mode":"beautify"}: code
 
 ```
+/* stylelint-disable string-no-newline */
 .foo {
   content: "horse 
  "; }
-;
+ /* stylelint-enable string-no-newline */;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

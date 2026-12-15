@@ -19,4 +19,17 @@ Stylesheet[0,10]
 
 ```
 @test x y;
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@test x y;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@test x y;
 ```

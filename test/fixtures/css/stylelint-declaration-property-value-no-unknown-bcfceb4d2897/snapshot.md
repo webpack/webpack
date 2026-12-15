@@ -25,6 +25,7 @@ Stylesheet[0,28]
 a {
   color: random(10, 50);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

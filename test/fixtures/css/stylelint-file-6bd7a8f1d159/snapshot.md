@@ -32,11 +32,28 @@ Stylesheet[35,280]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}a {
+/* stylelint-disable color-named */
+a {
+}
+/* stylelint-enable */
+
+/* stylelint-disable block-no-empty */
+a {
   color: red;
-}a {}a {
+}
+/* stylelint-enable */
+
+a {
+} /* stylelint-disable-line */
+a {
   color: red;
-}a {}
+} /* stylelint-disable-line */
+
+/* stylelint-disable */
+a {
+}
+/* stylelint-enable */
+
 ```
 
 ## prints {"mode":"minify"}: code

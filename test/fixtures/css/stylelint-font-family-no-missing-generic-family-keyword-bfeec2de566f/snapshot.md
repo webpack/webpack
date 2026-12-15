@@ -21,6 +21,7 @@ Stylesheet[0,17]
 a {
   font: baz-7;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

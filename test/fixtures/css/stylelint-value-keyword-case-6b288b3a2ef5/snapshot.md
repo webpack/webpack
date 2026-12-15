@@ -29,8 +29,9 @@ Stylesheet[0,48]
 
 ```
 a {
-  grid-column: 5 somegridarea SPAN / 2 SPAN;
+  grid-column: 5 somegridarea span / 2 span;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -18,8 +18,9 @@ Stylesheet[0,33]
 
 ```
 a {
-  property: value;
+  property/*test*/:/*test*/ value;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

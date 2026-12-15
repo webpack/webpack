@@ -24,6 +24,7 @@ p {
   image: url(#foo);
   image: url(#bar);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

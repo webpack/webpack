@@ -26,6 +26,7 @@ p {
   width: var(--foo);
   width: var(--bar);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

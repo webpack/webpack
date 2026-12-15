@@ -21,5 +21,13 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:not(::selection) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:not(::selection) {}
 ```

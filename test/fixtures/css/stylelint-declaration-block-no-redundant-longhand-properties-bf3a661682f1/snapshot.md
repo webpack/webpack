@@ -25,11 +25,12 @@ Stylesheet[0,83]
 
 ```
 a {
-  MARGIN-LEFT: 10px;
-  MARGIN-RIGHT: 10px;
-  MARGIN-TOP: 20px;
-  MARGIN-BOTTOM: 30px;
+  margin-left: 10px;
+  margin-right: 10px;
+  margin-top: 20px;
+  margin-bottom: 30px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

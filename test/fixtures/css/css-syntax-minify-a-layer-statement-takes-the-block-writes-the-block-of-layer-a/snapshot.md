@@ -29,13 +29,16 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer a;.u {
+@layer a;
+.u {
   color: red;
-}@layer a {
+}
+@layer a {
   .y {
     color: blue;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,46 +25,26 @@ Stylesheet[219,59534]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 127190, sha256 8ac74a4e8918bafe
-@layer app {
-  @layer a {
-    .first {
-      top: 0;
-    }
-  }
-  @layer a {
-    .f0 {
-      top: 1px;
-    }
-    .f1 {
-      top: 2px;
-    }
-    .f2 {
-      top: 3px;
-    }
-    .f3 {
-      top: 4px;
-  
+length 127587, sha256 38b4e1e5d09cb7b4
+/* One layer, written twice. The second block is big enough to stream its own
+   body, which is where the gather used to lose it — the two then printed as two
+   blocks of one layer, which a second pa
 …
-398 {
-      top: 3399px;
-    }
-    .f3399 {
-      top: 3400px;
-    }
-    .last {
-      bottom: 0;
-    }
-  }
-}@layer solo {
+rs with
+   nothing however big it is. */
+@layer solo {
   .kept {
     left: 0;
   }
-}@layer other {
+}
+
+/* A block naming another layer is left where it was written. */
+@layer other {
   .elsewhere {
     right: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

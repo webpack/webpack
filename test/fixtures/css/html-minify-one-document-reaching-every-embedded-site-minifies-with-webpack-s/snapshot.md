@@ -76,24 +76,35 @@ Stylesheet[0,601]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* a comment */
 .a {
   color: #ff0000;
   margin: 10px 10px 10px 10px;
-}.svg {
+}
+.svg {
   background: url("data:image/svg+xml,<svg>   <rect  fill='red' />   </svg>");
-}.css {
+}
+.css {
   background: url("data:text/css,.i {  color : #ff0000  }");
-}.html {
+}
+.html {
   background: url("data:text/html,<div>  <!-- x -->  <p>hi</p>  </div>");
-}.json {
+}
+.json {
   background: url('data:application/json,{ "a" :  1 }');
-}.js {
+}
+.js {
   background: url("data:text/javascript,var  a  =  1 ;");
-}.b64 {
-  background: url("data:text/css;base64,LmlubmVyIHsgIGNvbG9yIDogI2ZmMDAwMCAgfQ==");
-}.png {
+}
+.b64 {
+  background: url(
+    "data:text/css;base64,LmlubmVyIHsgIGNvbG9yIDogI2ZmMDAwMCAgfQ=="
+  );
+}
+.png {
   background: url("data:image/png;base64,AAAA");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

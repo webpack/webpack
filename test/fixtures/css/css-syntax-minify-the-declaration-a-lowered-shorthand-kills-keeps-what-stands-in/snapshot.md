@@ -25,6 +25,7 @@ a {
   gap: 1px;
   gap: 1px 2px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

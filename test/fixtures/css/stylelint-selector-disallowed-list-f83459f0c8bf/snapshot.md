@@ -18,5 +18,13 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
+a[data-auto] {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a[data-auto] {}
 ```

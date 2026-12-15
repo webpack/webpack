@@ -22,8 +22,10 @@ Stylesheet[0,52]
 ```
 a {
   --custom-prop: value;
+
   --custom-prop2: value;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

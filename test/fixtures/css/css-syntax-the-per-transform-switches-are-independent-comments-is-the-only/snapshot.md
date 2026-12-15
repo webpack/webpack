@@ -20,7 +20,8 @@ Stylesheet[0,15]
 ```
 .a {
   b: c;
-}
+} /*note*/
+
 ```
 
 ## prints {"mode":"minify"}: code

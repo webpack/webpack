@@ -25,6 +25,7 @@ Stylesheet[0,26]
 a {
   x: calc(100grad + 10deg);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

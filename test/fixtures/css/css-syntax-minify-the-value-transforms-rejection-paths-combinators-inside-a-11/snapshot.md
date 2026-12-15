@@ -31,11 +31,12 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-width:1px) {
+@media (min-width: 1px) {
   :where(.a > .b) {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

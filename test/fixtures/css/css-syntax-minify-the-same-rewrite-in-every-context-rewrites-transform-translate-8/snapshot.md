@@ -36,9 +36,10 @@ Stylesheet[0,67]
 ```
 @layer base {
   .a {
-    transform: translate(calc(0% + 1px),calc(0% - 2vw));
+    transform: translate(calc(0% + 1px), calc(0% - 2vw));
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,7 +22,9 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-ul[target=_blank].class {}
+ul[target="_blank"].class {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

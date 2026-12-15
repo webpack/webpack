@@ -51,7 +51,7 @@ Stylesheet[0,124]
 ```
 @layer w {
   @media print {
-    @supports (color:red) {
+    @supports (color: red) {
       .b {
         margin: 0;
       }
@@ -61,13 +61,14 @@ Stylesheet[0,124]
     color: blue;
   }
   @media print {
-    @supports (color:red) {
+    @supports (color: red) {
       .d {
         margin: 2px;
       }
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

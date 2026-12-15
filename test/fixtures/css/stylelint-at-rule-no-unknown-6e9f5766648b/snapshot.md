@@ -26,11 +26,18 @@ Stylesheet[0,64]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url('landscape.css') screen and (orientation:landscape);
+@import url("landscape.css") screen and (orientation: landscape);
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(landscape.css) screen and (orientation:landscape);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url('landscape.css') screen and (orientation:landscape);
 ```

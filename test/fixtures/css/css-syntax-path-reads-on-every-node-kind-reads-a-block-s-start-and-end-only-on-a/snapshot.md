@@ -17,7 +17,12 @@ Stylesheet[0,10]
 ## prints {"mode":"beautify"}: code
 
 ```
-@x;@y {}a {}
+@x;
+@y {
+}
+a {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -33,5 +33,13 @@ Stylesheet[0,72]
 ## prints {"mode":"beautify"}: code
 
 ```
+@container foo-bar (inline-size > 30em), foo-baz style(--large: true) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @container foo-bar (inline-size > 30em), foo-baz style(--large: true) {}
 ```

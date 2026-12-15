@@ -19,5 +19,13 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
+unknown:nth-child(even) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 unknown:nth-child(even) {}
 ```

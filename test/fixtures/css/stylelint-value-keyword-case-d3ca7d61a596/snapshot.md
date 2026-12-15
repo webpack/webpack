@@ -25,8 +25,9 @@ Stylesheet[0,45]
 
 ```
 a {
-  animation: 3s LINEAR 1s ANIMATION-NAME;
+  animation: 3s linear 1s ANIMATION-NAME;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

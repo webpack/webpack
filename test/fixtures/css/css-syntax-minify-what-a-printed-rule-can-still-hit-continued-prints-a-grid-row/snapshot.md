@@ -26,6 +26,7 @@ a {
   grid-area: a;
   grid-row-end: 2;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

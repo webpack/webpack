@@ -26,8 +26,8 @@ Stylesheet[0,163601]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 275612, sha256 0a0b8b3492edcdf1
-@media (min-width:1px) {
+length 275616, sha256 82b3d7c0a6033932
+@media (min-width: 1px) {
   .a0 {
     margin: 0px;
   }
@@ -46,9 +46,9 @@ length 275612, sha256 0a0b8b3492edcdf1
   .a5 {
     margin: 5px;
   }
- 
+
 …
-94px;
+px;
   }
   .a3995 {
     margin: 3995px;
@@ -65,9 +65,11 @@ length 275612, sha256 0a0b8b3492edcdf1
   .a3999 {
     margin: 3999px;
   }
-}.z {
+}
+.z {
   a: b;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

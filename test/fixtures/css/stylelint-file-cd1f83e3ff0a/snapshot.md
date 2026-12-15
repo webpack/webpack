@@ -23,9 +23,13 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-.bar {}.baz {
+.bar {
+}
+
+.baz {
   background: orange;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,5 +23,14 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
+:dir(rtl),
+:lang(en) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :dir(rtl), :lang(en) {}
 ```

@@ -22,7 +22,9 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-[class |= "top"] {}
+[class|="top"] {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

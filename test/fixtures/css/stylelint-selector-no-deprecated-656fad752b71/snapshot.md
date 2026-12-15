@@ -18,5 +18,13 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
+svg color-profile {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 svg color-profile {}
 ```

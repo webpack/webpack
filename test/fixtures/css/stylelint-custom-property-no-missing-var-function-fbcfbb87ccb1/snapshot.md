@@ -41,9 +41,11 @@ Stylesheet[0,85]
 ```
 :root {
   --theme: dark;
-}a {
+}
+a {
   color: if(style(--theme: light): black; else: white;);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

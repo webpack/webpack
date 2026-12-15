@@ -37,13 +37,13 @@ Stylesheet[0,75]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import ur l(//fonts.googleapis.com/css?family=Open+Sans:400,400italic);
-```
-
-## prints {"mode":"copy"}: code
-
-```
 @import ur
   l(//fonts.googleapis.com/css?family=Open+Sans:400,400italic);
 
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import ur l(//fonts.googleapis.com/css?family=Open+Sans:400,400italic);
 ```

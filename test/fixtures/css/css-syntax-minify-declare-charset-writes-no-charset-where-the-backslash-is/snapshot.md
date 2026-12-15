@@ -20,6 +20,7 @@ Stylesheet[0,20]
 a {
   content: "\\1F600";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -1081,9 +1081,11 @@ div {
   prod: fn(100px);
   prod: --fn(100px);
   prod: --fn--fn(100px);
-}:root {
+}
+:root {
   font-size: calc(100vw / 35);
-}div {
+}
+div {
   --width: calc(10% + 30px);
   width: calc(0px);
   line-height: calc(0);
@@ -1103,32 +1105,53 @@ div {
   width: calc(2 * var(--width));
   width: calc(pow(pow(30px / 1px, 3), 1/3) * 1px);
   width: calc(infinity);
-  width: calc(InFiNiTy);
-  width: calc(-InFiNiTy);
-  width: calc(NaN);
+  width: calc(infinity);
+  width: calc(-infinity);
+  width: calc(nan);
   width: calc((1 * 2) * (5px + 20em / 2) - 80% / (3 - 1) + 5px);
-}.bar {
+}
+.bar {
   font-size: calc(1rem * pow(1.5, -1));
   font-size: calc(1rem * pow(1.5, 0));
   font-size: calc(1rem * pow(1.5, 1));
   font-size: calc(1rem * pow(1.5, 2));
   font-size: calc(1rem * pow(1.5, 3));
   font-size: calc(1rem * pow(1.5, 4));
-}.fade {
-  background-image: linear-gradient(silver 0%, white 20px, white calc(100% - 20px), silver 100%);
-}div {}div {
+}
+.fade {
+  background-image: linear-gradient(
+    silver 0%,
+    white 20px,
+    white calc(100% - 20px),
+    silver 100%
+  );
+}
+div {
+}
+div {
   width: calc(100% / 4);
-}div {
+}
+div {
   margin-top: calc(-120% - 4px);
-}div {
+}
+div {
   width: calc(50% - ((4%) * 0.5));
-}.fade {
-  background-image: linear-gradient(silver 0%, white 20px, white calc(100% - 20px), silver 100%);
-}.type {
+}
+.fade {
+  background-image: linear-gradient(
+    silver 0%,
+    white 20px,
+    white calc(100% - 20px),
+    silver 100%
+  );
+}
+.type {
   font-size: max(10 * (1vw + 1vh) / 2, 12px);
-}.type {
+}
+.type {
   font-size: clamp(12px, 10 * (1vw + 1vh) / 2, 100px);
-}.more {
+}
+.more {
   width: mod(18px, 5px);
   transform: rotate(mod(-140deg, -90deg));
   transform: rotate(atan2(1, -1));
@@ -1147,48 +1170,62 @@ div {
   width: round(up, var(--width), 50px);
   width: round(down, var(--width), 50px);
   width: round(to-zero, var(--width), 50px);
-}.min-max {
+}
+.min-max {
   width: min(10px, 20px, 40px, 100px);
   width: max(10px, 20px, 40px, 100px);
-  width: min(10px , 20px , 40px , 100px);
-}.rem {
+  width: min(10px, 20px, 40px, 100px);
+}
+.rem {
   width: rem(-18px, 5px);
-}.sin {
+}
+.sin {
   transform: rotate(sin(45deg));
   transform: rotate(sin(3.14159 / 4));
-}.cos {
+}
+.cos {
   transform: rotate(cos(45deg));
   transform: rotate(cos(3.14159 / 4));
-}.asin {
+}
+.asin {
   transform: rotate(asin(45deg));
   transform: rotate(asin(pi / 4));
-}.acos {
+}
+.acos {
   transform: rotate(acos(45deg));
   transform: rotate(acos(pi / 4));
-}.atan {
+}
+.atan {
   transform: rotate(atan(1 / -1));
-}.atan2 {
+}
+.atan2 {
   transform: rotate(atan2(1, -1));
-}.sqrt {
+}
+.sqrt {
   size: sqrt(250);
-}.exp {
+}
+.exp {
   size: exp(250 * 2);
-}.abs {
+}
+.abs {
   background-position: calc(10% * abs(-10%));
-}.sign {
+}
+.sign {
   background-position: sign(10%);
   background-position: sign(10% * 2);
   background-position: sign(10% * 2);
-  background-position: sign(10%*2);
+  background-position: sign(10% * 2);
   background-position: sign(10 + 10);
   background-position: sign(10%);
   width: calc((100px + 100px) * 2);
-}a {
+}
+a {
   background: element(#css-source) no-repeat;
   background: element(var(--foo)) no-repeat;
   background: -moz-element(#css-source) no-repeat;
   background: -moz-element(var(--foo)) no-repeat;
-}a {
+}
+a {
   background: linear-gradient(white, gray);
   background: linear-gradient(yellow, blue);
   background: linear-gradient(to bottom, yellow, blue);
@@ -1200,56 +1237,42 @@ div {
   background: linear-gradient(yellow, blue 20%, #0f0);
   background: linear-gradient(to top right, red, white, blue);
   background: linear-gradient(0deg, blue, green 40%, red);
-  background: linear-gradient(.25turn, red 10%, blue);
+  background: linear-gradient(0.25turn, red 10%, blue);
   background: linear-gradient(45deg, red 0 50%, blue 50% 100%);
-}div {
+}
+div {
   opacity: mix(70% by ease ; 0% ; 100%);
   opacity: mix(70%;0%;100%);
-}a {
+}
+a {
   background-image: url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7);
   background-image: url("./img.png");
-  background-image: url('./img.png');
-  background-image: URL('./img.png');
-  background-image: url('./img.png');
-  background-image: url('./img.png');
-  background-image: url('./img.png');
-  background-image: url('img.png');
+  background-image: url("./img.png");
+  background-image: url("./img.png");
+  background-image: url("./img.png");
+  background-image: url("./img.png");
+  background-image: url("./img.png");
+  background-image: url("img.png");
   background-image: url();
-  background-image: url(   );
+  background-image: url();
   background-image: url("");
   background-image: url("");
-  background-image: url('');
-  background-image: url('');
-  background-image: url(' ');
+  background-image: url("");
+  background-image: url("");
+  background-image: url(" ");
   background-image: url(./img.png);
-  background-image: url(   ./img.png   );
-  background-image: url(   ./image\32.png   );
-  background-image: url(
-	./image\32.png
-	);
-  background-image: url(
-
-
-
-		./image\32.png
-
-
-
-	);
-  background-image: url(
-
-
-
-	./image\32.png
-
-
-
-		);
-}div {
+  background-image: url(./img.png);
+  background-image: url(./image\32.png);
+  background-image: url(./image\32.png);
+  background-image: url(./image\32.png);
+  background-image: url(./image\32.png);
+}
+div {
   color: var(--a);
   color: var(--a,);
   color: var(--a, blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

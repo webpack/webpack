@@ -26,11 +26,12 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-[a="x y"i] {
+[a="x y" i] {
   & .child {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

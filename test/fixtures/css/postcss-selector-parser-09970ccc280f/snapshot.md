@@ -23,6 +23,7 @@ Stylesheet[0,45]
 -moz-osx-font-smoothing: grayscale {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

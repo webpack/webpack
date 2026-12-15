@@ -21,8 +21,9 @@ Stylesheet[0,32]
 
 ```
 a {
-  transform: translate(0.0%,5px);
+  transform: translate(0%, 5px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

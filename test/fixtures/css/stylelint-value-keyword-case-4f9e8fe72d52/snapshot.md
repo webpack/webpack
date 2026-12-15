@@ -19,8 +19,9 @@ Stylesheet[0,41]
 
 ```
 a {
-  text-rendering: GEOMETRICPRECISION;
+  text-rendering: geometricprecision;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

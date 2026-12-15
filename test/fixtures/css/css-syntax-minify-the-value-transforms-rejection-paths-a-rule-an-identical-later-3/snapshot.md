@@ -43,14 +43,17 @@ Stylesheet[0,37]
   .b {
     x: 1;
   }
-}.z {
+}
+.z {
   y: 1;
-}.a {
+}
+.a {
   w: 2;
   .b {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

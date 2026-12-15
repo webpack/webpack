@@ -23,6 +23,7 @@ warning[9,10]:unexpected-right-curly-bracket
 @media {
   .a;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

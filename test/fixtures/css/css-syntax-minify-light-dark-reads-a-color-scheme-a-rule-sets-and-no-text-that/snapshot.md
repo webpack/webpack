@@ -24,8 +24,9 @@ Stylesheet[0,54]
 ```
 a {
   content: "color-scheme:x";
-  color: light-dark(red,blue);
+  color: light-dark(red, blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

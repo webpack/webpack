@@ -29,6 +29,7 @@ Stylesheet[0,52]
 a {
   transition: opacity var(--x) var(--y) ease-out;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

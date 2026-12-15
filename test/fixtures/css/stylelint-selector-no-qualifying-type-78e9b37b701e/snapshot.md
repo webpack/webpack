@@ -20,7 +20,9 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-.class:is(a) {}
+.class/* comment */:is(a) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -22,6 +22,7 @@ Stylesheet[0,40]
 a {
   transform: --custom-function(1px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

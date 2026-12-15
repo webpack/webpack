@@ -27,6 +27,7 @@ a {
   p: 'asd
 ;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

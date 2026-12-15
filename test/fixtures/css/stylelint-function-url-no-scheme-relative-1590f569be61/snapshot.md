@@ -24,6 +24,7 @@ Stylesheet[0,54]
 a {
   background: url("//www.example.org/file.jpg");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

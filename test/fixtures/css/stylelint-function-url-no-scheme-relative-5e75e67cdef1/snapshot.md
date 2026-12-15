@@ -28,10 +28,17 @@ Stylesheet[0,71]
 
 ```
 @import url("//www.example.org/foo.css") screen and (min-width: 768px);
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(//www.example.org/foo.css) screen and (width>=768px);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url("//www.example.org/foo.css") screen and (min-width: 768px);
 ```

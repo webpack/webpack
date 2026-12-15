@@ -27,12 +27,13 @@ Stylesheet[0,74]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
     padding: 1px;
     padding: env(safe-area-inset-top);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

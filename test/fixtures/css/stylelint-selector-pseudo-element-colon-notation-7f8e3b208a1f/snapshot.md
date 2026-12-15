@@ -24,6 +24,7 @@ Stylesheet[0,32]
 a::first-letter {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

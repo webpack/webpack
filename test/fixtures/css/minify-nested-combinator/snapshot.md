@@ -135,43 +135,69 @@ Stylesheet[211,861]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* A nested selector opening on a combinator is parted from its parent by that
+   combinator, and the printer writes those tight — so writing a space in front
+   of one leaves a space a second pass takes off. */
 .a {
   > .child {
     top: 0;
   }
-}.b {
+}
+.b {
   + .next {
     top: 1px;
   }
-}.c {
+}
+.c {
   ~ .later {
     top: 2px;
   }
-}.d {
+}
+
+/* However the source spaced it. */
+.d {
   > .child {
     top: 3px;
   }
-}.e {
+}
+
+/* `||` is not one the printer writes tight, so neither is this. */
+.e {
   || .col {
     top: 4px;
   }
-}.f {
+}
+
+/* A descendant is written with the space it means. */
+.f {
   .inside {
     top: 5px;
   }
-}.g, .h {
+}
+
+/* A parent written as a list, and a selector naming it itself. */
+.g,
+.h {
   > .child {
     top: 6px;
   }
-}.i {
-  &> .child {
+}
+.i {
+  & > .child {
     top: 7px;
   }
-}.j {
-  > .x, + .y, .z {
+}
+
+/* The list was canonical as the nested rule spelled it; writing the parent in
+   front of each selector is what decides the order they read in. */
+.j {
+  > .x,
+  + .y,
+  .z {
     left: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

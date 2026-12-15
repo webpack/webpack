@@ -25,7 +25,10 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-.ab.cd, .ef.gh {}
+.ab.cd,
+.ef.gh {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

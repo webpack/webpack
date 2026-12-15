@@ -26,9 +26,10 @@ Stylesheet[0,43]
 
 ```
 a {
-  margin: .2em 0 .2em .4em;
+  margin: 0.2em 0 0.2em 0.4em;
   margin-right: 2em;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

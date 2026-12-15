@@ -32,7 +32,9 @@ Stylesheet[0,68]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-width: 700px), handheld and (orientation: landscape) {}
+@media (min-width: 700px), handheld and (orientation: landscape) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

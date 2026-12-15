@@ -22,6 +22,7 @@ Stylesheet[0,25]
 :x(url(p.png)) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

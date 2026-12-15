@@ -26,37 +26,39 @@ Stylesheet[0,81294]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 117303, sha256 ef04447b5305eebd
+length 120905, sha256 68af65f176701925
 @media screen {
-  .c0>d0:hover {
+  .c0 > d0:hover {
     color: #ff0000;
     margin: 1px;
   }
-  .c1>d1:hover {
+  .c1 > d1:hover {
     color: #ff0000;
     margin: 2px;
   }
-  .c2>d2:hover {
+  .c2 > d2:hover {
     color: #ff0000;
     margin: 3px;
   }
-  .c3>d3:h
+  .c
 …
-hover {
+{
     color: #ff0000;
     margin: 1798px;
   }
-  .c1798>d1798:hover {
+  .c1798 > d1798:hover {
     color: #ff0000;
     margin: 1799px;
   }
-  .c1799>d1799:hover {
+  .c1799 > d1799:hover {
     color: #ff0000;
     margin: 1800px;
   }
-}a {
+}
+a {
   z: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

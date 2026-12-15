@@ -20,8 +20,9 @@ Stylesheet[0,27]
 
 ```
 a {
-  width: YoUr-func(1x);
+  width: your-func(1x);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

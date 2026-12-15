@@ -31,6 +31,7 @@ Stylesheet[0,38]
 [href][class][name] h1 > h2 {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

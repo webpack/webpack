@@ -24,8 +24,9 @@ Stylesheet[0,32]
 
 ```
 a {
-  color: HSL(270deg 60% 70%);
+  color: hsl(270deg 60% 70%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

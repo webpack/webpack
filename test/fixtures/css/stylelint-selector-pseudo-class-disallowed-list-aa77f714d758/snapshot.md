@@ -21,5 +21,13 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:has(> img) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:has(> img) {}
 ```

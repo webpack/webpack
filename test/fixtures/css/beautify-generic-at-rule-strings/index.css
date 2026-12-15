@@ -1,0 +1,16 @@
+@future alpha'one';
+@future 'one'alpha;
+@future "one"'two';
+@future 1'one'2px'two'#f00;
+@future "one"+1,mode:'dark',option(count:'two');
+@future options('one'"two",alpha'right'3);
+@future ('one'alpha,beta'two');
+@future 'left'fn('inside')'right';
+@future 'a:b,c/* text */'"d  e";
+@future /* before */'one'/* after */alpha,alpha/* before */'two'/* after */;
+@future 'say "hello"',"don't",'a\\b','\61 b';
+@future url('https://example.test/a,b?q=x:y')'label';
+@future [alpha'one']'two';
+@future var(--name,'one''two');
+@future --future( 'one''two' );
+@future 'one'alpha { content:'two'; --raw:'keep'; .item { quotes:'three'"four"; } }

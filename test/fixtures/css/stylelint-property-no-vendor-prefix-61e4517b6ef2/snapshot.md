@@ -19,8 +19,9 @@ Stylesheet[0,36]
 
 ```
 a {
-  -webkit-ANIMATION-DeLaY: 0.5s;
+  -webkit-animation-delay: 0.5s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

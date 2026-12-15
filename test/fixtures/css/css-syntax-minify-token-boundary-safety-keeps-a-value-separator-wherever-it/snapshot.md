@@ -22,6 +22,7 @@ Stylesheet[0,10]
 a {
   b: 123 %;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

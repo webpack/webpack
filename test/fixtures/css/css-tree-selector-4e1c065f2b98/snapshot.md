@@ -24,9 +24,10 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-[a=b][c="d"] {
+[a="b"][c="d"] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

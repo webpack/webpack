@@ -20,8 +20,9 @@ Stylesheet[0,21]
 
 ```
 a {
-  transition: all .5s;
+  transition: all 0.5s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

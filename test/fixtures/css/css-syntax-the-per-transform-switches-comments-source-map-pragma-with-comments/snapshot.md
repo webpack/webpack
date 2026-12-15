@@ -19,7 +19,8 @@ Stylesheet[0,35]
 ```
 a {
   b: c;
-}
+} /*# sourceMappingURL=x.map */
+
 ```
 
 ## prints {"mode":"minify"}: code

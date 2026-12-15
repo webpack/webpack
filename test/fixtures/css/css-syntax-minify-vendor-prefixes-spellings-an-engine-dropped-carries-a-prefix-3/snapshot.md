@@ -23,6 +23,7 @@ a {
   columns: 2;
   column-gap: 10px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

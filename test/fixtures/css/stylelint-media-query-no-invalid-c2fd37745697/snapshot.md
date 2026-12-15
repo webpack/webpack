@@ -22,5 +22,13 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media screen and (color) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media screen and (color) {}
 ```

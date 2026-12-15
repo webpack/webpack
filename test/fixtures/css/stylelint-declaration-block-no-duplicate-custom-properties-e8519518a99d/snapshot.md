@@ -27,6 +27,7 @@ a {
   color: pink;
   --custom-property: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

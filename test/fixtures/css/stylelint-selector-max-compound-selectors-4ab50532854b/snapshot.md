@@ -27,9 +27,11 @@ Stylesheet[0,31]
 ```
 @media print {
   .cd {
-    .de {}
+    .de {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

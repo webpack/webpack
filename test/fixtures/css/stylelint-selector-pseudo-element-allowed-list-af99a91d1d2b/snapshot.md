@@ -33,7 +33,13 @@ Stylesheet[15,79]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::after, a::after, a::after {}
+/* a comment */
+a::after, /* a comment */
+a::after,
+/* a comment */
+a::after {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -23,11 +23,12 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (width:0480.0px) {
+@supports (width: 0480px) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

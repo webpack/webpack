@@ -22,5 +22,13 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
+::slotted(a) .foo {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 ::slotted(a) .foo {}
 ```

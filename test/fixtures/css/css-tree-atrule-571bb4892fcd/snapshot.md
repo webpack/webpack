@@ -15,11 +15,19 @@ Stylesheet[0,10]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import {}
+@import {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import {}
 ```

@@ -1,0 +1,36 @@
+@property --length {
+  syntax: "<length>";
+  initial-value: .5000px;
+}
+@function --number() {
+  result: .5000px;
+}
+a:nth-child(2n + 01) {
+  --number: .5000 1E+002;
+  z-index: 1.000;
+  grid-row: 1E+00;
+  width: var(--width, .5000px);
+  token: { .5000 1E+002 };
+  content: ".5000 1E+002";
+  math: calc(-0.000px + +.500px);
+  exponent-unit: 1e0e3 1e0e+1 1e0E3 1e0E+1;
+  grid-template-columns: repeat(1.000, 1fr);
+}
+@supports (z-index: 1.000) and (width: 1.00E+00px) {
+  a { opacity: .5000; }
+}
+@media (min-width: .5000em) {
+  a { opacity: .5000; }
+}
+@unknown .5000 1E+002;
+@counter-style decimal-test {
+  system: fixed 1.000;
+  pad: 2E+00 "0";
+}
+@font-feature-values Test {
+  @styleset { nice: 1.000; }
+}
+@font-palette-values --test {
+  base-palette: 1.000;
+  override-colors: 1E+00 red;
+}

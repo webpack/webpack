@@ -21,6 +21,7 @@ Stylesheet[0,26]
 a {
   my-string: "1.2345";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

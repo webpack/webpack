@@ -30,8 +30,9 @@ Stylesheet[0,60]
 
 ```
 .foo {
-  background: linear-gradient(to left , #fff, #000);
+  background: linear-gradient(to left, #fff, #000);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

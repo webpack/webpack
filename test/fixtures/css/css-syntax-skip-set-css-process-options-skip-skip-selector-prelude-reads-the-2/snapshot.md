@@ -23,9 +23,10 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a .b.c {
+.a .b/*{*/.c {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

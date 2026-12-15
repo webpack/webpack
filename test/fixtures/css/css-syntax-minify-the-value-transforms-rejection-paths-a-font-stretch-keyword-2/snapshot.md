@@ -21,8 +21,9 @@ Stylesheet[0,34]
 
 ```
 a {
-  font-stretch: var(--x,condensed);
+  font-stretch: var(--x, condensed);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,6 +26,7 @@ Stylesheet[0,75]
   background-repeat: no-repeat;
   background: url(lion.png);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

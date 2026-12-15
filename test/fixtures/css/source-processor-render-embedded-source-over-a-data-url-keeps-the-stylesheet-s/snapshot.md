@@ -34,11 +34,14 @@ Stylesheet[0,121]
 ```
 .a {
   color: red;
-}.b {
+}
+.b {
   background: url("data:image/svg+xml,<svg>    <rect/>    </svg>");
-}.c {
+}
+.c {
   color: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

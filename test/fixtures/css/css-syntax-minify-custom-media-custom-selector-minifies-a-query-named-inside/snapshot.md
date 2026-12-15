@@ -42,11 +42,14 @@ Stylesheet[0,104]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --a (min-width:30em);@custom-media --b (--a) and (pointer:fine);@media (--b) {
+@custom-media --a (min-width: 30em);
+@custom-media --b (--a) and (pointer: fine);
+@media (--b) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

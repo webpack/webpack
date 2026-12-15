@@ -47,10 +47,11 @@ Stylesheet[0,95]
   }
   .c {
     width: 3px;
-    margin-left: .75em;
+    margin-left: 0.75em;
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,6 +24,7 @@ Stylesheet[0,33]
 a {
   outline: 2px solid currentColor;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

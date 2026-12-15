@@ -28,6 +28,7 @@ a {
   -webkit-transition-property: opacity;
   -webkit-transition: opacity 1s linear;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

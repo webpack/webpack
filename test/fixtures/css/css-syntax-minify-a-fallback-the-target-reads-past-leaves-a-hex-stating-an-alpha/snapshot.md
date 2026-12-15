@@ -24,8 +24,9 @@ Stylesheet[0,47]
 ```
 a {
   color: red;
-  color: light-dark(transparent,#000);
+  color: light-dark(transparent, #000);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

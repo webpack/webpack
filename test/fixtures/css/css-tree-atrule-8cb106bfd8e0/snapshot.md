@@ -20,7 +20,9 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-@container STYLE(--cards: small) {}
+@container style(--cards: small) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

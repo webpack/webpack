@@ -33,6 +33,7 @@ a {
   b: calc(1px + env(safe-area-inset-top));
   c: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,6 +28,7 @@ a {
   color: red;
   color: lab(50% 100 -100);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

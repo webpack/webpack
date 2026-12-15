@@ -33,6 +33,7 @@ Stylesheet[0,42]
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

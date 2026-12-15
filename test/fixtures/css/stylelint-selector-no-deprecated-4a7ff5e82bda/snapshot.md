@@ -18,5 +18,13 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
+svg hatchpath {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 svg hatchpath {}
 ```

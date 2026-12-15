@@ -22,5 +22,14 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
+body,
+:-ms-fullscreen a {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 body, :-ms-fullscreen a {}
 ```

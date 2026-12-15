@@ -25,9 +25,10 @@ Stylesheet[0,38]
 ```
 .content {
   .link {
-    display: BLOCK;
+    display: block;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

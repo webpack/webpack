@@ -22,8 +22,9 @@ Stylesheet[0,28]
 
 ```
 a::other {
-  display: Block;
+  display: block;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

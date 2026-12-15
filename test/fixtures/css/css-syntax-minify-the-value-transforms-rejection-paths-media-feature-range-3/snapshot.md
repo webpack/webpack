@@ -29,11 +29,12 @@ Stylesheet[0,65]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-width:1200px) and/**/(max-width:2000px) {
+@media (min-width: 1200px) and/**/(max-width: 2000px) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

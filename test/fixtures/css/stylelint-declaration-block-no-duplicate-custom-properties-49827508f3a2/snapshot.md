@@ -31,6 +31,7 @@ a {
     --custom-property: black;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

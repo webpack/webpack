@@ -19,8 +19,10 @@ Stylesheet[0,15]
 
 ```
 @--baz {
-  & {}
+  & {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -16,5 +16,13 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
+my-other-type {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 my-other-type {}
 ```

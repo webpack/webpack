@@ -48,14 +48,18 @@ Stylesheet[0,147]
 .a {
   z-index: 10;
   transition: 1s linear !important;
-}.b {
+}
+.b {
   z-index: 100;
-}.c {
+}
+.c {
   z-index: 1000;
-}.d {
+}
+.d {
   z-index: 20;
   transition: 1s ease !important;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

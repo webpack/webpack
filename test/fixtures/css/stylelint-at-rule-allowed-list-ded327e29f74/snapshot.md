@@ -27,7 +27,7 @@ Stylesheet[0,91]
 ## prints {"mode":"beautify"}: code
 
 ```
-@Keyframes name {
+@keyframes name {
   from {
     top: 10px;
   }
@@ -35,6 +35,7 @@ Stylesheet[0,91]
     top: 20px;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

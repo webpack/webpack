@@ -37,6 +37,7 @@ a {
   color: color(display-p3 1 0 0);
   background: color(display-p3 0 1 0);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

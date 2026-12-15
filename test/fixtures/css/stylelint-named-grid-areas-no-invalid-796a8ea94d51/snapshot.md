@@ -19,8 +19,9 @@ Stylesheet[0,30]
 
 ```
 a {
-  GRID-TEMPLATE-AREAS: "";
+  grid-template-areas: "";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

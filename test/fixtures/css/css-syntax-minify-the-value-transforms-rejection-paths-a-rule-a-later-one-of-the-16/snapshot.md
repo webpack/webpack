@@ -38,14 +38,17 @@ Stylesheet[0,32]
 .a {
   x: 1;
   y: 2;
-}.b {
+}
+.b {
   c: d;
-}.a {
+}
+.a {
   .c {
     z: 3;
   }
   x: 4;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

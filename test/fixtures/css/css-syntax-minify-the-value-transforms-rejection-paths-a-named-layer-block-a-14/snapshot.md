@@ -33,11 +33,13 @@ Stylesheet[0,38]
   i {
     top: 0;
   }
-}@layer a.b {
+}
+@layer a.b {
   j {
     top: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

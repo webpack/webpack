@@ -20,6 +20,7 @@ Stylesheet[0,74]
 a {
   background: url(data:image/svg+xml,%3csvg%20fill=%27red%27%3e%3c/svg%3e);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

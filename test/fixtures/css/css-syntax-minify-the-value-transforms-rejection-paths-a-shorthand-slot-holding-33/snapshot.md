@@ -22,8 +22,9 @@ Stylesheet[0,36]
 
 ```
 a {
-  transition: all .5s allow-discrete;
+  transition: all 0.5s allow-discrete;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

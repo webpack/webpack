@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Ident type\"],[\"Delim =\"],[\"Ident a\"],[\"Ident x\"]",
+    "why": "Beautify attribute recovery quotes the value in [type=a x] while retaining unsupported modifier x, changing the value token from an identifier to a string."
+  }
+]

@@ -19,7 +19,10 @@ Stylesheet[0,7]
 ## prints {"mode":"beautify"}: code
 
 ```
-a, a {}
+a,
+a {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

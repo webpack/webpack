@@ -24,6 +24,7 @@ a {
   top: 0;
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

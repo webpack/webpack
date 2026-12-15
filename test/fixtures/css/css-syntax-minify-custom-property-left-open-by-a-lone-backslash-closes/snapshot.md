@@ -29,6 +29,7 @@ error[10,11]:eof-in-escape
 a {
   --v: (x y�);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

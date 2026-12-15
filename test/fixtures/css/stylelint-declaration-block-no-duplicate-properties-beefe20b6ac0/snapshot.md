@@ -20,9 +20,10 @@ Stylesheet[0,53]
 
 ```
 @fontface {
-  SRC: url(font.eof);
-  SRC: url(font.woff);
+  src: url(font.eof);
+  src: url(font.woff);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

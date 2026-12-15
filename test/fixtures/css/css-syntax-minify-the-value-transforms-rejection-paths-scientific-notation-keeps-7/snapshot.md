@@ -23,8 +23,9 @@ Stylesheet[0,28]
 
 ```
 a {
-  animation: x 1s steps(2e0);
+  animation: x 1s steps(2.0);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

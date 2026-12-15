@@ -41,15 +41,19 @@ Stylesheet[0,100]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --a (--b);@custom-media --b (--a);@media (--a) {
-  a {
-    color: red;
-  }
-}@media (--b) {
+@custom-media --a (--b);
+@custom-media --b (--a);
+@media (--a) {
   a {
     color: red;
   }
 }
+@media (--b) {
+  a {
+    color: red;
+  }
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

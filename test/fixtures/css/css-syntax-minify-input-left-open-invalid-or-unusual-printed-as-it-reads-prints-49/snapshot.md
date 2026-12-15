@@ -27,9 +27,11 @@ error[10,10]:eof-in-qualified-rule
 ```
 a {
   b: c;
-}a {
+}
+a {
   !x;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

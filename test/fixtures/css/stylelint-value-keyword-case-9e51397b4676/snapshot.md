@@ -21,6 +21,7 @@ Stylesheet[0,53]
 a {
   content: url(http://www.example.com/test.png);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

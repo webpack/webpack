@@ -33,7 +33,8 @@ Stylesheet[0,43]
 ```
 .b {
   top: 0;
-}@media x {
+}
+@media x {
   .c {
     top: 1px;
   }
@@ -41,6 +42,7 @@ Stylesheet[0,43]
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

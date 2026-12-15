@@ -20,6 +20,7 @@ Stylesheet[0,41]
 @font-face {
   font-family: "var(--foo)";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

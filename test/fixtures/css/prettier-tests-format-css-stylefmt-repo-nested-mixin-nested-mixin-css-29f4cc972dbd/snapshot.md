@@ -80,6 +80,7 @@ warning[35,36]:missing-qualified-rule-block
     color: $i;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

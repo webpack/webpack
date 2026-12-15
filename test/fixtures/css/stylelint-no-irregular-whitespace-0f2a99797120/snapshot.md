@@ -23,7 +23,13 @@ Stylesheet[15,72]
 ## prints {"mode":"beautify"}: code
 
 ```
- @media   only screen {}
+/* a comment */
+ @media
+/* a comment */
+  /* a comment */
+only screen {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

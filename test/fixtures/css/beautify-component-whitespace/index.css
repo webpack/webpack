@@ -1,0 +1,16 @@
+a {
+  custom: func(  one , two  );
+  color: var( --color , rgb(1,2,3) );
+  color: var(--color, );
+  margin: env( safe-area-inset-left , 10px );
+  --fallback: var(   --first, --second    , );
+  --function: --custom( "a,b:c" , var( --nested , "a" "b" ) );
+  background: url(--var(foo-bar,#dadce0));
+  background: url("a,b:c.png");
+  background: url(data:image/png;base64,AAAA);
+  content: "x,y:z" "var( a,b )";
+}
+@import ur
+  l(//fonts.googleapis.com/css?family=Open+Sans:400,400italic);
+a { color:var(--x,,); color:var(--x, /* only */); background:url(--custom(a,b); background:url(--custom(a,b))extra; background:url(https://example.test/a,b); }
+a { --eof: var( --x

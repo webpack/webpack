@@ -23,9 +23,12 @@ Stylesheet[0,55]
 ## prints {"mode":"beautify"}: code
 
 ```
-@-webkit-keyframes bar {}.baz {
+@-webkit-keyframes bar {
+}
+.baz {
   animation-name: foo;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

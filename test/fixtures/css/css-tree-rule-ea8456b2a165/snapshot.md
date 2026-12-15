@@ -23,6 +23,7 @@ Stylesheet[0,28]
 .test {
   @test not(something);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

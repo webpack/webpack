@@ -21,5 +21,13 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
+::slotted(a):hover {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 ::slotted(a):hover {}
 ```

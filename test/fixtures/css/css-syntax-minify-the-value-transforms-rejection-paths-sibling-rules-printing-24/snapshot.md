@@ -27,9 +27,11 @@ Stylesheet[0,28]
 ```
 a:hover {
   top: 0;
-}b:hover {
+}
+b:hover {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

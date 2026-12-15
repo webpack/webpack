@@ -26,8 +26,9 @@ Stylesheet[0,47]
 
 ```
 a {
-  color: hsl(var(--hsl) / 50%);
+  color: hsl(var(--hsl) / /* comment*/ 50%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

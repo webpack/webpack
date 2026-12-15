@@ -24,8 +24,9 @@ Stylesheet[0,55]
 ```
 .class-0 {
   color: red;
-  background: url('image1.png');
+  background: url("image1.png");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

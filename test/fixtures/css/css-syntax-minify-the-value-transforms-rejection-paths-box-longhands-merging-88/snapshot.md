@@ -23,6 +23,7 @@ Stylesheet[0,34]
 input::-moz-range-thumb {
   width: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

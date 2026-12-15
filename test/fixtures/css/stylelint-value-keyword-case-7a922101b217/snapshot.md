@@ -21,8 +21,9 @@ Stylesheet[0,44]
 
 ```
 a {
-  GRID-COLUMN-START: SPAN camelCaseArea;
+  grid-column-start: span camelCaseArea;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,5 +25,18 @@ Stylesheet[0,54]
 ## prints {"mode":"beautify"}: code
 
 ```
+@import url(a.css) layer(x) supports((min-width: 1px));
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import url(a.css) layer(x) supports((min-width:1px));
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @import url(a.css) layer(x) supports((min-width:1px));
 ```

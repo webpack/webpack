@@ -26,6 +26,7 @@ Stylesheet[0,45]
 @supports (display: grid) {
   my-property: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

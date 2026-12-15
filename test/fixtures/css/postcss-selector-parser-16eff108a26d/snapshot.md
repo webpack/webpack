@@ -21,6 +21,7 @@ Stylesheet[0,27]
 .\[attr\=value\] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

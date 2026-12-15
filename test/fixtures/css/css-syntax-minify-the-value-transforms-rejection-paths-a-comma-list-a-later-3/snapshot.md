@@ -28,9 +28,12 @@ Stylesheet[0,88]
 
 ```
 a {
-  transition: -webkit-box-shadow .25s;
-  transition: box-shadow .25s,-webkit-box-shadow .25s;
+  transition: -webkit-box-shadow 0.25s;
+  transition:
+    box-shadow 0.25s,
+    -webkit-box-shadow 0.25s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

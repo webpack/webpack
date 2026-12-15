@@ -35,6 +35,7 @@ a::before {
  bar';
 ;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

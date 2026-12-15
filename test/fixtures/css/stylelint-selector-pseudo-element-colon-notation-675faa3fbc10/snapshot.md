@@ -24,6 +24,7 @@ Stylesheet[0,50]
 li::marker {
   font-variant-numeric: tabular-nums;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

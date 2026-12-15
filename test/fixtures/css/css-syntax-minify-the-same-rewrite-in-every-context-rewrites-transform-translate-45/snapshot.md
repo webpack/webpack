@@ -30,11 +30,12 @@ Stylesheet[0,66]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
     transform: translateZ(calc(0% + 1px));
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

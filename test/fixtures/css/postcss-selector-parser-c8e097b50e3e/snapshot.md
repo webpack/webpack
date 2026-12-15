@@ -25,6 +25,7 @@ Stylesheet[0,23]
 a:has(> img) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

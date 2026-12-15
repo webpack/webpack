@@ -35,6 +35,7 @@ Stylesheet[0,59]
 
 ```
 @media (400px < min-width < 500px) and (min-width < 1200px);
+
 ```
 
 ## prints {"mode":"minify"}: code

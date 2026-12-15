@@ -23,6 +23,7 @@ Stylesheet[0,17]
 [ns|*] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,6 +30,7 @@ Stylesheet[0,32]
 a {
   x: calc(calc(1px + 2px) + 3px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

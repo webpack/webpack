@@ -22,6 +22,7 @@ Stylesheet[0,22]
 a {
   height: calc(2);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,8 +25,9 @@ Stylesheet[0,30]
 
 ```
 a {
-  transform: matrix3d(1,0,0,1);
+  transform: matrix3d(1, 0, 0, 1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

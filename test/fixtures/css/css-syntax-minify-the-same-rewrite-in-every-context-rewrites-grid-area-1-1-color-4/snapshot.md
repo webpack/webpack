@@ -30,13 +30,14 @@ Stylesheet[0,70]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
     grid-area: 1/1;
     color: red;
     grid-row-start: 2;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

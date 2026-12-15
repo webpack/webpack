@@ -21,5 +21,13 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (color-gamut: srgb) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (color-gamut: srgb) {}
 ```

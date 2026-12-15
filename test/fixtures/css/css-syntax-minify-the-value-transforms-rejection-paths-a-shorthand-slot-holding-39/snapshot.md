@@ -24,6 +24,7 @@ Stylesheet[0,27]
 a {
   transition: all 5s linear;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

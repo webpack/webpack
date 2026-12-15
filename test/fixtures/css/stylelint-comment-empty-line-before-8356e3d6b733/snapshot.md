@@ -19,8 +19,11 @@ Stylesheet[0,62]
 
 ```
 a {
+  /* shared-line comment */
+  /* comment */
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

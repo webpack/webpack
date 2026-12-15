@@ -28,8 +28,9 @@ Stylesheet[0,29]
 
 ```
 a {
-  color: rgb(0 0 0/calc(1/3));
+  color: rgb(0 0 0 / calc(1/3));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

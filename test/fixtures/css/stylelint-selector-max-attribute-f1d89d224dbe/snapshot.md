@@ -19,5 +19,13 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
+[dir="rtl"] {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 [dir="rtl"] {}
 ```

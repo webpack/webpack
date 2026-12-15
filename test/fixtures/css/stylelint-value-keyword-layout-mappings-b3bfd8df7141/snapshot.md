@@ -22,6 +22,7 @@ Stylesheet[0,25]
 a {
   float: var(--left);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

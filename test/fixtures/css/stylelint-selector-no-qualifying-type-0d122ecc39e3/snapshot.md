@@ -33,5 +33,13 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
+a :is(a, [attribute]):is(b, .class) a {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a :is(a, [attribute]):is(b, .class) a {}
 ```

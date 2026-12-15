@@ -22,8 +22,10 @@ Stylesheet[0,60]
 ```
 a {
   color: pink;
+  /* stylelint-disable something */
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

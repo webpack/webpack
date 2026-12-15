@@ -17,10 +17,17 @@ Stylesheet[0,30]
 
 ```
 @font-feature-values "foo bar";
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @font-feature-values "foo bar"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@font-feature-values "foo bar";
 ```

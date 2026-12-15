@@ -22,6 +22,7 @@ Stylesheet[0,24]
 a {
   mask-border: url(x) 30;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

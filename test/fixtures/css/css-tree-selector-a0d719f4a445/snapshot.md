@@ -24,6 +24,7 @@ Stylesheet[0,24]
 :dir(foo var) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

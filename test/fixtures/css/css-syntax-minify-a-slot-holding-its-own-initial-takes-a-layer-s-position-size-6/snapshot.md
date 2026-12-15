@@ -22,6 +22,7 @@ Stylesheet[0,29]
 a {
   mask: url(a.svg) border-box;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

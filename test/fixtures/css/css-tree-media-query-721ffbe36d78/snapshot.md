@@ -26,7 +26,9 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (2/calc(1 + 2)<foo) {}
+@media (2/calc(1 + 2)<foo) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

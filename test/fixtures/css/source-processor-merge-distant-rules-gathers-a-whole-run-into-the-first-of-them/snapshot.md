@@ -40,15 +40,20 @@ Stylesheet[0,64]
 ```
 .a {
   color: red;
-}.b {
+}
+.b {
   margin: 0;
-}.c {
-  color: red;
-}.d {
-  padding: 0;
-}.e {
+}
+.c {
   color: red;
 }
+.d {
+  padding: 0;
+}
+.e {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

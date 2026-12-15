@@ -24,6 +24,7 @@ Stylesheet[0,43]
   position: sticky;
   position: -webkit-sticky;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

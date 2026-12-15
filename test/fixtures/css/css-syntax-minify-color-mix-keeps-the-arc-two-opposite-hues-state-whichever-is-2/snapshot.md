@@ -35,8 +35,9 @@ Stylesheet[0,59]
 
 ```
 a {
-  color: color-mix(in hsl,hsl(20 50% 40%),hsl(200 50% 40%));
+  color: color-mix(in hsl, hsl(20 50% 40%), hsl(200 50% 40%));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,6 +22,7 @@ Stylesheet[0,30]
 a {
   font-family: var(--ff1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

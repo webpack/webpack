@@ -37,11 +37,12 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports ((a:b) OR/**/(c:d)) and (e:f) {
+@supports ((a:b) OR/**/(c:d)) and (e: f) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

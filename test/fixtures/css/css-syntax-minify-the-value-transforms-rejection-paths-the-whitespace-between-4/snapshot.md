@@ -24,6 +24,7 @@ Stylesheet[0,33]
 a {
   filter: brightness(0) invert(1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

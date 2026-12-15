@@ -35,15 +35,20 @@ Stylesheet[0,257]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* comment 1 */
 :root {
+  /* comment 2 */
   --prop: {
-  /* comment 3 */
-color/* comment 4 */: /* comment 5 */#fff/* comment 6 */;/* comment 7 */
-  /* comment 8 */
-font-size: 12px;
-  /* comment 9 */
+    /* comment 3 */
+    color/* comment 4 */: /* comment 5 */ #fff /* comment 6 */; /* comment 7 */
+    /* comment 8 */
+    font-size: 12px;
+    /* comment 9 */
   };
+  /* comment 10 */
 }
+/* comment 11 */
+
 ```
 
 ## prints {"mode":"minify"}: code

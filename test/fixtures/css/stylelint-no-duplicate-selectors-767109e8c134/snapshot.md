@@ -33,11 +33,14 @@ Stylesheet[0,43]
 ```
 a b {
   top: 0;
-}a {
-  b, c {
+}
+a {
+  b,
+  c {
     color: pink;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

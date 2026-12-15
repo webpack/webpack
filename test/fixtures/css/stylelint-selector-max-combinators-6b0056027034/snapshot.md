@@ -23,8 +23,10 @@ Stylesheet[0,27]
 
 ```
 @media print {
-  foo bar {}
+  foo bar {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -30,6 +30,7 @@ Stylesheet[0,33]
 a {
   grid-area: span a/span 2/auto/3;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

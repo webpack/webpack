@@ -25,13 +25,17 @@ Stylesheet[10,114]
 ## prints {"mode":"beautify"}: code
 
 ```
-/*! one */a {
+/*! one */
+a {
   color: red;
-}b {
+} /* plain */
+b {
   color: blue;
-}/*! one *//* @license two */c {
+} /*! one */ /* @license two */
+c {
   margin: 0;
-}
+} /*# sourceMappingURL=a.map */
+
 ```
 
 ## prints {"mode":"minify"}: code

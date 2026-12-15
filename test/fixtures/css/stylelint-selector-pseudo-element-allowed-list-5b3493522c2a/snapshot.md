@@ -18,5 +18,13 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
+::-webkit-selection {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 ::-webkit-selection {}
 ```

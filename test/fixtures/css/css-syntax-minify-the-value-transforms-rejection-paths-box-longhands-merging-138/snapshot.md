@@ -28,12 +28,13 @@ Stylesheet[0,80]
 
 ```
 a {
-  @supports (color:red) {
+  @supports (color: red) {
     color: red;
   }
   margin-inline-start: 1px;
   margin-inline-end: 2px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

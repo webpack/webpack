@@ -31,6 +31,7 @@ Stylesheet[0,48]
 a {
   color: lch(56.29% 19.86 var(--hue) / 100%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

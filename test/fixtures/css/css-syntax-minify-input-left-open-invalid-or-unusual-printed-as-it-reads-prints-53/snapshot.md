@@ -27,13 +27,15 @@ Stylesheet[0,22]
 ```
 a {
   b: c;
-}a {
+}
+a {
   mara {
     mara {
       b: c;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

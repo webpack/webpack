@@ -27,12 +27,14 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-#a,a[b] {
+#a,
+a[b] {
   width: 10px;
   margin: 1.5em;
   z-index: 2;
   color: #123;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

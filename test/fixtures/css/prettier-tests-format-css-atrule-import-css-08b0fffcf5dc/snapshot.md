@@ -142,24 +142,51 @@ error[2087,2087]:eof-in-qualified-rule
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url("fineprint.css") print;@import url("bluish.css") projection, tv;@import 'custom.css';@import url("chrome://communicator/skin/");@import "common.css" screen, projection;@import "common.css" screen projection;@import url('landscape.css') screen and (orientation:landscape);@import (multiple) "foo.less";@import "one" two "three";#main {
+@import url("fineprint.css") print;
+@import url("bluish.css") projection, tv;
+@import "custom.css";
+@import url("chrome://communicator/skin/");
+@import "common.css" screen, projection;
+@import "common.css" screen projection;
+@import url("landscape.css") screen and (orientation: landscape);
+
+@import (multiple) "foo.less";
+
+/* This isn't valid CSS, SCSS or Less, but we should be lenient and make sure
+/* that nothing is lost when printing. */
+@import "one" two "three";
+
+#main {
   @import "example";
-}#main {
+}
+#main {
   @import "example";
-}#main {
+}
+#main {
   @import "example";
-}#main {
+}
+#main {
   @import "example";
-}#main {
+}
+#main {
   @import "example";
-}#main {
+}
+#main {
   @import "example";
-}#main {
+}
+#main {
   @import "example";
-}@import "test.less" {}@import "test.less" {
+}
+
+@import "test.less" {
+}
+@import "test.less" {
   a: b;
   c: d;
-}@import url('foo');
+}
+
+@import url("foo");
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,9 +27,12 @@ Stylesheet[0,33]
 
 ```
 a {
-  @nest .foo {}
-  @nest .bar {}
+  @nest .foo {
+  }
+  @nest .bar {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

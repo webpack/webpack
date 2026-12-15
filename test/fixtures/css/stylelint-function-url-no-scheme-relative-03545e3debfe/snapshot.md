@@ -20,8 +20,9 @@ Stylesheet[0,58]
 
 ```
 a {
-  background: url('https://www.example.org/file.jpg');
+  background: url("https://www.example.org/file.jpg");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

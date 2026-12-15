@@ -27,11 +27,13 @@ Stylesheet[0,40]
   a {
     color: red;
   }
-}@layer {
+}
+@layer {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

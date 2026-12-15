@@ -32,9 +32,11 @@ a {
   &:hover {
     top: 0;
   }
-}a {
+}
+a {
   margin: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

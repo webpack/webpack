@@ -19,11 +19,19 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer foo.Bar {}
+@layer foo.Bar {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @layer foo.Bar{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer foo.Bar {}
 ```

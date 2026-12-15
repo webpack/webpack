@@ -21,6 +21,7 @@ Stylesheet[0,25]
 a {
   resize: horizontal;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

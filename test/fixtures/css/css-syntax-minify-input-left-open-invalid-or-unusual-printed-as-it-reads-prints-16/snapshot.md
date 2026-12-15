@@ -35,12 +35,14 @@ Stylesheet[0,36]
     a {
       b: c;
     }
-    @layer l {}
+    @layer l {
+    }
     a {
       b: c;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

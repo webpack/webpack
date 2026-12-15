@@ -28,9 +28,10 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
-[foo | bar = baz] {
+[foo|bar="baz"] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

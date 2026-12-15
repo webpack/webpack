@@ -24,14 +24,14 @@ Stylesheet[0,59031]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 127062, sha256 ab453477080cdc14
+length 127068, sha256 cc043b6d3a2fc930
 @layer u {
   @layer a.b {
     .q {
       top: 0;
     }
   }
-  @layer a.b {
+  @layer a/*c*/.b {
     .f0 {
       top: 1px;
     }
@@ -43,9 +43,8 @@ length 127062, sha256 ab453477080cdc14
     }
     .f3 {
       top: 4px;
-    
 …
-   }
+  }
     .f3395 {
       top: 3396px;
     }
@@ -63,6 +62,7 @@ length 127062, sha256 ab453477080cdc14
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

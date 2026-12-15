@@ -33,6 +33,7 @@ Stylesheet[0,65]
 @media (min-width: 700px) and (orientation: landscape) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

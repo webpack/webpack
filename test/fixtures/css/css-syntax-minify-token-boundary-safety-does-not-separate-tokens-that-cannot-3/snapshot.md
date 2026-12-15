@@ -21,9 +21,10 @@ Stylesheet[0,10]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a>.b {
+.a > .b {
   c: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

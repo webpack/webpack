@@ -19,5 +19,13 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
+a::their-pseudo-element {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a::their-pseudo-element {}
 ```

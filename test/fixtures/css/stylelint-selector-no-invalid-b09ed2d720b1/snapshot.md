@@ -21,5 +21,13 @@ Stylesheet[0,12]
 ## prints {"mode":"beautify"}: code
 
 ```
+:is(a, b) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :is(a, b) {}
 ```

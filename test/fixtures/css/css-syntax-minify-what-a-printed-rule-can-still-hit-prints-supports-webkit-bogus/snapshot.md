@@ -30,11 +30,12 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (-webkit-bogus:1) or (bogus:1) {
+@supports (-webkit-bogus: 1) or (bogus: 1) {
   a {
     b: c;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

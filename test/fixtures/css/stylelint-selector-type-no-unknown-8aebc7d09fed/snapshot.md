@@ -19,5 +19,13 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
+input:not(unknown) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 input:not(unknown) {}
 ```

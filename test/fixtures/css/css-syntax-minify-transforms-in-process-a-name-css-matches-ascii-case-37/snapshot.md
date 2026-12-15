@@ -21,6 +21,7 @@ Stylesheet[0,41]
 a {
   font-variant-alternates: stylistic(Foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

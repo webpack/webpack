@@ -38,12 +38,14 @@ Stylesheet[0,98]
     color: red;
     background: blue;
   }
-  .bbbbbbbb {}
+  .bbbbbbbb {
+  }
   .cccccccc {
     color: red;
     background: blue;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

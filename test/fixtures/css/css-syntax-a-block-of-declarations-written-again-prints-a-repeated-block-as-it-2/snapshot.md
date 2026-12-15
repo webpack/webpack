@@ -34,10 +34,12 @@ Stylesheet[0,83]
     opacity: 0 !important;
     opacity: 1;
   }
-}.a {
+}
+.a {
   opacity: 0 !important;
   opacity: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

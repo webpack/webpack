@@ -58,7 +58,7 @@ Stylesheet[0,152]
 
 ```
 a {
-  b: calc(1px+/**/2px);
+  b: calc(1px/**/+/**/2px);
   c: calc(1px +/**/2px);
   d: x(a/**/-/**/1);
   --e: 1/**/+/**/2;
@@ -67,6 +67,7 @@ a {
   --h: calc(1px +/**/ 2px);
   --i: a/**/ -/**/ 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

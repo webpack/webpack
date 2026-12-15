@@ -26,45 +26,45 @@ de[2]: Ident[70705,70706] value="b"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110769, sha256 8116de43619d70c4
+length 114780, sha256 5eb3da7bb2a460b4
 .p {
-  .c0>d0 {
+  .c0 > d0 {
     color: red;
     margin: 1px;
   }
-  .c1>d1 {
+  .c1 > d1 {
     color: red;
     margin: 2px;
   }
-  .c2>d2 {
+  .c2 > d2 {
     color: red;
     margin: 3px;
   }
-  .c3>d3 {
+  .c3 > d3 {
     color: red;
     margin: 4px;
-  }
-  .
 …
-998>d1998 {
-    color: red;
+   color: red;
     margin: 1999px;
   }
-  .c1999>d1999 {
+  .c1999 > d1999 {
     color: red;
     margin: 2000px;
   }
   @layer x {
-    a,c {
+    a,
+    c {
       x: 1;
     }
   }
   @layer x {
-    a,b {
+    a,
+    b {
       x: 1;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

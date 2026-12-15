@@ -31,13 +31,17 @@ Stylesheet[0,24]
 ```
 a {
   x: 1;
-}a {
-  y: 2;
-}a {
-  x: 1;
-}a {
+}
+a {
   y: 2;
 }
+a {
+  x: 1;
+}
+a {
+  y: 2;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

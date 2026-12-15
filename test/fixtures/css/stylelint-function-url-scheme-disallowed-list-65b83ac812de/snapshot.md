@@ -21,9 +21,10 @@ Stylesheet[0,80]
 
 ```
 @font-face {
-  font-family: 'foo';
-  src: url('https://www.example.com/file.jpg');
+  font-family: "foo";
+  src: url("https://www.example.com/file.jpg");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

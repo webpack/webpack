@@ -25,8 +25,9 @@ Stylesheet[0,56]
 
 ```
 a {
-  transform: scale(.85) translateY(-.5rem) rotate(45deg);
+  transform: scale(0.85) translateY(-0.5rem) rotate(45deg);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

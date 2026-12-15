@@ -32,12 +32,14 @@ Stylesheet[0,52]
 
 ```
 a {
-  &:--custom-pseudo, &:visited {
+  &:--custom-pseudo,
+  &:visited {
     b {
       top: 0;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

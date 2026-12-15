@@ -30,6 +30,7 @@ Stylesheet[0,38]
 a {
   color: color(--foo 0% 0% 0% 0%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

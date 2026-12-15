@@ -1,0 +1,13 @@
+input[type="radio" I], input[type="radio" S] {}
+[type=a x] {}
+[foo | att = val], [* | att], [| att] {}
+[foo|att="a:b,c"] {}
+[foo\20 |att=a I] {}
+[foo/* keep */|att=a I] {}
+.element /* before */ >>> /* after */ .element {}
+.element
+/* before */
+>>>
+/* after */
+.element {}
+:global(/* before */.button/* after */) .icon {}

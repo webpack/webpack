@@ -21,9 +21,10 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:nth-child(2n+4) {
+a:nth-child(2n + 4) {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,9 +25,11 @@ Stylesheet[0,36]
 ```
 .gone\.x {
   color: red;
-}.kept {
+}
+.kept {
   color: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

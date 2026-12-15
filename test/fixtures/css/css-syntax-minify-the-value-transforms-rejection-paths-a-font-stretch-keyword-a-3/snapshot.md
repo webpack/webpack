@@ -20,6 +20,7 @@ Stylesheet[0,24]
 a {
   font-stretch: expanded;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -31,11 +31,12 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports ((a:b) or (c:d)) {
+@supports ((a: b) or (c: d)) {
   a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,6 +25,7 @@ Stylesheet[0,23]
 a {
   p: -moz-calc(1 + 1.5);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

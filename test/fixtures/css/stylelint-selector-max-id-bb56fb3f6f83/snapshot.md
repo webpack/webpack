@@ -25,9 +25,11 @@ Stylesheet[0,26]
 ```
 #foo {
   #baz {
-    .quux {}
+    .quux {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

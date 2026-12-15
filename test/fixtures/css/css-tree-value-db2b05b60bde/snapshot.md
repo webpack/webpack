@@ -19,8 +19,9 @@ Stylesheet[0,20]
 
 ```
 a {
-  p: expression(')');
+  p: expression(")");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

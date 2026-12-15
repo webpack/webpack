@@ -21,9 +21,12 @@ Stylesheet[0,36]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "utf-8" {}a {
+@charset "utf-8" {
+}
+a {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

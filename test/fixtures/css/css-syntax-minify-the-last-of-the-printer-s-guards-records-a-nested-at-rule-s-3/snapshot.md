@@ -33,11 +33,13 @@ Stylesheet[0,68]
   @media print {
     user-select: none;
   }
-}.p {
+}
+.p {
   @media print {
     user-select: none;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

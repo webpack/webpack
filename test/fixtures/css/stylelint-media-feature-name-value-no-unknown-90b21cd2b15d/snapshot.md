@@ -21,5 +21,13 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (environment-blending: opaque) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (environment-blending: opaque) {}
 ```

@@ -24,6 +24,7 @@ Stylesheet[0,27]
 h1:not(.heading) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

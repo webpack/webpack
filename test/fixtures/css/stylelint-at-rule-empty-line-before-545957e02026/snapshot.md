@@ -19,7 +19,12 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes foo {}@media {}
+@keyframes foo {
+}
+
+@media {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

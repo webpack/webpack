@@ -30,8 +30,13 @@ Stylesheet[0,67]
 
 ```
 a {
-  font: 1em "Lucida Grande", 'Arial', "sans-serif", sans-serif;
+  font:
+    1em "Lucida Grande",
+    "Arial",
+    "sans-serif",
+    sans-serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

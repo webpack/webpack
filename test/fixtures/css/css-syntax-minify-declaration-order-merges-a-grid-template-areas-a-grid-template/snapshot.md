@@ -29,6 +29,7 @@ a {
   grid-auto-flow: row;
   grid-template-columns: 1fr;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

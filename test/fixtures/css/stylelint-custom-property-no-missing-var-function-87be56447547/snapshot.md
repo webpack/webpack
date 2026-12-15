@@ -33,6 +33,7 @@ a {
   --bar: 0;
   top: anchor(--bar bottom, --foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

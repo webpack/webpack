@@ -35,8 +35,10 @@ Stylesheet[0,91]
 
 ```
 .foo {
-  background: url(foo.png), -o-linear-gradient(to bottom, #fff, #000), url(bar.png);
+  background:
+    url(foo.png), -o-linear-gradient(to bottom, #fff, #000), url(bar.png);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

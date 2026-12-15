@@ -43,7 +43,7 @@ Stylesheet[0,128]
 ```
 a {
   color: 1;
-  COLOR: 1;
+  color: 1;
   c\6flor: 1;
   word-wrap: 1;
   overflow-wrap: 1;
@@ -56,6 +56,7 @@ a {
   value: 1;
   gab: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

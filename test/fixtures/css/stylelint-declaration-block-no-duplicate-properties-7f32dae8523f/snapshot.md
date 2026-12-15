@@ -24,6 +24,7 @@ p {
   width: -moz-fit-content;
   width: fit-content;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

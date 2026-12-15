@@ -30,6 +30,7 @@ a {
   color: pink;
   --cUstOm-prOpErtY: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

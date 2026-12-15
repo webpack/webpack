@@ -29,6 +29,7 @@ Stylesheet[0,32]
 a {
   color: rgb(from #808080 r g b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

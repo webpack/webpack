@@ -21,8 +21,9 @@ Stylesheet[0,65]
 
 ```
 a {
-  border-radius: 1em 0;
+  border-radius: 1em 0; /* comment */
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

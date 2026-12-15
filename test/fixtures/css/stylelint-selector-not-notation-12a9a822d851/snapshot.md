@@ -27,5 +27,13 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
+:not(.bar, .baz, .foo) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :not(.bar, .baz, .foo) {}
 ```

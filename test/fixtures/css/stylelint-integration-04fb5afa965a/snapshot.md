@@ -20,7 +20,8 @@ Stylesheet[0,81]
 ```
 a {
   top: 0.123px;
-}
+} /* stylelint-disable-line number-max-precision */
+
 ```
 
 ## prints {"mode":"minify"}: code

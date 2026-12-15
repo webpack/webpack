@@ -27,8 +27,9 @@ Stylesheet[0,54]
 
 ```
 a {
-  background: linear-gradient(to bottom,red,blue 100%);
+  background: linear-gradient(to bottom, red, blue 100%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

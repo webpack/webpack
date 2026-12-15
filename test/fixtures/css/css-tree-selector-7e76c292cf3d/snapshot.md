@@ -22,6 +22,7 @@ Stylesheet[0,21]
 :has(test) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

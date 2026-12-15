@@ -20,6 +20,7 @@ Stylesheet[0,20]
 a {
   content: "Foo Bar";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

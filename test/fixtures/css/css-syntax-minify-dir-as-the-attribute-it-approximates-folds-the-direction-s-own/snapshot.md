@@ -20,9 +20,10 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:DIR(RTL) {
+a:dir(rtl) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

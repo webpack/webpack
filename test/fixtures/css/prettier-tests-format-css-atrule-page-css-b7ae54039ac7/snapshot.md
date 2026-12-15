@@ -95,33 +95,48 @@ Stylesheet[0,443]
 ```
 @page {
   margin: 1cm;
-}@page {
+}
+@page {
   margin: 1cm;
-}@page {
+}
+@page {
   margin: 1cm;
-}@page {
+}
+@page {
   margin: 1cm;
-}@page {
+}
+@page {
   margin: 1cm;
-}@page {
+}
+@page {
   margin: 1cm;
-}@page :first {
+}
+@page :first {
   margin: 2cm;
-}@page :first {
+}
+@page :first {
   margin: 2cm;
-}@page :first {
+}
+@page :first {
   margin: 2cm;
-}@page :first {
+}
+@page :first {
   margin: 2cm;
-}@page :first {
+}
+@page :first {
   margin: 2cm;
-}@page :first {
+}
+@page :first {
   margin: 2cm;
-}@page vertical {
-  size: A4 portrait;
-}@page:first {
+}
+@page vertical {
+  size: a4 portrait;
+}
+
+@page:first {
   counter-reset: page 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

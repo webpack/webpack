@@ -27,6 +27,7 @@ error[15,15]:eof-in-qualified-rule
 @@media print {
   M;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

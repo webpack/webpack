@@ -29,10 +29,17 @@ Stylesheet[0,47]
 
 ```
 @import url(a.css) supports((a:b)/**/or (c:d));
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(a.css) supports((a:b)or (c:d));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(a.css) supports((a:b)/**/or (c:d));
 ```

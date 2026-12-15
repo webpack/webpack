@@ -21,8 +21,9 @@ Stylesheet[0,17]
 
 ```
 a {
-  x: mod(50%,20%);
+  x: mod(50%, 20%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,12 +27,15 @@ Stylesheet[0,24]
 
 ```
 @layer x {
-  a,e {
+  a,
+  e {
     b: c;
   }
-}t {
+}
+t {
   u: v;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

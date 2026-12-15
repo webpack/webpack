@@ -25,8 +25,11 @@ Stylesheet[0,49]
 
 ```
 a {
-  -webkit-background-size: 1px 2px , 1px;
+  -webkit-background-size:
+    1px 2px,
+    1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

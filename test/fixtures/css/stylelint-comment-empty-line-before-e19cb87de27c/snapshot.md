@@ -21,9 +21,12 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-a, b {
+a,
+b {
+  /** shared-line comment */
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

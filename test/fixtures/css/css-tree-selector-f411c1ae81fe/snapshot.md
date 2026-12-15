@@ -27,6 +27,7 @@ Stylesheet[0,34]
 :nth-last-child(+n - 2) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

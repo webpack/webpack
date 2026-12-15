@@ -17,4 +17,11 @@ Stylesheet[0,27]
 
 ```
 @charset "not-an-encoding";
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset "not-an-encoding";
 ```

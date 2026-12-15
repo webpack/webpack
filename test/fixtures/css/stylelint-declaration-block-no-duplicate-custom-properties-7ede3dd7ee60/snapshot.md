@@ -25,6 +25,7 @@ Stylesheet[0,54]
 a {
   color: var(--custom-property, --custom-property);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

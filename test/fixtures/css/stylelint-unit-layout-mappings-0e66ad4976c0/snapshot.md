@@ -26,6 +26,7 @@ Stylesheet[0,46]
 a {
   margin-inline-start: calc(100vw - 10px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

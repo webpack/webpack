@@ -21,5 +21,13 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
+:where(input::placeholder) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :where(input::placeholder) {}
 ```

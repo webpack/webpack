@@ -28,9 +28,11 @@ Stylesheet[0,37]
 ```
 .a {
   --x: 1px /*!k*/ 2px;
-}.b {
-  content: 'y';
 }
+.b {
+  content: "y";
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

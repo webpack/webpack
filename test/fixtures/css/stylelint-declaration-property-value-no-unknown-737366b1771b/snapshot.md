@@ -32,6 +32,7 @@ Stylesheet[0,47]
 a {
   font-size: clamp(1rem, 1vw + 1rem, 3rem);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,6 +24,7 @@ Stylesheet[0,32]
 a:hover:focus-visible {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

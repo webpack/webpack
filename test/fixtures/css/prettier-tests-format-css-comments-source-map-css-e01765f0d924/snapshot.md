@@ -22,6 +22,9 @@ Stylesheet[0,63]
 .foo {
   color: red;
 }
+
+/*# sourceMappingURL=file.css.map */
+
 ```
 
 ## prints {"mode":"minify"}: code

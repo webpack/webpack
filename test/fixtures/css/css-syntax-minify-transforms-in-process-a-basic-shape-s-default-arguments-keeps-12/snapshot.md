@@ -27,8 +27,9 @@ Stylesheet[0,41]
 
 ```
 a {
-  clip-path: polygon(evenodd,0 0,1px 1px);
+  clip-path: polygon(evenodd, 0 0, 1px 1px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

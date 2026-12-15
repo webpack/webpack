@@ -26,6 +26,7 @@ a {
   contain-intrinsic-width: 100px;
   contain-intrinsic-size: auto 200px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

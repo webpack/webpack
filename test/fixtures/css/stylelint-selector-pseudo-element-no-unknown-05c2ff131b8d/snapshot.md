@@ -33,7 +33,13 @@ Stylesheet[15,83]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::pseudo, a::pseudo, a::pseudo {}
+/* a comment */
+a::pseudo, /* a comment */
+a::pseudo,
+/* a comment */
+a::pseudo {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

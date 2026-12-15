@@ -86,22 +86,23 @@ Stylesheet[0,227]
   &:active {
     color: blue;
   }
-  &:nth-child(5n+1) {
+  &:nth-child(5n + 1) {
     color: blue;
   }
-  &:nth-child(-n+3) {
+  &:nth-child(-n + 3) {
     color: green;
   }
   > li > a {
     color: red;
   }
-  >li>li {
+  > li > li {
     color: blue;
   }
   > p + p {
     color: green;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

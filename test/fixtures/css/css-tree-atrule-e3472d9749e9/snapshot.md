@@ -29,11 +29,18 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer foo, foo.bar , foo.bar.baz;
+@layer foo, foo.bar, foo.bar.baz;
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @layer foo,foo.bar,foo.bar.baz;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer foo, foo.bar , foo.bar.baz;
 ```

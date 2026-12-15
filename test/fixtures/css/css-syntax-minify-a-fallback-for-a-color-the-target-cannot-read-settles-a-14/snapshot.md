@@ -34,6 +34,7 @@ Stylesheet[0,38]
 a {
   color: rgb(from lch(50 30 40) r g b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

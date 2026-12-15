@@ -35,6 +35,7 @@ Stylesheet[0,59]
 a {
   font: var(--foo, normal normal 400 16px/0px cursive);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,6 +24,7 @@ Stylesheet[0,35]
 input::placeholder {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

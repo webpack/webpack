@@ -57,19 +57,26 @@ Stylesheet[0,140]
 ```
 .a {
   top: 0;
-}.b {
+}
+.b {
   c\6flor: blue;
-}.a {
+}
+.a {
   color: red;
-}.d {
-  color: red !important;
-}.e {
-  top: 0;
-}.d {
-  left: 0;
-}.d {
+}
+.d {
   color: red !important;
 }
+.e {
+  top: 0;
+}
+.d {
+  left: 0;
+}
+.d {
+  color: red !important;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

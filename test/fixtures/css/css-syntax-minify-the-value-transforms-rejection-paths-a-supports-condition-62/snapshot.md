@@ -27,7 +27,9 @@ Stylesheet[0,60]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --n (max-width:30em);@import url(a.css) (--n);
+@custom-media --n (max-width: 30em);
+@import url(a.css) (--n);
+
 ```
 
 ## prints {"mode":"minify"}: code
@@ -40,4 +42,10 @@ Stylesheet[0,60]
 
 ```
 @import url(a.css) (width<=30em);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --n (max-width:30em);@import url(a.css) (--n);
 ```

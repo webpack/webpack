@@ -22,8 +22,10 @@ Stylesheet[0,19]
 
 ```
 a {
-  @scope (&) {}
+  @scope (&) {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

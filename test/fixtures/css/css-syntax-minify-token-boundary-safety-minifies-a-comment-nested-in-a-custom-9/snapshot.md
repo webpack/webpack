@@ -20,8 +20,9 @@ Stylesheet[0,20]
 
 ```
 a {
-  --x: foo(a/*!k*/b);
+  --x: foo(a /*!k*/ b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

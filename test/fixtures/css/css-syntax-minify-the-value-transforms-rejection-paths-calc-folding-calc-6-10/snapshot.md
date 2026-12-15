@@ -28,8 +28,9 @@ Stylesheet[0,28]
 
 ```
 a {
-  x: calc((6/10 - .375)*1em);
+  x: calc((6 / 10 - 0.375) * 1em);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

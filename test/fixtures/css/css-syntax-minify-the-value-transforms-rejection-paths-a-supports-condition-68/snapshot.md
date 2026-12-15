@@ -27,10 +27,17 @@ Stylesheet[0,55]
 
 ```
 @import url(a.css) supports(display: grid ! important);
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(a.css) supports(display:grid!important);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(a.css) supports(display: grid ! important);
 ```

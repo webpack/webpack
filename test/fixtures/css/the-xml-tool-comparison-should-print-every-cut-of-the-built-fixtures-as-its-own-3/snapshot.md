@@ -25,6 +25,7 @@ error[10,10]:eof-in-qualified-rule
 .st0 {
   &s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

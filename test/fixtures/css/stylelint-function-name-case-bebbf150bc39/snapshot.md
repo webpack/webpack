@@ -26,8 +26,9 @@ Stylesheet[0,60]
 
 ```
 a {
-  background: -WEBKIT-RADIAL-GRADIENT(red, green, blue);
+  background: -webkit-radial-gradient(red, green, blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

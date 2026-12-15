@@ -36,6 +36,7 @@ Stylesheet[0,50]
 a {
   clip-path: polygon(nonzero, 0 0, 1px 1px, 0 1px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

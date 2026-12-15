@@ -22,8 +22,11 @@ Stylesheet[0,32]
 
 ```
 a {
-  font-family: Other Face,MyFont;
+  font-family:
+    Other Face,
+    MyFont;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

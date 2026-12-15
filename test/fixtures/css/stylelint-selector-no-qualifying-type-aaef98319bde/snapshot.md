@@ -21,7 +21,9 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
-.class ~ p {}
+.class ~ p {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -21,9 +21,10 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::BEFORE {
+a::before {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

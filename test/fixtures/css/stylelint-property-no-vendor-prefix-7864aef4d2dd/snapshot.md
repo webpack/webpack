@@ -21,6 +21,7 @@ Stylesheet[0,22]
 a {
   -moz-columns: 2;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,6 +28,7 @@ Stylesheet[0,36]
 a {
   opacity: progress(50, 0, 100);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

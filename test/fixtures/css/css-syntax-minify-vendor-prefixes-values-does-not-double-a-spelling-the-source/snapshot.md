@@ -23,6 +23,7 @@ a {
   width: -webkit-max-content;
   width: max-content;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,6 +21,7 @@ Stylesheet[0,18]
 a {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

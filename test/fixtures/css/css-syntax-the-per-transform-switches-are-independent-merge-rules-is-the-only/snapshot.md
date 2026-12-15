@@ -25,9 +25,11 @@ Stylesheet[0,14]
 ```
 .a {
   x: 1;
-}.b {
+}
+.b {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

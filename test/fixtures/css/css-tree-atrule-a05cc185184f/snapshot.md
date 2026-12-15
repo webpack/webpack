@@ -17,11 +17,19 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-@font-face foo {}
+@font-face foo {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @font-face foo{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face foo {}
 ```

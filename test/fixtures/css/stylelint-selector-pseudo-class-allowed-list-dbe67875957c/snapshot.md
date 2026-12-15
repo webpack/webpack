@@ -24,5 +24,14 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:hover,
+a:nth-child(5) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:hover, a:nth-child(5) {}
 ```

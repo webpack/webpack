@@ -27,6 +27,7 @@ Stylesheet[0,27]
 [href] > h2.test {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

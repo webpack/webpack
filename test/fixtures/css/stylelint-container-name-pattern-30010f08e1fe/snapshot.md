@@ -22,5 +22,13 @@ Stylesheet[0,42]
 ## prints {"mode":"beautify"}: code
 
 ```
+@container foo-bar style(--cards small) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @container foo-bar style(--cards small) {}
 ```

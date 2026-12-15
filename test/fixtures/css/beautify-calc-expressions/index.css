@@ -1,0 +1,12 @@
+.sum { width:calc(var(--very-long-first-size-name) + var(--very-long-second-size-name) + var(--very-long-third-size-name)); }
+.difference { width:calc(var(--very-long-first-size-name) - var(--very-long-second-size-name)); }
+.product { width:calc(var(--very-long-first-size-name) * var(--very-long-second-size-name)); }
+.nested { width:calc((var(--very-long-first-size-name) + var(--very-long-second-size-name)) / 2); }
+.nested-call { width:calc(calc(var(--very-long-first-size-name) + var(--very-long-second-size-name)) - 1px); }
+.quotient { width:calc(var(--very-long-first-size-name) / var(--very-long-second-size-name)); }
+.cased { width:CALC(var(--very-long-first-size-name) + var(--very-long-second-size-name)); height:c\61 lc(var(--very-long-first-size-name) + var(--very-long-second-size-name)); }
+.module :global(.value) { width:calc(var(--very-long-first-size-name) + var(--very-long-second-size-name)); }
+.short { width:calc(1px + 2px); height:calc(100% - -2px); opacity:calc(1 / 2); }
+.values { padding:calc(var(--very-long-first-size-name) + var(--very-long-second-size-name)) 1px; box-shadow:0 calc(var(--very-long-first-size-name) + var(--very-long-second-size-name)) 2px red; }
+.important { width:calc(var(--very-long-first-size-name) + var(--very-long-second-size-name))!important; }
+.important-values { padding:calc(var(--very-long-first-size-name) + var(--very-long-second-size-name)) 1px!important; margin:1px calc(var(--very-long-first-size-name) + var(--very-long-second-size-name))!important; }

@@ -25,31 +25,31 @@ Stylesheet[0,70749]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110780, sha256 0ef1d716b35112fd
-@-webkit-keyframes a {}.p {
-  .c0>d0 {
+length 114783, sha256 0fede6f0f379c695
+@-webkit-keyframes a {
+}
+.p {
+  .c0 > d0 {
     color: red;
     margin: 1px;
   }
-  .c1>d1 {
+  .c1 > d1 {
     color: red;
     margin: 2px;
   }
-  .c2>d2 {
+  .c2 > d2 {
     color: red;
     margin: 3px;
   }
-  .c3>d3 {
-    color: red;
- 
+  .c3 > d3 {
+    col
 …
-x;
-  }
-  .c1998>d1998 {
+}
+  .c1998 > d1998 {
     color: red;
     margin: 1999px;
   }
-  .c1999>d1999 {
+  .c1999 > d1999 {
     color: red;
     margin: 2000px;
   }
@@ -60,6 +60,7 @@ x;
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

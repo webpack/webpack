@@ -20,9 +20,10 @@ Stylesheet[0,23]
 
 ```
 a {
-  opacity: .5;
+  opacity: 0.5;
   opacity: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

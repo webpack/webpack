@@ -28,3 +28,11 @@ Declaration[2,15] name="a" name[2,3] value[14,15]
 ```
   a/**/ :/**/ b
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/**/
+/**/
+
+```

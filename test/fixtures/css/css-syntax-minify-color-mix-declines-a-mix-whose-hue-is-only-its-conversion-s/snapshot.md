@@ -37,8 +37,9 @@ Stylesheet[0,75]
 
 ```
 a {
-  color: color-mix(in hsl,lch(50 0 200) 50%,oklch(.280497 .052616 353.043));
+  color: color-mix(in hsl, lch(50 0 200) 50%, oklch(0.280497 0.052616 353.043));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

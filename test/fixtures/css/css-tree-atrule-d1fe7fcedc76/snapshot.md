@@ -21,5 +21,18 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
+@import url(test) supports(foo: 1);
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import url(test) supports(foo:1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @import url(test) supports(foo:1);
 ```

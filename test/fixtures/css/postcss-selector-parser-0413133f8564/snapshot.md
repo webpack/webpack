@@ -30,9 +30,10 @@ Stylesheet[0,131]
 ## prints {"mode":"beautify"}: code
 
 ```
-[href = te/**/st i] {
+[/*before*/ href /* after-attr */ = /* after-operator */ te/*inside-value*/st/* wow */ /*omg*/i/*bbq*/ /*whodoesthis*/] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

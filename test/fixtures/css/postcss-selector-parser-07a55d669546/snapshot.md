@@ -22,6 +22,7 @@ Stylesheet[0,28]
 postcss|button {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

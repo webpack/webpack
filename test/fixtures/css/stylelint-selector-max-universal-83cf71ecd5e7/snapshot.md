@@ -24,7 +24,13 @@ Stylesheet[15,58]
 ## prints {"mode":"beautify"}: code
 
 ```
-*, *, * {}
+/* a comment */
+*, /* a comment */
+*,
+/* a comment */
+* {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

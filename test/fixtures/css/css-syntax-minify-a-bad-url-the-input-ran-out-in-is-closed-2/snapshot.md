@@ -23,10 +23,17 @@ warning[12,13]:unexpected-character-in-url
 
 ```
 @media url(x");
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @media url(x"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@media url(x");
 ```

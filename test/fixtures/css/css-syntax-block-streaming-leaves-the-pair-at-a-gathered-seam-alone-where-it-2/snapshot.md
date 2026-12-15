@@ -25,7 +25,7 @@ prelude[1]: Ident[100964,100965] value="q"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 185067, sha256 bb21d45012989ef1
+length 185068, sha256 72fb904fc5dfc305
 @layer outer {
   .f0 {
     color: red;
@@ -48,7 +48,7 @@ length 185067, sha256 bb21d45012989ef1
   .f6 {
     color
 …
-d;
+;
   }
   .f5999 {
     color: red;
@@ -69,6 +69,7 @@ d;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

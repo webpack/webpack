@@ -25,6 +25,7 @@ a {
   color: #fff;
   transform: scale(0.7);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

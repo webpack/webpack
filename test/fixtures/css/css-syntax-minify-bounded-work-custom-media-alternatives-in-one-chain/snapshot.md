@@ -25,14 +25,19 @@ prelude: Ident[10626,10627] value="a"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 10651, sha256 398cdd9e6fe099f1
-@custom-media --m0 (color),(monochrome);@custom-media --m1 (color),(monochrome);@custom-media --m2 (color),(monochrome);@custom-media --m3 (color),(monochrome);@custom-media --m4 (color),(monochrome);
+length 10676, sha256 d0a132f321ab9713
+@custom-media --m0 (color), (monochrome);
+@custom-media --m1 (color), (monochrome);
+@custom-media --m2 (color), (monochrome);
+@custom-media --m3 (color), (monochrome);
+@custom-media --m4 (color), (mon
 …
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) {
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa) {
   a {
     top: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -58,13 +58,18 @@ Stylesheet[0,237]
 ## prints {"mode":"beautify"}: code
 
 ```
-html:lang(ko), .lang-ko {
-  font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Sample Gothic", "Helvetica Neue", sans-serif;
-}.btn.btn-clear {
+html:lang(ko),
+.lang-ko {
+  font-family:
+    -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Sample Gothic", "Helvetica Neue", sans-serif;
+}
+.btn.btn-clear {
   background: transparent;
   border: 0;
   color: currentColor;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

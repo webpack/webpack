@@ -21,6 +21,7 @@ Stylesheet[0,40]
 .\3A hover\3A focus\3A active {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

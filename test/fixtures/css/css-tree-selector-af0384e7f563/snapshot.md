@@ -25,6 +25,7 @@ Stylesheet[0,21]
 *|*:not(*) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

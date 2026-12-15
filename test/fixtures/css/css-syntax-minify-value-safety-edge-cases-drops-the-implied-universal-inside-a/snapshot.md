@@ -25,6 +25,7 @@ Stylesheet[0,15]
 a:not(*.g) {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

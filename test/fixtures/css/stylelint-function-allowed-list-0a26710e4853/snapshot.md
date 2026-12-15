@@ -31,6 +31,7 @@ Stylesheet[0,62]
 a {
   background: red, -moz-linear-gradient(45deg, blue, red);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

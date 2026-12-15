@@ -18,8 +18,9 @@ Stylesheet[0,28]
 
 ```
 a {
-  background: URL(  A.PNG  );
+  background: url(A.PNG);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

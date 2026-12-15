@@ -18,8 +18,9 @@ Stylesheet[0,13]
 
 ```
 a {
-  p: 'string';
+  p: "string";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

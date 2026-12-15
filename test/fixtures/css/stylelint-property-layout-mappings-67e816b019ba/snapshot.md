@@ -19,8 +19,9 @@ Stylesheet[0,39]
 
 ```
 a {
-  TRANSITION-PROPERTY: INLINE-SIZE;
+  transition-property: inline-size;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

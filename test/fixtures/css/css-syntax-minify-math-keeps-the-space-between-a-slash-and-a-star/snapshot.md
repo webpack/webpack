@@ -29,9 +29,11 @@ Stylesheet[0,31]
 ```
 a {
   width: calc(10px / *2);
-}b {
+}
+b {
   c: d;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

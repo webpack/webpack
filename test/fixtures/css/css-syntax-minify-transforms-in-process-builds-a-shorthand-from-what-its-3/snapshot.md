@@ -24,11 +24,12 @@ Stylesheet[0,68]
 
 ```
 a {
-  margin-top: 1PX;
-  margin-right: 1PX;
-  margin-bottom: 1PX;
-  margin-left: 1PX;
+  margin-top: 1px;
+  margin-right: 1px;
+  margin-bottom: 1px;
+  margin-left: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

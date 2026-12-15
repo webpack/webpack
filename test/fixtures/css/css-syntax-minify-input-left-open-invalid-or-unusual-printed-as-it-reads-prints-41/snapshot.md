@@ -30,10 +30,14 @@ Stylesheet[0,68]
 ```
 a:-webkit-autofill {
   color: blue;
-}a {
+}
+a {
   color: #fff;
   margin: 1px;
-}@keyframes k {}
+}
+@keyframes k {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

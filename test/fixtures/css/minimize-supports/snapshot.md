@@ -400,83 +400,124 @@ Stylesheet[234,2338]
 ## prints {"mode":"beautify"}: code
 
 ```
-/*! supports: whitespace inside the parentheses */@supports ( display : grid ) {
+/* A `@supports` condition is a feature test, so only what no engine reads is
+   dropped: comments, and whitespace around a `:`, a tested `!important` and a
+   selector's combinators. Keywords, values and selectors stay as written. */
+
+/*! supports: whitespace inside the parentheses */
+@supports (display: grid) {
   .s01 {
     color: red;
   }
-}/*! supports: comments around the condition */@supports (display: grid) {
+}
+/*! supports: comments around the condition */
+@supports /* c */ (display: grid) /* d */ {
   .s02 {
     color: red;
   }
-}/*! supports: whitespace between the conditions */@supports (display: grid) and ( gap: 1px ) {
+}
+/*! supports: whitespace between the conditions */
+@supports (display: grid) and (gap: 1px) {
   .s03 {
     color: red;
   }
-}/*! supports: nested conditions */@supports (display: grid) or ( not ( display: inline-grid ) ) {
+}
+/*! supports: nested conditions */
+@supports (display: grid) or (not (display: inline-grid)) {
   .s04 {
     color: red;
   }
-}/*! supports: a tested !important */@supports (display: grid ! important) {
+}
+/*! supports: a tested !important */
+@supports (display: grid ! important) {
   .s05 {
     color: red;
   }
-}/*! supports: a function's arguments */@supports (transform: translate( 1px , 2px )) {
+}
+/*! supports: a function's arguments */
+@supports (transform: translate( 1px , 2px )) {
   .s06 {
     color: red;
   }
-}/*! supports: font-tech() and font-format() */@supports font-tech( color-COLRv1 ) and font-format( woff2 ) {
+}
+/*! supports: font-tech() and font-format() */
+@supports font-tech( color-COLRv1 ) and font-format( woff2 ) {
   .s07 {
     color: red;
   }
-}/*! supports: a selector's combinators */@supports selector(.a > .b + .c ~ .d) {
+}
+/*! supports: a selector's combinators */
+@supports selector(.a > .b + .c ~ .d) {
   .s08 {
     color: red;
   }
-}/*! supports: a combinator nested in :is() and :has() */@supports selector(:is(.a > .b)) and selector(a:has(> b)) {
+}
+/*! supports: a combinator nested in :is() and :has() */
+@supports selector(:is(.a > .b)) and selector(a:has(> b)) {
   .s09 {
     color: red;
   }
-}/*! supports: a comment beside a combinator */@supports selector(.a >.b) {
+}
+/*! supports: a comment beside a combinator */
+@supports selector(.a > /* c */.b) {
   .s10 {
     color: red;
   }
-}/*! supports: an escaped name */@supports (col\6f r: r\65 d) {
+}
+/*! supports: an escaped name */
+@supports (col\6f r: r\65 d) {
   .s11 {
     color: red;
   }
-}/*! kept: the space `not` needs before its parenthesis */@supports not (display: grid) {
+}
+/*! kept: the space `not` needs before its parenthesis */
+@supports not (display: grid) {
   .k01 {
     color: red;
   }
-}/*! kept: a descendant combinator */@supports selector(.a .b) {
+}
+/*! kept: a descendant combinator */
+@supports selector(.a .b) {
   .k02 {
     color: red;
   }
-}/*! kept: the selector under test */@supports selector(*.a:HOVER) {
+}
+/*! kept: the selector under test */
+@supports selector(*.a:hover) {
   .k03 {
     color: red;
   }
-}/*! kept: calc() needs its spaces */@supports (width: calc(1px + 2px)) {
+}
+/*! kept: calc() needs its spaces */
+@supports (width: calc(1px + 2px)) {
   .k04 {
     color: red;
   }
-}/*! kept: a value that is newer when shortened */@supports (color: rgba(0, 0, 0, .5)) {
+}
+/*! kept: a value that is newer when shortened */
+@supports (color: rgba(0, 0, 0, .5)) {
   .k05 {
     color: red;
   }
-}/*! kept: the comment WebKit needs between a keyword and its condition */@supports (display: grid)and/**/(gap: 1px) {
+}
+/*! kept: the comment WebKit needs between a keyword and its condition */
+@supports (display: grid)/* c */and/* d */(gap: 1px) {
   .s12 {
     color: red;
   }
-}@supports not/**/(display: flex) {
+}
+@supports not/* c */(display: flex) {
   .s13 {
     color: red;
   }
-}/*! kept: An+B, case and quotes of the selector under test */@supports selector(a:NTH-CHILD(2n + 1)) and selector([data-x="y"]) {
+}
+/*! kept: An+B, case and quotes of the selector under test */
+@supports selector(a:nth-child(2n + 1)) and selector([data-x="y"]) {
   .k06 {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

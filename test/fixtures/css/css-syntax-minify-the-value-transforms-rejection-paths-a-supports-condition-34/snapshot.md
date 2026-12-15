@@ -23,10 +23,23 @@ Stylesheet[0,34]
 
 ```
 @import url(a.css) (width>=400px);
+
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 90"]},"transforms":{}}: code
 
 ```
 @import url(a.css) (min-width:400px);
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import url(a.css) (width>=400px);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(a.css) (width>=400px);
 ```

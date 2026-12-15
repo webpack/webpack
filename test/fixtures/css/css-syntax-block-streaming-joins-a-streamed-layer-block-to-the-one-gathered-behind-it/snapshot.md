@@ -25,7 +25,7 @@ Stylesheet[0,220154]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 424944, sha256 5c02c423a8ffef07
+length 424953, sha256 a84e4f737edfecf0
 @media print {
   @layer x {
     .f0 {
@@ -45,7 +45,7 @@ length 424944, sha256 5c02c423a8ffef07
     }
   
 …
-f3298 {
+3298 {
     color: red;
   }
   .f3299 {
@@ -65,6 +65,7 @@ f3298 {
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

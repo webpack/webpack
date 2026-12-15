@@ -15,3 +15,9 @@ Stylesheet[34,34]
 ```
 "/* foo--\nmulti-line\n\n\n\r\n\r\n\n\n\r\n\t\n*/"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+"/* foo--\nmulti-line\n\n\n\r\n\r\n\n\n\r\n\t\n*/\n"
+```

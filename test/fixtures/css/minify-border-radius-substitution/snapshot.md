@@ -85,15 +85,20 @@ Stylesheet[0,240]
 ```
 .a {
   border-radius: inherit / inherit;
-}.b {
+}
+.b {
   border-radius: initial / initial;
-}.c {
+}
+.c {
   border-radius: var(--x) var(--x) / 1px 1px;
-}.d {
+}
+.d {
   border-radius: 1px 1px / var(--x) var(--x);
-}.e {
+}
+.e {
   border-radius: var(--x) var(--x) / var(--x) var(--x);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

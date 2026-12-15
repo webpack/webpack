@@ -32,8 +32,9 @@ warning[25,26]:newline-in-string error[33,33]:eof-in-string
 ```
 a::before {
   content: 'foo
- bar'; }';
+ bar "; }";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

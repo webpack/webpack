@@ -21,6 +21,7 @@ Stylesheet[0,36]
 a {
   -moz-background-size: contain;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

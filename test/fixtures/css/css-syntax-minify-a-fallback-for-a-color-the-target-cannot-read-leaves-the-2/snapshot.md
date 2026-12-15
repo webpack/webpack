@@ -33,6 +33,7 @@ a {
   color: oklch(0.7 0.1 20);
   color: oklch(0.7 0.1 20);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

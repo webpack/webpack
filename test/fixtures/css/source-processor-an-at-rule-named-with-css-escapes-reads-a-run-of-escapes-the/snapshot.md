@@ -21,11 +21,12 @@ Stylesheet[0,80]
 ## prints {"mode":"beautify"}: code
 
 ```
-@\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d (x) {
+@\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d  (x) {
   .a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

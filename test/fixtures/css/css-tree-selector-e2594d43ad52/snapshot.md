@@ -25,9 +25,10 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not(.a,.b.c) {
+:not(.a, .b.c) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

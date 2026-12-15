@@ -21,6 +21,7 @@ Stylesheet[0,17]
 :hover {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

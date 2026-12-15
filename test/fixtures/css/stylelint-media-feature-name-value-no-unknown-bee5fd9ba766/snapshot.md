@@ -21,5 +21,13 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (inverted-colors: inverted) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (inverted-colors: inverted) {}
 ```

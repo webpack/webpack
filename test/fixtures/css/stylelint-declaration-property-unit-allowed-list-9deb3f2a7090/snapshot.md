@@ -40,8 +40,10 @@ Stylesheet[0,95]
 
 ```
 a {
-  animation: 3ms cubic-bezier(.17,.67,.83,.67) 1ms infinite alternate none running slidein;
+  animation: 3ms cubic-bezier(0.17, 0.67, 0.83, 0.67) 1ms infinite alternate
+    none running slidein;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

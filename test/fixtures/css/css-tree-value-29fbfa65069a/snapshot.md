@@ -19,8 +19,9 @@ Stylesheet[0,18]
 
 ```
 a {
-  p: ElemenT(#foo);
+  p: element(#foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -16,7 +16,10 @@ Stylesheet[38,44]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}
+/* stylelint-disable block-no-empty */
+a {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

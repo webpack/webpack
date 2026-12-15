@@ -19,5 +19,13 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
+@supports selector(.example) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @supports SELECTOR(.example) {}
 ```

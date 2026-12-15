@@ -1,0 +1,17 @@
+/* first
+ */ /*! second
+ */ .a {}
+/* third
+ * BODY
+ * END */ /* fourth
+ * KEEP BODY */ .b {}
+/* separate
+ */
+/*! on a new line
+ */
+.c {}
+.d {} /* after a rule
+ * BODY */ .e {}
+@media print { /* nested
+ */ /*! adjacent
+ */ .inside {} }

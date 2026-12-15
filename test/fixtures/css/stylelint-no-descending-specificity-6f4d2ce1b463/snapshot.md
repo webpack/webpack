@@ -43,11 +43,19 @@ Stylesheet[0,239]
 ## prints {"mode":"beautify"}: code
 
 ```
-b a, b aa, b aaa {
-  color: red;
-}a, aa, aaa {
+b a,
+b aa,
+b aaa {
   color: red;
 }
+/* stylelint-disable-next-line no-descending-specificity */
+a, /* stylelint-disable-next-line no-descending-specificity */
+aa,
+/* stylelint-disable-next-line no-descending-specificity */
+aaa {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

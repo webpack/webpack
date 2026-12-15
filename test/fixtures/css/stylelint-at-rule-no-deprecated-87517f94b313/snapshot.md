@@ -17,9 +17,10 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-@VIEWPORT {
+@viewport {
   orientation: landscape;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

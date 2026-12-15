@@ -18,8 +18,9 @@ Stylesheet[0,11]
 
 ```
 a {
-  p: 1LVMAX;
+  p: 1lvmax;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

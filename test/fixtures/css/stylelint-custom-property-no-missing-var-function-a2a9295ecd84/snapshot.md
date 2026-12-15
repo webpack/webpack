@@ -32,9 +32,11 @@ Stylesheet[0,60]
 ```
 :root {
   --bar: 0px;
-}a {
+}
+a {
   color: calc(var(--foo) + --bar);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

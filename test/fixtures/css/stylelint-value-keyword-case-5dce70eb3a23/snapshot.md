@@ -25,9 +25,10 @@ Stylesheet[0,49]
 
 ```
 a {
-  color: RED;
-  border: 5px SOLID CURRENTCOLOR;
+  color: red;
+  border: 5px solid CURRENTCOLOR;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

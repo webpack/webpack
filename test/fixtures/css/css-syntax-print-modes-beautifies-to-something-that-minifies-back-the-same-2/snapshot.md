@@ -19,9 +19,11 @@ Stylesheet[6,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-/*!k*/.a {
+/*!k*/
+.a {
   color: #ff0000;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,8 +23,9 @@ Stylesheet[0,26]
 
 ```
 a {
-  p: -WEBKIT-CALC(1% + 2%);
+  p: -webkit-calc(1% + 2%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

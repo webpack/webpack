@@ -29,9 +29,11 @@ Stylesheet[0,34]
 ```
 .foo {
   @scope (.bar) {
-    .baz {}
+    .baz {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

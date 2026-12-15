@@ -24,6 +24,7 @@ a {
   margin-inline-start: 1px;
   margin-inline-end: 2px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

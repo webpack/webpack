@@ -22,8 +22,9 @@ Stylesheet[0,16]
 
 ```
 a {
-  FLEX: 0 0 AUTO;
+  flex: 0 0 auto;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

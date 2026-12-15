@@ -25,6 +25,7 @@ a {
   @extends .class;
   --custom-prop: value;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

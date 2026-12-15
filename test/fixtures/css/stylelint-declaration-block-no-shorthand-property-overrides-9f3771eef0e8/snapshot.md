@@ -29,9 +29,11 @@ Stylesheet[0,72]
 ```
 a {
   transition-property: opacity;
-}a {
+}
+a {
   transition: opacity 1s linear;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

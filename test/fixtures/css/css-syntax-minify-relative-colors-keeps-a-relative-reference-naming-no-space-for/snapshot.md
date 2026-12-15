@@ -23,6 +23,7 @@ Stylesheet[0,24]
 a {
   color: color(from red);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

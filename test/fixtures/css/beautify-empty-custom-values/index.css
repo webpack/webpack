@@ -1,0 +1,12 @@
+a {
+--empty:;
+--one-space: ;
+--two-spaces:  ;
+--important:!important;
+--important-space: !important;
+--important-spaces:   !important;
+--comment:/* note */;
+--comment-spaces:  /* note */  ;
+--comment-important: /* before */ ! /* inside */ important /* after */;
+--payload: "a:b"  var( --x , RED );
+}

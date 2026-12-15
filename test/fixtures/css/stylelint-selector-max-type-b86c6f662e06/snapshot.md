@@ -21,8 +21,10 @@ Stylesheet[0,25]
 
 ```
 @keyframes spin {
-  0% {}
+  0% {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

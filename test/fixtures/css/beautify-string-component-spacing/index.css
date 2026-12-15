@@ -1,0 +1,24 @@
+a {
+content:"("attr(title)")";
+content:counter(section)".";
+quotes:"«""»""‹""›";
+font-family:"A""B";
+background-image:image-set("a.png"1x,"b.png"2x);
+content:"a:b/* text */""c,d";
+content:"a"var( --raw , "B"  "C" );
+--raw:"A""B";
+custom:unknown("A""B");
+}
+@font-face { src:url("a.woff2")format("woff2"); font-family:"A"; }
+@supports (quotes:"a""b") {}
+@namespace svg"urn:svg";
+a { font-variation-settings:"wght"400; transform:translateX(1px)scale(2); }
+.module { composes:foo from"x.css"; }
+@charset"UTF-8";
+.module { compose-with:foo from"x.css"; }
+@namespace svg url("urn:svg");
+@namespace svg url();
+.grid {
+  grid-template-areas:"header header""main aside"
+    "footer footer";
+}

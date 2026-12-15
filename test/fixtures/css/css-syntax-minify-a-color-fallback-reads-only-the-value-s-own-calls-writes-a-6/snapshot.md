@@ -27,8 +27,9 @@ Stylesheet[0,50]
 
 ```
 .a {
-  background: url("oklch(1 0 0)") oklch(.5 .1 20);
+  background: url("oklch(1 0 0)") oklch(0.5 0.1 20);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

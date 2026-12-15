@@ -26,24 +26,23 @@ Stylesheet[0,70733]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 126842, sha256 1033145419d03ab1
+length 130852, sha256 fc36b2cff719536a
 @layer x {
   @media print {
-    .c0>d0 {
+    .c0 > d0 {
       color: red;
       margin: 1px;
     }
-    .c1>d1 {
+    .c1 > d1 {
       color: red;
       margin: 2px;
     }
-    .c2>d2 {
+    .c2 > d2 {
       color: red;
       margin: 3px;
-    }
     
 …
-1999>d1999 {
+ {
       color: red;
       margin: 2000px;
     }
@@ -52,7 +51,8 @@ length 126842, sha256 1033145419d03ab1
         a {
           b: c;
         }
-        @layer l {}
+        @layer l {
+        }
         a {
           b: c;
         }
@@ -60,6 +60,7 @@ length 126842, sha256 1033145419d03ab1
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

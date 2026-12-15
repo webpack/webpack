@@ -29,5 +29,13 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (resolution: 2x) and (min-width: 200x) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (resolution: 2x) and (min-width: 200x) {}
 ```

@@ -21,6 +21,7 @@ Stylesheet[0,32]
 a {
   text-transform: uppercase;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

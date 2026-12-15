@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Function not\",[\"Ident display\"]",
+    "why": "Beautify supports recovery separates not(display:grid) into the condition keyword not and a parenthesized block."
+  }
+]

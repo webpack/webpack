@@ -24,9 +24,10 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
-:BEFORE:AFTER:FIRST-LETTER:FIRST-LINE {
+:before:after:first-letter:first-line {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

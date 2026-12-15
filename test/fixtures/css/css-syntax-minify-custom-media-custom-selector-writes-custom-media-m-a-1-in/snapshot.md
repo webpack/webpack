@@ -30,11 +30,13 @@ Stylesheet[0,51]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m (a:1),;@media (--m) {
+@custom-media --m (a:1),;
+@media (--m) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

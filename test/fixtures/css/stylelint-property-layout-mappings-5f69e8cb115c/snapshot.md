@@ -21,6 +21,7 @@ Stylesheet[0,39]
 a {
   transition-property: margin-left;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

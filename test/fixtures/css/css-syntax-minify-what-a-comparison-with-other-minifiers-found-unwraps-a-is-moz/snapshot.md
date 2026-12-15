@@ -25,6 +25,7 @@ Stylesheet[0,21]
 .a:is(:-moz-foo) {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -47,11 +47,13 @@ Stylesheet[0,114]
   30% {
     top: 50px;
   }
-  68%, 100% {
+  68%,
+  100% {
     top: 100px;
     left: 100%;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,5 +19,18 @@ error[16,16]:eof-in-comment
 ## prints {"mode":"beautify"}: code
 
 ```
+/*! bad comment */
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+/*! bad comment 
+```
+
+## prints {"mode":"copy"}: code
+
+```
 /*! bad comment 
 ```

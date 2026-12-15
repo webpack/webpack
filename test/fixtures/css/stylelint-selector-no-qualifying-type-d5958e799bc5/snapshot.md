@@ -30,9 +30,11 @@ Stylesheet[0,33]
 ```
 div {
   & > a {
-    &[attribute] {}
+    &[attribute] {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

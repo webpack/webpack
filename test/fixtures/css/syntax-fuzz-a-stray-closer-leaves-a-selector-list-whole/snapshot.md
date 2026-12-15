@@ -45,17 +45,22 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-p,b] {
+p,
+b] {
   x& {
     c: d;
   }
-}p,b] {
+}
+p,
+b] {
   x & {
     c: d;
   }
-}x :is(b],p) {
+}
+x :is(b], p) {
   c: d;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

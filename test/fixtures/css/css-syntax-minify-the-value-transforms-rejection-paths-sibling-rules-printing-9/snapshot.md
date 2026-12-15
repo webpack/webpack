@@ -40,15 +40,20 @@ Stylesheet[0,35]
 ```
 .a {
   x: 1;
-}.b {
+}
+.b {
   x: 9;
-}.c {
+}
+.c {
   x: 9;
-}.c {
-  x: 1;
-}.b {
+}
+.c {
   x: 1;
 }
+.b {
+  x: 1;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,10 +22,19 @@ Stylesheet[0,22]
 .foo {
   colr: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 .foo{colr:blue}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+  colr: blue;
+}
 ```

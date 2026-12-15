@@ -18,7 +18,9 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-::search-text {}
+::search-text {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

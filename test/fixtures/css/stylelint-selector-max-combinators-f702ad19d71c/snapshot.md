@@ -26,9 +26,12 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-foo, bar {
-  & > quux {}
+foo,
+bar {
+  & > quux {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

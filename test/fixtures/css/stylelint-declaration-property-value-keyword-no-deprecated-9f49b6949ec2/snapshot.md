@@ -29,6 +29,7 @@ Stylesheet[0,45]
 a {
   text-decoration: foo blink bar qux baz;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

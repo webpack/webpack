@@ -22,11 +22,18 @@ Stylesheet[0,42]
 ## prints {"mode":"beautify"}: code
 
 ```
-@cUsToM-mEdIa --foo-foofoo (min-width: 0);
+@custom-media --foo-foofoo (min-width: 0);
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @custom-media --foo-foofoo (width>=0);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@cUsToM-mEdIa --foo-foofoo (min-width: 0);
 ```

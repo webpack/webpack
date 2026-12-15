@@ -17,12 +17,6 @@ Stylesheet[24,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-.glyphicon {}
-```
-
-## prints {"mode":"copy"}: code
-
-```
 /* Catchall baseclass */
 .glyphicon {
 }

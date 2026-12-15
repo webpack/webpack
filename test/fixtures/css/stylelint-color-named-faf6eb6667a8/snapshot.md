@@ -22,6 +22,7 @@ Stylesheet[0,36]
 a {
   color: var(--some-color-blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

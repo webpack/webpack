@@ -24,5 +24,18 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
+@import url(test) layer(name) supports(foo: 1);
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import url(test) layer(name) supports(foo:1);
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @import url(test) layer(name) supports(foo:1);
 ```

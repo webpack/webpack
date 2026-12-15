@@ -21,9 +21,10 @@ Stylesheet[0,50]
 
 ```
 p {
-  width: -MOZ-fit-content;
+  width: -moz-fit-content;
   width: fit-content;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -35,16 +35,17 @@ Stylesheet[0,65]
 
 ```
 @layer x {
-  @supports (x:y) {
+  @supports (x: y) {
     .s {
       color: blue;
     }
   }
   .s {
     color: red;
-    opacity: .8;
+    opacity: 0.8;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

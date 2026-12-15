@@ -21,8 +21,9 @@ Stylesheet[0,18]
 
 ```
 a {
-  x: max(1s,500ms);
+  x: max(1s, 500ms);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

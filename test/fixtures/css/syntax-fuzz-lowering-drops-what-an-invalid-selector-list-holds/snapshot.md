@@ -48,26 +48,32 @@ Stylesheet[0,103]
 
 ```
  {
+  /**/
   a {
     overscroll-behavior-block: none;
   }
-}[a="\""], {
+}
+[a='"'], {
    {
     border-style: solid ridge;
   }
-}x {
+}
+x {
    {
     b: c;
   }
-}x {
+}
+x {
   y, {
     b: c;
   }
-}x {
+}
+x {
   a {
     b: c;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

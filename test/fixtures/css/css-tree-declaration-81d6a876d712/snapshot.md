@@ -20,6 +20,7 @@ Stylesheet[0,17]
 a {
   property: value;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

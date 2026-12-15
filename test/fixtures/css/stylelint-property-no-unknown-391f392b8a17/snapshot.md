@@ -22,6 +22,7 @@ Stylesheet[0,39]
 .foo {
   -moz-overflow-scrolling: auto;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

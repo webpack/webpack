@@ -25,6 +25,7 @@ Stylesheet[0,35]
   bar: 0;
   baz: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,7 +27,9 @@ Stylesheet[0,67]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url("a.css") layer(base);@import url("a.css") layer(base);
+@import url("a.css") layer(base);
+@import url("a.css") layer(base);
+
 ```
 
 ## prints {"mode":"minify"}: code

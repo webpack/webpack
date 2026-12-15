@@ -29,11 +29,18 @@ Stylesheet[0,58]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url(a.css) SCREEN AND (MIN-WIDTH: 400.0PX), print;
+@import url(a.css) screen and (min-width: 400px), print;
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(a.css) screen and (width>=400px),print;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(a.css) SCREEN AND (MIN-WIDTH: 400.0PX), print;
 ```

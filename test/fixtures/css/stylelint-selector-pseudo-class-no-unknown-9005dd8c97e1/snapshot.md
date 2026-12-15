@@ -25,7 +25,9 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-div :nth-child(2 of .widget) {}
+div :nth-child(2 of .widget) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -29,9 +29,11 @@ error[57,57]:eof-in-string
 ```
 a {
   b: c;
-}a {
+}
+a {
   b: "x\a{b:c}a{color:hsl(from red calc(1turn) s l)}";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

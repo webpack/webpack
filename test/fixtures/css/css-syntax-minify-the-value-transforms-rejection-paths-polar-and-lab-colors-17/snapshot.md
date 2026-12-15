@@ -27,8 +27,9 @@ Stylesheet[0,25]
 
 ```
 a {
-  x: hsl(0 100% 50% / .8);
+  x: hsl(0 100% 50% / 0.8);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

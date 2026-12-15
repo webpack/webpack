@@ -22,5 +22,13 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
+::part(foo)::before {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 ::part(foo)::before {}
 ```

@@ -21,9 +21,12 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-[ng:cloak] {} {
+[ng:cloak] {
+}
+ {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

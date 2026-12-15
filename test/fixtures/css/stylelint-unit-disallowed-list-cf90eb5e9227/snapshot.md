@@ -19,8 +19,9 @@ Stylesheet[0,23]
 
 ```
 a {
-  font-size: .5rem;
+  font-size: 0.5rem;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

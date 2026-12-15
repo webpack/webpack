@@ -20,6 +20,7 @@ Stylesheet[0,15]
 a {
   col\6f r: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

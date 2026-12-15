@@ -36,9 +36,12 @@ Stylesheet[0,73]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-selector :--b :--a .x;@custom-selector :--a h1,h2;:--b {
+@custom-selector :--b :--a .x;
+@custom-selector :--a h1, h2;
+:--b {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

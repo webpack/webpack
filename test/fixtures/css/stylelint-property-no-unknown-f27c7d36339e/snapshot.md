@@ -22,6 +22,7 @@ Stylesheet[0,36]
 .foo {
   -webkit-align-self: center;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

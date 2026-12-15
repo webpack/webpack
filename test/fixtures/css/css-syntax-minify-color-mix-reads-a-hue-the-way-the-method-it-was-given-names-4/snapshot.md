@@ -31,8 +31,9 @@ Stylesheet[0,61]
 
 ```
 a {
-  color: color-mix(in hsl increasing hue,#4d8080 30%,#804d4d);
+  color: color-mix(in hsl increasing hue, #4d8080 30%, #804d4d);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

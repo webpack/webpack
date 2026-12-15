@@ -32,14 +32,15 @@ Stylesheet[0,163]
 
 ```
 .foo {
-  color: #AAA;
+  color: #aaa;
   -o-color: #fabcd3;
   -webkit-color: #873;
   -moz-color: #6bcdef;
-  -ms-color: #AAbbCC;
-  color: #F09F;
-  color: #FF0099FF;
+  -ms-color: #aabbcc;
+  color: #f09f;
+  color: #ff0099ff;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -36,6 +36,7 @@ a {
     a: b;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

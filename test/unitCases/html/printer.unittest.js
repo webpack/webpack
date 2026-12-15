@@ -606,6 +606,46 @@ describe("SourceProcessor — removeRedundantAttributes and script charset", () 
 describe("SourceProcessor — renderEmbeddedSource", () => {
 	const { SourceProcessor } = require("../../../lib/html/syntax");
 
+	it("escapes beautified CSS string quotes in style attributes", () => {
+		const {
+			SourceProcessor: CssSourceProcessor
+		} = require("../../../lib/css/syntax");
+		const css = new CssSourceProcessor();
+		/** @type {string | undefined} */
+		let rendered;
+		const { code } = new SourceProcessor().process(
+			fixture(
+				"html",
+				"source-processor-inline-css-honors-the-target-s-abilities-writes-a-list-the-same"
+			),
+			{
+				mode: "minify",
+				transforms: { normalizeAttributeQuotes: false },
+				renderEmbeddedSource: (source, info) => {
+					if (info.type !== "css") return source;
+					rendered = css.process(source, {
+						mode: "beautify",
+						as: "block-contents"
+					}).code;
+					return rendered;
+				}
+			}
+		);
+		expect(rendered).toBeDefined();
+		expect(code).toContain("&quot;'&quot;");
+		/** @type {string | undefined} */
+		let readBack;
+		new SourceProcessor()
+			.use({
+				[NodeType.Element]: (path) => {
+					const style = path.fieldNamed(Field.attributes, "style");
+					if (style !== 0) readBack = path.value(style);
+				}
+			})
+			.process(code, {});
+		expect(readBack).toBe(rendered);
+	});
+
 	/**
 	 * @param {string} html input markup
 	 * @param {import("../../../lib/html/syntax-printer").EmbeddedSourceRenderer=} renderEmbeddedSource the renderer

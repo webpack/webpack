@@ -16,7 +16,10 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}
+a {
+  /* color: pink; */
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -30,9 +30,10 @@ Stylesheet[0,97]
 
 ```
 a {
-  background-image: linear-gradient(red,blue);
-  background-image: linear-gradient(to right,red,blue);
+  background-image: linear-gradient(red, blue);
+  background-image: linear-gradient(to right, red, blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

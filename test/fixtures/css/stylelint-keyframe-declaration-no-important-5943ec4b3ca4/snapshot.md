@@ -22,11 +22,12 @@ Stylesheet[0,65]
 ## prints {"mode":"beautify"}: code
 
 ```
-@-WEBKIT-KEYFRAMES important {
+@-webkit-keyframes important {
   from {
     margin: 1px !important;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

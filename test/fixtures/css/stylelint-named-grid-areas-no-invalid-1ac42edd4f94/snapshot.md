@@ -27,6 +27,7 @@ Stylesheet[0,37]
 a {
   grid: "" 200px "b" min-content;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

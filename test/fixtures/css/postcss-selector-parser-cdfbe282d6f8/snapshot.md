@@ -26,9 +26,12 @@ Stylesheet[0,35]
 ## prints {"mode":"beautify"}: code
 
 ```
-#one, h1:after, .two {
+#one,
+h1:after,
+.two {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -39,6 +39,7 @@ Stylesheet[0,31]
 .a .b > .c + .d ~ .e {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

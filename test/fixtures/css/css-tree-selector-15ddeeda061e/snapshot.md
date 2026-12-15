@@ -30,9 +30,10 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
-:unknown(1 + 2 + 3) {
+:unknown( 1 + 2 /* comment */ + 3 ) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

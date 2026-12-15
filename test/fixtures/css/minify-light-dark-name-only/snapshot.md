@@ -34,13 +34,19 @@ Stylesheet[131,310]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* The class name holds the same text the function does, and a name is not a
+   call, so the lowering has nothing to write here. */
 .scheme-light-dark {
   color-scheme: light dark;
-}.b {
+}
+/* A function whose name ends in the same text is not that function either. */
+.b {
   width: my-light-dark(1px);
-}.a {
+}
+.a {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

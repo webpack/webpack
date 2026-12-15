@@ -28,6 +28,7 @@ error[19,19]:eof-in-comment
 a {
   --x: calc(1px /*!)*/);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

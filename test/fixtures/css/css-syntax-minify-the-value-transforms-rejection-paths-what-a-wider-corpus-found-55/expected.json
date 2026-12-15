@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Comma ,\"],\" \",[\"Function var\",[\"Ident --o",
+    "why": "Beautify shared function formatting inserts a space after the comma before var(); the conservative substitution digest retains that gap."
+  }
+]

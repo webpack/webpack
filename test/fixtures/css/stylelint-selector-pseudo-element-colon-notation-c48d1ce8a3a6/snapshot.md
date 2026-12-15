@@ -23,6 +23,7 @@ Stylesheet[0,31]
 a:first-letter {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

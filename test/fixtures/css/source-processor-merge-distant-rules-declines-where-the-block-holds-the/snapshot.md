@@ -30,11 +30,14 @@ Stylesheet[0,33]
 ```
 .a {
   inset: 0;
-}.b {
+}
+.b {
   top: 1px;
-}.c {
+}
+.c {
   inset: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

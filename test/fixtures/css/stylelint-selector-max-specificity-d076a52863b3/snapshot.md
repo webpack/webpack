@@ -23,9 +23,12 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-#foo, .bar {
-  a {}
+#foo,
+.bar {
+  a {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

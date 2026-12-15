@@ -27,17 +27,18 @@ Stylesheet[0,252]
 
 ```
 h1 {
-  --OFF: ;
-  --OFF: ;
-  --OFF: ;
-  --OFF: ;
-  --OFF: ;
-  --OFF: ;
-  --OFF: ;
-  --OFF: ;
-  --OFF: ;
-  --OFF: ;
+  --OFF: /* OFF */;
+  --OFF: /* OFF */;
+  --OFF: /* OFF */;
+  --OFF: /* OFF */;
+  --OFF: /* OFF */;
+  --OFF: /* OFF */;
+  --OFF: /* OFF */;
+  --OFF: /* OFF */;
+  --OFF: /* OFF */;
+  --OFF: /* OFF */;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

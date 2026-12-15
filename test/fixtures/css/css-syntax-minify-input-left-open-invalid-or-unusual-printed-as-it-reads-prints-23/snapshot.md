@@ -96,21 +96,8 @@ Stylesheet[0,270]
   .b::placeholder {
     color: blue;
   }
-}@media print {
-  .a::placeholder {
-    color: blue;
-  }
-  .b::placeholder {
-    color: blue;
-  }
-}@media print {
-  .a::placeholder {
-    color: red;
-  }
-  .b::placeholder {
-    color: blue;
-  }
-}@media print {
+}
+@media print {
   .a::placeholder {
     color: blue;
   }
@@ -118,6 +105,23 @@ Stylesheet[0,270]
     color: blue;
   }
 }
+@media print {
+  .a::placeholder {
+    color: red;
+  }
+  .b::placeholder {
+    color: blue;
+  }
+}
+@media print {
+  .a::placeholder {
+    color: blue;
+  }
+  .b::placeholder {
+    color: blue;
+  }
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

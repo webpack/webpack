@@ -26,9 +26,13 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

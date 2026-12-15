@@ -26,6 +26,7 @@ error[7,7]:eof-in-string
 a {
   b: "x";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

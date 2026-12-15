@@ -27,9 +27,11 @@ warning[7,8]:unexpected-right-curly-bracket
 ```
 a {
   foo\ ;
-}b {
+}
+b {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,9 +23,12 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-*,:after,:before {
+*,
+:after,
+:before {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

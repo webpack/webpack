@@ -24,6 +24,7 @@ Stylesheet[0,25]
   color: red;
   color: --f();
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

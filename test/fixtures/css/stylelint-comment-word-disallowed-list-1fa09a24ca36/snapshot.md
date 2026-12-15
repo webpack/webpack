@@ -16,3 +16,11 @@ Stylesheet[20,20]
 /*
  TODO: comment */
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/*
+ TODO: comment */
+
+```

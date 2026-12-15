@@ -21,9 +21,10 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-h1~h2>h3 {
+h1 ~ h2 > h3 {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,6 +21,7 @@ Stylesheet[0,33]
 a {
   background-image: url(red);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

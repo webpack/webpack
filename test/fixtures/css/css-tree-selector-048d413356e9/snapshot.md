@@ -23,9 +23,10 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-:NoT(.a,.b) {
+:not(.a, .b) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

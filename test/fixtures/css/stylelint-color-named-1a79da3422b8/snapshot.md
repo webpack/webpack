@@ -15,3 +15,10 @@ Stylesheet[20,20]
 ```
 /** color: black; */
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/** color: black; */
+
+```

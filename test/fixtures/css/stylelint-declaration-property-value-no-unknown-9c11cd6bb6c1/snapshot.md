@@ -27,9 +27,11 @@ Stylesheet[0,60]
 ```
 @property --foo {
   syntax: "auto";
-}a {
+}
+a {
   color: var(--foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

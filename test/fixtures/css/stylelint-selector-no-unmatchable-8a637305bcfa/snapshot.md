@@ -18,7 +18,9 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-label:enabled {}
+label/* foo */:enabled {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

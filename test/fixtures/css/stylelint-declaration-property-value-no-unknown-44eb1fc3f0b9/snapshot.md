@@ -28,6 +28,7 @@ a {
   --foo: red;
   top: var(--foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

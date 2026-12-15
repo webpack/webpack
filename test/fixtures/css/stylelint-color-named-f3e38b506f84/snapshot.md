@@ -23,8 +23,9 @@ Stylesheet[0,39]
 
 ```
 a {
-  background: #cccccc,white,#12345a;
+  background: #cccccc, white, #12345a;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

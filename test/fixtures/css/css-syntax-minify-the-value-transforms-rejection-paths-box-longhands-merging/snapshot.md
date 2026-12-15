@@ -25,6 +25,7 @@ a {
   -webkit-animation: x 1s;
   -webkit-animation-iteration-count: infinite;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

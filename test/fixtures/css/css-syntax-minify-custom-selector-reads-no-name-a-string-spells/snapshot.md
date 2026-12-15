@@ -38,9 +38,12 @@ Stylesheet[0,110]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-selector :--bar h1;@custom-selector :--foo [data-x=":--bar x"],[data-y='a\' :--bar'];:--foo {
+@custom-selector :--bar h1;
+@custom-selector :--foo [data-x=":--bar x"], [data-y="a' :--bar"];
+:--foo {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

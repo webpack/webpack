@@ -59,19 +59,29 @@ warning[187,188]:newline-in-string warning[191,192]:newline-in-string warning[23
 ## prints {"mode":"beautify"}: code
 
 ```
+/* A newline ends a string as a bad-string token, so each declaration below is
+   invalid and an engine drops it. Collapsing that newline would revive it. */
+
 .t1::before {
   content: "tes
  t";
  color: red;
-}.t2::after {
+}
+
+.t2::after {
   content: "x\"
 ;
-}.t3 {
+}
+
+.t3 {
   background: url("
 );
-}.ok {
+}
+
+.ok {
   color: green;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

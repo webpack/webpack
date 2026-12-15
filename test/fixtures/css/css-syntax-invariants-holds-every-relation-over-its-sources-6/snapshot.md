@@ -23,9 +23,11 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-input::placeholder,:fullscreen {
+input::placeholder,
+:fullscreen {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -37,13 +37,19 @@ Stylesheet[0,107]
 ```
 a {
   color: red;
-}b:hover {
-  color: red;
-}c {
-  color: red;
-}b {
+}
+/* a comment */
+b:hover {
   color: red;
 }
+c {
+  color: red;
+}
+/* b comment */
+b {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,9 +20,10 @@ Stylesheet[0,10]
 ## prints {"mode":"beautify"}: code
 
 ```
-[| a] {
+[|a] {
   c: d;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

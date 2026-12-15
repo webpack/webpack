@@ -22,7 +22,12 @@ Stylesheet[0,36]
 ## prints {"mode":"beautify"}: code
 
 ```
---- --- .something {}
+---
+---
+/* comment */
+.something {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -139,35 +139,50 @@ Stylesheet[0,508]
   [--self] {
     background: greenyellow;
   }
-}@supports ({"example": 1}) {
-  * {
-    background: red;
-  }
-}@supports (("example": 1)) {
-  * {
-    background: red;
-  }
-}@supports (func("example": 1)) {
-  * {
-    background: red;
-  }
-}@supports (--var) {
-  * {
-    background: red;
-  }
-}@supports ([]) {
-  * {
-    background: red;
-  }
-}@supports ([color: red]) {
-  * {
-    background: red;
-  }
-}@supports ([[[[[{ --func(color: { red }) }]]]]]) {
+}
+
+@supports ({"example": 1}) {
   * {
     background: red;
   }
 }
+
+@supports (("example": 1)) {
+  * {
+    background: red;
+  }
+}
+
+@supports (func("example": 1)) {
+  * {
+    background: red;
+  }
+}
+
+@supports (--var) {
+  * {
+    background: red;
+  }
+}
+
+@supports ([]) {
+  * {
+    background: red;
+  }
+}
+
+@supports ([color: red]) {
+  * {
+    background: red;
+  }
+}
+
+@supports ([[[[[{ --func(color: { red }) }]]]]]) {
+  * {
+    background: red;
+  }
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

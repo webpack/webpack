@@ -59,7 +59,8 @@ Stylesheet[0,150]
 
 ```
 .p {
-  .a::-moz-placeholder,.b::-moz-placeholder {
+  .a::-moz-placeholder,
+  .b::-moz-placeholder {
     opacity: 1;
   }
   ::-moz-placeholder {
@@ -75,6 +76,7 @@ Stylesheet[0,150]
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

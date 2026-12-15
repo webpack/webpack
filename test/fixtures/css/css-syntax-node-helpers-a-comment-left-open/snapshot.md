@@ -22,3 +22,11 @@ error[5,5]:eof-in-comment
 /* d
 
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* d
+*/
+
+```

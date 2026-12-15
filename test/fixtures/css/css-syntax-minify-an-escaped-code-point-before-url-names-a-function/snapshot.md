@@ -31,9 +31,11 @@ Stylesheet[0,72]
 ```
 .tip {
   margin: a\"url(x ")" ";color:red}body{display:none;x:");
-}.tip {
+}
+.tip {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,3 +21,10 @@ error[6,6]:eof-in-comment error[6,6]:eof-in-qualified-rule
 ```
 a /* x
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* x*/
+
+```

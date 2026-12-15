@@ -26,6 +26,7 @@ Stylesheet[0,29]
 a:dir(rtl)::before {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

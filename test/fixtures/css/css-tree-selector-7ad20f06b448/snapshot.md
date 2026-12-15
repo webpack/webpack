@@ -24,6 +24,7 @@ Stylesheet[0,22]
 :where(.a,) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -48,18 +48,22 @@ Stylesheet[0,87]
   .a {
     color: red;
   }
-}@media x {
+}
+@media x {
   @media y {
     top: 0;
     left: 0;
   }
-}.b {
+}
+.b {
   top: 0;
-}@media x {
+}
+@media x {
   .a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

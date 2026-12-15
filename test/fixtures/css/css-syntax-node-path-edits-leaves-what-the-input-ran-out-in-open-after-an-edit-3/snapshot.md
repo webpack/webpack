@@ -24,6 +24,7 @@ a {
   x: blue;
   --y: f(blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

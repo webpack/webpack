@@ -36,8 +36,10 @@ a {
   --foo: red;
   --bar: blue;
   --baz: green;
+
   color: var(--foo, var(--bar, --baz));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

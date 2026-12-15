@@ -17,9 +17,10 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-\39  {
+\39   {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

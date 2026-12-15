@@ -20,8 +20,9 @@ Stylesheet[0,45]
 
 ```
 a {
-  background: url('http://@{host}/path');
+  background: url("http://@{host}/path");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

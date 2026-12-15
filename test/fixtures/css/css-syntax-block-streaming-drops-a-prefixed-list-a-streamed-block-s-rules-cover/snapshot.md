@@ -25,28 +25,28 @@ Stylesheet[0,74193]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110237, sha256 7504abd8b589de30
+length 113841, sha256 53dd859d3ca10221
 @media screen {
-  .c0>d0:hover {
+  .c0 > d0:hover {
     color: red;
     margin: 1px;
   }
-  .c1>d1:hover {
+  .c1 > d1:hover {
     color: red;
     margin: 2px;
   }
-  .c2>d2:hover {
+  .c2 > d2:hover {
     color: red;
     margin: 3px;
   }
-  .c3>d3:hover {
-    c
+  .c3 > d3:hover
 …
-799:hover {
+hover {
     color: red;
     margin: 1800px;
   }
-  .a::-moz-placeholder,.b::-moz-placeholder {
+  .a::-moz-placeholder,
+  .b::-moz-placeholder {
     opacity: 1;
   }
   .a::placeholder {
@@ -56,6 +56,7 @@ length 110237, sha256 7504abd8b589de30
     color: #00f;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

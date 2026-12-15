@@ -19,4 +19,17 @@ Stylesheet[0,29]
 
 ```
 @import url(test) supports();
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import url(test) supports();
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(test) supports();
 ```

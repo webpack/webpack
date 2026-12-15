@@ -24,6 +24,7 @@ Stylesheet[0,28]
 a {
   background: none 50%/cover;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

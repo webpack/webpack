@@ -30,6 +30,7 @@ Stylesheet[0,35]
 a {
   color: oklch(from red l c 10);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

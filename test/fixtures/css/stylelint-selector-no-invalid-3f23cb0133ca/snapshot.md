@@ -20,5 +20,13 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
+:host-context(::before) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :host-context(::before) {}
 ```

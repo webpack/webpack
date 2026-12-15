@@ -26,12 +26,89 @@ Stylesheet[0,180011]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 180017, sha256 8b101ecb8d312d96
-.a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a
+length 300016, sha256 9cd799a219cd55a2
+.a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  
 …
-.a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a {
+a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a
+  .a {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

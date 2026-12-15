@@ -19,9 +19,11 @@ Stylesheet[11,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-/*! keep */.b {
+/*! keep */
+.b {
   --x: {foo};
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

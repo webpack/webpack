@@ -1,0 +1,22 @@
+.field /* one */
+/* two */
+/* three */ {}
+.element /* before */  > /* after */ .child {}
+.element
+/* before */
++
+/* after */
+.child {}
+.element
+/* before */
+~
+/* after */
+.child {}
+.first,
+/* KEEP */
+.second:HOVER {}
+.a/* compound */.b, .a:/* KEEP PSEUDO */HOVER, .a[title="a > b"] {}
+@custom-selector :--comment .first /* one */
+/* two */
+.second;
+.a[foo/* NS */|att=/* VALUE */val] {}

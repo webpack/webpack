@@ -25,6 +25,7 @@ a {
   column-rule: 1px solid;
   column-rule-color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

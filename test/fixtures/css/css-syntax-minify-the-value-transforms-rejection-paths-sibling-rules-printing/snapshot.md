@@ -29,9 +29,11 @@ Stylesheet[0,41]
 ```
 :local(.x) {
   color: red;
-}:local(.x) {
+}
+:local(.x) {
   margin: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

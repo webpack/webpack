@@ -23,6 +23,7 @@ Stylesheet[0,27]
 a:other {
   display: block;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

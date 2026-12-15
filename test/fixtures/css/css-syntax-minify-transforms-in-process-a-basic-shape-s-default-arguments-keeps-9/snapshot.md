@@ -28,6 +28,7 @@ Stylesheet[0,34]
 a {
   clip-path: inset(var(--a) 0 0 0);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

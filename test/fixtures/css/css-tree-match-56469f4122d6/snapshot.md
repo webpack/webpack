@@ -25,6 +25,7 @@ Stylesheet[0,22]
 a {
   p: '(' attr(foo) ')';
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

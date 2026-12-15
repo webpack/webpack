@@ -24,9 +24,10 @@ Stylesheet[0,40]
 
 ```
 a {
-  font: bold LARGE serif;
+  font: bold large serif;
   line-height: 1.5;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

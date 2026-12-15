@@ -37,8 +37,15 @@ Stylesheet[0,208]
 
 ```
 a {
-  & .foo, & .foo, & .foo {}
+  /* stylelint-disable-next-line selector-class-pattern */
+  & .foo, /* stylelint-disable-next-line selector-class-pattern */
+  & .foo,
+  /* stylelint-disable-next-line selector-class-pattern */
+    &
+    .foo {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

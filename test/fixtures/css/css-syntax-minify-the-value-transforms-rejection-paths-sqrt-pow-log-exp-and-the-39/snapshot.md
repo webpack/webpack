@@ -24,8 +24,9 @@ Stylesheet[0,25]
 
 ```
 a {
-  x: min(sqrt(4)*1px,3px);
+  x: min(sqrt(4) * 1px, 3px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

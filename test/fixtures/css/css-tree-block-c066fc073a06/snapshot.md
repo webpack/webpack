@@ -26,6 +26,7 @@ a {
   @foo a b;
   test: 123;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,9 +19,14 @@ Stylesheet[22,56]
 ## prints {"mode":"beautify"}: code
 
 ```
+/**
+ * hello world
+ */
+
 .class {
   display: none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

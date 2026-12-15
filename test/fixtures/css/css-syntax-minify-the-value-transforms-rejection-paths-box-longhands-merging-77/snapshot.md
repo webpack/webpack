@@ -22,6 +22,7 @@ Stylesheet[0,38]
 input:-ms-input-placeholder {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

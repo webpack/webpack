@@ -27,9 +27,12 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-a, a::before {
-  &:hover {}
+a,
+a::before {
+  &:hover {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

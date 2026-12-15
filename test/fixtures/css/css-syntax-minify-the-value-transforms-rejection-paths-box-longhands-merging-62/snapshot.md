@@ -29,9 +29,13 @@ Stylesheet[0,53]
 
 ```
 a {
-  transition: a.2s,b.3s,c.4s;
-  transition-delay: .1s,.2s;
+  transition:
+    a 0.2s,
+    b 0.3s,
+    c 0.4s;
+  transition-delay: 0.1s, 0.2s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,6 +27,7 @@ Stylesheet[0,84]
   grid-template-columns: y;
   grid-template-areas: none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

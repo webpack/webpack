@@ -23,6 +23,7 @@ Stylesheet[0,30]
 a {
   -moz-transition: all 3s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

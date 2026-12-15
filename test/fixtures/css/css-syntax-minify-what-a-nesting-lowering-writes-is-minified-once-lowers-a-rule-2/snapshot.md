@@ -24,9 +24,11 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-.v,.v .w {
+.v,
+.v .w {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

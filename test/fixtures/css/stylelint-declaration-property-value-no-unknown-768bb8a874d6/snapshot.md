@@ -21,6 +21,7 @@ Stylesheet[0,19]
 a {
   top: 10--foo;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

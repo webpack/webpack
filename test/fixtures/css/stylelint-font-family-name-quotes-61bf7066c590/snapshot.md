@@ -23,8 +23,9 @@ Stylesheet[0,46]
 
 ```
 a {
-  font-family: "Arial" , "serif";
+  font-family: "Arial" /* foo */, "serif";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

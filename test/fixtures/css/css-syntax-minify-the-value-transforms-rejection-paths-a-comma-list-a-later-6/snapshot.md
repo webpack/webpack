@@ -32,9 +32,14 @@ Stylesheet[0,74]
 
 ```
 a {
-  transition: opacity 1s,width 1s;
-  transition: opacity 1s,-webkit-opacity 1s;
+  transition:
+    opacity 1s,
+    width 1s;
+  transition:
+    opacity 1s,
+    -webkit-opacity 1s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

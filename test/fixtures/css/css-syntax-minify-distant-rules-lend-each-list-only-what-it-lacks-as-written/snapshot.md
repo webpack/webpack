@@ -88,31 +88,42 @@ Stylesheet[0,211]
   margin: 0;
   padding: 0;
   color: red;
-}.x {
+}
+.x {
   top: 1px;
-}.b {
-  margin: 0;
-  padding: 0;
-  color: red;
-}.y {
-  top: 2px;
-}.c {
-  margin: 0;
-  padding: 0;
-  color: red;
-}.z {
-  top: 3px;
-}.a,.c {
-  margin: 0;
-  padding: 0;
-  color: red;
-}.w {
-  top: 4px;
-}.b,.c {
+}
+.b {
   margin: 0;
   padding: 0;
   color: red;
 }
+.y {
+  top: 2px;
+}
+.c {
+  margin: 0;
+  padding: 0;
+  color: red;
+}
+.z {
+  top: 3px;
+}
+.a,
+.c {
+  margin: 0;
+  padding: 0;
+  color: red;
+}
+.w {
+  top: 4px;
+}
+.b,
+.c {
+  margin: 0;
+  padding: 0;
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -39,11 +39,12 @@ Stylesheet[0,68]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display: grid) or ( not ( display: flex ) ) {
+@supports (display: grid) or (not (display: flex)) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

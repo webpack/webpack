@@ -30,11 +30,12 @@ Stylesheet[0,58]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (transform:translate( 1px , 2px )) {
+@supports (transform: translate( 1px , 2px )) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,9 +20,11 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-@char\73 et "x";a {
+@char\73 et "x";
+a {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

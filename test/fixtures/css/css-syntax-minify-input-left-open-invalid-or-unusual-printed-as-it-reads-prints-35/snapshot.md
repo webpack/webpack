@@ -20,7 +20,8 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-@SUPPORTS ((DISPLAY:GRI));
+@supports ((display: gri));
+
 ```
 
 ## prints {"mode":"minify"}: code

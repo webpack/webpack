@@ -42,15 +42,27 @@ Stylesheet[24,267]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* a { color: black } */
+/**/
+/* */
 div {
+  /* inside */
   color: black;
-  border-radius: 3px / 7px;
-}a {
-  color: black;
-}.in/**/side {
-  color: var (--broken);
-  font-family: sans-serif,serif;
+  /* between */
+  border-radius: 3px / 7px /* end */;
 }
+/* b */
+
+a {
+  color: black;
+  /* c */
+}
+
+.in/**/side {
+  color: var/**/(--broken);
+  font-family: sans-serif, /**/ serif;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,9 +24,13 @@ Stylesheet[0,59]
 ## prints {"mode":"beautify"}: code
 
 ```
---- --- .class {
+---
+---
+/** @prettier */
+.class {
   display: none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,6 +23,7 @@ Stylesheet[0,19]
 a::hover {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

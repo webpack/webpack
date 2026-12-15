@@ -22,6 +22,7 @@ Stylesheet[0,37]
 a {
   content: counter(counter-name);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

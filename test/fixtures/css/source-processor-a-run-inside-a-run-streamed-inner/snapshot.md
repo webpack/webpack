@@ -24,7 +24,7 @@ arations[11999]: Declaration[143993,144003] name="gap" name[143993,143996] value
 ## prints {"mode":"beautify"}: code
 
 ```
-length 144006, sha256 6d7f1ca54d25d96b
+length 144007, sha256 fc5d006427aa1d43
 ul {
   gap: 1px;
   gap: 1px;
@@ -44,7 +44,7 @@ ul {
   gap: 1px;
   g
 …
-: 1px;
+ 1px;
   gap: 1px;
   gap: 1px;
   gap: 1px;
@@ -62,6 +62,7 @@ ul {
   gap: 1px;
   gap: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

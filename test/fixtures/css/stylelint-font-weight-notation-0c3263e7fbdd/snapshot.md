@@ -20,8 +20,9 @@ Stylesheet[0,43]
 
 ```
 @font-face {
-  font-weight: 400 700;
+  font-weight: 400 /*700*/700;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

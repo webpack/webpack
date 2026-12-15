@@ -30,8 +30,11 @@ Stylesheet[0,47]
 
 ```
 a {
-  font: italic 1000 16px/30px Arial, serif;
+  font:
+    italic 1000 16px/30px Arial,
+    serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

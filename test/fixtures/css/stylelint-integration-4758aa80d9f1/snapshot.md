@@ -16,7 +16,10 @@ Stylesheet[36,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}
+/* stylelint-disable--Description */
+a {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

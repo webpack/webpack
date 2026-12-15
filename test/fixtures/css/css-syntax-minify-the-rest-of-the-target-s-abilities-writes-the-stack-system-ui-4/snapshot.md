@@ -28,8 +28,11 @@ Stylesheet[0,44]
 
 ```
 a {
-  font: italic bold 12px/1.2 system-ui,serif;
+  font:
+    italic bold 12px/1.2 system-ui,
+    serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

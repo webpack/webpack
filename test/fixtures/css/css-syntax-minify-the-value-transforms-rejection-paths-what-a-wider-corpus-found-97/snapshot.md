@@ -46,17 +46,21 @@ Stylesheet[0,76]
   .a {
     color: red;
   }
-}.b {
+}
+.b {
   top: 0;
-}@media x {
+}
+@media x {
   .c {
     top: 1px;
   }
-}@media x {
+}
+@media x {
   .a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

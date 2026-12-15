@@ -26,6 +26,7 @@ Stylesheet[0,32]
 a:where(:not(:hover)) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,11 +21,19 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-@nest .bar:not(&) {}
+@nest .bar:not(&) {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @nest .bar:not(&){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@nest .bar:not(&) {}
 ```

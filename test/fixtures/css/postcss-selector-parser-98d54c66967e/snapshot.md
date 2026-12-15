@@ -26,6 +26,7 @@ Stylesheet[0,28]
 [lang=#{$locale}] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,5 +24,15 @@ Stylesheet[0,13]
 ## prints {"mode":"beautify"}: code
 
 ```
+*::a {
+}
+; a {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 *::a {}; a {}
 ```

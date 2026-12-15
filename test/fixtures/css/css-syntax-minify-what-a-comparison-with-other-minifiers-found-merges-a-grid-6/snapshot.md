@@ -24,8 +24,9 @@ Stylesheet[0,37]
 ```
 a {
   color: red;
-  grid-template: "a"1fr/1fr;
+  grid-template: "a" 1fr/1fr;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

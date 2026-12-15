@@ -31,6 +31,7 @@ Stylesheet[0,41]
     color: var(--c);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

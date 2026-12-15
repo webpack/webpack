@@ -24,6 +24,7 @@ Stylesheet[0,41]
 a {
   background: red content-box padding-box;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

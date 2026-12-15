@@ -19,5 +19,13 @@ Stylesheet[0,13]
 ## prints {"mode":"beautify"}: code
 
 ```
+a::content {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a::content {}
 ```

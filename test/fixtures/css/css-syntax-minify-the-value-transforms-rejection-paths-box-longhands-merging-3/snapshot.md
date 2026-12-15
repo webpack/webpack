@@ -25,8 +25,9 @@ Stylesheet[0,51]
 ```
 a {
   animation: loader 1s infinite;
-  animation-delay: .3s;
+  animation-delay: 0.3s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

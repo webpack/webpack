@@ -111,6 +111,8 @@ Stylesheet[63,523]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* http://tabatkins.github.io/specs/css-apply-rule/#defining */
+
 :root {
   --toolbar-theme: {
     background-color: hsl(120, 70%, 95%);
@@ -120,19 +122,28 @@ Stylesheet[63,523]
   --toolbar-title-theme: {
     color: green;
   };
-}:root {
-  --without-semi: {color:red;};
-}:root {
+}
+
+:root {
+  --without-semi: {
+    color: red;
+  };
+}
+
+:root {
   --like-a-apply-rule: {
   color:red;} /* no semi here*/
   --another-prop: blue;
-}:root {
+}
+
+:root {
   --like-a-apply-rule: {
   color:red;} /* no semi here*/
   --another-one-like-a-apply-rule: {
     color:red;
   };
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

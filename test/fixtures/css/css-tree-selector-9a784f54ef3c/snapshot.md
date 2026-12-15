@@ -22,6 +22,7 @@ Stylesheet[0,23]
 :lang(nl-be) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

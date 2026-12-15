@@ -22,6 +22,7 @@ Stylesheet[0,39]
 [my-attr] {
   --custom-property-set: {};
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,6 +22,7 @@ Stylesheet[0,27]
 a {
   opacity: var(--alpha);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

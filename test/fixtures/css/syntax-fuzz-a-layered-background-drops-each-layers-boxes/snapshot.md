@@ -52,12 +52,21 @@ Stylesheet[0,163]
 
 ```
 a {
-  background: PaDDING-BOX border-box a, padding-box;
-}b {
-  background: padding-box border-box,padding-box;
-}c {
-  background: url(a) 0 0 padding-box border-box, url(b) left top;
+  background:
+    padding-box border-box a,
+    padding-box;
 }
+b {
+  background:
+    padding-box border-box,
+    padding-box;
+}
+c {
+  background:
+    url(a) 0 0 padding-box border-box,
+    url(b) left top;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

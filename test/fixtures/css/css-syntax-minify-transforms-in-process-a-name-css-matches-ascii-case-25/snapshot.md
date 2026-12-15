@@ -33,6 +33,7 @@ Stylesheet[0,70]
     multi-def2: 3 4 5;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

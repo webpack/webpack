@@ -26,7 +26,7 @@ Stylesheet[0,59066]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 106766, sha256 bf1917043d8e59e0
+length 106767, sha256 26dd4b2c02f25ce9
 @media all {
   @layer x {
     a {
@@ -51,7 +51,7 @@ length 106766, sha256 bf1917043d8e59e0
   .f5 {
 
 …
-p: 3398px;
+: 3398px;
   }
   .f3398 {
     top: 3399px;
@@ -72,6 +72,7 @@ p: 3398px;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,6 +26,7 @@ Stylesheet[0,26]
 :unknown(1 + 2) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

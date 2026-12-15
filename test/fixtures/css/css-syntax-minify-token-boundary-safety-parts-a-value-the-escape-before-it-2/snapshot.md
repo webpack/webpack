@@ -23,6 +23,7 @@ a {
   b: \123456
  c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

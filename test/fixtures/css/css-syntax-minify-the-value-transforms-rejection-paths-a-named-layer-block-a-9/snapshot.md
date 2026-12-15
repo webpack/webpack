@@ -54,18 +54,21 @@ Stylesheet[0,87]
   .p {
     c: 1;
   }
-  .chk,.rad {
+  .chk,
+  .rad {
     cursor: not-allowed;
-    opacity: .2;
+    opacity: 0.2;
   }
   .r {
     c: 3;
   }
-}@layer a.b.c {
+}
+@layer a.b.c {
   .q {
     c: 2;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

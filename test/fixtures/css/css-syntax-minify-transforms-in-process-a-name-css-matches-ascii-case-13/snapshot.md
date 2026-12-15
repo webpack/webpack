@@ -22,11 +22,12 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media ONLY SCREEN {
+@media only screen {
   a {
     b: c;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

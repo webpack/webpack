@@ -23,9 +23,10 @@ Stylesheet[0,44]
 ## prints {"mode":"beautify"}: code
 
 ```
-:where(.a,:-ms-input-placeholder) {
+:where(.a, :-ms-input-placeholder) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

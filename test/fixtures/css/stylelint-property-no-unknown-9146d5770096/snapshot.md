@@ -20,6 +20,7 @@ Stylesheet[0,18]
 @layer {
   foo: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

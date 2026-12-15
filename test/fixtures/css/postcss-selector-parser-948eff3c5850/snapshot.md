@@ -20,9 +20,10 @@ Stylesheet[0,44]
 ## prints {"mode":"beautify"}: code
 
 ```
-h1/**/h2.test {
+h1/*test*/h2/*test*/.test/*test*/ {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

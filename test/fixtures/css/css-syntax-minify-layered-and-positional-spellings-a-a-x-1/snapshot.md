@@ -21,9 +21,11 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a\{,.a\[ {
+.a\{,
+.a\[ {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,11 +24,12 @@ Stylesheet[0,51]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(a:NTH-CHILD(even)) {
+@supports selector(a:nth-child(even)) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,6 +23,7 @@ Stylesheet[0,20]
 [@{attr}] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,6 +30,7 @@ a {
   --foo: 2;
   top: calc(var(--foo) * 2);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

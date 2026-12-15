@@ -32,9 +32,11 @@ Stylesheet[0,26]
 ```
 .a[x=1] {
   top: 0;
-}.b>.c {
+}
+.b > .c {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

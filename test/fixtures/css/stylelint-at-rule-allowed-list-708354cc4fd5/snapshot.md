@@ -27,7 +27,7 @@ Stylesheet[0,94]
 ## prints {"mode":"beautify"}: code
 
 ```
-@-WEBKIT-KEYFRAMES name {
+@-webkit-keyframes name {
   from {
     top: 10px;
   }
@@ -35,6 +35,7 @@ Stylesheet[0,94]
     top: 20px;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

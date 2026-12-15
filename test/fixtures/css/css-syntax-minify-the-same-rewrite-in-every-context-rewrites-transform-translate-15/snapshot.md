@@ -26,9 +26,10 @@ Stylesheet[0,37]
 ```
 .p {
   .a {
-    transform: translate(1px,-2vw);
+    transform: translate(1px, -2vw);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

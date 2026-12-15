@@ -23,8 +23,9 @@ Stylesheet[0,18]
 
 ```
 a {
-  p: CALC(1 + 1.5);
+  p: calc(1 + 1.5);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

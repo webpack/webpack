@@ -23,6 +23,7 @@ a {
   b: c;
   d: e;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

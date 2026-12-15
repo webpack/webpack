@@ -29,9 +29,10 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[type = "value"].class[data-val] {
+a[type="value"].class[data-val] {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

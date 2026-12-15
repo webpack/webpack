@@ -27,9 +27,10 @@ Stylesheet[0,39]
 ```
 @layer base {
   .a {
-    width: calc(var(--w)*2);
+    width: calc(var(--w) * 2);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

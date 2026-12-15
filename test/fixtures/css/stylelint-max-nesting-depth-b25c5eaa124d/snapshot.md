@@ -31,12 +31,14 @@ Stylesheet[0,55]
 
 ```
 a {
-  &:--custom-pseudo, .my-selector {
+  &:--custom-pseudo,
+  .my-selector {
     b {
       top: 0;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

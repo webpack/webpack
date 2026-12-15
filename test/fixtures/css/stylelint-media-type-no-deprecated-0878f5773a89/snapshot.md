@@ -17,5 +17,13 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media aural {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media aural {}
 ```

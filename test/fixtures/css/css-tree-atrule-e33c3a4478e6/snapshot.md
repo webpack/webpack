@@ -22,10 +22,17 @@ Stylesheet[0,31]
 
 ```
 @import url(test) layer( 2px );
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(test) layer(2px);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(test) layer( 2px );
 ```

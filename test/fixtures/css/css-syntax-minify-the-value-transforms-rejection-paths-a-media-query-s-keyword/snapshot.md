@@ -22,7 +22,8 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url(a.css) screen and (hover);
+@import url(a.css) screen and /**/ (hover);
+
 ```
 
 ## prints {"mode":"minify"}: code

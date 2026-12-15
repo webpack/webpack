@@ -28,8 +28,9 @@ Stylesheet[0,33]
 
 ```
 a {
-  color: lab(FROM red .5 a b);
+  color: lab(from red 0.5 a b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

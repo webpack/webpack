@@ -15,4 +15,17 @@ Stylesheet[0,11]
 
 ```
 @font-face;
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@font-face;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face;
 ```

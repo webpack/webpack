@@ -28,6 +28,7 @@ warning[14,15]:unexpected-right-curly-bracket
   color: t;
   eal;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

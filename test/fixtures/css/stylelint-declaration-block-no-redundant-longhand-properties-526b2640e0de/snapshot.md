@@ -29,6 +29,7 @@ a {
   transition-timing-function: ease;
   transition-property: top;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

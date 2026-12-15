@@ -19,7 +19,9 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (-webkit-min-device-pixel-ratio:2) {}
+@media (-webkit-min-device-pixel-ratio: 2) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

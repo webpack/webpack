@@ -27,6 +27,7 @@ a {
   margin-left: 1px;
   margin: var(--a);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -18,5 +18,13 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
+:contains(a) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :contains(a) {}
 ```

@@ -44,15 +44,17 @@ Stylesheet[0,85]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media all and (min-width:100px) {
+@media all and (min-width: 100px) {
   a {
     color: red;
   }
-}@supports (a:b) and (a:b) {
+}
+@supports (a: b) and (a: b) {
   c {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,9 +28,10 @@ Stylesheet[0,109]
 
 ```
 a {
-  background-image: linear-gradient(red,blue);
-  background-image: linear-gradient(transparent currentcolor,blue);
+  background-image: linear-gradient(red, blue);
+  background-image: linear-gradient(transparent currentcolor, blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

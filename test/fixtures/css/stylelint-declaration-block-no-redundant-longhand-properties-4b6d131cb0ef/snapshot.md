@@ -24,6 +24,7 @@ a {
   scroll-padding-block-start: 1px;
   scroll-padding-block-end: 2px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

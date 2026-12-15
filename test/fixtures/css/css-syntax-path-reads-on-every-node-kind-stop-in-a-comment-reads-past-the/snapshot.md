@@ -19,9 +19,14 @@ Stylesheet[5,30]
 ## prints {"mode":"beautify"}: code
 
 ```
+/*a*/
 x {
-  y: 1;
-}z {}
+  /*b*/
+  y: 1; /*c*/
+} /*d*/
+z {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,8 +23,9 @@ Stylesheet[0,34]
 
 ```
 a {
-  tRaNsItIoN: foo 0.8s linear;
+  transition: foo 0.8s linear;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

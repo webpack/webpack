@@ -20,6 +20,7 @@ Stylesheet[0,25]
 #\.fake\-class {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

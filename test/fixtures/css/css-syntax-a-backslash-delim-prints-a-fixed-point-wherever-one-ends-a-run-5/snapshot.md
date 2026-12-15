@@ -29,12 +29,12 @@ warning[9,10]:invalid-escape
 ## prints {"mode":"beautify"}: code
 
 ```
-@media a \
- {
+@media a \ {
   b {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

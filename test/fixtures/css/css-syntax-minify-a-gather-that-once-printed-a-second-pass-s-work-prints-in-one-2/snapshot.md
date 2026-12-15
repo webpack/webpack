@@ -26,29 +26,27 @@ elude: Ident[70717,70718] value="a"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110808, sha256 c1fa8a3fad44a64b
+length 114809, sha256 8029d61de5ac7e66
 .p {
-  .c0>d0 {
+  .c0 > d0 {
     color: red;
     margin: 1px;
   }
-  .c1>d1 {
+  .c1 > d1 {
     color: red;
     margin: 2px;
   }
-  .c2>d2 {
+  .c2 > d2 {
     color: red;
     margin: 3px;
   }
-  .c3>d3 {
+  .c3 > d3 {
     color: red;
     margin: 4px;
-  }
-  .
 …
- 1999px;
+99px;
   }
-  .c1999>d1999 {
+  .c1999 > d1999 {
     color: red;
     margin: 2000px;
   }
@@ -68,6 +66,7 @@ length 110808, sha256 c1fa8a3fad44a64b
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

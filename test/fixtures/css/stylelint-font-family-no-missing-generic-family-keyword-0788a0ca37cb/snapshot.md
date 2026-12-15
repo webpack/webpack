@@ -19,8 +19,9 @@ Stylesheet[0,38]
 
 ```
 a {
-  fOnT-fAmIlY: '  Lucida Grande ';
+  font-family: "  Lucida Grande ";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,11 +25,12 @@ Stylesheet[0,146]
 
 ```
 a {
-  -WEBKIT-transition-delay: 0.5s;
-  -webKIT-transition-duration: 2s;
-  -webkit-TRANSITION-property: top;
+  -webkit-transition-delay: 0.5s;
+  -webkit-transition-duration: 2s;
+  -webkit-transition-property: top;
   -webkit-transition-timing-function: ease;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

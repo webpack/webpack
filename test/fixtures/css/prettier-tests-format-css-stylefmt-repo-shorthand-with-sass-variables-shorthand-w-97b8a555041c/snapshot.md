@@ -26,6 +26,7 @@ Stylesheet[0,41]
 .class {
   border: 1px solid $color;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

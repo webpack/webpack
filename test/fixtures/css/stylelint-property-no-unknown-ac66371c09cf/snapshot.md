@@ -22,6 +22,7 @@ Stylesheet[0,29]
 :export {
   my-property: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

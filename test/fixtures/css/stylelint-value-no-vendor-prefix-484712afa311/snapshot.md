@@ -29,6 +29,7 @@ Stylesheet[0,65]
 .foo {
   background: -webkit-linear-gradient(bottom, #000, #fff);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

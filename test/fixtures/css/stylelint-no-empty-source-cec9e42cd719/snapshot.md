@@ -15,3 +15,10 @@ Stylesheet[39,39]
 ```
 /* stylelint-disable no-empty-source */
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* stylelint-disable no-empty-source */
+
+```

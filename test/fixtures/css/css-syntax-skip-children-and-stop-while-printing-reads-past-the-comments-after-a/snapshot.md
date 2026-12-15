@@ -21,11 +21,15 @@ Stylesheet[5,33]
 ## prints {"mode":"beautify"}: code
 
 ```
+/*a*/
 x {
-  y: 1;
-}z {
+  /*b*/
+  y: 1; /*c*/
+} /*d*/
+z {
   w: 2;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

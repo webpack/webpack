@@ -30,6 +30,7 @@ Stylesheet[0,35]
 div > h1 ~ span a {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,6 +22,7 @@ Stylesheet[0,48]
 .foo {
   list-style-type: -moz-hangul-consonant;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

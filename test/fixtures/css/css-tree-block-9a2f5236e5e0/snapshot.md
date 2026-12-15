@@ -21,6 +21,7 @@ Stylesheet[0,15]
 a {
   bada: boom?;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,6 +30,7 @@ a {
   grid-template-columns: 3px;
   grid-template-areas: "a" "b";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

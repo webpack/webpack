@@ -21,7 +21,10 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media print {}@import url('foo.css');
+@media print {
+}
+@import url("foo.css");
+
 ```
 
 ## prints {"mode":"minify"}: code

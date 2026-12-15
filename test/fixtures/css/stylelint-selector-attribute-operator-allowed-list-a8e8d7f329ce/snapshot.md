@@ -22,6 +22,7 @@ Stylesheet[0,35]
 :root {
   --custom-property-set: {};
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

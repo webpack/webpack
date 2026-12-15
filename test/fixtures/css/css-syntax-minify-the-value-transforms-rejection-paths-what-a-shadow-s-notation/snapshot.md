@@ -28,8 +28,11 @@ Stylesheet[0,49]
 
 ```
 a {
-  -webkit-box-shadow: 1px 1px INSET,inset 2px 2px;
+  -webkit-box-shadow:
+    1px 1px inset,
+    inset 2px 2px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

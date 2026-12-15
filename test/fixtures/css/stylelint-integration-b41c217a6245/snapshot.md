@@ -21,9 +21,10 @@ Stylesheet[0,36]
 
 ```
 a {
-  color: #FFF;
+  color: #fff;
   background: #000;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

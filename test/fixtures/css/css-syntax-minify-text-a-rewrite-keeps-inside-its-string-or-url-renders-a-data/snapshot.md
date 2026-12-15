@@ -18,10 +18,17 @@ Stylesheet[0,61]
 
 ```
 @import url("data:text/css,/* %%32%41/ .x{color:red} /* */");
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url("data:text/css,/* %%32A/ .x{color:red} /* */");
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url("data:text/css,/* %%32%41/ .x{color:red} /* */");
 ```

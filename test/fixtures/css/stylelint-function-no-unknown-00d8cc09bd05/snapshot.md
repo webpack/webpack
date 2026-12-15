@@ -24,6 +24,7 @@ Stylesheet[0,45]
 a {
   min-width: anchor-size(--button width);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

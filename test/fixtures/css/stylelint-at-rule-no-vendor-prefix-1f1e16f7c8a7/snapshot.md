@@ -15,11 +15,19 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-@-webkit-keyframes {}
+@-webkit-keyframes {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @-webkit-keyframes{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@-webkit-keyframes {}
 ```

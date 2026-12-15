@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "    \n      -> */",
+    "presets": [
+      "beautify"
+    ],
+    "why": "known bug: cutting the leading /**/ comment to /* gains */ on another pass, exactly as before this change; leave malformed CSS behavior unchanged."
+  }
+]

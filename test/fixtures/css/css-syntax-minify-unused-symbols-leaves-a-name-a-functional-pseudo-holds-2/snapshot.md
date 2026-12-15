@@ -24,9 +24,10 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:is(.gone,.kept) {
+a:is(.gone, .kept) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

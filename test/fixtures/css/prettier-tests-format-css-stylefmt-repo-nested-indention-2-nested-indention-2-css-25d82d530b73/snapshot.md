@@ -67,7 +67,11 @@ Stylesheet[0,396]
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
-  &__row, &__item, &__link, &__image {
+
+  &__row,
+  &__item,
+  &__link,
+  &__image {
     display: flex;
     width: 100%;
     margin: 0;
@@ -77,6 +81,7 @@ Stylesheet[0,396]
     justify-content: flex-start;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

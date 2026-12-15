@@ -33,15 +33,17 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (a:b) {
+@supports (a: b) {
   i {
     t: 0;
   }
-}@supports (a:b) {
+}
+@supports (a: b) {
   j {
     t: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

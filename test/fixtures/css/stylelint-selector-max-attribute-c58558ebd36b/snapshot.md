@@ -27,5 +27,13 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
+:not([type="text"][name="message"][disabled]) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :not([type="text"][name="message"][disabled]) {}
 ```

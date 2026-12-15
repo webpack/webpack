@@ -21,5 +21,13 @@ Stylesheet[0,13]
 ## prints {"mode":"beautify"}: code
 
 ```
+* *:not(*) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 * *:not(*) {}
 ```

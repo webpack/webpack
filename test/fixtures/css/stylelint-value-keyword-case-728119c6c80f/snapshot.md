@@ -19,8 +19,9 @@ Stylesheet[0,25]
 
 ```
 a {
-  animation: INHERIT;
+  animation: inherit;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

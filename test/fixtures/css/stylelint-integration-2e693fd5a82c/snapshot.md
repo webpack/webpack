@@ -18,9 +18,11 @@ Stylesheet[0,66]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* stylelint-disable-line */
 a {
   top: 0.123px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

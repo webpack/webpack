@@ -40,17 +40,20 @@ Stylesheet[0,96]
 ## prints {"mode":"beautify"}: code
 
 ```
-@\6d edia (min-width:1px) {
+@\6d edia (min-width: 1px) {
   .a {
     color: red;
   }
-}.b {
+}
+.b {
   color: green;
-}@\6d edia (min-width:1px) {
+}
+@\6d edia (min-width: 1px) {
   .c {
     color: blue;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

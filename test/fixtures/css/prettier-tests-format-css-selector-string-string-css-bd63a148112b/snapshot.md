@@ -18,12 +18,6 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not(".public/basics/positioning") {}
-```
-
-## prints {"mode":"copy"}: code
-
-```
 :not(".public/basics/positioning") {
 }
 

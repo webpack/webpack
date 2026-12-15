@@ -24,8 +24,11 @@ Stylesheet[0,35]
 
 ```
 @keyframes fade-in {
-  from, to {}
+  from,
+  to {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,9 +24,12 @@ Stylesheet[0,44]
 
 ```
 a {
-  transition: a.2s,b.3s;
-  transition-delay: .1s;
+  transition:
+    a 0.2s,
+    b 0.3s;
+  transition-delay: 0.1s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

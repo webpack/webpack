@@ -24,7 +24,7 @@ elude[2]: Delim[17,18] value="."
 ## prints {"mode":"beautify"}: code
 
 ```
-"[b=\"x\\\r\n],.z,[\"],.b {\n  top: 0;\n}"
+"[b=\"x\\\r\n],.z,[\"],\n.b {\n  top: 0;\n}\n"
 ```
 
 ## prints {"mode":"minify"}: code

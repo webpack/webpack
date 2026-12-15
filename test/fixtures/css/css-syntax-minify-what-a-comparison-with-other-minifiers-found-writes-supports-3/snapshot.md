@@ -33,11 +33,12 @@ Stylesheet[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports not ((a:b) or (c:d)) {
+@supports not ((a: b) or (c: d)) {
   a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

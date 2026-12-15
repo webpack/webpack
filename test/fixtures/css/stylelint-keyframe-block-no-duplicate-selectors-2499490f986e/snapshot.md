@@ -27,9 +27,13 @@ Stylesheet[0,36]
 
 ```
 @keyframes foo {
-  0% {}
-  0%, 100% {}
+  0% {
+  }
+  0%,
+  100% {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

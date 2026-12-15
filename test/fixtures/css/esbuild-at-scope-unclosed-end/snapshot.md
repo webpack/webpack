@@ -34,6 +34,7 @@ Stylesheet[0,36]
 
 ```
 @scope to (a {div {color: red}});
+
 ```
 
 ## prints {"mode":"minify"}: code

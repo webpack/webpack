@@ -30,9 +30,11 @@ Stylesheet[0,37]
   .y {
     color: blue;
   }
-}.u {
+}
+.u {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

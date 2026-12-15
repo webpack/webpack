@@ -26,6 +26,7 @@ Stylesheet[0,30]
 a::slotted(b):hover {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

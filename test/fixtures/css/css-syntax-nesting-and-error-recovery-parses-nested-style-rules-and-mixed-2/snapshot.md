@@ -29,6 +29,7 @@ a {
     y: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

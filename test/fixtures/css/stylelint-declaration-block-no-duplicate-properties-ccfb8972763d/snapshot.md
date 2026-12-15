@@ -30,6 +30,7 @@ p {
   border-color: yellow green #000 red;
   border-color: black;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

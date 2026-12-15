@@ -26,6 +26,7 @@ warning[19,20]:missing-qualified-rule-block
 .foo {
   *wdth: 100px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

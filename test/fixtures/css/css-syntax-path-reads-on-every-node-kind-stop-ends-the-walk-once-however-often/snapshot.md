@@ -26,9 +26,11 @@ Stylesheet[0,16]
 a {
   b: 1;
   c: 2;
-}d {
+}
+d {
   e: 3;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

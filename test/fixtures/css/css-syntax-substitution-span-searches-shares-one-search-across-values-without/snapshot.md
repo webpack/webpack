@@ -26,6 +26,7 @@ a {
   two: 2;
   three: 3;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

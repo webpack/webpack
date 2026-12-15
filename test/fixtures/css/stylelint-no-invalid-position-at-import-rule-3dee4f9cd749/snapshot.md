@@ -21,7 +21,9 @@ error[38,38]:eof-in-qualified-rule
 ## prints {"mode":"beautify"}: code
 
 ```
-@my-custom-rule {}
+@my-custom-rule {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

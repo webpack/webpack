@@ -20,7 +20,9 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-@page :blank:unknown {}
+@page :blank:unknown {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

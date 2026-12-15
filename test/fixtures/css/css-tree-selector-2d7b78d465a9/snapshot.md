@@ -23,9 +23,10 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-a /deep/ b {
+a/*test*/ /deep/ /*test*/b {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

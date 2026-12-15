@@ -23,11 +23,15 @@ Stylesheet[0,158]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* stylelint-disable number-max-precision */
 a {
   top: 0.123px;
-}a {
+}
+/* stylelint-enable number-max-precision */
+a {
   top: 0.123px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

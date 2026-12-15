@@ -30,9 +30,11 @@ Stylesheet[0,49]
 ```
 a:hover {
   color: red;
-}a::before {
+}
+a::before {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

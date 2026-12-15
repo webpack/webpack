@@ -22,6 +22,7 @@ Stylesheet[0,22]
 a {
   aspect-ratio: auto 3;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

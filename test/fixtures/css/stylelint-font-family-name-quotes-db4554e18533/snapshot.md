@@ -22,8 +22,9 @@ Stylesheet[0,52]
 
 ```
 a {
-  font-family: '-webkit-control', '-moz-button';
+  font-family: "-webkit-control", "-moz-button";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

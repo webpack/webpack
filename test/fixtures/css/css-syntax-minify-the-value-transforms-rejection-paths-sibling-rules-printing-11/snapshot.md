@@ -50,9 +50,11 @@ Stylesheet[0,75]
     }
   }
   top: 0;
-}.z {
+}
+.z {
   t: 0;
-}.p {
+}
+.p {
   @starting-style {
     .a {
       q: 1;
@@ -62,6 +64,7 @@ Stylesheet[0,75]
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

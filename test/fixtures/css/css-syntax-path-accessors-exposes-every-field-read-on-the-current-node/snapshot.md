@@ -50,9 +50,11 @@ Stylesheet[0,126]
     co\6cor: red !important;
     background: url(x.png) var(--v, calc(1 + 2));
   }
-}.b {
+} /* note */
+.b {
   grid: [x] 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

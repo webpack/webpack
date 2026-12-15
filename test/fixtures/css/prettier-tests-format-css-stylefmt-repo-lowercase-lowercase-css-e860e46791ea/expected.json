@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "contains": "[\"Delim $\"],[\"Ident myVar2\"]",
+    "presets": [
+      "beautify"
+    ],
+    "why": "This fixture contains unsupported preprocessor variables; CSS grammar matching cannot validate their casing."
+  }
+]

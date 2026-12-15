@@ -24,6 +24,7 @@ Stylesheet[0,20]
 .bar .baz {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

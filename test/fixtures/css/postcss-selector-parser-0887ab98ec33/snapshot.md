@@ -21,6 +21,7 @@ Stylesheet[0,19]
 :after {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

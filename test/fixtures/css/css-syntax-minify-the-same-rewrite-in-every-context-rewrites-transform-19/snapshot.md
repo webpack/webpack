@@ -37,9 +37,10 @@ Stylesheet[0,70]
 ```
 .p {
   @media (width>=600px) {
-    transform: translate3d(1px,0,calc(0% + 2px));
+    transform: translate3d(1px, 0, calc(0% + 2px));
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

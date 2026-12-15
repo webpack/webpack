@@ -25,9 +25,11 @@ Stylesheet[0,70]
 ## prints {"mode":"beautify"}: code
 
 ```
-input::-webkit-input-placeholder,textarea::-moz-placeholder {
+input::-webkit-input-placeholder,
+textarea::-moz-placeholder {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

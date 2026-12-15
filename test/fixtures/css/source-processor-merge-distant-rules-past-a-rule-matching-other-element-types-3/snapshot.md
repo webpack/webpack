@@ -28,11 +28,14 @@ Stylesheet[0,45]
 ```
 h1 {
   color: red;
-}[title] {
+}
+[title] {
   color: blue;
-}h2 {
+}
+h2 {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

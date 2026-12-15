@@ -30,11 +30,12 @@ Stylesheet[0,54]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) and (gap:1px) {
+@supports (display: grid) and (gap: 1px) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

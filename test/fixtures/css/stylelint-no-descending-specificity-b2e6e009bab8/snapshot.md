@@ -42,15 +42,20 @@ Stylesheet[0,94]
 ```
 b a {
   color: red;
-}h1 {
-  color: red;
-}h2 {
-  color: red;
-}h3 {
-  color: red;
-}a {
+}
+h1 {
   color: red;
 }
+h2 {
+  color: red;
+}
+h3 {
+  color: red;
+}
+a {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

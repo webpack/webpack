@@ -30,6 +30,7 @@ a {
   border-bottom: 1px solid red;
   border-bottom-right-radius: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

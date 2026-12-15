@@ -32,6 +32,7 @@ Stylesheet[0,66]
 a {
   background: linear-gradient(to left, #fffa, #000000aa 100%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

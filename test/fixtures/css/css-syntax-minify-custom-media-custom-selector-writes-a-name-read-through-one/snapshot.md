@@ -40,11 +40,14 @@ Stylesheet[0,92]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --b (--a) and (hover);@custom-media --a (width>1px);@media (--b) {
+@custom-media --b (--a) and (hover);
+@custom-media --a (width>1px);
+@media (--b) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

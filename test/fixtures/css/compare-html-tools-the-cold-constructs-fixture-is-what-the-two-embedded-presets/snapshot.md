@@ -77,26 +77,33 @@ Stylesheet[0,190]
   .b {
     color: blue;
   }
-}.c {
-  color: light-dark(#fff,#000);
-}@layer x {
+}
+.c {
+  color: light-dark(#fff, #000);
+}
+@layer x {
   .d {
     top: 0;
   }
-}@layer x {
+}
+@layer x {
   .e {
     top: 0;
   }
-}.f {
+}
+.f {
   text-decoration: underline;
   text-decoration: underline dotted;
-}.g {
+}
+.g {
   inset: 1px 2px;
-}.h {
-  >.i {
+}
+.h {
+  > .i {
     top: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

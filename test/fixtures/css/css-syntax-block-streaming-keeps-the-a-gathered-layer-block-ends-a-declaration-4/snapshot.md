@@ -26,7 +26,7 @@ Stylesheet[0,54602]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 100482, sha256 622b957785173ee0
+length 100483, sha256 5b6e3798c38bd73c
 @layer outer {
   .f0 {
     color: red;
@@ -49,7 +49,7 @@ length 100482, sha256 622b957785173ee0
   .f6 {
     color
 …
-0 {
+ {
     color: red;
   }
   .f3271 {
@@ -71,6 +71,7 @@ length 100482, sha256 622b957785173ee0
     y: j;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

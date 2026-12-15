@@ -92,6 +92,7 @@ Stylesheet[0,700]
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
+
   &__row {
     display: flex;
     width: 100%;
@@ -101,24 +102,29 @@ Stylesheet[0,700]
     align-items: center;
     justify-content: flex-start;
   }
+
   &__item {
     display: block;
     margin: 0;
     background: #eee;
+
     &:first-child {
       margin-left: 0;
     }
   }
+
   &__link {
     display: block;
     height: 100%;
     width: 100%;
   }
+
   &__image {
     width: 100%;
     height: 100%;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Declaration a\",[\"Number 1\"],[\"Delim .\"]",
+    "why": "Beautify numeric recovery prints trailing-dot and dot-exponent spellings as numbers; the conservative token digest instead sees a number followed by a dot and possible exponent identifier."
+  },
+  {
+    "relation": "respelling leading-zero",
+    "presets": [
+      "default"
+    ],
+    "contains": "-> 0.5s",
+    "why": "Pre-existing default-minifier gap: an unknown at-rule prelude preserves authored .5s rather than canonicalizing it to 0.5s."
+  }
+]

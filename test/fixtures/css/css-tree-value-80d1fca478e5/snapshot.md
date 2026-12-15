@@ -21,8 +21,9 @@ Stylesheet[0,31]
 
 ```
 a {
-  p: url('http://test.com');
+  p: url("http://test.com");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

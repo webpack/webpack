@@ -19,7 +19,10 @@ Stylesheet[0,12]
 ## prints {"mode":"beautify"}: code
 
 ```
-@x } y;@z {}
+@x } y;
+@z {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

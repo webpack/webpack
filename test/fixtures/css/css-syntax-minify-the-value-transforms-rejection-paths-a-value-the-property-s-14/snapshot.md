@@ -22,6 +22,7 @@ Stylesheet[0,22]
 a {
   gap: inherit inherit;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

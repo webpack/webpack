@@ -22,8 +22,10 @@ Stylesheet[0,45]
 ```
 a {
   top: 15px;
+  /* comment */
   bottom: 5px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

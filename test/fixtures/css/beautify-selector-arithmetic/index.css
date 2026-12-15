@@ -1,0 +1,9 @@
+.btn { &:nth-child(5n+1) { color:blue; } &:nth-child(-n+3) { color:green; } >li>li { color:blue; } }
+.a:nth-child(2n+1 of .item, .other), .b:nth-last-child(-2n-3) {}
+.c:nth-of-type(n-1), .d:nth-last-of-type(3n+2), .e:nth-child(ODD) {}
+.f:nth-child(+ n+1), .g:nth-child(n/**/+1), .h:nth-child(n+1 garbage) {}
+.fractional:nth-child(1.0n+1), .fractional-count:nth-child(1.0) { color:red; }
+.escaped:nth-\63 hild(1.0n+1) { color:blue; }
+[data-text=">+"] > .escaped\>name, svg|a, .col||td, .a + .b ~ .c {}
+.legacy>>>.child, .future>>.child, .invalid+~.child {}
+@supports selector(.list>li:nth-child(2n+1)) {}

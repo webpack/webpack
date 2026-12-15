@@ -41,8 +41,9 @@ Stylesheet[0,75]
 
 ```
 a {
-  transform: matrix(1.0, 2.0, 3.0, 4.0, 5.0, 6.0) translate(12px, 50%);
+  transform: matrix(1, 2, 3, 4, 5, 6) translate(12px, 50%);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -18,9 +18,12 @@ Stylesheet[0,132]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* stylelint-disable number-max-precision */
 a {
   top: 0.123px;
 }
+/* stylelint-enable number-max-precision */
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,6 +28,7 @@ Stylesheet[0,31]
 a {
   clip-path: rect(0 0 0 0);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

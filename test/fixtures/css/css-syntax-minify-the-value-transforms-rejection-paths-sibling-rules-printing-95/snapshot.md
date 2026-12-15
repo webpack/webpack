@@ -25,9 +25,11 @@ Stylesheet[0,27]
 ```
 .held {
   left: 0;
-}.threw {
+}
+.threw {
   left: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

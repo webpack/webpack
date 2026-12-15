@@ -117,19 +117,42 @@ Stylesheet[0,230]
 ```
 a {
   x: 1;
-}b {
-  x: 1;
-}a {
-  border-radius: 1px 2px / 3px 4px;
-}a {
-  x: 1;
-}b {
-  x: ;
-}a {
-  border-radius: 1px 2px / 3px 4px;
-}a {
-  color: rgb(from red 1dea{x:1}b{x:1}a{border-radius:1px 2px / 3px 4px}a{x:1}b{x:}a{border-radius:1px 2px / 3px 4px}a{color:rgb(from red 1de)});
 }
+b {
+  x: 1;
+}
+a {
+  border-radius: 1px 2px / 3px 4px;
+}
+a {
+  x: 1;
+}
+b {
+  x: ;
+}
+a {
+  border-radius: 1px 2px / 3px 4px;
+}
+a {
+  color: rgb(
+    from red 1dea{
+      x: 1;
+    }b{
+      x: 1;
+    }a{
+      border-radius: 1px 2px / 3px 4px;
+    }a{
+      x: 1;
+    }b{
+      x: ;
+    }a{
+      border-radius: 1px 2px / 3px 4px;
+    }a{
+      color: rgb(from red 1de);
+    }
+  );
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

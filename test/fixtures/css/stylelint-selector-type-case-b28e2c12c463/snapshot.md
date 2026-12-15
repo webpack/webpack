@@ -21,6 +21,7 @@ Stylesheet[0,30]
 myParentClass {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

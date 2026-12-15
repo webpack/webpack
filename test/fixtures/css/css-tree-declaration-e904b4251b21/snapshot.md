@@ -21,8 +21,9 @@ Stylesheet[0,28]
 
 ```
 a {
-  filter: ALPHA(opacity=60);
+  filter: alpha(opacity=60);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

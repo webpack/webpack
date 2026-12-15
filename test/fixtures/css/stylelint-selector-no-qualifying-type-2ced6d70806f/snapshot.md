@@ -27,8 +27,10 @@ Stylesheet[0,40]
 
 ```
 @media (min-width: 700px) {
-  ul.list {}
+  ul.list {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

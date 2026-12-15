@@ -25,6 +25,7 @@ a {
   --foo: #f00;
   color: var(--foo);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

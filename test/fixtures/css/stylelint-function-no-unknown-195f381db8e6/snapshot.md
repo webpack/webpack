@@ -28,6 +28,7 @@ Stylesheet[0,52]
 a {
   animation-timing-function: linear(0, 0.25, 1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

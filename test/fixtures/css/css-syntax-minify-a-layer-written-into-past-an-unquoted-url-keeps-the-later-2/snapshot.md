@@ -52,7 +52,7 @@ Stylesheet[0,75]
   }
   @media p {
     q {
-      r: URL( /*);
+      r: url(/*);
     }
     @layer x {
       d {
@@ -66,6 +66,7 @@ Stylesheet[0,75]
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

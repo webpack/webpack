@@ -27,9 +27,11 @@ Stylesheet[0,31]
 ```
 .ab {
   @media print {
-    .cd {}
+    .cd {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

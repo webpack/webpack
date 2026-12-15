@@ -30,8 +30,10 @@ Stylesheet[0,27]
 
 ```
 .ab {
-  &:hover > .ef.gh {}
+  &:hover > .ef.gh {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

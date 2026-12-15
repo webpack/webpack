@@ -25,6 +25,7 @@ a {
   grid-row: a/b;
   grid-column: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

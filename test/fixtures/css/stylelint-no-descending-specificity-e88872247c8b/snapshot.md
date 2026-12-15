@@ -46,18 +46,23 @@ Stylesheet[0,157]
 nav {
   a {
     color: green;
+
     &:hover {
       background-color: #ccc;
     }
   }
-}aside {
+}
+
+aside {
   a {
     color: blue;
+
     &:hover {
       text-decoration: underline;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

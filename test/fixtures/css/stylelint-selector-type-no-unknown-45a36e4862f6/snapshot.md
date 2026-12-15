@@ -24,5 +24,13 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
+.foo /deep/ .bar {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .foo /deep/ .bar {}
 ```

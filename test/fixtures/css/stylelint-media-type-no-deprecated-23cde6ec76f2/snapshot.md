@@ -36,5 +36,13 @@ Stylesheet[0,77]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media handheld and (max-width: 800px), projection and (min-width: 1200px) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media handheld and (max-width: 800px), projection and (min-width: 1200px) {}
 ```

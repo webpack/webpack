@@ -28,6 +28,7 @@ Stylesheet[0,89]
   symbols: url(gold-medal.svg);
   suffix: " ";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

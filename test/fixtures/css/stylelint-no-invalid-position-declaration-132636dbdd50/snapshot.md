@@ -24,6 +24,7 @@ Stylesheet[0,58]
   font-family: "foo";
   src: url("bar.woff");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

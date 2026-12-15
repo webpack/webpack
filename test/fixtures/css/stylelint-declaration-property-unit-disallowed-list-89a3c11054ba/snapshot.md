@@ -23,6 +23,7 @@ Stylesheet[0,32]
 a {
   -webkit-animation: foo 3s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,5 +20,13 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
+input[placeholder="foo bar"] {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 input[placeholder="foo bar"] {}
 ```

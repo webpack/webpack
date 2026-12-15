@@ -27,9 +27,11 @@ Stylesheet[0,22]
 ```
 .cd {
   .de {
-    .fg {}
+    .fg {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

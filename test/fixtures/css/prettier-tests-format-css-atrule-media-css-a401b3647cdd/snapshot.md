@@ -593,15 +593,108 @@ Stylesheet[0,2309]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media screen and (min-width: 480px) {}@media screen and (min-width: 480px) {}@MEDIA screen and (min-width: 480px) {}@MEDIA screen and (min-width: 480px) {}@media screen and (min-width: 480px) {}@media screen and (min-width: 480px) {}@media screen and (min-width :480px) {}@media screen and (min-width : 480px) {}@media screen and (min-width  :  480px) {}@media screen and (min-width
-  :
-  480px) {}@media screen and ( min-width: 480px) {}@media screen and (min-width: 480px ) {}@media screen and ( min-width: 480px ) {}@media screen and (  min-width:  480px  ) {}@media not screen and (color), print and (color) {}@media not screen and (color) , print and (color) {}@media not screen and (color),print and (color) {}@media not screen and (color) , print and (color) {}@media not screen and (color) , print and (color) {}@media not screen and ( color), print and (color) {}@media not screen and (color ), print and (color) {}@media not screen and ( color ), print and (color) {}@media not screen and (  color  ), print and (color) {}@media (--small-viewport) {}@media (
---small-viewport
-) {}@media (
+@media screen and (min-width: 480px) {
+}
+@media screen and (min-width: 480px) {
+}
+@media screen and (min-width: 480px) {
+}
+@media screen and (min-width: 480px) {
+}
+@media screen and (min-width: 480px) {
+}
+@media screen and (min-width: 480px) {
+}
+@media screen and (min-width: 480px) {
+}
+@media screen and (min-width: 480px) {
+}
+@media screen and (min-width: 480px) {
+}
+@media screen and (min-width: 480px) {
+}
+@media screen and (min-width: 480px) {
+}
+@media screen and (min-width: 480px) {
+}
+@media screen and (min-width: 480px) {
+}
+@media screen and (min-width: 480px) {
+}
+@media not screen and (color), print and (color) {
+}
+@media not screen and (color), print and (color) {
+}
+@media not screen and (color), print and (color) {
+}
+@media not screen and (color), print and (color) {
+}
+@media not screen and (color), print and (color) {
+}
+@media not screen and (color), print and (color) {
+}
+@media not screen and (color), print and (color) {
+}
+@media not screen and (color), print and (color) {
+}
+@media not screen and (color), print and (color) {
+}
+@media (--small-viewport) {
+}
+@media (--small-viewport) {
+}
+@media (--small-viewport) {
+}
 
---small-viewport
+.screen-color {
+  @media screen {
+    color: green;
 
-) {}.screen-color {
+    @media (min-width: 768px) {
+      color: red;
+    }
+  }
+  @media tv {
+    color: black;
+  }
+}
+.screen-color {
+  @media screen {
+    color: green;
+
+    @media (min-width: 768px) {
+      color: red;
+    }
+  }
+  @media tv {
+    color: black;
+  }
+}
+.screen-color {
+  @media screen {
+    color: green;
+
+    @media (min-width: 768px) {
+      color: red;
+    }
+  }
+  @media tv {
+    color: black;
+  }
+}
+.screen-color {
+  @media screen {
+    color: green;
+
+    @media (min-width: 768px) {
+      color: red;
+    }
+  }
+  @media tv {
+    color: black;
+  }
+}
+.screen-color {
   @media screen {
     color: green;
     @media (min-width: 768px) {
@@ -611,69 +704,27 @@ Stylesheet[0,2309]
   @media tv {
     color: black;
   }
-}.screen-color {
+}
+.screen-color {
   @media screen {
     color: green;
+
     @media (min-width: 768px) {
       color: red;
     }
   }
-  @media tv {
-    color: black;
-  }
-}.screen-color {
-  @media screen {
-    color: green;
-    @media (min-width: 768px) {
-      color: red;
-    }
-  }
-  @media tv {
-    color: black;
-  }
-}.screen-color {
-  @media screen {
-    color: green;
-    @media (min-width: 768px) {
-      color: red;
-    }
-  }
-  @media tv {
-    color: black;
-  }
-}.screen-color {
-  @media screen {
-    color: green;
-    @media (
-min-width
-:
-768px
-) {
-      color: red;
-    }
-  }
-  @media tv {
-    color: black;
-  }
-}.screen-color {
-  @media screen {
-    color: green;
-    @media (
 
-min-width
-
-:
-
-768px
-
-) {
-      color: red;
-    }
-  }
   @media tv {
     color: black;
   }
-}@media all and (-webkit-min-device-pixel-ratio: 1.5), all and (-o-min-device-pixel-ratio: 3/2), all and (min--moz-device-pixel-ratio: 1.5), all and (min-device-pixel-ratio: 1.5) {}
+}
+
+@media all and (-webkit-min-device-pixel-ratio: 1.5),
+  all and (-o-min-device-pixel-ratio: 3/2),
+  all and (min--moz-device-pixel-ratio: 1.5),
+  all and (min-device-pixel-ratio: 1.5) {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

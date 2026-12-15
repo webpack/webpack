@@ -20,7 +20,9 @@ Stylesheet[0,70]
 ## prints {"mode":"beautify"}: code
 
 ```
-@-moz-document url("example.com/{") {}
+@-moz-document /* near */ /* filter */ url("example.com/{") /* a */ {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

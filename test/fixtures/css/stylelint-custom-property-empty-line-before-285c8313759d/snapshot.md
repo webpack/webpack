@@ -24,10 +24,20 @@ a {
   top: 15px;
   --custom-prop: value;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 a{--custom-prop:value;top:15px}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+  top: 15px;
+  --custom-prop: value;
+}
 ```

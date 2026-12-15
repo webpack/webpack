@@ -24,11 +24,12 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
     border-block: none;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

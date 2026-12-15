@@ -24,38 +24,39 @@ Stylesheet[0,22855]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 36471, sha256 8004c45d1945ef26
+length 37833, sha256 45ca8c6b725a664d
 @media print {
   a {
-    color: light-dark(color(display-p3 1 0 0),blue);
+    color: light-dark(color(display-p3 1 0 0), blue);
   }
-  .c0>d0 {
+  .c0 > d0 {
     color: red;
     margin: 1px;
   }
-  .c1>d1 {
+  .c1 > d1 {
     color: red;
     margin: 2px;
   }
-  .c2>d2 {
-    color: red;
+  .c2 > d2 {
+    colo
 …
-  color: red;
+: red;
     margin: 677px;
   }
-  .c677>d677 {
+  .c677 > d677 {
     color: red;
     margin: 678px;
   }
-  .c678>d678 {
+  .c678 > d678 {
     color: red;
     margin: 679px;
   }
-  .c679>d679 {
+  .c679 > d679 {
     color: red;
     margin: 680px;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

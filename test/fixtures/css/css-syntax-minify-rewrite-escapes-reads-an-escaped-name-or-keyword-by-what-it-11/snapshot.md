@@ -21,8 +21,9 @@ Stylesheet[0,26]
 
 ```
 a {
-  color: v\61 r(--x,WHITE);
+  color: v\61 r(--x, WHITE);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

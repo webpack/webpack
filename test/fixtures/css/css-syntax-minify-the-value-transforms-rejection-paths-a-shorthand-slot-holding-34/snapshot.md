@@ -24,8 +24,11 @@ Stylesheet[0,32]
 
 ```
 a {
-  transition: all .5s,opacity 1s;
+  transition:
+    all 0.5s,
+    opacity 1s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

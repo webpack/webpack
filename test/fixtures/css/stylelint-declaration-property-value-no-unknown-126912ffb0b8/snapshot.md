@@ -37,13 +37,17 @@ Stylesheet[0,116]
 ```
 a {
   --foo: red;
-}a {
+}
+a {
   --foo: 10px 10vh;
-}@property --foo {
+}
+
+@property --foo {
   syntax: "*";
   inherits: false;
   initial-value: 10px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

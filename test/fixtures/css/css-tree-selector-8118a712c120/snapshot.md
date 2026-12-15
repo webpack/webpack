@@ -24,6 +24,7 @@ Stylesheet[0,23]
 :lang(en en) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

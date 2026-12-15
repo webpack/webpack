@@ -24,6 +24,7 @@ Stylesheet[0,26]
 input .foo {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

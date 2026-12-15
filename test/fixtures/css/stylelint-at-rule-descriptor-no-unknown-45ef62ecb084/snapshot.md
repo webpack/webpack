@@ -28,6 +28,7 @@ Stylesheet[0,74]
   symbols: url(bar.svg);
   suffix: " ";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

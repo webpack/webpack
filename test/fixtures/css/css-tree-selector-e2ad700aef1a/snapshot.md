@@ -27,9 +27,10 @@ Stylesheet[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
-:-webkit-any(.a , .b) {
+:-webkit-any(  .a  ,  .b  ) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

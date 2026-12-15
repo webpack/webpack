@@ -20,6 +20,7 @@ Stylesheet[0,18]
 a {
   color: yel\6c ow;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

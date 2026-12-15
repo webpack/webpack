@@ -25,6 +25,7 @@ a {
   color: #ff0000;
   margin: 0 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

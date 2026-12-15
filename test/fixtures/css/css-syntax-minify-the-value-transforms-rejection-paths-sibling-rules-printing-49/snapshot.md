@@ -41,13 +41,15 @@ Stylesheet[0,54]
       t: 0;
     }
   }
-}@media a {
+}
+@media a {
   @media b {
     .y {
       t: 0;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

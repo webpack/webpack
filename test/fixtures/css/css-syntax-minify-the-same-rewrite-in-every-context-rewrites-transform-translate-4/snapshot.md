@@ -37,11 +37,12 @@ Stylesheet[0,80]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
-    transform: translate(calc(0% + 1px),calc(0% - 2vw));
+    transform: translate(calc(0% + 1px), calc(0% - 2vw));
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

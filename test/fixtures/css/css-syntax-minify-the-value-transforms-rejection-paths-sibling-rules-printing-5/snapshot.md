@@ -38,12 +38,14 @@ Stylesheet[0,28]
     y: 2;
   }
   z: 3;
-}.a {
+}
+.a {
   .b {
     y: 2;
   }
   w: 4;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

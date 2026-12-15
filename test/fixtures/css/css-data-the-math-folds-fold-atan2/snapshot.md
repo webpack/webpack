@@ -21,8 +21,9 @@ Stylesheet[0,25]
 
 ```
 a {
-  rotate: atan2(1px,-1px);
+  rotate: atan2(1px, -1px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

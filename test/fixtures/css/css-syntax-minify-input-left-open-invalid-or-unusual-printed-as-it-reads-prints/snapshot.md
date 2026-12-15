@@ -29,6 +29,7 @@ error[17,17]:eof-in-comment
 .a {
   --x: 1px (/*!k**/);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,9 +26,11 @@ Stylesheet[0,41]
 ```
 :root {
   --foo: red;
-}a {
+}
+a {
   color: --foo;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

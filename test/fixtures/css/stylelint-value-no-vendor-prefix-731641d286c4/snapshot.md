@@ -21,6 +21,7 @@ Stylesheet[0,29]
 a {
   max-width: max-content;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -18,8 +18,9 @@ Stylesheet[0,10]
 
 ```
 a {
-  p: 1.2E2;
+  p: 1.2e2;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

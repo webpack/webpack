@@ -18,5 +18,13 @@ Stylesheet[0,10]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:has() {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:has() {}
 ```

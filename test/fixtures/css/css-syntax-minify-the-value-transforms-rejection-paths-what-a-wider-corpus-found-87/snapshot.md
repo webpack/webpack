@@ -18,8 +18,9 @@ Stylesheet[0,29]
 
 ```
 a {
-  animation-delay: .41666667s;
+  animation-delay: 0.41666667s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,7 +26,7 @@ alue: Dimension[201,204] name="px" value=2 integer name[202,204] value[201,202]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 414, sha256 9be7a203ac117491
+length 416, sha256 61ed379a98158ad7
 .p {
   .a {
     top: 0;
@@ -50,7 +50,7 @@ length 414, sha256 9be7a203ac117491
   .c1 {
     z-inde
 …
-2 {
+{
     z-index: 2;
   }
   .c3 {
@@ -59,7 +59,8 @@ length 414, sha256 9be7a203ac117491
   .a {
     top: 0;
   }
-}.q {
+}
+.q {
   .b {
     top: 0;
   }
@@ -74,6 +75,7 @@ length 414, sha256 9be7a203ac117491
     left: 2px;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

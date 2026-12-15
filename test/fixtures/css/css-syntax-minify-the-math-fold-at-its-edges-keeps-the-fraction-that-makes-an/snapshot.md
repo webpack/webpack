@@ -21,8 +21,9 @@ Stylesheet[0,27]
 ```
 a {
   z-index: 0.0;
-  order: 00.000;
+  order: 00.0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

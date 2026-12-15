@@ -23,9 +23,11 @@ Stylesheet[9,31]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* foo */
 .foo > .bar {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

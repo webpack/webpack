@@ -29,6 +29,7 @@ Stylesheet[0,43]
 a {
   color: color-mix(in oklab-ish, red, blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

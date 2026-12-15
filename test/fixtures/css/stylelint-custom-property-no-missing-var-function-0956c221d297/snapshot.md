@@ -33,6 +33,7 @@ Stylesheet[0,57]
 a {
   color: var(--foo, var(--bar, var(--foobar, #000)));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

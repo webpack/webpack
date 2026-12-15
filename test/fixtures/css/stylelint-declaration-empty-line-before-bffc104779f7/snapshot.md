@@ -23,6 +23,7 @@ a {
   --custom-prop: value;
   top: 15px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,6 +23,7 @@ a {
   color: red;
   color: inherit;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

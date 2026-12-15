@@ -17,7 +17,9 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media print {}
+@media print {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

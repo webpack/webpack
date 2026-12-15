@@ -17,10 +17,17 @@ Stylesheet[0,27]
 
 ```
 @custom-media --Ape-AgeLess;
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @custom-media --Ape-AgeLess
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@custom-media --Ape-AgeLess;
 ```

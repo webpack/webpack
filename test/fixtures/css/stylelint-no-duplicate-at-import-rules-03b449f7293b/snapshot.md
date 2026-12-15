@@ -21,7 +21,9 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url("a.css");@import url("a.css");
+@import url("a.css");
+@import url("a.css");
+
 ```
 
 ## prints {"mode":"minify"}: code

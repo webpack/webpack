@@ -18,11 +18,18 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-@ImpOrt 'test' all;
+@import "test" all;
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import "test" all;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@ImpOrt 'test' all;
 ```

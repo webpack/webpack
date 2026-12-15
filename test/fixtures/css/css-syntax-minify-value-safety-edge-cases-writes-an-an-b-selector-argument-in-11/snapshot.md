@@ -23,6 +23,7 @@ Stylesheet[0,19]
 a:nth-child(1) {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -32,36 +32,33 @@ error[14143,14143]:eof-in-comment
 ## prints {"mode":"beautify"}: code
 
 ```
-length 22664, sha256 daae5ed1e55c9b0d
+length 23515, sha256 73c14f8e0d3209ff
 .p {
-  .c0>d0 {
+  .c0 > d0 {
     color: red;
     margin: 1px;
   }
-  .c1>d1 {
+  .c1 > d1 {
     color: red;
     margin: 2px;
   }
-  .c2>d2 {
+  .c2 > d2 {
     color: red;
     margin: 3px;
   }
-  .c3>d3 {
+  .c3 > d3 {
     color: red;
     margin: 4px;
-  }
-  .
 …
-
-  .c422>d422 {
+2 > d422 {
     color: red;
     margin: 423px;
   }
-  .c423>d423 {
+  .c423 > d423 {
     color: red;
     margin: 424px;
   }
-  .c424>d424 {
+  .c424 > d424 {
     color: red;
     margin: 425px;
   }
@@ -69,6 +66,7 @@ length 22664, sha256 daae5ed1e55c9b0d
     --x: 1px (/*!k*}*/);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

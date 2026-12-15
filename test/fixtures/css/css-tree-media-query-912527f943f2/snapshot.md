@@ -21,7 +21,9 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (foo:1e2/1) {}
+@media (foo:1e2/1) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

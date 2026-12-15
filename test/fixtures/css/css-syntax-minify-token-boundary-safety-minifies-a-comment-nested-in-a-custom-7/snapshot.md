@@ -21,8 +21,9 @@ Stylesheet[0,33]
 
 ```
 a {
-  --x: foo(1px/*c*/2px)/*c*/bar();
+  --x: foo(1px /*c*/ 2px)/*c*/bar();
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

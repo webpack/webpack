@@ -28,7 +28,8 @@ error[12,12]:eof-in-qualified-rule
  {
    {
      {
-       {}
+       {
+      }
     }
   }
   a: ;
@@ -36,6 +37,7 @@ error[12,12]:eof-in-qualified-rule
     -;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,8 +21,10 @@ Stylesheet[0,27]
 
 ```
 @layer test {
-  selector {}
+  selector {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

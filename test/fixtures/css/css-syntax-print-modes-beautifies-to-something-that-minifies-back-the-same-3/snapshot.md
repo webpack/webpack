@@ -40,6 +40,7 @@ Stylesheet[0,54]
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

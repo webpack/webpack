@@ -31,9 +31,10 @@ Stylesheet[0,49]
 ```
 @media (width>=600px) {
   .a {
-    width: calc(var(--w)*2);
+    width: calc(var(--w) * 2);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

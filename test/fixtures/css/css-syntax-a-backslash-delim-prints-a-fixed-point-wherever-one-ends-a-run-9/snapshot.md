@@ -32,9 +32,9 @@ warning[18,19]:invalid-escape
 
 ```
 a {
-  color: rgb(1 2 3 \
-);
+  color: rgb(1 2 3 \);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

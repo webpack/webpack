@@ -19,5 +19,13 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
+:-webkit-full-screen a {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :-wEbKiT-fUlL-sCrEeN a {}
 ```

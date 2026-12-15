@@ -24,6 +24,7 @@ Stylesheet[0,20]
 .one .two {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

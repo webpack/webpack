@@ -28,6 +28,7 @@ a {
   scrollbar-color: rebeccapurple green;
   scrollbar-color: rebeccapurple transparent;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,6 +23,7 @@ Stylesheet[0,24]
 *|button {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

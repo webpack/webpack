@@ -21,6 +21,7 @@ Stylesheet[0,26]
 a {
   animation-name: baz;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,6 +26,7 @@ Stylesheet[0,31]
 a::part(label):hover {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

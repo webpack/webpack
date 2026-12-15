@@ -32,8 +32,14 @@ Stylesheet[0,208]
 
 ```
 .foo {
-  .bar, .bar, .bar {}
+  /* stylelint-disable-next-line selector-nested-pattern */
+  .bar, /* stylelint-disable-next-line selector-nested-pattern */
+  .bar,
+  /* stylelint-disable-next-line selector-nested-pattern */
+  .bar {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

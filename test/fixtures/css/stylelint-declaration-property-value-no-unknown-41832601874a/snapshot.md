@@ -21,6 +21,7 @@ Stylesheet[0,26]
 a {
   color: -moz-initial;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -34,11 +34,17 @@ Stylesheet[0,73]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}@media print {
-  b {}
-}@media (min-width: 900px) {
-  c {}
+a {
 }
+@media print {
+  b {
+  }
+}
+@media (min-width: 900px) {
+  c {
+  }
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

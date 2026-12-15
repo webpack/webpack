@@ -21,6 +21,7 @@ Stylesheet[0,22]
 [ng\:cloak] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,6 +22,7 @@ Stylesheet[0,22]
 a {
   font: 12px "Foo Bar";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -36,14 +36,18 @@ Stylesheet[0,60]
 
 ```
 @media print {
-  .a,.b {
-    color: red;
-  }
-}@media print {
-  .b,.c {
+  .a,
+  .b {
     color: red;
   }
 }
+@media print {
+  .b,
+  .c {
+    color: red;
+  }
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

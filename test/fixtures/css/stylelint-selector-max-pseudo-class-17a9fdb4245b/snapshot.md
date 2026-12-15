@@ -33,9 +33,11 @@ Stylesheet[0,56]
 ```
 .foo:last-child {
   .bar:first-child {
-    .baz:visited {}
+    .baz:visited {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

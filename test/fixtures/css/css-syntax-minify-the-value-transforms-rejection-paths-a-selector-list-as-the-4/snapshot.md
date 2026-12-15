@@ -25,11 +25,15 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-a,b {
+a,
+b {
   color: red;
-}b,a {
+}
+b,
+a {
   top: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

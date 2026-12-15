@@ -20,7 +20,9 @@ Stylesheet[0,13]
 ## prints {"mode":"beautify"}: code
 
 ```
-a ul.list {}
+a ul.list {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

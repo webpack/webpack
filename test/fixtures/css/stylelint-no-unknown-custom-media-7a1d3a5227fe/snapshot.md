@@ -28,7 +28,9 @@ error[68,68]:eof-in-qualified-rule
 ## prints {"mode":"beautify"}: code
 
 ```
-@media screen and (--bar) {}
+@media screen and (--bar) {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

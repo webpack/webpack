@@ -25,11 +25,12 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports not (mask-image:none) {
+@supports not (mask-image: none) {
   a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Function not\",[\"Ident transform-origin\"]",
+    "why": "Beautify supports recovery separates not/or/and from following parenthesized conditions, intentionally changing function tokens into condition keywords and blocks."
+  }
+]

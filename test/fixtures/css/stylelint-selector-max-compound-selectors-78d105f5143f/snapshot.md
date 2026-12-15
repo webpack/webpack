@@ -24,6 +24,7 @@ Stylesheet[0,25]
 [type="text"] {
   top: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

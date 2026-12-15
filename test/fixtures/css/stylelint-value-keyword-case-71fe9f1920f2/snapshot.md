@@ -19,8 +19,9 @@ Stylesheet[0,26]
 
 ```
 a {
-  color: ThreeDShadow;
+  color: threedshadow;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

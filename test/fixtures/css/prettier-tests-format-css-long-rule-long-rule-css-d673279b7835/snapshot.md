@@ -25,12 +25,6 @@ Stylesheet[0,135]
 ## prints {"mode":"beautify"}: code
 
 ```
-.nuclide-resize-sensitive-container-sensor, .nuclide-resize-sensitive-container-expand, .nuclide-resize-sensitive-container-shrink {}
-```
-
-## prints {"mode":"copy"}: code
-
-```
 .nuclide-resize-sensitive-container-sensor,
 .nuclide-resize-sensitive-container-expand,
 .nuclide-resize-sensitive-container-shrink {

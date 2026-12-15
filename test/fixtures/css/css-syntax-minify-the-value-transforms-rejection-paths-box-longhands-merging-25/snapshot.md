@@ -23,6 +23,7 @@ a {
   text-emphasis: dot;
   text-emphasis-color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

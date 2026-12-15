@@ -23,8 +23,9 @@ Stylesheet[0,39]
 
 ```
 a {
-  transition: opacity 1s ease-in 2s;
+  transition: opacity/*c*/1s ease-in 2s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

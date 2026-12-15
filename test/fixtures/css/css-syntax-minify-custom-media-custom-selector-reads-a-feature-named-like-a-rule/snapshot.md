@@ -36,11 +36,14 @@ Stylesheet[0,89]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --foo (--bar: 1px);@custom-media --bar (--foo);@media (--bar) {
+@custom-media --foo (--bar: 1px);
+@custom-media --bar (--foo);
+@media (--bar) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

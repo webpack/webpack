@@ -25,24 +25,23 @@ Stylesheet[0,74299]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110385, sha256 ff5fb1f950040cf9
+length 113992, sha256 ea107cf0e4c7d6d7
 @media screen {
-  .c0>d0:hover {
+  .c0 > d0:hover {
     color: red;
     margin: 1px;
   }
-  .c1>d1:hover {
+  .c1 > d1:hover {
     color: red;
     margin: 2px;
   }
-  .c2>d2:hover {
+  .c2 > d2:hover {
     color: red;
     margin: 3px;
   }
-  .c3>d3:hover {
-    c
+  .c3 > d3:hover
 …
-z-placeholder {
+-placeholder {
     opacity: 0;
   }
   .a::placeholder {
@@ -58,6 +57,7 @@ z-placeholder {
     color: #ff0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

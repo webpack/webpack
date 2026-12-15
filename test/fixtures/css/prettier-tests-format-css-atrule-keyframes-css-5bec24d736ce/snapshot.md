@@ -263,14 +263,16 @@ Stylesheet[0,1374]
   30% {
     top: 50px;
   }
-  68%, 72% {
+  68%,
+  72% {
     left: 50px;
   }
   100% {
     top: 100px;
     left: 100%;
   }
-}@keyframes identifier {
+}
+@keyframes identifier {
   0% {
     top: 0;
     left: 0;
@@ -278,14 +280,16 @@ Stylesheet[0,1374]
   30% {
     top: 50px;
   }
-  68%,72% {
+  68%,
+  72% {
     left: 50px;
   }
   100% {
     top: 100px;
     left: 100%;
   }
-}@keyframes identifier {
+}
+@keyframes identifier {
   0% {
     top: 0;
     left: 0;
@@ -293,14 +297,16 @@ Stylesheet[0,1374]
   30% {
     top: 50px;
   }
-  68%, 72% {
+  68%,
+  72% {
     left: 50px;
   }
   100% {
     top: 100px;
     left: 100%;
   }
-}@keyframes identifier {
+}
+@keyframes identifier {
   0% {
     top: 0;
     left: 0;
@@ -308,14 +314,16 @@ Stylesheet[0,1374]
   30% {
     top: 50px;
   }
-  68%, 72% {
+  68%,
+  72% {
     left: 50px;
   }
   100% {
     top: 100px;
     left: 100%;
   }
-}@keyframes identifier {
+}
+@keyframes identifier {
   0% {
     top: 0;
     left: 0;
@@ -323,50 +331,63 @@ Stylesheet[0,1374]
   30% {
     top: 50px;
   }
-  68% , 72% {
+  68%,
+  72% {
     left: 50px;
   }
   100% {
     top: 100px;
     left: 100%;
   }
-}@keyframes identifier {
+}
+@keyframes identifier {
   0% {
     top: 0;
+
     left: 0;
   }
+
   30% {
     top: 50px;
   }
-  68% , 72% {
+
+  68%,
+  72% {
     left: 50px;
   }
+
   100% {
     top: 100px;
+
     left: 100%;
   }
-}@keyframes identifier {
+}
+@keyframes identifier {
   from {
     margin-top: 50px;
   }
   to {
     margin-top: 100px;
   }
-}@keyframes identifier {
+}
+@keyframes identifier {
   from {
     margin-top: 50px;
   }
   to {
     margin-top: 100px;
   }
-}@keyframes identifier {
+}
+@keyframes identifier {
   from {
     margin-top: 50px;
   }
+
   to {
     margin-top: 100px;
   }
-}@-webkit-keyframes identifier {
+}
+@-webkit-keyframes identifier {
   0% {
     opacity: 0;
     top: 4rem;
@@ -376,6 +397,7 @@ Stylesheet[0,1374]
     top: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

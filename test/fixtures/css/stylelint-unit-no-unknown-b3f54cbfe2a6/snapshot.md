@@ -21,6 +21,7 @@ Stylesheet[0,26]
 a {
   font-size: @fs10pix;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

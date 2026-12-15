@@ -60,15 +60,22 @@ Stylesheet[0,98]
 ## prints {"mode":"beautify"}: code
 
 ```
-e > f, b + e + a {
-  color: red;
-}c {
-  color: red;
-}a d {
-  color: red;
-}z, f + a, y {
+e > f,
+b + e + a {
   color: red;
 }
+c {
+  color: red;
+}
+a d {
+  color: red;
+}
+z,
+f + a,
+y {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

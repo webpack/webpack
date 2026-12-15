@@ -14,4 +14,17 @@ Stylesheet[15,15]
 
 ```
 /*!copyright */
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+/*!copyright */
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*!copyright */
 ```

@@ -30,9 +30,11 @@ Stylesheet[0,62]
 ```
 ::-webkit-scrollbar-button {
   &:horizontal {
-    &:decrement {}
+    &:decrement {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

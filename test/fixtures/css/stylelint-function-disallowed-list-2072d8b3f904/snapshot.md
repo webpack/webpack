@@ -20,8 +20,9 @@ Stylesheet[0,30]
 
 ```
 a {
-  transform: MATRIX3d(a1);
+  transform: matrix3d(a1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,9 +27,10 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-:is([data-value="a,b"],.b) c {
+:is([data-value="a,b"], .b) c {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

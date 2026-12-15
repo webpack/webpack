@@ -25,8 +25,9 @@ Stylesheet[0,34]
 
 ```
 a {
-  transform: rotate3d(0,1,0,37deg);
+  transform: rotate3d(0, 1, 0, 37deg);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

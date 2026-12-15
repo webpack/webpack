@@ -24,8 +24,10 @@ Stylesheet[0,102]
 
 ```
 a {
-  grid-template-areas: "head head" "nav  main" "nav  foot";
+  grid-template-areas:
+		/* "" */ "head head" "nav  main" /* "a b c" */ "nav  foot" /* "" */;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

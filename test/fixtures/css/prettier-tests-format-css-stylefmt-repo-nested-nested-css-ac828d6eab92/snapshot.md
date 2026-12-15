@@ -41,7 +41,8 @@ Stylesheet[0,188]
 ```
 .foo {
   font-size: 12px;
-  >.nested-1 {
+
+  > .nested-1 {
     padding: 10px;
     .nested-2-1 {
       color: red;
@@ -51,6 +52,7 @@ Stylesheet[0,188]
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

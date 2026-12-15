@@ -32,11 +32,13 @@ Stylesheet[0,65]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m screen;@media ((--m) and (hover)) {
+@custom-media --m screen;
+@media ((--m) and (hover)) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -34,8 +34,9 @@ Stylesheet[0,77]
 
 ```
 a {
-  background-image: url('foo.css'), url('bar.css'), url('baz.css');
+  background-image: url("foo.css"), url("bar.css"), url("baz.css");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

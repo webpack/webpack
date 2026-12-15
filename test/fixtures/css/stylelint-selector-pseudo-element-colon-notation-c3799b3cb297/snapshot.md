@@ -30,9 +30,12 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:before, a:after, a:first-letter {
+a:before,
+a:after,
+a:first-letter {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

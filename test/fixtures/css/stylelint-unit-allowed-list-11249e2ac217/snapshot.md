@@ -28,6 +28,7 @@ Stylesheet[0,53]
 a {
   background: linear-gradient(180deg, red, blue);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

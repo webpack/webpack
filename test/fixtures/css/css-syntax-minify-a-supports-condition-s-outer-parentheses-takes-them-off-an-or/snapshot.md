@@ -29,11 +29,12 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports ((display:grid) or (x)) {
+@supports ((display: grid) or (x)) {
   a {
     b: c;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

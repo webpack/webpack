@@ -26,8 +26,9 @@ Stylesheet[0,33]
 
 ```
 a {
-  color: var(--x,oklch(.7 .1 20));
+  color: var(--x, oklch(.7 .1 20));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

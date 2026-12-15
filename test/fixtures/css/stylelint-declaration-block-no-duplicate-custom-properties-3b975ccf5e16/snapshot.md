@@ -24,6 +24,7 @@ a {
   --custom-ignored-property: 1;
   --custom-ignored-property: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

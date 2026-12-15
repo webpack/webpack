@@ -20,8 +20,9 @@ Stylesheet[0,30]
 
 ```
 a {
-  color: camelCase(value);
+  color: camelcase(value);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

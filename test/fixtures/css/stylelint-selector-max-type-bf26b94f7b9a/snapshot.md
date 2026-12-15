@@ -34,9 +34,11 @@ Stylesheet[0,66]
 ```
 @supports (display: grid) {
   @media (min-width: 10rem) {
-    div {}
+    div {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

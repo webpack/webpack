@@ -32,13 +32,14 @@ warning[3,4]:invalid-escape
 
 ```
 a {
-  b/**/\
- {
+  b/**/\ {
     color: red;
   }
-}c {
+}
+c {
   color: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,6 +21,7 @@ Stylesheet[0,37]
 my-type {
   --custom-property-set: {};
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

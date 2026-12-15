@@ -26,10 +26,11 @@ warning[9,10]:missing-qualified-rule-block
 
 ```
 a {
-  *zoom:1;
+  *zoom: 1;
   _height: 1px;
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

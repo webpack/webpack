@@ -25,6 +25,7 @@ Stylesheet[0,44]
 a {
   -webkit-transition: foo 0.008s linear;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

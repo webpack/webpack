@@ -21,6 +21,7 @@ Stylesheet[0,16]
 a {
   foo: 10px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

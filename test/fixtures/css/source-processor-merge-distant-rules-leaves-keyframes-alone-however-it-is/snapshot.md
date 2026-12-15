@@ -36,13 +36,16 @@ Stylesheet[0,68]
   to {
     opacity: 1;
   }
-}.b {
+}
+.b {
   margin: 0;
-}@keyframes k {
+}
+@keyframes k {
   from {
     opacity: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

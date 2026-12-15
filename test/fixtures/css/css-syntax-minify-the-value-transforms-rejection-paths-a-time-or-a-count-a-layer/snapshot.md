@@ -34,6 +34,7 @@ Stylesheet[0,47]
 a {
   animation: 1s ease 0s 1 normal none running x;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

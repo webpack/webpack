@@ -25,7 +25,9 @@ Stylesheet[0,43]
 ```
 .a {
   transition: all 500ms;
-}@import url(x.css);
+}
+@import url(x.css);
+
 ```
 
 ## prints {"mode":"minify"}: code

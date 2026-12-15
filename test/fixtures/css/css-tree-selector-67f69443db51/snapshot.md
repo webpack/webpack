@@ -22,6 +22,7 @@ Stylesheet[0,22]
 ::slotted() {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

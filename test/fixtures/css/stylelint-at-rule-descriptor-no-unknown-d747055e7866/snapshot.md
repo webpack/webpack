@@ -22,6 +22,7 @@ Stylesheet[0,30]
 @counter-style foo {
   bar: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

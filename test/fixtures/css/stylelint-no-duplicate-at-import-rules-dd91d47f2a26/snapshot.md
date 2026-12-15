@@ -24,7 +24,9 @@ Stylesheet[0,44]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url('a.css') tv;@import 'a.css' tv;
+@import url("a.css") tv;
+@import "a.css" tv;
+
 ```
 
 ## prints {"mode":"minify"}: code

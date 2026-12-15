@@ -18,10 +18,17 @@ Stylesheet[0,13]
 
 ```
 @import boom!;
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 @import boom!
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import boom!;
 ```

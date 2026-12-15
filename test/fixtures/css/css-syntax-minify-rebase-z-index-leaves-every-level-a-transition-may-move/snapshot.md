@@ -34,10 +34,12 @@ Stylesheet[0,80]
 .a {
   z-index: 10;
   transition: 1s;
-}.b {
+}
+.b {
   z-index: 2000;
   transition: opacity 1s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -51,14 +51,17 @@ Stylesheet[0,104]
 
 ```
 g > .b {
-  fill: rgba(0,0,255,0.5);
-}@media (min-width: 0px) {
+  fill: rgba(0, 0, 255, 0.5);
+}
+@media (min-width: 0px) {
   .e {
     fill: red;
   }
-}.p {
+}
+.p {
   user-select: none;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,6 +28,7 @@ Stylesheet[0,35]
 .a:is(:is(::-ms-expand)) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

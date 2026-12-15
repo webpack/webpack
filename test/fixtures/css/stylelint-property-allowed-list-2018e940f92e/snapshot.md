@@ -24,6 +24,7 @@ a {
   overflow: hidden;
   background-size: cover;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

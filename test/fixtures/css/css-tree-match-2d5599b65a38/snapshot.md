@@ -20,8 +20,9 @@ Stylesheet[0,12]
 
 ```
 a {
-  p: 1px 2hz;
+  p: 1px 2Hz;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,6 +24,7 @@ Stylesheet[0,20]
 a {
   p: hypot(3px, 4px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

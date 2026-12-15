@@ -26,9 +26,10 @@ Stylesheet[0,134]
 a {
   text-decoration-line: line-through;
   text-decoration-style: double;
-  text-decoration-color: CanvasText;
+  text-decoration-color: canvastext;
   text-decoration-thickness: from-font;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

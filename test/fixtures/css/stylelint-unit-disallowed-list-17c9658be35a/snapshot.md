@@ -24,6 +24,7 @@ Stylesheet[0,31]
 a::before10px {
   margin: 10em;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -193,6 +193,7 @@ Stylesheet[0,835]
 
 ```
 .font {
+  /* No space */
   font: 1rem/1;
   --custom-font: 1rem/1;
   font: var(--size)/2;
@@ -201,24 +202,31 @@ Stylesheet[0,835]
   font: min(1px, 2px)/2;
   font: max(1px, 2px)/2;
   font: clamp(1px, 2px, 3px)/2;
+
+  /* Space around */
   font: 1rem / 1;
-  --font: 1rem   /   1;
+  --font: 1rem / 1;
   font: --custom(1px) / 2;
-  --font: --custom(1px)   /   2;
+  --font: --custom(1px) / 2;
   font: calc(var(--size) / 2) / 2;
   font: min(1px, 2px) / 2;
   font: max(1px, 2px) / 2;
   font: clamp(1px, 2px, 3px) / 2;
   font: --custom(1px) / 2;
+
+  /* Space before */
   font: 1rem /1;
-  --font: 1rem   /1;
-  font: --custom(1px) /2;
-  --font: --custom(1px)   /2;
-  font: 1rem/ 1;
-  --font: 1rem/   1;
-  font: --custom(1px)/ 2;
-  --font: --custom(1px)/   2;
+  --font: 1rem /1;
+  font: --custom(1px) / 2; /* Bug*/
+  --font: --custom(1px) / 2; /* Bug*/
+
+  /* Space after */
+  font: 1rem/1; /* Bug*/
+  --font: 1rem/1; /* Bug*/
+  font: --custom(1px)/2; /* Bug*/
+  --font: --custom(1px)/2; /* Bug*/
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,6 +25,7 @@ Stylesheet[0,35]
 a {
   font: italic 16px "SomeFont";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

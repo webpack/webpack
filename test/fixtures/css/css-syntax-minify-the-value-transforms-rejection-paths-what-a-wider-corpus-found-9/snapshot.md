@@ -27,6 +27,7 @@ a {
   animation: x 1s linear;
   animation-timing-function: ease;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

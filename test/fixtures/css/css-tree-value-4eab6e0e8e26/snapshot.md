@@ -21,8 +21,9 @@ Stylesheet[0,42]
 
 ```
 a {
-  p: (x+/**/1);
+  p: (/*test*/x/*test*/+/*test*/1/*test*/);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

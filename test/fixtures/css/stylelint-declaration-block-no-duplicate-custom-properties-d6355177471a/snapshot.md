@@ -32,6 +32,7 @@ Stylesheet[0,98]
     --custom-property: white;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,6 +25,7 @@ warning[17,18]:unexpected-right-curly-bracket
 .test {
   //color:red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

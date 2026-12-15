@@ -23,12 +23,13 @@ Stylesheet[0,15]
 
 ```
 a {
-  ~b {
+  ~ b {
     c {
       top: 0;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

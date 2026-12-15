@@ -14,4 +14,17 @@ Stylesheet[11,11]
 
 ```
 /*!te**st*/
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+/*!te**st*/
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/*!te**st*/
 ```

@@ -22,6 +22,7 @@ Stylesheet[0,20]
 [global]] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

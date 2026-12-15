@@ -21,5 +21,13 @@ Stylesheet[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (video-color-gamut: rec2020) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (video-color-gamut: rec2020) {}
 ```

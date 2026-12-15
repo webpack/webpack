@@ -23,8 +23,11 @@ Stylesheet[0,45]
 
 ```
 a {
-  font-family: Comic Sans, serif;
+  font-family:
+    Comic/* foo */Sans,
+    serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -41,9 +41,14 @@ Stylesheet[73,293]
 ## prints {"mode":"beautify"}: code
 
 ```
-div[class*="foo"], div[id*="foo"], div[data-foo*="foo"] {
+/* stylelint-disable-next-line selector-attribute-name-disallowed-list */
+div[class*="foo"], /* stylelint-disable-next-line selector-attribute-name-disallowed-list */
+div[id*="foo"],
+/* stylelint-disable-next-line selector-attribute-name-disallowed-list */
+div[data-foo*="foo"] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

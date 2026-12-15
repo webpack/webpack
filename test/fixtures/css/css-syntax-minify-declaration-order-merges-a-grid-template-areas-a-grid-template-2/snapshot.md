@@ -23,9 +23,10 @@ Stylesheet[0,46]
 
 ```
 a {
-  grid-template: "a"1fr/1fr;
+  grid-template: "a" 1fr/1fr;
   grid-auto-flow: row;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,9 +24,11 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:before, a:after {
+a:before,
+a:after {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

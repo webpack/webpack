@@ -33,6 +33,7 @@ Stylesheet[0,46]
 a {
   margin: calc(2px + 1px) calc(1px + 1px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

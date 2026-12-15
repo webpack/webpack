@@ -29,9 +29,10 @@ Stylesheet[0,51]
 @keyframes k {
   0% {
     width: 10px;
-    width: calc(var(--w)*2);
+    width: calc(var(--w) * 2);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

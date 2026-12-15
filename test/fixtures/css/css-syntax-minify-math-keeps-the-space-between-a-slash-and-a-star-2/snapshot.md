@@ -29,11 +29,12 @@ Stylesheet[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (width:calc(10px / *2)) {
+@media (width: calc(10px / *2)) {
   a {
     b: c;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

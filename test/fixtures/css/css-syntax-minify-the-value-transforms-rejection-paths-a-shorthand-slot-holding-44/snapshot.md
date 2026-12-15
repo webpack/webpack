@@ -28,8 +28,11 @@ Stylesheet[0,43]
 
 ```
 a {
-  transition: opacity 1s ease,color 1s ease;
+  transition:
+    opacity 1s ease,
+    color 1s ease;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

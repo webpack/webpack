@@ -34,11 +34,12 @@ Stylesheet[0,73]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
-    transform: translate3d(1px,0,calc(0% + 2px));
+    transform: translate3d(1px, 0, calc(0% + 2px));
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

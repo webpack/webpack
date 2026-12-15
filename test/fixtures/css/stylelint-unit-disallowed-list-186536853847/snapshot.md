@@ -22,11 +22,12 @@ Stylesheet[0,42]
 ## prints {"mode":"beautify"}: code
 
 ```
-@MEDIA print {
+@media print {
   body {
     font-size: 60dpi;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

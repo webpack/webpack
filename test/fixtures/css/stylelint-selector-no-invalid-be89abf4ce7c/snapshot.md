@@ -22,5 +22,13 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
+.foo:has(::before) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .foo:has(::before) {}
 ```

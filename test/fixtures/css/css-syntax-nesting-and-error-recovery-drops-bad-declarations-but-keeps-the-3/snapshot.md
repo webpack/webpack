@@ -24,6 +24,7 @@ a {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

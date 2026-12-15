@@ -24,37 +24,38 @@ Stylesheet[0,70694]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 126703, sha256 b62900c4559942eb
+length 130704, sha256 f414d1623c4338bb
 @function --f() {
   .q {
-    .c0>d0 {
+    .c0 > d0 {
       color: red;
       margin: 1px;
     }
-    .c1>d1 {
+    .c1 > d1 {
       color: red;
       margin: 2px;
     }
-    .c2>d2 {
+    .c2 > d2 {
       color: red;
       margin: 3px;
     }
-    .c3
+ 
 …
-    .c1997>d1997 {
+997 > d1997 {
       color: red;
       margin: 1998px;
     }
-    .c1998>d1998 {
+    .c1998 > d1998 {
       color: red;
       margin: 1999px;
     }
-    .c1999>d1999 {
+    .c1999 > d1999 {
       color: red;
       margin: 2000px;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

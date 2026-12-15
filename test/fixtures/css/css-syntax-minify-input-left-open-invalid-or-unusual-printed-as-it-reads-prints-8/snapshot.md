@@ -42,6 +42,7 @@ warning[13,14]:unexpected-right-curly-bracket
     b: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

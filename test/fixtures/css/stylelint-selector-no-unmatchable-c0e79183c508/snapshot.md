@@ -21,5 +21,13 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
+a:first-child::before {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a:first-child::before {}
 ```

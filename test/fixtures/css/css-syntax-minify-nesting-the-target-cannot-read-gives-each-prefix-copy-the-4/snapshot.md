@@ -45,9 +45,11 @@ a {
   &:hover {
     color-scheme: light dark;
   }
-}b {
-  color: light-dark(red,blue);
 }
+b {
+  color: light-dark(red, blue);
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

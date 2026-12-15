@@ -18,9 +18,7 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-  color: red;
-}
+"a {\n  /*\r\n*/\n  color: red;\n}\n"
 ```
 
 ## prints {"mode":"minify"}: code

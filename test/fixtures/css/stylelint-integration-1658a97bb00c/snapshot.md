@@ -21,6 +21,7 @@ Stylesheet[0,15]
 a {
   bar: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,8 +21,9 @@ Stylesheet[0,31]
 
 ```
 a {
-  transform: rotateZ(1deg,2deg);
+  transform: rotateZ(1deg, 2deg);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

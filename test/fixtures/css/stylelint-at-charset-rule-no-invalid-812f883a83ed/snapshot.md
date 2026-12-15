@@ -17,7 +17,8 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "utf-8";
+@charset /* foo */ "utf-8";
+
 ```
 
 ## prints {"mode":"copy"}: code

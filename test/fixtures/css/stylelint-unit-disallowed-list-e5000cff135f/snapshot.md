@@ -26,11 +26,12 @@ Stylesheet[0,54]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (MIN-WIDTH: 960px) {
+@media (min-width: 960px) {
   body {
     font-size: 13em;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

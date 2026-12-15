@@ -22,8 +22,9 @@ Stylesheet[0,29]
 
 ```
 a {
-  display: BLOCK !import;
+  display: block !import;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

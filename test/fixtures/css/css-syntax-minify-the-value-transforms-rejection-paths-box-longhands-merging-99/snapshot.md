@@ -26,6 +26,7 @@ Stylesheet[0,30]
 ::-ms-expand:is(.b) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

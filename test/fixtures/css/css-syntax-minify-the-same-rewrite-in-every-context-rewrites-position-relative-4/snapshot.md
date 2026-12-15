@@ -30,7 +30,7 @@ Stylesheet[0,90]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
     position: relative;
     display: block;
@@ -38,6 +38,7 @@ Stylesheet[0,90]
     line-height: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -39,11 +39,19 @@ Stylesheet[0,86]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import "a.css" tv, (min-width : 500px);@import url(a.css) (  min-width:500px   ), tv;
+@import "a.css" tv, (min-width: 500px);
+@import url(a.css) (min-width: 500px), tv;
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import "a.css" tv,(width>=500px);@import url(a.css) (width>=500px),tv;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import "a.css" tv, (min-width : 500px);@import url(a.css) (  min-width:500px   ), tv;
 ```

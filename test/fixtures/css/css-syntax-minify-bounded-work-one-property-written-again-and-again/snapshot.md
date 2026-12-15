@@ -25,7 +25,7 @@ Stylesheet[0,268893]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 348895, sha256 3985eb74bc48477c
+length 348896, sha256 ce488714c8ba8eb4
 a {
   pppppp: x0;
   pppppp: x1;
@@ -42,7 +42,6 @@ a {
   pppppp: x12;
   pppppp: x
 …
-
   pppppp: x19989;
   pppppp: x19990;
   pppppp: x19991;
@@ -55,6 +54,7 @@ a {
   pppppp: x19998;
   pppppp: x19999;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

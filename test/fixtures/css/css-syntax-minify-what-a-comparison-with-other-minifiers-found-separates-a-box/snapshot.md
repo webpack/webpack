@@ -32,6 +32,7 @@ Stylesheet[0,43]
 a {
   box-shadow: 0 0 0 2px rgb(var(--p)) inset;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

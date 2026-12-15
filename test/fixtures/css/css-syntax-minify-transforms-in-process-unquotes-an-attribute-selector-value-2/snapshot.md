@@ -21,9 +21,10 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[href='x'] {
+a[href="x"] {
   b: c;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

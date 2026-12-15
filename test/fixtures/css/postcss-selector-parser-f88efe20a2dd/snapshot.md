@@ -33,9 +33,11 @@ Stylesheet[0,64]
 ## prints {"mode":"beautify"}: code
 
 ```
-[name="james"][name="ed"],[name="snakeman"][name="a"] {
+[name="james"][name="ed"],
+[name="snakeman"][name="a"] {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

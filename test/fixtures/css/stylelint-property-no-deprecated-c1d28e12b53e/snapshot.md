@@ -24,6 +24,7 @@ a {
   -moz-box-flex: revert;
   -moz-box-pack: start;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

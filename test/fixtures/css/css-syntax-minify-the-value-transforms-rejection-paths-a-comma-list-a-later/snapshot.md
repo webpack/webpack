@@ -29,8 +29,11 @@ Stylesheet[0,54]
 ```
 a {
   animation: spin 1s;
-  animation: spin 1s,-webkit-spin 1s;
+  animation:
+    spin 1s,
+    -webkit-spin 1s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

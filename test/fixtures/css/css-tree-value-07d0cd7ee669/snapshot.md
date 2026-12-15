@@ -19,8 +19,9 @@ Stylesheet[0,24]
 
 ```
 a {
-  p: (x);
+  p: (/*test*/x/*test*/);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

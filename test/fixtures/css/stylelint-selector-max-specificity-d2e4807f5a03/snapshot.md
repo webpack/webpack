@@ -36,10 +36,12 @@ Stylesheet[0,43]
 .cd {
   @media print {
     .de {
-      & + .fg {}
+      & + .fg {
+      }
     }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

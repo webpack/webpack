@@ -23,6 +23,7 @@ Stylesheet[0,23]
 a {
   --var: !important ();
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

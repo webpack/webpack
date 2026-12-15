@@ -37,6 +37,7 @@ Stylesheet[0,59]
   }
   @namespace x url(u);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

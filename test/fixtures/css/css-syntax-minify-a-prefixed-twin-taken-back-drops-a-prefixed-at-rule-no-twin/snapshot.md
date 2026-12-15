@@ -31,11 +31,13 @@ Stylesheet[0,54]
   from {
     x: 1;
   }
-}@keyframes a {
+}
+@keyframes a {
   from {
     x: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,11 +19,19 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-@page bar:verso {}
+@page bar:verso {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @page bar:verso{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@page bar:verso {}
 ```

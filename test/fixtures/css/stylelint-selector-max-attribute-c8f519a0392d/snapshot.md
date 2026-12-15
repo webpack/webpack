@@ -23,5 +23,13 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
+[type="text"][name="message"] {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 [type="text"][name="message"] {}
 ```

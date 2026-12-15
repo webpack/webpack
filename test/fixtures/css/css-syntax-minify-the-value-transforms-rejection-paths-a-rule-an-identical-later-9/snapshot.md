@@ -33,11 +33,13 @@ Stylesheet[0,34]
   .b {
     color: red;
   }
-}.c {
+}
+.c {
   .b {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

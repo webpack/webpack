@@ -21,8 +21,10 @@ Stylesheet[0,40]
 
 ```
 @supports ([="a"]) {
-  @view-transition {}
+  @view-transition /**/ {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

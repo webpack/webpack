@@ -18,8 +18,9 @@ Stylesheet[0,25]
 
 ```
 a {
-  font-stretch: CONDENSED;
+  font-stretch: condensed;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -76,27 +76,36 @@ Stylesheet[0,534]
   system: cyclic;
   symbols: "\1F44D";
   suffix: " ";
-}@counter-style identifier {
-  system: cyclic;
-  symbols: "\1F44D";
-  suffix: " ";
-}@counter-style identifier {
-  system: cyclic;
-  symbols: "\1F44D";
-  suffix: " ";
-}@counter-style identifier {
-  system: cyclic;
-  symbols: "\1F44D";
-  suffix: " ";
-}@counter-style identifier {
-  system: cyclic;
-  symbols: "\1F44D";
-  suffix: " ";
-}@counter-style identifier {
+}
+@counter-style identifier {
   system: cyclic;
   symbols: "\1F44D";
   suffix: " ";
 }
+@counter-style identifier {
+  system: cyclic;
+  symbols: "\1F44D";
+  suffix: " ";
+}
+@counter-style identifier {
+  system: cyclic;
+  symbols: "\1F44D";
+  suffix: " ";
+}
+@counter-style identifier {
+  system: cyclic;
+  symbols: "\1F44D";
+  suffix: " ";
+}
+
+@counter-style identifier {
+  system: cyclic;
+
+  symbols: "\1F44D";
+
+  suffix: " ";
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

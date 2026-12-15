@@ -32,8 +32,9 @@ Stylesheet[0,60]
 
 ```
 a {
-  color: color-mix(in srgb,hsl(209.32 16.5% 53.41%) 20%,red);
+  color: color-mix(in srgb, hsl(209.32 16.5% 53.41%) 20%, red);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

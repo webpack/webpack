@@ -24,7 +24,7 @@ s[9003]: Declaration[114836,114851] name="margin-left" name[114836,114847] value
 ## prints {"mode":"beautify"}: code
 
 ```
-length 150871, sha256 aef414d9d5cff051
+length 150872, sha256 023bb03f6515ecec
 .root {
   --v0: 0;
   --v1: 1;
@@ -44,7 +44,7 @@ length 150871, sha256 aef414d9d5cff051
   --v15: 15;
   --
 …
---v8993: 8993;
+-v8993: 8993;
   --v8994: 8994;
   --v8995: 8995;
   --v8996: 8996;
@@ -56,6 +56,7 @@ length 150871, sha256 aef414d9d5cff051
   margin-bottom: 3px;
   margin-left: 4px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

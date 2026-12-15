@@ -19,6 +19,7 @@ Stylesheet[0,5]
  {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

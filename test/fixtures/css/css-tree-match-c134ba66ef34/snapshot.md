@@ -21,6 +21,7 @@ Stylesheet[0,15]
 a {
   p: sin(45deg);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

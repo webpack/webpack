@@ -1,0 +1,21 @@
+/* heading */
+.a { /* before */ color:red; /* after */
+
+/* next */ background:white;
+}
+/* between */
+.b /* selector */,.c { color:rgb(0,/* channel */0,0); }
+.empty { /* only */ }
+.boundaries { color:/* leading */red/* trailing */; --value:/* custom leading */red/* custom trailing */; --empty:/* empty value */; }
+.names { color/* : in comment */:red; --value/* name */:blue; }
+.important { color:red/* before important */!/* inside important */important; }
+.custom-important { --value:red/* custom important */!important; --empty:/* empty important */!important; }
+.last { width:1px
+/* last declaration */ }
+/* first */ /* second */
+/* multiline
+ * documentation
+ */
+.opaque { --value:a/* token */b; width:var(--value,/* fallback */1px); }
+/*! license */ /* adjacent */
+/* end */

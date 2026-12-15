@@ -21,6 +21,7 @@ Stylesheet[0,26]
 a {
   --custom-property: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

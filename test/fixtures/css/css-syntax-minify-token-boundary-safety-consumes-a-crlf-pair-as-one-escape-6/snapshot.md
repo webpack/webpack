@@ -18,7 +18,7 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-".\\41\rbc {\n  color: red;\n}"
+".\\41\rbc {\n  color: red;\n}\n"
 ```
 
 ## prints {"mode":"minify"}: code

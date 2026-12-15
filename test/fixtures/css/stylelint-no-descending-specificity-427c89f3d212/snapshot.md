@@ -69,17 +69,23 @@ Stylesheet[0,131]
 ```
 .a .b .c {
   color: red;
-}.b .c {
-  color: red;
-}.c {
-  color: red;
-}.d .b .c {
-  color: red;
-}.b .c {
-  color: red;
-}.c {
+}
+.b .c {
   color: red;
 }
+.c {
+  color: red;
+}
+.d .b .c {
+  color: red;
+}
+.b .c {
+  color: red;
+}
+.c {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

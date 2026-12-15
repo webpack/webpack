@@ -21,6 +21,7 @@ Stylesheet[0,25]
 a {
   background: u\72 l("a");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

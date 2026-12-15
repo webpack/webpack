@@ -19,5 +19,13 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
+:horizontal:decrement {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :horizontal:decrement {}
 ```

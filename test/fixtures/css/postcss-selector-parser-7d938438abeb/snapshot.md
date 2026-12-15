@@ -27,9 +27,10 @@ Stylesheet[0,55]
 ## prints {"mode":"beautify"}: code
 
 ```
-.btn-group>.btn:last-child:not(:first-child) {
+.btn-group > .btn:last-child:not(:first-child) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

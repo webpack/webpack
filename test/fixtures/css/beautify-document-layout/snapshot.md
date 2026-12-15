@@ -39,8 +39,9 @@ Stylesheet[0,117]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-width:600px) {
-  .card,.panel {
+@media (min-width: 600px) {
+  .card,
+  .panel {
     color: red;
     --tokens: first
   second;
@@ -51,6 +52,7 @@ second";
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
@@ -63,8 +65,9 @@ second";&:hover{margin:0}}}
 ## prints {"mode":"beautify","printWidth":40,"tabWidth":4,"source":"input.css"}: code
 
 ```
-@media (min-width:600px) {
-    .card,.panel {
+@media (min-width: 600px) {
+    .card,
+    .panel {
         color: red;
         --tokens: first
   second;
@@ -75,6 +78,7 @@ second";
         }
     }
 }
+
 ```
 
 ## prints {"mode":"minify","printWidth":10,"tabWidth":8}: code
@@ -91,4 +95,22 @@ second";&:hover{margin:0}}}
   second;content:"first\
 second";&:hover{margin:0}}}
 
+```
+
+## prints {"mode":"beautify","as":"block-contents"}: code
+
+```
+@media (min-width: 600px) {
+  .card,
+  .panel {
+    color: red;
+    --tokens: first
+  second;
+    content: "first\
+second";
+    &:hover {
+      margin: 0;
+    }
+  }
+}
 ```

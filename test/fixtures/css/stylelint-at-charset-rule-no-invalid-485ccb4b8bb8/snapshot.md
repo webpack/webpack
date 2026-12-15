@@ -23,7 +23,9 @@ Stylesheet[0,35]
 ```
 a {
   color: red;
-}@charset "utf-8";
+}
+@charset "utf-8";
+
 ```
 
 ## prints {"mode":"minify"}: code

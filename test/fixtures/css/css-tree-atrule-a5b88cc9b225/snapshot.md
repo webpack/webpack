@@ -26,11 +26,14 @@ Stylesheet[0,153]
 ## prints {"mode":"beautify"}: code
 
 ```
-@atrule x,y f(/*test*/1/*test*/+/*test*/2/*test*/) {
-  s {
-    p: v;
-  }
+@atrule /*test*/x/*test*/,/*test*/y/*test*/ f(/*test*/1/*test*/+/*test*/2/*test*/)/*test*/ {
+  /*test*/
+  s/*test*/ {
+    /*test*/
+    p/*test*/:/*test*/ v /*test*/;
+  } /*test*/
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

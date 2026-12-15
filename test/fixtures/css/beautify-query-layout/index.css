@@ -1,0 +1,4 @@
+@media not screen and (color) , print and (color) {}
+@custom-media --only-medium-screen (    width    >=500px     ) and (width<=    1200px    );
+@media (  width > 1024px  ),(500px <= width <= 1200px) {}
+@media (future-token   >  100px),(width > = 100px) {}

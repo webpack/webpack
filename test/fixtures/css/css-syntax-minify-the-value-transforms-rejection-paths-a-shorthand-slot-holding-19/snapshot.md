@@ -24,6 +24,7 @@ Stylesheet[0,30]
 a {
   column-rule: medium none red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

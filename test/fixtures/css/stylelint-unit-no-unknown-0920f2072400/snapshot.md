@@ -22,6 +22,7 @@ Stylesheet[0,21]
 a {
   width: foo(1x);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

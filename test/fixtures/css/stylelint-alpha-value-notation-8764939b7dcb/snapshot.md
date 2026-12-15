@@ -27,6 +27,7 @@ error[33,33]:eof-in-qualified-rule
 a {
   shape-image-threshold: 50%;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

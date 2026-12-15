@@ -20,9 +20,10 @@ Stylesheet[0,55]
 
 ```
 @font-face {
-  font-family: 'foo';
+  font-family: "foo";
   src: url(@variable);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

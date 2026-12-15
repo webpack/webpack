@@ -15,3 +15,9 @@ Stylesheet[21,21]
 ```
 "/*\r\n TODO: comment */"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+"/*\r\n TODO: comment */\n"
+```

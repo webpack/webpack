@@ -23,11 +23,19 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-@scope (a) to (&) {}
+@scope (a) to (&) {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @scope(a) to (&){}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (a) to (&) {}
 ```

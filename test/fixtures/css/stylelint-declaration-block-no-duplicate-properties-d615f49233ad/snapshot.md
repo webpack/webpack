@@ -26,6 +26,7 @@ a {
   scrollbar-color: red #000;
   scrollbar-color: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

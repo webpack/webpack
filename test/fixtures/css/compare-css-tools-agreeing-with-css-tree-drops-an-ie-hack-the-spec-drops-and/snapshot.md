@@ -33,7 +33,7 @@ warning[10,11]:missing-qualified-rule-block warning[53,54]:missing-qualified-rul
 
 ```
 .a {
-  *zoom:1;
+  *zoom: 1;
   _display: inline;
   -webkit-box: 2;
   --v: 3;
@@ -41,6 +41,7 @@ warning[10,11]:missing-qualified-rule-block warning[53,54]:missing-qualified-rul
   \61: 5;
   -\62: 6;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

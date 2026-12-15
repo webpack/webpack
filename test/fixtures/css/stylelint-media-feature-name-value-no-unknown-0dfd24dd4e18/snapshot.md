@@ -27,5 +27,13 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media screen and (width <= 1000kHz) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media screen and (width <= 1000khz) {}
 ```

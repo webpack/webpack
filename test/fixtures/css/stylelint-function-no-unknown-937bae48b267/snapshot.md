@@ -20,8 +20,9 @@ Stylesheet[0,28]
 
 ```
 a {
-  transform: UNKNOWN(4);
+  transform: unknown(4);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

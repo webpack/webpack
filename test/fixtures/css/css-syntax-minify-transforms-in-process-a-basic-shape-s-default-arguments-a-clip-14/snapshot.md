@@ -22,8 +22,9 @@ Stylesheet[0,38]
 
 ```
 a {
-  clip-path: path(NONZERO, 'M0 0L1 1');
+  clip-path: path(nonzero, "M0 0L1 1");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

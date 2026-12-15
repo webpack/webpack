@@ -27,9 +27,12 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-*.class,*.class,*.class {
+*.class,
+*.class,
+*.class {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

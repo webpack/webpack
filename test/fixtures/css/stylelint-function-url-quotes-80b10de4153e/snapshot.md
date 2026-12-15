@@ -23,9 +23,10 @@ Stylesheet[0,57]
 
 ```
 @font-face {
-  font-family: 'foo';
+  font-family: "foo";
   src: url("foo.ttf");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

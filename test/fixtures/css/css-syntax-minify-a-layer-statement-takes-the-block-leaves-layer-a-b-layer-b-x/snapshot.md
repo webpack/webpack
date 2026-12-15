@@ -34,15 +34,18 @@ Stylesheet[0,58]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer a,b;@layer b {
+@layer a, b;
+@layer b {
   .x {
     color: red;
   }
-}@layer a {
+}
+@layer a {
   .y {
     color: blue;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,6 +21,7 @@ Stylesheet[0,21]
 
 ```
 @media (min-width: 0);
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -29,6 +29,7 @@ Stylesheet[0,23]
 a {
   p: calc(1% + 2 * 3em);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

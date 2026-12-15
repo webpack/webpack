@@ -25,8 +25,9 @@ Stylesheet[0,46]
 
 ```
 a {
-  font-family: Arial, 'Ahem!', sans-serif;
+  font-family: Arial, "Ahem!", sans-serif;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

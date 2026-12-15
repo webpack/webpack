@@ -27,11 +27,14 @@ Stylesheet[0,42]
 ```
 a {
   color: red;
-}/*! keep */b {
+} /*! keep */
+b {
   x: 1;
-}a {
+}
+a {
   color: blue;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -44,16 +44,20 @@ Stylesheet[0,73]
   .a {
     color: red;
   }
-  @layer y {}
-}.b {
+  @layer y {
+  }
+}
+.b {
   top: 0;
-}@media x {
+}
+@media x {
   @layer y {
     .c {
       top: 1px;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

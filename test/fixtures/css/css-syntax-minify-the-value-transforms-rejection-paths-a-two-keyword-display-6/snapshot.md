@@ -22,6 +22,7 @@ Stylesheet[0,22]
 a {
   display: inline ruby;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

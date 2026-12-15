@@ -19,9 +19,10 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-:nth-child(OdD) {
+:nth-child(odd) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -563,57 +563,96 @@ Stylesheet[55,4377]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* Nothing between touches `color`, so the two join. */
 .alpha {
   color: red;
   background: blue;
-}.spacer {
+}
+.spacer {
   margin: 0;
-}.gamma {
+}
+.gamma {
   color: red;
   background: blue;
-}.delta {
+}
+
+/* `color` between them, so these two stay apart. */
+.delta {
   color: blue;
-}.between {
+}
+.between {
   color: green;
-}.epsilon {
+}
+.epsilon {
   color: blue;
-}.zeta {
+}
+
+/* A shorthand between holds the longhand, so these stay apart too. */
+.zeta {
   margin-top: 0;
-}.shorthand {
+}
+.shorthand {
   margin: 1px;
-}.eta {
+}
+.eta {
   margin-top: 0;
-}.theta {
+}
+
+/* A condition between only narrows what reads it, so what it can shadow is
+   what its own rules declare — `width` here, which leaves `padding` alone. */
+.theta {
   padding: 0;
-}@media print {
+}
+@media print {
   .printed {
     width: 0;
   }
-}.iota {
+}
+.iota {
   padding: 0;
-}.mu {
+}
+
+/* The same condition, declaring the property this time. */
+.mu {
   border-width: 0;
-}@media print {
+}
+@media print {
   .bordered {
     border: 1px solid red;
   }
-}.nu {
+}
+.nu {
   border-width: 0;
-}.xi {
+}
+
+/* An at-rule a later one of its name replaces is read as declaring
+   everything, since its block is not a set of conditioned rules. */
+.xi {
   inset: 0;
-}@keyframes spin {
+}
+@keyframes spin {
   from {
     rotate: 0deg;
   }
-}.omicron {
+}
+.omicron {
   inset: 0;
-}.kappa {
+}
+
+/* The copy dropped is not worth twice the selector written, so these stay apart. */
+.kappa {
   outline: 0;
-}.spacing {
+}
+.spacing {
   margin: 2px;
-}.lambda-is-a-long-name {
+}
+.lambda-is-a-long-name {
   outline: 0;
-}@layer wrapped {
+}
+
+/* Inside a block the same gates are asked a second way, the rules there being
+   joined as the block is assembled rather than as the stylesheet streams. */
+@layer wrapped {
   .pi {
     padding: 3px 4px 5px 6px;
   }
@@ -625,6 +664,8 @@ Stylesheet[55,4377]
   .sigma {
     padding: 3px 4px 5px 6px;
   }
+
+  /* `padding` between them, inside a condition, so these stay apart. */
   .tau {
     padding: 7px 8px 9px 10px;
   }
@@ -636,6 +677,9 @@ Stylesheet[55,4377]
   .phi {
     padding: 7px 8px 9px 10px;
   }
+
+  /* Where a layer is first named fixes its order, so what it holds is read
+	   where the layer sits rather than where the block stands. */
   .chi {
     outline: 1px dashed red;
   }
@@ -647,109 +691,163 @@ Stylesheet[55,4377]
   .omega {
     outline: 1px dashed red;
   }
-}@media (min-width: 100px) {
+}
+
+/* Two at-rules stating one condition are the one block they resolve to, and
+   nothing between them declares what their rules do. */
+@media (min-width: 100px) {
   .first-condition {
     color: red;
   }
-}.apart {
+}
+.apart {
   margin: 0;
-}@media (min-width: 100px) {
+}
+@media (min-width: 100px) {
   .second-condition {
     color: blue;
   }
-}.apart-again {
+}
+.apart-again {
   padding: 0;
-}@media (min-width: 100px) {
+}
+@media (min-width: 100px) {
   .third-condition {
     color: lime;
   }
-}@media (min-width: 200px) {
+}
+
+/* `color` between them, so these stay apart. */
+@media (min-width: 200px) {
   .shadowed-first {
     color: red;
   }
-}.shadows {
+}
+.shadows {
   color: green;
-}@media (min-width: 200px) {
+}
+@media (min-width: 200px) {
   .shadowed-second {
     color: blue;
   }
-}@media (min-width: 300px) {
+}
+
+/* A condition between counts for what its own rules declare, so one declaring
+   `height` leaves these alone and one declaring `width` stands in the way. */
+@media (min-width: 300px) {
   .narrow-first {
     width: 0;
   }
-}@media (min-width: 400px) {
+}
+@media (min-width: 400px) {
   .tall-between {
     height: 0;
   }
-}@media (min-width: 300px) {
+}
+@media (min-width: 300px) {
   .narrow-second {
     width: 1px;
   }
-}@media (min-width: 500px) {
+}
+
+@media (min-width: 500px) {
   .wide-first {
     width: 0;
   }
-}@media (min-width: 600px) {
+}
+@media (min-width: 600px) {
   .wide-between {
     width: 1px;
   }
-}@media (min-width: 500px) {
+}
+@media (min-width: 500px) {
   .wide-second {
     width: 2px;
   }
-}@media (min-width: 700px) {
+}
+
+/* An at-rule whose declarations cannot be read is not a condition its rules are
+   read under, so it stands in the way whatever it declares. */
+@media (min-width: 700px) {
   .framed-first {
     color: red;
   }
-}@keyframes sliding {
+}
+@keyframes sliding {
   from {
     rotate: 0deg;
   }
-}@media (min-width: 700px) {
+}
+@media (min-width: 700px) {
   .framed-second {
     color: blue;
   }
-}@layer named {
+}
+
+/* A layer's place in the cascade is where its name is first written, not what
+   its prelude states: not a condition this joins, but one layer the layer
+   gather folds into its first block. */
+@layer named {
   .layered-first {
     color: red;
   }
-}.between-layers {
+}
+.between-layers {
   margin: 1px;
-}@layer named {
+}
+@layer named {
   .layered-second {
     color: blue;
   }
-}@layer {
+}
+
+/* ...and an anonymous one opens a layer of its own every time it is written,
+   so two of them are two layers rather than one condition stated twice. */
+@layer {
   .chi {
     color: red;
   }
-}.between-anonymous {
+}
+.between-anonymous {
   margin: 3px;
-}@layer {
+}
+@layer {
   .psi {
     color: blue;
   }
-}@layer {
+}
+
+/* ...and an anonymous one opens a layer of its own every time it is written,
+   so two of them are two layers rather than one condition stated twice. */
+@layer {
   .anonymous-first {
     color: red;
   }
-}.between-anonymous {
+}
+.between-anonymous {
   margin: 3px;
-}@layer {
+}
+@layer {
   .anonymous-second {
     color: blue;
   }
-}@keyframes fading {
+}
+
+/* `@keyframes` is redeclared by a later copy rather than added to. */
+@keyframes fading {
   from {
     opacity: 0;
   }
-}.between-frames {
+}
+.between-frames {
   margin: 2px;
-}@keyframes fading {
+}
+@keyframes fading {
   to {
     opacity: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

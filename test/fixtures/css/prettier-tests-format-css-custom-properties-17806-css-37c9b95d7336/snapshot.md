@@ -24,19 +24,11 @@ Stylesheet[0,25]
 :root {
   --l: , #000;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 :root{--l:,#000}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-:root {
-  --l: , #000;
-}
-
 ```

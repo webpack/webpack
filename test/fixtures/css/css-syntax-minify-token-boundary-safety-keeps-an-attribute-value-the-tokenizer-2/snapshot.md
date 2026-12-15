@@ -25,7 +25,8 @@ error[18,18]:eof-in-string
 ## prints {"mode":"beautify"}: code
 
 ```
-@unknown [foo='bar'];
+@unknown [foo= "bar"];
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -32,6 +32,7 @@ Stylesheet[0,34]
 .a:before:is(:hover) .b:hover {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

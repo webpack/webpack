@@ -17,8 +17,9 @@ Stylesheet[0,30]
 
 ```
 a {
-  property:  !important;
+  property:  !/*test*/important;
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

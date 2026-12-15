@@ -20,9 +20,10 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
-h1:not('.heading') {
+h1:not(".heading") {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

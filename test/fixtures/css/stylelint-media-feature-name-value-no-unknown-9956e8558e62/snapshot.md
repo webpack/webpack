@@ -29,5 +29,13 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (grid: 2) or (grid: -1) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (grid: 2) or (grid: -1) {}
 ```

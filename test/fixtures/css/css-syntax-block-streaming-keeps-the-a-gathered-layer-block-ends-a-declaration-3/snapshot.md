@@ -26,27 +26,26 @@ Stylesheet[0,74117]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 124560, sha256 436673aa58aa7ca0
+length 128161, sha256 d426f9ff0a71b058
 .p {
   @layer a {
-    .c0>d0:hover {
+    .c0 > d0:hover {
       color: red;
       margin: 1px;
     }
-    .c1>d1:hover {
+    .c1 > d1:hover {
       color: red;
       margin: 2px;
     }
-    .c2>d2:hover {
+    .c2 > d2:hover {
       color: red;
-      margin: 3px;
-  
+      margin: 3
 …
-d1798:hover {
+98:hover {
       color: red;
       margin: 1799px;
     }
-    .c1799>d1799:hover {
+    .c1799 > d1799:hover {
       color: red;
       margin: 1800px;
     }
@@ -59,6 +58,7 @@ d1798:hover {
     z: k;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

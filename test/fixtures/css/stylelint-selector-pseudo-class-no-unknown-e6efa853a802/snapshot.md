@@ -27,7 +27,13 @@ Stylesheet[66,232]
 ## prints {"mode":"beautify"}: code
 
 ```
-:unknown, :unknown, :unknown {}
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:unknown, /* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:unknown,
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:unknown {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

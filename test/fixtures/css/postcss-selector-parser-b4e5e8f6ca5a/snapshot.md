@@ -26,6 +26,7 @@ Stylesheet[0,24]
 div > h1 span {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

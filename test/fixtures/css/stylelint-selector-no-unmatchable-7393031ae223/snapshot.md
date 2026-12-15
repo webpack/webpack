@@ -23,5 +23,13 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
+:is(label, button):enabled {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :is(label, button):enabled {}
 ```

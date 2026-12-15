@@ -17,4 +17,17 @@ Stylesheet[0,15]
 
 ```
 @import url(x);
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import url(x);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(x);
 ```

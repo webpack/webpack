@@ -22,6 +22,7 @@ Stylesheet[0,36]
 a {
   grid-template-areas: "a  a" "b  b";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

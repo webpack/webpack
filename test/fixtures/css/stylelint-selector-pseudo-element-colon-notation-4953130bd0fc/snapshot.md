@@ -23,6 +23,7 @@ Stylesheet[0,28]
 ::selection {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

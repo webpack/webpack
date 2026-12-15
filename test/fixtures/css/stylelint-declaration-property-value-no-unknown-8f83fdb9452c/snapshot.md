@@ -21,6 +21,7 @@ Stylesheet[0,33]
 a {
   display: -moz-inline-stack;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

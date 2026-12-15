@@ -20,9 +20,10 @@ Stylesheet[0,40]
 
 ```
 a {
-  align-items: RIGHT;
-  justify-items: RIGHT;
+  align-items: right;
+  justify-items: right;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

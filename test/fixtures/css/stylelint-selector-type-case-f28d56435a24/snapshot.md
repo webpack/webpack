@@ -28,8 +28,11 @@ Stylesheet[0,41]
 
 ```
 @keyframes a {
-  ENTRY 0%, EXIT 48.59% {}
+  ENTRY 0%,
+  EXIT 48.59% {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

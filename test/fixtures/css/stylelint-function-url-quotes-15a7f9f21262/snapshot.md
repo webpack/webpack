@@ -24,6 +24,7 @@ Stylesheet[0,35]
 a {
   background: url("foo.css");
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

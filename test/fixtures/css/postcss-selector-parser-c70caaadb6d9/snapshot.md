@@ -29,9 +29,11 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-h1:not(.food)::before, a:first-child {
+h1:not(.food)::before,
+a:first-child {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

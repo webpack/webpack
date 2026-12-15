@@ -17,9 +17,10 @@ Stylesheet[0,36]
 ## prints {"mode":"beautify"}: code
 
 ```
-@FONT-FACE {
+@font-face {
   font-family: Gentium;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

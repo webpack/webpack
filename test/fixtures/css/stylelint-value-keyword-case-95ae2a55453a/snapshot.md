@@ -24,9 +24,10 @@ Stylesheet[0,43]
 ```
 #header {
   .navigation {
-    display: Block;
+    display: block;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

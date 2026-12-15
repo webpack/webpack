@@ -20,8 +20,9 @@ Stylesheet[0,52]
 
 ```
 a {
-  display: block flow;
+  display: /* foo */ block/* bar */flow /* baz */;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

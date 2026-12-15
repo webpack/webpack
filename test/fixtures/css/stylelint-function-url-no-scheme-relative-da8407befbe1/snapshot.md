@@ -17,7 +17,8 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url('//www.example.org/foo.css');
+@import url("//www.example.org/foo.css");
+
 ```
 
 ## prints {"mode":"minify"}: code

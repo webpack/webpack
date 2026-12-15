@@ -30,9 +30,11 @@ Stylesheet[0,57]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports ()or ((((()))))or (()) {
-  @font-feature-values"",a {}
+@supports () or ((((())))) or (()) {
+  @font-feature-values "", a {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

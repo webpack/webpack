@@ -1,0 +1,12 @@
+@custom-selector :--icon i[class^='icon-'],i[class*=' icon-'];
+@import url('foo.css');
+@import 'bar.css' screen;
+@supports (content:one "two" three 'four') {}
+@supports (content:var(--text,'keep')) {}
+@container style(--text:'keep') {}
+@unknown ('keep') {}
+
+@import url('one.css','two.css');
+@import url(var(--url));
+@import layer('opaque');
+@supports (--custom:'raw') {}

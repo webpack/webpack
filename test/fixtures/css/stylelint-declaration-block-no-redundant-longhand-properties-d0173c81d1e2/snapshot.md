@@ -27,6 +27,7 @@ a {
   font-synthesis-style: auto;
   font-synthesis-small-caps: auto;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

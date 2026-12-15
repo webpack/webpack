@@ -19,9 +19,10 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-:nth-child(eVeN) {
+:nth-child(even) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

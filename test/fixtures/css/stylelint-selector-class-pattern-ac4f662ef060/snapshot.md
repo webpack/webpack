@@ -22,5 +22,13 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
+.ABABA > .bar {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 .ABABA > .bar {}
 ```

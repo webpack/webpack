@@ -22,6 +22,7 @@ Stylesheet[0,20]
 .bar {
   --baz: 1px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,8 +22,9 @@ Stylesheet[0,49]
 
 ```
 a {
-  display: inline -webkit-flex;
+  display: inline /* comment */ -webkit-flex;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

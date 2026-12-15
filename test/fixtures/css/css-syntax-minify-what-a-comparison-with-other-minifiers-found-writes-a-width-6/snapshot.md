@@ -27,8 +27,9 @@ Stylesheet[0,35]
 
 ```
 a {
-  width: min((var(--a) + 1px),10px);
+  width: min((var(--a) + 1px), 10px);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -38,15 +38,18 @@ Stylesheet[0,55]
   a {
     top: 0;
   }
-}@layer x {
+}
+@layer x {
   b {
     top: 0;
   }
-}@layer x {
+}
+@layer x {
   c {
     left: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

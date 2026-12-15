@@ -26,11 +26,13 @@ Stylesheet[0,77]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* comment */
 @media (min-width: 0px) {
   a {
     color: pink;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

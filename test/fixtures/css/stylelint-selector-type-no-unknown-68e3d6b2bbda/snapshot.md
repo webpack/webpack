@@ -22,5 +22,13 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
+input:not(:nth-child(2n + 1)) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 input:not(:nth-child(2n+1)) {}
 ```

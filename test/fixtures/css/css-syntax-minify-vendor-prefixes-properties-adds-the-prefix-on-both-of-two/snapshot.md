@@ -23,9 +23,11 @@ Stylesheet[0,38]
 ```
 a {
   user-select: none;
-}b {
+}
+b {
   user-select: auto;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

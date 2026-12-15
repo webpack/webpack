@@ -35,8 +35,9 @@ Stylesheet[0,59]
 
 ```
 a {
-  color: color-mix(in hwb,hwb(200 10% 20%),hwb(20 30% 40%));
+  color: color-mix(in hwb, hwb(200 10% 20%), hwb(20 30% 40%));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

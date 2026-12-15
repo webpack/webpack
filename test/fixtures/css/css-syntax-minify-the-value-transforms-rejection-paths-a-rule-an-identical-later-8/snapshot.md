@@ -35,15 +35,18 @@ Stylesheet[0,94]
   .a {
     color: red !important;
   }
-}@layer {
+}
+@layer {
   .a {
     color: blue !important;
   }
-}@layer {
+}
+@layer {
   .a {
     color: red !important;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

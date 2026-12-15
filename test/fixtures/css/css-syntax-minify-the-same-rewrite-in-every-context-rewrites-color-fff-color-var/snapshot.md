@@ -25,6 +25,7 @@ Stylesheet[0,29]
   color: #fff;
   color: var(--c);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

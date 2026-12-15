@@ -16,3 +16,11 @@ Stylesheet[27,68]
 /* stylelint-disable foo */
 /* stylelint-disable -- a description */
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/* stylelint-disable foo */
+/* stylelint-disable -- a description */
+
+```

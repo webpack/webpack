@@ -23,6 +23,7 @@ Stylesheet[0,30]
 a {
   padding: 6.123% 3.1234%;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

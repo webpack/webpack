@@ -43,11 +43,19 @@ Stylesheet[0,107]
 ## prints {"mode":"beautify"}: code
 
 ```
-b a, b aa, b aaa {
-  color: red;
-}a, aa, aaa {
+b a,
+b aa,
+b aaa {
   color: red;
 }
+/* a comment */
+a, /* a comment */
+aa,
+/* a comment */
+aaa {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,8 +21,9 @@ Stylesheet[0,21]
 
 ```
 a {
-  x: env(--a,#ffffff);
+  x: env(--a, #ffffff);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

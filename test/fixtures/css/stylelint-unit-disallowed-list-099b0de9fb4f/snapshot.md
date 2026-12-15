@@ -39,7 +39,9 @@ Stylesheet[0,80]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media screen and (min-width: 699px) and (min-width: 520px), (max-width: 1151px);
+@media screen and (min-width: 699px) and (min-width: 520px),
+  (max-width: 1151px);
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -39,6 +39,7 @@ Stylesheet[0,64]
 a {
   color: HSLA(calc(var(--hue) + 30), 28%, 50%, 0.2);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

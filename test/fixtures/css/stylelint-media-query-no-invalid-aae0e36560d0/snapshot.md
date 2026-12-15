@@ -21,5 +21,13 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (min-width: getdefaultwidth()) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (min-width: getDefaultWidth()) {}
 ```

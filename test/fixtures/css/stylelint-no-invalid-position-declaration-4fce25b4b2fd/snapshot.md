@@ -24,6 +24,7 @@ Stylesheet[0,30]
 @scope (.foo) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,8 +22,9 @@ Stylesheet[0,56]
 
 ```
 a {
-  animation-timing-function: steps(calc(1),j\75 mp-none);
+  animation-timing-function: steps(calc(1), j\75 mp-none);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

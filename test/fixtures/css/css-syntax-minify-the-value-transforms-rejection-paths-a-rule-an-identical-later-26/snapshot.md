@@ -25,7 +25,7 @@ lude[1]: Ident[66911,66912] value="a"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 122950, sha256 601832d12e14dd01
+length 122951, sha256 a0caf584f0ff6d3d
 @media all {
   .a {
     top: 0;
@@ -49,7 +49,6 @@ length 122950, sha256 601832d12e14dd01
     color: red;
 
 …
-
     color: red;
   }
   .f3995 {
@@ -71,6 +70,7 @@ length 122950, sha256 601832d12e14dd01
     top: 0;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,11 +30,13 @@ Stylesheet[0,37]
 ```
 a {
   b {
-    .my-selector, c {
+    .my-selector,
+    c {
       top: 0;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

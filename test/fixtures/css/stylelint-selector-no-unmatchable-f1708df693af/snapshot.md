@@ -23,8 +23,10 @@ Stylesheet[0,18]
 
 ```
 a {
-  &::before {}
+  &::before {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

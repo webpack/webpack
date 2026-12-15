@@ -21,6 +21,7 @@ Stylesheet[0,22]
 path {
   fill: #ff0000;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

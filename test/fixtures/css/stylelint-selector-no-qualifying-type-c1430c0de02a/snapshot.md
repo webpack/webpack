@@ -30,9 +30,11 @@ Stylesheet[0,28]
 ```
 div {
   & > a {
-    &.class {}
+    &.class {
+    }
   }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -19,7 +19,9 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset 'UTF-8';@import 'x.css';
+@charset 'UTF-8';
+@import "x.css";
+
 ```
 
 ## prints {"mode":"minify"}: code

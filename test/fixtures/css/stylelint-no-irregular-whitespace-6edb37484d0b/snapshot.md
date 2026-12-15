@@ -23,7 +23,13 @@ Stylesheet[57,198]
 ## prints {"mode":"beautify"}: code
 
 ```
- @media   only screen {}
+/* stylelint-disable-next-line no-irregular-whitespace */
+ @media
+/* stylelint-disable-next-line no-irregular-whitespace */
+  /* stylelint-disable-next-line no-irregular-whitespace */
+only screen {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

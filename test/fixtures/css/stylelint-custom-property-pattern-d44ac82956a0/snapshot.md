@@ -17,11 +17,19 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --foo- {}
+@property --foo- {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @property --foo-{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo- {}
 ```

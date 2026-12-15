@@ -25,9 +25,11 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-.one.two,.three.four {
+.one.two,
+.three.four {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

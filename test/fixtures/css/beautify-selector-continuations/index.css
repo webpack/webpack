@@ -1,0 +1,12 @@
+:is(section,article,aside,nav) :is(section,article,aside,nav) :is(section,article,aside,nav) h1 { color:red; }
+:where(#p0:checked ~ #play:checked ~ #c1:checked,#p1:checked ~ #play:checked ~ #c2:checked,#p2:checked ~ #play:checked ~ #cO:checked) ~ #result > #c {}
+.parent { ~ .first-long-selector-name:not(.first-long-argument-name):not(.second-long-argument-name) ~ .second-long-selector-name {} }
+.first-long-selector-name>.second-long-selector-name+.third-long-selector-name {}
+.short > .child + .next {}
+
+.first,
+/* KEEP CASE */
+.a:HOVER {}
+@custom-selector :--mixed .first,
+/* KEEP CUSTOM SELECTOR */
+.a:hover;

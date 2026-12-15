@@ -17,4 +17,17 @@ Stylesheet[0,14]
 
 ```
 @property foo;
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@property foo;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@property foo;
 ```

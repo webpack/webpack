@@ -31,13 +31,17 @@ Stylesheet[0,54]
 ```
 .a {
   x: 1;
-}@starting-style {
-  y: 2;
-}.a {
-  x: 1;
-}@starting-style {
+}
+@starting-style {
   y: 2;
 }
+.a {
+  x: 1;
+}
+@starting-style {
+  y: 2;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

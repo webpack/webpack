@@ -30,9 +30,12 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a:hover,.b:any-link,.b:hover {
+.a:hover,
+.b:any-link,
+.b:hover {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

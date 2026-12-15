@@ -21,9 +21,10 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::beforeBLOCK {
+a::beforeblock {
   display: block;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

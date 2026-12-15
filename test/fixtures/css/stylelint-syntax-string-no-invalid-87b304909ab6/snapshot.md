@@ -20,6 +20,7 @@ Stylesheet[0,44]
 @property {
   syntax: "<length> || <color>";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -155,29 +155,53 @@ Stylesheet[0,1023]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --KeepName (MIN-WIDTH: 500PX);.foo {
-  color: hsl(0.75TURN, 60%, 70%);
-}p:FIRST-CHILD {
+@custom-media --KeepName (min-width: 500px);
+
+.foo {
+  color: hsl(0.75turn, 60%, 70%);
+}
+
+p:first-child {
   color: lime;
   background-color: black;
   padding: 5px;
-}a::AFTER {
+}
+
+a::after {
   content: "→";
-}a:AFTER {
+}
+
+a:after {
   content: "→";
-}::-WEBKIT-PROGRESS-BAR {
+}
+
+::-webkit-progress-bar {
   background-color: orange;
-}TABLE {}:unresolved {
+}
+
+TABLE {
+}
+
+/* apply a dashed border to all unresolved elements */
+:unresolved {
   border: 1px dashed red;
   display: inline-block;
-}x-panel:unresolved {
+}
+
+/* x-panel's that are unresolved are red */
+x-panel:unresolved {
   color: red;
-}x-panel {
+}
+
+/* once the definition of x-panel is registered, it becomes green */
+x-panel {
   color: green;
   display: block;
   padding: 5px;
   display: block;
-}:host {
+}
+
+:host {
   all: initial;
   display: block;
   contain: content;
@@ -186,12 +210,15 @@ Stylesheet[0,1023]
   max-width: 500px;
   margin: 0 auto;
   border-radius: 8px;
-  transition: transform .2s ease-out;
-}:host([hidden]) {
+  transition: transform 0.2s ease-out;
+}
+:host([hidden]) {
   display: none;
-}:host(:hover) {
+}
+:host(:hover) {
   transform: scale(1.1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

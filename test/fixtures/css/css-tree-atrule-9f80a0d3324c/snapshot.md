@@ -32,9 +32,10 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
-@test x , y x(  1  +  2  ) {
+@test x, y x(1 + 2) {
   p: v;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,6 +25,7 @@ Stylesheet[0,43]
 a {
   cursor: url("pointer.cur "), pointer;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

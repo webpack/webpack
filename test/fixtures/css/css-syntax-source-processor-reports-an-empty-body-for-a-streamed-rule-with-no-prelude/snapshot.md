@@ -25,7 +25,7 @@ ration[59992,59994] name="a" name[59992,59993]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 140004, sha256 9bbdbcc3042b6ec2
+length 140005, sha256 b2859088e78865c9
  {
   a: ;
   a: ;
@@ -57,7 +57,7 @@ length 140004, sha256 9bbdbcc3042b6ec2
   a: ;
  
 …
- ;
+;
   a: ;
   a: ;
   a: ;
@@ -87,6 +87,7 @@ length 140004, sha256 9bbdbcc3042b6ec2
   a: ;
   a: ;
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -23,8 +23,10 @@ Stylesheet[0,24]
 
 ```
 .foo {
-  &:horizontal {}
+  &:horizontal {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

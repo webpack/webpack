@@ -21,6 +21,7 @@ Stylesheet[0,41]
 a {
   text-rendering: geometricprecision;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

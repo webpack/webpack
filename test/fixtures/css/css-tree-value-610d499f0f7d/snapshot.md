@@ -25,8 +25,13 @@ Stylesheet[0,105]
 
 ```
 a {
-  p: test(10px,'test'test(x),89%);
+  p: test(
+    /*test*/ 10px /*test*/,
+    /*test*/ "test" /*test*/ test(/*test*/ x /*test*/) /*test*/,
+    /*test*/ 89% /*test*/
+  );
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

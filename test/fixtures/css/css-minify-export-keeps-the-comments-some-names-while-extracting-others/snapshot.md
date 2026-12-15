@@ -21,11 +21,14 @@ Stylesheet[11,42]
 ## prints {"mode":"beautify"}: code
 
 ```
-/*! keep */a {
+/*! keep */
+a {
   b: c;
-}d {
+} /* foo */
+d {
   e: f;
-}
+} /* drop */
+
 ```
 
 ## prints {"mode":"minify"}: code

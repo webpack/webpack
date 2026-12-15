@@ -34,9 +34,11 @@ warning[17,18]:newline-in-string
 .first {
   color: red"
 ;
-}.thisAndAllFollowingRulesGetSwallowed {
+}
+.thisAndAllFollowingRulesGetSwallowed {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

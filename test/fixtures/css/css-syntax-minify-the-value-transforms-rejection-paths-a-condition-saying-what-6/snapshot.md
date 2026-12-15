@@ -34,11 +34,12 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports not (a:b) and not (a:b) {
+@supports not (a: b) and not (a: b) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

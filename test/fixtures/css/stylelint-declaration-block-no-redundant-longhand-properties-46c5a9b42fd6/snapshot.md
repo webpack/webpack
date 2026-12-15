@@ -40,6 +40,7 @@ a {
   grid-template-columns: var(--toolbar-w) 1fr;
   grid-template-areas: "header header" "toolbar main" "footer footer";
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

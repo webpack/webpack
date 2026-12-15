@@ -24,8 +24,9 @@ Stylesheet[0,23]
 
 ```
 a {
-  b: 10PX 1.5% -2 3e1em;
+  b: 10px 1.5% -2 3e1em;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

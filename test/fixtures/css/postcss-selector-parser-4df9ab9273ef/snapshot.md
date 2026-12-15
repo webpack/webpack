@@ -20,9 +20,10 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-div .foo {
+div/* wtf */ .foo {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

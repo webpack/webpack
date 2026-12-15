@@ -27,11 +27,14 @@ Stylesheet[0,36]
 ```
 h1 {
   margin: 0;
-}p {
+}
+p {
   all: unset;
-}h2 {
+}
+h2 {
   margin: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

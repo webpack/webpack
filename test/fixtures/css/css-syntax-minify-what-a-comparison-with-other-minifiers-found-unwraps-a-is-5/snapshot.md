@@ -22,9 +22,10 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a:hover>b {
+.a:hover > b {
   x: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

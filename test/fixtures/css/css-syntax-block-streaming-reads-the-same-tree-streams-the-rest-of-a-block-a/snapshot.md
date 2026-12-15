@@ -26,7 +26,7 @@ Stylesheet[0,30012]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 48030, sha256 ef842e52bbba526c
+length 48034, sha256 b13a7ac7e875f25e
 a {
   b {
     c: 1 2 3 4;
@@ -42,7 +42,6 @@ a {
     c: 1 2 3 4;
     c: 1 2 3 4
 …
- 4;
     c: 1 2 3 4;
     c: 1 2 3 4;
     c: 1 2 3 4;
@@ -55,9 +54,11 @@ a {
     c: 1 2 3 4;
     c: 1 2 3 4;
   }
-  e {}
+  e {
+  }
   d: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

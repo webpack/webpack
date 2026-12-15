@@ -20,6 +20,7 @@ Stylesheet[0,25]
 a {
   block-size: max-content;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

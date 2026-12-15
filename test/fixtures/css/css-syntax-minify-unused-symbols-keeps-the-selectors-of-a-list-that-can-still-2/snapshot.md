@@ -26,11 +26,14 @@ Stylesheet[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
-.gone,.other {
+.gone,
+.other {
   margin: 0;
-}.kept {
+}
+.kept {
   padding: 0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

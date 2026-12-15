@@ -18,5 +18,13 @@ Stylesheet[0,36]
 ## prints {"mode":"beautify"}: code
 
 ```
+:active-view-transition-type(foo) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :active-view-transition-type(foo) {}
 ```

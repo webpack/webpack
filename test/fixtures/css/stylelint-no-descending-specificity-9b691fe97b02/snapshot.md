@@ -50,7 +50,8 @@ a {
       color: red;
     }
   }
-}b {
+}
+b {
   i {
     color: red;
     &:hover {
@@ -58,6 +59,7 @@ a {
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

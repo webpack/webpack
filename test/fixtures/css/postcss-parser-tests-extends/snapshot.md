@@ -35,6 +35,7 @@ one: 1; a {
     three: 3;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

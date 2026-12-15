@@ -21,6 +21,7 @@ Stylesheet[0,27]
 div {
   whitespace: nowrap;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

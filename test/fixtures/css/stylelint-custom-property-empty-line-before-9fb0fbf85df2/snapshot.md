@@ -22,9 +22,11 @@ Stylesheet[0,26]
 
 ```
 a {
-  a {}
+  a {
+  }
   --foo: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

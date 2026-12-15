@@ -26,8 +26,9 @@ Stylesheet[0,48]
 ```
 a {
   opacity: sin(1e307);
-  width: calc(1px*cos(1e307));
+  width: calc(1px * cos(1e307));
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

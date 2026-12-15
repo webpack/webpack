@@ -38,11 +38,13 @@ Stylesheet[0,64]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m (a:1) and (b:2);@media not (--m) {
+@custom-media --m (a:1) and (b:2);
+@media not (--m) {
   a {
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

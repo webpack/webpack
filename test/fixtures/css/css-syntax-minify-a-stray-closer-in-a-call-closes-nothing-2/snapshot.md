@@ -40,13 +40,17 @@ Stylesheet[0,52]
 ```
 .a {
   margin: f(];color:red);
-}.a {
+}
+.a {
   top: 0;
-}.b {
+}
+.b {
   top: 1;
-}.c {
+}
+.c {
   top: 2;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

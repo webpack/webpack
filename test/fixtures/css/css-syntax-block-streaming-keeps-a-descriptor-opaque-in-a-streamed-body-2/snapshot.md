@@ -24,35 +24,36 @@ Stylesheet[0,74146]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110161, sha256 3d5f2f7c25babe36
+length 113764, sha256 55f516aff9a07e2f
 @property --x {
   syntax: "*";
   inherits: false;
-  .c0>d0:hover {
+  .c0 > d0:hover {
     color: red;
     margin: 1px;
   }
-  .c1>d1:hover {
+  .c1 > d1:hover {
     color: red;
     margin: 2px;
   }
-  .c2>d2:hover {
+  .c2 > d2:hover {
     color: red;
-    margi
+   
 …
-color: red;
+red;
     margin: 1798px;
   }
-  .c1798>d1798:hover {
+  .c1798 > d1798:hover {
     color: red;
     margin: 1799px;
   }
-  .c1799>d1799:hover {
+  .c1799 > d1799:hover {
     color: red;
     margin: 1800px;
   }
-  initial-value: rgb(255,0,0)0.50px;
+  initial-value: rgb(255, 0, 0)0.50px;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

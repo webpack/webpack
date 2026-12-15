@@ -24,38 +24,39 @@ Stylesheet[0,59598]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 107222, sha256 ebe9e906a872bf59
+length 110623, sha256 070be732c18ef05f
 @scope (.x) {
   a {
     b: c;
   }
   a {
-    mara.c0>d0 {
+    mara.c0 > d0 {
       color: red;
       margin: 1px;
     }
-    .c1>d1 {
+    .c1 > d1 {
       color: red;
       margin: 2px;
     }
-    .c2>d2 {
+    .c2 > d2 {
       color: red;
-      margin:
+      m
 …
-    .c1697>d1697 {
+697 > d1697 {
       color: red;
       margin: 1698px;
     }
-    .c1698>d1698 {
+    .c1698 > d1698 {
       color: red;
       margin: 1699px;
     }
-    .c1699>d1699 {
+    .c1699 > d1699 {
       color: red;
       margin: 1700px;
     }
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

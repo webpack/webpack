@@ -31,8 +31,9 @@ Stylesheet[0,43]
 
 ```
 a {
-  padding: Calc(1px * 2) CALC(1px * 2);
+  padding: calc(1px * 2) calc(1px * 2);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

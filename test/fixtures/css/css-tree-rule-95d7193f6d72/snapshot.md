@@ -22,6 +22,7 @@ Stylesheet[0,17]
 boom! {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

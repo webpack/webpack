@@ -26,6 +26,7 @@ Stylesheet[0,30]
 :nth-child(3n + -2) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

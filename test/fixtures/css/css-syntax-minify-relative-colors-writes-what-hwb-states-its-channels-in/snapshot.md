@@ -29,6 +29,7 @@ Stylesheet[0,32]
 a {
   color: hwb(from #808080 h w b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

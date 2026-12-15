@@ -24,8 +24,9 @@ Stylesheet[0,45]
 
 ```
 .bordered {
-  border-bottom: solid 2px Black;
+  border-bottom: solid 2px black;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

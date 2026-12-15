@@ -32,6 +32,7 @@ a {
     $foo;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

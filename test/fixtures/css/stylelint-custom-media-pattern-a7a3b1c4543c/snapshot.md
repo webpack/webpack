@@ -23,10 +23,17 @@ Stylesheet[0,39]
 
 ```
 @custom-media --foa-bar (min-width: 0);
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @custom-media --foa-bar (width>=0);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --foa-bar (min-width: 0);
 ```

@@ -23,10 +23,13 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (max-width:1000px) {
-  a {}
-  b {}
+@media (max-width: 1000px) {
+  a {
+  }
+  b {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -47,7 +47,8 @@ Stylesheet[0,109]
 
 ```
 .p {
-  .a::-moz-placeholder,.b::-moz-placeholder {
+  .a::-moz-placeholder,
+  .b::-moz-placeholder {
     opacity: 1;
   }
   .a::placeholder {
@@ -57,6 +58,7 @@ Stylesheet[0,109]
     color: blue;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

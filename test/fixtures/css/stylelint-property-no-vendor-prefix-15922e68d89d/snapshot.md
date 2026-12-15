@@ -20,8 +20,9 @@ Stylesheet[0,34]
 
 ```
 a {
-  -WEBKIT-TRANSFORM: scale(1);
+  -webkit-transform: scale(1);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

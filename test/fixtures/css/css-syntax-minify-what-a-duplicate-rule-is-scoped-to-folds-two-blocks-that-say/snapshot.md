@@ -42,18 +42,20 @@ Stylesheet[0,88]
 
 ```
 @media print {
-  @supports (a:b) {
-    .a {
-      color: red;
-    }
-  }
-}@media print {
-  @supports (a:b) {
+  @supports (a: b) {
     .a {
       color: red;
     }
   }
 }
+@media print {
+  @supports (a: b) {
+    .a {
+      color: red;
+    }
+  }
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

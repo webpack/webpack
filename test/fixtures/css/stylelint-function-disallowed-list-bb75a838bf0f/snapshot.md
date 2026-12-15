@@ -20,8 +20,9 @@ Stylesheet[0,30]
 
 ```
 a {
-  transform: skewx(10deg);
+  transform: skewX(10deg);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

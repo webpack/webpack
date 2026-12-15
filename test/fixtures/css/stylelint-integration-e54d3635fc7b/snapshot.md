@@ -21,6 +21,8 @@ Stylesheet[0,66]
 a {
   top: 0.123px;
 }
+/* stylelint-disable-line */
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -29,5 +29,14 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
+a #foo > [foo="bar"],
+.FOO {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 a #foo > [foo='bar'], .FOO {}
 ```

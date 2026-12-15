@@ -49,11 +49,15 @@ a {
   .c {
     z: w;
   }
-}@namespace url(x);a .b {
+}
+@namespace url(x);
+a .b {
   x: y;
-}a .c {
+}
+a .c {
   z: w;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

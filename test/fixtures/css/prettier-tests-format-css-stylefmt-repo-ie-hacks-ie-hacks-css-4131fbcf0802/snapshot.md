@@ -42,15 +42,17 @@ warning[45,46]:missing-qualified-rule-block warning[71,72]:missing-qualified-rul
 ```
 * html p {
   font-size: 5em;
-}.class {
+}
+.class {
   *zoom: 1;
   _width: 200px;
-  +color:red;
-  *+color:red;
+  +color: red;
+  *+color: red;
   color: red\9;
   color: red\0;
   color: red\9\0;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

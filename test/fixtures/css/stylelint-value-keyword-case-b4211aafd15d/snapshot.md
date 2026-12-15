@@ -21,8 +21,9 @@ Stylesheet[0,39]
 
 ```
 a {
-  transition: -WEBKIT-TRANSFORM 2s;
+  transition: -webkit-transform 2s;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

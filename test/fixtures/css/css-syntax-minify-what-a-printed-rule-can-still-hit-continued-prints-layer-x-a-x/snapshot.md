@@ -27,9 +27,12 @@ error[27,27]:eof-in-comment
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer x {}.a {
+@layer x {
+}
+.a {
   --x: (/*!@layer*/);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

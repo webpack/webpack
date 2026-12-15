@@ -26,9 +26,10 @@ Stylesheet[0,30009]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 42020, sha256 ad5bee6c8865c133
+length 42024, sha256 b646c6fec0333982
 a {
-  b {}
+  b {
+  }
   c: 1 2 3 4;
   c: 1 2 3 4;
   c: 1 2 3 4;
@@ -42,9 +43,9 @@ a {
   c: 1 2 3 4;
   c: 1 2 3 4;
   c: 1 2 3 4;
-  c: 1 
+  c:
 …
-1 2 3 4;
+ 2 3 4;
   c: 1 2 3 4;
   c: 1 2 3 4;
   c: 1 2 3 4;
@@ -60,6 +61,7 @@ a {
   c: 1 2 3 4;
   d: 1;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,9 +27,12 @@ Stylesheet[0,29]
 
 ```
 @media all {
-  & {}
-  .foo & {}
+  & {
+  }
+  .foo & {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

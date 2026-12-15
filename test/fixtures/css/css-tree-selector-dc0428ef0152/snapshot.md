@@ -22,6 +22,7 @@ Stylesheet[0,21]
 :not(test) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,13 +28,14 @@ Stylesheet[0,78]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   .a {
     margin: 0;
     margin-inline-start: 2px;
     margin-left: 3px;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

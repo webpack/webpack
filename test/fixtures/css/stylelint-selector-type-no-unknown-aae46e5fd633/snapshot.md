@@ -22,5 +22,13 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
+input:first-child:not(:checked) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 input:first-child:not(:checked) {}
 ```

@@ -21,5 +21,13 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (prefers-reduced-data: no-preference) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (prefers-reduced-data: no-preference) {}
 ```

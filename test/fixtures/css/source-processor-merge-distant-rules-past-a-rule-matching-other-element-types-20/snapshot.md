@@ -31,11 +31,14 @@ Stylesheet[0,45]
 ```
 nav a {
   color: red;
-}p {
+}
+p {
   color: blue;
-}ul li {
+}
+ul li {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

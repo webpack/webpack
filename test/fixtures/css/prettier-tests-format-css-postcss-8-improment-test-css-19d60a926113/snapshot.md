@@ -70,26 +70,6 @@ Stylesheet[110,341]
 ## prints {"mode":"beautify"}: code
 
 ```
-:root {
-  --empty: ;
-  --JSON: [1, "2", {"three": {"a":1}}, [4]];
-  --javascript: function(rule) { console.log(rule) };
-}@supports (--element(".minwidth", { "minWidth": 300 })) {
-  [--self] {
-    background: greenyellow;
-  }
-}
-```
-
-## prints {"mode":"minify"}: code
-
-```
-:root{--empty:;--JSON:[1,"2",{"three":{"a":1}},[4]];--javascript:function(rule){console.log(rule)}}@supports(--element(".minwidth",{"minWidth": 300})){[--self]{background:#adff2f}}
-```
-
-## prints {"mode":"copy"}: code
-
-```
 /*
 This test is copied from `postcss@8` release note
 
@@ -108,4 +88,10 @@ https://github.com/postcss/postcss/releases/tag/8.0.0
   }
 }
 
+```
+
+## prints {"mode":"minify"}: code
+
+```
+:root{--empty:;--JSON:[1,"2",{"three":{"a":1}},[4]];--javascript:function(rule){console.log(rule)}}@supports(--element(".minwidth",{"minWidth": 300})){[--self]{background:#adff2f}}
 ```

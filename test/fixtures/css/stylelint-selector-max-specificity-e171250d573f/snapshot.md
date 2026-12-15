@@ -26,8 +26,10 @@ Stylesheet[0,27]
 
 ```
 .thing .thing2 {
-  #here & {}
+  #here & {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

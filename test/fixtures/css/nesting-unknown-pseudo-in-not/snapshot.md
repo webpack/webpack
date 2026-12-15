@@ -31,11 +31,13 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
-.parent,:not(:bad) {
+.parent,
+:not(:bad) {
   .target {
-    color: rgb(1,2,3);
+    color: rgb(1, 2, 3);
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -15,11 +15,19 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
-@-MS-VIEWPORT {}
+@-ms-viewport {
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @-ms-viewport{}
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@-MS-VIEWPORT {}
 ```

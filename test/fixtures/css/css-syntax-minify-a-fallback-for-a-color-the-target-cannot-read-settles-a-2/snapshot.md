@@ -33,8 +33,9 @@ Stylesheet[0,53]
 ```
 a {
   color: #d00000;
-  color: oklch(from red calc(l*.8) c h);
+  color: oklch(from red calc(l*0.8) c h);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

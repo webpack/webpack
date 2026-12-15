@@ -31,9 +31,10 @@ Stylesheet[0,64]
 ```
 @starting-style {
   .a {
-    transform: translate3d(1px,0,calc(0% + 2px));
+    transform: translate3d(1px, 0, calc(0% + 2px));
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

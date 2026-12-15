@@ -27,10 +27,14 @@ Stylesheet[0,46]
 
 ```
 @-webkit-keyframes foo {
-  0% {}
-  0% {}
-  100% {}
+  0% {
+  }
+  0% {
+  }
+  100% {
+  }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

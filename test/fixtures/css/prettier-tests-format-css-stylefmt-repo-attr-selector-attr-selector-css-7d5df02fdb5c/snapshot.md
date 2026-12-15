@@ -36,9 +36,12 @@ Stylesheet[0,81]
 ```
 [data-sizes~="m:0"] {
   color: pink;
-}[class*="test"] {
+}
+
+[class*="test"] {
   color: silver;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

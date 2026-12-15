@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "agreement",
+    "contains": "/: css-tree unparsed content: 'hello'; font-family:",
+    "why": "This fixture tests a declaration list with as:block-contents; stylesheet parsing drops the block-less qualified rule, while css-tree preserves it as raw text.",
+    "presets": [
+      "parse"
+    ]
+  }
+]

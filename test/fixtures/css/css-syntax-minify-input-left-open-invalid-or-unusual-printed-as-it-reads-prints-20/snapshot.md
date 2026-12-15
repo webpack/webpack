@@ -31,7 +31,9 @@ warning[57,58]:unexpected-right-curly-bracket error[58,58]:eof-in-qualified-rule
 ```
 @layer x {
   transition: all-webkit- 500ms;
-}@import url(x.css);
+}
+@import url(x.css);
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -83,10 +83,11 @@ Stylesheet[0,211]
   color: rgb(255, 0, 153);
   color: rgb(100%, 0%, 60%);
   color: rgba(51, 170, 51, 0.1);
-  color: hsl(.75turn, 60%, 70%);
-  color: hsl(270 60% 50% / .15);
-  color: hsla(240, 100%, 50%, .05);
+  color: hsl(0.75turn, 60%, 70%);
+  color: hsl(270 60% 50% / 0.15);
+  color: hsla(240, 100%, 50%, 0.05);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

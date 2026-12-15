@@ -24,9 +24,12 @@ Whitespace[12,14] value="\r\n"
 ## prints {"mode":"beautify"}: code
 
 ```
-#one, #two, #three {
+#one,
+#two,
+#three {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

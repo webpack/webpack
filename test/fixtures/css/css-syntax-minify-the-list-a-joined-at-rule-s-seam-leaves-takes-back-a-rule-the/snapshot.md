@@ -72,21 +72,8 @@ Stylesheet[0,166]
   .b {
     color: blue;
   }
-}@media print {
-  .a {
-    color: blue;
-  }
-  .b {
-    color: blue;
-  }
-}@media print {
-  .a {
-    color: red;
-  }
-  .b {
-    color: blue;
-  }
-}@media print {
+}
+@media print {
   .a {
     color: blue;
   }
@@ -94,6 +81,23 @@ Stylesheet[0,166]
     color: blue;
   }
 }
+@media print {
+  .a {
+    color: red;
+  }
+  .b {
+    color: blue;
+  }
+}
+@media print {
+  .a {
+    color: blue;
+  }
+  .b {
+    color: blue;
+  }
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,9 +19,11 @@ Stylesheet[0,10]
 ## prints {"mode":"beautify"}: code
 
 ```
-s0,s1 {
+s0,
+s1 {
   p: v;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

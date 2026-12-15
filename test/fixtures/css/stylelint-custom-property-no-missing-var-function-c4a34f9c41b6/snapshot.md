@@ -22,9 +22,12 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --foo {}a {
+@property --foo {
+}
+a {
   transition: --foo;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

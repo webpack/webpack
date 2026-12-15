@@ -28,6 +28,7 @@ a {
   max-height: var(--a);
   max-size: var(--b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

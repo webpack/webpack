@@ -19,8 +19,10 @@ Stylesheet[0,28]
 
 ```
 a {
+  /* foo */
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

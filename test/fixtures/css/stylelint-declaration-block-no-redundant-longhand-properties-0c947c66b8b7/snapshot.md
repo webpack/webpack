@@ -27,6 +27,7 @@ a {
   text-decoration-style: solid;
   text-decoration-color: purple;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

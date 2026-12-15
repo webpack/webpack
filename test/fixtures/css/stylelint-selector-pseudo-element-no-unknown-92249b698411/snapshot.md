@@ -19,7 +19,9 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-input::-moz-test {}
+input::-moz-test {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

@@ -20,6 +20,7 @@ Stylesheet[0,21]
 @page {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

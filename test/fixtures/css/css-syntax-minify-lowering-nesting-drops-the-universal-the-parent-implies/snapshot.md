@@ -98,39 +98,50 @@ Stylesheet[0,177]
   *& {
     color: red;
   }
-}.b {
+}
+.b {
   a *& {
     color: red;
   }
-}.c {
+}
+.c {
   :is(*&) {
     color: red;
   }
-}div {
-  &* {
-    color: red;
-  }
-}:host {
-  &* {
-    color: red;
-  }
-}.d,.e {
-  &* {
-    color: red;
-  }
-}.f {
-  ns|*& {
-    color: red;
-  }
-}.g {
-  &-1,&url(x) {
-    color: red;
-  }
-} {
+}
+div {
   &* {
     color: red;
   }
 }
+:host {
+  &* {
+    color: red;
+  }
+}
+.d,
+.e {
+  &* {
+    color: red;
+  }
+}
+.f {
+  ns|*& {
+    color: red;
+  }
+}
+.g {
+  &-1,
+  &url(x) {
+    color: red;
+  }
+}
+ {
+  &* {
+    color: red;
+  }
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

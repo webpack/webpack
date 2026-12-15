@@ -25,6 +25,7 @@ Stylesheet[0,42]
     border-inline-start: none;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

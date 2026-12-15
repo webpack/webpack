@@ -29,9 +29,11 @@ a:after{content:"café"}
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "UTF-8";a:after {
+@charset "UTF-8";
+a:after {
   content: "café";
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

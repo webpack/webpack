@@ -19,8 +19,9 @@ Stylesheet[0,20]
 
 ```
 a {
-  display: fLeX;
+  display: flex;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

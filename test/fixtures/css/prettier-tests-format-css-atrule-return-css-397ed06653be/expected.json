@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Ident grid-width\"],[\"Delim +\"],[\"SimpleBlock (\"",
+    "why": "Beautify generic header operator spacing separates + from its adjacent components; the conservative digest retains these gaps."
+  }
+]

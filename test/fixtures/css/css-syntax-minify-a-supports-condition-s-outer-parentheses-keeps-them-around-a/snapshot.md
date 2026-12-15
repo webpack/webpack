@@ -27,7 +27,8 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports ((display:grid) {a{b:c}});
+@supports ((display: grid) {a{b:c}});
+
 ```
 
 ## prints {"mode":"minify"}: code

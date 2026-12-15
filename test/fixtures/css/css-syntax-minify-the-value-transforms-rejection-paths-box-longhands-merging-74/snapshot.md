@@ -27,6 +27,7 @@ Stylesheet[0,38]
 .a:where(input::-ms-expand) {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

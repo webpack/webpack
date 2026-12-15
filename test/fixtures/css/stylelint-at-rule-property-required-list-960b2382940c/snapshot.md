@@ -20,9 +20,10 @@ Stylesheet[0,55]
 
 ```
 @font-face {
-  font-family: 'Arvo';
+  font-family: "Arvo";
   font-weight: normal;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

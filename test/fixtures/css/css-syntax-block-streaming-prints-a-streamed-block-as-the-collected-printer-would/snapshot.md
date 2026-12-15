@@ -26,7 +26,7 @@ alue="."
 ## prints {"mode":"beautify"}: code
 
 ```
-length 76166, sha256 8f900c1f606621a3
+length 76167, sha256 1d2b81b2db34fdd2
 .root {
   color: red;
   & .n0 {
@@ -48,7 +48,6 @@ length 76166, sha256 8f900c1f606621a3
     color: red;
   
 …
-
   & .n2335 {
     color: red;
   }
@@ -68,6 +67,7 @@ length 76166, sha256 8f900c1f606621a3
     color: red;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

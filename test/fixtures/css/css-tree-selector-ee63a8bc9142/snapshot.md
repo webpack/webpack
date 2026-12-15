@@ -21,6 +21,7 @@ Stylesheet[0,15]
 .abc {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

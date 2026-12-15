@@ -28,6 +28,7 @@ Stylesheet[0,38]
 a {
   background: 0% 0%/auto no-repeat red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

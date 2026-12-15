@@ -18,8 +18,9 @@ Stylesheet[0,18]
 
 ```
 a {
-  color: red;
-}/*!c*/
+  color: red /*!c*/;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code

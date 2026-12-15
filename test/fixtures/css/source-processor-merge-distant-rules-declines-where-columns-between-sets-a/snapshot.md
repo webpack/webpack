@@ -32,11 +32,14 @@ Stylesheet[0,54]
 ```
 .a {
   column-count: 2;
-}.b {
+}
+.b {
   columns: 3 auto;
-}.c {
+}
+.c {
   column-count: 2;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

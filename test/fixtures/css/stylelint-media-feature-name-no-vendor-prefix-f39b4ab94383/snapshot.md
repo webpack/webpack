@@ -22,5 +22,13 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
+@media (-o-device-pixel-ratio > 1) {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 @media (-o-device-pixel-ratio > 1) {}
 ```

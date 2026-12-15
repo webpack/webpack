@@ -21,6 +21,7 @@ Stylesheet[0,32]
 a {
   background: -moz-element(#Abc);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

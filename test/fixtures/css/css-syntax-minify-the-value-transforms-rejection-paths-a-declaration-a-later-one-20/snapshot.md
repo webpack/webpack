@@ -33,7 +33,8 @@ Stylesheet[0,75]
   #t {
     color: red;
   }
-}@layer {
+}
+@layer {
   #t {
     color: green;
   }
@@ -42,6 +43,7 @@ Stylesheet[0,75]
     color: revert-rule;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

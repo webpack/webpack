@@ -31,6 +31,7 @@ a {
   border-radius: 4px 4px 0;
   border-bottom: 1px solid red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

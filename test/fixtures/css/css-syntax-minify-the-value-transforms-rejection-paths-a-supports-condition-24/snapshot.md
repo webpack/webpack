@@ -24,4 +24,17 @@ Stylesheet[0,42]
 
 ```
 @import url(a.css) supports(not/**/(a:b));
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@import url(a.css) supports(not/**/(a:b));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(a.css) supports(not/**/(a:b));
 ```

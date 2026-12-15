@@ -19,8 +19,9 @@ Stylesheet[0,33]
 
 ```
 a {
-  clip-path: circle(CLOSEST-SIDE);
+  clip-path: circle(closest-side);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

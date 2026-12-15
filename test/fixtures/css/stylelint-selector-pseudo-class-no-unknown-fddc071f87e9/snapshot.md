@@ -17,5 +17,13 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
+:user-error {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :user-error {}
 ```

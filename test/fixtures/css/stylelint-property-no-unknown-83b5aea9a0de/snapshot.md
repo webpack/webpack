@@ -30,11 +30,12 @@ Stylesheet[0,65]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (display:grid) {
+@supports (display: grid) {
   @media (min-width: 10px) {
     foo: 1;
   }
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

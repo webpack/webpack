@@ -21,6 +21,7 @@ Stylesheet[0,14]
 .dot {
   fill: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,8 +21,9 @@ Stylesheet[0,15]
 
 ```
 a {
-  x: atan2(0,0);
+  x: atan2(0, 0);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

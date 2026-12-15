@@ -18,23 +18,15 @@ Stylesheet[38,59]
 ## prints {"mode":"beautify"}: code
 
 ```
+/* stylelint-disable block-no-empty */
 a {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 a{color:red}
-```
-
-## prints {"mode":"copy"}: code
-
-```
-/* stylelint-disable block-no-empty */
-a {
-  color: red;
-}
-
 ```

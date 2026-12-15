@@ -30,8 +30,10 @@ Stylesheet[0,40]
 
 ```
 a {
-  & a, .bar & {}
+  & /* foo */ a, .bar /* baz */ & {
+  }
 }
+
 ```
 
 ## prints {"mode":"copy"}: code

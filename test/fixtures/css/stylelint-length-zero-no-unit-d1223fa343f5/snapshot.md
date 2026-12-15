@@ -33,6 +33,7 @@ Stylesheet[0,46]
 a {
   font: normal normal 400 0 / 0px cursive;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

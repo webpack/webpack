@@ -19,5 +19,13 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
+:any-link:checked {
+}
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 :any-link:checked {}
 ```

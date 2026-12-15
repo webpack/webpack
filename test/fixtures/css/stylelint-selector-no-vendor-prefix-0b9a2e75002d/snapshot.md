@@ -24,6 +24,7 @@ Stylesheet[0,40]
 input::-moz-placeholder {
   color: pink;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

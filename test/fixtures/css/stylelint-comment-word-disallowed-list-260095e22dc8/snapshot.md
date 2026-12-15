@@ -15,3 +15,10 @@ Stylesheet[25,25]
 ```
 /*# sourcemap bad-word */
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+/*# sourcemap bad-word */
+
+```

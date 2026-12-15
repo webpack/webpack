@@ -21,6 +21,7 @@ Stylesheet[0,11]
 a {
   --y: [blue];
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

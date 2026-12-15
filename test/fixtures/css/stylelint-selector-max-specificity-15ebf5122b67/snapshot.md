@@ -36,7 +36,14 @@ Stylesheet[15,76]
 ## prints {"mode":"beautify"}: code
 
 ```
-.ab .ab, .ab .ab, .ab .ab {}
+/* a comment */
+.ab .ab, /* a comment */
+.ab .ab,
+/* a comment */
+  .ab
+  .ab {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

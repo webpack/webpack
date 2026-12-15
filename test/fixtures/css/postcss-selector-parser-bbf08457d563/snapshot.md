@@ -21,6 +21,7 @@ Stylesheet[0,29]
 .not-pseudo\:focus {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

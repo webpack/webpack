@@ -18,7 +18,9 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-a.class {}
+a/* comment */.class {
+}
+
 ```
 
 ## prints {"mode":"copy"}: code

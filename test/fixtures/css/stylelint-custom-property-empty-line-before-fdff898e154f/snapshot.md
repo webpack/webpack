@@ -19,8 +19,10 @@ Stylesheet[0,42]
 
 ```
 a {
+  /* comment */
   --custom-prop: value;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

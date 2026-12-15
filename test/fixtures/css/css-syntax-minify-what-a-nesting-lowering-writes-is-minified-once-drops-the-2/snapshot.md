@@ -32,13 +32,15 @@ Stylesheet[0,47]
 ```
 .z {
   top: 1px;
-}.y {
+}
+.y {
   .y {
     color: olive;
   }
   --c: 1;
   color: olive;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

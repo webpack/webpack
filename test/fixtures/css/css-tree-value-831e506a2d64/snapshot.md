@@ -20,6 +20,7 @@ Stylesheet[0,41]
 a {
   p: url(/*test*/http://test.com/*test*/);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

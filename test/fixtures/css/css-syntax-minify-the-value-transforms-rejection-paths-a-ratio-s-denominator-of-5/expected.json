@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "presets": [
+      "beautify"
+    ],
+    "contains": "[\"Ident --x\"]],[\"Delim /\"],[\"Number 1\"]",
+    "why": "Beautify operator layout spaces the slash beside var() in aspect-ratio; the conservative substitution digest retains the new gap."
+  }
+]

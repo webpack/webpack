@@ -35,8 +35,9 @@ Stylesheet[0,55]
 ```
 a {
   color: #00747a;
-  color: rgb(from oklch(.5 .1 200) r g b);
+  color: rgb(from oklch(0.5 0.1 200) r g b);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

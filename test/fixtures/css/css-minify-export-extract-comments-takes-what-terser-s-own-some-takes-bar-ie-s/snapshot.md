@@ -25,13 +25,17 @@ Stylesheet[13,91]
 ## prints {"mode":"beautify"}: code
 
 ```
+/**! three */
 a {
   color: red;
-}b {
+} /* @licence four */
+b {
   color: blue;
-}c {
+} /* @cc_on */
+c {
   margin: 0;
-}
+} /* plain */
+
 ```
 
 ## prints {"mode":"minify"}: code

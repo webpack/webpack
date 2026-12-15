@@ -23,6 +23,7 @@ Stylesheet[0,29]
 input::placeholder {
   color: red;
 }
+
 ```
 
 ## prints {"mode":"minify"}: code

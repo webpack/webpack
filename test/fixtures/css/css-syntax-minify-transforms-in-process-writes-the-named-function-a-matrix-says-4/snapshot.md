@@ -29,8 +29,9 @@ Stylesheet[0,32]
 
 ```
 a {
-  transform: matrix(2,0,0,2,0,0);
+  transform: matrix(2, 0, 0, 2, 0, 0);
 }
+
 ```
 
 ## prints {"mode":"minify"}: code
