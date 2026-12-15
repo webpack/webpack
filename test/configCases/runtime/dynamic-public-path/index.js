@@ -30,3 +30,24 @@ it("should resolve chunk urls through __webpack_dynamic_public_path__ on every l
 it("should expose a function to reassign", () => {
 	expect(typeof __webpack_dynamic_public_path__).toBe("function");
 });
+
+it("should use reassigned resolver on subsequent chunk loads", () => {
+	const secondCalls = [];
+	__webpack_dynamic_public_path__ = (path) => {
+		secondCalls.push(path);
+		return "reassigned/" + path;
+	};
+
+	const promise = import(/* webpackChunkName: "async" */ "./async");
+	const scripts = document.head._children;
+	const script = scripts[scripts.length - 1];
+	expect(script.src).toMatch(/\/reassigned\/async\.chunk\.js$/);
+	expect(secondCalls).toEqual(["async.chunk.js"]);
+
+	__non_webpack_require__("./async.chunk.js");
+	script.onload();
+
+	return promise.then((module) => {
+		expect(module).toEqual(nsObj({ default: "async" }));
+	});
+});
