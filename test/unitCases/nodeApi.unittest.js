@@ -373,6 +373,7 @@ describe("nodeApi process helpers", () => {
 		 * @returns {jest.Mock<number, []>} the mock
 		 */
 		const mockPerformanceNow = () => {
+			/** @type {jest.Mock<number, []>} */
 			const now = jest.fn(() => 0);
 			if (ownNow === undefined) {
 				ownNow = {
