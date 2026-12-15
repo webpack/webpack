@@ -579,6 +579,20 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		expect(decodeLine(joined.map.mappings).get(4)).toEqual([2, 1]);
 	});
 
+	it("should map a call after nested negated guards", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const input = fixture("javascript", "minify-maps-nested-negated-guards");
+		const processor = new SourceProcessor();
+		const options = { mode: /** @type {const} */ ("minify"), mangle: false };
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			processor.process(input, { ...options, source: "input.js" })
+		);
+		expect(
+			decodeLine(mapped.map.mappings).get(mapped.code.indexOf("hit"))
+		).toEqual([0, input.indexOf("hit")]);
+		expect(minifyOnePass(input, options).code).toBe("a||b||c||hit();");
+	});
+
 	it("should print a while as for(;t;) alike with a source map, mapping its test", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
 		const source = fixture(
