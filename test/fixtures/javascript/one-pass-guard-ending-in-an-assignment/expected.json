@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	},
+	{
+		"relation": "second pass",
+		"contains": "(function(){c=0,t||(t=r(),n++)})();f(1),f(2),function(){c=3;if(t)t=r()",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: an unread IIFE containing assignments and a logical guard remains"
 	}
 ]

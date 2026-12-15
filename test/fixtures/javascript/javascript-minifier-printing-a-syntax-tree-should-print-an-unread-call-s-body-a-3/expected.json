@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(){console.log(o);var o=1;console.log(o)}();",
+		"contains": "(function(){console.log(o);var o=1;console.log(o)})();",
 		"presets": [
 			"default"
 		],

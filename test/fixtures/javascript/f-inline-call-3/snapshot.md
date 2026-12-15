@@ -226,7 +226,7 @@ function a(){(function(){var v=f();if(v)g(v)})();x()}function b(){(function(){va
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function a(){var v=f();if(v)g(v);x()}function b(){!function(){var v=f();if(v)g(v)}(),v()}function c(v){!function(){var v=f();if(v)g(v)}(),x(v)}function d(){var v=f();if(v)g(v);!function(){var v=f();if(v)g(v)}()}function e(){var v=h(),n=f();if(n)g(()=>n);x(v)}!function(){var v=f();if(v)g(v)}(),x();
+function a(){var v=f();if(v)g(v);x()}function b(){(function(){var v=f();if(v)g(v)})();v()}function c(v){(function(){var v=f();if(v)g(v)})();x(v)}function d(){var v=f();if(v)g(v);(function(){var v=f();if(v)g(v)})()}function e(){var v=h(),n=f();if(n)g(()=>n);x(v)}(function(){var v=f();if(v)g(v)})();x();
 ```
 
 ## prints {"mode":"copy"}: code

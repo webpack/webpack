@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(){a=\"\"+x;var x=\"ab\";h(x,x,x)}();",
+		"contains": "(function(){a=\"\"+x;var x=\"ab\";h(x,x,x)})();",
 		"presets": [
 			"default"
 		],

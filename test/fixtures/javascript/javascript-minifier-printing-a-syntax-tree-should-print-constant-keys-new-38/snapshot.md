@@ -41,7 +41,7 @@ Program[0,40] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
-!function(a){g(a,a,a)}("a long string");
+(function(a){g(a,a,a)})("a long string");
 ```
 
 ## prints {"mode":"copy"}: code

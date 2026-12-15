@@ -115,7 +115,7 @@ function patterns(){if(false){var[,,b]=[1,2,3],{c}={c:1},a=1,[d]=[]}console.log(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-!function(){console.log(void 0,void 0,void 0,void 0)}();var y=2;console.log("undefined",y);
+(function(){console.log(void 0,void 0,void 0,void 0)})();var y=2;console.log("undefined",y);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

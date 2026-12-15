@@ -160,7 +160,7 @@ function take({used,unused,fallback=console.log("default")}){console.log(used)}t
 ## prints {"mode":"minify","compress":{"toplevel":true,"pure_getters":true},"mangle":false}: code
 
 ```
-!function({used,fallback=console.log("default")}){console.log(used)}({used:1,unused:2}),function(object){let{b}=object;console.log(b);let{c,...rest}=object;console.log(rest);var{d:{}={}}=object}({a:1,b:2,c:3,d:{e:4}});try{let{}=null}catch(e){console.log("throws")}
+(function({used,fallback=console.log("default")}){console.log(used)})({used:1,unused:2});(function(object){let{b}=object;console.log(b);let{c,...rest}=object;console.log(rest);var{d:{}={}}=object})({a:1,b:2,c:3,d:{e:4}});try{let{}=null}catch(e){console.log("throws")}
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":true},"mangle":false}: code

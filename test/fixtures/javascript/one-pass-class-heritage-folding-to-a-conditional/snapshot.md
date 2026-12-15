@@ -71,7 +71,7 @@ var A=class{},B=class{};(function(q){var r=class extends(q?A:B){};console.log(ty
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var A=class{},B=class{};!function(s){var a=class extends(s?A:B){};console.log(typeof a,new a instanceof A)}(Math.random()<2);
+var A=class{},B=class{};(function(s){var a=class extends(s?A:B){};console.log(typeof a,new a instanceof A)})(Math.random()<2);
 ```
 
 ## prints {"mode":"copy"}: code

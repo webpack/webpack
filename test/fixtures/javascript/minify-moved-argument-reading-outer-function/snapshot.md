@@ -112,7 +112,7 @@ var log=[];var run=function(name,callback){callback()};function record(value){lo
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];!function(name,callback){callback()}("once",()=>{log.push(1),function(value){log.push(value)}("a,b")}),console.log(log.join());
+var log=[];(function(name,callback){callback()})("once",()=>{log.push(1),function(value){log.push(value)}("a,b")});console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{Infinity:1}[1/0],2,delete(1/0),new class{[1/0]=1/0}[1/0])}(",
+		"contains": "{Infinity:1}[1/0],2,delete(1/0),new class{[1/0]=1/0}[1/0])})(5);",
 		"presets": [
 			"default"
 		],

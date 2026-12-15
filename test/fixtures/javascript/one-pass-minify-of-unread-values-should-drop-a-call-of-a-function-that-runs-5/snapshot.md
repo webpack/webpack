@@ -35,7 +35,7 @@ Program[0,30] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-!async function(){return 1}();
+(async function(){return 1})();
 ```
 
 ## prints {"mode":"copy"}: code

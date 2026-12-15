@@ -121,11 +121,11 @@ throws: Binding arguments in strict mode (3:5)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function outer(){!function(){console.log(arguments.length)}(7,1)}outer();outer();function effect(log){log("effect"),log("after")}effect(console.log),effect(console.log);function read(){var arguments=6;return arguments}console.log(read(),read(1));function nested(){return function(){return arguments}}console.log(nested()(1).length,nested()(1,2).length);
+function outer(){(function(){console.log(arguments.length)})(7,1)}outer();outer();function effect(log){log("effect"),log("after")}effect(console.log),effect(console.log);function read(){var arguments=6;return arguments}console.log(read(),read(1));function nested(){return function(){return arguments}}console.log(nested()(1).length,nested()(1,2).length);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function outer(){!function(){console.log(arguments.length)}(7,1)}outer();outer();function effect(log){log("effect"),log("after")}effect(console.log),effect(console.log);function read(){var arguments=6;return arguments}console.log(read(),read(1));function nested(){return function(){return arguments}}console.log(nested()(1).length,nested()(1,2).length);
+function outer(){(function(){console.log(arguments.length)})(7,1)}outer();outer();function effect(log){log("effect"),log("after")}effect(console.log),effect(console.log);function read(){var arguments=6;return arguments}console.log(read(),read(1));function nested(){return function(){return arguments}}console.log(nested()(1).length,nested()(1,2).length);
 ```

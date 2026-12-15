@@ -84,5 +84,5 @@ throws: Cannot use keyword 'await' outside an async function (1:4)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":false}}: code
 
 ```
-var await,yield;!async function(){!function(){await=1}()}(),async function(){!function(){await=2}(),x=function(){return await}()}(),function*(){!function(){yield=1}()}().next(),g(await,yield);
+var await,yield;(async function(){(function(){await=1})()})();(async function(){(function(){await=2})();x=function(){return await}()})();(function*(){(function(){yield=1})()})().next();g(await,yield);
 ```

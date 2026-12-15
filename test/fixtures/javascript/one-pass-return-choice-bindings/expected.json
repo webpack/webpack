@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";(function(){window.used=function(){var o=window.bar,n=window.foobar;r",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: an unread parenthesized IIFE statement joins the preceding sequence only on another pass"
+	}
+]

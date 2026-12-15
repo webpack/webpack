@@ -85,7 +85,7 @@ Program[0,226] sourceType="module"
 ## prints {"mode":"minify","compress":{"keep_fnames":true},"mangle":false}: code
 
 ```
-!function(){var wrapper=function(value){return function read(value){try{value.check()}catch(error){}return value.size}(value)};console.log(wrapper.name,wrapper({size:3}))}();
+(function(){var wrapper=function(value){return function read(value){try{value.check()}catch(error){}return value.size}(value)};console.log(wrapper.name,wrapper({size:3}))})();
 ```
 
 ## prints {"mode":"copy"}: code

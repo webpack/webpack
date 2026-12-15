@@ -323,7 +323,7 @@ var log=[],first=1,second=2;function run(value){log.push(value)}function names(v
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-var log=[];function run(e){log.push(e)}function branch(e,a){if(a)run("branch");else run("other")}!function(e){switch(e){case run("matched"):case missing:}run("unbound")}(void 0),run("names"),function(e){run("test");run("called")}(void 0),function(e){switch(e){case run("first"):case run("second"):}run("calls")}(void 0);run("labeled");branch(1,!0),branch(1,!1),console.log(log);
+var log=[];function run(e){log.push(e)}function branch(e,a){if(a)run("branch");else run("other")}(function(e){switch(e){case run("matched"):case missing:}run("unbound")})(void 0);run("names"),function(e){run("test");run("called")}(void 0),function(e){switch(e){case run("first"):case run("second"):}run("calls")}(void 0);run("labeled");branch(1,!0),branch(1,!1),console.log(log);
 ```
 
 ## prints {"mode":"copy"}: code

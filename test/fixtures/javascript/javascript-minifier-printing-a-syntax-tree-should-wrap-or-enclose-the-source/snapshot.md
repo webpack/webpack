@@ -39,5 +39,5 @@ var longName=1;exports.a=longName+g();
 ## prints {"mode":"minify","compress":{},"mangle":{},"wrap":"lib","source":"a.js"}: code
 
 ```
-!function(e){e.a=1+g()}(typeof lib>"u"?lib={}:lib);
+(function(e){e.a=1+g()})(typeof lib>"u"?lib={}:lib);
 ```

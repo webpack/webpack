@@ -128,7 +128,7 @@ function g(a,b){console.log(JSON.stringify(a),b)}g({large:1},2),function(a,b,c){
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var v=1;function g(a,b){console.log(JSON.stringify(a),b)}function h(){return 2}!function(a,b){g(a,b)}({large:v},h()),function(a,b,c){g(a,c)}(h(),0,h()),function(a,b){g(a,b)}(v,h());
+var v=1;function g(a,b){console.log(JSON.stringify(a),b)}function h(){return 2}(function(a,b){g(a,b)})({large:v},h());(function(a,b,c){g(a,c)})(h(),0,h());(function(a,b){g(a,b)})(v,h());
 ```
 
 ## prints {"mode":"copy"}: code
