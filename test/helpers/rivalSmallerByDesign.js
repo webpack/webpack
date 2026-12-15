@@ -3,12 +3,41 @@
 // cspell:ignore defun dont fargs funs
 
 // Sources a rival prints smaller for a reason no change to webpack's minifier
-// closes: deflate's Huffman header, or swc running a transform the case's own
-// options turn off. Kept apart from `oxcSmaller.js` and `swcSmaller.js`, which
+// closes: observable behavior, compression overhead, or options that turn
+// a transform off. Kept apart from `oxcSmaller.js` and `swcSmaller.js`, which
 // list minifier work, and merged into their tables by the corpora spec.
 
 /** @type {["OXC_SMALLER" | "SWC_SMALLER", string, string[]][]} */
 const BY_DESIGN = [
+	[
+		"OXC_SMALLER",
+		"The unreachable Annex B block function still creates a var binding. Without it the call throws ReferenceError instead of TypeError in a fresh script.",
+		["oxc minifier: peephole/esbuild.rs:test_remove_dead_expr_other:d7a1df5d"]
+	],
+	[
+		"SWC_SMALLER",
+		"A default function declaration initializes the export before evaluation. A cyclic importer can observe the original expression export in its temporal dead zone.",
+		[
+			"swc minifier: fixture/projects/wmr/archive-1/chunks/alias-outside.6e8773c7/input.js",
+			"swc minifier: fixture/projects/wmr/archive-1/chunks/index.5a544c41/input.js",
+			"swc minifier: fixture/projects/wmr/archive-1/chunks/index.ddc4110d/input.js"
+		]
+	],
+	[
+		"SWC_SMALLER",
+		"A default function declaration changes the observable name of the printed function expression to default.",
+		[
+			"swc minifier: fixture/issues/8465/input.js",
+			"swc minifier: full/helpers/1/input.js"
+		]
+	],
+	[
+		"SWC_SMALLER",
+		"The anonymous class changes the observable constructor name. Keeping the class name in the rival spelling still leaves a gzip gap.",
+		[
+			"swc minifier: fixture/projects/wmr/archive-1/chunks/class-fields.43d5f69c/input.js"
+		]
+	],
 	[
 		"OXC_SMALLER",
 		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`, a backtick or a quote); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
@@ -70,8 +99,7 @@ const BY_DESIGN = [
 			"terser compress: reduce_vars/perf_5",
 			"terser compress: reduce_vars/var_assign_3",
 			"terser compress: reduce_vars/var_assign_5",
-			"terser compress: sequences/unsafe_undefined",
-			"terser compress: try-catch/catch_destructuring_with_sequence"
+			"terser compress: sequences/unsafe_undefined"
 		]
 	],
 	[
