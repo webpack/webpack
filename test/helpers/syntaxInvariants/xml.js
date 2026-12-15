@@ -44,7 +44,7 @@ const printXml = (xml, mode) =>
 		new SourceProcessor().process(xml, { xml: true, mode })
 	).code;
 
-/** @typedef {Pick<import("../../../lib/html/syntax-printer").HtmlProcessOptions, "sortAttributes" | "renderEmbeddedSource" | "collapseWhitespace" | "removeEmptyAttributes" | "removeEmptyElements" | "removeSvgMetadata" | "removeSvgEditorData" | "removeUnusedSvgNamespaces" | "shortenSvgNumbers" | "shortenSvgColors" | "shortenSvgPathData" | "sortSvgSymbols" | "convertSvgShapes" | "cleanupSvgStructure" | "removeSvgScripts" | "removeSvgTitles" | "removeSvgDescriptions" | "removeSvgRasterImages" | "removeSvgXlink" | "removeSvgDimensions" | "removeSvgViewBox" | "removeXmlDoctype" | "cleanupSvgIds" | "removeHiddenSvgElements" | "removeSvgAttributes" | "removeSvgElements" | "inlineSvgStyles" | "svgPrecision" | "mergeSvgPaths" | "reuseSvgPaths" | "sortSvgDefinitions"> & { mode?: "minify" | "beautify" }} XmlPrintOptions */
+/** @typedef {Pick<import("../../../lib/html/syntax-printer").HtmlProcessOptions, "sortAttributes" | "renderEmbeddedSource" | "collapseWhitespace" | "removeEmptyAttributes" | "removeEmptyElements" | "removeSvgMetadata" | "removeSvgEditorData" | "removeUnusedSvgNamespaces" | "shortenSvgNumbers" | "shortenSvgColors" | "shortenSvgPathData" | "sortSvgSymbols" | "convertSvgShapes" | "cleanupSvgStructure" | "removeSvgScripts" | "removeSvgTitles" | "removeSvgDescriptions" | "removeSvgRasterImages" | "removeSvgXlink" | "removeSvgDimensions" | "removeSvgViewBox" | "removeXmlDoctype" | "cleanupSvgIds" | "removeHiddenSvgElements" | "removeSvgAttributes" | "removeSvgElements" | "inlineSvgStyles" | "svgPrecision" | "mergeSvgPaths" | "reuseSvgPaths" | "sortSvgDefinitions"> & { mode?: "minify" | "beautify" | "copy" }} XmlPrintOptions */
 
 /** @typedef {import("../../../lib/html/builtinEmbeddedRenderer").BuiltinEmbeddedRendererOptions} CssOptions */
 
@@ -142,21 +142,21 @@ const PRESETS = [
 				},
 				{}
 			])
-	)
+	),
+	["copy", { mode: "copy" }, {}]
 ];
 
 /**
  * @param {XmlPrintOptions} options one preset's printer options
  * @returns {(xml: string) => string} the printer those options name, a minifier unless they name another mode
  */
-const printerFor = (options) => (xml) =>
-	/** @type {{ code: string }} */ (
-		new SourceProcessor().process(xml, {
-			mode: "minify",
-			...options,
-			xml: true
-		})
-	).code;
+const printerFor = (options) => {
+	const { mode = "minify", ...given } = options;
+	if (mode === "copy") {
+		return (xml) => new SourceProcessor().process(xml, { ...given, xml: true, mode }).code;
+	}
+	return (xml) => new SourceProcessor().process(xml, { ...given, xml: true, mode }).code;
+};
 
 /**
  * Whether a preset keeps every piece of optional SVG data as written.

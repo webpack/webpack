@@ -642,20 +642,17 @@ const TOOLS = withPrintStages([
 				}).code;
 		}
 	},
-	...PRESETS.slice(6).map(([name, options]) => ({
-		name: `webpack (SVG ${name.slice(4)} cleanup)`,
-		stage: /** @type {const} */ ("minify"),
-		create: () => {
-			const renderEmbeddedSource = builtinEmbeddedRenderer();
-			return (/** @type {string} */ xml) =>
-				new SourceProcessor().process(xml, {
-					xml: true,
-					mode: "minify",
+	...PRESETS.slice(6)
+		.filter(([name]) => name !== "copy")
+		.map(([name, options]) => ({
+			name: `webpack (SVG ${name.slice(4)} cleanup)`,
+			stage: /** @type {const} */ ("minify"),
+			create: () =>
+				printerFor({
 					...options,
-					renderEmbeddedSource
-				}).code;
-		}
-	})),
+					renderEmbeddedSource: builtinEmbeddedRenderer()
+				})
+		})),
 	{
 		// SVG's own optimizer: it rewrites path data and drops what it deems
 		// editor noise, so it differs by design rather than by mistake.
