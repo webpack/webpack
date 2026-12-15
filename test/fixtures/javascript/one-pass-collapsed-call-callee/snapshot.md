@@ -106,7 +106,7 @@ var store={read:function(label){console.log("read",label);return function(){retu
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var store={read:function(label){return console.log("read",label),function(){return this===store?"bound":"unbound"}}};(function(skip){console.log(store.read("second")())})(store);console.log(store.read("again")());
+var store={read:function(label){return console.log("read",label),function(){return this===store?"bound":"unbound"}}};!function(skip){console.log(store.read("second")())}(store),console.log(store.read("again")());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

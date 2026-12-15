@@ -128,21 +128,21 @@ exports[`minifying built-in mutations through the global object self assignment 
 
 exports[`minifying built-in mutations through the global object self assignment (ecma 2020, mangle true) 1`] = `"self.Math.abs=function(){return 99},console.log(Math.abs(-1));"`;
 
-exports[`minifying built-in mutations through the global object shadowed Math (ecma 5, mangle false) 1`] = `"(function(Math){Math.abs=function(){return 99},console.log(Math.abs(-1))})({});console.log(1);"`;
+exports[`minifying built-in mutations through the global object shadowed Math (ecma 5, mangle false) 1`] = `"!function(Math){Math.abs=function(){return 99},console.log(Math.abs(-1))}({}),console.log(1);"`;
 
-exports[`minifying built-in mutations through the global object shadowed Math (ecma 5, mangle true) 1`] = `"(function(o){o.abs=function(){return 99},console.log(o.abs(-1))})({});console.log(1);"`;
+exports[`minifying built-in mutations through the global object shadowed Math (ecma 5, mangle true) 1`] = `"!function(o){o.abs=function(){return 99},console.log(o.abs(-1))}({}),console.log(1);"`;
 
-exports[`minifying built-in mutations through the global object shadowed Math (ecma 2020, mangle false) 1`] = `"(function(Math){Math.abs=function(){return 99},console.log(Math.abs(-1))})({});console.log(1);"`;
+exports[`minifying built-in mutations through the global object shadowed Math (ecma 2020, mangle false) 1`] = `"!function(Math){Math.abs=function(){return 99},console.log(Math.abs(-1))}({}),console.log(1);"`;
 
-exports[`minifying built-in mutations through the global object shadowed Math (ecma 2020, mangle true) 1`] = `"(function(o){o.abs=function(){return 99},console.log(o.abs(-1))})({});console.log(1);"`;
+exports[`minifying built-in mutations through the global object shadowed Math (ecma 2020, mangle true) 1`] = `"!function(o){o.abs=function(){return 99},console.log(o.abs(-1))}({}),console.log(1);"`;
 
-exports[`minifying built-in mutations through the global object shadowed globalThis (ecma 5, mangle false) 1`] = `"(function(globalThis){globalThis.Math.abs=function(){return 99},console.log(1,globalThis.Math.abs(-1))})({Math:{}});"`;
+exports[`minifying built-in mutations through the global object shadowed globalThis (ecma 5, mangle false) 1`] = `"!function(globalThis){globalThis.Math.abs=function(){return 99},console.log(1,globalThis.Math.abs(-1))}({Math:{}});"`;
 
-exports[`minifying built-in mutations through the global object shadowed globalThis (ecma 5, mangle true) 1`] = `"(function(a){a.Math.abs=function(){return 99},console.log(1,a.Math.abs(-1))})({Math:{}});"`;
+exports[`minifying built-in mutations through the global object shadowed globalThis (ecma 5, mangle true) 1`] = `"!function(a){a.Math.abs=function(){return 99},console.log(1,a.Math.abs(-1))}({Math:{}});"`;
 
-exports[`minifying built-in mutations through the global object shadowed globalThis (ecma 2020, mangle false) 1`] = `"(function(globalThis){globalThis.Math.abs=function(){return 99},console.log(1,globalThis.Math.abs(-1))})({Math:{}});"`;
+exports[`minifying built-in mutations through the global object shadowed globalThis (ecma 2020, mangle false) 1`] = `"!function(globalThis){globalThis.Math.abs=function(){return 99},console.log(1,globalThis.Math.abs(-1))}({Math:{}});"`;
 
-exports[`minifying built-in mutations through the global object shadowed globalThis (ecma 2020, mangle true) 1`] = `"(function(a){a.Math.abs=function(){return 99},console.log(1,a.Math.abs(-1))})({Math:{}});"`;
+exports[`minifying built-in mutations through the global object shadowed globalThis (ecma 2020, mangle true) 1`] = `"!function(a){a.Math.abs=function(){return 99},console.log(1,a.Math.abs(-1))}({Math:{}});"`;
 
 exports[`minifying built-in mutations through the global object should preserve an optional global owner: global-builtins-optional-owner-1 1`] = `"(globalThis?.Math).abs=patched,console.log(Math.abs(-1));"`;
 

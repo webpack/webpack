@@ -191,7 +191,7 @@ console.log(1,"two"),console.log(3),function(){function same(x){return x}var o={
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-(function(){function id(x){return x}console.log(id(1),id("two"))})();(function(){function first(x){return x}console.log(first(1)+first(2))})();(function(){function same(x){return x}var o={};console.log(same(o)===o,same())})();(function(){function writes(x){return 3}console.log(writes())})();(function(){function second(x,y){return y}console.log(second())})();
+!function(){function id(x){return x}console.log(id(1),id("two"))}(),function(){function first(x){return x}console.log(first(1)+first(2))}(),function(){function same(x){return x}var o={};console.log(same(o)===o,same())}(),function(){function writes(x){return 3}console.log(writes())}(),function(){function second(x,y){return y}console.log(second())}();
 ```
 
 ## prints {"mode":"copy"}: code

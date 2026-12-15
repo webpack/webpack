@@ -210,19 +210,19 @@ var log=[];function Simulator(){/abc/.index=1,this.parts=[]}console.log((new Sim
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var o=[];console.log((new function(){this.parts=[]}).parts.length),o.push("prototype"),o.push("element"),console.log(o.join());try{(function(){"use strict";"abc".b="g"})()}catch(o){console.log(o instanceof TypeError)}try{(function(){"use strict";/a/.source="b"})()}catch(o){console.log(o instanceof TypeError)}try{[].length=-1}catch(o){console.log(o instanceof RangeError)}var r={};({}).__proto__=r;console.log("object");
+var o=[];console.log((new function(){this.parts=[]}).parts.length),o.push("prototype"),o.push("element"),console.log(o.join());try{!function(){"use strict";"abc".b="g"}()}catch(o){console.log(o instanceof TypeError)}try{!function(){"use strict";/a/.source="b"}()}catch(o){console.log(o instanceof TypeError)}try{[].length=-1}catch(o){console.log(o instanceof RangeError)}var r={};({}).__proto__=r;console.log("object");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function Simulator(){this.parts=[]}console.log((new Simulator).parts.length),log.push("prototype"),log.push("element"),console.log(log.join());try{(function(){"use strict";"abc".b="g"})()}catch(error){console.log(error instanceof TypeError)}try{(function(){"use strict";/a/.source="b"})()}catch(error){console.log(error instanceof TypeError)}try{[].length=-1}catch(error){console.log(error instanceof RangeError)}var proto={};({}).__proto__=proto;console.log(typeof proto);
+var log=[];function Simulator(){this.parts=[]}console.log((new Simulator).parts.length),log.push("prototype"),log.push("element"),console.log(log.join());try{!function(){"use strict";"abc".b="g"}()}catch(error){console.log(error instanceof TypeError)}try{!function(){"use strict";/a/.source="b"}()}catch(error){console.log(error instanceof TypeError)}try{[].length=-1}catch(error){console.log(error instanceof RangeError)}var proto={};({}).__proto__=proto;console.log(typeof proto);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var log=[];function Simulator(){this.parts=[]}console.log((new Simulator).parts.length),log.push("prototype"),log.push("element"),console.log(log.join());try{(function(){"use strict";"abc".b="g"})()}catch(error){console.log(error instanceof TypeError)}try{(function(){"use strict";/a/.source="b"})()}catch(error){console.log(error instanceof TypeError)}try{[].length=-1}catch(error){console.log(error instanceof RangeError)}var proto={};({}).__proto__=proto;console.log("object");
+var log=[];function Simulator(){this.parts=[]}console.log((new Simulator).parts.length),log.push("prototype"),log.push("element"),console.log(log.join());try{!function(){"use strict";"abc".b="g"}()}catch(error){console.log(error instanceof TypeError)}try{!function(){"use strict";/a/.source="b"}()}catch(error){console.log(error instanceof TypeError)}try{[].length=-1}catch(error){console.log(error instanceof RangeError)}var proto={};({}).__proto__=proto;console.log("object");
 ```
 
 ## prints {"mode":"copy"}: code

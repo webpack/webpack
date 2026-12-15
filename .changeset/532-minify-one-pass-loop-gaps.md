@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Reduce one-pass JavaScript minifier gaps while preserving output and mappings across source map modes.
+Reduce one-pass JavaScript minifier gaps in loops and undefined values while preserving source map output.

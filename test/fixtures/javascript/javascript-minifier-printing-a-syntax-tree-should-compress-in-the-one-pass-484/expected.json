@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{let f=function(){g(),a&&b(),c()}();g(f,f)}for(;;)foo();for(var f=0;;f",
+		"contains": "{let f=function(){g(),a&&b(),c()}();g(f,f)}for(;;)foo();for(var ",
 		"presets": [
 			"default"
 		],

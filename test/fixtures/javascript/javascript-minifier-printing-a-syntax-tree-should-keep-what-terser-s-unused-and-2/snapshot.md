@@ -39,7 +39,7 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"minify","compress":{"unused":false},"mangle":false}: code
 
 ```
-(function(a){g(a)})(1);
+!function(a){g(a)}(1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code

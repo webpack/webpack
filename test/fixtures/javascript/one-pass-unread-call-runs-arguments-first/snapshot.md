@@ -241,13 +241,13 @@ var log=[];function id(value){log.push("id "+value);return value}(function(unuse
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function id(value){return log.push("id "+value),value}(function(unused){let result=log.push("body");unused&&unused[result]})(id(null));id(1),id(2),log.push("two"),id(3),log.length>100||log.push("tested"),(a=>{let r=id(4);log.push(r)})(id(5)),log.push("pure"),log.push("GOOD!!"),function(){log.push("late")}(id(7)),console.log(log.join());
+var log=[];function id(value){return log.push("id "+value),value}!function(unused){let result=log.push("body");unused&&unused[result]}(id(null)),id(1),id(2),log.push("two"),id(3),log.length>100||log.push("tested"),(a=>{let r=id(4);log.push(r)})(id(5)),log.push("pure"),log.push("GOOD!!"),function(){log.push("late")}(id(7)),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function id(value){return log.push("id "+value),value}(function(unused){let result=log.push("body");unused&&unused[result]})(id(null));id(1),id(2),log.push("two"),id(3),log.length>100||log.push("tested"),(a=>{let r=id(4);log.push(r)})(id(5)),log.push("pure"),log.push("GOOD!!"),function(){log.push("late")}(id(7)),console.log(log.join());
+var log=[];function id(value){return log.push("id "+value),value}!function(unused){let result=log.push("body");unused&&unused[result]}(id(null)),id(1),id(2),log.push("two"),id(3),log.length>100||log.push("tested"),(a=>{let r=id(4);log.push(r)})(id(5)),log.push("pure"),log.push("GOOD!!"),function(){log.push("late")}(id(7)),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

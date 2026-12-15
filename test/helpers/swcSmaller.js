@@ -154,6 +154,7 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/11755/input.js",
 			"swc minifier: fixture/issues/11983/input.js",
 			"swc minifier: fixture/issues/12177/input.js",
+			"swc minifier: fixture/issues/12222/input.js",
 			"swc minifier: fixture/issues/12311/input.js",
 			"swc minifier: fixture/issues/12492/input.js",
 			"swc minifier: fixture/issues/12545/iife_rest_escape_array/input.js",

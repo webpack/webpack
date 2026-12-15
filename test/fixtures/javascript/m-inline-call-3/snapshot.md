@@ -142,7 +142,7 @@ function a(){(function(){x()})(function(){})}function b(){(function(){x()})(1,"s
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-function a(){x()}function b(){x()}function c(){return x}function d(){y,x()}function e(){x()}function f(){(function(){x(arguments)})(1)}
+function a(){x()}function b(){x()}function c(){return x}function d(){y,x()}function e(){x()}function f(){!function(){x(arguments)}(1)}
 ```
 
 ## prints {"mode":"copy"}: code

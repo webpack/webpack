@@ -248,13 +248,13 @@ Program[0,624] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(1,1),function(){var b=c;console.log(b,b);var c=2;console.log(2,2)}();var b="s";console.log(b,b),function(){var e=3;(function(){eval("var e = 4");var b=e;console.log(b,b)})()}(),function(){var it=function*(){yield 5,yield 5}();console.log(it.next().value,it.next().value)}();
+console.log(1,1),function(){var b=c;console.log(b,b);var c=2;console.log(2,2)}();var b="s";console.log(b,b),function(){var e=3;!function(){eval("var e = 4");var b=e;console.log(b,b)}()}(),function(){var it=function*(){yield 5,yield 5}();console.log(it.next().value,it.next().value)}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(1,1),function(){var b=c;console.log(b,b);var c=2;console.log(2,2)}();var b="s";console.log(b,b),function(){var e=3;(function(){eval("var e = 4");var b=e;console.log(b,b)})()}(),function(){var it=function*(){yield 5,yield 5}();console.log(it.next().value,it.next().value)}();
+console.log(1,1),function(){var b=c;console.log(b,b);var c=2;console.log(2,2)}();var b="s";console.log(b,b),function(){var e=3;!function(){eval("var e = 4");var b=e;console.log(b,b)}()}(),function(){var it=function*(){yield 5,yield 5}();console.log(it.next().value,it.next().value)}();
 ```
 
 ## prints {"mode":"copy"}: code

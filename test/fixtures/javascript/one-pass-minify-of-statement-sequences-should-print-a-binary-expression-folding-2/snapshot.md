@@ -49,7 +49,7 @@ Program[0,51] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(function(NaN){eval(""),console.log(0/0,NaN)})(5);
+!function(NaN){eval(""),console.log(0/0,NaN)}(5);
 ```
 
 ## prints {"mode":"copy"}: code

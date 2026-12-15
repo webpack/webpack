@@ -97,7 +97,7 @@ var count=0;function bump(){count++;return count}function show(x){console.log(x,
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=0;function bump(){return count++,count}(function(x){console.log(x,count)})((bump(),5));bump(),console.log(12,count);
+var count=0;function bump(){return count++,count}!function(x){console.log(x,count)}((bump(),5)),bump(),console.log(12,count);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

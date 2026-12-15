@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(function(e){e&&(new(import(\"./a\").y),new(import(\"./b\").y),new(i",
+		"contains": "!function(e){e&&(new(import(\"./a\").y),new(import(\"./b\").y),new(i",
 		"presets": [
 			"default"
 		],

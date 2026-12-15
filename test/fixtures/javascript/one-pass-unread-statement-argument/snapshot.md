@@ -258,7 +258,7 @@ function g(a,b){return console.log(typeof a,b),a}function h(){return console.log
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function g(a,b){return console.log(typeof a,b),a}function h(){return console.log("h"),1}(function(o){g(o)})(h());!function(o){g(o),g(2)}(h()),function(o){g(o)}(h()),console.log("after");var z=function(o){g(o)}(h());console.log(z),h(),function(o){"use strict";g(this===void 0,o)}(h());var obj={m:function(){!function(o){g(this,o)}(h())}};obj.m();var y=5;g(y+1,y),function(o){g(o,o)}(h());
+function g(a,b){return console.log(typeof a,b),a}function h(){return console.log("h"),1}!function(o){g(o)}(h()),!function(o){g(o),g(2)}(h()),function(o){g(o)}(h()),console.log("after");var z=function(o){g(o)}(h());console.log(z),h(),function(o){"use strict";g(this===void 0,o)}(h());var obj={m:function(){!function(o){g(this,o)}(h())}};obj.m();var y=5;g(y+1,y),function(o){g(o,o)}(h());
 ```
 
 ## prints {"mode":"copy"}: code

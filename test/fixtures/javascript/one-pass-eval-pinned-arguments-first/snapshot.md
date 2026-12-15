@@ -96,11 +96,11 @@ throws: 'with' in strict mode (15:1)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var p=1;(function(x){console.log(x)})(p,eval("p = 2"));function f(){var q=1;(function(x){console.log(x)})(q,eval("q = 2"))}f();function h(){var s=1,o={};with(o)(function(x){console.log(x)})(s,o.s=2)}h();
+var p=1;!function(x){console.log(x)}(p,eval("p = 2"));function f(){var q=1;!function(x){console.log(x)}(q,eval("q = 2"))}f();function h(){var s=1,o={};with(o)!function(x){console.log(x)}(s,o.s=2)}h();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var p=1;(function(x){console.log(x)})(p,eval("p = 2"));function f(){var q=1;(function(x){console.log(x)})(q,eval("q = 2"))}f();function h(){var s=1,o={};with(o)(function(x){console.log(x)})(s,o.s=2)}h();
+var p=1;!function(x){console.log(x)}(p,eval("p = 2"));function f(){var q=1;!function(x){console.log(x)}(q,eval("q = 2"))}f();function h(){var s=1,o={};with(o)!function(x){console.log(x)}(s,o.s=2)}h();
 ```

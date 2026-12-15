@@ -132,7 +132,7 @@ var{}=Math;let{}="text",[]=[];const{}=1,kept=Object.keys({a:1});console.log(kept
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let[]=[];console.log(["a"]);try{var{}=null}catch(e){console.log("null throws")}try{let{}=void 0}catch(e){console.log("undefined throws")}(function(){try{var{}=void 0}catch(e){console.log("shadowed throws")}})();
+let[]=[];console.log(["a"]);try{var{}=null}catch(e){console.log("null throws")}try{let{}=void 0}catch(e){console.log("undefined throws")}!function(){try{var{}=void 0}catch(e){console.log("shadowed throws")}}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

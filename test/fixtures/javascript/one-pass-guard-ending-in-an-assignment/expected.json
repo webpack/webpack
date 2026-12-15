@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(function(){c=0,t||(t=r(),n++)})();f(1),f(2),function(){c=3;if(t)t=r()",
+		"contains": ";if(t)t=r()}(),console.log(t,c,n);",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: an unread IIFE containing assignments and a logical guard remains"
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

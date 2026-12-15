@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(u)a(\"branch\");else a(\"other\")}(function(e){switch(e){case a(\"matche",
+		"contains": "if(u)a(\"branch\");else a(\"other\")}!function(e){switch(e){case",
 		"presets": [
 			"default"
 		],

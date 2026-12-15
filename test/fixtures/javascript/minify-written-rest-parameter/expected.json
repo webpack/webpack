@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(function(){console.log(\"rest write\"),console.log(\"function\")})();(()=",
+		"contains": "(()=>{console.log",
 		"presets": [
 			"default"
 		],

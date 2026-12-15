@@ -172,13 +172,13 @@ var log=[];function value(name){return{toString:function(){log.push(name);return
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function value(name){return{toString:function(){return log.push(name),name}}}(function(first,second){log.push("body"),`${first}${second}`})(value("a"),value("b"));(function(part){log.push("arrow"),`${part}`})(value("c"));(function(part){if(part)return`${part}`;log.push("none")})(value("d"));var read=`read ${value("e")}`;console.log(log.join(),read);
+var log=[];function value(name){return{toString:function(){return log.push(name),name}}}!function(first,second){log.push("body"),`${first}${second}`}(value("a"),value("b")),function(part){log.push("arrow"),`${part}`}(value("c")),function(part){if(part)return`${part}`;log.push("none")}(value("d"));var read=`read ${value("e")}`;console.log(log.join(),read);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function value(name){return{toString:function(){return log.push(name),name}}}(function(first,second){log.push(`body`),`${first}${second}`})(value(`a`),value(`b`));(function(part){log.push(`arrow`),`${part}`})(value(`c`));(function(part){if(part)return`${part}`;log.push(`none`)})(value(`d`));var read=`read ${value(`e`)}`;console.log(log.join(),read);
+var log=[];function value(name){return{toString:function(){return log.push(name),name}}}!function(first,second){log.push(`body`),`${first}${second}`}(value(`a`),value(`b`)),function(part){log.push(`arrow`),`${part}`}(value(`c`)),function(part){if(part)return`${part}`;log.push(`none`)}(value(`d`));var read=`read ${value(`e`)}`;console.log(log.join(),read);
 ```
 
 ## prints {"mode":"copy"}: code

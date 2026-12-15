@@ -65,7 +65,7 @@ function check(Class){console.log((new Class).next().constructor===Class)}class 
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-(function(Class){console.log((new Class).next().constructor===Class)})(class Foo{next(){return new Foo}});
+!function(Class){console.log((new Class).next().constructor===Class)}(class Foo{next(){return new Foo}});
 ```
 
 ## prints {"mode":"copy"}: code

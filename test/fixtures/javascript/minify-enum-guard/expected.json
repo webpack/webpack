@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){var e={size:1}.size;({run:function(){t++}}).run();return e}",
+		"contains": "!function(e){e[e.Square=1]=\"Square\"}(n={});retur",
 		"presets": [
 			"default"
 		],

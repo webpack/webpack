@@ -83,13 +83,13 @@ Program[0,215] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-"use strict";(function(){console.log(typeof this),console.log(typeof arguments,arguments.length),function(){console.log(typeof this)}(),console.log("done")})();
+"use strict";!function(){console.log(typeof this),console.log(typeof arguments,arguments.length),function(){console.log(typeof this)}(),console.log("done")}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-"use strict";(function(){console.log(typeof this),console.log(typeof arguments,arguments.length),function(){console.log(typeof this)}(),console.log("done")})();
+"use strict";!function(){console.log(typeof this),console.log(typeof arguments,arguments.length),function(){console.log(typeof this)}(),console.log("done")}();
 ```
 
 ## prints {"mode":"copy"}: code

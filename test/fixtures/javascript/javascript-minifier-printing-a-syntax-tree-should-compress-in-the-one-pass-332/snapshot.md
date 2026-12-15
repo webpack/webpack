@@ -46,7 +46,7 @@ function f(){(function(o){for(;;)g(o)})([1])}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){(function(o){for(;;)g(o)})([1])}
+function f(){!function(o){for(;;)g(o)}([1])}
 ```
 
 ## prints {"mode":"copy"}: code

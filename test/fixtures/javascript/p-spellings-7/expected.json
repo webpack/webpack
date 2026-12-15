@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!t.x,n}console.log(t({y:1}),t({x:1,y:2}));try{(function(t){let n=t.y;t",
+		"contains": "!t.x,n}console.log(t({y:1}),t({x:1,y:2}));try{!function(t){l",
 		"presets": [
 			"default"
 		],

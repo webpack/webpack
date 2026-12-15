@@ -9,10 +9,8 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(function(){if(!(r++>0))n=1})();console.log(n);",
-		"presets": [
-			"default"
-		],
+		"contains": "if(!(r++>0))n=1}(),console.log(n);",
+		"presets": ["default"],
 		"why": "known gap: an effectful initializer keeps its early exit, and another pass sees the inverted guard as a logical expression"
 	}
 ]

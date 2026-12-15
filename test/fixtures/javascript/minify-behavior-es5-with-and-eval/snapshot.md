@@ -114,8 +114,9 @@ var value=1,object={value:2},read;with(object)read=function(){return value},valu
 ```
 var value=1,object={value:2},read
 with(object)read=function(){return value},value+=3,eval("value += 4")
-console.log(value,object.value,read());(function(){var e={value:5}
+console.log(value,object.value,read())
+!function(){var e={value:5}
 with(e)console.log(value)
-console.log(value)})()
+console.log(value)}()
 
 ```

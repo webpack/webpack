@@ -50,7 +50,7 @@ function f(){(function(o){g(o);o=1})([1])}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){(function(o){g(o)})([1])}
+function f(){!function(o){g(o)}([1])}
 ```
 
 ## prints {"mode":"copy"}: code

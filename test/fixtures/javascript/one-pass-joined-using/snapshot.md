@@ -120,7 +120,7 @@ function open(name){return{[Symbol.dispose](){console.log("close",name)}}}{using
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function open(name){return{[Symbol.dispose](){console.log("close",name)}}}{using first=open("a"),second=open("b"),none=null;console.log(first,second,none)}(async function(){await using one=open("c"),two=open("d");using three=open("e");console.log(one,two,three)})();
+function open(name){return{[Symbol.dispose](){console.log("close",name)}}}{using first=open("a"),second=open("b"),none=null;console.log(first,second,none)}!async function(){await using one=open("c"),two=open("d");using three=open("e");console.log(one,two,three)}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

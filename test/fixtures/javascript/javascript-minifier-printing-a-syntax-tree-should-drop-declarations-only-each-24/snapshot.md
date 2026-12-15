@@ -68,7 +68,7 @@ Program[0,62] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(function(){var o={m:()=>p},p={m:()=>o};g(p)})();
+!function(){var o={m:()=>p},p={m:()=>o};g(p)}();
 ```
 
 ## prints {"mode":"copy"}: code

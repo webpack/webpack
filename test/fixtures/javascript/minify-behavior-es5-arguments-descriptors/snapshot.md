@@ -213,37 +213,39 @@ Program[0,690] sourceType="module"
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-(function(value){console.log("mapped",value,arguments[0]),Object.defineProperty(arguments,"0",{value:2}),value=3,console.log("value descriptor",value,arguments[0]),Object.defineProperty(arguments,"0",{writable:!1}),value=4,console.log("unmapped",value,arguments[0])})(1);(function(value){delete arguments[0],value=5,console.log("deleted",value,arguments[0],0 in arguments),arguments[0]=6,console.log("recreated",value,arguments[0])})(1);(function(value){Object.defineProperty(arguments,"0",{get:function(){return 7},configurable:!0}),value=8,console.log("accessor",value,arguments[0])})(1);
+!function(value){console.log("mapped",value,arguments[0]),Object.defineProperty(arguments,"0",{value:2}),value=3,console.log("value descriptor",value,arguments[0]),Object.defineProperty(arguments,"0",{writable:!1}),value=4,console.log("unmapped",value,arguments[0])}(1),function(value){delete arguments[0],value=5,console.log("deleted",value,arguments[0],0 in arguments),arguments[0]=6,console.log("recreated",value,arguments[0])}(1),function(value){Object.defineProperty(arguments,"0",{get:function(){return 7},configurable:!0}),value=8,console.log("accessor",value,arguments[0])}(1);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-(function(e){console.log("mapped",e,arguments[0]),Object.defineProperty(arguments,"0",{value:2}),e=3,console.log("value descriptor",e,arguments[0]),Object.defineProperty(arguments,"0",{writable:!1}),e=4,console.log("unmapped",e,arguments[0])})(1);(function(e){delete arguments[0],e=5,console.log("deleted",e,arguments[0],0 in arguments),arguments[0]=6,console.log("recreated",e,arguments[0])})(1);(function(e){Object.defineProperty(arguments,"0",{get:function(){return 7},configurable:!0}),e=8,console.log("accessor",e,arguments[0])})(1);
+!function(e){console.log("mapped",e,arguments[0]),Object.defineProperty(arguments,"0",{value:2}),e=3,console.log("value descriptor",e,arguments[0]),Object.defineProperty(arguments,"0",{writable:!1}),e=4,console.log("unmapped",e,arguments[0])}(1),function(e){delete arguments[0],e=5,console.log("deleted",e,arguments[0],0 in arguments),arguments[0]=6,console.log("recreated",e,arguments[0])}(1),function(e){Object.defineProperty(arguments,"0",{get:function(){return 7},configurable:!0}),e=8,console.log("accessor",e,arguments[0])}(1);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-(function(value){console.log("mapped",value,arguments[0]),Object.defineProperty(arguments,"0",{value:2}),value=3,console.log("value descriptor",value,arguments[0]),Object.defineProperty(arguments,"0",{writable:!1}),value=4,console.log("unmapped",value,arguments[0])})(1);(function(value){delete arguments[0],value=5,console.log("deleted",value,arguments[0],0 in arguments),arguments[0]=6,console.log("recreated",value,arguments[0])})(1);(function(value){Object.defineProperty(arguments,"0",{get:function(){return 7},configurable:!0}),value=8,console.log("accessor",value,arguments[0])})(1);
+!function(value){console.log("mapped",value,arguments[0]),Object.defineProperty(arguments,"0",{value:2}),value=3,console.log("value descriptor",value,arguments[0]),Object.defineProperty(arguments,"0",{writable:!1}),value=4,console.log("unmapped",value,arguments[0])}(1),function(value){delete arguments[0],value=5,console.log("deleted",value,arguments[0],0 in arguments),arguments[0]=6,console.log("recreated",value,arguments[0])}(1),function(value){Object.defineProperty(arguments,"0",{get:function(){return 7},configurable:!0}),value=8,console.log("accessor",value,arguments[0])}(1);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
 
 ```
-(function(e){console.log("mapped",e,arguments[0])
+!function(e){console.log("mapped",e,arguments[0])
 Object.defineProperty(arguments,"0",{value:2})
 e=3
 console.log("value descriptor",e,arguments[0])
 Object.defineProperty(arguments,"0",{writable:!1})
 e=4
-console.log("unmapped",e,arguments[0])})(1);(function(e){delete arguments[0]
+console.log("unmapped",e,arguments[0])}(1)
+!function(e){delete arguments[0]
 e=5
 console.log("deleted",e,arguments[0],0 in arguments)
 arguments[0]=6
-console.log("recreated",e,arguments[0])})(1);(function(e){Object.defineProperty(arguments,"0",{get:function(){return 7},configurable:!0})
+console.log("recreated",e,arguments[0])}(1)
+!function(e){Object.defineProperty(arguments,"0",{get:function(){return 7},configurable:!0})
 e=8
-console.log("accessor",e,arguments[0])})(1)
+console.log("accessor",e,arguments[0])}(1)
 
 ```
 

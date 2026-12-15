@@ -174,7 +174,7 @@ Program[0,602] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(function(){var log=[];function check(type,props,kind){switch(kind){case 13:props.suppress;break;case 1:log.push("one")}return props.suppress,log.push("ran"),props.skip||(props.suppress,log.push("after")),log.join()}console.log(check("a",{suppress:!0},13),check("b",{skip:!0},1))})();
+!function(){var log=[];function check(type,props,kind){switch(kind){case 13:props.suppress;break;case 1:log.push("one")}return props.suppress,log.push("ran"),props.skip||(props.suppress,log.push("after")),log.join()}console.log(check("a",{suppress:!0},13),check("b",{skip:!0},1))}();
 ```
 
 ## prints {"mode":"copy"}: code

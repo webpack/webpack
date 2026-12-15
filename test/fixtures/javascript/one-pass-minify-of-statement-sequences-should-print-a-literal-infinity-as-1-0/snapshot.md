@@ -89,7 +89,7 @@ Program[0,143] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(function(Infinity){eval(""),console.log(1/0,-1/0,1/0+"",{Infinity:1}[1/0],2,delete(1/0),new class{[1/0]=1/0}[1/0])})(5);
+!function(Infinity){eval(""),console.log(1/0,-1/0,1/0+"",{Infinity:1}[1/0],2,delete(1/0),new class{[1/0]=1/0}[1/0])}(5);
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":false}: code
