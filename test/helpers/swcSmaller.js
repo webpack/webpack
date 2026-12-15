@@ -61,10 +61,6 @@ const SWC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"swc folds a no-argument arrow call to its returned literal where webpack keeps the call",
-		["swc minifier: fixture/issues/11102/input.js"]
-	],
-	[
 		"webpack keeps !! around comparisons that already produce a boolean",
 		["swc minifier: fixture/issues/2028/input.js"]
 	],

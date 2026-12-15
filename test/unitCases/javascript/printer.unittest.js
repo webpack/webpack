@@ -6597,6 +6597,60 @@ describe("adjacent return folds", () => {
 	});
 });
 
+describe("returned literals after argument trimming", () => {
+	it("should replace a literal-returning call after its constant argument disappears", () => {
+		const source = fixture(
+			"javascript",
+			"minify-returned-literal-trimmed-arguments"
+		);
+		const options = { compress: { toplevel: true }, mangle: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).toContain("this.zoom=15");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("unused eval functions", () => {
+	it("should discard an unread eval source without unpinning live eval", () => {
+		const source = fixture("javascript", "minify-unused-eval-functions");
+		const options = { compress: {}, mangle: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain("unreadEvalReader");
+		expect(code).toContain("reachedByOuterEval");
+		expect(code).toContain("globalEvalReader");
+		expect(
+			minifyOnePass(source, { ...options, compress: { unused: false } }).code
+		).toContain("unreadEvalReader");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should drop an unread module eval source while preserving the import load", () => {
+		const source = fixture("javascript", "minify-unused-module-eval-function");
+		const options = { compress: {}, mangle: false, module: true, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(code).not.toContain("unreadImportEval");
+		expect(code).toContain("external");
+		expect(
+			minifyOnePass(source, {
+				...options,
+				compress: { topRetain: ["unreadImportEval"] }
+			}).code
+		).toContain("unreadImportEval");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
 describe("switch case blocks", () => {
 	it("should fold scope-free case blocks in one pass", () => {
 		const source = fixture("javascript", "minify-switch-case-blocks");

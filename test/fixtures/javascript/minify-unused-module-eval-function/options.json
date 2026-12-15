@@ -1,0 +1,6 @@
+[
+	{ "mode": "minify", "ecma": 2020, "module": true, "compress": {}, "mangle": false },
+	{ "mode": "minify", "ecma": 2020, "module": true, "compress": {}, "mangle": true },
+	{ "mode": "minify", "ecma": 2020, "module": true, "compress": { "unused": false }, "mangle": true },
+	{ "mode": "minify", "ecma": 2020, "module": true, "compress": { "topRetain": ["unreadImportEval"] }, "mangle": true }
+]
