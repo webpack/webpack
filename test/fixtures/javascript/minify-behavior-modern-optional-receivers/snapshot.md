@@ -248,7 +248,7 @@ let calls=0;function argument(){return calls++,2}const object={value:5,method(ot
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=0;function t(){return e++,2}let l={value:5,method(e){"use strict";return this===void 0?"detached":this.value+e}};console.log(void 0,void 0,e),console.log(l?.method(t()),l.method?.(t()),(l?.method)(t()),e),console.log((0,l?.method)(t()),e),console.log(l.missing?.(t()),e),console.log(!0,e),console.log(delete l?.[e++],e,l.value);let o=0,n={get method(){return o++,l.method},value:8};console.log(n.method?.(t()),o,e);
+let e=0;function t(){return e++,2}let l={value:5,method(e){"use strict";return this===void 0?"detached":this.value+e}};console.log(void 0,void 0,e),console.log(l?.method(t()),l.method?.(t()),(l?.method)(t()),e),console.log((0,l?.method)(t()),e),console.log(l.missing?.(t()),e),console.log(!0,e),console.log(delete l?.[e++],e,l.value);let o=0;console.log({get method(){return o++,l.method},value:8}.method?.(t()),o,e);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

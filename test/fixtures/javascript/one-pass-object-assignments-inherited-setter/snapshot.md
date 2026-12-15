@@ -100,7 +100,7 @@ var proto={}.constructor.prototype;proto.__defineSetter__("x",function(v){consol
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var proto={}.constructor.prototype;proto.__defineSetter__("x",function(v){console.log("setter",v)});var r=function(){let o={};return o.x=1,o}();console.log(Object.keys(r).length),delete proto.x;
+var proto={}.constructor.prototype;proto.__defineSetter__("x",function(v){console.log("setter",v)}),console.log(Object.keys(function(){let o={};return o.x=1,o}()).length),delete proto.x;
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

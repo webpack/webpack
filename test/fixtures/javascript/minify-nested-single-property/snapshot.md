@@ -245,7 +245,7 @@ const settings={unused:true,env:{FIRST:"one",SECOND:"two"}};console.log(Object.k
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let settings={FIRST:"one",SECOND:"two"};console.log(Object.keys(settings).join(",")),settings.FIRST="changed",console.log(JSON.stringify(settings));let data=[1,2];data.push(3),console.log(data.join(",")),console.log(1,2);let reassigned={env:{value:1}};reassigned.env={value:2},console.log(reassigned.env.value);let escaped={env:{value:1}};globalThis.escaped=escaped,console.log(globalThis.escaped===escaped,escaped.env.value);let effects={unused:console.log("effect"),env:{value:1}};console.log(JSON.stringify(effects.env));
+let settings={FIRST:"one",SECOND:"two"};console.log(Object.keys(settings).join(",")),settings.FIRST="changed",console.log(JSON.stringify(settings));let data=[1,2];data.push(3),console.log(data.join(",")),console.log(1,2);let reassigned={env:{value:1}};reassigned.env={value:2},console.log(reassigned.env.value);let escaped={env:{value:1}};globalThis.escaped=escaped,console.log(globalThis.escaped===escaped,escaped.env.value),console.log(JSON.stringify({unused:console.log("effect"),env:{value:1}}.env));
 ```
 
 ## prints {"mode":"copy"}: code

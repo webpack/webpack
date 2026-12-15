@@ -109,7 +109,7 @@ var f=function e(p){var b=p();console.log({b:b});{let a=p();console.log({x:a});t
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2015}: code
 
 ```
-var f=function(o){var b=o();console.log({b});{let x=o();console.log({x});try{throw 1}catch(e){var e=o();console.log({x:e},x)}}};f(function(){return 42});
+var f=function(o){console.log({b:o()});{let x=o();console.log({x});try{throw 1}catch(e){var e=o();console.log({x:e},x)}}};f(function(){return 42});
 ```
 
 ## prints {"mode":"copy"}: code

@@ -241,7 +241,7 @@ const events=[];function key(value){return events.push("key:"+value),value}class
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=[];function s(s){return e.push("key:"+s),s}class t{constructor(){e.push("base"),this.value=1}}class n extends(e.push("extends"),t){[s("field")]=(e.push("instance field"),2);#e=(e.push("private field"),3);static[s("staticField")]=(e.push("static field"),4);static{e.push("static block")}constructor(){e.push("before super"),super(),e.push("after super:"+this.#e)}[s("read")](){return this.#e+this.field+this.value}}console.log(e.join("|")),e.length=0;let u=new n;console.log(u.read(),n.staticField,e.join("|"));
+let e=[];function s(s){return e.push("key:"+s),s}class t{constructor(){e.push("base"),this.value=1}}class n extends(e.push("extends"),t){[s("field")]=(e.push("instance field"),2);#e=(e.push("private field"),3);static[s("staticField")]=(e.push("static field"),4);static{e.push("static block")}constructor(){e.push("before super"),super(),e.push("after super:"+this.#e)}[s("read")](){return this.#e+this.field+this.value}}console.log(e.join("|")),e.length=0,console.log((new n).read(),n.staticField,e.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

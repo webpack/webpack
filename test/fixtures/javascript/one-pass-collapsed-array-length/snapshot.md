@@ -139,7 +139,7 @@ var pair=[1,2];console.log(pair.length);var holes=[1,,3,,];console.log(holes["le
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(2),console.log(4);var called=[(console.log("side"),0),2];console.log(called.length);var pushed=[1,2];pushed.push(3),console.log(pushed.length),console.log(3);
+console.log(2),console.log(4),console.log([(console.log("side"),0),2].length);var pushed=[1,2];pushed.push(3),console.log(pushed.length),console.log(3);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

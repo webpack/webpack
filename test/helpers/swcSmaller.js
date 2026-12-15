@@ -13,15 +13,12 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/11083/input.js",
 			"swc minifier: fixture/issues/11977/input.js",
-			"swc minifier: fixture/issues/12404/input.js",
 			"swc minifier: fixture/issues/12643/runtime/input.js",
 			"swc minifier: fixture/issues/2558/1/input.js",
 			"swc minifier: fixture/issues/6422/1/input.js",
-			"swc minifier: fixture/issues/7287/1/input.js",
 			"swc minifier: fixture/issues/8718/3/input.js",
 			"swc minifier: fixture/issues/8806/input.js",
 			"swc minifier: fixture/issues/8813/input.js",
-			"swc minifier: fixture/issues/8953/input.js",
 			"swc minifier: fixture/issues/firebase-core/1/input.js",
 			"swc minifier: fixture/issues/object-accessor-function-boundary/input.js",
 			"swc minifier: fixture/issues/pure-callee-call/input.js",
@@ -44,7 +41,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: functions/issue_2620_2",
 			"terser compress: functions/issue_2657",
 			"terser compress: hoist_props/direct_access_2",
-			"terser compress: hoist_props/issue_851_hoist_to_conflicting_name",
 			"terser compress: identity/inline_identity_inline_function",
 			"terser compress: issue-t292/no_flatten_with_arg_colliding_with_arg_value_inner_scope",
 			"terser compress: reduce_vars/defun_var_3",
@@ -190,9 +186,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: issue-t120/issue_t120_1",
 			"terser compress: issue-t120/issue_t120_2",
 			"swc minifier: fixture/issues/10807/input.js",
-			"swc minifier: fixture/issues/12380/input.js",
-			"swc minifier: fixture/issues/7739/1/input.js",
-			"swc minifier: fixture/issues/7847/input.js",
 			"swc minifier: fixture/projects/next/extra/if_return/.3/input.js",
 			"swc minifier: full/size/6d52ebcc72a64f1f1ef2594baecb5dcab49b1a32/input.js"
 		]
@@ -335,10 +328,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/6279/1/input.js",
 			"swc minifier: fixture/issues/6279/2/input.js"
 		]
-	],
-	[
-		"swc goes further than webpack on what terser's `harmony` tests cover",
-		["terser compress: harmony/object_spread_unsafe"]
 	],
 	[
 		"boolean and conditional forms: `!a&&b` vs `a?!1:b`, `!!a` vs `a&&!0`, `x||void 0` vs `if(x)`, an `if` with or without braces, a test's branches swapped",

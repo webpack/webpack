@@ -169,7 +169,7 @@ const id=x=>x;var o={m:function(){return this===o}};var count=0;function side(){
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-let id=x=>x;var o={m:function(){return this===o}},count=0;function side(){return count++,count}console.log(side(),void 0,void 0,count,o===o),console.log((0,o.m)(),side(),(0,o.m)());let named=id(function(){});console.log(named.name,id(count)+1,id(()=>2)(),typeof id(function(){}));try{id()()}catch(error){console.log(error.name)}
+let id=x=>x;var o={m:function(){return this===o}},count=0;function side(){return count++,count}console.log(side(),void 0,void 0,count,o===o),console.log((0,o.m)(),side(),(0,o.m)()),console.log(id(function(){}).name,id(count)+1,id(()=>2)(),typeof id(function(){}));try{id()()}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

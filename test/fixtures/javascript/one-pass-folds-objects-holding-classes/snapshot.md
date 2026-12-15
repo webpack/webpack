@@ -169,7 +169,7 @@ var shapes={Box:class{constructor(n){this.n=n}},size:2,name:"box"};console.log(n
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var shapes={Box:class{constructor(n){this.n=n}},size:2,name:"box"};console.log(new shapes.Box(2).n,"box",typeof shapes.Box);var made={Logged:class{[(console.log("made"),"m")](){}},size:3};console.log(made.size),console.log(function(){var o={K:class extends Object{},x:1};return 1+(new o.K instanceof Object?1:0)}());
+var shapes={Box:class{constructor(n){this.n=n}},size:2,name:"box"};console.log(new shapes.Box(2).n,"box",typeof shapes.Box),console.log({Logged:class{[(console.log("made"),"m")](){}},size:3}.size),console.log(function(){var o={K:class extends Object{},x:1};return 1+(new o.K instanceof Object?1:0)}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
