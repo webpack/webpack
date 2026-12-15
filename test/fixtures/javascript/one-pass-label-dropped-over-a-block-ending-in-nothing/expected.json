@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{l(\"try\")}l(\"after\")})(console.log);",
+		"contains": ";l(\"after\")})(console.log);",
 		"presets": [
 			"default"
 		],

@@ -155,13 +155,13 @@ const load=name=>import("./"+name);const json=name=>import("./"+name,{with:{type
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false,"module":true}: code
 
 ```
-let load=name=>import("./"+name);(function(run){if(run)new(import("./a").y),new(import("./b").y),new(import("./c").k)(1),new(import("./d").then("k").y),new(import("./e").y.z),new(import("./f")?.y),new(load("g").y),new(load("h")[0]),new(import("./i",{with:{type:"json"}}).y);console.log("built")})(Math.random()<0);
+let load=name=>import("./"+name);(function(run){run&&(new(import("./a").y),new(import("./b").y),new(import("./c").k)(1),new(import("./d").then("k").y),new(import("./e").y.z),new(import("./f")?.y),new(load("g").y),new(load("h")[0]),new(import("./i",{with:{type:"json"}}).y)),console.log("built")})(Math.random()<0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-let load=name=>import("./"+name);(function(run){if(run)new(import("./a").y),new(import("./b").y),new(import("./c").k)(1),new(import("./d").then("k").y),new(import("./e").y.z),new(import("./f")?.y),new(load("g").y),new(load("h")[0]),new(import("./i",{with:{type:"json"}}).y);console.log("built")})(Math.random()<0);
+let load=name=>import("./"+name);(function(run){run&&(new(import("./a").y),new(import("./b").y),new(import("./c").k)(1),new(import("./d").then("k").y),new(import("./e").y.z),new(import("./f")?.y),new(load("g").y),new(load("h")[0]),new(import("./i",{with:{type:"json"}}).y)),console.log("built")})(Math.random()<0);
 ```
 
 ## prints {"mode":"minify","compress":false,"mangle":false,"module":true}: code

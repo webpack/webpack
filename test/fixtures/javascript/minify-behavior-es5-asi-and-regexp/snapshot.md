@@ -150,19 +150,19 @@ function absent(){return;{value:1}}var value=1;var object={number:2};(function()
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-function absent(){}var value=1,object={number:2};value+=object.number,/x/.test("x")&&value++;var copy=value;++value,console.log(absent(),copy,value);var values=[];values.push(2);if(value)/a/.test("a")&&values.push("regexp");console.log(values.join("|"),/[/]/.test("/"));
+function absent(){}var value=1,object={number:2};value+=object.number,/x/.test("x")&&value++;var copy=value;++value,console.log(absent(),copy,value);var values=[];values.push(2),value&&/a/.test("a")&&values.push("regexp"),console.log(values.join("|"),/[/]/.test("/"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var e=1;e+=2,/x/.test("x")&&e++;var a=e;++e,console.log(void 0,a,e);var u=[];u.push(2);if(e)/a/.test("a")&&u.push("regexp");console.log(u.join("|"),/[/]/.test("/"));
+var e=1;e+=2,/x/.test("x")&&e++;var a=e;++e,console.log(void 0,a,e);var u=[];u.push(2),e&&/a/.test("a")&&u.push("regexp"),console.log(u.join("|"),/[/]/.test("/"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-function absent(){}var value=1,object={number:2};value+=object.number,/x/.test("x")&&value++;var copy=value;++value,console.log(absent(),copy,value);var values=[];values.push(2);if(value)/a/.test("a")&&values.push("regexp");console.log(values.join("|"),/[/]/.test("/"));
+function absent(){}var value=1,object={number:2};value+=object.number,/x/.test("x")&&value++;var copy=value;++value,console.log(absent(),copy,value);var values=[];values.push(2),value&&/a/.test("a")&&values.push("regexp"),console.log(values.join("|"),/[/]/.test("/"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
@@ -174,7 +174,7 @@ var copy=value;++value
 console.log(absent(),copy,value)
 var values=[]
 values.push(2)
-if(value)/a/.test("a")&&values.push("regexp")
+value&&/a/.test("a")&&values.push("regexp")
 console.log(values.join("|"),/[/]/.test("/"))
 
 ```

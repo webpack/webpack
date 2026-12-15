@@ -37,7 +37,7 @@ if(c)switch(q()){default:g()}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-if(c)q(),g();
+c&&(q(),g());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!(!(l,g>0)||!l.c&&!l.d))e.push(\"grouped\"),e.push(g)}e.push(funct",
+		"contains": "if((o=l.length)>0&&(r=(i=l[g[0]]).length)>0)e.push(o,r),e.push(i",
 		"presets": [
 			"default"
 		],

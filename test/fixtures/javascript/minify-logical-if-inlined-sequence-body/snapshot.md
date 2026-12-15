@@ -170,13 +170,13 @@ var log=[];function guarded(x){function both(){log.push("first");log.push("secon
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function guarded(x){if(x)log.push("first"),log.push("second")}function cased(x){if(x===1)log.push("one"),log.push("two")}function returned(x){if(x)log.push("three"),log.push("four")}guarded(0),guarded(1),returned(0),returned(1),cased(0),cased(1),console.log(log.join());
+var log=[];function guarded(x){x&&(log.push("first"),log.push("second"))}function cased(x){if(x===1)log.push("one"),log.push("two")}function returned(x){if(x)log.push("three"),log.push("four")}guarded(0),guarded(1),returned(0),returned(1),cased(0),cased(1),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function guarded(x){if(x)log.push(`first`),log.push(`second`)}function cased(x){if(x===1)log.push(`one`),log.push(`two`)}function returned(x){if(x)log.push(`three`),log.push(`four`)}guarded(0),guarded(1),returned(0),returned(1),cased(0),cased(1),console.log(log.join());
+var log=[];function guarded(x){x&&(log.push(`first`),log.push(`second`))}function cased(x){if(x===1)log.push(`one`),log.push(`two`)}function returned(x){if(x)log.push(`three`),log.push(`four`)}guarded(0),guarded(1),returned(0),returned(1),cased(0),cased(1),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code
