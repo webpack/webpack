@@ -13,12 +13,9 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/11083/input.js",
 			"swc minifier: fixture/issues/11977/input.js",
-			"swc minifier: fixture/issues/12404/input.js",
 			"swc minifier: fixture/issues/12643/runtime/input.js",
 			"swc minifier: fixture/issues/2558/1/input.js",
-			"swc minifier: fixture/issues/7287/1/input.js",
 			"swc minifier: fixture/issues/8718/3/input.js",
-			"swc minifier: fixture/issues/8953/input.js",
 			"swc minifier: fixture/issues/firebase-core/1/input.js",
 			"swc minifier: fixture/issues/object-accessor-function-boundary/input.js",
 			"swc minifier: fixture/issues/react-instancesearch/002/input.js",

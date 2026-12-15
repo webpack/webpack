@@ -4,7 +4,7 @@ const { fixture } = require("../../helpers/fixture");
 const supportsOptionalChaining = require("../../helpers/supportsOptionalChaining");
 
 // cspell:ignore binop, fnames, propmangle, fargs, domprops, argnames, nondeferred, loopcontrol, Defun, defun, NOINLINE, Funarg, unmangleable, Unmangleable, thedef, funs
-// cspell:ignore fnames
+// cspell:ignore fnames effectful
 // cspell:ignore argnames, bcatch, bfinally, argname, truenull
 // cspell:ignore AAAWA MAAH EAAI EAAIA EAAGC ACAA IAAYC EAAWC IAAIC CAAI IAAK EAAE
 // cspell:ignore endline, endcol, endpos, nlb, thedef, ymgsid, dgimsy, elta
@@ -6589,6 +6589,68 @@ describe("adjacent return folds", () => {
 		expect(code).toContain(
 			"function elseShared(test,effect){return test||effect(),this}"
 		);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("empty reduced return values", () => {
+	it("should separate only the expressions that still print", () => {
+		const source = fixture("javascript", "minify-reduced-unread-initializer");
+		const options = { compress: {}, mangle: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain(",)");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("late returned constants", () => {
+	it("should inline a primitive exposed by a late call reduction", () => {
+		const source = fixture("javascript", "minify-late-returned-constant");
+		const options = { compress: { toplevel: true }, mangle: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).toContain("console.log(1)");
+		expect(code).not.toContain("k=");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const boundaries = fixture(
+			"javascript",
+			"minify-late-returned-constant-boundaries"
+		);
+		const result = minifyOnePass(boundaries, options).code;
+		expect(runProgram(result)).toBe(runProgram(boundaries));
+		expect(result).not.toContain("effectful=");
+		expect(
+			minifyOnePass(boundaries, {
+				...options,
+				source: "input.js",
+				content: boundaries
+			}).code
+		).toBe(result);
+	});
+
+	it("should retain a binding a commented delete still names", () => {
+		const source = fixture(
+			"javascript",
+			"minify-late-returned-constant-boundaries"
+		);
+		const options = {
+			compress: { toplevel: true },
+			mangle: false,
+			ecma: 2020,
+			format: { comments: true }
+		};
+		const { code } = minifyOnePass(source, options);
 		expect(runProgram(code)).toBe(runProgram(source));
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
