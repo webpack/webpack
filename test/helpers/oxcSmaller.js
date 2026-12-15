@@ -28,6 +28,7 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/react/hooks/2/input.js",
 			"swc minifier: fixture/issues/react/hooks/4/input.js",
 			"swc minifier: fixture/next/47005/input.js",
+			"swc minifier: fixture/reduced/2/input.js",
 			"terser compress: collapse_vars/boolean_binary_1",
 			"terser compress: collapse_vars/boolean_binary_2",
 			"terser compress: conditionals/issue_1154",
@@ -400,6 +401,15 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc joins nested guarded assignments and the following return into one returned sequence; webpack retains the nested if statements.",
 		["swc minifier: fixture/projects/yui/12/input.js"]
+	],
+	[
+		"oxc turns guarded assignments into short-circuit expressions; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
+		[
+			"swc exec: terser_collapse_vars_cond_branch_2",
+			"swc minifier: fixture/issues/10807/input.js",
+			"terser compress: collapse_vars/cond_branch_2",
+			"terser compress: collapse_vars/issue_2908"
+		]
 	]
 ];
 

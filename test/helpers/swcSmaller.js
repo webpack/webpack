@@ -430,6 +430,16 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc inlines a single-use parameterized predicate into a for-of guard; webpack keeps the helper to avoid gzip regressions from moving predicates into loops",
 		["swc minifier: fixture/reduced/2/input.js"]
+	],
+	[
+		"swc turns guarded assignments into short-circuit expressions that combine with following statements or returns; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
+		[
+			"swc minifier: fixture/projects/backbone/20/input.js",
+			"swc minifier: fixture/projects/jquery/2/input.js",
+			"swc minifier: fixture/projects/jquery/28/input.js",
+			"swc minifier: fixture/projects/mootools/6/input.js",
+			"swc minifier: fixture/projects/yui/9/input.js"
+		]
 	]
 ];
 
