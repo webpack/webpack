@@ -53,10 +53,6 @@ const SWC_SMALLER_BY_REASON = [
 		["swc minifier: fixture/issues/2028/input.js"]
 	],
 	[
-		"webpack repeats a kept string constant as a whole call argument, where swc keeps the short binding read",
-		["terser compress: destructuring/unused_destructuring_assign_2"]
-	],
-	[
 		"webpack writes a returned conditional's undefined arm as void 0, where swc guards the value return with an if",
 		["swc minifier: fixture/issues/10250/input.js"]
 	],
@@ -68,20 +64,13 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12191/iterator-errors/input.js",
 			"swc minifier: fixture/issues/3256/2/input.js",
 			"swc minifier: fixture/issues/8228/input.js",
-			"swc minifier: fixture/issues/8465/input.js",
 			"swc minifier: fixture/issues/arguments-parameter-injection-size/input.js",
-			"swc minifier: fixture/projects/wmr/archive-1/chunks/alias-outside.6e8773c7/input.js",
-			"swc minifier: fixture/projects/wmr/archive-1/chunks/index.5a544c41/input.js",
 			"swc minifier: fixture/projects/yui/12/input.js",
-			"swc minifier: full/helpers/1/input.js",
 			"terser compress: functions/issue_2476",
 			"terser compress: object/concise_methods",
+			"terser compress: pure_getters/set_immutable_5",
 			"terser compress: switch/if_else8"
 		]
-	],
-	[
-		"swc goes further than webpack on what terser's `reduce_vars` tests cover",
-		["terser compress: reduce_vars/issue_308"]
 	],
 	[
 		"swc inlines a function into its call site, where terser keeps the call: one used once, a small one used a few times, or an IIFE unwrapped into statements",
@@ -346,10 +335,6 @@ const SWC_SMALLER_BY_REASON = [
 		["terser compress: issue-269/issue_269_1"]
 	],
 	[
-		"swc goes further than webpack on what swc's `fixture/member_expr` tests cover",
-		["swc minifier: fixture/member_expr/seq/input.js"]
-	],
-	[
 		"swc goes further than webpack on what swc's `fixture/object-factory-inline-cost` tests cover",
 		[
 			"swc minifier: fixture/object-factory-inline-cost/scalar/input.js",
@@ -395,17 +380,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12669/parameter-scope/input.js",
 			"swc minifier: fixture/issues/12669/setter-default/input.js"
 		]
-	],
-	[
-		"swc reads a later case test of a `switch` whose cases run nothing unconditionally, which may throw where the `switch` matched an earlier case and never read it: webpack keeps the `switch`",
-		[
-			"terser compress: switch/issue_441_1",
-			"terser compress: switch/issue_441_2"
-		]
-	],
-	[
-		"swc drops unread `==` and `!=` after keeping their operands' effects; webpack keeps possible operand conversion by default unless one side is `null` or `undefined`",
-		["terser compress: reduce_vars/side_effects_assign"]
 	],
 	[
 		"swc extracts an unused class's instance computed keys without converting them to property keys; webpack keeps the class where those keys are not known primitives",

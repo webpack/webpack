@@ -78,14 +78,11 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: benches-full/three.js",
 			"swc minifier: fixture/issues/11684/bindings/input.js",
 			"swc minifier: fixture/issues/11684/identifier-preserved/input.js",
-			"swc minifier: fixture/issues/12218/dynamic-spread/input.js",
-			"swc minifier: fixture/issues/do-while-false-terminal-jump/labels/input.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/projects/underscore/18/input.js",
 			"terser compress: asm/asm_mixed",
 			"terser compress: issue-1656/f7",
-			"terser compress: object/concise_methods",
 			"terser compress: reduce_vars/unsafe_evaluate_escaped",
 			"terser compress: transform/if_return"
 		]
@@ -162,16 +159,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/backbone/7/input.js",
 			"terser compress: collapse_vars/collapse_vars_side_effects_2",
 			"terser compress: reduce_vars/issue_3140_1"
-		]
-	],
-	[
-		"webpack repeats a kept string constant as a whole call argument, where oxc keeps the short binding read",
-		[
-			"swc exec: terser_array_constructor_unsafe",
-			"swc exec: terser_destructuring_unused_destructuring_getter_side_effect_2",
-			"terser compress: destructuring/unused_destructuring_assign_2",
-			"terser compress: destructuring/unused_destructuring_getter_side_effect_1",
-			"terser compress: destructuring/unused_destructuring_getter_side_effect_2"
 		]
 	],
 	[
@@ -266,10 +253,6 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc goes further than webpack on what terser's `harmony` tests cover",
-		["terser compress: harmony/class_extends"]
-	],
-	[
 		"oxc goes further than webpack on what terser's `destructuring` tests cover",
 		[
 			"terser compress: destructuring/destructuring_remove_unused_2",
@@ -283,6 +266,10 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: issue-1105/check_drop_unused_in_peer_function",
 			"terser compress: issue-1105/with_using_existing_variable_outside_scope"
 		]
+	],
+	[
+		"oxc goes further than webpack on what terser's `transform` tests cover",
+		["terser compress: transform/while_if_break"]
 	],
 	[
 		"boolean and conditional forms: `!a&&b` vs `a?!1:b`, `!!a` vs `a&&!0`, `x||void 0` vs `if(x)`, an `if` with or without braces, a test's branches swapped",
@@ -375,17 +362,8 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc removes unused classes extending an unknown name or call result; webpack keeps constructor validation and possible prototype access",
 		[
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:647ab395",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:6b2ace17",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:8bf3ec35",
-			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:dc49b3e8",
-			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_class_identifier_heritage_under_assumptions:f76f0549",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:466a2c39",
-			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:78c9bc9b",
-			"swc minifier: fixture/issues/11730_class_expr/input.js",
 			"swc minifier: fixture/issues/cycle-1/input.js",
-			"swc minifier: fixture/issues/cycle-2/input.js",
-			"terser compress: drop-unused/unused_class_which_extends_might_throw"
+			"swc minifier: fixture/issues/cycle-2/input.js"
 		]
 	],
 	[

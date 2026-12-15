@@ -1127,6 +1127,78 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"Using separate statements and 0/0 for NaN costs 2 raw bytes but saves 2 gzip bytes.",
 		["swc minifier: fixture/issues/non-finite-number-method-call/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"The arrow shortens the first foo method. Keeping both method headers alike costs raw bytes but compresses better.",
+		["terser compress: object/concise_methods"]
+	],
+	[
+		"SWC_SMALLER",
+		"The call can install getters on Array.prototype or Object.prototype. Replacing the missing properties with undefined skips those getters.",
+		["swc minifier: fixture/member_expr/seq/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"A match on bar skips the remaining case tests. Reading baz unconditionally can invoke a getter or throw before qux runs.",
+		[
+			"terser compress: switch/issue_441_1",
+			"terser compress: switch/issue_441_2"
+		]
+	],
+	[
+		"SWC_SMALLER",
+		"Evaluating the superclass alone skips the constructor check and the read of its prototype. Either can throw even when the class is unused.",
+		["swc minifier: fixture/issues/11730_class_expr/input.js"]
+	],
+	[
+		"OXC_SMALLER",
+		"The arrow shortens the iterator's next method. Repeating method syntax costs raw bytes but compresses better.",
+		["swc minifier: fixture/issues/12218/dynamic-spread/input.js"]
+	],
+	[
+		"OXC_SMALLER",
+		"Removing the first do loop saves raw bytes. Keeping its body wrapped repeats the next loop's syntax and compresses better.",
+		[
+			"swc minifier: fixture/issues/do-while-false-terminal-jump/labels/input.js"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"The arrow shortens the first foo method. Keeping both method headers alike costs raw bytes but compresses better.",
+		["terser compress: object/concise_methods"]
+	],
+	[
+		"OXC_SMALLER",
+		"An invalid superclass stops evaluation before the next declaration. Even if the earlier checks succeed, extending true throws.",
+		["terser compress: harmony/class_extends"]
+	],
+	[
+		"OXC_SMALLER",
+		"The object in with can inherit a setter for foo. Dropping the initializer skips that setter.",
+		[
+			"terser compress: issue-1105/check_drop_unused_in_peer_function",
+			"terser compress: issue-1105/with_using_existing_variable_outside_scope"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"Evaluating the superclass alone skips the constructor check and the read of its prototype. Either can throw even when the class is unused.",
+		[
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:647ab395",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:6b2ace17",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:8bf3ec35",
+			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:dc49b3e8",
+			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_class_identifier_heritage_under_assumptions:f76f0549",
+			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:466a2c39",
+			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:78c9bc9b",
+			"swc minifier: fixture/issues/11730_class_expr/input.js"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"If the call returns a number, the class throws and the catch sets x to PASS. The call alone leaves x at FAIL.",
+		["terser compress: drop-unused/unused_class_which_extends_might_throw"]
 	]
 ];
 
