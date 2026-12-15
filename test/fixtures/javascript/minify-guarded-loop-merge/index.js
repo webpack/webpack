@@ -33,7 +33,11 @@ function merge(target, records, deep) {
 	return target;
 }
 const target = { a: 1 };
-console.log(merge(target, [{a:2,b:target,c:0}], true));
-console.log(merge(true, [null, {a:2}], false));
-console.log(merge(42, [{a:2}], false));
-console.log(merge({}, [], true));
+const deepResult = merge(target, [{ a: 2, b: target, c: 0 }], true);
+console.log(deepResult === target, deepResult.a, deepResult.b, deepResult.c);
+const shallowResult = merge(true, [null, { a: 2 }], false);
+console.log(shallowResult.a);
+const replacedTarget = merge(42, [{ a: 2 }], false);
+console.log(replacedTarget.a);
+const emptyResult = merge({}, [], true);
+console.log(Object.keys(emptyResult).length);

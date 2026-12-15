@@ -1,13 +1,13 @@
 ## tokenizes: tokens
 
 ```
-function[0,8] name[9,14] ([14,15] name[15,21] ,[21,22] name[23,30] ,[30,31] name[32,36] )[36,37] {[38,39] var[41,44] name[45,50] =[51,52] num[53,54] ,[54,55] name[56,61] ,[61,62] name[63,71] ,[71,72] name[73,79] ;[79,80] if[82,84] ([85,86] typeof[86,92] name[93,99] ==/!=/===/!==[100,103] string[104,113|105,112]="boolean" )[113,114] {[115,116] name[119,123] =[124,125] name[126,132] ;[132,133] name[136,142] =[143,144] {[145,146] }[146,147] ;[147,148] name[151,156] =[157,158] num[159,160] ;[160,161] }[163,164] if[166,168] ([169,170] typeof[170,176] name[177,183] ==/!=/===/!==[184,187] string[188,196|189,195]="object" &&[197,199] !/~[200,201] name[201,205] )[205,206] name[207,213] =[214,215] {[216,217] }[217,218] ;[218,219] if[221,223] ([224,225] name[225,232] .[232,233] name[233,239] ==/!=/===/!==[240,243] name[244,249] )[249,250] {[251,252] name[255,261] =[262,263] {[264,265] }[265,266] ;[266,267] ++/--[270,272] name[272,277] ;[277,278] }[280,281] for[283,286] ([287,288] ;[288,289] name[290,295] </>/<=/>=[296,297] name[298,305] .[305,306] name[306,312] ;[312,313] name[314,319] ++/--[319,321] )[321,322] {[323,324] if[327,329] ([330,331] name[331,338] [[338,339] name[339,344] ][344,345] ==/!=/===/!==[346,348] null[349,353] )[353,354] {[355,356] for[360,363] ([364,365] const[365,370] name[371,375] in[376,378] name[379,386] [[386,387] name[387,392] ][392,393] )[393,394] {[395,396] name[401,409] =[410,411] name[412,418] [[418,419] name[419,423] ][423,424] ;[424,425] name[430,435] =[436,437] name[438,445] [[445,446] name[446,451] ][451,452] [[452,453] name[453,457] ][457,458] ;[458,459] if[464,466] ([467,468] name[468,474] ==/!=/===/!==[475,478] name[479,484] )[484,485] continue[486,494] ;[494,495] if[500,502] ([503,504] name[504,508] &&[509,511] name[512,517] )[517,518] {[519,520] if[526,528] ([529,530] name[530,538] )[538,539] {[540,541] name[548,555] .[555,556] name[556,559] ([559,560] string[560,570|561,569]="previous" )[570,571] ;[571,572] name[579,585] =[586,587] name[588,596] +/-[597,598] name[599,604] ;[604,605] }[611,612] else[613,617] {[618,619] name[626,632] =[633,634] name[635,640] ;[640,641] }[647,648] name[654,660] [[660,661] name[661,665] ][665,666] =[667,668] name[669,675] ;[675,676] }[681,682] else[683,687] if[688,690] ([691,692] name[692,697] ==/!=/===/!==[698,701] name[702,711] )[711,712] {[713,714] name[720,726] [[726,727] name[727,731] ][731,732] =[733,734] name[735,740] ;[740,741] }[746,747] }[751,752] }[755,756] }[758,759] return[761,767] name[768,774] ;[774,775] }[776,777] const[778,783] name[784,790] =[791,792] {[793,794] name[795,796] :[796,797] num[798,799] }[800,801] ;[801,802] name[803,810] .[810,811] name[811,814] ([814,815] name[815,820] ([820,821] name[821,827] ,[827,828] [[829,830] {[830,831] name[831,832] :[832,833] num[833,834] ,[834,835] name[835,836] :[836,837] name[837,843] ,[843,844] name[844,845] :[845,846] num[846,847] }[847,848] ][848,849] ,[849,850] true[851,855] )[855,856] )[856,857] ;[857,858] name[859,866] .[866,867] name[867,870] ([870,871] name[871,876] ([876,877] true[877,881] ,[881,882] [[883,884] null[884,888] ,[888,889] {[890,891] name[891,892] :[892,893] num[893,894] }[894,895] ][895,896] ,[896,897] false[898,903] )[903,904] )[904,905] ;[905,906] name[907,914] .[914,915] name[915,918] ([918,919] name[919,924] ([924,925] num[925,927] ,[927,928] [[929,930] {[930,931] name[931,932] :[932,933] num[933,934] }[934,935] ][935,936] ,[936,937] false[938,943] )[943,944] )[944,945] ;[945,946] name[947,954] .[954,955] name[955,958] ([958,959] name[959,964] ([964,965] {[965,966] }[966,967] ,[967,968] [[969,970] ][970,971] ,[971,972] true[973,977] )[977,978] )[978,979] ;[979,980] end=981
+function[0,8] name[9,14] ([14,15] name[15,21] ,[21,22] name[23,30] ,[30,31] name[32,36] )[36,37] {[38,39] var[41,44] name[45,50] =[51,52] num[53,54] ,[54,55] name[56,61] ,[61,62] name[63,71] ,[71,72] name[73,79] ;[79,80] if[82,84] ([85,86] typeof[86,92] name[93,99] ==/!=/===/!==[100,103] string[104,113|105,112]="boolean" )[113,114] {[115,116] name[119,123] =[124,125] name[126,132] ;[132,133] name[136,142] =[143,144] {[145,146] }[146,147] ;[147,148] name[151,156] =[157,158] num[159,160] ;[160,161] }[163,164] if[166,168] ([169,170] typeof[170,176] name[177,183] ==/!=/===/!==[184,187] string[188,196|189,195]="object" &&[197,199] !/~[200,201] name[201,205] )[205,206] name[207,213] =[214,215] {[216,217] }[217,218] ;[218,219] if[221,223] ([224,225] name[225,232] .[232,233] name[233,239] ==/!=/===/!==[240,243] name[244,249] )[249,250] {[251,252] name[255,261] =[262,263] {[264,265] }[265,266] ;[266,267] ++/--[270,272] name[272,277] ;[277,278] }[280,281] for[283,286] ([287,288] ;[288,289] name[290,295] </>/<=/>=[296,297] name[298,305] .[305,306] name[306,312] ;[312,313] name[314,319] ++/--[319,321] )[321,322] {[323,324] if[327,329] ([330,331] name[331,338] [[338,339] name[339,344] ][344,345] ==/!=/===/!==[346,348] null[349,353] )[353,354] {[355,356] for[360,363] ([364,365] const[365,370] name[371,375] in[376,378] name[379,386] [[386,387] name[387,392] ][392,393] )[393,394] {[395,396] name[401,409] =[410,411] name[412,418] [[418,419] name[419,423] ][423,424] ;[424,425] name[430,435] =[436,437] name[438,445] [[445,446] name[446,451] ][451,452] [[452,453] name[453,457] ][457,458] ;[458,459] if[464,466] ([467,468] name[468,474] ==/!=/===/!==[475,478] name[479,484] )[484,485] continue[486,494] ;[494,495] if[500,502] ([503,504] name[504,508] &&[509,511] name[512,517] )[517,518] {[519,520] if[526,528] ([529,530] name[530,538] )[538,539] {[540,541] name[548,555] .[555,556] name[556,559] ([559,560] string[560,570|561,569]="previous" )[570,571] ;[571,572] name[579,585] =[586,587] name[588,596] +/-[597,598] name[599,604] ;[604,605] }[611,612] else[613,617] {[618,619] name[626,632] =[633,634] name[635,640] ;[640,641] }[647,648] name[654,660] [[660,661] name[661,665] ][665,666] =[667,668] name[669,675] ;[675,676] }[681,682] else[683,687] if[688,690] ([691,692] name[692,697] ==/!=/===/!==[698,701] name[702,711] )[711,712] {[713,714] name[720,726] [[726,727] name[727,731] ][731,732] =[733,734] name[735,740] ;[740,741] }[746,747] }[751,752] }[755,756] }[758,759] return[761,767] name[768,774] ;[774,775] }[776,777] const[778,783] name[784,790] =[791,792] {[793,794] name[795,796] :[796,797] num[798,799] }[800,801] ;[801,802] const[803,808] name[809,819] =[820,821] name[822,827] ([827,828] name[828,834] ,[834,835] [[836,837] {[837,838] name[839,840] :[840,841] num[842,843] ,[843,844] name[845,846] :[846,847] name[848,854] ,[854,855] name[856,857] :[857,858] num[859,860] }[861,862] ][862,863] ,[863,864] true[865,869] )[869,870] ;[870,871] name[872,879] .[879,880] name[880,883] ([883,884] name[884,894] ==/!=/===/!==[895,898] name[899,905] ,[905,906] name[907,917] .[917,918] name[918,919] ,[919,920] name[921,931] .[931,932] name[932,933] ,[933,934] name[935,945] .[945,946] name[946,947] )[947,948] ;[948,949] const[950,955] name[956,969] =[970,971] name[972,977] ([977,978] true[978,982] ,[982,983] [[984,985] null[985,989] ,[989,990] {[991,992] name[993,994] :[994,995] num[996,997] }[998,999] ][999,1000] ,[1000,1001] false[1002,1007] )[1007,1008] ;[1008,1009] name[1010,1017] .[1017,1018] name[1018,1021] ([1021,1022] name[1022,1035] .[1035,1036] name[1036,1037] )[1037,1038] ;[1038,1039] const[1040,1045] name[1046,1060] =[1061,1062] name[1063,1068] ([1068,1069] num[1069,1071] ,[1071,1072] [[1073,1074] {[1074,1075] name[1076,1077] :[1077,1078] num[1079,1080] }[1081,1082] ][1082,1083] ,[1083,1084] false[1085,1090] )[1090,1091] ;[1091,1092] name[1093,1100] .[1100,1101] name[1101,1104] ([1104,1105] name[1105,1119] .[1119,1120] name[1120,1121] )[1121,1122] ;[1122,1123] const[1124,1129] name[1130,1141] =[1142,1143] name[1144,1149] ([1149,1150] {[1150,1151] }[1151,1152] ,[1152,1153] [[1154,1155] ][1155,1156] ,[1156,1157] true[1158,1162] )[1162,1163] ;[1163,1164] name[1165,1172] .[1172,1173] name[1173,1176] ([1176,1177] name[1177,1183] .[1183,1184] name[1184,1188] ([1188,1189] name[1189,1200] )[1200,1201] .[1201,1202] name[1202,1208] )[1208,1209] ;[1209,1210] end=1211
 ```
 
 ## parses: tree
 
 ```
-Program[0,981] sourceType="module"
+Program[0,1211] sourceType="module"
   body[0]: FunctionDeclaration[0,777]
     id: Identifier[9,14] name="merge"
     params[0]: Identifier[15,21] name="target"
@@ -162,65 +162,102 @@ Program[0,981] sourceType="module"
         properties: Property[795,799] kind="init"
           key: Identifier[795,796] name="a"
           value: Literal[798,799] value=1 raw="1"
-  body[2]: ExpressionStatement[803,858]
-    expression: CallExpression[803,857]
-      callee: MemberExpression[803,814]
-        object: Identifier[803,810] name="console"
-        property: Identifier[811,814] name="log"
-      arguments: CallExpression[815,856]
-        callee: Identifier[815,820] name="merge"
-        arguments[0]: Identifier[821,827] name="target"
-        arguments[1]: ArrayExpression[829,849]
-          elements: ObjectExpression[830,848]
-            properties[0]: Property[831,834] kind="init"
-              key: Identifier[831,832] name="a"
-              value: Literal[833,834] value=2 raw="2"
-            properties[1]: Property[835,843] kind="init"
-              key: Identifier[835,836] name="b"
-              value: Identifier[837,843] name="target"
-            properties[2]: Property[844,847] kind="init"
-              key: Identifier[844,845] name="c"
-              value: Literal[846,847] value=0 raw="0"
-        arguments[2]: Literal[851,855] value=true raw="true"
-  body[3]: ExpressionStatement[859,906]
-    expression: CallExpression[859,905]
-      callee: MemberExpression[859,870]
-        object: Identifier[859,866] name="console"
-        property: Identifier[867,870] name="log"
-      arguments: CallExpression[871,904]
-        callee: Identifier[871,876] name="merge"
-        arguments[0]: Literal[877,881] value=true raw="true"
-        arguments[1]: ArrayExpression[883,896]
-          elements[0]: Literal[884,888] raw="null"
-          elements[1]: ObjectExpression[890,895]
-            properties: Property[891,894] kind="init"
-              key: Identifier[891,892] name="a"
-              value: Literal[893,894] value=2 raw="2"
-        arguments[2]: Literal[898,903] value=false raw="false"
-  body[4]: ExpressionStatement[907,946]
-    expression: CallExpression[907,945]
-      callee: MemberExpression[907,918]
-        object: Identifier[907,914] name="console"
-        property: Identifier[915,918] name="log"
-      arguments: CallExpression[919,944]
-        callee: Identifier[919,924] name="merge"
-        arguments[0]: Literal[925,927] value=42 raw="42"
-        arguments[1]: ArrayExpression[929,936]
-          elements: ObjectExpression[930,935]
-            properties: Property[931,934] kind="init"
-              key: Identifier[931,932] name="a"
-              value: Literal[933,934] value=2 raw="2"
-        arguments[2]: Literal[938,943] value=false raw="false"
-  body[5]: ExpressionStatement[947,980]
-    expression: CallExpression[947,979]
-      callee: MemberExpression[947,958]
-        object: Identifier[947,954] name="console"
-        property: Identifier[955,958] name="log"
-      arguments: CallExpression[959,978]
-        callee: Identifier[959,964] name="merge"
-        arguments[0]: ObjectExpression[965,967]
-        arguments[1]: ArrayExpression[969,971]
-        arguments[2]: Literal[973,977] value=true raw="true"
+  body[2]: VariableDeclaration[803,871] kind="const"
+    declarations: VariableDeclarator[809,870]
+      id: Identifier[809,819] name="deepResult"
+      init: CallExpression[822,870]
+        callee: Identifier[822,827] name="merge"
+        arguments[0]: Identifier[828,834] name="target"
+        arguments[1]: ArrayExpression[836,863]
+          elements: ObjectExpression[837,862]
+            properties[0]: Property[839,843] kind="init"
+              key: Identifier[839,840] name="a"
+              value: Literal[842,843] value=2 raw="2"
+            properties[1]: Property[845,854] kind="init"
+              key: Identifier[845,846] name="b"
+              value: Identifier[848,854] name="target"
+            properties[2]: Property[856,860] kind="init"
+              key: Identifier[856,857] name="c"
+              value: Literal[859,860] value=0 raw="0"
+        arguments[2]: Literal[865,869] value=true raw="true"
+  body[3]: ExpressionStatement[872,949]
+    expression: CallExpression[872,948]
+      callee: MemberExpression[872,883]
+        object: Identifier[872,879] name="console"
+        property: Identifier[880,883] name="log"
+      arguments[0]: BinaryExpression[884,905] operator="==="
+        left: Identifier[884,894] name="deepResult"
+        right: Identifier[899,905] name="target"
+      arguments[1]: MemberExpression[907,919]
+        object: Identifier[907,917] name="deepResult"
+        property: Identifier[918,919] name="a"
+      arguments[2]: MemberExpression[921,933]
+        object: Identifier[921,931] name="deepResult"
+        property: Identifier[932,933] name="b"
+      arguments[3]: MemberExpression[935,947]
+        object: Identifier[935,945] name="deepResult"
+        property: Identifier[946,947] name="c"
+  body[4]: VariableDeclaration[950,1009] kind="const"
+    declarations: VariableDeclarator[956,1008]
+      id: Identifier[956,969] name="shallowResult"
+      init: CallExpression[972,1008]
+        callee: Identifier[972,977] name="merge"
+        arguments[0]: Literal[978,982] value=true raw="true"
+        arguments[1]: ArrayExpression[984,1000]
+          elements[0]: Literal[985,989] raw="null"
+          elements[1]: ObjectExpression[991,999]
+            properties: Property[993,997] kind="init"
+              key: Identifier[993,994] name="a"
+              value: Literal[996,997] value=2 raw="2"
+        arguments[2]: Literal[1002,1007] value=false raw="false"
+  body[5]: ExpressionStatement[1010,1039]
+    expression: CallExpression[1010,1038]
+      callee: MemberExpression[1010,1021]
+        object: Identifier[1010,1017] name="console"
+        property: Identifier[1018,1021] name="log"
+      arguments: MemberExpression[1022,1037]
+        object: Identifier[1022,1035] name="shallowResult"
+        property: Identifier[1036,1037] name="a"
+  body[6]: VariableDeclaration[1040,1092] kind="const"
+    declarations: VariableDeclarator[1046,1091]
+      id: Identifier[1046,1060] name="replacedTarget"
+      init: CallExpression[1063,1091]
+        callee: Identifier[1063,1068] name="merge"
+        arguments[0]: Literal[1069,1071] value=42 raw="42"
+        arguments[1]: ArrayExpression[1073,1083]
+          elements: ObjectExpression[1074,1082]
+            properties: Property[1076,1080] kind="init"
+              key: Identifier[1076,1077] name="a"
+              value: Literal[1079,1080] value=2 raw="2"
+        arguments[2]: Literal[1085,1090] value=false raw="false"
+  body[7]: ExpressionStatement[1093,1123]
+    expression: CallExpression[1093,1122]
+      callee: MemberExpression[1093,1104]
+        object: Identifier[1093,1100] name="console"
+        property: Identifier[1101,1104] name="log"
+      arguments: MemberExpression[1105,1121]
+        object: Identifier[1105,1119] name="replacedTarget"
+        property: Identifier[1120,1121] name="a"
+  body[8]: VariableDeclaration[1124,1164] kind="const"
+    declarations: VariableDeclarator[1130,1163]
+      id: Identifier[1130,1141] name="emptyResult"
+      init: CallExpression[1144,1163]
+        callee: Identifier[1144,1149] name="merge"
+        arguments[0]: ObjectExpression[1150,1152]
+        arguments[1]: ArrayExpression[1154,1156]
+        arguments[2]: Literal[1158,1162] value=true raw="true"
+  body[9]: ExpressionStatement[1165,1210]
+    expression: CallExpression[1165,1209]
+      callee: MemberExpression[1165,1176]
+        object: Identifier[1165,1172] name="console"
+        property: Identifier[1173,1176] name="log"
+      arguments: MemberExpression[1177,1208]
+        object: CallExpression[1177,1201]
+          callee: MemberExpression[1177,1188]
+            object: Identifier[1177,1183] name="Object"
+            property: Identifier[1184,1188] name="keys"
+          arguments: Identifier[1189,1200] name="emptyResult"
+        property: Identifier[1202,1208] name="length"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -261,22 +298,26 @@ function merge(target, records, deep) {
   return target;
 }
 const target = { a: 1 };
-console.log(merge(target, [{ a: 2, b: target, c: 0 }], true));
-console.log(merge(true, [null, { a: 2 }], false));
-console.log(merge(42, [{ a: 2 }], false));
-console.log(merge({}, [], true));
+const deepResult = merge(target, [{ a: 2, b: target, c: 0 }], true);
+console.log(deepResult === target, deepResult.a, deepResult.b, deepResult.c);
+const shallowResult = merge(true, [null, { a: 2 }], false);
+console.log(shallowResult.a);
+const replacedTarget = merge(42, [{ a: 2 }], false);
+console.log(replacedTarget.a);
+const emptyResult = merge({}, [], true);
+console.log(Object.keys(emptyResult).length);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-function merge(target,records,deep){var start=0,value,previous,copied;if(typeof target==="boolean"){deep=target;target={};start=1}if(typeof target!=="object"&&!deep)target={};if(records.length===start){target={};--start}for(;start<records.length;start++){if(records[start]!=null){for(const name in records[start]){previous=target[name];value=records[start][name];if(target===value)continue;if(deep&&value){if(previous){console.log("previous");copied=previous+value}else{copied=value}target[name]=copied}else if(value!==undefined){target[name]=value}}}}return target}const target={a:1};console.log(merge(target,[{a:2,b:target,c:0}],true));console.log(merge(true,[null,{a:2}],false));console.log(merge(42,[{a:2}],false));console.log(merge({},[],true));
+function merge(target,records,deep){var start=0,value,previous,copied;if(typeof target==="boolean"){deep=target;target={};start=1}if(typeof target!=="object"&&!deep)target={};if(records.length===start){target={};--start}for(;start<records.length;start++){if(records[start]!=null){for(const name in records[start]){previous=target[name];value=records[start][name];if(target===value)continue;if(deep&&value){if(previous){console.log("previous");copied=previous+value}else{copied=value}target[name]=copied}else if(value!==undefined){target[name]=value}}}}return target}const target={a:1};const deepResult=merge(target,[{a:2,b:target,c:0}],true);console.log(deepResult===target,deepResult.a,deepResult.b,deepResult.c);const shallowResult=merge(true,[null,{a:2}],false);console.log(shallowResult.a);const replacedTarget=merge(42,[{a:2}],false);console.log(replacedTarget.a);const emptyResult=merge({},[],true);console.log(Object.keys(emptyResult).length);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"module":true,"mangle":false}: code
 
 ```
-function merge(target,records,deep){var start=0,value,previous,copied;for("boolean"==typeof target&&(deep=target,target={},start=1),"object"==typeof target||deep||(target={}),records.length===start&&(target={},--start);start<records.length;start++)if(records[start]!=null)for(let name in records[start])previous=target[name],value=records[start][name],target!==value&&(deep&&value?(previous?(console.log("previous"),copied=previous+value):copied=value,target[name]=copied):value!==void 0&&(target[name]=value));return target}let target={a:1};console.log(merge(target,[{a:2,b:target,c:0}],!0)),console.log(merge(!0,[null,{a:2}],!1)),console.log(merge(42,[{a:2}],!1)),console.log(merge({},[],!0));
+function merge(target,records,deep){var start=0,value,previous,copied;for("boolean"==typeof target&&(deep=target,target={},start=1),"object"==typeof target||deep||(target={}),records.length===start&&(target={},--start);start<records.length;start++)if(records[start]!=null)for(let name in records[start])previous=target[name],value=records[start][name],target!==value&&(deep&&value?(previous?(console.log("previous"),copied=previous+value):copied=value,target[name]=copied):value!==void 0&&(target[name]=value));return target}let target={a:1},deepResult=merge(target,[{a:2,b:target,c:0}],!0);console.log(deepResult===target,deepResult.a,deepResult.b,deepResult.c);let shallowResult=merge(!0,[null,{a:2}],!1);console.log(shallowResult.a);let replacedTarget=merge(42,[{a:2}],!1);console.log(replacedTarget.a);let emptyResult=merge({},[],!0);console.log(Object.keys(emptyResult).length);
 ```
 
 ## prints {"mode":"copy"}: code
@@ -317,9 +358,13 @@ function merge(target, records, deep) {
 	return target;
 }
 const target = { a: 1 };
-console.log(merge(target, [{a:2,b:target,c:0}], true));
-console.log(merge(true, [null, {a:2}], false));
-console.log(merge(42, [{a:2}], false));
-console.log(merge({}, [], true));
+const deepResult = merge(target, [{ a: 2, b: target, c: 0 }], true);
+console.log(deepResult === target, deepResult.a, deepResult.b, deepResult.c);
+const shallowResult = merge(true, [null, { a: 2 }], false);
+console.log(shallowResult.a);
+const replacedTarget = merge(42, [{ a: 2 }], false);
+console.log(replacedTarget.a);
+const emptyResult = merge({}, [], true);
+console.log(Object.keys(emptyResult).length);
 
 ```
