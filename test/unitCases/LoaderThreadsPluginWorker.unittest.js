@@ -302,6 +302,7 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 				["timer", expect.any(Number), expect.any(Number)],
 				0
 			],
+			["loader-thread-test", "debug", [{ logged: true }], 0],
 			["webpack", "info", ["default logger"], 0],
 			["webpack/function-child", "warn", ["worker fn child"], 0]
 		]);
