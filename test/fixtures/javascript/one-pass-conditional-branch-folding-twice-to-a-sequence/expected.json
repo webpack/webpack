@@ -17,7 +17,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(0,-4):0,r=a(0)?0:(0,-5),c=a(1)?(v=1,-6):0;console.log(n,r,c",
+		"contains": "(0,-4):0,a(0)?0:(0,-5),a(1)?(v=1,-6):0,v,e);",
 		"presets": [
 			"default"
 		],

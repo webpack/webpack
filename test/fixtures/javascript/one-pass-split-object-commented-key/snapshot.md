@@ -75,7 +75,7 @@ function observe(x){console.log(String(x))}function run(){const o={n:7,r:/x/};ob
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(function(){let o={n:7,r:/x/};return function(x){console.log(String(x))}(o[/*! @license example */"r"]),7}());
+console.log(function(){let o={n:7,r:/x/};return console.log(String(o[/*! @license example */"r"])),7}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

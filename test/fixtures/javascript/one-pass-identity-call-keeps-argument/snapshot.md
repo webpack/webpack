@@ -97,7 +97,7 @@ function make(){console.log("made");return 4}function same(x){return x}var value
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function make(){return console.log("made"),4}var value=make();console.log(value);var other=make();console.log(other,other);
+function make(){return console.log("made"),4}console.log(make());var other=make();console.log(other,other);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

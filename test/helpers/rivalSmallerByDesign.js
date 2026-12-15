@@ -171,6 +171,79 @@ const BY_DESIGN = [
 			"terser compress: switch/if_else4",
 			"terser compress: switch/if_else6"
 		]
+	],
+	[
+		"SWC_SMALLER",
+		"Both forms use 303 bytes. webpack writes the constant last in a comparison, which compresses smaller across the corpora; these sources write it first throughout, which gzips 2 bytes smaller here.",
+		["swc minifier: pass-1/4/input.js", "swc minifier: pass-1/5/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"webpack joins expression statements into one comma sequence, as long or shorter. These sources gzip one or two bytes smaller with the statements apart.",
+		[
+			"swc minifier: fixture/issues/5588/input.js",
+			"swc minifier: fixture/terser/issue-2535-2/2-1/input.js",
+			"swc minifier: fixture/issues/6957/2/input.js",
+			"swc minifier: fixture/terser/issue-2535-2/1/input.js"
+		]
+	],
+	[
+		"SWC_SMALLER",
+		"A getter on console.log can read the script global the assignment sets. Moving the assignment into the call reads console.log first.",
+		[
+			"terser compress: sequences/lift_sequences_2",
+			"terser compress: sequences/lift_sequences_5"
+		]
+	],
+	[
+		"SWC_SMALLER",
+		"leak() can replace console.log before the call reads it. Moving the assignment into the call reads console.log first.",
+		["terser compress: sequences/lift_sequences_6"]
+	],
+	[
+		"SWC_SMALLER",
+		"Concatenating converts the call's result, which can run its toString before this._dsnObject is read. Folding both declarations reads the member after that conversion.",
+		["swc minifier: fixture/issues/5693/input.js"]
+	],
+	[
+		"OXC_SMALLER",
+		"Spelling each hole as void 0 prints 6 bytes longer and gzips 1 byte smaller.",
+		[
+			"oxc minifier: peephole/esbuild.rs:test_flatten_values:d803dae3",
+			"oxc minifier: peephole/esbuild.rs:test_flatten_values:06f6d234"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"The if prints 3 bytes shorter than the && form, which gzips 2 bytes smaller.",
+		["oxc minifier: peephole/oxc.rs:integration:a8444c20"]
+	],
+	[
+		"OXC_SMALLER",
+		"Inside with (x), undefined can read x.undefined. The rival prints void 0 there.",
+		["oxc minifier: peephole/esbuild.rs:js_parser_test:1a1f3881"]
+	],
+	[
+		"SWC_SMALLER",
+		"An empty array literal's read prints shorter than void 0, as webpack keeps it. The rival's repeated void 0 prints 2 bytes longer and gzips smaller.",
+		["swc minifier: fixture/member_expr/array_side_effects/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"codePointAt came in ECMAScript 2015. Under this source's ECMAScript 5 options webpack keeps the call, as an engine of that edition may not have it.",
+		["swc minifier: fixture/issues/12196/input.js"]
+	],
+	[
+		"OXC_SMALLER",
+		"An engine that ignores the final sigma context lowercases the last capital sigma as a small sigma, not a final one, so the call stays.",
+		["oxc minifier: peephole/replace_known_methods.rs:test_to_lower:ff9f4d80"]
+	],
+	[
+		"OXC_SMALLER",
+		"The escaped string with lone surrogates prints 2 bytes longer than the call and gzips smaller.",
+		[
+			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:cfb85828"
+		]
 	]
 ];
 

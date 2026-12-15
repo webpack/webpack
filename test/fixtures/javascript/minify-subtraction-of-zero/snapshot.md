@@ -29,7 +29,7 @@ a-0;
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-a-0;
++a;
 ```
 
 ## prints {"mode":"copy"}: code

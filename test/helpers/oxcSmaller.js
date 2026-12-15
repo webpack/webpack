@@ -53,23 +53,17 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc evaluates built-in calls and reads on literals at build time",
 		[
-			"oxc minifier: peephole/replace_known_methods.rs:test_to_lower:42cac38a",
-			"oxc minifier: peephole/replace_known_methods.rs:test_to_lower:ff9f4d80",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_concat_chaining:c353c716",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_concat_chaining:a3b8a6ac",
 			"oxc minifier: peephole/replace_known_methods.rs:test_fold_concat_chaining:fa28ffb8",
 			"oxc minifier: peephole/replace_known_methods.rs:string_concat_preserves_coercion_order:afe13551",
 			"oxc minifier: peephole/replace_known_methods.rs:string_concat_preserves_coercion_order:0c2bd958",
-			"oxc minifier: peephole/replace_known_methods.rs:test_fold_string_replace_all_empty_search_utf16:cfb85828",
 			"oxc minifier: peephole/replace_known_methods.rs:string_concat_chains_preserve_call_boundaries:381d0bbf"
 		]
 	],
 	[
 		"oxc applies esbuild's shortenings, as oxc's `peephole/esbuild.rs` tests show",
 		[
-			"oxc minifier: peephole/esbuild.rs:test_flatten_values:d803dae3",
-			"oxc minifier: peephole/esbuild.rs:test_flatten_values:06f6d234",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:1a1f3881",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:c510d843",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:e5203c2d",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:76380dab",
@@ -115,7 +109,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: full/size/54531ba076299b43c00a0d234240369f93371a41/input.js",
 			"swc minifier: pass-1/5/input.js",
 			"terser compress: asm/asm_mixed",
-			"terser compress: collapse_vars/collapse_rhs_conditional_2",
 			"terser compress: issue-1656/f7",
 			"terser compress: object/concise_methods",
 			"terser compress: properties/issue_2208_8",
@@ -158,8 +151,7 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: terser_drop_unused_issue_t161_top_retain_15",
 			"swc exec: terser_destructuring_destructuring_assign_of_computed_key",
 			"swc exec: terser_issue_1639_issue_1639_1",
-			"swc exec: terser_functions_issue_2783",
-			"swc exec: issue_11078_math_constant_folding"
+			"swc exec: terser_functions_issue_2783"
 		]
 	],
 	[
@@ -334,13 +326,6 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc's own integration cases, several transforms combined, as oxc's `peephole/oxc.rs` tests show",
-		[
-			"oxc minifier: peephole/oxc.rs:integration:a8444c20",
-			"oxc minifier: peephole/oxc.rs:integration:eaa0962c"
-		]
-	],
-	[
 		"oxc goes further than webpack on what terser's `evaluate` tests cover",
 		[
 			"terser compress: evaluate/issue_2207_3",
@@ -464,7 +449,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
 		[
-			"swc minifier: fixture/issues/7847/input.js",
 			"swc minifier: fixture/issues/do-while-false-terminal-jump/rejected/input.js",
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js",
@@ -557,10 +541,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc simplifies numeric coercions and arithmetic constants",
-		[
-			"swc minifier: fixture/issues/12634/input.js",
-			"oxc minifier: ecmascript/is_literal_value.rs:test_binary_expressions:216308f1"
-		]
+		["swc minifier: fixture/issues/12634/input.js"]
 	],
 	[
 		"oxc turns switches and their shared return or throw into expressions",

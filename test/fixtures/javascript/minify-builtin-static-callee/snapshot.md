@@ -133,13 +133,13 @@ function construct(pick,args){const target=pick();return Reflect.construct(targe
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function construct(pick,args){return Reflect.construct(pick(),args)}function keys(pick){return Object.keys(pick())}function logged(pick){let value=pick();return console.log(value)}function exported(pick){let value=pick();return exports.foo(value)}console.log(construct(()=>Array,[3]).length,keys(()=>({a:1})),logged(()=>1),exported);
+function construct(pick,args){return Reflect.construct(pick(),args)}function keys(pick){return Object.keys(pick())}function logged(pick){return console.log(pick())}function exported(pick){let value=pick();return exports.foo(value)}console.log(construct(()=>Array,[3]).length,keys(()=>({a:1})),logged(()=>1),exported);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function construct(pick,args){return Reflect.construct(pick(),args)}function keys(pick){return Object.keys(pick())}function logged(pick){let value=pick();return console.log(value)}function exported(pick){let value=pick();return exports.foo(value)}console.log(construct(()=>Array,[3]).length,keys(()=>({a:1})),logged(()=>1),exported);
+function construct(pick,args){return Reflect.construct(pick(),args)}function keys(pick){return Object.keys(pick())}function logged(pick){return console.log(pick())}function exported(pick){let value=pick();return exports.foo(value)}console.log(construct(()=>Array,[3]).length,keys(()=>({a:1})),logged(()=>1),exported);
 ```
 
 ## prints {"mode":"copy"}: code

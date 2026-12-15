@@ -88,7 +88,7 @@ x=["Ä".toLowerCase(),decodeURI("%"),Math.max(),"a".repeat(99),"ab".concat(g()),
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-x=["ä",decodeURI("%"),Math.max(),"a".repeat(99),"ab".concat(g()),1.5.toString(2),1..toFixed(30),parseInt("᠎1"),3,"1.0"];
+x=["ä",decodeURI("%"),-1/0,"a".repeat(99),"ab".concat(g()),1.5.toString(2),1..toFixed(30),parseInt("᠎1"),3,"1.0"];
 ```
 
 ## prints {"mode":"copy"}: code
