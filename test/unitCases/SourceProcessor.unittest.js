@@ -2607,6 +2607,28 @@ describe("SourceProcessor", () => {
 			);
 		});
 
+		it("keeps process as the former name of processSync", () => {
+			const processor = new CssSourceProcessor();
+			expect(processor.process(source, { mode: "minify" })).toEqual(
+				processor.processSync(source, { mode: "minify" })
+			);
+		});
+
+		it("refuses an asynchronous renderer for a kept tree", async () => {
+			const processor = new CssSourceProcessor();
+			const { tree } = processor.processSync(source, {
+				mode: "tree",
+				print: "minify"
+			});
+			await expect(
+				processor.processAsync(tree, {
+					mode: "minify",
+					renderEmbeddedSource: async () => undefined
+				})
+			).rejects.toThrow(/needs the source text, not a kept tree/);
+			tree.release();
+		});
+
 		it("hands plugin functions webpack's version", () => {
 			/** @type {string[]} */
 			const versions = [];
