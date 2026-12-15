@@ -6597,6 +6597,36 @@ describe("adjacent return folds", () => {
 	});
 });
 
+describe("parenthesized unread function calls", () => {
+	it("should keep parentheses by default and honor explicit IIFE negation", () => {
+		const source = fixture("javascript", "minify-parenthesized-iifes");
+		for (const compress of [
+			{},
+			{ negateIife: false },
+			{ negateIife: true },
+			{ negate_iife: true }
+		]) {
+			const options = { compress, mangle: false, module: false, ecma: 2020 };
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				code.startsWith(
+					compress.negateIife || compress.negate_iife
+						? "!function"
+						: "(function"
+				)
+			).toBe(true);
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
 describe("effectful undefined initializers", () => {
 	it("should keep initializer effects while publishing the undefined result", () => {
 		const source = fixture("javascript", "minify-effectful-undefined-values");
