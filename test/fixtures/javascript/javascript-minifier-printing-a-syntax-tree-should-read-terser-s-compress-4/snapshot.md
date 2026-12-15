@@ -49,7 +49,7 @@ Program[0,45] sourceType="module"
 ## prints {"mode":"minify","compress":{"drop_console":true},"mangle":false}: code
 
 ```
-g();
+f(),g();
 ```
 
 ## prints {"mode":"copy"}: code
