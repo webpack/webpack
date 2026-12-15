@@ -6597,6 +6597,63 @@ describe("adjacent return folds", () => {
 	});
 });
 
+describe("negated test source maps", () => {
+	/** @type {[string, string, string, number, number][]} */
+	const cases = [
+		["minify-negated-test-maps", "a!==", "b!==", 10, 29],
+		["minify-negated-run-maps", "a&&", "c)", 9, 21]
+	];
+	it.each(cases)(
+		"should preserve negation output and operand mappings for %s",
+		(name, left, right, leftColumn, rightColumn) => {
+			const { SourceProcessor } = require("../../../lib/javascript/syntax");
+			const source = fixture("javascript", name);
+			const options = { compress: {}, mangle: false, ecma: 2020 };
+			const { code } = minifyOnePass(source, options);
+			const mapped =
+				/** @type {{ code: string, map: { mappings: string } }} */ (
+					new SourceProcessor().process(source, {
+						mode: "minify",
+						...options,
+						source: "input.js",
+						content: source
+					})
+				);
+			expect(mapped.code).toBe(code);
+			const segments = decodeLine(mapped.map.mappings);
+			expect(segments.get(code.indexOf(left, code.indexOf("if(")))).toEqual([
+				1,
+				leftColumn
+			]);
+			expect(segments.get(code.indexOf(right, code.indexOf("if(")))).toEqual([
+				1,
+				rightColumn
+			]);
+		}
+	);
+});
+
+describe("empty break loop bodies", () => {
+	it("should move a remaining break test and its leading effects into the header", () => {
+		const source = fixture("javascript", "minify-empty-break-loop-body");
+		const options = { compress: {}, mangle: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain(")break");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const boundaries = fixture(
+			"javascript",
+			"minify-empty-break-loop-body-boundaries"
+		);
+		expect(runProgram(minifyOnePass(boundaries, options).code)).toBe(
+			runProgram(boundaries)
+		);
+	});
+});
+
 describe("empty reduced return values", () => {
 	it("should separate only the expressions that still print", () => {
 		const source = fixture("javascript", "minify-reduced-unread-initializer");
