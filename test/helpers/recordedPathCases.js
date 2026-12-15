@@ -3,7 +3,8 @@
 const fs = require("fs");
 const path = require("path");
 
-/** @typedef {[string, string, EXPECTED_ANY[], unknown]} RecordedCase module, function, arguments: any values as recorded in JSON, and the result */
+/** @import { JsonValue } from "../../lib/fs/fs.js" */
+/** @typedef {[string, string, JsonValue[], JsonValue]} RecordedCase module, function, arguments and the result, as recorded in JSON */
 
 /** @type {{ node: string, cases: RecordedCase[] }} */
 const RECORDED = JSON.parse(

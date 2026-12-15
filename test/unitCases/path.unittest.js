@@ -9,25 +9,30 @@ const {
 const ours = require("../../lib/util/path");
 
 /** @typedef {import("../helpers/recordedPathCases").RecordedCase} RecordedCase */
+/** @import { JsonValue } from "../../lib/fs/fs.js" */
+/** @typedef {import("../../lib/util/path").FileUrlOptions} FileUrlOptions */
+/** @typedef {string | boolean | import("path").ParsedPath} PathResult */
 
 const PLATFORMS = /** @type {const} */ (["posix", "win32"]);
 
 /**
  * @param {import("../../lib/util/path")} module our path module
  * @param {RecordedCase} recorded case to run
- * @returns {unknown} the result, the href of a URL, or the name of the error thrown
+ * @returns {PathResult | { throws: string }} the result, the href of a URL, or the name of the error thrown
  */
 const runRecorded = (module, [moduleName, name, args]) => {
 	try {
 		if (moduleName === "url") {
+			const input = /** @type {string} */ (args[0]);
+			const options = /** @type {FileUrlOptions | undefined} */ (args[1]);
 			const result =
 				name === "pathToFileURL"
-					? module.pathToFileURL(args[0], args[1])
-					: module.fileURLToPath(args[0], args[1]);
+					? module.pathToFileURL(input, options)
+					: module.fileURLToPath(input, options);
 			return typeof result === "string" ? result : result.href;
 		}
 		const functions = module[/** @type {"posix" | "win32"} */ (moduleName)];
-		return /** @type {(...args: EXPECTED_ANY[]) => unknown} */ (
+		return /** @type {(...args: JsonValue[]) => PathResult} */ (
 			functions[/** @type {"join"} */ (name)]
 		)(...args);
 	} catch (err) {
@@ -155,12 +160,22 @@ describe("path", () => {
 	it("should refuse a value that isn't a string, as Node.js does", () => {
 		for (const platform of PLATFORMS) {
 			const functions = ours[platform];
-			const invalid = /** @type {string} */ (/** @type {unknown} */ (42));
-			expect(() => functions.normalize(invalid)).toThrow(TypeError);
-			expect(() => functions.join("a", invalid)).toThrow(TypeError);
-			expect(() => functions.resolve(invalid)).toThrow(TypeError);
-			expect(() => functions.relative("a", invalid)).toThrow(TypeError);
-			expect(() => functions.basename("a", invalid)).toThrow(
+			// `Reflect.apply` passes the number the signatures refuse.
+			expect(() => Reflect.apply(functions.normalize, functions, [42])).toThrow(
+				TypeError
+			);
+			expect(() => Reflect.apply(functions.join, functions, ["a", 42])).toThrow(
+				TypeError
+			);
+			expect(() => Reflect.apply(functions.resolve, functions, [42])).toThrow(
+				TypeError
+			);
+			expect(() =>
+				Reflect.apply(functions.relative, functions, ["a", 42])
+			).toThrow(TypeError);
+			expect(() =>
+				Reflect.apply(functions.basename, functions, ["a", 42])
+			).toThrow(
 				expect.objectContaining({
 					code: "ERR_INVALID_ARG_TYPE",
 					message:
@@ -168,9 +183,9 @@ describe("path", () => {
 				})
 			);
 		}
-		expect(() =>
-			ours.pathToFileURL(/** @type {string} */ (/** @type {unknown} */ (null)))
-		).toThrow('The "path" argument must be of type string. Received null');
+		expect(() => Reflect.apply(ours.pathToFileURL, ours, [null])).toThrow(
+			'The "path" argument must be of type string. Received null'
+		);
 	});
 
 	it.each([
@@ -189,9 +204,7 @@ describe("path", () => {
 		[new (class {})(), "{}"]
 	])("should describe %p as Node.js does", (value, received) => {
 		expect(() =>
-			ours.posix.normalize(
-				/** @type {string} */ (/** @type {unknown} */ (value))
-			)
+			Reflect.apply(ours.posix.normalize, ours.posix, [value])
 		).toThrow(
 			expect.objectContaining({
 				code: "ERR_INVALID_ARG_TYPE",
@@ -346,9 +359,9 @@ describe("path", () => {
 		expect(() => ours.fileURLToPath(new URL("file:///a%2F"))).toThrow(
 			expect.objectContaining({ input: "file:///a%2F" })
 		);
-		expect(() =>
-			ours.fileURLToPath(/** @type {string} */ (/** @type {unknown} */ (42)))
-		).toThrow(expect.objectContaining({ code: "ERR_INVALID_ARG_TYPE" }));
+		expect(() => Reflect.apply(ours.fileURLToPath, ours, [42])).toThrow(
+			expect.objectContaining({ code: "ERR_INVALID_ARG_TYPE" })
+		);
 	});
 
 	it("should read a UNC file URL as a UNC path", () => {
@@ -398,18 +411,19 @@ describe("path", () => {
 		"should decode the UNC host %s as Node.js 24 does",
 		(hostname, expected) => {
 			// a URL-like object, since only newer URL parsers accept some of these hosts
-			const fileUrl = /** @type {URL} */ (
-				/** @type {unknown} */ ({
-					href: `file://${hostname}/a`,
-					protocol: "file:",
-					hostname,
-					pathname: "/a"
-				})
-			);
+			const fileUrl = {
+				href: `file://${hostname}/a`,
+				protocol: "file:",
+				hostname,
+				pathname: "/a"
+			};
 			// like Node.js, a host the running URL parser refuses becomes empty
-			expect(ours.fileURLToPath(fileUrl, { windows: true })).toBe(
-				parserAcceptsHost(hostname) ? expected : "\\\\\\a"
-			);
+			/** @type {string} */
+			const filePath = Reflect.apply(ours.fileURLToPath, ours, [
+				fileUrl,
+				{ windows: true }
+			]);
+			expect(filePath).toBe(parserAcceptsHost(hostname) ? expected : "\\\\\\a");
 		}
 	);
 
