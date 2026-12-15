@@ -2300,30 +2300,105 @@ describe("SourceProcessor", () => {
 			expect(run(processor)).toEqual(["map", "late", "map", "late"]);
 		});
 
-		it("asks a visitor factory once per run, with the run's mode and options", () => {
+		it("calls a plugin function once, with the syntax API and its options", () => {
+			/** @type {boolean[]} */
+			const calls = [];
+			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
+			const processor = new CssSourceProcessor();
+			processor.use(
+				(api, /** @type {{ label: string }} */ options) => {
+					calls.push(api.parser.NodeType === CssNodeType);
+					return {
+						name: "test/function",
+						visitors: {
+							[api.parser.NodeType.QualifiedRule]: (path) => {
+								path.state.push(options.label);
+							}
+						}
+					};
+				},
+				{ label: "x" }
+			);
+			expect(run(processor)).toEqual(["x", "x"]);
+			expect(run(processor)).toEqual(["x", "x"]);
+			expect(calls).toEqual([true]);
+		});
+
+		it("runs pre and post around each walk, in stage order, with the run's mode, options and state", () => {
 			/** @type {string[]} */
-			const asked = [];
+			const log = [];
+			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
+			const processor = new CssSourceProcessor();
+			processor
+				.use({
+					name: "test/late",
+					stage: 1,
+					pre: ({ state }) => {
+						state.push("late-pre");
+					},
+					post: ({ state }) => {
+						state.push("late-post");
+					}
+				})
+				.use({
+					name: "test/hooks",
+					pre: ({ mode, options, state }) => {
+						log.push(`pre:${mode}:${options.as}`);
+						state.push("pre");
+					},
+					visitors: {
+						[CssNodeType.QualifiedRule]: (path) => {
+							path.state.push("rule");
+						}
+					},
+					post: ({ mode, state }) => {
+						log.push(`post:${mode}`);
+						state.push("post");
+					}
+				});
+			expect(run(processor)).toEqual([
+				"pre",
+				"late-pre",
+				"rule",
+				"rule",
+				"post",
+				"late-post"
+			]);
+			/** @type {string[]} */
+			const state = [];
+			expect(
+				processor.process(source, { mode: "minify", as: "stylesheet", state })
+					.code
+			).toBe("a{color:red}b{color:blue}");
+			expect(log).toEqual([
+				"pre:walk:undefined",
+				"post:walk",
+				"pre:minify:stylesheet",
+				"post:minify"
+			]);
+		});
+
+		it("skips post when a visitor throws", () => {
+			/** @type {string[]} */
+			const log = [];
 			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
 			const processor = new CssSourceProcessor();
 			processor.use({
-				name: "test/factory",
-				visitors: ({ mode, options }) => {
-					asked.push(`${mode}:${options.as}`);
-					// nothing to visit while printing
-					return mode === "walk"
-						? {
-								[CssNodeType.QualifiedRule]: (path) => {
-									path.state.push("visited");
-								}
-							}
-						: undefined;
+				name: "test/throws",
+				pre: () => {
+					log.push("pre");
+				},
+				visitors: {
+					[CssNodeType.QualifiedRule]: () => {
+						throw new Error("visitor failed");
+					}
+				},
+				post: () => {
+					log.push("post");
 				}
 			});
-			expect(run(processor)).toEqual(["visited", "visited"]);
-			expect(
-				processor.process(source, { mode: "minify", as: "stylesheet" }).code
-			).toBe("a{color:red}b{color:blue}");
-			expect(asked).toEqual(["walk:undefined", "minify:stylesheet"]);
+			expect(() => run(processor)).toThrow("visitor failed");
+			expect(log).toEqual(["pre"]);
 		});
 
 		it("compiles again once a plugin is added after a run", () => {
@@ -2350,6 +2425,13 @@ describe("SourceProcessor", () => {
 					visitors: {}
 				})
 			).toThrow(/finite number/);
+			// a plugin function's result is checked the same way
+			expect(() =>
+				processor.use(() => ({
+					name: "no-owner",
+					pre: () => {}
+				}))
+			).toThrow(/<owner>\/<plugin>/);
 		});
 	});
 
@@ -2385,11 +2467,8 @@ describe("SourceProcessor", () => {
 
 		it("requires a visitor", () => {
 			expect(() =>
-				new CssSourceProcessor().use(
-					[CssNodeType.Number],
-					// @ts-expect-error no visitor, which `use` rejects
-					undefined
-				)
+				// @ts-expect-error no visitor, which `use` rejects
+				new CssSourceProcessor().use([CssNodeType.Number], undefined)
 			).toThrow(TypeError);
 		});
 	});

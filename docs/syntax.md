@@ -121,15 +121,27 @@ processor
 
 One visitor serves several node types through an array, resolved once in `use()` so the walk sees the same per-type slots: `processor.use([NodeType.Text, NodeType.Comment], visitor)`.
 
-A plugin is a named visitor map, or a function returning one per run from `{ mode, options }`. Plugins run by ascending numeric `stage` (default `0`), in registration order within a stage. A name is `<owner>/<plugin>`; registering a name again replaces that plugin, and `unuse(name)` removes it:
+A plugin is a function `(api, options) => ({ name, stage, visitors, pre, post })`, called once by `use(plugin, options)`; `api` is the language's syntax module (`webpack.css.syntax`, ...). The object alone works too. Plugins run by ascending numeric `stage` (default `0`), in registration order within a stage, and their visitors share one walk. A name is `<owner>/<plugin>`; registering a name again replaces that plugin, and `unuse(name)` removes it. `pre` and `post` run around every walk with `{ mode, options, state }`, in plugin order; `post` is skipped when the walk throws. The merged visitors are kept between runs until a plugin changes:
 
 ```js
-processor.use({
-	name: "my-nickname/inline-images",
-	stage: 10,
-	visitors: ({ mode }) =>
-		mode === "minify" ? { [NodeType.Url]: { enter: inline } } : undefined
-});
+processor.use(
+	(api, { limit }) => {
+		let active = false;
+		return {
+			name: "my-nickname/inline-images",
+			stage: 10,
+			pre: ({ mode }) => {
+				active = mode === "minify";
+			},
+			visitors: {
+				[api.parser.NodeType.Url]: (path) => {
+					if (active) inline(path, limit);
+				}
+			}
+		};
+	},
+	{ limit: 4096 }
+);
 ```
 
 `process(source, { mode })` takes `"walk"` (the default), `"tree"` (keep the parsed tree; `print` names the print it is read for), `"copy"`, `"minify"` or `"beautify"`.
