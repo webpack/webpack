@@ -6635,12 +6635,69 @@ describe("adjacent return folds", () => {
 });
 
 describe("logical assignment bodies", () => {
-	it("should use the logical spelling for guarded assignments", () => {
+	it("should retain console argument temporaries when moving them compresses worse", () => {
+		const source = fixture("javascript", "minify-console-iife-temporary");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain('console.log("failure",detail)');
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should distribute negated tests while retaining operand mappings", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = fixture("javascript", "minify-negated-test-mappings");
+		const options = { compress: {}, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain(
+			'key!="constructor"||!isProto&&hasOwnProperty.call(object,key)'
+		);
+		expect(code).toContain("condition&&!condition(state)");
+		expect(runProgram(code)).toBe(runProgram(source));
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(source, {
+				mode: "minify",
+				...options,
+				source: "input.js",
+				content: source
+			})
+		);
+		expect(mapped.code).toBe(code);
+		const segments = decodeLine(mapped.map.mappings);
+		for (const [printed, original] of [
+			["key!=", "key =="],
+			["isProto&&", "isProto ||"],
+			["hasOwnProperty.call", "hasOwnProperty.call"],
+			["object,key", "object, key"],
+			["condition&&!", "condition ||"],
+			["condition(state)", "condition(state)"]
+		]) {
+			const lines = source.slice(0, source.indexOf(original)).split("\n");
+			expect(segments.get(code.indexOf(printed))).toEqual([
+				lines.length - 1,
+				lines[lines.length - 1].length
+			]);
+		}
+	});
+	it("should keep wrapped guards when their logical spelling does not save bytes", () => {
 		const source = fixture("javascript", "minify-logical-assignment-bodies");
 		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
 		const { code } = minifyOnePass(source, options);
 		expect(runProgram(code)).toBe(runProgram(source));
-		expect(code).not.toContain("if(b)");
+		expect(code).toContain("if(b)");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should keep wrapped guards before a return when they compress better", () => {
+		const source = fixture("javascript", "minify-guarded-return-wire-size");
+		const options = { compress: { passes: 2 }, mangle: true };
+		const { code } = minifyOnePass(source, options);
+		expect(code.match(/\bif\(/g)).toHaveLength(2);
+		expect(runProgram(code)).toBe(runProgram(source));
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code

@@ -206,7 +206,7 @@ function select(values,allowed){for(const key of values){if(accept(key))console.
 ## prints {"mode":"minify","compress":{"passes":2},"module":true,"mangle":false}: code
 
 ```
-function select(values,allowed){for(let key of values)allowed.enabled&&allowed.keys[key]!==void 0&&console.log("match",key)}select(["a","b"],{enabled:!0,keys:{b:1}}),select(["a","b"],{enabled:!1,get keys(){throw Error()}}),function(values){for(let key of values)update(key)&&console.log("original",key);function update(name){return++name>1}}([0,1]),function(){for(let index=0;index<2;index++)accept(console.log(index))&&console.log("effect");function accept(value){return value===void 0}}();
+function select(values,allowed){for(let key of values)accept(key)&&console.log("match",key);function accept(name){return allowed.enabled&&allowed.keys[name]!==void 0}}select(["a","b"],{enabled:!0,keys:{b:1}}),select(["a","b"],{enabled:!1,get keys(){throw Error()}}),function(values){for(let key of values)update(key)&&console.log("original",key);function update(name){return++name>1}}([0,1]),function(){for(let index=0;index<2;index++)accept(console.log(index))&&console.log("effect");function accept(value){return value===void 0}}();
 ```
 
 ## prints {"mode":"copy"}: code

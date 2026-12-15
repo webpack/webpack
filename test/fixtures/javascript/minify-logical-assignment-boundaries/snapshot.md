@@ -232,13 +232,13 @@ function scoped(flag){if(flag){console.log(typeof item);let item=1;console.log(i
 ## prints {"mode":"minify","module":false,"ecma":2020,"mangle":false}: code
 
 ```
-function scoped(flag){if(flag){console.log(typeof item);let item=1;console.log(1)}}function assigned(flag){let target={};flag&&(target[{toString:()=>(console.log(`key`),`value`)}]=(console.log(`right`),3)),console.log(target.value)}function sequence(flag){flag&&(console.log(`first`),console.log(`second`))}function heritage(flag){let value;return flag&&(value=class extends(void 0){}),value}for(let flag of[!1,!0]){try{scoped(flag)}catch(error){console.log(error.name)}assigned(flag),sequence(flag);try{console.log(heritage(flag))}catch(error){console.log(error.name)}}
+function scoped(flag){if(flag){console.log(typeof item);let item=1;console.log(1)}}function assigned(flag){let target={};if(flag)target[{toString:()=>(console.log(`key`),`value`)}]=(console.log(`right`),3);console.log(target.value)}function sequence(flag){if(flag)console.log(`first`),console.log(`second`)}function heritage(flag){let value;if(flag)value=class extends(void 0){};return value}for(let flag of[!1,!0]){try{scoped(flag)}catch(error){console.log(error.name)}assigned(flag),sequence(flag);try{console.log(heritage(flag))}catch(error){console.log(error.name)}}
 ```
 
 ## prints {"mode":"minify","module":false,"ecma":2020,"mangle":true}: code
 
 ```
-function scoped(o){if(o){console.log(typeof o);let o=1;console.log(1)}}function assigned(o){let e={};o&&(e[{toString:()=>(console.log(`key`),`value`)}]=(console.log(`right`),3)),console.log(e.value)}function sequence(o){o&&(console.log(`first`),console.log(`second`))}function heritage(o){let e;return o&&(e=class extends(void 0){}),e}for(let o of[!1,!0]){try{scoped(o)}catch(o){console.log(o.name)}assigned(o),sequence(o);try{console.log(heritage(o))}catch(o){console.log(o.name)}}
+function scoped(o){if(o){console.log(typeof o);let o=1;console.log(1)}}function assigned(o){let e={};if(o)e[{toString:()=>(console.log(`key`),`value`)}]=(console.log(`right`),3);console.log(e.value)}function sequence(o){if(o)console.log(`first`),console.log(`second`)}function heritage(o){let e;if(o)e=class extends(void 0){};return e}for(let o of[!1,!0]){try{scoped(o)}catch(o){console.log(o.name)}assigned(o),sequence(o);try{console.log(heritage(o))}catch(o){console.log(o.name)}}
 ```
 
 ## prints {"mode":"copy"}: code

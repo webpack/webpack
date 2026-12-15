@@ -25,7 +25,7 @@ class AsyncJavascriptParser extends JavascriptParser {
 	async parse(source, state) {
 		await nextTimer();
 		if (/rejected\.js$/.test(state.module.resource)) {
-			throw new Error("async parse boom");
+			throw parseError();
 		}
 		return super.parse(source, state);
 	}
@@ -58,3 +58,21 @@ module.exports = {
 		}
 	]
 };
+
+/**
+ * Keeps the parser's call site while excluding variable Node.js timer frames.
+ * @returns {Error} the asynchronous parse failure
+ */
+function parseError() {
+	const error = new Error("async parse boom");
+	Error.captureStackTrace(error, parseError);
+	if (error.stack) {
+		error.stack = error.stack
+			.split("\n")
+			.filter(
+				(line) => !/^\s+at\b/.test(line) || !line.includes("node:internal/")
+			)
+			.join("\n");
+	}
+	return error;
+}
