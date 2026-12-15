@@ -82,8 +82,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/6957/exponential/input.js",
 			"swc minifier: fixture/issues/6957/number-tostring/input.js",
 			"swc minifier: fixture/issues/non-finite-number-method-call/input.js",
-			"swc minifier: pass-1/4/input.js",
-			"swc minifier: pass-1/5/input.js",
 			"terser compress: switch/if_else8"
 		]
 	],
@@ -93,13 +91,9 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: collapse_vars/issue_1631_2",
 			"swc minifier: fixture/issues/11084/input.js",
 			"swc minifier: fixture/issues/11684/identifier-aliases/input.js",
-			"swc minifier: fixture/issues/5588/input.js",
-			"swc minifier: fixture/terser/issue-2535-2/2-1/input.js",
 			"swc minifier: fixture/issues/11368/input.js",
-			"swc minifier: fixture/issues/6957/2/input.js",
 			"swc minifier: fixture/issues/react/hooks/1/input.js",
 			"swc minifier: fixture/terser/issue-2435-1/2/input.js",
-			"swc minifier: fixture/terser/issue-2535-2/1/input.js",
 			"swc minifier: fixture/projects/react/15/input.js"
 		]
 	],
@@ -195,12 +189,8 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: issue-1639/issue_1639_3",
 			"terser compress: issue-t120/issue_t120_1",
 			"terser compress: issue-t120/issue_t120_2",
-			"terser compress: sequences/lift_sequences_2",
-			"terser compress: sequences/lift_sequences_5",
-			"terser compress: sequences/lift_sequences_6",
 			"swc minifier: fixture/issues/10807/input.js",
 			"swc minifier: fixture/issues/12380/input.js",
-			"swc minifier: fixture/issues/5693/input.js",
 			"swc minifier: fixture/issues/7739/1/input.js",
 			"swc minifier: fixture/issues/7847/input.js",
 			"swc minifier: fixture/projects/next/extra/if_return/.3/input.js",
@@ -300,10 +290,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc evaluates reads on literals at build time: an index into an array or string, a missing property as `void 0`, `typeof` a class, `delete` of a binding",
-		[
-			"swc minifier: fixture/member_expr/array_side_effects/input.js",
-			"terser compress: collapse_vars/collapse_vars_unary"
-		]
+		["terser compress: collapse_vars/collapse_vars_unary"]
 	],
 	[
 		"swc goes further than webpack on what terser's `issue-281` tests cover",
@@ -314,8 +301,7 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"terser compress: evaluate/issue_2207_1",
 			"terser compress: issue-597/beautify_off_1",
-			"terser compress: issue-597/beautify_on_1",
-			"swc minifier: fixture/issues/12196/input.js"
+			"terser compress: issue-597/beautify_on_1"
 		]
 	],
 	[
