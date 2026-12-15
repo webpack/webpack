@@ -395,12 +395,7 @@ jobs:
 
       - run: yarn test:node --ci
 
-  # Every suite from here down is held behind the three cheap ones, which are
-  # also the three a merge needs: each costs tens of runner-minutes, and a tree
-  # that fails `lint`, `basic` or `unit` is not going to land on what they say.
-
   test262:
-    needs: [lint, basic, unit]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -450,7 +445,6 @@ jobs:
   # into one part per core (`--parts=auto`, TESTING_DOCS.md), using every core;
   # one runner per suite left all but one core idle.
   spec:
-    needs: [lint, basic, unit]
     runs-on: ubuntu-latest
     # Bounded: a stall would otherwise hold the runner for the 6h default.
     timeout-minutes: 90
@@ -493,6 +487,10 @@ jobs:
           flags: spec
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+
+  # Every suite from here down is held behind the three cheap ones, which are
+  # also the three a merge needs: each costs tens of runner-minutes, and a tree
+  # that fails `lint`, `basic` or `unit` is not going to land on what they say.
 
   # One job per engine, the way `runtimes` is one per runtime: a rewrite only
   # one engine reads differently is invisible to a suite that asks one, and
