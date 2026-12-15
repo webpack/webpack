@@ -144,10 +144,10 @@ console.log(sum(), shadowed());
 export function sum(){let sum=0;let pairs=fixtures.pairs;for(let[left,right]of pairs)sum+=left+right;return sum}export function shadowed(){let sum=0;let pairs=fixtures.pairs;for(let[fixtures=0,right]of pairs)sum+=fixtures+right;return sum}globalThis.fixtures={get pairs(){console.log("read");return[[1,2],[3,4]]}};console.log(sum(),shadowed());console.log(sum(),shadowed());
 ```
 
-## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
+## prints {"mode":"minify","compress":{"passes":2},"mangle":false,"module":true}: code
 
 ```
-function sum(){let sum=0;for(let[left,right]of fixtures.pairs)sum+=left+right;return sum}function shadowed(){let sum=0,pairs=fixtures.pairs;for(let[fixtures,right]of pairs)sum+=fixtures+right;return sum}globalThis.fixtures={get pairs(){console.log("read");return[[1,2],[3,4]]}},console.log(sum(),shadowed()),console.log(sum(),shadowed());
+export function sum(){let sum=0;for(let[left,right]of fixtures.pairs)sum+=left+right;return sum}export function shadowed(){let sum=0,pairs=fixtures.pairs;for(let[fixtures=0,right]of pairs)sum+=fixtures+right;return sum}globalThis.fixtures={get pairs(){console.log("read");return[[1,2],[3,4]]}},console.log(sum(),shadowed()),console.log(sum(),shadowed());
 ```
 
 ## prints {"mode":"copy"}: code
@@ -174,10 +174,4 @@ globalThis.fixtures = {
 console.log(sum(), shadowed());
 console.log(sum(), shadowed());
 
-```
-
-## prints {"mode":"minify","compress":{"passes":2},"mangle":false,"module":true}: code
-
-```
-export function sum(){let sum=0;for(let[left,right]of fixtures.pairs)sum+=left+right;return sum}export function shadowed(){let sum=0,pairs=fixtures.pairs;for(let[fixtures=0,right]of pairs)sum+=fixtures+right;return sum}globalThis.fixtures={get pairs(){console.log("read");return[[1,2],[3,4]]}},console.log(sum(),shadowed()),console.log(sum(),shadowed());
 ```
