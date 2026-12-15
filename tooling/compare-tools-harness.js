@@ -1156,8 +1156,9 @@ const agreementInvariant = ({
  * A finding the printer owes nothing for, with the reason it is owed nothing.
  * `relation` and `contains` together name it; `source` narrows it to the
  * fixtures where the same repro is a defect elsewhere, and `presets` to the
- * option sets it shows under, so a run narrowed past them does not ask for it.
- * @typedef {{ relation: string, contains: string, source?: string | string[], presets?: string[], why: string }} Expected
+ * option sets it shows under, so a run narrowed past them does not ask for it;
+ * `what`, when set, must equal the finding's outcome, such as `bytes, 0 B`.
+ * @typedef {{ relation: string, contains: string, what?: string, source?: string | string[], presets?: string[], why: string }} Expected
  */
 
 /**
@@ -1182,6 +1183,9 @@ const _names = ({ source }, label) =>
 const _covers = (expected, report, sources) => {
 	if (expected.relation !== report.relation) return false;
 	if (!report.repro.includes(expected.contains)) return false;
+	if (expected.what !== undefined && expected.what !== report.what) {
+		return false;
+	}
 	// Every fixture the group reaches, not any one of them: the same repro found
 	// somewhere the entry does not name is a divergence it says nothing about.
 	for (const source of sources) {

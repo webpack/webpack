@@ -134,13 +134,13 @@ var object={read(){return 4},value:3,text(){return"abc"},context(){return this.v
 ## prints {"mode":"minify","ecma":2015,"compress":{},"mangle":false}: code
 
 ```
-var object={read(){return 4},value:3,text(){return`abc`},context(){return this.value}};console.log(object.read(),object.text(),object.context());var wrapper={read(){return 1}};console.log(wrapper.read());var proto={__proto__(){return 2}};console.log(proto.__proto__());
+var object={read(){return 4},value:3,text(){return`abc`},context(){return this.value}};console.log(object.read(),object.text(),object.context());var wrapper={read:()=>1};console.log(wrapper.read());var proto={__proto__(){return 2}};console.log(proto.__proto__());
 ```
 
 ## prints {"mode":"minify","ecma":2015,"compress":{},"mangle":true}: code
 
 ```
-var object={read(){return 4},value:3,text(){return`abc`},context(){return this.value}};console.log(object.read(),object.text(),object.context());var wrapper={read(){return 1}};console.log(wrapper.read());var proto={__proto__(){return 2}};console.log(proto.__proto__());
+var object={read(){return 4},value:3,text(){return`abc`},context(){return this.value}};console.log(object.read(),object.text(),object.context());var wrapper={read:()=>1};console.log(wrapper.read());var proto={__proto__(){return 2}};console.log(proto.__proto__());
 ```
 
 ## prints {"mode":"copy"}: code

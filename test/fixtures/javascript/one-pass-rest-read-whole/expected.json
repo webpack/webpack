@@ -5,6 +5,6 @@
 		"presets": [
 			"default"
 		],
-		"why": "Known second-pass reductions: after rest arguments become arrays, reanalysis folds the literal-array concat and the numeric-plus-array-join string value."
+		"why": "known bug: after rest arguments become arrays, only a second pass folds the literal-array concat and the numeric-plus-array-join string value."
 	}
 ]

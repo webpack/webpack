@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "let e=\"FAIL\";e=\"PASS\",console.log(e);class t{}class l{}class o extends",
+		"contains": "let e=\"FAIL\";e=\"PASS\",console.log(e);class t{}let l=0;(()=>{l++}",
 		"presets": [
 			"default"
 		],
-		"why": "Known second-pass reduction: extracting the static field initializer exposes an adjacent assignment and console.log read. Reanalysis propagates the PASS string and removes the state binding."
+		"why": "known bug: dropping a class keeps its static field's immediately called arrow, and only a second pass inlines that body and folds the `state` string"
 	}
 ]
