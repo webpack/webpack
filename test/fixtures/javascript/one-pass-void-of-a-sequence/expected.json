@@ -1,5 +1,13 @@
 [
 	{
+		"relation": "second pass",
+		"contains": "void(e=n(\"assigned\"))",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass retains the effectful undefined initializer before a following initializer to avoid introducing a sequence; after that following initializer becomes a statement, a second pass removes the now-standalone binding."
+	},
+	{
 		"relation": "idempotence",
 		"contains": "rename-only",
 		"presets": [
