@@ -6597,6 +6597,20 @@ describe("adjacent return folds", () => {
 	});
 });
 
+describe("switch case blocks", () => {
+	it("should fold scope-free case blocks in one pass", () => {
+		const source = fixture("javascript", "minify-switch-case-blocks");
+		const options = { compress: {}, mangle: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain("switch");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
 describe("compact integer keys", () => {
 	it("should compact canonical integer string keys and separated hexadecimal literals", () => {
 		const source = fixture("javascript", "minify-compact-integer-keys");

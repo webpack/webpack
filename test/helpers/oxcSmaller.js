@@ -22,7 +22,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:b7f227f5",
 			"oxc minifier: peephole/inline.rs:inline_constant_iife_arguments:dfbac248",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:c33cbaec",
-			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:8ad4ca33",
 			"oxc minifier: peephole/oxc.rs:integration:438e194f",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:b7551dcf",
 			"oxc minifier: peephole/statement_fusion.rs:fuse_into_label:0b9d916c",
