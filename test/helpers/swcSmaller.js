@@ -86,7 +86,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/alias-outside.6e8773c7/input.js",
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/index.5a544c41/input.js",
 			"swc minifier: fixture/projects/yui/12/input.js",
-			"swc minifier: fixture/projects/yui/9/input.js",
 			"swc minifier: fixture/terser/issue-2535-2/2/input.js",
 			"swc minifier: fixture/terser/issue-2535-2/4/input.js",
 			"swc minifier: full/helpers/1/input.js",
@@ -288,18 +287,8 @@ const SWC_SMALLER_BY_REASON = [
 		"swc restructures conditionals: an `if` as `&&` or `?:`, a shared tail or call factored out, `continue` and `break` folded into the condition",
 		[
 			"swc minifier: fixture/projects/angular/5/input.js",
-			"swc minifier: fixture/projects/backbone/17/input.js",
-			"swc minifier: fixture/projects/backbone/20/input.js",
-			"swc minifier: fixture/projects/jquery/.17/input.js",
-			"swc minifier: fixture/projects/jquery/10/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js",
-			"swc minifier: fixture/projects/jquery/15/input.js",
-			"swc minifier: fixture/projects/mootools/8/input.js",
-			"swc minifier: fixture/projects/underscore/8/input.js",
-			"swc minifier: fixture/projects/yui/13/input.js",
-			"swc minifier: fixture/projects/yui/14/input.js",
-			"terser compress: issue-640/conditional",
-			"swc minifier: fixture/projects/jquery/2/input.js"
+			"terser compress: issue-640/conditional"
 		]
 	],
 	[
@@ -392,10 +381,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what swc's `fixture/reduced` tests cover",
-		[
-			"swc minifier: fixture/reduced/1/input.js",
-			"swc minifier: fixture/reduced/2/input.js"
-		]
+		["swc minifier: fixture/reduced/1/input.js"]
 	],
 	[
 		"where a declaration goes: a `let`, `var` or function declaration placed earlier or later, or its first value assigned apart",

@@ -111,7 +111,7 @@ var fixed={};async function setFixed(test){await test?fixed.value=0:fixed.value=
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false,"module":true}: code
 
 ```
-var fixed={};await async function(){fixed.value=await!1?0:1}(),console.log(fixed.value);let pending=async function(){await!1?later.value=0:later.value=1}();var later={};await pending,console.log(later.value);
+var fixed={};await async function(){fixed.value=+!await!1}(),console.log(fixed.value);let pending=async function(){await!1?later.value=0:later.value=1}();var later={};await pending,console.log(later.value);
 ```
 
 ## prints {"mode":"copy"}: code

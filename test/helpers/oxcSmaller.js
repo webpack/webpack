@@ -112,8 +112,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/projects/underscore/18/input.js",
-			"swc minifier: fixture/projects/yui/12/input.js",
-			"swc minifier: fixture/projects/yui/13/input.js",
 			"swc minifier: full/size/54531ba076299b43c00a0d234240369f93371a41/input.js",
 			"swc minifier: pass-1/5/input.js",
 			"terser compress: asm/asm_mixed",
@@ -399,10 +397,6 @@ const OXC_SMALLER_BY_REASON = [
 		["terser compress: harmony/class_extends"]
 	],
 	[
-		"oxc goes further than webpack on what swc's `fixture/next` tests cover",
-		["swc minifier: fixture/next/react-chartjs/input.js"]
-	],
-	[
 		"oxc goes further than webpack on what terser's `destructuring` tests cover",
 		[
 			"terser compress: destructuring/destructuring_remove_unused_2",
@@ -425,10 +419,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"boolean and conditional forms: `!a&&b` vs `a?!1:b`, `!!a` vs `a&&!0`, `x||void 0` vs `if(x)`, an `if` with or without braces, a test's branches swapped",
-		[
-			"swc minifier: fixture/projects/jquery/2/input.js",
-			"terser compress: collapse_vars/issue_2878"
-		]
+		["terser compress: collapse_vars/issue_2878"]
 	],
 	[
 		"constant folding: webpack writes a computed value (a string, `NaN`, an element) where the rival keeps the expression that makes it",
@@ -474,17 +465,11 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
 		[
 			"swc minifier: fixture/issues/7847/input.js",
-			"swc minifier: fixture/issues/d3-color/1/input.js",
 			"swc minifier: fixture/issues/do-while-false-terminal-jump/rejected/input.js",
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
-			"swc minifier: fixture/projects/backbone/20/input.js",
-			"swc minifier: fixture/projects/jquery/.17/input.js",
-			"swc minifier: fixture/projects/jquery/10/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js",
-			"swc minifier: fixture/projects/jquery/15/input.js",
 			"swc minifier: fixture/projects/react/16/input.js",
-			"swc minifier: fixture/projects/underscore/8/input.js",
-			"swc minifier: fixture/projects/yui/14/input.js"
+			"swc minifier: fixture/projects/underscore/8/input.js"
 		]
 	],
 	[
@@ -544,10 +529,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what terser's `pure_globals` tests cover",
 		["terser compress: pure_globals/globals_whose_access_is_pure"]
-	],
-	[
-		"oxc goes further than webpack on what swc's `fixture/reduced` tests cover",
-		["swc minifier: fixture/reduced/2/input.js"]
 	],
 	[
 		"webpack reads `o.p` off `var o={p:1}` as `1` where oxc keeps the object: raw shrinks, yet deflate matches the three functions alike, each keeping its object, better than one left without it",
@@ -703,8 +684,7 @@ const OXC_SMALLER_BY_REASON = [
 		"webpack puts string constants before typeof comparisons; oxc's typeof-first spelling compresses better",
 		[
 			"oxc minifier: peephole/inline_single_use_variable.rs:integration:f6a7c302",
-			"oxc minifier: peephole/minimize_statements.rs:test_for_break_preserves_block_function_scope_in_module:b6a43d73",
-			"swc minifier: fixture/next/66237/input.js"
+			"oxc minifier: peephole/minimize_statements.rs:test_for_break_preserves_block_function_scope_in_module:b6a43d73"
 		]
 	]
 ];
