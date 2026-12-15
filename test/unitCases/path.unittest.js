@@ -357,10 +357,31 @@ describe("path", () => {
 		).toBe("\\\\server\\share\\a b");
 	});
 
-	// cspell:ignore aagokeh dqo историк
+	// cspell:ignore aagokeh dqo историк bcher bücher
+	/**
+	 * Tells whether the running URL parser accepts a host, as `url.domainToUnicode()` asks it to.
+	 * @param {string} hostname host
+	 * @returns {boolean} true when the hostname setter takes it
+	 */
+	const parserAcceptsHost = (hostname) => {
+		const parsed = new URL("ws://a");
+		parsed.hostname = hostname;
+		return parsed.hostname !== "a";
+	};
+
 	it.each([
 		["xn--h1aagokeh", "\\\\историк\\a"],
 		["a.xn--ls8h", "\\\\a.💩\\a"],
+		// an ASCII part before the last `-`
+		["xn--bcher-kva", "\\\\bücher\\a"],
+		// mapped to lowercase before decoding
+		["XN--BCHER-KVA", "\\\\bücher\\a"],
+		["Bücher", "\\\\bücher\\a"],
+		["ＡＢＣ", "\\\\abc\\a"],
+		// read as an IPv4 address
+		["0", "\\\\0.0.0.0\\a"],
+		// a code point no host may hold
+		["a@b", "\\\\\\a"],
 		// non-canonical punycode, which Node.js still decodes
 		["xn---dqo34k", "\\\\䫔䖱\\a"],
 		// decodes to U+0080, which UTS #46 refuses
@@ -368,7 +389,11 @@ describe("path", () => {
 		// decodes to the mapped `É`
 		["xn--dca", "\\\\xn--dca\\a"],
 		// decodes past U+10FFFF
-		["xn--g4953g", "\\\\xn--g4953g\\a"]
+		["xn--g4953g", "\\\\xn--g4953g\\a"],
+		// ends inside a number
+		["xn--9", "\\\\xn--9\\a"],
+		// holds a character that isn't a punycode digit
+		["xn--a-!", "\\\\xn--a-!\\a"]
 	])(
 		"should decode the UNC host %s as Node.js 24 does",
 		(hostname, expected) => {
@@ -381,7 +406,10 @@ describe("path", () => {
 					pathname: "/a"
 				})
 			);
-			expect(ours.fileURLToPath(fileUrl, { windows: true })).toBe(expected);
+			// like Node.js, a host the running URL parser refuses becomes empty
+			expect(ours.fileURLToPath(fileUrl, { windows: true })).toBe(
+				parserAcceptsHost(hostname) ? expected : "\\\\\\a"
+			);
 		}
 	);
 

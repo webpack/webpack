@@ -426,6 +426,37 @@ describe("path against the running Node.js", () => {
 			expect(differences).toEqual([]);
 		});
 
+		// cspell:ignore bcher
+		it("should map the host of a URL-like object as Node.js does", () => {
+			const random = createRandom(9);
+			const pieces = ["xn--", "XN--", "a", "B", "0", "9", "-", "_", ".", "ü"];
+			pieces.push("Ü", "ß", "É", "ﬁ", "Ａ", "İ", "bcher-kva", "BCHER-KVA");
+			pieces.push("ls8h", "dca", ":", "@", "%41", "/", "?", "#", " ", "[");
+			/** @type {string[]} */
+			const differences = [];
+			for (let i = 0; i < RUNS; i++) {
+				let hostname = "";
+				for (let length = 1 + Math.floor(random() * 6); length > 0; length--) {
+					hostname += pieces[Math.floor(random() * pieces.length)];
+				}
+				const fileUrl = /** @type {URL} */ (
+					/** @type {unknown} */ ({
+						href: `file://${hostname}/a`,
+						protocol: "file:",
+						hostname,
+						pathname: "/a"
+					})
+				);
+				if (
+					outcome(() => ours.fileURLToPath(fileUrl, { windows: true })) !==
+					outcome(() => url.fileURLToPath(fileUrl, { windows: true }))
+				) {
+					differences.push(JSON.stringify(hostname));
+				}
+			}
+			expect(differences).toEqual([]);
+		});
+
 		it("should refuse what isn't a string or URL as Node.js does", () => {
 			class Custom {}
 			const values = [
