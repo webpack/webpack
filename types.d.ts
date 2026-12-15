@@ -34976,9 +34976,19 @@ declare abstract class RuntimeTemplate {
 	basicFunction(args: string, body: string | string[]): string;
 
 	/**
-	 * Returns result expression.
+	 * Generates a runtime public path expression, wrapping in dynamicPublicPath when enabled.
 	 */
-	concatenation(...args: (string | { expr: string })[]): string;
+	generatePublicPath(__0: {
+		/**
+		 * filename or expression
+		 */
+		filename: string | { expr: string };
+		/**
+		 * runtime requirements set
+		 */
+		runtimeRequirements: Set<string>;
+	}): string;
+	concatenation(...args: any[]): string;
 
 	/**
 	 * Expression function.
@@ -43145,6 +43155,7 @@ declare namespace exports {
 		export let deferredModuleNamespaceCache: "__webpack_require__.zC";
 		export let definePropertyGetters: "__webpack_require__.d";
 		export let definePropertyGettersFromArray: "__webpack_require__.d (array)";
+		export let dynamicPublicPath: "__webpack_require__.dp";
 		export let ensureChunk: "__webpack_require__.e";
 		export let ensureChunkHandlers: "__webpack_require__.f";
 		export let ensureChunkIncludeEntries: "__webpack_require__.f (include entries)";
@@ -43978,6 +43989,7 @@ declare namespace exports {
 			export let deferredModuleNamespaceCache: "__webpack_require__.zC";
 			export let definePropertyGetters: "__webpack_require__.d";
 			export let definePropertyGettersFromArray: "__webpack_require__.d (array)";
+			export let dynamicPublicPath: "__webpack_require__.dp";
 			export let ensureChunk: "__webpack_require__.e";
 			export let ensureChunkHandlers: "__webpack_require__.f";
 			export let ensureChunkIncludeEntries: "__webpack_require__.f (include entries)";
