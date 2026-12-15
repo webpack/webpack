@@ -1,0 +1,4 @@
+[
+  { "mode": "minify", "module": false, "mangle": false, "behavior": true },
+  { "mode": "minify", "module": false, "mangle": true, "behavior": true }
+]

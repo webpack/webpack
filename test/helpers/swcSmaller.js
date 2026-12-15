@@ -76,7 +76,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: full/helpers/1/input.js",
 			"terser compress: functions/issue_2476",
 			"terser compress: object/concise_methods",
-			"terser compress: pure_getters/set_immutable_5",
 			"terser compress: switch/if_else8"
 		]
 	],
@@ -427,6 +426,10 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"webpack rewrites the singleton object method as a property arrow; swc keeps method syntax",
 		["swc minifier: fixture/issues/12213/shadowed-object/input.js"]
+	],
+	[
+		"swc inlines a single-use parameterized predicate into a for-of guard; webpack keeps the helper to avoid gzip regressions from moving predicates into loops",
+		["swc minifier: fixture/reduced/2/input.js"]
 	]
 ];
 

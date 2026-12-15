@@ -108,7 +108,7 @@ if(a){let x=h();f(x,x)}if(a){const y=h();f(y,y)}if(a){var z=1}if(a){class C{}f(C
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-if(a){let i=h();f(i,i)}if(a){let n=h();f(n,n)}if(a)var z=1;if(a){class s{}f(s)}if(a){function g(){}}a,a&&(b(),c());
+if(a){let i=h();f(i,i)}if(a){let n=h();f(n,n)}if(a)var z=1;if(a){class s{}f(s)}if(a){function g(){}}a;if(a)b(),c();
 ```
 
 ## prints {"mode":"copy"}: code

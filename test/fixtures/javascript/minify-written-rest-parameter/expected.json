@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(()=>{console.log(\"arrow\")})();try{console.log(typeof new class{",
+		"contains": "try{let e=new class{constructor(e)",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known bug: a second pass removes the zero-argument arrow call left after unused rest-parameter removal."
 	}
 ]

@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(e&&r)a(\"first\"),a(\"second\")}function n(e,r,n){if(!e||!r||!n)r",
+		"contains": "if(!e||!r||!n)return;a(",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known bug: a second pass converts the remaining early-return guard into a short-circuit expression."
 	}
 ]

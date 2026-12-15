@@ -193,13 +193,13 @@ function unset(list){var found;for(var key in list){var found;return key+list[ke
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function unset(list){for(var key in list)return key+list[key];return"none"}console.log(unset({a:1}),unset({}));function looped(list){var found;for(var found in list);return found&&found.length}console.log(looped({ab:1}),looped({}));function set(value){var found=value;return found&&found.length}console.log(set("abc"),set(""));function written(value){var found,found;value&&(found=value);return found?found.length:-1}console.log(written("ab"),written(0));
+function unset(list){for(var key in list)return key+list[key];return"none"}console.log(unset({a:1}),unset({}));function looped(list){var found;for(var found in list);return found&&found.length}console.log(looped({ab:1}),looped({}));function set(value){var found=value;return found&&found.length}console.log(set("abc"),set(""));function written(value){var found,found;if(value)found=value;return found?found.length:-1}console.log(written("ab"),written(0));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function unset(list){for(var key in list)return key+list[key];return"none"}console.log(unset({a:1}),unset({}));function looped(list){var found;for(var found in list);return found&&found.length}console.log(looped({ab:1}),looped({}));function set(value){var found=value;return found&&found.length}console.log(set("abc"),set(""));function written(value){var found,found;value&&(found=value);return found?found.length:-1}console.log(written("ab"),written(0));
+function unset(list){for(var key in list)return key+list[key];return"none"}console.log(unset({a:1}),unset({}));function looped(list){var found;for(var found in list);return found&&found.length}console.log(looped({ab:1}),looped({}));function set(value){var found=value;return found&&found.length}console.log(set("abc"),set(""));function written(value){var found,found;if(value)found=value;return found?found.length:-1}console.log(written("ab"),written(0));
 ```
 
 ## prints {"mode":"copy"}: code

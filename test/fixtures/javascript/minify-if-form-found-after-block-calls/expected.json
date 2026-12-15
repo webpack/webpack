@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(renderingShadows)projectPlanes();else uniform.value!==globalS",
+		"contains": "if(renderingShadows)projectPlanes();else if(uniform.value",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known bug: a second pass recognizes the conditional-expression form after the reset function's body has been folded."
 	}
 ]

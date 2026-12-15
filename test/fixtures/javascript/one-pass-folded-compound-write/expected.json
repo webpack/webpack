@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n(n){return n+1}function r(n){var r;return n&&(r=2),r+=\"x\"}conso",
+		"contains": "n(n){return n+1}function r(n){var r;if(n)r=2;",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known bug: a second pass removes the surviving plus helper and further folds the constant-initialized compound-write calls."
 	}
 ]

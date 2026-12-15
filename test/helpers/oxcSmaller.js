@@ -277,10 +277,6 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc goes further than webpack on what terser's `transform` tests cover",
-		["terser compress: transform/while_if_break"]
-	],
-	[
 		"oxc drops a `var` written in a `with` body, where the write may set a property of the `with` object instead",
 		[
 			"terser compress: issue-1105/check_drop_unused_in_peer_function",
@@ -322,8 +318,7 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/do-while-false-terminal-jump/rejected/input.js",
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
-			"swc minifier: fixture/projects/jquery/12/input.js",
-			"swc minifier: fixture/projects/underscore/8/input.js"
+			"swc minifier: fixture/projects/jquery/12/input.js"
 		]
 	],
 	[
@@ -401,6 +396,10 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"webpack puts string constants before typeof comparisons; oxc's typeof-first spelling compresses better",
 		[]
+	],
+	[
+		"oxc joins nested guarded assignments and the following return into one returned sequence; webpack retains the nested if statements.",
+		["swc minifier: fixture/projects/yui/12/input.js"]
 	]
 ];
 

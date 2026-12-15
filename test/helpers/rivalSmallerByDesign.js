@@ -827,29 +827,17 @@ const BY_DESIGN = [
 		"Only the short names differ. At equal raw size, the rival saves 1 gzip byte.",
 		[
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:ea77cd81",
-			"oxc minifier: peephole/minimize_exit_points.rs:test_dont_test_block_scoped_variables_in_loops:4e4b6818",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:9457a854",
 			"oxc minifier: peephole/minimize_statements.rs:test_for_in_block_scoped_no_inline:b1a58ea3",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_property_write_side_effects:ef99659c",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:265af62b",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:27442282",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_rewrite_arguments_copy_loop:8e3f76ac",
-			"swc exec: terser_collapse_vars_may_throw_2",
-			"swc exec: terser_hoist_props_issue_3046",
 			"swc exec: terser_issue_t292_no_flatten_with_arg_colliding_with_arg_value_inner_scope",
-			"swc minifier: fixture/issues/10281/input.js",
 			"swc minifier: fixture/issues/12311/input.js",
 			"swc minifier: fixture/projects/react/16/input.js",
-			"swc minifier: pass-1/4/input.js",
 			"swc minifier: pass-1/5/input.js",
-			"terser compress: block-scope/switch_block_scope_mangler",
-			"terser compress: collapse_vars/may_throw_2",
 			"terser compress: drop-unused/class_used_within_itself_7_var_expname",
 			"terser compress: harmony/format_methods",
-			"terser compress: hoist_props/issue_3046",
 			"terser compress: inline/dont_inline_funcs_into_default_param_2",
-			"terser compress: issue-t292/no_flatten_with_arg_colliding_with_arg_value_inner_scope",
-			"terser compress: reduce_vars/issue_581"
+			"terser compress: issue-t292/no_flatten_with_arg_colliding_with_arg_value_inner_scope"
 		]
 	],
 	[
@@ -858,26 +846,12 @@ const BY_DESIGN = [
 		[
 			"swc exec: issue_10095",
 			"swc minifier: fixture/issues/2044/full/input.js",
-			"swc minifier: fixture/issues/4386/1/input.js",
-			"swc minifier: fixture/issues/4386/2/input.js",
 			"swc minifier: fixture/issues/object-accessor-function-boundary/input.js",
 			"swc minifier: fixture/projects/underscore/7/input.js",
 			"terser compress: class-properties/private_properties_can_be_mangled",
 			"terser compress: collapse_vars/issue_2313_1",
-			"terser compress: conditionals/cond_9",
 			"terser compress: issue_1014/ternary_and_private_methods",
 			"terser compress: sequences/issue_2313"
-		]
-	],
-	[
-		"OXC_SMALLER",
-		"Repeating the value of the retained script constant costs 4 raw bytes but saves 1 gzip byte.",
-		[
-			"oxc minifier: peephole/dead_code_elimination.rs:preserve_legal_comment_when_dce_removes_anchor:52e8d3b7",
-			"oxc minifier: peephole/dead_code_elimination.rs:preserve_legal_comment_when_dce_removes_anchor:5d511617",
-			"oxc minifier: peephole/dead_code_elimination.rs:preserve_legal_comment_when_dce_removes_anchor:7c9fc3bb",
-			"oxc minifier: peephole/dead_code_elimination.rs:preserve_legal_comment_when_dce_removes_anchor:8f38137a",
-			"oxc minifier: peephole/inline.rs:small_value:36d4255e"
 		]
 	],
 	[
@@ -886,27 +860,7 @@ const BY_DESIGN = [
 		[
 			"swc minifier: fixture/issues/10412/input.js",
 			"swc minifier: fixture/issues/12669/class-methods/input.js",
-			"terser compress: reduce_vars/reduce_funcs_in_array_1",
-			"terser compress: reduce_vars/reduce_funcs_in_array_2",
-			"terser compress: reduce_vars/reduce_funcs_in_object_literal_2"
-		]
-	],
-	[
-		"OXC_SMALLER",
-		"Repeating the module specifier in import() costs 7 raw bytes but saves 1 gzip byte.",
-		[
-			"oxc minifier: peephole/dead_code_elimination.rs:preserve_annotation_comments_when_inlining_single_use_variable:5419038f",
-			"oxc minifier: peephole/dead_code_elimination.rs:preserve_annotation_comments_when_inlining_single_use_variable:8026e914",
-			"oxc minifier: peephole/dead_code_elimination.rs:preserve_annotation_comments_when_inlining_single_use_variable:b3f37918"
-		]
-	],
-	[
-		"OXC_SMALLER",
-		"Repeating the value of the retained script constant costs 2 raw bytes but saves 1 gzip byte.",
-		[
-			"oxc minifier: peephole/dead_code_elimination.rs:preserve_at_license_legal_comment_when_dce_removes_anchor:1d03f03f",
-			"oxc minifier: peephole/dead_code_elimination.rs:preserve_at_license_legal_comment_when_dce_removes_anchor:f77d3c74",
-			"oxc minifier: peephole/inline.rs:small_value:ff51252e"
+			"terser compress: reduce_vars/reduce_funcs_in_array_1"
 		]
 	],
 	[
@@ -993,16 +947,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Keeping the longer method bodies costs 16 raw bytes but saves 1 gzip byte.",
-		["terser compress: object/concise_methods_with_various_property_names"]
-	],
-	[
-		"OXC_SMALLER",
-		"Keeping the shift assignments separate costs 6 raw bytes but saves 1 gzip byte.",
-		["swc minifier: fixture/next/feeback-plotly/1/input.js"]
-	],
-	[
-		"OXC_SMALLER",
 		"Negating the function call instead of wrapping the function in parentheses saves 1 raw byte but costs 2 gzip bytes here.",
 		["swc minifier: fixture/issues/arguments-canonical-index/input.js"]
 	],
@@ -1028,31 +972,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Replacing methods with arrows saves 5 raw bytes but costs 3 gzip bytes here.",
-		["terser compress: object/getter_setter"]
-	],
-	[
-		"OXC_SMALLER",
-		"Replacing methods with arrows saves 5 raw bytes but costs 4 gzip bytes here.",
-		["terser compress: mangleprops-mangleprop-annotation/mangleprop_annotation"]
-	],
-	[
-		"OXC_SMALLER",
-		"Replacing methods with arrows saves 6 raw bytes but costs 1 gzip byte here.",
-		["terser compress: arrow/issue_3092b"]
-	],
-	[
-		"OXC_SMALLER",
-		"Replacing methods with arrows saves 6 raw bytes but costs 4 gzip bytes here.",
-		["swc minifier: fixture/issues/9186/1/input.js"]
-	],
-	[
-		"OXC_SMALLER",
-		"Replacing methods with arrows saves 7 raw bytes but costs 3 gzip bytes here.",
-		["terser compress: arrow/async_object_literal"]
-	],
-	[
-		"OXC_SMALLER",
 		"Reversing the typeof comparison saves 1 gzip byte at equal raw size.",
 		[
 			"oxc minifier: peephole/minimize_statements.rs:test_for_break_preserves_block_function_scope_in_module:b6a43d73"
@@ -1062,11 +981,6 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"Separate assignments and different local names cost one raw byte but save one gzip byte.",
 		["swc minifier: fixture/issues/6864/input.js"]
-	],
-	[
-		"OXC_SMALLER",
-		"Swapping the branches and changing the parameter names saves 1 gzip byte at equal raw size.",
-		["terser compress: conditionals/issue_2560"]
 	],
 	[
 		"OXC_SMALLER",
@@ -1171,11 +1085,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"Replacing methods with arrows saves 5 raw bytes but costs 2 gzip bytes here.",
 		["swc minifier: fixture/issues/12213/shadowed-object/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"Replacing methods with arrows saves 6 raw bytes but costs 2 gzip bytes here.",
-		["terser compress: harmony/export_default_object_expression"]
 	],
 	[
 		"SWC_SMALLER",

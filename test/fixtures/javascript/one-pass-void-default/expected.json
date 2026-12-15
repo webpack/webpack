@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";function o(o){return o}console.log(o(1),1),console.log(function",
+		"contains": ";var o=5;console.log(o);function n(o){return o}",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known bug: a second pass substitutes the constant binding and inlines the identity function left after default-parameter folding."
 	}
 ]

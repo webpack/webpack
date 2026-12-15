@@ -95,7 +95,7 @@ function queue(data,values){if(values){if(data)if(Array.isArray(data))values=dat
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-function queue(data,values){if(values)return data&&(Array.isArray(data)?values=data:values.push(data)),values}console.log(queue(7,[1]),queue([2],[1]),queue(0,[1]),queue(7,null)),console.log(queue(8,[3]));
+function queue(data,values){if(values){if(data)Array.isArray(data)?values=data:values.push(data);return values}}console.log(queue(7,[1]),queue([2],[1]),queue(0,[1]),queue(7,null)),console.log(queue(8,[3]));
 ```
 
 ## prints {"mode":"copy"}: code

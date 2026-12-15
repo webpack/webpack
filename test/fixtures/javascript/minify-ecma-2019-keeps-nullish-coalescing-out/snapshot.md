@@ -87,7 +87,7 @@ function fallback(value,otherwise){return value!=null?value:otherwise}function a
 ## prints {"mode":"minify","compress":{},"ecma":2019,"mangle":false}: code
 
 ```
-function fallback(value,otherwise){return value!=null?value:otherwise}function assign(value,otherwise){return value==null&&(value=otherwise),value}[null,0,``].forEach(function(value){console.log(fallback(value,1),assign(value,2))});
+function fallback(value,otherwise){return value!=null?value:otherwise}function assign(value,otherwise){if(value==null)value=otherwise;return value}[null,0,``].forEach(function(value){console.log(fallback(value,1),assign(value,2))});
 ```
 
 ## prints {"mode":"minify","compress":{},"ecma":2020,"mangle":false}: code

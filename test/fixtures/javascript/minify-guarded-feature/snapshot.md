@@ -180,7 +180,7 @@ function lookup(entry,table){var result,key,callback;if(!entry){}else{result=ent
 ## prints {"mode":"minify","compress":{"passes":2},"module":true,"mangle":false}: code
 
 ```
-function lookup(entry,table){var result,key,callback;return entry&&(result=entry.cached)===void 0&&(key=entry.key,key&&(result=table[key]),(callback=entry.callback)&&(!key||result)&&(result=callback(result)),entry.cached=result),result}let table={get value(){return console.log("get"),42}};for(let key of[null,"absent","value"]){let entry={key:key,callback:item=>item||"fallback"};console.log(lookup(entry,table),lookup(entry,table))}console.log(lookup(null,table));
+function lookup(entry,table){var result,key,callback;if(entry)if((result=entry.cached)===void 0){key=entry.key,key&&(result=table[key]);if((callback=entry.callback)&&(!key||result))result=callback(result);entry.cached=result}return result}let table={get value(){return console.log("get"),42}};for(let key of[null,"absent","value"]){let entry={key:key,callback:item=>item||"fallback"};console.log(lookup(entry,table),lookup(entry,table))}console.log(lookup(null,table));
 ```
 
 ## prints {"mode":"copy"}: code

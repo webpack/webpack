@@ -86,7 +86,7 @@ function visit(a,b){if(a){console.log("before");if(b)switch(console.log("inside"
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-function visit(a,b){a&&(console.log("before"),b&&console.log("inside"),console.log("after"))}visit(!1,!0),visit(!0,!1),visit(!0,!0);
+function visit(a,b){if(a)console.log("before"),b&&console.log("inside"),console.log("after")}visit(!1,!0),visit(!0,!1),visit(!0,!0);
 ```
 
 ## prints {"mode":"copy"}: code

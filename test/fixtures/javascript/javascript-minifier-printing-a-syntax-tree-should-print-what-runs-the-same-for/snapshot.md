@@ -71,13 +71,13 @@ console.log(b);
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":false,"toplevel":true}: code
 
 ```
-var a="FAIL";try{throw 1}catch(c){try{throw 0}catch(t){c&&(a="PASS")}}console.log(a);
+var a="FAIL";try{throw 1}catch(c){try{throw 0}catch(t){if(c)a="PASS"}}console.log(a);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"keep_fnames":true},"module":false,"toplevel":true}: code
 
 ```
-var a="FAIL";try{throw 1}catch(c){try{throw 0}catch(t){c&&(a="PASS")}}console.log(a);
+var a="FAIL";try{throw 1}catch(c){try{throw 0}catch(t){if(c)a="PASS"}}console.log(a);
 ```
 
 ## prints {"mode":"copy"}: code

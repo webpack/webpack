@@ -6753,6 +6753,21 @@ describe("dead nested catch var hoists", () => {
 });
 
 describe("effectful undefined initializers", () => {
+	it("should keep an effectful undefined binding before another initializer", () => {
+		const source = fixture(
+			"javascript",
+			"minify-effectful-undefined-declaration-group"
+		);
+		const options = { compress: {}, mangle: false, module: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("voided=void object.first");
+		expect(code).not.toContain("only=void");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
 	it("should keep initializer effects while publishing the undefined result", () => {
 		const source = fixture("javascript", "minify-effectful-undefined-values");
 		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
@@ -6794,6 +6809,35 @@ describe("effectful undefined initializers", () => {
 });
 
 describe("negated test source maps", () => {
+	it("should distribute a negation through nested comparison chains", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = fixture("javascript", "minify-negated-comparison-chain");
+		const options = { compress: {}, mangle: false, module: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("if(a!=b&&c!=d||e!=f)");
+		expect(runProgram(code)).toBe(runProgram(source));
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(source, {
+				...options,
+				mode: "minify",
+				source: "input.js",
+				content: source
+			})
+		);
+		expect(mapped.code).toBe(code);
+		const segments = decodeLine(mapped.map.mappings);
+		for (const [printed, original] of [
+			["a!=b", "a == b"],
+			["c!=d", "c == d"],
+			["e!=f", "e == f"]
+		]) {
+			const lines = source.slice(0, source.indexOf(original)).split("\n");
+			expect(segments.get(code.indexOf(printed))).toEqual([
+				lines.length - 1,
+				lines[lines.length - 1].length
+			]);
+		}
+	});
 	/** @type {[string, string, string, number, number][]} */
 	const cases = [
 		["minify-negated-test-maps", "a!==", "b!==", 10, 29],

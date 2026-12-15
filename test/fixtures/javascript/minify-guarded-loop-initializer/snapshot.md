@@ -196,7 +196,7 @@ function collect(start,end,include,round,skip){let index=0;if(include){if(round)
 ## prints {"mode":"minify","compress":{"passes":2},"module":true,"mangle":false}: code
 
 ```
-function collect(start,end,include,round,skip){let index=0;for(include&&(round?(console.log("first",start),start<1&&index++,skip(index)&&index++):start<1&&index++);index<end;++index)console.log("tick",index)}function adjust(start,end,round){let value;return start?value=start:(value=end,value=round?Math.round(value):Math.ceil(value)),value}for(let start of[0,1])for(let include of[!1,!0])for(let round of[!1,!0])collect(start,3,include,round,index=>index===1),console.log(adjust(start,1.3,round));
+function collect(start,end,include,round,skip){let index=0;if(include)round?(console.log("first",start),start<1&&index++,skip(index)&&index++):start<1&&index++;for(;index<end;++index)console.log("tick",index)}function adjust(start,end,round){let value;return start?value=start:(value=end,value=round?Math.round(value):Math.ceil(value)),value}for(let start of[0,1])for(let include of[!1,!0])for(let round of[!1,!0])collect(start,3,include,round,index=>index===1),console.log(adjust(start,1.3,round));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "return Math.random()<2&&(a=2),a}());",
+		"contains": "a),a}(),3,function(){var a=1;if(Math.random()<2)a=2",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass folds the guarded write as `&&`, and a second pass then inlines the read it left, printing a longer string in its place"
+		"why": "known bug: dead-write removal exposes the kept string constant; a second pass substitutes its longer literal for a remaining read."
 	}
 ]

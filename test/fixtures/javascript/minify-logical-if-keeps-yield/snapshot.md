@@ -87,13 +87,13 @@ function*values(length){if(length>0){yield 0}if(length>1){yield 1}if(length>2){y
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function*values(length){length>0&&(yield 0),length>1&&(yield 1),length>2&&(yield*[2,3])}console.log([...values(1)].join(),[...values(3)].join());
+function*values(length){if(length>0)yield 0;if(length>1)yield 1;if(length>2)yield*[2,3]}console.log([...values(1)].join(),[...values(3)].join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function*values(length){length>0&&(yield 0),length>1&&(yield 1),length>2&&(yield*[2,3])}console.log([...values(1)].join(),[...values(3)].join());
+function*values(length){if(length>0)yield 0;if(length>1)yield 1;if(length>2)yield*[2,3]}console.log([...values(1)].join(),[...values(3)].join());
 ```
 
 ## prints {"mode":"copy"}: code

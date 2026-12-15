@@ -122,13 +122,13 @@ function test(){var bar;if(!bar)console.log(1);console.log(2)}function param(a,b
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function test(){console.log(1),console.log(2)}function param(a,b){return[!b,typeof b,!a]}function written(c){var bar;c&&(bar=1);return!bar}function shadow(){return!1}test(),console.log(param(1),written(1),written(0),shadow());
+function test(){console.log(1),console.log(2)}function param(a,b){return[!b,typeof b,!a]}function written(c){var bar;if(c)bar=1;return!bar}function shadow(){return!1}test(),console.log(param(1),written(1),written(0),shadow());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-function written(n){var r;n&&(r=1);return!r}console.log(1),console.log(2),console.log(function(r){return[!0,typeof r,!1]}(),written(1),written(0),!1);
+function written(n){var r;if(n)r=1;return!r}console.log(1),console.log(2),console.log(function(r){return[!0,typeof r,!1]}(),written(1),written(0),!1);
 ```
 
 ## prints {"mode":"copy"}: code

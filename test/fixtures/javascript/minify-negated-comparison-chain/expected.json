@@ -1,0 +1,8 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": ["default"],
+    "why": "Name ranking uses source frequencies before compression, so a second pass changes only local names."
+  }
+]
