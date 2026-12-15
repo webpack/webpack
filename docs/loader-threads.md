@@ -126,12 +126,8 @@ While a loader job runs, the worker may send `rpc` messages:
 | `loadModule`   | `loaderContext.loadModule`   |
 | `importModule` | `loaderContext.importModule` |
 | `readResource` | `hooks.readResource`         |
-| `emitWarning`  | `loaderContext.emitWarning`  |
-| `emitError`    | `loaderContext.emitError`    |
-| `getLogger`    | `loaderContext.getLogger`    |
-| `logger`       | the logger method            |
 
-`emitWarning`, `emitError`, `getLogger` and `logger` do not wait for a result. The rest do.
+A loader's warnings, errors and log entries are not calls: they travel with the job's outcome, so an attempt that falls back to the main thread leaves none of them. A thread-side logger measures `time` and `timeEnd` itself, and drops an entry whose arguments cannot be cloned.
 
 A resolve sends back the file, context and missing dependencies it recorded, failed lookups included, and the worker adds them to its own loader context before the loader goes on. `getDependencies()`, `getContextDependencies()` and `getMissingDependencies()` return them (a failed lookup's paths are missing dependencies), and `clearDependencies()` drops them, as on the main thread.
 
@@ -160,4 +156,5 @@ A resolve sends back the file, context and missing dependencies it recorded, fai
 
 - `test/configCases/loader-threads/basic`: async loader, options, `resolve`, `loadModule`, `importModule`, logger, warning, cacheable, dependencies.
 - `test/configCases/loader-threads/fallback`: options that cannot be cloned run on the main thread.
+- `test/configCases/loader-threads/logger-fallback`: a loader that logs, then falls back to the main thread, logs once.
 - `ConfigCacheTestCases` runs the same cases against the persistent cache.
