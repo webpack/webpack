@@ -1358,6 +1358,11 @@ const cssMeaning = (css) => {
 				// An attribute selector's `[]` reads none: `[ a = b ]` is `[a=b]`.
 				spaced.push(
 					kind === NodeType.QualifiedRule ||
+						(kind === NodeType.SimpleBlock &&
+							nodePath.value() === "(" &&
+							nodePath.parent !== null &&
+							nodePath.type(nodePath.parent) === NodeType.AtRule &&
+							/^scope$/i.test(nodePath.name(nodePath.parent))) ||
 						(condition &&
 							kind === NodeType.Function &&
 							/^selector$/i.test(nodePath.name())) ||

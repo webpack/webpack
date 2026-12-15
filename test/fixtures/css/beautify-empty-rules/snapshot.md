@@ -50,7 +50,7 @@ Stylesheet[0,98]
 }
 @layer example {
 }
-.\31   {
+.\31  {
 }
 
 ```
@@ -74,7 +74,7 @@ Stylesheet[0,98]
 }
 @layer example {
 }
-.\31   {
+.\31  {
 }
 
 ```

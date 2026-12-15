@@ -19,7 +19,7 @@ error[17,17]:eof-in-comment
 ## prints {"mode":"beautify"}: code
 
 ```
-/*! bad comment */
+/*! bad comment **/
 
 ```
 

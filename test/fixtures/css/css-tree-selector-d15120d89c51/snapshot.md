@@ -17,7 +17,7 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-\7f   {
+\7f  {
   color: red;
 }
 

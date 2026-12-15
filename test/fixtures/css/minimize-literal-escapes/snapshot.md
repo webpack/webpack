@@ -56,7 +56,7 @@ Stylesheet[27,334]
 .bmp:before {
   content: "\e900";
 }
-.\1F600   {
+.\1F600  {
   color: red;
 }
 

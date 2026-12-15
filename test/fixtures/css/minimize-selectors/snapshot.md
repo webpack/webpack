@@ -1421,7 +1421,7 @@ Stylesheet[397,10679]
   color: red;
 }
 /*! webpack: ...and when it is the identifier's own end */
-.\31   {
+.\31  {
   color: red;
 }
 /*! webpack: ...and when a real space follows it (a descendant combinator) */

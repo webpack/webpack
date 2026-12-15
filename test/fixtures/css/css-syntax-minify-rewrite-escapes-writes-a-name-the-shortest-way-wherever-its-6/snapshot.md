@@ -18,7 +18,7 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-.\31\61   {
+.\31\61  {
   top: 0;
 }
 

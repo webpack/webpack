@@ -20,3 +20,6 @@
 :export { Token: ImportedName; }
 .scope:local(div\ )/* keep */ { color: RED; }
 .after { width: localSize; }
+@scope ([class=card]) to (.card .after) {
+  .card { color: ImportedName; }
+}

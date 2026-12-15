@@ -230,6 +230,55 @@ const moduleBindings = (reference, ast) => {
 };
 
 /**
+ * Normalize legacy filter function names accepted by the independent grammar.
+ * @param {Reference} reference the independent grammar implementation
+ * @param {string} source the raw filter value
+ * @returns {string} the value with its function names normalized
+ */
+const legacyFilterNames = (reference, source) => {
+	const { tokenTypes } = reference;
+	let text = "";
+	let cursor = 0;
+	let start = -1;
+	let headEnd = -1;
+	let depth = 0;
+	let boundary = true;
+	reference.tokenize(source, (type, from, to) => {
+		if (type === tokenTypes.Comment) return;
+		if (type === tokenTypes.WhiteSpace && depth === 0) {
+			boundary = true;
+			return;
+		}
+		if (type === tokenTypes.Function || type === tokenTypes.LeftParenthesis) {
+			if (depth === 0) {
+				start = boundary && type === tokenTypes.Function ? from : -1;
+				headEnd = to - 1;
+			}
+			depth++;
+		} else if (type === tokenTypes.RightParenthesis) {
+			depth--;
+			if (
+				depth === 0 &&
+				start !== -1 &&
+				!reference.ident
+					.decode(source.slice(start, headEnd))
+					.startsWith("--") &&
+				reference.lexer.matchType(
+					"-ms-filter-function-legacy",
+					source.slice(start, to)
+				).matched !== null
+			) {
+				text +=
+					source.slice(cursor, start) + lower(source.slice(start, headEnd));
+				cursor = headEnd;
+			}
+		}
+		if (depth === 0) boundary = false;
+	});
+	return text + source.slice(cursor);
+};
+
+/**
  * Independently compare case changes through grammar matches. Author-defined
  * identifiers, opaque streams and unsupported grammars retain their spellings.
  * @param {Reference} reference the independent grammar implementation
@@ -281,8 +330,14 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 			const ruleIndex = stack.map((parent) => parent.type).lastIndexOf("Rule");
 			const atIndex = stack.map((parent) => parent.type).lastIndexOf("Atrule");
 			const atRule = atIndex === -1 ? undefined : stack[atIndex];
+			const atGrammar =
+				atRule !== undefined && atRule.type === "Atrule"
+					? reference.lexer.getAtrule(atRule.name)
+					: null;
 			const descriptor =
 				atIndex > ruleIndex &&
+				atGrammar !== null &&
+				atGrammar.descriptors !== null &&
 				stack.slice(atIndex + 1).some((parent) => parent.type === "Block");
 			if (
 				node.type === "TypeSelector" &&
@@ -312,6 +367,13 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 							keywords.add(part);
 					}
 				}
+				if (
+					node.value.type === "Raw" &&
+					reference.lexer.matchProperty(node.property, node.value.value)
+						.matched !== null
+				) {
+					node.value.value = legacyFilterNames(reference, node.value.value);
+				}
 				let match =
 					descriptor && atRule !== undefined && atRule.type === "Atrule"
 						? reference.lexer.matchAtruleDescriptor(
@@ -330,6 +392,8 @@ const canonicalMeaning = (reference, source, context = "stylesheet") => {
 						if (
 							value.type === "Identifier" &&
 							(match.isKeyword(value) ||
+								(match.isType(value, "-ms-filter-function-legacy") &&
+									!reference.ident.decode(value.name).startsWith("--")) ||
 								(!reference.ident.decode(value.name).startsWith("--") &&
 									match.isType(value, "single-transition-property")))
 						)

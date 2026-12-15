@@ -1,13 +1,13 @@
 ## tokenizes: tokens
 
 ```
-at-keyword[0,6|1,6] whitespace[6,7] ident[7,16] colon[16,17] whitespace[17,18] dimension[18,22|18,20|20,22]integer semicolon[22,23] whitespace[23,24] at-keyword[24,30|25,30] whitespace[30,31] ident[31,43] comma[43,44] whitespace[44,45] ident[45,56] whitespace[56,57] ident[57,59] whitespace[59,60] ident[60,73] whitespace[73,74] ident[74,78] whitespace[78,79] string[79,93|80,92] semicolon[93,94] whitespace[94,95] at-keyword[95,101|96,101] whitespace[101,102] left-parenthesis[102,103] ident[103,112] colon[112,113] whitespace[113,114] ident[114,124] right-parenthesis[124,125] whitespace[125,126] ident[126,130] whitespace[130,131] string[131,145|132,144] semicolon[145,146] whitespace[146,147] colon[147,148] function[148,155|148,154] string[155,169|156,168] right-parenthesis[169,170] whitespace[170,171] left-curly-bracket[171,172] whitespace[172,173] ident[173,185] colon[185,186] whitespace[186,187] ident[187,198] semicolon[198,199] whitespace[199,200] ident[200,203] colon[203,204] whitespace[204,205] ident[205,214] semicolon[214,215] whitespace[215,216] right-curly-bracket[216,217] whitespace[217,218] delim[218,219] ident[219,223] whitespace[223,224] left-curly-bracket[224,225] whitespace[225,228] ident[228,233] colon[233,234] whitespace[234,235] ident[235,244] semicolon[244,245] whitespace[245,248] ident[248,254] colon[254,255] whitespace[255,256] ident[256,268] semicolon[268,269] whitespace[269,272] ident[272,278] colon[278,279] whitespace[279,280] ident[280,289] semicolon[289,290] whitespace[290,293] ident[293,298] colon[298,299] whitespace[299,300] ident[300,312] semicolon[312,313] whitespace[313,316] ident[316,326] colon[326,327] whitespace[327,328] ident[328,341] semicolon[341,342] whitespace[342,345] ident[345,357] colon[357,358] whitespace[358,359] ident[359,362] semicolon[362,363] whitespace[363,366] ident[366,379] colon[379,380] whitespace[380,381] ident[381,384] semicolon[384,385] whitespace[385,388] ident[388,392] colon[392,393] whitespace[393,394] hash[394,401|395,401]# semicolon[401,402] whitespace[402,405] ident[405,412] colon[412,413] whitespace[413,414] ident[414,419] semicolon[419,420] whitespace[420,423] ident[423,441] colon[441,442] whitespace[442,443] function[443,448|443,447] ident[448,460] whitespace[460,461] delim[461,462] whitespace[462,463] number[463,464]integer right-parenthesis[464,465] semicolon[465,466] whitespace[466,467] right-curly-bracket[467,468] whitespace[468,469] at-keyword[469,475|470,475] whitespace[475,476] left-parenthesis[476,477] ident[477,486] colon[486,487] whitespace[487,488] ident[488,497] right-parenthesis[497,498] whitespace[498,499] left-curly-bracket[499,500] whitespace[500,501] delim[501,502] ident[502,506] whitespace[506,507] left-curly-bracket[507,508] whitespace[508,509] ident[509,514] colon[514,515] whitespace[515,516] ident[516,528] semicolon[528,529] whitespace[529,530] right-curly-bracket[530,531] whitespace[531,532] right-curly-bracket[532,533] whitespace[533,534] at-keyword[534,540|535,540] whitespace[540,541] ident[541,552] colon[552,553] whitespace[553,554] ident[554,558] whitespace[558,559] ident[559,565] whitespace[565,566] ident[566,569] whitespace[569,570] left-parenthesis[570,571] ident[571,580] colon[580,581] whitespace[581,582] dimension[582,587|582,584|584,587]integer right-parenthesis[587,588] semicolon[588,589] whitespace[589,590] at-keyword[590,596|591,596] whitespace[596,597] ident[597,608] whitespace[608,609] left-curly-bracket[609,610] whitespace[610,611] delim[611,612] ident[612,616] whitespace[616,617] left-curly-bracket[617,618] whitespace[618,619] ident[619,626] colon[626,627] whitespace[627,628] ident[628,633] semicolon[633,634] whitespace[634,635] right-curly-bracket[635,636] whitespace[636,637] right-curly-bracket[637,638] whitespace[638,639] colon[639,640] ident[640,646] whitespace[646,647] left-curly-bracket[647,648] whitespace[648,649] ident[649,654] colon[654,655] whitespace[655,656] ident[656,668] semicolon[668,669] whitespace[669,670] right-curly-bracket[670,671] whitespace[671,672] delim[672,673] ident[673,678] colon[678,679] function[679,685|679,684] ident[685,690] right-parenthesis[690,691] comment[691,701|693,699|691,693]/* whitespace[701,702] left-curly-bracket[702,703] whitespace[703,704] ident[704,709] colon[709,710] whitespace[710,711] ident[711,714] semicolon[714,715] whitespace[715,716] right-curly-bracket[716,717] whitespace[717,718] delim[718,719] ident[719,724] whitespace[724,725] left-curly-bracket[725,726] whitespace[726,727] ident[727,732] colon[732,733] whitespace[733,734] ident[734,743] semicolon[743,744] whitespace[744,745] right-curly-bracket[745,746] whitespace[746,747] end=747
+at-keyword[0,6|1,6] whitespace[6,7] ident[7,16] colon[16,17] whitespace[17,18] dimension[18,22|18,20|20,22]integer semicolon[22,23] whitespace[23,24] at-keyword[24,30|25,30] whitespace[30,31] ident[31,43] comma[43,44] whitespace[44,45] ident[45,56] whitespace[56,57] ident[57,59] whitespace[59,60] ident[60,73] whitespace[73,74] ident[74,78] whitespace[78,79] string[79,93|80,92] semicolon[93,94] whitespace[94,95] at-keyword[95,101|96,101] whitespace[101,102] left-parenthesis[102,103] ident[103,112] colon[112,113] whitespace[113,114] ident[114,124] right-parenthesis[124,125] whitespace[125,126] ident[126,130] whitespace[130,131] string[131,145|132,144] semicolon[145,146] whitespace[146,147] colon[147,148] function[148,155|148,154] string[155,169|156,168] right-parenthesis[169,170] whitespace[170,171] left-curly-bracket[171,172] whitespace[172,173] ident[173,185] colon[185,186] whitespace[186,187] ident[187,198] semicolon[198,199] whitespace[199,200] ident[200,203] colon[203,204] whitespace[204,205] ident[205,214] semicolon[214,215] whitespace[215,216] right-curly-bracket[216,217] whitespace[217,218] delim[218,219] ident[219,223] whitespace[223,224] left-curly-bracket[224,225] whitespace[225,228] ident[228,233] colon[233,234] whitespace[234,235] ident[235,244] semicolon[244,245] whitespace[245,248] ident[248,254] colon[254,255] whitespace[255,256] ident[256,268] semicolon[268,269] whitespace[269,272] ident[272,278] colon[278,279] whitespace[279,280] ident[280,289] semicolon[289,290] whitespace[290,293] ident[293,298] colon[298,299] whitespace[299,300] ident[300,312] semicolon[312,313] whitespace[313,316] ident[316,326] colon[326,327] whitespace[327,328] ident[328,341] semicolon[341,342] whitespace[342,345] ident[345,357] colon[357,358] whitespace[358,359] ident[359,362] semicolon[362,363] whitespace[363,366] ident[366,379] colon[379,380] whitespace[380,381] ident[381,384] semicolon[384,385] whitespace[385,388] ident[388,392] colon[392,393] whitespace[393,394] hash[394,401|395,401]# semicolon[401,402] whitespace[402,405] ident[405,412] colon[412,413] whitespace[413,414] ident[414,419] semicolon[419,420] whitespace[420,423] ident[423,441] colon[441,442] whitespace[442,443] function[443,448|443,447] ident[448,460] whitespace[460,461] delim[461,462] whitespace[462,463] number[463,464]integer right-parenthesis[464,465] semicolon[465,466] whitespace[466,467] right-curly-bracket[467,468] whitespace[468,469] at-keyword[469,475|470,475] whitespace[475,476] left-parenthesis[476,477] ident[477,486] colon[486,487] whitespace[487,488] ident[488,497] right-parenthesis[497,498] whitespace[498,499] left-curly-bracket[499,500] whitespace[500,501] delim[501,502] ident[502,506] whitespace[506,507] left-curly-bracket[507,508] whitespace[508,509] ident[509,514] colon[514,515] whitespace[515,516] ident[516,528] semicolon[528,529] whitespace[529,530] right-curly-bracket[530,531] whitespace[531,532] right-curly-bracket[532,533] whitespace[533,534] at-keyword[534,540|535,540] whitespace[540,541] ident[541,552] colon[552,553] whitespace[553,554] ident[554,558] whitespace[558,559] ident[559,565] whitespace[565,566] ident[566,569] whitespace[569,570] left-parenthesis[570,571] ident[571,580] colon[580,581] whitespace[581,582] dimension[582,587|582,584|584,587]integer right-parenthesis[587,588] semicolon[588,589] whitespace[589,590] at-keyword[590,596|591,596] whitespace[596,597] ident[597,608] whitespace[608,609] left-curly-bracket[609,610] whitespace[610,611] delim[611,612] ident[612,616] whitespace[616,617] left-curly-bracket[617,618] whitespace[618,619] ident[619,626] colon[626,627] whitespace[627,628] ident[628,633] semicolon[633,634] whitespace[634,635] right-curly-bracket[635,636] whitespace[636,637] right-curly-bracket[637,638] whitespace[638,639] colon[639,640] ident[640,646] whitespace[646,647] left-curly-bracket[647,648] whitespace[648,649] ident[649,654] colon[654,655] whitespace[655,656] ident[656,668] semicolon[668,669] whitespace[669,670] right-curly-bracket[670,671] whitespace[671,672] delim[672,673] ident[673,678] colon[678,679] function[679,685|679,684] ident[685,690] right-parenthesis[690,691] comment[691,701|693,699|691,693]/* whitespace[701,702] left-curly-bracket[702,703] whitespace[703,704] ident[704,709] colon[709,710] whitespace[710,711] ident[711,714] semicolon[714,715] whitespace[715,716] right-curly-bracket[716,717] whitespace[717,718] delim[718,719] ident[719,724] whitespace[724,725] left-curly-bracket[725,726] whitespace[726,727] ident[727,732] colon[732,733] whitespace[733,734] ident[734,743] semicolon[743,744] whitespace[744,745] right-curly-bracket[745,746] whitespace[746,747] at-keyword[747,753|748,753] whitespace[753,754] left-parenthesis[754,755] left-square-bracket[755,756] ident[756,761] delim[761,762] ident[762,766] right-square-bracket[766,767] right-parenthesis[767,768] whitespace[768,769] ident[769,771] whitespace[771,772] left-parenthesis[772,773] delim[773,774] ident[774,778] whitespace[778,779] delim[779,780] ident[780,785] right-parenthesis[785,786] whitespace[786,787] left-curly-bracket[787,788] whitespace[788,791] delim[791,792] ident[792,796] whitespace[796,797] left-curly-bracket[797,798] whitespace[798,799] ident[799,804] colon[804,805] whitespace[805,806] ident[806,818] semicolon[818,819] whitespace[819,820] right-curly-bracket[820,821] whitespace[821,822] right-curly-bracket[822,823] whitespace[823,824] end=824
 ```
 
 ## parses: tree
 
 ```
-Stylesheet[0,747]
+Stylesheet[0,824]
   rules[0]: AtRule[0,22] name="value" name[1,6]
     prelude[0]: Whitespace[6,7] value=" "
     prelude[1]: Ident[7,16] value="localSize"
@@ -138,6 +138,29 @@ Stylesheet[0,747]
     prelude[2]: Whitespace[724,725] value=" "
     declarations: Declaration[727,743] name="width" name[727,732] value[734,743]
       value: Ident[734,743] value="localSize"
+  rules[11]: AtRule[747,823] name="scope" name[748,753] block[787,823]
+    prelude[0]: Whitespace[753,754] value=" "
+    prelude[1]: SimpleBlock[754,768] value="("
+      value: SimpleBlock[755,767] value="["
+        value[0]: Ident[756,761] value="class"
+        value[1]: Delim[761,762] value="="
+        value[2]: Ident[762,766] value="card"
+    prelude[2]: Whitespace[768,769] value=" "
+    prelude[3]: Ident[769,771] value="to"
+    prelude[4]: Whitespace[771,772] value=" "
+    prelude[5]: SimpleBlock[772,786] value="("
+      value[0]: Delim[773,774] value="."
+      value[1]: Ident[774,778] value="card"
+      value[2]: Whitespace[778,779] value=" "
+      value[3]: Delim[779,780] value="."
+      value[4]: Ident[780,785] value="after"
+    prelude[6]: Whitespace[786,787] value=" "
+    rules: QualifiedRule[791,821] block[797,821]
+      prelude[0]: Delim[791,792] value="."
+      prelude[1]: Ident[792,796] value="card"
+      prelude[2]: Whitespace[796,797] value=" "
+      declarations: Declaration[799,818] name="color" name[799,804] value[806,818]
+        value: Ident[806,818] value="ImportedName"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -182,19 +205,24 @@ Stylesheet[0,747]
 .after {
   width: localSize;
 }
+@scope ([class="card"]) to (.card .after) {
+  .card {
+    color: ImportedName;
+  }
+}
 
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-@value localSize: 12px;@value importedSize,remoteColor as ImportedColor from "./values.css";@value (OtherSize:remoteSize) from "./values.css";:import("./colors.css"){importedname:remoteColor;red:remoteRed}.card{color:importedname;fill:#abcdef;background:ImportedColor;border-color:red;outline-color:red;width:localSize;height:importedSize;animation-duration:calc(importedSize*2);display:block;bottom:OtherSize}@media (width>=localsize){.card{color:importedname}}@value screenAlias: only screen and (min-width:40rem);@media screenalias{.card{display:block}}:export{token:ImportedName}.scope:local(div\ ){color:red}.after{width:localSize}
+@value localSize: 12px;@value importedSize,remoteColor as ImportedColor from "./values.css";@value (OtherSize:remoteSize) from "./values.css";:import("./colors.css"){importedname:remoteColor;red:remoteRed}.card{color:importedname;fill:#abcdef;background:ImportedColor;border-color:red;outline-color:red;width:localSize;height:importedSize;animation-duration:calc(importedSize*2);display:block;bottom:OtherSize}@media (width>=localsize){.card{color:importedname}}@value screenAlias: only screen and (min-width:40rem);@media screenalias{.card{display:block}}:export{token:ImportedName}.scope:local(div\ ){color:red}.after{width:localSize}@scope([class=card]) to (.card .after){.card{color:importedname}}
 ```
 
 ## prints {"mode":"minify","source":"input.css"}: code
 
 ```
-@value localSize: 12px;@value importedSize,remoteColor as ImportedColor from "./values.css";@value (OtherSize:remoteSize) from "./values.css";:import("./colors.css"){importedname:remoteColor;red:remoteRed}.card{color:importedname;fill:#abcdef;background:ImportedColor;border-color:red;outline-color:red;width:localSize;height:importedSize;animation-duration:calc(importedSize*2);display:block;bottom:OtherSize}@media (width>=localsize){.card{color:importedname}}@value screenAlias: only screen and (min-width:40rem);@media screenalias{.card{display:block}}:export{token:ImportedName}.scope:local(div\ ){color:red}.after{width:localSize}
+@value localSize: 12px;@value importedSize,remoteColor as ImportedColor from "./values.css";@value (OtherSize:remoteSize) from "./values.css";:import("./colors.css"){importedname:remoteColor;red:remoteRed}.card{color:importedname;fill:#abcdef;background:ImportedColor;border-color:red;outline-color:red;width:localSize;height:importedSize;animation-duration:calc(importedSize*2);display:block;bottom:OtherSize}@media (width>=localsize){.card{color:importedname}}@value screenAlias: only screen and (min-width:40rem);@media screenalias{.card{display:block}}:export{token:ImportedName}.scope:local(div\ ){color:red}.after{width:localSize}@scope([class=card]) to (.card .after){.card{color:importedname}}
 ```
 
 ## prints {"mode":"copy"}: code
@@ -222,5 +250,8 @@ Stylesheet[0,747]
 :export { Token: ImportedName; }
 .scope:local(div\ )/* keep */ { color: RED; }
 .after { width: localSize; }
+@scope ([class=card]) to (.card .after) {
+  .card { color: ImportedName; }
+}
 
 ```
