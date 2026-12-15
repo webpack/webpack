@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "r(){e.push(1)}function a(a){switch(a){case 0:e.push(2);case ",
+		"contains": "case 0:",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known bug: a terminal break and dead var still block the first-pass switch fold. Reparsing removes the dead declaration and reduces the remaining case to a condition."
 	}
 ]

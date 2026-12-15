@@ -24,12 +24,6 @@ Program[0,22] sourceType="module"
 Object.create(...[{}]);
 ```
 
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
-Object.create({});
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

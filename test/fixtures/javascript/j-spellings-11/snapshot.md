@@ -103,7 +103,7 @@ function f(a,q){switch(a){default:{console.log(1);break}case 1:{console.log(2);b
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(a,q){switch(a){default:console.log(1);break;case 1:console.log(2)}if(q===2){let y=a+1;console.log(y,y)}}f(1,2),f(0,0);
+function f(a,q){console.log(a===1?2:1);if(q===2){let y=a+1;console.log(y,y)}}f(1,2),f(0,0);
 ```
 
 ## prints {"mode":"copy"}: code
