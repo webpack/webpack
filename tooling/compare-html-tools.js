@@ -557,20 +557,20 @@ const TOOLS = withPrintStages([
 		prepare: (source) => {
 			const processor = new SourceProcessor();
 			const options = { mode: /** @type {const} */ ("minify") };
-			const { tree } = processor.process(source, {
+			const { tree } = processor.processSync(source, {
 				...options,
 				print: options.mode,
 				mode: "tree"
 			});
 			return {
-				run: () => processor.process(tree, options).code,
+				run: () => processor.processSync(tree, options).code,
 				dispose: () => tree.release()
 			};
 		},
 		create: () => {
 			const processor = new SourceProcessor();
 			const options = { mode: /** @type {const} */ ("minify") };
-			return (source) => processor.process(source, options).code;
+			return (source) => processor.processSync(source, options).code;
 		}
 	},
 	{
@@ -578,7 +578,7 @@ const TOOLS = withPrintStages([
 		// which is exactly the parse stage.
 		name: "webpack",
 		stage: "parse",
-		create: () => (html) => new SourceProcessor().process(html)
+		create: () => (html) => new SourceProcessor().processSync(html)
 	},
 	{
 		name: "parse5",
@@ -628,7 +628,7 @@ const TOOLS = withPrintStages([
 			const CopyProcessor = require("../lib/util/SourceProcessor");
 			const { grammar, A } = require("../lib/html/syntax").parser;
 
-			const { tree } = new SourceProcessor().process(source, {
+			const { tree } = new SourceProcessor().processSync(source, {
 				mode: "tree",
 				scripting: true
 			});
@@ -640,14 +640,14 @@ const TOOLS = withPrintStages([
 			});
 			return {
 				run: () =>
-					copier.process(source, { mode: "copy", scripting: true }).code,
+					copier.processSync(source, { mode: "copy", scripting: true }).code,
 				dispose: () => tree.release()
 			};
 		},
 		create: () => {
 			const processor = new SourceProcessor();
 			return (source) =>
-				processor.process(source, { mode: "copy", scripting: true }).code;
+				processor.processSync(source, { mode: "copy", scripting: true }).code;
 		}
 	},
 	{
@@ -656,18 +656,18 @@ const TOOLS = withPrintStages([
 		prepare: (source) => {
 			const processor = new SourceProcessor();
 			const options = { mode: /** @type {const} */ ("beautify") };
-			const { tree } = processor.process(source, {
+			const { tree } = processor.processSync(source, {
 				...options,
 				print: options.mode,
 				mode: "tree"
 			});
 			return {
-				run: () => processor.process(tree, options).code,
+				run: () => processor.processSync(tree, options).code,
 				dispose: () => tree.release()
 			};
 		},
 		create: () => (html) =>
-			new SourceProcessor().process(html, { mode: "beautify" }).code
+			new SourceProcessor().processSync(html, { mode: "beautify" }).code
 	},
 	{
 		// parse5 re-serializes what it parsed without reformatting, which is the
@@ -944,7 +944,10 @@ const canonicalCss = (css, options = {}) => {
 		const processor = new SourceProcessor();
 		let out = css;
 		for (let i = 0; i < 3; i++) {
-			const next = processor.process(out, { ...options, mode: "minify" }).code;
+			const next = processor.processSync(out, {
+				...options,
+				mode: "minify"
+			}).code;
 			if (next === out) break;
 			out = next;
 		}
@@ -1250,7 +1253,7 @@ const webpackTree = (html, scripting = false) => {
 	const options = { scripting };
 	new SourceProcessor()
 		.use(visitors)
-		.process(html, /** @type {HtmlProcessOptions} */ (options));
+		.processSync(html, /** @type {HtmlProcessOptions} */ (options));
 	return events;
 };
 

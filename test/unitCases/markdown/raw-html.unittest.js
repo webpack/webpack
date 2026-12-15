@@ -100,8 +100,8 @@ testReference("Markdown raw HTML printing", () => {
 				const processor = new markdown.syntax.SourceProcessor();
 				const { code } =
 					mode === "copy"
-						? processor.process(source, { mode: "copy" })
-						: processor.process(source, { mode });
+						? processor.processSync(source, { mode: "copy" })
+						: processor.processSync(source, { mode });
 				expect(rawHtml(code).replace(/\r\n?/g, "\n")).toBe(
 					rawHtml(source).replace(/\r\n?/g, "\n")
 				);
@@ -117,8 +117,8 @@ testReference("Markdown raw HTML printing", () => {
 				const processor = new markdown.syntax.SourceProcessor();
 				const { code } =
 					mode === "copy"
-						? processor.process(source, { mode: "copy" })
-						: processor.process(source, { mode });
+						? processor.processSync(source, { mode: "copy" })
+						: processor.processSync(source, { mode });
 				const actualHtml = rawHtml(code);
 				expect(htmlValue(actualHtml, "style")).toBe(expectedValue);
 				expect(actualHtml.replace(/\r\n?/g, "\n")).toBe(
@@ -138,8 +138,8 @@ testReference("Markdown raw HTML printing", () => {
 				const processor = new markdown.syntax.SourceProcessor();
 				const { code } =
 					mode === "copy"
-						? processor.process(source, { mode: "copy" })
-						: processor.process(source, { mode });
+						? processor.processSync(source, { mode: "copy" })
+						: processor.processSync(source, { mode });
 				const actualHtml = rawHtml(code);
 				expect(htmlValue(actualHtml, tag)).toBe(expectedValue);
 				expect(actualHtml).toBe(expectedHtml);
@@ -153,8 +153,8 @@ testReference("Markdown raw HTML printing", () => {
 			const processor = new markdown.syntax.SourceProcessor();
 			const { code } =
 				mode === "copy"
-					? processor.process(source, { mode: "copy" })
-					: processor.process(source, { mode });
+					? processor.processSync(source, { mode: "copy" })
+					: processor.processSync(source, { mode });
 			const actualHtml = rawHtml(code);
 			expect(htmlValue(actualHtml, tag)).toBe(expectedValue);
 			expect(actualHtml).toBe(expectedHtml);
@@ -209,8 +209,8 @@ testReference("Markdown lazy generic HTML in lists", () => {
 			const processor = new markdown.syntax.SourceProcessor();
 			const { code } =
 				mode === "copy"
-					? processor.process(source, { mode: "copy" })
-					: processor.process(source, { mode });
+					? processor.processSync(source, { mode: "copy" })
+					: processor.processSync(source, { mode });
 			expect(html(code)).toBe(html(source));
 			expect(mdastFirstDiff(parseRaw(code), parseRaw(source))).toBeNull();
 		});
@@ -226,7 +226,7 @@ testReference("Markdown lazy generic HTML in lists", () => {
 			const processor = new markdown.syntax.SourceProcessor().use({
 				[markdown.syntax.parser.NodeType.List]: (path) => path.setValue(17)
 			});
-			const { code } = processor.process(source, { mode });
+			const { code } = processor.processSync(source, { mode });
 			expect(html(code)).toBe(html(expected));
 			expect(mdastFirstDiff(parseRaw(code), parseRaw(expected))).toBeNull();
 		});
@@ -246,7 +246,7 @@ testReference("Markdown lazy generic HTML in lists", () => {
 					}
 				}
 			});
-			const { code } = processor.process(source, { mode });
+			const { code } = processor.processSync(source, { mode });
 			expect(html(code)).toBe(html(expected));
 			expect(mdastFirstDiff(parseRaw(code), parseRaw(expected))).toBeNull();
 		});

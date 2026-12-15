@@ -89,7 +89,7 @@ describe("CssSyntax — parser entry points", () => {
 		readParsedTree(secondTree);
 		// A run gives the lent tree back before it writes the shared one.
 		expect(
-			new SourceProcessor().process(declared, { mode: "minify" })
+			new SourceProcessor().processSync(declared, { mode: "minify" })
 		).toMatchObject({ code: declared });
 		expect(takeParsedTree()).toBeNull();
 		expect(A.source(parseAStylesheet(declared))).toBe(declared);
@@ -142,7 +142,7 @@ describe("CssSyntax — parser entry points", () => {
 							parseAStylesheet(declared);
 							takeParsedTree();
 						},
-						() => new SourceProcessor().process(declared),
+						() => new SourceProcessor().processSync(declared),
 						() => readParsedTree(tree)
 					]) {
 						try {
@@ -185,7 +185,7 @@ describe("CssSyntax — parser entry points", () => {
 					}
 				}
 			})
-			.process(declared);
+			.processSync(declared);
 		expect(refused).toBe(2);
 		tree.release();
 	});
@@ -312,7 +312,7 @@ describe("CssSyntax — parser entry points", () => {
 					seen.push(path.source(path.node));
 				}
 			})
-			.process(small);
+			.processSync(small);
 		expect(seen).toEqual(["d{e:f}", "g{h:i}"]);
 		expect(read(small)).toEqual(["2", "d{e:f}", "g{h:i}"]);
 	});
@@ -357,7 +357,7 @@ describe("CssSyntax — substitution span searches", () => {
 						}
 					}
 				})
-				.process(css);
+				.processSync(css);
 		}
 	);
 
@@ -383,7 +383,7 @@ describe("CssSyntax — substitution span searches", () => {
 					expect(hasSubstitutionInSpan(second, last)).toBe(true);
 				}
 			})
-			.process(css);
+			.processSync(css);
 	});
 
 	it("resets search results between stylesheets, including escaped calls", () => {
@@ -431,7 +431,7 @@ describe("CssSyntax — substitution span searches", () => {
 						expect(hasSubstitutionInSpan(2, css.length - 1)).toBe(expected);
 					}
 				})
-				.process(css);
+				.processSync(css);
 		}
 	});
 });
@@ -459,7 +459,7 @@ describe("CssSyntax — SourceProcessor", () => {
 						counts.push(path.fieldCount(fields.declarations));
 					}
 				})
-				.process(css, {});
+				.processSync(css, {});
 		});
 		expect(counts).toEqual([0]);
 	});
@@ -472,7 +472,9 @@ describe("CssSyntax — SourceProcessor", () => {
 		 * @returns {string | undefined} the printed code
 		 */
 		const print = (css, visitors, mode = "minify") => {
-			const result = new SourceProcessor().use(visitors).process(css, { mode });
+			const result = new SourceProcessor()
+				.use(visitors)
+				.processSync(css, { mode });
 			return result && result.code;
 		};
 
@@ -613,7 +615,7 @@ describe("CssSyntax — SourceProcessor", () => {
 						if (path.name() === "margin-top") path.replaceWith("padding:0");
 					}
 				})
-				.process(
+				.processSync(
 					fixture(
 						"css",
 						"css-syntax-source-processor-replacing-a-node-composes-a-style-attribute-s"
@@ -735,7 +737,7 @@ describe("CssSyntax — SourceProcessor", () => {
 						}
 					}
 				})
-				.process(
+				.processSync(
 					fixture(
 						"css",
 						"css-syntax-source-processor-replacing-a-node-edits-a-walk-that-prints-nothing"
@@ -776,7 +778,7 @@ describe("CssSyntax — SourceProcessor", () => {
 					}
 				})
 			)
-			.process(
+			.processSync(
 				fixture(
 					"css",
 					"css-syntax-source-processor-exposes-range-unescaped-type-flags-set-end-set-block"
@@ -804,7 +806,7 @@ describe("CssSyntax — SourceProcessor", () => {
 					) => log.push(`decl:${path.name()}`)
 				})
 			)
-			.process(
+			.processSync(
 				fixture(
 					"css",
 					"css-syntax-source-processor-fires-enter-exit-visitors-in-source-order"
@@ -826,7 +828,7 @@ describe("CssSyntax — SourceProcessor", () => {
 				},
 				[NodeType.Declaration]: () => log.push("decl")
 			})
-			.process(
+			.processSync(
 				fixture(
 					"css",
 					"css-syntax-source-processor-path-skip-children-stops-descent-into-a-node"
@@ -840,7 +842,7 @@ describe("CssSyntax — SourceProcessor", () => {
 			let n = 0;
 			new SourceProcessor()
 				.use({ [NodeType.QualifiedRule]: () => n++ })
-				.process(
+				.processSync(
 					fixture(
 						"css",
 						"css-syntax-source-processor-recurse-blocks-false-stops-at-top-level-rules"
@@ -864,7 +866,7 @@ describe("CssSyntax — SourceProcessor", () => {
 					) => names.push(path.name())
 				})
 			)
-			.process(
+			.processSync(
 				fixture(
 					"css",
 					"css-syntax-source-processor-walks-declarations-inside-at-rule-blocks"
@@ -880,7 +882,7 @@ describe("CssSyntax — SourceProcessor", () => {
 			.use({ [NodeType.Declaration]: () => a++ })
 			.use({ [NodeType.Declaration]: () => b++ });
 		expect(sp).toBeInstanceOf(SourceProcessor);
-		sp.process(
+		sp.processSync(
 			fixture(
 				"css",
 				"css-syntax-source-processor-use-chains-and-accumulates-visitors-per-type"
@@ -900,14 +902,14 @@ describe("CssSyntax — SourceProcessor", () => {
 		let idents = 0;
 		new SourceProcessor()
 			.use({ [NodeType.Ident]: () => idents++ })
-			.process(big);
+			.processSync(big);
 		// 70000 value idents + the selector ident
 		expect(idents).toBe(70001);
 		// again: the regrow-hint path must restore exactly enough capacity
 		idents = 0;
 		new SourceProcessor()
 			.use({ [NodeType.Ident]: () => idents++ })
-			.process(big);
+			.processSync(big);
 		expect(idents).toBe(70001);
 		/** @type {string[]} */
 		const names = [];
@@ -919,7 +921,7 @@ describe("CssSyntax — SourceProcessor", () => {
 					) => names.push(path.name())
 				})
 			)
-			.process(
+			.processSync(
 				fixture(
 					"css",
 					"css-syntax-source-processor-re-shrinks-the-so-a-buffers-after-a-pathologically"
@@ -937,11 +939,12 @@ describe("CssSyntax — the facade", () => {
 		expect(typeof syntax.printer.printer).toBe("function");
 	});
 
-	it("publishes only the two halves and the processor", () => {
+	it("publishes only the two halves, the processor and webpack's version", () => {
 		expect(Object.keys(syntax).sort()).toEqual([
 			"SourceProcessor",
 			"parser",
-			"printer"
+			"printer",
+			"version"
 		]);
 		expect(syntax.parser).toBe(require("../../../lib/css/syntax-parser"));
 		expect(syntax.printer).toBe(require("../../../lib/css/syntax-printer"));
@@ -949,7 +952,7 @@ describe("CssSyntax — the facade", () => {
 
 	it("holds no printer until something prints", () => {
 		const processor = new SourceProcessor();
-		processor.process(
+		processor.processSync(
 			fixture(
 				"css",
 				"css-syntax-minify-the-value-transforms-rejection-paths-a-named-color-the-14"
@@ -957,7 +960,7 @@ describe("CssSyntax — the facade", () => {
 		);
 		expect(processor._printer).toBeUndefined();
 		expect(
-			processor.process(
+			processor.processSync(
 				fixture(
 					"css",
 					"css-syntax-minify-the-value-transforms-rejection-paths-a-named-color-the-14"
@@ -975,15 +978,15 @@ describe("CssSyntax — nesting and error recovery", () => {
 			"css",
 			"css-syntax-nesting-and-error-recovery-fails-on-a-nesting-deeper-than-the-stack-2"
 		);
-		expect(() => new SourceProcessor().process(deep)).toThrow(
+		expect(() => new SourceProcessor().processSync(deep)).toThrow(
 			/^Not enough stack space to parse input \(1:\d+\)$/
 		);
 		expect(() =>
-			new SourceProcessor().process(deep, { mode: "minify" })
+			new SourceProcessor().processSync(deep, { mode: "minify" })
 		).toThrow(SyntaxError);
 		// The parse after it starts clean.
 		expect(
-			new SourceProcessor().process(
+			new SourceProcessor().processSync(
 				fixture(
 					"css",
 					"css-syntax-nesting-and-error-recovery-fails-on-a-nesting-deeper-than-the-stack"
@@ -1001,7 +1004,7 @@ describe("CssSyntax — nesting and error recovery", () => {
 	it("rethrows what else fails a parse as it is", () => {
 		const unreadable = 42;
 		expect(() =>
-			new SourceProcessor().process(
+			new SourceProcessor().processSync(
 				fixture(
 					"css",
 					"css-syntax-nesting-and-error-recovery-rethrows-what-else-fails-a-parse-as-it-is"
@@ -1054,7 +1057,7 @@ describe("CssSyntax — skip set (CssProcessOptions.skip)", () => {
 				counts[path.type()] = (counts[path.type()] || 0) + 1;
 			};
 		}
-		new SourceProcessor().use(map).process(css, {
+		new SourceProcessor().use(map).processSync(css, {
 			as: "block-contents",
 			skip: skipTypes ? { types: buildSkipSet(skipTypes) } : undefined
 		});
@@ -1100,7 +1103,7 @@ describe("CssSyntax — skip set (CssProcessOptions.skip)", () => {
 			};
 			new SourceProcessor()
 				.use(map)
-				.process(css, skip ? { skip: { selectorPrelude: true } } : {});
+				.processSync(css, skip ? { skip: { selectorPrelude: true } } : {});
 			return log;
 		};
 
@@ -1272,7 +1275,7 @@ describe("CssSyntax — skip set (CssProcessOptions.skip)", () => {
 
 	it('maps an as: "block-contents" print to where the list starts', () => {
 		const { code, map } = /** @type {{ code: string, map: SourceMap }} */ (
-			new SourceProcessor().process(
+			new SourceProcessor().processSync(
 				fixture(
 					"css",
 					"css-syntax-skip-set-css-process-options-skip-maps-an-as-block-contents-print-to"
@@ -1342,7 +1345,7 @@ describe("CssSyntax — SourceProcessor without visitors", () => {
 		expect(() =>
 			new SourceProcessor()
 				.use({})
-				.process(
+				.processSync(
 					fixture(
 						"css",
 						"css-syntax-source-processor-without-visitors-streams-a-stylesheet-through-the"
@@ -1373,7 +1376,7 @@ describe("CssSyntax — token value decoding", () => {
 				return original.call(this, index);
 			};
 			try {
-				new SourceProcessor().process(src);
+				new SourceProcessor().processSync(src);
 			} finally {
 				// eslint-disable-next-line no-extend-native
 				String.prototype.charCodeAt = original;
@@ -1415,7 +1418,7 @@ describe("CssSyntax — a skip set keeps the tree a full parse builds", () => {
 					) => log.push(`fn:${path.childCount()}`)
 				})
 			)
-			.process(css, { skip, as });
+			.processSync(css, { skip, as });
 		return log;
 	};
 	/**
@@ -1527,7 +1530,7 @@ describe("CssSyntax — block streaming reads the same tree", () => {
 					) => log.push(path.name())
 				})
 			)
-			.process(css);
+			.processSync(css);
 		return log;
 	};
 
@@ -1576,7 +1579,7 @@ describe("CssSyntax — what a minifying print reads off the parse", () => {
 	 */
 	const minify = (css, options) =>
 		/** @type {{ code: string }} */ (
-			new SourceProcessor().process(css, { mode: "minify", ...options })
+			new SourceProcessor().processSync(css, { mode: "minify", ...options })
 		).code;
 
 	it("collects a block of declarations alone for the longhand merge", () => {

@@ -52,8 +52,8 @@ const RUNS = {
 				visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
 			}
 		);
-		if (mode === undefined) processor.process(input, { skip });
-		else processor.process(input, { mode, skip });
+		if (mode === undefined) processor.processSync(input, { skip });
+		else processor.processSync(input, { mode, skip });
 	},
 	html: (input, { mode, types }, visit) => {
 		const { SourceProcessor, parser } = webpack.html.syntax;
@@ -63,8 +63,8 @@ const RUNS = {
 				visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
 			}
 		);
-		if (mode === undefined) processor.process(input, {});
-		else processor.process(input, { mode });
+		if (mode === undefined) processor.processSync(input, {});
+		else processor.processSync(input, { mode });
 	},
 	javascript: (input, { mode, types }, visit) => {
 		const { SourceProcessor, parser } = webpack.javascript.syntax;
@@ -74,8 +74,8 @@ const RUNS = {
 				visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
 			}
 		);
-		if (mode === undefined) processor.process(input, {});
-		else processor.process(input, { mode });
+		if (mode === undefined) processor.processSync(input, {});
+		else processor.processSync(input, { mode });
 	},
 	markdown: (input, { mode, types }, visit) => {
 		const { SourceProcessor, parser } = webpack.markdown.syntax;
@@ -85,8 +85,8 @@ const RUNS = {
 				visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
 			}
 		);
-		if (mode === undefined) processor.process(input, {});
-		else processor.process(input, { mode });
+		if (mode === undefined) processor.processSync(input, {});
+		else processor.processSync(input, { mode });
 	}
 };
 

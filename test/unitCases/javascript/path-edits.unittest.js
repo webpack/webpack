@@ -39,7 +39,11 @@ const edited = (source, types, visitor, sourceType = "module") => {
 	const { code } = /** @type {{ code: string }} */ (
 		new SourceProcessor()
 			.use(types, visitor)
-			.process(source, { mode: "minify", sourceType, format: { ecma: 2020 } })
+			.processSync(source, {
+				mode: "minify",
+				sourceType,
+				format: { ecma: 2020 }
+			})
 	);
 	expect(parseProgram(code, 0, { sourceType })).toBeGreaterThan(0);
 	return code;
@@ -1255,7 +1259,7 @@ describe("JavaScript node path edits", () => {
 						path.stop();
 					}
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						"java-script-node-path-edits-the-walk-over-an-edited-tree-should-end-the-walk"
@@ -1272,7 +1276,7 @@ describe("JavaScript node path edits", () => {
 					seen.push(path.name());
 					if (named(path, "b")) path.stop();
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						"java-script-node-path-edits-the-walk-over-an-edited-tree-should-end-the-walk-without"
@@ -1394,7 +1398,7 @@ describe("JavaScript node path edits", () => {
 						`${path.name()}<${path.type(/** @type {number} */ (path.parent))}`
 					);
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						"java-script-node-path-edits-the-walk-over-an-edited-tree-should-visit-on-a-walk"
@@ -1426,7 +1430,7 @@ describe("JavaScript node path edits", () => {
 				.use([NodeType.Identifier], (path) => {
 					seen.push(path.name());
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						"java-script-node-path-edits-the-walk-over-an-edited-tree-should-visit-on-a-walk-past-a-hole"
@@ -2675,7 +2679,7 @@ describe("JavaScript node path edits — an edit an early error refuses", () => 
 				.use([NodeType.Identifier], (path) => {
 					if (named(path, "x")) path.setName("y");
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						`java-script-node-path-edits-an-edit-an-early-error-refuses${suffix}`
@@ -2704,7 +2708,7 @@ describe("JavaScript node path edits — an edit an early error refuses", () => 
 						path.remove();
 					}
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						"java-script-node-path-edits-an-edit-an-early-error-refuses-7"
@@ -2727,7 +2731,7 @@ describe("JavaScript node path edits — an edit an early error refuses", () => 
 				.use([NodeType.VariableDeclaration], (path) => {
 					if (path.source() === "let a;") path.insert("after", "let a;");
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						"java-script-node-path-edits-an-edit-an-early-error-refuses"
@@ -2760,10 +2764,10 @@ describe("JavaScript node path edits — a function minify moves to its read", (
 					.use([NodeType.FunctionDeclaration], (path) => {
 						visited.push(path.node);
 					})
-					.process(source, options)
+					.processSync(source, options)
 			);
 			const { code: unvisited } = /** @type {{ code: string }} */ (
-				new SourceProcessor().process(source, options)
+				new SourceProcessor().processSync(source, options)
 			);
 			expect(code).toBe(unvisited);
 			expect(code).toContain("function(o");
@@ -2779,7 +2783,7 @@ describe("JavaScript node path edits — a function minify moves to its read", (
 						path.setName("p");
 					}
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						"java-script-node-path-edits-a-function-minify-moves-to-its-read"
@@ -2815,7 +2819,7 @@ describe("JavaScript node path edits — a function minify moves to its read", (
 						path.setName("p", callee);
 					}
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						"java-script-node-path-edits-a-function-minify-moves-to-its-read"
@@ -2855,7 +2859,7 @@ describe("JavaScript node path edits — a function minify moves to its read", (
 						path.insert("after", callStatement, bodyStatement);
 					}
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						"java-script-node-path-edits-a-function-minify-moves-to-its-read"
@@ -2882,7 +2886,7 @@ describe("JavaScript node path edits — a name an edit sets while mangling", ()
 				.use([NodeType.Identifier], (path) => {
 					if (named(path, from)) path.setName(to);
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						`java-script-node-path-edits-a-name-an-edit-sets-while-mangling${suffix}`
@@ -2910,7 +2914,7 @@ describe("JavaScript node path edits — a name an edit sets while mangling", ()
 				.use([NodeType.Identifier], (path) => {
 					if (named(path, "x")) path.setName("z");
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						"java-script-node-path-edits-a-name-an-edit-sets-while-mangling-3"
@@ -2942,7 +2946,7 @@ describe("JavaScript node path edits — a name an edit sets while mangling", ()
 						}
 					}
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						"java-script-node-path-edits-a-name-an-edit-sets-while-mangling-3"
@@ -2974,7 +2978,7 @@ describe("JavaScript node path edits — a name an edit sets while mangling", ()
 							path.setName("z");
 						}
 					})
-					.process(
+					.processSync(
 						fixture(
 							"javascript",
 							"java-script-node-path-edits-a-name-an-edit-sets-while-mangling-4"

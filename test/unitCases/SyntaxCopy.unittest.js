@@ -44,42 +44,42 @@ const RUNS = {
 	css: (input, visit, { mode, source }) => {
 		const { SourceProcessor, parser } = webpack.css.syntax;
 		const processor = new SourceProcessor().use(typesOf(parser), visit);
-		if (mode === undefined) return processor.process(input, {});
+		if (mode === undefined) return processor.processSync(input, {});
 		return source === undefined
-			? processor.process(input, { mode })
-			: processor.process(input, { mode, source });
+			? processor.processSync(input, { mode })
+			: processor.processSync(input, { mode, source });
 	},
 	html: (input, visit, { mode, source }) => {
 		const { SourceProcessor, parser } = webpack.html.syntax;
 		const processor = new SourceProcessor().use(typesOf(parser), visit);
-		if (mode === undefined) return processor.process(input, {});
+		if (mode === undefined) return processor.processSync(input, {});
 		return source === undefined
-			? processor.process(input, { mode })
-			: processor.process(input, { mode, source });
+			? processor.processSync(input, { mode })
+			: processor.processSync(input, { mode, source });
 	},
 	javascript: (input, visit, { mode, source }) => {
 		const { SourceProcessor, parser } = webpack.javascript.syntax;
 		const processor = new SourceProcessor().use(typesOf(parser), visit);
-		if (mode === undefined) return processor.process(input, {});
+		if (mode === undefined) return processor.processSync(input, {});
 		return source === undefined
-			? processor.process(input, { mode })
-			: processor.process(input, { mode, source });
+			? processor.processSync(input, { mode })
+			: processor.processSync(input, { mode, source });
 	},
 	markdown: (input, visit, { mode, source }) => {
 		const { SourceProcessor, parser } = webpack.markdown.syntax;
 		const processor = new SourceProcessor().use(typesOf(parser), visit);
-		if (mode === undefined) return processor.process(input, {});
+		if (mode === undefined) return processor.processSync(input, {});
 		return source === undefined
-			? processor.process(input, { mode })
-			: processor.process(input, { mode, source });
+			? processor.processSync(input, { mode })
+			: processor.processSync(input, { mode, source });
 	},
 	xml: (input, visit, { mode, source }) => {
 		const { SourceProcessor, parser } = webpack.html.syntax;
 		const processor = new SourceProcessor().use(typesOf(parser), visit);
-		if (mode === undefined) return processor.process(input, { xml: true });
+		if (mode === undefined) return processor.processSync(input, { xml: true });
 		return source === undefined
-			? processor.process(input, { mode, xml: true })
-			: processor.process(input, { mode, source, xml: true });
+			? processor.processSync(input, { mode, xml: true })
+			: processor.processSync(input, { mode, source, xml: true });
 	}
 };
 
@@ -408,7 +408,7 @@ describe("markdown copy", () => {
 			.use([parser.NodeType.TableCell], (path) => {
 				if (path.source() === "A\\|") path.replaceText("X");
 			})
-			.process(source, { mode: "copy", dialect: "gfm" });
+			.processSync(source, { mode: "copy", dialect: "gfm" });
 		expect(result.code).toBe(source.replace(/A\\\|/g, "X"));
 	});
 
@@ -424,7 +424,7 @@ describe("markdown copy", () => {
 				if (text === "Bar") path.replaceText("Baz");
 				else if (text === "") path.insertText("before", " Z");
 			})
-			.process(source, { mode: "copy", dialect: "gfm" });
+			.processSync(source, { mode: "copy", dialect: "gfm" });
 		expect(result.code).toBe(
 			source.replace("Bar", "Baz").replace(/\|\n/g, "| Z\n")
 		);

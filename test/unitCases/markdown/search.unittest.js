@@ -44,7 +44,7 @@ describe("Markdown bounded inline searches", () => {
 				}
 			}
 		});
-		const result = processor.process(
+		const result = processor.processSync(
 			mode === "source" ? source : fixture("markdown", "editor-old"),
 			{
 				mode: "beautify",
@@ -77,7 +77,7 @@ describe("Markdown bounded inline searches", () => {
 						emphasis++;
 					}
 				})
-				.process(fixture("markdown", name), {
+				.processSync(fixture("markdown", name), {
 					mode: "beautify",
 					dialect: "gfm"
 				});
@@ -94,7 +94,7 @@ describe("Markdown bounded inline searches", () => {
 			.use({
 				[NodeType.Delete]: (node) => ranges.push([node.start(), node.end()])
 			})
-			.process(source, { mode: "beautify", dialect: "gfm" });
+			.processSync(source, { mode: "beautify", dialect: "gfm" });
 		expect(ranges).toEqual([[0, 3]]);
 		expect(result.code).toBe(source.trimEnd());
 	});
@@ -137,7 +137,7 @@ describe("Markdown bounded inline searches", () => {
 		}
 		String.prototype.indexOf = countIndexOf;
 		try {
-			new SourceProcessor().process(source, { mode: "beautify" });
+			new SourceProcessor().processSync(source, { mode: "beautify" });
 		} finally {
 			String.prototype.indexOf = original;
 		}

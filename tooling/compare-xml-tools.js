@@ -375,13 +375,13 @@ const TOOLS = withPrintStages([
 				xml: true,
 				renderEmbeddedSource: builtinEmbeddedRenderer()
 			};
-			const { tree } = processor.process(source, {
+			const { tree } = processor.processSync(source, {
 				...options,
 				print: options.mode,
 				mode: "tree"
 			});
 			return {
-				run: () => processor.process(tree, options).code,
+				run: () => processor.processSync(tree, options).code,
 				dispose: () => tree.release()
 			};
 		},
@@ -392,7 +392,7 @@ const TOOLS = withPrintStages([
 				xml: true,
 				renderEmbeddedSource: builtinEmbeddedRenderer()
 			};
-			return (source) => processor.process(source, options).code;
+			return (source) => processor.processSync(source, options).code;
 		}
 	},
 	{
@@ -482,7 +482,7 @@ const TOOLS = withPrintStages([
 			const CopyProcessor = require("../lib/util/SourceProcessor");
 			const { grammar, A } = require("../lib/html/syntax").parser;
 
-			const { tree } = new SourceProcessor().process(source, {
+			const { tree } = new SourceProcessor().processSync(source, {
 				mode: "tree",
 				xml: true
 			});
@@ -493,14 +493,14 @@ const TOOLS = withPrintStages([
 				path: A
 			});
 			return {
-				run: () => copier.process(source, { mode: "copy", xml: true }).code,
+				run: () => copier.processSync(source, { mode: "copy", xml: true }).code,
 				dispose: () => tree.release()
 			};
 		},
 		create: () => {
 			const processor = new SourceProcessor();
 			return (source) =>
-				processor.process(source, { mode: "copy", xml: true }).code;
+				processor.processSync(source, { mode: "copy", xml: true }).code;
 		}
 	},
 	{
@@ -509,13 +509,13 @@ const TOOLS = withPrintStages([
 		prepare: (source) => {
 			const processor = new SourceProcessor();
 			const options = { mode: /** @type {const} */ ("beautify"), xml: true };
-			const { tree } = processor.process(source, {
+			const { tree } = processor.processSync(source, {
 				...options,
 				print: options.mode,
 				mode: "tree"
 			});
 			return {
-				run: () => processor.process(tree, options).code,
+				run: () => processor.processSync(tree, options).code,
 				dispose: () => tree.release()
 			};
 		},
@@ -568,7 +568,7 @@ const TOOLS = withPrintStages([
 			const renderEmbeddedSource = builtinEmbeddedRenderer();
 			return (xml) =>
 				/** @type {{ code: string }} */ (
-					new SourceProcessor().process(xml, {
+					new SourceProcessor().processSync(xml, {
 						xml: true,
 						mode: "minify",
 						renderEmbeddedSource
@@ -582,7 +582,7 @@ const TOOLS = withPrintStages([
 		create: () => {
 			const renderEmbeddedSource = builtinEmbeddedRenderer();
 			return (xml) =>
-				new SourceProcessor().process(xml, {
+				new SourceProcessor().processSync(xml, {
 					xml: true,
 					mode: "minify",
 					sortAttributes: true,
@@ -596,7 +596,7 @@ const TOOLS = withPrintStages([
 		create: () => {
 			const renderEmbeddedSource = builtinEmbeddedRenderer();
 			return (xml) =>
-				new SourceProcessor().process(xml, {
+				new SourceProcessor().processSync(xml, {
 					xml: true,
 					mode: "minify",
 					removeSvgMetadata: true,
@@ -615,7 +615,7 @@ const TOOLS = withPrintStages([
 				create: () => {
 					const renderEmbeddedSource = builtinEmbeddedRenderer();
 					return (xml) =>
-						new SourceProcessor().process(xml, {
+						new SourceProcessor().processSync(xml, {
 							xml: true,
 							mode: "minify",
 							collapseWhitespace,
@@ -635,7 +635,7 @@ const TOOLS = withPrintStages([
 		create: () => {
 			const renderEmbeddedSource = builtinEmbeddedRenderer();
 			return (xml) =>
-				new SourceProcessor().process(xml, {
+				new SourceProcessor().processSync(xml, {
 					xml: true,
 					mode: "minify",
 					shortenSvgNumbers: true,
@@ -654,7 +654,7 @@ const TOOLS = withPrintStages([
 		create: () => {
 			const renderEmbeddedSource = builtinEmbeddedRenderer();
 			return (/** @type {string} */ xml) =>
-				new SourceProcessor().process(xml, {
+				new SourceProcessor().processSync(xml, {
 					xml: true,
 					mode: "minify",
 					...options,
@@ -1049,7 +1049,7 @@ const webpackTree = (xml) => {
 			exit: () => {}
 		}
 	};
-	new SourceProcessor().use(visitors).process(xml, { xml: true });
+	new SourceProcessor().use(visitors).processSync(xml, { xml: true });
 	return events;
 };
 

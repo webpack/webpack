@@ -14,9 +14,9 @@ const processors = {
 	css: () => {
 		const processor = new webpack.css.syntax.SourceProcessor();
 		return {
-			print: (source, options) => processor.process(source, options),
+			print: (source, options) => processor.processSync(source, options),
 			keep: (source, options) =>
-				processor.process(source, {
+				processor.processSync(source, {
 					...options,
 					print: options.mode,
 					mode: "tree"
@@ -26,9 +26,9 @@ const processors = {
 	javascript: () => {
 		const processor = new webpack.javascript.syntax.SourceProcessor();
 		return {
-			print: (source, options) => processor.process(source, options),
+			print: (source, options) => processor.processSync(source, options),
 			keep: (source, options) =>
-				processor.process(source, {
+				processor.processSync(source, {
 					...options,
 					print: options.mode,
 					mode: "tree"
@@ -38,9 +38,9 @@ const processors = {
 	html: () => {
 		const processor = new webpack.html.syntax.SourceProcessor();
 		return {
-			print: (source, options) => processor.process(source, options),
+			print: (source, options) => processor.processSync(source, options),
 			keep: (source, options) =>
-				processor.process(source, {
+				processor.processSync(source, {
 					...options,
 					print: options.mode,
 					mode: "tree"
@@ -138,7 +138,7 @@ describe("beautify document layout", () => {
 		(name) => {
 			const source = fixture("javascript", name);
 			const { code, map } =
-				new webpack.javascript.syntax.SourceProcessor().process(source, {
+				new webpack.javascript.syntax.SourceProcessor().processSync(source, {
 					mode: "beautify",
 					source: "input.js",
 					printWidth: 40
@@ -176,7 +176,7 @@ describe("beautify document layout", () => {
 			}
 		);
 		expect(
-			processor.process(fixture("javascript", "beautify-document-layout"), {
+			processor.processSync(fixture("javascript", "beautify-document-layout"), {
 				mode: "beautify",
 				printWidth: 40
 			}).code
@@ -186,24 +186,24 @@ describe("beautify document layout", () => {
 	it("formats reconstructed HTML tags on the first print", () => {
 		const processor = new webpack.html.syntax.SourceProcessor();
 		const options = { mode: /** @type {const} */ ("beautify"), printWidth: 25 };
-		const printed = processor.process(
+		const printed = processor.processSync(
 			fixture("html", "beautify-reconstructed-tags"),
 			options
 		).code;
-		expect(processor.process(printed, options).code).toBe(printed);
+		expect(processor.processSync(printed, options).code).toBe(printed);
 	});
 
 	it("preserves unquoted HTML values before self-closing delimiters", () => {
 		const processor = new webpack.html.syntax.SourceProcessor();
 		const source = fixture("html", "beautify-unquoted-self-closing");
-		const minified = processor.process(source, { mode: "minify" }).code;
+		const minified = processor.processSync(source, { mode: "minify" }).code;
 		for (const printWidth of [10, 120]) {
 			const options = { mode: /** @type {const} */ ("beautify"), printWidth };
-			const printed = processor.process(source, options).code;
-			expect(processor.process(printed, { mode: "minify" }).code).toBe(
+			const printed = processor.processSync(source, options).code;
+			expect(processor.processSync(printed, { mode: "minify" }).code).toBe(
 				minified
 			);
-			expect(processor.process(printed, options).code).toBe(printed);
+			expect(processor.processSync(printed, options).code).toBe(printed);
 		}
 	});
 
@@ -216,9 +216,9 @@ describe("beautify document layout", () => {
 				format: { comments: /** @type {const} */ ("some") },
 				printWidth
 			};
-			const printed = processor.process(source, options).code;
+			const printed = processor.processSync(source, options).code;
 			expect(printed).toContain("/*! react */");
-			expect(processor.process(printed, options).code).toBe(printed);
+			expect(processor.processSync(printed, options).code).toBe(printed);
 		}
 	});
 
@@ -235,7 +235,7 @@ describe("beautify document layout", () => {
 			mangle: /** @type {const} */ (false),
 			format: { beautify: true }
 		};
-		const printed = processor.process(source, options).code;
-		expect(processor.process(printed, options).code).toBe(printed);
+		const printed = processor.processSync(source, options).code;
+		expect(processor.processSync(printed, options).code).toBe(printed);
 	});
 });

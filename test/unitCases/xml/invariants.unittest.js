@@ -159,7 +159,7 @@ describe("XML syntax — invariants", () => {
 					}
 					const { options: given, log } = printOptions(set);
 					const { code } = /** @type {{ code: string }} */ (
-						new SourceProcessor().process(source, given)
+						new SourceProcessor().processSync(source, given)
 					);
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
@@ -172,7 +172,7 @@ describe("XML syntax — invariants", () => {
 			);
 
 			it('prints {"mode":"copy"}', () => {
-				const code = new SourceProcessor().process(source, {
+				const code = new SourceProcessor().processSync(source, {
 					mode: "copy",
 					xml: true
 				}).code;
@@ -196,7 +196,7 @@ describe("XML syntax — invariants", () => {
 					const findings = [];
 					for (const one of behavior) {
 						const { code } = /** @type {{ code: string }} */ (
-							new SourceProcessor().process(
+							new SourceProcessor().processSync(
 								source,
 								printOptions(withXml(one)).options
 							)

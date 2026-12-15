@@ -106,7 +106,7 @@ describe("SourceProcessor — a print inside a print", () => {
 			"html",
 			"html-syntax-the-facade-holds-no-printer-until-something-prints"
 		);
-		const alone = new SourceProcessor().process(source, {
+		const alone = new SourceProcessor().processSync(source, {
 			mode: "minify"
 		}).code;
 		/** @type {string[]} */
@@ -116,7 +116,7 @@ describe("SourceProcessor — a print inside a print", () => {
 				/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
 					[NodeType.Element]: () => {
 						inner.push(
-							new SourceProcessor().process(
+							new SourceProcessor().processSync(
 								fixture(
 									"html",
 									"source-processor-a-run-inside-a-run-nested-print-inner"
@@ -130,7 +130,7 @@ describe("SourceProcessor — a print inside a print", () => {
 					}
 				})
 			)
-			.process(source, { mode: "minify" }).code;
+			.processSync(source, { mode: "minify" }).code;
 		expect(inner.length).toBeGreaterThan(0);
 		for (const code of inner) expect(code).toMatchSnapshot();
 		expect(nested).toBe(alone);
@@ -138,14 +138,14 @@ describe("SourceProcessor — a print inside a print", () => {
 
 	it("minifies an embedded document with a print of its own", () => {
 		const { SourceProcessor } = require("../../../lib/html/syntax");
-		const { code } = new SourceProcessor().process(
+		const { code } = new SourceProcessor().processSync(
 			fixture("html", "source-processor-a-run-inside-a-run-srcdoc-renderer"),
 			{
 				mode: "minify",
 				collapseWhitespace: true,
 				renderEmbeddedSource: (body, offer) =>
 					offer.type === "html"
-						? new SourceProcessor().process(body, {
+						? new SourceProcessor().processSync(body, {
 								mode: "minify",
 								collapseWhitespace: true
 							}).code
@@ -162,7 +162,7 @@ describe("SourceProcessor — a print inside a print", () => {
 		 * @returns {string} the outer print
 		 */
 		const print = (nest) =>
-			new SourceProcessor().process(
+			new SourceProcessor().processSync(
 				fixture(
 					"html",
 					"source-processor-a-run-inside-a-run-sorted-attributes-outer"
@@ -173,7 +173,7 @@ describe("SourceProcessor — a print inside a print", () => {
 					sortTokenLists: true,
 					renderEmbeddedSource: (body) => {
 						if (nest) {
-							new SourceProcessor().process(
+							new SourceProcessor().processSync(
 								fixture(
 									"html",
 									"source-processor-a-run-inside-a-run-sorted-attributes-inner"
@@ -425,7 +425,7 @@ describe("SourceProcessor — merging adjacent <script>", () => {
 		);
 		/** @type {import("../../../lib/util/dataURL").DeferredEmbeddedSource[]} */
 		const holes = [];
-		const printed = new SourceProcessor().process(html, {
+		const printed = new SourceProcessor().processSync(html, {
 			mode: "minify",
 			mergeScripts: true,
 			deferEmbeddedSource: holes
@@ -612,7 +612,7 @@ describe("SourceProcessor — renderEmbeddedSource", () => {
 	 * @returns {string} the minified serialization
 	 */
 	const minify = (html, renderEmbeddedSource) =>
-		new SourceProcessor().process(html, {
+		new SourceProcessor().processSync(html, {
 			mode: "minify",
 			renderEmbeddedSource
 		}).code;
@@ -643,7 +643,7 @@ describe("SourceProcessor — renderEmbeddedSource", () => {
 		explode = false;
 
 		expect(
-			processor.process(
+			processor.processSync(
 				fixture(
 					"html",
 					"source-processor-render-embedded-source-is-usable-again-after-a-deferred-print"
@@ -670,7 +670,7 @@ describe("SourceProcessor — renderEmbeddedSource", () => {
 		const builtin = builtinEmbeddedRenderer();
 		/** @type {string[]} */
 		const offered = [];
-		const now = new SourceProcessor().process(html, {
+		const now = new SourceProcessor().processSync(html, {
 			...options,
 			renderEmbeddedSource: builtin
 		});
@@ -713,7 +713,7 @@ describe("SourceProcessor — renderEmbeddedSource", () => {
 					if (srcdoc !== 0) readBack = path.value(srcdoc);
 				}
 			})
-			.process(out, {});
+			.processSync(out, {});
 		expect(readBack).toBeDefined();
 		expect(readBack).toBe(payload);
 	});
@@ -746,7 +746,7 @@ describe("SourceProcessor — inline CSS honors the target's abilities", () => {
 	 * @returns {string} the minified serialization
 	 */
 	const minifyFor = (browser) =>
-		new SourceProcessor().process(
+		new SourceProcessor().processSync(
 			fixture(
 				"html",
 				"source-processor-inline-css-honors-the-target-s-abilities-shortens-both-the"
@@ -847,7 +847,7 @@ describe("SourceProcessor — print modes", () => {
 
 	it("prints nothing unless output is asked for", () => {
 		expect(
-			new SourceProcessor().process(
+			new SourceProcessor().processSync(
 				fixture(
 					"html",
 					"html-syntax-the-facade-holds-no-printer-until-something-prints"
@@ -869,7 +869,7 @@ describe("SourceProcessor — the leading newline of `<pre>`", () => {
 				require.resolve("../../../lib/html/syntax")
 			)});
 			const source = require("fs").readFileSync(0, "utf8");
-			const { code } = new SourceProcessor().process(source, {
+			const { code } = new SourceProcessor().processSync(source, {
 				mode: "minify",
 				renderEmbeddedSource: () => undefined
 			});
@@ -901,7 +901,8 @@ describe("SourceProcessor — reusing work across a print", () => {
 	 * @returns {string} the minified serialization
 	 */
 	const minify = (html, options) =>
-		new SourceProcessor().process(html, { mode: "minify", ...options }).code;
+		new SourceProcessor().processSync(html, { mode: "minify", ...options })
+			.code;
 
 	it("opens no template delimiter across a dropped comment", () => {
 		const html = fixture(
@@ -952,7 +953,7 @@ describe("SourceProcessor — reusing work across a print", () => {
 				mode: /** @type {"minify"} */ ("minify"),
 				renderEmbeddedSource: record
 			};
-			new SourceProcessor().process(xml ? svg : html, options);
+			new SourceProcessor().processSync(xml ? svg : html, options);
 			await new SourceProcessor().processAsync(xml ? svg : html, options);
 		}
 
@@ -1212,7 +1213,7 @@ describe("SourceProcessor — parseError while printing", () => {
 		});
 		/** @type {string[]} */
 		const printed = [];
-		const { code } = new SourceProcessor().process(html, {
+		const { code } = new SourceProcessor().processSync(html, {
 			mode: "minify",
 			parseError: (input, code, start) => {
 				printed.push(`${code}@${start}`);
@@ -1237,7 +1238,7 @@ describe("SourceProcessor — printing what re-parses to the same tree", () => {
 	 * @returns {string} the printed document
 	 */
 	const print = (source, options) =>
-		new SourceProcessor().process(source, options).code;
+		new SourceProcessor().processSync(source, options).code;
 
 	it("keeps the end tag of a cell or caption last in a template", () => {
 		// `</template>` clears the formatting list back to one marker only, so
@@ -1351,7 +1352,7 @@ describe("SourceProcessor — attribute values the minifier rewrites", () => {
 					out.push(list);
 				}
 			})
-			.process(source);
+			.processSync(source);
 		return out;
 	};
 
@@ -1515,7 +1516,7 @@ describe("SourceProcessor — the streamed walk", () => {
 				if (path.name() === "b") path.stop();
 			}
 		});
-		processor.process(
+		processor.processSync(
 			fixture(
 				"html",
 				"source-processor-the-streamed-walk-ends-a-walk-a-visitor-stopped-and-fires-its-2"
@@ -1523,7 +1524,7 @@ describe("SourceProcessor — the streamed walk", () => {
 		);
 		expect(log.slice(-2)).toEqual(["p", "b"]);
 		log.length = 0;
-		processor.process(
+		processor.processSync(
 			fixture(
 				"html",
 				"source-processor-the-streamed-walk-ends-a-walk-a-visitor-stopped-and-fires-its"
@@ -1649,9 +1650,9 @@ describe("htmlMinify — what a second reader sees", () => {
 		const name =
 			"prints-mixed-template-delimiters-in-a-foreign-style-as-written";
 		for (const mode of /** @type {const} */ (["beautify", "minify"])) {
-			expect(new SourceProcessor().process(source(name), { mode }).code).toBe(
-				source(name)
-			);
+			expect(
+				new SourceProcessor().processSync(source(name), { mode }).code
+			).toBe(source(name));
 		}
 	});
 
@@ -1661,7 +1662,7 @@ describe("htmlMinify — what a second reader sees", () => {
 	])("%s", (name) => {
 		const { SourceProcessor } = require("../../../lib/html/syntax");
 		// a renderer dropping the leading comment, and the escaped delimiter in it
-		const { code } = new SourceProcessor().process(source(name), {
+		const { code } = new SourceProcessor().processSync(source(name), {
 			mode: "minify",
 			renderEmbeddedSource: (
 				/** @type {string} */ body,
@@ -1678,7 +1679,7 @@ describe("htmlMinify — what a second reader sees", () => {
 
 	it("keeps overlapping escaped template delimiters in an attribute escaped", () => {
 		const { SourceProcessor } = require("../../../lib/html/syntax");
-		const { code } = new SourceProcessor().process(
+		const { code } = new SourceProcessor().processSync(
 			source(
 				"keeps-overlapping-escaped-template-delimiters-in-an-attribute-escaped"
 			),
@@ -1692,7 +1693,7 @@ describe("htmlMinify — what a second reader sees", () => {
 		const name =
 			"keeps-escaped-template-delimiters-escaped-when-collapsing-whitespace";
 		for (const collapseWhitespace of /** @type {const} */ ([true, "all"])) {
-			const { code } = new SourceProcessor().process(source(name), {
+			const { code } = new SourceProcessor().processSync(source(name), {
 				mode: "minify",
 				collapseWhitespace
 			});
@@ -1704,7 +1705,9 @@ describe("htmlMinify — what a second reader sees", () => {
 		const { SourceProcessor } = require("../../../lib/html/syntax");
 		const name = "keeps-a-foreign-body-ending-in-a-lone-end-tag-opener-as-text";
 		for (const mode of /** @type {const} */ (["beautify", "minify"])) {
-			const { code } = new SourceProcessor().process(source(name), { mode });
+			const { code } = new SourceProcessor().processSync(source(name), {
+				mode
+			});
 			expect(code).toContain("&lt;/</style></svg>");
 			expect(tree(code)).toBe(tree(source(name)));
 		}
@@ -1714,7 +1717,9 @@ describe("htmlMinify — what a second reader sees", () => {
 		const { SourceProcessor } = require("../../../lib/html/syntax");
 		const name = "closes-a-cdata-section-a-foreign-style-leaves-open";
 		for (const mode of /** @type {const} */ (["beautify", "minify"])) {
-			const { code } = new SourceProcessor().process(source(name), { mode });
+			const { code } = new SourceProcessor().processSync(source(name), {
+				mode
+			});
 			expect(code).toContain("]]></style></svg>");
 			expect(tree(code)).toBe(tree(source(name)));
 		}
@@ -1769,8 +1774,9 @@ describe("SourceProcessor — node path edits", () => {
 	 * @returns {string} what it prints as
 	 */
 	const edited = (source, visitors, mode = "beautify", options = {}) =>
-		new SourceProcessor().use(visitors).process(source, { mode, ...options })
-			.code;
+		new SourceProcessor()
+			.use(visitors)
+			.processSync(source, { mode, ...options }).code;
 
 	/**
 	 * @param {HtmlPath} path the path
@@ -2166,7 +2172,7 @@ describe("SourceProcessor — node path edits", () => {
 					}
 				}
 			})
-			.process(
+			.processSync(
 				fixture(
 					"html",
 					"source-processor-node-path-edits-reads-the-edited-tree-in-a-walk-that-prints"
@@ -2450,7 +2456,7 @@ describe("SourceProcessor — node path edits", () => {
 					}
 				}
 			})
-			.process(
+			.processSync(
 				fixture(
 					"html",
 					"source-processor-node-path-edits-moves-nodes-and-takes-them-out-2"
@@ -2827,7 +2833,7 @@ describe("SourceProcessor — node path edits", () => {
 						if (on(path, "p")) path.insert(Field.childNodes, kept[2]);
 					}
 				})
-				.process(
+				.processSync(
 					fixture(
 						"html",
 						"source-processor-node-path-edits-refuses-what-the-markup-cannot-hold-13"
@@ -2908,7 +2914,7 @@ describe("SourceProcessor — node path edits", () => {
 					[NodeType.Document]: (path) =>
 						path.insert(Field.childNodes, "<!--a-->")
 				})
-				.process(
+				.processSync(
 					fixture(
 						"html",
 						"source-processor-node-path-edits-refuses-an-edit-outside-a-walk-of-a-parsed-tree"

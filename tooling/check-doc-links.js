@@ -103,10 +103,10 @@ const collectLinks = (source, file) => {
 								}
 							}
 						})
-						.process(input, { fragmentContext: "body" });
+						.processSync(input, { fragmentContext: "body" });
 				}
 			})
-			.process(input, { dialect: "gfm", frontmatter: true });
+			.processSync(input, { dialect: "gfm", frontmatter: true });
 	};
 	scan(source, 0);
 	return links;
@@ -340,10 +340,13 @@ const checkLinks = async (
  * @returns {string} a source location and normalized Markdown excerpt
  */
 const formatFinding = ({ link, result }) => {
-	const { code } = new markdown.syntax.SourceProcessor().process(link.source, {
-		mode: "beautify",
-		dialect: "gfm"
-	});
+	const { code } = new markdown.syntax.SourceProcessor().processSync(
+		link.source,
+		{
+			mode: "beautify",
+			dialect: "gfm"
+		}
+	);
 	return `${link.file}:${link.line}:${link.column}: ${result.status === "broken" ? "ERROR" : "WARN"} ${result.reason}: ${link.url}\n  ${code.split(/\s+/).join(" ").slice(0, 240)}`;
 };
 

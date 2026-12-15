@@ -138,7 +138,7 @@ describe("Markdown iterative walk", () => {
 					text += String(node.value());
 				}
 			});
-			const { tree } = processor.process(source, { mode: "tree" });
+			const { tree } = processor.processSync(source, { mode: "tree" });
 			try {
 				expect({ entered, exited, current, deepest, text }).toEqual({
 					entered: depth,
@@ -147,10 +147,12 @@ describe("Markdown iterative walk", () => {
 					deepest: depth,
 					text: expectedText
 				});
-				new SourceProcessor().process(fixture("markdown", "editor-unrelated"));
+				new SourceProcessor().processSync(
+					fixture("markdown", "editor-unrelated")
+				);
 				entered = exited = current = deepest = 0;
 				text = "";
-				const result = processor.process(tree, { mode: "beautify" });
+				const result = processor.processSync(tree, { mode: "beautify" });
 				expect({ entered, exited, current, deepest, text }).toEqual({
 					entered: depth,
 					exited: depth,
@@ -223,10 +225,10 @@ describe("Markdown iterative walk", () => {
 				}
 			});
 			if (printing)
-				expect(processor.process(source, { mode: "beautify" }).code).toBe(
+				expect(processor.processSync(source, { mode: "beautify" }).code).toBe(
 					source.trimEnd()
 				);
-			else expect(processor.process(source)).toBeUndefined();
+			else expect(processor.processSync(source)).toBeUndefined();
 			expect(records).toEqual(expected);
 			expect(afterStop).toBe(0);
 		}
@@ -264,7 +266,7 @@ describe("Markdown iterative walk", () => {
 								throw failure;
 							}
 						})
-						.process(fixture("markdown", "editor-nested"))
+						.processSync(fixture("markdown", "editor-nested"))
 				).toThrow(failure);
 				expect([
 					node.node,
@@ -292,7 +294,7 @@ describe("Markdown iterative walk", () => {
 					[NodeType.Emphasis]: visitors,
 					[NodeType.Text]: visitors
 				})
-				.process(source, { mode: "beautify" });
+				.processSync(source, { mode: "beautify" });
 			expect(result.code).toBe(source.trimEnd());
 			expect(nested).toBe(true);
 			expect(records).toEqual(expected);
@@ -306,7 +308,7 @@ describe("Markdown iterative walk", () => {
 				"markdown",
 				"review-deep-emphasis-control"
 			).trimEnd();
-			const { tree } = new SourceProcessor().process(
+			const { tree } = new SourceProcessor().processSync(
 				fixture("markdown", "editor-old"),
 				{ mode: "tree" }
 			);
@@ -327,10 +329,12 @@ describe("Markdown iterative walk", () => {
 							strong++;
 						}
 					})
-					.process(tree, { mode: "beautify" });
+					.processSync(tree, { mode: "beautify" });
 				expect(result.code).toBe(source);
 				expect(strong).toBe(4);
-				expect(() => new SourceProcessor().process(tree)).toThrow(/consumed/);
+				expect(() => new SourceProcessor().processSync(tree)).toThrow(
+					/consumed/
+				);
 			} finally {
 				tree.release();
 			}
@@ -345,16 +349,16 @@ describe("Markdown iterative walk", () => {
 					node.insert("before", 0, node.child(0));
 				}
 			})
-			.process(source, { mode: "tree" });
+			.processSync(source, { mode: "tree" });
 		/** @type {number[]} */
 		const seen = [];
 		try {
 			new SourceProcessor()
 				.use({ [NodeType.Paragraph]: (node) => seen.push(node.index) })
-				.process(tree);
+				.processSync(tree);
 			expect(seen).toEqual([1]);
 			expect(
-				new SourceProcessor().process(tree, { mode: "beautify" }).code
+				new SourceProcessor().processSync(tree, { mode: "beautify" }).code
 			).toBe(`\n\n${source}`);
 		} finally {
 			tree.release();

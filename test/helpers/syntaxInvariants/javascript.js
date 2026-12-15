@@ -507,7 +507,7 @@ const PRESETS = [
 const minifyOnePass = (code, options) => {
 	const { SourceProcessor } = require("../../../lib/javascript/syntax");
 
-	return new SourceProcessor().process(code, {
+	return new SourceProcessor().processSync(code, {
 		compress: {},
 		mangle: true,
 		...options,

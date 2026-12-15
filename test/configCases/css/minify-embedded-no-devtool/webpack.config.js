@@ -24,11 +24,14 @@ class AlwaysMappedMinifier {
 					if (type !== CSS_TYPE) return source;
 					const text = /** @type {string} */ (source.source());
 					const name = module.identifier();
-					const { code, map } = new cssSyntax.SourceProcessor().process(text, {
-						mode: "minify",
-						source: name,
-						content: text
-					});
+					const { code, map } = new cssSyntax.SourceProcessor().processSync(
+						text,
+						{
+							mode: "minify",
+							source: name,
+							content: text
+						}
+					);
 					return code === text
 						? source
 						: new SourceMapSource(code, name, map, text, undefined, true);

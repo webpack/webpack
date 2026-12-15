@@ -58,7 +58,7 @@ new SourceProcessor()
 		const href = path.fieldNamed(Field.attributes, "href");
 		if (href !== 0) links.push([path.value(href), path.loc(href)]);
 	})
-	.process(source);
+	.processSync(source);
 ```
 
 | Member                                                  | Returns                                                                                                                                                                                                               | CSS                                                                                                                         | HTML                                                                                         | JavaScript (ESTree)                                                             |
@@ -66,7 +66,7 @@ new SourceProcessor()
 | `node`, `parent`, `index`                               | the current node, its parent (`null` at a root), its position                                                                                                                                                         | ✓                                                                                                                           | ✓                                                                                            | ✓                                                                               |
 | `ordinal()`                                             | the node's place in parse order: the same in every parse of the same input with the same options, so a node read in one run is found again in the next                                                                | ✓ (a walk reuses ids, so this is a stored number; a kept tree numbers its comments last)                                    | ✓ (a streamed walk reuses ids, so this is a stored number; an attribute is its own id)       | ✓ (the node)                                                                    |
 | `skipChildren()`, `stop()`                              | don't descend into this node; end the walk                                                                                                                                                                            | ✓                                                                                                                           | ✓                                                                                            | ✓                                                                               |
-| `state`                                                 | what the run was given as `process(src, { state })`, typed by the processor's state type                                                                                                                              | ✓                                                                                                                           | ✓                                                                                            | ✓                                                                               |
+| `state`                                                 | what the run was given as `processSync(src, { state })`, typed by the processor's state type                                                                                                                          | ✓                                                                                                                           | ✓                                                                                            | ✓                                                                               |
 | `ancestor(level)`                                       | a node enclosing the current one, `level` steps out from `parent`; `0` past the root                                                                                                                                  | — (no parent links; a stack costs every walk)                                                                               | a parent link walk                                                                           | ✓                                                                               |
 | `within(T)`                                             | whether an ancestor of the current node has `NodeType` `T`                                                                                                                                                            | a hash within a `Declaration` is a color                                                                                    | a parent link walk                                                                           | inside a function, a loop, …                                                    |
 | `type(n)`                                               | the language's `NodeType` member                                                                                                                                                                                      | CSS Syntax names                                                                                                            | DOM names, plus `Attribute`                                                                  | `type`                                                                          |
@@ -116,35 +116,43 @@ A run's state reaches every visitor as `path.state`, so visitors keep no closure
 const processor = new SourceProcessor();
 processor
 	.use([NodeType.Ident], (path) => path.state.count++)
-	.process(source, { state: { count: 0 } });
+	.processSync(source, { state: { count: 0 } });
 ```
 
 One visitor serves several node types through an array, resolved once in `use()` so the walk sees the same per-type slots: `processor.use([NodeType.Text, NodeType.Comment], visitor)`.
 
-A plugin is a function `(api, options) => ({ name, stage, visitors, pre, post })`, called once by `use(plugin, options)`; `api` is the language's syntax module (`webpack.css.syntax`, ...). The object alone works too. Plugins run by ascending numeric `stage` (default `0`), in registration order within a stage, and their visitors share one walk. A name is `<owner>/<plugin>`; registering a name again replaces that plugin, and `unuse(name)` removes it. `pre` and `post` run around every walk with `{ mode, options, state }`, in plugin order; `post` is skipped when the walk throws. The merged visitors are kept between runs until a plugin changes:
+Plugins follow Babel's shape. A plugin is a function `(api, options) => ({ name, stage, visitor, pre, post, inherits })`, called once by `use(plugin, options)`, or that object alone. `api` is the language's syntax module (`webpack.css.syntax`, ...) and carries `api.version`, webpack's version.
+
+- **Order**: plugins run by ascending numeric `stage` (default `0`), in registration order within a stage, and their visitors share one walk. The merged visitors are kept between runs until a plugin changes.
+- **Names**: a name is `<owner>/<plugin>`; registering a name again replaces that plugin (Babel refuses a duplicate), and `unuse(name)` removes it.
+- **Hooks**: `pre` and `post` run around every walk with `{ mode, options, state }`, in plugin order; `this` is the plugin's own object for that run, shared by its `pre` and `post`. `post` is skipped when the walk throws. Visitors read the run's `path.state` instead: a per-plugin `this` there would cost a lookup on every visit.
+- **`inherits`**: a plugin, or a function given the same `api` and `options`, whose visitors and hooks run first, with the same `this`.
+- **Per run**: `processSync(source, { plugins: [plugin, [fn, options]] })` adds plugins for that run alone; one of a registered name replaces it for that run.
+
+`processSync(source, { mode })` takes `"walk"` (the default), `"tree"` (keep the parsed tree; `print` names the print it is read for), `"copy"`, `"minify"` or `"beautify"`. `processAsync` takes the same and waits for whatever answers with a promise: a plugin function, a hook, a `renderEmbeddedSource` answer and the printer's loader, which a language may load with `import()`. `processSync` throws on any of them, as Babel's `transformSync` does; `process` is its deprecated former name.
 
 ```js
 processor.use(
-	(api, { limit }) => {
-		let active = false;
-		return {
-			name: "my-nickname/inline-images",
-			stage: 10,
-			pre: ({ mode }) => {
-				active = mode === "minify";
-			},
-			visitors: {
-				[api.parser.NodeType.Url]: (path) => {
-					if (active) inline(path, limit);
-				}
+	(api, { limit }) => ({
+		name: "my-nickname/inline-images",
+		stage: 10,
+		pre({ mode }) {
+			this.active = mode === "minify";
+		},
+		visitor: {
+			[api.parser.NodeType.Url]: (path) => {
+				// read the run's state, not `this`, in a visitor
+				if (path.state.inline) inline(path, limit);
 			}
-		};
-	},
+		},
+		async post() {
+			if (this.active) await report();
+		}
+	}),
 	{ limit: 4096 }
 );
+const { code } = await processor.processAsync(source, { mode: "minify" });
 ```
-
-`process(source, { mode })` takes `"walk"` (the default), `"tree"` (keep the parsed tree; `print` names the print it is read for), `"copy"`, `"minify"` or `"beautify"`.
 
 Conventions every language keeps, and a new member follows:
 
@@ -179,13 +187,13 @@ Conventions every language keeps, and a new member follows:
 
 ## CSS
 
-- `syntax.js` publishes the parser, the printer and `SourceProcessor` only — read a former re-export off `parser` or `printer`.
+- `syntax.js` publishes the parser, the printer, `SourceProcessor` and `version` only — read a former re-export off `parser` or `printer`.
 - `syntax-tokenizer.js` holds the tokenizer (§4): the stateless `readToken` and its `consume*` helpers, and `Tokenizer`, the token stream the parser pulls from. It reports parse errors into the tree `syntax-parser.js` names with `setParseTree`, and `syntax-parser.js` re-exports what it publishes.
 - `syntax-targets.js` holds the `ALLOWS_*` bits of `SyntaxParser#_targetAllows`: what every browser a print targets reads, resolved once per print, and read by the parser and the printer.
 
 ## HTML
 
-- `syntax.js` mirrors `css`, publishing the parser, the printer and `SourceProcessor` only. `syntax-tokenizer.js` holds the tokenizers and the entity table: `Tokenizer`, which `SyntaxParser` extends so each token reaches the tree builder as a method call: an HTML one through `tokenize` and the `on*` handlers, an XML one through `tokenizeXml` and the `onXml*` handlers. `syntax-parser.js` holds §13.2 tree construction.
+- `syntax.js` mirrors `css`, publishing the parser, the printer, `SourceProcessor` and `version` only. `syntax-tokenizer.js` holds the tokenizers and the entity table: `Tokenizer`, which `SyntaxParser` extends so each token reaches the tree builder as a method call: an HTML one through `tokenize` and the `on*` handlers, an XML one through `tokenizeXml` and the `onXml*` handlers. `syntax-parser.js` holds §13.2 tree construction.
 - `syntax-options.js` holds the `MINIFY_*` bits of `SyntaxParser#_minifyOptions`: the print's minifier options, resolved once per run, and read by the parser and the printer.
 
 ## XML
@@ -250,7 +258,7 @@ Checks for `eval` first scan the tree's identifier names once. Trees without tha
 
 ## Markdown
 
-- `syntax.js` publishes the parser, the printer and `SourceProcessor` only.
+- `syntax.js` publishes the parser, the printer, `SourceProcessor` and `version` only.
 - Token names follow micromark's `TokenTypeMap` (enter/exit events); the tree uses mdast-like `NodeType` names (`Root`, `Heading`, `Paragraph`, …) in SoA columns shared with CSS/HTML/JavaScript.
 - `parseMarkdown` / `tokenize` cover a CommonMark subset first (ATX headings, thematic breaks, fenced code, paragraphs, block quotes, basic lists, and inline emphasis/strong/code/links/images/breaks). Full CommonMark/GFM and a minifier come later.
 - Reference-label lookup follows micromark identifier normalization: collapse Markdown whitespace, trim it, then apply JavaScript lowercase and uppercase conversion. `normalizeLinkLabel` returns the result in lowercase. This equates `ı` (U+0131) with `i`; Unicode case folding leaves them distinct. A reference-label fixture pins that compatibility behavior.

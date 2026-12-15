@@ -90,7 +90,7 @@ const printerFor = (options) => {
 	};
 	return (css) =>
 		/** @type {{ code: string }} */ (
-			new SourceProcessor().process(css, printOptions)
+			new SourceProcessor().processSync(css, printOptions)
 		).code;
 };
 
@@ -254,7 +254,7 @@ const cssSpans = (css) =>
 				for (const type of Object.values(NodeType)) {
 					visitors[type] = { enter, exit };
 				}
-				new SourceProcessor().use(visitors).process(css, {});
+				new SourceProcessor().use(visitors).processSync(css, {});
 			},
 			start: (nodePath) => nodePath.range()[0],
 			end: (nodePath) => nodePath.range()[1],
@@ -324,7 +324,7 @@ const cssNodeRuns = (css) => {
 			}
 		};
 	}
-	new SourceProcessor().use(visitors).process(css, {});
+	new SourceProcessor().use(visitors).processSync(css, {});
 	return runs;
 };
 
@@ -447,7 +447,7 @@ const cssPurityDigest = (css, print) => {
 		visitors[type] = { enter: () => {}, exit: read };
 	}
 	try {
-		new SourceProcessor().use(visitors).process(css, {});
+		new SourceProcessor().use(visitors).processSync(css, {});
 		digest.update(print(css));
 	} catch (error) {
 		// Where the stack runs out is the machine's, not the parser's answer.
@@ -616,7 +616,7 @@ const opaqueDeclarationRanges = (css) => {
 			}
 		}
 	};
-	new SourceProcessor().use(visitors).process(css, {});
+	new SourceProcessor().use(visitors).processSync(css, {});
 	// Visited in the order the walk finishes them, which puts a nested block's
 	// declarations after its parent's later ones.
 	return ranges.sort((a, b) => a[0] - b[0]);
@@ -1184,7 +1184,7 @@ const cssMeaning = (css) => {
 			}
 		};
 	}
-	new SourceProcessor().use(visitors).process(css, {});
+	new SourceProcessor().use(visitors).processSync(css, {});
 	return JSON.stringify(withLayout(lists[0], false));
 };
 

@@ -20,7 +20,7 @@ describe("check-syntax-test-inputs", () => {
 			found(
 				[
 					'parseAStylesheet("a{}");',
-					"new SourceProcessor().process(`a{${b}}`, {});",
+					"new SourceProcessor().processSync(`a{${b}}`, {});",
 					'tokenize("<i>".repeat(5000));',
 					'parse(fixture("javascript", "x") + ";");',
 					'cssMinify({ "a.css": "a{}" });',
@@ -30,7 +30,7 @@ describe("check-syntax-test-inputs", () => {
 			)
 		).toEqual([
 			"1 parseAStylesheet",
-			"2 SourceProcessor.process",
+			"2 SourceProcessor.processSync",
 			"3 tokenize",
 			"4 parse",
 			"5 cssMinify",
@@ -45,7 +45,7 @@ describe("check-syntax-test-inputs", () => {
 				[
 					'const deep = `a{${"(".repeat(9)}}`;',
 					"readToken(deep, 0, {});",
-					"const min = (src) => new SourceProcessor().process(src).code;",
+					"const min = (src) => new SourceProcessor().processSync(src).code;",
 					'min("a{}");',
 					'for (const source of ["a", "b"]) parseProgram(source);',
 					'it.each([["x", "a;"]])("%s", (_, code) => parse(code));',

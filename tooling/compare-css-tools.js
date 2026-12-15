@@ -547,20 +547,20 @@ const TOOLS = withPrintStages([
 		prepare: (source) => {
 			const processor = new SourceProcessor();
 			const options = { mode: /** @type {const} */ ("minify") };
-			const { tree } = processor.process(source, {
+			const { tree } = processor.processSync(source, {
 				...options,
 				print: options.mode,
 				mode: "tree"
 			});
 			return {
-				run: () => processor.process(tree, options).code,
+				run: () => processor.processSync(tree, options).code,
 				dispose: () => tree.release()
 			};
 		},
 		create: () => {
 			const processor = new SourceProcessor();
 			const options = { mode: /** @type {const} */ ("minify") };
-			return (source) => processor.process(source, options).code;
+			return (source) => processor.processSync(source, options).code;
 		}
 	},
 	{
@@ -568,7 +568,7 @@ const TOOLS = withPrintStages([
 		// which is exactly the parse stage.
 		name: "webpack",
 		stage: "parse",
-		create: () => (css) => new SourceProcessor().process(css)
+		create: () => (css) => new SourceProcessor().processSync(css)
 	},
 	{
 		name: "postcss",
@@ -617,7 +617,9 @@ const TOOLS = withPrintStages([
 			const CopyProcessor = require("../lib/util/SourceProcessor");
 			const { grammar, A } = require("../lib/css/syntax").parser;
 
-			const { tree } = new SourceProcessor().process(source, { mode: "tree" });
+			const { tree } = new SourceProcessor().processSync(source, {
+				mode: "tree"
+			});
 			/** @type {import("../lib/css/syntax").SourceProcessor} */
 			const copier = new CopyProcessor({
 				parser: (_source, visitors, writer, options, path) =>
@@ -625,13 +627,13 @@ const TOOLS = withPrintStages([
 				path: A
 			});
 			return {
-				run: () => copier.process(source, { mode: "copy" }).code,
+				run: () => copier.processSync(source, { mode: "copy" }).code,
 				dispose: () => tree.release()
 			};
 		},
 		create: () => {
 			const processor = new SourceProcessor();
-			return (source) => processor.process(source, { mode: "copy" }).code;
+			return (source) => processor.processSync(source, { mode: "copy" }).code;
 		}
 	},
 	{
@@ -640,18 +642,18 @@ const TOOLS = withPrintStages([
 		prepare: (source) => {
 			const processor = new SourceProcessor();
 			const options = { mode: /** @type {const} */ ("beautify") };
-			const { tree } = processor.process(source, {
+			const { tree } = processor.processSync(source, {
 				...options,
 				print: options.mode,
 				mode: "tree"
 			});
 			return {
-				run: () => processor.process(tree, options).code,
+				run: () => processor.processSync(tree, options).code,
 				dispose: () => tree.release()
 			};
 		},
 		create: () => (css) =>
-			new SourceProcessor().process(css, { mode: "beautify" }).code
+			new SourceProcessor().processSync(css, { mode: "beautify" }).code
 	},
 	{
 		// PostCSS preserves authored spelling and layout in its AST's raw fields.
@@ -1270,7 +1272,7 @@ const webpackTree = (css) => {
 			exit: () => {}
 		}
 	};
-	new SourceProcessor().use(visitors).process(css, {});
+	new SourceProcessor().use(visitors).processSync(css, {});
 	const events = new TreeEvents();
 	/**
 	 * @param {HeldNode[]} nodes one block's contents

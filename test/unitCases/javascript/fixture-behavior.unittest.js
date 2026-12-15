@@ -27,7 +27,7 @@ const moduleRejection = (rejectOutside) => {
 		"javascript",
 		"prettier-tests-format-js-empty-paren-comment-empty-paren-comment-js-8c6dc82fb08b"
 	);
-	const { code } = new javascript.syntax.SourceProcessor().process(source, {
+	const { code } = new javascript.syntax.SourceProcessor().processSync(source, {
 		mode: "minify"
 	});
 	// Node's module watchdog can orphan an outer-realm resolver promise when

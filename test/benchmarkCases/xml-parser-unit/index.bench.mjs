@@ -72,14 +72,14 @@ export default (bench) => {
 
 	// Grammar: parse + visitor walk (SourceProcessor).
 	bench.add('unit benchmark "xml-parser-unit", process (no visitors)', () => {
-		new SourceProcessor().use({}).process(svg, { xml: true });
+		new SourceProcessor().use({}).processSync(svg, { xml: true });
 	});
 	bench.add(
 		'unit benchmark "xml-parser-unit", process (Element+Comment visitors)',
 		() => {
 			new SourceProcessor()
 				.use({ [NodeType.Element]: NOOP, [NodeType.Comment]: NOOP })
-				.process(svg, { xml: true });
+				.processSync(svg, { xml: true });
 		}
 	);
 

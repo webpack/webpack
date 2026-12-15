@@ -7621,7 +7621,7 @@ describe("JavaScript SourceProcessor", () => {
 					seen.push(path.name(), isWalkingSyntaxTree());
 				}
 			})
-			.process(
+			.processSync(
 				fixture(
 					"javascript",
 					"javascript-source-processor-walks-past-an-array-s-holes-and-says-it-walks-while"
@@ -7692,7 +7692,7 @@ describe("JavaScript SourceProcessor", () => {
 					if (path.name() === "z") read.state = path.state;
 				}
 			})
-			.process(source, { state: "run" });
+			.processSync(source, { state: "run" });
 		expect(read).toEqual({
 			programParent: null,
 			childTypes: [
@@ -7732,13 +7732,13 @@ describe("JavaScript SourceProcessor", () => {
 				if (path.name() === "stop") path.stop();
 			}
 		});
-		processor.process(
+		processor.processSync(
 			fixture(
 				"javascript",
 				"javascript-source-processor-skips-a-node-s-children-stops-and-fires-every"
 			)
 		);
-		processor.process(
+		processor.processSync(
 			fixture(
 				"javascript",
 				"javascript-source-processor-skips-a-node-s-children-stops-and-fires-every-2"
@@ -7754,7 +7754,7 @@ describe("JavaScript SourceProcessor", () => {
 			[NodeType.WithStatement]: (path) => {
 				types.push(path.type());
 				expect(() =>
-					processor.process(
+					processor.processSync(
 						fixture(
 							"javascript",
 							"javascript-source-processor-reads-a-script-as-a-script-and-refuses-a-walk-inside"
@@ -7763,7 +7763,7 @@ describe("JavaScript SourceProcessor", () => {
 				).toThrow(/already running/);
 			}
 		});
-		processor.process(
+		processor.processSync(
 			fixture(
 				"javascript",
 				"javascript-source-processor-reads-a-script-as-a-script-and-refuses-a-walk"
@@ -7772,7 +7772,7 @@ describe("JavaScript SourceProcessor", () => {
 		);
 		expect(types).toEqual([NodeType.WithStatement]);
 		expect(() =>
-			processor.process(
+			processor.processSync(
 				fixture(
 					"javascript",
 					"javascript-source-processor-reads-a-script-as-a-script-and-refuses-a-walk"
@@ -7780,7 +7780,7 @@ describe("JavaScript SourceProcessor", () => {
 			)
 		).toThrow(SyntaxError);
 		expect(() =>
-			processor.process(
+			processor.processSync(
 				fixture(
 					"javascript",
 					"javascript-source-processor-reads-a-script-as-a-script-and-refuses-a-walk-inside"
@@ -8512,7 +8512,7 @@ describe("parseProgram", () => {
 						)
 					);
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						"parse-program-lets-the-last-tree-go-once-an-estree-parse-starts"
@@ -8532,7 +8532,7 @@ describe("parseProgram", () => {
 				.use([NodeType.Identifier], () => {
 					readParsedTree(new SyntaxTree(), "");
 				})
-				.process(
+				.processSync(
 					fixture(
 						"javascript",
 						"parse-program-lets-the-last-tree-go-once-an-estree-parse-starts"
@@ -8668,7 +8668,7 @@ describe("parseProgram", () => {
 					).toThrow(/process\(\) is running/);
 				}
 			})
-			.process(
+			.processSync(
 				fixture(
 					"javascript",
 					"parse-program-leaves-the-parsed-tree-to-a-source-processor-run-and-refuses-one"

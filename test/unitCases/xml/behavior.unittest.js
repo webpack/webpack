@@ -220,7 +220,7 @@ describe("XML DOM equivalence", () => {
 		"xml-nested-whitespace-entity"
 	])("preserves browser attribute values for %s", async (name) => {
 		const before = fixture("xml", name);
-		const after = new SourceProcessor().process(before, {
+		const after = new SourceProcessor().processSync(before, {
 			xml: true,
 			mode: "minify"
 		}).code;
@@ -234,7 +234,7 @@ describe("XML DOM equivalence", () => {
 			"xml",
 			"xml-syntax-parsing-should-expose-xml-attribute-values-through-the-shared-path"
 		);
-		const { code } = new SourceProcessor().process(before, {
+		const { code } = new SourceProcessor().processSync(before, {
 			xml: true,
 			mode: "minify"
 		});
@@ -256,7 +256,7 @@ describe("XML DOM equivalence", () => {
 		"repairs a malformed reference beside a whitespace entity in %s",
 		async (name) => {
 			const before = fixture("xml", name);
-			const { code } = new SourceProcessor().process(before, {
+			const { code } = new SourceProcessor().processSync(before, {
 				xml: true,
 				mode: "minify"
 			});
@@ -283,7 +283,10 @@ describe("XML DOM equivalence", () => {
 				}
 			}
 		});
-		const { code } = processor.process(before, { xml: true, mode: "minify" });
+		const { code } = processor.processSync(before, {
+			xml: true,
+			mode: "minify"
+		});
 		expect(
 			await page.evaluate(
 				(xml) =>
@@ -301,7 +304,10 @@ describe("XML DOM equivalence", () => {
 		processor.use({
 			[parser.NodeType.Doctype]: (path) => path.remove()
 		});
-		const { code } = processor.process(before, { xml: true, mode: "minify" });
+		const { code } = processor.processSync(before, {
+			xml: true,
+			mode: "minify"
+		});
 		expect(
 			await page.evaluate(
 				(xml) =>

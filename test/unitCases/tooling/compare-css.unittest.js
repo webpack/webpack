@@ -135,7 +135,7 @@ const KEPT = [
  * @returns {string} it, minified
  */
 const minify = (css, options) =>
-	new SourceProcessor().process(css, { mode: "minify", ...options }).code;
+	new SourceProcessor().processSync(css, { mode: "minify", ...options }).code;
 
 describe("compare-css-tools — the notices relation", () => {
 	it("should report a printed stylesheet carrying fewer legal notices", () => {

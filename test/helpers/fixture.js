@@ -430,7 +430,7 @@ const snapshotOfPieces = (source, writeAll) => {
  * @template [O=FixtureOptions]
  * @typedef {{
  * use(visitors: Visitors): Processing<O>,
- * process(source: string, options: O): ProcessResult | undefined,
+ * processSync(source: string, options: O): ProcessResult | undefined,
  * processAsync(source: string, options: O & PrintOptionSet): Promise<ProcessResult>,
  * }} Processing
  */
@@ -1617,9 +1617,9 @@ const codeText = (result, minimizes) => {
  * @returns {Promise<SnapshotEntry[]>} the values to snapshot, in order
  */
 const readPrint = async (printers, dir, source, set) => {
-	const { print = "process", visit, minimizer, check, ...rest } = set;
+	const { print = "processSync", visit, minimizer, check, ...rest } = set;
 	const checks = check === undefined ? undefined : checkOf(check);
-	const names = ["process", "processAsync", printers.minimizer];
+	const names = ["processSync", "processAsync", printers.minimizer];
 	if (!names.includes(print)) {
 		throw new Error(`unknown print "${print}", not one of ${names.join(", ")}`);
 	}
@@ -1680,8 +1680,8 @@ const readPrint = async (printers, dir, source, set) => {
 			const processor = new printers.Processor();
 			if (visitors !== undefined) processor.use(visitors);
 			result =
-				print === "process"
-					? processor.process(source, options)
+				print === "processSync"
+					? processor.processSync(source, options)
 					: await processor.processAsync(source, options);
 		}
 		// A set without `mode` only walks, which prints nothing.

@@ -137,7 +137,7 @@ const parseFragment = (html) => {
 				if (open !== undefined) open.text += path.value();
 			}
 		})
-		.process(html, {});
+		.processSync(html, {});
 	return elements;
 };
 

@@ -98,7 +98,7 @@ class SampleEmbeddedMinifyPlugin {
 						// generator embedding this has to take either.
 						return new RawSource(
 							Buffer.from(
-								new htmlSyntax.SourceProcessor().process(
+								new htmlSyntax.SourceProcessor().processSync(
 									typeof markup === "string" ? markup : markup.toString("utf8"),
 									{
 										mode: "minify",
@@ -134,7 +134,7 @@ const minifyCss = (source, module, options) => {
 	const name = module.identifier();
 	// A map is asked for only when the input carried one: inventing one makes the
 	// generator inline it as a base64 data URI, costing more than minifying saves.
-	const { code, map } = new cssSyntax.SourceProcessor().process(
+	const { code, map } = new cssSyntax.SourceProcessor().processSync(
 		text,
 		inputMap
 			? { mode: "minify", source: name, content: text, ...options }

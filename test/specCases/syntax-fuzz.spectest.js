@@ -122,7 +122,7 @@ const LEGACY_BROWSERS = ["chrome 100", "firefox 100", "safari 15.4"];
  */
 const cssPrinter = (options) => (css) =>
 	/** @type {{ code: string }} */ (
-		new CssSourceProcessor().process(css, { mode: "minify", ...options })
+		new CssSourceProcessor().processSync(css, { mode: "minify", ...options })
 	).code;
 
 /**
@@ -131,7 +131,7 @@ const cssPrinter = (options) => (css) =>
  */
 const htmlPrinter = (options) => (html) =>
 	/** @type {{ code: string }} */ (
-		new HtmlSourceProcessor().process(html, { mode: "minify", ...options })
+		new HtmlSourceProcessor().processSync(html, { mode: "minify", ...options })
 	).code;
 
 // The option sets the equivalence suite holds its corpora to, and the legacy

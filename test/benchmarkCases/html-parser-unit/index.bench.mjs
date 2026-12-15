@@ -77,14 +77,14 @@ export default (bench) => {
 
 	// Grammar: parse + visitor walk (SourceProcessor).
 	bench.add('unit benchmark "html-parser-unit", process (no visitors)', () => {
-		new SourceProcessor().use({}).process(html);
+		new SourceProcessor().use({}).processSync(html);
 	});
 	bench.add(
 		'unit benchmark "html-parser-unit", process (Element+Comment visitors)',
 		() => {
 			new SourceProcessor()
 				.use({ [NodeType.Element]: NOOP, [NodeType.Comment]: NOOP })
-				.process(html);
+				.processSync(html);
 		}
 	);
 

@@ -103,7 +103,7 @@ const printerFor = (options) => {
 	};
 	return (html) =>
 		/** @type {{ code: string }} */ (
-			new SourceProcessor().process(html, printOptions)
+			new SourceProcessor().processSync(html, printOptions)
 		).code;
 };
 
@@ -546,7 +546,7 @@ const htmlSpans = (html) =>
 				for (const type of Object.values(NodeType)) {
 					visitors[type] = { enter, exit };
 				}
-				new SourceProcessor().use(visitors).process(html, {});
+				new SourceProcessor().use(visitors).processSync(html, {});
 			},
 			start: (nodePath) => nodePath.range()[0],
 			end: (nodePath) => nodePath.range()[1],
@@ -661,7 +661,7 @@ const htmlNodeRuns = (html, fragmentContext) => {
 	}
 	new SourceProcessor()
 		.use(visitors)
-		.process(html, fragmentContext === undefined ? {} : { fragmentContext });
+		.processSync(html, fragmentContext === undefined ? {} : { fragmentContext });
 	return runs;
 };
 
@@ -888,7 +888,7 @@ const htmlPurityDigest = (html, print) => {
 		visitors[type] = { enter: () => {}, exit: read };
 	}
 	try {
-		new SourceProcessor().use(visitors).process(html, {});
+		new SourceProcessor().use(visitors).processSync(html, {});
 		digest.update(print(html));
 	} catch (error) {
 		// Where the stack runs out is the machine's, not the parser's answer.
@@ -1046,7 +1046,7 @@ const htmlMeaning = (html, tree, cssOptions, edgesDrop, sheetsDrop) => {
 			exit: () => {}
 		}
 	};
-	new SourceProcessor().use(visitors).process(html, {});
+	new SourceProcessor().use(visitors).processSync(html, {});
 	flush();
 	return { said, sheets };
 };
@@ -1155,7 +1155,7 @@ const keptComments = (html) => {
 				exit: () => {}
 			}
 		})
-		.process(html, {});
+		.processSync(html, {});
 	return count;
 };
 

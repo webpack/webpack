@@ -380,11 +380,11 @@ testReference("Markdown reference fidelity", () => {
 					const processor = new markdown.syntax.SourceProcessor();
 					const { code } =
 						mode === "copy"
-							? processor.process(testCase.markdown, {
+							? processor.processSync(testCase.markdown, {
 									...options,
 									mode: "copy"
 								})
-							: processor.process(testCase.markdown, { ...options, mode });
+							: processor.processSync(testCase.markdown, { ...options, mode });
 					expect(renderReference(code, options)).toBe(
 						renderReference(testCase.markdown, options)
 					);
@@ -421,10 +421,13 @@ testReference("Markdown reference fidelity", () => {
 			).toEqual([]);
 		});
 		it(`${name} preserves the reference meaning when printed`, () => {
-			const { code } = new markdown.syntax.SourceProcessor().process(source, {
-				mode: "beautify",
-				...options
-			});
+			const { code } = new markdown.syntax.SourceProcessor().processSync(
+				source,
+				{
+					mode: "beautify",
+					...options
+				}
+			);
 			const actual = toMdast(source, options);
 			expect(
 				mdastEqual(
@@ -439,8 +442,8 @@ testReference("Markdown reference fidelity", () => {
 				// Copy has a separate overload from the language's print modes.
 				const { code } =
 					mode === "copy"
-						? processor.process(source, { mode: "copy", ...options })
-						: processor.process(source, { mode, ...options });
+						? processor.processSync(source, { mode: "copy", ...options })
+						: processor.processSync(source, { mode, ...options });
 				const actual = toMdast(source, options);
 				expect(compareReference(code, actual, options).html).toBe(
 					compareReference(source, actual, options).html

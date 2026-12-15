@@ -367,7 +367,7 @@ describe("CssValueSyntax", () => {
 			];
 			expect([...folds].sort()).toEqual([...MATH_FUNCTION_FOLD.keys()]);
 			for (const name of folds) {
-				const { code } = new SourceProcessor().process(
+				const { code } = new SourceProcessor().processSync(
 					fixture("css", `css-data-the-math-folds-fold-${name}`),
 					{
 						mode: "minify"

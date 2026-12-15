@@ -46,7 +46,7 @@ describe("Markdown shared backtick indexes", () => {
 						expect(source.slice(node.start(), node.end())).toBe(node.source());
 					}
 				})
-				.process(source, { mode: "copy", dialect: "gfm" });
+				.processSync(source, { mode: "copy", dialect: "gfm" });
 			expect(spans).toEqual(expected);
 			expect(code).toBe(source);
 		}
@@ -94,7 +94,7 @@ describe("Markdown shared backtick indexes", () => {
 								text.push(String(node.value()));
 							}
 						})
-						.process(source, { mode: "beautify" });
+						.processSync(source, { mode: "beautify" });
 					expect(strong).toBe(expected);
 					expect(deepest).toBe(expected);
 					expect(depth).toBe(0);

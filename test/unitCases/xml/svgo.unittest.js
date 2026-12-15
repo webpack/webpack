@@ -55,7 +55,7 @@ describe("xmlMinify against svgo's plugin tests", () => {
 					MINIFY
 				)
 			).code.length;
-			const theirs = new SourceProcessor().process(
+			const theirs = new SourceProcessor().processSync(
 				fs.readFileSync(path.join(dir, "svgo.xml"), "utf8"),
 				COMPACT
 			).code.length;

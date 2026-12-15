@@ -126,16 +126,16 @@ const FIXTURES = [
 export default (bench) => {
 	for (const [name, source] of FIXTURES) {
 		bench.add(`unit benchmark "css-printer-unit", walk (${name})`, () => {
-			new SourceProcessor().process(source);
+			new SourceProcessor().processSync(source);
 		});
 		bench.add(`unit benchmark "css-printer-unit", beautify (${name})`, () => {
-			new SourceProcessor().process(source, {
+			new SourceProcessor().processSync(source, {
 				mode: "beautify",
 				source: "in.css"
 			});
 		});
 		bench.add(`unit benchmark "css-printer-unit", minify (${name})`, () => {
-			new SourceProcessor().process(source, {
+			new SourceProcessor().processSync(source, {
 				mode: "minify",
 				source: "in.css"
 			});

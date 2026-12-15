@@ -84,13 +84,16 @@ const FIXTURES = [
 export default (bench) => {
 	for (const [name, source] of FIXTURES) {
 		bench.add(`unit benchmark "xml-printer-unit", walk (${name})`, () => {
-			new SourceProcessor().process(source, { xml: true });
+			new SourceProcessor().processSync(source, { xml: true });
 		});
 		bench.add(`unit benchmark "xml-printer-unit", beautify (${name})`, () => {
-			new SourceProcessor().process(source, { xml: true, mode: "beautify" });
+			new SourceProcessor().processSync(source, {
+				xml: true,
+				mode: "beautify"
+			});
 		});
 		bench.add(`unit benchmark "xml-printer-unit", minify (${name})`, () => {
-			new SourceProcessor().process(source, { xml: true, mode: "minify" });
+			new SourceProcessor().processSync(source, { xml: true, mode: "minify" });
 		});
 	}
 };

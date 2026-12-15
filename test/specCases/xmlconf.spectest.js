@@ -189,7 +189,11 @@ const canonicalOf = (source) => canonical(parseHtml(source, 0, { xml: true }));
  */
 const print = (source, mode) =>
 	/** @type {{ code: string }} */ (
-		new SourceProcessor().process(source, { xml: true, minimize: true, mode })
+		new SourceProcessor().processSync(source, {
+			xml: true,
+			minimize: true,
+			mode
+		})
 	).code;
 
 /** @type {ConformanceTest[]} */

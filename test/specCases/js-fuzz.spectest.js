@@ -705,7 +705,7 @@ const eagerParserDifference = (code, isModule) => {
 const minify = async (code, { sourceMap, ...options }) => {
 	const result =
 		/** @type {{ code: string, map: EXPECTED_OBJECT | undefined }} */ (
-			new SourceProcessor().process(code, {
+			new SourceProcessor().processSync(code, {
 				mode: "minify",
 				compress: {},
 				mangle: true,

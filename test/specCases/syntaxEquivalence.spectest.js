@@ -352,7 +352,10 @@ const FILED_WPT_VALUE_DEFECTS = new Map([
  */
 const minifyHtml = (source, options) =>
 	/** @type {{ code: string }} */ (
-		new HtmlSourceProcessor().process(source, { mode: "minify", ...options })
+		new HtmlSourceProcessor().processSync(source, {
+			mode: "minify",
+			...options
+		})
 	).code;
 
 /**
@@ -361,7 +364,7 @@ const minifyHtml = (source, options) =>
  */
 const beautifyHtml = (source) =>
 	/** @type {{ code: string }} */ (
-		new HtmlSourceProcessor().process(source, { mode: "beautify" })
+		new HtmlSourceProcessor().processSync(source, { mode: "beautify" })
 	).code;
 
 /** @type {[string, (source: string) => string][]} both printing modes */
@@ -433,7 +436,7 @@ const minifyCss = (source, extra = {}) => {
 	const options = { mode: "minify", mergeDistantRules: true, ...extra };
 	for (const name of cssomDirective(source)) options[name] = true;
 	return /** @type {{ code: string }} */ (
-		new CssSourceProcessor().process(source, options)
+		new CssSourceProcessor().processSync(source, options)
 	).code;
 };
 
@@ -610,7 +613,7 @@ describe(`XML fixture DOM in real ${ENGINE}`, () => {
 		}
 		expect(source.difference).toBe("");
 		const printed = /** @type {{ code: string }} */ (
-			new HtmlSourceProcessor().process(fixture.raw, {
+			new HtmlSourceProcessor().processSync(fixture.raw, {
 				xml: true,
 				mode: "minify"
 			})
@@ -2488,7 +2491,7 @@ describe("a lowering computes as the spelling it replaces", () => {
 	it.each(LOWERING_FIXTURES.map((fixture) => [fixture.name, fixture]))(
 		"%s",
 		async (_name, fixture) => {
-			const lowered = new CssSourceProcessor().process(fixture.css, {
+			const lowered = new CssSourceProcessor().processSync(fixture.css, {
 				mode: "minify",
 				environment: { browsers: fixture.browsers }
 			}).code;
@@ -2693,7 +2696,7 @@ describe("a color rewrite paints as the color it replaced", () => {
 			for (let at = 0; at < COLOR_SAMPLES; at++) {
 				const written = spell(random, 2);
 				const minified = /^a\{color:([\s\S]*)\}$/.exec(
-					new CssSourceProcessor().process(`a{color:${written}}`, {
+					new CssSourceProcessor().processSync(`a{color:${written}}`, {
 						mode: "minify"
 					}).code
 				)[1];
@@ -2884,7 +2887,7 @@ describe("a color rewrite paints as the color it replaced", () => {
 			 * @returns {string} the head, minified
 			 */
 			const print = (html, mergeStyles) =>
-				new HtmlSourceProcessor().process(html, {
+				new HtmlSourceProcessor().processSync(html, {
 					mode: "minify",
 					mergeStyles,
 					renderEmbeddedSource: renderer
@@ -3065,7 +3068,7 @@ const mergePair = (name, source) => {
 	 */
 	const print = (mergeDistantRules) =>
 		/** @type {{ code: string }} */ (
-			new CssSourceProcessor().process(source, {
+			new CssSourceProcessor().processSync(source, {
 				mode: "minify",
 				mergeDistantRules
 			})
@@ -3292,7 +3295,7 @@ describe(`declaration order in real ${ENGINE}`, () => {
 				if (sets[first].every((longhand) => !sets[second].includes(longhand))) {
 					continue;
 				}
-				const { code } = new CssSourceProcessor().process(
+				const { code } = new CssSourceProcessor().processSync(
 					`a{${first}:var(--a);${second}:var(--b)}`,
 					{ mode: "minify" }
 				);

@@ -289,7 +289,7 @@ const TOOLS = withPrintStages([
 			} = require("../lib/javascript/syntax");
 
 			const options = { sourceType: sourceType() };
-			const { tree } = new SourceProcessor().process(source, {
+			const { tree } = new SourceProcessor().processSync(source, {
 				...options,
 				mode: "tree"
 			});
@@ -300,7 +300,8 @@ const TOOLS = withPrintStages([
 				path: A
 			});
 			return {
-				run: () => copier.process(source, { ...options, mode: "copy" }).code,
+				run: () =>
+					copier.processSync(source, { ...options, mode: "copy" }).code,
 				dispose: () => tree.release()
 			};
 		},
@@ -309,8 +310,10 @@ const TOOLS = withPrintStages([
 
 			const processor = new SourceProcessor();
 			return (source) =>
-				processor.process(source, { sourceType: sourceType(), mode: "copy" })
-					.code;
+				processor.processSync(source, {
+					sourceType: sourceType(),
+					mode: "copy"
+				}).code;
 		}
 	},
 	{
@@ -324,13 +327,13 @@ const TOOLS = withPrintStages([
 				mode: /** @type {const} */ ("minify"),
 				sourceType: sourceType()
 			};
-			const { tree } = processor.process(source, {
+			const { tree } = processor.processSync(source, {
 				...options,
 				print: options.mode,
 				mode: "tree"
 			});
 			return {
-				run: () => processor.process(tree, options).code,
+				run: () => processor.processSync(tree, options).code,
 				dispose: () => tree.release()
 			};
 		},
@@ -339,7 +342,7 @@ const TOOLS = withPrintStages([
 
 			const processor = new SourceProcessor();
 			return (source) =>
-				processor.process(source, {
+				processor.processSync(source, {
 					mode: /** @type {const} */ ("minify"),
 					sourceType: sourceType()
 				}).code;
@@ -356,13 +359,13 @@ const TOOLS = withPrintStages([
 				mode: /** @type {const} */ ("beautify"),
 				sourceType: sourceType()
 			};
-			const { tree } = processor.process(source, {
+			const { tree } = processor.processSync(source, {
 				...options,
 				print: options.mode,
 				mode: "tree"
 			});
 			return {
-				run: () => processor.process(tree, options).code,
+				run: () => processor.processSync(tree, options).code,
 				dispose: () => tree.release()
 			};
 		},
@@ -371,7 +374,7 @@ const TOOLS = withPrintStages([
 
 			const processor = new SourceProcessor();
 			return (source) =>
-				processor.process(source, {
+				processor.processSync(source, {
 					mode: /** @type {const} */ ("beautify"),
 					sourceType: sourceType()
 				}).code;

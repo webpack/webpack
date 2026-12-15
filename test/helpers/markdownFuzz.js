@@ -44,9 +44,9 @@ const markdownDifference = (reference, source, options) => {
 		/** @type {string} */
 		let code;
 		if (mode === "copy") {
-			code = processor.process(source, { mode: "copy", ...options }).code;
+			code = processor.processSync(source, { mode: "copy", ...options }).code;
 		} else {
-			code = processor.process(source, { mode, ...options }).code;
+			code = processor.processSync(source, { mode, ...options }).code;
 		}
 		const actual = reference.compare(code, actualTree, options);
 		if (actual.html !== expected.html) {

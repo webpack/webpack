@@ -360,7 +360,7 @@ const describeFixtures = (shard) => {
 						const code = answerOf(
 							() =>
 								/** @type {{ code: string }} */ (
-									new SourceProcessor().process(source, given)
+									new SourceProcessor().processSync(source, given)
 								).code
 						);
 						snapshotEntries(dir, [
@@ -375,7 +375,8 @@ const describeFixtures = (shard) => {
 
 				it('prints {"mode":"copy"}', () => {
 					const code = answerOf(
-						() => new SourceProcessor().process(source, { mode: "copy" }).code
+						() =>
+							new SourceProcessor().processSync(source, { mode: "copy" }).code
 					);
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))]
@@ -402,7 +403,10 @@ const describeFixtures = (shard) => {
 						"runs as its source when printed %s",
 						(title, one) => {
 							const { code } = /** @type {{ code: string }} */ (
-								new SourceProcessor().process(source, printOptions(one).options)
+								new SourceProcessor().processSync(
+									source,
+									printOptions(one).options
+								)
 							);
 							const reports = behaviorDifference(source, code);
 							// A marked fixture that is never run would hold nothing; Bun runs no

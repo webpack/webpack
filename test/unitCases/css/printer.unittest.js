@@ -29,7 +29,7 @@ const {
  * @returns {string} its minified serialization
  */
 const minifyFor = (css, browsers, abilities) =>
-	new SourceProcessor().process(css, {
+	new SourceProcessor().processSync(css, {
 		mode: "minify",
 		environment: browsers ? { ...abilities, browsers } : abilities
 	}).code;
@@ -42,7 +42,7 @@ const minifyFor = (css, browsers, abilities) =>
  * @returns {string} its minified serialization
  */
 const minifyForWith = (css, browsers, transforms) =>
-	new SourceProcessor().process(css, {
+	new SourceProcessor().processSync(css, {
 		mode: "minify",
 		environment: { browsers },
 		transforms
@@ -143,7 +143,7 @@ describe("CssSyntax — block streaming", () => {
 							: path.fieldCount(Field.rules);
 				}
 			})
-			.process(src, { mode: "minify" });
+			.processSync(src, { mode: "minify" });
 		return count;
 	};
 
@@ -169,7 +169,7 @@ describe("CssSyntax — block streaming", () => {
 				) => seq.push(`-${name}|${path.index}|${path.range()[0]}`)
 			};
 		}
-		new SourceProcessor().use(map).process(src, extra);
+		new SourceProcessor().use(map).processSync(src, extra);
 		return seq;
 	};
 
@@ -178,7 +178,7 @@ describe("CssSyntax — block streaming", () => {
 	 * @returns {string} its minified output
 	 */
 	const minify = (src) =>
-		new SourceProcessor().process(src, { mode: "minify" }).code;
+		new SourceProcessor().processSync(src, { mode: "minify" }).code;
 
 	it("keeps the escape hiding a marker in an identifier when minifying", () => {
 		const code = minify(
@@ -521,7 +521,7 @@ describe("CssSyntax — block streaming", () => {
 					/** @type {import("../../../lib/css/syntax-parser").CssPath} */ path
 				) => seen.push(`r${path.index}`)
 			})
-			.process(src, { mode: "minify" });
+			.processSync(src, { mode: "minify" });
 		expect(seen.slice(0, 6)).toEqual(["d0", "r0", "d1", "r1", "d2", "r2"]);
 		expect(seen[seen.length - 1]).toBe("r1799");
 	});
@@ -555,7 +555,7 @@ describe("CssSyntax — block streaming", () => {
 						seen.push(block ? path.fieldCount(Field.rules) : null);
 					}
 				})
-				.process(src, { mode: "minify" });
+				.processSync(src, { mode: "minify" });
 			return seen;
 		};
 		// A streamed rule hands its children to the visitors instead of collecting
@@ -600,7 +600,7 @@ describe("CssSyntax — block streaming", () => {
 					},
 					[NodeType.QualifiedRule]: () => n++
 				})
-				.process(
+				.processSync(
 					fixture(
 						"css",
 						"css-syntax-block-streaming-streams-a-block-past-the-threshold-and-collects-one-2"
@@ -736,7 +736,7 @@ describe("CssSyntax — block streaming", () => {
 	it("writes a streamed block's children straight through when beautifying", () => {
 		// A streamed block emits each child as it finishes rather than collecting
 		// them, so the order it writes them in is the order they were parsed.
-		const out = new SourceProcessor().process(
+		const out = new SourceProcessor().processSync(
 			fixture(
 				"css",
 				"css-syntax-block-streaming-writes-a-streamed-block-s-children-straight-through"
@@ -771,7 +771,7 @@ describe("CssSyntax — block streaming", () => {
 							: path.fieldCount(Field.declarations);
 				}
 			})
-			.process(src, { mode: "minify" });
+			.processSync(src, { mode: "minify" });
 		// Collected, so it still reports every declaration it holds — a streamed
 		// block would report none, and the merge below would be lost with them.
 		expect(declared).toBe(9004);
@@ -802,7 +802,7 @@ describe("CssSyntax — block streaming", () => {
 			}
 		});
 		const plain = walk(src);
-		sp.process(
+		sp.processSync(
 			fixture(
 				"css",
 				"css-syntax-block-streaming-streams-a-block-past-the-threshold-and-collects-one-2"
@@ -815,7 +815,7 @@ describe("CssSyntax — block streaming", () => {
 		seen = 0;
 		throwAt = 500;
 		expect(() =>
-			sp.process(
+			sp.processSync(
 				fixture(
 					"css",
 					"css-syntax-block-streaming-streams-a-block-past-the-threshold-and-collects-one-2"
@@ -832,7 +832,7 @@ describe("CssSyntax — minify comment preservation", () => {
 	it("ignores `skip` while printing (every node is needed for serialization)", () => {
 		// A prelude/type skip would drop selector or value nodes; printing must
 		// override it so the minified output stays complete.
-		const out = new SourceProcessor().process(
+		const out = new SourceProcessor().processSync(
 			fixture(
 				"css",
 				"css-syntax-minify-comment-preservation-ignores-skip-while-printing-every-node-is"
@@ -855,7 +855,7 @@ describe("CssSyntax — minify token-boundary safety", () => {
 	 * @returns {string} the minified serialization
 	 */
 	const min = (src) =>
-		new SourceProcessor().process(src, { mode: "minify" }).code;
+		new SourceProcessor().processSync(src, { mode: "minify" }).code;
 
 	// Printed as written and left open, the `}` the rule ends on is read inside
 	// what is open — in Chromium a custom property is then lost whole, and each
@@ -1148,7 +1148,7 @@ describe("CssSyntax — minify token-boundary safety", () => {
 		 * @returns {{ code: string, map: SourceMap }} the printed sheet and its map
 		 */
 		const mapped = (sheet) =>
-			new SourceProcessor().process(sheet, {
+			new SourceProcessor().processSync(sheet, {
 				mode: "minify",
 				source: "s.css",
 				content: sheet
@@ -1181,7 +1181,7 @@ describe("CssSyntax — minify value-safety edge cases", () => {
 			}
 		});
 		expect(() =>
-			processor.process(
+			processor.processSync(
 				fixture(
 					"css",
 					"css-syntax-minify-the-value-transforms-rejection-paths-a-named-color-the-14"
@@ -1203,7 +1203,7 @@ describe("CssSyntax — the memo of which properties' order matters", () => {
 		 * @returns {string} the minified serialization
 		 */
 		const min = (src) =>
-			new SourceProcessor().process(src, { mode: "minify" }).code;
+			new SourceProcessor().processSync(src, { mode: "minify" }).code;
 		const first = min(css);
 		expect(first.startsWith("a{margin:1px 0 0;x0:1;")).toBe(true);
 		expect(first.endsWith(";x32999:1}")).toBe(true);
@@ -1214,7 +1214,7 @@ describe("CssSyntax — the memo of which properties' order matters", () => {
 describe("CssSyntax — print modes", () => {
 	it("prints nothing unless output is asked for", () => {
 		expect(
-			new SourceProcessor().process(
+			new SourceProcessor().processSync(
 				fixture(
 					"css",
 					"css-syntax-print-modes-prints-nothing-unless-output-is-asked-for"
@@ -1233,7 +1233,8 @@ describe("CssSyntax minify — the value transforms' rejection paths", () => {
 	 * @returns {string} its minified serialization
 	 */
 	const minify = (css, environment) =>
-		new SourceProcessor().process(css, { mode: "minify", environment }).code;
+		new SourceProcessor().processSync(css, { mode: "minify", environment })
+			.code;
 
 	it("keeps invalid CSS-wide values and substitution token streams", () => {
 		const out = minify(fixture("css", "minify-border-radius-substitution"));
@@ -1605,7 +1606,7 @@ describe("CssSyntax minify — the value transforms' rejection paths", () => {
 							if (++seen === 2) throw new Error("thrown mid-parse");
 						}
 					})
-					.process(
+					.processSync(
 						fixture(
 							"css",
 							"css-syntax-minify-the-value-transforms-rejection-paths-sibling-rules-printing-95"
@@ -1672,7 +1673,7 @@ describe("CssSyntax — beautifying the parsing corpus", () => {
 	 * @returns {string} its serialization
 	 */
 	const print = (src, mode) =>
-		new SourceProcessor().process(src, { mode }).code;
+		new SourceProcessor().processSync(src, { mode }).code;
 
 	it("has a corpus", () => {
 		expect(cases.length).toBeGreaterThan(15);
@@ -1705,7 +1706,7 @@ describe("SourceProcessor — renderEmbeddedSource over a data: url", () => {
 	 * @returns {string} the minified stylesheet
 	 */
 	const minify = (sheet, renderEmbeddedSource) =>
-		new SourceProcessor().process(sheet, {
+		new SourceProcessor().processSync(sheet, {
 			mode: "minify",
 			renderEmbeddedSource
 		}).code;
@@ -1757,7 +1758,7 @@ describe("SourceProcessor — renderEmbeddedSource over a data: url", () => {
 		 * @returns {{ code: string, map: SourceMap }} the printed sheet and its map
 		 */
 		const run = (renderEmbeddedSource) =>
-			new SourceProcessor().process(sheet, {
+			new SourceProcessor().processSync(sheet, {
 				mode: "minify",
 				source: "s.css",
 				content: sheet,
@@ -1799,7 +1800,7 @@ describe("CssSyntax minify — one stylesheet reaching every embedded site", () 
 	 * @returns {string} the minified stylesheet
 	 */
 	const minify = (renderEmbeddedSource) =>
-		new SourceProcessor().process(STYLESHEET, {
+		new SourceProcessor().processSync(STYLESHEET, {
 			mode: "minify",
 			renderEmbeddedSource
 		}).code;
@@ -1850,7 +1851,7 @@ describe("CssSyntax minify — `declareCharset`", () => {
 			"css",
 			"css-syntax-minify-declare-charset-writes-a-content-1-f600-with-the-character"
 		);
-		const { map } = new SourceProcessor().process(css, {
+		const { map } = new SourceProcessor().processSync(css, {
 			mode: "minify",
 			declareCharset: true,
 			source: "a.css",
@@ -2060,7 +2061,7 @@ describe("SourceProcessor — mergeDistantRules", () => {
 			"css",
 			"source-processor-merge-distant-rules-leaves-the-source-map-pointing-at-what-each"
 		);
-		const { code, map } = new SourceProcessor().process(sheet, {
+		const { code, map } = new SourceProcessor().processSync(sheet, {
 			mode: "minify",
 			mergeDistantRules: true,
 			source: "in.css",
@@ -2075,7 +2076,7 @@ describe("SourceProcessor — mergeDistantRules", () => {
 			"css",
 			"source-processor-merge-distant-rules-orders-a-list-whose-block-a-neighbor-changed"
 		);
-		const { code } = new SourceProcessor().process(sheet, {
+		const { code } = new SourceProcessor().processSync(sheet, {
 			mode: "minify",
 			mergeDistantRules: true
 		});
@@ -2197,7 +2198,7 @@ describe("CssSyntax minify — joining rules whose values hold escapes", () => {
 				[NodeType.String]: collect("text"),
 				[NodeType.Url]: collect("text")
 			})
-			.process(css);
+			.processSync(css);
 		return out.sort();
 	};
 
@@ -2215,7 +2216,7 @@ describe("CssSyntax minify — joining rules whose values hold escapes", () => {
 		 */
 		const minify = (reorderDeclarations) =>
 			/** @type {{ code: string }} */ (
-				new SourceProcessor().process(css, {
+				new SourceProcessor().processSync(css, {
 					mode: "minify",
 					transforms: { reorderDeclarations }
 				})
@@ -2232,7 +2233,7 @@ describe("CssSyntax minify — merged and joined text keeps its boundaries", () 
 	 * @returns {string} the minified output
 	 */
 	const min = (css, options) =>
-		new SourceProcessor().process(css, { mode: "minify", ...options }).code;
+		new SourceProcessor().processSync(css, { mode: "minify", ...options }).code;
 
 	it("parts a slash shorthand's `/` from a slot that starts with `*`", () => {
 		expect(
@@ -2325,7 +2326,7 @@ describe("CssSyntax — the node accessors a print reads", () => {
 					);
 				}
 			})
-			.process(
+			.processSync(
 				fixture(
 					"css",
 					"css-syntax-the-node-accessors-a-print-reads-reads-an-at-rule-without-a-block-as"
@@ -2362,18 +2363,18 @@ describe("CssSyntax — skipChildren() and stop() while printing", () => {
 			[NodeType.Hash]: () => log.push("hash"),
 			[NodeType.Comment]: () => log.push("comment")
 		});
-		const printed = processor.process(css, { mode: "minify" }).code;
+		const printed = processor.processSync(css, { mode: "minify" }).code;
 		expect(printed).toBe(
-			new SourceProcessor().process(css, { mode: "minify" }).code
+			new SourceProcessor().processSync(css, { mode: "minify" }).code
 		);
 		const printLog = log.splice(0);
-		processor.process(css);
+		processor.processSync(css);
 		// The print fires what the walk fires, and the visitors held back are
 		// back for the next run.
 		expect(printLog).toEqual(log);
 		expect(log).toContain("exit");
 		log.length = 0;
-		processor.process(css, { mode: "minify" });
+		processor.processSync(css, { mode: "minify" });
 		expect(log).toEqual(printLog);
 	});
 
@@ -2392,12 +2393,12 @@ describe("CssSyntax — skipChildren() and stop() while printing", () => {
 				path.stop();
 			}
 		});
-		expect(processor.process(css, { mode: "minify" }).code).toBe(
-			new SourceProcessor().process(css, { mode: "minify" }).code
+		expect(processor.processSync(css, { mode: "minify" }).code).toBe(
+			new SourceProcessor().processSync(css, { mode: "minify" }).code
 		);
 		expect(log).toEqual(["b"]);
 		log.length = 0;
-		processor.process(css);
+		processor.processSync(css);
 		expect(log).toEqual(["b"]);
 	});
 
@@ -2413,7 +2414,7 @@ describe("CssSyntax — skipChildren() and stop() while printing", () => {
 					if (log.length === 3) path.stop();
 				}
 			})
-			.process(
+			.processSync(
 				fixture(
 					"css",
 					"css-syntax-skip-children-and-stop-while-printing-ends-a-walk-stopped-inside-a"
@@ -2433,7 +2434,7 @@ describe("CssSyntax — skipChildren() and stop() while printing", () => {
 			[NodeType.Declaration]: () => seen.push(1)
 		});
 		expect(() =>
-			processor.process(
+			processor.processSync(
 				fixture(
 					"css",
 					"css-syntax-skip-children-and-stop-while-printing-puts-back-the-visitors-a-skip"
@@ -2449,7 +2450,7 @@ describe("CssSyntax — skipChildren() and stop() while printing", () => {
 				}
 			)
 		).toThrow("comment");
-		processor.process(
+		processor.processSync(
 			fixture(
 				"css",
 				"css-syntax-nesting-and-error-recovery-rethrows-what-else-fails-a-parse-as-it-is"
@@ -2466,7 +2467,7 @@ describe("CssSyntax — skipChildren() and stop() while printing", () => {
 						throw new Error("visitor");
 					}
 				})
-				.process(
+				.processSync(
 					fixture(
 						"css",
 						"css-syntax-nesting-and-error-recovery-rethrows-what-else-fails-a-parse-as-it-is"
@@ -2711,7 +2712,7 @@ describe("CssSyntax minify — input around a block big enough to stream", () =>
 			"@media print{.p{@st (arting-style{y:2}.a{x:1}@starting-style"
 		]
 	])("prints %j (%j)", (name, options, length, digest, head) => {
-		const out = new SourceProcessor().process(fixture("css", name), {
+		const out = new SourceProcessor().processSync(fixture("css", name), {
 			...options,
 			mode: "minify"
 		}).code;
@@ -2729,7 +2730,7 @@ describe("CssSyntax minify — input around a block big enough to stream", () =>
 		"css-syntax-minify-input-around-a-block-big-enough-to-stream-prints-15"
 	])("beautifies %j as it beautifies its own output", (name) => {
 		const beautify = (/** @type {string} */ css) =>
-			new SourceProcessor().process(css, { mode: "beautify" }).code;
+			new SourceProcessor().processSync(css, { mode: "beautify" }).code;
 		const out = beautify(fixture("css", name));
 		expect(beautify(out)).toBe(out);
 	});
@@ -2863,7 +2864,7 @@ describe("CssSyntax minify — blocks that stream inside another", () => {
 			"444e9c121adb59ea"
 		]
 	])("prints %j (%j)", (name, options, length, digest) => {
-		const out = new SourceProcessor().process(fixture("css", name), {
+		const out = new SourceProcessor().processSync(fixture("css", name), {
 			...options,
 			mode: "minify"
 		}).code;
@@ -2881,7 +2882,7 @@ describe("CssSyntax minify — a declaration list holding a block too big to col
 			"css-syntax-minify-a-declaration-list-holding-a-block-too-big-to-collect-composes"
 		);
 		expect(
-			new SourceProcessor().process(css, {
+			new SourceProcessor().processSync(css, {
 				mode: "minify",
 				as: "block-contents"
 			}).code
@@ -2919,7 +2920,7 @@ describe("CssSyntax minify — what a printed rule can still hit", () => {
 	])("prints %j (%j)", (name, options, out) => {
 		expect(
 			new SourceProcessor()
-				.process(fixture("css", name), {
+				.processSync(fixture("css", name), {
 					...options,
 					mode: "minify"
 				})
@@ -2939,7 +2940,7 @@ describe("CssSyntax minify — a gather that once printed a second pass's work",
 	 * @returns {string} its minified serialization
 	 */
 	const once = (css) =>
-		new SourceProcessor().process(css, { mode: "minify" }).code;
+		new SourceProcessor().processSync(css, { mode: "minify" }).code;
 
 	it.each([
 		// The pair a streamed block's gather joined at the seam is one list,
@@ -3031,7 +3032,7 @@ describe("CssSyntax minify — one processor after another", () => {
 	 * @returns {string} its minified serialization
 	 */
 	const print = ([css, options]) =>
-		new SourceProcessor().process(css, { ...options, mode: "minify" }).code;
+		new SourceProcessor().processSync(css, { ...options, mode: "minify" }).code;
 
 	it("prints each sheet as it prints alone, whatever ran before it", () => {
 		const alone = runs.map(print);
@@ -3068,7 +3069,7 @@ describe("CssSyntax — declaration ranks", () => {
 		 * @returns {string} the minified serialization
 		 */
 		const min = (src) =>
-			new SourceProcessor().process(src, { mode: "minify" }).code;
+			new SourceProcessor().processSync(src, { mode: "minify" }).code;
 		// `top` leads a pair for the first time, then `left` does, then `top` again.
 		expect(
 			min(
@@ -3115,7 +3116,9 @@ describe("CssSyntax — printing what a visitor replaced or removed", () => {
 	 * @returns {string | undefined} the printed code
 	 */
 	const print = (css, visitors, mode = "minify") => {
-		const result = new SourceProcessor().use(visitors).process(css, { mode });
+		const result = new SourceProcessor()
+			.use(visitors)
+			.processSync(css, { mode });
 		return result && result.code;
 	};
 
@@ -3189,7 +3192,7 @@ describe("CssSyntax — printing what a visitor replaced or removed", () => {
 					if (path.name() === "margin-top") path.replaceWith("padding:0");
 				}
 			})
-			.process(
+			.processSync(
 				fixture(
 					"css",
 					"css-syntax-printing-what-a-visitor-replaced-or-removed-composes-a-style"
@@ -3358,7 +3361,7 @@ describe("CssSyntax — printing what a visitor replaced or removed", () => {
 					}
 				}
 			})
-			.process(
+			.processSync(
 				fixture(
 					"css",
 					"css-syntax-printing-what-a-visitor-replaced-or-removed-edits-a-walk-that-prints"
@@ -3384,7 +3387,7 @@ describe("CssSyntax — node path edits", () => {
 	const print = (css, visitors, mode = "minify", options = {}) => {
 		const result = new SourceProcessor()
 			.use(visitors)
-			.process(css, { mode, ...options });
+			.processSync(css, { mode, ...options });
 		return result && result.code;
 	};
 
@@ -3702,7 +3705,7 @@ describe("CssSyntax — node path edits", () => {
 					}
 				}
 			})
-			.process(
+			.processSync(
 				fixture(
 					"css",
 					"css-syntax-node-path-edits-visits-what-an-edit-adds-to-a-rule-the-walk-is-done-with"
@@ -3900,7 +3903,7 @@ describe("CssSyntax — node path edits", () => {
 		const mappings = (css, visitors) => {
 			const result = new SourceProcessor()
 				.use(visitors)
-				.process(css, { mode: "minify", source: "s.css", content: css });
+				.processSync(css, { mode: "minify", source: "s.css", content: css });
 			return /** @type {{ mappings: string }} */ (result.map).mappings;
 		};
 		/** @type {[number, number, number, number][]} */
@@ -3943,7 +3946,7 @@ describe("CssSyntax — node path edits", () => {
 					}
 				}
 			})
-			.process(css, { mode: "minify", source: "s.css", content: css });
+			.processSync(css, { mode: "minify", source: "s.css", content: css });
 		expect(result.code).toBe(
 			"@media x{a{color:red}b{color:blue}c{color:green}}"
 		);
@@ -4634,7 +4637,7 @@ describe("CssSyntax minify — text a rewrite keeps inside its string or url", (
 
 	it("renders a data url whose escapes spell a comment as that comment", () => {
 		const processor = new SourceProcessor();
-		const { code } = processor.process(
+		const { code } = processor.processSync(
 			fixture(
 				"css",
 				"css-syntax-minify-text-a-rewrite-keeps-inside-its-string-or-url-renders-a-data"
@@ -4708,14 +4711,16 @@ describe("SourceProcessor — a run inside a run", () => {
 	);
 
 	it("prints a stylesheet a renderer starts while the outer print runs", () => {
-		const alone = new SourceProcessor().process(SHEET, { mode: "minify" }).code;
+		const alone = new SourceProcessor().processSync(SHEET, {
+			mode: "minify"
+		}).code;
 		/** @type {string[]} */
 		const inner = [];
-		const { code } = new SourceProcessor().process(SHEET, {
+		const { code } = new SourceProcessor().processSync(SHEET, {
 			mode: "minify",
 			renderEmbeddedSource: (source) => {
 				inner.push(
-					new SourceProcessor().process(
+					new SourceProcessor().processSync(
 						fixture(
 							"css",
 							"source-processor-a-run-inside-a-run-renderer-inner"
@@ -4740,19 +4745,19 @@ describe("SourceProcessor — a run inside a run", () => {
 			"css",
 			"source-processor-a-run-inside-a-run-media-inner"
 		);
-		const alone = new SourceProcessor().process(outerSheet, {
+		const alone = new SourceProcessor().processSync(outerSheet, {
 			mode: "minify"
 		}).code;
-		const innerAlone = new SourceProcessor().process(innerSheet, {
+		const innerAlone = new SourceProcessor().processSync(innerSheet, {
 			mode: "minify"
 		}).code;
 		/** @type {string[]} */
 		const inner = [];
-		const { code } = new SourceProcessor().process(outerSheet, {
+		const { code } = new SourceProcessor().processSync(outerSheet, {
 			mode: "minify",
 			renderEmbeddedSource: (source) => {
 				inner.push(
-					new SourceProcessor().process(innerSheet, { mode: "minify" }).code
+					new SourceProcessor().processSync(innerSheet, { mode: "minify" }).code
 				);
 				return source;
 			}
@@ -4787,7 +4792,7 @@ describe("SourceProcessor — a run inside a run", () => {
 						if (halt !== "stop" || declaration.name() !== "color") return;
 						declaration.stop();
 						const before = seen.length;
-						processor.process(inside);
+						processor.processSync(inside);
 						inner.push(seen.slice(before));
 					}
 				})
@@ -4795,7 +4800,7 @@ describe("SourceProcessor — a run inside a run", () => {
 			return processor;
 		};
 		const skipping = make("skip");
-		skipping.process(
+		skipping.processSync(
 			fixture(
 				"css",
 				"source-processor-a-run-inside-a-run-same-processor-skip-outer"
@@ -4804,7 +4809,7 @@ describe("SourceProcessor — a run inside a run", () => {
 				mode: "minify",
 				renderEmbeddedSource: (source) => {
 					const before = seen.length;
-					skipping.process(inside);
+					skipping.processSync(inside);
 					inner.push(seen.slice(before));
 					return source;
 				}
@@ -4813,7 +4818,7 @@ describe("SourceProcessor — a run inside a run", () => {
 		expect(seen).toEqual(["color", "margin", "padding", "top"]);
 		seen.length = 0;
 		const stopping = make("stop");
-		stopping.process(
+		stopping.processSync(
 			fixture(
 				"css",
 				"source-processor-a-run-inside-a-run-same-processor-stop-outer"
@@ -4821,7 +4826,7 @@ describe("SourceProcessor — a run inside a run", () => {
 		);
 		expect(seen).toEqual(["color", "margin", "padding"]);
 		// The halted run's visitors are held back again, then come back for the next run.
-		stopping.process(inside);
+		stopping.processSync(inside);
 		expect(inner).toEqual([
 			["margin", "padding"],
 			["margin", "padding"]
@@ -4840,7 +4845,7 @@ describe("SourceProcessor — a run inside a run", () => {
 					if (declaration.name() !== "color" || depth === 2) return;
 					if (depth === 0) declaration.stop();
 					depth++;
-					processor.process(
+					processor.processSync(
 						fixture(
 							"css",
 							depth === 1
@@ -4852,7 +4857,7 @@ describe("SourceProcessor — a run inside a run", () => {
 				}
 			})
 		);
-		processor.process(
+		processor.processSync(
 			fixture(
 				"css",
 				"source-processor-a-run-inside-a-run-same-processor-stop-outer"
@@ -4892,14 +4897,14 @@ describe("SourceProcessor — a run inside a run", () => {
 											}
 										})
 									)
-									.process(
+									.processSync(
 										fixture(
 											"css",
 											"source-processor-a-run-inside-a-run-walk-inner"
 										)
 									);
 								inner.push(
-									new SourceProcessor().process(
+									new SourceProcessor().processSync(
 										fixture(
 											"css",
 											"source-processor-a-run-inside-a-run-walk-minify"
@@ -4916,7 +4921,7 @@ describe("SourceProcessor — a run inside a run", () => {
 						}
 					})
 				)
-				.process(SHEET);
+				.processSync(SHEET);
 			return { outer, inner };
 		};
 		const alone = run(false);
@@ -4936,11 +4941,11 @@ describe("SourceProcessor — a run inside a run", () => {
 			"css",
 			"source-processor-a-run-inside-a-run-custom-media-outer"
 		);
-		const alone = new SourceProcessor().process(sheet, options).code;
-		const { code } = new SourceProcessor().process(sheet, {
+		const alone = new SourceProcessor().processSync(sheet, options).code;
+		const { code } = new SourceProcessor().processSync(sheet, {
 			...options,
 			renderEmbeddedSource: (source) => {
-				new SourceProcessor().process(
+				new SourceProcessor().processSync(
 					fixture(
 						"css",
 						"source-processor-a-run-inside-a-run-custom-media-inner"
@@ -5016,7 +5021,7 @@ describe("SourceProcessor — a run inside a run", () => {
 						}
 					})
 				)
-				.process(
+				.processSync(
 					fixture(
 						"css",
 						"source-processor-a-run-inside-a-run-direct-parse-outer"
@@ -5066,14 +5071,14 @@ describe("SourceProcessor — a run inside a run", () => {
 										}
 									})
 								)
-								.process(
+								.processSync(
 									fixture(
 										"css",
 										"source-processor-a-run-inside-a-run-streamed-inner"
 									)
 								);
 							inner.push(
-								new SourceProcessor().process(
+								new SourceProcessor().processSync(
 									fixture(
 										"css",
 										"source-processor-a-run-inside-a-run-streamed-minify"
@@ -5091,7 +5096,7 @@ describe("SourceProcessor — a run inside a run", () => {
 						}
 					})
 				)
-				.process(
+				.processSync(
 					fixture("css", "source-processor-a-run-inside-a-run-streamed-outer")
 				);
 			seen.push(String(declarations));
@@ -5258,7 +5263,7 @@ describe("CssSyntax minify — work bounded by the input's size", () => {
 		/** @type {string[]} */
 		const warnings = [];
 		const start = process.hrtime.bigint();
-		const { code } = new SourceProcessor().process(source, {
+		const { code } = new SourceProcessor().processSync(source, {
 			mode: "minify",
 			...options,
 			warning: (message) => {

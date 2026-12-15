@@ -92,7 +92,7 @@ describe("Markdown deep emphasis", () => {
 					node.stop();
 				}
 			})
-			.process(fixture("markdown", "editor-old"), { mode: "tree" });
+			.processSync(fixture("markdown", "editor-old"), { mode: "tree" });
 		try {
 			expect(checked).toBe(true);
 		} finally {

@@ -55,11 +55,12 @@ describe("HtmlSyntax — the facade", () => {
 		expect(typeof syntax.printer.printer).toBe("function");
 	});
 
-	it("publishes only the two halves and the processor", () => {
+	it("publishes only the two halves, the processor and webpack's version", () => {
 		expect(Object.keys(syntax).sort()).toEqual([
 			"SourceProcessor",
 			"parser",
-			"printer"
+			"printer",
+			"version"
 		]);
 		expect(syntax.parser).toBe(require("../../../lib/html/syntax-parser"));
 		expect(syntax.printer).toBe(require("../../../lib/html/syntax-printer"));
@@ -67,7 +68,7 @@ describe("HtmlSyntax — the facade", () => {
 
 	it("holds no printer until something prints", () => {
 		const processor = new syntax.SourceProcessor();
-		processor.process(
+		processor.processSync(
 			fixture(
 				"html",
 				"html-syntax-the-facade-holds-no-printer-until-something-prints"
@@ -75,7 +76,7 @@ describe("HtmlSyntax — the facade", () => {
 		);
 		expect(processor._printer).toBeUndefined();
 		expect(
-			processor.process(
+			processor.processSync(
 				fixture(
 					"html",
 					"html-syntax-the-facade-holds-no-printer-until-something-prints"
@@ -134,7 +135,7 @@ describe("parseHtml — SourceProcessor", () => {
 			.use({ [NodeType.Element]: () => a++ })
 			.use({ [NodeType.Element]: () => b++ });
 		expect(sp).toBeInstanceOf(SourceProcessor);
-		sp.process(
+		sp.processSync(
 			fixture(
 				"html",
 				"parse-html-source-processor-visits-the-document-root-with-a-null-parent"
@@ -174,7 +175,7 @@ describe("parseHtml — SourceProcessor", () => {
 		const secondTree = /** @type {HtmlTree} */ (takeParsedTree());
 		readParsedTree(secondTree);
 		// A run gives the lent tree back before it writes the shared one.
-		new SourceProcessor().process(iframeSource);
+		new SourceProcessor().processSync(iframeSource);
 		expect(takeParsedTree()).toBeNull();
 		expect(names(parseHtmlRefs(anchorSource))).toContain("a");
 		readParsedTree(firstTree);
@@ -206,7 +207,7 @@ describe("parseHtml — SourceProcessor", () => {
 					}
 				}
 			})
-			.process(anchorSource);
+			.processSync(anchorSource);
 		expect(refused).toBeGreaterThan(1);
 		last.release();
 	});
@@ -228,7 +229,7 @@ describe("parseHtml — SourceProcessor", () => {
 				for (const call of [
 					() => takeParsedTree(),
 					() => parseHtmlRefs(source),
-					() => new SourceProcessor().process(source),
+					() => new SourceProcessor().processSync(source),
 					() => readParsedTree(tree)
 				]) {
 					try {
@@ -551,7 +552,7 @@ describe("SourceProcessor — streamed walk recycling", () => {
 		 * @returns {string} the minified document
 		 */
 		const minify = (src) =>
-			new SourceProcessor().process(src, {
+			new SourceProcessor().processSync(src, {
 				mode: "minify",
 				removeImpliedTags: true
 			}).code;
@@ -605,7 +606,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 									collect(inner, () => {
 										new SourceProcessor()
 											.use(collect(innermost))
-											.process(
+											.processSync(
 												fixture(
 													"html",
 													"source-processor-streamed-walk-offsets-refuses-a-nested-parse-rather-than-taking"
@@ -613,7 +614,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 											);
 									})
 								)
-								.process(
+								.processSync(
 									fixture(
 										"html",
 										"source-processor-a-run-inside-a-run-inner-list"
@@ -632,7 +633,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 					}
 				})
 			)
-			.process(
+			.processSync(
 				fixture("html", "source-processor-a-run-inside-a-run-outer-walk")
 			);
 		expect(innermost).toEqual(["html", "head", "body", "b"]);
@@ -662,7 +663,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 					if (path.name() !== "p") return;
 					path.stop();
 					const before = seen.length;
-					processor.process(
+					processor.processSync(
 						fixture(
 							"html",
 							"source-processor-a-run-inside-a-run-same-processor-inner"
@@ -672,7 +673,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 				}
 			})
 		);
-		processor.process(
+		processor.processSync(
 			fixture(
 				"html",
 				"source-processor-a-run-inside-a-run-same-processor-stop-outer"
@@ -693,7 +694,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 					if (path.name() !== "p" || depth === 2) return;
 					if (depth === 0) path.stop();
 					depth++;
-					processor.process(
+					processor.processSync(
 						fixture(
 							"html",
 							depth === 1
@@ -705,7 +706,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 				}
 			})
 		);
-		processor.process(
+		processor.processSync(
 			fixture(
 				"html",
 				"source-processor-a-run-inside-a-run-same-processor-stop-outer"
@@ -746,7 +747,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 									}
 								})
 							)
-							.process(
+							.processSync(
 								fixture(
 									"html",
 									"source-processor-a-run-inside-a-run-document-enter-inner"
@@ -758,7 +759,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 					}
 				})
 			)
-			.process(
+			.processSync(
 				fixture(
 					"html",
 					"source-processor-a-run-inside-a-run-document-enter-outer"
@@ -793,7 +794,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 									}
 								})
 							)
-							.process(
+							.processSync(
 								fixture(
 									"html",
 									"source-processor-a-run-inside-a-run-textarea-fragment-inner"
@@ -808,7 +809,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 					}
 				})
 			)
-			.process(
+			.processSync(
 				fixture(
 					"html",
 					"source-processor-a-run-inside-a-run-document-enter-outer"
@@ -849,14 +850,14 @@ describe("SourceProcessor — streamed walk offsets", () => {
 											}
 										})
 									)
-									.process(
+									.processSync(
 										fixture(
 											"html",
 											"source-processor-a-run-inside-a-run-streamed-inner"
 										)
 									);
 								inner.push(
-									new SourceProcessor().process(
+									new SourceProcessor().processSync(
 										fixture(
 											"html",
 											"source-processor-a-run-inside-a-run-streamed-minify"
@@ -871,7 +872,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 						}
 					})
 				)
-				.process(
+				.processSync(
 					fixture("html", "source-processor-a-run-inside-a-run-streamed-outer")
 				);
 			seen.push(String(paragraphs));
@@ -932,7 +933,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 						}
 					})
 				)
-				.process(
+				.processSync(
 					fixture(
 						"html",
 						"source-processor-a-run-inside-a-run-direct-parse-outer"
@@ -999,7 +1000,7 @@ describe("parseHtml — path accessor completeness", () => {
 				}
 			}
 		});
-		processor.process(
+		processor.processSync(
 			fixture(
 				"html",
 				"parse-html-path-accessor-completeness-path-stop-ends-the-walk-after-the-current"
@@ -1008,7 +1009,7 @@ describe("parseHtml — path accessor completeness", () => {
 		expect(log).toEqual(["html", "head", "body", "a", "b"]);
 		// the next run starts with every visitor in place again
 		log.length = 0;
-		processor.process(
+		processor.processSync(
 			fixture(
 				"html",
 				"parse-html-path-accessor-completeness-path-stop-ends-the-walk-after-the-current-2"
@@ -1026,7 +1027,7 @@ describe("parseHtml — path accessor completeness", () => {
 					}
 				}
 			})
-			.process(
+			.processSync(
 				fixture(
 					"html",
 					"parse-html-path-accessor-completeness-path-stop-ends-the-walk-after-the-current-3"
@@ -1310,7 +1311,7 @@ describe("parseHtml — arcs the conformance corpus leaves out", () => {
 		let elements = 0;
 		new SourceProcessor()
 			.use({ [NodeType.Element]: () => elements++ })
-			.process(
+			.processSync(
 				fixture(
 					"html",
 					"parse-html-arcs-the-conformance-corpus-leaves-out-re-sizes-the-attribute-columns-2"

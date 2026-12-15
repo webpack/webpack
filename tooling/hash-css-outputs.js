@@ -162,7 +162,7 @@ const main = async (repo) => {
 			}
 		}
 		try {
-			const { code, map = null } = new SourceProcessor().process(css, {
+			const { code, map = null } = new SourceProcessor().processSync(css, {
 				mode: "beautify",
 				source: "a.css"
 			});

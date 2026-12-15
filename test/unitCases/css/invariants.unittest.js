@@ -388,8 +388,8 @@ describe("CSS syntax — invariants", () => {
 						mode: /** @type {const} */ ("minify"),
 						transforms: { removeDeadRules: false }
 					};
-					const original = processor.process(source, options).code;
-					const corrected = processor.process(fixed, options).code;
+					const original = processor.processSync(source, options).code;
+					const corrected = processor.processSync(fixed, options).code;
 					expect(original).not.toBe("");
 					expect(original).toBe(corrected);
 				});
@@ -435,7 +435,7 @@ describe("CSS syntax — invariants", () => {
 					const code = unlessOverflow(
 						() =>
 							/** @type {{ code: string }} */ (
-								new SourceProcessor().process(source, given)
+								new SourceProcessor().processSync(source, given)
 							).code
 					);
 					snapshotEntries(dir, [
@@ -450,7 +450,7 @@ describe("CSS syntax — invariants", () => {
 
 			it('prints {"mode":"copy"}', () => {
 				const code = unlessOverflow(
-					() => new SourceProcessor().process(source, { mode: "copy" }).code
+					() => new SourceProcessor().processSync(source, { mode: "copy" }).code
 				);
 				snapshotEntries(dir, [
 					["code", snapshotOf(source, snapshotText(code))]
@@ -472,7 +472,10 @@ describe("CSS syntax — invariants", () => {
 					const findings = [];
 					for (const one of behavior) {
 						const { code } = /** @type {{ code: string }} */ (
-							new SourceProcessor().process(source, printOptions(one).options)
+							new SourceProcessor().processSync(
+								source,
+								printOptions(one).options
+							)
 						);
 						const reports = await renders.difference(source, code);
 						// A marked source past the budget would hold nothing.

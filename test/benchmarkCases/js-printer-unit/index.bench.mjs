@@ -48,7 +48,7 @@ export default (bench) => {
 	for (const [name, source, module] of FIXTURES) {
 		for (const [mode, options] of MODES) {
 			bench.add(`unit benchmark "js-printer-unit", ${mode} (${name})`, () => {
-				new SourceProcessor().process(source, {
+				new SourceProcessor().processSync(source, {
 					mode: "minify",
 					...options,
 					module

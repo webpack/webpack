@@ -265,7 +265,7 @@ describe("css-parsing-tests colors", () => {
 
 	const fold = (color) =>
 		new SourceProcessor()
-			.process(`a{color:${color}}`, { mode: "minify" })
+			.processSync(`a{color:${color}}`, { mode: "minify" })
 			.code.slice(8, -1);
 
 	/**

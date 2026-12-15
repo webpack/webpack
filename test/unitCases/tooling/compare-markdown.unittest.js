@@ -258,10 +258,10 @@ describe("the Markdown tool comparison", () => {
 	it("should report a printer that changes meaning and keeps changing bytes", () => {
 		// Select the printing overload rather than the parse-only overload Jest picks.
 		const printer =
-			/** @type {{ process: (source: string, options: { mode: "beautify" }) => { code: string } }} */ (
+			/** @type {{ processSync: (source: string, options: { mode: "beautify" }) => { code: string } }} */ (
 				SourceProcessor.prototype
 			);
-		const print = jest.spyOn(printer, "process");
+		const print = jest.spyOn(printer, "processSync");
 		print.mockImplementation((source) => ({ code: `${source} changed` }));
 		try {
 			expect(

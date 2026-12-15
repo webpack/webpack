@@ -732,6 +732,16 @@ declare abstract class AsyncQueue<T, K, R> {
 }
 
 /**
+ * the grammar's renderer, as `processAsync` widens it: it may answer asynchronously, and is handed each {@link DeferredWrite} whole
+ */
+declare interface AsyncRenderer {
+	renderEmbeddedSource?: (
+		source: string,
+		hole: DeferredEmbeddedSource
+	) => undefined | string | Promise<undefined | string>;
+}
+
+/**
  * Module class for `webassembly/async` modules. Wasm-specific properties should live here instead of `NormalModule`.
  */
 declare abstract class AsyncWasmModule extends NormalModule {
@@ -7780,7 +7790,7 @@ declare interface CssProcessOptions {
  * by the same walk that fires visitors) and its source map; without `mode` it
  * just walks and returns `undefined`. Usage:
  * ```
- * new CssSourceProcessor().use({ [NodeType.AtRule]: (path) => {} }).process(source, { skip });
+ * new CssSourceProcessor().use({ [NodeType.AtRule]: (path) => {} }).processSync(source, { skip });
  * ```
  * @experimental exposed as `webpack.css.syntax.SourceProcessor`; unstable API
  */
@@ -7819,6 +7829,11 @@ declare interface CssSyntaxApi {
 	 * the printer
 	 */
 	printer: typeof syntaxPrinterModule_4;
+
+	/**
+	 * webpack's version
+	 */
+	version: string;
 }
 
 /**
@@ -15035,7 +15050,7 @@ declare interface HtmlResourceHintWebpackOptions {
  * The generic visitor coordinator (`util/SourceProcessor`) bound to the HTML
  * `grammar`. Usage:
  * ```
- * new HtmlSourceProcessor().use({ [NodeType.Element]: (path) => {}, [NodeType.Comment]: { enter, exit } }).process(source, { skip });
+ * new HtmlSourceProcessor().use({ [NodeType.Element]: (path) => {}, [NodeType.Comment]: { enter, exit } }).processSync(source, { skip });
  * ```
  * @experimental exposed as `webpack.html.syntax.SourceProcessor`; unstable API
  */
@@ -15074,6 +15089,11 @@ declare interface HtmlSyntaxApi {
 	 * the printer
 	 */
 	printer: typeof syntaxPrinterModule_1;
+
+	/**
+	 * webpack's version
+	 */
+	version: string;
 }
 
 /**
@@ -20374,7 +20394,7 @@ declare interface JavascriptReadOptions {
  * same walk as `minify` prints a source it neither compresses nor mangles,
  * comments left out; without `mode` it only walks. Usage:
  * ```
- * new JavascriptSourceProcessor().use({ [NodeType.CallExpression]: (path) => {} }).process(source, { sourceType: "module" });
+ * new JavascriptSourceProcessor().use({ [NodeType.CallExpression]: (path) => {} }).processSync(source, { sourceType: "module" });
  * ```
  * @experimental exposed as `webpack.javascript.syntax.SourceProcessor`; unstable API
  */
@@ -20422,6 +20442,11 @@ declare interface JavascriptSyntaxApi {
 	 * the printer
 	 */
 	printer: typeof syntaxPrinterModule_3;
+
+	/**
+	 * webpack's version
+	 */
+	version: string;
 }
 
 /**
@@ -24160,6 +24185,11 @@ declare interface MarkdownSyntaxApi {
 	 * the printer
 	 */
 	printer: typeof syntaxPrinterModule_2;
+
+	/**
+	 * webpack's version
+	 */
+	version: string;
 }
 
 /**
@@ -31268,11 +31298,40 @@ declare interface PlatformTargetProperties {
 }
 
 /**
- * A run's hook: `pre` before the walk, `post` once it has finished.
+ * A run's hook: `pre` before the walk, `post` once it has finished. Either may
+ * answer with a promise, which `processAsync` waits for and `processSync` refuses.
  */
-declare interface PluginHook<TProcessOptions, TState> {
-	(run: PluginRun<TProcessOptions, TState>): void;
+declare interface PluginHook<
+	TProcessOptions,
+	TState,
+	TPluginState = PluginState
+> {
+	(
+		this: TPluginState,
+		run: PluginRun<TProcessOptions, TState>
+	): void | Promise<void>;
 }
+type PluginItem<TApi, TVisitors, TProcessOptions, TState> =
+	| SourceProcessorPlugin<TVisitors, TProcessOptions, TState, PluginState>
+	| SourceProcessorPluginFunction<
+			TApi,
+			never,
+			TVisitors,
+			TProcessOptions,
+			TState,
+			PluginState
+	  >
+	| [
+			SourceProcessorPluginFunction<
+				TApi,
+				never,
+				TVisitors,
+				TProcessOptions,
+				TState,
+				PluginState
+			>,
+			unknown
+	  ];
 
 /**
  * What a plugin's `pre` and `post` hooks are handed, once per run.
@@ -31292,6 +31351,14 @@ declare interface PluginRun<TProcessOptions, TState> {
 	 * the run's `state`, which every visitor reads as `path.state`
 	 */
 	state: TState;
+}
+
+/**
+ * What one plugin keeps for one run, its hooks' `this`. Its entries are the
+ * plugin's own, so the processor can name no type for them: `unknown`.
+ */
+declare interface PluginState {
+	[index: string]: unknown;
 }
 declare interface PoolStats {
 	/**
@@ -34662,6 +34729,13 @@ declare interface RunJobOptions {
 }
 
 /**
+ * plugins for this run alone, after the registered ones of their stage
+ */
+declare interface RunPlugins<TApi, TVisitors, TProcessOptions, TState> {
+	plugins?: PluginItem<TApi, TVisitors, TProcessOptions, TState>[];
+}
+
+/**
  * what a run hands its visitors as `path.state`
  */
 declare interface RunState<S> {
@@ -37045,7 +37119,7 @@ declare interface SourcePosition {
  * Usage:
  * ```
  * processor.use({ [NodeType.X]: (path) => {}, [NodeType.Y]: { enter, exit } });
- * processor.process(source);
+ * processor.processSync(source);
  * ```
  */
 declare abstract class SourceProcessor<
@@ -37088,7 +37162,8 @@ declare abstract class SourceProcessor<
 			TOptions,
 			TVisitors,
 			TProcessOptions,
-			TState
+			TState,
+			PluginState
 		>,
 		options?: TOptions
 	): SourceProcessor<
@@ -37108,7 +37183,12 @@ declare abstract class SourceProcessor<
 	 * order, which replaces an earlier plugin of the same name.
 	 */
 	use(
-		plugin: SourceProcessorPlugin<TVisitors, TProcessOptions, TState>
+		plugin: SourceProcessorPlugin<
+			TVisitors,
+			TProcessOptions,
+			TState,
+			PluginState
+		>
 	): SourceProcessor<
 		TPath,
 		TNode,
@@ -37158,6 +37238,56 @@ declare abstract class SourceProcessor<
 	>;
 
 	/**
+	 * Register a plugin function: called once, here, with the language's syntax
+	 * API and `options`, it returns the plugin, or a promise of it that
+	 * `processAsync` waits for.
+	 */
+	use<TOptions>(
+		plugin: SourceProcessorPluginFunction<
+			TApi,
+			TOptions,
+			TVisitors,
+			TProcessOptions,
+			TState,
+			PluginState
+		>,
+		options?: TOptions
+	): SourceProcessor<
+		TPath,
+		TNode,
+		TValue,
+		TProcessOptions,
+		TPrintOptions,
+		TParts,
+		TState,
+		TVisitors,
+		TApi
+	>;
+
+	/**
+	 * Register a plugin: a named set of visitors and run hooks, run in `stage`
+	 * order, which replaces an earlier plugin of the same name.
+	 */
+	use(
+		plugin: SourceProcessorPlugin<
+			TVisitors,
+			TProcessOptions,
+			TState,
+			PluginState
+		>
+	): SourceProcessor<
+		TPath,
+		TNode,
+		TValue,
+		TProcessOptions,
+		TPrintOptions,
+		TParts,
+		TState,
+		TVisitors,
+		TApi
+	>;
+
+	/**
 	 * Remove the plugin of that name, when one is registered.
 	 */
 	unuse(
@@ -37181,73 +37311,141 @@ declare abstract class SourceProcessor<
 	 * visitors' text edits, and a print mode prints through the language's printer.
 	 * A print returns `{ code, map }`, with the input->output source map for a caller
 	 * that named its input with `source` / `content`. A single parse - printing
-	 * never re-parses; all configuration is per-call.
+	 * never re-parses; all configuration is per-call. Anything that answers with a
+	 * promise - the printer's loader, a plugin function, a hook - throws here: use
+	 * {@link processAsync}.
 	 */
-	process(
+	processSync(
 		input: string,
 		options: TProcessOptions &
-			RunState<TState> & { mode: "tree"; print?: "beautify" | "minify" }
-	): { tree: KeptTree };
-	process(
-		input: string,
-		options: TProcessOptions &
-			RunState<TState> & { mode: "copy" } & { source: string; content?: string }
-	): { code: string; map: SourceMap };
-	process(
-		input: string,
-		options: TProcessOptions & RunState<TState> & { mode: "copy" }
-	): { code: string; map: undefined };
-	process(
-		input: string | KeptTree,
-		options?: TProcessOptions & RunState<TState> & { mode?: "walk" }
-	): undefined;
-	process(
-		input: string | KeptTree,
-		options: TProcessOptions &
-			RunState<TState> & { mode: "beautify" | "minify" } & {
-				source: string;
-				content?: string;
+			RunState<TState> &
+			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
+				mode: "tree";
+				print?: "beautify" | "minify";
 			}
+	): { tree: KeptTree };
+	processSync(
+		input: string,
+		options: TProcessOptions &
+			RunState<TState> &
+			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
+				mode: "copy";
+			} & { source: string; content?: string }
 	): { code: string; map: SourceMap };
-	process(
+	processSync(
+		input: string,
+		options: TProcessOptions &
+			RunState<TState> &
+			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & { mode: "copy" }
+	): { code: string; map: undefined };
+	processSync(
+		input: string | KeptTree,
+		options?: TProcessOptions &
+			RunState<TState> &
+			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & { mode?: "walk" }
+	): undefined;
+	processSync(
 		input: string | KeptTree,
 		options: TProcessOptions &
-			RunState<TState> & { mode: "beautify" | "minify" }
+			RunState<TState> &
+			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
+				mode: "beautify" | "minify";
+			} & { source: string; content?: string }
+	): { code: string; map: SourceMap };
+	processSync(
+		input: string | KeptTree,
+		options: TProcessOptions &
+			RunState<TState> &
+			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
+				mode: "beautify" | "minify";
+			}
 	): { code: string; map: undefined };
 
 	/**
-	 * {@link process}, for a caller whose renderer answers asynchronously. Code
-	 * generation is synchronous - a printer returns its node's text, it cannot
-	 * await one - so the walk leaves a marker where each answer goes, they are
-	 * asked for together, and {@link PrintContext.substitute} stands each in its
-	 * place before the output and its map are built. One parse either way, and
-	 * the async boundary stays at the top rather than on every node.
-	 * This is the shape `process` itself takes once it is async: how the answers
-	 * are waited for is this method's business, so nothing above it changes.
+	 * The former name of {@link processSync}, which published packages still call.
+	 * @deprecated use `processSync`, or `processAsync` for anything asynchronous
+	 */
+	process(
+		input: string | KeptTree,
+		options?: TProcessOptions &
+			RunState<TState> &
+			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
+				mode?: "beautify" | "tree" | "minify" | "copy" | "walk";
+				print?: "beautify" | "minify";
+			}
+	): undefined | { code: string; map?: SourceMap } | { tree: KeptTree };
+
+	/**
+	 * {@link processSync}, waiting for whatever answers with a promise: a plugin
+	 * function, a hook, the printer's loader and `renderEmbeddedSource`. Code
+	 * generation stays synchronous, so a print leaves a marker where each
+	 * embedded answer goes and puts them in place once all are in.
+	 * Parse `input` once and fire the visitors in source order. `mode` names what
+	 * the run produces: `"walk"` (the default) only walks and returns `undefined`,
+	 * `"tree"` keeps the parsed tree, `"copy"` returns the source as written with the
+	 * visitors' text edits, and a print mode prints through the language's printer.
+	 * A print returns `{ code, map }`, with the input->output source map for a caller
+	 * that named its input with `source` / `content`. A single parse - printing
+	 * never re-parses; all configuration is per-call.
 	 */
 	processAsync(
 		input: string,
-		options: Omit<TProcessOptions, "renderEmbeddedSource"> &
-			RunState<TState> & { mode: "beautify" | "minify" } & {
-				source?: string;
-				content?: string;
-				renderEmbeddedSource?: (
-					source: string,
-					hole: DeferredEmbeddedSource
-				) => undefined | string | Promise<undefined | string>;
+		options: TProcessOptions &
+			RunState<TState> &
+			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
+				mode: "tree";
+				print?: "beautify" | "minify";
 			}
-	): Promise<{ code: string; map?: SourceMap }>;
+	): Promise<{ tree: KeptTree }>;
+	processAsync(
+		input: string,
+		options: TProcessOptions &
+			RunState<TState> &
+			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
+				mode: "copy";
+			} & { source: string; content?: string }
+	): Promise<{ code: string; map: SourceMap }>;
+	processAsync(
+		input: string,
+		options: TProcessOptions &
+			RunState<TState> &
+			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & { mode: "copy" }
+	): Promise<{ code: string; map: undefined }>;
+	processAsync(
+		input: string | KeptTree,
+		options?: TProcessOptions &
+			RunState<TState> &
+			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & { mode?: "walk" }
+	): Promise<undefined>;
+	processAsync(
+		input: string | KeptTree,
+		options: Omit<TProcessOptions, "renderEmbeddedSource"> &
+			RunState<TState> &
+			RunPlugins<TApi, TVisitors, TProcessOptions, TState> &
+			AsyncRenderer & { mode: "beautify" | "minify" } & {
+				source: string;
+				content?: string;
+			}
+	): Promise<{ code: string; map: SourceMap }>;
+	processAsync(
+		input: string | KeptTree,
+		options: Omit<TProcessOptions, "renderEmbeddedSource"> &
+			RunState<TState> &
+			RunPlugins<TApi, TVisitors, TProcessOptions, TState> &
+			AsyncRenderer & { mode: "beautify" | "minify" }
+	): Promise<{ code: string; map: undefined }>;
 }
 
 /**
- * A named set of visitors, with hooks around each run. Plugins run in `stage`
+ * A named set of visitors with hooks around each run. Plugins run in `stage`
  * order, lower first, ties in registration order; registering a name again
  * replaces the plugin of that name.
  */
 declare interface SourceProcessorPlugin<
 	TVisitors,
 	TProcessOptions = Record<never, never>,
-	TState = undefined
+	TState = undefined,
+	TPluginState = PluginState
 > {
 	/**
 	 * `<owner>/<plugin>`, e.g. `my-nickname/inline-images`
@@ -37260,36 +37458,71 @@ declare interface SourceProcessorPlugin<
 	stage?: number;
 
 	/**
-	 * its visitors
+	 * its visitors, keyed by node type
 	 */
-	visitors?: TVisitors;
+	visitor?: TVisitors;
 
 	/**
 	 * called before each run's walk
 	 */
-	pre?: PluginHook<TProcessOptions, TState>;
+	pre?: PluginHook<TProcessOptions, TState, TPluginState>;
 
 	/**
 	 * called after each run's walk finishes
 	 */
-	post?: PluginHook<TProcessOptions, TState>;
+	post?: PluginHook<TProcessOptions, TState, TPluginState>;
+
+	/**
+	 * a plugin whose visitors and hooks run first, as this one's, sharing its `this`
+	 */
+	inherits?:
+		| Partial<
+				SourceProcessorPlugin<TVisitors, TProcessOptions, TState, TPluginState>
+		  >
+		| ((
+				api: never,
+				options: never
+		  ) =>
+				| Partial<
+						SourceProcessorPlugin<
+							TVisitors,
+							TProcessOptions,
+							TState,
+							TPluginState
+						>
+				  >
+				| Promise<
+						Partial<
+							SourceProcessorPlugin<
+								TVisitors,
+								TProcessOptions,
+								TState,
+								TPluginState
+							>
+						>
+				  >);
 }
 
 /**
- * Builds a plugin, once, when `use` registers it: from the language's syntax
- * API (`webpack.css.syntax`, ...) and the options `use` was given.
+ * Builds a plugin from the language's syntax API (`webpack.css.syntax`, ...)
+ * and the options it was registered with; it may answer with a promise.
  */
 declare interface SourceProcessorPluginFunction<
 	TApi,
 	TOptions,
 	TVisitors,
 	TProcessOptions,
-	TState
+	TState,
+	TPluginState = PluginState
 > {
 	(
 		api: TApi,
 		options: TOptions
-	): SourceProcessorPlugin<TVisitors, TProcessOptions, TState>;
+	):
+		| SourceProcessorPlugin<TVisitors, TProcessOptions, TState, TPluginState>
+		| Promise<
+				SourceProcessorPlugin<TVisitors, TProcessOptions, TState, TPluginState>
+		  >;
 }
 declare interface SourceTable {
 	[index: string]: SourceBucket;
@@ -44117,6 +44350,7 @@ declare namespace exports {
 					WebpackParser
 				};
 			}
+			/** exposed as `webpack.javascript.syntax.version`; unstable API @experimental */ export const version: string;
 			/** exposed as `webpack.javascript.syntax.printer`; unstable API @experimental */ export namespace printer {
 				export let IGNORED_FORMAT_OPTIONS: string[];
 				export let createUnicode: () => {
@@ -44712,6 +44946,7 @@ declare namespace exports {
 				};
 				export { CssSyntaxParser as Parser, CssTokenizer as Tokenizer };
 			}
+			/** exposed as `webpack.css.syntax.version`; unstable API @experimental */ export const version: string;
 			/** exposed as `webpack.css.syntax.printer`; unstable API @experimental */ export namespace printer {
 				export let printer: (
 					path: CssSyntaxPath,
@@ -44925,6 +45160,7 @@ declare namespace exports {
 				export let xmlCharacterData: (text: string, cdata?: boolean) => string;
 				export { HtmlSyntaxParser as Parser };
 			}
+			/** exposed as `webpack.html.syntax.version`; unstable API @experimental */ export const version: string;
 			/** exposed as `webpack.html.syntax.printer`; unstable API @experimental */ export namespace printer {
 				export let printer: (
 					path: HtmlSyntaxPath,
@@ -45106,6 +45342,7 @@ declare namespace exports {
 					MarkdownSyntaxTree as SyntaxTree
 				};
 			}
+			/** exposed as `webpack.markdown.syntax.version`; unstable API @experimental */ export const version: string;
 			/** exposed as `webpack.markdown.syntax.printer`; unstable API @experimental */ export namespace printer {
 				export let printer: (
 					path: MarkdownSyntaxPath,

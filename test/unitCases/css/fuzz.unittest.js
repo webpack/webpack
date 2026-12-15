@@ -71,7 +71,7 @@ const holdsRaw = (source) => {
 				exit: () => {}
 			}
 		})
-		.process(source, { mode: "minify" });
+		.processSync(source, { mode: "minify" });
 	return raw;
 };
 

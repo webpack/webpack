@@ -109,44 +109,44 @@ describe("markdown coverage edges", () => {
 					path.stop();
 				}
 			})
-			.process(fixture("markdown", "coverage-emphasis-strong"));
+			.processSync(fixture("markdown", "coverage-emphasis-strong"));
 		expect(seen.length).toBe(1);
 		expect(seen[0].within).toBe(true);
 		expect(seen[0].parent).not.toBeNull();
 	});
 
 	it("prints destinations, titles, fences and footnotes", () => {
-		const dest = new SourceProcessor().process(
+		const dest = new SourceProcessor().processSync(
 			fixture("markdown", "coverage-dest-title"),
 			{ mode: "minify" }
 		);
 		expect(dest.code).toContain("https://ex.com/a b");
 
-		const angles = new SourceProcessor().process(
+		const angles = new SourceProcessor().processSync(
 			fixture("markdown", "coverage-dest-angles"),
 			{ mode: "minify" }
 		);
 		expect(angles.code).toContain("\\>");
 
-		const fence = new SourceProcessor().process(
+		const fence = new SourceProcessor().processSync(
 			fixture("markdown", "coverage-fence-ticks"),
 			{ mode: "minify" }
 		);
 		expect(fence.code.includes("``")).toBe(true);
 
-		const tilde = new SourceProcessor().process(
+		const tilde = new SourceProcessor().processSync(
 			fixture("markdown", "coverage-fence-tilde"),
 			{ mode: "minify" }
 		);
 		expect(tilde.code.includes("```")).toBe(true);
 
-		const empty = new SourceProcessor().process(
+		const empty = new SourceProcessor().processSync(
 			fixture("markdown", "coverage-empty-footnote"),
 			{ mode: "minify", dialect: "gfm" }
 		);
 		expect(empty.code).toBe("[^1]:");
 
-		const multi = new SourceProcessor().process(
+		const multi = new SourceProcessor().processSync(
 			fixture("markdown", "gfm-footnote-multiline"),
 			{ mode: "minify", dialect: "gfm" }
 		);

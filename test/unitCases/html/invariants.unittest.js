@@ -194,7 +194,7 @@ describe("HTML syntax — invariants", () => {
 					}
 					const { options: given, log } = printOptions(one);
 					const { code } = /** @type {{ code: string }} */ (
-						new SourceProcessor().process(source, given)
+						new SourceProcessor().processSync(source, given)
 					);
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
@@ -207,7 +207,7 @@ describe("HTML syntax — invariants", () => {
 			);
 
 			it('prints {"mode":"copy"}', () => {
-				const code = new SourceProcessor().process(source, {
+				const code = new SourceProcessor().processSync(source, {
 					mode: "copy"
 				}).code;
 				snapshotEntries(dir, [
@@ -230,7 +230,10 @@ describe("HTML syntax — invariants", () => {
 					const findings = [];
 					for (const one of behavior) {
 						const { code } = /** @type {{ code: string }} */ (
-							new SourceProcessor().process(source, printOptions(one).options)
+							new SourceProcessor().processSync(
+								source,
+								printOptions(one).options
+							)
 						);
 						const reports = await renders.difference(source, code);
 						// A marked source past the budget would hold nothing.

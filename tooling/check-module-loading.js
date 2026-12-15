@@ -124,30 +124,33 @@ const webpack = () => require(INDEX);
 /** @type {Record<string, () => Promise<void>>} */
 const LANGUAGE_SCENARIOS = {
 	"JavaScript syntax": async () => {
-		new (webpack().javascript.syntax.SourceProcessor)().process(
+		new (webpack().javascript.syntax.SourceProcessor)().processSync(
 			"function add(a, b) { return a + b; }",
 			{ mode: "beautify" }
 		);
 	},
 	"CSS syntax": async () => {
-		new (webpack().css.syntax.SourceProcessor)().process("a { color: red; }", {
-			mode: "beautify"
-		});
+		new (webpack().css.syntax.SourceProcessor)().processSync(
+			"a { color: red; }",
+			{
+				mode: "beautify"
+			}
+		);
 	},
 	"HTML syntax": async () => {
-		new (webpack().html.syntax.SourceProcessor)().process(
+		new (webpack().html.syntax.SourceProcessor)().processSync(
 			"<!doctype html><p>text</p>",
 			{ mode: "beautify" }
 		);
 	},
 	"XML syntax": async () => {
-		new (webpack().html.syntax.SourceProcessor)().process(
+		new (webpack().html.syntax.SourceProcessor)().processSync(
 			'<svg xmlns="http://www.w3.org/2000/svg"><g/></svg>',
 			{ mode: "beautify", xml: true }
 		);
 	},
 	"Markdown syntax": async () => {
-		new (webpack().markdown.syntax.SourceProcessor)().process("# Hello\n", {
+		new (webpack().markdown.syntax.SourceProcessor)().processSync("# Hello\n", {
 			mode: "beautify"
 		});
 	},

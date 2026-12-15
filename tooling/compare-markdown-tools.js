@@ -232,7 +232,7 @@ for (const dialect of /** @type {MarkdownDialect[]} */ ([
 				const CopyProcessor = require("../lib/util/SourceProcessor");
 
 				const { grammar, A } = markdown.syntax.parser;
-				const { tree } = new SourceProcessor().process(source, {
+				const { tree } = new SourceProcessor().processSync(source, {
 					dialect,
 					mode: "tree"
 				});
@@ -243,14 +243,14 @@ for (const dialect of /** @type {MarkdownDialect[]} */ ([
 					path: A
 				});
 				return {
-					run: () => copier.process(source, { dialect, mode: "copy" }).code,
+					run: () => copier.processSync(source, { dialect, mode: "copy" }).code,
 					dispose: () => tree.release()
 				};
 			},
 			create: () => {
 				const processor = new SourceProcessor();
 				return (source) =>
-					processor.process(source, { dialect, mode: "copy" }).code;
+					processor.processSync(source, { dialect, mode: "copy" }).code;
 			}
 		},
 		{
@@ -259,20 +259,20 @@ for (const dialect of /** @type {MarkdownDialect[]} */ ([
 			prepare: (source) => {
 				const processor = new SourceProcessor();
 				const options = { dialect, mode: /** @type {const} */ ("beautify") };
-				const { tree } = processor.process(source, {
+				const { tree } = processor.processSync(source, {
 					...options,
 					print: options.mode,
 					mode: "tree"
 				});
 				return {
-					run: () => processor.process(tree, options).code,
+					run: () => processor.processSync(tree, options).code,
 					dispose: () => tree.release()
 				};
 			},
 			create: () => {
 				const processor = new SourceProcessor();
 				return (source) =>
-					processor.process(source, { dialect, mode: "beautify" }).code;
+					processor.processSync(source, { dialect, mode: "beautify" }).code;
 			}
 		},
 		{
@@ -531,12 +531,12 @@ const invariants = (documents) => {
 		const processor = new SourceProcessor();
 		const options = { dialect, mode: /** @type {const} */ ("beautify") };
 		const before = toMdast(source, options);
-		const once = processor.process(source, options).code;
+		const once = processor.processSync(source, options).code;
 		const after = toMdast(once, options);
 		if (!mdastEqual(before, after)) {
 			findings.push(`${label}: meaning: ${mdastFirstDiff(before, after)}`);
 		}
-		if (processor.process(once, options).code !== once) {
+		if (processor.processSync(once, options).code !== once) {
 			findings.push(`${label}: idempotence`);
 		}
 	}

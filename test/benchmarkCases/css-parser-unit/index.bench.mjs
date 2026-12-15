@@ -140,13 +140,13 @@ export default (bench) => {
 	bench.add(
 		'unit benchmark "css-parser-unit", process (min, no visitors)',
 		() => {
-			new SourceProcessor().use({}).process(cssMin);
+			new SourceProcessor().use({}).processSync(cssMin);
 		}
 	);
 	bench.add(
 		'unit benchmark "css-parser-unit", process (expanded, no visitors)',
 		() => {
-			new SourceProcessor().use({}).process(cssExpanded);
+			new SourceProcessor().use({}).processSync(cssExpanded);
 		}
 	);
 	bench.add(
@@ -154,7 +154,7 @@ export default (bench) => {
 		() => {
 			new SourceProcessor()
 				.use({ [NodeType.Declaration]: NOOP, [NodeType.Url]: NOOP })
-				.process(cssMin);
+				.processSync(cssMin);
 		}
 	);
 

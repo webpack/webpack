@@ -119,7 +119,7 @@ describe("Markdown syntax — invariants", () => {
 						fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {}
 					);
 				const before = toMdast(source, options);
-				const { code } = new SourceProcessor().process(source, {
+				const { code } = new SourceProcessor().processSync(source, {
 					...options,
 					mode: "beautify"
 				});
@@ -173,7 +173,7 @@ describe("Markdown syntax — invariants", () => {
 					}
 					const { options: given, log } = printOptions(one);
 					const { code } = /** @type {{ code: string }} */ (
-						new SourceProcessor().process(source, given)
+						new SourceProcessor().processSync(source, given)
 					);
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
@@ -186,7 +186,7 @@ describe("Markdown syntax — invariants", () => {
 			);
 
 			it('prints {"mode":"copy"}', () => {
-				const code = new SourceProcessor().process(source, {
+				const code = new SourceProcessor().processSync(source, {
 					mode: "copy"
 				}).code;
 				snapshotEntries(dir, [

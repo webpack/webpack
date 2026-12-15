@@ -72,24 +72,26 @@ describe("Markdown logical titles", () => {
 						source.slice(node.startOf(Part.title), node.endOf(Part.title))
 					).toBe(physical);
 				})
-				.process(source, { mode: "copy" });
+				.processSync(source, { mode: "copy" });
 			expect(seen).toBe(1);
 			expect(code).toBe(source);
 		}
 	);
 
 	it("preserves parked title spelling and clears it after an edit", () => {
-		const tree = new SourceProcessor().process(
+		const tree = new SourceProcessor().processSync(
 			fixture("markdown", "review-blockquote-definition-title"),
 			{ mode: "tree" }
 		).tree;
 		try {
-			new SourceProcessor().process(fixture("markdown", "editor-unrelated"));
+			new SourceProcessor().processSync(
+				fixture("markdown", "editor-unrelated")
+			);
 			const { code } = new SourceProcessor()
 				.use({
 					[NodeType.Definition]: (node) => {
 						expect(node.textOf(Part.title)).toBe("first\nsecond");
-						new SourceProcessor().process(
+						new SourceProcessor().processSync(
 							fixture("markdown", "editor-unrelated"),
 							{ mode: "copy" }
 						);
@@ -98,14 +100,14 @@ describe("Markdown logical titles", () => {
 						expect(node.textOf(Part.title)).toBe("changed title");
 					}
 				})
-				.process(tree, { mode: "beautify" });
+				.processSync(tree, { mode: "beautify" });
 			/** @type {(string | null)[]} */
 			const titles = [];
 			new SourceProcessor()
 				.use({
 					[NodeType.Definition]: (node) => titles.push(node.textOf(Part.title))
 				})
-				.process(code, { mode: "copy" });
+				.processSync(code, { mode: "copy" });
 			expect(titles).toEqual(["changed title"]);
 		} finally {
 			tree.release();
@@ -126,7 +128,7 @@ describe("Markdown logical titles", () => {
 					links++;
 				}
 			})
-			.process(fixture("markdown", "editor-old"), { mode: "beautify" });
+			.processSync(fixture("markdown", "editor-old"), { mode: "beautify" });
 		expect(links).toBe(0);
 	});
 
@@ -163,7 +165,7 @@ describe("Markdown logical titles", () => {
 								references++;
 							}
 						})
-						.process(build(size), { mode: "beautify" });
+						.processSync(build(size), { mode: "beautify" });
 					expect(definitions).toBe(expected);
 					expect(references).toBe(expected);
 				};

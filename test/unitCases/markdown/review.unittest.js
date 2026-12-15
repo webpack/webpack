@@ -14,9 +14,11 @@ describe("Markdown review regressions", () => {
 	it("keeps literal code markers scoped to their inline block and print", () => {
 		const source = fixture("markdown", "spec-code-fence-scopes");
 		const processor = new SourceProcessor();
-		expect(processor.process(source, { mode: "beautify" }).code).toBe(source);
+		expect(processor.processSync(source, { mode: "beautify" }).code).toBe(
+			source
+		);
 		const code = fixture("markdown", "spec-code-fence-fragment");
-		expect(processor.process(code, { mode: "beautify" }).code).toBe(code);
+		expect(processor.processSync(code, { mode: "beautify" }).code).toBe(code);
 	});
 
 	/** @type {[string, number][]} */
@@ -64,7 +66,7 @@ describe("Markdown review regressions", () => {
 						node.replaceText(ending);
 					}
 				})
-				.process(source, { mode: "copy" });
+				.processSync(source, { mode: "copy" });
 			expect(breaks).toBe(1);
 			expect(code).toBe(source);
 		}
@@ -76,7 +78,7 @@ describe("Markdown review regressions", () => {
 		"review-list-soft-break"
 	])("preserves physical soft breaks in %s", (name) => {
 		const source = fixture("markdown", name);
-		const { code } = new SourceProcessor().process(source, {
+		const { code } = new SourceProcessor().processSync(source, {
 			mode: "beautify"
 		});
 		expect(code).toBe(source.trimEnd());
@@ -91,7 +93,7 @@ describe("Markdown review regressions", () => {
 					node.replaceText("[changed](/next)");
 				}
 			})
-			.process(source, { mode: "copy", dialect: "gfm" });
+			.processSync(source, { mode: "copy", dialect: "gfm" });
 		expect(code).toBe(
 			source
 				.replace('[one](/first "title")', "[changed](/next)")
@@ -118,7 +120,7 @@ describe("Markdown review regressions", () => {
 					node.replaceText("z");
 				}
 			})
-			.process(source, { mode: "copy", dialect: "gfm" });
+			.processSync(source, { mode: "copy", dialect: "gfm" });
 		expect(definitions).toBe(1);
 		expect(values).toEqual(["x", "y"]);
 		expect(code).toBe(source.replace("x", "z").replace("y", "z"));
@@ -140,7 +142,7 @@ describe("Markdown review regressions", () => {
 					}
 				}
 			})
-			.process(fixture("markdown", "review-edited-autolink"), {
+			.processSync(fixture("markdown", "review-edited-autolink"), {
 				mode: "beautify"
 			});
 		const root = parseMarkdown(code);
