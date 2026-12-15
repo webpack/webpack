@@ -35,11 +35,14 @@ Stylesheet[0,50]
 ```
 .a {
   color: red;
-}.b {
+}
+.b {
   margin: 0;
-}.c {
+}
+.c {
   color: red;
-}.d {
+}
+.d {
   margin: 0;
 }
 ```

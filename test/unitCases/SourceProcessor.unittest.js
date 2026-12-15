@@ -547,7 +547,7 @@ describe("SourceProcessor", () => {
 		// The map is walked over the flat output, so a piece the print took back
 		// takes its mapping with it and a newline still opens a generated line.
 		describe("over the flat output", () => {
-			// cspell:ignore CAIA
+			// cspell:ignore AAIA
 
 			// The first declaration is the one the second overrides, so minifying
 			// retracts the piece it was written into.
@@ -579,11 +579,11 @@ describe("SourceProcessor", () => {
 			});
 
 			it("counts a generated line for each newline the output holds", () => {
-				// `;;;` is the three line breaks before `b`, found in the flat output
+				// `;;;;` is the four line breaks before `b`, found in the flat output
 				// rather than in the pieces it was built from.
 				expect(printed("beautify")).toEqual({
-					code: "a {\n  color: red;\n  color: blue;\n}b {\n  color: lime;\n}",
-					mappings: "AAAA;;;CAIA"
+					code: "a {\n  color: red;\n  color: blue;\n}\nb {\n  color: lime;\n}",
+					mappings: "AAAA;;;;AAIA"
 				});
 			});
 		});

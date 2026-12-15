@@ -31,7 +31,8 @@ Stylesheet[0,36]
   a {
     top: 0;
   }
-}@layer x {
+}
+@layer x {
   b {
     top: 0;
   }

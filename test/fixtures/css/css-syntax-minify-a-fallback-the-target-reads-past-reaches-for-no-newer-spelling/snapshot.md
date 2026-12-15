@@ -48,7 +48,8 @@ a {
   right: 0;
   bottom: 0;
   left: 0;
-}@media (min-width:100px) {
+}
+@media (min-width:100px) {
   b {
     c: d;
   }

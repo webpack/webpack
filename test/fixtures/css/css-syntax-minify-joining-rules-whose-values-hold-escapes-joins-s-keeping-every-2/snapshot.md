@@ -28,7 +28,8 @@ Stylesheet[0,75]
 .a {
   background: url(./img\'img.png);
   content: ';color:red}.b{x:1;y:"';
-}.a {
+}
+.a {
   top: 0;
 }
 ```

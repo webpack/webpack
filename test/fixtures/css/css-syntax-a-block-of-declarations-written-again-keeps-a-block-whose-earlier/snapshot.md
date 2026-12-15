@@ -33,9 +33,11 @@ Stylesheet[0,61]
 ```
 .b {
   display: none;
-}.a::-ms-clear {
+}
+.a::-ms-clear {
   display: none;
-}.c {
+}
+.c {
   display: none;
 }
 ```

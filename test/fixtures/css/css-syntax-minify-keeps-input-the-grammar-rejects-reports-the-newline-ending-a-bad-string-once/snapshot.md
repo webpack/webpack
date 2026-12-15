@@ -28,7 +28,8 @@ warning[3,4]:newline-in-string warning[4,5]:unexpected-right-curly-bracket
 x {
   '
 ;
-}y {
+}
+y {
   color: red;
 }
 ```
@@ -40,17 +41,17 @@ x{'
 }y{color:red}
 ```
 
-## prints {"mode":"minify","parseError":{"fixture":"parseError"},"check":{"fixture":"check"}}: check
-
-```
-{"parseError":[[["x{'\n}y{color:red}","newline-in-string",3,4,"warning"]],[["x{'\n}y{color:red}","unexpected-right-curly-bracket",4,5,"warning"]]]}
-```
-
 ## prints {"mode":"minify","parseError":{"fixture":"parseError"},"check":{"fixture":"check"}}: code
 
 ```
 x{'
 }y{color:red}
+```
+
+## prints {"mode":"minify","parseError":{"fixture":"parseError"},"check":{"fixture":"check"}}: check
+
+```
+{"parseError":[[["x{'\n}y{color:red}","newline-in-string",3,4,"warning"]],[["x{'\n}y{color:red}","unexpected-right-curly-bracket",4,5,"warning"]]]}
 ```
 
 ## prints {"mode":"copy"}: code

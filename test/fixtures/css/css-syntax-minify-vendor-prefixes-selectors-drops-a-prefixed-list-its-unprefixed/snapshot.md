@@ -39,7 +39,8 @@ Stylesheet[0,130]
 ```
 input::-webkit-input-placeholder,textarea::-webkit-input-placeholder {
   color: red;
-}input::placeholder,textarea::placeholder {
+}
+input::placeholder,textarea::placeholder {
   color: red;
 }
 ```

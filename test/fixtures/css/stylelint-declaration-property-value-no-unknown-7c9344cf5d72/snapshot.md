@@ -26,7 +26,8 @@ Stylesheet[0,63]
 ```
 a {
   font-weight: bolder;
-}@font-face {
+}
+@font-face {
   font-weight: 100 200;
 }
 ```

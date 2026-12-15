@@ -31,7 +31,8 @@ Stylesheet[0,38]
   x {
     c: d;
   }
-}@layer a\{b {
+}
+@layer a\{b {
   y {
     e: f;
   }

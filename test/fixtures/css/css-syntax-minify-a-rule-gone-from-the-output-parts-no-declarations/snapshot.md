@@ -141,7 +141,8 @@ Stylesheet[0,370]
   color: red;
   .b {}
   color: green;
-}.d {
+}
+.d {
   color: red;
   .b {
     color: blue;
@@ -150,7 +151,8 @@ Stylesheet[0,370]
   .b {
     color: blue;
   }
-}.c {
+}
+.c {
   x0: 1;
   x1: 1;
   x2: 1;

@@ -29,7 +29,8 @@ Stylesheet[0,36]
 ```
 .a {
   top: 0;
-}.a {
+}
+.a {
   right: 0;
   bottom: 0;
   left: 0;

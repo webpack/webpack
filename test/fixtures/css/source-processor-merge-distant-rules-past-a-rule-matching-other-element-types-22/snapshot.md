@@ -34,9 +34,11 @@ Stylesheet[0,57]
 ```
 h1 {
   color: red;
-}p:nth-child(2n + 1) {
+}
+p:nth-child(2n + 1) {
   color: blue;
-}h2 {
+}
+h2 {
   color: red;
 }
 ```

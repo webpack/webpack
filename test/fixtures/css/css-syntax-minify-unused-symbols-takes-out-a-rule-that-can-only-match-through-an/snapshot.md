@@ -42,16 +42,19 @@ Stylesheet[0,107]
 ```
 :root {
   --color: red;
-}.foo {
+}
+.foo {
   color: var(--color);
-}@keyframes fade-in {
+}
+@keyframes fade-in {
   from {
     opacity: 0;
   }
   to {
     opacity: 1;
   }
-}.bar {
+}
+.bar {
   color: green;
 }
 ```

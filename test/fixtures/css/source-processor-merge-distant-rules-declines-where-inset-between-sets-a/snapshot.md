@@ -30,9 +30,11 @@ Stylesheet[0,33]
 ```
 .a {
   top: 1px;
-}.b {
+}
+.b {
   inset: 0;
-}.c {
+}
+.c {
   top: 1px;
 }
 ```

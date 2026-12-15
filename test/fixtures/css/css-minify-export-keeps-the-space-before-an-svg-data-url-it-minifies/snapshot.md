@@ -30,7 +30,8 @@ Stylesheet[0,116]
 ```
 .a {
   background: red url("data:image/svg+xml,<svg></svg>");
-}.b {
+}
+.b {
   background: no-repeat url(data:image/svg+xml,<svg></svg>);
 }
 ```

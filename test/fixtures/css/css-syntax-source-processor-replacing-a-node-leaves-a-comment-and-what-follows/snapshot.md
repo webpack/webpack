@@ -23,7 +23,8 @@ Stylesheet[8,28]
 ```
 /*! x */a {
   color: red;
-}b {
+}
+b {
   top: 0;
 }
 ```

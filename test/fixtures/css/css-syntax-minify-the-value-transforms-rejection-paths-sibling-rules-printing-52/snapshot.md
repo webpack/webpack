@@ -42,7 +42,8 @@ Stylesheet[0,46]
   b {
     c: d;
   }
-}@media x {
+}
+@media x {
   i {
     c: d;
   }

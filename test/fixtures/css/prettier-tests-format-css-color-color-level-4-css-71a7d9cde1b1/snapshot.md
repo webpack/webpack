@@ -148,7 +148,8 @@ foo {
   color: hsla(198, 28%, 50%, 0.5);
   color: lab(56.29% 019.93 16.58 / 50%);
   color: lch(56.29% 19.86 236.62 / 50%);
-}bar {
+}
+bar {
   color: rgb(0 128 255);
   color: rgb(0 128 255 / 50%);
   color: hsl(198deg 28% 50%);

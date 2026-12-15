@@ -53,9 +53,11 @@ warning[18,19]:missing-qualified-rule-block
       z: 1;
     }
   }
-}.z {
+}
+.z {
   q: 1;
-}@media all {
+}
+@media all {
   .b {
     .c {
       z: 1;

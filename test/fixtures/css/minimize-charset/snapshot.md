@@ -31,7 +31,8 @@ Stylesheet[0,67]
 ```
 .icon:before {
   content: "\F0A86";
-}.accent:before {
+}
+.accent:before {
   content: "é";
 }
 ```

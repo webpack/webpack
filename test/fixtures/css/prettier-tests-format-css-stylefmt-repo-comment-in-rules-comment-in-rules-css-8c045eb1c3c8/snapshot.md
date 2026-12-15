@@ -33,7 +33,8 @@ Stylesheet[0,139]
 .class {
   display: inline-block;
   float: left;
-}#id {
+}
+#id {
   font-size: 12px;
   color: pink;
   background: #fff;

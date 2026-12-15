@@ -46,9 +46,12 @@ Stylesheet[0,191]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-selector :--button button,.button;@custom-selector :--enter :hover,:focus;:--button {
+@custom-selector :--button button,.button;
+@custom-selector :--enter :hover,:focus;
+:--button {
   display: inline-block;
-}:--button:--enter {
+}
+:--button:--enter {
   text-decoration: underline;
 }
 ```

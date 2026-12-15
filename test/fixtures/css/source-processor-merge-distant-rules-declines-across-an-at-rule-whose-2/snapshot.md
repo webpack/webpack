@@ -36,13 +36,15 @@ Stylesheet[0,66]
 ```
 .a {
   color: red;
-}@media print {
+}
+@media print {
   @media screen {
     .x {
       width: 0;
     }
   }
-}.c {
+}
+.c {
   color: red;
 }
 ```

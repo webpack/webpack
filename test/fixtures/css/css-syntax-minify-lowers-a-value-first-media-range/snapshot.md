@@ -76,15 +76,18 @@ Stylesheet[0,204]
   a {
     color: red;
   }
-}@media (600px <= width) {
+}
+@media (600px <= width) {
   b {
     color: red;
   }
-}@media (2dppx <= resolution) {
+}
+@media (2dppx <= resolution) {
   c {
     color: red;
   }
-}@media (600px = width) {
+}
+@media (600px = width) {
   d {
     color: red;
   }

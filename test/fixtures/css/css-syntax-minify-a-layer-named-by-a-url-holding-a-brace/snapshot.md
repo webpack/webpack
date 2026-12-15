@@ -43,13 +43,16 @@ Stylesheet[0,85]
   .a {
     top: 0;
   }
-}.m {
+}
+.m {
   top: 1;
-}@layer url(data:,x{z) {
+}
+@layer url(data:,x{z) {
   .b {
     top: 1;
   }
-}.next {
+}
+.next {
   top: 2;
 }
 ```

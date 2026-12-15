@@ -35,7 +35,8 @@ Stylesheet[0,51]
   y {
     color: blue;
   }
-}z {
+}
+z {
   margin: 0;
 }
 ```

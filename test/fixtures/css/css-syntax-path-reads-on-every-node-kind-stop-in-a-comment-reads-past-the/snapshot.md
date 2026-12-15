@@ -21,7 +21,8 @@ Stylesheet[5,30]
 ```
 x {
   y: 1;
-}z {}
+}
+z {}
 ```
 
 ## prints {"mode":"minify"}: code

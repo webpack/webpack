@@ -38,15 +38,19 @@ Stylesheet[0,40]
 ```
 a {
   x: 1;
-}a {
+}
+a {
   y: 2;
-}@media p {
+}
+@media p {
   i {
     q: 1;
   }
-}b {
+}
+b {
   x: 1;
-}b {
+}
+b {
   y: 2;
 }
 ```

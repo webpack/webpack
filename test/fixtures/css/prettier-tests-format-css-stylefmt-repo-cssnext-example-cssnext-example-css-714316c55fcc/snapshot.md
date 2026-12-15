@@ -167,33 +167,46 @@ Stylesheet[23,954]
   --fontSize: 1rem;
   --mainColor: #12345678;
   --highlightColor: hwb(190, 35%, 20%);
-}@custom-media --viewport-medium(width<=50rem);body {
+}
+@custom-media --viewport-medium(width<=50rem);
+body {
   color: var(--mainColor);
   font-size: var(--fontSize);
   line-height: calc(var(--fontSize) * 1.5);
   padding: calc((var(--fontSize) / 2) + 1px);
-}@media (--viewport-medium) {
+}
+@media (--viewport-medium) {
   body {
     font-size: calc(var(--fontSize) * 1.2);
   }
-}@custom-selector :--heading h1,h2,h3, h4,h5,h6;:--heading {
+}
+@custom-selector :--heading h1,h2,h3, h4,h5,h6;
+:--heading {
   margin-top: 0;
-}a {
+}
+a {
   color: var(--highlightColor);
   transition: color 1s;
-}a:hover {
+}
+a:hover {
   color: gray(255,50%);
-}a:active {
+}
+a:active {
   color: rebeccapurple;
-}a:any-link {
+}
+a:any-link {
   color: color(var(--highlightColor) blackness(+ 20%));
-}h2 {
+}
+h2 {
   font-variant-caps: small-caps;
-}table {
+}
+table {
   font-variant-numeric: lining-nums;
-}.blur {
+}
+.blur {
   filter: blur(4px);
-}.sepia {
+}
+.sepia {
   filter: sepia(.8);
 }
 ```

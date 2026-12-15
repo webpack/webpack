@@ -31,7 +31,8 @@ Stylesheet[0,62]
   to {
     opacity: 1;
   }
-}@Keyframes s {
+}
+@Keyframes s {
   to {
     opacity: 1;
   }

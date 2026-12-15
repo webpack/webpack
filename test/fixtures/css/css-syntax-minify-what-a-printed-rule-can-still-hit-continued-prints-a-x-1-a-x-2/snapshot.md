@@ -29,7 +29,8 @@ error[26,26]:eof-in-qualified-rule
 ```
 a {
   x: 1;
-}a {
+}
+a {
   x: 2;
   &:h(over{y:z}});
 }

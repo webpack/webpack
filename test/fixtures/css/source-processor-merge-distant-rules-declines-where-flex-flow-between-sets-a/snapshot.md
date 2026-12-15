@@ -32,9 +32,11 @@ Stylesheet[0,69]
 ```
 .a {
   flex-direction: row;
-}.b {
+}
+.b {
   flex-flow: column wrap;
-}.c {
+}
+.c {
   flex-direction: row;
 }
 ```

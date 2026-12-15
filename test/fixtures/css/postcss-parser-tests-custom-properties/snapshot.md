@@ -132,11 +132,14 @@ Stylesheet[0,544]
   --bracket-block: {1, 2, 3};
   --JSON: [1, "2", {"three": {"a":1}}, [4]];
   --javascript: function(rule) { console.log(rule) };
-}:root {
+}
+:root {
   --a: 1;
-}.semicolon-less {
+}
+.semicolon-less {
   --empty-end: ;
-}.empty {
+}
+.empty {
   --a: ;
 }
 ```

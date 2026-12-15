@@ -24,7 +24,9 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-.e {}@name\73pace url(x);.a {
+.e {}
+@name\73pace url(x);
+.a {
   color: red;
 }
 ```

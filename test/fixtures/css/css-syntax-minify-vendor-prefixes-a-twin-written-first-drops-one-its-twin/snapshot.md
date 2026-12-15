@@ -35,9 +35,11 @@ Stylesheet[0,74]
   to {
     opacity: 1;
   }
-}a {
+}
+a {
   color: red;
-}@keyframes s {
+}
+@keyframes s {
   to {
     opacity: 1;
   }

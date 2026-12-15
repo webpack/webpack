@@ -221,33 +221,40 @@ Stylesheet[147,1108]
   .x {
     color: red;
   }
-}.mid {
+}
+.mid {
   color: teal;
-}.a {
+}
+.a {
   height: 2px;
   .x {
     color: red;
   }
-}.p {
+}
+.p {
   color: blue;
-}.q {
+}
+.q {
   .r {
     color: blue;
   }
   .s {
     color: green;
   }
-}.t {
+}
+.t {
   .u {
     color: navy;
   }
-}.t {
+}
+.t {
   --c: 1;
   color: navy;
   .u {
     color: navy;
   }
-}.v {
+}
+.v {
   .w {
     top: 0;
   }
@@ -255,36 +262,45 @@ Stylesheet[147,1108]
   .w {
     top: 0;
   }
-}.y {
+}
+.y {
   --c: 1;
   color: olive;
-}.z {
+}
+.z {
   top: 1px;
-}.y {
+}
+.y {
   --c: 1;
   .y {
     color: olive;
   }
   color: olive;
-}.y {
+}
+.y {
   .y {
     color: olive;
   }
   --c: 1;
   color: olive;
-}.k .l {
+}
+.k .l {
   left: 0;
-}@media print {
+}
+@media print {
   .k .l {
     left: 0;
   }
-}.l .m {
+}
+.l .m {
   left: 0;
-}@media print {
+}
+@media print {
   .k .l {
     left: 0;
   }
-}.e {
+}
+.e {
   f: (1) [2], {
     g: h;
   }

@@ -37,10 +37,12 @@ warning[9,10]:unexpected-right-curly-bracket
 ```
 .st0 {
   &st0;
-}.st1 {
+}
+.st1 {
   font-family: Helvetica;
   font-size: 12px;
-}text>tspan {
+}
+text>tspan {
   fill: #333;
 }
 ```

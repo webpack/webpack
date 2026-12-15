@@ -23,7 +23,8 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@KEYFRAMES bar {}.baz {
+@KEYFRAMES bar {}
+.baz {
   animation-name: foo;
 }
 ```

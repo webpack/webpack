@@ -33,11 +33,18 @@ Stylesheet[0,78]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import "a.css" (min-width : 500px);@import url(a.css) (  min-width:500px   );
+@import "a.css" (min-width : 500px);
+@import url(a.css) (  min-width:500px   );
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import "a.css" (width>=500px);@import url(a.css) (width>=500px);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+@import "a.css" (min-width : 500px);@import url(a.css) (  min-width:500px   );
 ```

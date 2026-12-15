@@ -120,13 +120,16 @@ Stylesheet[63,523]
   --toolbar-title-theme: {
     color: green;
   };
-}:root {
+}
+:root {
   --without-semi: {color:red;};
-}:root {
+}
+:root {
   --like-a-apply-rule: {
   color:red;} /* no semi here*/
   --another-prop: blue;
-}:root {
+}
+:root {
   --like-a-apply-rule: {
   color:red;} /* no semi here*/
   --another-one-like-a-apply-rule: {

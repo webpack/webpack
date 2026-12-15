@@ -51,11 +51,14 @@ Stylesheet[7,125]
     x: y;
     z: ;
   }
-}@media (x),(y) {
+}
+@media (x),(y) {
   .c {
     d: e;
   }
-}@font-face {}@import "x";
+}
+@font-face {}
+@import "x";
 ```
 
 ## prints {"mode":"minify"}: code

@@ -37,7 +37,8 @@ Stylesheet[0,78]
 ```
 .a::-moz-placeholder,.b::-moz-placeholder {
   opacity: 1;
-}.a::placeholder {
+}
+.a::placeholder {
   color: red;
 }
 ```

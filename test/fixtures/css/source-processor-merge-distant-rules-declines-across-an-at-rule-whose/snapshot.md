@@ -32,11 +32,13 @@ Stylesheet[0,56]
 ```
 .a {
   color: red;
-}@keyframes k {
+}
+@keyframes k {
   from {
     color: #00f;
   }
-}.c {
+}
+.c {
   color: red;
 }
 ```

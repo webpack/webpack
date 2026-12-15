@@ -45,11 +45,13 @@ div {
   [x]& {
     color: red;
   }
-}p {
+}
+p {
   :not(.a)& {
     color: red;
   }
-}a {
+}
+a {
   b>[y]& {
     color: red;
   }

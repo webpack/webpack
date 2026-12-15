@@ -173,9 +173,15 @@ describe("kept tree", () => {
 			const tree = processor.keep(SMALL[lang], { mode: "minify" });
 			tree.release();
 			expect(() => processor.print(tree, { mode: "minify" })).toThrow(
-				lang === "javascript" ? /did not keep/ : /released tree/
+				`${lang} syntax: a run was given a released tree`
 			);
 		}
+		const javascript = PROCESSORS.javascript();
+		const foreign = PROCESSORS.css().keep(SMALL.css, { mode: "minify" });
+		expect(() => javascript.print(foreign, { mode: "minify" })).toThrow(
+			"javascript syntax: a run was given a tree it did not keep"
+		);
+		foreign.release();
 	});
 
 	it("refuses an HTML tree or a compressed JavaScript tree a print consumed", () => {
@@ -387,7 +393,7 @@ describe("kept tree", () => {
 			released.release();
 			const tree = processor.keep(SMALL[lang], { mode: "minify" });
 			expect(() => processor.print(released, { mode: "minify" })).toThrow(
-				lang === "javascript" ? /did not keep/ : /released tree/
+				`${lang} syntax: a run was given a released tree`
 			);
 			tree.release();
 		}
@@ -447,7 +453,7 @@ describe("kept tree", () => {
 	});
 
 	it("refuses a run of a kept tree inside a run of it", () => {
-		const { css, html } = webpack;
+		const { css, html, javascript } = webpack;
 		/** @type {KeptTree | undefined} */
 		let cssTree;
 		const cssInner = new css.syntax.SourceProcessor();
@@ -470,6 +476,25 @@ describe("kept tree", () => {
 		htmlTree = htmlOuter.processSync(SMALL.html, { mode: "tree" }).tree;
 		expect(() => htmlOuter.processSync(htmlTree, {})).toThrow(/still reading/);
 		htmlTree.release();
+		/** @type {KeptTree | undefined} */
+		let javascriptTree;
+		const javascriptInner = new javascript.syntax.SourceProcessor();
+		const javascriptOuter = new javascript.syntax.SourceProcessor().use({
+			[javascript.syntax.parser.NodeType.Identifier]: () => {
+				javascriptInner.processSync(
+					/** @type {KeptTree} */ (javascriptTree),
+					{}
+				);
+			}
+		});
+		javascriptTree = javascriptOuter.processSync(SMALL.javascript, {
+			mode: "tree"
+		}).tree;
+		// JavaScript refuses any walk inside one, kept tree or not.
+		expect(() => javascriptOuter.processSync(javascriptTree, {})).toThrow(
+			"javascript syntax: a run is in progress; a visitor cannot start another JavaScript walk"
+		);
+		javascriptTree.release();
 	});
 
 	it("refuses an HTML tree printed as other markup than it was kept as", () => {

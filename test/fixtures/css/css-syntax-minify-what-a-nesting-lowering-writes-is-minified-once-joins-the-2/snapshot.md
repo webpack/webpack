@@ -40,7 +40,8 @@ Stylesheet[0,46]
 ```
 .k .l,.l .m {
   left: 0;
-}@media print {
+}
+@media print {
   .k .l {
     left: 0;
   }

@@ -67,19 +67,24 @@ Stylesheet[0,162]
 ## prints {"mode":"beautify"}: code
 
 ```
-@namespace url("urn:html");@namespace s url("urn:svg");s|a {
+@namespace url("urn:html");
+@namespace s url("urn:svg");
+s|a {
   *& {
     color: red;
   }
-}*|a {
+}
+*|a {
   &* {
     color: red;
   }
-}|a {
+}
+|a {
   .b *& {
     color: red;
   }
-}a {
+}
+a {
   *& {
     color: blue;
   }

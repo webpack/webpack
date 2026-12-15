@@ -32,7 +32,8 @@ warning[9,10]:unexpected-character-in-url
 a {
   b: url(x(.png);
   color: red;
-}c {
+}
+c {
   color: #00f;
 }
 ```

@@ -26,9 +26,11 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}a {
+a {}
+a {
   color: #zzzzzz;
-}a {
+}
+a {
   top: 0px;
 }
 ```

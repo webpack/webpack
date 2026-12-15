@@ -29,7 +29,8 @@ Stylesheet[0,54]
   a {
     b: c;
   }
-}/*! banner */@lax {
+}
+/*! banner */@lax {
   a {
     b: c;
   }

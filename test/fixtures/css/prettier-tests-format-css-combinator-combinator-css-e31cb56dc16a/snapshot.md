@@ -86,7 +86,14 @@ Stylesheet[0,135]
 ## prints {"mode":"beautify"}: code
 
 ```
--Option/root .public/section ~ .public/section:before {}.x .y {}.x > .y {}.x ~ .y {}.x + .y {}.x.y {}.x .y {}.x .y {}
+-Option/root .public/section ~ .public/section:before {}
+.x .y {}
+.x > .y {}
+.x ~ .y {}
+.x + .y {}
+.x.y {}
+.x .y {}
+.x .y {}
 ```
 
 ## prints {"mode":"copy"}: code

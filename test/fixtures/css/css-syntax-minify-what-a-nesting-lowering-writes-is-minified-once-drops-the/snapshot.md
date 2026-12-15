@@ -52,15 +52,18 @@ Stylesheet[0,104]
 .y {
   --c: 1;
   color: olive;
-}.z {
+}
+.z {
   top: 1px;
-}.y {
+}
+.y {
   --c: 1;
   .y {
     color: olive;
   }
   color: olive;
-}.y {
+}
+.y {
   .y {
     color: olive;
   }

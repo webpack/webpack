@@ -60,7 +60,8 @@ Stylesheet[0,166]
         size: 30em;
         weight: bold;
     };
-}.funky {
+}
+.funky {
   font: 20px/24px fantasy {
     weight: bold;
   }

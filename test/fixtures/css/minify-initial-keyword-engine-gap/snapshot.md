@@ -87,27 +87,38 @@ Stylesheet[124,873]
 ```
 .a {
   outline-color: initial;
-}.b {
+}
+.b {
   text-emphasis-position: initial;
-}.c {
+}
+.c {
   overflow-block: initial;
-}.d {
+}
+.d {
   overflow-inline: initial;
-}.e {
+}
+.e {
   text-autospace: initial;
-}.i {
+}
+.i {
   font-synthesis-position: initial;
-}.j {
+}
+.j {
   grid-auto-flow: initial;
-}.k {
+}
+.k {
   user-select: initial;
-}.l {
+}
+.l {
   -webkit-user-select: initial;
-}.f {
+}
+.f {
   text-fit: initial;
-}.g {
+}
+.g {
   caption-side: initial;
-}.h {
+}
+.h {
   empty-cells: initial;
 }
 ```

@@ -87,21 +87,27 @@ Stylesheet[69,552]
   .a {
     color: red;
   }
-}@document url("https://a.test/") {
+}
+@document url("https://a.test/") {
   .b {
     color: blue;
   }
-}@-moz-document url-prefix() {
+}
+@-moz-document url-prefix() {
   .c {
     color: green;
   }
-}.d {
+}
+.d {
   mask-border: initial;
-}.e {
+}
+.e {
   text-emphasis: initial;
-}.f {
+}
+.f {
   background: repeating-radial-gradient(red 0%, blue 100%);
-}.g {
+}
+.g {
   background: cross-fade(url(a.png) 50%, url(b.png));
 }
 ```

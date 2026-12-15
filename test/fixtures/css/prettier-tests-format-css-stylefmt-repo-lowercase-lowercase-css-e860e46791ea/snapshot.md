@@ -335,7 +335,8 @@ Stylesheet[0,1302]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "UTF-8";$myVar: TRANSLATEX(0); $myVar2: RGB(255,255,255); $myVar3: MAROON; $myVar4: HSLA(120,100%,50%,0.3); $myVar5: RGBA(0,0,0,0.5); $myVar6: HSL(120,100%,50%); $myVar7: linear-gradient(to right, RGBA(0,0,0,0.5), RGB(255,255,255)); .class-1 {
+@charset "UTF-8";
+$myVar: TRANSLATEX(0); $myVar2: RGB(255,255,255); $myVar3: MAROON; $myVar4: HSLA(120,100%,50%,0.3); $myVar5: RGBA(0,0,0,0.5); $myVar6: HSL(120,100%,50%); $myVar7: linear-gradient(to right, RGBA(0,0,0,0.5), RGB(255,255,255)); .class-1 {
   BACKGROUND: HSL(120, 100%, 50%);
   BACKGROUND: linear-gradient(to right, $myVar2, RGB(255,255,255));
   COLOR: RGB(0, 0, 0);
@@ -348,7 +349,8 @@ Stylesheet[0,1302]
   transform: translateY(0) $myVar;
   animation: textAnimation 0.1s;
   animation: tAnimation 0.1s;
-}.class-2 {
+}
+.class-2 {
   BACKGROUND-COLOR: INDIGO;
   BACKGROUND: HSLA(120, 100%, 50%, 0.3);
   COLOR: RGBA(0, 0, 0, 0.5);

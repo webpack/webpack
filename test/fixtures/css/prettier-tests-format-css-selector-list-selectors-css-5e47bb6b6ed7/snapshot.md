@@ -989,151 +989,230 @@ Stylesheet[0,3701]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a,.b,.c {}.r {
+.a,.b,.c {}
+.r {
   &, &:hover {}
-}@media (min-width: 0px) {
+}
+@media (min-width: 0px) {
   .a,.b,:not(asdasldaskdhjkashdahsdkjahskdjhakj,asdasldaskdhjkashdahsdkjahskdjhakj) {
     color: red;
   }
-}.asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas, .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas {}.asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas, .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas {}.asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas, .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas {}.parent,.another-parent {}.parent ,.another-parent {}.parent, .another-parent {}.parent , .another-parent {}.parent , .another-parent {}.parent , .another-parent {}.parent.child {}.parent .child {}.parent .child {}.parent {
+}
+.asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas, .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas {}
+.asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas, .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas {}
+.asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas, .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas .asdasldaskdhjkashdahsdkjahskdjhakjsdkjahsdhkas {}
+.parent,.another-parent {}
+.parent ,.another-parent {}
+.parent, .another-parent {}
+.parent , .another-parent {}
+.parent , .another-parent {}
+.parent , .another-parent {}
+.parent.child {}
+.parent .child {}
+.parent .child {}
+.parent {
   .child-one {}
   .child-two {}
-}.parent {
+}
+.parent {
   .child-one {}
   .child-two {}
-}.parent {
+}
+.parent {
   .child-one {}
   .child-two {}
-}.parent {
+}
+.parent {
   .child-one {}
   .child-two {}
-}.parent {
+}
+.parent {
   .child-one {}
   .child-two {}
-}.parent {
+}
+.parent {
   .child-one {}
   .child-two {}
-}.parent>.child {}.parent > .child {}.parent > .child {}.parent> {
+}
+.parent>.child {}
+.parent > .child {}
+.parent > .child {}
+.parent> {
   .child-one {}
   .child-two {}
-}.parent > {
+}
+.parent > {
   .child-one {}
   .child-two {}
-}.parent > {
+}
+.parent > {
   .child-one {}
   .child-two {}
-}.parent > {
+}
+.parent > {
   .child-one {}
   .child-two {}
-}.parent > {
+}
+.parent > {
   .child-one {}
   .child-two {}
-}.parent {
+}
+.parent {
   >.child-one {}
   >.child-two {}
-}.parent {
+}
+.parent {
   > .child-one {}
   > .child-two {}
-}.parent {
+}
+.parent {
   > .child-one {}
   > .child-two {}
-}.parent {
+}
+.parent {
   > .child-one {}
   > .child-two {}
-}.parent {
+}
+.parent {
   > .child-one {}
   > .child-two {}
-}.parent+.child {}.parent + .child {}.parent + .child {}.parent+ {
+}
+.parent+.child {}
+.parent + .child {}
+.parent + .child {}
+.parent+ {
   .child-one {}
   .child-two {}
-}.parent + {
+}
+.parent + {
   .child-one {}
   .child-two {}
-}.parent + {
+}
+.parent + {
   .child-one {}
   .child-two {}
-}.parent + {
+}
+.parent + {
   .child-one {}
   .child-two {}
-}.parent + {
+}
+.parent + {
   .child-one {}
   .child-two {}
-}.parent {
+}
+.parent {
   +.child-one {}
   +.child-two {}
-}.parent {
+}
+.parent {
   + .child-one {}
   + .child-two {}
-}.parent {
+}
+.parent {
   + .child-one {}
   + .child-two {}
-}.parent {
+}
+.parent {
   + .child-one {}
   + .child-two {}
-}.parent {
+}
+.parent {
   + .child-one {}
   + .child-two {}
-}.parent~.child {}.parent ~ .child {}.parent ~ .child {}.parent~ {
+}
+.parent~.child {}
+.parent ~ .child {}
+.parent ~ .child {}
+.parent~ {
   .child-one {}
   .child-two {}
-}.parent ~ {
+}
+.parent ~ {
   .child-one {}
   .child-two {}
-}.parent ~ {
+}
+.parent ~ {
   .child-one {}
   .child-two {}
-}.parent ~ {
+}
+.parent ~ {
   .child-one {}
   .child-two {}
-}.parent ~ {
+}
+.parent ~ {
   .child-one {}
   .child-two {}
-}.parent {
+}
+.parent {
   ~.child-one {}
   ~.child-two {}
-}.parent {
+}
+.parent {
   ~ .child-one {}
   ~ .child-two {}
-}.parent {
+}
+.parent {
   ~ .child-one {}
   ~ .child-two {}
-}.parent {
+}
+.parent {
   ~ .child-one {}
   ~ .child-two {}
-}.parent {
+}
+.parent {
   ~ .child-one {}
   ~ .child-two {}
-}.parent>>>.child {}.parent >>> .child {}.parent >>> .child {}.parent>>> {
+}
+.parent>>>.child {}
+.parent >>> .child {}
+.parent >>> .child {}
+.parent>>> {
   .child-one {}
   .child-two {}
-}.parent >>> {
+}
+.parent >>> {
   .child-one {}
   .child-two {}
-}.parent >>> {
+}
+.parent >>> {
   .child-one {}
   .child-two {}
-}.parent >>> {
+}
+.parent >>> {
   .child-one {}
   .child-two {}
-}.parent >>> {
+}
+.parent >>> {
   .child-one {}
   .child-two {}
-}.parent {
+}
+.parent {
   >>>.child-one {}
   >>>.child-two {}
-}.parent {
+}
+.parent {
   >>> .child-one {}
   >>> .child-two {}
-}.parent {
+}
+.parent {
   >>> .child-one {}
   >>> .child-two {}
-}.parent {
+}
+.parent {
   >>> .child-one {}
   >>> .child-two {}
-}.parent {
+}
+.parent {
   >>> .child-one {}
   >>> .child-two {}
-}a {}svg|a {}*|a {}|B {}ns|* {}*|* {}|* {}
+}
+a {}
+svg|a {}
+*|a {}
+|B {}
+ns|* {}
+*|* {}
+|* {}
 ```
 
 ## prints {"mode":"minify"}: code

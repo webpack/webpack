@@ -35,7 +35,8 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo > .baz.bar {}.foo > .bar.baz {}
+.foo > .baz.bar {}
+.foo > .bar.baz {}
 ```
 
 ## prints {"mode":"copy"}: code

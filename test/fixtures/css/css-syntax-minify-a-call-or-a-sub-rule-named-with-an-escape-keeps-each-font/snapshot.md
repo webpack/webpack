@@ -35,7 +35,8 @@ Stylesheet[0,84]
   @styleset {
     a: 1;
   }
-}@font-feature-values G {
+}
+@font-feature-values G {
   @swash {
     a: 1;
   }

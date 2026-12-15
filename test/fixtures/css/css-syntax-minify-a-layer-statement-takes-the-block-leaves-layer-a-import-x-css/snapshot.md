@@ -27,7 +27,9 @@ Stylesheet[0,49]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer a;@import "x.css";@layer a {
+@layer a;
+@import "x.css";
+@layer a {
   .y {
     color: blue;
   }

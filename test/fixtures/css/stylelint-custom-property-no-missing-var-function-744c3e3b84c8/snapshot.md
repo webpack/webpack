@@ -22,7 +22,8 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --foo {}a {
+@property --foo {}
+a {
   view-transition-name: --foo;
 }
 ```

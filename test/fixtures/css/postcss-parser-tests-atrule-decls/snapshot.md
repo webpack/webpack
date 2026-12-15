@@ -43,13 +43,17 @@ Stylesheet[0,201]
 ```
 @page :left {
   background: black;
-}@media (min-width: 0) {
+}
+@media (min-width: 0) {
   background: white;
-}@font-face {
+}
+@font-face {
   family-name: "A;' /**/";
-}@viewport {
+}
+@viewport {
   width: 110px;
-}@-ms-viewport {
+}
+@-ms-viewport {
   width: 100px;
 }
 ```

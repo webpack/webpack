@@ -34,11 +34,14 @@ Stylesheet[0,34]
 ```
 a {
   x: 1;
-}a {
+}
+a {
   x: 1;
-}a {
+}
+a {
   x: 1;
-}@layer l {
+}
+@layer l {
   a {
     x: 1;
   }

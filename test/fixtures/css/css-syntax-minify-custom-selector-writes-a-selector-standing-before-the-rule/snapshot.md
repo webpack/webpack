@@ -26,7 +26,8 @@ Stylesheet[0,40]
 ```
 :--h {
   color: red;
-}@custom-selector :--h h1;
+}
+@custom-selector :--h h1;
 ```
 
 ## prints {"mode":"minify"}: code

@@ -41,7 +41,8 @@ Stylesheet[0,99]
 ```
 :root {
   --v-106: 9;
-}.x106 {
+}
+.x106 {
   margin: 2px;
   padding: calc(2px * 2);
   border-radius: 7px;

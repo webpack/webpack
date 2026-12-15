@@ -355,15 +355,19 @@ Stylesheet[12,2745]
 ```
 div {
   grid-template-areas: 'header header' 'main sidebar' 'footer footer';
-}div {
+}
+div {
   grid-template-columns: [full-start] minmax(1.50em, 1fr) [main-start] minmax(.40ch, 75ch) [main-end] minmax(1em, 1.000fr) [full-end];
-}div {
+}
+div {
   GRID: [top] 1fr [middle] 1fr bottom;
   grid-TEMPLATE: "a a a" 200px "b b b" 200px / 200px 200px auto;
-}div {
+}
+div {
   grid-template-columns: 1fr 100px 3em;
   grid: [wide-start] "header header header" 200px [wide-end] "footer footer footer" 25px / auto 50px auto;
-}.container {
+}
+.container {
   display: grid;
   grid-template-columns: 1fr 100px 3em;
   grid-template-rows: 1fr 100px 3em;
@@ -380,7 +384,8 @@ div {
   grid-gap: 2em 1em;
   grid-auto-columns: 1fr;
   grid-auto-rows: 1fr;
-}.container > .item {
+}
+.container > .item {
   grid-column-start: 1;
   grid-column-end: 2;
   grid-row-start: -2;

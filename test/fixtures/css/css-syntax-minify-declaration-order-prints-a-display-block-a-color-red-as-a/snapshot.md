@@ -25,7 +25,8 @@ Stylesheet[0,30]
 ```
 .a {
   display: block;
-}.a {
+}
+.a {
   color: red;
 }
 ```

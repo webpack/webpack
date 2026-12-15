@@ -67,15 +67,19 @@ Stylesheet[0,80]
   .r {
     z: 3;
   }
-}.z {
+}
+.z {
   t: 1;
-}@media a {
+}
+@media a {
   .p {
     x: 1;
   }
-}.z2 {
+}
+.z2 {
   t: 2;
-}@media a {
+}
+@media a {
   .r {
     z: 3;
   }

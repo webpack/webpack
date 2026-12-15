@@ -26,7 +26,8 @@ Stylesheet[0,54]
 ```
 html {
   color-scheme: normal;
-}a {
+}
+a {
   color: light-dark(red,blue);
 }
 ```

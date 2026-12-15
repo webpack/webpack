@@ -36,7 +36,8 @@ a {
  {
     color: red;
   }
-}c {
+}
+c {
   color: blue;
 }
 ```

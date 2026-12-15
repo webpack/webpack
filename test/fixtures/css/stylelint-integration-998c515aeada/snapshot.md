@@ -23,7 +23,8 @@ Stylesheet[0,61]
 ```
 b {
   color: pink;
-}a {}
+}
+a {}
 ```
 
 ## prints {"mode":"minify"}: code

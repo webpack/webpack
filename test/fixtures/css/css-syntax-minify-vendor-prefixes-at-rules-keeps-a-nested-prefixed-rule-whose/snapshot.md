@@ -36,7 +36,8 @@ Stylesheet[0,77]
       opacity: 1;
     }
   }
-}@keyframes s {
+}
+@keyframes s {
   to {
     opacity: 1;
   }

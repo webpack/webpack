@@ -32,7 +32,8 @@ Stylesheet[0,84]
 .a {
   padding-top: 0;
   color: red;
-}.a {
+}
+.a {
   padding-bottom: 2px;
   padding-left: 2px;
   padding-right: 2px;

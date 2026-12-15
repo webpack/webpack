@@ -33,7 +33,8 @@ Stylesheet[0,63]
   top: 0;
   left: 0;
   width: 100%;
-}* {
+}
+* {
   color: red;
 }
 ```

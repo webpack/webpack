@@ -42,7 +42,8 @@ Stylesheet[0,153]
   @supports (overflow-anchor: auto) {
     @contents;
   }
-}body {
+}
+body {
   @apply --qux-baz {
     @font-face {
       foo: normal;

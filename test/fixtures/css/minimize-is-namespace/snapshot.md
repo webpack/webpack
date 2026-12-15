@@ -89,19 +89,27 @@ Stylesheet[0,338]
 ## prints {"mode":"beautify"}: code
 
 ```
-@namespace url(http://www.w3.org/2000/svg);@namespace html url(http://www.w3.org/1999/xhtml);:is(*|*) {
+@namespace url(http://www.w3.org/2000/svg);
+@namespace html url(http://www.w3.org/1999/xhtml);
+:is(*|*) {
   color: red;
-}:is(html|*) {
+}
+:is(html|*) {
   background-color: blue;
-}:is(|*) {
+}
+:is(|*) {
   opacity: 0.5;
-}:is(*|rect) {
+}
+:is(*|rect) {
   fill: green;
-}*|*:not(:is(*|*)) {
+}
+*|*:not(:is(*|*)) {
   border-width: 1px;
-}:is(.safe) {
+}
+:is(.safe) {
   stroke: blue;
-}:is([lang|=en]) {
+}
+:is([lang|=en]) {
   stroke-width: 2px;
 }
 ```

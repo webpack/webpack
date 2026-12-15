@@ -25,7 +25,8 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --x false;@media (--x) {
+@custom-media --x false;
+@media (--x) {
   a {
     b: c;
   }

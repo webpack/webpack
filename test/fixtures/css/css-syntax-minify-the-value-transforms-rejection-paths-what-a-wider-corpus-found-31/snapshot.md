@@ -45,12 +45,15 @@ Stylesheet[0,77]
   .a {
     color: red;
   }
-}@media x {
+}
+@media x {
   top: 0;
   left: 0;
-}.b {
+}
+.b {
   top: 0;
-}@media x {
+}
+@media x {
   .a {
     color: red;
   }

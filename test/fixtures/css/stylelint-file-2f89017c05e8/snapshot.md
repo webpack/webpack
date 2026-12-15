@@ -29,7 +29,9 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}b {}@media print {
+a {}
+b {}
+@media print {
   c {}
   d {}
 }

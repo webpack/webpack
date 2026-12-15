@@ -28,9 +28,11 @@ Stylesheet[0,102]
 ```
 a {
   color: red;
-}b {
+}
+b {
   background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>");
-}c {
+}
+c {
   top: 0;
 }
 ```

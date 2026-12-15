@@ -63,15 +63,20 @@ Stylesheet[0,156]
 ```
 a {
   mask: right none bottom;
-}b {
+}
+b {
   mask: 50% none 50%;
-}c {
+}
+c {
   -webkit-mask: top none left;
-}d {
+}
+d {
   background: 10px none 20px;
-}e {
+}
+e {
   mask: none right bottom;
-}f {
+}
+f {
   background: red none right;
 }
 ```

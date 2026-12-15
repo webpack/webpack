@@ -3150,7 +3150,7 @@ describe("CssSyntax — printing what a visitor replaced or removed", () => {
 				{ [NodeType.Hash]: (path) => path.replaceWith("blue") },
 				"beautify"
 			)
-		).toBe("a {\n  color: blue;\n  margin-top: 1px;\n}b {\n  color: red;\n}");
+		).toBe("a {\n  color: blue;\n  margin-top: 1px;\n}\nb {\n  color: red;\n}");
 	});
 
 	it("removes a node, in an enter visitor too", () => {
@@ -5034,7 +5034,7 @@ describe("SourceProcessor — a run inside a run", () => {
 		expect(tried.errors).toHaveLength(8);
 		for (const message of tried.errors) {
 			expect(message).toMatch(
-				/^css syntax: parseA\w+ was called during a CSS process run; nest the work with a SourceProcessor process instead$/
+				/^css syntax: parseA\w+ was called during a CSS run; nest the work in a SourceProcessor run instead$/
 			);
 		}
 		expect(tried.seen).toEqual(alone.seen);

@@ -29,7 +29,8 @@ Stylesheet[0,46]
 ```
 a {
   width: 1px;
-}b {
+}
+b {
   width: min(50%, 10px);
 }
 ```

@@ -46,9 +46,11 @@ Stylesheet[126,253]
 .t03-a, .t03-b {
   position: absolute;
   display: block;
-}.t03-a, .t03-b {
+}
+.t03-a, .t03-b {
   transform: scale(0.6);
-}.t03-b {
+}
+.t03-b {
   transform: scale(1);
 }
 ```

@@ -38,9 +38,11 @@ Stylesheet[0,112]
 ```
 a:fullscreen {
   color-scheme: light dark;
-}a:-webkit-full-screen {
+}
+a:-webkit-full-screen {
   color-scheme: light dark;
-}b {
+}
+b {
   color: light-dark(red,blue);
 }
 ```

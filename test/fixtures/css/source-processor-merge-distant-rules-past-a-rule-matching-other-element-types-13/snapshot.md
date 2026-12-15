@@ -35,9 +35,11 @@ Stylesheet[0,68]
   h1 {
     color: red;
   }
-}h1 {
+}
+h1 {
   color: blue;
-}@media print {
+}
+@media print {
   h2 {
     color: red;
   }

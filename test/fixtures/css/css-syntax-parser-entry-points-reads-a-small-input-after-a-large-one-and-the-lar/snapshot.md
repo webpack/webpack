@@ -27,70 +27,93 @@ Stylesheet[0,240003]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 520003, sha256 8622fe89c2597d53
+length 560002, sha256 7b604c2fa8cc9cda
 a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
-  b: c;
-}a {
- 
-…
+}
+a {
 
-}a {
+…
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
+}
+a {
   b: c;
-}a {
-  b: c;
-}last {
+}
+last {
   b: c;
 }
 ```

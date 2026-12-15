@@ -58,7 +58,8 @@ Stylesheet[0,214]
   prop1: var(--prop);
   prop2: var(--my-var, --my-background, pink);
   prop3: calc(var(--prop) * 1px);
-}@supports (--foo: green) {
+}
+@supports (--foo: green) {
   body {
     color: var(--varName);
   }

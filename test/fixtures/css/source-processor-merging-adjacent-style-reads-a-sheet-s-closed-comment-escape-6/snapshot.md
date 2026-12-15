@@ -26,7 +26,9 @@ Stylesheet[0,29]
 ```
 a {
   color: red;
-}@/**/- {}c {
+}
+@/**/- {}
+c {
   color: #00f;
 }
 ```

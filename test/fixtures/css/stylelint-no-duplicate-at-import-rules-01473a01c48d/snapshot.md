@@ -19,18 +19,12 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import "a.css";@import 'a.css';
+@import "a.css";
+@import 'a.css';
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import "a.css";@import "a.css";
-```
-
-## prints {"mode":"copy"}: code
-
-```
-@import "a.css";
-@import 'a.css';
 ```

@@ -30,9 +30,11 @@ Stylesheet[0,46]
 ```
 .a {
   margin-top: 0;
-}.b {
+}
+.b {
   margin: 1px;
-}.c {
+}
+.c {
   margin-top: 0;
 }
 ```

@@ -41,13 +41,15 @@ Stylesheet[0,58]
   i {
     top: 0;
   }
-}.x {
+}
+.x {
   @layer a {
     j {
       top: 0;
     }
   }
-}@layer a {
+}
+@layer a {
   k {
     top: 0;
   }

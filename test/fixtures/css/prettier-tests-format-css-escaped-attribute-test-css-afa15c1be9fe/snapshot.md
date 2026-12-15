@@ -63,10 +63,12 @@ Stylesheet[0,495]
 div span[foo="bar short\
 short"] {
   color: red;
-}div span[foo="bar long long long\
+}
+div span[foo="bar long long long\
 long long long long long long long long long long long long"] {
   color: red;
-}div {
+}
+div {
   & span[foo="bar short\
 short"] {
     color: red;

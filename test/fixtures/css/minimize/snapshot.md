@@ -203,12 +203,14 @@ warning[1143,1144]:missing-qualified-rule-block
 /*! license: keep me */.a , .b {
   color: red;
   background: url(./img.png);
-}.c > .d , .e {
+}
+.c > .d , .e {
   --custom: a  b;
   margin: 0 auto;
   color: rgb(1, 2, 3) !important;
   width: calc(1em + 2px);
-}.transforms {
+}
+.transforms {
   color: #FF0000;
   background: #AABBCC;
   background-image: linear-gradient(#AABBCC , #FF0000);
@@ -218,21 +220,26 @@ warning[1143,1144]:missing-qualified-rule-block
   fill: hsl(0, 100%, 50%);
   stroke: rgba(0, 0, 0, 0.5);
   outline-color: rgba(0, 0, 0, 0);
-}#ABCDEF {
+}
+#ABCDEF {
   x: 1;
-}.hacks {
+}
+.hacks {
   *zoom : 1;
   _height: 1px;
   color: red;
-}:not(.f) .g {
+}
+:not(.f) .g {
   content: "; } , keep {";
-}.h {
+}
+.h {
   color: red;
   .i {
     x: 1;
   }
   color: green;
-}@media screen and ( min-width : 100px ) {
+}
+@media screen and ( min-width : 100px ) {
   .a {
     content: "; } , keep {";
   }

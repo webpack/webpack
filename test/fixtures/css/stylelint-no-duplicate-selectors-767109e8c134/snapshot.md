@@ -33,7 +33,8 @@ Stylesheet[0,43]
 ```
 a b {
   top: 0;
-}a {
+}
+a {
   b, c {
     color: pink;
   }

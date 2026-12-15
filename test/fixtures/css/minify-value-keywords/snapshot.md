@@ -355,111 +355,164 @@ Stylesheet[70,1824]
 ```
 .d0 {
   display: block flex;
-}.d1 {
+}
+.d1 {
   display: block flow;
-}.d2 {
+}
+.d2 {
   display: block flow-root;
-}.d3 {
+}
+.d3 {
   display: block grid;
-}.d4 {
+}
+.d4 {
   display: block table;
-}.d5 {
+}
+.d5 {
   display: inline flex;
-}.d6 {
+}
+.d6 {
   display: inline flow;
-}.d7 {
+}
+.d7 {
   display: inline flow-root;
-}.d8 {
+}
+.d8 {
   display: inline grid;
-}.d9 {
+}
+.d9 {
   display: inline ruby;
-}.d10 {
+}
+.d10 {
   display: inline table;
-}.d11 {
+}
+.d11 {
   display: run-in flow;
-}.t0 {
+}
+.t0 {
   transition-timing-function: cubic-bezier(0.25,0.1,0.25,1);
-}.t1 {
+}
+.t1 {
   transition-timing-function: cubic-bezier(0,0,1,1);
-}.t2 {
+}
+.t2 {
   transition-timing-function: cubic-bezier(0.42,0,1,1);
-}.t3 {
+}
+.t3 {
   transition-timing-function: cubic-bezier(0,0,0.58,1);
-}.t4 {
+}
+.t4 {
   transition-timing-function: cubic-bezier(0.42,0,0.58,1);
-}.f0 {
+}
+.f0 {
   font-size: large;
-}.f1 {
+}
+.f1 {
   font-size: larger;
-}.f2 {
+}
+.f2 {
   font-size: medium;
-}.f3 {
+}
+.f3 {
   font-size: small;
-}.f4 {
+}
+.f4 {
   font-size: smaller;
-}.f5 {
+}
+.f5 {
   font-size: x-large;
-}.f6 {
+}
+.f6 {
   font-size: x-small;
-}.f7 {
+}
+.f7 {
   font-size: xx-large;
-}.f8 {
+}
+.f8 {
   font-size: xx-small;
-}.f9 {
+}
+.f9 {
   font-size: xxx-large;
-}.g0 {
+}
+.g0 {
   font-family: cursive;
-}.g1 {
+}
+.g1 {
   font-family: emoji;
-}.g2 {
+}
+.g2 {
   font-family: fangsong;
-}.g3 {
+}
+.g3 {
   font-family: fantasy;
-}.g4 {
+}
+.g4 {
   font-family: math;
-}.g5 {
+}
+.g5 {
   font-family: monospace;
-}.g6 {
+}
+.g6 {
   font-family: sans-serif;
-}.g7 {
+}
+.g7 {
   font-family: serif;
-}.g8 {
+}
+.g8 {
   font-family: system-ui;
-}.g9 {
+}
+.g9 {
   font-family: ui-monospace;
-}.g10 {
+}
+.g10 {
   font-family: ui-rounded;
-}.g11 {
+}
+.g11 {
   font-family: ui-sans-serif;
-}.g12 {
+}
+.g12 {
   font-family: ui-serif;
-}.u0 {
+}
+.u0 {
   pitch: 1HZ;
-}.u1 {
+}
+.u1 {
   pitch: 1KHZ;
-}.u2 {
+}
+.u2 {
   width: 1Q;
-}.u3 {
+}
+.u3 {
   transform: ROTATEX(45deg);
-}.u4 {
+}
+.u4 {
   transform: ROTATEY(45deg);
-}.u5 {
+}
+.u5 {
   transform: ROTATEZ(45deg);
-}.u6 {
+}
+.u6 {
   transform: SCALEX(2);
-}.u7 {
+}
+.u7 {
   transform: SCALEY(2);
-}.u8 {
+}
+.u8 {
   transform: SCALEZ(2);
-}.u9 {
+}
+.u9 {
   transform: SKEWX(45deg);
-}.u10 {
+}
+.u10 {
   transform: SKEWY(45deg);
-}.u11 {
+}
+.u11 {
   transform: TRANSLATEX(10px);
-}.u12 {
+}
+.u12 {
   transform: TRANSLATEY(10px);
-}.u13 {
+}
+.u13 {
   transform: TRANSLATEZ(10px);
 }
 ```

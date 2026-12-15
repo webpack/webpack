@@ -42,7 +42,8 @@ warning[45,46]:missing-qualified-rule-block warning[71,72]:missing-qualified-rul
 ```
 * html p {
   font-size: 5em;
-}.class {
+}
+.class {
   *zoom: 1;
   _width: 200px;
   +color:red;

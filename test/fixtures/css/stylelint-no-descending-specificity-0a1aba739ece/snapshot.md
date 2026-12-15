@@ -37,7 +37,8 @@ Stylesheet[0,59]
 ```
 a :where(a, b) {
   color: red;
-}:where(c, d) {
+}
+:where(c, d) {
   color: red;
 }
 ```

@@ -31,7 +31,12 @@ Stylesheet[0,324]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "UTF-8";@charset "iso-8859-15";@charset 'iso-8859-15';@charset "UTF-8";@charset "UTF-8";@charset UTF-8;
+@charset "UTF-8";
+@charset "iso-8859-15";
+@charset 'iso-8859-15';
+@charset "UTF-8";
+@charset "UTF-8";
+@charset UTF-8;
 ```
 
 ## prints {"mode":"copy"}: code

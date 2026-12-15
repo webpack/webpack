@@ -33,7 +33,8 @@ x {
   & a {
     color: red;
   }
-}y {
+}
+y {
   & b {
     color: blue;
   }

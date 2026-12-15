@@ -39,7 +39,9 @@ Stylesheet[0,70]
   a {
     color: red;
   }
-}@custom-media (x:1);@custom-media --m (y:1);
+}
+@custom-media (x:1);
+@custom-media --m (y:1);
 ```
 
 ## prints {"mode":"minify"}: code

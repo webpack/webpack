@@ -29,9 +29,11 @@ Stylesheet[0,38]
 ```
 .a {
   all: unset;
-}p {
+}
+p {
   color: red;
-}.b {
+}
+.b {
   all: unset;
 }
 ```

@@ -181,13 +181,17 @@ div {
   prop: (;);
   prop: [;];
   prop: {;};
-}a {
+}
+a {
   color: a b;
-}a {
+}
+a {
   color: black;
-}a {
+}
+a {
   color: black;
-}a {
+}
+a {
   color: \\ red \\ blue;
 }
 ```

@@ -35,9 +35,11 @@ Stylesheet[0,133]
 ```
 a {
   --foo: 10px;
-}a {
+}
+a {
   --foo: 10%;
-}@property --foo {
+}
+@property --foo {
   syntax: "<length> | <percentage>";
   inherits: false;
   initial-value: 10px;

@@ -34,7 +34,8 @@ Stylesheet[0,78]
   to {
     opacity: 1;
   }
-}@media screen {
+}
+@media screen {
   @keyframes s {
     to {
       opacity: .3;

@@ -44,11 +44,14 @@ Stylesheet[27,334]
 ```
 /*! Icons 1.0 | MIT */.mdi-a:before {
   content: "\F01C9";
-}.emoji:after {
+}
+.emoji:after {
   content: "\1F600 !";
-}.bmp:before {
+}
+.bmp:before {
   content: "\e900";
-}.\1F600  {
+}
+.\1F600  {
   color: red;
 }
 ```

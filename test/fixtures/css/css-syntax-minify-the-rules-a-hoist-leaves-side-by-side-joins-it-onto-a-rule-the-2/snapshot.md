@@ -29,7 +29,8 @@ a {
   .x {
     color: red;
   }
-}.p {
+}
+.p {
   color: red;
 }
 ```

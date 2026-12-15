@@ -30,7 +30,8 @@ Stylesheet[0,51]
 ```
 a:after {
   content: "";
-}a::before {
+}
+a::before {
   content: "";
 }
 ```

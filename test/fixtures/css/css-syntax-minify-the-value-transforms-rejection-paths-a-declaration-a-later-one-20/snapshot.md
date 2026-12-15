@@ -33,7 +33,8 @@ Stylesheet[0,75]
   #t {
     color: red;
   }
-}@layer {
+}
+@layer {
   #t {
     color: green;
   }

@@ -75,21 +75,25 @@ Stylesheet[161,771]
   flex-direction: column;
   -webkit-line-clamp: 2;
   overflow: hidden;
-}.pack {
+}
+.pack {
   display: -webkit-box;
   -webkit-box-pack: center;
   justify-content: center;
-}.important {
+}
+.important {
   display: -webkit-box !important;
   display: flex;
   -webkit-box-align: center;
   align-items: center;
-}.flex {
+}
+.flex {
   display: -webkit-box;
   display: flex;
   -webkit-box-pack: center;
   justify-content: center;
-}.utility {
+}
+.utility {
   -webkit-box-pack: center;
   justify-content: center;
 }

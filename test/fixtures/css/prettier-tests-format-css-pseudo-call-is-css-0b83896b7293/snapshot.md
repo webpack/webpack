@@ -210,20 +210,27 @@ Stylesheet[0,675]
 ```
 :is(ol, ul, menu:unsupported) :is(ol, ul) {
   color: green;
-}:is(ol, ul) :is(ol, ul) ol {
+}
+:is(ol, ul) :is(ol, ul) ol {
   list-style-type: lower-greek;
   color: chocolate;
-}:is(ol, ul, menu, dir) :is(ol, ul, menu, dir) :is(ul, menu, dir) {
+}
+:is(ol, ul, menu, dir) :is(ol, ul, menu, dir) :is(ul, menu, dir) {
   list-style-type: square;
-}h1 {
+}
+h1 {
   font-size: 30px;
-}:is(section, article, aside, nav) h1 {
+}
+:is(section, article, aside, nav) h1 {
   font-size: 25px;
-}:is(section, article, aside, nav) :is(section, article, aside, nav) h1 {
+}
+:is(section, article, aside, nav) :is(section, article, aside, nav) h1 {
   font-size: 20px;
-}:is(section, article, aside, nav) :is(section, article, aside, nav) :is(section, article, aside, nav) h1 {
+}
+:is(section, article, aside, nav) :is(section, article, aside, nav) :is(section, article, aside, nav) h1 {
   font-size: 15px;
-}some-element:is(::before, ::after) {
+}
+some-element:is(::before, ::after) {
   display: block;
 }
 ```

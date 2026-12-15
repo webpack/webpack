@@ -45,9 +45,11 @@ Stylesheet[0,73]
     color: red;
   }
   @layer y {}
-}.b {
+}
+.b {
   top: 0;
-}@media x {
+}
+@media x {
   @layer y {
     .c {
       top: 1px;

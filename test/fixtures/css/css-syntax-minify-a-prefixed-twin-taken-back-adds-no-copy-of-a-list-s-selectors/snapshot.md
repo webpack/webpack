@@ -30,7 +30,8 @@ Stylesheet[0,72]
 ```
 :-webkit-full-screen {
   color: red;
-}:fullscreen,input::placeholder {
+}
+:fullscreen,input::placeholder {
   color: red;
 }
 ```

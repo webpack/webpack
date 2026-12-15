@@ -78,7 +78,8 @@ Stylesheet[0,109]
   a {
     b: c;
   }
-}.q {
+}
+.q {
   x {
     y: z;
   }
@@ -91,7 +92,8 @@ Stylesheet[0,109]
   a {
     b: c;
   }
-}.r {
+}
+.r {
   @media x {
     a {
       b: c;

@@ -43,7 +43,8 @@ Stylesheet[0,154]
 ```
 x {
   p: v;
-}@media test {
+}
+@media test {
   a {
     p: v;
   }
@@ -53,7 +54,8 @@ x {
   b {
     p: v;
   }
-}y {
+}
+y {
   p: v;
 }
 ```

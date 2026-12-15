@@ -32,7 +32,8 @@ a {
   &:hover {
     top: 0;
   }
-}a {
+}
+a {
   margin: 0;
 }
 ```

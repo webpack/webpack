@@ -43,15 +43,19 @@ Stylesheet[0,88]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer a;@layer b;@layer c {
+@layer a;
+@layer b;
+@layer c {
   .z {
     color: red;
   }
-}@layer b {
+}
+@layer b {
   .y {
     color: blue;
   }
-}@layer a {
+}
+@layer a {
   .x {
     color: red;
   }

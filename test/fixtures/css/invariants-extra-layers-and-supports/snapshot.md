@@ -59,11 +59,13 @@ Stylesheet[0,182]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer base, theme;@layer base {
+@layer base, theme;
+@layer base {
   article > :where(h1, h2) {
     margin-block: 0.5em;
   }
-}@supports (selector(:is(.a, .b))) {
+}
+@supports (selector(:is(.a, .b))) {
   .u\+2d::after {
     content: "A\00000aB";
   }

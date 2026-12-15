@@ -73,20 +73,26 @@ Stylesheet[151,1004]
   order: 1;
   flex-grow: 2;
   flex-basis: 4px;
-}/*! all three merge first, and the same table renames the shorthand they became */.t01b {
+}
+/*! all three merge first, and the same table renames the shorthand they became */.t01b {
   flex-grow: 2;
   flex-shrink: 3;
   flex-basis: 4px;
-}/*! and one whose keywords it renamed too */.t02 {
+}
+/*! and one whose keywords it renamed too */.t02 {
   align-items: flex-start;
   justify-content: space-around;
-}/*! a CSS-wide keyword is every property's, so it carries through the map */.t03 {
+}
+/*! a CSS-wide keyword is every property's, so it carries through the map */.t03 {
   align-content: inherit;
-}/*! a value the renamed property cannot read gets no copy at all */.t04 {
+}
+/*! a value the renamed property cannot read gets no copy at all */.t04 {
   align-self: safe center;
-}/*! the rename IE 10 spelled `-ms-flex-order`, never `-ms-order` */.t05 {
+}
+/*! the rename IE 10 spelled `-ms-flex-order`, never `-ms-order` */.t05 {
   order: 2;
-}/*! a prefixed spelling no target needs is dropped once its twin turns up, and
+}
+/*! a prefixed spelling no target needs is dropped once its twin turns up, and
    a rename is stripped by name rather than by pulling a prefix off it */.t06 {
   -webkit-user-select: none;
   user-select: none;

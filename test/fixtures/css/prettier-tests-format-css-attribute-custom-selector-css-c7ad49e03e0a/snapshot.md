@@ -88,7 +88,9 @@ Stylesheet[0,210]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-selector :--icon i[class^='icon-'], i[class*=' icon-'];@custom-selector :--icon i[ class ^= 'icon-' ], i[ class *= ' icon-' ];@custom-selector :--icon i[
+@custom-selector :--icon i[class^='icon-'], i[class*=' icon-'];
+@custom-selector :--icon i[ class ^= 'icon-' ], i[ class *= ' icon-' ];
+@custom-selector :--icon i[
 class
 ^=
 'icon-'

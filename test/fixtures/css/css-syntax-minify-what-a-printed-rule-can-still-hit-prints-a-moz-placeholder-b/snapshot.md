@@ -75,15 +75,20 @@ Stylesheet[0,211]
 ```
 .a::-moz-placeholder,.b::-moz-placeholder {
   opacity: 1;
-}.c::-moz-placeholder,.d::-moz-placeholder {
+}
+.c::-moz-placeholder,.d::-moz-placeholder {
   opacity: 0;
-}.a::placeholder {
+}
+.a::placeholder {
   color: red;
-}.b::placeholder {
+}
+.b::placeholder {
   color: #00f;
-}.c::placeholder {
+}
+.c::placeholder {
   color: #0f0;
-}.d::placeholder {
+}
+.d::placeholder {
   color: #ff0;
 }
 ```

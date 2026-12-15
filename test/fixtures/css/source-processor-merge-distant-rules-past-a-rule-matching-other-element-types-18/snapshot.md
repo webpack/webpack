@@ -30,11 +30,13 @@ Stylesheet[0,54]
 ```
 h1 {
   color: red;
-}@media print {
+}
+@media print {
   h3 {
     color: blue;
   }
-}h2 {
+}
+h2 {
   color: red;
 }
 ```

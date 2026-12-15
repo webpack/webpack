@@ -29,7 +29,8 @@ Stylesheet[0,60]
   .b {
     color: red;
   }
-}@starting-style {
+}
+@starting-style {
   .a {
     color: red;
   }

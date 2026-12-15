@@ -142,7 +142,8 @@ warning[1661,1662]:unexpected-character-in-url
   background: url('/+0PX!/"\a?~^[]{} $%#');
   background: url("/+0PX!/'\a?~^[]{} $%#");
   background: url("whitespace-around-string");
-}.validUnquotedUrls {
+}
+.validUnquotedUrls {
   background: url(
     whitespace-around-string
   );
@@ -156,17 +157,22 @@ warning[1661,1662]:unexpected-character-in-url
   background: url(https://foo/A*3I8oSY6AKRMAAAAAAAAAAABkARQnAQ);
   background: url(https://example.com/some/quite,long,url,with,commas.jpg);
   background: url(http://123.example.com);
-}@import url(https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900&display=swap);.validUnqotedUrlsThatAreParsedByLess {
+}
+@import url(https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700,900&display=swap);
+.validUnqotedUrlsThatAreParsedByLess {
   background: url(@foo);
-}.validUnquotedUrlsThatAreParsedBySass {
+}
+.validUnquotedUrlsThatAreParsedBySass {
   background: url($foo);
   background: url($foo+$bar);
   background: url($foo*3);
   background: url($foo/$bar);
-}.invalidUnquotedUrlsButWeParseThemAnyway {
+}
+.invalidUnquotedUrlsButWeParseThemAnyway {
   background: url(--var(foo-bar,#dadce0));
   -fb-sprite: url(fbglyph:cross-outline, fig-white);
-}.number {
+}
+.number {
   background-image: url(http://123.com);
   background: url(path/to/123.jpg);
   background: url(#123.foo);

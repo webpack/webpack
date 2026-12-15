@@ -63,13 +63,16 @@ warning[187,188]:newline-in-string warning[191,192]:newline-in-string warning[23
   content: "tes
  t";
  color: red;
-}.t2::after {
+}
+.t2::after {
   content: "x\"
 ;
-}.t3 {
+}
+.t3 {
   background: url("
 );
-}.ok {
+}
+.ok {
   color: green;
 }
 ```

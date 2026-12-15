@@ -40,13 +40,17 @@ Stylesheet[0,64]
 ```
 .z {
   color: red;
-}.m {
+}
+.m {
   margin: 0;
-}.a {
+}
+.a {
   color: red;
-}.n {
+}
+.n {
   padding: 0;
-}.b {
+}
+.b {
   color: red;
 }
 ```

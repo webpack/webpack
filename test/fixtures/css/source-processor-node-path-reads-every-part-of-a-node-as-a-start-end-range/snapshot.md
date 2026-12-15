@@ -27,7 +27,8 @@ Stylesheet[0,33]
   a {
     b: url(c);
   }
-}@import 'd';
+}
+@import 'd';
 ```
 
 ## prints {"mode":"minify"}: code

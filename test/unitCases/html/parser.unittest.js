@@ -944,7 +944,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 		const alone = run(false);
 		const tried = run(true);
 		expect(tried.errors).toEqual([
-			"html syntax: parseHtml was called during an HTML process run; nest the work with a SourceProcessor process instead"
+			"html syntax: parseHtml was called during an HTML run; nest the work in a SourceProcessor run instead"
 		]);
 		expect(tried.seen).toEqual(alone.seen);
 		// Outside a run it parses as ever.

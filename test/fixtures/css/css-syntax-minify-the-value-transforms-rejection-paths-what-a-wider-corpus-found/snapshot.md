@@ -38,9 +38,11 @@ Stylesheet[0,87]
   .a {
     top: 0;
   }
-}.b {
+}
+.b {
   top: 1px;
-}@-moz-document url-prefix() {
+}
+@-moz-document url-prefix() {
   .a {
     top: 0;
   }

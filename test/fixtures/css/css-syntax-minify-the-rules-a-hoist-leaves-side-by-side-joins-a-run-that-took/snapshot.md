@@ -28,7 +28,8 @@ Stylesheet[0,26]
 ```
 b {
   top: 0;
-}a {
+}
+a {
   top: 0;
   .x {
     top: 0;

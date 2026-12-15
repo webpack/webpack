@@ -33,7 +33,8 @@ warning[48,49]:newline-in-string
 ```
 .a {
   position: relative;
-}.a {
+}
+.a {
   display: block;
   content: "x
 ;

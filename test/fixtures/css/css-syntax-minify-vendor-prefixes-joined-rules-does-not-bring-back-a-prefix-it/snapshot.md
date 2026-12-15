@@ -34,7 +34,8 @@ Stylesheet[0,88]
     -webkit-border-radius: 5px;
     border-radius: 5px;
   }
-}@media screen {
+}
+@media screen {
   b {
     color: red;
   }

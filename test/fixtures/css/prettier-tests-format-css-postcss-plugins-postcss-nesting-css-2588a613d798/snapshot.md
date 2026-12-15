@@ -585,7 +585,8 @@ a {
   @nest e & {
     order: 5;
   }
-}a {
+}
+a {
   order: 1;
   @nest & b {
     order: 2;
@@ -599,7 +600,8 @@ a {
   @nest & e {
     order: 5;
   }
-}.rule-1 {
+}
+.rule-1 {
   order: 1;
   @media screen, print {
     order: 2;
@@ -617,7 +619,8 @@ a {
     order: 8;
   }
   order: 9;
-}a, b {
+}
+a, b {
   order: 1;
   & c, & d {
     order: 2;
@@ -627,7 +630,8 @@ a {
     order: 4;
   }
   order: 5;
-}a, b {
+}
+a, b {
   order: 1;
   @nest & c, & d {
     order: 2;
@@ -637,67 +641,80 @@ a {
     order: 4;
   }
   order: 5;
-}a {
+}
+a {
   & b {
     & c {
       order: 1;
     }
   }
-}d {
+}
+d {
   order: 2;
   & e {
     order: 3;
   }
-}f {
+}
+f {
   & g {
     order: 4;
   }
   order: 5;
-}a {
+}
+a {
   @nest & b {
     @nest & c {
       order: 1;
     }
   }
-}d {
+}
+d {
   order: 2;
   @nest & e {
     order: 3;
   }
-}f {
+}
+f {
   @nest & g {
     order: 4;
   }
   order: 5;
-}a, b {
+}
+a, b {
   order: 1;
   c, d {
     order: 2;
   }
-}& e {
+}
+& e {
   order: 3;
-}f {
+}
+f {
   & g & {
     order: 4;
   }
   &h {
     order: 5;
   }
-}a, b {
+}
+a, b {
   order: 1;
   @nest c, d {
     order: 2;
   }
-}@nest & e {
+}
+@nest & e {
   order: 3;
-}f {
+}
+f {
   @nest & g & {
     order: 4;
   }
   @nest &h {
     order: 5;
   }
-}a {
+}
+a {
   order: 1;
   @media (min-width: 100px) {
     order: 2;
@@ -718,7 +735,8 @@ a {
       }
     }
   }
-}a {
+}
+a {
   order: 1;
   @media (min-width: 100px) {
     order: 2;
@@ -739,7 +757,8 @@ a {
       }
     }
   }
-}a {
+}
+a {
   order: 1;
   @nest very-very-very-very-very-very-very-very-very-long-selector &, very-very-very-very-very-very-very-very-very-long-selector & {
     order: 2;

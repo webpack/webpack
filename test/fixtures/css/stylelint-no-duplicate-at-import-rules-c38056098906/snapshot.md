@@ -25,7 +25,8 @@ Stylesheet[0,57]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url('a.css') projection;@import url('a.css') tv;
+@import url('a.css') projection;
+@import url('a.css') tv;
 ```
 
 ## prints {"mode":"minify"}: code

@@ -35,9 +35,11 @@ warning[28,29]:missing-qualified-rule-block
 ```
 a {
   color: var(--a);
-}b {
+}
+b {
   x: 1;
-}a {
+}
+a {
   foo;
   color: var(--b);
 }

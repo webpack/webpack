@@ -27,9 +27,11 @@ Stylesheet[0,28]
 ```
 a {
   top: 0;
-}b {
+}
+b {
   top: 1px;
-}c {
+}
+c {
   top: 2px;
 }
 ```

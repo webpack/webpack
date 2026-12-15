@@ -34,7 +34,8 @@ a {
   & > b {
     color: red;
   }
-}b {
+}
+b {
   color: red;
 }
 ```

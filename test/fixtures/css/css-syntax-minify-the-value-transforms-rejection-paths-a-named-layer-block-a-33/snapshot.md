@@ -25,7 +25,7 @@ Stylesheet[0,181843]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 324677, sha256 405f73ff5d382f3e
+length 324678, sha256 46bb2cca725e2d03
 @layer a {
   .x {
     color: red;
@@ -49,7 +49,6 @@ length 324677, sha256 405f73ff5d382f3e
   .f5 {
     top: 6
 …
-
     top: 10196px;
   }
   .f10196 {
@@ -64,7 +63,8 @@ length 324677, sha256 405f73ff5d382f3e
   .f10199 {
     top: 10200px;
   }
-}@layer a {
+}
+@layer a {
   .y {
     color: #00f;
   }

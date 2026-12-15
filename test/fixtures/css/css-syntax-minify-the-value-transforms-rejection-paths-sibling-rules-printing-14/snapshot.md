@@ -29,7 +29,8 @@ Stylesheet[0,27]
 ```
 [a=b]:hover {
   top: 0;
-}.b {
+}
+.b {
   top: 0;
 }
 ```

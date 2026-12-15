@@ -95,28 +95,37 @@ Stylesheet[0,302]
 ```
 .a {
   z-index: 1000;
-}.b {
+}
+.b {
   z-index: 10 !important;
-}.c {
+}
+.c {
   z-index: -1;
-}.d {
+}
+.d {
   z-index: auto;
-}.e {
+}
+.e {
   z-index: 0;
-}.f {
+}
+.f {
   z-index: 1000;
-}@supports (z-index: 5) {
+}
+@supports (z-index: 5) {
   .g {
     z-index: 5;
   }
-}.h {
+}
+.h {
   z-index: 3000;
   transition: opacity 1s;
-}@supports (z-index: 1) {
+}
+@supports (z-index: 1) {
   .i {
     z-index: 4000;
   }
-}.j {
+}
+.j {
   z-index: 5000 !important;
 }
 ```

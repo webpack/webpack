@@ -39,15 +39,20 @@ Stylesheet[0,52]
 ```
 a {
   x: 1;
-}b {
+}
+b {
   x: 1;
-}a {
+}
+a {
   content: "x";
-}a {
+}
+a {
   x: 1;
-}b {
+}
+b {
   x: 1;
-}a {
+}
+a {
   content: "x";
 }
 ```

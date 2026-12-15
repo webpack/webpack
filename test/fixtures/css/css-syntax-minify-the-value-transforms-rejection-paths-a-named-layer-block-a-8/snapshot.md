@@ -67,11 +67,13 @@ Stylesheet[0,129]
     cursor: not-allowed;
     opacity: .2;
   }
-}@layer a.b.c {
+}
+@layer a.b.c {
   .q {
     c: 2;
   }
-}@layer a.b {
+}
+@layer a.b {
   .rad {
     cursor: not-allowed;
     opacity: .2;

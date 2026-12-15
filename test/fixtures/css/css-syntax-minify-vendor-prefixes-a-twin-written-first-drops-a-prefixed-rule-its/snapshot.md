@@ -27,7 +27,8 @@ Stylesheet[0,62]
 ```
 ::-webkit-input-placeholder {
   color: red;
-}::placeholder {
+}
+::placeholder {
   color: red;
 }
 ```

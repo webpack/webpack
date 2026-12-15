@@ -25,7 +25,8 @@ Stylesheet[0,25]
 ```
 .sm\:flex {
   top: 0;
-}.b {
+}
+.b {
   top: 0;
 }
 ```

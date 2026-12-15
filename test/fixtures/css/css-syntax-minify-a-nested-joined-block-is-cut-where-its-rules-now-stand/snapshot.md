@@ -88,7 +88,8 @@ Stylesheet[0,188]
       color: green;
     }
   }
-}.app {
+}
+.app {
   color: black;
 }
 ```

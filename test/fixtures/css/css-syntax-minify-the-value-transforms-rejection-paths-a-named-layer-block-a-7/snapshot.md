@@ -45,11 +45,13 @@ Stylesheet[0,61]
   .x {
     top: 0;
   }
-}@layer a {
+}
+@layer a {
   .y {
     top: 0;
   }
-}@layer a.b {
+}
+@layer a.b {
   .z {
     top: 0;
   }

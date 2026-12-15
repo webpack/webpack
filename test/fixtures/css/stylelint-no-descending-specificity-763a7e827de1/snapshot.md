@@ -37,11 +37,14 @@ Stylesheet[0,107]
 ```
 a {
   color: red;
-}b:hover {
+}
+b:hover {
   color: red;
-}c {
+}
+c {
   color: red;
-}b {
+}
+b {
   color: red;
 }
 ```

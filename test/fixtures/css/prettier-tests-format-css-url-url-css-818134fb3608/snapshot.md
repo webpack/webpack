@@ -95,11 +95,13 @@ Stylesheet[0,1112]
 div {
   background: url(/images/bg.png);
   background: -fb-url(/images/bg.png);
-}@font-face {
+}
+@font-face {
   src: url(RobotoFlex-VariableFont_GRAD,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,opsz,slnt,wdth,wght.ttf);
   src: url(foo.ttf?query=foo,bar,);
   src: url(foo.woff2?foo=rgb\(255,255,0\));
-}a {
+}
+a {
   content: url(https://example.com/\)\).jpg);
   content: url(https://example.com/\(\(.jpg);
   content: url(https://example.com/\ \ .jpg);

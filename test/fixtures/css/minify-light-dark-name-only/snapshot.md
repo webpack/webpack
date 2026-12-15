@@ -36,9 +36,11 @@ Stylesheet[131,310]
 ```
 .scheme-light-dark {
   color-scheme: light dark;
-}.b {
+}
+.b {
   width: my-light-dark(1px);
-}.a {
+}
+.a {
   color: red;
 }
 ```

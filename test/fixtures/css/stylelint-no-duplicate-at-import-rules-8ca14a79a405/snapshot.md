@@ -33,7 +33,8 @@ Stylesheet[0,76]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url('a.css') tv, projection;@import 'a.css' projection, screen, tv;
+@import url('a.css') tv, projection;
+@import 'a.css' projection, screen, tv;
 ```
 
 ## prints {"mode":"minify"}: code

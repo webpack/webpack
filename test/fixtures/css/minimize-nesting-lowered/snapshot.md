@@ -192,7 +192,8 @@ Stylesheet[0,1037]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --wide (width>400px);.a {
+@custom-media --wide (width>400px);
+.a {
   color: red;
   & .b {
     color: blue;
@@ -200,40 +201,52 @@ Stylesheet[0,1037]
   &.c {
     color: green;
   }
-}.d, .e {
+}
+.d, .e {
   & .f {
     color: teal;
   }
-}.g:dir(rtl) {
+}
+.g:dir(rtl) {
   color: navy;
-}@media (--wide) {
+}
+@media (--wide) {
   .h {
     color: olive;
   }
-}.i {
+}
+.i {
   color: color-mix(in oklch, red, blue);
-}.j {
+}
+.j {
   color: red;
   & .k {
     color: blue;
   }
   color: green;
-}.l {
+}
+.l {
   color: red;
   @media print {
     color: blue;
   }
-}.m {
+}
+.m {
   color: color-mix(in srgb, currentcolor, red);
-}@custom-media --either (width>400px), (orientation: portrait);@media (--either) {
+}
+@custom-media --either (width>400px), (orientation: portrait);
+@media (--either) {
   .n {
     color: red;
   }
-}@media screen and (--either) {
+}
+@media screen and (--either) {
   .o {
     color: red;
   }
-}@custom-selector :--picked h1, h2;:--picked {
+}
+@custom-selector :--picked h1, h2;
+:--picked {
   color: purple;
 }
 ```

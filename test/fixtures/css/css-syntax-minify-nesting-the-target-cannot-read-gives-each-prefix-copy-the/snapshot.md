@@ -78,11 +78,13 @@ a:-webkit-full-screen {
   color-scheme: light dark;
   --webpack-light: initial;
   --webpack-dark: ;
-}a:fullscreen {
+}
+a:fullscreen {
   color-scheme: light dark;
   --webpack-light: initial;
   --webpack-dark: ;
-}@media (prefers-color-scheme:dark) {
+}
+@media (prefers-color-scheme:dark) {
   a:-webkit-full-screen {
     --webpack-light: ;
     --webpack-dark: initial;
@@ -91,9 +93,11 @@ a:-webkit-full-screen {
     --webpack-light: ;
     --webpack-dark: initial;
   }
-}b {
+}
+b {
   color: var(--webpack-light,red)var(--webpack-dark,blue);
-}:where(:root) {
+}
+:where(:root) {
   --webpack-light: initial;
   --webpack-dark: ;
 }

@@ -25,7 +25,7 @@ Stylesheet[219,59534]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 127190, sha256 8ac74a4e8918bafe
+length 127191, sha256 fae2cb6096011cc3
 @layer app {
   @layer a {
     .first {
@@ -46,7 +46,7 @@ length 127190, sha256 8ac74a4e8918bafe
       top: 4px;
   
 …
-398 {
+98 {
       top: 3399px;
     }
     .f3399 {
@@ -60,7 +60,8 @@ length 127190, sha256 8ac74a4e8918bafe
   .kept {
     left: 0;
   }
-}@layer other {
+}
+@layer other {
   .elsewhere {
     right: 0;
   }

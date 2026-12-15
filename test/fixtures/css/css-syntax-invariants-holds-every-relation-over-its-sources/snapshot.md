@@ -40,9 +40,11 @@ Stylesheet[0,65]
 ```
 a {
   color: red;
-}.b,.c {
+}
+.b,.c {
   margin: 0 auto;
-}@media (min-width:1px) {
+}
+@media (min-width:1px) {
   .d {
     top: 0;
   }

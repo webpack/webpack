@@ -33,7 +33,8 @@ Stylesheet[0,93]
 ```
 a {
   margin-top: 1px 2px;
-}b {
+}
+b {
   margin-top: 1px 2px;
   margin-right: 2px;
   margin-bottom: 3px;

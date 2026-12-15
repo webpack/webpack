@@ -42,9 +42,11 @@ Stylesheet[0,84]
 ```
 a::before {
   color: red;
-}a {
+}
+a {
   color: red;
-}a:hover a:hover::before {
+}
+a:hover a:hover::before {
   color: red;
 }
 ```

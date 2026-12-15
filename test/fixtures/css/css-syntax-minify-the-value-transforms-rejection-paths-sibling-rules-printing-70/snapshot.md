@@ -26,7 +26,8 @@ Stylesheet[0,22]
 ```
 a {
   top: 0;
-}b::part {
+}
+b::part {
   top: 0;
 }
 ```

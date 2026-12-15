@@ -40,11 +40,14 @@ error[84,84]:eof-in-qualified-rule
 ```
 a {
   color: black;
-}aaa {
+}
+aaa {
   b: c;
-}a {
+}
+a {
   b: cc;
-}; a {
+}
+; a {
   b: c;
 }
 ```

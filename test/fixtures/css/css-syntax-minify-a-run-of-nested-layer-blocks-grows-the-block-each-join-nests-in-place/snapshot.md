@@ -26,28 +26,29 @@ lue="."
 ## prints {"mode":"beautify"}: code
 
 ```
-length 870, sha256 7ec44159c74e502f
+length 880, sha256 ddaf1460c55dc8a6
 @layer a {
   @media print {
     .c0 {
       z-index: 0;
     }
   }
-}@layer a {
+}
+@layer a {
   @media print {
     .c1 {
       z-index: 1;
     }
   }
-}@layer a {
+}
+@layer a {
   @media print {
     .c2 {
       z-index: 2;
     }
-  }
-
+  
 …
-  @media print {
+@media print {
     .d {
       top: 0;
     }
@@ -55,13 +56,15 @@ length 870, sha256 7ec44159c74e502f
   .e {
     top: 0;
   }
-}@layer a {
+}
+@layer a {
   @media print {
     .f0 {
       top: 0;
     }
   }
-}@layer a {
+}
+@layer a {
   @media print {
     .f1 {
       top: 0;

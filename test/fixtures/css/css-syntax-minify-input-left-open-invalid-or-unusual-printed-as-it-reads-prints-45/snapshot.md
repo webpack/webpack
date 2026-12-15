@@ -31,11 +31,14 @@ Stylesheet[0,36]
 ```
 a {
   b: "x";
-}a {
+}
+a {
   wih: 3px;
-}a {
+}
+a {
   b: "x";
-}a {
+}
+a {
   wih: 3px;
 }
 ```

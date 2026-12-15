@@ -14,20 +14,21 @@ Stylesheet[0,7]
     prelude: Ident[4,5] value="b"
 ```
 
-## parses {"entry":"parseARule"}: tree
-
-```
-undefined
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
-a {}b {}
+a {}
+b {}
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 a{} b{}
+```
+
+## parses {"entry":"parseARule"}: tree
+
+```
+undefined
 ```

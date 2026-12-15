@@ -36,7 +36,9 @@ Stylesheet[0,102]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-selector :--bar h1;@custom-selector :--foo .a\:--bar,[data-z="a\"b' :--bar"];:--foo {
+@custom-selector :--bar h1;
+@custom-selector :--foo .a\:--bar,[data-z="a\"b' :--bar"];
+:--foo {
   color: red;
 }
 ```

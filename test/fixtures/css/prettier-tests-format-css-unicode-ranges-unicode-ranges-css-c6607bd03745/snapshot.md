@@ -67,7 +67,8 @@ Stylesheet[0,418]
   unicode-range: U+0025-00FF;
   unicode-range: U+4??;
   unicode-range: U+0025-00FF, U+4??;
-}@font-face {
+}
+@font-face {
   unicode-range: U+0F00, U+F000;
   unicode-range: U+0f00, U+f000;
 }

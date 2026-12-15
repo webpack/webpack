@@ -36,7 +36,8 @@ Stylesheet[0,49]
 ```
 b a {
   color: red;
-}a, h1, h2, h3 {
+}
+a, h1, h2, h3 {
   color: red;
 }
 ```

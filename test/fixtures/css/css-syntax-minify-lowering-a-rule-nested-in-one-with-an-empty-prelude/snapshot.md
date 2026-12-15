@@ -36,7 +36,9 @@ Stylesheet[0,50]
       color: red;
     }
   }
-}x {} {
+}
+x {}
+ {
   a {
     color: blue;
   }

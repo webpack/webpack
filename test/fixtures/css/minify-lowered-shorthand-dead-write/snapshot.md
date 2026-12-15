@@ -94,26 +94,32 @@ Stylesheet[226,1077]
 .a {
   text-decoration: underline;
   text-decoration: underline dotted;
-}.b {
+}
+.b {
   text-decoration: overline;
   text-decoration: underline dotted;
-}.c {
+}
+.c {
   text-decoration: overline;
   text-decoration: blink;
   text-decoration: underline dotted;
-}.d {
+}
+.d {
   text-decoration: overline;
   & i {
     top: 0;
   }
   text-decoration: underline dotted;
-}.e {
+}
+.e {
   text-decoration: overline !important;
   text-decoration: underline dotted;
-}.f {
+}
+.f {
   text-decoration-line: underline;
   text-decoration: underline dotted;
-}.g {
+}
+.g {
   text-decoration: overline;
   text-decoration: var(--x);
 }

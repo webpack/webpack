@@ -70,7 +70,8 @@ Stylesheet[0,250]
     opacity: 1;
     transform: scale(1);
   }
-}.badge {
+}
+.badge {
   animation: pulse 1.5s infinite ease-in-out;
   border-color: color-mix(in srgb, #f00 30%, #00f);
 }

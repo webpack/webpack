@@ -55,12 +55,15 @@ Stylesheet[0,137]
   top: 2px;
   display: block;
   margin: 2px 3px;
-}.z {
+}
+.z {
   all: unset;
   border: 1px solid red;
-}span {
+}
+span {
   border-top-color: blue;
-}h2.y {
+}
+h2.y {
   all: unset;
   border: 1px solid red;
 }

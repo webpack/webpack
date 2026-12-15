@@ -40,7 +40,8 @@ Stylesheet[0,79]
   :--h {
     b: c;
   }
-}@custom-media --m (min-width:1pxcustom-selector :--h h1;);
+}
+@custom-media --m (min-width:1pxcustom-selector :--h h1;);
 ```
 
 ## prints {"mode":"minify"}: code

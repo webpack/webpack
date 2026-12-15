@@ -158,41 +158,53 @@ Stylesheet[0,828]
 ## prints {"mode":"beautify"}: code
 
 ```
-@value colors: './colors.css';@value first, second, third from colors;.title {
+@value colors: './colors.css';
+@value first, second, third from colors;
+.title {
   @nest :global(h1)& {
     background: red;
   }
-}.className {
+}
+.className {
   color: green;
   background: red;
-}.otherClassName {
+}
+.otherClassName {
   composes: className;
   color: yellow;
-}.otherClassName {
+}
+.otherClassName {
   composes: className from "./style.css";
-}.otherClassName {
+}
+.otherClassName {
   composes: globalClassName from global;
-}:global {
+}
+:global {
   .global-class-name {
     color: green;
   }
-}.root :global .text {
+}
+.root :global .text {
   color: brown;
   font-size: 24px;
   font-family: helvetica, arial, sans-serif;
   font-weight: 600;
-}:import("path/to/dep.css") {
+}
+:import("path/to/dep.css") {
   localAlias: keyFromDep;
-}:export {
+}
+:export {
   exportedKey: exportedValue;
-}@keyframes :global(spin) {
+}
+@keyframes :global(spin) {
   from {
     transform: rotate(0deg);
   }
   to {
     transform: rotate(360deg);
   }
-}:export {
+}
+:export {
   nest: {
     myColor: blue;
   }

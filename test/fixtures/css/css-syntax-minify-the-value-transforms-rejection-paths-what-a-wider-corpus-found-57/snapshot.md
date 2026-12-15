@@ -36,9 +36,11 @@ Stylesheet[0,67]
   @font-face {
     font-family: x;
   }
-}.b {
+}
+.b {
   top: 0;
-}@media x {
+}
+@media x {
   .a {
     color: red;
   }

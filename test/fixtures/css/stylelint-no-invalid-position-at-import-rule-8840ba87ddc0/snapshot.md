@@ -22,19 +22,13 @@ Stylesheet[0,55]
 ## prints {"mode":"beautify"}: code
 
 ```
-@CHARSET 'utf-8';@imPORT 'foo.css';@import 'bar.css';
+@CHARSET 'utf-8';
+@imPORT 'foo.css';
+@import 'bar.css';
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import "foo.css";@import "bar.css";
-```
-
-## prints {"mode":"copy"}: code
-
-```
-@CHARSET 'utf-8';
-@imPORT 'foo.css';
-@import 'bar.css';
 ```

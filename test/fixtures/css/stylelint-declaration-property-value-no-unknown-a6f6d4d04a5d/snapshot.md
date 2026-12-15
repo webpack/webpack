@@ -35,7 +35,8 @@ Stylesheet[0,110]
   syntax: "<color>";
   inherits: false;
   initial-value: red;
-}a {
+}
+a {
   --foo: 1px;
   top: var(--foo);
 }

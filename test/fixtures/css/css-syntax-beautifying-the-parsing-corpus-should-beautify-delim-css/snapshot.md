@@ -51,15 +51,20 @@ Stylesheet[0,108]
 ```
 .foo {
   color: #;
-}.foo {
+}
+.foo {
   color: +;
-}.foo {
+}
+.foo {
   color: -;
-}.foo {
+}
+.foo {
   color: <;
-}.foo {
+}
+.foo {
   color: >;
-}.foo {
+}
+.foo {
   color: @;
 }
 ```

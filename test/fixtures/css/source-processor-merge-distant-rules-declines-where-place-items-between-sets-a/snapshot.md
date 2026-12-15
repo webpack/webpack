@@ -30,9 +30,11 @@ Stylesheet[0,64]
 ```
 .a {
   align-items: start;
-}.b {
+}
+.b {
   place-items: center;
-}.c {
+}
+.c {
   align-items: start;
 }
 ```

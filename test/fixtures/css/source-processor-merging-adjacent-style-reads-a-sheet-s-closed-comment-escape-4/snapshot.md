@@ -23,7 +23,8 @@ Stylesheet[0,33]
 ```
 a {
   background: url(x);
-}c {
+}
+c {
   color: #00f;
 }
 ```

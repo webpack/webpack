@@ -24,7 +24,9 @@ Stylesheet[0,44]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "utf-8";a {}b {
+@charset "utf-8";
+a {}
+b {
   color: #fff;
   color: #333;
 }

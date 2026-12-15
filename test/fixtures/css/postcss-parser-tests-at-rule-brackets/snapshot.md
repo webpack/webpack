@@ -139,31 +139,38 @@ Stylesheet[0,508]
   [--self] {
     background: greenyellow;
   }
-}@supports ({"example": 1}) {
+}
+@supports ({"example": 1}) {
   * {
     background: red;
   }
-}@supports (("example": 1)) {
+}
+@supports (("example": 1)) {
   * {
     background: red;
   }
-}@supports (func("example": 1)) {
+}
+@supports (func("example": 1)) {
   * {
     background: red;
   }
-}@supports (--var) {
+}
+@supports (--var) {
   * {
     background: red;
   }
-}@supports ([]) {
+}
+@supports ([]) {
   * {
     background: red;
   }
-}@supports ([color: red]) {
+}
+@supports ([color: red]) {
   * {
     background: red;
   }
-}@supports ([[[[[{ --func(color: { red }) }]]]]]) {
+}
+@supports ([[[[[{ --func(color: { red }) }]]]]]) {
   * {
     background: red;
   }

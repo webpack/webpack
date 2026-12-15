@@ -29,9 +29,11 @@ Stylesheet[0,60]
 ```
 a {
   width: var(--a) !important;
-}b {
+}
+b {
   x: 1;
-}a {
+}
+a {
   width: var(--b) !important;
 }
 ```

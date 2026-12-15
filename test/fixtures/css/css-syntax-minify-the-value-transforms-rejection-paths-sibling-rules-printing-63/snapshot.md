@@ -30,9 +30,11 @@ Stylesheet[0,51]
 ```
 a {
   color: var(--e);
-}b {
+}
+b {
   color: var(--e);
-}c {
+}
+c {
   color: var(--e);
 }
 ```

@@ -20,7 +20,8 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url(x.css);c {
+@import url(x.css);
+c {
   color: #00f;
 }
 ```

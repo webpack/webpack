@@ -41,7 +41,8 @@ Stylesheet[0,45]
   .y {
     c: 2;
   }
-}@media all {
+}
+@media all {
   .x {
     c: 1;
   }

@@ -33,9 +33,12 @@ Stylesheet[0,39]
 ```
 a {
   d: e;
-}@namespace url(x);a {
+}
+@namespace url(x);
+a {
   d: e;
-}a .b {
+}
+a .b {
   x: y;
 }
 ```

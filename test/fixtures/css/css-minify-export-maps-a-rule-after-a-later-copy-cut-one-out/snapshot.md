@@ -56,9 +56,11 @@ Stylesheet[0,125]
   c {
     margin: 0;
   }
-}z {
+}
+z {
   padding: 0;
-}@media screen {
+}
+@media screen {
   a {
     color: red;
   }

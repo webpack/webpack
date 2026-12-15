@@ -37,11 +37,13 @@ Stylesheet[0,86]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m (width>1px);@media (--m) {
+@custom-media --m (width>1px);
+@media (--m) {
   a {
     color: red;
   }
-}@custom-media --m (width>2px);
+}
+@custom-media --m (width>2px);
 ```
 
 ## prints {"mode":"minify"}: code

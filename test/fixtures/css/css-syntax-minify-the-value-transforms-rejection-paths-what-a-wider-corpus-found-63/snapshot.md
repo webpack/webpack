@@ -41,9 +41,11 @@ Stylesheet[0,63]
   .a {
     color: red;
   }
-}.b {
+}
+.b {
   top: 0;
-}@media x {
+}
+@media x {
   @media y {
     .c {
       top: 1px;

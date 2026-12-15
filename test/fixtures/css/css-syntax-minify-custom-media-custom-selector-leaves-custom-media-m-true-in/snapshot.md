@@ -28,7 +28,8 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m true;@media (--m) and {
+@custom-media --m true;
+@media (--m) and {
   a {
     color: red;
   }

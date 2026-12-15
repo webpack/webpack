@@ -52,15 +52,18 @@ Stylesheet[0,94]
   .a {
     color: red;
   }
-}@media x {
+}
+@media x {
   @layer y {
     .c {
       top: 1px;
     }
   }
-}.b {
+}
+.b {
   top: 0;
-}@media x {
+}
+@media x {
   @layer y {
     .c {
       top: 1px;

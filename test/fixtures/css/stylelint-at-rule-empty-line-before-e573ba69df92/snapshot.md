@@ -19,7 +19,8 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@if (true) {}@else {}
+@if (true) {}
+@else {}
 ```
 
 ## prints {"mode":"minify"}: code

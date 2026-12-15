@@ -26,7 +26,8 @@ Stylesheet[0,82]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-selector :--camelCase .my-css-selector;:--camelCase {
+@custom-selector :--camelCase .my-css-selector;
+:--camelCase {
   content: red;
 }
 ```

@@ -65,105 +65,149 @@ exports[`CssSyntax minify — text a rewrite keeps inside its string or url rend
 exports[`CssSyntax minify — text a rewrite keeps inside its string or url splits a gradient's double-position stops outside its strings 1`] = `".b{background:linear-gradient(red,\\"x\\\\\\\\,\\" 10%,\\"x\\\\\\\\,\\" 20%)}"`;
 
 exports[`CssSyntax — beautifying the parsing corpus should beautify "at-rule.css" 1`] = `
-"@unknown;@unknown x y;@unknown \\"blah\\";@unknown \\\\\\"blah\\\\\\";@unknown;@unknown x y;@unknown;@unknown x y;@unknown {}@\\\\unknown {}@unknown a b {}@unknown {
+"@unknown;
+@unknown x y;
+@unknown \\"blah\\";
+@unknown \\\\\\"blah\\\\\\";
+@unknown;
+@unknown x y;
+@unknown;
+@unknown x y;
+@unknown {}
+@\\\\unknown {}
+@unknown a b {}
+@unknown {
   p: v;
-}@unknown x y {
+}
+@unknown x y {
   p: v;
-}@unknown x, y x(1) {
+}
+@unknown x, y x(1) {
   p: v;
-}@unknown x, y x(1+2) {
+}
+@unknown x, y x(1+2) {
   p: v;
-}@unknown {
+}
+@unknown {
   p: v;
-}@unknown x y {
+}
+@unknown x y {
   p: v;
-}@unknown x,y x(/*test*/1/*test*/+/*test*/2/*test*/) {
+}
+@unknown x,y x(/*test*/1/*test*/+/*test*/2/*test*/) {
   p: v;
-}@unknown {
+}
+@unknown {
   p: v;
-}@unknown x y {
+}
+@unknown x y {
   p: v;
-}@unknown x , y x(  1  +  2  ) {
+}
+@unknown x , y x(  1  +  2  ) {
   p: v;
-}@unknown {
+}
+@unknown {
   s {
     p: v;
   }
-}@unknown x y {
+}
+@unknown x y {
   s {
     p: v;
   }
-}@unknown x, y f(1) {
+}
+@unknown x, y f(1) {
   s {
     p: v;
   }
-}@unknown x, y f(1+2) {
+}
+@unknown x, y f(1+2) {
   s {
     p: v;
   }
-}@unknown {
+}
+@unknown {
   .a {
     p: v;
   }
   .b {
     p: v;
   }
-}@unknown {
+}
+@unknown {
   s {
     p: v;
   }
-}@unknown x y {
+}
+@unknown x y {
   s {
     p: v;
   }
-}@unknown x,y f(/*test*/1/*test*/+/*test*/2/*test*/) {
+}
+@unknown x,y f(/*test*/1/*test*/+/*test*/2/*test*/) {
   s {
     p: v;
   }
-}@unknown {
+}
+@unknown {
   s {
     p: v;
   }
-}@unknown x y {
+}
+@unknown x y {
   s {
     p: v;
   }
-}@unknown x , y f(  1  ) {
+}
+@unknown x , y f(  1  ) {
   s {
     p: v;
   }
-}@unknown x , y f(  1    2  ) {
+}
+@unknown x , y f(  1    2  ) {
   s {
     p: v;
   }
-}@unknown {
+}
+@unknown {
   --> {}
   <!-- {}
-}@unknown {
+}
+@unknown {
   @unknown {
     s {
       p: v;
     }
   }
-}@unknown {
+}
+@unknown {
   @unknown {
     s {
       p: v;
     }
   }
   color: red;
-}.foo {
+}
+.foo {
   @unknown {
     s {
       p: v;
     }
   }
   color: red;
-}@unknown x ( a , b );@unknown x ( a , b ) {
+}
+@unknown x ( a , b );
+@unknown x ( a , b ) {
   foo: bar;
-}@unknown x( a, b ) {
+}
+@unknown x( a, b ) {
   foo: bar;
-}@unknown x ( a + b );@unknown x ( a - b );@unknown x ( a * b );@unknown x ( a / b );@unknown {}"
+}
+@unknown x ( a + b );
+@unknown x ( a - b );
+@unknown x ( a * b );
+@unknown x ( a / b );
+@unknown {}"
 `;
 
 exports[`CssSyntax — beautifying the parsing corpus should beautify "bad-string-token.css" 1`] = `
@@ -176,19 +220,24 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "bad-strin
 exports[`CssSyntax — beautifying the parsing corpus should beautify "bad-url-token.css" 1`] = `
 "a {
   background-image: url(   ./image.jpg  a  );
-}div {
+}
+div {
   background: url(image.png\\\\
 	);
-}a {
+}
+a {
   background: \\\\url(te st);
-}div {
+}
+div {
   background: url(image(.png);
   color: red;
-}div {
+}
+div {
   background: url(image.
 	png);
   color: red;
-}p::before {
+}
+p::before {
   content: \\"tes
  t\\";
 ;
@@ -198,22 +247,30 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "bad-url-t
 exports[`CssSyntax — beautifying the parsing corpus should beautify "cdo-and-cdc.css" 1`] = `
 ".foo {
   color: red;
-}div {
+}
+div {
   color: red;
-}.class {
+}
+.class {
   color: red;
-}.test {}"
+}
+.test {}"
 `;
 
 exports[`CssSyntax — beautifying the parsing corpus should beautify "comment.css" 1`] = `
 "a {
   color: red;
-}div {
+}
+div {
   color: black;
   background: red;
-}a {
+}
+a {
   color: black;
-}@media screen {}@media screen {}/*!test*//*!te
+}
+@media screen {}
+@media screen {}
+/*!test*//*!te
 st*//*!te
 
 
@@ -226,11 +283,16 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "dashed-id
 ":root {
   --main-color: #06c;
   --accent-color: #006;
-}.foo {
+}
+.foo {
   --fg-color: blue;
-}#foo h1 {
+}
+#foo h1 {
   color: var(--main-color);
-}@--custom {}@--library1-custom {}.class {
+}
+@--custom {}
+@--library1-custom {}
+.class {
   --vendor-property: --vendor-function(\\"test\\");
 }"
 `;
@@ -268,13 +330,17 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "declarati
   prop: (;);
   prop: [;];
   prop: {;};
-}a {
+}
+a {
   color: a b;
-}a {
+}
+a {
   color: black;
-}a {
+}
+a {
   color: black;
-}a {
+}
+a {
   color: \\\\\\\\ red \\\\\\\\ blue;
 }"
 `;
@@ -282,15 +348,20 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "declarati
 exports[`CssSyntax — beautifying the parsing corpus should beautify "delim.css" 1`] = `
 ".foo {
   color: #;
-}.foo {
+}
+.foo {
   color: +;
-}.foo {
+}
+.foo {
   color: -;
-}.foo {
+}
+.foo {
   color: <;
-}.foo {
+}
+.foo {
   color: >;
-}.foo {
+}
+.foo {
   color: @;
 }"
 `;
@@ -312,9 +383,11 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "function.
   prod: fn(100px);
   prod: --fn(100px);
   prod: --fn--fn(100px);
-}:root {
+}
+:root {
   font-size: calc(100vw / 35);
-}div {
+}
+div {
   --width: calc(10% + 30px);
   width: calc(0px);
   line-height: calc(0);
@@ -338,28 +411,38 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "function.
   width: calc(-InFiNiTy);
   width: calc(NaN);
   width: calc((1 * 2) * (5px + 20em / 2) - 80% / (3 - 1) + 5px);
-}.bar {
+}
+.bar {
   font-size: calc(1rem * pow(1.5, -1));
   font-size: calc(1rem * pow(1.5, 0));
   font-size: calc(1rem * pow(1.5, 1));
   font-size: calc(1rem * pow(1.5, 2));
   font-size: calc(1rem * pow(1.5, 3));
   font-size: calc(1rem * pow(1.5, 4));
-}.fade {
+}
+.fade {
   background-image: linear-gradient(silver 0%, white 20px, white calc(100% - 20px), silver 100%);
-}div {}div {
+}
+div {}
+div {
   width: calc(100% / 4);
-}div {
+}
+div {
   margin-top: calc(-120% - 4px);
-}div {
+}
+div {
   width: calc(50% - ((4%) * 0.5));
-}.fade {
+}
+.fade {
   background-image: linear-gradient(silver 0%, white 20px, white calc(100% - 20px), silver 100%);
-}.type {
+}
+.type {
   font-size: max(10 * (1vw + 1vh) / 2, 12px);
-}.type {
+}
+.type {
   font-size: clamp(12px, 10 * (1vw + 1vh) / 2, 100px);
-}.more {
+}
+.more {
   width: mod(18px, 5px);
   transform: rotate(mod(-140deg, -90deg));
   transform: rotate(atan2(1, -1));
@@ -378,35 +461,47 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "function.
   width: round(up, var(--width), 50px);
   width: round(down, var(--width), 50px);
   width: round(to-zero, var(--width), 50px);
-}.min-max {
+}
+.min-max {
   width: min(10px, 20px, 40px, 100px);
   width: max(10px, 20px, 40px, 100px);
   width: min(10px , 20px , 40px , 100px);
-}.rem {
+}
+.rem {
   width: rem(-18px, 5px);
-}.sin {
+}
+.sin {
   transform: rotate(sin(45deg));
   transform: rotate(sin(3.14159 / 4));
-}.cos {
+}
+.cos {
   transform: rotate(cos(45deg));
   transform: rotate(cos(3.14159 / 4));
-}.asin {
+}
+.asin {
   transform: rotate(asin(45deg));
   transform: rotate(asin(pi / 4));
-}.acos {
+}
+.acos {
   transform: rotate(acos(45deg));
   transform: rotate(acos(pi / 4));
-}.atan {
+}
+.atan {
   transform: rotate(atan(1 / -1));
-}.atan2 {
+}
+.atan2 {
   transform: rotate(atan2(1, -1));
-}.sqrt {
+}
+.sqrt {
   size: sqrt(250);
-}.exp {
+}
+.exp {
   size: exp(250 * 2);
-}.abs {
+}
+.abs {
   background-position: calc(10% * abs(-10%));
-}.sign {
+}
+.sign {
   background-position: sign(10%);
   background-position: sign(10% * 2);
   background-position: sign(10% * 2);
@@ -414,12 +509,14 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "function.
   background-position: sign(10 + 10);
   background-position: sign(10%);
   width: calc((100px + 100px) * 2);
-}a {
+}
+a {
   background: element(#css-source) no-repeat;
   background: element(var(--foo)) no-repeat;
   background: -moz-element(#css-source) no-repeat;
   background: -moz-element(var(--foo)) no-repeat;
-}a {
+}
+a {
   background: linear-gradient(white, gray);
   background: linear-gradient(yellow, blue);
   background: linear-gradient(to bottom, yellow, blue);
@@ -433,10 +530,12 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "function.
   background: linear-gradient(0deg, blue, green 40%, red);
   background: linear-gradient(.25turn, red 10%, blue);
   background: linear-gradient(45deg, red 0 50%, blue 50% 100%);
-}div {
+}
+div {
   opacity: mix(70% by ease ; 0% ; 100%);
   opacity: mix(70%;0%;100%);
-}a {
+}
+a {
   background-image: url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7);
   background-image: url(\\"./img.png\\");
   background-image: url('./img.png');
@@ -476,7 +575,8 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "function.
 
 
 		);
-}div {
+}
+div {
   color: var(--a);
   color: var(--a,);
   color: var(--a, blue);
@@ -484,13 +584,18 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "function.
 `;
 
 exports[`CssSyntax — beautifying the parsing corpus should beautify "hacks.css" 1`] = `
-"html > body .selector {}head ~ body .selector {}.selector {
+"html > body .selector {}
+head ~ body .selector {}
+.selector {
   _property: value;
-}.selector {
+}
+.selector {
   -property: value;
-}.selector {
+}
+.selector {
   property: value\\\\9;
-}.selector {
+}
+.selector {
   property: value\\\\9;
 }"
 `;
@@ -544,7 +649,8 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "nesting.c
   .bar {
     font-size: 1.4rem;
   }
-}main {
+}
+main {
   div {
     color: red;
   }
@@ -566,7 +672,8 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "nesting.c
   * {
     color: red;
   }
-}main {
+}
+main {
   + article {
     color: red;
   }
@@ -576,7 +683,8 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "nesting.c
   ~ main {
     color: red;
   }
-}main {
+}
+main {
   & + article {
     color: red;
   }
@@ -586,17 +694,20 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "nesting.c
   & ~ main {
     color: red;
   }
-}ul {
+}
+ul {
   padding-left: 1em;
   .component & {
     padding-left: 0;
   }
-}a {
+}
+a {
   color: blue;
   &:hover {
     color: lightblue;
   }
-}.foo {
+}
+.foo {
   color: blue;
   & > .bar {
     color: red;
@@ -604,59 +715,71 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "nesting.c
   > .baz {
     color: green;
   }
-}.foo {
+}
+.foo {
   color: blue;
   &.bar {
     color: red;
   }
-}.foo, .bar {
+}
+.foo, .bar {
   color: blue;
   + .baz, &.qux {
     color: red;
   }
-}.foo {
+}
+.foo {
   color: blue;
   & .bar & .baz & .qux {
     color: red;
   }
-}.foo {
+}
+.foo {
   color: red;
   .parent & {
     color: blue;
   }
-}.foo {
+}
+.foo {
   color: red;
   :not(&) {
     color: blue;
   }
-}.foo {
+}
+.foo {
   color: red;
   + .bar + & {
     color: blue;
   }
-}.foo {
+}
+.foo {
   color: blue;
   & {
     padding: 2ch;
   }
-}.foo {
+}
+.foo {
   color: blue;
   && {
     padding: 2ch;
   }
-}.error, #404 {
+}
+.error, #404 {
   &:hover > .baz {
     color: red;
   }
-}.ancestor .el {
+}
+.ancestor .el {
   .other-ancestor & {
     color: red;
   }
-}.foo {
+}
+.foo {
   & :is(.bar, &.baz) {
     color: red;
   }
-}figure {
+}
+figure {
   margin: 0;
   > figcaption {
     background: hsl(0 0% 0% / 50%);
@@ -664,14 +787,16 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "nesting.c
       font-size: .9rem;
     }
   }
-}@layer base {
+}
+@layer base {
   html {
     block-size: 100%;
     body {
       min-block-size: 100%;
     }
   }
-}@layer base {
+}
+@layer base {
   html {
     block-size: 100%;
     @layer support {
@@ -680,7 +805,8 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "nesting.c
       }
     }
   }
-}@scope (.card) to (> header) {
+}
+@scope (.card) to (> header) {
   :scope {
     inline-size: 40ch;
     aspect-ratio: 3/4;
@@ -688,7 +814,8 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "nesting.c
       border-block-end: 1px solid white;
     }
   }
-}.card {
+}
+.card {
   inline-size: 40ch;
   aspect-ratio: 3/4;
   @scope (&) to (> header > *) {
@@ -696,24 +823,30 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "nesting.c
       border-block-end: 1px solid white;
     }
   }
-}.foo {
+}
+.foo {
   display: grid;
   @media (orientation: landscape) {
     grid-auto-flow: column;
   }
-}.foo {
+}
+.foo {
   display: grid;
-}@media (orientation: landscape) {
+}
+@media (orientation: landscape) {
   .foo {
     grid-auto-flow: column;
   }
-}.foo {
+}
+.foo {
   display: grid;
-}@media (orientation: landscape) {
+}
+@media (orientation: landscape) {
   .foo {
     grid-auto-flow: column;
   }
-}.foo {
+}
+.foo {
   display: grid;
   @media (orientation: landscape) {
     grid-auto-flow: column;
@@ -721,17 +854,21 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "nesting.c
       max-inline-size: 1024px;
     }
   }
-}.foo {
+}
+.foo {
   display: grid;
-}@media (orientation: landscape) {
+}
+@media (orientation: landscape) {
   .foo {
     grid-auto-flow: column;
   }
-}@media (orientation: landscape) and (min-width > 1024px) {
+}
+@media (orientation: landscape) and (min-width > 1024px) {
   .foo {
     max-inline-size: 1024px;
   }
-}html {
+}
+html {
   @layer base {
     block-size: 100%;
     @layer support {
@@ -740,15 +877,18 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "nesting.c
       }
     }
   }
-}@layer base {
+}
+@layer base {
   html {
     block-size: 100%;
   }
-}@layer base.support {
+}
+@layer base.support {
   html body {
     min-block-size: 100%;
   }
-}.card {
+}
+.card {
   inline-size: 40ch;
   aspect-ratio: 3/4;
   @scope (&) {
@@ -756,31 +896,37 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "nesting.c
       border: 1px solid white;
     }
   }
-}.card {
+}
+.card {
   inline-size: 40ch;
   aspect-ratio: 3/4;
-}@scope (.card) {
+}
+@scope (.card) {
   :scope {
     border-block-end: 1px solid white;
   }
-}.parent {
+}
+.parent {
   color: blue;
   @scope (& > .scope) to (& > .limit) {
     & .content {
       color: red;
     }
   }
-}article {
+}
+article {
   color: green;
   & {
     color: blue;
   }
   color: red;
-}a, b {
+}
+a, b {
   & c {
     color: blue;
   }
-}.foo, .foo::before, .foo::after {
+}
+.foo, .foo::before, .foo::after {
   color: black;
   @media (prefers-color-scheme: dark) {
     & {
@@ -875,13 +1021,332 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "number.cs
 exports[`CssSyntax — beautifying the parsing corpus should beautify "pseudo-functions.css" 1`] = `
 ":local(.class#id, .class:not(*:hover)) {
   color: red;
-}:import(something from \\":somewhere\\") {}"
+}
+:import(something from \\":somewhere\\") {}"
 `;
 
 exports[`CssSyntax — beautifying the parsing corpus should beautify "revers-solidus.css" 1`] = `""`;
 
 exports[`CssSyntax — beautifying the parsing corpus should beautify "selectors.css" 1`] = `
-"[title] {}[title=foo] {}[title=\\"foo\\"] {}[title = \\"foo\\"] {}[title = \\"foo\\"] {}[lang~=\\"en-us\\"] {}[lang|=\\"zh\\"] {}[href^=\\"#\\"] {}[href$=\\".org\\"] {}[href*=\\"example\\"] {}[href*=\\"insensitive\\" i] {}[href*=\\"insensitive\\" I] {}[href*=\\"cAsE\\" s] {}[href*=\\"cAsE\\" S] {}[foo|att=val] {}[*|att] {}[*|att] {}[|att] {}[|att] {}[|att] {}[att] {}[att] {}[att] {}a[class = \\"test\\"] {}a[class = \\"test\\"] {}[href*=\\"insensitive\\" i] {}[href*=\\"insensitive\\" i] {}[href *= \\"insensitive\\" i] {}[href] {}[frame=hsides i] {}#id.class[target] {}#id[target] {}[target].class {}[title='foo'] {}[data-style='value'][data-loading] {}a[href=\\"te's't\\"] {}a[href='te\\"s\\"t'] {}[ng\\\\:cloak] {}[ng\\\\3a cloak] {}[ng\\\\00003acloak] {}:not([foo=\\")\\"]) {}:not(div) {}[foo=\\\\\\"] {}[foo=\\\\{] {}[foo=\\\\(] {}[foo=yes\\\\:\\\\(it\\\\'s\\\\ work\\\\)] {}[attr=\\\\;] {}[*|attr|=\\"test\\"] {}[foo|attr|=\\"test\\"] {}.class {}.♥ {}.© {}.“‘’” {}.☺☃ {}.⌘⌥ {}.𝄞♪♩♫♬ {}.💩 {}.\\\\? {}.\\\\@ {}.\\\\. {}.\\\\3A \\\\) {}.\\\\3A \\\\\`\\\\( {}.\\\\31 23 {}.\\\\31 a2b3c {}.\\\\<p\\\\> {}.\\\\<\\\\>\\\\<\\\\<\\\\<\\\\>\\\\>\\\\<\\\\> {}.\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\[\\\\>\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\>\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\>\\\\+\\\\+\\\\+\\\\>\\\\+\\\\<\\\\<\\\\<\\\\<\\\\-\\\\]\\\\>\\\\+\\\\+\\\\.\\\\>\\\\+\\\\.\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\.\\\\.\\\\+\\\\+\\\\+\\\\.\\\\>\\\\+\\\\+\\\\.\\\\<\\\\<\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\.\\\\>\\\\.\\\\+\\\\+\\\\+\\\\.\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\.\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\.\\\\>\\\\+\\\\.\\\\>\\\\. {}.\\\\# {}.\\\\#\\\\# {}.\\\\#\\\\.\\\\#\\\\.\\\\# {}.\\\\_ {}.\\\\{\\\\} {}.\\\\.fake\\\\-class {}.foo\\\\.bar {}.\\\\3A hover {}.\\\\3A hover\\\\3A focus\\\\3A active {}.\\\\[attr\\\\=value\\\\] {}.f\\\\/o\\\\/o {}.f\\\\\\\\o\\\\\\\\o {}.f\\\\*o\\\\*o {}.f\\\\!o\\\\!o {}.f\\\\'o\\\\'o {}.f\\\\~o\\\\~o {}.f\\\\+o\\\\+o {}.-a-b-c- {}.\\\\#fake-id {}foo.class > .foo.class {}.foo#id {}.class[target] {}.class#id[target] {}ul.list {}ul.list::before {}.\\\\31 a2b3c {}.\\\\<\\\\>\\\\<\\\\<\\\\<\\\\>\\\\>\\\\<\\\\> {}.\\\\31 23 {}.\\\\# {}.\\\\#\\\\# {}.\\\\#fake\\\\-id {}.foo\\\\.bar {}.\\\\3A hover {}.\\\\3A hover\\\\3A focus\\\\3A active {}.\\\\[attr\\\\=value\\\\] {}.not-pseudo\\\\:focus {}.not-pseudo\\\\:\\\\:focus {}.\\\\\\\\1D306 {}.\\\\; {}a b {}a b {}a b {}a b {}a/**/b {}a/**/b {}a b {}a b {}a b {}a b {}a b {}a b {}a b {}a b {}a,b {}a , b {}article p {}article p {}article p {}article > p {}article > p {}article > p {}p + img {}p + img {}p + img {}p ~ img {}p ~ img {}p ~ img {}article > p > a {}article > p > a {}div p {}.class p {}div .class {}.class .class {}#id p {}div #id {}#id #id {}[attribute] p {}div [attribute] {}[attribute] [src] {}div > p {}.class > p {}div > .class {}.class > .class {}#id > p {}div > #id {}#id > #id {}[attribute] > p {}div > [attribute] {}[attribute] > [src] {}div + p {}.class + p {}div + .class {}.class + .class {}#id + p {}div + #id {}#id + #id {}[attribute] + p {}div + [attribute] {}[attribute] + [src] {}div ~ p {}.class ~ p {}div ~ .class {}.class ~ .class {}#id ~ p {}div ~ #id {}#id ~ #id {}[attribute] ~ p {}div ~ [attribute] {}[attribute] ~ [src] {}a:hover [attribute] {}a:hover #id {}a:hover .class {}a:hover div#thing {}a + a[href='place'] {}ul.list + a {}.foo ~ a + bar {}a+ a {}a> a {}a~ a {}a +a {}a >a {}a ~a {}a+a {}a>a {}a~a {}a [type='button'] {}a [type='button'] {}a a {}namespace|type#id > .foo {}#id > .cl + .cl2 {}a c, d + e h {}a ~ h + d {}div div div div div div div div div div div {}[href][class][name] h1 > h2 {}[href*=\\"test.com\\"][rel='external'][id][class~=\\"test\\"] > [name] {}[data-weird-attr*=\\"Something=weird\\"], [data-weird-attr^=\\"Something=weird\\"], [data-weird-attr$=\\"Something=weird\\"], [data-weird-attr|=\\"Something=weird\\"] {}* + * {}* * {}* * {}*[href] *:not(*.green) {}*::-webkit-media-controls-play-button {}col.selected || td {}col.selected || td {}col.selected||td {}.one {}.foo.bar {}.foo#id {}.class[target] {}.class#id[target] {}#id.class {}#id.class[target] {}div#thing:hover {}div#thing::before {}a[href='place']:hover {}a[href='place']::before {}.one.two.three {}button.btn-primary {}*#z98y {}#one#two {}#one.two.three {}#id {}#♥ {}#© {}#“‘’” {}#☺☃ {}#⌘⌥ {}#𝄞♪♩♫♬ {}#💩 {}#\\\\? {}#\\\\@ {}#\\\\. {}#\\\\3A \\\\) {}#\\\\3A \\\\\`\\\\( {}#\\\\31 23 {}#\\\\31 a2b3c {}#\\\\<p\\\\> {}#\\\\<\\\\>\\\\<\\\\<\\\\<\\\\>\\\\>\\\\<\\\\> {}#\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\[\\\\>\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\>\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\>\\\\+\\\\+\\\\+\\\\>\\\\+\\\\<\\\\<\\\\<\\\\<\\\\-\\\\]\\\\>\\\\+\\\\+\\\\.\\\\>\\\\+\\\\.\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\.\\\\.\\\\+\\\\+\\\\+\\\\.\\\\>\\\\+\\\\+\\\\.\\\\<\\\\<\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\.\\\\>\\\\.\\\\+\\\\+\\\\+\\\\.\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\.\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\.\\\\>\\\\+\\\\.\\\\>\\\\. {}#\\\\# {}#\\\\#\\\\# {}#\\\\#\\\\.\\\\#\\\\.\\\\# {}#\\\\_ {}#\\\\{\\\\} {}#\\\\.fake\\\\-class {}#foo\\\\.bar {}#\\\\3A hover {}#\\\\3A hover\\\\3A focus\\\\3A active {}#\\\\[attr\\\\=value\\\\] {}#f\\\\/o\\\\/o {}#f\\\\\\\\o\\\\\\\\o {}#f\\\\*o\\\\*o {}#f\\\\!o\\\\!o {}#f\\\\'o\\\\'o {}#f\\\\~o\\\\~o {}#f\\\\+o\\\\+o {}#id {}#id.class {}#id.class[target] {}div#thing:hover {}div#thing:nth-child(2n+1) {}div#thing::before {}#foo[lang^=en] {}#\\\\; {}#u-m\\\\00002b  {}#♥ {}#“‘’” {}#☺☃ {}#\\\\@ {}#\\\\. {}#\\\\3A \\\\) {}#\\\\3A \\\\\`\\\\( {}#\\\\31 23 {}#\\\\31 a2b3c {}#\\\\<p\\\\> {}#\\\\<\\\\>\\\\<\\\\<\\\\<\\\\>\\\\>\\\\<\\\\> {}#\\\\# {}#\\\\#\\\\# {}#\\\\#\\\\.\\\\#\\\\.\\\\# {}#\\\\_ {}#\\\\{\\\\} {}#\\\\.fake\\\\-class {}#foo\\\\.bar {}#\\\\3A hover {}#\\\\3A hover\\\\3A focus\\\\3A active {}#\\\\[attr\\\\=value\\\\] {}#f\\\\/o\\\\/o {}#f\\\\\\\\o\\\\\\\\o {}#f\\\\*o\\\\*o {}#f\\\\!o\\\\!o {}#f\\\\\\\\\\\\'o\\\\\\\\\\\\'o {}#f\\\\~o\\\\~o {}#f\\\\+o\\\\+o {}div, p {}div , p {}div , p {}a, a[href='place'] {}a #foo > [foo='bar'], .FOO {}div, p, a {}div,p,a {}div , p , a {}div , p , a {}.foo, .bar, *.baz {}input::-moz-placeholder, input::placeholder {}a,b,c,d,e,f,g {}a, b, c, d, e, f, g {}*, * {}#id, #id2 {}h1, h2 {}.class, .foo {}[attr], [attrtoo] {}a b {}table.colortable {
+"[title] {}
+[title=foo] {}
+[title=\\"foo\\"] {}
+[title = \\"foo\\"] {}
+[title = \\"foo\\"] {}
+[lang~=\\"en-us\\"] {}
+[lang|=\\"zh\\"] {}
+[href^=\\"#\\"] {}
+[href$=\\".org\\"] {}
+[href*=\\"example\\"] {}
+[href*=\\"insensitive\\" i] {}
+[href*=\\"insensitive\\" I] {}
+[href*=\\"cAsE\\" s] {}
+[href*=\\"cAsE\\" S] {}
+[foo|att=val] {}
+[*|att] {}
+[*|att] {}
+[|att] {}
+[|att] {}
+[|att] {}
+[att] {}
+[att] {}
+[att] {}
+a[class = \\"test\\"] {}
+a[class = \\"test\\"] {}
+[href*=\\"insensitive\\" i] {}
+[href*=\\"insensitive\\" i] {}
+[href *= \\"insensitive\\" i] {}
+[href] {}
+[frame=hsides i] {}
+#id.class[target] {}
+#id[target] {}
+[target].class {}
+[title='foo'] {}
+[data-style='value'][data-loading] {}
+a[href=\\"te's't\\"] {}
+a[href='te\\"s\\"t'] {}
+[ng\\\\:cloak] {}
+[ng\\\\3a cloak] {}
+[ng\\\\00003acloak] {}
+:not([foo=\\")\\"]) {}
+:not(div) {}
+[foo=\\\\\\"] {}
+[foo=\\\\{] {}
+[foo=\\\\(] {}
+[foo=yes\\\\:\\\\(it\\\\'s\\\\ work\\\\)] {}
+[attr=\\\\;] {}
+[*|attr|=\\"test\\"] {}
+[foo|attr|=\\"test\\"] {}
+.class {}
+.♥ {}
+.© {}
+.“‘’” {}
+.☺☃ {}
+.⌘⌥ {}
+.𝄞♪♩♫♬ {}
+.💩 {}
+.\\\\? {}
+.\\\\@ {}
+.\\\\. {}
+.\\\\3A \\\\) {}
+.\\\\3A \\\\\`\\\\( {}
+.\\\\31 23 {}
+.\\\\31 a2b3c {}
+.\\\\<p\\\\> {}
+.\\\\<\\\\>\\\\<\\\\<\\\\<\\\\>\\\\>\\\\<\\\\> {}
+.\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\[\\\\>\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\>\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\>\\\\+\\\\+\\\\+\\\\>\\\\+\\\\<\\\\<\\\\<\\\\<\\\\-\\\\]\\\\>\\\\+\\\\+\\\\.\\\\>\\\\+\\\\.\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\.\\\\.\\\\+\\\\+\\\\+\\\\.\\\\>\\\\+\\\\+\\\\.\\\\<\\\\<\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\.\\\\>\\\\.\\\\+\\\\+\\\\+\\\\.\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\.\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\.\\\\>\\\\+\\\\.\\\\>\\\\. {}
+.\\\\# {}
+.\\\\#\\\\# {}
+.\\\\#\\\\.\\\\#\\\\.\\\\# {}
+.\\\\_ {}
+.\\\\{\\\\} {}
+.\\\\.fake\\\\-class {}
+.foo\\\\.bar {}
+.\\\\3A hover {}
+.\\\\3A hover\\\\3A focus\\\\3A active {}
+.\\\\[attr\\\\=value\\\\] {}
+.f\\\\/o\\\\/o {}
+.f\\\\\\\\o\\\\\\\\o {}
+.f\\\\*o\\\\*o {}
+.f\\\\!o\\\\!o {}
+.f\\\\'o\\\\'o {}
+.f\\\\~o\\\\~o {}
+.f\\\\+o\\\\+o {}
+.-a-b-c- {}
+.\\\\#fake-id {}
+foo.class > .foo.class {}
+.foo#id {}
+.class[target] {}
+.class#id[target] {}
+ul.list {}
+ul.list::before {}
+.\\\\31 a2b3c {}
+.\\\\<\\\\>\\\\<\\\\<\\\\<\\\\>\\\\>\\\\<\\\\> {}
+.\\\\31 23 {}
+.\\\\# {}
+.\\\\#\\\\# {}
+.\\\\#fake\\\\-id {}
+.foo\\\\.bar {}
+.\\\\3A hover {}
+.\\\\3A hover\\\\3A focus\\\\3A active {}
+.\\\\[attr\\\\=value\\\\] {}
+.not-pseudo\\\\:focus {}
+.not-pseudo\\\\:\\\\:focus {}
+.\\\\\\\\1D306 {}
+.\\\\; {}
+a b {}
+a b {}
+a b {}
+a b {}
+a/**/b {}
+a/**/b {}
+a b {}
+a b {}
+a b {}
+a b {}
+a b {}
+a b {}
+a b {}
+a b {}
+a,b {}
+a , b {}
+article p {}
+article p {}
+article p {}
+article > p {}
+article > p {}
+article > p {}
+p + img {}
+p + img {}
+p + img {}
+p ~ img {}
+p ~ img {}
+p ~ img {}
+article > p > a {}
+article > p > a {}
+div p {}
+.class p {}
+div .class {}
+.class .class {}
+#id p {}
+div #id {}
+#id #id {}
+[attribute] p {}
+div [attribute] {}
+[attribute] [src] {}
+div > p {}
+.class > p {}
+div > .class {}
+.class > .class {}
+#id > p {}
+div > #id {}
+#id > #id {}
+[attribute] > p {}
+div > [attribute] {}
+[attribute] > [src] {}
+div + p {}
+.class + p {}
+div + .class {}
+.class + .class {}
+#id + p {}
+div + #id {}
+#id + #id {}
+[attribute] + p {}
+div + [attribute] {}
+[attribute] + [src] {}
+div ~ p {}
+.class ~ p {}
+div ~ .class {}
+.class ~ .class {}
+#id ~ p {}
+div ~ #id {}
+#id ~ #id {}
+[attribute] ~ p {}
+div ~ [attribute] {}
+[attribute] ~ [src] {}
+a:hover [attribute] {}
+a:hover #id {}
+a:hover .class {}
+a:hover div#thing {}
+a + a[href='place'] {}
+ul.list + a {}
+.foo ~ a + bar {}
+a+ a {}
+a> a {}
+a~ a {}
+a +a {}
+a >a {}
+a ~a {}
+a+a {}
+a>a {}
+a~a {}
+a [type='button'] {}
+a [type='button'] {}
+a a {}
+namespace|type#id > .foo {}
+#id > .cl + .cl2 {}
+a c, d + e h {}
+a ~ h + d {}
+div div div div div div div div div div div {}
+[href][class][name] h1 > h2 {}
+[href*=\\"test.com\\"][rel='external'][id][class~=\\"test\\"] > [name] {}
+[data-weird-attr*=\\"Something=weird\\"], [data-weird-attr^=\\"Something=weird\\"], [data-weird-attr$=\\"Something=weird\\"], [data-weird-attr|=\\"Something=weird\\"] {}
+* + * {}
+* * {}
+* * {}
+*[href] *:not(*.green) {}
+*::-webkit-media-controls-play-button {}
+col.selected || td {}
+col.selected || td {}
+col.selected||td {}
+.one {}
+.foo.bar {}
+.foo#id {}
+.class[target] {}
+.class#id[target] {}
+#id.class {}
+#id.class[target] {}
+div#thing:hover {}
+div#thing::before {}
+a[href='place']:hover {}
+a[href='place']::before {}
+.one.two.three {}
+button.btn-primary {}
+*#z98y {}
+#one#two {}
+#one.two.three {}
+#id {}
+#♥ {}
+#© {}
+#“‘’” {}
+#☺☃ {}
+#⌘⌥ {}
+#𝄞♪♩♫♬ {}
+#💩 {}
+#\\\\? {}
+#\\\\@ {}
+#\\\\. {}
+#\\\\3A \\\\) {}
+#\\\\3A \\\\\`\\\\( {}
+#\\\\31 23 {}
+#\\\\31 a2b3c {}
+#\\\\<p\\\\> {}
+#\\\\<\\\\>\\\\<\\\\<\\\\<\\\\>\\\\>\\\\<\\\\> {}
+#\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\[\\\\>\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\>\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\>\\\\+\\\\+\\\\+\\\\>\\\\+\\\\<\\\\<\\\\<\\\\<\\\\-\\\\]\\\\>\\\\+\\\\+\\\\.\\\\>\\\\+\\\\.\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\.\\\\.\\\\+\\\\+\\\\+\\\\.\\\\>\\\\+\\\\+\\\\.\\\\<\\\\<\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\+\\\\.\\\\>\\\\.\\\\+\\\\+\\\\+\\\\.\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\.\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\-\\\\.\\\\>\\\\+\\\\.\\\\>\\\\. {}
+#\\\\# {}
+#\\\\#\\\\# {}
+#\\\\#\\\\.\\\\#\\\\.\\\\# {}
+#\\\\_ {}
+#\\\\{\\\\} {}
+#\\\\.fake\\\\-class {}
+#foo\\\\.bar {}
+#\\\\3A hover {}
+#\\\\3A hover\\\\3A focus\\\\3A active {}
+#\\\\[attr\\\\=value\\\\] {}
+#f\\\\/o\\\\/o {}
+#f\\\\\\\\o\\\\\\\\o {}
+#f\\\\*o\\\\*o {}
+#f\\\\!o\\\\!o {}
+#f\\\\'o\\\\'o {}
+#f\\\\~o\\\\~o {}
+#f\\\\+o\\\\+o {}
+#id {}
+#id.class {}
+#id.class[target] {}
+div#thing:hover {}
+div#thing:nth-child(2n+1) {}
+div#thing::before {}
+#foo[lang^=en] {}
+#\\\\; {}
+#u-m\\\\00002b  {}
+#♥ {}
+#“‘’” {}
+#☺☃ {}
+#\\\\@ {}
+#\\\\. {}
+#\\\\3A \\\\) {}
+#\\\\3A \\\\\`\\\\( {}
+#\\\\31 23 {}
+#\\\\31 a2b3c {}
+#\\\\<p\\\\> {}
+#\\\\<\\\\>\\\\<\\\\<\\\\<\\\\>\\\\>\\\\<\\\\> {}
+#\\\\# {}
+#\\\\#\\\\# {}
+#\\\\#\\\\.\\\\#\\\\.\\\\# {}
+#\\\\_ {}
+#\\\\{\\\\} {}
+#\\\\.fake\\\\-class {}
+#foo\\\\.bar {}
+#\\\\3A hover {}
+#\\\\3A hover\\\\3A focus\\\\3A active {}
+#\\\\[attr\\\\=value\\\\] {}
+#f\\\\/o\\\\/o {}
+#f\\\\\\\\o\\\\\\\\o {}
+#f\\\\*o\\\\*o {}
+#f\\\\!o\\\\!o {}
+#f\\\\\\\\\\\\'o\\\\\\\\\\\\'o {}
+#f\\\\~o\\\\~o {}
+#f\\\\+o\\\\+o {}
+div, p {}
+div , p {}
+div , p {}
+a, a[href='place'] {}
+a #foo > [foo='bar'], .FOO {}
+div, p, a {}
+div,p,a {}
+div , p , a {}
+div , p , a {}
+.foo, .bar, *.baz {}
+input::-moz-placeholder, input::placeholder {}
+a,b,c,d,e,f,g {}
+a, b, c, d, e, f, g {}
+*, * {}
+#id, #id2 {}
+h1, h2 {}
+.class, .foo {}
+[attr], [attrtoo] {}
+a b {}
+table.colortable {
   & td {
     text-align: center;
     &.c {
@@ -896,40 +1361,48 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "selectors
     background: black;
     color: white;
   }
-}.foo {
+}
+.foo {
   color: blue;
   & > .bar {
     color: red;
   }
-}.foo {
+}
+.foo {
   color: blue;
   &.bar {
     color: red;
   }
-}.foo, .bar {
+}
+.foo, .bar {
   color: blue;
   & + .baz, &.qux {
     color: red;
   }
-}.foo {
+}
+.foo {
   color: blue;
   & .bar & .baz & .qux {
     color: red;
   }
-}.foo {
+}
+.foo {
   color: blue;
   & {
     padding: 2ch;
   }
-}.error, #test {
+}
+.error, #test {
   &:hover > .baz {
     color: red;
   }
-}.foo {
+}
+.foo {
   &:is(.bar, &.baz) {
     color: red;
   }
-}figure {
+}
+figure {
   margin: 0;
   & > figcaption {
     background: hsl(0 0% 0% / 50%);
@@ -937,22 +1410,26 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "selectors
       font-size: .9rem;
     }
   }
-}.foo {
+}
+.foo {
   color: blue;
   &__bar {
     color: red;
   }
-}.foo {
+}
+.foo {
   color: red;
   .bar {
     color: blue;
   }
-}.foo {
+}
+.foo {
   color: red;
   + .bar {
     color: blue;
   }
-}.foo {
+}
+.foo {
   color: blue;
   & > .bar {
     color: red;
@@ -960,7 +1437,8 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "selectors
   > .baz {
     color: green;
   }
-}div {
+}
+div {
   color: red;
   & input {
     margin: 1em;
@@ -968,47 +1446,56 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "selectors
   :is(input) {
     margin: 1em;
   }
-}.foo, .bar {
+}
+.foo, .bar {
   color: blue;
   + .baz, &.qux {
     color: red;
   }
-}.foo {
+}
+.foo {
   color: blue;
   & .bar & .baz & .qux {
     color: red;
   }
-}.foo {
+}
+.foo {
   color: red;
   .parent & {
     color: blue;
   }
-}.foo {
+}
+.foo {
   color: red;
   :not(&) {
     color: blue;
   }
-}.foo {
+}
+.foo {
   color: red;
   + .bar + & {
     color: blue;
   }
-}.ancestor .el {
+}
+.ancestor .el {
   .other-ancestor & {
     color: red;
   }
-}.foo {
+}
+.foo {
   & :is(.bar, &.baz) {
     color: red;
   }
-}@layer base {
+}
+@layer base {
   html {
     block-size: 100%;
     & body {
       min-block-size: 100%;
     }
   }
-}@layer base {
+}
+@layer base {
   html {
     block-size: 100%;
     @layer base.support {
@@ -1017,22 +1504,211 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "selectors
       }
     }
   }
-}article {
+}
+article {
   color: green;
   & {
     color: blue;
   }
   color: red;
-}.foo {
+}
+.foo {
   color: red;
   @media (min-width: 480px) {
     & h1, & h2 {
       color: blue;
     }
   }
-}:unknown {}:unknown() {}:unknown(foo) {}:unknown(foo bar) {}:unknown(foo, bar) {}:unknown([foo]) {}:unknown((foo bar)) {}:unknown(((foo bar))) {}:unknown({foo: bar}) {}:unknown({{foo: bar}}) {}:unknown({foo: bar !important}) {}:unknown(\\"string\\") {}:unknown(\\"string\\", foo) {}:unknown('string') {}:unknown(url(img.png)) {}:unknown({!}) {}:unknown(!) {}:unknown({;}) {}:unknown(;) {}:nth-child(2n+1) {}:nth-child(2n +1) {}:nth-child(2n + 1) {}:nth-child(2n+ 1) {}:nth-child(2n-1) {}:nth-child(2n -1) {}:nth-child(2n- 1) {}:nth-child(2n - 1) {}:nth-child(-2n+1) {}:nth-child(-2n +1) {}:nth-child(-2n + 1) {}:nth-child(-2n+ 1) {}:nth-child(-2n-1) {}:nth-child(-2n -1) {}:nth-child(-2n - 1) {}:nth-child(+2n+1) {}:nth-child(+2n +1) {}:nth-child(+2n + 1) {}:nth-child(+2n+ 1) {}:nth-child(+2n-1) {}:nth-child(+2n -1) {}:nth-child(+2n- 1) {}:nth-child(+2n - 1) {}:nth-child(n+1) {}:nth-child(n +1) {}:nth-child(n + 1) {}:nth-child(n+ 1) {}:nth-child(n-1) {}:nth-child(n -1) {}:nth-child(n- 1) {}:nth-child(n - 1) {}:nth-child(-n+1) {}:nth-child(-n +1) {}:nth-child(-n + 1) {}:nth-child(-n+ 1) {}:nth-child(-n-1) {}:nth-child(-n -1) {}:nth-child(-n- 1) {}:nth-child(-n - 1) {}:nth-child(+n+1) {}:nth-child(+n +1) {}:nth-child(+n + 1) {}:nth-child(+n+ 1) {}:nth-child(+n-1) {}:nth-child(+n -1) {}:nth-child(+n- 1) {}:nth-child(+n - 1) {}:nth-child(n) {}:nth-child(-n) {}:nth-child(+n) {}:nth-child(2n) {}:nth-child(-2n) {}:nth-child(+2n) {}:nth-child(N) {}:nth-child(-N) {}:nth-child(+N) {}:nth-child(2N) {}:nth-child(-2N) {}:nth-child(+2N) {}:nth-child(1) {}:nth-child(-1) {}:nth-child(+1) {}:nth-child(123456n-12345678) {}:Nth-Child(2n+1) {}:NTH-CHILD(2n+1) {}:nth-child(odd) {}:nth-child(ODD) {}:nth-child(oDd) {}:nth-child(even) {}:nth-child(eVeN) {}:nth-child(EVEN) {}:nth-child(2n+/**/1) {}:nth-last-child(+3n/**/-/**/2) {}:nth-child(2n + 1) {}:nth-last-child(+3n - 2) {}:nth-child(-2n+1) {}:nth-last-child(2n+1) {}:nth-of-type(2n+1) {}:nth-last-of-type(2n+1) {}:nth-col(odd) {}:nth-col(2n+1) {}:nth-last-col(odd) {}:nth-last-col(2n+1) {}p:nth-child(0) {}p:nth-child(+0) {}p:nth-child(-0) {}p:nth-child(1) {}p:nth-child(+1) {}p:nth-child(-1) {}p:nth-child(3) {}p:nth-child(+3) {}p:nth-child(-3) {}:nth-child(2n+1 of li) {}:nth-child(2n+1 of li) {}:nth-child(2n+1 of li,.test) {}:nth-child(2n+1 of li, .test) {}:nth-child(-n+3 of li.important) {}tr:nth-child(even of :not([hidden])) {}:root {}:any-link {}button:hover {}div\\\\:before {}div\\\\::before {}iNpUt {}:matches(section, article, aside, nav) h1 {}input:not([type='submit']) {}div.sidebar:has(*:nth-child(5)):not(:has(*:nth-child(6))) {}::-webkit-scrollbar-thumb:window-inactive {}::-webkit-scrollbar-button:horizontal:decrement {}.test::-webkit-scrollbar-button:horizontal:decrement {}*:is(*) {}:--heading {}a:-moz-placeholder {}a:hover::before {}div :nth-child(2) {}a:hOvEr {}:-webkit-full-screen a {}a::after {}dialog::backdrop {}a::before {}video::cue {}video::cue(b) {}video::cue-region {}video::cue-region(#scroll) {}::grammar-error {}::marker {}tabbed-custom-element::part(tab) {}::placeholder {}::selection {}::slotted(*) {}::slotted(span) {}::spelling-error {}::target-text {}.form-range::-webkit-slider-thumb:active {}a::bEfOrE {}a:hover::before {}a:hover::-moz-placeholder {}a, b > .foo::before {}*:hover.class {}*|* {}foo|h1 {}foo|* {}|h1 {}*|h1 {}h1 {}\\\\2d  {}\\\\2d a {}div\\\\:before {}d\\\\iv {}foreignObject {}html textPath {}div#thing {}* {}* #foo {}*#foo {}#foo * {}.bar * {}*.bar {}*[lang^=en] {}*:hover {}*::before {}* *:not(*) {}a {}a {}\\\\@noat {}h1\\\\\\\\ {
+}
+:unknown {}
+:unknown() {}
+:unknown(foo) {}
+:unknown(foo bar) {}
+:unknown(foo, bar) {}
+:unknown([foo]) {}
+:unknown((foo bar)) {}
+:unknown(((foo bar))) {}
+:unknown({foo: bar}) {}
+:unknown({{foo: bar}}) {}
+:unknown({foo: bar !important}) {}
+:unknown(\\"string\\") {}
+:unknown(\\"string\\", foo) {}
+:unknown('string') {}
+:unknown(url(img.png)) {}
+:unknown({!}) {}
+:unknown(!) {}
+:unknown({;}) {}
+:unknown(;) {}
+:nth-child(2n+1) {}
+:nth-child(2n +1) {}
+:nth-child(2n + 1) {}
+:nth-child(2n+ 1) {}
+:nth-child(2n-1) {}
+:nth-child(2n -1) {}
+:nth-child(2n- 1) {}
+:nth-child(2n - 1) {}
+:nth-child(-2n+1) {}
+:nth-child(-2n +1) {}
+:nth-child(-2n + 1) {}
+:nth-child(-2n+ 1) {}
+:nth-child(-2n-1) {}
+:nth-child(-2n -1) {}
+:nth-child(-2n - 1) {}
+:nth-child(+2n+1) {}
+:nth-child(+2n +1) {}
+:nth-child(+2n + 1) {}
+:nth-child(+2n+ 1) {}
+:nth-child(+2n-1) {}
+:nth-child(+2n -1) {}
+:nth-child(+2n- 1) {}
+:nth-child(+2n - 1) {}
+:nth-child(n+1) {}
+:nth-child(n +1) {}
+:nth-child(n + 1) {}
+:nth-child(n+ 1) {}
+:nth-child(n-1) {}
+:nth-child(n -1) {}
+:nth-child(n- 1) {}
+:nth-child(n - 1) {}
+:nth-child(-n+1) {}
+:nth-child(-n +1) {}
+:nth-child(-n + 1) {}
+:nth-child(-n+ 1) {}
+:nth-child(-n-1) {}
+:nth-child(-n -1) {}
+:nth-child(-n- 1) {}
+:nth-child(-n - 1) {}
+:nth-child(+n+1) {}
+:nth-child(+n +1) {}
+:nth-child(+n + 1) {}
+:nth-child(+n+ 1) {}
+:nth-child(+n-1) {}
+:nth-child(+n -1) {}
+:nth-child(+n- 1) {}
+:nth-child(+n - 1) {}
+:nth-child(n) {}
+:nth-child(-n) {}
+:nth-child(+n) {}
+:nth-child(2n) {}
+:nth-child(-2n) {}
+:nth-child(+2n) {}
+:nth-child(N) {}
+:nth-child(-N) {}
+:nth-child(+N) {}
+:nth-child(2N) {}
+:nth-child(-2N) {}
+:nth-child(+2N) {}
+:nth-child(1) {}
+:nth-child(-1) {}
+:nth-child(+1) {}
+:nth-child(123456n-12345678) {}
+:Nth-Child(2n+1) {}
+:NTH-CHILD(2n+1) {}
+:nth-child(odd) {}
+:nth-child(ODD) {}
+:nth-child(oDd) {}
+:nth-child(even) {}
+:nth-child(eVeN) {}
+:nth-child(EVEN) {}
+:nth-child(2n+/**/1) {}
+:nth-last-child(+3n/**/-/**/2) {}
+:nth-child(2n + 1) {}
+:nth-last-child(+3n - 2) {}
+:nth-child(-2n+1) {}
+:nth-last-child(2n+1) {}
+:nth-of-type(2n+1) {}
+:nth-last-of-type(2n+1) {}
+:nth-col(odd) {}
+:nth-col(2n+1) {}
+:nth-last-col(odd) {}
+:nth-last-col(2n+1) {}
+p:nth-child(0) {}
+p:nth-child(+0) {}
+p:nth-child(-0) {}
+p:nth-child(1) {}
+p:nth-child(+1) {}
+p:nth-child(-1) {}
+p:nth-child(3) {}
+p:nth-child(+3) {}
+p:nth-child(-3) {}
+:nth-child(2n+1 of li) {}
+:nth-child(2n+1 of li) {}
+:nth-child(2n+1 of li,.test) {}
+:nth-child(2n+1 of li, .test) {}
+:nth-child(-n+3 of li.important) {}
+tr:nth-child(even of :not([hidden])) {}
+:root {}
+:any-link {}
+button:hover {}
+div\\\\:before {}
+div\\\\::before {}
+iNpUt {}
+:matches(section, article, aside, nav) h1 {}
+input:not([type='submit']) {}
+div.sidebar:has(*:nth-child(5)):not(:has(*:nth-child(6))) {}
+::-webkit-scrollbar-thumb:window-inactive {}
+::-webkit-scrollbar-button:horizontal:decrement {}
+.test::-webkit-scrollbar-button:horizontal:decrement {}
+*:is(*) {}
+:--heading {}
+a:-moz-placeholder {}
+a:hover::before {}
+div :nth-child(2) {}
+a:hOvEr {}
+:-webkit-full-screen a {}
+a::after {}
+dialog::backdrop {}
+a::before {}
+video::cue {}
+video::cue(b) {}
+video::cue-region {}
+video::cue-region(#scroll) {}
+::grammar-error {}
+::marker {}
+tabbed-custom-element::part(tab) {}
+::placeholder {}
+::selection {}
+::slotted(*) {}
+::slotted(span) {}
+::spelling-error {}
+::target-text {}
+.form-range::-webkit-slider-thumb:active {}
+a::bEfOrE {}
+a:hover::before {}
+a:hover::-moz-placeholder {}
+a, b > .foo::before {}
+*:hover.class {}
+*|* {}
+foo|h1 {}
+foo|* {}
+|h1 {}
+*|h1 {}
+h1 {}
+\\\\2d  {}
+\\\\2d a {}
+div\\\\:before {}
+d\\\\iv {}
+foreignObject {}
+html textPath {}
+div#thing {}
+* {}
+* #foo {}
+*#foo {}
+#foo * {}
+.bar * {}
+*.bar {}
+*[lang^=en] {}
+*:hover {}
+*::before {}
+* *:not(*) {}
+a {}
+a {}
+\\\\@noat {}
+h1\\\\\\\\ {
   color: \\\\\\\\;
-}. a {}# a {}"
+}
+. a {}
+# a {}"
 `;
 
 exports[`CssSyntax — beautifying the parsing corpus should beautify "urls.css" 1`] = `
@@ -1040,15 +1716,19 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "urls.css"
   background: url(
 	https://example\\\\2f4a8f.com\\\\image.png
 	);
-}--element name.class name#_id {
+}
+--element name.class name#_id {
   background: url(\\"https://example.com/some url \\\\\\"with\\\\\\" 'spaces'.png\\") url('https://example.com/\\\\'\\"quotes\\"\\\\'.png');
-}div {
+}
+div {
   color: red;
   a200: -webkit-image-set(\\"img.png\\"1x);
-}div {
+}
+div {
   color: red;
   a201: url(\\"img.png\\");
-}div {
+}
+div {
   color: red;
   a202: url(img.png);
 }"
@@ -1060,12 +1740,14 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "values.cs
   transform: rotate(-50grad);
   transform: rotate(3.1416rad);
   transform: rotate(1.75turn);
-}.hex-color {
+}
+.hex-color {
   color: #00ff00;
   color: #0000ffcc;
   color: #123;
   color: #123c;
-}.rgb {
+}
+.rgb {
   color: rgb(255, 165, 0);
   color: rgb(255,165,0);
   color: rGb(255,165,0);
@@ -1080,7 +1762,8 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "values.cs
   color: rgb(var(--red), var(--green), var(--blue));
   color: rgb(var(--red) var(--green) var(--blue));
   color: rgb(var(--red) var(--green) var(--blue) / var(--alpha));
-}.rgba {
+}
+.rgba {
   color: rgba(255, 0, 0, 100%);
   color: rgba(255, 255, 0, 1);
   color: rgba(255, 255, 0, 0.8);
@@ -1098,7 +1781,8 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "values.cs
   color: rgba(123 none 123 / 50%);
   color: rgba(123 123 123 / none);
   color: rgb(var(--red), var(--green), var(--blue), var(--alpha));
-}.hsl {
+}
+.hsl {
   color: hsl(38.824 100% 50%);
   color: HsL(39 100% 50%);
   color: hsl(100deg, 100%, 50%);
@@ -1110,11 +1794,13 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "values.cs
   color: hsl(var(--a), var(--b), var(--c), var(--d));
   color: hsl(var(--a) var(--b) var(--c));
   color: hsl(var(--a) var(--b) var(--c) / var(--d));
-}.hsla {
+}
+.hsla {
   color: hsla(100, 100%, 50%, .8);
   color: hsla(100 100% 50% / .8);
   color: hsla(var(--a), var(--b), var(--c), var(--d));
-}.hwb {
+}
+.hwb {
   color: hwb(194 0% 0%);
   color: hwb(194 0% 0% / 50%);
   color: hwb(194 0% 50%);
@@ -1122,13 +1808,15 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "values.cs
   color: hwb(194 50% 50%);
   color: hwb(var(--a) var(--b) var(--c));
   color: hwb(var(--a) var(--b) var(--c) / var(--d));
-}.lab {
+}
+.lab {
   color: lab(29.2345% 39.3825 20.0664);
   color: lab(29.2345% 39.3825 20.0664 / 100%);
   color: lab(29.2345% 39.3825 20.0664 / 50%);
   color: lab(var(--a) var(--b) var(--c));
   color: lab(var(--a) var(--b) var(--c) / var(--d));
-}.lch {
+}
+.lch {
   color: lch(52.2345% 72.2 56.2 / 1);
   color: lch(29.2345% 44.2 27);
   color: lch(29.2345% 44.2 45deg);
@@ -1137,15 +1825,18 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "values.cs
   color: lch(29.2345% 44.2 27 / 50%);
   color: lch(var(--a) var(--b) var(--c));
   color: lch(var(--a) var(--b) var(--c) / var(--d));
-}.oklab {
+}
+.oklab {
   color: oklab(40.101% 0.1147 0.0453);
   color: oklab(var(--a) var(--b) var(--c));
-}.oklch {
+}
+.oklch {
   color: oklch(42.1% 0.192 328.6 / 1);
   color: oklch(42.1% 0.192 328.6);
   color: oklch(var(--a) var(--b) var(--c));
   color: oklch(var(--a) var(--b) var(--c) / var(--d));
-}.color {
+}
+.color {
   color: color(sRGB 0 1 0);
   color: color(srgb-linear 0 1 0);
   color: color(display-p3 0 1 0);
@@ -1169,40 +1860,48 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "values.cs
   color: color(profoto-rgb 0.4835 0.9167 0.2188);
   color: color(var(--a) var(--b) var(--c) var(--d));
   color: color(var(--a) var(--b) var(--c) var(--d) / var(--e));
-}@color-profile --fogra55beta {
+}
+@color-profile --fogra55beta {
   src: url('https://example.org/2020_13.003_FOGRA55beta_CL_Profile.icc');
-}.dark_skin {
+}
+.dark_skin {
   background-color: color(--fogra55beta 0.183596 0.464444 0.461729 0.612490 0.156903 0.000000 0.000000);
   background-color: color(--fogra55beta 0.070804 0.334971 0.321802 0.215606 0.103107 0.000000 0.000000);
   background-color: color(--fogra55beta 0.572088 0.229346 0.081708 0.282044 0.000000 0.000000 0.168260);
   background-color: color(--fogra55beta 0.314566 0.145687 0.661941 0.582879 0.000000 0.234362 0.000000);
   background-color: color(--fogra55beta 0.375515 0.259934 0.034849 0.107161 0.000000 0.000000 0.308200);
   background-color: color(--fogra55beta 0.397575 0.010047 0.223682 0.031140 0.000000 0.317066 0.000000);
-}.device-cmyk {
+}
+.device-cmyk {
   color: device-cmyk(0 81% 81% 30%);
   color: device-cmyk(0% 70% 20% 0%);
   color: device-cmyk(0% 70% 20% 0%);
   color: device-cmyk(0 0.7 0.2 0);
   color: device-cmyk(var(--a) var(--b) var(--c) var(--d));
-}.color-mix {
+}
+.color-mix {
   color: color-mix(in lch, purple 50%, plum 50%);
   color: color-mix(in lch, purple 50%, plum);
   color: color-mix(in lch, purple, plum 50%);
   color: color-mix(in lch, purple, plum);
   color: color-mix(in lch, plum, purple);
   color: color-mix(in lch, purple 80%, plum 80%);
-}.color-contrast {
+}
+.color-contrast {
   color: color-contrast(currentColor vs hsl(200 83% 23%), purple to AA);
   color: color-contrast(currentColor vs rgb(10 75 107), rgb(128 0 128) to 4.5);
-}.foo {
+}
+.foo {
   color: device-cmyk(0 81% 81% 30%);
   color: rgb(178 34 34);
   color: firebrick;
-}.bar {
+}
+.bar {
   color: device-cmyk(0 81% 81% 30%);
   color: lab(45.060% 45.477 35.459);
   color: rgb(70.690% 26.851% 19.724%);
-}.calc {
+}
+.calc {
   color: rgba(calc(255 - 1), 255, 255, 1);
   color: rgba(255, calc(255 - 1), 255, 1);
   color: rgba(255, 255, calc(255 - 1), 1);
@@ -1214,7 +1913,8 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "values.cs
   color: hwb(194 calc(20% + 10%) 0% / .5);
   color: device-cmyk(0 calc(20%) 81% 30%);
   color: color(display-p3 calc(1 + 2) 0.5 0);
-}.relative {
+}
+.relative {
   color: rgb(from indianred 255 255 255);
   color: rgb(from transparent 255 255 255);
   color: lch(from var(--mygray) 62% 30 -34);
@@ -1224,14 +1924,16 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "values.cs
   color: rgb(from -moz-buttondefault 255 255 255);
   color: rgb(from -moz-activehyperlinktext 255 255 255);
   color: rgb(from currentColor 255 255 255);
-}.var {
+}
+.var {
   color: rgb(var(--red) var(--green) var(--blue));
   color: rgb(var(--red) var(--green) var(--blue) / var(--alpha));
   color: rgb(env(--red) env(--green) env(--blue));
   color: rgb(env(--red) env(--green) env(--blue) / env(--alpha));
   color: rgb(constant(--red) constant(--green) constant(--blue));
   color: rgb(constant(--red) constant(--green) constant(--blue) / constant(--alpha));
-}div {
+}
+div {
   color: hsl(var(--b2, var(--b1)) / var(--tw-bg-opacity));
   color: lab(var(--mycolor));
   color: rgba(var(--bg-color) 1);
@@ -1303,7 +2005,8 @@ exports[`CssSyntax — beautifying the parsing corpus should beautify "values.cs
   color: color(a98-rgb 0.44091 0.49971 0.37408);
   color: color(prophoto-rgb 0.36589 0.41717 0.31333);
   color: color(rec2020 0.42210 0.47580 0.35605);
-}:root {
+}
+:root {
   ---: value;
   --important: value !important;
   --important1: value !important;
@@ -1348,58 +2051,86 @@ height: 0;
 width: 16px;
 height: 16px;
 };
-}:root {
+}
+:root {
   --a: 1;
-}:root {
+}
+:root {
   --foo: ;
-}:root {
+}
+:root {
   --foo: ;
-}:root {
+}
+:root {
   --var: value;
-}div {
+}
+div {
   width: 100\\\\%;
   width: 100px2p;
   width: 100px;
   width: 100PX;
   width: 100UNKNOWN;
   width: 100НЕИЗВЕСТНО;
-}table {
+}
+table {
   color: \\\\red;
-}a {
+}
+a {
   background: \\\\;a;
-}:not([foo=\\")\\"]) {}:not(div) {}:not(:nth-child(2n of [foo=\\")\\"])) {}[foo=\\\\\\"] {}[foo=\\\\{] {}[foo=\\\\(] {}[foo=yes\\\\:\\\\(it\\\\'s\\\\ work\\\\)] {}\\\\@noat {}h1\\\\\\\\ {
+}
+:not([foo=\\")\\"]) {}
+:not(div) {}
+:not(:nth-child(2n of [foo=\\")\\"])) {}
+[foo=\\\\\\"] {}
+[foo=\\\\{] {}
+[foo=\\\\(] {}
+[foo=yes\\\\:\\\\(it\\\\'s\\\\ work\\\\)] {}
+\\\\@noat {}
+h1\\\\\\\\ {
   color: \\\\\\\\;
-}[attr=\\"\\\\;\\"] {}.prop {
+}
+[attr=\\"\\\\;\\"] {}
+.prop {
   \\\\62 olor: red;
-}div {
+}
+div {
   prop: 1Hz;
   prop: 1kHz;
-}a {
+}
+a {
   animation: test;
-}a {
+}
+a {
   animation: тест;
-}a {
+}
+a {
   animation: т\\\\ест;
-}a {
+}
+a {
   animation: 😋;
-}a {
+}
+a {
   animation: \\\\\\\\😋;
-}a {
+}
+a {
   animation: \\\\😋;
-}div {
+}
+div {
   z-index: 12;
   z-index: +123;
   z-index: -456;
   z-index: 0;
   z-index: +0;
   z-index: -0;
-}div {
+}
+div {
   width: 100e\\\\x;
   width: 100ex;
   width: 100px;
   width: 100PX;
   width: 100pX;
-}div {
+}
+div {
   width: 0%;
   width: 0.1%;
   width: 100%;
@@ -1411,10 +2142,12 @@ height: 16px;
   width: 10e-1%;
   width: 10e-5%;
   width: 10e+2%;
-}div {
+}
+div {
   margin: -5%;
   margin: -5.5%;
-}a::before {
+}
+a::before {
   content: \\"This string is demarcated by double quotes.\\";
   content: 'This string is demarcated by single quotes.';
   content: \\"This is a string with \\\\\\" an escaped double quote.\\";
@@ -1442,34 +2175,47 @@ b\\";
 \\\\\\\\
 b\\";
   content: 'a\\\\62 c';
-}a[title=\\"a not s\\\\
+}
+a[title=\\"a not s\\\\
 o very long title\\"] {
   color: red;
-}a[title=\\"a not so very long title\\"] {
+}
+a[title=\\"a not so very long title\\"] {
   color: red;
-}div {
+}
+div {
   family-name: \\"A;' /**/\\";
-}.foo {
+}
+.foo {
   content: \\";'@ /**/\\\\\\"\\";
   content: '\\\\'\\"\\\\\\\\';
-}@media print and (min-resolution: 300dpi) {}@media print and (min-resolution: 300dpcm) {}@media print and (min-resolution: 300dppx) {}@media print and (min-resolution: 300x) {}div {
+}
+@media print and (min-resolution: 300dpi) {}
+@media print and (min-resolution: 300dpcm) {}
+@media print and (min-resolution: 300dppx) {}
+@media print and (min-resolution: 300x) {}
+div {
   prop: [];
   prop: [];
   prop: [row1-start];
   prop: [row1-start-with-spaces-around];
   prop: [red #fff 12px];
   prop: [row1-start] 25% [row1-end row2-start] 25% [row2-end];
-}#delay {
+}
+#delay {
   font-size: 14px;
   transition-property: font-size;
   transition-duration: 4s;
   transition-delay: 2s;
-}.box {
+}
+.box {
   transition: width 2s, height 2s, background-color 2s, transform 2s;
-}.time {
+}
+.time {
   transition-duration: 4s;
   transition-duration: 4000ms;
-}@font-face {
+}
+@font-face {
   font-family: 'Ampersand';
   src: local('Times New Roman');
   unicode-range: U+26;
@@ -1487,7 +2233,8 @@ o very long title\\"] {
   unicode-range: U+1e1ee1-FFFFFF;
   unicode-range: U+1e1ee?;
   unicode-range: U+12-13;
-}div {
+}
+div {
   background: url(https://example.com/image.png);
   background: URL(https://example.com/image.png);
   background: \\\\URL(https://example.com/image.png);
@@ -1521,7 +2268,8 @@ o very long title\\"] {
 	);
   background: URL(https://example.com/ima\\\\)ge.png);
   background: url(\\"https://example.com/image.png\\");
-}.delim {
+}
+.delim {
   a1: @ 12;
   a2: 1 # 1;
   a3: (1 2 3);

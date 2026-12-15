@@ -100,33 +100,41 @@ a {
   margin-top: 1px;
   color: red;
   margin: 0 auto;
-}b {
+}
+b {
   padding-left: 1em;
   padding: 2px 4px;
-}c {
+}
+c {
   margin-top: 1px !important;
   margin: 0;
-}d {
+}
+d {
   padding-top: 1px;
   padding: -1px;
-}e {
+}
+e {
   margin-top: 1px;
   margin: 1dvh;
-}f {
+}
+f {
   margin: 1px;
   margin: 0;
-}g {
+}
+g {
   margin-top: 1px;
   & .h {
     top: 0;
   }
   margin: 0;
-}@keyframes k {
+}
+@keyframes k {
   0% {
     margin-top: 1px;
     margin: 0 !important;
   }
-}h {
+}
+h {
   padding-left: 8px;
   padding: 1.px;
 }

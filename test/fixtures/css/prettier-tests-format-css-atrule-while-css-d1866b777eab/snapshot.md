@@ -317,13 +317,27 @@ Stylesheet[0,1416]
 ## prints {"mode":"beautify"}: code
 
 ```
-@while $i > 0 {}@while $i>0 {}@while $i > 0 {}@while $i > 0 {}@while $i > 0 {}@while $i > 0 {}@while $i > 0 {}@while ($i > 0) {}@while ($i>0) {}@while ( $i > 0 ) {}@while (  $i  >  0  ) {}@while (
+@while $i > 0 {}
+@while $i>0 {}
+@while $i > 0 {}
+@while $i > 0 {}
+@while $i > 0 {}
+@while $i > 0 {}
+@while $i > 0 {}
+@while ($i > 0) {}
+@while ($i>0) {}
+@while ( $i > 0 ) {}
+@while (  $i  >  0  ) {}
+@while (
     $i > 0
-) {}@while ($i > 0) {}@while (
+) {}
+@while ($i > 0) {}
+@while (
 $i
 >
 0
-) {}@while (
+) {}
+@while (
 
 $i
 
@@ -331,10 +345,18 @@ $i
 
 0
 
-) {}@while $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var > 1 {}@while 1 > $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var {}@while $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var > $other-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var {}@while (($i) > (0)) {}@while (($i)>(0)) {}@while (  (  $i  )  >  (  0  )  ) {}@while (($i)
+) {}
+@while $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var > 1 {}
+@while 1 > $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var {}
+@while $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var > $other-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var {}
+@while (($i) > (0)) {}
+@while (($i)>(0)) {}
+@while (  (  $i  )  >  (  0  )  ) {}
+@while (($i)
     >
     (0)
-) {}@while (
+) {}
+@while (
 (
 $i
 )
@@ -342,7 +364,8 @@ $i
 (
 0
 )
-) {}@while (
+) {}
+@while (
 
 (
 
@@ -358,7 +381,11 @@ $i
 
 )
 
-) {}@while ($very-very-very-very-very-very-very-very-very-very-very-very-long-var > 1) {}@while (1 > $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var) {}@while ($very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var > 1) {}@while ($very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var > $other-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var) {}
+) {}
+@while ($very-very-very-very-very-very-very-very-very-very-very-very-long-var > 1) {}
+@while (1 > $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var) {}
+@while ($very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var > 1) {}
+@while ($very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var > $other-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var) {}
 ```
 
 ## prints {"mode":"minify"}: code

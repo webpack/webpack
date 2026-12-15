@@ -45,7 +45,8 @@ a {
   &:hover {
     color-scheme: light dark;
   }
-}b {
+}
+b {
   color: light-dark(red,blue);
 }
 ```

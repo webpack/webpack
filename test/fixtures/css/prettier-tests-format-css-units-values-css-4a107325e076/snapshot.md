@@ -108,9 +108,11 @@ Stylesheet[0,516]
 ## prints {"mode":"beautify"}: code
 
 ```
-@value 4XLarge 28/36px;.postCssLowerCasingValueName {
+@value 4XLarge 28/36px;
+.postCssLowerCasingValueName {
   font: 4XLarge Helvetica;
-}.cssUnits {
+}
+.cssUnits {
   a: 5EM;
   a: 5REM;
   a: 5EX;

@@ -41,7 +41,8 @@ Stylesheet[0,97]
 ```
 :root {
   --v-264: 70;
-}.x264 {
+}
+.x264 {
   margin: 4px;
   padding: calc(6px * 2);
   border-radius: 3px;

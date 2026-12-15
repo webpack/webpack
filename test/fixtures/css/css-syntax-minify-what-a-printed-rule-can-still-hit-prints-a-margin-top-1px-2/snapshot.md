@@ -38,7 +38,8 @@ a {
   margin-right: 1px;
   padding-top: 1px;
   padding-right: 1px;
-}a {
+}
+a {
   margin-bottom: 1px;
   margin-left: 1px;
   padding-bottom: 1px;

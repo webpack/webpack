@@ -20,18 +20,19 @@ Stylesheet[0,47]
       value: String[37,43] value="café" value[38,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@charset "UTF-8";
+a:after {
+  content: "café";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 a:after{content:"café"}
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-@charset "UTF-8";a:after {
-  content: "café";
-}
 ```
 
 ## prints {"mode":"copy"}: code

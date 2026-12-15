@@ -23,12 +23,19 @@ Stylesheet[5,33]
 ```
 x {
   y: 1;
-}z {
+}
+z {
   w: 2;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+x{y:1}z{w:2}
+```
+
+## prints {"mode":"minify","visit":{"types":["Comment"],"exit":false,"at":[{"type":"Comment","do":"stop"}]}}: code
 
 ```
 x{y:1}z{w:2}
@@ -44,12 +51,6 @@ Comment[0,5] !stop
 
 ```
 Comment[0,5] !stop
-```
-
-## prints {"mode":"minify","visit":{"types":["Comment"],"exit":false,"at":[{"type":"Comment","do":"stop"}]}}: code
-
-```
-x{y:1}z{w:2}
 ```
 
 ## prints {"mode":"copy"}: code

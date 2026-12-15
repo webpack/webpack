@@ -119,21 +119,32 @@ a {
   padding: 10px 10px;
   transform: translate(10px);
   color: red !important;
-}@font-face {
+}
+@font-face {
   font-family: "Prettier";
   src: local("Prettier"), url("http://prettier.com/font.woff");
-}.foo {
+}
+.foo {
   color: blue;
   transform: translate(10px);
-}.foo {
+}
+.foo {
   color: blue;
   transform: translate(10px);
-}.foo {
+}
+.foo {
   color: blue;
   transform: translate(10px);
-}body {}body {}body {}body {}body {}.tab-bar {
+}
+body {}
+body {}
+body {}
+body {}
+body {}
+.tab-bar {
   .tab {}
-}.selector {
+}
+.selector {
   position: absolute;
   display: inline-block;
   background: #000;

@@ -31,7 +31,8 @@ Stylesheet[0,74]
 ```
 .a {
   margin-top: 0;
-}.a {
+}
+.a {
   margin-bottom: 1px 2px;
   margin-left: 2px;
   margin-right: 2px;

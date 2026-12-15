@@ -31,7 +31,8 @@ Stylesheet[0,73]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url("a.css") layer(base) tv;@import url("a.css") layer(base) tv;
+@import url("a.css") layer(base) tv;
+@import url("a.css") layer(base) tv;
 ```
 
 ## prints {"mode":"minify"}: code

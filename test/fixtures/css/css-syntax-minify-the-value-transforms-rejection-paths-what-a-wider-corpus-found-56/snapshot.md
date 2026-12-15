@@ -44,13 +44,16 @@ Stylesheet[0,90]
   .a {
     color: red;
   }
-}@media x {
+}
+@media x {
   @font-face {
     font-family: x;
   }
-}.b {
+}
+.b {
   top: 0;
-}@media x {
+}
+@media x {
   .a {
     color: red;
   }

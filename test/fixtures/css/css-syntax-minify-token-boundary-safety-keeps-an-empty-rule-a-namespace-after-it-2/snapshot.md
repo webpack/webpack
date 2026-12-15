@@ -25,7 +25,9 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-.x {}@namespace y "u";a {
+.x {}
+@namespace y "u";
+a {
   color: red;
 }
 ```

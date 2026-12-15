@@ -27,7 +27,8 @@ Stylesheet[0,44]
 ```
 a:focus-visible {
   top: 0;
-}b:focus-visible {
+}
+b:focus-visible {
   top: 0;
 }
 ```
@@ -44,16 +45,16 @@ a:focus-visible,b:focus-visible{top:0}
 a:focus-visible{top:0}b:focus-visible{top:0}
 ```
 
-## prints {"mode":"minify","environment":{"browsers":["chrome 85"]}}: code
-
-```
-a:focus-visible{top:0}b:focus-visible{top:0}
-```
-
 ## prints {"mode":"minify","environment":{"browsers":["chrome 130","safari 15.4"]}}: code
 
 ```
 a:focus-visible,b:focus-visible{top:0}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 85"]}}: code
+
+```
+a:focus-visible{top:0}b:focus-visible{top:0}
 ```
 
 ## prints {"mode":"minify","environment":{"browsers":["chrome 86"]}}: code

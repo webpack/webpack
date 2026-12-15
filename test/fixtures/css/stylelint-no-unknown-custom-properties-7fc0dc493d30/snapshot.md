@@ -33,7 +33,8 @@ Stylesheet[0,101]
   syntax: "<color>";
   inherits: false;
   initial-value: #f00;
-}a {
+}
+a {
   color: var(--foo);
 }
 ```

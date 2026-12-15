@@ -20,7 +20,8 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "iso-8859-1";a {
+@charset "iso-8859-1";
+a {
   b: c;
 }
 ```

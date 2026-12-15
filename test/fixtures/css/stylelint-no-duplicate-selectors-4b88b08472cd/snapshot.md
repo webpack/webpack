@@ -27,7 +27,8 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:hover:focus {}a:focus:hover {}
+a:hover:focus {}
+a:focus:hover {}
 ```
 
 ## prints {"mode":"copy"}: code

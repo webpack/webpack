@@ -45,15 +45,18 @@ Stylesheet[0,124]
   to {
     opacity: 1;
   }
-}@-webkit-keyframes b {
+}
+@-webkit-keyframes b {
   to {
     opacity: 0;
   }
-}@keyframes a {
+}
+@keyframes a {
   to {
     opacity: 1;
   }
-}@keyframes b {
+}
+@keyframes b {
   to {
     opacity: 0;
   }

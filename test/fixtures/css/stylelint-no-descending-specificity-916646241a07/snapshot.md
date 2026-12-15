@@ -54,7 +54,8 @@ Stylesheet[0,80]
       color: red;
     }
   }
-}h1 {
+}
+h1 {
   & h2 {
     & + #baz {
       color: red;

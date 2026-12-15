@@ -43,7 +43,8 @@ Stylesheet[0,121]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url("a.css") layer(base) supports(display: grid) tv;@import url("a.css") layer(base) supports(display: grid) tv;
+@import url("a.css") layer(base) supports(display: grid) tv;
+@import url("a.css") layer(base) supports(display: grid) tv;
 ```
 
 ## prints {"mode":"minify"}: code

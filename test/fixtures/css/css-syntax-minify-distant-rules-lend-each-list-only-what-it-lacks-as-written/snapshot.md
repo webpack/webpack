@@ -88,27 +88,35 @@ Stylesheet[0,211]
   margin: 0;
   padding: 0;
   color: red;
-}.x {
+}
+.x {
   top: 1px;
-}.b {
+}
+.b {
   margin: 0;
   padding: 0;
   color: red;
-}.y {
+}
+.y {
   top: 2px;
-}.c {
+}
+.c {
   margin: 0;
   padding: 0;
   color: red;
-}.z {
+}
+.z {
   top: 3px;
-}.a,.c {
+}
+.a,.c {
   margin: 0;
   padding: 0;
   color: red;
-}.w {
+}
+.w {
   top: 4px;
-}.b,.c {
+}
+.b,.c {
   margin: 0;
   padding: 0;
   color: red;

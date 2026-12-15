@@ -41,7 +41,8 @@ Stylesheet[0,60]
   .z {
     color: red;
   }
-}@layer b {
+}
+@layer b {
   .x {
     color: red;
   }

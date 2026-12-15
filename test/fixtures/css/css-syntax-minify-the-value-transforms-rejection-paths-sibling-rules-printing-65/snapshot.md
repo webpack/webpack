@@ -35,9 +35,11 @@ Stylesheet[0,45]
   a {
     top: 0;
   }
-}i {
+}
+i {
   left: 0;
-}@media x {
+}
+@media x {
   b {
     top: 0;
   }

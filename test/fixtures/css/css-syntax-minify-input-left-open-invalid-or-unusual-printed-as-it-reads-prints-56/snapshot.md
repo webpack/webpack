@@ -39,7 +39,8 @@ Stylesheet[0,52]
 ```
 a {
   b: c;
-}a {
+}
+a {
   width:0.50pa {
     b: c;
   }

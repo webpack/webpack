@@ -27,7 +27,8 @@ Stylesheet[0,42]
 ```
 a:hover {
   color: red;
-}a {
+}
+a {
   color: red;
 }
 ```

@@ -39,7 +39,8 @@ Stylesheet[0,60]
   .a,.b {
     color: red;
   }
-}@media print {
+}
+@media print {
   .b,.c {
     color: red;
   }

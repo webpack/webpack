@@ -24,7 +24,8 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-[a|~=b] {} {
+[a|~=b] {}
+ {
   color: red;
 }
 ```

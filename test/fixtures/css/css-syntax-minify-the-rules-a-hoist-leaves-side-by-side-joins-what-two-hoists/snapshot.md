@@ -31,7 +31,8 @@ a {
   .x {
     color: red;
   }
-}b {
+}
+b {
   .y {
     color: red;
   }

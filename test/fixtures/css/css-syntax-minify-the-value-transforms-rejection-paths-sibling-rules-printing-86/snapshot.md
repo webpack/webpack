@@ -27,9 +27,11 @@ Stylesheet[0,39]
 ```
 a {
   color: red;
-}i {
+}
+i {
   margin-top: 0;
-}b {
+}
+b {
   color: red;
 }
 ```

@@ -22,7 +22,9 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import "a.css";@import 'b.css';@import url(a.css);
+@import "a.css";
+@import 'b.css';
+@import url(a.css);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -35,7 +35,8 @@ Stylesheet[0,63]
 ```
 .a {
   color: red;
-}@media (min-width: 1px) {
+}
+@media (min-width: 1px) {
   .b {
     margin: 0;
   }

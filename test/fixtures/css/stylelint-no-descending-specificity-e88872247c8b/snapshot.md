@@ -50,7 +50,8 @@ nav {
       background-color: #ccc;
     }
   }
-}aside {
+}
+aside {
   a {
     color: blue;
     &:hover {

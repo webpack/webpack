@@ -7760,7 +7760,7 @@ describe("JavaScript SourceProcessor", () => {
 							"javascript-source-processor-reads-a-script-as-a-script-and-refuses-a-walk-inside"
 						)
 					)
-				).toThrow(/already running/);
+				).toThrow(/a run is in progress/);
 			}
 		});
 		processor.processSync(
@@ -8665,7 +8665,7 @@ describe("parseProgram", () => {
 								"parser-static-entry-points-normalizes-options-like-acorn"
 							)
 						)
-					).toThrow(/process\(\) is running/);
+					).toThrow(/a run is in progress/);
 				}
 			})
 			.processSync(

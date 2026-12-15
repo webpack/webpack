@@ -42,9 +42,11 @@ Stylesheet[0,65]
 ```
 .a .b .c {
   color: red;
-}.b .c {
+}
+.b .c {
   color: red;
-}.c {
+}
+.c {
   color: red;
 }
 ```

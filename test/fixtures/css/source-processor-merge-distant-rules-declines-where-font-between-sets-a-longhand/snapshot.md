@@ -32,9 +32,11 @@ Stylesheet[0,53]
 ```
 .a {
   line-height: 2;
-}.b {
+}
+.b {
   font: 12px serif;
-}.c {
+}
+.c {
   line-height: 2;
 }
 ```

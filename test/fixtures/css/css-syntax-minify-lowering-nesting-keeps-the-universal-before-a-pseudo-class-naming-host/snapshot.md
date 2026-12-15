@@ -96,23 +96,30 @@ Stylesheet[0,196]
   *& {
     color: red;
   }
-}:where(:HOST) {
+}
+:where(:HOST) {
   &* {
     color: red;
   }
-}:not(.a) {
+}
+:not(.a) {
   *& {
     color: red;
   }
-}*:is(:host,.b) {
+}
+*:is(:host,.b) {
   color: red;
-}*:not(.b) {
+}
+*:not(.b) {
   color: red;
-}*:hover:is(.c) {
+}
+*:hover:is(.c) {
   color: red;
-}*:hover::host {
+}
+*:hover::host {
   color: red;
-}*:hover:host {
+}
+*:hover:host {
   color: red;
 }
 ```

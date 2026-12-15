@@ -43,7 +43,10 @@ Stylesheet[0,98]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --b (--a);@custom-media --a (x:1);@custom-media --a (y:1);@media (--b) {
+@custom-media --b (--a);
+@custom-media --a (x:1);
+@custom-media --a (y:1);
+@media (--b) {
   a {
     color: red;
   }

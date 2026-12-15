@@ -35,9 +35,11 @@ Stylesheet[0,135]
 ```
 a {
   --foo: bigger;
-}a {
+}
+a {
   --foo: BIGGER;
-}@property --foo {
+}
+@property --foo {
   syntax: "big | bigger | BIGGER";
   inherits: false;
   initial-value: big;

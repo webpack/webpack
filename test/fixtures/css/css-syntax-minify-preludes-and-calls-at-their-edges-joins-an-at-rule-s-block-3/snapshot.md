@@ -33,7 +33,8 @@ Stylesheet[0,65]
   a {
     color: red;
   }
-}@media print {
+}
+@media print {
   ::placeholder {
     color: blue;
   }

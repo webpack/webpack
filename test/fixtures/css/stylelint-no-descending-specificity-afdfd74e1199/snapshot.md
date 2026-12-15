@@ -38,7 +38,8 @@ Stylesheet[0,116]
 ```
 :is(.buildResultsSummaryTable) span {
   color: red;
-}:is(.buildResultsSummaryTable) span:nth-child(2) {
+}
+:is(.buildResultsSummaryTable) span:nth-child(2) {
   color: red;
 }
 ```

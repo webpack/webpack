@@ -806,7 +806,8 @@ Stylesheet[0,2882]
   .bar {
     font-size: 1.4rem;
   }
-}main {
+}
+main {
   div {
     color: red;
   }
@@ -828,7 +829,8 @@ Stylesheet[0,2882]
   * {
     color: red;
   }
-}main {
+}
+main {
   + article {
     color: red;
   }
@@ -838,7 +840,8 @@ Stylesheet[0,2882]
   ~ main {
     color: red;
   }
-}main {
+}
+main {
   & + article {
     color: red;
   }
@@ -848,17 +851,20 @@ Stylesheet[0,2882]
   & ~ main {
     color: red;
   }
-}ul {
+}
+ul {
   padding-left: 1em;
   .component & {
     padding-left: 0;
   }
-}a {
+}
+a {
   color: blue;
   &:hover {
     color: lightblue;
   }
-}.foo {
+}
+.foo {
   color: blue;
   & > .bar {
     color: red;
@@ -866,59 +872,71 @@ Stylesheet[0,2882]
   > .baz {
     color: green;
   }
-}.foo {
+}
+.foo {
   color: blue;
   &.bar {
     color: red;
   }
-}.foo, .bar {
+}
+.foo, .bar {
   color: blue;
   + .baz, &.qux {
     color: red;
   }
-}.foo {
+}
+.foo {
   color: blue;
   & .bar & .baz & .qux {
     color: red;
   }
-}.foo {
+}
+.foo {
   color: red;
   .parent & {
     color: blue;
   }
-}.foo {
+}
+.foo {
   color: red;
   :not(&) {
     color: blue;
   }
-}.foo {
+}
+.foo {
   color: red;
   + .bar + & {
     color: blue;
   }
-}.foo {
+}
+.foo {
   color: blue;
   & {
     padding: 2ch;
   }
-}.foo {
+}
+.foo {
   color: blue;
   && {
     padding: 2ch;
   }
-}.error, #404 {
+}
+.error, #404 {
   &:hover > .baz {
     color: red;
   }
-}.ancestor .el {
+}
+.ancestor .el {
   .other-ancestor & {
     color: red;
   }
-}.foo {
+}
+.foo {
   & :is(.bar, &.baz) {
     color: red;
   }
-}figure {
+}
+figure {
   margin: 0;
   > figcaption {
     background: hsl(0 0% 0% / 50%);
@@ -926,14 +944,16 @@ Stylesheet[0,2882]
       font-size: .9rem;
     }
   }
-}@layer base {
+}
+@layer base {
   html {
     block-size: 100%;
     body {
       min-block-size: 100%;
     }
   }
-}@layer base {
+}
+@layer base {
   html {
     block-size: 100%;
     @layer support {
@@ -942,7 +962,8 @@ Stylesheet[0,2882]
       }
     }
   }
-}@scope (.card) to (> header) {
+}
+@scope (.card) to (> header) {
   :scope {
     inline-size: 40ch;
     aspect-ratio: 3/4;
@@ -950,7 +971,8 @@ Stylesheet[0,2882]
       border-block-end: 1px solid white;
     }
   }
-}.card {
+}
+.card {
   inline-size: 40ch;
   aspect-ratio: 3/4;
   @scope (&) to (> header > *) {
@@ -958,24 +980,30 @@ Stylesheet[0,2882]
       border-block-end: 1px solid white;
     }
   }
-}.foo {
+}
+.foo {
   display: grid;
   @media (orientation: landscape) {
     grid-auto-flow: column;
   }
-}.foo {
+}
+.foo {
   display: grid;
-}@media (orientation: landscape) {
+}
+@media (orientation: landscape) {
   .foo {
     grid-auto-flow: column;
   }
-}.foo {
+}
+.foo {
   display: grid;
-}@media (orientation: landscape) {
+}
+@media (orientation: landscape) {
   .foo {
     grid-auto-flow: column;
   }
-}.foo {
+}
+.foo {
   display: grid;
   @media (orientation: landscape) {
     grid-auto-flow: column;
@@ -983,17 +1011,21 @@ Stylesheet[0,2882]
       max-inline-size: 1024px;
     }
   }
-}.foo {
+}
+.foo {
   display: grid;
-}@media (orientation: landscape) {
+}
+@media (orientation: landscape) {
   .foo {
     grid-auto-flow: column;
   }
-}@media (orientation: landscape) and (min-width > 1024px) {
+}
+@media (orientation: landscape) and (min-width > 1024px) {
   .foo {
     max-inline-size: 1024px;
   }
-}html {
+}
+html {
   @layer base {
     block-size: 100%;
     @layer support {
@@ -1002,15 +1034,18 @@ Stylesheet[0,2882]
       }
     }
   }
-}@layer base {
+}
+@layer base {
   html {
     block-size: 100%;
   }
-}@layer base.support {
+}
+@layer base.support {
   html body {
     min-block-size: 100%;
   }
-}.card {
+}
+.card {
   inline-size: 40ch;
   aspect-ratio: 3/4;
   @scope (&) {
@@ -1018,31 +1053,37 @@ Stylesheet[0,2882]
       border: 1px solid white;
     }
   }
-}.card {
+}
+.card {
   inline-size: 40ch;
   aspect-ratio: 3/4;
-}@scope (.card) {
+}
+@scope (.card) {
   :scope {
     border-block-end: 1px solid white;
   }
-}.parent {
+}
+.parent {
   color: blue;
   @scope (& > .scope) to (& > .limit) {
     & .content {
       color: red;
     }
   }
-}article {
+}
+article {
   color: green;
   & {
     color: blue;
   }
   color: red;
-}a, b {
+}
+a, b {
   & c {
     color: blue;
   }
-}.foo, .foo::before, .foo::after {
+}
+.foo, .foo::before, .foo::after {
   color: black;
   @media (prefers-color-scheme: dark) {
     & {

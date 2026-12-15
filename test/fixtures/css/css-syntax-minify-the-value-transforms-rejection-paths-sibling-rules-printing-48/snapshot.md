@@ -31,7 +31,8 @@ Stylesheet[0,32]
   a {
     t: 0;
   }
-}@media x {
+}
+@media x {
   b {
     c: d;
   }

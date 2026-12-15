@@ -33,7 +33,8 @@ Stylesheet[0,47]
   .p {
     color: red;
   }
-}@layer x {
+}
+@layer x {
   .q {
     color: blue;
   }

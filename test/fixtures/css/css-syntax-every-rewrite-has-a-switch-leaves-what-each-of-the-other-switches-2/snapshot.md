@@ -48,7 +48,8 @@ Stylesheet[0,85]
   a {
     color: red;
   }
-}@supports (a:b) and (a:b) {
+}
+@supports (a:b) and (a:b) {
   c {
     color: red;
   }

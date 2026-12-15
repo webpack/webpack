@@ -118,7 +118,17 @@ Stylesheet[0,315]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[id=test] {}a[id="test"] {}a[id='test'] {}a[id=func("foo")] {}a[class="(╯°□°）╯︵ ┻━┻"] {}a[href^="//"] {}a[href$="/*"] {}a[href="http://example.com"] {}input:not([type="radio"]):not([type="checkbox"]) {}input:not([type="radio"], [type="checkbox"]) {}section:has(:not([type="radio"], [type="checkbox"])) {}
+a[id=test] {}
+a[id="test"] {}
+a[id='test'] {}
+a[id=func("foo")] {}
+a[class="(╯°□°）╯︵ ┻━┻"] {}
+a[href^="//"] {}
+a[href$="/*"] {}
+a[href="http://example.com"] {}
+input:not([type="radio"]):not([type="checkbox"]) {}
+input:not([type="radio"], [type="checkbox"]) {}
+section:has(:not([type="radio"], [type="checkbox"])) {}
 ```
 
 ## prints {"mode":"copy"}: code

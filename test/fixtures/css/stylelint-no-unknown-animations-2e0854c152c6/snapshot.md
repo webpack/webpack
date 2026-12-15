@@ -26,7 +26,8 @@ Stylesheet[0,49]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes foo {}a {
+@keyframes foo {}
+a {
   animation: foo 2s linear;
 }
 ```

@@ -27,7 +27,8 @@ warning[17,18]:unexpected-right-curly-bracket
 ```
 a {
   color: red;
-}a {
+}
+a {
   top;
 }
 ```

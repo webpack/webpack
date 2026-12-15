@@ -35,11 +35,14 @@ Stylesheet[0,57]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer a;@layer a {
+@layer a;
+@layer a {
   .p {
     top: 0;
   }
-}@layer a;@layer a {
+}
+@layer a;
+@layer a {
   .q {
     left: 0;
   }

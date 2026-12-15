@@ -24,7 +24,8 @@ error[27,27]:eof-in-qualified-rule
 ## prints {"mode":"beautify"}: code
 
 ```
-@import 'x.css';@media {}
+@import 'x.css';
+@media {}
 ```
 
 ## prints {"mode":"minify"}: code

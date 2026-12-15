@@ -31,7 +31,8 @@ Stylesheet[0,49]
 ```
 .foo.bar {
   color: red;
-}.bar.foo {
+}
+.bar.foo {
   color: red;
 }
 ```

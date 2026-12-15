@@ -26,7 +26,8 @@ Stylesheet[0,43]
 a {
   color: #ff0000;
   margin-top: 1px;
-}b {
+}
+b {
   color: red;
 }
 ```
@@ -84,7 +85,8 @@ QualifiedRule[43,49] source="i{x:y}"
 a {
   color: blue;
   margin-top: 1px;
-}b {
+}
+b {
   color: red;
 }
 ```

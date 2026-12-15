@@ -26,7 +26,8 @@ Stylesheet[0,49]
 a {
   margin-top: ;
   color: red;
-}b {
+}
+b {
   margin-top: ;
   color: blue;
 }

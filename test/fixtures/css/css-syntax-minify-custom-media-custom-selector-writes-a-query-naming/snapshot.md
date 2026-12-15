@@ -34,7 +34,8 @@ Stylesheet[0,81]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m (width>400px),(orientation:portrait);@media (--m) {
+@custom-media --m (width>400px),(orientation:portrait);
+@media (--m) {
   a {
     color: red;
   }

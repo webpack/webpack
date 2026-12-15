@@ -29,7 +29,8 @@ Stylesheet[0,72]
 ```
 .a {
   padding-top: 0;
-}.a {
+}
+.a {
   padding-bottom: 2;
   padding-left: 2px;
   padding-right: 2px;

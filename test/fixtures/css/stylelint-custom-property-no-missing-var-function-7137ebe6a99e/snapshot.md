@@ -24,7 +24,8 @@ Stylesheet[0,56]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --foo {}a {
+@property --foo {}
+a {
   position-try: most-width --foo;
 }
 ```

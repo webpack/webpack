@@ -21,7 +21,8 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-:nth-child(--test) {} {
+:nth-child(--test) {}
+ {
   color: red;
 }
 ```

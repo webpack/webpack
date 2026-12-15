@@ -30,7 +30,8 @@ Stylesheet[0,24]
   a,e {
     b: c;
   }
-}t {
+}
+t {
   u: v;
 }
 ```

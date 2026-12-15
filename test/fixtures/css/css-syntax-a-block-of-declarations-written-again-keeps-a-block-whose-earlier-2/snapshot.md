@@ -28,7 +28,8 @@ Stylesheet[0,44]
 ```
 .a::-ms-clear {
   display: none;
-}.b {
+}
+.b {
   display: none;
 }
 ```

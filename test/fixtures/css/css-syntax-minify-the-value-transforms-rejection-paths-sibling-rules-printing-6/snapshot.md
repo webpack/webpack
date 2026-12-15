@@ -37,9 +37,11 @@ Stylesheet[0,53]
 ```
 .a {
   color: red;
-}.a {
+}
+.a {
   color: rgb(1 2 3/.5);
-}.a {
+}
+.a {
   color: inherit;
 }
 ```

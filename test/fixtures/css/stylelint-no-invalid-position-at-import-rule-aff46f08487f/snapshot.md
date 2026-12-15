@@ -21,18 +21,12 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media print {}@imPort URl('foo.css');
+@media print {}
+@imPort URl('foo.css');
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(foo.css);
-```
-
-## prints {"mode":"copy"}: code
-
-```
-@media print {}
-@imPort URl('foo.css');
 ```

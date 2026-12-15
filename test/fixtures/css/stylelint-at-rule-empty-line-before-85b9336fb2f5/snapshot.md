@@ -22,19 +22,13 @@ Stylesheet[0,57]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "UTF-8";@import url(x.css);@import url(y.css);
+@charset "UTF-8";
+@import url(x.css);
+@import url(y.css);
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 @import url(x.css);@import url(y.css);
-```
-
-## prints {"mode":"copy"}: code
-
-```
-@charset "UTF-8";
-@import url(x.css);
-@import url(y.css);
 ```

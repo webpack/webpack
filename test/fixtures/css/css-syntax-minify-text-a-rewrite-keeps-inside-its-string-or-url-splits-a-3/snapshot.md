@@ -29,7 +29,8 @@ k[52,64]
 ```
 .b {
   background: linear-gradient(red,"x\"y" 10% 20%);
-}.e {
+}
+.e {
   color: blue;
 }
 ```

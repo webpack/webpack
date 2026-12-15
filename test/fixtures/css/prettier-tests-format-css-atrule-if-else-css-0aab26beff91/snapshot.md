@@ -699,11 +699,14 @@ warning[44,45]:missing-qualified-rule-block warning[98,99]:missing-qualified-rul
 ```
 @if $media == phonePortrait {
   $k: .15625;
-}@else if $media == phoneLandscape {
+}
+@else if $media == phoneLandscape {
   $k: .08803;
-}@else if $media == tabletPortrait {
+}
+@else if $media == tabletPortrait {
   $k: .065106;
-}p {
+}
+p {
   @if $type == ocean {}
   @if $type==ocean {}
   @if $type == ocean {}

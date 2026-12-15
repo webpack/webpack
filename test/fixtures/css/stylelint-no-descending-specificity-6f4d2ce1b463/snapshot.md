@@ -45,7 +45,8 @@ Stylesheet[0,239]
 ```
 b a, b aa, b aaa {
   color: red;
-}a, aa, aaa {
+}
+a, aa, aaa {
   color: red;
 }
 ```

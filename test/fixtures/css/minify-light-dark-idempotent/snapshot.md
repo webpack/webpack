@@ -82,21 +82,27 @@ Stylesheet[141,918]
 ```
 .a {
   color: light-dark(#fff, #000);
-}:root {
+}
+:root {
   color-scheme: light dark;
   --own: 1;
-}.scheme-written {
+}
+.scheme-written {
   color-scheme: light dark;
   --webpack-light: initial;
   --webpack-dark: ;
-}.written {
+}
+.written {
   color: light-dark(#eee, #111);
-}.scheme-light-dark {
+}
+.scheme-light-dark {
   color: red;
-}.authored {
+}
+.authored {
   color-scheme: light dark;
   --webpack-light: red;
-}.shouted {
+}
+.shouted {
   color: LIGHT-DARK(#abc, #123);
 }
 ```

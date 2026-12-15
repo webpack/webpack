@@ -29,9 +29,11 @@ Stylesheet[0,44]
 ```
 h1 {
   color: red;
-}div h2 {
+}
+div h2 {
   color: blue;
-}h2 {
+}
+h2 {
   color: red;
 }
 ```

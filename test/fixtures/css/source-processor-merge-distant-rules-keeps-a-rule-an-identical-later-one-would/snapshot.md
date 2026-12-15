@@ -40,13 +40,17 @@ Stylesheet[0,107]
 ```
 .selector-long-enough-to-decline {
   a: b;
-}.q {
+}
+.q {
   margin: 0;
-}.c {
+}
+.c {
   a: b;
-}.z {
+}
+.z {
   margin: 1px;
-}.selector-long-enough-to-decline {
+}
+.selector-long-enough-to-decline {
   a: b;
 }
 ```

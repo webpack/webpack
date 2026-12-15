@@ -31,7 +31,8 @@ Stylesheet[0,51]
   .a {
     color: red;
   }
-}@\6c ayer {
+}
+@\6c ayer {
   .a {
     color: blue;
   }

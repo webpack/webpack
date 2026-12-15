@@ -749,12 +749,24 @@ Stylesheet[0,2554]
 ## prints {"mode":"beautify"}: code
 
 ```
-@each $animal in puma, sea-slug, egret, salamander {}@each $animal in puma,sea-slug,egret,salamander {}@each $animal in puma , sea-slug , egret , salamander {}@each $animal in puma, sea-slug, egret, salamander {}@each $animal in puma , sea-slug , egret , salamander {}@each $animal in puma , sea-slug , egret , salamander {}@each $animal in puma , sea-slug , egret , salamander {}@each $animal in ((puma), (sea-slug), (egret), (salamander)) {}@each $animal in((puma),(sea-slug),(egret),(salamander)) {}@each $animal in (  (  puma  )  ,  (  sea-slug  )  ,  (  egret  )  ,  (  salamander  )  ) {}@each $animal in ((puma), (sea-slug), (egret), (salamander)) {}@each $animal in (
+@each $animal in puma, sea-slug, egret, salamander {}
+@each $animal in puma,sea-slug,egret,salamander {}
+@each $animal in puma , sea-slug , egret , salamander {}
+@each $animal in puma, sea-slug, egret, salamander {}
+@each $animal in puma , sea-slug , egret , salamander {}
+@each $animal in puma , sea-slug , egret , salamander {}
+@each $animal in puma , sea-slug , egret , salamander {}
+@each $animal in ((puma), (sea-slug), (egret), (salamander)) {}
+@each $animal in((puma),(sea-slug),(egret),(salamander)) {}
+@each $animal in (  (  puma  )  ,  (  sea-slug  )  ,  (  egret  )  ,  (  salamander  )  ) {}
+@each $animal in ((puma), (sea-slug), (egret), (salamander)) {}
+@each $animal in (
         (puma),
         (sea-slug),
         (egret),
         (salamander)
-    ) {}@each $animal in (
+    ) {}
+@each $animal in (
     (
     puma
     )
@@ -770,7 +782,8 @@ Stylesheet[0,2554]
     (
     salamander
     )
-    ) {}@each $animal in (
+    ) {}
+@each $animal in (
 
     (
 
@@ -802,7 +815,17 @@ Stylesheet[0,2554]
 
     )
 
-    ) {}@each $animal, $color, $cursor in (puma, black, default), (sea-slug, blue, pointer), (egret, white, move) {}@each $animal,$color,$cursor in (puma,black,default),(sea-slug,blue,pointer),(egret,white,move) {}@each $animal, $color, $cursor in (puma, black, default), (sea-slug, blue, pointer), (egret, white, move) {}@each $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var in puma, sea-slug, egret, salamander {}@each $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var, $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var1, $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var-2 in (puma, black, default), (sea-slug, blue, pointer), (egret, white, move) {}@each $element, $size in (h1: 20px, h2: 16px, h3: 14px) {}@each $element,$size in(h1:20px,h2:16px,h3:14px) {}@each $element , $size in (  h1  :  20px  ,  h2  :  16px  ,  h3  :  14px  ) {}@each $element, $size in (h1: 20px, h2: 16px, h3: 14px) {}@each $element, $size in (
+    ) {}
+@each $animal, $color, $cursor in (puma, black, default), (sea-slug, blue, pointer), (egret, white, move) {}
+@each $animal,$color,$cursor in (puma,black,default),(sea-slug,blue,pointer),(egret,white,move) {}
+@each $animal, $color, $cursor in (puma, black, default), (sea-slug, blue, pointer), (egret, white, move) {}
+@each $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var in puma, sea-slug, egret, salamander {}
+@each $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var, $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var1, $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var-2 in (puma, black, default), (sea-slug, blue, pointer), (egret, white, move) {}
+@each $element, $size in (h1: 20px, h2: 16px, h3: 14px) {}
+@each $element,$size in(h1:20px,h2:16px,h3:14px) {}
+@each $element , $size in (  h1  :  20px  ,  h2  :  16px  ,  h3  :  14px  ) {}
+@each $element, $size in (h1: 20px, h2: 16px, h3: 14px) {}
+@each $element, $size in (
     h1
     :
     20px
@@ -814,7 +837,8 @@ Stylesheet[0,2554]
     h3
     :
     14px
-    ) {}@each $element, $size in (
+    ) {}
+@each $element, $size in (
 h1
 :
 20px
@@ -826,7 +850,8 @@ h2
 h3
 :
 14px
-) {}@each $element, $size in (
+) {}
+@each $element, $size in (
 
 h1
 

@@ -81,22 +81,29 @@ Stylesheet[0,252]
 ```
 .a {
   color: red;
-}.a .b {
+}
+.a .b {
   color: blue;
-}.c {
+}
+.c {
   color: var(--webpack-light,#fff)var(--webpack-dark,#000);
-}@layer x {
+}
+@layer x {
   .d,.e {
     top: 0;
   }
-}.f {
+}
+.f {
   text-decoration: underline;
   text-decoration-style: dotted;
-}.g {
+}
+.g {
   inset: 1px 2px;
-}.h>.i {
+}
+.h>.i {
   top: 0;
-}:where(:root) {
+}
+:where(:root) {
   --webpack-light: initial;
   --webpack-dark: ;
 }

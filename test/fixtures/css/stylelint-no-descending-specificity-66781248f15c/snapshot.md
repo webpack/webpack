@@ -41,7 +41,8 @@ a {
   .foo.bar & {
     color: red;
   }
-}b {
+}
+b {
   .foo & {
     color: red;
   }

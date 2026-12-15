@@ -96,21 +96,24 @@ Stylesheet[0,270]
   .b::placeholder {
     color: blue;
   }
-}@media print {
+}
+@media print {
   .a::placeholder {
     color: blue;
   }
   .b::placeholder {
     color: blue;
   }
-}@media print {
+}
+@media print {
   .a::placeholder {
     color: red;
   }
   .b::placeholder {
     color: blue;
   }
-}@media print {
+}
+@media print {
   .a::placeholder {
     color: blue;
   }

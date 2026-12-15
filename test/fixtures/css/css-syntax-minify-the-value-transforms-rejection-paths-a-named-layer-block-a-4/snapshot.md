@@ -38,11 +38,13 @@ Stylesheet[0,68]
   a {
     color: red;
   }
-}@layer y {
+}
+@layer y {
   b {
     color: blue;
   }
-}@layer x {
+}
+@layer x {
   c {
     color: lime;
   }

@@ -36,7 +36,8 @@ Stylesheet[0,108]
   syntax: "<color>";
   inherits: false;
   initial-value: #f00;
-}a {
+}
+a {
   color: var(--bar);
 }
 ```

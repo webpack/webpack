@@ -30,7 +30,8 @@ Stylesheet[0,51]
 ```
 :root {
   --foo: 10px;
-}a {
+}
+a {
   --foo: min(50%, 10px);
 }
 ```

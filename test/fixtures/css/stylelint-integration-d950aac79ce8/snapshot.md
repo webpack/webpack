@@ -25,7 +25,8 @@ Stylesheet[0,53]
 ```
 a {
   animation-name: bar;
-}b {
+}
+b {
   animation-name: baz;
 }
 ```

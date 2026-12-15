@@ -37,7 +37,8 @@ Stylesheet[0,57]
 ```
 a b :is(.foo) {
   color: red;
-}a :is(.bar) {
+}
+a :is(.bar) {
   color: red;
 }
 ```

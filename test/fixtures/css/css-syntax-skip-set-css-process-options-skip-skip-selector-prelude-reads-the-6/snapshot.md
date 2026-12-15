@@ -31,7 +31,8 @@ warning[20,21]:unexpected-right-curly-bracket
 a {
   color: red;
   .b .c .d;
-}.e {
+}
+.e {
   width: 1px;
 }
 ```

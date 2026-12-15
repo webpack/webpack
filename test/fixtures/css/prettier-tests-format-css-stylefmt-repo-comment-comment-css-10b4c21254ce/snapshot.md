@@ -44,9 +44,11 @@ Stylesheet[18,255]
 ```
 .class {
   padding: 10px;
-}.foo {
+}
+.foo {
   color: red;
-}@media only screen {
+}
+@media only screen {
   .foo {
     display: none;
   }

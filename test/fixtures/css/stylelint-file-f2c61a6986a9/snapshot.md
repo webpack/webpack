@@ -620,10 +620,12 @@ Stylesheet[71,9600]
 ```
 *, ::before, ::after {
   box-sizing: border-box;
-}::before, ::after {
+}
+::before, ::after {
   text-decoration: inherit;
   vertical-align: inherit;
-}html {
+}
+html {
   cursor: default;
   line-height: 1.5;
   -moz-tab-size: 4;
@@ -632,106 +634,147 @@ Stylesheet[71,9600]
   -ms-text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
   word-break: break-word;
-}body {
+}
+body {
   margin: 0;
-}h1 {
+}
+h1 {
   font-size: 2em;
   margin: 0.67em 0;
-}dl dl, dl ol, dl ul, ol dl, ul dl {
+}
+dl dl, dl ol, dl ul, ol dl, ul dl {
   margin: 0;
-}ol ol, ol ul, ul ol, ul ul {
+}
+ol ol, ol ul, ul ol, ul ul {
   margin: 0;
-}hr {
+}
+hr {
   height: 0;
   overflow: visible;
-}main {
+}
+main {
   display: block;
-}nav ol, nav ul {
+}
+nav ol, nav ul {
   list-style: none;
   padding: 0;
-}pre {
+}
+pre {
   font-family: monospace, monospace;
   font-size: 1em;
-}a {
+}
+a {
   background-color: transparent;
-}abbr[title] {
+}
+abbr[title] {
   text-decoration: underline;
   text-decoration: underline dotted;
-}b, strong {
+}
+b, strong {
   font-weight: bolder;
-}code, kbd, samp {
+}
+code, kbd, samp {
   font-family: monospace, monospace;
   font-size: 1em;
-}small {
+}
+small {
   font-size: 80%;
-}audio, canvas, iframe, img, svg, video {
+}
+audio, canvas, iframe, img, svg, video {
   vertical-align: middle;
-}audio, video {
+}
+audio, video {
   display: inline-block;
-}audio:not([controls]) {
+}
+audio:not([controls]) {
   display: none;
   height: 0;
-}iframe {
+}
+iframe {
   border-style: none;
-}img {
+}
+img {
   border-style: none;
-}svg:not([fill]) {
+}
+svg:not([fill]) {
   fill: currentColor;
-}svg:not(:root) {
+}
+svg:not(:root) {
   overflow: hidden;
-}table {
+}
+table {
   border-collapse: collapse;
-}button, input, select {
+}
+button, input, select {
   margin: 0;
-}button {
+}
+button {
   overflow: visible;
   text-transform: none;
-}button, [type="button"], [type="reset"], [type="submit"] {
+}
+button, [type="button"], [type="reset"], [type="submit"] {
   -webkit-appearance: button;
-}fieldset {
+}
+fieldset {
   border: 1px solid #a0a0a0;
   padding: 0.35em 0.75em 0.625em;
-}input {
+}
+input {
   overflow: visible;
-}legend {
+}
+legend {
   color: inherit;
   display: table;
   max-width: 100%;
   white-space: normal;
-}progress {
+}
+progress {
   display: inline-block;
   vertical-align: baseline;
-}select {
+}
+select {
   text-transform: none;
-}textarea {
+}
+textarea {
   margin: 0;
   overflow: auto;
   resize: vertical;
-}[type="checkbox"], [type="radio"] {
+}
+[type="checkbox"], [type="radio"] {
   padding: 0;
-}[type="search"] {
+}
+[type="search"] {
   -webkit-appearance: textfield;
   outline-offset: -2px;
-}::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+}
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
   height: auto;
-}::-webkit-input-placeholder {
+}
+::-webkit-input-placeholder {
   color: inherit;
   opacity: 0.54;
-}::-webkit-search-decoration {
+}
+::-webkit-search-decoration {
   -webkit-appearance: none;
-}::-webkit-file-upload-button {
+}
+::-webkit-file-upload-button {
   -webkit-appearance: button;
   font: inherit;
-}::-moz-focus-inner {
+}
+::-moz-focus-inner {
   border-style: none;
   padding: 0;
-}:-moz-focusring {
+}
+:-moz-focusring {
   outline: 1px dotted ButtonText;
-}:-moz-ui-invalid {
+}
+:-moz-ui-invalid {
   box-shadow: none;
-}details {
+}
+details {
   display: block;
-}dialog {
+}
+dialog {
   background-color: white;
   border: solid;
   color: black;
@@ -747,28 +790,39 @@ Stylesheet[71,9600]
   width: -moz-fit-content;
   width: -webkit-fit-content;
   width: fit-content;
-}dialog:not([open]) {
+}
+dialog:not([open]) {
   display: none;
-}summary {
+}
+summary {
   display: list-item;
-}canvas {
+}
+canvas {
   display: inline-block;
-}template {
+}
+template {
   display: none;
-}a, area, button, input, label, select, summary, textarea, [tabindex] {
+}
+a, area, button, input, label, select, summary, textarea, [tabindex] {
   -ms-touch-action: manipulation;
   touch-action: manipulation;
-}[hidden] {
+}
+[hidden] {
   display: none;
-}[aria-busy="true"] {
+}
+[aria-busy="true"] {
   cursor: progress;
-}[aria-controls] {
+}
+[aria-controls] {
   cursor: pointer;
-}[aria-disabled="true"], [disabled] {
+}
+[aria-disabled="true"], [disabled] {
   cursor: not-allowed;
-}[aria-hidden="false"][hidden] {
+}
+[aria-hidden="false"][hidden] {
   display: initial;
-}[aria-hidden="false"][hidden]:not(:focus) {
+}
+[aria-hidden="false"][hidden]:not(:focus) {
   clip: rect(0, 0, 0, 0);
   position: absolute;
 }

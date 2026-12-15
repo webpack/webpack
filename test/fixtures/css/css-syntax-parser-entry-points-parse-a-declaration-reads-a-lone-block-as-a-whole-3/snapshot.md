@@ -24,7 +24,8 @@ Stylesheet[0,24]
 ```
 color: {
   a: b;
-} {
+}
+ {
   c: d;
 }
 ```
@@ -35,14 +36,14 @@ color: {
 color:{a:b}{c:d}
 ```
 
-## parses {"entry":"parseADeclaration"}: tree
-
-```
-undefined
-```
-
 ## prints {"mode":"copy"}: code
 
 ```
 color: { a: b } { c: d }
+```
+
+## parses {"entry":"parseADeclaration"}: tree
+
+```
+undefined
 ```

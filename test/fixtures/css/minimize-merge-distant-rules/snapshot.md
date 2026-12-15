@@ -566,54 +566,75 @@ Stylesheet[55,4377]
 .alpha {
   color: red;
   background: blue;
-}.spacer {
+}
+.spacer {
   margin: 0;
-}.gamma {
+}
+.gamma {
   color: red;
   background: blue;
-}.delta {
+}
+.delta {
   color: blue;
-}.between {
+}
+.between {
   color: green;
-}.epsilon {
+}
+.epsilon {
   color: blue;
-}.zeta {
+}
+.zeta {
   margin-top: 0;
-}.shorthand {
+}
+.shorthand {
   margin: 1px;
-}.eta {
+}
+.eta {
   margin-top: 0;
-}.theta {
+}
+.theta {
   padding: 0;
-}@media print {
+}
+@media print {
   .printed {
     width: 0;
   }
-}.iota {
+}
+.iota {
   padding: 0;
-}.mu {
+}
+.mu {
   border-width: 0;
-}@media print {
+}
+@media print {
   .bordered {
     border: 1px solid red;
   }
-}.nu {
+}
+.nu {
   border-width: 0;
-}.xi {
+}
+.xi {
   inset: 0;
-}@keyframes spin {
+}
+@keyframes spin {
   from {
     rotate: 0deg;
   }
-}.omicron {
+}
+.omicron {
   inset: 0;
-}.kappa {
+}
+.kappa {
   outline: 0;
-}.spacing {
+}
+.spacing {
   margin: 2px;
-}.lambda-is-a-long-name {
+}
+.lambda-is-a-long-name {
   outline: 0;
-}@layer wrapped {
+}
+@layer wrapped {
   .pi {
     padding: 3px 4px 5px 6px;
   }
@@ -647,105 +668,134 @@ Stylesheet[55,4377]
   .omega {
     outline: 1px dashed red;
   }
-}@media (min-width: 100px) {
+}
+@media (min-width: 100px) {
   .first-condition {
     color: red;
   }
-}.apart {
+}
+.apart {
   margin: 0;
-}@media (min-width: 100px) {
+}
+@media (min-width: 100px) {
   .second-condition {
     color: blue;
   }
-}.apart-again {
+}
+.apart-again {
   padding: 0;
-}@media (min-width: 100px) {
+}
+@media (min-width: 100px) {
   .third-condition {
     color: lime;
   }
-}@media (min-width: 200px) {
+}
+@media (min-width: 200px) {
   .shadowed-first {
     color: red;
   }
-}.shadows {
+}
+.shadows {
   color: green;
-}@media (min-width: 200px) {
+}
+@media (min-width: 200px) {
   .shadowed-second {
     color: blue;
   }
-}@media (min-width: 300px) {
+}
+@media (min-width: 300px) {
   .narrow-first {
     width: 0;
   }
-}@media (min-width: 400px) {
+}
+@media (min-width: 400px) {
   .tall-between {
     height: 0;
   }
-}@media (min-width: 300px) {
+}
+@media (min-width: 300px) {
   .narrow-second {
     width: 1px;
   }
-}@media (min-width: 500px) {
+}
+@media (min-width: 500px) {
   .wide-first {
     width: 0;
   }
-}@media (min-width: 600px) {
+}
+@media (min-width: 600px) {
   .wide-between {
     width: 1px;
   }
-}@media (min-width: 500px) {
+}
+@media (min-width: 500px) {
   .wide-second {
     width: 2px;
   }
-}@media (min-width: 700px) {
+}
+@media (min-width: 700px) {
   .framed-first {
     color: red;
   }
-}@keyframes sliding {
+}
+@keyframes sliding {
   from {
     rotate: 0deg;
   }
-}@media (min-width: 700px) {
+}
+@media (min-width: 700px) {
   .framed-second {
     color: blue;
   }
-}@layer named {
+}
+@layer named {
   .layered-first {
     color: red;
   }
-}.between-layers {
+}
+.between-layers {
   margin: 1px;
-}@layer named {
+}
+@layer named {
   .layered-second {
     color: blue;
   }
-}@layer {
+}
+@layer {
   .chi {
     color: red;
   }
-}.between-anonymous {
+}
+.between-anonymous {
   margin: 3px;
-}@layer {
+}
+@layer {
   .psi {
     color: blue;
   }
-}@layer {
+}
+@layer {
   .anonymous-first {
     color: red;
   }
-}.between-anonymous {
+}
+.between-anonymous {
   margin: 3px;
-}@layer {
+}
+@layer {
   .anonymous-second {
     color: blue;
   }
-}@keyframes fading {
+}
+@keyframes fading {
   from {
     opacity: 0;
   }
-}.between-frames {
+}
+.between-frames {
   margin: 2px;
-}@keyframes fading {
+}
+@keyframes fading {
   to {
     opacity: 1;
   }

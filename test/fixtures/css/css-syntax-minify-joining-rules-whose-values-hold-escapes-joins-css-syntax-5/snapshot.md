@@ -31,7 +31,8 @@ Stylesheet[0,54]
   color: red;
   background: url(a{b.png);
   top: 1px;
-}.a {
+}
+.a {
   top: 0;
 }
 ```

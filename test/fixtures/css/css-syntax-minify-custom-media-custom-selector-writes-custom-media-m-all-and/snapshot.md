@@ -35,7 +35,8 @@ Stylesheet[0,71]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m all and (hover);@media screen and (--m) {
+@custom-media --m all and (hover);
+@media screen and (--m) {
   a {
     color: red;
   }

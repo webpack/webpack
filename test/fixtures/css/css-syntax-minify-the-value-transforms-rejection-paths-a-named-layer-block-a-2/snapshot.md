@@ -23,7 +23,8 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer a {}@layer a {
+@layer a {}
+@layer a {
   i {
     t: 0;
   }

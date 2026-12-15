@@ -41,9 +41,11 @@ a {
   .x {
     color: red;
   }
-}.mid {
+}
+.mid {
   color: teal;
-}a {
+}
+a {
   height: 2px;
   .x {
     color: red;

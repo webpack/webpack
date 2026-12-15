@@ -28,7 +28,8 @@ Stylesheet[0,44]
 a {
   color: red;
   top: 0;
-}b {
+}
+b {
   left: 1px;
 }
 ```

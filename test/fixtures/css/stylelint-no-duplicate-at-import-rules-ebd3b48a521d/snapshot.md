@@ -19,7 +19,8 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import 'a.css';@import 'b.css';
+@import 'a.css';
+@import 'b.css';
 ```
 
 ## prints {"mode":"minify"}: code

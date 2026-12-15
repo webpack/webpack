@@ -69,15 +69,20 @@ Stylesheet[0,131]
 ```
 .a .b .c {
   color: red;
-}.b .c {
+}
+.b .c {
   color: red;
-}.c {
+}
+.c {
   color: red;
-}.d .b .c {
+}
+.d .b .c {
   color: red;
-}.b .c {
+}
+.b .c {
   color: red;
-}.c {
+}
+.c {
   color: red;
 }
 ```

@@ -36,7 +36,8 @@ a {
   --x: f("abc
   y);
   color: red;
-}b {
+}
+b {
   c: d;
 }
 ```

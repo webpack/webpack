@@ -35,7 +35,8 @@ Stylesheet[0,119]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --small-viewport ( max-width:30em   );@media (      --small-viewport    ) {
+@custom-media --small-viewport ( max-width:30em   );
+@media (      --small-viewport    ) {
   .rule {
     color: blue;
   }

@@ -20,7 +20,8 @@ Stylesheet[0,12]
 ```
 s {
   p: v;
-}@test;
+}
+@test;
 ```
 
 ## prints {"mode":"minify"}: code

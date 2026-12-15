@@ -44,7 +44,8 @@ Stylesheet[0,152]
       @contents;
     }
   }
-}body {
+}
+body {
   @apply --qux-baz {
     foo: normal;
   }

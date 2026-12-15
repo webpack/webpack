@@ -31,7 +31,8 @@ Stylesheet[0,75]
   to {
     opacity: 1;
   }
-}/*! banner */@keyframes s {
+}
+/*! banner */@keyframes s {
   to {
     opacity: 1;
   }

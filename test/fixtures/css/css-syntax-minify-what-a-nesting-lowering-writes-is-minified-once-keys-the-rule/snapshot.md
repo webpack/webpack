@@ -37,7 +37,8 @@ Stylesheet[0,53]
   .u {
     color: navy;
   }
-}.t {
+}
+.t {
   --c: 1;
   color: navy;
   .u {

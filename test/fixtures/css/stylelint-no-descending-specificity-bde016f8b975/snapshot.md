@@ -29,7 +29,8 @@ Stylesheet[0,51]
 ```
 .menu:hover {
   color: red;
-}.burger {
+}
+.burger {
   color: red;
 }
 ```

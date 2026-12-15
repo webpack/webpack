@@ -104,15 +104,20 @@ Stylesheet[0,347]
 ```
 div {
   border-radius: attr(br type(<length>+));
-}div {
+}
+div {
   background: attr(bg type(<color>+));
-}div {
+}
+div {
   background: attr(bg type(<color>#));
-}div {
+}
+div {
   margin: attr(data-margin type(<percentage> | <number> | auto));
-}div {
+}
+div {
   margin: attr(data-margin type(<percentage>+ | <number>+ | auto));
-}div {
+}
+div {
   aspect-ratio: attr(data-ar type(*));
 }
 ```

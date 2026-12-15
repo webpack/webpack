@@ -155,29 +155,39 @@ Stylesheet[0,1023]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --KeepName (MIN-WIDTH: 500PX);.foo {
+@custom-media --KeepName (MIN-WIDTH: 500PX);
+.foo {
   color: hsl(0.75TURN, 60%, 70%);
-}p:FIRST-CHILD {
+}
+p:FIRST-CHILD {
   color: lime;
   background-color: black;
   padding: 5px;
-}a::AFTER {
+}
+a::AFTER {
   content: "→";
-}a:AFTER {
+}
+a:AFTER {
   content: "→";
-}::-WEBKIT-PROGRESS-BAR {
+}
+::-WEBKIT-PROGRESS-BAR {
   background-color: orange;
-}TABLE {}:unresolved {
+}
+TABLE {}
+:unresolved {
   border: 1px dashed red;
   display: inline-block;
-}x-panel:unresolved {
+}
+x-panel:unresolved {
   color: red;
-}x-panel {
+}
+x-panel {
   color: green;
   display: block;
   padding: 5px;
   display: block;
-}:host {
+}
+:host {
   all: initial;
   display: block;
   contain: content;
@@ -187,9 +197,11 @@ Stylesheet[0,1023]
   margin: 0 auto;
   border-radius: 8px;
   transition: transform .2s ease-out;
-}:host([hidden]) {
+}
+:host([hidden]) {
   display: none;
-}:host(:hover) {
+}
+:host(:hover) {
   transform: scale(1.1);
 }
 ```

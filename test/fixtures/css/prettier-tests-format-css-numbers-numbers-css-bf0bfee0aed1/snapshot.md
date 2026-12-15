@@ -256,7 +256,9 @@ Stylesheet[0,1097]
     a: 10e100;
     height: attr(data-size em, .01);
   }
-}@media only screen and (-webkit-min-device-pixel-ratio : .5), only screen and (min-device-pixel-ratio : .5) {}@include single-transition(transform, .5s ease);
+}
+@media only screen and (-webkit-min-device-pixel-ratio : .5), only screen and (min-device-pixel-ratio : .5) {}
+@include single-transition(transform, .5s ease);
 ```
 
 ## prints {"mode":"minify"}: code

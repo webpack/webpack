@@ -27,7 +27,8 @@ Stylesheet[0,57]
 ```
 a:-webkit-autofill {
   color: blue;
-}a {
+}
+a {
   color: #ffffff;
   margin: 1px;
 }

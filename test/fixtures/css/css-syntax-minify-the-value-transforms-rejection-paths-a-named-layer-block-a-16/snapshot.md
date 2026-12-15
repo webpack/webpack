@@ -51,11 +51,13 @@ Stylesheet[0,110]
       top: 0;
     }
   }
-}@layer base.support {
+}
+@layer base.support {
   .b {
     top: 1px;
   }
-}@layer base {
+}
+@layer base {
   @layer support {
     .c {
       top: 2px;

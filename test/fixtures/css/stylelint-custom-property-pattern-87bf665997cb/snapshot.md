@@ -32,7 +32,8 @@ Stylesheet[0,82]
 ```
 :root {
   --foo-color: #f00;
-}a {
+}
+a {
   color: var(--boo-color), var(--boo-sub-color));
 }
 ```

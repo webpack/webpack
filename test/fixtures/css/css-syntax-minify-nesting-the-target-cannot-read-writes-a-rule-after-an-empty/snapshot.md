@@ -21,7 +21,8 @@ Stylesheet[0,44]
 ## prints {"mode":"beautify"}: code
 
 ```
-:-webkit-full-screen {}:fullscreen {
+:-webkit-full-screen {}
+:fullscreen {
   color: red;
 }
 ```

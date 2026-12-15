@@ -37,7 +37,8 @@ Stylesheet[0,46]
   i {
     t: 0;
   }
-}@supports (a:b) {
+}
+@supports (a:b) {
   j {
     t: 0;
   }

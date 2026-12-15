@@ -50,9 +50,11 @@ Stylesheet[0,67]
   d {
     e: f;
   }
-}a[b="c"] {
+}
+a[b="c"] {
   d: e;
-}@media ([="a"]) {
+}
+@media ([="a"]) {
   a[b="c"] {
     d: e;
   }

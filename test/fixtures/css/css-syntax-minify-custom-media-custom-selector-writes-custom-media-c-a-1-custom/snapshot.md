@@ -47,7 +47,9 @@ Stylesheet[0,93]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --c (a:1);@custom-media --o 1px;@media ((--c) or (x:1)) and (--o) {
+@custom-media --c (a:1);
+@custom-media --o 1px;
+@media ((--c) or (x:1)) and (--o) {
   a {
     color: red;
   }

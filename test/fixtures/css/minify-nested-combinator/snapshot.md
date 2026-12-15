@@ -139,35 +139,43 @@ Stylesheet[211,861]
   > .child {
     top: 0;
   }
-}.b {
+}
+.b {
   + .next {
     top: 1px;
   }
-}.c {
+}
+.c {
   ~ .later {
     top: 2px;
   }
-}.d {
+}
+.d {
   > .child {
     top: 3px;
   }
-}.e {
+}
+.e {
   || .col {
     top: 4px;
   }
-}.f {
+}
+.f {
   .inside {
     top: 5px;
   }
-}.g, .h {
+}
+.g, .h {
   > .child {
     top: 6px;
   }
-}.i {
+}
+.i {
   &> .child {
     top: 7px;
   }
-}.j {
+}
+.j {
   > .x, + .y, .z {
     left: 0;
   }

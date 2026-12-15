@@ -32,11 +32,13 @@ Stylesheet[0,56]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer a;@layer b {
+@layer a;
+@layer b {
   .x {
     color: red;
   }
-}@layer a {
+}
+@layer a {
   .y {
     color: blue;
   }

@@ -36,7 +36,8 @@ Stylesheet[0,38]
   .q {
     left: 0;
   }
-}@layer a;
+}
+@layer a;
 ```
 
 ## prints {"mode":"minify"}: code

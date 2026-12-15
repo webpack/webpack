@@ -33,7 +33,8 @@ Stylesheet[0,47]
 ```
 .p {
   color: blue;
-}.q {
+}
+.q {
   .r {
     color: blue;
   }

@@ -38,7 +38,8 @@ Stylesheet[0,84]
 ```
 .a {
   z-index: 1000;
-}.b {
+}
+.b {
   --level: 500;
   & .c {
     color: red;

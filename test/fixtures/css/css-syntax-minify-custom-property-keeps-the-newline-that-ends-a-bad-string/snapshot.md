@@ -33,7 +33,8 @@ a {
   --x: "abc
 ;
   color: red;
-}b {
+}
+b {
   c: d;
 }
 ```

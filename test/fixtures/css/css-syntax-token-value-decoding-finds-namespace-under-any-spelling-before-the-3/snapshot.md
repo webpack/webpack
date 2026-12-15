@@ -19,7 +19,8 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-@\6e amespace x;@media x {}
+@\6e amespace x;
+@media x {}
 ```
 
 ## prints {"mode":"minify"}: code

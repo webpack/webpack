@@ -82,21 +82,29 @@ Stylesheet[140,548]
 ```
 .a {
   stroke-width: calc(2);
-}.b {
+}
+.b {
   stroke-dasharray: calc(1000);
-}.c {
+}
+.c {
   stroke-dashoffset: calc(1.5);
-}.d {
+}
+.d {
   -webkit-perspective: calc(1000);
-}.e {
+}
+.e {
   stroke-width: calc(2px);
-}.f {
+}
+.f {
   stroke-width: calc(1px + 1px);
-}.g {
+}
+.g {
   opacity: calc(0.5);
-}.h {
+}
+.h {
   z-index: calc(2);
-}.i {
+}
+.i {
   width: calc(10px);
 }
 ```

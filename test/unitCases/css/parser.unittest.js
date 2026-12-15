@@ -506,7 +506,9 @@ describe("CssSyntax — SourceProcessor", () => {
 					{ [NodeType.Hash]: (path) => path.replaceWith("blue") },
 					"beautify"
 				)
-			).toBe("a {\n  color: blue;\n  margin-top: 1px;\n}b {\n  color: red;\n}");
+			).toBe(
+				"a {\n  color: blue;\n  margin-top: 1px;\n}\nb {\n  color: red;\n}"
+			);
 		});
 
 		it("removes a node, in an enter visitor too", () => {

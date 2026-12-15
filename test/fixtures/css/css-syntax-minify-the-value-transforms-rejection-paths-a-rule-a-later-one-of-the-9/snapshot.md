@@ -30,9 +30,11 @@ Stylesheet[0,63]
 ```
 a {
   border-color: red;
-}b {
+}
+b {
   x: 1;
-}a {
+}
+a {
   border-color: var(--x);
   border: revert;
 }

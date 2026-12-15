@@ -33,11 +33,14 @@ warning[17,18]:unexpected-right-curly-bracket warning[29,30]:unexpected-right-cu
 ```
 a {
   b: c;
-}a {
+}
+a {
   !x/* c */;
-}a {
+}
+a {
   !x/* c */;
-}a {
+}
+a {
   b: c;
 }
 ```

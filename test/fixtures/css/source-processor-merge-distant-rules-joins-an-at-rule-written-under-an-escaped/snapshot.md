@@ -44,9 +44,11 @@ Stylesheet[0,93]
   .a {
     color: red;
   }
-}.b {
+}
+.b {
   margin: 0;
-}@\6d edia (min-width:1px) {
+}
+@\6d edia (min-width:1px) {
   .c {
     color: blue;
   }

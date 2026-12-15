@@ -19,7 +19,8 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-:autofill {}@namespace;
+:autofill {}
+@namespace;
 ```
 
 ## prints {"mode":"minify"}: code

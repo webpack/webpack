@@ -32,7 +32,8 @@ Stylesheet[0,78]
 ```
 .a {
   color: light-dark(#fff,#000);
-}.b {
+}
+.b {
   color-scheme: light dark;
   --webpack-light: red;
 }

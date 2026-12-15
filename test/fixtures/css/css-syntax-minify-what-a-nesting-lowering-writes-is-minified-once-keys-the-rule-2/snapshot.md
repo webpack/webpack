@@ -31,7 +31,8 @@ Stylesheet[0,37]
 .t {
   --c: 1;
   color: navy;
-}.t .u {
+}
+.t .u {
   color: navy;
 }
 ```

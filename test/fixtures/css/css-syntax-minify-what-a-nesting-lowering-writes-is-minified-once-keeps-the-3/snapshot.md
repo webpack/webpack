@@ -41,9 +41,12 @@ a {
   .b {
     x: y;
   }
-}@namespace url(x);a {
+}
+@namespace url(x);
+a {
   d: e;
-}a .b {
+}
+a .b {
   x: y;
 }
 ```

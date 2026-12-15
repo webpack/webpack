@@ -44,7 +44,8 @@ Stylesheet[0,59]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo a, b > .bar, #baz {}#baz, .foo a,b>.bar {}
+.foo a, b > .bar, #baz {}
+#baz, .foo a,b>.bar {}
 ```
 
 ## prints {"mode":"copy"}: code

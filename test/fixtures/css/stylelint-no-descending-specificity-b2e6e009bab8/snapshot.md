@@ -42,13 +42,17 @@ Stylesheet[0,94]
 ```
 b a {
   color: red;
-}h1 {
+}
+h1 {
   color: red;
-}h2 {
+}
+h2 {
   color: red;
-}h3 {
+}
+h3 {
   color: red;
-}a {
+}
+a {
   color: red;
 }
 ```

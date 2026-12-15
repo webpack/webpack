@@ -33,7 +33,8 @@ Stylesheet[0,38]
   .x {
     c: 1;
   }
-}@media all {
+}
+@media all {
   .x {
     c: 1;
   }

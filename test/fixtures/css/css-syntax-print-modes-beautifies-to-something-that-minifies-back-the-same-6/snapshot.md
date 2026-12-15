@@ -30,7 +30,8 @@ Stylesheet[0,47]
 ```
 .a {
   --x: 1px /*!k*/ 2px;
-}.b {
+}
+.b {
   content: 'y';
 }
 ```

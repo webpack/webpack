@@ -37,13 +37,16 @@ Stylesheet[0,69]
 ```
 .a {
   color: red;
-}.b {
+}
+.b {
   color: blue;
-}@keyframes k {
+}
+@keyframes k {
   from {
     opacity: 0;
   }
-}.c {
+}
+.c {
   color: red;
 }
 ```

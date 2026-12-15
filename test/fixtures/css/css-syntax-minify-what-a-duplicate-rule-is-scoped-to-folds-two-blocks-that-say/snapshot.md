@@ -47,7 +47,8 @@ Stylesheet[0,88]
       color: red;
     }
   }
-}@media print {
+}
+@media print {
   @supports (a:b) {
     .a {
       color: red;

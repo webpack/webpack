@@ -31,7 +31,8 @@ Stylesheet[0,49]
   0% {
     top: 0;
   }
-}@keyframes k {
+}
+@keyframes k {
   50% {
     top: 1px;
   }

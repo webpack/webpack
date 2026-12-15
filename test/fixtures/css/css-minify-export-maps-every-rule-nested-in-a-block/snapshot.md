@@ -97,12 +97,6 @@ Stylesheet[0,368]
       value: Ident[361,364] value="red"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-@layer base{a{color:green}}@media screen{b{color:red}@supports(display:grid){i{color:blue}}}@container x (width>=1px){u{color:green}}@scope(.a){s{color:green}}@starting-style{q{opacity:0}}p{color:red;&:hover{color:green}@media print{color:blue}}body{background:red}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -110,7 +104,8 @@ Stylesheet[0,368]
   a {
     color: green;
   }
-}@media screen {
+}
+@media screen {
   b {
     color: red;
   }
@@ -119,19 +114,23 @@ Stylesheet[0,368]
       color: blue;
     }
   }
-}@container x (min-width: 1px) {
+}
+@container x (min-width: 1px) {
   u {
     color: green;
   }
-}@scope (.a) {
+}
+@scope (.a) {
   s {
     color: green;
   }
-}@starting-style {
+}
+@starting-style {
   q {
     opacity: 0;
   }
-}p {
+}
+p {
   color: red;
   &:hover {
     color: green;
@@ -139,9 +138,16 @@ Stylesheet[0,368]
   @media print {
     color: blue;
   }
-}body {
+}
+body {
   background: red;
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@layer base{a{color:green}}@media screen{b{color:red}@supports(display:grid){i{color:blue}}}@container x (width>=1px){u{color:green}}@scope(.a){s{color:green}}@starting-style{q{opacity:0}}p{color:red;&:hover{color:green}@media print{color:blue}}body{background:red}
 ```
 
 ## prints {"mode":"copy"}: code

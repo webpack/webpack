@@ -32,7 +32,8 @@ Stylesheet[0,68]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m screen;@media ((--nope) and (hover)) {
+@custom-media --m screen;
+@media ((--nope) and (hover)) {
   a {
     color: red;
   }

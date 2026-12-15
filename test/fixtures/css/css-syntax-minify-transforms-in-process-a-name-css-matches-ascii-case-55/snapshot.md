@@ -27,7 +27,8 @@ Stylesheet[0,62]
   @STYLESET {
     Nice-Name: 1;
   }
-}a {
+}
+a {
   COLOR: RED;
 }
 ```

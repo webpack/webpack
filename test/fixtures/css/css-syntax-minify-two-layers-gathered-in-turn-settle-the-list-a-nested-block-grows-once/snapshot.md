@@ -26,14 +26,15 @@ Stylesheet[0,943]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1655, sha256 741ac46c7d67a93c
+length 1674, sha256 22a07c3547acba2e
 @layer a {
   @media print {
     .a10 {
       color: red;
     }
   }
-}@layer b {
+}
+@layer b {
   @media print {
     @supports (display:grid) {
       .b10 {
@@ -41,19 +42,22 @@ length 1655, sha256 741ac46c7d67a93c
       }
     }
   }
-}@layer a {
-  @media p
+}
+@layer a {
+  @media
 …
- red;
+ed;
     }
   }
-}@layer a {
+}
+@layer a {
   @media print {
     .c1,.c2 {
       color: blue;
     }
   }
-}@layer b {
+}
+@layer b {
   @media screen {
     @supports (display:grid) {
       .d1 {

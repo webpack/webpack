@@ -26,7 +26,8 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-selector :--h h1,h2;:--h {
+@custom-selector :--h h1,h2;
+:--h {
   color: red;
 }
 ```

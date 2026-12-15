@@ -27,7 +27,8 @@ Stylesheet[0,28]
 ```
 [href="a:b"] {
   top: 0;
-}.b {
+}
+.b {
   top: 0;
 }
 ```

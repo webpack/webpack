@@ -19838,7 +19838,8 @@ Stylesheet[0,74140]
 ```
 .a {
   top: 0;
-}.b {
+}
+.b {
   margin: 0;
 }@media screen {
   .a {
@@ -27044,7 +27045,8 @@ Stylesheet[0,74140]
     color: red;
     margin: 1800px;
   }
-}.a {
+}
+.a {
   color: red;
 }
 ```

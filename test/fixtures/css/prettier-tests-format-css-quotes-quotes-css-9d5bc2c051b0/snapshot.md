@@ -206,7 +206,9 @@ Stylesheet[0,2219]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "UTF-8";@charset 'UTF-8';@supports (content: one "two" three 'four') {
+@charset "UTF-8";
+@charset 'UTF-8';
+@supports (content: one "two" three 'four') {
   a[href="foo" y], abbr[title^='It\'s a trap!'], img[src=""] {
     content: "abc";
     content: 'abc';
@@ -239,7 +241,21 @@ Stylesheet[0,2219]
     content: "\Abc4 foo \n" "\end";
     content: '\Abc4 foo \n' '\end';
   }
-}@import "file.css";@import 'file.css';@import url("foo.css");@import url('foo.css');@import "foo.css" screen and (orientation: landscape);@import 'foo.css' screen and (orientation: landscape);@foo "one";@foo 'one';@foo "one" two 'three';@foo ("one");@foo ('one');@foo ("one" two 'three');one "two" three {}one 'two' three {}
+}
+@import "file.css";
+@import 'file.css';
+@import url("foo.css");
+@import url('foo.css');
+@import "foo.css" screen and (orientation: landscape);
+@import 'foo.css' screen and (orientation: landscape);
+@foo "one";
+@foo 'one';
+@foo "one" two 'three';
+@foo ("one");
+@foo ('one');
+@foo ("one" two 'three');
+one "two" three {}
+one 'two' three {}
 ```
 
 ## prints {"mode":"minify"}: code

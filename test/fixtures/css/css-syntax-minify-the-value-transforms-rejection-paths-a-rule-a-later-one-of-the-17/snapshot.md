@@ -38,13 +38,17 @@ Stylesheet[0,55]
 a {
   color: red;
   top: 2px;
-}b {
+}
+b {
   x: 1;
-}a {
+}
+a {
   color: blue;
-}c {
+}
+c {
   y: 1;
-}a {
+}
+a {
   top: 1px;
 }
 ```

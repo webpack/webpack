@@ -29,7 +29,10 @@ Stylesheet[0,115]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import "./settings";@import "./components";@import "./themes";.class {
+@import "./settings";
+@import "./components";
+@import "./themes";
+.class {
   float: left;
 }
 ```

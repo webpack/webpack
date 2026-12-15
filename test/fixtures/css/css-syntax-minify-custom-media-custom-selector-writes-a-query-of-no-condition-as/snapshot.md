@@ -26,7 +26,8 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m 1px;@media (--m) {
+@custom-media --m 1px;
+@media (--m) {
   a {
     color: red;
   }

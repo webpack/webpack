@@ -23,7 +23,8 @@ Stylesheet[0,23]
 ```
 a {
   color: red;
-}a {
+}
+a {
   margin: 0;
 }
 ```

@@ -57,17 +57,23 @@ Stylesheet[0,140]
 ```
 .a {
   top: 0;
-}.b {
+}
+.b {
   c\6flor: blue;
-}.a {
+}
+.a {
   color: red;
-}.d {
+}
+.d {
   color: red !important;
-}.e {
+}
+.e {
   top: 0;
-}.d {
+}
+.d {
   left: 0;
-}.d {
+}
+.d {
   color: red !important;
 }
 ```

@@ -27,7 +27,8 @@ Stylesheet[0,63]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import "a.css" supports(display: flex);@import "a.css" layer;
+@import "a.css" supports(display: flex);
+@import "a.css" layer;
 ```
 
 ## prints {"mode":"minify"}: code

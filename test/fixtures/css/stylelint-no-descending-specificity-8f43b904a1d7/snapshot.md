@@ -29,7 +29,8 @@ Stylesheet[0,39]
 ```
 a + a {
   color: red;
-}a {
+}
+a {
   color: red;
 }
 ```

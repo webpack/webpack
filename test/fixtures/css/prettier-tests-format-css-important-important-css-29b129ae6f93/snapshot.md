@@ -35,7 +35,8 @@ Stylesheet[0,232]
 ```
 div {
   max-height: none !important;
-}a {
+}
+a {
   --x11:  !important;
   --x12:  !important;
   --x13:  !important;

@@ -50,7 +50,8 @@ a {
       color: red;
     }
   }
-}b {
+}
+b {
   i {
     color: red;
     &:hover {

@@ -1983,7 +1983,7 @@ describe("JavaScript SourceProcessor printing", () => {
 					),
 					{}
 				)
-		).toThrow("process() is already running");
+		).toThrow("javascript syntax: a run is in progress");
 	});
 
 	it("should print one source after another, and a source anew after a parse error", () => {

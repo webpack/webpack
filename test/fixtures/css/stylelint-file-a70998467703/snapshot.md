@@ -528,43 +528,53 @@ Stylesheet[40,3770]
 html {
   margin: 0;
   padding: 0;
-}body {
+}
+body {
   font: 75% georgia, sans-serif;
   line-height: 1.88889;
   color: #555753;
   background: #fff url(http://csszengarden.com/001/blossoms.jpg) no-repeat bottom right;
   margin: 0;
   padding: 0;
-}p {
+}
+p {
   margin-top: 0;
   text-align: justify;
-}h3 {
+}
+h3 {
   font: italic normal 1.4em georgia, sans-serif;
   letter-spacing: 1px;
   margin-bottom: 0;
   color: #7D775C;
-}a:link {
+}
+a:link {
   font-weight: bold;
   text-decoration: none;
   color: #B7A5DF;
-}a:visited {
+}
+a:visited {
   font-weight: bold;
   text-decoration: none;
   color: #D4CDDC;
-}a:hover, a:focus, a:active {
+}
+a:hover, a:focus, a:active {
   text-decoration: underline;
   color: #9685BA;
-}abbr {
+}
+abbr {
   border-bottom: none;
-}.page-wrapper {
+}
+.page-wrapper {
   background: url(http://csszengarden.com/001/zen-bg.jpg) no-repeat top left;
   padding: 0 175px 0 110px;
   margin: 0;
   position: relative;
-}.intro {
+}
+.intro {
   min-width: 470px;
   width: 100%;
-}header h1 {
+}
+header h1 {
   background: transparent url(http://csszengarden.com/001/h1.gif) no-repeat top left;
   margin-top: 10px;
   display: block;
@@ -574,7 +584,8 @@ html {
   text-indent: 100%;
   white-space: nowrap;
   overflow: hidden;
-}header h2 {
+}
+header h2 {
   background: transparent url(http://csszengarden.com/001/h2.gif) no-repeat top left;
   margin-top: 58px;
   margin-bottom: 40px;
@@ -584,39 +595,49 @@ html {
   text-indent: 100%;
   white-space: nowrap;
   overflow: hidden;
-}header {
+}
+header {
   padding-top: 20px;
   height: 87px;
-}.summary {
+}
+.summary {
   clear: both;
   margin: 20px 20px 20px 10px;
   width: 160px;
   float: left;
-}.summary p {
+}
+.summary p {
   font: italic 1.1em/2.2 georgia;
   text-align: center;
-}.preamble {
+}
+.preamble {
   clear: right;
   padding: 0px 10px 0;
-}.supporting {
+}
+.supporting {
   padding-left: 10px;
   margin-bottom: 40px;
-}footer {
+}
+footer {
   text-align: center;
-}footer a:link, footer a:visited {
+}
+footer a:link, footer a:visited {
   margin-right: 20px;
-}.sidebar {
+}
+.sidebar {
   margin-left: 600px;
   position: absolute;
   top: 0;
   right: 0;
-}.sidebar .wrapper {
+}
+.sidebar .wrapper {
   font: 10px verdana, sans-serif;
   background: transparent url(http://csszengarden.com/001/paper-bg.jpg) top left repeat-y;
   padding: 10px;
   margin-top: 150px;
   width: 130px;
-}.sidebar h3.select {
+}
+.sidebar h3.select {
   background: transparent url(http://csszengarden.com/001/h3.gif) no-repeat top left;
   margin: 10px 0 5px;
   width: 97px;
@@ -624,7 +645,8 @@ html {
   text-indent: 100%;
   white-space: nowrap;
   overflow: hidden;
-}.sidebar h3.archives {
+}
+.sidebar h3.archives {
   background: transparent url(http://csszengarden.com/001/h5.gif) no-repeat top left;
   margin: 25px 0 5px;
   width: 57px;
@@ -632,7 +654,8 @@ html {
   text-indent: 100%;
   white-space: nowrap;
   overflow: hidden;
-}.sidebar h3.resources {
+}
+.sidebar h3.resources {
   background: transparent url(http://csszengarden.com/001/h6.gif) no-repeat top left;
   margin: 25px 0 5px;
   width: 63px;
@@ -640,21 +663,26 @@ html {
   text-indent: 100%;
   white-space: nowrap;
   overflow: hidden;
-}.sidebar ul {
+}
+.sidebar ul {
   margin: 0;
   padding: 0;
-}.sidebar li {
+}
+.sidebar li {
   line-height: 1.3em;
   background: transparent url(http://csszengarden.com/001/cr1.gif) no-repeat top center;
   display: block;
   padding-top: 5px;
   margin-bottom: 5px;
   list-style-type: none;
-}.sidebar li a:link {
+}
+.sidebar li a:link {
   color: #988F5E;
-}.sidebar li a:visited {
+}
+.sidebar li a:visited {
   color: #B3AE94;
-}.extra1 {
+}
+.extra1 {
   background: transparent url(http://csszengarden.com/001/cr2.gif) top left no-repeat;
   position: absolute;
   top: 40px;

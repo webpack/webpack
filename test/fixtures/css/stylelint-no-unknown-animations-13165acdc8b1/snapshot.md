@@ -30,7 +30,8 @@ Stylesheet[0,63]
 ```
 a {
   animation: BAZ 100MS EASE-IN BACKWARDS;
-}@keyframes BAR {}
+}
+@keyframes BAR {}
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,7 +24,8 @@ Stylesheet[0,43]
 ```
 @media screen {
   @content;
-}@charset "UTF-8";
+}
+@charset "UTF-8";
 ```
 
 ## prints {"mode":"minify"}: code

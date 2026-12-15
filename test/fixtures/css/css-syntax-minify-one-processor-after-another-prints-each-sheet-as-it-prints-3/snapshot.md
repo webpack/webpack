@@ -35,9 +35,11 @@ Stylesheet[0,38]
   a {
     b: c;
   }
-}t {
+}
+t {
   u: v;
-}@layer x {
+}
+@layer x {
   e {
     b: c;
   }

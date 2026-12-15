@@ -30,7 +30,8 @@ Stylesheet[0,63]
 ```
 a:hover {
   color: red;
-}a::-webkit-slider-thumb {
+}
+a::-webkit-slider-thumb {
   color: red;
 }
 ```

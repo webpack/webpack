@@ -22,7 +22,8 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-[:--test=foo] {} {
+[:--test=foo] {}
+ {
   color: red;
 }
 ```

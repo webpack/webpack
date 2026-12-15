@@ -37,9 +37,11 @@ Stylesheet[0,125]
 ```
 a {
   --foo: 10px;
-}a {
+}
+a {
   --foo: 10px 10vh;
-}@property --foo {
+}
+@property --foo {
   syntax: "<length>+";
   inherits: false;
   initial-value: 10px;

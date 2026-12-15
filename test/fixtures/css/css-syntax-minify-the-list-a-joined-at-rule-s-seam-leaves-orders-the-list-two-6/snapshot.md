@@ -39,7 +39,8 @@ Stylesheet[0,72]
   .b {
     color: red;
   }
-}@supports (color:red) {
+}
+@supports (color:red) {
   .a {
     color: red;
   }

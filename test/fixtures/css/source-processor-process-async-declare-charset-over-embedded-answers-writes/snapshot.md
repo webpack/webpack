@@ -27,7 +27,8 @@ Stylesheet[0,108]
 ```
 .a {
   background: url("data:image/svg+xml,<svg></svg>");
-}.b {
+}
+.b {
   background: url("data:image/svg+xml,<svg><g/></svg>");
 }
 ```

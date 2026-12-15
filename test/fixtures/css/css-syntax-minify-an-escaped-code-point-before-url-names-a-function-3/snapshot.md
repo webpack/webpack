@@ -31,7 +31,8 @@ Stylesheet[0,74]
 ```
 .tip {
   margin: a\22 url(x ")" ";color:red}body{display:none;x:");
-}.tip {
+}
+.tip {
   top: 0;
 }
 ```

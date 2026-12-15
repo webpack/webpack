@@ -289,91 +289,119 @@ warning[1819,1820]:missing-qualified-rule-block
 ```
 /*! two copies with a rule between them: the first goes */.t01 {
   color: red;
-}.between1 {
+}
+.between1 {
   color: teal;
-}.t01 {
+}
+.t01 {
   color: red;
-}/*! and with a whole block between them */.t02 {
+}
+/*! and with a whole block between them */.t02 {
   color: red;
-}@media screen {
+}
+@media screen {
   .between2 {
     color: teal;
   }
-}.t02 {
+}
+.t02 {
   color: red;
-}/*! copies in two blocks sharing a condition */@media print {
+}
+/*! copies in two blocks sharing a condition */@media print {
   .t03 {
     color: red;
   }
-}.between3 {
+}
+.between3 {
   color: teal;
-}@media print {
+}
+@media print {
   .t03 {
     color: red;
   }
-}/*! the same selector under a different condition is a different rule */@media screen {
+}
+/*! the same selector under a different condition is a different rule */@media screen {
   .t04 {
     color: red;
   }
-}@media print {
+}
+@media print {
   .t04 {
     color: red;
   }
-}/*! the same selector with a different block is not a copy */.t05 {
+}
+/*! the same selector with a different block is not a copy */.t05 {
   color: red;
-}.between5 {
+}
+.between5 {
   color: teal;
-}.t05 {
+}
+.t05 {
   color: blue;
-}/*! three copies leave the last, and the two they parted meet */.t06 {
+}
+/*! three copies leave the last, and the two they parted meet */.t06 {
   color: red;
-}.m1 {
+}
+.m1 {
   color: teal;
-}.t06 {
+}
+.t06 {
   color: red;
-}.m2 {
+}
+.m2 {
   color: teal;
-}.t06 {
+}
+.t06 {
   color: red;
-}/*! a block a cut empties goes, as an empty one written here would */@media (monochrome) {
+}
+/*! a block a cut empties goes, as an empty one written here would */@media (monochrome) {
   .t07 {
     color: red;
   }
-}.between7 {
+}
+.between7 {
   color: teal;
-}@media (monochrome) {
+}
+@media (monochrome) {
   .t07 {
     color: red;
   }
-}/*! a keyframe repeated at one offset is left to the printer */@keyframes t08 {
+}
+/*! a keyframe repeated at one offset is left to the printer */@keyframes t08 {
   0% {
     opacity: 0;
   }
   100% {
     opacity: 1;
   }
-}/*! a rule nested in another is read under it, so a copy elsewhere under the
+}
+/*! a rule nested in another is read under it, so a copy elsewhere under the
    same rule makes it dead even where the two blocks differ otherwise */.t09 {
   width: 1px;
   .inner {
     color: red;
   }
-}.between9 {
+}
+.between9 {
   color: teal;
-}.t09 {
+}
+.t09 {
   height: 2px;
   .inner {
     color: red;
   }
-}/*! and the same selector under another rule is another rule */.t10a {
+}
+/*! and the same selector under another rule is another rule */.t10a {
   .inner {
     color: red;
   }
-}.t10b {
+}
+.t10b {
   .inner {
     color: red;
   }
-}/*! a raw passthrough the parser kept verbatim stands among the rules it
+}
+/*! a raw passthrough the parser kept verbatim stands among the rules it
    separates, and is counted among them */@media (min-width: 1px) {
   *zoom: 1;
   .t11 {
@@ -381,9 +409,11 @@ warning[1819,1820]:missing-qualified-rule-block
       color: red;
     }
   }
-}.between11 {
+}
+.between11 {
   color: teal;
-}@media (min-width: 1px) {
+}
+@media (min-width: 1px) {
   .t11 {
     .inner {
       color: red;

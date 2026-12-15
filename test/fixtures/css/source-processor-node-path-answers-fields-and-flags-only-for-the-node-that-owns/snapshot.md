@@ -35,7 +35,8 @@ Stylesheet[0,36]
 ```
 a {
   x: y !important;
-}b c d e f g h {
+}
+b c d e f g h {
   z: 1;
 }
 ```

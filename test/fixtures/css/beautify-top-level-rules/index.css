@@ -1,0 +1,3 @@
+a { color: red }
+b { color: blue }
+@media screen { c { color: green } }

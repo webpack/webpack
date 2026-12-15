@@ -33,11 +33,14 @@ warning[13,14]:unexpected-right-curly-bracket warning[40,41]:unexpected-right-cu
 ```
 a {
   width&:.5px;
-}a {
+}
+a {
   width: .5px;
-}a {
+}
+a {
   width&:.5px;
-}a {
+}
+a {
   width: .5px;
 }
 ```

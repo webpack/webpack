@@ -27,7 +27,8 @@ Stylesheet[0,52]
 ```
 .a {
   margin: url(a\"b) ";color:red}.b{x:1;y:";
-}.a {
+}
+.a {
   top: 0;
 }
 ```

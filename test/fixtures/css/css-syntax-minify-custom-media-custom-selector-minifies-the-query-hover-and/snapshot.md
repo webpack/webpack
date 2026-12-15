@@ -33,7 +33,8 @@ Stylesheet[0,74]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m (hover) and (pointer:fine);@media (--m) {
+@custom-media --m (hover) and (pointer:fine);
+@media (--m) {
   a {
     color: red;
   }

@@ -30,9 +30,11 @@ Stylesheet[0,41]
 ```
 .b {
   color: red;
-}.b {
+}
+.b {
   content: "\"'";
-}.b {
+}
+.b {
   top: 0;
 }
 ```

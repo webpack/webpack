@@ -37,7 +37,8 @@ Stylesheet[0,71]
   a {
     color: red;
   }
-}@container style(--a:1px) {
+}
+@container style(--a:1px) {
   a {
     color: red;
   }
@@ -57,7 +58,8 @@ Stylesheet[0,71]
   a {
     color: red;
   }
-}@container style(--a:2px) {
+}
+@container style(--a:2px) {
   a {
     color: red;
   }

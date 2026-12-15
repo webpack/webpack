@@ -46,7 +46,8 @@ Stylesheet[0,69]
   a {
     color: red;
   }
-}@custom-media --m (a:f(b;c)) and (d:[e;f]);
+}
+@custom-media --m (a:f(b;c)) and (d:[e;f]);
 ```
 
 ## prints {"mode":"minify"}: code

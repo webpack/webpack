@@ -28,7 +28,8 @@ Stylesheet[0,46]
 ```
 .a {
   z-index: 1000;
-}.b {
+}
+.b {
   z-index: var(--z);
 }
 ```

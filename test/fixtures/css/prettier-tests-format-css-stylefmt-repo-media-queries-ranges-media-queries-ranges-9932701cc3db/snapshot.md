@@ -77,7 +77,9 @@ Stylesheet[0,225]
   .rule {
     color: red;
   }
-}@custom-media --only-medium-screen (    width    >=500px     ) and (width<=    1200px    );@media (       --only-medium-screen ) {
+}
+@custom-media --only-medium-screen (    width    >=500px     ) and (width<=    1200px    );
+@media (       --only-medium-screen ) {
   .rule {
     color: blue;
   }

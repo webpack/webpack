@@ -33,9 +33,11 @@ Stylesheet[0,91]
 ```
 ::-webkit-input-placeholder {
   color: red;
-}::-moz-placeholder {
+}
+::-moz-placeholder {
   color: red;
-}::placeholder {
+}
+::placeholder {
   color: red;
 }
 ```

@@ -61,7 +61,8 @@ Stylesheet[0,87]
   .r {
     c: 3;
   }
-}@layer a.b.c {
+}
+@layer a.b.c {
   .q {
     c: 2;
   }

@@ -28,7 +28,8 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-selector :--a :--a .x;:--a {
+@custom-selector :--a :--a .x;
+:--a {
   color: red;
 }
 ```

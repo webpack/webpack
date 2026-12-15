@@ -26,7 +26,8 @@ Stylesheet[0,32]
 ```
 a {
   top: 0;
-}b:nth-child( odd) {
+}
+b:nth-child( odd) {
   top: 0;
 }
 ```

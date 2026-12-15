@@ -65,6 +65,18 @@ Stylesheet[0,322]
 ## prints {"mode":"beautify"}: code
 
 ```
+@debug 10em + 12em;
+@debug 10em+12em;
+@debug 10em + 12em;
+@debug 10em + 12em;
+@debug 10em + 12em;
+@debug 10em + 12em;
+@debug $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var + $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var;
+```
+
+## prints {"mode":"minify"}: code
+
+```
 @debug 10em + 12em;@debug 10em+12em;@debug 10em + 12em;@debug 10em + 12em;@debug 10em + 12em;@debug 10em + 12em;@debug $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var + $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var;
 ```
 

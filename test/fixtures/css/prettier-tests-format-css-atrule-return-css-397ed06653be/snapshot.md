@@ -444,27 +444,34 @@ Stylesheet[0,1639]
 ```
 @function grid-width($n) {
   @return $n * $grid-width + ($n - 1) * $gutter-width / 10;
-}@function grid-width($n) {
+}
+@function grid-width($n) {
   @return $n * $grid-width + ($n - 1) * $gutter-width / 10;
-}@function grid-width($n) {
+}
+@function grid-width($n) {
   @return $n*$grid-width+($n-1)*$gutter-width/10;
-}@function grid-width($n) {
+}
+@function grid-width($n) {
   @return $n * $grid-width + ( $n - 1 ) * $gutter-width / 10;
-}@function grid-width($n) {
+}
+@function grid-width($n) {
   @return $n * $grid-width + (  $n  -  1  ) * $gutter-width / 10;
-}@function grid-width($n) {
+}
+@function grid-width($n) {
   @return $n * $grid-width + (
             $n
             -
             1
         ) * $gutter-width / 10;
-}@function grid-width($n) {
+}
+@function grid-width($n) {
   @return $n * $grid-width + (
             $n
             -
             1
         ) * $gutter-width / 10;
-}@function grid-width(
+}
+@function grid-width(
 $n
 ) {
   @return $n * $grid-width + (
@@ -472,7 +479,8 @@ $n
 -
 1
 ) * $gutter-width / 10;
-}@function grid-width(
+}
+@function grid-width(
 
 $n
 
@@ -486,15 +494,20 @@ $n
 1
 
 ) * $gutter-width / 10;
-}@function grid-width($n) {
+}
+@function grid-width($n) {
   @return $very-very-very-very-very-very-vey-long-var * $very-very-very-very-very-very-vey-long-var + ($very-very-very-very-very-very-vey-long-var - 1) * $very-very-very-very-very-very-vey-long-var;
-}@function extend($obj, $ext-obj) {
+}
+@function extend($obj, $ext-obj) {
   @return map-merge($obj, $ext-obj);
-}@function extend($obj, $ext-obj) {
+}
+@function extend($obj, $ext-obj) {
   @return map-merge( $obj , $ext-obj );
-}@function extend($obj, $ext-obj) {
+}
+@function extend($obj, $ext-obj) {
   @return map-merge($obj,$ext-obj);
-}@function extend($obj, $ext-obj) {
+}
+@function extend($obj, $ext-obj) {
   @return map-merge(
     $obj
     ,

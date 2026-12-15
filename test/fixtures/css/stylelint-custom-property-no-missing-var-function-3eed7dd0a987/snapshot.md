@@ -22,7 +22,8 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --qux {}a {
+@property --qux {}
+a {
   container-name: --qux;
 }
 ```

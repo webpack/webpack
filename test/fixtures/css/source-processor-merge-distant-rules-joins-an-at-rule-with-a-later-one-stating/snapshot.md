@@ -44,9 +44,11 @@ Stylesheet[0,87]
   .a {
     color: red;
   }
-}.b {
+}
+.b {
   margin: 0;
-}@media (min-width:1px) {
+}
+@media (min-width:1px) {
   .c {
     color: blue;
   }

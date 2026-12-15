@@ -25,7 +25,8 @@ Stylesheet[0,69]
 ## prints {"mode":"beautify"}: code
 
 ```
-details[open] {}div {
+details[open] {}
+div {
   box-sizing: border-box;
   color: red;
 }

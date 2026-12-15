@@ -32,7 +32,8 @@ Stylesheet[0,55]
 ```
 a:hover {
   color: red;
-}a:hover::before {
+}
+a:hover::before {
   color: red;
 }
 ```

@@ -38,11 +38,13 @@ Stylesheet[0,81]
   a {
     color: red;
   }
-}@media screen {
+}
+@media screen {
   b {
     color: red;
   }
-}@keyframes s {
+}
+@keyframes s {
   to {
     opacity: 1;
   }

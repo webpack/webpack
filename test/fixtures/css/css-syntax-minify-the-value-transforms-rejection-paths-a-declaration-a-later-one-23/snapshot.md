@@ -30,7 +30,8 @@ warning[15,16]:unexpected-right-curly-bracket
 a {
   color: red;
   top;
-}a {
+}
+a {
   left: 0;
 }
 ```

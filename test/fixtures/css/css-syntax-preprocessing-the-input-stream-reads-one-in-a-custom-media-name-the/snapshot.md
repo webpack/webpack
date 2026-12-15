@@ -36,7 +36,9 @@ Stylesheet[0,89]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --a (--b�c);@custom-media --b�c (min-width:1px);@media (--a) {
+@custom-media --a (--b�c);
+@custom-media --b�c (min-width:1px);
+@media (--a) {
   .x {
     color: red;
   }

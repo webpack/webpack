@@ -89,19 +89,26 @@ Stylesheet[66,767]
 ```
 input::-ms-expand {
   display: none;
-}input:-ms-input-placeholder {
+}
+input:-ms-input-placeholder {
   color: red;
-}.opera-only :-o-prefocus {
+}
+.opera-only :-o-prefocus {
   word-spacing: -0.43em;
-}input::-webkit-slider-thumb {
+}
+input::-webkit-slider-thumb {
   width: 1px;
-}input::-moz-range-thumb {
+}
+input::-moz-range-thumb {
   width: 2px;
-}.kept, input::-ms-track {
+}
+.kept, input::-ms-track {
   color: green;
-}.forgiving:is(.b, input::-ms-clear) {
+}
+.forgiving:is(.b, input::-ms-clear) {
   color: teal;
-}.plain {
+}
+.plain {
   color: blue;
 }
 ```

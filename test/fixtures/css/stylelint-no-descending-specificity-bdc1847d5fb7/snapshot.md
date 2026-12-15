@@ -33,7 +33,8 @@ Stylesheet[0,54]
 ```
 #foo .bar.baz {
   color: red;
-}.baz.bar {
+}
+.baz.bar {
   color: red;
 }
 ```

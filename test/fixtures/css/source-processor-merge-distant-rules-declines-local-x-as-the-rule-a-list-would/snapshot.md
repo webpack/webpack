@@ -32,9 +32,11 @@ Stylesheet[0,46]
 ```
 :local(.x) {
   color: red;
-}.b {
+}
+.b {
   margin: 0;
-}.c {
+}
+.c {
   color: red;
 }
 ```

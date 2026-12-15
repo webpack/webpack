@@ -145,49 +145,68 @@ Stylesheet[0,409]
 ```
 .a {
   color: red;
-}@media print {
+}
+@media print {
   .a {
     top: 0;
   }
-}.a {
+}
+.a {
   left: 0;
-}.b {
+}
+.b {
   color: red;
-}@media print {
+}
+@media print {
   .b {
     left: 1px;
   }
-}.b {
+}
+.b {
   left: 0;
-}.c {
+}
+.c {
   font-family: x;
-}@media print {
+}
+@media print {
   .c {
     font-family: y;
   }
-}.c {
+}
+.c {
   font-weight: 700;
-}.d {
+}
+.d {
   color: red;
-}@font-face {
+}
+@font-face {
   font-family: x;
-}.d {
+}
+.d {
   top: 0;
-}.e {
+}
+.e {
   color: red;
-}.f {
+}
+.f {
   top: 1px;
-}.e {
+}
+.e {
   top: 0;
-}.p {
+}
+.p {
   left: 0;
-}.q {
+}
+.q {
   top: 0;
-}.r {
+}
+.r {
   height: 0;
-}.q {
+}
+.q {
   color: red;
-}.p {
+}
+.p {
   color: blue;
 }
 ```

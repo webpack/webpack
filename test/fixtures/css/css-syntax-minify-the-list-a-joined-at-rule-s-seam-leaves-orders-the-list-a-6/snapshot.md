@@ -24,12 +24,13 @@ larations: Declaration[181809,181820] name="top" name[181809,181812] value[18181
 ## prints {"mode":"beautify"}: code
 
 ```
-length 324654, sha256 797b36c8f57c7dfa
+length 324655, sha256 b3504785249747b3
 @layer a {
   .b {
     top: 0;
   }
-}@layer a {
+}
+@layer a {
   .a {
     top: 0;
   }
@@ -48,7 +49,7 @@ length 324654, sha256 797b36c8f57c7dfa
   .f4 {
     top: 5px;
   }
- 
+
 …
 0194 {
     top: 10195px;

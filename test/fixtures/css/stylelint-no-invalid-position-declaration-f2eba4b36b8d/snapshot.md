@@ -28,7 +28,8 @@ Stylesheet[0,54]
 ## prints {"mode":"beautify"}: code
 
 ```
-@import url("foo.css");color: red; a {
+@import url("foo.css");
+color: red; a {
   color: blue;
 }
 ```

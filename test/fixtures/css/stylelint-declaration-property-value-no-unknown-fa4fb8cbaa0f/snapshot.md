@@ -30,7 +30,8 @@ Stylesheet[0,101]
 ```
 a {
   --foo: red;
-}@property --foo {
+}
+@property --foo {
   syntax: "<color>";
   inherits: false;
   initial-value: #c0ffee;

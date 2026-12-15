@@ -26,7 +26,8 @@ Stylesheet[0,28]
 ```
 body {
   top: 0;
-}:local(.x) {
+}
+:local(.x) {
   top: 0;
 }
 ```

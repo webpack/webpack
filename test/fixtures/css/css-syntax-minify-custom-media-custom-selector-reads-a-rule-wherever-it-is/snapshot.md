@@ -36,7 +36,8 @@ Stylesheet[0,59]
   a {
     color: red;
   }
-}@layer x {
+}
+@layer x {
   @custom-media --m (a:1);
 }
 ```

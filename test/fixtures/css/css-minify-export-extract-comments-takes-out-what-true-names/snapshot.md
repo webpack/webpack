@@ -27,9 +27,11 @@ Stylesheet[10,114]
 ```
 /*! one */a {
   color: red;
-}b {
+}
+b {
   color: blue;
-}/*! one *//* @license two */c {
+}
+/*! one *//* @license two */c {
   margin: 0;
 }
 ```

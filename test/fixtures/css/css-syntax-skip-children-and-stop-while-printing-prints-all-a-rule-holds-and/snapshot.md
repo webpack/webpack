@@ -23,12 +23,19 @@ Stylesheet[0,22]
 ```
 a {
   color: #ff0000;
-}b {
+}
+b {
   c: d;
 }
 ```
 
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red}b{c:d}
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule","Ident","Hash","Comment"],"exit":true,"at":[{"type":"QualifiedRule","do":"skipChildren"}]}}: code
 
 ```
 a{color:red}b{c:d}
@@ -50,12 +57,6 @@ QualifiedRule[0,16] !skipChildren
 /QualifiedRule
 QualifiedRule[16,22] !skipChildren
 /QualifiedRule
-```
-
-## prints {"mode":"minify","visit":{"types":["QualifiedRule","Ident","Hash","Comment"],"exit":true,"at":[{"type":"QualifiedRule","do":"skipChildren"}]}}: code
-
-```
-a{color:red}b{c:d}
 ```
 
 ## prints {"mode":"copy"}: code

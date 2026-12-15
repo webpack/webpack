@@ -80,14 +80,16 @@ a {
   @media (forced-colors:active) {
     outline-offset: -2px;
   }
-}b {
+}
+b {
   @media (x) {
     c: 2 !important;
   }
   @media (x) {
     c: 3;
   }
-}d {
+}
+d {
   @media (x) {
     c: 2;
     e {

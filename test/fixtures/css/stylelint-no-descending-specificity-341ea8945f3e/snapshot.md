@@ -44,7 +44,8 @@ Stylesheet[0,79]
       color: red;
     }
   }
-}h1 {
+}
+h1 {
   & h2 {
     @media {
       color: red;

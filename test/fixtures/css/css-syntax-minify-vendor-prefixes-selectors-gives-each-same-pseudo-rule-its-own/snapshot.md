@@ -27,7 +27,8 @@ Stylesheet[0,49]
 ```
 ::placeholder {
   color: red;
-}::placeholder {
+}
+::placeholder {
   color: blue;
 }
 ```

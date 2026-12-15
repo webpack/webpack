@@ -31,9 +31,11 @@ Stylesheet[0,54]
 ```
 ::-moz-placeholder {
   color: red;
-}.b {
+}
+.b {
   margin: 0;
-}.c {
+}
+.c {
   color: red;
 }
 ```

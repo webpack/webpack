@@ -30,9 +30,11 @@ Stylesheet[0,38]
 ```
 .c {
   color: red;
-}.b {
+}
+.b {
   margin: 0;
-}.a {
+}
+.a {
   color: red;
 }
 ```

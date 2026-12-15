@@ -30,7 +30,8 @@ Stylesheet[0,64]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --m (MAX-WIDTH: 30.0em);@media (--m) {
+@custom-media --m (MAX-WIDTH: 30.0em);
+@media (--m) {
   a {
     color: red;
   }

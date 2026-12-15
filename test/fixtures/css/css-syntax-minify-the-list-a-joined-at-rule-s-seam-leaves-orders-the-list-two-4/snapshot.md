@@ -35,7 +35,8 @@ Stylesheet[0,50]
   .b {
     color: red;
   }
-}@scope (.x) {
+}
+@scope (.x) {
   .a {
     color: red;
   }

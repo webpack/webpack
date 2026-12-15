@@ -34,9 +34,11 @@ Stylesheet[0,59]
 ```
 a:not(.x) {
   color: var(--e);
-}b {
+}
+b {
   color: var(--e);
-}c {
+}
+c {
   color: var(--e);
 }
 ```

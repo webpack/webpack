@@ -22,12 +22,12 @@ Stylesheet[0,52]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer default;@import url(theme.css) layer(theme);
-```
-
-## prints {"mode":"copy"}: code
-
-```
 @layer default;
 @import url(theme.css) layer(theme);
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@layer default;@import url(theme.css) layer(theme);
 ```

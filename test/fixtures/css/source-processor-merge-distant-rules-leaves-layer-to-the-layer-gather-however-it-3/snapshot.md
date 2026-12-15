@@ -38,9 +38,11 @@ Stylesheet[0,65]
   .a {
     color: red;
   }
-}.b {
+}
+.b {
   margin: 0;
-}@\6c ayer L {
+}
+@\6c ayer L {
   .c {
     color: blue;
   }

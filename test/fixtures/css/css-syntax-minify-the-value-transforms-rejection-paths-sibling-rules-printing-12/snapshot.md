@@ -60,9 +60,11 @@ Stylesheet[0,75]
     }
   }
   top: 0;
-}.z {
+}
+.z {
   t: 0;
-}.p {
+}
+.p {
   @supports (x:1) {
     .a {
       q: 1;

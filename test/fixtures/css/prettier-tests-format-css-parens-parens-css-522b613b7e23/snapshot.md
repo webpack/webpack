@@ -1464,7 +1464,8 @@ a {
   prop9: very-very-very-very-very-very-vey-very-very-long-func(1px , 1px , 1px , very-very-very-very-very-very-vey-very-very-long-func(1px , 1px , 1px , very-very-very-very-very-very-vey-very-very-long-func(1px , 1px , 1px)));
   prop10: very-very-very-very-very-very-vey-very-very-long-func(1px , 1px , 1px , very-very-very-very-very-very-vey-very-very-long-func(1px , 1px , 1px, very-very-very-very-very-very-vey-very-very-long-func(1px , 1px , 1px)));
   prop11: very-very-very-very-very-very-vey-very-very-long-func(1px , 1px , 1px , very-very-very-very-very-very-vey-very-very-long-func(1px , 1px , 1px, very-very-very-very-very-very-vey-very-very-long-func(1px , 1px , 1px)));
-}.foo {
+}
+.foo {
   --paddingC: calc(  var(  --widthB  )  /  2  );
   content: attr(data-title);
   color: var(--main-bg-color);
@@ -1526,7 +1527,8 @@ a {
   prop80: calc(+100px + 100px);
   prop81: calc(100px - 100px);
   prop82: calc(100px + 100px);
-}.bar {
+}
+.bar {
   prop1: attr(data-foo);
   prop2: attr(data-foo);
   prop3: attr(data-foo);

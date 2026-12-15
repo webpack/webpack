@@ -23,7 +23,8 @@ Stylesheet[11,42]
 ```
 /*! keep */a {
   b: c;
-}d {
+}
+d {
   e: f;
 }
 ```

@@ -29,7 +29,10 @@ Stylesheet[0,63]
 ## prints {"mode":"beautify"}: code
 
 ```
-@totally-unknown;@supports (color:red) {}@namespace y "u";a {
+@totally-unknown;
+@supports (color:red) {}
+@namespace y "u";
+a {
   b: 1;
 }
 ```

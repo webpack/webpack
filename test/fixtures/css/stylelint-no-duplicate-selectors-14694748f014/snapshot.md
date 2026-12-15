@@ -24,5 +24,12 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
+input, textarea {}
+; textarea {}
+```
+
+## prints {"mode":"copy"}: code
+
+```
 input, textarea {}; textarea {}
 ```

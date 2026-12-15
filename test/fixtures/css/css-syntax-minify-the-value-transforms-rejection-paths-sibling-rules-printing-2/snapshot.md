@@ -25,7 +25,8 @@ Stylesheet[0,24]
 ```
 :root {
   --a: 1;
-}:root {
+}
+:root {
   --b: 2;
 }
 ```

@@ -46,10 +46,12 @@ Stylesheet[0,115]
 .a {
   margin: 0px auto;
   color: #ff0000;
-}.b {
+}
+.b {
   margin: 0px auto;
   color: #ff0000;
-}@media print {
+}
+@media print {
   .c {
     margin: 0px auto;
     color: #ff0000;

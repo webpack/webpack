@@ -15,12 +15,12 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-@test0;@test1;
-```
-
-## prints {"mode":"copy"}: code
-
-```
 @test0;
 @test1;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@test0;@test1;
 ```

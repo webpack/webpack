@@ -48,13 +48,15 @@ Stylesheet[0,102]
   .a {
     top: 0;
   }
-}@layer base {
+}
+@layer base {
   @layer support {
     .b {
       top: 1px;
     }
   }
-}@layer base.support {
+}
+@layer base.support {
   .c {
     top: 2px;
   }

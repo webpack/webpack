@@ -26,7 +26,7 @@ Stylesheet[0,74119]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 110148, sha256 fd5abdd786b33ee7
+length 110149, sha256 9f5cdc5299af3753
 @layer a {
   .c0>d0:hover {
     color: red;
@@ -43,7 +43,7 @@ length 110148, sha256 fd5abdd786b33ee7
   .c3>d3:hover {
     color:
 …
-98px;
+8px;
   }
   .c1798>d1798:hover {
     color: red;
@@ -58,7 +58,8 @@ length 110148, sha256 fd5abdd786b33ee7
   .q {
     top: 0;
   }
-}.w {
+}
+.w {
   color: red;
 }
 ```

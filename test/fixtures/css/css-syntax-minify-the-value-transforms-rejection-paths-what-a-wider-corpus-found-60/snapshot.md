@@ -49,15 +49,18 @@ Stylesheet[0,86]
   .a {
     color: red;
   }
-}@media x {
+}
+@media x {
   @media y {
     .c {
       top: 1px;
     }
   }
-}.b {
+}
+.b {
   top: 0;
-}@media x {
+}
+@media x {
   .a {
     color: red;
   }
