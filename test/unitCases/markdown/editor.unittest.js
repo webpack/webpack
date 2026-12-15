@@ -408,7 +408,7 @@ describe("Markdown editor traversal and ownership", () => {
 			fixture("markdown", "editor-body").trimEnd(),
 			{
 				dialect: "gfm",
-				tree: true
+				mode: "tree"
 			}
 		).tree;
 		new SourceProcessor().process(
@@ -429,7 +429,7 @@ describe("Markdown editor traversal and ownership", () => {
 	it("rejects kept walk edits without consuming the tree", () => {
 		const tree = new SourceProcessor().process(
 			fixture("markdown", "editor-body").trimEnd(),
-			{ tree: true }
+			{ mode: "tree" }
 		).tree;
 		expect(() =>
 			new SourceProcessor()
@@ -598,7 +598,7 @@ describe("Markdown editor references", () => {
 		const tree = new SourceProcessor().process(
 			fixture("markdown", "editor-reference").trimEnd(),
 			{
-				tree: true
+				mode: "tree"
 			}
 		).tree;
 		const result = new SourceProcessor()
@@ -707,11 +707,11 @@ describe("Markdown editor failed acquisition", () => {
 	it("keeps a direct lend reusable after a released-tree replay fails", () => {
 		const live = new SourceProcessor().process(
 			fixture("markdown", "editor-body").trimEnd(),
-			{ tree: true }
+			{ mode: "tree" }
 		).tree;
 		const dead = new SourceProcessor().process(
 			fixture("markdown", "editor-plain").trimEnd(),
-			{ tree: true }
+			{ mode: "tree" }
 		).tree;
 		dead.release();
 		new SourceProcessor()

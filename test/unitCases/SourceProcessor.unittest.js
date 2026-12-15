@@ -47,7 +47,7 @@ const HTML = fixture(
  * @typedef {{
  * process(input: string, options: { mode: Mode, source: string, content?: string }): { code: string, map: SourceMap },
  * process(input: string, options: { mode: Mode }): { code: string, map: undefined },
- * process(input: string, options?: Record<string, never>): undefined,
+ * process(input: string, options?: { mode?: "walk" }): undefined,
  * process(input: string, options: { mode: Mode } | Record<string, never>): { code: string, map: SourceMap | undefined } | undefined,
  * }} LanguageProcessor
  */
@@ -65,17 +65,17 @@ describe("SourceProcessor", () => {
 		const options = { mode: /** @type {const} */ ("minify") };
 		let received;
 		/** @type {TestProcessor} */
-		const processor = new GenericSourceProcessor(
-			(input, visitors, writer) => {
+		const processor = new GenericSourceProcessor({
+			parser: (input, visitors, writer) => {
 				/** @type {TestWriter} */ (writer).printPiece(
 					/** @type {TestPath} */ (NO_PATH)
 				);
 			},
-			(path, writer) => {
+			printer: () => (path, writer) => {
 				received = writer.options;
 				return "";
 			}
-		);
+		});
 
 		processor.process(
 			fixture("css", "source-processor-reuses-the-caller-s-print-options"),
@@ -108,14 +108,13 @@ describe("SourceProcessor", () => {
 		const counting = () => {
 			let loads = 0;
 			/** @type {TestProcessor} */
-			const processor = new GenericSourceProcessor(
-				() => {},
-				undefined,
-				() => {
+			const processor = new GenericSourceProcessor({
+				parser: () => {},
+				printer: () => {
 					loads++;
 					return () => "";
 				}
-			);
+			});
 			return { processor, loads: () => loads };
 		};
 
@@ -169,29 +168,6 @@ describe("SourceProcessor", () => {
 			);
 			expect(loads()).toBe(1);
 			expect(processor._printer).toBe(first);
-		});
-
-		it("stays out of a processor that was handed its printer", () => {
-			const printer = () => "";
-			let loads = 0;
-			/** @type {TestProcessor} */
-			const processor = new GenericSourceProcessor(
-				() => {},
-				printer,
-				() => {
-					loads++;
-					return () => "";
-				}
-			);
-			processor.process(
-				fixture(
-					"css",
-					"source-processor-deferred-printer-stays-out-of-a-processor-that-was-handed-its"
-				),
-				{ mode: "minify" }
-			);
-			expect(processor._printer).toBe(printer);
-			expect(loads).toBe(0);
 		});
 	});
 
@@ -354,6 +330,9 @@ describe("SourceProcessor", () => {
 				it("walks without printing when none is asked for", () => {
 					expect(new Processor().process(source)).toBeUndefined();
 					expect(new Processor().process(source, {})).toBeUndefined();
+					expect(
+						new Processor().process(source, { mode: "walk" })
+					).toBeUndefined();
 					// `minimize` used to be a second way to ask; `mode` is the only one.
 					expect(
 						new Processor().process(source, {
@@ -361,6 +340,16 @@ describe("SourceProcessor", () => {
 							minimize: true
 						})
 					).toBeUndefined();
+				});
+
+				it("refuses a mode it does not know", () => {
+					// A mode no overload takes, which only a caller without types can pass.
+					const mode = /** @type {"minify"} */ (
+						/** @type {string} */ ("pretty")
+					);
+					expect(() => new Processor().process(source, { mode })).toThrow(
+						/mode is "walk", "tree", "copy", "minify" or "beautify"/
+					);
 				});
 
 				it("prints for each mode it names", () => {
@@ -2227,6 +2216,140 @@ describe("SourceProcessor", () => {
 			expect(code).toBe(
 				new HtmlSourceProcessor().process(html, { mode: "minify" }).code
 			);
+		});
+	});
+
+	describe("plugins", () => {
+		const source = fixture("css", "source-processor-plugins");
+
+		/**
+		 * @param {import("../../lib/css/syntax").SourceProcessor<string[]>} processor the processor to run
+		 * @returns {string[]} what each visit of a rule recorded, in order
+		 */
+		const run = (processor) => {
+			/** @type {string[]} */
+			const seen = [];
+			processor.process(source, { state: seen });
+			return seen;
+		};
+
+		/**
+		 * @param {string} name the plugin's name
+		 * @param {string} label what its visitor records
+		 * @param {number=} stage its stage
+		 * @returns {import("../../lib/util/SourceProcessor").SourceProcessorPlugin<import("../../lib/css/syntax-parser").CssVisitorMap<string[]>>} a plugin recording `label` on every rule
+		 */
+		const recorder = (name, label, stage) => ({
+			name,
+			stage,
+			visitors: {
+				[CssNodeType.QualifiedRule]: (path) => {
+					path.state.push(label);
+				}
+			}
+		});
+
+		it("runs plugins by stage, ties in registration order", () => {
+			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
+			const processor = new CssSourceProcessor();
+			processor
+				.use(recorder("test/late", "late", 10))
+				.use(recorder("test/first-default", "default-1"))
+				.use(recorder("test/early", "early", -5))
+				.use(recorder("test/second-default", "default-2"));
+			expect(run(processor)).toEqual([
+				"early",
+				"default-1",
+				"default-2",
+				"late",
+				"early",
+				"default-1",
+				"default-2",
+				"late"
+			]);
+		});
+
+		it("replaces a plugin registered under the same name, stage included", () => {
+			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
+			const processor = new CssSourceProcessor();
+			processor.use(recorder("test/a", "a")).use(recorder("test/b", "b"));
+			expect(run(processor)).toEqual(["a", "b", "a", "b"]);
+			processor.use(recorder("test/b", "b2", -1));
+			expect(run(processor)).toEqual(["b2", "a", "b2", "a"]);
+		});
+
+		it("removes a plugin by name", () => {
+			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
+			const processor = new CssSourceProcessor();
+			processor
+				.use(recorder("test/a", "a"))
+				.use(recorder("test/b", "b"))
+				.unuse("test/a")
+				.unuse("test/missing");
+			expect(run(processor)).toEqual(["b", "b"]);
+		});
+
+		it("runs a plain visitor map as an anonymous plugin at stage 0", () => {
+			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
+			const processor = new CssSourceProcessor();
+			processor.use(recorder("test/late", "late", 1)).use({
+				[CssNodeType.QualifiedRule]: (path) => {
+					path.state.push("map");
+				}
+			});
+			expect(run(processor)).toEqual(["map", "late", "map", "late"]);
+		});
+
+		it("asks a visitor factory once per run, with the run's mode and options", () => {
+			/** @type {string[]} */
+			const asked = [];
+			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
+			const processor = new CssSourceProcessor();
+			processor.use({
+				name: "test/factory",
+				visitors: ({ mode, options }) => {
+					asked.push(`${mode}:${options.as}`);
+					// nothing to visit while printing
+					return mode === "walk"
+						? {
+								[CssNodeType.QualifiedRule]: (path) => {
+									path.state.push("visited");
+								}
+							}
+						: undefined;
+				}
+			});
+			expect(run(processor)).toEqual(["visited", "visited"]);
+			expect(
+				processor.process(source, { mode: "minify", as: "stylesheet" }).code
+			).toBe("a{color:red}b{color:blue}");
+			expect(asked).toEqual(["walk:undefined", "minify:stylesheet"]);
+		});
+
+		it("compiles again once a plugin is added after a run", () => {
+			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
+			const processor = new CssSourceProcessor();
+			processor.use(recorder("test/a", "a"));
+			expect(run(processor)).toEqual(["a", "a"]);
+			expect(run(processor)).toEqual(["a", "a"]);
+			processor.use(recorder("test/b", "b"));
+			expect(run(processor)).toEqual(["a", "b", "a", "b"]);
+		});
+
+		it("refuses a plugin name without an owner, and a stage that is no number", () => {
+			const processor = new CssSourceProcessor();
+			for (const name of ["inline-images", "/inline-images", "owner/", ""]) {
+				expect(() => processor.use({ name, visitors: {} })).toThrow(
+					/<owner>\/<plugin>/
+				);
+			}
+			expect(() =>
+				processor.use({
+					name: "test/a",
+					stage: Number.NaN,
+					visitors: {}
+				})
+			).toThrow(/finite number/);
 		});
 	});
 

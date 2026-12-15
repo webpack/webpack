@@ -629,6 +629,7 @@
     "Unsyntactic",
     "untaint",
     "untriaged",
+    "unuse",
     "unusedkey",
     "unusedvalue",
     "uploaders",

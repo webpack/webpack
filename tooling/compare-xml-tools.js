@@ -375,7 +375,11 @@ const TOOLS = withPrintStages([
 				xml: true,
 				renderEmbeddedSource: builtinEmbeddedRenderer()
 			};
-			const { tree } = processor.process(source, { ...options, tree: true });
+			const { tree } = processor.process(source, {
+				...options,
+				print: options.mode,
+				mode: "tree"
+			});
 			return {
 				run: () => processor.process(tree, options).code,
 				dispose: () => tree.release()
@@ -479,17 +483,15 @@ const TOOLS = withPrintStages([
 			const { grammar, A } = require("../lib/html/syntax").parser;
 
 			const { tree } = new SourceProcessor().process(source, {
-				tree: true,
+				mode: "tree",
 				xml: true
 			});
 			/** @type {import("../lib/html/syntax").SourceProcessor} */
-			const copier = new CopyProcessor(
-				(_source, visitors, writer, options, path) =>
+			const copier = new CopyProcessor({
+				parser: (_source, visitors, writer, options, path) =>
 					grammar(tree, visitors, writer, options, path),
-				undefined,
-				undefined,
-				A
-			);
+				path: A
+			});
 			return {
 				run: () => copier.process(source, { mode: "copy", xml: true }).code,
 				dispose: () => tree.release()
@@ -507,7 +509,11 @@ const TOOLS = withPrintStages([
 		prepare: (source) => {
 			const processor = new SourceProcessor();
 			const options = { mode: /** @type {const} */ ("beautify"), xml: true };
-			const { tree } = processor.process(source, { ...options, tree: true });
+			const { tree } = processor.process(source, {
+				...options,
+				print: options.mode,
+				mode: "tree"
+			});
 			return {
 				run: () => processor.process(tree, options).code,
 				dispose: () => tree.release()

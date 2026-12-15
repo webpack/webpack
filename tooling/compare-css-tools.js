@@ -547,7 +547,11 @@ const TOOLS = withPrintStages([
 		prepare: (source) => {
 			const processor = new SourceProcessor();
 			const options = { mode: /** @type {const} */ ("minify") };
-			const { tree } = processor.process(source, { ...options, tree: true });
+			const { tree } = processor.process(source, {
+				...options,
+				print: options.mode,
+				mode: "tree"
+			});
 			return {
 				run: () => processor.process(tree, options).code,
 				dispose: () => tree.release()
@@ -613,15 +617,13 @@ const TOOLS = withPrintStages([
 			const CopyProcessor = require("../lib/util/SourceProcessor");
 			const { grammar, A } = require("../lib/css/syntax").parser;
 
-			const { tree } = new SourceProcessor().process(source, { tree: true });
+			const { tree } = new SourceProcessor().process(source, { mode: "tree" });
 			/** @type {import("../lib/css/syntax").SourceProcessor} */
-			const copier = new CopyProcessor(
-				(_source, visitors, writer, options, path) =>
+			const copier = new CopyProcessor({
+				parser: (_source, visitors, writer, options, path) =>
 					grammar(tree, visitors, writer, options, path),
-				undefined,
-				undefined,
-				A
-			);
+				path: A
+			});
 			return {
 				run: () => copier.process(source, { mode: "copy" }).code,
 				dispose: () => tree.release()
@@ -638,7 +640,11 @@ const TOOLS = withPrintStages([
 		prepare: (source) => {
 			const processor = new SourceProcessor();
 			const options = { mode: /** @type {const} */ ("beautify") };
-			const { tree } = processor.process(source, { ...options, tree: true });
+			const { tree } = processor.process(source, {
+				...options,
+				print: options.mode,
+				mode: "tree"
+			});
 			return {
 				run: () => processor.process(tree, options).code,
 				dispose: () => tree.release()

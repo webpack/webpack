@@ -81,7 +81,7 @@ describe("Markdown logical titles", () => {
 	it("preserves parked title spelling and clears it after an edit", () => {
 		const tree = new SourceProcessor().process(
 			fixture("markdown", "review-blockquote-definition-title"),
-			{ tree: true }
+			{ mode: "tree" }
 		).tree;
 		try {
 			new SourceProcessor().process(fixture("markdown", "editor-unrelated"));

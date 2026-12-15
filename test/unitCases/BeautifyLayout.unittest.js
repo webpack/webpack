@@ -16,7 +16,11 @@ const processors = {
 		return {
 			print: (source, options) => processor.process(source, options),
 			keep: (source, options) =>
-				processor.process(source, { ...options, tree: true }).tree
+				processor.process(source, {
+					...options,
+					print: options.mode,
+					mode: "tree"
+				}).tree
 		};
 	},
 	javascript: () => {
@@ -24,7 +28,11 @@ const processors = {
 		return {
 			print: (source, options) => processor.process(source, options),
 			keep: (source, options) =>
-				processor.process(source, { ...options, tree: true }).tree
+				processor.process(source, {
+					...options,
+					print: options.mode,
+					mode: "tree"
+				}).tree
 		};
 	},
 	html: () => {
@@ -32,7 +40,11 @@ const processors = {
 		return {
 			print: (source, options) => processor.process(source, options),
 			keep: (source, options) =>
-				processor.process(source, { ...options, tree: true }).tree
+				processor.process(source, {
+					...options,
+					print: options.mode,
+					mode: "tree"
+				}).tree
 		};
 	},
 	xml: () => processors.html()

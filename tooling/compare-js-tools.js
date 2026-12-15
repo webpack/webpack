@@ -291,16 +291,14 @@ const TOOLS = withPrintStages([
 			const options = { sourceType: sourceType() };
 			const { tree } = new SourceProcessor().process(source, {
 				...options,
-				tree: true
+				mode: "tree"
 			});
 			/** @type {import("../lib/javascript/JavascriptSourceProcessor")} */
-			const copier = new CopyProcessor(
-				(_source, visitors, writer, options, path) =>
+			const copier = new CopyProcessor({
+				parser: (_source, visitors, writer, options, path) =>
 					grammar(tree, visitors, writer, options, path),
-				undefined,
-				undefined,
-				A
-			);
+				path: A
+			});
 			return {
 				run: () => copier.process(source, { ...options, mode: "copy" }).code,
 				dispose: () => tree.release()
@@ -326,7 +324,11 @@ const TOOLS = withPrintStages([
 				mode: /** @type {const} */ ("minify"),
 				sourceType: sourceType()
 			};
-			const { tree } = processor.process(source, { ...options, tree: true });
+			const { tree } = processor.process(source, {
+				...options,
+				print: options.mode,
+				mode: "tree"
+			});
 			return {
 				run: () => processor.process(tree, options).code,
 				dispose: () => tree.release()
@@ -354,7 +356,11 @@ const TOOLS = withPrintStages([
 				mode: /** @type {const} */ ("beautify"),
 				sourceType: sourceType()
 			};
-			const { tree } = processor.process(source, { ...options, tree: true });
+			const { tree } = processor.process(source, {
+				...options,
+				print: options.mode,
+				mode: "tree"
+			});
 			return {
 				run: () => processor.process(tree, options).code,
 				dispose: () => tree.release()

@@ -234,16 +234,14 @@ for (const dialect of /** @type {MarkdownDialect[]} */ ([
 				const { grammar, A } = markdown.syntax.parser;
 				const { tree } = new SourceProcessor().process(source, {
 					dialect,
-					tree: true
+					mode: "tree"
 				});
 				/** @type {import("../lib/markdown/syntax").SourceProcessor} */
-				const copier = new CopyProcessor(
-					(_source, visitors, writer, options, path) =>
+				const copier = new CopyProcessor({
+					parser: (_source, visitors, writer, options, path) =>
 						grammar(tree, visitors, writer, options, path),
-					undefined,
-					undefined,
-					A
-				);
+					path: A
+				});
 				return {
 					run: () => copier.process(source, { dialect, mode: "copy" }).code,
 					dispose: () => tree.release()
@@ -261,7 +259,11 @@ for (const dialect of /** @type {MarkdownDialect[]} */ ([
 			prepare: (source) => {
 				const processor = new SourceProcessor();
 				const options = { dialect, mode: /** @type {const} */ ("beautify") };
-				const { tree } = processor.process(source, { ...options, tree: true });
+				const { tree } = processor.process(source, {
+					...options,
+					print: options.mode,
+					mode: "tree"
+				});
 				return {
 					run: () => processor.process(tree, options).code,
 					dispose: () => tree.release()

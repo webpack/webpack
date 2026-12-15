@@ -121,6 +121,19 @@ processor
 
 One visitor serves several node types through an array, resolved once in `use()` so the walk sees the same per-type slots: `processor.use([NodeType.Text, NodeType.Comment], visitor)`.
 
+A plugin is a named visitor map, or a function returning one per run from `{ mode, options }`. Plugins run by ascending numeric `stage` (default `0`), in registration order within a stage. A name is `<owner>/<plugin>`; registering a name again replaces that plugin, and `unuse(name)` removes it:
+
+```js
+processor.use({
+	name: "my-nickname/inline-images",
+	stage: 10,
+	visitors: ({ mode }) =>
+		mode === "minify" ? { [NodeType.Url]: { enter: inline } } : undefined
+});
+```
+
+`process(source, { mode })` takes `"walk"` (the default), `"tree"` (keep the parsed tree; `print` names the print it is read for), `"copy"`, `"minify"` or `"beautify"`.
+
 Conventions every language keeps, and a new member follows:
 
 - **A node is an integer id**, valid until the next parse; `0` is no node, and an HTML attribute's id is negative. The path is one object rebound before each callback; read it during the callback, never keep it.

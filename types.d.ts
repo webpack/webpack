@@ -7668,7 +7668,7 @@ declare interface CssProcessOptions {
 	as?: "stylesheet" | "block-contents";
 
 	/**
-	 * parse once and hand back the whole tree, which `process` then walks or prints in place of a source; parsed as the print these options name would parse it, so print it with the same `mode` and `declareCharset`. The caller releases it
+	 * set by `process(source, { mode: "tree" })`, never directly: parse once and hand back the whole tree, which `process` then walks or prints in place of a source; parsed as the print these options name would parse it, so print it with the same `mode` and `declareCharset`. The caller releases it
 	 */
 	tree?: boolean;
 
@@ -14604,7 +14604,7 @@ declare interface HtmlProcessOptions {
 	xml?: boolean;
 
 	/**
-	 * parse once and hand back the whole tree, which `process` then walks or prints in place of a source; parsed as a print parses (scripting on), and a print consumes it. The caller releases it
+	 * set by `process(source, { mode: "tree" })`, never directly: parse once and hand back the whole tree, which `process` then walks or prints in place of a source; parsed as a print parses (scripting on), and a print consumes it. The caller releases it
 	 */
 	tree?: boolean;
 
@@ -20330,7 +20330,7 @@ declare interface JavascriptReadOptions {
 	output?: GivenFormatOptions;
 
 	/**
-	 * parse once and hand back the whole tree, which `process` then walks or prints in place of a source; read as the print these options name reads it, and a minifying print consumes it. The caller releases it
+	 * set by `process(source, { mode: "tree" })`, never directly: parse once and hand back the whole tree, which `process` then walks or prints in place of a source; read as the print these options name reads it, and a minifying print consumes it. The caller releases it
 	 */
 	tree?: boolean;
 }
@@ -21474,7 +21474,7 @@ declare interface KeptRead {
 }
 
 /**
- * A whole parsed tree `process` kept for `tree: true`, which a later `process`
+ * A whole parsed tree `process` kept for `mode: "tree"`, which a later `process`
  * walks or prints in place of the source; its caller releases it.
  */
 declare interface KeptTree {
@@ -24045,7 +24045,7 @@ declare interface MarkdownPrintOptions {
 }
 declare interface MarkdownProcessOptions {
 	/**
-	 * keep the parsed tree
+	 * set by `process(source, { mode: "tree" })`, never directly: keep the parsed tree
 	 */
 	tree?: boolean;
 
@@ -31202,6 +31202,21 @@ declare interface PlatformTargetProperties {
 	 */
 	universal?: null | boolean;
 }
+
+/**
+ * What a plugin's `visitors` factory is handed, once per run.
+ */
+declare interface PluginContext<TProcessOptions> {
+	/**
+	 * what the run produces
+	 */
+	mode: ProcessMode;
+
+	/**
+	 * the run's options
+	 */
+	options: TProcessOptions;
+}
 declare interface PoolStats {
 	/**
 	 * live threads
@@ -31681,6 +31696,7 @@ type ProblemType =
 declare interface ProcessAssetsAdditionalOptions {
 	additionalAssets?: boolean | ((assets: CompilationAssets) => void);
 }
+type ProcessMode = "beautify" | "tree" | "minify" | "copy" | "walk";
 declare class Profiler {
 	/**
 	 * Creates an instance of Profiler.
@@ -36967,6 +36983,23 @@ declare abstract class SourceProcessor<
 	TVisitors = VisitorMap<TPath>
 > {
 	/**
+	 * Register a plugin: a named set of visitors run in `stage` order, which
+	 * replaces an earlier plugin of the same name.
+	 */
+	use(
+		plugin: SourceProcessorPlugin<TVisitors, TProcessOptions>
+	): SourceProcessor<
+		TPath,
+		TNode,
+		TValue,
+		TProcessOptions,
+		TPrintOptions,
+		TParts,
+		TState,
+		TVisitors
+	>;
+
+	/**
 	 * Register one bucket for several node types, as a map naming each would;
 	 * its path takes only the parts those types have.
 	 */
@@ -37019,33 +37052,48 @@ declare abstract class SourceProcessor<
 	>;
 
 	/**
-	 * Parse `input` once and fire the visitors in source order. Asking for output
-	 * - `mode`, the one thing that names it - makes the same walk print, given a
-	 * printer supplied at construction: a
-	 * {@link PrintContext} is created, each node's printer fires into it as the node
-	 * finishes, and the result is returned as `{ code, map }`: the serialized output
-	 * and, for a caller that named its input with `source` / `content`, the
-	 * input->output source map - `map` is `undefined` without one. Asking for
-	 * none of it only walks and returns `undefined`. A single parse - printing
+	 * Remove the plugin of that name, when one is registered.
+	 */
+	unuse(
+		name: string
+	): SourceProcessor<
+		TPath,
+		TNode,
+		TValue,
+		TProcessOptions,
+		TPrintOptions,
+		TParts,
+		TState,
+		TVisitors
+	>;
+
+	/**
+	 * Parse `input` once and fire the visitors in source order. `mode` names what
+	 * the run produces: `"walk"` (the default) only walks and returns `undefined`,
+	 * `"tree"` keeps the parsed tree, `"copy"` returns the source as written with the
+	 * visitors' text edits, and a print mode prints through the language's printer.
+	 * A print returns `{ code, map }`, with the input->output source map for a caller
+	 * that named its input with `source` / `content`. A single parse - printing
 	 * never re-parses; all configuration is per-call.
 	 */
 	process(
 		input: string,
 		options: TProcessOptions &
-			RunState<TState> & { mode?: "beautify" | "minify"; tree: true }
+			RunState<TState> & { mode: "tree"; print?: "beautify" | "minify" }
 	): { tree: KeptTree };
 	process(
 		input: string,
 		options: TProcessOptions &
-			RunState<TState> & { mode: "copy"; tree?: false } & {
-				source: string;
-				content?: string;
-			}
+			RunState<TState> & { mode: "copy" } & { source: string; content?: string }
 	): { code: string; map: SourceMap };
 	process(
 		input: string,
-		options: TProcessOptions & RunState<TState> & { mode: "copy"; tree?: false }
+		options: TProcessOptions & RunState<TState> & { mode: "copy" }
 	): { code: string; map: undefined };
+	process(
+		input: string | KeptTree,
+		options?: TProcessOptions & RunState<TState> & { mode?: "walk" }
+	): undefined;
 	process(
 		input: string | KeptTree,
 		options: TProcessOptions &
@@ -37059,10 +37107,6 @@ declare abstract class SourceProcessor<
 		options: TProcessOptions &
 			RunState<TState> & { mode: "beautify" | "minify" }
 	): { code: string; map: undefined };
-	process(
-		input: string | KeptTree,
-		options?: TProcessOptions & RunState<TState>
-	): undefined;
 
 	/**
 	 * {@link process}, for a caller whose renderer answers asynchronously. Code
@@ -37086,6 +37130,32 @@ declare abstract class SourceProcessor<
 				) => undefined | string | Promise<undefined | string>;
 			}
 	): Promise<{ code: string; map?: SourceMap }>;
+}
+
+/**
+ * A named set of visitors. Plugins run in `stage` order, lower first, ties in
+ * registration order; registering a name again replaces the plugin of that name.
+ */
+declare interface SourceProcessorPlugin<
+	TVisitors,
+	TProcessOptions = Record<never, never>
+> {
+	/**
+	 * `<owner>/<plugin>`, e.g. `my-nickname/inline-images`
+	 */
+	name: string;
+
+	/**
+	 * when it runs relative to other plugins, 0 by default
+	 */
+	stage?: number;
+
+	/**
+	 * its visitors, or a factory asked for them once per run
+	 */
+	visitors:
+		| TVisitors
+		| ((context: PluginContext<TProcessOptions>) => undefined | TVisitors);
 }
 declare interface SourceTable {
 	[index: string]: SourceBucket;

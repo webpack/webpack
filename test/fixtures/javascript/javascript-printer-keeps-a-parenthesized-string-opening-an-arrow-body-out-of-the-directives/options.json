@@ -1,8 +1,5 @@
 [
 	{
-		"mode": "print"
-	},
-	{
 		"mode": "minify"
 	}
 ]

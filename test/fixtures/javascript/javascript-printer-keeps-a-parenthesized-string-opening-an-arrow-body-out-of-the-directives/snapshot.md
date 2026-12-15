@@ -67,12 +67,6 @@ Program[0,130] sourceType="module"
 (()=>{;"use strict";return this})();(async()=>{;"use strict";x=1})();(()=>{"use strict";x=1})();
 ```
 
-## prints {"mode":"print"}: code
-
-```
-(()=>{;"use strict";return this})();(async()=>{;"use strict";x=1})();(()=>{"use strict";x=1})();
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

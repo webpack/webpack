@@ -138,7 +138,7 @@ describe("Markdown iterative walk", () => {
 					text += String(node.value());
 				}
 			});
-			const { tree } = processor.process(source, { tree: true });
+			const { tree } = processor.process(source, { mode: "tree" });
 			try {
 				expect({ entered, exited, current, deepest, text }).toEqual({
 					entered: depth,
@@ -308,7 +308,7 @@ describe("Markdown iterative walk", () => {
 			).trimEnd();
 			const { tree } = new SourceProcessor().process(
 				fixture("markdown", "editor-old"),
-				{ tree: true }
+				{ mode: "tree" }
 			);
 			let strong = 0;
 			/**
@@ -345,7 +345,7 @@ describe("Markdown iterative walk", () => {
 					node.insert("before", 0, node.child(0));
 				}
 			})
-			.process(source, { tree: true });
+			.process(source, { mode: "tree" });
 		/** @type {number[]} */
 		const seen = [];
 		try {
