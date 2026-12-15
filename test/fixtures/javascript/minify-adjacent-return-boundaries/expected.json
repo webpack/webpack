@@ -1,14 +1,18 @@
 [
 	{
-		"relation": "second pass",
-		"contains": "s.method",
-		"presets": ["default"],
-		"why": "known gap: late identical-branch folding leaves unused parameters and call arguments for the next pass"
-	},
-	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "known bug: source character frequencies change after compression, so the next pass chooses different mangled names"
+	},
+	{
+		"relation": "second pass",
+		"contains": "JSON.stringify(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: merging identical named function branches exposes an unused parameter after argument analysis. Reparsing then removes that parameter and its call arguments."
 	}
 ]
