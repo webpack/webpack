@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep variables in a value passed to an inlined identity function when minifying.
+Keep variables read in a moved value or an inlined identity call when minifying.
