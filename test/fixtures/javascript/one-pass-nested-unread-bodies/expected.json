@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{console.log(\"strict\"),console.log(\"kept\")}if(Math){(function(){consol",
+		"contains": "{console.log(\"strict\"),console.log(\"kept\")}if(Math){!function(){",
 		"presets": [
 			"default"
 		],

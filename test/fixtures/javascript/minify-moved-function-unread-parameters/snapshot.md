@@ -147,13 +147,13 @@ var out={};(function(exports){function settle(value,unused){var copy=value.slice
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var out={};(function(exports){function counts(value,unused){try{value.push(arguments.length)}catch(error){}return value}exports.settle=function(value){return function(value){var copy=value.slice();try{copy.push(1)}catch(error){}return copy}(value)},exports.counts=function(value){return counts(value)}})(out);console.log(out.settle([0]),out.counts([0]));
+var out={};!function(exports){function counts(value,unused){try{value.push(arguments.length)}catch(error){}return value}exports.settle=function(value){return function(value){var copy=value.slice();try{copy.push(1)}catch(error){}return copy}(value)},exports.counts=function(value){return counts(value)}}(out),console.log(out.settle([0]),out.counts([0]));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var out={};(function(exports){function counts(value,unused){try{value.push(arguments.length)}catch{}return value}exports.settle=function(value){return function(value){var copy=value.slice();try{copy.push(1)}catch{}return copy}(value)},exports.counts=function(value){return counts(value)}})(out);console.log(out.settle([0]),out.counts([0]));
+var out={};!function(exports){function counts(value,unused){try{value.push(arguments.length)}catch{}return value}exports.settle=function(value){return function(value){var copy=value.slice();try{copy.push(1)}catch{}return copy}(value)},exports.counts=function(value){return counts(value)}}(out),console.log(out.settle([0]),out.counts([0]));
 ```
 
 ## prints {"mode":"copy"}: code

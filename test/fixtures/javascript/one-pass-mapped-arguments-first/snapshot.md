@@ -126,13 +126,13 @@ function outer(p){(function(x){console.log(x)})(p,arguments[0]=2)}outer(1);funct
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-(function(p){(function(x){console.log(x)})(p,arguments[0]=2)})(1);(function(p){"use strict";arguments[0]=2,console.log(p)})(3);console.log(4),console.log(5);
+!function(p){!function(x){console.log(x)}(p,arguments[0]=2)}(1),function(p){"use strict";arguments[0]=2,console.log(p)}(3),console.log(4),console.log(5);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function outer(p){(function(x){console.log(x)})(p,arguments[0]=2)}outer(1);function strict(p){"use strict";arguments[0]=2,console.log(p)}strict(3);function plain(p){console.log(4),console.log(p)}plain(5);
+function outer(p){!function(x){console.log(x)}(p,arguments[0]=2)}outer(1);function strict(p){"use strict";arguments[0]=2,console.log(p)}strict(3);function plain(p){console.log(4),console.log(p)}plain(5);
 ```
 
 ## prints {"mode":"copy"}: code

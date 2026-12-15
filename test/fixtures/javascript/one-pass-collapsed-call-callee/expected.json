@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(function(o){console.log(n.read(\"second\")())})(n);console.log(n.read(\"",
+		"contains": "o){console.log(n.read(\"second\")())}(n),console.log(n.read(\"again",
 		"presets": [
 			"default"
 		],

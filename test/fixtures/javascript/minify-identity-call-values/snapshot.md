@@ -221,13 +221,13 @@ var log=[];(function(){function debugCast(value,type){return value}function read
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];(function(){function debugCast(value,type){return value}var named=debugCast(function(){});log.push(function(){let cast={a:1,b:2};return cast.a+cast.b}(),function(target){return target.c+target.inner.d}({c:3,inner:{d:4}}),11,{a:8}.a,named.name,{value:7,get:function(){return this.value}}.get())})();console.log(log.join(","));
+var log=[];!function(){function debugCast(value,type){return value}var named=debugCast(function(){});log.push(function(){let cast={a:1,b:2};return cast.a+cast.b}(),function(target){return target.c+target.inner.d}({c:3,inner:{d:4}}),11,{a:8}.a,named.name,{value:7,get:function(){return this.value}}.get())}(),console.log(log.join(","));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];(function(){function debugCast(value,type){return value}var named=debugCast(function(){});log.push(function(){let cast={a:1,b:2};return cast.a+cast.b}(),function(target){return target.c+target.inner.d}({c:3,inner:{d:4}}),11,{a:8}.a,named.name,{value:7,get:function(){return this.value}}.get())})();console.log(log.join(`,`));
+var log=[];!function(){function debugCast(value,type){return value}var named=debugCast(function(){});log.push(function(){let cast={a:1,b:2};return cast.a+cast.b}(),function(target){return target.c+target.inner.d}({c:3,inner:{d:4}}),11,{a:8}.a,named.name,{value:7,get:function(){return this.value}}.get())}(),console.log(log.join(`,`));
 ```
 
 ## prints {"mode":"copy"}: code

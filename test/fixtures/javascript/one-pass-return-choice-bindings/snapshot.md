@@ -139,13 +139,13 @@ this.window={foo:1,bar:"first",foobar:2};this.$=function(first,second){return fi
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-this.window={foo:1,bar:"first",foobar:2},this.$=function(first,second){return first+second};(function(){window.used=function(){var B=window.bar,C=window.foobar;return C===-1?B:$(B,C)}.call(this)})();console.log(window.used);
+this.window={foo:1,bar:"first",foobar:2},this.$=function(first,second){return first+second},!function(){window.used=function(){var B=window.bar,C=window.foobar;return C===-1?B:$(B,C)}.call(this)}(),console.log(window.used);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-this.window={foo:1,bar:"first",foobar:2},this.$=function(o,n){return o+n};(function(){window.used=function(){var o=window.bar,n=window.foobar;return n===-1?o:$(o,n)}.call(this)})();console.log(window.used);
+this.window={foo:1,bar:"first",foobar:2},this.$=function(o,n){return o+n},!function(){window.used=function(){var o=window.bar,n=window.foobar;return n===-1?o:$(o,n)}.call(this)}(),console.log(window.used);
 ```
 
 ## prints {"mode":"copy"}: code

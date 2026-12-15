@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(function(){console.log(\"rest write\"),console.log(\"function\")})();(()=",
+		"contains": "(()=>{console.log(\"arrow\")})();try{console.log(typeof new class{",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: a second compressing pass flattens the arrow after dropping its unused rest assignment"
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

@@ -92,7 +92,7 @@ Program[0,276] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(function(){function report(value){try{console.log(value)}catch(error){console.log("caught")}}report("logged"),report("again")})();
+!function(){function report(value){try{console.log(value)}catch(error){console.log("caught")}}report("logged"),report("again")}();
 ```
 
 ## prints {"mode":"copy"}: code

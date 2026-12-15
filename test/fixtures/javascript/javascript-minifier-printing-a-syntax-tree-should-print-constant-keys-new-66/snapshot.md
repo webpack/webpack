@@ -88,7 +88,7 @@ export var c;(function f(){(a--&&f()).p;return{get p(){c=1}}})();(function(){(fu
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export var c;(function n(){return(a--&&n()).p,{get p(){c=1}}})();(function(n){n=n&&(c=2)})();
+export var c;!function n(){return(a--&&n()).p,{get p(){c=1}}}();!function(n){n=n&&(c=2)}();
 ```
 
 ## prints {"mode":"copy"}: code

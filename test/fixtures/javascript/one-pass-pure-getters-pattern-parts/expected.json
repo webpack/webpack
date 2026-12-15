@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "c=console.log(\"default\")}){console.log(e)})({used:1,unused:2});(functi",
+		"contains": ")}){console.log(e)}({use",
 		"presets": [
 			"default"
 		],

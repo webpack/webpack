@@ -303,7 +303,7 @@ var a=1,b=2;(function(){b=a;if(a+++b--)return 1;return;var b={}})();console.log(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var a=1,b=2,read,saved;(function(){b=a,a+++b--;var b})();console.log(a,b),function(){return read=function(){return last},console.flag?1:void 0;let last}();try{console.log(read())}catch(error){console.log(error.name)}(function self(n){return n&&console.log("named",self(0)),7})(1);(function(n){return n&&console.log("arguments",arguments.callee(0)),8})(1);(function(){return eval("saved = arguments.callee"),9})();console.log("eval",saved());var thenable={get then(){return console.log("then"),function(resolve){resolve(1)}}};(async function(){return thenable})();try{(class extends(void 0){})}catch(error){console.log(error.name)}console.log("effect");
+var a=1,b=2,read,saved;!function(){b=a,a+++b--;var b}(),console.log(a,b),function(){return read=function(){return last},console.flag?1:void 0;let last}();try{console.log(read())}catch(error){console.log(error.name)}!function self(n){return n&&console.log("named",self(0)),7}(1),function(n){return n&&console.log("arguments",arguments.callee(0)),8}(1),function(){return eval("saved = arguments.callee"),9}(),console.log("eval",saved());var thenable={get then(){return console.log("then"),function(resolve){resolve(1)}}};!async function(){return thenable}();try{(class extends(void 0){})}catch(error){console.log(error.name)}console.log("effect");
 ```
 
 ## prints {"mode":"copy"}: code

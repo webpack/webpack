@@ -247,8 +247,9 @@ var keys=[]
 for(var key in object)keys.push(key+":"+object[key])
 console.log(keys.join("|"))
 Object.defineProperty(object,"fixed",{value:6,configurable:!1})
-console.log(delete object.fixed,object.fixed);(function(){"use strict"
-try{delete object.fixed}catch(e){console.log(e.name)}})()
+console.log(delete object.fixed,object.fixed)
+!function(){"use strict"
+try{delete object.fixed}catch(e){console.log(e.name)}}()
 console.log(Object.getOwnPropertyNames(object).join("|"))
 
 ```

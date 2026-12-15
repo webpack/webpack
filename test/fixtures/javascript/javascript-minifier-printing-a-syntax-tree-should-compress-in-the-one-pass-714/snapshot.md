@@ -79,5 +79,5 @@ throws: Cannot use keyword 'await' outside an async function (1:138)
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-a();function k(){b();{let n=f();g(n,n)}return 1}for(;;)(()=>{let n=f();g(n,n)})();async function q(){(function(){let n=f();await=n,g(n)})()}
+a();function k(){b();{let n=f();g(n,n)}return 1}for(;;)(()=>{let n=f();g(n,n)})();async function q(){!function(){let n=f();await=n,g(n)}()}
 ```

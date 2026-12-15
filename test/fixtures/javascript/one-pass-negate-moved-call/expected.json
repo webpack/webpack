@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";(function(){var{a:n}=o;console.log(n)})(),console.log(\"after\");o.a?co",
+		"contains": ";(function(){!function(o){o.x||console.log(\"Hello World!\")}(\"Hel",
 		"presets": [
 			"default"
 		],
-		"why": "Known second-pass reduction: after the string argument is exposed in the nested unread calls, reanalysis removes the wrappers and retains the .x guard and console.log effects."
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

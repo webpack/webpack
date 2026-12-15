@@ -192,13 +192,13 @@ var log=[];(function(){var unusedExport;unusedExport=1;unusedExport=strip;var al
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];(function(){function strip(fn,options){return delete options.extra,fn(options)}globalThis.load=function(fn,options){return options.skip?strip(fn,options):fn(options)}})();log.push(globalThis.load(function(options){return"extra"in options},{skip:!0,extra:1}));try{late;let late=()=>1;log.push(late())}catch(error){log.push(error.name)}console.log(log.join());
+var log=[];!function(){function strip(fn,options){return delete options.extra,fn(options)}globalThis.load=function(fn,options){return options.skip?strip(fn,options):fn(options)}}(),log.push(globalThis.load(function(options){return"extra"in options},{skip:!0,extra:1}));try{late;let late=()=>1;log.push(late())}catch(error){log.push(error.name)}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];(function(){function strip(fn,options){return delete options.extra,fn(options)}globalThis.load=function(fn,options){return options.skip?strip(fn,options):fn(options)}})();log.push(globalThis.load(function(options){return`extra`in options},{skip:!0,extra:1}));try{late;let late=()=>1;log.push(late())}catch(error){log.push(error.name)}console.log(log.join());
+var log=[];!function(){function strip(fn,options){return delete options.extra,fn(options)}globalThis.load=function(fn,options){return options.skip?strip(fn,options):fn(options)}}(),log.push(globalThis.load(function(options){return`extra`in options},{skip:!0,extra:1}));try{late;let late=()=>1;log.push(late())}catch(error){log.push(error.name)}console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

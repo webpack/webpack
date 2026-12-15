@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(o){\"phrase // with a quote\"===o.v&&console.log(\"matched\")})({",
+		"contains": "o){\"phrase // with a quote\"===o.v&&console.log(\"matched\")}({v:St",
 		"presets": [
 			"default"
 		],

@@ -152,33 +152,35 @@ throws: Argument name clash (1:18)
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false},"mangle":false,"module":false}: code
 
 ```
-(function(value,value){console.log("initial",value,arguments[0],arguments[1]),arguments[0]=3,console.log("first",value,arguments[0],arguments[1]),arguments[1]=4,console.log("last",value,arguments[0],arguments[1]),value=5,console.log("parameter",value,arguments[0],arguments[1])})(1,2);(function(value,value){value=6,console.log("missing",value,arguments[0],arguments[1],arguments.length)})(1);(function(value){"use strict";arguments[0]=9,console.log("strict",value,arguments[0])})(1);
+!function(value,value){console.log("initial",value,arguments[0],arguments[1]),arguments[0]=3,console.log("first",value,arguments[0],arguments[1]),arguments[1]=4,console.log("last",value,arguments[0],arguments[1]),value=5,console.log("parameter",value,arguments[0],arguments[1])}(1,2),function(value,value){value=6,console.log("missing",value,arguments[0],arguments[1],arguments.length)}(1),function(value){"use strict";arguments[0]=9,console.log("strict",value,arguments[0])}(1);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-(function(e,e){console.log("initial",e,arguments[0],arguments[1]),arguments[0]=3,console.log("first",e,arguments[0],arguments[1]),arguments[1]=4,console.log("last",e,arguments[0],arguments[1]),e=5,console.log("parameter",e,arguments[0],arguments[1])})(1,2);(function(e,e){e=6,console.log("missing",e,arguments[0],arguments[1],arguments.length)})(1);(function(e){"use strict";arguments[0]=9,console.log("strict",e,arguments[0])})(1);
+!function(e,e){console.log("initial",e,arguments[0],arguments[1]),arguments[0]=3,console.log("first",e,arguments[0],arguments[1]),arguments[1]=4,console.log("last",e,arguments[0],arguments[1]),e=5,console.log("parameter",e,arguments[0],arguments[1])}(1,2),function(e,e){e=6,console.log("missing",e,arguments[0],arguments[1],arguments.length)}(1),function(e){"use strict";arguments[0]=9,console.log("strict",e,arguments[0])}(1);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
 
 ```
-(function(value,value){console.log("initial",value,arguments[0],arguments[1]),arguments[0]=3,console.log("first",value,arguments[0],arguments[1]),arguments[1]=4,console.log("last",value,arguments[0],arguments[1]),value=5,console.log("parameter",value,arguments[0],arguments[1])})(1,2);(function(value,value){value=6,console.log("missing",value,arguments[0],arguments[1],arguments.length)})(1);(function(value){"use strict";arguments[0]=9,console.log("strict",value,arguments[0])})(1);
+!function(value,value){console.log("initial",value,arguments[0],arguments[1]),arguments[0]=3,console.log("first",value,arguments[0],arguments[1]),arguments[1]=4,console.log("last",value,arguments[0],arguments[1]),value=5,console.log("parameter",value,arguments[0],arguments[1])}(1,2),function(value,value){value=6,console.log("missing",value,arguments[0],arguments[1],arguments.length)}(1),function(value){"use strict";arguments[0]=9,console.log("strict",value,arguments[0])}(1);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
 
 ```
-(function(n,n){console.log("initial",n,arguments[0],arguments[1])
+!function(n,n){console.log("initial",n,arguments[0],arguments[1])
 arguments[0]=3
 console.log("first",n,arguments[0],arguments[1])
 arguments[1]=4
 console.log("last",n,arguments[0],arguments[1])
 n=5
-console.log("parameter",n,arguments[0],arguments[1])})(1,2);(function(n,n){n=6
-console.log("missing",n,arguments[0],arguments[1],arguments.length)})(1);(function(n){"use strict"
+console.log("parameter",n,arguments[0],arguments[1])}(1,2)
+!function(n,n){n=6
+console.log("missing",n,arguments[0],arguments[1],arguments.length)}(1)
+!function(n){"use strict"
 arguments[0]=9
-console.log("strict",n,arguments[0])})(1)
+console.log("strict",n,arguments[0])}(1)
 
 ```

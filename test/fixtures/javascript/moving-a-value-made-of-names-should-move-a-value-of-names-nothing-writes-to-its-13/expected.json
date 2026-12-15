@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){var r=async function(){var r=!t;return await 0,r}(),t=1})()",
+		"contains": "!function(){var r=async function(){var r=!t;return await 0,r}(),",
 		"presets": [
 			"default"
 		],

@@ -111,7 +111,7 @@ Program[0,374] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(function(source){console.log(source.version,(source.reads++,source.version),source.reads)})({version:2,reads:0});
+!function(source){console.log(source.version,(source.reads++,source.version),source.reads)}({version:2,reads:0});
 ```
 
 ## prints {"mode":"copy"}: code

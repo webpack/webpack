@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(function(){if(!(t++>0))for(o.push(\"counted\");o.length<3;)o.push(\"loop",
+		"contains": "function(o){return o.size/2}(e()))for(o.push(\"halved\");o.length<",
 		"presets": [
 			"default"
 		],

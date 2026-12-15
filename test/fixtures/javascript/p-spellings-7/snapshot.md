@@ -186,7 +186,7 @@ Program[0,504] sourceType="module"
 ## prints {"mode":"minify","compress":{},"ecma":2020,"mangle":false}: code
 
 ```
-(function(){function f(t){let k=t.y;return!t.x,k}console.log(f({y:1}),f({x:1,y:2}));try{(function(t){let k=t.y;throw!t.x,k})({y:3})}catch(e){console.log(e)}})();
+!function(){function f(t){let k=t.y;return!t.x,k}console.log(f({y:1}),f({x:1,y:2}));try{!function(t){let k=t.y;throw!t.x,k}({y:3})}catch(e){console.log(e)}}();
 ```
 
 ## prints {"mode":"copy"}: code

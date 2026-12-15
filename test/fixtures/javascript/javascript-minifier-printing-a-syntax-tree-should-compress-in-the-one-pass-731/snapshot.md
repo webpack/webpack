@@ -103,7 +103,7 @@ function a(...r){return 1}function b(x,...r){return x}function c(...[x]){return 
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-function a(){return 1}function b(n){return n}function c(...[n]){return 1}function d(...n){return n}function e(n,...r){return arguments}(function(){g()})();function f(/*! c */...n){return 1}
+function a(){return 1}function b(n){return n}function c(...[n]){return 1}function d(...n){return n}function e(n,...r){return arguments}!function(){g()}();function f(/*! c */...n){return 1}
 ```
 
 ## prints {"mode":"copy"}: code

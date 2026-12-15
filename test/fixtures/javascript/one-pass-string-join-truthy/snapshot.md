@@ -164,7 +164,7 @@ var log=[];function value(v){log.push(v);return v}function pick(anything){consol
 ## prints {"mode":"minify","compress":{"toplevel":true,"pure_conversions":false},"mangle":false}: code
 
 ```
-var log=[];(function(anything){console.log((""+anything,"yes")),console.log((anything+"0","Yes")),(log.push("x"),"x")+"",log.push("then")})({toString:function(){log.push("toString");return""}});try{console.log((""+function(){throw"nope"}(),"yes"))}catch(e){console.log(e)}console.log(log.join());
+var log=[];!function(anything){console.log((""+anything,"yes")),console.log((anything+"0","Yes")),(log.push("x"),"x")+"",log.push("then")}({toString:function(){log.push("toString");return""}});try{console.log((""+function(){throw"nope"}(),"yes"))}catch(e){console.log(e)}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

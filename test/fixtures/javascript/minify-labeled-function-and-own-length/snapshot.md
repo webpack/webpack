@@ -75,11 +75,11 @@ throws: Unexpected token (10:7)
 ## prints {"mode":"minify","compress":{"keep_fargs":false},"mangle":false}: code
 
 ```
-var lengths=[];(function measure(first){lengths.push(measure.length)})();var named=function count(first,second){return count.length};lengths.push(named());if(lengths.length){skip:function kept(){}}console.log(lengths.join());
+var lengths=[];!function measure(first){lengths.push(measure.length)}();var named=function count(first,second){return count.length};lengths.push(named());if(lengths.length){skip:function kept(){}}console.log(lengths.join());
 ```
 
 ## prints {"mode":"minify","compress":{"keep_fargs":false,"toplevel":true}}: code
 
 ```
-var lengths=[];(function n(e){lengths.push(n.length)})();lengths.push(function n(e,t){return n.length}());if(lengths.length){n:function kept(){}}console.log(lengths.join());
+var lengths=[];!function n(e){lengths.push(n.length)}(),lengths.push(function n(e,t){return n.length}());if(lengths.length){n:function kept(){}}console.log(lengths.join());
 ```

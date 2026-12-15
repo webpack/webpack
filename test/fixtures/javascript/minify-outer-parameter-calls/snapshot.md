@@ -131,13 +131,13 @@ Program[0,560] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(function(){var twice=function(range){var isUnder=function(accuracy){return range<=accuracy};return isUnder(0)?1:isUnder(50)?2:3};console.log(13,twice(75),twice(-1))})();
+!function(){var twice=function(range){var isUnder=function(accuracy){return range<=accuracy};return isUnder(0)?1:isUnder(50)?2:3};console.log(13,twice(75),twice(-1))}();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-(function(){var twice=function(range){var isUnder=function(accuracy){return range<=accuracy};return isUnder(0)?1:isUnder(50)?2:3};console.log(13,twice(75),twice(-1))})();
+!function(){var twice=function(range){var isUnder=function(accuracy){return range<=accuracy};return isUnder(0)?1:isUnder(50)?2:3};console.log(13,twice(75),twice(-1))}();
 ```
 
 ## prints {"mode":"copy"}: code

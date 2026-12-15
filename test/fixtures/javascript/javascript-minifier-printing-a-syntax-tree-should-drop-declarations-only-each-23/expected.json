@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "(function(){var n={};/*! keep */function u(){return n}g()})();",
+		"contains": "!function(){var n={};/*! keep */function u(){return n}g()}();",
 		"presets": [
 			"default"
 		],

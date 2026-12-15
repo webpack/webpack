@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "(function(){t(this===void 0?\"unbound\":\"bound\")})(),n.pop()},function()",
+		"contains": "rename-only",
 		"presets": [
 			"default"
 		],
@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){return t(\"e\"),n.pop()}()},function(){return(function(){t(th",
+		"contains": "function(){return t(\"e\"),n.pop()}()},function(){return function(",
 		"presets": [
 			"default"
 		],

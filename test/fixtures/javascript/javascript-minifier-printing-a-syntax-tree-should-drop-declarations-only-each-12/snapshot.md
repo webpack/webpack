@@ -49,7 +49,7 @@ Program[0,64] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(function(){var f=()=>{};(class extends f{});g()})();
+!function(){var f=()=>{};(class extends f{});g()}();
 ```
 
 ## prints {"mode":"copy"}: code

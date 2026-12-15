@@ -37,7 +37,7 @@ Program[0,23] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
-(function(){g(this)})();
+!function(){g(this)}();
 ```
 
 ## prints {"mode":"copy"}: code

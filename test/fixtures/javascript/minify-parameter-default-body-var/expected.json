@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";e=3,console.log(a(),e)})();(function(e,a=function(){return e}){var e;",
+		"contains": ";e=3,console.log(a(),e)}(),function(e,a=function(){return e}){va",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: setter inlining leaves a declaration and assignment for the next compressing pass to join"
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

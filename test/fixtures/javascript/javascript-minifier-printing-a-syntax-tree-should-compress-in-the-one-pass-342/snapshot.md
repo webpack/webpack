@@ -45,7 +45,7 @@ function f(){(function(o){g(arguments)})([1])}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){(function(n){g(arguments)})([1])}
+function f(){!function(n){g(arguments)}([1])}
 ```
 
 ## prints {"mode":"copy"}: code

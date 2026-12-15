@@ -77,7 +77,7 @@ function once(run){run()}once(function(){});(function(run){run()})(function(){})
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-(function(run){run()})(function(){});(function(run){run()})(function(){});(function(run){run(),console.log("after")})(()=>{});
+!function(run){run()}(function(){}),function(run){run()}(function(){}),function(run){run(),console.log("after")}(()=>{});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

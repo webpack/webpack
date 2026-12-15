@@ -17,7 +17,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){(function(a){if(!isArray(a))for(e(),l=isoDates.length;i<l;)",
+		"contains": "function(){!function(a){if(!isArray(a))for(e(),l=isoDates.length",
 		"presets": [
 			"default"
 		],

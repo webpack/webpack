@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "class n{}class e{}var[s]=[],o})();",
+		"contains": "class n{}class e{}var[s]=[],o}();",
 		"presets": [
 			"default"
 		],

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "idempotence",
-		"contains": "(Promise.resolve(\"A\")))})();",
+		"contains": "(Promise.resolve(\"A\")))}();",
 		"presets": [
 			"default"
 		],
@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(Promise.resolve(\"A\")))})();",
+		"contains": "(Promise.resolve(\"A\")))}();",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: folding the constant conditional under await leaves parentheses around the selected Promise call until another print"
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

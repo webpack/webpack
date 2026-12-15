@@ -274,13 +274,13 @@ var log=[];function value(name){log.push("value "+name);return{name:name,on:name
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function value(name){log.push("value "+name);return{name:name,on:name!=="b"}}function note(text){log.push(text)}value("a").on&&note("on"),note("after");var holder={made:value("c")};(holder.item=holder.made).set="set";note(holder.item.set),function(item){note("read "+item.name),note("twice "+item.name)}(value("b"));var name="outer";(function(item){var name=item.name+"!";note(name+name)})(value(name));console.log(log.join());var counter=0;(function(){counter++&&console.log("first");for(var index=0;index<2;index++)console.log(index)})();(function(evaluated){console.log(evaluated)})(eval("counter"));
+var log=[];function value(name){log.push("value "+name);return{name:name,on:name!=="b"}}function note(text){log.push(text)}value("a").on&&note("on"),note("after");var holder={made:value("c")};(holder.item=holder.made).set="set";note(holder.item.set),function(item){note("read "+item.name),note("twice "+item.name)}(value("b"));var name="outer";!function(item){var name=item.name+"!";note(name+name)}(value(name)),console.log(log.join());var counter=0;!function(){counter++&&console.log("first");for(var index=0;index<2;index++)console.log(index)}(),function(evaluated){console.log(evaluated)}(eval("counter"));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function value(name){log.push(`value `+name);return{name,on:name!==`b`}}function note(text){log.push(text)}value(`a`).on&&note(`on`),note(`after`);var holder={made:value(`c`)};(holder.item=holder.made).set=`set`;note(holder.item.set),function(item){note(`read `+item.name),note(`twice `+item.name)}(value(`b`));var name=`outer`;(function(item){var name=item.name+`!`;note(name+name)})(value(name));console.log(log.join());var counter=0;(function(){counter++&&console.log(`first`);for(var index=0;index<2;index++)console.log(index)})();(function(evaluated){console.log(evaluated)})(eval(`counter`));
+var log=[];function value(name){log.push(`value `+name);return{name,on:name!==`b`}}function note(text){log.push(text)}value(`a`).on&&note(`on`),note(`after`);var holder={made:value(`c`)};(holder.item=holder.made).set=`set`;note(holder.item.set),function(item){note(`read `+item.name),note(`twice `+item.name)}(value(`b`));var name=`outer`;!function(item){var name=item.name+`!`;note(name+name)}(value(name)),console.log(log.join());var counter=0;!function(){counter++&&console.log(`first`);for(var index=0;index<2;index++)console.log(index)}(),function(evaluated){console.log(evaluated)}(eval(`counter`));
 ```
 
 ## prints {"mode":"copy"}: code

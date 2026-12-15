@@ -79,7 +79,7 @@ function test(){for(var i=0;i<2;i++){}console.log("test",i)}var run=function(i){
 ## prints {"mode":"minify","compress":{"toplevel":true},"ecma":2020,"mangle":false}: code
 
 ```
-var run=function(i){(function(){for(var i=0;i<2;i++);console.log(`test`,i)})();console.log(i)};run(5),run(6);
+var run=function(i){!function(){for(var i=0;i<2;i++);console.log(`test`,i)}(),console.log(i)};run(5),run(6);
 ```
 
 ## prints {"mode":"copy"}: code
