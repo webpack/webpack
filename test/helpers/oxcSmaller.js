@@ -114,6 +114,7 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12191/empty-pattern-iterator/input.js",
 			"swc minifier: fixture/issues/12191/iterator-errors/input.js",
 			"swc minifier: fixture/issues/12213/shadowed-object/input.js",
+			"swc minifier: fixture/issues/12218/dynamic-spread/input.js",
 			"swc minifier: fixture/issues/arguments-canonical-index/input.js",
 			"swc minifier: fixture/issues/do-while-false-terminal-jump/labels/input.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
@@ -127,8 +128,8 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: collapse_vars/collapse_rhs_conditional_2",
 			"terser compress: collapse_vars/cond_branch_2",
 			"terser compress: collapse_vars/issue_2908",
-			"terser compress: export/name_cache_import_star_as_name_from_module",
 			"terser compress: issue-1656/f7",
+			"terser compress: object/concise_methods",
 			"terser compress: properties/issue_2208_8",
 			"terser compress: reduce_vars/unsafe_evaluate_escaped",
 			"terser compress: transform/if_return"

@@ -72,11 +72,14 @@ const SWC_SMALLER_BY_REASON = [
 		"webpack writes the same program in a spelling longer or compressing worse than swc's: `,` where swc keeps `;` between statements, operand order, `{0}` for an empty body",
 		[
 			"swc minifier: fixture/issues/12187/input.js",
+			"swc minifier: fixture/issues/12191/empty-pattern-iterator/input.js",
+			"swc minifier: fixture/issues/12191/iterator-errors/input.js",
 			"swc minifier: fixture/issues/3256/2/input.js",
 			"swc minifier: fixture/issues/6957/exponential/input.js",
 			"swc minifier: fixture/issues/6957/number-tostring/input.js",
 			"swc minifier: fixture/issues/8228/input.js",
 			"swc minifier: fixture/issues/8465/input.js",
+			"swc minifier: fixture/issues/arguments-parameter-injection-size/input.js",
 			"swc minifier: fixture/issues/drop-console-value-refs/input.js",
 			"swc minifier: fixture/issues/non-finite-number-method-call/input.js",
 			"swc minifier: fixture/projects/mootools/3/input.js",
@@ -96,6 +99,7 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: harmony/shorthand_keywords",
 			"terser compress: loops/issue_186_beautify_braces",
 			"terser compress: loops/issue_186_braces",
+			"terser compress: object/concise_methods",
 			"terser compress: pure_getters/set_immutable_5",
 			"terser compress: switch/if_else8"
 		]
