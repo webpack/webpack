@@ -60,7 +60,7 @@ Program[0,111] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
-{console.log("REQUIRE"),console.log(1)}
+console.log((console.log("REQUIRE"),1));
 ```
 
 ## prints {"mode":"copy"}: code

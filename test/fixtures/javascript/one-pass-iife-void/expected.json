@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";console.log(void 0,o.join()),o.push(\"a\"),o.push(\"b\"),console.log(void",
+		"contains": "function(){return o.push(\"declarator\"),o.join()}(),(o.push(\"assi",
 		"presets": [
 			"default"
 		],

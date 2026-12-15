@@ -137,7 +137,7 @@ function select(accept,source){var value=1;if(!accept())return value;if(source.e
 ## prints {"mode":"minify","compress":{"passes":2},"module":true,"mangle":false}: code
 
 ```
-function select(accept,source){var value=1;return accept()?(source.enabled&&(value=source.read()),console.log("after"),{value:value}):value}for(let accepted of[!1,!0])for(let enabled of[!1,!0])console.log(select(()=>accepted,{get enabled(){return console.log("test"),enabled},read:()=>(console.log("read"),2)}));
+function select(accept,source){var value=1;return accept()?(source.enabled&&(value=source.read()),console.log("after"),{value:value}):value}for(let accepted of[!1,!0])for(let enabled of[!1,!0])console.log(select(()=>accepted,{get enabled(){return console.log("test"),enabled},read(){return console.log("read"),2}}));
 ```
 
 ## prints {"mode":"copy"}: code

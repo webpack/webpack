@@ -145,6 +145,12 @@ function guard(foo,Var,open,que,bar,baz,arg0){if(!(foo instanceof Var)||open){ar
 function guard(foo,Var,open,que,bar,baz,arg0){if(!(foo instanceof Var)||open||(que||!foo||!bar)&&baz())arg0=null;return arg0}for(var open of[!0,!1])console.log(guard({},Object,open,!1,!1,()=>(console.log(`baz`),!1),1));function simple(a,b,value){return a?value=1:b&&(value=1),value}console.log(simple(!1,!0,0),simple(!1,!1,0));
 ```
 
+## prints {"mode":"minify","compress":{"conditionals":false},"mangle":false}: code
+
+```
+function guard(foo,Var,open,que,bar,baz,arg0){if(!(foo instanceof Var)||open||(que||!foo||!bar)&&baz())arg0=null;return arg0}for(var open of[!0,!1])console.log(guard({},Object,open,!1,!1,()=>(console.log("baz"),!1),1));function simple(a,b,value){if(a)value=1;else b&&(value=1);return value}console.log(simple(!1,!0,0),simple(!1,!1,0));
+```
+
 ## prints {"mode":"copy"}: code
 
 ```
@@ -167,10 +173,4 @@ function simple(a, b, value) {
 }
 console.log(simple(false, true, 0), simple(false, false, 0));
 
-```
-
-## prints {"mode":"minify","compress":{"conditionals":false},"mangle":false}: code
-
-```
-function guard(foo,Var,open,que,bar,baz,arg0){if(!(foo instanceof Var)||open||(que||!foo||!bar)&&baz())arg0=null;return arg0}for(var open of[!0,!1])console.log(guard({},Object,open,!1,!1,()=>(console.log("baz"),!1),1));function simple(a,b,value){if(a||b)value=1;return value}console.log(simple(!1,!0,0),simple(!1,!1,0));
 ```

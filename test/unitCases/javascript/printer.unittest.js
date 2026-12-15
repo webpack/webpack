@@ -552,7 +552,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		);
 		const options = { compress: {}, mangle: false };
 		const plain = minifyOnePass(source, options).code;
-		expect(plain).toBe('{console.log("REQUIRE"),console.log(1)}');
+		expect(plain).toBe('console.log((console.log("REQUIRE"),1));');
 		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
 			new SourceProcessor().process(source, {
 				...options,
@@ -563,8 +563,9 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		);
 		expect(mapped.code).toBe(plain);
 		const segments = decodeLine(mapped.map.mappings);
-		expect(segments.get(plain.indexOf("console.log"))).toEqual([1, 11]);
-		expect(segments.get(plain.lastIndexOf("console.log"))).toEqual([2, 1]);
+		expect(segments.get(plain.indexOf("console.log"))).toEqual([2, 1]);
+		// The inlined call maps where its sequence opens, to `f()`.
+		expect(segments.get(plain.indexOf("(console.log"))).toEqual([1, 11]);
 	});
 	it("should map every statement a sequence joins, into a `return` too", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");

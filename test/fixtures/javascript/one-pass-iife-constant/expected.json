@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){return 6}(n())),console.log((async()=>1)(n())instance",
+		"contains": "function(){return 8}(o.push(\"sequence\")));",
 		"presets": [
 			"default"
 		],

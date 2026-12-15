@@ -281,7 +281,7 @@ var log=[];function a(){log.push("a");return 1}function b(){log.push("b")}consol
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var o=[];function n(){return o.push("a"),1}function l(){o.push("b")}console.log((n(),l(),6)),console.log((n(),"x")),console.log((n(),l(),!0));var e=(l(),null);console.log(e,o.join()),console.log(n()),console.log((n(),6)),console.log((async()=>1)(n())instanceof Promise),console.log(function(){return arguments.length}(n(),l())),console.log((l(),n(),7),o.length);var u=(n(),l());console.log(u),console.log((o.push("kept"),7)),console.log(function(){return 8}(o.push("sequence")));
+var o=[];function n(){return o.push("a"),1}function l(){o.push("b")}console.log((n(),l(),6)),console.log((n(),"x")),console.log((n(),l(),!0)),console.log((l(),null),o.join()),console.log(n()),console.log((n(),6)),console.log((async()=>1)(n())instanceof Promise),console.log(function(){return arguments.length}(n(),l())),console.log((l(),n(),7),o.length);var e=(n(),l());console.log(e),console.log((o.push("kept"),7)),console.log(function(){return 8}(o.push("sequence")));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

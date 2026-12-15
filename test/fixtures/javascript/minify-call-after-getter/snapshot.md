@@ -165,7 +165,7 @@ const events=[];const log=console.log;const descriptor=Object.getOwnPropertyDesc
 ## prints {"mode":"minify","compress":{"pure_getters":"strict"},"mangle":false}: code
 
 ```
-const events=[],log=console.log,descriptor=Object.getOwnPropertyDescriptor(console,"log");Object.defineProperty(console,"log",{configurable:!0,get:()=>(events.push("callee"),value=>events.push(value))}),Object.defineProperty(Number.prototype,"conditionalFixtureValue",{configurable:!0,get:()=>(events.push("test"),!0)}),1..conditionalFixtureValue?console.log("yes"):console.log("no"),delete Number.prototype.conditionalFixtureValue,Object.defineProperty(console,"log",descriptor),log(events.join(","));
+const events=[],log=console.log,descriptor=Object.getOwnPropertyDescriptor(console,"log");Object.defineProperty(console,"log",{configurable:!0,get(){return events.push("callee"),value=>events.push(value)}}),Object.defineProperty(Number.prototype,"conditionalFixtureValue",{configurable:!0,get(){events.push("test");return!0}}),1..conditionalFixtureValue?console.log("yes"):console.log("no"),delete Number.prototype.conditionalFixtureValue,Object.defineProperty(console,"log",descriptor),log(events.join(","));
 ```
 
 ## prints {"mode":"copy"}: code

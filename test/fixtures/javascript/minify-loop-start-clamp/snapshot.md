@@ -214,7 +214,7 @@ function search(array,value,start){var size=array.length;start=+start||0;start=(
 ## prints {"mode":"minify","compress":{"passes":2},"module":true,"mangle":false}: code
 
 ```
-function search(array,value,start){var size=array.length;for((start=((start=+start||0)>0||-1)*Math.floor(Math.abs(start)))<0&&(start+=size)<0&&(start=0);start<size;++start)if(start in array&&array[start]===value)return start;return-1}for(let start of[void 0,NaN,1,-1,-8,20,1.2,{valueOf:()=>(console.log("coerce"),-2)}])console.log(search([1,2,3],2,start));function changed(x,n){x+=n;if(x<0)x=1;return x}console.log(changed(-4,2),changed(1,2));
+function search(array,value,start){var size=array.length;for((start=((start=+start||0)>0||-1)*Math.floor(Math.abs(start)))<0&&(start+=size)<0&&(start=0);start<size;++start)if(start in array&&array[start]===value)return start;return-1}for(let start of[void 0,NaN,1,-1,-8,20,1.2,{valueOf:()=>(console.log("coerce"),-2)}])console.log(search([1,2,3],2,start));function changed(x,n){return x+=n,x<0&&(x=1),x}console.log(changed(-4,2),changed(1,2));
 ```
 
 ## prints {"mode":"copy"}: code
