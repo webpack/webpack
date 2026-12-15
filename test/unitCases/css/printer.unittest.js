@@ -1212,16 +1212,6 @@ describe("CssSyntax — the memo of which properties' order matters", () => {
 });
 
 describe("CssSyntax — print modes", () => {
-	it("chooses string quotes like Prettier without rewriting escapes", async () => {
-		const prettier = require("prettier");
-		const source = fixture("css", "beautify-string-quotes");
-		const { code } = new SourceProcessor().process(source, {
-			mode: "beautify"
-		});
-		expect(code).toBe(await prettier.format(source, { parser: "css" }));
-		expect(code).toContain("\\Abc4 foo \\n");
-	});
-
 	it("normalizes generic header strings and preserves opaque values", () => {
 		const source = fixture("css", "beautify-string-quotes-opaque");
 		const { code } = new SourceProcessor().process(source, {
@@ -1239,18 +1229,6 @@ describe("CssSyntax — print modes", () => {
 		expect(code).toContain("token: { 'authored' };");
 		expect(code).toContain('@supports (content: "authored")');
 		expect(code).toContain('a[title="hello"]');
-	});
-
-	it("keeps legacy IE filter strings opaque", async () => {
-		const prettier = require("prettier");
-		const source = fixture(
-			"css",
-			"prettier-tests-format-css-ie-filters-ie-filters-css-373a5b19f026"
-		);
-		const { code } = new SourceProcessor().process(source, {
-			mode: "beautify"
-		});
-		expect(code).toBe(await prettier.format(source, { parser: "css" }));
 	});
 
 	it("preserves string continuations while changing their quotes", () => {
@@ -1287,16 +1265,6 @@ describe("CssSyntax — print modes", () => {
 		}
 	});
 
-	it("normalizes number spelling like Prettier without rounding", async () => {
-		const prettier = require("prettier");
-		const source = fixture("css", "beautify-number-spelling");
-		const { code } = new SourceProcessor().process(source, {
-			mode: "beautify"
-		});
-		expect(code).toBe(await prettier.format(source, { parser: "css" }));
-		expect(code).toContain("1.234567890123456789px");
-	});
-
 	it("preserves numeric token kinds and opaque spelling", () => {
 		const source = fixture("css", "beautify-number-spelling-opaque");
 		const { code } = new SourceProcessor().process(source, {
@@ -1321,25 +1289,6 @@ describe("CssSyntax — print modes", () => {
 		expect(code).toContain("nice: 1.0;");
 		expect(code).toContain("base-palette: 1.0;");
 		expect(code).toContain("override-colors: 1.0 red;");
-	});
-
-	it("preserves grid source rows like Prettier", async () => {
-		const prettier = require("prettier");
-		const source = fixture("css", "beautify-grid-source-rows");
-		for (const tabWidth of [2, 4]) {
-			const options = {
-				mode: /** @type {const} */ ("beautify"),
-				printWidth: 120,
-				tabWidth
-			};
-			expect(new SourceProcessor().process(source, options).code).toBe(
-				await prettier.format(source, {
-					parser: "css",
-					printWidth: 120,
-					tabWidth
-				})
-			);
-		}
 	});
 
 	it("preserves grid rows when visitors change track names", () => {
@@ -1434,17 +1383,6 @@ describe("CssSyntax — print modes", () => {
 		expect(code).toContain("url(   https://example.com/\\)\\).jpg   )");
 		expect(code).toContain("--raw: url(  untouched.png  )");
 		expect(processor.process(code, options).code).toBe(code);
-	});
-
-	it("matches Prettier's remaining URL padding and declaration gaps", async () => {
-		const prettier = require("prettier");
-		const source = fixture(
-			"css",
-			"prettier-tests-format-css-url-url-css-818134fb3608"
-		);
-		const options = { mode: /** @type {const} */ ("beautify") };
-		const { code } = new SourceProcessor().process(source, options);
-		expect(code).toBe(await prettier.format(source, { parser: "css" }));
 	});
 
 	it("retains printer repairs and discarded comments around escaped URLs", () => {

@@ -95,3 +95,29 @@ length 422, sha256 5cd1067a5df870da
 …
 , 1fr) auto!important;grid-template-columns:minmax(1em, 1fr) minmax(1em, 80ch) minmax(1em, 1fr);grid-template-rows:minmax(\n1em, 1fr) auto;grid:[top] 1fr\n[bottom] 2fr;grid-template-rows:\n10px 20px}"
 ```
+
+## prints {"mode":"beautify","printWidth":120,"tabWidth":4,"source":"input.css"}: code
+
+```
+length 546, sha256 1011be04823fd094
+a {
+    grid-template-areas:
+        "header header"
+        "main   sidebar"
+        "footer footer";
+    grid-template-columns:
+        [full-start] minmax(1em, 1fr)
+        [main-start] 500px
+     
+…
+max(1em, 1fr) minmax(1em, 80ch) minmax(1em, 1fr);
+    grid-template-rows:
+        minmax(1em, 1fr)
+        auto;
+    grid:
+        [top] 1fr
+        [bottom] 2fr;
+    grid-template-rows: 10px 20px;
+}
+
+```
