@@ -22,7 +22,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:b7f227f5",
 			"oxc minifier: peephole/inline.rs:inline_constant_iife_arguments:dfbac248",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:c33cbaec",
-			"oxc minifier: peephole/oxc.rs:integration:438e194f",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:b7551dcf",
 			"oxc minifier: peephole/statement_fusion.rs:fuse_into_label:0b9d916c",
 			"swc exec: issue_6899_1",
@@ -513,8 +512,7 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/jquery/15/input.js",
 			"swc minifier: fixture/projects/react/16/input.js",
 			"swc minifier: fixture/projects/underscore/8/input.js",
-			"swc minifier: fixture/projects/yui/14/input.js",
-			"swc minifier: full/size/bfb48fed563e5fb468b88b6a6670972c3ca7ee38/input.js"
+			"swc minifier: fixture/projects/yui/14/input.js"
 		]
 	],
 	[

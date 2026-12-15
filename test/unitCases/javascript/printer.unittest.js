@@ -6597,6 +6597,39 @@ describe("adjacent return folds", () => {
 	});
 });
 
+describe("spread call arguments", () => {
+	it("should expose fixed spread arguments before analyzing their parameters", () => {
+		const source = fixture("javascript", "minify-spread-call-arguments");
+		const options = { compress: {}, mangle: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).toContain("function logTheNine(){console.log(9)}");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const changed = fixture("javascript", "minify-spread-call-iterator");
+		const result = minifyOnePass(changed, options).code;
+		expect(runProgram(result)).toBe(runProgram(changed));
+		expect(result).toContain("...");
+	});
+});
+
+describe("equivalent function branches", () => {
+	it("should retain the test and one fresh allocation when function branches match", () => {
+		const source = fixture("javascript", "minify-equivalent-function-branches");
+		const options = { compress: { arrows: false }, mangle: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain("test()?");
+		expect(code).toContain("key===`delete`||key===`has`");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
 describe("returned literals after argument trimming", () => {
 	it("should replace a literal-returning call after its constant argument disappears", () => {
 		const source = fixture(

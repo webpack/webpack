@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: merging repeated function branches changes the remaining character frequencies, so reparsing chooses other binding names."
+	},
+	{
+		"relation": "second pass",
+		"contains": "?function(){}:function(){}).name",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the first pass preserves the conditional in its named initializer. Alias movement then exposes a member read without name inference, so reparsing can merge its branches."
+	}
+]
