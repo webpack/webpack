@@ -16,9 +16,9 @@ exports[`ConfigCacheTestCases optimization minify-javascript exported tests mini
 
 exports[`ConfigCacheTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve captured values beside nested functions with their own variables 2`] = `"function e(e){var t=e();return[function(){var e=t;return e.value+e.value},function(){for(var t=e(),a=0;a<t.value;a++)var r=a;return r},()=>e().value]}"`;
 
-exports[`ConfigCacheTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies of variables initialized inside a loop 1`] = `"function capture(values){let readers=[];for(var index=0;index<values.length;index++){var source=values[index];!function(){var copy=source;readers.push(()=>copy.value+copy.value)}()}return readers}"`;
+exports[`ConfigCacheTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies of variables initialized inside a loop 1`] = `"function capture(values){let readers=[];for(var index=0;index<values.length;index++){var source=values[index];(function(){var copy=source;readers.push(()=>copy.value+copy.value)})()}return readers}"`;
 
-exports[`ConfigCacheTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies of variables initialized inside a loop 2`] = `"function e(e){let t=[];for(var a=0;a<e.length;a++){var r=e[a];!function(){var e=r;t.push(()=>e.value+e.value)}()}return t}"`;
+exports[`ConfigCacheTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies of variables initialized inside a loop 2`] = `"function e(e){let t=[];for(var a=0;a<e.length;a++){var r=e[a];(function(){var e=r;t.push(()=>e.value+e.value)})()}return t}"`;
 
 exports[`ConfigCacheTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies when a generator resumes inside a loop 1`] = `"function*capture(values){for(var source of values)yield(copy=>()=>copy.value+copy.value)(source)}"`;
 
