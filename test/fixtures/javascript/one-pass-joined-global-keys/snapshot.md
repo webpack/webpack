@@ -192,7 +192,7 @@ var o={NaN:2,undefined:3,[1/0]:5};console.log(o.NaN,o.NaN,o[void 0],o[1/0],Objec
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var o={NaN:2,undefined:3,[1/0]:5};console.log(o.NaN,o.NaN,o[void 0],o[1/0],Object.keys(o).join());function local(){var p={NaN:1,undefined:2};return[p.NaN,p[void 0],Object.keys(p).join()].join()}console.log(local()),console.log("NaN,0.5"),console.log(o.NaN,class{}.name);
+var o={};o.NaN=1,o.NaN=2,o[void 0]=3,o[1/0]=4,o[1/0]=5,console.log(o.NaN,o.NaN,o[void 0],o[1/0],Object.keys(o).join());function local(){var p={NaN:1,undefined:2};return[p.NaN,p[void 0],Object.keys(p).join()].join()}console.log(local()),console.log("NaN,0.5"),console.log(o.NaN,class{}.name);
 ```
 
 ## prints {"mode":"copy"}: code

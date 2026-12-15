@@ -133,13 +133,13 @@ var seen=[];function f(){seen.push(1)}function g(x){if(x)switch("bar"){default:c
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[];function f(){seen.push(1)}function g(x){if(x)switch("bar"){default:break;f()}return 0}function h(x){switch(x){case 0:seen.push(2);case 1:break;var r}}console.log(g(1),h(0),h(1),seen);
+var seen=[];function f(){seen.push(1)}function g(x){return 0}function h(x){switch(x){case 0:seen.push(2);case 1:break;var r}}console.log(g(1),h(0),h(1),seen);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var seen=[];function f(){seen.push(1)}function g(e){if(e)switch("bar"){default:break;f()}return 0}function h(e){switch(e){case 0:seen.push(2);case 1:break;var r}}console.log(g(1),h(0),h(1),seen);
+var seen=[];function f(){seen.push(1)}function g(e){return 0}function h(e){switch(e){case 0:seen.push(2);case 1:break;var r}}console.log(g(1),h(0),h(1),seen);
 ```
 
 ## prints {"mode":"copy"}: code

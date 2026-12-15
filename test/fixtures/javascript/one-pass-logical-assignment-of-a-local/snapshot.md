@@ -220,7 +220,7 @@ var log=[];function either(value){return value||{made:!0}}function both(value){r
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2021}: code
 
 ```
-var log=[];function either(e){return e||{made:!0}}function both(e){return e&&=e.inner,log.push(e),e}function nullish(e,l){return e??=l||`fallback`,log.push(e),e}function constant(){const e=0;try{e=e||1}catch(e){return e.name}return e}var holder={set slot(e){log.push(`set`)},get slot(){return 1}};holder.slot=holder.slot||2,console.log(either(0),either(`set`),both({inner:3}),both(null),nullish(void 0,0),nullish(!1,1),constant(),log);
+var log=[];function either(t){return t||{made:!0}}function both(t){return t&&=t.inner,log.push(t),t}function nullish(t,n){return t??=n||`fallback`,log.push(t),t}function constant(){const t=0;try{t=t||1}catch(t){return t.name}return t}var holder={set slot(t){log.push(`set`)},get slot(){return 1}};holder.slot=holder.slot||2,console.log(either(0),either(`set`),both({inner:3}),both(null),nullish(void 0,0),nullish(!1,1),constant(),log);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

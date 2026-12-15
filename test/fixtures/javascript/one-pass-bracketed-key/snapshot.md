@@ -156,7 +156,7 @@ var object={[1/0]:"infinity"};object[-1/0]="negative infinity",object[void 0]="u
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var object={[1/0]:"infinity"};object[-1/0]="negative infinity",object[void 0]="undefined",object[3.14]="pi",object[-.5]="negative half",object[1e21]="large",console.log(object[1/0],object[1/0],object[-1/0]),console.log(object[void 0],object[void 0]),console.log(object[3.14],object[-.5],object[1e21],object["1e21"]),console.log(object["0.50"],object["-0"],object["01"]),console.log("text"[void 0],void 0);
+var object={};object[1/0]="infinity",object[-1/0]="negative infinity",object[void 0]="undefined",object[3.14]="pi",object[-.5]="negative half",object[1e21]="large",console.log(object[1/0],object[1/0],object[-1/0]),console.log(object[void 0],object[void 0]),console.log(object[3.14],object[-.5],object[1e21],object["1e21"]),console.log(object["0.50"],object["-0"],object["01"]),console.log("text"[void 0],void 0);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -269,13 +269,13 @@ function sum(x,y){var a,b,r=x+y;a=r*r-r;b=7;return a+b}console.log([1,2].map(sum
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log([1,2].map(function(x,y){var r=x+y;return r*r-r+7})),[1,2].forEach(function(x){console.log([x])});var order=[];function g(){return order.push("g"),1}function h(){return order.push("h"),2}console.log([0,1].map(function(){var a=g();return h()+a}),g(),h(),order.join());function twice(){console.log(0,0)}twice(),twice(),console.log([3,4].map(function(n){var a=1;return a=n,console.log(a),a}));
+console.log([1,2].map(function(x,y){var r=x+y;return r*r-r+7})),[1,2].forEach(function(x){console.log([x])});var order=[];function g(){return order.push("g"),1}function h(){return order.push("h"),2}console.log([0,1].map(function(){var a=g();return h()+a}),g(),h(),order.join());function twice(){console.log(0,0)}twice();twice(),console.log([3,4].map(function(n){var a=1;return a=n,console.log(a),a}));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function sum(x,y){var r=x+y;return r*r-r+7}console.log([1,2].map(sum));function logged(x){console.log([x])}[1,2].forEach(logged);var order=[];function g(){return order.push("g"),1}function h(){return order.push("h"),2}function both(){var a=g();return h()+a}console.log([0,1].map(both),g(),h(),order.join());function twice(){console.log(0,0)}twice(),twice();function closed(n){var a=1;return a=n,console.log(a),a}console.log([3,4].map(closed));
+function sum(x,y){var r=x+y;return r*r-r+7}console.log([1,2].map(sum));function logged(x){console.log([x])}[1,2].forEach(logged);var order=[];function g(){return order.push("g"),1}function h(){return order.push("h"),2}function both(){var a=g();return h()+a}console.log([0,1].map(both),g(),h(),order.join());function twice(){console.log(0,0)}twice();twice();function closed(n){var a=1;return a=n,console.log(a),a}console.log([3,4].map(closed));
 ```
 
 ## prints {"mode":"copy"}: code

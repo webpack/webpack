@@ -43,7 +43,7 @@ function f(){if(p)return q;if(x())return a;return a}
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function f(){return p?q:x()?a:a}
+function f(){return p?q:(x(),a)}
 ```
 
 ## prints {"mode":"copy"}: code

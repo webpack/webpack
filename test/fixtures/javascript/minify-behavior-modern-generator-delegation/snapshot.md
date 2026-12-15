@@ -273,7 +273,7 @@ console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.next()),even
 events.length=0
 iterator=outer()
 console.log(JSON.stringify(iterator.next()),JSON.stringify(iterator.throw(TypeError("body"))))
-try{console.log(JSON.stringify(iterator.next()))}catch(e){console.log(e.name)}console.log(events.join("|"),JSON.stringify(iterator.next()))
+try{console.log(JSON.stringify(iterator.next()))}catch(t){console.log(t.name)}console.log(events.join("|"),JSON.stringify(iterator.next()))
 
 ```
 

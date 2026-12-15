@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function o(o,n){return+(o*n)+1}if(\"function\"==typeof BigInt)",
+		"contains": "function o(o,n){return+(o*n)+1}if(\"function\"==typeof BigInt)try{",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known second-pass reduction: constant numeric calls fold first, leaving only the BigInt call of product. Reanalysis inlines that helper while preserving the unary plus, operand coercion and resulting TypeError."
 	}
 ]

@@ -13,6 +13,6 @@
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known bug: dropping a class keeps its static field's immediately called arrow, and only a second pass inlines that body and folds the `state` string"
 	}
 ]

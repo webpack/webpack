@@ -1,20 +1,10 @@
 [
 	{
-		"relation": "behavior",
-		"contains": "prototype",
-		"presets": ["default"],
-		"why": "the default `pure_getters` takes the read of a heritage's `prototype` as running no getter, as esbuild and oxc do; `pure_getters: false` keeps it"
-	},
-	{
 		"relation": "idempotence",
 		"contains": "rename-only",
-		"presets": ["default"],
+		"presets": [
+			"default"
+		],
 		"why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing behavior"
-	},
-	{
-		"relation": "second pass",
-		"contains": ";console.log(e.join())}",
-		"presets": ["default"],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

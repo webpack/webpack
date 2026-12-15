@@ -98,19 +98,19 @@ console.log("İ".toLowerCase().charCodeAt(0));console.log("ı".toUpperCase());co
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(105),console.log("I"),console.log("SS"),console.log("ΣΣ"),console.log("ΣΣ".toLowerCase()),console.log("İ".toUpperCase()),console.log("Ƀ".toLowerCase());
+console.log(105),console.log("I"),console.log("SS"),console.log("ΣΣ"),console.log("ΣΣ".toLowerCase()),console.log("İ"),console.log("Ƀ".toLowerCase());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log(105),console.log("I"),console.log("SS"),console.log("ΣΣ"),console.log("ΣΣ".toLowerCase()),console.log("İ".toUpperCase()),console.log("Ƀ".toLowerCase());
+console.log(105),console.log("I"),console.log("SS"),console.log("ΣΣ"),console.log("ΣΣ".toLowerCase()),console.log("İ"),console.log("Ƀ".toLowerCase());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-console.log(105),console.log("I"),console.log("SS"),console.log("ΣΣ"),console.log("ΣΣ".toLowerCase()),console.log("İ".toUpperCase()),console.log("Ƀ".toLowerCase());
+console.log(105),console.log("I"),console.log("SS"),console.log("ΣΣ"),console.log("ΣΣ".toLowerCase()),console.log("İ"),console.log("Ƀ".toLowerCase());
 ```
 
 ## prints {"mode":"copy"}: code

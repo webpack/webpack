@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{let o=(console.log(\"REQUIRE\"),1);console.log(o)}",
+		"contains": "{console.log(\"REQUIRE\"),console.log(1)}",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known bug: the original function scope keeps a block after its last local binding disappears; a second pass sees that the block has no declarations"
 	}
 ]

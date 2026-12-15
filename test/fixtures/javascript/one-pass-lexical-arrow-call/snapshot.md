@@ -142,13 +142,13 @@ throws: Binding arguments in strict mode (23:10)
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-class Base{}function countArguments(){this.count=arguments.length}class Derived extends Base{constructor(){super()}}function readThis(){return this.value}function callResult(){return(0,this.method)()}function directEval(){return(()=>eval("var local"))()}function asyncArrow(){return(async()=>arguments)()}function withParameter(){return(()=>1)()}const object={value:1,method(){return this===object}};console.log(new countArguments(1,2).count,new Derived instanceof Base,readThis.call(object),callResult.call(object),typeof directEval(),asyncArrow(1)instanceof Promise,withParameter());
+class Base{}function countArguments(){this.count=arguments.length}class Derived extends Base{constructor(){super()}}function readThis(){return this.value}function callResult(){return(0,this.method)()}function directEval(){return(()=>eval("var local"))()}function asyncArrow(){return(async()=>arguments)()}function withParameter(){return 1}const object={value:1,method(){return this===object}};console.log(new countArguments(1,2).count,new Derived instanceof Base,readThis.call(object),callResult.call(object),typeof directEval(),asyncArrow(1)instanceof Promise,withParameter());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-class Base{}function countArguments(){this.count=arguments.length}class Derived extends Base{constructor(){super()}}function readThis(){return this.value}function callResult(){return(0,this.method)()}function directEval(){return(()=>eval("var local"))()}function asyncArrow(){return(async()=>arguments)()}function withParameter(){return(()=>1)()}const object={value:1,method(){return this===object}};console.log(new countArguments(1,2).count,new Derived instanceof Base,readThis.call(object),callResult.call(object),typeof directEval(),asyncArrow(1)instanceof Promise,withParameter());
+class Base{}function countArguments(){this.count=arguments.length}class Derived extends Base{constructor(){super()}}function readThis(){return this.value}function callResult(){return(0,this.method)()}function directEval(){return(()=>eval("var local"))()}function asyncArrow(){return(async()=>arguments)()}function withParameter(){return 1}const object={value:1,method(){return this===object}};console.log(new countArguments(1,2).count,new Derived instanceof Base,readThis.call(object),callResult.call(object),typeof directEval(),asyncArrow(1)instanceof Promise,withParameter());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code

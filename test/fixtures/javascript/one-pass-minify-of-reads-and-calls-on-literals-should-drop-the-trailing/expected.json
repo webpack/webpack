@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var g=",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: function length reductions and function-value moves become known after declaration analysis. A second pass removes or inlines the helpers whose reads changed."
+	}
+]

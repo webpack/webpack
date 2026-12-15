@@ -199,13 +199,13 @@ let previous;const events=[],holder={value:4,tag(strings,value){events.push(this
 
 ```
 let previous
-const events=[],holder={value:4,tag(s,e){events.push(this===holder,Object.isFrozen(s),Object.isFrozen(s.raw))
-events.push(s[0],s.raw[0],e)
-let n=s===previous
-previous=s
-return n}}
-function site(s){return holder.tag`a\n${s}b`}console.log(site(1),site(2))
-function invalid(s){console.log(s[0]===void 0,s.raw[0])}invalid`\unicode`
+const events=[],holder={value:4,tag(e,n){events.push(this===holder,Object.isFrozen(e),Object.isFrozen(e.raw))
+events.push(e[0],e.raw[0],n)
+let o=e===previous
+previous=e
+return o}}
+function site(e){return holder.tag`a\n${e}b`}console.log(site(1),site(2))
+function invalid(e){console.log(e[0]===void 0,e.raw[0])}invalid`\unicode`
 console.log(events.join("|"))
 
 ```

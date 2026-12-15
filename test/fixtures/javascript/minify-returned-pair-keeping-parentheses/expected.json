@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function r(e,n){return e||(n?2:3)}var t=0;function u(e,n){return",
+		"contains": "return e?e:n?2:3",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known gap: nested calls first print as conditional returns; a second pass inlines their constant calls and removes the unused joined helper"
 	}
 ]

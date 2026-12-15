@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "    e(e){return e===void 0}function u(e){return e!==void 0}function n(e){r\n      -> r(e){return e.key===void 0?\"missing\":\"set\"}console.log(!0,!1,!1,!0,!1,",
+		"contains": "e(e){return e===void 0}function u(e){return e!==void 0}",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known gap: negated typeof tests first print as comparisons with void 0; a second pass folds the constant calls to before, after and spelled and removes those helpers"
 	}
 ]

@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "\"function\"==typeof Symbol&&\"symbol\"==typeof Symbol.iterator?l=fu",
+		"contains": "\"function\"==typeof Symbol&&\"symbol\"==typeof Symbol.iterator?l=function",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known second-pass reduction: after the first pass exposes the remaining assignments of helper function values, reanalysis factors their common assignment target out of the conditional."
 	}
 ]

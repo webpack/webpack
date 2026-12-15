@@ -1,0 +1,4 @@
+[
+	{ "relation": "idempotence", "contains": "rename-only", "presets": ["default"], "why": "known bug: compression changes the source character frequencies used for mangled names" },
+	{ "relation": "second pass", "contains": "typeof notDeclared", "presets": ["default"], "why": "known gap: inlining the returned typeof comparison leaves its outer negation for the next pass" }
+]

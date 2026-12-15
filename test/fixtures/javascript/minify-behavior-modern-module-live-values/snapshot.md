@@ -144,12 +144,12 @@ export let value=1;export{value as alias};export const read=()=>value;let events
 export let value=1
 export{value as alias}
 export const read=()=>value
-let e=[],a=read()
+let a=[],e=read()
 await Promise.resolve()
 value=2
-e.push(read())
-let s=await(async()=>{try{return value++}finally{e.push(read())}})()
-console.log(a,s,value,e.join("|"))
+a.push(read())
+let l=await(async()=>{try{return value++}finally{a.push(read())}})()
+console.log(e,l,value,a.join("|"))
 
 ```
 

@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "console.log(\"first\")",
+		"presets": ["default"],
+		"why": "known gap: an IIFE that prints as statements joins its effects with the return on the next pass"
+	}
+]

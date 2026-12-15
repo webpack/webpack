@@ -171,7 +171,7 @@ function make(source,flags){try{return(flags===void 0?RegExp(source):new RegExp(
 ## prints {"mode":"minify","compress":{"unsafe":true,"toplevel":true},"mangle":{"toplevel":true},"ecma":2015}: code
 
 ```
-function e(e,r){try{return(r===void 0?RegExp(e):new RegExp(e,r))+""}catch(e){return e.name}}console.log(function(){try{var e=RegExp(`(?i:a)`),r=RegExp(`(?-i:a)b`,`i`);return[e.test(`A`),r.test(`aB`)].join()}catch(e){return e.name}}()),console.log(e(`a/b`,`ig`),e(`[/]x`,`m`),e(`\\d+`));var r=/a/y,a=/\u{61}/u;console.log(r.sticky,a.test(`a`));
+function e(e,n){try{return(n===void 0?RegExp(e):new RegExp(e,n))+""}catch(e){return e.name}}console.log(function(){try{var e=RegExp(`(?i:a)`),n=RegExp(`(?-i:a)b`,`i`);return[e.test(`A`),n.test(`aB`)].join()}catch(e){return e.name}}()),console.log(e(`a/b`,`ig`),e(`[/]x`,`m`),e(`\\d+`));var n=/a/y,t=/\u{61}/u;console.log(n.sticky,t.test(`a`));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

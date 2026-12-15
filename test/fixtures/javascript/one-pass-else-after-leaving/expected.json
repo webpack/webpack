@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "    r(e,r){return e?1:r?2:3}function t(e,r,t){return e?1:r?2:t?4:3}functio\n      -> t(e,r,t){return e?1:r?2:t?4:3}function n(r){if(r)throw Error(\"a\");retu",
+		"contains": "r(e,r,t){return e?1:r?2:t?4:3}",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known gap: removing returning else branches exposes conditional-return helpers after call folding is decided; a second pass inlines the calls with constant arguments"
 	}
 ]

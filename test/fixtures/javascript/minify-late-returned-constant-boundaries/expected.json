@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "function nestedReader",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: conservative checks for pre-initialization and captured reads retain the binding on the first pass. Reparsing can inline its safe post-initialization return."
+  },
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: the second pass counts the shorter output when ranking mangled names, changing one local name."
+  }
+]

@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(n){n&&g(n)}(2)}globalThis.g=console.log,n(),n();var o;",
+		"contains": "!function(n){n&&g(n)}(2)}globalThis.g=console.log,n();n();var o;!funct",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known second-pass reduction: after the outer argument becomes the literal 2, reanalysis removes the inner conditional-call wrapper and prints g(2)."
 	}
 ]

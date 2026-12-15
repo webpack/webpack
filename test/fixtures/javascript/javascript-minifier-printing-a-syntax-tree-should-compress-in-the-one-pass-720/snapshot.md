@@ -265,7 +265,7 @@ function a(v){switch(v){case E:{let{data}=v;call(data)}}}function b(v){switch(v)
 ## prints {"mode":"minify","compress":{},"mangle":{"toplevel":false}}: code
 
 ```
-function a(c){if(c===E){let{data:a}=c;call(a)}}function b(c){if(c===E){function a(){}call(a)}}function c(c,a){if(c===E)call(c);else a()}function d(c){if(c===E)call(c)}function e(c){if(c===E){let c=h();g(c,c)}}function f(c){if(c===E){g(),h()}return 1}function i(c){switch(c){case E:}}function j(c){switch(c){case E:if(c)break;g()}}function k(c){switch(c){case E:g();break;default:m()}}
+function a(c){if(c===E){let{data:a}=c;call(a)}}function b(c){if(c===E){function a(){}call(a)}}function c(c,a){if(c===E)call(c);else a()}function d(c){c===E&&call(c)}function e(c){if(c===E){let c=h();g(c,c)}}function f(c){return c===E&&(g(),h()),1}function i(c){E}function j(c){switch(c){case E:if(c)break;g()}}function k(c){c===E?g():m()}
 ```
 
 ## prints {"mode":"copy"}: code

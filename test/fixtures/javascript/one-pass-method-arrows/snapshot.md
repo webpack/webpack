@@ -328,13 +328,13 @@ var b=5;var o={plus(a){return a+b},[["k"]](v){return[v,b]},async later(v){return
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var o={plus:a=>a+5,[["k"]]:v=>[v,5],later:async v=>await v,shaped:()=>({b:5}),logged:v=>(console.log(v),v)};console.log(o.plus(1),o.k(2).join(),o.shaped().b,o.logged(4),Object.keys(o).join()),console.log(o.plus.name,o.plus.length,typeof o.plus.prototype),o.later(3).then(function(v){console.log(v)});var p={self(){return this===p},count(){return arguments.length},text(){return typeof super.toString},__proto__(){return 1},strict(){"use strict";return typeof this},nested:()=>function(){return this}};console.log(p.self(),p.count(1,2),p.text(),p.strict(),Object.keys(p).join());try{new o.plus}catch(error){console.log(error.name)}
+var o={plus(a){return a+5},[["k"]](v){return[v,5]},async later(v){return await v},shaped(){return{b:5}},logged(v){return console.log(v),v}};console.log(o.plus(1),o.k(2).join(),o.shaped().b,o.logged(4),Object.keys(o).join()),console.log(o.plus.name,o.plus.length,typeof o.plus.prototype),o.later(3).then(function(v){console.log(v)});var p={self(){return this===p},count(){return arguments.length},text(){return typeof super.toString},__proto__(){return 1},strict(){"use strict";return typeof this},nested(){return function(){return this}}};console.log(p.self(),p.count(1,2),p.text(),p.strict(),Object.keys(p).join());try{new o.plus}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var b=5,o={plus:a=>a+b,[["k"]]:v=>[v,b],later:async v=>await v,shaped:()=>({b:b}),logged:v=>(console.log(v),v)};console.log(o.plus(1),o.k(2).join(),o.shaped().b,o.logged(4),Object.keys(o).join()),console.log(o.plus.name,o.plus.length,typeof o.plus.prototype),o.later(3).then(function(v){console.log(v)});var p={self(){return this===p},count(){return arguments.length},text(){return typeof super.toString},__proto__(){return 1},strict(){"use strict";return typeof this},nested:()=>function(){return this}};console.log(p.self(),p.count(1,2),p.text(),p.strict(),Object.keys(p).join());try{new o.plus}catch(error){console.log(error.name)}
+var b=5,o={plus(a){return a+b},[["k"]](v){return[v,b]},async later(v){return await v},shaped(){return{b:b}},logged(v){return console.log(v),v}};console.log(o.plus(1),o.k(2).join(),o.shaped().b,o.logged(4),Object.keys(o).join()),console.log(o.plus.name,o.plus.length,typeof o.plus.prototype),o.later(3).then(function(v){console.log(v)});var p={self(){return this===p},count(){return arguments.length},text(){return typeof super.toString},__proto__(){return 1},strict(){"use strict";return typeof this},nested(){return function(){return this}}};console.log(p.self(),p.count(1,2),p.text(),p.strict(),Object.keys(p).join());try{new o.plus}catch(error){console.log(error.name)}
 ```
 
 ## prints {"mode":"copy"}: code

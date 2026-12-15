@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){}(),console.log(\"after l\"),console.log(\"m\"),funct",
+		"contains": "var o=\"outer\";console.log(\"GOOD!!\"),console.log(\"undefined\",o),console",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known second-pass reduction: after unread IIFE bodies expose their reads, reanalysis propagates the retained outer string binding and drops its declaration."
 	}
 ]

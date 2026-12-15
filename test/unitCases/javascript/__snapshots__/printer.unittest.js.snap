@@ -25,17 +25,13 @@ exports[`JavaScript minifier printing a SyntaxTree should forget what the last o
 exports[`JavaScript minifier printing a SyntaxTree should keep a case's \`break\` where no \`;\` before it prints 1`] = `
 "function a(c){if(c===E){let{data:a}=c
 call(a)}}function b(c){if(c===E){function a(){}call(a)}}function c(c,a){if(c===E)call(c)
-else a()}function d(c){if(c===E)call(c)}function e(c){switch(c){case E:{let c=h()
+else a()}function d(c){c===E&&call(c)}function e(c){switch(c){case E:{let c=h()
 g(c,c)
-break}}}function f(c){switch(c){case E:g(),h()
-break}return 1}function i(c){switch(c){case E:}}function j(c){switch(c){case E:if(c)break
-g()
-break}}function k(c){switch(c){case E:g()
-break
-default:m()}}"
+break}}}function f(c){return c===E&&(g(),h()),1}function i(c){E}function j(c){switch(c){case E:if(c)break
+g()}}function k(c){c===E?g():m()}"
 `;
 
-exports[`JavaScript minifier printing a SyntaxTree should keep the names a global pattern keeps, however often it is asked 1`] = `"function keepMe(){}function keepToo(){}function e(){}g(keepMe,keepToo,e),g(keepMe,keepToo,e);"`;
+exports[`JavaScript minifier printing a SyntaxTree should keep the names a global pattern keeps, however often it is asked 1`] = `"function keepMe(){}function keepToo(){}function e(){}g(keepMe,keepToo,e);g(keepMe,keepToo,e);"`;
 
 exports[`JavaScript minifier printing a SyntaxTree should map every statement a sequence joins, into a \`return\` too 1`] = `"function f(o){return g(o),function(){h(arguments)}(),k(o.x),m(o.y),n(o)}a(),b(),work(),f();"`;
 
@@ -47,7 +43,7 @@ exports[`JavaScript minifier printing a SyntaxTree should map what the one pass 
 
 exports[`JavaScript minifier printing a SyntaxTree should map what the one pass joins of templates and of alike branches 2`] = `"function f(c){g(),h()}"`;
 
-exports[`JavaScript minifier printing a SyntaxTree should print a part a node prints as without the parentheses it took as that node's operand 1`] = `"const s=(g(),h());g(),h(),g(),h(),a,b,f([a]=[1],({b}={b:2}),([c]=[1])),x=a?y=1:c,x=(a||f(),c),g\`\`,(a,b)\`\`,(x={}.y)(()=>{}),a=- -b,a in b,c,x=!a&&b in c,x=a<b&&c,b||!c||f(),a(),- -b;(void g());({a:g()}).b.c();({m(){}}).m()?a():b();(function(){g()})()==x;x=function(){g()}()==x,a=c;function k(i){return i++**2}function n(){return 1..a}x=new[1,2],x=new function(){this.b=1},k(1),n(),x={k:a=1,[b=1]:1},x=(a||f(1)(2),c);if(x=a?c:(g()+1,c))c(),y();x=new F(1);"`;
+exports[`JavaScript minifier printing a SyntaxTree should print a part a node prints as without the parentheses it took as that node's operand 1`] = `"const s=(g(),h());g(),h(),g(),h(),a,b,f([a]=[1],({b}={b:2}),([c]=[1])),x=a?y=1:c,x=(a||f(),c),g\`\`,(a,b)\`\`,(x={}.y)(()=>{}),a=- -b,a in b,c,x=!a&&b in c,x=a<b&&c,b||!c||f(),a(),- -b;(void g());({a:g()}).b.c();({m(){}}).m()?a():b();(function(){g()})()==x;x=function(){g()}()==x,a=c;function k(i){return i++**2}function n(){return 1..a}x=new[1,2],x=new function(){this.b=1},k(1),n(),x={k:a=1,[b=1]:1},x=(a||f(1)(2),c);if(x=(a||g()+1,c))c(),y();x=new F(1);"`;
 
 exports[`JavaScript minifier printing a SyntaxTree should print alone the comments it keeps, however they are chosen 1`] = `"/*! a */f();g();"`;
 
@@ -219,7 +215,7 @@ exports[`one-pass minify of reads and calls on literals should keep only what th
 
 exports[`one-pass minify of reads and calls on literals should merge the calls an \`if\` returns or throws from both branches 1`] = `"function f(a){return[a]}function r(x){return f(x?1:2)}function t(x){throw f(x?1:2)}function n(x){return new f(x?2:1)}function c(x,y){return x?0:f(y?1:2)}g(r,t,n,c);"`;
 
-exports[`one-pass minify of reads and calls on literals should merge the calls an \`if\` returns or throws from both branches 2`] = `"function f(a){return[a]}function l(x){return x?f({a:1,b:2}):f({c:3,d:4})}function s(x){return x?f(1):f(2)}g(l,s);"`;
+exports[`one-pass minify of reads and calls on literals should merge the calls an \`if\` returns or throws from both branches 2`] = `"function f(a){return[a]}function l(x){return f(x?{a:1,b:2}:{c:3,d:4})}function s(x){return f(x?1:2)}g(l,s);"`;
 
 exports[`one-pass minify of reads and calls on literals should merge the calls of a conditional differing in what one spread spreads 1`] = `"let x=g(),b=h();b(...x?c:d),b(...x||c),b(1,...x?c:d,2),new b(...x?c:d),x?b(...c):b(d),x?b(1,2):b(...d);"`;
 
@@ -285,15 +281,15 @@ exports[`one-pass minify, family P round 7 should pair an \`if\` leaving with th
 
 exports[`one-pass minify, family P round 7 should print a call in place passed \`this\` as its statements 1`] = `"function Item(name){if(!(this instanceof Item))throw TypeError(\\"Cannot call a class as a function\\");this.name=name}console.log(new Item(\\"item\\").name);try{Item(\\"called\\")}catch(error){console.log(error.message)}function Short(value){console.log({self:typeof this}),this.value=value}console.log(new Short(1).value);function Deletes(){console.log(!1)}new Deletes;var Expressed=function(){this.kept=1};console.log((new Expressed).kept);class Base{}class Derived extends Base{constructor(){super();var arrow=()=>{this.set=1};arrow(),arrow()}}console.log((new Derived).set),console.log(typeof this);class Early extends Base{constructor(){!function(self){console.log(\\"before\\"),self.early=1}(this),super()}}try{new Early}catch(error){console.log(error.constructor.name)}"`;
 
-exports[`one-pass minify, family R round 7 should count a constant's reads that are computed keys as printing its value as cheaply 1`] = `"export function keys(o){let{_foo:k}=o;return[{_foo:o._foo,k},class{_foo(){return o._foo}static _foo=1},o[1],o[1],o[\`a-b\`],o[\`a-b\`],{\\"a-b\\":1},{\\"a-b\\":2},o.x]}export function plain(o){return[o._bar,o._bar,{[o.x]:\`_bar\`,k:\`_bar\`},\`_bar\`.big,\`_bar\`[o.i]]}"`;
+exports[`one-pass minify, family R round 7 should count a constant's reads that are computed keys as printing its value as cheaply 1`] = `"export function keys(t){let{_foo:k}=t;return[{_foo:t._foo,k},class{_foo(){return t._foo}static _foo=1},t[1],t[1],t[\`a-b\`],t[\`a-b\`],{\\"a-b\\":1},{\\"a-b\\":2},t.x]}export function plain(t){return[t._bar,t._bar,{[t.x]:\`_bar\`,k:\`_bar\`},\`_bar\`.big,\`_bar\`[t.i]]}"`;
 
-exports[`one-pass minify, family R round 7 should count a constant's reads that are computed keys as printing its value as cheaply 2`] = `"export function keys(o){let t=\`_foo\`,{[t]:k}=o;return[{[t]:o[t],k},class{[t](){return o[t]}static[t]=1},o[1],o[1],o[\`a-b\`],o[\`a-b\`],{[\`a-b\`]:1},{[\`a-b\`]:2},o.x]}export function plain(o){return[o._bar,o._bar,{[o.x]:\`_bar\`,k:\`_bar\`},\`_bar\`.big,\`_bar\`[o.i]]}"`;
+exports[`one-pass minify, family R round 7 should count a constant's reads that are computed keys as printing its value as cheaply 2`] = `"export function keys(t){let n=\`_foo\`,{[n]:k}=t;return[{[n]:t[n],k},class{[n](){return t[n]}static[n]=1},t[1],t[1],t[\`a-b\`],t[\`a-b\`],{[\`a-b\`]:1},{[\`a-b\`]:2},t.x]}export function plain(t){return[t._bar,t._bar,{[t.x]:\`_bar\`,k:\`_bar\`},\`_bar\`.big,\`_bar\`[t.i]]}"`;
 
-exports[`one-pass minify, family R round 7 should count a constant's reads that are computed keys as printing its value as cheaply 3`] = `"export function keys(o){let t=\`_foo\`,{[\`_foo\`]:k}=o;return[{[\`_foo\`]:o._foo,k},class{[\`_foo\`](){return o._foo}static[\`_foo\`]=1},o[1],o[1],o[\`a-b\`],o[\`a-b\`],{[\`a-b\`]:1},{[\`a-b\`]:2},o.x]}export function plain(o){return[o._bar,o._bar,{[o.x]:\`_bar\`,k:\`_bar\`},\`_bar\`.big,\`_bar\`[o.i]]}"`;
+exports[`one-pass minify, family R round 7 should count a constant's reads that are computed keys as printing its value as cheaply 3`] = `"export function keys(t){let n=\`_foo\`,{[\`_foo\`]:k}=t;return[{[\`_foo\`]:t._foo,k},class{[\`_foo\`](){return t._foo}static[\`_foo\`]=1},t[1],t[1],t[\`a-b\`],t[\`a-b\`],{[\`a-b\`]:1},{[\`a-b\`]:2},t.x]}export function plain(t){return[t._bar,t._bar,{[t.x]:\`_bar\`,k:\`_bar\`},\`_bar\`.big,\`_bar\`[t.i]]}"`;
 
 exports[`one-pass minify, family R round 7 should print a \`return\` pair with a boolean as \`||\` or \`&&\` 1`] = `"function or(t,e){return t===0||e.length}function and(t,e){return t>1&&e.length}function orElse(t,e){return t===0||e.length}function andElse(t,e){return t>1&&e.length}function wrapped(a,b,e){return(a?b<0:b>9)||e.length}function setting(a,b,e){return(b?b<0:b>9)||e.length}function value(t,e){return t?!0:e.length}for(let t of[0,1,2,-1,10])console.log(or(t,\\"ab\\"),and(t,\\"ab\\"),orElse(t,\\"ab\\"),andElse(t,\\"ab\\")),console.log(wrapped(t,t,\\"ab\\"),setting(t,t,\\"ab\\"),value(t,\\"ab\\"));"`;
 
-exports[`one-pass minify, family R round 7 should print a \`return\` pair with a boolean as \`||\` or \`&&\` 2`] = `"function f(t,e){return t!==0&&e.length}function g(t,e){return t>1?e.length:!0}"`;
+exports[`one-pass minify, family R round 7 should print a \`return\` pair with a boolean as \`||\` or \`&&\` 2`] = `"function f(t,e){return t!==0&&e.length}function g(t,e){return!(t>1)||e.length}"`;
 
 exports[`one-pass minify, family S round 8 should keep a call in place returning an anonymous function where its place would name it, where \`keepFnames\` keeps names 1`] = `"var made=function(){return function(){}}(),arrow=(()=>()=>1)();console.log(made.name,arrow.name,[()=>1][0].name);"`;
 
@@ -399,11 +395,11 @@ exports[`one-pass minify, family V round 8 should join a \`var\` set by both bra
 
 exports[`one-pass minify, family V round 8 should print a \`return\` pair giving its test back as \`||\` 1`] = `"function first(value,fallback){return value||fallback()}console.log(first(\\"given\\",String),first(\\"\\",()=>\\"fallback\\"));function withElse(value){return value||\\"else\\"}console.log(withElse(1),withElse(0));function joined(value,other){return value||other||\\"none\\"}console.log(joined(1,2),joined(0,2),joined(0,0));function conditional(value,other){return value?value:other?\\"yes\\":\\"no\\"}console.log(conditional(1,0),conditional(0,1),conditional(0,0));function nullish(value,other){return value?value:other??\\"nullish\\"}console.log(nullish(1,2),nullish(0,null));function differs(value,other){return value?other:\\"differs\\"}console.log(differs(1,2),differs(0,2));function commentedValue(value,other){return value?/*! value */value:other}console.log(commentedValue(1,2),commentedValue(0,2));"`;
 
-exports[`one-pass minify, family V round 8 should print a \`return\` pair giving its test back as \`||\` 2`] = `"function f(v,o){return v?v:o&&o.length}function g(v,o){/*! c */return v?v:o}"`;
+exports[`one-pass minify, family V round 8 should print a \`return\` pair giving its test back as \`||\` 2`] = `"function f(v,o){return v||o&&o.length}function g(v,o){/*! c */return v?v:o}"`;
 
 exports[`one-pass minify, family W round 8 should drop what follows a \`switch\` folding to a branch that always leaves 1`] = `"const mode=\\"production\\";function picked(){for(let item of[1])console.log(item);console.log(\\"production\\");return\\"expected\\"}function broken(){console.log(\\"broken\\");return\\"after\\"}function hoisting(){return later;var later=1}function labeled(flag){label:{if(flag)break label;return\\"labeled\\"}return\\"rest\\"}console.log(picked(),broken(),hoisting(),labeled(1),labeled(0));"`;
 
-exports[`one-pass minify, family W round 8 should print an arrow body ending in an \`if\` returning in its \`else\` too as one \`?:\` 1`] = `"const pick=value=>value?\\"yes\\":\\"no\\",chain=value=>value===1?\\"one\\":value===2?\\"two\\":\\"many\\",object=value=>value?1:2,hoisted=value=>{if(!value)return 2},folded=value=>({a:value}.a()?1:2);console.log(pick(1),pick(0),chain(1),chain(2),chain(3)),console.log(object(1),object(0),hoisted(1),hoisted(0),folded(()=>1),folded(()=>0));"`;
+exports[`one-pass minify, family W round 8 should print an arrow body ending in an \`if\` returning in its \`else\` too as one \`?:\` 1`] = `"const pick=value=>value?\\"yes\\":\\"no\\",chain=value=>value===1?\\"one\\":value===2?\\"two\\":\\"many\\",object=value=>value?1:2,hoisted=value=>value?void 0:2,folded=value=>({a:value}.a()?1:2);console.log(pick(1),pick(0),chain(1),chain(2),chain(3)),console.log(object(1),object(0),hoisted(1),hoisted(0),folded(()=>1),folded(()=>0));"`;
 
 exports[`one-pass minify, family W round 8 should print the expressions opening an arrow body before its \`return\` chain as one sequence 1`] = `"const log=value=>console.log(\\"log\\",value),sequence=value=>(log(value),value?1:2),several=value=>(log(value),value>1?log(value):log(-value),value?1:value===0?0:2),ambiguous=value=>value?1:2;console.log(sequence(1),sequence(0),several(2),several(0),ambiguous(1));"`;
 
@@ -478,17 +474,17 @@ exports[`one-pass minify, family Y round 9 should merge the tests of a chain of 
 
 exports[`one-pass minify, family Y round 9 should merge the tests of nested \`if\`s printing as a conditional sharing a branch 1`] = `"function x(){console.log(\\"x\\")}function y(){console.log(\\"y\\")}function nested(a,b,c){a&&(b||c)?x():y()}nested(1,0,1),nested(0,1,1),3||nested?x():y();"`;
 
-exports[`one-pass minify, family Z round 9 should join the tests of \`if\`s returning or throwing the same before a last exit with \`||\` 1`] = `"function label(node){return node.type===\\"a\\"||node.type===\\"b\\"&&node.flag||!node.type?node.value.name:\\"other\\"}function check(node){throw node.bad||node.type==null?Error(\\"invalid \\"+node.type):TypeError(\\"unknown \\"+node.type)}function pick(a,b,c){return(a??b)||(b??c)||(a=b)?String(c):String(a)}const nodes=[{type:\\"a\\",value:{name:\\"x\\"}},{type:\\"b\\",flag:!0,value:{name:\\"y\\"}},{type:\\"b\\",value:{name:\\"z\\"}},{value:{name:\\"w\\"}}];for(let node of nodes)console.log(label(node));for(let node of[{bad:!0,type:\\"q\\"},{},{type:\\"r\\"}])try{check(node)}catch(error){console.log(error.message)}console.log(pick(null,0,1),pick(null,null,2),pick(null,null,null));"`;
+exports[`one-pass minify, family Z round 9 should join the tests of \`if\`s returning or throwing the same before a last exit with \`||\` 1`] = `"function label(node){return node.type===\\"a\\"||node.type===\\"b\\"&&node.flag?node.value.name:node.type?\\"other\\":node.value.name}function check(node){throw node.bad||node.type==null?Error(\\"invalid \\"+node.type):TypeError(\\"unknown \\"+node.type)}function pick(a,b,c){return(a??b)||(b??c)||(a=b)?String(c):String(a)}const nodes=[{type:\\"a\\",value:{name:\\"x\\"}},{type:\\"b\\",flag:!0,value:{name:\\"y\\"}},{type:\\"b\\",value:{name:\\"z\\"}},{value:{name:\\"w\\"}}];for(let node of nodes)console.log(label(node));for(let node of[{bad:!0,type:\\"q\\"},{},{type:\\"r\\"}])try{check(node)}catch(error){console.log(error.message)}console.log(pick(null,0,1),pick(null,null,2),pick(null,null,null));"`;
 
-exports[`one-pass minify, family Z round 9 should join the tests of \`if\`s returning or throwing the same before a last exit with \`||\` 2`] = `"function f(a,b){return a||!b?o.value:g()}"`;
+exports[`one-pass minify, family Z round 9 should join the tests of \`if\`s returning or throwing the same before a last exit with \`||\` 2`] = `"function f(a,b){return a?o.value:b?g():o.value}"`;
 
 exports[`one-pass minify, family Z round 9 should join the tests of \`if\`s returning or throwing the same before a last exit with \`||\` 3`] = `"function f(){return g()||c?o.value:d()}"`;
 
-exports[`one-pass minify, family Z round 9 should keep \`?:\` of \`if\`s returning the same where another fold or gzip favors it 1`] = `"function f(a,b){return a?x.y:b?x.y:g()}"`;
+exports[`one-pass minify, family Z round 9 should keep \`?:\` of \`if\`s returning the same where another fold or gzip favors it 1`] = `"function f(a,b){return a||b?x.y:g()}"`;
 
-exports[`one-pass minify, family Z round 9 should keep \`?:\` of \`if\`s returning the same where another fold or gzip favors it 2`] = `"function f(a,b){return a?!0:b?!0:c()}"`;
+exports[`one-pass minify, family Z round 9 should keep \`?:\` of \`if\`s returning the same where another fold or gzip favors it 2`] = `"function f(a,b){return a||b?!0:c()}"`;
 
-exports[`one-pass minify, family Z round 9 should keep \`?:\` of \`if\`s returning the same where another fold or gzip favors it 3`] = `"function f(a,b){return a?o.value:o.value}"`;
+exports[`one-pass minify, family Z round 9 should keep \`?:\` of \`if\`s returning the same where another fold or gzip favors it 3`] = `"function f(a,b){return o.value}"`;
 
 exports[`one-pass minify, family Z round 9 should keep \`?:\` of \`if\`s returning the same where another fold or gzip favors it 4`] = `"function f(a,value){return a?value:value||g()}"`;
 

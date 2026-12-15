@@ -188,13 +188,13 @@ Program[0,489] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-(()=>{function*gen(label){console.log(label),yield 1}[...gen("a")],[...gen("b")],console.log(1),console.log([...function*(){yield 2}()]),(async()=>3)().then(console.log);let kept={run(){return this},go(){}};kept.run(),kept.go()})();
+(()=>{function*gen(label){console.log(label),yield 1}[...gen("a")],[...gen("b")],console.log(1),console.log([...function*(){yield 2}()]),async function(){return 3}().then(console.log);let kept={run(){return this},go(){}};kept.run(),kept.go()})();
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-(()=>{function*gen(label){console.log(label),yield 1}[...gen(`a`)],[...gen(`b`)],console.log(1),console.log([...function*(){yield 2}()]),(async()=>3)().then(console.log);let kept={run(){return this},go(){}};kept.run(),kept.go()})();
+(()=>{function*gen(label){console.log(label),yield 1}[...gen(`a`)],[...gen(`b`)],console.log(1),console.log([...function*(){yield 2}()]),async function(){return 3}().then(console.log);let kept={run(){return this},go(){}};kept.run(),kept.go()})();
 ```
 
 ## prints {"mode":"copy"}: code

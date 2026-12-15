@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n=e=>e?1:2,t=e=>{if(!e)return 2},l=e=>({a:e}.a()?1:2);consol",
+		"contains": "r=e=>e?1:2,n=e=>e?void 0:2",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known gap: the object arrow first prints as a conditional return; a second pass folds its constant calls and removes that arrow"
 	}
 ]

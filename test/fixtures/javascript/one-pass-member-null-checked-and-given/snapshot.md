@@ -166,7 +166,7 @@ function size(options){return options.size??10}function swapped(options){return 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020}: code
 
 ```
-function size(n){return n.size??10}function swapped(n){return n.size??10}function nested(n){return n.a.b??`none`}var counter={count:0,get next(){return++this.count}};function getter(){return counter.next!=null?counter.next:0}console.log(size({size:0}),size({}),swapped({size:null}),nested({a:{b:!1}}),getter());
+function size(e){return e.size??10}function swapped(e){return e.size??10}function nested(e){return e.a.b??`none`}var counter={count:0,get next(){return++this.count}};function getter(){return counter.next!=null?counter.next:0}console.log(size({size:0}),size({}),swapped({size:null}),nested({a:{b:!1}}),getter());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
