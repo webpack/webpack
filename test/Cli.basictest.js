@@ -128,6 +128,32 @@ describe("Cli", () => {
 				"Conflicting schema for foo[] (#/properties/foo/oneOf/1/items) with string type"
 			);
 		});
+
+		it("gives each tuple item its own index", () => {
+			/** @type {Partial<Schema>} */
+			const schema = {
+				type: "object",
+				properties: {
+					pair: {
+						type: "array",
+						items: [
+							{ type: "string", description: "a" },
+							{ type: "number", description: "b" }
+						]
+					}
+				}
+			};
+
+			const args = getArguments(/** @type {Schema} */ (schema));
+
+			expect(Object.keys(args)).toEqual(["pair-0", "pair-1"]);
+			expect(args["pair-0"].configs).toEqual([
+				expect.objectContaining({ type: "string", path: "pair.0" })
+			]);
+			expect(args["pair-1"].configs).toEqual([
+				expect.objectContaining({ type: "number", path: "pair.1" })
+			]);
+		});
 	});
 
 	describe("processArguments", () => {
