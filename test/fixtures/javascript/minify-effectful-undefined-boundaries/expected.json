@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only:",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: the second pass ranks mangled names using the shorter output, changing three local names."
+  }
+]

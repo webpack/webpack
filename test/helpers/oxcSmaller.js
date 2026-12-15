@@ -173,7 +173,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: terser_drop_unused_issue_t161_top_retain_15",
 			"swc exec: terser_destructuring_destructuring_assign_of_computed_key",
 			"swc exec: terser_issue_1639_issue_1639_1",
-			"swc exec: terser_functions_issue_2898",
 			"swc exec: terser_functions_issue_2783",
 			"swc exec: issue_11078_math_constant_folding"
 		]
@@ -320,8 +319,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
 		[
-			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:97e094a0",
-			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:56aac854"
+			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:97e094a0"
 		]
 	],
 	[
@@ -382,10 +380,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc goes further than webpack on what terser's `functions` tests cover",
-		[
-			"terser compress: functions/issue_2783",
-			"terser compress: functions/issue_2898"
-		]
+		["terser compress: functions/issue_2783"]
 	],
 	[
 		"oxc reads a global twice as one value, as in `a ? b : a` to `a && b` or `a === null || a === void 0` to `a == null`, where webpack takes a global for a getter that may answer each read anew",
