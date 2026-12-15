@@ -156,3 +156,19 @@ describe("getSourceMappingURL", () => {
 		}
 	);
 });
+
+describe("getSourceMappingURL with percent escapes", () => {
+	it("should decode a relative url once", () => {
+		expect(
+			getSourceMappingURL("//# sourceMappingURL=main%2550.js.map")
+				.sourceMappingURL
+		).toBe("main%50.js.map");
+	});
+
+	it("should leave a `file:` url for `fileURLToPath` to decode", () => {
+		expect(
+			getSourceMappingURL("//# sourceMappingURL=file:///dist/main%2550.js.map")
+				.sourceMappingURL
+		).toBe("file:///dist/main%2550.js.map");
+	});
+});

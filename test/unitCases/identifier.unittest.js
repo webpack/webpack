@@ -510,24 +510,34 @@ describe("util/identifier", () => {
 		}
 	});
 
-	describe("escapeFilenameForUrl", () => {
+	describe("toFileUrl", () => {
 		it("keeps a filename without a percent sign", () => {
 			const filename = "a b.js?v=1#x";
-			expect(identifierUtil.escapeFilenameForUrl(filename)).toBe(filename);
+			expect(identifierUtil.toFileUrl(filename)).toBe(filename);
 		});
 
 		it("escapes each percent sign of the path", () => {
-			expect(identifierUtil.escapeFilenameForUrl("dir%41/a%2F.js")).toBe(
+			expect(identifierUtil.toFileUrl("dir%41/a%2F.js")).toBe(
 				"dir%2541/a%252F.js"
 			);
 		});
 
 		it("keeps the query and fragment as written", () => {
-			expect(identifierUtil.escapeFilenameForUrl("a%41.js?v=%2F#%41")).toBe(
+			expect(identifierUtil.toFileUrl("a%41.js?v=%2F#%41")).toBe(
 				"a%2541.js?v=%2F#%41"
 			);
-			expect(identifierUtil.escapeFilenameForUrl("a%41.js#%41")).toBe(
-				"a%2541.js#%41"
+			expect(identifierUtil.toFileUrl("a%41.js#%41")).toBe("a%2541.js#%41");
+		});
+
+		it("puts the base before the file without escaping it", () => {
+			expect(identifierUtil.toFileUrl("a%41.js", "/a%20b/")).toBe(
+				"/a%20b/a%2541.js"
+			);
+			expect(identifierUtil.toFileUrl("a.js?v=%41", "/a%20b/")).toBe(
+				"/a%20b/a.js?v=%41"
+			);
+			expect(identifierUtil.toFileUrl("a%41.js?v", "/a%20b/")).toBe(
+				"/a%20b/a%2541.js?v"
 			);
 		});
 	});
