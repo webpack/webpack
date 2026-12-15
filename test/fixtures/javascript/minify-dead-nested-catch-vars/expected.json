@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "return e",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: the regenerated bare declarations still carry the original initializer analysis on the first pass. Reparsing proves their undefined values and reduces the surrounding function call."
+  }
+]

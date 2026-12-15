@@ -6647,6 +6647,67 @@ describe("adjacent return folds", () => {
 	});
 });
 
+describe("logical assignment bodies", () => {
+	it("should use the logical spelling for guarded assignments", () => {
+		const source = fixture("javascript", "minify-logical-assignment-bodies");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain("if(b)");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should preserve lexical scope, key conversion and throwing heritage", () => {
+		const source = fixture(
+			"javascript",
+			"minify-logical-assignment-boundaries"
+		);
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("dead nested catch var hoists", () => {
+	it("should keep the function binding while removing unreachable catch bodies", () => {
+		const source = fixture("javascript", "minify-dead-nested-catch-vars");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain("try{}catch");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should retain live catch writes, initialized bindings and global declarations", () => {
+		const source = fixture("javascript", "minify-dead-nested-catch-boundaries");
+		for (const compress of [
+			{},
+			{ unused: false },
+			{ ie8: true },
+			{ toplevel: true, topRetain: ["untouchedGlobal"] }
+		]) {
+			const options = { compress, mangle: false, module: false, ecma: 2020 };
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
 describe("parenthesized unread function calls", () => {
 	it("should keep parentheses by default and honor explicit IIFE negation", () => {
 		const source = fixture("javascript", "minify-parenthesized-iifes");

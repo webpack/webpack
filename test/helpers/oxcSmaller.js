@@ -103,7 +103,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:83d430dd",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_try_catch_termination:ed5edc58",
 			"swc exec: terser_arguments_modified",
-			"swc exec: terser_collapse_vars_cond_branch_2",
 			"swc exec: terser_reduce_vars_unsafe_evaluate_escaped",
 			"swc minifier: benches-full/three.js",
 			"swc minifier: fixture/issues/10412/input.js",
@@ -123,8 +122,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: pass-1/5/input.js",
 			"terser compress: asm/asm_mixed",
 			"terser compress: collapse_vars/collapse_rhs_conditional_2",
-			"terser compress: collapse_vars/cond_branch_2",
-			"terser compress: collapse_vars/issue_2908",
 			"terser compress: export/name_cache_import_star_as_name_from_module",
 			"terser compress: issue-1656/f7",
 			"terser compress: properties/issue_2208_8",
@@ -144,8 +141,7 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:0450771d",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:6ef0e0fe",
 			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:de00fe20",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:faa2a526",
-			"oxc minifier: peephole/substitute_alternate_syntax.rs:optional_catch_binding:77f8dcfe"
+			"oxc minifier: peephole/substitute_alternate_syntax.rs:test_fold_literal_object_constructors:faa2a526"
 		]
 	],
 	[
@@ -290,7 +286,6 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc drops more unused declarations, as oxc's `peephole/remove_unused_declaration.rs` tests show",
 		[
 			"oxc minifier: peephole/remove_unused_declaration.rs:keep_class_cycle_with_wrapped_arrow_heritage:289c61a1",
-			"oxc minifier: peephole/remove_unused_declaration.rs:regenerated_var_links_enclosing_catch:6442c2c3",
 			"oxc minifier: peephole/remove_unused_declaration.rs:regenerated_var_preserves_surviving_catch_binding:ab4d900a",
 			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_variable_declaration:0eed9e73"
 		]
@@ -483,10 +478,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, or an alias of another binding",
-		[
-			"swc minifier: fixture/issues/10807/input.js",
-			"swc minifier: fixture/issues/firebase/dist/1/input.js"
-		]
+		["swc minifier: fixture/issues/firebase/dist/1/input.js"]
 	],
 	[
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
