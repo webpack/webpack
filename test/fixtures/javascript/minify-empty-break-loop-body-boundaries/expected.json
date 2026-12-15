@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "for(;n<3;n++)break",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a block-scoped function makes the break test known only after loop reduction. The second pass then removes the loop that breaks on its first iteration."
+  }
+]

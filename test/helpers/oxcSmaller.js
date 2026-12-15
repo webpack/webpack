@@ -19,7 +19,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: ecmascript/is_literal_value.rs:test_object_expression:d354a195",
 			"oxc minifier: ecmascript/value_type.rs:logical_tests:a75ae814",
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:b7f227f5",
 			"oxc minifier: peephole/inline.rs:inline_constant_iife_arguments:dfbac248",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:c33cbaec",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:b7551dcf",
@@ -101,8 +100,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:0fdbf8eb",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:83d430dd",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_try_catch_termination:ed5edc58",
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:65b22dd2",
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:ce98c659",
 			"swc exec: terser_arguments_modified",
 			"swc exec: terser_collapse_vars_cond_branch_2",
 			"swc exec: terser_reduce_vars_unsafe_evaluate_escaped",
