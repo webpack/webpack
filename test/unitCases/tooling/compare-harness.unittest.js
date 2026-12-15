@@ -1036,9 +1036,9 @@ describe("compare-tools-harness", () => {
 			"checks every print mode for a large input: %s",
 			(large) => {
 				const source = "a".repeat(large ? INVARIANT_BUDGET + 1 : 1);
-				const cuts = jest.fn(
-					() => /** @type {[string, string][]} */ ([["end", "cut"]])
-				);
+				/** @type {jest.Mock<[string, string][], [], void>} */
+				const cuts = jest.fn(() => [["end", "cut"]]);
+				/** @type {jest.Mock<import("../../helpers/syntaxInvariants/relations").Report[], [], void>} */
 				const keeps = jest.fn(() => []);
 				/** @type {import("../../helpers/syntaxInvariants").SyntaxInvariants} */
 				const syntax = {
