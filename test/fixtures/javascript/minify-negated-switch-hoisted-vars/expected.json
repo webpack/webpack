@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: name ranking uses source character frequencies before compression, so removing folded switch syntax changes the names chosen on another pass"
+	},
+	{
+		"relation": "second pass",
+		"contains": "l(1);l(2),l(3),l(4);var t;if(!f.leng",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the first pass materializes hoisted var declarations after switch reduction; another pass can merge those declarations and shorten the remaining if"
+	}
+]
