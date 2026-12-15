@@ -1,0 +1,18 @@
+import * as ns from "m";
+import { default as a, "default" as b } from "m";
+import c from "m";
+import { value } from "m";
+import * as other from "m";
+import d from "m";
+console.log(ns, a, b, c, value, other, d);
+import first, * as full from "n";
+import "n";
+import last from "n";
+console.log(first, full, last);
+import "p";
+import * as space from "p";
+import word from "q";
+import * as words from "q";
+import * as late from "r";
+import "r";
+console.log(space, word, words, late);

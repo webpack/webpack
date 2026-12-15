@@ -363,8 +363,56 @@ describe("nodeApi process helpers", () => {
 			}
 		});
 
+		const hostNow = performance.now;
+
+		/** @type {{ descriptor: PropertyDescriptor | undefined } | undefined} */
+		let ownNow;
+
+		/**
+		 * Replaces `performance.now` with a mock until the test ends.
+		 * @returns {jest.Mock<number, []>} the mock
+		 */
+		const mockPerformanceNow = () => {
+			/** @type {jest.Mock<number, []>} */
+			const now = jest.fn(() => 0);
+			if (ownNow === undefined) {
+				ownNow = {
+					descriptor: Object.getOwnPropertyDescriptor(performance, "now")
+				};
+			}
+			// WHY: Node.js 18 has a read-only `now` that no own property shadows, so the
+			// assignment `jest.spyOn` makes throws; a defined own property shadows it
+			Object.defineProperty(performance, "now", {
+				value: now,
+				configurable: true,
+				writable: true
+			});
+			return now;
+		};
+
+		afterEach(() => {
+			if (ownNow === undefined) return;
+			// WHY: Bun keeps `now` as an own property, so deleting the mock alone
+			// would leave the worker without `performance.now`
+			if (ownNow.descriptor) {
+				Object.defineProperty(performance, "now", ownNow.descriptor);
+			} else {
+				Reflect.deleteProperty(performance, "now");
+			}
+			ownNow = undefined;
+		});
+
+		it("should put the host performance.now back after a mock", () => {
+			mockPerformanceNow();
+			expect(performance.now).not.toBe(hostNow);
+		});
+
+		it("should keep the host performance.now once a mock is gone", () => {
+			expect(performance.now).toBe(hostNow);
+		});
+
 		it("should build hrtime tuples from performance.now", () => {
-			const now = jest.spyOn(performance, "now");
+			const now = mockPerformanceNow();
 			now.mockReturnValueOnce(1500.25).mockReturnValueOnce(3000.5);
 			const start = nodeApi.hrtime();
 			expect(start).toEqual([1, 500250000]);
@@ -372,12 +420,12 @@ describe("nodeApi process helpers", () => {
 		});
 
 		it("should borrow a second when the nanoseconds go negative", () => {
-			jest.spyOn(performance, "now").mockReturnValueOnce(2100);
+			mockPerformanceNow().mockReturnValueOnce(2100);
 			expect(nodeApi.hrtime([1, 900000000])).toEqual([0, 200000000]);
 		});
 
 		it("should carry nanoseconds that round up to a whole second", () => {
-			jest.spyOn(performance, "now").mockReturnValueOnce(999.9999999996);
+			mockPerformanceNow().mockReturnValueOnce(999.9999999996);
 			expect(nodeApi.hrtime()).toEqual([1, 0]);
 		});
 
@@ -385,7 +433,7 @@ describe("nodeApi process helpers", () => {
 			let seed = 7;
 			const random = () =>
 				(seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-			const now = jest.spyOn(performance, "now");
+			const now = mockPerformanceNow();
 			for (let i = 0; i < 10000; i++) {
 				const startMilliseconds = random() * 1e7;
 				const endMilliseconds = startMilliseconds + random() * 1e5;

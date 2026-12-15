@@ -37,26 +37,23 @@ const KNOWN_LEAKS = byCase([]);
 
 /**
  * @param {Compiler | MultiCompiler} compiler what to run
- * @returns {Promise<Stats | MultiStats | undefined>} its stats, or undefined when the build failed before making any
+ * @returns {Promise<Stats | MultiStats>} its stats; rejects on a fatal error, which fails the case as the stats case runner does
  */
 const run = (compiler) =>
-	new Promise((resolve) => {
-		try {
-			compiler.run((_err, stats) => resolve(stats));
-		} catch (_err) {
-			// a tap that throws on purpose abandons the build: nothing calls back
-			resolve(undefined);
-		}
+	new Promise((resolve, reject) => {
+		compiler.run((err, stats) => {
+			if (err) reject(err);
+			else resolve(/** @type {Stats | MultiStats} */ (stats));
+		});
 	});
 
 /**
- * @param {Stats | MultiStats | undefined} stats a build's stats
+ * @param {Stats | MultiStats} stats a build's stats
  * @param {Configuration[]} list the case's configurations
  * @param {string} testDirectory the case
  * @returns {void}
  */
 const print = (stats, list, testDirectory) => {
-	if (!stats) return;
 	// as the stats case runner does: the verbose preset, then the case's own
 	stats.toString({ preset: "verbose", context: testDirectory, colors: false });
 	/** @type {StatsOptions} */
@@ -125,16 +122,9 @@ const buildTwice = async (testDirectory, outputDirectory, name) => {
 	const previous = [];
 	/** @type {Tracked[]} */
 	const current = [];
+	// an array, even of one, is a `MultiCompiler`
 	/** @type {Compiler | MultiCompiler} */
-	let compiler;
-	try {
-		// an array, even of one, is a `MultiCompiler`
-		if (Array.isArray(options)) compiler = webpack(list);
-		else compiler = webpack(list[0]);
-	} catch (_err) {
-		// an invalid configuration is the case's subject: nothing was built
-		return { heldPrevious: 0, all };
-	}
+	const compiler = webpack(Array.isArray(options) ? list : list[0]);
 	/**
 	 * @param {Compilation} compilation a build's compilation
 	 * @returns {void}

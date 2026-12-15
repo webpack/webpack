@@ -32,8 +32,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: terser_collapse_vars_may_throw_2",
 			"swc exec: terser_hoist_props_issue_3046",
 			"swc minifier: fixture/issues/11082/input.js",
-			"swc minifier: fixture/issues/12566/defaults/input.js",
-			"swc minifier: fixture/issues/12566/without-reduce-vars/input.js",
 			"swc minifier: fixture/issues/2044/full/input.js",
 			"swc minifier: fixture/issues/4386/1/input.js",
 			"swc minifier: fixture/issues/4386/2/input.js",
@@ -91,7 +89,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/esbuild.rs:test_flatten_values:d803dae3",
 			"oxc minifier: peephole/esbuild.rs:test_flatten_values:06f6d234",
-			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr_other:d7a1df5d",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:1a1f3881",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:df2f02a8",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:c510d843",
@@ -194,8 +191,7 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc normalizes the syntax before compressing it, as oxc's `peephole/normalize.rs` tests show",
 		[
 			"oxc minifier: peephole/normalize.rs:pure_constructors:b1b6b588",
-			"oxc minifier: peephole/normalize.rs:pure_constructors:19674926",
-			"oxc minifier: peephole/normalize.rs:preserve_legal_comment_above_removed_inner_function_use_strict:857ff5b5"
+			"oxc minifier: peephole/normalize.rs:pure_constructors:19674926"
 		]
 	],
 	[
@@ -213,7 +209,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: terser_drop_unused_issue_t161_top_retain_15",
 			"swc exec: terser_destructuring_destructuring_assign_of_computed_key",
 			"swc exec: terser_issue_1639_issue_1639_1",
-			"swc exec: terser_functions_issue_2898",
 			"swc exec: terser_functions_issue_2783",
 			"swc exec: issue_11078_math_constant_folding"
 		]
@@ -228,7 +223,6 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc drops more unreachable code, as oxc's `peephole/remove_dead_code.rs` tests show",
 		[
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_no_op_labelled_statement:0b6582b2",
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_unused_labels:097786dc",
 			"oxc minifier: peephole/remove_dead_code.rs:test_fold_useless_for:166b57e4"
 		]
 	],
@@ -314,7 +308,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc drops more unused declarations, as oxc's `peephole/remove_unused_declaration.rs` tests show",
 		[
-			"oxc minifier: peephole/remove_unused_declaration.rs:keep_class_cycle_with_wrapped_arrow_heritage:289c61a1",
 			"oxc minifier: peephole/remove_unused_declaration.rs:regenerated_var_links_enclosing_catch:6442c2c3",
 			"oxc minifier: peephole/remove_unused_declaration.rs:regenerated_var_preserves_surviving_catch_binding:ab4d900a",
 			"oxc minifier: peephole/remove_unused_declaration.rs:remove_unused_variable_declaration:0eed9e73"
@@ -406,10 +399,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc goes further than webpack on what terser's `functions` tests cover",
-		[
-			"terser compress: functions/issue_2783",
-			"terser compress: functions/issue_2898"
-		]
+		["terser compress: functions/issue_2783"]
 	],
 	[
 		"oxc reads a global twice as one value, as in `a ? b : a` to `a && b` or `a === null || a === void 0` to `a == null`, where webpack takes a global for a getter that may answer each read anew",
@@ -555,10 +545,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/merge_assignments_to_declarations.rs:take_leading_assignments_edge_cases:67dfa8bc",
 			"oxc minifier: peephole/merge_assignments_to_declarations.rs:take_leading_assignments_edge_cases:36b86207"
 		]
-	],
-	[
-		"oxc goes further than webpack on what terser's `try-catch` tests cover",
-		["terser compress: try-catch/catch_destructuring_with_sequence"]
 	],
 	[
 		"a shorter operator oxc writes: `**` for `Math.pow` of numbers",
