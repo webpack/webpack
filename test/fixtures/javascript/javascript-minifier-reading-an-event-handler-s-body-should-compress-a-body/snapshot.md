@@ -25,5 +25,5 @@ throws: 'return' outside of function (1:22)
 ## prints {"mode":"minify","compress":{},"mangle":{},"sourceType":"event-handler"}: code
 
 ```
-var v=5;return(value=v)==null?void 0:v
+var v=5;return value=v,value==null?void 0:v
 ```

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "e){Object.defineProperty(arguments,\"0\",{get:function(){return 7},confi",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

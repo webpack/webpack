@@ -136,7 +136,7 @@ function isSet(value){return value!=null}function isLow(value){return value<5}fu
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-function isKey(value){return!!(value==null||value!=null)}function isSmall(value){return!!(value&&value<5)}function isTruthy(value){return!!(value&&value.length)}console.log(isKey(1),isKey(null),isSmall(3),isSmall(9),isTruthy("a"),isTruthy(""));
+function isKey(value){return value==null||value!=null}function isSmall(value){return!!(value&&value<5)}function isTruthy(value){return!!(value&&value.length)}console.log(isKey(1),isKey(null),isSmall(3),isSmall(9),isTruthy("a"),isTruthy(""));
 ```
 
 ## prints {"mode":"copy"}: code

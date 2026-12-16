@@ -116,7 +116,7 @@ Program[0,203] sourceType="module"
 ```
 var a = 2;
 console.log(
-  123456789 / 0,
+  0x75bcd15 / 0,
   2 / 0,
   3 / 0 * 2,
   -1e300 * 1e10,
@@ -140,7 +140,7 @@ console.log(
 ## prints {"mode":"minify"}: code
 
 ```
-var a=2;console.log(123456789/0,2/0,3/0*2,-1e300*1e10,1*"a","a"*2+1,a/(2/0),a- -2/0,-(2/0),(2/0).toLocaleString(),2**2e3,a**(2/0),f()/0,a/(3/0*2),a- -3/0*2,-(3/0*2),(3/0*2).toLocaleString(),a**(3/0*2));
+var a=2;console.log(0x75bcd15/0,2/0,3/0*2,-1e300*1e10,1*"a","a"*2+1,a/(2/0),a- -2/0,-(2/0),(2/0).toLocaleString(),2**2e3,a**(2/0),f()/0,a/(3/0*2),a- -3/0*2,-(3/0*2),(3/0*2).toLocaleString(),a**(3/0*2));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

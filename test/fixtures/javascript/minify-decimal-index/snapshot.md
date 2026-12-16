@@ -46,9 +46,9 @@ Program[0,176] sourceType="module"
 
 ```
 function read() {
-  arguments[4294967295] = "large";
+  arguments[0xffffffff] = "large";
   arguments["01"] = "leading zero";
-  console.log(arguments[4294967295], arguments["4294967295"], arguments["01"]);
+  console.log(arguments[0xffffffff], arguments["4294967295"], arguments["01"]);
 }
 read();
 ```
@@ -56,13 +56,13 @@ read();
 ## prints {"mode":"minify"}: code
 
 ```
-function read(){arguments[4294967295]="large";arguments["01"]="leading zero";console.log(arguments[4294967295],arguments["4294967295"],arguments["01"])}read();
+function read(){arguments[0xffffffff]="large";arguments["01"]="leading zero";console.log(arguments[0xffffffff],arguments["4294967295"],arguments["01"])}read();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function read(){arguments[4294967295]="large",arguments["01"]="leading zero",console.log(arguments[4294967295],arguments[4294967295],arguments["01"])}read();
+function read(){arguments[0xffffffff]="large",arguments["01"]="leading zero",console.log(arguments[0xffffffff],arguments[0xffffffff],arguments["01"])}read();
 ```
 
 ## prints {"mode":"copy"}: code

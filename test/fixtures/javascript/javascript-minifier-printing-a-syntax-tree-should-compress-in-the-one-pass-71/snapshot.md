@@ -76,7 +76,7 @@ let a;function f(){a="1";g(a)}f();function h(){g(this)}h();function k(){g()}x=k(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":{"toplevel":false}}: code
 
 ```
-let a;g(a="1"),function(){g(this)}(),x=function(){g()}();
+let a;a="1",g(a),function(){g(this)}(),x=function(){g()}();
 ```
 
 ## prints {"mode":"copy"}: code

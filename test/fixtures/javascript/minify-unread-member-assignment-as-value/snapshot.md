@@ -387,7 +387,7 @@ var g;function F(v){this.v=v}var a={b:1,m:function(){return this===a}};function 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var g;function F(v){this.v=v}var a={b:1,m:function(){return this===a}};function f1(a){return a.b}function f2(a){try{throw a.b}catch(e){return e}}function f3(a){return[a.b]}function f4(a){return new F(a.b).v}function f5(a){return a.b}function f6(a){return a.b}function f7(a){var t;return new(t=F)(a.b).v}function f8(a){return(0,a.m)()}function f9(a){return g=a.b}function f10(a){return a.b,!0}function f11(a){var t;return typeof(t=a.b)}function f12(a){var t;return{[t=a.b]:1}}function f13(a){return`${a.b}`}console.log(f1(a),f2(a),f3(a),f4(a),f5(a),f6(a),f7(a),f8(a),f9(a),f10(a),f11(a),f12(a),f13(a));
+var g;function F(v){this.v=v}var a={b:1,m:function(){return this===a}};function f1(a){return a.b}function f2(a){try{throw a.b}catch(e){return e}}function f3(a){return[a.b]}function f4(a){return new F(a.b).v}function f5(a){return a.b}function f6(a){return a.b}function f7(a){var t;return new(t=F)(a.b).v}function f8(a){return(0,a.m)()}function f9(a){return g=a.b,g}function f10(a){return a.b,!0}function f11(a){var t;return typeof(t=a.b)}function f12(a){var t;return{[t=a.b]:1}}function f13(a){return`${a.b}`}console.log(f1(a),f2(a),f3(a),f4(a),f5(a),f6(a),f7(a),f8(a),f9(a),f10(a),f11(a),f12(a),f13(a));
 ```
 
 ## prints {"mode":"copy"}: code

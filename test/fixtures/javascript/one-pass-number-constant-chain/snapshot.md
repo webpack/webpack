@@ -146,8 +146,8 @@ Program[0,565] sourceType="module"
 
 ```
 function chain() {
-  const a = 131755649;
-  const b = 213185123 + a;
+  const a = 0x7da6e81;
+  const b = 0xcb4f263 + a;
   const c = 7 + b + a;
   const d = 6 + c + b;
   return d + c;
@@ -157,7 +157,7 @@ function shortChain() {
   return c * c;
 }
 function readOutside() {
-  const a = 123456789;
+  const a = 0x75bcd15;
   const b = a + 1;
   return [b, a, a, a];
 }
@@ -168,7 +168,7 @@ function strings() {
   return c + b;
 }
 function written() {
-  let a = 123456789;
+  let a = 0x75bcd15;
   const b = a + 1;
   a++;
   return [a, b, b];
@@ -179,25 +179,25 @@ console.log(chain(), shortChain(), readOutside(), strings(), written());
 ## prints {"mode":"minify"}: code
 
 ```
-function chain(){const a=131755649;const b=213185123+a;const c=7+b+a;const d=6+c+b;return d+c}function shortChain(){let a=1,b=2,c=7+b+a;return c*c}function readOutside(){const a=123456789;const b=a+1;return[b,a,a,a]}function strings(){const a="a long string literal";const b=a+"!";const c=b+"?";return c+b}function written(){let a=123456789;const b=a+1;a++;return[a,b,b]}console.log(chain(),shortChain(),readOutside(),strings(),written());
+function chain(){const a=0x7da6e81;const b=0xcb4f263+a;const c=7+b+a;const d=6+c+b;return d+c}function shortChain(){let a=1,b=2,c=7+b+a;return c*c}function readOutside(){const a=0x75bcd15;const b=a+1;return[b,a,a,a]}function strings(){const a="a long string literal";const b=a+"!";const c=b+"?";return c+b}function written(){let a=0x75bcd15;const b=a+1;a++;return[a,b,b]}console.log(chain(),shortChain(),readOutside(),strings(),written());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-console.log(1298333634,100,function(){let n=123456789;return[n+1,n,n,n]}(),function(){let n="a long string literal!";return n+"?"+n}(),function(){let t=123456790;return[123456790,t,t]}());
+console.log(0x4d62ffc2,100,function(){let n=0x75bcd15;return[n+1,n,n,n]}(),function(){let n="a long string literal!";return n+"?"+n}(),function(){let t=0x75bcd16;return[0x75bcd16,t,t]}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function chain(){return 1298333634}function shortChain(){return 100}function readOutside(){let a=123456789;return[a+1,a,a,a]}function strings(){let b="a long string literal!";return b+"?"+b}function written(){let b=123456790;return[123456790,b,b]}console.log(chain(),shortChain(),readOutside(),strings(),written());
+function chain(){return 0x4d62ffc2}function shortChain(){return 100}function readOutside(){let a=0x75bcd15;return[a+1,a,a,a]}function strings(){let b="a long string literal!";return b+"?"+b}function written(){let b=0x75bcd16;return[0x75bcd16,b,b]}console.log(chain(),shortChain(),readOutside(),strings(),written());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-function chain(){return 1298333634}function shortChain(){return 100}function readOutside(){let a=123456789;return[a+1,a,a,a]}function strings(){let b="a long string literal!";return b+"?"+b}function written(){let b=123456790;return[123456790,b,b]}console.log(chain(),shortChain(),readOutside(),strings(),written());
+function chain(){return 0x4d62ffc2}function shortChain(){return 100}function readOutside(){let a=0x75bcd15;return[a+1,a,a,a]}function strings(){let b="a long string literal!";return b+"?"+b}function written(){let b=0x75bcd16;return[0x75bcd16,b,b]}console.log(chain(),shortChain(),readOutside(),strings(),written());
 ```
 
 ## prints {"mode":"copy"}: code

@@ -49,19 +49,19 @@ Program[0,111] sourceType="module"
 function flip(x) {
   return [x ^ -1 | 0, -1 ^ x | 0];
 }
-console.log(flip(0), flip(1.5), flip(-2147483648));
+console.log(flip(0), flip(1.5), flip(-0x80000000));
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-function flip(x){return[x^-1|0,-1^x|0]}console.log(flip(0),flip(1.5),flip(-2147483648));
+function flip(x){return[x^-1|0,-1^x|0]}console.log(flip(0),flip(1.5),flip(-0x80000000));
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function flip(x){return[x^-1,-1^x]}console.log(flip(0),flip(1.5),flip(-2147483648));
+function flip(x){return[x^-1,-1^x]}console.log(flip(0),flip(1.5),flip(-0x80000000));
 ```
 
 ## prints {"mode":"copy"}: code

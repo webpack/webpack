@@ -121,7 +121,7 @@ Program[0,368] sourceType="module"
 
 ```
 function f(a, b) {
-  var MAX = 4294967295,
+  var MAX = 0xffffffff,
   IDX = MAX - 1,
   S = "a" + "b",
   T = S + "c",
@@ -160,13 +160,13 @@ function f(a, b) {
 ## prints {"mode":"minify"}: code
 
 ```
-function f(a,b){var MAX=4294967295,IDX=MAX-1,S="a"+"b",T=S+"c",B=!0,U=typeof x+"y";let x=void 0;var w=undefined;w=1;var v=function n(){},c=class C{},d=function e(){return e};g(a===null||a===void 0,b!==void 0&&b!==null,a==undefined,IDX,T,T.length,B,B.x,x,w,v,c,d,U,typeof a==="s");return}
+function f(a,b){var MAX=0xffffffff,IDX=MAX-1,S="a"+"b",T=S+"c",B=!0,U=typeof x+"y";let x=void 0;var w=undefined;w=1;var v=function n(){},c=class C{},d=function e(){return e};g(a===null||a===void 0,b!==void 0&&b!==null,a==undefined,IDX,T,T.length,B,B.x,x,w,v,c,d,U,typeof a==="s");return}
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n,e){var a=typeof d+"y";let d;var u=class{};g(n==null,e!=null,n==null,4294967294,"abc","abc".length,!0,(!0).x,d,1,function(){},u,function n(){return n},a,"s"==typeof n)}
+function f(f,n){var e=typeof a+"y";let a;var t=class{};g(f==null,n!=null,f==null,0xfffffffe,"abc","abc".length,!0,(!0).x,a,1,function(){},t,function f(){return f},e,"s"==typeof f)}
 ```
 
 ## prints {"mode":"copy"}: code

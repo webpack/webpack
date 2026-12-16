@@ -73,19 +73,19 @@ var slot;slot=1;slot=2;console.log("slot",slot);var count=0;count=1;for(count=2;
 ## prints {"mode":"minify","compress":{"toplevel":false,"topRetain":"zz"},"mangle":false}: code
 
 ```
-var slot=1;console.log("slot",slot=2);var count=0;for(count=1,count=2;;){console.log("loop",count);break}
+var slot=1;slot=2,console.log("slot",slot);var count=0;for(count=1,count=2;;){console.log("loop",count);break}
 ```
 
 ## prints {"mode":"minify","compress":{"topRetain":"slot"},"mangle":false}: code
 
 ```
-var slot=1;console.log("slot",slot=2);var count=1;for(count=2;;){console.log("loop",count);break}
+var slot=1;slot=2,console.log("slot",slot);var count=1;for(count=2;;){console.log("loop",count);break}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var slot=1;console.log("slot",slot=2);var count=0;for(count=1,count=2;;){console.log("loop",count);break}
+var slot=1;slot=2,console.log("slot",slot);var count=0;for(count=1,count=2;;){console.log("loop",count);break}
 ```
 
 ## prints {"mode":"copy"}: code

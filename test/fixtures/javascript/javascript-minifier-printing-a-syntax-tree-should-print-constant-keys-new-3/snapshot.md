@@ -60,7 +60,7 @@ export function b(r){return[new RegExp(10n),new RegExp(-10n),new RegExp(`x`),new
 ## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
-export function b(e){return[RegExp(10n),RegExp(-10n),RegExp(`x`),RegExp(),new RegExp(/a/),new RegExp(e)]}
+export function b(e){return[RegExp(10n),RegExp(-10n),RegExp("x"),RegExp(),new RegExp(/a/),new RegExp(e)]}
 ```
 
 ## prints {"mode":"copy"}: code

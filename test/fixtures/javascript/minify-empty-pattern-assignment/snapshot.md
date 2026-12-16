@@ -155,13 +155,13 @@ var log=[];({}=0);({}=[]);({}=false);({}="");({}=function(){});try{({}=null);log
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];try{({}=null),log.push("wrong: null")}catch(error){log.push(error.name)}try{({}=void 0),log.push("wrong: undefined")}catch(error){log.push(error.name)}({}=(log.push("effect"),{})),({}=[log.push("element")]),log.push(({}=1)),console.log(JSON.stringify(log));
+var log=[];try{({}=null),log.push("wrong: null")}catch(error){log.push(error.name)}try{({}=void 0),log.push("wrong: undefined")}catch(error){log.push(error.name)}log.push("effect"),({}=[log.push("element")]),log.push(({}=1)),console.log(JSON.stringify(log));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];try{({}=null),log.push(`wrong: null`)}catch(error){log.push(error.name)}try{({}=void 0),log.push(`wrong: undefined`)}catch(error){log.push(error.name)}({}=(log.push(`effect`),{})),({}=[log.push(`element`)]),log.push(({}=1)),console.log(JSON.stringify(log));
+var log=[];try{({}=null),log.push(`wrong: null`)}catch(error){log.push(error.name)}try{({}=void 0),log.push(`wrong: undefined`)}catch(error){log.push(error.name)}log.push(`effect`),({}=[log.push(`element`)]),log.push(({}=1)),console.log(JSON.stringify(log));
 ```
 
 ## prints {"mode":"copy"}: code

@@ -35,8 +35,8 @@ Program[0,120] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(4294967295, 2147483648, 1540483477, 255, 16, 65536);
-console.log(-4294967295, 0x5bd1e995n, 255 + 1);
+console.log(0xffffffff, 0x80000000, 0x5bd1e995, 255, 16, 65536);
+console.log(-0xffffffff, 0x5bd1e995n, 255 + 1);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -48,13 +48,13 @@ console.log(0xffffffff,0x80000000,0x5bd1e995,255,16,65536);console.log(-0xffffff
 ## prints {"mode":"minify","ecma":2021,"compress":{},"mangle":false}: code
 
 ```
-console.log(0xffffffff,0x80000000,0x5bd1e995,255,16,65536),console.log(-4294967295,0x5bd1e995n,256);
+console.log(0xffffffff,0x80000000,0x5bd1e995,255,16,65536),console.log(-0xffffffff,0x5bd1e995n,256);
 ```
 
 ## prints {"mode":"minify","ecma":2021,"compress":{},"mangle":true}: code
 
 ```
-console.log(0xffffffff,0x80000000,0x5bd1e995,255,16,65536),console.log(-4294967295,0x5bd1e995n,256);
+console.log(0xffffffff,0x80000000,0x5bd1e995,255,16,65536),console.log(-0xffffffff,0x5bd1e995n,256);
 ```
 
 ## prints {"mode":"copy"}: code

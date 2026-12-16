@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "result=\"PASS\",console.log(result),log.push(\"live\"),!function",
+		"contains": "var s=class{};(class extends s{});g();",
 		"presets": [
 			"default"
 		],

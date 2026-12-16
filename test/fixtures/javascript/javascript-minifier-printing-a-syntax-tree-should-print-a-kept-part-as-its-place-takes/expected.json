@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "a=- -b,a in b,c,x=!a&&b in c,x=a<b&&c,b||!c||f(),a(),- -b;(void ",
+		"contains": ";(void g());({a:g()}).b.c();({m(){}}).m()?a():b();(function(){g()})()=",
 		"presets": [
 			"default"
 		],

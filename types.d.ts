@@ -4969,6 +4969,16 @@ declare interface CompressOptions {
 	unsafe: boolean;
 
 	/**
+	 * whether a function reading none of its own `this` or `arguments` prints as an arrow, which `new` cannot call
+	 */
+	unsafeArrows: boolean;
+
+	/**
+	 * whether a constant holding a regular expression prints that expression at each read, a new object each time
+	 */
+	unsafeRegexp: boolean;
+
+	/**
 	 * whether `unsafe` drops the description a symbol is called with
 	 */
 	unsafeSymbols: boolean;
@@ -38888,6 +38898,16 @@ declare interface TerserCompressAliases {
 		| ((definition: NamedDefinition) => boolean);
 
 	/**
+	 * terser's name for `unsafeArrows`
+	 */
+	unsafe_arrows?: boolean;
+
+	/**
+	 * terser's name for `unsafeRegexp`
+	 */
+	unsafe_regexp?: boolean;
+
+	/**
 	 * terser's name for `unsafeSymbols`
 	 */
 	unsafe_symbols?: boolean;
@@ -39045,11 +39065,6 @@ declare interface TerserOnlyCompressOptions {
 	typeofs?: boolean;
 
 	/**
-	 * write a function as an arrow even where `this` may differ
-	 */
-	unsafe_arrows?: boolean;
-
-	/**
 	 * reverse comparisons that may read differently for `NaN`
 	 */
 	unsafe_comps?: boolean;
@@ -39073,11 +39088,6 @@ declare interface TerserOnlyCompressOptions {
 	 * shorten built-in prototype reads
 	 */
 	unsafe_proto?: boolean;
-
-	/**
-	 * fold regular expressions held by a constant
-	 */
-	unsafe_regexp?: boolean;
 
 	/**
 	 * read `undefined` from a variable

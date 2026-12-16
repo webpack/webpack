@@ -244,7 +244,7 @@ var v =
       return 6;
     }
   };
-var x = 4294967283;
+var x = 0xfffffff3;
 var big = BigInt(5);
 function t(f) {
   try {

@@ -107,7 +107,8 @@ const BY_DESIGN = [
 			"oxc minifier: peephole/obscure_edge_cases.rs:test_esm_minification_edge_cases:f254c905",
 			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:0ddaacbd",
 			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:1e4702f5",
-			"swc minifier: fixture/issues/string-from-char-code-uint16/input.js"
+			"swc minifier: fixture/issues/string-from-char-code-uint16/input.js",
+			"terser compress: issue-368/collapse"
 		]
 	],
 	[
@@ -145,6 +146,7 @@ const BY_DESIGN = [
 		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
 		[
 			"terser compress: async/async_function_declaration",
+			"terser compress: drop-unused/issue_3192",
 			"terser compress: collapse_vars/collapse_vars_eval_and_with",
 			"terser compress: numbers/unary_binary_parenthesis",
 			"terser compress: evaluate/issue_2207_3",
@@ -161,7 +163,6 @@ const BY_DESIGN = [
 			"terser compress: issue-281/ref_scope",
 			"terser compress: properties/dot_properties_es5",
 			"terser compress: sequences/make_sequences_3",
-			"terser compress: template-string/equality",
 			"terser compress: unicode/check_escape_style",
 			"swc minifier: fixture/issues/3173/1/input.js",
 			"swc minifier: fixture/issues/6628/input.js",
@@ -264,6 +265,7 @@ const BY_DESIGN = [
 			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:cabc043b",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:d4988615",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:closure_compiler_tests:efc0b045",
+			"oxc minifier: peephole/remove_unused_expression.rs:test_remove_unused_this:1fd47091",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:c151d708",
 			"oxc minifier: ecmascript/may_have_side_effects.rs:test_class_expression:ed6fc98f",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:70ad205b",
@@ -657,6 +659,11 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"An omitted argument can expose an inherited getter through the arguments object. The parameter would read as undefined.",
+		["swc minifier: fixture/issues/12209/input.js"]
+	],
+	[
+		"OXC_SMALLER",
+		"webpack drops the strict function's unread `n=2`, printing 4 bytes shorter. The two sloppy functions keep the same `n=2,arguments[0]`, which the strict one repeated, so deflate codes 4 bytes more.",
 		["swc minifier: fixture/issues/12209/input.js"]
 	],
 	[
@@ -1373,6 +1380,79 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"A global setter can ignore the assignment. The following getter can give a different value, changing whether the function returns early.",
 		["oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:5d705510"]
+	],
+	[
+		"SWC_SMALLER",
+		"Reading b[c] converts c to a property key. The conversion can call c.toString even if the property value is unused.",
+		[
+			"swc minifier: full/size/6d52ebcc72a64f1f1ef2594baecb5dcab49b1a32/input.js"
+		]
+	],
+	[
+		"SWC_SMALLER",
+		"Function.prototype.toString includes the function source as printed, including whitespace. Returning a fixed string bypasses that read.",
+		["terser compress: evaluate/issue_2919"]
+	],
+	[
+		"SWC_SMALLER",
+		"The object property names the anonymous function f. Moving it to the binding o_f changes the name observed when the function is passed as a value.",
+		[
+			"terser compress: hoist_props/issue_2508_5",
+			"terser compress: hoist_props/issue_2508_6"
+		]
+	],
+	[
+		"SWC_SMALLER",
+		"Moving the component assigned to ContextDemo.Provider changes the name visible to the JSX runtime.",
+		["swc minifier: fixture/next/54192/1/input.js"]
+	],
+	[
+		"OXC_SMALLER",
+		"The function declaration gives the function the name f. Assigning an anonymous function to r.f leaves its name empty.",
+		[
+			"oxc minifier: peephole/minimize_statements.rs:test_inline_single_use_function_declaration:0f3efe27"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"Math.pow converts its arguments to numbers. BigInt arguments throw a TypeError during that conversion, so webpack keeps the call.",
+		[
+			"oxc minifier: peephole/replace_known_methods.rs:test_fold_math_functions_pow:99383491"
+		]
+	],
+	[
+		"SWC_SMALLER",
+		"Reading a bound console method exposes its name and whether it is constructible. Replacing it with a bound arrow changes those properties.",
+		["swc minifier: fixture/issues/drop-console-es2015/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"A global setter can ignore the assignment. Reading the binding afterward invokes its getter and can return a different value.",
+		[
+			"terser compress: collapse_vars/cascade_forin",
+			"swc minifier: fixture/issues/10532/input.js",
+			"swc minifier: fixture/issues/12587/top-level/input.js"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"oxc drops an unread `a == 42`, which converts an object operand: `{ valueOf() { log(); } } == 42` calls `valueOf`. webpack keeps the comparison and its call.",
+		["terser compress: lhs_constants/lhs_constants"]
+	],
+	[
+		"SWC_SMALLER",
+		"Both outputs use 475 raw bytes. SWC moves the top-level let earlier and joins calls across a function declaration, saving 3 gzip bytes (197 vs. 200). Moving the let can shorten its temporal dead zone across calls.",
+		["swc minifier: fixture/issues/12192/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"A getter for console.log can re-enter the arrow after it writes y and before its argument reads y. SWC reads the outer argument and prints A1 where the source prints A2.",
+		["terser compress: harmony/issue_2874_3"]
+	],
+	[
+		"SWC_SMALLER",
+		"A global setter can ignore the assignment to a and its getter can return an object. Removing --b then skips the object's valueOf call.",
+		["terser compress: drop-unused/issue_2768"]
 	]
 ];
 

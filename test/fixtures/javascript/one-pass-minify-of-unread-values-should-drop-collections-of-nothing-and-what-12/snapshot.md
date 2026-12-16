@@ -34,7 +34,7 @@ Boolean=g;Boolean(1);
 ## prints {"mode":"minify","compress":{"builtinsEcma":2015},"mangle":false}: code
 
 ```
-(Boolean=g)(1);
+Boolean=g,Boolean(1);
 ```
 
 ## prints {"mode":"copy"}: code

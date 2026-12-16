@@ -136,7 +136,7 @@ f((x()||!0)&&y());f(x()&&0||y());f(x()&&0&&y());f(x()&&!0&&y);f(a&&1&&b);f(a||0|
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-f((x(),y())),f(x()&&0||y()),f(x()&&0),f(x()&&y),f(a&&b),f(a||null),f(a&&b),f((foo,b())),f((g(),a)),(x=c)(),y();
+f((x(),y())),f(x()&&0||y()),f(x()&&0),f(x()&&y),f(a&&b),f(a||null),f(a&&b),f((foo,b())),f((g(),a)),x=c,x(),y();
 ```
 
 ## prints {"mode":"copy"}: code

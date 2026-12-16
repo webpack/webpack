@@ -206,7 +206,7 @@ function f(p){var a=g();h(...p,a);var b=g();h({p:p,b:b});var c=g();h({[p]:1,c:c}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(a){var r=g();h(...a,r);var v=g();h({p:a,b:v});var n=g();h({[a]:1,c:n});var p=g();h({get x(){},y:p});var c=g();h(`${a}${c}`);var e=g();h(a?.[e]);var f=(h=g)();h(f);var t=(h++,g());h(t);var i=g();h(a,i)}function k(){var a=g();h(a),eval("")}function l(){x=g(),h(x)}
+function f(a){var r=g();h(...a,r);var v=g();h({p:a,b:v});var n=g();h({[a]:1,c:n}),h({get x(){},y:g()});var p=g();h(`${a}${p}`);var c=g();h(a?.[c]);var e=(h=g)();h(e);var f=(h++,g());h(f);var t=g();h(a,t)}function k(){var a=g();h(a),eval("")}function l(){x=g(),h(x)}
 ```
 
 ## prints {"mode":"copy"}: code

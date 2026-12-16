@@ -297,19 +297,19 @@ function read(source){var _a;return(_a=source.inner)===null||_a===void 0?void 0:
 ## prints {"mode":"minify","compress":{},"format":{"ecma":2020},"mangle":false}: code
 
 ```
-function read(source){return source.inner?.value}function called(source){return source.make()?.call(source)}function loose(source){return source.inner?.value}function argument(source){console.log(`argument`,source.inner?.value)}function again(source){var _a;return[(_a=source.inner)?.value,_a]}function method(source){var _a;return(_a=source.method)?.()}var full={inner:{value:1},make(){return function(){return this===full}},method(){return this}},empty={inner:null,make:()=>{},method:void 0};for(let source of[full,empty])argument(source),console.log(read(source),called(source),loose(source)),console.log(again(source),method(source)===full);
+function read(source){return source.inner?.value}function called(source){return source.make()?.call(source)}function loose(source){return source.inner?.value}function argument(source){console.log(`argument`,source.inner?.value)}function again(source){var _a;return[(_a=source.inner)?.value,_a]}function method(source){return(0,source.method)?.()}var full={inner:{value:1},make(){return function(){return this===full}},method(){return this}},empty={inner:null,make:()=>{},method:void 0};for(let source of[full,empty])argument(source),console.log(read(source),called(source),loose(source)),console.log(again(source),method(source)===full);
 ```
 
 ## prints {"mode":"minify","compress":{},"format":{"ecma":2020}}: code
 
 ```
-function read(n){return n.inner?.value}function called(n){return n.make()?.call(n)}function loose(n){return n.inner?.value}function argument(n){console.log(`argument`,n.inner?.value)}function again(n){var e;return[(e=n.inner)?.value,e]}function method(n){var e;return(e=n.method)?.()}var full={inner:{value:1},make(){return function(){return this===full}},method(){return this}},empty={inner:null,make:()=>{},method:void 0};for(let n of[full,empty])argument(n),console.log(read(n),called(n),loose(n)),console.log(again(n),method(n)===full);
+function read(n){return n.inner?.value}function called(n){return n.make()?.call(n)}function loose(n){return n.inner?.value}function argument(n){console.log(`argument`,n.inner?.value)}function again(n){var e;return[(e=n.inner)?.value,e]}function method(n){return(0,n.method)?.()}var full={inner:{value:1},make(){return function(){return this===full}},method(){return this}},empty={inner:null,make:()=>{},method:void 0};for(let n of[full,empty])argument(n),console.log(read(n),called(n),loose(n)),console.log(again(n),method(n)===full);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"format":{"ecma":2020},"mangle":false}: code
 
 ```
-function read(source){return source.inner?.value}function called(source){return source.make()?.call(source)}function loose(source){return source.inner?.value}function argument(source){console.log(`argument`,source.inner?.value)}function again(source){var _a;return[(_a=source.inner)?.value,_a]}function method(source){var _a;return(_a=source.method)?.()}var full={inner:{value:1},make(){return function(){return this===full}},method(){return this}},empty={inner:null,make:()=>{},method:void 0};for(let source of[full,empty])argument(source),console.log(read(source),called(source),loose(source)),console.log(again(source),method(source)===full);
+function read(source){return source.inner?.value}function called(source){return source.make()?.call(source)}function loose(source){return source.inner?.value}function argument(source){console.log(`argument`,source.inner?.value)}function again(source){var _a;return[(_a=source.inner)?.value,_a]}function method(source){return(0,source.method)?.()}var full={inner:{value:1},make(){return function(){return this===full}},method(){return this}},empty={inner:null,make:()=>{},method:void 0};for(let source of[full,empty])argument(source),console.log(read(source),called(source),loose(source)),console.log(again(source),method(source)===full);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
