@@ -38,9 +38,9 @@ Program[0,108] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Function.prototype[Symbol.dispose] = function() {};
+Function.prototype[Symbol.dispose] = function () {};
 {
-  using fn = function() {};
+  using fn = function () {};
   console.log(fn.name);
 }
 ```

@@ -34,10 +34,9 @@ Program[0,84] sourceType="module"
 
 ```
 {
-  using cls =
-    class {
-      static [Symbol.dispose]() {}
-    };
+  using cls = class {
+    static [Symbol.dispose]() {}
+  };
   console.log(cls.name);
 }
 ```

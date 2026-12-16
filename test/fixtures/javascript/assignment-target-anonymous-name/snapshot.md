@@ -107,20 +107,20 @@ Program[0,305] sourceType="module"
 
 ```
 var fn;
-fn = function() {};
+fn = function () {};
 console.log(fn.name);
 fn = () => {};
 console.log(fn.name);
 fn = class {};
 console.log(fn.name);
 fn = null;
-fn ||= function() {};
+fn ||= function () {};
 console.log(fn.name);
 fn = true;
-fn &&= function() {};
+fn &&= function () {};
 console.log(fn.name);
 fn = null;
-fn ??= function() {};
+fn ??= function () {};
 console.log(fn.name);
 ```
 
