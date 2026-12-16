@@ -20,8 +20,16 @@ describe("deprecate", () => {
 		const emitWarning = jest
 			.spyOn(process, "emitWarning")
 			.mockImplementation(() => {});
-		const getBuiltinModule = process.getBuiltinModule;
-		Reflect.set(process, "getBuiltinModule", () => false);
+		const descriptor = Object.getOwnPropertyDescriptor(
+			process,
+			"getBuiltinModule"
+		);
+		// Deno exposes an accessor whose setter leaves its getter unchanged.
+		Object.defineProperty(process, "getBuiltinModule", {
+			value: () => false,
+			writable: true,
+			configurable: true
+		});
 		try {
 			const first = deprecate(() => 1, "first", "DEP_TEST_BUNDLED");
 			const second = deprecate(() => 2, "second", "DEP_TEST_BUNDLED");
@@ -30,7 +38,11 @@ describe("deprecate", () => {
 				["first", "DeprecationWarning", "DEP_TEST_BUNDLED"]
 			]);
 		} finally {
-			process.getBuiltinModule = getBuiltinModule;
+			if (descriptor) {
+				Object.defineProperty(process, "getBuiltinModule", descriptor);
+			} else {
+				Reflect.deleteProperty(process, "getBuiltinModule");
+			}
 		}
 	});
 

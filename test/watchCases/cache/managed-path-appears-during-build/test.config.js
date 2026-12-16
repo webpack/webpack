@@ -13,6 +13,7 @@ module.exports = {
 	 * @returns {void}
 	 */
 	watchError(error, compiler) {
+		if (!("matcherResult" in error)) throw error;
 		expect(currentWatchStep.step).toBe("1");
 		const directory = path.join(
 			compiler.context,
