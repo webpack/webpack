@@ -8472,6 +8472,82 @@ describe("unread comparisons after nullish effects", () => {
 });
 
 describe("local compound guards", () => {
+	it.each([
+		{ reduce_vars: false },
+		{
+			defaults: false,
+			conditionals: true,
+			dead_code: true,
+			evaluate: true,
+			unused: true
+		},
+		{
+			defaults: false,
+			conditionals: true,
+			dead_code: true,
+			reduce_vars: true,
+			unused: true
+		},
+		{
+			defaults: false,
+			conditionals: true,
+			dead_code: true,
+			reduce_vars: true,
+			evaluate: true
+		}
+	])(
+		"should honor disabled numeric-local reduction controls %j",
+		(compress) => {
+			const source = fixture("javascript", "minify-exclusive-number-vars");
+			const { code } = minifyOnePass(source, {
+				compress,
+				mangle: false,
+				module: false
+			});
+			const narrow = code.slice(
+				code.indexOf("function narrow("),
+				code.indexOf("function chained(")
+			);
+			expect(narrow).toContain("return left+right");
+		}
+	);
+
+	it("should fold a sum with an unset numeric local on every branch", () => {
+		const source = fixture("javascript", "minify-exclusive-number-vars");
+		const options = { compress: {}, mangle: false, module: false };
+		const { code } = minifyOnePass(source, options);
+		const narrow = code.slice(
+			code.indexOf("function narrow("),
+			code.indexOf("function chained(")
+		);
+		expect(narrow).toMatch(/return.*(?:0\/0|NaN)/);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should join an update followed by a guarded copy", () => {
+		const source = fixture("javascript", "minify-updated-local-guarded-copy");
+		const options = {
+			compress: {
+				defaults: false,
+				conditionals: true,
+				if_return: true,
+				sequences: true
+			},
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("count++,value==2&&(result=count)");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
 	it("should join a guarded local update with the final expression", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
 		const source = fixture("javascript", "minify-guarded-local-compound");
