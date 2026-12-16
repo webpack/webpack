@@ -34,7 +34,7 @@ describe("WatchClose", () => {
 	});
 
 	describe("multiple calls watcher", () => {
-		const fixturePath = path.join(testDirectory, "fixtures", "compiler");
+		const fixturePath = path.join(testDirectory, "helpers/compiler");
 		const outputPath = path.join(testDirectory, "js/WatchClose");
 		const filePath = path.join(fixturePath, "a.js");
 
@@ -101,7 +101,7 @@ describe("WatchClose", () => {
 	describe("watching again after close", () => {
 		const fixturePath = path.join(
 			testDirectory,
-			"fixtures",
+			"js",
 			`temp-watch-close-${Date.now()}`
 		);
 		const filePath = path.join(fixturePath, "file.js");

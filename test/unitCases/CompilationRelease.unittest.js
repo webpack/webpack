@@ -15,7 +15,7 @@ const { Volume, createFsFromVolume } = require("memfs");
 /** @typedef {import("../../declarations/WebpackOptions").WebpackOptions} WebpackOptions */
 /** @typedef {import("../../declarations/WebpackOptions").WebpackPluginInstance} WebpackPluginInstance */
 
-const CONTEXT = path.join(testDirectory, "fixtures", "compiler");
+const CONTEXT = path.join(testDirectory, "helpers/compiler");
 
 // One fixture per nesting level, so every level owns a module instance no other
 // level shares — a shared instance is cleaned up by whichever level is reached.

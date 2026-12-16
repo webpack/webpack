@@ -13,8 +13,8 @@ const {
 	snapshotTransferList
 } = require("../../lib/worker/transfer");
 
-const TARGET = path.resolve(__dirname, "../fixtures/worker-pool/transfer.js");
-const ORDINARY = path.resolve(__dirname, "../fixtures/worker-pool/worker.js");
+const TARGET = path.resolve(__dirname, "./WorkerPool/transfer.js");
+const ORDINARY = path.resolve(__dirname, "./WorkerPool/worker.js");
 const describeThreads = WorkerPool.isThreadingAvailable()
 	? describe
 	: describe.skip;

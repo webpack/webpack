@@ -5016,7 +5016,7 @@ describe("snapshots", () => {
 
 	test(
 		"browserslist",
-		{ context: path.resolve(__dirname, "../fixtures/browserslist") },
+		{ context: path.resolve(__dirname, "./target-browserslist") },
 		(e) =>
 			e.toMatchInlineSnapshot(`
 			- Expected
@@ -5024,7 +5024,7 @@ describe("snapshots", () => {
 
 			@@ ... @@
 			-   "context": "<cwd>",
-			+   "context": "<cwd>/test/fixtures/browserslist",
+			+   "context": "<cwd>/test/unitCases/target-browserslist",
 			@@ ... @@
 			-       "arrowFunction": true,
 			-       "asyncFunction": true,
@@ -5147,7 +5147,7 @@ describe("snapshots", () => {
 			+     "uniqueName": "browserslist-test",
 			@@ ... @@
 			-       "<cwd>",
-			+       "<cwd>/test/fixtures/browserslist",
+			+       "<cwd>/test/unitCases/target-browserslist",
 			@@ ... @@
 			-   "target": "web",
 			+   "target": "browserslist",
@@ -6737,7 +6737,7 @@ describe("futureDefaults module output", () => {
 		// The fixture selects `ie >= 9`, which reads no ECMAScript module.
 		const config = getDefaultConfig({
 			mode: "none",
-			context: path.resolve(__dirname, "../fixtures/browserslist"),
+			context: path.resolve(__dirname, "./target-browserslist"),
 			experiments: { futureDefaults: true }
 		});
 

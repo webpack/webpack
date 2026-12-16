@@ -17,15 +17,12 @@ const {
 const Worker = require("../../lib/worker/Worker");
 const WorkerPool = require("../../lib/worker/WorkerPool");
 
-const TARGET = path.resolve(__dirname, "../fixtures/worker-pool/worker.js");
-const OOM_RUNNER = path.resolve(
-	__dirname,
-	"../fixtures/worker-pool/oom-runner.js"
-);
-const OTHER = path.resolve(__dirname, "../fixtures/worker-pool/other.js");
-const BROKEN = path.resolve(__dirname, "../fixtures/worker-pool/broken.js");
-const SLOW = path.resolve(__dirname, "../fixtures/worker-pool/slow.js");
-const THEN = path.resolve(__dirname, "../fixtures/worker-pool/then.js");
+const TARGET = path.resolve(__dirname, "./WorkerPool/worker.js");
+const OOM_RUNNER = path.resolve(__dirname, "./WorkerPool/oom-runner.js");
+const OTHER = path.resolve(__dirname, "./WorkerPool/other.js");
+const BROKEN = path.resolve(__dirname, "./WorkerPool/broken.js");
+const SLOW = path.resolve(__dirname, "./WorkerPool/slow.js");
+const THEN = path.resolve(__dirname, "./WorkerPool/then.js");
 
 /** @typedef {import("../../lib/worker/WorkerPool").WorkerPoolOptions} WorkerPoolOptions */
 /** @typedef {import("../../lib/worker/WorkerFarm")} WorkerFarm */
@@ -2170,9 +2167,7 @@ describe("WorkerPool", () => {
 
 			const failing = createThreadPool({ max: 1 });
 			await expect(
-				failing.warmup([
-					path.join(__dirname, "../fixtures/worker-pool/missing.js")
-				])
+				failing.warmup([path.join(__dirname, "./WorkerPool/missing.js")])
 			).rejects.toThrow(/Cannot find module/);
 			await failing.end();
 		});
@@ -2627,7 +2622,7 @@ describe("WorkerPool", () => {
 			port2.postMessage([
 				CHILD_MESSAGE_PRELOAD,
 				1,
-				[path.resolve(__dirname, "../fixtures/worker-pool/missing.js")]
+				[path.resolve(__dirname, "./WorkerPool/missing.js")]
 			]);
 			const preloaded = /** @type {CloneableValue[]} */ (await next());
 			expect(preloaded.slice(0, 3)).toEqual([

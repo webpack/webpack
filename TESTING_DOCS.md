@@ -283,9 +283,14 @@ JavaScript (`parser.Parser.tokenizer`; kinds are token type labels, such as `nam
 
 ### `unitCases/`
 
+Keep language inputs in `fixtures/<language>/`, with cross-language licenses in `fixtures/_shared/`.
+Keep API-specific input files in a directory beside their `*.unittest.js` suite.
+Shared compiler, watch, build-dependency and CLI inputs live in `helpers/`.
+Generate repetitive module graphs in memory, and put temporary projects and build output under `test/js/`.
+
 - **Purpose**: Contains `*.unittest.js` unit tests for various functionalities.
 - **Usage**: Ensures individual modules and functions work as expected.
-- **`*.nodetest.js`**: unit tests holding a reimplementation of a Node.js API (`lib/util/path.js`: `path`, `url.pathToFileURL`, `url.fileURLToPath`) to the running Node.js: every short input, a seeded fuzz and the cases recorded in `fixtures/path/cases.json`. They need the latest LTS, so `yarn test:node` runs them in CI's `node` job alone, not in `unit`, Bun or Deno; the `unittest.js` beside one holds the same code to the recorded cases on every Node.js version. Re-record those with `node test/fixtures/path/record.js` on the latest LTS when a release changes what it returns.
+- **`*.nodetest.js`**: unit tests holding a reimplementation of a Node.js API (`lib/util/path.js`: `path`, `url.pathToFileURL`, `url.fileURLToPath`) to the running Node.js: every short input, a seeded fuzz and the cases recorded in `unitCases/path/cases.json`. They need the latest LTS, so `yarn test:node` runs them in CI's `node` job alone, not in `unit`, Bun or Deno; the `unittest.js` beside one holds the same code to the recorded cases on every Node.js version. Re-record those with `node test/unitCases/path/record.js` on the latest LTS when a release changes what it returns.
 - **Layout**: the syntax tests sit in one folder per language — `javascript/` (`tokenizer`, `parser`, `scope`, `printer`), `css/` and `html/` (`tokenizer`, `parser`, `printer`), `xml/` (`printer`) and `json/` (`printer`, `web-manifest`). A printer's file holds both of its modes and the language's minifier, which drives the printer in its `minify` mode. The tests of the `tooling/` scripts sit in `tooling/`. The rest, webpack's own classes such as `JavascriptParser`, stay at the top level.
 
 ### `watchCases/`

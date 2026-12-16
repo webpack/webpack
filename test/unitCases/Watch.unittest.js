@@ -19,7 +19,7 @@ describe("Watch", () => {
 		const compiler = /** @type {import("../../").Compiler} */ (
 			webpack(
 				{
-					context: path.resolve(testDirectory, "fixtures/watch"),
+					context: path.resolve(testDirectory, "helpers/watch"),
 					watch: true,
 					mode: "development",
 					snapshot: {
@@ -83,7 +83,7 @@ describe("Watch", () => {
 		let calls = 0;
 		const compiler = webpack({
 			mode: "development",
-			context: path.resolve(testDirectory, "fixtures/watch"),
+			context: path.resolve(testDirectory, "helpers/watch"),
 			plugins: [
 				(c) => {
 					// Ensure the second invalidation can occur during compiler running

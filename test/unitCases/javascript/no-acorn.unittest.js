@@ -23,7 +23,7 @@ describe("parsing without acorn", () => {
 	it("should build a module covering the parser's grammar", (done) => {
 		const compiler = webpack({
 			mode: "development",
-			context: path.resolve(__dirname, "../../fixtures", "parser-no-acorn"),
+			context: path.resolve(__dirname, "./no-acorn"),
 			entry: "./index.js",
 			output: { path: "/out" }
 		});

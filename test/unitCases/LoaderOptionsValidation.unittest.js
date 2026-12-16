@@ -28,10 +28,7 @@ const {
 	getNormalizedWebpackOptions
 } = require("../../lib/config/normalization");
 
-const root = path.resolve(
-	__dirname,
-	"../fixtures/temp-loader-options-validation"
-);
+const root = path.resolve(__dirname, "../js/temp-loader-options-validation");
 const loaderFile = path.join(root, "loader.js");
 
 const SCHEMA_TITLE = "Counted Loader options";

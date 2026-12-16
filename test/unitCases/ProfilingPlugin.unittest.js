@@ -90,7 +90,7 @@ describe("ProfilingPlugin in real Chrome", () => {
 		rimraf(outputPath, () => {
 			const compiler = webpack({
 				context: path.resolve(__dirname, ".."),
-				entry: "./fixtures/compiler/a.js",
+				entry: "./helpers/compiler/a.js",
 				output: { path: path.join(outputPath, "dist") },
 				plugins: [new webpack.debug.ProfilingPlugin({ outputPath: eventsPath })]
 			});

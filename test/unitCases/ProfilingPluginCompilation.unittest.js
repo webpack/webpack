@@ -28,7 +28,7 @@ describe("Profiling Plugin", () => {
 			const startTime = process.hrtime();
 			const compiler = webpack({
 				context: testDirectory,
-				entry: "./fixtures/compiler/a.js",
+				entry: "./helpers/compiler/a.js",
 				output: {
 					path: path.join(testDirectory, "js/profilingOut")
 				},
@@ -99,7 +99,7 @@ describe("Profiling Plugin", () => {
 		let runs = 0;
 		const compiler = webpack({
 			context: testDirectory,
-			entry: "./fixtures/compiler/a.js",
+			entry: "./helpers/compiler/a.js",
 			output: {
 				path: path.join(testDirectory, "js/profilingRunTwiceOut")
 			},
@@ -141,7 +141,7 @@ describe("Profiling Plugin", () => {
 			rimraf.sync(finalPath);
 			const compiler = webpack({
 				context: testDirectory,
-				entry: "./fixtures/compiler/a.js",
+				entry: "./helpers/compiler/a.js",
 				output: {
 					path: path.join(testDirectory, "js/profilingWatchOut")
 				},
@@ -178,7 +178,7 @@ describe("Profiling Plugin", () => {
 		const finalPath = path.join(testDirectory, "js/profilingNoProfile.json");
 		const compiler = webpack({
 			context: testDirectory,
-			entry: "./fixtures/compiler/a.js",
+			entry: "./helpers/compiler/a.js",
 			output: {
 				path: path.join(testDirectory, "js/profilingNoProfileOut")
 			},
@@ -229,7 +229,7 @@ describe("Profiling Plugin", () => {
 			};
 			const compiler = webpack({
 				context: testDirectory,
-				entry: "./fixtures/compiler/a.js",
+				entry: "./helpers/compiler/a.js",
 				output: {
 					path: path.join(testDirectory, "js/profilingHookMapsOut")
 				},

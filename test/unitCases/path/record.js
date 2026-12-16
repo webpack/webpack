@@ -2,7 +2,7 @@
 
 // Records what Node.js returns for every case below into cases.json, which
 // path.unittest.js holds lib/util/path.js to on every Node.js version; run it
-// with Node.js 24 or newer: node test/fixtures/path/record.js
+// with Node.js 24 or newer: node test/unitCases/path/record.js
 
 const fs = require("fs");
 const os = require("os");

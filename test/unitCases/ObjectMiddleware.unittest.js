@@ -340,7 +340,7 @@ describe("ObjectMiddleware.registerLegacyRequest", () => {
 });
 
 describe("ObjectMiddleware restoring a request that is not registered", () => {
-	const fixtures = path.resolve(__dirname, "../fixtures/serialization");
+	const fixtures = path.resolve(__dirname, "./ObjectMiddleware");
 	const loadedFlag = path.join(fixtures, "loaded-flag.js");
 	const lateClass = path.join(fixtures, "late-class.js");
 

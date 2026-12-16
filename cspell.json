@@ -736,6 +736,10 @@
     "test/configCases/**",
     "test/statsCases/**",
     "test/fixtures/**",
+    "test/unitCases/LoaderThreadsPluginWorker/context.js",
+    "test/unitCases/ObjectMiddleware/registry.js",
+    "test/unitCases/path/cases.json",
+    "test/unitCases/path/record.js",
     "CHANGELOG.md",
     "WORKING_GROUP.md"
   ]

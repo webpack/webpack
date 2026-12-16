@@ -68,7 +68,7 @@ describe("import.meta through a second bundling pass", () => {
 		const second = path.join(OUTPUT_PATH, "2");
 
 		await compile(
-			path.resolve(__dirname, "../fixtures/import-meta-round-trip"),
+			path.resolve(__dirname, "./ImportMetaRoundTrip"),
 			"./index.js",
 			first
 		);

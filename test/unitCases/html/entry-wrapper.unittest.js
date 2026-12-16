@@ -10,7 +10,7 @@ const webpack = require("../../../lib/index");
 // at a compilation boundary is warm — this must stay the process's first build.
 describe("output.html with a JavaScript entry", () => {
 	it("should wrap the entry before the first compilation", (done) => {
-		const context = path.resolve(__dirname, "../../fixtures/compiler");
+		const context = path.resolve(__dirname, "../../helpers/compiler");
 		const compiler = webpack({
 			mode: "development",
 			context,
