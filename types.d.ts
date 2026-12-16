@@ -35876,6 +35876,11 @@ declare interface ScopeInfo {
 	topLevelScope: boolean | "arrow";
 	inShorthand: string | boolean;
 	inTaggedTemplateTag: boolean;
+
+	/**
+	 * the node `delete` is walking as its operand, or 0
+	 */
+	deleteOperand: number;
 	inTry: boolean;
 
 	/**
