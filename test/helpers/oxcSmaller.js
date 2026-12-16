@@ -56,11 +56,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc applies esbuild's shortenings, as oxc's `peephole/esbuild.rs` tests show",
-		[
-			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:e5203c2d",
-			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:76380dab",
-			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1"
-		]
+		["oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1"]
 	],
 	[
 		"oxc knows more expressions have no side effects and drops them when their value is unused, as oxc's `ecmascript/may_have_side_effects.rs` tests show",

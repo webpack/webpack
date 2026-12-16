@@ -1360,6 +1360,19 @@ const BY_DESIGN = [
 		[
 			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:d4f132e4"
 		]
+	],
+	[
+		"OXC_SMALLER",
+		"A global setter can ignore the assignment. Two following reads can invoke a getter twice and return different values.",
+		[
+			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:e5203c2d",
+			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:76380dab"
+		]
+	],
+	[
+		"OXC_SMALLER",
+		"A global setter can ignore the assignment. The following getter can give a different value, changing whether the function returns early.",
+		["oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:5d705510"]
 	]
 ];
 
