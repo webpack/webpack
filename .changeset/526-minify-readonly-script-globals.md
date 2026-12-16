@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep script globals, Annex B if-functions and `this` var reads when minifying.
+Keep script globals, Annex B functions and this reads when minifying.
