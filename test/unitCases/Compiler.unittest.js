@@ -45,7 +45,7 @@ describe("Compiler", () => {
 
 			compiler = webpack({
 				entry: "./c",
-				context: path.join(testDirectory, "fixtures"),
+				context: path.join(testDirectory, "fixtures", "compiler"),
 				output: {
 					path: "/directory",
 					pathinfo: true
@@ -151,7 +151,7 @@ describe("Compiler", () => {
 		const compiler = webpack(
 			/** @type {import("../../").Configuration} */ ({
 				entry: "./c",
-				context: path.join(testDirectory, "fixtures"),
+				context: path.join(testDirectory, "fixtures", "compiler"),
 				output: {
 					path: "/directory"
 				},
@@ -174,7 +174,7 @@ describe("Compiler", () => {
 		const webpack = require("../..");
 
 		const c = webpack({
-			context: path.join(testDirectory, "fixtures"),
+			context: path.join(testDirectory, "fixtures", "compiler"),
 			entry: "./c",
 			output: { path: "/directory" }
 		});
@@ -206,7 +206,7 @@ describe("Compiler", () => {
 		const webpack = require("../..");
 
 		const compiler = webpack({
-			context: path.join(testDirectory, "fixtures"),
+			context: path.join(testDirectory, "fixtures", "compiler"),
 			mode: "production",
 			entry: "./c",
 			output: {
@@ -293,7 +293,7 @@ describe("Compiler", () => {
 			mtime: Date.UTC(2020, 0, 3, 4, 5, 6)
 		};
 		compiler = webpack({
-			context: path.join(testDirectory, "fixtures"),
+			context: path.join(testDirectory, "fixtures", "compiler"),
 			mode: "production",
 			entry: "./a",
 			output: { path: "/directory", filename: "bundle.js" },
@@ -328,7 +328,7 @@ describe("Compiler", () => {
 		const webpack = require("../..");
 
 		compiler = webpack({
-			context: path.join(testDirectory, "fixtures"),
+			context: path.join(testDirectory, "fixtures", "compiler"),
 			mode: "production",
 			entry: "./a",
 			output: { path: "/directory", filename: "bundle.js" },
@@ -376,7 +376,7 @@ describe("Compiler", () => {
 		const webpack = require("../..");
 
 		compiler = webpack({
-			context: path.join(testDirectory, "fixtures"),
+			context: path.join(testDirectory, "fixtures", "compiler"),
 			mode: "production",
 			entry: "./a",
 			output: {
@@ -405,7 +405,7 @@ describe("Compiler", () => {
 		const webpack = require("../..");
 
 		compiler = webpack({
-			context: path.join(testDirectory, "fixtures"),
+			context: path.join(testDirectory, "fixtures", "compiler"),
 			mode: "production",
 			entry: "./a",
 			output: { path: "/directory", filename: "bundle.js" },
@@ -429,7 +429,7 @@ describe("Compiler", () => {
 		const webpack = require("../..");
 
 		compiler = webpack({
-			context: path.join(testDirectory, "fixtures"),
+			context: path.join(testDirectory, "fixtures", "compiler"),
 			mode: "production",
 			entry: "./a",
 			output: { path: "/directory", filename: "bundle.js" },
@@ -456,7 +456,7 @@ describe("Compiler", () => {
 		const webpack = require("../..");
 
 		compiler = webpack({
-			context: path.join(testDirectory, "fixtures"),
+			context: path.join(testDirectory, "fixtures", "compiler"),
 			mode: "production",
 			entry: "./a",
 			output: { path: "/directory", filename: "bundle.js" },
@@ -485,7 +485,7 @@ describe("Compiler", () => {
 		const webpack = require("../..");
 
 		compiler = webpack({
-			context: path.join(testDirectory, "fixtures"),
+			context: path.join(testDirectory, "fixtures", "compiler"),
 			mode: "production",
 			entry: "./a",
 			output: { path: "/directory", filename: "bundle.js" },
@@ -716,7 +716,7 @@ describe("Compiler", () => {
 		compiler = webpack({
 			context: testDirectory,
 			mode: "production",
-			entry: "./fixtures/a",
+			entry: "./fixtures/compiler/a",
 			output: {
 				path: "/directory",
 				filename: "bundle.js"
@@ -751,7 +751,7 @@ describe("Compiler", () => {
 		compiler = webpack({
 			context: testDirectory,
 			mode: "production",
-			entry: "./fixtures/a",
+			entry: "./fixtures/compiler/a",
 			output: {
 				path: "/directory",
 				filename: "bundle.js"
@@ -784,7 +784,7 @@ describe("Compiler", () => {
 		compiler = webpack({
 			context: testDirectory,
 			mode: "production",
-			entry: "./fixtures/a",
+			entry: "./fixtures/compiler/a",
 			output: {
 				path: "/directory",
 				filename: "bundle.js"

@@ -24,7 +24,10 @@ const {
 /** @type {{ source: "gfm", revision: string, reference: string, cases: MarkdownCorpusPolicy[] }} */
 const corpusPolicies = JSON.parse(
 	fs.readFileSync(
-		path.join(__dirname, "../../fixtures/markdown-corpus-policy.json"),
+		path.join(
+			__dirname,
+			"../../fixtures/markdown/_shared/markdown-corpus-policy.json"
+		),
 		"utf8"
 	)
 );

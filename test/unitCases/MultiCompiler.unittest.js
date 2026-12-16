@@ -31,12 +31,12 @@ const createMultiCompiler = (options) => {
 					[
 						{
 							name: "a",
-							context: path.join(testDirectory, "fixtures"),
+							context: path.join(testDirectory, "fixtures", "compiler"),
 							entry: "./a.js"
 						},
 						{
 							name: "b",
-							context: path.join(testDirectory, "fixtures"),
+							context: path.join(testDirectory, "fixtures", "compiler"),
 							entry: "./b.js"
 						}
 					],
@@ -255,12 +255,12 @@ describe("MultiCompiler", () => {
 						[
 							{
 								name: "a",
-								context: path.join(testDirectory, "fixtures"),
+								context: path.join(testDirectory, "fixtures", "compiler"),
 								entry: "./a.js"
 							},
 							{
 								name: "b",
-								context: path.join(testDirectory, "fixtures"),
+								context: path.join(testDirectory, "fixtures", "compiler"),
 								entry: "./b.js",
 								dependencies: ["a"]
 							}
@@ -316,13 +316,13 @@ describe("MultiCompiler", () => {
 					/** @type {import("../../").MultiConfiguration} */ ([
 						{
 							name: "a",
-							context: path.join(testDirectory, "fixtures"),
+							context: path.join(testDirectory, "fixtures", "compiler"),
 							entry: "./a.js",
 							output: { path: pathA }
 						},
 						{
 							name: "b",
-							context: path.join(testDirectory, "fixtures"),
+							context: path.join(testDirectory, "fixtures", "compiler"),
 							entry: "./b.js",
 							output: { path: pathB }
 						}
@@ -529,13 +529,13 @@ describe("MultiCompiler", () => {
 				/** @type {import("../../").MultiConfiguration} */ ([
 					{
 						name: "a",
-						context: path.join(testDirectory, "fixtures"),
+						context: path.join(testDirectory, "fixtures", "compiler"),
 						entry: "./a.js",
 						dependencies: ["missing"]
 					},
 					{
 						name: "b",
-						context: path.join(testDirectory, "fixtures"),
+						context: path.join(testDirectory, "fixtures", "compiler"),
 						entry: "./b.js"
 					}
 				])
@@ -621,13 +621,13 @@ describe("MultiCompiler", () => {
 				/** @type {import("../../").MultiConfiguration} */ ([
 					{
 						name: "a",
-						context: path.join(testDirectory, "fixtures"),
+						context: path.join(testDirectory, "fixtures", "compiler"),
 						entry: "./a.js",
 						dependencies: ["missing"]
 					},
 					{
 						name: "b",
-						context: path.join(testDirectory, "fixtures"),
+						context: path.join(testDirectory, "fixtures", "compiler"),
 						entry: "./b.js"
 					}
 				])
@@ -654,18 +654,18 @@ describe("MultiCompiler", () => {
 				parallelism: 1,
 				2: {
 					name: "c",
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "fixtures", "compiler"),
 					entry: "./a.js",
 					dependencies: ["d", "e"]
 				},
 				3: {
 					name: "d",
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "fixtures", "compiler"),
 					entry: "./a.js"
 				},
 				4: {
 					name: "e",
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "fixtures", "compiler"),
 					entry: "./a.js"
 				}
 			})
@@ -695,13 +695,13 @@ describe("MultiCompiler", () => {
 					{
 						name: "a",
 						mode: "development",
-						context: path.join(testDirectory, "fixtures"),
+						context: path.join(testDirectory, "fixtures", "compiler"),
 						entry: "./a.js"
 					},
 					{
 						name: "b",
 						mode: "development",
-						context: path.join(testDirectory, "fixtures"),
+						context: path.join(testDirectory, "fixtures", "compiler"),
 						entry: "./b.js",
 						dependencies: ["a"]
 					}
@@ -750,13 +750,13 @@ describe("MultiCompiler", () => {
 								name: "a",
 								mode: "development",
 								entry: { a: "./a.js" },
-								context: path.join(testDirectory, "fixtures")
+								context: path.join(testDirectory, "fixtures", "compiler")
 							},
 							{
 								name: "b",
 								mode: "development",
 								entry: { b: "./b.js" },
-								context: path.join(testDirectory, "fixtures")
+								context: path.join(testDirectory, "fixtures", "compiler")
 							}
 						]),
 						{ parallelism: 1 }
@@ -842,14 +842,14 @@ describe("MultiCompiler", () => {
 					name: "a",
 					mode: "development",
 					entry: { a: "./a.js" },
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "fixtures", "compiler"),
 					dependencies: ["b"]
 				},
 				{
 					name: "b",
 					mode: "development",
 					entry: { b: "./b.js" },
-					context: path.join(testDirectory, "fixtures")
+					context: path.join(testDirectory, "fixtures", "compiler")
 				}
 			])
 		);
@@ -933,13 +933,13 @@ describe("MultiCompiler", () => {
 					name: "a",
 					mode: "development",
 					entry: () => entriesA,
-					context: path.join(testDirectory, "fixtures")
+					context: path.join(testDirectory, "fixtures", "compiler")
 				},
 				{
 					name: "b",
 					mode: "development",
 					entry: () => entriesB,
-					context: path.join(testDirectory, "fixtures")
+					context: path.join(testDirectory, "fixtures", "compiler")
 				}
 			])
 		);
@@ -978,13 +978,13 @@ describe("MultiCompiler", () => {
 						{
 							name: "a",
 							mode: "development",
-							context: path.join(testDirectory, "fixtures"),
+							context: path.join(testDirectory, "fixtures", "compiler"),
 							entry: "./a.js"
 						},
 						{
 							name: "b",
 							mode: "development",
-							context: path.join(testDirectory, "fixtures"),
+							context: path.join(testDirectory, "fixtures", "compiler"),
 							entry: "./b.js",
 							dependencies: ["a"]
 						}
@@ -1017,7 +1017,7 @@ describe("MultiCompiler", () => {
 					if (
 						firstRun &&
 						/** @type {Set<string>} */ (files).has(
-							path.join(testDirectory, "fixtures", "a.js")
+							path.join(testDirectory, "fixtures", "compiler", "a.js")
 						)
 					) {
 						process.nextTick(() => {
@@ -1101,13 +1101,13 @@ describe("MultiCompiler runWithDependencies", () => {
 			webpack([
 				{
 					name: "a",
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "fixtures", "compiler"),
 					entry: "./a.js"
 				},
 				{
 					name: "b",
 					dependencies: ["a"],
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "fixtures", "compiler"),
 					entry: "./b.js"
 				}
 			])
@@ -1138,13 +1138,13 @@ describe("MultiCompiler runWithDependencies", () => {
 			webpack([
 				{
 					name: "a",
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "fixtures", "compiler"),
 					entry: "./a.js"
 				},
 				{
 					name: "b",
 					dependencies: ["a"],
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "fixtures", "compiler"),
 					entry: "./b.js"
 				}
 			])

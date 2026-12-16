@@ -31,11 +31,11 @@ const createMultiCompiler = (
 		Object.assign(
 			[
 				{
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "fixtures", "compiler"),
 					entry: "./a.js"
 				},
 				{
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "fixtures", "compiler"),
 					entry: "./b.js"
 				}
 			],
@@ -53,7 +53,7 @@ const createSimpleCompiler = (
 	/** @type {ProgressPluginArgument} */ progressOptions = undefined
 ) => {
 	const compiler = webpack({
-		context: path.join(testDirectory, "fixtures"),
+		context: path.join(testDirectory, "fixtures", "compiler"),
 		entry: "./a.js",
 		infrastructureLogging: {
 			debug: /Progress/
@@ -76,7 +76,7 @@ const createAutoCompiler = (
 	/** @type {ExtraOptions} */ extra = {}
 ) => {
 	const compiler = webpack({
-		context: path.join(testDirectory, "fixtures"),
+		context: path.join(testDirectory, "fixtures", "compiler"),
 		entry: "./a.js",
 		experiments: extra.experiments,
 		infrastructureLogging: {
@@ -96,7 +96,7 @@ const createCoreCompiler = (
 	/** @type {ExtraOptions & { plugins?: Configuration["plugins"] }} */ extra = {}
 ) => {
 	const compiler = webpack({
-		context: path.join(testDirectory, "fixtures"),
+		context: path.join(testDirectory, "fixtures", "compiler"),
 		entry: "./a.js",
 		experiments: extra.experiments,
 		infrastructureLogging: {
@@ -535,13 +535,13 @@ describe("ProgressPlugin", () => {
 		it("should auto-apply one aggregated bar for a MultiCompiler", () => {
 			const compiler = webpack([
 				{
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "fixtures", "compiler"),
 					entry: "./a.js",
 					experiments: { futureDefaults: true },
 					infrastructureLogging: { appendOnly: false, colors: false }
 				},
 				{
-					context: path.join(testDirectory, "fixtures"),
+					context: path.join(testDirectory, "fixtures", "compiler"),
 					entry: "./b.js",
 					experiments: { futureDefaults: true },
 					infrastructureLogging: { appendOnly: false, colors: false }
@@ -565,7 +565,7 @@ describe("ProgressPlugin", () => {
 					Object.assign(
 						[
 							{
-								context: path.join(testDirectory, "fixtures"),
+								context: path.join(testDirectory, "fixtures", "compiler"),
 								entry: "./a.js",
 								infrastructureLogging: {
 									progress: true,
@@ -574,7 +574,7 @@ describe("ProgressPlugin", () => {
 								}
 							},
 							{
-								context: path.join(testDirectory, "fixtures"),
+								context: path.join(testDirectory, "fixtures", "compiler"),
 								entry: "./b.js"
 							}
 						],

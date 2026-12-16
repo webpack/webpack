@@ -1780,7 +1780,10 @@ describe("WebpackParser fast paths", () => {
 // the corpus it owes the same answers on. What each case expects comes from
 // acorn itself, parsed side by side below.
 
-const CORPUS_FILE = path.resolve(__dirname, "../../fixtures/acorn-corpus.json");
+const CORPUS_FILE = path.resolve(
+	__dirname,
+	"../../fixtures/javascript/_shared/acorn-corpus.json"
+);
 const ACORN_VERSION = require("acorn/package.json").version;
 // acorn ships no tests in its npm tarball, so the corpus is vendored. Refresh
 // it by cloning acorn at this version here, then re-running this file with

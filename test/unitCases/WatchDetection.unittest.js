@@ -46,6 +46,7 @@ describe("WatchDetection", () => {
 			const loaderPath = path.join(
 				testDirectory,
 				"fixtures",
+				"watch",
 				"delay-loader.js"
 			);
 			// Scoped here rather than to the test: a timed-out or errored test never
