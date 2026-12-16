@@ -1,5 +1,6 @@
 "use strict";
 
+const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
 const createWatchMutation = require("../../../helpers/createWatchMutation");
@@ -13,6 +14,7 @@ const currentWatchStep = require("../../../helpers/currentWatchStep");
  * Step 1's stale build is followed by one more watch build, which rebuilds
  * `value.js`; the fresh compilation comparing the stale one waits for it, so
  * it always ends while that comparison is pending.
+ * The recovery build suspends watching, so no later result can complete the step.
  * @param {ConfigurationEnv | undefined} env environment
  * @param {TestOptions} options test paths
  * @returns {Configuration} watch configuration
@@ -42,6 +44,19 @@ module.exports = (env, { testPath }) => {
 							const watching = compiler.watching;
 							process.nextTick(() => watching && watching.invalidate());
 						} else if (!fs.existsSync(marker)) {
+							const watching = compiler.watching;
+							assert(watching);
+							watching.suspend();
+						}
+					});
+					compiler.hooks.afterDone.tap("LateBuild", () => {
+						const watching = compiler.watching;
+						if (
+							watching &&
+							watching.suspended &&
+							currentWatchStep.step === "1"
+						) {
+							// The watch handler received B before comparison A can finish.
 							fs.writeFileSync(marker, "");
 						}
 					});

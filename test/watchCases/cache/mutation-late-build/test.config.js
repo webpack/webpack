@@ -20,18 +20,13 @@ module.exports = {
 	/**
 	 * @param {Error} error detected regression
 	 * @param {Compiler | MultiCompiler} compiler watched compiler
-	 * @returns {Promise<void>} recovery with the original implementation
+	 * @returns {void} accept the failure without requesting another build
 	 */
-	async watchError(error, compiler) {
+	watchError(error, compiler) {
 		expect(currentWatchStep.step).toBe("1");
 		assert(!("compilers" in compiler));
 		/** @type {Mutation} */ (compiler.options.plugins[0]).check(error);
-		const watching = compiler.watching;
-		assert(watching);
-		await new Promise((resolve, reject) => {
-			process.nextTick(() =>
-				watching.invalidate((error) => (error ? reject(error) : resolve()))
-			);
-		});
+		assert(compiler.watching);
+		expect(compiler.watching.suspended).toBe(true);
 	}
 };

@@ -10,7 +10,8 @@ describe("createLazyTestEnv", () => {
 		() => {
 			const test = global.JEST_STATE_SYMBOL.currentlyRunningTest;
 			assert(test);
-			const { asyncError } = test;
+			/** @type {{ message: string, readonly stack: string }} */
+			const asyncError = test.asyncError;
 			const stack = asyncError.stack;
 			try {
 				asyncError.message = 'thrown: "Exceeded timeout of 45 s for a test."';
