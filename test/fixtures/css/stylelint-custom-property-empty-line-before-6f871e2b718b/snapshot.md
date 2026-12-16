@@ -37,5 +37,10 @@ a{--custom-prop:value;--custom-prop2:value}
 ## prints {"mode":"copy"}: code
 
 ```
-"a {\r\n\r\n --custom-prop: value;\r\n\r\n --custom-prop2: value;\r\n}"
+a {\r
+\r
+ --custom-prop: value;\r
+\r
+ --custom-prop2: value;\r
+}
 ```

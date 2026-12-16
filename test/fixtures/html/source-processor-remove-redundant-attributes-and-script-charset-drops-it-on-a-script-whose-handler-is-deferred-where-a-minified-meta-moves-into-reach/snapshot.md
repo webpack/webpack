@@ -38,7 +38,7 @@ Document[0,1223]
 ## prints {"mode":"minify","removeRedundantAttributes":"smart","deferEmbeddedSource":[]}: code
 
 ```
-"<!doctype html><head><script src=a.js\u00000:0\u0000></script><meta charset=utf-8><title>t</title></head>"
+<!doctype html><head><script src=a.js\u00000:0\u0000></script><meta charset=utf-8><title>t</title></head>
 ```
 
 ## prints {"mode":"copy"}: code

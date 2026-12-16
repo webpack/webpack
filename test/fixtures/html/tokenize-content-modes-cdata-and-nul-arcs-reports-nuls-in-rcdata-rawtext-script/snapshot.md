@@ -36,5 +36,5 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[14,15]:unexpected-null-c
 ## prints {"mode":"copy"}: code
 
 ```
-"<title>a&amp;b\u0000c</title>"
+<title>a&amp;b\u0000c</title>
 ```

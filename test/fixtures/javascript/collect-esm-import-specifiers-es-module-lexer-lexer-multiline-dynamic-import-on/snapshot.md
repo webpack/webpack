@@ -22,5 +22,6 @@ import("./statehashထ.js");
 ## prints {"mode":"copy"}: code
 
 ```
-"import(\n\"./statehash\\u1011.js\"\r)"
+import(
+"./statehash\\u1011.js"\r)
 ```

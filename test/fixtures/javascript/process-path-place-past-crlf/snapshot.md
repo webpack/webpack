@@ -43,5 +43,7 @@ x;y();
 ## prints {"mode":"copy"}: code
 
 ```
-"x;\r\ny();\r\n"
+x;\r
+y();\r
+
 ```

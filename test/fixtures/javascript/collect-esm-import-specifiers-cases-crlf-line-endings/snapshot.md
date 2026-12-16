@@ -34,5 +34,7 @@ import a from"./a";import b from"./b";
 ## prints {"mode":"copy"}: code
 
 ```
-"import a from \"./a\";\r\nimport b from \"./b\";\r\n"
+import a from "./a";\r
+import b from "./b";\r
+
 ```

@@ -77,7 +77,44 @@ Document[0,889]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<?xml version=\"1.0\" encoding=\"UTF-8\"?><svg xmlns=\"http://www.w3.org/2000/svg\">\n\n\n\n     <!-- this file has pretty messed up formatting -->       <rect width=\"100\" height=\"100\"/>\t\n  \r<rect width=\"100\" height=\"100\"/>\n  <rect width=\"100\" height=\"100\"/>\n  \n  \n \t\n  \n  \n  <rect width=\"100\" height=\"100\"/>\n                 <rect width=\"100\" height=\"100\"/>\t\n  <rect width=\"100\" height=\"100\"/>            \n  \n  \n  \r\n  \n  \n  \n  <!-- we have mixed newline\n  characters, carriage returns\r  and both of them\n  as well as tabs \t   \t\tand spaces        \n  -->\n  \n  <rect width=\"100\" height=\"100\"/><rect width=\"100\" height=\"100\"/>   <rect width=\"100\" height=\"100\"/>\n  \n  <rect width=\"100\" height=\"100\"/>\r<rect width=\"100\" height=\"100\"/>   <rect width=\"100\" height=\"100\"/>\n  \n\t\n  \n\t\t\n  \n  <rect width=\"100\" height=\"100\"/>\t\t  \t<rect width=\"100\" height=\"100\"/>\n  \n  \n</svg><!-- OMG, really? -->"
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg">
+
+
+
+     <!-- this file has pretty messed up formatting -->       <rect width="100" height="100"/>	
+  \r<rect width="100" height="100"/>
+  <rect width="100" height="100"/>
+  
+  
+ 	
+  
+  
+  <rect width="100" height="100"/>
+                 <rect width="100" height="100"/>	
+  <rect width="100" height="100"/>            
+  
+  
+  \r
+  
+  
+  
+  <!-- we have mixed newline
+  characters, carriage returns\r  and both of them
+  as well as tabs 	   		and spaces        
+  -->
+  
+  <rect width="100" height="100"/><rect width="100" height="100"/>   <rect width="100" height="100"/>
+  
+  <rect width="100" height="100"/>\r<rect width="100" height="100"/>   <rect width="100" height="100"/>
+  
+	
+  
+		
+  
+  <rect width="100" height="100"/>		  	<rect width="100" height="100"/>
+  
+  
+</svg><!-- OMG, really? -->
 ```
 
 ## prints {"mode":"minify"}: code
@@ -173,5 +210,54 @@ Document[0,889]
 ## prints {"mode":"copy"}: code
 
 ```
-"<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n\t\n\n<svg xmlns=\"http://www.w3.org/2000/svg\"\n\n>\n\n\n\n     <!-- this file has pretty messed up formatting -->       <rect width=\"100\" height=\"100\"/>\t\n  \r<rect width=\"100\" height=\"100\"/>\n  <rect width=\"100\" height=\"100\"/>\n  \n  \n \t\n  \n  \n  <rect width=\"100\" height=\"100\"/>\n                 <rect width=\"100\" height=\"100\"/>\t\n  <rect width=\"100\" height=\"100\"/>            \n  \n  \n  \r\n  \n  \n  \n  <!-- we have mixed newline\n  characters, carriage returns\r  and both of them\n  as well as tabs \t   \t\tand spaces        \n  -->\n  \n  <rect width=\"100\" height=\"100\"/><rect width=\"100\" height=\"100\"/>   <rect width=\"100\" height=\"100\"/>\n  \n  <rect width=\"100\" height=\"100\"/>\r<rect width=\"100\" height=\"100\"/>   <rect width=\"100\" height=\"100\"/>\n  \n\t\n  \n\t\t\n  \n  <rect width=\"100\" height=\"100\"/>\t\t  \t<rect width=\"100\" height=\"100\"/>\n  \n  \n</svg>\n\n\n\r\r\n\n\n<!-- OMG, really? -->"
+<?xml version="1.0" encoding="UTF-8"?>
+
+	
+
+<svg xmlns="http://www.w3.org/2000/svg"
+
+>
+
+
+
+     <!-- this file has pretty messed up formatting -->       <rect width="100" height="100"/>	
+  \r<rect width="100" height="100"/>
+  <rect width="100" height="100"/>
+  
+  
+ 	
+  
+  
+  <rect width="100" height="100"/>
+                 <rect width="100" height="100"/>	
+  <rect width="100" height="100"/>            
+  
+  
+  \r
+  
+  
+  
+  <!-- we have mixed newline
+  characters, carriage returns\r  and both of them
+  as well as tabs 	   		and spaces        
+  -->
+  
+  <rect width="100" height="100"/><rect width="100" height="100"/>   <rect width="100" height="100"/>
+  
+  <rect width="100" height="100"/>\r<rect width="100" height="100"/>   <rect width="100" height="100"/>
+  
+	
+  
+		
+  
+  <rect width="100" height="100"/>		  	<rect width="100" height="100"/>
+  
+  
+</svg>
+
+
+\r\r
+
+
+<!-- OMG, really? -->
 ```

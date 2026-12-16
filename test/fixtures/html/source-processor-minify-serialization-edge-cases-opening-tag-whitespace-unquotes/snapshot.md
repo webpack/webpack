@@ -25,11 +25,11 @@ warning[0,16]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-"<p data-x=\"a\u000bb\">t</p>"
+<p data-x="a\u000bb">t</p>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"<p data-x=a\u000bb>t"
+<p data-x=a\u000bb>t
 ```

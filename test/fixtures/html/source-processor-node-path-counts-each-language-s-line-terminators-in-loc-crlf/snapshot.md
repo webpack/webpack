@@ -27,11 +27,15 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-"<i></i>\n<i></i>\n\f<i></i>"
+<i></i>
+<i></i>
+\f<i></i>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"<i></i>\r\n<i></i>\r\n\f<i></i>"
+<i></i>\r
+<i></i>\r
+\f<i></i>
 ```

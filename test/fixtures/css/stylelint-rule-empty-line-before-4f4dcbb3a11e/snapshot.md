@@ -26,5 +26,7 @@ a {
 ## prints {"mode":"copy"}: code
 
 ```
-"/* foo */\r\n\r\na {}"
+/* foo */\r
+\r
+a {}
 ```

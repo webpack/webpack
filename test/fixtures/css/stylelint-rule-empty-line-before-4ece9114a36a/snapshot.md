@@ -29,5 +29,8 @@ a {
 ## prints {"mode":"copy"}: code
 
 ```
-"b\r\n{}\r\na\r\n{}"
+b\r
+{}\r
+a\r
+{}
 ```

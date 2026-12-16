@@ -35,5 +35,9 @@ Stylesheet[0,38]
 ## prints {"mode":"copy"}: code
 
 ```
-"@media {\r\na {}\r\n/* comment */\r\n\r\nb {}}"
+@media {\r
+a {}\r
+/* comment */\r
+\r
+b {}}
 ```

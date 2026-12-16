@@ -20,17 +20,18 @@ AtKeyword[0,4] value="a\ud800b" name[1,4]
 ## prints {"mode":"beautify"}: code
 
 ```
-"@a\ud800b;\n"
+@a\ud800b;
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"@a\ud800b"
+@a\ud800b
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"@a\ud800b;"
+@a\ud800b;
 ```

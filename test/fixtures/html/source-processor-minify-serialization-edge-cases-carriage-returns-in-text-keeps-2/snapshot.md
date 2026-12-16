@@ -42,5 +42,6 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"copy"}: code
 
 ```
-"<table>\r\n\t<tr><td>x</table>"
+<table>\r
+	<tr><td>x</table>
 ```

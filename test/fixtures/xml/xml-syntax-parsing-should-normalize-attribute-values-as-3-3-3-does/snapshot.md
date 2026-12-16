@@ -17,11 +17,14 @@ Document[0,105]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<!DOCTYPE r [<!ATTLIST r t NMTOKENS #IMPLIED c CDATA #IMPLIED>]><r t=\"  a \r\n b  \" c=\" a\r\n\tb&#10;&#9;c \"/>"
+<!DOCTYPE r [<!ATTLIST r t NMTOKENS #IMPLIED c CDATA #IMPLIED>]><r t="  a \r
+ b  " c=" a\r
+	b&#10;&#9;c "/>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"<!DOCTYPE r [<!ATTLIST r t NMTOKENS #IMPLIED c CDATA #IMPLIED>]><r t=\"  a \r\n b  \" c=\" a  b&#10;&#9;c \"/>"
+<!DOCTYPE r [<!ATTLIST r t NMTOKENS #IMPLIED c CDATA #IMPLIED>]><r t="  a \r
+ b  " c=" a  b&#10;&#9;c "/>
 ```

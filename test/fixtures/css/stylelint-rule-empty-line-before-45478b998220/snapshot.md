@@ -28,5 +28,6 @@ Stylesheet[0,16]
 ## prints {"mode":"copy"}: code
 
 ```
-"@media {\r\n\ta {}}"
+@media {\r
+	a {}}
 ```

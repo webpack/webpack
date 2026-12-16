@@ -39,5 +39,5 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"minify","mergeScripts":true,"deferEmbeddedSource":[]}: code
 
 ```
-"<script>\u00000:0\u0000</script><script>\u00000:1\u0000</script>"
+<script>\u00000:0\u0000</script><script>\u00000:1\u0000</script>
 ```

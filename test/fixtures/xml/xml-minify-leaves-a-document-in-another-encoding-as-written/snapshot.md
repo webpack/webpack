@@ -19,7 +19,7 @@ Document[0,118]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<?xml version=\"1.0\" encoding=\"ISO-2022-JP\"?><svg xmlns=\"http://www.w3.org/2000/svg\"><!-- \u001b$B --><g/><!-- \u001b(B --></svg>"
+<?xml version="1.0" encoding="ISO-2022-JP"?><svg xmlns="http://www.w3.org/2000/svg"><!-- \u001b$B --><g/><!-- \u001b(B --></svg>
 ```
 
 ## prints {"mode":"minify"}: code

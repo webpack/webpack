@@ -38,5 +38,6 @@ a{margin-top:calc(var(--some-variable) + var(--some-other-variable))}
 ## prints {"mode":"copy"}: code
 
 ```
-"a { margin-top: calc(var(--some-variable)\r\n  + var(--some-other-variable)); }"
+a { margin-top: calc(var(--some-variable)\r
+  + var(--some-other-variable)); }
 ```

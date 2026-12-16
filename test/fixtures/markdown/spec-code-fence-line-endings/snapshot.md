@@ -17,11 +17,44 @@ Root[0,82]
 ## prints {"mode":"beautify"}: code
 
 `````
-"````\naaa\n```\n````\n\n````\naaa\r```\r\n````\n\n````\naaa\r\n```\r\n````\n\n~~~~a`b\naaa\r\n~~~\r\n~~~~"
+````
+aaa
+```
+````
+
+````
+aaa\r```\r
+````
+
+````
+aaa\r
+```\r
+````
+
+~~~~a`b
+aaa\r
+~~~\r
+~~~~
 `````
 
 ## prints {"mode":"copy"}: code
 
 ````
-"~~~\naaa\n```\n~~~\n\n~~~\raaa\r```\r~~~\r\n\n~~~\r\naaa\r\n```\r\n~~~\r\n\n~~~~ a`b\r\naaa\r\n~~~\r\n~~~~\r\n"
+~~~
+aaa
+```
+~~~
+
+~~~\raaa\r```\r~~~\r
+
+~~~\r
+aaa\r
+```\r
+~~~\r
+
+~~~~ a`b\r
+aaa\r
+~~~\r
+~~~~\r
+
 ````

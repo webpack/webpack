@@ -34,5 +34,7 @@ Stylesheet[0,21]
 ## prints {"mode":"copy"}: code
 
 ```
-".test\n{\rcolor:red;\r\n}"
+.test
+{\rcolor:red;\r
+}
 ```

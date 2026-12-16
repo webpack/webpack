@@ -27,5 +27,5 @@ import"./a";
 ## prints {"mode":"copy"}: code
 
 ```
-"// import \"./nope\"\rimport \"./a\";"
+// import "./nope"\rimport "./a";
 ```

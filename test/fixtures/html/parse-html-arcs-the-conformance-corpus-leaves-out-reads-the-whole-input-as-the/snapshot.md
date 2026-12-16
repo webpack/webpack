@@ -51,5 +51,5 @@ warning[1,2]:unexpected-null-character warning[22,22]:expected-named-closing-tag
 ## prints {"mode":"copy"}: code
 
 ```
-"a\u0000</textarea>\u0000<b>&amp;"
+a\u0000</textarea>\u0000<b>&amp;
 ```

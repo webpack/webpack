@@ -15,11 +15,21 @@ Root[0,35]
 ## prints {"mode":"beautify"}: code
 
 `````
-"````\naaa\r\n```\r\n````\n\n    foo\tbaz\t\tbim\r"
+````
+aaa\r
+```\r
+````
+
+    foo	baz		bim\r
 `````
 
 ## prints {"mode":"copy"}: code
 
 ````
-"~~~\r\naaa\r\n```\r\n~~~\r\n\tfoo\tbaz\t\tbim\r\n"
+~~~\r
+aaa\r
+```\r
+~~~\r
+	foo	baz		bim\r
+
 ````

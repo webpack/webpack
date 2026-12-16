@@ -31,29 +31,33 @@ warning[36,37]:unexpected-null-character warning[45,46]:unexpected-null-characte
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1271, sha256 b9947ceda374b910
-"<!doctype html><title>t</title><pre>charset0<script charset=\"utf-8\" src=\"a.js\" title=\"\u0000charset0\u0000\"></script>charset</pre><!--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+length 1260, sha256 43233a95acc28d9c
+<!doctype html><title>t</title><pre>charset0<script charset="utf-8" src="a.js" title="\u0000charset0\u0000"></script>charset</pre><!--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 …
-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx--><meta charset=\"utf-8\">\n"
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx--><meta charset="utf-8">
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"<!doctype html><title>t</title><pre>charset0<script charset=utf-8 src=a.js title=\u0000charset0\u0000></script>charset</pre><meta charset=utf-8>\n"
+<!doctype html><title>t</title><pre>charset0<script charset=utf-8 src=a.js title=\u0000charset0\u0000></script>charset</pre><meta charset=utf-8>
+
 ```
 
 ## prints {"mode":"minify","removeRedundantAttributes":"smart"}: code
 
 ```
-"<!doctype html><title>t</title><pre>charset0<script src=a.js title=\u0000charset0\u0000></script>charset</pre><meta charset=utf-8>\n"
+<!doctype html><title>t</title><pre>charset0<script src=a.js title=\u0000charset0\u0000></script>charset</pre><meta charset=utf-8>
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-length 1295, sha256 7c3b7abe355defc1
-"<!doctype html><title>t</title><pre>\u0000charset0\u0000<script charset=\"utf-8\" src=\"a.js\" title=\"\u0000charset0\u0000\"></script>\u0000charset\u0000</pre><!--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+length 1284, sha256 d968af5b0d8682bb
+<!doctype html><title>t</title><pre>\u0000charset0\u0000<script charset="utf-8" src="a.js" title="\u0000charset0\u0000"></script>\u0000charset\u0000</pre><!--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 …
-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx--><meta charset=\"utf-8\">\n"
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx--><meta charset="utf-8">
+
 ```

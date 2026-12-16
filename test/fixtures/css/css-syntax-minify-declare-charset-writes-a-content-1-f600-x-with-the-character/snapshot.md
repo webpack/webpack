@@ -17,13 +17,18 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a {\n  content: \"\\1F600\r\nx\";\n}\n"
+a {
+  content: "\\1F600\r
+x";
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"a{content:\"\\1F600\r\nx\"}"
+a{content:"\\1F600\r
+x"}
 ```
 
 ## prints {"mode":"minify","declareCharset":true}: code
@@ -35,5 +40,6 @@ Stylesheet[0,22]
 ## prints {"mode":"copy"}: code
 
 ```
-"a{content:\"\\1F600\r\nx\"}"
+a{content:"\\1F600\r
+x"}
 ```

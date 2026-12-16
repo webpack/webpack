@@ -29,11 +29,11 @@ ab
 ## prints {"mode":"minify","fragmentContext":"style"}: code
 
 ```
-"a</style>\u0000b"
+a</style>\u0000b
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"a</style>\u0000b"
+a</style>\u0000b
 ```

@@ -37,5 +37,5 @@ a{color:#010203}
 ## prints {"mode":"copy"}: code
 
 ```
-"a{color:rgb(1\f2 3)}"
+a{color:rgb(1\f2 3)}
 ```

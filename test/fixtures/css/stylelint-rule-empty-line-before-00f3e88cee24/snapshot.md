@@ -28,5 +28,8 @@ Stylesheet[0,21]
 ## prints {"mode":"copy"}: code
 
 ```
-"@media {\r\n  a {}\r\n\r\n}"
+@media {\r
+  a {}\r
+\r
+}
 ```

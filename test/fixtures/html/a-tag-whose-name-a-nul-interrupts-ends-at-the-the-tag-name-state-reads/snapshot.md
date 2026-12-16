@@ -26,11 +26,11 @@ warning[2,3]:unexpected-null-character warning[0,5]:expected-doctype-but-got-sta
 ## prints {"mode":"beautify"}: code
 
 ```
-"<a\u0000b>x</a\u0000b><c\u0000>y</c\u0000>"
+<a\u0000b>x</a\u0000b><c\u0000>y</c\u0000>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"<a\u0000b>x</a\u0000b><c\u0000>y"
+<a\u0000b>x</a\u0000b><c\u0000>y
 ```

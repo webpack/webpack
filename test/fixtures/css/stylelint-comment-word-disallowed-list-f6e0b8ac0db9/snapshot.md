@@ -13,11 +13,16 @@ Stylesheet[23,23]
 ## prints {"mode":"copy"}: code
 
 ```
-"/*\r\n\r\n TODO: comment */"
+/*\r
+\r
+ TODO: comment */
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-"/*\r\n\r\n TODO: comment */\n"
+/*\r
+\r
+ TODO: comment */
+
 ```

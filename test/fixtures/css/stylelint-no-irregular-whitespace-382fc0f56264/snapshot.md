@@ -25,5 +25,5 @@ Stylesheet[0,17]
 ## prints {"mode":"copy"}: code
 
 ```
-"@media screen {\f}"
+@media screen {\f}
 ```

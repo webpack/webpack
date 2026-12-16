@@ -36,5 +36,8 @@ a{--custom-prop:value;top:15px}
 ## prints {"mode":"copy"}: code
 
 ```
-"a{\n --custom-prop: value;\n\r\n top: 15px;}"
+a{
+ --custom-prop: value;
+\r
+ top: 15px;}
 ```

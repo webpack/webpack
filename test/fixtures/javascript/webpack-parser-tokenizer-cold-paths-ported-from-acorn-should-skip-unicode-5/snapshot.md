@@ -29,5 +29,6 @@ var x=1;
 ## prints {"mode":"copy"}: code
 
 ```
-"var x = \r\n1"
+var x = \r
+1
 ```

@@ -34,5 +34,6 @@ $x`;
 ## prints {"mode":"copy"}: code
 
 ```
-"x = tag`\\u{\r\n$x`;"
+x = tag`\\u{\r
+$x`;
 ```

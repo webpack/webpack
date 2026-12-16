@@ -39,5 +39,8 @@ a{color:#000}
 ## prints {"mode":"copy"}: code
 
 ```
-"a { color: rgb(\n0 ,\n 0 ,\r\n 0) }"
+a { color: rgb(
+0 ,
+ 0 ,\r
+ 0) }
 ```

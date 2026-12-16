@@ -28,11 +28,16 @@ Root[0,77]
 ## prints {"mode":"beautify"}: code
 
 ```
-"> | [one](/first \"title\") | `a\\|b` |\r\n> | - | - |\r\n> | [two](/second) | x |"
+> | [one](/first "title") | `a\\|b` |\r
+> | - | - |\r
+> | [two](/second) | x |
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"> | [one](/first \"title\") | `a\\|b` |\r\n> | - | - |\r\n> | [two](/second) | x |\r\n"
+> | [one](/first "title") | `a\\|b` |\r
+> | - | - |\r
+> | [two](/second) | x |\r
+
 ```

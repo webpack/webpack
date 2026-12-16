@@ -30,5 +30,6 @@ x=`a\nb`;
 ## prints {"mode":"copy"}: code
 
 ```
-"x = `a\r\nb`;"
+x = `a\r
+b`;
 ```

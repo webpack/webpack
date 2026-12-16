@@ -16,5 +16,7 @@ Document[0,75]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<?xml-stylesheet href='a.css' media=\"a>b\"?><?target.v1\r\n two\r\n lines ?><r/>"
+<?xml-stylesheet href='a.css' media="a>b"?><?target.v1\r
+ two\r
+ lines ?><r/>
 ```

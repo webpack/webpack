@@ -23,5 +23,6 @@ import(`./a\nb\nc`);
 ## prints {"mode":"copy"}: code
 
 ```
-"import(`./a\r\nb\rc`);"
+import(`./a\r
+b\rc`);
 ```

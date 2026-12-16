@@ -25,5 +25,5 @@ Dimension[0,6] name="\ud800red" value=12 integer name[2,6] value[0,2]
 ## prints {"mode":"copy"}: code
 
 ```
-"12\ud800red"
+12\ud800red
 ```

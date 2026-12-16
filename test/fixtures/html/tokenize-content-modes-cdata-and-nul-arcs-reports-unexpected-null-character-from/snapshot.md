@@ -24,7 +24,7 @@ warning[4,5]:unexpected-null-character warning[0,7]:expected-doctype-but-got-sta
 ## prints {"mode":"beautify"}: code
 
 ```
-"<a b\u0000c></a>"
+<a b\u0000c></a>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -36,5 +36,5 @@ warning[4,5]:unexpected-null-character warning[0,7]:expected-doctype-but-got-sta
 ## prints {"mode":"copy"}: code
 
 ```
-"<a b\u0000c>"
+<a b\u0000c>
 ```

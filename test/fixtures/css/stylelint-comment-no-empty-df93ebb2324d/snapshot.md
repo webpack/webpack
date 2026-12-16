@@ -18,7 +18,12 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a {\n  /*\r\n*/\n  color: red;\n}\n"
+a {
+  /*\r
+*/
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
@@ -30,5 +35,7 @@ a{color:red}
 ## prints {"mode":"copy"}: code
 
 ```
-"a {/*\r\n*/\n color: red;}"
+a {/*\r
+*/
+ color: red;}
 ```

@@ -37,5 +37,7 @@ a{@extends .class;--custom-prop:value}
 ## prints {"mode":"copy"}: code
 
 ```
-"a{\r\n @extends .class;\r\n --custom-prop: value;}"
+a{\r
+ @extends .class;\r
+ --custom-prop: value;}
 ```

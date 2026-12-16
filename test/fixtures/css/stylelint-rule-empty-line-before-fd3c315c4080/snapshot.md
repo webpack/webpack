@@ -31,5 +31,8 @@ a {
 ## prints {"mode":"copy"}: code
 
 ```
-"b {}\r\n\r\n/* comment here*/\r\na {}"
+b {}\r
+\r
+/* comment here*/\r
+a {}
 ```

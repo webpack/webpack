@@ -34,5 +34,8 @@ a{n--custom-prop:value}
 ## prints {"mode":"copy"}: code
 
 ```
-"a {\r\n/* comment */\r\nn--custom-prop: value;\r\n}"
+a {\r
+/* comment */\r
+n--custom-prop: value;\r
+}
 ```

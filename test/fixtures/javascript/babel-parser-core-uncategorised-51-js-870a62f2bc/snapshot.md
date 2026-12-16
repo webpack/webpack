@@ -21,5 +21,5 @@ Program[0,10] sourceType="module"
 ## prints {"mode":"copy"}: code
 
 ```
-"/*a\rb*/ 42"
+/*a\rb*/ 42
 ```

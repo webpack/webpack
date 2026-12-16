@@ -25,17 +25,17 @@ warning[6,7]:unexpected-null-character warning[18,19]:unexpected-null-character 
 ## prints {"mode":"beautify"}: code
 
 ```
-"<a b=\"\u0000&amp;y\" c='\u0000&amp;y'></a>"
+<a b="\u0000&amp;y" c='\u0000&amp;y'></a>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"<a b=\u0000&y c=\u0000&y></a>"
+<a b=\u0000&y c=\u0000&y></a>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"<a b=\"\u0000&amp;y\" c='\u0000&amp;y'>"
+<a b="\u0000&amp;y" c='\u0000&amp;y'>
 ```

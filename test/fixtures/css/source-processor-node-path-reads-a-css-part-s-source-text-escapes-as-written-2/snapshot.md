@@ -32,5 +32,5 @@ a{co�lor:red}
 ## prints {"mode":"copy"}: code
 
 ```
-"a{co\u0000lor:red}"
+a{co\u0000lor:red}
 ```

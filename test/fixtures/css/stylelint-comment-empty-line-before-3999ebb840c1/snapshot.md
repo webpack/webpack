@@ -13,7 +13,8 @@ Stylesheet[14,30]
 ## prints {"mode":"copy"}: code
 
 ```
-"/** comment */\r\n/** comment */"
+/** comment */\r
+/** comment */
 ```
 
 ## prints {"mode":"beautify"}: code

@@ -28,5 +28,5 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[5,6]:unexpected-null-cha
 ## prints {"mode":"copy"}: code
 
 ```
-"<svg>\u0000</svg><frameset>"
+<svg>\u0000</svg><frameset>
 ```

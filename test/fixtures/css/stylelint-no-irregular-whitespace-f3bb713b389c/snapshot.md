@@ -25,5 +25,5 @@ Stylesheet[0,7]
 ## prints {"mode":"copy"}: code
 
 ```
-".a {\f\f}"
+.a {\f\f}
 ```

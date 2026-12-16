@@ -39,5 +39,5 @@ Stylesheet[0,21]
 ## prints {"mode":"copy"}: code
 
 ```
-".a .b .c\u0000d{color:red}"
+.a .b .c\u0000d{color:red}
 ```

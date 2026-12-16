@@ -17,11 +17,19 @@ Root[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<div>\r\n*foo*\r\n\n*bar*\n"
+<div>\r
+*foo*\r
+
+*bar*
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"<div>\r\n*foo*\r\n\r\n*bar*\r\n"
+<div>\r
+*foo*\r
+\r
+*bar*\r
+
 ```

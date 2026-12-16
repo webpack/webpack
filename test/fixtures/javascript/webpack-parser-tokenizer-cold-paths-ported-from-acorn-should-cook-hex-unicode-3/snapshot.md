@@ -29,5 +29,6 @@ var x="Az";
 ## prints {"mode":"copy"}: code
 
 ```
-"var x = \"\\x41\\\r\nz\""
+var x = "\\x41\\\r
+z"
 ```

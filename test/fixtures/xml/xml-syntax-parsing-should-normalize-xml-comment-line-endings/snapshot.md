@@ -15,7 +15,8 @@ Document[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<root><!--a\r\nb\rc--></root>"
+<root><!--a\r
+b\rc--></root>
 ```
 
 ## prints {"mode":"minify"}: code

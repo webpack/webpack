@@ -37,5 +37,8 @@ Stylesheet[0,45]
 ## prints {"mode":"copy"}: code
 
 ```
-"@keyframes foo {}\r\n/* comment */\r\n\r\n@media {}"
+@keyframes foo {}\r
+/* comment */\r
+\r
+@media {}
 ```

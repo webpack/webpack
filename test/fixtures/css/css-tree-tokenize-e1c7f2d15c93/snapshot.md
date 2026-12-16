@@ -19,5 +19,5 @@ warning[4,5]:newline-in-string error[9,9]:eof-in-string error[9,9]:eof-in-qualif
 ## prints {"mode":"copy"}: code
 
 ```
-"\"str\fing\""
+"str\fing"
 ```

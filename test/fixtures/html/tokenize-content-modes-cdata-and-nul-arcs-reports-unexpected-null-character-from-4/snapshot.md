@@ -24,11 +24,11 @@ warning[5,6]:unexpected-null-character warning[0,7]:expected-doctype-but-got-sta
 ## prints {"mode":"beautify"}: code
 
 ```
-"<a b=\u0000></a>"
+<a b=\u0000></a>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"<a b=\u0000>"
+<a b=\u0000>
 ```

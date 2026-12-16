@@ -24,17 +24,17 @@ warning[7,8]:unexpected-null-character warning[0,11]:expected-doctype-but-got-st
 ## prints {"mode":"beautify"}: code
 
 ```
-"<a b=\"x\u0000y\"></a>"
+<a b="x\u0000y"></a>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"<a b=x\u0000y></a>"
+<a b=x\u0000y></a>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"<a b=\"x\u0000y\">"
+<a b="x\u0000y">
 ```

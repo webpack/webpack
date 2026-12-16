@@ -21,17 +21,22 @@ Document[0,124]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<!DOCTYPE html><iframe\n  src=\"data:text/html,<meta charset=iso-2022-jp><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->\"\n></iframe><!-- c -->\n"
+<!DOCTYPE html><iframe
+  src="data:text/html,<meta charset=iso-2022-jp><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->"
+></iframe><!-- c -->
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"<!doctype html><iframe src=\"data:text/html,<meta charset=iso-2022-jp><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->\"></iframe>\n"
+<!doctype html><iframe src="data:text/html,<meta charset=iso-2022-jp><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->"></iframe>
+
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"<!DOCTYPE html><iframe src=\"data:text/html,<meta charset=iso-2022-jp><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->\"></iframe><!-- c -->\n"
+<!DOCTYPE html><iframe src="data:text/html,<meta charset=iso-2022-jp><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->"></iframe><!-- c -->
+
 ```

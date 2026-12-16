@@ -38,5 +38,7 @@ x=tag`\1
 ## prints {"mode":"copy"}: code
 
 ```
-"x = tag`\\1\n\r\n\r`;"
+x = tag`\\1
+\r
+\r`;
 ```

@@ -25,5 +25,7 @@ Stylesheet[9,22]
 ## prints {"mode":"copy"}: code
 
 ```
-"/* foo */\r\n\r\n@media {}"
+/* foo */\r
+\r
+@media {}
 ```

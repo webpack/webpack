@@ -24,17 +24,17 @@ warning[12,13]:unexpected-null-character warning[0,16]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-"<!DOCTYPE ht\u0000ml><p></p>"
+<!DOCTYPE ht\u0000ml><p></p>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"<!doctype ht\u0000ml><p>"
+<!doctype ht\u0000ml><p>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"<!DOCTYPE ht\u0000ml><p>"
+<!DOCTYPE ht\u0000ml><p>
 ```

@@ -19,5 +19,6 @@ warning[12,13]:newline-in-string error[39,39]:eof-in-string error[39,39]:eof-in-
 ## prints {"mode":"copy"}: code
 
 ```
-"a[href^='one\r\ntwo'] { display: block; }"
+a[href^='one\r
+two'] { display: block; }
 ```

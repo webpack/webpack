@@ -22,7 +22,8 @@ Document[0,93]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<r><a v=\"&e;\" w=\"x\ty\"/><!DOCTYPE r [<!ENTITY e \"late\">]><b v=\"&e;\" w=\"1&#10;2\" x=\"p\r\nq\"/></r>"
+<r><a v="&e;" w="x	y"/><!DOCTYPE r [<!ENTITY e "late">]><b v="&e;" w="1&#10;2" x="p\r
+q"/></r>
 ```
 
 ## prints {"mode":"minify"}: code

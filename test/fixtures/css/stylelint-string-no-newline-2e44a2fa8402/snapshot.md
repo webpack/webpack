@@ -47,5 +47,6 @@ two"; }"}
 ## prints {"mode":"copy"}: code
 
 ```
-"a::before { content: 'one\r\ntwo'; }"
+a::before { content: 'one\r
+two'; }
 ```

@@ -24,5 +24,7 @@ a {
 ## prints {"mode":"copy"}: code
 
 ```
-"\r\n\r\na {}"
+\r
+\r
+a {}
 ```

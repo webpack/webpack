@@ -24,17 +24,23 @@ String[8,19] value="onetwo" value[9,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a[href^=\"one\\\r\ntwo\"] {\n  display: block;\n}\n"
+a[href^="one\\\r
+two"] {
+  display: block;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"a[href^=\"one\\\r\ntwo\"]{display:block}"
+a[href^="one\\\r
+two"]{display:block}
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"a[href^='one\\\r\ntwo'] { display: block; }"
+a[href^='one\\\r
+two'] { display: block; }
 ```

@@ -23,5 +23,6 @@ require("./ab");
 ## prints {"mode":"copy"}: code
 
 ```
-"require(\"./a\\\r\nb\");"
+require("./a\\\r
+b");
 ```

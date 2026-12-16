@@ -25,5 +25,5 @@ Ident[0,3] value="a\ud800b"
 ## prints {"mode":"copy"}: code
 
 ```
-"a\ud800b"
+a\ud800b
 ```

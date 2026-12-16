@@ -29,5 +29,5 @@ x="\ud800";
 ## prints {"mode":"copy"}: code
 
 ```
-"x = '\ud800';"
+x = '\ud800';
 ```

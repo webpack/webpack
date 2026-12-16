@@ -25,5 +25,6 @@ Stylesheet[0,11]
 ## prints {"mode":"copy"}: code
 
 ```
-"\r\n.class {}"
+\r
+.class {}
 ```

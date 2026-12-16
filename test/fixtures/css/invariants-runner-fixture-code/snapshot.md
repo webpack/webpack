@@ -26,25 +26,69 @@ Stylesheet[14,1394]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1771, sha256 0ba4805d2cd5720a
-"/*! license */\n/* plain */\n.u::after {\n  content: \"\ud800\";\n}\n.r0 {\n  color: red;\n  margin: 0px;\n}\n.r1 {\n  color: red;\n  margin: 1px;\n}\n.r2 {\n  color: red;\n  margin: 2px;\n}\n.r3 {\n
+length 1602, sha256 87d99ba05ae751a8
+/*! license */
+/* plain */
+.u::after {
+  content: "\ud800";
+}
+.r0 {
+  color: red;
+  margin: 0px;
+}
+.r1 {
+  color: red;
+  margin: 1px;
+}
+.r2 {
+  color: red;
+  margin: 2px;
+}
+.r3 {
+  color: red;
+  margi
 …
- red;\n  margin: 35px;\n}\n.r36 {\n  color: red;\n  margin: 36px;\n}\n.r37 {\n  color: red;\n  margin: 37px;\n}\n.r38 {\n  color: red;\n  margin: 38px;\n}\n.r39 {\n  color: red;\n  margin: 39px;\n}\n"
+x;
+}
+.r35 {
+  color: red;
+  margin: 35px;
+}
+.r36 {
+  color: red;
+  margin: 36px;
+}
+.r37 {
+  color: red;
+  margin: 37px;
+}
+.r38 {
+  color: red;
+  margin: 38px;
+}
+.r39 {
+  color: red;
+  margin: 39px;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-length 1102, sha256 abec5cdd15f8f926
-"/*! license */.u:after{content:\"\ud800\"}.r0{color:red;margin:0}.r1{color:red;margin:1px}.r2{color:red;margin:2px}.r3{color:red;margin:3px}.r4{color:red;margin:4px}.r5{color:red;margin:5px}.r6{color
+length 1098, sha256 75870f53ce1b5bab
+/*! license */.u:after{content:"\ud800"}.r0{color:red;margin:0}.r1{color:red;margin:1px}.r2{color:red;margin:2px}.r3{color:red;margin:3px}.r4{color:red;margin:4px}.r5{color:red;margin:5px}.r6{color:re
 …
-rgin:32px}.r33{color:red;margin:33px}.r34{color:red;margin:34px}.r35{color:red;margin:35px}.r36{color:red;margin:36px}.r37{color:red;margin:37px}.r38{color:red;margin:38px}.r39{color:red;margin:39px}"
+argin:32px}.r33{color:red;margin:33px}.r34{color:red;margin:34px}.r35{color:red;margin:35px}.r36{color:red;margin:36px}.r37{color:red;margin:37px}.r38{color:red;margin:38px}.r39{color:red;margin:39px}
 ```
 
 ## prints {"mode":"minify","transforms":{"comments":{"fixture":"keepLicense"}},"check":{"fixture":"check"}}: code
 
 ```
-"length 1093, sha256 08d8d40e54f123d7\n/*! license */.u:after{content:\"\ud800\"}.r0{color:red;margin:0}.r1{color:red;margin:1px}.r2{color:red;margin:2px}.r3{color:red;margin:3px}.r4{color:red;margin:4px}.r5{color:red;margin:5px}.r6{color:red;mar\n…\nargin:32px}.r33{color:red;margin:33px}.r34{color:red;margin:34px}.r35{color:red;margin:35px}.r36{color:red;margin:36px}.r37{color:red;margin:37px}.r38{color:red;margin:38px}.r39{color:red;margin:39px}"
+length 1093, sha256 08d8d40e54f123d7
+/*! license */.u:after{content:"\ud800"}.r0{color:red;margin:0}.r1{color:red;margin:1px}.r2{color:red;margin:2px}.r3{color:red;margin:3px}.r4{color:red;margin:4px}.r5{color:red;margin:5px}.r6{color:red;mar
+…
+argin:32px}.r33{color:red;margin:33px}.r34{color:red;margin:34px}.r35{color:red;margin:35px}.r36{color:red;margin:36px}.r37{color:red;margin:37px}.r38{color:red;margin:38px}.r39{color:red;margin:39px}
 ```
 
 ## prints {"mode":"minify","transforms":{"comments":{"fixture":"keepLicense"}},"check":{"fixture":"check"}}: check
@@ -56,7 +100,10 @@ rgin:32px}.r33{color:red;margin:33px}.r34{color:red;margin:34px}.r35{color:red;m
 ## prints {"mode":"minify","visit":{"fixture":"countDeclarations"},"check":{"fixture":"check"}}: code
 
 ```
-"length 1093, sha256 08d8d40e54f123d7\n/*! license */.u:after{content:\"\ud800\"}.r0{color:red;margin:0}.r1{color:red;margin:1px}.r2{color:red;margin:2px}.r3{color:red;margin:3px}.r4{color:red;margin:4px}.r5{color:red;margin:5px}.r6{color:red;mar\n…\nargin:32px}.r33{color:red;margin:33px}.r34{color:red;margin:34px}.r35{color:red;margin:35px}.r36{color:red;margin:36px}.r37{color:red;margin:37px}.r38{color:red;margin:38px}.r39{color:red;margin:39px}"
+length 1093, sha256 08d8d40e54f123d7
+/*! license */.u:after{content:"\ud800"}.r0{color:red;margin:0}.r1{color:red;margin:1px}.r2{color:red;margin:2px}.r3{color:red;margin:3px}.r4{color:red;margin:4px}.r5{color:red;margin:5px}.r6{color:red;mar
+…
+argin:32px}.r33{color:red;margin:33px}.r34{color:red;margin:34px}.r35{color:red;margin:35px}.r36{color:red;margin:36px}.r37{color:red;margin:37px}.r38{color:red;margin:38px}.r39{color:red;margin:39px}
 ```
 
 ## prints {"mode":"minify","visit":{"fixture":"countDeclarations"},"check":{"fixture":"check"}}: check
@@ -90,8 +137,21 @@ rgin:32px}.r33{color:red;margin:33px}.r34{color:red;margin:34px}.r35{color:red;m
 ## prints {"mode":"copy"}: code
 
 ```
-length 1446, sha256 d336d1fa9af2dda7
-"/*! license */\n/* plain */\n.u::after { content: \"\ud800\" }\n.r0 { color: red; margin: 0px }\n.r1 { color: red; margin: 1px }\n.r2 { color: red; margin: 2px }\n.r3 { color: red; margin: 3px }\n.r4
+length 1399, sha256 8696065b48b23271
+/*! license */
+/* plain */
+.u::after { content: "\ud800" }
+.r0 { color: red; margin: 0px }
+.r1 { color: red; margin: 1px }
+.r2 { color: red; margin: 2px }
+.r3 { color: red; margin: 3px }
+.r4 { color: 
 …
-r: red; margin: 34px }\n.r35 { color: red; margin: 35px }\n.r36 { color: red; margin: 36px }\n.r37 { color: red; margin: 37px }\n.r38 { color: red; margin: 38px }\n.r39 { color: red; margin: 39px }\n"
+ { color: red; margin: 34px }
+.r35 { color: red; margin: 35px }
+.r36 { color: red; margin: 36px }
+.r37 { color: red; margin: 37px }
+.r38 { color: red; margin: 38px }
+.r39 { color: red; margin: 39px }
+
 ```

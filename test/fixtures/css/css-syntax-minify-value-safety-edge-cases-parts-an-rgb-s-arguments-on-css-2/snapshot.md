@@ -24,17 +24,20 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a {\n  color: rgb(1\u000b2 3 4);\n}\n"
+a {
+  color: rgb(1\u000b2 3 4);
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"a{color:rgb(1\u000b2 3 4)}"
+a{color:rgb(1\u000b2 3 4)}
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"a{color:rgb(1\u000b2 3 4)}"
+a{color:rgb(1\u000b2 3 4)}
 ```

@@ -47,5 +47,6 @@ bar"; }"}
 ## prints {"mode":"copy"}: code
 
 ```
-"a::before { content: 'foo\r\nbar'; }"
+a::before { content: 'foo\r
+bar'; }
 ```

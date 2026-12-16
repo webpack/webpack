@@ -34,5 +34,6 @@ a b{color:red}
 ## prints {"mode":"copy"}: code
 
 ```
-"a\r\n\tb{color:red}"
+a\r
+	b{color:red}
 ```

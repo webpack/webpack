@@ -25,5 +25,10 @@ Document[0,89]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<!DOCTYPE r [<!ENTITY e \"<x a='1'/>t\"><!ENTITY w \"(&e;)\">]>\r\n<r>a\r\nb\r\n&e;\r\nc&w;d&e;</r>\r\n"
+<!DOCTYPE r [<!ENTITY e "<x a='1'/>t"><!ENTITY w "(&e;)">]>\r
+<r>a\r
+b\r
+&e;\r
+c&w;d&e;</r>\r
+
 ```

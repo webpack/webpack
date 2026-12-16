@@ -25,5 +25,6 @@ Stylesheet[0,17]
 ## prints {"mode":"copy"}: code
 
 ```
-"@media print {\r\n}"
+@media print {\r
+}
 ```

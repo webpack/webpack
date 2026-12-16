@@ -15,11 +15,20 @@ Root[0,32]
 ## prints {"mode":"beautify"}: code
 
 ````
-"    foo\tbaz\t\tbim\r\n\n```js\nx\r\n```"
+    foo	baz		bim\r
+
+```js
+x\r
+```
 ````
 
 ## prints {"mode":"copy"}: code
 
 ````
-"\tfoo\tbaz\t\tbim\r\n\r\n```js\r\nx\r\n```\r\n"
+	foo	baz		bim\r
+\r
+```js\r
+x\r
+```\r
+
 ````

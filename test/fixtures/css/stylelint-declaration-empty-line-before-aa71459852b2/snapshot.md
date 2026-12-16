@@ -38,5 +38,8 @@ a{top:15px;bottom:5px}
 ## prints {"mode":"copy"}: code
 
 ```
-"a{\r\n\r\n top: 15px;\r\n bottom: 5px;}"
+a{\r
+\r
+ top: 15px;\r
+ bottom: 5px;}
 ```

@@ -42,5 +42,8 @@ a{color:red}
 ## prints {"mode":"copy"}: code
 
 ```
-"a {\r\n @media all {} \r\n\r\n color: red;}"
+a {\r
+ @media all {} \r
+\r
+ color: red;}
 ```

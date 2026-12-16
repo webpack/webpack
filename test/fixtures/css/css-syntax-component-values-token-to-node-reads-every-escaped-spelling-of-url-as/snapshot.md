@@ -26,5 +26,8 @@ Function[0,30] name="urm" name[0,27]
 ## prints {"mode":"copy"}: code
 
 ```
-"\\000075\r\n\\000072\r\n\\00006d\r\n(a)"
+\\000075\r
+\\000072\r
+\\00006d\r
+(a)
 ```

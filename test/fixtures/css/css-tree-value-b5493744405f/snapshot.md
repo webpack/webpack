@@ -17,17 +17,23 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a {\n  p: \"te\\\r\nst\";\n}\n"
+a {
+  p: "te\\\r
+st";
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"a{p:\"te\\\r\nst\"}"
+a{p:"te\\\r
+st"}
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"a{p:\"te\\\r\nst\"}"
+a{p:"te\\\r
+st"}
 ```

@@ -23,7 +23,7 @@ warning[1,5]:control-character-reference warning[0,6]:expected-doctype-but-got-c
 ## prints {"mode":"beautify"}: code
 
 ```
-"a\u0001b"
+a\u0001b
 ```
 
 ## prints {"mode":"copy"}: code

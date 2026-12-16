@@ -62,5 +62,11 @@ second */b{x:y}
 ## prints {"mode":"copy"}: code
 
 ```
-"a{grid-template-columns:1fr 2fr;grid-template-rows:10px\f20px;--grid:\"a\"\n \"b\";grid-template-rows:1fr,\n2fr;grid-template-rows:1fr /*! first\nsecond */ 2fr;grid-template-areas:\"a\\\nb\"\n\"c d\"}\nb{x:y}"
+a{grid-template-columns:1fr 2fr;grid-template-rows:10px\f20px;--grid:"a"
+ "b";grid-template-rows:1fr,
+2fr;grid-template-rows:1fr /*! first
+second */ 2fr;grid-template-areas:"a\\
+b"
+"c d"}
+b{x:y}
 ```

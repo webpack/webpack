@@ -29,5 +29,6 @@ x="";
 ## prints {"mode":"copy"}: code
 
 ```
-"x = '\\\r\n'"
+x = '\\\r
+'
 ```

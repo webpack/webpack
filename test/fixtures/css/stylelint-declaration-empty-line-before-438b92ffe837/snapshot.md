@@ -34,5 +34,7 @@ a{bottom:5px}
 ## prints {"mode":"copy"}: code
 
 ```
-"a {\r\n /* I am a comment */ \r\n bottom: 5px;}"
+a {\r
+ /* I am a comment */ \r
+ bottom: 5px;}
 ```

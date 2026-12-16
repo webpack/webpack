@@ -23,7 +23,7 @@ warning[3,4]:missing-semicolon-after-character-reference warning[0,3]:control-ch
 ## prints {"mode":"beautify"}: code
 
 ```
-"\u0001f"
+\u0001f
 ```
 
 ## prints {"mode":"copy"}: code

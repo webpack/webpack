@@ -31,5 +31,8 @@ x;
 ## prints {"mode":"copy"}: code
 
 ```
-"`a\\\r\nb\\\nc`\nx"
+`a\\\r
+b\\
+c`
+x
 ```
