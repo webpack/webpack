@@ -684,6 +684,54 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		expect(segments.get(39)).toEqual([4, 8]);
 	});
 
+	it.each([
+		{
+			name: "minify-map-joined-guard-slices",
+			positions: [
+				[24, 22],
+				[26, 24],
+				[30, 31],
+				[32, 33],
+				[42, 43]
+			]
+		},
+		{
+			name: "minify-map-nonzero-arm-slices",
+			positions: [
+				[29, 28],
+				[31, 30],
+				[33, 38],
+				[35, 40]
+			]
+		},
+		{
+			name: "minify-map-alike-arm-test-slice",
+			positions: [
+				[21, 32],
+				[26, 37],
+				[29, 47],
+				[35, 53]
+			]
+		}
+	])("should map every retained slice in $name", ({ name, positions }) => {
+		const source = fixture("javascript", name);
+		const options = { compress: {}, mangle: false };
+		const plain = minifyOnePass(source, options);
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+		);
+		expect(mapped.code).toBe(plain.code);
+		const segments = decodeLine(mapped.map.mappings);
+		for (const [generated, original] of positions) {
+			expect(segments.get(generated)).toEqual([0, original]);
+		}
+		if (name === "minify-map-nonzero-arm-slices") {
+			for (const at of [source.indexOf("!==0"), source.lastIndexOf("!==0")]) {
+				expect([...segments.values()]).not.toContainEqual([0, at + 3]);
+			}
+		}
+	});
+
 	it("should map an inlined constant to the value it was declared with", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
 		const inlined = /** @type {{ code: string, map: { mappings: string } }} */ (

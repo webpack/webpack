@@ -1,0 +1,20 @@
+[
+	{
+		"relation": "behavior",
+		"contains": "true true true true undefined undefined undefined undefined number true\n      -> false false false false undefined undefined undefined undefined number true",
+		"presets": ["default"],
+		"why": "The baseline default pureConversions policy drops unknown arithmetic and suppresses its TypeErrors; the explicit pureConversions:false behavior checks preserve those errors."
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "Name ranking uses source frequencies before compression, so the next pass changes only local names."
+	},
+	{
+		"relation": "second pass",
+		"contains": "r(e){}function t(e){}function n(e){}function u(e){}function o(e){try{r\n      -> o(e){try{return\"number\"}catch(e){return e.message}}console.log(void 0=",
+		"presets": ["default"],
+		"why": "The default conversion policy drops the unread arithmetic and leaves empty helpers; the next pass removes their calls and declarations."
+	}
+]

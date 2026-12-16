@@ -2,6 +2,8 @@
 "webpack": patch
 ---
 
-Improve one-pass JavaScript minification while preserving statement boundaries, hoisted declarations, moved value reads, and source mappings.
+Improve one-pass JavaScript minification and preserve source mappings.
+
+<!-- cspell:ignore rohitbhoj -->
 
 author: @rohitbhoj8182-crypto
