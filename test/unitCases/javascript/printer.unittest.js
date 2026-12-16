@@ -7969,12 +7969,12 @@ describe("logical assignment bodies", () => {
 			]);
 		}
 	});
-	it("should keep wrapped guards when their logical spelling does not save bytes", () => {
+	it("should give equivalent local updates the same logical spelling", () => {
 		const source = fixture("javascript", "minify-logical-assignment-bodies");
 		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
 		const { code } = minifyOnePass(source, options);
 		expect(runProgram(code)).toBe(runProgram(source));
-		expect(code).toContain("if(b)");
+		expect(code).toContain("b&&(b+=a),log(a,b)");
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code
@@ -8468,6 +8468,43 @@ describe("unread comparisons after nullish effects", () => {
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code
 		).toBe(code);
+	});
+});
+
+describe("local compound guards", () => {
+	it("should join a guarded local update with the final expression", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = fixture("javascript", "minify-guarded-local-compound");
+		const options = {
+			compress: { defaults: false, conditionals: true, sequences: true },
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain(
+			"function guarded(value,step,report){value&&(value+=step),report(value)}"
+		);
+		expect(runProgram(code)).toBe(runProgram(source));
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(source, {
+				mode: "minify",
+				...options,
+				source: "input.js",
+				content: source
+			})
+		);
+		expect(mapped.code).toBe(code);
+		const segments = decodeLine(mapped.map.mappings);
+		for (const [printed, original] of [
+			["value+=step", "value += step"],
+			["step),report", "step;"],
+			["report(value)", "report(value)"]
+		]) {
+			const lines = source.slice(0, source.indexOf(original)).split("\n");
+			expect(segments.get(code.indexOf(printed))).toEqual([
+				lines.length - 1,
+				lines[lines.length - 1].length
+			]);
+		}
 	});
 });
 

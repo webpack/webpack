@@ -197,9 +197,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc turns guarded assignments into short-circuit expressions; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
 		[
-			"swc exec: terser_collapse_vars_cond_branch_2",
 			"swc minifier: fixture/issues/10807/input.js",
-			"terser compress: collapse_vars/cond_branch_2",
 			"terser compress: collapse_vars/issue_2908",
 			"swc minifier: fixture/projects/jquery/12/input.js"
 		]
