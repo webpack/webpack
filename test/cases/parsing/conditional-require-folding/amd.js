@@ -16,5 +16,18 @@ require(((bump() || true) ? "conditional-require-folding-local" : "missing") + "
 const trailingComma = require(
 	((bump() || true) ? "conditional-require-folding-local" : "missing") + "",
 );
+const grouped = require(
+	(((bump() || true) ? "conditional-require-folding-local" : "missing") + "")
+);
+const groupedTrailingComma = require(
+	(((bump() || true) ? "conditional-require-folding-local" : "missing") + ""),
+);
 
-module.exports = { value, asi, trailingComma, calls };
+module.exports = {
+	value,
+	asi,
+	trailingComma,
+	grouped,
+	groupedTrailingComma,
+	calls
+};

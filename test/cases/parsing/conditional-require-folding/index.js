@@ -73,6 +73,8 @@ it("should resolve a named AMD module a string operation folds", () => {
 		value: 42,
 		asi: 0,
 		trailingComma: 42,
-		calls: 3
+		grouped: 42,
+		groupedTrailingComma: 42,
+		calls: 5
 	});
 });
