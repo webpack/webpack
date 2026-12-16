@@ -79,7 +79,10 @@ describe("MemoryLimitTestCases", () => {
 	let directory;
 
 	beforeEach(() => {
-		directory = fs.mkdtempSync(path.join(os.tmpdir(), "webpack-memory-limit-"));
+		// Module resources resolve symlinks, including macOS's temporary directory.
+		directory = fs.realpathSync(
+			fs.mkdtempSync(path.join(os.tmpdir(), "webpack-memory-limit-"))
+		);
 		createFixtures(directory);
 		// Exclude fixture generation from the build's heap-growth measurement.
 		if (global.gc) {
