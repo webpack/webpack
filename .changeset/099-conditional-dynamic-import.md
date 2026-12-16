@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix conditional dynamic imports, their options, promises and lazy chunk names.
+Fix conditional `import()` and `require()` requests, promises and chunk names.
