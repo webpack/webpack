@@ -6,13 +6,5 @@
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
-	},
-	{
-		"relation": "respelling hex",
-		"contains": "2147483647",
-		"presets": [
-			"default"
-		],
-		"why": "Deliberate equal-length source spelling preference: an original hexadecimal literal is retained when it ties the shortest decimal spelling, so respelling the input can change output bytes without changing the number or output length."
 	}
 ]

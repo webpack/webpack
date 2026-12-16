@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "Keeping the constructor outside the loop changes the character frequencies used to rank mangled names on the next pass."
+	}
+]

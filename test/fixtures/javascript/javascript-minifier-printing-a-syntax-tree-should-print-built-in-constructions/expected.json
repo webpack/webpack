@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{Maker:function(){console.log(\"made\")}}.Maker,console.log((n",
+		"contains": "typeof a==\"number\",\"number\"!=typeof a,(b=1)==1,(a|1)==2,`a${b}`==\"c\"];",
 		"presets": [
 			"default"
 		],

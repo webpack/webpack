@@ -70,19 +70,19 @@ Symbol("kDog");x=[Symbol("a"),Symbol(a),Symbol("a",b),Symbol(),new Symbol("a"),S
 ## prints {"mode":"minify","compress":{"toplevel":false,"unsafe":true,"unsafeSymbols":true},"mangle":{"toplevel":false}}: code
 
 ```
-Symbol(),x=[Symbol(),Symbol(a),Symbol("a",b),Symbol(),new Symbol("a"),Symbol?.("a"),Symbol(`a`),Symbol(1)];
+Symbol(),x=[Symbol(),Symbol(a),Symbol("a",b),Symbol(),new Symbol("a"),Symbol?.("a"),Symbol("a"),Symbol(1)];
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false,"unsafe":true,"unsafe_symbols":true},"mangle":{"toplevel":false}}: code
 
 ```
-Symbol(),x=[Symbol(),Symbol(a),Symbol("a",b),Symbol(),new Symbol("a"),Symbol?.("a"),Symbol(`a`),Symbol(1)];
+Symbol(),x=[Symbol(),Symbol(a),Symbol("a",b),Symbol(),new Symbol("a"),Symbol?.("a"),Symbol("a"),Symbol(1)];
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":false,"unsafeSymbols":true},"mangle":{"toplevel":false}}: code
 
 ```
-Symbol("kDog"),x=[Symbol("a"),Symbol(a),Symbol("a",b),Symbol(),new Symbol("a"),Symbol?.("a"),Symbol(`a`),Symbol(1)];
+Symbol("kDog"),x=[Symbol("a"),Symbol(a),Symbol("a",b),Symbol(),new Symbol("a"),Symbol?.("a"),Symbol("a"),Symbol(1)];
 ```
 
 ## prints {"mode":"copy"}: code

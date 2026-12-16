@@ -61,7 +61,7 @@ x=y+c;if(x)y+c;else d();function f(){x=y+c;if(x)return a;return b}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-(x=y+c)?y+c:d();function f(){return(x=y+c)?a:b}
+x=y+c,x?y+c:d();function f(){return x=y+c,x?a:b}
 ```
 
 ## prints {"mode":"copy"}: code

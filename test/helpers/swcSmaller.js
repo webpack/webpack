@@ -49,39 +49,16 @@ const SWC_SMALLER_BY_REASON = [
 		["swc minifier: fixture/issues/arguments-canonical-index/input.js"]
 	],
 	[
-		"webpack keeps !! around comparisons that already produce a boolean",
-		["swc minifier: fixture/issues/2028/input.js"]
-	],
-	[
-		"webpack repeats a kept string constant as a whole call argument, where swc keeps the short binding read",
-		["terser compress: destructuring/unused_destructuring_assign_2"]
-	],
-	[
-		"webpack writes a returned conditional's undefined arm as void 0, where swc guards the value return with an if",
-		["swc minifier: fixture/issues/10250/input.js"]
-	],
-	[
 		"webpack writes the same program in a spelling longer or compressing worse than swc's: `,` where swc keeps `;` between statements, operand order, `{0}` for an empty body",
 		[
 			"swc minifier: fixture/issues/12187/input.js",
 			"swc minifier: fixture/issues/12191/empty-pattern-iterator/input.js",
 			"swc minifier: fixture/issues/12191/iterator-errors/input.js",
 			"swc minifier: fixture/issues/3256/2/input.js",
-			"swc minifier: fixture/issues/8228/input.js",
-			"swc minifier: fixture/issues/8465/input.js",
-			"swc minifier: fixture/issues/arguments-parameter-injection-size/input.js",
-			"swc minifier: fixture/projects/wmr/archive-1/chunks/alias-outside.6e8773c7/input.js",
-			"swc minifier: fixture/projects/wmr/archive-1/chunks/index.5a544c41/input.js",
 			"swc minifier: fixture/projects/yui/12/input.js",
-			"swc minifier: full/helpers/1/input.js",
 			"terser compress: functions/issue_2476",
-			"terser compress: object/concise_methods",
-			"terser compress: switch/if_else8"
+			"terser compress: object/concise_methods"
 		]
-	],
-	[
-		"swc goes further than webpack on what terser's `reduce_vars` tests cover",
-		["terser compress: reduce_vars/issue_308"]
 	],
 	[
 		"swc inlines a function into its call site, where terser keeps the call: one used once, a small one used a few times, or an IIFE unwrapped into statements",
@@ -152,24 +129,18 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc writes a variable's value at its one read and drops the variable, an alias of another binding or an assignment folded into its next read included",
 		[
-			"swc minifier: fixture/issues/6422/1/input.js",
 			"swc minifier: fixture/pr/11446/input.js",
-			"terser compress: drop-unused/issue_2768",
 			"terser compress: functions/duplicate_argnames",
 			"terser compress: functions/issue_2663_1",
 			"terser compress: functions/issue_2663_3",
-			"terser compress: harmony/issue_2874_3",
 			"terser compress: issue-t120/issue_t120_1",
 			"terser compress: issue-t120/issue_t120_2",
-			"swc minifier: fixture/issues/10807/input.js",
-			"swc minifier: fixture/projects/next/extra/if_return/.3/input.js",
-			"swc minifier: full/size/6d52ebcc72a64f1f1ef2594baecb5dcab49b1a32/input.js"
+			"swc minifier: fixture/issues/10807/input.js"
 		]
 	],
 	[
 		"swc goes further than webpack on what terser's `collapse_vars` tests cover",
 		[
-			"terser compress: collapse_vars/collapse_vars_assignment",
 			"terser compress: collapse_vars/issue_2436_4",
 			"terser compress: collapse_vars/issue_2436_8"
 		]
@@ -178,103 +149,34 @@ const SWC_SMALLER_BY_REASON = [
 		"swc goes further than webpack on what swc's `fixture/next` tests cover",
 		[
 			"swc minifier: fixture/next/33265/static/chunks/d6e1aeb5-38a8d7ae57119c23/input.js",
-			"swc minifier: fixture/next/54192/1/input.js",
-			"swc minifier: fixture/next/66378/input.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
 			"swc minifier: fixture/next/octokit/static/chunks/357-72bd409f1472b1b8/input.js"
 		]
 	],
 	[
 		"swc goes further than webpack on what terser's `evaluate` tests cover",
-		[
-			"terser compress: evaluate/unsafe_array_bad_index",
-			"terser compress: evaluate/issue_1964_2",
-			"terser compress: evaluate/issue_2919"
-		]
+		["terser compress: evaluate/unsafe_array_bad_index"]
 	],
 	[
 		"swc goes further than webpack on what terser's `functions` tests cover",
 		[
-			"terser compress: functions/issue_1841_1",
 			"terser compress: functions/issue_2630_1",
 			"terser compress: functions/recursive_inline_2"
 		]
 	],
 	[
-		"swc drops or moves an operation converting a value that may be an object or a symbol, which runs its `valueOf` or `toString` or throws, as oxc keeps it",
-		[
-			"terser compress: drop-unused/global_var",
-			"terser compress: drop-unused/issue_2226_1",
-			"terser compress: pure_funcs/arithmetic",
-			"terser compress: pure_funcs/array",
-			"terser compress: sequences/side_effects_cascade_3",
-			"terser compress: typeof/typeof_in_boolean_context"
-		]
-	],
-	[
-		"swc goes further than webpack on what terser's `conditionals` tests cover",
-		[
-			"terser compress: conditionals/cond_8",
-			"terser compress: conditionals/cond_8b"
-		]
-	],
-	[
-		"swc restructures conditionals: an `if` as `&&` or `?:`, a shared tail or call factored out, `continue` and `break` folded into the condition",
-		[
-			"swc minifier: fixture/projects/jquery/12/input.js",
-			"terser compress: issue-640/conditional"
-		]
-	],
-	[
 		"swc goes further than webpack on what swc's `fixture/simple` tests cover",
-		[
-			"swc minifier: fixture/simple/if/var/input.js",
-			"swc minifier: fixture/simple/inline/4/input.js"
-		]
+		["swc minifier: fixture/simple/inline/4/input.js"]
 	],
 	[
 		"swc goes further than webpack on what terser's `hoist_props` tests cover",
-		[
-			"terser compress: hoist_props/issue_2508_1",
-			"terser compress: hoist_props/issue_2508_2",
-			"terser compress: hoist_props/issue_2508_5",
-			"terser compress: hoist_props/issue_2508_6"
-		]
-	],
-	[
-		"swc evaluates reads on literals at build time: an index into an array or string, a missing property as `void 0`, `typeof` a class, `delete` of a binding",
-		["terser compress: collapse_vars/collapse_vars_unary"]
+		[]
 	],
 	[
 		"swc goes further than webpack on what terser's `issue-281` tests cover",
 		["terser compress: issue-281/safe_undefined"]
 	],
-	[
-		"swc evaluates a built-in called on literals at build time (`toFixed`, `Object.keys`, `[…].join`, `String.fromCharCode`, `Math.*`, string methods), which terser leaves to run time",
-		[
-			"terser compress: issue-597/beautify_off_1",
-			"terser compress: issue-597/beautify_on_1"
-		]
-	],
-	[
-		"swc splits a constant object into a variable per property, or reads a property or method straight off the literal, where terser keeps the object",
-		["swc minifier: fixture/member_expr/callee/input.js"]
-	],
-	[
-		'swc picks shorter spellings for comparisons and coercions: `"u">typeof x`, `null==x`, `==` between operands of one type, `!!x` for `Boolean(x)`, no `|0` on an int32',
-		[
-			"swc minifier: fixture/issues/12307/input.js",
-			"terser compress: collapse_vars/collapse_vars_properties"
-		]
-	],
-	[
-		"swc goes further than webpack on what terser's `arrow` tests cover",
-		[
-			"terser compress: arrow/async_identifiers",
-			"terser compress: arrow/issue_27",
-			"terser compress: arrow/async_object_literal"
-		]
-	],
+	["swc goes further than webpack on what terser's `arrow` tests cover", []],
 	[
 		"inlining: a function, a call in place or a single-use value written where it is used by one side and kept apart by the other",
 		[
@@ -283,23 +185,8 @@ const SWC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"boolean and conditional forms: `!a&&b` vs `a?!1:b`, `!!a` vs `a&&!0`, `x||void 0` vs `if(x)`, an `if` with or without braces, a test's branches swapped",
-		[
-			"terser compress: conditionals/ternary_boolean_consequent",
-			"terser compress: conditionals/ternary_boolean_alternative"
-		]
-	],
-	[
-		'swc folds arithmetic and concatenation of literals (`"1"+"2"`, `1+""`, `5+3`) that terser leaves as written',
-		["terser compress: dead-code/collapse_vars_misc1"]
-	],
-	[
 		"swc goes further than webpack on what swc's `fixture/reduced` tests cover",
 		["swc minifier: fixture/reduced/1/input.js"]
-	],
-	[
-		"where a declaration goes: a `let`, `var` or function declaration placed earlier or later, or its first value assigned apart",
-		["swc minifier: fixture/issues/12192/input.js"]
 	],
 	[
 		"mangled-name choice: the same program with other mangled names, or one name given to other bindings",
@@ -311,43 +198,8 @@ const SWC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"an `if` printed as `||` or `&&` compresses larger than the `if`",
-		[
-			"swc minifier: fixture/issues/8643/input.js",
-			"swc minifier: fixture/projects/backbone/19/input.js"
-		]
-	],
-	[
-		"swc drops what nothing reads or what has no effect: unused variables and destructuring, side-effect-free `new Map()` and pure calls, an empty constructor",
-		[
-			"swc minifier: fixture/issues/12566/defaults/input.js",
-			"swc minifier: fixture/issues/12566/without-reduce-vars/input.js",
-			"swc minifier: fixture/issues/11730/input.js"
-		]
-	],
-	[
 		"swc goes further than webpack on what terser's `block-scope` tests cover",
 		["terser compress: block-scope/issue_334"]
-	],
-	[
-		"swc goes further than webpack on what terser's `global_defs` tests cover",
-		["terser compress: global_defs/issue_2167"]
-	],
-	[
-		"swc goes further than webpack on what terser's `if_return` tests cover",
-		["terser compress: if_return/if_return_6"]
-	],
-	[
-		"swc goes further than webpack on what terser's `issue-1639` tests cover",
-		["terser compress: issue-1639/issue_1639_1"]
-	],
-	[
-		"swc goes further than webpack on what terser's `issue-269` tests cover",
-		["terser compress: issue-269/issue_269_1"]
-	],
-	[
-		"swc goes further than webpack on what swc's `fixture/member_expr` tests cover",
-		["swc minifier: fixture/member_expr/seq/input.js"]
 	],
 	[
 		"swc goes further than webpack on what swc's `fixture/object-factory-inline-cost` tests cover",
@@ -361,24 +213,12 @@ const SWC_SMALLER_BY_REASON = [
 		["swc minifier: fixture/pr/6169/1/input.js"]
 	],
 	[
-		"method vs arrow: webpack writes an object's function property as the shorter `a:()=>x` where oxc writes the method `a(){return x}`, or keeps a `function` swc writes as an arrow",
-		["swc minifier: fixture/issues/drop-console-es2015/input.js"]
-	],
-	[
 		"`if…return` chain vs `?:…void 0`: webpack folds the returns into one `return a?b:c?d:void 0` where the rival keeps `if(a)return b;if(c)return d`",
 		["swc minifier: fixture/projects/next/extra/if_return/.4/input.js"]
 	],
 	[
-		"swc's output is wrong: it drops the global assignment `i = typeof 1n`, so `i` is never set",
-		["terser compress: typeof/typeof_evaluation"]
-	],
-	[
 		"webpack, as terser, collapses a variable into its one read in a first pass only: from a second pass on, which swc's `passes: 0` asks for, the variable stays",
 		["swc minifier: fixture/issues/5910/1/input.js"]
-	],
-	[
-		"webpack reads the global object a function hands back as one a later write may patch a built-in of, so a value stays bound rather than move past a read of `console`, which swc assumes unpatched",
-		["swc minifier: fixture/issues/8284/input.js"]
 	],
 	[
 		"swc goes further than webpack on what terser's `issue-2719` tests cover",
@@ -395,17 +235,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12669/parameter-scope/input.js",
 			"swc minifier: fixture/issues/12669/setter-default/input.js"
 		]
-	],
-	[
-		"swc reads a later case test of a `switch` whose cases run nothing unconditionally, which may throw where the `switch` matched an earlier case and never read it: webpack keeps the `switch`",
-		[
-			"terser compress: switch/issue_441_1",
-			"terser compress: switch/issue_441_2"
-		]
-	],
-	[
-		"swc drops unread `==` and `!=` after keeping their operands' effects; webpack keeps possible operand conversion by default unless one side is `null` or `undefined`",
-		["terser compress: reduce_vars/side_effects_assign"]
 	],
 	[
 		"swc extracts an unused class's instance computed keys without converting them to property keys; webpack keeps the class where those keys are not known primitives",
@@ -438,7 +267,11 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/jquery/2/input.js",
 			"swc minifier: fixture/projects/jquery/28/input.js",
 			"swc minifier: fixture/projects/mootools/6/input.js",
-			"swc minifier: fixture/projects/yui/9/input.js"
+			"swc minifier: fixture/projects/yui/9/input.js",
+			"swc minifier: fixture/projects/next/extra/if_return/.3/input.js",
+			"swc minifier: fixture/projects/jquery/12/input.js",
+			"swc minifier: fixture/issues/8643/input.js",
+			"swc minifier: fixture/projects/backbone/19/input.js"
 		]
 	]
 ];

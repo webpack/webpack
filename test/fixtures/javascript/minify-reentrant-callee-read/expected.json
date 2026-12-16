@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "Inlining the read helper changes the character counts used to name the remaining bindings."
+	}
+]

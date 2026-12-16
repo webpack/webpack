@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "    n=x()}function g(a){with(o)return a=x()}function h(){return u=x()}\n      -> x()}function g(a){with(o)return a=x()}function h(){return u=x()}",
+		"contains": "n=x()}function g(a){with(o)return a=x()}function h(){return u=x(),u}",
 		"presets": [
 			"default"
 		],

@@ -68,5 +68,5 @@ throws: 'with' in strict mode (1:67)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n,u){return(n=x())?n++:u(),c(),n=x()}function g(a){with(o)return a=x()}function h(){return u=x()}
+function f(n,u){return(n=x())?n++:u(),c(),n=x()}function g(a){with(o)return a=x()}function h(){return u=x(),u}
 ```

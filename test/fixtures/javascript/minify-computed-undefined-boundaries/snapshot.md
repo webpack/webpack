@@ -162,7 +162,7 @@ console.shadowKey=function(undefined){var object={};object[undefined]=2;return o
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-console.shadowKey=function(undefined){var object={};return object[undefined]=2,object[undefined]},console.pinnedKey=function(undefined){eval(``);var object={};return object[undefined]=3,object[undefined]},console.convertKey={toString:()=>(console.log(`convert`),`slot`)};var convertedObject={};convertedObject[console.convertKey]=4,console.log(console.shadowKey(`shadow`),console.pinnedKey(`pinned`),convertedObject.slot),console.log({[undefined]:function(){}}[void 0].name);
+console.shadowKey=function(undefined){var object={};return object[undefined]=2,object[undefined]},console.pinnedKey=function(undefined){eval(``);var object={};return object[undefined]=3,object[undefined]},console.convertKey={toString:()=>(console.log(`convert`),`slot`)};var convertedObject={};convertedObject[console.convertKey]=4,console.log(console.shadowKey(`shadow`),console.pinnedKey(`pinned`),convertedObject.slot),console.log({[void 0]:function(){}}[void 0].name);
 ```
 
 ## prints {"mode":"copy"}: code

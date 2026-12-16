@@ -147,13 +147,13 @@ async function f(){await a;await(a?b:c);await(a,b);await a.b;await f();await-a;a
 ## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
 
 ```
-async function f(){await a,await(a?b:c),a,await b,await a.b,await f(),await-a,await 1,await await a,await{},await(()=>1),await new A,await(this),await(a+b),await(`x`),(await a).b,(await a)(),(await a)**b,-await a,(await a)`x`,await(a?.b),await(a=b),await import("x")}
+async function f(){await a,await(a?b:c),a,await b,await a.b,await f(),await-a,await 1,await await a,await{},await(()=>1),await new A,await(this),await(a+b),await("x"),(await a).b,(await a)(),(await a)**b,-await a,(await a)`x`,await(a?.b),await(a=b),await import("x")}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
 
 ```
-async function f(){await a,await(a?b:c),a,await b,await a.b,await f(),await-a,await 1,await await a,await{},await(()=>1),await new A,await(this),await(a+b),await(`x`),(await a).b,(await a)(),(await a)**b,-await a,(await a)`x`,await(a?.b),await(a=b),await import("x")}
+async function f(){await a,await(a?b:c),a,await b,await a.b,await f(),await-a,await 1,await await a,await{},await(()=>1),await new A,await(this),await(a+b),await("x"),(await a).b,(await a)(),(await a)**b,-await a,(await a)`x`,await(a?.b),await(a=b),await import("x")}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
@@ -166,7 +166,7 @@ async function f(){await a,await(a?b:c),a,await b,await a.b,await f(),await-a,aw
 
 ```
 /* p */
-async function f(){await a,await(a?b:c),a,await b,await a.b,await f(),await-a,await 1,await await a,await{},await(()=>1),await new A,await(this),await(a+b),await(`x`),(await a).b,(await a)(),(await a)**b,-(await a),(await a)`x`,await(a?.b),await(a=b),await import("x")}
+async function f(){await a,await(a?b:c),a,await b,await a.b,await f(),await-a,await 1,await await a,await{},await(()=>1),await new A,await(this),await(a+b),await("x"),(await a).b,(await a)(),(await a)**b,-(await a),(await a)`x`,await(a?.b),await(a=b),await import("x")}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code

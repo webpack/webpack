@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "\"aq\"[9],void 0,void 0,`ab`.p);",
+		"contains": "\"aq\"[9],void 0,void 0,\"ab\".p);",
 		"presets": [
 			"default"
 		],

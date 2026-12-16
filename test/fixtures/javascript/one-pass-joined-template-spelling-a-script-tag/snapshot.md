@@ -112,7 +112,7 @@ var x=String(Math.random()<2?1:0);console.log(`${x}</`+`script>`,`${x}</scr`+`ip
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var x=String(+(Math.random()<2));console.log(`${x}</`+`script>`,`${x}</scr`+`ipt>`,`${x}</`+"script>"),console.log(`${x}<!-`+`-`,`${x}ab`),console.log(`</scr${`ipt>${x}`}`,`<!${`--${x}`}`,`ab${x}c`);
+var x=String(+(Math.random()<2));console.log(`${x}</`+"script>",`${x}</scr`+"ipt>",`${x}</`+"script>"),console.log(`${x}<!-`+"-",`${x}ab`),console.log(`</scr${`ipt>${x}`}`,`<!${`--${x}`}`,`ab${x}c`);
 ```
 
 ## prints {"mode":"copy"}: code

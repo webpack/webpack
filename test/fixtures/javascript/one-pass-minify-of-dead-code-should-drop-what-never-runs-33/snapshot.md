@@ -144,7 +144,7 @@ if(t)f(function(){a();b(/[(]/)});else d();if(t)f(a/b,c,`${`(`}`);else d();if(t)f
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-t?f(function(){a(),b(/[(]/)}):d(),t?f(a/b,c,"("):d(),t?f(x.return/2,c):d(),t?(a(`(`),b(/,/)):d(),t?f(function(o){for(let k of o)/[(]/.test(k);return/[(]/.test(o++/2)},...o):d();
+t?f(function(){a(),b(/[(]/)}):d(),t?f(a/b,c,"("):d(),t?f(x.return/2,c):d(),t?(a("("),b(/,/)):d(),t?f(function(o){for(let k of o)/[(]/.test(k);return/[(]/.test(o++/2)},...o):d();
 ```
 
 ## prints {"mode":"copy"}: code

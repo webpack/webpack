@@ -118,7 +118,7 @@ x=y?0:1;x=!y?1:0;x=y?1:0;f(y?0:1);x=a||b?0:1;x?a=0:a=1;function g(a,b){a?b=0:b=1
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-x=+!y,x=+!y,x=+!!y,f(+!y),a=(x=a||b?0:1)?0:1;function g(a,b){return b=+!a,b}function h(o,t){o.b=+!t}
+x=+!y,x=+!y,x=+!!y,f(+!y),x=a||b?0:1,a=+!x;function g(a,b){return b=+!a,b}function h(o,t){o.b=+!t}
 ```
 
 ## prints {"mode":"copy"}: code

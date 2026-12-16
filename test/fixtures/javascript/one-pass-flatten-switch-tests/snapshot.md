@@ -274,7 +274,7 @@ var log=[];function f(v){return log.push(v),v}console.log("PASS"),console.log(0,
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function f(v){return log.push(v),v}var c="FAIL";c="PASS",console.log(c);var a=0,b=1;console.log(a,b=2),f(1),f(4),f(3),f(5),f(6),f(7),f(8);var y=5;try{switch(1){case f(9),y:case 1:break;let y}}catch(e){f(e.name)}var o={set s(v){f("set"+v)}};o.s=1,o.s=2,f(11),console.log(log.join(","));
+var log=[];function f(v){return log.push(v),v}var c="FAIL";c="PASS",console.log(c);var a=0,b=1;b=2,console.log(a,b),f(1),f(4),f(3),f(5),f(6),f(7),f(8);var y=5;try{switch(1){case f(9),y:case 1:break;let y}}catch(e){f(e.name)}var o={set s(v){f("set"+v)}};o.s=1,o.s=2,f(11),console.log(log.join(","));
 ```
 
 ## prints {"mode":"copy"}: code

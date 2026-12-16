@@ -109,7 +109,7 @@ var made={Maker:function(){console.log("made")}};new made.Maker;var built={Build
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-new{Maker:function(){console.log("made")}}.Maker,console.log((new{Builder:function(){this.x=1}}.Builder).x),console.log(typeof new{Plain:function(){return 1}}.Plain);
+new function(){console.log("made")},console.log((new function(){this.x=1}).x),console.log(typeof new function(){return 1});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

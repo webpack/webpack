@@ -46,7 +46,7 @@ console.log(`\${ beep }`,`a\${b`,`plain`,`it"s`,`a\nb`,`x\`y`,`${1}\${`);
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-console.log("${ beep }","a${b",`plain`,`it"s`,`a\nb`,"x`y","1${");
+console.log("${ beep }","a${b","plain",'it"s',"a\nb","x`y","1${");
 ```
 
 ## prints {"mode":"copy"}: code

@@ -110,7 +110,7 @@ try{}catch(e){try{}catch(e){var e="e";console.log(e==="e")}}console.log(e===unde
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var e;console.log(e===undefined,eval(`e`));function f(){var a;return[a,a]}console.log(f());
+var e;console.log(e===void 0,eval(`e`));function f(){var a;return[a,a]}console.log(f());
 ```
 
 ## prints {"mode":"copy"}: code
