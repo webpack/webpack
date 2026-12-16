@@ -22,6 +22,9 @@ const grouped = require(
 const groupedTrailingComma = require(
 	(((bump() || true) ? "conditional-require-folding-local" : "missing") + ""),
 );
+const groupedCallee = (require)(
+	((bump() || true) ? "conditional-require-folding-local" : "missing") + ""
+);
 
 module.exports = {
 	value,
@@ -29,5 +32,6 @@ module.exports = {
 	trailingComma,
 	grouped,
 	groupedTrailingComma,
+	groupedCallee,
 	calls
 };
