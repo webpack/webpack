@@ -59,8 +59,7 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:e5203c2d",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:76380dab",
-			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1",
-			"oxc minifier: peephole/esbuild.rs:test_inline_single_use_variable:f8b9d952"
+			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1"
 		]
 	],
 	[
@@ -70,18 +69,15 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
 		[
-			"oxc minifier: peephole/dead_code_elimination.rs:preserve_legal_comment_when_dce_removes_anchor:f30f12bc",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:1e6acb91",
 			"oxc minifier: peephole/inline.rs:unmapped_parameters_allow_unused_writes:a2a3e5f1",
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:83d430dd",
 			"swc exec: terser_reduce_vars_unsafe_evaluate_escaped",
 			"swc minifier: benches-full/three.js",
-			"swc minifier: fixture/issues/11684/bindings/input.js",
 			"swc minifier: fixture/issues/11684/identifier-preserved/input.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/projects/underscore/18/input.js",
-			"terser compress: asm/asm_mixed",
 			"terser compress: issue-1656/f7",
 			"terser compress: reduce_vars/unsafe_evaluate_escaped",
 			"terser compress: transform/if_return"
@@ -103,7 +99,6 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc goes further than webpack on what swc's `exec.rs` tests cover",
 		[
 			"swc exec: emotion_react_1",
-			"swc exec: terser_destructuring_destructuring_assign_of_computed_key",
 			"swc exec: terser_issue_1639_issue_1639_1",
 			"swc exec: terser_functions_issue_2783"
 		]
@@ -122,12 +117,6 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc goes further than webpack on what oxc's `peephole/minimize_conditional_expression.rs` tests cover",
-		[
-			"oxc minifier: peephole/minimize_conditional_expression.rs:minimize_conditional_exprs:d22ba215"
-		]
-	],
-	[
 		"oxc goes further than webpack on what oxc's `peephole/minimize_statements.rs` tests cover",
 		[
 			"oxc minifier: peephole/minimize_statements.rs:test_inline_single_use_function_declaration:0f3efe27"
@@ -135,10 +124,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"`,` vs `;` statements: the same statements joined into one sequence where the rival writes them apart, or a sequence's expressions lifted out or kept in another order",
-		[
-			"swc minifier: fixture/projects/next/extra/if_return/.4/input.js",
-			"terser compress: yield/yield_before_punctuators"
-		]
+		["swc minifier: fixture/projects/next/extra/if_return/.4/input.js"]
 	],
 	[
 		"oxc goes further than webpack on what terser's `collapse_vars` tests cover",
@@ -159,13 +145,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/backbone/7/input.js",
 			"terser compress: collapse_vars/collapse_vars_side_effects_2",
 			"terser compress: reduce_vars/issue_3140_1"
-		]
-	],
-	[
-		"webpack writes a returned conditional's undefined arm as void 0, where oxc guards the value return with an if",
-		[
-			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:1d33080f",
-			"swc minifier: fixture/issues/10250/input.js"
 		]
 	],
 	[
@@ -190,20 +169,8 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc goes further than webpack on what terser's `switch` tests cover",
-		[
-			"terser compress: switch/collapse_same_branches_not_in_a_row_ensure_no_evaluate_elad"
-		]
-	],
-	[
 		"oxc inlines more constants and functions, as oxc's `peephole/inline.rs` tests show",
 		[]
-	],
-	[
-		"oxc keeps an unset binding a value's place reads twice, where `void 0` at each read gzips bigger",
-		[
-			"oxc minifier: peephole/inline.rs:keep_value_context_read_of_uninitialized_binding:d4f132e4"
-		]
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
@@ -218,10 +185,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: conditionals/cond_7",
 			"terser compress: conditionals/ifs_same_consequent"
 		]
-	],
-	[
-		"oxc goes further than webpack on what terser's `evaluate` tests cover",
-		["terser compress: evaluate/bitwise_1"]
 	],
 	[
 		"oxc writes `if` statements shorter, as oxc's `peephole/minimize_if_statement.rs` tests show",
@@ -254,11 +217,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc goes further than webpack on what terser's `destructuring` tests cover",
-		[
-			"terser compress: destructuring/destructuring_remove_unused_2",
-			"terser compress: destructuring/destructuring_decl_of_computed_key",
-			"terser compress: destructuring/destructuring_assign_of_computed_key"
-		]
+		["terser compress: destructuring/destructuring_remove_unused_2"]
 	],
 	[
 		"oxc drops a `var` written in a `with` body, where the write may set a property of the `with` object instead",
@@ -276,12 +235,6 @@ const OXC_SMALLER_BY_REASON = [
 		["terser compress: collapse_vars/issue_2878"]
 	],
 	[
-		"constant folding: webpack writes a computed value (a string, `NaN`, an element) where the rival keeps the expression that makes it",
-		[
-			"terser compress: template-string/template_string_with_predefined_constants"
-		]
-	],
-	[
 		"oxc writes `const` as `let` and joins neighboring declarations",
 		["terser compress: arguments/modified"]
 	],
@@ -294,17 +247,12 @@ const OXC_SMALLER_BY_REASON = [
 		["terser compress: issue-1639/issue_1639_1"]
 	],
 	[
-		"oxc goes further than webpack on what swc's `fixture/pr` tests cover",
-		["swc minifier: fixture/pr/11987/input.js"]
-	],
-	[
 		"oxc writes a variable's value at its one read and drops the variable, or an alias of another binding",
 		["swc minifier: fixture/issues/firebase/dist/1/input.js"]
 	],
 	[
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
 		[
-			"swc minifier: fixture/issues/do-while-false-terminal-jump/rejected/input.js",
 			"swc minifier: fixture/issues/framer-motion/1/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js"
 		]
@@ -333,14 +281,9 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc simplifies numeric coercions and arithmetic constants",
-		["swc minifier: fixture/issues/12634/input.js"]
-	],
-	[
 		"oxc turns switches and their shared return or throw into expressions",
 		[
-			"oxc minifier: peephole/minimize_conditions.rs:test_substitute_return:a8ef0b7a",
-			"oxc minifier: peephole/minimize_conditions.rs:test_substitute_break_for_throw:8e4078ea"
+			"oxc minifier: peephole/minimize_conditions.rs:test_substitute_return:a8ef0b7a"
 		]
 	],
 	[
@@ -351,19 +294,6 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc extracts an unused class's instance computed keys without converting them to property keys; webpack keeps the class where those keys are not known primitives",
 		[
 			"oxc minifier: peephole/remove_unused_expression.rs:test_remove_unused_this:1fd47091"
-		]
-	],
-	[
-		"oxc takes a relation of unknown operands, and a class's static computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
-		[
-			"terser compress: typescript/typescript_disabled_call_type_parameters_are_valid_js"
-		]
-	],
-	[
-		"oxc removes unused classes extending an unknown name or call result; webpack keeps constructor validation and possible prototype access",
-		[
-			"swc minifier: fixture/issues/cycle-1/input.js",
-			"swc minifier: fixture/issues/cycle-2/input.js"
 		]
 	],
 	[
