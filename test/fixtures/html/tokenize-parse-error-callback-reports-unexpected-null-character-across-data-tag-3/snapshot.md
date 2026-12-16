@@ -23,5 +23,5 @@ warning[6,7]:unexpected-null-character warning[12,12]:expected-doctype-but-got-e
 ## prints {"mode":"beautify"}: code
 
 ```
-"<!-- a\u0000b -->"
+<!-- a\u0000b -->
 ```

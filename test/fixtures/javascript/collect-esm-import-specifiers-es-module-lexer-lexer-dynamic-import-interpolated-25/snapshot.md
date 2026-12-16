@@ -25,5 +25,6 @@ import(`a\nb${x}`);
 ## prints {"mode":"copy"}: code
 
 ```
-"import(`a\r\nb${x}`)"
+import(`a\r
+b${x}`)
 ```

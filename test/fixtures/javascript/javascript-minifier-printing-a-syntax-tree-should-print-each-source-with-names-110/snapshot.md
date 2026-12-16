@@ -38,5 +38,6 @@ Program[0,34] sourceType="module"
 ## prints {"mode":"copy"}: code
 
 ```
-"#!/usr/bin/env node\r\n'use strict';"
+#!/usr/bin/env node\r
+'use strict';
 ```

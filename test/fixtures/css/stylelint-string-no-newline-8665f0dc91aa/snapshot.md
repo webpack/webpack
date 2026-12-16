@@ -19,5 +19,6 @@ warning[12,13]:newline-in-string error[22,22]:eof-in-string error[22,22]:eof-in-
 ## prints {"mode":"copy"}: code
 
 ```
-"a[href^='foo\r\nbar'] {}"
+a[href^='foo\r
+bar'] {}
 ```

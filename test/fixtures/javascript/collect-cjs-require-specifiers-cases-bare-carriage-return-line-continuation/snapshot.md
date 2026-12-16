@@ -23,5 +23,5 @@ require("./ab");
 ## prints {"mode":"copy"}: code
 
 ```
-"require(\"./a\\\rb\");"
+require("./a\\\rb");
 ```

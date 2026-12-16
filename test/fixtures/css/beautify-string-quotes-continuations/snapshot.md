@@ -23,23 +23,37 @@ Stylesheet[0,63]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a {\n  content: \"a\\\nb\";\n  content: \"a\\\r\nb\";\n  content: \"a\\\rb\";\n  content: \"a\\\fb\";\n}\n"
+a {
+  content: "a\\
+b";
+  content: "a\\\r
+b";
+  content: "a\\\rb";
+  content: "a\\\fb";
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"a{content:\"a\\\nb\";content:\"a\\\r\nb\";content:\"a\\\rb\";content:\"a\\\fb\"}"
+a{content:"a\\
+b";content:"a\\\r
+b";content:"a\\\rb";content:"a\\\fb"}
 ```
 
 ## prints {"mode":"minify","source":"input.css"}: code
 
 ```
-"a{content:\"a\\\nb\";content:\"a\\\r\nb\";content:\"a\\\rb\";content:\"a\\\fb\"}"
+a{content:"a\\
+b";content:"a\\\r
+b";content:"a\\\rb";content:"a\\\fb"}
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"a{content:'a\\\nb';content:'a\\\r\nb';content:'a\\\rb';content:'a\\\fb'}"
+a{content:'a\\
+b';content:'a\\\r
+b';content:'a\\\rb';content:'a\\\fb'}
 ```

@@ -18,11 +18,19 @@ Document[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<d>a\r\nb\rc<!--x\r\ny--><?p a\r\nb?><![CDATA[q\r\nr]]></d>"
+<d>a\r
+b\rc<!--x\r
+y--><?p a\r
+b?><![CDATA[q\r
+r]]></d>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"<d>a\nb\nc<?p a\r\nb?>q\nr</d>"
+<d>a
+b
+c<?p a\r
+b?>q
+r</d>
 ```

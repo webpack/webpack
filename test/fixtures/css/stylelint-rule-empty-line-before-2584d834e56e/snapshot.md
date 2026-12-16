@@ -28,5 +28,9 @@ Stylesheet[0,20]
 ## prints {"mode":"copy"}: code
 
 ```
-"@media\r\n{\r\n\r\na\r\n{} }"
+@media\r
+{\r
+\r
+a\r
+{} }
 ```

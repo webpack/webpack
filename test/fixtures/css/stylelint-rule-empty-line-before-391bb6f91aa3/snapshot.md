@@ -47,5 +47,13 @@ a{color:pink;b{color:red}c{color:blue}}
 ## prints {"mode":"copy"}: code
 
 ```
-"a {\r\n color: pink;\r\n b {\r\ncolor: red; \r\n}\r\n c {\r\ncolor: blue; \r\n}\r\n}"
+a {\r
+ color: pink;\r
+ b {\r
+color: red; \r
+}\r
+ c {\r
+color: blue; \r
+}\r
+}
 ```

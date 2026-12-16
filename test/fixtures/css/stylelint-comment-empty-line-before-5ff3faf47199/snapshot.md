@@ -26,5 +26,8 @@ a {
 ## prints {"mode":"copy"}: code
 
 ```
-"a {}\r\n\r\n\r\n/** comment */"
+a {}\r
+\r
+\r
+/** comment */
 ```

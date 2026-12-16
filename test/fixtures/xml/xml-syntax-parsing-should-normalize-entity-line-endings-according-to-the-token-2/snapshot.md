@@ -17,5 +17,6 @@ Document[0,85]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<!DOCTYPE root [<!ENTITY value \"<![CDATA[a&#13;b]]><child/>\">]>\r\n<root>&value;</root>"
+<!DOCTYPE root [<!ENTITY value "<![CDATA[a&#13;b]]><child/>">]>\r
+<root>&value;</root>
 ```

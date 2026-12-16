@@ -23,7 +23,8 @@ warning[0,9]:expected-doctype-but-got-chars
 ## prints {"mode":"beautify"}: code
 
 ```
-"\u0001a\t.p\nng\u001f"
+\u0001a	.p
+ng\u001f
 ```
 
 ## parses {"entry":"parseSrc"}: answer

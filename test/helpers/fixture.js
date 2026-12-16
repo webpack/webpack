@@ -675,9 +675,9 @@ const LONE_SURROGATE =
 	/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
 
 /**
- * A printed text as a snapshot holds it: raw where it reads as text, as a JSON
- * string where a control character or lone surrogate would otherwise land in
- * the snapshot file.
+ * A printed text as a snapshot holds it: raw where it reads as text, escaped
+ * where a control character or lone surrogate would otherwise land in
+ * the snapshot file, keeping quotes, tabs and line feeds as written.
  * @param {string} text what was printed
  * @returns {string} the snapshot's value
  */
@@ -690,10 +690,16 @@ const snapshotText = (text) => {
 	) {
 		return text;
 	}
-	// WHY: Node before 12 writes a lone surrogate into JSON as it is.
-	return JSON.stringify(text).replace(
-		LONE_SURROGATE,
-		(unit) => `\\u${unit.charCodeAt(0).toString(16)}`
+	return (
+		text
+			// eslint-disable-next-line no-control-regex
+			.replace(/\\|[\u0000-\u0008\u000B-\u001F\u007F]/g, (unit) =>
+				unit === "\u007F" ? "\\u007f" : JSON.stringify(unit).slice(1, -1)
+			)
+			.replace(
+				LONE_SURROGATE,
+				(unit) => `\\u${unit.charCodeAt(0).toString(16)}`
+			)
 	);
 };
 

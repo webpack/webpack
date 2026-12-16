@@ -22,5 +22,7 @@ Program[0,5] sourceType="module"
 ## prints {"mode":"copy"}: code
 
 ```
-"`\n\n\r`"
+`
+
+\r`
 ```

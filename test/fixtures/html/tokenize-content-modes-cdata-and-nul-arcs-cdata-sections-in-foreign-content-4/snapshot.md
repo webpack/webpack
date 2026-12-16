@@ -42,5 +42,5 @@ isForeign=true
 ## prints {"mode":"copy"}: code
 
 ```
-"<svg><![CDATA[a\u0000b\u0000c]]></svg>"
+<svg><![CDATA[a\u0000b\u0000c]]></svg>
 ```

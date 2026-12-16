@@ -23,7 +23,7 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[6,8]:incorrectly-opened-
 ## prints {"mode":"beautify"}: code
 
 ```
-"<body><!\u0000></body>"
+<body><!\u0000></body>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -35,5 +35,5 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[6,8]:incorrectly-opened-
 ## prints {"mode":"copy"}: code
 
 ```
-"<body><!\u0000>"
+<body><!\u0000>
 ```

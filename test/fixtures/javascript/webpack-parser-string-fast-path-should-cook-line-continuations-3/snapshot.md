@@ -29,5 +29,5 @@ var x="ab";
 ## prints {"mode":"copy"}: code
 
 ```
-"var x = \"a\\\rb\""
+var x = "a\\\rb"
 ```

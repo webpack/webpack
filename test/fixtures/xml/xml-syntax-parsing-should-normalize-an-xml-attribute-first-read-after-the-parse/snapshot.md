@@ -21,7 +21,9 @@ Document[0,94]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<!DOCTYPE r [<!ENTITY e \"x\ty\">]><r a=\"1\t2\r\n3\" b=\"&e;&#x41;\" c=\"4\n5\"><s d=\"6\r7\" e=\"&amp;\"/></r>"
+<!DOCTYPE r [<!ENTITY e "x	y">]><r a="1	2\r
+3" b="&e;&#x41;" c="4
+5"><s d="6\r7" e="&amp;"/></r>
 ```
 
 ## prints {"mode":"minify"}: code

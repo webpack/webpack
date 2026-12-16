@@ -30,5 +30,5 @@ warning[0,11]:expected-doctype-but-got-start-tag warning[12,13]:unexpected-null-
 ## prints {"mode":"copy"}: code
 
 ```
-"<plaintext>a\u0000b"
+<plaintext>a\u0000b
 ```

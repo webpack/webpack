@@ -26,5 +26,9 @@ Root[0,41]
 ## prints {"mode":"copy"}: code
 
 ```
-"> [x]: /url \"first\r\n> second\"\r\n>\r\n> [x]\r\n"
+> [x]: /url "first\r
+> second"\r
+>\r
+> [x]\r
+
 ```

@@ -50,5 +50,5 @@ a{content:"x
 ## prints {"mode":"copy"}: code
 
 ```
-"a{content:\"x\f;color:blue}b{color:red}"
+a{content:"x\f;color:blue}b{color:red}
 ```

@@ -29,5 +29,6 @@ x=1;
 ## prints {"mode":"copy"}: code
 
 ```
-"/* a\r\nb */ x = 1;"
+/* a\r
+b */ x = 1;
 ```

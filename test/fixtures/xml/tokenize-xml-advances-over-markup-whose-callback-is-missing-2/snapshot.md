@@ -42,5 +42,5 @@ warning[0,0]:unexpected-null-character error[77,77]:eof-in-tag
 ## prints {"mode":"copy"}: code
 
 ```
-"a<!--c-->b<![CDATA[d]]>e<!X>f<?g?>h<!DOCTYPE i>j<k l='m'/>n</k>o<q>r<s<t>u<p\u0000"
+a<!--c-->b<![CDATA[d]]>e<!X>f<?g?>h<!DOCTYPE i>j<k l='m'/>n</k>o<q>r<s<t>u<p\u0000
 ```

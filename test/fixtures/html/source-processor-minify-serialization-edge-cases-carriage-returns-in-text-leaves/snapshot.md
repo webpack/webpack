@@ -31,5 +31,6 @@ b</script>
 ## prints {"mode":"copy"}: code
 
 ```
-"<script>a\r\nb</script>"
+<script>a\r
+b</script>
 ```

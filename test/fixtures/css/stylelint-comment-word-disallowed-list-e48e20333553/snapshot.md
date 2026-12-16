@@ -13,11 +13,14 @@ Stylesheet[31,31]
 ## prints {"mode":"copy"}: code
 
 ```
-"/* TODO: comment\r\n next line */"
+/* TODO: comment\r
+ next line */
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-"/* TODO: comment\r\n next line */\n"
+/* TODO: comment\r
+ next line */
+
 ```

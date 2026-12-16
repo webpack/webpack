@@ -29,5 +29,5 @@ import a from"./a";
 ## prints {"mode":"copy"}: code
 
 ```
-"import\u000ba\ffrom \"./a\";"
+import\u000ba\ffrom "./a";
 ```

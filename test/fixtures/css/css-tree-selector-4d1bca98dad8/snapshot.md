@@ -18,7 +18,12 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-".\\30 \\30\r\\30\r\n\\30\n\\30  {\n  color: red;\n}\n"
+.\\30 \\30\r\\30\r
+\\30
+\\30  {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
@@ -30,5 +35,7 @@ Stylesheet[0,33]
 ## prints {"mode":"copy"}: code
 
 ```
-".\\30 \\30\r\\30\r\n\\30\n\\30\f{color:red}"
+.\\30 \\30\r\\30\r
+\\30
+\\30\f{color:red}
 ```

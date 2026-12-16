@@ -13,7 +13,9 @@ Stylesheet[0,18]
 ## prints {"mode":"copy"}: code
 
 ```
-"\r\n\r\n/** comment */"
+\r
+\r
+/** comment */
 ```
 
 ## prints {"mode":"beautify"}: code

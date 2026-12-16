@@ -34,5 +34,5 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[6,7]:unexpected-null-cha
 ## prints {"mode":"copy"}: code
 
 ```
-"<html>\u0000<frameset></frameset>"
+<html>\u0000<frameset></frameset>
 ```

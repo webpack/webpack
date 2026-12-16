@@ -29,5 +29,7 @@ a {
 ## prints {"mode":"copy"}: code
 
 ```
-"a {}\n\r\n@media {}"
+a {}
+\r
+@media {}
 ```

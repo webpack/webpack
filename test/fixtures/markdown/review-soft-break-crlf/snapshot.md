@@ -18,11 +18,14 @@ Root[0,10]
 ## prints {"mode":"beautify"}: code
 
 ```
-"> a\r\n> b"
+> a\r
+> b
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"> a\r\n> b\r\n"
+> a\r
+> b\r
+
 ```

@@ -123,6 +123,8 @@ Every value an invariants runner snapshots goes in the fixture's own `snapshot.m
 - `--ci` fails on a changed, new or stale entry; a run without either writes new entries only.
 - The file is Markdown, not Jest's `.snap`, as `-u` deletes a `.snap` file no test file maps to. Prettier and cspell leave it out, and git keeps its line endings.
 
+Values containing control characters other than tabs and line feeds, or lone surrogates, escape those characters inline as `\r`, `\f`, `\u0000` and similar escapes; literal backslashes in those values become `\\`. Quotes, indentation and line feeds stay as written. Ordinary text stays as written.
+
 An empty value is not written: a missing entry reads as empty, and a value that becomes non-empty fails `--ci` as a new snapshot. Nor is a value repeating a default entry: a `parse.json` run's `tokens`, `tree` or `errors` equal to `tokenizes: tokens`, `parses: tree` or `parses: errors`, and a print's `code` equal to the first print's. Each tree line also checks that the reads it leaves out (`range`, `loc`, `source`, `childCount`, and `startOf`/`endOf` of each part) agree with the ones it shows. One label means the same thing in every language:
 
 | Label       | Written by                        | Holds                                                    |

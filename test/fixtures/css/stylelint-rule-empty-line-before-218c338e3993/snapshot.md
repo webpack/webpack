@@ -30,5 +30,7 @@ a {
 ## prints {"mode":"copy"}: code
 
 ```
-"b {}\n\r\na {}"
+b {}
+\r
+a {}
 ```

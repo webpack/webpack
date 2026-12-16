@@ -39,5 +39,5 @@ a{color:red}b{color:blue}
 ## prints {"mode":"copy"}: code
 
 ```
-"a{color:red}\fb{color:blue}"
+a{color:red}\fb{color:blue}
 ```

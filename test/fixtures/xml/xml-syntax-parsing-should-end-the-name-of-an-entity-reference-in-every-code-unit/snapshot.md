@@ -15,8 +15,8 @@ Document[0,1113893]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1255312, sha256 60903c1ac8af4d72
-"<!DOCTYPE r [<!ENTITY n\u0001m \"1\"><!ENTITY n\u0002m \"1\"><!ENTITY n\u0003m \"1\"><!ENTITY n\u0004m \"1\"><!ENTITY n\u0005m \"1\"><!ENTITY n\u0006m \"1\"><!ENTITY n\u0007m \"1\"><!ENTITY n\bm \"1\
+length 1124271, sha256 fadf21e329497d61
+<!DOCTYPE r [<!ENTITY n\u0001m "1"><!ENTITY n\u0002m "1"><!ENTITY n\u0003m "1"><!ENTITY n\u0004m "1"><!ENTITY n\u0005m "1"><!ENTITY n\u0006m "1"><!ENTITY n\u0007m "1"><!ENTITY n\bm "1"><!ENTITY n\u000
 …
-\"><!ENTITY n￶m \"1\"><!ENTITY n￷m \"1\"><!ENTITY n￸m \"1\"><!ENTITY n￹m \"1\"><!ENTITY n￺m \"1\"><!ENTITY n￻m \"1\"><!ENTITY n￼m \"1\"><!ENTITY n�m \"1\"><!ENTITY n￾m \"1\"><!ENTITY n￿m \"1\">]><r/>"
+￴m "1"><!ENTITY n￵m "1"><!ENTITY n￶m "1"><!ENTITY n￷m "1"><!ENTITY n￸m "1"><!ENTITY n￹m "1"><!ENTITY n￺m "1"><!ENTITY n￻m "1"><!ENTITY n￼m "1"><!ENTITY n�m "1"><!ENTITY n￾m "1"><!ENTITY n￿m "1">]><r/>
 ```

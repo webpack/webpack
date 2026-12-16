@@ -19,5 +19,6 @@ error[7,7]:eof-in-qualified-rule
 ## prints {"mode":"copy"}: code
 
 ```
-" \t\n\fa b"
+ 	
+\fa b
 ```

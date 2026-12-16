@@ -35,5 +35,5 @@ aa
 ## prints {"mode":"copy"}: code
 
 ```
-"<html>a\u0000a<frameset></frameset>"
+<html>a\u0000a<frameset></frameset>
 ```

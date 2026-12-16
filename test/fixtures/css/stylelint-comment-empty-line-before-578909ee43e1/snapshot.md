@@ -37,5 +37,7 @@ a{color:pink;top:0}
 ## prints {"mode":"copy"}: code
 
 ```
-"a { color: pink;\r\n/** comment */\r\ntop: 0; }"
+a { color: pink;\r
+/** comment */\r
+top: 0; }
 ```

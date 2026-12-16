@@ -19,5 +19,6 @@ error[4,4]:eof-in-qualified-rule
 ## prints {"mode":"copy"}: code
 
 ```
-"a\r\nb"
+a\r
+b
 ```

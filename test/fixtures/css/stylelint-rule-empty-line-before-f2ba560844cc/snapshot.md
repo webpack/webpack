@@ -33,5 +33,10 @@ Stylesheet[0,30]
 ## prints {"mode":"copy"}: code
 
 ```
-"@media {\r\n\r\n  a {}\r\n\r\n  b{}\r\n}"
+@media {\r
+\r
+  a {}\r
+\r
+  b{}\r
+}
 ```

@@ -19,5 +19,6 @@ error[11,11]:eof-in-qualified-rule
 ## prints {"mode":"copy"}: code
 
 ```
-"'str\\\r\ning'"
+'str\\\r
+ing'
 ```

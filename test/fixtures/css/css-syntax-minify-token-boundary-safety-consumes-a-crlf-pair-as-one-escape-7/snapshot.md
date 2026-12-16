@@ -18,7 +18,10 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-".\\41\fbc {\n  color: red;\n}\n"
+.\\41\fbc {
+  color: red;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
@@ -30,5 +33,5 @@ Stylesheet[0,18]
 ## prints {"mode":"copy"}: code
 
 ```
-".\\41\fbc{color:red}"
+.\\41\fbc{color:red}
 ```

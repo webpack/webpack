@@ -26,11 +26,14 @@ Root[0,54]
 ## prints {"mode":"beautify"}: code
 
 ```
-"***foo* bar**\r\n[foo *[bar [baz](/uri)](/uri)*](/uri)"
+***foo* bar**\r
+[foo *[bar [baz](/uri)](/uri)*](/uri)
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"***foo* bar**\r\n[foo *[bar [baz](/uri)](/uri)*](/uri)\r\n"
+***foo* bar**\r
+[foo *[bar [baz](/uri)](/uri)*](/uri)\r
+
 ```

@@ -41,5 +41,7 @@ Whitespace[12,14] value="\r\n"
 ## prints {"mode":"copy"}: code
 
 ```
-"#one,\r\n#two,\r\n#three{color:red}"
+#one,\r
+#two,\r
+#three{color:red}
 ```

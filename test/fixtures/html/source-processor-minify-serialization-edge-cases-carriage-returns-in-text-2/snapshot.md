@@ -38,5 +38,5 @@ b
 ## prints {"mode":"copy"}: code
 
 ```
-"<p>a\rb</p>"
+<p>a\rb</p>
 ```

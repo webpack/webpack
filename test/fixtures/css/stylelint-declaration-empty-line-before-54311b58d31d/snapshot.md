@@ -41,5 +41,8 @@ a{@extends .class;top:15px}
 ## prints {"mode":"copy"}: code
 
 ```
-"a{\r\n @extends .class;\r\n\r\n top: 15px;}"
+a{\r
+ @extends .class;\r
+\r
+ top: 15px;}
 ```

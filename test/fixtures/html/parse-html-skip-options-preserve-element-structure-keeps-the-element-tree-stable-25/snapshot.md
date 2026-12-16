@@ -70,5 +70,6 @@ Document[0,17]
 ## prints {"mode":"copy"}: code
 
 ```
-"<pre>\r\nkeep</pre>"
+<pre>\r
+keep</pre>
 ```

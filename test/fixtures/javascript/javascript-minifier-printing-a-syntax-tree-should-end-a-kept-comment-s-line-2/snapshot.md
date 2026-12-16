@@ -41,5 +41,7 @@ g();
 ## prints {"mode":"copy"}: code
 
 ```
-"f(); /*! a\r\n b */\r\ng();"
+f(); /*! a\r
+ b */\r
+g();
 ```

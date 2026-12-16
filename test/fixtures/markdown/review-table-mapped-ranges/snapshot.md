@@ -28,7 +28,9 @@ Root[0,80]
 ## prints {"mode":"beautify"}: code
 
 ```
-"> | [one](/first \"title\") | `a\\|b` |\r\n> | - | - |\r\n> | [two](/second) | x |"
+> | [one](/first "title") | `a\\|b` |\r
+> | - | - |\r
+> | [two](/second) | x |
 ```
 
 ## parses {"entry":"parseMarkdown","options":{"dialect":"gfm"}}: tree
@@ -62,5 +64,8 @@ Root[0,80]
 ## prints {"mode":"copy"}: code
 
 ```
-" >\t| [one](/first \"title\") | `a\\|b` |\r\n >\t| - | - |\r\n >\t| [two](/second) | x |\r\n"
+ >	| [one](/first "title") | `a\\|b` |\r
+ >	| - | - |\r
+ >	| [two](/second) | x |\r
+
 ```

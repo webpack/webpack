@@ -18,5 +18,5 @@ Root[0,10]
 ## prints {"mode":"beautify"}: code
 
 ```
-"> a\r> 2. b"
+> a\r> 2. b
 ```

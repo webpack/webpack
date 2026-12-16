@@ -19,5 +19,6 @@ warning[4,5]:newline-in-string error[10,10]:eof-in-string error[10,10]:eof-in-qu
 ## prints {"mode":"copy"}: code
 
 ```
-"'str\r\ning'"
+'str\r
+ing'
 ```

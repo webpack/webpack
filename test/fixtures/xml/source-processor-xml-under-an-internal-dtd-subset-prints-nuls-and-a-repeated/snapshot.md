@@ -23,7 +23,7 @@ warning[0,0]:unexpected-null-character
 ## prints {"mode":"beautify"}: code
 
 ```
-"<d a=\"1\" a=\"2\">\u0000<![CDATA[\u0000]]><!--\u0000--></d>"
+<d a="1" a="2">\u0000<![CDATA[\u0000]]><!--\u0000--></d>
 ```
 
 ## prints {"mode":"minify"}: code

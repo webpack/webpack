@@ -61,5 +61,5 @@ Stylesheet[0,89]
 ## prints {"mode":"copy"}: code
 
 ```
-"@custom-media --a (--b\u0000c);@custom-media --b\u0000c (min-width:1px);@media (--a){.x{color:red}}"
+@custom-media --a (--b\u0000c);@custom-media --b\u0000c (min-width:1px);@media (--a){.x{color:red}}
 ```

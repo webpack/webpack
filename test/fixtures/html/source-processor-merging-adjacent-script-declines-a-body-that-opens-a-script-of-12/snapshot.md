@@ -26,5 +26,5 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-"<script>a()</script><script>\u000b\"use strict\";x = 1</script>"
+<script>a()</script><script>\u000b"use strict";x = 1</script>
 ```

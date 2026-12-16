@@ -13,11 +13,15 @@ Stylesheet[0,8]
 ## prints {"mode":"copy"}: code
 
 ```
-"\n /*\r\n*/"
+
+ /*\r
+*/
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-"/*\r\n*/\n"
+/*\r
+*/
+
 ```

@@ -37,5 +37,5 @@ warning[20,21]:unexpected-null-character warning[20,21]:invalid-codepoint warnin
 ## prints {"mode":"copy"}: code
 
 ```
-"<!DOCTYPE html><div>\u0000x"
+<!DOCTYPE html><div>\u0000x
 ```

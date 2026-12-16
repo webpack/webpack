@@ -31,5 +31,5 @@ String[0,6] value="ab" value[1,5]
 ## prints {"mode":"copy"}: code
 
 ```
-"\"a\\\rb\""
+"a\\\rb"
 ```

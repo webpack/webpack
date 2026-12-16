@@ -19,5 +19,5 @@ error[0,0]:invalid-or-unexpected-token
 ## prints {"mode":"beautify"}: code
 
 ```
-"throws: Unexpected character '\ud835' (1:0)"
+throws: Unexpected character '\ud835' (1:0)
 ```

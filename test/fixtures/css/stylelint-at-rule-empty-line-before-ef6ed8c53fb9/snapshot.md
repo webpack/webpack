@@ -30,5 +30,8 @@ a {
 ## prints {"mode":"copy"}: code
 
 ```
-"a {}\r\n\r\n/* comment */\r\n@media {}"
+a {}\r
+\r
+/* comment */\r
+@media {}
 ```

@@ -96,5 +96,6 @@ Document[0,42]
 ## prints {"mode":"copy"}: code
 
 ```
-"a<table>\r\n  <tr><td>b\u0000c</td></tr></table>d"
+a<table>\r
+  <tr><td>b\u0000c</td></tr></table>d
 ```

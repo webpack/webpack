@@ -13,5 +13,8 @@ Stylesheet[0,6]
 ## prints {"mode":"copy"}: code
 
 ```
-"\r\n\r\n\r\n"
+\r
+\r
+\r
+
 ```

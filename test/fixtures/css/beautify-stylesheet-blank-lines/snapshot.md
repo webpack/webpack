@@ -67,5 +67,17 @@ prelude[0]: Delim[66,67] value="."
 ## prints {"mode":"copy"}: code
 
 ```
-"\n\n.a{x:1}.b{x:2}\n.c{x:3}\n\n.d{x:4}\n \t\n.e{x:5}\r\n\r\n.f{x:6}\r\r.g{x:7}\f\f.h{x:8}\n\n\n"
+
+
+.a{x:1}.b{x:2}
+.c{x:3}
+
+.d{x:4}
+ 	
+.e{x:5}\r
+\r
+.f{x:6}\r\r.g{x:7}\f\f.h{x:8}
+
+
+
 ```

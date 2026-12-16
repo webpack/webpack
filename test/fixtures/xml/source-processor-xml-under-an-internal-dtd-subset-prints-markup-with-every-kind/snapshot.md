@@ -22,5 +22,7 @@ Document[0,86]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<!DOCTYPE d [<!ENTITY e \"<b x='1' y>t</b><!--c\r\n--><?p\r\nq?><![CDATA[z]]>\">]><d>&e;</d>"
+<!DOCTYPE d [<!ENTITY e "<b x='1' y>t</b><!--c\r
+--><?p\r
+q?><![CDATA[z]]>">]><d>&e;</d>
 ```

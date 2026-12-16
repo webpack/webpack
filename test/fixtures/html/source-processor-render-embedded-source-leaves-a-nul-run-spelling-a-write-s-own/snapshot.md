@@ -27,25 +27,25 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[10,11]:unexpected-null-
 ## prints {"mode":"beautify"}: code
 
 ```
-"<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style=\"color: red\">x</p>"
+<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style="color: red">x</p>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style=\"color: red\">x"
+<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style="color: red">x
 ```
 
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"css/block-contents":"color:blue"},"async":true}}: code
 
 ```
-"<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style=color:blue>x"
+<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style=color:blue>x
 ```
 
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
-"<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style=\"color: red\">x"
+<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style="color: red">x
 ```
 
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
@@ -57,5 +57,5 @@ css/block-contents:"color: red"
 ## prints {"mode":"copy"}: code
 
 ```
-"<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style=\"color: red\">x"
+<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style="color: red">x
 ```

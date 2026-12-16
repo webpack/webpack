@@ -29,5 +29,7 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-"<body><noscript><noscript>a</noscript>b\r\n</noscript>\r\n<p>x"
+<body><noscript><noscript>a</noscript>b\r
+</noscript>\r
+<p>x
 ```

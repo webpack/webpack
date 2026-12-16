@@ -28,25 +28,25 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[13,14]:unexpected-null-
 ## prints {"mode":"beautify"}: code
 
 ```
-"<textarea>raw\u0000text</textarea><p title=\"a\u0000b\" style=\"color: red\">x</p>"
+<textarea>raw\u0000text</textarea><p title="a\u0000b" style="color: red">x</p>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"<textarea>raw\u0000text</textarea><p title=a\u0000b style=\"color: red\">x"
+<textarea>raw\u0000text</textarea><p title=a\u0000b style="color: red">x
 ```
 
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"css/block-contents":"color:blue"},"async":true}}: code
 
 ```
-"<textarea>raw\u0000text</textarea><p title=a\u0000b style=color:blue>x"
+<textarea>raw\u0000text</textarea><p title=a\u0000b style=color:blue>x
 ```
 
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
-"<textarea>raw\u0000text</textarea><p title=a\u0000b style=\"color: red\">x"
+<textarea>raw\u0000text</textarea><p title=a\u0000b style="color: red">x
 ```
 
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
@@ -58,5 +58,5 @@ css/block-contents:"color: red"
 ## prints {"mode":"copy"}: code
 
 ```
-"<textarea>raw\u0000text</textarea><p title=\"a\u0000b\" style=\"color: red\">x"
+<textarea>raw\u0000text</textarea><p title="a\u0000b" style="color: red">x
 ```

@@ -30,5 +30,5 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[22,23]:unexpected-null-c
 ## prints {"mode":"copy"}: code
 
 ```
-"<script><!--<script>--\u0000</script></script>"
+<script><!--<script>--\u0000</script></script>
 ```

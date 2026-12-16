@@ -84,5 +84,15 @@ Stylesheet[0,127]
 ## prints {"mode":"copy"}: code
 
 ```
-".sample{color:red;\n\nmargin:0;\r\n\r\npadding:0;\f\fdisplay:block;\r\rposition:relative;\n \t\n.a{x:1}\n\n@media print{color:red;\n\nmargin:0}}"
+.sample{color:red;
+
+margin:0;\r
+\r
+padding:0;\f\fdisplay:block;\r\rposition:relative;
+ 	
+.a{x:1}
+
+@media print{color:red;
+
+margin:0}}
 ```

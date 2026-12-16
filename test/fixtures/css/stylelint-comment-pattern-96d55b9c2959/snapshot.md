@@ -13,11 +13,32 @@ Stylesheet[34,34]
 ## prints {"mode":"copy"}: code
 
 ```
-"/* foo--\nmulti-line\n\n\n\r\n\r\n\n\n\r\n\t\n*/"
+/* foo--
+multi-line
+
+
+\r
+\r
+
+
+\r
+	
+*/
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-"/* foo--\nmulti-line\n\n\n\r\n\r\n\n\n\r\n\t\n*/\n"
+/* foo--
+multi-line
+
+
+\r
+\r
+
+
+\r
+	
+*/
+
 ```

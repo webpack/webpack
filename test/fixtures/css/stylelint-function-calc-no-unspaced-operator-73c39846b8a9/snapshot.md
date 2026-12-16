@@ -38,5 +38,5 @@ a{padding:calc(1rem + 1em)}
 ## prints {"mode":"copy"}: code
 
 ```
-"a { padding: calc(1rem\t\f\r\t+ 1em); }"
+a { padding: calc(1rem	\f\r	+ 1em); }
 ```

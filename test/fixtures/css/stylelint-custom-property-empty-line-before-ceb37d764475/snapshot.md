@@ -39,5 +39,8 @@ a{--foo:red}
 ## prints {"mode":"copy"}: code
 
 ```
-"a {\r\n a {} \r\n\r\n --foo: red;}"
+a {\r
+ a {} \r
+\r
+ --foo: red;}
 ```

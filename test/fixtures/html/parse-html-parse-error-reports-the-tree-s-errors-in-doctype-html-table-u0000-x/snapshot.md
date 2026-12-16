@@ -39,5 +39,5 @@ warning[22,23]:unexpected-null-character warning[22,23]:invalid-codepoint warnin
 ## prints {"mode":"copy"}: code
 
 ```
-"<!DOCTYPE html><table>\u0000 x<tr>"
+<!DOCTYPE html><table>\u0000 x<tr>
 ```

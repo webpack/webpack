@@ -46,5 +46,11 @@ Stylesheet[0,65]
 ## prints {"mode":"copy"}: code
 
 ```
-".foo {\r\n text-align: center;\r\n\r\n.bar {\r\nfont-style: italic;\r\n}\r\n}"
+.foo {\r
+ text-align: center;\r
+\r
+.bar {\r
+font-style: italic;\r
+}\r
+}
 ```

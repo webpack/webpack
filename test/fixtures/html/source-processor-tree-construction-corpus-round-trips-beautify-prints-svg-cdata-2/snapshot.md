@@ -28,5 +28,5 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[14,15]:unexpected-null-c
 ## prints {"mode":"copy"}: code
 
 ```
-"<svg><![CDATA[\u0000]]></svg><frameset>"
+<svg><![CDATA[\u0000]]></svg><frameset>
 ```

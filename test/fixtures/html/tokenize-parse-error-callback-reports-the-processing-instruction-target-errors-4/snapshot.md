@@ -23,5 +23,5 @@ warning[2,3]:invalid-first-character-of-processing-instruction-target warning[2,
 ## prints {"mode":"beautify"}: code
 
 ```
-"<?\u0000>"
+<?\u0000>
 ```

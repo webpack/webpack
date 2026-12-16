@@ -27,5 +27,9 @@ Root[0,28]
 ## prints {"mode":"copy"}: code
 
 ```
-"> [a b]\r\n>\r\n> [a\r\n> b]: /u\r\n"
+> [a b]\r
+>\r
+> [a\r
+> b]: /u\r
+
 ```

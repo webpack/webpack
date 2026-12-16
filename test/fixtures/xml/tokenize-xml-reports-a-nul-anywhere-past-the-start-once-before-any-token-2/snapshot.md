@@ -32,5 +32,5 @@ open[1,5|2,3|3,4]/ end=5
 ## prints {"mode":"copy"}: code
 
 ```
-"\u0000<a/>"
+\u0000<a/>
 ```

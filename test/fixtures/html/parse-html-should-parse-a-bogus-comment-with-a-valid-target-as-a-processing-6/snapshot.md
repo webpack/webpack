@@ -23,5 +23,5 @@ warning[4,5]:unexpected-null-character warning[7,7]:expected-doctype-but-got-eof
 ## prints {"mode":"beautify"}: code
 
 ```
-"<?t \u0000?>"
+<?t \u0000?>
 ```

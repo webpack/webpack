@@ -33,5 +33,5 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"copy"}: code
 
 ```
-"<script>a()</script><script>// c\r\"use strict\";b()</script>"
+<script>a()</script><script>// c\r"use strict";b()</script>
 ```

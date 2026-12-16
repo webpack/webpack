@@ -30,5 +30,7 @@ x=`\n\n\n\u2028\u2029`;
 ## prints {"mode":"copy"}: code
 
 ```
-"x = `\r\n\n\r  `"
+x = `\r
+
+\r  `
 ```

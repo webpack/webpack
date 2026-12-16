@@ -29,5 +29,5 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,8]:unexpected-null-cha
 ## prints {"mode":"copy"}: code
 
 ```
-"<table>\u0000</table>"
+<table>\u0000</table>
 ```

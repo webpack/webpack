@@ -33,5 +33,6 @@ a{margin:0}
 ## prints {"mode":"copy"}: code
 
 ```
-"a { margin:\r\n0; }"
+a { margin:\r
+0; }
 ```

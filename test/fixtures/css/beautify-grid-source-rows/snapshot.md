@@ -90,10 +90,17 @@ a{grid-template-areas:"header header""main sidebar""footer footer";grid-template
 ## prints {"mode":"copy"}: code
 
 ```
-length 422, sha256 5cd1067a5df870da
-"a{grid-template-areas:\"header header\"\n\"main   sidebar\"\n\"footer footer\";grid-template-columns:[full-start] minmax(1em, 1fr)\r\n[main-start] 500px\r\n[full-end];grid-template:\"a a\" 10px\r\"b 
+length 403, sha256 19a2df488e991e84
+a{grid-template-areas:"header header"
+"main   sidebar"
+"footer footer";grid-template-columns:[full-start] minmax(1em, 1fr)\r
+[main-start] 500px\r
+[full-end];grid-template:"a a" 10px\r"b b" 20px\r/ min
 …
-, 1fr) auto!important;grid-template-columns:minmax(1em, 1fr) minmax(1em, 80ch) minmax(1em, 1fr);grid-template-rows:minmax(\n1em, 1fr) auto;grid:[top] 1fr\n[bottom] 2fr;grid-template-rows:\n10px 20px}"
+(1em, 1fr) auto!important;grid-template-columns:minmax(1em, 1fr) minmax(1em, 80ch) minmax(1em, 1fr);grid-template-rows:minmax(
+1em, 1fr) auto;grid:[top] 1fr
+[bottom] 2fr;grid-template-rows:
+10px 20px}
 ```
 
 ## prints {"mode":"beautify","printWidth":120,"tabWidth":4,"source":"input.css"}: code

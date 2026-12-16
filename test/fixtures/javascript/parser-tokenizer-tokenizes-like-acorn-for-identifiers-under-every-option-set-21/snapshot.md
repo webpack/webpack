@@ -19,5 +19,5 @@ error[1,1]:invalid-or-unexpected-token
 ## prints {"mode":"beautify"}: code
 
 ```
-"throws: Unexpected character '\udc00' (1:1)"
+throws: Unexpected character '\udc00' (1:1)
 ```

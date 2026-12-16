@@ -24,5 +24,5 @@ warning[2,3]:unexpected-null-character warning[0,5]:expected-doctype-but-got-sta
 ## prints {"mode":"beautify"}: code
 
 ```
-"<x\u0000y>t</x\u0000y>"
+<x\u0000y>t</x\u0000y>
 ```

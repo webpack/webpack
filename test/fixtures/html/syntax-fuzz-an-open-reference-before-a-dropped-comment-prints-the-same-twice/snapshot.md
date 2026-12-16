@@ -80,5 +80,5 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[6,7]:absence-of-digits-i
 ## prints {"mode":"copy"}: code
 
 ```
-"<p>&#X<!><<p>&<!>\r<p>a&am<!><<p>a&#<!>#<p>&#X;<!><<p>&<!>#<p>&<!>zz<p>&#<!>x<p>&<!>Counter<!>ClockwiseContourIntegralx<p>&<!>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<!>a"
+<p>&#X<!><<p>&<!>\r<p>a&am<!><<p>a&#<!>#<p>&#X;<!><<p>&<!>#<p>&<!>zz<p>&#<!>x<p>&<!>Counter<!>ClockwiseContourIntegralx<p>&<!>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<!>a
 ```

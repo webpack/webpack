@@ -21,7 +21,7 @@ warning[0,0]:unexpected-null-character
 ## prints {"mode":"beautify"}: code
 
 ```
-"<r>a\u0000b</r>"
+<r>a\u0000b</r>
 ```
 
 ## prints {"mode":"minify"}: code

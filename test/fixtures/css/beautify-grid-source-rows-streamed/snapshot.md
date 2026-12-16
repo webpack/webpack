@@ -108,8 +108,12 @@ length 142431, sha256 42b5f684dfcdd140
 ## prints {"mode":"copy"}: code
 
 ```
-length 54216, sha256 80d64e9c2f1f18c8
-"@media print{a{grid-template-areas:\"header header\"\n\"main   sidebar\"\n\"footer footer\";grid-template-columns:[full-start] minmax(1em, 1fr)\r\n[main-start] 500px\r\n[full-end];grid-template:\"a a
+length 54197, sha256 94636a829b9d66e6
+@media print{a{grid-template-areas:"header header"
+"main   sidebar"
+"footer footer";grid-template-columns:[full-start] minmax(1em, 1fr)\r
+[main-start] 500px\r
+[full-end];grid-template:"a a" 10px\r"b b
 …
-5}.n3986{x:3986}.n3987{x:3987}.n3988{x:3988}.n3989{x:3989}.n3990{x:3990}.n3991{x:3991}.n3992{x:3992}.n3993{x:3993}.n3994{x:3994}.n3995{x:3995}.n3996{x:3996}.n3997{x:3997}.n3998{x:3998}.n3999{x:3999}}"
+85}.n3986{x:3986}.n3987{x:3987}.n3988{x:3988}.n3989{x:3989}.n3990{x:3990}.n3991{x:3991}.n3992{x:3992}.n3993{x:3993}.n3994{x:3994}.n3995{x:3995}.n3996{x:3996}.n3997{x:3997}.n3998{x:3998}.n3999{x:3999}}
 ```

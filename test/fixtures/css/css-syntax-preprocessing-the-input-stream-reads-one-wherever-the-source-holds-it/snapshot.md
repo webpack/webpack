@@ -33,5 +33,5 @@ Stylesheet[0,15]
 ## prints {"mode":"copy"}: code
 
 ```
-".x\u0000y{color:red}"
+.x\u0000y{color:red}
 ```

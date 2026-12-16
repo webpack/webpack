@@ -21,5 +21,8 @@ a;
 ## prints {"mode":"copy"}: code
 
 ```
-"// line\n/* block */ /*\n multi\r\n line */ a // end"
+// line
+/* block */ /*
+ multi\r
+ line */ a // end
 ```

@@ -19,25 +19,35 @@ Root[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-"[^a]: a\n\n    2. b\r\n\nref [^a]"
+[^a]: a
+
+    2. b\r
+
+ref [^a]
 ```
 
 ## prints {"mode":"beautify","dialect":"gfm"}: code
 
 ```
-"[^a]: a\r    2. b\n\nref [^a]"
+[^a]: a\r    2. b
+
+ref [^a]
 ```
 
 ## prints {"mode":"minify","dialect":"gfm"}: code
 
 ```
-"[^a]: a\r    2. b\n\nref [^a]"
+[^a]: a\r    2. b
+
+ref [^a]
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"[^a]: a\r    2. b\r\n\r\nref [^a]"
+[^a]: a\r    2. b\r
+\r
+ref [^a]
 ```
 
 ## parses {"entry":"parseMarkdown","options":{"dialect":"gfm"}}: tree

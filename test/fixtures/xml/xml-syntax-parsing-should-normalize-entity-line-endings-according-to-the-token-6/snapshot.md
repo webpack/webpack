@@ -17,5 +17,6 @@ Document[0,84]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<!DOCTYPE root [<!ENTITY value \"<?target a&#13;b?><child/>\">]>\r\n<root>&value;</root>"
+<!DOCTYPE root [<!ENTITY value "<?target a&#13;b?><child/>">]>\r
+<root>&value;</root>
 ```

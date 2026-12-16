@@ -23,11 +23,11 @@ warning[24,25]:unexpected-null-character warning[0,28]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-"<!DOCTYPE html PUBLIC 'a\u0000b'>"
+<!DOCTYPE html PUBLIC 'a\u0000b'>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"<!doctype html PUBLIC 'a\u0000b'>"
+<!doctype html PUBLIC 'a\u0000b'>
 ```

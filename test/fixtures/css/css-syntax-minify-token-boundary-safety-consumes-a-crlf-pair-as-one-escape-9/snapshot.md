@@ -18,17 +18,23 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a {\n  --x: \\31\r\n/**/c;\n}\n"
+a {
+  --x: \\31\r
+/**/c;
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"a{--x:\\31\r\n c}"
+a{--x:\\31\r
+ c}
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"a{--x:\\31\r\n/**/c}"
+a{--x:\\31\r
+/**/c}
 ```

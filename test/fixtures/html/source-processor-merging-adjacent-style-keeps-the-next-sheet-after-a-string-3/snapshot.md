@@ -40,5 +40,5 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"copy"}: code
 
 ```
-"<style>a{content:\"x\r;color:blue}</style><style>b{color:red}</style>"
+<style>a{content:"x\r;color:blue}</style><style>b{color:red}</style>
 ```

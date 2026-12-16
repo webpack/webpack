@@ -25,26 +25,27 @@ warning[0,0]:unexpected-null-character
 ## prints {"mode":"beautify"}: code
 
 ```
-length 337628, sha256 44d4bde4351fd1af
-"<m;&n=m;&n>m;&n?m;&n@m;&nAm;&nBm;&nCm;&nDm;&nEm;&nFm;&nGm;&nHm;&nIm;&nJm;&nKm;&nLm;&nMm;&nNm;&nOm;&nPm;&nQm;&nRm;&nSm;&nTm;&nUm;&nVm;&nWm;&nXm;&nYm;&nZm;&n[m;&n\\m;&n]m;&n^m;&n_m;&n`m;&nam;&nbm;&ncm;
+length 337631, sha256 e8f2e1ba8acaebab
+<m;&n=m;&n>m;&n?m;&n@m;&nAm;&nBm;&nCm;&nDm;&nEm;&nFm;&nGm;&nHm;&nIm;&nJm;&nKm;&nLm;&nMm;&nNm;&nOm;&nPm;&nQm;&nRm;&nSm;&nTm;&nUm;&nVm;&nWm;&nXm;&nYm;&nZm;&n[m;&n\\m;&n]m;&n^m;&n_m;&n`m;&nam;&nbm;&ncm;&
 …
-m;&nￚm;&nￛm;&nￜm;&n￝m;&n￞m;&n￟m;&n￠m;&n￡m;&n￢m;&n￣m;&n￤m;&n￥m;&n￦m;&n￧m;&n￨m;&n￩m;&n￪m;&n￫m;&n￬m;&n￭m;&n￮m;&n￯m;&n￰m;&n￱m;&n￲m;&n￳m;&n￴m;&n￵m;&n￶m;&n￷m;&n￸m;&n￹m;&n￺m;&n￻m;&n￼m;&n�m;&n￾m;&n￿m;</m;&n>"
+￙m;&nￚm;&nￛm;&nￜm;&n￝m;&n￞m;&n￟m;&n￠m;&n￡m;&n￢m;&n￣m;&n￤m;&n￥m;&n￦m;&n￧m;&n￨m;&n￩m;&n￪m;&n￫m;&n￬m;&n￭m;&n￮m;&n￯m;&n￰m;&n￱m;&n￲m;&n￳m;&n￴m;&n￵m;&n￶m;&n￷m;&n￸m;&n￹m;&n￺m;&n￻m;&n￼m;&n�m;&n￾m;&n￿m;</m;&n>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-length 337645, sha256 c63f242a23b3a5f8
-"<m;&n m;&n=\"\"><![CDATA[m;&n?m;&n@m;&nAm;&nBm;&nCm;&nDm;&nEm;&nFm;&nGm;&nHm;&nIm;&nJm;&nKm;&nLm;&nMm;&nNm;&nOm;&nPm;&nQm;&nRm;&nSm;&nTm;&nUm;&nVm;&nWm;&nXm;&nYm;&nZm;&n[m;&n\\m;&n]m;&n^m;&n_m;&n`m;&
+length 337646, sha256 b2f505be94e02842
+<m;&n m;&n=""><![CDATA[m;&n?m;&n@m;&nAm;&nBm;&nCm;&nDm;&nEm;&nFm;&nGm;&nHm;&nIm;&nJm;&nKm;&nLm;&nMm;&nNm;&nOm;&nPm;&nQm;&nRm;&nSm;&nTm;&nUm;&nVm;&nWm;&nXm;&nYm;&nZm;&n[m;&n\\m;&n]m;&n^m;&n_m;&n`m;&nam
 …
-nￚm;&nￛm;&nￜm;&n￝m;&n￞m;&n￟m;&n￠m;&n￡m;&n￢m;&n￣m;&n￤m;&n￥m;&n￦m;&n￧m;&n￨m;&n￩m;&n￪m;&n￫m;&n￬m;&n￭m;&n￮m;&n￯m;&n￰m;&n￱m;&n￲m;&n￳m;&n￴m;&n￵m;&n￶m;&n￷m;&n￸m;&n￹m;&n￺m;&n￻m;&n￼m;&n�m;&n￾m;&n￿m;]]></m;&n>"
+&nￚm;&nￛm;&nￜm;&n￝m;&n￞m;&n￟m;&n￠m;&n￡m;&n￢m;&n￣m;&n￤m;&n￥m;&n￦m;&n￧m;&n￨m;&n￩m;&n￪m;&n￫m;&n￬m;&n￭m;&n￮m;&n￯m;&n￰m;&n￱m;&n￲m;&n￳m;&n￴m;&n￵m;&n￶m;&n￷m;&n￸m;&n￹m;&n￺m;&n￻m;&n￼m;&n�m;&n￾m;&n￿m;]]></m;&n>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-length 338064, sha256 e66e4475da2d4e7d
-"&n\u0000m;&n\u0001m;&n\u0002m;&n\u0003m;&n\u0004m;&n\u0005m;&n\u0006m;&n\u0007m;&n\bm;&n\tm;&n\nm;&n\u000bm;&n\fm;&n\rm;&n\u000em;&n\u000fm;&n\u0010m;&n\u0011m;&n\u0012m;&n\u0013m;&n\u0014m;&n\u0015m
+length 338064, sha256 2d77de84ad4a6e52
+&n\u0000m;&n\u0001m;&n\u0002m;&n\u0003m;&n\u0004m;&n\u0005m;&n\u0006m;&n\u0007m;&n\bm;&n	m;&n
+m;&n\u000bm;&n\fm;&n\rm;&n\u000em;&n\u000fm;&n\u0010m;&n\u0011m;&n\u0012m;&n\u0013m;&n\u0014m;&n\u0015m;&n
 …
-n￘m;&n￙m;&nￚm;&nￛm;&nￜm;&n￝m;&n￞m;&n￟m;&n￠m;&n￡m;&n￢m;&n￣m;&n￤m;&n￥m;&n￦m;&n￧m;&n￨m;&n￩m;&n￪m;&n￫m;&n￬m;&n￭m;&n￮m;&n￯m;&n￰m;&n￱m;&n￲m;&n￳m;&n￴m;&n￵m;&n￶m;&n￷m;&n￸m;&n￹m;&n￺m;&n￻m;&n￼m;&n�m;&n￾m;&n￿m;"
+&n￘m;&n￙m;&nￚm;&nￛm;&nￜm;&n￝m;&n￞m;&n￟m;&n￠m;&n￡m;&n￢m;&n￣m;&n￤m;&n￥m;&n￦m;&n￧m;&n￨m;&n￩m;&n￪m;&n￫m;&n￬m;&n￭m;&n￮m;&n￯m;&n￰m;&n￱m;&n￲m;&n￳m;&n￴m;&n￵m;&n￶m;&n￷m;&n￸m;&n￹m;&n￺m;&n￻m;&n￼m;&n�m;&n￾m;&n￿m;
 ```

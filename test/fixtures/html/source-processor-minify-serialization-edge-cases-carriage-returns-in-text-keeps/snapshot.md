@@ -40,5 +40,6 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"copy"}: code
 
 ```
-"<table><colgroup>\r\n\t<col></colgroup></table>"
+<table><colgroup>\r
+	<col></colgroup></table>
 ```

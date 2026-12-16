@@ -25,17 +25,17 @@ warning[9,10]:unexpected-null-character warning[17,18]:unexpected-null-character
 ## prints {"mode":"beautify"}: code
 
 ```
-"<div a=\"x\u0000y\" b='x\u0000y'></div>"
+<div a="x\u0000y" b='x\u0000y'></div>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"<div a=x\u0000y b=x\u0000y></div>"
+<div a=x\u0000y b=x\u0000y></div>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"<div a=\"x\u0000y\" b='x\u0000y'>"
+<div a="x\u0000y" b='x\u0000y'>
 ```

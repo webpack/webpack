@@ -26,7 +26,7 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-"<style>a{content:\"x\f;color:blue}</style><style>b{color:red}</style>"
+<style>a{content:"x\f;color:blue}</style><style>b{color:red}</style>
 ```
 
 ## prints {"mode":"minify","mergeStyles":true,"renderEmbeddedSource":"builtin"}: code

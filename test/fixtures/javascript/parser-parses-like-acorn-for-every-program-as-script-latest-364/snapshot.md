@@ -29,5 +29,5 @@ x="ab";
 ## prints {"mode":"copy"}: code
 
 ```
-"x = 'a\\\rb'"
+x = 'a\\\rb'
 ```

@@ -45,5 +45,6 @@ Document[0,1251]
 ## prints {"mode":"minify","removeRedundantAttributes":"smart","deferEmbeddedSource":[]}: code
 
 ```
-"<!doctype html><title>t</title><pre><script src=a.js\u00000:0\u0000></script></pre><p\u00000:1\u0000>x</p><meta charset=utf-8>\n"
+<!doctype html><title>t</title><pre><script src=a.js\u00000:0\u0000></script></pre><p\u00000:1\u0000>x</p><meta charset=utf-8>
+
 ```

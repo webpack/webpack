@@ -18,17 +18,20 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a {\n  background: url(\"a\u0001b.png\");\n}\n"
+a {
+  background: url("a\u0001b.png");
+}
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-"a{background:url(\"a\u0001b.png\")}"
+a{background:url("a\u0001b.png")}
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
-"a{background:url(\"a\u0001b.png\")}"
+a{background:url("a\u0001b.png")}
 ```
