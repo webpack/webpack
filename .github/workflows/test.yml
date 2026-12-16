@@ -268,7 +268,11 @@ jobs:
 
   # every case suite again, its output minimized by webpack's own printer
   minimize:
+    name: Minimized builds (Ubuntu, Node ${{ matrix.node-version }})
     needs: [lint, basic, unit]
+    strategy:
+      matrix:
+        node-version: [24.x]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -277,7 +281,7 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: lts/*
+          node-version: ${{ matrix.node-version }}
           cache: yarn
 
       - run: node tooling/retry.js yarn --frozen-lockfile
@@ -292,7 +296,11 @@ jobs:
 
   # every case built twice and closed, checking nothing outlives it
   leak:
+    name: Memory leaks (Ubuntu, Node ${{ matrix.node-version }})
     needs: [lint, basic, unit]
+    strategy:
+      matrix:
+        node-version: [24.x]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -301,7 +309,7 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: lts/*
+          node-version: ${{ matrix.node-version }}
           cache: yarn
 
       - run: node tooling/retry.js yarn --frozen-lockfile
@@ -367,6 +375,11 @@ jobs:
             jest-unit-${{ runner.os }}-${{ hashFiles('**/yarn.lock', '**/jest.config.js') }}-
             jest-unit-${{ runner.os }}-
 
+      # Compare path and file URL helpers with Node.js; the recorded cases in
+      # the unit suite cover those lines, so this run needs no coverage.
+      - name: Run Node.js reference tests
+        run: yarn test:node --ci --cacheDirectory .jest-cache
+
       - run: yarn cover:unit --ci --cacheDirectory .jest-cache
 
       - name: Codecov
@@ -375,25 +388,6 @@ jobs:
           flags: unit
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-
-  # `*.nodetest.js` hold webpack's own path and file URL functions to those of
-  # the running Node.js, so they run on the latest LTS alone; `unit` covers the
-  # same lines through cases recorded from Node.js, so this job uploads nothing.
-  node:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Use Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: lts/*
-          cache: yarn
-
-      - run: node tooling/retry.js yarn --frozen-lockfile
-
-      - run: yarn test:node --ci
 
   test262:
     runs-on: ubuntu-latest
