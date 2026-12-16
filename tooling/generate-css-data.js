@@ -4857,11 +4857,9 @@ const prophotoEncode = (c) => {
  * @returns {number} the Rec. 2020 component
  */
 const rec2020Encode = (c) => {
-	const alpha = 1.09929682680944;
-	const beta = 0.018053968510807;
 	const abs = Math.abs(c);
 	const sign = c < 0 ? -1 : 1;
-	return abs > beta ? sign * (alpha * abs ** 0.45 - (alpha - 1)) : 4.5 * c;
+	return sign * abs ** (1 / 2.4);
 };`
 		],
 		[
@@ -5133,18 +5131,14 @@ const prophotoTransfer = (c) => {
 		[
 			"rec2020Transfer",
 			`/**
- * Rec. 2020's transfer function, with the constants ITU-R BT.2020 states.
+ * CSS Color 4's Rec. 2020 transfer uses BT.1886's gamma of 2.4.
  * @param {number} c the stored component
  * @returns {number} the linear-light component
  */
 const rec2020Transfer = (c) => {
-	const alpha = 1.09929682680944;
-	const beta = 0.018053968510807;
 	const abs = Math.abs(c);
 	const sign = c < 0 ? -1 : 1;
-	return abs < beta * 4.5
-		? c / 4.5
-		: sign * ((abs + alpha - 1) / alpha) ** (1 / 0.45);
+	return sign * abs ** 2.4;
 };`
 		]
 	],
@@ -5200,8 +5194,10 @@ const rec2020Transfer = (c) => {
 	// bottom of the range) and ProPhoto's as a pure 1.8 with none of the linear
 	// segment below 16/512 (4x out there). `yarn measure:color-agreement` sweeps
 	// each space's own range and names them, so this list is re-derivable rather
-	// than remembered; a color written in either is left as it stands.
-	enginesDisagreeOnTransfer: ["a98-rgb", "prophoto-rgb"],
+	// than remembered. WebKit 27.2 uses Rec. 2020's updated BT.1886 gamma of 2.4,
+	// while Blink and Gecko still use the older BT.2020 curve; a color written
+	// in any of these spaces is left as it stands.
+	enginesDisagreeOnTransfer: ["a98-rgb", "prophoto-rgb", "rec2020"],
 	// What the two calculation constants are worth. The grammar names them, and
 	// no dataset states a value for either.
 	calcConstantValues: [

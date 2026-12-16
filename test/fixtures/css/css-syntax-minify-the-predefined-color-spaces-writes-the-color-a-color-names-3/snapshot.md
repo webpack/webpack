@@ -33,7 +33,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{color:#000}
+a{color:color(rec2020 0 0 0)}
 ```
 
 ## prints {"mode":"copy"}: code
