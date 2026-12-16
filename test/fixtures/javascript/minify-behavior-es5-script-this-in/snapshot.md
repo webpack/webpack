@@ -81,7 +81,7 @@ var leaked=1;function named(){return 2}console.log("leaked"in this,"named"in thi
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var leaked=1;function named(){return 2}console.log("leaked"in this,"named"in this,"missing"in this);var found=0;for(var key in this)key!=="leaked"&&key!=="named"||found++;console.log(found);
+var leaked=1;function named(){return 2}console.log("leaked"in this,"named"in this,"missing"in this);var n=0;for(var e in this)e!=="leaked"&&e!=="named"||n++;console.log(n);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

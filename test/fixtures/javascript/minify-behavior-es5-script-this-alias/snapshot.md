@@ -52,7 +52,7 @@ var leaked=1,alias=this;console.log(alias.leaked,this.leaked);
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var leaked=1,alias=this;console.log(alias.leaked,this.leaked);
+var leaked=1;console.log(this.leaked,this.leaked);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

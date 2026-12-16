@@ -126,55 +126,55 @@ Program[0,272] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"cache":{"props":{}}}}}: code
 
 ```
-!function(){function a({o:a=3,A:z}){return a+z}var z={o:1,A:{o:2},u(){return this.o}};console.log(z.o,z.A.o,z.u(),a({o:4,A:5}),a({A:6}))}();
+!function(){function a({o:zAlpha=3,A:a}){return zAlpha+a}var z={o:1,A:{o:2},u(){return this.o}};console.log(z.o,z.A.o,z.u(),a({o:4,A:5}),a({A:6}))}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":true,"cache":{"props":{}}}}}: code
 
 ```
-!function(){function a({o:a=3,A:z}){return a+z}var z={o:1,A:{o:2},u(){return this.o}};console.log(z.o,z.A.o,z.u(),a({o:4,A:5}),a({A:6}))}();
+!function(){function a({o:zAlpha=3,A:a}){return zAlpha+a}var z={o:1,A:{o:2},u(){return this.o}};console.log(z.o,z.A.o,z.u(),a({o:4,A:5}),a({A:6}))}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"keep_quoted":"strict","cache":{"props":{}}}}}: code
 
 ```
-!function(){function a({o:a=3,A:z}){return a+z}var z={o:1,A:{o:2},u(){return this.o}};console.log(z.o,z.A.o,z.u(),a({o:4,A:5}),a({A:6}))}();
+!function(){function a({o:zAlpha=3,A:a}){return zAlpha+a}var z={o:1,A:{o:2},u(){return this.o}};console.log(z.o,z.A.o,z.u(),a({o:4,A:5}),a({A:6}))}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"reserved":["zAlpha","zValue"],"cache":{"props":{}}}}}: code
 
 ```
-!function(){function a({zAlpha:a=3,o:z}){return a+z}var z={zAlpha:1,o:{zAlpha:2},A(){return this.zAlpha}};console.log(z.zAlpha,z.o.zAlpha,z.A(),a({zAlpha:4,o:5}),a({o:6}))}();
+!function(){function a({zAlpha=3,o:a}){return zAlpha+a}var z={zAlpha:1,o:{zAlpha:2},A(){return this.zAlpha}};console.log(z.zAlpha,z.o.zAlpha,z.A(),a({zAlpha:4,o:5}),a({o:6}))}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"regex":"^(zAlpha|zLit|zValue)$","cache":{"props":{}}}}}: code
 
 ```
-!function(){function a({o:a=3,zBeta:z}){return a+z}var z={o:1,zBeta:{o:2},zSum(){return this.o}};console.log(z.o,z.zBeta.o,z.zSum(),a({o:4,zBeta:5}),a({zBeta:6}))}();
+!function(){function a({o:zAlpha=3,zBeta:a}){return zAlpha+a}var z={o:1,zBeta:{o:2},zSum(){return this.o}};console.log(z.o,z.zBeta.o,z.zSum(),a({o:4,zBeta:5}),a({zBeta:6}))}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":true,"cache":{"props":{}}}}}: code
 
 ```
-!function(){function a({_$zAlpha$_:a=3,_$zBeta$_:z}){return a+z}var z={_$zAlpha$_:1,_$zBeta$_:{_$zAlpha$_:2},_$zSum$_(){return this._$zAlpha$_}};console.log(z._$zAlpha$_,z._$zBeta$_._$zAlpha$_,z._$zSum$_(),a({_$zAlpha$_:4,_$zBeta$_:5}),a({_$zBeta$_:6}))}();
+!function(){function a({_$zAlpha$_:zAlpha=3,_$zBeta$_:a}){return zAlpha+a}var z={_$zAlpha$_:1,_$zBeta$_:{_$zAlpha$_:2},_$zSum$_(){return this._$zAlpha$_}};console.log(z._$zAlpha$_,z._$zBeta$_._$zAlpha$_,z._$zSum$_(),a({_$zAlpha$_:4,_$zBeta$_:5}),a({_$zBeta$_:6}))}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"debug":"S","cache":{"props":{}}}}}: code
 
 ```
-!function(){function a({_$zAlpha$S_:a=3,_$zBeta$S_:z}){return a+z}var z={_$zAlpha$S_:1,_$zBeta$S_:{_$zAlpha$S_:2},_$zSum$S_(){return this._$zAlpha$S_}};console.log(z._$zAlpha$S_,z._$zBeta$S_._$zAlpha$S_,z._$zSum$S_(),a({_$zAlpha$S_:4,_$zBeta$S_:5}),a({_$zBeta$S_:6}))}();
+!function(){function a({_$zAlpha$S_:zAlpha=3,_$zBeta$S_:a}){return zAlpha+a}var z={_$zAlpha$S_:1,_$zBeta$S_:{_$zAlpha$S_:2},_$zSum$S_(){return this._$zAlpha$S_}};console.log(z._$zAlpha$S_,z._$zBeta$S_._$zAlpha$S_,z._$zSum$S_(),a({_$zAlpha$S_:4,_$zBeta$S_:5}),a({_$zBeta$S_:6}))}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"undeclared":true,"cache":{"props":{}}}}}: code
 
 ```
-!function(){function a({o:a=3,A:z}){return a+z}var z={o:1,A:{o:2},u(){return this.o}};console.log(z.o,z.A.o,z.u(),a({o:4,A:5}),a({A:6}))}();
+!function(){function a({o:zAlpha=3,A:a}){return zAlpha+a}var z={o:1,A:{o:2},u(){return this.o}};console.log(z.o,z.A.o,z.u(),a({o:4,A:5}),a({A:6}))}();
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":{"properties":{"only_annotated":true,"cache":{"props":{}}}}}: code
 
 ```
-!function(){function a({zAlpha:a=3,zBeta:z}){return a+z}var z={zAlpha:1,zBeta:{zAlpha:2},zSum(){return this.zAlpha}};console.log(z.zAlpha,z.zBeta.zAlpha,z.zSum(),a({zAlpha:4,zBeta:5}),a({zBeta:6}))}();
+!function(){function a({zAlpha=3,zBeta:a}){return zAlpha+a}var z={zAlpha:1,zBeta:{zAlpha:2},zSum(){return this.zAlpha}};console.log(z.zAlpha,z.zBeta.zAlpha,z.zSum(),a({zAlpha:4,zBeta:5}),a({zBeta:6}))}();
 ```
 
 ## prints {"mode":"copy"}: code

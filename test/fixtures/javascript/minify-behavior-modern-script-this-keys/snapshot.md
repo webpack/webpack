@@ -63,7 +63,7 @@ var leaked=1;console.log(this.leaked,Reflect.get(this,"leaked"));var{leaked:read
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var leaked=1;console.log(this.leaked,Reflect.get(this,"leaked"));var{leaked:read}=this;console.log(read);
+var leaked=1;console.log(this.leaked,Reflect.get(this,"leaked"));var{leaked:e}=this;console.log(e);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

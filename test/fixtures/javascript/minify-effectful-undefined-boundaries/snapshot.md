@@ -258,7 +258,7 @@ function captured(){try{let value=void read();function read(){console.log(value)
 ## prints {"mode":"minify","ecma":2020,"module":false,"mangle":true}: code
 
 ```
-function captured(){try{let e=void o();function o(){console.log(e)}console.log(e)}catch(n){console.log(n.name)}}function commentedDelete(){console.log(`delete`);return!1}function pinned(){const value=void(console.log(`eval`));return eval(`value`)}function reassigned(){var o=void(o=`during`,console.log(o));console.log(o),o=`after`,console.log(o)}captured(),console.log(commentedDelete(),pinned()),reassigned();const operand={valueOf:()=>(console.log(`convert`),1)};console.log(void(operand<2));try{(class extends(void 0){});console.log(void 0)}catch(o){console.log(o.name)}try{let o={toString:()=>(console.log(`key`),`prototype`)};(class{static[o](){}});console.log(void 0)}catch(o){console.log(o.name)}
+function captured(){try{let value=void o();function o(){console.log(value)}console.log(value)}catch(e){console.log(e.name)}}function commentedDelete(){console.log(`delete`);return!1}function pinned(){const value=void(console.log(`eval`));return eval(`value`)}function reassigned(){var value=void(value=`during`,console.log(value));console.log(value),value=`after`,console.log(value)}captured(),console.log(commentedDelete(),pinned()),reassigned();const operand={valueOf:()=>(console.log(`convert`),1)};console.log(void(operand<2));try{(class extends(void 0){});console.log(void 0)}catch(o){console.log(o.name)}try{let o={toString:()=>(console.log(`key`),`prototype`)};(class{static[o](){}});console.log(void 0)}catch(o){console.log(o.name)}
 ```
 
 ## prints {"mode":"minify","ecma":2020,"module":false,"mangle":false,"format":{"comments":true}}: code

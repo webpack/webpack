@@ -271,7 +271,7 @@ var a="global";globalThis.a="global";console.log({p:function(){return function()
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-globalThis.a="global",console.log(function(){return typeof this}()),console.log([1,2].map(function(){return this.k},{k:"K"}).join()),console.log({a:"own",p:function(){return this.a}}.p()),console.log({m(){return this.a},a:"inner"}.m()),console.log({a:"own",p:function(){return(new class{constructor(){this.a="made"}}).a+this.a}}.p()),console.log(function(){"use strict";return this}());
+var a="global";globalThis.a="global",console.log(function(){return typeof this}()),console.log([1,2].map(function(){return this.k},{k:"K"}).join()),console.log({a:"own",p:function(){return this.a}}.p()),console.log({m(){return this.a},a:"inner"}.m()),console.log({a:"own",p:function(){return(new class{constructor(){this.a="made"}}).a+this.a}}.p()),console.log(function(){"use strict";return this}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -1,13 +1,5 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known gap: removing primitive copies changes the source characters ranked for mangling on another pass"
-	},
-	{
 		"relation": "second pass",
 		"contains": "}),console.checkCopy(\"written\"",
 		"presets": [

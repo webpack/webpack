@@ -65,7 +65,7 @@ function m(o){var T=function Token(label,options){this.label=label;this.options=
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function m(o){var n=function(o,n){this.label=o,this.options=n};return[new n(o,1),new n(o,2)]}
+function m(o){var n=function(label,options){this.label=label,this.options=options};return[new n(o,1),new n(o,2)]}
 ```
 
 ## prints {"mode":"copy"}: code

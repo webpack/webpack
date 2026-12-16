@@ -257,7 +257,7 @@ const events=[];class Base{constructor(value){events.push("base:"+value),this.va
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=[];class t{constructor(t){e.push("base:"+t),this.value=t}}class s extends t{constructor(){return{value:7}}}class r extends t{constructor(){return 1}}class n extends t{constructor(){}}class c extends t{constructor(){super(2);try{super(3)}catch(t){e.push(t.name)}}}console.log((new s).value,(new c).value);for(let e of[r,n])try{new e}catch(e){console.log(e.name)}function a(){this.alternate=new.target===o}function o(){}let u=Reflect.construct(a,[],o);console.log(u.alternate,u instanceof o,u instanceof a,e.join("|"));
+let e=[];class t{constructor(value){e.push("base:"+value),this.value=value}}class s extends t{constructor(){return{value:7}}}class r extends t{constructor(){return 1}}class n extends t{constructor(){}}class c extends t{constructor(){super(2);try{super(3)}catch(t){e.push(t.name)}}}console.log((new s).value,(new c).value);for(let e of[r,n])try{new e}catch(e){console.log(e.name)}function a(){this.alternate=new.target===o}function o(){}let u=Reflect.construct(a,[],o);console.log(u.alternate,u instanceof o,u instanceof a,e.join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
@@ -270,8 +270,8 @@ const events=[];class Base{constructor(value){events.push("base:"+value),this.va
 
 ```
 const events=[]
-class Base{constructor(e){events.push("base:"+e)
-this.value=e}}class ObjectResult extends Base{constructor(){return{value:7}}}class PrimitiveResult extends Base{constructor(){return 1}}class MissingSuper extends Base{constructor(){}}class Twice extends Base{constructor(){super(2)
+class Base{constructor(value){events.push("base:"+value)
+this.value=value}}class ObjectResult extends Base{constructor(){return{value:7}}}class PrimitiveResult extends Base{constructor(){return 1}}class MissingSuper extends Base{constructor(){}}class Twice extends Base{constructor(){super(2)
 try{super(3)}catch(e){events.push(e.name)}}}console.log((new ObjectResult).value,(new Twice).value)
 for(let e of[PrimitiveResult,MissingSuper])try{new e}catch(e){console.log(e.name)}function Target(){this.alternate=new.target===Alternate}function Alternate(){}const result=Reflect.construct(Target,[],Alternate)
 console.log(result.alternate,result instanceof Alternate,result instanceof Target,events.join("|"))
