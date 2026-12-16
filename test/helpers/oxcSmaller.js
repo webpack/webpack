@@ -15,10 +15,8 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: ecmascript/is_literal_value.rs:test_object_expression:d354a195",
 			"swc minifier: fixture/issues/11082/input.js",
 			"swc minifier: fixture/reduced/2/input.js",
-			"terser compress: conditionals/issue_1154",
 			"terser compress: drop-unused/issue_1715_3",
-			"terser compress: issue-1052/not_hoisted_when_already_nested",
-			"terser compress: sequences/side_effects_cascade_3"
+			"terser compress: issue-1052/not_hoisted_when_already_nested"
 		]
 	],
 	[
@@ -50,7 +48,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc goes further than webpack on what swc's `exec.rs` tests cover",
-		["swc exec: emotion_react_1", "swc exec: terser_functions_issue_2783"]
+		["swc exec: emotion_react_1"]
 	],
 	[
 		"oxc drops a redundant last `return`, `break` or `continue`, as oxc's `peephole/minimize_exit_points.rs` tests show",
@@ -130,10 +128,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what terser's `if_return` tests cover",
 		[]
-	],
-	[
-		"oxc goes further than webpack on what terser's `functions` tests cover",
-		["terser compress: functions/issue_2783"]
 	],
 	[
 		"inlining: a function, a call in place or a single-use value written where it is used by one side and kept apart by the other",

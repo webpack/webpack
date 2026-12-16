@@ -8471,6 +8471,103 @@ describe("unread comparisons after nullish effects", () => {
 	});
 });
 
+describe("nested unread conditional branches", () => {
+	it("should inline a private temporary after merging its two return reads", () => {
+		const source = fixture(
+			"javascript",
+			"minify-returned-local-after-branch-fold"
+		);
+		const options = {
+			compress: {
+				defaults: false,
+				collapse_vars: true,
+				conditionals: true,
+				if_return: true,
+				reduce_vars: true,
+				unused: true
+			},
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain(
+			"function selected(value){return value.member||value}"
+		);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it.each([
+		"minify-unread-generator-conditional-return",
+		"minify-unread-conditional-class-throws"
+	])("should retain stable parentheses for %s", (name) => {
+		const source = fixture("javascript", name);
+		const options = {
+			compress: {
+				defaults: false,
+				conditionals: true,
+				side_effects: true,
+				if_return: true
+			},
+			mangle: false,
+			ecma: 2020,
+			format: { comments: false }
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(minifyOnePass(code, { ...options, compress: false }).code).toBe(
+			code
+		);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should drop a tail return shared by two undefined branches", () => {
+		const source = fixture("javascript", "minify-shared-undefined-tail");
+		const options = {
+			compress: {
+				defaults: false,
+				conditionals: true,
+				side_effects: true,
+				if_return: true
+			},
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain('function shared(){console.log("test")}');
+		expect(code).toContain("async function*awaited(flag){return");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should remove a pure branch when only its enclosing conditional result is unread", () => {
+		const source = fixture(
+			"javascript",
+			"minify-nested-unread-conditional-branches"
+		);
+		const options = {
+			compress: {
+				defaults: false,
+				conditionals: true,
+				side_effects: true
+			},
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain('b||(b=a)||console.log("selected")');
+		expect(code).toContain('return b?!1:a?-1:console.log("value")');
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
 describe("variables under a false effectful test", () => {
 	it("should hoist nested var names without their unreachable initializers", () => {
 		const source = fixture(
