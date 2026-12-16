@@ -18,7 +18,7 @@ Root[0,23]
 
 ```
 <div>\r
-*foo*\r
+*foo*
 
 *bar*
 
