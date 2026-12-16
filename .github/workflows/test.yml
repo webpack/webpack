@@ -410,11 +410,21 @@ jobs:
       - name: Check out the test262 corpus
         run: node tooling/retry.js git submodule update --init --depth 1 test/external/test262-cases
 
-      - name: Use Node.js
+      # Dependabot updates the runtime versions in this manifest.
+      - name: Read the pinned Node.js version
+        id: node-version
+        run: |
+          version="$(sed -n 's/^FROM [^:]*:\([^@ ]*\)[^ ]* AS node$/\1/p' .github/runtimes/Dockerfile)"
+          if [ -z "$version" ]; then
+            echo "No node stage in .github/runtimes/Dockerfile" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Use Node.js ${{ steps.node-version.outputs.version }}
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          # Pinned; revert to "latest" once https://github.com/nodejs/node/issues/63715 is resolved
-          node-version: "26.2.0"
+          node-version: ${{ steps.node-version.outputs.version }}
           cache: yarn
 
       - run: node tooling/retry.js yarn --frozen-lockfile

@@ -153,15 +153,7 @@ const knownV8EvalBugs = [
 // `vm` context fails exactly the same way.
 /* cspell:disable */
 const knownHostEvalBugs = [
-	// V8 runs `eval(...spread)` as an indirect eval, the spec makes it direct
-	"expressions/call/eval-spread.js",
-	// A `vm` contextified global gives a top-level `var` a configurable
-	// property, and re-declaring one from eval keeps the old descriptor
-	"eval-code/direct/var-env-func-init-global-update-configurable.js",
-	"eval-code/direct/var-env-var-init-global-exstng.js",
-	"eval-code/indirect/var-env-func-init-global-update-configurable.js",
-	"eval-code/indirect/var-env-var-init-global-exstng.js",
-	// and it lets `function NaN(){}` be declared, so the eval's declarations are
+	// V8 lets `function NaN(){}` be declared, so eval's declarations are
 	// not abandoned and the `var` beside it reaches the global after all
 	"eval-code/direct/non-definable-function-with-function.js",
 	"eval-code/direct/non-definable-function-with-variable.js",
@@ -249,7 +241,6 @@ const knownHostBugs = [
 	"expressions/assignment/S11.13.1_A6_T1.js",
 	"expressions/assignment/S11.13.1_A6_T2.js",
 	"expressions/assignment/S11.13.1_A6_T3.js",
-	"expressions/delete/11.4.1-4.a-8-s.js",
 	"statements/class/elements/private-class-field-on-nonextensible-objects.js",
 	"statements/class/subclass/private-class-field-on-nonextensible-return-override.js",
 	"statements/variable/binding-resolution.js",
@@ -264,13 +255,15 @@ const knownHostBugs = [
 	// `super[x]` must read the this binding before evaluating `x`, so the
 	// `super()` in the index of a `delete` must not run. V8 evaluates it.
 	"expressions/delete/super-property-uninitialized-this.js",
-	// A `vm` contextified global refuses `Object.preventExtensions`.
-	"global-code/script-decl-lex.js",
 	// The store to an unresolvable name must throw before its right side
 	// creates that name. V8 resolves it afterwards and finds it.
-	"identifier-resolution/assign-to-global-undefined.js",
-	// An escaped `get` or `set` ends a field before a line break, which V8
-	// reads as the accessor keyword and refuses.
+	"identifier-resolution/assign-to-global-undefined.js"
+];
+/* cspell:enable */
+
+// V8 rejects escaped `get`/`set` fields before a line break. Minification
+// prints equivalent syntax the engine accepts, so only unminified modes need this.
+const knownUnminifiedHostBugs = [
 	"expressions/class/elements/escaped-get-field-asi-before-comment.js",
 	"expressions/class/elements/escaped-get-field-asi-before-computed-field.js",
 	"expressions/class/elements/escaped-get-field-asi-before-field.js",
@@ -292,7 +285,6 @@ const knownHostBugs = [
 	"statements/class/elements/escaped-set-field-asi-before-method.js",
 	"statements/class/elements/escaped-set-field-asi-before-private-field.js"
 ];
-/* cspell:enable */
 
 const knownV8WithBugs = [
 	"expressions/compound-assignment/S11.13.2_A5.10_T1.js",
@@ -338,44 +330,15 @@ const knownV8WithBugs = [
 	"expressions/compound-assignment/S11.13.2_A6.6_T1.js",
 	"expressions/compound-assignment/S11.13.2_A6.7_T1.js",
 	"expressions/compound-assignment/S11.13.2_A6.8_T1.js",
-	"expressions/compound-assignment/S11.13.2_A6.9_T1.js",
-	"expressions/compound-assignment/S11.13.2_A7.10_T4.js",
-	"expressions/compound-assignment/S11.13.2_A7.10_T4.js",
-	"expressions/compound-assignment/S11.13.2_A7.11_T4.js",
-	"expressions/compound-assignment/S11.13.2_A7.11_T4.js",
-	"expressions/compound-assignment/S11.13.2_A7.1_T4.js",
-	"expressions/compound-assignment/S11.13.2_A7.2_T4.js",
-	"expressions/compound-assignment/S11.13.2_A7.3_T4.js",
-	"expressions/compound-assignment/S11.13.2_A7.4_T4.js",
-	"expressions/compound-assignment/S11.13.2_A7.5_T4.js",
-	"expressions/compound-assignment/S11.13.2_A7.6_T4.js",
-	"expressions/compound-assignment/S11.13.2_A7.7_T4.js",
-	"expressions/compound-assignment/S11.13.2_A7.8_T4.js",
-	"expressions/compound-assignment/S11.13.2_A7.9_T4.js",
-
-	/* cspell:disable */
-	"expressions/compound-assignment/compound-assignment-operator-calls-putvalue-lref--v--19.js",
-	"expressions/compound-assignment/compound-assignment-operator-calls-putvalue-lref--v--21.js",
-	"expressions/compound-assignment/compound-assignment-operator-calls-putvalue-lref--v--3.js",
-	"expressions/compound-assignment/compound-assignment-operator-calls-putvalue-lref--v--5.js",
-	"expressions/compound-assignment/compound-assignment-operator-calls-putvalue-lref--v--7.js",
-	"expressions/compound-assignment/compound-assignment-operator-calls-putvalue-lref--v--9.js",
-	"expressions/compound-assignment/compound-assignment-operator-calls-putvalue-lref--v--1.js",
-	"expressions/compound-assignment/compound-assignment-operator-calls-putvalue-lref--v--11.js",
-	"expressions/compound-assignment/compound-assignment-operator-calls-putvalue-lref--v--13.js",
-	"expressions/compound-assignment/compound-assignment-operator-calls-putvalue-lref--v--15.js",
-	"expressions/compound-assignment/compound-assignment-operator-calls-putvalue-lref--v--17.js"
-	/* cspell:enable */
+	"expressions/compound-assignment/S11.13.2_A6.9_T1.js"
 ];
 
 const knownV8PrefixAndPostfixBugs = [
-	// Optimizations bugs with `--` and `++`
-	"expressions/prefix-decrement/S11.4.5_A6_T3.js",
+	// Updates lose the original reference or convert a computed key twice.
 	"expressions/prefix-decrement/S11.4.5_A6_T3.js",
 	"expressions/prefix-decrement/S11.4.5_A5_T3.js",
 	"expressions/prefix-decrement/S11.4.5_A5_T2.js",
 	"expressions/prefix-decrement/S11.4.5_A5_T1.js",
-	"expressions/prefix-increment/S11.4.4_A6_T3.js",
 	"expressions/prefix-increment/S11.4.4_A6_T3.js",
 	"expressions/prefix-increment/S11.4.4_A5_T3.js",
 	"expressions/prefix-increment/S11.4.4_A5_T2.js",
@@ -418,11 +381,10 @@ const knownV8Bugs = [
 	...knownV8WithBugs,
 	...knownHostBugs,
 	...knownV8PrefixAndPostfixBugs,
-	...knownV8ToPropertyKeyOnceBugs,
-	"module-code/namespace/internals/super-access-to-tdz-binding.js"
+	...knownV8ToPropertyKeyOnceBugs
 ];
 
-// cspell:ignore fnames
+// cspell:ignore fnames DONT
 
 // test262 breaks on purpose what minified code is assumed not to, so the
 // minified mode builds with those assumptions off.
@@ -440,10 +402,6 @@ const MINIFY_OPTIONS = {
 	keep_fnames: true,
 	keep_classnames: true
 };
-
-// A minifier renames bindings, so a function naming itself after one reads the
-// new name: test262 files these SetFunctionName cases as `fn-name`.
-const renamedByMinifier = /(?:^|[/-])fn-name(?:[-.]|$)/;
 
 // test262 cases the minified mode fails, by `name (scenario)`, grouped by why.
 // Each still runs and must fail; one passing fails the suite until removed, so
@@ -491,7 +449,8 @@ const compile = async (entry, scenario, options = {}) =>
 			stats: "errors-warnings",
 			performance: false,
 			experiments: {
-				deferImport: true
+				deferImport: true,
+				sourceImport: true
 			},
 			optimization: {
 				emitOnErrors: true,
@@ -546,6 +505,8 @@ const compile = async (entry, scenario, options = {}) =>
 								// Script goal rejects what is legal in a Module.
 								{
 									test: (resource) => resource === entry,
+									// A self-import is a Module, separate from the entry Script.
+									issuer: (issuer) => !issuer,
 									type: "javascript/dynamic"
 								},
 								// Whatever the entry reaches through `import()` is a Module,
@@ -556,7 +517,7 @@ const compile = async (entry, scenario, options = {}) =>
 										type: (value) => value !== "bytes" && value !== "text"
 									},
 									test: /\.js$/,
-									exclude: (resource) => resource === entry,
+									issuer: Boolean,
 									type: "javascript/esm"
 								},
 								// The "strict" directive has to reach the parser, not only the
@@ -673,8 +634,7 @@ const create262Host = (context) => ({
 		return vm.runInContext(code, context, { timeout: RUN_TIMEOUT, ...options });
 	},
 	createRealm() {
-		const newSandbox = vm.runInNewContext("this");
-		const newContext = vm.createContext(newSandbox);
+		const newContext = vm.createContext(vm.constants.DONT_CONTEXTIFY);
 		const newHost = create262Host(newContext);
 
 		newHost.global = newContext;
@@ -814,31 +774,11 @@ const linkErrorsAtBuildTime = new Set([
 ]);
 
 const knownBugs = [
-	// A label named `arguments` is no reference to it, but the parser refuses it
-	// in a class field initializer or static block, as acorn does.
-	"statements/class/elements/arrow-body-arguments-label.js",
-	"statements/class/static-init-arguments-label.js",
-
-	// Tests use `$262.evalScript`/`Object.preventExtensions(this)` to declare
-	// or collide global bindings; webpack wraps each module so `this` is not
-	// the realm's global object and there is no Script Record context.
-	"global-code/decl-func.js",
+	// These global declaration failures reproduce without bundling: V8 uses
+	// the wrong error type and creates bindings before failed checks.
 	"global-code/script-decl-func-err-non-configurable.js",
-	"global-code/script-decl-func-err-non-extensible.js",
-	"global-code/script-decl-func.js",
 	"global-code/script-decl-var-collision.js",
-	"global-code/script-decl-var-err.js",
-	"global-code/script-decl-var.js",
 
-	// `Object.defineProperty(this, "x", { get })` on the global object — the test
-	// relies on the getter's side effect being visible to a bare `x--`. webpack wraps
-	// modules, so `this` is not the global and bare identifiers are wrapper-scoped.
-	"expressions/postfix-decrement/operator-x-postfix-decrement-calls-putvalue-lhs-newvalue--1.js",
-	"expressions/postfix-increment/operator-x-postfix-increment-calls-putvalue-lhs-newvalue--1.js",
-
-	// The file imports itself, so the entry script and the module it loads are
-	// one bundled module, evaluated once where the spec evaluates it twice.
-	"expressions/dynamic-import/eval-self-once-script.js",
 	// The specifier is written inside an `eval`, so this import never reaches
 	// the module graph.
 	"expressions/dynamic-import/usage-from-eval.js",
@@ -847,22 +787,13 @@ const knownBugs = [
 	"expressions/dynamic-import/returns-promise.js",
 	// The spec aggregates evaluation promises with SafePerformPromiseAll, which
 	// never reads `then`; our runtime uses `Promise.all` and `.then` and is seen.
-	"expressions/dynamic-import/import-defer/import-defer-transitive-async-module/promise-prototype-then-not-called.js",
-
-	// Same root cause as the postfix variants above: getter on a global `this`
-	// property must run before the increment writes back, but webpack scopes
-	// bare `x` to its module wrapper rather than the realm global.
-	"expressions/prefix-increment/operator-prefix-increment-x-calls-putvalue-lhs-newvalue--1.js",
-	"expressions/prefix-decrement/operator-prefix-decrement-x-calls-putvalue-lhs-newvalue--1.js"
+	"expressions/dynamic-import/import-defer/import-defer-transitive-async-module/promise-prototype-then-not-called.js"
 ];
 
-// Tree shaking drops unused code whose evaluation the spec makes observable, so
-// these diverge in production alone. Used, both match the spec, as does development.
-const deliberateProductionDivergences = [
-	// The inner graph reads an unused class heritage and an unused export's value
-	// as pure, which `configCases/inner-graph/issue-17565` pins.
-	"statements/class/definition/prototype-getter.js",
-	"module-code/eval-export-dflt-expr-err-get-value.js"
+// V8 rejects `arguments` labels in class initializers; minification removes them.
+const knownUnminifiedBugs = [
+	"statements/class/elements/arrow-body-arguments-label.js",
+	"statements/class/static-init-arguments-label.js"
 ];
 
 // A Script runs as CommonJS, which may return at its top level, so webpack
@@ -918,18 +849,23 @@ describe("test262", () => {
 				}
 
 				if (
-					// Decorators are not supported
-					meta.features.includes("decorators") ||
-					// TODO Not implemented. A negative parse test still runs: the
-					// syntax it rejects is rejected either way.
+					// Decorators and auto-accessors are unsupported. A newline after
+					// `accessor` makes these ordinary fields instead.
+					(meta.features.includes("decorators") &&
+						!name.endsWith(
+							"field-definition-accessor-no-line-terminator.js"
+						)) ||
+					// Source modules and their host are not implemented here. Parse errors
+					// and abrupt specifier coercion can run without loading a module.
 					((meta.features.includes("source-phase-imports") ||
 						meta.features.includes("source-phase-imports-module-source")) &&
-						!(meta.negative && meta.negative.phase === "parse")) ||
+						!(meta.negative && meta.negative.phase === "parse") &&
+						!name.endsWith(
+							"import-source-specifier-tostring-abrupt-rejects.js"
+						)) ||
 					knownBugs.includes(name) ||
-					deliberateDivergences.includes(name) ||
-					(mode === "production" &&
-						deliberateProductionDivergences.includes(name)) ||
-					(minify !== undefined && renamedByMinifier.test(name))
+					(minify === undefined && knownUnminifiedBugs.includes(name)) ||
+					deliberateDivergences.includes(name)
 				) {
 					// eslint-disable-next-line jest/no-disabled-tests
 					it.skip(name, () => {});
@@ -1010,7 +946,14 @@ describe("test262", () => {
 						const isAsync = meta.flags.includes("async");
 
 						const moduleCache = new Map();
-						const sandbox = Object.create(null);
+						// Use the realm's actual global object so global declarations and
+						// Object.preventExtensions follow Script semantics.
+						const context = vm.createContext(
+							vm.constants.DONT_CONTEXTIFY,
+							// Module evaluation needs microtasks while top-level await runs.
+							scenario === "module" ? {} : { microtaskMode: "afterEvaluate" }
+						);
+						const sandbox = context;
 
 						sandbox.$MAX_ITERATIONS = 1;
 
@@ -1029,14 +972,6 @@ describe("test262", () => {
 								else resolve();
 							};
 						}
-
-						const context = vm.createContext(
-							sandbox,
-							// `afterEvaluate` drains microtasks only at evaluate boundaries, which in the
-							// module scenario deadlocks a top-level `await import(...)` — its resolution needs
-							// a microtask checkpoint while `evaluate()` is still running.
-							scenario === "module" ? {} : { microtaskMode: "afterEvaluate" }
-						);
 
 						sandbox.globalThis = sandbox;
 						sandbox.Buffer = Buffer;
@@ -1123,7 +1058,12 @@ describe("test262", () => {
 							}
 						}
 
-						if (errored && knownV8Bugs.includes(name)) {
+						if (
+							errored &&
+							(knownV8Bugs.includes(name) ||
+								(minify === undefined &&
+									knownUnminifiedHostBugs.includes(name)))
+						) {
 							return;
 						}
 
