@@ -18,5 +18,12 @@ module.exports = {
 	performance: {
 		hints: "warning",
 		hotspots: true
-	}
+	},
+	// Cached builds skip the loader, but unrelated plugins can still cross
+	// the reporting threshold on a busy runner.
+	ignoreWarnings: [
+		(warning) =>
+			warning.name === "HotspotsWarning" &&
+			!warning.message.includes("loader ./slow-loader.js")
+	]
 };
