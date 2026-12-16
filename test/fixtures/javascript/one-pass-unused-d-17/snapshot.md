@@ -58,7 +58,7 @@ function g(c){if(c)return(()=>{})(a());return(()=>{})(b())}function k(){return((
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-function g(c){return c?(()=>{})(a()):(()=>{})(b())}function k(){a()}
+function g(c){c?a():b()}function k(){a()}
 ```
 
 ## prints {"mode":"copy"}: code
