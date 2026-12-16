@@ -98,3 +98,17 @@ it("should keep the side effects of a test the whole request folds", () => {
 		expect(calls).toBe(1);
 	});
 });
+
+it("should keep the side effects of a left side that decides the request", () => {
+	let calls = 0;
+	const bump = () => {
+		calls++;
+		return 0;
+	};
+	return import(
+		!useA ? "./c" : ((bump() || true) ? "./a" : "./x") || "./y"
+	).then(module => {
+		expect(module.default).toBe("a");
+		expect(calls).toBe(1);
+	});
+});
