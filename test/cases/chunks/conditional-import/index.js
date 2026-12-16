@@ -112,3 +112,9 @@ it("should keep the side effects of a left side that decides the request", () =>
 		expect(calls).toBe(1);
 	});
 });
+
+it("should load every branch in one chunk in lazy-once mode", () =>
+	import(/* webpackMode: "lazy-once" */ useA ? "./e" : "./f").then(module => {
+		expect(module.default).toBe("e");
+		expect(__webpack_modules__[require.resolveWeak("./f")]).toBeDefined();
+	}));
