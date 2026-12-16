@@ -60,3 +60,29 @@ it("should preserve ASI before a conditional import()", () =>
 	}).then(module => {
 		expect(module.default).toBe("a");
 	}));
+
+it("should not resolve requests in a branch a constant test removes", () =>
+	import(
+		true ? (useA ? "./a" : "./b") : require("./missing") ? "./c" : "./d"
+	).then(module => {
+		expect(module.default).toBe("a");
+	}));
+
+it("should keep the side effects of a test a branch folds", () => {
+	let calls = 0;
+	const bump = () => {
+		calls++;
+		return 0;
+	};
+	return import(useA ? "./c" : (bump() || true) ? "./a" : "./b").then(() =>
+		import(!useA ? "./c" : (bump() || true) ? "./a" : "./b")
+	).then(module => {
+		expect(module.default).toBe("a");
+		expect(calls).toBe(1);
+	});
+});
+
+it("should evaluate a condition a logical expression wraps", () =>
+	import(true && (useA ? "./a" : "./b")).then(module => {
+		expect(module.default).toBe("a");
+	}));
