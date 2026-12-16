@@ -60,3 +60,10 @@ it("should resolve the branches of a created require from its directory", () => 
 	expect(r.resolve(r("./flag") ? "./a" : "./b")).toBe(r.resolve("./a"));
 	expect(r.resolve("./a")).not.toBe(require.resolve("./a"));
 });
+
+it("should walk an import inside a folded context branch once", () => {
+	const name = "b";
+	expect(require(useA ? "./a" : (import("./c") || true) && "./" + name)).toBe(
+		"a"
+	);
+});
