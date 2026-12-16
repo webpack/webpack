@@ -8663,3 +8663,79 @@ describe("global arrow aliases", () => {
 		expect(runProgram(code)).toBe(runProgram(source));
 	});
 });
+
+describe("rebased one-pass gaps", () => {
+	it("should keep both reads of a repeated global array argument", () => {
+		const source = fixture(
+			"javascript",
+			"minify-repeated-global-string-array-arguments"
+		);
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(code).not.toContain("Array(`string`)");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should coerce a returned boolean before its undefined alternate", () => {
+		const source = fixture("javascript", "minify-boolean-return-or-undefined");
+		const options = {
+			compress: {
+				defaults: false,
+				booleans: true,
+				comparisons: true,
+				conditionals: true,
+				dead_code: true,
+				evaluate: true,
+				if_return: true,
+				sequences: true,
+				side_effects: true,
+				unused: true
+			},
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("return!!x||void 0");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("package size after the minifier rebase", () => {
+	it("should coerce a disjunction of printed boolean comparisons to a number", () => {
+		const source = fixture(
+			"javascript",
+			"minify-numeric-boolean-or-comparisons"
+		);
+		const options = { compress: {}, mangle: false, ecma: 2020, module: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("return+(code===43||code===45)");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should retain compound values in a conditional undefined return", () => {
+		const source = fixture(
+			"javascript",
+			"minify-compound-values-undefined-tail-returns"
+		);
+		const options = { compress: {}, mangle: false, ecma: 2020, module: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain(
+			"?aliases[units]||aliases[units.toLowerCase()]:void 0"
+		);
+		expect(code).not.toContain("if(desc)return");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});

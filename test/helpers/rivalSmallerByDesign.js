@@ -1362,11 +1362,6 @@ const BY_DESIGN = [
 		]
 	],
 	[
-		"OXC_SMALLER",
-		"A global setter can ignore the assignment. The following getter can give a different value, changing whether the function returns early.",
-		["oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:5d705510"]
-	],
-	[
 		"SWC_SMALLER",
 		"Reading b[c] converts c to a property key. The conversion can call c.toString even if the property value is unused.",
 		[
