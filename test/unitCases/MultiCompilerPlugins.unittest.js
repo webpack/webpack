@@ -12,7 +12,7 @@ const expectNoDeprecations = require("../helpers/expectNoDeprecations");
 /** @typedef {import("../../").OutputFileSystem} OutputFileSystem */
 /** @typedef {import("memfs").IFs} IFs */
 
-const fixtures = path.join(__dirname, "..", "fixtures");
+const fixtures = path.join(__dirname, "..", "fixtures", "compiler");
 const outputPath = path.join(fixtures, "dist");
 const PLUGIN_NAME = "DevServerLikePlugin";
 

@@ -34,7 +34,7 @@ describe("WatchClose", () => {
 	});
 
 	describe("multiple calls watcher", () => {
-		const fixturePath = path.join(testDirectory, "fixtures");
+		const fixturePath = path.join(testDirectory, "fixtures", "compiler");
 		const outputPath = path.join(testDirectory, "js/WatchClose");
 		const filePath = path.join(fixturePath, "a.js");
 

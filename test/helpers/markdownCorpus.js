@@ -47,7 +47,10 @@ const path = require("path");
 
 const ROOT = path.resolve(__dirname, "../..");
 const FIXTURES = path.join(ROOT, "test/fixtures");
-const CORPUS_FILE = path.join(FIXTURES, "markdown-corpus.json");
+const CORPUS_FILE = path.join(
+	FIXTURES,
+	"markdown/_shared/markdown-corpus.json"
+);
 const TRANSFORM =
 	"Extract examples; replace U+2192 with U+0009 in Markdown and HTML, as upstream's test collector does.";
 

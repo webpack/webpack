@@ -1,5 +1,5 @@
 {
-  "corpus": "../../markdown-corpus.json",
+  "corpus": "./markdown-corpus.json",
   "license": "CC-BY-SA-4.0; see the pinned sources and license paths in the corpus.",
   "fixtures": [
     {

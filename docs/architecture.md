@@ -98,7 +98,7 @@ Every schema is derived from the module declaring its options by `generate-schem
   - `harness/` — what runs the suites: jest lifecycle (`globalSetup.js`, `globalTeardown.js`, `setupTestFramework.js`), the `patch-node-env.js` environment, the crash reporter, the case `runner/`, the `snapshot/` resolver, and `runtimes/` (preload/setup files for Bun and Deno). Reusable assertions and fixtures go in `helpers/`.
   - `RoundTripConfigCases` re-bundles the output of `configCases` that have a `roundTrip.js`.
   - `external/` — what webpack doesn't maintain: every git submodule (today the five spec corpora below and terser's, swc's and oxc's own tests) — upstream's to change, ours only to pin. `external/wpt/` (web-platform-tests), checked out one commit deep by `spec` and `syntax-equivalence`, holds the HTML tree-construction corpus since html5lib-tests dropped it.
-  - `fixtures/acorn-corpus.json` — acorn's test suite, vendored rather than pinned as a submodule ([details](../TESTING_DOCS.md#external-test-corpora)).
+  - `fixtures/javascript/_shared/acorn-corpus.json` — acorn's test suite, vendored rather than pinned as a submodule ([details](../TESTING_DOCS.md#external-test-corpora)).
 
 **Git submodules and other external corpora** — what each is, which CI job fetches it and how to update the pins: [TESTING_DOCS.md](../TESTING_DOCS.md#external-test-corpora).
 
