@@ -301,7 +301,7 @@ function run(){function Point(value){this.value=value}var first=new Point(1);con
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var n=new function(n){this.value=n}(1),t;console.log(n.value,new n.constructor(2).value),console.log(new(new function(n){this.value=n}(3).constructor)(4).value),console.log((new((new function(){this.value=6}).constructor)).value);var o=[];new function(n){this.value=n,o.push(this)}(8),console.log(new o[0].constructor(9).value),new function(n){t=()=>this,this.value=n}(10),console.log(new(t().constructor)(11).value),new function(){this.value=5,console.log(6)};var e=Function.prototype.toString,u;Function.prototype.toString=function(){u=this;return""},new function(n){this.constructor+=n,console.log(n)}(12),Function.prototype.toString=e,new u(13);
+var n=new function(value){this.value=value}(1),t;console.log(n.value,new n.constructor(2).value),console.log(new(new function(value){this.value=value}(3).constructor)(4).value),console.log((new((new function(){this.value=6}).constructor)).value);var o=[];new function(value){this.value=value,o.push(this)}(8),console.log(new o[0].constructor(9).value),new function(value){t=()=>this,this.value=value}(10),console.log(new(t().constructor)(11).value),new function(){this.value=5,console.log(6)};var e=Function.prototype.toString,u;Function.prototype.toString=function(){u=this;return""},new function(value){this.constructor+=value,console.log(value)}(12),Function.prototype.toString=e,new u(13);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
