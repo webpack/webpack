@@ -29,7 +29,7 @@ it.each(["buffers", "file", "without-aggregate"])(
 	(mode) => {
 		execFileSync(
 			process.execPath,
-			[path.resolve(__dirname, "../fixtures/serialization/registry.js"), mode],
+			[path.resolve(__dirname, "./ObjectMiddleware/registry.js"), mode],
 			{ encoding: "utf8" }
 		);
 	}

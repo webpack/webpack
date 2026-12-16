@@ -8,7 +8,7 @@ const {
 	runLoaders
 } = require("../../lib/loaders/LoaderRunner");
 
-const fixtures = path.resolve(__dirname, "../fixtures", "loader-runner");
+const fixtures = path.resolve(__dirname, "./LoaderRunner");
 
 /** @typedef {import("../../lib/loaders/LoaderRunner").RunLoaderResult} RunLoaderResult */
 /** @typedef {import("../../lib/loaders/LoaderRunner").LoaderModule} LoaderModule */

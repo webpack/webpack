@@ -1,6 +1,5 @@
 /node_modules
 /test/js
-/test/fixtures/temp-*
 /test/temp
 /test/ChangesAndRemovals
 /test/ChangesAndRemovalsTemp

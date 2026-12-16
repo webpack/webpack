@@ -6,7 +6,7 @@ const path = require("path");
 const { createFsFromVolume, Volume } = require("memfs");
 const webpack = require("../..");
 
-const context = path.resolve(__dirname, "../fixtures/errors");
+const context = path.resolve(__dirname, "./LoaderRunner");
 
 /**
  * @param {string} loader the loader request, relative to the fixtures

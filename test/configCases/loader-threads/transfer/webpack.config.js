@@ -21,7 +21,7 @@ module.exports = {
 			apply(compiler) {
 				const { NormalModule } = compiler.webpack;
 				const worker = compiler.worker(
-					require.resolve("../../../fixtures/worker-pool/transfer")
+					require.resolve("../../../unitCases/WorkerPool/transfer")
 				);
 				compiler.hooks.beforeCompile.tapPromise(
 					"CheckTransferredInput",

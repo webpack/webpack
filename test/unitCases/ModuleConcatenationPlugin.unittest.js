@@ -3,7 +3,7 @@
 const { execFileSync } = require("child_process");
 const path = require("path");
 
-const BUILD = path.resolve(__dirname, "../fixtures/long-import-cycle/build.js");
+const BUILD = path.resolve(__dirname, "./ModuleConcatenationPlugin/build.js");
 const OUTPUT_PATH = path.resolve(__dirname, "../js/long-import-cycle");
 
 // `--stack-size` is a V8 flag: Bun and Deno would not shrink the stack.

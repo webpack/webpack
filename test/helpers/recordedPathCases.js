@@ -8,7 +8,7 @@ const path = require("path");
 
 /** @type {{ node: string, cases: RecordedCase[] }} */
 const RECORDED = JSON.parse(
-	fs.readFileSync(path.join(__dirname, "../fixtures/path/cases.json"), "utf8")
+	fs.readFileSync(path.join(__dirname, "../unitCases/path/cases.json"), "utf8")
 );
 
 /** @type {Map<string, RecordedCase[]>} */

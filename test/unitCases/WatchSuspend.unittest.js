@@ -20,7 +20,7 @@ describe("WatchSuspend", () => {
 	describe("suspend and resume watcher", () => {
 		const fixturePath = path.join(
 			testDirectory,
-			"fixtures",
+			"js",
 			`temp-watch-${Date.now()}`
 		);
 		const filePath = path.join(fixturePath, "file.js");
@@ -37,7 +37,7 @@ describe("WatchSuspend", () => {
 
 		beforeAll(() => {
 			try {
-				fs.mkdirSync(fixturePath);
+				fs.mkdirSync(fixturePath, { recursive: true });
 			} catch (_err) {
 				// skip
 			}

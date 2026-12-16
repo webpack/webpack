@@ -256,7 +256,7 @@ describe("browserslist target", () => {
 
 	describe("the default target", () => {
 		const withoutConfig = path.resolve(__dirname, "../fixtures");
-		const withConfig = path.resolve(__dirname, "../fixtures/browserslist");
+		const withConfig = path.resolve(__dirname, "./target-browserslist");
 
 		// What a browserslist query reads, asked for by request rather than by
 		// path, so `require.cache` is read with the key Node itself wrote

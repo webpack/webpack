@@ -24,7 +24,7 @@ describe("Watching async iterator", () => {
 	const fixturePath = path.join(
 		__dirname,
 		"..",
-		"fixtures",
+		"js",
 		`temp-watch-async-iterator-${Date.now()}`
 	);
 	const entry = path.join(fixturePath, "index.js");

@@ -8,7 +8,7 @@ const { createRemoteServer } = require("../../lib/loaders/remoteObjects");
 const WorkerJobCloneError = require("../../lib/errors/WorkerJobCloneError");
 const { decodeError, encodeError } = require("../../lib/worker/protocol");
 
-const FIXTURE = path.resolve(__dirname, "../fixtures/loader-worker");
+const FIXTURE = path.resolve(__dirname, "./LoaderThreadsPluginWorker");
 const RESOURCE = path.join(FIXTURE, "value.js");
 const MAP_RESOURCE = path.join(FIXTURE, "with-map.js");
 

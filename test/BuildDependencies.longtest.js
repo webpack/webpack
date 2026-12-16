@@ -48,7 +48,7 @@ const exec = (n, options = {}) =>
 						process.execPath
 					]
 				: []),
-			path.resolve(__dirname, "fixtures/buildDependencies/run.js"),
+			path.resolve(__dirname, "helpers/buildDependencies/run.js"),
 			n,
 			JSON.stringify(options)
 		]);

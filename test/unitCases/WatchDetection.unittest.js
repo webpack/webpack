@@ -38,15 +38,14 @@ describe("WatchDetection", () => {
 		}`, () => {
 			const fixturePath = path.join(
 				testDirectory,
-				"fixtures",
+				"js",
 				`temp-${changeTimeout}`
 			);
 			const filePath = path.join(fixturePath, "file.js");
 			const file2Path = path.join(fixturePath, "file2.js");
 			const loaderPath = path.join(
 				testDirectory,
-				"fixtures",
-				"watch",
+				"helpers/watch",
 				"delay-loader.js"
 			);
 			// Scoped here rather than to the test: a timed-out or errored test never
@@ -57,7 +56,7 @@ describe("WatchDetection", () => {
 
 			beforeAll(() => {
 				try {
-					fs.mkdirSync(fixturePath);
+					fs.mkdirSync(fixturePath, { recursive: true });
 				} catch (_err) {
 					// empty
 				}

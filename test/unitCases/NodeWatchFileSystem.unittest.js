@@ -3,7 +3,7 @@
 const path = require("path");
 const NodeWatchFileSystem = require("../../lib/node/NodeWatchFileSystem");
 
-const fixtures = path.join(__dirname, "../fixtures/compiler");
+const fixtures = path.join(__dirname, "../helpers/compiler");
 const file = path.join(fixtures, "a.js");
 
 /** @type {{ close: () => void }[]} */

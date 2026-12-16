@@ -20,5 +20,11 @@
     "test/*.longtest.js",
     "declarations.test.d.ts"
   ],
-  "exclude": ["test/js/**/*"]
+  "exclude": [
+    "test/js/**/*",
+    "test/helpers/buildDependencies/**/*",
+    "test/helpers/compiler/**/*",
+    "test/helpers/watch/**/*",
+    "test/helpers/webpack-cli/**/*"
+  ]
 }
