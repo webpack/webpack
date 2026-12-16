@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Load each branch of `import(a ? "./x" : "./y")` instead of an empty context.
+Fix conditional dynamic imports, their options, promises and lazy chunk names.
