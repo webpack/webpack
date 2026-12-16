@@ -1,7 +1,6 @@
 "use strict";
 
 /** @import { FileCacheOptions, Configuration, Compilation, Compiler, Stats, StatsCompilation, StatsError, StatsModule } from "../../" */
-/** @import { Args } from "../../lib/logging/Logger.js" */
 /** @import { LoggerConsole } from "../../lib/logging/createConsoleLogger.js" */
 /** @import { ModuleExports, ModuleScope, Target, TestConfig as RunnerTestConfig } from "../harness/runner/index.js" */
 /** @import { Subject } from "../helpers/ecmaConformance.js" */
@@ -95,13 +94,11 @@ const createLogger = (appendTarget, appendErrors) => ({
 	// Collect warn/error separately: every infrastructure warning/error must be
 	// declared in the case's infrastructure-log.js or the test fails, so a cache
 	// store/restore failure can't slip through unnoticed.
-	warn: (/** @type {string} */ l, /** @type {Args} */ ...args) => {
+	warn: (/** @type {string} */ l) => {
 		appendErrors.push(l);
-		console.warn(l, ...args);
 	},
-	error: (/** @type {string} */ l, /** @type {Args} */ ...args) => {
+	error: (/** @type {string} */ l) => {
 		appendErrors.push(l);
-		console.error(l, ...args);
 	},
 	logTime: () => {},
 	group: () => {},

@@ -6,4 +6,4 @@ export function loadB() {
 	return import("./b");
 }
 
-import.meta.webpackHot.accept();
+import.meta.webpackHot.accept("./b");
