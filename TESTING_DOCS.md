@@ -235,11 +235,6 @@ JavaScript (`parser.Parser.tokenizer`; kinds are token type labels, such as `nam
 - **Purpose**: A hand-driven counterpart to `hotCases/` — those assert what an update does, this one lets you watch it happen in a browser. One panel per module type and ECMAScript form: an html entry, CommonJS, CSS, CSS modules, JSON via an import attribute, all three asset types, async and source-phase WebAssembly, `import defer` and an async chunk, plus a panel driving the HMR API itself (`data`/`dispose`, `addStatusHandler`, `check`, `invalidate`). Nothing here runs in CI.
 - **Usage**: `yarn playground` serves it on `http://localhost:8080` with hot reloading on; edit any file and watch the page. See `test/hotPlayground/README.md` for what each file demonstrates.
 
-### `memoryLimitCases/`
-
-- **Purpose**: Contains test cases related to memory limits.
-- **Usage**: Ensures Webpack doesn’t exceed memory constraints.
-
 ### `sizeCoreReports/`
 
 - **Purpose**: Whole applications for `yarn test:size` ([below](#codesizetestcasessizejs)), whose report gives each one's total download in a **Sample apps** table.
@@ -304,6 +299,11 @@ JavaScript (`parser.Parser.tokenizer`; kinds are token type labels, such as `nam
 - **It never fails.** There is nothing to assert here and no size budget to breach: a growing bundle is information, not a defect. Cases whose expected result _is_ a build error emit nothing and are reported as such, with the reason, rather than counted as failures.
 - **Options**: `--output <file>` (report path), `--baseline <file>` (report to compare against), `--summary <file>` (append the markdown comparison, e.g. `$GITHUB_STEP_SUMMARY`), `--filter` / `--negative-filter` (regexps matched against `<category>/<case>`, also read from `FILTER` / `NEGATIVE_FILTER`).
 - **Note**: the cases are built with the defaults a user gets — minification on, no `output.pathinfo` — not with the `ConfigTestCases` ones. Needs Node.js >= 22.15 for zstd.
+
+### `MemoryLimitTestCases.test.js`
+
+- **Purpose**: Checks heap growth while bundling seven generated JSON modules.
+- **Usage**: Creates one small and six large files with nested objects and coordinate arrays in a temporary project. Fixture generation and garbage collection precede the heap baseline; a development build must stay within 250 MiB of heap growth. The compiler closes and the temporary project is removed after the test. Run with `yarn test:base --runInBand --testPathPatterns=MemoryLimitTestCases.test.js`.
 
 ### `unitCases/BannerPlugin.unittest.js`
 

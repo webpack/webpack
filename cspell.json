@@ -736,7 +736,6 @@
     "test/configCases/**",
     "test/statsCases/**",
     "test/fixtures/**",
-    "test/memoryLimitCases/**",
     "CHANGELOG.md",
     "WORKING_GROUP.md"
   ]

@@ -1,0 +1,14 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`StatsTestCases group-assets-by-path-query should print correct stats for group-assets-by-path-query 1`] = `
+"queries:
+  assets by path *.js X KiB
+    asset main.js X KiB [cached] (name: main)
+    asset 1.js X bytes [cached]
+  assets by path img/*.svg X bytes
+    asset img/a.svg?v=1 X bytes [cached]
+    asset img/b.svg?x/y/z X bytes [cached]
+
+long-queries:
+  5 assets"
+`;

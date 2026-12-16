@@ -26,6 +26,24 @@ export const apply = (compiler: Compiler) => {
 					// @ts-expect-error a key typed neither way has no usable values
 					object.size = data.size;
 				});
+			factory.hooks.groupResults
+				.for("compilation.chunks")
+				.tap("MyPlugin", (groupConfigs) => {
+					groupConfigs.push({
+						getKeys: () => ["all"],
+						createGroup: (key, children) => ({
+							type: "chunks",
+							children,
+							// @ts-expect-error a function is not a stats JSON value
+							format: () => key
+						})
+					});
+					groupConfigs.push({
+						getKeys: () => ["all"],
+						// @ts-expect-error a group of chunks lists chunks
+						createGroup: () => ({ type: "chunks", children: [1, 2] })
+					});
+				});
 		});
 		compilation.hooks.statsPrinter.tap("MyPlugin", (printer) => {
 			printer.hooks.print
