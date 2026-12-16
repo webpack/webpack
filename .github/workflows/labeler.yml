@@ -1,14 +1,15 @@
 name: Label PRs by area
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  # Label as soon as PR CI is requested, without running PR code with write access.
+  # zizmor: ignore[dangerous-triggers] -- no checkout or PR artifacts
+  workflow_run:
+    workflows: [Github Actions]
+    types: [requested]
 
 concurrency:
-  # Keyed on the pull request rather than on `github.ref`, which under
-  # `pull_request_target` is the base branch — every open pull request would
-  # share one group and cancel the others' labelling.
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  # Separate PR branches, including identically named branches in different forks.
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: true
 
 permissions:
@@ -16,13 +17,41 @@ permissions:
 
 jobs:
   label:
+    if: github.event.workflow_run.event == 'pull_request'
     permissions:
       contents: read
       pull-requests: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
+      - name: Find the pull requests
+        id: pulls
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
+          script: |
+            const run = context.payload.workflow_run;
+            // Fork runs can have an empty pull_requests array.
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              ...context.repo,
+              state: "open",
+              head: `${run.head_repository.owner.login}:${run.head_branch}`,
+              per_page: 100
+            });
+            const numbers = pulls.filter((pull) =>
+              pull.head.sha === run.head_sha &&
+              pull.head.ref === run.head_branch &&
+              pull.head.repo?.id === run.head_repository.id &&
+              pull.base.repo.id === context.payload.repository.id
+            ).map((pull) => pull.number);
+            if (!numbers.length) {
+              core.info(`No open pull request is at ${run.head_sha}, skipping.`);
+              return;
+            }
+            core.setOutput("numbers", numbers.join("\n"));
+
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
+        if: steps.pulls.outputs.numbers
+        with:
+          pr-number: ${{ steps.pulls.outputs.numbers }}
           # never remove labels a human applied
           sync-labels: false
