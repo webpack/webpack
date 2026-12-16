@@ -21,3 +21,14 @@
 	};
 	console.log(new kept.Make().made);
 })();
+
+globalThis.checkPrototype = function () {
+	const api = { Point: function () { this.point = true; } };
+	let first;
+	for (let index = 0; index < 2; index++) {
+		const prototype = Object.getPrototypeOf(new api.Point());
+		if (index) console.log(first === prototype);
+		first = prototype;
+	}
+};
+globalThis.checkPrototype();

@@ -1145,13 +1145,6 @@ const EXPECTED = [
 		why: "asm.js reads a number's spelling, so the printer keeps it as written"
 	},
 	{
-		relation: "respelling hex",
-		contains: "      -> 0x",
-		what: "bytes, 0 B",
-		presets: ["default"],
-		why: "Equal-length source spelling preference: the printer retains an original hexadecimal literal when it ties the shortest decimal spelling, so respelling the input changes bytes without changing its number or output length"
-	},
-	{
 		relation: "idempotence",
 		contains: "return 3*(",
 		source: "Swagger UI 5 (bundle)",

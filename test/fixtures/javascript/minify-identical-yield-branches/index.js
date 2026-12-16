@@ -3,4 +3,4 @@ function* steps() {
 	return "done";
 }
 const iterator = steps();
-console.log(iterator.next(), iterator.next(true), iterator.next(42));
+console.log(JSON.stringify([iterator.next(), iterator.next(true), iterator.next(42)]));
