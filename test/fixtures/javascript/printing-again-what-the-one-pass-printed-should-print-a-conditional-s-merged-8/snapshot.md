@@ -35,7 +35,7 @@ Program[0,50] sourceType="module"
 function w(a) {
   x =
     y *
-    function(b) {
+    function (b) {
       return b;
     }(a || g());
 }

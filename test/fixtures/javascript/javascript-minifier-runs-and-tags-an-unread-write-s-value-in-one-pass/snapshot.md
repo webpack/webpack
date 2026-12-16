@@ -380,7 +380,7 @@ function a() {
   (t = {}).x;
   (t = { a: 1 }).a;
   (t = class {}).name;
-  (t = function() {}).x;
+  (t = function () {}).x;
   (t = [])[0];
   typeof (t = {}).x;
   return log.length;
@@ -388,7 +388,7 @@ function a() {
 function b() {
   var t;
   (
-    t = function() {
+    t = function () {
       note("b");
     }
   )();
@@ -406,7 +406,7 @@ function c() {
 function d() {
   var t;
   (
-    t = function() {
+    t = function () {
       note("d");
     }
   )(),
@@ -416,7 +416,7 @@ function d() {
 function e(x) {
   var t;
   if (x) (
-    t = function() {
+    t = function () {
       note("e");
     }
   )();
@@ -425,7 +425,7 @@ function e(x) {
 function g() {
   var t;
   (
-    t = function() {
+    t = function () {
       note(this === undefined ? "unbound" : "bound");
     }
   )();
@@ -443,9 +443,9 @@ function m() {
   var t, r;
   (
     t = {
-      a: function() {
+      a: function () {
         r = this === undefined ? "unbound" : "bound";
-      }
+      },
     }
   ).a`x`;
   return r;
@@ -455,7 +455,7 @@ function n(x) {
 }
 function p(x) {
   note("p");
-  return function() {}(x, x);
+  return function () {}(x, x);
 }
 function q() {
   var t;
@@ -466,34 +466,32 @@ function q() {
   b,
   c,
   d,
-  function() {
+  function () {
     return e(1);
   },
   g,
-  function() {
+  function () {
     return h()();
   },
-  function() {
+  function () {
     return k()();
   },
   m,
-  function() {
+  function () {
     return n(1);
   },
-  function() {
+  function () {
     return p(1);
   },
   q
-].forEach(
-  function(run, i) {
-    log.length = 0;
-    try {
-      console.log(i, String(run()));
-    } catch (err) {
-      console.log(i, err.constructor.name);
-    }
+].forEach(function (run, i) {
+  log.length = 0;
+  try {
+    console.log(i, String(run()));
+  } catch (err) {
+    console.log(i, err.constructor.name);
   }
-);
+});
 ```
 
 ## prints {"mode":"minify"}: code

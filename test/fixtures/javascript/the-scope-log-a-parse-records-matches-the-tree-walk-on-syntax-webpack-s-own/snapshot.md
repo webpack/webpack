@@ -54,11 +54,10 @@ Program[0,162] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var f =
-  async function() {
-    return a;
-  };
-var g = async x => x + b;
+var f = async function () {
+  return a;
+};
+var g = async (x) => x + b;
 class C {
   x=c;
   static {

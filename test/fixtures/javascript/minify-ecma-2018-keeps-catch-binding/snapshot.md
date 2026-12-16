@@ -54,16 +54,12 @@ function attempt(run) {
   }
 }
 console.log(
-  attempt(
-    function() {
-      throw new Error("x");
-    }
-  ),
-  attempt(
-    function() {
-      return "ok";
-    }
-  )
+  attempt(function () {
+    throw new Error("x");
+  }),
+  attempt(function () {
+    return "ok";
+  })
 );
 ```
 

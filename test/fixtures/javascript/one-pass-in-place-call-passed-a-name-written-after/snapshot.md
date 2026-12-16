@@ -151,7 +151,7 @@ Program[0,704] sourceType="module"
 ```
 function toBytes(bytes) {
   if (
-    !function(value) {
+    !function (value) {
       return ArrayBuffer.isView(value);
     }(bytes)
   ) bytes = [bytes];
@@ -159,18 +159,18 @@ function toBytes(bytes) {
 }
 function before(bytes) {
   bytes = 2;
-  return function(value) {
+  return function (value) {
     return value + 1;
   }(bytes);
 }
 function writes(bytes) {
-  return function(value) {
+  return function (value) {
     return bytes = 3, value;
   }(bytes);
 }
 function closure(bytes) {
   var later =
-    function(value) {
+    function (value) {
       return () => value;
     }(bytes);
   bytes = 4;
@@ -182,7 +182,7 @@ function aliased(bytes) {
     args[0] = 2;
   }
   var result =
-    function(value) {
+    function (value) {
       change();
       return value;
     }(bytes);

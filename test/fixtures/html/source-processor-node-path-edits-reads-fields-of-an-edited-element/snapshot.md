@@ -28,5 +28,5 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div><p a=1>a</p><i>b</i></div>
+<div><p a="1">a</p><i>b</i></div>
 ```

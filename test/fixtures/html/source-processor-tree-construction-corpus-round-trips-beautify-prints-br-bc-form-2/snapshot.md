@@ -29,7 +29,7 @@ warning[0,4]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<br>BC<form>D<div>E</div></form>FG
+<br />BC<form>D<div>E</div></form>FG
 ```
 
 ## parses {"options":{"fragmentContext":"template","scripting":true}}: tree

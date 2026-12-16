@@ -23,7 +23,7 @@ warning[21,32]:unexpected-end-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><head></head>
+<!doctype html><head></head>
 ```
 
 ## prints {"mode":"minify"}: code

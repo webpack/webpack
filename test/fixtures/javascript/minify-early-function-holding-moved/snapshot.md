@@ -92,7 +92,7 @@ Program[0,476] sourceType="module"
 ```
 var log = [];
 (
-  function(exports) {
+  function (exports) {
     exports.toBytes = toBytes;
     var Bytes = Array;
     function lengthOf(text, valid, padding) {

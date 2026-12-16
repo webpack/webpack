@@ -119,24 +119,28 @@ switch (foo) {
   case "baz":
   doOtherThing();
 }
+
 switch (foo) {
   case "bar":
   doSomething();
   case "baz":
   doOtherThing();
 }
+
 switch (foo) {
   case "bar":
   doSomething();
   case "baz":
   doOtherThing();
 }
+
 switch (foo) {
   case "bar":
   doSomething();
   case "baz":
   doOtherThing();
 }
+
 switch (x) {
   case y:
   call();
@@ -145,12 +149,14 @@ switch (x) {
   call();
   break;
 }
+
 switch (a) {
   case b:
   if (1) {}
   ;
   c;
 }
+
 switch (a) {
   case x:
   case y:
@@ -158,6 +164,7 @@ switch (a) {
   case z:
   call();
 }
+
 switch (a) {
   case x:
   case y:

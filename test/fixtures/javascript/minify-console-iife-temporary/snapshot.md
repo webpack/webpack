@@ -61,7 +61,7 @@ Program[0,252] sourceType="module"
 ```
 function report(error) {
   const detail =
-    function() {
+    function () {
       try {
         return String(error);
       } catch (other) {
@@ -70,13 +70,11 @@ function report(error) {
     }();
   console.log("failure", detail);
 }
-report(
-  {
-    toString() {
-      throw new Error("conversion");
-    }
-  }
-);
+report({
+  toString() {
+    throw new Error("conversion");
+  },
+});
 report("text");
 ```
 

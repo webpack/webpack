@@ -156,7 +156,10 @@ function a() {
     this.watchFns() +
     "return fn;";
   const identity = Matrix.create(1, 0, 0, 0, 1, 0, 0, 0, 0);
-  const commentsWithPrettierIgnore = { ewww: "gross-formatting" };
+  const commentsWithPrettierIgnore = {
+    ewww: "gross-formatting",
+  };
+
   function giveMeSome() {
     a(a);
   }
@@ -185,7 +188,11 @@ function a() {
       "Travis and it should work :)"
   );
 }
-const response = { _text: "Turn on the lights", intent: "lights" };
+
+const response = {
+  _text: "Turn on the lights",
+  intent: "lights",
+};
 ```
 
 ## prints {"mode":"minify"}: code

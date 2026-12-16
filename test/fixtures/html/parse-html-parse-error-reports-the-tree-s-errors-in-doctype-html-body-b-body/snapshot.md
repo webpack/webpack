@@ -24,7 +24,7 @@ warning[22,25]:unexpected-start-tag-after-body warning[25,32]:expected-one-end-t
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><b></b></body>
+<!doctype html><b></b></body>
 ```
 
 ## prints {"mode":"minify"}: code

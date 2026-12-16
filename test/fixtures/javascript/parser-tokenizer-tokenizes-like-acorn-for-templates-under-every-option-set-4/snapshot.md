@@ -18,7 +18,9 @@ Program[0,12] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-`abc`;
+`a\
+b\
+c`;
 x;
 ```
 

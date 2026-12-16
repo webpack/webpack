@@ -53,6 +53,7 @@ const Icon = styled.div`
     fill: rebeccapurple;
   }
 `;
+
 const Icon2 = styled.div`
   height: 48px;
 
@@ -60,6 +61,7 @@ const Icon2 = styled.div`
     fill: rebeccapurple;
   }
 `;
+
 const Icon3 = styled.div`
   height: 48px;
 

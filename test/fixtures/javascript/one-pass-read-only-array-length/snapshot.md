@@ -300,7 +300,7 @@ Object.defineProperty(
     get() {
       this.push(3);
       return 1;
-    }
+    },
   }
 );
 console.log(

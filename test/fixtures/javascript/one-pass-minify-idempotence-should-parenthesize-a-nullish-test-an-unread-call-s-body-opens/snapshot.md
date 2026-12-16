@@ -35,7 +35,7 @@ Program[0,54] sourceType="module"
 ```
 function g(a) {
   (
-    function() {
+    function () {
       if (a ?? c) return;
       b();
     }

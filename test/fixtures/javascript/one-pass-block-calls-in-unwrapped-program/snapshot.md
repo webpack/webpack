@@ -111,36 +111,35 @@ Program[0,382] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function f() {
       console.log(this.p);
     }
     (
-      function() {
+      function () {
         var o = { p: "PASS", f: f };
         o.f();
       }
     )();
     (
-      function() {
-        var a =
-          [
-            "PASS",
-            function() {
-              console.log(this[0]);
-            }
-          ];
+      function () {
+        var a = [
+          "PASS",
+          function () {
+            console.log(this[0]);
+          }
+        ];
         a[1]();
       }
     )();
     (
-      function() {
+      function () {
         let q = 1;
         console.log(q);
       }
     )();
     (
-      function() {
+      function () {
         var kept = 2;
         console.log(kept, typeof kept);
       }

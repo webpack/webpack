@@ -25,7 +25,8 @@ Document[0,79]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><head>
+<!doctype html>
+<head>
   <style>a {}</style>
   <script>1  + 2</script>
 </head>

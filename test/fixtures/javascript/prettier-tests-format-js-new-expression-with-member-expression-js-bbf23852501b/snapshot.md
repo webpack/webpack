@@ -110,11 +110,12 @@ function functionName() {
       new this.Promise((resolve, reject) => {});
   }
 }
+
 foo =
   new long_long_member.long_long_member.long_long_member.long_long_member
-    .long_long_member;
+    .long_long_member();
 new long_long_member.long_long_member.long_long_member.long_long_member
-  .long_long_member;
+  .long_long_member();
 new long_long_member.long_long_member.long_long_member.long_long_member
   .long_long_member(x);
 foo =

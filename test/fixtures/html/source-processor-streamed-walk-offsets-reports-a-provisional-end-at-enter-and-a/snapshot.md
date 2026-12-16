@@ -54,7 +54,18 @@ warning[0,14]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div id=outer><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p></div>
+<div id="outer"
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p></div
+>
 ```
 
 ## prints {"mode":"minify"}: code

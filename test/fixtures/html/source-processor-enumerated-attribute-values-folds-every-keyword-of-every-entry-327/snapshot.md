@@ -24,7 +24,7 @@ warning[0,25]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<track kind="ZzCustomZz">
+<track kind="ZzCustomZz" />
 ```
 
 ## prints {"mode":"minify"}: code

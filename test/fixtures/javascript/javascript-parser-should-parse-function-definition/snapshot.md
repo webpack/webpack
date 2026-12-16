@@ -47,7 +47,9 @@ Program[0,244] sourceType="module"
 
 ```
 function abc() {}
+
 function cde() {}
+
 function fgh() {}
 abc("test");
 cde.abc("test");

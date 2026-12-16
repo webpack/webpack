@@ -30,7 +30,9 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<script>a()</script><script>b()</script><script>var s = 'open</script><script>c()</script>
+<script
+  >a()</script
+><script>b()</script><script>var s = 'open</script><script>c()</script>
 ```
 
 ## prints {"mode":"minify","mergeScripts":true}: code

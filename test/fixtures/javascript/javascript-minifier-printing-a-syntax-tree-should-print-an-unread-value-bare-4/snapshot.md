@@ -76,21 +76,21 @@ Program[0,210] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     if (!w) return;
     function f() {}
   }
 )();
 a();
 (
-  function() {
+  function () {
     return;
     var v;
   }
 )();
 b();
 if (c) (
-  function(r) {
+  function (r) {
     return;
   }
 )(this);
@@ -101,12 +101,12 @@ if (c) (
   }
 )();
 (
-  function() {
+  function () {
     if (1) return 2; else return 3;
   }
 )();
 d(
-  function() {
+  function () {
     return;
     var v;
   }()

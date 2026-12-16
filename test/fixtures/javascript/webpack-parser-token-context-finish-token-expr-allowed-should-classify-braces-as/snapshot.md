@@ -45,10 +45,9 @@ x = { a: { b: 1 } };
 {
   {}
 }
-y =
-  function() {
-    return 1;
-  };
+y = function () {
+  return 1;
+};
 ```
 
 ## prints {"mode":"minify"}: code

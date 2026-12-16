@@ -27,7 +27,7 @@ Program[0,68] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     for (var [a, b, c] in array) ;
   }
 )();

@@ -27,7 +27,7 @@ Program[0,69] sourceType="module"
 
 ```
 while (
-  function() {
+  function () {
     tick();
     return ready();
   }()

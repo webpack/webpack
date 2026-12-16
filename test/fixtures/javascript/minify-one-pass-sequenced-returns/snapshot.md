@@ -286,12 +286,11 @@ function blocks(a) {
   g(10);
   return g(11);
 }
-var arrow =
-  a => {
-    if (a) return g(12);
-    g(13);
-    return g(14);
-  };
+var arrow = (a) => {
+  if (a) return g(12);
+  g(13);
+  return g(14);
+};
 function nothing(a) {
   if (a) return g(15);
   0;

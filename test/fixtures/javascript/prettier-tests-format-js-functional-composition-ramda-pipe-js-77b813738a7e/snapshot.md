@@ -83,6 +83,7 @@ Program[0,550] sourceType="module"
 
 ```
 var f = R.pipe(Math.pow, R.negate, R.inc);
+
 f(3, 4);
 var getStateCode =
   R.pipeK(
@@ -92,6 +93,7 @@ var getStateCode =
     get("state"),
     R.compose(Maybe.of, R.toUpper)
   );
+
 getStateCode('{"user":{"address":{"state":"ny"}}}');
 getStateCode("[Invalid JSON]");
 var followersForUser = R.pipeP(db.getUserById, db.getFollowers);

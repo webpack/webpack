@@ -23,7 +23,7 @@ warning[0,7]:expected-doctype-but-got-chars
 ## prints {"mode":"beautify"}: code
 
 ```
-Æ
+&AElig;
 ```
 
 ## prints {"mode":"copy"}: code

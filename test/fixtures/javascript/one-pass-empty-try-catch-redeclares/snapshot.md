@@ -156,7 +156,7 @@ Program[0,764] sourceType="module"
 
 ```
 var a = 1;
-!function() {
+!function () {
   try {
     if (false) throw x;
   } catch (a) {
@@ -195,7 +195,7 @@ function captured() {
   try {} catch (a) {
     var a = 2;
   }
-  return function() {
+  return function () {
     return a;
   };
 }

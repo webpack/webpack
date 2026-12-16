@@ -42,6 +42,7 @@ Program[0,55] sourceType="module"
 
 ```
 a = [[1, 2], [1, 2]];
+
 a = [{ a: a, b: b }, { a: a, b: b }];
 ```
 

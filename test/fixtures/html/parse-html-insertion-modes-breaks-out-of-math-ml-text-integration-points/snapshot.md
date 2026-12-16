@@ -29,7 +29,7 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[7,16]:non-void-html-elem
 ## prints {"mode":"beautify"}: code
 
 ```
-<b></b><mglyph/><i></i><malignmark/><u></u><ms/>X</ms></malignmark></mglyph>
+<b></b><mglyph /><i></i><malignmark /><u></u><ms />X</ms></malignmark></mglyph>
 ```
 
 ## prints {"mode":"minify"}: code

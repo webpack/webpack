@@ -19,7 +19,8 @@ Program[0,18] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import(`a\nb${x}`);
+import(`a
+b${x}`);
 ```
 
 ## prints {"mode":"copy"}: code

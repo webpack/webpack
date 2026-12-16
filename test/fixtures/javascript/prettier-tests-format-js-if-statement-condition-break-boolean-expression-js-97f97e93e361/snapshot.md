@@ -196,24 +196,28 @@ if (
       node.type === "TSExternalModuleReference"
   )
 ) ;
+
 while (
   Boolean(
     node.type === "ImportExpression" && node.type === "TSImportType" &&
       node.type === "TSExternalModuleReference"
   )
 ) ;
+
 do {} while (
   Boolean(
     node.type === "ImportExpression" ?? node.type === "TSImportType" ??
       node.type === "TSExternalModuleReference"
   )
 );
+
 if (
   !!!Boolean(
     node.type === "ImportExpression" || node.type === "TSImportType" ||
       node.type === "TSExternalModuleReference"
   )
 ) ;
+
 if (
   !Boolean(
     !!Boolean(
@@ -222,18 +226,21 @@ if (
     )
   )
 ) ;
+
 if (
   Boolean(
     node.type === "ImportExpression" || node.type === "TSImportType" ||
       node.type === "TSExternalModuleReference"
   )
 ) ;
+
 if (
   Boolean(
     node.type === "ImportExpression" || node.type === "TSImportType" ||
       node.type === "TSExternalModuleReference"
   )
 ) ;
+
 if (
   Boolean?.(
     node.type === "ImportExpression" || node.type === "TSImportType" ||

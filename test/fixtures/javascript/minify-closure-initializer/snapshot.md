@@ -91,9 +91,9 @@ Program[0,399] sourceType="module"
 
 ```
 function makeCounter() {
-  return function() {
+  return function () {
     const state = [0];
-    return function() {
+    return function () {
       return ++state[0];
     };
   }();
@@ -101,10 +101,11 @@ function makeCounter() {
 const first = makeCounter();
 const second = makeCounter();
 console.log(first(), first(), second(), first.name);
+
 const assign =
-  function() {
+  function () {
     const state = [];
-    return function() {
+    return function () {
       state = [];
     };
   }();

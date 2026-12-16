@@ -22,7 +22,7 @@ Document[0,61]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><meta charset="iso-2022-jp"><!-- c --><b>x</b>
+<!doctype html><meta charset="iso-2022-jp" /><!-- c --><b>x</b>
 ```
 
 ## prints {"mode":"minify"}: code

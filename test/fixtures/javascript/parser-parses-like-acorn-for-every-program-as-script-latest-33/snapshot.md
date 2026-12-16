@@ -39,9 +39,9 @@ Program[0,81] sourceType="module"
 
 ```
 (a, b) => a + b;
-a => a;
-async a => await a;
-async a => a;
+(a) => a;
+async (a) => await a;
+async (a) => a;
 () => {};
 ```
 

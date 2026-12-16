@@ -28,7 +28,7 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[12,13]:unexpected-charac
 ## prints {"mode":"beautify"}: code
 
 ```
-y<table><col><colgroup><col></colgroup></table>
+y<table><col /><colgroup><col /></colgroup></table>
 ```
 
 ## prints {"mode":"minify"}: code

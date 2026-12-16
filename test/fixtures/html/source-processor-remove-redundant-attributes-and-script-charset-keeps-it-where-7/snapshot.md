@@ -24,7 +24,10 @@ Document[0,115]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><div title="<meta charset=utf-8>"></div><title>t</title><script charset="utf-8" src="a.js"></script>
+<!doctype html><div title="<meta charset=utf-8>"></div><title>t</title><script
+  charset="utf-8"
+  src="a.js"
+></script>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -106,7 +106,7 @@ Program[0,217] sourceType="module"
 ```
 export function f(r) {
   var h;
-  h = x => x + 1;
+  h = (x) => x + 1;
   r.add([h]);
 }
 export function g(r) {

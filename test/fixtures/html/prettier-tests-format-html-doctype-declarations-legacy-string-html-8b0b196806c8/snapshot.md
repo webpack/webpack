@@ -18,6 +18,7 @@ Document[0,45]
 
 ```
 <!DOCTYPE html SYSTEM "about:legacy-compat">
+
 ```
 
 ## prints {"mode":"minify"}: code

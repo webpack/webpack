@@ -33,7 +33,7 @@ Program[0,60] sourceType="module"
 ```
 function f() {
   var r =
-    function() {
+    function () {
       var v;
       return v;
     }();

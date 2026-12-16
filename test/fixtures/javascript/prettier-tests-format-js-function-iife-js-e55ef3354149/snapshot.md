@@ -80,15 +80,15 @@ Program[0,690] sourceType="module"
 
 ```
 [
-  function() {}(),
-  function() {}?.(),
-  function() {}(),
-  function() {}(),
-  function() {}(),
-  function() {}(),
-  function() {}(),
-  (function() {})``,
-  (function() {})``,
+  function () {}(),
+  function () {}?.(),
+  function () {}(),
+  function () {}(),
+  function () {}(),
+  function () {}(),
+  function () {}(),
+  (function () {})``,
+  (function () {})``,
   (() => {})(),
   (() => {})?.(),
   (() => {})(),
@@ -97,7 +97,7 @@ Program[0,690] sourceType="module"
   (() => {})``,
   (() => {})(),
   (() => {})(),
-  function() {}()
+  function () {}()
 ];
 ```
 

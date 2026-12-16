@@ -28,7 +28,7 @@ Program[0,46] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     class C extends(f(), K){}
     g();
   }

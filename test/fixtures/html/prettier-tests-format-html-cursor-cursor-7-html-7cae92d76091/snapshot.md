@@ -35,7 +35,9 @@ warning[340,345]:expected-doctype-but-got-start-tag
      I'm adding the test case anyway to demonstrate the brokenness and ensure
      that if a future changes fixes it, it'll be obvious from the PR diff that
      the fix happened.
-     Remove this comment if and when we fix it! --><div>bla bla
+     Remove this comment if and when we fix it! -->
+
+<div>bla bla
 
 
 </div>

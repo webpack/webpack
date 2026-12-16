@@ -28,7 +28,10 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<select><button><selectedcontent></selectedcontent></button><option>a</option></select>
+<select
+  ><button><selectedcontent></selectedcontent></button
+  ><option>a</option></select
+>
 ```
 
 ## prints {"mode":"minify"}: code

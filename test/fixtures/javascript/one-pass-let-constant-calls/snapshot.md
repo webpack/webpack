@@ -142,7 +142,7 @@ Program[0,524] sourceType="module"
 ```
 let none = () => {};
 const label = () => "label";
-const ignore = function(a) {};
+const ignore = function (a) {};
 console.log(none(), none(), label(), label(), label(), ignore(1), ignore(2));
 let later = () => {};
 later = () => "written";

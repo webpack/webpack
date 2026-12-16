@@ -57,8 +57,8 @@ Program[0,116] sourceType="module"
 
 ```
 (
-  function() {
-    init(function() {});
+  function () {
+    init(function () {});
     var N = "transition";
     function g(a) {
       return a === N ? 1 : a === N + 1 ? 2 : N;

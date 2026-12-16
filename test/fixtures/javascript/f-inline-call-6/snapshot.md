@@ -103,7 +103,7 @@ Program[0,282] sourceType="module"
 ```
 function a() {
   var k =
-    function() {
+    function () {
       if (p) q();
       r();
     }();
@@ -111,7 +111,7 @@ function a() {
 }
 function b() {
   let k =
-    function() {
+    function () {
       let v = p();
       if (v) r(v);
     }();
@@ -119,7 +119,7 @@ function b() {
 }
 function c() {
   var k =
-    function() {
+    function () {
       if (p) q();
       r();
     }();
@@ -128,7 +128,7 @@ function c() {
 function d() {
   var j = 1,
   k =
-    function() {
+    function () {
       if (p) q();
       r();
     }();

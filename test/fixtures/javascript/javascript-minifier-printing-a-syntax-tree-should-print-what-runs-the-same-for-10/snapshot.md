@@ -60,11 +60,10 @@ Program[0,134] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-!function() {
-  var p =
-    function(o) {
-      return isS(o) ? 1 : 2;
-    };
+!function () {
+  var p = function (o) {
+    return isS(o) ? 1 : 2;
+  };
   function isO(v) {
     return v > 1;
   }

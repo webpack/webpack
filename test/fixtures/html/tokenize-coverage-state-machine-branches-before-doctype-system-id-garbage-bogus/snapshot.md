@@ -23,7 +23,7 @@ warning[22,23]:missing-quote-before-doctype-system-identifier
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html SYSTEM x>
+<!doctype html SYSTEM x>
 ```
 
 ## prints {"mode":"minify"}: code

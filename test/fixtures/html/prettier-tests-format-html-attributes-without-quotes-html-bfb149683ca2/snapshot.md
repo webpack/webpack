@@ -26,6 +26,6 @@ warning[0,15]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p title=Title>String</p>
+<p title="Title">String</p>
 
 ```

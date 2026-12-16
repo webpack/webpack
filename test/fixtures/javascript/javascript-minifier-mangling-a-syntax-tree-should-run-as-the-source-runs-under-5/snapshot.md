@@ -45,7 +45,7 @@ Program[0,151] sourceType="module"
 
 ```
 result =
-  function() {
+  function () {
     function k() {
       var longName = 1;
       try {

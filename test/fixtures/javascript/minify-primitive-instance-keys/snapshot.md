@@ -277,21 +277,20 @@ Program[0,1275] sourceType="module"
 
 ```
 "use strict";
-var counter =
-  {
-    get another() {
-      console.log("get");
-      return {
-        valueOf: function() {
-          console.log("convert");
-          return 1;
-        }
-      };
-    },
-    set another(value) {
-      console.log("set", value);
-    }
-  };
+var counter = {
+  get another() {
+    console.log("get");
+    return {
+      valueOf: function () {
+        console.log("convert");
+        return 1;
+      },
+    };
+  },
+  set another(value) {
+    console.log("set", value);
+  },
+};
 class UpdateKey {
   [counter.another++]=123;
 }
@@ -321,9 +320,9 @@ class Before extends Base {
     super();
   }
 }
-new After;
+new After();
 try {
-  new Before;
+  new Before();
 } catch (error) {
   console.log(error.name);
 }
@@ -338,13 +337,12 @@ try {
 } catch (error) {
   console.log(error.name);
 }
-var keyObject =
-  {
-    toString: function() {
-      console.log("key");
-      return "method";
-    }
-  };
+var keyObject = {
+  toString: function () {
+    console.log("key");
+    return "method";
+  },
+};
 class ObjectKey {
   [keyObject]() {}
 }

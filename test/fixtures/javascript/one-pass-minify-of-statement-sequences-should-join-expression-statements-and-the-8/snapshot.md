@@ -34,7 +34,7 @@ Program[0,55] sourceType="module"
 ```
 function f() {
   (
-    function() {
+    function () {
       var y = g();
       h(y, y);
     }

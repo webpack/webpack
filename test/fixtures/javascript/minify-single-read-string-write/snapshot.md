@@ -90,13 +90,12 @@ function format(input) {
   var parts = (text += "").split(".");
   return sign + parts[0];
 }
-const input =
-  {
-    valueOf() {
-      console.log("coerce");
-      return -2;
-    }
-  };
+const input = {
+  valueOf() {
+    console.log("coerce");
+    return -2;
+  },
+};
 console.log(format(input), format(7));
 ```
 

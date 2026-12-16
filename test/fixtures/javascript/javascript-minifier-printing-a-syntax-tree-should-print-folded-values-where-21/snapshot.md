@@ -35,7 +35,7 @@ Program[0,65] sourceType="module"
 ```
 export function f(e) {
   if (a) b(); else (
-    function(e) {
+    function (e) {
       g(e);
     }
   )(e);

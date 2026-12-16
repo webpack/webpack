@@ -75,11 +75,17 @@ Program[0,606] sourceType="module"
 ```
 myObject.property.someProp = true;
 myObject.property.someProp = true;
+
 const prop = myObject.property.someProp;
+
 const test = goog.partial(NewThing.onTemplateChange, rationaleField, typeField);
+
 const foo1 = goog.partial(NewThing.onTemplateChange, rationaleField, typeField);
+
 const model = model;
+
 const foo = bar;
+
 const foo2 = foo;
 ```
 

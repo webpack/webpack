@@ -46,6 +46,7 @@ Program[0,87] sourceType="module"
 
 ```
 x = class {} / foo;
+
 x = class {} / foo / g(x = class {} / foo)(x = class {} / foo / g);
 ```
 

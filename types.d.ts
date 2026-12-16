@@ -1511,7 +1511,7 @@ declare interface BuiltinSvgOptions {
 	svg?: boolean | OptimizationMinimizeXml;
 
 	/**
-	 * called with what the CSS minifier throws on a body, which is then left as written
+	 * called with what a language processor throws on a body, which is then left as written
 	 */
 	reportError?: (error: Error) => void;
 }
@@ -7738,6 +7738,11 @@ declare interface CssProcessOptions {
 	rewriteCustomProperties?: boolean;
 
 	/**
+	 * spaces before generated beautify lines when embedded (default 0)
+	 */
+	initialIndent?: number;
+
+	/**
 	 * renders source this stylesheet embeds: the payload of a `url()` `data:` URL whose media type names a language webpack knows (SVG, CSS, HTML, JSON, JavaScript). Absent, a data URL is emitted exactly as written
 	 */
 	renderEmbeddedSource?: (
@@ -8414,11 +8419,7 @@ declare interface DefaultHandlerOptions {
 	estimatedTime?: boolean;
 	phaseTimings?: boolean;
 }
-type DeferredEmbeddedSource = DeferredWrite & {
-	type: string;
-	hostType: string;
-	as?: string;
-};
+type DeferredEmbeddedSource = DeferredWrite & EmbeddedPrintInfo;
 
 /**
  * One write the print left a marker for, collected into the `deferEmbeddedSource`
@@ -10261,6 +10262,47 @@ declare class ElectronTargetPlugin {
 	 * Applies the plugin by registering its hooks on the compiler.
 	 */
 	apply(compiler: Compiler): void;
+}
+
+/**
+ * The language, grammar and layout of an embedded body. Older callers omit
+ * layout settings; their renderer continues to minify.
+ */
+declare interface EmbeddedPrintInfo {
+	/**
+	 * the embedded language
+	 */
+	type: string;
+
+	/**
+	 * the containing language
+	 */
+	hostType: string;
+
+	/**
+	 * the embedded grammar production
+	 */
+	as?: string;
+
+	/**
+	 * the containing print's mode
+	 */
+	mode?: "beautify" | "minify";
+
+	/**
+	 * preferred embedded line width
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per indentation level
+	 */
+	tabWidth?: number;
+
+	/**
+	 * spaces before generated lines inside the host
+	 */
+	initialIndent?: number;
 }
 
 /**
@@ -14583,7 +14625,7 @@ declare interface HtmlPrintOptions {
 	removeImpliedTags?: boolean | "all" | "smart";
 	renderEmbeddedSource?: (
 		source: string,
-		info: { type: string; hostType: string; as?: string }
+		info: EmbeddedPrintInfo
 	) => undefined | string;
 	deferEmbeddedSource?: DeferredEmbeddedSource[];
 	embeddedAnswers?: (
@@ -14902,11 +14944,11 @@ declare interface HtmlProcessOptions {
 	deferEmbeddedSource?: DeferredEmbeddedSource[];
 
 	/**
-	 * renders each nested body this document embeds - an inline `<style>` (with `as: "embedded-stylesheet"` saying it is read in this document's encoding rather than as a file of its own, so it declares no `@charset`; a `data:` URL's stylesheet is a file of its own, offered with no `as`), every `style=""` (as the block's contents it is, SVG's and MathML's included), a `<script>` holding JSON or JavaScript (with `as` naming which production of it the body is - `"module"` for a `<script type=module>`, `"script"` for a classic one), every event handler attribute, with `as: "event-handler"` saying it is a function body rather than a script - the production a `return` at its top level is in, which a renderer whose engine takes only whole scripts wraps before it reads - an `<svg>` subtree, with `as: "foreign-element"` saying it is an element of this document rather than a standalone `.svg`, and the document an `<iframe srcdoc>` holds (decoded, and written back escaped). The only way any of them is minified: webpack minifies nothing here itself, and `builtinEmbeddedRenderer` is its own CSS and JSON minifiers for a caller to pass; returning anything but text leaves a body as written
+	 * renders each nested body this document embeds - an inline `<style>` (with `as: "embedded-stylesheet"` saying it is read in this document's encoding rather than as a file of its own, so it declares no `@charset`; a `data:` URL's stylesheet is a file of its own, offered with no `as`), every `style=""` (as the block's contents it is, SVG's and MathML's included), a `<script>` holding JSON or JavaScript (with `as` naming which production of it the body is - `"module"` for a `<script type=module>`, `"script"` for a classic one), every event handler attribute, with `as: "event-handler"` saying it is a function body rather than a script - the production a `return` at its top level is in, which a renderer whose engine takes only whole scripts wraps before it reads - an `<svg>` subtree, with `as: "foreign-element"` saying it is an element of this document rather than a standalone `.svg`, and the document an `<iframe srcdoc>` holds (decoded, and written back escaped). The hook receives the containing mode and layout settings in both print modes. `builtinEmbeddedRenderer` handles CSS and JSON in both modes and JavaScript in beautify mode; returning anything but text leaves a body as written
 	 */
 	renderEmbeddedSource?: (
 		source: string,
-		info: { type: string; hostType: string; as?: string }
+		info: EmbeddedPrintInfo
 	) => undefined | string;
 }
 
@@ -20323,6 +20365,11 @@ declare interface JavascriptReadOptions {
 	 * spaces per beautify indentation level (default 2)
 	 */
 	tabWidth?: number;
+
+	/**
+	 * spaces before generated beautify lines when embedded (default 0)
+	 */
+	initialIndent?: number;
 
 	/**
 	 * what the source is: a module (the default), a script, or a function's body, a CommonJS module's or an event handler's
@@ -31660,6 +31707,11 @@ declare interface PrintOptions {
 	 * spaces per beautify indentation level (default 2)
 	 */
 	tabWidth?: number;
+
+	/**
+	 * spaces before generated lines when embedding a beautify print (default 0)
+	 */
+	initialIndent?: number;
 }
 
 /**
@@ -39363,6 +39415,11 @@ declare interface TokenTable {
 	commentEnd: (comment: number) => number;
 
 	/**
+	 * its first four source characters
+	 */
+	commentPrefix: (comment: number) => string;
+
+	/**
 	 * whether a line break comes before it
 	 */
 	commentBreaks: (comment: number) => boolean;
@@ -44536,10 +44593,7 @@ declare namespace exports {
 	export namespace html {
 		export const builtinEmbeddedRenderer: (
 			options?: BuiltinEmbeddedRendererOptions
-		) => (
-			source: string,
-			info: { type: string; hostType: string; as?: string }
-		) => undefined | string;
+		) => (source: string, info: EmbeddedPrintInfo) => undefined | string;
 		export function htmlMinify(
 			input: { [index: string]: string | Buffer },
 			sourceMap?: RawSourceMap,
@@ -44569,7 +44623,7 @@ declare namespace exports {
 					  }) => boolean);
 				renderEmbeddedSource?: (
 					source: string,
-					info: { type: string; hostType: string; as?: string }
+					info: EmbeddedPrintInfo
 				) =>
 					| undefined
 					| string
@@ -44680,7 +44734,10 @@ declare namespace exports {
 				) => string;
 				export let escapeText: (s: string) => string;
 				export let escapeXmlAttribute: (value: string, quote: string) => string;
-				export let escapeXmlText: (data: string) => string;
+				export let escapeXmlText: (
+					data: string,
+					escapeGreaterThan?: boolean
+				) => string;
 				export let grammar: (
 					input: string | KeptTree,
 					visitors: CompiledVisitorBucket<HtmlSyntaxPath>[],
@@ -44759,7 +44816,7 @@ declare namespace exports {
 				} & CssTransformOptions;
 				renderEmbeddedSource?: (
 					source: string,
-					info: { type: string; hostType: string; as?: string }
+					info: EmbeddedPrintInfo
 				) =>
 					| undefined
 					| string
@@ -45188,13 +45245,13 @@ declare namespace exports {
 			export let askEmbeddedRenderer: (
 				render: (
 					source: string,
-					info: { type: string; hostType: string; as?: string }
+					info: EmbeddedPrintInfo
 				) =>
 					| undefined
 					| string
 					| EmbeddedSourceResult
 					| Promise<undefined | string | EmbeddedSourceResult>,
-				hole: { source: string; type: string; hostType: string; as?: string },
+				hole: EmbeddedPrintInfo & { source: string },
 				reported: EmbeddedSourceResult[]
 			) => Promise<undefined | string | EmbeddedSourceResult>;
 			export let buildDataURI: (parsed: ParsedDataURI, text: string) => string;

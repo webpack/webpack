@@ -34,8 +34,8 @@ Program[0,90] sourceType="module"
 
 ```
 import "a";
-const s = "\0" + "\0";
-const t = `\0${1}\0`;
+const s = "\\0" + "\\0";
+const t = `\u0000${1}\u0000`;
 import "b";
 import("c");
 ```

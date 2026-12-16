@@ -31,10 +31,44 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-length 320040, sha256 3dfa87a6601ac308
-<body><style>a{color:red}</style><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p
+length 440044, sha256 017623962e0c6322
+<body
+  ><style>a{color:red}</style
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
 …
-><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p></body>
+x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p
+  ><p>x</p></body
+>
 ```
 
 ## prints {"mode":"minify"}: code

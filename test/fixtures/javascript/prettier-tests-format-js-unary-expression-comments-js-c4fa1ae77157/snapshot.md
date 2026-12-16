@@ -523,102 +523,117 @@ Program[0,2514] sourceType="module"
 !x;
 !x;
 !x;
+
 !(x + y);
 !(x + y);
 !(x + y);
 !(x + y);
 !(x + y);
 !(x + y);
+
 !(x || y);
 !(x || y);
 !(x || y);
 !(x || y);
 !(x || y);
 !(x || y);
+
 ![1, 2, 3];
 ![1, 2, 3];
 ![1, 2, 3];
 ![1, 2, 3];
 ![1, 2, 3];
 ![1, 2, 3];
+
 !{ a: 1, b: 2 };
 !{ a: 1, b: 2 };
 !{ a: 1, b: 2 };
 !{ a: 1, b: 2 };
 !{ a: 1, b: 2 };
 !{ a: 1, b: 2 };
-!function() {
+
+!function () {
   return x;
 };
-!function() {
+!function () {
   return x;
 };
-!function() {
+!function () {
   return x;
 };
-!function() {
+!function () {
   return x;
 };
-!function() {
+!function () {
   return x;
 };
-!function() {
+!function () {
   return x;
 };
+
 !+3;
 !+3;
 !+3;
 !+3;
 !+3;
 !+3;
+
 !+3;
 !+3;
 !+3;
 !+3;
 !+3;
 !+3;
+
 !(x = y);
 !(x = y);
 !(x = y);
 !(x = y);
 !(x = y);
 !(x = y);
+
 !x.y;
 !x.y;
 !x.y;
 !x.y;
 !x.y;
 !x.y;
+
 !(x ? y : z);
 !(x ? y : z);
 !(x ? y : z);
 !(x ? y : z);
 !(x ? y : z);
 !(x ? y : z);
+
 !x();
 !x();
 !x();
 !x();
 !x();
 !x();
-!new x;
-!new x;
-!new x;
-!new x;
-!new x;
-!new x;
+
+!new x();
+!new x();
+!new x();
+!new x();
+!new x();
+!new x();
+
 !(x, y);
 !(x, y);
 !(x, y);
 !(x, y);
 !(x, y);
 !x.y;
+
 !(() => 3);
 !(() => 3);
 !(() => 3);
 !(() => 3);
 !(() => 3);
 !(() => 3);
+
 function* bar() {
   !(yield x);
   !(yield x);
@@ -627,6 +642,7 @@ function* bar() {
   !(yield x);
   !(yield x);
 }
+
 async function bar2() {
   !await x;
   !await x;

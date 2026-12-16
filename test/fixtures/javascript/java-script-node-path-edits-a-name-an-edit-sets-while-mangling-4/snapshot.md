@@ -26,7 +26,7 @@ Program[0,65] sourceType="module"
 
 ```
 (
-  function(longParameter) {
+  function (longParameter) {
     return obj.x(longParameter);
   }
 )(1);

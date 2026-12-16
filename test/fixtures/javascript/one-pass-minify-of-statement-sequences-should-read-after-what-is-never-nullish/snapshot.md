@@ -82,7 +82,7 @@ function t(g) {
     (1 + a)?.b,
     (-a)?.b,
     (void a)?.b,
-    function() {}?.(),
+    function () {}?.(),
     (g(), a)?.b
   ];
 }

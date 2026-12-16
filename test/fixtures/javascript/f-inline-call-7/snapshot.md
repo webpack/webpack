@@ -111,7 +111,7 @@ function a(c) {
     y();
     return;
   }
-  !function() {
+  !function () {
     x();
     if (b) d();
   }();
@@ -141,7 +141,7 @@ function f(c) {
     return;
   }
   (
-    function() {
+    function () {
       x();
       if (b) d();
     }

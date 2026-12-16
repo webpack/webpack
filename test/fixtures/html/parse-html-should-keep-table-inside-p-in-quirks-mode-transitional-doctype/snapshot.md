@@ -26,7 +26,9 @@ warning[0,63]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><p>x<table></table></p>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><p
+  >x<table></table></p
+>
 ```
 
 ## prints {"mode":"minify"}: code

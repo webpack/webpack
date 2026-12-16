@@ -24,7 +24,7 @@ Program[0,54] sourceType="module"
 
 ```
 a = foo();
-a = new A;
+a = new A();
 ```
 
 ## prints {"mode":"minify"}: code

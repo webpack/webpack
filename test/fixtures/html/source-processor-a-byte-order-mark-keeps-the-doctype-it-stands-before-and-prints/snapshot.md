@@ -27,7 +27,7 @@ warning[0,1]:expected-doctype-but-got-chars warning[1,16]:unexpected-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-﻿<!DOCTYPE html><title>t</title><p>x</p>
+﻿<!doctype html><title>t</title><p>x</p>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -18,7 +18,7 @@ Program[0,27] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-if (morning) (function() {});
+if (morning) (function () {});
 ```
 
 ## prints {"mode":"minify"}: code

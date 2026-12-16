@@ -78,7 +78,7 @@ Program[0,374] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function versionOf(source) {
       {
         return source.version;

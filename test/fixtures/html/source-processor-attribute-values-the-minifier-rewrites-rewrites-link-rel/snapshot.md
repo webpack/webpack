@@ -25,7 +25,7 @@ warning[0,55]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<link rel=preload imagesrcset='a.png  100w,b.png 200w'>
+<link rel="preload" imagesrcset="a.png 100w, b.png 200w" />
 ```
 
 ## prints {"mode":"minify"}: code

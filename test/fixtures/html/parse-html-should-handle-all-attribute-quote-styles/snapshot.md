@@ -27,7 +27,7 @@ warning[0,32]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input a="1" b='2' c=3 disabled>
+<input a="1" b="2" c="3" disabled />
 ```
 
 ## prints {"mode":"minify"}: code

@@ -32,8 +32,10 @@ Program[0,209] sourceType="module"
 ```
 import { MapViewProps } from "react-native-maps";
 import * as ts from "typescript";
+
 x;
 y;
+
 x;
 y;
 ```

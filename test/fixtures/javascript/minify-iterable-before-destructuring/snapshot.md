@@ -127,13 +127,12 @@ export function shadowed() {
   for (let [fixtures = 0, right] of pairs) sum += fixtures + right;
   return sum;
 }
-globalThis.fixtures =
-  {
-    get pairs() {
-      console.log("read");
-      return [[1, 2], [3, 4]];
-    }
-  };
+globalThis.fixtures = {
+  get pairs() {
+    console.log("read");
+    return [[1, 2], [3, 4]];
+  },
+};
 console.log(sum(), shadowed());
 console.log(sum(), shadowed());
 ```

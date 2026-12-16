@@ -100,16 +100,15 @@ function readKey(target) {
   ];
 }
 this.readKey = readKey;
-const target =
-  {
-    2147483647: "positive",
-    "-2147483648": "negative",
-    1e6: "million",
-    "9007199254740993": "precise",
-    "01": "leading",
-    "-0": "minus zero",
-    "0x7fffffff": "hex string"
-  };
+const target = {
+  2147483647: "positive",
+  "-2147483648": "negative",
+  1e6: "million",
+  "9007199254740993": "precise",
+  "01": "leading",
+  "-0": "minus zero",
+  "0x7fffffff": "hex string",
+};
 console.log(3735928559, readKey(target).join(","));
 ```
 

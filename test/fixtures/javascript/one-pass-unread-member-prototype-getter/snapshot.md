@@ -51,13 +51,12 @@ Program[0,219] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Array.prototype.__proto__ =
-  {
-    get answer() {
-      console.log("prototype getter");
-      return 1;
-    }
-  };
+Array.prototype.__proto__ = {
+  get answer() {
+    console.log("prototype getter");
+    return 1;
+  },
+};
 function key() {
   console.log("key");
   return "answer";

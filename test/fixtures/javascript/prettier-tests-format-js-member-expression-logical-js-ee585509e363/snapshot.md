@@ -28,6 +28,7 @@ Program[0,132] sourceType="module"
 
 ```
 (veryLongVeryLongVeryLong || e).prop;
+
 (
     veryLongVeryLongVeryLong ||
     anotherVeryLongVeryLongVeryLong || veryVeryVeryLongError

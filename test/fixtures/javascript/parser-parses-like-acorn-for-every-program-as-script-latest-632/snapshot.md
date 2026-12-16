@@ -18,7 +18,8 @@ Program[0,11] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = `a\nb`;
+x = `a
+b`;
 ```
 
 ## prints {"mode":"minify"}: code

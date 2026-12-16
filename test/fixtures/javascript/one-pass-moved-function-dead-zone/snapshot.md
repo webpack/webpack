@@ -175,10 +175,9 @@ try {
 } catch (error) {
   log.push(error.name);
 }
-let first =
-  function() {
-    log.push("first");
-  };
+let first = function () {
+  log.push("first");
+};
 function early() {
   first();
 }
@@ -188,10 +187,9 @@ try {
 } catch (error) {
   log.push(error.name);
 }
-const second =
-  () => {
-    log.push("second");
-  };
+const second = () => {
+  log.push("second");
+};
 function arrow() {
   second();
 }
@@ -199,10 +197,9 @@ arrow();
 function chosen(key) {
   switch (key) {
     case 0:
-    let third =
-      function() {
-        log.push("third");
-      };
+    let third = function () {
+      log.push("third");
+    };
     function inCase() {
       third();
     }
@@ -216,10 +213,9 @@ function chosen(key) {
 }
 chosen(1);
 chosen(0);
-const fourth =
-  function() {
-    log.push("fourth");
-  };
+const fourth = function () {
+  log.push("fourth");
+};
 function late() {
   fourth();
 }

@@ -259,7 +259,7 @@ Program[0,1131] sourceType="module"
 ```
 {
   let preserved;
-  preserved ||= function() {};
+  preserved ||= function () {};
   console.log(preserved.name);
 }
 {
@@ -274,11 +274,12 @@ Program[0,1131] sourceType="module"
 }
 {
   let renamed;
-  renamed ||= function() {};
+  renamed ||= function () {};
   console.log(typeof renamed);
 }
+
 {
-  const [preserved = function() {}] = [];
+  const [preserved = function () {}] = [];
   console.log(preserved.name);
 }
 {
@@ -290,9 +291,10 @@ Program[0,1131] sourceType="module"
   const [preservedClass = class {}] = [];
   console.log(preservedClass.name);
 }
+
 {
   let preserved;
-  ({ preserved = function() {} } = {});
+  ({ preserved = function () {} } = {});
   console.log(preserved.name);
 }
 {
@@ -304,11 +306,11 @@ Program[0,1131] sourceType="module"
   ({ preservedClass = class {} } = {});
   console.log(preservedClass.name);
 }
+
 {
-  const getName =
-    function(preserved = function() {}) {
-      return preserved.name;
-    };
+  const getName = function (preserved = function () {}) {
+    return preserved.name;
+  };
   console.log(getName());
 }
 {

@@ -86,17 +86,15 @@ function read(object) {
   object?.first.length;
   return 1;
 }
-read(
-  {
-    get first() {
-      log.push("first");
-      return "";
-    },
-    get second() {
-      log.push("second");
-    }
-  }
-);
+read({
+  get first() {
+    log.push("first");
+    return "";
+  },
+  get second() {
+    log.push("second");
+  },
+});
 read(null);
 console.log(log.join());
 ```

@@ -26,7 +26,13 @@ error[109,109]:eof-in-comment warning[109,109]:expected-closing-tag-but-got-eof
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html><body><div>a conditional comment the input ends inside, on a &gt; of its own<!--[if IE]>--></div></body></html>
+<!doctype html><html
+  ><body
+    ><div
+      >a conditional comment the input ends inside, on a &gt; of its own<!--[if IE]>--></div
+    ></body
+  ></html
+>
 ```
 
 ## prints {"mode":"minify"}: code

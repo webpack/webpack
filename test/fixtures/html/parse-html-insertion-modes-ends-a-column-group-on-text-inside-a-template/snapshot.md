@@ -25,7 +25,7 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[21,22]:unexpected-char-i
 ## prints {"mode":"beautify"}: code
 
 ```
-<body><template><col></template></body>
+<body><template><col /></template></body>
 ```
 
 ## prints {"mode":"copy"}: code

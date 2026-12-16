@@ -20,7 +20,7 @@ Document[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><p></p><li><dd></dd></li>
+<!doctype html><p></p><li><dd></dd></li>
 ```
 
 ## prints {"mode":"minify"}: code

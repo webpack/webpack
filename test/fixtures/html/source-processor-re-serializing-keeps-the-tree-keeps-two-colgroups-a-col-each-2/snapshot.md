@@ -28,7 +28,7 @@ warning[0,1]:expected-doctype-but-got-chars
 ## prints {"mode":"beautify"}: code
 
 ```
-y<table><col><colgroup><col></colgroup></table>
+y<table><col /><colgroup><col /></colgroup></table>
 ```
 
 ## prints {"mode":"minify"}: code

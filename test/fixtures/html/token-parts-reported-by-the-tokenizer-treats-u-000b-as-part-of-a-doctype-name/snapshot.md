@@ -23,7 +23,7 @@ warning[0,13]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE a\u000b>
+<!doctype a\u000b>
 ```
 
 ## prints {"mode":"minify"}: code

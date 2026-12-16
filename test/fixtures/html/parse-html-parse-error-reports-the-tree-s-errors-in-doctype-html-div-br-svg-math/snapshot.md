@@ -29,7 +29,7 @@ warning[15,21]:non-void-html-element-start-tag-with-trailing-solidus warning[54,
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><div/><br/><svg/><math/><svg><g/></svg></div>
+<!doctype html><div /><br /><svg /><math /><svg><g /></svg></div>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -29,7 +29,7 @@ warning[0,26]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<meta charset="shift_jis">
+<meta charset="shift_jis" />
 <p title="a">日本</p>
 
 ```

@@ -56,6 +56,7 @@ const Steps = styled.div`
     ${Step}:nth-child(odd) {}
   }
 `;
+
 const Steps2 = styled.div`
   @media (min-width: ${breakpoints.lg}) {
     ${Step} {

@@ -24,7 +24,7 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type="CHECKBOX">
+<input type="CHECKBOX" />
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,7 +23,7 @@ Document[0,75]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><meta charset="iso-8859-1"><!-- c --><p>é é</p>
+<!doctype html><meta charset="iso-8859-1" /><!-- c --><p>&#233; &eacute;</p>
 
 ```
 

@@ -23,7 +23,7 @@ warning[0,27]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html PUBLIC "p" >
+<!DOCTYPE html PUBLIC "p">
 ```
 
 ## prints {"mode":"minify"}: code

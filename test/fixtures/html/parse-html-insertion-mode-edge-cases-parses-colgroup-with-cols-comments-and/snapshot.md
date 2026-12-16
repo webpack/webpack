@@ -31,7 +31,7 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[39,45]:no-end-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<table><colgroup><!--c--><col span='2'></colgroup><tr><td>x</td></tr></table>
+<table><colgroup><!--c--><col span="2" /></colgroup><tr><td>x</td></tr></table>
 ```
 
 ## prints {"mode":"minify"}: code

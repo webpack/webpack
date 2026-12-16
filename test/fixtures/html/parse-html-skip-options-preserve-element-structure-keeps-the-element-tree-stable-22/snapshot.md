@@ -28,7 +28,7 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[16,20]:unexpected-cell-i
 ## prints {"mode":"beautify"}: code
 
 ```
-<table> 	<td>a</td></table>
+<table>&#32;&#9;<td>a</td></table>
 ```
 
 ## prints {"mode":"minify"}: code

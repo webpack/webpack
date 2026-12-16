@@ -25,7 +25,7 @@ warning[27,27]:expected-closing-tag-but-got-eof
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><math/><foo></foo>
+<!doctype html><math /><foo></foo>
 ```
 
 ## prints {"mode":"copy"}: code

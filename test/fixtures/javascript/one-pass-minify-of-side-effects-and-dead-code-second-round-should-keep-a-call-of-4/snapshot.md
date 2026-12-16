@@ -44,11 +44,10 @@ Program[0,95] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-globalThis.Object.keys =
-  function() {
-    console.log("r");
-    return ["z"];
-  };
+globalThis.Object.keys = function () {
+  console.log("r");
+  return ["z"];
+};
 console.log(Object.keys({ a: 1 }));
 ```
 

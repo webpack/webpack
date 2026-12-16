@@ -25,5 +25,5 @@ warning[0,48]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<link class="a {{ if x }} a {{ endif }}" href=x>
+<link class="a {{ if x }} a {{ endif }}" href="x" />
 ```

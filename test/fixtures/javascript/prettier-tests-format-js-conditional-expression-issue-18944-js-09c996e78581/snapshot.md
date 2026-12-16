@@ -40,9 +40,13 @@ Program[0,266] sourceType="module"
 
 ```
 condition ? ifTrue : [];
+
 condition ? [] : ifFalse;
+
 condition ? ifTrue : {};
+
 condition ? {} : ifFalse;
+
 condition ? ifTrue : [1];
 ```
 

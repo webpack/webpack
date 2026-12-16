@@ -88,7 +88,7 @@ function outer() {
   function other() {}
   class K {}
   class L {}
-  var keepFn = function() {},
+  var keepFn = function () {},
   dropFn = () => 1,
   named = function n() {},
   [d] = [],

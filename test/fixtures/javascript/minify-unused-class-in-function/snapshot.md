@@ -34,18 +34,16 @@ Program[0,87] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-someFunction(
-  function f() {
-    (
-      class Dead extends Unknown {
-        m() {
-          Dead.x;
-        }
+someFunction(function f() {
+  (
+    class Dead extends Unknown {
+      m() {
+        Dead.x;
       }
-    );
-    return 0;
-  }
-);
+    }
+  );
+  return 0;
+});
 ```
 
 ## prints {"mode":"minify"}: code

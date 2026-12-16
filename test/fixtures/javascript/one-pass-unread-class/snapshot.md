@@ -475,7 +475,7 @@ var log = [];
 var counter = { count: 0 };
 var shared = "shared";
 (
-  function() {
+  function () {
     "use strict";
     class Keys {
       [counter.count++]() {}
@@ -511,7 +511,7 @@ class Outer {
 }
 console.log(new Outer(true).kind, new Outer(false).size);
 console.log(
-  function() {
+  function () {
     "use strict";
     try {
       class Early {
@@ -525,15 +525,14 @@ console.log(
   }()
 );
 (
-  function() {
+  function () {
     "use strict";
-    var key =
-      {
-        toString() {
-          log.push("toString");
-          return "k";
-        }
-      };
+    var key = {
+      toString() {
+        log.push("toString");
+        return "k";
+      },
+    };
     class Converts {
       [key]() {}
     }
@@ -558,7 +557,7 @@ console.log(
   }
 )();
 (
-  function() {
+  function () {
     class Sloppy {
       static value=shared;
       [counter.count++]() {}
@@ -601,7 +600,7 @@ try {
   log.push(error.name);
 }
 (
-  function() {
+  function () {
     "use strict";
     try {
       class Both {

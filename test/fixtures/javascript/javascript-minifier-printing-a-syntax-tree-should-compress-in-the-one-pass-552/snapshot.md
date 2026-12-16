@@ -49,13 +49,13 @@ Program[0,99] sourceType="module"
 function g(a) {
   (
     a,
-    function() {
+    function () {
       h(this);
     }
   )(),
-  x = (a, function() {})(),
-  new (a, function() {})(1),
-  new (a, class {});
+  x = (a, function () {})(),
+  new (a, function () {})(1),
+  new (a, class {})();
 }
 ```
 

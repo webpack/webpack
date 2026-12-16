@@ -244,55 +244,66 @@ Program[0,2588] sourceType="module"
 array = [];
 object = {};
 call = call();
-fn = function() {};
+fn = function () {};
 arrow = () => {};
-newFoo = new Foo;
-c =
-  class {
-    constructor() {}
-    method() {}
-    get getter() {}
-  };
-object = { method() {}, get getter() {} };
+newFoo = new Foo();
+c = class {
+  constructor() {}
+  method() {}
+  get getter() {}
+};
+object = {
+  method() {},
+  get getter() {},
+};
+
 array = [];
 object = {};
 call = call();
-fn = function() {};
+fn = function () {};
 arrow = () => {};
-newFoo = new Foo;
-c =
-  class {
-    constructor() {}
-    method() {}
-    get getter() {}
-  };
-object = { method() {}, get getter() {} };
+newFoo = new Foo();
+c = class {
+  constructor() {}
+  method() {}
+  get getter() {}
+};
+object = {
+  method() {},
+  get getter() {},
+};
+
 array = [];
 object = {};
 call = call();
-fn = function() {};
+fn = function () {};
 arrow = () => {};
-newFoo = new Foo;
-c =
-  class {
-    constructor() {}
-    method() {}
-    get getter() {}
-  };
-object = { method() {}, get getter() {} };
+newFoo = new Foo();
+c = class {
+  constructor() {}
+  method() {}
+  get getter() {}
+};
+object = {
+  method() {},
+  get getter() {},
+};
+
 array = [];
 object = {};
 call = call();
-fn = function() {};
+fn = function () {};
 arrow = () => {};
-newFoo = new Foo;
-c =
-  class {
-    constructor() {}
-    method() {}
-    get getter() {}
-  };
-object = { method() {}, get getter() {} };
+newFoo = new Foo();
+c = class {
+  constructor() {}
+  method() {}
+  get getter() {}
+};
+object = {
+  method() {},
+  get getter() {},
+};
 ```
 
 ## prints {"mode":"minify"}: code

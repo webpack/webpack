@@ -46,11 +46,11 @@ Program[0,141] sourceType="module"
 
 ```
 function check(Class) {
-  console.log((new Class).next().constructor === Class);
+  console.log((new Class()).next().constructor === Class);
 }
 class Foo {
   next() {
-    return new Foo;
+    return new Foo();
   }
 }
 check(Foo);

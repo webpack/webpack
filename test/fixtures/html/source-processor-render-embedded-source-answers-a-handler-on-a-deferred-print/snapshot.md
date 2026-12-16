@@ -25,7 +25,7 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg><circle onclick="f(1)"/></svg>
+<svg><circle onclick="f(1)" /></svg>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -38,4 +38,22 @@ warning[0,5]:expected-doctype-but-got-start-tag
 
 ```
 javascript/event-handler:"f(1)" svg/foreign-element:"<svg><circle\u00000:0\u0000/></svg>"
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"as-written","async":true}}: code
+
+```
+<svg><circle onclick="f(1)"/></svg>
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<svg><circle onclick="f(1)"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><circle onclick="f(1)"/></svg>
 ```

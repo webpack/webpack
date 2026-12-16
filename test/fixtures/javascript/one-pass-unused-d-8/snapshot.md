@@ -87,7 +87,7 @@ Program[0,197] sourceType="module"
 x = (1 ? {} : []).foo;
 v =
   (
-    1 ? function() {
+    1 ? function () {
       return this;
     } : 0
   )();

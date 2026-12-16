@@ -18,7 +18,8 @@ Document[0,66]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><head></head><body><pre></pre></body></html>
+<!doctype html><html><head></head><body><pre>
+</pre></body></html>
 ```
 
 ## prints {"mode":"minify"}: code

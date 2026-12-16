@@ -176,13 +176,13 @@ function early(x) {
     let x = 1;
     later();
   }
-  var made = function() {};
+  var made = function () {};
   function later() {
     log.push(x, typeof made);
   }
 }
 function cycles() {
-  var held = function() {};
+  var held = function () {};
   function self() {
     log.push(held);
     self();
@@ -210,9 +210,9 @@ log.push(cycles(), aliased(1));
 tested(() => 1, () => log.push("used"));
 log.push(
   target.y,
-  typeof new function() {
+  typeof new function () {
     return 1;
-  }
+  }()
 );
 console.log(log.join());
 ```

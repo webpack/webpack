@@ -71,12 +71,9 @@ function run(o, c) {
   return read();
 }
 console.log(
-  run(
-    {},
-    function(f) {
-      console.log(f());
-    }
-  )
+  run({}, function (f) {
+    console.log(f());
+  })
 );
 ```
 

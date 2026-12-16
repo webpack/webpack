@@ -35,7 +35,7 @@ Program[0,33] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = (a => a * 2)(4);
+x = ((a) => a * 2)(4);
 y = ((a, b) => a + b)(4, 5);
 ```
 

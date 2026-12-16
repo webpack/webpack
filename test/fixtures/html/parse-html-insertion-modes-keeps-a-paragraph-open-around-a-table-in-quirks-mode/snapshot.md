@@ -25,7 +25,7 @@ warning[0,17]:unknown-doctype warning[27,27]:expected-closing-tag-but-got-eof
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE potato><p><table></table></p>
+<!doctype potato><p><table></table></p>
 ```
 
 ## prints {"mode":"minify"}: code

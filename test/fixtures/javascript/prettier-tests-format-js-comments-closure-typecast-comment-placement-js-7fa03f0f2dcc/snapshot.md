@@ -34,9 +34,13 @@ Program[0,247] sourceType="module"
 
 ```
 const foo1 = value;
+
 const foo2 = value;
+
 const foo3 = value;
+
 const foo4 = value;
+
 const foo5 = value;
 ```
 

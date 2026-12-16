@@ -34,7 +34,7 @@ Program[0,58] sourceType="module"
 
 ```
 function f(a, b) {
-  void function() {
+  void function () {
     0;
   }();
   if (a) return;

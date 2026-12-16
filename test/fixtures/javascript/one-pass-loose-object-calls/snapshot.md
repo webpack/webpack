@@ -109,7 +109,7 @@ function returnsName() {
 }
 console.log(returnsName() === returnsName());
 function returnsFresh() {
-  return function() {};
+  return function () {};
 }
 console.log(returnsFresh() !== returnsFresh());
 var flag = 0;

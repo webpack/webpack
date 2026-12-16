@@ -27,5 +27,5 @@ warning[0,17]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<script src=h.js></script><link rel=stylesheet href=a.css>
+<script src="h.js"></script><link rel="stylesheet" href="a.css" />
 ```

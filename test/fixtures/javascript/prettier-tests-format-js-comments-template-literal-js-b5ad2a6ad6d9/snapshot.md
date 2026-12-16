@@ -24,7 +24,15 @@ Program[0,104] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-`\n${a}\n\n${b}\n\n${c}\n\n${d};\n`;
+`
+${a}
+
+${b}
+
+${c}
+
+${d};
+`;
 ```
 
 ## prints {"mode":"copy"}: code

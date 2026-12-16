@@ -148,7 +148,7 @@ logTheNine();
 console.log(((...values) => values.length)(...[1, 2]));
 let count = 0;
 const absent = null;
-absent?.((value => console.log(value))(...[++count]));
+absent?.(((value) => console.log(value))(...[++count]));
 console.log(count);
 (
   (value = console.log("default")) => {
@@ -158,7 +158,7 @@ console.log(count);
 console.log(
   ((one, two) => [one, two])(...[console.log("left"), console.log("right")])
 );
-console.log((one => one)(...[, "tail"]));
+console.log(((one) => one)(...[, "tail"]));
 ```
 
 ## prints {"mode":"minify"}: code

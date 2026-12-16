@@ -103,6 +103,7 @@ function c(x) {
 }
 c(2);
 c(1);
+
 function conditional(x) {
   switch (x) {
     case 1:

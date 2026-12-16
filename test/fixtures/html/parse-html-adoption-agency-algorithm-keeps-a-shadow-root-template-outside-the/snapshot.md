@@ -29,5 +29,11 @@ warning[0,11]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<a href=#x><svg><foreignObject><template shadowrootmode=open></template></foreignObject></svg></a>
+<a href="#x"
+  ><svg
+    ><foreignObject
+      ><template shadowrootmode="open"></template></foreignObject
+    ></svg
+  ></a
+>
 ```

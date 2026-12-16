@@ -33,12 +33,14 @@ warning[40,46]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<!-- htmlhint attr-lowercase: false --><html><body>
+<!-- htmlhint attr-lowercase: false -->
+<html>
+  <body>
     <a href="#">Anchor</a>
-    <div hidden class="foo" id=bar></div>
-  
+    <div hidden class="foo" id="bar"></div>
+  </body>
+</html>
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,5 +28,5 @@ warning[0,4]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<br><table><col></colgroup><template></template></table>
+<br /><table><col /></colgroup><template></template></table>
 ```

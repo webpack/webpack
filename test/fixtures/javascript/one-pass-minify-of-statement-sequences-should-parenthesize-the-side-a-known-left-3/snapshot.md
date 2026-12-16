@@ -28,7 +28,7 @@ Program[0,36] sourceType="module"
 ```
 if (
   0 ||
-    function() {
+    function () {
       console.log(3);
     }()
 ) ;

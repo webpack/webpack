@@ -70,7 +70,7 @@ function x() {
 function y() {
   if (c) {
     k();
-    return function() {
+    return function () {
       if (a) b();
     };
   } else if (d) {

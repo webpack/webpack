@@ -230,41 +230,38 @@ Program[0,1306] sourceType="module"
 var log = [];
 function make() {
   var helper;
-  var ERRORS =
-    {
-      TIMEOUT: -101,
-      ABORTED: -102,
-      describe: function(code) {
-        return "code " + code;
-      },
-      later: helper =
-        function() {
-          return "later";
-        }
-    };
+  var ERRORS = {
+    TIMEOUT: -101,
+    ABORTED: -102,
+    describe: function (code) {
+      return "code " + code;
+    },
+    later: helper = function () {
+      return "later";
+    },
+  };
   return [
-    function(error) {
+    function (error) {
       return error.code === ERRORS.TIMEOUT;
     },
-    function(error) {
+    function (error) {
       return ERRORS.ABORTED < error.code ? ERRORS.describe(error.code) : "";
     },
     helper
   ];
 }
 function keep() {
-  var COUNTS =
-    {
-      LIMIT: 1e3,
-      get: function() {
-        return this.LIMIT;
-      }
-    };
+  var COUNTS = {
+    LIMIT: 1e3,
+    get: function () {
+      return this.LIMIT;
+    },
+  };
   return [
-    function(value) {
+    function (value) {
       return value > COUNTS.LIMIT;
     },
-    function() {
+    function () {
       return COUNTS.get();
     }
   ];

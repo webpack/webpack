@@ -133,7 +133,7 @@ Program[0,622] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function report() {
       console.log.apply(console, arguments);
     }
@@ -145,26 +145,24 @@ Program[0,622] sourceType="module"
     }
     function swapped(fiber, node) {
       (
-        function(container, type) {
+        function (container, type) {
           report("swapped", type, container);
         }
       )(fiber.container, node.type);
     }
     var log = [];
-    var fiber =
-      {
-        get container() {
-          log.push("container");
-          return "root";
-        }
-      };
-    var node =
-      {
-        get type() {
-          log.push("type");
-          return "div";
-        }
-      };
+    var fiber = {
+      get container() {
+        log.push("container");
+        return "root";
+      },
+    };
+    var node = {
+      get type() {
+        log.push("type");
+        return "div";
+      },
+    };
     insert(fiber, node);
     swapped(fiber, node);
     console.log(log.join());

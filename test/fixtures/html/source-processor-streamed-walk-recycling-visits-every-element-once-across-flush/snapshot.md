@@ -24,10 +24,31 @@ Document[0,600041]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 600041, sha256 8e79d82e67ff0fc6
-<!DOCTYPE html><html><body><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x<
+length 800048, sha256 8131a8f29ad6c0aa
+<!doctype html><html
+  ><body
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b
 …
-b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p></body></html>
+p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p></body
+  ></html
+>
 ```
 
 ## prints {"mode":"minify"}: code

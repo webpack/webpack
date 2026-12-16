@@ -24,7 +24,7 @@ warning[0,11]:expected-doctype-but-got-chars
 ## prints {"mode":"beautify"}: code
 
 ```
-&amp;&lt;b&gt;&lt;<table></table>
+&&lt;b>&lt;<table></table>
 ```
 
 ## prints {"mode":"minify"}: code

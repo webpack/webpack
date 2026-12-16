@@ -53,16 +53,16 @@ Program[0,88] sourceType="module"
 ```
 function f() {
   return [
-    x => {
+    (x) => {
       a();
       return b;
     },
-    x => {
+    (x) => {
       a();
       b();
       return { c: 1 };
     },
-    x => {
+    (x) => {
       a();
       var y;
       return y;

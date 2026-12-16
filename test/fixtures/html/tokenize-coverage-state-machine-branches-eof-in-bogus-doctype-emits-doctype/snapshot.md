@@ -23,7 +23,7 @@ warning[12,13]:invalid-character-sequence-after-doctype-name warning[0,17]:unkno
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE x bogus
+<!doctype x bogus
 ```
 
 ## prints {"mode":"minify"}: code

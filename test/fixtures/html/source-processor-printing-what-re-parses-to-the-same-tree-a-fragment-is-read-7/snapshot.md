@@ -29,7 +29,7 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[0,9]:unexpected-start-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<math/><h2><a href=x><input></a></h2><source><mi></mi>
+<math /><h2><a href="x"><input /></a></h2><source /><mi></mi>
 ```
 
 ## parses {"options":{"fragmentContext":"table","scripting":true}}: tree

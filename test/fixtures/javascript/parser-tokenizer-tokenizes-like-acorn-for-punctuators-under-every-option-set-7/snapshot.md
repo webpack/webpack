@@ -42,7 +42,7 @@ a === b;
 a != b;
 a !== b;
 a = b;
-a => b;
+(a) => b;
 ```
 
 ## prints {"mode":"minify"}: code

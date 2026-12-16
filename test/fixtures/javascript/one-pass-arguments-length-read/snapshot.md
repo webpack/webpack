@@ -213,13 +213,13 @@ function counted() {
 }
 counted(1, 2);
 (
-  function() {
+  function () {
     var unused = arguments.length;
   }
 )(1);
 console.log(
-  function() {
-    return function() {
+  function () {
+    return function () {
       return arguments.length;
     }(1, 2, 3);
   }()
@@ -230,10 +230,10 @@ function redefined() {
     arguments,
     "length",
     {
-      get: function() {
+      get: function () {
         console.log("getter");
         return 9;
-      }
+      },
     }
   );
   return arguments.length;
@@ -257,10 +257,9 @@ function evaluated() {
 }
 console.log(evaluated(1, 2));
 function arrow() {
-  var read =
-    function() {
-      return arguments.length;
-    };
+  var read = function () {
+    return arguments.length;
+  };
   var outer = (() => arguments.length)();
   return outer + read(1);
 }

@@ -30,10 +30,36 @@ warning[320038,320045]:end-tag-too-early-ignored
 ## prints {"mode":"beautify"}: code
 
 ```
-length 320073, sha256 96bd2679462a0ebe
-<!DOCTYPE html><html><body><form><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p
+length 600097, sha256 325b1bbe7d6f1fe3
+<!doctype html><html
+  ><body
+    ><form
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p
 …
-<p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><div><p>y</p></div></form></body></html>
+><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><p>x</p
+      ><div><p>y</p></div></form
+    ></body
+  ></html
+>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -36,7 +36,8 @@ warning[144,147]:disallowed-processing-instruction-target warning[167,168]:inval
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><body>
+<!doctype html>
+<html><body>
 	<?instruction?>
 	<?instruction data and more?>
 	<?instruction ? still data?>

@@ -25,7 +25,7 @@ warning[0,50]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<a href="data:application/json,{&quot;a&quot;:1}">x</a>
+<a href='data:application/json,{"a":1}'>x</a>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -62,4 +62,10 @@ json:"{\"a\":1}"
 
 ```
 <a href='data:application/json,{"a":1}'>x</a>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<a href="data:application/json,{&quot;a&quot;:1}">x</a>
 ```

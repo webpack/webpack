@@ -65,10 +65,12 @@ Document[0,542]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html lang="en"><head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Document</title>
 </head>
 <body>
@@ -78,16 +80,16 @@ Document[0,542]
   <search>
     <form action="search.php">
       <label for="query">Find an article</label>
-      <input id="query" name="q" type="search">
+      <input id="query" name="q" type="search" />
       <button type="submit">Go!</button>
     </form>
   </search>
 
-  <SEARCH></SEARCH>
+  <search></search>
 </header>
+</body>
+</html>
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

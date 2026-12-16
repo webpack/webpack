@@ -97,7 +97,7 @@ Program[0,134] sourceType="module"
 (0, eval)();
 typeof (0, foo);
 (x(), foo)``;
-(function() {}, foo)``;
+(function () {}, foo)``;
 (x(), a.b)();
 ```
 

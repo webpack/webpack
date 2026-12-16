@@ -65,7 +65,7 @@ Program[0,220] sourceType="module"
 ```
 let counter = 0;
 const next = () => (counter++, counter);
-const add = step => (counter += step, counter);
+const add = (step) => (counter += step, counter);
 function both(value) {
   return [(value--, value), (value *= 2, value)];
 }

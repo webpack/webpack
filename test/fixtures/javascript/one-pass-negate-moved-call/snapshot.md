@@ -160,7 +160,7 @@ Program[0,740] sourceType="module"
 ```
 var o = { a: "PASS" };
 (
-  function() {
+  function () {
     function f() {
       var x = o;
       console.log(x.a);
@@ -169,7 +169,7 @@ var o = { a: "PASS" };
   }
 )();
 (
-  function() {
+  function () {
     function f() {
       var { a: x } = o;
       console.log(x);
@@ -178,7 +178,7 @@ var o = { a: "PASS" };
   }
 )();
 (
-  function() {
+  function () {
     function f() {
       var x = o;
       return x.a;
@@ -187,7 +187,7 @@ var o = { a: "PASS" };
   }
 )();
 (
-  function() {
+  function () {
     function named() {
       var x = named.name;
       console.log(x);
@@ -196,9 +196,9 @@ var o = { a: "PASS" };
   }
 )();
 (
-  function(A) {
+  function (A) {
     (
-      function() {
+      function () {
         doPrint();
       }
     )();

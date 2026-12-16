@@ -24,7 +24,7 @@ Document[0,77]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><object><font><template><td>x</td></template></font></object>z
+<!doctype html><object><font><template><td>x</td></template></font></object>z
 ```
 
 ## prints {"mode":"minify"}: code

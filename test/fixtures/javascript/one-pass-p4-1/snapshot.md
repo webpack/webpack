@@ -193,9 +193,9 @@ Program[0,1112] sourceType="module"
 
 ```
 function make(name) {
-  return function(value) {
+  return function (value) {
     console.log(name, value);
-    return function(next) {
+    return function (next) {
       console.log(name, value, next);
       return next;
     };

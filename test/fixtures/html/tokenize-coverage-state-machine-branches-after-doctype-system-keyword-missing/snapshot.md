@@ -23,7 +23,7 @@ warning[21,22]:missing-whitespace-after-doctype-system-keyword warning[0,25]:unk
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html SYSTEM"s">
+<!doctype html SYSTEM"s">
 ```
 
 ## prints {"mode":"minify"}: code

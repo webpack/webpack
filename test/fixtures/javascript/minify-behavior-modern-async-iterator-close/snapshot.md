@@ -127,27 +127,26 @@ Program[0,526] sourceType="module"
 
 ```
 const events = [];
-const iterable =
-  {
-    [Symbol.asyncIterator]() {
-      let value = 0;
-      return {
-        async next() {
-          events.push("next");
-          return { value: ++value, done: false };
-        },
-        return() {
-          events.push("return");
-          return {
-            then(resolve) {
-              events.push("close then");
-              resolve({ done: true });
-            }
-          };
-        }
-      };
-    }
-  };
+const iterable = {
+  [Symbol.asyncIterator]() {
+    let value = 0;
+    return {
+      async next() {
+        events.push("next");
+        return { value: ++value, done: false };
+      },
+      return() {
+        events.push("return");
+        return {
+          then(resolve) {
+            events.push("close then");
+            resolve({ done: true });
+          },
+        };
+      },
+    };
+  },
+};
 (
   async () => {
     try {

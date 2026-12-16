@@ -179,7 +179,7 @@ function local() {
 }
 console.log(local());
 console.log(
-  function() {
+  function () {
     var g;
     return g = 0, !!g;
   }()

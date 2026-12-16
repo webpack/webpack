@@ -26,8 +26,9 @@ warning[22,40]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<!-- @noprettier --><div
-            >  ABC             </div>
+<!-- @noprettier -->
+
+<div>  ABC             </div>
 
 ```
 

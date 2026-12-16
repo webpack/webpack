@@ -80,7 +80,7 @@ Program[0,364] sourceType="module"
 
 ```
 var checks =
-  function() {
+  function () {
     function object() {
       return () => ({}`x`);
     }
@@ -91,13 +91,13 @@ var checks =
       return () => ({}.key);
     }
     return [
-      function() {
+      function () {
         return object()();
       },
-      function() {
+      function () {
         return 1 + added()();
       },
-      function() {
+      function () {
         return member()();
       }
     ];

@@ -29,10 +29,34 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[15000,15000]:expected-cl
 ## prints {"mode":"beautify"}: code
 
 ```
-length 35000, sha256 bb149eeb641980b5
-<i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i><i
+length 38120, sha256 ea5e47f4212d9f0e
+<i
+  ><i
+    ><i
+      ><i
+        ><i
+          ><i
+            ><i
+              ><i
+                ><i
+                  ><i
+                    ><i
+                      ><i
+                     
 …
-</i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i></i>
+       ></i
+                      ></i
+                    ></i
+                  ></i
+                ></i
+              ></i
+            ></i
+          ></i
+        ></i
+      ></i
+    ></i
+  ></i
+>
 ```
 
 ## prints {"mode":"copy"}: code

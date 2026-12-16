@@ -27,7 +27,7 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[17,27]:unexpected-start
 ## prints {"mode":"beautify"}: code
 
 ```
-<a href=1><table><a href=2></a></table></a>
+<a href="1"><table><a href="2"></a></table></a>
 ```
 
 ## prints {"mode":"copy"}: code

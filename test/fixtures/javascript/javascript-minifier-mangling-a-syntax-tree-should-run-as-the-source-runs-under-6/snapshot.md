@@ -39,7 +39,7 @@ Program[0,95] sourceType="module"
 
 ```
 result =
-  function() {
+  function () {
     try {
       throw [1, 2];
     } catch ({ length: n, 0: z }) {

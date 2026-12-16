@@ -38,8 +38,11 @@ Program[0,75] sourceType="module"
 
 ```
 call(1, 2, 3);
+
 call(1, 2, 3);
+
 call(1, 2, 3);
+
 call(1, 2, 3);
 ```
 

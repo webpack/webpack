@@ -40,7 +40,7 @@ Program[0,98] sourceType="module"
 globalThis["Reflect"]["set"](
   Math,
   "abs",
-  function() {
+  function () {
     return 99;
   }
 );

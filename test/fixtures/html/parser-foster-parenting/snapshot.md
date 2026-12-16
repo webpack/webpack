@@ -44,7 +44,7 @@ warning[38,41]:unexpected-start-tag-implies-table-voodoo warning[41,42]:unexpect
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><body>
+<!doctype html><html><body>
 	<b>before</b><b>after</b>tail<table><tr><td>cell</td></tr></table>
 	one<b>two</b>three<table><tr><td>x</td></tr></table>
 

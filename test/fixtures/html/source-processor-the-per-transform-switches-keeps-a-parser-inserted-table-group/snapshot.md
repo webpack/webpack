@@ -25,7 +25,7 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<table><col></table>
+<table><col /></table>
 ```
 
 ## prints {"mode":"minify","transforms":{"removeOptionalTags":false}}: code

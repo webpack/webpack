@@ -32,7 +32,7 @@ Program[0,64] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var B = class {};
     var C = class extends B {};
     g();

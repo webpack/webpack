@@ -29,7 +29,7 @@ Program[0,36] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     for (var i; ;) g(i);
   }
 )();

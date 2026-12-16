@@ -69,9 +69,9 @@ console.log(
       valueOf() {
         console.log("a");
         return 2;
-      }
+      },
     },
-    function() {
+    function () {
       console.log("b");
       return 3;
     },

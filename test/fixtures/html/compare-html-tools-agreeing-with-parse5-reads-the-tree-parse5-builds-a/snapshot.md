@@ -34,7 +34,14 @@ warning[0,1]:expected-doctype-but-got-chars warning[1,16]:unexpected-doctype war
 ## prints {"mode":"beautify"}: code
 
 ```
-﻿<!doctype html><html><head></head><body><p id="a">x<?pi y?><!--c--></p><template>t</template><svg><use xlink:href="#i"/></svg></body></html>
+﻿<!doctype html><html
+  ><head></head
+  ><body
+    ><p id="a">x<?pi y?><!--c--></p
+    ><template>t</template
+    ><svg><use xlink:href="#i" /></svg></body
+  ></html
+>
 ```
 
 ## prints {"mode":"minify"}: code

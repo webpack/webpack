@@ -22,10 +22,9 @@ Program[0,40] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const A =
-  function() {
-    new.target;
-  };
+const A = function () {
+  new.target;
+};
 ```
 
 ## prints {"mode":"minify"}: code

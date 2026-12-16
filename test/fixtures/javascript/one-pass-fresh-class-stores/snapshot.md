@@ -233,7 +233,7 @@ Object.defineProperty(
     set(value) {
       log.push(value);
     },
-    configurable: true
+    configurable: true,
   }
 );
 class Inherits {}

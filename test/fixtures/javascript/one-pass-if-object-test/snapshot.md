@@ -117,7 +117,7 @@ function object(a) {
   return "object" + a;
 }
 function fn(a) {
-  if (function() {}) {
+  if (function () {}) {
     console.log("function", a);
   }
 }

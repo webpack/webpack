@@ -34,7 +34,9 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p>x<style>a{}</style></p><div style="color:"></div><style>.a{--x:f(</style><style>.b{color:red}</style><script>1</script>
+<p>x<style>a{}</style></p><div
+  style="color:"
+></div><style>.a{--x:f(</style><style>.b{color:red}</style><script>1</script>
 ```
 
 ## prints {"mode":"minify"}: code

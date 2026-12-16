@@ -169,7 +169,7 @@ for (
         valueOf() {
           console.log("convert");
           return 1;
-        }
+        },
       },
       1,
       2,

@@ -47,9 +47,11 @@ Program[0,163] sourceType="module"
 
 ```
 export { foo1, bar1, baz1 } from "mod";
+
 const foo2 = 1;
 const bar2 = 1;
 const baz2 = 1;
+
 export { foo2, bar2, baz2 };
 ```
 

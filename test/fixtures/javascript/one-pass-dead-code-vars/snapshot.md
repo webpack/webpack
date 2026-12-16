@@ -160,7 +160,7 @@ Program[0,615] sourceType="module"
 var b = 1;
 do {
   console.log(
-    function() {
+    function () {
       return a ? "FAIL" : a = "PASS";
       try {
         a = 2;
@@ -170,6 +170,7 @@ do {
     }()
   );
 } while (b--);
+
 function f(x) {
   return [typeof c, typeof d, typeof e, x];
   if (x) {
@@ -184,6 +185,7 @@ function f(x) {
   }
 }
 console.log(f(1));
+
 function g() {
   return typeof h;
   if (b) {
@@ -191,6 +193,7 @@ function g() {
   }
 }
 console.log(g());
+
 function k(n) {
   switch (n) {
     case 1:

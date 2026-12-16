@@ -364,63 +364,51 @@ function show(x) {
 }
 function run() {
   (
-    function(f) {
+    function (f) {
       f();
     }
-  )(
-    function() {
-      show("called");
-    }
-  );
+  )(function () {
+    show("called");
+  });
   (
-    function(f) {
+    function (f) {
       show(f(2));
     }
-  )(
-    function(n) {
-      return n + 1;
-    }
-  );
+  )(function (n) {
+    return n + 1;
+  });
   (
-    function(f) {
+    function (f) {
       for (var i = 0; i < 2; i++) show(f());
     }
-  )(
-    function() {
-      return "loop";
-    }
-  );
+  )(function () {
+    return "loop";
+  });
   (
-    function(f) {
+    function (f) {
       show(f(), f());
     }
-  )(
-    function() {
-      return "twice";
-    }
-  );
+  )(function () {
+    return "twice";
+  });
   (
-    function(f) {
+    function (f) {
       "use strict";
       show(f());
     }
-  )(
-    function() {
-      return typeof this;
-    }
-  );
+  )(function () {
+    return typeof this;
+  });
   (
-    function(f) {
+    function (f) {
       var o = {};
       o[f()] = 42;
       show(o.foo);
     }
-  )(
-    function() {
-      show("foo");
-      return "foo";
-    }
-  );
+  )(function () {
+    show("foo");
+    return "foo";
+  });
 }
 run();
 run();
@@ -428,10 +416,10 @@ function opaque() {
   return "W";
 }
 function shadowed(shadow) {
-  return function(f, shadow) {
+  return function (f, shadow) {
     return f() + shadow;
   }(
-    function() {
+    function () {
       return eval("shadow");
     },
     opaque()
@@ -441,14 +429,14 @@ show(shadowed("R"));
 console.log(log.join());
 var out = {};
 (
-  function(make) {
+  function (make) {
     const o = make();
     out.a = o;
     out.b = o;
   }
 )(() => ({ fake: true }));
 (
-  function(make) {
+  function (make) {
     const C = make();
     out.c = C;
     out.d = C;
@@ -460,20 +448,18 @@ var out = {};
     }
   }
 );
-console.log(out.a === out.b, out.a.fake, out.c === out.d, (new out.d).m());
+console.log(out.a === out.b, out.a.fake, out.c === out.d, (new out.d()).m());
 function outerReads() {
   var outerValue = Math.floor(10);
   var other = Math.floor(11);
-  return function(cb) {
+  return function (cb) {
     var s = 0;
     for (var i = 0; i < 3; i++) s += i;
     console.log(s);
     return cb();
-  }(
-    function() {
-      return outerValue * other;
-    }
-  );
+  }(function () {
+    return outerValue * other;
+  });
 }
 console.log(outerReads());
 ```

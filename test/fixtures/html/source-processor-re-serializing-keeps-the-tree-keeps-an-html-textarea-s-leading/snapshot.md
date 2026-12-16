@@ -24,7 +24,8 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[12,12]:expected-named-c
 ## prints {"mode":"beautify"}: code
 
 ```
-<textarea>y</textarea>
+<textarea>
+y</textarea>
 ```
 
 ## prints {"mode":"copy"}: code

@@ -30,8 +30,7 @@ warning[0,11]:expected-doctype-but-got-start-tag warning[40,43]:unexpected-start
 ## prints {"mode":"beautify"}: code
 
 ```
-<template
-><thead><template ></template></thead><a><T>&a;</T></a></template>
+<template><thead><template></template></thead><a><T>&a;</T></a></template>
 ```
 
 ## prints {"mode":"minify"}: code

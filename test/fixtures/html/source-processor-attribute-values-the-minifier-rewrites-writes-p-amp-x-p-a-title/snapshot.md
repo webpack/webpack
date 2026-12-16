@@ -27,7 +27,7 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p>&amp;#;x</p><a title='&amp;#;x'>t</a>
+<p>&amp;#;x</p><a title="&amp;#;x">t</a>
 ```
 
 ## prints {"mode":"minify"}: code

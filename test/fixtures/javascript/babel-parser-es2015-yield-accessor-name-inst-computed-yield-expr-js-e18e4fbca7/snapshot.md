@@ -55,6 +55,7 @@ function* g() {
       yieldSet = param;
     }
   }
+
   C = C_;
 }
 ```

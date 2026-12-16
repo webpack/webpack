@@ -218,65 +218,65 @@ Program[0,823] sourceType="module"
 ```
 var n = 0;
 (
-  function() {
+  function () {
     for (var key in { a: 1 }) n++;
-    return function(k) {
+    return function (k) {
       console.log("called", k, n);
     };
   }
 )()(5);
 (
-  function() {
+  function () {
     for (var key in { a: 1 }) n++;
     return {
       get x() {
         console.log("getter");
         return 1;
-      }
+      },
     };
   }
 )()
   .x;
 (
-  function() {
+  function () {
     for (var key in { a: 1 }) n++;
     return [
-      function() {
+      function () {
         console.log("element");
       }
     ];
   }
 )()[0]();
 (
-  function() {
+  function () {
     for (var key in { a: 1 }) n++;
     return {
-      m: function() {
+      m: function () {
         console.log("method", this.v);
       },
-      v: 7
+      v: 7,
     };
   }
 )()
   .m();
 if (n) (
-  function() {
-    return function() {
+  function () {
+    return function () {
       console.log("if");
     };
     function unused() {}
   }
 )()();
 (
-  function() {
+  function () {
     for (var key in { a: 1 }) n++;
     return console.log;
   }
 ).call(0)("call");
 (
-  function() {
+  function () {
     for (var key in { a: 1 }) n++;
-    return function() {
+    return function () {
       console.log("optional");
     };
   }

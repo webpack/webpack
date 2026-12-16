@@ -219,7 +219,7 @@ function values(B) {
   var a = f(14);
   var b = class extends B {},
   c =
-    function() {
+    function () {
       f(15);
     }();
   return 16;

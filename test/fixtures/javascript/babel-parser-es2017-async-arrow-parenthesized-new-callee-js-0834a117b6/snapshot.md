@@ -22,8 +22,8 @@ Program[0,45] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new (async () => {});
-new (async x => {});
+new (async () => {})();
+new (async (x) => {})();
 ```
 
 ## prints {"mode":"minify"}: code

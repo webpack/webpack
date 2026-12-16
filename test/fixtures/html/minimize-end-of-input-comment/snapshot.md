@@ -26,7 +26,13 @@ error[91,91]:eof-in-comment
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html><body><p>a conditional comment the input ends inside<!--[if IE 8]><p>x--></p></body></html>
+<!doctype html><html
+  ><body
+    ><p
+      >a conditional comment the input ends inside<!--[if IE 8]><p>x--></p
+    ></body
+  ></html
+>
 ```
 
 ## prints {"mode":"minify"}: code

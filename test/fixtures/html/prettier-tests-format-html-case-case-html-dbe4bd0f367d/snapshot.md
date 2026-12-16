@@ -44,21 +44,27 @@ Document[0,516]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><HTML CLASS="no-js mY-ClAsS"><HEAD>
-    <META CHARSET="utf-8">
-    <TITLE>My tITlE</TITLE>
-    <META NAME="description" content="My CoNtEnT">
-  </HEAD>
+<!doctype html>
+<html class="no-js mY-ClAsS">
+  <head>
+    <meta charset="utf-8" />
+    <title>My tITlE</title>
+    <meta name="description" content="My CoNtEnT" />
+  </head>
   <body>
-    <P>Hello world!<BR> This is HTML5 Boilerplate.</P>
-    <SCRIPT>
+    <p>Hello world!<br /> This is HTML5 Boilerplate.</p>
+    <script>
       window.ga = function () { ga.q.push(arguments) }; ga.q = []; ga.l = +new Date;
       ga('create', 'UA-XXXXX-Y', 'auto'); ga('send', 'pageview')
-    </SCRIPT>
-    <SCRIPT src="https://www.google-analytics.com/analytics.js" ASYNC DEFER></SCRIPT>
-  
+    </script>
+    <script
+      src="https://www.google-analytics.com/analytics.js"
+      async
+      defer
+    ></script>
+  </body>
+</html>
 
-</body></HTML>
 ```
 
 ## prints {"mode":"minify"}: code

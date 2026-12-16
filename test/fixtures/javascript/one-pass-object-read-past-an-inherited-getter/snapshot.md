@@ -71,7 +71,7 @@ Object.defineProperty(
       this.x = 2;
       return 5;
     },
-    configurable: true
+    configurable: true,
   }
 );
 function f() {

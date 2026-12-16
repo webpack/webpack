@@ -37,8 +37,10 @@ warning[0,24]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input data-value=one /><img src=two /><br data-value=three/><input data-value="four"/><input hidden/>
-<svg><rect style=color:red /></svg>
+<input data-value="one" /><img src="two" /><br data-value="three/" /><input
+  data-value="four"
+/><input hidden />
+<svg><rect style="color:red" /></svg>
 
 ```
 
@@ -54,19 +56,21 @@ warning[0,24]:expected-doctype-but-got-start-tag
 
 ```
 <input
-  data-value=one
+  data-value="one"
 /><img
-  src=two
+  src="two"
 /><br
-  data-value=three/
-><input
+  data-value="three/"
+/><input
   data-value="four"
 /><input
   hidden
 />
-<svg><rect
-  style=color:red
-/></svg>
+<svg
+  ><rect
+    style="color:red"
+  /></svg
+>
 
 ```
 
@@ -75,5 +79,13 @@ warning[0,24]:expected-doctype-but-got-start-tag
 ```
 <input data-value=one /><img src=two /><br data-value=three/><input data-value="four" /><input hidden />
 <svg><rect style=color:red /></svg>
+
+```
+
+## prints {"mode":"beautify","printWidth":120}: code
+
+```
+<input data-value="one" /><img src="two" /><br data-value="three/" /><input data-value="four" /><input hidden />
+<svg><rect style="color:red" /></svg>
 
 ```

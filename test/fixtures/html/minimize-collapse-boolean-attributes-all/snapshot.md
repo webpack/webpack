@@ -37,15 +37,17 @@ Document[0,290]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html lang="en"><head><title>t</title></head>
+<!doctype html>
+<html lang="en">
+<head><title>t</title></head>
 <body>
-<input checked="false" disabled="disabled">
+<input checked="false" disabled="disabled" />
 <script defer="no"></script>
 <p contenteditable="contenteditable">enumerated, so its value is the state</p>
 <p checked="false">not a boolean attribute here</p>
+</body>
+</html>
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

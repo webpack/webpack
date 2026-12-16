@@ -31,8 +31,23 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-length 363000, sha256 c443e70d70da1406
-<i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i
+length 386570, sha256 0a69d820e3f05e19
+<i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i
+  a
+  b
+></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i
+  a
+  b
+></i><i a b></i><i a b></i><i 
 …
-i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i>
+ a b></i><i
+  a
+  b
+></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i
+  a
+  b
+></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i
+  a
+  b
+></i><i a b></i>
 ```

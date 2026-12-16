@@ -37,7 +37,8 @@ Document[0,560]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><title>t</title>
+<!doctype html>
+<title>t</title>
 <!-- CSS Syntax 4.3.5 ends a string at the end of its input, so each value
      below is valid and the minifier writes the closing quote itself. A raw
      newline would end them as bad-strings instead, which is a different case

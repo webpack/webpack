@@ -75,13 +75,13 @@ Program[0,172] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {})(a(), b());
+(function () {})(a(), b());
 x(), (() => {})(...a), y();
-if (c) (function(a) {})(...a); else d();
-z = function() {}(a());
-(function({ a }) {})(b);
-(function(a = g()) {})(b);
-(async function() {})(b);
+if (c) (function (a) {})(...a); else d();
+z = function () {}(a());
+(function ({ a }) {})(b);
+(function (a = g()) {})(b);
+(async function () {})(b);
 ```
 
 ## prints {"mode":"minify"}: code

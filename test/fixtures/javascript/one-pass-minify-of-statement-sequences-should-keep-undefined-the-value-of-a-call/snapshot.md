@@ -57,13 +57,13 @@ Program[0,133] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var l = [];
     function t() {
       return void l.push(1);
     }
     function u() {
-      return function() {
+      return function () {
         l.push(2);
       }();
     }

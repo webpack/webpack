@@ -24,7 +24,7 @@ warning[0,47]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img referrerpolicy="origin-when-cross-origin">
+<img referrerpolicy="origin-when-cross-origin" />
 ```
 
 ## prints {"mode":"minify"}: code

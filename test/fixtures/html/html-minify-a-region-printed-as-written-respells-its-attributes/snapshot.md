@@ -37,7 +37,10 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[40,41]:unexpected-solidu
 ## prints {"mode":"beautify"}: code
 
 ```
-<b x="1"><table><tfoot a="" b='x' c="z"/ d="&#x7a;" e=""f=g h="&lt;%x" i="x y"><li><ul><li></table></b>
+<b x="1"
+  ><table
+    ><tfoot a="" b='x' c="z"/ d="&#x7a;" e=""f=g h="&lt;%x" i="x y"><li
+        ><ul><li></table></b>
 ```
 
 ## prints {"mode":"minify"}: code

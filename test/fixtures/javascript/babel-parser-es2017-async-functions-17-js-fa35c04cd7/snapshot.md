@@ -21,7 +21,7 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(a, async promise => await promise);
+f(a, async (promise) => await promise);
 ```
 
 ## prints {"mode":"minify"}: code

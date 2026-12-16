@@ -32,7 +32,13 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[53,62]:unexpected-cell-e
 ## prints {"mode":"beautify"}: code
 
 ```
-<body><table><tr><td><select><template>Foo</template></select></td></tr></tbody><caption>A</caption></table></body>
+<body
+  ><table
+    ><tr
+      ><td><select><template>Foo</template></select></td></tr
+    ></tbody><caption>A</caption></table
+  ></body
+>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,7 +28,7 @@ warning[26,29]:unexpected-start-tag-implies-table-voodoo warning[29,30]:unexpect
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><b>x y</b><table><tr></tr></table>
+<!doctype html><b>x y</b><table><tr></tr></table>
 ```
 
 ## prints {"mode":"minify"}: code

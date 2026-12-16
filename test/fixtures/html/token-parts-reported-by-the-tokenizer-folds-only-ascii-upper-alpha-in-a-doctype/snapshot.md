@@ -17,7 +17,7 @@ Document[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE HTML>
+<!doctype html>
 ```
 
 ## prints {"mode":"minify"}: code

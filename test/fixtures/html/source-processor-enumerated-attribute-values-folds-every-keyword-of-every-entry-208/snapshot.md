@@ -24,7 +24,7 @@ warning[0,32]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input formenctype="TEXT/PLAIN">
+<input formenctype="TEXT/PLAIN" />
 ```
 
 ## prints {"mode":"minify"}: code

@@ -197,6 +197,7 @@ function sloppy() {
   }
 }
 console.log(sloppy());
+
 function strict() {
   "use strict";
   value = 10;
@@ -208,6 +209,7 @@ function strict() {
   }
 }
 console.log(strict());
+
 function both(flag) {
   return [typeof first, typeof second].join();
   if (flag) {
@@ -217,6 +219,7 @@ function both(flag) {
   }
 }
 console.log(both(true));
+
 function loops() {
   for (var index = 0; index < 2; index++) {
     continue;
@@ -227,6 +230,7 @@ function loops() {
   return [index, last].join();
 }
 console.log(loops());
+
 function caught(error) {
   try {
     throw 1;

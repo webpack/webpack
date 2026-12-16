@@ -40,7 +40,7 @@ Program[0,74] sourceType="module"
 
 ```
 (
-  function(x = init()) {
+  function (x = init()) {
     var A = 4;
     function g() {
       return A;

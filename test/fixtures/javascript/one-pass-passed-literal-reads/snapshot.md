@@ -333,46 +333,46 @@ Program[0,950] sourceType="module"
 ```
 var o = { a: 1, b: 2 };
 console.log(
-  function(c) {
+  function (c) {
     return { x: c.a, y: c.b };
   }(o)
 );
 var p = { a: 1, b: 2 };
 console.log(
-  function(c, d) {
+  function (c, d) {
     return c.a + d.b;
   }(p, p)
 );
 var q = { a: 1, b: 2 };
 console.log(
-  function(c) {
+  function (c) {
     return c.a + c.b;
   }(q),
   q
 );
 var r = { a: 1, b: 2 };
 console.log(
-  function(c) {
+  function (c) {
     arguments[0] = { a: 9 };
     return c.a;
   }(r)
 );
 var s = { a: 1, b: 2 };
 console.log(
-  function(c) {
+  function (c) {
     c.a = 5;
     return c.a + c.b;
   }(s)
 );
 var t = { a: -1, b: 2 };
 console.log(
-  -function(c) {
+  -function (c) {
     return c.a;
   }(t)
 );
 try {
   console.log(
-    function(c) {
+    function (c) {
       return c.a + c.b;
     }(u)
   );
@@ -387,14 +387,14 @@ function pick(c) {
 console.log(pick(v));
 var w = { a: 1, b: 2 };
 (
-  function(c) {
+  function (c) {
     console.log(c.a, c.b);
   }
 )(w);
 console.log(w.a);
 var x = { a: 1, b: 2 };
 console.log(
-  function(c, d) {
+  function (c, d) {
     return c.a + d;
   }(x, x.b)
 );

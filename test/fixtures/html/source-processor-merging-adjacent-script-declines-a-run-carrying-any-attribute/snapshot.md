@@ -27,5 +27,5 @@ warning[0,17]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<script src=x.js>a()</script><script>b()</script>
+<script src="x.js">a()</script><script>b()</script>
 ```

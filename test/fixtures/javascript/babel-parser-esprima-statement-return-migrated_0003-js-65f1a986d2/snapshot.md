@@ -21,7 +21,7 @@ Program[0,29] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     return x * y;
   }
 );

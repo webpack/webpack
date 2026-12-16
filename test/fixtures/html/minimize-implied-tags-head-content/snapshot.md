@@ -30,8 +30,11 @@ warning[0,16]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<html lang="en"><head><title>H</title></head><body><noscript>n</noscript><p>after</p>
-</body></html>
+<html lang="en"
+  ><head><title>H</title></head
+  ><body><noscript>n</noscript><p>after</p></body></html
+>
+
 ```
 
 ## prints {"mode":"minify"}: code

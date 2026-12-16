@@ -407,7 +407,7 @@ function a() {
   return l;
 }
 function b() {
-  let { p, q = 1, r = function() {} } = { p: 1 };
+  let { p, q = 1, r = function () {} } = { p: 1 };
   return p;
 }
 function c(o) {
@@ -423,13 +423,12 @@ function e() {
   return y;
 }
 function f() {
-  var { x, y } =
-    {
-      get y() {
-        return g();
-      },
-      x: 1
-    };
+  var { x, y } = {
+    get y() {
+      return g();
+    },
+    x: 1,
+  };
   return x;
 }
 function h() {

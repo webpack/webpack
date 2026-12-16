@@ -107,15 +107,16 @@ Program[0,611] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-_ =
-  `\n  <div>${long_cond && long_cond && long_cond && long_cond &&
-    long_cond ? "content" : ""}</div>\n`;
-_ =
-  `\n  <div>${long_cond && long_cond && long_cond && long_cond &&
-    long_cond ? "content" : ""}</div>\n`;
-_ =
-  `\n  <div>${long_cond && long_cond && long_cond && long_cond &&
-    long_cond ? "content" : ""}</div>\n`;
+_ = `
+  <div>${long_cond && long_cond && long_cond && long_cond && long_cond ? "content" : ""}</div>
+`;
+_ = `
+  <div>${long_cond && long_cond && long_cond && long_cond && long_cond ? "content" : ""}</div>
+`;
+_ = `
+  <div>${long_cond && long_cond && long_cond && long_cond && long_cond ? "content" : ""}</div>
+`;
+
 _ = unknown`
   <div>${long_cond && long_cond && long_cond && long_cond && long_cond ? "content" : ""}</div>
 `;

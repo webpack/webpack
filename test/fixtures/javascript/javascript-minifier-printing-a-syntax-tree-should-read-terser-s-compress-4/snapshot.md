@@ -32,7 +32,7 @@ Program[0,45] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var a = f();
     console.info(a);
     g();

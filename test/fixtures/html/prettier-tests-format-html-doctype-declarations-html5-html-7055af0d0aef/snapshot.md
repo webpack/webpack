@@ -29,15 +29,17 @@ Document[0,181]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><head>
+<!doctype html>
+<html>
+  <head>
     <title>An HTML standard template</title>
-    <meta charset="utf-8"/>
+    <meta charset="utf-8" />
   </head>
   <body>
     <p>… Your HTML content here …</p>
-  
+  </body>
+</html>
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

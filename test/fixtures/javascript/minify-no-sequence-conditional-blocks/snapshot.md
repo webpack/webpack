@@ -106,6 +106,7 @@ function run(test) {
 }
 run(true);
 run(false);
+
 function guarded(test) {
   if (test) {
     console.log("before class");

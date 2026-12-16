@@ -34,7 +34,9 @@ Document[0,490]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><head>
+<!doctype html>
+<html>
+  <head>
     <title>SVG</title>
   </head>
   <body>
@@ -48,7 +50,7 @@ element.fillStyle = 'currentColor'
 }
 });
 </script>
-<style >
+<style>
     polygon { fill: black }
 
     div {
@@ -59,9 +61,9 @@ element.fillStyle = 'currentColor'
     }
   </style>
 </svg>
-  
+  </body>
+</html>
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

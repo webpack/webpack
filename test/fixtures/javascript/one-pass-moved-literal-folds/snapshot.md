@@ -171,9 +171,9 @@ console.log(joined());
 function Made() {
   this.x = 1;
 }
-new Made;
+new Made();
 console.log(
-  function() {
+  function () {
     return new Made(0);
   }()
     .x
@@ -181,7 +181,7 @@ console.log(
 var flag = 0;
 var calls = [];
 console.log(
-  function() {
+  function () {
     log("first");
     return true && (flag ? log(1, 2) : log("second"));
   }(),
@@ -196,11 +196,9 @@ function called(read) {
   return value === "pork";
 }
 console.log(
-  called(
-    function() {
-      return "pork";
-    }
-  )
+  called(function () {
+    return "pork";
+  })
 );
 ```
 

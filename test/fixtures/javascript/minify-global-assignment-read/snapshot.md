@@ -104,7 +104,7 @@ Object.defineProperty(
     },
     set(next) {
       console.log(next);
-    }
+    },
   }
 );
 function read(next) {

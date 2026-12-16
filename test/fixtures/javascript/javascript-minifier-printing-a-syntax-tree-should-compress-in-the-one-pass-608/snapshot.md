@@ -90,14 +90,12 @@ function f(a) {
   var n = { a: a, b: b };
   return n;
 }
-f(
-  () => {
-    if (!1) return; else if (!1) {
-      return;
-    } else {}
-    g();
-  }
-);
+f(() => {
+  if (!1) return; else if (!1) {
+    return;
+  } else {}
+  g();
+});
 ```
 
 ## prints {"mode":"minify"}: code

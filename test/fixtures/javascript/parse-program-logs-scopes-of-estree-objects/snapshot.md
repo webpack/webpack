@@ -79,9 +79,9 @@ function f(c, d) {
     return h;
   }
 );
-(async function() {});
+(async function () {});
 (async function i() {});
-async j => j;
+async (j) => j;
 ({ k: 1, l: l });
 switch (m) {
   case 1:

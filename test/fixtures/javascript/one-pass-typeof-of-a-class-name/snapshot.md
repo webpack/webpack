@@ -136,7 +136,7 @@ function effectful() {
 }
 function constructed() {
   class Made {}
-  return [typeof Made, new Made instanceof Made];
+  return [typeof Made, new Made() instanceof Made];
 }
 function reassigned() {
   class Moved {}

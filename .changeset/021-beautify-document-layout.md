@@ -2,4 +2,4 @@
 "webpack": minor
 ---
 
-Add shared syntax beautify layouts and normalize CSS formatting and token gaps.
+Improve shared beautify layouts and embedded formatting in HTML.

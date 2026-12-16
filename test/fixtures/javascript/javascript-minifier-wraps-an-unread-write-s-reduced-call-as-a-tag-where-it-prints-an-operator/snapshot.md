@@ -1062,7 +1062,7 @@ function h() {
 }
 function k(f) {
   var t;
-  return (t = (() => new f)())`x`;
+  return (t = (() => new f())())`x`;
 }
 function u(f) {
   var t;
@@ -1215,15 +1215,14 @@ function C() {
   return tag;
 }
 var seen = [];
-var recorder =
-  {
-    toString: function() {
-      seen.push("toString");
-      return "2";
-    }
-  };
+var recorder = {
+  toString: function () {
+    seen.push("toString");
+    return "2";
+  },
+};
 function reads(run) {
-  return function() {
+  return function () {
     seen = [];
     try {
       run(recorder);
@@ -1234,72 +1233,72 @@ function reads(run) {
   };
 }
 [
-  function() {
+  function () {
     return a(tag);
   },
-  function() {
+  function () {
     return b(tag);
   },
-  function() {
+  function () {
     return c(tag, tag);
   },
-  function() {
+  function () {
     return d(true, tag, tag);
   },
-  function() {
+  function () {
     return e(tag);
   },
-  function() {
+  function () {
     return g(tag);
   },
-  function() {
+  function () {
     return h();
   },
-  function() {
+  function () {
     return k(C);
   },
-  function() {
+  function () {
     return m({ f: tag });
   },
-  function() {
+  function () {
     return n(tag);
   },
-  function() {
+  function () {
     return p(C);
   },
-  function() {
+  function () {
     return q(tag, 0);
   },
-  function() {
+  function () {
     return r(tag);
   },
-  function() {
+  function () {
     return s(C);
   },
-  function() {
+  function () {
     return u(tag);
   },
-  function() {
+  function () {
     return v();
   },
-  function() {
+  function () {
     return w({ "x-y": tag });
   },
-  function() {
+  function () {
     return y({ k: tag });
   },
-  function() {
+  function () {
     return z({ k: tag });
   },
   f1,
   f2,
-  function() {
+  function () {
     return f3(tag, C);
   },
-  function() {
+  function () {
     return f4({ f: tag });
   },
-  function() {
+  function () {
     return f5(tag);
   },
   f8,
@@ -1309,13 +1308,13 @@ function reads(run) {
   n2,
   n3,
   n4,
-  function() {
+  function () {
     return c1({ m: tag });
   },
-  function() {
+  function () {
     return c2({ m: tag });
   },
-  function() {
+  function () {
     return c3({ m: tag });
   },
   reads(o1),
@@ -1323,15 +1322,13 @@ function reads(run) {
   reads(o3),
   reads(o4),
   reads(o5)
-].forEach(
-  function(run, i) {
-    try {
-      console.log(i, String(run()));
-    } catch (err) {
-      console.log(i, err.constructor.name);
-    }
+].forEach(function (run, i) {
+  try {
+    console.log(i, String(run()));
+  } catch (err) {
+    console.log(i, err.constructor.name);
   }
-);
+});
 ```
 
 ## prints {"mode":"minify"}: code

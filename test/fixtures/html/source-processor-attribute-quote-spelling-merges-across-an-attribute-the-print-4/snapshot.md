@@ -27,5 +27,5 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<script type=module>var a=1</script><script>var b=2</script>
+<script type="module">var a=1</script><script>var b=2</script>
 ```

@@ -55,9 +55,9 @@ Program[0,157] sourceType="module"
 ```
 var A = class {}, B = class {};
 (
-  function(q) {
+  function (q) {
     var r = class extends(q ? A : B){};
-    console.log(typeof r, new r instanceof A);
+    console.log(typeof r, new r() instanceof A);
   }
 )(Math.random() < 2);
 ```

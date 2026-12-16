@@ -29,13 +29,15 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[0,9]:unexpected-start-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<math/><h2><a href=x><input><source><mi></mi></a></h2>
+<math /><h2><a href="x"><input /><source /><mi></mi></a></h2>
 ```
 
 ## prints {"mode":"beautify","fragmentContext":"table"}: code
 
 ```
-<caption><math/><h2><a href=x><input></a></h2></caption><source><thead></thead><mi></mi>
+<caption
+  ><math /><h2><a href="x"><input /></a></h2></caption
+><source /><thead></thead><mi></mi>
 ```
 
 ## prints {"mode":"minify","fragmentContext":"table"}: code

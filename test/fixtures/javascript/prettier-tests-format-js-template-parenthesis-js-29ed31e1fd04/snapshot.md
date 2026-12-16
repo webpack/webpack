@@ -136,10 +136,10 @@ async function f() {
 b()``;
 (class {})``;
 (b ? c : d)``;
-(function() {})``;
+(function () {})``;
 (b || c)``;
 b.c``;
-(new B)``;
+(new B())``;
 ({})``;
 (b, c)``;
 ````;

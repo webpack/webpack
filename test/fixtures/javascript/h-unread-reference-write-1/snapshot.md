@@ -177,7 +177,7 @@ function j() {
 function k() {
   var t;
   f(t = o.f);
-  return function() {
+  return function () {
     return t;
   };
 }

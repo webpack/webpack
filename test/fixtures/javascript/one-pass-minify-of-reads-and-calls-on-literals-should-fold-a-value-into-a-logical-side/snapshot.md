@@ -216,18 +216,18 @@ function called(a, b) {
 log.push(
   first(
     {
-      g: function() {
+      g: function () {
         log.push("g");
         return 0;
-      }
+      },
     },
     { p: "p" }
   ),
   both(
     {
-      g: function() {
+      g: function () {
         return 0;
-      }
+      },
     },
     { p: "q" }
   ),
@@ -235,10 +235,10 @@ log.push(
   kind(0),
   called(
     {
-      g: function() {
+      g: function () {
         log.push("called");
         return 0;
-      }
+      },
     },
     { p: "s" }
   )

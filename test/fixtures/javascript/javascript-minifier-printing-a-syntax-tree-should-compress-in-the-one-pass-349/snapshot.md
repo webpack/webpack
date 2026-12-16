@@ -34,8 +34,8 @@ Program[0,54] sourceType="module"
 ```
 function f() {
   (
-    function(o) {
-      h(function() {});
+    function (o) {
+      h(function () {});
       g(o);
     }
   )([1]);

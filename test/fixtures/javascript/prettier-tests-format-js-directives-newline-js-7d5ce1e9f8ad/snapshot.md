@@ -23,7 +23,9 @@ Program[0,53] sourceType="module"
 
 ```
 "use strict";
+
 import a from "a";
+
 a();
 ```
 

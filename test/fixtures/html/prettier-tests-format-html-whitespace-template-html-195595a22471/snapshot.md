@@ -43,7 +43,9 @@ warning[0,10]:expected-doctype-but-got-start-tag
 </template>
 
 <template>
-  <template>foooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo</template>
+  <template
+    >foooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo</template
+  >
 </template>
 
 ```

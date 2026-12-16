@@ -25,7 +25,9 @@ error[67,67]:eof-in-tag warning[67,67]:expected-closing-tag-but-got-eof
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html><body><div>an end tag the input ends inside</div></body></html>
+<!doctype html><html
+  ><body><div>an end tag the input ends inside</div></body></html
+>
 ```
 
 ## prints {"mode":"minify"}: code

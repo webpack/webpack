@@ -26,6 +26,7 @@ Program[0,56] sourceType="module"
 
 ```
 var msg = "hello world";
+
 module.exports.message = msg;
 ```
 

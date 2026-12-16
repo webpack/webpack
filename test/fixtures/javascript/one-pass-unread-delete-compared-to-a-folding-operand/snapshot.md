@@ -43,7 +43,7 @@ Program[0,172] sourceType="module"
 
 ```
 var picked =
-  function(key) {
+  function (key) {
     switch (key) {
       case delete (0, "unused") < ("text" && Infinity):
       return "matched";

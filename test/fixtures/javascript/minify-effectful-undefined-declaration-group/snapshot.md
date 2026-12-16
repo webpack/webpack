@@ -138,26 +138,24 @@ function alone(object, target) {
   const only = void object.first;
   return target.send(only);
 }
-var object =
-  {
-    get first() {
-      console.log("first");
-      return 1;
-    },
-    get second() {
-      console.log("second");
-      return 2;
-    }
-  };
-var target =
-  {
-    get send() {
-      console.log("callee");
-      return function(value) {
-        console.log(JSON.stringify(value));
-      };
-    }
-  };
+var object = {
+  get first() {
+    console.log("first");
+    return 1;
+  },
+  get second() {
+    console.log("second");
+    return 2;
+  },
+};
+var target = {
+  get send() {
+    console.log("callee");
+    return function (value) {
+      console.log(JSON.stringify(value));
+    };
+  },
+};
 joined(object, target);
 alone(object, target);
 ```

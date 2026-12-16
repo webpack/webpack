@@ -24,7 +24,7 @@ Program[0,30] sourceType="module"
 
 ```
 (
-  function(DEBUG) {
+  function (DEBUG) {
     g(DEBUG);
   }
 )(h);

@@ -55,6 +55,7 @@ Program[0,468] sourceType="module"
 
 ```
 target = a ? b : c ?? d;
+
 target = a ? b : root.head ?? root.ownerDocument.head;
 target = root.host ? root : root.head ?? root.ownerDocument.head;
 ```

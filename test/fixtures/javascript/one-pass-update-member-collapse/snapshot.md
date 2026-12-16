@@ -239,22 +239,21 @@ Program[0,725] sourceType="module"
 ```
 var obj = { o: { a: 1 } };
 (
-  function(o) {
+  function (o) {
     o.a++;
   }
 )(obj.o);
 console.log(obj.o.a);
 var log = [];
-var held =
-  {
-    get o() {
-      log.push("get");
-      return this.inner;
-    },
-    inner: { a: 1 }
-  };
+var held = {
+  get o() {
+    log.push("get");
+    return this.inner;
+  },
+  inner: { a: 1 },
+};
 (
-  function(o) {
+  function (o) {
     --o.a;
   }
 )(held.o);
@@ -264,7 +263,7 @@ function reset() {
   return "a";
 }
 (
-  function(o) {
+  function (o) {
     o[reset()]++;
   }
 )(obj.o);
@@ -276,13 +275,13 @@ function declared() {
 }
 declared();
 for (var i = 0; i < 2; i++) (
-  function(o) {
+  function (o) {
     o.a++;
   }
 )(obj.o);
 console.log(obj.o.a);
 (
-  function(o) {
+  function (o) {
     arguments[0] = { a: 5 };
     o.a++;
     console.log(o.a);

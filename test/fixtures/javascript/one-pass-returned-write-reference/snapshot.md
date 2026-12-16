@@ -214,14 +214,13 @@ function member(x) {
   return seen = x.y, seen;
 }
 console.log(member({ y: 1 }), member({ y: 2 }));
-var accessor =
-  {
-    get p() {
-      console.log("get");
-      return 3;
-    },
-    m: function() {}
-  };
+var accessor = {
+  get p() {
+    console.log("get");
+    return 3;
+  },
+  m: function () {},
+};
 function getter(o) {
   var seen;
   return seen = o.p, seen;
@@ -238,7 +237,7 @@ function closure(x) {
     return seen;
   }
   var value =
-    function() {
+    function () {
       return seen = x.y, seen;
     }();
   return [value, read()];

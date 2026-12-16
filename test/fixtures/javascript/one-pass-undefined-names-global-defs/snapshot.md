@@ -59,7 +59,7 @@ function sample() {
 sample();
 console.log(undefined);
 (
-  function(missing) {
+  function (missing) {
     console.log(missing === undefined, undefined === 7);
   }
 )();

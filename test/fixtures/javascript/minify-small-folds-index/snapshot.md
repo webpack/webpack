@@ -1273,72 +1273,71 @@ Program[0,7064] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var show =
-  function(value) {
-    if (typeof value === "function") return "[function]";
-    try {
-      return String(
-        JSON.stringify(
-          value,
-          function(key, one) {
-            return typeof one === "bigint" ? one + "n" : typeof one ===
-              "function" ? "[function]" : typeof one === "number" &&
-              (
-                  one !== one || one === Infinity ||
-                  one === -Infinity || one === 0 && 1 / one === -Infinity
-                ) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
-          }
-        )
-      );
-    } catch (error) {
-      return String(value);
-    }
-  };
-var it =
-  function(title, body) {
-    console.log("it", title);
-    try {
-      body(function() {});
-    } catch (error) {
-      console.log("throws", error && error.name);
-    }
-  };
-var expect =
-  function(value) {
-    var matchers =
-      new Proxy(
-        {},
-        {
-          get: function(target, name) {
-            if (
-              name === "not" || name === "resolves" || name === "rejects"
-            ) return matchers;
-            return function() {
-              if (/Snapshot$/.test(name)) return;
-              if (/^toThrow/.test(name) && typeof value === "function") {
-                try {
-                  console.log(name, "returns", show(value()));
-                } catch (error) {
-                  console.log(name, "throws", error && error.name);
-                }
-                return;
+var show = function (value) {
+  if (typeof value === "function") return "[function]";
+  try {
+    return String(
+      JSON.stringify(value, function (key, one) {
+        return typeof one === "bigint" ? one + "n" : typeof one ===
+          "function" ? "[function]" : typeof one === "number" &&
+          (
+              one !== one || one === Infinity || one === -Infinity || one ===
+                  0 &&
+                1 / one === -Infinity
+            ) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
+      })
+    );
+  } catch (error) {
+    return String(value);
+  }
+};
+var it = function (title, body) {
+  console.log("it", title);
+  try {
+    body(function () {});
+  } catch (error) {
+    console.log("throws", error && error.name);
+  }
+};
+var expect = function (value) {
+  var matchers =
+    new Proxy(
+      {},
+      {
+        get: function (target, name) {
+          if (
+            name === "not" || name === "resolves" || name === "rejects"
+          ) return matchers;
+          return function () {
+            if (/Snapshot$/.test(name)) return;
+            if (/^toThrow/.test(name) && typeof value === "function") {
+              try {
+                console.log(name, "returns", show(value()));
+              } catch (error) {
+                console.log(name, "throws", error && error.name);
               }
-              console.log(name, show(value));
-            };
-          }
-        }
-      );
-    return matchers;
-  };
+              return;
+            }
+            console.log(name, show(value));
+          };
+        },
+      }
+    );
+  return matchers;
+};
+
 var ran = [];
+
 function track(value) {
   ran.push(value);
   return value;
 }
+
 function characters(index) {
   var at = 1;
   return ["ab"[1], "ab"[at], "ab"["length"], "ab"[5], "ab"[index], "ab"["x"]];
 }
+
 function templates(name) {
   var both = `say "hi" it's`;
   var plain = `plain`;
@@ -1346,6 +1345,7 @@ function templates(name) {
   `statement`;
   return [plain, both, tagged, `${name}!`, String(`\${ beep }`)];
 }
+
 function patternDefaults(source, empty) {
   var [first = void 0, second = 2] = source;
   var { known = undefined, renamed: other = void 0, given = 4 } = empty;
@@ -1370,6 +1370,7 @@ function patternDefaults(source, empty) {
     Holder.prototype.method.length
   ];
 }
+
 function holes(index) {
   return [
     typeof [1, 2, , 3][2],
@@ -1383,15 +1384,17 @@ function holes(index) {
     [1, , 2][1] === void 0
   ];
 }
+
 function truthy(log) {
   var made = [1] && "array";
   var pattern = /a/ || log.push("never");
-  var fn = function() {} && "function";
+  var fn = function () {} && "function";
   var object = {} && "object";
   var runs = [track("made")] && "runs";
   var unset = (unset || { size: 1 }).size;
   return [made, typeof pattern, fn, object, runs, unset];
 }
+
 function deletes(object, flag) {
   return [
     delete (1 ? void 0 : object),
@@ -1402,6 +1405,7 @@ function deletes(object, flag) {
     object.p
   ];
 }
+
 function deadVars() {
   var off = 0;
   if (off) {
@@ -1413,7 +1417,7 @@ function deadVars() {
     for (var key in {}) ;
     var first;
     (
-      function() {
+      function () {
         var inner;
       }
     )();
@@ -1423,6 +1427,7 @@ function deadVars() {
   }
   return [typeof first, named, last, rest, key];
 }
+
 function deadFunction(flag) {
   var off = 0;
   var on = 1;
@@ -1445,6 +1450,7 @@ function deadFunction(flag) {
     typeof commented
   ];
 }
+
 function loops(limit, thrown) {
   var count = 0;
   function step() {
@@ -1478,6 +1484,7 @@ function loops(limit, thrown) {
   } while (1);
   return count;
 }
+
 function neverCalled() {
   do {} while (1);
   do {
@@ -1487,6 +1494,7 @@ function neverCalled() {
     track("loop");
   } while (1);
 }
+
 function switches(log, done) {
   found: {
     log.push("before");
@@ -1520,6 +1528,7 @@ function switches(log, done) {
   }
   return log;
 }
+
 it(
   "should fold a string's character, and print a template as a string where shorter",
   () => {
@@ -1529,6 +1538,7 @@ it(
     );
   }
 );
+
 it(
   "should drop a default of `undefined` in a pattern, but a parameter's own",
   () => {
@@ -1537,6 +1547,7 @@ it(
     );
   }
 );
+
 it(
   "should read a hole of an array literal at a known index as `void 0`",
   () => {
@@ -1557,6 +1568,7 @@ it(
     expect(ran).toEqual(["hole"]);
   }
 );
+
 it(
   "should read an array, object, function or regular expression made in place as truthy",
   () => {
@@ -1567,14 +1579,13 @@ it(
     expect(ran).toEqual(["made"]);
   }
 );
-it(
-  "should fold a `delete` of a conditional whose test is known",
-  () => {
-    expect(deletes({ p: 1 }, ran.length === 0)).toEqual(
-      [true, true, true, true, true, 1]
-    );
-  }
-);
+
+it("should fold a `delete` of a conditional whose test is known", () => {
+  expect(deletes({ p: 1 }, ran.length === 0)).toEqual(
+    [true, true, true, true, true, 1]
+  );
+});
+
 it(
   "should print an `if` known false as the `var` names its branch declares that something reads",
   () => {
@@ -1588,6 +1599,7 @@ it(
     expect(ran).toEqual([]);
   }
 );
+
 it(
   "should print a `do` loop forever as `for(;;)` with its body unbraced",
   () => {
@@ -1597,24 +1609,19 @@ it(
     expect(typeof neverCalled).toBe("function");
   }
 );
-it(
-  "should print a folded `switch` bare in a block keeping its braces",
-  () => {
-    expect(switches([], false)).toEqual(
-      ["before", "one", "two", "try", "after", "body", "end"]
-    );
-    expect(switches([], true)).toEqual(
-      ["before", "one", "bare", "again", "try"]
-    );
-  }
-);
+
+it("should print a folded `switch` bare in a block keeping its braces", () => {
+  expect(switches([], false)).toEqual(
+    ["before", "one", "two", "try", "after", "body", "end"]
+  );
+  expect(switches([], true)).toEqual(["before", "one", "bare", "again", "try"]);
+});
+
 it(
   "should print the branch a known test keeps in a chunk declaring nothing dead",
-  () => import("./other").then(
-    ({ default: pick }) => {
-      expect(pick([])).toEqual(["kept"]);
-    }
-  )
+  () => import("./other").then(({ default: pick }) => {
+    expect(pick([])).toEqual(["kept"]);
+  })
 );
 ```
 

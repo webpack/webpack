@@ -51,7 +51,7 @@ Program[0,149] sourceType="module"
 var c = 0;
 var list = [1];
 (
-  function() {
+  function () {
     try {} catch (error) {
       var value;
     }

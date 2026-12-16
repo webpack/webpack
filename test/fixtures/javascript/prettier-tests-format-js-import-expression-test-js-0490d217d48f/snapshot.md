@@ -26,7 +26,7 @@ Program[0,57] sourceType="module"
 
 ```
 import("module.js");
-import("module.js").then(a => a);
+import("module.js").then((a) => a);
 ```
 
 ## prints {"mode":"minify"}: code

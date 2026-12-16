@@ -41,11 +41,11 @@ Program[0,113] sourceType="module"
 ```
 function f(o) {
   return [
-    typeof function() {
+    typeof function () {
       return undeclaredX;
     }(),
     delete (() => o.p)(),
-    (x => x.m)(o)()
+    ((x) => x.m)(o)()
   ];
 }
 ```

@@ -86,13 +86,16 @@ this._cumulativeHeights &&
         this._provider.fastHeight(i + this._firstVisibleIndex)
     ) >
     1;
+
 foooooooooooooooooooooooooooooooooooooooooooooooooooooooooo(
     aaaaaaaaaaaaaaaaaaa
   ) +
   a;
+
 const isPartOfPackageJSON =
   dependenciesArray.indexOf(dependencyWithOutRelativePath.split("/")[0]) !== -1;
-defaultContent.filter(defaultLocale => {})[0] || null;
+
+defaultContent.filter((defaultLocale) => {})[0] || null;
 ```
 
 ## prints {"mode":"minify"}: code

@@ -33,7 +33,8 @@ warning[0,3]:expected-doctype-but-got-start-tag
 
 ```
 <p>a</p>
-<pre>x</pre><p> é&amp;</p>b<textarea>
+<pre>
+x</pre><p> é&amp;</p>b<textarea>
 
 </textarea>
 ```

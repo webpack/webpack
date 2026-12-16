@@ -23,7 +23,7 @@ warning[0,14]:character-reference-outside-unicode-range warning[0,14]:expected-d
 ## prints {"mode":"beautify"}: code
 
 ```
-�
+&#99999999999;
 ```
 
 ## prints {"mode":"copy"}: code

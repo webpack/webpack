@@ -22,7 +22,7 @@ Program[0,34] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new class {};
+new class {}();
 new Ctor(class {});
 ```
 

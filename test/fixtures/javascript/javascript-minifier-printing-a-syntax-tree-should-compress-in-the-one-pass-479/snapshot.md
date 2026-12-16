@@ -432,7 +432,7 @@ function z8() {
 }
 function z9() {
   const a = [1, 2];
-  f(a[0], new a[1]);
+  f(a[0], new a[1]());
 }
 function y2() {
   const a = [1, 2];

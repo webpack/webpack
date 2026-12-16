@@ -19,7 +19,7 @@ Program[0,12] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x => y => 42;
+(x) => (y) => 42;
 ```
 
 ## prints {"mode":"minify"}: code

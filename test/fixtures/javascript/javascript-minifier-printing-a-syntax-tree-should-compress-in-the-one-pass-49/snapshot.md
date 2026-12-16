@@ -65,11 +65,11 @@ Program[0,154] sourceType="module"
 
 ```
 function f() {
-  var g = function() {};
+  var g = function () {};
   (g || h)();
-  var k = function() {};
+  var k = function () {};
   k ? 1 : 2;
-  var m = function() {};
+  var m = function () {};
   m`t`;
   var p = class {};
   p, 1;

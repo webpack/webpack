@@ -38,7 +38,9 @@ Program[0,352] sourceType="module"
 
 ```
 verylongidentifierthatwillwrap123123123123123(a.b.c);
+
 call(a.b);
+
 call(a(1, 2, 3).c);
 ```
 

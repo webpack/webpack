@@ -25,7 +25,9 @@ warning[0,63]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<style type="&#x74;&#x65;&#x78;&#x74;&#x2f;&#x63;&#x73;&#x73;">.a {  color : red ; }</style>
+<style type="&#x74;&#x65;&#x78;&#x74;&#x2f;&#x63;&#x73;&#x73;"
+  >.a {  color : red ; }</style
+>
 ```
 
 ## prints {"mode":"minify"}: code

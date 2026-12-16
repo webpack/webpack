@@ -40,7 +40,7 @@ Program[0,78] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     eval("g()");
     var A = 4;
     function g() {

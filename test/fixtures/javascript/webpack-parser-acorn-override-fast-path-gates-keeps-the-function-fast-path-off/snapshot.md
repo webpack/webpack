@@ -30,7 +30,7 @@ Program[0,51] sourceType="module"
 function f(a) {
   return a;
 }
-const g = x => x + 1;
+const g = (x) => x + 1;
 ```
 
 ## prints {"mode":"minify"}: code

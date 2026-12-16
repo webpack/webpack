@@ -282,13 +282,11 @@ Program[0,1400] sourceType="module"
 
 ```
 var callable =
-  (value => value)(
-    function(first, second) {
-      return 1;
-    }
-  );
-var constructor = (value => value)(class {});
-var arrow = (value => value)((first, second) => first);
+  ((value) => value)(function (first, second) {
+    return 1;
+  });
+var constructor = ((value) => value)(class {});
+var arrow = ((value) => value)((first, second) => first);
 console.log(
   "returned",
   callable.name,
@@ -297,49 +295,55 @@ console.log(
   arrow.name,
   arrow.length
 );
+
 var object =
-  function(value) {
+  function (value) {
     return { value: value };
-  }(function() {});
+  }(function () {});
 var classObject =
-  function(value) {
+  function (value) {
     return { value: value };
   }(class {});
 console.log("properties", object.value.name, classObject.value.name);
+
 (
-  function(value = (item => item)(function() {})) {
+  function (value = ((item) => item)(function () {})) {
     console.log("default", value.name);
   }
 )();
+
 class Holder {
-  value=(item => item)(function() {});
-  static value=(item => item)(class {});
+  value=((item) => item)(function () {});
+  static value=((item) => item)(class {});
 }
-console.log("fields", (new Holder).value.name, Holder.value.name);
+console.log("fields", (new Holder()).value.name, Holder.value.name);
+
 var observed =
-  (value => value)(
+  ((value) => value)(
     class {
       static initial=this.name;
     }
   );
 console.log("class initialization", observed.name, observed.initial);
+
 function identity(value) {
   return value;
 }
-var indirect = identity(function() {});
+var indirect = identity(function () {});
 console.log("declaration", indirect.name);
+
 var prefixed =
-  function(value) {
+  function (value) {
     console.log("prefix");
     return value;
-  }(function() {});
+  }(function () {});
 console.log("prefix value", prefixed.name);
-var direct = function() {};
+
+var direct = function () {};
 var named = function Original() {};
-var DirectClass =
-  class {
-    static initial=this.name;
-  };
+var DirectClass = class {
+  static initial=this.name;
+};
 console.log(
   "kept",
   direct.name,

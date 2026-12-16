@@ -74,23 +74,21 @@ Program[0,143] sourceType="module"
 
 ```
 function* o(g, a) {
-  g(
-    function() {
-      var n = !r;
-      a();
-      return n;
-    }
-  );
+  g(function () {
+    var n = !r;
+    a();
+    return n;
+  });
   yield 0;
   var r = 1;
 }
 let i,
 t =
   o(
-    function(f) {
+    function (f) {
       i = f;
     },
-    function() {
+    function () {
       t.next();
     }
   );

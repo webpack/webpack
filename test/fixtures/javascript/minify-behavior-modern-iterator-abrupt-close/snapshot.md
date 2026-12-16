@@ -275,14 +275,14 @@ function iterable(values, throws) {
         },
         get return() {
           events.push("get return");
-          return function() {
+          return function () {
             events.push("return");
             if (throws) throw new RangeError("closing");
             return { done: true };
           };
-        }
+        },
       };
-    }
+    },
   };
 }
 function fail() {

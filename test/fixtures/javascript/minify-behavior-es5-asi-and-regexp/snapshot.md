@@ -121,7 +121,7 @@ function absent() {
 var value = 1;
 var object = { number: 2 };
 (
-  function() {
+  function () {
     value += object.number;
   }
 )();

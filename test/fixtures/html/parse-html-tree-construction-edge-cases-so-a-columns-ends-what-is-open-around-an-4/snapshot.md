@@ -25,7 +25,7 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[16,16]:expected-closing-
 ## prints {"mode":"beautify"}: code
 
 ```
-<select><li></li><hr></select>
+<select><li></li><hr /></select>
 ```
 
 ## prints {"mode":"copy"}: code

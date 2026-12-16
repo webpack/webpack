@@ -36,7 +36,7 @@ Program[0,74] sourceType="module"
 
 ```
 var ä = 1, 𐊧 = 2;
-f(typeof ä, ä in 𐊧, void 𐊧, new ä, ä instanceof ä);
+f(typeof ä, ä in 𐊧, void 𐊧, new ä(), ä instanceof ä);
 ```
 
 ## prints {"mode":"minify"}: code

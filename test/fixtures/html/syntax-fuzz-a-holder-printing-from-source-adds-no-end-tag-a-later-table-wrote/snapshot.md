@@ -32,7 +32,7 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[13,18]:non-void-html-ele
 ## prints {"mode":"beautify"}: code
 
 ```
-<big ><table><tr/><li><ul><li><table/</big>
+<big><table><tr /><li><ul><li><table/</big>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -34,7 +34,7 @@ function f(x, g) {
     {
       get a() {
         return 1;
-      }
+      },
     }.a
   ];
 }

@@ -26,7 +26,7 @@ Program[0,56] sourceType="module"
 
 ```
 (
-  function*() {
+  function* () {
     function f(_ = () => null) {}
     yield;
   }

@@ -71,11 +71,11 @@ Object.defineProperty(
     set() {
       hits++;
     },
-    configurable: true
+    configurable: true,
   }
 );
 ({}).x = 1;
-(function() {}).x = 2;
+(function () {}).x = 2;
 console.log(hits);
 delete Object.prototype.x;
 ```

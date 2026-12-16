@@ -31,7 +31,7 @@ Program[0,36] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     let a = f();
     g(a, a);
   }

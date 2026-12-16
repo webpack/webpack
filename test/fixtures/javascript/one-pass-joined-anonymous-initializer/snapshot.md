@@ -145,7 +145,7 @@ function effect() {
   console.log("effect");
 }
 function run() {
-  var a = first(), unused = effect(), live = function() {};
+  var a = first(), unused = effect(), live = function () {};
   return [a, a, live.name, live.name];
 }
 console.log(run().join(","));

@@ -26,7 +26,7 @@ warning[34,44]:expected-one-end-tag-but-got-another warning[44,44]:expected-clos
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><table><caption><b></b></caption></table>
+<!doctype html><table><caption><b></b></caption></table>
 ```
 
 ## prints {"mode":"minify"}: code

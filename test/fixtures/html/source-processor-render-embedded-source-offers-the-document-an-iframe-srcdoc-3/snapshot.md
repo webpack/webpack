@@ -25,7 +25,7 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg><iframe srcdoc="&lt;p&gt;x&lt;/p&gt;"/></svg>
+<svg><iframe srcdoc="&lt;p&gt;x&lt;/p&gt;" /></svg>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -50,4 +50,10 @@ warning[0,5]:expected-doctype-but-got-start-tag
 
 ```
 svg/foreign-element:"<svg><iframe srcdoc=\"<p>x</p>\"/></svg>"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><iframe srcdoc="&lt;p&gt;x&lt;/p&gt;"/></svg>
 ```

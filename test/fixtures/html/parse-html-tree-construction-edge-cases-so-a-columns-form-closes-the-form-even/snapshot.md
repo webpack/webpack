@@ -26,7 +26,7 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[12,19]:end-tag-too-early
 ## prints {"mode":"beautify"}: code
 
 ```
-<form><div>xy<input></div></form>
+<form><div>xy<input /></div></form>
 ```
 
 ## prints {"mode":"copy"}: code

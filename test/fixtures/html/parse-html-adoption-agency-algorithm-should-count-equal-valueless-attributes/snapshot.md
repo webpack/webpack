@@ -40,7 +40,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[44,48]:unexpected-end-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<p><b hidden><b hidden><b hidden><b hidden>1</b></b></b></b></p><p><b hidden><b hidden><b hidden>2</b></b></b></p>
+<p><b hidden><b hidden><b hidden><b hidden>1</b></b></b></b></p><p
+  ><b hidden><b hidden><b hidden>2</b></b></b></p
+>
 ```
 
 ## prints {"mode":"minify"}: code

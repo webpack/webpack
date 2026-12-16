@@ -44,7 +44,7 @@ Program[0,86] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     if (init()) {
       function g() {
         return A;

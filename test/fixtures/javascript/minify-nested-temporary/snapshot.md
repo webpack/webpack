@@ -118,11 +118,13 @@ function deepTemporary(source) {
       null &&
     _b !== void 0 ? _b : "none";
 }
+
 function assignTemporary(target) {
   var _a;
   target.value = (_a = target.given) !== null && _a !== void 0 ? _a : "default";
   return target.value;
 }
+
 console.log(
   deepTemporary({ inner: { value: 0 } }),
   deepTemporary({}),

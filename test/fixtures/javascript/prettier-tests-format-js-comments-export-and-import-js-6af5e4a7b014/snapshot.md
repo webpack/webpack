@@ -45,9 +45,12 @@ Program[0,277] sourceType="module"
 
 ```
 export { foo, bar as baz } from "foo";
+
 const fooo = "";
 const barr = "";
+
 export { fooo, barr as bazz };
+
 import { foo, bar as baz } from "foo";
 ```
 

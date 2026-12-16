@@ -575,63 +575,59 @@ Program[0,3067] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var show =
-  function(value) {
-    if (typeof value === "function") return "[function]";
-    try {
-      return String(
-        JSON.stringify(
-          value,
-          function(key, one) {
-            return typeof one === "bigint" ? one + "n" : typeof one ===
-              "function" ? "[function]" : typeof one === "number" &&
-              (
-                  one !== one || one === Infinity ||
-                  one === -Infinity || one === 0 && 1 / one === -Infinity
-                ) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
-          }
-        )
-      );
-    } catch (error) {
-      return String(value);
-    }
-  };
-var it =
-  function(title, body) {
-    console.log("it", title);
-    try {
-      body(function() {});
-    } catch (error) {
-      console.log("throws", error && error.name);
-    }
-  };
-var expect =
-  function(value) {
-    var matchers =
-      new Proxy(
-        {},
-        {
-          get: function(target, name) {
-            if (
-              name === "not" || name === "resolves" || name === "rejects"
-            ) return matchers;
-            return function() {
-              if (/Snapshot$/.test(name)) return;
-              if (/^toThrow/.test(name) && typeof value === "function") {
-                try {
-                  console.log(name, "returns", show(value()));
-                } catch (error) {
-                  console.log(name, "throws", error && error.name);
-                }
-                return;
+var show = function (value) {
+  if (typeof value === "function") return "[function]";
+  try {
+    return String(
+      JSON.stringify(value, function (key, one) {
+        return typeof one === "bigint" ? one + "n" : typeof one ===
+          "function" ? "[function]" : typeof one === "number" &&
+          (
+              one !== one || one === Infinity || one === -Infinity || one ===
+                  0 &&
+                1 / one === -Infinity
+            ) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
+      })
+    );
+  } catch (error) {
+    return String(value);
+  }
+};
+var it = function (title, body) {
+  console.log("it", title);
+  try {
+    body(function () {});
+  } catch (error) {
+    console.log("throws", error && error.name);
+  }
+};
+var expect = function (value) {
+  var matchers =
+    new Proxy(
+      {},
+      {
+        get: function (target, name) {
+          if (
+            name === "not" || name === "resolves" || name === "rejects"
+          ) return matchers;
+          return function () {
+            if (/Snapshot$/.test(name)) return;
+            if (/^toThrow/.test(name) && typeof value === "function") {
+              try {
+                console.log(name, "returns", show(value()));
+              } catch (error) {
+                console.log(name, "throws", error && error.name);
               }
-              console.log(name, show(value));
-            };
-          }
-        }
-      );
-    return matchers;
-  };
+              return;
+            }
+            console.log(name, show(value));
+          };
+        },
+      }
+    );
+  return matchers;
+};
+
 function outer(t, y, log) {
   const k = 1;
   if (t) {
@@ -640,6 +636,7 @@ function outer(t, y, log) {
     } else throw "c";
   } else log("a");
 }
+
 function negated(t, y, log) {
   const k = 1;
   if (!t) log("a"); else {
@@ -648,12 +645,13 @@ function negated(t, y, log) {
     } else throw "c";
   }
 }
+
 it(
   "should keep the braces around an `if` whose known test keeps an open `if`",
   () => {
     for (const fn of [outer, negated]) {
       const log = [];
-      const push = value => log.push(value);
+      const push = (value) => log.push(value);
       fn(true, false, push);
       expect(log).toEqual([]);
       fn(false, false, push);
@@ -662,6 +660,7 @@ it(
     }
   }
 );
+
 function switched(t, x, y, log) {
   const k = 1;
   if (t) {
@@ -675,6 +674,7 @@ function switched(t, x, y, log) {
     } else throw "d";
   } else log("a");
 }
+
 function bareSwitch(t, x, log) {
   const k = 1;
   if (t) {
@@ -687,6 +687,7 @@ function bareSwitch(t, x, log) {
   }
   log("e");
 }
+
 function looped(t, x, y) {
   const k = 1;
   while (t--) {
@@ -701,11 +702,12 @@ function looped(t, x, y) {
   }
   return t;
 }
+
 it(
   "should keep the braces around an `if` whose kept branch is a `switch` printing as two statements",
   () => {
     const log = [];
-    const push = value => log.push(value);
+    const push = (value) => log.push(value);
     switched(true, 1, false, push);
     expect(log).toEqual([]);
     switched(false, 1, false, push);

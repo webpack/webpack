@@ -48,9 +48,13 @@ func(
   aReallyLongArgumentsListToForceItToBreak,
   {}
 );
+
 func({});
+
 func({});
+
 func({});
+
 func({});
 ```
 

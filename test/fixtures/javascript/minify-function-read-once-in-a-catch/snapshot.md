@@ -114,11 +114,10 @@ function settle(run) {
   try {
     return run();
   } catch (error) {
-    const describe =
-      () => {
-        let text;
-        return text = `failed: ${error.message}`;
-      };
+    const describe = () => {
+      let text;
+      return text = `failed: ${error.message}`;
+    };
     return describe();
   } finally {}
 }
@@ -136,11 +135,9 @@ function early() {
 }
 console.log(settle(() => 1));
 console.log(
-  settle(
-    () => {
-      throw new Error("boom");
-    }
-  )
+  settle(() => {
+    throw new Error("boom");
+  })
 );
 early();
 ```

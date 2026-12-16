@@ -154,7 +154,7 @@ try {
       __proto__: {
         get a() {
           throw new Error("inherited");
-        }
+        },
       }
     }
   )[key("inherited")];

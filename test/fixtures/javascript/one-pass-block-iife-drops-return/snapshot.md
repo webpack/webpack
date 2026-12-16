@@ -104,12 +104,10 @@ var read;
 function use(value) {
   read = value;
 }
-!function() {
-  use(
-    function() {
-      return kept;
-    }
-  );
+!function () {
+  use(function () {
+    return kept;
+  });
   let kept = 1;
   return kept;
 }();

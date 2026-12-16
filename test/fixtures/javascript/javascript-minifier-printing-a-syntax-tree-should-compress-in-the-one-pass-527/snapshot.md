@@ -117,7 +117,7 @@ x == null && (y || z);
 z = x == null && y;
 f() == null && y;
 x == null && !y;
-x == null && new Y;
+x == null && new Y();
 x == null && a + b;
 ```
 

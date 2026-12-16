@@ -39,7 +39,7 @@ Program[0,135] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     switch (1) {
       case 0:
       var a = true;

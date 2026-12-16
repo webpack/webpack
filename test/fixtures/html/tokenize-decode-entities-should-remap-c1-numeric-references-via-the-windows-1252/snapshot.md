@@ -23,7 +23,7 @@ warning[0,6]:control-character-reference warning[0,6]:expected-doctype-but-got-c
 ## prints {"mode":"beautify"}: code
 
 ```
-€
+&#x80;
 ```
 
 ## prints {"mode":"copy"}: code

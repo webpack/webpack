@@ -26,7 +26,9 @@ warning[0,69]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html PUBLIC "+//Silmaril//dtd html Pro v0r11 19970101//EN"><p>x<table></table></p>
+<!DOCTYPE html PUBLIC "+//Silmaril//dtd html Pro v0r11 19970101//EN"><p
+  >x<table></table></p
+>
 ```
 
 ## prints {"mode":"minify"}: code

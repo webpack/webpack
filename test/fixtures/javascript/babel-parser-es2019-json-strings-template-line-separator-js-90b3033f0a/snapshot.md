@@ -16,7 +16,7 @@ Program[0,102] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-`before\u2028after`;
+`before after`;
 ```
 
 ## prints {"mode":"copy"}: code

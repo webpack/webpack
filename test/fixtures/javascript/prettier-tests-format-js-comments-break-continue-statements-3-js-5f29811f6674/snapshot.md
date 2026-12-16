@@ -77,12 +77,14 @@ for (;;) {
     (possibleArray || []).sort();
   }
 }
+
 lbl: for (;;) {
   if (condition) {
     continue lbl;
     (possibleArray || []).sort();
   }
 }
+
 lbl: for (;;) {
   if (condition) {
     continue lbl;

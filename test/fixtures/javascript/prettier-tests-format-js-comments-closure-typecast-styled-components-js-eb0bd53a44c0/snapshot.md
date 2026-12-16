@@ -46,8 +46,8 @@ const OverlapWrapper = styled.div`
 position:relative;
     > {
   position: absolute;
-  bottom: ${p => p.overlap === "previous" && 0};
-top: ${p => p.overlap === "next" && 0};
+  bottom: ${(p) => p.overlap === "previous" && 0};
+top: ${(p) => p.overlap === "next" && 0};
 }
 `;
 ```

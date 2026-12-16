@@ -25,7 +25,7 @@ warning[0,1]:expected-doctype-but-got-chars warning[1,6]:unexpected-end-tag-trea
 ## prints {"mode":"beautify"}: code
 
 ```
-a<br>b
+a<br />b
 ```
 
 ## prints {"mode":"copy"}: code

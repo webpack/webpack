@@ -82,7 +82,7 @@ const formatData =
       ([ref, data]) => (
         {
           nodeId: ref.nodeId.toString(),
-          ...attributeFromDataValue(ref.attributeId, data)
+          ...attributeFromDataValue(ref.attributeId, data),
         }
       )
     ),
@@ -90,12 +90,17 @@ const formatData =
     map(mergeAll),
     values
   );
-export const setProp =
-  y => ({ ...y, a: "very, very, very long very, very long text" });
-export const log =
-  y => {
-    console.log("very, very, very long very, very long text");
-  };
+
+export const setProp = (y) => (
+  {
+    ...y,
+    a: "very, very, very long very, very long text",
+  }
+);
+
+export const log = (y) => {
+  console.log("very, very, very long very, very long text");
+};
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,5 +26,17 @@ warning[0,24]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<input name="x" type="text" /><table></table>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<input name=x type=text><table></table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <input name=x type=text><table></table>
 ```

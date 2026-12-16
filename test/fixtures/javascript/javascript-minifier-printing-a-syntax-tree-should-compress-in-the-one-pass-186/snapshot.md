@@ -55,19 +55,19 @@ a = "PASS";
 console.log(
   {
     a: "FAIL",
-    b: function() {
-      return function(c) {
+    b: function () {
+      return function (c) {
         return c.a;
       }(
         (
           String,
           Object,
-          function() {
+          function () {
             return this;
           }()
         )
       );
-    }
+    },
   }.b()
 );
 ```

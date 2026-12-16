@@ -24,7 +24,7 @@ warning[0,41]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input formenctype="multipart/form-data">
+<input formenctype="multipart/form-data" />
 ```
 
 ## prints {"mode":"minify"}: code

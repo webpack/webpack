@@ -44,6 +44,7 @@ text3
   - 456
 `;
 }
+
 if (true) {
   md`
 text1

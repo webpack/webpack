@@ -24,7 +24,7 @@ warning[0,14]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<html lang=en><body>x</body></html>
+<html lang="en"><body>x</body></html>
 ```
 
 ## prints {"mode":"copy"}: code

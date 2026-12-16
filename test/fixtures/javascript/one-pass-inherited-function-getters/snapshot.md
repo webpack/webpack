@@ -98,10 +98,10 @@ Object.defineProperty(
   "x",
   {
     configurable: true,
-    get: function() {
+    get: function () {
       hits++;
       return 1;
-    }
+    },
   }
 );
 function declared() {}
@@ -110,7 +110,7 @@ class Plain {}
 Plain.x;
 const arrow = () => 1;
 arrow.x;
-var expression = function() {};
+var expression = function () {};
 expression.x;
 var object = {};
 object.x;

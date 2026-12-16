@@ -27,5 +27,5 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<style media=screen>.a{color:red}</style><style>.b{color:blue}</style>
+<style media="screen">.a{color:red}</style><style>.b{color:blue}</style>
 ```

@@ -207,42 +207,41 @@ Program[0,795] sourceType="module"
 
 ```
 var log = [];
-var b =
-  {
-    valueOf: function() {
-      log.push("valueOf");
-      return 1;
-    }
-  };
-+function() {
+var b = {
+  valueOf: function () {
+    log.push("valueOf");
+    return 1;
+  },
+};
++function () {
   return 1;
 }(log.push(1));
--function() {
+-function () {
   return "x";
 }(log.push(2));
-~function(a) {
+~function (a) {
   return a;
 }(2, log.push(3));
-+function(a, c) {
++function (a, c) {
   return c;
 }(1, log.push(4));
-+function(a) {
++function (a) {
   return a;
 }(b, log.push(5));
-+function() {
++function () {
   return b;
 }(log.push(6));
 try {
-  +function() {
+  +function () {
     return 1n;
   }(log.push(7));
 } catch (e) {
   log.push(e.name);
 }
-+function*() {
++function* () {
   return 1;
 }(log.push(8));
-+async function() {
++async function () {
   return 1;
 }(log.push(9));
 console.log(log.join());
@@ -254,7 +253,7 @@ var spreadLog = [];
       valueOf() {
         spreadLog.push("valueOf");
         return 2;
-      }
+      },
     }
   ]
 );

@@ -29,6 +29,7 @@ Program[0,61] sourceType="module"
 ```
 a: ;
 b;
+
 a: ;
 a: ;
 a: ;

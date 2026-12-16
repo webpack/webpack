@@ -31,7 +31,9 @@ Program[0,70] sourceType="module"
 for (x of y) {
   bar();
 }
+
 for (x of y) {}
+
 for (x of y) ;
 ```
 

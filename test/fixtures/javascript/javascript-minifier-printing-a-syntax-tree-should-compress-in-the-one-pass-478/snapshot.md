@@ -147,7 +147,7 @@ function t() {
 }
 function v() {
   var a = [1];
-  return function() {
+  return function () {
     return a[0];
   };
 }

@@ -181,10 +181,10 @@ console.log(
     "30",
     {
       n: {
-        valueOf: function() {
+        valueOf: function () {
           return 6;
-        }
-      }
+        },
+      },
     }
   )
 );

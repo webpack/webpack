@@ -25,8 +25,8 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[10,11]:invalid-first-cha
 
 ```
 <boo>hay
-&lt;&lt;&lt;&lt;&gt;foo
-&gt;&gt;&lt;</boo>
+<<<<>foo
+>>&lt;</boo>
 ```
 
 ## prints {"mode":"minify"}: code

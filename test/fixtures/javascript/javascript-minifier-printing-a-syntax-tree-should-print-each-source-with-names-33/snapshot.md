@@ -35,7 +35,7 @@ function f() {
   return a + b;
 }
 function g() {
-  throw new Error;
+  throw new Error();
 }
 h(x, y);
 ```

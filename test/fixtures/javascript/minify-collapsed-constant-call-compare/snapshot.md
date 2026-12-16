@@ -64,7 +64,7 @@ Program[0,276] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function allow(value) {
       return true;
     }

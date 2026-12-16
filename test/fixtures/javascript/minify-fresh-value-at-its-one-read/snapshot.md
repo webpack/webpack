@@ -115,7 +115,7 @@ function g5() {
 }
 function g6() {
   var o = [];
-  return function() {
+  return function () {
     return o;
   };
 }

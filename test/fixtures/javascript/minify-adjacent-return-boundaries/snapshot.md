@@ -505,30 +505,27 @@ Program[0,2738] sourceType="module"
 
 ```
 "use strict";
+
 function mutable(value) {
-  var callback =
-    function(item) {
-      console.log("before", item);
+  var callback = function (item) {
+    console.log("before", item);
+  };
+  value.swap = function () {
+    callback = function (item) {
+      console.log("after", item);
     };
-  value.swap =
-    function() {
-      callback =
-        function(item) {
-          console.log("after", item);
-        };
-    };
+  };
   if (value >= 0) return callback(1);
   return callback(2);
 }
-mutable(
-  {
-    valueOf: function() {
-      console.log("convert");
-      this.swap();
-      return 1;
-    }
-  }
-);
+mutable({
+  valueOf: function () {
+    console.log("convert");
+    this.swap();
+    return 1;
+  },
+});
+
 function finallyValue(test, callback) {
   try {
     if (test) return callback(1);
@@ -542,15 +539,17 @@ function logValue(value) {
   return value;
 }
 console.log(finallyValue(true, logValue), finallyValue(false, logValue));
+
 function named(test) {
-  if (test) return function() {};
-  return function() {};
+  if (test) return function () {};
+  return function () {};
 }
 console.log(
   "names",
   JSON.stringify(named(true).name),
   JSON.stringify(named(false).name)
 );
+
 function heritage(test) {
   if (test) return class extends [void 0][0] {};
   return 1;
@@ -561,6 +560,7 @@ try {
   console.log("heritage", error.name);
 }
 console.log(heritage(false));
+
 function staticKey(test, key) {
   if (test) return class {
     static [key]() {}
@@ -568,38 +568,35 @@ function staticKey(test, key) {
   return 1;
 }
 try {
-  staticKey(
-    true,
-    {
-      toString: function() {
-        console.log("static key");
-        return "prototype";
-      }
-    }
-  );
+  staticKey(true, {
+    toString: function () {
+      console.log("static key");
+      return "prototype";
+    },
+  });
 } catch (error) {
   console.log("static", error.name);
 }
+
 function instanceKey(test, key) {
   if (test) return class {
     [key]() {}
   };
   return 1;
 }
-instanceKey(
-  true,
-  {
-    toString: function() {
-      console.log("instance key");
-      return "method";
-    }
-  }
-);
+instanceKey(true, {
+  toString: function () {
+    console.log("instance key");
+    return "method";
+  },
+});
+
 function bare(test) {
   if (test) return;
   return 3;
 }
 console.log(bare(true), bare(false));
+
 function scoped(test) {
   if (test) {
     let local = 4;
@@ -608,6 +605,7 @@ function scoped(test) {
   return 5;
 }
 console.log(scoped(logValue(true)), scoped(logValue(false)));
+
 function reference(flag, object) {
   function pick(test, value) {
     if (test) return value.method;
@@ -643,12 +641,11 @@ function templateSite(flag, tag) {
 function tag(strings) {
   return strings;
 }
-var target =
-  {
-    method: function() {
-      return this === void 0;
-    }
-  };
+var target = {
+  method: function () {
+    return this === void 0;
+  },
+};
 console.log(
   "references",
   reference(true, target),

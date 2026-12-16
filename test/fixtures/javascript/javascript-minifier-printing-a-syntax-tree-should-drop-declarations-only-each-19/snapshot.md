@@ -62,25 +62,25 @@ Program[0,128] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     class A {
       m() {
-        return new B;
+        return new B();
       }
     }
     class B {
       m() {
-        return new A;
+        return new A();
       }
     }
     class C {
       m() {
-        return new D;
+        return new D();
       }
     }
     class D {
       m() {
-        return new C;
+        return new C();
       }
     }
     g(A);

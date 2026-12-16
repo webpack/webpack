@@ -202,24 +202,22 @@ Program[0,783] sourceType="module"
 ```
 let events = [];
 let stored;
-const object =
-  {
-    get value() {
-      events.push("get");
-      return stored;
-    },
-    set value(value) {
-      events.push("set:" + value);
-      stored = value;
-    }
-  };
-const key =
-  {
-    [Symbol.toPrimitive](hint) {
-      events.push("key:" + hint);
-      return "value";
-    }
-  };
+const object = {
+  get value() {
+    events.push("get");
+    return stored;
+  },
+  set value(value) {
+    events.push("set:" + value);
+    stored = value;
+  },
+};
+const key = {
+  [Symbol.toPrimitive](hint) {
+    events.push("key:" + hint);
+    return "value";
+  },
+};
 function base() {
   events.push("base");
   return object;

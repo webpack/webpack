@@ -110,7 +110,7 @@ function f(o) {
   (T ? o.f : 1)``;
   typeof (T ? u : 1);
   g(T ? o.f : 1);
-  T ? function() {}() : 1;
+  T ? function () {}() : 1;
   g(T ? o : h(2));
   return () => T ? {} : 1;
 }

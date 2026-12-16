@@ -43,7 +43,9 @@ Document[0,324]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><head>
+<!doctype html>
+<html>
+<head>
 <title>Comments and whitespace</title>
 </head>
 <body>
@@ -52,11 +54,11 @@ Document[0,324]
 <span> d </span><span> e </span>
 <!-- @license MIT: kept by pattern -->
 <!-- ordinary chatter: dropped -->
-<!--[if IE 8]><p  class="a" >ie</p><![endif]-->
+<!--[if IE 8]><p class="a">ie</p><![endif]-->
 <pre>  verbatim   here  </pre>
+</body>
+</html>
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

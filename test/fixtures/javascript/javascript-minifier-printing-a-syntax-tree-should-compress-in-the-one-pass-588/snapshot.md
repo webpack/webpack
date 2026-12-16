@@ -92,30 +92,30 @@ Program[0,219] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(x => x + 1)(1);
+((x) => x + 1)(1);
 ((x, y) => x + y)(1, 2);
-(x => x + 1)(1);
+((x) => x + 1)(1);
 (() => {})();
 (
-  function() {
+  function () {
     return 1;
   }
 )();
 x = (() => 2)();
 (() => g())();
 x =
-  function() {
+  function () {
     f();
     return 1;
   }();
 (
-  function() {
+  function () {
     "use strict";
     return 1;
   }
 )();
 (
-  function() {
+  function () {
     return;
     g();
   }

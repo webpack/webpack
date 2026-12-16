@@ -34,9 +34,14 @@ Program[0,141] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var yuyushiki = 42;
-    ({ [yuyushiki]() {}, [yuyushiki + 40]() {} });
+    (
+      {
+        [yuyushiki]() {},
+        [yuyushiki + 40]() {}
+      }
+    );
   }
 )();
 ```

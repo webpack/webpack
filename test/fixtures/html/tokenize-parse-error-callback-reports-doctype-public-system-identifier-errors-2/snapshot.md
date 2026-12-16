@@ -23,7 +23,7 @@ warning[26,27]:missing-quote-before-doctype-system-identifier warning[0,34]:unkn
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html PUBLIC "p" garbage>
+<!doctype html PUBLIC "p" garbage>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,7 +28,7 @@ Program[0,46] sourceType="module"
 
 ```
 (
-  function(a, b) {
+  function (a, b) {
     console.log(b);
   }
 )(3, 9);

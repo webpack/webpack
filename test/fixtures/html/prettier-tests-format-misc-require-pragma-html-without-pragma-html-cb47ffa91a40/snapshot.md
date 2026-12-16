@@ -25,8 +25,7 @@ warning[0,18]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div
-            >  666             </div>
+<div>  666             </div>
 
 ```
 

@@ -29,11 +29,11 @@ Program[0,79] sourceType="module"
 
 ```
 (
-  async function() {
+  async function () {
     await x;
   }
 );
-f(async x => x, async function named() {});
+f(async (x) => x, async function named() {});
 ```
 
 ## prints {"mode":"minify"}: code

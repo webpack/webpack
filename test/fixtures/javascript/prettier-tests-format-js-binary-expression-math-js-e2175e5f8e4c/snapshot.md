@@ -123,15 +123,19 @@ Program[0,214] sourceType="module"
 ```
 x + y / z;
 x / y + z;
+
 x * y % z;
 x / y % z;
 x % y * z;
 x % y / z;
+
 x % y % z;
+
 x << y >> z;
 x >>> y << z;
 x >>> y >>> z;
 x + y >> z;
+
 x | y & z;
 x & y | z;
 x ^ y ^ z;

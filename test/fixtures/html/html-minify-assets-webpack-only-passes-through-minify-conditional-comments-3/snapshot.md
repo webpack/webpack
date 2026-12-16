@@ -23,5 +23,5 @@ warning[94,94]:expected-doctype-but-got-eof
 ## prints {"mode":"beautify"}: code
 
 ```
-<!--[if lt IE 9]><script src="h.js"></script><link rel="stylesheet"  href="a.css"><![endif]-->
+<!--[if lt IE 9]><script src="h.js"></script><link rel="stylesheet" href="a.css" /><![endif]-->
 ```

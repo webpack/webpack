@@ -57,3 +57,9 @@ css/block-contents:"content: \"x\" ; color : red"
 ```
 <p style='content:"x";color:red'>y
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p style="content: &quot;x&quot; ; color : red">y</p>
+```

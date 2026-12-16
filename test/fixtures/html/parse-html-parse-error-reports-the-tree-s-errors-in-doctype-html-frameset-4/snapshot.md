@@ -23,7 +23,7 @@ warning[43,44]:expected-eof-but-got-char warning[45,48]:expected-eof-but-got-sta
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><frameset></frameset></html>
+<!doctype html><frameset></frameset></html>
 ```
 
 ## prints {"mode":"minify"}: code

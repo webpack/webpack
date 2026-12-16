@@ -57,10 +57,9 @@ Program[0,161] sourceType="module"
 
 ```
 function f(g) {
-  var h =
-    function() {
-      return g.a;
-    };
+  var h = function () {
+    return g.a;
+  };
   function k() {
     return g.b;
   }
@@ -68,7 +67,7 @@ function f(g) {
     h(),
     k(),
     (() => ({ a: 1 }))(),
-    function() {
+    function () {
         return g.c + 1;
       }() *
       2

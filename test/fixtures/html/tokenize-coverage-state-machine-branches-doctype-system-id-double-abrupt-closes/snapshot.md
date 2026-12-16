@@ -23,7 +23,7 @@ warning[26,27]:abrupt-doctype-system-identifier warning[0,27]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html SYSTEM "abc>
+<!doctype html SYSTEM "abc>
 ```
 
 ## prints {"mode":"minify"}: code

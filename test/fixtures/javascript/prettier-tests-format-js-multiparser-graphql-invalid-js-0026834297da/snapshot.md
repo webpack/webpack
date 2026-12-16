@@ -31,6 +31,7 @@ gql`
       a: string
   }
 `;
+
 gql`
   type   Foo {
       a:   string

@@ -29,7 +29,10 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<math><mi>x</mi><annotation-xml encoding="text/html"><div>y</div></annotation-xml></math>
+<math
+  ><mi>x</mi
+  ><annotation-xml encoding="text/html"><div>y</div></annotation-xml></math
+>
 ```
 
 ## prints {"mode":"minify"}: code

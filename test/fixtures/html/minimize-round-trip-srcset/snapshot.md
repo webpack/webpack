@@ -29,7 +29,9 @@ warning[0,47]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img srcset="a.png 1x,   b.png 2x" src="a.png"><img srcset="  bare.png  ,  n.png 2x"><img srcset="bad 100w 2x">
+<img srcset="a.png 1x, b.png 2x" src="a.png" /><img
+  srcset="bare.png, n.png 2x"
+/><img srcset="bad 100w 2x" />
 ```
 
 ## prints {"mode":"minify"}: code

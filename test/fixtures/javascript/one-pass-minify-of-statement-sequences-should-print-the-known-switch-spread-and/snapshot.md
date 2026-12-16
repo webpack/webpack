@@ -502,6 +502,7 @@ Program[0,2549] sourceType="module"
 
 ```
 var KIND = "square";
+
 function matched(log) {
   switch (KIND) {
     case "circle":
@@ -517,6 +518,7 @@ function matched(log) {
   }
   return log;
 }
+
 function fallback(log) {
   switch (3) {
     default:
@@ -529,6 +531,7 @@ function fallback(log) {
   }
   return log;
 }
+
 function scoped() {
   switch (1) {
     case 1:
@@ -538,6 +541,7 @@ function scoped() {
     return "two";
   }
 }
+
 function shadowed(log, label) {
   switch (1) {
     case 1:
@@ -547,6 +551,7 @@ function shadowed(log, label) {
   log.push(label);
   return log;
 }
+
 function unmatched(log, flag) {
   if (flag) {
     switch (1) {
@@ -556,6 +561,7 @@ function unmatched(log, flag) {
   } else log.push("else");
   return log;
 }
+
 function labeled(log) {
   found: switch (1) {
     case 1:
@@ -566,6 +572,7 @@ function labeled(log) {
   }
   return log;
 }
+
 function guarded(log, done) {
   if (done) return;
   switch (1) {
@@ -574,6 +581,7 @@ function guarded(log, done) {
     log.push("b");
   }
 }
+
 function guardedEmpty(log, done) {
   if (done) return;
   switch (1) {
@@ -581,6 +589,7 @@ function guardedEmpty(log, done) {
     log.push("two");
   }
 }
+
 function unknownFirst(log, at) {
   switch (1) {
     case at():
@@ -591,6 +600,7 @@ function unknownFirst(log, at) {
   }
   return log;
 }
+
 function nestedBreak(log, flag) {
   switch (1) {
     case 1:
@@ -602,6 +612,7 @@ function nestedBreak(log, flag) {
   }
   return log;
 }
+
 function hoisted(log) {
   switch (1) {
     case 0:
@@ -611,17 +622,16 @@ function hoisted(log) {
   }
   return log;
 }
-it(
-  "should print the statements a `switch` on a known value runs",
-  () => {
-    expect(matched([])).toEqual(["square", "falls through"]);
-    expect(fallback([])).toEqual(["default", "one"]);
-    expect(scoped()).toBe("block");
-    expect(shadowed([], "outer")).toEqual(["inner", "outer"]);
-    expect(shadowed([], "other")).toEqual(["inner", "other"]);
-    expect(labeled([])).toEqual(["one"]);
-  }
-);
+
+it("should print the statements a `switch` on a known value runs", () => {
+  expect(matched([])).toEqual(["square", "falls through"]);
+  expect(fallback([])).toEqual(["default", "one"]);
+  expect(scoped()).toBe("block");
+  expect(shadowed([], "outer")).toEqual(["inner", "outer"]);
+  expect(shadowed([], "other")).toEqual(["inner", "other"]);
+  expect(labeled([])).toEqual(["one"]);
+});
+
 it(
   "should keep a `switch` whose path is not known or whose dropped cases declare",
   () => {

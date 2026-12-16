@@ -57,7 +57,7 @@ x = k();
 var b = f();
 function m() {
   b;
-  return function() {};
+  return function () {};
 }
 m()();
 ```

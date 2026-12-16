@@ -194,50 +194,49 @@ function h() {
   return 1;
 }
 (
-  function(o) {
+  function (o) {
     g(o);
   }
 )(h());
-!function(o) {
+!function (o) {
   g(o), g(2);
 }(h());
 (
-  function(o) {
+  function (o) {
     g(o);
   }
 )(h()),
 console.log("after");
 var z =
-  function(o) {
+  function (o) {
     g(o);
   }(h());
 console.log(z);
 (
-  function*(o) {
+  function* (o) {
     g(o);
   }
 )(h());
 (
-  function(o) {
+  function (o) {
     "use strict";
     g(this === undefined, o);
   }
 )(h());
-var obj =
-  {
-    m: function() {
-      !function(o) {
-        g(this, o);
-      }(h());
-    }
-  };
+var obj = {
+  m: function () {
+    !function (o) {
+      g(this, o);
+    }(h());
+  },
+};
 obj.m();
 var y = 5;
-!function(o) {
+!function (o) {
   g(o, y);
 }(y + 1);
 (
-  function(o) {
+  function (o) {
     g(o, o);
   }
 )(h());

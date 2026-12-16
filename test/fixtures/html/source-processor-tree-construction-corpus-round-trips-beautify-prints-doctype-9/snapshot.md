@@ -18,7 +18,8 @@ Document[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><textarea></textarea>
+<!doctype html><textarea>
+</textarea>
 ```
 
 ## prints {"mode":"minify"}: code

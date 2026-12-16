@@ -28,7 +28,7 @@ warning[0,3]:expected-doctype-but-got-start-tag
 
 ```
 <p>
-<b id=x>t</b></p>
+<b id="x">t</b></p>
 ```
 
 ## prints {"mode":"minify"}: code

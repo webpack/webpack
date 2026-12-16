@@ -134,7 +134,7 @@ x = [a(), b()];
 [, a(), , b()];
 ({ b: b });
 x = ({ a: f() }, 1);
-({ a: function() {}() }).x;
+({ a: function () {}() }).x;
 ```
 
 ## prints {"mode":"minify"}: code

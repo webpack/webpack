@@ -157,15 +157,14 @@ function lookup(entry, table) {
   }
   return result;
 }
-const table =
-  {
-    get value() {
-      console.log("get");
-      return 42;
-    }
-  };
+const table = {
+  get value() {
+    console.log("get");
+    return 42;
+  },
+};
 for (const key of [null, "absent", "value"]) {
-  const entry = { key: key, callback: item => item || "fallback" };
+  const entry = { key: key, callback: (item) => item || "fallback" };
   console.log(lookup(entry, table), lookup(entry, table));
 }
 console.log(lookup(null, table));

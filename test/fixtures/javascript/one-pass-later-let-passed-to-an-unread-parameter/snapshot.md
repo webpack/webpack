@@ -87,8 +87,8 @@ function sink() {
 }
 try {
   (
-    function() {
-      (input => sink(input))(later);
+    function () {
+      ((input) => sink(input))(later);
       const later = 1;
     }
   )();
@@ -97,9 +97,9 @@ try {
 }
 try {
   (
-    function() {
+    function () {
       (
-        function(input) {
+        function (input) {
           return sink(input);
         }
       )(later);

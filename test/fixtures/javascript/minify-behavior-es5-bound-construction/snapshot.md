@@ -179,9 +179,13 @@ function ReturnPrimitive(value) {
 }
 var ObjectBound = ReturnObject.bind(ignored, 6);
 var PrimitiveBound = ReturnPrimitive.bind(ignored, 7);
-console.log((new ObjectBound).value, (new PrimitiveBound).value, ignored.total);
+console.log(
+  (new ObjectBound()).value,
+  (new PrimitiveBound()).value,
+  ignored.total
+);
 var Twice = Bound.bind(null, 4);
-console.log((new Twice).total);
+console.log((new Twice()).total);
 ```
 
 ## prints {"mode":"minify"}: code

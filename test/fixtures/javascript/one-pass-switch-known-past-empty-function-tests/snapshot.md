@@ -135,7 +135,7 @@ switch (1) {
 switch (2) {
   case 0:
   var y = 1;
-  case function() {}():
+  case function () {}():
   console.log("expression");
   break;
   case 2:

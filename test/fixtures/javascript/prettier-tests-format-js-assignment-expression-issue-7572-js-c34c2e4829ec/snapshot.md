@@ -29,12 +29,11 @@ Program[0,214] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const t =
-  {
-    hello: world(),
-    "this-is-a-very-long-key-and-the-assignment-should-be-put-on-the-next-line": orMaybeIAmMisunderstandingAndIHaveSetSomethingWrongInMyConfig(),
-    "can-someone-explain": this()
-  };
+const t = {
+  hello: world(),
+  "this-is-a-very-long-key-and-the-assignment-should-be-put-on-the-next-line": orMaybeIAmMisunderstandingAndIHaveSetSomethingWrongInMyConfig(),
+  "can-someone-explain": this(),
+};
 ```
 
 ## prints {"mode":"minify"}: code

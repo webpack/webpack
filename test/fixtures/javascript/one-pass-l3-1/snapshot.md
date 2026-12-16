@@ -560,10 +560,9 @@ function builtIn() {
 }
 console.log(builtIn()[1]());
 function handed(run) {
-  var held =
-    function() {
-      return read();
-    };
+  var held = function () {
+    return read();
+  };
   run(held);
   var value = 3;
   function read() {
@@ -572,11 +571,9 @@ function handed(run) {
   return [read, read];
 }
 console.log(
-  handed(
-    function(f) {
-      console.log(f());
-    }
-  )[1]()
+  handed(function (f) {
+    console.log(f());
+  })[1]()
 );
 function arrow(run) {
   run(() => read());
@@ -587,11 +584,9 @@ function arrow(run) {
   return [read, read];
 }
 console.log(
-  arrow(
-    function(f) {
-      console.log(f());
-    }
-  )[1]()
+  arrow(function (f) {
+    console.log(f());
+  })[1]()
 );
 function named(run) {
   var first = run(read);
@@ -602,11 +597,9 @@ function named(run) {
   return [read, read];
 }
 console.log(
-  named(
-    function(f) {
-      console.log(f());
-    }
-  )[1]()
+  named(function (f) {
+    console.log(f());
+  })[1]()
 );
 function classes(run) {
   class Reader {
@@ -614,7 +607,7 @@ function classes(run) {
       return read();
     }
   }
-  run(new Reader);
+  run(new Reader());
   var value = 6;
   function read() {
     return value;
@@ -622,11 +615,9 @@ function classes(run) {
   return [read, read];
 }
 console.log(
-  classes(
-    function(r) {
-      console.log(r.get());
-    }
-  )[1]()
+  classes(function (r) {
+    console.log(r.get());
+  })[1]()
 );
 function expressed(run) {
   run(
@@ -634,7 +625,7 @@ function expressed(run) {
       get() {
         return read();
       }
-    }
+    }()
   );
   var value = 7;
   function read() {
@@ -643,11 +634,9 @@ function expressed(run) {
   return [read, read];
 }
 console.log(
-  expressed(
-    function(r) {
-      console.log(r.get());
-    }
-  )[1]()
+  expressed(function (r) {
+    console.log(r.get());
+  })[1]()
 );
 function passed(run) {
   run(run);
@@ -657,7 +646,7 @@ function passed(run) {
   }
   return [read, read];
 }
-console.log(passed(function() {})[1]());
+console.log(passed(function () {})[1]());
 function evaluated(run) {
   run(eval);
   var value = 9;
@@ -666,7 +655,7 @@ function evaluated(run) {
   }
   return [read, read];
 }
-console.log(evaluated(function() {})[1]());
+console.log(evaluated(function () {})[1]());
 function kept(target) {
   var size = target.size(1), key = "orientationchange";
   function fire() {
@@ -674,27 +663,25 @@ function kept(target) {
   }
   target.bind("resize", fire);
   target.bind("scroll", fire);
-  target.on[key] =
-    function(handler) {
-      return handler ? target.bind(key, handler) : target.trigger(key);
-    };
+  target.on[key] = function (handler) {
+    return handler ? target.bind(key, handler) : target.trigger(key);
+  };
   if (target.flags) target.flags[key] = size;
 }
-var target =
-  {
-    size: function(n) {
-      return n;
-    },
-    trigger: function(name) {
-      console.log("trigger", name);
-    },
-    bind: function(name, f) {
-      console.log("bind", name);
-      if (typeof f === "function") f();
-    },
-    on: {},
-    flags: {}
-  };
+var target = {
+  size: function (n) {
+    return n;
+  },
+  trigger: function (name) {
+    console.log("trigger", name);
+  },
+  bind: function (name, f) {
+    console.log("bind", name);
+    if (typeof f === "function") f();
+  },
+  on: {},
+  flags: {},
+};
 kept(target);
 console.log(Object.keys(target.on).join(), target.flags.orientationchange);
 ```

@@ -29,7 +29,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[12,13]:unexpected-charac
 ## prints {"mode":"beautify"}: code
 
 ```
-<div><table>txt<svg><foreignObject><div>x</div></foreignObject></svg></table></div>
+<div
+  ><table>txt<svg><foreignObject><div>x</div></foreignObject></svg></table></div
+>
 ```
 
 ## parses {"options":{"skip":{"text":true}}}: tree

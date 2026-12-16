@@ -93,7 +93,7 @@ function unsetKind() {
   return typeof unset;
 }
 function calledKind() {
-  var called = function() {}();
+  var called = function () {}();
   return typeof called;
 }
 function effect() {

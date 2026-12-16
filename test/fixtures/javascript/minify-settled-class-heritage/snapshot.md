@@ -86,9 +86,11 @@ try {
 } catch (error) {
   console.log(error.name);
 }
+
 export var Base = class {};
 var Unused = class extends Base {};
 console.log(Base.name);
+
 export var Changed = class {};
 Changed = 1;
 try {

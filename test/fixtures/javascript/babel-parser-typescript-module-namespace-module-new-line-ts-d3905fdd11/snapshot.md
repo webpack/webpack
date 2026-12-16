@@ -26,6 +26,7 @@ Program[0,29] sourceType="module"
 module;
 Foo;
 {}
+
 module;
 "m";
 {}

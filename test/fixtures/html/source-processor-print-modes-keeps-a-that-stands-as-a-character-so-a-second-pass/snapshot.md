@@ -26,7 +26,7 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[0,6]:non-void-html-eleme
 ## prints {"mode":"beautify"}: code
 
 ```
-<boo/>hay
+<boo />hay
 <<<<>foo
 <!-- -->&gt;&gt;&lt;</boo>
 ```

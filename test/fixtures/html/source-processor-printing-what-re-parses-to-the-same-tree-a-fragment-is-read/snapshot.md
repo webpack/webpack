@@ -31,7 +31,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[20,39]:unexpected-input-
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg/><select><ruby></ruby></select><input type=hidden><p class=x><math/><noembed></noembed></p>
+<svg /><select><ruby></ruby></select><input type="hidden" /><p class="x"
+  ><math /><noembed></noembed></p
+>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -43,7 +45,7 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[20,39]:unexpected-input-
 ## prints {"mode":"beautify","fragmentContext":"select"}: code
 
 ```
-<svg/><select><ruby><input type=hidden><p class=x><math/><noembed>
+<svg /><select><ruby><input type="hidden" /><p class="x"><math /><noembed>
 ```
 
 ## prints {"mode":"minify","fragmentContext":"select"}: code

@@ -142,7 +142,7 @@ function read(value) {
 function chained(a, o) {
   var parts = [a.x, o.x];
   a = o = null;
-  return function() {
+  return function () {
     return parts.join();
   };
 }

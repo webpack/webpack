@@ -156,7 +156,7 @@ class More extends Base {
 console.log(
   new Rest(1, 2).values,
   new Arguments(3).values,
-  (new Arguments).field,
+  (new Arguments()).field,
   Rest.length,
   Arguments.length,
   Named.length,

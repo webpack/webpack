@@ -69,7 +69,7 @@ Program[0,162] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-!function() {
+!function () {
   function* g(x = arguments[2], y = arguments[3], z) {
     yield [x, y, z];
   }

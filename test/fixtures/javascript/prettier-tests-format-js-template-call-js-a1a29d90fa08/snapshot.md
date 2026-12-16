@@ -30,10 +30,14 @@ Program[0,219] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-insertRule(`*, *:before, *:after {\n  box-sizing: inherit;\n}`);
+insertRule(`*, *:before, *:after {
+  box-sizing: inherit;
+}`);
+
 insertRule`*, *:before, *:after {
   box-sizing: inherit;
 }`;
+
 new Error(formatErrorMessage`
   This a really bad error.
   Which has more than one line.

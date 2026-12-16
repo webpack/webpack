@@ -17,7 +17,9 @@ Program[0,19] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import(`./a\nb\nc`);
+import(`./a
+b
+c`);
 ```
 
 ## prints {"mode":"copy"}: code

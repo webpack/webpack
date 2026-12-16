@@ -27,7 +27,8 @@ warning[16,74]:non-void-html-element-start-tag-with-trailing-solidus warning[75,
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><script xmlns="http://www.w3.org/1999/xhtml" src="[...]"/>
+<!doctype html>
+<script xmlns="http://www.w3.org/1999/xhtml" src="[...]" />
 </script>
 ```
 

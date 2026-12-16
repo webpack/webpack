@@ -44,9 +44,13 @@ Program[0,64] sourceType="module"
 
 ```
 func?.();
+
 func?.(a, b);
+
 a?.func?.();
+
 a?.func?.(a, b);
+
 a.func?.();
 ```
 

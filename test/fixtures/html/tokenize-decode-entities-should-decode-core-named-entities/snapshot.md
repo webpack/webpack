@@ -23,7 +23,7 @@ warning[0,31]:expected-doctype-but-got-chars
 ## prints {"mode":"beautify"}: code
 
 ```
-&amp;&lt;&gt;"' 
+&amp;&lt;&gt;&quot;&apos;&nbsp;
 ```
 
 ## prints {"mode":"minify"}: code

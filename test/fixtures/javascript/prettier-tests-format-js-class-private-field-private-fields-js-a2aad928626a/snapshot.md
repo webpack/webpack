@@ -217,14 +217,17 @@ class B {
   #x=0;
   #y=1;
 }
+
 class C {
   static #x;
   static #y=1;
 }
+
 class D {
   #x;
   #y;
 }
+
 class Point {
   #x=1;
   #y=2;
@@ -251,6 +254,7 @@ class Point {
     return `Point<${this.#x},${this.#y}>`;
   }
 }
+
 class E {
   async #a() {}
   #b() {}
@@ -261,6 +265,7 @@ class E {
   get #f() {}
   set #f(taz) {}
 }
+
 class F {
   #func(id, { blog: { title } }) {
     return id + title;

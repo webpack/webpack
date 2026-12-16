@@ -27,7 +27,7 @@ Program[0,81] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-!function(xyz) {
+!function (xyz) {
   xyz("test");
 }.call(fgh, abc);
 ```

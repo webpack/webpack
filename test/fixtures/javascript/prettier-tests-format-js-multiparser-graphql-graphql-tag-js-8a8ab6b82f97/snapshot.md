@@ -140,6 +140,7 @@ Program[0,1846] sourceType="module"
 
 ```
 import gql from "graphql-tag";
+
 const query = gql`
       {
     user(   id :   5  )  {
@@ -235,7 +236,9 @@ ${USER_DETAILS_FRAGMENT}
    # and has a blank line in the middle
 
     ${FRIENDS_FRAGMENT}
-  ${generateFragment({ totally: "a good idea" })}
+  ${generateFragment({
+  totally: "a good idea"
+})}
 
 ${fragment}#comment
 

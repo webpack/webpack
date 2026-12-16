@@ -23,7 +23,7 @@ warning[0,27]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html SYSTEM "s" >
+<!DOCTYPE html SYSTEM "s">
 ```
 
 ## prints {"mode":"minify"}: code

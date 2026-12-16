@@ -124,7 +124,8 @@ function report(input) {
 const optional = service?.loadRecords()?.filterValid()?.takeFirst();
 const computed = service.loadRecords()[lookup("a.b && c")].filterValid();
 const literal = "Keep this literal exactly: first && second + third.method()";
-const template = `Keep this line\n  and this indentation`;
+const template = `Keep this line
+  and this indentation`;
 ```
 
 ## prints {"mode":"minify"}: code
@@ -172,7 +173,8 @@ const computed =
 const literal =
   "Keep this literal exactly: first && second + third.method()";
 const template =
-  `Keep this line\n  and this indentation`;
+  `Keep this line
+  and this indentation`;
 ```
 
 ## prints {"mode":"copy"}: code

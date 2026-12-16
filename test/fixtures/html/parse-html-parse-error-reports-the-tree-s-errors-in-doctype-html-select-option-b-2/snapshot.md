@@ -27,7 +27,7 @@ warning[34,42]:unexpected-start-tag-implies-end-tag warning[42,42]:expected-clos
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><select><option><b><option></option></b></option></select>
+<!doctype html><select><option><b><option></option></b></option></select>
 ```
 
 ## prints {"mode":"minify"}: code

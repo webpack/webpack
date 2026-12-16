@@ -25,5 +25,5 @@ warning[0,33]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<script type=application/ld+json>{"a":"<!--<script>","b":"</script>"}</script>
+<script type="application/ld+json">{"a":"<!--<script>","b":"</script>"}</script>
 ```

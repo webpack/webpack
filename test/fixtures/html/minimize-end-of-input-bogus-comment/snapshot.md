@@ -26,7 +26,11 @@ warning[69,72]:disallowed-processing-instruction-target
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html><body><p>a bogus comment the input ends inside<?xml version="1></p></body></html>
+<!doctype html><html
+  ><body
+    ><p>a bogus comment the input ends inside<?xml version="1></p></body
+  ></html
+>
 ```
 
 ## prints {"mode":"minify"}: code

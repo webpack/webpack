@@ -32,8 +32,17 @@ Document[0,179]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html><head><meta charset="utf-8"><title>g144</title></head><body><main id="m144"><p data-i="144">A&amp;B 8</p><ul><li>11</li><li>6</li></ul></main>
-</body></html>
+<!doctype html>
+<html
+  ><head><meta charset="utf-8" /><title>g144</title></head
+  ><body
+    ><main id="m144"
+      ><p data-i="144">A&amp;B 8</p
+      ><ul><li>11</li><li>6</li></ul></main
+    ></body
+  ></html
+>
+
 ```
 
 ## prints {"mode":"minify"}: code

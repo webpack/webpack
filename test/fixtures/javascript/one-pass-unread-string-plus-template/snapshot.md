@@ -81,13 +81,12 @@ Program[0,448] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var value =
-  {
-    toString() {
-      console.log("converted");
-      return "value";
-    }
-  };
+var value = {
+  toString() {
+    console.log("converted");
+    return "value";
+  },
+};
 function before() {
   "\r\rprefix" + `${value}`;
   `${value}` + "suffix";

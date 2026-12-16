@@ -27,5 +27,5 @@ warning[0,27]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<script integrity=sha256-x>a()</script><script>b()</script>
+<script integrity="sha256-x">a()</script><script>b()</script>
 ```

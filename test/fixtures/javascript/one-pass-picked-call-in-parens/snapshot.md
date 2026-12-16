@@ -649,9 +649,9 @@ console.log({ p: async () => await note("async") }.p() instanceof Promise);
 console.log(
   {
     a: note("a"),
-    p: function() {
+    p: function () {
       return 42;
-    }
+    },
   }.p()
 );
 console.log({ a: note("b"), b: note("c"), p: () => note("d") }.p());
@@ -660,16 +660,16 @@ console.log(
     a: note("e"),
     p() {
       return note("f");
-    }
+    },
   }.p()
 );
 console.log(
   {
     a: new Date(0).getTime(),
-    p: function() {
+    p: function () {
       return 1;
     },
-    q: 2
+    q: 2,
   }.p()
 );
 console.log(
@@ -677,15 +677,15 @@ console.log(
     a: Math.floor(note(1.5)),
     p: function q() {
       return typeof q;
-    }
+    },
   }.p()
 );
 console.log(
   {
     a: note("g"),
-    p: function() {
+    p: function () {
       return 3;
-    }
+    },
   }.p(note("h"))
 );
 console.log(
@@ -695,25 +695,25 @@ console.log(
 console.log(
   {
     a: note("k"),
-    p: function() {
+    p: function () {
       return this === undefined;
-    }
+    },
   }.p()
 );
 console.log(
   {
     a: note("l"),
-    p: function() {
+    p: function () {
       return arguments.length;
-    }
+    },
   }.p(1, 2)
 );
 console.log(
   {
     a: note("m"),
-    p: function() {
+    p: function () {
       return typeof eval;
-    }
+    },
   }.p()
 );
 console.log({ a: note("n"), p: () => 4, q: note("o") }.p());
@@ -724,7 +724,7 @@ console.log(
     get g() {
       return 1;
     },
-    p: () => 6
+    p: () => 6,
   }.p()
 );
 console.log({ a: note("s"), ...log, p: () => 7 }.p());
@@ -733,9 +733,9 @@ console.log({ a: note("u"), p: () => 10 }.p());
 console.log(
   {
     a: note("v"),
-    p: function*() {
+    p: function* () {
       yield 11;
-    }
+    },
   }.p()
     .next()
     .value
@@ -744,28 +744,26 @@ console.log({ a: note("w"), p: () => 12 }.p.call(null));
 console.log({ a: (note("x"), note("y")), p: () => 13 }.p());
 console.log(
   {
-    a: function() {
+    a: function () {
       note("z");
       return note("z2");
     }(),
-    p: () => 14
+    p: () => 14,
   }.p()
 );
 function once() {
   return note("once");
 }
 console.log({ a: once(), p: () => 15 }.p());
-var made =
-  function() {
-    return note("made");
-  };
+var made = function () {
+  return note("made");
+};
 console.log({ a: made(), p: () => 16 }.p());
-var holder =
-  {
-    f: function() {
-      return note("held");
-    }
-  };
+var holder = {
+  f: function () {
+    return note("held");
+  },
+};
 console.log({ a: holder.f(), p: () => 17 }.p());
 note({ a: console.log("logged"), p: () => 18 }.p());
 ({ a: note("statement"), p: () => 19 }).p();

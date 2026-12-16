@@ -36,7 +36,7 @@ Program[0,74] sourceType="module"
 `a\${b`;
 "use strict";
 var t =
-  function() {
+  function () {
     return this;
   }();
 console.log(typeof t);

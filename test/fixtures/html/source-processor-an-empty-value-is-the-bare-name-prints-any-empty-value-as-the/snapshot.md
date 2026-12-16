@@ -27,7 +27,7 @@ warning[0,32]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div title="" lang="" data-x=''>x</div>
+<div title="" lang="" data-x="">x</div>
 ```
 
 ## prints {"mode":"minify"}: code

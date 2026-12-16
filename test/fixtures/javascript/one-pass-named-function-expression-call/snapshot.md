@@ -104,10 +104,9 @@ Program[0,485] sourceType="module"
 
 ```
 function constant() {
-  const f =
-    function named() {
-      return named;
-    };
+  const f = function named() {
+    return named;
+  };
   function check() {
     return f();
   }
@@ -115,10 +114,9 @@ function constant() {
 }
 console.log(constant());
 function changing() {
-  let f =
-    function named() {
-      return named;
-    };
+  let f = function named() {
+    return named;
+  };
   function check() {
     return f();
   }
@@ -126,10 +124,9 @@ function changing() {
 }
 console.log(changing());
 function plain() {
-  var f =
-    function named() {
-      return named;
-    };
+  var f = function named() {
+    return named;
+  };
   function check() {
     return f();
   }

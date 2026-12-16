@@ -39,7 +39,7 @@ function f() {
   function g(a, b) {
     return a;
   }
-  return [g(1, x => 2), g(3, 4)];
+  return [g(1, (x) => 2), g(3, 4)];
 }
 ```
 

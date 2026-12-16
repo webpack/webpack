@@ -25,7 +25,7 @@ warning[23,27]:unexpected-end-tag warning[23,27]:unexpected-end-tag warning[27,2
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><svg><g></g></svg>
+<!doctype html><svg><g></g></svg>
 ```
 
 ## prints {"mode":"minify"}: code

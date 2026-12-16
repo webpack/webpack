@@ -25,7 +25,7 @@ warning[19,20]:unknown-named-character-reference warning[25,26]:unknown-named-ch
 ## prints {"mode":"beautify"}: code
 
 ```
-&lt;&lt;≤&lt;&amp;lx;&amp;nope;&amp;nope;&lt; &amp;<a b="&lt;&lx;&lt=&ltx"></a>
+&lt;&lt;&le;&lt;&lx;&nope;&nope;&lt &amp;<a b="&lt;&lx;&lt=&ltx"></a>
 ```
 
 ## prints {"mode":"minify"}: code

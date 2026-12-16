@@ -33,7 +33,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[4,22]:non-html-root warn
 ## prints {"mode":"beautify"}: code
 
 ```
-<html c="3" b="2" a="1"><p>x<b id=2 class=1></b><table><tr></tr></table></p></html>
+<html c="3" b="2" a="1"
+  ><p>x<b id="2" class="1"></b><table><tr></tr></table></p></html
+>
 ```
 
 ## prints {"mode":"minify"}: code

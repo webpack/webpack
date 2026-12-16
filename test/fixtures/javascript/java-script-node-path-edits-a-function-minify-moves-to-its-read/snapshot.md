@@ -29,7 +29,7 @@ Program[0,55] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     g(h);
     function h(o) {
       o();

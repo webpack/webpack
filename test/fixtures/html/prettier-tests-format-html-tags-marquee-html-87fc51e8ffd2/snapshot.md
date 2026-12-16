@@ -46,7 +46,10 @@ warning[0,9]:expected-doctype-but-got-start-tag
 <marquee direction="up">This text will scroll from bottom to top</marquee>
 
 <marquee
-  direction="down" width="250" height="200" behavior="alternate"
+  direction="down"
+  width="250"
+  height="200"
+  behavior="alternate"
   style="border:solid"
 >
   <marquee behavior="alternate"> This text will bounce </marquee>

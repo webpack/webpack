@@ -50,10 +50,15 @@ Program[0,350] sourceType="module"
 
 ```
 a = b || c;
+
 a = b || c;
+
 a = b && c;
+
 a = b && c;
+
 a = b + c;
+
 a = b + c;
 ```
 

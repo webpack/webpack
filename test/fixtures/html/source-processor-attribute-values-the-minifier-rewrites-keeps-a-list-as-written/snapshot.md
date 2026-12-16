@@ -25,7 +25,7 @@ warning[0,53]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<meta name=viewport content=' width = device-width '>
+<meta name="viewport" content=" width = device-width " />
 ```
 
 ## prints {"mode":"minify"}: code

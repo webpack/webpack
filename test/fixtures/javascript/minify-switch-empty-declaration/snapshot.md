@@ -133,6 +133,7 @@ for (var selected = 0; selected < 3; selected++) {
     console.log(error.name);
   }
 }
+
 try {
   switch (0) {
     case 0:

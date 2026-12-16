@@ -42,12 +42,16 @@ Program[0,554] sourceType="module"
 ```
 aParticularlyLongAndObnoxiousNameForIllustrativePurposes =
   anotherVeryLongNameForIllustrativePurposes;
+
 aParticularlyLongAndObnoxiousNameForIllustrativePurposes =
   "a very long string for illustrative purposes".length;
+
 aParticularlyLongAndObnoxiousNameForIllustrativePurposes =
   anotherVeryLongNameForIllustrativePurposes();
+
 aParticularlyLongAndObnoxiousNameForIllustrativePurposes =
   anotherVeryLongNameForIllustrativePurposes.length;
+
 aParticularlyLongAndObnoxiousNameForIllustrativePurposes =
   anotherVeryLongNameForIllustrativePurposes + 1;
 ```

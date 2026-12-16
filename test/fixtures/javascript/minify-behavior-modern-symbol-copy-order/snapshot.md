@@ -199,17 +199,16 @@ Program[0,790] sourceType="module"
 ```
 const events = [];
 const symbol = Symbol("entry");
-const target =
-  {
-    first: 1,
-    get second() {
-      events.push("getter");
-      delete this.third;
-      return 2;
-    },
-    third: 3,
-    [symbol]: 4
-  };
+const target = {
+  first: 1,
+  get second() {
+    events.push("getter");
+    delete this.third;
+    return 2;
+  },
+  third: 3,
+  [symbol]: 4,
+};
 const object =
   new Proxy(
     target,
@@ -225,7 +224,7 @@ const object =
       get(value, key, receiver) {
         events.push("get:" + String(key));
         return Reflect.get(value, key, receiver);
-      }
+      },
     }
   );
 const { first, ...rest } = object;

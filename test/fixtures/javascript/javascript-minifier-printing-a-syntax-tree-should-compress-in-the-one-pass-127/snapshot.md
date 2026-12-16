@@ -59,7 +59,7 @@ function k(b) {
 }
 function m(c) {
   c = 1;
-  return function() {
+  return function () {
     return arguments;
   };
 }

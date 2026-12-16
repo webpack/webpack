@@ -31,7 +31,7 @@ Program[0,53] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a ? b ? async < T > (x = 1) : U => {
+a ? b ? async < T > (x = 1) : (U) => {
   "use strict";
 } : e;
 ```

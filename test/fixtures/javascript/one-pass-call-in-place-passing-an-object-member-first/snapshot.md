@@ -51,7 +51,7 @@ this.g = 1;
 function run() {
   {
     var p =
-      function() {
+      function () {
         g;
       }(5, { "": g }[this]);
   }

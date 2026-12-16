@@ -34,6 +34,7 @@ Program[0,99] sourceType="module"
 async function* a() {
   yield* b();
 }
+
 class X {
   async* b() {
     yield* a();

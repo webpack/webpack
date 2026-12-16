@@ -56,7 +56,7 @@ x: {
   function f() {}
 }
 (function g() {});
-(function() {});
+(function () {});
 (class {});
 (class K {});
 ```

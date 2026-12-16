@@ -109,25 +109,29 @@ Program[0,641] sourceType="module"
 
 ```
 const someLongVariableName =
-  (idx(this.props, props => props.someLongPropertyName) || []).map(
-    edge => edge.node
+  (idx(this.props, (props) => props.someLongPropertyName) || []).map(
+    (edge) => edge.node
   );
+
 (veryLongVeryLongVeryLong || e).map(
-  tickets => TicketRecord.createFromSomeLongString()
+  (tickets) => TicketRecord.createFromSomeLongString()
 );
+
 (veryLongVeryLongVeryLong || e).map(
-  tickets => TicketRecord.createFromSomeLongString()
+  (tickets) => TicketRecord.createFromSomeLongString()
 )
-  .filter(obj => !!obj);
+  .filter((obj) => !!obj);
+
 (
     veryLongVeryLongVeryLong ||
     anotherVeryLongVeryLongVeryLong || veryVeryVeryLongError
-  ).map(tickets => TicketRecord.createFromSomeLongString());
+  ).map((tickets) => TicketRecord.createFromSomeLongString());
+
 (
     veryLongVeryLongVeryLong ||
     anotherVeryLongVeryLongVeryLong || veryVeryVeryLongError
-  ).map(tickets => TicketRecord.createFromSomeLongString())
-  .filter(obj => !!obj);
+  ).map((tickets) => TicketRecord.createFromSomeLongString())
+  .filter((obj) => !!obj);
 ```
 
 ## prints {"mode":"minify"}: code

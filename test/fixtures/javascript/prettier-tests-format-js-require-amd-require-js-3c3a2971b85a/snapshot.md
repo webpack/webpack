@@ -80,10 +80,20 @@ require(
     "some_project/circle",
     "some_project/star"
   ],
-  function($, Context, EventLogger, Square, Rectangle, Triangle, Circle, Star) {
+  function (
+    $,
+    Context,
+    EventLogger,
+    Square,
+    Rectangle,
+    Triangle,
+    Circle,
+    Star
+  ) {
     console.log("some code");
   }
 );
+
 define(
   [
     "jquery",
@@ -95,7 +105,16 @@ define(
     "some_project/circle",
     "some_project/star"
   ],
-  function($, Context, EventLogger, Square, Rectangle, Triangle, Circle, Star) {
+  function (
+    $,
+    Context,
+    EventLogger,
+    Square,
+    Rectangle,
+    Triangle,
+    Circle,
+    Star
+  ) {
     console.log("some code");
   }
 );

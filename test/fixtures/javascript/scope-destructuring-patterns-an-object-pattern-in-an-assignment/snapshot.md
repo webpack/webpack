@@ -34,7 +34,7 @@ Program[0,76] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     ({ shorthand, key: value, hello: { world } } = object);
   }
 )();

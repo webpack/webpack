@@ -19,6 +19,7 @@ Program[0,20] sourceType="module"
 
 ```
 if (true) {}
+
 /foo/;
 ```
 

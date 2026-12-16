@@ -98,12 +98,12 @@ Program[0,216] sourceType="module"
 
 ```
 try {
-  new true;
+  new true();
 } catch (e) {
   console.log(e.name);
 }
 try {
-  new false;
+  new false();
 } catch (e) {
   console.log(e.name);
 }

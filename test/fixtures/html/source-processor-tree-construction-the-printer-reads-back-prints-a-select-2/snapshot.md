@@ -31,7 +31,9 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><option selected=selected></option>
+<style>a{color:red}</style><style>b{color:red}</style><style type="text/css"
+  >c{color:red}</style
+><option selected="selected"></option>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -54,4 +56,10 @@ Document[0,130]
       childNodes: Text[75,87] value="c{color:red}"
     childNodes[3]: Element[95,130] name="option" name[96,102] content[121,121] startTag[95,121] endTag[121,130]
       attributes: Attribute[103,120] name="selected" value="selected" name[103,111] value[112,120]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><option selected=selected></option>
 ```

@@ -25,5 +25,5 @@ warning[0,62]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<link class="btn{% if active %} btn-active{% endif %}" href=x>
+<link class="btn{% if active %} btn-active{% endif %}" href="x" />
 ```

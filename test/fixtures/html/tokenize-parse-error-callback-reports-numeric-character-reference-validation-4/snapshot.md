@@ -23,7 +23,7 @@ warning[1,9]:noncharacter-character-reference warning[0,10]:expected-doctype-but
 ## prints {"mode":"beautify"}: code
 
 ```
-a￾b
+a&#xFFFE;b
 ```
 
 ## prints {"mode":"copy"}: code

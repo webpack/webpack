@@ -26,5 +26,7 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<style>a{color:red}</style><style>@\69 \6d \70 \6f \72 \74  url(x.css);p{color:red}</style>
+<style
+  >a{color:red}</style
+><style>@\69 \6d \70 \6f \72 \74  url(x.css);p{color:red}</style>
 ```

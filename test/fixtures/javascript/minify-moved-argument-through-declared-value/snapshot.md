@@ -105,7 +105,7 @@ Program[0,454] sourceType="module"
 ```
 var out = {};
 (
-  function() {
+  function () {
     function getSize(value) {
       var parsed = parseFloat(value);
       return parsed;

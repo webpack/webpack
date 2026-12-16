@@ -86,7 +86,7 @@ function run() {
     return 2;
   }
   (
-    function(read, written) {
+    function (read, written) {
       if (read === written) log.push("same");
       log.push("tail");
     }

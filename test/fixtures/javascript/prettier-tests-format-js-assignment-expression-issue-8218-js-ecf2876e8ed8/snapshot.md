@@ -32,6 +32,7 @@ Program[0,189] sourceType="module"
 ```
 const pendingIndicators =
   shield.alarmGeneratorConfiguration.getPendingVersionColumnValues;
+
 const pendingIndicatorz =
   shield.alarmGeneratorConfiguration.getPendingVersionColumnValues();
 ```

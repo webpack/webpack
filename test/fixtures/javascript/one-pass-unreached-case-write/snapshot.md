@@ -135,7 +135,7 @@ Program[0,536] sourceType="module"
 ```
 var c = "PASS";
 (
-  function(b) {
+  function (b) {
     switch (0) {
       case 0:
       case b = 1:

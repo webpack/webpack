@@ -280,7 +280,7 @@ class B {
     return this.#veryLong;
   }
 }
-console.log((new A).m(), (new B).get());
+console.log((new A()).m(), (new B()).get());
 ```
 
 ## prints {"mode":"minify"}: code

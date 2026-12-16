@@ -127,14 +127,13 @@ Program[0,864] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const f =
-  (argument1, argument2, argument3) => (
-    doSomethingWithArgument(argument1),
-    doSomethingWithArgument(argument2),
-    argument1
-  );
+const f = (argument1, argument2, argument3) => (
+  doSomethingWithArgument(argument1),
+  doSomethingWithArgument(argument2),
+  argument1
+);
 (
-  function() {
+  function () {
     return aLongIdentifierName,
     aLongIdentifierName,
     aLongIdentifierName,
@@ -142,7 +141,7 @@ const f =
   }
 );
 (
-  function() {
+  function () {
     throw aLongIdentifierName,
     aLongIdentifierName,
     aLongIdentifierName,
@@ -168,23 +167,23 @@ for (
   aLongIdentifierName = 0; test; update
 ) {}
 a =
-  b ? c : function() {
+  b ? c : function () {
     return 0;
   },
 a =
-  b ? c : function() {
+  b ? c : function () {
     return 0;
   },
 a =
-  b ? c : function() {
+  b ? c : function () {
     return 0;
   },
 a =
-  b ? c : function() {
+  b ? c : function () {
     return 0;
   },
 a =
-  b ? c : function() {
+  b ? c : function () {
     return 0;
   };
 ```

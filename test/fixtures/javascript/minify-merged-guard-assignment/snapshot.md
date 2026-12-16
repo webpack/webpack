@@ -68,22 +68,20 @@ Program[0,305] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-globalThis.findPackage =
-  (visit, find) => {
-    let result;
-    visit(
-      name => {
-        if (name === "node_modules") return true;
-        result = find(name);
-        if (result) return true;
-      }
-    );
-    return result;
-  };
+globalThis.findPackage = (visit, find) => {
+  let result;
+  visit((name) => {
+    if (name === "node_modules") return true;
+    result = find(name);
+    if (result) return true;
+  });
+  return result;
+};
+
 console.log(
   globalThis.findPackage(
-    check => check("project"),
-    name => name + "/package.json"
+    (check) => check("project"),
+    (name) => name + "/package.json"
   )
 );
 ```

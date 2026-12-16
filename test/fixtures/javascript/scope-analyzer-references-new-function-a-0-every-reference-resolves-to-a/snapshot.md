@@ -20,7 +20,7 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new function(a = 0) {};
+new function (a = 0) {}();
 ```
 
 ## prints {"mode":"minify"}: code

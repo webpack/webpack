@@ -22,6 +22,7 @@ Program[0,44] sourceType="module"
 
 ```
 import a from "./a";
+
 import b from "./b";
 ```
 

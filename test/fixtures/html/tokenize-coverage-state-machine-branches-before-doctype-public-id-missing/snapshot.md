@@ -23,7 +23,7 @@ warning[22,23]:missing-doctype-public-identifier
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html PUBLIC >
+<!doctype html PUBLIC >
 ```
 
 ## prints {"mode":"minify"}: code

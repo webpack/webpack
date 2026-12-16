@@ -99,16 +99,27 @@ Program[0,487] sourceType="module"
 ```
 beep.boop().baz(
   "foo",
-  { some: { thing: { nested: true } } },
+  {
+    some: {
+      thing: {
+        nested: true,
+      },
+    },
+  },
   { another: { thing: true } },
   () => {}
 );
 db.collection("indexOptionDefault").createIndex(
   { a: 1 },
-  { indexOptionDefaults: true, w: 2, wtimeout: 1e3 },
-  function(err) {
+  {
+    indexOptionDefaults: true,
+    w: 2,
+    wtimeout: 1e3,
+  },
+  function (err) {
     test.equal(null, err);
     test.deepEqual({ w: 2, wtimeout: 1e3 }, commandResult.writeConcern);
+
     client.close();
     done();
   }

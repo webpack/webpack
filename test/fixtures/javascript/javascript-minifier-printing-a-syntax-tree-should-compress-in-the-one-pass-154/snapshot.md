@@ -119,23 +119,22 @@ Program[0,350] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var x = 7;
     function h(k) {
       return k();
     }
     function f(a) {
-      var g =
-        function() {
-          return x;
-        };
+      var g = function () {
+        return x;
+      };
       return h(g) + a;
     }
     g(f(3));
   }
 )();
 (
-  function() {
+  function () {
     function h(k) {
       return k + 1;
     }
@@ -147,7 +146,7 @@ Program[0,350] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     function h(k) {
       return k.v;
     }

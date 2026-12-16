@@ -78,10 +78,10 @@ Object.defineProperty(
     set(value) {
       hits += value;
     },
-    configurable: true
+    configurable: true,
   }
 );
-(function() {}).x = 1;
+(function () {}).x = 1;
 (() => 0).x = 2;
 console.log(hits);
 delete globalThis.Function["prototype"].x;

@@ -74,13 +74,13 @@ Program[0,139] sourceType="module"
 if (t) `${a()}${b()}`; else c();
 if (u) `${a()}${1}`; else c();
 (
-  function() {
+  function () {
     if (t) return;
     `${a()}${b()}`;
   }
 )();
 (
-  function() {
+  function () {
     if (u) return;
     `${a()}${1}`;
   }

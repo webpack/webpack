@@ -26,8 +26,13 @@ Document[0,156]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><HTML CLASS="no-js mY-ClAsS"><HEAD><META CHARSET="utf-8"><TITLE>My tITlE</TITLE><META NAME="description" content="My CoNtEnT"></HEAD><body>
-</body></HTML>
+<!doctype html><html class="no-js mY-ClAsS"
+  ><head
+    ><meta charset="utf-8" /><title>My tITlE</title
+    ><meta name="description" content="My CoNtEnT" /></head
+  ><body>
+</body></html
+>
 ```
 
 ## prints {"mode":"minify"}: code

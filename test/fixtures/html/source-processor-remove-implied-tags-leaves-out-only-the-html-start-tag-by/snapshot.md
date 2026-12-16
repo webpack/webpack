@@ -22,7 +22,10 @@ Document[0,89]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html><head><title>t</title></head><body><ul><li>a</li></ul></body></html>
+<!doctype html><html
+  ><head><title>t</title></head
+  ><body><ul><li>a</li></ul></body></html
+>
 ```
 
 ## prints {"mode":"minify"}: code

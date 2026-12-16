@@ -30,7 +30,7 @@ Program[0,37] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     if (x) {
       let y = g();
       h(y);

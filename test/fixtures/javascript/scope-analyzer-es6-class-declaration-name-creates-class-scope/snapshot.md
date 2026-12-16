@@ -27,7 +27,7 @@ Program[0,90] sourceType="module"
 class Derived extends Base {
   constructor() {}
 }
-new Derived;
+new Derived();
 ```
 
 ## prints {"mode":"minify"}: code

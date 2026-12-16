@@ -86,25 +86,21 @@ Program[0,254] sourceType="module"
 
 ```
 result =
-  function() {
+  function () {
     function w(p) {
       var acc = [];
       for (let i = 0; i < p.length; i++) {
         let v = p[i];
-        acc.push(
-          function() {
-            return v + i;
-          }
-        );
+        acc.push(function () {
+          return v + i;
+        });
       }
       try {
         throw acc;
       } catch (z) {
-        return z.map(
-          function(f) {
-            return f();
-          }
-        )
+        return z.map(function (f) {
+          return f();
+        })
           .join();
       }
     }

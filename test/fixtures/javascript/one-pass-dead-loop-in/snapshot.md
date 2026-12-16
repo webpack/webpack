@@ -152,7 +152,7 @@ Program[0,470] sourceType="module"
 
 ```
 var o = { k: 1 };
-for (var x = (a => "k" in a); 0;) console.log("never");
+for (var x = ((a) => "k" in a); 0;) console.log("never");
 console.log(x(o));
 for (var y = ("k" in o), z = ("q" in o); 0;) y = 1;
 console.log(y, z);

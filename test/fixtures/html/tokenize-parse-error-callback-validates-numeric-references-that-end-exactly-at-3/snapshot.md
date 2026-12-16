@@ -23,7 +23,7 @@ warning[0,8]:surrogate-character-reference warning[0,8]:expected-doctype-but-got
 ## prints {"mode":"beautify"}: code
 
 ```
-�
+&#xD800;
 ```
 
 ## prints {"mode":"copy"}: code

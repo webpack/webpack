@@ -68,12 +68,18 @@ Program[0,640] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-_ = `\n  line\n                  ${a + b}\n  line\n`;
+_ = `
+  line
+                  ${a + b}
+  line
+`;
+
 _ = String.raw`
   line
                   ${a + b}
   line
 `;
+
 _ = css`
   a{
     color:
@@ -81,11 +87,13 @@ _ = css`
     ;
   }
 `;
+
 _ = html`
   <div>
                   ${a + b}
   </div>
 `;
+
 _ = gql`
 
                   ${a + b}

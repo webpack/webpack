@@ -72,9 +72,9 @@ Program[0,149] sourceType="module"
 ```
 (
   { v: Object.keys } = {
-    v: function() {
+    v: function () {
       return ["w"];
-    }
+    },
   }
 );
 console.log(

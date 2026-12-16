@@ -61,7 +61,7 @@ Program[0,119] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-!function() {
+!function () {
   var a = "\\.";
   var w = "[^" + a + "]";
   var d = /(W)/.source.replace("W", w);

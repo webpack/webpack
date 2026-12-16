@@ -67,7 +67,7 @@ function finallyNotify(m) {
   calls.push(m);
 }
 (
-  function(m) {
+  function (m) {
     for (var i = 0; i < 2; i++) {
       if (m.length > i) {
         finallyNotify(m);

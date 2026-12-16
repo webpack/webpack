@@ -53,18 +53,18 @@ Program[0,148] sourceType="module"
 
 ```
 function k() {
-  return !function() {
+  return !function () {
     x();
   }();
 }
 function f(t) {
   if (t) return 1;
-  return function() {
+  return function () {
     for (;;) g();
   }();
 }
 function m() {
-  return void function() {
+  return void function () {
     for (;;) x();
   }();
 }

@@ -23,7 +23,7 @@ warning[0,16]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html5>
+<!doctype html5>
 ```
 
 ## prints {"mode":"minify"}: code

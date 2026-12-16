@@ -156,11 +156,9 @@ function long() {
 function nested() {
   var value =
     (
-      emit(
-        function() {
-          return value;
-        }
-      ),
+      emit(function () {
+        return value;
+      }),
       42
     );
   return value + seen[seen.length - 1]();

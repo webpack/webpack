@@ -41,12 +41,12 @@ warning[0,31]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img src="logo.png" alt="Logo">
-<br>
-<hr/>
-<input type="text" required>
-<meta charset="UTF-8">
-<link rel="icon" href="favicon.ico">
+<img src="logo.png" alt="Logo" />
+<br />
+<hr />
+<input type="text" required />
+<meta charset="UTF-8" />
+<link rel="icon" href="favicon.ico" />
 
 ```
 

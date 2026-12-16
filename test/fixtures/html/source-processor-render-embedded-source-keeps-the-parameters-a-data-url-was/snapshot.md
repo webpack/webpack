@@ -25,7 +25,7 @@ warning[0,68]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<a href="data:application/json;charset=utf-8,{ &quot;a&quot; : 1 }">x</a>
+<a href='data:application/json;charset=utf-8,{ "a" : 1 }'>x</a>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -50,4 +50,10 @@ warning[0,68]:expected-doctype-but-got-start-tag
 
 ```
 json:"{ \"a\" : 1 }"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<a href="data:application/json;charset=utf-8,{ &quot;a&quot; : 1 }">x</a>
 ```

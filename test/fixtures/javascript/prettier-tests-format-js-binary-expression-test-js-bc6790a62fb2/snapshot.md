@@ -174,6 +174,7 @@ const x2 =
 const x3 =
   longVariable + longVariable * longVariable * longVariable / longVariable +
   longVariable;
+
 const x4 =
   longVariable && longVariable && longVariable && longVariable &&
   longVariable &&
@@ -195,12 +196,15 @@ const x8 =
     firstItemWithAVeryLongNameThatKeepsGoing
   ) ||
   [];
+
 const x9 =
   longVariable * longint && longVariable >> 0 && longVariable + longVariable;
+
 const x10 =
   longVariable > longint && longVariable === 0 + longVariable * longVariable;
+
 foo(
-  obj.property * new Class && obj instanceof Class && longVariable ? number +
+  obj.property * new Class() && obj instanceof Class && longVariable ? number +
     5 : false
 );
 ```

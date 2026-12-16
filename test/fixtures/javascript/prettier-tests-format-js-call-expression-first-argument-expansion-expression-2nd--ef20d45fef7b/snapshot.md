@@ -48,19 +48,21 @@ Program[0,345] sourceType="module"
 
 ```
 call(
-  function() {
+  function () {
     return 1;
   },
   200000000000n * askTrovenaBeenaDependsRowans
 );
+
 call(
-  function() {
+  function () {
     return 1;
   },
   200000000000n * askTrovenaBeenaDependsRowans / glimseGlyphsHazardNoopsTieTie
 );
+
 call(
-  function() {
+  function () {
     return 1;
   },
   askTrovenaBeenaDependsRowans = glimseGlyphsHazardNoopsTieTie = 200000000000n

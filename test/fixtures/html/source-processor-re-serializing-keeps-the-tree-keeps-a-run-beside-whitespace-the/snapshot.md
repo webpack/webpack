@@ -29,5 +29,5 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[11,15]:unexpected-start-
 
 ```
 <p><table>
-<br>0 <li>
+<br />0 <li>
 ```

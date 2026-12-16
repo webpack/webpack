@@ -27,13 +27,11 @@ Program[0,35] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(
-  () => {
-    a();
-    if (t) return 1;
-    return 2;
-  }
-);
+f(() => {
+  a();
+  if (t) return 1;
+  return 2;
+});
 ```
 
 ## prints {"mode":"minify"}: code

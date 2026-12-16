@@ -73,7 +73,7 @@ function s(x) {
         case 2:
         break;
       }
-      (function() {});
+      (function () {});
       () => {};
       class C {}
       x();

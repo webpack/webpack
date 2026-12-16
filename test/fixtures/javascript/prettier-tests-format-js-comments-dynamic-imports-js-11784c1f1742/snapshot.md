@@ -36,10 +36,15 @@ Program[0,255] sourceType="module"
 
 ```
 import("something");
+
 import("something");
+
 import("something");
+
 import("something" + "else");
+
 import("something");
+
 wrap(import("something"));
 ```
 

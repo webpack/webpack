@@ -28,7 +28,10 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg viewBox="0 0 2 2"><style>  .s { fill : red }  </style><svg><rect/></svg></svg>
+<svg viewBox="0 0 2 2"
+  ><style>  .s { fill : red }  </style
+  ><svg><rect /></svg></svg
+>
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":{"fixture":"renderSvg"},"check":{"fixture":"offeredSvg"}}: code
@@ -41,4 +44,16 @@ warning[0,23]:expected-doctype-but-got-start-tag
 
 ```
 {"asserted":[["<svg viewBox=\"0 0 2 2\"><style>.s{fill:red}</style><svg><rect/></svg></svg>"],"<svg v=\"0 0 2 2\"><style>.s{fill:red}</style><svg><rect/></svg></svg>"]}
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg viewBox="0 0 2 2"><style>  .s { fill : red }  </style><svg><rect/></svg></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg viewBox="0 0 2 2"><style>  .s { fill : red }  </style><svg><rect/></svg></svg>
 ```

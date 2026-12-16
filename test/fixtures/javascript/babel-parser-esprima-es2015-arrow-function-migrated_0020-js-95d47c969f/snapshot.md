@@ -17,7 +17,7 @@ Program[0,15] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-sun => earth;
+(sun) => earth;
 ```
 
 ## prints {"mode":"minify"}: code

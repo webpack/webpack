@@ -85,7 +85,7 @@ Program[0,202] sourceType="module"
 ```
 if (t) -(a(), b); else c();
 if (t) (
-  function() {
+  function () {
     a();
     b();
   }

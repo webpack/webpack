@@ -55,7 +55,7 @@ Program[0,351] sourceType="module"
 
 ```
 "use strict";
-!function(unused, other) {
+!function (unused, other) {
   if (unused) return;
   let value = 1;
   function read() {

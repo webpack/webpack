@@ -23,7 +23,7 @@ error[14,14]:eof-in-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html
+<!doctype html
 ```
 
 ## prints {"mode":"minify"}: code

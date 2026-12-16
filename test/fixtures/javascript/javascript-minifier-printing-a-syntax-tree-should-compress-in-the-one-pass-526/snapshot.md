@@ -45,7 +45,7 @@ Program[0,69] sourceType="module"
 
 ```
 void { a: g() }.b;
-typeof function() {
+typeof function () {
   return g();
 }()
   .x;

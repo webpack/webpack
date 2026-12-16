@@ -54,14 +54,23 @@ Program[0,393] sourceType="module"
 
 ```
 fnNumber = 3;
+
 fnNumber = 3;
+
 fnNumber = 3;
+
 fnNumber = 3;
+
 fnNumber = 3;
+
 fnNumber = 3;
+
 var fnNumber = 3;
+
 var fnNumber = 3;
+
 var fnNumber = 3;
+
 var fnNumber = 3;
 ```
 

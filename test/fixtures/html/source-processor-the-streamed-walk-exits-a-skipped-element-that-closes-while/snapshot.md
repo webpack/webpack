@@ -31,10 +31,31 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-length 600042, sha256 1de524437efcad4f
-<div><section><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>
+length 800049, sha256 96f28169d7486ad1
+<div
+  ><section
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+   
 …
-/b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p></section></div><p>after</p>
+</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p
+    ><p><b>x</b></p></section
+  ></div
+><p>after</p>
 ```
 
 ## prints {"mode":"minify"}: code

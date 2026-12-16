@@ -24,7 +24,7 @@ warning[0,19]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type="TIME">
+<input type="TIME" />
 ```
 
 ## prints {"mode":"minify"}: code

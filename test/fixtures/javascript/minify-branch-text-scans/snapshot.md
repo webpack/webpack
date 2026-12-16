@@ -397,7 +397,7 @@ if (x == null) {
 }
 if (a) b("it's", e); else f();
 if (a) b(
-  function() {
+  function () {
     if (c) /x/.exec(d);
   },
   e

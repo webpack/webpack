@@ -19,5 +19,5 @@ Document[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><math/><foo></foo>
+<!doctype html><math /><foo></foo>
 ```

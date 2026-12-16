@@ -43,14 +43,14 @@ Program[0,210] sourceType="module"
 function x() {
   throw func2.bar();
 }
+
 function f() {
   throw foo.bar();
 }
-fn(
-  function f() {
-    throw foo.bar();
-  }
-);
+
+fn(function f() {
+  throw foo.bar();
+});
 ```
 
 ## prints {"mode":"minify"}: code

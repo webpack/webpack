@@ -215,10 +215,10 @@ class Twice extends Base {
     }
   }
 }
-console.log((new ObjectResult).value, (new Twice).value);
+console.log((new ObjectResult()).value, (new Twice()).value);
 for (const Construct of [PrimitiveResult, MissingSuper]) {
   try {
-    new Construct;
+    new Construct();
   } catch (error) {
     console.log(error.name);
   }

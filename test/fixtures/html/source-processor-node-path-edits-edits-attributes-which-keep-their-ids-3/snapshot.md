@@ -26,5 +26,5 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg><path d=m viewbox="0 0 1 1"/></svg>
+<svg><path d="m" viewbox="0 0 1 1" /></svg>
 ```

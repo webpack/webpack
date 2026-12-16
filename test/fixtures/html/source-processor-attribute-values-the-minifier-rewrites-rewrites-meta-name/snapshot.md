@@ -25,5 +25,5 @@ warning[0,41]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<meta name=description content=' a = 1 '>
+<meta name="description" content=" a = 1 " />
 ```

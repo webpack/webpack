@@ -35,6 +35,7 @@ Program[0,66] sourceType="module"
 
 ```
 await 0;
+
 await +0;
 await -0;
 await 0;

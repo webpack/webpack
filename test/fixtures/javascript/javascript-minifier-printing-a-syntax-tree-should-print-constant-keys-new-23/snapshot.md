@@ -68,17 +68,14 @@ Program[0,107] sourceType="module"
         return 3;
       }
     }
-    g(
-      K,
-      {
-        m() {
-          return 4;
-        },
-        get n() {
-          return 5;
-        }
-      }
-    );
+    g(K, {
+      m() {
+        return 4;
+      },
+      get n() {
+        return 5;
+      },
+    });
   }
 )();
 ```

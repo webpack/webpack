@@ -24,7 +24,9 @@ Document[0,354]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><body>
+<!doctype html>
+<html>
+  <body>
 
 <!-- Do not display this at the moment
 <img border="0" src="pic_trulli.jpg" alt="Trulli">
@@ -38,9 +40,9 @@ Document[0,354]
     <img border="0" src="pic_trulli.jpg" alt="Trulli">
     -->
 
-  
+  </body>
+</html>
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

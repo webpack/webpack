@@ -16,7 +16,7 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-`BBBu0A`;
+`\u{000042}\u0042\x42u0\A`;
 ```
 
 ## prints {"mode":"copy"}: code

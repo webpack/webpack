@@ -28,7 +28,7 @@ Program[0,105] sourceType="module"
 class Shoe {
   constructor() {}
 }
-let shoe = new Shoe;
+let shoe = new Shoe();
 ```
 
 ## prints {"mode":"minify"}: code

@@ -32,13 +32,14 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<html><head>
-  <meta charset="UTF-8">
-  <link rel="stylesheet" href="code-guide.css">
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="code-guide.css" />
 </head>
-<body>
+<body></body>
+</html>
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

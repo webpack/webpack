@@ -367,16 +367,12 @@ written(2);
 written(true);
 runsNothing(1);
 runsNothing(2);
-order(
-  function() {
-    return 1;
-  }
-);
-order(
-  function() {
-    return 2;
-  }
-);
+order(function () {
+  return 1;
+});
+order(function () {
+  return 2;
+});
 function deadZone(o) {
   switch (x) {
     case 1:
@@ -398,10 +394,10 @@ function pinned(n, o, sink) {
     o,
     "f",
     {
-      get: function() {
+      get: function () {
         eval("n = 2");
         return sink;
-      }
+      },
     }
   );
   switch (n) {
@@ -416,7 +412,7 @@ var picked = [];
 pinned(
   1,
   {},
-  function(v) {
+  function (v) {
     picked.push(v);
   }
 );

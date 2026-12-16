@@ -60,8 +60,10 @@ warning[0,13]:expected-doctype-but-got-start-tag warning[23,24]:absence-of-digit
 ## prints {"mode":"beautify"}: code
 
 ```
-<p title="&">&amp;</p><p>&amp;#</p><p>&amp;#x</p><p>\f</p><p>\u001f</p><p>&amp;</p><p>&amp;zz</p>
-<input type="HIDDEN">
+<p title="&"
+  >&amp;</p
+><p>&amp;#</p><p>&amp;#x</p><p>\f</p><p>\u001f</p><p>&amp;</p><p>&amp;zz</p>
+<input type="HIDDEN" />
 <svg><foreignObject><p>in</p></foreignObject><desc>d</desc></svg>
 <math><annotation-xml encoding="TEXT/HTML"><p>x</p></annotation-xml></math>
 <div><template shadowrootmode="OPEN">s</template></div>

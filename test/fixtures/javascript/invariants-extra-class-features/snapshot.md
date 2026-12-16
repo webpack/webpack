@@ -73,7 +73,8 @@ class Counter {
     return this.#value;
   }
 }
-export default (new Counter).inc();
+
+export default (new Counter()).inc();
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,7 +23,7 @@ warning[25,25]:eof-in-frameset
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><frameset></frameset>
+<!doctype html><frameset></frameset>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,7 +19,7 @@ Document[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><!-- c --><p></p>
+<!doctype html><!-- c --><p></p>
 ```
 
 ## prints {"mode":"minify"}: code

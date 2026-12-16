@@ -28,7 +28,7 @@ Program[0,40] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a ? b ? async(x) : c => {
+a ? b ? async(x) : (c) => {
   let x;
 } : e;
 ```

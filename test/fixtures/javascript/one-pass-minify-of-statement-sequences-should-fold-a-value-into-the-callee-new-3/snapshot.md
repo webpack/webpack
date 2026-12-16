@@ -120,14 +120,14 @@ function x() {
   return console.log("x"), C;
 }
 function* y() {
-  return new (yield x());
+  return new (yield x())();
 }
 function g() {
   return new (x())(1).v;
 }
 function h() {
   var t = x();
-  return new t.prototype.constructor;
+  return new t.prototype.constructor();
 }
 function k() {
   var t = C;

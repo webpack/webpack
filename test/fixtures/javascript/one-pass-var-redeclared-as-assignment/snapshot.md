@@ -241,6 +241,7 @@ try {
   var a = "PASS";
 }
 console.log(a);
+
 function loops(list) {
   var total = 0;
   for (var i = 0; i < list.length; i++) total += list[i];
@@ -250,6 +251,7 @@ function loops(list) {
   return total + i;
 }
 console.log(loops([1, 2, 3]));
+
 function branches(flag) {
   var value = flag ? 1 : 2;
   if (flag) {
@@ -258,6 +260,7 @@ function branches(flag) {
   return value;
 }
 console.log(branches(true), branches(false));
+
 function caught() {
   var e = 1;
   try {
@@ -269,14 +272,16 @@ function caught() {
   return e;
 }
 console.log(caught());
+
 function named() {
-  var f = function() {};
+  var f = function () {};
   if (f) {
-    var f = function() {};
+    var f = function () {};
   }
   return typeof f;
 }
 console.log(named());
+
 function nested() {
   if (Math) {
     var n = 1;

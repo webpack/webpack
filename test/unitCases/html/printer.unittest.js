@@ -1837,7 +1837,7 @@ describe("SourceProcessor — node path edits", () => {
 				}
 			}
 		);
-		expect(code).toBe("<div><p>a</p><b>new</b><i>x</i><hr></div>");
+		expect(code).toBe("<div><p>a</p><b>new</b><i>x</i><hr /></div>");
 		// The walk visits each node an edit adds, the replacement in its place.
 		expect(seen).toEqual([
 			"html",
@@ -1894,7 +1894,7 @@ describe("SourceProcessor — node path edits", () => {
 					}
 				}
 			)
-		).toBe("<hr><p>x</p><hr><p>y</p>");
+		).toBe("<hr /><p>x</p><hr /><p>y</p>");
 	});
 
 	it("moves nodes, and takes them out", () => {
@@ -2364,7 +2364,7 @@ describe("SourceProcessor — node path edits", () => {
 					}
 				}
 			)
-		).toBe("<input hidden readonly>");
+		).toBe("<input hidden readonly />");
 	});
 
 	it("writes a processing instruction and an XML attribute anew", () => {

@@ -24,6 +24,7 @@ Program[0,27] sourceType="module"
 
 ```
 var a = 1;
+
 var b = a + 1;
 ```
 

@@ -29,11 +29,9 @@ Program[0,51] sourceType="module"
 
 ```
 var k = {};
-t(
-  function() {
-    ({ get [k]() {} });
-  }
-);
+t(function () {
+  ({ get [k]() {} });
+});
 ```
 
 ## prints {"mode":"minify"}: code

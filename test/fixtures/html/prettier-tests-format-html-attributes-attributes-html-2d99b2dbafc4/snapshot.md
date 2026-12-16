@@ -169,9 +169,9 @@ warning[0,34]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input name=address maxlength=200>
-<input name='address' maxlength='200'>
-<input name="address" maxlength="200">
+<input name="address" maxlength="200" />
+<input name="address" maxlength="200" />
+<input name="address" maxlength="200" />
 <div class="foo"></div>
 <div class="foo"></div>
 <div class="foo bar"></div>
@@ -184,43 +184,54 @@ warning[0,34]:expected-doctype-but-got-start-tag
   content="The Mozilla Developer Network (MDN) provides
 information about Open Web technologies including HTML, CSS, and APIs for both Web sites
 and HTML5 Apps. It also documents Mozilla products, like Firefox OS."
->
+/>
 <div attribute>String</div>
 <div attribute="">String</div>
-<div attribute=''>String</div>
+<div attribute="">String</div>
 <div attribute>String</div>
-<div attribute = "">String</div>
-<div attribute = ''>String</div>
+<div attribute="">String</div>
+<div attribute="">String</div>
 <div attribute>String</div>
-<div attribute  =  "">String</div>
-<div attribute  =  ''>String</div>
+<div attribute="">String</div>
+<div attribute="">String</div>
 <div attribute="attribute = attribute"></div>
 <div ATTRIBUTE>String</div>
 <div ATTRIBUTE="">String</div>
-<div ATTRIBUTE=''>String</div>
+<div ATTRIBUTE="">String</div>
 <article
-  id="electriccars" data-columns="3" data-index-number="12314"
+  id="electriccars"
+  data-columns="3"
+  data-index-number="12314"
   data-parent="cars"
 >
 </article>
 <article
-  id="electriccars" data-columns="3" data-index-number="12314"
+  id="electriccars"
+  data-columns="3"
+  data-index-number="12314"
   data-parent="cars"
->...</article>
+  >...</article
+>
 <article
-  id="electriccars" data-columns="3" data-index-number="12314"
+  id="electriccars"
+  data-columns="3"
+  data-index-number="12314"
   data-parent="cars"
 >
   ...
 </article>
 <article
-  id="electriccars" data-columns="3" data-index-number="12314"
+  id="electriccars"
+  data-columns="3"
+  data-index-number="12314"
   data-parent="cars"
 >
 
 </article>
 <article
-  id="electriccars" data-columns="3" data-index-number="12314"
+  id="electriccars"
+  data-columns="3"
+  data-index-number="12314"
   data-parent="cars"
 >
 
@@ -235,11 +246,7 @@ and HTML5 Apps. It also documents Mozilla products, like Firefox OS."
 </X>
 <X a="1" b="2" c="3">
 </X>
-<p class="
-    foo
-    bar
-    baz
-  ">
+<p class="foo bar baz">
 </p>
 
 ```

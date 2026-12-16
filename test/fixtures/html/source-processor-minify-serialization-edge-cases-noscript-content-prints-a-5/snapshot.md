@@ -29,5 +29,5 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<body><NOSCRIPT><noscript>a</noscript>b &amp; c</noscript >&lt;d<p>x
+<body><noscript><noscript>a</noscript>b &amp; c</noscript>&lt;d<p>x
 ```

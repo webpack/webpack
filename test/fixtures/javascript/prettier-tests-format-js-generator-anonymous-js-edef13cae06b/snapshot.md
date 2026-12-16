@@ -49,26 +49,29 @@ Program[0,206] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const f1 =
-  function*() {
-    yield 0;
-  };
-const f2 =
-  function*() {
-    yield 0;
-  };
-const f3 = function*() {};
+const f1 = function* () {
+  yield 0;
+};
+
+const f2 = function* () {
+  yield 0;
+};
+
+const f3 = function* () {};
+
 (
-  function*() {
+  function* () {
     yield 0;
   }
 );
+
 (
-  function*() {
+  function* () {
     yield 0;
   }
 );
-(function*() {});
+
+(function* () {});
 ```
 
 ## prints {"mode":"minify"}: code

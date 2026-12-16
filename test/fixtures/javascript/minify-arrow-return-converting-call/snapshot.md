@@ -63,8 +63,8 @@ Program[0,236] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const truthy = value => Boolean(value);
-const compared = value => Boolean(value > 1);
+const truthy = (value) => Boolean(value);
+const compared = (value) => Boolean(value > 1);
 const object = () => Boolean({});
 console.log(truthy(0), truthy("a"), compared(2), compared(0), object());
 ```

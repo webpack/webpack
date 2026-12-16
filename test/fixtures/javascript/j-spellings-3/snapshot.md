@@ -74,23 +74,23 @@ Program[0,212] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     console.log(1);
   }
 )();
 (
-  function(b) {
+  function (b) {
     var c = b;
     console.log(c);
   }
 )(2);
 (
-  function() {
+  function () {
     if (console) console.log(3);
   }
 )();
 (
-  function() {
+  function () {
     console.log(4);
     console.log(5);
   }

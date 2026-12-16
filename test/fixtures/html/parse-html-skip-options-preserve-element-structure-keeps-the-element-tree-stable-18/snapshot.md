@@ -25,7 +25,7 @@ warning[2,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<html><head>  </head>  <body> a &amp; b &lt; c  </body></html>
+<html>  <head>  </head>  <body> a &amp; b &lt; c </body> </html>
 ```
 
 ## prints {"mode":"minify"}: code

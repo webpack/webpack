@@ -151,14 +151,13 @@ Program[0,492] sourceType="module"
 
 ```
 var shared = "before";
-var loud =
-  {
-    toString() {
-      console.log("converted");
-      shared = "after";
-      return "[loud]";
-    }
-  };
+var loud = {
+  toString() {
+    console.log("converted");
+    shared = "after";
+    return "[loud]";
+  },
+};
 function names(a, b, c, d, e) {
   return "".concat(a).concat(b).concat(c).concat(d).concat(e);
 }

@@ -25,7 +25,7 @@ Program[0,29] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a ? b ? (x, x) : c => d : e;
+a ? b ? (x, x) : (c) => d : e;
 ```
 
 ## prints {"mode":"minify"}: code

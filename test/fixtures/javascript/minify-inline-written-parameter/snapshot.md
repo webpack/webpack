@@ -785,7 +785,7 @@ Program[0,2939] sourceType="module"
 var log = [];
 function dead(x) {
   (
-    function(a) {
+    function (a) {
       if (a == null) a = 1;
       log.push(a);
     }
@@ -793,7 +793,7 @@ function dead(x) {
 }
 function readAfter(x) {
   (
-    function(a) {
+    function (a) {
       if (a == null) a = 1;
       log.push(a);
     }
@@ -803,7 +803,7 @@ function readAfter(x) {
 function inLoop(x) {
   for (var i = 0; i < 2; i++) {
     (
-      function(a) {
+      function (a) {
         if (a == null) a = 1;
         log.push(a);
       }
@@ -812,18 +812,18 @@ function inLoop(x) {
 }
 function closure(x) {
   (
-    function(a) {
+    function (a) {
       if (a == null) a = 1;
       log.push(a);
     }
   )(x);
-  return function() {
+  return function () {
     return x;
   };
 }
 function mapped(x) {
   (
-    function(a) {
+    function (a) {
       if (a == null) a = 1;
       log.push(a);
     }
@@ -831,9 +831,9 @@ function mapped(x) {
   log.push(arguments[0]);
 }
 function outer(x) {
-  return function(e) {
+  return function (e) {
     e.done ||
-      function(a, b) {
+      function (a, b) {
         b = b || 1;
         log.push(a.id, b);
       }(e, x);
@@ -842,7 +842,7 @@ function outer(x) {
 function local(e) {
   var x = e.x;
   e.done ||
-    function(a, b) {
+    function (a, b) {
       b = b || 1;
       log.push(a.id, b);
     }(e, x);
@@ -860,7 +860,7 @@ local({ id: "c" });
 local({ id: "d", x: 2 });
 local({ id: "e", done: true });
 var link =
-  function() {
+  function () {
     function clicked(e, href, scroll) {
       if (e.prevented) return;
       scroll = scroll || href.length;
@@ -884,31 +884,30 @@ var link =
     }
     function make(href, scroll) {
       return {
-        click: function(e) {
+        click: function (e) {
           if (!e.done) {
             clicked(e, href, scroll);
           }
         },
-        link: function(e) {
+        link: function (e) {
           if (!e.done) {
             linked(e, href, scroll);
           }
         },
-        each: function(e) {
+        each: function (e) {
           "use strict";
           for (var i = 0; i < 2; i++) stepped(e, href, scroll);
           return typeof shadowed;
-        }
+        },
       };
     }
     return make;
   }();
-var go =
-  {
-    go: function(href, scroll) {
-      log.push(href + scroll);
-    }
-  };
+var go = {
+  go: function (href, scroll) {
+    log.push(href + scroll);
+  },
+};
 var made = link("ab");
 made.click(go);
 made.click(go);
@@ -922,7 +921,7 @@ hashed.link({ tag: "A", go: go.go });
 hashed.link({ tag: "A", local: true, go: go.go });
 link("d").link(go);
 var pair =
-  function() {
+  function () {
     "use strict";
     function both(e, a, b) {
       if (e.n) return;
@@ -930,8 +929,8 @@ var pair =
       b = b || 2;
       log.push(a, b);
     }
-    return function(x, y) {
-      return function(e) {
+    return function (x, y) {
+      return function (e) {
         if (!e.d) {
           both(e, x, y);
         }
@@ -942,7 +941,7 @@ pair(0, 0)({});
 pair(3, 4)({});
 function readsPassed(x) {
   (
-    function(p) {
+    function (p) {
       p++;
       log.push(x, p);
     }
@@ -950,16 +949,16 @@ function readsPassed(x) {
 }
 function passedTwice(x) {
   (
-    function(a, b) {
+    function (a, b) {
       a++;
       log.push(b);
     }
   )(x, x);
 }
 function runsFirst(x) {
-  return function() {
+  return function () {
     (
-      function(u, p) {
+      function (u, p) {
         p = p || 1;
         log.push(p);
       }

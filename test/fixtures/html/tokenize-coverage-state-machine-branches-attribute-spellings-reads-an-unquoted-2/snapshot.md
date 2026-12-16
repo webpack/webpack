@@ -24,7 +24,7 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[9,9]:expected-closing-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<div a=1></div>
+<div a="1"></div>
 ```
 
 ## prints {"mode":"copy"}: code

@@ -28,7 +28,7 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[12,17]:unexpected-end-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<br><table><col></colgroup><template></template></table>
+<br /><table><col /></colgroup><template></template></table>
 ```
 
 ## prints {"mode":"copy"}: code

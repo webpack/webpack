@@ -24,7 +24,7 @@ Program[0,46] sourceType="module"
 
 ```
 first;
-second => third;
+(second) => third;
 fourth, fifth;
 ```
 

@@ -133,7 +133,7 @@ console.log(
   {
     get text() {
       return "y";
-    }
+    },
   }.text
     .toUpperCase()
 );

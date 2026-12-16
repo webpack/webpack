@@ -27,5 +27,17 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<math><mi><template shadowrootmode="open"></template></mi></math>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<math><mi><template shadowrootmode=open></template></mi></math>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <math><mi><template shadowrootmode=open></template></mi></math>
 ```

@@ -39,6 +39,7 @@ class C {
   ma() {}
   mb() {}
 }
+
 class D {
   ma() {}
   mb() {}

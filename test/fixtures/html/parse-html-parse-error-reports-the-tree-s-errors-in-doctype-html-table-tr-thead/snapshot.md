@@ -26,7 +26,7 @@ warning[26,34]:unexpected-end-tag warning[34,39]:unexpected-end-tag-in-table-row
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><table><tr></tr></table>
+<!doctype html><table><tr></tr></table>
 ```
 
 ## prints {"mode":"minify"}: code

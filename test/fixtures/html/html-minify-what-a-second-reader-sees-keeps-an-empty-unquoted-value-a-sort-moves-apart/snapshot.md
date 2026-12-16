@@ -31,7 +31,10 @@ warning[50,51]:unexpected-character-in-attribute-name warning[52,53]:missing-att
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><body><p title="&lt;b data-x&gt;" a"=>x</p><p title="&lt;b data-x&gt;" class=>y</p></body>
+<!doctype html><body
+  ><p title="&lt;b data-x&gt;" a"=>x</p
+  ><p title="&lt;b data-x&gt;" class=>y</p></body
+>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -301,35 +301,33 @@ Program[0,1243] sourceType="module"
 
 ```
 console.log(
-  function(a) {
+  function (a) {
     return a ^= 1;
     a ^= 2;
   }(),
-  function() {
+  function () {
     var b = 2;
     return b *= 3;
   }(),
-  function(c) {
+  function (c) {
     return c += "x";
   }(),
-  function(d) {
-    return [1, 2].map(
-      function() {
-        return d ^= 1;
-      }
-    );
+  function (d) {
+    return [1, 2].map(function () {
+      return d ^= 1;
+    });
   }(),
-  function(e) {
+  function (e) {
     for (var i = 0; i < 2; i++) e = (e ^= 1) + 1;
     return e;
   }(),
-  function(f) {
+  function (f) {
     return f ^= 1;
   }(4),
-  function(g) {
+  function (g) {
     return arguments.length + (g ^= 1);
   }(),
-  function() {
+  function () {
     var h;
     return "n" + (h |= 8);
   }()
@@ -358,25 +356,25 @@ console.log(
   writtenUnread(1),
   writtenDead(1),
   writtenDead(0),
-  function(p) {
+  function (p) {
     p = plus(1);
     return p ^= 1;
   }(),
-  function(p) {
+  function (p) {
     p = 5;
     return p ^= 1;
   }(),
-  function(p, q = (p = 4)) {
+  function (p, q = (p = 4)) {
     return p ^= 1;
   }(),
-  function(p) {
+  function (p) {
     early();
     return p ^= 1;
     function early() {
       p = 7;
     }
   }(),
-  function() {
+  function () {
     var b;
     return b |= 2;
     b = 4;

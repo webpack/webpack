@@ -27,7 +27,10 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[0,7]:unexpected-start-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<frameset><frame><frameset><frame></frameset><noframes></frameset><noframes></noframes></frameset>
+<frameset
+  ><frame
+    ><frameset
+      ><frame></frameset><noframes></frameset><noframes></noframes></frameset>
 ```
 
 ## prints {"mode":"copy"}: code

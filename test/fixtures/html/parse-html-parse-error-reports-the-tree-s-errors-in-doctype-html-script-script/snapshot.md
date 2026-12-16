@@ -25,7 +25,7 @@ error[35,35]:eof-in-script-html-comment-like-text warning[35,35]:expected-named-
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><script><!--</script</script>
+<!doctype html><script><!--</script</script>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -67,7 +67,7 @@ Program[0,150] sourceType="module"
 ```
 for (
   Object.keys of [
-    function() {
+    function () {
       return ["z"];
     }
   ]

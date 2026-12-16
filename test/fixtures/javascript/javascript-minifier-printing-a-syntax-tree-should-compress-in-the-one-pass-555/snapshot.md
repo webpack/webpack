@@ -68,9 +68,9 @@ Program[0,91] sourceType="module"
 var a;
 (!0 ? a : 0)(),
 (!1 ? 0 : a)``,
-new (!0 ? a : 0),
+new (!0 ? a : 0)(),
 x = new (!0 ? a.b : 0)(1),
-x = new (!0 ? a() : 0),
+x = new (!0 ? a() : 0)(),
 (!0 ? eval : 0)("x");
 ```
 

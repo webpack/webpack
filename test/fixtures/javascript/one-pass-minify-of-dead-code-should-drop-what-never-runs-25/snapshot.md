@@ -25,7 +25,7 @@ Program[0,45] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (function() {}; 0;) ;
+for (function () {}; 0;) ;
 for (a(); 0;) x();
 ```
 

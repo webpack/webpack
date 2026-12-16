@@ -28,7 +28,7 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<i>a</i><a href=x>t</a><!--c-->
+<i>a</i><a href="x">t</a><!--c-->
 ```
 
 ## prints {"mode":"minify"}: code

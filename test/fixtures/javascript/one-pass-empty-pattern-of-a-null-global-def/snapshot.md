@@ -42,7 +42,7 @@ Program[0,115] sourceType="module"
 ```
 try {
   (
-    function() {
+    function () {
       const {} = Object;
       console.log("no throw");
     }

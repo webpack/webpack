@@ -26,7 +26,7 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[15,32]:unexpected-start-
 ## prints {"mode":"beautify"}: code
 
 ```
-<select><table><input type=text></table></select>
+<select><table><input type="text" /></table></select>
 ```
 
 ## prints {"mode":"copy"}: code

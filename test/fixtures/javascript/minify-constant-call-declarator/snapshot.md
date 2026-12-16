@@ -68,7 +68,7 @@ Program[0,250] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function size() {
       return 12;
     }
@@ -77,7 +77,7 @@ Program[0,250] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     const prefix = () => "tmp";
     const first = `${prefix()}-a`, second = `${prefix()}-b`;
     console.log(first, second);

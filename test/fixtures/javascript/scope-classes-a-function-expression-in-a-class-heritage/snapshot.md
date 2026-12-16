@@ -18,7 +18,7 @@ Program[0,33] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-class C extends function() {} {}
+class C extends function () {} {}
 ```
 
 ## prints {"mode":"minify"}: code

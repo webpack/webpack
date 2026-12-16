@@ -171,6 +171,7 @@ const x1 = (a, b, c);
 const x12 = (a, b, c);
 const x2 = a = c;
 const x22 = a = c;
+
 a, b, c;
 a, b, c;
 a, b, c;
@@ -182,16 +183,19 @@ a = c;
 ({ a } = c);
 ({ a } = c);
 ({ a } = c);
+
 foo();
 foo();
 foo();
 foo();
+
 assigned = (a, b, c);
 assigned = (a, b, c);
 assigned = a = c;
 x = y = a = c;
 obj.p = a = c;
 assigned = a = c;
+
 function f() {
   return a, b, c;
   return a, b, c;

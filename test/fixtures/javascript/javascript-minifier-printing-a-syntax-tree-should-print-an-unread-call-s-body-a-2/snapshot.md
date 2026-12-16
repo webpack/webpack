@@ -46,10 +46,9 @@ Program[0,85] sourceType="module"
 
 ```
 function f() {
-  var t =
-    function() {
-      return 1;
-    };
+  var t = function () {
+    return 1;
+  };
   ++t().a;
 }
 try {

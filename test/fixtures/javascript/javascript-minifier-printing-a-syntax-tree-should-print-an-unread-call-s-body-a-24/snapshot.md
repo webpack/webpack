@@ -339,7 +339,7 @@ Program[0,722] sourceType="module"
 
 ```
 var x =
-  function() {
+  function () {
     var q0 = 0,
     q1 = 1,
     q2 = 2,

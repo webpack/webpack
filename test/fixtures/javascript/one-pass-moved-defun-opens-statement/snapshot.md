@@ -98,7 +98,7 @@ Program[0,557] sourceType="module"
 
 ```
 var called =
-  function() {
+  function () {
     function inner() {
       console.log("called");
     }
@@ -106,7 +106,7 @@ var called =
   }();
 called();
 var marked =
-  function() {
+  function () {
     function inner() {
       return 1;
     }
@@ -114,7 +114,7 @@ var marked =
   }();
 marked.x = 2;
 var tagged =
-  function() {
+  function () {
     function inner(parts) {
       console.log(parts[0]);
     }
@@ -122,7 +122,7 @@ var tagged =
   }();
 tagged`tag`;
 var passed =
-  function() {
+  function () {
     function inner() {
       return 3;
     }

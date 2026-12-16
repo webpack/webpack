@@ -35,5 +35,6 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[16,24]:unexpected-start-
 ## prints {"mode":"beautify"}: code
 
 ```
-<listing><table><object><object><tbody><input disabled=disabled><!--c--><table><b id=1><h1><svg>
+<listing
+  ><table><object><object><tbody><input disabled=disabled><!--c--><table><b id=1><h1><svg>
 ```

@@ -24,7 +24,7 @@ warning[0,42]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img src="data:image/svg+xml,<svg></svg>">
+<img src="data:image/svg+xml,<svg></svg>" />
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":{"name":"builtin","options":{"svg":true}}}: code

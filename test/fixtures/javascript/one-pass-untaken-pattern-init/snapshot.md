@@ -95,6 +95,7 @@ function patterns() {
   console.log(a, b, c, d);
 }
 patterns();
+
 function defaults() {
   if (0) {
     var { x = 1 } = {};

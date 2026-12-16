@@ -88,22 +88,22 @@ Program[0,513] sourceType="module"
 
 ```
 (
-  function(word, unused = "FAIL") {
+  function (word, unused = "FAIL") {
     console.log(word);
   }
 )("PASS");
 (
-  function(word, unused = 1, last) {
+  function (word, unused = 1, last) {
     console.log(word, last);
   }
 )("first", void 0, "last");
 (
-  function(word, unused = 2) {
+  function (word, unused = 2) {
     console.log(word);
   }
 )("ran", console.log("runs first"));
 (
-  function(word, unused = 1) {
+  function (word, unused = 1) {
     console.log(word, arguments.length);
   }
 )("args", 2);

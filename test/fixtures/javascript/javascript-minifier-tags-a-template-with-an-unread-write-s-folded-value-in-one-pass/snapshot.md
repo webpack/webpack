@@ -484,10 +484,9 @@ function k(f, g) {
 function m() {
   var t, r;
   (
-    t =
-      function() {
-        r = "called";
-      }
+    t = function () {
+      r = "called";
+    }
   )`x`;
   return r;
 }
@@ -526,22 +525,22 @@ function x() {
 function y() {
   var t;
   return (
-    t = function() {
+    t = function () {
       return 1;
     }
   )();
 }
 function z() {
   var t;
-  return (t = function() {})();
+  return (t = function () {})();
 }
 function aa() {
   var t;
-  return (t = function() {})() + 1;
+  return (t = function () {})() + 1;
 }
 function bb() {
   var t;
-  (t = function() {})();
+  (t = function () {})();
   return 2;
 }
 function tag() {
@@ -549,29 +548,29 @@ function tag() {
   return this === undefined ? "unbound" : "bound";
 }
 [
-  function() {
+  function () {
     return a(0);
   },
-  function() {
+  function () {
     return b(tag);
   },
-  function() {
+  function () {
     return c({ f: tag });
   },
   d,
   e,
   g,
   h,
-  function() {
+  function () {
     return k(tag, tag);
   },
   m,
   n,
   p,
-  function() {
+  function () {
     return q(tag);
   },
-  function() {
+  function () {
     return r(tag);
   },
   u,
@@ -582,15 +581,13 @@ function tag() {
   z,
   aa,
   bb
-].forEach(
-  function(run, i) {
-    try {
-      console.log(i, String(run()));
-    } catch (err) {
-      console.log(i, err.constructor.name);
-    }
+].forEach(function (run, i) {
+  try {
+    console.log(i, String(run()));
+  } catch (err) {
+    console.log(i, err.constructor.name);
   }
-);
+});
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,7 +24,7 @@ warning[12,13]:unexpected-null-character warning[0,16]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE ht\u0000ml><p></p>
+<!doctype ht\u0000ml><p></p>
 ```
 
 ## prints {"mode":"minify"}: code

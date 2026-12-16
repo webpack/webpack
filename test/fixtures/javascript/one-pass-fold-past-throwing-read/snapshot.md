@@ -261,13 +261,12 @@ function caughtItems() {
 console.log(caughtItems(), caughtItems());
 function closed() {
   var a = 0;
-  var read =
-    function() {
-      return a;
-    };
+  var read = function () {
+    return a;
+  };
   try {
     (
-      function() {
+      function () {
         a = g();
         missingCallee(a);
       }
@@ -293,7 +292,7 @@ function folds(x) {
 console.log(folds(1), folds(2));
 function every(step) {
   step = Math.floor(step);
-  return !isFinite(step) ? null : function(n) {
+  return !isFinite(step) ? null : function (n) {
     return n * step;
   };
 }

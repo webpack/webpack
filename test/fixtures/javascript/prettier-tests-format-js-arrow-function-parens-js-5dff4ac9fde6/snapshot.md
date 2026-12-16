@@ -112,24 +112,28 @@ Program[0,312] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-promise.then(result => result, err => err);
+promise.then((result) => result, (err) => err);
+
 promise.then(
-  result => {
+  (result) => {
     f();
     return result;
   },
-  err => {
+  (err) => {
     f();
     return err;
   }
 );
-foo(a => b);
-foo(a => b);
-foo(c, a => b);
-foo(c, a => b, d);
-foo(a => b, d);
-foo(a => (0, 1));
-foo(a => b => (0, 1));
+
+foo((a) => b);
+foo((a) => b);
+foo(c, (a) => b);
+foo(c, (a) => b, d);
+foo((a) => b, d);
+
+foo((a) => (0, 1));
+foo((a) => (b) => (0, 1));
+
 () => ({} ? 1 : 2);
 () => () => ({} ? 1 : 2);
 ```

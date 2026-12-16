@@ -211,11 +211,9 @@ function countPositive(list) {
   var n = 0;
   while (
     n <
-      list.filter(
-        function(x) {
-          return x-- > 0;
-        }
-      )
+      list.filter(function (x) {
+        return x-- > 0;
+      })
         .length
   ) n++;
   return n;

@@ -31,11 +31,17 @@ warning[0,12]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<b id=&amp;><b id=&amp;><b id=&amp;><b id=&amp;>c</b></b></b></b>
+<b id="&amp;"><b id="&amp;"><b id="&amp;"><b id="&amp;">c</b></b></b></b>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <b id=&><b id=&><b id=&><b id=&>c</b></b></b></b>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<b id=&amp;><b id=&amp;><b id=&amp;><b id=&amp;>c</b></b></b></b>
 ```

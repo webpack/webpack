@@ -152,7 +152,7 @@ for (const key of ["a", "a", "b"]) {
           console.log("read");
           return key;
         },
-        label: key === "a"
+        label: key === "a",
       },
       key === "a"
     )

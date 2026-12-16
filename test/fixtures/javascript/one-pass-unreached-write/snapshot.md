@@ -141,7 +141,7 @@ Program[0,544] sourceType="module"
 ```
 function afterReturn() {
   var a = 1, b = 0;
-  !function() {
+  !function () {
     b++;
     return;
     a = 2;

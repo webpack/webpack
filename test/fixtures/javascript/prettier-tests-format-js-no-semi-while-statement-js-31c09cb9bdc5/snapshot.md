@@ -38,10 +38,12 @@ Program[0,132] sourceType="module"
 ```
 while (1) foo;
 [];
+
 while (1) foo;
 foo;
 while (1) foo();
 [];
+
 while (1) foo;
 ```
 

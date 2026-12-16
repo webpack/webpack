@@ -23,7 +23,7 @@ warning[0,24]:expected-doctype-but-got-chars
 ## prints {"mode":"beautify"}: code
 
 ```
-foo &amp; bar A baz
+foo &amp; bar &#x41; baz
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,11 +22,9 @@ Program[0,52] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-test(
-  function() {
-    var a = 1;
-  }
-);
+test(function () {
+  var a = 1;
+});
 ```
 
 ## prints {"mode":"minify"}: code

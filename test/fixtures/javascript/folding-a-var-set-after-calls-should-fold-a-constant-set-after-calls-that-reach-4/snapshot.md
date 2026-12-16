@@ -42,7 +42,7 @@ Program[0,78] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var k = g;
     init(k);
     var A = 4;

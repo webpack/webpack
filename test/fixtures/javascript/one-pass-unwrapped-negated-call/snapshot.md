@@ -38,7 +38,7 @@ Program[0,110] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-!function() {
+!function () {
   try {
     console.log(missing);
   } catch (error) {

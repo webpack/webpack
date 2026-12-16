@@ -199,32 +199,28 @@ Program[0,826] sourceType="module"
     function identity(value) {
       return value;
     }
-    const define = value => value;
+    const define = (value) => value;
     const component =
-      identity(
-        {
-          setup(props) {
-            const size = Math.abs(props);
-            return size > 3 && size < 9 ? "in" : "out";
-          }
-        }
-      );
+      identity({
+        setup(props) {
+          const size = Math.abs(props);
+          return size > 3 && size < 9 ? "in" : "out";
+        },
+      });
     const options =
-      define(
-        {
-          base: { compute: n => n * 30 },
-          derived: {
-            compute: n => {
-              const base = options.base.compute(n);
-              return base >= 100 && base <= 199 ? 3 : 2;
-            }
-          }
-        }
-      );
+      define({
+        base: { compute: (n) => n * 30 },
+        derived: {
+          compute: (n) => {
+            const base = options.base.compute(n);
+            return base >= 100 && base <= 199 ? 3 : 2;
+          },
+        },
+      });
     const list =
       identity(
         [
-          n => {
+          (n) => {
             const twice = n * 2;
             return () => twice + twice;
           }
@@ -237,7 +233,7 @@ Program[0,826] sourceType="module"
             const before = Math.floor(n);
             n++;
             return before + n;
-          }
+          },
         },
         { unread: true }
       );

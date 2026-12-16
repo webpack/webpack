@@ -30,7 +30,12 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<select><optgroup label="g"><option selected="selected">a</option><option>b</option></optgroup></select>
+<select
+  ><optgroup label="g"
+    ><option selected="selected">a</option
+    ><option>b</option></optgroup
+  ></select
+>
 ```
 
 ## prints {"mode":"minify"}: code

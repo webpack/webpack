@@ -17,7 +17,7 @@ Program[0,11] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-e => "test";
+(e) => "test";
 ```
 
 ## prints {"mode":"minify"}: code

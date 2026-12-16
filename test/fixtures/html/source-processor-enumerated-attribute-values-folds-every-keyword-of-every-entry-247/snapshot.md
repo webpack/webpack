@@ -24,7 +24,7 @@ warning[0,29]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type="DATETIME-LOCAL">
+<input type="DATETIME-LOCAL" />
 ```
 
 ## prints {"mode":"minify"}: code

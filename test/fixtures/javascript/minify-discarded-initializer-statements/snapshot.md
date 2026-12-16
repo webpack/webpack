@@ -91,7 +91,7 @@ Program[0,345] sourceType="module"
 
 ```
 var unused =
-  function() {
+  function () {
     for (let key in { value: 1 }) console.log("body", key);
     try {
       console.log("try");
@@ -101,7 +101,7 @@ var unused =
   }();
 function folded(value) {
   var inner =
-    function() {
+    function () {
       console.log("first");
       return console.log("second");
     }({});

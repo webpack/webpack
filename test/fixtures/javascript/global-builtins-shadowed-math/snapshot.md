@@ -51,11 +51,10 @@ Program[0,120] sourceType="module"
 
 ```
 (
-  function(Math) {
-    Math.abs =
-      function() {
-        return 99;
-      };
+  function (Math) {
+    Math.abs = function () {
+      return 99;
+    };
     console.log(Math.abs(-1));
   }
 )({});

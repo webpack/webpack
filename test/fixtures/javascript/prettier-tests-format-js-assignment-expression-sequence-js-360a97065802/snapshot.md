@@ -64,6 +64,7 @@ Program[0,145] sourceType="module"
 for (i = 0, len = arr.length; i < len; i++) {
   console.log(arr[i]);
 }
+
 for (i = 0, len = arr.length; i < len; i++) {
   console.log(arr[i]);
 }

@@ -30,7 +30,7 @@ Program[0,79] sourceType="module"
 ```
 result =
   function f() {
-    return function() {
+    return function () {
       return eval("typeof f");
     };
   }()();

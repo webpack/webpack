@@ -87,7 +87,7 @@ function run(list) {
 }
 run([1, 2]);
 (
-  function() {
+  function () {
     console.log(3);
   }
 ).call(this);

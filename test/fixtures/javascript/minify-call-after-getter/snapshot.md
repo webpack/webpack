@@ -135,8 +135,8 @@ Object.defineProperty(
     configurable: true,
     get() {
       events.push("callee");
-      return value => events.push(value);
-    }
+      return (value) => events.push(value);
+    },
   }
 );
 Object.defineProperty(
@@ -147,7 +147,7 @@ Object.defineProperty(
     get() {
       events.push("test");
       return true;
-    }
+    },
   }
 );
 if (1..conditionalFixtureValue) console.log("yes"); else console.log("no");

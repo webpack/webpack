@@ -119,19 +119,49 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[12,21]:cdata-in-html-con
 <span><![CDATA[]]><![CDATA[   ]]></span>
 <span><!-- before --><![CDATA[  keep   spaces  ]]><!-- after --></span>
 
-<span>before<![CDATA[  keep   spaces   spaces   spaces   spaces   spaces   spaces  ]]>after</span>
-<span><![CDATA[first]]><![CDATA[  second   second   second   second   second   second  ]]></span>
-<span><![CDATA[first]]><b>bold bold bold bold bold bold bold bold bold</b><![CDATA[second]]></span>
-<span>before<b><![CDATA[  keep   spaces   spaces   spaces   spaces   spaces   spaces  ]]></b>after</span>
-<span><![CDATA[]]><![CDATA[                                                         ]]></span>
-<span><!-- before --><![CDATA[  keep   spaces   spaces   spaces   spaces   spaces  ]]><!-- after --></span>
+<span
+  >before<![CDATA[  keep   spaces   spaces   spaces   spaces   spaces   spaces  ]]>after</span
+>
+<span
+  ><![CDATA[first]]><![CDATA[  second   second   second   second   second   second  ]]></span
+>
+<span
+  ><![CDATA[first]]><b>bold bold bold bold bold bold bold bold bold</b
+  ><![CDATA[second]]></span
+>
+<span
+  >before<b
+    ><![CDATA[  keep   spaces   spaces   spaces   spaces   spaces   spaces  ]]></b
+  >after</span
+>
+<span
+  ><![CDATA[]]><![CDATA[                                                         ]]></span
+>
+<span
+  ><!-- before --><![CDATA[  keep   spaces   spaces   spaces   spaces   spaces  ]]><!-- after --></span
+>
 
-<div>before<![CDATA[  keep   spaces   spaces   spaces   spaces   spaces   spaces  ]]>after</div>
-<div><![CDATA[first]]><![CDATA[  second   second   second   second   second   second  ]]></div>
-<div><![CDATA[first]]><b>bold bold bold bold bold bold bold bold bold</b><![CDATA[second]]></div>
-<div>before<b><![CDATA[  keep   spaces   spaces   spaces   spaces   spaces   spaces  ]]></b>after</div>
-<div><![CDATA[]]><![CDATA[                                                         ]]></div>
-<div><!-- before --><![CDATA[  keep   spaces   spaces   spaces   spaces   spaces  ]]><!-- after --></div>
+<div
+  >before<![CDATA[  keep   spaces   spaces   spaces   spaces   spaces   spaces  ]]>after</div
+>
+<div
+  ><![CDATA[first]]><![CDATA[  second   second   second   second   second   second  ]]></div
+>
+<div
+  ><![CDATA[first]]><b>bold bold bold bold bold bold bold bold bold</b
+  ><![CDATA[second]]></div
+>
+<div
+  >before<b
+    ><![CDATA[  keep   spaces   spaces   spaces   spaces   spaces   spaces  ]]></b
+  >after</div
+>
+<div
+  ><![CDATA[]]><![CDATA[                                                         ]]></div
+>
+<div
+  ><!-- before --><![CDATA[  keep   spaces   spaces   spaces   spaces   spaces  ]]><!-- after --></div
+>
 
 ```
 

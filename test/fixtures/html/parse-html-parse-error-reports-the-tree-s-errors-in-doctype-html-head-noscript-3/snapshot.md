@@ -24,7 +24,7 @@ warning[31,31]:eof-in-head-noscript
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><head><noscript></noscript></head>
+<!doctype html><head><noscript></noscript></head>
 ```
 
 ## prints {"mode":"minify"}: code

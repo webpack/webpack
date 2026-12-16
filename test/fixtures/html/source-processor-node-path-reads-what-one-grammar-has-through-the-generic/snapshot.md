@@ -31,7 +31,9 @@ warning[0,65]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "about:legacy"><p>a</p><li>b<svg><path/></svg><math><mi/></math></li>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "about:legacy"><p
+  >a</p
+><li>b<svg><path /></svg><math><mi /></math></li>
 ```
 
 ## prints {"mode":"minify"}: code

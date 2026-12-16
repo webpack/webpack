@@ -92,6 +92,7 @@ switch (a) {
   default:
   alert("default");
 }
+
 switch (
   veryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryLong
 ) {
@@ -101,6 +102,7 @@ switch (
   default:
   alert("default");
 }
+
 switch (
   veryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryLong >
     veryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryLong
@@ -111,10 +113,12 @@ switch (
   default:
   alert("default");
 }
+
 switch (
   $veryLongAndVeryVerboseVariableName &&
     $anotherVeryLongAndVeryVerboseVariableName
 ) {}
+
 switch (
   $longButSlightlyShorterVariableName && $anotherSlightlyShorterVariableName
 ) {}

@@ -72,7 +72,7 @@ function h() {
   return b;
 }
 function i() {
-  var m = function() {};
+  var m = function () {};
   var n = m;
 }
 function j() {

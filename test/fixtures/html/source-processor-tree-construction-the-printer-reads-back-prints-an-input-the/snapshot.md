@@ -26,11 +26,17 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,31]:unexpected-start-t
 ## prints {"mode":"beautify"}: code
 
 ```
-<input name=x type=text><table></table>
+<input name="x" type="text" /><table></table>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 <table><input name=x type=text>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<input name=x type=text><table></table>
 ```

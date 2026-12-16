@@ -77,13 +77,11 @@ function read(object) {
 function call(object) {
   if (object != null) object.run();
 }
-call(
-  {
-    run: function() {
-      console.log("ran");
-    }
-  }
-);
+call({
+  run: function () {
+    console.log("ran");
+  },
+});
 call(null);
 console.log(read({ value: 1 }), read(null));
 ```

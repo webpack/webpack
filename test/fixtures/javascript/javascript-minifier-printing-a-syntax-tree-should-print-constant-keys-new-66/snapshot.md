@@ -64,14 +64,14 @@ export var c;
     return {
       get p() {
         c = 1;
-      }
+      },
     };
   }
 )();
 (
-  function() {
+  function () {
     (
-      function(a) {
+      function (a) {
         a = a && (c = 2);
       }
     )();

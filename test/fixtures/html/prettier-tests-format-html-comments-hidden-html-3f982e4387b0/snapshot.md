@@ -31,7 +31,9 @@ Document[0,301]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><body>
+<!doctype html>
+<html>
+    <body>
 
         <!--This is a comment-->
         <!-- This is a comment -->
@@ -40,9 +42,9 @@ Document[0,301]
         <p>This is a paragraph.</p>
         <!-- Comments are not displayed in the browser -->
 
-    
+    </body>
+</html>
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -272,7 +272,7 @@ Program[0,1140] sourceType="module"
 ```
 var log = [];
 (
-  function() {
+  function () {
     var styled = make("styled");
     styled.ready = true;
     var styledAlias = styled;
@@ -280,7 +280,7 @@ var log = [];
   }
 )();
 (
-  function() {
+  function () {
     function base() {}
     base.kind = "function";
     var baseAlias = base;
@@ -288,19 +288,19 @@ var log = [];
   }
 )();
 (
-  function(param) {
+  function (param) {
     var paramAlias = param;
     log.push(paramAlias.name, paramAlias === param, param.name);
   }
 )(make("param"));
 (
-  function(once) {
+  function (once) {
     var onceAlias = once;
     log.push(onceAlias.name, onceAlias.name.length);
   }
 )(make("once"));
 (
-  function() {
+  function () {
     log.push(typeof early);
     var early = later;
     var later = make("later");
@@ -308,7 +308,7 @@ var log = [];
   }
 )();
 (
-  function() {
+  function () {
     var target = make("hoisted");
     target.seen = 1;
     function readsFirst() {
@@ -320,7 +320,7 @@ var log = [];
   }
 )();
 (
-  function() {
+  function () {
     var target = make("block");
     target.seen = 1;
     var alias = target;

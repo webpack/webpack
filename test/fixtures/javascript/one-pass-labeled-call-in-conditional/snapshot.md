@@ -117,7 +117,7 @@ function consequent(flag, item) {
   if (flag) {
     label: {
       (
-        function() {
+        function () {
           let value = item.value;
           console.log(value, value);
         }
@@ -131,7 +131,7 @@ function alternate(flag, item) {
   if (flag) console.log("other"); else {
     label: {
       (
-        function() {
+        function () {
           let value = item.value;
           console.log(value, value);
         }

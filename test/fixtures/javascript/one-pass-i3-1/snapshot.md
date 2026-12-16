@@ -100,7 +100,7 @@ Program[0,398] sourceType="module"
 ```
 function made(x) {
   var outer = x;
-  return function() {
+  return function () {
     return outer;
   };
 }
@@ -116,10 +116,9 @@ function declared(x) {
   return [g, g];
 }
 function before(x) {
-  var f =
-    function() {
-      return outer;
-    };
+  var f = function () {
+    return outer;
+  };
   var outer = x;
   return [f, f];
 }

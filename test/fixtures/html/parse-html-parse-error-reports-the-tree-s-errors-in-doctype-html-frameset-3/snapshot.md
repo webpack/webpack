@@ -24,7 +24,7 @@ warning[36,51]:unexpected-doctype warning[51,52]:unexpected-char-after-frameset 
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><frameset></frameset> 
+<!doctype html><frameset></frameset> 
 ```
 
 ## prints {"mode":"minify"}: code

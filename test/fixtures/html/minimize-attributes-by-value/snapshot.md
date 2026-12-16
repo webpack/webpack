@@ -66,19 +66,23 @@ warning[366,377]:unexpected-start-tag-treated-as
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><head><title>attributes by value</title></head>
+<!doctype html>
+<html>
+<head><title>attributes by value</title></head>
 <body>
-<form method=GET action=a><button type=SUBMIT formmethod=POST>s</button></form>
-<input type=TEXT inputmode=NUMERIC checked=checked disabled=disabled>
-<img src=a.png crossorigin=ANONYMOUS decoding=ASYNC>
-<div contenteditable=TRUE draggable=TRUE spellcheck=TRUE>x</div>
-<input value=&amp;>
-<img c="f">
+<form method="GET" action="a"
+      ><button type="SUBMIT" formmethod="POST">s</button></form
+    >
+<input type="TEXT" inputmode="NUMERIC" checked="checked" disabled="disabled" />
+<img src="a.png" crossorigin="ANONYMOUS" decoding="ASYNC" />
+<div contenteditable="TRUE" draggable="TRUE" spellcheck="TRUE">x</div>
+<input value="&amp;" />
+<img c="f" />
 <div class="  ">y</div>
-<track kind=SUBTITLES src=t.vtt>
+<track kind="SUBTITLES" src="t.vtt" />
+</body>
+</html>
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

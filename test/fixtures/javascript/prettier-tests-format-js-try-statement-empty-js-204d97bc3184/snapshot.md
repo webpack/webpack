@@ -25,6 +25,7 @@ Program[0,57] sourceType="module"
 
 ```
 try {} catch (e) {} finally {}
+
 try {} catch (e) {}
 ```
 

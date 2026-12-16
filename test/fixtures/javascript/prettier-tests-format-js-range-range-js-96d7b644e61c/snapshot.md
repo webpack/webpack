@@ -61,7 +61,8 @@ Program[0,258] sourceType="module"
 function ugly({ a = 1, b = 2 }) {
   function ugly({ a = 1, b = 2 }) {
     function ugly({ a = 1, b = 2 }) {
-      `multiline template string\n              with too much indentation`;
+      `multiline template string
+              with too much indentation`;
     }
   }
 }

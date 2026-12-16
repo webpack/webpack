@@ -44,7 +44,9 @@ Document[0,1110]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
 <style>
 	/* the same rewrite a `.css` asset gets: sixteen pixels are one pica */
 	.t01 { width: 16px }
@@ -65,11 +67,15 @@ Document[0,1110]
 <p style="width: 16px">a style attribute is handed the same option</p>
 <p style="width: 17px">...and declines the same cases</p>
 <p style="--a: #ffffff">...and rewrites a custom property the same way</p>
-<p style="background: hwb(194 0% 0%)">...and approximates a color the same way</p>
-<p style="color: #c65d06; color: lab(50% 100 -100)">...and drops an overridden declaration the same way</p>
+<p style="background: hwb(194 0% 0%)"
+      >...and approximates a color the same way</p
+    >
+<p style="color: #c65d06; color: lab(50% 100 -100)"
+      >...and drops an overridden declaration the same way</p
+    >
+</body>
+</html>
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

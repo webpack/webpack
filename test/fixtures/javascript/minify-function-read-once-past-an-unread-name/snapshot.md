@@ -145,7 +145,7 @@ Program[0,681] sourceType="module"
 ```
 var log = [];
 (
-  function() {
+  function () {
     var unusedExport;
     unusedExport = 1;
     unusedExport = strip;
@@ -154,23 +154,22 @@ var log = [];
       delete options.extra;
       return fn(options);
     }
-    globalThis.load =
-      function(fn, options) {
-        if (options.skip) return strip(fn, options);
-        return fn(options);
-      };
+    globalThis.load = function (fn, options) {
+      if (options.skip) return strip(fn, options);
+      return fn(options);
+    };
   }
 )();
 log.push(
   globalThis.load(
-    function(options) {
+    function (options) {
       return "extra" in options;
     },
     { skip: true, extra: 1 }
   )
 );
 (
-  function(consume) {
+  function (consume) {
     try {
       let early = late;
       const late = () => 1;
@@ -179,7 +178,7 @@ log.push(
       log.push(error.name);
     }
   }
-)(fn => log.push(fn()));
+)((fn) => log.push(fn()));
 console.log(log.join());
 ```
 

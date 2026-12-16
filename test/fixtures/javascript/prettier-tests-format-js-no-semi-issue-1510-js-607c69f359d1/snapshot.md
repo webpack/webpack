@@ -35,9 +35,12 @@ Program[0,61] sourceType="module"
 
 ```
 a;
+
 [].b();
+
 a;
 [].b();
+
 a;
 [].b();
 ```

@@ -36,7 +36,7 @@ Program[0,94] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     if (0) {
       var a = 1;
     }

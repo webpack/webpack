@@ -206,8 +206,9 @@ Program[0,902] sourceType="module"
 
 ```
 "use strict";
+
 (
-  function() {
+  function () {
     console.log(
       Object.getOwnPropertyNames(
         class {
@@ -218,33 +219,37 @@ Program[0,902] sourceType="module"
     );
   }
 )("method");
+
 (
-  function() {
+  function () {
     console.log(new class extends arguments[0] {}(2).length);
   }
 )(Array);
+
 (
-  function() {
+  function () {
     console.log(
       Object.getOwnPropertyNames(
         new class {
           [arguments[0]]=5;
-        }
+        }()
       )
         .join()
     );
   }
 )("field");
+
 (
-  function() {
+  function () {
     class Value {
       static [arguments[0]]=8;
     }
     console.log(Value.field);
   }
 )("field");
+
 (
-  function() {
+  function () {
     console.log(
       Object.getOwnPropertyNames(
         class {
@@ -255,8 +260,9 @@ Program[0,902] sourceType="module"
     );
   }
 )();
+
 (
-  function() {
+  function () {
     console.log(
       Object.getOwnPropertyNames(
         class {
@@ -267,8 +273,9 @@ Program[0,902] sourceType="module"
     );
   }
 )();
+
 (
-  function() {
+  function () {
     class Value {
       value=3;
       read() {
@@ -279,7 +286,7 @@ Program[0,902] sourceType="module"
         return this.value;
       }
     }
-    console.log((new Value).read(), Value.read());
+    console.log((new Value()).read(), Value.read());
   }
 )();
 ```

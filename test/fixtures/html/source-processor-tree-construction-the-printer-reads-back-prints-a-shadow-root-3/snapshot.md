@@ -31,5 +31,17 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<b></b><div><template shadowrootmode="open">s</template><b>x</b>y</div>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<b></b><div><template shadowrootmode=open>s</template><b>x</b>y</div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <b></b><div><template shadowrootmode=open>s</template><b>x</b>y</div>
 ```

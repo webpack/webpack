@@ -100,20 +100,20 @@ Program[0,385] sourceType="module"
 
 ```
 function a() {
-  return function() {
+  return function () {
     var unused;
   }();
 }
 function b() {
   x(
-    function() {
+    function () {
       var unused;
     }()
   );
 }
 function c() {
   var v =
-    function() {
+    function () {
       var unused;
     }();
   g();
@@ -128,13 +128,13 @@ function e() {
 }
 function f() {
   x(
-    async function() {
+    async function () {
       var unused;
     }()
   );
 }
 function g() {
-  if (y) return function() {
+  if (y) return function () {
     var unused;
   }();
   z();

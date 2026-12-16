@@ -199,11 +199,9 @@ a(1);
 b();
 console.log(
   log.join(),
-  c(
-    function() {
-      return 0;
-    }
-  )
+  c(function () {
+    return 0;
+  })
 );
 ```
 

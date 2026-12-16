@@ -33,7 +33,13 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<rt><table><input disabled=disabled><svg></svg><p class=x></p><col> x</table></rt>
+<rt
+  ><table
+    ><input disabled="disabled" /><svg></svg
+    ><p class="x"></p
+    ><col /> x</table
+  ></rt
+>
 ```
 
 ## prints {"mode":"minify"}: code

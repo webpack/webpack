@@ -27,5 +27,5 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<script>a()</script><script nonce=n>b()</script>
+<script>a()</script><script nonce="n">b()</script>
 ```

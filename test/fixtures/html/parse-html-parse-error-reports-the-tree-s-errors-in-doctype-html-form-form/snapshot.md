@@ -24,7 +24,7 @@ warning[21,27]:unexpected-start-tag warning[27,27]:expected-closing-tag-but-got-
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><form></form>
+<!doctype html><form></form>
 ```
 
 ## prints {"mode":"minify"}: code

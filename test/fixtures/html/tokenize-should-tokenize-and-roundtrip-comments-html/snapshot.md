@@ -36,7 +36,8 @@ warning[24,27]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<!-- Single comment --><p>Between comments</p>
+<!-- Single comment -->
+<p>Between comments</p>
 <!-- Multi
 line
 comment -->

@@ -24,12 +24,11 @@ Program[0,46] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const o =
-  {
-    m() {
-      a();
-    }
-  };
+const o = {
+  m() {
+    a();
+  },
+};
 ```
 
 ## prints {"mode":"minify"}: code

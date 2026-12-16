@@ -160,7 +160,7 @@ try {
 }
 class ValidArray extends Array {}
 class ValidNull extends(null){}
-class ValidFunction extends function() {} {}
+class ValidFunction extends function () {} {}
 console.log("valid heritage");
 ```
 

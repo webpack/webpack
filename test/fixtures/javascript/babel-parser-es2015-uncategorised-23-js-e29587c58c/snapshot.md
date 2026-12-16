@@ -16,7 +16,10 @@ Program[0,5] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-`\n\n\n`;
+`
+
+
+`;
 ```
 
 ## prints {"mode":"copy"}: code

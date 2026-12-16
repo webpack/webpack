@@ -60,7 +60,19 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[7,9]:incorrectly-opened-
 ## prints {"mode":"beautify"}: code
 
 ```
-<p>a&amp;am<!>p;</p><p>a&amp;#<!>1</p><p>a&amp;#x<!>a</p><p>a&amp;<!>#1</p><p>a&amp;#<!>x1</p><p>&amp;<!>#<!>1</p><p>a&amp;am<!>p<!>;</p><p>&amp;<!>Counter<!>ClockwiseContourIntegral;</p>
+<p
+  >a&amp;am<!>p;</p
+><p
+  >a&amp;#<!>1</p
+><p
+  >a&amp;#x<!>a</p
+><p
+  >a&amp;<!>#1</p
+><p
+  >a&amp;#<!>x1</p
+><p
+  >&amp;<!>#<!>1</p
+><p>a&amp;am<!>p<!>;</p><p>&amp;<!>Counter<!>ClockwiseContourIntegral;</p>
 ```
 
 ## prints {"mode":"minify"}: code

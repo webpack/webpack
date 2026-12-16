@@ -61,11 +61,11 @@ Program[0,215] sourceType="module"
 ```
 "use strict";
 (
-  function() {
+  function () {
     (() => console.log(typeof this))();
     (() => console.log(typeof arguments, arguments.length))();
     (
-      function() {
+      function () {
         (() => console.log(typeof this))();
       }
     )();

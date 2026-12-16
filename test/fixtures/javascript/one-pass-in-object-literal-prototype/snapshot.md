@@ -100,7 +100,7 @@ const trap =
       has(target, key) {
         console.log("trap", key);
         return true;
-      }
+      },
     }
   );
 "x" in { __proto__: trap };

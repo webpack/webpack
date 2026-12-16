@@ -26,7 +26,7 @@ Program[0,68] sourceType="module"
 
 ```
 export const a = 1;
-export default function() {}
+export default function () {}
 export { a as b };
 ```
 

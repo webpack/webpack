@@ -216,19 +216,19 @@ Program[0,1729] sourceType="module"
 
 ```
 function WebGLClipping(properties) {
-  this.setState =
-    function(material, camera, useCache) {
-      if (
-        !localClippingEnabled || planes === null || planes.length === 0 ||
-          renderingShadows && !clipShadows
-      ) {
-        if (renderingShadows) {
-          projectPlanes();
-        } else {
-          resetGlobalState();
-        }
-      } else {}
-    };
+  this.setState = function (material, camera, useCache) {
+    if (
+      !localClippingEnabled || planes === null || planes.length === 0 ||
+        renderingShadows && !clipShadows
+    ) {
+      if (renderingShadows) {
+        projectPlanes();
+      } else {
+        resetGlobalState();
+      }
+    } else {}
+  };
+
   function resetGlobalState() {
     if (uniform.value !== globalState) {
       uniform.value = globalState;
@@ -275,8 +275,9 @@ class WebGLRenderer {
     try {
       initGLContext();
     } catch (e) {}
+
     function initGLContext() {
-      clipping = new WebGLClipping;
+      clipping = new WebGLClipping();
     }
   }
 }

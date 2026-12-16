@@ -24,7 +24,7 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<track kind="CAPTIONS">
+<track kind="CAPTIONS" />
 ```
 
 ## prints {"mode":"minify"}: code

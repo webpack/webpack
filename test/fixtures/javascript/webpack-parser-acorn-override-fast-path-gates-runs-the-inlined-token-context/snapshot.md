@@ -30,7 +30,7 @@ if (a) b;
 while (c) {
   d;
 }
-(function() {})();
+(function () {})();
 ```
 
 ## prints {"mode":"minify"}: code

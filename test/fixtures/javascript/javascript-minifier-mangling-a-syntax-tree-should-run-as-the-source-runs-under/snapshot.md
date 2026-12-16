@@ -72,10 +72,9 @@ function f(a) {
     throw a + 1;
   } catch (e) {
     out.push(e);
-    var g =
-      function() {
-        return e;
-      };
+    var g = function () {
+      return e;
+    };
   }
   return g();
 }

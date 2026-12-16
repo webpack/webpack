@@ -20,7 +20,7 @@ Program[0,48] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     return;
     x;
   }

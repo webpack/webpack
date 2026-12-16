@@ -26,7 +26,9 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<pre>keep</pre><textarea>x</textarea>
+<pre>
+keep</pre><textarea>
+x</textarea>
 ```
 
 ## parses {"options":{"skip":{"text":true}}}: tree

@@ -172,7 +172,7 @@ Program[0,709] sourceType="module"
 ```
 var log = [];
 (
-  function() {
+  function () {
     function debugCast(value, type) {
       return value;
     }
@@ -191,14 +191,13 @@ var log = [];
       cast = debugCast(target, 1);
       return cast.a;
     }
-    var named = debugCast(function() {});
-    var fromThis =
-      {
-        value: 7,
-        get: function() {
-          return debugCast(this).value;
-        }
-      };
+    var named = debugCast(function () {});
+    var fromThis = {
+      value: 7,
+      get: function () {
+        return debugCast(this).value;
+      },
+    };
     log.push(
       read({ a: 1, b: 2 }),
       member({ c: 3, inner: { d: 4 } }),

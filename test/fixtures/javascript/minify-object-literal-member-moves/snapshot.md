@@ -196,13 +196,12 @@ Program[0,656] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var once =
-  {
-    list: [1, 2],
-    show: function(value) {
-      console.log("once", value.length);
-    }
-  };
+var once = {
+  list: [1, 2],
+  show: function (value) {
+    console.log("once", value.length);
+  },
+};
 once.show(once.list);
 var twice = { item: { n: 1 } };
 console.log(twice.item === twice.item);

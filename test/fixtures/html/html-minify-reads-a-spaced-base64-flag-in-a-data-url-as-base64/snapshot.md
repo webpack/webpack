@@ -19,7 +19,9 @@ Document[0,84]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><iframe src="data:text/html; base64,<!-- x -->PGI+aGk8L2I+"></iframe>
+<!doctype html><iframe
+  src="data:text/html; base64,<!-- x -->PGI+aGk8L2I+"
+></iframe>
 ```
 
 ## prints {"mode":"minify"}: code

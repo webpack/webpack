@@ -32,10 +32,9 @@ Program[0,60] sourceType="module"
 ```
 function f(a) {
   if (0) {
-    a =
-      function() {
-        var z;
-      };
+    a = function () {
+      var z;
+    };
   }
   return a;
 }

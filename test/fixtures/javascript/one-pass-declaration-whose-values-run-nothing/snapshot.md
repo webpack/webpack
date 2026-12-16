@@ -61,7 +61,7 @@ Program[0,216] sourceType="module"
 ```
 function q() {
   var u =
-    function() {
+    function () {
       {
         return;
         g();
@@ -70,16 +70,16 @@ function q() {
   var v;
 }
 var made =
-  new function() {
+  new function () {
     var u =
-      function() {
+      function () {
         {
           return;
           g();
         }
       }();
     var v;
-  };
+  }();
 console.log(q(), typeof made);
 ```
 

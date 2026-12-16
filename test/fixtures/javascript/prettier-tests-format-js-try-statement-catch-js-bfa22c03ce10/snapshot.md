@@ -39,9 +39,13 @@ Program[0,193] sourceType="module"
 
 ```
 try {} catch (foo) {}
+
 try {} catch (foo) {}
+
 try {} catch (foo) {}
+
 try {} catch (foo) {}
+
 try {} catch (foo) {}
 ```
 

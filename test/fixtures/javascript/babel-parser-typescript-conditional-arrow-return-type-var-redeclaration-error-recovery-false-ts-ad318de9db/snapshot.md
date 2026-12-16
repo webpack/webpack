@@ -26,7 +26,7 @@ Program[0,35] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a ? b ? x : c => {
+a ? b ? x : (c) => {
   let x;
 } : e;
 ```

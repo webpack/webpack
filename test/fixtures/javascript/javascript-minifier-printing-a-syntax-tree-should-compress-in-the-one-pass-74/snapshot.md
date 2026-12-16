@@ -56,10 +56,10 @@ a = "" * (x = "s");
 b = "" - (x += "s");
 function f() {
   var t = import("x");
-  return new t;
+  return new t();
 }
 console.log(
-  function() {
+  function () {
     return void g();
   }()
 );

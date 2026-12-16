@@ -23,7 +23,11 @@ Document[0,90]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><p>&lt;%= a %&gt;</p><a title="&lt;%= b %&gt;" rel="&lt;?php c ?&gt;">x</a>
+<!doctype html><p>&lt;%= a %&gt;</p><a
+  title="&lt;%= b %&gt;"
+  rel="&lt;?php c ?&gt;"
+  >x</a
+>
 ```
 
 ## prints {"mode":"minify"}: code

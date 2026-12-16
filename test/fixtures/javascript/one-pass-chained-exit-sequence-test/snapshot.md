@@ -213,15 +213,13 @@ function statement(flag) {
   console.log(count);
 }
 console.log(plain(0), plain(1), negated(0), negated(1));
-[{ on: 0 }, { on: 1 }].forEach(
-  function(flag) {
-    try {
-      thrown(flag);
-    } catch (error) {
-      console.log(error);
-    }
+[{ on: 0 }, { on: 1 }].forEach(function (flag) {
+  try {
+    thrown(flag);
+  } catch (error) {
+    console.log(error);
   }
-);
+});
 statement(0);
 statement(1);
 function both(flag) {

@@ -18,7 +18,9 @@ Program[0,41] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const html = `<DIV>\n\n</DIV>`;
+const html = `<DIV>
+
+</DIV>`;
 ```
 
 ## prints {"mode":"minify"}: code

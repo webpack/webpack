@@ -406,7 +406,7 @@ function returnedArrow(read, options) {
   if (value) return get;
   return value;
 }
-const shown = value => typeof value === "function" ? value() : value;
+const shown = (value) => typeof value === "function" ? value() : value;
 for (const value of [undefined, null, 0, 5]) {
   for (const size of [undefined, null, 0, 7]) {
     const read = () => value;

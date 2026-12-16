@@ -140,7 +140,7 @@ for (
   ]
 ) {
   try {
-    new C;
+    new C();
   } catch (e) {
     log.push(e.name);
   }

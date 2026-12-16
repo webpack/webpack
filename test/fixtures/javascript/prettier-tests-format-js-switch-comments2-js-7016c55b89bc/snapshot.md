@@ -40,17 +40,21 @@ Program[0,288] sourceType="module"
 switch (1) {
   default:
 }
+
 switch (2) {
   default:
 }
+
 switch (3) {
   default:
   break;
 }
+
 switch (4) {
   default:
   break;
 }
+
 switch (5) {
   default:
   foo();

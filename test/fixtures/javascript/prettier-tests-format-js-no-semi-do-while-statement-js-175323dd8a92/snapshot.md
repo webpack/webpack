@@ -33,10 +33,12 @@ Program[0,120] sourceType="module"
 ```
 do {} while (1);
 [];
+
 do {} while (1);
 foo;
 do {} while (1);
 [];
+
 do {} while (1);
 ```
 

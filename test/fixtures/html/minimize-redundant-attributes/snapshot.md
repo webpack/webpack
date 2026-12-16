@@ -126,13 +126,15 @@ Document[0,1191]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><head>
+<!doctype html>
+<html>
+<head>
 <title>Redundant</title>
 <style type="text/css">a{color:red}</style>
 <style type="text/template">a { not css </style>
-<link rel="stylesheet" type="text/css" media="all" href="x.css">
-<link rel="stylesheet" media="screen" href="y.css">
-<link rel="preload" as="font" type="font/woff2" href="f.woff2">
+<link rel="stylesheet" type="text/css" media="all" href="x.css" />
+<link rel="stylesheet" media="screen" href="y.css" />
+<link rel="preload" as="font" type="font/woff2" href="f.woff2" />
 <style media="all">b{color:blue}</style>
 <script type="text/javascript" src="a.js"></script>
 <script type="TEXT/JavaScript" src="b.js"></script>
@@ -142,19 +144,21 @@ Document[0,1191]
 <script type="module" src="m.js"></script>
 <script type="" src="e.js"></script>
 <script type="application/ld+json">{"a":1}</script>
-<style type=text/css>c{color:red}</style>
-<link rel=stylesheet type=text/css media=all href=u.css>
-<script charset=utf-8 src=u.js></script>
+<style type="text/css">c{color:red}</style>
+<link rel="stylesheet" type="text/css" media="all" href="u.css" />
+<script charset="utf-8" src="u.js"></script>
 </head>
 <body>
-<input type="text" name="a">
-<input type="checkbox" name="b">
-<form method="get" enctype="application/x-www-form-urlencoded"><button type="submit">b</button></form>
+<input type="text" name="a" />
+<input type="checkbox" name="b" />
+<form method="get" enctype="application/x-www-form-urlencoded"
+      ><button type="submit">b</button></form
+    >
 <table><tr><td colspan="1">c</td><td colspan="2">d</td></tr></table>
 <textarea wrap="soft"></textarea>
+</body>
+</html>
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

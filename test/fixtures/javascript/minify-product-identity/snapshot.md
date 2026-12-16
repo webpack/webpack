@@ -111,7 +111,7 @@ for (
       valueOf() {
         console.log("convert");
         return 3;
-      }
+      },
     }
   ]
 ) {

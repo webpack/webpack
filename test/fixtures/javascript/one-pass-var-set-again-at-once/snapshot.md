@@ -156,16 +156,12 @@ function runs(g) {
 }
 console.log(earlier(1), earlier(2), constant(), constant(), reads(3), reads(4));
 console.log(
-  runs(
-    function() {
-      return 5;
-    }
-  ),
-  runs(
-    function() {
-      return 6;
-    }
-  )
+  runs(function () {
+    return 5;
+  }),
+  runs(function () {
+    return 6;
+  })
 );
 ```
 

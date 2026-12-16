@@ -24,17 +24,19 @@ Document[0,134]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
     <style>
     blink{
 
         display:  none ;}
     </style>
 </head>
-<body>
+<body></body>
+</html>
 
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,7 +24,9 @@ warning[16,20]:expected-doctype-but-got-chars
 ## prints {"mode":"beautify"}: code
 
 ```
-<!-- hello -->123
+<!-- hello -->
+
+123
 
 ```
 

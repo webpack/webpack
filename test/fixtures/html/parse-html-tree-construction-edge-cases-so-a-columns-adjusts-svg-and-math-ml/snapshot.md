@@ -25,7 +25,7 @@ warning[0,40]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg viewbox="0 0 1 1" xlink:href="#a"/>
+<svg viewbox="0 0 1 1" xlink:href="#a" />
 ```
 
 ## prints {"mode":"minify"}: code

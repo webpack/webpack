@@ -166,33 +166,33 @@ function outer() {
 }
 outer();
 (
-  function() {
+  function () {
     while (1) {
       break;
     }
   }
 )();
 (
-  function() {
+  function () {
     L: do {
       break L;
     } while (tick());
   }
 )();
 console.log(
-  function() {
+  function () {
     for (;;) break;
   }(),
   count
 );
 console.log(
-  function() {
+  function () {
     for (;tick();) break;
   }(),
   count
 );
 console.log(
-  function() {
+  function () {
     M: {
       L: for (;;) break M;
       tick();
@@ -201,13 +201,13 @@ console.log(
   count
 );
 console.log(
-  function() {
+  function () {
     for (var i = tick(); ;) break;
   }(),
   count
 );
 console.log(
-  function() {
+  function () {
     do {
       continue;
     } while (count++ < 3);
@@ -215,7 +215,7 @@ console.log(
   count
 );
 console.log(
-  function*() {
+  function* () {
     for (;;) break;
   }()
     .next()

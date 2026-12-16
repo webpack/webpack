@@ -19,7 +19,7 @@ Program[0,47] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export default true ? function() {} : null;
+export default true ? function () {} : null;
 ```
 
 ## prints {"mode":"minify"}: code

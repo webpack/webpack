@@ -25,7 +25,7 @@ warning[18,21]:unexpected-start-tag-implies-end-tag warning[21,21]:expected-clos
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><a></a><a></a>
+<!doctype html><a></a><a></a>
 ```
 
 ## prints {"mode":"minify"}: code

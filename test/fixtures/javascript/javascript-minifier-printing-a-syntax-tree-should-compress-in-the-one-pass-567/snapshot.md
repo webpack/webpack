@@ -42,7 +42,7 @@ Program[0,85] sourceType="module"
 !f(g(), h());
 !f((g(), h()));
 f(
-  function() {
+  function () {
     g();
   }()
 );

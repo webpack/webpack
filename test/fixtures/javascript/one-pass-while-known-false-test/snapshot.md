@@ -181,14 +181,12 @@ console.log(
   calls,
   declares(),
   labeled(),
-  read(
-    {
-      get x() {
-        calls += 10;
-        return 1;
-      }
-    }
-  ),
+  read({
+    get x() {
+      calls += 10;
+      return 1;
+    },
+  }),
   branch(1),
   branch(0),
   calls

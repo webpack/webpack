@@ -25,7 +25,9 @@ warning[0,59]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN"><p><table></table></p>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN"><p
+  ><table></table></p
+>
 ```
 
 ## prints {"mode":"minify"}: code

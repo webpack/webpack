@@ -20,7 +20,7 @@ Program[0,13] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new C < T > e;
+new C() < T > e;
 ```
 
 ## prints {"mode":"minify"}: code

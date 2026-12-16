@@ -29,7 +29,7 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<template><form><input name="q"></form><div>second</div></template>
+<template><form><input name="q" /></form><div>second</div></template>
 ```
 
 ## prints {"mode":"minify"}: code

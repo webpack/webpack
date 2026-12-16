@@ -84,14 +84,14 @@ function negationAfterIn(a, b, c, k, x) {
 }
 var kept = [];
 negationAfterIn(
-  function() {},
-  function() {
+  function () {},
+  function () {
     return 0;
   },
-  function() {
+  function () {
     return 0;
   },
-  function() {
+  function () {
     kept.push("k");
   },
   "q"

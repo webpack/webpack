@@ -25,7 +25,7 @@ warning[22,37]:unexpected-doctype warning[37,44]:unexpected-start-tag-implies-en
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><table></table><table></table>
+<!doctype html><table></table><table></table>
 ```
 
 ## prints {"mode":"minify"}: code

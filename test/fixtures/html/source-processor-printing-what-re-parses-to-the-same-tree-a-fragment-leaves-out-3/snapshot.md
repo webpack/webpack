@@ -26,7 +26,7 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<template><colgroup><col></colgroup></template>
+<template><colgroup><col /></colgroup></template>
 ```
 
 ## prints {"mode":"minify"}: code

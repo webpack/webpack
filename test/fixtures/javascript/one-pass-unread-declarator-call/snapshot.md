@@ -181,7 +181,7 @@ function step() {
 }
 function plain() {
   var unused =
-    function() {
+    function () {
       count = 1 + count;
     }(count = count + 1);
   return count;
@@ -189,7 +189,7 @@ function plain() {
 console.log(plain());
 function passed() {
   var unused =
-    function(value) {
+    function (value) {
       step(value);
     }(step());
   return count;
@@ -197,7 +197,7 @@ function passed() {
 console.log(passed());
 function kept() {
   var used =
-    function() {
+    function () {
       step();
     }(),
   other = used;
@@ -206,7 +206,7 @@ function kept() {
 console.log(kept());
 function guarded() {
   let unused =
-    function() {
+    function () {
       if (count > 100) return;
       step();
     }();
@@ -215,7 +215,7 @@ function guarded() {
 console.log(guarded());
 function reads(x) {
   var unused =
-    function() {
+    function () {
       x = 5;
     }();
   return x;

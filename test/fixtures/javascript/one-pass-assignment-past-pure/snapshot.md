@@ -251,7 +251,7 @@ function closed(n) {
   var a = 1;
   a = n;
   console.log(
-    function() {
+    function () {
       return a;
     }()
   );

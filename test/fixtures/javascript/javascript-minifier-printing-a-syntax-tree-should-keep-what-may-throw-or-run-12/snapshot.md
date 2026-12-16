@@ -29,11 +29,9 @@ Program[0,49] sourceType="module"
 ```
 class C {
   constructor() {
-    t(
-      () => {
-        this;
-      }
-    );
+    t(() => {
+      this;
+    });
   }
 }
 ```

@@ -41,7 +41,9 @@ Program[0,98] sourceType="module"
 
 ```
 const { a = 1 } = b;
+
 const { c = 1 } = d;
+
 let { d = b } = c;
 ```
 

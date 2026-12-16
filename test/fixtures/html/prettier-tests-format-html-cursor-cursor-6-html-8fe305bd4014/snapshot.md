@@ -38,7 +38,8 @@ warning[531,536]:expected-doctype-but-got-start-tag
      Remove this comment if and when we fix it!
      A big clue: note that tests/format/js/cursor/cursor-12.js features the
      same JavaScript code but not in an embedded doc, and we handle cursor
-     positioning just fine in that case! --><div>bla bla
+     positioning just fine in that case! -->
+<div>bla bla
 
 
 </div>

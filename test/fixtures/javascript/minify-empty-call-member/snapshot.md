@@ -41,7 +41,7 @@ Program[0,133] sourceType="module"
 ```
 function rect() {
   try {
-    return function(element) {}().width;
+    return function (element) {}().width;
   } catch (error) {
     return error.name;
   }

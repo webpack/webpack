@@ -22,7 +22,7 @@ Program[0,25] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import("m").then(x => x);
+import("m").then((x) => x);
 ```
 
 ## prints {"mode":"minify"}: code

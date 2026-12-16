@@ -24,7 +24,7 @@ Program[0,29] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-0 ? v => sum = v : v => 0;
+0 ? (v) => sum = v : (v) => 0;
 ```
 
 ## prints {"mode":"minify"}: code

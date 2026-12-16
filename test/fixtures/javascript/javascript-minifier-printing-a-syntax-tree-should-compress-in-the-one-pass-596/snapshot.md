@@ -82,29 +82,29 @@ Program[0,229] sourceType="module"
 
 ```
 console.log(
-  function(x, y, z) {
+  function (x, y, z) {
     return 123;
   }()
 );
 console.log(
-  function(x, y, z) {
+  function (x, y, z) {
     return z;
   }()
 );
 console.log(
-  function(x) {
+  function (x) {
     return 6;
   }(a)
 );
 function q(b) {
   console.log(
-    function(x, y) {
+    function (x, y) {
       return x;
     }(b)
   );
 }
 console.log(
-  function(x) {
+  function (x) {
     return arguments.length;
   }()
 );

@@ -76,15 +76,12 @@ Program[0,344] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.prototype.__defineSetter__(
-  "seen",
-  function(value) {
-    console.log("set", value);
-  }
-);
+Object.prototype.__defineSetter__("seen", function (value) {
+  console.log("set", value);
+});
 ({}).seen = 1;
 [].seen = 2;
-(function() {}).prototype.seen = 3;
+(function () {}).prototype.seen = 3;
 console.log(({}.seen = 4, 5));
 ({}).other = 6;
 console.log("done");

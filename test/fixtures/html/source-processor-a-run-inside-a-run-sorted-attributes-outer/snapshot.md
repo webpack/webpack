@@ -36,7 +36,9 @@ warning[0,74]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p id=a class="b a" title=t style="color : red" onclick="go( 1 )" lang=en>x</p><p lang=en title=t id=c style="top : 0px">y</p>
+<p id="a" class="b a" title="t" style="color : red" onclick="go( 1 )" lang="en"
+  >x</p
+><p lang="en" title="t" id="c" style="top : 0px">y</p>
 ```
 
 ## prints {"mode":"minify"}: code

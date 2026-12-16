@@ -75,7 +75,7 @@ Program[0,148] sourceType="module"
 ({ 1: { toString() {} } / 2 });
 f({ a: g() }.b);
 x = +{} / 2;
-+function() {} / 3;
++function () {} / 3;
 do {} while (0);
 a();
 do {} while (0);

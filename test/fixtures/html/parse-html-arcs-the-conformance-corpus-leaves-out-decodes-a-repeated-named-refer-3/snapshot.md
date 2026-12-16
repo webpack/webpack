@@ -23,7 +23,7 @@ warning[0,104]:expected-doctype-but-got-chars
 ## prints {"mode":"beautify"}: code
 
 ```
-∳∳&amp;∳
+&CounterClockwiseContourIntegral;&CounterClockwiseContourIntegral;&amp;&CounterClockwiseContourIntegral;
 ```
 
 ## prints {"mode":"minify"}: code

@@ -61,7 +61,7 @@ try {
 } catch (error) {
   console.log(error.name);
 }
-console.log(new class extends(console.log("base"), class {}){});
+console.log(new class extends(console.log("base"), class {}){}());
 ```
 
 ## prints {"mode":"minify"}: code

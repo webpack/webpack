@@ -93,9 +93,9 @@ Program[0,304] sourceType="module"
 
 ```
 function run() {
-  return function(x) {
+  return function (x) {
     let a = [1, 2];
-    return function(p, q) {
+    return function (p, q) {
       return [p[0], p[1], q];
     }(a, x);
   }([3]);
@@ -103,7 +103,7 @@ function run() {
 console.log(String(run()));
 function stable(x) {
   const a = [1, 2];
-  return function(p, q) {
+  return function (p, q) {
     return [p[0], p[1], q];
   }(a, x);
 }

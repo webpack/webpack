@@ -29,7 +29,9 @@ warning[0,26]:expected-doctype-but-got-start-tag warning[66,67]:unexpected-null-
 ## prints {"mode":"beautify"}: code
 
 ```
-<iframe srcdoc="<b>q</b>"></iframe><style>a{b:c}</style><p title="\u0000&#48;:0\u0000">t</p>
+<iframe
+  srcdoc="<b>q</b>"
+></iframe><style>a{b:c}</style><p title="\u0000&#48;:0\u0000">t</p>
 ```
 
 ## prints {"mode":"minify"}: code

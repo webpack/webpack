@@ -37,9 +37,11 @@ Program[0,194] sourceType="module"
 class A {
   test() {}
 }
+
 class B {
   test() {}
 }
+
 class C {
   test() {}
 }

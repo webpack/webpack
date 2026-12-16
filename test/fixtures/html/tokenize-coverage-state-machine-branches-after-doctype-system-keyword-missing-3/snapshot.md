@@ -23,7 +23,7 @@ warning[21,22]:missing-doctype-system-identifier
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html SYSTEM>
+<!doctype html SYSTEM>
 ```
 
 ## prints {"mode":"minify"}: code

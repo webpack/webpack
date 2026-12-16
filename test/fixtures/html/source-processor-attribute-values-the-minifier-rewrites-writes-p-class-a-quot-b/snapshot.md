@@ -28,7 +28,7 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p class=" a'&quot;b ">w</p><p a="x'y&quot;z">t</p>
+<p class="a'&quot;b">w</p><p a="x'y&quot;z">t</p>
 ```
 
 ## prints {"mode":"minify"}: code

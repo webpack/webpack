@@ -18,7 +18,7 @@ Program[0,24] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-class A extends(new B){}
+class A extends(new B()){}
 ```
 
 ## prints {"mode":"copy"}: code

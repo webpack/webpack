@@ -24,5 +24,5 @@ warning[0,18]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img srcset=' , '>
+<img srcset=" , " />
 ```

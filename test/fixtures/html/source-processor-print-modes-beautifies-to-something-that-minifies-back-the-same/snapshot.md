@@ -23,7 +23,7 @@ Document[0,60]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><div id=a class="x"><!-- c --><p>hi</p></div>
+<!doctype html><div id="a" class="x"><!-- c --><p>hi</p></div>
 ```
 
 ## prints {"mode":"minify"}: code

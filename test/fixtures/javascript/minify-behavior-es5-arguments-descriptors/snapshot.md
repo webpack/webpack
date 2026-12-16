@@ -161,7 +161,7 @@ Program[0,690] sourceType="module"
 
 ```
 (
-  function(value) {
+  function (value) {
     console.log("mapped", value, arguments[0]);
     Object.defineProperty(arguments, "0", { value: 2 });
     value = 3;
@@ -172,7 +172,7 @@ Program[0,690] sourceType="module"
   }
 )(1);
 (
-  function(value) {
+  function (value) {
     delete arguments[0];
     value = 5;
     console.log("deleted", value, arguments[0], 0 in arguments);
@@ -181,15 +181,15 @@ Program[0,690] sourceType="module"
   }
 )(1);
 (
-  function(value) {
+  function (value) {
     Object.defineProperty(
       arguments,
       "0",
       {
-        get: function() {
+        get: function () {
           return 7;
         },
-        configurable: true
+        configurable: true,
       }
     );
     value = 8;

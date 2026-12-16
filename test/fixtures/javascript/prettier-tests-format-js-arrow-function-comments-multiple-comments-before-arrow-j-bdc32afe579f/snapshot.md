@@ -49,12 +49,13 @@ Program[0,246] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const f11 = a => a;
-const f12 = a => a;
-const f13 = a => a;
-const f2 = async a => a;
-const f3 = a => a;
-const f4 = a => a;
+const f11 = (a) => a;
+const f12 = (a) => a;
+const f13 = (a) => a;
+
+const f2 = async (a) => a;
+const f3 = (a) => a;
+const f4 = (a) => a;
 ```
 
 ## prints {"mode":"minify"}: code

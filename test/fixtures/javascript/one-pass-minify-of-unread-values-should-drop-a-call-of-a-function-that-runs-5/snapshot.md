@@ -20,7 +20,7 @@ Program[0,30] sourceType="module"
 
 ```
 (
-  async function() {
+  async function () {
     return 1;
   }
 )();

@@ -169,6 +169,7 @@ function collect(start, end, include, round, skip) {
   }
   for (;index < end; ++index) console.log("tick", index);
 }
+
 function adjust(start, end, round) {
   let value;
   if (start) value = start; else {
@@ -177,10 +178,11 @@ function adjust(start, end, round) {
   }
   return value;
 }
+
 for (const start of [0, 1]) {
   for (const include of [false, true]) {
     for (const round of [false, true]) {
-      collect(start, 3, include, round, index => index === 1);
+      collect(start, 3, include, round, (index) => index === 1);
       console.log(adjust(start, 1.3, round));
     }
   }

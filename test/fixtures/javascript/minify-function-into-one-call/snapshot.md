@@ -116,7 +116,7 @@ Program[0,637] sourceType="module"
 ```
 var log = [];
 (
-  function() {
+  function () {
     function micro(value) {
       return value + "000";
     }
@@ -131,7 +131,7 @@ var log = [];
   }
 )();
 (
-  function() {
+  function () {
     function shared(value) {
       return value;
     }

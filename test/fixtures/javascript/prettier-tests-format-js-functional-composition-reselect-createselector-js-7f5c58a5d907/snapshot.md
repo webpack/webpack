@@ -58,16 +58,18 @@ Program[0,249] sourceType="module"
 
 ```
 import { createSelector } from "reselect";
+
 const foo =
   createSelector(
     getIds,
     getObjects,
-    (ids, objects) => ids.map(id => objects[id])
+    (ids, objects) => ids.map((id) => objects[id])
   );
+
 const bar =
   createSelector(
     [getIds, getObjects],
-    (ids, objects) => ids.map(id => objects[id])
+    (ids, objects) => ids.map((id) => objects[id])
   );
 ```
 

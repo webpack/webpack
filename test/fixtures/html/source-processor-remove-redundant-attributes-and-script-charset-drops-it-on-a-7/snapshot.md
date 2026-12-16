@@ -27,7 +27,12 @@ Document[0,155]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><head><meta http-equiv="content-type" content="text/html"><meta charset="utf-8"><title>t</title><script charset="utf-8" src="a.js"></script></head>
+<!doctype html><head
+  ><meta http-equiv="content-type" content="text/html" /><meta
+    charset="utf-8"
+  /><title>t</title
+  ><script charset="utf-8" src="a.js"></script></head
+>
 ```
 
 ## prints {"mode":"minify"}: code

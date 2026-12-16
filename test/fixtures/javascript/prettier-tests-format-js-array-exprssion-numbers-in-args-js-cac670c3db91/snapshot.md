@@ -143,6 +143,7 @@ Program[0,485] sourceType="module"
 expect(bifornCringerMoshedPerplexSawder.getArrayOfNumbers()).toEqual(
   [1, 2, 3, 4, 5]
 );
+
 expect(bifornCringerMoshedPerplexSawder.getLongArrayOfNumbers()).toEqual(
   [
     66,

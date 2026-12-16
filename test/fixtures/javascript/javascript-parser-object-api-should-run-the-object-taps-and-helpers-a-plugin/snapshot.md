@@ -36,7 +36,7 @@ class K {
   m() {}
 }
 o.a;
-new RegExp;
+new RegExp();
 null?.b;
 ```
 

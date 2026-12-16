@@ -51,16 +51,16 @@ Program[0,182] sourceType="module"
 ```
 [
   {
-    3: function() {
+    3: function () {
       console.log("called", typeof globalThis);
-    }()
+    }(),
   }
 ];
 [
-  function() {
+  function () {
     console.log("first");
   }(),
-  function() {
+  function () {
     console.log("second");
   }()
 ];

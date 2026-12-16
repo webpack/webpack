@@ -34,7 +34,7 @@ Program[0,56] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var x = /a/ || h(), y = null ?? h();
     g();
   }

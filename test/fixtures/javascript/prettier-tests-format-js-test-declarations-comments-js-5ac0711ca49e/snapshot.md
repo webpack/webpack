@@ -62,13 +62,15 @@ test(
   },
   6e4
 );
+
 it(
   "comments before timeout",
-  function(done) {
+  function (done) {
     done();
   },
   6e4
 );
+
 describe.only(
   "comments after callback",
   () => {
@@ -76,12 +78,10 @@ describe.only(
   },
   6e4
 );
-test(
-  "comments before callback",
-  () => {
-    run();
-  }
-);
+
+test("comments before callback", () => {
+  run();
+});
 ```
 
 ## prints {"mode":"minify"}: code

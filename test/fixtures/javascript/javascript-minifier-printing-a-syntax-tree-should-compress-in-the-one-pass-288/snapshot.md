@@ -42,7 +42,7 @@ Program[0,74] sourceType="module"
 ```
 function f() {
   var r =
-    function() {
+    function () {
       let v = 0;
       v = c.push(3);
       return v;

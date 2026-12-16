@@ -416,25 +416,24 @@ function make(tag, value) {
 function pure(a, b) {
   return [a, b];
 }
-var Widget =
-  ({ size = 1, label }) => pure(
-    make("w", size),
-    { label: label, half: size / 2 }
-  );
+var Widget = ({ size = 1, label }) => pure(make("w", size), {
+  label: label,
+  half: size / 2,
+});
 Widget({});
 (
-  function() {
+  function () {
     return pure(make("r1"), make("r2"));
   }
 )();
 (
-  function() {
+  function () {
     for (var i = 0; i < 2; i++) make("loop");
     if (count) return pure(make("r3"), make("r4"));
   }
 )();
 (
-  function(flag) {
+  function (flag) {
     if (flag) return pure(make("c1"), make("c2"));
     return make("c3");
   }
@@ -443,9 +442,9 @@ Widget({});
 (({ size }) => pure(make("a3"), size))({ size: make("a4") });
 (() => pure({ x: make("o") }))();
 (({ size }) => [size])({ size: make("b") });
-(value => pure(pure(make("d1"), make("d2"))))(make("d0"));
+((value) => pure(pure(make("d1"), make("d2"))))(make("d0"));
 (
-  function(flag) {
+  function (flag) {
     if (flag) return pure(pure(make("d3"), make("d4")));
     return make("d5");
   }
@@ -456,13 +455,13 @@ pure([pure(make("e1"))]);
 pure(pure(make("e2"), make("e3")), ...log);
 (async () => pure(make("async")))();
 (
-  function*() {
+  function* () {
     return pure(make("generator"));
   }
 )()
   .next();
 (
-  function() {
+  function () {
     return pure(arguments[0]("arguments"));
   }
 )(make);
@@ -474,12 +473,12 @@ count = 2;
 )();
 var saved;
 (
-  function() {
+  function () {
     eval("saved = arguments.callee");
     return pure(make("eval"));
   }
 )();
-var read = tag => pure(make(tag));
+var read = (tag) => pure(make(tag));
 var kept = read("kept");
 function declared(tag, other) {
   return pure(make(tag), other);

@@ -110,8 +110,8 @@ Program[0,315] sourceType="module"
 
 ```
 class A extends B {
-  [function() {}]() {}
-  static [function() {}]() {}
+  [function () {}]() {}
+  static [function () {}]() {}
   #m() {}
   static #x=1;
   get #y() {}

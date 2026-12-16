@@ -68,14 +68,14 @@ Program[0,112] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-!function() {
+!function () {
   var x = 1;
   x = x + 2;
   x = x << 1;
   x = x - (1 - 3);
   console.log(x);
   (
-    function(o, p) {
+    function (o, p) {
       console.log(p, o.length);
     }
   )([1, 2], [3]);

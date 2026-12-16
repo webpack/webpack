@@ -67,12 +67,13 @@ Program[0,253] sourceType="module"
 
 ```
 var values =
-  function(...rest) {
+  function (...rest) {
     return { memoizeOptions: rest };
   }(1, "x", false, null);
 console.log(JSON.stringify(values));
+
 var named =
-  function(...options) {
+  function (...options) {
     return { options: options };
   }(2, "y", true);
 console.log(JSON.stringify(named));

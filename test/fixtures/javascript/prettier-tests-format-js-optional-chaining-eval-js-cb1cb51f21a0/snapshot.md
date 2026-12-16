@@ -64,12 +64,17 @@ Program[0,255] sourceType="module"
 ```
 let foo;
 eval?.(foo);
+
 eval?.(foo);
+
 eval?.()();
+
 eval?.().foo;
 eval()?.();
+
 eval()?.foo;
 foo.eval?.(foo);
+
 eval.foo?.(foo);
 ```
 

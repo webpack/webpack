@@ -201,7 +201,7 @@ function h(a) {
 function k(a) {
   return typeof a;
 }
-console.log(f([]), g(function() {}), h({}), k(/x/));
+console.log(f([]), g(function () {}), h({}), k(/x/));
 function impure(a) {
   return typeof a;
 }
@@ -217,9 +217,9 @@ function unset(a, b) {
   return typeof a;
 }
 console.log(unset([]), unset(1, 2));
-var listed = [function() {}];
+var listed = [function () {}];
 console.log(typeof listed[0]);
-var nested = [[function() {}]];
+var nested = [[function () {}]];
 console.log(typeof nested[0][0]);
 var held = [1, { k: 2 }];
 console.log(held[0], typeof held[1]);

@@ -71,16 +71,16 @@ Program[0,251] sourceType="module"
     const reads = [];
     const Base =
       new Proxy(
-        function() {},
+        function () {},
         {
           get(target, key) {
             reads.push(String(key));
             return target[key];
-          }
+          },
         }
       );
     (
-      function(Heritage) {
+      function (Heritage) {
         (class extends Heritage {});
       }
     )(Base);

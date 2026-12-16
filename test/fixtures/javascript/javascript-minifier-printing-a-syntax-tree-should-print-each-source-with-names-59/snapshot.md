@@ -96,15 +96,15 @@ Program[0,146] sourceType="module"
 a?.b.c;
 a?.();
 a?.b();
-new (a.b());
-new (a().b);
-new a.b;
-new (a());
-(new A).b;
-(new A)();
-(new A)`x`;
-new (A`x`);
-new (a`x`);
+new (a.b())();
+new (a().b)();
+new a.b();
+new (a())();
+(new A()).b;
+(new A())();
+(new A())`x`;
+new (A`x`)();
+new (a`x`)();
 ```
 
 ## prints {"mode":"minify"}: code

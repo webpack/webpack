@@ -341,13 +341,13 @@ function g() {
 }
 function o1() {
   (
-    function() {
+    function () {
       var a = f();
       g(a, a);
     }
   )();
   (
-    function() {
+    function () {
       var b = f();
       g(b, b);
     }
@@ -355,13 +355,13 @@ function o1() {
 }
 function o2() {
   (
-    function() {
+    function () {
       var a = f();
       g(a, a);
     }
   )();
   (
-    function() {
+    function () {
       var a = f();
       g(a, a);
     }
@@ -370,7 +370,7 @@ function o2() {
 function o3() {
   var a = 1;
   (
-    function() {
+    function () {
       var a = f();
       g(a, a);
     }
@@ -380,7 +380,7 @@ function o3() {
 function o4(x) {
   if (x) {
     (
-      function() {
+      function () {
         var c = f();
         g(c, c);
       }
@@ -389,7 +389,7 @@ function o4(x) {
 }
 function o5() {
   (
-    function() {
+    function () {
       var d = f();
       var d = f() + d;
       g(d, d);
@@ -398,7 +398,7 @@ function o5() {
 }
 function o6() {
   (
-    function() {
+    function () {
       var e;
       g(1);
     }
@@ -407,7 +407,7 @@ function o6() {
 function o7() {
   eval("");
   (
-    function() {
+    function () {
       var h = f();
       g(h, h);
     }
@@ -415,12 +415,12 @@ function o7() {
 }
 function o9() {
   (
-    function() {
+    function () {
       var k = f();
       g(
         k,
         k,
-        function() {
+        function () {
           return k;
         }
       );
@@ -437,7 +437,7 @@ function o10() {
 function o11() {
   if (0) var q = 1;
   (
-    function() {
+    function () {
       var r = f(), q;
       g(r, r);
     }
@@ -447,7 +447,7 @@ function o11() {
 function o12() {
   while (0) var s = 1;
   (
-    function() {
+    function () {
       var s = f();
       g(s, s);
     }

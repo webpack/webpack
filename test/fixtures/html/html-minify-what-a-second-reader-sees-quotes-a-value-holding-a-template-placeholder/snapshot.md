@@ -23,7 +23,9 @@ Document[0,84]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><body><img alt="{{name}}" title="${w}" class="[[u]]" id="#{s}" src=x></body>
+<!doctype html><body
+  ><img alt="{{name}}" title="${w}" class="[[u]]" id="#{s}" src="x" /></body
+>
 ```
 
 ## prints {"mode":"copy"}: code

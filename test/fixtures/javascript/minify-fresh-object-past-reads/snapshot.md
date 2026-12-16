@@ -152,16 +152,15 @@ Program[0,548] sourceType="module"
 
 ```
 let log = [];
-let proto =
-  {
-    get seen() {
-      log.push("get");
-      return log.length;
-    },
-    set mark(value) {
-      log.push("set " + value);
-    }
-  };
+let proto = {
+  get seen() {
+    log.push("get");
+    return log.length;
+  },
+  set mark(value) {
+    log.push("set " + value);
+  },
+};
 let first = { __proto__: proto };
 let second = { __proto__: proto };
 let read = first.seen;

@@ -50,6 +50,7 @@ Program[0,135] sourceType="module"
 
 ```
 const fieldsToSend = _(["id", extra]).without("transition").uniq();
+
 console.log(values.filter(isValid).map(extractId).slice(-5, -1));
 ```
 

@@ -24,5 +24,5 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<span b=c></span>
+<span b="c"></span>
 ```

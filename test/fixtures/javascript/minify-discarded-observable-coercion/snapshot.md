@@ -205,7 +205,7 @@ function make() {
     valueOf() {
       events.push("valueOf");
       return 1;
-    }
+    },
   };
 }
 function key() {
@@ -214,7 +214,7 @@ function key() {
     [Symbol.toPrimitive]() {
       events.push("convert");
       return "x";
-    }
+    },
   };
 }
 events.push("eq");
@@ -237,13 +237,12 @@ events.push("static");
 );
 events.push("nullish");
 make() == null;
-const bound =
-  {
-    [Symbol.toPrimitive]() {
-      events.push("bound:convert");
-      return 1;
-    }
-  };
+const bound = {
+  [Symbol.toPrimitive]() {
+    events.push("bound:convert");
+    return 1;
+  },
+};
 events.push("bound:eq");
 bound == 1;
 events.push("bound:neq");

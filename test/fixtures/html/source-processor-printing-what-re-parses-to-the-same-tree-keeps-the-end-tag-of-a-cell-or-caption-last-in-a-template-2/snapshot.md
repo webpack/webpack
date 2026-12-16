@@ -21,7 +21,7 @@ Document[0,56]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><template><caption>x</caption></template>
+<!doctype html><template><caption>x</caption></template>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -127,7 +127,7 @@ Program[0,470] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function id(x) {
       return x;
     }
@@ -135,7 +135,7 @@ Program[0,470] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     function first(x, y = 42) {
       return x;
     }
@@ -143,7 +143,7 @@ Program[0,470] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     function same(x) {
       return x;
     }
@@ -152,7 +152,7 @@ Program[0,470] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     function writes(x) {
       x = 3;
       return x;
@@ -161,7 +161,7 @@ Program[0,470] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     function second(x, y) {
       return y;
     }

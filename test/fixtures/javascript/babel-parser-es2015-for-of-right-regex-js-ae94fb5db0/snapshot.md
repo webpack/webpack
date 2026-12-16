@@ -30,6 +30,7 @@ Program[0,50] sourceType="module"
 
 ```
 for (var x of /foo/g) ;
+
 for (var x = of / foo / g; ;) ;
 ```
 

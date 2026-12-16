@@ -18,6 +18,7 @@ Program[0,45] sourceType="module"
 
 ```
 for (;;) ;
+
 for (;;) ;
 ```
 

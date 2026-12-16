@@ -26,8 +26,7 @@ warning[0,27]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<a href=x ping="/p1 
- /p2">l</a>
+<a href="x" ping="/p1 /p2">l</a>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -49,7 +49,7 @@ Program[0,198] sourceType="module"
 function run(flag, value) {
   if (flag) {
     (
-      function(argument) {
+      function (argument) {
         console.log(arguments.length, argument);
       }
     )(value);

@@ -82,7 +82,8 @@ warning[0,5]:expected-doctype-but-got-start-tag
                   <div>
                     <div>
                       <div>
-                        <textarea rows="10" cols="45" name="text">                        String
+                        <textarea rows="10" cols="45" name="text">
+                        String
                         </textarea>
                       </div>
                     </div>

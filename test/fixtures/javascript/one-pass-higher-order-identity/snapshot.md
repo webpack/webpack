@@ -108,15 +108,15 @@ Program[0,275] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = x => x;
-const inc = x => x + 1;
+const id = (x) => x;
+const inc = (x) => x + 1;
 console.log(id(inc(1)), id(inc)(2));
-let dec = x => x - 1;
+let dec = (x) => x - 1;
 const before = id(dec)(5);
-dec = x => x - 2;
+dec = (x) => x - 2;
 console.log(before, id(dec)(5));
 const log = [];
-const push = x => (log.push(x), x);
+const push = (x) => (log.push(x), x);
 console.log(id(inc)(push(3)), log.length);
 ```
 

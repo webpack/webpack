@@ -111,7 +111,7 @@ function f(o) {
     var u = 1;
     h(K, K);
   }
-  return [o.t == A, A, B, B.x, C, { C: C }, D, new Error("e"), new Map];
+  return [o.t == A, A, B, B.x, C, { C: C }, D, new Error("e"), new Map()];
 }
 function k() {
   g(V);

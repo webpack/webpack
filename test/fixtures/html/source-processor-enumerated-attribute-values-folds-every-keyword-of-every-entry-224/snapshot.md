@@ -24,7 +24,7 @@ warning[0,40]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input popovertargetaction="ZzCustomZz">
+<input popovertargetaction="ZzCustomZz" />
 ```
 
 ## prints {"mode":"minify"}: code

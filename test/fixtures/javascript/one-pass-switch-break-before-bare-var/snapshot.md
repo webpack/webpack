@@ -213,6 +213,7 @@ switch (b) {
   break;
 }
 console.log(a, b, c);
+
 function pick(x) {
   var log = [];
   switch (x) {
@@ -233,6 +234,7 @@ pick(1);
 pick(2);
 pick(3);
 pick(4);
+
 function kept(x) {
   var log = [];
   switch (x) {
@@ -246,6 +248,7 @@ function kept(x) {
 }
 kept(1);
 kept(2);
+
 for (var i = 0; i < 3; i++) {
   switch (i) {
     case 0:

@@ -91,9 +91,9 @@ Object.defineProperty(
   "inherited",
   {
     configurable: true,
-    get: function() {
+    get: function () {
       log.push("inherited getter");
-    }
+    },
   }
 );
 function make(value) {

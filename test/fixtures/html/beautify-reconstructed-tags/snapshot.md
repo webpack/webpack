@@ -32,14 +32,20 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[115,118]:unexpected-end-
 ## prints {"mode":"beautify"}: code
 
 ```
-<p><b
-  class="first second third fourth fifth sixth seventh"
-  title="first second third fourth fifth sixth seventh"
->a</b></p><p><b
-  class="first second third fourth fifth sixth seventh"
-  title="first second third fourth fifth sixth seventh"
->b
-</b></p>
+<p
+  ><b
+    class="first second third fourth fifth sixth seventh"
+    title="first second third fourth fifth sixth seventh"
+    >a</b
+  ></p
+><p
+  ><b
+    class="first second third fourth fifth sixth seventh"
+    title="first second third fourth fifth sixth seventh"
+    >b
+</b
+  ></p
+>
 ```
 
 ## prints {"mode":"minify"}: code

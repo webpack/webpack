@@ -72,14 +72,12 @@ function show(x) {
 }
 function run() {
   (
-    function(f) {
+    function (f) {
       f();
     }
-  )(
-    function() {
-      show("called");
-    }
-  );
+  )(function () {
+    show("called");
+  });
   show("after");
 }
 run();

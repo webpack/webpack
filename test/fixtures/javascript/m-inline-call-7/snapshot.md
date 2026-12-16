@@ -114,7 +114,7 @@ Program[0,323] sourceType="module"
 function a() {
   var v = f();
   (
-    function() {
+    function () {
       if (0) {
         var v = 1;
       }
@@ -126,7 +126,7 @@ function a() {
 function b() {
   var v = f();
   (
-    function() {
+    function () {
       switch (1) {
         case 0:
         var v = 1;
@@ -140,7 +140,7 @@ function b() {
 }
 function c() {
   (
-    function() {
+    function () {
       if (0) {
         var v = 1;
       }
@@ -150,7 +150,7 @@ function c() {
   h(w);
 }
 (
-  function() {
+  function () {
     if (0) {
       var v = 1;
     }

@@ -23,5 +23,5 @@ warning[0,15]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<html class=ie></html>
+<html class="ie"></html>
 ```

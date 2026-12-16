@@ -60,17 +60,16 @@ Program[0,226] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function read(value) {
       try {
         value.check();
       } catch (error) {}
       return value.size;
     }
-    var wrapper =
-      function(value) {
-        return read(value);
-      };
+    var wrapper = function (value) {
+      return read(value);
+    };
     console.log(wrapper.name, wrapper({ size: 3 }));
   }
 )();

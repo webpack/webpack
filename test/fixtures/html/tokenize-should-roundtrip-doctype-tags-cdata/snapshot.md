@@ -24,7 +24,7 @@ warning[27,36]:cdata-in-html-content
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><body><![CDATA[data]]></body></html>
+<!doctype html><html><body><![CDATA[data]]></body></html>
 ```
 
 ## prints {"mode":"minify"}: code

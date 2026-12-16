@@ -774,12 +774,11 @@ function g(h, b, d) {
     2 * (b = h(), b.length + 1)
   );
   console.log(c ? (b = h(), b) : 2, x ? 1 : (b = h(), b), b);
-  var o =
-    {
-      m: function() {
-        return this === o;
-      }
-    };
+  var o = {
+    m: function () {
+      return this === o;
+    },
+  };
   console.log((b = o, b.m)(), (b = o, b).m(), (b = h(), b)[0]);
   console.log((d = h(), [d.length]), (d = h(), { n: d }).n);
   switch (d = h(), d) {
@@ -791,16 +790,12 @@ function g(h, b, d) {
   }
   console.log(x || (b = h(), b), (d = h(), [...d]));
 }
-g(
-  function() {
-    return "ab";
-  }
-);
-g(
-  function() {
-    return "cd";
-  }
-);
+g(function () {
+  return "ab";
+});
+g(function () {
+  return "cd";
+});
 function m(n, p) {
   return n ? n++ : (p = f, p(n));
 }
@@ -817,16 +812,14 @@ function branch(a, h, x) {
   return a ? 2 : (x = h(), [x]);
 }
 var arrow = (a, h, x) => a ? 3 : (x = h(), [x]);
-[0, 1].forEach(
-  function(a) {
-    try {
-      thrown({ p: 1, q: 2 }, a);
-    } catch (e) {
-      console.log(e.message);
-    }
-    console.log(returned(a, f), branch(a, f), arrow(a, f));
+[0, 1].forEach(function (a) {
+  try {
+    thrown({ p: 1, q: 2 }, a);
+  } catch (e) {
+    console.log(e.message);
   }
-);
+  console.log(returned(a, f), branch(a, f), arrow(a, f));
+});
 console.log(returned(0, f), branch(0, f), arrow(0, f));
 try {
   thrown({}, 1);
@@ -849,12 +842,10 @@ function elsed(a, g, u) {
 function measure(a) {
   return a.length - 2;
 }
-[0, "a", "abc"].forEach(
-  function(a) {
-    console.log(chained(a === 0, measure, 0), folded(a === 0, measure, 0));
-    elsed(a, measure, 0);
-  }
-);
+[0, "a", "abc"].forEach(function (a) {
+  console.log(chained(a === 0, measure, 0), folded(a === 0, measure, 0));
+  elsed(a, measure, 0);
+});
 console.log(chained(true, measure, 0), folded(true, measure, 0));
 elsed("abcd", measure, 0);
 ```

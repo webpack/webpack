@@ -219,36 +219,24 @@ function attempt(fn) {
     log.push(error.message);
   }
 }
-attempt(
-  function() {
-    check(1, 1, 0, 1, 2, 2);
-  }
-);
-attempt(
-  function() {
-    check(1, 0, 0, 1, 2, 2);
-  }
-);
-attempt(
-  function() {
-    typed(1, 0);
-  }
-);
-attempt(
-  function() {
-    typed(undefined, 0);
-  }
-);
-attempt(
-  function() {
-    chained({ x: 1 }, 0);
-  }
-);
-attempt(
-  function() {
-    chained({ x: 1 }, 1);
-  }
-);
+attempt(function () {
+  check(1, 1, 0, 1, 2, 2);
+});
+attempt(function () {
+  check(1, 0, 0, 1, 2, 2);
+});
+attempt(function () {
+  typed(1, 0);
+});
+attempt(function () {
+  typed(undefined, 0);
+});
+attempt(function () {
+  chained({ x: 1 }, 0);
+});
+attempt(function () {
+  chained({ x: 1 }, 1);
+});
 console.log(log.join());
 ```
 

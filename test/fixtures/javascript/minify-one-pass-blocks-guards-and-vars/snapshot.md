@@ -1014,7 +1014,7 @@ function labeledBlockBranch(value) {
 function blockWithCalledFunction(value) {
   if (check(value)) side("a"); else {
     (
-      function() {
+      function () {
         side("called");
       }
     )();
@@ -1132,12 +1132,11 @@ function shortSharedTail(value, other, f) {
   } else f();
   return seen;
 }
-var arrowSequenceEnd =
-  (value, other) => {
-    if (other) value = side("a"); else value = check("b");
-    value = value + "!";
-    return value;
-  };
+var arrowSequenceEnd = (value, other) => {
+  if (other) value = side("a"); else value = check("b");
+  value = value + "!";
+  return value;
+};
 function varAfterLabelBreak(value) {
   label: {
     if (check(value)) break label;
@@ -1177,7 +1176,7 @@ function negatedRegExpCall(text) {
 }
 function negatedCalledFunction(value) {
   if (
-    function() {
+    function () {
       return value;
     }()
   ) return;
@@ -1223,21 +1222,21 @@ log.push(
   shortSharedTail(
     true,
     false,
-    function() {
+    function () {
       side("end");
     }
   ),
   shortSharedTail(
     false,
     false,
-    function() {
+    function () {
       side("end");
     }
   ),
   shortSharedTail(
     false,
     true,
-    function() {
+    function () {
       side("end");
     }
   )

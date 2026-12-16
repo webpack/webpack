@@ -165,17 +165,17 @@ function log(value) {
   return value;
 }
 (
-  function() {
+  function () {
     c = 1 + c;
   }
 )(c += 1);
 console.log(c);
-!function(unused) {
+!function (unused) {
   c++;
 }(log(c), log("extra"));
 console.log(c);
 (
-  function(b, d) {
+  function (b, d) {
     c += d;
     if (c > 10) return;
     c *= 2;
@@ -183,18 +183,18 @@ console.log(c);
 )(log(1), 3, log(2));
 console.log(c);
 (
-  function() {
+  function () {
     console.log(arguments.length);
   }
 )(log(4));
 for (
-  var i = 0; i < 2; function() {
+  var i = 0; i < 2; function () {
     i++;
   }(log(i))
 ) ;
 log("before");
 (
-  function() {
+  function () {
     log("body");
   }
 )((log("first"), log("second")), 1);

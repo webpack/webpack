@@ -350,7 +350,7 @@ function w(b, c) {
   return new G(j);
 }
 function x(b, c) {
-  var j = function() {} + c;
+  var j = function () {} + c;
   return j;
 }
 function y(b, c) {

@@ -60,7 +60,7 @@ Program[0,265] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var log = [];
     function something() {
       log.push("something");

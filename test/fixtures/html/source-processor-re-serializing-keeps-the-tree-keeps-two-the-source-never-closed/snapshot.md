@@ -30,5 +30,5 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,10]:unexpected-start-t
 ## prints {"mode":"beautify"}: code
 
 ```
-<table><b><b><tr><img>
+<table><b><b><tr><img />
 ```

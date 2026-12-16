@@ -144,7 +144,7 @@ function run() {
   note("c");
   if ("x" == "y") note("never");
   if (!0) (
-    function() {
+    function () {
       if (log.length) note("d");
       for (var i = 0; i < 2; i++) note(i);
     }

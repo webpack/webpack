@@ -234,7 +234,7 @@ Program[0,1281] sourceType="module"
 
 ```
 var printTest =
-  function(ret) {
+  function (ret) {
     function ret() {
       console.log("Value after override");
     }
@@ -242,7 +242,7 @@ var printTest =
   }("Value before override");
 printTest();
 console.log(
-  function(a, b) {
+  function (a, b) {
     function a() {
       return b;
     }
@@ -250,7 +250,7 @@ console.log(
   }("x", "y")
 );
 console.log(
-  function(a) {
+  function (a) {
     function a() {
       return 1;
     }
@@ -258,7 +258,7 @@ console.log(
   }("x")
 );
 console.log(
-  function(a) {
+  function (a) {
     function a() {
       return 1;
     }
@@ -266,7 +266,7 @@ console.log(
   }("x")
 );
 console.log(
-  function(a, b = a) {
+  function (a, b = a) {
     function a() {
       return 1;
     }
@@ -274,7 +274,7 @@ console.log(
   }("x")
 );
 console.log(
-  function(a) {
+  function (a) {
     var a;
     function a() {
       return 2;
@@ -286,7 +286,7 @@ console.log(
   }("x")
 );
 console.log(
-  function(a) {
+  function (a) {
     if (a) {
       function a() {
         return 1;
@@ -296,7 +296,7 @@ console.log(
   }("x")
 );
 console.log(
-  function(a, b) {
+  function (a, b) {
     function a() {
       return 1;
     }
@@ -310,7 +310,7 @@ console.log(
   }(0, 0)
 );
 console.log(
-  function(p1, p2, p3, p4, p5, p6, p7, p8, p9) {
+  function (p1, p2, p3, p4, p5, p6, p7, p8, p9) {
     function p9() {
       return p1 + p8;
     }

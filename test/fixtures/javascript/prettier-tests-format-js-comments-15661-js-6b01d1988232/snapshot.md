@@ -116,16 +116,27 @@ Program[0,921] sourceType="module"
 
 ```
 !(x || y || z);
+
 !(cond1 || cond2 || cond3);
+
 !(a && b || c);
+
 !(x || y && z);
+
 !(a || (b || c) || d);
+
 void (p && q || r && s);
+
 void (cond1 || cond2 && cond3 || cond4);
+
 !(cond1 && cond2 || (cond3 || cond4));
+
 !((cond1 || cond2) && (cond3 || cond4) || cond5);
+
 void ((condA || condB) && (condC || condD) || condE);
+
 void ((x || y) && (z || w));
+
 !(a && (b || c));
 ```
 

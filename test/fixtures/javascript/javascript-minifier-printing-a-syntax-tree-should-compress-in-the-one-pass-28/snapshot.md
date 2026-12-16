@@ -65,7 +65,7 @@ function f(e) {
   return o;
 }
 function k() {
-  let o = new X;
+  let o = new X();
   return o();
 }
 ```

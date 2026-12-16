@@ -50,7 +50,7 @@ Program[0,130] sourceType="module"
 
 ```
 result =
-  function() {
+  function () {
     var o = [];
     try {
       throw 1;

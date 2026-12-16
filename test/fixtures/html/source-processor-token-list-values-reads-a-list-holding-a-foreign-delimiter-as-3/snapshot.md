@@ -25,5 +25,5 @@ warning[0,55]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<link rel="preload {{extra}} preload {{extra}}" href=x>
+<link rel="preload {{extra}} preload {{extra}}" href="x" />
 ```

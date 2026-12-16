@@ -230,51 +230,75 @@ longArgNamesWithComments(
   longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong2,
   longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong3
 );
+
 shortArgNames(short, short2, short3);
+
 comments(short, short2, short3);
+
 differentArgTypes(() => true, isTrue ? doSomething() : 12);
+
 moreArgTypes(
   [1, 2, 3],
-  { name: "Hello World", age: 29 },
+  {
+    name: "Hello World",
+    age: 29,
+  },
   doSomething({ name: "Hello World", age: 34 }, oneThing + anotherThing)
 );
+
 evenMoreArgTypes(
   doSomething({ name: "Hello World", age: 34 }, true),
   14,
   1 + 2 - 90 / 80,
   !98 * 60 - 90
 );
+
 foo.apply(null, [1, 2]);
-bar.on(
-  "readable",
-  () => {
-    doStuff();
-  }
-);
-foo(
-  ["A, B"],
-  function doSomething() {
-    return true;
-  }
-);
+
+bar.on("readable", () => {
+  doStuff();
+});
+
+foo(["A, B"], function doSomething() {
+  return true;
+});
+
 doSomething.apply(null, ["Hello world 1", "Hello world 2", "Hello world 3"]);
-doAnotherThing(
-  "node",
-  { solution_type: solution_type, time_frame: time_frame }
+
+doAnotherThing("node", {
+  solution_type: solution_type,
+  time_frame: time_frame,
+});
+
+stuff.doThing(
+  someStuff,
+  -1,
+  {
+    accept: (node) => doSomething(node),
+  }
 );
-stuff.doThing(someStuff, -1, { accept: node => doSomething(node) });
-doThing(someOtherStuff, true, { decline: creditCard => takeMoney(creditCard) });
+
+doThing(
+  someOtherStuff,
+  true,
+  {
+    decline: (creditCard) => takeMoney(creditCard),
+  }
+);
+
 func(
   () => {
     thing();
   },
   { yes: true, no: 5 }
 );
+
 doSomething(
   { tomorrow: maybe, today: never[always] },
   1337,
   { helloWorld: helloWorld, someImportantStuff: someImportantStuff }
 );
+
 function foo(
   one,
   two,

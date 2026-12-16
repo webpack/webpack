@@ -65,7 +65,7 @@ Program[0,164] sourceType="module"
 var seen = [];
 while (
   [
-      void function() {
+      void function () {
         seen.push(1);
       }()
     ] &&
@@ -73,10 +73,10 @@ while (
 ) ;
 for (
   ;{
-      a: void function() {
+      a: void function () {
         seen.push(2);
       }(),
-      b: seen.push(3)
+      b: seen.push(3),
     } &&
     0;
 ) ;

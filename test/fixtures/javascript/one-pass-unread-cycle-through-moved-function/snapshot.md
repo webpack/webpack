@@ -108,33 +108,30 @@ Program[0,476] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(
-  () => {
-    function first() {
-      g(last);
-    }
-    function middle() {
-      first(first);
-    }
-    function last() {
-      middle();
-    }
+f(() => {
+  function first() {
+    g(last);
   }
-);
-var modules =
-  {
-    0() {
-      async function save() {
-        if (valid) await confirm();
-      }
-      async function confirm() {
-        if (ok) await save();
-      }
-      async function unused() {
-        await save();
-      }
+  function middle() {
+    first(first);
+  }
+  function last() {
+    middle();
+  }
+});
+var modules = {
+  0() {
+    async function save() {
+      if (valid) await confirm();
     }
-  };
+    async function confirm() {
+      if (ok) await save();
+    }
+    async function unused() {
+      await save();
+    }
+  },
+};
 function load(id) {
   modules[id]();
 }

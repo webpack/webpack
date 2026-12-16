@@ -25,7 +25,7 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div>  </div>plain  text
+<div>&#32;&#32;</div>plain  text
 ```
 
 ## parses {"options":{"skip":{"text":true}}}: tree

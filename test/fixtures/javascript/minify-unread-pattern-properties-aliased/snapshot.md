@@ -68,7 +68,7 @@ function aliased() {
       configurable: true,
       get() {
         console.log("getter");
-      }
+      },
     }
   );
   const { added } = {};

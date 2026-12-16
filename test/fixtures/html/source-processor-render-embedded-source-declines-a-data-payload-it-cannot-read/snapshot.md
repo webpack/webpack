@@ -30,8 +30,11 @@ warning[0,38]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img src="data:image/png;base64,AAAA"><a href="data:application/json,">b</a><a href="data:application/json,{
-}">c</a>
+<img src="data:image/png;base64,AAAA" /><a href="data:application/json,">b</a><a
+  href="data:application/json,{
+}"
+  >c</a
+>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -52,5 +55,12 @@ warning[0,38]:expected-doctype-but-got-start-tag
 
 ```
 <img src=data:image/png;base64,AAAA><a href=data:application/json,>b</a><a href="data:application/json,{
+}">c</a>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<img src="data:image/png;base64,AAAA"><a href="data:application/json,">b</a><a href="data:application/json,{
 }">c</a>
 ```

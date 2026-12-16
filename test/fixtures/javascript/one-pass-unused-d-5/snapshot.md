@@ -46,13 +46,13 @@ Program[0,141] sourceType="module"
 (() => x)(y, z);
 a();
 (
-  function() {
+  function () {
     return x;
   }
 )(y(), z);
 g()(y);
 (
-  function() {
+  function () {
     g();
   }
 )();

@@ -35,7 +35,7 @@ Program[0,68] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var k = 42;
     (
       class {

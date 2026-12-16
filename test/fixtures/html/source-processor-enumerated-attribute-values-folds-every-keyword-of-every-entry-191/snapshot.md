@@ -24,7 +24,7 @@ warning[0,27]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img decoding="ZzCustomZz">
+<img decoding="ZzCustomZz" />
 ```
 
 ## prints {"mode":"minify"}: code

@@ -119,9 +119,10 @@ Program[0,841] sourceType="module"
 {
   {
     if (
-      !doesImmediatelyReturnFunctionExpression(
-        { node: current, returns: returns }
-      )
+      !doesImmediatelyReturnFunctionExpression({
+        node: current,
+        returns: returns,
+      })
     ) {}
     if (
       !validatePredefinedFormat(config, name, node, originalName, modifiers)
@@ -136,10 +137,11 @@ if (
   ].includes(blockParent.type)
 ) ;
 if (
-  !allowInGenericTypeArguments.map(s => s.replaceAll(" ", "")).includes(
+  !allowInGenericTypeArguments.map((s) => s.replaceAll(" ", "")).includes(
     fullyQualifiedName
   )
 ) {}
+
 if (foo) {} else if (
   !(i === 0 ? validFirstIdentCharRE : validIdentCharRE).test(char)
 ) {}

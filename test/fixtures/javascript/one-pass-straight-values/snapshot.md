@@ -453,11 +453,11 @@ function chained() {
   console.log(a + b, b + c, { b: b }, b.toFixed(1));
 }
 chained();
-!function(a, b) {
+!function (a, b) {
   b++;
   console.log(a - 1, b * 1);
 }(1, 2);
-!function() {
+!function () {
   var a;
   if (a = 2) console.log(a);
 }();
@@ -497,11 +497,9 @@ suffixed();
 function kept(x) {
   var a = 1, b = 1, c = 1, d = 1;
   a++;
-  x(
-    function() {
-      a = 7;
-    }
-  );
+  x(function () {
+    a = 7;
+  });
   for (;x.n--;) b++;
   try {
     c = 5;
@@ -512,14 +510,14 @@ function kept(x) {
 }
 kept(
   Object.assign(
-    function(f) {
+    function (f) {
       f();
     },
     {
       n: 2,
-      f: function() {
+      f: function () {
         throw 0;
-      }
+      },
     }
   )
 );
@@ -534,14 +532,12 @@ function converted(o) {
   console.log(a);
   a *= o;
 }
-converted(
-  {
-    valueOf: function() {
-      console.log("valueOf");
-      return 2;
-    }
-  }
-);
+converted({
+  valueOf: function () {
+    console.log("valueOf");
+    return 2;
+  },
+});
 ```
 
 ## prints {"mode":"minify"}: code

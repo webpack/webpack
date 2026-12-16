@@ -100,7 +100,7 @@ Program[0,573] sourceType="module"
 
 ```
 console.log(
-  function(a) {
+  function (a) {
     return typeof a;
   }()
 );
@@ -110,26 +110,26 @@ console.log(
   }()
 );
 console.log(
-  function(a) {
+  function (a) {
     return typeof -a;
   }()
 );
 console.log(
-  function(a) {
+  function (a) {
     eval("a = 1");
     return typeof a;
   }()
 );
 console.log(
-  function(a) {
+  function (a) {
     arguments[0] = 1;
     return typeof a;
   }()
 );
 console.log(
-  function(x) {
+  function (x) {
     return typeof x;
-  }(function() {})
+  }(function () {})
 );
 ```
 

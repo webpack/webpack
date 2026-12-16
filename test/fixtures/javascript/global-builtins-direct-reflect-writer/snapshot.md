@@ -38,7 +38,7 @@ Program[0,81] sourceType="module"
 Reflect.set(
   Math,
   "abs",
-  function() {
+  function () {
     return 99;
   }
 );

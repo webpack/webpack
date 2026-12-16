@@ -33,7 +33,9 @@ Program[0,37] sourceType="module"
 
 ```
 foo?.bar;
+
 foo?.bar?.baz;
+
 foo.bar?.baz;
 ```
 

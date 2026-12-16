@@ -27,7 +27,7 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[31,41]:unexpected-start
 ## prints {"mode":"beautify"}: code
 
 ```
-<body a=b><template><div></div><div></div></template></body>
+<body a="b"><template><div></div><div></div></template></body>
 ```
 
 ## prints {"mode":"copy"}: code

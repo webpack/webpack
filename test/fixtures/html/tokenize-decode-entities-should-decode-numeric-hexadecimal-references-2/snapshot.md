@@ -23,7 +23,7 @@ warning[0,18]:expected-doctype-but-got-chars
 ## prints {"mode":"beautify"}: code
 
 ```
-ABC
+&#X41;&#X42;&#X43;
 ```
 
 ## prints {"mode":"copy"}: code

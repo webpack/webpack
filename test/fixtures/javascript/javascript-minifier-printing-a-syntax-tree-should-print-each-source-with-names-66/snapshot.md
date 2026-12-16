@@ -99,7 +99,7 @@ Program[0,221] sourceType="module"
 };
 () => a;
 () => {};
-a => {
+(a) => {
   b;
   return a;
 };

@@ -26,9 +26,10 @@ warning[0,9]:cdata-in-html-content warning[23,82]:expected-doctype-but-got-chars
 ## prints {"mode":"beautify"}: code
 
 ```
-<![CDATA[<app-alert>Preserve     all spaces and line breaks.
+<![CDATA[<app-alert>
+  Preserve     all spaces and line breaks.
   {{ untouched }}
-]]&gt;
+</app-alert>]]>
 
 <![CDATA[
 

@@ -45,7 +45,7 @@ Program[0,128] sourceType="module"
 
 ```
 result =
-  function() {
+  function () {
     function k() {
       let e = 1;
       const g = () => e;

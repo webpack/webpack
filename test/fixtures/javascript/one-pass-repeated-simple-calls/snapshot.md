@@ -82,16 +82,12 @@ id(string);
 id(string);
 id("literal");
 id("literal");
-id(
-  function() {
-    return 1;
-  }
-);
-id(
-  function() {
-    return 1;
-  }
-);
+id(function () {
+  return 1;
+});
+id(function () {
+  return 1;
+});
 ```
 
 ## prints {"mode":"minify"}: code

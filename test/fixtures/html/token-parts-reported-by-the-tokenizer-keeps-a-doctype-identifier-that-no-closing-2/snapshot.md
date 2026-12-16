@@ -23,7 +23,7 @@ error[24,24]:eof-in-doctype warning[0,24]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html SYSTEM 's
+<!doctype html SYSTEM 's
 ```
 
 ## prints {"mode":"minify"}: code

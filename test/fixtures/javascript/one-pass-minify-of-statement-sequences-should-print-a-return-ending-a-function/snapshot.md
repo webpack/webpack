@@ -107,18 +107,18 @@ function h() {
   console.log("h");
 }
 function f() {
-  return function() {
+  return function () {
     h();
   }();
 }
 function g() {
-  return function() {
+  return function () {
     h();
     return;
   }();
 }
 function k() {
-  return function() {
+  return function () {
     return 1;
   }();
 }
@@ -126,15 +126,15 @@ function m() {
   return (() => 1)();
 }
 function n() {
-  return async function() {
+  return async function () {
     h();
   }();
 }
 function p() {
-  return function() {
+  return function () {
     h();
     (
-      function() {
+      function () {
         return 2;
       }
     )();

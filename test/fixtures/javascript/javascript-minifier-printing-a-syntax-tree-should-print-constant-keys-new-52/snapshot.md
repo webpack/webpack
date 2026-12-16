@@ -133,7 +133,7 @@ Program[0,318] sourceType="module"
 ```
 export function u(y, r) {
   (
-    function(x) {
+    function (x) {
       if (x) return 3;
       r(x);
     }
@@ -145,19 +145,19 @@ export function u(y, r) {
     }
   )();
   (
-    function(x) {
+    function (x) {
       r(x);
       r(1);
     }
   )(y);
   (
-    function() {
+    function () {
       if ({}.a) return;
       r();
     }
   )();
   (
-    function(x) {
+    function (x) {
       if (x) return;
       r(x, () => x);
     }
@@ -165,7 +165,7 @@ export function u(y, r) {
 }
 export function v(y, r) {
   (
-    function(x) {
+    function (x) {
       if (x = y) return;
       r(x);
     }
@@ -173,7 +173,7 @@ export function v(y, r) {
 }
 export function w(y, r) {
   (
-    function(x) {
+    function (x) {
       if (x) return y = 1;
       r(x);
     }

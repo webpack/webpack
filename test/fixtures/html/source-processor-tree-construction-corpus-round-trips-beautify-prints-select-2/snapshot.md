@@ -40,7 +40,13 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[17,25]:unexpected-select
 ## prints {"mode":"beautify"}: code
 
 ```
-<select><option>A</option></select><option>B<select><option>C</option></select></option><option>D<select><option>E</option></select></option><option>F<select><option>G</option></select></option>
+<select
+  ><option>A</option></select
+><option
+  >B<select><option>C</option></select></option
+><option
+  >D<select><option>E</option></select></option
+><option>F<select><option>G</option></select></option>
 ```
 
 ## prints {"mode":"minify"}: code

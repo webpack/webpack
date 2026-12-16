@@ -26,7 +26,7 @@ warning[0,24]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<a target="_TOP" href=x>l</a>
+<a target="_TOP" href="x">l</a>
 ```
 
 ## prints {"mode":"minify"}: code

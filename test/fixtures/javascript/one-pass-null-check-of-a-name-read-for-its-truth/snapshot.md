@@ -177,7 +177,7 @@ console.log(
   seen,
   values.map(strict),
   values.map(negated),
-  values.map(value => joined(value, 1)),
+  values.map((value) => joined(value, 1)),
   looped({ next: { next: null } })
 );
 ```

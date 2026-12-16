@@ -69,7 +69,7 @@ function f(n) {
     e();
   }
 }
-(d => d[k()])({ a: 1 }) === 1 ? x() : y();
+((d) => d[k()])({ a: 1 }) === 1 ? x() : y();
 ```
 
 ## prints {"mode":"minify"}: code

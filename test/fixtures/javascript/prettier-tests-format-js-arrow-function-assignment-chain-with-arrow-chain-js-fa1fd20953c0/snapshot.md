@@ -105,31 +105,32 @@ Program[0,927] sourceType="module"
 ```
 bifornCringer =
   askTrovenaBeenaDepends =
-    glimseGlyphs =
-      (argumentOne, argumentTwo) => restOfTheArguments12345678 => "baz";
+    glimseGlyphs = (argumentOne, argumentTwo) => (
+      restOfTheArguments12345678
+    ) => "baz";
+
 bifornCringer =
   askTrovenaBeenaDepends =
-    glimseGlyphs =
-      (
-        argumentOne,
-        argumentTwo,
-        argumentThree
-      ) => restOfTheArguments12345678 => "baz";
+    glimseGlyphs = (argumentOne, argumentTwo, argumentThree) => (
+      restOfTheArguments12345678
+    ) => "baz";
+
 bifornCringer =
   askTrovenaBeenaDepends =
     glimseGlyphs = (argumentOne, argumentTwo, argumentThree) => "baz";
+
 const bifornCringer1 =
   askTrovenaBeenaDepends =
-    glimseGlyphs =
-      (argumentOne, argumentTwo) => restOfTheArguments12345678 => "baz";
+    glimseGlyphs = (argumentOne, argumentTwo) => (
+      restOfTheArguments12345678
+    ) => "baz";
+
 const bifornCringer2 =
   askTrovenaBeenaDepends =
-    glimseGlyphs =
-      (
-        argumentOne,
-        argumentTwo,
-        argumentThree
-      ) => restOfTheArguments12345678 => "baz";
+    glimseGlyphs = (argumentOne, argumentTwo, argumentThree) => (
+      restOfTheArguments12345678
+    ) => "baz";
+
 const bifornCringer3 =
   askTrovenaBeenaDepends =
     glimseGlyphs = (argumentOne, argumentTwo, argumentThree) => "baz";

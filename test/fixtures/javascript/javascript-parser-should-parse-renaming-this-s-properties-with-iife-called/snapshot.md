@@ -25,7 +25,7 @@ Program[0,95] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-!function() {
+!function () {
   this.sub;
 }.call(ijk);
 ```

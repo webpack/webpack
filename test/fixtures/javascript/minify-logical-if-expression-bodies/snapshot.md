@@ -143,15 +143,12 @@ function sequence(flag) {
 }
 block(0);
 block(1);
-testOnly(
-  1,
-  {
-    get checked() {
-      log.push("checked");
-      return false;
-    }
-  }
-);
+testOnly(1, {
+  get checked() {
+    log.push("checked");
+    return false;
+  },
+});
 sequence(0);
 sequence(1);
 console.log(log.join());

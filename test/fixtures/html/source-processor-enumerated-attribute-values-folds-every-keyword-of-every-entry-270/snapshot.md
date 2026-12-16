@@ -24,7 +24,7 @@ warning[0,30]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<link crossorigin="ANONYMOUS">
+<link crossorigin="ANONYMOUS" />
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,7 +28,7 @@ warning[0,21]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input tabindex='-0'><input tabindex='-07'><input maxlength='1e3'>
+<input tabindex="-0" /><input tabindex="-07" /><input maxlength="1e3" />
 ```
 
 ## prints {"mode":"minify"}: code

@@ -46,7 +46,7 @@ Program[0,117] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function $(same_name) {
       console.log(same_name);
       a();

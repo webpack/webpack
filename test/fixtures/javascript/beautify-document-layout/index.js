@@ -6,3 +6,6 @@ last line`};
 }
 return draw(firstArgument, secondArgument, thirdArgument);
 }
+export const inlineTemplate = `</script><!---->`;
+export const escapedTemplate = `\é`;
+export const rawTemplate = String.raw`</script>`;

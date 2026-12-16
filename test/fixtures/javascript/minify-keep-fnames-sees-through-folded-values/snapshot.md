@@ -128,14 +128,14 @@ Program[0,499] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let nested = (0, 0, function() {});
-let folded = (0, true ? function() {} : 0);
-let logical = (0, 0 || function() {});
+let nested = (0, 0, function () {});
+let folded = (0, true ? function () {} : 0);
+let logical = (0, 0 || function () {});
 let arrow = (0, 0, 0, () => 1);
 let klass = (0, 0, class {});
-let last = (0, function() {}, 0, function() {});
-const object = { property: (0, 0, function() {}) };
-let direct = (0, function() {});
+let last = (0, function () {}, 0, function () {});
+const object = { property: (0, 0, function () {}) };
+let direct = (0, function () {});
 console.log(
   JSON.stringify(
     [

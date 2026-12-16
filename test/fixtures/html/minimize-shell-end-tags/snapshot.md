@@ -24,7 +24,8 @@ Document[0,137]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><title>shell end tags</title>
+<!doctype html>
+<title>shell end tags</title>
 </head>
 <p>the source spelled no shell start tags, only their end tags</p>
 

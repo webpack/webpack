@@ -36,6 +36,7 @@ class WithoutSemicolon {
   #b;
   c;
 }
+
 class WithSemicolon {
   a;
   #b;

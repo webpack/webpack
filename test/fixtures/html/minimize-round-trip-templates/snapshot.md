@@ -31,7 +31,9 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<template><tr><td>a</td></tr></template><template><style>a { color : red }</style></template>
+<template
+  ><tr><td>a</td></tr></template
+><template><style>a { color : red }</style></template>
 ```
 
 ## prints {"mode":"minify"}: code

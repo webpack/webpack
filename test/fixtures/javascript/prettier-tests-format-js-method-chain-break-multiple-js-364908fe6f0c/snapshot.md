@@ -42,7 +42,9 @@ Program[0,64] sourceType="module"
 
 ```
 object.foo().bar().baz();
+
 foo().bar().baz();
+
 foo().bar.baz();
 ```
 

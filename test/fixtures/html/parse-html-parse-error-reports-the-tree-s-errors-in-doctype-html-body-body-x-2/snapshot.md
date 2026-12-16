@@ -24,7 +24,7 @@ warning[28,29]:unexpected-char-after-body
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><body>x</body>
+<!doctype html><body>x</body>
 ```
 
 ## prints {"mode":"minify"}: code

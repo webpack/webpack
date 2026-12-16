@@ -132,7 +132,7 @@ function c(x) {
 }
 function g(a) {
   (
-    function() {
+    function () {
       if (a) return;
       0, b();
     }
@@ -140,7 +140,7 @@ function g(a) {
 }
 function h(a) {
   (
-    function() {
+    function () {
       if (a) return;
       0, c("(");
     }
@@ -148,7 +148,7 @@ function h(a) {
 }
 function k(a) {
   (
-    function() {
+    function () {
       if (a) return;
       0, log[0] = "k";
     }

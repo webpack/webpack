@@ -48,7 +48,7 @@ export function t() {
     return 2;
   }
   return [
-    new function(x) {
+    new function (x) {
       if (x) return { b: 9 };
     }(1),
     new F(g()),

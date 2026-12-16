@@ -35,7 +35,9 @@ Document[0,286]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><head>
+<!doctype html>
+<html>
+  <head>
     <title>Sample styled page</title>
     <style>a { color: red; }</style>
     <style>
@@ -45,9 +47,9 @@ Document[0,286]
   <body>
     <h1>Sample styled page</h1>
     <p>This page is just a demo.</p>
-  
+  </body>
+</html>
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

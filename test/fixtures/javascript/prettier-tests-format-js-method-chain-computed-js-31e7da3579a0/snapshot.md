@@ -39,7 +39,9 @@ Program[0,131] sourceType="module"
 nock(/test/).matchHeader("Accept", "application/json")[httpMethodNock(method)](
   "/foo"
 )
-  .reply(200, { foo: "bar" });
+  .reply(200, {
+  foo: "bar",
+});
 ```
 
 ## prints {"mode":"minify"}: code

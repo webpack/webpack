@@ -209,39 +209,40 @@ Program[0,701] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const a =
-  {
-    [a?.b]: 1,
-    [a?.b]() {},
-    [a?.b]: function() {},
-    * [a?.b]() {},
-    [a?.b]: function*() {},
-    async [a?.b]() {},
-    [a?.b]: async function() {},
-    async* [a?.b]() {},
-    [a?.b]: async function*() {}
-  };
+const a = {
+  [a?.b]: 1,
+  [a?.b]() {},
+  [a?.b]: function () {},
+  * [a?.b]() {},
+  [a?.b]: function* () {},
+  async [a?.b]() {},
+  [a?.b]: async function () {},
+  async* [a?.b]() {},
+  [a?.b]: async function* () {},
+};
+
 class A {
   [a?.b]=1;
   [a?.b]() {}
-  [a?.b]=function() {};
+  [a?.b]=function () {};
   * [a?.b]() {}
-  [a?.b]=function*() {};
+  [a?.b]=function* () {};
   async [a?.b]() {}
-  [a?.b]=async function() {};
+  [a?.b]=async function () {};
   async* [a?.b]() {}
-  [a?.b]=async function*() {};
+  [a?.b]=async function* () {};
 }
+
 class B {
   static [a?.b]=1;
   static [a?.b]() {}
-  static [a?.b]=function() {};
+  static [a?.b]=function () {};
   static * [a?.b]() {}
-  static [a?.b]=function*() {};
+  static [a?.b]=function* () {};
   static async [a?.b]() {}
-  static [a?.b]=async function() {};
+  static [a?.b]=async function () {};
   static async* [a?.b]() {}
-  static [a?.b]=async function*() {};
+  static [a?.b]=async function* () {};
 }
 ```
 

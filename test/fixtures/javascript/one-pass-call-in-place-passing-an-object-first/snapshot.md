@@ -44,10 +44,10 @@ Program[0,151] sourceType="module"
 ```
 var log = console.log;
 var outer =
-  function(unused) {
+  function (unused) {
     {
       var inner =
-        function() {
+        function () {
           log("first");
           return log("second");
         }({});

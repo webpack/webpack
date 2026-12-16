@@ -101,23 +101,22 @@ function show(value) {
 }
 function assigned() {
   var made;
-  made = function() {};
+  made = function () {};
   return show(made);
 }
 function inPlace(made) {
-  return (made = function() {}).name;
+  return (made = function () {}).name;
 }
 function chained() {
   var inner;
-  outer = inner = function() {};
+  outer = inner = function () {};
   return outer.name;
 }
 function calledAssigned() {
   var made;
-  made =
-    function() {
-      return "called";
-    };
+  made = function () {
+    return "called";
+  };
   return made();
 }
 var outer;

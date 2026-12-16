@@ -61,11 +61,11 @@ Program[0,124] sourceType="module"
 ```
 let x = `a${b}c${`d${e}`}`;
 tag`x\u{41}${y}\n`;
-new (a.b().c);
-new (a().b);
-(function() {})();
+new (a.b().c)();
+new (a().b)();
+(function () {})();
 (() => {})();
-!function() {}();
+!function () {}();
 ```
 
 ## prints {"mode":"minify"}: code

@@ -28,5 +28,5 @@ warning[0,14]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<base href=/a><p>x</p><i>y</i>
+<base href="/a" /><p>x</p><i>y</i>
 ```

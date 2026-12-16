@@ -17,7 +17,7 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import(`./aAB\n`);
+import(`./a\x41\u{42}\n`);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -26,7 +26,9 @@ Document[0,259]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html><head>
+<!doctype html>
+<html>
+  <head>
     <style>
       .x::before {
         content: "<\/style> stays text";
@@ -38,9 +40,9 @@ Document[0,259]
       const s = "<\/script> stays text";
       console.log(s.length);
     </script>
-  
+  </body>
+</html>
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

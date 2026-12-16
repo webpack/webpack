@@ -27,7 +27,7 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,28]:unexpected-hidden-
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type="text"><table><input type="hidden"></table>
+<input type="text" /><table><input type="hidden" /></table>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,10 +22,28 @@ ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba&ba
 ## prints {"mode":"beautify"}: code
 
 ```
-length 334058, sha256 62d46a1de448e5b8
-<!DOCTYPE html><html><body><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x<
+length 534082, sha256 b2e61b611acdd81c
+<!doctype html><html
+  ><body
+    ><p>x</p
+    ><p>x</p
+    ><p>x</p
+    ><p>x</p
+    ><p>x</p
+    ><p>x</p
+    ><p>x</p
+    ><p>x</p
+    ><p>x</p
+    ><p>x</p
+    ><p>x</p
+    ><p>x</p
+    ><p>x</p
+ 
 …
-a&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;b</p></body></html>
+amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;ba&amp;b</p
+    ></body
+  ></html
+>
 ```
 
 ## prints {"mode":"minify"}: code

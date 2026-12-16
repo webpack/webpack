@@ -209,61 +209,61 @@ Program[0,836] sourceType="module"
 
 ```
 console.log(
-  function() {
+  function () {
     return "PASS";
   }.call()
 );
 console.log(
-  function(a, b) {
+  function (a, b) {
     return a + b + arguments.length;
   }.call(0, 1, 2)
 );
 console.log(
-  function() {
+  function () {
     return typeof this;
   }.call(1)
 );
 console.log(
-  function() {
+  function () {
     return eval("typeof this");
   }.call(1)
 );
 console.log(
-  function() {
+  function () {
     return (() => typeof this)();
   }.call(1)
 );
 console.log(
-  function(x = typeof this) {
+  function (x = typeof this) {
     return x;
   }.call(1)
 );
 console.log(
-  function() {
-    return function() {
+  function () {
+    return function () {
       return typeof this;
     }();
   }.call(1)
 );
 var n = 0;
 console.log(
-  function() {
+  function () {
     return n++;
   }.call(null),
   n
 );
 console.log(
-  function() {
+  function () {
     return arguments.length;
   }.call(console, 1)
 );
 console.log(
-  function() {
+  function () {
     return arguments.length;
   }.call(...[1, 2])
 );
 (
-  function(a, b) {
+  function (a, b) {
     for (var key in { a: 1 }) console.log(key, a, b);
   }
 ).call(0, 1, 2);

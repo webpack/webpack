@@ -44,7 +44,7 @@ Program[0,67] sourceType="module"
 function f(r) {
   {
     using a =
-      function(o) {
+      function (o) {
         return o.x + o.y;
       }(r(1));
     use(a, a);

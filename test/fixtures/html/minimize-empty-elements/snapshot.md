@@ -89,10 +89,12 @@ Document[0,682]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><head>
+<!doctype html>
+<html>
+<head>
 <title>Empty elements</title>
-<meta><link><base>
-<meta charset="utf-8"><link rel="preload" href="x.css">
+<meta /><link /><base />
+<meta charset="utf-8" /><link rel="preload" href="x.css" />
 </head>
 <body>
 <div></div><p>kept: has text</p>
@@ -101,7 +103,7 @@ Document[0,682]
 <canvas></canvas><slot></slot><template></template><textarea></textarea>
 <progress></progress><meter></meter><output></output><dialog></dialog>
 <table><tr><td></td><td>a</td></tr></table>
-<br><img src="x.png"><input>
+<br /><img src="x.png" /><input />
 <svg></svg>
 <div><span></span></div>
 <div> </div>
@@ -109,9 +111,9 @@ Document[0,682]
 <div style="color:"></div>
 <span id="k" style="color:"></span>
 <iframe srcdoc="<style>.nested{}</style>"></iframe>
+</body>
+</html>
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

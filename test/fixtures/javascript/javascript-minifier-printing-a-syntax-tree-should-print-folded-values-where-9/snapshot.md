@@ -20,7 +20,7 @@ Program[0,23] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f((new Error).stack);
+f((new Error()).stack);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code

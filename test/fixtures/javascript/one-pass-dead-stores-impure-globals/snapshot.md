@@ -80,7 +80,7 @@ Object.defineProperty(
     set() {
       hits++;
     },
-    configurable: true
+    configurable: true,
   }
 );
 function store() {

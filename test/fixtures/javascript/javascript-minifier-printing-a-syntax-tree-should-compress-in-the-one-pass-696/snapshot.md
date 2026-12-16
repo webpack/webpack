@@ -76,14 +76,14 @@ Program[0,171] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new Set;
+new Set();
 new Map([[1, 2]]);
 new Map([1]);
 new Map(a);
 new WeakSet([1]);
 new WeakMap([[1, 1]]);
 Symbol();
-new Symbol;
+new Symbol();
 BigInt(1);
 Object.isFrozen(1);
 Object.keys(42);

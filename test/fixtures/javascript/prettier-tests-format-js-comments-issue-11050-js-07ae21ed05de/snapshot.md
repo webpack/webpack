@@ -67,26 +67,26 @@ Program[0,487] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-test =
-  (arg1, arg2, arg3, arg4, arg5) => (
-    arg6,
-    art7,
-    arg8,
-    arg9,
-    arg10,
-    arg11,
-    arg12
-  ) => "blah";
-test =
-  (arg1, arg2, arg3, arg4, arg5) => (
-    arg6,
-    art7,
-    arg8,
-    arg9,
-    arg10,
-    arg11,
-    arg12
-  ) => "blah";
+test = (arg1, arg2, arg3, arg4, arg5) => (
+  arg6,
+  art7,
+  arg8,
+  arg9,
+  arg10,
+  arg11,
+  arg12
+) => "blah";
+
+test = (arg1, arg2, arg3, arg4, arg5) => (
+  arg6,
+  art7,
+  arg8,
+  arg9,
+  arg10,
+  arg11,
+  arg12
+) => "blah";
+
 testFunction = ({ foo1 }, { foo2 }) => (foo3, foo4) => null;
 ```
 

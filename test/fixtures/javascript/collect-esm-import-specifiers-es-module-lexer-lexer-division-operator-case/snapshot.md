@@ -93,7 +93,8 @@ function log(r) {
   }
   /^(DBG|TICK): /.test(r) || t.Ticker.tick(454, o.slice(0, 200));
 }
-(function(n) {})();
+
+(function (n) {})();
 ```
 
 ## prints {"mode":"minify"}: code

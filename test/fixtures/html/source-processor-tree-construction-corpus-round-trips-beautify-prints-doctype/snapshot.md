@@ -24,7 +24,7 @@ warning[0,14]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE ...>Hello
+<!doctype ...>Hello
 ```
 
 ## prints {"mode":"minify"}: code

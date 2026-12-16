@@ -233,9 +233,9 @@ Program[0,1101] sourceType="module"
 ```
 let tests = 0;
 function choose(test) {
-  return test() ? function() {
+  return test() ? function () {
     return 1;
-  } : function() {
+  } : function () {
     return 1;
   };
 }
@@ -243,11 +243,11 @@ function chooseArrow(test) {
   return test() ? () => 2 : () => 2;
 }
 function named(condition) {
-  const chosen = condition ? function() {} : function() {};
+  const chosen = condition ? function () {} : function () {};
   return chosen.name;
 }
 function keyed(key) {
-  return key === "delete" ? function() {
+  return key === "delete" ? function () {
     return 7;
   } : key === "has" ? function has() {
     return 7;
@@ -272,9 +272,9 @@ function tag(strings) {
   return index;
 }
 function template(condition) {
-  return condition ? function() {
+  return condition ? function () {
     return tag`x`;
-  } : function() {
+  } : function () {
     return tag`x`;
   };
 }

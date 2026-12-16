@@ -25,6 +25,6 @@ Document[0,111]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><body><title>X</title><meta name=z><link rel=foo><style>
+<!doctype html><body><title>X</title><meta name="z" /><link rel="foo" /><style>
 x { content:"</style" } </style></body>
 ```

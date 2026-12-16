@@ -29,7 +29,7 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[8,12]:unexpected-end-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p>a</p><hr><p></p> <div>x</div>
+<p>a</p><hr /><p></p> <div>x</div>
 ```
 
 ## prints {"mode":"minify"}: code

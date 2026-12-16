@@ -37,9 +37,14 @@ Document[0,303]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><title>Order</title>
+<!doctype html>
+<title>Order</title>
 <script>window.order = ["page"];</script>
-<svg><script><!-- a note -->window.order.push("comment");</script><script>window.order.push("element");<g id="kept"></g></script><script>window.order.push("plain");</script></svg>
+<svg
+  ><script><!-- a note -->window.order.push("comment");</script
+  ><script>window.order.push("element");<g id="kept"></g></script
+  ><script>window.order.push("plain");</script></svg
+>
 <script>window.order.push("last");</script>
 
 ```

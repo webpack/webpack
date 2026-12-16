@@ -62,13 +62,12 @@ function g() {
   ;;"y";
   "z";
 }
-x =
-  {
-    m() {
-      "use strict";
-      ;;"a";
-    }
-  };
+x = {
+  m() {
+    "use strict";
+    ;;"a";
+  },
+};
 class K {
   m() {
     ;"b";

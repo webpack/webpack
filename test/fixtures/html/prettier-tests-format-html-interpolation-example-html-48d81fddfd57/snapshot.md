@@ -26,7 +26,8 @@ warning[62,67]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<!--interpolations in html should be treated as normal text--><div>Fuga magnam facilis. Voluptatem quaerat porro.{{
+<!--interpolations in html should be treated as normal text--><div
+  >Fuga magnam facilis. Voluptatem quaerat porro.{{
 
 
 x => {
@@ -51,7 +52,8 @@ x => {
                     
                     interpolation
 
-}} reprehenderit voluptates minus {{console.log(  short_interpolation )}} nemo.</div>
+}} reprehenderit voluptates minus {{console.log(  short_interpolation )}} nemo.</div
+>
 
 ```
 

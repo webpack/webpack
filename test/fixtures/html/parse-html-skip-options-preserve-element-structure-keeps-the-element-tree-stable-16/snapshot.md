@@ -25,7 +25,7 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg>cdata text<rect/></svg>
+<svg>cdata text<rect /></svg>
 ```
 
 ## parses {"options":{"skip":{"text":true}}}: tree

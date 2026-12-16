@@ -16,7 +16,7 @@ Program[0,12] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new Button;
+new Button();
 ```
 
 ## prints {"mode":"copy"}: code

@@ -63,11 +63,17 @@ Program[0,571] sourceType="module"
 
 ```
 import { a as b } from "";
+
 import { a as b1 } from "";
+
 import { a as b2 } from "";
+
 import { a as b3 } from "";
+
 import { FN1, FN2, FN4 } from "./module";
+
 import { ExecutionResult, DocumentNode, SelectionSetNode } from "graphql";
+
 import x, { y } from "z";
 ```
 

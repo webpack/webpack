@@ -82,7 +82,7 @@ function c() {
 }
 function g(a) {
   (
-    function() {
+    function () {
       if (a) return;
       b();
       c();

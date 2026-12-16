@@ -241,6 +241,7 @@ function foldedNull() {
   console.log("null");
 }
 foldedNull();
+
 const steps = [];
 try {
   class UndefinedRetained extends(void 0 && missing()){}
@@ -257,12 +258,13 @@ try {
 } catch (error) {
   steps.push("zero:" + error.name);
 }
+
 function key(label, name) {
   return {
     [Symbol.toPrimitive]() {
       steps.push(label);
       return name;
-    }
+    },
   };
 }
 try {
@@ -276,6 +278,7 @@ class InstanceRetained extends(null && missing()){
   [key("instance", "method")]() {}
 }
 console.log(steps.join(","));
+
 const mixed = [];
 false && missing() || mixed.push("or");
 (true || missing()) && mixed.push("and");

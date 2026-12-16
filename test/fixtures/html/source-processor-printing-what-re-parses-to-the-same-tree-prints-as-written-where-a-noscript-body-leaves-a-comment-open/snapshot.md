@@ -24,5 +24,5 @@ warning[0,6]:expected-doctype-but-got-start-tag error[60,60]:eof-in-comment warn
 ## prints {"mode":"beautify"}: code
 
 ```
-<body><noscript><!--</noscript><img alt="--&gt;<b title=x>">
+<body><noscript><!--</noscript><img alt="--&gt;<b title=x>" />
 ```

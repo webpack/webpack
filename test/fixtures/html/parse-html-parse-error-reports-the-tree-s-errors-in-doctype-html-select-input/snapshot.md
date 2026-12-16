@@ -25,7 +25,7 @@ warning[23,30]:unexpected-input-in-select
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><select></select><input>
+<!doctype html><select></select><input />
 ```
 
 ## prints {"mode":"minify"}: code

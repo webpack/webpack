@@ -30,7 +30,12 @@ Program[0,71] sourceType="module"
 
 ```
 foo = foo || [a];
-foo = foo || { a: a };
+
+foo =
+  foo ||
+  {
+    a: a,
+  };
 ```
 
 ## prints {"mode":"minify"}: code

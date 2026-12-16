@@ -28,7 +28,9 @@ warning[0,37]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p title='data:application/json,{ }'>a</p><div href='data:application/json,{ }'>b</div>
+<p title="data:application/json,{ }">a</p><div href="data:application/json,{ }"
+  >b</div
+>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -47,4 +49,10 @@ warning[0,37]:expected-doctype-but-got-start-tag
 
 ```
 <p title='data:application/json,{ }'>a<div href='data:application/json,{ }'>b</div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p title='data:application/json,{ }'>a</p><div href='data:application/json,{ }'>b</div>
 ```

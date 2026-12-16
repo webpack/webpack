@@ -111,7 +111,7 @@ Program[0,463] sourceType="module"
 ```
 var out = {};
 (
-  function(exports) {
+  function (exports) {
     function settle(value, unused) {
       var copy = value.slice();
       try {
@@ -125,14 +125,12 @@ var out = {};
       } catch (error) {}
       return value;
     }
-    exports.settle =
-      function(value) {
-        return settle(value);
-      };
-    exports.counts =
-      function(value) {
-        return counts(value);
-      };
+    exports.settle = function (value) {
+      return settle(value);
+    };
+    exports.counts = function (value) {
+      return counts(value);
+    };
   }
 )(out);
 console.log(out.settle([0]), out.counts([0]));

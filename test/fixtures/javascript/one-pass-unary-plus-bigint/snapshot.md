@@ -98,15 +98,12 @@ function product(a, b) {
 }
 if (typeof BigInt === "function") {
   try {
-    product(
-      BigInt(2),
-      {
-        valueOf() {
-          console.log("coerce");
-          return BigInt(3);
-        }
-      }
-    );
+    product(BigInt(2), {
+      valueOf() {
+        console.log("coerce");
+        return BigInt(3);
+      },
+    });
   } catch (e) {
     console.log(e.name);
   }

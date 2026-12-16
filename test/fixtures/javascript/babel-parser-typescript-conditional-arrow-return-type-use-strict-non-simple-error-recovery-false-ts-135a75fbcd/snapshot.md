@@ -27,7 +27,7 @@ Program[0,46] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a ? b ? x = 1 : c => {
+a ? b ? x = 1 : (c) => {
   "use strict";
 } : e;
 ```

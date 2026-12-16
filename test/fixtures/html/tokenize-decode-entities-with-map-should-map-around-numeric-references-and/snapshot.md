@@ -23,7 +23,7 @@ warning[0,8]:expected-doctype-but-got-chars
 ## prints {"mode":"beautify"}: code
 
 ```
-x yz
+x&#32;yz
 ```
 
 ## prints {"mode":"copy"}: code

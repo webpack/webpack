@@ -43,7 +43,7 @@ Program[0,78] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     h();
     var A = 4;
     function h() {

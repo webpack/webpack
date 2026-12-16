@@ -66,13 +66,14 @@ Program[0,252] sourceType="module"
 
 ```
 call(
-  function() {
+  function () {
     return 1;
   },
   $var ?? $var ?? $var ?? $var ?? $var ?? $var ?? $var ?? $var ?? $var ?? "test"
 );
+
 call(
-  function() {
+  function () {
     return 1;
   },
   $var ||

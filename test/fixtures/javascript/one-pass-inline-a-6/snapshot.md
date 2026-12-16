@@ -28,7 +28,7 @@ Program[0,50] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var a = function() {};
+var a = function () {};
 a.b;
 console.log("done");
 ```

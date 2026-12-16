@@ -192,7 +192,7 @@ visit(
       get name() {
         console.log("read");
         return "xyz";
-      }
+      },
     }
   ]
 );

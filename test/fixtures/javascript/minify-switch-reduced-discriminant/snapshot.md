@@ -456,6 +456,7 @@ function conditional(count) {
   }
   return "skipped";
 }
+
 function logical(count) {
   function value() {
     return count > 0 || true;
@@ -466,6 +467,7 @@ function logical(count) {
   }
   return "skipped";
 }
+
 function assigned() {
   var result;
   function value() {
@@ -477,6 +479,7 @@ function assigned() {
   }
   return "skipped";
 }
+
 function onRight(count) {
   function value() {
     return count-- > 0 ? 10 : -0;
@@ -487,6 +490,7 @@ function onRight(count) {
   }
   return "skipped";
 }
+
 function withDefault(count) {
   function value() {
     return count-- > 0 ? 10 : -0;
@@ -498,6 +502,7 @@ function withDefault(count) {
     return "skipped";
   }
 }
+
 function updated(count) {
   function value() {
     return count--;
@@ -508,6 +513,7 @@ function updated(count) {
   }
   return "skipped";
 }
+
 function sequenced(count) {
   function value() {
     return count--, 1;
@@ -518,6 +524,7 @@ function sequenced(count) {
   }
   return "skipped";
 }
+
 function withPrefix(count) {
   function value() {
     count--;
@@ -529,6 +536,7 @@ function withPrefix(count) {
   }
   return "skipped";
 }
+
 console.log(conditional(60));
 console.log(logical(60));
 console.log(assigned());
@@ -536,8 +544,9 @@ console.log(onRight(60));
 console.log(withDefault(60));
 console.log(updated(2), sequenced(2));
 console.log(withPrefix(2), withPrefix(1));
+
 (
-  function() {
+  function () {
     function matchBits(n) {
       function value() {
         return n & 10;
@@ -548,11 +557,13 @@ console.log(withPrefix(2), withPrefix(1));
       }
       return "miss";
     }
+
     console.log(matchBits(2), matchBits(4));
   }
 )();
+
 (
-  function() {
+  function () {
     function matchBoolean(n) {
       function value() {
         return n === 10;
@@ -564,15 +575,17 @@ console.log(withPrefix(2), withPrefix(1));
         return "miss";
       }
     }
+
     console.log(matchBoolean(1), matchBoolean(10));
   }
 )();
+
 (
-  function() {
+  function () {
     function nestedBits(n) {
       switch (
-        function() {
-          return function() {
+        function () {
+          return function () {
             return n & 10;
           }();
         }()
@@ -582,15 +595,17 @@ console.log(withPrefix(2), withPrefix(1));
       }
       return "miss";
     }
+
     console.log(nestedBits(2), nestedBits(4));
   }
 )();
+
 (
-  function() {
+  function () {
     function nestedCase(n) {
       switch (false) {
-        case function() {
-          return function() {
+        case function () {
+          return function () {
             return n === 10;
           }();
         }():
@@ -599,14 +614,16 @@ console.log(withPrefix(2), withPrefix(1));
         return "miss";
       }
     }
+
     console.log(nestedCase(1), nestedCase(10));
   }
 )();
+
 (
-  function() {
+  function () {
     function commaCase(n) {
       switch (2) {
-        case function() {
+        case function () {
           return console.log("evaluated"), n & 10;
         }():
         return "match";
@@ -614,6 +631,7 @@ console.log(withPrefix(2), withPrefix(1));
         return "miss";
       }
     }
+
     console.log(commaCase(2), commaCase(4));
   }
 )();

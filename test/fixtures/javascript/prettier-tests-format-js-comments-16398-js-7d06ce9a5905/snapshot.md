@@ -34,6 +34,7 @@ Program[0,85] sourceType="module"
 
 ```
 if (foo) a = b; else foo.split;
+
 if (foo) a = b; else foo.split;
 ```
 

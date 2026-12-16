@@ -52,11 +52,11 @@ Program[0,118] sourceType="module"
 
 ```
 function f() {
-  var m = function() {};
+  var m = function () {};
   h({ k: m });
-  var n = function() {};
+  var n = function () {};
   h(n + 1);
-  var p = function() {};
+  var p = function () {};
   h({ [p]: 1 });
 }
 ```

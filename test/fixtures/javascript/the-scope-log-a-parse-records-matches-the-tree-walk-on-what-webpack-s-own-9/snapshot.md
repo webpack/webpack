@@ -38,12 +38,9 @@ Program[0,79] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(
-  async x => x,
-  async y => {
-    await y;
-  }
-);
+f(async (x) => x, async (y) => {
+  await y;
+});
 (class {});
 (
   class K {

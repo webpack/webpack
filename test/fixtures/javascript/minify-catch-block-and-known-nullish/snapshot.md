@@ -86,11 +86,9 @@ export function guarded(run) {
   }
 }
 console.log(read(() => 1));
-guarded(
-  () => {
-    throw 1;
-  }
-);
+guarded(() => {
+  throw 1;
+});
 ```
 
 ## prints {"mode":"minify"}: code

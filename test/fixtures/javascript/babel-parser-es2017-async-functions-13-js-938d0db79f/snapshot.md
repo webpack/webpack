@@ -24,7 +24,7 @@ Program[0,52] sourceType="module"
 
 ```
 (
-  function(x) {
+  function (x) {
     async function inner() {
       await x;
     }

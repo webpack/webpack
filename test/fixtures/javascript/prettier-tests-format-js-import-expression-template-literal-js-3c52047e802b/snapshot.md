@@ -31,7 +31,10 @@ Program[0,165] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-module = await import(`data:text/javascript,\n    console.log("RUN");\n`);
+module = await import(`data:text/javascript,
+    console.log("RUN");
+`);
+
 module = await import(String.raw`data:text/javascript,
     console.log("RUN");
 `);

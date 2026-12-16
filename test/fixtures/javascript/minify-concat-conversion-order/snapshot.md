@@ -117,14 +117,13 @@ Program[0,514] sourceType="module"
 
 ```
 var shared = "before";
-var loud =
-  {
-    toString() {
-      console.log("converted");
-      shared = "after";
-      return "[loud]";
-    }
-  };
+var loud = {
+  toString() {
+    console.log("converted");
+    shared = "after";
+    return "[loud]";
+  },
+};
 function local(value, other) {
   return "a".concat(value, other);
 }
@@ -133,13 +132,12 @@ function global(value) {
 }
 function closure(value) {
   var captured = "before";
-  var object =
-    {
-      toString() {
-        captured = "after";
-        return String(value);
-      }
-    };
+  var object = {
+    toString() {
+      captured = "after";
+      return String(value);
+    },
+  };
   return "c".concat(object, captured);
 }
 console.log(local(loud, "x"));

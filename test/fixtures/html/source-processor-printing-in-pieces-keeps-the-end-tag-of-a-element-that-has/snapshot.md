@@ -24,7 +24,7 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[0,6]:non-void-html-eleme
 ## prints {"mode":"beautify"}: code
 
 ```
-<div/>x</div>
+<div />x</div>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -134,18 +134,16 @@ function pick(anything) {
   console.log(anything + "0" ? "Yes" : "No");
   if (value("x") + "!") log.push("then"); else log.push("else");
 }
-pick(
-  {
-    toString: function() {
-      log.push("toString");
-      return "";
-    }
-  }
-);
+pick({
+  toString: function () {
+    log.push("toString");
+    return "";
+  },
+});
 try {
   console.log(
     "0" +
-      function() {
+      function () {
         throw "nope";
       }() ? "yes" : "no"
   );

@@ -35,9 +35,9 @@ Program[0,59] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {})(a(), b());
+(function () {})(a(), b());
 (() => {})(c());
-x = function() {}(a());
+x = function () {}(a());
 ```
 
 ## prints {"mode":"minify"}: code

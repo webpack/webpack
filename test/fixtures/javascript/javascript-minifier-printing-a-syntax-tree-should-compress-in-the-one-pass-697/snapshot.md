@@ -153,7 +153,7 @@ Program[0,484] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new WeakMap;
+new WeakMap();
 new WeakSet(null);
 new WeakSet("");
 new WeakSet("a");

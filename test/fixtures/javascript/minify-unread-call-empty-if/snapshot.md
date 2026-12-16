@@ -131,7 +131,7 @@ Program[0,602] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var log = [];
     function warnOnly(type, props) {
       if (props.suppress !== true) ;

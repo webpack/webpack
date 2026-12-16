@@ -24,7 +24,7 @@ warning[0,25]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img fetchpriority="LOW">
+<img fetchpriority="LOW" />
 ```
 
 ## prints {"mode":"minify"}: code

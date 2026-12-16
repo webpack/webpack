@@ -28,7 +28,7 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[23,29]:non-void-html-ele
 
 ```
 <foo>
-                 <bar/>
+                 <bar />
 </bar></foo>
 
 ```

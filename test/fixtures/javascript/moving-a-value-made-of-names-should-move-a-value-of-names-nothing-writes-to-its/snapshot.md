@@ -46,7 +46,7 @@ function h() {
   var n = [r], r = 4;
   return [
     n,
-    function() {
+    function () {
       return r;
     }
   ];

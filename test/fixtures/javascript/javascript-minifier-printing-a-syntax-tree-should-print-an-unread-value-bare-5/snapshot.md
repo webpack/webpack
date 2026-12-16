@@ -84,37 +84,37 @@ Program[0,203] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var x = 1;
     return x;
   }
 )();
 (
-  function() {
+  function () {
     let a = 1, b = 2;
     return a + b;
   }
 )();
 (
-  function() {
+  function () {
     var p = 1;
     const v = { p: p };
     return v;
   }
 )();
 (
-  function(a) {
+  function (a) {
     return a;
   }
 )(f());
 g();
 (
-  function(a) {
+  function (a) {
     return a;
   }
 )(1);
 x =
-  function() {
+  function () {
     return 1;
   }();
 ```

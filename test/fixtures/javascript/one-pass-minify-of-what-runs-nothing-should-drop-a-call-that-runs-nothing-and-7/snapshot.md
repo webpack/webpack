@@ -29,7 +29,7 @@ Program[0,52] sourceType="module"
 
 ```
 function f() {
-  return function(x) {
+  return function (x) {
     return 1;
   }(g()) ? c : d;
 }

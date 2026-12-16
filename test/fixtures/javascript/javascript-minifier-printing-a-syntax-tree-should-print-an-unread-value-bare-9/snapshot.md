@@ -64,7 +64,7 @@ Program[0,86] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-0 || function() {}.i();
+0 || function () {}.i();
 x = ([] ? 1 : 0) || 2;
 y = (a ? 1 : 1) || 2;
 z = b - (0 ? c : 1);

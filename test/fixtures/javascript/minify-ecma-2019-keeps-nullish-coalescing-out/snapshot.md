@@ -71,11 +71,9 @@ function assign(value, otherwise) {
   if (value == null) value = otherwise;
   return value;
 }
-[null, 0, ""].forEach(
-  function(value) {
-    console.log(fallback(value, 1), assign(value, 2));
-  }
-);
+[null, 0, ""].forEach(function (value) {
+  console.log(fallback(value, 1), assign(value, 2));
+});
 ```
 
 ## prints {"mode":"minify"}: code

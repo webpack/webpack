@@ -27,7 +27,9 @@ Document[0,99]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><head><noscript><link rel=a href=b><!-- c --></noscript> <title>t</title></head><p>x</p>
+<!doctype html><head
+  ><noscript><link rel=a href=b><!-- c --></noscript> <title>t</title></head
+><p>x</p>
 ```
 
 ## prints {"mode":"minify"}: code
