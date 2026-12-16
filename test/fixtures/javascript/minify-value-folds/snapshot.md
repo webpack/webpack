@@ -707,7 +707,7 @@ function shadowed(Infinity) {
   return [1 / 0, -1 / 0, { [1 / 0]: 1 }[Infinity], Infinity];
 }
 function nonFinite(a) {
-  return [0x75bcd15 / 0, -1e300 * 1e10, 1 * "a", a / (3 / 0 * 2), 2 ** 2e3];
+  return [123456789 / 0, -1e300 * 1e10, 1 * "a", a / (3 / 0 * 2), 2 ** 2e3];
 }
 function pastEnd() {
   return [[10, 20][2], [1, 2][-1]];

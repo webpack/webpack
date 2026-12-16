@@ -46,9 +46,9 @@ Program[0,176] sourceType="module"
 
 ```
 function read() {
-  arguments[0xffffffff] = "large";
+  arguments[4294967295] = "large";
   arguments["01"] = "leading zero";
-  console.log(arguments[0xffffffff], arguments["4294967295"], arguments["01"]);
+  console.log(arguments[4294967295], arguments["4294967295"], arguments["01"]);
 }
 read();
 ```

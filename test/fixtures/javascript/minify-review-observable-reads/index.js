@@ -31,3 +31,18 @@ globalThis.checkName();
 console.log((function () {
 	return "value7" === typeof "value7" && "value7";
 })());
+
+globalThis.change = function () {
+	globalThis.Build = function () {
+		console.log("replacement");
+	};
+	return 1;
+};
+globalThis.Build = function () {
+	console.log("original");
+};
+globalThis.construct = function () {
+	var value = change();
+	new Build({ callback: function () {}, value: value });
+};
+globalThis.construct();

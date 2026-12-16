@@ -254,7 +254,7 @@ async function f() {
   const longlonglonglonglonglonglong2 =
     await {
       then(onFulfilled, onRejected) {
-        onFulfilled(0x499602d2);
+        onFulfilled(1234567890);
       }
     };
 }
@@ -276,7 +276,7 @@ function* g() {
   const longlonglonglonglonglonglong1 =
     yield qwertyuiop(asdfghjkl, zxcvbnm, qwertyuiop, asdfghjkl);
   const longlonglonglonglonglonglong2 =
-    yield { qwertyuiop: 0x499602d2, asdfghjkl: 0x499602d2, zxcvbnm: 0x75bcd15 };
+    yield { qwertyuiop: 1234567890, asdfghjkl: 1234567890, zxcvbnm: 123456789 };
   const x = yield;
 }
 ```

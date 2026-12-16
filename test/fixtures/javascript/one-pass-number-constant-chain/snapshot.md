@@ -146,8 +146,8 @@ Program[0,565] sourceType="module"
 
 ```
 function chain() {
-  const a = 0x7da6e81;
-  const b = 0xcb4f263 + a;
+  const a = 131755649;
+  const b = 213185123 + a;
   const c = 7 + b + a;
   const d = 6 + c + b;
   return d + c;
@@ -157,7 +157,7 @@ function shortChain() {
   return c * c;
 }
 function readOutside() {
-  const a = 0x75bcd15;
+  const a = 123456789;
   const b = a + 1;
   return [b, a, a, a];
 }
@@ -168,7 +168,7 @@ function strings() {
   return c + b;
 }
 function written() {
-  let a = 0x75bcd15;
+  let a = 123456789;
   const b = a + 1;
   a++;
   return [a, b, b];

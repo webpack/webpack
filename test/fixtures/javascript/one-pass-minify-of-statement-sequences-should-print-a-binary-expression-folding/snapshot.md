@@ -116,7 +116,7 @@ Program[0,203] sourceType="module"
 ```
 var a = 2;
 console.log(
-  0x75bcd15 / 0,
+  123456789 / 0,
   2 / 0,
   3 / 0 * 2,
   -1e300 * 1e10,

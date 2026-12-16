@@ -471,7 +471,7 @@ it(
 it(
   "should drop a `|0` an operand of `>>>` takes where it converts no later than before",
   () => {
-    expect(shifted(-1)).toBe(0x7fffffff);
+    expect(shifted(-1)).toBe(2147483647);
     expect(shifted(4.7)).toBe(2);
   }
 );

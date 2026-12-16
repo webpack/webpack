@@ -121,7 +121,7 @@ Program[0,368] sourceType="module"
 
 ```
 function f(a, b) {
-  var MAX = 0xffffffff,
+  var MAX = 4294967295,
   IDX = MAX - 1,
   S = "a" + "b",
   T = S + "c",

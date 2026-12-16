@@ -110,7 +110,7 @@ const target =
     "-0": "minus zero",
     "0x7fffffff": "hex string"
   };
-console.log(0xdeadbeef, readKey(target).join(","));
+console.log(3735928559, readKey(target).join(","));
 ```
 
 ## prints {"mode":"minify"}: code
