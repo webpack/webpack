@@ -541,7 +541,7 @@ const checkReadme = (dir) => {
  *   One declaring a parameter, `source(n)`, builds it at size `n` too, which
  *   `scalingFindings` (`syntaxInvariants/index.js`) holds to the `scaling` relation.
  *   An input past `INVARIANT_BUDGET` (`syntaxInvariants/index.js`) skips the
- *   cuts, respellings and every preset but the first; one deeper than the
+ *   cuts, respellings and extra minify presets; one deeper than the
  *   stack snapshots `OVERFLOW` where a stage runs out and holds no relation.
  * - Any other export is what `{ "fixture": "<export>" }` stands for anywhere
  *   in either file; an unknown name throws. A `visit` export is called with
@@ -699,9 +699,9 @@ const snapshotText = (text) => {
 
 /**
  * The size past which a source is held only to the relations that cost about
- * its length: spans, idempotence under the first preset with what that preset
- * keeps, and purity among all the others. The cuts, slices, respellings and
- * other presets each read or print it again per site or per preset, which a
+ * its length: spans, idempotence under the first preset, beautify and copy,
+ * what the first preset keeps, and purity among all the others. The cuts,
+ * slices, respellings and extra minify presets read it again per site, which a
  * filler of hundreds of kilobytes turns into minutes. 20000 characters, the
  * cap on running a script, spares every file fixture but three 40 KB HTML
  * pages; the generated ones past it are fillers whose point is their size.

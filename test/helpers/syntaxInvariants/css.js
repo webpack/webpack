@@ -70,24 +70,29 @@ const LEGACY_TARGET_OPTIONS = {
 // The option sets the invariants are held over: the ones the comparison's own
 // webpack rows are measured with, the legacy target for the lowerings, and the
 // readable print the `beautify` rows run.
-/** @type {[string, CssPrintOptions & { mode?: "minify" | "beautify" }][]} */
+/** @type {[string, CssPrintOptions & { mode?: "minify" | "beautify" | "copy" }][]} */
 const PRESETS = [
 	["default", DEFAULT_OPTIONS],
 	["target", TARGET_OPTIONS],
 	["target+vars", TARGET_VARS_OPTIONS],
 	["legacy", LEGACY_TARGET_OPTIONS],
-	["beautify", { mode: "beautify" }]
+	["beautify", { mode: "beautify" }],
+	["copy", { mode: "copy" }]
 ];
 
 /**
- * @param {CssPrintOptions & CssTransformOptions & { mode?: "minify" | "beautify" }} options one preset's minimizer options
+ * @param {CssPrintOptions & CssTransformOptions & { mode?: "minify" | "beautify" | "copy" }} options one preset's minimizer options
  * @returns {(css: string) => string} the printer those options name
  */
 const printerFor = (options) => {
+	const { mode = "minify", ...given } = options;
+	if (mode === "copy") {
+		return (css) => new SourceProcessor().process(css, { ...given, mode }).code;
+	}
 	const printOptions = {
-		mode: /** @type {"minify"} */ ("minify"),
 		transforms: pickTransforms(options),
-		...options
+		...given,
+		mode
 	};
 	return (css) =>
 		/** @type {{ code: string }} */ (
@@ -1545,7 +1550,7 @@ const withLayout = (children, selector, math = false, components = false) => {
  * what its output computes needs an engine to tell.
  * @param {string} css the stylesheet
  * @param {string} printed what the preset printed of it
- * @param {CssPrintOptions & { mode?: "minify" | "beautify" }} options the preset's options
+ * @param {CssPrintOptions & { mode?: "minify" | "beautify" | "copy" }} options the preset's options
  * @returns {import("./relations").Report[]} what it says otherwise
  */
 const meaningReports = (css, printed, options) => {

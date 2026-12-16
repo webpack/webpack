@@ -5,6 +5,8 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { Readable } = require("stream");
+const { INVARIANT_BUDGET, fixture } = require("../../helpers/fixture");
+const { invariantFindings } = require("../../helpers/syntaxInvariants");
 const { pathToFileURL } = require("url");
 const {
 	STAGES,
@@ -1004,6 +1006,81 @@ describe("compare-tools-harness", () => {
 	});
 
 	describe("idempotence", () => {
+		it.each([
+			["css", "  a { color: red; }  "],
+			["html", "  <p class='x'>hello</p>  "],
+			["xml", "  <svg><path d='M0 0'/></svg>  "],
+			["javascript", "  const value = 1;  "],
+			["javascript", "  export const value = 1;  "],
+			["javascript", "  with (object) { value; }  "],
+			["markdown", fixture("markdown", "editor-body")]
+		])(
+			"holds %s copy and beautify prints to idempotence",
+			(language, source) => {
+				const syntax =
+					/** @type {import("../../helpers/syntaxInvariants").SyntaxInvariants} */ (
+						require(`../../helpers/syntaxInvariants/${language}`)
+					);
+				const printers = syntax.printers(source);
+				for (const mode of ["copy", "beautify"]) {
+					const printer = printers.find(({ name }) => name === mode);
+					expect(printer).toBeDefined();
+					if (printer === undefined) continue;
+					const { printed, reports } = idempotence({ ...printer, source });
+					expect(reports).toEqual([]);
+					if (mode === "copy") expect(printed).toBe(source);
+				}
+			}
+		);
+
+		it.each([false, true])(
+			"checks every print mode for a large input: %s",
+			(large) => {
+				const source = "a".repeat(large ? INVARIANT_BUDGET + 1 : 1);
+				/** @type {jest.Mock<[string, string][], [], void>} */
+				const cuts = jest.fn(() => [["end", "cut"]]);
+				/** @type {jest.Mock<import("../../helpers/syntaxInvariants/relations").Report[], [], void>} */
+				const keeps = jest.fn(() => []);
+				/** @type {import("../../helpers/syntaxInvariants").SyntaxInvariants} */
+				const syntax = {
+					printers: () =>
+						["default", "target", "beautify", "copy"].map((name) => ({
+							name,
+							minify: (text) => `${text}!`,
+							says: (text) => text,
+							keeps
+						})),
+					spans: () => [],
+					slices: () => [],
+					digest: (text) => text,
+					respellings: () => [],
+					cuts
+				};
+				const findings = invariantFindings(syntax, [["source", source]]);
+				const presets = large
+					? ["default", "beautify", "copy"]
+					: ["default", "target", "beautify", "copy"];
+				expect(
+					findings.map(({ label, preset, report }) => [
+						label,
+						preset,
+						report.relation
+					])
+				).toEqual([
+					...presets.map((preset) => ["source", preset, "idempotence"]),
+					...(large
+						? []
+						: presets.map((preset) => [
+								"source, cut end",
+								preset,
+								"idempotence"
+							]))
+				]);
+				expect(cuts).toHaveBeenCalledTimes(large ? 0 : 1);
+				expect(keeps).toHaveBeenCalledTimes(large ? 1 : 4);
+			}
+		);
+
 		/**
 		 * @param {string} text a text
 		 * @returns {string} what it says, ignoring case

@@ -489,30 +489,37 @@ const JS_CUTS = [
 // --- The printer's invariants -----------------------------------------------
 
 // The option sets the printer is held over: what a production build minifies
-// with, the printer alone, and the printer laying out.
-/** @type {[string, MinifyOptions][]} */
+// with, the printer alone, the printer laying out, and source-preserving copy.
+/** @typedef {MinifyOptions & { mode?: "minify" | "beautify" | "copy" }} PresetOptions */
+/** @type {[string, PresetOptions][]} */
 const PRESETS = [
 	["default", {}],
 	["format", { compress: false, mangle: false }],
-	["beautify", { compress: false, mangle: false, format: { beautify: true } }]
+	["beautify", { compress: false, mangle: false, format: { beautify: true } }],
+	["copy", { compress: false, mangle: false, mode: "copy" }]
 ];
 
 /**
  * webpack's one-pass minify: one JavaScript `SourceProcessor` run, given its
  * options as `jsMinify` gives them, `compress` and `mangle` on where unnamed.
  * @param {string} code the source
- * @param {MinifyOptions} options the minify options
+ * @param {PresetOptions} options the minify options
  * @returns {{ code: string }} the output
  */
 const minifyOnePass = (code, options) => {
 	const { SourceProcessor } = require("../../../lib/javascript/syntax");
-
+	const { mode, ...given } = options;
+	const sourceType = options.module ? "module" : "script";
+	if (mode === "copy") {
+		return new SourceProcessor().process(code, { ...given, sourceType, mode });
+	}
 	return new SourceProcessor().process(code, {
 		compress: {},
 		mangle: true,
-		...options,
-		sourceType: options.module ? "module" : "script",
-		mode: options.format && options.format.beautify ? "beautify" : "minify"
+		...given,
+		sourceType,
+		mode: mode ||
+			(options.format && options.format.beautify ? "beautify" : "minify")
 	});
 };
 
@@ -520,22 +527,22 @@ const minifyOnePass = (code, options) => {
  * The printer under one preset, and the same printer reading its output back:
  * minified twice, an output shrinks again, which is the compressor's business
  * rather than a printer moving, so the second pass prints and nothing else.
- * @param {(code: string, options: MinifyOptions) => { code: string }} minifySync the printer's synchronous minify
- * @param {MinifyOptions} options one preset's options
+ * @param {(code: string, options: PresetOptions) => { code: string }} minifySync the printer's synchronous minify
+ * @param {PresetOptions} options one preset's options
  * @param {boolean} module whether the source is a module
  * @returns {{ minify: (code: string) => string, reprint: (code: string) => string }} the two passes
  */
 const printerFor = (minifySync, options, module) => {
 	// Fresh options each call: the minifier writes its defaults into them.
 	/**
-	 * @param {MinifyOptions} given options
+	 * @param {PresetOptions} given options
 	 * @returns {(code: string) => string} a pass under them
 	 */
 	const pass = (given) => (code) =>
 		minifySync(code, { ...JSON.parse(JSON.stringify(given)), module }).code;
 	return {
 		minify: pass(options),
-		reprint: pass({ compress: false, mangle: false, format: options.format })
+		reprint: pass({ compress: false, mangle: false, format: options.format, mode: options.mode })
 	};
 };
 
@@ -2285,7 +2292,7 @@ const secondPassReports = (minify, mangle, compress, printed, module) => {
 /**
  * {@link secondPassReports} under one preset: what its output owes a second
  * pass of it, nothing where the preset prints alone.
- * @param {MinifyOptions} options one preset's options
+ * @param {PresetOptions} options one preset's options
  * @param {boolean} module whether the source is a module
  * @returns {(printed: string) => import("./relations").Report[]} what a second pass moves in an output
  */
