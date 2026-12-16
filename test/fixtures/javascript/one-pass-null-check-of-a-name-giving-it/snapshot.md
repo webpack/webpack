@@ -188,7 +188,7 @@ function defined(n){return n??!1}function missing(n){return n??!0}function writt
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function defined(value){return value!=null&&value}function missing(value){return value==null||value}function written(value){return value!=null&&value}function strict(value){return value!=null&&value}function nested(value,other){return other||value!=null&&value}function tested(value){return value?"yes":"no"}var values=[null,void 0,0,"","set",2];console.log(values.map(defined),values.map(missing),values.map(written),values.map(strict),values.map(value=>nested(value,0)),values.map(tested));
+function defined(value){return value!=null&&value}function missing(value){return value==null||value}function written(value){return value!=null?value:!1}function strict(value){return value!=null&&value}function nested(value,other){return other||value!=null&&value}function tested(value){return value?"yes":"no"}var values=[null,void 0,0,"","set",2];console.log(values.map(defined),values.map(missing),values.map(written),values.map(strict),values.map(value=>nested(value,0)),values.map(tested));
 ```
 
 ## prints {"mode":"copy"}: code

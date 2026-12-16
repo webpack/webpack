@@ -63,7 +63,7 @@ function f10(x){var a=5,b=3;return a+=b}function f11(x){var a=5,b=3;return a+=--
 ## prints {"mode":"minify","compress":{"defaults":false,"collapse_vars":true,"dead_code":true,"unused":true},"mangle":false,"sourceType":"script","module":false}: code
 
 ```
-function f10(x){return 5+3}function f11(x){var b=3;return 5+--b}
+function f10(x){return 8}function f11(x){var b=3;return 5+--b}
 ```
 
 ## prints {"mode":"copy"}: code

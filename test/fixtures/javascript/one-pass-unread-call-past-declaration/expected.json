@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var o=\"outer\";console.log(\"GOOD!!\"),console.log(\"undefined\",o)",
+		"contains": "function(){}(),console.log",
 		"presets": [
 			"default"
 		],
-		"why": "Inlining the formerly capturing IIFE exposes direct reads of the retained outer string binding. A second pass substitutes \"outer\" at those reads and removes the declaration; the one-pass analysis is not repeated after that frame reduction."
+		"why": "Removing the local declaration and known return leaves an empty IIFE. A later pass removes its unused call."
 	}
 ]

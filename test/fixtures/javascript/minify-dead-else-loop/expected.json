@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "console.log(void 0,void 0)",
+		"presets": ["default"],
+		"why": "Removing the dead branch leaves hoisted c and d without initializers. A later pass substitutes undefined for their reads."
+	}
+]

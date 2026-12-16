@@ -1265,6 +1265,24 @@ describe("syntax-printer", () => {
 		).toBe(code);
 	});
 
+	it("should retain product grouping without wrapping a converted unary operand", () => {
+		const source = fixture(
+			"javascript",
+			"javascript-minifier-folds-numeric-identities-to-a-plus"
+		);
+		const options = { compress: {}, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("console.log(y*+c,y*(+a*y),");
+		expect(minifyOnePass(code, { compress: false, mangle: false }).code).toBe(
+			code
+		);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
 	it("should discard pure values after reducing bigint calls", () => {
 		const source = fixture("javascript", "minify-unread-reduced-bigint");
 		const { code } = minifyOnePass(source, { compress: {}, mangle: false });
