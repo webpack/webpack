@@ -191,7 +191,7 @@
     "@webref/idl": "^3.83.1",
     "acorn": "^8.16.0",
     "assemblyscript": "^0.28.18",
-    "axios": "1.21.1",
+    "axios": "1.22.0",
     "babel-loader": "^10.0.0",
     "bundle-loader": "^0.5.6",
     "coffee-loader": "^5.0.0",
