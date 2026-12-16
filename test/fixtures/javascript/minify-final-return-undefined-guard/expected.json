@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The guarded returns change character frequencies and the names selected for retained bindings."
+	},
+	{
+		"relation": "second pass",
+		"contains": "n(e,n){if(e)return n}function l(e,n)",
+		"presets": [
+			"default"
+		],
+		"why": "The guarded helper and partially reduced value calls expose further constant-call and function reductions after reparsing."
+	}
+]

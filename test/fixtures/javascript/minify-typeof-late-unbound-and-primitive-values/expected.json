@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass ranks identifier characters from the original source before printing; compression changes emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "typeof e>\"u\",typeof e<\"u\"]}console.log(e",
+		"presets": [
+			"default"
+		],
+		"why": "After the alias writer emits typeof relations with u, a later native typeof comparison pass replaces those on a local parameter with direct void 0 comparisons; undeclared-name tests keep typeof."
+	}
+]

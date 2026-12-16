@@ -225,5 +225,5 @@ throws: for-in loop variable declaration may not have an initializer (7:33)
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function a(){for(var i in{})use(i)}function b(){for(var i of i)use(i)}function c(){let i=k;for(let o of i)use(o)}function d(){for(var i=j;i<9;i++)use(i)}function e(i){var o="k"in i;for(var n=o;n;)use(n)}function f(){for(let i=g();i;)use(()=>i)}function h(){var i=g();for(var o=1 in i)use(o)}function i(i){for(i.k in g())use(i)}function j(){let i=g();for(let o=()=>i;;)use(o)}function k(){let i=g();for(let[o]of i)use(o)}function l(){var i;for(i=g();i;)use(i)}
+function a(){for(var i in{})use(i)}function b(){for(var i of i)use(i)}function c(){let i=k;for(let o of i)use(o)}function d(){for(var i=j;i<9;i++)use(i)}function e(i){var o="k"in i;for(var n=o;n;)use(n)}function f(){for(let i=g();i;)use(()=>i)}function h(){var i=g();for(var o=1 in i)use(o)}function i(i){for(i.k in g())use(i)}function j(){let i=g();for(let o=()=>i;;)use(o)}function k(){let i=g();for(let[o]of i)use(o)}function l(){for(var i=g();i;)use(i)}
 ```

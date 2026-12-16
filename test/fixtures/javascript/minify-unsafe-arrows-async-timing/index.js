@@ -1,0 +1,1 @@
+var events=[];function step(n){events.push(n);return Promise.resolve(n)}var o={async a(){return await step(1)},anon:async function(){return await step(2)}};var a=o.a(),b=o.anon();events.push("called");Promise.all([a,b]).then(function(v){console.log(events.join(","),v.join(","))})

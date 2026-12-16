@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": ";e++)if(e!==0)break;return\"continue\"}())",
+		"presets": [
+			"default"
+		],
+		"why": "After the outer loop/body layout settles, a later pass folds the nested loop's conditional break into its condition, adding &&index===0 and removing the body break."
+	}
+]

@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "Replacing if with a logical expression changes keyword frequencies; another mangling pass chooses different names while preserving the other tokens."
+	}
+]

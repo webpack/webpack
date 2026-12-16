@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass ranks identifier characters from the original source before printing; compression changes the emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "function e(){r.push(\"test\")}try{var o=(r",
+		"presets": [
+			"default"
+		],
+		"why": "After the loop is reduced to header and test effects, a later pass inlines the remaining test-effect helper and removes an unused residual binding."
+	}
+]

@@ -50,7 +50,7 @@ function f(x,y,g){return[x===y?!0:1?y?!0:g:!1]}
 ## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
-function f(x,y,g){return[x===y?!0:y?!0:g]}
+function f(x,y,g){return[x===y||!!y||g]}
 ```
 
 ## prints {"mode":"copy"}: code

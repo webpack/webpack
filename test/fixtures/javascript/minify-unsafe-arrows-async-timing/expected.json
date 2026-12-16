@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Inlining and removing unused declarations changes the character frequencies used by the next mangling pass. The executable structure stays the same."
+	}
+]

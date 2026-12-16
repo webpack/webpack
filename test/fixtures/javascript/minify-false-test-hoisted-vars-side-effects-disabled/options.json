@@ -1,0 +1,17 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"booleans": true,
+			"conditionals": true,
+			"side_effects": false,
+			"dead_code": true
+		},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"sourceType": "script",
+		"behavior": true
+	}
+]

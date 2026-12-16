@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass ranks identifier characters from the original source before printing; compression changes the emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": ";var s}catch(e){r(e.name)}r(typeof t,typ",
+		"presets": [
+			"default"
+		],
+		"why": "After the loop body disappears, a later pass drops its residual var declaration and folds the remaining typeof read of that uninitialized binding to \"undefined\"."
+	}
+]

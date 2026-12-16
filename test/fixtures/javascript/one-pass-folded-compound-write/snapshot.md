@@ -398,7 +398,7 @@ console.log(function(a){return a^=1;a^=2}(),function(){var b=2;return b*=3}(),fu
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(1,6,"undefinedx",function(d){return[1,2].map(function(){return d^=1})}(),function(e){for(var i=0;i<2;i++)e=(e^=1)+1;return e}(),5,function(g){return arguments.length+(g^=1)}(),"n8");function plus(x){return x+1}function writtenDead(t){var i;if(t)i=2;return i+="x"}console.log(function(){var i=plus(1);return(i+="").split(".")}(),"1x",writtenDead(1),writtenDead(0),function(p){return p=2,p^1}(),function(p){return p=5,p^1}(),function(p,q=(p=4)){return p^1}(),function(p){return p=7,p^=1}(),2),console.log(-1/0);
+console.log(1,6,"undefinedx",function(d){return[1,2].map(function(){return d^=1})}(),function(e){for(var i=0;i<2;i++)e=(e^=1)+1;return e}(),5,function(g){return arguments.length+(g^=1)}(),"n8");function writtenDead(t){var i;if(t)i=2;return i+="x"}console.log(function(){var i=1+1;return(i+="").split(".")}(),"1x",writtenDead(1),writtenDead(0),function(p){return p=2,p^1}(),function(p){return p=5,p^1}(),function(p,q=(p=4)){return p^1}(),function(p){return p=7,p^=1}(),2),console.log(-1/0);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

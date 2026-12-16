@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass removes or rewrites source text before printing; a later mangling pass ranks characters from that shorter output and changes only local names."
+	},
+	{
+		"relation": "second pass",
+		"contains": "let s=e=>(t.push(\"old\"),e);return s=e=>",
+		"presets": [
+			"default"
+		],
+		"why": "Factoring the guarded calls exposes one live use of the reassigned wrapper. A later pass removes its overwritten initial arrow and inlines the assigned arrow while keeping its logged effects."
+	}
+]

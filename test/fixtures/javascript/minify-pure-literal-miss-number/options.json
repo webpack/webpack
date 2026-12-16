@@ -1,0 +1,3 @@
+[
+	{ "mode": "minify", "compress": { "defaults": false, "evaluate": true, "unsafe": true }, "mangle": false, "behavior": true }
+]

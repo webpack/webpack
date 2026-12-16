@@ -1,0 +1,14 @@
+[
+	{
+		"mode": "minify",
+		"ecma": 5,
+		"compress": {
+			"side_effects": false,
+			"ecma": 5
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"behavior": true
+	}
+]

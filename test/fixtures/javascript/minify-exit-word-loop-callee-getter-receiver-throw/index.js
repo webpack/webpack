@@ -1,0 +1,1 @@
+(()=>{let events=[];let target={get push(){events.push("get");return function(value){events.push(this===target,value);throw "boom"}}};try{do{target.push("continue");continue}while(false)}catch(e){events.push(e)}console.log(events.join("|"));})()

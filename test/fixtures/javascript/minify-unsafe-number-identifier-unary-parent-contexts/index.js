@@ -1,0 +1,1 @@
+function f(x,a){console.log(+Number(x),a+Number(x),Number(x)**2,Number(x).toString());try{new(Number(x))}catch(e){console.log(e.name)}try{Number(x)()}catch(e){console.log(e.name)}}console.keep=f;f(2,3)

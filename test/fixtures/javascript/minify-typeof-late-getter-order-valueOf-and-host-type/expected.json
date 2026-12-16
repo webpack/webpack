@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass ranks identifier characters from the original source before printing; compression changes emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "typeof o.item>\"u\",typeof o.item<\"u\",e.jo",
+		"presets": [
+			"default"
+		],
+		"why": "After the alias writer emits typeof/u relations, a later native comparison pass replaces relations on the locally known object getter with direct void 0 comparisons. The getter accesses and their order remain in the emitted expressions."
+	}
+]

@@ -1,0 +1,4 @@
+[
+	{ "mode": "minify", "ecma": 2020, "compress": { "global_defs": { "Math": "bad" } }, "mangle": false },
+	{ "mode": "minify", "ecma": 2020, "compress": { "global_defs": { "Math.pow": "bad" } }, "mangle": false }
+]

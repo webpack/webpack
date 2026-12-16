@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){return a.value||(a.value=1),a.reads}());",
+		"contains": "if(e.list==null)e.list=[];return e.flag&&",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known gap: a second pass turns the remaining nullish member guard into && and joins the default assignments into the return sequence."
 	}
 ]

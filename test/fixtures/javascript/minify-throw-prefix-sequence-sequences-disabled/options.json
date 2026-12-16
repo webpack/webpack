@@ -1,0 +1,9 @@
+[
+	{
+		"mode": "minify",
+		"mangle": false,
+		"compress": {
+			"sequences": false
+		}
+	}
+]

@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: c -> a, a -> c",
+		"presets": ["default"],
+		"why": "Collapsing the conditional initializer changes character frequencies and the names selected for its parameter and local."
+	}
+]

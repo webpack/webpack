@@ -1,0 +1,17 @@
+[
+	{
+		"compress": {
+			"defaults": false,
+			"unsafe": true,
+			"unsafe_math": true,
+			"collapse_vars": true,
+			"reduce_vars": true,
+			"unused": true
+		},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"mode": "minify",
+		"behavior": true
+	}
+]

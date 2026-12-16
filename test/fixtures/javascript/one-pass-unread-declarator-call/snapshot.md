@@ -241,13 +241,13 @@ var count=0;function step(){return++count}function plain(){var unused=function()
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=0;function step(){return++count}console.log(function(){return count+=1,count=1+count,count}()),console.log(function(){return step(),step(),count}()),console.log(void step()),console.log(function(){return count>100||step(),count}()),console.log(function(x){return x=5,x}(1)),console.log(function(){(function named(){return step(),named})();return count}());
+var count=0;function step(){return++count}console.log(function(){return count+=1,count=1+count,count}()),console.log(function(){return step(),step(),count}()),console.log(void step()),console.log(function(){return count>100||step(),count}()),console.log(function(x){return x=5,x}(1)),console.log(function(){return function named(){return step(),named}(),count}());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var count=0;function step(){return++count}function plain(){return count+=1,count=1+count,count}console.log(plain());function passed(){return step(),step(),count}console.log(passed());function kept(){return void step()}console.log(kept());function guarded(){return count>100||step(),count}console.log(guarded());function reads(x){return x=5,x}console.log(reads(1));function selfNamed(){(function named(){return step(),named})();return count}console.log(selfNamed());
+var count=0;function step(){return++count}function plain(){return count+=1,count=1+count,count}console.log(plain());function passed(){return step(),step(),count}console.log(passed());function kept(){return void step()}console.log(kept());function guarded(){return count>100||step(),count}console.log(guarded());function reads(x){return x=5,x}console.log(reads(1));function selfNamed(){return function named(){return step(),named}(),count}console.log(selfNamed());
 ```
 
 ## prints {"mode":"copy"}: code

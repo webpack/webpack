@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass ranks identifier characters from the original source before printing; compression changes the emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "var r=[1,2],e;return[e,r]}()))}catch(r){",
+		"presets": [
+			"default"
+		],
+		"why": "After the loop disappears, a later pass replaces the local uninitialized binding with void 0 and its single-read initialized binding with the array literal."
+	}
+]

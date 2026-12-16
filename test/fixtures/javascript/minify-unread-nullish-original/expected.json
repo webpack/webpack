@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var a;(a=_a)!=null||b;",
+		"presets": [
+			"default"
+		],
+		"why": "A later pass sees that the top-level var binding is unused, removes the declaration and assignment, and preserves the source read and logical fallback."
+	}
+]

@@ -1,0 +1,17 @@
+[
+	{
+		"compress": {
+			"defaults": false,
+			"collapse_vars": true,
+			"conditionals": true,
+			"if_return": true,
+			"reduce_vars": true,
+			"unused": true
+		},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"mode": "minify",
+		"behavior": true
+	}
+]

@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";(function(){o(n())})();console.log(void 0)",
+		"contains": "function(){o(n())}(),console.log(void 0)",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: a second pass inlines the remaining statement-only IIFE and joins its effects with adjacent expressions."
+		"why": "known bug: the first pass joins the statement-only IIFE into a sequence, but a second pass still inlines its remaining body call and keeps the adjacent undefined result. The residue remains after its surrounding spelling shortens."
 	}
 ]

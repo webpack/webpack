@@ -1,0 +1,1 @@
+(function(){var U="undefined",seen=[];function check(value){return typeof value===U}console.log(check(undefined));U="object";console.log(check({}));function change(){U="number";seen.push("change");return 1}console.log(typeof change()===U,seen.join(","))})();

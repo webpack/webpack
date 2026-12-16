@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Known naming limitation: the first pass ranks identifier characters from the original source before printing; compression changes emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "typeof n,typeof o,e.join(\"|\"));",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: after the false branch is reduced to its two surviving hoisted var bindings, their typeof reads remain. A later pass recognizes both as uninitialized locals and prints two \"undefined\" string literals, growing six bytes while retaining the false test and var declarations."
+	}
+]

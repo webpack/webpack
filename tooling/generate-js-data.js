@@ -1152,7 +1152,7 @@ const isNoLaterThan = (version, limit) => {
 /**
  * The built-ins `improve` folds, checked against BCD: each one present, on the
  * owner it is spelled under, and in every Node webpack builds on.
- * @returns {{ editions: Record<string, number>, globals: string[], statics: Record<string, string[]>, methods: Record<string, string[]>, constants: Record<string, string[]>, powerOfTwoConstants: Record<string, string[]>, unicodeDependent: string[], sizedByArgument: string[], constructedWhenCalled: string[] }} the tables
+ * @returns {{ editions: Record<string, number>, globals: string[], statics: Record<string, string[]>, methods: Record<string, string[]>, constants: Record<string, string[]>, powerOfTwoConstants: Record<string, string[]>, mathNumbers: string[], unicodeDependent: string[], sizedByArgument: string[], constructedWhenCalled: string[] }} the tables
  */
 const collectFoldedBuiltIns = () => {
 	const members = collectBuiltInMembers();
@@ -1222,6 +1222,16 @@ const collectFoldedBuiltIns = () => {
 		for (const name of names) place(name, `left out as "${reason}"`);
 	}
 	const unplaced = [...members.keys()].filter((name) => !placed.has(name));
+	const mathNumbers = UNFOLDED_BUILT_INS[
+		"it is a value or a syntax feature, not a function"
+	]
+		.filter((name) => name.startsWith("Math."))
+		.map((name) => name.slice(5));
+	for (const name of mathNumbers) {
+		if (typeof Math[/** @type {keyof Math} */ (name)] !== "number") {
+			throw new Error(`Math.${name} is not a numeric constant`);
+		}
+	}
 	if (unplaced.length > 0) {
 		throw new Error(
 			`Place each built-in @mdn/browser-compat-data now lists in FOLDED_BUILT_INS or UNFOLDED_BUILT_INS in tooling/generate-js-data.js: ${unplaced.join(
@@ -1259,6 +1269,7 @@ const collectFoldedBuiltIns = () => {
 		methods,
 		constants: FOLDED_CONSTANTS,
 		powerOfTwoConstants: POWER_OF_TWO_CONSTANTS,
+		mathNumbers,
 		unicodeDependent: UNICODE_DEPENDENT_METHODS,
 		sizedByArgument: SIZED_BY_ARGUMENT_METHODS,
 		constructedWhenCalled: CONSTRUCTED_WHEN_CALLED
@@ -1278,6 +1289,7 @@ const renderFoldedBuiltIns = () => `
  * @property {Record<string, string[]>} methods the prototype methods of each constructor
  * @property {Record<string, string[]>} constants the static values of each global object
  * @property {Record<string, string[]>} powerOfTwoConstants the static values of each global object written as a power of two
+ * @property {string[]} mathNumbers the native Math values whose type is Number
  * @property {string[]} unicodeDependent the string methods folded on ASCII only
  * @property {string[]} sizedByArgument the string methods a count or length argument sizes
  * @property {string[]} constructedWhenCalled the constructors that construct the same without \`new\`

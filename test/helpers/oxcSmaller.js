@@ -13,33 +13,15 @@ const OXC_SMALLER_BY_REASON = [
 		"a second pass of webpack's own output closes it, which the one pass is still to do: `JS_PASSES=2` measures it",
 		[
 			"oxc minifier: ecmascript/is_literal_value.rs:test_object_expression:d354a195",
-			"oxc minifier: ecmascript/value_type.rs:logical_tests:a75ae814",
-			"oxc minifier: peephole/inline.rs:inline_constant_iife_arguments:dfbac248",
-			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:c33cbaec",
-			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:b7551dcf",
-			"oxc minifier: peephole/statement_fusion.rs:fuse_into_label:0b9d916c",
-			"swc exec: issue_6903_3",
 			"swc minifier: fixture/issues/11082/input.js",
-			"swc minifier: fixture/issues/react/hooks/2/input.js",
-			"swc minifier: fixture/issues/react/hooks/4/input.js",
-			"swc minifier: fixture/next/47005/input.js",
 			"swc minifier: fixture/reduced/2/input.js",
-			"terser compress: collapse_vars/boolean_binary_1",
-			"terser compress: collapse_vars/boolean_binary_2",
-			"terser compress: conditionals/issue_1154",
-			"terser compress: drop-unused/class_used_within_itself_3_var_expname",
 			"terser compress: drop-unused/issue_1715_3",
-			"terser compress: issue-1052/not_hoisted_when_already_nested",
-			"terser compress: reduce_vars/unsafe_evaluate_side_effect_free_2",
-			"terser compress: sequences/side_effects_cascade_3"
+			"terser compress: issue-1052/not_hoisted_when_already_nested"
 		]
 	],
 	[
 		"a second pass makes additional reductions but still leaves a gap: `JS_PASSES=2` measures the remaining difference",
-		[
-			"swc exec: issue_11517_continue",
-			"swc minifier: fixture/projects/backbone/5/input.js"
-		]
+		["swc exec: issue_11517_continue"]
 	],
 	["oxc evaluates built-in calls and reads on literals at build time", []],
 	[
@@ -53,14 +35,10 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
 		[
-			"oxc minifier: peephole/esbuild.rs:js_parser_test:1e6acb91",
-			"swc exec: terser_reduce_vars_unsafe_evaluate_escaped",
 			"swc minifier: benches-full/three.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/projects/underscore/18/input.js",
-			"terser compress: issue-1656/f7",
-			"terser compress: reduce_vars/unsafe_evaluate_escaped",
 			"terser compress: transform/if_return"
 		]
 	],
@@ -70,7 +48,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc goes further than webpack on what swc's `exec.rs` tests cover",
-		["swc exec: emotion_react_1", "swc exec: terser_functions_issue_2783"]
+		["swc exec: emotion_react_1"]
 	],
 	[
 		"oxc drops a redundant last `return`, `break` or `continue`, as oxc's `peephole/minimize_exit_points.rs` tests show",
@@ -81,8 +59,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc drops more unreachable code, as oxc's `peephole/remove_dead_code.rs` tests show",
 		[
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_no_op_labelled_statement:0b6582b2",
-			"oxc minifier: peephole/remove_dead_code.rs:test_fold_useless_for:166b57e4"
+			"oxc minifier: peephole/remove_dead_code.rs:test_remove_no_op_labelled_statement:0b6582b2"
 		]
 	],
 	[
@@ -102,7 +79,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12188/input.js",
 			"swc minifier: fixture/issues/6636/input.js",
 			"swc minifier: fixture/issues/7412/input.js",
-			"swc minifier: fixture/issues/do-while-false-terminal-jump/loops-disabled/input.js",
 			"swc minifier: fixture/next/36127/2/3/input.js",
 			"swc minifier: fixture/projects/backbone/7/input.js",
 			"terser compress: collapse_vars/collapse_vars_side_effects_2",
@@ -132,15 +108,12 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
-		[
-			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:97e094a0"
-		]
+		[]
 	],
 	[
 		"oxc goes further than webpack on what terser's `conditionals` tests cover",
 		[
 			"terser compress: conditionals/ifs_5",
-			"terser compress: conditionals/cond_7",
 			"terser compress: conditionals/ifs_same_consequent"
 		]
 	],
@@ -154,11 +127,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc goes further than webpack on what terser's `if_return` tests cover",
-		["terser compress: if_return/issue_2747"]
-	],
-	[
-		"oxc goes further than webpack on what terser's `functions` tests cover",
-		["terser compress: functions/issue_2783"]
+		[]
 	],
 	[
 		"inlining: a function, a call in place or a single-use value written where it is used by one side and kept apart by the other",
@@ -185,7 +154,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc writes a variable's value at its one read and drops the variable, or an alias of another binding",
-		["swc minifier: fixture/issues/firebase/dist/1/input.js"]
+		[]
 	],
 	[
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
@@ -195,10 +164,7 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc's output is wrong: it drops a write in a `for…of` or `for…in` right side to the loop's own `let`, which throws a ReferenceError there, as its own test keeps it",
 		[]
 	],
-	[
-		"a shorter operator oxc writes: `**` for `Math.pow` of numbers",
-		["terser compress: evaluate/issue_2207_1"]
-	],
+	["a shorter operator oxc writes: `**` for `Math.pow` of numbers", []],
 	[
 		"oxc goes further than webpack on what terser's `issue-1006` tests cover",
 		["terser compress: issue-1006/issue_1006"]
@@ -231,9 +197,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc turns guarded assignments into short-circuit expressions; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
 		[
-			"swc exec: terser_collapse_vars_cond_branch_2",
 			"swc minifier: fixture/issues/10807/input.js",
-			"terser compress: collapse_vars/cond_branch_2",
 			"terser compress: collapse_vars/issue_2908",
 			"swc minifier: fixture/projects/jquery/12/input.js"
 		]

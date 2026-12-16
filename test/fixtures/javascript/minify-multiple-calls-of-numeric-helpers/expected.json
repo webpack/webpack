@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: n -> o",
+		"presets": ["default"],
+		"why": "Printing the substituted helper operands changes character frequencies and the name chosen for the retained lexical binding."
+	},
+	{
+		"relation": "second pass",
+		"contains": "function e(e){return e+1}console.log([e][0](2),4)",
+		"presets": ["default"],
+		"why": "Folding the direct call leaves one escaping reference, so moving the surviving function into the array needs another pass."
+	}
+]

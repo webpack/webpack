@@ -38940,8 +38940,8 @@ declare interface TerserMangleAliases {
 }
 
 /**
- * `compress` options webpack's printer does not read: terser runs
- * them outside `futureDefaults`, and the printer passes them by.
+ * Additional Terser `compress` spellings, used outside `futureDefaults`.
+ * The printer implements some and accepts the rest for compatibility.
  */
 declare interface TerserOnlyCompressOptions {
 	/**

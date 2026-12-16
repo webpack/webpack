@@ -1,0 +1,1 @@
+var seen=[],object={set value(v){seen.push("set:"+v)},get value(){throw Error("must not read")}};function fallback(){seen.push("fallback")}(object.value=2)!=null||fallback();(object.value=null)!=null||fallback();console.log(JSON.stringify(seen));

@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "u(u){return u==null||u!=null}function e(u){return!!(u&&u<5)}function l",
+		"contains": "return u==null||u!=null}function e(u){return!!(u&&u<5)",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known gap: the returned choices now print as boolean expressions without the redundant coercion. A second pass still folds their constant calls and removes unused helpers."
 	}
 ]

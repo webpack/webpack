@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "(2),3,",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass removes the redundant strict directive after call analysis. Reparsing exposes a one-return function whose constant call then folds."
+	}
+]

@@ -1,0 +1,1 @@
+var steps=[];function f(a,b){if(!(a<b))return this;steps.push('first');steps.push('second');return this}console.keep=f;var a={valueOf(){steps.push('a');return 1}},b={valueOf(){steps.push('b');return 2}};f(a,b);console.log(steps.join(','))

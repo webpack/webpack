@@ -1,0 +1,1 @@
+function f(flag){if(!flag)return this;console.log('first');console.log('second');return this}console.keep=f;var receiver={};console.log(f.call(receiver,false)===receiver,f.call(receiver,true)===receiver)

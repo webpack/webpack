@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass ranks identifier characters from the original source before printing; compression changes emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "if(function(){e.push(\"test\");throw Error",
+		"presets": [
+			"default"
+		],
+		"why": "After the switch layout settles, a later pass turns the retained if/else branch into a conditional expression. The potentially throwing earlier test remains evaluated before either branch."
+	}
+]

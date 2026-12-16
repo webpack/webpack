@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "n(!1),[]]));",
+		"presets": [
+			"default"
+		],
+		"why": "After the conditional body settles, a later pass evaluates the remaining primitive helper call to 7; observed conditional results remain checked separately."
+	}
+]

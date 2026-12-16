@@ -1,0 +1,1 @@
+var x=console.numberInput||'x';try{class C extends Number(x){}console.keep=C}catch(e){console.log(e.name)}var s=Symbol();try{console.log(Number(s))}catch(e){console.log(e.name)}console.log(new Number(2).valueOf())

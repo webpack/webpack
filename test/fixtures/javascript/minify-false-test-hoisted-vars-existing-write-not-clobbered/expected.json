@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var n=2;--n,console.log(7,n);",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: a later compression pass propagates the local count literal through its decrement, removes the temporary declaration and prints the final value 1; the existing value 7 of the other binding remains unchanged."
+	}
+]

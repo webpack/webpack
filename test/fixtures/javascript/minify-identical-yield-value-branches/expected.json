@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: r -> l",
+		"presets": [
+			"default"
+		],
+		"why": "Printing the joined identical-yield value branches changes identifier character frequencies. A mangling-only reread chooses l for the iterator binding r while preserving every non-name token."
+	}
+]

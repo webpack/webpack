@@ -44,7 +44,7 @@ function f(a,b){if(a)return true;if(b)return 1;return false}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(r,e){return r?!0:e?1:!1}
+function f(r,e){return r?!0:!!e&&1}
 ```
 
 ## prints {"mode":"copy"}: code

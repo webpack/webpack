@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "?\"c\":\"d\":\"b\":\"outer\"",
+		"presets": [
+			"default"
+		],
+		"why": "Combining the nested value returns exposes one pure conditional-return function. A later pass evaluates its calls with constant arguments and removes the now-unused function."
+	}
+]

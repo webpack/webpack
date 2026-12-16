@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: i -> t, t -> o",
+		"presets": ["default"],
+		"why": "The joined body changes character frequencies and the names selected for its retained parameters."
+	}
+]

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "(o.push(\"item\"),2)+1",
+		"presets": [
+			"default"
+		],
+		"why": "Inlining the effectful array initializer exposes an unused returned literal inside void. A second pass removes that literal while retaining the effect."
+	}
+]
