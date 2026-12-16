@@ -168,13 +168,13 @@ function record() {
   }
   trace.push(values.join("|"));
 }
-var probe =
-  {
-    valueOf: function() {
-      trace.push("valueOf");
-      return 0 / 0;
-    }
-  };
+var probe = {
+  valueOf: function () {
+    trace.push("valueOf");
+    return 0 / 0;
+  },
+};
+
 var observedError;
 try {
   for (var se = 1; probe < 0 && false;) {

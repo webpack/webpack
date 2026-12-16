@@ -156,15 +156,14 @@ Program[0,418] sourceType="module"
     }
     class Outer extends Base {
       constructor() {
-        again =
-          () => {
-            super();
-            test() ? this[key()] = 1 : this[key()] = 2;
-          };
+        again = () => {
+          super();
+          test() ? this[key()] = 1 : this[key()] = 2;
+        };
         again();
       }
     }
-    new Outer;
+    new Outer();
     try {
       again();
     } catch (error) {

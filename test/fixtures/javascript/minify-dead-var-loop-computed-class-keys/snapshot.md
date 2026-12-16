@@ -106,41 +106,37 @@ Program[0,300] sourceType="module"
 
 ```
 var seen = [],
-key =
-  {
-    toString() {
-      seen.push("static");
-      return "prototype";
-    }
-  };
+key = {
+  toString() {
+    seen.push("static");
+    return "prototype";
+  },
+};
 try {
   for (
-    var se =
-      [
-        class {
-          static [key]() {}
-        }
-      ]; false;
+    var se = [
+      class {
+        static [key]() {}
+      }
+    ]; false;
   ) {
     var a = 0;
   }
 } catch (error) {
   seen.push(error.name);
 }
-var other =
-  {
-    toString() {
-      seen.push("instance");
-      return "method";
-    }
-  };
+var other = {
+  toString() {
+    seen.push("instance");
+    return "method";
+  },
+};
 for (
-  var si =
-    [
-      class {
-        [other]() {}
-      }
-    ]; false;
+  var si = [
+    class {
+      [other]() {}
+    }
+  ]; false;
 ) {
   var b = 0;
 }

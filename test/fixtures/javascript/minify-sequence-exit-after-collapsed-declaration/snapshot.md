@@ -97,7 +97,7 @@ Program[0,380] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function first() {
       console.log("first");
     }

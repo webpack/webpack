@@ -290,14 +290,12 @@ function coerced(key) {
   return object[key];
 }
 console.log(
-  coerced(
-    {
-      toString() {
-        console.log("key");
-        return "a";
-      }
-    }
-  )
+  coerced({
+    toString() {
+      console.log("key");
+      return "a";
+    },
+  })
 );
 try {
   let value = object[key];
@@ -313,13 +311,12 @@ function update(key) {
   return mutable[key];
 }
 console.log(update("a"));
-var accessor =
-  {
-    get a() {
-      console.log("get");
-      return 5;
-    }
-  };
+var accessor = {
+  get a() {
+    console.log("get");
+    return 5;
+  },
+};
 function get(key) {
   return accessor[key];
 }
@@ -331,8 +328,9 @@ function missing(key) {
 Object.prototype.a = "inherited";
 console.log(missing("a"));
 delete Object.prototype.a;
+
 (
-  function() {
+  function () {
     try {
       console.log(early("a"));
     } catch (error) {

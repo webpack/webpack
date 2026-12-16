@@ -77,7 +77,7 @@ Object.defineProperty(
       seen.push("source");
       return void 0;
     },
-    configurable: true
+    configurable: true,
   }
 );
 (a = source) != null || seen.push("fallback");

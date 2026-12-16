@@ -220,17 +220,18 @@ function record() {
 }
 var base =
   new Proxy(
-    function() {},
+    function () {},
     {
-      get: function(target, key) {
+      get: function (target, key) {
         if (key === "prototype") {
           trace.push("base:prototype");
           throw Error("base");
         }
         return Reflect.get(target, key);
-      }
+      },
     }
   );
+
 var observedError;
 try {
   try {

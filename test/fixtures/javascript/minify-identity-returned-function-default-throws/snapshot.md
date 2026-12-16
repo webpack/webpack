@@ -45,7 +45,7 @@ Program[0,82] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = x => x;
+const id = (x) => x;
 try {
   console.log(id((x = missing) => x)());
 } catch (e) {

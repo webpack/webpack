@@ -376,25 +376,23 @@ let computed = 4;
 let { [7 - computed]: afterKey } = { [(computed = 2, 5)]: 42 };
 console.log(afterKey);
 let spread = 4;
-let { [7 - spread]: afterSpread } =
-  {
-    ...{
-      get a() {
-        spread = 2;
-        return 1;
-      }
+let { [7 - spread]: afterSpread } = {
+  ...{
+    get a() {
+      spread = 2;
+      return 1;
     },
-    5: 42
-  };
+  },
+  5: 42,
+};
 console.log(afterSpread);
 let accessed = 4;
-let { [7 - accessed]: afterGetter } =
-  {
-    get 3() {
-      accessed = 2;
-      return 42;
-    }
-  };
+let { [7 - accessed]: afterGetter } = {
+  get 3() {
+    accessed = 2;
+    return 42;
+  },
+};
 console.log(afterGetter, accessed);
 let secondKey = 4;
 let { a: initial = (secondKey = 2), [7 - secondKey]: afterDefault } = { 5: 42 };
@@ -407,13 +405,13 @@ Object.defineProperty(
   "globalKey",
   {
     configurable: true,
-    set: function(value) {
+    set: function (value) {
       console.log("set", value);
     },
-    get: function() {
+    get: function () {
       console.log("get");
       return 2;
-    }
+    },
   }
 );
 var globalKey = 4;

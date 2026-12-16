@@ -39,13 +39,12 @@ Program[0,79] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var key =
-  {
-    toString() {
-      console.log("key");
-      return "a";
-    }
-  };
+var key = {
+  toString() {
+    console.log("key");
+    return "a";
+  },
+};
 console.log("1234"[key] + 1);
 ```
 

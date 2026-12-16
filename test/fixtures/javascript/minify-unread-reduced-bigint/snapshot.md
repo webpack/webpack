@@ -27,7 +27,7 @@ Program[0,40] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(x => x + 1n)(1n);
+((x) => x + 1n)(1n);
 console.log("done");
 ```
 

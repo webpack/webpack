@@ -199,10 +199,10 @@ Object.defineProperty(
   "right",
   {
     configurable: true,
-    get: function() {
+    get: function () {
       trace.push("get:right");
       return value;
-    }
+    },
   }
 );
 function f(b) {

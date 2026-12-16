@@ -41,7 +41,7 @@ console.log(
       function C() {
         this.x = 2;
       }
-    )
+    )()
   ).x
 );
 ```

@@ -147,7 +147,7 @@ console.log(
     {
       get() {
         return this.value;
-      }
+      },
     },
     { value: 7 }
   ),

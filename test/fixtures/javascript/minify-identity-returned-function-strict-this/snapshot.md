@@ -35,14 +35,12 @@ Program[0,83] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = x => x;
+const id = (x) => x;
 console.log(
-  id(
-      function() {
-        "use strict";
-        return this;
-      }
-    )() ===
+  id(function () {
+      "use strict";
+      return this;
+    })() ===
     undefined
 );
 ```

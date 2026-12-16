@@ -653,7 +653,7 @@ Program[0,2168] sourceType="module"
         get no() {
           events.push("no");
           return 5;
-        }
+        },
       };
     }
     console.log(run(source(true)), run(source(false)), events.join(","));
@@ -669,17 +669,15 @@ Program[0,2168] sourceType="module"
       return result;
     }
     try {
-      run(
-        {
-          get outer() {
-            events.push("outer");
-            throw Error("outer boom");
-          },
-          get test() {
-            events.push("bad test");
-          }
-        }
-      );
+      run({
+        get outer() {
+          events.push("outer");
+          throw Error("outer boom");
+        },
+        get test() {
+          events.push("bad test");
+        },
+      });
     } catch (e) {
       console.log(e.message, events.join(","));
     }
@@ -695,18 +693,16 @@ Program[0,2168] sourceType="module"
       return result;
     }
     try {
-      run(
-        {
-          get outer() {
-            events.push("outer");
-            return false;
-          },
-          get test() {
-            events.push("test");
-            throw Error("tail boom");
-          }
-        }
-      );
+      run({
+        get outer() {
+          events.push("outer");
+          return false;
+        },
+        get test() {
+          events.push("test");
+          throw Error("tail boom");
+        },
+      });
     } catch (e) {
       console.log(e.message, events.join(","));
     }
@@ -722,14 +718,12 @@ Program[0,2168] sourceType="module"
       return result;
     }
     console.log(
-      choose(
-        {
-          valueOf() {
-            events.push("valueOf");
-            return 3;
-          }
-        }
-      ),
+      choose({
+        valueOf() {
+          events.push("valueOf");
+          return 3;
+        },
+      }),
       events.join(",")
     );
   }
@@ -765,16 +759,15 @@ Program[0,2168] sourceType="module"
 (
   () => {
     let events = [],
-    object =
-      {
-        limit: 2,
-        run(value) {
-          if (value === 0) return null;
-          let result;
-          if (value > this.limit) result = 4; else result = 5;
-          return result;
-        }
-      };
+    object = {
+      limit: 2,
+      run(value) {
+        if (value === 0) return null;
+        let result;
+        if (value > this.limit) result = 4; else result = 5;
+        return result;
+      },
+    };
     console.log(object.run(3));
     try {
       object.run(Symbol("x"));

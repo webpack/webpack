@@ -162,6 +162,7 @@ function record() {
   }
   trace.push(values.join("|"));
 }
+
 var observedError;
 try {
   for (var se = [1, 2]; false;) {

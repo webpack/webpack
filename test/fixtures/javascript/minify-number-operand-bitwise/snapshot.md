@@ -183,14 +183,12 @@ function big(value) {
 }
 console.log(signed(0), signed(2 ** 31), unsigned(4294967295));
 console.log(
-  signed(
-    {
-      valueOf: function() {
-        console.log("convert");
-        return 7;
-      }
-    }
-  )
+  signed({
+    valueOf: function () {
+      console.log("convert");
+      return 7;
+    },
+  })
 );
 try {
   console.log(signed(1n));

@@ -63,10 +63,10 @@ Program[0,105] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = x => x;
-console.log(Object.is(id(x => x * 1)(-0), -0));
+const id = (x) => x;
+console.log(Object.is(id((x) => x * 1)(-0), -0));
 try {
-  id(x => x + 1)(1n);
+  id((x) => x + 1)(1n);
 } catch (e) {
   console.log(e.name);
 }

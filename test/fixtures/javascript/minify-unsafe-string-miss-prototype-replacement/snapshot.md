@@ -43,13 +43,12 @@ Program[0,90] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-String.prototype.__proto__ =
-  {
-    get a() {
-      console.log("get");
-      return 3;
-    }
-  };
+String.prototype.__proto__ = {
+  get a() {
+    console.log("get");
+    return 3;
+  },
+};
 console.log("1234".a + 1);
 ```
 

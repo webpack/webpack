@@ -31,10 +31,9 @@ Program[0,65] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var f =
-  function(x) {
-    return eval("arguments[0]");
-  };
+var f = function (x) {
+  return eval("arguments[0]");
+};
 console.log(f(7));
 ```
 

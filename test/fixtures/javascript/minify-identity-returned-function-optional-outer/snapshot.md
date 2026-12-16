@@ -34,8 +34,8 @@ Program[0,44] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = x => x;
-console.log(id(x => x + 1)?.(1));
+const id = (x) => x;
+console.log(id((x) => x + 1)?.(1));
 ```
 
 ## prints {"mode":"minify"}: code

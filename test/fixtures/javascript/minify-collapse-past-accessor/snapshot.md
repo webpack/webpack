@@ -66,7 +66,7 @@ function make(x, y) {
       console.log("get");
       return 7;
     },
-    result: z
+    result: z,
   };
 }
 var object = make(1, 2);

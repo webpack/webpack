@@ -47,7 +47,7 @@ Program[0,117] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var U = "undefined";
     try {
       console.log(typeof value === U);

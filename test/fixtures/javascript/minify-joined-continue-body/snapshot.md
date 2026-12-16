@@ -70,7 +70,7 @@ function run(test, skip, hit) {
   }
 }
 let index = 0;
-run(() => ++index <= 3, () => index === 2, value => console.log(value));
+run(() => ++index <= 3, () => index === 2, (value) => console.log(value));
 ```
 
 ## prints {"mode":"minify"}: code

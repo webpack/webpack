@@ -274,7 +274,7 @@ Program[0,1228] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     "use strict";
     function divide(value) {
       return 300 / value;
@@ -290,8 +290,9 @@ Program[0,1228] sourceType="module"
     console.log(increment(next(5)), increment(next(7)));
   }
 )();
+
 (
-  function() {
+  function () {
     "use strict";
     function increment(value) {
       return value + 1;
@@ -299,13 +300,12 @@ Program[0,1228] sourceType="module"
     function exponent(value) {
       return value ** 2;
     }
-    const object =
-      {
-        valueOf() {
-          console.log("convert");
-          return 4;
-        }
-      };
+    const object = {
+      valueOf() {
+        console.log("convert");
+        return 4;
+      },
+    };
     console.log(increment(object), exponent(-3));
     try {
       console.log(increment(1n));
@@ -315,8 +315,9 @@ Program[0,1228] sourceType="module"
     console.log(exponent(2) + 1, 2 * exponent(3));
   }
 )();
+
 (
-  function() {
+  function () {
     function read(value) {
       return value + later;
     }
@@ -329,8 +330,9 @@ Program[0,1228] sourceType="module"
     console.log(read(2));
   }
 )();
+
 (
-  function() {
+  function () {
     function add(value) {
       return value + 1;
     }
@@ -338,8 +340,9 @@ Program[0,1228] sourceType="module"
     console.log(escaped[0](2), add(3));
   }
 )();
+
 (
-  function() {
+  function () {
     function inspect() {
       return inspect.caller.length;
     }

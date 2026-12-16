@@ -531,14 +531,12 @@ async function* asyncGenerator(flag, value) {
 }
 console.log(
   first({ y: 0 }),
-  first(
-    {
-      get y() {
-        console.log("get");
-        return 1;
-      }
-    }
-  )
+  first({
+    get y() {
+      console.log("get");
+      return 1;
+    },
+  })
     .y
 );
 console.log(written(false, 7), written(true, 7));
@@ -552,28 +550,25 @@ try {
 } catch (error) {
   console.log(error.name);
 }
-const key =
-  {
-    toString() {
-      console.log("key");
-      return "method";
-    }
-  };
+const key = {
+  toString() {
+    console.log("key");
+    return "method";
+  },
+};
 console.log(staticKey(false, key), instanceKey(false, key));
-const left =
-  {
-    valueOf() {
-      console.log("left");
-      return 1;
-    }
-  };
-const right =
-  {
-    valueOf() {
-      console.log("right");
-      return 2;
-    }
-  };
+const left = {
+  valueOf() {
+    console.log("left");
+    return 1;
+  },
+};
+const right = {
+  valueOf() {
+    console.log("right");
+    return 2;
+  },
+};
 console.log(relation(false, left, right), nested(false, 5));
 console.log(
   asynchronous.name,

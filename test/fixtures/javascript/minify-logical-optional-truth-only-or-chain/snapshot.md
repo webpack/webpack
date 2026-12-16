@@ -72,16 +72,14 @@ function test(o) {
   0 || (t = o.ref) != null && t.run() || console.log("fallback");
 }
 test({ ref: null });
-test(
-  {
-    ref: {
-      run() {
-        console.log("run");
-        return false;
-      }
-    }
-  }
-);
+test({
+  ref: {
+    run() {
+      console.log("run");
+      return false;
+    },
+  },
+});
 ```
 
 ## prints {"mode":"minify"}: code

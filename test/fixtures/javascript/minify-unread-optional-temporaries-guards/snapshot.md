@@ -578,7 +578,7 @@ Program[0,1951] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var result;
     var seen = [];
     function getFn() {
@@ -599,8 +599,9 @@ Program[0,1951] sourceType="module"
     console.log(JSON.stringify(result));
   }
 )();
+
 (
-  function() {
+  function () {
     var result;
     function callee() {
       return callee.caller === foo;
@@ -614,17 +615,17 @@ Program[0,1951] sourceType="module"
     console.log(JSON.stringify(result));
   }
 )();
+
 (
-  function() {
+  function () {
     var result;
     var seen = [];
-    var o =
-      {
-        get f() {
-          seen.push("get");
-          return null;
-        }
-      };
+    var o = {
+      get f() {
+        seen.push("get");
+        return null;
+      },
+    };
     function foo() {
       let t;
       return (t = o.f) == null ? void 0 : t(seen.push("arg"));
@@ -633,17 +634,17 @@ Program[0,1951] sourceType="module"
     console.log(JSON.stringify(result));
   }
 )();
+
 (
-  function() {
+  function () {
     var result;
     var seen = [];
-    var o =
-      {
-        get f() {
-          seen.push("get");
-          throw Error("boom");
-        }
-      };
+    var o = {
+      get f() {
+        seen.push("get");
+        throw Error("boom");
+      },
+    };
     function foo() {
       let t;
       return (t = o.f) == null ? void 0 : t();
@@ -656,8 +657,9 @@ Program[0,1951] sourceType="module"
     console.log(JSON.stringify(result));
   }
 )();
+
 (
-  function() {
+  function () {
     var result;
     function foo(o) {
       let t;
@@ -665,18 +667,17 @@ Program[0,1951] sourceType="module"
       return [a, t === o.f];
     }
     result =
-      foo(
-        {
-          f() {
-            return 3;
-          }
-        }
-      );
+      foo({
+        f() {
+          return 3;
+        },
+      });
     console.log(JSON.stringify(result));
   }
 )();
+
 (
-  function() {
+  function () {
     var result;
     function foo(a, b) {
       var t;
@@ -690,26 +691,26 @@ Program[0,1951] sourceType="module"
         {
           f() {
             return 1;
-          }
+          },
         },
         {
           f() {
             return 2;
-          }
+          },
         }
       );
     console.log(JSON.stringify(result));
   }
 )();
+
 (
-  function() {
+  function () {
     var result;
-    var o =
-      {
-        f() {
-          return 4;
-        }
-      };
+    var o = {
+      f() {
+        return 4;
+      },
+    };
     function foo(t) {
       let a = (t = o.f) == null ? void 0 : t();
       return [a, arguments[0] === o.f];
@@ -718,17 +719,17 @@ Program[0,1951] sourceType="module"
     console.log(JSON.stringify(result));
   }
 )();
+
 (
-  function() {
+  function () {
     var result;
     var seen = [];
-    var o =
-      {
-        get mode() {
-          seen.push(this === o);
-          return "x";
-        }
-      };
+    var o = {
+      get mode() {
+        seen.push(this === o);
+        return "x";
+      },
+    };
     function component() {
       seen.push(component.caller === reader);
       return o;

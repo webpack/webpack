@@ -84,7 +84,7 @@ Program[0,259] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var U = "undefined", seen = [];
     function check(value) {
       return typeof value === U;

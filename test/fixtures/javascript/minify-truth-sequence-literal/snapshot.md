@@ -290,6 +290,7 @@ function conditional(stop) {
   events.push("tail");
   return events.join("|");
 }
+
 function unreachableTail() {
   var events = [];
   do {
@@ -300,6 +301,7 @@ function unreachableTail() {
   events.push("tail");
   return events.join("|");
 }
+
 function nestedTargets() {
   var events = [];
   do {
@@ -327,6 +329,7 @@ function nestedTargets() {
   events.push("tail");
   return events.join("|");
 }
+
 function finallyOverrides() {
   var events = [];
   do {
@@ -342,6 +345,7 @@ function finallyOverrides() {
   events.push("tail");
   return events.join("|");
 }
+
 function declarationPrefix() {
   do {
     var value = "local";
@@ -350,6 +354,7 @@ function declarationPrefix() {
   } while (false);
   return value;
 }
+
 console.log(conditional(true));
 console.log(conditional(false));
 console.log(unreachableTail());

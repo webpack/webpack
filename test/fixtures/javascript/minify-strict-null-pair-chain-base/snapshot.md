@@ -393,14 +393,12 @@ console.log(computed(object), computed({ team: null }));
 console.log(captured(object)[0], captured({ team: null })[1]);
 console.log(different(object, { team: void 0 }), different(object, object));
 console.log(
-  bare(
-    {
-      method() {
-        "use strict";
-        return this === void 0;
-      }
-    }
-  )
+  bare({
+    method() {
+      "use strict";
+      return this === void 0;
+    },
+  })
 );
 try {
   bare({ method: null });

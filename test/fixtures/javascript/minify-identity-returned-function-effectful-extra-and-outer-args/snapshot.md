@@ -51,12 +51,12 @@ Program[0,110] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = x => x;
+const id = (x) => x;
 function tick(x) {
   console.log("tick", x);
   return x;
 }
-console.log(id(x => x + 1, tick("extra"))(tick(1)));
+console.log(id((x) => x + 1, tick("extra"))(tick(1)));
 ```
 
 ## prints {"mode":"minify"}: code

@@ -77,7 +77,7 @@ Program[0,215] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const f = x => () => ({ x: x });
+const f = (x) => () => ({ x: x });
 const a = f(2), b = f(2);
 globalThis.result = [a(), b()];
 console.log(

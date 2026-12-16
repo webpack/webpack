@@ -54,7 +54,7 @@ Program[0,173] sourceType="module"
 function f() {
   do {
     (
-      function() {
+      function () {
         return "use strict";
       }
     )();

@@ -109,7 +109,7 @@ Program[0,249] sourceType="module"
       }
     }
     try {
-      new Outer;
+      new Outer();
     } catch (error) {
       events.push(error.name);
     }

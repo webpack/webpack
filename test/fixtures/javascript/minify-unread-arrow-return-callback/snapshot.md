@@ -52,13 +52,11 @@ Program[0,201] sourceType="module"
 
 ```
 ((unused, callback) => callback())(0, () => console.log("effect"));
-((unused, callback) => callback())(
-  0,
-  () => {
-    console.log("before error");
-    throw new Error("stop");
-  }
-);
+
+((unused, callback) => callback())(0, () => {
+  console.log("before error");
+  throw new Error("stop");
+});
 ```
 
 ## prints {"mode":"minify"}: code

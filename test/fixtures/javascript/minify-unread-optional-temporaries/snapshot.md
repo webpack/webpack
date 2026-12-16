@@ -196,7 +196,7 @@ Program[0,1198] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     const events = [];
     const receiver = {};
     function detached() {
@@ -225,13 +225,12 @@ Program[0,1198] sourceType="module"
     }
     console.log(invoke(), events.join(","));
     events.length = 0;
-    const componentValue =
-      {
-        get mode() {
-          events.push("mode");
-          return "EXPLICIT";
-        }
-      };
+    const componentValue = {
+      get mode() {
+        events.push("mode");
+        return "EXPLICIT";
+      },
+    };
     function component() {
       events.push(component.caller === reader);
       return componentValue;

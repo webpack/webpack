@@ -159,11 +159,10 @@ Program[0,432] sourceType="module"
     }
     class Outer extends Base {
       constructor() {
-        later =
-          () => {
-            super();
-            test() ? this.k = 1 : this.k = 2;
-          };
+        later = () => {
+          super();
+          test() ? this.k = 1 : this.k = 2;
+        };
         try {
           this;
           events.push("bad outer this");
@@ -173,7 +172,7 @@ Program[0,432] sourceType="module"
         return { tag: "returned" };
       }
     }
-    let result = new Outer;
+    let result = new Outer();
     events.push(result.tag);
     later();
     console.log(events.join(","));

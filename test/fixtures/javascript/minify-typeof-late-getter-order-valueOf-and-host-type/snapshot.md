@@ -103,23 +103,21 @@ Program[0,373] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var UNDEFINED = "undefined",
     seen = [],
-    value =
-      {
-        valueOf() {
-          seen.push("bad valueOf");
-          return 0;
-        }
+    value = {
+      valueOf() {
+        seen.push("bad valueOf");
+        return 0;
       },
-    holder =
-      {
-        get item() {
-          seen.push("get");
-          return value;
-        }
-      };
+    },
+    holder = {
+      get item() {
+        seen.push("get");
+        return value;
+      },
+    };
     console.log(
       typeof holder.item === UNDEFINED,
       typeof holder.item !== UNDEFINED,

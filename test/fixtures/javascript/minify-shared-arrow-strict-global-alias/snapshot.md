@@ -65,11 +65,10 @@ Program[0,165] sourceType="module"
 ```
 "use strict";
 var seen = false, reentryValue;
-var f =
-  x => {
-    g();
-    return x;
-  };
+var f = (x) => {
+  g();
+  return x;
+};
 function g() {
   if (!seen) {
     seen = true;
