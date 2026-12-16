@@ -12,3 +12,13 @@ stats.toString(
 		errorStacks: true
 	})
 );
+
+//! library
+//! @license MIT
+;(function (global, factory) {
+	global.result = factory();
+})(this, function () {
+	var value;
+	//! retained factory comment
+	return value;
+});
