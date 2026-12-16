@@ -1,5 +1,15 @@
 import cjs from "./cjs";
 import { box, dynamicKey } from "./esm";
+import {
+	getConstants,
+	writeArrayElement,
+	writeArrayRest,
+	writeLoopObjectRest,
+	writeMultipleTargets,
+	writeObjectProperty,
+	writeObjectRest,
+	writeWithDefaultAndComputedRead
+} from "./namespace-write";
 import { run } from "./self-exports";
 
 it("should walk member targets in object rest assignments", () => {
@@ -34,4 +44,15 @@ it("should walk member targets in object rest assignments", () => {
 		nested: { x: 10, y: 20 },
 		loop: { k: 2 }
 	});
+});
+
+it("should keep constant namespace members as throwing targets in destructuring writes", () => {
+	expect(writeObjectRest).toThrow(TypeError);
+	expect(writeArrayElement).toThrow(TypeError);
+	expect(writeArrayRest).toThrow(TypeError);
+	expect(writeObjectProperty).toThrow(TypeError);
+	expect(writeLoopObjectRest).toThrow(TypeError);
+	expect(writeMultipleTargets).toThrow(TypeError);
+	expect(writeWithDefaultAndComputedRead).toThrow(TypeError);
+	expect(getConstants()).toEqual({ constant: 1, other: 2, defaultValue: 3 });
 });
