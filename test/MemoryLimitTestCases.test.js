@@ -1,50 +1,90 @@
 "use strict";
 
-/** @import { Stats, Configuration, Compiler, MultiCompiler } from "../" */
+/** @import { Stats } from "../" */
 
 require("./helpers/warmup-webpack");
 
+const os = require("os");
 const path = require("path");
 const fs = require("graceful-fs");
 const rimraf = require("rimraf");
 const webpack = require("..");
-const captureStdio = require("./helpers/captureStdio");
 const expectNoDeprecations = require("./helpers/expectNoDeprecations");
 
-const toMiB = (/** @type {number} */ bytes) =>
-	`${Math.round(bytes / 1024 / 1024)}MiB`;
-const base = path.join(__dirname, "memoryLimitCases");
-const outputBase = path.join(__dirname, "js", "memoryLimit");
-const tests = fs
-	.readdirSync(base)
-	.filter(
-		(testName) =>
-			fs.existsSync(path.join(base, testName, "index.js")) ||
-			fs.existsSync(path.join(base, testName, "webpack.config.js"))
-	)
-	.filter((testName) => {
-		const testDirectory = path.join(base, testName);
-		const filterPath = path.join(testDirectory, "test.filter.js");
-		if (fs.existsSync(filterPath) && !require(filterPath)()) {
-			// eslint-disable-next-line jest/no-disabled-tests, jest/valid-describe-callback
-			describe.skip(testName, () => it("filtered"));
+const HEAP_SIZE_LIMIT_BYTES = 250 * 1024 * 1024;
 
-			return false;
-		}
-		return true;
+/**
+ * Creates nested objects and coordinate arrays comparable to the original JSON workload.
+ * @param {number} geometryCount number of polygon objects
+ * @param {number} arcCount number of coordinate arrays
+ * @param {number} pointsPerArc average number of coordinate pairs per arc
+ * @returns {string} serialized JSON
+ */
+const createJson = (geometryCount, arcCount, pointsPerArc) =>
+	JSON.stringify({
+		type: "Topology",
+		objects: {
+			polygons: {
+				type: "GeometryCollection",
+				geometries: Array.from({ length: geometryCount }, (_, index) => ({
+					type: "Polygon",
+					arcs: [
+						Array.from(
+							{ length: 3 + (index % 6) },
+							(_, arc) => ((index + arc) % arcCount) * (arc % 2 ? -1 : 1)
+						)
+					],
+					properties: {
+						id: String(24000000 + index),
+						dp: index * 3,
+						de: index % 5
+					}
+				}))
+			}
+		},
+		arcs: Array.from({ length: arcCount }, (_, index) =>
+			Array.from({ length: pointsPerArc + (index % 5) - 2 }, (_, point) => [
+				(index % 100) - 50,
+				(point % 100) - 50
+			])
+		),
+		box: [-74, 45, -73, 46],
+		transform: { scale: [0.00005, 0.00003], translate: [-74, 45] }
 	});
 
-/** @typedef {{ toString(): string, toStringRaw(): string, restore(): void, data: string[], reset(): void }} CapturedStdio */
+/**
+ * Writes seven JSON modules without retaining their generated data during the build.
+ * @param {string} directory temporary project directory
+ * @returns {void}
+ */
+const createFixtures = (directory) => {
+	const sourceDirectory = path.join(directory, "src");
+	fs.mkdirSync(sourceDirectory);
+	fs.writeFileSync(
+		path.join(directory, "index.js"),
+		'const ctx = require.context("./src", false, /\\.json$/);\n'
+	);
+	fs.writeFileSync(path.join(sourceDirectory, "1.json"), createJson(1, 1, 253));
+	const json = createJson(3200, 8600, 6);
+	for (let index = 2; index <= 7; index++) {
+		fs.writeFileSync(path.join(sourceDirectory, `${index}.json`), json);
+	}
+};
 
 expectNoDeprecations();
 
 describe("MemoryLimitTestCases", () => {
 	jest.setTimeout(40000);
-	/** @type {CapturedStdio} */
-	let stderr;
+	/** @type {string} */
+	let directory;
 
 	beforeEach(() => {
-		stderr = captureStdio(process.stderr, true);
+		// Module resources resolve symlinks, including macOS's temporary directory.
+		directory = fs.realpathSync(
+			fs.mkdtempSync(path.join(os.tmpdir(), "webpack-memory-limit-"))
+		);
+		createFixtures(directory);
+		// Exclude fixture generation from the build's heap-growth measurement.
 		if (global.gc) {
 			global.gc();
 			global.gc();
@@ -52,117 +92,52 @@ describe("MemoryLimitTestCases", () => {
 	});
 
 	afterEach(() => {
-		stderr.restore();
+		rimraf.sync(directory);
 	});
 
-	for (const testName of tests) {
-		/** @type {{ heapSizeLimitBytes: number, validate?: (stats: Stats, stderr: string) => void }} */
-		let testConfig = {
-			heapSizeLimitBytes: 250 * 1024 * 1024
-		};
-		try {
-			// try to load a test file
-			testConfig = Object.assign(
-				testConfig,
-				require(path.join(base, testName, "test.config.js"))
-			);
-		} catch (_err) {
-			// ignored
-		}
-		const size = toMiB(testConfig.heapSizeLimitBytes);
-
-		// eslint-disable-next-line no-loop-func
-		it(`should build ${JSON.stringify(testName)} with heap limit of ${size}`, (done) => {
-			const outputDirectory = path.join(outputBase, testName);
-			rimraf.sync(outputDirectory);
-			fs.mkdirSync(outputDirectory, { recursive: true });
-			/** @type {Configuration} */
-			let options = {
-				mode: "development",
-				entry: "./index",
-				output: {
-					filename: "bundle.js"
-				}
-			};
-			if (fs.existsSync(path.join(base, testName, "webpack.config.js"))) {
-				options = require(path.join(base, testName, "webpack.config.js"));
-			}
-
-			const resolvedOptions = /** @type {Configuration[]} */ (
-				Array.isArray(options) ? options : [options]
-			);
-			for (const options of resolvedOptions) {
-				if (!options.context) options.context = path.join(base, testName);
-				if (!options.output) options.output = options.output || {};
-				if (!options.output.path) options.output.path = outputDirectory;
-				if (!options.plugins) options.plugins = [];
-				if (!options.optimization) options.optimization = {};
-				if (options.optimization.minimize === undefined) {
-					options.optimization.minimize = false;
-				}
-			}
-			const heapSizeStart = process.memoryUsage().heapUsed;
-			const c = webpack(options);
-			// a config exporting an array builds a multi compiler
-			const cMulti = /** @type {Compiler | MultiCompiler} */ (c);
-			const compilers = "compilers" in cMulti ? cMulti.compilers : [c];
-			for (const c of compilers) {
-				const ifs = /** @type {NonNullable<typeof c.inputFileSystem>} */ (
-					c.inputFileSystem
-				);
-				c.inputFileSystem = Object.create(ifs);
-				/** @type {NonNullable<typeof c.inputFileSystem>} */ (
-					c.inputFileSystem
-				).readFile = function readFile() {
-					// eslint-disable-next-line prefer-rest-params
-					const args = Array.prototype.slice.call(arguments);
-					const callback = args.pop();
-					// forwards whichever arguments the caller passed
-					Reflect.apply(ifs.readFile, ifs, [
-						...args,
-						(
-							/** @type {Error | null} */ err,
-							/** @type {Buffer | undefined} */ result
-						) => {
-							if (err) return callback(err);
-							if (!/\.(?:js|json|txt)$/.test(args[0])) {
-								return callback(null, result);
-							}
-							callback(
-								null,
-								/** @type {Buffer} */ (result)
-									.toString("utf8")
-									.replace(/\r/g, "")
-							);
-						}
-					]);
-				};
-			}
-			c.run((err, _stats) => {
-				if (err) return done(err);
-				const stats = /** @type {Stats} */ (_stats);
-				expect(stats.hasErrors()).toBe(testName.endsWith("error"));
-				if (!testName.endsWith("error") && stats.hasErrors()) {
-					return done(
-						new Error(
-							stats.toString({
-								all: false,
-								errors: true,
-								errorStack: true,
-								errorDetails: true
-							})
-						)
-					);
-				}
-				const heapUsed = process.memoryUsage().heapUsed - heapSizeStart;
-				if (heapUsed > testConfig.heapSizeLimitBytes) {
-					return done(
-						new Error(`Out of memory limit with ${toMiB(heapUsed)} heap used`)
-					);
-				}
-				if (testConfig.validate) testConfig.validate(stats, stderr.toString());
-				done();
-			});
+	it('should build "json" with heap limit of 250MiB', async () => {
+		const heapSizeStart = process.memoryUsage().heapUsed;
+		const compiler = webpack({
+			mode: "development",
+			context: directory,
+			entry: "./index",
+			output: {
+				path: path.join(directory, "dist"),
+				filename: "bundle.js"
+			},
+			optimization: { minimize: false }
 		});
-	}
+		try {
+			/** @type {Promise<Stats>} */
+			const build = new Promise((resolve, reject) => {
+				compiler.run((err, stats) => {
+					if (err) return reject(err);
+					resolve(/** @type {Stats} */ (stats));
+				});
+			});
+			const stats = await build;
+			const heapUsed = process.memoryUsage().heapUsed - heapSizeStart;
+			expect(heapUsed).toBeLessThanOrEqual(HEAP_SIZE_LIMIT_BYTES);
+			expect(stats.toJson({ all: false, errors: true }).errors).toEqual([]);
+			expect(
+				[...stats.compilation.modules]
+					.filter((module) => module.type === "json")
+					.map((module) => module.nameForCondition())
+					.sort()
+			).toEqual(
+				Array.from({ length: 7 }, (_, index) =>
+					path.join(directory, "src", `${index + 1}.json`)
+				)
+			);
+		} finally {
+			/** @type {Promise<void>} */
+			const close = new Promise((resolve, reject) => {
+				compiler.close((err) => {
+					if (err) return reject(err);
+					resolve();
+				});
+			});
+			await close;
+		}
+	});
 });
