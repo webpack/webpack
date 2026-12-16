@@ -1,6 +1,27 @@
-function expected() {
+function expectedMultiply() {
 	try {
 		1n * 1;
+	} catch (error) {
+		return error.message;
+	}
+}
+function expectedReverse() {
+	try {
+		1 * 1n;
+	} catch (error) {
+		return error.message;
+	}
+}
+function expectedDivide() {
+	try {
+		1n / 1;
+	} catch (error) {
+		return error.message;
+	}
+}
+function expectedSubtract() {
+	try {
+		1n - 0;
 	} catch (error) {
 		return error.message;
 	}
@@ -50,10 +71,10 @@ function converted(value) {
 	}
 }
 console.log(
-	multiply(1n) === expected(),
-	reverse(1n) === expected(),
-	divide(1n) === expected(),
-	subtract(1n) === expected()
+	multiply(1n) === expectedMultiply(),
+	reverse(1n) === expectedReverse(),
+	divide(1n) === expectedDivide(),
+	subtract(1n) === expectedSubtract()
 );
 console.log(multiply(2), reverse(2), divide(2), subtract(2));
 console.log(knownNumber(2), knownNumber(1n) === converted(1n));

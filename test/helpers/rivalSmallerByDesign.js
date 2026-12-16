@@ -11,6 +11,13 @@
 const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
+		"Subtracting zero from an unknown BigInt throws a different TypeError message from unary plus; webpack preserves the original conversion error.",
+		[
+			"oxc minifier: ecmascript/is_literal_value.rs:test_binary_expressions:216308f1"
+		]
+	],
+	[
+		"OXC_SMALLER",
 		"Math.pow coerces the imported base before the exponent. Applying unary plus to the exponent first reverses observable valueOf calls.",
 		["swc minifier: fixture/issues/d3-color/1/input.js"]
 	],
