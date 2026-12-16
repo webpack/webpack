@@ -24,3 +24,31 @@ it("should keep the side effects of a test a branch folds", () => {
 it("should evaluate a condition a logical expression wraps", () => {
 	expect(require(true && (useA ? "./a" : "./b"))).toBe("a");
 });
+
+it("should keep the side effects of a request a string operation folds", async () => {
+	let calls = 0;
+	const bump = () => {
+		calls++;
+		return true;
+	};
+	expect(require(((bump() || true) ? "./a" : "./b") + "")).toBe("a");
+	expect(require("./" + ((bump() || true) ? "a" : "b"))).toBe("a");
+	expect(
+		typeof require.resolve(((bump() || true) ? "./a" : "./b").concat(""))
+	).not.toBe("undefined");
+	expect((await import(((bump() || true) ? "./a" : "./b") + ".js")).default).toBe(
+		"a"
+	);
+	expect(
+		(await import(useA ? ((bump() || true) ? "./a" : "./b") + ".js" : "./c.js"))
+			.default
+	).toBe("a");
+	expect(calls).toBe(5);
+});
+
+it("should bundle a dependency inside a request a string operation folds", () => {
+	expect(require(((require("./side").ok || true) ? "./a" : "./b") + "")).toBe(
+		"a"
+	);
+	expect(globalThis.__conditionalRequireSide).toBe(1);
+});
