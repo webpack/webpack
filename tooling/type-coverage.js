@@ -1507,16 +1507,25 @@ fs.writeFileSync(
 );
 console.log(report);
 
-// Untyped identifiers are never justified: write a type. A pull request that
-// adds any fails the Types Coverage job. Needs `--base-counts`: `--base` alone
-// has no untyped column, so a real spot would look like growth from zero.
-if (baseCounts && baseCountsFile) {
-	const headUntyped = totalOf(headCounts, "untyped");
-	const baseUntyped = totalOf(baseCounts, "untyped");
-	if (headUntyped > baseUntyped) {
-		console.error(
-			`This pull request adds ${headUntyped - baseUntyped} untyped identifier(s) (${baseUntyped} → ${headUntyped}). Write a type for each; see coverage/types-coverage-spots.md.`
-		);
-		process.exitCode = 1;
+// Untyped identifiers and `Function` are never justified: write a type, a
+// signature for a function. A pull request that adds either fails the Types
+// Coverage job. Untyped needs `--base-counts`: `--base` alone has no untyped column.
+if (baseCounts) {
+	/** @type {[Column, string][]} */
+	const failing = [["Function", "Write the function's signature instead"]];
+	if (baseCountsFile) {
+		failing.push(["untyped", "Write a type for each"]);
+	}
+	for (const [column, remedy] of failing) {
+		const head = totalOf(headCounts, column);
+		const before = totalOf(baseCounts, column);
+		if (head > before) {
+			const label =
+				column === "untyped" ? "untyped identifier(s)" : `\`${column}\`(s)`;
+			console.error(
+				`This pull request adds ${head - before} ${label} (${before} → ${head}). ${remedy}; see coverage/types-coverage-spots.md.`
+			);
+			process.exitCode = 1;
+		}
 	}
 }

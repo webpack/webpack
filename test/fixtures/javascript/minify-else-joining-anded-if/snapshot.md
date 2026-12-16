@@ -183,13 +183,13 @@ function speciesConstructor(original,species){var Constructor;if(Array.isArray(o
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function speciesConstructor(original,species){var Constructor;if(Array.isArray(original))if("function"==typeof(Constructor=original.constructor)&&(Constructor===Array||Array.isArray(Constructor.prototype))||"object"==typeof Constructor&&Constructor&&(Constructor=Constructor[species])===null)Constructor=void 0;return Constructor===void 0?Array:Constructor}function keepsOrTest(a,b,c,d){var value=1;if(a)value=2;else if(b||d)if(c)value=2;return value}console.log(speciesConstructor([],"s")===Array,speciesConstructor({},"s")===Array,keepsOrTest(0,0,1,1),keepsOrTest(0,1,0,0));
+function speciesConstructor(original,species){var Constructor;if(Array.isArray(original))if("function"==typeof(Constructor=original.constructor)&&(Constructor===Array||Array.isArray(Constructor.prototype))||"object"==typeof Constructor&&Constructor&&(Constructor=Constructor[species])===null)Constructor=void 0;return Constructor===void 0?Array:Constructor}function keepsOrTest(a,b,c,d){var value=1;if(a||(b||d)&&c)value=2;return value}console.log(speciesConstructor([],"s")===Array,speciesConstructor({},"s")===Array,keepsOrTest(0,0,1,1),keepsOrTest(0,1,0,0));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function speciesConstructor(original,species){var Constructor;if(Array.isArray(original))if(`function`==typeof(Constructor=original.constructor)&&(Constructor===Array||Array.isArray(Constructor.prototype))||`object`==typeof Constructor&&Constructor&&(Constructor=Constructor[species])===null)Constructor=void 0;return Constructor===void 0?Array:Constructor}function keepsOrTest(a,b,c,d){var value=1;if(a)value=2;else if(b||d)if(c)value=2;return value}console.log(speciesConstructor([],`s`)===Array,speciesConstructor({},`s`)===Array,keepsOrTest(0,0,1,1),keepsOrTest(0,1,0,0));
+function speciesConstructor(original,species){var Constructor;if(Array.isArray(original))if(`function`==typeof(Constructor=original.constructor)&&(Constructor===Array||Array.isArray(Constructor.prototype))||`object`==typeof Constructor&&Constructor&&(Constructor=Constructor[species])===null)Constructor=void 0;return Constructor===void 0?Array:Constructor}function keepsOrTest(a,b,c,d){var value=1;if(a||(b||d)&&c)value=2;return value}console.log(speciesConstructor([],`s`)===Array,speciesConstructor({},`s`)===Array,keepsOrTest(0,0,1,1),keepsOrTest(0,1,0,0));
 ```
 
 ## prints {"mode":"copy"}: code

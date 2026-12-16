@@ -71,13 +71,13 @@ const miniDynamics=()=>{if(true){let url="api";url+="/";return new String(url).c
 ## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":false}: code
 
 ```
-let url=new String("api/").concat(20);console.log(url);
+console.log(new String("api/").concat(20));
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":true,"toplevel":true,"passes":10},"mangle":true}: code
 
 ```
-let url=new String("api/").concat(20);console.log(url);
+console.log(new String("api/").concat(20));
 ```
 
 ## prints {"mode":"copy"}: code

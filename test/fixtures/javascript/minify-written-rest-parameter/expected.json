@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "(()=>{console.log",
+		"contains": "try{let e=new class{constructor(e)",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: a second compressing pass flattens the arrow after dropping its unused rest assignment"
+		"why": "known bug: a second pass removes the zero-argument arrow call left after unused rest-parameter removal."
 	}
 ]

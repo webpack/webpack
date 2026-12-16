@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){a.push(\"two\")}(),function(){switch(1){case e:func",
+		"contains": "function(){a.push(\"two\")}(),function(){switch(1){case e:function",
 		"presets": [
 			"default"
 		],

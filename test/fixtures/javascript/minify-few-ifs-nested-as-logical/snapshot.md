@@ -109,13 +109,13 @@ var log=[];function use(name){log.push(name)}function nested(a,b,c){if(a)if(b)if
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function use(name){log.push(name)}function nested(a,b,c){return a&&b&&c&&use("all"),!a&&!b&&use("none"),a}nested(1,1,1),nested(0,0,0),nested(1,0,1),console.log(log.join());
+var log=[];function use(name){log.push(name)}function nested(a,b,c){return a&&b&&c&&use("all"),a||b||use("none"),a}nested(1,1,1),nested(0,0,0),nested(1,0,1),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function use(name){log.push(name)}function nested(a,b,c){return a&&b&&c&&use(`all`),!a&&!b&&use(`none`),a}nested(1,1,1),nested(0,0,0),nested(1,0,1),console.log(log.join());
+var log=[];function use(name){log.push(name)}function nested(a,b,c){return a&&b&&c&&use(`all`),a||b||use(`none`),a}nested(1,1,1),nested(0,0,0),nested(1,0,1),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

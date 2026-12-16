@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){o(n())}();console.log(t),n(),function(n){o(this===void 0,n)",
+		"contains": ";(function(){o(n())})();console.log(void 0)",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known bug: a second pass inlines the remaining statement-only IIFE and joins its effects with adjacent expressions."
 	}
 ]

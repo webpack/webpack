@@ -329,7 +329,7 @@ const events=[],base={get value(){return events.push("get:"+this.tag),this.data}
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let e=[],t={get value(){return e.push("get:"+this.tag),this.data},set value(t){e.push("set:"+this.tag),this.data=t},read(){return this.value}},a={__proto__:t,tag:"object",data:2,read(){return super.read()},write(e){super.value=e}},r={__proto__:t,tag:"other",data:4};console.log(a.read(),a.read.call(r)),a.write.call(r,6),console.log(r.data,a.data,e.join("|"));class s{#e=7;read(){return()=>this.#e}has(e){return#e in e}}let o=new s,c=o.read();console.log(c.call({}),o.has(o),o.has({}),o.has(new Proxy(o,{})));try{s.prototype.read.call({})()}catch(e){console.log(e.name)}
+let e=[],t={get value(){return e.push("get:"+this.tag),this.data},set value(t){e.push("set:"+this.tag),this.data=t},read(){return this.value}},a={__proto__:t,tag:"object",data:2,read(){return super.read()},write(e){super.value=e}},r={__proto__:t,tag:"other",data:4};console.log(a.read(),a.read.call(r)),a.write.call(r,6),console.log(r.data,a.data,e.join("|"));class s{#e=7;read(){return()=>this.#e}has(e){return#e in e}}let o=new s;console.log(o.read().call({}),o.has(o),o.has({}),o.has(new Proxy(o,{})));try{s.prototype.read.call({})()}catch(e){console.log(e.name)}
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

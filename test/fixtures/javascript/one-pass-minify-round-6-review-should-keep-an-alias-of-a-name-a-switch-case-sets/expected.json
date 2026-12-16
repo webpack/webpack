@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "let c=n;return}}(),console.log(\"no\")}catch(n){console.log(n.",
+		"contains": "let c=n;return}}(),console.log(\"no\")}catch(n){console.log(n.name",
 		"presets": [
 			"default"
 		],

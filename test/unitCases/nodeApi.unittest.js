@@ -14,7 +14,7 @@ describe("nodeApi", () => {
 
 	/**
 	 * Runs `fn` while `process.getBuiltinModule` is `value`, then restores it.
-	 * @param {((id: string) => unknown) | undefined} value the stand-in
+	 * @param {((id: string) => typeof util) | undefined} value the stand-in
 	 * @param {() => void} fn the code to run
 	 */
 	const withGetBuiltinModule = (value, fn) => {
@@ -213,7 +213,7 @@ describe("nodeApi format", () => {
 				const quoted =
 					typeof value === "string" && /^%[oO]$/.test(template.trim());
 				if (quoted) continue;
-				/** @type {[string, ...EXPECTED_ANY[]][]} */
+				/** @type {[string, ...(typeof VALUES)[number][]][]} */
 				const calls = [
 					[template],
 					[template, value],
@@ -269,7 +269,8 @@ describe("nodeApi format", () => {
 		});
 
 		it("should print a circular value as [Circular]", () => {
-			/** @type {{ self?: object }} */
+			/** @typedef {{ self?: Circular }} Circular */
+			/** @type {Circular} */
 			const circular = {};
 			circular.self = circular;
 			expect(formatInBrowser("%j", circular)).toBe("[Circular]");

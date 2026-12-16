@@ -159,7 +159,7 @@ var made=new(function(a){return function Made(){this.a=a}}(7));console.log(made.
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var made=new function(){this.a=7};console.log(made.a),console.log((new function(){this.b=2}).b),console.log(new class{constructor(c){this.c=c}}(3).c),console.log(new function(d){this.d=d}(4).d);
+console.log((new function(){this.a=7}).a),console.log((new function(){this.b=2}).b),console.log(new class{constructor(c){this.c=c}}(3).c),console.log(new function(d){this.d=d}(4).d);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

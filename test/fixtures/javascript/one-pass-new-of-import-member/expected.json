@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(e){if(e)new(import(\"./a\").y),new(import(\"./b\").y),new(import",
+		"contains": "!function(e){if(e)new(import(",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known bug: a second pass inlines the wrapper after its guarded import-member constructions have been printed."
 	}
 ]

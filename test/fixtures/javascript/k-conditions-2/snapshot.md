@@ -86,7 +86,7 @@ f((a&1)!=0);f((a|b)!==0);f(~a!=0);f(a<<1!=0);x=y+((a&1)!=0);x=c?(a&1)!=0:(b&1)!=
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-f(!!(a&1)),f((a|b)!==0),f(!!~a),f(a<<1!=0),x=y+((a&1)!=0),x=c?(a&1)!=0:(b&1)!=0;
+f(!!(a&1)),f((a|b)!==0),f(!!~a),f(a<<1!=0),x=y+((a&1)!=0),x=!!(c?a&1:b&1);
 ```
 
 ## prints {"mode":"copy"}: code

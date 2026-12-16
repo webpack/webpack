@@ -136,13 +136,13 @@ function empty(){const value={...null&&{}};console.log(value)}function kept(x){c
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function empty(){console.log({})}function kept(x){console.log({a:1})}function missing(){console.log({})}function read(x){let value={...x&&{}};console.log(value)}empty(),kept(),missing(),read({b:2});
+function empty(){console.log({})}function kept(x){console.log({a:1})}function missing(){console.log({})}function read(x){console.log({...x&&{}})}empty(),kept(),missing(),read({b:2});
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-function empty(){console.log({})}function kept(o){console.log({a:1})}function missing(){console.log({})}function read(o){let n={...o&&{}};console.log(n)}empty(),kept(),missing(),read({b:2});
+function empty(){console.log({})}function kept(o){console.log({a:1})}function missing(){console.log({})}function read(o){console.log({...o&&{}})}empty(),kept(),missing(),read({b:2});
 ```
 
 ## prints {"mode":"copy"}: code

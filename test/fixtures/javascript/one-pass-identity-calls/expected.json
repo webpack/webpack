@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n===n),console.log((0,n.m)(),d(),(0,n.m)());let e=o(function",
+		"contains": "n===n),console.log((0,n.m)(),d(),(0,n.m)()),console.log(o(functi",
 		"presets": [
 			"default"
 		],

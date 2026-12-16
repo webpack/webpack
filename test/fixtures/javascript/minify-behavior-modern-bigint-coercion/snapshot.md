@@ -190,7 +190,7 @@ const events=[],value={[Symbol.toPrimitive]:hint=>(events.push(hint),2n)};consol
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-let o=[],e={[Symbol.toPrimitive]:e=>(o.push(e),2n)};console.log(e+3n,e<3,e==2,333n,-8n,~0n);try{console.log(e+3)}catch(o){console.log(o.name)}try{console.log(+e)}catch(o){console.log(o.name)}let n={[e]:4};console.log(n[2],o.join("|")),console.log(Object.is(-0,-0),Object.is(0,-0),1/-0,65535);
+let o=[],e={[Symbol.toPrimitive]:e=>(o.push(e),2n)};console.log(e+3n,e<3,e==2,333n,-8n,~0n);try{console.log(e+3)}catch(o){console.log(o.name)}try{console.log(+e)}catch(o){console.log(o.name)}console.log({[e]:4}[2],o.join("|")),console.log(Object.is(-0,-0),Object.is(0,-0),1/-0,65535);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code

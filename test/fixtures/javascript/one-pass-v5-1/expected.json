@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "l(\"\"));function e(l){var e;if(l)e=\"set\";return e}console.log",
+		"contains": "l(\"\"));function e(l){var e;if(l)e=\"set\";return e}console.log(e(1",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Joining branch assignments exposes constant return values after call folding has run; a second pass folds those calls."
 	}
 ]

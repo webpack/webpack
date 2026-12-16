@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!(!(l,g>0)||!l.c&&!l.d))e.push(\"grouped\"),e.push(g)}e.push(funct",
+		"contains": "!(!(l,g>0)||!l.c&&!l.d))e.push(",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "known bug: a second pass pushes the outer negation through the parenthesized logical expression."
 	}
 ]

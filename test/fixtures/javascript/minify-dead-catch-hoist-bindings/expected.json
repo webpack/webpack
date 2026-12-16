@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "=2)}return",
+		"contains": "var e;return e}),console.log(\"outside binding\",outer),console.ru",
 		"presets": [
 			"default"
 		],
-		"why": "known gap: a surviving catch assignment is still counted before its read prints as a constant, so another pass removes the now-unused assignment"
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

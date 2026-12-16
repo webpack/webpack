@@ -1,0 +1,14 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only",
+    "presets": ["default"],
+    "why": "Name ranking uses source frequencies before compression, so a second pass changes only local names."
+  },
+  {
+    "relation": "second pass",
+    "contains": ".send(void 0)",
+    "presets": ["default"],
+    "why": "Inlining the standalone call leaves its effect and final call as adjacent statements; a second pass joins them into a sequence."
+  }
+]

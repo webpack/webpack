@@ -10,7 +10,9 @@
 	{
 		"relation": "second pass",
 		"contains": "if(!(r++>0))n=1}(),console.log(n);",
-		"presets": ["default"],
-		"why": "known gap: an effectful initializer keeps its early exit, and another pass sees the inverted guard as a logical expression"
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

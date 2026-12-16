@@ -1,0 +1,1 @@
+[{"mode":"minify","mangle":false,"behavior":true},{"mode":"minify","compress":{"keep_infinity":true},"mangle":false,"behavior":true}]

@@ -2873,7 +2873,7 @@ describe("JavaScript node path edits — a name an edit sets while mangling", ()
 	 * @param {string} suffix the fixture's name after the describe's
 	 * @param {string} from the name to set
 	 * @param {string} to what to set it to
-	 * @param {boolean | object} compress whether and how it compresses
+	 * @param {boolean | import("../../../lib/javascript/syntax-printer").GivenCompressOptions} compress whether and how it compresses
 	 * @returns {string} the printed text
 	 */
 	const renaming = (suffix, from, to, compress) =>

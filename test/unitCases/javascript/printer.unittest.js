@@ -487,7 +487,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 					),
 					{
 						mode: "minify",
-						compress: { toplevel: false },
+						compress: { toplevel: false, negateIife: true },
 						mangle: false,
 						source: "a.js"
 					}
@@ -516,6 +516,29 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		expect(joined.map.mappings).toMatchSnapshot();
 	});
 
+	it("should map a dropped initializer after removing its expression parentheses", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = fixture(
+			"javascript",
+			"minify-second-pass-sequence-declarator-read-once"
+		);
+		const options = { compress: {}, mangle: false };
+		const plain = minifyOnePass(source, options).code;
+		expect(plain).toBe('console.log((console.log("REQUIRE"),1));');
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(source, {
+				...options,
+				mode: "minify",
+				source: "input.js",
+				content: source
+			})
+		);
+		expect(mapped.code).toBe(plain);
+		const segments = decodeLine(mapped.map.mappings);
+		expect(segments.get(plain.indexOf("console.log"))).toEqual([2, 1]);
+		// The inlined call maps where its sequence opens, to `f()`.
+		expect(segments.get(plain.indexOf("(console.log"))).toEqual([1, 11]);
+	});
 	it("should map every statement a sequence joins, into a `return` too", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
 		const joined = /** @type {{ code: string, map: { mappings: string } }} */ (
@@ -577,6 +600,20 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		expect(joined.code).toBe("a(),work();");
 		// The guard's cut puts its sequence at -1, which still places what it holds.
 		expect(decodeLine(joined.map.mappings).get(4)).toEqual([2, 1]);
+	});
+
+	it("should map a call after nested negated guards", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const input = fixture("javascript", "minify-maps-nested-negated-guards");
+		const processor = new SourceProcessor();
+		const options = { mode: /** @type {const} */ ("minify"), mangle: false };
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			processor.process(input, { ...options, source: "input.js" })
+		);
+		expect(
+			decodeLine(mapped.map.mappings).get(mapped.code.indexOf("hit"))
+		).toEqual([0, input.indexOf("hit")]);
+		expect(minifyOnePass(input, options).code).toBe("a||b||c||hit();");
 	});
 
 	it("should print a while as for(;t;) alike with a source map, mapping its test", () => {
@@ -645,6 +682,54 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		const segments = decodeLine(spread.map.mappings);
 		expect(segments.get(20)).toEqual([2, 6]);
 		expect(segments.get(39)).toEqual([4, 8]);
+	});
+
+	it.each([
+		{
+			name: "minify-map-joined-guard-slices",
+			positions: [
+				[24, 22],
+				[26, 24],
+				[30, 31],
+				[32, 33],
+				[42, 43]
+			]
+		},
+		{
+			name: "minify-map-nonzero-arm-slices",
+			positions: [
+				[29, 28],
+				[31, 30],
+				[33, 38],
+				[35, 40]
+			]
+		},
+		{
+			name: "minify-map-alike-arm-test-slice",
+			positions: [
+				[21, 32],
+				[26, 37],
+				[29, 47],
+				[35, 53]
+			]
+		}
+	])("should map every retained slice in $name", ({ name, positions }) => {
+		const source = fixture("javascript", name);
+		const options = { compress: {}, mangle: false };
+		const plain = minifyOnePass(source, options);
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+		);
+		expect(mapped.code).toBe(plain.code);
+		const segments = decodeLine(mapped.map.mappings);
+		for (const [generated, original] of positions) {
+			expect(segments.get(generated)).toEqual([0, original]);
+		}
+		if (name === "minify-map-nonzero-arm-slices") {
+			for (const at of [source.indexOf("!==0"), source.lastIndexOf("!==0")]) {
+				expect([...segments.values()]).not.toContainEqual([0, at + 3]);
+			}
+		}
 	});
 
 	it("should map an inlined constant to the value it was declared with", () => {
@@ -6594,6 +6679,266 @@ describe("adjacent return folds", () => {
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code
 		).toBe(code);
+	});
+});
+
+describe("logical assignment bodies", () => {
+	it("should retain console argument temporaries when moving them compresses worse", () => {
+		const source = fixture("javascript", "minify-console-iife-temporary");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain('console.log("failure",detail)');
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should distribute negated tests while retaining operand mappings", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = fixture("javascript", "minify-negated-test-mappings");
+		const options = { compress: {}, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain(
+			'key!="constructor"||!isProto&&hasOwnProperty.call(object,key)'
+		);
+		expect(code).toContain("condition&&!condition(state)");
+		expect(runProgram(code)).toBe(runProgram(source));
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(source, {
+				mode: "minify",
+				...options,
+				source: "input.js",
+				content: source
+			})
+		);
+		expect(mapped.code).toBe(code);
+		const segments = decodeLine(mapped.map.mappings);
+		for (const [printed, original] of [
+			["key!=", "key =="],
+			["isProto&&", "isProto ||"],
+			["hasOwnProperty.call", "hasOwnProperty.call"],
+			["object,key", "object, key"],
+			["condition&&!", "condition ||"],
+			["condition(state)", "condition(state)"]
+		]) {
+			const lines = source.slice(0, source.indexOf(original)).split("\n");
+			expect(segments.get(code.indexOf(printed))).toEqual([
+				lines.length - 1,
+				lines[lines.length - 1].length
+			]);
+		}
+	});
+	it("should keep wrapped guards when their logical spelling does not save bytes", () => {
+		const source = fixture("javascript", "minify-logical-assignment-bodies");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).toContain("if(b)");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should keep wrapped guards before a return when they compress better", () => {
+		const source = fixture("javascript", "minify-guarded-return-wire-size");
+		const options = { compress: { passes: 2 }, mangle: true };
+		const { code } = minifyOnePass(source, options);
+		expect(code.match(/\bif\(/g)).toHaveLength(2);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should preserve lexical scope, key conversion and throwing heritage", () => {
+		const source = fixture(
+			"javascript",
+			"minify-logical-assignment-boundaries"
+		);
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("dead nested catch var hoists", () => {
+	it("should keep the function binding while removing unreachable catch bodies", () => {
+		const source = fixture("javascript", "minify-dead-nested-catch-vars");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain("try{}catch");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should retain live catch writes, initialized bindings and global declarations", () => {
+		const source = fixture("javascript", "minify-dead-nested-catch-boundaries");
+		for (const compress of [
+			{},
+			{ unused: false },
+			{ ie8: true },
+			{ toplevel: true, topRetain: ["untouchedGlobal"] }
+		]) {
+			const options = { compress, mangle: false, module: false, ecma: 2020 };
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
+describe("effectful undefined initializers", () => {
+	it("should keep an effectful undefined binding before another initializer", () => {
+		const source = fixture(
+			"javascript",
+			"minify-effectful-undefined-declaration-group"
+		);
+		const options = { compress: {}, mangle: false, module: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("voided=void object.first");
+		expect(code).not.toContain("only=void");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should keep initializer effects while publishing the undefined result", () => {
+		const source = fixture("javascript", "minify-effectful-undefined-values");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain("var b=");
+		expect(code).not.toContain("void(count=");
+		expect(code).toContain("foo.bar=void 0");
+		expect(code).toContain("]=void 0");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+	it("should retain captures, named deletes, eval and reassigned values", () => {
+		const source = fixture(
+			"javascript",
+			"minify-effectful-undefined-boundaries"
+		);
+		for (const compress of [{}, { unused: false }, { ie8: true }]) {
+			const options = {
+				compress,
+				mangle: false,
+				module: false,
+				ecma: 2020,
+				format: { comments: true }
+			};
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+});
+
+describe("negated test source maps", () => {
+	it("should distribute a negation through nested comparison chains", () => {
+		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const source = fixture("javascript", "minify-negated-comparison-chain");
+		const options = { compress: {}, mangle: false, module: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("if(a!=b&&c!=d||e!=f)");
+		expect(runProgram(code)).toBe(runProgram(source));
+		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
+			new SourceProcessor().process(source, {
+				...options,
+				mode: "minify",
+				source: "input.js",
+				content: source
+			})
+		);
+		expect(mapped.code).toBe(code);
+		const segments = decodeLine(mapped.map.mappings);
+		for (const [printed, original] of [
+			["a!=b", "a == b"],
+			["c!=d", "c == d"],
+			["e!=f", "e == f"]
+		]) {
+			const lines = source.slice(0, source.indexOf(original)).split("\n");
+			expect(segments.get(code.indexOf(printed))).toEqual([
+				lines.length - 1,
+				lines[lines.length - 1].length
+			]);
+		}
+	});
+	/** @type {[string, string, string, number, number][]} */
+	const cases = [
+		["minify-negated-test-maps", "a!==", "b!==", 10, 29],
+		["minify-negated-run-maps", "a&&", "c)", 9, 21]
+	];
+	it.each(cases)(
+		"should preserve negation output and operand mappings for %s",
+		(name, left, right, leftColumn, rightColumn) => {
+			const { SourceProcessor } = require("../../../lib/javascript/syntax");
+			const source = fixture("javascript", name);
+			const options = { compress: {}, mangle: false, ecma: 2020 };
+			const { code } = minifyOnePass(source, options);
+			const mapped =
+				/** @type {{ code: string, map: { mappings: string } }} */ (
+					new SourceProcessor().process(source, {
+						mode: "minify",
+						...options,
+						source: "input.js",
+						content: source
+					})
+				);
+			expect(mapped.code).toBe(code);
+			const segments = decodeLine(mapped.map.mappings);
+			expect(segments.get(code.indexOf(left, code.indexOf("if(")))).toEqual([
+				1,
+				leftColumn
+			]);
+			expect(segments.get(code.indexOf(right, code.indexOf("if(")))).toEqual([
+				1,
+				rightColumn
+			]);
+		}
+	);
+});
+
+describe("empty break loop bodies", () => {
+	it("should move a remaining break test and its leading effects into the header", () => {
+		const source = fixture("javascript", "minify-empty-break-loop-body");
+		const options = { compress: {}, mangle: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).not.toContain(")break");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const boundaries = fixture(
+			"javascript",
+			"minify-empty-break-loop-body-boundaries"
+		);
+		expect(runProgram(minifyOnePass(boundaries, options).code)).toBe(
+			runProgram(boundaries)
+		);
 	});
 });
 

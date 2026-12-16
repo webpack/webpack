@@ -280,7 +280,7 @@ var b=1;function g1(){return b++}console.log(g1()+1);function g2(){return b++}co
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var b=1;console.log(b+++1),console.log(1+b++),console.log(-b++),console.log(b++**2),console.log(typeof b++),console.log(String(b++).length),console.log((b++).toString()),console.log(2-b--),console.log(b--||7,b);var q=b++?"t":"f";console.log(q,b),console.log(1- -b--);var a=0;a++?a+=2:a+=4,console.log(a);
+var b=1;console.log(b+++1),console.log(1+b++),console.log(-b++),console.log(b++**2),console.log(typeof b++),console.log(String(b++).length),console.log((b++).toString()),console.log(2-b--),console.log(b--||7,b),console.log(b++?"t":"f",b),console.log(1- -b--);var a=0;a++?a+=2:a+=4,console.log(a);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
