@@ -539,10 +539,31 @@ const BOX_CORNERS = ["top-left", "top-right", "bottom-right", "bottom-left"];
 const collectShorthandLonghands = () => {
 	/** @type {Map<string, string[]>} */
 	const direct = new Map();
+	const overrides = new Map(SUPPLEMENT.pairLonghandOverrides);
 	for (const [name, property] of Object.entries(properties)) {
 		if (Array.isArray(property.computed)) {
-			direct.set(name, property.computed);
+			direct.set(name, overrides.get(name) || property.computed);
 		}
+	}
+	// CSS Borders 4 pairs each corner's shape and radius; mdn-data only lists
+	// the shape properties. Derive their matching radii from those longhands.
+	for (const shape of Object.keys(properties)) {
+		const name = shape.slice(0, -"-shape".length);
+		if (
+			!shape.startsWith("corner-") ||
+			!shape.endsWith("-shape") ||
+			direct.has(name)
+		) {
+			continue;
+		}
+		const shapes = direct.get(shape) || [shape];
+		direct.set(name, [
+			...shapes,
+			...shapes.map(
+				(longhand) =>
+					`border${longhand.slice("corner".length, -"-shape".length)}-radius`
+			)
+		]);
 	}
 	/** @type {Map<string, Set<string>>} */
 	const closed = new Map();
