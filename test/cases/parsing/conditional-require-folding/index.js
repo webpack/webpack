@@ -69,5 +69,10 @@ it("should walk an import inside a folded context branch once", () => {
 });
 
 it("should resolve a named AMD module a string operation folds", () => {
-	expect(require("./amd")).toEqual({ value: 42, calls: 1 });
+	expect(require("./amd")).toEqual({
+		value: 42,
+		asi: 0,
+		trailingComma: 42,
+		calls: 3
+	});
 });

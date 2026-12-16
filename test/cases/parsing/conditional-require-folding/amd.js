@@ -8,9 +8,13 @@ const bump = () => {
 	return true;
 };
 
-module.exports = {
-	value: require(
-		((bump() || true) ? "conditional-require-folding-local" : "missing") + ""
-	),
-	calls
-};
+const value = require(
+	((bump() || true) ? "conditional-require-folding-local" : "missing") + ""
+);
+let asi = 0
+require(((bump() || true) ? "conditional-require-folding-local" : "missing") + "")
+const trailingComma = require(
+	((bump() || true) ? "conditional-require-folding-local" : "missing") + "",
+);
+
+module.exports = { value, asi, trailingComma, calls };
