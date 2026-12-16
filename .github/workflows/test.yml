@@ -93,9 +93,8 @@ jobs:
         run: |
           yarn validate:changeset
 
-  # What the CSS and HTML printers owe whatever they printed, which no
-  # comparison against another tool can see: being a few bytes off its own best
-  # is not being worse than a rival.
+  # Hold every syntax parser and printer to the relations its own output owes,
+  # independently of comparisons with other tools.
   invariants:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -161,6 +160,12 @@ jobs:
           path: node_modules/.cache/xml-tool-comparison
           key: comparison-corpus-xml-${{ runner.os }}-${{ hashFiles('tooling/comparison/xml-tool-comparison/package.json', 'tooling/comparison/xml-tool-comparison/package-lock.json') }}
 
+      - name: Cache the Markdown comparison corpus
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/markdown-tool-comparison
+          key: comparison-corpus-markdown-${{ runner.os }}-${{ hashFiles('tooling/comparison/markdown-tool-comparison/package.json', 'tooling/comparison/markdown-tool-comparison/package-lock.json') }}
+
       # Fatal here, unlike the equivalence job: that one reads whichever
       # fixtures are there, and this one is the check that the whole corpus
       # stays clean. Retried rather than tolerated, a registry blip being the
@@ -181,6 +186,9 @@ jobs:
       - name: Install the XML comparison corpus
         run: node tooling/retry.js yarn benchmark:xml-tools:setup
 
+      - name: Install the Markdown comparison corpus
+        run: node tooling/retry.js yarn benchmark:markdown-tools:setup
+
       # `--require-corpus`: without it a sweep that lost a fixture reports the
       # findings of the ones it kept and passes, which is coverage lost with
       # nothing to read it off.
@@ -188,7 +196,7 @@ jobs:
         run: yarn test:invariants:css --require-corpus
 
       # One language's finding must not hide another's: each names a repro of
-      # its own and all four are read in the same sitting. `!cancelled()`
+      # its own and all five are read in the same sitting. `!cancelled()`
       # rather than `always()`, so a cancelled run stops here instead of
       # sweeping again.
       - name: HTML printer invariants
@@ -202,6 +210,10 @@ jobs:
       - name: XML parser and printer invariants
         if: ${{ !cancelled() }}
         run: yarn test:invariants:xml --require-corpus
+
+      - name: Markdown parser and printer invariants
+        if: ${{ !cancelled() }}
+        run: yarn test:invariants:markdown --require-corpus
 
   validate-legacy-node:
     runs-on: ubuntu-latest

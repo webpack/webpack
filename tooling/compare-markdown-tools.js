@@ -13,11 +13,7 @@ const fs = require("fs");
 const path = require("path");
 const { pathToFileURL } = require("url");
 const { markdown } = require("..");
-const {
-	mdastEqual,
-	mdastFirstDiff,
-	toMdast
-} = require("../test/helpers/markdownMdast");
+const { mdastFirstDiff, toMdast } = require("../test/helpers/markdownMdast");
 const {
 	STAGES,
 	comparisonHeader,
@@ -25,11 +21,18 @@ const {
 	comparisonTools,
 	compress,
 	filterFrom,
+	findingGroups,
+	idempotence,
 	installPackages,
 	kb,
 	log,
 	measure,
 	measureInWorker,
+	missingReport,
+	purityRelation,
+	sweepExitCode,
+	sweepMode,
+	wantedRespelling,
 	withPrintStages
 } = require("./compare-tools-harness");
 
@@ -75,6 +78,8 @@ const ROOT = path.resolve(__dirname, "..");
 const CACHE_NAME = "markdown-tool-comparison";
 const CACHE = path.join(ROOT, "node_modules/.cache", CACHE_NAME);
 const { SourceProcessor, parser } = markdown.syntax;
+/** @type {string[]} */
+let missingFixtures = [];
 
 const IRONMARK_OPTIONS = {
 	hardBreaks: false,
@@ -503,6 +508,7 @@ const fixtures = () => {
 			source: fs.readFileSync(path.join(ROOT, "README.md"), "utf8")
 		}
 	];
+	missingFixtures = [];
 	for (const name of ["markdown-it", "marked", "prettier"]) {
 		const file = path.join(CACHE, "node_modules", name, "README.md");
 		if (fs.existsSync(file)) {
@@ -511,32 +517,115 @@ const fixtures = () => {
 				dialect: "gfm",
 				source: fs.readFileSync(file, "utf8")
 			});
+		} else {
+			missingFixtures.push(`${name} README`);
 		}
 	}
 	return documents;
 };
 
 /**
- * Offline checks over the benchmark inputs. Fixture-wide checks remain in
- * test/unitCases/markdown/invariants.unittest.js.
+ * The same parser and printer relations as the fixture runner, over the corpus.
  * @param {Fixture[]} documents benchmark inputs
- * @returns {string[]} findings
+ * @returns {import("../test/helpers/syntaxInvariants").InvariantFinding[]} findings with their source and preset
  */
 const invariants = (documents) => {
-	/** @type {string[]} */
+	const {
+		invariantsFor
+	} = require("../test/helpers/syntaxInvariants/markdown");
+	const { INVARIANT_BUDGET } = require("../test/helpers/fixture");
+
+	const wantedRelation = filterFrom("RELATION");
+	const wantedPreset = filterFrom("PRESET");
+	const wantsIdempotence = wantedRelation("idempotence");
+	const wantsMeaning = wantedRelation("meaning");
+	const wantsRespellings = wantedRespelling("thematic-break");
+	/** @type {import("../test/helpers/syntaxInvariants").InvariantFinding[]} */
 	const findings = [];
+	/**
+	 * @param {string} label source label
+	 * @param {string} preset parser or printer preset
+	 * @param {import("../test/helpers/syntaxInvariants/relations").Report[] | null} reports relation findings
+	 * @returns {void}
+	 */
+	const add = (label, preset, reports) => {
+		for (const report of reports || []) {
+			findings.push({ label, preset, report });
+		}
+	};
 	for (const { label, source, dialect } of documents) {
-		const processor = new SourceProcessor();
-		const options = { dialect, mode: /** @type {const} */ ("beautify") };
-		const before = toMdast(source, options);
-		const once = processor.process(source, options).code;
-		const after = toMdast(once, options);
-		if (!mdastEqual(before, after)) {
-			findings.push(`${label}: meaning: ${mdastFirstDiff(before, after)}`);
+		const syntax = invariantsFor({ dialect });
+		const large = source.length > INVARIANT_BUDGET;
+		if (wantedRelation("spans")) add(label, "parse", syntax.spans(source));
+		if (!large && wantedRelation("slices")) {
+			add(label, "parse", syntax.slices(source));
 		}
-		if (processor.process(once, options).code !== once) {
-			findings.push(`${label}: idempotence`);
+		/**
+		 * @param {string} text whole source or truncated prefix
+		 * @param {string} at report label
+		 * @param {boolean=} cut whether only idempotence is asked
+		 * @returns {void}
+		 */
+		const print = (text, at, cut = false) => {
+			const printers = syntax
+				.printers(text)
+				.filter(({ name }) => wantedPreset(`${dialect}/${name}`));
+			for (let index = 0; index < printers.length; index++) {
+				const printer = printers[index];
+				const preset = `${dialect}/${printer.name}`;
+				const { printed, reports } = wantsIdempotence
+					? idempotence({ ...printer, source: text })
+					: { printed: printer.minify(text), reports: [] };
+				add(at, preset, reports);
+				if (printed === null || cut) continue;
+				if (wantsMeaning && printer.keeps !== undefined) {
+					add(at, preset, printer.keeps(text, printed));
+				}
+				if (!large && wantsRespellings && index === 0) {
+					add(at, preset, syntax.respellings(printer, text, printed));
+				}
+			}
+		};
+		if (wantsIdempotence || wantsMeaning || wantsRespellings) {
+			print(source, label);
 		}
+		if (large) continue;
+		const cutSpans = wantedRelation("cut spans");
+		const cutSlices = wantedRelation("cut slices");
+		if (!wantsIdempotence && !cutSpans && !cutSlices) continue;
+		for (const [where, cut] of syntax.cuts(source)) {
+			const at = `${label}, cut ${where}`;
+			if (cutSpans) {
+				add(
+					at,
+					"parse",
+					(syntax.spans(cut) || []).map((report) => ({
+						...report,
+						relation: "cut spans"
+					}))
+				);
+			}
+			if (cutSlices) {
+				add(
+					at,
+					"parse",
+					(syntax.slices(cut) || []).map((report) => ({
+						...report,
+						relation: "cut slices"
+					}))
+				);
+			}
+			if (wantsIdempotence) print(cut, at, true);
+		}
+	}
+	if (wantedRelation("purity")) {
+		const { reports } = purityRelation(
+			documents.map(({ label, source, dialect }) => ({
+				what: label,
+				digest: () => invariantsFor({ dialect }).digest(source)
+			}))
+		);
+		for (const report of reports) add(report.repro.trim(), "parse", [report]);
 	}
 	return findings;
 };
@@ -546,12 +635,19 @@ const invariants = (documents) => {
  * @returns {void}
  */
 const reportInvariants = (documents) => {
-	const findings = invariants(documents);
-	log(
-		`Markdown invariants: ${documents.length} inputs, ${findings.length} findings (meaning, idempotence)`
+	process.stdout.write(
+		"\ninvariants — what the Markdown parser and printer owe their input and output\n"
 	);
-	for (const finding of findings) log(finding);
-	if (findings.length !== 0) process.exitCode = 1;
+	log(`sweeping ${documents.length} Markdown documents …`);
+	const groups = findingGroups();
+	for (const { label, preset, report } of invariants(documents)) {
+		groups.add(report, preset, label);
+	}
+	const found = groups.write((text) => process.stdout.write(text));
+	const missing = missingFixtures.filter(filterFrom("FIXTURE"));
+	process.stdout.write(missingReport(missing));
+	process.stdout.write(`\n${found} finding${found === 1 ? "" : "s"}\n`);
+	process.exitCode = sweepExitCode(found, missing, process.argv);
 };
 
 /**
@@ -618,7 +714,7 @@ const runMode = async (mode = "") => {
 };
 
 if (require.main === module) {
-	runMode(process.argv[2]).catch((error) => {
+	runMode(sweepMode(process.argv)).catch((error) => {
 		log(String(error && error.stack ? error.stack : error));
 		process.exitCode = 1;
 	});

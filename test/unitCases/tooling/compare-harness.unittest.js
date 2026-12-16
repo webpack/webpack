@@ -5,7 +5,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { Readable } = require("stream");
-const { INVARIANT_BUDGET } = require("../../helpers/fixture");
+const { INVARIANT_BUDGET, fixture } = require("../../helpers/fixture");
 const { invariantFindings } = require("../../helpers/syntaxInvariants");
 const { pathToFileURL } = require("url");
 const {
@@ -1012,7 +1012,8 @@ describe("compare-tools-harness", () => {
 			["xml", "  <svg><path d='M0 0'/></svg>  "],
 			["javascript", "  const value = 1;  "],
 			["javascript", "  export const value = 1;  "],
-			["javascript", "  with (object) { value; }  "]
+			["javascript", "  with (object) { value; }  "],
+			["markdown", fixture("markdown", "editor-body")]
 		])(
 			"holds %s copy and beautify prints to idempotence",
 			(language, source) => {

@@ -6,10 +6,11 @@ const path = require("path");
 const { markdown } = require("webpack");
 const { SourceProcessor, parser } = markdown.syntax;
 const {
-	toMdast,
-	mdastEqual,
-	mdastFirstDiff
-} = require("../../helpers/markdownMdast");
+	invariantFindings,
+	unexplainedScaling
+} = require("../../helpers/syntaxInvariants");
+const { invariantsFor } = require("../../helpers/syntaxInvariants/markdown");
+const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
 const { parseMarkdown, tokenize } = parser;
 const {
 	declaresPrint,
@@ -25,6 +26,7 @@ const {
 	syntaxTreeText,
 	tokenText,
 	unexplained,
+	unlessOverflow,
 	writeSyntaxTree
 } = require("../../helpers/fixture");
 
@@ -108,44 +110,43 @@ const PRINTERS = {
 
 describe("Markdown syntax — invariants", () => {
 	afterAll(saveFixtureSnapshots);
-	const all = fixtures("markdown");
+	const all = fixtures("markdown").map((entry) => {
+		const file = path.join(entry.dir, "compare.json");
+		const parseOptions =
+			/** @type {import("../../../lib/markdown/syntax-parser").MarkdownParseOptions} */ (
+				fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {}
+			);
+		return { ...entry, parseOptions };
+	});
 
-	for (const { name, dir, source, options, parses, expected } of all) {
+	for (const entry of all) {
+		const { name, dir, source, options, parses, expected, parseOptions } =
+			entry;
+		const syntax = invariantsFor(parseOptions);
 		describe(name, () => {
-			it("preserves semantics when printed", () => {
-				const file = path.join(dir, "compare.json");
-				const options =
-					/** @type {import("../../../lib/markdown/syntax-parser").MarkdownParseOptions} */ (
-						fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {}
-					);
-				const before = toMdast(source, options);
-				const { code } = new SourceProcessor().process(source, {
-					...options,
-					mode: "beautify"
-				});
-				const after = toMdast(code, options);
-				const difference = mdastEqual(before, after)
-					? null
-					: mdastFirstDiff(before, after);
+			it("holds its invariants", () => {
 				expect(
 					unexplained(
-						difference === null
-							? []
-							: [
-									{
-										preset: "beautify",
-										report: {
-											relation: "meaning",
-											what: "printed Markdown changes its semantic tree",
-											repro: difference
-										}
-									}
-								],
-						expected.filter((entry) => entry.relation !== "reference"),
+						invariantFindings(syntax, [[name, source]]),
+						expected.filter((one) => one.relation !== "reference"),
 						source
 					)
 				).toEqual([]);
 			});
+			if (entry.sized !== undefined) {
+				it("does work in proportion to its size", () => {
+					const left = unexplainedScaling(() => {
+						/** @type {typeof invariantsFor | undefined} */
+						let fresh;
+						jest.isolateModules(() => {
+							fresh =
+								require("../../helpers/syntaxInvariants/markdown").invariantsFor;
+						});
+						return /** @type {typeof invariantsFor} */ (fresh)(parseOptions);
+					}, [entry]);
+					if (left !== null) expect(left).toEqual([]);
+				});
+			}
 			it("tokenizes", () => {
 				snapshotEntries(dir, [
 					["tokens", snapshotOf(source, tokenLine(source))]
@@ -201,4 +202,14 @@ describe("Markdown syntax — invariants", () => {
 			}
 		});
 	}
+	it("reads each fixture alike between all the others", () => {
+		const { reports } = purityRelation(
+			all.map(({ name, source, parseOptions }) => ({
+				what: name,
+				digest: () =>
+					unlessOverflow(() => invariantsFor(parseOptions).digest(source))
+			}))
+		);
+		expect(reports).toEqual([]);
+	});
 });

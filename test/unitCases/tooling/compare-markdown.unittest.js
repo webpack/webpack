@@ -1,6 +1,7 @@
 "use strict";
 
 const { execFileSync } = require("child_process");
+const fs = require("fs");
 
 /** @type {jest.Mock<Promise<string>, [string]>} */
 const installed = jest.fn((/** @type {string} */ _name) =>
@@ -13,6 +14,7 @@ jest.mock("../../../tooling/compare-tools-harness", () => ({
 }));
 
 const {
+	CACHE,
 	fixtures,
 	invariants,
 	runMode,
@@ -255,29 +257,74 @@ describe("the Markdown tool comparison", () => {
 		expect(invariants(documents)).toEqual([]);
 	});
 
-	it("should report a printer that changes meaning and keeps changing bytes", () => {
-		// Select the printing overload rather than the parse-only overload Jest picks.
+	it.each(
+		["idempotence", "meaning"].flatMap((relation) =>
+			["minify", "beautify", "copy"].map((mode) => [relation, mode])
+		)
+	)("reports %s failures under %s", (relation, mode) => {
 		const printer =
-			/** @type {{ process: (source: string, options: { mode: "beautify" }) => { code: string } }} */ (
+			/** @type {{ process: (source: string, options: { mode: "minify" | "beautify" | "copy" }) => { code: string } }} */ (
 				SourceProcessor.prototype
 			);
 		const print = jest.spyOn(printer, "process");
+		const previousRelation = process.env.RELATION;
+		const previousPreset = process.env.PRESET;
+		process.env.RELATION = relation;
+		process.env.PRESET = mode;
 		print.mockImplementation((source) => ({ code: `${source} changed` }));
 		try {
-			expect(
-				invariants([
-					{
-						label: "broken",
-						dialect: "gfm",
-						source: fixture("markdown", "editor-body")
-					}
-				])
-			).toEqual([
-				expect.stringContaining("broken: meaning:"),
-				"broken: idempotence"
+			const findings = invariants([
+				{
+					label: "broken",
+					dialect: "gfm",
+					source: fixture("markdown", "editor-body")
+				}
 			]);
+			expect(findings.filter(({ label }) => label === "broken")).toEqual([
+				{
+					label: "broken",
+					preset: `gfm/${mode}`,
+					report: expect.objectContaining({ relation })
+				}
+			]);
+			expect(findings.every(({ preset }) => preset === `gfm/${mode}`)).toBe(
+				true
+			);
 		} finally {
 			print.mockRestore();
+			if (previousRelation === undefined) delete process.env.RELATION;
+			else process.env.RELATION = previousRelation;
+			if (previousPreset === undefined) delete process.env.PRESET;
+			else process.env.PRESET = previousPreset;
+		}
+	});
+
+	it("fails a required corpus sweep when pinned READMEs are missing", async () => {
+		const exists = fs.existsSync;
+		const read = jest
+			.spyOn(fs, "existsSync")
+			.mockImplementation((file) =>
+				typeof file === "string" &&
+				file.startsWith(CACHE) &&
+				file.endsWith("README.md")
+					? false
+					: exists(file)
+			);
+		const previousArgv = process.argv;
+		const previousCode = process.exitCode;
+		process.argv = [
+			process.execPath,
+			"compare-markdown-tools.js",
+			"--require-corpus",
+			"--invariants"
+		];
+		try {
+			await runMode("--invariants");
+			expect(process.exitCode).toBe(1);
+		} finally {
+			read.mockRestore();
+			process.argv = previousArgv;
+			process.exitCode = previousCode;
 		}
 	});
 
