@@ -1,1 +1,2 @@
 a{width:func(1* -(2));height:func(1* +(2));top:func((1)* -(2));left:func((1)* +(2))}
+@media all{a{width:func(1* -(2));height:func(1* +(2))}}
