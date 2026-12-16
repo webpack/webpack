@@ -1,5 +1,10 @@
+/* global previousWorkerCount */
 import fs from "fs";
 import path from "path";
+
+it("should start without workers from the preceding case", () => {
+	expect(previousWorkerCount).toBe(0);
+});
 
 it("should emit the analyzable worker form even with a resource hint", () => {
 	// eslint-disable-next-line no-new

@@ -354,7 +354,8 @@ const describeCases = (config) => {
 							rimraf.sync(cacheDirectory);
 						});
 
-						afterAll(() => {
+						afterAll(async () => {
+							await require("../helpers/createFakeWorker").terminateAll();
 							// cleanup
 							// the suite is over: release what the case held
 							options = /** @type {Configuration} */ (
