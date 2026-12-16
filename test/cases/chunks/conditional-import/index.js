@@ -86,3 +86,15 @@ it("should evaluate a condition a logical expression wraps", () =>
 	import(true && (useA ? "./a" : "./b")).then(module => {
 		expect(module.default).toBe("a");
 	}));
+
+it("should keep the side effects of a test the whole request folds", () => {
+	let calls = 0;
+	const bump = () => {
+		calls++;
+		return 0;
+	};
+	return import((bump() || true) ? "./a" : "./b").then(module => {
+		expect(module.default).toBe("a");
+		expect(calls).toBe(1);
+	});
+});
