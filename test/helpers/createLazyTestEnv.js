@@ -9,6 +9,20 @@
  * @typedef {(...args: Parameters<jest.DoneCallback>) => void} DoneFn
  */
 
+/**
+ * @param {string=} stack rendered registration stack
+ * @returns {{ message: string, readonly stack: string }} error without the original context
+ */
+const createAsyncError = (stack = "") => ({
+	message: "",
+	get stack() {
+		// Legacy Jest adds timeout and non-Error rejection messages after the run.
+		return this.message
+			? `Error: ${this.message}${stack.replace(/^[^\n]*/, "")}`
+			: stack;
+	}
+});
+
 module.exports = (globalTimeout = 2000, nameSuffix = "") => {
 	const state = global.JEST_STATE_SYMBOL;
 	/** @type {Circus.DescribeBlock} */
@@ -102,9 +116,15 @@ module.exports = (globalTimeout = 2000, nameSuffix = "") => {
 		// By default jest leaks memory as it stores asyncError
 		// for each "it" call to track the origin test suite
 		// We want to evaluate this early here to avoid leaking memory
-		block.asyncError = {
-			stack: block.asyncError.stack
-		};
+		/** @type {string | undefined} */
+		const stack = block.asyncError.stack;
+		// Bun can return only an error header for Jest's registration.
+		// Capture this caller before the registration scope exits.
+		block.asyncError = createAsyncError(
+			/\n\s+at /.test(stack || "")
+				? stack
+				: new Error("Test registration").stack
+		);
 	};
 	return {
 		/**

@@ -53,12 +53,8 @@ function copyDiff(src, dest, initial, changed) {
 				rimraf.sync(destFile);
 			} else if (initial) {
 				fs.writeFileSync(destFile, content);
-				const longTimeAgo = Date.now() - 1000 * 60 * 60 * 24;
-				fs.utimesSync(
-					destFile,
-					Date.now() - longTimeAgo,
-					Date.now() - longTimeAgo
-				);
+				const longTimeAgo = new Date(Date.now() - 1000 * 60 * 60 * 24);
+				fs.utimesSync(destFile, longTimeAgo, longTimeAgo);
 			} else {
 				writeWhole(destFile, content);
 			}

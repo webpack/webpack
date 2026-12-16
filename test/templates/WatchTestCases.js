@@ -175,7 +175,7 @@ const describeCases = (config) => {
 							}
 							return closing;
 						};
-						/** @type {{ name: string, done?: boolean, comparing?: boolean, lateHash?: string, stats?: Stats | MultiStats, it?: LazyTestEnv["it"], getNumberOfTests?: () => number }[]} */
+						/** @type {{ name: string, done?: boolean, comparing?: boolean, lateHash?: string, pendingStats?: Stats | MultiStats, stats?: Stats | MultiStats, it?: LazyTestEnv["it"], getNumberOfTests?: () => number }[]} */
 						const runs = fs
 							.readdirSync(testDirectory)
 							.sort()
@@ -679,10 +679,10 @@ const describeCases = (config) => {
 										{
 											aggregateTimeout: AGGREGATE_TIMEOUT
 										},
-										async (
+										async function handleWatchResult(
 											err,
 											/** @type {Stats | MultiStats | undefined} */ stats
-										) => {
+										) {
 											try {
 												if (failed) return;
 												if (err) return handleWatchError(err);
@@ -817,6 +817,8 @@ const describeCases = (config) => {
 												// a late event can rebuild what the build being compared left stale:
 												// that build's comparison, or the recovery it fails into, decides
 												if (run.comparing) {
+													// Recovery can finish before the failed comparison requests it.
+													run.pendingStats = stats;
 													// the first that differs stays, so a later one cannot hide it
 													if (hash !== lastHash && run.lateHash === undefined) {
 														run.lateHash = hash;
@@ -837,11 +839,18 @@ const describeCases = (config) => {
 												try {
 													await compare(stats);
 												} catch (error) {
-													run.comparing = false;
 													run.done = false;
-													return handleWatchError(/** @type {Error} */ (error));
+													await handleWatchError(/** @type {Error} */ (error));
+													run.comparing = false;
+													const pendingStats = run.pendingStats;
+													run.pendingStats = undefined;
+													if (!failed && pendingStats) {
+														await handleWatchResult(null, pendingStats);
+													}
+													return;
 												}
 												run.comparing = false;
+												run.pendingStats = undefined;
 												if (run.lateHash !== undefined) {
 													throw new Error(
 														`Compilation changed but no change was issued ${hash} != ${run.lateHash} (run ${runIdx})\n` +
