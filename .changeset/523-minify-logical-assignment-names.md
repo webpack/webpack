@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Preserve inferred names from logical assignments when requested.
+Preserve function and class names when minifying.
