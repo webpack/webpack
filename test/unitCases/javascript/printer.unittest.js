@@ -153,7 +153,7 @@ describe("syntax-printer", () => {
 				const context = vm.createContext(sandbox);
 				context.change = () => vm.runInContext(change, context);
 				/**
-				 * @param {unknown} value the selected argument
+				 * @param {string | number} value the selected argument
 				 * @returns {void}
 				 */
 				const record = (value) => {
@@ -8423,6 +8423,7 @@ describe("unread comparisons after nullish effects", () => {
 		 * @returns {string[]} the reads and thrown message
 		 */
 		const observe = (text, fail) => {
+			/** @type {string[]} */
 			const reads = [];
 			const sandbox = {};
 			for (const name of ["foo", "bar1", "bar2"]) {
