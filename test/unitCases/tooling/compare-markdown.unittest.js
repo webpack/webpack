@@ -311,7 +311,16 @@ describe("the Markdown tool comparison", () => {
 					: exists(file)
 			);
 		const previousArgv = process.argv;
-		const previousCode = process.exitCode;
+		// WHY: Bun's sandboxed `process.exitCode` accessor drops every write, so a
+		// plain property stands in for it while the sweep runs.
+		const exitCodeDescriptor = /** @type {PropertyDescriptor} */ (
+			Object.getOwnPropertyDescriptor(process, "exitCode")
+		);
+		Object.defineProperty(process, "exitCode", {
+			value: undefined,
+			writable: true,
+			configurable: true
+		});
 		process.argv = [
 			process.execPath,
 			"compare-markdown-tools.js",
@@ -324,7 +333,7 @@ describe("the Markdown tool comparison", () => {
 		} finally {
 			read.mockRestore();
 			process.argv = previousArgv;
-			process.exitCode = previousCode;
+			Object.defineProperty(process, "exitCode", exitCodeDescriptor);
 		}
 	});
 
