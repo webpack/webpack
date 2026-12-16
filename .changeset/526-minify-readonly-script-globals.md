@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep a script's `undefined`, `NaN` and `Infinity` bindings when minifying.
+Keep script globals, Annex B if-functions and `this` var reads when minifying.
