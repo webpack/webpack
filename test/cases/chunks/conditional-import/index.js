@@ -51,3 +51,12 @@ it("should keep the exports a branch destructures", () =>
 	)).then(names => {
 		expect(names).toEqual(["a-named", "b-named"]);
 	}));
+
+it("should preserve ASI before a conditional import()", () =>
+	new Promise((resolve, reject) => {
+		const start = () => {};
+		start()
+		import(useA ? "./a" : "./b").then(resolve, reject);
+	}).then(module => {
+		expect(module.default).toBe("a");
+	}));
