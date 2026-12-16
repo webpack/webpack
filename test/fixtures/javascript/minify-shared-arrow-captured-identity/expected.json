@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Compression changes identifier frequencies; another mangling pass chooses different names while preserving all other tokens."
+	},
+	{
+		"relation": "second pass",
+		"contains": "2),a=l(2);globalThis.result=[e===a,e(),a",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: after the first pass specializes the value captured by each returned arrow, the factory parameter is unused. A later pass removes its redundant literal arguments; both factory calls and their distinct returned closures remain."
+	}
+]

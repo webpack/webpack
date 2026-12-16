@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){var n=1;n--,console.log(n)}(),function(o){for(;o;",
+		"contains": "function(){console.log(0)}(),function(o){for(;o;)o--",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known gap: straight-value folding removes dead's local updates during the first pass. A second pass removes its remaining statement-only IIFE."
 	}
 ]

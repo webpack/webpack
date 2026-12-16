@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){let e=\"p\";return{p:function(){return 1}}[e]()}())",
+		"contains": "function(){let e=\"p\";return 1}()",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Folding the known method leaves its unused key declaration in the IIFE. A later pass removes it and inlines the returned literal."
 	}
 ]

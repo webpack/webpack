@@ -1,0 +1,1 @@
+var seen=0,o={__proto__(){return "method"},get x(){return ++seen},set x(v){seen+=v}};o.x=3;console.log(o.__proto__(),o.x,seen);var p={__proto__:function(){}};console.log(typeof Object.getPrototypeOf(p).prototype)

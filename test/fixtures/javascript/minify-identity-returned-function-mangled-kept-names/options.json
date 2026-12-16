@@ -1,0 +1,19 @@
+[
+	{
+		"compress": {
+			"defaults": false,
+			"evaluate": true,
+			"inline": true,
+			"reduce_vars": true,
+			"side_effects": true,
+			"unused": true,
+			"toplevel": true
+		},
+		"mangle": true,
+		"module": false,
+		"keep_fnames": true,
+		"mode": "minify",
+		"ecma": 2020,
+		"behavior": true
+	}
+]

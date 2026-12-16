@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "Folding known property reads changes character frequencies and the names selected for retained bindings."
+	},
+	{
+		"relation": "second pass",
+		"contains": "function(o){return e.b}()",
+		"presets": ["default"],
+		"why": "Removing the parameter assignment exposes a simple IIFE return after function reduction has finished."
+	}
+]

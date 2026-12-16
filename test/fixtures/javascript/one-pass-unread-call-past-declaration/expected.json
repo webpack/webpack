@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){}(),console.log(\"after l\"),console.log(\"m\"),function(){cons",
+		"contains": "var o=\"outer\";console.log(\"GOOD!!\"),console.log(\"undefined\",o)",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Inlining the formerly capturing IIFE exposes direct reads of the retained outer string binding. A second pass substitutes \"outer\" at those reads and removes the declaration; the one-pass analysis is not repeated after that frame reduction."
 	}
 ]

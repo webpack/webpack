@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: n -> l",
+		"presets": ["default"],
+		"why": "Keeping the method parameters changes the character frequencies used for the second parameter's mangled name."
+	},
+	{
+		"relation": "second pass",
+		"contains": "{value(e,n){return e+n}}.value(1,2)",
+		"presets": ["default"],
+		"why": "Moving the factory's returned object exposes its method call after the immediate-call arrow preparation has finished."
+	}
+]

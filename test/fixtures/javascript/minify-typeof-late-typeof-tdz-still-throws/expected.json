@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "typeof e>\"u\");let e}catch(e){console.log",
+		"presets": [
+			"default"
+		],
+		"why": "After the alias writer emits the typeof/u relation, a later native comparison pass selects direct equality with void 0. The local let read still throws in its TDZ and remains inside the same catch."
+	}
+]

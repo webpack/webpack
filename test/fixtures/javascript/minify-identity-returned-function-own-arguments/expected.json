@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "n){return arguments[0]}(3));",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: after the identity call exposes the function as the direct callee, a later pass removes its unused formal parameter while retaining the ordinary function frame and its arguments[0] read."
+	}
+]

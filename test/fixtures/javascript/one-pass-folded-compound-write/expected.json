@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "n(n){return n+1}function r(n){var r;if(n)r=2;",
+		"contains": "1+1;return(r+=\"\").split(\".\")",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: a second pass removes the surviving plus helper and further folds the constant-initialized compound-write calls."
+		"why": "Known gap: the first pass exposes 1+1 in a retained initializer. A second pass folds that sum and constant parameter compound-write calls."
 	}
 ]

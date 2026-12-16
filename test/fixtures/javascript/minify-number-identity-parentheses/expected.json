@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function o(e){return+e}console.log(\"number\",3)",
+		"presets": ["default"],
+		"why": "Removing numeric identities exposes the remaining conversion helper after call reduction. A second pass inlines its object argument call."
+	}
+]

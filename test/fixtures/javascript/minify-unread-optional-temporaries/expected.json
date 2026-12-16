@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: n -> t, t -> n, r -> o, …",
+		"presets": [
+			"default"
+		],
+		"why": "Removing optional-chain temporaries and shortening their surrounding expressions changes the character frequencies used by a later mangling pass; only surviving function and local names change."
+	}
+]

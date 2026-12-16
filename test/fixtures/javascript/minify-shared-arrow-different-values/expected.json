@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Compression changes identifier frequencies; another mangling pass chooses different names while preserving all other tokens."
+	},
+	{
+		"relation": "second pass",
+		"contains": "let e=e=>e?\"yes\":\"no\";globalThis.result=",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: the first call settles to \"no\" while the literal-argument second call remains. A later pass evaluates that call to \"yes\" and removes the now-unused conditional-return arrow."
+	}
+]

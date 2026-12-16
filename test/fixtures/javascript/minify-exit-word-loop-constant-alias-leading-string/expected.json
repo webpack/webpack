@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass ranks identifier characters from the original source before printing; compression changes emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "function e(e){console.log(e)}console.log",
+		"presets": [
+			"default"
+		],
+		"why": "After the loop/body rewrite settles, a later pass inlines the retained logger helper call and removes the helper declaration, exposing console.log(\"continue\") directly."
+	}
+]

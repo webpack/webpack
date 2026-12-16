@@ -17,10 +17,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var x=10;++x,o(x),function(){var e=10;-e,e++,o(e)}(),functio",
+		"contains": "function(){o(11)}(),\"a\"in{a:1}",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known gap: local folding leaves scaled's statement-only IIFE and an unused literal property test. A second pass removes both."
 	}
 ]

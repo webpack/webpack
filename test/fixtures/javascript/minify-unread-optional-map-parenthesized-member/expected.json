@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Removing the redundant operand parentheses changes the character frequencies of the shorter output; only the local temporary is renamed on a later pass."
+	}
+]

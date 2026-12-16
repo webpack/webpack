@@ -72,7 +72,7 @@ function choose(value){return[value?true:0,value?"":false,value?1:false,value?tr
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function choose(value){return[!!value||0,!!value&&"",!!value&&1,!!value||void 0]}console.log([0,"",null,void 0,2,{}].map(choose));
+function choose(value){return[!!value||0,!!value&&"",!!value&&1,value?!0:void 0]}console.log([0,"",null,void 0,2,{}].map(choose));
 ```
 
 ## prints {"mode":"copy"}: code

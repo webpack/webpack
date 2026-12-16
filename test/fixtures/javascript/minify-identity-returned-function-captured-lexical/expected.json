@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "(n=>n+3)(1));",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: the first pass substitutes the lexical value 3 into the returned arrow but leaves its call. A later pass evaluates that now-exposed primitive arrow call with argument 1 to 4."
+	}
+]

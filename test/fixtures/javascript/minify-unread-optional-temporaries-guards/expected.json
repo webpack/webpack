@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: t -> n, o -> t, n -> o",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass shortens eligible optional-chain and sequence forms while retaining the guarded caller-sensitive calls. The resulting character frequencies change only local names on a later mangling pass."
+	}
+]

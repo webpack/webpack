@@ -91,7 +91,6 @@ const BY_DESIGN = [
 			"terser compress: functions/hoist_funs",
 			"terser compress: harmony/issue_t80",
 			"terser compress: reduce_vars/var_assign_5",
-			"terser compress: sequences/make_sequences_3",
 			"swc minifier: fixture/issues/8161/input.js",
 			"swc minifier: fixture/issues/9238/input.js",
 			"swc minifier: fixture/next/30498/1/input.js",
@@ -162,7 +161,6 @@ const BY_DESIGN = [
 			"terser compress: html_comments/html_comment_after_multiline_comment",
 			"terser compress: issue-281/ref_scope",
 			"terser compress: properties/dot_properties_es5",
-			"terser compress: sequences/make_sequences_3",
 			"terser compress: unicode/check_escape_style",
 			"swc minifier: fixture/issues/3173/1/input.js",
 			"swc minifier: fixture/issues/6628/input.js",
@@ -173,7 +171,6 @@ const BY_DESIGN = [
 			"swc minifier: full/next-30498/1/input.js",
 			"terser compress: issue-973/this_binding_side_effects",
 			"swc minifier: fixture/projects/react/2/input.js",
-			"swc minifier: projects/files/yui-3.12.0.js",
 			"terser compress: switch/if_else2",
 			"terser compress: switch/if_else4",
 			"terser compress: switch/if_else6"
@@ -736,7 +733,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"String.prototype can supply a getter for a. Folding both reads to NaN skips those calls.",
-		["terser compress: evaluate/unsafe_string_bad_index"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -976,7 +973,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Replacing methods with arrows saves 12 raw bytes but costs 3 gzip bytes here.",
-		["swc minifier: fixture/issues/12191/empty-pattern-iterator/input.js"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -998,7 +995,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"The rival keeps method syntax and joins calls with throw. Its output costs seven raw bytes and saves three gzip bytes.",
-		["swc minifier: fixture/issues/12191/iterator-errors/input.js"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1127,7 +1124,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"The two guard forms use equal space. The choice of && or || changes gzip by one byte.",
-		["swc minifier: fixture/projects/mootools/10/input.js"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -1137,7 +1134,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"The arrow shortens the first foo method. Keeping both method headers alike costs raw bytes but compresses better.",
-		["terser compress: object/concise_methods"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -1168,14 +1165,12 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Removing the first do loop saves raw bytes. Keeping its body wrapped repeats the next loop's syntax and compresses better.",
-		[
-			"swc minifier: fixture/issues/do-while-false-terminal-jump/labels/input.js"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
 		"The arrow shortens the first foo method. Keeping both method headers alike costs raw bytes but compresses better.",
-		["terser compress: object/concise_methods"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1270,7 +1265,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Number converts a BigInt to a number. Unary plus throws on the same input.",
-		["terser compress: issue-269/issue_269_1"]
+		[]
 	],
 	[
 		"SWC_SMALLER",
@@ -1290,7 +1285,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Dropping two unused constructor arguments saves four raw bytes. Here the repeated argument lists gzip one byte smaller.",
-		["swc minifier: fixture/issues/11684/bindings/input.js"]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1307,9 +1302,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Removing one-trip loops saves 41 raw bytes. Keeping the repeated do and while wrappers saves one gzip byte here.",
-		[
-			"swc minifier: fixture/issues/do-while-false-terminal-jump/rejected/input.js"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1321,11 +1314,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Webpack keeps the read of the mutable script binding four in the computed key. With toplevel enabled it folds the key to 3.",
-		[
-			"swc exec: terser_destructuring_destructuring_assign_of_computed_key",
-			"terser compress: destructuring/destructuring_decl_of_computed_key",
-			"terser compress: destructuring/destructuring_assign_of_computed_key"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1338,16 +1327,12 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"When _a is document.all, the loose null test evaluates b. The nullish coalescing operator skips b.",
-		[
-			"oxc minifier: peephole/minimize_conditional_expression.rs:minimize_conditional_exprs:d22ba215"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
 		"Webpack keeps the mutable script binding i in the case tests. With toplevel enabled it folds the switch to console.log(1).",
-		[
-			"terser compress: switch/collapse_same_branches_not_in_a_row_ensure_no_evaluate_elad"
-		]
+		[]
 	],
 	[
 		"OXC_SMALLER",
@@ -1453,6 +1438,13 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"A global setter can ignore the assignment to a and its getter can return an object. Removing --b then skips the object's valueOf call.",
 		["terser compress: drop-unused/issue_2768"]
+	],
+	[
+		"OXC_SMALLER",
+		"A non-strict callee or getter can observe the arrow as its caller. Inlining the call changes that value.",
+		[
+			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:b7551dcf"
+		]
 	]
 ];
 

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "!o||(console.log(\"a\"),console.log(\"b\")),",
+		"presets": [
+			"default"
+		],
+		"why": "A compression re-read changes the emitted !test||effects form to test&&effects. The later logical normalization changes spelling at equal size; the default invariant preset omits the scenario-specific retained-comment option."
+	}
+]

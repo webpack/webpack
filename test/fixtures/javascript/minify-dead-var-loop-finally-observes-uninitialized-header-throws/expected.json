@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass ranks identifier characters from the original source before printing; compression changes the emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "function e(){for(var e=[],a=0;a<argument",
+		"presets": [
+			"default"
+		],
+		"why": "Eliminating the loop leaves the event-recording helper available for a later pass to move into its remaining call in the finally path; header throws remain observed."
+	}
+]

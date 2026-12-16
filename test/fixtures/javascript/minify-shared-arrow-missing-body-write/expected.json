@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Compression changes identifier frequencies; another mangling pass chooses different names while preserving all other tokens."
+	},
+	{
+		"relation": "second pass",
+		"contains": ",n=(e,l,n)=>e;globalThis.result=[n(l(\"a\"",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: the first pass settles the missing parameters and local write so the remaining helper is an identity arrow. A later pass removes that identity call and declaration while keeping both mark calls and their order."
+	}
+]

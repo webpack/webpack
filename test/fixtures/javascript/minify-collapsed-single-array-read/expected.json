@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The folds change character frequencies used to choose the remaining binding names."
+	},
+	{
+		"relation": "second pass",
+		"contains": "var o={p:1};return console.log(o.p),o.p",
+		"presets": [
+			"default"
+		],
+		"why": "Picking the collapsed array element exposes object-property reads after property collection. A second pass folds those reads and removes the unused object."
+	}
+]

@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";function r(e){return e+1}var t={a:1,f:function(e){return r(",
+		"contains": "var r={a:1,f:function(e){return e+1}};console.log(r.f(1),1,3)",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known gap: the first pass folds helper into free.f. A second pass evaluates free.f(1) and removes its object."
 	}
 ]

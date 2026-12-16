@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: e -> r, r -> e",
+		"presets": ["default"],
+		"why": "The moved helper changes character frequencies and the names selected for the condition and returned local."
+	}
+]

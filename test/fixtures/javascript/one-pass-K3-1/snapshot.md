@@ -333,7 +333,7 @@ function f(a){var n;return(n=a.x)==null?void 0:n.y()}function g(a){var n;return(
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-function f(a){return a.x?.y()}function g(a){return a.x?.y}function h(a){return a.x?.[0]}function k(a){return(0,a.x)?.(1)}function l(a){return a.x?.y}function m(a){return a.x??7}function p(a){var n;(n=a.x)?.y()}function q(a){var n;(n=a.x)?.y()}console.log(f({x:{y:()=>1}}),f({}),g({x:{y:2}}),h({x:[3]}),k({x:v=>v}),l({}),m({x:0})),p({x:{y:()=>console.log(`p`)}}),q({x:{y:()=>console.log(`q`)}}),p({}),q({});
+function f(a){return a.x?.y()}function g(a){return a.x?.y}function h(a){return a.x?.[0]}function k(a){return(0,a.x)?.(1)}function l(a){return a.x?.y}function m(a){return a.x??7}function p(a){a.x?.y()}function q(a){var n;(n=a.x)?.y()}console.log(f({x:{y:()=>1}}),f({}),g({x:{y:2}}),h({x:[3]}),k({x:v=>v}),l({}),m({x:0})),p({x:{y:()=>console.log(`p`)}}),q({x:{y:()=>console.log(`q`)}}),p({}),q({});
 ```
 
 ## prints {"mode":"copy"}: code

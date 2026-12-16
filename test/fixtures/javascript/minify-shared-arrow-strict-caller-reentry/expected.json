@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "2),e(2),reentryValue)}",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: after the arrow body is specialized, its parameter is unused. A later pass removes the redundant literal call arguments while retaining the body call and the reentryValue observation."
+	}
+]

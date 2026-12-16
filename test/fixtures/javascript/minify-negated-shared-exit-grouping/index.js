@@ -1,0 +1,1 @@
+var steps=[];function f(flag,a,b){if(!flag)return this;a()||b();steps.push('tail');return this}console.keep=f;f(true,()=>{steps.push('a');return false},()=>steps.push('b'));console.log(steps.join(','))

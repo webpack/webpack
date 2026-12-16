@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "e(r);function e(n){return n+1}}function r(n,r){return n===1&",
+		"contains": "n(n,r){return n&&r+1}function r(n,r)",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known gap: the first pass substitutes the nested plus helper into the guarded return. A second pass folds f(1,2) and f(0,2), then removes f."
 	}
 ]

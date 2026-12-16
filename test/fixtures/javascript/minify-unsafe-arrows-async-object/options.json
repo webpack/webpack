@@ -1,0 +1,14 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"arrows": true,
+			"unsafe_arrows": true,
+			"ecma": 2015,
+			"evaluate": true
+		},
+		"mangle": false,
+		"behavior": true
+	}
+]

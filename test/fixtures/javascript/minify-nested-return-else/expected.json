@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Dropping the nested else changes the character frequencies used by a later mangling pass; only local names change."
+	}
+]

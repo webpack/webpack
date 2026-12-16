@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "var l=l=>3;globalThis.result=[l(2),l(2)]",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation in the default invariant preset: the first pass leaves calls to the now-literal-return arrow. A later pass evaluates both to 3 and removes the then-unused binding; explicit script/global behavior is checked by the marked fixture options."
+	}
+]

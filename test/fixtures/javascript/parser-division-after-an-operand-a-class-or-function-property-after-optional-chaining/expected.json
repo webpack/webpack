@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "var o={class:4,function:6};o?.class/2/1,o?.function/2/1,o.cl",
+		"contains": "var o={class:4,function:6};o?.class/2,o?.function/2,o.class/2;",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known gap: the first pass removes the trailing division identities. A second pass folds the literal-object reads and drops their unused divisions."
 	}
 ]

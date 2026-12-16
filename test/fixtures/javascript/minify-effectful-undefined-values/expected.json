@@ -1,10 +1,10 @@
 [
-  {
-    "relation": "second pass",
-    "contains": "bar=void 0",
-    "presets": [
-      "default"
-    ],
-    "why": "known bug: publishing the undefined result exposes an initializer write after declaration and return-joining analysis. A second pass merges the write into its preceding declaration and joins the remaining effects with the return."
-  }
+	{
+		"relation": "second pass",
+		"contains": "o=1+o,o=1+o;return o}()",
+		"presets": [
+			"default"
+		],
+		"why": "The retained IIFE still prints two assignments before its final return. A later pass combines them into the returned sequence."
+	}
 ]

@@ -1,0 +1,1 @@
+var a,seen=[];Object.defineProperty(globalThis,"source",{get(){seen.push("source");return void 0},configurable:true});(a=source)!=null||seen.push("fallback");console.log(JSON.stringify([typeof a,seen]));

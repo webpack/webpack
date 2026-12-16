@@ -1,0 +1,14 @@
+[
+	{
+		"compress": {
+			"defaults": false,
+			"conditionals": false,
+			"if_return": true,
+			"sequences": true
+		},
+		"mangle": false,
+		"ecma": 2020,
+		"mode": "minify",
+		"behavior": true
+	}
+]

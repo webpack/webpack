@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Known naming limitation: the first pass ranks identifier characters from the original source before printing; compression changes emitted frequencies, so a mangling-only re-read chooses different names while preserving every non-name token."
+	},
+	{
+		"relation": "second pass",
+		"contains": "(()=>{let e=[],t;class s{constructor(){e",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: a compression re-read unwraps the remaining outer arrow IIFE into a lexical block after the inner arrow/test rewrites have settled. The block retains the events/again bindings and class declarations; this is a later compression opportunity."
+	}
+]

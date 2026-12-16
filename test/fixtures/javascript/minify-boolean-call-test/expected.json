@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "l(null),l(0),l(\"\"),l({}));\n      -> !0,!0,!0,l({}));",
+		"presets": ["default"],
+		"why": "Reducing the inner predicate exposes constant results for calls of the outer helper on the next pass."
+	}
+]

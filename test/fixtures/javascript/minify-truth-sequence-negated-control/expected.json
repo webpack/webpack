@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "o,e;console.log(o,e);",
+		"presets": [
+			"default"
+		],
+		"why": "After the unreachable branch is dropped, a second pass recognizes the surviving hoisted bindings as uninitialized and replaces their logged reads with void 0. This spelling grows eight raw bytes while preserving the undefined values and the earlier test effects."
+	}
+]

@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Inlining the helper into the holder's property changes the character frequencies used by a later pass."
+	}
+]

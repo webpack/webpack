@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function(){return[[3],[n(1),1]]}(),[[,1],n(2)],function(r){v",
+		"contains": "function n(n){return n+1}console.log(function(){return[[3]",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Known gap: a second pass evaluates constant helper calls inside retained array-returning wrappers, then removes those wrappers."
 	}
 ]

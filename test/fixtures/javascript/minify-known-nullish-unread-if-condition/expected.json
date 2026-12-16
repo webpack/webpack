@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "!==bar2;",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: lowering the known-nullish empty-if test leaves an unread strict comparison. A later pass drops that noncoercing comparison operator while preserving the foo, bar1 and bar2 operand reads in order."
+	}
+]

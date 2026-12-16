@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "{var se=header(),a}return[a,se]}try{reco",
+		"presets": [
+			"default"
+		],
+		"why": "The reduced loop leaves a braced var statement in the with scope; a later pass removes the redundant braces while retaining proxy/header lookup behavior."
+	}
+]

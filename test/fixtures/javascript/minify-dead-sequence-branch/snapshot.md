@@ -96,7 +96,7 @@ function check(){var calls=0;if(++calls,false){if(calls)var unused=console.log("
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function check(){var calls=0;if(++calls,0)var unused;return[calls,unused]}function live(){var calls=0;if(++calls,!0)if(calls)var used="live";return used}console.log(check(),live());
+function check(){var calls=0;if(++calls,0)var unused;return[calls,unused]}function live(){var calls=0;if(++calls,1)if(calls)var used="live";return used}console.log(check(),live());
 ```
 
 ## prints {"mode":"copy"}: code

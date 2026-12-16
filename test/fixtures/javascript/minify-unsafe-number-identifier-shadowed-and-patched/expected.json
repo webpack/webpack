@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "shadow:2",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass exposes the returned string operation of the locally shadowed Number function; a later pass evaluates its literal argument."
+	}
+]

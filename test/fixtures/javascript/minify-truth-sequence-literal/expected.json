@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "e||n.push(\"work\");return n.push(\"tail\")",
+		"presets": [
+			"default"
+		],
+		"why": "Lowering the one-iteration loop exposes an expression statement before the return after statement-list selection. A later pass joins that prefix into the returned sequence."
+	},
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass ranks identifier characters before compression; removing the loop changes emitted frequencies, so a mangling-only read chooses different names while preserving every non-name token."
+	}
+]

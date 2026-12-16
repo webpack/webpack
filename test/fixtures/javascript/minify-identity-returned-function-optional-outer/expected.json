@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "?.(1));",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: after the identity call exposes the returned arrow, a later pass recognizes that the outer callee is non-nullish and removes the optional-call marker while retaining the call."
+	}
+]

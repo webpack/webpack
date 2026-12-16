@@ -1,0 +1,20 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"defaults": false,
+			"booleans": true,
+			"side_effects": false,
+			"evaluate": false,
+			"dead_code": false,
+			"conditionals": false,
+			"loops": false,
+			"sequences": true
+		},
+		"mangle": false,
+		"format": {
+			"comments": true
+		},
+		"behavior": true
+	}
+]

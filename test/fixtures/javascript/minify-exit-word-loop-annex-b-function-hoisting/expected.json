@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "function n(n){console.log(n)}console.log",
+		"presets": [
+			"default"
+		],
+		"why": "After the loop/Annex B layout settles, a later pass inlines the retained logger calls and removes the logger helper declaration. The typeof inner observations remain in the output."
+	}
+]

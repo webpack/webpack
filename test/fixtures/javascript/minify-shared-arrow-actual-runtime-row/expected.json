@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Compression changes identifier frequencies; another mangling pass chooses different names while preserving all other tokens."
+	},
+	{
+		"relation": "second pass",
+		"contains": "2)),o=o=>o*10,console.log(e(2)),console.",
+		"presets": [
+			"default"
+		],
+		"why": "Known one-pass limitation: after the runtime-row body facts settle, a later pass removes unused literal call arguments and evaluates the retained fnScoped(3) closure invocation to 3. The separately installed multiplier arrow remains."
+	}
+]

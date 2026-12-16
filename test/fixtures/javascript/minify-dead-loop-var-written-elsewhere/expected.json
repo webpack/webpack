@@ -1,8 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "7,9,3,",
-		"presets": ["default"],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"contains": "function(){e=3;var e;return e}()",
+		"presets": [
+			"default"
+		],
+		"why": "Known gap: dead-loop removal leaves regenerated var declarations and assignment-only wrappers. A second pass folds their returned constants."
 	}
 ]
