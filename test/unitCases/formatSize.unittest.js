@@ -56,6 +56,17 @@ describe("SizeFormatHelpers", () => {
 			expect(formatSize(5 * 1024 ** 6)).toBe("5120 PiB");
 		});
 
+		it("should keep every digit of sizes between 1000 and 1023", () => {
+			expect(formatSize(1023)).toBe("1023 bytes");
+			expect(formatSize(1001 * 1024)).toBe("1001 KiB");
+		});
+
+		it("should move to the next unit when rounding reaches it", () => {
+			expect(formatSize(1023.9)).toBe("1 KiB");
+			expect(formatSize(1048575)).toBe("1 MiB");
+			expect(formatSize(1073741823)).toBe("1 GiB");
+		});
+
 		it("should handle undefined/NaN", () => {
 			expect(formatSize()).toBe("unknown size");
 			expect(formatSize(Number.NaN)).toBe("unknown size");
