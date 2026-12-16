@@ -1,3 +1,4 @@
+import { createRequire } from "module";
 import { useA } from "./flag";
 
 it("should not resolve requests in a branch a constant test removes", () => {
@@ -51,4 +52,11 @@ it("should bundle a dependency inside a request a string operation folds", () =>
 		"a"
 	);
 	expect(globalThis.__conditionalRequireSide).toBe(1);
+});
+
+it("should resolve the branches of a created require from its directory", () => {
+	const r = createRequire(new URL("./sub/index.js", import.meta.url));
+	expect(r(r("./flag") ? "./a" : "./b")).toBe("sub-a");
+	expect(r.resolve(r("./flag") ? "./a" : "./b")).toBe(r.resolve("./a"));
+	expect(r.resolve("./a")).not.toBe(require.resolve("./a"));
 });
