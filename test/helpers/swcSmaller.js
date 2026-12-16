@@ -49,17 +49,12 @@ const SWC_SMALLER_BY_REASON = [
 		["swc minifier: fixture/issues/arguments-canonical-index/input.js"]
 	],
 	[
-		"webpack keeps !! around comparisons that already produce a boolean",
-		["swc minifier: fixture/issues/2028/input.js"]
-	],
-	[
 		"webpack writes the same program in a spelling longer or compressing worse than swc's: `,` where swc keeps `;` between statements, operand order, `{0}` for an empty body",
 		[
 			"swc minifier: fixture/issues/12187/input.js",
 			"swc minifier: fixture/issues/12191/empty-pattern-iterator/input.js",
 			"swc minifier: fixture/issues/12191/iterator-errors/input.js",
 			"swc minifier: fixture/issues/3256/2/input.js",
-			"swc minifier: fixture/issues/8228/input.js",
 			"swc minifier: fixture/projects/yui/12/input.js",
 			"terser compress: functions/issue_2476",
 			"terser compress: object/concise_methods",
