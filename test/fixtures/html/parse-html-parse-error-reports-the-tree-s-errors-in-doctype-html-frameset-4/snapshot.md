@@ -26,12 +26,6 @@ warning[43,44]:expected-eof-but-got-char warning[45,48]:expected-eof-but-got-sta
 <!doctype html><frameset></frameset></html>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><frameset></frameset></html>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

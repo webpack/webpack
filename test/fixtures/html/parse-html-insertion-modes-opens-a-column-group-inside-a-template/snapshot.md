@@ -33,3 +33,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[21,31]:unexpected-start-
 ```
 <body><template><col><colgroup>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<body><template><col></template></body>
+```

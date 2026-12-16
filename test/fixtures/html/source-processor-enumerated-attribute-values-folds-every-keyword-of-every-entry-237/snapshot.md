@@ -32,3 +32,9 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ```
 <input type=password>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="PASSWORD">
+```

@@ -28,12 +28,6 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[14,21]:end-tag-with-trai
 <dir><select>a</select></dir>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<dir><select>a</select></dir>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

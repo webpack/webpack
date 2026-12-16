@@ -35,3 +35,9 @@ Document[0,31]
 Doctype[0,15] value=""
 Comment[15,23] value="c"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><!--c--><p>x</p>
+```

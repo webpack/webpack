@@ -52,13 +52,3 @@ Program[0,39] sourceType="module"
 ```
 (a?.b).c;(a?.b).c();(a?.b)?.c.d?.e;
 ```
-
-## prints {"mode":"copy"}: code
-
-```
-(a?.b).c;
-
-(a?.b).c();
-
-(a?.b)?.c.d?.e;
-```

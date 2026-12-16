@@ -44,3 +44,9 @@ warning[0,25]:expected-doctype-but-got-start-tag
 ```
 <input type=ZzCustomZz>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="ZzCustomZz">
+```

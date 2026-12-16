@@ -26,3 +26,15 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ```
 <span b="c"></span>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<span b=c></span>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<span b=c></span>
+```

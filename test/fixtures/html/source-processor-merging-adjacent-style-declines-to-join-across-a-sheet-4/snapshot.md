@@ -30,3 +30,21 @@ warning[0,7]:expected-doctype-but-got-start-tag
   >a{color:red}</style
 ><style>@\69 \6d \70 \6f \72 \74  url(x.css);p{color:red}</style>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<style>a{color:red}</style><style>@\69 \6d \70 \6f \72 \74  url(x.css);p{color:red}</style>
+```
+
+## prints {"mode":"minify","mergeStyles":true}: code
+
+```
+<style>a{color:red}</style><style>@\69 \6d \70 \6f \72 \74  url(x.css);p{color:red}</style>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<style>a{color:red}</style><style>@\69 \6d \70 \6f \72 \74  url(x.css);p{color:red}</style>
+```

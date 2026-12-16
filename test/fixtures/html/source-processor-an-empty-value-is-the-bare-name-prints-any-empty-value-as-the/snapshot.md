@@ -35,3 +35,9 @@ warning[0,32]:expected-doctype-but-got-start-tag
 ```
 <div title lang data-x>x</div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div title="" lang="" data-x=''>x</div>
+```

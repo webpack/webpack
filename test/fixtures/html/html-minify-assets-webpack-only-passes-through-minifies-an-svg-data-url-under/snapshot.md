@@ -32,3 +32,15 @@ warning[0,42]:expected-doctype-but-got-start-tag
 ```
 <img src="data:image/svg+xml,<svg/>">
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<img src="data:image/svg+xml,<svg></svg>">
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<img src="data:image/svg+xml,<svg></svg>">
+```

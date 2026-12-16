@@ -31,3 +31,9 @@ warning[0,27]:unknown-doctype
 ```
 <!doctype html SYSTEM  's'>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html SYSTEM  's'>
+```

@@ -94,3 +94,9 @@ Document[0,72]
       childNodes: Element[27,43] name="title" name[28,33] content[34,35] startTag[27,34] endTag[35,43]
     childNodes[1]: Element[50,72] name="body" name[51,55] content[56,72] startTag[50,56]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><html><head><title>t</title></head><body>hi</body></html>
+```

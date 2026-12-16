@@ -38,3 +38,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[0,7]:unexpected-start-ta
 ```
 <frame></frame></frame><frameset><frame><frameset><frame></frameset><noframes></frameset><noframes>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<frameset><frame><frameset><frame></frameset><noframes></frameset><noframes></noframes></frameset>
+```

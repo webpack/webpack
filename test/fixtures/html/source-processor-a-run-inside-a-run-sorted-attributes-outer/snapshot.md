@@ -46,3 +46,9 @@ warning[0,74]:expected-doctype-but-got-start-tag
 ```
 <p id=a class="b a" title=t style="color : red" onclick="go( 1 )" lang=en>x<p lang=en title=t id=c style="top : 0px">y
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p id=a class="b a" title=t style="color : red" onclick="go( 1 )" lang=en>x</p><p lang=en title=t id=c style="top : 0px">y</p>
+```

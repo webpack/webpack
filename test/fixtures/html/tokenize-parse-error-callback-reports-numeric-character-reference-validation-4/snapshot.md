@@ -26,8 +26,8 @@ warning[1,9]:noncharacter-character-reference warning[0,10]:expected-doctype-but
 a&#xFFFE;b
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-a&#xFFFE;b
+a￾b
 ```

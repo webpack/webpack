@@ -39,3 +39,10 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[14,23]:unexpected-end-ta
 <nextid><NOBR></nextid></><h6
 a=a><h6><plaintext>\f
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<nextid><NOBR></nextid></><h6
+a="a"><h6><plaintext>\f
+```

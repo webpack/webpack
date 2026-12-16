@@ -35,8 +35,8 @@ warning[25,29]:unexpected-cell-in-table-body warning[47,50]:unexpected-start-tag
 <!doctype html><a><table><td><a><table></table><a></tr><a></table>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html><a><table><td><a><table></table><a></tr><a></table>
+<!DOCTYPE html><a><table><td><a><table></table><a></tr><a></table>
 ```

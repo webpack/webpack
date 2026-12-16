@@ -26,8 +26,8 @@ warning[21,22]:missing-whitespace-after-doctype-system-keyword warning[0,25]:unk
 <!doctype html SYSTEM"s">
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html SYSTEM"s">
+<!DOCTYPE html SYSTEM"s">
 ```

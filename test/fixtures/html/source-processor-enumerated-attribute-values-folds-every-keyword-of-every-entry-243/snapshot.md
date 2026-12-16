@@ -32,3 +32,9 @@ warning[0,19]:expected-doctype-but-got-start-tag
 ```
 <input type=week>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="WEEK">
+```

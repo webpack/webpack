@@ -29,12 +29,6 @@ warning[36,47]:end-tag-too-early
 <!doctype html><head><template><div></div></template></head>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><head><template><div></div></template></head>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

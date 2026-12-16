@@ -68,8 +68,8 @@ Document[0,32]
       childNodes: Element[0,21] name="div" name[1,4] content[5,15] startTag[0,5] endTag[15,21]
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-<div>&#32;&#32;</div>plain  text
+<div>  </div>plain  text
 ```

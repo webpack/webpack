@@ -28,3 +28,15 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ```
 <a href="x" ping="/p /p">l</a>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<a href=x ping="/p /p">l</a>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<a href=x ping="/p /p">l</a>
+```

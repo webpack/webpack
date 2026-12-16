@@ -30,3 +30,15 @@ warning[0,14]:expected-doctype-but-got-start-tag
 ```
 <base href="/a" /><p>x</p><i>y</i>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<base href=/a><p>x</p><i>y</i>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<base href=/a><p>x</p><i>y</i>
+```

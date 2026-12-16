@@ -30,11 +30,3 @@ export { a };
 ```
 function a(){}export{a};
 ```
-
-## prints {"mode":"copy"}: code
-
-```
-function a() {}
-
-export { a };
-```

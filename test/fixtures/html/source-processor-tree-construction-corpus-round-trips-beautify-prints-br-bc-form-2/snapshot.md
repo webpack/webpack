@@ -45,3 +45,15 @@ Document[0,34]
         childNodes: Text[18,19] value="E"
     childNodes[3]: Text[32,34] value="FG"
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<br>BC<form>D<div>E</div></form>FG
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<br>BC<form>D<div>E</div></form>FG
+```

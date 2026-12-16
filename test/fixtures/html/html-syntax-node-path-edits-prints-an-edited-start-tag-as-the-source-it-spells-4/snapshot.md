@@ -33,3 +33,9 @@ warning[0,28]:expected-doctype-but-got-start-tag
 ```
 <input type=text   disabled>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<input type=text disabled>
+```

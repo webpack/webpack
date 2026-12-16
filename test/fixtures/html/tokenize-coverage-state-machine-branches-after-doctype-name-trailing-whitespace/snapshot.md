@@ -20,8 +20,8 @@ Document[0,17]
 <!doctype html  >
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html  >
+<!DOCTYPE html  >
 ```

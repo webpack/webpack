@@ -26,8 +26,8 @@ warning[21,22]:missing-doctype-system-identifier
 <!doctype html SYSTEM>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html SYSTEM>
+<!DOCTYPE html SYSTEM>
 ```

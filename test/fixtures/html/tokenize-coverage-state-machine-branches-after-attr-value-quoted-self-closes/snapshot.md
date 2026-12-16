@@ -32,3 +32,9 @@ warning[0,15]:expected-doctype-but-got-start-tag
 ```
 <br foo=bar>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<br foo="bar"/>
+```

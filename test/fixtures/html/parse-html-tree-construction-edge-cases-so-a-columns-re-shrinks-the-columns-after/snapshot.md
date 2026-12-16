@@ -52,3 +52,12 @@ length 1388890, sha256 b372eefd83111409
 …
 <i data-n=69990></i><i data-n=69991></i><i data-n=69992></i><i data-n=69993></i><i data-n=69994></i><i data-n=69995></i><i data-n=69996></i><i data-n=69997></i><i data-n=69998></i><i data-n=69999></i>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 1528890, sha256 222d9e1fa6233347
+<i data-n="0"></i><i data-n="1"></i><i data-n="2"></i><i data-n="3"></i><i data-n="4"></i><i data-n="5"></i><i data-n="6"></i><i data-n="7"></i><i data-n="8"></i><i data-n="9"></i><i data-n="10"></i><
+…
+i><i data-n="69991"></i><i data-n="69992"></i><i data-n="69993"></i><i data-n="69994"></i><i data-n="69995"></i><i data-n="69996"></i><i data-n="69997"></i><i data-n="69998"></i><i data-n="69999"></i>
+```

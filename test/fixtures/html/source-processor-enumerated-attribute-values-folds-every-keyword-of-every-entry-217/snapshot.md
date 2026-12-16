@@ -32,3 +32,9 @@ warning[0,31]:expected-doctype-but-got-start-tag
 ```
 <input formmethod=ZzCustomZz>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input formmethod="ZzCustomZz">
+```

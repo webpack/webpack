@@ -26,8 +26,8 @@ warning[21,22]:missing-quote-before-doctype-system-identifier
 <!doctype html SYSTEMx>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html SYSTEMx>
+<!DOCTYPE html SYSTEMx>
 ```

@@ -43,3 +43,10 @@ warning[0,27]:expected-doctype-but-got-start-tag
 <p class=a title=x>one  <b>two</b>
 </p><style>.a { color : #ff0000 }</style><script>let  a</script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p class="  a  " title="x">one  <b>two</b>
+</p><style>.a { color : #ff0000 }</style><script>let  a</script>
+```

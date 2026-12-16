@@ -37,3 +37,10 @@ warning[0,3]:expected-doctype-but-got-start-tag
 <p>
 <b id=x>t</b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>
+<b id=x>t</b></p>
+```

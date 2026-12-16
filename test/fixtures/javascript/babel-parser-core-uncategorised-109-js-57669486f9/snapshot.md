@@ -24,3 +24,9 @@ new Button();
 ```
 new Button
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+new Button;
+```

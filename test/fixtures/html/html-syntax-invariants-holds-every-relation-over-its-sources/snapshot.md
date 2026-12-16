@@ -42,3 +42,9 @@ Document[0,159]
 ```
 <!doctype html><head><title>x</title><style>a{color:red}</style></head><body><p class="a b">Hi <b>there</b></p><script>let x = 1;</script></body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><html><head><title>x</title><style>a{color:red}</style></head><body><p class="a  b">Hi <b>there</b></p><script>let x = 1;</script></body></html>
+```

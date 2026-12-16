@@ -26,8 +26,8 @@ warning[13,14]:unexpected-null-character warning[0,16]:unknown-doctype
 <!doctype htm\u0000l>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype htm\u0000l>
+<!DOCTYPE htm\u0000l>
 ```

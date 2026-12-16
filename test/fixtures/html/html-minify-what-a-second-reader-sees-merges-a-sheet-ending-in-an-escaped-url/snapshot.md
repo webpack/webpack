@@ -33,3 +33,9 @@ Document[0,116]
 ```
 <!doctype html><head><style>\75rl(x"y){}</style><style>.hint::after{content:"{} p{color:red}"}</style></head><body>x
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><head><style>\75rl(x"y){}</style><style>.hint::after{content:"{} p{color:red}"}</style></head><body>x</body>
+```

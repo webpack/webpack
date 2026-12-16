@@ -26,8 +26,8 @@ error[13,13]:eof-in-doctype warning[0,13]:unknown-doctype
 <!doctype a \r
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype a \r
+<!DOCTYPE a \r
 ```

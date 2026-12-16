@@ -41,3 +41,9 @@ warning[0,32]:expected-doctype-but-got-start-tag
 ```
 <script type=application/json>{"n":1e400,"s":"a\u0041","d":1,"d":2}</script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script type="application/json">{ "n" : 1e400 , "s" : "a\u0041" , "d" : 1 , "d" : 2 }</script>
+```

@@ -26,8 +26,8 @@ warning[10,11]:unexpected-null-character warning[0,16]:unknown-doctype
 <!doctype \u0000name>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype \u0000name>
+<!DOCTYPE \u0000name>
 ```

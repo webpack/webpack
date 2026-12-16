@@ -34,14 +34,3 @@ Document[0,59]
 
 </body></html>
 ```
-
-## prints {"mode":"copy"}: code
-
-```
-<!doctype html>
-<html>
-<head></head>
-<body></body>
-</html>
-
-```

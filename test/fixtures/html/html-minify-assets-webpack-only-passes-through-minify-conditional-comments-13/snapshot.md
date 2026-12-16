@@ -27,3 +27,15 @@ warning[0,11]:expected-doctype-but-got-start-tag
 ```
 <b class="x">1</b>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<b class=x>1</b>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<b class=x>1</b>
+```

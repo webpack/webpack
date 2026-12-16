@@ -20,8 +20,8 @@ Program[0,26] sourceType="module"
 import(`./a\x41\u{42}\n`);
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-import(`./a\x41\u{42}\n`);
+import(`./aAB\n`);
 ```

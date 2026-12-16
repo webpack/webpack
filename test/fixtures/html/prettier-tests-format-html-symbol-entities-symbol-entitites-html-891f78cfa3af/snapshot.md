@@ -41,12 +41,12 @@ warning[0,3]:expected-doctype-but-got-start-tag
 
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-<p>I will display &euro;</p>
-<p>I will display &excl;</p>
-<p>I will display &#8364;</p>
-<p>I will display &#x20AC;</p>
+<p>I will display €</p>
+<p>I will display !</p>
+<p>I will display €</p>
+<p>I will display €</p>
 
 ```

@@ -32,3 +32,9 @@ warning[0,41]:expected-doctype-but-got-start-tag
 ```
 <input formenctype=multipart/form-data>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input formenctype="multipart/form-data">
+```

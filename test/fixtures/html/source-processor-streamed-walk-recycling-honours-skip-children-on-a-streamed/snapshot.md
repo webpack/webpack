@@ -77,3 +77,12 @@ length 440046, sha256 ed13112ce23d78a1
 -body
 -html
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 600052, sha256 5645d78c9df808d3
+<!DOCTYPE html><html><body><div><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p>
+…
+<p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p></div></body></html>
+```

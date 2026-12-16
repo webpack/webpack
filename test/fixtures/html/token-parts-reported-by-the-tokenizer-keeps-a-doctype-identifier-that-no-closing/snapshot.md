@@ -26,8 +26,8 @@ error[24,24]:eof-in-doctype warning[0,24]:unknown-doctype
 <!doctype html PUBLIC "x
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html PUBLIC "x
+<!DOCTYPE html PUBLIC "x
 ```

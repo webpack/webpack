@@ -28,3 +28,9 @@ Program[0,22] sourceType="module"
 \
 \ \ `
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+`\n\r\b\v\t\f`;
+```

@@ -39,3 +39,9 @@ warning[0,43]:expected-doctype-but-got-start-tag
 ```
 <input disabled=disabled tabindex=3>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input disabled="disabled" tabindex=" 03 ">
+```

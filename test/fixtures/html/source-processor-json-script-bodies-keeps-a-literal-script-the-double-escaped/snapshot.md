@@ -41,3 +41,9 @@ warning[0,35]:expected-doctype-but-got-start-tag
 ```
 <script type=application/ld+json>{"a":"<!--<script>","b":"</script>"}</script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script type="application/ld+json">{ "a" : "<!--<script>" , "b" : "</script>" }</script>
+```

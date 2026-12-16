@@ -27,3 +27,9 @@ c`;
 `a\r
 b\rc`;
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+`a\nb\nc`;
+```

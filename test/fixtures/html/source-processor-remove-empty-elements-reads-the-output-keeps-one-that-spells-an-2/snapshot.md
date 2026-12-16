@@ -26,3 +26,21 @@ warning[0,13]:expected-doctype-but-got-start-tag
 ```
 <div class="x"></div>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<div class=x></div>
+```
+
+## prints {"mode":"minify","removeEmptyElements":true}: code
+
+```
+<div class=x></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div class=x></div>
+```

@@ -27,8 +27,8 @@ warning[0,14]:unknown-doctype
 <!doctype ...>Hello
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype ...>Hello
+<!DOCTYPE ...>Hello
 ```

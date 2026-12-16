@@ -26,3 +26,15 @@ warning[0,6]:expected-doctype-but-got-start-tag error[60,60]:eof-in-comment warn
 ```
 <body><noscript><!--</noscript><img alt="--&gt;<b title=x>" />
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<body><noscript><!--</noscript><img alt="--&gt;<b title=x>">
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><noscript><!--</noscript><img alt="--&gt;<b title=x>">
+```

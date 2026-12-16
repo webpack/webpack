@@ -103,3 +103,12 @@ length 852, sha256 729c66967239ddf2
 ```
 [8274,0]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 972, sha256 1da093beb4fdab1c
+<!DOCTYPE html><title>t</title><style>b { color: red }</style><p style="margin: 0px">x0</p><p style="margin: 1px">x1</p><p style="margin: 2px">x2</p><p style="margin: 3px">x3</p><p style="margin: 4px"
+…
+ 23px">x23</p><p style="margin: 24px">x24</p><p style="margin: 25px">x25</p><p style="margin: 26px">x26</p><p style="margin: 27px">x27</p><p style="margin: 28px">x28</p><p style="margin: 29px">x29</p>
+```

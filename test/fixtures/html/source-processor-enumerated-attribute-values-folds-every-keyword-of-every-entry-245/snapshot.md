@@ -32,3 +32,9 @@ warning[0,19]:expected-doctype-but-got-start-tag
 ```
 <input type=time>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="TIME">
+```

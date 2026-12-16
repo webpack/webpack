@@ -51,9 +51,3 @@ warning[0,37]:expected-doctype-but-got-start-tag
 ```
 javascript/event-handler:"f( \"a\" )"
 ```
-
-## prints {"mode":"copy"}: code
-
-```
-<button onclick="f( &quot;a&quot; )">x</button>
-```

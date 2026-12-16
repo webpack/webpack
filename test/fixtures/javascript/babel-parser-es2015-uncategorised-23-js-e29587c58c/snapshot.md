@@ -29,3 +29,9 @@ Program[0,5] sourceType="module"
 
 \r`
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+`\n\n\n`;
+```

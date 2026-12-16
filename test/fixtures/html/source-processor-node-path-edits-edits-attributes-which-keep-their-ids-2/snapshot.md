@@ -27,3 +27,15 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <svg><path d="m" /></svg>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg><path d=m /></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><path d=m /></svg>
+```

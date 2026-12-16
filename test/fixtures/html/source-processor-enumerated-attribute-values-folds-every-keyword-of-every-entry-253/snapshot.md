@@ -32,3 +32,9 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ```
 <input type=color>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="COLOR">
+```

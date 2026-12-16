@@ -32,3 +32,9 @@ warning[0,27]:expected-doctype-but-got-start-tag
 ```
 <img decoding=ZzCustomZz>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img decoding="ZzCustomZz">
+```

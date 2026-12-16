@@ -65,3 +65,12 @@ warning[0,8]:expected-doctype-but-got-start-tag
 <datalist id=colors><option>Blue<option>Green</datalist>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<select><option>Blue</option><option>Green</option><optgroup label="Darker"><option>Dark Blue</option><option>Dark Green</option></optgroup></select>
+<input list=colors>
+<datalist id=colors><option>Blue</option><option>Green</option></datalist>
+
+```

@@ -32,3 +32,9 @@ warning[0,21]:expected-doctype-but-got-start-tag
 ```
 <img loading=eager>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img loading="EAGER">
+```

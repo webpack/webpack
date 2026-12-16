@@ -65,3 +65,12 @@ length 522, sha256 ea758f2b158ac848
 …
 div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div>x
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+length 1129, sha256 d4e42f7d80a03926
+<!doctype html><body><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div
+…
+></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></body>
+```

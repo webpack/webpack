@@ -32,9 +32,3 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p>AB
 ```
-
-## prints {"mode":"copy"}: code
-
-```
-<p>&#x41;&#X42;</p>
-```

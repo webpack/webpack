@@ -33,3 +33,9 @@ warning[0,40]:expected-doctype-but-got-start-tag
 ```
 <svg viewbox="0 0 1 1" xlink:href=#a />
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg viewbox="0 0 1 1" xlink:href="#a"/>
+```

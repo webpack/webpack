@@ -32,3 +32,9 @@ warning[0,33]:expected-doctype-but-got-start-tag
 ```
 <img referrerpolicy=ZzCustomZz>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img referrerpolicy="ZzCustomZz">
+```

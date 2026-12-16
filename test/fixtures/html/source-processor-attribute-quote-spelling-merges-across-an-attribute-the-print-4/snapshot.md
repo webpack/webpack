@@ -29,3 +29,21 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ```
 <script type="module">var a=1</script><script>var b=2</script>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<script type=module>var a=1</script><script>var b=2</script>
+```
+
+## prints {"mode":"minify","removeRedundantAttributes":"all","mergeScripts":true}: code
+
+```
+<script type=module>var a=1</script><script>var b=2</script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<script type=module>var a=1</script><script>var b=2</script>
+```

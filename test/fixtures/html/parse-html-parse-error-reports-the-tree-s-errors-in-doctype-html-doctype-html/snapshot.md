@@ -26,12 +26,6 @@ warning[15,30]:unexpected-doctype
 <!doctype html>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

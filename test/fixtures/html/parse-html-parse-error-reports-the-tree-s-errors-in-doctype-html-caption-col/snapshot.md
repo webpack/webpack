@@ -26,12 +26,6 @@ warning[15,24]:unexpected-start-tag-ignored warning[24,29]:unexpected-start-tag-
 <!doctype html>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

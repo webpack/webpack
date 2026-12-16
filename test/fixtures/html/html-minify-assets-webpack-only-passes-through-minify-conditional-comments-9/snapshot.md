@@ -29,3 +29,15 @@ warning[0,17]:expected-doctype-but-got-start-tag
 ```
 <script src="h.js"></script><link rel="stylesheet" href="a.css" />
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<script src=h.js></script><link rel=stylesheet href=a.css>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<script src=h.js></script><link rel=stylesheet href=a.css>
+```

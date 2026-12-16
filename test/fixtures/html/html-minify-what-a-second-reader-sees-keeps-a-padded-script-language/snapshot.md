@@ -30,3 +30,9 @@ Document[0,79]
 ```
 <!doctype html><body><script language=" javascript ">console.log("ok")</script>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><body><script language=" javascript ">console.log("ok")</script></body>
+```

@@ -29,12 +29,6 @@ warning[23,27]:adoption-agency-1.3 warning[27,27]:expected-closing-tag-but-got-e
 <!doctype html><b></b><div><b></b></div>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><b></b><div><b></b></div>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

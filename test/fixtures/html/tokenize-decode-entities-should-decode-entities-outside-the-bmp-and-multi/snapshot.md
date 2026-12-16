@@ -26,8 +26,8 @@ warning[0,7]:expected-doctype-but-got-chars
 &AElig;
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-&AElig;
+Æ
 ```

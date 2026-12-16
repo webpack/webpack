@@ -32,3 +32,9 @@ warning[0,34]:expected-doctype-but-got-start-tag
 ```
 <input popovertargetaction=hide>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input popovertargetaction="HIDE">
+```

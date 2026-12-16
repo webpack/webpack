@@ -26,8 +26,8 @@ warning[21,22]:missing-whitespace-after-doctype-public-keyword warning[0,25]:unk
 <!doctype html PUBLIC"x">
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html PUBLIC"x">
+<!DOCTYPE html PUBLIC"x">
 ```

@@ -28,3 +28,9 @@ Program[0,17] sourceType="module"
 ( new foo).bar()
 
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+(new foo).bar();
+```

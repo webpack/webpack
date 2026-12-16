@@ -36,12 +36,3 @@ Hello        World
 Hello        World
 
 ```
-
-## prints {"mode":"copy"}: code
-
-```
-<!-- @prettier -->
-
-Hello        World
-
-```

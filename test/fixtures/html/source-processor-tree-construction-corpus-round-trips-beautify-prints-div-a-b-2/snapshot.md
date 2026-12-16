@@ -69,3 +69,15 @@ warning[0,5]:expected-doctype-but-got-start-tag
   ></div
 >
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<div><a><b></b></a><b><div><a></a><div><a></a><div><a></a><div><a></a><div><a></a><div><a></a><div><a></a><div><a><div><div></div></div></a></div></div></div></div></div></div></div></div></b></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div><a><b></b></a><b><div><a></a><div><a></a><div><a></a><div><a></a><div><a></a><div><a></a><div><a></a><div><a><div><div></div></div></a></div></div></div></div></div></div></div></div></b></div>
+```

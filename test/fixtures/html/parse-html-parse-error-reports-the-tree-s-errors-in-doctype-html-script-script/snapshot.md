@@ -28,12 +28,6 @@ error[35,35]:eof-in-script-html-comment-like-text warning[35,35]:expected-named-
 <!doctype html><script><!--</script</script>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><script><!--</script</script>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

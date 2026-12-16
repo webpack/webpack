@@ -32,3 +32,9 @@ warning[0,30]:expected-doctype-but-got-start-tag
 ```
 <link crossorigin=anonymous>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<link crossorigin="ANONYMOUS">
+```

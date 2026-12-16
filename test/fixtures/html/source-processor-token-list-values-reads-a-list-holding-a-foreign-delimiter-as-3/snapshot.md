@@ -27,3 +27,15 @@ warning[0,55]:expected-doctype-but-got-start-tag
 ```
 <link rel="preload {{extra}} preload {{extra}}" href="x" />
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<link rel="preload {{extra}} preload {{extra}}" href=x>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<link rel="preload {{extra}} preload {{extra}}" href=x>
+```

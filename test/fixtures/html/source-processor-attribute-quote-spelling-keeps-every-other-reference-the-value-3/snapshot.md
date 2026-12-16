@@ -33,3 +33,9 @@ warning[0,37]:expected-doctype-but-got-start-tag
 <img alt='line
 br "q"'>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img alt="line&#10;br &quot;q&quot;">
+```

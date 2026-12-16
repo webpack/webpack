@@ -29,3 +29,21 @@ warning[0,16]:expected-doctype-but-got-start-tag
 ```
 <script nonce="n">a()</script><script>b()</script>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<script nonce=n>a()</script><script>b()</script>
+```
+
+## prints {"mode":"minify","mergeScripts":true}: code
+
+```
+<script nonce=n>a()</script><script>b()</script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<script nonce=n>a()</script><script>b()</script>
+```

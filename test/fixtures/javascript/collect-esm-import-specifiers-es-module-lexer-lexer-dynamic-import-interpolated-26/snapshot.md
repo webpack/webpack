@@ -27,3 +27,9 @@ import(`a\*${x}.js`);
 ```
 import(`a\*${x}.js`)
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+import(`a*${x}.js`);
+```

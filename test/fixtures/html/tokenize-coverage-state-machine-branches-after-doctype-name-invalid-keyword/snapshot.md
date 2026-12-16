@@ -26,8 +26,8 @@ warning[15,16]:invalid-character-sequence-after-doctype-name
 <!doctype html FOO>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html FOO>
+<!DOCTYPE html FOO>
 ```

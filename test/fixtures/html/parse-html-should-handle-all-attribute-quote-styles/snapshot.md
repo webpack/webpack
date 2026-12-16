@@ -35,3 +35,9 @@ warning[0,32]:expected-doctype-but-got-start-tag
 ```
 <input a=1 b=2 c=3 disabled>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input a="1" b='2' c=3 disabled>
+```

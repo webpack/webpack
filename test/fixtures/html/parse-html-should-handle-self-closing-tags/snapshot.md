@@ -31,3 +31,9 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <input>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input/>
+```

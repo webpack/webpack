@@ -33,3 +33,9 @@ warning[0,55]:expected-doctype-but-got-start-tag
 ```
 <link rel=preload imagesrcset="a.png 100w,b.png 200w">
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<link rel=preload imagesrcset='a.png  100w,b.png 200w'>
+```

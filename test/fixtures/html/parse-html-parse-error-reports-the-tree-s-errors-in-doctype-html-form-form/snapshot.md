@@ -27,12 +27,6 @@ warning[21,27]:unexpected-start-tag warning[27,27]:expected-closing-tag-but-got-
 <!doctype html><form></form>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><form></form>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

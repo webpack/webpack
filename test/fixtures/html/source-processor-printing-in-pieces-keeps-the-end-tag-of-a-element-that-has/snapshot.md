@@ -32,3 +32,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[0,6]:non-void-html-eleme
 ```
 <div>x</div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div/>x</div>
+```

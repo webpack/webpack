@@ -33,3 +33,9 @@ warning[0,71]:expected-doctype-but-got-start-tag
 ```
 <meta name=viewport content="width=device-width,initial-scale=1">
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<meta name=viewport content=' width = device-width , initial-scale=1 '>
+```

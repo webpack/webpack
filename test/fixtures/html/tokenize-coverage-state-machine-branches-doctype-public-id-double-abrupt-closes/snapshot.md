@@ -26,8 +26,8 @@ warning[26,27]:abrupt-doctype-public-identifier warning[0,27]:unknown-doctype
 <!doctype html PUBLIC "abc>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html PUBLIC "abc>
+<!DOCTYPE html PUBLIC "abc>
 ```

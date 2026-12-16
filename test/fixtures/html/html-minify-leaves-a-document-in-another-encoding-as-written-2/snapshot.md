@@ -30,3 +30,9 @@ Document[0,61]
 ```
 <!doctype html><meta charset=iso-2022-jp><b>x</b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><meta charset="iso-2022-jp"><!-- c --><b>x</b>
+```

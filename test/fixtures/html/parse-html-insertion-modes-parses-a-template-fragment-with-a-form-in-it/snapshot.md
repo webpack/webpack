@@ -51,3 +51,9 @@ Document[0,67]
         childNodes[1]: Element[39,56] name="div" name[40,43] content[44,50] startTag[39,44] endTag[50,56]
           childNodes: Text[44,50] value="second"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<template><form><input name="q"></form><div>second</div></template>
+```

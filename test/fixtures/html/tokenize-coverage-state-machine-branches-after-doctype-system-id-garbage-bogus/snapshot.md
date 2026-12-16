@@ -26,8 +26,8 @@ warning[26,27]:unexpected-character-after-doctype-system-identifier warning[0,34
 <!doctype html SYSTEM "s" garbage>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html SYSTEM "s" garbage>
+<!DOCTYPE html SYSTEM "s" garbage>
 ```

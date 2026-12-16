@@ -33,3 +33,9 @@ warning[0,15]:expected-doctype-but-got-start-tag warning[15,15]:expected-closing
 ```
 <a foo=bar baz>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<a foo=bar baz></a>
+```

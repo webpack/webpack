@@ -60,3 +60,21 @@ extra space(s)
 <                                           
 
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<!-- 
+#7241, 
+reproduction:
+two different element,
+linebreak
+`<`
+extra space(s)
+--><div><span>
+
+
+
+<                                           
+</span></div>
+```

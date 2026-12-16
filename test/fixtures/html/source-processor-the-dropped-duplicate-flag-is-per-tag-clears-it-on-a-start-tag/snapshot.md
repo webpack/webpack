@@ -25,3 +25,15 @@ warning[0,4]:expected-doctype-but-got-start-tag
 ```
 <br />
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<br>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<br>
+```

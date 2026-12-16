@@ -27,8 +27,8 @@ warning[27,28]:abrupt-doctype-system-identifier warning[0,28]:unknown-doctype
 <!doctype html PUBLIC "p" ">x
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html PUBLIC "p" ">x
+<!DOCTYPE html PUBLIC "p" ">x
 ```

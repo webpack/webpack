@@ -147,9 +147,11 @@ class A {
   }
 }
 
-promise.then((
-  [firstResult, secondResult, thirdResult, fourthResult, fifthResult, ...rest]
-) => rest);
+promise.then(
+  (
+    [firstResult, secondResult, thirdResult, fourthResult, fifthResult, ...rest]
+  ) => rest
+);
 ```
 
 ## prints {"mode":"minify"}: code

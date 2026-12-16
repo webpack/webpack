@@ -56,3 +56,9 @@ Element[99,135] name="link" range=[99,135]
 Element[142,170] name="body" range=[142,170]
 Element[148,156] name="p" range=[148,156]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><html><head><title>t</title><script src="a.js"></script><style>.a{color:red}</style><link rel="stylesheet" href="a.css"></head><body><p>x</p></body></html>
+```

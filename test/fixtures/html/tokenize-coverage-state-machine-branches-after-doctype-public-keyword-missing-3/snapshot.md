@@ -26,8 +26,8 @@ warning[21,22]:missing-doctype-public-identifier
 <!doctype html PUBLIC>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html PUBLIC>
+<!DOCTYPE html PUBLIC>
 ```

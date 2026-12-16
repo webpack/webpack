@@ -32,3 +32,9 @@ warning[0,34]:expected-doctype-but-got-start-tag
 ```
 <img alt='it&#39;s "x"'>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img alt="it&#39;s &quot;x&quot;">
+```

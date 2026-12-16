@@ -34,3 +34,15 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><span id=k></span></div>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<div><span></span><span id=k></span></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div><span></span><span id=k></span></div>
+```

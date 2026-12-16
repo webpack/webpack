@@ -32,8 +32,8 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[11,14]:unexpected-start-
 <b><table><b><table>x<div>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<b><table><b><table>x<div>
+<b ><table><b><table>x<div>
 ```

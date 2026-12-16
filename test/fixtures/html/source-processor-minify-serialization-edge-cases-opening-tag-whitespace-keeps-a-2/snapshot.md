@@ -33,3 +33,9 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <svg><circle   r=1   /></svg>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg><circle r=1 /></svg>
+```

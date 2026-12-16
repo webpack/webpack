@@ -29,3 +29,9 @@ Document[0,84]
 ```
 <!doctype html><iframe src="data:text/html; base64,<!-- x -->PGI+aGk8L2I+"></iframe>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><iframe src="data:text/html; base64,<!-- x -->PGI+aGk8L2I+"></iframe>
+```

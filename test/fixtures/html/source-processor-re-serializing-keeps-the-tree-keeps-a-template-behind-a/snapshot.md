@@ -36,3 +36,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[12,17]:unexpected-end-ta
 ```
 <table><col></br><template>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<br><table><col></colgroup><template></template></table>
+```

@@ -48,3 +48,13 @@ warning[0,5]:expected-doctype-but-got-start-tag
 </div>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div>
+    <!-- display: inline -->
+    <p>Long Long Long Long Long Long Long Long Long Long Long Long Long Long Long Long Long Long</p>
+</div>
+
+```

@@ -28,12 +28,6 @@ warning[21,27]:unexpected-start-tag-implies-end-tag warning[27,27]:expected-clos
 <!doctype html><nobr></nobr><nobr></nobr>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><nobr></nobr><nobr></nobr>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

@@ -52,3 +52,9 @@ d //comment
 `
 
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+`\n${a}\n\n${b}\n\n${c}\n\n${d};\n`;
+```

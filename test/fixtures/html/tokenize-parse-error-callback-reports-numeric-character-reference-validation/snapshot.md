@@ -26,8 +26,8 @@ warning[1,5]:null-character-reference warning[0,6]:expected-doctype-but-got-char
 a&#0;b
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-a&#0;b
+a�b
 ```

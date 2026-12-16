@@ -41,3 +41,15 @@ warning[0,8]:expected-doctype-but-got-start-tag
 <script>a()
 ;b()</script><script>var s = 'open</script><script>c()</script>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<script>a()</script><script>b()</script><script>var s = 'open</script><script>c()</script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<script>a()</script><script>b()</script><script>var s = 'open</script><script>c()</script>
+```

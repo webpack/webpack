@@ -50,3 +50,13 @@ warning[0,49]:expected-doctype-but-got-start-tag
 <iframe allow=;></iframe>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<iframe allow="camera 'self'; microphone 'self'"></iframe>
+<iframe allow="camera ; microphone"></iframe>
+<iframe allow=""></iframe>
+<iframe allow=";"></iframe>
+
+```

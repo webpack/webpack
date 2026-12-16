@@ -27,3 +27,15 @@ warning[0,48]:expected-doctype-but-got-start-tag
 ```
 <link class="a {{ if x }} a {{ endif }}" href="x" />
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<link class="a {{ if x }} a {{ endif }}" href=x>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<link class="a {{ if x }} a {{ endif }}" href=x>
+```

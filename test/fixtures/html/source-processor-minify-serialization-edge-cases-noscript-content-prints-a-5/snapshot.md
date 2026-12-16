@@ -31,3 +31,15 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <body><noscript><noscript>a</noscript>b &amp; c</noscript>&lt;d<p>x
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<body><NOSCRIPT><noscript>a</noscript>b &amp; c</noscript >&lt;d<p>x
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><NOSCRIPT><noscript>a</noscript>b &amp; c</noscript >&lt;d<p>x
+```

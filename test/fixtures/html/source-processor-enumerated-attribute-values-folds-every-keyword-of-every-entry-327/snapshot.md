@@ -32,3 +32,9 @@ warning[0,25]:expected-doctype-but-got-start-tag
 ```
 <track kind=ZzCustomZz>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<track kind="ZzCustomZz">
+```

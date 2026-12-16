@@ -32,3 +32,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[5,20]:unexpected-doctype
 ```
 <svg><!DOCTYPE html><g/></svg>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg><g/></svg>
+```

@@ -34,3 +34,9 @@ Document[0,49]
 +doc
 -doc
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><html><body><p>a</p></body></html>
+```

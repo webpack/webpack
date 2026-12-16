@@ -32,3 +32,9 @@ warning[0,36]:expected-doctype-but-got-start-tag
 ```
 <link crossorigin=use-credentials>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<link crossorigin="USE-CREDENTIALS">
+```

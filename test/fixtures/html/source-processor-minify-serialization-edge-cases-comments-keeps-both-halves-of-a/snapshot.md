@@ -34,3 +34,9 @@ warning[18,33]:expected-doctype-but-got-start-tag
 ```
 <!--[if !IE]><!--><link href=x><!--<![endif]-->
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--[if !IE]><!--><link href="x"><!--<![endif]-->
+```

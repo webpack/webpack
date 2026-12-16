@@ -33,3 +33,9 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <span><a href='javascript:"<>"'></a></span>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<span><a href="javascript:&quot;&lt;>&quot;"></a></span>
+```

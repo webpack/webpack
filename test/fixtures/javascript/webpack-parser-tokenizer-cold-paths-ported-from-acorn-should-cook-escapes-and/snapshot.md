@@ -19,8 +19,8 @@ Program[0,15] sourceType="module"
 `a\x41\u{42}b`;
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-`a\x41\u{42}b`;
+`aABb`;
 ```

@@ -34,3 +34,9 @@ warning[4,5]:abrupt-closing-of-empty-comment warning[5,6]:expected-doctype-but-g
 ```
 x<meta charset=utf-8>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-->x<meta charset="utf-8">
+```

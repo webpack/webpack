@@ -57,3 +57,21 @@ length 363121, sha256 0bfe5de26b1d3776
   ></svg
 >
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+length 360001, sha256 2d38c63395253c00
+<svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g>
+…
+</g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 360001, sha256 2d38c63395253c00
+<svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g><svg><g>
+…
+</g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg></g></svg>
+```

@@ -27,3 +27,9 @@ b.js`);
 import(`./a
 b.js`)
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+import(`./a\nb.js`);
+```

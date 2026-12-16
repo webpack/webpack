@@ -32,3 +32,9 @@ warning[0,22]:expected-doctype-but-got-start-tag
 ```
 <img decoding=async>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img decoding="async">
+```

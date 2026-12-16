@@ -32,3 +32,9 @@ warning[0,26]:expected-doctype-but-got-start-tag
 ```
 <link fetchpriority=low>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<link fetchpriority="low">
+```

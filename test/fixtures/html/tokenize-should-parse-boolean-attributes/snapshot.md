@@ -34,3 +34,9 @@ warning[0,37]:expected-doctype-but-got-start-tag
 ```
 <input disabled required type=text>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input disabled required type="text">
+```

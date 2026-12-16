@@ -33,3 +33,9 @@ a<br />b
 ```
 a</br>b
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+a<br>b
+```

@@ -28,3 +28,9 @@ c`);
 import(`./a\r
 b\rc`);
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+import(`./a\nb\nc`);
+```

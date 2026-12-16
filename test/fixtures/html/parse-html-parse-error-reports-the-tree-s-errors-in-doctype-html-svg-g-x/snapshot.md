@@ -28,12 +28,6 @@ warning[23,27]:unexpected-end-tag warning[23,27]:unexpected-end-tag warning[27,2
 <!doctype html><svg><g></g></svg>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><svg><g></g></svg>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

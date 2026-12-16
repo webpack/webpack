@@ -29,9 +29,3 @@ x = a ? function () {} : b;
 ```
 x=a?function(){}:b;
 ```
-
-## prints {"mode":"copy"}: code
-
-```
-x = a ? function () {} : b;
-```

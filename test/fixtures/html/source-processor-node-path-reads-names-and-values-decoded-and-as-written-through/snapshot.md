@@ -28,3 +28,9 @@ Document[0,39]
 ```
 <!doctype html><b>a & b</b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><B>a &amp; b</B><!--c-->
+```

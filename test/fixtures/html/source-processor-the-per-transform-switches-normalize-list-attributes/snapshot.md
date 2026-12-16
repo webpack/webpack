@@ -28,8 +28,14 @@ warning[0,22]:expected-doctype-but-got-start-tag
 <div class="b a">x</div>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"minify","transforms":{"normalizeListAttributes":false}}: code
 
 ```
-<div class="b a">x</div>
+<div class="  b   a ">x</div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div class="  b   a ">x</div>
 ```

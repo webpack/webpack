@@ -26,9 +26,3 @@ class C extends function () {} {}
 ```
 class C extends function(){}{}
 ```
-
-## prints {"mode":"copy"}: code
-
-```
-class C extends function () {} {}
-```

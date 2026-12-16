@@ -24,8 +24,8 @@ Document[0,56]
 <!doctype html><template><caption>x</caption></template>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html><template><caption>x</caption></template>
+<!DOCTYPE html><template><caption>x</caption></template>
 ```

@@ -49,3 +49,9 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ```
 <x-foo rel></x-foo><a href=x>t</a><link><output></output>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<x-foo rel='' id=''></x-foo><a rel='' href=x>t</a><link rel><output for=''></output>
+```

@@ -32,3 +32,9 @@ warning[0,27]:expected-doctype-but-got-start-tag
 ```
 <track kind=descriptions>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<track kind="DESCRIPTIONS">
+```

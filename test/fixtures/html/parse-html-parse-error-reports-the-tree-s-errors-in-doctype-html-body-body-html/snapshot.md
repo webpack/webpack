@@ -28,12 +28,6 @@ warning[35,38]:expected-eof-but-got-start-tag
 <!doctype html><body><p></p>x</body></html>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><body><p></p>x</body></html>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

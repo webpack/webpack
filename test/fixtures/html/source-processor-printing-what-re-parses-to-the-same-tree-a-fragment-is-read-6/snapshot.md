@@ -73,3 +73,9 @@ warning[37,47]:expected-one-end-tag-but-got-another warning[47,55]:unexpected-st
 ```
 <caption><math/><h2><a href=x><input></caption><source><thead><mi>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<math/><h2><a href=x><input><source><mi></mi></a></h2>
+```

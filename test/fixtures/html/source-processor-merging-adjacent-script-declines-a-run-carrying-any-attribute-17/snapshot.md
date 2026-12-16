@@ -29,3 +29,21 @@ warning[0,17]:expected-doctype-but-got-start-tag
 ```
 <script data-x="1">a()</script><script>b()</script>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<script data-x=1>a()</script><script>b()</script>
+```
+
+## prints {"mode":"minify","mergeScripts":true}: code
+
+```
+<script data-x=1>a()</script><script>b()</script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<script data-x=1>a()</script><script>b()</script>
+```

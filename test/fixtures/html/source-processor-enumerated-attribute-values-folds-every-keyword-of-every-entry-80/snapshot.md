@@ -32,3 +32,9 @@ warning[0,49]:expected-doctype-but-got-start-tag
 ```
 <img referrerpolicy=no-referrer-when-downgrade>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img referrerpolicy="no-referrer-when-downgrade">
+```

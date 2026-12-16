@@ -32,3 +32,9 @@ warning[0,18]:expected-doctype-but-got-start-tag
 ```
 <input type=url>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="url">
+```

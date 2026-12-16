@@ -35,3 +35,9 @@ Document[0,90]
 ```
 <!doctype html><p>&lt;%= a %></p><a title="&lt;%= b %>" rel="&lt;?php c ?>">x</a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><p>&lt;%= a %&gt;</p><a title="&lt;%= b %&gt;" rel="&lt;?php c ?&gt;">x</a>
+```

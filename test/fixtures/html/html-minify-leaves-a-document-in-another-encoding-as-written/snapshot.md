@@ -32,3 +32,9 @@ Document[0,76]
 ```
 <!doctype html><meta charset=iso-2022-jp><b>x</b> 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><meta charset="iso-2022-jp"><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->
+```

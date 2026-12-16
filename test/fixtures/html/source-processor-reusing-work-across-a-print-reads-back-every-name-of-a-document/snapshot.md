@@ -53,3 +53,12 @@ length 267270, sha256 5bf45744ded5a40d
 …
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+length 267277, sha256 a0b71bc5ba0dbe1a
+<body><x-a></x-a><x-aa></x-aa><x-aaa></x-aaa><x-aaaa></x-aaaa><x-aaaaa></x-aaaaa><x-aaaaaa></x-aaaaaa><x-aaaaaaa></x-aaaaaaa><x-aaaaaaaa></x-aaaaaaaa><x-aaaaaaaaa></x-aaaaaaaaa><x-aaaaaaaaaa></x-aaaaa
+…
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa></body>
+```

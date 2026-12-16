@@ -31,11 +31,10 @@ warning[0,5]:expected-doctype-but-got-start-tag
 x</pre></pre>
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-<pre>
-<pre>
+<pre><pre>
 
 x</pre></pre>
 ```

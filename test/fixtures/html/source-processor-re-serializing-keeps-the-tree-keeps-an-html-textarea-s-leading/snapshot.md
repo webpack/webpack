@@ -34,3 +34,9 @@ y</textarea>
 <textarea>
 y
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<textarea>y</textarea>
+```

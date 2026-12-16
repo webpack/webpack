@@ -43,3 +43,9 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <select><button><selectedcontent></selectedcontent></button><option selected><!--[if IE]><b  class="x">1</b><![endif]--></select><p title=x>kept
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<select><button><selectedcontent></selectedcontent></button><option selected><!--[if IE]><b  class="x">1</b><![endif]--></option></select><p title="x">kept</p>
+```

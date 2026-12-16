@@ -25,3 +25,9 @@ new C();
 new C /* 1 */ (/* 2 */)
 
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+new C;
+```

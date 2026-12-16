@@ -27,3 +27,9 @@ var arrow = (a) => a;
 ```
 var arrow=a=>a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var arrow = a => a;
+```

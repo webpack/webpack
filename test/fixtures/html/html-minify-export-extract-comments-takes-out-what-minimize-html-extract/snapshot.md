@@ -40,3 +40,9 @@ warning[13,16]:expected-doctype-but-got-start-tag
 ```
 <p>a</p><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--! one --><p>a</p><!-- plain --><!-- @license two --><!--! one --><!--[if IE]><b>x</b><![endif]--><!--#include virtual=x -->
+```

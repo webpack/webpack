@@ -27,3 +27,15 @@ warning[0,62]:expected-doctype-but-got-start-tag
 ```
 <link class="btn{% if active %} btn-active{% endif %}" href="x" />
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<link class="btn{% if active %} btn-active{% endif %}" href=x>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<link class="btn{% if active %} btn-active{% endif %}" href=x>
+```

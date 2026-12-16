@@ -28,12 +28,6 @@ warning[15,24]:unexpected-end-tag-before-html warning[35,44]:end-tag-too-early
 <!doctype html><select><b></b></select>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><select><b></b></select>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

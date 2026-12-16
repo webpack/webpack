@@ -27,3 +27,9 @@ Document[0,28]
 ```
 <!doctype html><body><base>A
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><body><base>A</body>
+```

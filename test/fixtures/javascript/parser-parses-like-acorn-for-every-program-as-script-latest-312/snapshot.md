@@ -26,3 +26,9 @@ class A extends(new B()){}
 ```
 class A extends new B {}
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+class A extends(new B){}
+```

@@ -32,3 +32,9 @@ warning[0,25]:expected-doctype-but-got-start-tag
 ```
 <input checked=chicken>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input checked="chicken">
+```

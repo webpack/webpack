@@ -34,3 +34,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[12,19]:unexpected-input-
 ```
 <em><select><input></em><x>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<em><select></select><input></em><x></x>
+```

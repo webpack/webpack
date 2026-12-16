@@ -27,12 +27,6 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <title><b></b></title>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<title><b></b></title>
-```
-
 ## parses {"entry":"tokenize","options":{"vetoesContentMode":true},"visit":true}: tokens
 
 ```
@@ -43,4 +37,10 @@ open[0,7|1,6] open[7,10|8,9] close[10,14|12,13] close[14,22|16,21] end=22
 
 ```
 vetoesContentMode(title)=true
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<TITLE><b></b></TITLE>
 ```

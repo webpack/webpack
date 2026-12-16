@@ -63,3 +63,9 @@ warning[19,26]:end-tag-too-early-ignored warning[27,33]:unexpected-end-tag
 ```
 <br>BC<form>D<div>E</form>F</div>G
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<br>BC<form>D<div>EF</div></form>G
+```

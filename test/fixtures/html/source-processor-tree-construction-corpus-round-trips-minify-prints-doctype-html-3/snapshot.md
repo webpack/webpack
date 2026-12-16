@@ -28,3 +28,17 @@ Document[0,111]
 <!doctype html><body><title>X</title><meta name="z" /><link rel="foo" /><style>
 x { content:"</style" } </style></body>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><body><title>X</title><meta name=z><link rel=foo><style>
+x { content:"</style" } </style></body>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><body><title>X</title><meta name=z><link rel=foo><style>
+x { content:"</style" } </style></body>
+```

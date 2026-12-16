@@ -30,3 +30,15 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <div><p a="1">a</p><i>b</i></div>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<div><p a=1>a</p><i>b</i></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div><p a=1>a</p><i>b</i></div>
+```

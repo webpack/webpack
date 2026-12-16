@@ -32,3 +32,9 @@ warning[0,34]:expected-doctype-but-got-start-tag
 ```
 <input accept=image/*,.png>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input accept=' image/*  , .png '>
+```

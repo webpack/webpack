@@ -27,12 +27,6 @@ warning[31,31]:eof-in-head-noscript
 <!doctype html><head><noscript></noscript></head>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><head><noscript></noscript></head>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

@@ -36,3 +36,9 @@ warning[0,16]:expected-doctype-but-got-start-tag
 ```
 <p data-x="a\rb">t
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p data-x="a\rb">t</p>
+```

@@ -27,3 +27,15 @@ warning[40,46]:expected-doctype-but-got-start-tag
 ```
 <!--[if IE]><p class="a">a</p><![endif]--><span>b</span>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<!--[if IE]><p class=a>a</p><![endif]--><span>b</span>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--[if IE]><p class=a>a</p><![endif]--><span>b</span>
+```

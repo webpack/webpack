@@ -27,8 +27,8 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <div>t</div>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<div>t</div>
+<DIV>t</DIV>
 ```

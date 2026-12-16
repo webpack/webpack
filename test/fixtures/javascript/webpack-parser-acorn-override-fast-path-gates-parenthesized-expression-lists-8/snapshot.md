@@ -29,9 +29,3 @@ Program[0,39] sourceType="module"
 ```
 first=>second=>(first,second);
 ```
-
-## prints {"mode":"copy"}: code
-
-```
-(first) => (second) => (first, second);
-```

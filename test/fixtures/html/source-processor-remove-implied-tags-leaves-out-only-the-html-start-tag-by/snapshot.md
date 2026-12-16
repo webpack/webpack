@@ -57,3 +57,9 @@ Document[0,89]
 ```
 <!doctype html><title>t</title><ul><li>a</ul>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><html><head><title>t</title></head><body><ul><li>a</li></ul></body></html>
+```

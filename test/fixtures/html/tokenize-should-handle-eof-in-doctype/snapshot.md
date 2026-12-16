@@ -26,8 +26,8 @@ error[14,14]:eof-in-doctype
 <!doctype html
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html
+<!DOCTYPE html
 ```

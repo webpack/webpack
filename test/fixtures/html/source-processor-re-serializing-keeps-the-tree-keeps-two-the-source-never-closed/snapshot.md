@@ -32,3 +32,15 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,10]:unexpected-start-t
 ```
 <table><b><b><tr><img />
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<table><b><b><tr><img>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><b><b><tr><img>
+```

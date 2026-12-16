@@ -32,3 +32,9 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ```
 <img loading=lazy>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img loading="lazy">
+```

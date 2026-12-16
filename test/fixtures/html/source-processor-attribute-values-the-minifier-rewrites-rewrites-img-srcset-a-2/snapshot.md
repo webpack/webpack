@@ -32,3 +32,9 @@ warning[0,27]:expected-doctype-but-got-start-tag
 ```
 <img srcset="a.png, 1x">
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img srcset=',,a.png,, 1x'>
+```

@@ -32,3 +32,9 @@ warning[0,21]:expected-doctype-but-got-start-tag
 ```
 <input type=submit>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="SUBMIT">
+```

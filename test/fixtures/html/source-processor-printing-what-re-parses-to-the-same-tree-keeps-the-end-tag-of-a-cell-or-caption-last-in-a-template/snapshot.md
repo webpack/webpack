@@ -27,8 +27,8 @@ Document[0,77]
 <!doctype html><object><font><template><td>x</td></template></font></object>z
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html><object><font><template><td>x</td></template></font></object>z
+<!DOCTYPE html><object><font><template><td>x</td></template></font></object>z
 ```

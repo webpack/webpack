@@ -25,3 +25,9 @@ export default new Foo();
 export default new Foo();
 
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+export default new Foo;
+```

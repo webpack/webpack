@@ -32,3 +32,9 @@ warning[0,27]:expected-doctype-but-got-start-tag
 ```
 <input formmethod=dialog>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input formmethod="dialog">
+```

@@ -138,3 +138,12 @@ tbody
 -body
 -html
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 510041, sha256 a7d65e4f3241d167
+<!DOCTYPE html><html><body><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><ta
+…
+td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table></body></html>
+```

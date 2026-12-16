@@ -34,3 +34,9 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ```
 <p title=x hidden>y
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p title='x' hidden>y</p>
+```

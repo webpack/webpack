@@ -57,17 +57,3 @@ comment -->
 <p>Empty comment above</p>
 
 ```
-
-## prints {"mode":"copy"}: code
-
-```
-<!-- Single comment -->
-<p>Between comments</p>
-<!-- Multi
-line
-comment -->
-<p>After multi-line</p>
-<!---->
-<p>Empty comment above</p>
-
-```

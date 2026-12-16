@@ -26,8 +26,8 @@ warning[12,13]:invalid-character-sequence-after-doctype-name warning[0,13]:unkno
 <!doctype a x
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype a x
+<!DOCTYPE a x
 ```

@@ -33,3 +33,9 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <map><area shape=RECT></map>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<map><area shape="RECT"></map>
+```

@@ -35,11 +35,3 @@ export { a as b };
 ```
 export const a=1;export default function(){}export{a as b};
 ```
-
-## prints {"mode":"copy"}: code
-
-```
-export const a = 1;
-export default function () {}
-export { a as b };
-```

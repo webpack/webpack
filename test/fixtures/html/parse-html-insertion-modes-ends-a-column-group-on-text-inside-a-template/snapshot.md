@@ -33,3 +33,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[21,22]:unexpected-char-i
 ```
 <body><template><col>Hello
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<body><template><col></template></body>
+```

@@ -26,12 +26,6 @@ warning[21,32]:unexpected-end-tag
 <!doctype html><head></head>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><head></head>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

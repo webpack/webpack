@@ -262,3 +262,12 @@ length 720035, sha256 dfc9f196799cd797
 -body
 -html
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 840041, sha256 4704a6c346dd52e5
+<!DOCTYPE html><html><body><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form
+…
+rm><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form></body></html>
+```

@@ -28,22 +28,10 @@ warning[0,68]:expected-doctype-but-got-start-tag
 <a href='data:application/json;charset=utf-8,{ "a" : 1 }'>x</a>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<a href='data:application/json;charset=utf-8,{ "a" : 1 }'>x</a>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"json":"{\"a\":1}"}}}: code
 
 ```
 <a href='data:application/json;charset=utf-8,{"a":1}'>x</a>
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<a href='data:application/json;charset=utf-8,{ "a" : 1 }'>x</a>
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers

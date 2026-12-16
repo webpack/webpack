@@ -31,9 +31,3 @@ warning[0,104]:expected-doctype-but-got-chars
 ```
 ∳∳&∳
 ```
-
-## prints {"mode":"copy"}: code
-
-```
-&CounterClockwiseContourIntegral;&CounterClockwiseContourIntegral;&amp;&CounterClockwiseContourIntegral;
-```

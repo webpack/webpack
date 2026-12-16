@@ -26,8 +26,8 @@ warning[4,5]:missing-semicolon-after-character-reference warning[0,8]:expected-d
 &notpre;
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-&notpre;
+¬pre;
 ```

@@ -77,3 +77,9 @@ Document[0,40]
 ```
 <svg><![CDATA[cdata text]]><rect/></svg>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg>cdata text<rect/></svg>
+```

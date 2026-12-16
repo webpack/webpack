@@ -33,3 +33,9 @@ warning[2,3]:invalid-first-character-of-tag-name warning[5,27]:expected-doctype-
 ```
 <meta charset=utf-8>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</ x><meta charset="utf-8">
+```

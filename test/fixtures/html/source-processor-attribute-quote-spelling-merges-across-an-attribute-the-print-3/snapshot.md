@@ -29,3 +29,21 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ```
 <style media="screen">.a{color:red}</style><style>.b{color:blue}</style>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<style media=screen>.a{color:red}</style><style>.b{color:blue}</style>
+```
+
+## prints {"mode":"minify","removeRedundantAttributes":"all","mergeStyles":true}: code
+
+```
+<style media=screen>.a{color:red}</style><style>.b{color:blue}</style>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<style media=screen>.a{color:red}</style><style>.b{color:blue}</style>
+```

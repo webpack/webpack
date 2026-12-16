@@ -26,8 +26,8 @@ warning[12,13]:invalid-character-sequence-after-doctype-name warning[17,18]:unex
 <!doctype x bogus\u0000content>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype x bogus\u0000content>
+<!DOCTYPE x bogus\u0000content>
 ```

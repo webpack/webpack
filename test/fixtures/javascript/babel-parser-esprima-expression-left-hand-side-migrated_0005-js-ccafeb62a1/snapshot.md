@@ -27,3 +27,9 @@ new foo[bar]();
 new foo[bar]
 
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+new foo[bar];
+```

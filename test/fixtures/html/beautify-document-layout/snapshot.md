@@ -202,26 +202,6 @@ B</div><div style=white-space:pre-wrap>A   B
 
 ```
 
-## prints {"mode":"beautify","printWidth":40,"tabWidth":4}: code
-
-```
-<!doctype html><p
-    class="first second third"
-    title="a quoted > value"
-    data-lines="first
-  second"
->Hello <b>world</b>!</p><pre
-    class="first second third"
-    title="a long attribute"
->first
-  second</pre><script data-name="first second third">const text = `first
-  second`;</script><input
-    disabled
-    data-name=first-second-third
-><a href=x/>text</a>
-
-```
-
 ## prints {"mode":"minify","printWidth":10,"tabWidth":8}: code
 
 ```

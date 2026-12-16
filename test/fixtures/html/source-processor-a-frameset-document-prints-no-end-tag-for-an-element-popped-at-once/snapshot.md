@@ -37,3 +37,10 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <head><basefont><bgsound></head><frameset><frame><frame src=b></frameset>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<head><basefont><bgsound></head><frameset><frame><frame src=b></frameset>
+
+```

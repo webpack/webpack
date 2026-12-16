@@ -33,3 +33,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[16,16]:expected-closing-
 ```
 <select><li><hr>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<select><li></li><hr></select>
+```

@@ -29,12 +29,6 @@ warning[34,39]:unexpected-end-tag warning[39,48]:unexpected-start-tag warning[48
 <!doctype html><template><td></td></template>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><template><td></td></template>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

@@ -26,8 +26,8 @@ warning[26,27]:missing-quote-before-doctype-system-identifier warning[0,28]:unkn
 <!doctype html PUBLIC "p" x>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html PUBLIC "p" x>
+<!DOCTYPE html PUBLIC "p" x>
 ```

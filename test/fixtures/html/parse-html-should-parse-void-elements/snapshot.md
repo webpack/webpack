@@ -33,3 +33,9 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ```
 <img src=test.png><br>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img src="test.png"><br>
+```

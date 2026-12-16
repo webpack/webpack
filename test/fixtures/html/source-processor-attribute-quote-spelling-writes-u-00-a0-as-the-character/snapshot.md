@@ -32,3 +32,9 @@ warning[0,17]:expected-doctype-but-got-start-tag
 ```
 <img alt=nb sp>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img alt="nb sp">
+```

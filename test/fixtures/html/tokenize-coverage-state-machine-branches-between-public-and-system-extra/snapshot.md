@@ -31,3 +31,9 @@ warning[0,32]:unknown-doctype
 ```
 <!doctype html PUBLIC "p"   "s">
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html PUBLIC "p"   "s">
+```

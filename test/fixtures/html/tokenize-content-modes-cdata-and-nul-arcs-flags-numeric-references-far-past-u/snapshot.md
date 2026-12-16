@@ -26,8 +26,8 @@ warning[0,13]:character-reference-outside-unicode-range warning[0,13]:expected-d
 &#x110000000;
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-&#x110000000;
+�
 ```

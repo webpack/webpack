@@ -32,3 +32,9 @@ warning[0,32]:expected-doctype-but-got-start-tag
 ```
 <input formenctype=text/plain>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input formenctype="TEXT/PLAIN">
+```

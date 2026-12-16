@@ -33,3 +33,15 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <table><col></table>
 ```
+
+## prints {"mode":"minify","transforms":{"removeOptionalTags":false}}: code
+
+```
+<table><colgroup><col></colgroup></table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><colgroup><col></colgroup></table>
+```

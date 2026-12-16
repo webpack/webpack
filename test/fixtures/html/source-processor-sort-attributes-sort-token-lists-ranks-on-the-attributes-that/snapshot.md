@@ -35,3 +35,15 @@ warning[0,17]:expected-doctype-but-got-start-tag
 ```
 <input><input checked type=checkbox>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<input type=text><input type=checkbox checked>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type=text><input type=checkbox checked>
+```

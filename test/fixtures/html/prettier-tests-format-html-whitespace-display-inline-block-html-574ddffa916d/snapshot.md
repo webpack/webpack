@@ -112,3 +112,21 @@ Click here! Click here! Click here! Click here! Click here! Click here!
 <video src=brave.webm><track kind=subtitles src=brave.en.vtt srclang=en label=English><track kind=subtitles src=brave.en.vtt srclang=en label=English></video>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<button>Click here! Click here! Click here! Click here! Click here! Click here!</button>
+<button>
+Click here! Click here! Click here! Click here! Click here! Click here!
+</button>
+<div>
+<button>Click here! Click here! Click here! Click here! Click here! Click here!</button><button>Click here! Click here! Click here! Click here! Click here! Click here!</button>
+</div>
+<div>
+<button>Click here! Click here! Click here! Click here! Click here! Click here!</button>
+<button>Click here! Click here! Click here! Click here! Click here! Click here!</button>
+</div>
+<video src="brave.webm"><track kind=subtitles src=brave.en.vtt srclang=en label="English"><track kind=subtitles src=brave.en.vtt srclang=en label="English"></video>
+
+```

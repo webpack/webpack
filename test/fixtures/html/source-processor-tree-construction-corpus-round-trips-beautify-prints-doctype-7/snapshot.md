@@ -33,3 +33,9 @@ warning[27,27]:expected-closing-tag-but-got-eof
 ```
 <!doctype html><math/><foo>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><math/><foo></foo>
+```

@@ -38,3 +38,10 @@ b"
 <p data-x="a
 b">t
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p data-x="a
+b">t</p>
+```

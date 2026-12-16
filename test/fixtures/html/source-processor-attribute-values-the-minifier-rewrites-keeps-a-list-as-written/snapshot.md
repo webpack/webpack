@@ -33,3 +33,15 @@ warning[0,53]:expected-doctype-but-got-start-tag
 ```
 <meta name=viewport content="width=device-width">
 ```
+
+## prints {"mode":"minify","transforms":{"normalizeListAttributes":false}}: code
+
+```
+<meta name=viewport content=' width = device-width '>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<meta name=viewport content=' width = device-width '>
+```

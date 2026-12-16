@@ -26,8 +26,8 @@ warning[22,23]:missing-quote-before-doctype-public-identifier
 <!doctype html PUBLIC x>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html PUBLIC x>
+<!DOCTYPE html PUBLIC x>
 ```

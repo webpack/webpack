@@ -33,3 +33,9 @@ warning[0,35]:expected-doctype-but-got-start-tag
 ```
 <link rel=preload href=x>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<link rel="preload preload" href=x>
+```

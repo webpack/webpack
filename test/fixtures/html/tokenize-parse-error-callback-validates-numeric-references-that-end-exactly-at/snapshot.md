@@ -26,8 +26,8 @@ warning[0,8]:control-character-reference warning[0,8]:expected-doctype-but-got-c
 &#x0001;
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-&#x0001;
+\u0001
 ```

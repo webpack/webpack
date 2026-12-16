@@ -28,12 +28,6 @@ warning[25,29]:unexpected-end-tag-implies-table-voodoo warning[25,29]:adoption-a
 <!doctype html><b><table></table></b>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><b><table></table></b>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

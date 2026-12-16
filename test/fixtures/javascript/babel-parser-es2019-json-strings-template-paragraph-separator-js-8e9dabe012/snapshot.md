@@ -26,3 +26,9 @@ Program[0,107] sourceType="module"
 //      ^ That's a U+2029 PARAGRAPH SEPARATOR UTF-16 char (between 'before' and 'after')
 
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+`before\u2029after`;
+```

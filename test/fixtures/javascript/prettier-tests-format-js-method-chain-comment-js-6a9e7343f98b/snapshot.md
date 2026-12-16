@@ -182,13 +182,12 @@ const configModel =
     this.cachedWorkspaceConfig
   );
 
-this.doWriteConfiguration(target, value, options).then(() => null, (
-  error
-) => options.donotNotifyError ? TPromise.wrapError(error) : this.onError(
-  error,
-  target,
-  value
-));
+this.doWriteConfiguration(target, value, options).then(
+  () => null,
+  (error) => options.donotNotifyError ? TPromise.wrapError(
+    error
+  ) : this.onError(error, target, value)
+);
 
 ret = __DEV__ ? vm.runInContext(source, ctx) : a;
 

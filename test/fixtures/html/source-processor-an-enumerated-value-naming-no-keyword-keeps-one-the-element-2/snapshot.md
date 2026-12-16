@@ -39,3 +39,9 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <map><area shape=ZzCustomZz></map>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<map><area shape="ZzCustomZz"></map>
+```

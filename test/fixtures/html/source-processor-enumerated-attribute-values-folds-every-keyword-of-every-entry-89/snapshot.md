@@ -32,3 +32,9 @@ warning[0,54]:expected-doctype-but-got-start-tag
 ```
 <img referrerpolicy=strict-origin-when-cross-origin>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img referrerpolicy="STRICT-ORIGIN-WHEN-CROSS-ORIGIN">
+```

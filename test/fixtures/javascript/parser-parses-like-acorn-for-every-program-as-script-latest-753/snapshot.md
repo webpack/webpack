@@ -27,3 +27,9 @@ Program[0,14] sourceType="module"
 ```
 (x=>1)**2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(x => 1) ** 2;
+```

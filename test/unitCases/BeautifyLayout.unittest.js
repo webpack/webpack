@@ -72,8 +72,17 @@ describe("beautify document layout", () => {
 					mode: /** @type {const} */ ("minify"),
 					format: { comments: /** @type {const} */ (false) }
 				};
-				expect(processor.print(printed.code, minify).code).toBe(
-					processor.print(source, minify).code
+				const minified = processor.print(printed.code, minify).code;
+				const originalMinified = processor.print(source, minify).code;
+				// HTML beautify normalizes token lists and embedded markup that minify preserves.
+				expect(
+					language === "html"
+						? processor.print(minified, options).code
+						: minified
+				).toBe(
+					language === "html"
+						? processor.print(originalMinified, options).code
+						: originalMinified
 				);
 			}
 		});

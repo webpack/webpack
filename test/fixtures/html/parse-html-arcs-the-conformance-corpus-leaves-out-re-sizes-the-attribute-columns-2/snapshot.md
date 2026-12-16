@@ -51,3 +51,21 @@ length 386570, sha256 0a69d820e3f05e19
   b
 ></i><i a b></i>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+length 363000, sha256 c443e70d70da1406
+<i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i
+…
+i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 363000, sha256 c443e70d70da1406
+<i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i
+…
+i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i><i a b></i>
+```

@@ -35,3 +35,9 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[17,27]:unexpected-start
 ```
 <a href=1><table><a href=2>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<a href=1><table><a href=2></a></table></a>
+```

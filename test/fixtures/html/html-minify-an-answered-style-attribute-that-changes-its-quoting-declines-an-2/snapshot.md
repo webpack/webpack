@@ -28,8 +28,8 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <svg><rect style="color: red" /></svg>
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-<svg><rect style="color: red" /></svg>
+<svg><rect style="color: red"/></svg>
 ```

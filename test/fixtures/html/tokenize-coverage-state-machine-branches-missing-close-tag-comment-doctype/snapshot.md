@@ -35,3 +35,9 @@ warning[33,42]:cdata-in-html-content
 ```
 <!doctype html><a>x</a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><!-- c --><a>x</a><![CDATA[ y ]]>
+```

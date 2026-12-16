@@ -34,3 +34,10 @@ b"}</style><style>.hint::after{content:"{} p{color:red}"}</style></head><body
 <!doctype html><head><style>.a::before{content:"a\a
 b"}</style><style>.hint::after{content:"{} p{color:red}"}</style></head><body>x
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><head><style>.a::before{content:"a\a
+b"}</style><style>.hint::after{content:"{} p{color:red}"}</style></head><body>x</body>
+```

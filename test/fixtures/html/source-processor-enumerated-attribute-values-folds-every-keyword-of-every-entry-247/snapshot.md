@@ -32,3 +32,9 @@ warning[0,29]:expected-doctype-but-got-start-tag
 ```
 <input type=datetime-local>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="DATETIME-LOCAL">
+```

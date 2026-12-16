@@ -26,8 +26,8 @@ warning[26,27]:abrupt-doctype-system-identifier warning[0,27]:unknown-doctype
 <!doctype html SYSTEM "abc>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html SYSTEM "abc>
+<!DOCTYPE html SYSTEM "abc>
 ```

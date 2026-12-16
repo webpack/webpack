@@ -21,8 +21,8 @@ Document[0,36]
 <!doctype html><textarea></textarea>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html><textarea></textarea>
+<!DOCTYPE html><textarea></textarea>
 ```

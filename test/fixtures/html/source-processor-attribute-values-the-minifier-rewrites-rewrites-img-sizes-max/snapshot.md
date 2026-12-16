@@ -33,3 +33,9 @@ warning[0,63]:expected-doctype-but-got-start-tag
 ```
 <img sizes="(max-width: 1px)  1px,2px" srcset='a.png 100w'>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img sizes=' (max-width: 1px)  1px , 2px ' srcset='a.png 100w'>
+```

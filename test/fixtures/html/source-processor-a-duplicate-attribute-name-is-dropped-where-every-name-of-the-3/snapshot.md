@@ -33,3 +33,9 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 <svg><rect x=1 /></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><rect x="1" x="2"/></svg>
+```

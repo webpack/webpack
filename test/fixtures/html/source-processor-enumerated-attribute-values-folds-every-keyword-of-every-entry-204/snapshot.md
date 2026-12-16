@@ -32,3 +32,9 @@ warning[0,55]:expected-doctype-but-got-start-tag
 ```
 <input formenctype=application/x-www-form-urlencoded>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input formenctype="APPLICATION/X-WWW-FORM-URLENCODED">
+```

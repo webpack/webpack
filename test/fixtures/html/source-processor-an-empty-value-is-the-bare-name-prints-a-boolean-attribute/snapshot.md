@@ -33,3 +33,9 @@ warning[0,45]:expected-doctype-but-got-start-tag
 ```
 <input disabled checked>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input disabled="disabled" checked="CHECKED">
+```

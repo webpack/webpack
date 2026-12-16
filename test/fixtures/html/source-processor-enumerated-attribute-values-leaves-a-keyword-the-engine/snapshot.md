@@ -34,3 +34,9 @@ warning[0,24]:expected-doctype-but-got-start-tag
 ```
 <a target=_TOP href=x>l</a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a target="_TOP" href=x>l</a>
+```

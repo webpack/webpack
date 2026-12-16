@@ -26,8 +26,8 @@ warning[0,15]:expected-doctype-but-got-chars
 &NotEqualTilde;
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-&NotEqualTilde;
+≂̸
 ```

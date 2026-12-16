@@ -26,12 +26,6 @@ warning[25,25]:eof-in-frameset
 <!doctype html><frameset></frameset>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><frameset></frameset>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

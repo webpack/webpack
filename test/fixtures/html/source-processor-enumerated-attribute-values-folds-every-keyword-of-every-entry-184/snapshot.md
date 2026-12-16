@@ -32,3 +32,9 @@ warning[0,30]:expected-doctype-but-got-start-tag
 ```
 <img crossorigin=ZzCustomZz>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img crossorigin="ZzCustomZz">
+```

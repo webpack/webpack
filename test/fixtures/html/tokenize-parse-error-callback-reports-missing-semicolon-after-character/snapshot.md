@@ -31,9 +31,3 @@ a&amp b
 ```
 a& b
 ```
-
-## prints {"mode":"copy"}: code
-
-```
-a&amp b
-```

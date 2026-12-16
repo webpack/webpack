@@ -36,3 +36,10 @@ warning[0,48]:expected-doctype-but-got-start-tag
 <img src=test.png alt="John 'ShotGun' Nelson">
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img src="test.png" alt="John 'ShotGun' Nelson">
+
+```

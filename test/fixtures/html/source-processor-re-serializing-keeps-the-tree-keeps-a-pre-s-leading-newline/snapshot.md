@@ -34,3 +34,9 @@ y</pre>
 <pre>
 y
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<pre>y</pre>
+```

@@ -28,12 +28,6 @@ warning[22,37]:unexpected-doctype warning[37,44]:unexpected-start-tag-implies-en
 <!doctype html><table></table><table></table>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><table></table><table></table>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

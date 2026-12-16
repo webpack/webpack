@@ -86,3 +86,9 @@ warning[0,14]:expected-doctype-but-got-start-tag
 enter 170
 exit 170
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div id=outer><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p></div>
+```

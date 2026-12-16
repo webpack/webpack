@@ -26,3 +26,15 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 <select><hr /></select>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<select><hr></select>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<select><hr></select>
+```

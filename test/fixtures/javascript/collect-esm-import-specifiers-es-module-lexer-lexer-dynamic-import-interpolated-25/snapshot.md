@@ -29,3 +29,9 @@ b${x}`);
 import(`a\r
 b${x}`)
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+import(`a\nb${x}`);
+```

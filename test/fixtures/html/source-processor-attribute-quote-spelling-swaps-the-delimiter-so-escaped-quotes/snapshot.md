@@ -32,3 +32,9 @@ warning[0,50]:expected-doctype-but-got-start-tag
 ```
 <img alt='say "hi" to "them"'>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<img alt="say &quot;hi&quot; to &quot;them&quot;">
+```

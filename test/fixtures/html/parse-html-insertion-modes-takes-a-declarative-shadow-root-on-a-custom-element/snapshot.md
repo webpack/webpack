@@ -36,3 +36,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[48,48]:expected-closing-
 ```
 <x-y>a<template shadowrootmode=open></template>b
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<x-y>a<template shadowrootmode=open></template>b</x-y>
+```

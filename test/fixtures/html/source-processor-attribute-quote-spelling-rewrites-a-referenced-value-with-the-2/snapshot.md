@@ -38,3 +38,9 @@ warning[0,39]:expected-doctype-but-got-start-tag
 ```
 <input type="text">
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="&#x54;&#x45;&#x58;&#x54;">
+```

@@ -28,12 +28,6 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[8,11]:unexpected-start-t
 <a><form></form></a><table></table>
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<a><form></form></a><table></table>
-```
-
 ## prints {"mode":"copy"}: code
 
 ```

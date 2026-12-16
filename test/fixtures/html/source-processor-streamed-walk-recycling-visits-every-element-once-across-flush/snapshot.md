@@ -354,3 +354,12 @@ length 480035, sha256 018cdad975a6e7be
 +doc
 -doc
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 600041, sha256 8e79d82e67ff0fc6
+<!DOCTYPE html><html><body><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x<
+…
+b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p></body></html>
+```

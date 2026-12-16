@@ -22,8 +22,8 @@ Document[0,28]
 <!doctype html><div>hi</div>
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<!doctype html><div>hi</div>
+<!DOCTYPE html><div>hi</div>
 ```

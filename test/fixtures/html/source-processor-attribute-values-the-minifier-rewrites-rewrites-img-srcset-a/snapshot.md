@@ -32,3 +32,15 @@ warning[0,39]:expected-doctype-but-got-start-tag
 ```
 <img srcset="a.png 1x,b.png 2x">
 ```
+
+## prints {"mode":"minify","transforms":{"normalizeListAttributes":false}}: code
+
+```
+<img srcset='  a.png 1x,  b.png   2x '>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<img srcset='  a.png 1x,  b.png   2x '>
+```

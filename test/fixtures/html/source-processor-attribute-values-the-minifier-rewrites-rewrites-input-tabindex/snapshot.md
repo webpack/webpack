@@ -36,3 +36,9 @@ warning[0,21]:expected-doctype-but-got-start-tag
 ```
 <input tabindex=0><input tabindex=-7><input maxlength=1e3>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input tabindex='-0'><input tabindex='-07'><input maxlength='1e3'>
+```

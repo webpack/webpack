@@ -29,9 +29,10 @@ warning[0,18]:expected-doctype-but-got-start-tag
 
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<div>  666             </div>
+<div
+            >  666             </div>
 
 ```

@@ -31,3 +31,9 @@ warning[0,6]:end-tag-with-trailing-solidus warning[0,6]:expected-doctype-but-got
 ```
 </br/>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<br>
+```

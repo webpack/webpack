@@ -65,3 +65,9 @@ warning[0,11]:unexpected-html-element-in-foreign-content warning[15,20]:unexpect
 ```
 <p class=x><mo><xmp><input></i></caption>&amp;<listing>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<p class=x><mo></mo></p><xmp><input></i></caption>&amp;<listing></xmp>
+```

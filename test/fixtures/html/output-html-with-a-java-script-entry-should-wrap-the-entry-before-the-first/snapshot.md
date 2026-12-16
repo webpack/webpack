@@ -33,3 +33,9 @@ Document[0,110]
 ```
 <!doctype html><head><title>Title</title></head><body><script defer src=./a.js></script></body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><html><head><title>Title</title></head><body><script defer src="./a.js"></script></body></html>
+```

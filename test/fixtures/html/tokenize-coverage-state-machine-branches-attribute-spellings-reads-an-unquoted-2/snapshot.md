@@ -32,3 +32,9 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[9,9]:expected-closing-ta
 ```
 <div a=1>
 ```
+
+## prints {"mode":"minify"}: code
+
+```
+<div a=1></div>
+```

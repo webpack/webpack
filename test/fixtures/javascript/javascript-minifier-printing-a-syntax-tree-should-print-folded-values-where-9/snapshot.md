@@ -29,8 +29,8 @@ f((new Error()).stack);
 f(Error().stack);
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-f((new Error()).stack);
+f((new Error).stack);
 ```
