@@ -1,2 +1,2 @@
-globalThis.__conditionalRequireSide = (globalThis.__conditionalRequireSide || 0) + 1;
+require("./log").push("side");
 module.exports = { ok: true };

@@ -51,7 +51,7 @@ it("should bundle a dependency inside a request a string operation folds", () =>
 	expect(require(((require("./side").ok || true) ? "./a" : "./b") + "")).toBe(
 		"a"
 	);
-	expect(globalThis.__conditionalRequireSide).toBe(1);
+	expect(require("./log")).toEqual(["side"]);
 });
 
 it("should resolve the branches of a created require from its directory", () => {
