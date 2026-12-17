@@ -1,6 +1,6 @@
 "use strict";
 
-// cspell:ignore defun dont elad expname fargs feeback funs mangleprop mangleprops plotly
+// cspell:ignore cryptojs defun dont elad expname fargs feeback funs mangleprop mangleprops plotly
 
 // Sources a rival prints smaller for a reason no change to webpack's minifier
 // closes: observable behavior, compression overhead, or options that turn
@@ -9,6 +9,52 @@
 
 /** @type {["OXC_SMALLER" | "SWC_SMALLER", string, string[]][]} */
 const BY_DESIGN = [
+	[
+		"SWC_SMALLER",
+		"swc writes a function at its call by binding each argument to a `var` first, `var option;…(option={…})`, which measured bigger once gzipped across the bundles and closed no case; webpack keeps the call",
+		[
+			"swc minifier: fixture/issues/6279/1/input.js",
+			"swc minifier: fixture/issues/6279/2/input.js",
+			"swc minifier: fixture/issues/7004/input.js",
+			"swc minifier: fixture/issues/9468/input.js",
+			"swc minifier: fixture/issues/emotion/react/2/input.js",
+			"swc minifier: fixture/projects/react/10/input.js",
+			"swc minifier: fixture/projects/react/12/input.js",
+			"swc minifier: fixture/projects/react/7/input.js",
+			"swc minifier: full/issues/8288/input.js",
+			"swc minifier: full/vercel/ms/1/input.js",
+			"terser compress: collapse_vars/issue_2436_4",
+			"terser compress: collapse_vars/issue_2436_8"
+		]
+	],
+	[
+		"SWC_SMALLER",
+		"swc moves a function read once into the loop calling it, which makes the function anew each turn; webpack moves one into a loop only where its call passes nothing and prints as the value it returns",
+		[
+			"swc minifier: fixture/issues/10807/input.js",
+			"swc minifier: fixture/issues/12128/input.js",
+			"terser compress: functions/issue_2476",
+			"terser compress: functions/issue_2663_1",
+			"terser compress: functions/issue_2663_3",
+			"terser compress: issue-t120/issue_t120_1",
+			"terser compress: issue-t120/issue_t120_2"
+		]
+	],
+	[
+		"SWC_SMALLER",
+		"swc binds an argument its function reads in a nested call with `var a;a=t(8249)`, which measured bigger once gzipped across the bundles, and prints `export default (function(){})` as a declaration, which is hoisted and so callable earlier from an import cycle",
+		["swc minifier: fixture/next/cryptojs/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"swc prints an immediately called function's `let` bare at the top of a script, where it binds in the global lexical scope every script shares and a later script declaring the name throws; webpack keeps the function's statements in braces",
+		["swc minifier: fixture/issues/12669/setter-default/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"swc prints a function called in place as its statements where the call passes values its parameters substitute and the body runs more than two statements; webpack keeps the call there, as renaming those statements measured bigger once gzipped",
+		["swc minifier: fixture/issues/6751/1/input.js"]
+	],
 	[
 		"OXC_SMALLER",
 		"Subtracting zero from an unknown BigInt throws a different TypeError message from unary plus; webpack preserves the original conversion error.",
@@ -145,6 +191,8 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
 		[
+			"swc minifier: fixture/issues/12669/class-methods/input.js",
+			"swc minifier: fixture/issues/12669/constructor-default/input.js",
 			"terser compress: async/async_function_declaration",
 			"terser compress: drop-unused/issue_3192",
 			"terser compress: collapse_vars/collapse_vars_eval_and_with",
