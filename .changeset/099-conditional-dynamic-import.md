@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix conditional `import()` and `require()` requests, promises and chunk names.
+Fix conditional imports, chained require side effects, promises and chunk names.
