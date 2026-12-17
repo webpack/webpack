@@ -2,11 +2,13 @@
   {
     "mode": "beautify",
     "dialect": "gfm",
-    "frontmatter": true
+    "frontmatter": true,
+    "behavior": true
   },
   {
     "mode": "minify",
     "dialect": "gfm",
-    "frontmatter": true
+    "frontmatter": true,
+    "behavior": true
   }
 ]

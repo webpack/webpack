@@ -9,6 +9,8 @@ const {
 	invariantFindings,
 	unexplainedScaling
 } = require("../../helpers/syntaxInvariants");
+const { loadMarkdownReference } = require("../../helpers/markdownReference");
+const { renderBehavior } = require("../../helpers/syntaxInvariants/behavior");
 const { invariantsFor } = require("../../helpers/syntaxInvariants/markdown");
 const { purityRelation } = require("../../helpers/syntaxInvariants/relations");
 const { parseMarkdown, tokenize } = parser;
@@ -33,6 +35,7 @@ const {
 /** @typedef {import("../../../lib/markdown/syntax-tokenizer").MarkdownTokenCallbacks} MarkdownTokenCallbacks */
 /** @typedef {import("../../helpers/fixture").ParseEntry} ParseEntry */
 /** @typedef {import("../../helpers/fixture").Printers} Printers */
+/** @typedef {import("../../helpers/syntaxInvariants/relations").Report} Report */
 
 /**
  * The markdown token line: micromark-shaped enter/exit events.
@@ -118,21 +121,83 @@ describe("Markdown syntax — invariants", () => {
 			);
 		return { ...entry, parseOptions };
 	});
+	// Launched by the first marked set whose HTML differs, so most runs open none.
+	const renders = renderBehavior("html");
+	/** @type {Awaited<ReturnType<typeof loadMarkdownReference>>} */
+	let reference;
+
+	beforeAll(async () => {
+		if (all.some((entry) => entry.behavior.length > 0)) {
+			reference = await loadMarkdownReference();
+		}
+	});
+	afterAll(() => renders.close());
 
 	for (const entry of all) {
-		const { name, dir, source, options, parses, expected, parseOptions } =
-			entry;
+		const {
+			name,
+			dir,
+			source,
+			options,
+			behavior,
+			parses,
+			expected,
+			parseOptions
+		} = entry;
 		const syntax = invariantsFor(parseOptions);
 		describe(name, () => {
 			it("holds its invariants", () => {
+				// A fixture marking no set answers no `behavior` entry, so it is stale here.
 				expect(
 					unexplained(
 						invariantFindings(syntax, [[name, source]]),
-						expected.filter((one) => one.relation !== "reference"),
+						expected.filter(
+							(one) =>
+								one.relation !== "reference" &&
+								(behavior.length === 0 || one.relation !== "behavior")
+						),
 						source
 					)
 				).toEqual([]);
 			});
+			// Markdown runs as the HTML it renders to: micromark renders the source
+			// and each print, and only HTML that differs is laid out in a browser, so
+			// whitespace HTML collapses passes and a changed structure or text fails.
+			if (behavior.length > 0) {
+				it("renders as its source when printed", async () => {
+					const { render, canonicalHtml } = reference;
+					/** @type {{ preset: string, report: Report }[]} */
+					const findings = [];
+					for (const one of behavior) {
+						const given = printOptions(one).options;
+						const { code } = /** @type {{ code: string }} */ (
+							new SourceProcessor().process(source, given)
+						);
+						// Rendered as the print set reads it, not as `compare.json` does.
+						const read =
+							/** @type {import("../../../lib/markdown/syntax-parser").MarkdownParseOptions} */ ({
+								dialect: given.dialect,
+								frontmatter: given.frontmatter
+							});
+						const before = render(source, read);
+						const after = render(code, read);
+						if (canonicalHtml(after) === canonicalHtml(before)) continue;
+						const reports = await renders.difference(before, after);
+						// A marked source past the budget would hold nothing.
+						expect(reports).not.toBeNull();
+						for (const report of /** @type {Report[]} */ (reports)) {
+							findings.push({ preset: JSON.stringify(one), report });
+						}
+					}
+					expect(
+						unexplained(
+							findings,
+							expected.filter((one) => one.relation === "behavior"),
+							source
+						)
+					).toEqual([]);
+				}, 60000);
+			}
 			if (entry.sized !== undefined) {
 				it("does work in proportion to its size", () => {
 					const left = unexplainedScaling(() => {

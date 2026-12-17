@@ -577,14 +577,15 @@ const fixtures = (lang) => {
 			withRefs(readList(path.join(dir, name, "options.json")), code, name)
 		)) {
 			const key = JSON.stringify(one);
-			// JavaScript runs in Node.js, CSS, HTML and SVG render in a browser: a
-			// mark elsewhere would hold nothing.
+			// JavaScript runs in Node.js, CSS, HTML and SVG render in a browser and
+			// Markdown renders to HTML: a mark elsewhere would hold nothing.
 			if (
 				runs !== undefined &&
 				lang !== "javascript" &&
 				lang !== "css" &&
 				lang !== "html" &&
-				lang !== "xml"
+				lang !== "xml" &&
+				lang !== "markdown"
 			) {
 				throw new Error(
 					`${name}: "behavior" runs a print, and ${lang} has no runtime`
