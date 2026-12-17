@@ -24,10 +24,6 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	["oxc evaluates built-in calls and reads on literals at build time", []],
 	[
-		"oxc applies esbuild's shortenings, as oxc's `peephole/esbuild.rs` tests show",
-		["oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1"]
-	],
-	[
 		"oxc knows more expressions have no side effects and drops them when their value is unused, as oxc's `ecmascript/may_have_side_effects.rs` tests show",
 		[]
 	],
@@ -50,13 +46,13 @@ const OXC_SMALLER_BY_REASON = [
 		["swc exec: emotion_react_1"]
 	],
 	[
-		"oxc drops a redundant last `return`, `break` or `continue`, as oxc's `peephole/minimize_exit_points.rs` tests show",
+		"oxc joins an expression and conditional calls in a loop whose branches all continue",
 		[
 			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839"
 		]
 	],
 	[
-		"oxc drops more unreachable code, as oxc's `peephole/remove_dead_code.rs` tests show",
+		"oxc joins a var hoisted out of an unreachable labeled tail with the assignment that follows",
 		[
 			"oxc minifier: peephole/remove_dead_code.rs:test_remove_no_op_labelled_statement:0b6582b2"
 		]
@@ -81,7 +77,7 @@ const OXC_SMALLER_BY_REASON = [
 		[]
 	],
 	[
-		"oxc drops more unused declarations, as oxc's `peephole/remove_unused_declaration.rs` tests show",
+		"oxc joins a hoisted var and the assignment to its catch binding before a call",
 		[
 			"oxc minifier: peephole/remove_unused_declaration.rs:regenerated_var_preserves_surviving_catch_binding:ab4d900a"
 		]
@@ -106,7 +102,7 @@ const OXC_SMALLER_BY_REASON = [
 		[]
 	],
 	[
-		"inlining: a function, a call in place or a single-use value written where it is used by one side and kept apart by the other",
+		"mangled-name choice: oxc reuses the same parameter names across three functions",
 		["terser compress: collapse_vars/collapse_vars_array"]
 	],
 	[
@@ -142,7 +138,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	["a shorter operator oxc writes: `**` for `Math.pow` of numbers", []],
 	[
-		"oxc goes further than webpack on what terser's `issue-1006` tests cover",
+		"oxc short-circuits a guarded property read after a strict undefined test",
 		["terser compress: issue-1006/issue_1006"]
 	],
 	[
@@ -157,7 +153,7 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc turns switches and their shared return or throw into expressions",
+		"oxc shares a switch case return with the return that follows the switch, keeping the default call conditional",
 		[
 			"oxc minifier: peephole/minimize_conditions.rs:test_substitute_return:a8ef0b7a"
 		]

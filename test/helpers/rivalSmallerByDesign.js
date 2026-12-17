@@ -10,6 +10,34 @@
 /** @type {["OXC_SMALLER" | "SWC_SMALLER", string, string[]][]} */
 const BY_DESIGN = [
 	[
+		"SWC_SMALLER",
+		"An unused derived class still checks that its heritage is a constructor or null. A bare call to sideEffectWith accepts a number and can run a second call the source never reaches.",
+		[
+			"swc minifier: fixture/issues/cycle-1/input.js",
+			"swc minifier: fixture/issues/cycle-2/input.js"
+		]
+	],
+	[
+		"SWC_SMALLER",
+		"Reading index 1 of a one-element array can invoke a getter on Array.prototype. Replacing the read with undefined skips the getter.",
+		["swc minifier: fixture/pr/6169/1/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		"Reading the x property of a string can invoke a getter on String.prototype. Its result decides whether the function logs the string.",
+		["terser compress: block-scope/issue_334"]
+	],
+	[
+		"SWC_SMALLER",
+		"The global Error can have different call and construct behavior. Replacing new Error with a call changes which trap a proxy runs.",
+		["swc minifier: fixture/issues/12187/input.js"]
+	],
+	[
+		"OXC_SMALLER",
+		"Combining the additions reads b and converts its value before converting a. The source converts a before reading b.",
+		["oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1"]
+	],
+	[
 		"OXC_SMALLER",
 		"A getter for console can throw and enter the catch block, where x() runs and its result converts. Dropping the read and the initializer skips both.",
 		["terser compress: drop-unused/issue_1715_3"]

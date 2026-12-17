@@ -62,7 +62,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than swc's: `,` where swc keeps `;` between statements, operand order, `{0}` for an empty body",
 		[
-			"swc minifier: fixture/issues/12187/input.js",
 			"swc minifier: fixture/issues/3256/2/input.js",
 			"swc minifier: fixture/projects/yui/12/input.js",
 			"swc minifier: fixture/issues/react-autowhatever/1/input.js",
@@ -81,8 +80,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/11871/input.js",
 			"swc minifier: fixture/issues/8271/input.js",
 			"swc minifier: fixture/issues/9148/input.js",
-			"swc minifier: fixture/issues/cycle-1/input.js",
-			"swc minifier: fixture/issues/cycle-2/input.js",
 			"swc minifier: fixture/pr/7690/input.js",
 			"terser compress: functions/issue_2630_3",
 			"terser compress: functions/issue_2630_4",
@@ -136,7 +133,7 @@ const SWC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"swc goes further than webpack on what swc's `fixture/simple` tests cover",
+		"swc replaces calls to the export helper with direct property assignments",
 		["swc minifier: fixture/simple/inline/4/input.js"]
 	],
 	[
@@ -144,7 +141,7 @@ const SWC_SMALLER_BY_REASON = [
 		[]
 	],
 	[
-		"swc goes further than webpack on what terser's `issue-281` tests cover",
+		"swc unwraps an immediate call with two guarded returns as a nested conditional",
 		["terser compress: issue-281/safe_undefined"]
 	],
 	["swc goes further than webpack on what terser's `arrow` tests cover", []],
@@ -153,7 +150,7 @@ const SWC_SMALLER_BY_REASON = [
 		[]
 	],
 	[
-		"swc goes further than webpack on what swc's `fixture/reduced` tests cover",
+		"swc hoists an immediate call's parameter and initializes it from a script global before updating the namespace",
 		["swc minifier: fixture/reduced/1/input.js"]
 	],
 	[
@@ -161,16 +158,8 @@ const SWC_SMALLER_BY_REASON = [
 		[]
 	],
 	[
-		"swc goes further than webpack on what terser's `block-scope` tests cover",
-		["terser compress: block-scope/issue_334"]
-	],
-	[
-		"swc goes further than webpack on what swc's `fixture/object-factory-inline-cost` tests cover",
+		"swc inlines an object factory and writes undefined values for missing arguments",
 		["swc minifier: fixture/object-factory-inline-cost/single-use/input.js"]
-	],
-	[
-		"swc goes further than webpack on what swc's `fixture/pr` tests cover",
-		["swc minifier: fixture/pr/6169/1/input.js"]
 	],
 	[
 		"`if…return` chain vs `?:…void 0`: webpack folds the returns into one `return a?b:c?d:void 0` where the rival keeps `if(a)return b;if(c)return d`",
@@ -181,7 +170,7 @@ const SWC_SMALLER_BY_REASON = [
 		["swc minifier: fixture/issues/5910/1/input.js"]
 	],
 	[
-		"swc goes further than webpack on what terser's `issue-2719` tests cover",
+		"swc moves a function reading caller.arguments into its one call; changes to the call chain need a caller-observation check",
 		["terser compress: issue-2719/warn"]
 	],
 	[
