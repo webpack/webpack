@@ -10,9 +10,10 @@ import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 
 /** @type {typeof htmlParser} */
+const htmlLanguage = require("../../../lib/html/language.js");
 const htmlParser = require("../../../lib/html/syntax-parser.js");
 /** @type {typeof syntax} */
-const { SourceProcessor } = require("../../../lib/html/syntax.js");
+const SourceProcessor = require("../../../lib/util/SourceProcessor.js");
 
 const { NodeType, parseHtml, tokenizeXml } = htmlParser;
 
@@ -72,12 +73,12 @@ export default (bench) => {
 
 	// Grammar: parse + visitor walk (SourceProcessor).
 	bench.add('unit benchmark "xml-parser-unit", process (no visitors)', () => {
-		new SourceProcessor().use({}).processSync(svg, { xml: true });
+		new SourceProcessor(htmlLanguage).use({}).processSync(svg, { xml: true });
 	});
 	bench.add(
 		'unit benchmark "xml-parser-unit", process (Element+Comment visitors)',
 		() => {
-			new SourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use({ [NodeType.Element]: NOOP, [NodeType.Comment]: NOOP })
 				.processSync(svg, { xml: true });
 		}

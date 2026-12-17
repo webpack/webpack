@@ -50,7 +50,6 @@ const splitSelectorList = (list) => {
 };
 
 /** @import { MutableToken } from "../../lib/css/syntax-tokenizer.js" */
-/** @import syntax from "../../lib/html/syntax.js" */
 /** @typedef {(property: string) => string | undefined} GetPropertyValue */
 /** @typedef {{ [property: string]: string | GetPropertyValue | undefined, getPropertyValue: GetPropertyValue }} StyleDeclaration */
 /** @typedef {{ selectorText: string | undefined, style: StyleDeclaration, cssText: string }} CssRule */
@@ -66,9 +65,6 @@ function getPropertyValue(property) {
 	// Declarations hold strings; only `getPropertyValue` itself is a function.
 	return /** @type {string | undefined} */ (this[property]);
 }
-
-/** @type {typeof syntax | undefined} */
-let htmlSyntax;
 
 // Serialized without a closing tag, so `outerHTML` can round-trip them.
 const VOID_ELEMENTS = new Set([
@@ -96,8 +92,8 @@ const VOID_ELEMENTS = new Set([
  * @returns {{ tag: string, attributes: { name: string, value: string }[], text: string }[]} the fragment's top-level elements
  */
 const parseFragment = (html) => {
-	if (htmlSyntax === undefined) htmlSyntax = require("../../lib/html/syntax");
-	const { SourceProcessor } = htmlSyntax;
+	const SourceProcessor = require("../../lib/util/SourceProcessor");
+	const htmlLanguage = require("../../lib/html/language");
 
 	const { Field, NodeType } = require("../../lib/html/syntax-parser");
 
@@ -106,7 +102,7 @@ const parseFragment = (html) => {
 	let lastEnd = 0;
 	/** @type {{ tag: string, attributes: { name: string, value: string }[], text: string } | undefined} */
 	let open;
-	new SourceProcessor()
+	new SourceProcessor(htmlLanguage)
 		.use({
 			[NodeType.Element]: {
 				enter: (path) => {

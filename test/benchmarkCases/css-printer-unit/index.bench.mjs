@@ -27,7 +27,8 @@ import { fileURLToPath } from "url";
 const require = createRequire(import.meta.url);
 
 /** @type {typeof syntax} */
-const { SourceProcessor } = require("../../../lib/css/syntax.js");
+const cssLanguage = require("../../../lib/css/language.js");
+const SourceProcessor = require("../../../lib/util/SourceProcessor.js");
 
 // Real-world ~1.9 MiB minified stylesheet (Tailwind), shared with the
 // `css/large` configCase and the parser benchmark.
@@ -126,16 +127,16 @@ const FIXTURES = [
 export default (bench) => {
 	for (const [name, source] of FIXTURES) {
 		bench.add(`unit benchmark "css-printer-unit", walk (${name})`, () => {
-			new SourceProcessor().processSync(source);
+			new SourceProcessor(cssLanguage).processSync(source);
 		});
 		bench.add(`unit benchmark "css-printer-unit", beautify (${name})`, () => {
-			new SourceProcessor().processSync(source, {
+			new SourceProcessor(cssLanguage).processSync(source, {
 				mode: "beautify",
 				source: "in.css"
 			});
 		});
 		bench.add(`unit benchmark "css-printer-unit", minify (${name})`, () => {
-			new SourceProcessor().processSync(source, {
+			new SourceProcessor(cssLanguage).processSync(source, {
 				mode: "minify",
 				source: "in.css"
 			});

@@ -7,7 +7,9 @@ const {
 	blockCounter,
 	scalingRelation
 } = require("../../helpers/syntaxInvariants/relations");
-const { SourceProcessor, parser } = markdown.syntax;
+const { SourceProcessor } = require("webpack");
+const markdownLanguage = markdown.language;
+const { parser } = markdown.syntax;
 
 /** @type {[string, { value: string, source: string }[]][]} */
 const spanCases = [
@@ -39,7 +41,7 @@ describe("Markdown shared backtick indexes", () => {
 			const source = fixture("markdown", name);
 			/** @type {{ value: string, source: string }[]} */
 			const spans = [];
-			const { code } = new SourceProcessor()
+			const { code } = new SourceProcessor(markdownLanguage)
 				.use({
 					[parser.NodeType.InlineCode]: (node) => {
 						spans.push({ value: String(node.value()), source: node.source() });
@@ -64,8 +66,9 @@ describe("Markdown shared backtick indexes", () => {
 		if (counter === null) return;
 		try {
 			jest.isolateModules(() => {
-				/** @type {typeof markdown.syntax} */
-				const syntax = require("webpack").markdown.syntax;
+				/** @type {typeof import("webpack")} */
+				const isolated = require("webpack");
+				const syntax = isolated.markdown.syntax;
 				/**
 				 * @param {number=} size strong nesting depth
 				 * @returns {void}
@@ -78,7 +81,9 @@ describe("Markdown shared backtick indexes", () => {
 					let strong = 0;
 					/** @type {string[]} */
 					const text = [];
-					const { code } = new syntax.SourceProcessor()
+					const { code } = new isolated.SourceProcessor(
+						isolated.markdown.language
+					)
 						.use({
 							[syntax.parser.NodeType.Strong]: {
 								enter: () => {

@@ -66,19 +66,19 @@ const processorOf = (printer, keeper) => ({
 /** @type {Record<"css" | "html" | "xml" | "javascript", () => Processor>} */
 const PROCESSORS = {
 	css: () => {
-		const processor = new webpack.css.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.css.language);
 		return processorOf(processor, processor);
 	},
 	html: () => {
-		const processor = new webpack.html.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.html.language);
 		return processorOf(processor, processor);
 	},
 	xml: () => {
-		const processor = new webpack.html.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.html.language);
 		return processorOf(processor, processor);
 	},
 	javascript: () => {
-		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.javascript.language);
 		return processorOf(processor, processor);
 	}
 };
@@ -192,7 +192,7 @@ describe("kept tree", () => {
 			/a print consumed/
 		);
 		htmlTree.release();
-		const javascript = new webpack.javascript.syntax.SourceProcessor();
+		const javascript = new webpack.SourceProcessor(webpack.javascript.language);
 		const { tree } = javascript.processSync(SMALL.javascript, {
 			print: "minify",
 			compress: {},
@@ -206,7 +206,7 @@ describe("kept tree", () => {
 	});
 
 	it("refuses a JavaScript tree printed as another print", () => {
-		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.javascript.language);
 		const { tree } = processor.processSync(SMALL.javascript, {
 			print: "minify",
 			compress: {},
@@ -228,8 +228,14 @@ describe("kept tree", () => {
 	});
 
 	it("refuses to keep a tree a grammar cannot keep", () => {
-		/** @type {SourceProcessor<TestPath, number, string>} */
-		const processor = new SourceProcessor({ parser: () => {} });
+		/** @type {import("../../lib/util/SourceProcessor").Language<TestPath, number, string>} */
+		const language = {
+			name: "test",
+			NodeType: {},
+			parser: () => {},
+			path: /** @type {TestPath} */ ({})
+		};
+		const processor = new SourceProcessor(language);
 		expect(() => processor.processSync(SMALL.css, { mode: "tree" })).toThrow(
 			/keeps no tree/
 		);
@@ -237,14 +243,14 @@ describe("kept tree", () => {
 
 	it("prints a CSS tree a walk that read nothing left alone", () => {
 		const { css } = webpack;
-		const processor = new css.syntax.SourceProcessor();
+		const processor = new SourceProcessor(css.language);
 		const { code } = processor.processSync(COMMENTED_CSS, { mode: "beautify" });
 		const { tree } = processor.processSync(COMMENTED_CSS, {
 			print: "beautify",
 			mode: "tree"
 		});
 		processor.processSync(tree, {});
-		const commented = new css.syntax.SourceProcessor().use({
+		const commented = new SourceProcessor(css.language).use({
 			[css.syntax.parser.NodeType.Comment]: () => {}
 		});
 		expect(commented.processSync(tree, { mode: "beautify" }).code).toBe(code);
@@ -254,12 +260,12 @@ describe("kept tree", () => {
 	it("gives a CSS tree its streamed blocks back when a visitor throws", () => {
 		const { css } = webpack;
 		let calls = 0;
-		const processor = new css.syntax.SourceProcessor().use({
+		const processor = new SourceProcessor(css.language).use({
 			[css.syntax.parser.NodeType.AtRule]: () => {
 				if (calls++ === 0) throw new Error("once");
 			}
 		});
-		const { code } = new css.syntax.SourceProcessor().processSync(BIG_CSS, {
+		const { code } = new SourceProcessor(css.language).processSync(BIG_CSS, {
 			mode: "minify"
 		});
 		const { tree } = processor.processSync(BIG_CSS, {
@@ -275,7 +281,7 @@ describe("kept tree", () => {
 
 	it("edits a CSS tree only in a print, which consumes it", () => {
 		const { css } = webpack;
-		const processor = new css.syntax.SourceProcessor().use({
+		const processor = new SourceProcessor(css.language).use({
 			[css.syntax.parser.NodeType.Ident]: (path) => {
 				if (path.value() === "a") path.setValue("b");
 			}
@@ -299,10 +305,10 @@ describe("kept tree", () => {
 	it("edits an HTML tree in the print after a walk, and only there", () => {
 		const { html } = webpack;
 		/**
-		 * @returns {import("../../").html.syntax.SourceProcessor} a processor replacing each `<p>`
+		 * @returns {import("../../").SourceProcessor<typeof import("../../").html.language>} a processor replacing each `<p>`
 		 */
 		const replacing = () => {
-			const processor = new html.syntax.SourceProcessor();
+			const processor = new SourceProcessor(html.language);
 			processor.use({
 				[html.syntax.parser.NodeType.Element]: (path) => {
 					if (path.name() === "p") path.replaceWith("<q>Q</q>");
@@ -326,7 +332,7 @@ describe("kept tree", () => {
 
 	it("leaves an HTML tree a print refused before reading it as it was", () => {
 		const { html } = webpack;
-		const processor = new html.syntax.SourceProcessor();
+		const processor = new SourceProcessor(html.language);
 		const { code } = processor.processSync(SMALL.html, { mode: "minify" });
 		const { tree } = processor.processSync(SMALL.html, {
 			print: "minify",
@@ -344,7 +350,7 @@ describe("kept tree", () => {
 	});
 
 	it("refuses a JavaScript tree printed with other minify options", () => {
-		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.javascript.language);
 		const { tree } = processor.processSync(SMALL.javascript, {
 			print: "minify",
 			compress: false,
@@ -364,7 +370,7 @@ describe("kept tree", () => {
 	it("edits a JavaScript tree only in a print, which consumes it", () => {
 		const { javascript } = webpack;
 		let calls = 0;
-		const processor = new javascript.syntax.SourceProcessor().use({
+		const processor = new SourceProcessor(javascript.language).use({
 			[javascript.syntax.parser.NodeType.CallExpression]: (path) => {
 				if (calls++ === 0) path.replaceWith("bar()");
 			}
@@ -401,7 +407,7 @@ describe("kept tree", () => {
 
 	it("keeps a CSS tree for the next print when an edit is refused", () => {
 		const { css } = webpack;
-		const processor = new css.syntax.SourceProcessor().use({
+		const processor = new SourceProcessor(css.language).use({
 			[css.syntax.parser.NodeType.Ident]: (path) => {
 				expect(() => path.setValue("")).toThrow(/holds no/);
 			}
@@ -421,7 +427,7 @@ describe("kept tree", () => {
 
 	it("walks a CSS tree's comments again and again", () => {
 		const { css } = webpack;
-		const { code } = new css.syntax.SourceProcessor().processSync(
+		const { code } = new SourceProcessor(css.language).processSync(
 			COMMENTED_CSS,
 			{
 				mode: "beautify"
@@ -429,7 +435,7 @@ describe("kept tree", () => {
 		);
 		/** @type {string[]} */
 		const comments = [];
-		const processor = new css.syntax.SourceProcessor().use({
+		const processor = new SourceProcessor(css.language).use({
 			[css.syntax.parser.NodeType.Comment]: (path) => {
 				comments.push(path.source());
 			}
@@ -456,8 +462,8 @@ describe("kept tree", () => {
 		const { css, html, javascript } = webpack;
 		/** @type {KeptTree | undefined} */
 		let cssTree;
-		const cssInner = new css.syntax.SourceProcessor();
-		const cssOuter = new css.syntax.SourceProcessor().use({
+		const cssInner = new SourceProcessor(css.language);
+		const cssOuter = new SourceProcessor(css.language).use({
 			[css.syntax.parser.NodeType.Ident]: () => {
 				cssInner.processSync(/** @type {KeptTree} */ (cssTree), {});
 			}
@@ -467,8 +473,8 @@ describe("kept tree", () => {
 		cssTree.release();
 		/** @type {KeptTree | undefined} */
 		let htmlTree;
-		const htmlInner = new html.syntax.SourceProcessor();
-		const htmlOuter = new html.syntax.SourceProcessor().use({
+		const htmlInner = new SourceProcessor(html.language);
+		const htmlOuter = new SourceProcessor(html.language).use({
 			[html.syntax.parser.NodeType.Element]: () => {
 				htmlInner.processSync(/** @type {KeptTree} */ (htmlTree), {});
 			}
@@ -478,8 +484,8 @@ describe("kept tree", () => {
 		htmlTree.release();
 		/** @type {KeptTree | undefined} */
 		let javascriptTree;
-		const javascriptInner = new javascript.syntax.SourceProcessor();
-		const javascriptOuter = new javascript.syntax.SourceProcessor().use({
+		const javascriptInner = new SourceProcessor(javascript.language);
+		const javascriptOuter = new SourceProcessor(javascript.language).use({
 			[javascript.syntax.parser.NodeType.Identifier]: () => {
 				javascriptInner.processSync(
 					/** @type {KeptTree} */ (javascriptTree),
@@ -522,7 +528,9 @@ describe("kept tree", () => {
 			})
 		];
 		for (const set of sets) {
-			const processor = new webpack.javascript.syntax.SourceProcessor();
+			const processor = new webpack.SourceProcessor(
+				webpack.javascript.language
+			);
 			const { code } = processor.processSync(SMALL.javascript, set());
 			const kept = set();
 			const { tree } = processor.processSync(SMALL.javascript, {
@@ -536,7 +544,7 @@ describe("kept tree", () => {
 	});
 
 	it("refuses a JavaScript tree printed with a BigInt option written as a string", () => {
-		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.javascript.language);
 		const { tree } = processor.processSync(SMALL.javascript, {
 			print: "minify",
 			compress: { global_defs: { X: BigInt(1) } },
@@ -573,15 +581,15 @@ describe("kept tree", () => {
 			processor.print(trees[trees.length - 1], { mode: "minify" });
 			trees[trees.length - 1].release();
 		};
-		const cssProcessor = new css.syntax.SourceProcessor().use({
+		const cssProcessor = new SourceProcessor(css.language).use({
 			[css.syntax.parser.NodeType.Ident]: release
 		});
 		walk(processorOf(cssProcessor, cssProcessor), SMALL.css);
-		const htmlProcessor = new html.syntax.SourceProcessor().use({
+		const htmlProcessor = new SourceProcessor(html.language).use({
 			[html.syntax.parser.NodeType.Document]: release
 		});
 		walk(processorOf(htmlProcessor, htmlProcessor), SMALL.html);
-		const javascriptProcessor = new javascript.syntax.SourceProcessor().use({
+		const javascriptProcessor = new SourceProcessor(javascript.language).use({
 			[javascript.syntax.parser.NodeType.Program]: release
 		});
 		walk(
@@ -598,7 +606,7 @@ describe("kept tree", () => {
 	it("keeps a CSS tree's list storage when an insert is refused", () => {
 		const { css } = webpack;
 		const { Field, NodeType } = css.syntax.parser;
-		const processor = new css.syntax.SourceProcessor().use({
+		const processor = new SourceProcessor(css.language).use({
 			[NodeType.Declaration]: (path) => {
 				expect(() => path.insert(Field.value, ["f(x)", 0])).toThrow(
 					/hold no hole/
@@ -626,14 +634,14 @@ describe("kept tree", () => {
 
 	it("refuses to insert a JavaScript node beside itself, leaving the tree", () => {
 		const { javascript } = webpack;
-		const processor = new javascript.syntax.SourceProcessor().use({
+		const processor = new SourceProcessor(javascript.language).use({
 			[javascript.syntax.parser.NodeType.ClassDeclaration]: (path) => {
 				expect(() => path.insert("after", path.node)).toThrow(
 					/cannot be inserted after itself/
 				);
 			}
 		});
-		const { code } = new javascript.syntax.SourceProcessor().processSync(
+		const { code } = new SourceProcessor(javascript.language).processSync(
 			SMALL.javascript,
 			{ mode: "minify" }
 		);
@@ -647,7 +655,7 @@ describe("kept tree", () => {
 	});
 
 	it("refuses a JavaScript tree printed with a BigInt option written as an object", () => {
-		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.javascript.language);
 		const { tree } = processor.processSync(SMALL.javascript, {
 			print: "minify",
 			compress: { global_defs: { X: BigInt(1) } },
@@ -663,7 +671,7 @@ describe("kept tree", () => {
 	});
 
 	it("refuses a JavaScript tree printed with another global named cache", () => {
-		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.javascript.language);
 		const { tree } = processor.processSync(SMALL.javascript, {
 			print: "minify",
 			compress: { global_defs: { cache: true } },
@@ -679,7 +687,7 @@ describe("kept tree", () => {
 	});
 
 	it("keeps a tree from processAsync, which it prints as processSync does", async () => {
-		const processor = new webpack.css.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.css.language);
 		const { tree } = await processor.processAsync(SMALL.css, {
 			mode: "tree",
 			print: "minify"

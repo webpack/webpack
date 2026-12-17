@@ -12,7 +12,7 @@ const { decodeMappings } = require("../../lib/util/createMappings");
 /** @type {Record<"css" | "html" | "xml" | "javascript", () => Processor>} */
 const processors = {
 	css: () => {
-		const processor = new webpack.css.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.css.language);
 		return {
 			print: (source, options) => processor.processSync(source, options),
 			keep: (source, options) =>
@@ -24,7 +24,7 @@ const processors = {
 		};
 	},
 	javascript: () => {
-		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.javascript.language);
 		return {
 			print: (source, options) => processor.processSync(source, options),
 			keep: (source, options) =>
@@ -36,7 +36,7 @@ const processors = {
 		};
 	},
 	html: () => {
-		const processor = new webpack.html.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.html.language);
 		return {
 			print: (source, options) => processor.processSync(source, options),
 			keep: (source, options) =>
@@ -137,12 +137,13 @@ describe("beautify document layout", () => {
 		"maps JavaScript names after indentation and wrapping in %s",
 		(name) => {
 			const source = fixture("javascript", name);
-			const { code, map } =
-				new webpack.javascript.syntax.SourceProcessor().processSync(source, {
-					mode: "beautify",
-					source: "input.js",
-					printWidth: 40
-				});
+			const { code, map } = new webpack.SourceProcessor(
+				webpack.javascript.language
+			).processSync(source, {
+				mode: "beautify",
+				source: "input.js",
+				printWidth: 40
+			});
 			const original = source.split("\n");
 			const generated = code.split("\n");
 			const lines = decodeMappings(map.mappings);
@@ -168,8 +169,10 @@ describe("beautify document layout", () => {
 	);
 
 	it("formats visitor edits through the same document layout", () => {
-		const { SourceProcessor, parser } = webpack.javascript.syntax;
-		const processor = new SourceProcessor().use(
+		const { SourceProcessor } = webpack;
+		const javascriptLanguage = webpack.javascript.language;
+		const { parser } = webpack.javascript.syntax;
+		const processor = new SourceProcessor(javascriptLanguage).use(
 			[parser.NodeType.Identifier],
 			(path) => {
 				if (path.name() === "draw") path.replaceWith("paint");
@@ -184,7 +187,7 @@ describe("beautify document layout", () => {
 	});
 
 	it("formats reconstructed HTML tags on the first print", () => {
-		const processor = new webpack.html.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.html.language);
 		const options = { mode: /** @type {const} */ ("beautify"), printWidth: 25 };
 		const printed = processor.processSync(
 			fixture("html", "beautify-reconstructed-tags"),
@@ -194,7 +197,7 @@ describe("beautify document layout", () => {
 	});
 
 	it("preserves unquoted HTML values before self-closing delimiters", () => {
-		const processor = new webpack.html.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.html.language);
 		const source = fixture("html", "beautify-unquoted-self-closing");
 		const minified = processor.processSync(source, { mode: "minify" }).code;
 		for (const printWidth of [10, 120]) {
@@ -208,7 +211,7 @@ describe("beautify document layout", () => {
 	});
 
 	it("keeps inline JavaScript comments stable when groups wrap", () => {
-		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.javascript.language);
 		const source = fixture("javascript", "beautify-inline-comments");
 		for (const printWidth of [40, 80, 120]) {
 			const options = {
@@ -223,7 +226,7 @@ describe("beautify document layout", () => {
 	});
 
 	it("keeps JavaScript comments before empty statements stable", () => {
-		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const processor = new webpack.SourceProcessor(webpack.javascript.language);
 		const source = fixture(
 			"javascript",
 			"javascript-minifier-printing-a-syntax-tree-should-print-each-source-with-names-53"

@@ -1,6 +1,8 @@
 const fs = require("fs");
 const path = require("path");
-const { SourceProcessor, parser } = require("webpack").html.syntax;
+const { SourceProcessor } = require("webpack");
+const htmlLanguage = require("webpack").html.language;
+const { parser } = require("webpack").html.syntax;
 
 const { Field, NodeType, Part } = parser;
 
@@ -10,7 +12,7 @@ const readHtml = (name) =>
 // The elements a browser with scripting on builds, where a `<noscript>` holds text.
 const elements = (html) => {
 	const found = [];
-	new SourceProcessor()
+	new SourceProcessor(htmlLanguage)
 		.use({
 			[NodeType.Element]: (node) => {
 				const rel = node.fieldNamed(Field.attributes, "rel");

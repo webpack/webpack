@@ -10,11 +10,9 @@ const {
 const {
 	normalizeMarkdownOptions
 } = require("../../../lib/markdown/parse-options");
-const {
-	SourceProcessor,
-	parser,
-	printer
-} = require("../../../lib/markdown/syntax");
+const SourceProcessor = require("../../../lib/util/SourceProcessor");
+const markdownLanguage = require("../../../lib/markdown/language");
+const { parser, printer } = require("../../../lib/markdown/syntax");
 const {
 	NodeType,
 	parseMarkdown,
@@ -94,7 +92,7 @@ describe("markdown coverage edges", () => {
 	it("exposes path helpers during a process walk", () => {
 		/** @type {{ node: number, parent: number | null, index: number, within: boolean }[]} */
 		const seen = [];
-		new SourceProcessor()
+		new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Emphasis](path) {
 					seen.push({
@@ -116,37 +114,37 @@ describe("markdown coverage edges", () => {
 	});
 
 	it("prints destinations, titles, fences and footnotes", () => {
-		const dest = new SourceProcessor().processSync(
+		const dest = new SourceProcessor(markdownLanguage).processSync(
 			fixture("markdown", "coverage-dest-title"),
 			{ mode: "minify" }
 		);
 		expect(dest.code).toContain("https://ex.com/a b");
 
-		const angles = new SourceProcessor().processSync(
+		const angles = new SourceProcessor(markdownLanguage).processSync(
 			fixture("markdown", "coverage-dest-angles"),
 			{ mode: "minify" }
 		);
 		expect(angles.code).toContain("\\>");
 
-		const fence = new SourceProcessor().processSync(
+		const fence = new SourceProcessor(markdownLanguage).processSync(
 			fixture("markdown", "coverage-fence-ticks"),
 			{ mode: "minify" }
 		);
 		expect(fence.code.includes("``")).toBe(true);
 
-		const tilde = new SourceProcessor().processSync(
+		const tilde = new SourceProcessor(markdownLanguage).processSync(
 			fixture("markdown", "coverage-fence-tilde"),
 			{ mode: "minify" }
 		);
 		expect(tilde.code.includes("```")).toBe(true);
 
-		const empty = new SourceProcessor().processSync(
+		const empty = new SourceProcessor(markdownLanguage).processSync(
 			fixture("markdown", "coverage-empty-footnote"),
 			{ mode: "minify", dialect: "gfm" }
 		);
 		expect(empty.code).toBe("[^1]:");
 
-		const multi = new SourceProcessor().processSync(
+		const multi = new SourceProcessor(markdownLanguage).processSync(
 			fixture("markdown", "gfm-footnote-multiline"),
 			{ mode: "minify", dialect: "gfm" }
 		);

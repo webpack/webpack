@@ -1,6 +1,8 @@
 "use strict";
 
-const { SourceProcessor, parser } = require("../../../lib/html/syntax");
+const SourceProcessor = require("../../../lib/util/SourceProcessor");
+const htmlLanguage = require("../../../lib/html/language");
+const { parser } = require("../../../lib/html/syntax");
 const { parseHtml } = require("../../../lib/html/syntax-parser");
 const {
 	declaresPrint,
@@ -100,7 +102,7 @@ const withXml = (set) => ({ xml: true, ...set });
  * @type {Printers}
  */
 const PRINTERS = {
-	Processor: SourceProcessor,
+	createProcessor: () => new SourceProcessor(htmlLanguage),
 	enums: parser,
 	minimizer: "xmlMinify",
 	load: () => require("../../../lib/html/xmlMinify"),
@@ -159,7 +161,7 @@ describe("XML syntax — invariants", () => {
 					}
 					const { options: given, log } = printOptions(set);
 					const { code } = /** @type {{ code: string }} */ (
-						new SourceProcessor().processSync(source, given)
+						new SourceProcessor(htmlLanguage).processSync(source, given)
 					);
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
@@ -172,7 +174,7 @@ describe("XML syntax — invariants", () => {
 			);
 
 			it('prints {"mode":"copy"}', () => {
-				const code = new SourceProcessor().processSync(source, {
+				const code = new SourceProcessor(htmlLanguage).processSync(source, {
 					mode: "copy",
 					xml: true
 				}).code;
@@ -196,7 +198,7 @@ describe("XML syntax — invariants", () => {
 					const findings = [];
 					for (const one of behavior) {
 						const { code } = /** @type {{ code: string }} */ (
-							new SourceProcessor().processSync(
+							new SourceProcessor(htmlLanguage).processSync(
 								source,
 								printOptions(withXml(one)).options
 							)

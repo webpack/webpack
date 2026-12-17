@@ -24,14 +24,13 @@ session.post("Profiler.startPreciseCoverage", {
 });
 
 const { GENERIC_FONT_FAMILIES } = require("../../lib/css/data");
-const { SourceProcessor: CssSourceProcessor } = require("../../lib/css/syntax");
+const cssLanguage = require("../../lib/css/language");
 const {
 	builtinEmbeddedRenderer
 } = require("../../lib/html/builtinEmbeddedRenderer");
-const {
-	SourceProcessor: HtmlSourceProcessor
-} = require("../../lib/html/syntax");
+const htmlLanguage = require("../../lib/html/language");
 const { parseHtml } = require("../../lib/html/syntax-parser");
+const SourceProcessor = require("../../lib/util/SourceProcessor");
 const {
 	createStylesheetGenerator,
 	unwrittenTypes
@@ -122,7 +121,10 @@ const LEGACY_BROWSERS = ["chrome 100", "firefox 100", "safari 15.4"];
  */
 const cssPrinter = (options) => (css) =>
 	/** @type {{ code: string }} */ (
-		new CssSourceProcessor().processSync(css, { mode: "minify", ...options })
+		new SourceProcessor(cssLanguage).processSync(css, {
+			mode: "minify",
+			...options
+		})
 	).code;
 
 /**
@@ -131,7 +133,10 @@ const cssPrinter = (options) => (css) =>
  */
 const htmlPrinter = (options) => (html) =>
 	/** @type {{ code: string }} */ (
-		new HtmlSourceProcessor().processSync(html, { mode: "minify", ...options })
+		new SourceProcessor(htmlLanguage).processSync(html, {
+			mode: "minify",
+			...options
+		})
 	).code;
 
 // The option sets the equivalence suite holds its corpora to, and the legacy

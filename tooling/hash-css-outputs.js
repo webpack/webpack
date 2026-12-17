@@ -28,7 +28,8 @@ const {
 } = require("./compare-css-tools");
 
 /** @import CssMinify from "../lib/css/cssMinify.js" */
-/** @import syntax from "../lib/css/syntax.js" */
+/** @import cssLanguage from "../lib/css/language.js" */
+/** @import SourceProcessor from "../lib/util/SourceProcessor.js" */
 /** @typedef {NonNullable<Parameters<CssMinify>[2]>} CssMinifyOptions */
 
 const ROOT = path.resolve(__dirname, "..");
@@ -129,8 +130,10 @@ const main = async (repo) => {
 	/** @type {CssMinify} */
 	const cssMinify = require(path.join(repo, "lib/css/cssMinify.js"));
 
-	/** @type {typeof syntax} */
-	const { SourceProcessor } = require(path.join(repo, "lib/css/syntax.js"));
+	/** @type {typeof SourceProcessor} */
+	const Processor = require(path.join(repo, "lib/util/SourceProcessor.js"));
+	/** @type {typeof cssLanguage} */
+	const language = require(path.join(repo, "lib/css/language.js"));
 
 	const files = corpus();
 	const missing = files.filter(([, file]) => !fs.existsSync(file));
@@ -162,7 +165,7 @@ const main = async (repo) => {
 			}
 		}
 		try {
-			const { code, map = null } = new SourceProcessor().processSync(css, {
+			const { code, map = null } = new Processor(language).processSync(css, {
 				mode: "beautify",
 				source: "a.css"
 			});

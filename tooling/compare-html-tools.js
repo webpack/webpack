@@ -31,9 +31,10 @@ const path = require("path");
 const { pathToFileURL } = require("url");
 
 const htmlMinify = require("../lib/html/htmlMinify");
-const { SourceProcessor } = require("../lib/html/syntax");
+const htmlLanguage = require("../lib/html/language");
 const { Field, NodeType, Part, namespaceOf } =
 	require("../lib/html/syntax").parser;
+const SourceProcessor = require("../lib/util/SourceProcessor");
 const {
 	AGGRESSIVE_OPTIONS,
 	DEFAULT_OPTIONS,
@@ -555,7 +556,7 @@ const TOOLS = withPrintStages([
 		name: "webpack printer",
 		stage: "minify",
 		prepare: (source) => {
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(htmlLanguage);
 			const options = { mode: /** @type {const} */ ("minify") };
 			const { tree } = processor.processSync(source, {
 				...options,
@@ -568,7 +569,7 @@ const TOOLS = withPrintStages([
 			};
 		},
 		create: () => {
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(htmlLanguage);
 			const options = { mode: /** @type {const} */ ("minify") };
 			return (source) => processor.processSync(source, options).code;
 		}
@@ -578,7 +579,7 @@ const TOOLS = withPrintStages([
 		// which is exactly the parse stage.
 		name: "webpack",
 		stage: "parse",
-		create: () => (html) => new SourceProcessor().processSync(html)
+		create: () => (html) => new SourceProcessor(htmlLanguage).processSync(html)
 	},
 	{
 		name: "parse5",
@@ -626,18 +627,21 @@ const TOOLS = withPrintStages([
 		stage: "copy",
 		prepare: (source) => {
 			const CopyProcessor = require("../lib/util/SourceProcessor");
-			const { grammar, A } = require("../lib/html/syntax").parser;
 
-			const { tree } = new SourceProcessor().processSync(source, {
+			const { tree } = new SourceProcessor(htmlLanguage).processSync(source, {
 				mode: "tree",
 				scripting: true
 			});
-			/** @type {import("../lib/html/syntax").SourceProcessor} */
-			const copier = new CopyProcessor({
+			// A language of its own, whose parser reads the kept tree for any source.
+			/** @type {typeof htmlLanguage} */
+			const kept = {
+				name: htmlLanguage.name,
+				NodeType: htmlLanguage.NodeType,
 				parser: (_source, visitors, writer, options, path) =>
-					grammar(tree, visitors, writer, options, path),
-				path: A
-			});
+					htmlLanguage.parser(tree, visitors, writer, options, path),
+				path: htmlLanguage.path
+			};
+			const copier = new CopyProcessor(kept);
 			return {
 				run: () =>
 					copier.processSync(source, { mode: "copy", scripting: true }).code,
@@ -645,7 +649,7 @@ const TOOLS = withPrintStages([
 			};
 		},
 		create: () => {
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(htmlLanguage);
 			return (source) =>
 				processor.processSync(source, { mode: "copy", scripting: true }).code;
 		}
@@ -654,7 +658,7 @@ const TOOLS = withPrintStages([
 		name: "webpack",
 		stage: "beautify",
 		prepare: (source) => {
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(htmlLanguage);
 			const options = { mode: /** @type {const} */ ("beautify") };
 			const { tree } = processor.processSync(source, {
 				...options,
@@ -667,7 +671,8 @@ const TOOLS = withPrintStages([
 			};
 		},
 		create: () => (html) =>
-			new SourceProcessor().processSync(html, { mode: "beautify" }).code
+			new SourceProcessor(htmlLanguage).processSync(html, { mode: "beautify" })
+				.code
 	},
 	{
 		// parse5 re-serializes what it parsed without reformatting, which is the
@@ -939,9 +944,10 @@ const VERBATIM_TEXT = new Set(["pre", "textarea", "script", "style"]);
  */
 const canonicalCss = (css, options = {}) => {
 	try {
-		const { SourceProcessor } = require("../lib/css/syntax");
+		const SourceProcessor = require("../lib/util/SourceProcessor");
+		const cssLanguage = require("../lib/css/language");
 
-		const processor = new SourceProcessor();
+		const processor = new SourceProcessor(cssLanguage);
 		let out = css;
 		for (let i = 0; i < 3; i++) {
 			const next = processor.processSync(out, {
@@ -1251,7 +1257,7 @@ const webpackTree = (html, scripting = false) => {
 	// A walk hands its options to `parseHtml`, which reads `scripting`.
 	/** @type {HtmlParseOptions} */
 	const options = { scripting };
-	new SourceProcessor()
+	new SourceProcessor(htmlLanguage)
 		.use(visitors)
 		.processSync(html, /** @type {HtmlProcessOptions} */ (options));
 	return events;

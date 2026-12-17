@@ -23,7 +23,8 @@ import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 
 /** @type {typeof syntax} */
-const { SourceProcessor } = require("../../../lib/html/syntax.js");
+const htmlLanguage = require("../../../lib/html/language.js");
+const SourceProcessor = require("../../../lib/util/SourceProcessor.js");
 
 // No large real-world HTML ships in the repo, so generate a deterministic
 // document mixing tree construction, entity references, comments, lists/tables
@@ -160,16 +161,19 @@ const FIXTURES = [
 export default (bench) => {
 	for (const [name, source, options] of FIXTURES) {
 		bench.add(`unit benchmark "html-printer-unit", walk (${name})`, () => {
-			new SourceProcessor().processSync(source, options);
+			new SourceProcessor(htmlLanguage).processSync(source, options);
 		});
 		bench.add(`unit benchmark "html-printer-unit", beautify (${name})`, () => {
-			new SourceProcessor().processSync(source, {
+			new SourceProcessor(htmlLanguage).processSync(source, {
 				...options,
 				mode: "beautify"
 			});
 		});
 		bench.add(`unit benchmark "html-printer-unit", minify (${name})`, () => {
-			new SourceProcessor().processSync(source, { ...options, mode: "minify" });
+			new SourceProcessor(htmlLanguage).processSync(source, {
+				...options,
+				mode: "minify"
+			});
 		});
 	}
 };

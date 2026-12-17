@@ -8,7 +8,8 @@ const { fixture } = require("../../helpers/fixture");
 // Each fixture's tree and parse errors are in `invariants.unittest.js`'s
 // snapshot; these hold the other entry points, accessors, skips and visitors.
 
-const { SourceProcessor } = require("../../../lib/css/syntax");
+const SourceProcessor = require("../../../lib/util/SourceProcessor");
+const cssLanguage = require("../../../lib/css/language");
 
 /** @typedef {NonNullable<ReturnType<typeof import("../../../lib/css/syntax-parser").takeParsedTree>>} SyntaxTree */
 const {
@@ -89,7 +90,7 @@ describe("CssSyntax — parser entry points", () => {
 		readParsedTree(secondTree);
 		// A run gives the lent tree back before it writes the shared one.
 		expect(
-			new SourceProcessor().processSync(declared, { mode: "minify" })
+			new SourceProcessor(cssLanguage).processSync(declared, { mode: "minify" })
 		).toMatchObject({ code: declared });
 		expect(takeParsedTree()).toBeNull();
 		expect(A.source(parseAStylesheet(declared))).toBe(declared);
@@ -142,7 +143,7 @@ describe("CssSyntax — parser entry points", () => {
 							parseAStylesheet(declared);
 							takeParsedTree();
 						},
-						() => new SourceProcessor().processSync(declared),
+						() => new SourceProcessor(cssLanguage).processSync(declared),
 						() => readParsedTree(tree)
 					]) {
 						try {
@@ -170,7 +171,7 @@ describe("CssSyntax — parser entry points", () => {
 		parseAStylesheet(declared);
 		const tree = /** @type {SyntaxTree} */ (takeParsedTree());
 		let refused = 0;
-		new SourceProcessor()
+		new SourceProcessor(cssLanguage)
 			.use({
 				[NodeType.Declaration]: () => {
 					for (const call of [
@@ -304,7 +305,7 @@ describe("CssSyntax — parser entry points", () => {
 		// A walk hands large columns back itself, so the next parse starts small.
 		/** @type {string[]} */
 		const seen = [];
-		new SourceProcessor()
+		new SourceProcessor(cssLanguage)
 			.use({
 				[NodeType.QualifiedRule]: (
 					/** @type {import("../../../lib/css/syntax-parser").CssPath} */ path
@@ -339,7 +340,7 @@ describe("CssSyntax — substitution span searches", () => {
 				css.indexOf(declaration),
 				declaration.length
 			]);
-			new SourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use({
 					[NodeType.QualifiedRule]: () => {
 						const search = jest.spyOn(String.prototype, "indexOf");
@@ -371,7 +372,7 @@ describe("CssSyntax — substitution span searches", () => {
 		const second = css.indexOf("calc");
 		const last = css.indexOf("c:0");
 		const opening = css.indexOf("(");
-		new SourceProcessor()
+		new SourceProcessor(cssLanguage)
 			.use({
 				[NodeType.QualifiedRule]: () => {
 					expect(hasSubstitutionInSpan(first, opening)).toBe(false);
@@ -425,7 +426,7 @@ describe("CssSyntax — substitution span searches", () => {
 				expected: true
 			}
 		]) {
-			new SourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use({
 					[NodeType.QualifiedRule]: () => {
 						expect(hasSubstitutionInSpan(2, css.length - 1)).toBe(expected);
@@ -446,12 +447,13 @@ describe("CssSyntax — SourceProcessor", () => {
 		const counts = [];
 		// A parser of its own: its list store starts empty, as in a fresh process.
 		jest.isolateModules(() => {
-			const syntax = require("../../../lib/css/syntax");
+			const SourceProcessor = require("../../../lib/util/SourceProcessor");
+			const cssLanguage = require("../../../lib/css/language");
 			const {
 				Field: fields,
 				NodeType: types
 			} = require("../../../lib/css/syntax-parser");
-			new syntax.SourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use({
 					[types.QualifiedRule]: (
 						/** @type {import("../../../lib/css/syntax-parser").CssPath} */ path
@@ -472,7 +474,7 @@ describe("CssSyntax — SourceProcessor", () => {
 		 * @returns {string | undefined} the printed code
 		 */
 		const print = (css, visitors, mode = "minify") => {
-			const result = new SourceProcessor()
+			const result = new SourceProcessor(cssLanguage)
 				.use(visitors)
 				.processSync(css, { mode });
 			return result && result.code;
@@ -611,7 +613,7 @@ describe("CssSyntax — SourceProcessor", () => {
 		});
 
 		it("composes a style attribute's declarations as they printed", () => {
-			const result = new SourceProcessor()
+			const result = new SourceProcessor(cssLanguage)
 				.use({
 					[NodeType.Declaration]: (path) => {
 						if (path.name() === "margin-top") path.replaceWith("padding:0");
@@ -727,7 +729,7 @@ describe("CssSyntax — SourceProcessor", () => {
 			let seen = 0;
 			/** @type {number[]} */
 			const types = [];
-			new SourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use({
 					[NodeType.Hash]: (path) => {
 						seen++;
@@ -753,7 +755,7 @@ describe("CssSyntax — SourceProcessor", () => {
 	it("exposes range / unescaped / type flags / setEnd / setBlockEnd on the path", () => {
 		/** @type {{ idFlag?: boolean, hashValue?: string | number, integerFlag?: boolean, unescaped?: string | number, range?: [number, number] }} */
 		const seen = {};
-		new SourceProcessor()
+		new SourceProcessor(cssLanguage)
 			.use(
 				/** @type {import("../../../lib/css/syntax-parser").VisitorMap} */ ({
 					[NodeType.Hash]: (
@@ -796,7 +798,7 @@ describe("CssSyntax — SourceProcessor", () => {
 	it("fires enter / exit visitors in source order", () => {
 		/** @type {string[]} */
 		const log = [];
-		new SourceProcessor()
+		new SourceProcessor(cssLanguage)
 			.use(
 				/** @type {import("../../../lib/css/syntax-parser").VisitorMap} */ ({
 					[NodeType.QualifiedRule]: {
@@ -820,7 +822,7 @@ describe("CssSyntax — SourceProcessor", () => {
 	it("path.skipChildren() stops descent into a node", () => {
 		/** @type {string[]} */
 		const log = [];
-		new SourceProcessor()
+		new SourceProcessor(cssLanguage)
 			.use({
 				[NodeType.QualifiedRule]: (
 					/** @type {import("../../../lib/css/syntax-parser").CssPath} */ path
@@ -842,7 +844,7 @@ describe("CssSyntax — SourceProcessor", () => {
 	it("recurseBlocks: false stops at top-level rules", () => {
 		const count = (/** @type {boolean} */ recurseBlocks) => {
 			let n = 0;
-			new SourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use({ [NodeType.QualifiedRule]: () => n++ })
 				.processSync(
 					fixture(
@@ -860,7 +862,7 @@ describe("CssSyntax — SourceProcessor", () => {
 	it("walks declarations inside at-rule blocks", () => {
 		/** @type {string[]} */
 		const names = [];
-		new SourceProcessor()
+		new SourceProcessor(cssLanguage)
 			.use(
 				/** @type {import("../../../lib/css/syntax-parser").VisitorMap} */ ({
 					[NodeType.Declaration]: (
@@ -880,7 +882,7 @@ describe("CssSyntax — SourceProcessor", () => {
 	it("use() chains and accumulates visitors per type", () => {
 		let a = 0;
 		let b = 0;
-		const sp = new SourceProcessor()
+		const sp = new SourceProcessor(cssLanguage)
 			.use({ [NodeType.Declaration]: () => a++ })
 			.use({ [NodeType.Declaration]: () => b++ });
 		expect(sp).toBeInstanceOf(SourceProcessor);
@@ -902,20 +904,20 @@ describe("CssSyntax — SourceProcessor", () => {
 			"css-syntax-source-processor-re-shrinks-the-so-a-buffers-after-a-pathologically-2"
 		);
 		let idents = 0;
-		new SourceProcessor()
+		new SourceProcessor(cssLanguage)
 			.use({ [NodeType.Ident]: () => idents++ })
 			.processSync(big);
 		// 70000 value idents + the selector ident
 		expect(idents).toBe(70001);
 		// again: the regrow-hint path must restore exactly enough capacity
 		idents = 0;
-		new SourceProcessor()
+		new SourceProcessor(cssLanguage)
 			.use({ [NodeType.Ident]: () => idents++ })
 			.processSync(big);
 		expect(idents).toBe(70001);
 		/** @type {string[]} */
 		const names = [];
-		new SourceProcessor()
+		new SourceProcessor(cssLanguage)
 			.use(
 				/** @type {import("../../../lib/css/syntax-parser").VisitorMap} */ ({
 					[NodeType.Declaration]: (
@@ -941,19 +943,14 @@ describe("CssSyntax — the facade", () => {
 		expect(typeof syntax.printer.printer).toBe("function");
 	});
 
-	it("publishes only the two halves, the processor and webpack's version", () => {
-		expect(Object.keys(syntax).sort()).toEqual([
-			"SourceProcessor",
-			"parser",
-			"printer",
-			"version"
-		]);
+	it("publishes only the two halves", () => {
+		expect(Object.keys(syntax).sort()).toEqual(["parser", "printer"]);
 		expect(syntax.parser).toBe(require("../../../lib/css/syntax-parser"));
 		expect(syntax.printer).toBe(require("../../../lib/css/syntax-printer"));
 	});
 
 	it("holds no printer until something prints", () => {
-		const processor = new SourceProcessor();
+		const processor = new SourceProcessor(cssLanguage);
 		processor.processSync(
 			fixture(
 				"css",
@@ -980,15 +977,15 @@ describe("CssSyntax — nesting and error recovery", () => {
 			"css",
 			"css-syntax-nesting-and-error-recovery-fails-on-a-nesting-deeper-than-the-stack-2"
 		);
-		expect(() => new SourceProcessor().processSync(deep)).toThrow(
+		expect(() => new SourceProcessor(cssLanguage).processSync(deep)).toThrow(
 			/^Not enough stack space to parse input \(1:\d+\)$/
 		);
 		expect(() =>
-			new SourceProcessor().processSync(deep, { mode: "minify" })
+			new SourceProcessor(cssLanguage).processSync(deep, { mode: "minify" })
 		).toThrow(SyntaxError);
 		// The parse after it starts clean.
 		expect(
-			new SourceProcessor().processSync(
+			new SourceProcessor(cssLanguage).processSync(
 				fixture(
 					"css",
 					"css-syntax-nesting-and-error-recovery-fails-on-a-nesting-deeper-than-the-stack"
@@ -1006,7 +1003,7 @@ describe("CssSyntax — nesting and error recovery", () => {
 	it("rethrows what else fails a parse as it is", () => {
 		const unreadable = 42;
 		expect(() =>
-			new SourceProcessor().processSync(
+			new SourceProcessor(cssLanguage).processSync(
 				fixture(
 					"css",
 					"css-syntax-nesting-and-error-recovery-rethrows-what-else-fails-a-parse-as-it-is"
@@ -1059,7 +1056,7 @@ describe("CssSyntax — skip set (CssProcessOptions.skip)", () => {
 				counts[path.type()] = (counts[path.type()] || 0) + 1;
 			};
 		}
-		new SourceProcessor().use(map).processSync(css, {
+		new SourceProcessor(cssLanguage).use(map).processSync(css, {
 			as: "block-contents",
 			skip: skipTypes ? { types: buildSkipSet(skipTypes) } : undefined
 		});
@@ -1103,7 +1100,7 @@ describe("CssSyntax — skip set (CssProcessOptions.skip)", () => {
 					/** @type {import("../../../lib/css/syntax-parser").CssPath} */ path
 				) => log.push(`url:${path.value()}`)
 			};
-			new SourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use(map)
 				.processSync(css, skip ? { skip: { selectorPrelude: true } } : {});
 			return log;
@@ -1277,7 +1274,7 @@ describe("CssSyntax — skip set (CssProcessOptions.skip)", () => {
 
 	it('maps an as: "block-contents" print to where the list starts', () => {
 		const { code, map } = /** @type {{ code: string, map: SourceMap }} */ (
-			new SourceProcessor().processSync(
+			new SourceProcessor(cssLanguage).processSync(
 				fixture(
 					"css",
 					"css-syntax-skip-set-css-process-options-skip-maps-an-as-block-contents-print-to"
@@ -1345,7 +1342,7 @@ describe("CssSyntax — SourceProcessor without visitors", () => {
 		// Zero registered buckets: the grammar consumes with `_recycleTopLevel`
 		// (no walk); nested rules exercise the per-top-level buffer recycling.
 		expect(() =>
-			new SourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use({})
 				.processSync(
 					fixture(
@@ -1378,7 +1375,7 @@ describe("CssSyntax — token value decoding", () => {
 				return original.call(this, index);
 			};
 			try {
-				new SourceProcessor().processSync(src);
+				new SourceProcessor(cssLanguage).processSync(src);
 			} finally {
 				// eslint-disable-next-line no-extend-native
 				String.prototype.charCodeAt = original;
@@ -1403,7 +1400,7 @@ describe("CssSyntax — a skip set keeps the tree a full parse builds", () => {
 	const shape = (css, skip, as) => {
 		/** @type {string[]} */
 		const log = [];
-		new SourceProcessor()
+		new SourceProcessor(cssLanguage)
 			.use(
 				/** @type {import("../../../lib/css/syntax-parser").VisitorMap} */ ({
 					[NodeType.AtRule]: (
@@ -1518,7 +1515,7 @@ describe("CssSyntax — block streaming reads the same tree", () => {
 	const walk = (css) => {
 		/** @type {string[]} */
 		const log = [];
-		new SourceProcessor()
+		new SourceProcessor(cssLanguage)
 			.use(
 				/** @type {import("../../../lib/css/syntax-parser").VisitorMap} */ ({
 					[NodeType.AtRule]: (
@@ -1581,7 +1578,10 @@ describe("CssSyntax — what a minifying print reads off the parse", () => {
 	 */
 	const minify = (css, options) =>
 		/** @type {{ code: string }} */ (
-			new SourceProcessor().processSync(css, { mode: "minify", ...options })
+			new SourceProcessor(cssLanguage).processSync(css, {
+				mode: "minify",
+				...options
+			})
 		).code;
 
 	it("collects a block of declarations alone for the longhand merge", () => {

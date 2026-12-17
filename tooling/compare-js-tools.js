@@ -283,22 +283,26 @@ const TOOLS = withPrintStages([
 		stage: "copy",
 		prepare: (source) => {
 			const CopyProcessor = require("../lib/util/SourceProcessor");
-			const {
-				SourceProcessor,
-				parser: { grammar, A }
-			} = require("../lib/javascript/syntax");
+			const javascriptLanguage = require("../lib/javascript/language");
 
 			const options = { sourceType: sourceType() };
-			const { tree } = new SourceProcessor().processSync(source, {
-				...options,
-				mode: "tree"
-			});
-			/** @type {import("../lib/javascript/JavascriptSourceProcessor")} */
-			const copier = new CopyProcessor({
+			const { tree } = new CopyProcessor(javascriptLanguage).processSync(
+				source,
+				{
+					...options,
+					mode: "tree"
+				}
+			);
+			// A language of its own, whose parser reads the kept tree for any source.
+			/** @type {typeof javascriptLanguage} */
+			const kept = {
+				name: javascriptLanguage.name,
+				NodeType: javascriptLanguage.NodeType,
 				parser: (_source, visitors, writer, options, path) =>
-					grammar(tree, visitors, writer, options, path),
-				path: A
-			});
+					javascriptLanguage.parser(tree, visitors, writer, options, path),
+				path: javascriptLanguage.path
+			};
+			const copier = new CopyProcessor(kept);
 			return {
 				run: () =>
 					copier.processSync(source, { ...options, mode: "copy" }).code,
@@ -306,9 +310,10 @@ const TOOLS = withPrintStages([
 			};
 		},
 		create: () => {
-			const { SourceProcessor } = require("../lib/javascript/syntax");
+			const SourceProcessor = require("../lib/util/SourceProcessor");
+			const javascriptLanguage = require("../lib/javascript/language");
 
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(javascriptLanguage);
 			return (source) =>
 				processor.processSync(source, {
 					sourceType: sourceType(),
@@ -320,9 +325,10 @@ const TOOLS = withPrintStages([
 		name: "webpack printer (format only)",
 		stage: "minify",
 		prepare: (source) => {
-			const { SourceProcessor } = require("../lib/javascript/syntax");
+			const SourceProcessor = require("../lib/util/SourceProcessor");
+			const javascriptLanguage = require("../lib/javascript/language");
 
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(javascriptLanguage);
 			const options = {
 				mode: /** @type {const} */ ("minify"),
 				sourceType: sourceType()
@@ -338,9 +344,10 @@ const TOOLS = withPrintStages([
 			};
 		},
 		create: () => {
-			const { SourceProcessor } = require("../lib/javascript/syntax");
+			const SourceProcessor = require("../lib/util/SourceProcessor");
+			const javascriptLanguage = require("../lib/javascript/language");
 
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(javascriptLanguage);
 			return (source) =>
 				processor.processSync(source, {
 					mode: /** @type {const} */ ("minify"),
@@ -352,9 +359,10 @@ const TOOLS = withPrintStages([
 		name: "webpack printer (format only)",
 		stage: "beautify",
 		prepare: (source) => {
-			const { SourceProcessor } = require("../lib/javascript/syntax");
+			const SourceProcessor = require("../lib/util/SourceProcessor");
+			const javascriptLanguage = require("../lib/javascript/language");
 
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(javascriptLanguage);
 			const options = {
 				mode: /** @type {const} */ ("beautify"),
 				sourceType: sourceType()
@@ -370,9 +378,10 @@ const TOOLS = withPrintStages([
 			};
 		},
 		create: () => {
-			const { SourceProcessor } = require("../lib/javascript/syntax");
+			const SourceProcessor = require("../lib/util/SourceProcessor");
+			const javascriptLanguage = require("../lib/javascript/language");
 
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(javascriptLanguage);
 			return (source) =>
 				processor.processSync(source, {
 					mode: /** @type {const} */ ("beautify"),

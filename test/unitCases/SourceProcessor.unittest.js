@@ -4,7 +4,8 @@
 
 const { fixture } = require("../helpers/fixture");
 
-const { SourceProcessor: CssSourceProcessor } = require("../../lib/css/syntax");
+const SourceProcessor = require("../../lib/util/SourceProcessor");
+const cssLanguage = require("../../lib/css/language");
 const {
 	Field: CssField,
 	Flag: CssFlag,
@@ -12,9 +13,7 @@ const {
 	Part: CssPart,
 	blockTokenOf
 } = require("../../lib/css/syntax-parser");
-const {
-	SourceProcessor: HtmlSourceProcessor
-} = require("../../lib/html/syntax");
+const htmlLanguage = require("../../lib/html/language");
 const {
 	Field: HtmlField,
 	Flag: HtmlFlag,
@@ -37,7 +36,8 @@ const HTML = fixture(
 /** @typedef {import("../../lib/util/SourceProcessor").SourceMap} SourceMap */
 /** @typedef {{ mode?: Mode, source?: string, content?: string }} PrintAsk */
 /** @typedef {import("../../lib/util/SourceProcessor").NodePath<number, string>} TestPath */
-/** @typedef {GenericSourceProcessor<TestPath, number, string, Record<never, never>>} TestProcessor */
+/** @typedef {import("../../lib/util/SourceProcessor").Language<TestPath, number, string, Record<never, never>>} TestLanguage */
+/** @typedef {GenericSourceProcessor<TestLanguage>} TestProcessor */
 /** @typedef {import("../../lib/util/SourceProcessor").PrintContext<TestPath, number>} TestWriter */
 /** @typedef {import("../../lib/util/SourceProcessor").PrintContext<null, number, PrintAsk>} NullPathContext */
 
@@ -52,11 +52,21 @@ const HTML = fixture(
  * }} LanguageProcessor
  */
 
-/** @type {[string, new () => LanguageProcessor, string][]} name, processor, source */
+/** @type {[string, () => LanguageProcessor, string][]} name, processor factory, source */
 const LANGUAGES = [
-	["css", CssSourceProcessor, CSS],
-	["html", HtmlSourceProcessor, HTML]
+	["css", () => new SourceProcessor(cssLanguage), CSS],
+	["html", () => new SourceProcessor(htmlLanguage), HTML]
 ];
+
+/**
+ * What a test language names besides its parser and printer.
+ * @type {Pick<TestLanguage, "name" | "NodeType" | "path">}
+ */
+const TEST_LANGUAGE = {
+	name: "test",
+	NodeType: {},
+	path: /** @type {TestPath} */ ({})
+};
 
 describe("SourceProcessor", () => {
 	it("reuses the caller's print options", () => {
@@ -65,17 +75,20 @@ describe("SourceProcessor", () => {
 		const options = { mode: /** @type {const} */ ("minify") };
 		let received;
 		/** @type {TestProcessor} */
-		const processor = new GenericSourceProcessor({
+		/** @type {TestLanguage} */
+		const language = {
+			...TEST_LANGUAGE,
 			parser: (input, visitors, writer) => {
 				/** @type {TestWriter} */ (writer).printPiece(
 					/** @type {TestPath} */ (NO_PATH)
 				);
 			},
-			printer: () => (path, writer) => {
+			printer: (path, writer) => {
 				received = writer.options;
 				return "";
 			}
-		});
+		};
+		const processor = new GenericSourceProcessor(language);
 
 		processor.processSync(
 			fixture("css", "source-processor-reuses-the-caller-s-print-options"),
@@ -109,8 +122,9 @@ describe("SourceProcessor", () => {
 			let loads = 0;
 			/** @type {TestProcessor} */
 			const processor = new GenericSourceProcessor({
+				...TEST_LANGUAGE,
 				parser: () => {},
-				printer: () => {
+				get printer() {
 					loads++;
 					return () => "";
 				}
@@ -123,11 +137,14 @@ describe("SourceProcessor", () => {
 			const NO_PATH = /** @type {TestPath | null} */ (null);
 			/** @type {TestProcessor} */
 			const processor = new GenericSourceProcessor({
+				...TEST_LANGUAGE,
 				parser: (input, visitors, writer) => {
 					const ctx = /** @type {TestWriter} */ (writer);
 					ctx.emitStreamed(ctx.printPiece(/** @type {TestPath} */ (NO_PATH)));
 				},
-				printer: () => Promise.resolve(() => "printed")
+				get printer() {
+					return Promise.resolve(() => "printed");
+				}
 			});
 			const source = fixture("css", "source-processor-plugins");
 			expect(() => processor.processSync(source, { mode: "minify" })).toThrow(
@@ -349,17 +366,17 @@ describe("SourceProcessor", () => {
 	// `mode` is the only thing that names the output, and it resolves in the
 	// shared processor — so both languages bound to it must agree.
 	describe("mode", () => {
-		for (const [language, Processor, source] of LANGUAGES) {
+		for (const [language, create, source] of LANGUAGES) {
 			describe(language, () => {
 				it("walks without printing when none is asked for", () => {
-					expect(new Processor().processSync(source)).toBeUndefined();
-					expect(new Processor().processSync(source, {})).toBeUndefined();
+					expect(create().processSync(source)).toBeUndefined();
+					expect(create().processSync(source, {})).toBeUndefined();
 					expect(
-						new Processor().processSync(source, { mode: "walk" })
+						create().processSync(source, { mode: "walk" })
 					).toBeUndefined();
 					// `minimize` used to be a second way to ask; `mode` is the only one.
 					expect(
-						new Processor().processSync(source, {
+						create().processSync(source, {
 							// @ts-expect-error `minimize` is no option any more, so the walk ignores it
 							minimize: true
 						})
@@ -371,24 +388,24 @@ describe("SourceProcessor", () => {
 					const mode = /** @type {"minify"} */ (
 						/** @type {string} */ ("pretty")
 					);
-					expect(() => new Processor().processSync(source, { mode })).toThrow(
+					expect(() => create().processSync(source, { mode })).toThrow(
 						/mode is "walk", "tree", "copy", "minify" or "beautify"/
 					);
 				});
 
 				it("prints for each mode it names", () => {
 					for (const mode of /** @type {Mode[]} */ (["minify", "beautify"])) {
-						expect(
-							typeof new Processor().processSync(source, { mode }).code
-						).toBe("string");
+						expect(typeof create().processSync(source, { mode }).code).toBe(
+							"string"
+						);
 					}
 				});
 
 				it("minifies to something shorter than it beautifies", () => {
-					const minified = new Processor().processSync(source, {
+					const minified = create().processSync(source, {
 						mode: "minify"
 					}).code;
-					const beautified = new Processor().processSync(source, {
+					const beautified = create().processSync(source, {
 						mode: "beautify"
 					}).code;
 					expect(minified).not.toBe(beautified);
@@ -397,14 +414,14 @@ describe("SourceProcessor", () => {
 
 				it("prints what it already printed unchanged, in either mode", () => {
 					for (const mode of /** @type {Mode[]} */ (["minify", "beautify"])) {
-						const once = new Processor().processSync(source, { mode }).code;
-						const twice = new Processor().processSync(once, { mode }).code;
+						const once = create().processSync(source, { mode }).code;
+						const twice = create().processSync(once, { mode }).code;
 						expect(twice).toBe(once);
 					}
 				});
 
 				it("carries no state between calls", () => {
-					const processor = new Processor();
+					const processor = create();
 					const first = processor.processSync(source, { mode: "minify" }).code;
 					processor.processSync(
 						fixture(
@@ -426,8 +443,8 @@ describe("SourceProcessor", () => {
 			const asks = [{}, { mode: "minify" }, { mode: "beautify" }];
 			for (const ask of asks) {
 				const printed = LANGUAGES.map(
-					([, Processor, source]) =>
-						new Processor().processSync(source, ask) !== undefined
+					([, create, source]) =>
+						create().processSync(source, ask) !== undefined
 				);
 				expect(printed[0]).toBe(printed[1]);
 			}
@@ -513,16 +530,16 @@ describe("SourceProcessor", () => {
 			expect(map.mappings).toBe("AAAAA,CAAC,CACDC,CAACD,CAAC,CAACC,CACH");
 		});
 
-		for (const [language, Processor, source] of LANGUAGES) {
+		for (const [language, create, source] of LANGUAGES) {
 			describe(language, () => {
 				it("is absent when the input is not named", () => {
 					expect(
-						new Processor().processSync(source, { mode: "minify" }).map
+						create().processSync(source, { mode: "minify" }).map
 					).toBeUndefined();
 				});
 
 				it("is a version 3 map naming the input when it is", () => {
-					const { map } = new Processor().processSync(source, {
+					const { map } = create().processSync(source, {
 						mode: "minify",
 						source: "in.txt"
 					});
@@ -534,7 +551,7 @@ describe("SourceProcessor", () => {
 				});
 
 				it("carries the input's text only when it is given", () => {
-					const { map } = new Processor().processSync(source, {
+					const { map } = create().processSync(source, {
 						mode: "minify",
 						source: "in.txt",
 						content: source
@@ -561,11 +578,14 @@ describe("SourceProcessor", () => {
 			 * @returns {{ code: string, mappings: string }} output and its mappings
 			 */
 			const printed = (mode) => {
-				const { code, map } = new CssSourceProcessor().processSync(SOURCE, {
-					mode,
-					source: "in.css",
-					content: SOURCE
-				});
+				const { code, map } = new SourceProcessor(cssLanguage).processSync(
+					SOURCE,
+					{
+						mode,
+						source: "in.css",
+						content: SOURCE
+					}
+				);
 				return { code, mappings: map.mappings };
 			};
 
@@ -596,7 +616,7 @@ describe("SourceProcessor", () => {
 				source: "in.css",
 				environment: { browsers: ["chrome 120"] }
 			};
-			const dropped = new CssSourceProcessor().processSync(
+			const dropped = new SourceProcessor(cssLanguage).processSync(
 				fixture(
 					"css",
 					"source-processor-source-map-css-anchors-nothing-at-a-rule-the-prefix-pass-took"
@@ -605,7 +625,7 @@ describe("SourceProcessor", () => {
 			);
 			// The same stylesheet with the twin never written, so the surviving rule
 			// stands on the same source line: both must map alike.
-			const alone = new CssSourceProcessor().processSync(
+			const alone = new SourceProcessor(cssLanguage).processSync(
 				fixture(
 					"css",
 					"source-processor-source-map-css-anchors-nothing-at-a-rule-the-prefix-pass-took-2"
@@ -678,7 +698,7 @@ describe("SourceProcessor", () => {
 			const cssLines = (source) => {
 				/** @type {number[]} */
 				const lines = [];
-				new CssSourceProcessor()
+				new SourceProcessor(cssLanguage)
 					.use([CssNodeType.Ident], (path) => {
 						lines.push(path.loc()[0]);
 					})
@@ -716,7 +736,7 @@ describe("SourceProcessor", () => {
 			const htmlLines = (source) => {
 				/** @type {number[]} */
 				const lines = [];
-				new HtmlSourceProcessor()
+				new SourceProcessor(htmlLanguage)
 					.use([HtmlNodeType.Element], (path) => {
 						if (path.name() === "i") lines.push(path.loc()[0]);
 					})
@@ -753,7 +773,7 @@ describe("SourceProcessor", () => {
 			const listChildren = [];
 			/** @type {[string, string | null, number | null][]} name, its source, content offset */
 			const implied = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use({
 					[HtmlNodeType.Element]: (path) => {
 						if (path.name() === "ul") {
@@ -815,7 +835,7 @@ describe("SourceProcessor", () => {
 		it("reads names and values decoded, and as written through source", () => {
 			/** @type {string[]} */
 			const css = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use(
 					[CssNodeType.AtRule, CssNodeType.Declaration, CssNodeType.String],
 					(path) => {
@@ -844,7 +864,7 @@ describe("SourceProcessor", () => {
 			]);
 			/** @type {string[]} */
 			const html = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use(
 					[
 						HtmlNodeType.Doctype,
@@ -875,7 +895,7 @@ describe("SourceProcessor", () => {
 				"css",
 				"source-processor-node-path-reads-css-numbers-as-numbers-and-leaves-source"
 			);
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use(
 					[
 						CssNodeType.Dimension,
@@ -913,7 +933,7 @@ describe("SourceProcessor", () => {
 			);
 			/** @type {{ source: string, name: string | null, value: string | null, block: string | null, rules: number }[]} */
 			const cssSeen = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use([CssNodeType.AtRule, CssNodeType.Url], (path) => {
 					/**
 					 * @param {[number, number] | null} range range
@@ -953,7 +973,7 @@ describe("SourceProcessor", () => {
 			);
 			/** @type {{ source: string, name: string, content: string }[]} */
 			const htmlSeen = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Element], (path) => {
 					const content = path.rangeOf(HtmlPart.content);
 					if (content === null) return;
@@ -1007,7 +1027,7 @@ describe("SourceProcessor", () => {
 					}
 				};
 			}
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use(css)
 				.processSync(
 					fixture(
@@ -1052,7 +1072,7 @@ describe("SourceProcessor", () => {
 					expect(path.children(-1)).toEqual([]);
 				};
 			}
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use(html)
 				.processSync(
 					fixture(
@@ -1070,7 +1090,7 @@ describe("SourceProcessor", () => {
 			);
 			/** @type {number[]} */
 			const starts = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use([CssNodeType.AtRule], (path) => {
 					starts.push(path.startOf(CssPart.block));
 				})
@@ -1081,7 +1101,7 @@ describe("SourceProcessor", () => {
 		it("ends a raw-text body at its end tag, attributes and all, when text is skipped", () => {
 			/** @type {(string | null)[]} */
 			const bodies = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Element], (path) => {
 					if (path.name() !== "style") return;
 					bodies.push(
@@ -1111,7 +1131,7 @@ describe("SourceProcessor", () => {
 			);
 			/** @type {string[]} */
 			const seen = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Element], (path) => {
 					if (path.parent !== null && path.name(path.parent) === "body") return;
 					if (
@@ -1141,7 +1161,7 @@ describe("SourceProcessor", () => {
 			);
 			/** @type {string[]} */
 			const seen = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Element], (path) => {
 					if (path.flag(HtmlFlag.svg) || path.flag(HtmlFlag.mathml))
 						seen.push(path.source());
@@ -1159,7 +1179,7 @@ describe("SourceProcessor", () => {
 		it("answers empty for a css node without a name or value", () => {
 			/** @type {[number, string, [number, number] | null, string | number][]} */
 			const seen = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use(
 					[
 						CssNodeType.QualifiedRule,
@@ -1198,7 +1218,7 @@ describe("SourceProcessor", () => {
 			);
 			/** @type {[number, string, string, string, string[], number, string | null, number, boolean][]} */
 			const seen = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use(
 					[
 						CssNodeType.AtRule,
@@ -1273,7 +1293,7 @@ describe("SourceProcessor", () => {
 			);
 			/** @type {[string, number, string, number, string | null, number, boolean, number, number][]} */
 			const seen = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Element], (path) => {
 					const name = path.name();
 					if (name !== "p" && name !== "br" && name !== "template") return;
@@ -1329,7 +1349,7 @@ describe("SourceProcessor", () => {
 				};
 			}
 			// The second rule's nodes reuse the first rule's ids.
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use(visitors)
 				.processSync(
 					fixture(
@@ -1340,7 +1360,7 @@ describe("SourceProcessor", () => {
 			expect(flagged).toEqual([]);
 			/** @type {number[]} */
 			const css = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use([CssNodeType.QualifiedRule], (path) => {
 					css.push(
 						path.field(-1, CssField.declarations),
@@ -1355,7 +1375,7 @@ describe("SourceProcessor", () => {
 				);
 			expect(css).toEqual([0, 0]);
 
-			new HtmlSourceProcessor().processSync(
+			new SourceProcessor(htmlLanguage).processSync(
 				fixture(
 					"html",
 					"source-processor-node-path-answers-fields-and-flags-only-for-the-node-that-owns"
@@ -1363,7 +1383,7 @@ describe("SourceProcessor", () => {
 			);
 			/** @type {number[]} */
 			const html = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Text], (path) => {
 					html.push(
 						// @ts-expect-error a text node has no attributes
@@ -1390,7 +1410,7 @@ describe("SourceProcessor", () => {
 		it("types each visitor's path by the node types it visits", () => {
 			/** @type {(boolean | number | [number, number] | null)[]} */
 			const css = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use([CssNodeType.QualifiedRule], (path) => {
 					const declaration = path.field(0, CssField.declarations);
 					css.push(
@@ -1421,7 +1441,7 @@ describe("SourceProcessor", () => {
 
 			/** @type {(string | number | boolean | [number, number] | null)[]} */
 			const html = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Element], (path) => {
 					const attribute = path.field(0, HtmlField.attributes);
 					if (attribute === 0) return;
@@ -1457,7 +1477,7 @@ describe("SourceProcessor", () => {
 		it("reads what one grammar has through the generic members", () => {
 			/** @type {(string | null | (string | number | boolean | null)[])[]} */
 			const css = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use([CssNodeType.Dimension, CssNodeType.Number], (path) => {
 					css.push([
 						path.source(),
@@ -1510,7 +1530,7 @@ describe("SourceProcessor", () => {
 				"html",
 				"source-processor-node-path-reads-what-one-grammar-has-through-the-generic"
 			);
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Doctype], (path) => {
 					html.push(
 						path.textOf(HtmlPart.publicId),
@@ -1561,7 +1581,7 @@ describe("SourceProcessor", () => {
 		it("answers null for a part a node does not have", () => {
 			/** @type {(string | number | [number, number] | null)[]} */
 			const html = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Doctype], (path) => {
 					const id = path.rangeOf(HtmlPart.publicId);
 					html.push(
@@ -1590,7 +1610,7 @@ describe("SourceProcessor", () => {
 
 			/** @type {string[]} */
 			const css = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use([CssNodeType.Dimension], (path) => {
 					css.push(path.name(), blockTokenOf(path.node));
 				})
@@ -1605,8 +1625,8 @@ describe("SourceProcessor", () => {
 		});
 
 		it("hands every visitor the run's state, typed by the processor", () => {
-			/** @type {import("../../lib/css/syntax").SourceProcessor<{ values: string[] }>} */
-			const css = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), { values: string[] }>} */
+			const css = new SourceProcessor(cssLanguage);
 			css
 				.use([CssNodeType.Ident], (path) => {
 					path.state.values.push(String(path.value()));
@@ -1642,8 +1662,8 @@ describe("SourceProcessor", () => {
 				);
 			expect(typeof wrongState).toBe("function");
 
-			/** @type {import("../../lib/html/syntax").SourceProcessor<{ paragraphs: number }>} */
-			const html = new HtmlSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/html/language"), { paragraphs: number }>} */
+			const html = new SourceProcessor(htmlLanguage);
 			/** @type {(boolean | number)[]} */
 			const seen = [];
 			html.use([HtmlNodeType.Element], (path) => {
@@ -1675,8 +1695,8 @@ describe("SourceProcessor", () => {
 			// The run's state lives on the processor's own path; the language's
 			// path, which every processor reads through, never holds one.
 			expect(Object.prototype.hasOwnProperty.call(A, "state")).toBe(false);
-			/** @type {import("../../lib/html/syntax").SourceProcessor<{ paragraphs: number }>} */
-			const throwing = new HtmlSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/html/language"), { paragraphs: number }>} */
+			const throwing = new SourceProcessor(htmlLanguage);
 			throwing.use([HtmlNodeType.Element], () => {
 				throw new Error("visitor");
 			});
@@ -1693,7 +1713,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("hands every printer the path its visitors get, state and all", () => {
-			const JavascriptSourceProcessor = require("../../lib/javascript/JavascriptSourceProcessor");
+			const javascriptLanguage = require("../../lib/javascript/language");
 			const {
 				NodeType: JavascriptNodeType
 			} = require("../../lib/javascript/syntax-parser");
@@ -1708,7 +1728,6 @@ describe("SourceProcessor", () => {
 			/**
 			 * @typedef {object} StatefulProcessor the members this test reads and swaps on each language's processor
 			 * @property {StatePrinter | undefined} _printer the printer, once it has one
-			 * @property {(() => StatePrinter | Promise<StatePrinter>) | undefined} _loadPrinter asked for the printer
 			 * @property {(types: number[], visitor: (path: StatePath) => void) => StatefulProcessor} use registers a visitor
 			 * @property {(input: string, options: { mode: Mode, state: RunState }) => { code: string }} processSync prints the input
 			 */
@@ -1716,23 +1735,27 @@ describe("SourceProcessor", () => {
 			/** @type {[StatefulProcessor, string, number | undefined][]} processor, source, visited node type */
 			const runs = [
 				[
-					/** @type {StatefulProcessor} */ (new CssSourceProcessor()),
+					/** @type {StatefulProcessor} */ (new SourceProcessor(cssLanguage)),
 					CSS,
 					CssNodeType.Ident
 				],
 				[
-					/** @type {StatefulProcessor} */ (new HtmlSourceProcessor()),
+					/** @type {StatefulProcessor} */ (new SourceProcessor(htmlLanguage)),
 					HTML,
 					HtmlNodeType.Element
 				],
 				[
-					/** @type {StatefulProcessor} */ (new JavascriptSourceProcessor()),
+					/** @type {StatefulProcessor} */ (
+						new SourceProcessor(javascriptLanguage)
+					),
 					JS,
 					JavascriptNodeType.Identifier
 				],
 				// No visitors: the JavaScript walk takes its print-only branch.
 				[
-					/** @type {StatefulProcessor} */ (new JavascriptSourceProcessor()),
+					/** @type {StatefulProcessor} */ (
+						new SourceProcessor(javascriptLanguage)
+					),
 					JS,
 					undefined
 				]
@@ -1744,9 +1767,9 @@ describe("SourceProcessor", () => {
 				const printerPaths = new Set();
 				/** @type {RunState[]} */
 				const printerStates = [];
-				const printer =
-					processor._printer ||
-					/** @type {() => StatePrinter} */ (processor._loadPrinter)();
+				// A first print loads the printer this one wraps.
+				processor.processSync(source, { mode: "minify", state: { run: 0 } });
+				const printer = /** @type {StatePrinter} */ (processor._printer);
 				processor._printer = (path, writer) => {
 					printerPaths.add(path);
 					printerStates.push(path.state);
@@ -1773,7 +1796,7 @@ describe("SourceProcessor", () => {
 			let inside = 0;
 			/** @type {boolean[]} */
 			const after = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use([CssNodeType.Dimension], (path) => {
 					if (path.source() === "0px") {
 						after.push(path.within(CssNodeType.AtRule));
@@ -1798,7 +1821,7 @@ describe("SourceProcessor", () => {
 		it("reads a css part's source text, escapes as written", () => {
 			/** @type {(string | null)[]} */
 			const seen = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use([CssNodeType.Declaration, CssNodeType.QualifiedRule], (path) => {
 					seen.push(
 						path.textOf(CssPart.name),
@@ -1822,7 +1845,7 @@ describe("SourceProcessor", () => {
 			]);
 			/** @type {(string | null)[]} */
 			const names = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use([CssNodeType.Declaration], (path) => {
 					names.push(path.textOf(CssPart.name));
 				})
@@ -1857,7 +1880,7 @@ describe("SourceProcessor", () => {
 		it("reads an html node's ancestors along its parent links", () => {
 			/** @type {string[][]} */
 			const chains = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Element], (path) => {
 					if (path.name() !== "b") return;
 					/** @type {string[]} */
@@ -1886,7 +1909,7 @@ describe("SourceProcessor", () => {
 			 */
 			const print = (html, event, visit) =>
 				/** @type {{ code: string }} */ (
-					new HtmlSourceProcessor()
+					new SourceProcessor(htmlLanguage)
 						.use({
 							[HtmlNodeType.Element]: { [event]: visit },
 							[HtmlNodeType.Text]: { [event]: visit }
@@ -1943,7 +1966,7 @@ describe("SourceProcessor", () => {
 			).toBe("x<table></table><span>b</span>");
 			expect(
 				/** @type {{ code: string }} */ (
-					new HtmlSourceProcessor()
+					new SourceProcessor(htmlLanguage)
 						.use([HtmlNodeType.Text], (path) => {
 							if (path.value() !== "b") path.replaceWith("b");
 						})
@@ -1958,7 +1981,7 @@ describe("SourceProcessor", () => {
 			).toBe("<option>b");
 			// A walk that prints nothing has nothing to replace.
 			expect(
-				new HtmlSourceProcessor()
+				new SourceProcessor(htmlLanguage)
 					.use([HtmlNodeType.Element], (path) => path.remove())
 					.processSync(
 						fixture(
@@ -1976,7 +1999,7 @@ describe("SourceProcessor", () => {
 			);
 			/** @type {{ type: number, name: string, value: string, source: string, written: string | null, nameSource: string, loc: number[] }[]} */
 			const seen = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Element], (path) => {
 					if (path.name() !== "a") return;
 					for (
@@ -2045,7 +2068,7 @@ describe("SourceProcessor", () => {
 		it("reads the html root and a template's content at index 0", () => {
 			/** @type {[number, number | null, number][]} */
 			const seen = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Document, HtmlNodeType.DocumentFragment], (path) => {
 					seen.push([path.type(), path.parent, path.index]);
 				})
@@ -2069,7 +2092,7 @@ describe("SourceProcessor", () => {
 			);
 			// Leaves reuse ids that held lists in this parse, so a leaf reading
 			// its id's leftover list slots would report children.
-			new CssSourceProcessor().processSync(
+			new SourceProcessor(cssLanguage).processSync(
 				fixture(
 					"css",
 					"source-processor-node-path-reads-css-nodes-through-the-shared-members"
@@ -2079,7 +2102,7 @@ describe("SourceProcessor", () => {
 			const seen = [];
 			/** @type {string[]} */
 			const args = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use({
 					[CssNodeType.Function]: (path) => {
 						for (let i = 0; i < path.childCount(); i++) {
@@ -2110,7 +2133,7 @@ describe("SourceProcessor", () => {
 		it("ends a css walk: no later visitor, exit or comment fires", () => {
 			/** @type {string[]} */
 			const log = [];
-			const processor = new CssSourceProcessor()
+			const processor = new SourceProcessor(cssLanguage)
 				.use({
 					[CssNodeType.QualifiedRule]: {
 						enter: () => log.push("rule"),
@@ -2148,7 +2171,7 @@ describe("SourceProcessor", () => {
 				"source-processor-stop-stops-css-visitors-but-still-prints-the-whole-output"
 			);
 			let fired = 0;
-			const { code } = new CssSourceProcessor()
+			const { code } = new SourceProcessor(cssLanguage)
 				.use({
 					[CssNodeType.Declaration]: (path) => {
 						fired++;
@@ -2158,20 +2181,24 @@ describe("SourceProcessor", () => {
 				.processSync(css, { mode: "minify" });
 			expect(fired).toBe(1);
 			expect(code).toBe(
-				new CssSourceProcessor().processSync(css, { mode: "minify" }).code
+				new SourceProcessor(cssLanguage).processSync(css, { mode: "minify" })
+					.code
 			);
 		});
 
 		it("ends an html walk, and the next parse starts afresh", () => {
 			/** @type {string[]} */
 			const log = [];
-			const processor = new HtmlSourceProcessor().use([HtmlNodeType.Element], {
-				enter: (path) => {
-					log.push(path.name());
-					if (path.name() === "base") path.stop();
-				},
-				exit: (path) => log.push(`/${path.name()}`)
-			});
+			const processor = new SourceProcessor(htmlLanguage).use(
+				[HtmlNodeType.Element],
+				{
+					enter: (path) => {
+						log.push(path.name());
+						if (path.name() === "base") path.stop();
+					},
+					exit: (path) => log.push(`/${path.name()}`)
+				}
+			);
 			processor.processSync(
 				fixture(
 					"html",
@@ -2205,14 +2232,14 @@ describe("SourceProcessor", () => {
 				"source-processor-stop-ends-a-streamed-html-walk-mid-parse"
 			);
 			let seen = 0;
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Element], (path) => {
 					if (path.name() === "li" && ++seen === 10) path.stop();
 				})
 				.processSync(html);
 			expect(seen).toBe(10);
 			let total = 0;
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Element], (path) => {
 					if (path.name() === "li") total++;
 				})
@@ -2227,7 +2254,7 @@ describe("SourceProcessor", () => {
 			);
 			/** @type {string[]} */
 			const log = [];
-			const { code } = new HtmlSourceProcessor()
+			const { code } = new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Element], {
 					enter: (path) => {
 						log.push(path.name());
@@ -2238,7 +2265,8 @@ describe("SourceProcessor", () => {
 				.processSync(html, { mode: "minify" });
 			expect(log).toEqual(["html", "head", "/head", "body", "div"]);
 			expect(code).toBe(
-				new HtmlSourceProcessor().processSync(html, { mode: "minify" }).code
+				new SourceProcessor(htmlLanguage).processSync(html, { mode: "minify" })
+					.code
 			);
 		});
 	});
@@ -2247,7 +2275,7 @@ describe("SourceProcessor", () => {
 		const source = fixture("css", "source-processor-plugins");
 
 		/**
-		 * @param {import("../../lib/css/syntax").SourceProcessor<string[]>} processor the processor to run
+		 * @param {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} processor the processor to run
 		 * @returns {string[]} what each visit of a rule recorded, in order
 		 */
 		const run = (processor) => {
@@ -2274,8 +2302,8 @@ describe("SourceProcessor", () => {
 		});
 
 		it("runs plugins by stage, ties in registration order", () => {
-			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
-			const processor = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} */
+			const processor = new SourceProcessor(cssLanguage);
 			processor
 				.use(recorder("test/late", "late", 10))
 				.use(recorder("test/first-default", "default-1"))
@@ -2294,8 +2322,8 @@ describe("SourceProcessor", () => {
 		});
 
 		it("replaces a plugin registered under the same name, stage included", () => {
-			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
-			const processor = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} */
+			const processor = new SourceProcessor(cssLanguage);
 			processor.use(recorder("test/a", "a")).use(recorder("test/b", "b"));
 			expect(run(processor)).toEqual(["a", "b", "a", "b"]);
 			processor.use(recorder("test/b", "b2", -1));
@@ -2303,8 +2331,8 @@ describe("SourceProcessor", () => {
 		});
 
 		it("removes a plugin by name", () => {
-			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
-			const processor = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} */
+			const processor = new SourceProcessor(cssLanguage);
 			processor
 				.use(recorder("test/a", "a"))
 				.use(recorder("test/b", "b"))
@@ -2314,8 +2342,8 @@ describe("SourceProcessor", () => {
 		});
 
 		it("runs a plain visitor map as an anonymous plugin at stage 0", () => {
-			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
-			const processor = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} */
+			const processor = new SourceProcessor(cssLanguage);
 			processor.use(recorder("test/late", "late", 1)).use({
 				[CssNodeType.QualifiedRule]: (path) => {
 					path.state.push("map");
@@ -2327,15 +2355,15 @@ describe("SourceProcessor", () => {
 		it("calls a plugin function once, with the syntax API and its options", () => {
 			/** @type {boolean[]} */
 			const calls = [];
-			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
-			const processor = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} */
+			const processor = new SourceProcessor(cssLanguage);
 			processor.use(
 				(api, /** @type {{ label: string }} */ options) => {
-					calls.push(api.parser.NodeType === CssNodeType);
+					calls.push(api.language.NodeType === CssNodeType);
 					return {
 						name: "test/function",
 						visitor: {
-							[api.parser.NodeType.QualifiedRule]: (path) => {
+							[api.language.NodeType.QualifiedRule]: (path) => {
 								path.state.push(options.label);
 							}
 						}
@@ -2351,8 +2379,8 @@ describe("SourceProcessor", () => {
 		it("runs pre and post around each walk, in stage order, with the run's mode, options and state", () => {
 			/** @type {string[]} */
 			const log = [];
-			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
-			const processor = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} */
+			const processor = new SourceProcessor(cssLanguage);
 			processor
 				.use({
 					name: "test/late",
@@ -2408,8 +2436,8 @@ describe("SourceProcessor", () => {
 		it("skips post when a visitor throws", () => {
 			/** @type {string[]} */
 			const log = [];
-			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
-			const processor = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} */
+			const processor = new SourceProcessor(cssLanguage);
 			processor.use({
 				name: "test/throws",
 				pre: () => {
@@ -2429,8 +2457,8 @@ describe("SourceProcessor", () => {
 		});
 
 		it("compiles again once a plugin is added after a run", () => {
-			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
-			const processor = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} */
+			const processor = new SourceProcessor(cssLanguage);
 			processor.use(recorder("test/a", "a"));
 			expect(run(processor)).toEqual(["a", "a"]);
 			expect(run(processor)).toEqual(["a", "a"]);
@@ -2454,8 +2482,8 @@ describe("SourceProcessor", () => {
 					log.push(`${name}:${this.runs}`);
 				}
 			});
-			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
-			const processor = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} */
+			const processor = new SourceProcessor(cssLanguage);
 			processor.use(counter("test/a")).use(counter("test/b"));
 			run(processor);
 			run(processor);
@@ -2465,8 +2493,8 @@ describe("SourceProcessor", () => {
 		it("runs what a plugin inherits first, with the same `this` and options", () => {
 			/** @type {string[]} */
 			const log = [];
-			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
-			const processor = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} */
+			const processor = new SourceProcessor(cssLanguage);
 			processor.use(
 				(api, /** @type {{ label: string }} */ options) => ({
 					name: "test/child",
@@ -2486,7 +2514,7 @@ describe("SourceProcessor", () => {
 						}
 					},
 					visitor: {
-						[api.parser.NodeType.QualifiedRule]: (path) => {
+						[api.language.NodeType.QualifiedRule]: (path) => {
 							path.state.push(options.label);
 						}
 					},
@@ -2501,8 +2529,8 @@ describe("SourceProcessor", () => {
 		});
 
 		it("adds a run's own plugins for that run alone, replacing by name", () => {
-			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
-			const processor = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} */
+			const processor = new SourceProcessor(cssLanguage);
 			processor.use(recorder("test/a", "a")).use(recorder("test/b", "b"));
 			/** @type {string[]} */
 			const seen = [];
@@ -2514,7 +2542,7 @@ describe("SourceProcessor", () => {
 						(api, options) => ({
 							name: "test/c",
 							visitor: {
-								[api.parser.NodeType.QualifiedRule]: (path) => {
+								[api.language.NodeType.QualifiedRule]: (path) => {
 									path.state.push(/** @type {string} */ (options));
 								}
 							}
@@ -2537,8 +2565,8 @@ describe("SourceProcessor", () => {
 		it("waits for asynchronous plugin functions and hooks, which processSync refuses", async () => {
 			/** @type {string[]} */
 			const log = [];
-			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
-			const processor = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} */
+			const processor = new SourceProcessor(cssLanguage);
 			processor.use(async (api) => ({
 				name: "test/async",
 				async pre() {
@@ -2546,7 +2574,7 @@ describe("SourceProcessor", () => {
 					log.push("pre");
 				},
 				visitor: {
-					[api.parser.NodeType.QualifiedRule]: () => {
+					[api.language.NodeType.QualifiedRule]: () => {
 						log.push("rule");
 					}
 				},
@@ -2576,7 +2604,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("refuses a run's asynchronous plugin function in processSync", () => {
-			const processor = new CssSourceProcessor();
+			const processor = new SourceProcessor(cssLanguage);
 			expect(() =>
 				processor.processSync(source, {
 					plugins: [async () => ({ name: "test/async" })]
@@ -2585,8 +2613,8 @@ describe("SourceProcessor", () => {
 		});
 
 		it("keeps a later registration over an asynchronous plugin of the same name", async () => {
-			/** @type {import("../../lib/css/syntax").SourceProcessor<string[]>} */
-			const processor = new CssSourceProcessor();
+			/** @type {import("../../lib/util/SourceProcessor")<typeof import("../../lib/css/language"), string[]>} */
+			const processor = new SourceProcessor(cssLanguage);
 			processor
 				.use(async () => recorder("test/a", "async"))
 				.use(recorder("test/a", "sync"));
@@ -2597,7 +2625,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("fails every later processAsync while a plugin function's promise is rejected", async () => {
-			const processor = new CssSourceProcessor();
+			const processor = new SourceProcessor(cssLanguage);
 			processor.use(() => Promise.reject(new Error("load failed")));
 			await expect(processor.processAsync(source)).rejects.toThrow(
 				"load failed"
@@ -2608,14 +2636,14 @@ describe("SourceProcessor", () => {
 		});
 
 		it("keeps process as the former name of processSync", () => {
-			const processor = new CssSourceProcessor();
+			const processor = new SourceProcessor(cssLanguage);
 			expect(processor.process(source, { mode: "minify" })).toEqual(
 				processor.processSync(source, { mode: "minify" })
 			);
 		});
 
 		it("refuses an asynchronous renderer for a kept tree", async () => {
-			const processor = new CssSourceProcessor();
+			const processor = new SourceProcessor(cssLanguage);
 			const { tree } = processor.processSync(source, {
 				mode: "tree",
 				print: "minify"
@@ -2632,7 +2660,7 @@ describe("SourceProcessor", () => {
 		it("hands plugin functions webpack's version", () => {
 			/** @type {string[]} */
 			const versions = [];
-			new CssSourceProcessor().use((api) => {
+			new SourceProcessor(cssLanguage).use((api) => {
 				versions.push(api.version);
 				return { name: "test/version" };
 			});
@@ -2640,7 +2668,7 @@ describe("SourceProcessor", () => {
 		});
 
 		it("refuses a plugin name without an owner, and a stage that is no number", () => {
-			const processor = new CssSourceProcessor();
+			const processor = new SourceProcessor(cssLanguage);
 			for (const name of ["inline-images", "/inline-images", "owner/", ""]) {
 				expect(() => processor.use({ name, visitor: {} })).toThrow(
 					/<owner>\/<plugin>/
@@ -2667,7 +2695,7 @@ describe("SourceProcessor", () => {
 		it("registers one visitor for every listed type, in each language", () => {
 			/** @type {string[]} */
 			const css = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use([CssNodeType.Number, CssNodeType.Dimension], (path) =>
 					css.push(path.source())
 				)
@@ -2680,7 +2708,7 @@ describe("SourceProcessor", () => {
 			expect(css).toEqual(["1px", "2", "3em"]);
 			/** @type {string[]} */
 			const html = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use([HtmlNodeType.Text, HtmlNodeType.Comment], {
 					exit: (path) => html.push(path.source())
 				})
@@ -2696,7 +2724,7 @@ describe("SourceProcessor", () => {
 		it("requires a visitor", () => {
 			expect(() =>
 				// @ts-expect-error no visitor, which `use` rejects
-				new CssSourceProcessor().use([CssNodeType.Number], undefined)
+				new SourceProcessor(cssLanguage).use([CssNodeType.Number], undefined)
 			).toThrow(TypeError);
 		});
 	});
@@ -2705,7 +2733,7 @@ describe("SourceProcessor", () => {
 		it("fires a css visitor for each node of that type, and still prints", () => {
 			/** @type {string[]} */
 			const seen = [];
-			const result = new CssSourceProcessor()
+			const result = new SourceProcessor(cssLanguage)
 				.use({
 					[CssNodeType.Declaration]: (path) => {
 						seen.push(path.name());
@@ -2725,7 +2753,7 @@ describe("SourceProcessor", () => {
 		it("fires an html visitor for each element", () => {
 			/** @type {string[]} */
 			const seen = [];
-			new HtmlSourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use({
 					[HtmlNodeType.Element]: (path) => {
 						seen.push(path.name());
@@ -2743,7 +2771,7 @@ describe("SourceProcessor", () => {
 		it("runs enter before exit", () => {
 			/** @type {string[]} */
 			const order = [];
-			new CssSourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use({
 					[CssNodeType.QualifiedRule]: {
 						enter: () => order.push("enter"),
@@ -2760,15 +2788,15 @@ describe("SourceProcessor", () => {
 		});
 
 		it("returns the processor so `use` chains", () => {
-			const processor = new CssSourceProcessor();
+			const processor = new SourceProcessor(cssLanguage);
 			expect(processor.use({})).toBe(processor);
 		});
 	});
 
 	describe("empty and degenerate input", () => {
-		for (const [language, Processor] of LANGUAGES) {
+		for (const [language, create] of LANGUAGES) {
 			it(`${language} prints empty input without failing`, () => {
-				const { code } = new Processor().processSync(
+				const { code } = create().processSync(
 					fixture(
 						"css",
 						"source-processor-empty-and-degenerate-input-prints-empty-input-without-failing"
@@ -2781,7 +2809,7 @@ describe("SourceProcessor", () => {
 
 		it("css keeps a license comment", () => {
 			expect(
-				new CssSourceProcessor().processSync(
+				new SourceProcessor(cssLanguage).processSync(
 					fixture(
 						"css",
 						"source-processor-empty-and-degenerate-input-css-keeps-a-license-comment"

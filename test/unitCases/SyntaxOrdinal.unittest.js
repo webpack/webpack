@@ -45,8 +45,10 @@ const commentTypesOf = (parser) => {
 /** @type {Record<"css" | "html" | "javascript" | "markdown", Run>} */
 const RUNS = {
 	css: (input, { mode, skip, types }, visit) => {
-		const { SourceProcessor, parser } = webpack.css.syntax;
-		const processor = new SourceProcessor().use(
+		const { SourceProcessor } = webpack;
+		const cssLanguage = webpack.css.language;
+		const { parser } = webpack.css.syntax;
+		const processor = new SourceProcessor(cssLanguage).use(
 			types || typesOf(parser),
 			(path) => {
 				visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
@@ -56,8 +58,10 @@ const RUNS = {
 		else processor.processSync(input, { mode, skip });
 	},
 	html: (input, { mode, types }, visit) => {
-		const { SourceProcessor, parser } = webpack.html.syntax;
-		const processor = new SourceProcessor().use(
+		const { SourceProcessor } = webpack;
+		const htmlLanguage = webpack.html.language;
+		const { parser } = webpack.html.syntax;
+		const processor = new SourceProcessor(htmlLanguage).use(
 			types || typesOf(parser),
 			(path) => {
 				visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
@@ -67,8 +71,10 @@ const RUNS = {
 		else processor.processSync(input, { mode });
 	},
 	javascript: (input, { mode, types }, visit) => {
-		const { SourceProcessor, parser } = webpack.javascript.syntax;
-		const processor = new SourceProcessor().use(
+		const { SourceProcessor } = webpack;
+		const javascriptLanguage = webpack.javascript.language;
+		const { parser } = webpack.javascript.syntax;
+		const processor = new SourceProcessor(javascriptLanguage).use(
 			types || typesOf(parser),
 			(path) => {
 				visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
@@ -78,8 +84,10 @@ const RUNS = {
 		else processor.processSync(input, { mode });
 	},
 	markdown: (input, { mode, types }, visit) => {
-		const { SourceProcessor, parser } = webpack.markdown.syntax;
-		const processor = new SourceProcessor().use(
+		const { SourceProcessor } = webpack;
+		const markdownLanguage = webpack.markdown.language;
+		const { parser } = webpack.markdown.syntax;
+		const processor = new SourceProcessor(markdownLanguage).use(
 			types || typesOf(parser),
 			(path) => {
 				visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);

@@ -4,7 +4,9 @@ const { INVARIANT_BUDGET, fixture } = require("../../helpers/fixture");
 const { renderBehavior } = require("../../helpers/syntaxInvariants/behavior");
 const { POLICED_PAGE, compareXml } = require("../../helpers/syntaxEquivalence");
 const launchBrowser = require("../../helpers/launchBrowser");
-const { SourceProcessor, parser } = require("../../../lib/html/syntax");
+const SourceProcessor = require("../../../lib/util/SourceProcessor");
+const htmlLanguage = require("../../../lib/html/language");
+const { parser } = require("../../../lib/html/syntax");
 
 /** @typedef {import("../../helpers/syntaxInvariants/relations").Report} Report */
 
@@ -220,7 +222,7 @@ describe("XML DOM equivalence", () => {
 		"xml-nested-whitespace-entity"
 	])("preserves browser attribute values for %s", async (name) => {
 		const before = fixture("xml", name);
-		const after = new SourceProcessor().processSync(before, {
+		const after = new SourceProcessor(htmlLanguage).processSync(before, {
 			xml: true,
 			mode: "minify"
 		}).code;
@@ -234,7 +236,7 @@ describe("XML DOM equivalence", () => {
 			"xml",
 			"xml-syntax-parsing-should-expose-xml-attribute-values-through-the-shared-path"
 		);
-		const { code } = new SourceProcessor().processSync(before, {
+		const { code } = new SourceProcessor(htmlLanguage).processSync(before, {
 			xml: true,
 			mode: "minify"
 		});
@@ -256,7 +258,7 @@ describe("XML DOM equivalence", () => {
 		"repairs a malformed reference beside a whitespace entity in %s",
 		async (name) => {
 			const before = fixture("xml", name);
-			const { code } = new SourceProcessor().processSync(before, {
+			const { code } = new SourceProcessor(htmlLanguage).processSync(before, {
 				xml: true,
 				mode: "minify"
 			});
@@ -275,7 +277,7 @@ describe("XML DOM equivalence", () => {
 			"xml",
 			"source-processor-xml-under-an-internal-dtd-subset-prints-attribute-list"
 		);
-		const processor = new SourceProcessor();
+		const processor = new SourceProcessor(htmlLanguage);
 		processor.use({
 			[parser.NodeType.Element]: (path) => {
 				if (path.name() === "d") {
@@ -300,7 +302,7 @@ describe("XML DOM equivalence", () => {
 
 	it("prints the normalized value once a visitor removes the DTD", async () => {
 		const before = fixture("xml", "xml-attribute-normalized-by-a-removed-dtd");
-		const processor = new SourceProcessor();
+		const processor = new SourceProcessor(htmlLanguage);
 		processor.use({
 			[parser.NodeType.Doctype]: (path) => path.remove()
 		});

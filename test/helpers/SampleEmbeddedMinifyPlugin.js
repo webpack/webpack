@@ -1,12 +1,13 @@
 "use strict";
 
 const { RawSource, SourceMapSource } = require("webpack-sources");
-const cssSyntax = require("../../lib/css/syntax");
-const htmlSyntax = require("../../lib/html/syntax");
+const cssLanguage = require("../../lib/css/language");
+const htmlLanguage = require("../../lib/html/language");
 const {
 	CSS_TYPE,
 	HTML_TYPE
 } = require("../../lib/module/ModuleSourceTypeConstants");
+const SourceProcessor = require("../../lib/util/SourceProcessor");
 
 /** @import Compiler from "../../lib/Compiler.js" */
 /** @import Module from "../../lib/module/Module.js" */
@@ -98,7 +99,7 @@ class SampleEmbeddedMinifyPlugin {
 						// generator embedding this has to take either.
 						return new RawSource(
 							Buffer.from(
-								new htmlSyntax.SourceProcessor().processSync(
+								new SourceProcessor(htmlLanguage).processSync(
 									typeof markup === "string" ? markup : markup.toString("utf8"),
 									{
 										mode: "minify",
@@ -134,7 +135,7 @@ const minifyCss = (source, module, options) => {
 	const name = module.identifier();
 	// A map is asked for only when the input carried one: inventing one makes the
 	// generator inline it as a base64 data URI, costing more than minifying saves.
-	const { code, map } = new cssSyntax.SourceProcessor().processSync(
+	const { code, map } = new SourceProcessor(cssLanguage).processSync(
 		text,
 		inputMap
 			? { mode: "minify", source: name, content: text, ...options }

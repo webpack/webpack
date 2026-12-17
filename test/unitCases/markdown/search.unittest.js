@@ -6,7 +6,9 @@ const {
 } = require("../../fixtures/markdown/review-label-html-bounded-search/fixture");
 const { fixture } = require("../../helpers/fixture");
 
-const { SourceProcessor, parser } = markdown.syntax;
+const { SourceProcessor } = require("webpack");
+const markdownLanguage = markdown.language;
+const { parser } = markdown.syntax;
 const { NodeType, TokenType } = parser;
 
 /** @import { MarkdownPath } from "../../../lib/markdown/syntax-parser.js" */
@@ -30,7 +32,7 @@ describe("Markdown bounded inline searches", () => {
 		).trimEnd();
 		let deletions = 0;
 		let emphasis = 0;
-		const processor = new SourceProcessor().use({
+		const processor = new SourceProcessor(markdownLanguage).use({
 			[NodeType.Delete]: (node) => {
 				deletions++;
 				checkDeletionRange(node);
@@ -68,7 +70,7 @@ describe("Markdown bounded inline searches", () => {
 		(name, expectedDelete, expectedEmphasis) => {
 			let deletions = 0;
 			let emphasis = 0;
-			new SourceProcessor()
+			new SourceProcessor(markdownLanguage)
 				.use({
 					[NodeType.Delete]: () => {
 						deletions++;
@@ -90,7 +92,7 @@ describe("Markdown bounded inline searches", () => {
 		const source = fixture("markdown", "review-gfm-cached-deletion-control");
 		/** @type {[number, number][]} */
 		const ranges = [];
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Delete]: (node) => ranges.push([node.start(), node.end()])
 			})
@@ -137,7 +139,9 @@ describe("Markdown bounded inline searches", () => {
 		}
 		String.prototype.indexOf = countIndexOf;
 		try {
-			new SourceProcessor().processSync(source, { mode: "beautify" });
+			new SourceProcessor(markdownLanguage).processSync(source, {
+				mode: "beautify"
+			});
 		} finally {
 			String.prototype.indexOf = original;
 		}

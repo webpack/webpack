@@ -5,12 +5,12 @@ import { createRequire } from "module";
 
 const require = createRequire(import.meta.url);
 
-/** @type {typeof htmlSyntax} */
+const htmlLanguage = require("../../../lib/html/language.js");
 const htmlParser = require("../../../lib/html/syntax-parser.js");
-const htmlSyntax = require("../../../lib/html/syntax.js");
 /** @type {typeof htmlParser} */
 
-const { SourceProcessor } = htmlSyntax;
+const SourceProcessor = require("../../../lib/util/SourceProcessor.js");
+
 const { NodeType, parseHtml, tokenize } = htmlParser;
 
 // No large real-world HTML ships in the repo, so generate a deterministic
@@ -77,12 +77,12 @@ export default (bench) => {
 
 	// Grammar: parse + visitor walk (SourceProcessor).
 	bench.add('unit benchmark "html-parser-unit", process (no visitors)', () => {
-		new SourceProcessor().use({}).processSync(html);
+		new SourceProcessor(htmlLanguage).use({}).processSync(html);
 	});
 	bench.add(
 		'unit benchmark "html-parser-unit", process (Element+Comment visitors)',
 		() => {
-			new SourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use({ [NodeType.Element]: NOOP, [NodeType.Comment]: NOOP })
 				.processSync(html);
 		}

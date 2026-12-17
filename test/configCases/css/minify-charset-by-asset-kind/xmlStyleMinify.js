@@ -15,7 +15,7 @@ const xmlStyleMinify = async (input, sourceMap, options) => {
 	const [[, given]] = Object.entries(input);
 	const code = typeof given === "string" ? given : given.toString("utf8");
 	const render = options.renderEmbeddedSource;
-	const result = await new webpack.html.syntax.SourceProcessor().processAsync(
+	const result = await new webpack.SourceProcessor(webpack.html.language).processAsync(
 		code,
 		{
 			xml: true,

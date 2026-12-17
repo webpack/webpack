@@ -8,7 +8,9 @@ const {
 const {
 	source: joined
 } = require("../../fixtures/markdown/_shared/review-deep-emphasis-joined/fixture");
-const { parser, SourceProcessor } = markdown.syntax;
+const { SourceProcessor } = require("webpack");
+const markdownLanguage = markdown.language;
+const { parser } = markdown.syntax;
 const { A, NodeType } = parser;
 
 /** @import { MarkdownPath } from "../../../lib/markdown/syntax-parser.js" */
@@ -110,7 +112,7 @@ describe("Markdown iterative walk", () => {
 			let current = 0;
 			let deepest = 0;
 			let text = "";
-			const processor = new SourceProcessor().use({
+			const processor = new SourceProcessor(markdownLanguage).use({
 				[NodeType.Strong]: {
 					enter: (node) => {
 						if (
@@ -147,7 +149,7 @@ describe("Markdown iterative walk", () => {
 					deepest: depth,
 					text: expectedText
 				});
-				new SourceProcessor().processSync(
+				new SourceProcessor(markdownLanguage).processSync(
 					fixture("markdown", "editor-unrelated")
 				);
 				entered = exited = current = deepest = 0;
@@ -207,7 +209,7 @@ describe("Markdown iterative walk", () => {
 				}
 			};
 			const visitors = { enter, exit };
-			const processor = new SourceProcessor().use({
+			const processor = new SourceProcessor(markdownLanguage).use({
 				[NodeType.Root]: visitors,
 				[NodeType.Paragraph]: visitors,
 				[NodeType.Strong]: visitors,
@@ -260,7 +262,7 @@ describe("Markdown iterative walk", () => {
 					node.within(NodeType.Strong)
 				];
 				expect(() =>
-					new SourceProcessor()
+					new SourceProcessor(markdownLanguage)
 						.use({
 							[NodeType.Text]: () => {
 								throw failure;
@@ -286,7 +288,7 @@ describe("Markdown iterative walk", () => {
 			 */
 			const exit = (node) => record(node, "exit");
 			const visitors = { enter, exit };
-			const result = new SourceProcessor()
+			const result = new SourceProcessor(markdownLanguage)
 				.use({
 					[NodeType.Root]: visitors,
 					[NodeType.Paragraph]: visitors,
@@ -308,7 +310,7 @@ describe("Markdown iterative walk", () => {
 				"markdown",
 				"review-deep-emphasis-control"
 			).trimEnd();
-			const { tree } = new SourceProcessor().processSync(
+			const { tree } = new SourceProcessor(markdownLanguage).processSync(
 				fixture("markdown", "editor-old"),
 				{ mode: "tree" }
 			);
@@ -321,7 +323,7 @@ describe("Markdown iterative walk", () => {
 				if (node.value() === "old") node.replaceWith(source);
 			};
 			try {
-				const result = new SourceProcessor()
+				const result = new SourceProcessor(markdownLanguage)
 					.use({
 						[NodeType.Text]:
 							phase === "enter" ? { enter: replace } : { exit: replace },
@@ -332,9 +334,9 @@ describe("Markdown iterative walk", () => {
 					.processSync(tree, { mode: "beautify" });
 				expect(result.code).toBe(source);
 				expect(strong).toBe(4);
-				expect(() => new SourceProcessor().processSync(tree)).toThrow(
-					/consumed/
-				);
+				expect(() =>
+					new SourceProcessor(markdownLanguage).processSync(tree)
+				).toThrow(/consumed/);
 			} finally {
 				tree.release();
 			}
@@ -343,7 +345,7 @@ describe("Markdown iterative walk", () => {
 
 	it("passes a zero child and retains the later sibling index", () => {
 		const source = fixture("markdown", "editor-first").trimEnd();
-		const { tree } = new SourceProcessor()
+		const { tree } = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Root]: (node) => {
 					node.insert("before", 0, node.child(0));
@@ -353,12 +355,14 @@ describe("Markdown iterative walk", () => {
 		/** @type {number[]} */
 		const seen = [];
 		try {
-			new SourceProcessor()
+			new SourceProcessor(markdownLanguage)
 				.use({ [NodeType.Paragraph]: (node) => seen.push(node.index) })
 				.processSync(tree);
 			expect(seen).toEqual([1]);
 			expect(
-				new SourceProcessor().processSync(tree, { mode: "beautify" }).code
+				new SourceProcessor(markdownLanguage).processSync(tree, {
+					mode: "beautify"
+				}).code
 			).toBe(`\n\n${source}`);
 		} finally {
 			tree.release();

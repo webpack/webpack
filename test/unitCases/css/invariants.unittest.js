@@ -3,7 +3,9 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const { SourceProcessor, parser } = require("../../../lib/css/syntax");
+const SourceProcessor = require("../../../lib/util/SourceProcessor");
+const cssLanguage = require("../../../lib/css/language");
+const { parser } = require("../../../lib/css/syntax");
 const {
 	buildSkipSet,
 	parseABlocksContents,
@@ -348,7 +350,7 @@ const ENTRIES = {
  * @type {Printers}
  */
 const PRINTERS = {
-	Processor: SourceProcessor,
+	createProcessor: () => new SourceProcessor(cssLanguage),
 	enums: parser,
 	minimizer: "cssMinify",
 	load: () => require("../../../lib/css/cssMinify"),
@@ -383,7 +385,7 @@ describe("CSS syntax — invariants", () => {
 			if (fs.existsSync(fixedFile)) {
 				it("minifies the original and fixed CSS alike", () => {
 					const fixed = fs.readFileSync(fixedFile, "utf8");
-					const processor = new SourceProcessor();
+					const processor = new SourceProcessor(cssLanguage);
 					const options = {
 						mode: /** @type {const} */ ("minify"),
 						transforms: { removeDeadRules: false }
@@ -435,7 +437,7 @@ describe("CSS syntax — invariants", () => {
 					const code = unlessOverflow(
 						() =>
 							/** @type {{ code: string }} */ (
-								new SourceProcessor().processSync(source, given)
+								new SourceProcessor(cssLanguage).processSync(source, given)
 							).code
 					);
 					snapshotEntries(dir, [
@@ -450,7 +452,10 @@ describe("CSS syntax — invariants", () => {
 
 			it('prints {"mode":"copy"}', () => {
 				const code = unlessOverflow(
-					() => new SourceProcessor().processSync(source, { mode: "copy" }).code
+					() =>
+						new SourceProcessor(cssLanguage).processSync(source, {
+							mode: "copy"
+						}).code
 				);
 				snapshotEntries(dir, [
 					["code", snapshotOf(source, snapshotText(code))]
@@ -472,7 +477,7 @@ describe("CSS syntax — invariants", () => {
 					const findings = [];
 					for (const one of behavior) {
 						const { code } = /** @type {{ code: string }} */ (
-							new SourceProcessor().processSync(
+							new SourceProcessor(cssLanguage).processSync(
 								source,
 								printOptions(one).options
 							)

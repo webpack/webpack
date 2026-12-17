@@ -339,7 +339,8 @@ describe("CssValueSyntax", () => {
 			// `read` and `apply` are names `lib/css/syntax.js` looks up, so a typo in
 			// either would leave the function quietly unfolded rather than fail. One
 			// input per descriptor is what notices.
-			const { SourceProcessor } = require("../../../lib/css/syntax");
+			const SourceProcessor = require("../../../lib/util/SourceProcessor");
+			const cssLanguage = require("../../../lib/css/language");
 			const { MATH_FUNCTION_FOLD } = require("../../../lib/css/data");
 
 			// One stylesheet per fold, in `test/fixtures/css/css-data-the-math-folds-fold-<name>/`.
@@ -367,7 +368,7 @@ describe("CssValueSyntax", () => {
 			];
 			expect([...folds].sort()).toEqual([...MATH_FUNCTION_FOLD.keys()]);
 			for (const name of folds) {
-				const { code } = new SourceProcessor().processSync(
+				const { code } = new SourceProcessor(cssLanguage).processSync(
 					fixture("css", `css-data-the-math-folds-fold-${name}`),
 					{
 						mode: "minify"

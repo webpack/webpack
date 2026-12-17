@@ -37,7 +37,8 @@ jest.mock("../../../tooling/compare-tools-harness", () => ({
 }));
 
 const { fixture } = require("../../helpers/fixture");
-const { SourceProcessor } = require("../../../lib/css/syntax");
+const SourceProcessor = require("../../../lib/util/SourceProcessor");
+const cssLanguage = require("../../../lib/css/language");
 const {
 	COLD_BRANCHES,
 	TREE_READERS,
@@ -135,7 +136,10 @@ const KEPT = [
  * @returns {string} it, minified
  */
 const minify = (css, options) =>
-	new SourceProcessor().processSync(css, { mode: "minify", ...options }).code;
+	new SourceProcessor(cssLanguage).processSync(css, {
+		mode: "minify",
+		...options
+	}).code;
 
 describe("compare-css-tools — the notices relation", () => {
 	it("should report a printed stylesheet carrying fewer legal notices", () => {

@@ -9,7 +9,8 @@ const {
 	builtinEmbeddedRenderer
 } = require("../../../lib/html/builtinEmbeddedRenderer");
 const { isStackOverflow } = require("../fixture");
-const { SourceProcessor } = require("../../../lib/html/syntax");
+const SourceProcessor = require("../../../lib/util/SourceProcessor");
+const htmlLanguage = require("../../../lib/html/language");
 const {
 	Field,
 	NodeType,
@@ -41,7 +42,7 @@ const {
  */
 const printXml = (xml, mode) =>
 	/** @type {{ code: string }} */ (
-		new SourceProcessor().processSync(xml, { xml: true, mode })
+		new SourceProcessor(htmlLanguage).processSync(xml, { xml: true, mode })
 	).code;
 
 /** @typedef {Pick<import("../../../lib/html/syntax-printer").HtmlProcessOptions, "sortAttributes" | "renderEmbeddedSource" | "collapseWhitespace" | "removeEmptyAttributes" | "removeEmptyElements" | "removeSvgMetadata" | "removeSvgEditorData" | "removeUnusedSvgNamespaces" | "shortenSvgNumbers" | "shortenSvgColors" | "shortenSvgPathData" | "sortSvgSymbols" | "convertSvgShapes" | "cleanupSvgStructure" | "removeSvgScripts" | "removeSvgTitles" | "removeSvgDescriptions" | "removeSvgRasterImages" | "removeSvgXlink" | "removeSvgDimensions" | "removeSvgViewBox" | "removeXmlDoctype" | "cleanupSvgIds" | "removeHiddenSvgElements" | "removeSvgAttributes" | "removeSvgElements" | "inlineSvgStyles" | "svgPrecision" | "mergeSvgPaths" | "reuseSvgPaths" | "sortSvgDefinitions"> & { mode?: "minify" | "beautify" }} XmlPrintOptions */
@@ -151,7 +152,7 @@ const PRESETS = [
  */
 const printerFor = (options) => (xml) =>
 	/** @type {{ code: string }} */ (
-		new SourceProcessor().processSync(xml, {
+		new SourceProcessor(htmlLanguage).processSync(xml, {
 			mode: "minify",
 			...options,
 			xml: true
@@ -184,9 +185,9 @@ const STYLE_ELEMENT = /(?:^|:)style$/;
  */
 const canonicalCss = (css, options = {}) => {
 	try {
-		const { SourceProcessor: CssProcessor } = require("../../../lib/css/syntax");
+		const cssLanguage = require("../../../lib/css/language");
 
-		const processor = new CssProcessor();
+		const processor = new SourceProcessor(cssLanguage);
 		let out = css;
 		for (let i = 0; i < 3; i++) {
 			const next = processor.processSync(out, { ...options, mode: "minify" }).code;
@@ -311,7 +312,7 @@ const canonical = (xml, cssOptions = {}) => {
 			exit: () => {}
 		}
 	};
-	new SourceProcessor().use(visitors).processSync(xml, { xml: true });
+	new SourceProcessor(htmlLanguage).use(visitors).processSync(xml, { xml: true });
 	return out.join("");
 };
 
@@ -608,7 +609,7 @@ const xmlSpans = (xml) =>
 				for (const type of Object.values(NodeType)) {
 					visitors[type] = { enter, exit };
 				}
-				new SourceProcessor().use(visitors).processSync(xml, { xml: true });
+				new SourceProcessor(htmlLanguage).use(visitors).processSync(xml, { xml: true });
 			},
 			start: (nodePath) => nodePath.start(),
 			end: (nodePath) => nodePath.end(),
@@ -663,7 +664,7 @@ const xmlNodeRuns = (xml) => {
 			}
 		};
 	}
-	new SourceProcessor().use(visitors).processSync(xml, { xml: true });
+	new SourceProcessor(htmlLanguage).use(visitors).processSync(xml, { xml: true });
 	return { runs, doctype: found.doctype };
 };
 
@@ -779,7 +780,7 @@ const xmlPurityDigest = (xml) => {
 		visitors[type] = { enter: () => {}, exit: read };
 	}
 	try {
-		new SourceProcessor().use(visitors).processSync(xml, { xml: true });
+		new SourceProcessor(htmlLanguage).use(visitors).processSync(xml, { xml: true });
 		digest.update(printXml(xml, "minify"));
 	} catch (error) {
 		// Where the stack runs out is the machine's, not the parser's answer.
@@ -825,7 +826,7 @@ const KEPT_COMMENT = /^\s*(?:\[if|\[endif|<!\[|#)|^!|@(?:license|preserve)/i;
  */
 const keptComments = (xml) => {
 	let count = 0;
-	new SourceProcessor()
+	new SourceProcessor(htmlLanguage)
 		.use({
 			[NodeType.Comment]: {
 				enter: (nodePath) => {

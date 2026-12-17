@@ -8,7 +8,9 @@ const {
 const {
 	source: joined
 } = require("../../fixtures/markdown/_shared/review-deep-emphasis-joined/fixture");
-const { parser, SourceProcessor } = markdown.syntax;
+const { SourceProcessor } = require("webpack");
+const markdownLanguage = markdown.language;
+const { parser } = markdown.syntax;
 
 /** @type {[string, (n?: number) => string, string][]} */
 const cases = [
@@ -67,7 +69,7 @@ describe("Markdown deep emphasis", () => {
 		const depth = 50000;
 		const source = direct(depth);
 		let checked = false;
-		const { tree } = new SourceProcessor()
+		const { tree } = new SourceProcessor(markdownLanguage)
 			.use({
 				[parser.NodeType.Text]: (node) => {
 					if (node.value() !== "old") return;

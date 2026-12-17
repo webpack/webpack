@@ -34,9 +34,10 @@ const { pathToFileURL } = require("url");
 const {
 	builtinEmbeddedRenderer
 } = require("../lib/html/builtinEmbeddedRenderer");
-const { SourceProcessor } = require("../lib/html/syntax");
+const htmlLanguage = require("../lib/html/language");
 const { NodeType, Part, parseHtml, tokenizeXml } =
 	require("../lib/html/syntax").parser;
+const SourceProcessor = require("../lib/util/SourceProcessor");
 const {
 	PRESETS,
 	STYLE_ELEMENT,
@@ -369,7 +370,7 @@ const TOOLS = withPrintStages([
 		name: "webpack printer",
 		stage: "minify",
 		prepare: (source) => {
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(htmlLanguage);
 			const options = {
 				mode: /** @type {const} */ ("minify"),
 				xml: true,
@@ -386,7 +387,7 @@ const TOOLS = withPrintStages([
 			};
 		},
 		create: () => {
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(htmlLanguage);
 			const options = {
 				mode: /** @type {const} */ ("minify"),
 				xml: true,
@@ -480,25 +481,28 @@ const TOOLS = withPrintStages([
 		stage: "copy",
 		prepare: (source) => {
 			const CopyProcessor = require("../lib/util/SourceProcessor");
-			const { grammar, A } = require("../lib/html/syntax").parser;
 
-			const { tree } = new SourceProcessor().processSync(source, {
+			const { tree } = new SourceProcessor(htmlLanguage).processSync(source, {
 				mode: "tree",
 				xml: true
 			});
-			/** @type {import("../lib/html/syntax").SourceProcessor} */
-			const copier = new CopyProcessor({
+			// A language of its own, whose parser reads the kept tree for any source.
+			/** @type {typeof htmlLanguage} */
+			const kept = {
+				name: htmlLanguage.name,
+				NodeType: htmlLanguage.NodeType,
 				parser: (_source, visitors, writer, options, path) =>
-					grammar(tree, visitors, writer, options, path),
-				path: A
-			});
+					htmlLanguage.parser(tree, visitors, writer, options, path),
+				path: htmlLanguage.path
+			};
+			const copier = new CopyProcessor(kept);
 			return {
 				run: () => copier.processSync(source, { mode: "copy", xml: true }).code,
 				dispose: () => tree.release()
 			};
 		},
 		create: () => {
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(htmlLanguage);
 			return (source) =>
 				processor.processSync(source, { mode: "copy", xml: true }).code;
 		}
@@ -507,7 +511,7 @@ const TOOLS = withPrintStages([
 		name: "webpack",
 		stage: "beautify",
 		prepare: (source) => {
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(htmlLanguage);
 			const options = { mode: /** @type {const} */ ("beautify"), xml: true };
 			const { tree } = processor.processSync(source, {
 				...options,
@@ -568,7 +572,7 @@ const TOOLS = withPrintStages([
 			const renderEmbeddedSource = builtinEmbeddedRenderer();
 			return (xml) =>
 				/** @type {{ code: string }} */ (
-					new SourceProcessor().processSync(xml, {
+					new SourceProcessor(htmlLanguage).processSync(xml, {
 						xml: true,
 						mode: "minify",
 						renderEmbeddedSource
@@ -582,7 +586,7 @@ const TOOLS = withPrintStages([
 		create: () => {
 			const renderEmbeddedSource = builtinEmbeddedRenderer();
 			return (xml) =>
-				new SourceProcessor().processSync(xml, {
+				new SourceProcessor(htmlLanguage).processSync(xml, {
 					xml: true,
 					mode: "minify",
 					sortAttributes: true,
@@ -596,7 +600,7 @@ const TOOLS = withPrintStages([
 		create: () => {
 			const renderEmbeddedSource = builtinEmbeddedRenderer();
 			return (xml) =>
-				new SourceProcessor().processSync(xml, {
+				new SourceProcessor(htmlLanguage).processSync(xml, {
 					xml: true,
 					mode: "minify",
 					removeSvgMetadata: true,
@@ -615,7 +619,7 @@ const TOOLS = withPrintStages([
 				create: () => {
 					const renderEmbeddedSource = builtinEmbeddedRenderer();
 					return (xml) =>
-						new SourceProcessor().processSync(xml, {
+						new SourceProcessor(htmlLanguage).processSync(xml, {
 							xml: true,
 							mode: "minify",
 							collapseWhitespace,
@@ -635,7 +639,7 @@ const TOOLS = withPrintStages([
 		create: () => {
 			const renderEmbeddedSource = builtinEmbeddedRenderer();
 			return (xml) =>
-				new SourceProcessor().processSync(xml, {
+				new SourceProcessor(htmlLanguage).processSync(xml, {
 					xml: true,
 					mode: "minify",
 					shortenSvgNumbers: true,
@@ -654,7 +658,7 @@ const TOOLS = withPrintStages([
 		create: () => {
 			const renderEmbeddedSource = builtinEmbeddedRenderer();
 			return (/** @type {string} */ xml) =>
-				new SourceProcessor().processSync(xml, {
+				new SourceProcessor(htmlLanguage).processSync(xml, {
 					xml: true,
 					mode: "minify",
 					...options,
@@ -1049,7 +1053,9 @@ const webpackTree = (xml) => {
 			exit: () => {}
 		}
 	};
-	new SourceProcessor().use(visitors).processSync(xml, { xml: true });
+	new SourceProcessor(htmlLanguage)
+		.use(visitors)
+		.processSync(xml, { xml: true });
 	return events;
 };
 

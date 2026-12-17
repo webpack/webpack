@@ -124,13 +124,13 @@ const webpack = () => require(INDEX);
 /** @type {Record<string, () => Promise<void>>} */
 const LANGUAGE_SCENARIOS = {
 	"JavaScript syntax": async () => {
-		new (webpack().javascript.syntax.SourceProcessor)().processSync(
+		new (webpack().SourceProcessor)(webpack().javascript.language).processSync(
 			"function add(a, b) { return a + b; }",
 			{ mode: "beautify" }
 		);
 	},
 	"CSS syntax": async () => {
-		new (webpack().css.syntax.SourceProcessor)().processSync(
+		new (webpack().SourceProcessor)(webpack().css.language).processSync(
 			"a { color: red; }",
 			{
 				mode: "beautify"
@@ -138,21 +138,24 @@ const LANGUAGE_SCENARIOS = {
 		);
 	},
 	"HTML syntax": async () => {
-		new (webpack().html.syntax.SourceProcessor)().processSync(
+		new (webpack().SourceProcessor)(webpack().html.language).processSync(
 			"<!doctype html><p>text</p>",
 			{ mode: "beautify" }
 		);
 	},
 	"XML syntax": async () => {
-		new (webpack().html.syntax.SourceProcessor)().processSync(
+		new (webpack().SourceProcessor)(webpack().html.language).processSync(
 			'<svg xmlns="http://www.w3.org/2000/svg"><g/></svg>',
 			{ mode: "beautify", xml: true }
 		);
 	},
 	"Markdown syntax": async () => {
-		new (webpack().markdown.syntax.SourceProcessor)().processSync("# Hello\n", {
-			mode: "beautify"
-		});
+		new (webpack().SourceProcessor)(webpack().markdown.language).processSync(
+			"# Hello\n",
+			{
+				mode: "beautify"
+			}
+		);
 	},
 	"JavaScript minifier": minify(
 		"javascript/jsMinify",

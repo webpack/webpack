@@ -15,7 +15,8 @@ import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 
 /** @type {typeof syntax} */
-const { SourceProcessor } = require("../../../lib/html/syntax.js");
+const htmlLanguage = require("../../../lib/html/language.js");
+const SourceProcessor = require("../../../lib/util/SourceProcessor.js");
 
 // No large real-world SVG ships in the repo, so generate a deterministic one
 // with namespaced attributes, entity references, comments, CDATA and the
@@ -84,16 +85,19 @@ const FIXTURES = [
 export default (bench) => {
 	for (const [name, source] of FIXTURES) {
 		bench.add(`unit benchmark "xml-printer-unit", walk (${name})`, () => {
-			new SourceProcessor().processSync(source, { xml: true });
+			new SourceProcessor(htmlLanguage).processSync(source, { xml: true });
 		});
 		bench.add(`unit benchmark "xml-printer-unit", beautify (${name})`, () => {
-			new SourceProcessor().processSync(source, {
+			new SourceProcessor(htmlLanguage).processSync(source, {
 				xml: true,
 				mode: "beautify"
 			});
 		});
 		bench.add(`unit benchmark "xml-printer-unit", minify (${name})`, () => {
-			new SourceProcessor().processSync(source, { xml: true, mode: "minify" });
+			new SourceProcessor(htmlLanguage).processSync(source, {
+				xml: true,
+				mode: "minify"
+			});
 		});
 	}
 };

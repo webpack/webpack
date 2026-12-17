@@ -7,7 +7,9 @@ const {
 	blockCounter,
 	scalingRelation
 } = require("../../helpers/syntaxInvariants/relations");
-const { SourceProcessor, parser } = markdown.syntax;
+const { SourceProcessor } = require("webpack");
+const markdownLanguage = markdown.language;
+const { parser } = markdown.syntax;
 const { NodeType, Part } = parser;
 
 /** @typedef {typeof NodeType.Definition | typeof NodeType.Link | typeof NodeType.Image} TitleNodeType */
@@ -64,7 +66,7 @@ describe("Markdown logical titles", () => {
 		(name, type, logical, physical) => {
 			const source = fixture("markdown", name);
 			let seen = 0;
-			const { code } = new SourceProcessor()
+			const { code } = new SourceProcessor(markdownLanguage)
 				.use([type], (node) => {
 					seen++;
 					expect(node.textOf(Part.title)).toBe(logical);
@@ -79,19 +81,19 @@ describe("Markdown logical titles", () => {
 	);
 
 	it("preserves parked title spelling and clears it after an edit", () => {
-		const tree = new SourceProcessor().processSync(
+		const tree = new SourceProcessor(markdownLanguage).processSync(
 			fixture("markdown", "review-blockquote-definition-title"),
 			{ mode: "tree" }
 		).tree;
 		try {
-			new SourceProcessor().processSync(
+			new SourceProcessor(markdownLanguage).processSync(
 				fixture("markdown", "editor-unrelated")
 			);
-			const { code } = new SourceProcessor()
+			const { code } = new SourceProcessor(markdownLanguage)
 				.use({
 					[NodeType.Definition]: (node) => {
 						expect(node.textOf(Part.title)).toBe("first\nsecond");
-						new SourceProcessor().processSync(
+						new SourceProcessor(markdownLanguage).processSync(
 							fixture("markdown", "editor-unrelated"),
 							{ mode: "copy" }
 						);
@@ -103,7 +105,7 @@ describe("Markdown logical titles", () => {
 				.processSync(tree, { mode: "beautify" });
 			/** @type {(string | null)[]} */
 			const titles = [];
-			new SourceProcessor()
+			new SourceProcessor(markdownLanguage)
 				.use({
 					[NodeType.Definition]: (node) => titles.push(node.textOf(Part.title))
 				})
@@ -116,7 +118,7 @@ describe("Markdown logical titles", () => {
 
 	it("rejects blank lines inside an inserted inline title", () => {
 		let links = 0;
-		new SourceProcessor()
+		new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Text]: (node) => {
 					if (node.value() === "old")
@@ -143,8 +145,9 @@ describe("Markdown logical titles", () => {
 		if (counter === null) return;
 		try {
 			jest.isolateModules(() => {
-				/** @type {typeof markdown.syntax} */
-				const syntax = require("webpack").markdown.syntax;
+				/** @type {typeof import("webpack")} */
+				const isolated = require("webpack");
+				const syntax = isolated.markdown.syntax;
 				/**
 				 * @param {number=} size definition count
 				 * @returns {void}
@@ -153,7 +156,7 @@ describe("Markdown logical titles", () => {
 					const expected = size === undefined ? 32 : size;
 					let definitions = 0;
 					let references = 0;
-					new syntax.SourceProcessor()
+					new isolated.SourceProcessor(isolated.markdown.language)
 						.use({
 							[syntax.parser.NodeType.Definition]: (node) => {
 								definitions++;

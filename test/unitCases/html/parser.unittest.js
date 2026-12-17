@@ -49,25 +49,22 @@ const find = (src, tagName) => {
 
 describe("HtmlSyntax — the facade", () => {
 	const syntax = require("../../../lib/html/syntax");
+	const SourceProcessor = require("../../../lib/util/SourceProcessor");
+	const htmlLanguage = require("../../../lib/html/language");
 
 	it("names its two halves the way `javascript` does", () => {
 		expect(typeof syntax.parser.grammar).toBe("function");
 		expect(typeof syntax.printer.printer).toBe("function");
 	});
 
-	it("publishes only the two halves, the processor and webpack's version", () => {
-		expect(Object.keys(syntax).sort()).toEqual([
-			"SourceProcessor",
-			"parser",
-			"printer",
-			"version"
-		]);
+	it("publishes only the two halves", () => {
+		expect(Object.keys(syntax).sort()).toEqual(["parser", "printer"]);
 		expect(syntax.parser).toBe(require("../../../lib/html/syntax-parser"));
 		expect(syntax.printer).toBe(require("../../../lib/html/syntax-printer"));
 	});
 
 	it("holds no printer until something prints", () => {
-		const processor = new syntax.SourceProcessor();
+		const processor = new SourceProcessor(htmlLanguage);
 		processor.processSync(
 			fixture(
 				"html",
@@ -125,13 +122,14 @@ describe("parseHtml", () => {
 });
 
 describe("parseHtml — SourceProcessor", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
+	const SourceProcessor = require("../../../lib/util/SourceProcessor");
+	const htmlLanguage = require("../../../lib/html/language");
 	const { NodeType } = require("../../../lib/html/syntax-parser");
 
 	it("use() chains and accumulates visitors per type", () => {
 		let a = 0;
 		let b = 0;
-		const sp = new SourceProcessor()
+		const sp = new SourceProcessor(htmlLanguage)
 			.use({ [NodeType.Element]: () => a++ })
 			.use({ [NodeType.Element]: () => b++ });
 		expect(sp).toBeInstanceOf(SourceProcessor);
@@ -175,7 +173,7 @@ describe("parseHtml — SourceProcessor", () => {
 		const secondTree = /** @type {HtmlTree} */ (takeParsedTree());
 		readParsedTree(secondTree);
 		// A run gives the lent tree back before it writes the shared one.
-		new SourceProcessor().processSync(iframeSource);
+		new SourceProcessor(htmlLanguage).processSync(iframeSource);
 		expect(takeParsedTree()).toBeNull();
 		expect(names(parseHtmlRefs(anchorSource))).toContain("a");
 		readParsedTree(firstTree);
@@ -192,7 +190,7 @@ describe("parseHtml — SourceProcessor", () => {
 		parseHtmlRefs(iframeSource);
 		const last = /** @type {HtmlTree} */ (takeParsedTree());
 		let refused = 0;
-		new SourceProcessor()
+		new SourceProcessor(htmlLanguage)
 			.use({
 				[NodeType.Element]: () => {
 					for (const call of [
@@ -229,7 +227,7 @@ describe("parseHtml — SourceProcessor", () => {
 				for (const call of [
 					() => takeParsedTree(),
 					() => parseHtmlRefs(source),
-					() => new SourceProcessor().processSync(source),
+					() => new SourceProcessor(htmlLanguage).processSync(source),
 					() => readParsedTree(tree)
 				]) {
 					try {
@@ -542,7 +540,8 @@ describe("parseHtml — tree-construction edge cases (SoA columns)", () => {
 });
 
 describe("SourceProcessor — streamed walk recycling", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
+	const SourceProcessor = require("../../../lib/util/SourceProcessor");
+	const htmlLanguage = require("../../../lib/html/language");
 
 	it("materializes a streamed implied tag as the walked one does", () => {
 		// The streamed path decides this where the node is known, the walked one on
@@ -552,7 +551,7 @@ describe("SourceProcessor — streamed walk recycling", () => {
 		 * @returns {string} the minified document
 		 */
 		const minify = (src) =>
-			new SourceProcessor().processSync(src, {
+			new SourceProcessor(htmlLanguage).processSync(src, {
 				mode: "minify",
 				removeImpliedTags: true
 			}).code;
@@ -573,7 +572,8 @@ describe("SourceProcessor — streamed walk recycling", () => {
 });
 
 describe("SourceProcessor — streamed walk offsets", () => {
-	const { SourceProcessor } = require("../../../lib/html/syntax");
+	const SourceProcessor = require("../../../lib/util/SourceProcessor");
+	const htmlLanguage = require("../../../lib/html/language");
 
 	it("runs a walk a visitor starts on a tree of its own, and the outer walk goes on", () => {
 		/** @type {string[]} */
@@ -594,17 +594,17 @@ describe("SourceProcessor — streamed walk offsets", () => {
 					nested();
 			}
 		});
-		new SourceProcessor()
+		new SourceProcessor(htmlLanguage)
 			.use(
 				/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
 					[NodeType.Element]: {
 						enter: (path) => {
 							outer.push(path.name());
 							if (path.name() !== "span") return;
-							new SourceProcessor()
+							new SourceProcessor(htmlLanguage)
 								.use(
 									collect(inner, () => {
-										new SourceProcessor()
+										new SourceProcessor(htmlLanguage)
 											.use(collect(innermost))
 											.processSync(
 												fixture(
@@ -656,7 +656,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 		const seen = [];
 		/** @type {string[]} */
 		let inner = [];
-		const processor = new SourceProcessor().use(
+		const processor = new SourceProcessor(htmlLanguage).use(
 			/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
 				[NodeType.Element]: (path) => {
 					seen.push(path.name());
@@ -687,7 +687,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 		/** @type {string[]} */
 		const seen = [];
 		let depth = 0;
-		const processor = new SourceProcessor().use(
+		const processor = new SourceProcessor(htmlLanguage).use(
 			/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
 				[NodeType.Element]: (path) => {
 					seen.push(`${depth}:${path.name()}`);
@@ -735,11 +735,11 @@ describe("SourceProcessor — streamed walk offsets", () => {
 		const outer = [];
 		/** @type {string[]} */
 		const inner = [];
-		new SourceProcessor()
+		new SourceProcessor(htmlLanguage)
 			.use(
 				/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
 					[NodeType.Document]: () => {
-						new SourceProcessor()
+						new SourceProcessor(htmlLanguage)
 							.use(
 								/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
 									[NodeType.Element]: (path) => {
@@ -782,11 +782,11 @@ describe("SourceProcessor — streamed walk offsets", () => {
 		const outer = [];
 		/** @type {string[]} */
 		const inner = [];
-		new SourceProcessor()
+		new SourceProcessor(htmlLanguage)
 			.use(
 				/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
 					[NodeType.Document]: () => {
-						new SourceProcessor()
+						new SourceProcessor(htmlLanguage)
 							.use(
 								/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
 									[NodeType.Element]: (path) => {
@@ -831,7 +831,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 			/** @type {string[]} */
 			const inner = [];
 			let paragraphs = 0;
-			new SourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use(
 					/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
 						[NodeType.Element]: {
@@ -842,7 +842,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 								}
 								if (path.source() !== "<p>a</p>") seen.push(path.source());
 								if (++paragraphs !== 25000 || !nest) return;
-								new SourceProcessor()
+								new SourceProcessor(htmlLanguage)
 									.use(
 										/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
 											[NodeType.Element]: (nested) => {
@@ -857,7 +857,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 										)
 									);
 								inner.push(
-									new SourceProcessor().processSync(
+									new SourceProcessor(htmlLanguage).processSync(
 										fixture(
 											"html",
 											"source-processor-a-run-inside-a-run-streamed-minify"
@@ -909,7 +909,7 @@ describe("SourceProcessor — streamed walk offsets", () => {
 			const seen = [];
 			/** @type {string[]} */
 			const errors = [];
-			new SourceProcessor()
+			new SourceProcessor(htmlLanguage)
 				.use(
 					/** @type {import("../../../lib/html/syntax-printer").VisitorMap} */ ({
 						[NodeType.Element]: {
@@ -989,8 +989,9 @@ describe("parseHtml — path accessor completeness", () => {
 	it("path.stop() ends the walk after the current visitor", () => {
 		/** @type {string[]} */
 		const log = [];
-		const { SourceProcessor: Processor } = require("../../../lib/html/syntax");
-		const processor = new Processor().use({
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const htmlLanguage = require("../../../lib/html/language");
+		const processor = new SourceProcessor(htmlLanguage).use({
 			[NodeType.Element]: (path) => {
 				log.push(path.name());
 				if (path.name() === "b") {
@@ -1018,7 +1019,7 @@ describe("parseHtml — path accessor completeness", () => {
 		expect(log).toEqual(["html", "head", "body", "i"]);
 		// stopped from an `exit`: the enclosing elements exit no more
 		log.length = 0;
-		new Processor()
+		new SourceProcessor(htmlLanguage)
 			.use({
 				[NodeType.Element]: {
 					exit: (path) => {
@@ -1305,11 +1306,12 @@ describe("parseHtml — arcs the conformance corpus leaves out", () => {
 	});
 
 	it("re-sizes the attribute columns a walk released from the next estimate", () => {
-		const { SourceProcessor } = require("../../../lib/html/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const htmlLanguage = require("../../../lib/html/language");
 		// Past the shrink threshold, the walk's release drops the columns, so the
 		// next parse pre-sizes them from its own (small) estimate.
 		let elements = 0;
-		new SourceProcessor()
+		new SourceProcessor(htmlLanguage)
 			.use({ [NodeType.Element]: () => elements++ })
 			.processSync(
 				fixture(

@@ -42,40 +42,65 @@ const typesOf = (parser) => [
 /** @type {Record<"css" | "html" | "javascript" | "markdown" | "xml", Run>} */
 const RUNS = {
 	css: (input, visit, { mode, source }) => {
-		const { SourceProcessor, parser } = webpack.css.syntax;
-		const processor = new SourceProcessor().use(typesOf(parser), visit);
+		const { SourceProcessor } = webpack;
+		const cssLanguage = webpack.css.language;
+		const { parser } = webpack.css.syntax;
+		const processor = new SourceProcessor(cssLanguage).use(
+			typesOf(parser),
+			visit
+		);
 		if (mode === undefined) return processor.processSync(input, {});
 		return source === undefined
 			? processor.processSync(input, { mode })
 			: processor.processSync(input, { mode, source });
 	},
 	html: (input, visit, { mode, source }) => {
-		const { SourceProcessor, parser } = webpack.html.syntax;
-		const processor = new SourceProcessor().use(typesOf(parser), visit);
+		const { SourceProcessor } = webpack;
+		const htmlLanguage = webpack.html.language;
+		const { parser } = webpack.html.syntax;
+		const processor = new SourceProcessor(htmlLanguage).use(
+			typesOf(parser),
+			visit
+		);
 		if (mode === undefined) return processor.processSync(input, {});
 		return source === undefined
 			? processor.processSync(input, { mode })
 			: processor.processSync(input, { mode, source });
 	},
 	javascript: (input, visit, { mode, source }) => {
-		const { SourceProcessor, parser } = webpack.javascript.syntax;
-		const processor = new SourceProcessor().use(typesOf(parser), visit);
+		const { SourceProcessor } = webpack;
+		const javascriptLanguage = webpack.javascript.language;
+		const { parser } = webpack.javascript.syntax;
+		const processor = new SourceProcessor(javascriptLanguage).use(
+			typesOf(parser),
+			visit
+		);
 		if (mode === undefined) return processor.processSync(input, {});
 		return source === undefined
 			? processor.processSync(input, { mode })
 			: processor.processSync(input, { mode, source });
 	},
 	markdown: (input, visit, { mode, source }) => {
-		const { SourceProcessor, parser } = webpack.markdown.syntax;
-		const processor = new SourceProcessor().use(typesOf(parser), visit);
+		const { SourceProcessor } = webpack;
+		const markdownLanguage = webpack.markdown.language;
+		const { parser } = webpack.markdown.syntax;
+		const processor = new SourceProcessor(markdownLanguage).use(
+			typesOf(parser),
+			visit
+		);
 		if (mode === undefined) return processor.processSync(input, {});
 		return source === undefined
 			? processor.processSync(input, { mode })
 			: processor.processSync(input, { mode, source });
 	},
 	xml: (input, visit, { mode, source }) => {
-		const { SourceProcessor, parser } = webpack.html.syntax;
-		const processor = new SourceProcessor().use(typesOf(parser), visit);
+		const { SourceProcessor } = webpack;
+		const htmlLanguage = webpack.html.language;
+		const { parser } = webpack.html.syntax;
+		const processor = new SourceProcessor(htmlLanguage).use(
+			typesOf(parser),
+			visit
+		);
 		if (mode === undefined) return processor.processSync(input, { xml: true });
 		return source === undefined
 			? processor.processSync(input, { mode, xml: true })
@@ -403,8 +428,10 @@ describe("markdown copy", () => {
 			"markdown",
 			"gfm-table-a-cell-ending-in-an-escaped-pipe"
 		);
-		const { SourceProcessor, parser } = webpack.markdown.syntax;
-		const result = new SourceProcessor()
+		const { SourceProcessor } = webpack;
+		const markdownLanguage = webpack.markdown.language;
+		const { parser } = webpack.markdown.syntax;
+		const result = new SourceProcessor(markdownLanguage)
 			.use([parser.NodeType.TableCell], (path) => {
 				if (path.source() === "A\\|") path.replaceText("X");
 			})
@@ -417,8 +444,10 @@ describe("markdown copy", () => {
 			"markdown",
 			"prettier-tests-format-markdown-table-empty-md-5eefdd9468d9"
 		);
-		const { SourceProcessor, parser } = webpack.markdown.syntax;
-		const result = new SourceProcessor()
+		const { SourceProcessor } = webpack;
+		const markdownLanguage = webpack.markdown.language;
+		const { parser } = webpack.markdown.syntax;
+		const result = new SourceProcessor(markdownLanguage)
 			.use([parser.NodeType.TableCell], (path) => {
 				const text = path.source();
 				if (text === "Bar") path.replaceText("Baz");

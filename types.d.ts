@@ -7574,6 +7574,11 @@ declare interface CssPrintOptions {
 	environment?: CssEnvironment;
 
 	/**
+	 * open the stylesheet with `@charset "UTF-8"` exactly when its output holds a non-ASCII character, so it is read as UTF-8 wherever it is served, and write a string's hex escape of a character past U+FFFF as the character, which costs fewer bytes once compressed; for a stylesheet that is a file of its own, as `@charset` is read only as one's opening bytes. Off by default, and only read while printing
+	 */
+	declareCharset?: boolean;
+
+	/**
 	 * rewrite a length into a shorter unit it is exactly equal in (`16px` -> `1pc`); off by default because it earns nothing once the asset is compressed, and only read while printing. A time is always rewritten
 	 */
 	convertLengthUnits?: boolean;
@@ -7589,9 +7594,36 @@ declare interface CssPrintOptions {
 	dropOverriddenDeclarations?: boolean;
 
 	/**
+	 * give a rule the selectors of a later one printing the same block, a rule the declarations of a later one under the same selectors, and an at-rule the block of a later one stating the same condition, past the rules between them; off by default, since it reorders the cascade and is sound only where nothing between declares what the block being moved does for an element it can match - a condition between counting for what its own rules declare
+	 */
+	mergeDistantRules?: boolean;
+
+	/**
 	 * shorten a custom property's value the way any other value is shortened (`--x:#ffffff` -> `#fff`); off by default because `getPropertyValue()` hands that text back, and only read while printing. What it may rewrite is what any other value's tokens may be, a color in a substitution's fallback included - that being the property's value rather than the function's own argument
 	 */
 	rewriteCustomProperties?: boolean;
+
+	/**
+	 * collects what `renderEmbeddedSource` would be offered instead of offering it, for a caller whose renderer is asynchronous: the print leaves a marker for each and `finish` puts the answers in their place, so one parse serves both. Takes precedence over `renderEmbeddedSource`
+	 */
+	deferEmbeddedSource?: DeferredEmbeddedSource[];
+
+	/**
+	 * what a print before this one was answered for each offer, which `processAsync` passes where an answer overturned a choice made without it: whether `@charset` is written is decided with them
+	 */
+	embeddedAnswers?: (
+		offer: Omit<DeferredEmbeddedSource, "build">
+	) => undefined | string;
+
+	/**
+	 * close a custom property's value the input ran out in, which is otherwise left open as the engine keeps it, for output that text is appended to (as a minimizer's banner is). Only read while printing
+	 */
+	closeAtEnd?: boolean;
+
+	/**
+	 * called with what the print left undone where writing it out would have grown the output past a bound on the input's size: rules nested past that are left nested, prefixed copies past it are not written, and `@custom-media` and `@custom-selector` names past it are left as written. Only read while printing
+	 */
+	warning?: (message: string) => void;
 
 	/**
 	 * which of the meaning-preserving rewrites the minifying print makes; each is on unless it is `false`
@@ -7607,38 +7639,6 @@ declare interface CssPrintOptions {
 	 * each pseudo-class to write as a class instead (`{ "focus-visible": "focus-visible" }`), so a script can apply it where the engine does not. Only read while printing
 	 */
 	pseudoClasses?: { [index: string]: string };
-
-	/**
-	 * collects what `renderEmbeddedSource` would be offered instead of offering it, for a caller whose renderer is asynchronous: the print leaves a marker for each and `finish` puts the answers in their place, so one parse serves both. Takes precedence over `renderEmbeddedSource`
-	 */
-	deferEmbeddedSource?: DeferredEmbeddedSource[];
-
-	/**
-	 * what a print before this one was answered for each offer, which `processAsync` passes where an answer overturned a choice made without it: whether `@charset` is written is decided with them
-	 */
-	embeddedAnswers?: (
-		offer: Omit<DeferredEmbeddedSource, "build">
-	) => undefined | string;
-
-	/**
-	 * called with what the print left undone where writing it out would have grown the output past a bound on the input's size: rules nested past that are left nested, prefixed copies past it are not written, and `@custom-media` and `@custom-selector` names past it are left as written. Only read while printing
-	 */
-	warning?: (message: string) => void;
-
-	/**
-	 * open the stylesheet with `@charset "UTF-8"` exactly when its output holds a non-ASCII character, so it is read as UTF-8 wherever it is served, and write a string's hex escape of a character past U+FFFF as the character, which costs fewer bytes once compressed; for a stylesheet that is a file of its own, as `@charset` is read only as one's opening bytes. Off by default, and only read while printing
-	 */
-	declareCharset?: boolean;
-
-	/**
-	 * give a rule the selectors of a later one printing the same block, a rule the declarations of a later one under the same selectors, and an at-rule the block of a later one stating the same condition, past the rules between them; off by default, since it reorders the cascade and is sound only where nothing between declares what the block being moved does for an element it can match - a condition between counting for what its own rules declare
-	 */
-	mergeDistantRules?: boolean;
-
-	/**
-	 * close a custom property's value the input ran out in, which is otherwise left open as the engine keeps it, for output that text is appended to (as a minimizer's banner is). Only read while printing
-	 */
-	closeAtEnd?: boolean;
 }
 declare interface CssProcessOptions {
 	/**
@@ -7784,59 +7784,6 @@ declare interface CssProcessOptions {
 }
 
 /**
- * The generic visitor coordinator (`util/SourceProcessor`) bound to the CSS
- * `grammar`. All configuration is per `process` call. `process(src, { mode:
- * "minify" })` returns `{ code, map }` - the safely-minified serialization (built
- * by the same walk that fires visitors) and its source map; without `mode` it
- * just walks and returns `undefined`. Usage:
- * ```
- * new CssSourceProcessor().use({ [NodeType.AtRule]: (path) => {} }).processSync(source, { skip });
- * ```
- * @experimental exposed as `webpack.css.syntax.SourceProcessor`; unstable API
- */
-declare class CssSourceProcessor<TState = undefined> extends SourceProcessor<
-	CssSyntaxPath,
-	number,
-	string | number,
-	CssProcessOptions,
-	CssPrintOptions,
-	CssParts,
-	TState,
-	CssVisitorMap<TState>,
-	CssSyntaxApi
-> {
-	constructor();
-	static EditContext: typeof EditContext;
-	static PrintContext: typeof PrintContext;
-	static TextEdits: typeof TextEdits;
-	static declineDeferredWrites: (
-		text: string,
-		writes: DeferredWrite[]
-	) => string;
-	static deferredWrite: (id: number) => string;
-}
-
-/**
- * What a language's syntax module publishes, which a plugin function receives.
- */
-declare interface CssSyntaxApi {
-	/**
-	 * the parser: its node tables (`NodeType`, `Field`, ...) and entry points
-	 */
-	parser: typeof syntaxParserModule_4;
-
-	/**
-	 * the printer
-	 */
-	printer: typeof syntaxPrinterModule_4;
-
-	/**
-	 * webpack's version
-	 */
-	version: string;
-}
-
-/**
  * The state of the walk and print reading one stylesheet: the streaming frames,
  * the per-run options and caches; the columns are its `SyntaxTree`. A run a
  * visitor or renderer starts parks it in a spare (see `swapTrees`).
@@ -7851,7 +7798,7 @@ declare class CssSyntaxParser extends CssTokenizer {
  * defaulting to the node the walk is at; outside a walk it is `A`, read by
  * passing the node a parse returned. Every field `CssParser` reads goes through
  * it, with `n` an integer node id into the columns, so the storage stays behind it.
- * @experimental exposed through `webpack.css.syntax.SourceProcessor`; unstable API
+ * @experimental exposed through `webpack.css.language`; unstable API
  */
 declare abstract class CssSyntaxPath {
 	get node(): number;
@@ -8255,6 +8202,10 @@ declare interface CssTransformOptions {
 	 */
 	shortenValues?: boolean;
 }
+
+/**
+ * A visitor map whose each visitor's path is typed by its node type and run state.
+ */
 declare interface CssVisitorMap<S = undefined> {
 	"1"?:
 		| VisitorFn<CssNodePath<1, S>>
@@ -8426,6 +8377,7 @@ declare interface CssVisitorMap<S = undefined> {
 		  };
 }
 type Declaration = ClassDeclaration | FunctionDeclaration | VariableDeclaration;
+type Declared<T, D> = unknown extends T ? D : T;
 declare interface DecodedEntitiesWithMap {
 	text: string;
 	map?: number[];
@@ -13343,18 +13295,6 @@ declare interface GivenFormatOptions {
 	code?: boolean;
 
 	/**
-	 * whether a string the source writes quoted may print as a template literal, undefined until read from `ecma`
-	 */
-	templateLiteral?: boolean;
-	ast?: boolean;
-
-	/**
-	 * which comments are kept
-	 */
-	comments?:
-		string | boolean | RegExp | ((node: any, comment: KeptComment) => boolean);
-
-	/**
 	 * which edition the output may use
 	 */
 	ecma?: number;
@@ -13368,6 +13308,18 @@ declare interface GivenFormatOptions {
 	 * whether the output works around that engine
 	 */
 	safari10?: boolean;
+
+	/**
+	 * whether a string the source writes quoted may print as a template literal, undefined until read from `ecma`
+	 */
+	templateLiteral?: boolean;
+	ast?: boolean;
+
+	/**
+	 * which comments are kept
+	 */
+	comments?:
+		string | boolean | RegExp | ((node: any, comment: KeptComment) => boolean);
 
 	/**
 	 * whether the output is laid out to read, always false here
@@ -13559,6 +13511,28 @@ declare interface GotHandler<T> {
 	 * forwards the first error immediately.
 	 */
 	(result: T, callback: () => void): void;
+}
+
+/**
+ * A language grammar: parse `input` once and fire the compiled visitors in
+ * source order. When `writer` is given it is also printing - after each node's
+ * visitors have run and its children are printed, the grammar fires the node
+ * printer into `writer`; a single parse with no re-tokenizing. `path` is the
+ * processor's own path, the one its visitors are handed with the run's `state`.
+ */
+declare interface Grammar<
+	TPath,
+	TNode,
+	TProcessOptions,
+	TPrintOptions = PrintOptions
+> {
+	(
+		input: string | KeptTree,
+		visitors: CompiledVisitorBucket<TPath>[],
+		writer: undefined | PrintContext<TPath, TNode, TPrintOptions>,
+		options: TProcessOptions,
+		path?: TPath
+	): undefined | void | KeptTree;
 }
 
 /**
@@ -15047,56 +15021,6 @@ declare interface HtmlResourceHintWebpackOptions {
 }
 
 /**
- * The generic visitor coordinator (`util/SourceProcessor`) bound to the HTML
- * `grammar`. Usage:
- * ```
- * new HtmlSourceProcessor().use({ [NodeType.Element]: (path) => {}, [NodeType.Comment]: { enter, exit } }).processSync(source, { skip });
- * ```
- * @experimental exposed as `webpack.html.syntax.SourceProcessor`; unstable API
- */
-declare class HtmlSourceProcessor<TState = undefined> extends SourceProcessor<
-	HtmlSyntaxPath,
-	number,
-	string,
-	HtmlProcessOptions,
-	HtmlPrintOptions,
-	HtmlParts,
-	TState,
-	HtmlVisitorMap<TState>,
-	HtmlSyntaxApi
-> {
-	constructor();
-	static EditContext: typeof EditContext;
-	static PrintContext: typeof PrintContext;
-	static TextEdits: typeof TextEdits;
-	static declineDeferredWrites: (
-		text: string,
-		writes: DeferredWrite[]
-	) => string;
-	static deferredWrite: (id: number) => string;
-}
-
-/**
- * What a language's syntax module publishes, which a plugin function receives.
- */
-declare interface HtmlSyntaxApi {
-	/**
-	 * the parser: its node tables (`NodeType`, `Field`, ...) and entry points
-	 */
-	parser: typeof syntaxParserModule_1;
-
-	/**
-	 * the printer
-	 */
-	printer: typeof syntaxPrinterModule_1;
-
-	/**
-	 * webpack's version
-	 */
-	version: string;
-}
-
-/**
  * The state of the parse, walk and print reading one HTML document: the
  * tokenizer and tree builder, the per-run options and cursors; the columns are
  * its `SyntaxTree`. A run a visitor starts parks it in a spare (see `swapTrees`).
@@ -15130,7 +15054,7 @@ declare class HtmlSyntaxParser extends HtmlTokenizer {
  * passing the node a parse returned. Every field a consumer reads goes through
  * it, so the node representation can change underneath; `n` is an `HtmlNodeRef`,
  * valid until the next `parseHtml`.
- * @experimental exposed through `webpack.html.syntax.SourceProcessor`; unstable API
+ * @experimental exposed through `webpack.html.language`; unstable API
  */
 declare abstract class HtmlSyntaxPath {
 	get node(): number;
@@ -15689,6 +15613,10 @@ declare interface HtmlTransformTagsContext {
 	outputName: string;
 	html: string;
 }
+
+/**
+ * A visitor map whose each visitor's path is typed by its node type and run state.
+ */
 declare interface HtmlVisitorMap<S = undefined> {
 	"1"?:
 		| VisitorFn<HtmlNodePath<1, S>>
@@ -17380,9 +17308,6 @@ declare interface JavascriptNodeReader {
 	name: (node: number) => string;
 	flag: (flag: number, node: number) => boolean;
 	type: (node: number) => number;
-	start: (node: number) => number;
-	end: (node: number) => number;
-	range: (node: number) => [number, number];
 	value: (
 		node: number
 	) =>
@@ -17394,6 +17319,9 @@ declare interface JavascriptNodeReader {
 		| boolean
 		| RegExp
 		| { cooked?: null | string; raw: string };
+	start: (node: number) => number;
+	end: (node: number) => number;
+	range: (node: number) => [number, number];
 	fieldCount: (field: number, node: number) => number;
 	field: (i: number, field: number, node: number) => number;
 	textOf: (part: number, node: number) => null | string;
@@ -20388,19 +20316,104 @@ declare interface JavascriptReadOptions {
 }
 
 /**
- * The generic visitor coordinator (`util/SourceProcessor`) bound to the
- * JavaScript `grammar`, which walks the `SyntaxTree` a parse writes.
- * `process(src, { mode: "minify" })` returns `{ code, map }`, printed by the
- * same walk as `minify` prints a source it neither compresses nor mangles,
- * comments left out; without `mode` it only walks. Usage:
- * ```
- * new JavascriptSourceProcessor().use({ [NodeType.CallExpression]: (path) => {} }).processSync(source, { sourceType: "module" });
- * ```
- * @experimental exposed as `webpack.javascript.syntax.SourceProcessor`; unstable API
+ * `SourceProcessor` bound to JavaScript, kept because `schema-utils` constructs
+ * it with no arguments.
+ * @deprecated use `new webpack.SourceProcessor(webpack.javascript.language)`
  */
 declare class JavascriptSourceProcessor<
 	TState = undefined
 > extends SourceProcessor<
+	Language<
+		JavascriptSyntaxPath,
+		number,
+		| undefined
+		| null
+		| string
+		| number
+		| bigint
+		| boolean
+		| RegExp
+		| { cooked?: null | string; raw: string },
+		JavascriptProcessOptions,
+		PrintOptions,
+		AnyParts,
+		Readonly<{
+			Identifier: 1;
+			PrivateIdentifier: 2;
+			Literal: 3;
+			MemberExpression: 4;
+			CallExpression: 5;
+			NewExpression: 6;
+			ExpressionStatement: 7;
+			VariableDeclarator: 8;
+			VariableDeclaration: 9;
+			Property: 10;
+			BinaryExpression: 11;
+			LogicalExpression: 12;
+			AssignmentExpression: 13;
+			AssignmentPattern: 14;
+			BlockStatement: 15;
+			StaticBlock: 16;
+			ClassBody: 17;
+			Program: 18;
+			ReturnStatement: 19;
+			ThrowStatement: 20;
+			AwaitExpression: 21;
+			SpreadElement: 22;
+			RestElement: 23;
+			YieldExpression: 24;
+			UnaryExpression: 25;
+			UpdateExpression: 26;
+			ArrayExpression: 27;
+			ArrayPattern: 28;
+			ObjectExpression: 29;
+			ObjectPattern: 30;
+			ThisExpression: 31;
+			Super: 32;
+			EmptyStatement: 33;
+			DebuggerStatement: 34;
+			FunctionExpression: 35;
+			FunctionDeclaration: 36;
+			ArrowFunctionExpression: 37;
+			IfStatement: 38;
+			ConditionalExpression: 39;
+			ParenthesizedExpression: 40;
+			PropertyDefinition: 41;
+			MethodDefinition: 42;
+			TemplateElement: 43;
+			TemplateLiteral: 44;
+			TaggedTemplateExpression: 45;
+			SequenceExpression: 46;
+			SwitchCase: 47;
+			SwitchStatement: 48;
+			ForStatement: 49;
+			ForInStatement: 50;
+			ForOfStatement: 51;
+			WhileStatement: 52;
+			DoWhileStatement: 53;
+			WithStatement: 54;
+			LabeledStatement: 55;
+			BreakStatement: 56;
+			ContinueStatement: 57;
+			TryStatement: 58;
+			CatchClause: 59;
+			ClassDeclaration: 60;
+			ClassExpression: 61;
+			ChainExpression: 62;
+			ImportDeclaration: 63;
+			ImportSpecifier: 64;
+			ImportDefaultSpecifier: 65;
+			ImportNamespaceSpecifier: 66;
+			ImportAttribute: 67;
+			ImportExpression: 68;
+			ExportNamedDeclaration: 69;
+			ExportDefaultDeclaration: 70;
+			ExportAllDeclaration: 71;
+			ExportSpecifier: 72;
+			MetaProperty: 73;
+		}>
+	>,
+	TState,
 	JavascriptSyntaxPath,
 	number,
 	| undefined
@@ -20411,12 +20424,11 @@ declare class JavascriptSourceProcessor<
 	| boolean
 	| RegExp
 	| { cooked?: null | string; raw: string },
-	JavascriptProcessOptions,
+	JavascriptReadOptions &
+		Omit<MinifyOptions, "format" | "output" | "sourceMap" | "sourceType">,
 	PrintOptions,
 	AnyParts,
-	TState,
-	VisitorMap<JavascriptSyntaxPath & { readonly state: TState }>,
-	JavascriptSyntaxApi
+	VisitorMap<JavascriptSyntaxPath & { readonly state: TState }>
 > {
 	constructor();
 	static EditContext: typeof EditContext;
@@ -20427,26 +20439,6 @@ declare class JavascriptSourceProcessor<
 		writes: DeferredWrite[]
 	) => string;
 	static deferredWrite: (id: number) => string;
-}
-
-/**
- * What a language's syntax module publishes, which a plugin function receives.
- */
-declare interface JavascriptSyntaxApi {
-	/**
-	 * the parser: its node tables (`NodeType`, `Field`, ...) and entry points
-	 */
-	parser: typeof syntaxParserModule_3;
-
-	/**
-	 * the printer
-	 */
-	printer: typeof syntaxPrinterModule_3;
-
-	/**
-	 * webpack's version
-	 */
-	version: string;
 }
 
 /**
@@ -20482,7 +20474,7 @@ declare class JavascriptSyntaxParser extends JavascriptTokenizer {
  * The path every visitor of a JavaScript `SourceProcessor` run receives, its
  * reads defaulting to the node the walk is at; outside a walk it is `A`, read by
  * passing the node a parse returned.
- * @experimental exposed through `webpack.javascript.syntax.SourceProcessor`; unstable API
+ * @experimental exposed through `webpack.javascript.language`; unstable API
  */
 declare abstract class JavascriptSyntaxPath {
 	get node(): number;
@@ -21892,6 +21884,127 @@ declare interface LabelLike {
 	name?: string;
 	statementStart?: number;
 }
+
+/**
+ * A language a `SourceProcessor` runs. A member may be a getter that loads it
+ * on first read: `printer` is read on the first print only, and a promise there
+ * only `processAsync` waits for.
+ */
+declare interface Language<
+	TPath,
+	TNode,
+	TValue = unknown,
+	TProcessOptions = Record<never, never>,
+	TPrintOptions = PrintOptions,
+	TParts extends NodeParts = AnyParts,
+	TNodeType extends Record<string, number> = Record<string, number>
+> {
+	/**
+	 * the language's name, such as `"css"`
+	 */
+	name: string;
+
+	/**
+	 * the node types a visitor map is keyed by, by name
+	 */
+	NodeType: TNodeType;
+
+	/**
+	 * reads the source and fires the visitors, and the printer where a run prints
+	 */
+	parser: Grammar<TPath, TNode, TProcessOptions, TPrintOptions>;
+
+	/**
+	 * writes a node back out
+	 */
+	printer?:
+		| NodePrinter<TPath, TNode, TPrintOptions>
+		| Promise<NodePrinter<TPath, TNode, TPrintOptions>>;
+
+	/**
+	 * the path the visitors receive, which each processor's own path reads through
+	 */
+	path: TPath & NodePathReads<TNode, TValue> & NodePathFields<TNode>;
+}
+type LanguageNode<TLanguage> =
+	TLanguage extends Language<
+		infer P,
+		infer N,
+		infer V,
+		infer O,
+		infer PO,
+		infer PA,
+		infer _T
+	>
+		? N
+		: never;
+type LanguageParts<TLanguage> =
+	TLanguage extends Language<
+		infer P,
+		infer N,
+		infer V,
+		infer O,
+		infer PO,
+		infer PA,
+		infer _T
+	>
+		? PA
+		: never;
+type LanguagePath<TLanguage> =
+	TLanguage extends Language<
+		infer P,
+		infer N,
+		infer V,
+		infer O,
+		infer PO,
+		infer PA,
+		infer _T
+	>
+		? P
+		: never;
+type LanguagePrintOptions<TLanguage> =
+	TLanguage extends Language<
+		infer P,
+		infer N,
+		infer V,
+		infer O,
+		infer PO,
+		infer PA,
+		infer _T
+	>
+		? PO
+		: never;
+type LanguageProcessOptions<TLanguage> =
+	TLanguage extends Language<
+		infer P,
+		infer N,
+		infer V,
+		infer O,
+		infer PO,
+		infer PA,
+		infer _T
+	>
+		? O
+		: never;
+type LanguageValue<TLanguage> =
+	TLanguage extends Language<
+		infer P,
+		infer N,
+		infer V,
+		infer O,
+		infer PO,
+		infer PA,
+		infer _T
+	>
+		? V
+		: never;
+type LanguageVisitorMap<TPath, TParts, TState> = TParts extends CssParts
+	? CssVisitorMap<TState>
+	: TParts extends HtmlParts
+		? HtmlVisitorMap<TState>
+		: TParts extends MarkdownParts
+			? MarkdownVisitorMap<TState>
+			: VisitorMap<TPath & { readonly state: TState }>;
 
 /**
  * The built-in backend's options as the `transport` hook sees them.
@@ -23792,7 +23905,7 @@ type MarkdownNodePath<T = number, S = undefined> = Omit<
 				"25": never;
 				"26": never;
 			},
-			1 | 4 | 2 | 8 | 16 | 128 | 32 | 64
+			1 | 4 | 2 | 8 | 16 | 32 | 64 | 128
 		>,
 		n?: R
 	): boolean;
@@ -23993,7 +24106,7 @@ declare interface MarkdownParseOptions {
 declare interface MarkdownParts {
 	types: MarkdownNodeType;
 	field: 1;
-	flag: 1 | 4 | 2 | 8 | 16 | 128 | 32 | 64;
+	flag: 1 | 4 | 2 | 8 | 16 | 32 | 64 | 128;
 	part: 1 | 4 | 3 | 2;
 	text: 1 | 4 | 3 | 2;
 	fields: {
@@ -24114,7 +24227,7 @@ declare interface MarkdownPrintOptions {
 	/**
 	 * print mode
 	 */
-	mode?: "beautify" | "minify";
+	mode?: "minify" | "beautify";
 }
 declare interface MarkdownProcessOptions {
 	/**
@@ -24142,54 +24255,6 @@ declare interface MarkdownProcessOptions {
 		end: number,
 		severity: ParseErrorSeverity
 	) => void;
-}
-
-/**
- * The generic visitor coordinator bound to the markdown grammar.
- * @experimental exposed as `webpack.markdown.syntax.SourceProcessor`; unstable API
- */
-declare class MarkdownSourceProcessor<
-	TState = undefined
-> extends SourceProcessor<
-	MarkdownSyntaxPath,
-	number,
-	string | number,
-	MarkdownProcessOptions,
-	MarkdownPrintOptions,
-	MarkdownParts,
-	TState,
-	MarkdownVisitorMap<TState>,
-	MarkdownSyntaxApi
-> {
-	constructor();
-	static EditContext: typeof EditContext;
-	static PrintContext: typeof PrintContext;
-	static TextEdits: typeof TextEdits;
-	static declineDeferredWrites: (
-		text: string,
-		writes: DeferredWrite[]
-	) => string;
-	static deferredWrite: (id: number) => string;
-}
-
-/**
- * What a language's syntax module publishes, which a plugin function receives.
- */
-declare interface MarkdownSyntaxApi {
-	/**
-	 * the parser: its node tables (`NodeType`, `Field`, ...) and entry points
-	 */
-	parser: typeof syntaxParserModule_2;
-
-	/**
-	 * the printer
-	 */
-	printer: typeof syntaxPrinterModule_2;
-
-	/**
-	 * webpack's version
-	 */
-	version: string;
 }
 
 /**
@@ -24305,6 +24370,10 @@ declare interface MarkdownTokenCallbacks {
 		severity: "error" | "warning"
 	) => void;
 }
+
+/**
+ * A visitor map whose each visitor's path is typed by its node type and run state.
+ */
 declare interface MarkdownVisitorMap<S = undefined> {
 	"1"?:
 		| VisitorFn<MarkdownNodePath<1, S>>
@@ -27213,8 +27282,6 @@ declare interface NodeParts {
 	 */
 	items: Record<number, number>;
 }
-type NodePath<TNode, TValue> = NodePathReads<TNode, TValue> &
-	NodePathFields<TNode>;
 
 /**
  * Structure read through a language's `Field`, `Flag` and `Part`. Declared as
@@ -31298,6 +31365,21 @@ declare interface PlatformTargetProperties {
 }
 
 /**
+ * What a plugin function receives first.
+ */
+declare interface PluginApi<TLanguage> {
+	/**
+	 * the language the processor runs
+	 */
+	language: TLanguage;
+
+	/**
+	 * webpack's version
+	 */
+	version: string;
+}
+
+/**
  * A run's hook: `pre` before the walk, `post` once it has finished. Either may
  * answer with a promise, which `processAsync` waits for and `processSync` refuses.
  */
@@ -31797,7 +31879,7 @@ declare interface PrintOptions {
 	/**
 	 * the print mode
 	 */
-	mode: "beautify" | "minify";
+	mode: "minify" | "beautify";
 
 	/**
 	 * preferred beautify line width (default 80)
@@ -31839,7 +31921,7 @@ type ProblemType =
 declare interface ProcessAssetsAdditionalOptions {
 	additionalAssets?: boolean | ((assets: CompilationAssets) => void);
 }
-type ProcessMode = "beautify" | "tree" | "minify" | "copy" | "walk";
+type ProcessMode = "minify" | "beautify" | "tree" | "copy" | "walk";
 declare class Profiler {
 	/**
 	 * Creates an instance of Profiler.
@@ -37122,17 +37204,33 @@ declare interface SourcePosition {
  * processor.processSync(source);
  * ```
  */
-declare abstract class SourceProcessor<
-	TPath extends NodePath<TNode, TValue>,
-	TNode,
-	TValue,
-	TProcessOptions = Record<never, never>,
-	TPrintOptions = PrintOptions,
-	TParts extends NodeParts = AnyParts,
+declare class SourceProcessor<
+	TLanguage,
 	TState = undefined,
-	TVisitors = VisitorMap<TPath>,
-	TApi = undefined
+	TPath = LanguagePath<TLanguage>,
+	TNode = LanguageNode<TLanguage>,
+	TValue = LanguageValue<TLanguage>,
+	TProcessOptions = Declared<
+		LanguageProcessOptions<TLanguage>,
+		Record<never, never>
+	>,
+	TPrintOptions = Declared<LanguagePrintOptions<TLanguage>, PrintOptions>,
+	TParts extends NodeParts = Declared<LanguageParts<TLanguage>, AnyParts>,
+	TVisitors = LanguageVisitorMap<TPath, TParts, TState>
 > {
+	constructor(
+		language: TLanguage &
+			Language<
+				TPath,
+				TNode,
+				TValue,
+				TProcessOptions,
+				TPrintOptions,
+				TParts,
+				Record<string, number>
+			>
+	);
+
 	/**
 	 * Register one bucket for several node types, as a map naming each would;
 	 * its path takes only the parts those types have.
@@ -37141,15 +37239,15 @@ declare abstract class SourceProcessor<
 		types: T[],
 		bucket: VisitorBucket<TypedNodePath<TPath, TNode, TParts, T, TState>>
 	): SourceProcessor<
+		TLanguage,
+		TState,
 		TPath,
 		TNode,
 		TValue,
 		TProcessOptions,
 		TPrintOptions,
 		TParts,
-		TState,
-		TVisitors,
-		TApi
+		TVisitors
 	>;
 
 	/**
@@ -37158,7 +37256,7 @@ declare abstract class SourceProcessor<
 	 */
 	use<TOptions>(
 		plugin: SourceProcessorPluginFunction<
-			TApi,
+			PluginApi<TLanguage>,
 			TOptions,
 			TVisitors,
 			TProcessOptions,
@@ -37167,15 +37265,15 @@ declare abstract class SourceProcessor<
 		>,
 		options?: TOptions
 	): SourceProcessor<
+		TLanguage,
+		TState,
 		TPath,
 		TNode,
 		TValue,
 		TProcessOptions,
 		TPrintOptions,
 		TParts,
-		TState,
-		TVisitors,
-		TApi
+		TVisitors
 	>;
 
 	/**
@@ -37190,15 +37288,15 @@ declare abstract class SourceProcessor<
 			PluginState
 		>
 	): SourceProcessor<
+		TLanguage,
+		TState,
 		TPath,
 		TNode,
 		TValue,
 		TProcessOptions,
 		TPrintOptions,
 		TParts,
-		TState,
-		TVisitors,
-		TApi
+		TVisitors
 	>;
 
 	/**
@@ -37209,15 +37307,15 @@ declare abstract class SourceProcessor<
 	use(
 		map: TVisitors
 	): SourceProcessor<
+		TLanguage,
+		TState,
 		TPath,
 		TNode,
 		TValue,
 		TProcessOptions,
 		TPrintOptions,
 		TParts,
-		TState,
-		TVisitors,
-		TApi
+		TVisitors
 	>;
 
 	/**
@@ -37226,15 +37324,15 @@ declare abstract class SourceProcessor<
 	use(
 		map: VisitorMap<TPath>
 	): SourceProcessor<
+		TLanguage,
+		TState,
 		TPath,
 		TNode,
 		TValue,
 		TProcessOptions,
 		TPrintOptions,
 		TParts,
-		TState,
-		TVisitors,
-		TApi
+		TVisitors
 	>;
 
 	/**
@@ -37244,7 +37342,7 @@ declare abstract class SourceProcessor<
 	 */
 	use<TOptions>(
 		plugin: SourceProcessorPluginFunction<
-			TApi,
+			PluginApi<TLanguage>,
 			TOptions,
 			TVisitors,
 			TProcessOptions,
@@ -37253,15 +37351,15 @@ declare abstract class SourceProcessor<
 		>,
 		options?: TOptions
 	): SourceProcessor<
+		TLanguage,
+		TState,
 		TPath,
 		TNode,
 		TValue,
 		TProcessOptions,
 		TPrintOptions,
 		TParts,
-		TState,
-		TVisitors,
-		TApi
+		TVisitors
 	>;
 
 	/**
@@ -37276,15 +37374,15 @@ declare abstract class SourceProcessor<
 			PluginState
 		>
 	): SourceProcessor<
+		TLanguage,
+		TState,
 		TPath,
 		TNode,
 		TValue,
 		TProcessOptions,
 		TPrintOptions,
 		TParts,
-		TState,
-		TVisitors,
-		TApi
+		TVisitors
 	>;
 
 	/**
@@ -37293,15 +37391,15 @@ declare abstract class SourceProcessor<
 	unuse(
 		name: string
 	): SourceProcessor<
+		TLanguage,
+		TState,
 		TPath,
 		TNode,
 		TValue,
 		TProcessOptions,
 		TPrintOptions,
 		TParts,
-		TState,
-		TVisitors,
-		TApi
+		TVisitors
 	>;
 
 	/**
@@ -37319,16 +37417,16 @@ declare abstract class SourceProcessor<
 		input: string,
 		options: TProcessOptions &
 			RunState<TState> &
-			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
+			RunPlugins<PluginApi<TLanguage>, TVisitors, TProcessOptions, TState> & {
 				mode: "tree";
-				print?: "beautify" | "minify";
+				print?: "minify" | "beautify";
 			}
 	): { tree: KeptTree };
 	processSync(
 		input: string,
 		options: TProcessOptions &
 			RunState<TState> &
-			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
+			RunPlugins<PluginApi<TLanguage>, TVisitors, TProcessOptions, TState> & {
 				mode: "copy";
 			} & { source: string; content?: string }
 	): { code: string; map: SourceMap };
@@ -37336,28 +37434,32 @@ declare abstract class SourceProcessor<
 		input: string,
 		options: TProcessOptions &
 			RunState<TState> &
-			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & { mode: "copy" }
+			RunPlugins<PluginApi<TLanguage>, TVisitors, TProcessOptions, TState> & {
+				mode: "copy";
+			}
 	): { code: string; map: undefined };
 	processSync(
 		input: string | KeptTree,
 		options?: TProcessOptions &
 			RunState<TState> &
-			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & { mode?: "walk" }
+			RunPlugins<PluginApi<TLanguage>, TVisitors, TProcessOptions, TState> & {
+				mode?: "walk";
+			}
 	): undefined;
 	processSync(
 		input: string | KeptTree,
 		options: TProcessOptions &
 			RunState<TState> &
-			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
-				mode: "beautify" | "minify";
+			RunPlugins<PluginApi<TLanguage>, TVisitors, TProcessOptions, TState> & {
+				mode: "minify" | "beautify";
 			} & { source: string; content?: string }
 	): { code: string; map: SourceMap };
 	processSync(
 		input: string | KeptTree,
 		options: TProcessOptions &
 			RunState<TState> &
-			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
-				mode: "beautify" | "minify";
+			RunPlugins<PluginApi<TLanguage>, TVisitors, TProcessOptions, TState> & {
+				mode: "minify" | "beautify";
 			}
 	): { code: string; map: undefined };
 
@@ -37369,9 +37471,9 @@ declare abstract class SourceProcessor<
 		input: string | KeptTree,
 		options?: TProcessOptions &
 			RunState<TState> &
-			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
-				mode?: "beautify" | "tree" | "minify" | "copy" | "walk";
-				print?: "beautify" | "minify";
+			RunPlugins<PluginApi<TLanguage>, TVisitors, TProcessOptions, TState> & {
+				mode?: "minify" | "beautify" | "tree" | "copy" | "walk";
+				print?: "minify" | "beautify";
 			}
 	): undefined | { code: string; map?: SourceMap } | { tree: KeptTree };
 
@@ -37392,16 +37494,16 @@ declare abstract class SourceProcessor<
 		input: string,
 		options: TProcessOptions &
 			RunState<TState> &
-			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
+			RunPlugins<PluginApi<TLanguage>, TVisitors, TProcessOptions, TState> & {
 				mode: "tree";
-				print?: "beautify" | "minify";
+				print?: "minify" | "beautify";
 			}
 	): Promise<{ tree: KeptTree }>;
 	processAsync(
 		input: string,
 		options: TProcessOptions &
 			RunState<TState> &
-			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & {
+			RunPlugins<PluginApi<TLanguage>, TVisitors, TProcessOptions, TState> & {
 				mode: "copy";
 			} & { source: string; content?: string }
 	): Promise<{ code: string; map: SourceMap }>;
@@ -37409,20 +37511,24 @@ declare abstract class SourceProcessor<
 		input: string,
 		options: TProcessOptions &
 			RunState<TState> &
-			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & { mode: "copy" }
+			RunPlugins<PluginApi<TLanguage>, TVisitors, TProcessOptions, TState> & {
+				mode: "copy";
+			}
 	): Promise<{ code: string; map: undefined }>;
 	processAsync(
 		input: string | KeptTree,
 		options?: TProcessOptions &
 			RunState<TState> &
-			RunPlugins<TApi, TVisitors, TProcessOptions, TState> & { mode?: "walk" }
+			RunPlugins<PluginApi<TLanguage>, TVisitors, TProcessOptions, TState> & {
+				mode?: "walk";
+			}
 	): Promise<undefined>;
 	processAsync(
 		input: string | KeptTree,
 		options: Omit<TProcessOptions, "renderEmbeddedSource"> &
 			RunState<TState> &
-			RunPlugins<TApi, TVisitors, TProcessOptions, TState> &
-			AsyncRenderer & { mode: "beautify" | "minify" } & {
+			RunPlugins<PluginApi<TLanguage>, TVisitors, TProcessOptions, TState> &
+			AsyncRenderer & { mode: "minify" | "beautify" } & {
 				source: string;
 				content?: string;
 			}
@@ -37431,9 +37537,17 @@ declare abstract class SourceProcessor<
 		input: string | KeptTree,
 		options: Omit<TProcessOptions, "renderEmbeddedSource"> &
 			RunState<TState> &
-			RunPlugins<TApi, TVisitors, TProcessOptions, TState> &
-			AsyncRenderer & { mode: "beautify" | "minify" }
+			RunPlugins<PluginApi<TLanguage>, TVisitors, TProcessOptions, TState> &
+			AsyncRenderer & { mode: "minify" | "beautify" }
 	): Promise<{ code: string; map: undefined }>;
+	static EditContext: typeof EditContext;
+	static PrintContext: typeof PrintContext;
+	static TextEdits: typeof TextEdits;
+	static declineDeferredWrites: (
+		text: string,
+		writes: DeferredWrite[]
+	) => string;
+	static deferredWrite: (id: number) => string;
 }
 
 /**
@@ -41296,16 +41410,16 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 			| "ForStatement"
 			| "ForInStatement"
 			| "ForOfStatement"
+			| "AssignmentPattern"
+			| "RestElement"
+			| "ArrayPattern"
+			| "ObjectPattern"
 			| "ParenthesizedExpression"
 			| "ImportSpecifier"
 			| "ImportDefaultSpecifier"
 			| "ImportNamespaceSpecifier"
-			| "ExportSpecifier"
-			| "ObjectPattern"
-			| "ArrayPattern"
-			| "RestElement"
-			| "AssignmentPattern"
 			| "ImportAttribute"
+			| "ExportSpecifier"
 	>(node: any, type: T): any;
 
 	/**
@@ -43884,6 +43998,96 @@ declare namespace exports {
 			export let getTypes: () => string[];
 			export let filter: (name: string) => boolean;
 		}
+		export const language: Language<
+			JavascriptSyntaxPath,
+			number,
+			| undefined
+			| null
+			| string
+			| number
+			| bigint
+			| boolean
+			| RegExp
+			| { cooked?: null | string; raw: string },
+			JavascriptProcessOptions,
+			PrintOptions,
+			AnyParts,
+			Readonly<{
+				Identifier: 1;
+				PrivateIdentifier: 2;
+				Literal: 3;
+				MemberExpression: 4;
+				CallExpression: 5;
+				NewExpression: 6;
+				ExpressionStatement: 7;
+				VariableDeclarator: 8;
+				VariableDeclaration: 9;
+				Property: 10;
+				BinaryExpression: 11;
+				LogicalExpression: 12;
+				AssignmentExpression: 13;
+				AssignmentPattern: 14;
+				BlockStatement: 15;
+				StaticBlock: 16;
+				ClassBody: 17;
+				Program: 18;
+				ReturnStatement: 19;
+				ThrowStatement: 20;
+				AwaitExpression: 21;
+				SpreadElement: 22;
+				RestElement: 23;
+				YieldExpression: 24;
+				UnaryExpression: 25;
+				UpdateExpression: 26;
+				ArrayExpression: 27;
+				ArrayPattern: 28;
+				ObjectExpression: 29;
+				ObjectPattern: 30;
+				ThisExpression: 31;
+				Super: 32;
+				EmptyStatement: 33;
+				DebuggerStatement: 34;
+				FunctionExpression: 35;
+				FunctionDeclaration: 36;
+				ArrowFunctionExpression: 37;
+				IfStatement: 38;
+				ConditionalExpression: 39;
+				ParenthesizedExpression: 40;
+				PropertyDefinition: 41;
+				MethodDefinition: 42;
+				TemplateElement: 43;
+				TemplateLiteral: 44;
+				TaggedTemplateExpression: 45;
+				SequenceExpression: 46;
+				SwitchCase: 47;
+				SwitchStatement: 48;
+				ForStatement: 49;
+				ForInStatement: 50;
+				ForOfStatement: 51;
+				WhileStatement: 52;
+				DoWhileStatement: 53;
+				WithStatement: 54;
+				LabeledStatement: 55;
+				BreakStatement: 56;
+				ContinueStatement: 57;
+				TryStatement: 58;
+				CatchClause: 59;
+				ClassDeclaration: 60;
+				ClassExpression: 61;
+				ChainExpression: 62;
+				ImportDeclaration: 63;
+				ImportSpecifier: 64;
+				ImportDefaultSpecifier: 65;
+				ImportNamespaceSpecifier: 66;
+				ImportAttribute: 67;
+				ImportExpression: 68;
+				ExportNamedDeclaration: 69;
+				ExportDefaultDeclaration: 70;
+				ExportAllDeclaration: 71;
+				ExportSpecifier: 72;
+				MetaProperty: 73;
+			}>
+		>;
 		export namespace syntax {
 			/** exposed as `webpack.javascript.syntax.parser`; unstable API @experimental */ export namespace parser {
 				export let A: JavascriptSyntaxPath;
@@ -44350,7 +44554,6 @@ declare namespace exports {
 					WebpackParser
 				};
 			}
-			/** exposed as `webpack.javascript.syntax.version`; unstable API @experimental */ export const version: string;
 			/** exposed as `webpack.javascript.syntax.printer`; unstable API @experimental */ export namespace printer {
 				export let IGNORED_FORMAT_OPTIONS: string[];
 				export let createUnicode: () => {
@@ -44470,7 +44673,7 @@ declare namespace exports {
 				export { ScopeLog, Scope, Variable, Reference, ScopeIdentifier };
 			}
 			export {
-				/** exposed as `webpack.javascript.syntax.SourceProcessor`; unstable API @experimental */ JavascriptSourceProcessor as SourceProcessor
+				/** use `new webpack.SourceProcessor(webpack.javascript.language)` @deprecated exposed as `webpack.javascript.syntax.SourceProcessor`; unstable API @experimental */ JavascriptSourceProcessor as SourceProcessor
 			};
 		}
 		export {
@@ -44751,6 +44954,44 @@ declare namespace exports {
 			export let getEmbeddedTypes: () => string[];
 			export let filter: (name: string) => boolean;
 		}
+		export const language: Language<
+			CssSyntaxPath,
+			number,
+			string | number,
+			CssProcessOptions,
+			CssPrintOptions,
+			CssParts,
+			{
+				Ident: 1;
+				Function: 2;
+				AtKeyword: 3;
+				Hash: 4;
+				String: 5;
+				BadString: 6;
+				Url: 7;
+				BadUrl: 8;
+				Delim: 9;
+				Number: 10;
+				Percentage: 11;
+				Dimension: 12;
+				Whitespace: 13;
+				Colon: 14;
+				Semicolon: 15;
+				Comma: 16;
+				RightParenthesis: 17;
+				RightSquareBracket: 18;
+				RightCurlyBracket: 19;
+				CDO: 20;
+				CDC: 21;
+				SimpleBlock: 22;
+				Declaration: 23;
+				AtRule: 24;
+				QualifiedRule: 25;
+				Stylesheet: 26;
+				Comment: 27;
+				Raw: 28;
+			}
+		>;
 		export namespace syntax {
 			/** exposed as `webpack.css.syntax.parser`; unstable API @experimental */ export namespace parser {
 				export let A: CssSyntaxPath;
@@ -44768,36 +45009,36 @@ declare namespace exports {
 				}
 				export let KEYFRAMES_AT_RULE_RE: RegExp;
 				export let LIGHT_PROPERTY: "--webpack-light";
-				export namespace NodeType {
-					export let Ident: 1;
-					export let Function: 2;
-					export let AtKeyword: 3;
-					export let Hash: 4;
-					export let String: 5;
-					export let BadString: 6;
-					export let Url: 7;
-					export let BadUrl: 8;
-					export let Delim: 9;
-					export let Number: 10;
-					export let Percentage: 11;
-					export let Dimension: 12;
-					export let Whitespace: 13;
-					export let Colon: 14;
-					export let Semicolon: 15;
-					export let Comma: 16;
-					export let RightParenthesis: 17;
-					export let RightSquareBracket: 18;
-					export let RightCurlyBracket: 19;
-					export let CDO: 20;
-					export let CDC: 21;
-					export let SimpleBlock: 22;
-					export let Declaration: 23;
-					export let AtRule: 24;
-					export let QualifiedRule: 25;
-					export let Stylesheet: 26;
-					export let Comment: 27;
-					export let Raw: 28;
-				}
+				export let NodeType: {
+					Ident: 1;
+					Function: 2;
+					AtKeyword: 3;
+					Hash: 4;
+					String: 5;
+					BadString: 6;
+					Url: 7;
+					BadUrl: 8;
+					Delim: 9;
+					Number: 10;
+					Percentage: 11;
+					Dimension: 12;
+					Whitespace: 13;
+					Colon: 14;
+					Semicolon: 15;
+					Comma: 16;
+					RightParenthesis: 17;
+					RightSquareBracket: 18;
+					RightCurlyBracket: 19;
+					CDO: 20;
+					CDC: 21;
+					SimpleBlock: 22;
+					Declaration: 23;
+					AtRule: 24;
+					QualifiedRule: 25;
+					Stylesheet: 26;
+					Comment: 27;
+					Raw: 28;
+				};
 				export namespace Part {
 					export let name: 1;
 					export let value: 2;
@@ -44946,14 +45187,12 @@ declare namespace exports {
 				};
 				export { CssSyntaxParser as Parser, CssTokenizer as Tokenizer };
 			}
-			/** exposed as `webpack.css.syntax.version`; unstable API @experimental */ export const version: string;
 			/** exposed as `webpack.css.syntax.printer`; unstable API @experimental */ export namespace printer {
 				export let printer: (
 					path: CssSyntaxPath,
 					writer: PrintContext<CssSyntaxPath, number, CssPrintOptions>
 				) => string;
 			}
-			export { CssSourceProcessor as SourceProcessor };
 		}
 		export { CssLoadingRuntimeModule, CssModulesPlugin };
 	}
@@ -45025,6 +45264,24 @@ declare namespace exports {
 			export let formatBanner: (banner: string) => string;
 			export let getBannerPosition: () => "end";
 		}
+		export const language: Language<
+			HtmlSyntaxPath,
+			number,
+			string,
+			HtmlProcessOptions,
+			HtmlPrintOptions,
+			HtmlParts,
+			{
+				Document: 1;
+				DocumentFragment: 2;
+				Element: 3;
+				Text: 4;
+				Comment: 5;
+				Doctype: 6;
+				ProcessingInstruction: 7;
+				Attribute: 8;
+			}
+		>;
 		export namespace syntax {
 			/** exposed as `webpack.html.syntax.parser`; unstable API @experimental */ export namespace parser {
 				export let A: HtmlSyntaxPath;
@@ -45047,16 +45304,16 @@ declare namespace exports {
 					export let SVG: 2;
 					export let XML: 3;
 				}
-				export namespace NodeType {
-					export let Document: 1;
-					export let DocumentFragment: 2;
-					export let Element: 3;
-					export let Text: 4;
-					export let Comment: 5;
-					export let Doctype: 6;
-					export let ProcessingInstruction: 7;
-					export let Attribute: 8;
-				}
+				export let NodeType: {
+					Document: 1;
+					DocumentFragment: 2;
+					Element: 3;
+					Text: 4;
+					Comment: 5;
+					Doctype: 6;
+					ProcessingInstruction: 7;
+					Attribute: 8;
+				};
 				export namespace Part {
 					export let name: 1;
 					export let value: 2;
@@ -45160,14 +45417,12 @@ declare namespace exports {
 				export let xmlCharacterData: (text: string, cdata?: boolean) => string;
 				export { HtmlSyntaxParser as Parser };
 			}
-			/** exposed as `webpack.html.syntax.version`; unstable API @experimental */ export const version: string;
 			/** exposed as `webpack.html.syntax.printer`; unstable API @experimental */ export namespace printer {
 				export let printer: (
 					path: HtmlSyntaxPath,
 					writer: PrintContext<HtmlSyntaxPath, number, HtmlPrintOptions>
 				) => string;
 			}
-			export { HtmlSourceProcessor as SourceProcessor };
 		}
 		export function xmlMinify<T extends string | Buffer>(
 			input: { [index: string]: T },
@@ -45207,6 +45462,42 @@ declare namespace exports {
 		export { HtmlModulesPlugin };
 	}
 	export namespace markdown {
+		export const language: Language<
+			MarkdownSyntaxPath,
+			number,
+			string | number,
+			MarkdownProcessOptions,
+			MarkdownPrintOptions,
+			MarkdownParts,
+			{
+				Root: 1;
+				Paragraph: 2;
+				Heading: 3;
+				ThematicBreak: 4;
+				Blockquote: 5;
+				List: 6;
+				ListItem: 7;
+				Code: 8;
+				Text: 9;
+				Emphasis: 10;
+				Strong: 11;
+				InlineCode: 12;
+				Link: 13;
+				Image: 14;
+				Break: 15;
+				Html: 16;
+				Definition: 17;
+				LinkReference: 18;
+				ImageReference: 19;
+				Frontmatter: 20;
+				Delete: 21;
+				Table: 22;
+				TableRow: 23;
+				TableCell: 24;
+				FootnoteDefinition: 25;
+				FootnoteReference: 26;
+			}
+		>;
 		export namespace syntax {
 			/** exposed as `webpack.markdown.syntax.parser`; unstable API @experimental */ export namespace parser {
 				export let A: MarkdownSyntaxPath;
@@ -45223,34 +45514,34 @@ declare namespace exports {
 					export let underscore: 64;
 					export let task: 128;
 				}
-				export namespace NodeType {
-					export let Root: 1;
-					export let Paragraph: 2;
-					export let Heading: 3;
-					export let ThematicBreak: 4;
-					export let Blockquote: 5;
-					export let List: 6;
-					export let ListItem: 7;
-					export let Code: 8;
-					export let Text: 9;
-					export let Emphasis: 10;
-					export let Strong: 11;
-					export let InlineCode: 12;
-					export let Link: 13;
-					export let Image: 14;
-					export let Break: 15;
-					export let Html: 16;
-					export let Definition: 17;
-					export let LinkReference: 18;
-					export let ImageReference: 19;
-					export let Frontmatter: 20;
-					export let Delete: 21;
-					export let Table: 22;
-					export let TableRow: 23;
-					export let TableCell: 24;
-					export let FootnoteDefinition: 25;
-					export let FootnoteReference: 26;
-				}
+				export let NodeType: {
+					Root: 1;
+					Paragraph: 2;
+					Heading: 3;
+					ThematicBreak: 4;
+					Blockquote: 5;
+					List: 6;
+					ListItem: 7;
+					Code: 8;
+					Text: 9;
+					Emphasis: 10;
+					Strong: 11;
+					InlineCode: 12;
+					Link: 13;
+					Image: 14;
+					Break: 15;
+					Html: 16;
+					Definition: 17;
+					LinkReference: 18;
+					ImageReference: 19;
+					Frontmatter: 20;
+					Delete: 21;
+					Table: 22;
+					TableRow: 23;
+					TableCell: 24;
+					FootnoteDefinition: 25;
+					FootnoteReference: 26;
+				};
 				export namespace Part {
 					export let url: 1;
 					export let title: 2;
@@ -45342,14 +45633,12 @@ declare namespace exports {
 					MarkdownSyntaxTree as SyntaxTree
 				};
 			}
-			/** exposed as `webpack.markdown.syntax.version`; unstable API @experimental */ export const version: string;
 			/** exposed as `webpack.markdown.syntax.printer`; unstable API @experimental */ export namespace printer {
 				export let printer: (
 					path: MarkdownSyntaxPath,
 					writer: PrintContext<MarkdownSyntaxPath, number, MarkdownPrintOptions>
 				) => string;
 			}
-			export { MarkdownSourceProcessor as SourceProcessor };
 		}
 	}
 	export namespace library {
@@ -45906,6 +46195,7 @@ declare namespace exports {
 		EntryPlugin as SingleEntryPlugin,
 		SSRManifestPlugin,
 		SourceMapDevToolPlugin,
+		SourceProcessor,
 		Stats,
 		ManifestPlugin,
 		Template,
@@ -46024,955 +46314,6 @@ declare namespace exports {
 		RawLoaderDefinitionFunction,
 		LoaderContextLibIndex as LoaderContext
 	};
-}
-declare namespace syntaxParserModule_1 {
-	export let A: HtmlSyntaxPath;
-	export let EMBEDDED_STYLESHEET: "embedded-stylesheet";
-	export let FLAG_FOSTER_REGION: 128;
-	export let FOREIGN_ELEMENT: "foreign-element";
-	export namespace Field {
-		export let attributes: 1;
-		export let content: 2;
-		export let childNodes: 3;
-	}
-	export namespace Flag {
-		export let mathml: 1;
-		export let svg: 2;
-		export let selfClosing: 4;
-	}
-	export namespace Namespace {
-		export let HTML: 0;
-		export let MathML: 1;
-		export let SVG: 2;
-		export let XML: 3;
-	}
-	export namespace NodeType {
-		export let Document: 1;
-		export let DocumentFragment: 2;
-		export let Element: 3;
-		export let Text: 4;
-		export let Comment: 5;
-		export let Doctype: 6;
-		export let ProcessingInstruction: 7;
-		export let Attribute: 8;
-	}
-	export namespace Part {
-		export let name: 1;
-		export let value: 2;
-		export let content: 3;
-		export let startTag: 4;
-		export let endTag: 5;
-		export let publicId: 6;
-		export let systemId: 7;
-	}
-	export namespace Quote {
-		export let None: 0;
-		export let Double: 1;
-		export let Single: 2;
-	}
-	export let asciiLowercase: (value: string) => string;
-	export let attributeList: (n: number) => HtmlAttribute[];
-	export let baseTag: (
-		base:
-			| string
-			| {
-					/**
-					 * Value for the `href` attribute of the `<base>` element.
-					 */
-					href: string;
-					/**
-					 * Value for the `target` attribute of the `<base>` element (e.g. `"_blank"`).
-					 */
-					target?: string;
-			  }
-	) => string;
-	export let buildHeadTags: (opts: OutputHtmlOptions) => string;
-	export let collapseWhitespaceRuns: (s: string) => string;
-	export let declaredCharset: (input: string) => undefined | string;
-	export let declaredEncoding: (input: string) => undefined | "utf8" | "other";
-	export let declaresUtf8: (input: string) => boolean;
-	export let decodeEntities: _functionSyntaxCore;
-	export let decodeXmlAttribute: (value: string) => string;
-	export let decodeXmlEntities: (value: string) => string;
-	export let escapeAttribute: (
-		s: string,
-		delimiter?: number,
-		minimal?: boolean
-	) => string;
-	export let escapeText: (s: string) => string;
-	export let escapeXmlAttribute: (value: string, quote: string) => string;
-	export let escapeXmlText: (data: string) => string;
-	export let grammar: (
-		input: string | KeptTree,
-		visitors: CompiledVisitorBucket<HtmlSyntaxPath>[],
-		writer: undefined | PrintContext<HtmlSyntaxPath, number, HtmlPrintOptions>,
-		options: HtmlProcessOptions,
-		path?: HtmlSyntaxPath
-	) => undefined | HtmlSyntaxTree;
-	export let isAllAsciiWhitespace: (s: string) => boolean;
-	export let isAsciiAlphanumeric: (cc: number) => boolean;
-	export let isAsciiWhitespace: (cc: number) => boolean;
-	export let isXmlWellFormedText: (raw: string) => boolean;
-	export let keepTemplateOpenersEscaped: (
-		text: string,
-		source: string,
-		isAttribute: boolean,
-		dropsText?: boolean
-	) => string;
-	export let metaTag: (name: string, content: string) => string;
-	export let namespaceOf: (el: number) => number;
-	export let parseCssUrls: (input: string) => [string, number, number][];
-	export let parseHtml: (
-		input: string,
-		pos?: number,
-		options?: HtmlParseOptions
-	) => number;
-	export let parseMsapplicationTask: (
-		input: string
-	) => [string, number, number][];
-	export let parseSrc: (input: string) => [string, number, number][];
-	export let parseSrcset: (input: string) => [string, number, number][];
-	export let pickTransforms: (
-		options: HtmlTransformOptions
-	) => undefined | HtmlTransformOptions;
-	export let readParsedTree: (tree: HtmlSyntaxTree) => void;
-	export let sheetClosing: (
-		css: string,
-		closesCustom?: boolean
-	) => null | string;
-	export let startsWithAsciiWhitespace: (s: string) => boolean;
-	export let stripAsciiWhitespace: (value: string) => string;
-	export let takeParsedTree: () => null | HtmlSyntaxTree;
-	export let tokenize: (
-		input: string,
-		pos?: number,
-		callbacks?: HtmlTokenCallbacks
-	) => number;
-	export let tokenizeXml: (
-		input: string,
-		pos?: number,
-		callbacks?: HtmlTokenCallbacks
-	) => number;
-	export let xmlCharacterData: (text: string, cdata?: boolean) => string;
-	export { HtmlSyntaxParser as Parser };
-}
-declare namespace syntaxParserModule_2 {
-	export let A: MarkdownSyntaxPath;
-	export namespace Field {
-		export let children: 1;
-	}
-	export namespace Flag {
-		export let ordered: 1;
-		export let setext: 2;
-		export let spread: 4;
-		export let indented: 8;
-		export let autolink: 16;
-		export let email: 32;
-		export let underscore: 64;
-		export let task: 128;
-	}
-	export namespace NodeType {
-		export let Root: 1;
-		export let Paragraph: 2;
-		export let Heading: 3;
-		export let ThematicBreak: 4;
-		export let Blockquote: 5;
-		export let List: 6;
-		export let ListItem: 7;
-		export let Code: 8;
-		export let Text: 9;
-		export let Emphasis: 10;
-		export let Strong: 11;
-		export let InlineCode: 12;
-		export let Link: 13;
-		export let Image: 14;
-		export let Break: 15;
-		export let Html: 16;
-		export let Definition: 17;
-		export let LinkReference: 18;
-		export let ImageReference: 19;
-		export let Frontmatter: 20;
-		export let Delete: 21;
-		export let Table: 22;
-		export let TableRow: 23;
-		export let TableCell: 24;
-		export let FootnoteDefinition: 25;
-		export let FootnoteReference: 26;
-	}
-	export namespace Part {
-		export let url: 1;
-		export let title: 2;
-		export let lang: 3;
-		export let meta: 4;
-	}
-	export namespace ReferenceType {
-		export let full: 0;
-		export let collapsed: 1;
-		export let shortcut: 2;
-	}
-	export let TOKEN_NAME: Map<number, string>;
-	export namespace TokenType {
-		export let lineEnding: 1;
-		export let lineEndingBlank: 2;
-		export let atxHeading: 3;
-		export let atxHeadingSequence: 4;
-		export let atxHeadingText: 5;
-		export let thematicBreak: 6;
-		export let codeFenced: 7;
-		export let codeFencedFence: 8;
-		export let codeFencedFenceSequence: 9;
-		export let codeFencedFenceInfo: 10;
-		export let codeFencedValue: 11;
-		export let blockQuote: 12;
-		export let blockQuotePrefix: 13;
-		export let listOrdered: 14;
-		export let listUnordered: 15;
-		export let listItem: 16;
-		export let listItemPrefix: 17;
-		export let listItemMarker: 18;
-		export let listItemValue: 19;
-		export let paragraph: 20;
-		export let chunkText: 21;
-		export let data: 22;
-		export let characterEscape: 23;
-		export let codeText: 24;
-		export let codeTextSequence: 25;
-		export let codeTextData: 26;
-		export let emphasis: 27;
-		export let strong: 28;
-		export let attentionSequence: 29;
-		export let link: 30;
-		export let labelImage: 31;
-		export let labelLink: 32;
-		export let labelMarker: 33;
-		export let labelText: 34;
-		export let resource: 35;
-		export let resourceDestination: 36;
-		export let resourceTitle: 37;
-		export let hardBreakEscape: 38;
-		export let hardBreakTrailing: 39;
-		export let setextHeading: 40;
-		export let setextHeadingLine: 41;
-		export let htmlFlow: 42;
-		export let htmlText: 43;
-		export let codeIndented: 44;
-		export let autolink: 45;
-		export let autolinkProtocol: 46;
-		export let autolinkEmail: 47;
-	}
-	export let checkedOf: (n: number) => null | boolean;
-	export let grammar: (
-		input: string | KeptTree,
-		visitors: CompiledVisitorBucket<MarkdownSyntaxPath>[],
-		writer:
-			| undefined
-			| PrintContext<MarkdownSyntaxPath, number, MarkdownPrintOptions>,
-		options: MarkdownProcessOptions,
-		path?: MarkdownSyntaxPath
-	) => undefined | MarkdownSyntaxTree;
-	export let parseMarkdown: (
-		input: string,
-		pos?: number,
-		options?: MarkdownParseOptions
-	) => number;
-	export let readParsedTree: (tree: MarkdownSyntaxTree) => void;
-	export let referenceTypeOf: (n: number) => "full" | "collapsed" | "shortcut";
-	export let takeParsedTree: () => MarkdownSyntaxTree;
-	export let tokenize: (
-		input: string,
-		pos?: number,
-		callbacks?: MarkdownTokenCallbacks
-	) => number;
-	export { MarkdownSyntaxParser as Parser, MarkdownSyntaxTree as SyntaxTree };
-}
-declare namespace syntaxParserModule_3 {
-	export let A: JavascriptSyntaxPath;
-	export let Field: Readonly<{
-		object: 1;
-		property: 2;
-		callee: 3;
-		arguments: 4;
-		expression: 5;
-		id: 6;
-		init: 7;
-		declarations: 8;
-		key: 9;
-		value: 10;
-		left: 11;
-		right: 12;
-		body: 13;
-		argument: 14;
-		elements: 15;
-		properties: 16;
-		params: 17;
-		test: 18;
-		consequent: 19;
-		alternate: 20;
-		expressions: 21;
-		quasis: 22;
-		tag: 23;
-		quasi: 24;
-		discriminant: 25;
-		cases: 26;
-		update: 27;
-		label: 28;
-		block: 29;
-		handler: 30;
-		finalizer: 31;
-		param: 32;
-		superClass: 33;
-		specifiers: 34;
-		source: 35;
-		attributes: 36;
-		imported: 37;
-		local: 38;
-		options: 39;
-		declaration: 40;
-		exported: 41;
-		meta: 42;
-	}>;
-	export let Flag: Readonly<{
-		computed: 1;
-		optional: 2;
-		method: 4;
-		shorthand: 8;
-		delegate: 16;
-		prefix: 32;
-		expression: 64;
-		generator: 128;
-		async: 256;
-		static: 512;
-		tail: 1024;
-		await: 2048;
-	}>;
-	export let NodeType: Readonly<{
-		Identifier: 1;
-		PrivateIdentifier: 2;
-		Literal: 3;
-		MemberExpression: 4;
-		CallExpression: 5;
-		NewExpression: 6;
-		ExpressionStatement: 7;
-		VariableDeclarator: 8;
-		VariableDeclaration: 9;
-		Property: 10;
-		BinaryExpression: 11;
-		LogicalExpression: 12;
-		AssignmentExpression: 13;
-		AssignmentPattern: 14;
-		BlockStatement: 15;
-		StaticBlock: 16;
-		ClassBody: 17;
-		Program: 18;
-		ReturnStatement: 19;
-		ThrowStatement: 20;
-		AwaitExpression: 21;
-		SpreadElement: 22;
-		RestElement: 23;
-		YieldExpression: 24;
-		UnaryExpression: 25;
-		UpdateExpression: 26;
-		ArrayExpression: 27;
-		ArrayPattern: 28;
-		ObjectExpression: 29;
-		ObjectPattern: 30;
-		ThisExpression: 31;
-		Super: 32;
-		EmptyStatement: 33;
-		DebuggerStatement: 34;
-		FunctionExpression: 35;
-		FunctionDeclaration: 36;
-		ArrowFunctionExpression: 37;
-		IfStatement: 38;
-		ConditionalExpression: 39;
-		ParenthesizedExpression: 40;
-		PropertyDefinition: 41;
-		MethodDefinition: 42;
-		TemplateElement: 43;
-		TemplateLiteral: 44;
-		TaggedTemplateExpression: 45;
-		SequenceExpression: 46;
-		SwitchCase: 47;
-		SwitchStatement: 48;
-		ForStatement: 49;
-		ForInStatement: 50;
-		ForOfStatement: 51;
-		WhileStatement: 52;
-		DoWhileStatement: 53;
-		WithStatement: 54;
-		LabeledStatement: 55;
-		BreakStatement: 56;
-		ContinueStatement: 57;
-		TryStatement: 58;
-		CatchClause: 59;
-		ClassDeclaration: 60;
-		ClassExpression: 61;
-		ChainExpression: 62;
-		ImportDeclaration: 63;
-		ImportSpecifier: 64;
-		ImportDefaultSpecifier: 65;
-		ImportNamespaceSpecifier: 66;
-		ImportAttribute: 67;
-		ImportExpression: 68;
-		ExportNamedDeclaration: 69;
-		ExportDefaultDeclaration: 70;
-		ExportAllDeclaration: 71;
-		ExportSpecifier: 72;
-		MetaProperty: 73;
-	}>;
-	export let Part: Readonly<{
-		raw: 1;
-		directive: 2;
-		kind: 3;
-		operator: 4;
-		sourceType: 5;
-		phase: 6;
-	}>;
-	export let STATEMENT_TYPES_WITHOUT_BINDINGS: Set<string>;
-	export let codePointToString: (code: number) => string;
-	export let collectCjsRequireSpecifiers: (
-		source: string,
-		options?: { typescript?: boolean }
-	) => Set<string>;
-	export let collectEsmImportSpecifiers: (
-		source: string,
-		options?: { typescript?: boolean }
-	) => Map<string, boolean>;
-	export namespace defaultOptions {
-		export let ecmaVersion: null;
-		export let sourceType: string;
-		export let strict: boolean;
-		export let onInsertedSemicolon: null;
-		export let onTrailingComma: null;
-		export let allowReserved: null;
-		export let allowReturnOutsideFunction: boolean;
-		export let allowImportExportEverywhere: boolean;
-		export let allowAwaitOutsideFunction: null;
-		export let allowSuperOutsideMethod: null;
-		export let allowHashBang: boolean;
-		export let checkPrivateFields: boolean;
-		export let locations: boolean;
-		export let onToken: null;
-		export let onTokenRead: null;
-		export let onComment: null;
-		export let ranges: boolean;
-		export let sourceFile: null;
-		export let preserveParens: boolean;
-	}
-	export let fromEstreeObject: (program: Program, input: string) => number;
-	export let getLineInfo: (input: string, offset: number) => Position;
-	export let getOptions: (
-		opts?: null | Partial<OptionsSyntaxParser>
-	) => ResolvedOptionsSyntaxParser;
-	export let grammar: (
-		input: string | KeptTree,
-		visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
-		writer: undefined | PrintContext<JavascriptSyntaxPath, number>,
-		options: JavascriptProcessOptions,
-		path?: JavascriptSyntaxPath
-	) => undefined | { release: () => void };
-	export let hasOctalEscape: (raw: string) => boolean;
-	export let isIdentifierChar: (code: number, astral?: boolean) => boolean;
-	export let isIdentifierStart: (code: number, astral?: boolean) => boolean;
-	export let isNewLine: (code: number) => boolean;
-	export let isWalkingSyntaxTree: () => boolean;
-	export let keywordTypes: Record<string, TokenType>;
-	export let lazyObjectOfSource: (
-		source: LazySource,
-		node: number
-	) =>
-		| null
-		| ImportDeclaration
-		| ExportNamedDeclaration
-		| ExportAllDeclaration
-		| ImportExpressionImport
-		| UnaryExpression
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassDeclaration
-		| ClassExpression
-		| ClassBody
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
-		| ArrayExpression
-		| ArrowFunctionExpression
-		| AssignmentExpression
-		| AwaitExpression
-		| BinaryExpression
-		| SimpleCallExpression
-		| NewExpression
-		| ChainExpression
-		| ConditionalExpression
-		| FunctionExpression
-		| LogicalExpression
-		| MemberExpression
-		| MetaProperty
-		| ObjectExpression
-		| SequenceExpression
-		| TaggedTemplateExpression
-		| TemplateLiteral
-		| ThisExpression
-		| UpdateExpression
-		| YieldExpression
-		| FunctionDeclaration
-		| MethodDefinition
-		| ExportDefaultDeclaration
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
-		| PrivateIdentifier
-		| Program
-		| PropertyDefinition
-		| SpreadElement
-		| ExpressionStatement
-		| BlockStatement
-		| StaticBlock
-		| EmptyStatement
-		| DebuggerStatement
-		| WithStatement
-		| ReturnStatement
-		| LabeledStatement
-		| BreakStatement
-		| ContinueStatement
-		| IfStatement
-		| SwitchStatement
-		| ThrowStatement
-		| TryStatement
-		| WhileStatement
-		| DoWhileStatement
-		| ForStatement
-		| ForInStatement
-		| ForOfStatement
-		| VariableDeclaration
-		| Super
-		| SwitchCase
-		| TemplateElement
-		| VariableDeclarator;
-	export let lineBreak: RegExp;
-	export let nextLineBreak: (
-		code: string,
-		from: number,
-		end?: number
-	) => number;
-	export let nonASCIIwhitespace: RegExp;
-	export let parseErrorCode: (
-		message: string,
-		input?: string,
-		pos?: number,
-		strict?: boolean
-	) => string;
-	export let parseProgram: _functionSyntaxParser;
-	export let parsedTree: () => null | JavascriptSyntaxTree;
-	export let printEarlyIn: (early: Map<number, number>) => void;
-	export let readParsedTree: (
-		tree: JavascriptSyntaxTree,
-		input: string
-	) => void;
-	export let releaseParserCaches: () => void;
-	export let syntaxTreeOfEstree: (
-		program: NodeEstreeIndex,
-		input: string
-	) => { tree: JavascriptSyntaxTree; program: number };
-	export let takeParsedTree: () => null | JavascriptSyntaxTree;
-	export let toEstreeObject: (
-		node: number,
-		options?: EstreeObjectOptions
-	) =>
-		| null
-		| ImportDeclaration
-		| ExportNamedDeclaration
-		| ExportAllDeclaration
-		| ImportExpressionImport
-		| UnaryExpression
-		| AssignmentProperty
-		| Property
-		| CatchClause
-		| ClassDeclaration
-		| ClassExpression
-		| ClassBody
-		| Identifier
-		| SimpleLiteral
-		| RegExpLiteral
-		| BigIntLiteral
-		| ArrayExpression
-		| ArrowFunctionExpression
-		| AssignmentExpression
-		| AwaitExpression
-		| BinaryExpression
-		| SimpleCallExpression
-		| NewExpression
-		| ChainExpression
-		| ConditionalExpression
-		| FunctionExpression
-		| LogicalExpression
-		| MemberExpression
-		| MetaProperty
-		| ObjectExpression
-		| SequenceExpression
-		| TaggedTemplateExpression
-		| TemplateLiteral
-		| ThisExpression
-		| UpdateExpression
-		| YieldExpression
-		| FunctionDeclaration
-		| MethodDefinition
-		| ExportDefaultDeclaration
-		| ImportSpecifier
-		| ImportDefaultSpecifier
-		| ImportNamespaceSpecifier
-		| ExportSpecifier
-		| ObjectPattern
-		| ArrayPattern
-		| RestElement
-		| AssignmentPattern
-		| PrivateIdentifier
-		| Program
-		| PropertyDefinition
-		| SpreadElement
-		| ExpressionStatement
-		| BlockStatement
-		| StaticBlock
-		| EmptyStatement
-		| DebuggerStatement
-		| WithStatement
-		| ReturnStatement
-		| LabeledStatement
-		| BreakStatement
-		| ContinueStatement
-		| IfStatement
-		| SwitchStatement
-		| ThrowStatement
-		| TryStatement
-		| WhileStatement
-		| DoWhileStatement
-		| ForStatement
-		| ForInStatement
-		| ForOfStatement
-		| VariableDeclaration
-		| Super
-		| SwitchCase
-		| TemplateElement
-		| VariableDeclarator;
-	export namespace tokContexts {
-		export let bStat: TokContext;
-		export let bExpr: TokContext;
-		export let bTmpl: TokContext;
-		export let pStat: TokContext;
-		export let pExpr: TokContext;
-		export let qTmpl: TokContext;
-		export let fStat: TokContext;
-		export let fExpr: TokContext;
-		export let fExprGen: TokContext;
-		export let fGen: TokContext;
-	}
-	export namespace tokTypes {
-		export let num: TokenType;
-		export let regexp: TokenType;
-		export let string: TokenType;
-		export let name: TokenType;
-		export let privateId: TokenType;
-		export let eof: TokenType;
-		export let bracketL: TokenType;
-		export let bracketR: TokenType;
-		export let braceL: TokenType;
-		export let braceR: TokenType;
-		export let parenL: TokenType;
-		export let parenR: TokenType;
-		export let comma: TokenType;
-		export let semi: TokenType;
-		export let colon: TokenType;
-		export let dot: TokenType;
-		export let question: TokenType;
-		export let questionDot: TokenType;
-		export let arrow: TokenType;
-		export let template: TokenType;
-		export let invalidTemplate: TokenType;
-		export let ellipsis: TokenType;
-		export let backQuote: TokenType;
-		export let dollarBraceL: TokenType;
-		export let eq: TokenType;
-		export let assign: TokenType;
-		export let incDec: TokenType;
-		export let prefix: TokenType;
-		export let logicalOR: TokenType;
-		export let logicalAND: TokenType;
-		export let bitwiseOR: TokenType;
-		export let bitwiseXOR: TokenType;
-		export let bitwiseAND: TokenType;
-		export let equality: TokenType;
-		export let relational: TokenType;
-		export let bitShift: TokenType;
-		export let plusMin: TokenType;
-		export let modulo: TokenType;
-		export let star: TokenType;
-		export let slash: TokenType;
-		export let starstar: TokenType;
-		export let coalesce: TokenType;
-	}
-	export let walkSyntaxTree: (
-		tree: JavascriptSyntaxTree,
-		program: number,
-		input: string,
-		visitors: CompiledVisitorBucket<JavascriptSyntaxPath>[],
-		writer?: PrintContext<JavascriptSyntaxPath, number>,
-		inlined?: Uint8Array,
-		path?: JavascriptSyntaxPath
-	) => void;
-	export let wordsRegexp: (words: string) => RegExp;
-	export {
-		LEGACY_ASSERT_ATTRIBUTES,
-		JavascriptSyntaxParser as Parser,
-		ParserPosition,
-		ParserSourceLocation,
-		Position,
-		ScopeLog,
-		JavascriptSyntaxTree as SyntaxTree,
-		TokContext,
-		Token,
-		TokenType,
-		WebpackParser
-	};
-}
-declare namespace syntaxParserModule_4 {
-	export let A: CssSyntaxPath;
-	export let DARK_PROPERTY: "--webpack-dark";
-	export namespace Field {
-		export let prelude: 1;
-		export let value: 2;
-		export let declarations: 3;
-		export let rules: 4;
-	}
-	export namespace Flag {
-		export let important: 1;
-		export let integer: 2;
-		export let id: 4;
-	}
-	export let KEYFRAMES_AT_RULE_RE: RegExp;
-	export let LIGHT_PROPERTY: "--webpack-light";
-	export namespace NodeType {
-		export let Ident: 1;
-		export let Function: 2;
-		export let AtKeyword: 3;
-		export let Hash: 4;
-		export let String: 5;
-		export let BadString: 6;
-		export let Url: 7;
-		export let BadUrl: 8;
-		export let Delim: 9;
-		export let Number: 10;
-		export let Percentage: 11;
-		export let Dimension: 12;
-		export let Whitespace: 13;
-		export let Colon: 14;
-		export let Semicolon: 15;
-		export let Comma: 16;
-		export let RightParenthesis: 17;
-		export let RightSquareBracket: 18;
-		export let RightCurlyBracket: 19;
-		export let CDO: 20;
-		export let CDC: 21;
-		export let SimpleBlock: 22;
-		export let Declaration: 23;
-		export let AtRule: 24;
-		export let QualifiedRule: 25;
-		export let Stylesheet: 26;
-		export let Comment: 27;
-		export let Raw: 28;
-	}
-	export namespace Part {
-		export let name: 1;
-		export let value: 2;
-		export let block: 3;
-	}
-	export namespace TokenType {
-		export let Comment: 1;
-		export let Whitespace: 2;
-		export let String: 3;
-		export let BadString: 4;
-		export let Hash: 5;
-		export let Delim: 6;
-		export let LeftParenthesis: 7;
-		export let LeftSquareBracket: 8;
-		export let LeftCurlyBracket: 9;
-		export let RightParenthesis: 10;
-		export let RightSquareBracket: 11;
-		export let RightCurlyBracket: 12;
-		export let Comma: 13;
-		export let Colon: 14;
-		export let Semicolon: 15;
-		export let AtKeyword: 16;
-		export let Function: 17;
-		export let Url: 18;
-		export let BadUrl: 19;
-		export let Ident: 20;
-		export let Number: 21;
-		export let Percentage: 22;
-		export let Dimension: 23;
-		export let CDO: 24;
-		export let CDC: 25;
-		export let EOF: 26;
-	}
-	export let VENDOR_PREFIX: RegExp;
-	export let asciiCaseInsensitiveMatch: (s: string, lit: string) => boolean;
-	export let asciiLowercaseName: (s: string) => string;
-	export let blockTokenOf: (n: number) => SimpleBlockToken;
-	export let buildSkipSet: (nodeTypes: number[]) => Uint8Array;
-	export let closeAtEof: (text: string) => string;
-	export let closePreludeAtEof: (text: string) => string;
-	export let consumeExtraNewline: (
-		cc: number,
-		input: string,
-		pos: number
-	) => number;
-	export let containsSubstitutionFunction: (text: string) => boolean;
-	export let escapeIdentifier: MakeCacheableResult<string> & {
-		bindCache: BindCache<string>;
-	};
-	export let escapeName: (name: string) => string;
-	export let grammar: (
-		input: string | KeptTree,
-		visitors: CompiledVisitorBucket<CssSyntaxPath>[],
-		writer: undefined | PrintContext<CssSyntaxPath, number, CssPrintOptions>,
-		options: CssProcessOptions,
-		path?: CssSyntaxPath
-	) => undefined | CssSyntaxTree;
-	export let hasSubstitutionInSpan: (from: number, to: number) => boolean;
-	export let isAsciiWhitespace: (cc: number) => boolean;
-	export let isDashedIdentifier: (identifier: string) => boolean;
-	export let isDigit: (cc: number) => boolean;
-	export let isHexDigit: (cc: number) => boolean;
-	export let isIdentCodePoint: (cc: number) => boolean;
-	export let isIdentStartCodePoint: (cc: number) => boolean;
-	export let isLetter: (cc: number) => boolean;
-	export let isSimpleIdentifier: (value: string) => boolean;
-	export let normalizeUrl: (str: string, isString: boolean) => string;
-	export let parseABlocksContents: (
-		input: string | CssTokenizer,
-		pos?: number,
-		options?: CssParseOptions
-	) => { decls: number[]; rules: number[] };
-	export let parseACommaSeparatedListOfComponentValues: (
-		input: string | CssTokenizer,
-		pos?: number,
-		options?: CssParseOptions
-	) => number[][];
-	export let parseAComponentValue: (
-		input: string | CssTokenizer,
-		pos?: number,
-		options?: CssParseOptions
-	) => undefined | number;
-	export let parseADeclaration: (
-		input: string | CssTokenizer,
-		pos?: number,
-		options?: CssParseOptions
-	) => undefined | number;
-	export let parseAListOfComponentValues: (
-		input: string | CssTokenizer,
-		pos?: number,
-		options?: CssParseOptions
-	) => number[];
-	export let parseARule: (
-		input: string | CssTokenizer,
-		pos?: number,
-		options?: CssParseOptions
-	) => undefined | number;
-	export let parseAStylesheet: (
-		input: string | CssTokenizer,
-		pos?: number,
-		options?: CssParseOptions
-	) => number;
-	export let parseAStylesheetsContents: (
-		input: string | CssTokenizer,
-		pos?: number,
-		options?: CssParseOptions
-	) => number[];
-	export let pickTransforms: (
-		options: CssTransformOptions
-	) => undefined | CssTransformOptions;
-	export let rangeAsciiCaseInsensitiveMatch: (
-		input: string,
-		start: number,
-		end: number,
-		lit: string
-	) => boolean;
-	export let rangeEquals: (
-		input: string,
-		start: number,
-		end: number,
-		lit: string
-	) => boolean;
-	export let readParsedTree: (tree: CssSyntaxTree) => void;
-	export let readToken: (
-		input: string,
-		pos: number,
-		out: MutableToken
-	) => undefined | MutableToken;
-	export let rulesOf: (n: number) => null | number[];
-	export let skipEscape: (input: string, pos: number) => number;
-	export let takeParsedTree: () => null | CssSyntaxTree;
-	export let terminateIdentifier: (identifier: string) => string;
-	export let toLowerCaseIfNeeded: (s: string) => string;
-	export let tokenize: (
-		input: string,
-		pos?: number,
-		callbacks?: CssTokenCallbacks
-	) => number;
-	export let trimCssWhiteSpace: (text: string) => string;
-	export let unescapeIdentifier: MakeCacheableResult<string> & {
-		bindCache: BindCache<string>;
-	};
-	export { CssSyntaxParser as Parser, CssTokenizer as Tokenizer };
-}
-declare namespace syntaxPrinterModule_1 {
-	export let printer: (
-		path: HtmlSyntaxPath,
-		writer: PrintContext<HtmlSyntaxPath, number, HtmlPrintOptions>
-	) => string;
-}
-declare namespace syntaxPrinterModule_2 {
-	export let printer: (
-		path: MarkdownSyntaxPath,
-		writer: PrintContext<MarkdownSyntaxPath, number, MarkdownPrintOptions>
-	) => string;
-}
-declare namespace syntaxPrinterModule_3 {
-	export let IGNORED_FORMAT_OPTIONS: string[];
-	export let createUnicode: () => {
-		getFullChar: (str: string, pos: number) => string;
-		getFullCharCode: (str: string, pos: number) => number;
-		isBasicIdentifier: (str: string) => boolean;
-		isIdentifierStart: (character: string) => boolean;
-		isIdentifierChar: (character: string) => boolean;
-		isIdentifierStartBroad: (character: string) => boolean;
-		isIdentifierCharBroad: (character: string) => boolean;
-		isIdentifierCharacter: (character: string) => boolean;
-		isIdentifierString: (str: string, allowSurrogates?: boolean) => boolean;
-	};
-	export let getNodePrinter: () => (
-		path: JavascriptSyntaxPath,
-		writer: PrintContext<JavascriptSyntaxPath, number>
-	) => string;
-	export let minifyOptionsKey: (options: JavascriptProcessOptions) => string;
-	export let prepareMinify: _functionSyntaxPrinter;
-	export let printer: (
-		path: JavascriptSyntaxPath,
-		writer: PrintContext<JavascriptSyntaxPath, number>
-	) => string;
-	export let readsMinifyOptions: (options: JavascriptProcessOptions) => boolean;
-}
-declare namespace syntaxPrinterModule_4 {
-	export let printer: (
-		path: CssSyntaxPath,
-		writer: PrintContext<CssSyntaxPath, number, CssPrintOptions>
-	) => string;
 }
 
 export = exports;

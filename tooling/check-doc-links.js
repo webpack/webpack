@@ -11,7 +11,7 @@ const http = require("http");
 const https = require("https");
 const path = require("path");
 // eslint-disable-next-line import-x/no-extraneous-dependencies -- tooling checks this checkout through its public API
-const { html, markdown } = require("webpack");
+const { SourceProcessor, html, markdown } = require("webpack");
 
 const ROOT = path.resolve(__dirname, "..");
 const HTTP_AGENT = new http.Agent({ proxyEnv: process.env });
@@ -55,7 +55,7 @@ const collectLinks = (source, file) => {
 	 * @returns {void}
 	 */
 	const scan = (input, offset) => {
-		new markdown.syntax.SourceProcessor()
+		new SourceProcessor(markdown.language)
 			.use({
 				[NodeType.Link]: (node) => {
 					let url = node.textOf(Part.url) || "";
@@ -88,7 +88,7 @@ const collectLinks = (source, file) => {
 					const at = offset + node.start();
 					const input = String(node.value());
 					const { NodeType, Field } = html.syntax.parser;
-					new html.syntax.SourceProcessor()
+					new SourceProcessor(html.language)
 						.use({
 							[NodeType.Element]: (element) => {
 								for (const name of ["href", "src", "poster"]) {
@@ -340,7 +340,7 @@ const checkLinks = async (
  * @returns {string} a source location and normalized Markdown excerpt
  */
 const formatFinding = ({ link, result }) => {
-	const { code } = new markdown.syntax.SourceProcessor().processSync(
+	const { code } = new SourceProcessor(markdown.language).processSync(
 		link.source,
 		{
 			mode: "beautify",

@@ -2,6 +2,7 @@
 
 const vm = require("vm");
 const { javascript } = require("webpack");
+const { SourceProcessor } = require("webpack");
 const { fixture } = require("../../helpers/fixture");
 
 // By case, its name, its program in `test/fixtures/javascript/<dir>/` and
@@ -159,7 +160,7 @@ describe("minifying built-in mutations through the global object", () => {
 					const source = fixture("javascript", dir);
 					expect(runProgram(source)).toBe(expected);
 					const { code } = /** @type {{ code: string }} */ (
-						new javascript.syntax.SourceProcessor().processSync(source, {
+						new SourceProcessor(javascript.language).processSync(source, {
 							mode: "minify",
 							ecma,
 							compress: {},
@@ -176,7 +177,7 @@ describe("minifying built-in mutations through the global object", () => {
 	it.each(optional)("should preserve an optional global owner: %s", (dir) => {
 		const source = fixture("javascript", dir);
 		const { code } = /** @type {{ code: string }} */ (
-			new javascript.syntax.SourceProcessor().processSync(source, {
+			new SourceProcessor(javascript.language).processSync(source, {
 				mode: "minify",
 				compress: {},
 				mangle: false

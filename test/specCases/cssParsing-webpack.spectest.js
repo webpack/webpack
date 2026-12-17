@@ -14,7 +14,7 @@ const path = require("path");
 const { Volume, createFsFromVolume } = require("memfs");
 const webpack = require("../..");
 const { getColorNameToRgb } = require("../../lib/css/data");
-const { SourceProcessor } = require("../../lib/css/syntax");
+const cssLanguage = require("../../lib/css/language");
 const {
 	A,
 	NodeType,
@@ -25,6 +25,7 @@ const {
 	parseARule,
 	parseAStylesheet
 } = require("../../lib/css/syntax-parser");
+const SourceProcessor = require("../../lib/util/SourceProcessor");
 const expectNoDeprecations = require("../helpers/expectNoDeprecations");
 const {
 	serializeComponentValue,
@@ -264,7 +265,7 @@ describe("css-parsing-tests colors", () => {
 	}
 
 	const fold = (color) =>
-		new SourceProcessor()
+		new SourceProcessor(cssLanguage)
 			.processSync(`a{color:${color}}`, { mode: "minify" })
 			.code.slice(8, -1);
 

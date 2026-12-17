@@ -464,7 +464,7 @@ const snapshotOfPieces = (source, writeAll) => {
  * The printers a print set's `print` names: `process` (the default),
  * `processAsync` and the language's minimizer.
  * @typedef {object} Printers
- * @property {new () => Processing} Processor the language's `SourceProcessor`
+ * @property {() => Processing} createProcessor makes a `SourceProcessor` for the language
  * @property {SyntaxEnums} enums its parser's enums
  * @property {string} minimizer the minimizer's name
  * @property {() => Minimizer} load loads the minimizer, whose arguments and result differ by language
@@ -1677,7 +1677,7 @@ const readPrint = async (printers, dir, source, set) => {
 				extractComments
 			);
 		} else {
-			const processor = new printers.Processor();
+			const processor = printers.createProcessor();
 			if (visitors !== undefined) processor.use(visitors);
 			result =
 				print === "processSync"

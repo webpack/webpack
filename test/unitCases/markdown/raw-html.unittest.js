@@ -1,6 +1,7 @@
 "use strict";
 
 const { markdown } = require("webpack");
+const { SourceProcessor } = require("webpack");
 const { fixture } = require("../../helpers/fixture");
 const { toMdast, mdastFirstDiff } = require("../../helpers/markdownMdast");
 
@@ -97,7 +98,7 @@ testReference("Markdown raw HTML printing", () => {
 			`preserves document EOF around %s HTML in ${mode} mode`,
 			(name) => {
 				const source = fixture("markdown", name);
-				const processor = new markdown.syntax.SourceProcessor();
+				const processor = new SourceProcessor(markdown.language);
 				const { code } =
 					mode === "copy"
 						? processor.processSync(source, { mode: "copy" })
@@ -114,7 +115,7 @@ testReference("Markdown raw HTML printing", () => {
 				const expectedHtml = rawHtml(source);
 				const expectedValue = htmlValue(expectedHtml, "style");
 				expect(expectedValue.endsWith("\n")).toBe(true);
-				const processor = new markdown.syntax.SourceProcessor();
+				const processor = new SourceProcessor(markdown.language);
 				const { code } =
 					mode === "copy"
 						? processor.processSync(source, { mode: "copy" })
@@ -135,7 +136,7 @@ testReference("Markdown raw HTML printing", () => {
 				const expectedHtml = rawHtml(source);
 				const expectedValue = htmlValue(expectedHtml, tag);
 				expect(expectedValue.endsWith("\n")).toBe(finalLineFeed);
-				const processor = new markdown.syntax.SourceProcessor();
+				const processor = new SourceProcessor(markdown.language);
 				const { code } =
 					mode === "copy"
 						? processor.processSync(source, { mode: "copy" })
@@ -150,7 +151,7 @@ testReference("Markdown raw HTML printing", () => {
 			const expectedHtml = rawHtml(source);
 			const expectedValue = htmlValue(expectedHtml, tag);
 			expect(expectedValue.endsWith("\n")).toBe(true);
-			const processor = new markdown.syntax.SourceProcessor();
+			const processor = new SourceProcessor(markdown.language);
 			const { code } =
 				mode === "copy"
 					? processor.processSync(source, { mode: "copy" })
@@ -206,7 +207,7 @@ testReference("Markdown lazy generic HTML in lists", () => {
 	for (const mode of /** @type {const} */ (["beautify", "minify", "copy"])) {
 		it.each(cases)(`preserves exact raw HTML in %s, ${mode}`, (name) => {
 			const source = fixture("markdown", name);
-			const processor = new markdown.syntax.SourceProcessor();
+			const processor = new SourceProcessor(markdown.language);
 			const { code } =
 				mode === "copy"
 					? processor.processSync(source, { mode: "copy" })
@@ -223,7 +224,7 @@ testReference("Markdown lazy generic HTML in lists", () => {
 				"markdown",
 				"review-generic-html-ordered-expected"
 			);
-			const processor = new markdown.syntax.SourceProcessor().use({
+			const processor = new SourceProcessor(markdown.language).use({
 				[markdown.syntax.parser.NodeType.List]: (path) => path.setValue(17)
 			});
 			const { code } = processor.processSync(source, { mode });
@@ -238,7 +239,7 @@ testReference("Markdown lazy generic HTML in lists", () => {
 				"review-generic-html-text-replacement"
 			);
 			let replaced = false;
-			const processor = new markdown.syntax.SourceProcessor().use({
+			const processor = new SourceProcessor(markdown.language).use({
 				[markdown.syntax.parser.NodeType.Paragraph]: (path) => {
 					if (!replaced) {
 						replaced = true;

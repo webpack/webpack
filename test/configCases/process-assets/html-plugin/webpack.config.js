@@ -3,9 +3,10 @@
 const {
 	sources: { RawSource, OriginalSource, ReplaceSource },
 	Compilation,
+	SourceProcessor,
 	html: {
+		language: htmlLanguage,
 		syntax: {
-			SourceProcessor,
 			parser: { Field, NodeType }
 		}
 	},
@@ -164,7 +165,7 @@ class HtmlInlinePlugin {
 							// Minification runs first (`OPTIMIZE_SIZE`) and rewrites the tag
 							// — quoting, spacing, casing — so the scripts are read out of
 							// webpack's own parser rather than matched with a regex.
-							new SourceProcessor()
+							new SourceProcessor(htmlLanguage)
 								.use({
 									[NodeType.Element]: (path) => {
 										if (path.name() !== "script") return;

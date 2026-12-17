@@ -9,10 +9,11 @@
 
 const vm = require("vm");
 const acorn = require("acorn");
+const javascriptLanguage = require("../../lib/javascript/language");
 const {
-	SourceProcessor,
 	parser: { collectCjsRequireSpecifiers }
 } = require("../../lib/javascript/syntax");
+const SourceProcessor = require("../../lib/util/SourceProcessor");
 const { decodeMappings } = require("../../lib/util/createMappings");
 const { firstDifference } = require("../../tooling/compare-js-tools");
 const { estree } = require("../helpers/javascriptParse");
@@ -705,7 +706,7 @@ const eagerParserDifference = (code, isModule) => {
 const minify = async (code, { sourceMap, ...options }) => {
 	const result =
 		/** @type {{ code: string, map: EXPECTED_OBJECT | undefined }} */ (
-			new SourceProcessor().processSync(code, {
+			new SourceProcessor(javascriptLanguage).processSync(code, {
 				mode: "minify",
 				compress: {},
 				mangle: true,

@@ -4,7 +4,9 @@ const fs = require("fs");
 const path = require("path");
 
 const { markdown } = require("webpack");
-const { SourceProcessor, parser } = markdown.syntax;
+const { SourceProcessor } = require("webpack");
+const markdownLanguage = markdown.language;
+const { parser } = markdown.syntax;
 const {
 	toMdast,
 	mdastEqual,
@@ -97,7 +99,7 @@ const ENTRIES = {
  * @type {Printers}
  */
 const PRINTERS = {
-	Processor: SourceProcessor,
+	createProcessor: () => new SourceProcessor(markdownLanguage),
 	enums: parser,
 	minimizer: "",
 	load: () => {
@@ -119,10 +121,13 @@ describe("Markdown syntax — invariants", () => {
 						fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {}
 					);
 				const before = toMdast(source, options);
-				const { code } = new SourceProcessor().processSync(source, {
-					...options,
-					mode: "beautify"
-				});
+				const { code } = new SourceProcessor(markdownLanguage).processSync(
+					source,
+					{
+						...options,
+						mode: "beautify"
+					}
+				);
 				const after = toMdast(code, options);
 				const difference = mdastEqual(before, after)
 					? null
@@ -173,7 +178,7 @@ describe("Markdown syntax — invariants", () => {
 					}
 					const { options: given, log } = printOptions(one);
 					const { code } = /** @type {{ code: string }} */ (
-						new SourceProcessor().processSync(source, given)
+						new SourceProcessor(markdownLanguage).processSync(source, given)
 					);
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
@@ -186,7 +191,7 @@ describe("Markdown syntax — invariants", () => {
 			);
 
 			it('prints {"mode":"copy"}', () => {
-				const code = new SourceProcessor().processSync(source, {
+				const code = new SourceProcessor(markdownLanguage).processSync(source, {
 					mode: "copy"
 				}).code;
 				snapshotEntries(dir, [

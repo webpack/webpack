@@ -6,8 +6,9 @@ Read this before touching the CSS, HTML or JavaScript parser, printer or minifie
 
 ## Shared by every language
 
-`lib/css/`, `lib/html/`, `lib/javascript/` and `lib/markdown/` each hold the same seven pieces (markdown has no minifier or generated `data.js` yet):
+`lib/css/`, `lib/html/`, `lib/javascript/` and `lib/markdown/` each hold the same eight pieces (markdown has no minifier or generated `data.js` yet):
 
+- `language.js` — the language as `SourceProcessor` runs it (`webpack.css.language`, …): `{ name, NodeType, parser, printer, path }`, each a getter reaching `syntax.js`, so a walk that never prints never loads the printer.
 - `syntax.js` — a facade reaching `syntax-parser.js` (reads) and `syntax-printer.js` (writes) through getters, so a walk that never prints never loads the printer. It is neither parser nor printer.
 - Every export of a `syntax.js` facade, and of the JavaScript parser's `{ path: true }` taps (`PathTaps`, `nodeOfPath`, the `…ByPath` helpers), is experimental: its JSDoc carries `@experimental <where it is exposed>; unstable API`, and so does each public name added to it.
 - `syntax-core.js` — what the parser and the printer both read: the parse state, the tree, the walk and the shared helpers, never a parse algorithm. It exports plain names for the two of them; no `lib/` module outside the syntax layer requires it.
@@ -47,13 +48,37 @@ The three parsers store a tree the same way, so the same concept has the same na
 
 No module-level name carries a `_` (`nodeGrowHint`, `SHRINK_CAPACITY`, `CHAR_CLASS`, `S`); a field keeps it (`_types`, `S._walkNode`), and so does the key of an export only tests reach (`module.exports._S = S`). The walk state is a field of one object, `S`: the tree in CSS and HTML, `WalkState` in JavaScript, so `S._walkNode` reads the same in every language.
 
+## Languages
+
+`SourceProcessor` (`webpack.SourceProcessor`) runs any language it is given; there is no class per language. A language is a plain object, and a member may be a getter that loads it on first read:
+
+```js
+const { SourceProcessor, css } = require("webpack");
+
+new SourceProcessor(css.language).processSync(source, { mode: "minify" });
+
+new SourceProcessor({
+	name: "ini",
+	NodeType: { Section: 1, Key: 2 },
+	parser: iniParser, // (input, visitors, writer, options, path) => …
+	get printer() {
+		return import("./ini-printer.mjs").then((m) => m.printer);
+	},
+	path: iniPath
+}).processAsync(source, { mode: "minify" });
+```
+
+`parser` and `path` are read when the processor is built, `printer` on the first print; a printer that is a promise only `processAsync` waits for. The type is `Language` in `lib/util/SourceProcessor.js`: a processor's other types come from its language, so `SourceProcessor<typeof css.language, TState>` is the whole type, and webpack's own languages type each visitor's path by its node type.
+
+`webpack.javascript.syntax.SourceProcessor` stays, deprecated, because `schema-utils` constructs it with no arguments.
+
 ## The node path
 
 Every visitor and node printer receives one argument, the language's `path`: `webpack.css.syntax`, `webpack.html.syntax`, `webpack.javascript.syntax` and `webpack.markdown.syntax` hand over an object with the same members under the same names, named after ESTree where ESTree has the concept. `NodePath<TNode>` in `lib/util/SourceProcessor.js` is that contract, and `SourceProcessor` takes only a path satisfying it, so a missing or misnamed member fails `lint:types`.
 
 ```js
 const links = [];
-new SourceProcessor()
+new SourceProcessor(webpack.html.language)
 	.use([NodeType.Element], (path) => {
 		const href = path.fieldNamed(Field.attributes, "href");
 		if (href !== 0) links.push([path.value(href), path.loc(href)]);
@@ -109,11 +134,11 @@ HTML's `Part.content` runs to where the content ends when the end tag was left o
 
 `skipChildren()` still fires the node's `exit`, since the printer prints a node there. After `stop()` neither the current node's remaining visitors nor any pending `exit` fire. A print still writes the whole output, and a walk-only parse ends there: CSS once the top-level rule it was called in closes, HTML at once (HTML visits nothing before about 49k nodes have parsed, so stopping early in a big document still pays for that much parsing).
 
-A run's state reaches every visitor as `path.state`, so visitors keep no closure of their own. Its type is the processor's: `new SourceProcessor<{ count: number }>()` in TypeScript, or a `@type` annotation in JSDoc, types `path.state` in every visitor and makes `process` take only that shape:
+A run's state reaches every visitor as `path.state`, so visitors keep no closure of their own. Its type is the processor's: `new SourceProcessor<typeof css.language, { count: number }>(css.language)` in TypeScript, or a `@type` annotation in JSDoc, types `path.state` in every visitor and makes `process` take only that shape:
 
 ```js
-/** @type {import("webpack").css.syntax.SourceProcessor<{ count: number }>} */
-const processor = new SourceProcessor();
+/** @type {import("webpack").SourceProcessor<typeof css.language, { count: number }>} */
+const processor = new SourceProcessor(css.language);
 processor
 	.use([NodeType.Ident], (path) => path.state.count++)
 	.processSync(source, { state: { count: 0 } });
@@ -121,7 +146,7 @@ processor
 
 One visitor serves several node types through an array, resolved once in `use()` so the walk sees the same per-type slots: `processor.use([NodeType.Text, NodeType.Comment], visitor)`.
 
-Plugins follow Babel's shape. A plugin is a function `(api, options) => ({ name, stage, visitor, pre, post, inherits })`, called once by `use(plugin, options)`, or that object alone. `api` is the language's syntax module (`webpack.css.syntax`, ...) and carries `api.version`, webpack's version.
+Plugins follow Babel's shape. A plugin is a function `(api, options) => ({ name, stage, visitor, pre, post, inherits })`, called once by `use(plugin, options)`, or that object alone. `api` carries `api.language`, the language the processor runs, and `api.version`, webpack's version.
 
 - **Order**: plugins run by ascending numeric `stage` (default `0`), in registration order within a stage, and their visitors share one walk. The merged visitors are kept between runs until a plugin changes.
 - **Names**: a name is `<owner>/<plugin>`; registering a name again replaces that plugin (Babel refuses a duplicate), and `unuse(name)` removes it.
@@ -129,7 +154,7 @@ Plugins follow Babel's shape. A plugin is a function `(api, options) => ({ name,
 - **`inherits`**: a plugin, or a function given the same `api` and `options`, whose visitors and hooks run first, with the same `this`.
 - **Per run**: `processSync(source, { plugins: [plugin, [fn, options]] })` adds plugins for that run alone; one of a registered name replaces it for that run.
 
-`processSync(source, { mode })` takes `"walk"` (the default), `"tree"` (keep the parsed tree; `print` names the print it is read for), `"copy"`, `"minify"` or `"beautify"`. `processAsync` takes the same and waits for whatever answers with a promise: a plugin function, a hook, a `renderEmbeddedSource` answer and the printer's loader, which a language may load with `import()`. `processSync` throws on any of them, as Babel's `transformSync` does; `process` is its deprecated former name.
+`processSync(source, { mode })` takes `"walk"` (the default), `"tree"` (keep the parsed tree; `print` names the print it is read for), `"copy"`, `"minify"` or `"beautify"`. `processAsync` takes the same and waits for whatever answers with a promise: a plugin function, a hook, a `renderEmbeddedSource` answer and the language's `printer`, which it may load with `import()`. `processSync` throws on any of them, as Babel's `transformSync` does; `process` is its deprecated former name.
 
 ```js
 processor.use(
@@ -140,7 +165,7 @@ processor.use(
 			this.active = mode === "minify";
 		},
 		visitor: {
-			[api.parser.NodeType.Url]: (path) => {
+			[api.language.NodeType.Url]: (path) => {
 				// read the run's state, not `this`, in a visitor
 				if (path.state.inline) inline(path, limit);
 			}
@@ -187,13 +212,13 @@ Conventions every language keeps, and a new member follows:
 
 ## CSS
 
-- `syntax.js` publishes the parser, the printer, `SourceProcessor` and `version` only — read a former re-export off `parser` or `printer`.
+- `syntax.js` publishes the parser and the printer only — read a former re-export off `parser` or `printer`.
 - `syntax-tokenizer.js` holds the tokenizer (§4): the stateless `readToken` and its `consume*` helpers, and `Tokenizer`, the token stream the parser pulls from. It reports parse errors into the tree `syntax-parser.js` names with `setParseTree`, and `syntax-parser.js` re-exports what it publishes.
 - `syntax-targets.js` holds the `ALLOWS_*` bits of `SyntaxParser#_targetAllows`: what every browser a print targets reads, resolved once per print, and read by the parser and the printer.
 
 ## HTML
 
-- `syntax.js` mirrors `css`, publishing the parser, the printer, `SourceProcessor` and `version` only. `syntax-tokenizer.js` holds the tokenizers and the entity table: `Tokenizer`, which `SyntaxParser` extends so each token reaches the tree builder as a method call: an HTML one through `tokenize` and the `on*` handlers, an XML one through `tokenizeXml` and the `onXml*` handlers. `syntax-parser.js` holds §13.2 tree construction.
+- `syntax.js` mirrors `css`, publishing the parser and the printer only. `syntax-tokenizer.js` holds the tokenizers and the entity table: `Tokenizer`, which `SyntaxParser` extends so each token reaches the tree builder as a method call: an HTML one through `tokenize` and the `on*` handlers, an XML one through `tokenizeXml` and the `onXml*` handlers. `syntax-parser.js` holds §13.2 tree construction.
 - `syntax-options.js` holds the `MINIFY_*` bits of `SyntaxParser#_minifyOptions`: the print's minifier options, resolved once per run, and read by the parser and the printer.
 
 ## XML
@@ -258,7 +283,7 @@ Checks for `eval` first scan the tree's identifier names once. Trees without tha
 
 ## Markdown
 
-- `syntax.js` publishes the parser, the printer, `SourceProcessor` and `version` only.
+- `syntax.js` publishes the parser and the printer only.
 - Token names follow micromark's `TokenTypeMap` (enter/exit events); the tree uses mdast-like `NodeType` names (`Root`, `Heading`, `Paragraph`, …) in SoA columns shared with CSS/HTML/JavaScript.
 - `parseMarkdown` / `tokenize` cover a CommonMark subset first (ATX headings, thematic breaks, fenced code, paragraphs, block quotes, basic lists, and inline emphasis/strong/code/links/images/breaks). Full CommonMark/GFM and a minifier come later.
 - Reference-label lookup follows micromark identifier normalization: collapse Markdown whitespace, trim it, then apply JavaScript lowercase and uppercase conversion. `normalizeLinkLabel` returns the result in lowercase. This equates `ı` (U+0131) with `i`; Unicode case folding leaves them distinct. A reference-label fixture pins that compatibility behavior.

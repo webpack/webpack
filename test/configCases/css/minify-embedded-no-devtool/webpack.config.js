@@ -1,10 +1,11 @@
 "use strict";
 
 const { SourceMapSource } = require("webpack-sources");
-const cssSyntax = require("../../../../lib/css/syntax");
+const cssLanguage = require("../../../../lib/css/language");
 const {
 	CSS_TYPE
 } = require("../../../../lib/module/ModuleSourceTypeConstants");
+const SourceProcessor = require("../../../../lib/util/SourceProcessor");
 
 /** @import Compiler from "../../../../lib/Compiler.js" */
 /** @import { Configuration } from "../../../../" */
@@ -24,7 +25,7 @@ class AlwaysMappedMinifier {
 					if (type !== CSS_TYPE) return source;
 					const text = /** @type {string} */ (source.source());
 					const name = module.identifier();
-					const { code, map } = new cssSyntax.SourceProcessor().processSync(
+					const { code, map } = new SourceProcessor(cssLanguage).processSync(
 						text,
 						{
 							mode: "minify",

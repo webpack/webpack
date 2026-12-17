@@ -24,9 +24,13 @@ const { createUnicode } = require("../../../lib/javascript/syntax").printer;
  * @returns {{ code: string }} the minified code
  */
 const minifyOnePass = (source, options) => {
-	const { SourceProcessor } = require("../../../lib/javascript/syntax");
+	const SourceProcessor = require("../../../lib/util/SourceProcessor");
+	const javascriptLanguage = require("../../../lib/javascript/language");
 	return /** @type {{ code: string }} */ (
-		new SourceProcessor().processSync(source, { mode: "minify", ...options })
+		new SourceProcessor(javascriptLanguage).processSync(source, {
+			mode: "minify",
+			...options
+		})
 	);
 };
 
@@ -298,9 +302,10 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 			format: { semicolons: false }
 		});
 		expect(code).toMatchSnapshot();
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const beautified = /** @type {{ code: string }} */ (
-			new SourceProcessor().processSync(source, {
+			new SourceProcessor(javascriptLanguage).processSync(source, {
 				mode: "beautify",
 				compress: {},
 				mangle: false
@@ -408,9 +413,10 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 				: `function f(){return/${groups}/.source+/${groups}/}`
 		);
 		// A test printed without its `!` keeps where its names were in the map.
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const mapped = /** @type {{ code: string, map: { names: string[] } }} */ (
-			new SourceProcessor().processSync(
+			new SourceProcessor(javascriptLanguage).processSync(
 				fixture(
 					"javascript",
 					"javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-707"
@@ -430,7 +436,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		// A brace dropped once printed moves the names after it back in the map.
 		const unbraced =
 			/** @type {{ code: string, map: { mappings: string } }} */ (
-				new SourceProcessor().processSync(
+				new SourceProcessor(javascriptLanguage).processSync(
 					fixture(
 						"javascript",
 						"javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-708"
@@ -449,7 +455,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		// A case falling into the next keeps its test's place, its body mapping nothing.
 		const merged =
 			/** @type {{ code: string, map: { names: string[], mappings: string } }} */ (
-				new SourceProcessor().processSync(
+				new SourceProcessor(javascriptLanguage).processSync(
 					fixture(
 						"javascript",
 						"javascript-minifier-printing-a-syntax-tree-should-compress-in-the-one-pass-751"
@@ -477,10 +483,11 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	});
 
 	it("should map the expressions a for head joins, one printed past a cut `!` too", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const joined =
 			/** @type {{ code: string, map: { names: string[], mappings: string } }} */ (
-				new SourceProcessor().processSync(
+				new SourceProcessor(javascriptLanguage).processSync(
 					fixture(
 						"javascript",
 						"minify-maps-expressions-joined-into-a-for-head"
@@ -517,9 +524,10 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	});
 
 	it("should map every statement a sequence joins, into a `return` too", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const joined = /** @type {{ code: string, map: { mappings: string } }} */ (
-			new SourceProcessor().processSync(
+			new SourceProcessor(javascriptLanguage).processSync(
 				fixture(
 					"javascript",
 					"minify-maps-every-statement-joined-into-a-sequence"
@@ -564,9 +572,10 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	});
 
 	it("should map a statement joined past a guard longer than the text before it", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const joined = /** @type {{ code: string, map: { mappings: string } }} */ (
-			new SourceProcessor().processSync(
+			new SourceProcessor(javascriptLanguage).processSync(
 				fixture(
 					"javascript",
 					"minify-maps-a-statement-joined-past-a-long-guard"
@@ -580,18 +589,19 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	});
 
 	it("should print a while as for(;t;) alike with a source map, mapping its test", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const source = fixture(
 			"javascript",
 			"minify-while-as-for-with-a-source-map"
 		);
-		const plain = new SourceProcessor().processSync(source, {
+		const plain = new SourceProcessor(javascriptLanguage).processSync(source, {
 			mode: "minify",
 			compress: { toplevel: false },
 			mangle: false
 		});
 		const mapped = /** @type {{ code: string, map: { mappings: string } }} */ (
-			new SourceProcessor().processSync(source, {
+			new SourceProcessor(javascriptLanguage).processSync(source, {
 				mode: "minify",
 				compress: { toplevel: false },
 				mangle: false,
@@ -613,10 +623,11 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	});
 
 	it("should map what a reduced call holds where a loop's head cuts its parentheses", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const unwrapped =
 			/** @type {{ code: string, map: { mappings: string } }} */ (
-				new SourceProcessor().processSync(
+				new SourceProcessor(javascriptLanguage).processSync(
 					fixture(
 						"javascript",
 						"minify-maps-a-reduced-call-a-loop-head-unwraps"
@@ -632,9 +643,10 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	});
 
 	it("should map a spread printing the items of the literal it spreads", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const spread = /** @type {{ code: string, map: { mappings: string } }} */ (
-			new SourceProcessor().processSync(
+			new SourceProcessor(javascriptLanguage).processSync(
 				fixture("javascript", "minify-maps-a-spread-printing-its-items"),
 				{ mode: "minify", mangle: false, source: "a.js" }
 			)
@@ -648,9 +660,10 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	});
 
 	it("should map an inlined constant to the value it was declared with", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const inlined = /** @type {{ code: string, map: { mappings: string } }} */ (
-			new SourceProcessor().processSync(
+			new SourceProcessor(javascriptLanguage).processSync(
 				fixture("javascript", "minify-maps-an-inlined-constant-to-its-value"),
 				{ mode: "minify", mangle: false, source: "a.js" }
 			)
@@ -660,9 +673,10 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	});
 
 	it("should map a folded call to the value its function returns", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const folded = /** @type {{ code: string, map: { mappings: string } }} */ (
-			new SourceProcessor().processSync(
+			new SourceProcessor(javascriptLanguage).processSync(
 				fixture("javascript", "minify-maps-a-folded-return-to-its-value"),
 				{ mode: "minify", mangle: false, source: "a.js" }
 			)
@@ -672,9 +686,10 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	});
 
 	it("should map a call joining the next value without its parentheses", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const joined = /** @type {{ code: string, map: { mappings: string } }} */ (
-			new SourceProcessor().processSync(
+			new SourceProcessor(javascriptLanguage).processSync(
 				fixture("javascript", "minify-maps-a-call-unwrapped-joining-a-value"),
 				{ mode: "minify", mangle: false, source: "a.js" }
 			)
@@ -689,9 +704,10 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	});
 
 	it("should map folded initializers joining as expression statements", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const joined = /** @type {{ code: string, map: { mappings: string } }} */ (
-			new SourceProcessor().processSync(
+			new SourceProcessor(javascriptLanguage).processSync(
 				fixture("javascript", "minify-discarded-nullish-initializer"),
 				{ mode: "minify", module: true, mangle: false, source: "a.js" }
 			)
@@ -869,9 +885,10 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 	});
 
 	it("should map what the one pass joins of templates and of alike branches", () => {
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		// What the joined templates printed maps to where it was read.
-		const mapped = new SourceProcessor().processSync(
+		const mapped = new SourceProcessor(javascriptLanguage).processSync(
 			fixture(
 				"javascript",
 				"javascript-minifier-printing-a-syntax-tree-should-print-a-adding-to-a-template"
@@ -887,7 +904,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		// Printed from its text, the shared sequence still maps where it came from.
 		const alike =
 			/** @type {{ code: string, map: { mappings: string, names: string[] } }} */ (
-				new SourceProcessor().processSync(
+				new SourceProcessor(javascriptLanguage).processSync(
 					fixture(
 						"javascript",
 						"javascript-minifier-printing-a-syntax-tree-should-print-an-if-whose-branches-23"
@@ -1225,8 +1242,9 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 
 	it("should wrap or enclose the source, mapping what it printed of it", () => {
 		const options = { compress: {}, mangle: {} };
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
-		const wrapped = new SourceProcessor().processSync(
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
+		const wrapped = new SourceProcessor(javascriptLanguage).processSync(
 			fixture(
 				"javascript",
 				"javascript-minifier-printing-a-syntax-tree-should-wrap-or-enclose-the-source"
@@ -1446,9 +1464,10 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 		}).code;
 		expect(expected).toMatchSnapshot();
 		// Placed without the parentheses, the parts still map where they came from.
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const mapped = /** @type {{ code: string, map: { names: string[] } }} */ (
-			new SourceProcessor().processSync(source, {
+			new SourceProcessor(javascriptLanguage).processSync(source, {
 				mode: "minify",
 				compress: {},
 				mangle: false,
@@ -1738,11 +1757,12 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 			).toBe(expected);
 		}
 		// Each name printed so is mapped, as its parent prints it.
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const inlinesNames = {
 			inlinesNames: true
 		};
-		const mapped = new SourceProcessor().processSync(
+		const mapped = new SourceProcessor(javascriptLanguage).processSync(
 			fixture(
 				"javascript",
 				"javascript-minifier-printing-a-syntax-tree-should-print-as-quote-keys-inline-9"
@@ -1921,12 +1941,13 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 });
 
 describe("JavaScript SourceProcessor printing", () => {
-	const { SourceProcessor } = require("../../../lib/javascript/syntax");
+	const SourceProcessor = require("../../../lib/util/SourceProcessor");
+	const javascriptLanguage = require("../../../lib/javascript/language");
 
 	it("should print the whole source while visitors skip and stop", () => {
 		/** @type {string[]} */
 		const seen = [];
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(javascriptLanguage)
 			.use({
 				[NodeType.FunctionDeclaration]: {
 					enter: (path) => {
@@ -1959,7 +1980,7 @@ describe("JavaScript SourceProcessor printing", () => {
 			walkSyntaxTree
 		} = require("../../../lib/javascript/syntax-parser");
 		expect(() =>
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use({
 					[NodeType.CallExpression]: (path) => {
 						walkSyntaxTree(
@@ -1987,7 +2008,7 @@ describe("JavaScript SourceProcessor printing", () => {
 	});
 
 	it("should print one source after another, and a source anew after a parse error", () => {
-		const processor = new SourceProcessor();
+		const processor = new SourceProcessor(javascriptLanguage);
 		expect(
 			processor.processSync(
 				fixture(
@@ -2018,7 +2039,7 @@ describe("JavaScript SourceProcessor printing", () => {
 	});
 
 	it("should map each node's output to the source's", () => {
-		const result = new SourceProcessor().processSync(
+		const result = new SourceProcessor(javascriptLanguage).processSync(
 			fixture(
 				"javascript",
 				"javascript-source-processor-printing-should-print-one-source-after-another-and"
@@ -2038,7 +2059,7 @@ describe("JavaScript SourceProcessor printing", () => {
 			})
 		); // A name read twice is given once.
 		expect(
-			new SourceProcessor().processSync(
+			new SourceProcessor(javascriptLanguage).processSync(
 				fixture(
 					"javascript",
 					"javascript-source-processor-printing-should-map-each-node-s-output-to-the"
@@ -4445,9 +4466,10 @@ describe("one-pass minify, family X round 9", () => {
 				{ ...folds, format: { comments: "all" } }
 			).code
 		).toMatchSnapshot();
-		const { SourceProcessor } = require("../../../lib/javascript/syntax");
+		const SourceProcessor = require("../../../lib/util/SourceProcessor");
+		const javascriptLanguage = require("../../../lib/javascript/language");
 		const beautified = /** @type {{ code: string }} */ (
-			new SourceProcessor().processSync(
+			new SourceProcessor(javascriptLanguage).processSync(
 				fixture(
 					"javascript",
 					"one-pass-minify-family-x-round-9-should-join-the-var-a-block-printing-its-5"

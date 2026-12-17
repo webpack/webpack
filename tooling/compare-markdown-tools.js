@@ -12,7 +12,7 @@
 const fs = require("fs");
 const path = require("path");
 const { pathToFileURL } = require("url");
-const { markdown } = require("..");
+const { SourceProcessor, markdown } = require("..");
 const {
 	mdastEqual,
 	mdastFirstDiff,
@@ -74,7 +74,9 @@ const {
 const ROOT = path.resolve(__dirname, "..");
 const CACHE_NAME = "markdown-tool-comparison";
 const CACHE = path.join(ROOT, "node_modules/.cache", CACHE_NAME);
-const { SourceProcessor, parser } = markdown.syntax;
+
+const markdownLanguage = markdown.language;
+const { parser } = markdown.syntax;
 
 const IRONMARK_OPTIONS = {
 	hardBreaks: false,
@@ -231,24 +233,30 @@ for (const dialect of /** @type {MarkdownDialect[]} */ ([
 			prepare: (source) => {
 				const CopyProcessor = require("../lib/util/SourceProcessor");
 
-				const { grammar, A } = markdown.syntax.parser;
-				const { tree } = new SourceProcessor().processSync(source, {
-					dialect,
-					mode: "tree"
-				});
-				/** @type {import("../lib/markdown/syntax").SourceProcessor} */
-				const copier = new CopyProcessor({
+				const { tree } = new SourceProcessor(markdownLanguage).processSync(
+					source,
+					{
+						dialect,
+						mode: "tree"
+					}
+				);
+				// A language of its own, whose parser reads the kept tree for any source.
+				/** @type {typeof markdownLanguage} */
+				const kept = {
+					name: markdownLanguage.name,
+					NodeType: markdownLanguage.NodeType,
 					parser: (_source, visitors, writer, options, path) =>
-						grammar(tree, visitors, writer, options, path),
-					path: A
-				});
+						markdownLanguage.parser(tree, visitors, writer, options, path),
+					path: markdownLanguage.path
+				};
+				const copier = new CopyProcessor(kept);
 				return {
 					run: () => copier.processSync(source, { dialect, mode: "copy" }).code,
 					dispose: () => tree.release()
 				};
 			},
 			create: () => {
-				const processor = new SourceProcessor();
+				const processor = new SourceProcessor(markdownLanguage);
 				return (source) =>
 					processor.processSync(source, { dialect, mode: "copy" }).code;
 			}
@@ -257,7 +265,7 @@ for (const dialect of /** @type {MarkdownDialect[]} */ ([
 			name: `webpack (${suffix})`,
 			stage: "beautify",
 			prepare: (source) => {
-				const processor = new SourceProcessor();
+				const processor = new SourceProcessor(markdownLanguage);
 				const options = { dialect, mode: /** @type {const} */ ("beautify") };
 				const { tree } = processor.processSync(source, {
 					...options,
@@ -270,7 +278,7 @@ for (const dialect of /** @type {MarkdownDialect[]} */ ([
 				};
 			},
 			create: () => {
-				const processor = new SourceProcessor();
+				const processor = new SourceProcessor(markdownLanguage);
 				return (source) =>
 					processor.processSync(source, { dialect, mode: "beautify" }).code;
 			}
@@ -528,7 +536,7 @@ const invariants = (documents) => {
 	/** @type {string[]} */
 	const findings = [];
 	for (const { label, source, dialect } of documents) {
-		const processor = new SourceProcessor();
+		const processor = new SourceProcessor(markdownLanguage);
 		const options = { dialect, mode: /** @type {const} */ ("beautify") };
 		const before = toMdast(source, options);
 		const once = processor.processSync(source, options).code;

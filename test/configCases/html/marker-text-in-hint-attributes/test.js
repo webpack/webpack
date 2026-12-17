@@ -1,6 +1,8 @@
 const fs = require("fs");
 const path = require("path");
-const { SourceProcessor, parser } = require("webpack").html.syntax;
+const { SourceProcessor } = require("webpack");
+const htmlLanguage = require("webpack").html.language;
+const { parser } = require("webpack").html.syntax;
 
 /**
  * @param {string} name emitted file
@@ -16,7 +18,7 @@ const read = (name) =>
 const elements = (html) => {
 	/** @type {{ name: string, attributes: Record<string, string> }[]} */
 	const out = [];
-	new SourceProcessor()
+	new SourceProcessor(htmlLanguage)
 		.use({
 			[parser.NodeType.Element]: (nodePath) => {
 				/** @type {Record<string, string>} */

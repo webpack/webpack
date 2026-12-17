@@ -7605,7 +7605,8 @@ describe("SyntaxTree", () => {
 });
 
 describe("JavaScript SourceProcessor", () => {
-	const { SourceProcessor } = require("../../../lib/javascript/syntax");
+	const SourceProcessor = require("../../../lib/util/SourceProcessor");
+	const javascriptLanguage = require("../../../lib/javascript/language");
 
 	/** @typedef {import("../../../lib/javascript/syntax-parser").JavascriptPath} JavascriptPath */
 
@@ -7615,7 +7616,7 @@ describe("JavaScript SourceProcessor", () => {
 		} = require("../../../lib/javascript/syntax-parser");
 		/** @type {(string | boolean)[]} */
 		const seen = [];
-		new SourceProcessor()
+		new SourceProcessor(javascriptLanguage)
 			.use({
 				[NodeType.Identifier]: (path) => {
 					seen.push(path.name(), isWalkingSyntaxTree());
@@ -7646,8 +7647,8 @@ describe("JavaScript SourceProcessor", () => {
 		);
 		/** @type {Record<string, TreeValue | import("../../../lib/fs/fs").JsonValue | undefined>} */
 		const read = {};
-		/** @type {import("../../../lib/javascript/syntax").SourceProcessor<string>} */
-		const processor = new SourceProcessor();
+		/** @type {import("../../../lib/util/SourceProcessor")<typeof import("../../../lib/javascript/language"), string>} */
+		const processor = new SourceProcessor(javascriptLanguage);
 		processor
 			.use({
 				[NodeType.Program]: (path) => {
@@ -7725,7 +7726,7 @@ describe("JavaScript SourceProcessor", () => {
 	it("skips a node's children, stops, and fires every visitor on the next run", () => {
 		/** @type {string[]} */
 		const names = [];
-		const processor = new SourceProcessor().use({
+		const processor = new SourceProcessor(javascriptLanguage).use({
 			[NodeType.FunctionDeclaration]: (path) => path.skipChildren(),
 			[NodeType.Identifier]: (path) => {
 				names.push(path.name());
@@ -7750,7 +7751,7 @@ describe("JavaScript SourceProcessor", () => {
 	it("reads a script as a script, and refuses a walk inside a walk", () => {
 		/** @type {number[]} */
 		const types = [];
-		const processor = new SourceProcessor().use({
+		const processor = new SourceProcessor(javascriptLanguage).use({
 			[NodeType.WithStatement]: (path) => {
 				types.push(path.type());
 				expect(() =>
@@ -8210,7 +8211,8 @@ describe("parseProgram", () => {
 		parseProgram,
 		toEstreeObject
 	} = require("../../../lib/javascript/syntax-parser");
-	const { SourceProcessor } = require("../../../lib/javascript/syntax");
+	const SourceProcessor = require("../../../lib/util/SourceProcessor");
+	const javascriptLanguage = require("../../../lib/javascript/language");
 
 	it("returns the program's node, read through A until the next parse", () => {
 		const program = /** @type {number} */ (
@@ -8503,7 +8505,7 @@ describe("parseProgram", () => {
 
 	it("refuses a parse a visitor starts", () => {
 		expect(() =>
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.Identifier], () => {
 					parseProgram(
 						fixture(
@@ -8528,7 +8530,7 @@ describe("parseProgram", () => {
 			readParsedTree
 		} = require("../../../lib/javascript/syntax-parser");
 		expect(() =>
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.Identifier], () => {
 					readParsedTree(new SyntaxTree(), "");
 				})
@@ -8654,7 +8656,7 @@ describe("parseProgram", () => {
 		);
 		/** @type {number[]} */
 		const seen = [];
-		new SourceProcessor()
+		new SourceProcessor(javascriptLanguage)
 			.use({
 				[NodeType.Identifier]: (path) => {
 					seen.push(path.start());

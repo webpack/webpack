@@ -1,7 +1,8 @@
 "use strict";
 
 const { fixture } = require("../../helpers/fixture");
-const { SourceProcessor } = require("../../../lib/javascript/syntax");
+const SourceProcessor = require("../../../lib/util/SourceProcessor");
+const javascriptLanguage = require("../../../lib/javascript/language");
 const {
 	A,
 	Field,
@@ -37,7 +38,7 @@ const editingPath = A;
  */
 const edited = (source, types, visitor, sourceType = "module") => {
 	const { code } = /** @type {{ code: string }} */ (
-		new SourceProcessor()
+		new SourceProcessor(javascriptLanguage)
 			.use(types, visitor)
 			.processSync(source, {
 				mode: "minify",
@@ -1251,7 +1252,7 @@ describe("JavaScript node path edits", () => {
 		it("should end the walk where a visitor stops it after an edit", () => {
 			/** @type {string[]} */
 			const seen = [];
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.Identifier], (path) => {
 					seen.push(path.name());
 					if (named(path, "a")) {
@@ -1271,7 +1272,7 @@ describe("JavaScript node path edits", () => {
 		it("should end the walk where a visitor stops it without an edit", () => {
 			/** @type {string[]} */
 			const seen = [];
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.Identifier], (path) => {
 					seen.push(path.name());
 					if (named(path, "b")) path.stop();
@@ -1381,7 +1382,7 @@ describe("JavaScript node path edits", () => {
 		it("should visit, on a walk that prints nothing, what is added behind it", () => {
 			/** @type {string[]} */
 			const seen = [];
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.CallExpression], {
 					exit: (path) => {
 						if (path.name(path.field(0, Field.callee)) === "f") {
@@ -1416,7 +1417,7 @@ describe("JavaScript node path edits", () => {
 			/** @type {(string | number)[]} */
 			const seen = [];
 			let array = 0;
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.ArrayExpression], (path) => {
 					array = path.node;
 				})
@@ -2675,7 +2676,7 @@ describe("JavaScript node path edits — an edit an early error refuses", () => 
 		["bare returns", "-6", { parse: { bare_returns: true } }]
 	])("reads the print as the source was read, %s", (_name, suffix, options) => {
 		expect(
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.Identifier], (path) => {
 					if (named(path, "x")) path.setName("y");
 				})
@@ -2693,7 +2694,7 @@ describe("JavaScript node path edits — an edit an early error refuses", () => 
 		/** @type {number} */
 		let returned = 0;
 		expect(() =>
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.Program, NodeType.ExpressionStatement], (path) => {
 					if (path.type() === NodeType.Program) {
 						const find = (/** @type {number} */ node) => {
@@ -2727,7 +2728,7 @@ describe("JavaScript node path edits — an edit an early error refuses", () => 
 
 	it("checks a plain print too", () => {
 		expect(() =>
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.VariableDeclaration], (path) => {
 					if (path.source() === "let a;") path.insert("after", "let a;");
 				})
@@ -2760,14 +2761,14 @@ describe("JavaScript node path edits — a function minify moves to its read", (
 			/** @type {number[]} */
 			const visited = [];
 			const { code } = /** @type {{ code: string }} */ (
-				new SourceProcessor()
+				new SourceProcessor(javascriptLanguage)
 					.use([NodeType.FunctionDeclaration], (path) => {
 						visited.push(path.node);
 					})
 					.processSync(source, options)
 			);
 			const { code: unvisited } = /** @type {{ code: string }} */ (
-				new SourceProcessor().processSync(source, options)
+				new SourceProcessor(javascriptLanguage).processSync(source, options)
 			);
 			expect(code).toBe(unvisited);
 			expect(code).toContain("function(o");
@@ -2777,7 +2778,7 @@ describe("JavaScript node path edits — a function minify moves to its read", (
 
 	it("refuses an edit inside it once it printed", () => {
 		expect(() =>
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.Identifier], (path) => {
 					if (path.name() === "o" && path.source() === "o") {
 						path.setName("p");
@@ -2811,7 +2812,7 @@ describe("JavaScript node path edits — a function minify moves to its read", (
 			for (const child of path.children(node)) findCallee(path, child);
 		};
 		expect(() =>
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.Program, NodeType.Identifier], (path) => {
 					if (path.type() === NodeType.Program) {
 						findCallee(path, path.node);
@@ -2851,7 +2852,7 @@ describe("JavaScript node path edits — a function minify moves to its read", (
 			for (const child of path.children(node)) findStatements(path, child);
 		};
 		expect(() =>
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.Program, NodeType.Identifier], (path) => {
 					if (path.type() === NodeType.Program) {
 						findStatements(path, path.node);
@@ -2882,7 +2883,7 @@ describe("JavaScript node path edits — a name an edit sets while mangling", ()
 	 */
 	const renaming = (suffix, from, to, compress) =>
 		/** @type {{ code: string }} */ (
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.Identifier], (path) => {
 					if (named(path, from)) path.setName(to);
 				})
@@ -2910,7 +2911,7 @@ describe("JavaScript node path edits — a name an edit sets while mangling", ()
 
 	it("refuses a name mangling already gave another binding", () => {
 		expect(() =>
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.Identifier], (path) => {
 					if (named(path, "x")) path.setName("z");
 				})
@@ -2935,7 +2936,7 @@ describe("JavaScript node path edits — a name an edit sets while mangling", ()
 		/** @type {string | undefined} */
 		let after;
 		expect(() =>
-			new SourceProcessor()
+			new SourceProcessor(javascriptLanguage)
 				.use([NodeType.Identifier], (path) => {
 					if (named(path, "x")) {
 						try {
@@ -2967,7 +2968,7 @@ describe("JavaScript node path edits — a name an edit sets while mangling", ()
 	it("takes a property name that matches a mangled binding", () => {
 		expect(
 			/** @type {{ code: string }} */ (
-				new SourceProcessor()
+				new SourceProcessor(javascriptLanguage)
 					.use([NodeType.Identifier], (path) => {
 						const parent = /** @type {number} */ (path.parent);
 						if (

@@ -4,7 +4,9 @@ const webpack = require("webpack");
 const { fuzzSyntax } = require("../../helpers/syntaxFuzz");
 const syntax = require("../../helpers/syntaxInvariants/css");
 
-const { SourceProcessor, parser } = webpack.css.syntax;
+const { SourceProcessor } = webpack;
+const cssLanguage = webpack.css.language;
+const { parser } = webpack.css.syntax;
 
 /**
  * Pieces a generated stylesheet is joined from: enough of the grammar that a
@@ -62,7 +64,7 @@ const PIECES = [
  */
 const holdsRaw = (source) => {
 	let raw = false;
-	new SourceProcessor()
+	new SourceProcessor(cssLanguage)
 		.use({
 			[parser.NodeType.Raw]: {
 				enter: () => {

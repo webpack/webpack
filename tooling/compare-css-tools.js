@@ -35,9 +35,10 @@ const path = require("path");
 const { promisify } = require("util");
 const zlib = require("zlib");
 const cssMinify = require("../lib/css/cssMinify");
-const { SourceProcessor } = require("../lib/css/syntax");
+const cssLanguage = require("../lib/css/language");
 const { Flag, NodeType, Part, isIdentStartCodePoint, unescapeIdentifier } =
 	require("../lib/css/syntax").parser;
+const SourceProcessor = require("../lib/util/SourceProcessor");
 
 const {
 	CSS_RESPELLINGS,
@@ -545,7 +546,7 @@ const TOOLS = withPrintStages([
 		name: "webpack printer",
 		stage: "minify",
 		prepare: (source) => {
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(cssLanguage);
 			const options = { mode: /** @type {const} */ ("minify") };
 			const { tree } = processor.processSync(source, {
 				...options,
@@ -558,7 +559,7 @@ const TOOLS = withPrintStages([
 			};
 		},
 		create: () => {
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(cssLanguage);
 			const options = { mode: /** @type {const} */ ("minify") };
 			return (source) => processor.processSync(source, options).code;
 		}
@@ -568,7 +569,7 @@ const TOOLS = withPrintStages([
 		// which is exactly the parse stage.
 		name: "webpack",
 		stage: "parse",
-		create: () => (css) => new SourceProcessor().processSync(css)
+		create: () => (css) => new SourceProcessor(cssLanguage).processSync(css)
 	},
 	{
 		name: "postcss",
@@ -615,24 +616,27 @@ const TOOLS = withPrintStages([
 		stage: "copy",
 		prepare: (source) => {
 			const CopyProcessor = require("../lib/util/SourceProcessor");
-			const { grammar, A } = require("../lib/css/syntax").parser;
 
-			const { tree } = new SourceProcessor().processSync(source, {
+			const { tree } = new SourceProcessor(cssLanguage).processSync(source, {
 				mode: "tree"
 			});
-			/** @type {import("../lib/css/syntax").SourceProcessor} */
-			const copier = new CopyProcessor({
+			// A language of its own, whose parser reads the kept tree for any source.
+			/** @type {typeof cssLanguage} */
+			const kept = {
+				name: cssLanguage.name,
+				NodeType: cssLanguage.NodeType,
 				parser: (_source, visitors, writer, options, path) =>
-					grammar(tree, visitors, writer, options, path),
-				path: A
-			});
+					cssLanguage.parser(tree, visitors, writer, options, path),
+				path: cssLanguage.path
+			};
+			const copier = new CopyProcessor(kept);
 			return {
 				run: () => copier.processSync(source, { mode: "copy" }).code,
 				dispose: () => tree.release()
 			};
 		},
 		create: () => {
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(cssLanguage);
 			return (source) => processor.processSync(source, { mode: "copy" }).code;
 		}
 	},
@@ -640,7 +644,7 @@ const TOOLS = withPrintStages([
 		name: "webpack",
 		stage: "beautify",
 		prepare: (source) => {
-			const processor = new SourceProcessor();
+			const processor = new SourceProcessor(cssLanguage);
 			const options = { mode: /** @type {const} */ ("beautify") };
 			const { tree } = processor.processSync(source, {
 				...options,
@@ -653,7 +657,8 @@ const TOOLS = withPrintStages([
 			};
 		},
 		create: () => (css) =>
-			new SourceProcessor().processSync(css, { mode: "beautify" }).code
+			new SourceProcessor(cssLanguage).processSync(css, { mode: "beautify" })
+				.code
 	},
 	{
 		// PostCSS preserves authored spelling and layout in its AST's raw fields.
@@ -1272,7 +1277,7 @@ const webpackTree = (css) => {
 			exit: () => {}
 		}
 	};
-	new SourceProcessor().use(visitors).processSync(css, {});
+	new SourceProcessor(cssLanguage).use(visitors).processSync(css, {});
 	const events = new TreeEvents();
 	/**
 	 * @param {HeldNode[]} nodes one block's contents

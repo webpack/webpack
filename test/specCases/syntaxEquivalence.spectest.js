@@ -13,7 +13,7 @@ const {
 	GENERIC_FONT_FAMILIES,
 	getDeclarationRanks
 } = require("../../lib/css/data");
-const { SourceProcessor: CssSourceProcessor } = require("../../lib/css/syntax");
+const cssLanguage = require("../../lib/css/language");
 const { readToken } = require("../../lib/css/syntax-parser");
 const {
 	BOOLEAN_ATTRIBUTES,
@@ -22,9 +22,7 @@ const {
 	ENUMERATED_KEYWORDS,
 	REWRITABLE_ATTRIBUTES
 } = require("../../lib/html/data");
-const {
-	SourceProcessor: HtmlSourceProcessor
-} = require("../../lib/html/syntax");
+const htmlLanguage = require("../../lib/html/language");
 const {
 	A,
 	Field,
@@ -35,6 +33,7 @@ const {
 	namespaceOf,
 	parseHtml
 } = require("../../lib/html/syntax-parser");
+const SourceProcessor = require("../../lib/util/SourceProcessor");
 const expectNoDeprecations = require("../helpers/expectNoDeprecations");
 const { fixtures } = require("../helpers/fixture");
 const launchBrowser = require("../helpers/launchBrowser");
@@ -352,7 +351,7 @@ const FILED_WPT_VALUE_DEFECTS = new Map([
  */
 const minifyHtml = (source, options) =>
 	/** @type {{ code: string }} */ (
-		new HtmlSourceProcessor().processSync(source, {
+		new SourceProcessor(htmlLanguage).processSync(source, {
 			mode: "minify",
 			...options
 		})
@@ -364,7 +363,7 @@ const minifyHtml = (source, options) =>
  */
 const beautifyHtml = (source) =>
 	/** @type {{ code: string }} */ (
-		new HtmlSourceProcessor().processSync(source, { mode: "beautify" })
+		new SourceProcessor(htmlLanguage).processSync(source, { mode: "beautify" })
 	).code;
 
 /** @type {[string, (source: string) => string][]} both printing modes */
@@ -436,7 +435,7 @@ const minifyCss = (source, extra = {}) => {
 	const options = { mode: "minify", mergeDistantRules: true, ...extra };
 	for (const name of cssomDirective(source)) options[name] = true;
 	return /** @type {{ code: string }} */ (
-		new CssSourceProcessor().processSync(source, options)
+		new SourceProcessor(cssLanguage).processSync(source, options)
 	).code;
 };
 
@@ -613,7 +612,7 @@ describe(`XML fixture DOM in real ${ENGINE}`, () => {
 		}
 		expect(source.difference).toBe("");
 		const printed = /** @type {{ code: string }} */ (
-			new HtmlSourceProcessor().processSync(fixture.raw, {
+			new SourceProcessor(htmlLanguage).processSync(fixture.raw, {
 				xml: true,
 				mode: "minify"
 			})
@@ -2491,10 +2490,13 @@ describe("a lowering computes as the spelling it replaces", () => {
 	it.each(LOWERING_FIXTURES.map((fixture) => [fixture.name, fixture]))(
 		"%s",
 		async (_name, fixture) => {
-			const lowered = new CssSourceProcessor().processSync(fixture.css, {
-				mode: "minify",
-				environment: { browsers: fixture.browsers }
-			}).code;
+			const lowered = new SourceProcessor(cssLanguage).processSync(
+				fixture.css,
+				{
+					mode: "minify",
+					environment: { browsers: fixture.browsers }
+				}
+			).code;
 			// The rewrite has to have happened, or the comparison proves nothing.
 			for (const written of fixture.produces) {
 				expect(lowered).toContain(written);
@@ -2696,7 +2698,7 @@ describe("a color rewrite paints as the color it replaced", () => {
 			for (let at = 0; at < COLOR_SAMPLES; at++) {
 				const written = spell(random, 2);
 				const minified = /^a\{color:([\s\S]*)\}$/.exec(
-					new CssSourceProcessor().processSync(`a{color:${written}}`, {
+					new SourceProcessor(cssLanguage).processSync(`a{color:${written}}`, {
 						mode: "minify"
 					}).code
 				)[1];
@@ -2887,7 +2889,7 @@ describe("a color rewrite paints as the color it replaced", () => {
 			 * @returns {string} the head, minified
 			 */
 			const print = (html, mergeStyles) =>
-				new HtmlSourceProcessor().processSync(html, {
+				new SourceProcessor(htmlLanguage).processSync(html, {
 					mode: "minify",
 					mergeStyles,
 					renderEmbeddedSource: renderer
@@ -3068,7 +3070,7 @@ const mergePair = (name, source) => {
 	 */
 	const print = (mergeDistantRules) =>
 		/** @type {{ code: string }} */ (
-			new CssSourceProcessor().processSync(source, {
+			new SourceProcessor(cssLanguage).processSync(source, {
 				mode: "minify",
 				mergeDistantRules
 			})
@@ -3295,7 +3297,7 @@ describe(`declaration order in real ${ENGINE}`, () => {
 				if (sets[first].every((longhand) => !sets[second].includes(longhand))) {
 					continue;
 				}
-				const { code } = new CssSourceProcessor().processSync(
+				const { code } = new SourceProcessor(cssLanguage).processSync(
 					`a{${first}:var(--a);${second}:var(--b)}`,
 					{ mode: "minify" }
 				);

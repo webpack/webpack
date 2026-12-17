@@ -2,7 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const cssSyntax = require("../../../../../lib/css/syntax");
+const cssLanguage = require("../../../../../lib/css/language");
 const {
 	BOOLEAN_ATTRIBUTES,
 	COMMA_LIST_ATTRIBUTES,
@@ -12,12 +12,13 @@ const {
 	TOKEN_LIST_ATTRIBUTES,
 	URL_ATTRIBUTES
 } = require("../../../../../lib/html/data");
-const { SourceProcessor } = require("../../../../../lib/html/syntax");
+const htmlLanguage = require("../../../../../lib/html/language");
 const {
 	Field,
 	NodeType,
 	parseSrcset
 } = require("../../../../../lib/html/syntax-parser");
+const SourceProcessor = require("../../../../../lib/util/SourceProcessor");
 
 /**
  * The HTML integer parse rules, spelled out here rather than reused from `lib/`
@@ -68,7 +69,7 @@ const canonicalValue = (tagName, name, value) => {
 	}
 	if (name === "style") {
 		try {
-			return new cssSyntax.SourceProcessor().process(`a{${value}}`, {
+			return new SourceProcessor(cssLanguage).processSync(`a{${value}}`, {
 				mode: "minify"
 			}).code;
 		} catch (_err) {
@@ -116,7 +117,7 @@ const canonicalValue = (tagName, name, value) => {
 const tree = (html) => {
 	/** @type {string[]} */
 	const out = [];
-	new SourceProcessor()
+	new SourceProcessor(htmlLanguage)
 		.use({
 			[NodeType.Element]: (nodePath) => {
 				const tagName = nodePath.name();

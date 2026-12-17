@@ -7,12 +7,12 @@ import { fileURLToPath } from "url";
 
 const require = createRequire(import.meta.url);
 
-/** @type {typeof cssSyntax} */
+const cssLanguage = require("../../../lib/css/language.js");
 const cssParser = require("../../../lib/css/syntax-parser.js");
-const cssSyntax = require("../../../lib/css/syntax.js");
 /** @type {typeof cssParser} */
 
-const { SourceProcessor } = cssSyntax;
+const SourceProcessor = require("../../../lib/util/SourceProcessor.js");
+
 const {
 	NodeType,
 	readToken,
@@ -140,19 +140,19 @@ export default (bench) => {
 	bench.add(
 		'unit benchmark "css-parser-unit", process (min, no visitors)',
 		() => {
-			new SourceProcessor().use({}).processSync(cssMin);
+			new SourceProcessor(cssLanguage).use({}).processSync(cssMin);
 		}
 	);
 	bench.add(
 		'unit benchmark "css-parser-unit", process (expanded, no visitors)',
 		() => {
-			new SourceProcessor().use({}).processSync(cssExpanded);
+			new SourceProcessor(cssLanguage).use({}).processSync(cssExpanded);
 		}
 	);
 	bench.add(
 		'unit benchmark "css-parser-unit", process (min, Decl+Url visitors)',
 		() => {
-			new SourceProcessor()
+			new SourceProcessor(cssLanguage)
 				.use({ [NodeType.Declaration]: NOOP, [NodeType.Url]: NOOP })
 				.processSync(cssMin);
 		}

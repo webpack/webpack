@@ -18,7 +18,8 @@ const {
 	runMode,
 	toolsFor
 } = require("../../../tooling/compare-markdown-tools");
-const { SourceProcessor } = require("../../../lib/markdown/syntax");
+const SourceProcessor = require("../../../lib/util/SourceProcessor");
+const markdownLanguage = require("../../../lib/markdown/language");
 const { toMdast, mdastEqual } = require("../../helpers/markdownMdast");
 const { fixture } = require("../../helpers/fixture");
 

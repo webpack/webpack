@@ -7,13 +7,15 @@ const {
 	blockCounter,
 	scalingRelation
 } = require("../../helpers/syntaxInvariants/relations");
-const { SourceProcessor, parser } = markdown.syntax;
+const { SourceProcessor } = require("webpack");
+const markdownLanguage = markdown.language;
+const { parser } = markdown.syntax;
 const { A, NodeType, Part, parseMarkdown } = parser;
 
 describe("Markdown review regressions", () => {
 	it("keeps literal code markers scoped to their inline block and print", () => {
 		const source = fixture("markdown", "spec-code-fence-scopes");
-		const processor = new SourceProcessor();
+		const processor = new SourceProcessor(markdownLanguage);
 		expect(processor.processSync(source, { mode: "beautify" }).code).toBe(
 			source
 		);
@@ -57,7 +59,7 @@ describe("Markdown review regressions", () => {
 				ending
 			);
 			let breaks = 0;
-			const { code } = new SourceProcessor()
+			const { code } = new SourceProcessor(markdownLanguage)
 				.use({
 					[NodeType.Text]: (node) => {
 						if (node.value() !== "\n") return;
@@ -78,7 +80,7 @@ describe("Markdown review regressions", () => {
 		"review-list-soft-break"
 	])("preserves physical soft breaks in %s", (name) => {
 		const source = fixture("markdown", name);
-		const { code } = new SourceProcessor().processSync(source, {
+		const { code } = new SourceProcessor(markdownLanguage).processSync(source, {
 			mode: "beautify"
 		});
 		expect(code).toBe(source.trimEnd());
@@ -86,7 +88,7 @@ describe("Markdown review regressions", () => {
 
 	it("keeps mapped table links in original coordinates", () => {
 		const source = fixture("markdown", "review-table-mapped-ranges");
-		const { code } = new SourceProcessor()
+		const { code } = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Link]: (node) => {
 					expect(node.source()).toMatch(/^\[(one|two)\]\(/);
@@ -106,7 +108,7 @@ describe("Markdown review regressions", () => {
 		/** @type {string[]} */
 		const values = [];
 		let definitions = 0;
-		const { code } = new SourceProcessor()
+		const { code } = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.FootnoteDefinition]: (node) => {
 					definitions++;
@@ -128,7 +130,7 @@ describe("Markdown review regressions", () => {
 
 	it("decodes edited autolink parts while preserving original entity spelling", () => {
 		const url = "https://example.test/?a=1&b=2";
-		const { code } = new SourceProcessor()
+		const { code } = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Link]: (node) => {
 					if (node.source().includes("/old")) {

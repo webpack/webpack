@@ -2,6 +2,7 @@
 
 const { spawnSync } = require("child_process");
 const { javascript } = require("webpack");
+const { SourceProcessor } = require("webpack");
 const { fixture } = require("../../helpers/fixture");
 const {
 	behaviorOf,
@@ -27,9 +28,12 @@ const moduleRejection = (rejectOutside) => {
 		"javascript",
 		"prettier-tests-format-js-empty-paren-comment-empty-paren-comment-js-8c6dc82fb08b"
 	);
-	const { code } = new javascript.syntax.SourceProcessor().processSync(source, {
-		mode: "minify"
-	});
+	const { code } = new SourceProcessor(javascript.language).processSync(
+		source,
+		{
+			mode: "minify"
+		}
+	);
 	// Node's module watchdog can orphan an outer-realm resolver promise when
 	// evaluate returns a replacement timeout promise. Reproduce that ownership
 	// boundary without depending on CPU load or a watchdog race.

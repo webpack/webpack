@@ -1,6 +1,8 @@
 "use strict";
 
-const { SourceProcessor, parser } = require("../../lib/javascript/syntax");
+const javascriptLanguage = require("../../lib/javascript/language");
+const { parser } = require("../../lib/javascript/syntax");
+const SourceProcessor = require("../../lib/util/SourceProcessor");
 const {
 	OVERFLOW,
 	answerOf,
@@ -272,7 +274,7 @@ const ENTRIES = {
  * @type {Printers}
  */
 const PRINTERS = {
-	Processor: SourceProcessor,
+	createProcessor: () => new SourceProcessor(javascriptLanguage),
 	enums: parser,
 	minimizer: "jsMinify",
 	load: () => require("../../lib/javascript/jsMinify"),
@@ -360,7 +362,10 @@ const describeFixtures = (shard) => {
 						const code = answerOf(
 							() =>
 								/** @type {{ code: string }} */ (
-									new SourceProcessor().processSync(source, given)
+									new SourceProcessor(javascriptLanguage).processSync(
+										source,
+										given
+									)
 								).code
 						);
 						snapshotEntries(dir, [
@@ -376,7 +381,9 @@ const describeFixtures = (shard) => {
 				it('prints {"mode":"copy"}', () => {
 					const code = answerOf(
 						() =>
-							new SourceProcessor().processSync(source, { mode: "copy" }).code
+							new SourceProcessor(javascriptLanguage).processSync(source, {
+								mode: "copy"
+							}).code
 					);
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))]
@@ -403,7 +410,7 @@ const describeFixtures = (shard) => {
 						"runs as its source when printed %s",
 						(title, one) => {
 							const { code } = /** @type {{ code: string }} */ (
-								new SourceProcessor().processSync(
+								new SourceProcessor(javascriptLanguage).processSync(
 									source,
 									printOptions(one).options
 								)

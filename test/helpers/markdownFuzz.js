@@ -2,6 +2,7 @@
 
 const fs = require("fs");
 const { markdown } = require("webpack");
+const { SourceProcessor } = require("webpack");
 const fc = require("fast-check");
 const { loadMarkdownCorpus } = require("./markdownCorpus");
 const { toMdast } = require("./markdownMdast");
@@ -39,7 +40,7 @@ const markdownDifference = (reference, source, options) => {
 		return { finding: "parser", message: expected.difference };
 	}
 	for (const mode of /** @type {const} */ (["beautify", "minify", "copy"])) {
-		const processor = new markdown.syntax.SourceProcessor();
+		const processor = new SourceProcessor(markdown.language);
 		// Copy and print have separate overloads, so narrow before each call.
 		/** @type {string} */
 		let code;

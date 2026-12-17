@@ -2,7 +2,9 @@
 
 const { fixture } = require("../../helpers/fixture");
 const { markdown } = require("webpack");
-const { SourceProcessor, parser } = markdown.syntax;
+const { SourceProcessor } = require("webpack");
+const markdownLanguage = markdown.language;
+const { parser } = markdown.syntax;
 const { A, Field, NodeType, parseMarkdown } = parser;
 
 /**
@@ -55,7 +57,7 @@ describe("Markdown syntax editor", () => {
 					"markdown",
 					"review-autolink-label-collision-body"
 				).trimEnd();
-				const { code } = new SourceProcessor()
+				const { code } = new SourceProcessor(markdownLanguage)
 					.use({
 						[NodeType.Link]: (path) => {
 							path.setText(parser.Part.url, "/next");
@@ -99,7 +101,7 @@ describe("Markdown syntax editor", () => {
 			)
 				.split("\n\n")[2]
 				.trimEnd();
-			const { code } = new SourceProcessor()
+			const { code } = new SourceProcessor(markdownLanguage)
 				.use({
 					[NodeType.Link]: (path) => path.setText(parser.Part.url, "/next")
 				})
@@ -130,7 +132,7 @@ describe("Markdown syntax editor", () => {
 				const body = fixture("markdown", "spec-mixed-delimiters").split(
 					"\n\n"
 				)[0];
-				const { code } = new SourceProcessor()
+				const { code } = new SourceProcessor(markdownLanguage)
 					.use({
 						[NodeType.Text]: (path) => {
 							if (path.within(NodeType.Link) && path.value() === source) {
@@ -168,7 +170,7 @@ describe("Markdown syntax editor", () => {
 		])(`keeps literal runs joined by removal in %s, ${mode}`, (name) => {
 			const source = fixture("markdown", name);
 			const expected = fixture("markdown", `${name}-expected`);
-			const processor = new SourceProcessor().use({
+			const processor = new SourceProcessor(markdownLanguage).use({
 				[NodeType.Emphasis]: (path) => {
 					if (mode === "copy") path.replaceText("");
 					else path.remove();
@@ -191,7 +193,7 @@ describe("Markdown syntax editor", () => {
 				fixture("markdown", "spec-code-fence-fragment")
 			];
 			if (reverse) parts.reverse();
-			const { code } = new SourceProcessor()
+			const { code } = new SourceProcessor(markdownLanguage)
 				.use({
 					[NodeType.Text]: (path) => {
 						if (path.value() === "old") path.replaceWith(parts);
@@ -217,7 +219,7 @@ describe("Markdown syntax editor", () => {
 	it("parses mixed emphasis widths in replacement fragments", () => {
 		/** @type {number[]} */
 		const seen = [];
-		new SourceProcessor()
+		new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Text]: (path) => {
 					if (path.value() === "old") {
@@ -236,7 +238,7 @@ describe("Markdown syntax editor", () => {
 	it("rejects an outer link around a link in replacement fragments", () => {
 		/** @type {string[]} */
 		const seen = [];
-		new SourceProcessor()
+		new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Text]: (path) => {
 					if (path.value() === "old") {
@@ -262,7 +264,7 @@ describe("Markdown syntax editor", () => {
 		(index, expected) => {
 			/** @type {string[]} */
 			const seen = [];
-			new SourceProcessor()
+			new SourceProcessor(markdownLanguage)
 				.use({
 					[NodeType.Text]: (path) => {
 						if (path.value() === "old") {
@@ -287,7 +289,7 @@ describe("Markdown syntax editor", () => {
 	it("replaces inline nodes and visits the replacement", () => {
 		/** @type {(string | number)[]} */
 		const seen = [];
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Text]: (path) => {
 					seen.push(path.value());
@@ -302,7 +304,7 @@ describe("Markdown syntax editor", () => {
 	});
 
 	it("removes blocks and inserts siblings and children", () => {
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Heading]: (path) => path.remove(),
 				[NodeType.Paragraph]: (path) => {
@@ -320,7 +322,7 @@ describe("Markdown syntax editor", () => {
 	});
 
 	it("sets decoded values without turning text into markup", () => {
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Text]: (path) => path.setValue("*literal* &amp;")
 			})
@@ -340,7 +342,7 @@ describe("Markdown editor traversal and ownership", () => {
 	it("edits in exit visitors and walks added descendants", () => {
 		/** @type {[string | number, number, boolean][]} */
 		const seen = [];
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Paragraph]: {
 					exit: (path) => {
@@ -369,7 +371,7 @@ describe("Markdown editor traversal and ownership", () => {
 	it("edits during walk only and honors skipChildren while printing", () => {
 		/** @type {(string | number)[]} */
 		const seen = [];
-		const processor = new SourceProcessor().use({
+		const processor = new SourceProcessor(markdownLanguage).use({
 			[NodeType.Paragraph]: (path) => {
 				path.insert(Field.children, " **tail**");
 				path.skipChildren();
@@ -391,7 +393,7 @@ describe("Markdown editor traversal and ownership", () => {
 	it("moves existing nodes without visiting them twice", () => {
 		/** @type {(string | number)[]} */
 		const seen = [];
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Root]: (path) => path.insert(Field.children, path.child(0)),
 				[NodeType.Text]: (path) => seen.push(path.value())
@@ -404,17 +406,17 @@ describe("Markdown editor traversal and ownership", () => {
 	});
 
 	it("keeps GFM options for fragments when replaying a kept tree", () => {
-		const tree = new SourceProcessor().processSync(
+		const tree = new SourceProcessor(markdownLanguage).processSync(
 			fixture("markdown", "editor-body").trimEnd(),
 			{
 				dialect: "gfm",
 				mode: "tree"
 			}
 		).tree;
-		new SourceProcessor().processSync(
+		new SourceProcessor(markdownLanguage).processSync(
 			fixture("markdown", "editor-unrelated").trimEnd()
 		);
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Text]: (path) => {
 					if (path.value() === "body") path.replaceWith("~~new~~");
@@ -422,33 +424,37 @@ describe("Markdown editor traversal and ownership", () => {
 			})
 			.processSync(tree, { mode: "beautify" });
 		expect(result.code).toBe("~~new~~");
-		expect(() => new SourceProcessor().processSync(tree)).toThrow(/consumed/);
+		expect(() =>
+			new SourceProcessor(markdownLanguage).processSync(tree)
+		).toThrow(/consumed/);
 		tree.release();
 	});
 
 	it("rejects kept walk edits without consuming the tree", () => {
-		const tree = new SourceProcessor().processSync(
+		const tree = new SourceProcessor(markdownLanguage).processSync(
 			fixture("markdown", "editor-body").trimEnd(),
 			{ mode: "tree" }
 		).tree;
 		expect(() =>
-			new SourceProcessor()
+			new SourceProcessor(markdownLanguage)
 				.use({ [NodeType.Text]: (path) => path.remove() })
 				.processSync(tree)
 		).toThrow(/during its print/);
 		expect(
-			new SourceProcessor().processSync(tree, { mode: "beautify" }).code
+			new SourceProcessor(markdownLanguage).processSync(tree, {
+				mode: "beautify"
+			}).code
 		).toBe("body");
 		tree.release();
 	});
 
 	it("restores the outer edited walk after a nested processor", () => {
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Text]: (path) => {
 					path.setValue("outer");
 					expect(
-						new SourceProcessor()
+						new SourceProcessor(markdownLanguage)
 							.use({ [NodeType.Text]: (inner) => inner.setValue("inner") })
 							.processSync(fixture("markdown", "editor-nested").trimEnd(), {
 								mode: "beautify"
@@ -465,7 +471,7 @@ describe("Markdown editor traversal and ownership", () => {
 
 	it("sets heading depth, code language and link parts", () => {
 		const { Part } = parser;
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Heading]: (path) => path.setValue(3),
 				[NodeType.Code]: (path) => {
@@ -487,7 +493,7 @@ describe("Markdown editor traversal and ownership", () => {
 	});
 
 	it("rejects invalid values and child types, then remains reusable", () => {
-		const processor = new SourceProcessor().use({
+		const processor = new SourceProcessor(markdownLanguage).use({
 			[NodeType.Heading]: (path) => {
 				expect(() => path.setValue(7)).toThrow(/invalid/);
 				expect(() => path.setName("bad")).toThrow(/invalid/);
@@ -514,7 +520,7 @@ describe("Markdown editor traversal and ownership", () => {
 describe("Markdown editor validation", () => {
 	it("changes serialization flags and rejects derived flags", () => {
 		const { Flag } = parser;
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Emphasis]: (path) => {
 					path.setFlag(Flag.underscore, true);
@@ -533,7 +539,7 @@ describe("Markdown editor validation", () => {
 	});
 
 	it("inserts list items and rejects incompatible replacements", () => {
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.List]: (path) => {
 					expect(() => path.insert(Field.children, "plain")).toThrow(/list/);
@@ -582,7 +588,7 @@ describe("Markdown parser regression assertions", () => {
 
 describe("Markdown editor references", () => {
 	it("retains a shortcut's target after its display text changes", () => {
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Text]: (path) => {
 					if (path.within(NodeType.LinkReference)) path.setValue("new");
@@ -595,13 +601,13 @@ describe("Markdown editor references", () => {
 	});
 
 	it("uses kept definitions while parsing an inserted reference", () => {
-		const tree = new SourceProcessor().processSync(
+		const tree = new SourceProcessor(markdownLanguage).processSync(
 			fixture("markdown", "editor-reference").trimEnd(),
 			{
 				mode: "tree"
 			}
 		).tree;
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Text]: (path) => {
 					if (path.value() === "body") path.replaceWith("[label][target]");
@@ -615,7 +621,7 @@ describe("Markdown editor references", () => {
 
 describe("Markdown heading edits", () => {
 	it("clears setext spelling when a heading grows beyond depth two", () => {
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Heading]: (path) => {
 					path.setFlag(parser.Flag.setext, true);
@@ -633,7 +639,7 @@ describe("Markdown heading edits", () => {
 describe("Markdown printed nodes", () => {
 	it("rejects changing a node the printer already consumed", () => {
 		let first = 0;
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Text]: (path) => {
 					if (first === 0) first = path.node;
@@ -655,7 +661,7 @@ describe("Markdown literal text edits", () => {
 		"keeps %j as decoded text",
 		(value) => {
 			const { toMdast } = require("../../helpers/markdownMdast");
-			const result = new SourceProcessor()
+			const result = new SourceProcessor(markdownLanguage)
 				.use({ [NodeType.Text]: (path) => path.setValue(value) })
 				.processSync(fixture("markdown", "editor-old").trimEnd(), {
 					mode: "beautify"
@@ -670,7 +676,7 @@ describe("Markdown literal text edits", () => {
 
 describe("Markdown table edits", () => {
 	it("escapes inserted pipes without changing the column count", () => {
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.TableCell]: (path) => path.insert(Field.children, " a|b")
 			})
@@ -688,7 +694,7 @@ describe("Markdown table edits", () => {
 
 describe("Markdown code info edits", () => {
 	it("keeps literal entities in edited language and metadata", () => {
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Code]: (path) => {
 					path.setName("a&copy;");
@@ -707,26 +713,30 @@ describe("Markdown code info edits", () => {
 
 describe("Markdown editor failed acquisition", () => {
 	it("keeps a direct lend reusable after a released-tree replay fails", () => {
-		const live = new SourceProcessor().processSync(
+		const live = new SourceProcessor(markdownLanguage).processSync(
 			fixture("markdown", "editor-body").trimEnd(),
 			{ mode: "tree" }
 		).tree;
-		const dead = new SourceProcessor().processSync(
+		const dead = new SourceProcessor(markdownLanguage).processSync(
 			fixture("markdown", "editor-plain").trimEnd(),
 			{ mode: "tree" }
 		).tree;
 		dead.release();
-		new SourceProcessor()
+		new SourceProcessor(markdownLanguage)
 			.use({ [NodeType.Text]: (path) => path.setValue("changed") })
 			.processSync(fixture("markdown", "editor-old").trimEnd(), {
 				mode: "beautify"
 			});
 		parser.readParsedTree(live);
 		expect(() =>
-			new SourceProcessor().processSync(dead, { mode: "beautify" })
+			new SourceProcessor(markdownLanguage).processSync(dead, {
+				mode: "beautify"
+			})
 		).toThrow(/released/);
 		expect(
-			new SourceProcessor().processSync(live, { mode: "beautify" }).code
+			new SourceProcessor(markdownLanguage).processSync(live, {
+				mode: "beautify"
+			}).code
 		).toBe("body");
 		live.release();
 	});
@@ -737,7 +747,7 @@ describe("Markdown editor error and walk paths", () => {
 		let first = 0;
 		/** @type {(string | number)[]} */
 		const seen = [];
-		new SourceProcessor()
+		new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Paragraph]: (path) => {
 					if (first === 0) first = path.node;
@@ -755,7 +765,7 @@ describe("Markdown editor error and walk paths", () => {
 	});
 
 	it("rejects unsupported leaf values and row edits", () => {
-		new SourceProcessor()
+		new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Root]: (path) =>
 					expect(() => path.setValue("bad")).toThrow(/no editable value/),
@@ -763,7 +773,7 @@ describe("Markdown editor error and walk paths", () => {
 					expect(() => path.setValue("")).toThrow(/nonempty/)
 			})
 			.processSync(fixture("markdown", "code-span-across-lines"));
-		new SourceProcessor()
+		new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.TableRow]: (path) =>
 					expect(() => path.insert(Field.children, "bad")).toThrow(
@@ -775,7 +785,7 @@ describe("Markdown editor error and walk paths", () => {
 
 	it("rejects moving a block into inline content", () => {
 		let second = 0;
-		new SourceProcessor()
+		new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Root]: (path) => {
 					second = path.child(1);
@@ -822,7 +832,7 @@ describe("Markdown reference source ranges", () => {
 		const links = [];
 		/** @type {string[]} */
 		const spans = [];
-		const result = new SourceProcessor()
+		const result = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Link]: (path) => {
 					links.push(path.source());
@@ -844,7 +854,7 @@ describe("Markdown reference source ranges", () => {
 
 describe("Markdown code serialization flags", () => {
 	it("prints an explicitly indented code block", () => {
-		const { code } = new SourceProcessor()
+		const { code } = new SourceProcessor(markdownLanguage)
 			.use({
 				[NodeType.Code]: (path) => path.setFlag(parser.Flag.indented, true)
 			})

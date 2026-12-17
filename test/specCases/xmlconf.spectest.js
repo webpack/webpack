@@ -15,13 +15,14 @@
 
 const fs = require("fs");
 const path = require("path");
-const { SourceProcessor } = require("../../lib/html/syntax");
+const htmlLanguage = require("../../lib/html/language");
 const {
 	A,
 	Field,
 	NodeType,
 	parseHtml
 } = require("../../lib/html/syntax-parser");
+const SourceProcessor = require("../../lib/util/SourceProcessor");
 
 /** @import { HtmlNodeRef } from "../../lib/html/syntax-parser.js" */
 
@@ -189,7 +190,7 @@ const canonicalOf = (source) => canonical(parseHtml(source, 0, { xml: true }));
  */
 const print = (source, mode) =>
 	/** @type {{ code: string }} */ (
-		new SourceProcessor().processSync(source, {
+		new SourceProcessor(htmlLanguage).processSync(source, {
 			xml: true,
 			minimize: true,
 			mode

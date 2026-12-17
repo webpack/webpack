@@ -3,6 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const { markdown } = require("webpack");
+const { SourceProcessor } = require("webpack");
 const { fixture, fixtures, unexplained } = require("../../helpers/fixture");
 const {
 	toMdast,
@@ -377,7 +378,7 @@ testReference("Markdown reference fidelity", () => {
 				"copy"
 			])) {
 				it(`${label} preserves micromark HTML in ${mode} mode`, () => {
-					const processor = new markdown.syntax.SourceProcessor();
+					const processor = new SourceProcessor(markdown.language);
 					const { code } =
 						mode === "copy"
 							? processor.processSync(testCase.markdown, {
@@ -421,7 +422,7 @@ testReference("Markdown reference fidelity", () => {
 			).toEqual([]);
 		});
 		it(`${name} preserves the reference meaning when printed`, () => {
-			const { code } = new markdown.syntax.SourceProcessor().processSync(
+			const { code } = new SourceProcessor(markdown.language).processSync(
 				source,
 				{
 					mode: "beautify",
@@ -438,7 +439,7 @@ testReference("Markdown reference fidelity", () => {
 		});
 		for (const mode of /** @type {const} */ (["beautify", "minify", "copy"])) {
 			it(`${name} preserves micromark HTML in ${mode} mode`, () => {
-				const processor = new markdown.syntax.SourceProcessor();
+				const processor = new SourceProcessor(markdown.language);
 				// Copy has a separate overload from the language's print modes.
 				const { code } =
 					mode === "copy"

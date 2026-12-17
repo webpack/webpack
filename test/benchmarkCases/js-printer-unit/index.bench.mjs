@@ -16,7 +16,8 @@ import { fileURLToPath } from "url";
 const require = createRequire(import.meta.url);
 
 /** @type {typeof syntax} */
-const { SourceProcessor } = require("../../../lib/javascript/syntax.js");
+const javascriptLanguage = require("../../../lib/javascript/language.js");
+const SourceProcessor = require("../../../lib/util/SourceProcessor.js");
 
 /** @type {[string, string, boolean][]} name, source, whether it is a module */
 const FIXTURES = [
@@ -48,7 +49,7 @@ export default (bench) => {
 	for (const [name, source, module] of FIXTURES) {
 		for (const [mode, options] of MODES) {
 			bench.add(`unit benchmark "js-printer-unit", ${mode} (${name})`, () => {
-				new SourceProcessor().processSync(source, {
+				new SourceProcessor(javascriptLanguage).processSync(source, {
 					mode: "minify",
 					...options,
 					module

@@ -1,6 +1,8 @@
 "use strict";
 
-const { SourceProcessor, parser } = require("../../../lib/html/syntax");
+const SourceProcessor = require("../../../lib/util/SourceProcessor");
+const htmlLanguage = require("../../../lib/html/language");
+const { parser } = require("../../../lib/html/syntax");
 const {
 	parseCssUrls,
 	parseHtml,
@@ -132,7 +134,7 @@ const ENTRIES = {
  * @type {Printers}
  */
 const PRINTERS = {
-	Processor: SourceProcessor,
+	createProcessor: () => new SourceProcessor(htmlLanguage),
 	enums: parser,
 	minimizer: "htmlMinify",
 	load: () => require("../../../lib/html/htmlMinify"),
@@ -194,7 +196,7 @@ describe("HTML syntax — invariants", () => {
 					}
 					const { options: given, log } = printOptions(one);
 					const { code } = /** @type {{ code: string }} */ (
-						new SourceProcessor().processSync(source, given)
+						new SourceProcessor(htmlLanguage).processSync(source, given)
 					);
 					snapshotEntries(dir, [
 						["code", snapshotOf(source, snapshotText(code))],
@@ -207,7 +209,7 @@ describe("HTML syntax — invariants", () => {
 			);
 
 			it('prints {"mode":"copy"}', () => {
-				const code = new SourceProcessor().processSync(source, {
+				const code = new SourceProcessor(htmlLanguage).processSync(source, {
 					mode: "copy"
 				}).code;
 				snapshotEntries(dir, [
@@ -230,7 +232,7 @@ describe("HTML syntax — invariants", () => {
 					const findings = [];
 					for (const one of behavior) {
 						const { code } = /** @type {{ code: string }} */ (
-							new SourceProcessor().processSync(
+							new SourceProcessor(htmlLanguage).processSync(
 								source,
 								printOptions(one).options
 							)
