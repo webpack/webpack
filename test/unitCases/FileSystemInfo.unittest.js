@@ -782,49 +782,64 @@ ${details(snapshot)}`)
 			);
 		});
 
-		for (const managedPath of [
-			/^(\/path\/node_modules\/)/,
-			/^(\/path\/node_modules\/)/g,
-			"/path/node_modules"
-		]) {
-			it(`should read an unmanaged directory inside ${managedPath} by its files`, (done) => {
-				const fs = createFs();
-				fs.mkdirSync("/path/node_modules/package/sub/dir", { recursive: true });
-				fs.writeFileSync("/path/node_modules/package/sub/dir/a.js", "a");
-				fs.writeFileSync("/path/node_modules/package/sub/dir/b.js", "b");
-				const createInfo = () =>
-					/** @type {TestFsInfo} */ (
-						new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
-							logger: noopLogger,
-							unmanagedPaths: ["/path/node_modules/package/sub"],
-							managedPaths: [managedPath],
-							hashFunction: "sha256"
-						})
+		/** @type {[string, { managedPaths?: (string | RegExp)[], immutablePaths?: (string | RegExp)[] }][]} */
+		const trustedPathOptions = [
+			["managed regexp", { managedPaths: [/^(\/path\/node_modules\/)/] }],
+			[
+				"managed global regexp",
+				{ managedPaths: [/^(\/path\/node_modules\/)/g] }
+			],
+			["managed string", { managedPaths: ["/path/node_modules"] }],
+			["immutable regexp", { immutablePaths: [/^\/path\/node_modules\//] }],
+			["immutable string", { immutablePaths: ["/path/node_modules"] }]
+		];
+		for (const [kind, trustedOptions] of trustedPathOptions) {
+			for (const context of [
+				"/path/node_modules/package/sub/dir",
+				"/path/node_modules/package/sub",
+				"/path/node_modules/package"
+			]) {
+				it(`should read an unmanaged directory in ${context} under a ${kind} path by its files`, (done) => {
+					const fs = createFs();
+					fs.mkdirSync("/path/node_modules/package/sub/dir", {
+						recursive: true
+					});
+					fs.writeFileSync("/path/node_modules/package/sub/dir/a.js", "a");
+					fs.writeFileSync("/path/node_modules/package/sub/dir/b.js", "b");
+					const createInfo = () =>
+						/** @type {TestFsInfo} */ (
+							new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+								logger: noopLogger,
+								unmanagedPaths: ["/path/node_modules/package/sub"],
+								...trustedOptions,
+								hashFunction: "sha256"
+							})
+						);
+					createInfo().createSnapshot(
+						Date.now() + 10000,
+						[],
+						[context],
+						[],
+						{ hash: true },
+						(err, snapshot) => {
+							if (err) return done(err);
+							// the package's name and version stay the same
+							fs.writeFileSync(
+								"/path/node_modules/package/sub/dir/b.js",
+								"changed"
+							);
+							createInfo().checkSnapshotValid(
+								/** @type {InstanceType<Snapshot>} */ (snapshot),
+								(err, valid) => {
+									if (err) return done(err);
+									expect(valid).toBe(false);
+									done();
+								}
+							);
+						}
 					);
-				createInfo().createSnapshot(
-					Date.now() + 10000,
-					[],
-					["/path/node_modules/package/sub/dir"],
-					[],
-					{ hash: true },
-					(err, snapshot) => {
-						if (err) return done(err);
-						// the package's name and version stay the same
-						fs.writeFileSync(
-							"/path/node_modules/package/sub/dir/b.js",
-							"changed"
-						);
-						createInfo().checkSnapshotValid(
-							/** @type {InstanceType<Snapshot>} */ (snapshot),
-							(err, valid) => {
-								if (err) return done(err);
-								expect(valid).toBe(false);
-								done();
-							}
-						);
-					}
-				);
-			});
+				});
+			}
 		}
 
 		for (const flags of ["g", "y"]) {
