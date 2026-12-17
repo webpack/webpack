@@ -5,9 +5,9 @@
 // method taking `&self` does not, which only a run tells.
 
 module.exports.run = () => {
-	/** @mut */
+	/** @type {Mutable<number[]>} */
 	const kept = [];
-	/** @mut */
+	/** @type {Mutable<number[]>} */
 	const filled = [];
 	filled.push(1);
 	/** @type {Mutable<number>} */

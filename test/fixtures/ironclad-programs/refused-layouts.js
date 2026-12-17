@@ -213,9 +213,9 @@ function untyped() {
  * @returns {void}
  */
 const relabeled = (holder) => {
-	/** @bm */
+	/** @type {MutablyBorrowed<{ label: string }>} */
 	const inner = holder.inner;
-	/** @bm */
+	/** @type {{ inner: MutablyBorrowed<{ label: string }> }} */
 	const { inner: again } = holder;
 	inner.label = "a";
 	again.label = "b";

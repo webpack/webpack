@@ -79,7 +79,7 @@ class Child extends Parent {
 	 * @returns {void}
 	 */
 	bindsMutably() {
-		/** @bm */
+		/** @type {MutablyBorrowed<number[]>} */
 		const list = this.list;
 		list.length = 0;
 	}

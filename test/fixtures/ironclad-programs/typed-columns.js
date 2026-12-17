@@ -24,7 +24,7 @@
  * @returns {T} a longer copy
  */
 const grow = (array, capacity) => {
-	/** @mut */
+	/** @type {Mutable<T>} */
 	// eslint-disable-next-line new-cap
 	const copy = new /** @type {new (length: number) => T} */ (array.constructor)(
 		Math.max(array.length * 2, capacity)

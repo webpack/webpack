@@ -14,7 +14,6 @@ class Counter {
 		return this.#count > 0;
 	}
 
-	/** @mut this */
 	increment() {
 		this.#count++;
 	}

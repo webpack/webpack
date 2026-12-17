@@ -26,7 +26,6 @@ class Scanner {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @param {i32} start where the tag starts
 	 * @param {i32} end where it ends
@@ -37,7 +36,6 @@ class Scanner {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @param {i32} start where the text starts
 	 * @param {i32} end where it ends
@@ -46,7 +44,6 @@ class Scanner {
 	onText(input, start, end) {}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @param {string} code what is wrong
 	 * @param {i32} start where
@@ -55,7 +52,6 @@ class Scanner {
 	onProblem(input, code, start) {}
 
 	/**
-	 * @mut this
 	 * @returns {boolean} whether tags are foreign here
 	 */
 	isForeign() {
@@ -63,7 +59,6 @@ class Scanner {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} name a tag name
 	 * @returns {boolean} whether it is vetoed
 	 */
@@ -121,7 +116,6 @@ class CallbackScanner extends Scanner {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @param {i32} start where the tag starts
 	 * @param {i32} end where it ends
@@ -135,7 +129,6 @@ class CallbackScanner extends Scanner {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @param {i32} start where the text starts
 	 * @param {i32} end where it ends
@@ -147,7 +140,6 @@ class CallbackScanner extends Scanner {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @param {string} code what is wrong
 	 * @param {i32} start where
@@ -161,7 +153,6 @@ class CallbackScanner extends Scanner {
 	}
 
 	/**
-	 * @mut this
 	 * @returns {boolean} whether tags are foreign here
 	 */
 	isForeign() {
@@ -170,7 +161,6 @@ class CallbackScanner extends Scanner {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} name a tag name
 	 * @returns {boolean} whether it is vetoed
 	 */

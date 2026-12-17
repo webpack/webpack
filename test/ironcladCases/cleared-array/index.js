@@ -1,7 +1,7 @@
 "use strict";
 
 // Cached, then the cache is emptied.
-/** @cell */
+/** @type {InteriorMutable<{ id: number }[]>} */
 const cache = [];
 
 module.exports.run = () => {

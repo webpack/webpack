@@ -62,7 +62,6 @@ class Words {
 	/**
 	 * @param {string} text words
 	 * @returns {i32} how many were read
-	 * @mut this
 	 */
 	read(text) {
 		/** @type {Mutable<WordReader>} */

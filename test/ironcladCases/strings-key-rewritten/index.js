@@ -2,7 +2,7 @@
 
 // One key rewritten each pass: the cache holds one key and one value at the end,
 // so only those two strings are reported.
-/** @cell */
+/** @type {InteriorMutable<Map<string, string>>} */
 const cache = new Map();
 
 module.exports.run = () => {
