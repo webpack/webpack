@@ -39609,6 +39609,11 @@ declare interface TreeNames {
 	 * the names mangling must not give, which an edit that sets a name adds to
 	 */
 	reserved: null | Set<string>;
+
+	/**
+	 * whether mangling renames top-level names
+	 */
+	toplevel: boolean;
 }
 type TreeNode<T extends string> = number & { readonly treeNode?: T };
 
