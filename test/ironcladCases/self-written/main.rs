@@ -1,4 +1,4 @@
-// A `&self` method may not write `self`.
+// A `&mut self` method called through an immutable binding.
 struct Chunk {
     id: i32,
 }
@@ -9,12 +9,12 @@ struct ChunkGroup {
 }
 
 impl ChunkGroup {
-    fn push_chunk(&self, chunk: Chunk) {
+    fn push_chunk(&mut self, chunk: Chunk) {
         self.chunks.push(chunk);
         self.size += 1;
     }
 
-    fn remove_chunks(&self, ids: Vec<i32>) {
+    fn remove_chunks(&mut self, ids: Vec<i32>) {
         ids.iter().for_each(|id| {
             self.chunks = Vec::new();
             let _ = id;

@@ -1,7 +1,7 @@
 "use strict";
 
-// Rust's `fn push_chunk(&self, …)` cannot write `self`; that takes `&mut self`.
-// The constructor builds the value, and an arrow shares its method's `this`.
+// A method that writes `this` takes it as `&mut self`, inferred: an arrow shares
+// its method's `this`, and an immutable binding cannot call one.
 class ChunkGroup {
 	constructor() {
 		this.chunks = [];

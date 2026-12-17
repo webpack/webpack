@@ -200,10 +200,9 @@ function movedWhileBorrowed() {
 }
 
 /**
- * @returns {void} rejected in `reset`: E0594, its `this` is a shared borrow
+ * @returns {void} rejected at `group.reset()`: E0596, `reset` writes `this`, so takes `&mut self`
  */
 function mutThroughShared() {
-	/** @mut */
 	const group = new ChunkGroup();
 	group.reset();
 	const chunk = new Chunk(1);

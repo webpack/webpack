@@ -32,6 +32,7 @@ const {
 	typeMarker,
 	withoutOwnership
 } = require("./markers");
+const { mutatingMethodsOf } = require("./mutability");
 const runtime = require("./runtime");
 const types = require("./types");
 
@@ -360,6 +361,28 @@ const docOf = (code, comments, site) => {
 			}
 			break;
 		}
+	}
+	return null;
+};
+
+/**
+ * @param {JavascriptPath} site path at a function
+ * @returns {string | null} its name as `mutatingMethods` gives it: `Class.method`, `Class.get:name`, or a function's own
+ */
+const qualifiedName = (site) => {
+	const parent = site.parent;
+	if (parent !== null && site.type(parent) === NodeType.MethodDefinition) {
+		const owner = site.ancestor(2);
+		const id = owner === 0 ? 0 : child(site, owner, Field.id);
+		const key = child(site, parent, Field.key);
+		if (id === 0 || site.type(key) !== NodeType.Identifier) return null;
+		const kind = site.textOf(Part.kind, parent);
+		const prefix = kind === "get" || kind === "set" ? `${kind}:` : "";
+		return `${site.name(id)}.${prefix}${site.name(key)}`;
+	}
+	if (site.type() === NodeType.FunctionDeclaration) {
+		const id = child(site, site.node, Field.id);
+		return id === 0 ? null : site.name(id);
 	}
 	return null;
 };
@@ -1778,6 +1801,7 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		positions: [],
 		shifts: []
 	};
+	const mutating = mutatingMethodsOf(code, filename);
 	/** @type {Comment[]} */
 	const comments = [];
 	/**
@@ -1867,6 +1891,13 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 				} else if (kind === "borrow") {
 					contract.borrowed.add(name);
 				}
+			}
+		}
+		// A method that writes `this` takes it as `&mut self`, written or not.
+		if (!contract.mutableSelf && mutating.size > 0) {
+			const qualified = qualifiedName(site);
+			if (qualified !== null && mutating.has(qualified)) {
+				contract.mutableSelf = true;
 			}
 		}
 		const start = site.start();

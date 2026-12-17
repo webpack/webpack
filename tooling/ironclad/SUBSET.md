@@ -631,7 +631,7 @@ graph, with rustc's codes:
 | `@borrow x`                       | `x: &T`     | lent read-only                                 |
 | `@borrowMut x`                    | `x: &mut T` | lent writable                                  |
 | `@mut x` on a parameter           | `mut x: T`  | taken by move, writable                        |
-| `@mut this` on a method           | `&mut self` | the method writes `this`; else `&self`         |
+| a method that writes `this`       | `&mut self` | inferred; else `&self`                         |
 | `/** @mut */ const x = …`         | `let mut x` | what `x` owns can be written                   |
 | `/** @bm */ const x = a.field`    | `&mut`      | the field is lent writable while `x` is used   |
 | `const b = a`, `f(a)`, `return a` | a move      | `a` cannot be used after, on any path          |
@@ -646,7 +646,15 @@ all the way down, as Rust's `&` is (`ReadonlyArray`, `ReadonlyMap` and
 or not, but to a field typed `InteriorMutable<T>`, which `@cell` marks for
 ironclad; a primitive, function, typed array or `RegExp` stays as it is, and
 `tsc` cannot tell a method that writes. The type generator leaves them out of
-`types.d.ts`. `@mut this` stays a tag.
+`types.d.ts`.
+
+A method takes `this` as `&mut self` when it writes a field short of a
+`@cell`, `@unsafe` or `@shared` one, calls a built-in mutator on one
+(`push`, `set`), lends one where `&mut` is wanted, or calls such a method,
+inherited or reached through a field; a setter always does, and a getter's
+own writes fill caches. `mutability.js` infers it from the file and what it
+requires at its top level. `@mut this` remains for what that cannot see: a
+base method only an override elsewhere writes through, a trait's method.
 
 A write through a holder is one to its root, `b.inner.size = 1` as `b`'s,
 as Rust's `&` is deep: a field reached through a `@cell`, `@unsafe` or

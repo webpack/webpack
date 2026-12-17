@@ -22,6 +22,7 @@ const {
 	typeMarker,
 	withoutOwnership
 } = require("./markers");
+const { mutatingMethodsOf } = require("./mutability");
 const types = require("./types");
 
 const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
@@ -3332,8 +3333,11 @@ const checkNumbers = (code, filename, facts) => {
 		slotTypes.set(`$${slot[2]}`, slot[1]);
 	}
 
+	// A method that writes `this` takes it as `&mut self`, with no `@mut this` written.
+	const mutating = mutatingMethodsOf(code, filename);
 	eachFunction((site, fn, name, doc, thisType) => {
 		const { signature } = signatureOf(site, fn, doc);
+		if (thisType !== null && mutating.has(name)) signature.mutatesThis = true;
 		// A class reading or writing a slot holds it, as each instance's own field.
 		if (thisType !== null && slotTypes.size > 0) {
 			const text = code.slice(site.start(fn), site.end(fn));

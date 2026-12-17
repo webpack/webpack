@@ -132,11 +132,11 @@ class Shape {
 
 class Square extends Shape {
 	/**
-	 * @mut this
+	 * @param {i32} grown how much it grows first
 	 * @returns {i32} its area, after it grows
 	 */
-	area() {
-		this.size++;
+	area(grown) {
+		this.size += grown;
 		return this.size;
 	}
 }
@@ -146,6 +146,14 @@ class Square extends Shape {
  * @returns {i32} its area
  */
 function measure(shape) {
+	return shape.area();
+}
+
+/**
+ * @param {Shape} shape a shape
+ * @returns {i32} its area, asked again: the refused override is refused here too
+ */
+function measureAgain(shape) {
 	return shape.area();
 }
 
