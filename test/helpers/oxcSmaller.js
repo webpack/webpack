@@ -9,10 +9,6 @@
 /** @type {[string, string[]][]} */
 const OXC_SMALLER_BY_REASON = [
 	["oxc removes the else after a returning branch inside a nested if", []],
-	[
-		"a second pass of webpack's own output closes it, which the one pass is still to do: `JS_PASSES=2` measures it",
-		["terser compress: issue-1052/not_hoisted_when_already_nested"]
-	],
 	["oxc evaluates built-in calls and reads on literals at build time", []],
 	[
 		"oxc knows more expressions have no side effects and drops them when their value is unused, as oxc's `ecmascript/may_have_side_effects.rs` tests show",
@@ -169,16 +165,12 @@ const OXC_SMALLER_BY_REASON = [
 		["swc minifier: fixture/issues/12187/input.js"]
 	],
 	[
-		"A second pass unwraps the default parameter’s immediate call after its local temporary becomes an optional chain.",
-		["swc minifier: fixture/issues/11082/input.js"]
-	],
-	[
-		"A second pass combines the branches in the properties loop once its else block prints as a sequence of generator calls.",
+		"a second pass combines the branches in the properties loop once its else block prints as a sequence of generator calls",
 		["swc minifier: fixture/reduced/2/input.js"]
 	],
 	[
-		"A second pass combines the final two loop actions but leaves the first continue; oxc can represent all three actions as one conditional.",
-		["swc exec: issue_11517_continue"]
+		"a second pass removes the wrapper after the unbraced conditional function declaration no longer blocks it",
+		["terser compress: issue-1052/not_hoisted_when_already_nested"]
 	]
 ];
 
