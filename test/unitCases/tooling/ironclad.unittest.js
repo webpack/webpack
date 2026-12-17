@@ -5216,10 +5216,18 @@ describe("ironclad/ownership types", () => {
 				].join("\n")
 			)
 		).toEqual([
-			{ kind: "borrow", name: "node", lifetime: "'a" },
-			{ kind: "once", name: "done", lifetime: null }
+			{ kind: "borrow", name: "node", lifetime: "'a", outlives: null },
+			{ kind: "once", name: "done", lifetime: null, outlives: null }
 		]);
 		expect(markers.lifetimeOf('Borrowed<Child, "a">')).toBe("'a");
+		expect(
+			markers.namedMarkers('/** @param {Borrowed<T, "a: b">} config lent */')
+		).toEqual([
+			{ kind: "borrow", name: "config", lifetime: "'a", outlives: "'b" }
+		]);
+		expect(
+			markers.typeMarkers("/** @type {Mutable<ReferenceCounted<T>>} */")
+		).toEqual(["mut", "shared"]);
 		expect(
 			markers.typeLifetime('/** @type {InteriorMutable<number[], "static">} */')
 		).toBe("'static");
@@ -5427,11 +5435,11 @@ describe("ironclad/ownership types", () => {
 				].join("\n")
 			)
 		).toEqual([
-			{ kind: "borrow", name: "other", lifetime: "'a" },
-			{ kind: "mut", name: "this", lifetime: null },
-			{ kind: "borrow", name: "node", lifetime: null },
-			{ kind: "borrowMut", name: "options", lifetime: null },
-			{ kind: "mut", name: "list", lifetime: null }
+			{ kind: "borrow", name: "other", lifetime: "'a", outlives: null },
+			{ kind: "mut", name: "this", lifetime: null, outlives: null },
+			{ kind: "borrow", name: "node", lifetime: null, outlives: null },
+			{ kind: "borrowMut", name: "options", lifetime: null, outlives: null },
+			{ kind: "mut", name: "list", lifetime: null, outlives: null }
 		]);
 		expect([
 			typeMarker("@type {Mutable<number[]>}"),

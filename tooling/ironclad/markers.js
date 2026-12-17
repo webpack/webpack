@@ -94,7 +94,7 @@ const OWNERSHIP_TYPE_REGEXP = new RegExp(
 
 /**
  * @param {string} type a JSDoc type
- * @returns {{ kind: string | null, inner: string, lifetime: string | null } | null} the marker an ownership wrapper around the whole type stands for, the type it wraps, `T=` kept optional, and the lifetime its second argument names, `Borrowed<T, "a">` as `'a`
+ * @returns {{ kind: string | null, inner: string, lifetime: string | null, outlives: string | null } | null} the marker an ownership wrapper around the whole type stands for, the type it wraps, `T=` kept optional, the lifetime its second argument names, `Borrowed<T, "a">` as `'a`, and the one that lifetime outlives, `"a: b"` as Rust's `'a: 'b`
  */
 const ownershipOf = (type) => {
 	const found = OWNERSHIP_TYPE_REGEXP.exec(type);
@@ -121,11 +121,14 @@ const ownershipOf = (type) => {
 	const named =
 		comma === -1
 			? null
-			: /^\s*["']([A-Za-z_$][\w$]*)["']\s*$/.exec(found[2].slice(comma + 1));
+			: /^\s*["']([A-Za-z_$][\w$]*)(?:\s*:\s*([A-Za-z_$][\w$]*))?["']\s*$/.exec(
+					found[2].slice(comma + 1)
+				);
 	return {
 		kind: /** @type {string | null} */ (OWNERSHIP_TYPES.get(found[1])),
 		inner: `${(named === null ? found[2] : found[2].slice(0, comma)).trim()}${found[3]}`,
-		lifetime: named === null ? null : `'${named[1]}`
+		lifetime: named === null ? null : `'${named[1]}`,
+		outlives: named === null || named[2] === undefined ? null : `'${named[2]}`
 	};
 };
 
@@ -239,16 +242,17 @@ const braceEnd = (text, start) => {
  * Each marker a function's JSDoc names a parameter by: a tag, `@borrow p`, or
  * the wrapper of its `@param` type, `@param {Borrowed<T>} p`.
  * @param {string} doc a function's JSDoc
- * @returns {{ kind: string, name: string, lifetime: string | null }[]} each marker, as the tools spell it, the parameter or `this` it names and its lifetime
+ * @returns {{ kind: string, name: string, lifetime: string | null, outlives: string | null }[]} each marker, as the tools spell it, the parameter or `this` it names, its lifetime and the one that outlives
  */
 const namedMarkers = (doc) => {
-	/** @type {{ kind: string, name: string, lifetime: string | null }[]} */
+	/** @type {{ kind: string, name: string, lifetime: string | null, outlives: string | null }[]} */
 	const found = Array.from(
 		doc.matchAll(new RegExp(NAMED_MARKER_REGEXP.source, "g")),
 		(match) => ({
 			kind: marker(match[1]),
 			name: match[2],
-			lifetime: match[3] || null
+			lifetime: match[3] || null,
+			outlives: null
 		})
 	);
 	for (const match of doc.matchAll(/@param\s*(?=\{)/g)) {
@@ -258,7 +262,12 @@ const namedMarkers = (doc) => {
 		const owned = ownershipOf(doc.slice(open + 1, end - 1));
 		const name = /^\s*\[?([A-Za-z_$][\w$]*)/.exec(doc.slice(end));
 		if (owned !== null && owned.kind !== null && name !== null) {
-			found.push({ kind: owned.kind, name: name[1], lifetime: owned.lifetime });
+			found.push({
+				kind: owned.kind,
+				name: name[1],
+				lifetime: owned.lifetime,
+				outlives: owned.outlives
+			});
 		}
 	}
 	return found;
@@ -278,13 +287,30 @@ const lifetimeOf = (type) => {
  * @returns {string | null} the marker the wrapper of its `@type` stands for, `@type {Mutable<T>}` the one of `@mut`; or of its `@satisfies`, which keeps a literal's own type
  */
 const typeMarker = (text) => {
+	const markers = typeMarkers(text);
+	return markers.length === 0 ? null : markers[0];
+};
+
+/**
+ * @param {string} text a binding's JSDoc
+ * @returns {string[]} the marker of each wrapper its `@type` nests, outermost first: `Mutable<ReferenceCounted<T>>` is `mut` and `shared`, Rust's `let mut x: Rc<T>`
+ */
+const typeMarkers = (text) => {
+	/** @type {string[]} */
+	const markers = [];
 	const match = /@(?:type|satisfies)\s*(?=\{)/.exec(text);
-	if (match === null) return null;
+	if (match === null) return markers;
 	const open = match.index + match[0].length;
 	const end = braceEnd(text, open);
-	if (end === -1) return null;
-	const owned = ownershipOf(text.slice(open + 1, end - 1));
-	return owned === null ? null : owned.kind;
+	if (end === -1) return markers;
+	for (
+		let owned = ownershipOf(text.slice(open + 1, end - 1));
+		owned !== null;
+		owned = ownershipOf(owned.inner)
+	) {
+		if (owned.kind !== null) markers.push(owned.kind);
+	}
+	return markers;
 };
 
 /**
@@ -359,5 +385,6 @@ module.exports = {
 	namedMarkers,
 	typeLifetime,
 	typeMarker,
+	typeMarkers,
 	withoutOwnership
 };
