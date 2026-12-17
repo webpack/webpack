@@ -13,6 +13,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Match the tree the failed macOS job tested.
+          ref: 8b3d7537082665335ba5a2b09131e7b990f157f3
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26.15.0"
@@ -20,6 +23,10 @@ jobs:
       - run: node tooling/retry.js yarn --frozen-lockfile
       - run: yarn link --frozen-lockfile || true
       - run: yarn link webpack --frozen-lockfile
+      - name: Read the runner limits
+        run: |
+          ulimit -n
+          node -e 'const os = require("os"); console.log({ cpus: os.availableParallelism(), memory: os.totalmem(), node: process.version });'
       - name: Trace compilation and bundle execution
         run: |
           node <<'NODE'
@@ -29,7 +36,19 @@ jobs:
           const start = source.indexOf('it(`${testName} should compile`, (done) => {');
           if (start < 0) throw new Error("Compile test not found");
           let body = source.slice(start);
-          const trace = (stage) => `fs.writeSync(2, "MAC26-PHASE " + Date.now() + " ${stage}\\n");\n`;
+          const namedCase = 'category.name === "side-effects" && testName === "dynamic-import-then"';
+          body = body.replace('rimraf.sync(outputDirectory);', `
+            let diagnosticPhase = "start";
+            let diagnosticTimer;
+            if (${namedCase}) {
+              diagnosticTimer = setTimeout(() => {
+                fs.writeSync(2, "MAC26-STALL " + JSON.stringify({ phase: diagnosticPhase, memory: process.memoryUsage(), resources: process.getActiveResourcesInfo() }) + "\\n");
+              }, 25000);
+              diagnosticTimer.unref();
+            }
+            rimraf.sync(outputDirectory);
+          `);
+          const trace = (stage) => `if (${namedCase}) { diagnosticPhase = "${stage}"; fs.writeSync(2, "MAC26-PHASE " + Date.now() + " ${stage} " + process.memoryUsage().heapUsed + "\\n"); }\n`;
           const markers = [
             ['rimraf.sync(outputDirectory);', "test-start"],
             ['const deprecations = deprecationTracker();', "compiler-callback"],
@@ -43,7 +62,7 @@ jobs:
           for (const [needle, stage] of markers) {
             if (!body.includes(needle)) throw new Error(`Missing marker: ${stage}`);
             body = needle === '.then(() => {'
-              ? body.replace(needle, needle + trace(stage))
+              ? body.replace(needle, needle + trace(stage) + 'clearTimeout(diagnosticTimer);')
               : body.replace(needle, trace(stage) + needle);
           }
           fs.writeFileSync(file, source.slice(0, start) + body);
@@ -62,5 +81,9 @@ jobs:
           NODE
       - name: Compile only the named case
         run: yarn test:base --testPathPatterns='(^|/)ConfigTestCases\.basictest\.js$' --testNamePattern='^ConfigTestCases side-effects dynamic-import-then dynamic-import-then should compile$' --maxWorkers=100% --ci
+        env:
+          DEBUG_INFO: "1"
+      - name: Run the case in its test file context
+        run: yarn test:base --testPathPatterns='(^|/)ConfigTestCases\.basictest\.js$' --maxWorkers=100% --ci
         env:
           DEBUG_INFO: "1"
