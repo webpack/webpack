@@ -2113,6 +2113,7 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("firstSquare", [[10], [100]]),
 				...callsOf("firstLong", [["a bbb"], ["a b"]]),
 				...callsOf("longOrNull", [[undefined], ["x yyyy"], ["x y"]]),
+				...callsOf("eitherAbove", [[0], [1], [2]]),
 				...callsOf("chosen", [
 					["AbC", 0],
 					["AbC", 1],
@@ -2650,7 +2651,7 @@ describe("ironclad/compiled programs", () => {
 		expect(trapped.sort()).toEqual(["enterNode", "exitNode", "walkRun"]);
 	}, 240000);
 
-	it("matches Node.js on the JavaScript parser compiled whole, its comments collected and an invalid pattern and error callbacks left as traps", async () => {
+	it("matches Node.js on the JavaScript parser compiled whole, its comments collected, its regular expressions validated and its error callbacks left as traps", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const { compare } = require("../../../tooling/ironclad/compare");
 		const filename = path.join(
@@ -2702,7 +2703,16 @@ describe("ironclad/compiled programs", () => {
 			"class A { constructor() {} constructor() {} }",
 			"/a/gg",
 			"/a/uv",
-			"/a"
+			"/a",
+			"/(/",
+			"/a{2,1}/",
+			"/(?<a>x)(?<a>y)/",
+			"/\\p{Nope}/u",
+			"/\\k<a>(?<b>x)/",
+			// valid: names apart in a disjunction, a property, a class set
+			"/(?<a>x)|(?<a>y)/",
+			"/\\p{Script=Greek}\\P{L}/u",
+			"/[\\p{L}--[a-z]]/v"
 		];
 		const mismatches = await compare(
 			filename,
@@ -2714,11 +2724,7 @@ describe("ironclad/compiled programs", () => {
 					// Optimized: Binaryen's passes stop on a node the module holds twice.
 					const compiled = await compile(code, file, filename, {
 						optimize: true,
-						stubs: [
-							"Tokenizer.collectComment",
-							"Tokenizer.readRegexp",
-							"reportParseError"
-						]
+						stubs: ["Tokenizer.collectComment", "reportParseError"]
 					});
 					trapped.push(...compiled.trapped);
 					built = compiled;
@@ -2775,7 +2781,6 @@ describe("ironclad/compiled programs", () => {
 		}
 		expect(trapped.sort()).toEqual([
 			"Tokenizer.collectComment",
-			"Tokenizer.readRegexp",
 			"reportParseError"
 		]);
 	}, 240000);

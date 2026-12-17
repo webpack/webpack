@@ -5747,11 +5747,25 @@ const checkNumbers = (code, filename, facts) => {
 							functionOf(base) !== null ? `(${base}) | null` : `${base} | null`
 						);
 					}
-					return site.textOf(Part.operator, node) === "||" &&
-						right.type !== null &&
-						(base === "string" || DOUBLES.has(/** @type {string} */ (base)))
-						? unify({ ...left, type: base }, right, node)
-						: UNKNOWN;
+					if (
+						site.textOf(Part.operator, node) !== "||" ||
+						right.type === null ||
+						!(base === "string" || DOUBLES.has(/** @type {string} */ (base)))
+					) {
+						return UNKNOWN;
+					}
+					const met = unify({ ...left, type: base }, right, node);
+					// `a || b` is absent where `b` is: `unify` reads `b` as what it holds.
+					const absent =
+						unionLiteralOf(right.type) === null
+							? [" | null | undefined", " | undefined", " | null"].find(
+									(suffix) =>
+										/** @type {string} */ (right.type).endsWith(suffix)
+								)
+							: undefined;
+					return met.type === null || absent === undefined
+						? met
+						: of(`${met.type}${absent}`);
 				}
 				case NodeType.AssignmentExpression: {
 					const left = site.field(0, Field.left, node);
