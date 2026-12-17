@@ -2105,6 +2105,15 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("matches Node.js on a pattern whose fields' types mark each name, and a cast whose type marks its binding", async () => {
+		expect(
+			await differences("ownership-forms", [
+				...callsOf("fill", [[0], [3]]),
+				...callsOf("lastAdded", [[0], [4]])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on strings, booleans and numbers that may be undefined or null, and find", async () => {
 		expect(
 			await differences("optionals", [
@@ -5209,6 +5218,24 @@ describe("ironclad/ownership types", () => {
 		expect(markers.withoutOwnership('Borrowed<Map<string, number>, "a">')).toBe(
 			"Map<string, number>"
 		);
+	});
+
+	it("reads a destructured name's marker from its field's type, and a binding's from `@satisfies`", () => {
+		const doc =
+			"/** @type {{ taken: Piece, span: Mutable<Span>, list: MutablyBorrowed<Map<string, () => void>>; plain?: number }} */";
+		expect(
+			["taken", "span", "list", "plain", "missing"].map((key) =>
+				markers.fieldMarker(doc, key)
+			)
+		).toEqual([null, "mut", "borrowMut", null, null]);
+		expect(
+			markers.fieldMarker("/** @type {Mutable<Bag>} */", "list")
+		).toBeNull();
+		expect(
+			markers.typeMarker(
+				"/** @satisfies {Mutable<Record<string, TokenType>>} */"
+			)
+		).toBe("mut");
 	});
 
 	it("reads a raw pointer, a shared class and a cell field from their types", () => {
