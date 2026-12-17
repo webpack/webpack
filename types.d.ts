@@ -27594,9 +27594,9 @@ declare abstract class NormalModuleFactory extends ModuleFactory {
 	generatorCache: Map<string, WeakMap<RuleSetGeneratorOptions, Generator>>;
 
 	/**
-	 * Keeps the issuer in later factorization cache keys.
+	 * Turns off factorization reuse, for a plugin whose result may depend on the issuer.
 	 */
-	includeIssuerInCreateCache(): void;
+	disableCreateResultCache(): void;
 
 	/**
 	 * Drops factorization results retained for the current make phase.

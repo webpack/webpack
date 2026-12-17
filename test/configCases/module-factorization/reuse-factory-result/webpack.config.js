@@ -1,11 +1,10 @@
 "use strict";
 
 /** @import { Compiler, Module } from "../../../../" */
-/** @import { ModuleFactoryCreateData, ModuleFactoryCallback } from "../../../../lib/module/ModuleFactory.js" */
 
 /** @type {import("../../../../").Configuration} */
 module.exports = {
-	// Node targets apply an externals function that reads the issuer, which keeps issuer in the cache key.
+	// Node targets apply an externals function that reads the issuer, which turns reuse off.
 	target: "web",
 	plugins: [
 		{
@@ -16,19 +15,14 @@ module.exports = {
 				/** @type {Set<Module>} */
 				const sharedModules = new Set();
 				compiler.hooks.normalModuleFactory.tap("ReuseCheck", (factory) => {
-					const create = factory.create;
+					const create = factory.create.bind(factory);
 					// wrapping create adds no factory hook tap, which would turn the cache off
-					/**
-					 * @param {ModuleFactoryCreateData} data factory data
-					 * @param {ModuleFactoryCallback} callback callback
-					 * @returns {void}
-					 */
 					factory.create = (data, callback) => {
 						const { request } =
-							/** @type {import("../../../../lib/dependencies/core/ModuleDependency")} */ (
+							/** @type {import("../../../../").dependencies.ModuleDependency} */ (
 								data.dependencies[0]
 							);
-						create.call(factory, data, (err, result) => {
+						create(data, (err, result) => {
 							if (request === "./shared" && result && result.module) {
 								sharedModules.add(result.module);
 							}
