@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep short string references and preserve coercion and class heritage checks.
+Drop final void returns; keep short string references, coercion and heritage checks.
