@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "Folding calls and methods changes character frequencies, so another mangling pass chooses different names while preserving other tokens."
+	}
+]

@@ -448,33 +448,31 @@ function keepWrite() {
   if (left = 3, a) if (b) var left = 1; else var right = 2;
   return left + right;
 }
+
 const state = { a: false, b: false, c: false };
-Object.defineProperties(
-  globalThis,
-  {
-    a: {
-      configurable: true,
-      get() {
-        console.log("a");
-        return state.a;
-      }
+Object.defineProperties(globalThis, {
+  a: {
+    configurable: true,
+    get() {
+      console.log("a");
+      return state.a;
     },
-    b: {
-      configurable: true,
-      get() {
-        console.log("b");
-        return state.b;
-      }
+  },
+  b: {
+    configurable: true,
+    get() {
+      console.log("b");
+      return state.b;
     },
-    c: {
-      configurable: true,
-      get() {
-        console.log("c");
-        return state.c;
-      }
-    }
-  }
-);
+  },
+  c: {
+    configurable: true,
+    get() {
+      console.log("c");
+      return state.c;
+    },
+  },
+});
 for (const first of [false, true]) for (const second of [false, true]) {
   for (const third of [false, true]) {
     state.a = first;
@@ -494,13 +492,12 @@ for (const second of [false, true]) {
     keepWrite()
   );
 }
-var object =
-  {
-    valueOf() {
-      console.log("convert");
-      return 0;
-    }
-  };
+var object = {
+  valueOf() {
+    console.log("convert");
+    return 0;
+  },
+};
 console.log(relation());
 object = Symbol("relation");
 try {

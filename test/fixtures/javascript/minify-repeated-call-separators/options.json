@@ -1,0 +1,10 @@
+[
+	{
+		"compress": { "defaults": false, "sequences": true },
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"mode": "minify",
+		"behavior": true
+	}
+]

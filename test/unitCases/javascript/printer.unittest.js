@@ -3021,7 +3021,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 					"javascript-minifier-printing-a-syntax-tree-should-print-as-quote-keys-inline-10"
 				),
 				{},
-				'f(`<D s={${p.s}} />\\nOnly ${m}.\\n\\nEnd.`),f(["a<",`/script>${x}`].join("")),f(["a<!",`-- ${x}`].join("")),f(["a--",`> ${x}`].join("")),f(`a<${x}/script>`),f([`a${x}<`,"/script "].join("")),f(`\\x3c!-- ${x}b`),f(`a${x}\\x3c!-- b`),f(`a<!${--x}${y}`),f(`a\\x3c!--${x}`),f(["a--!",`> ${x}`].join("")),f(["</scr",`ipt>${x}!`,`${y}`].join("")),f([x+"</script","/"].join(""));'
+				'f(`<D s={${p.s}} />\\nOnly ${m}.\\n\\nEnd.`);f(["a<",`/script>${x}`].join(""));f(["a<!",`-- ${x}`].join(""));f(["a--",`> ${x}`].join(""));f(`a<${x}/script>`);f([`a${x}<`,"/script "].join(""));f(`\\x3c!-- ${x}b`);f(`a${x}\\x3c!-- b`);f(`a<!${--x}${y}`);f(`a\\x3c!--${x}`);f(["a--!",`> ${x}`].join(""));f(["</scr",`ipt>${x}!`,`${y}`].join(""));f([x+"</script","/"].join(""));'
 			],
 			[
 				fixture(
@@ -3029,7 +3029,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 					"javascript-minifier-printing-a-syntax-tree-should-print-as-quote-keys-inline-10"
 				),
 				{ format: { inline_script: false } },
-				'f(`<D s={${p.s}} />\\nOnly ${m}.\\n\\nEnd.`),f(`a<${`/script>${x}`}`),f(`a<!${`-- ${x}`}`),f(`a--> ${x}`),f(`a<${x}/script>`),f(`${`a${x}<`}/script `),f(`<!-- ${x}b`),f(`a${x}<!-- b`),f(`a<!${--x}${y}`),f(`a<!--${x}`),f(`a--!> ${x}`),f(`</script>${x}!${y}`),f(x+"</script/");'
+				'f(`<D s={${p.s}} />\\nOnly ${m}.\\n\\nEnd.`);f(`a<${`/script>${x}`}`);f(`a<!${`-- ${x}`}`);f(`a--> ${x}`);f(`a<${x}/script>`);f(`${`a${x}<`}/script `);f(`<!-- ${x}b`);f(`a${x}<!-- b`);f(`a<!${--x}${y}`);f(`a<!--${x}`);f(`a--!> ${x}`);f(`</script>${x}!${y}`);f(x+"</script/");'
 			],
 			// A reserved list may be a set; anything else reserves nothing.
 			[
@@ -5898,7 +5898,7 @@ describe("printing again what the one pass printed", () => {
 			],
 			[
 				"printing-again-what-the-one-pass-printed-should-fold-a-test-a-call-prints-as-a-sequence-4",
-				"f((g(),h(),b)),f((g(),b));"
+				"f((g(),h(),b));f((g(),b));"
 			]
 		]) {
 			const source = fixture("javascript", name);
@@ -5919,12 +5919,12 @@ describe("printing again what the one pass printed", () => {
 			// `&&`, `||` and `??` whose left side the value decides.
 			[
 				"printing-again-what-the-one-pass-printed-should-fold-a-test-a-call-prints-as-a-sequence-5",
-				"f((g(),a)),f((h(),b)),f((k(),c));"
+				"f((g(),a));f((h(),b));f((k(),c));"
 			],
 			// A function returning a sequence.
 			[
 				"printing-again-what-the-one-pass-printed-should-fold-a-test-a-call-prints-as-a-sequence-6",
-				"f((g(),a)),f((h(),b));"
+				"f((g(),a));f((h(),b));"
 			],
 			// An `if`'s test, the function moved to it known once moves are.
 			[
@@ -6155,8 +6155,8 @@ describe("printing again what the one pass printed", () => {
 			// Known false, it picks the `else`; what runs first is items.
 			["-3", "k((g(),f(),y()));"],
 			// Called twice, the function stays, its `?:` folding.
-			["-4", "function n(){return g(),1}k(n()),k(n());"],
-			["-5", "function n(){return g(),f(),a,b}k(n()),k(n());"],
+			["-4", "function n(){return g(),1}k(n());k(n());"],
+			["-5", "function n(){return g(),f(),a,b}k(n());k(n());"],
 			// A sequence an arrow runs first is items of the call's.
 			["-6", "k((g(),f(),1));"]
 		]) {
@@ -7590,13 +7590,13 @@ describe("OXC gap reductions", () => {
 		}
 	});
 
-	it("should separate repeated simple calls without separating complex arguments", () => {
+	it("should separate repeated calls with primitive or complex arguments", () => {
 		const source = fixture("javascript", "one-pass-repeated-simple-calls");
 		for (const mangle of [false, true]) {
 			const options = { compress: {}, mangle };
 			const { code } = minifyOnePass(source, options);
 			expect(code).toContain("id(string);id(string);id(string);id(string)");
-			expect(code).toContain("}),id(function");
+			expect(code).toContain("});id(function");
 			expect(runProgram(code)).toBe(runProgram(source));
 			expect(
 				minifyOnePass(source, {
@@ -8464,6 +8464,26 @@ describe("unread comparisons after nullish effects", () => {
 		for (const fail of [undefined, "foo", "bar1", "bar2"]) {
 			expect(observe(code, fail)).toEqual(observe(source, fail));
 		}
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("repeated call separators", () => {
+	it("should keep separators between repeated printed call targets", () => {
+		const source = fixture("javascript", "minify-repeated-call-separators");
+		const options = {
+			compress: { defaults: false, sequences: true },
+			mangle: false,
+			module: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("report(1);report(2)");
+		expect(code).toContain("check(2));console.log(check(2)");
+		expect(code).toContain("console.log(1,2),console.log(3,4)");
+		expect(runProgram(code)).toBe(runProgram(source));
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code
