@@ -170,13 +170,13 @@ function logTheNine(){((three,nine)=>{console.log(nine)})(...[3,9])}logTheNine()
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-function logTheNine(){console.log(9)}logTheNine(),console.log(2);let count=0;const absent=null;console.log(count),((value=console.log(`default`))=>{console.log(value)})(),console.log([console.log(`left`),console.log(`right`)]),console.log((one=>one)(...[,`tail`]));
+function logTheNine(){console.log(9)}logTheNine(),console.log(2);let count=0;const absent=null;console.log(count),((value=console.log(`default`))=>{console.log(value)})(),console.log([console.log(`left`),console.log(`right`)]),console.log((one=>one)(void 0,`tail`));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":true}: code
 
 ```
-function logTheNine(){console.log(9)}logTheNine(),console.log(2);let count=0;const absent=null;console.log(count),((o=console.log(`default`))=>{console.log(o)})(),console.log([console.log(`left`),console.log(`right`)]),console.log((o=>o)(...[,`tail`]));
+function logTheNine(){console.log(9)}logTheNine(),console.log(2);let count=0;const absent=null;console.log(count),((o=console.log(`default`))=>{console.log(o)})(),console.log([console.log(`left`),console.log(`right`)]),console.log((o=>o)(void 0,`tail`));
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{"pristineGlobals":false},"mangle":false}: code

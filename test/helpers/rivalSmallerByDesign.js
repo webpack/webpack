@@ -211,14 +211,6 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Spelling each hole as void 0 prints 6 bytes longer and gzips 1 byte smaller.",
-		[
-			"oxc minifier: peephole/esbuild.rs:test_flatten_values:d803dae3",
-			"oxc minifier: peephole/esbuild.rs:test_flatten_values:06f6d234"
-		]
-	],
-	[
-		"OXC_SMALLER",
 		"The if prints 3 bytes shorter than the && form, which gzips 2 bytes smaller.",
 		["oxc minifier: peephole/oxc.rs:integration:a8444c20"]
 	],

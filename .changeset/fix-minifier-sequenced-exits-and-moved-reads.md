@@ -2,7 +2,7 @@
 "webpack": patch
 ---
 
-Reduce one-pass JavaScript output for branches, calls, declarations, reads, and private prototype stores.
+Reduce one-pass JavaScript output, including private stores and spread calls.
 
 <!-- cspell:ignore rohitbhoj -->
 

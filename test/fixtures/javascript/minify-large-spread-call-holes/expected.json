@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "The first minifying print changes identifier frequencies; a second pass only renames the catch binding."
+	}
+]

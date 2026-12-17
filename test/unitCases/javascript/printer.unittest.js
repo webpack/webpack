@@ -8249,6 +8249,87 @@ describe("late returned constants", () => {
 });
 
 describe("spread call arguments", () => {
+	it("should print safe holes as explicit call and constructor arguments", () => {
+		const source = fixture("javascript", "minify-spread-call-holes");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("foo(1,void 0,2,void 0,3)");
+		expect(code).toContain("new Box(1,void 0,2,void 0,3)");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should preserve runtime hole indexes after preceding spreads", () => {
+		const source = fixture("javascript", "minify-spread-call-hole-indexes");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).toContain("...");
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should keep large spread calls within the parser's argument limit", () => {
+		const source = fixture("javascript", "minify-large-spread-call-holes");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(code).toContain("...");
+	});
+
+	it("should retain observable spread holes and kept comments", () => {
+		const source = fixture("javascript", "minify-spread-call-hole-guards");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("...");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const plain = fixture("javascript", "minify-spread-call-holes");
+		for (const control of [
+			{ ...options, compress: { pristineGlobals: false } },
+			{ ...options, compress: false },
+			{ ...options, format: { comments: "all" } }
+		]) {
+			const printed = minifyOnePass(plain, control).code;
+			expect(printed).toContain("...");
+			if ("format" in control) expect(printed).toContain("/* retained */");
+			expect(runProgram(printed)).toBe(runProgram(plain));
+		}
+	});
+
+	it("should close both spread-hole gzip gaps", () => {
+		const sources = fixture("javascript", "minify-spread-call-hole-sizes")
+			.trim()
+			.split("\n");
+		const options = {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			module: false,
+			ecma: 2020
+		};
+		for (const [index, source] of sources.entries()) {
+			const { code } = minifyOnePass(source, options);
+			expect(
+				require("zlib").gzipSync(code, { level: 9 }).length
+			).toBeLessThanOrEqual(index === 0 ? 40 : 44);
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+
 	it("should expose fixed spread arguments before analyzing their parameters", () => {
 		const source = fixture("javascript", "minify-spread-call-arguments");
 		const options = { compress: {}, mangle: false, ecma: 2020 };

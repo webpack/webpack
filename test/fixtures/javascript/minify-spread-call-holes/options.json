@@ -1,0 +1,31 @@
+[
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {
+			"pristineGlobals": false
+		},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"ecma": 2020,
+		"format": {
+			"comments": "all"
+		},
+		"behavior": true
+	}
+]
