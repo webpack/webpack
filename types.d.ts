@@ -13571,6 +13571,23 @@ declare interface GlobCondition {
 	 */
 	glob: string | string[];
 }
+declare interface GlobOptions {
+	/**
+	 * false to match letters in any case, true by default
+	 */
+	caseSensitive?: boolean;
+}
+declare interface GlobScan {
+	/**
+	 * the literal directory in front of the first glob segment, unescaped, with `/` separators; `""` when the pattern opens with a glob
+	 */
+	base: string;
+
+	/**
+	 * the rest of the pattern, `""` when the pattern is a literal path
+	 */
+	glob: string;
+}
 
 /**
  * Creates a callback wrapper that waits for a fixed number of completions and
@@ -45258,6 +45275,14 @@ declare namespace exports {
 				negativeItems: string[]
 			) => (value: string) => string;
 			export let itemsToRegexp: (itemsArr: string[]) => string;
+		}
+		export namespace glob {
+			export let compile: (
+				patterns: string | string[],
+				options?: GlobOptions
+			) => (path: string) => boolean;
+			export let escape: (path: string) => string;
+			export let scan: (pattern: string) => GlobScan;
 		}
 		export namespace dataURL {
 			export let EMBEDDED_LANGUAGES: string[];
