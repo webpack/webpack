@@ -24,7 +24,22 @@ it("should scope fragment links with leading or trailing ASCII whitespace", () =
 	expect(about).toContain('<a href="about.html#scoped-hero ">self-trail</a>');
 	expect(about).toContain('<a href=" about.html#scoped-hero ">self-both</a>');
 	expect(about).toContain(
+		'<a href="&#32;about.html#scoped-hero ">self-entity-lead</a>'
+	);
+	expect(about).toContain(
+		'<a href="&#9;&#10;about.html#scoped-hero ">self-entity-both</a>'
+	);
+	expect(about).toContain(
+		'<a href="&Tab;about.html#scoped-hero ">self-named-entity</a>'
+	);
+	expect(about).toContain(
+		'<a href="&#32;about.html#scoped-hero ">self-entity-hash</a>'
+	);
+	expect(about).toContain(
 		"<a href=about.html#scoped-hero&#32;>self-unquoted-trail</a>"
+	);
+	expect(about).toContain(
+		"<a href=&#32;about.html#scoped-hero&#32;>self-unquoted-entity-both</a>"
 	);
 	expect(about).toContain('<use href=" #scoped-icon " />');
 	expect(about).toContain('<use xlink:href=" #scoped-icon " />');
@@ -41,6 +56,7 @@ it("should not duplicate edits on index.html when whitespace precedes a fragment
 	expect(index).toContain('<a href=" #scoped-hero ">index-both</a>');
 	expect(index).toContain('<a href="index.html#scoped-hero ">index-self</a>');
 	expect(index).toContain('<a href="./#scoped-hero ">index-dot</a>');
+	expect(index).toContain('<a href="&#32;./#scoped-hero ">index-entity-dot</a>');
 	expect(index).toContain('<a href=" # ">index-empty</a>');
 });
 
@@ -51,6 +67,9 @@ it("should scope whitespace-padded fragments on the rescan path", () => {
 	expect(rescan).toContain('<a href=" #scoped-hero">rescan-entity</a>');
 	expect(rescan).toContain(
 		'<a href="rescan.html#scoped-hero ">rescan-self</a>'
+	);
+	expect(rescan).toContain(
+		'<a href="&#32;rescan.html#scoped-hero ">rescan-entity-self</a>'
 	);
 });
 
