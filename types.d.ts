@@ -27999,6 +27999,11 @@ declare interface NormalizedModules {
 type NormalizedStatsOptions = exports.KnownNormalizedStatsOptions &
 	Omit<StatsOptions, keyof exports.KnownNormalizedStatsOptions> &
 	Record<string, any>;
+
+/**
+ * The marker a serializer throws, and the registry stores, for a class that cannot be serialized.
+ */
+declare abstract class NotSerializable {}
 declare class NullDependency extends Dependency {
 	constructor();
 	static Template: typeof NullDependencyTemplate;
@@ -45521,7 +45526,7 @@ declare namespace exports {
 				loader: (request: string) => boolean | Promise<boolean>
 			) => void;
 			export const registerNotSerializable: (Constructor: Constructor) => void;
-			export const NOT_SERIALIZABLE: object;
+			export const NOT_SERIALIZABLE: NotSerializable;
 			export const buffersSerializer: Serializer<
 				ComplexSerializableType,
 				BufferSerializableType[],
