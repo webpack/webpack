@@ -586,17 +586,16 @@ Program[0,1858] sourceType="module"
   () => {
     let events = [],
     value = 2,
-    object =
-      {
-        get value() {
-          events.push("get");
-          return value;
-        },
-        set value(v) {
-          events.push("set:" + v);
-          value = v;
-        }
-      };
+    object = {
+      get value() {
+        events.push("get");
+        return value;
+      },
+      set value(v) {
+        events.push("set:" + v);
+        value = v;
+      },
+    };
     function test() {
       events.push("test");
       return false;
@@ -610,15 +609,14 @@ Program[0,1858] sourceType="module"
 (
   () => {
     let events = [],
-    object =
-      {
-        value: {
-          valueOf() {
-            events.push("valueOf");
-            return 2;
-          }
-        }
-      };
+    object = {
+      value: {
+        valueOf() {
+          events.push("valueOf");
+          return 2;
+        },
+      },
+    };
     function test() {
       events.push("test");
       return true;
@@ -632,15 +630,14 @@ Program[0,1858] sourceType="module"
 (
   () => {
     let events = [],
-    object =
-      {
-        value: {
-          valueOf() {
-            events.push("valueOf");
-            throw Error("coerce boom");
-          }
-        }
-      };
+    object = {
+      value: {
+        valueOf() {
+          events.push("valueOf");
+          throw Error("coerce boom");
+        },
+      },
+    };
     function test() {
       events.push("test");
       return false;
@@ -655,14 +652,13 @@ Program[0,1858] sourceType="module"
 (
   () => {
     let events = [],
-    object =
-      {
-        tag: "receiver",
-        effect() {
-          events.push(this.tag);
-          return false;
-        }
-      };
+    object = {
+      tag: "receiver",
+      effect() {
+        events.push(this.tag);
+        return false;
+      },
+    };
     function run(flag) {
       return flag ? "same" : object.effect() ? "sa" + "me" : "same";
     }
@@ -672,13 +668,12 @@ Program[0,1858] sourceType="module"
 (
   () => {
     let events = [],
-    condition =
-      {
-        valueOf() {
-          events.push("unexpected coercion");
-          return 0;
-        }
+    condition = {
+      valueOf() {
+        events.push("unexpected coercion");
+        return 0;
       },
+    },
     object = { value: 0 };
     function run(flag) {
       return flag ? object.value += 1 : object.value += 1;

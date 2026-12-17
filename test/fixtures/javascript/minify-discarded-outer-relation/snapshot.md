@@ -61,7 +61,7 @@ Program[0,166] sourceType="module"
       valueOf() {
         console.log("right conversion");
         return 3;
-      }
+      },
     } >
   (console.log("right operand"), 2);
 ```

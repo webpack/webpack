@@ -127,19 +127,19 @@ Program[0,362] sourceType="module"
 
 ```
 (
-  function(x) {
+  function (x) {
     var a = "GOOD" + x, e = "BAD", k = "!", e = a;
     console.log(e + k);
   }
 )("!");
 (
-  function(x) {
+  function (x) {
     var a = x * 2, e = 0, e = a;
     console.log(e - 1);
   }
 )(3);
 (
-  function(x) {
+  function (x) {
     var a = x.y, e = "", e = a;
     console.log(e + "!");
   }

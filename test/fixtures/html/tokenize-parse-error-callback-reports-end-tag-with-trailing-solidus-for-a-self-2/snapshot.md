@@ -23,11 +23,17 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<br/>
+<br />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <br>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<br/>
 ```

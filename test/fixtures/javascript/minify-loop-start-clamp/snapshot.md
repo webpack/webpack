@@ -191,7 +191,7 @@ for (
       valueOf() {
         console.log("coerce");
         return -2;
-      }
+      },
     }
   ]
 ) {

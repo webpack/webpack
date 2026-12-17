@@ -53,7 +53,7 @@ Program[0,105] sourceType="module"
 ```
 c = () => ({});
 d = () => ({}.x);
-e = async x => x;
+e = async (x) => x;
 g = (...a) => a;
 h = ([a]) => a;
 i = () => {};

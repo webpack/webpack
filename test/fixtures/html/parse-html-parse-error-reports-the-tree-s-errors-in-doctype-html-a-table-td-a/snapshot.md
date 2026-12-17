@@ -32,11 +32,11 @@ warning[25,29]:unexpected-cell-in-table-body warning[47,50]:unexpected-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><a><table><td><a><table></table><a></tr><a></table>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html><a><table><td><a><table></table><a></tr><a></table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><a><table><td><a><table></table><a></tr><a></table>
 ```

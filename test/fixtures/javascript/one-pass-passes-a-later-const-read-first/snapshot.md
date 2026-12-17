@@ -189,7 +189,7 @@ try {
 const value = 10;
 wrapped();
 function logged() {
-  return function(v) {
+  return function (v) {
     console.log("first");
     return triple(v);
   }(later);
@@ -202,12 +202,12 @@ try {
 const later = 2;
 console.log(logged().join());
 function arrow() {
-  return (v => triple(v))(last);
+  return ((v) => triple(v))(last);
 }
 const last = 3;
 console.log(arrow().join());
 function classes() {
-  return function(v) {
+  return function (v) {
     return triple(v);
   }(Later);
 }

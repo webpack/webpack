@@ -90,13 +90,12 @@ Program[0,300] sourceType="module"
 
 ```
 var log = [];
-var source =
-  {
-    get a() {
-      log.push("a");
-      return 1;
-    }
-  };
+var source = {
+  get a() {
+    log.push("a");
+    return 1;
+  },
+};
 function note(value) {
   log.push(value);
   return value;

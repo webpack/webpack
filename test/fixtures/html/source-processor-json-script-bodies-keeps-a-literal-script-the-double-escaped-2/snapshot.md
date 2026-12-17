@@ -25,5 +25,23 @@ warning[0,33]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<script type="application/ld+json">{"a":"<!--<script>","b":"</script>"}</script>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<script type=application/ld+json>{"a":"<!--<script>","b":"</script>"}</script>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<script type=application/ld+json>{"a":"<!--<script>","b":"</script>"}</script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <script type=application/ld+json>{"a":"<!--<script>","b":"</script>"}</script>
 ```

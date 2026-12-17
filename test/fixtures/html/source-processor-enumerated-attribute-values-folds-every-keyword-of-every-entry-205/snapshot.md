@@ -24,11 +24,17 @@ warning[0,55]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input formenctype="application/x-www-form-urlencoded">
+<input formenctype="application/x-www-form-urlencoded" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input formenctype=application/x-www-form-urlencoded>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input formenctype="application/x-www-form-urlencoded">
 ```

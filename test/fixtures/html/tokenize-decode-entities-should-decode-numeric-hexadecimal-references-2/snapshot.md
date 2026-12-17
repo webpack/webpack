@@ -23,11 +23,11 @@ warning[0,18]:expected-doctype-but-got-chars
 ## prints {"mode":"beautify"}: code
 
 ```
-ABC
-```
-
-## prints {"mode":"copy"}: code
-
-```
 &#X41;&#X42;&#X43;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+ABC
 ```

@@ -29,7 +29,7 @@ warning[0,4]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<br>BC<form>D<div>E</div></form>FG
+<br />BC<form>D<div>E</div></form>FG
 ```
 
 ## parses {"options":{"fragmentContext":"template","scripting":true}}: tree
@@ -44,4 +44,16 @@ Document[0,34]
       childNodes[1]: Element[13,25] name="div" name[14,17] content[18,19] startTag[13,18] endTag[19,25]
         childNodes: Text[18,19] value="E"
     childNodes[3]: Text[32,34] value="FG"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<br>BC<form>D<div>E</div></form>FG
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<br>BC<form>D<div>E</div></form>FG
 ```

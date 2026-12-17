@@ -28,7 +28,7 @@ warning[0,14]:expected-doctype-but-got-start-tag warning[20,24]:adoption-agency-
 ## prints {"mode":"beautify"}: code
 
 ```
-<a href=x.png></a><div><a href="x.png">y</a></div>
+<a href="x.png"></a><div><a href="x.png">y</a></div>
 ```
 
 ## prints {"mode":"minify"}: code

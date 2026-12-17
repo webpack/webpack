@@ -157,9 +157,9 @@ Program[0,710] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(function(a, b) {}.length);
-console.log((() => {}).length, function(a, b = 1, c) {}.length);
-console.log(function(a, ...rest) {}.length, function({ a }, [b]) {}.length);
+console.log(function (a, b) {}.length);
+console.log((() => {}).length, function (a, b = 1, c) {}.length);
+console.log(function (a, ...rest) {}.length, function ({ a }, [b]) {}.length);
 function once(a, b, c) {}
 console.log(once.length);
 console.log(
@@ -178,7 +178,7 @@ console.log(
     constructor(a) {}
   }.length
 );
-console.log(delete function() {}.length);
+console.log(delete function () {}.length);
 ```
 
 ## prints {"mode":"minify"}: code

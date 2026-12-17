@@ -27,7 +27,7 @@ Program[0,58] sourceType="module"
 
 ```
 export function g() {
-  var x = new Error;
+  var x = new Error();
   return x.stack;
 }
 ```

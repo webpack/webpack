@@ -34,17 +34,15 @@ Program[0,59] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-t(
-  function() {
-    (
-      new class C {
-        m() {
-          C = 1;
-        }
+t(function () {
+  (
+    new class C {
+      m() {
+        C = 1;
       }
-    ).m();
-  }
-);
+    }()
+  ).m();
+});
 ```
 
 ## prints {"mode":"minify"}: code

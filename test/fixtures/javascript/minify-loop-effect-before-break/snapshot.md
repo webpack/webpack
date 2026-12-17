@@ -76,11 +76,9 @@ function h(value) {
   console.log(typeof value);
 }
 a: for (;;) {
-  h(
-    function() {
-      a: for (;;) for (;;) if (y) break a;
-    }
-  );
+  h(function () {
+    a: for (;;) for (;;) if (y) break a;
+  });
   if (x) break a;
 }
 a: for (;;) {

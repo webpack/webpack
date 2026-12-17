@@ -34,9 +34,9 @@ Program[0,116] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = (function() {})``;
-(function() {}) + 1;
-(function() {} || o).toString();
+x = (function () {})``;
+(function () {}) + 1;
+(function () {} || o).toString();
 ```
 
 ## prints {"mode":"minify"}: code

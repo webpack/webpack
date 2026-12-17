@@ -50,7 +50,8 @@ Program[0,86] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-method().then(x => x)["abc"](x => x)[abc](x => x);
+method().then((x) => x)["abc"]((x) => x)[abc]((x) => x);
+
 ({}).a().b();
 ({}).a().b();
 ```

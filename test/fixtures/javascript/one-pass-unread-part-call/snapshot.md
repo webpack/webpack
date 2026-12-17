@@ -186,21 +186,21 @@ function a() {
 }
 c++;
 [
-  void function() {
+  void function () {
     console.log("first", c);
   }(),
   c++
 ];
 [
   c++,
-  void function(x) {
+  void function (x) {
     console.log("passed", x, c);
   }(c),
   c++
 ];
 (
   {
-    a: void function() {
+    a: void function () {
       a();
       c++;
       a();
@@ -210,23 +210,23 @@ c++;
 );
 [
   c = c + 1,
-  typeof void function() {
+  typeof void function () {
     console.log("typeof void", c);
   }(),
   [
-    void function() {
+    void function () {
       if (c) return;
       console.log("never");
     }()
   ]
 ];
 c++,
-void function() {
+void function () {
   console.log("sequence", c);
 }(),
 c++;
 c++,
-typeof function() {
+typeof function () {
   console.log("typeof", c);
 }(),
 c++;
@@ -235,7 +235,7 @@ c++;
     get x() {
       return 1;
     },
-    b: void function() {
+    b: void function () {
       console.log("getter", c);
     }()
   }

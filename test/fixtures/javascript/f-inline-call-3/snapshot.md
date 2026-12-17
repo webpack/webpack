@@ -159,7 +159,7 @@ Program[0,479] sourceType="module"
 ```
 function a() {
   (
-    function() {
+    function () {
       var v = f();
       if (v) g(v);
     }
@@ -168,7 +168,7 @@ function a() {
 }
 function b() {
   (
-    function() {
+    function () {
       var v = f();
       if (v) g(v);
     }
@@ -177,7 +177,7 @@ function b() {
 }
 function c(v) {
   (
-    function() {
+    function () {
       var v = f();
       if (v) g(v);
     }
@@ -186,13 +186,13 @@ function c(v) {
 }
 function d() {
   (
-    function() {
+    function () {
       var v = f();
       if (v) g(v);
     }
   )();
   (
-    function() {
+    function () {
       var v = f();
       if (v) g(v);
     }
@@ -201,7 +201,7 @@ function d() {
 function e() {
   var keep = h();
   (
-    function() {
+    function () {
       var other = f();
       if (other) g(() => other);
     }
@@ -209,7 +209,7 @@ function e() {
   x(keep);
 }
 (
-  function() {
+  function () {
     var v = f();
     if (v) g(v);
   }

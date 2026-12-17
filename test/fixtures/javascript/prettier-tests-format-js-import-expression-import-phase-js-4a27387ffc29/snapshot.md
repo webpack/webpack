@@ -25,7 +25,10 @@ Program[0,139] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import.source(`data:text/javascript,\n    console.log("RUN");\n`);
+import.source(`data:text/javascript,
+    console.log("RUN");
+`);
+
 import.source(String.raw`data:text/javascript,
     console.log("RUN");
 `);

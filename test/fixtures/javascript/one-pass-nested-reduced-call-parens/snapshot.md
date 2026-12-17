@@ -113,32 +113,32 @@ Program[0,670] sourceType="module"
 ```
 var x = 0;
 console.log(
-  function() {
-    return function() {
+  function () {
+    return function () {
       return !x;
     }();
   }()
     .toString()
 );
 console.log(
-  function() {
-      return function() {
+  function () {
+      return function () {
         return x + 1;
       }();
     }() *
     2
 );
 console.log(
-  function(a) {
-    return function(a) {
+  function (a) {
+    return function (a) {
       return a === undefined;
     }();
   }(2)
 );
 console.log(
-  function() {
-    return function() {
-      return function() {
+  function () {
+    return function () {
+      return function () {
         return typeof console;
       }();
     }();
@@ -146,8 +146,8 @@ console.log(
     .length
 );
 console.log(
-  function() {
-    return function() {
+  function () {
+    return function () {
       return 1.5;
     }();
   }()

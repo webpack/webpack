@@ -65,7 +65,7 @@ function arg() {
   return 0;
 }
 (
-  function(unused) {
+  function (unused) {
     if (check()) return;
     var dead = target = 1;
     unused;

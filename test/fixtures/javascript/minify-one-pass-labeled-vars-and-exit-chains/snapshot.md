@@ -298,7 +298,7 @@ function braced(a, b) {
   if (h(b)) return;
   g(7);
   (
-    function() {
+    function () {
       for (var i = 0; i < 2; i++) g(i);
     }
   )();

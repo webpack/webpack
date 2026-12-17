@@ -23,11 +23,17 @@ warning[0,6]:end-tag-with-trailing-solidus warning[0,6]:expected-doctype-but-got
 ## prints {"mode":"beautify"}: code
 
 ```
-<br>
+<br />
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 </br/>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<br>
 ```

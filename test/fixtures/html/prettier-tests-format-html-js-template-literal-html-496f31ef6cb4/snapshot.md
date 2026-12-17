@@ -24,7 +24,9 @@ Document[0,298]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+    <head>
     </head>
     <body>
         <script>
@@ -36,9 +38,9 @@ Document[0,298]
                 `;
             }
         </script>
-    
+    </body>
+</html>
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -1,0 +1,15 @@
+[
+	{ "mode": "beautify", "printWidth": 30, "source": "input.js" },
+	{ "mode": "beautify", "printWidth": 120 },
+	{
+		"mode": "beautify",
+		"compress": false,
+		"mangle": false,
+		"format": { "beautify": true }
+	},
+	{
+		"mode": "beautify",
+		"printWidth": 30,
+		"format": { "comments": "all", "preserveAnnotations": true }
+	}
+]

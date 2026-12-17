@@ -111,26 +111,26 @@ async function f() {
     );
   return { data: data, status: status };
 }
+
 const data1 =
-  request.delete(
-    "----------------------------------------------",
-    { validateStatus: () => true }
-  );
+  request.delete("----------------------------------------------", {
+    validateStatus: () => true,
+  });
+
 const data2 =
-  request.delete(
-    "----------------------------------------------x",
-    { validateStatus: () => true }
-  );
+  request.delete("----------------------------------------------x", {
+    validateStatus: () => true,
+  });
+
 const data3 =
-  request.delete(
-    "----------------------------------------------xx",
-    { validateStatus: () => true }
-  );
+  request.delete("----------------------------------------------xx", {
+    validateStatus: () => true,
+  });
+
 const data4 =
-  request.delete(
-    "----------------------------------------------xxx",
-    { validateStatus: () => true }
-  );
+  request.delete("----------------------------------------------xxx", {
+    validateStatus: () => true,
+  });
 ```
 
 ## prints {"mode":"minify"}: code

@@ -150,11 +150,11 @@ function i(a, t) {
 }
 function h(a) {
   let x = a.foo;
-  return new x.bar;
+  return new x.bar();
 }
 function k(a) {
   let x = a.foo();
-  return new x.bar;
+  return new x.bar();
 }
 function m(v) {
   let r = !v;

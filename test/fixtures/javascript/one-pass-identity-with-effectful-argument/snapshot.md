@@ -102,7 +102,7 @@ Program[0,315] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = x => x;
+const id = (x) => x;
 console.log(id(1, console.log(2)), id(3, 4));
 console.log(id(7, console.log("first"), console.log("second")));
 let value = 8;

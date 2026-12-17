@@ -110,10 +110,10 @@ try {
 }
 factory()[
   {
-    toString: function() {
+    toString: function () {
       log.push("key");
       return "k";
-    }
+    },
   }
 ];
 console.log(log.join());

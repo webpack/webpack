@@ -484,64 +484,61 @@ Program[0,2887] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var show =
-  function(value) {
-    if (typeof value === "function") return "[function]";
-    try {
-      return String(
-        JSON.stringify(
-          value,
-          function(key, one) {
-            return typeof one === "bigint" ? one + "n" : typeof one ===
-              "function" ? "[function]" : typeof one === "number" &&
-              (
-                  one !== one || one === Infinity ||
-                  one === -Infinity || one === 0 && 1 / one === -Infinity
-                ) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
-          }
-        )
-      );
-    } catch (error) {
-      return String(value);
-    }
-  };
-var it =
-  function(title, body) {
-    console.log("it", title);
-    try {
-      body(function() {});
-    } catch (error) {
-      console.log("throws", error && error.name);
-    }
-  };
-var expect =
-  function(value) {
-    var matchers =
-      new Proxy(
-        {},
-        {
-          get: function(target, name) {
-            if (
-              name === "not" || name === "resolves" || name === "rejects"
-            ) return matchers;
-            return function() {
-              if (/Snapshot$/.test(name)) return;
-              if (/^toThrow/.test(name) && typeof value === "function") {
-                try {
-                  console.log(name, "returns", show(value()));
-                } catch (error) {
-                  console.log(name, "throws", error && error.name);
-                }
-                return;
+var show = function (value) {
+  if (typeof value === "function") return "[function]";
+  try {
+    return String(
+      JSON.stringify(value, function (key, one) {
+        return typeof one === "bigint" ? one + "n" : typeof one ===
+          "function" ? "[function]" : typeof one === "number" &&
+          (
+              one !== one || one === Infinity || one === -Infinity || one ===
+                  0 &&
+                1 / one === -Infinity
+            ) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
+      })
+    );
+  } catch (error) {
+    return String(value);
+  }
+};
+var it = function (title, body) {
+  console.log("it", title);
+  try {
+    body(function () {});
+  } catch (error) {
+    console.log("throws", error && error.name);
+  }
+};
+var expect = function (value) {
+  var matchers =
+    new Proxy(
+      {},
+      {
+        get: function (target, name) {
+          if (
+            name === "not" || name === "resolves" || name === "rejects"
+          ) return matchers;
+          return function () {
+            if (/Snapshot$/.test(name)) return;
+            if (/^toThrow/.test(name) && typeof value === "function") {
+              try {
+                console.log(name, "returns", show(value()));
+              } catch (error) {
+                console.log(name, "throws", error && error.name);
               }
-              console.log(name, show(value));
-            };
-          }
-        }
-      );
-    return matchers;
-  };
+              return;
+            }
+            console.log(name, show(value));
+          };
+        },
+      }
+    );
+  return matchers;
+};
+
 var log = [];
+
 function early() {
   late("early");
 }
@@ -549,21 +546,20 @@ function declared(name) {
   log.push(name);
   return name;
 }
-var expression =
-  function(name) {
-    log.push(name);
-    return name;
-  };
-var statement =
-  function(name) {
-    log.push(name);
-    return name;
-  };
-var late =
-  function(name) {
-    log.push(name);
-    return name;
-  };
+
+var expression = function (name) {
+  log.push(name);
+  return name;
+};
+var statement = function (name) {
+  log.push(name);
+  return name;
+};
+var late = function (name) {
+  log.push(name);
+  return name;
+};
+
 function plain(name) {
   log.push(name);
   return name;
@@ -571,10 +567,10 @@ function plain(name) {
 function reassigned(name) {
   log.push(name);
 }
-reassigned =
-  function(name) {
-    log.push("again " + name);
-  };
+reassigned = function (name) {
+  log.push("again " + name);
+};
+
 it(
   "should drop an unread call to a function `#__NO_SIDE_EFFECTS__` marks",
   () => {
@@ -590,21 +586,23 @@ it(
     expect(log).toEqual(["plain", "early", "again reassigned", "new", "read"]);
   }
 );
+
 function beforeSet() {
   try {
     invoke();
   } catch (err) {
     return err.name;
   }
-  var unset = function() {};
+  var unset = function () {};
   function invoke() {
     unset();
   }
   return "ran";
 }
+
 function maybeSet(set) {
   if (set) {
-    var sometimes = function() {};
+    var sometimes = function () {};
   }
   try {
     sometimes();
@@ -613,14 +611,12 @@ function maybeSet(set) {
   }
   return "ran";
 }
-it(
-  "should keep a call that may run before the name is set",
-  () => {
-    expect(beforeSet()).toBe("TypeError");
-    expect(maybeSet(false)).toBe("TypeError");
-    expect(maybeSet(true)).toBe("ran");
-  }
-);
+
+it("should keep a call that may run before the name is set", () => {
+  expect(beforeSet()).toBe("TypeError");
+  expect(maybeSet(false)).toBe("TypeError");
+  expect(maybeSet(true)).toBe("ran");
+});
 ```
 
 ## prints {"mode":"minify"}: code

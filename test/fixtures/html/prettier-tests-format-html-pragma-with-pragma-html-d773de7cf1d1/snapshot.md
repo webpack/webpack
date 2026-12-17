@@ -19,7 +19,9 @@ Document[0,62]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!-- @format --><!doctype html><html><body>
+<!-- @format -->
+<!doctype html>
+<html><body>
 </body></html>
 ```
 

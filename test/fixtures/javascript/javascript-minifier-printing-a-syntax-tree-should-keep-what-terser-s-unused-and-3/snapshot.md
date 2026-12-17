@@ -27,7 +27,7 @@ Program[0,30] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var a = f();
     g(a);
   }

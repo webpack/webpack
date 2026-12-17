@@ -119,13 +119,12 @@ export function choose(first, second, source) {
   var value;
   return (value = source.read()) && value.value;
 }
-const source =
-  {
-    read() {
-      console.log("read");
-      return { value: 42 };
-    }
-  };
+const source = {
+  read() {
+    console.log("read");
+    return { value: 42 };
+  },
+};
 console.log(
   choose(true, true, source),
   choose(false, false, source),

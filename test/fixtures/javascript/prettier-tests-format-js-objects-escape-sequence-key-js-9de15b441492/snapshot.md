@@ -27,8 +27,13 @@ Program[0,148] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const a = { "ℹ": 'why "\\u2139" is converted to "i"?' };
-const b = { fisker: "fisker" };
+const a = {
+  "ℹ": 'why "\\u2139" is converted to "i"?',
+};
+
+const b = {
+  fisker: "fisker",
+};
 ```
 
 ## prints {"mode":"minify"}: code

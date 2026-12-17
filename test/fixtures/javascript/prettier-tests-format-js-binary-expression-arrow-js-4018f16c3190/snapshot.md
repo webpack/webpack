@@ -97,20 +97,24 @@ Program[0,413] sourceType="module"
 function f() {
   const appEntities =
     getAppEntities(loadObject).filter(
-      entity => entity && entity.isInstallAvailable() && !entity.isQueue() &&
+      (entity) => entity && entity.isInstallAvailable() && !entity.isQueue() &&
         entity.isDisabled()
     );
 }
+
 function f2() {
   const appEntities =
     getAppEntities(loadObject).map(
-      entity => entity && entity.isInstallAvailable() && !entity.isQueue() &&
+      (entity) => entity && entity.isInstallAvailable() && !entity.isQueue() &&
         entity.isDisabled() &&
-        { id: entity.id }
+        {
+          id: entity.id,
+        }
     );
 }
-(x => x) + "";
-"" + (x => x);
+
+((x) => x) + "";
+"" + ((x) => x);
 ```
 
 ## prints {"mode":"minify"}: code

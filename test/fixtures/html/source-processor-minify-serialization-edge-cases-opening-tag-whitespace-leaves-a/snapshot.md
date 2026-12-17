@@ -25,5 +25,17 @@ warning[0,11]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<a href="x/">t</a>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<a href=x/>t</a>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <a href=x/>t</a>
 ```

@@ -34,7 +34,9 @@ Program[0,67] sourceType="module"
 
 ```
 import a from "b"with{ type: "json" };
-let c = `d\n${a}`;
+
+let c = `d
+${a}`;
 e?.f();
 ```
 

@@ -31,10 +31,64 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-length 320016, sha256 1a2ffe2d9bdcf3fa
-<p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p>
+length 479988, sha256 5bee6f1b9d03e4f2
+<p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x<
 …
-<p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><b>y</b><i>z</i>
+ >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p
+  >x</p
+><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><b>y</b><i>z</i>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -44,4 +98,13 @@ length 160020, sha256 0411606eaf429c7f
 <p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x
 …
 <p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x<p>x</p><b>y</b><i>z</i>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 320016, sha256 1a2ffe2d9bdcf3fa
+<p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p>
+…
+<p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><b>y</b><i>z</i>
 ```

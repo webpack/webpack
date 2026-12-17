@@ -32,7 +32,11 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[84,88]:non-void-html-ele
 ## prints {"mode":"beautify"}: code
 
 ```
-<p><script type="text/javascript">a()</script><input value="" class=""><span></span><b/>x&amp; y</b></p>
+<p
+  ><script type="text/javascript">a()</script
+  ><input value="" class="" /><span></span
+  ><b />x&amp y</b></p
+>
 ```
 
 ## prints {"mode":"minify"}: code

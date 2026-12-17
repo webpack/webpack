@@ -26,7 +26,41 @@ warning[62,67]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<!--interpolations in html should be treated as normal text--><div>Fuga magnam facilis. Voluptatem quaerat porro.{{
+<!--interpolations in html should be treated as normal text--><div
+  >Fuga magnam facilis. Voluptatem quaerat porro.{{
+
+
+x => {
+    const hello = 'world'
+    return hello;
+}
+
+
+
+}} Magni consectetur in et molestias neque esse voluptatibus voluptas. {{  
+    
+    
+    some_variable 
+
+
+
+}} Eum quia nihil nulla esse. Dolorem asperiores vero est error {{
+
+                    preserve
+
+                    invalid
+                    
+                    interpolation
+
+}} reprehenderit voluptates minus {{console.log(  short_interpolation )}} nemo.</div
+>
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<div>Fuga magnam facilis. Voluptatem quaerat porro.{{
 
 
 x => {
@@ -55,10 +89,10 @@ x => {
 
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"copy"}: code
 
 ```
-<div>Fuga magnam facilis. Voluptatem quaerat porro.{{
+<!--interpolations in html should be treated as normal text--><div>Fuga magnam facilis. Voluptatem quaerat porro.{{
 
 
 x => {

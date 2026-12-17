@@ -32,10 +32,15 @@ Program[0,296] sourceType="module"
 
 ```
 function foo() {}
+
 {}
+
 const object = {};
+
 const array = [];
+
 call();
+
 class A {}
 ```
 

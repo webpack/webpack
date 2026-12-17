@@ -24,11 +24,17 @@ warning[0,27]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input formmethod="dialog">
+<input formmethod="dialog" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input formmethod=dialog>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input formmethod="dialog">
 ```

@@ -43,7 +43,17 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[70,73]:unexpected-end-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<p><font size=4><font size=4><font size=4><font size="5"><font size=4></font></font></font></font></font></p><p><font size="4"><font size="4"><font size="5"><font size="4">X</font></font></font></font></p>
+<p
+  ><font size="4"
+    ><font size="4"
+      ><font size="4"><font size="5"><font size="4"></font></font></font></font
+    ></font
+  ></p
+><p
+  ><font size="4"
+    ><font size="4"><font size="5"><font size="4">X</font></font></font></font
+  ></p
+>
 ```
 
 ## prints {"mode":"minify"}: code

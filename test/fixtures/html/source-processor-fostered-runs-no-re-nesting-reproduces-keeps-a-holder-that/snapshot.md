@@ -35,5 +35,24 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[16,24]:unexpected-start-
 ## prints {"mode":"beautify"}: code
 
 ```
+<listing
+  ><table><object><object><tbody><input disabled=disabled><!--c--><table><b id=1><h1><svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<listing><table><object><object><tbody><input disabled=disabled><!--c--><table><b id=1><h1><svg>
+```
+
+## prints {"mode":"minify","transforms":{"collapseBooleanAttributes":false}}: code
+
+```
+<listing><table><object><object><tbody><input disabled=disabled><!--c--><table><b id=1><h1><svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <listing><table><object><object><tbody><input disabled=disabled><!--c--><table><b id=1><h1><svg>
 ```

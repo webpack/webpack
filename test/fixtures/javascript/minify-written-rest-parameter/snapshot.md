@@ -135,7 +135,7 @@ Program[0,524] sourceType="module"
 ```
 "use strict";
 (
-  function(...rest) {
+  function (...rest) {
     rest = console.log("rest write");
     console.log("function");
   }
@@ -159,13 +159,13 @@ try {
   console.log(error.name);
 }
 (
-  function(value, ...rest) {
+  function (value, ...rest) {
     rest = value;
     console.log("read", rest);
   }
 )(3);
 (
-  function(...rest) {
+  function (...rest) {
     console.log("collected", rest.length);
   }
 )(1, 2);

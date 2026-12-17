@@ -26,7 +26,7 @@ Program[0,30] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new WeakMap;
+new WeakMap();
 Object.keys(1);
 x = 1;
 ```

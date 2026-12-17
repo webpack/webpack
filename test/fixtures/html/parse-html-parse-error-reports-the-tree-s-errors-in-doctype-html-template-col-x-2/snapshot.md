@@ -27,7 +27,7 @@ warning[31,32]:unexpected-char-in-column-group warning[32,35]:unexpected-start-t
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><template><col> </template>
+<!doctype html><template><col /> </template>
 ```
 
 ## prints {"mode":"minify"}: code

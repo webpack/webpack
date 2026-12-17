@@ -173,11 +173,9 @@ function same(n) {
 function zero() {
   return 0;
 }
-[same, zero].forEach(
-  function(g) {
-    console.log(f(1, g), either(g), h(1, g), folded(g, same));
-  }
-);
+[same, zero].forEach(function (g) {
+  console.log(f(1, g), either(g), h(1, g), folded(g, same));
+});
 console.log(f(2, same), either(same), h(2, same), folded(same, same));
 ```
 

@@ -56,21 +56,26 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[58,61]:unexpected-start-
 
 ```
 <p
-  >Want to write us a letter? Use our<a
-    ><b
-      ></b></a><b><a>mailing address</a></b>.</p>
+  >Want to write us a letter? Use our<a><b></b></a
+  ><b><a>mailing address</a></b>.</p
+>
 
 <p
-  >Want to write us a letter? Use our<a href="contacts.html#Mailing_address"><b
-      ></b></a><b><a>mailing address</a></b>.</p>
+  >Want to write us a letter? Use our<a href="contacts.html#Mailing_address"
+    ><b></b></a
+  ><b><a>mailing address</a></b>.</p
+>
 
 <p
   >Want to write us a letter? Use our<a
-  href="contacts.html#Mailing_address" href1="contacts.html#Mailing_address"
-  href2="contacts.html#Mailing_address" href3="contacts.html#Mailing_address"
-  href4="contacts.html#Mailing_address"
-><b
-      ></b></a><b><a>mailing address</a></b>.</p>
+    href="contacts.html#Mailing_address"
+    href1="contacts.html#Mailing_address"
+    href2="contacts.html#Mailing_address"
+    href3="contacts.html#Mailing_address"
+    href4="contacts.html#Mailing_address"
+    ><b></b></a
+  ><b><a>mailing address</a></b>.</p
+>
 
 ```
 

@@ -30,9 +30,9 @@ Program[0,78] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new (import("foo"));
-new (import("foo").bar);
-new (import("foo")`bar`);
+new (import("foo"))();
+new (import("foo").bar)();
+new (import("foo")`bar`)();
 ```
 
 ## prints {"mode":"minify"}: code

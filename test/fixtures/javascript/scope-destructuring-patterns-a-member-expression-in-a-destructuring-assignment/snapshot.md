@@ -34,7 +34,7 @@ Program[0,60] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var obj;
     [obj.a, obj.b, obj.c] = array;
   }

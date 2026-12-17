@@ -21,9 +21,25 @@ Program[0,247] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const query =
-  `\n      {\n    user(   id :   5  )  {\n      firstName\n\n      lastName\n    }\n  }\n`;
-`\n      {\n    user(   id :   5 , type:\n    "without variable assignment"  )  {\n      firstName\n\n      lastName\n    }\n  }\n`;
+const query = `
+      {
+    user(   id :   5  )  {
+      firstName
+
+      lastName
+    }
+  }
+`;
+`
+      {
+    user(   id :   5 , type:
+    "without variable assignment"  )  {
+      firstName
+
+      lastName
+    }
+  }
+`;
 ```
 
 ## prints {"mode":"minify"}: code

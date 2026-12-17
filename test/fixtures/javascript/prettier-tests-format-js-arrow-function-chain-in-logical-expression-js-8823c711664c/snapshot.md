@@ -36,7 +36,7 @@ const x =
     (
       c = "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef",
       d = "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef"
-    ) => e => 0
+    ) => (e) => 0
   );
 ```
 

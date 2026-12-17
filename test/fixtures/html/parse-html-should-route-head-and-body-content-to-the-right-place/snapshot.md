@@ -23,11 +23,20 @@ Document[0,103]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>T</title></head><body><h1>Hi</h1></body></html>
+<!doctype html><html
+  ><head><meta charset="utf-8" /><title>T</title></head
+  ><body><h1>Hi</h1></body></html
+>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <!doctype html><head><meta charset=utf-8><title>T</title></head><body><h1>Hi</h1></body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>T</title></head><body><h1>Hi</h1></body></html>
 ```

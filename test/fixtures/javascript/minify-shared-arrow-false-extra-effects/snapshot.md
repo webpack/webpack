@@ -133,17 +133,16 @@ Program[0,402] sourceType="module"
 ```
 "use strict";
 (
-  function() {
+  function () {
     let jobs = [], seen = [];
-    const f =
-      m => {
-        m && seen.push("bad");
-        jobs.push(() => seen.push(m));
-        return seen.length;
-      };
+    const f = (m) => {
+      m && seen.push("bad");
+      jobs.push(() => seen.push(m));
+      return seen.length;
+    };
     let a = f(false, (seen.push("arg1"), 9)),
     b = f(false, (seen.push("arg2"), 8));
-    jobs.forEach(fn => fn());
+    jobs.forEach((fn) => fn());
     globalThis.result = [a, b, seen];
     console.log(
       JSON.stringify(

@@ -25,12 +25,6 @@ warning[28,43]:unexpected-doctype warning[43,46]:unexpected-start-tag-after-body
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><body><b></b>x</body></html>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html><body><b></b>x</body></html>
 ```
 

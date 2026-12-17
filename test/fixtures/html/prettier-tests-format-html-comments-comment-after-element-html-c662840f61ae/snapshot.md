@@ -44,7 +44,10 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p><b>x</b><!-- glued comment --></p>
 <p><b>x</b> <!-- comment with leading space --></p>
-<p><span>hello</span><!-- a comment that is quite long enough to wrap around the line --></p>
+<p
+  ><span>hello</span
+  ><!-- a comment that is quite long enough to wrap around the line --></p
+>
 <p>text<!-- glued comment after text --></p>
 
 ```
@@ -56,5 +59,15 @@ warning[0,3]:expected-doctype-but-got-start-tag
 <p><b>x</b> </p>
 <p><span>hello</span></p>
 <p>text</p>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><b>x</b><!-- glued comment --></p>
+<p><b>x</b> <!-- comment with leading space --></p>
+<p><span>hello</span><!-- a comment that is quite long enough to wrap around the line --></p>
+<p>text<!-- glued comment after text --></p>
 
 ```

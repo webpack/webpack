@@ -48,7 +48,7 @@ Program[0,139] sourceType="module"
 if (console.log("outer") === undefined) {
   console.log("before");
   if (
-    !function() {
+    !function () {
       console.log("test");
     }()
   ) console.log("after");

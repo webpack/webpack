@@ -146,32 +146,59 @@ Program[0,1149] sourceType="module"
 
 ```
 for (;;) continue;
+
 for (;;) break;
+
 for (const f of []) continue;
+
 for (const f of []) break;
+
 for (const f in {}) continue;
+
 for (const f in {}) break;
+
 for (;;) continue;
+
 for (;;) break;
+
 for (const f of []) continue;
+
 for (const f of []) break;
+
 for (const f in {}) continue;
+
 for (const f in {}) break;
+
 for (;;) continue;
+
 for (;;) break;
+
 for (const f of []) continue;
+
 for (const f of []) break;
+
 for (const f in {}) continue;
+
 for (const f in {}) break;
+
 for (;;) continue;
+
 for (;;) break;
+
 for (const f of []) continue;
+
 for (const f of []) break;
+
 for (const f in {}) continue;
+
 for (const f in {}) break;
+
 label1: for (;;) continue label1;
+
 label1: for (;;) continue label1;
+
 label1: for (;;) continue label1;
+
 label1: for (;;) continue label1;
 ```
 

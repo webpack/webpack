@@ -30,7 +30,9 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<template><table><tbody><tr><td>x</td></tr></tbody><!--keep--></table></template>
+<template
+  ><table><tbody><tr><td>x</td></tr></tbody><!--keep--></table></template
+>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -43,4 +45,10 @@ warning[0,10]:expected-doctype-but-got-start-tag
 
 ```
 <template><table><tr><td>x</tbody><!--keep--></table></template>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<template><table><tbody><tr><td>x</td></tr></tbody><!--keep--></table></template>
 ```

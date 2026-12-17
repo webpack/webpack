@@ -43,7 +43,7 @@ Program[0,71] sourceType="module"
 ```
 function f(a) {
   var r =
-    function(x) {
+    function (x) {
       var v;
       v = x.y();
       return v;

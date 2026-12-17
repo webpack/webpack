@@ -225,18 +225,17 @@ Program[0,744] sourceType="module"
   for (let seen in source) console.log(seen);
   console.log(seen);
 }
-const receiver =
-  {
-    set items(value) {
-      console.log("set", Object.keys(value).length);
-    },
-    list() {
-      this.items = {};
-      for (const key in { blocked: 1 }) console.log(key);
-      this.items = {};
-      for (var key in { allowed: 1 }) console.log(key);
-    }
-  };
+const receiver = {
+  set items(value) {
+    console.log("set", Object.keys(value).length);
+  },
+  list() {
+    this.items = {};
+    for (const key in { blocked: 1 }) console.log(key);
+    this.items = {};
+    for (var key in { allowed: 1 }) console.log(key);
+  },
+};
 receiver.list();
 ```
 

@@ -28,7 +28,7 @@ warning[24,28]:unexpected-start-tag warning[34,38]:unexpected-start-tag warning[
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><ruby><b><rb><span><rt></rt></span></rb></b></ruby>
+<!doctype html><ruby><b><rb><span><rt></rt></span></rb></b></ruby>
 ```
 
 ## prints {"mode":"minify"}: code

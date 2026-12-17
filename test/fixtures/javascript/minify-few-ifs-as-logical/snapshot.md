@@ -86,7 +86,7 @@ function report(value) {
   if (!value) log.push("none");
   if (value === 1) {
     (
-      function() {
+      function () {
         log.push("one");
       }
     )();

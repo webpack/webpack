@@ -27,7 +27,7 @@ warning[22,23]:unexpected-null-character warning[22,23]:invalid-codepoint warnin
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><body> x<table><tr></tr></table></body>
+<!doctype html><body> x<table><tr></tr></table></body>
 ```
 
 ## prints {"mode":"minify"}: code

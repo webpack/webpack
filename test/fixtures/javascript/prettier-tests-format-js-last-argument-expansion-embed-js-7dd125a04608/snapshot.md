@@ -65,8 +65,8 @@ foo(`<div><p>bar</p>foo</div>`);
 foo(` <div><p>bar</p>foo</div> `);
 foo(`query { foo { bar } }`);
 foo(css`color:magenta`);
-const a = b => `\x3c!-- bar1 --\x3e bar \x3c!-- bar2 --\x3e`;
-const c = b => ` \x3c!-- bar1 --\x3e bar \x3c!-- bar2 --\x3e `;
+const a = (b) => `\x3c!-- bar1 --\x3e bar \x3c!-- bar2 --\x3e`;
+const c = (b) => ` \x3c!-- bar1 --\x3e bar \x3c!-- bar2 --\x3e `;
 ```
 
 ## prints {"mode":"minify"}: code

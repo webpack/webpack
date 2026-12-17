@@ -24,11 +24,17 @@ Document[0,76]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><meta charset="iso-2022-jp"><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->
+<!doctype html><meta charset="iso-2022-jp" /><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <!doctype html><meta charset=iso-2022-jp><b>x</b> 
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><meta charset="iso-2022-jp"><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->
 ```

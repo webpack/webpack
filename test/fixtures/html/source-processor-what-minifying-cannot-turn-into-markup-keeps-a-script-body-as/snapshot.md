@@ -27,7 +27,7 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<script>x="<!-"+"-<scr"+"ipt>"</script><p data-x=MARK>x</p>
+<script>x="<!-"+"-<scr"+"ipt>"</script><p data-x="MARK">x</p>
 ```
 
 ## prints {"mode":"minify"}: code

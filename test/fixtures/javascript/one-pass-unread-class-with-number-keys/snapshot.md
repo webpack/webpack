@@ -69,7 +69,7 @@ Program[0,234] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-!function() {
+!function () {
   var key = 42;
   (
     class {
@@ -78,14 +78,13 @@ Program[0,234] sourceType="module"
     }
   );
 }();
-!function() {
-  var key =
-    {
-      toString() {
-        console.log("converted");
-        return "k";
-      }
-    };
+!function () {
+  var key = {
+    toString() {
+      console.log("converted");
+      return "k";
+    },
+  };
   (
     class {
       [key]() {}

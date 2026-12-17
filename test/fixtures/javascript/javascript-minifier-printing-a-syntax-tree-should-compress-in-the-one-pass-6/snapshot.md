@@ -78,7 +78,7 @@ Program[0,142] sourceType="module"
 
 ```
 let a;
-a = [1, , { b: 2, c: function() {} }, () => 3];
+a = [1, , { b: 2, c: function () {} }, () => 3];
 let b;
 b = [x];
 let c;

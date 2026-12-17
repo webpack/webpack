@@ -24,5 +24,17 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<select></select><input />
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<select></select><input>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <select></select><input>
 ```

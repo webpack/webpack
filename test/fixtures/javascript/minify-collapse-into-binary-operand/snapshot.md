@@ -186,12 +186,11 @@ function endOf(unit) {
   time += 100 - (dividend = time + 100, (dividend % 100 + 100) % 100) - 1;
   return unit + time;
 }
-var box =
-  {
-    f: function() {
-      return this === box;
-    }
-  };
+var box = {
+  f: function () {
+    return this === box;
+  },
+};
 function rest(a) {
   var d, e;
   return [

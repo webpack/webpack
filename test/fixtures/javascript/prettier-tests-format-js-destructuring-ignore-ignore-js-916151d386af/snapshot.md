@@ -88,9 +88,12 @@ Program[0,574] sourceType="module"
 
 ```
 const { bar = 1 } = foo;
+
 const { _, bar2 = 1 } = foo;
 const { bar3 = 1 } = foo;
+
 const { bar4 = 1 } = foo;
+
 const { bar5 = 1 } = foo;
 const { ...bar6 } = foo;
 const { baz: { foo2 = [1, 2, 3] }, bar7 = 1 } = foo;

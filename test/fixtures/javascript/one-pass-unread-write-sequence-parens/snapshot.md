@@ -201,12 +201,11 @@ function g() {
   console.log("g");
   return 2;
 }
-var o =
-  {
-    m: function() {
-      return this === o;
-    }
-  };
+var o = {
+  m: function () {
+    return this === o;
+  },
+};
 function back(n) {
   return n = (f(), g());
 }

@@ -81,7 +81,7 @@ function c() {
 }
 function g(a) {
   (
-    function() {
+    function () {
       if (a) return;
       "x";
       b();

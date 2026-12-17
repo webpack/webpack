@@ -32,7 +32,7 @@ Program[0,70] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-`outer${{ x: { y: 10 } }}bar${`nested${function() {
+`outer${{ x: { y: 10 } }}bar${`nested${function () {
   return 1;
 }}endnest`}end`;
 ```

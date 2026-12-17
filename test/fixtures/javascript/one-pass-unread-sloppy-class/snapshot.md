@@ -226,7 +226,7 @@ function assigned() {
 function kept() {
   class X {
     static a=undeclaredName = 1;
-    static b=function() {
+    static b=function () {
       return this;
     }.call();
   }

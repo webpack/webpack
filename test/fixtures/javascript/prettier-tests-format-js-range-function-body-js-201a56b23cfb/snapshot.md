@@ -25,11 +25,9 @@ Program[0,38] sourceType="module"
 
 ```
 let fn =
-  a(
-    x => {
-      quux();
-    }
-  );
+  a((x) => {
+    quux();
+  });
 ```
 
 ## prints {"mode":"minify"}: code

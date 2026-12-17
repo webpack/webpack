@@ -110,27 +110,27 @@ Program[0,430] sourceType="module"
 ```
 var made =
   new (
-    function(a) {
+    function (a) {
       return function Made() {
         this.a = a;
       };
     }(7)
-  );
+  )();
 console.log(made.a);
 console.log(
   (
     new (
-      function() {
-        return function() {
+      function () {
+        return function () {
           this.b = 2;
         };
       }()
-    )
+    )()
   ).b
 );
 console.log(
   new (
-    function() {
+    function () {
       return class {
         constructor(c) {
           this.c = c;
@@ -141,8 +141,8 @@ console.log(
 );
 console.log(
   new (
-    function() {
-      return function(d) {
+    function () {
+      return function (d) {
         this.d = d;
       };
     }()

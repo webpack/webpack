@@ -42,7 +42,7 @@ Program[0,121] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var U = "undefined";
     function check(value) {
       return typeof value !== U;

@@ -44,7 +44,7 @@ Program[0,242] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var i = 42;
     i;
     {

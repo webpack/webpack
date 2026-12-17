@@ -43,7 +43,9 @@ warning[0,10]:expected-doctype-but-got-start-tag
 </template>
 
 <template>
-  <template>foooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo</template>
+  <template
+    >foooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo</template
+  >
 </template>
 
 ```
@@ -56,4 +58,17 @@ warning[0,10]:expected-doctype-but-got-start-tag
 </template><template>
   <template>foooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo</template>
 </template>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<template>
+  <template>foo</template>
+</template>
+
+<template>
+  <template>foooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo</template>
+</template>
+
 ```

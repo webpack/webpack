@@ -22,10 +22,9 @@ Program[0,44] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x =
-  function foo(bar) {
-    return bar;
-  };
+x = function foo(bar) {
+  return bar;
+};
 ```
 
 ## prints {"mode":"minify"}: code

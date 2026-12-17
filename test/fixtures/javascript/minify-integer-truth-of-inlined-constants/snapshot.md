@@ -190,7 +190,7 @@ function stop(fiber) {
   log.push("stop", fiber.mode);
 }
 (
-  function() {
+  function () {
     var NoMode = 0;
     var ProfileMode = 8;
     var BigZero = 0n;

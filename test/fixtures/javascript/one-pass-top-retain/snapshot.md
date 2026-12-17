@@ -99,10 +99,9 @@ console.log(twice(), twice());
 function written() {
   return 1;
 }
-written =
-  function() {
-    return 5;
-  };
+written = function () {
+  return 5;
+};
 console.log(written());
 ```
 

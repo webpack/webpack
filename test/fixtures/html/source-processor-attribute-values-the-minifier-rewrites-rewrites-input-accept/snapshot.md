@@ -24,11 +24,17 @@ warning[0,34]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input accept=' image/*  , .png '>
+<input accept=" image/*  , .png " />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input accept=image/*,.png>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input accept=' image/*  , .png '>
 ```

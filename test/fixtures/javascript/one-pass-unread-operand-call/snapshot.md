@@ -324,7 +324,7 @@ Program[0,1286] sourceType="module"
 var log = console.log;
 function single(x, y) {
   x &&
-    function(a, b) {
+    function (a, b) {
       log(a, b);
     }(x, y);
 }
@@ -332,12 +332,12 @@ single(1, 2);
 single(0, 3);
 function many(x) {
   x &&
-    function() {
+    function () {
       log("a");
       log("b");
     }();
   x ||
-    function() {
+    function () {
       log("c");
       log("d");
     }();
@@ -345,9 +345,9 @@ function many(x) {
 many(1);
 many(0);
 function branches(x) {
-  x ? function() {
+  x ? function () {
     log(1);
-  }() : function() {
+  }() : function () {
     log(2);
     log(3);
   }();
@@ -356,7 +356,7 @@ branches(1);
 branches(0);
 function guarded(x, y) {
   x &&
-    function() {
+    function () {
       if (y) return;
       log(4);
       log(5);
@@ -366,12 +366,12 @@ guarded(1, 0);
 guarded(1, 1);
 function returned(x) {
   x &&
-    function() {
+    function () {
       log(6);
       return 7;
     }();
   return x &&
-    function() {
+    function () {
       log(8);
       return 9;
     }();
@@ -380,27 +380,24 @@ log(returned(1), returned(0));
 function passed(x, y) {
   var n = 0;
   x &&
-    function(z) {
+    function (z) {
       log(z), n++;
     }(y());
   return n;
 }
 log(
-  passed(
-    1,
-    function() {
-      return 10;
-    }
-  ),
+  passed(1, function () {
+    return 10;
+  }),
   passed(0)
 );
 function kept(x) {
   x &&
-    function() {
+    function () {
       log(this === undefined, arguments.length);
     }(1);
   x &&
-    function() {
+    function () {
       var q = x + 1;
       log(q);
       log(q);
@@ -410,11 +407,11 @@ kept(1);
 kept(0);
 function sequenced(x, y) {
   return x &&
-    function() {
+    function () {
       log(11);
       log(12);
     }(),
-  y ? function() {
+  y ? function () {
     log(13);
   }() : 0,
   x;

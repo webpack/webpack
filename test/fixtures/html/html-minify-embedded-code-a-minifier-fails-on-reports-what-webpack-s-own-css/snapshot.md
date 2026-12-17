@@ -30,5 +30,19 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<style>a { b : c }</style><p style="b : c">x</p><script type="application/json"
+  >{ "a" : 1 }</script
+>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<style>a { b : c }</style><p style="b : c">x</p><script type=application/json>{ "a" : 1 }</script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <style>a { b : c }</style><p style="b : c">x</p><script type=application/json>{ "a" : 1 }</script>
 ```

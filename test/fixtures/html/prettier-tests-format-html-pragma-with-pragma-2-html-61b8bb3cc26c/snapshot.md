@@ -19,7 +19,9 @@ Document[0,64]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!-- @prettier --><!doctype html><html><body>
+<!-- @prettier -->
+<!doctype html>
+<html><body>
 </body></html>
 ```
 

@@ -72,7 +72,7 @@ function g() {
   if (c = 1) return;
 }
 function h() {
-  if (function() {}()) return;
+  if (function () {}()) return;
   if (b) return;
 }
 for (;;) {

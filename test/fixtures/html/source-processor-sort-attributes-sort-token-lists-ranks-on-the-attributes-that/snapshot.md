@@ -27,11 +27,23 @@ warning[0,17]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type=text><input type=checkbox checked>
+<input type="text" /><input type="checkbox" checked />
 ```
 
 ## prints {"mode":"minify","removeRedundantAttributes":"all","sortAttributes":true}: code
 
 ```
 <input><input checked type=checkbox>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<input type=text><input type=checkbox checked>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type=text><input type=checkbox checked>
 ```

@@ -58,7 +58,7 @@ function a() {
   return 1;
 }
 1,
-function() {
+function () {
     log.push("iife");
   }() ==
   a();

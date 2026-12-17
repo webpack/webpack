@@ -18,7 +18,10 @@ Program[0,16] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-`a\nb\nc\nd\u2028e\u2029f`;
+`a
+b
+c
+d e f`;
 x;
 ```
 

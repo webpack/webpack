@@ -29,11 +29,37 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p style="color : red">x</p><style>.a { color : red }</style><script>var a = 1</script>
+<p style="color : red"
+  >x</p
+><style>.a { color : red }</style><script>var a = 1</script>
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 css/block-contents:"color : red" css/embedded-stylesheet:".a { color : red }" javascript/script:"var a = 1"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<p style="color : red">x</p><style>.a { color : red }</style><script>var a = 1</script>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<p style="color : red">x</p><style>.a { color : red }</style><script>var a = 1</script>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p style="color : red">x</p><style>.a { color : red }</style><script>var a = 1</script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p style="color : red">x</p><style>.a { color : red }</style><script>var a = 1</script>
 ```

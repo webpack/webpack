@@ -76,10 +76,10 @@ function pick(label) {
 }
 function make(skip) {
   return new (
-    function(value) {
+    function (value) {
       return value;
     }((skip, pick("make")))
-  );
+  )();
 }
 console.log(make(pick).value, pick("again") === Made);
 ```

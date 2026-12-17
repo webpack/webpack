@@ -41,7 +41,7 @@ Program[0,92] sourceType="module"
 ```
 init();
 var A = 4;
-export default function() {
+export default function () {
   return A;
 }
 function g() {

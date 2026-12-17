@@ -31,7 +31,11 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[49,49]:expected-closing-
 ## prints {"mode":"beautify"}: code
 
 ```
-<select><option>a</option><optgroup><option>b</option></optgroup><hr><option>c</option></select>
+<select
+  ><option>a</option
+  ><optgroup><option>b</option></optgroup
+  ><hr /><option>c</option></select
+>
 ```
 
 ## prints {"mode":"minify"}: code

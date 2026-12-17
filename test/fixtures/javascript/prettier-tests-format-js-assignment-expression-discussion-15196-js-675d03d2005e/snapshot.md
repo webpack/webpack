@@ -230,6 +230,7 @@ Program[0,1776] sourceType="module"
 async function f() {
   const { section, rubric, authors, tags } =
     await utils.upsertCommonData(mainData);
+
   const loooooooooooooooooooooooooong1 =
     await looooooooooooooong.looooooooooooooong.loooooong;
   const loooooooooooooooooooooooooong2 =
@@ -240,6 +241,7 @@ async function f() {
     !await looooooooooooooong.looooooooooooooong.loooooong;
   const loooooooooooooooooooooooooong5 =
     void !!await looooooooooooooong.looooooooooooooong.loooooong;
+
   const longlonglonglonglonglonglong1 =
     await new Promise(
       (resolve, reject) => {
@@ -255,12 +257,14 @@ async function f() {
     await {
       then(onFulfilled, onRejected) {
         onFulfilled(1234567890);
-      }
+      },
     };
 }
+
 function* g() {
   const { section, rubric, authors, tags } =
     yield utils.upsertCommonData(mainData);
+
   const loooooooooooooooooooooooooong1 =
     yield looooooooooooooong.looooooooooooooong.loooooong;
   const loooooooooooooooooooooooooong2 =
@@ -273,10 +277,12 @@ function* g() {
     void !!(yield looooooooooooooong.looooooooooooooong.loooooong);
   const loooooooooooooooooooooooooong6 =
     yield* looooooooooooooong.looooooooooooooong.loooooong;
+
   const longlonglonglonglonglonglong1 =
     yield qwertyuiop(asdfghjkl, zxcvbnm, qwertyuiop, asdfghjkl);
   const longlonglonglonglonglonglong2 =
     yield { qwertyuiop: 1234567890, asdfghjkl: 1234567890, zxcvbnm: 123456789 };
+
   const x = yield;
 }
 ```

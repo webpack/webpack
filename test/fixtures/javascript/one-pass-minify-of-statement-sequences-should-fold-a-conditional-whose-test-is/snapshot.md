@@ -67,7 +67,7 @@ function x() {
 console.log(
   {} ? 1 : 2,
   [] ? 3 : x(),
-  function() {} ? 4 : 5,
+  function () {} ? 4 : 5,
   (() => 1) ? x() : 6,
   [x()] ? 7 : 8,
   /a/ ? 9 : x()

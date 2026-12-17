@@ -27,7 +27,7 @@ Program[0,49] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     class C extends(null || 1){}
     g();
   }

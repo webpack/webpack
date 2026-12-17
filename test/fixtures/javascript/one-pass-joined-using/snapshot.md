@@ -93,7 +93,7 @@ function open(name) {
   return {
     [Symbol.dispose]() {
       console.log("close", name);
-    }
+    },
   };
 }
 {

@@ -161,9 +161,13 @@ if (
 ) looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong;
 function a() {
   if (a) return; else return 2;
+
   if (a) return 1; else return 2;
+
   if (a) throw e; else return 2;
+
   if (a) var a = 1; else return 2;
+
   if (a) if (b) ; else return 2;
 }
 ```

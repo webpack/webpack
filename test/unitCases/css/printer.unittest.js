@@ -1251,7 +1251,7 @@ describe("CssSyntax — print modes", () => {
 		const processor = new SourceProcessor();
 		const direct = processor.process(source, options);
 		expect(direct.code).toContain('content: "hello";');
-		expect(direct.code).toContain('font-family: "Open Sans";');
+		expect(direct.code).toContain('font-family: "Open Sans"');
 		const { tree } = processor.process(source, {
 			tree: true,
 			as: "block-contents"

@@ -19,11 +19,17 @@ Program[0,16] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(new foo).bar();
+(new foo()).bar();
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 ( new foo).bar()
+```
+
+## prints {"mode":"minify"}: code
+
+```
+(new foo).bar();
 ```

@@ -28,7 +28,7 @@ Program[0,37] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     if (x) return;
     (a(), b) + c;
   }

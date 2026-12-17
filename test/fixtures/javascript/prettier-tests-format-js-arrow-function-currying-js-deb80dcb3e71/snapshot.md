@@ -76,11 +76,15 @@ Program[0,261] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const fn = b => c => d => 3;
-const foo = (a, b) => c => d => 3;
-const bar = a => b => c => a + b + c;
-const mw = store => next => action => next(action);
-const middleware = options => (req, res, next) => {};
+const fn = (b) => (c) => (d) => 3;
+
+const foo = (a, b) => (c) => (d) => 3;
+
+const bar = (a) => (b) => (c) => a + b + c;
+
+const mw = (store) => (next) => (action) => next(action);
+
+const middleware = (options) => (req, res, next) => {};
 ```
 
 ## prints {"mode":"minify"}: code

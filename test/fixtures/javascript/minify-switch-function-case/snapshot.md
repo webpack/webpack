@@ -43,7 +43,7 @@ Program[0,146] sourceType="module"
 ```
 var key = "call";
 switch (1) {
-  case function() {
+  case function () {
     return 1;
   }[key]():
   console.log("matched");

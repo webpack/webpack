@@ -124,7 +124,7 @@ function f(o, a) {
   var b = { ...o }.x,
   c = (o && {}).x,
   d = (o?.p).x,
-  e = function() {}.prototype.x,
+  e = function () {}.prototype.x,
   h = (o += 1).x,
   i = (o = {}).y,
   j = [1][a()],

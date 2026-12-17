@@ -77,7 +77,7 @@ Program[0,201] sourceType="module"
 var a = 1;
 a++;
 (
-  function() {
+  function () {
     console.log("f");
   }
 ).call(this);
@@ -91,7 +91,7 @@ console.log(a);
   }
 ).x;
 (
-  function() {
+  function () {
     console.log("h");
   }
 ).call(this);

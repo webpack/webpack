@@ -34,10 +34,10 @@ Program[0,74] sourceType="module"
 ```
 ((...a) => {})(),
 (async () => {})(),
-function*() {
+function* () {
   f();
 }(),
-async function() {}();
+async function () {}();
 ```
 
 ## prints {"mode":"minify"}: code

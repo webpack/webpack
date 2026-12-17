@@ -136,7 +136,7 @@ x()[y()];
 (p, q()).r;
 s?.t;
 [].length;
-(function() {}).name;
+(function () {}).name;
 ({}).u;
 "v".length;
 (a = f()).b;

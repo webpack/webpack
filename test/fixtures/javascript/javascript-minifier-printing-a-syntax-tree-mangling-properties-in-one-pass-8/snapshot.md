@@ -230,10 +230,9 @@ function* g() {
   yield (yield).zA;
 }
 var it = g();
-var t =
-  function() {
-    return o;
-  };
+var t = function () {
+  return o;
+};
 class P {
   #zP=1;
   static zHas(x) {
@@ -251,12 +250,12 @@ console.log(
   -o.zA.zB,
   ++x.zN,
   [o][0].zA.zB,
-  (new P).zP,
+  (new P()).zP,
   (1, o).zA.zB,
   o.zA.zB,
   t().zA,
   o["zA"],
-  P.zHas(new P),
+  P.zHas(new P()),
   "zA" in o,
   o["zA"].zB,
   typeof globalThis.zG,

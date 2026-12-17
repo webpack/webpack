@@ -24,7 +24,7 @@ warning[0,37]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img alt="line&#10;br &quot;q&quot;">
+<img alt='line&#10;br "q"' />
 ```
 
 ## prints {"mode":"minify"}: code
@@ -32,4 +32,10 @@ warning[0,37]:expected-doctype-but-got-start-tag
 ```
 <img alt='line
 br "q"'>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<img alt="line&#10;br &quot;q&quot;">
 ```

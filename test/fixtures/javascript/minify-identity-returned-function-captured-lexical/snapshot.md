@@ -45,10 +45,10 @@ Program[0,92] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = x => x;
+const id = (x) => x;
 let outer = 7;
 function run(outer) {
-  return id(x => x + outer)(1);
+  return id((x) => x + outer)(1);
 }
 console.log(run(3));
 ```

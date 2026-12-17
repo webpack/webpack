@@ -92,7 +92,7 @@ Program[0,367] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function packed() {
       var a = [94, 173];
       var b = 0;
@@ -102,13 +102,13 @@ Program[0,367] sourceType="module"
       return b;
     }
     var inPlace =
-      function() {
+      function () {
         var c = 2;
         c *= 3;
         return c;
       }();
     var returnsFunction =
-      function() {
+      function () {
         function inner() {
           return 1;
         }

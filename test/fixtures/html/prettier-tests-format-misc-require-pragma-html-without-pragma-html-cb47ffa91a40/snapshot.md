@@ -25,14 +25,14 @@ warning[0,18]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<div>  666             </div>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <div
             >  666             </div>
-
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<div>  666             </div>
 
 ```

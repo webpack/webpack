@@ -25,11 +25,17 @@ warning[0,13]:expected-doctype-but-got-start-tag warning[13,13]:expected-closing
 ## prints {"mode":"beautify"}: code
 
 ```
-<div a=1 b=2></div>
+<div a="1" b="2"></div>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 <div a=1 b=2>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<div a=1 b=2></div>
 ```

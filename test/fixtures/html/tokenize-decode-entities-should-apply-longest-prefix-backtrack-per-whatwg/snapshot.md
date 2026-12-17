@@ -23,11 +23,11 @@ warning[4,5]:missing-semicolon-after-character-reference warning[0,8]:expected-d
 ## prints {"mode":"beautify"}: code
 
 ```
-¬pre;
-```
-
-## prints {"mode":"copy"}: code
-
-```
 &notpre;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+¬pre;
 ```

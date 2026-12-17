@@ -40,7 +40,7 @@ Program[0,111] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     const r = f();
     console.log(r);
     function f() {

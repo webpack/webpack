@@ -75,22 +75,22 @@ Program[0,239] sourceType="module"
 
 ```
 console.log(
-  function(a) {
+  function (a) {
     return a === undefined;
   }()
 );
 console.log(
-  function(a, b) {
+  function (a, b) {
     return a == b;
   }(1)
 );
 console.log(
-  function(a, b) {
+  function (a, b) {
     return a + b;
   }(1)
 );
 console.log(
-  function(a) {
+  function (a) {
     return arguments.length + (a === void 0);
   }()
 );

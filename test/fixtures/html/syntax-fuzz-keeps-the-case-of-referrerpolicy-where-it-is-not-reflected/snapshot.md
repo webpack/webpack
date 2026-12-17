@@ -26,7 +26,7 @@ warning[0,32]:expected-doctype-but-got-start-tag warning[66,66]:expected-closing
 ## prints {"mode":"beautify"}: code
 
 ```
-<e referrerpolicy="SaME-ORIGIN"><img referrerpolicy="SaME-ORIGIN"></e>
+<e referrerpolicy="SaME-ORIGIN"><img referrerpolicy="SaME-ORIGIN" /></e>
 ```
 
 ## prints {"mode":"minify"}: code

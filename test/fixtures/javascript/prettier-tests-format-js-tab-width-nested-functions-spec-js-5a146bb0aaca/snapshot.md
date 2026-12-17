@@ -34,9 +34,10 @@ Program[0,143] sourceType="module"
 
 ```
 const c = () => {};
+
 function a() {
   return function b() {
-    return () => function() {
+    return () => function () {
       return c;
     };
   };

@@ -246,7 +246,7 @@ function wheel(e) {
 console.log(wheel({ x: 1, y: 0 }), wheel({ x: 1, y: 2 }), wheel({ y: 1 }));
 function make(t, f, a, b) {
   var x = t ? f(a) : f(b);
-  return new x;
+  return new x();
 }
 class Made {
   constructor() {

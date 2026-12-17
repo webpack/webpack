@@ -145,7 +145,7 @@ function read() {
   return greeting;
 }
 (
-  function() {
+  function () {
     var greeting = "FAIL";
     console.log(read(), greeting);
   }
@@ -155,7 +155,7 @@ function many() {
   return count;
 }
 (
-  function() {
+  function () {
     var count = 0;
     console.log(many(), many(), many(), many(), count);
   }
@@ -175,7 +175,7 @@ function changing() {
   return written;
 }
 (
-  function() {
+  function () {
     var written = 2;
     console.log(changing(), written);
   }

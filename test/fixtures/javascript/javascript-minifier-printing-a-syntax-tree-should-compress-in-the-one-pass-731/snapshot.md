@@ -85,7 +85,7 @@ function e(x, ...r) {
   return arguments;
 }
 (
-  function(...r) {
+  function (...r) {
     g();
   }
 )(1, 2);

@@ -121,7 +121,7 @@ function called(kind) {
     case 1:
     return String(kind);
     default:
-    return function() {
+    return function () {
       return kind;
     };
   }

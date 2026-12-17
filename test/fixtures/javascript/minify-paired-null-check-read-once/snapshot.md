@@ -209,22 +209,21 @@ function declared(target) {
   var value = target.x, known = value !== null && typeof value !== "undefined";
   log.push(known);
 }
-var targets =
-  [
-    {
-      x: 0,
-      read: function() {
-        return null;
-      }
+var targets = [
+  {
+    x: 0,
+    read: function () {
+      return null;
     },
-    {
-      x: null,
-      read: function() {
-        return 1;
-      }
+  },
+  {
+    x: null,
+    read: function () {
+      return 1;
     },
-    { read: function() {} }
-  ];
+  },
+  { read: function () {} }
+];
 for (var i = 0; i < targets.length; i++) {
   log.push(returned(targets[i]));
   tested(targets[i]);

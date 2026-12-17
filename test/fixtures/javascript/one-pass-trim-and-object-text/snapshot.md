@@ -345,33 +345,31 @@ console.log("x[object Object]".lastIndexOf({}));
 console.log("[object Object]".indexOf({ a: 1, b: "c", d: [1] }));
 console.log("a".concat({}));
 console.log(
-  "x[object Object]".indexOf(
-    {
-      toString: function() {
-        return "x";
-      }
-    }
-  )
+  "x[object Object]".indexOf({
+    toString: function () {
+      return "x";
+    },
+  })
 );
 console.log(
-  "[object Object]".indexOf(
-    {
-      valueOf: function() {
-        return "Object";
-      }
-    }
-  )
+  "[object Object]".indexOf({
+    valueOf: function () {
+      return "Object";
+    },
+  })
 );
 console.log(
-  "[object Object]".indexOf(
-    {
-      get a() {
-        return 1;
-      }
-    }
-  )
+  "[object Object]".indexOf({
+    get a() {
+      return 1;
+    },
+  })
 );
-console.log("[object Object]".indexOf({ [Symbol.toStringTag]: "Tag" }));
+console.log(
+  "[object Object]".indexOf({
+    [Symbol.toStringTag]: "Tag",
+  })
+);
 try {
   console.log("[object Object]".indexOf({ __proto__: null }));
 } catch (err) {

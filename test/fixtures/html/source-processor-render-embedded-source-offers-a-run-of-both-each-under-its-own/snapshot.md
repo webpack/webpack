@@ -29,7 +29,9 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<script>a()</script><script type="module">import "x"</script><script>b()</script>
+<script>a()</script><script type="module"
+  >import "x"</script
+><script>b()</script>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -54,4 +56,10 @@ warning[0,8]:expected-doctype-but-got-start-tag
 
 ```
 javascript/script:"a()" javascript/module:"import \"x\"" javascript/script:"b()"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<script>a()</script><script type="module">import "x"</script><script>b()</script>
 ```

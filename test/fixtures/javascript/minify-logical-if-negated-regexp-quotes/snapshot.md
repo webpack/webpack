@@ -151,10 +151,10 @@ Program[0,543] sourceType="module"
 function once() {
   var calls = 0;
   return {
-    test: function() {
+    test: function () {
       return calls++ === 0;
     },
-    c: 1
+    c: 1,
   };
 }
 function negatedConditional(s, d) {
@@ -168,7 +168,7 @@ function nullishTest(s, d) {
 }
 var runs = [];
 function run(name) {
-  return function() {
+  return function () {
     runs.push(name);
   };
 }

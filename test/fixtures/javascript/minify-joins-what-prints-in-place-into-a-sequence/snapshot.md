@@ -202,7 +202,7 @@ function scoped() {
 }
 function first() {
   console.log("first");
-  return function() {};
+  return function () {};
 }
 function second() {
   console.log("second");

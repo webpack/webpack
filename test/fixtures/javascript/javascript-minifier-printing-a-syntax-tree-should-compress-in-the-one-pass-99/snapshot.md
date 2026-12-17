@@ -152,7 +152,7 @@ function f(o) {
   i = [...o],
   j = { ...o },
   m = Function.prototype,
-  n = function() {}.prototype,
+  n = function () {}.prototype,
   p = o?.x,
   q2 = null.x,
   r = { ...{ a: 1 } }.a,

@@ -25,7 +25,7 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<meta> x
+<meta /> x
 ```
 
 ## prints {"mode":"minify"}: code
@@ -41,4 +41,22 @@ Document[0,8]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,6] name="meta" selfClosing name[1,5] content[6,6] startTag[0,6]
     childNodes[1]: Text[6,8] value=" x"
+```
+
+## prints {"mode":"minify","fragmentContext":"div"}: code
+
+```
+<meta> x
+```
+
+## prints {"mode":"minify","transforms":{"comments":true},"fragmentContext":"div"}: code
+
+```
+<meta> x
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<meta> x
 ```

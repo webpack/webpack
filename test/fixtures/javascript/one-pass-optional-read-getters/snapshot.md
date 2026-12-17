@@ -112,16 +112,16 @@ Object.defineProperty(
   "x",
   {
     configurable: true,
-    get: function() {
+    get: function () {
       hits++;
-      return function() {
+      return function () {
         hits += 10;
       };
-    }
+    },
   }
 );
-(function() {})?.x;
-(function() {}).x?.();
+(function () {})?.x;
+(function () {}).x?.();
 (() => 1)?.x;
 (class {})?.x;
 (

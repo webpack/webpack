@@ -26,11 +26,23 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div><span></span><span id=k></span></div>
+<div><span></span><span id="k"></span></div>
 ```
 
 ## prints {"mode":"minify","removeEmptyElements":true}: code
 
 ```
 <div><span id=k></span></div>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<div><span></span><span id=k></span></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div><span></span><span id=k></span></div>
 ```

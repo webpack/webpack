@@ -33,7 +33,7 @@ class C {
   }
 }
 C;
-new C;
+new C();
 ```
 
 ## prints {"mode":"minify"}: code

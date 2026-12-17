@@ -52,13 +52,11 @@ Program[0,99] sourceType="module"
 function f(l) {
   var o = [];
   (
-    function() {
+    function () {
       var n = l.length;
-      l.forEach(
-        function(i) {
-          o.push(i + n);
-        }
-      );
+      l.forEach(function (i) {
+        o.push(i + n);
+      });
     }
   )();
   return o;

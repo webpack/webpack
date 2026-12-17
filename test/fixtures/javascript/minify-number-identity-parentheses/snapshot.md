@@ -199,10 +199,10 @@ console.log(numbers(-3, 7));
 console.log(
   numbers(
     {
-      valueOf: function() {
+      valueOf: function () {
         console.log("convert");
         return 4;
-      }
+      },
     },
     2
   )
@@ -217,26 +217,22 @@ function converted(value) {
 }
 console.log(typeof converted("3"), converted("3"));
 console.log(
-  typeof converted(
-    {
-      valueOf: function() {
-        return 4;
-      }
-    }
-  )
+  typeof converted({
+    valueOf: function () {
+      return 4;
+    },
+  })
 );
 function nested(value) {
   return 1 * value / 1;
 }
 console.log(typeof nested("3"), nested("3"));
 console.log(
-  typeof nested(
-    {
-      valueOf: function() {
-        return 4;
-      }
-    }
-  )
+  typeof nested({
+    valueOf: function () {
+      return 4;
+    },
+  })
 );
 ```
 

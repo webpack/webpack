@@ -131,18 +131,15 @@ Program[0,525] sourceType="module"
 class Base {}
 class Child extends Base {
   constructor(enabled) {
-    globalThis.runWithReceiver(
-      () => {
-        super();
-        test(enabled) ? this.key = 1 : this.key = 2;
-      }
-    );
+    globalThis.runWithReceiver(() => {
+      super();
+      test(enabled) ? this.key = 1 : this.key = 2;
+    });
   }
 }
-globalThis.runWithReceiver =
-  function(callback) {
-    callback();
-  };
+globalThis.runWithReceiver = function (callback) {
+  callback();
+};
 function test(enabled) {
   console.log("test");
   return enabled;
@@ -154,7 +151,7 @@ try {
       test(true) ? this.key = 1 : this.key = 2;
       super();
     }
-  };
+  }();
 } catch (error) {
   console.log(error.name);
 }

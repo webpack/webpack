@@ -45,11 +45,23 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p><b id=a><b id=a><b id=a><b><object><b id=a><b id=a>X</b></b></object></b></b></b></b></p><p><b id="a"><b id="a"><b id="a"><b>Y</b></b></b></b></p>
+<p
+  ><b id="a"
+    ><b id="a"
+      ><b id="a"><b><object><b id="a"><b id="a">X</b></b></object></b></b></b
+    ></b
+  ></p
+><p><b id="a"><b id="a"><b id="a"><b>Y</b></b></b></b></p>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <p><b id=a><b id=a><b id=a><b><object><b id=a><b id=a>X</b></b></object></b></b></b></b><p><b id=a><b id=a><b id=a><b>Y</b></b></b></b>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><b id=a><b id=a><b id=a><b><object><b id=a><b id=a>X</b></b></object></b></b></b></b></p><p><b id="a"><b id="a"><b id="a"><b>Y</b></b></b></b></p>
 ```

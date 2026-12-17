@@ -33,8 +33,8 @@ Program[0,187] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-!function() {
-  !function() {
+!function () {
+  !function () {
     this.sub;
   }.call(this);
 }.call(ijk);

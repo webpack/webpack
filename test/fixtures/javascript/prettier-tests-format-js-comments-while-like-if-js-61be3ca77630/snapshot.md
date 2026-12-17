@@ -61,17 +61,27 @@ Program[0,299] sourceType="module"
 
 ```
 if (true) {}
+
+if (true) {}
+
+if (true) {}
+
 if (true) {}
 if (true) {}
-if (true) {}
-if (true) {}
+
 if (true && true) {}
+
 if (true) {}
 if (true) ++x;
+
 if (1) foo();
+
 if (0) {}
+
 if (0) {}
+
 if (0) {}
+
 if (0, 0) {}
 ```
 

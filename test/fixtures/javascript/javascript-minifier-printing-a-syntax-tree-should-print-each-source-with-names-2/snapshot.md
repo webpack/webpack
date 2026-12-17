@@ -22,10 +22,10 @@ Program[0,37] sourceType="module"
 
 ```
 new (
-  function() {
+  function () {
     function s() {}
   }()
-);
+)();
 ```
 
 ## prints {"mode":"minify"}: code

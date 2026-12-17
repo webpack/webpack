@@ -22,6 +22,7 @@ Program[0,45] sourceType="module"
 
 ```
 class A extends({}){}
+
 class C extends([]){}
 ```
 

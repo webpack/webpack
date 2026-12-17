@@ -94,7 +94,7 @@ Program[0,262] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     try {
       throw 1;
     } finally {
@@ -103,7 +103,7 @@ Program[0,262] sourceType="module"
   }
 )();
 x =
-  function() {
+  function () {
     try {
       g();
     } finally {
@@ -111,19 +111,19 @@ x =
     }
   }();
 (
-  function() {
+  function () {
     if (g()) return 1;
     for (;;) h();
   }
 )();
 (
-  async function() {
+  async function () {
     g();
     return 1;
   }
 )();
 (
-  function() {
+  function () {
     g();
     return h();
   }
@@ -137,7 +137,7 @@ a(),
 )(),
 b();
 (
-  function*() {
+  function* () {
     return 1;
   }
 )()

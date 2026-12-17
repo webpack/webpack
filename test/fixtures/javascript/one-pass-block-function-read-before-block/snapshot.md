@@ -341,7 +341,7 @@ function d() {
 log.push(d());
 function e() {
   var x =
-    function() {
+    function () {
       return typeof f;
     }();
   {

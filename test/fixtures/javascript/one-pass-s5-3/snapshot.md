@@ -173,11 +173,11 @@ Program[0,649] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var or = 0 || function() {};
-var nullish = null ?? function() {};
+var or = 0 || function () {};
+var nullish = null ?? function () {};
 var wrapped = void 0 ?? (() => 1);
 var picked = !0 ? () => 1 : void 0;
-var kept = 1 ? function() {} : 0;
+var kept = 1 ? function () {} : 0;
 var keyed = { [0 || (() => 1)]: 1 };
 var bare = [0 || (() => 1)];
 var assigned;
@@ -202,7 +202,7 @@ console.log(
   assigned.name,
   defaulted(),
   object.value.name,
-  (new Field).value.name
+  (new Field()).value.name
 );
 ```
 

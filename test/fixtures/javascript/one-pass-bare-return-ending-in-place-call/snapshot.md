@@ -150,7 +150,7 @@ Program[0,726] sourceType="module"
 var t = 1;
 var u = 0;
 (
-  function() {
+  function () {
     if (t) {
       console.log("a");
       return;
@@ -158,7 +158,7 @@ var u = 0;
   }
 )();
 (
-  function() {
+  function () {
     {
       console.log("b");
       return;
@@ -166,7 +166,7 @@ var u = 0;
   }
 )();
 (
-  function() {
+  function () {
     if (u) ; else {
       console.log("c");
       return;
@@ -174,7 +174,7 @@ var u = 0;
   }
 )();
 (
-  function() {
+  function () {
     if (t) {
       if (!u) {
         console.log("d");
@@ -184,7 +184,7 @@ var u = 0;
   }
 )();
 (
-  function() {
+  function () {
     if (u) {
       console.log("e");
       return;
@@ -193,7 +193,7 @@ var u = 0;
   }
 )();
 (
-  function() {
+  function () {
     for (var i = 0; i < 2; i++) {
       console.log("g", i);
       return;
@@ -201,11 +201,11 @@ var u = 0;
   }
 )();
 (
-  function() {
+  function () {
     if (true) {
       const name = "PASS";
       (
-        function(name) {
+        function (name) {
           console.log(name);
         }
       )(name);

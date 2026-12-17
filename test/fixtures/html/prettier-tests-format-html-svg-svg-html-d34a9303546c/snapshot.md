@@ -80,12 +80,13 @@ warning[225,287]:expected-eof-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><head>
+<!doctype html>
+<html><head>
     <title>SVG</title>
   </head>
   <body>
     <svg width="100" height="100">
-      <circle cx="50" cy="50" r="40" stroke="green" stroke-width="4" fill="yellow"/>
+      <circle cx="50" cy="50" r="40" stroke="green" stroke-width="4" fill="yellow" />
     </svg>
   
 
@@ -94,7 +95,7 @@ warning[225,287]:expected-eof-but-got-start-tag
 <defs /> 
 
  <g>
-  <g><polygon points="5,5 195,10 185,185 10,195"/>
+  <g><polygon points="5,5 195,10 185,185 10,195" />
       <text>    Text</text></g>
   </g>
 

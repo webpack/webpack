@@ -241,6 +241,7 @@ function knownLocal() {
   );
 }
 knownLocal();
+
 function beforeInitialization() {
   function before() {
     class EarlyDiscarded extends Later {}
@@ -257,6 +258,7 @@ function beforeInitialization() {
   );
 }
 beforeInitialization();
+
 function overwritten() {
   class Changed {}
   Changed = undefined;
@@ -267,6 +269,7 @@ function overwritten() {
   }
 }
 overwritten();
+
 function proxied() {
   const reads = [];
   const Wrapped =
@@ -276,13 +279,14 @@ function proxied() {
         get(target, key) {
           reads.push(key);
           return Reflect.get(target, key);
-        }
+        },
       }
     );
   class ProxyDiscarded extends Wrapped {}
   console.log("proxy", reads.join(","));
 }
 proxied();
+
 function invalidFunction() {
   function Base() {}
   Base.prototype = 1;
@@ -293,11 +297,13 @@ function invalidFunction() {
   }
 }
 invalidFunction();
+
 try {
   class MissingDiscarded extends [void 0][0] {}
 } catch (error) {
   console.log("missing", error.name);
 }
+
 class GlobalBase {}
 class GlobalDiscarded extends GlobalBase {}
 ```

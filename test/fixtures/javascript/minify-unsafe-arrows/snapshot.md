@@ -245,50 +245,43 @@ Program[0,1018] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var plain =
-  function(x) {
-    return x + 1;
-  };
-var asyncPlain =
-  async function(x) {
-    return x * 2;
-  };
-var readsThis =
-  function() {
-    return this.value;
-  };
-var readsArguments =
-  function() {
-    return arguments.length;
-  };
-var named =
-  function count(n) {
-    return n > 0 ? count(n - 1) + 1 : 0;
-  };
-var generator =
-  function*() {
-    yield 1;
-  };
+var plain = function (x) {
+  return x + 1;
+};
+var asyncPlain = async function (x) {
+  return x * 2;
+};
+var readsThis = function () {
+  return this.value;
+};
+var readsArguments = function () {
+  return arguments.length;
+};
+var named = function count(n) {
+  return n > 0 ? count(n - 1) + 1 : 0;
+};
+var generator = function* () {
+  yield 1;
+};
 var constructed =
-  new function() {
+  new function () {
     this.made = true;
-  };
-var object =
-  {
-    value: 3,
-    read() {
-      return this.value;
-    },
-    add(x) {
-      return x + 1;
-    },
-    twice: function(x) {
-      return x * 2;
-    },
-    get size() {
-      return 4;
-    }
-  };
+  }();
+var object = {
+  value: 3,
+  read() {
+    return this.value;
+  },
+  add(x) {
+    return x + 1;
+  },
+  twice: function (x) {
+    return x * 2;
+  },
+  get size() {
+    return 4;
+  },
+};
 class Base {
   label() {
     return "base";
@@ -300,11 +293,11 @@ class Child extends Base {
   }
 }
 console.log(plain(1));
-asyncPlain(2).then(value => console.log("async", value));
+asyncPlain(2).then((value) => console.log("async", value));
 console.log(readsThis.call({ value: "this" }), readsArguments(1, 2, 3));
 console.log(named(3), generator().next().value, constructed.made);
 console.log(object.read(), object.add(1), object.twice(2), object.size);
-console.log((new Child).label());
+console.log((new Child()).label());
 ```
 
 ## prints {"mode":"minify"}: code

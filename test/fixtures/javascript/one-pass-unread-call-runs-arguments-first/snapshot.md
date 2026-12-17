@@ -189,41 +189,41 @@ function id(value) {
   return value;
 }
 (
-  function(unused) {
+  function (unused) {
     const result = log.push("body");
     unused && unused[result];
   }
 )(id(null));
 (
-  function(a, b) {
+  function (a, b) {
     log.push("two");
   }
 )(id(1), id(2));
 (
-  function(a) {
+  function (a) {
     if (log.length > 100) return;
     log.push("tested");
   }
 )(id(3));
 (
-  a => {
+  (a) => {
     const r = id(4);
     log.push(r);
   }
 )(id(5));
 (
-  function(a) {
+  function (a) {
     log.push("pure");
   }
 )(6);
 (
-  function(x) {
+  function (x) {
     var a = "GOOD" + x, e = "BAD", k = "!", e = a;
     log.push(e + k);
   }
 )("!");
 (
-  function(a) {
+  function (a) {
     var unused;
     log.push("late");
     unused = 2;

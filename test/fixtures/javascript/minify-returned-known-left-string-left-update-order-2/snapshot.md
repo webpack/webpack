@@ -226,13 +226,14 @@ Object.defineProperty(
   value,
   "valueOf",
   {
-    get: function() {
+    get: function () {
       trace.push("get:valueOf");
-      return function() {
+
+      return function () {
         trace.push("call:valueOf");
         throw Error("coerce");
       };
-    }
+    },
   }
 );
 Object.defineProperty(
@@ -240,10 +241,10 @@ Object.defineProperty(
   "right",
   {
     configurable: true,
-    get: function() {
+    get: function () {
       trace.push("get:right");
       return value;
-    }
+    },
   }
 );
 function f() {

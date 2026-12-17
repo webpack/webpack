@@ -115,7 +115,7 @@ function f(a) {
   s = { ...o },
   t = `${a}`,
   p = [g()];
-  var w = [1, () => 2, function() {}];
+  var w = [1, () => 2, function () {}];
   function h() {}
   function used() {}
   used();

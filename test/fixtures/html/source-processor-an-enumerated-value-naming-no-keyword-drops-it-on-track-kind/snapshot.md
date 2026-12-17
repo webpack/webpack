@@ -25,7 +25,7 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[32,32]:expected-closing-
 ## prints {"mode":"beautify"}: code
 
 ```
-<video><track kind="ZzCustomZz"></video>
+<video><track kind="ZzCustomZz" /></video>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -102,19 +102,19 @@ Program[0,524] sourceType="module"
 ```
 var key = 1;
 (
-  function(value) {
+  function (value) {
     return value[key];
   }
 )(3);
 (
-  function(value) {
+  function (value) {
     value.length;
     console.log(typeof value);
   }
 )("text");
 try {
   (
-    function(value) {
+    function (value) {
       value.missing;
     }
   )(null);
@@ -122,7 +122,7 @@ try {
   console.log(error.name);
 }
 (
-  function(value) {
+  function (value) {
     arguments[0] = null;
     try {
       value.x;

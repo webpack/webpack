@@ -24,12 +24,6 @@ warning[28,43]:unexpected-doctype warning[43,50]:unexpected-start-tag-out-of-my-
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><head><title></title></head>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html><head><title></title></head>
 ```
 

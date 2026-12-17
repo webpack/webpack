@@ -23,11 +23,11 @@ warning[22,23]:missing-quote-before-doctype-public-identifier
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html PUBLIC x>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html PUBLIC x>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html PUBLIC x>
 ```

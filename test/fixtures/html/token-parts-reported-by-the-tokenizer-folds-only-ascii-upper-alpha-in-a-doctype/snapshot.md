@@ -17,11 +17,11 @@ Document[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE HTML>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE HTML>
 ```

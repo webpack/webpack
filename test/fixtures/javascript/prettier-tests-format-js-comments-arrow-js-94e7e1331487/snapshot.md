@@ -27,6 +27,7 @@ Program[0,104] sourceType="module"
 
 ```
 const fn = () => doSomething();
+
 const fn2 = () => doSomething(anything);
 ```
 

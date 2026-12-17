@@ -187,7 +187,7 @@ Program[0,595] sourceType="module"
 ```
 function a(x) {
   (
-    function(y) {
+    function (y) {
       if (y === 1) throw Error();
     }
   )(x);
@@ -201,14 +201,14 @@ function b(x, z) {
 }
 function c(x) {
   (
-    function(y) {
+    function (y) {
       if (y) g(() => y);
     }
   )(x);
 }
 function d(x) {
   (
-    function(y) {
+    function (y) {
       let q = y();
       g(q, q);
     }
@@ -217,14 +217,14 @@ function d(x) {
 function e(x) {
   x = 2;
   (
-    function(y) {
+    function (y) {
       if (y) g(y);
     }
   )(x);
 }
 function f(x) {
   (
-    function(y) {
+    function (y) {
       if (y) g();
       h();
       k(y);
@@ -236,7 +236,7 @@ e(0);
 e(1);
 var key;
 (
-  function() {
+  function () {
     function record(captured) {
       console.log(captured, globalThis.key = "changed", captured);
     }

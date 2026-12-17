@@ -1,0 +1,7 @@
+[
+	{
+		"relation": "respelling references",
+		"contains": "<div style=\"&#123;{ ...styles }}\"></div>",
+		"why": "Escaped template delimiters stay escaped, so literal and referenced spellings intentionally produce different serialized bytes. The same pair differs on the comparison baseline."
+	}
+]

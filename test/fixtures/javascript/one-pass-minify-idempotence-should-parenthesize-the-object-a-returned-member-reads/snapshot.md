@@ -32,7 +32,7 @@ Program[0,41] sourceType="module"
 
 ```
 (
-  function(d) {
+  function (d) {
     return d.b;
   }
 )({ a: 1 }) ? x() : y();

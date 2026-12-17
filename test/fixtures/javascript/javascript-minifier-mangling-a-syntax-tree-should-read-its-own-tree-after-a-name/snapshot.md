@@ -51,7 +51,7 @@ class K {
     return this.#first + this.#second;
   }
 }
-console.log((new K).get());
+console.log((new K()).get());
 ```
 
 ## prints {"mode":"minify"}: code

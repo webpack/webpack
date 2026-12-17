@@ -36,7 +36,9 @@ Document[0,935]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
 <style>
 	/* the keyword stays a keyword */
 	.t01 { background-color: rgba(0, 0, 0, 0) }
@@ -55,9 +57,9 @@ Document[0,935]
 <p style="color: rgba(0, 0, 0, 0)">a style attribute is gated too</p>
 <p style="top: 1px; right: 2px; bottom: 1px; left: 2px">...for every gate</p>
 <p style="align-items: center; justify-items: end">...including this one</p>
+</body>
+</html>
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

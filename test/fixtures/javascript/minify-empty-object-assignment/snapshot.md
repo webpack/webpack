@@ -61,6 +61,7 @@ Program[0,203] sourceType="module"
 
 ```
 ({} = (console.log("effect"), {}));
+
 for (const value of [null, undefined]) {
   try {
     ({} = (console.log(value), value));

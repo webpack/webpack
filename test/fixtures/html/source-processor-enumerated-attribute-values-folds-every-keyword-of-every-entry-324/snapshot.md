@@ -24,11 +24,17 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<track kind="chapters">
+<track kind="chapters" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <track kind=chapters>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<track kind="chapters">
 ```

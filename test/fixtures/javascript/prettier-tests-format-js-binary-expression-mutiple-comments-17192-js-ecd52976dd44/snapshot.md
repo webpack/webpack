@@ -32,6 +32,7 @@ Program[0,661] sourceType="module"
 
 ```
 ErrorLike = SerializedProps & { cause: unknown };
+
 ErrorLike = SerializedProps & { cause: unknown };
 ```
 

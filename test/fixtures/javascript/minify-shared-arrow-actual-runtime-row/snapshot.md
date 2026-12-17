@@ -361,24 +361,28 @@ Program[0,1828] sourceType="module"
 
 ```
 let transform;
-const process =
-  value => transform ? transform(value) + ":UNREACHABLE_FEATURE_BRANCH" : value;
+const process = (value) => transform ? transform(value) +
+  ":UNREACHABLE_FEATURE_BRANCH" : value;
 console.log(process(1));
+
 let installed;
 function install(next) {
   installed = next;
 }
-const run = value => installed ? installed(value) : value;
+const run = (value) => installed ? installed(value) : value;
 console.log(run(2));
-install(value => value * 10);
+install((value) => value * 10);
 console.log(run(2));
+
 let late;
 console.log(late);
+
 function fnScoped(value) {
   var hook;
   return () => hook ? hook(value) : value;
 }
 console.log(fnScoped(3)());
+
 function loop() {
   for (let i = 0; i < 2; i++) {
     var loopVar;
@@ -387,8 +391,10 @@ function loop() {
   }
 }
 loop();
+
 let counter;
 console.log(counter++, counter);
+
 let hook;
 function sites(value) {
   if (hook) hook(value);
@@ -400,15 +406,15 @@ function sites(value) {
   console.log(hook?.name);
 }
 sites(4);
+
 let sentinel;
 console.log(5 === sentinel, sentinel === undefined);
-const receiver =
-  {
-    method() {
-      "use strict";
-      return this === undefined;
-    }
-  };
+const receiver = {
+  method() {
+    "use strict";
+    return this === undefined;
+  },
+};
 function viaNullish(target) {
   return (hook ?? target.method)();
 }
@@ -421,6 +427,7 @@ function viaOptionalOr(target) {
   return (hook || target?.method)();
 }
 console.log(viaOptionalOr(receiver));
+
 console.log(
   JSON.stringify(
     globalThis.result,

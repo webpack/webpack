@@ -35,15 +35,21 @@ Program[0,364] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-graphql(
-  schema,
-  `\nquery allPartsByManufacturerName($name: String!) {\n  allParts(filter:{manufacturer: {name: $name}}) {\n...    PartAll\n}}\n${fragments.all}\n`
-);
-const veryLongVariableNameToMakeTheLineBreak =
-  graphql(
-    schema,
-    `\nquery allPartsByManufacturerName($name: String!) {\n  allParts(filter:{manufacturer: {name: $name}}) {\n...    PartAll\n}}\n${fragments.all}\n`
-  );
+graphql(schema, `
+query allPartsByManufacturerName($name: String!) {
+  allParts(filter:{manufacturer: {name: $name}}) {
+...    PartAll
+}}
+${fragments.all}
+`);
+
+const veryLongVariableNameToMakeTheLineBreak = graphql(schema, `
+query allPartsByManufacturerName($name: String!) {
+  allParts(filter:{manufacturer: {name: $name}}) {
+...    PartAll
+}}
+${fragments.all}
+`);
 ```
 
 ## prints {"mode":"minify"}: code

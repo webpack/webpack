@@ -23,11 +23,11 @@ warning[22,23]:missing-quote-before-doctype-system-identifier
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html SYSTEM x>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html SYSTEM x>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html SYSTEM x>
 ```

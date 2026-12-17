@@ -27,7 +27,7 @@ warning[22,41]:unexpected-hidden-input-in-table warning[41,47]:unexpected-form-i
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><table><input type=hidden><form></form></table>
+<!doctype html><table><input type="hidden" /><form></form></table>
 ```
 
 ## prints {"mode":"minify"}: code

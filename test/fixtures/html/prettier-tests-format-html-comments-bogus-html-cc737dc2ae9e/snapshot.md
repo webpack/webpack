@@ -24,19 +24,13 @@ warning[2,3]:invalid-first-character-of-processing-instruction-target warning[12
 ## prints {"mode":"beautify"}: code
 
 ```
-<? hello ?><!- world ->
+<? hello ?>
+<!- world ->
+
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <? hello ?>
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<? hello ?>
-<!- world ->
-
 ```

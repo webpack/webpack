@@ -29,11 +29,23 @@ warning[0,25]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type=text a=1 b=2><input b=3 type=text>
+<input type="text" a="1" b="2" /><input b="3" type="text" />
 ```
 
 ## prints {"mode":"minify","sortAttributes":true,"removeRedundantAttributes":"all"}: code
 
 ```
 <input b=2 a=1><input b=3>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<input type=text a=1 b=2><input b=3 type=text>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type=text a=1 b=2><input b=3 type=text>
 ```

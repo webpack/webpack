@@ -24,11 +24,17 @@ warning[0,19]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type="week">
+<input type="week" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input type=week>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="week">
 ```

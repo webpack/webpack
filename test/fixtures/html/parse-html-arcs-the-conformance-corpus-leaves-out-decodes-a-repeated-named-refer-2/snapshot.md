@@ -23,7 +23,7 @@ warning[9,10]:missing-semicolon-after-character-reference warning[14,15]:missing
 ## prints {"mode":"beautify"}: code
 
 ```
-&amp;&amp;=&amp;
+&amp;&amp=&amp;
 ```
 
 ## prints {"mode":"minify"}: code

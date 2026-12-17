@@ -90,8 +90,7 @@ const {
   soWeCanGetItTo80Columns,
   fitsIn,
   oneLine
-} =
-  {};
+} = {};
 export {
   runTaskForChanged,
   description,

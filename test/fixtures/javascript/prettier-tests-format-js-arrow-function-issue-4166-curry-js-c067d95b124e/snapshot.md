@@ -27,7 +27,7 @@ Program[0,70] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const myCurriedFn = arg1 => arg2 => arg3 => arg1 + arg2 + arg3;
+const myCurriedFn = (arg1) => (arg2) => (arg3) => arg1 + arg2 + arg3;
 ```
 
 ## prints {"mode":"minify"}: code

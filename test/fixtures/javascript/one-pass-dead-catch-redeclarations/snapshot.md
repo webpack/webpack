@@ -114,10 +114,9 @@ Program[0,481] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.raise =
-  function() {
-    throw "caught";
-  };
+console.raise = function () {
+  throw "caught";
+};
 function nested() {
   try {
     console.raise();

@@ -85,10 +85,10 @@ class Word {
   }
 }
 const word = "yes";
-console.log((new Retained).value(), (new Word).value());
+console.log((new Retained()).value(), (new Word()).value());
 class Name {}
 const prefix = Object.keys({});
-console.log(prefix, prefix, (new Name).constructor.name);
+console.log(prefix, prefix, (new Name()).constructor.name);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -53,7 +53,7 @@ Program[0,216] sourceType="module"
 
 ```
 (
-  function(zero, one) {
+  function (zero, one) {
     console.log(
       arguments[20],
       arguments["20"],

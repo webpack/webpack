@@ -598,7 +598,7 @@ function step() {
   console.log("step", --count);
 }
 (
-  function() {
+  function () {
     for (var i = 0; i < 2; i++) log();
     function log() {
       console.log("log", i);
@@ -654,11 +654,10 @@ function opensObject() {
 console.log("object", object.key);
 var opened = [];
 (
-  function() {
-    var push =
-      () => {
-        this.push("this");
-      };
+  function () {
+    var push = () => {
+      this.push("this");
+    };
     for (var i = 0; i < 2; i++) push();
   }
 ).call(opened);
@@ -675,7 +674,7 @@ function Made() {
 }
 for (var n = 0; n < 2; n++) made();
 function made() {
-  (new Made).constructor;
+  (new Made()).constructor;
 }
 for (var o = 0; o < 2; o++) array();
 function array() {
@@ -688,11 +687,10 @@ function template() {
 console.log(opened.join());
 var selves = [];
 (
-  function() {
-    const keep =
-      function self() {
-        selves.push(self);
-      };
+  function () {
+    const keep = function self() {
+      selves.push(self);
+    };
     for (let i = 0; i < 2; i++) keep();
   }
 )();

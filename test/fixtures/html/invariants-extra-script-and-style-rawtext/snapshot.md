@@ -26,43 +26,6 @@ Document[0,259]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html><head>
-    <style>
-      .x::before {
-        content: "<\/style> stays text";
-      }
-    </style>
-  </head>
-  <body>
-    <script>
-      const s = "<\/script> stays text";
-      console.log(s.length);
-    </script>
-  
-
-</body></html>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><head><style>
-      .x::before {
-        content: "<\/style> stays text";
-      }
-    </style></head><body>
-    <script>
-      const s = "<\/script> stays text";
-      console.log(s.length);
-    </script>
-  
-
-</body></html>
-```
-
-## prints {"mode":"copy"}: code
-
-```
 <!doctype html>
 <html>
   <head>
@@ -80,4 +43,21 @@ Document[0,259]
   </body>
 </html>
 
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><head><style>
+      .x::before {
+        content: "<\/style> stays text";
+      }
+    </style></head><body>
+    <script>
+      const s = "<\/script> stays text";
+      console.log(s.length);
+    </script>
+  
+
+</body></html>
 ```

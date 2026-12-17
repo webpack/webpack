@@ -96,14 +96,14 @@ function g() {
   console.log("g");
 }
 (
-  function() {
+  function () {
     return o;
   }()
 )
   .x =
   10;
 (
-  function() {
+  function () {
     g();
     return o;
   }()
@@ -111,21 +111,21 @@ function g() {
   .y =
   20;
 (
-  function() {
+  function () {
     return {};
   }()
 )
   .z =
   30;
 (
-  function() {
-    return function() {};
+  function () {
+    return function () {};
   }()
 )
   .w =
   40;
 (
-  function() {
+  function () {
     return o;
   }()
 )

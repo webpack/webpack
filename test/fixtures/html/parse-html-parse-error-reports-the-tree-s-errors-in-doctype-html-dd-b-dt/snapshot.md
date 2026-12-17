@@ -26,7 +26,7 @@ warning[22,26]:end-tag-too-early
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><dd><b></b></dd><dt></dt>
+<!doctype html><dd><b></b></dd><dt></dt>
 ```
 
 ## prints {"mode":"minify"}: code

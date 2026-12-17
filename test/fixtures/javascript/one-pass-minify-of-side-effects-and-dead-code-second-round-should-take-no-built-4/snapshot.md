@@ -38,10 +38,9 @@ Program[0,81] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.getPrototypeOf([]).join =
-  function() {
-    return "j";
-  };
+Object.getPrototypeOf([]).join = function () {
+  return "j";
+};
 console.log([1, 2].join("-"));
 ```
 

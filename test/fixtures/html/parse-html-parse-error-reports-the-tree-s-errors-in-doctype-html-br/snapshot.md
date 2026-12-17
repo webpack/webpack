@@ -24,7 +24,7 @@ warning[15,20]:unexpected-end-tag-treated-as
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><br>
+<!doctype html><br />
 ```
 
 ## prints {"mode":"minify"}: code

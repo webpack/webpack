@@ -93,12 +93,12 @@ var value = [make()];
 show(value);
 var unset;
 (
-  function(x) {
+  function (x) {
     console.log([x]);
   }
 )(unset);
 (
-  function() {
+  function () {
     function twice(x) {
       console.log(x, x);
     }

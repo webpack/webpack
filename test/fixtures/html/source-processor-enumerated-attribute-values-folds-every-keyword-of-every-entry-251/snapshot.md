@@ -24,11 +24,17 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type="RANGE">
+<input type="RANGE" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input type=range>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="RANGE">
 ```

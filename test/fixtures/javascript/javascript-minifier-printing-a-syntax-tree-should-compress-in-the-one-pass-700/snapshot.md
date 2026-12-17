@@ -99,8 +99,8 @@ Program[0,268] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new WeakSet;
-new WeakSet([{}, [], function() {}, () => {}]);
+new WeakSet();
+new WeakSet([{}, [], function () {}, () => {}]);
 new WeakSet([1]);
 new WeakSet([, {}]);
 new WeakMap([[{}, 1], [[]]]);

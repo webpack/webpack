@@ -110,15 +110,14 @@ Program[0,357] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var seen = [],
-    holder =
-      {
-        get U() {
-          seen.push("get U");
-          return "undefined";
-        }
+    holder = {
+      get U() {
+        seen.push("get U");
+        return "undefined";
       },
+    },
     value;
     function rhs() {
       seen.push("rhs");
@@ -132,7 +131,7 @@ Program[0,357] sourceType="module"
     try {
       console.log(
         typeof value ===
-          function() {
+          function () {
             seen.push("throw");
             throw Error("rhs");
           }()

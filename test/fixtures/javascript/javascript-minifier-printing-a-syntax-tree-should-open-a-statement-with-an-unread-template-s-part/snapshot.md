@@ -124,7 +124,7 @@ Program[0,397] sourceType="module"
 class A {
   constructor({ a: p, ...q } = {}) {
     if (g()) return;
-    `a${void function() {
+    `a${void function () {
       if (h()) return;
       g();
     }()}`;
@@ -132,7 +132,7 @@ class A {
 }
 function b() {
   if (g()) return;
-  `${typeof function() {
+  `${typeof function () {
     if (h()) return;
     g();
   }()}${g()}`;
@@ -149,7 +149,7 @@ function d() {
     }
   }}`;
 }
-new A;
+new A();
 b();
 c();
 d();

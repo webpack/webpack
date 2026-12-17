@@ -26,6 +26,7 @@ Program[0,39] sourceType="module"
 class a {
   b() {}
 }
+
 let x;
 ```
 

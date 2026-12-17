@@ -31,7 +31,7 @@ Program[0,58] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     u();
     function u() {
       console.log(g());

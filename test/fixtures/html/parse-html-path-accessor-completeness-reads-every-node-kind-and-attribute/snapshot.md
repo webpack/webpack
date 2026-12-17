@@ -29,7 +29,9 @@ Document[0,90]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><template><p>t</p></template><div a=1 b="2" c='3' d>x<!--c--><i></i></div>
+<!doctype html><template><p>t</p></template><div a="1" b="2" c="3" d
+  >x<!--c--><i></i></div
+>
 ```
 
 ## prints {"mode":"minify"}: code

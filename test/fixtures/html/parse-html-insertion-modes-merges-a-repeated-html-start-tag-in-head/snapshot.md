@@ -24,7 +24,7 @@ warning[21,32]:non-html-root
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html id="x"><head></head></html>
+<!doctype html><html id="x"><head></head></html>
 ```
 
 ## prints {"mode":"minify"}: code

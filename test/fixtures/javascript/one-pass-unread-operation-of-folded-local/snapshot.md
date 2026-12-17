@@ -204,14 +204,12 @@ function tests(other) {
 joined();
 scaled();
 after();
-converts(
-  {
-    valueOf() {
-      log.push("valueOf");
-      return 1;
-    }
-  }
-);
+converts({
+  valueOf() {
+    log.push("valueOf");
+    return 1;
+  },
+});
 tests({ a: 1 });
 console.log(log);
 ```

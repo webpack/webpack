@@ -25,7 +25,9 @@ Document[0,88]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><head><noscript><style>a{}</style></noscript> <title>t</title></head><p>x</p>
+<!doctype html><head
+  ><noscript><style>a{}</style></noscript> <title>t</title></head
+><p>x</p>
 ```
 
 ## prints {"mode":"minify"}: code

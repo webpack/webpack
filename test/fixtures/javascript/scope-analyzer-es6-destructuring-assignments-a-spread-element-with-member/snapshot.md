@@ -28,7 +28,7 @@ Program[0,67] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     [a, b, ...obj.rest] = array;
   }
 )();

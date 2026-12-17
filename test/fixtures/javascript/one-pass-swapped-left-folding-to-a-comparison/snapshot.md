@@ -56,7 +56,7 @@ Program[0,202] sourceType="module"
 
 ```
 (
-  function(input) {
+  function (input) {
     var phrase = "phrase // with a quote";
     (phrase === input.v || "production" === "development") &&
       console.log("matched");

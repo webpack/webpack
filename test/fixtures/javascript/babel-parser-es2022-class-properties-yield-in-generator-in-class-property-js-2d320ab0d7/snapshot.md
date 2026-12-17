@@ -25,7 +25,7 @@ Program[0,47] sourceType="module"
 
 ```
 class C {
-  p=function*() {
+  p=function* () {
     yield +42;
   };
 }

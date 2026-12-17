@@ -20,7 +20,7 @@ Program[0,43] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export default (function() {}).call(this);
+export default (function () {}).call(this);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -65,10 +65,4 @@ export default(function(){}).call(this);
 
 ```
 export default(function(){}).call(this);
-```
-
-## prints {"mode":"copy"}: code
-
-```
-export default (function () {}).call(this);
 ```

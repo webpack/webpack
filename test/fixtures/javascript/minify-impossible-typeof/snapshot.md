@@ -87,17 +87,16 @@ Program[0,366] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-globalThis.impossible =
-  value => "stirng" === typeof value.content && console.log("unexpected");
-globalThis.possible =
-  value => "string" === typeof value.content && console.log("string");
-const value =
-  {
-    get content() {
-      console.log("getter");
-      return "";
-    }
-  };
+globalThis.impossible = (value) => "stirng" === typeof value.content &&
+  console.log("unexpected");
+globalThis.possible = (value) => "string" === typeof value.content &&
+  console.log("string");
+const value = {
+  get content() {
+    console.log("getter");
+    return "";
+  },
+};
 console.log(globalThis.impossible(value));
 globalThis.possible(value);
 ```

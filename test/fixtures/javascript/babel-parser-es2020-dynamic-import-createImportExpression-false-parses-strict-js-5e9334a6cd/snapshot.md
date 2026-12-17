@@ -19,6 +19,7 @@ Program[0,34] sourceType="module"
 
 ```
 "use strict";
+
 import("test.js");
 ```
 

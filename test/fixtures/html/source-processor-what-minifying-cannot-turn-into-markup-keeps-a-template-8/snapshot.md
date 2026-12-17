@@ -29,7 +29,9 @@ warning[23,24]:invalid-first-character-of-tag-name warning[22,44]:unexpected-cha
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html>&lt;%= a %&gt;&lt;%= b %&gt;c&lt;%= d %&gt;<table><tr><td>x</td></tr></table>
+<!doctype html>&lt;%= a %&gt;&lt;%= b %&gt;c&lt;%= d %&gt;<table
+  ><tr><td>x</td></tr></table
+>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -104,11 +104,11 @@ Program[0,366] sourceType="module"
 var o = {};
 Object.defineProperty(o, "zDef", { value: 1 });
 Object["defineProperty"](o, "zIdx", { value: 2 });
-console.defineProperty = function() {};
+console.defineProperty = function () {};
 console.defineProperty(o, "zNot");
 Object?.defineProperty(o, "zOpt", { value: 3 });
 (
-  async function() {
+  async function () {
     return (await o).zDef;
   }
 )();

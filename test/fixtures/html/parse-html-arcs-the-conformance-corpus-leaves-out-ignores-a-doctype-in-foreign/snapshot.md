@@ -24,11 +24,17 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[5,20]:unexpected-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg><g/></svg>
+<svg><g /></svg>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 <svg><!DOCTYPE html><g/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg><g/></svg>
 ```

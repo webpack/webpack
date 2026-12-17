@@ -68,7 +68,7 @@ Object.defineProperty(
     get() {
       console.log("object getter");
       return 1;
-    }
+    },
   }
 );
 function key() {

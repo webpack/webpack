@@ -101,10 +101,10 @@ function u() {
     return w;
   }
   h(
-    function() {
+    function () {
       return z;
     },
-    function() {
+    function () {
       function inner() {
         return v;
       }
@@ -117,19 +117,18 @@ function f(o) {
   function a(e) {
     return e + o;
   }
-  const b =
-    function() {
-      return this;
-    },
+  const b = function () {
+    return this;
+  },
   c = () => this;
   return [
-    function(x) {
+    function (x) {
       return a(x);
     },
-    function() {
+    function () {
       return b();
     },
-    function() {
+    function () {
       return c();
     }
   ];

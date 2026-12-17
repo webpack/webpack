@@ -64,21 +64,15 @@ warning[288,303]:unexpected-doctype warning[353,372]:non-html-root warning[375,3
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html lang="zh-CN" hello><body width="100%" align="center">
+<!doctype html>
+<html lang="zh-CN" hello><body width="100%" align="center">
 
-    <!--[if IE 5]>This is IE 5<br><![endif]-->
-    <!--[if IE 6]>This is IE 6<br><![endif]-->
-    <!--[if IE 7]>This is IE 7<br><![endif]-->
-    <!--[if IE 8]>This is IE 8<br><![endif]-->
-    <!--[if IE 9]>This is IE 9<br><![endif]-->
+    <!--[if IE 5]>This is IE 5<br /><![endif]-->
+    <!--[if IE 6]>This is IE 6<br /><![endif]-->
+    <!--[if IE 7]>This is IE 7<br /><![endif]-->
+    <!--[if IE 8]>This is IE 8<br /><![endif]-->
+    <!--[if IE 9]>This is IE 9<br /><![endif]-->
 
-  
-
-
-
-
-
-  
   
 
 
@@ -97,7 +91,14 @@ warning[288,303]:unexpected-doctype warning[353,372]:non-html-root warning[375,3
 
 
 
-  <center  >                                        
+
+
+  
+  
+
+
+
+  <center>                                        
     <!--[if (gte mso 9)|(IE)]><table cellpadding="0" cellspacing="0" border="0" width="600" align="center"><tr><td><![endif]-->
     <div>  </div>
     <!--[if (gte mso 9)|(IE)]></td></tr></table><![endif]-->

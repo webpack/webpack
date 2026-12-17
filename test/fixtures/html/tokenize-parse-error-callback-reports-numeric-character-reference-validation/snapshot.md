@@ -23,11 +23,11 @@ warning[1,5]:null-character-reference warning[0,6]:expected-doctype-but-got-char
 ## prints {"mode":"beautify"}: code
 
 ```
-a�b
-```
-
-## prints {"mode":"copy"}: code
-
-```
 a&#0;b
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a�b
 ```

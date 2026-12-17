@@ -25,17 +25,19 @@ Document[0,171]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
     <script type="text/markdown">
         # hello
         + **foo**
         + __bar__
     </script>
 </head>
-<body>
+<body></body>
+</html>
 
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

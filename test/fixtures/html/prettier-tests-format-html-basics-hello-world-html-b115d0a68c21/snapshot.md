@@ -40,19 +40,21 @@ Document[0,308]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html lang="en"><head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Document</title>
 </head>
 <body>
     <!-- A comment -->
     <h1>Hello World</h1>
+</body>
+</html>
 
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,7 +24,8 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[7,7]:expected-closing-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<pre>y</pre>
+<pre>
+y</pre>
 ```
 
 ## prints {"mode":"copy"}: code
@@ -32,4 +33,10 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[7,7]:expected-closing-ta
 ```
 <pre>
 y
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<pre>y</pre>
 ```

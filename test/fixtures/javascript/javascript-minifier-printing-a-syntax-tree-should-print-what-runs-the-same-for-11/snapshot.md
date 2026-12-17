@@ -73,14 +73,14 @@ Program[0,139] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-!function() {
+!function () {
   function g(a, b) {
     return a;
   }
   console.log(g(1, 2), g(3), g(4, 5, 6));
 }();
 (
-  function(o) {
+  function (o) {
     o.a++;
     console.log(o.a, Object.keys(o));
   }

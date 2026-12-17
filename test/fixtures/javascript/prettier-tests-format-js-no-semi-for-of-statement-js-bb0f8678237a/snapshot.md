@@ -52,10 +52,12 @@ Program[0,217] sourceType="module"
 ```
 for (a of b) foo;
 [];
+
 for (a of b) foo;
 foo;
 for (a of b) foo();
 [];
+
 for (a of b) foo;
 for (a of b) while (1) foo();
 [];

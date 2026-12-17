@@ -19,11 +19,17 @@ Program[0,19] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var arrow = a => a;
+var arrow = (a) => a;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 var arrow=a=>a;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var arrow = a => a;
 ```

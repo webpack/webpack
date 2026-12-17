@@ -56,13 +56,13 @@ class Kept {
     return 1;
   }
 }
-console.log((new Kept).value());
+console.log((new Kept()).value());
 class Moved {
   value() {
     return 2;
   }
 }
-console.log((new Moved).value());
+console.log((new Moved()).value());
 ```
 
 ## prints {"mode":"minify"}: code

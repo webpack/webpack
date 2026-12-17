@@ -27,7 +27,7 @@ warning[29,33]:unexpected-cell-in-table-body warning[33,41]:unexpected-end-tag w
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><table><tbody><td></td></tbody></table>
+<!doctype html><table><tbody><td></td></tbody></table>
 ```
 
 ## prints {"mode":"minify"}: code

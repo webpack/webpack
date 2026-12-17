@@ -108,17 +108,15 @@ function member() {
 function construct() {
   var holes = [1, , 3];
   var hole = holes[1];
-  return new hole;
+  return new hole();
 }
-[upper, member, construct].forEach(
-  function(fn) {
-    try {
-      fn();
-    } catch (error) {
-      console.log(error.name);
-    }
+[upper, member, construct].forEach(function (fn) {
+  try {
+    fn();
+  } catch (error) {
+    console.log(error.name);
   }
-);
+});
 ```
 
 ## prints {"mode":"minify"}: code

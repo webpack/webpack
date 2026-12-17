@@ -63,6 +63,7 @@ Program[0,162] sourceType="module"
     console.log(f.name.length, f.length);
   }
 )();
+
 function g(a, b = 2, c) {
   console.log(g.length, a);
 }

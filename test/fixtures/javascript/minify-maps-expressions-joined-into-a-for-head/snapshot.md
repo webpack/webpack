@@ -46,7 +46,7 @@ Program[0,96] sourceType="module"
 function f(o) {
   h();
   (
-    function() {
+    function () {
       a(arguments);
     }
   )();

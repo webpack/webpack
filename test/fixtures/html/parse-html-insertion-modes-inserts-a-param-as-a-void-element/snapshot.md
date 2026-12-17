@@ -24,5 +24,17 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<param />A
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<param>A
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <param>A
 ```

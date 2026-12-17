@@ -64,7 +64,7 @@ Program[0,266] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const twice = value => value + value;
+const twice = (value) => value + value;
 const alias = twice;
 function identity(value) {
   return value;

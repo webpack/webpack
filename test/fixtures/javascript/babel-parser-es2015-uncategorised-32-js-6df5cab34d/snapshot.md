@@ -19,7 +19,7 @@ Program[0,12] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-e => {
+(e) => {
   42;
 };
 ```

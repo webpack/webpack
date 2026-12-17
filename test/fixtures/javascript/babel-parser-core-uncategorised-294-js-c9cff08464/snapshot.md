@@ -21,10 +21,9 @@ Program[0,32] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var hi =
-  function() {
-    sayHi();
-  };
+var hi = function () {
+  sayHi();
+};
 ```
 
 ## prints {"mode":"minify"}: code

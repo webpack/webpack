@@ -32,11 +32,21 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[29,34]:unexpected-end-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<math><mi><p>a<table></table><title><a title="</title><b data-x>"></b></p></mi></math>
+<math
+  ><mi
+    ><p>a<table></table><title><a title="</title><b data-x>"></b></p></mi
+  ></math
+>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 <math><mi><p>a<table></table></mi><title><a title="</title><b data-x>"></a></title></math>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<math><mi><p>a<table></table><title><a title="</title><b data-x>"></b></p></mi></math>
 ```

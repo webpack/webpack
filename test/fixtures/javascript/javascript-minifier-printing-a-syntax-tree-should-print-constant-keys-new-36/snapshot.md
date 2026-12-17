@@ -22,7 +22,7 @@ Program[0,28] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     g(arguments);
   }
 )();

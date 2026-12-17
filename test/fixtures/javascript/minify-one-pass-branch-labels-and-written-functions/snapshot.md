@@ -368,10 +368,9 @@ function statement(a) {
   g(13);
 }
 function returned(s) {
-  s =
-    function() {
-      return g(14);
-    };
+  s = function () {
+    return g(14);
+  };
   return s;
 }
 function thrown(s) {
@@ -440,7 +439,7 @@ function statement(a) {
   g(13);
 }
 function returned(s) {
-  return function() {
+  return function () {
 return g(14);
 };
 }

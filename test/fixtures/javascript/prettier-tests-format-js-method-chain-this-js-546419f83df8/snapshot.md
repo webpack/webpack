@@ -41,7 +41,7 @@ Program[0,107] sourceType="module"
 ```
 const sel =
   this.connections.concat(this.activities.concat(this.operators)).filter(
-    x => x.selected
+    (x) => x.selected
   );
 ```
 

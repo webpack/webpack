@@ -25,12 +25,6 @@ warning[0,68]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<a href="data:application/json;charset=utf-8,{ &quot;a&quot; : 1 }">x</a>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <a href='data:application/json;charset=utf-8,{ "a" : 1 }'>x</a>
 ```
 
@@ -40,14 +34,14 @@ warning[0,68]:expected-doctype-but-got-start-tag
 <a href='data:application/json;charset=utf-8,{"a":1}'>x</a>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<a href='data:application/json;charset=utf-8,{ "a" : 1 }'>x</a>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 json:"{ \"a\" : 1 }"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<a href="data:application/json;charset=utf-8,{ &quot;a&quot; : 1 }">x</a>
 ```

@@ -20,11 +20,17 @@ Document[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><B>a &amp; b</B><!--c-->
+<!doctype html><b>a &amp; b</b><!--c-->
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <!doctype html><b>a & b</b>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><B>a &amp; b</B><!--c-->
 ```

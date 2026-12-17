@@ -24,11 +24,17 @@ warning[0,24]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<track kind="SUBTITLES">
+<track kind="SUBTITLES" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <track kind=subtitles>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<track kind="SUBTITLES">
 ```

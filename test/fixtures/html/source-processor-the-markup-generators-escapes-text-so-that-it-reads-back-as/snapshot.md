@@ -24,8 +24,7 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[39,44]:control-character
 ## prints {"mode":"beautify"}: code
 
 ```
-<p>a &amp; b &lt; c &gt; d e
-f&#13;g</p>
+<p>a &amp; b &lt; c &gt; d&nbsp;e&#10;f&#13;g</p>
 ```
 
 ## prints {"mode":"minify"}: code

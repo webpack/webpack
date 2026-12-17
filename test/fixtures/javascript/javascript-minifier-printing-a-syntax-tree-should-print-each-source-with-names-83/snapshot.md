@@ -123,7 +123,7 @@ async function f() {
   await await a;
   await {};
   await (() => 1);
-  await new A;
+  await new A();
   await (this);
   await (a + b);
   await (`x`);

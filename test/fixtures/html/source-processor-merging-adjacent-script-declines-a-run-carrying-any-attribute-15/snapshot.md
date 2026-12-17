@@ -27,5 +27,23 @@ warning[0,16]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<script class="c">a()</script><script>b()</script>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<script class=c>a()</script><script>b()</script>
+```
+
+## prints {"mode":"minify","mergeScripts":true}: code
+
+```
+<script class=c>a()</script><script>b()</script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <script class=c>a()</script><script>b()</script>
 ```

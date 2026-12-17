@@ -387,20 +387,20 @@ function key(name) {
   return "k";
 }
 console.log(
-  function(value) {
+  function (value) {
     var object = make("a");
     return object.set = value;
   }(1),
   target.set
 );
 (
-  function(value) {
+  function (value) {
     var object = make("b");
     object.added += value;
   }
 )(2);
 console.log(
-  function(value) {
+  function (value) {
     var object = make("c");
     var name = key("d");
     var result = object[name] = value;
@@ -409,7 +409,7 @@ console.log(
   target.k
 );
 console.log(
-  function() {
+  function () {
     var object = make("e");
     var name = key("f");
     var result = object[name];
@@ -417,14 +417,14 @@ console.log(
   }()
 );
 (
-  function(value) {
+  function (value) {
     var name = key("g");
     var object = make("h");
     object[name] = value;
   }
 )(4);
 console.log(
-  function() {
+  function () {
     var object = make("i");
     var name = key("j");
     return name + object.k;

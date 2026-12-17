@@ -23,11 +23,11 @@ warning[13,14]:unexpected-null-character warning[0,16]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE htm\u0000l>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype htm\u0000l>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE htm\u0000l>
 ```

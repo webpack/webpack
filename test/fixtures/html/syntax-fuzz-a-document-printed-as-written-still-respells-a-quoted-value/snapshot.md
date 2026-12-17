@@ -30,8 +30,7 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[14,23]:unexpected-end-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<nextid><NOBR></nextid></><h6
-a="a"><h6><plaintext>\f
+<nextid><nobr></nextid></><h6 a="a"><h6><plaintext>\f
 ```
 
 ## prints {"mode":"minify"}: code
@@ -39,4 +38,11 @@ a="a"><h6><plaintext>\f
 ```
 <nextid><NOBR></nextid></><h6
 a=a><h6><plaintext>\f
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<nextid><NOBR></nextid></><h6
+a="a"><h6><plaintext>\f
 ```

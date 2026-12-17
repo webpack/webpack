@@ -35,7 +35,7 @@ Program[0,56] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-!function() {
+!function () {
   let r = (console.log(1), 1);
   console.log(r, r);
 }();

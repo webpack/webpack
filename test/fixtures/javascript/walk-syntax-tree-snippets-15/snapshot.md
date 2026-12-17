@@ -41,13 +41,13 @@ Program[0,93] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     fn(this);
   }
 )();
 (() => fn(arguments))();
 (
-  function(a) {
+  function (a) {
     fn(a);
   }
 ).call(x, 1);

@@ -23,17 +23,11 @@ warning[4,5]:missing-semicolon-after-character-reference warning[0,8]:expected-d
 ## prints {"mode":"beautify"}: code
 
 ```
-&amp;=foo
+&amp=foo
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 &=foo
-```
-
-## prints {"mode":"copy"}: code
-
-```
-&amp=foo
 ```

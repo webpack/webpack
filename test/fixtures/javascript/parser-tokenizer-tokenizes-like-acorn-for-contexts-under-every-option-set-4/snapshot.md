@@ -25,7 +25,7 @@ Program[0,44] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = function() {} / 2;
+x = function () {} / 2;
 function f() {}
 /re/;
 ```

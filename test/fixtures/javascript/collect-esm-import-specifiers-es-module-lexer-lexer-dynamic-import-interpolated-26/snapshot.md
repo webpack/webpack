@@ -19,11 +19,17 @@ Program[0,20] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import(`a*${x}.js`);
+import(`a\*${x}.js`);
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 import(`a\*${x}.js`)
+```
+
+## prints {"mode":"minify"}: code
+
+```
+import(`a*${x}.js`);
 ```

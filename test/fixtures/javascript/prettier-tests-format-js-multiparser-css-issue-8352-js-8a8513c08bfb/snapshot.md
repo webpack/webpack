@@ -44,6 +44,7 @@ const StyledComponent = styled.div`
     transform: rotate(-180deg);
   }
 `;
+
 const StyledComponent2 = styled.div`
   margin-right: -4px;
 

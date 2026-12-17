@@ -62,15 +62,13 @@ function test(o) {
   (t = o.ref) == null || t.run();
 }
 test({ ref: null });
-test(
-  {
-    ref: {
-      run() {
-        console.log("run");
-      }
-    }
-  }
-);
+test({
+  ref: {
+    run() {
+      console.log("run");
+    },
+  },
+});
 ```
 
 ## prints {"mode":"minify"}: code

@@ -75,9 +75,9 @@ Object.defineProperty(
   "x",
   {
     configurable: true,
-    get: function() {
+    get: function () {
       console.log("got inherited");
-    }
+    },
   }
 );
 const plain = {};

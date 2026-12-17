@@ -68,7 +68,7 @@ Program[0,193] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const f = x => 1 / x;
+const f = (x) => 1 / x;
 globalThis.result = [f(-0), f(-0)];
 console.log(
   JSON.stringify(

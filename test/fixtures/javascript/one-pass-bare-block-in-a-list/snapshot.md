@@ -174,11 +174,11 @@ function scoped() {
   return typeof inner;
 }
 run(
-  function() {
+  function () {
     log.push("made");
     return log.length;
   },
-  function(value) {
+  function (value) {
     log.push(value);
   }
 );

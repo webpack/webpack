@@ -25,11 +25,17 @@ warning[0,11]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p a=1 a=2>x</p>
+<p a="1" a="2">x</p>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <p a=1>x
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p a=1 a=2>x</p>
 ```

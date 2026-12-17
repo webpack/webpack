@@ -30,7 +30,7 @@ Program[0,49] sourceType="module"
 ```
 function f() {
   a();
-  (function() {}).call(1);
+  (function () {}).call(1);
   return b;
 }
 ```

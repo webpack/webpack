@@ -24,11 +24,11 @@ Document[0,77]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><object><font><template><td>x</td></template></font></object>z
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html><object><font><template><td>x</td></template></font></object>z
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><object><font><template><td>x</td></template></font></object>z
 ```

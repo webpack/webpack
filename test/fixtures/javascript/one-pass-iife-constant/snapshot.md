@@ -229,44 +229,44 @@ function b() {
   log.push("b");
 }
 console.log(
-  function() {
+  function () {
     return 6;
   }(a(), b())
 );
 console.log((() => "x")(a()));
 console.log(
-  function(x, y) {
+  function (x, y) {
     return true;
   }(a(), b())
 );
 var r = (() => null)(b());
 console.log(r, log.join());
 console.log(
-  function(x) {
+  function (x) {
     return x;
   }(a())
 );
 console.log(
-  function() {
+  function () {
     return 6;
   }(...[a()])
 );
 console.log((async () => 1)(a()) instanceof Promise);
 console.log(
-  function() {
+  function () {
     return arguments.length;
   }(a(), b())
 );
 console.log((b(), (() => 7)(a())), log.length);
-var s = ((x => 8)(a()), b());
+var s = (((x) => 8)(a()), b());
 console.log(s);
 console.log(
-  function(a, b) {
+  function (a, b) {
     return 7;
   }(log.push("kept"), 3)
 );
 console.log(
-  function(a) {
+  function (a) {
     return 8;
   }((1, log.push("sequence")))
 );

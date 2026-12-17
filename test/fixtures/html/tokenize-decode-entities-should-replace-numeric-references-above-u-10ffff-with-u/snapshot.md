@@ -23,11 +23,11 @@ warning[0,10]:character-reference-outside-unicode-range warning[0,10]:expected-d
 ## prints {"mode":"beautify"}: code
 
 ```
-�
-```
-
-## prints {"mode":"copy"}: code
-
-```
 &#x110000;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+�
 ```

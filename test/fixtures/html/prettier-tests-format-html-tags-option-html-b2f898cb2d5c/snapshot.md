@@ -44,9 +44,16 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<select><option>Blue</option><option>Green</option><optgroup label="Darker"><option>Dark Blue</option><option>Dark Green</option></optgroup></select>
-<input list=colors>
-<datalist id=colors><option>Blue</option><option>Green</option></datalist>
+<select
+  ><option>Blue</option
+  ><option>Green</option
+  ><optgroup label="Darker"
+    ><option>Dark Blue</option
+    ><option>Dark Green</option></optgroup
+  ></select
+>
+<input list="colors" />
+<datalist id="colors"><option>Blue</option><option>Green</option></datalist>
 
 ```
 
@@ -56,5 +63,14 @@ warning[0,8]:expected-doctype-but-got-start-tag
 <select><option>Blue<option>Green<optgroup label=Darker><option>Dark Blue<option>Dark Green</select>
 <input list=colors>
 <datalist id=colors><option>Blue<option>Green</datalist>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<select><option>Blue</option><option>Green</option><optgroup label="Darker"><option>Dark Blue</option><option>Dark Green</option></optgroup></select>
+<input list=colors>
+<datalist id=colors><option>Blue</option><option>Green</option></datalist>
 
 ```

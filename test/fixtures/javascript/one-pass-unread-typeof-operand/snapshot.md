@@ -121,13 +121,12 @@ Program[0,458] sourceType="module"
 
 ```
 var count = 0;
-var holder =
-  {
-    get x() {
-      count++;
-      return 1;
-    }
-  };
+var holder = {
+  get x() {
+    count++;
+    return 1;
+  },
+};
 function run() {
   return ++count;
 }
@@ -135,7 +134,7 @@ typeof void run();
 typeof !holder.x;
 typeof typeof run();
 -void holder.x;
-typeof void function() {
+typeof void function () {
   console.log("called", count);
 }();
 log(), typeof void run();

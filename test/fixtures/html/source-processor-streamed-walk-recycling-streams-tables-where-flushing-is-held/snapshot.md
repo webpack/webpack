@@ -23,10 +23,22 @@ Document[0,510041]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 510041, sha256 a7d65e4f3241d167
-<!DOCTYPE html><html><body><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><ta
+length 585048, sha256 cf423247c1cad693
+<!doctype html><html
+  ><body
+    ><table><tr><td>a</td></tr></table
+    ><table><tr><td>a</td></tr></table
+    ><table><tr><td>a</td></tr></table
+    ><table><tr><td>a</td></tr></table
+    ><table><t
 …
-td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table></body></html>
+tr><td>a</td></tr></table
+    ><table><tr><td>a</td></tr></table
+    ><table><tr><td>a</td></tr></table
+    ><table><tr><td>a</td></tr></table
+    ><table><tr><td>a</td></tr></table></body
+  ></html
+>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -125,4 +137,13 @@ tbody
 -table
 -body
 -html
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 510041, sha256 a7d65e4f3241d167
+<!DOCTYPE html><html><body><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><ta
+…
+td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table><table><tr><td>a</td></tr></table></body></html>
 ```

@@ -30,7 +30,7 @@ Program[0,49] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     class A {
       static x() {
         return A;

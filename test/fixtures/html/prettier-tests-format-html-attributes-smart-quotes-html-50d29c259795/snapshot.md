@@ -26,8 +26,9 @@ warning[0,105]:expected-doctype-but-got-start-tag
 
 ```
 <div
-  smart-quotes='123 " 456' smart-quotes="123 ' 456"
-  smart-quotes='123 &apos;&quot; 456'
+  smart-quotes='123 " 456'
+  smart-quotes="123 ' 456"
+  smart-quotes="123 '&quot; 456"
 ></div>
 
 ```

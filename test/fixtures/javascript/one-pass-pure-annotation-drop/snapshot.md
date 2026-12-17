@@ -132,10 +132,10 @@ Program[0,501] sourceType="module"
 var log = [];
 function a(v) {
   return {
-    x: function() {
+    x: function () {
       return this;
     },
-    y: v
+    y: v,
   };
 }
 function b() {
@@ -146,7 +146,7 @@ function K() {}
 a(1);
 a(2);
 a(3);
-new K;
+new K();
 a(4).x().x();
 a(5).x();
 a(6).y;

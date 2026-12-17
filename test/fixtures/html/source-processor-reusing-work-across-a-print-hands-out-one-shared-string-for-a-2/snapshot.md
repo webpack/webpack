@@ -23,12 +23,6 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[15,15]:expected-closing-
 ## prints {"mode":"beautify"}: code
 
 ```
-<body><SECTION></SECTION></body>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <body><section></section></body>
 ```
 

@@ -101,19 +101,19 @@ Program[0,401] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     const options = { verbose: true };
     if (options) console.log("set");
   }
 )();
 (
-  function() {
+  function () {
     const options = { level: 2 };
     if (options) console.log(options.level); else console.log("unset");
   }
 )();
 (
-  function() {
+  function () {
     const options = { level: 3 };
     if (!options) console.log("unset"); else console.log("set");
   }

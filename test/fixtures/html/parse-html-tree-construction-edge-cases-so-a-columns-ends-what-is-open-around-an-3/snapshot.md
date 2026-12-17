@@ -26,7 +26,7 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[18,18]:expected-closing-
 ## prints {"mode":"beautify"}: code
 
 ```
-<div><option>o<hr></option></div>
+<div><option>o<hr /></option></div>
 ```
 
 ## prints {"mode":"minify"}: code

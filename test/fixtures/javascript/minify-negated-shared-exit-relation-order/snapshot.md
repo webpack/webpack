@@ -103,20 +103,18 @@ function f(a, b) {
   return this;
 }
 console.keep = f;
-var a =
-  {
-    valueOf() {
-      steps.push("a");
-      return 1;
-    }
+var a = {
+  valueOf() {
+    steps.push("a");
+    return 1;
   },
-b =
-  {
-    valueOf() {
-      steps.push("b");
-      return 2;
-    }
-  };
+},
+b = {
+  valueOf() {
+    steps.push("b");
+    return 2;
+  },
+};
 f(a, b);
 console.log(steps.join(","));
 ```

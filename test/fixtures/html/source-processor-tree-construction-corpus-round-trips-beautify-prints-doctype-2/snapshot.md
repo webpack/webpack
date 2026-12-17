@@ -25,8 +25,9 @@ warning[0,92]:unknown-doctype warning[102,102]:expected-closing-tag-but-got-eof
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2//EN"
-   "http://www.w3.org/TR/html4/strict.dtd"><p><table></table></p>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 3.2//EN" "http://www.w3.org/TR/html4/strict.dtd"><p
+  ><table></table></p
+>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,11 +24,17 @@ warning[0,37]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img alt="&#39;a&#39; &quot;b&quot;">
+<img alt='&#39;a&#39; "b"' />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <img alt='&#39;a&#39; "b"'>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<img alt="&#39;a&#39; &quot;b&quot;">
 ```

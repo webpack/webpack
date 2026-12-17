@@ -101,18 +101,22 @@ html`
     ${this.set && this.set.artist}
   </div>
 `;
+
 html`${foo}`;
 html`
 ${foo}
 `;
+
 graphql`${foo}`;
 graphql`
 ${foo}
 `;
+
 css`${foo}`;
 css`
 ${foo}
 `;
+
 markdown`${foo}`;
 markdown`
 ${foo}

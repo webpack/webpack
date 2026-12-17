@@ -59,7 +59,7 @@ console.log(
     {
       toString() {
         throw Error();
-      }
+      },
     }
   ].map(match)
 );

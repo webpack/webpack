@@ -111,11 +111,11 @@ function Made() {
 }
 function plain(holder) {
   let made = holder.make;
-  return new (0, made);
+  return new (0, made)();
 }
 function chained(holder) {
   let made = holder?.make;
-  return new (0, made);
+  return new (0, made)();
 }
 const box = { size: 42 };
 const text = box.size?.toString();

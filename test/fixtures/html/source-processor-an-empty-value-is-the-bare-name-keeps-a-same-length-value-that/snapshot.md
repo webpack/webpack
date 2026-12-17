@@ -24,11 +24,17 @@ warning[0,25]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input checked="chicken">
+<input checked="chicken" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input checked=chicken>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input checked="chicken">
 ```

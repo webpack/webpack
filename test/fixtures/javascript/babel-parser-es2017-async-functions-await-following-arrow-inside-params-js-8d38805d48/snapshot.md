@@ -27,7 +27,7 @@ Program[0,67] sourceType="module"
 
 ```
 (
-  async function() {
+  async function () {
     function f(_ = () => null) {}
     await null;
   }

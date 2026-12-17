@@ -82,16 +82,16 @@ Program[0,187] sourceType="module"
 ```
 ({}).a;
 ({}).a;
-(function() {}).call();
-(function() {})`x`;
+(function () {}).call();
+(function () {})`x`;
 (class {}).a;
 ({}) + 1;
 ({}).a++;
 ({})?.a;
 ({}) ? 1 : 2;
 ({}), 1;
-(function() {}) + 1;
-(function() {}()).a = 1;
+(function () {}) + 1;
+(function () {}()).a = 1;
 ({}).a = 1;
 ```
 

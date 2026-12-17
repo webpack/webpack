@@ -43,7 +43,9 @@ export {
   value4 as value4_renamed,
   value5
 } from "exports";
+
 export * as ns from "mod";
+
 export * as foo from "./baz";
 ```
 

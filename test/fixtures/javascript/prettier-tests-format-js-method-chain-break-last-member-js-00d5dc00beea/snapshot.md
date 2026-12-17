@@ -146,14 +146,17 @@ superSupersuperSupersuperSupersuperSupersuperSuperLong.exampleOfOrderOfGetterAnd
 superSupersuperSupersuperSupersuperSupersuperSuperLong.exampleOfOrderOfGetterAndSetterReordered[
   0
 ];
+
 expect(
   findDOMNode(component.instance()).getElementsByClassName(styles.inner)[0]
     .style
     .paddingRight
 )
   .toBe("1000px");
+
 const { course, conflicts = [], index, scheduleId, studentId, something } =
   a.this.props;
+
 const {
   course2,
   conflicts2 = [],
@@ -163,6 +166,7 @@ const {
   something2
 } =
   this.props;
+
 const {
   updated,
   author: { identifier: ownerId },

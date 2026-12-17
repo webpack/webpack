@@ -57,10 +57,22 @@ warning[339,365]:unexpected-hidden-input-in-table warning[498,502]:adoption-agen
 <!doctype html><title>decoded attribute values</title>
 <!-- Each value below decides how the tree is built, and is matched after the
      tokenizer resolves it: the literal spelling must build the same tree. -->
-<math><mi>x</mi><annotation-xml encoding="&#x74;ext/html"><div>an HTML integration point</div></annotation-xml></math>
-<table><input type="&#x68;idden"><tr><td>a hidden input is not foster parented</td></tr></table>
-<a href="#x"></a><div><template shadowrootmode="&#x6f;pen"><slot></slot></template><a href="#x"></a>
-</div>
+<math
+  ><mi>x</mi
+  ><annotation-xml encoding="&#x74;ext/html"
+    ><div>an HTML integration point</div></annotation-xml
+  ></math
+>
+<table
+  ><input type="&#x68;idden" /><tr
+    ><td>a hidden input is not foster parented</td></tr
+  ></table
+>
+<a href="#x"></a><div
+  ><template shadowrootmode="&#x6f;pen"><slot></slot></template
+  ><a href="#x"></a>
+</div
+>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -27,13 +27,13 @@ warning[0,11]:expected-doctype-but-got-start-tag warning[15,20]:unexpected-end-t
 ## prints {"mode":"beautify"}: code
 
 ```
-<p class=x><mo></mo></p><xmp><input></i></caption>&amp;<listing></xmp>
+<p class="x"><mo></mo></p><xmp><input></i></caption>&amp;<listing></xmp>
 ```
 
 ## prints {"mode":"beautify","fragmentContext":"svg path"}: code
 
 ```
-<p class=x><mo><xmp><input></i></caption>&amp;<listing>
+<p class="x"><mo><xmp><input></i></caption>&amp;<listing>
 ```
 
 ## prints {"mode":"minify","fragmentContext":"svg path"}: code
@@ -64,4 +64,10 @@ warning[0,11]:unexpected-html-element-in-foreign-content warning[15,20]:unexpect
 
 ```
 <p class=x><mo><xmp><input></i></caption>&amp;<listing>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<p class=x><mo></mo></p><xmp><input></i></caption>&amp;<listing></xmp>
 ```

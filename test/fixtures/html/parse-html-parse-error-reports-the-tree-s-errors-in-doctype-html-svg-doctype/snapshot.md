@@ -28,12 +28,6 @@ warning[20,35]:unexpected-doctype warning[35,36]:unexpected-null-character warni
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><svg>\u0000</svg><b><svg></svg><p></p></b>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html><svg>\u0000</svg><b><svg></svg><p></p></b>
 ```
 

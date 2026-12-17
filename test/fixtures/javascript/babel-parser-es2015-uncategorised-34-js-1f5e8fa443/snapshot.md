@@ -21,7 +21,7 @@ Program[0,18] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-e => {
+(e) => {
   label: 42;
 };
 ```

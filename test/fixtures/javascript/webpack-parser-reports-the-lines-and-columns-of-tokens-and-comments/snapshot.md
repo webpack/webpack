@@ -26,7 +26,8 @@ Program[0,33] sourceType="module"
 ```
 a;
 b;
-`x\ny${e}z`;
+`x
+y${e}z`;
 f;
 ```
 

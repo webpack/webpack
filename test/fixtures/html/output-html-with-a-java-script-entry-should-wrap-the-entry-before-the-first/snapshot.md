@@ -22,11 +22,20 @@ Document[0,110]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html><head><title>Title</title></head><body><script defer src="./a.js"></script></body></html>
+<!doctype html><html
+  ><head><title>Title</title></head
+  ><body><script defer src="./a.js"></script></body></html
+>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <!doctype html><head><title>Title</title></head><body><script defer src=./a.js></script></body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><html><head><title>Title</title></head><body><script defer src="./a.js"></script></body></html>
 ```

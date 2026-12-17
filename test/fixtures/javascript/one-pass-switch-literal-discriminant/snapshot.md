@@ -99,7 +99,7 @@ function log(value) {
 }
 var b = log;
 switch (
-  function() {
+  function () {
     return 1;
   }
 ) {

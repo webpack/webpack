@@ -38,7 +38,7 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-ta
 ## prints {"mode":"beautify","fragmentContext":"svg path"}: code
 
 ```
-<th><p><html lang=en></tt><svg><dt>
+<th><p><html lang="en"></tt><svg><dt>
 ```
 
 ## prints {"mode":"minify","fragmentContext":"svg path"}: code

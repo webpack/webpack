@@ -23,7 +23,9 @@ Document[0,73]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html>&lt;%= a %&gt;&lt;%= b %&gt;c&lt;%= d %&gt;<table><tr><td>x</td></tr></table>
+<!doctype html>&lt;%= a %>&lt;%= b %>c&lt;%= d %><table
+  ><tr><td>x</td></tr></table
+>
 ```
 
 ## prints {"mode":"minify"}: code

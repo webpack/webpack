@@ -35,13 +35,11 @@ Program[0,68] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = x => x;
+const id = (x) => x;
 console.log(
-  id(
-    function(x) {
-      return arguments[0];
-    }
-  )(3)
+  id(function (x) {
+    return arguments[0];
+  })(3)
 );
 ```
 

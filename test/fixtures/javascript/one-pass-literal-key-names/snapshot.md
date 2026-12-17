@@ -151,7 +151,7 @@ console.log(
   { [void 0]: 6, b: 7 }.undefined
 );
 (
-  function() {
+  function () {
     var o = {};
     o[null] = 1;
     o.x = 2;
@@ -159,13 +159,13 @@ console.log(
   }
 )();
 (
-  function() {
+  function () {
     var o = { [void 0]: "u", n: "n" };
     console.log(o[void 0] + o.n);
   }
 )();
 (
-  function(undefined) {
+  function (undefined) {
     console.log({ undefined: 1, x: 2 }[undefined]);
   }
 )("x");

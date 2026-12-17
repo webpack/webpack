@@ -24,11 +24,17 @@ warning[0,27]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<link fetchpriority="AUTO">
+<link fetchpriority="AUTO" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <link fetchpriority=auto>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<link fetchpriority="AUTO">
 ```

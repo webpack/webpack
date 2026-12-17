@@ -175,14 +175,12 @@ function kept(o) {
     case 1:
   }
 }
-kept(
-  {
-    get x() {
-      console.log("get");
-      return 1;
-    }
-  }
-);
+kept({
+  get x() {
+    console.log("get");
+    return 1;
+  },
+});
 ```
 
 ## prints {"mode":"minify"}: code

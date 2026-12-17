@@ -40,15 +40,23 @@ Program[0,299] sourceType="module"
 
 ```
 switch (true) {}
+
+switch (true) {}
+
+switch (true) {}
+
 switch (true) {}
 switch (true) {}
-switch (true) {}
-switch (true) {}
+
 switch (true && true) {}
+
 switch (true) {}
 switch (0) {}
+
 switch (0) {}
+
 switch (0) {}
+
 switch (0, 0) {}
 ```
 

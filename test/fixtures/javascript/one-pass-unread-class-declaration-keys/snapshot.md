@@ -172,13 +172,11 @@ var counter = 0;
 class Counted {
   [counter++]() {}
   [
-    key(
-      {
-        toString: function() {
-          return "c";
-        }
-      }
-    )
+    key({
+      toString: function () {
+        return "c";
+      },
+    })
   ]() {}
 }
 console.log(log.join(), counter);

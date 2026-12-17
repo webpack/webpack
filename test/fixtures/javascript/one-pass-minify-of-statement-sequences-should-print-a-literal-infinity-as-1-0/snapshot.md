@@ -63,7 +63,7 @@ Program[0,143] sourceType="module"
 
 ```
 (
-  function(Infinity) {
+  function (Infinity) {
     eval("");
     console.log(
       1 / 0,
@@ -74,7 +74,7 @@ Program[0,143] sourceType="module"
       delete (1 / 0),
       new class {
         [1 / 0]=1 / 0;
-      }[1 / 0]
+      }[1 / 0]()
     );
   }
 )(5);

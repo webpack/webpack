@@ -104,7 +104,7 @@ do {
 } while (0);
 do {
   break;
-} while (!new Date);
+} while (!new Date());
 do {
   foo();
   break;

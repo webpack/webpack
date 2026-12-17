@@ -145,12 +145,11 @@ Program[0,476] sourceType="module"
 
 ```
 var log = [];
-var object =
-  {
-    method: function() {
-      log.push(this === object);
-    }
-  };
+var object = {
+  method: function () {
+    log.push(this === object);
+  },
+};
 function check() {
   log.push("check");
   return log.length;

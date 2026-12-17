@@ -198,10 +198,9 @@ function mapped(a) {
 }
 function defaulted(
   a = 2,
-  f =
-    function() {
-      return a;
-    }
+  f = function () {
+    return a;
+  }
 ) {
   var a = 1;
   return [a, f()];
@@ -220,12 +219,12 @@ console.log(
   effect()
 );
 console.log(
-  function(c) {
+  function (c) {
     c = 5;
     return c;
     var c;
   }(),
-  function(a) {
+  function (a) {
     var a;
     return JSON.stringify(a);
   }([1])

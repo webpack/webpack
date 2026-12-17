@@ -67,7 +67,7 @@ class X {
   }
   [c]() {}
 }
-console.log(new X, { [key]: 1, [p]: 2, [n]: 3 });
+console.log(new X(), { [key]: 1, [p]: 2, [n]: 3 });
 ```
 
 ## prints {"mode":"minify"}: code

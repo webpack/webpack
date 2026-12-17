@@ -152,13 +152,12 @@ Program[0,671] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var loud =
-  {
-    valueOf() {
-      console.log("converted");
-      return 1;
-    }
-  };
+var loud = {
+  valueOf() {
+    console.log("converted");
+    return 1;
+  },
+};
 function expected() {
   console.log("case test");
   return 2;

@@ -36,7 +36,8 @@ warning[24,27]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<!-- Single comment --><p>Between comments</p>
+<!-- Single comment -->
+<p>Between comments</p>
 <!-- Multi
 line
 comment -->
@@ -53,20 +54,6 @@ comment -->
 
 <p>After multi-line</p>
 
-<p>Empty comment above</p>
-
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<!-- Single comment -->
-<p>Between comments</p>
-<!-- Multi
-line
-comment -->
-<p>After multi-line</p>
-<!---->
 <p>Empty comment above</p>
 
 ```

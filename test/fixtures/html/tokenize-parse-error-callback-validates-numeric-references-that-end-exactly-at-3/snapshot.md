@@ -23,11 +23,11 @@ warning[0,8]:surrogate-character-reference warning[0,8]:expected-doctype-but-got
 ## prints {"mode":"beautify"}: code
 
 ```
-�
-```
-
-## prints {"mode":"copy"}: code
-
-```
 &#xD800;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+�
 ```

@@ -19,7 +19,7 @@ Program[0,29] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new (import.defer("x").prop);
+new (import.defer("x").prop)();
 ```
 
 ## prints {"mode":"minify"}: code

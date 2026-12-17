@@ -24,12 +24,6 @@ warning[0,32]:expected-doctype-but-got-start-tag warning[32,32]:expected-closing
 ## prints {"mode":"beautify"}: code
 
 ```
-<div data-c="{&quot;a&quot;:1}"></div>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <div data-c='{"a":1}'></div>
 ```
 

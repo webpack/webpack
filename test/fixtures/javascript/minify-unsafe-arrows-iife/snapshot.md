@@ -35,7 +35,7 @@ Program[0,122] sourceType="module"
 
 ```
 (
-  function(jQuery) {
+  function (jQuery) {
     var $;
     $ = jQuery;
     $("body").addClass("foo");

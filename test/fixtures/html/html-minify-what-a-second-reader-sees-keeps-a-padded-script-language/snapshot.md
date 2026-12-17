@@ -20,11 +20,19 @@ Document[0,79]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><body><script language=" javascript ">console.log("ok")</script></body>
+<!doctype html><body
+  ><script language=" javascript ">console.log("ok")</script></body
+>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 <!doctype html><body><script language=" javascript ">console.log("ok")</script>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><body><script language=" javascript ">console.log("ok")</script></body>
 ```

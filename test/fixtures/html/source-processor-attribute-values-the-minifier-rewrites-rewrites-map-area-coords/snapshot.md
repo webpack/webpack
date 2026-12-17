@@ -25,11 +25,17 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<map><area coords=' 1 , 2 '></map>
+<map><area coords=" 1 , 2 " /></map>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <map><area coords=1,2></map>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<map><area coords=' 1 , 2 '></map>
 ```

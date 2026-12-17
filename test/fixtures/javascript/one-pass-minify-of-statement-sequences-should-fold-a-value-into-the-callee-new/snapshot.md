@@ -130,7 +130,7 @@ function x() {
 }
 function* y() {
   var t = yield x();
-  return new t;
+  return new t();
 }
 function g() {
   var t = x();
@@ -138,7 +138,7 @@ function g() {
 }
 function h() {
   var t = x();
-  return new t.prototype.constructor;
+  return new t.prototype.constructor();
 }
 function k() {
   var t = C;

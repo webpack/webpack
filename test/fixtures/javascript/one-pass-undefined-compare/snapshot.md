@@ -188,7 +188,7 @@ function unset(a) {
   a();
   return [c === void 0, c !== null, c == null];
 }
-console.log(unset(function() {}).join());
+console.log(unset(function () {}).join());
 function moved() {
   const k = () => {};
   return k() === void 0;
@@ -204,7 +204,7 @@ function written() {
 }
 console.log(written());
 function passed() {
-  const k = function(x) {};
+  const k = function (x) {};
   return k(f(2)) === void 0;
 }
 console.log(passed(), log.join());

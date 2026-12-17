@@ -55,7 +55,7 @@ Program[0,163] sourceType="module"
 function run() {
   var a = first(),
   unused =
-    function(y) {
+    function (y) {
       var x = effect(y);
       log(x);
       log(x);

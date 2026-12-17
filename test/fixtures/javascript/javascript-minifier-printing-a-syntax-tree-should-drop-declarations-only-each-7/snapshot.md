@@ -40,7 +40,7 @@ Program[0,67] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var x = /a/ && h(), y = 1 || h(), z = 0 ?? h();
     g();
   }

@@ -32,11 +32,11 @@ Program[0,138] sourceType="module"
 
 ```
 require();
-new require;
+new require();
 define();
-new define;
+new define();
 it();
-new it;
+new it();
 ```
 
 ## prints {"mode":"minify"}: code

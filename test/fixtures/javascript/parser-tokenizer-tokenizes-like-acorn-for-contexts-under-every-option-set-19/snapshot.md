@@ -21,7 +21,7 @@ Program[0,29] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = y ? function() {} : /re/;
+x = y ? function () {} : /re/;
 ```
 
 ## prints {"mode":"minify"}: code

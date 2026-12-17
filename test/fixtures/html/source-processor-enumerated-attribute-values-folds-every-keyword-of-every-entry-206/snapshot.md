@@ -24,11 +24,17 @@ warning[0,41]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input formenctype="MULTIPART/FORM-DATA">
+<input formenctype="MULTIPART/FORM-DATA" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input formenctype=multipart/form-data>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input formenctype="MULTIPART/FORM-DATA">
 ```

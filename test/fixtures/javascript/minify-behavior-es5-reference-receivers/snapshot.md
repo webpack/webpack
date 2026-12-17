@@ -160,20 +160,19 @@ Program[0,598] sourceType="module"
 
 ```
 var events = [];
-var object =
-  {
-    value: 4,
-    get read() {
-      events.push("get");
-      return function(other) {
-        "use strict";
-        events.push(
-          this === object ? "object" : this === undefined ? "none" : "other"
-        );
-        return other + (this ? this.value : 0);
-      };
-    }
-  };
+var object = {
+  value: 4,
+  get read() {
+    events.push("get");
+    return function (other) {
+      "use strict";
+      events.push(
+        this === object ? "object" : this === undefined ? "none" : "other"
+      );
+      return other + (this ? this.value : 0);
+    };
+  },
+};
 function argument() {
   events.push("argument");
   return 2;

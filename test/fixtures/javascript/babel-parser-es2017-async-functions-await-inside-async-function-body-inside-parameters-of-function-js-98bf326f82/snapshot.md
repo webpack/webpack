@@ -24,10 +24,9 @@ Program[0,50] sourceType="module"
 
 ```
 function fn(
-  x =
-    async function() {
-      await 1;
-    }
+  x = async function () {
+    await 1;
+  }
 ) {}
 ```
 

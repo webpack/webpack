@@ -41,7 +41,7 @@ Program[0,77] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = x => x;
+const id = (x) => x;
 console.log(
   (
     new (
@@ -51,7 +51,7 @@ console.log(
         },
         log("extra")
       )
-    )
+    )()
   ).x
 );
 ```

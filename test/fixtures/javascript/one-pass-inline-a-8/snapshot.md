@@ -43,7 +43,7 @@ Program[0,83] sourceType="module"
 ```
 function f(x) {
   (
-    function(a, b) {
+    function (a, b) {
       console.log(b);
     }
   )(3, x);

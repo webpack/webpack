@@ -162,7 +162,7 @@ console.log(
   values.map(missing),
   values.map(written),
   values.map(strict),
-  values.map(value => nested(value, 0)),
+  values.map((value) => nested(value, 0)),
   values.map(tested)
 );
 ```

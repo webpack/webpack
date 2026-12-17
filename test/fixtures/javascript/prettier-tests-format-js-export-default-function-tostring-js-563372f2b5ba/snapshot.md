@@ -19,7 +19,7 @@ Program[0,43] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export default (function() {}).toString();
+export default (function () {}).toString();
 ```
 
 ## prints {"mode":"minify"}: code

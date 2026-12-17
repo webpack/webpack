@@ -31,10 +31,33 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-length 560019, sha256 6292f98b96dd4dea
-<p><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><
+length 680020, sha256 5a01a63f29a6f9f3
+<p
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x
 …
-n><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span></p><div>y</div>
+span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span
+  ><span>x</span></p
+><div>y</div>
 ```
 
 ## prints {"mode":"minify"}: code

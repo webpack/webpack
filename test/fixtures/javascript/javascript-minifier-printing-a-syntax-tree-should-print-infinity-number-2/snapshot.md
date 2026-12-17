@@ -62,7 +62,7 @@ try {
   console.log(e.name);
 }
 try {
-  new Infinity;
+  new Infinity();
 } catch (e) {
   console.log(e.name);
 }

@@ -39,7 +39,7 @@ var a = {};
 var b = {};
 var b = [];
 function d() {}
-new Thing;
+new Thing();
 Thing();
 export {};
 ```

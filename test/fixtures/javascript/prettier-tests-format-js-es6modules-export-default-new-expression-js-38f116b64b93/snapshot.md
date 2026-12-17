@@ -16,7 +16,7 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export default new Foo;
+export default new Foo();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -24,4 +24,10 @@ export default new Foo;
 ```
 export default new Foo();
 
+```
+
+## prints {"mode":"minify"}: code
+
+```
+export default new Foo;
 ```

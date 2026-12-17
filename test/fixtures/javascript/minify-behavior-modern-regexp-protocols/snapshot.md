@@ -148,13 +148,10 @@ console.log(
   pattern.lastIndex
 );
 console.log(
-  "ab ab".replace(
-    pattern,
-    (...values) => {
-      events.push(values[0], values[1], values[2], values[3]);
-      return values[1].toUpperCase();
-    }
-  ),
+  "ab ab".replace(pattern, (...values) => {
+    events.push(values[0], values[1], values[2], values[3]);
+    return values[1].toUpperCase();
+  }),
   events.join("|"),
   pattern.lastIndex
 );

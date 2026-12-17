@@ -161,12 +161,12 @@ Program[0,569] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function f() {
       console.log(this.p);
     }
     (
-      function() {
+      function () {
         var o = { p: "PASS", f: f };
         o.f();
       }
@@ -174,13 +174,12 @@ Program[0,569] sourceType="module"
   }
 )();
 (
-  function() {
-    var g =
-      function() {
-        return 1;
-      };
+  function () {
+    var g = function () {
+      return 1;
+    };
     (
-      function() {
+      function () {
         console.log([g][0]());
       }
     )();
@@ -188,7 +187,7 @@ Program[0,569] sourceType="module"
 )();
 var seen = [];
 (
-  function() {
+  function () {
     function h() {}
     (
       function again() {
@@ -197,14 +196,14 @@ var seen = [];
       }
     )();
     (
-      function() {
+      function () {
         seen.push(h);
         if (seen.length < 4) arguments.callee();
       }
     )();
     for (var i = 0; i < 2; i++) {
       (
-        function() {
+        function () {
           seen.push(h);
         }
       )();

@@ -26,7 +26,7 @@ warning[0,16]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<form action=/a><p>xy</p></form>
+<form action="/a"><p>xy</p></form>
 ```
 
 ## prints {"mode":"minify"}: code

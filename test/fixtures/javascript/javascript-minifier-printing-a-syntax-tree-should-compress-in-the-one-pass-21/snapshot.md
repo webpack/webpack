@@ -103,7 +103,7 @@ function f(m, c, e) {
   const s = e;
   let t = s;
   g(s.kind, t, { s: s });
-  var o = n => n + t;
+  var o = (n) => n + t;
   m.exports = o;
   if (c) {
     var p = () => 1;
@@ -117,7 +117,7 @@ function f(m, c, e) {
   }
   const r = () => 3;
   for (;;) g(r);
-  const u = function() {};
+  const u = function () {};
   {
     g(u);
   }

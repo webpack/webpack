@@ -23,11 +23,11 @@ warning[15,16]:invalid-character-sequence-after-doctype-name
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html FOO>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html FOO>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html FOO>
 ```

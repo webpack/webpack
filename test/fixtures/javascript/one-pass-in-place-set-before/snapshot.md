@@ -172,10 +172,10 @@ Program[0,624] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var a = 1;
     (
-      function() {
+      function () {
         var b = a;
         console.log(b, b);
       }
@@ -183,16 +183,16 @@ Program[0,624] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     (
-      function() {
+      function () {
         var b = c;
         console.log(b, b);
       }
     )();
     var c = 2;
     (
-      function() {
+      function () {
         var b = c;
         console.log(b, b);
       }
@@ -200,11 +200,11 @@ Program[0,624] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     var d = "s";
     function late() {
       (
-        function() {
+        function () {
           var b = d;
           console.log(b, b);
         }
@@ -214,10 +214,10 @@ Program[0,624] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     var e = 3;
     (
-      function() {
+      function () {
         eval("var e = 4");
         var b = e;
         console.log(b, b);
@@ -226,10 +226,10 @@ Program[0,624] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     var f = 5;
     var it =
-      function*() {
+      function* () {
         var b = f;
         yield b;
         yield b;

@@ -29,7 +29,7 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<template><form><input name="q"></form><div>second</div></template>
+<template><form><input name="q" /></form><div>second</div></template>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -50,4 +50,10 @@ Document[0,67]
             attributes: Attribute[23,31] name="name" value="q" name[23,27] value[29,30]
         childNodes[1]: Element[39,56] name="div" name[40,43] content[44,50] startTag[39,44] endTag[50,56]
           childNodes: Text[44,50] value="second"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<template><form><input name="q"></form><div>second</div></template>
 ```

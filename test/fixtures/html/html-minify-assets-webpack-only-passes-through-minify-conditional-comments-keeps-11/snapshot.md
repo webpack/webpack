@@ -24,5 +24,17 @@ warning[0,14]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<div class="ie"></div>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<div class=ie></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <div class=ie></div>
 ```

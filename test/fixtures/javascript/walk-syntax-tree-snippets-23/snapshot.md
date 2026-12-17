@@ -33,7 +33,7 @@ Program[0,92] sourceType="module"
 
 ```
 fn(
-  typeof function() {},
+  typeof function () {},
   typeof "s",
   typeof `${x}`,
   typeof undefined,

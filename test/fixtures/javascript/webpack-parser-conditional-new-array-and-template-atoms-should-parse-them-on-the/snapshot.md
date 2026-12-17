@@ -31,7 +31,7 @@ Program[0,37] sourceType="module"
 
 ```
 a ? b : c;
-new A;
+new A();
 new B(1);
 [1, , 2];
 ```

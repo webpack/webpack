@@ -250,19 +250,18 @@ function chained(x) {
 console.log([1, 2].map(chained));
 function closed(g) {
   var a = 1,
-  f =
-    function() {
-      return a;
-    },
+  f = function () {
+    return a;
+  },
   a = 2;
   return g(f) + g(f);
 }
 console.log(
   [
-    function(f) {
+    function (f) {
       return f();
     },
-    function(f) {
+    function (f) {
       return f() + 1;
     }
   ].map(closed)

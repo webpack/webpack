@@ -31,10 +31,15 @@ warning[36,37]:unexpected-null-character warning[45,46]:unexpected-null-characte
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1260, sha256 43233a95acc28d9c
-<!doctype html><title>t</title><pre>charset0<script charset="utf-8" src="a.js" title="\u0000charset0\u0000"></script>charset</pre><!--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+length 1271, sha256 559c0bf8ad7db9f9
+<!doctype html><title
+  >t</title
+><pre
+  >charset0<script charset="utf-8" src="a.js" title="\u0000charset0\u0000"></script>charset</pre><!--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 …
-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx--><meta charset="utf-8">
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx--><meta
+  charset="utf-8"
+/>
 
 ```
 

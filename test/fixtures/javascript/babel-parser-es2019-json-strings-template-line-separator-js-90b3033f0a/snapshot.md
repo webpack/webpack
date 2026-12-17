@@ -16,7 +16,7 @@ Program[0,102] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-`before\u2028after`;
+`before after`;
 ```
 
 ## prints {"mode":"copy"}: code
@@ -25,4 +25,10 @@ Program[0,102] sourceType="module"
 (`before after`);
 //      ^ That's a U+2028 LINE SEPARATOR UTF-16 char (between 'before' and 'after')
 
+```
+
+## prints {"mode":"minify"}: code
+
+```
+`before\u2028after`;
 ```

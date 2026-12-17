@@ -26,7 +26,7 @@ warning[32,47]:unexpected-doctype warning[47,53]:no-end-tag warning[53,54]:unexp
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html>x<table><colgroup></colgroup></table>
+<!doctype html>x<table><colgroup></colgroup></table>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -183,6 +183,7 @@ const a = "x";
 console.log(a);
 const packed = "packed";
 console.log(packed, 0);
+
 try {
   console.log(later);
 } catch (error) {
@@ -190,6 +191,7 @@ try {
 }
 const later = "later";
 console.log(later);
+
 function captured() {
   return forward;
 }
@@ -200,6 +202,7 @@ try {
 }
 const forward = "forward";
 console.log(captured());
+
 try {
   console.log(hoisted());
 } catch (error) {
@@ -210,6 +213,7 @@ function hoisted() {
   return future;
 }
 console.log(hoisted());
+
 let mutable = "before";
 function mutate() {
   mutable = "after";

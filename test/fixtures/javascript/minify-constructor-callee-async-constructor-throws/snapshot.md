@@ -39,9 +39,9 @@ Program[0,78] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = x => x;
+const id = (x) => x;
 try {
-  new (id(async function C() {}));
+  new (id(async function C() {}))();
 } catch (e) {
   console.log(e.name);
 }

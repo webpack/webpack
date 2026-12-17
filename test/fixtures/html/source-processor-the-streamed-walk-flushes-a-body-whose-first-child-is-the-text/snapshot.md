@@ -30,10 +30,12 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-length 300022, sha256 13d2ee1c2867141a
-<head><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><m
+length 400026, sha256 457564217dc30ca0
+<head
+  ><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /
 …
-eta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta></head>x<p>y</p>
+meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /><meta /></head
+>x<p>y</p>
 ```
 
 ## prints {"mode":"minify"}: code

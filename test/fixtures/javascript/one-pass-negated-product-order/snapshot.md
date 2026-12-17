@@ -127,20 +127,18 @@ Program[0,397] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var sink =
-  {
-    log: function(value) {
-      console.log(value);
-    }
-  };
+var sink = {
+  log: function (value) {
+    console.log(value);
+  },
+};
 function run(right) {
-  const left =
-    {
-      valueOf() {
-        right = 5;
-        return 2;
-      }
-    };
+  const left = {
+    valueOf() {
+      right = 5;
+      return 2;
+    },
+  };
   sink.log(-(left * right));
   sink.log(-(left % right));
 }
@@ -154,9 +152,9 @@ function plain(a, b) {
 plain(6, 4);
 plain(
   {
-    valueOf: function() {
+    valueOf: function () {
       return 3;
-    }
+    },
   },
   2
 );

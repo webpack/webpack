@@ -69,7 +69,7 @@ Program[0,219] sourceType="module"
 
 ```
 f(
-  x => {
+  (x) => {
     y;
   },
   err.message.includes("asd") && err.message.includes("id") &&

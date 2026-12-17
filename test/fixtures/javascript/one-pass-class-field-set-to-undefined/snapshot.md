@@ -138,7 +138,7 @@ function shadowed(undefined) {
     value=undefined;
   };
 }
-var made = new Base;
+var made = new Base();
 var Shadowed = shadowed(5);
 console.log(
   Object.keys(made),
@@ -148,7 +148,7 @@ console.log(
   made.read(),
   made.get,
   made.computed,
-  (new Shadowed).value,
+  (new Shadowed()).value,
   log
 );
 ```

@@ -138,7 +138,7 @@ Program[0,504] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function g(value) {
       next();
       return value;

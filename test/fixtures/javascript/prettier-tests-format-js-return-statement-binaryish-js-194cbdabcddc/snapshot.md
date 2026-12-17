@@ -353,6 +353,7 @@ async function* f() {
         ) &&
       FUNCTIONS[property.node.name](expr.get("arguments"))
   );
+
   return chalk.bold(
       "No tests found related to files changed since last commit.\n"
     ) +
@@ -377,6 +378,7 @@ async function* f() {
         patternInfo.watch ? "Press `a` to run all tests, or run Jest with `--watchAll`." : "Run Jest without `-o` to run all tests."
       )
   );
+
   return !filePath.includes(coverageDirectory) &&
     !filePath.endsWith(`.${SNAPSHOT_EXTENSION}`);
   yield !filePath.includes(coverageDirectory) &&

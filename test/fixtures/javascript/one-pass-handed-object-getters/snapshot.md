@@ -225,51 +225,45 @@ Object.defineProperty(
   defined,
   "x",
   {
-    get: function() {
+    get: function () {
       log("defined");
-    }
+    },
   }
 );
 defined.x;
 const listed = {};
-Object.defineProperties(
-  listed,
-  {
-    x: {
-      get: function() {
-        log("listed");
-      }
-    }
-  }
-);
+Object.defineProperties(listed, {
+  x: {
+    get: function () {
+      log("listed");
+    },
+  },
+});
 listed.x;
 const reflected = {};
 Reflect.defineProperty(
   reflected,
   "x",
   {
-    get: function() {
+    get: function () {
       log("reflected");
-    }
+    },
   }
 );
 reflected.x;
 const legacy = {};
-legacy.__defineGetter__(
-  "x",
-  function() {
-    log("legacy");
-  }
-);
+legacy.__defineGetter__("x", function () {
+  log("legacy");
+});
 legacy.x;
 function define(target) {
   Object.defineProperty(
     target,
     "x",
     {
-      get: function() {
+      get: function () {
         log("handed");
-      }
+      },
     }
   );
 }
@@ -280,12 +274,11 @@ const aliased = {};
 var alias = aliased;
 define(alias);
 aliased.x;
-const method =
-  {
-    m: function() {
-      define(this);
-    }
-  };
+const method = {
+  m: function () {
+    define(this);
+  },
+};
 method.m();
 method.x;
 function fn() {}

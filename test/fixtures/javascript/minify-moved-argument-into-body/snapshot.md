@@ -224,28 +224,28 @@ function note(text) {
   log.push(text);
 }
 (
-  function(item) {
+  function (item) {
     if (item.on) note("on");
     note("after");
   }
 )(value("a"));
 var holder = { made: value("c") };
 (
-  function(item) {
+  function (item) {
     item.set = "set";
     function unused() {}
   }
 )(holder.item = holder.made);
 note(holder.item.set);
 (
-  function(item) {
+  function (item) {
     note("read " + item.name);
     note("twice " + item.name);
   }
 )(value("b"));
 var name = "outer";
 (
-  function(item) {
+  function (item) {
     var name = item.name + "!";
     note(name + name);
   }
@@ -253,13 +253,13 @@ var name = "outer";
 console.log(log.join());
 var counter = 0;
 (
-  function(first) {
+  function (first) {
     first && console.log("first");
     for (var index = 0; index < 2; index++) console.log(index);
   }
 )(counter++);
 (
-  function(evaluated) {
+  function (evaluated) {
     console.log(evaluated);
   }
 )(eval("counter"));

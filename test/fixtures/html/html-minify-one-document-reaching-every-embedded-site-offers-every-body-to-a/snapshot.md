@@ -52,7 +52,9 @@ Document[0,1215]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
 <title>   every embedded body   </title>
 <style>
   /* a comment */
@@ -70,16 +72,17 @@ Document[0,1215]
 </head>
 <body>
 <p
-  style="  COLOR : #ff0000 ;  margin : 10px 10px 10px 10px  "
-  onclick="  f( 1 )  ;  g( 2 )  ;  h( 3 )  "
->styled</p>
-<svg viewBox="0 0 2 2">   <rect fill="red"/>   </svg>
+      style="  COLOR : #ff0000 ;  margin : 10px 10px 10px 10px  "
+      onclick="  f( 1 )  ;  g( 2 )  ;  h( 3 )  "
+      >styled</p
+    >
+<svg viewBox="0 0 2 2">   <rect fill="red" />   </svg>
 <iframe
-  srcdoc="&lt;!-- c --&gt;&lt;style&gt;.s{ color : #ff0000 }&lt;/style&gt;&lt;p&gt;   deep   &lt;/p&gt;"
-></iframe>
-<iframe srcdoc=&lt;p&gt;bare&lt;/p&gt;></iframe>
-
-</body></html>
+      srcdoc="&lt;!-- c --&gt;&lt;style&gt;.s{ color : #ff0000 }&lt;/style&gt;&lt;p&gt;   deep   &lt;/p&gt;"
+    ></iframe>
+<iframe srcdoc="&lt;p&gt;bare&lt;/p&gt;"></iframe>
+</body>
+</html>
 ```
 
 ## prints {"mode":"minify"}: code

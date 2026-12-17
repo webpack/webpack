@@ -53,11 +53,10 @@ Program[0,145] sourceType="module"
 
 ```
 (
-  function(globalThis) {
-    globalThis.Math.abs =
-      function() {
-        return 99;
-      };
+  function (globalThis) {
+    globalThis.Math.abs = function () {
+      return 99;
+    };
     console.log(Math.abs(-1), globalThis.Math.abs(-1));
   }
 )({ Math: {} });

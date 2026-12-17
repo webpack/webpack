@@ -34,14 +34,16 @@ Document[0,174]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><body>
+<!doctype html>
+<html>
+<body>
 	<table>
 		<caption><template>in-caption</template></caption>
 		<tr><td><template><p>in-cell</p></template></td></tr>
 	</table>
+</body>
+</html>
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

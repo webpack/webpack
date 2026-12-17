@@ -22,7 +22,7 @@ Program[0,42] sourceType="module"
 
 ```
 class C extends(
-  function() {
+  function () {
     return B;
   }()
 ){}

@@ -19,9 +19,29 @@ Read this before touching the CSS, HTML or JavaScript parser, printer or minifie
 
 `SourceProcessor` encodes source maps into a growing byte buffer, avoiding temporary strings for each mapping. It converts only the written bytes to ASCII.
 
+HTML uses the same `renderEmbeddedSource` hook for minify and beautify. Pass `webpack.html.builtinEmbeddedRenderer()` to format CSS and JSON in either mode, and JavaScript in beautify mode. The callback receives optional `mode`, `printWidth`, `tabWidth` and `initialIndent` settings alongside `type`, `hostType` and `as`. Missing `mode` retains minify behavior. `initialIndent` applies only to generated line breaks and the first line; opaque multiline literals keep their contents. A renderer returning `undefined` leaves the embedded source unchanged. HTML owns attribute escaping, raw-text closing-tag safety and the surrounding body lines; ordinary HTML text whitespace stays unchanged. `processAsync` passes the same settings and lays out accepted answers before wrapping tags.
+
+Inline declarations share CSS's grouped `block-contents` layout: flat lists omit their final semicolon, and broken lists retain it. Embedded attributes indent generated breaks through the same renderer, while template placeholders stay as written. JavaScript beautify retains comments, annotations, authored blank lines and template literal contents. JSON formatting preserves authored multiline object layout and recognizes legacy import maps.
+
+A standalone tool-prefixed `ignore` comment preserves the next complete, unedited element's source. Tag layout keeps adjacent text attached through breaks inside tag syntax. Document-leading comment and doctype gaps retain their source spelling after initial whitespace, without adding or removing body text whitespace.
+
+Element groups coordinate opening, child and closing documents, borrowing bracket breaks across adjacent inline siblings. Named groups reuse depth-local identities to bound layout bookkeeping. Document-shell gaps are restored only when source provenance and the combined decoded trailing text agree. An original ignored newline after `pre`, `textarea` or `listing` stays present in unedited beautify output without changing its value. Known attribute names include the boolean, URL, integer, token-list and handler tables as well as reflected IDL names. Directive quotes use the normal string escaping rules; escaped directive prologues retain their raw spelling. Foreign embedded character data may print a bare `>` while preserving escapes for `<`, `&`, CR and `]]>`.
+
+```js
+const renderEmbeddedSource = webpack.html.builtinEmbeddedRenderer();
+const html = new webpack.html.syntax.SourceProcessor();
+html.process(source, { mode: "minify", renderEmbeddedSource });
+html.process(source, {
+	mode: "beautify",
+	printWidth: 80,
+	tabWidth: 2,
+	renderEmbeddedSource
+});
+```
+
 Beautify mode uses the shared document renderer in `lib/util/printDoc.js`: strings stay opaque, groups flatten when they fit, indentation applies after generated breaks, and hard lines always break. `printWidth` defaults to 80 and `tabWidth` to 2. JavaScript builds documents from emitted tokens and child documents, then resolves source-map positions after layout. CSS keeps structured rule bodies through collected and streamed printing. HTML/XML wrap attributes without inserting whitespace into document content. Minify mode does not use document layout.
 
-Arrays concatenate documents and `join` inserts separators. Named groups let `ifBreak` select contents from a containing or already printed group's layout. `fill` packs alternating content and line separators; HTML/XML use it to keep whole attributes together. `lineSuffix` defers trailing JavaScript comments until a line break, an explicit `lineSuffixBoundary`, or the end of output. JavaScript assignments, binary expressions and method chains add break opportunities at syntax boundaries.
+Arrays concatenate documents and `join` inserts separators. Named groups let `ifBreak` select contents from a containing or already printed group's layout. `fill` packs alternating content and line separators; XML uses it to keep whole attributes together. HTML keeps tag documents through a final layout pass, so wrapping considers surrounding content and nesting. Breaks stay inside tags; text-node whitespace is preserved without inferring CSS `display` or `white-space`. Known token-list, image-candidate and permission-policy attributes use their grammars to normalize value separators. Unknown values stay opaque. `lineSuffix` defers trailing JavaScript comments until a line break, an explicit `lineSuffixBoundary`, or the end of output. JavaScript assignments, binary expressions and method chains add break opportunities at syntax boundaries.
 
 ## Shared names
 

@@ -29,7 +29,7 @@ Program[0,59] sourceType="module"
 
 ```
 import("a", (b, c));
-new (import("a"));
+new (import("a"))();
 new A(import("a"));
 ```
 

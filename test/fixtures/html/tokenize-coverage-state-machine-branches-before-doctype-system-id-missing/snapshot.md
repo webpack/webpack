@@ -23,11 +23,11 @@ warning[22,23]:missing-doctype-system-identifier
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html SYSTEM >
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html SYSTEM >
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html SYSTEM >
 ```

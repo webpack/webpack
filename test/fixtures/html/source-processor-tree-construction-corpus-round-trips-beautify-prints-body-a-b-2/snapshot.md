@@ -27,5 +27,17 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<body a="b"><template><div></div><div></div></template></body>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<body a=b><template><div></div><div></div></template></body>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <body a=b><template><div></div><div></div></template></body>
 ```

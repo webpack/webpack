@@ -77,18 +77,17 @@ Program[0,319] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var store =
-  {
-    read: function(label) {
-      console.log("read", label);
-      return function() {
-        return this === store ? "bound" : "unbound";
-      };
-    }
-  };
+var store = {
+  read: function (label) {
+    console.log("read", label);
+    return function () {
+      return this === store ? "bound" : "unbound";
+    };
+  },
+};
 function second(skip) {
   console.log(
-    function(run) {
+    function (run) {
       return run();
     }((skip, store.read("second")))
   );

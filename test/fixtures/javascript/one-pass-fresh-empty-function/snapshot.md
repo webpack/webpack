@@ -54,14 +54,14 @@ Program[0,299] sourceType="module"
 function once(run) {
   run();
 }
-once(function() {});
+once(function () {});
 (
-  function(run) {
+  function (run) {
     run();
   }
-)(function() {});
+)(function () {});
 (
-  function(run) {
+  function (run) {
     run();
     console.log("after");
   }

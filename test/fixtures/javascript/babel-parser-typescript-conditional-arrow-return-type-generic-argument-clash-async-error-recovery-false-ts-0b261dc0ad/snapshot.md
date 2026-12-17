@@ -29,7 +29,7 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a ? b ? async < T > (x, x) : U => d : e;
+a ? b ? async < T > (x, x) : (U) => d : e;
 ```
 
 ## prints {"mode":"minify"}: code

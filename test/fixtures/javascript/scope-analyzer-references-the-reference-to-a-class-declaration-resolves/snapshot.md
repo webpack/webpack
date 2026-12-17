@@ -22,7 +22,7 @@ Program[0,40] sourceType="module"
 
 ```
 class A {}
-let b = new A;
+let b = new A();
 ```
 
 ## prints {"mode":"minify"}: code

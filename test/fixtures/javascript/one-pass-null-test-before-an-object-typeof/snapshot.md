@@ -169,7 +169,7 @@ function read(value) {
 function other(value, second) {
   return second !== null && typeof value === "object";
 }
-var values = [null, undefined, 0, "", {}, { key: 1 }, [], function() {}];
+var values = [null, undefined, 0, "", {}, { key: 1 }, [], function () {}];
 console.log(
   values.map(isObject),
   values.map(loose),

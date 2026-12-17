@@ -188,7 +188,7 @@ function pair(a, b) {
 }
 function nested() {
   const x = load();
-  return (a => (b => b + 1)(a))(x);
+  return ((a) => ((b) => b + 1)(a))(x);
 }
 function chosen(w) {
   var u;
@@ -204,7 +204,7 @@ function chosen(w) {
 var written;
 try {
   written =
-    function() {
+    function () {
       const x = load();
       return () => x++;
     }()();
@@ -218,7 +218,7 @@ function unlikeUndefined() {
   return value === (flag ? void 0 : void other) || value === null;
 }
 var paired =
-  function() {
+  function () {
     var x = load();
     return pair(x, x);
   }();

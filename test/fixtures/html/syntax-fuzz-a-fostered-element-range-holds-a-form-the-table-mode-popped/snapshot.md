@@ -25,12 +25,6 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[8,11]:unexpected-start-t
 ## prints {"mode":"beautify"}: code
 
 ```
-<a><form ></form></a><table ></table>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <a><form></form></a><table></table>
 ```
 

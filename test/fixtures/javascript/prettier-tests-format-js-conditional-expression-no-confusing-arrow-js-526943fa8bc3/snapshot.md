@@ -31,7 +31,7 @@ Program[0,70] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var x = a => 1 ? 2 : 3;
+var x = (a) => 1 ? 2 : 3;
 var x = a <= 1 ? 2 : 3;
 ```
 

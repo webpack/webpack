@@ -23,11 +23,35 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg/>
+<svg />
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 svg/foreign-element:"<svg/>"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg/>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<svg/>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<svg/>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg/>
 ```

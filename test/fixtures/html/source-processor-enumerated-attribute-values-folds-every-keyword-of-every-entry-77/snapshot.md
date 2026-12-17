@@ -24,11 +24,17 @@ warning[0,34]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img referrerpolicy="NO-REFERRER">
+<img referrerpolicy="NO-REFERRER" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <img referrerpolicy=no-referrer>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<img referrerpolicy="NO-REFERRER">
 ```

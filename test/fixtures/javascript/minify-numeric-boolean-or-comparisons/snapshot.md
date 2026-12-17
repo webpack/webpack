@@ -262,24 +262,21 @@ for (var value of [undefined, null, 0, false, {}, NaN, 1, 43, 45]) console.log(
   nullish(value)
 );
 for (var text of ["+", "-", "x"]) {
-  var token =
-    {
-      get value() {
-        seen.push("get");
-        return text;
-      }
-    };
+  var token = {
+    get value() {
+      seen.push("get");
+      return text;
+    },
+  };
   console.log(enumCall(token));
 }
 console.log(seen.join("|"));
 console.log(
-  enumCode(
-    {
-      valueOf() {
-        throw new Error("no conversion");
-      }
-    }
-  )
+  enumCode({
+    valueOf() {
+      throw new Error("no conversion");
+    },
+  })
 );
 ```
 

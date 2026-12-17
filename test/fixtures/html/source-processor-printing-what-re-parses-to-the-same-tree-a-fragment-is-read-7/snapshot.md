@@ -29,7 +29,7 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[0,9]:unexpected-start-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<math/><h2><a href=x><input></a></h2><source><mi></mi>
+<math /><h2><a href="x"><input /></a></h2><source /><mi></mi>
 ```
 
 ## parses {"options":{"fragmentContext":"table","scripting":true}}: tree
@@ -58,4 +58,10 @@ warning[56,64]:unexpected-start-tag-implies-table-voodoo warning[79,83]:unexpect
 
 ```
 <caption><math/><h2><a href=x><input></a></h2></caption><source><thead></thead><mi></mi>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<math/><h2><a href=x><input></a></h2><source><mi></mi>
 ```

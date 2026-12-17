@@ -23,7 +23,7 @@ Program[0,179] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a ? async (...b) => c : d => e;
+a ? async (...b) => c : (d) => e;
 ```
 
 ## prints {"mode":"minify"}: code

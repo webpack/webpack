@@ -39,7 +39,7 @@ Program[0,118] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     "use strict";
   }
 )();
@@ -49,7 +49,7 @@ Program[0,118] sourceType="module"
   }
 )();
 y =
-  function() {
+  function () {
     "use strict";
     return 1;
   }();

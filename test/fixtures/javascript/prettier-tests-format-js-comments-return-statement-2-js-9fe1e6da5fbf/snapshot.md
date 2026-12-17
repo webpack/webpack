@@ -151,9 +151,12 @@ function foo() {
   return a, b;
   return a, b;
   return a, b;
+
   return a = b;
   return a = b;
+
   throw a, b;
+
   throw a = b;
 }
 function transitionedFromBleepToBloop() {
@@ -162,10 +165,12 @@ function transitionedFromBleepToBloop() {
         thing.foo && thing.foo.bar === "bleep"
       )
     );
+
   return Boolean(
     thing != null && (thing.foo && thing.foo.bar === "bloop") &&
       (thing.foo && thing.foo.bar === "bleep")
   );
+
   return foo(
     thing != null && (thing.foo && thing.foo.bar === "bloop") &&
       (thing.foo && thing.foo.bar === "bleep")

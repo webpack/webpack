@@ -28,11 +28,17 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg><marker><path d="x"/><b-c></b-c></marker><script></script></svg>
+<svg><marker><path d="x" /><b-c></b-c></marker><script></script></svg>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <svg><marker><path d=x /><b-c></b-c></marker><script></script></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><marker><path d="x"/><b-c></b-c></marker><script></script></svg>
 ```

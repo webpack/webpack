@@ -60,13 +60,12 @@ Program[0,166] sourceType="module"
 
 ```
 var events = [],
-value =
-  {
-    valueOf() {
-      events.push("convert");
-      return 3;
-    }
-  };
+value = {
+  valueOf() {
+    events.push("convert");
+    return 3;
+  },
+};
 if (--value, false) {
   if (unknown()) var ignore = bad();
 }

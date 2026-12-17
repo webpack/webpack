@@ -29,10 +29,30 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[132352,132352]:expected-
 ## prints {"mode":"beautify"}: code
 
 ```
-length 265216, sha256 a0b5f1b60928d69b
-<z><zz><zzz><zzzz><zzzzz><zzzzzz><zzzzzzz><zzzzzzzz><zzzzzzzzz><zzzzzzzzzz><zzzzzzzzzzz><zzzzzzzzzzzz><zzzzzzzzzzzzz><zzzzzzzzzzzzzz><zzzzzzzzzzzzzzz><zzzzzzzzzzzzzzzz><zzzzzzzzzzzzzzzzz><zzzzzzzzzzzz
+length 268336, sha256 2a3d48c2ee9f3868
+<z
+  ><zz
+    ><zzz
+      ><zzzz
+        ><zzzzz
+          ><zzzzzz
+            ><zzzzzzz
+              ><zzzzzzzz
+                ><zzzzzzzzz
+                  ><zzzzzzzzzz
+                    ><zzzz
 …
-zzzzzzzzzzzzzzz></zzzzzzzzzzzzzzzz></zzzzzzzzzzzzzzz></zzzzzzzzzzzzzz></zzzzzzzzzzzzz></zzzzzzzzzzzz></zzzzzzzzzzz></zzzzzzzzzz></zzzzzzzzz></zzzzzzzz></zzzzzzz></zzzzzz></zzzzz></zzzz></zzz></zz></z>
+              ></zzzzzzzzzz
+                  ></zzzzzzzzz
+                ></zzzzzzzz
+              ></zzzzzzz
+            ></zzzzzz
+          ></zzzzz
+        ></zzzz
+      ></zzz
+    ></zz
+  ></z
+>
 ```
 
 ## prints {"mode":"copy"}: code
@@ -42,4 +62,13 @@ length 132352, sha256 0ed2c1c8cdf1b8da
 <z><zz><zzz><zzzz><zzzzz><zzzzzz><zzzzzzz><zzzzzzzz><zzzzzzzzz><zzzzzzzzzz><zzzzzzzzzzz><zzzzzzzzzzzz><zzzzzzzzzzzzz><zzzzzzzzzzzzzz><zzzzzzzzzzzzzzz><zzzzzzzzzzzzzzzz><zzzzzzzzzzzzzzzzz><zzzzzzzzzzzz
 …
 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+length 265216, sha256 a0b5f1b60928d69b
+<z><zz><zzz><zzzz><zzzzz><zzzzzz><zzzzzzz><zzzzzzzz><zzzzzzzzz><zzzzzzzzzz><zzzzzzzzzzz><zzzzzzzzzzzz><zzzzzzzzzzzzz><zzzzzzzzzzzzzz><zzzzzzzzzzzzzzz><zzzzzzzzzzzzzzzz><zzzzzzzzzzzzzzzzz><zzzzzzzzzzzz
+…
+zzzzzzzzzzzzzzz></zzzzzzzzzzzzzzzz></zzzzzzzzzzzzzzz></zzzzzzzzzzzzzz></zzzzzzzzzzzzz></zzzzzzzzzzzz></zzzzzzzzzzz></zzzzzzzzzz></zzzzzzzzz></zzzzzzzz></zzzzzzz></zzzzzz></zzzzz></zzzz></zzz></zz></z>
 ```

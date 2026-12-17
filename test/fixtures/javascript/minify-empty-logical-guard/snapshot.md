@@ -160,30 +160,32 @@ Program[0,542] sourceType="module"
 ```
 var count = 2;
 (
-  function() {
+  function () {
     if (count-- <= 0) return;
     ({ value: "ff".split("").length });
   }
 )();
 console.log(count);
+
 count = 0;
 (
-  function() {
+  function () {
     if (!count--) return;
     ({ value: "ff".split("").length });
   }
 )();
 console.log(count);
+
 var log = [];
 (
-  function() {
+  function () {
     if (count-- <= 0) return;
     ({ value: "ff".split("").length });
     ({ value: "ff".split("").length });
   }
 )();
 (
-  function() {
+  function () {
     if (count-- > 0) return;
     ({ value: "ff".split("").length });
     log.push("kept");

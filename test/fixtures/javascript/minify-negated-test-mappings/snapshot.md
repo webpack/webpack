@@ -137,7 +137,7 @@ function repeat(condition, state) {
 select("name", false, Object.prototype.hasOwnProperty, {});
 select("constructor", false, Object.prototype.hasOwnProperty, {});
 repeat(
-  function(state) {
+  function (state) {
     return state < 2;
   },
   0

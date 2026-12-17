@@ -96,14 +96,13 @@ Program[0,333] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var undef =
-  function(a) {
-    return (b => b)();
-  };
-console.log(undef(), undef(), (c => c)());
+var undef = function (a) {
+  return ((b) => b)();
+};
+console.log(undef(), undef(), ((c) => c)());
 function unset(z) {
   var u;
-  return [(() => z)(), (() => u)(), (v => v)(z)];
+  return [(() => z)(), (() => u)(), ((v) => v)(z)];
 }
 console.log(unset(), unset(1));
 function setLater() {

@@ -177,6 +177,7 @@ function h() {
 }
 const x = 2, y = 3, z = 4;
 console.log(x, y, z, f(), g(), h());
+
 function early() {
   const read = () => value;
   console.log(read());
@@ -187,6 +188,7 @@ try {
 } catch (e) {
   console.log(e.name);
 }
+
 function inInit() {
   function read() {
     return value;
@@ -199,6 +201,7 @@ try {
 } catch (e) {
   console.log(e.name);
 }
+
 function afterCall(run) {
   function read() {
     return value;
@@ -207,7 +210,8 @@ function afterCall(run) {
   const value = 5;
   return read();
 }
-console.log(afterCall(function() {}));
+console.log(afterCall(function () {}));
+
 function passed(value) {
   function read() {
     return value;

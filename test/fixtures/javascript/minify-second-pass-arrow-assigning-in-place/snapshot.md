@@ -37,7 +37,7 @@ Program[0,84] sourceType="module"
 
 ```
 (
-  function(b) {
+  function (b) {
     (
       () => {
         b = 2;

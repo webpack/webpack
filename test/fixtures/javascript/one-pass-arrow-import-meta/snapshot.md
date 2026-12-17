@@ -49,7 +49,7 @@ Program[0,162] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const load = name => import.meta;
+const load = (name) => import.meta;
 export const url = load("a").url;
 function meta(name) {
   return import.meta;

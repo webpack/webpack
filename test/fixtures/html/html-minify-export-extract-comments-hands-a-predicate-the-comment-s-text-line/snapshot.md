@@ -32,7 +32,8 @@ warning[12,15]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<!--! a --><p>a</p>
+<!--! a -->
+<p>a</p>
 	<!-- b --><p>b</p> <!-- c -->
 
 ```
@@ -42,14 +43,5 @@ warning[12,15]:expected-doctype-but-got-start-tag
 ```
 <p>a</p>
 	<p>b</p> 
-
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<!--! a -->
-<p>a</p>
-	<!-- b --><p>b</p> <!-- c -->
 
 ```

@@ -106,7 +106,7 @@ function joined(parts) {
 }
 console.log(joined([]));
 console.log(
-  function(parts) {
+  function (parts) {
     return parts.join("+") + typeof parts;
   }([3, 4])
 );

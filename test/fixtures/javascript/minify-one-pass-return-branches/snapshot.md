@@ -268,19 +268,18 @@ function chained(a, b) {
   if (b) return g(7);
   return log.length;
 }
-var arrow =
-  a => {
-    if (a) {
-      g(9);
-      return g(10);
-    }
-    return g(11);
-  };
+var arrow = (a) => {
+  if (a) {
+    g(9);
+    return g(10);
+  }
+  return g(11);
+};
 function opens(a) {
   if (a) {
     g(12);
     (
-      function() {
+      function () {
         g(13);
       }
     ).call(this);

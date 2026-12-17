@@ -201,12 +201,12 @@ function h(longer) {
   return a;
 }
 use(
-  c => {
+  (c) => {
     var a = c;
     if (b) return 1;
     return a;
   },
-  function(c) {
+  function (c) {
     var a = c;
     if (b) return 1;
     return a;

@@ -25,7 +25,7 @@ Program[0,106] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const createIdFilter = id => s => s.id === id;
+const createIdFilter = (id) => (s) => s.id === id;
 ```
 
 ## prints {"mode":"minify"}: code

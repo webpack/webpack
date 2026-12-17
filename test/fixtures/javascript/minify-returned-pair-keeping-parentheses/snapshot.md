@@ -179,7 +179,7 @@ function again() {
 function declared(obj) {
   for (
     var x =
-      function() {
+      function () {
         if ("p" in obj) return 1;
         return 2;
       }(); again();
@@ -190,7 +190,7 @@ function assigned(obj) {
   var x;
   for (
     x =
-      function() {
+      function () {
         if ("p" in obj) return 1;
         return 2;
       }(); again();
@@ -199,7 +199,7 @@ function assigned(obj) {
 }
 function joined(a, b) {
   if (a) return a;
-  return function() {
+  return function () {
     if (b) return 2;
     return 3;
   }();
@@ -210,7 +210,7 @@ function use() {
 }
 function tested(target, fallback) {
   var picked =
-    function() {
+    function () {
       if (target.key) return target.value;
       return fallback;
     }();

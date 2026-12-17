@@ -79,18 +79,21 @@ if (1) {
 if (1) {} else {
   doThing(foo);
 }
+
 if (2) {
   doThing(foo);
 }
 if (2) {} else {
   doThing(foo);
 }
+
 if (3) {
   doThing(foo);
 }
 if (3) {} else {
   doThing(foo);
 }
+
 if (4) {
   doThing(foo);
 }

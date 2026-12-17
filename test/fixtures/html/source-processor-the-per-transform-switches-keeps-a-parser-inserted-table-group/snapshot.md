@@ -25,11 +25,23 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<table><col></table>
+<table><col /></table>
 ```
 
 ## prints {"mode":"minify","transforms":{"removeOptionalTags":false}}: code
 
 ```
 <table><colgroup><col></colgroup></table>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<table><col></table>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><col></table>
 ```

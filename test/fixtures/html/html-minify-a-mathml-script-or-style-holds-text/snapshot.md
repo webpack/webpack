@@ -29,7 +29,8 @@ Document[0,165]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><math><script>More MathML text.</script><style>a { color: red }</style></math>
+<!doctype html>
+<math><script>More MathML text.</script><style>a { color: red }</style></math>
 <svg><script>let a = 1;</script><style>a { color: red }</style></svg>
 
 ```

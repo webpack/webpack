@@ -26,7 +26,7 @@ Program[0,40] sourceType="module"
 
 ```
 (
-  function(a) {
+  function (a) {
     g(a, a, a);
   }
 )("a long string");

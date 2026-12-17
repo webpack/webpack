@@ -23,7 +23,7 @@ Program[0,70] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     try {} catch (e) {}
   }
 )();

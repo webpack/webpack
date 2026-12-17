@@ -45,7 +45,7 @@ function f() {
 function g() {
   foo();
   bar();
-  throw new Error;
+  throw new Error();
 }
 ```
 

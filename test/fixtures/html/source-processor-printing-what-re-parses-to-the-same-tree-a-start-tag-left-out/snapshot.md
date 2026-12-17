@@ -26,8 +26,8 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[6,13]:unexpected-start-t
 ## prints {"mode":"beautify"}: code
 
 ```
-<link><body>
-<base><p></p></body></html>
+<link /><body>
+<base /><p></p></body></html>
 ```
 
 ## prints {"mode":"minify"}: code

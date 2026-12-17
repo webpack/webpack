@@ -25,7 +25,7 @@ warning[0,43]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p style='background&#x3a; hwb(194 0% 0%)'>x</p>
+<p style="background&#x3a; hwb(194 0% 0%)">x</p>
 ```
 
 ## prints {"mode":"minify"}: code

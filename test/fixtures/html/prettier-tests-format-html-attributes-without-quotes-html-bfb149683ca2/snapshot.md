@@ -26,6 +26,20 @@ warning[0,15]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<p title="Title">String</p>
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<p title=Title>String</p>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <p title=Title>String</p>
 
 ```

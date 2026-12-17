@@ -27,11 +27,25 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<style>a { color : red } @media (min-width : 1px) { b { margin : 0 0 0 0 } }</style><div style="color: red;  margin: 0">x</div>
+<style
+  >a { color : red } @media (min-width : 1px) { b { margin : 0 0 0 0 } }</style
+><div style="color: red;  margin: 0">x</div>
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <style>a{color:red}@media (width>=1px){b{margin:0}}</style><div style=color:red;margin:0>x</div>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<style>a { color : red } @media (min-width : 1px) { b { margin : 0 0 0 0 } }</style><div style="color: red;  margin: 0">x</div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<style>a { color : red } @media (min-width : 1px) { b { margin : 0 0 0 0 } }</style><div style="color: red;  margin: 0">x</div>
 ```

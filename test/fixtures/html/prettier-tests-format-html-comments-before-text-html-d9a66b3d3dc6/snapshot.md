@@ -24,22 +24,15 @@ warning[16,20]:expected-doctype-but-got-chars
 ## prints {"mode":"beautify"}: code
 
 ```
-<!-- hello -->123
+<!-- hello -->
+
+123
 
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
-123
-
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<!-- hello -->
-
 123
 
 ```

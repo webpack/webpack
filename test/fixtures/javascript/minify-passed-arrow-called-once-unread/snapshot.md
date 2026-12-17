@@ -102,23 +102,17 @@ Program[0,360] sourceType="module"
       callback();
     }
     function update(value) {
-      apply(
-        () => {
-          value = 2;
-        }
-      );
+      apply(() => {
+        value = 2;
+      });
       console.log(value, arguments[0]);
     }
-    run(
-      () => {
-        console.log("once");
-      }
-    );
-    twice(
-      () => {
-        console.log("twice");
-      }
-    );
+    run(() => {
+      console.log("once");
+    });
+    twice(() => {
+      console.log("twice");
+    });
     update(1);
   }
 )();

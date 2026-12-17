@@ -119,7 +119,7 @@ function foo() {
     ...{
       get g() {
         log.push("get");
-      }
+      },
     }
   }
 );

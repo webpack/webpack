@@ -195,27 +195,23 @@ function chained(x, y, f, h) {
   if (x && (y === 2 || !f()) && (y === 3 || !h())) foo("chained");
 }
 var values = [0, 1, null, "", 2];
-values.forEach(
-  function(a) {
-    values.forEach(
-      function(b) {
-        both(a, b, b);
-        pairs(a, b, a, b);
-        equal(a, b, a);
-        chained(
-          a,
-          b,
-          function() {
-            return a;
-          },
-          function() {
-            return b;
-          }
-        );
+values.forEach(function (a) {
+  values.forEach(function (b) {
+    both(a, b, b);
+    pairs(a, b, a, b);
+    equal(a, b, a);
+    chained(
+      a,
+      b,
+      function () {
+        return a;
+      },
+      function () {
+        return b;
       }
     );
-  }
-);
+  });
+});
 console.log(log.join());
 ```
 

@@ -73,14 +73,12 @@ function truth(x) {
 console.log(
   truth(-0),
   truth(NaN),
-  truth(
-    {
-      valueOf() {
-        console.log("read");
-        return 1;
-      }
-    }
-  )
+  truth({
+    valueOf() {
+      console.log("read");
+      return 1;
+    },
+  })
 );
 try {
   truth(1n);

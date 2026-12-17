@@ -26,11 +26,35 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg viewBox="0 0 2 2"><rect style="fill : red"/></svg>
+<svg viewBox="0 0 2 2"><rect style="fill : red" /></svg>
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 css/block-contents:"fill : red" svg/foreign-element:"<svg viewBox=\"0 0 2 2\"><rect style=\"fill : red\"/></svg>"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg viewBox="0 0 2 2"><rect style="fill : red"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<svg viewBox="0 0 2 2"><rect style="fill : red"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<svg viewBox="0 0 2 2"><rect style="fill : red"/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg viewBox="0 0 2 2"><rect style="fill : red"/></svg>
 ```

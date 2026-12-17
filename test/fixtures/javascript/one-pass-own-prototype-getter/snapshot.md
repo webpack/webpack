@@ -84,15 +84,15 @@ Object.defineProperty(
   "prototype",
   {
     configurable: true,
-    get: function() {
+    get: function () {
       hits++;
-    }
+    },
   }
 );
-(function() {}).prototype;
-(function*() {}).prototype;
+(function () {}).prototype;
+(function* () {}).prototype;
 (class {}).prototype;
-(async function() {}).prototype;
+(async function () {}).prototype;
 (() => {}).prototype;
 delete proto.prototype;
 console.log(hits);

@@ -168,9 +168,9 @@ var log = console.log;
 var c = 0;
 function missing() {
   (
-    function(unused) {
+    function (unused) {
       (
-        function(n) {
+        function (n) {
           log(n, c);
         }
       )(NaN, c++);
@@ -181,9 +181,9 @@ missing();
 missing();
 function constant() {
   (
-    function(unused, other) {
+    function (unused, other) {
       (
-        function(n) {
+        function (n) {
           log(n, c);
         }
       )(0, c++);
@@ -194,7 +194,7 @@ constant();
 constant();
 function extra() {
   (
-    function() {
+    function () {
       log("extra");
     }
   )(1, 2);
@@ -204,11 +204,10 @@ extra();
 var getter;
 function nested(v) {
   (
-    function(p) {
-      getter =
-        function() {
-          return p = (p || 0) + 1;
-        };
+    function (p) {
+      getter = function () {
+        return p = (p || 0) + 1;
+      };
     }
   )();
   log(getter(), v);
@@ -217,7 +216,7 @@ nested(1);
 nested(2);
 function rest() {
   (
-    function(p, ...r) {
+    function (p, ...r) {
       log(r.length);
     }
   )(1, 2);

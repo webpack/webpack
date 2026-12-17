@@ -243,7 +243,7 @@ function l() {
 console.log(l());
 function m() {
   var b = f(), c = 4;
-  return function() {
+  return function () {
     return b;
   };
 }

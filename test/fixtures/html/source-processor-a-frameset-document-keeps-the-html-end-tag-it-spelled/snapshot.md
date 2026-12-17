@@ -25,7 +25,7 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<frameset><frame src=a></frameset>
+<frameset><frame src="a"></frameset>
 </html>
 ```
 

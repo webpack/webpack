@@ -25,12 +25,6 @@ warning[19,23]:unexpected-start-tag warning[23,23]:expected-closing-tag-but-got-
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><h1></h1><h2></h2>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html><h1></h1><h2></h2>
 ```
 

@@ -22,7 +22,7 @@ Program[0,42] sourceType="module"
 
 ```
 (
-  async function*() {
+  async function* () {
     yield await 1;
   }
 )();

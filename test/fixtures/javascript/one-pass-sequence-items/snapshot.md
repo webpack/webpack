@@ -371,7 +371,7 @@ function closed(n) {
   var a;
   a = [n],
   console.log(
-    function() {
+    function () {
       return a;
     }()
   );
@@ -383,22 +383,19 @@ function wrap(o) {
   verb("next");
   return i;
   function verb(n) {
-    i[n] =
-      function(v) {
-        v = o[n](v), settle(v.done, v.value);
-      };
+    i[n] = function (v) {
+      v = o[n](v), settle(v.done, v.value);
+    };
   }
   function settle(d, v) {
     console.log(d, v);
   }
 }
-wrap(
-  {
-    next: function(v) {
-      return { done: false, value: v };
-    }
-  }
-)
+wrap({
+  next: function (v) {
+    return { done: false, value: v };
+  },
+})
   .next(1);
 ```
 

@@ -30,7 +30,7 @@ Program[0,69] sourceType="module"
 ```
 import a, { b as c } from "d";
 export { c };
-export default e => e;
+export default (e) => e;
 ```
 
 ## prints {"mode":"minify"}: code

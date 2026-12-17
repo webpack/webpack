@@ -24,11 +24,17 @@ warning[0,21]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img decoding="sync">
+<img decoding="sync" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <img decoding=sync>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<img decoding="sync">
 ```

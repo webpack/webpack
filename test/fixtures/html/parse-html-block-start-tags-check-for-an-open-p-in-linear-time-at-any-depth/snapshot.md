@@ -29,10 +29,32 @@ warning[522,522]:expected-closing-tag-but-got-eof
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1129, sha256 d4e42f7d80a03926
-<!doctype html><body><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div
+length 4249, sha256 dbab273ef6543441
+<!doctype html><body
+  ><div
+    ><div
+      ><div
+        ><div
+          ><div
+            ><div
+              ><div
+                ><div
+                  ><div
+                    ><div
+         
 …
-></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></body>
+           ></div
+                    ></div
+                  ></div
+                ></div
+              ></div
+            ></div
+          ></div
+        ></div
+      ></div
+    ></div
+  ></body
+>
 ```
 
 ## prints {"mode":"copy"}: code
@@ -42,4 +64,13 @@ length 522, sha256 ea758f2b158ac848
 <!doctype html><body><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div
 …
 div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div>x
+```
+
+## prints {"mode":"minify"}: code
+
+```
+length 1129, sha256 d4e42f7d80a03926
+<!doctype html><body><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div
+…
+></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></body>
 ```

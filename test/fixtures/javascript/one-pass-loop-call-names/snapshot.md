@@ -270,7 +270,7 @@ Program[0,1190] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var o = { v: 5 }, p = { v: 6 };
     function add(j, q) {
       console.log(j.v + q.v);
@@ -279,7 +279,7 @@ Program[0,1190] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     var i;
     function fn(j) {
       console.log(j);
@@ -288,20 +288,18 @@ Program[0,1190] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     var o = { v: 5 };
     function fn(j) {
-      [1].forEach(
-        function(o) {
-          console.log(j.v, o);
-        }
-      );
+      [1].forEach(function (o) {
+        console.log(j.v, o);
+      });
     }
     for (var k = 0; k < 2; k++) fn(o);
   }
 )();
 (
-  function() {
+  function () {
     var o = { v: 5 };
     function fn(j) {
       console.log(j.v, arguments.length);
@@ -313,7 +311,7 @@ Program[0,1190] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     var o = 1;
     var n = { v: 1 };
     function fn(j) {
@@ -323,7 +321,7 @@ Program[0,1190] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     function fn(j) {
       console.log(j);
     }

@@ -108,7 +108,7 @@ Program[0,353] sourceType="module"
 ```
 export function a() {
   (
-    function() {
+    function () {
       if (p) q();
       return r(), s;
     }
@@ -117,7 +117,7 @@ export function a() {
 }
 export function b() {
   (
-    function() {
+    function () {
       if (p) q();
       return;
     }
@@ -125,21 +125,21 @@ export function b() {
   x();
 }
 export function c() {
-  return function() {
+  return function () {
     if (p) q();
     return r();
   }();
 }
 export function d() {
   var k =
-    function() {
+    function () {
       if (p) q();
       return r();
     }();
   x();
 }
 (
-  function() {
+  function () {
     var v = f();
     if (v) g(v);
   }

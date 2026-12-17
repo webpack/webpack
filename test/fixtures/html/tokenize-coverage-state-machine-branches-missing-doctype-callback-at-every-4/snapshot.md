@@ -23,11 +23,11 @@ warning[12,13]:invalid-character-sequence-after-doctype-name warning[0,18]:unkno
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE x bogus>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype x bogus>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE x bogus>
 ```

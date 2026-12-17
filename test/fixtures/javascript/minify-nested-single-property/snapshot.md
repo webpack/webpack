@@ -217,7 +217,10 @@ Program[0,763] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const settings = { unused: true, env: { FIRST: "one", SECOND: "two" } };
+const settings = {
+  unused: true,
+  env: { FIRST: "one", SECOND: "two" },
+};
 console.log(Object.keys(settings.env).join(","));
 settings.env.FIRST = "changed";
 console.log(JSON.stringify(settings.env));
@@ -232,7 +235,10 @@ console.log(reassigned.env.value);
 const escaped = { env: { value: 1 } };
 globalThis.escaped = escaped;
 console.log(globalThis.escaped === escaped, escaped.env.value);
-const effects = { unused: console.log("effect"), env: { value: 1 } };
+const effects = {
+  unused: console.log("effect"),
+  env: { value: 1 },
+};
 console.log(JSON.stringify(effects.env));
 ```
 

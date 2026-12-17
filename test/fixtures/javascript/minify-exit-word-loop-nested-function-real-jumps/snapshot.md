@@ -67,7 +67,7 @@ Program[0,170] sourceType="module"
     let events = [];
     do {
       events.push(
-        function() {
+        function () {
           for (let i = 0; i < 2; i++) {
             if (i === 0) continue;
             break;

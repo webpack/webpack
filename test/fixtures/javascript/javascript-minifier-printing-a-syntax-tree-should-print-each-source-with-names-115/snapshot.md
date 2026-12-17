@@ -74,13 +74,13 @@ Program[0,211] sourceType="module"
 import async from "x";
 import { let as l } from "y";
 new a[
-  function() {
+  function () {
     b();
   }
-];
-new a[() => b()];
-new (a[b()]);
-x = function() {}.y;
+]();
+new a[() => b()]();
+new (a[b()])();
+x = function () {}.y;
 do {} while (a);
 {
   "x";

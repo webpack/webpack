@@ -19,5 +19,17 @@ Document[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
+<!doctype html><math /><foo></foo>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><math/><foo></foo>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <!doctype html><math/><foo></foo>
 ```

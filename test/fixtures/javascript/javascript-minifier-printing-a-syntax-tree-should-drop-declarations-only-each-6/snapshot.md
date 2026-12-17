@@ -30,7 +30,7 @@ Program[0,59] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     class K {}
     class C extends(null && K){}
     g();

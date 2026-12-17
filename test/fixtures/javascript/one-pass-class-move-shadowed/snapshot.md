@@ -167,7 +167,7 @@ function inBlock(x) {
   {
     let x = 2;
     console.log(x);
-    return (new BlockReader).read();
+    return (new BlockReader()).read();
   }
 }
 console.log(inBlock(1));
@@ -180,7 +180,7 @@ function inCatch(x) {
   try {
     throw 2;
   } catch (x) {
-    return (new CatchReader).read();
+    return (new CatchReader()).read();
   }
 }
 console.log(inCatch(1));
@@ -193,7 +193,7 @@ function inCase(x) {
   switch (x) {
     case 1:
     const [x] = [7];
-    return (new CaseReader).read() + x;
+    return (new CaseReader()).read() + x;
   }
 }
 console.log(inCase(1));
@@ -205,7 +205,7 @@ function unshadowed(x) {
   }
   {
     let y = 2;
-    return (new FreeReader).read() + y;
+    return (new FreeReader()).read() + y;
   }
 }
 console.log(unshadowed(1));

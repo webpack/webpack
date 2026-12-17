@@ -24,11 +24,11 @@ warning[0,14]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE ...>Hello
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype ...>Hello
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE ...>Hello
 ```

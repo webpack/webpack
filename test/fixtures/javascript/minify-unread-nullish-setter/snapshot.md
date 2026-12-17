@@ -83,15 +83,14 @@ Program[0,247] sourceType="module"
 
 ```
 var seen = [],
-object =
-  {
-    set value(v) {
-      seen.push("set:" + v);
-    },
-    get value() {
-      throw Error("must not read");
-    }
-  };
+object = {
+  set value(v) {
+    seen.push("set:" + v);
+  },
+  get value() {
+    throw Error("must not read");
+  },
+};
 function fallback() {
   seen.push("fallback");
 }

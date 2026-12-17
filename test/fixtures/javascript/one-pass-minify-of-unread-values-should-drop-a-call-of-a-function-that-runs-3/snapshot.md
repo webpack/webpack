@@ -31,12 +31,12 @@ Program[0,67] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function t() {}
     return t;
   }
 )(),
-function(...r) {
+function (...r) {
   return r;
 }();
 ```

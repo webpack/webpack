@@ -48,7 +48,7 @@ Program[0,138] sourceType="module"
 function f() {
   return [
     undefined,
-    function(a = undefined) {
+    function (a = undefined) {
       return a;
     },
     { k: undefined },

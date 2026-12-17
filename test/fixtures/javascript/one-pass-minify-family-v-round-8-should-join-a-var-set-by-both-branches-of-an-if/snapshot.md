@@ -123,7 +123,7 @@ Program[0,294] sourceType="module"
 ```
 function f(t) {
   var v;
-  if (t) v = function() {}; else v = 2;
+  if (t) v = function () {}; else v = 2;
   return [v];
 }
 function g(t) {
@@ -143,7 +143,7 @@ function k(t) {
 }
 function m(t) {
   var v;
-  if (t) v = function() {}; else v = 2;
+  if (t) v = function () {}; else v = 2;
   return [v];
 }
 ```

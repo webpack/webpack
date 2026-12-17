@@ -30,7 +30,10 @@ Document[0,96]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><div id=a class="x"><!-- c --><p>hi <b>there</b></p><ul><li>one</li><li>two</li></ul></div>
+<!doctype html><div id="a" class="x"
+  ><!-- c --><p>hi <b>there</b></p
+  ><ul><li>one</li><li>two</li></ul></div
+>
 ```
 
 ## prints {"mode":"minify"}: code

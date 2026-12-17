@@ -19,7 +19,7 @@ Program[0,19] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-RegExp(), new RegExp;
+RegExp(), new RegExp();
 ```
 
 ## prints {"mode":"minify"}: code

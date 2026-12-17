@@ -50,10 +50,12 @@ Program[0,73] sourceType="module"
 ```
 (a?.b).c;
 (a?.()).b;
+
 (a?.b)();
 (a?.())();
-new (a?.b);
-new (a?.());
+
+new (a?.b)();
+new (a?.())();
 ```
 
 ## prints {"mode":"minify"}: code

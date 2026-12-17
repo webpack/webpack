@@ -79,12 +79,9 @@ function run(C, use) {
   );
 }
 try {
-  run(
-    1,
-    function(value) {
-      log.push(value);
-    }
-  );
+  run(1, function (value) {
+    log.push(value);
+  });
 } catch (error) {
   log.push(error.name);
 }

@@ -167,13 +167,13 @@ var log = [];
 function Simulator() {
   /abc/.index = 1, this.parts = [];
 }
-console.log((new Simulator).parts.length);
-(function() {}).prototype.destroy = log.push("prototype");
+console.log((new Simulator()).parts.length);
+(function () {}).prototype.destroy = log.push("prototype");
 [1][0] = log.push("element");
 console.log(log.join());
 try {
   (
-    function() {
+    function () {
       "use strict";
       "abc".b = "g";
     }
@@ -183,7 +183,7 @@ try {
 }
 try {
   (
-    function() {
+    function () {
       "use strict";
       /a/.source = "b";
     }

@@ -52,7 +52,7 @@ Program[0,100] sourceType="module"
     valueOf() {
       console.log("convert");
       return 1;
-    }
+    },
   };
 console.log("done");
 ```

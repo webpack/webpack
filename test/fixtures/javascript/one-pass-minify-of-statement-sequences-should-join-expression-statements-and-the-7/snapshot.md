@@ -36,7 +36,7 @@ Program[0,50] sourceType="module"
 function f() {
   k();
   (
-    function() {
+    function () {
       var y = g();
       h(y, y);
     }

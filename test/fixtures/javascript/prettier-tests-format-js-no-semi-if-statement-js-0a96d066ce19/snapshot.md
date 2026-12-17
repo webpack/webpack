@@ -63,17 +63,22 @@ Program[0,261] sourceType="module"
 ```
 if (1) foo;
 [];
+
 if (1) foo;
 foo;
 if (1) foo;
 [];
+
 if (1) foo;
+
 if (1) ; else foo;
 [];
+
 if (1) ; else foo;
 foo;
 if (1) ; else foo;
 [];
+
 if (1) ; else foo;
 ```
 

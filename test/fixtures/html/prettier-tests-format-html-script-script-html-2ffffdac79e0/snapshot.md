@@ -86,7 +86,9 @@ warning[0,35]:expected-doctype-but-got-start-tag
 </script>
 
 <script
-  async="" id="" src="/_next/static/development/pages/_app.js?ts=1565732195968"
+  async=""
+  id=""
+  src="/_next/static/development/pages/_app.js?ts=1565732195968"
 ></script><script></script>
 
 <!-- #8147 -->
@@ -136,52 +138,4 @@ End Function
   ]
   }
   </script>
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<script type="application/ld+json">
-  {   "json": true }
-</script>
-<script type="application/json">
-  {   "json":true  }
-</script>
-<script type="importmap">
-  {   "json":true  }
-</script>
-<script type="systemjs-importmap">
-  {   "json":true  }
-</script><script type="invalid">
-  {   "json":false  }
-</script>
-<script type="text/html">
-  <div>
-  <p>foo</p>
-  </div>
-</script>
-
-<script
-  async=""
-  id=""
-  src="/_next/static/development/pages/_app.js?ts=1565732195968"
-></script><script></script>
-
-<!-- #8147 -->
-<script lang="vbscript">
-Function hello()
-End Function
-</script>
-
-<script lang="unknown">
-</script>
-
-<script type="speculationrules">
-  {
-   "prerender": [
-  {"source": "list", "urls": ["https://a.test/foo"]}
-  ]
-  }
-  </script>
-
 ```

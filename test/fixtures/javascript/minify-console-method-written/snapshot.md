@@ -59,7 +59,7 @@ Program[0,182] sourceType="module"
 ```
 const log = console.log;
 function make() {
-  console.log = value => log("replaced", value);
+  console.log = (value) => log("replaced", value);
   return { value: 1 };
 }
 const made = make();

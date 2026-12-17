@@ -36,7 +36,7 @@ Program[0,94] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var obj;
     for ([obj.a, obj.b, obj.c = d] in array) ;
   }

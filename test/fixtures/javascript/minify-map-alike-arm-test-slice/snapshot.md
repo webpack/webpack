@@ -33,7 +33,7 @@ Program[0,65] sourceType="module"
 
 ```
 function f(o) {
-  return function() {
+  return function () {
     side(o);
     return other(o);
   }() ? 1 : 1;

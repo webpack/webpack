@@ -33,7 +33,7 @@ Program[0,58] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     class K {}
     K = h();
     class C extends K {}

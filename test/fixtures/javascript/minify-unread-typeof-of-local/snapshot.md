@@ -117,12 +117,10 @@ function missing() {
   return typeof undeclaredGlobalName, "no throw";
 }
 console.log(
-  collapsed(
-    () => {
-      console.log("called");
-      return "string";
-    }
-  ),
+  collapsed(() => {
+    console.log("called");
+    return "string";
+  }),
   collapsed(5),
   deadZone(),
   missing()

@@ -58,18 +58,40 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<button>Click here! Click here! Click here! Click here! Click here! Click here!</button>
+<button
+  >Click here! Click here! Click here! Click here! Click here! Click here!</button
+>
 <button>
 Click here! Click here! Click here! Click here! Click here! Click here!
 </button>
 <div>
-<button>Click here! Click here! Click here! Click here! Click here! Click here!</button><button>Click here! Click here! Click here! Click here! Click here! Click here!</button>
+<button
+    >Click here! Click here! Click here! Click here! Click here! Click here!</button
+  ><button
+    >Click here! Click here! Click here! Click here! Click here! Click here!</button
+  >
 </div>
 <div>
-<button>Click here! Click here! Click here! Click here! Click here! Click here!</button>
-<button>Click here! Click here! Click here! Click here! Click here! Click here!</button>
+<button
+    >Click here! Click here! Click here! Click here! Click here! Click here!</button
+  >
+<button
+    >Click here! Click here! Click here! Click here! Click here! Click here!</button
+  >
 </div>
-<video src="brave.webm"><track kind=subtitles src=brave.en.vtt srclang=en label="English"><track kind=subtitles src=brave.en.vtt srclang=en label="English"></video>
+<video src="brave.webm"
+  ><track
+    kind="subtitles"
+    src="brave.en.vtt"
+    srclang="en"
+    label="English"
+  /><track
+    kind="subtitles"
+    src="brave.en.vtt"
+    srclang="en"
+    label="English"
+  /></video
+>
 
 ```
 
@@ -88,5 +110,23 @@ Click here! Click here! Click here! Click here! Click here! Click here!
 <button>Click here! Click here! Click here! Click here! Click here! Click here!</button>
 </div>
 <video src=brave.webm><track kind=subtitles src=brave.en.vtt srclang=en label=English><track kind=subtitles src=brave.en.vtt srclang=en label=English></video>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<button>Click here! Click here! Click here! Click here! Click here! Click here!</button>
+<button>
+Click here! Click here! Click here! Click here! Click here! Click here!
+</button>
+<div>
+<button>Click here! Click here! Click here! Click here! Click here! Click here!</button><button>Click here! Click here! Click here! Click here! Click here! Click here!</button>
+</div>
+<div>
+<button>Click here! Click here! Click here! Click here! Click here! Click here!</button>
+<button>Click here! Click here! Click here! Click here! Click here! Click here!</button>
+</div>
+<video src="brave.webm"><track kind=subtitles src=brave.en.vtt srclang=en label="English"><track kind=subtitles src=brave.en.vtt srclang=en label="English"></video>
 
 ```

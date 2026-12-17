@@ -30,7 +30,7 @@ Program[0,56] sourceType="module"
 ```
 let foo;
 class C extends(foo = C, class {}){}
-new C;
+new C();
 ```
 
 ## prints {"mode":"minify"}: code

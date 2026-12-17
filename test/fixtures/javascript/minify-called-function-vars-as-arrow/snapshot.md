@@ -154,7 +154,7 @@ Program[0,654] sourceType="module"
 ```
 var log = [];
 function target(event) {
-  return function() {
+  return function () {
     var name = (log.push("read"), event.target), kind = event.kind;
     log.push(kind);
     return name && name !== "_self" || kind === "modified";
@@ -164,19 +164,17 @@ function readers(items) {
   var made = [];
   for (var i = 0; i < items.length; i++) {
     made.push(
-      function() {
+      function () {
         var item = items[i];
-        return function() {
+        return function () {
           return item.value;
         };
       }()
     );
   }
-  return made.map(
-    function(read) {
-      return read();
-    }
-  );
+  return made.map(function (read) {
+    return read();
+  });
 }
 console.log(
   target({ target: "_blank", kind: "plain" }),

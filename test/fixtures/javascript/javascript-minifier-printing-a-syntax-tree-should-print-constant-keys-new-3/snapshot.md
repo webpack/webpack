@@ -44,7 +44,7 @@ export function b(r) {
     new RegExp(10n),
     new RegExp(-10n),
     new RegExp(`x`),
-    new RegExp,
+    new RegExp(),
     new RegExp(/a/),
     new RegExp(r)
   ];

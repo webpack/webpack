@@ -140,7 +140,17 @@ Program[0,468] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => a ? b : c => d;
+a ? b : (c) => a ? b : (c) => a ? b : (c) => a ? b : (c) => a ? b : (
+  c
+) => a ? b : (c) => a ? b : (c) => a ? b : (c) => a ? b : (c) => a ? b : (
+  c
+) => a ? b : (c) => a ? b : (c) => a ? b : (c) => a ? b : (c) => a ? b : (
+  c
+) => a ? b : (c) => a ? b : (c) => a ? b : (c) => a ? b : (c) => a ? b : (
+  c
+) => a ? b : (c) => a ? b : (c) => a ? b : (c) => a ? b : (c) => a ? b : (
+  c
+) => d;
 ```
 
 ## prints {"mode":"minify"}: code

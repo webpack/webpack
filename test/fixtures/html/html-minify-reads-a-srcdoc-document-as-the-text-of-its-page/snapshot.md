@@ -27,7 +27,7 @@ warning[0,29]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<meta charset="windows-1252"><p>a &amp; b</p>
+<meta charset="windows-1252" /><p>a &amp; b</p>
 
 ```
 
@@ -35,5 +35,12 @@ warning[0,29]:expected-doctype-but-got-start-tag
 
 ```
 <meta charset=windows-1252><p>a & b</p>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<meta charset="windows-1252"><p>a &amp; b</p>
 
 ```

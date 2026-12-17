@@ -131,16 +131,15 @@ Program[0,395] sourceType="module"
 
 ```
 var log = console.log, proto = {}, key = "k", source = {};
-const { a } =
-  {
-    get a() {
-      return log("getter");
-    }
-  };
+const { a } = {
+  get a() {
+    return log("getter");
+  },
+};
 const { b } = { __proto__: proto };
 const { c = log("default") } = {};
 const { arguments: d } = () => {};
-const { caller: e } = function() {};
+const { caller: e } = function () {};
 const { [key]: f } = {};
 const { g } = source;
 const { h: { i } } = { h: {} };

@@ -40,7 +40,9 @@ Program[0,316] sourceType="module"
 ```
 import "./test.json"with{ type: "json" };
 import a from "./test.json"with{ type: "json" };
+
 export { default as c } from "./test.json"with{ type: "json" };
+
 export * from "./test.json"with{
   type: "json"
 };

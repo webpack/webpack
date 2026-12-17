@@ -61,13 +61,12 @@ Program[0,150] sourceType="module"
 
 ```
 var seen = [],
-object =
-  {
-    get value() {
-      seen.push("get");
-      return null;
-    }
+object = {
+  get value() {
+    seen.push("get");
+    return null;
   },
+},
 a;
 (a = object.value) != null || seen.push("fallback");
 console.log(JSON.stringify([a, seen]));

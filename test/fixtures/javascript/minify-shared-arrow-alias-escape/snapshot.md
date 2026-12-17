@@ -75,7 +75,7 @@ Program[0,211] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const f = x => x + 1;
+const f = (x) => x + 1;
 globalThis.g = f;
 globalThis.result = [f(2), f(2), g(9)];
 console.log(

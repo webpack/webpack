@@ -25,7 +25,7 @@ warning[29,37]:unexpected-end-tag-in-table-body warning[37,44]:unexpected-end-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><table><tbody></tbody></table>
+<!doctype html><table><tbody></tbody></table>
 ```
 
 ## prints {"mode":"minify"}: code

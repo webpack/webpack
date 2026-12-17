@@ -46,10 +46,12 @@ Program[0,160] sourceType="module"
 ```
 label: while (1) foo;
 [];
+
 label: while (1) foo;
 foo;
 label: while (1) foo();
 [];
+
 label: while (1) foo;
 ```
 

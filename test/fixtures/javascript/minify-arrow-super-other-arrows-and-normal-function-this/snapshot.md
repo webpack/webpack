@@ -208,15 +208,13 @@ Program[0,557] sourceType="module"
     }
     class Outer extends Base {
       constructor() {
-        let before =
-          () => {
-            test("before") ? this.k = 1 : this.k = 2;
-          },
-        initialize =
-          () => {
-            super();
-            test("inside") ? this.k = 3 : this.k = 4;
-          };
+        let before = () => {
+          test("before") ? this.k = 1 : this.k = 2;
+        },
+        initialize = () => {
+          super();
+          test("inside") ? this.k = 3 : this.k = 4;
+        };
         try {
           before();
         } catch (error) {
@@ -224,24 +222,21 @@ Program[0,557] sourceType="module"
         }
         initialize();
         before();
-        let after =
-          () => {
-            test("after") ? this.k = 5 : this.k = 6;
-          };
+        let after = () => {
+          test("after") ? this.k = 5 : this.k = 6;
+        };
         after();
         function normal() {
           test("normal") ? this.k = 7 : this.k = 8;
         }
-        normal.call(
-          {
-            set k(value) {
-              events.push("normal set:" + value);
-            }
-          }
-        );
+        normal.call({
+          set k(value) {
+            events.push("normal set:" + value);
+          },
+        });
       }
     }
-    new Outer;
+    new Outer();
     console.log(events.join(","));
   }
 )();

@@ -100,27 +100,30 @@ class x {
   static staticMethod() {}
   get getter() {}
 }
-const x2 =
-  {
-    a() {},
-    b() {},
-    c() {
-      call();
-    }
-  };
+
+const x2 = {
+  a() {},
+  b() {},
+  c() {
+    call();
+  },
+};
+
 function a() {}
+
 function b() {}
+
 function c() {
   call();
 }
-a =
-  [
-    function a() {},
-    function b() {},
-    function c() {
-      call();
-    }
-  ];
+
+a = [
+  function a() {},
+  function b() {},
+  function c() {
+    call();
+  }
+];
 ```
 
 ## prints {"mode":"minify"}: code

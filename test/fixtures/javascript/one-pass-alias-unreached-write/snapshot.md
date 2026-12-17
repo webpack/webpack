@@ -163,7 +163,7 @@ function chain() {
 function nested() {
   const stable = 1;
   let copy = stable;
-  return function() {
+  return function () {
     if (false) copy = 5;
     return copy;
   };

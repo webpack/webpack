@@ -65,7 +65,7 @@ Program[0,190] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const f = x => x;
+const f = (x) => x;
 globalThis.result = [f(-0), f(0)];
 console.log(
   JSON.stringify(

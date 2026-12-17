@@ -91,15 +91,13 @@ Program[0,451] sourceType="module"
 
 ```
 const first = (a, b) => a + "!";
-const both =
-  function(a, b) {
-    return a + b;
-  };
-const counted =
-  function() {
-    return arguments.length;
-  };
-let local = a => a * 2;
+const both = function (a, b) {
+  return a + b;
+};
+const counted = function () {
+  return arguments.length;
+};
+let local = (a) => a * 2;
 function run(value) {
   return [
     first(value, 2, 3),

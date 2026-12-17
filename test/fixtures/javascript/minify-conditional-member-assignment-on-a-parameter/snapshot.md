@@ -135,12 +135,11 @@ function mapped(target, flag) {
   test(arguments) && flag ? target.mode = 1 : target.mode = 2;
   return target.mode;
 }
-var object =
-  {
-    set mode(value) {
-      log.push("set " + value);
-    }
-  };
+var object = {
+  set mode(value) {
+    log.push("set " + value);
+  },
+};
 console.log(set({}, 1), set({}, 0), set(object, 1), mapped({}, 1), log.join());
 ```
 

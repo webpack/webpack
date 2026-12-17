@@ -26,11 +26,17 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[20,20]:expected-closing-
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg><font other=1>x</font></svg>
+<svg><font other="1">x</font></svg>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 <svg><font other=1>x
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg><font other=1>x</font></svg>
 ```

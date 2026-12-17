@@ -24,11 +24,17 @@ warning[0,18]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type="TEL">
+<input type="TEL" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input type=tel>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="TEL">
 ```

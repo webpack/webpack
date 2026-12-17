@@ -108,7 +108,7 @@ function update(f) {
   return -x;
 }
 console.log(
-  negate(a => a, () => 1),
+  negate((a) => a, () => 1),
   plus(() => 2),
   literal(),
   update({ a: 3 })

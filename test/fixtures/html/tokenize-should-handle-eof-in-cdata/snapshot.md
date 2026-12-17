@@ -23,11 +23,5 @@ warning[0,9]:cdata-in-html-content warning[17,17]:expected-doctype-but-got-eof
 ## prints {"mode":"beautify"}: code
 
 ```
-<![CDATA[unclosed>
-```
-
-## prints {"mode":"copy"}: code
-
-```
 <![CDATA[unclosed
 ```

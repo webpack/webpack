@@ -119,18 +119,25 @@ Program[0,444] sourceType="module"
 
 ```
 obj.foo ?? "default";
+
 const x = (foo, bar = foo ?? bar) => {};
+
 foo ? bar ?? foo : baz;
+
 foo ?? (bar ?? baz);
 foo ?? bar ?? baz;
 (foo ?? baz) || baz;
 foo ?? (baz || baz);
+
 (foo ?? baz) && baz;
 foo ?? (baz && baz);
+
 (foo || baz) ?? baz;
 foo || (baz ?? baz);
+
 (foo && baz) ?? baz;
 foo && (baz ?? baz);
+
 foo ?? bar ? a : b;
 a ? foo ?? bar : b;
 a ? b : foo ?? bar;

@@ -494,7 +494,7 @@ Program[0,2447] sourceType="module"
 ```
 var log = [];
 var first =
-  function() {
+  function () {
     log.push("first");
   }();
 console.log(first, log.join());
@@ -507,15 +507,15 @@ var second =
   )();
 console.log(second, log.join());
 var called =
-  function() {
-    return function() {
+  function () {
+    return function () {
       log.push("called");
     };
   }()();
 console.log(called, log.join());
 try {
   (
-    function() {
+    function () {
       log.push("callee");
     }
   )()();
@@ -523,41 +523,40 @@ try {
   console.log(error instanceof TypeError, log.join());
 }
 console.log(
-  typeof function() {
+  typeof function () {
     log.push("typeof");
   }(),
-  function() {
+  function () {
       log.length = 1;
     }() **
     1
 );
 function pass(value) {
-  return function(a, b = 1) {
+  return function (a, b = 1) {
     return a;
   }(value, 7);
 }
 function skip(value) {
-  return function(a = 1, b) {
+  return function (a = 1, b) {
     return b;
   }(void 0, value);
 }
 console.log(pass("pass"), skip("skip"));
-var holder =
-  {
-    value: "this",
-    read() {
-      return function() {
-        log.push(this === holder);
-      }.call(this);
-    },
-    arrow() {
-      return (
-        () => {
-          log.push(this.value);
-        }
-      )();
-    }
-  };
+var holder = {
+  value: "this",
+  read() {
+    return function () {
+      log.push(this === holder);
+    }.call(this);
+  },
+  arrow() {
+    return (
+      () => {
+        log.push(this.value);
+      }
+    )();
+  },
+};
 console.log(holder.read(), holder.arrow(), log.join());
 function args() {
   return (
@@ -573,19 +572,19 @@ var named =
   }();
 console.log(named, log.join());
 function effect(value) {
-  return function(a, b = log.push("default")) {
+  return function (a, b = log.push("default")) {
     return a;
   }(value);
 }
 function read(value) {
-  return function(a, b = 1) {
+  return function (a, b = 1) {
     return a + b;
   }(value);
 }
 console.log(effect(1), read(1), log.join());
 var sequence =
   (
-    function() {
+    function () {
       log.push("sequence");
     }(),
     log.length
@@ -593,7 +592,7 @@ var sequence =
 console.log(sequence, log.join());
 function unreadDeclarator() {
   var unread =
-    function() {
+    function () {
       log.push("declarator");
     }();
   return log.join();
@@ -601,23 +600,23 @@ function unreadDeclarator() {
 function unreadAssignment() {
   var unread;
   return unread =
-    function() {
+    function () {
       log.push("assignment");
     }(),
   log.join();
 }
 console.log(unreadDeclarator(), unreadAssignment());
 var nothing =
-  function() {
+  function () {
     0;
   }();
 var bracket =
-  function() {
+  function () {
     [log].pop().push("bracket");
   }();
 console.log(nothing, bracket, log.join());
 function pattern(value) {
-  return function(a, { b } = 1) {
+  return function (a, { b } = 1) {
     return a;
   }(value);
 }

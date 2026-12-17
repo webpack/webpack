@@ -24,11 +24,17 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type="image">
+<input type="image" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input type=image>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="image">
 ```

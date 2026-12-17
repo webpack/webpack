@@ -243,27 +243,24 @@ Program[0,563] sourceType="module"
 var r = {},
 ok = 1,
 i = 0,
-o =
-  {
-    length: 0,
-    needDrain: 1,
-    emit() {
-      console.log("d");
-    }
+o = {
+  length: 0,
+  needDrain: 1,
+  emit() {
+    console.log("d");
   },
+},
 c = 0;
 ok &&
-  function() {
-    ["a", "b"].forEach(
-      function(t) {
-        !r[t] &&
-          (
-            r[t] = function() {
-              return t;
-            }
-          );
-      }
-    );
+  function () {
+    ["a", "b"].forEach(function (t) {
+      !r[t] &&
+        (
+          r[t] = function () {
+            return t;
+          }
+        );
+    });
   }();
 i ||
   function g(s) {
@@ -271,41 +268,41 @@ i ||
   }(o),
 c++;
 ok &&
-  function() {
+  function () {
     c = c || 1;
   }();
 ok ||
-  function() {
+  function () {
     i && c++;
   }();
 ok &&
-  function() {
+  function () {
     i && c++;
   }();
 ok ??
-  function() {
+  function () {
     i || c++;
   }();
-ok ? function() {
+ok ? function () {
   c += 1;
-}() : function() {
+}() : function () {
   c = 2, i++;
 }();
 ok &&
-  function() {
+  function () {
     c >>= 1;
   }();
 ok &&
-  function() {
+  function () {
     c >= 1 && i++;
   }();
 ok &&
-  function() {
+  function () {
     var q = o?.length;
     c++;
   }();
 ok &&
-  function() {
+  function () {
     (() => c++)();
   }();
 console.log(Object.keys(r), c, i, o.needDrain);

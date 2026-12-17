@@ -61,7 +61,7 @@ Program[0,223] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     Number.prototype.label = "number";
     function packed() {
       var b = 0;

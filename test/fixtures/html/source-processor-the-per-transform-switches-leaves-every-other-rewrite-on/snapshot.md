@@ -25,7 +25,7 @@ warning[0,43]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input disabled="disabled" tabindex=" 03 ">
+<input disabled="disabled" tabindex=" 03 " />
 ```
 
 ## prints {"mode":"minify"}: code
@@ -38,4 +38,10 @@ warning[0,43]:expected-doctype-but-got-start-tag
 
 ```
 <input disabled=disabled tabindex=3>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input disabled="disabled" tabindex=" 03 ">
 ```

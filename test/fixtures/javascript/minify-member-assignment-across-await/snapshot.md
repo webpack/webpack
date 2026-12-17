@@ -93,6 +93,7 @@ async function setFixed(test) {
 }
 await setFixed(false);
 console.log(fixed.value);
+
 async function setLater(test) {
   await test ? later.value = 0 : later.value = 1;
 }

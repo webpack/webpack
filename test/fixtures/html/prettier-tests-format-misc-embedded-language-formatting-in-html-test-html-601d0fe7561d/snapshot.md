@@ -25,7 +25,8 @@ Document[0,79]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><head>
+<!doctype html>
+<head>
   <style>a {}</style>
   <script>1  + 2</script>
 </head>
@@ -36,15 +37,4 @@ Document[0,79]
 
 ```
 <!doctype html><head><style>a {}</style><script>1  + 2</script></head>
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<!doctype html>
-<head>
-  <style>a {}</style>
-  <script>1  + 2</script>
-</head>
-
 ```

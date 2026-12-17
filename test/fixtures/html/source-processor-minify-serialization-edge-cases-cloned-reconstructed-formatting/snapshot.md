@@ -28,7 +28,7 @@ warning[0,11]:expected-doctype-but-got-start-tag warning[15,19]:adoption-agency-
 ## prints {"mode":"beautify"}: code
 
 ```
-<b a='x"y'></b><p><b a="x&quot;y">t</b></p>
+<b a='x"y'></b><p><b a='x"y'>t</b></p>
 ```
 
 ## prints {"mode":"minify"}: code

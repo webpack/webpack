@@ -23,12 +23,6 @@ warning[15,30]:unexpected-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html>
 ```
 

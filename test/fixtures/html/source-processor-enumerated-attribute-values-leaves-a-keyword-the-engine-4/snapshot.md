@@ -25,11 +25,17 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<map><area shape="RECT"></map>
+<map><area shape="RECT" /></map>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <map><area shape=RECT></map>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<map><area shape="RECT"></map>
 ```

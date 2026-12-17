@@ -32,7 +32,8 @@ warning[129,129]:eof-before-tag-name warning[129,129]:expected-closing-tag-but-g
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><head><title>text ending in tag open</title></head>
+<!doctype html>
+<html><head><title>text ending in tag open</title></head>
 <body>
 <iframe srcdoc="<div>a&lt;/"></iframe>
 <div>b&lt;/</div></body></html>

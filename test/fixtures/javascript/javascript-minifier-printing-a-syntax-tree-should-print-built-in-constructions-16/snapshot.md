@@ -35,8 +35,8 @@ Program[0,58] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(...[a]) {})(...b);
-(function(...{ length }) {})();
+(function (...[a]) {})(...b);
+(function (...{ length }) {})();
 x = 1;
 ```
 

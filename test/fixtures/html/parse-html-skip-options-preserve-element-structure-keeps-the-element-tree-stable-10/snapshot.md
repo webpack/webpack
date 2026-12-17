@@ -29,7 +29,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[12,13]:unexpected-charac
 ## prints {"mode":"beautify"}: code
 
 ```
-<div><table>txt<svg><foreignObject><div>x</div></foreignObject></svg></table></div>
+<div
+  ><table>txt<svg><foreignObject><div>x</div></foreignObject></svg></table></div
+>
 ```
 
 ## parses {"options":{"skip":{"text":true}}}: tree
@@ -110,4 +112,16 @@ Document[0,83]
 
 ```
 warning[0,5]:expected-doctype-but-got-start-tag warning[12,15]:unexpected-character-implies-table-voodoo warning[15,20]:unexpected-start-tag-implies-table-voodoo warning[35,40]:unexpected-start-tag-implies-table-voodoo warning[40,41]:unexpected-character-implies-table-voodoo warning[41,47]:unexpected-end-tag-implies-table-voodoo
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<div><table>txt<svg><foreignObject><div>x</div></foreignObject></svg></table></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div><table>txt<svg><foreignObject><div>x</div></foreignObject></svg></table></div>
 ```

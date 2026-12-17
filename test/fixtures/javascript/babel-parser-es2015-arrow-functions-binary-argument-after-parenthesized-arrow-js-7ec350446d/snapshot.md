@@ -48,7 +48,7 @@ Program[0,98] sourceType="module"
 a + (() => {}) + b;
 a + (() => {}) + async(b);
 a + (() => {}) + async;
-a + (() => {}, b => c);
+a + (() => {}, (b) => c);
 ```
 
 ## prints {"mode":"minify"}: code

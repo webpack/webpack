@@ -113,19 +113,20 @@ Object.defineProperty(
         observe.caller(2);
       }
       return report;
-    }
+    },
   }
 );
+
 function read() {
   return first + second;
 }
+
 let first, second;
-const run =
-  value => {
-    first = "A";
-    second = value;
-    console.log(read());
-  };
+const run = (value) => {
+  first = "A";
+  second = value;
+  console.log(read());
+};
 run(1);
 run(2);
 ```

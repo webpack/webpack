@@ -60,11 +60,9 @@ function f(report) {
   var value = 1;
   report(C);
 }
-f(
-  function(v) {
-    console.log(typeof v === "function" ? "fn" : v);
-  }
-);
+f(function (v) {
+  console.log(typeof v === "function" ? "fn" : v);
+});
 ```
 
 ## prints {"mode":"minify"}: code

@@ -116,30 +116,30 @@ Program[0,471] sourceType="module"
 ```
 function f() {
   return [
-    function() {
+    function () {
       g();
     }(),
-    function() {
+    function () {
       return;
     }(),
-    function() {
+    function () {
       return new.target;
     }(),
-    function() {
+    function () {
       return class {};
     }(),
     function n() {
-      return function() {
+      return function () {
         return 1;
       };
     }(),
     function n() {
-      return function() {
+      return function () {
         return n;
       };
     }(),
-    function() {
-      return function() {
+    function () {
+      return function () {
         return 1;
       };
     }()

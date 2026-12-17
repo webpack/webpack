@@ -70,7 +70,7 @@ Program[0,168] sourceType="module"
 function f(o) {
   g(o);
   (
-    function() {
+    function () {
       h(arguments);
     }
   )();
@@ -85,7 +85,7 @@ function f(o) {
 a();
 b();
 0,
-function() {
+function () {
   work();
 }();
 f();

@@ -36,13 +36,13 @@ Program[0,322] sourceType="module"
 
 ```
 exportDefaultWhatever(
-  function(aaaaaaaaaaaString, bbbbbbbbbbbString, cccccccccccString) {
+  function (aaaaaaaaaaaString, bbbbbbbbbbbString, cccccccccccString) {
     return null;
   },
   "xyz"
 );
 exportDefaultWhatever(
-  function(aaaaaaaaaaaString, bbbbbbbbbbbString, cccccccccccString) {
+  function (aaaaaaaaaaaString, bbbbbbbbbbbString, cccccccccccString) {
     return null;
   },
   "xyz"

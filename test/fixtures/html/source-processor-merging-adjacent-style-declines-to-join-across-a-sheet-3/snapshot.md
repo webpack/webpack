@@ -26,5 +26,25 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<style
+  >a{color:red}</style
+><style>@\6e \61 \6d \65 \73 \70 \61 \63 \65  url(x);p{color:red}</style>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<style>a{color:red}</style><style>@\6e \61 \6d \65 \73 \70 \61 \63 \65  url(x);p{color:red}</style>
+```
+
+## prints {"mode":"minify","mergeStyles":true}: code
+
+```
+<style>a{color:red}</style><style>@\6e \61 \6d \65 \73 \70 \61 \63 \65  url(x);p{color:red}</style>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <style>a{color:red}</style><style>@\6e \61 \6d \65 \73 \70 \61 \63 \65  url(x);p{color:red}</style>
 ```

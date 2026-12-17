@@ -212,7 +212,7 @@ function both(a, b) {
 }
 function bits(a, b) {
   return (
-        function() {
+        function () {
           return a | b;
         }() || false
       ) &&
@@ -231,11 +231,9 @@ function joined(a) {
 console.log(sum(2, -2), less(2, 1), both(1, 0), bits(0, 0), held(2, -2));
 console.log(
   quoted(),
-  joined(
-    function(s) {
-      return s.length - 1;
-    }
-  )
+  joined(function (s) {
+    return s.length - 1;
+  })
 );
 ```
 

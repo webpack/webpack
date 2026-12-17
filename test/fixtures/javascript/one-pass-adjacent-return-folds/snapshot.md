@@ -238,19 +238,23 @@ Program[0,1426] sourceType="module"
 
 ```
 "use strict";
+
 function choose(test, callback, first, second) {
   if (test) return callback(first);
   return callback(second);
 }
+
 function shared(test, effect) {
   if (test) return this;
   return effect(), this;
 }
+
 function chain(test, other, effect, alternate) {
   if (test) return effect();
   if (other) return effect();
   return alternate();
 }
+
 function elseShared(test, effect) {
   if (test) {
     return this;
@@ -258,6 +262,7 @@ function elseShared(test, effect) {
     return effect(), this;
   }
 }
+
 function comments(test, other, callback) {
   if (test) {
     return callback(1);
@@ -265,6 +270,7 @@ function comments(test, other, callback) {
   if (other) return callback(2);
   return callback(3);
 }
+
 function commentsElse(test, callback) {
   if (test) {
     return callback(4);
@@ -272,13 +278,16 @@ function commentsElse(test, callback) {
     return callback(5);
   }
 }
+
 function callback(value) {
   console.log("callback", value);
   return value;
 }
+
 function effect() {
   console.log("effect");
 }
+
 console.log(choose(true, callback, 1, 2), choose(false, callback, 1, 2));
 var receiver = {};
 console.log(

@@ -52,7 +52,7 @@ Program[0,101] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var k = "a";
     console.log(f());
     function f() {

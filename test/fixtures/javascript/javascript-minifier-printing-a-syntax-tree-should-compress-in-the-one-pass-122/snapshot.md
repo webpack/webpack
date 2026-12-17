@@ -52,7 +52,7 @@ Program[0,146] sourceType="module"
 function f(a) {
   if (a) return 1; else {
     class C {}
-    g(new C);
+    g(new C());
   }
   if (a) return 2; else {
     function q() {}

@@ -28,7 +28,7 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {} || x).call();
+(function () {} || x).call();
 (1 && {}).y();
 ```
 

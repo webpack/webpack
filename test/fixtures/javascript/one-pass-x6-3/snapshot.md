@@ -133,7 +133,7 @@ Program[0,511] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var join = function() {};
+var join = function () {};
 {
   var first = 1, second = [first];
 }
@@ -151,11 +151,9 @@ function gather(list) {
   add();
   function add() {
     var limit = list.length - 1;
-    list.forEach(
-      function(item, index) {
-        if (index < limit) out.push(item);
-      }
-    );
+    list.forEach(function (item, index) {
+      if (index < limit) out.push(item);
+    });
     console.log(out);
   }
 }

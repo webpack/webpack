@@ -24,11 +24,5 @@ warning[19,19]:expected-doctype-but-got-eof
 
 ```
 <!--hello world-->
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<!--hello world-->
 
 ```

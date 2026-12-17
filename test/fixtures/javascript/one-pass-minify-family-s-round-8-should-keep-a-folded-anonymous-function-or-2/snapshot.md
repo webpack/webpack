@@ -20,7 +20,7 @@ Program[0,35] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var r = function() {};
+var r = function () {};
 export default r;
 ```
 

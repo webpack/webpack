@@ -21,6 +21,7 @@ Program[0,30] sourceType="module"
 
 ```
 function a() {}
+
 export { a };
 ```
 
@@ -28,12 +29,4 @@ export { a };
 
 ```
 function a(){}export{a};
-```
-
-## prints {"mode":"copy"}: code
-
-```
-function a() {}
-
-export { a };
 ```

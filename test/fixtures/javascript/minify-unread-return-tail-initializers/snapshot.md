@@ -117,7 +117,7 @@ function run(start) {
     return 0;
   }
   (
-    function(unused) {
+    function (unused) {
       if (check()) return;
       var dead = target = 1;
       unused;
@@ -126,14 +126,14 @@ function run(start) {
   return target;
 }
 console.log(run(0), run(1));
+
 function captured(flag) {
   var read;
   (
-    function() {
-      read =
-        function() {
-          return value;
-        };
+    function () {
+      read = function () {
+        return value;
+      };
       if (flag) return;
       var value = {};
     }

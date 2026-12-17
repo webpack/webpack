@@ -97,17 +97,17 @@ function h() {
   return 2;
 }
 (
-  function(a, b) {
+  function (a, b) {
     g(a, b);
   }
 )({ large: v }, h());
 (
-  function(a, b, c) {
+  function (a, b, c) {
     g(a, c);
   }
 )(h(), { large: v }, h());
 (
-  function(a, b) {
+  function (a, b) {
     g(a, b);
   }
 )(v, h());

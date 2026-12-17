@@ -38,6 +38,7 @@ Program[0,108] sourceType="module"
 require("foo");
 require.resolve("foo");
 require.resolve.paths("foo");
+
 call("foo");
 ```
 

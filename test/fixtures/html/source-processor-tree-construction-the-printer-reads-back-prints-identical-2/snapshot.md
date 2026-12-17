@@ -38,5 +38,17 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<b x><b x><b x><b x>a</b></b></b></b><i y="a"><i y="ab"><i y="a">b</i></i></i>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<b x><b x><b x><b x>a</b></b></b></b><i y=a><i y=ab><i y=a>b</i></i></i>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <b x><b x><b x><b x>a</b></b></b></b><i y=a><i y=ab><i y=a>b</i></i></i>
 ```

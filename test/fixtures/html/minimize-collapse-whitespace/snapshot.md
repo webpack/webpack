@@ -59,7 +59,8 @@ warning[246,247]:invalid-first-character-of-tag-name
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en"><head>
 	<title>Collapse   test</title>
 </head>
 <body>

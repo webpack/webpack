@@ -25,7 +25,11 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg><rect style="padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"/></svg>
+<svg
+  ><rect
+    style="padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"
+  /></svg
+>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -38,4 +42,10 @@ warning[0,5]:expected-doctype-but-got-start-tag
 
 ```
 <svg><rect style=padding:0 /></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><rect style="padding-top:0;padding-right:0;padding-bottom:0;padding-left:0"/></svg>
 ```

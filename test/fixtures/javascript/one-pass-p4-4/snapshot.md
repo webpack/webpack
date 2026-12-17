@@ -231,7 +231,7 @@ function noSSR(initializer, options) {
     return initializer(options);
   }
   var loading = options.loading;
-  return function() {
+  return function () {
     return loading;
   };
 }

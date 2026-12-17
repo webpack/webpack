@@ -30,7 +30,9 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<style>a{color:red}</style><style>b{color:blue}</style><script>a()</script><script>b()</script>
+<style
+  >a{color:red}</style
+><style>b{color:blue}</style><script>a()</script><script>b()</script>
 ```
 
 ## prints {"mode":"minify","mergeStyles":true,"mergeScripts":true}: code
@@ -38,4 +40,16 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <style>a{color:red}b{color:blue}</style><script>a()
 ;b()</script>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<style>a{color:red}</style><style>b{color:blue}</style><script>a()</script><script>b()</script>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<style>a{color:red}</style><style>b{color:blue}</style><script>a()</script><script>b()</script>
 ```

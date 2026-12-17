@@ -23,12 +23,6 @@ warning[21,36]:unexpected-doctype warning[36,42]:two-heads-are-not-better-than-o
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><head></head>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html><head></head>
 ```
 

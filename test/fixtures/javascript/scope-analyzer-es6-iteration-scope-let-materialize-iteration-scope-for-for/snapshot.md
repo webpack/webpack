@@ -54,7 +54,7 @@ Program[0,154] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     let i = 20;
     let obj = {};
     for (let { i, j, k } = obj; i < okok; ++i) {

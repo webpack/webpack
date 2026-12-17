@@ -112,7 +112,7 @@ class A {
     return this.#own + this["#field"];
   }
 }
-var a = new A;
+var a = new A();
 console.log(
   Object.keys(a).join(),
   A["#static"],

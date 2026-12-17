@@ -75,9 +75,10 @@ function run(count) {
 run(1);
 run(0);
 console.log("done");
+
 var ticks = 2;
 console.log(
-  !function() {
+  !function () {
     if (ticks-- <= 0) return;
     "x".charAt(0);
   }(),

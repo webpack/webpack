@@ -30,7 +30,7 @@ Program[0,45] sourceType="module"
 ```
 function f() {
   (
-    function(o) {
+    function (o) {
       for (;;) g(o);
     }
   )([1]);

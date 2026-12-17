@@ -473,24 +473,23 @@ Program[0,1677] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     let result;
     var prefix = 1;
     prefix++;
     let C;
-    C =
-      class {
-        field=typeof C;
-        constructor(a) {
-          this.x = a;
-        }
-      };
+    C = class {
+      field=typeof C;
+      constructor(a) {
+        this.x = a;
+      }
+    };
     result = [prefix, C.name, new C(3).x, new C(4).field];
     console.log(JSON.stringify(result));
   }
 )();
 (
-  function() {
+  function () {
     let result;
     var seen = [];
     let C;
@@ -500,47 +499,44 @@ Program[0,1677] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     let result;
     var seen = [];
     let C;
-    C =
-      class {
-        [(seen.push(typeof C), "method")]() {}
-      };
+    C = class {
+      [(seen.push(typeof C), "method")]() {}
+    };
     result = [seen, C.name];
     console.log(JSON.stringify(result));
   }
 )();
 (
-  function() {
+  function () {
     let result;
     let C;
-    C =
-      class {
-        static observed=typeof C;
-      };
+    C = class {
+      static observed=typeof C;
+    };
     result = [C.name, C.observed];
     console.log(JSON.stringify(result));
   }
 )();
 (
-  function() {
+  function () {
     let result;
     var seen = [];
     let C;
-    C =
-      class {
-        static {
-          seen.push(typeof C);
-        }
-      };
+    C = class {
+      static {
+        seen.push(typeof C);
+      }
+    };
     result = [seen, C.name];
     console.log(JSON.stringify(result));
   }
 )();
 (
-  function() {
+  function () {
     let result;
     var seen = [];
     try {
@@ -565,7 +561,7 @@ Program[0,1677] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     let result;
     var seen = [];
     let C;
@@ -580,18 +576,17 @@ Program[0,1677] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     let result;
     var seen = [];
     function f(flag) {
       if (flag) seen.push("prefix");
       let C;
-      C =
-        class {
-          constructor(x) {
-            this.x = x;
-          }
-        };
+      C = class {
+        constructor(x) {
+          this.x = x;
+        }
+      };
       seen.push(C.name);
       return new C(4).x;
     }

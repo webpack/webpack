@@ -27,11 +27,17 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[15,16]:unexpected-char-
 ## prints {"mode":"beautify"}: code
 
 ```
-<template><col> <col></template>
+<template><col /> <col /></template>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 <template><col>a b<col></template>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<template><col> <col></template>
 ```

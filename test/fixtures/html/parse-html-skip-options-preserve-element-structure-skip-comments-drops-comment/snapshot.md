@@ -19,7 +19,7 @@ Document[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><!-- c --><p></p>
+<!doctype html><!-- c --><p></p>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -48,4 +48,10 @@ Document[0,32]
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[25,32] name="p" name[26,27] content[28,28] startTag[25,28] endTag[28,32]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><!-- c --><p></p>
 ```

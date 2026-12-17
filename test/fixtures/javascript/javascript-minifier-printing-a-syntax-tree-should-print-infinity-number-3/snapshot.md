@@ -70,7 +70,7 @@ try {
   console.log(e.name);
 }
 try {
-  new Number.NEGATIVE_INFINITY;
+  new Number.NEGATIVE_INFINITY();
 } catch (e) {
   console.log(e.name);
 }

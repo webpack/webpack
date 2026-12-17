@@ -281,7 +281,7 @@ negated(0, 0, 0);
 console.log(
   looped([3, 1, 4, -1, 5]),
   looped([]),
-  [[1, 1], [1, 0], [0, 1]].map(pair => kept(pair[0], pair[1]))
+  [[1, 1], [1, 0], [0, 1]].map((pair) => kept(pair[0], pair[1]))
 );
 function stays(a, b) {
   if (a) if (b) console.log("stays b"); else if (a > 1) console.log("stays a");

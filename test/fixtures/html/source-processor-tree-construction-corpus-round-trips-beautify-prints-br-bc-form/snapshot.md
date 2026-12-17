@@ -29,13 +29,13 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[19,26]:end-tag-too-early
 ## prints {"mode":"beautify"}: code
 
 ```
-<br>BC<form>D<div>EF</div></form>G
+<br />BC<form>D<div>EF</div></form>G
 ```
 
 ## prints {"mode":"beautify","fragmentContext":"template"}: code
 
 ```
-<br>BC<form>D<div>E</div></form>FG
+<br />BC<form>D<div>E</div></form>FG
 ```
 
 ## parses {"options":{"fragmentContext":"template","scripting":true}}: tree
@@ -62,4 +62,10 @@ warning[19,26]:end-tag-too-early-ignored warning[27,33]:unexpected-end-tag
 
 ```
 <br>BC<form>D<div>E</form>F</div>G
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<br>BC<form>D<div>EF</div></form>G
 ```

@@ -29,7 +29,7 @@ Program[0,42] sourceType="module"
 a();
 1,
 22,
-function() {
+function () {
   work();
 }();
 ```

@@ -139,7 +139,8 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[1584,1585]:invalid-first
 ## prints {"mode":"beautify"}: code
 
 ```
-<pre>--------------------------------------------------------------------------------
+<pre>
+--------------------------------------------------------------------------------
 
 
                                       *         *       *
@@ -176,13 +177,16 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[1584,1585]:invalid-first
 
 </pre>
 <pre>     Foo     Bar     </pre>
-<pre>     Foo     Bar
+<pre>
+     Foo     Bar
 </pre>
 <pre>Foo     Bar
 </pre>
-<pre>     Foo     Bar</pre>
+<pre>
+     Foo     Bar</pre>
 <figure role="img" aria-labelledby="cow-caption">
-  <pre>___________________________
+  <pre>
+___________________________
 < I'm an expert in my field. >
 ---------------------------
      \   ^__^
@@ -197,15 +201,21 @@ ___________________________
   </figcaption>
 </figure>
 <pre
-  data-attr-1="foo" data-attr-2="foo" data-attr-3="foo" data-attr-4="foo"
-  data-attr-5="foo" data-attr-6="foo"
->     Foo     Bar
+  data-attr-1="foo"
+  data-attr-2="foo"
+  data-attr-3="foo"
+  data-attr-4="foo"
+  data-attr-5="foo"
+  data-attr-6="foo"
+>
+     Foo     Bar
 </pre>
 <div>
   <div>
     <div>
       <div>
-        <pre>          ______
+        <pre>
+          ______
           STRING
           ______
         </pre>
@@ -221,25 +231,29 @@ ___________________________
   <pre><!--Comments-->
   </pre></details>
 
-<details><pre>  <!--Comments-->
+<details><pre>
+  <!--Comments-->
 </pre>
 </details>
 
 <!-- #6028 -->
 <pre><br></pre>
-<PRE><HR></PRE>
+<pre><HR></pre>
 <pre><br/></pre>
-<PRE><HR/></PRE>
+<pre><HR/></pre>
 <pre><br /></pre>
-<PRE><HR /></PRE>
+<pre><HR /></pre>
 <pre><span></span></pre>
-<PRE><DIV></DIV></PRE>
-<pre><br/>long long long text long long long text long long long text long long long text <br></pre>
-<pre><br>long long long text long long long text long long long text long long long text <BR/></pre>
+<pre><DIV></DIV></pre>
+<pre
+  ><br/>long long long text long long long text long long long text long long long text <br></pre>
+<pre
+  ><br>long long long text long long long text long long long text long long long text <BR/></pre>
 
 <!-- #15982 -->
 <div>
-<pre>  Content
+<pre>
+  Content
 </pre>
 </div>
 

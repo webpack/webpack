@@ -34,10 +34,12 @@ Program[0,132] sourceType="module"
 ```
 for (;;) foo;
 [];
+
 for (;;) foo;
 foo;
 for (;;) foo();
 [];
+
 for (;;) foo;
 ```
 

@@ -24,11 +24,17 @@ warning[0,36]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input popovertargetaction="TOGGLE">
+<input popovertargetaction="TOGGLE" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input popovertargetaction=toggle>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input popovertargetaction="TOGGLE">
 ```

@@ -39,7 +39,7 @@ Program[0,84] sourceType="module"
 
 ```
 (this.x++).toString();
-new (r++);
+new (r++)();
 (x++)();
 const uuid = String(this._uuidCounter++);
 ```

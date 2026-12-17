@@ -40,11 +40,23 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<select><option>A</option></select><option>B<select><option>C</option></select></option><option>D<select><option>E</option></select></option><option>F<select><option>G</option></select></option>
+<select
+  ><option>A</option></select
+><option
+  >B<select><option>C</option></select></option
+><option
+  >D<select><option>E</option></select></option
+><option>F<select><option>G</option></select></option>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <select><option>A</select><option>B<select><option>C</select><option>D<select><option>E</select><option>F<select><option>G</select>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<select><option>A</option></select><option>B<select><option>C</option></select></option><option>D<select><option>E</option></select></option><option>F<select><option>G</option></select></option>
 ```

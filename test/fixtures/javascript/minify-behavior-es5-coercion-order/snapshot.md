@@ -167,14 +167,14 @@ Program[0,695] sourceType="module"
 var events = [];
 function value(label, number) {
   return {
-    valueOf: function() {
+    valueOf: function () {
       events.push(label + ":value");
       return number;
     },
-    toString: function() {
+    toString: function () {
       events.push(label + ":string");
       return label;
-    }
+    },
   };
 }
 var first = value("first", 2);
@@ -183,17 +183,16 @@ console.log(first + second, first < second, first == 2);
 var object = {};
 object[first] = second;
 console.log(object.first === second, String(first), Number(second));
-var broken =
-  {
-    valueOf: function() {
-      events.push("bad:value");
-      return {};
-    },
-    toString: function() {
-      events.push("bad:string");
-      return {};
-    }
-  };
+var broken = {
+  valueOf: function () {
+    events.push("bad:value");
+    return {};
+  },
+  toString: function () {
+    events.push("bad:string");
+    return {};
+  },
+};
 try {
   console.log(+broken);
 } catch (error) {

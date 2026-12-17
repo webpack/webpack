@@ -30,7 +30,7 @@ Program[0,63] sourceType="module"
 
 ```
 if (
-  function() {
+  function () {
       return 1;
     } &&
     1

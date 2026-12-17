@@ -104,23 +104,23 @@ function step() {
   return ++count;
 }
 for (
-  ;function() {
+  ;function () {
     console.log("for test", count);
   }();
 ) break;
 while (
-  function() {
+  function () {
     console.log("while test", step());
     return 1;
   }()
 ) break;
 for (
-  function() {
+  function () {
     step();
   }(); step();
 ) break;
 for (
-  var i = 0; function() {
+  var i = 0; function () {
     console.log("declared", i);
   }();
 ) break;

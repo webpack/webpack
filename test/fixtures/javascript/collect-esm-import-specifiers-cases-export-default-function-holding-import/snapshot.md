@@ -19,7 +19,7 @@ Program[0,52] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export default function() {
+export default function () {
   return import("./a");
 }
 ```

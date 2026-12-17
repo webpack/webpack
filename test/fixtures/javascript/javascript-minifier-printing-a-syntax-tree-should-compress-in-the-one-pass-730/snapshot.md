@@ -215,7 +215,7 @@ function m(z) {
 function n() {
   if (0) var w;
   (
-    function() {
+    function () {
       var w;
     }
   )();

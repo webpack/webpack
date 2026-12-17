@@ -97,7 +97,7 @@ function name() {
   return "abc";
 }
 console.log(
-  function() {
+  function () {
     return "ab";
   }()
     .length,
@@ -105,13 +105,13 @@ console.log(
   name().length
 );
 console.log(
-  function(a) {
+  function (a) {
     return "ab";
   }(f(1))
     .length
 );
 console.log(
-  function() {
+  function () {
     f(2);
     return "ab";
   }()

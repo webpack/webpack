@@ -33,7 +33,7 @@ Program[0,50] sourceType="module"
 
 ```
 x = a ? b : {} / 2;
-x = a ? b : function() {} / 2;
+x = a ? b : function () {} / 2;
 ```
 
 ## prints {"mode":"minify"}: code

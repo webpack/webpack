@@ -34,7 +34,7 @@ Program[0,176] sourceType="module"
 
 ```
 console.log(
-  function() {
+  function () {
     var unsetName;
     return Object.keys({ [unsetName]: 1 });
   }()

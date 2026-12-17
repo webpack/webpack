@@ -19,11 +19,17 @@ Program[0,14] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(x => 1) ** 2;
+((x) => 1) ** 2;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 (x=>1)**2;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+(x => 1) ** 2;
 ```

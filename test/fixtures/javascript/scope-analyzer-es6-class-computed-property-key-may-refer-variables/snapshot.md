@@ -35,7 +35,7 @@ Program[0,147] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var yuyushiki = 42;
     (
       class {

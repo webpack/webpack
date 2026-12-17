@@ -110,10 +110,10 @@ Object.defineProperty(
     set(value) {
       hits += value;
     },
-    configurable: true
+    configurable: true,
   }
 );
-(function() {}).y = 2;
+(function () {}).y = 2;
 (() => 0).y = 3;
 Object.defineProperty(
   Function["prototype"],
@@ -122,10 +122,10 @@ Object.defineProperty(
     set(value) {
       hits += value;
     },
-    configurable: true
+    configurable: true,
   }
 );
-(function() {}).z = 4;
+(function () {}).z = 4;
 console.log(hits);
 delete Function.prototype.y;
 delete Function.prototype.z;

@@ -31,7 +31,8 @@ warning[339,344]:expected-doctype-but-got-start-tag
      I'm adding the test case anyway to demonstrate the brokenness and ensure
      that if a future changes fixes it, it'll be obvious from the PR diff that
      the fix happened.
-     Remove this comment if and when we fix it! --><div>bla bla
+     Remove this comment if and when we fix it! -->
+<div>bla bla
 
 
 </div>
@@ -41,22 +42,6 @@ warning[339,344]:expected-doctype-but-got-start-tag
 ## prints {"mode":"minify"}: code
 
 ```
-<div>bla bla
-
-
-</div>
-
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<!-- At the time of adding this test, the cursor positioning we end up with
-     here seems clearly wrong.
-     I'm adding the test case anyway to demonstrate the brokenness and ensure
-     that if a future changes fixes it, it'll be obvious from the PR diff that
-     the fix happened.
-     Remove this comment if and when we fix it! -->
 <div>bla bla
 
 

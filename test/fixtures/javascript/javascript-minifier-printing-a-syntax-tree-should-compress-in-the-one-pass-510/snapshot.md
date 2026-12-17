@@ -87,7 +87,7 @@ var c;
 (c ? o.f : o.f)("w");
 (c ? foo : foo)`t`;
 (c() ? foo : foo)`v`;
-new (c ? F : F);
+new (c ? F : F)();
 (c ? a : b)`u`;
 ```
 

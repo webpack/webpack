@@ -71,29 +71,44 @@ Program[0,224] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-`\nMixed tabs and spaces:\n${() => {
+`
+Mixed tabs and spaces:
+${() => {
   a;
-}}\n \t${() => {
+}}
+ 	${() => {
   a;
-}}\n  \t${() => {
+}}
+  	${() => {
   a;
-}}\n   \t${() => {
+}}
+   	${() => {
   a;
-}}\n    \t${() => {
+}}
+    	${() => {
   a;
-}}\n     \t${() => {
+}}
+     	${() => {
   a;
-}}\n      \t${() => {
+}}
+      	${() => {
   a;
-}}\n       \t${() => {
+}}
+       	${() => {
   a;
-}}\n        \t${() => {
+}}
+        	${() => {
   a;
-}}\n\nTabs:\n\t${() => {
+}}
+
+Tabs:
+	${() => {
   a;
-}}\n\t\t${() => {
+}}
+		${() => {
   a;
-}}\n`;
+}}
+`;
 ```
 
 ## prints {"mode":"minify"}: code

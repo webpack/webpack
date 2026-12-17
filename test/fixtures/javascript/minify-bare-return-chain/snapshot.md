@@ -180,7 +180,7 @@ for (var d = 0; d < 2; d++) {
       chooseEffect(
         d,
         a,
-        function() {
+        function () {
           console.log("effect");
           return "value";
         }

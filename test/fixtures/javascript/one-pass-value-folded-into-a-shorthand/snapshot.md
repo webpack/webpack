@@ -157,11 +157,9 @@ function twice() {
   let value = make("f");
   return { value: value, copy: value };
 }
-passed(
-  function(object) {
-    log.push(object.value);
-  }
-);
+passed(function (object) {
+  log.push(object.value);
+});
 console.log(pair(), swapped(), twice(), log);
 ```
 

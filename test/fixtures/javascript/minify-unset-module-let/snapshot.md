@@ -113,7 +113,7 @@ export function run(value) {
   return late ? late(value) : value;
 }
 sites(1);
-install(value => value * 2);
+install((value) => value * 2);
 console.log(run(2));
 ```
 

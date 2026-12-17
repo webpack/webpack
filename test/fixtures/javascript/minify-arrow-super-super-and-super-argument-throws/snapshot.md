@@ -168,7 +168,7 @@ Program[0,468] sourceType="module"
       }
     }
     for (mode = 0; mode < 2; mode++) try {
-      new Outer;
+      new Outer();
     } catch (error) {
       events.push(error.message);
     }

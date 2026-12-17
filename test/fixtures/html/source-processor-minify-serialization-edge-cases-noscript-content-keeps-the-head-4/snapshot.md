@@ -32,7 +32,9 @@ warning[41,42]:incorrectly-closed-comment warning[42,46]:char-in-head-noscript w
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><head><noscript><!-- a --!>PASS<!-- b --></noscript> <title>t</title></head><p>x</p>
+<!doctype html><head
+  ><noscript><!-- a --!>PASS<!-- b --></noscript> <title>t</title></head
+><p>x</p>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -200,12 +200,11 @@ const argsOptEligible =
           ) &&
         parentPath.node === grandparentPath.node.callee
     );
-const foo =
-  () => !!(
-      Number.isInteger(deleted.version) && Number.isInteger(inserted.version) &&
-      deleted.version >= 0 &&
-      inserted.version >= 0 && deleted.version !== inserted.version
-    );
+const foo = () => !!(
+    Number.isInteger(deleted.version) && Number.isInteger(inserted.version) &&
+    deleted.version >= 0 &&
+    inserted.version >= 0 && deleted.version !== inserted.version
+  );
 ```
 
 ## prints {"mode":"minify"}: code

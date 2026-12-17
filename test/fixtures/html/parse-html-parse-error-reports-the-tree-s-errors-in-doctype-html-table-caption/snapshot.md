@@ -25,7 +25,7 @@ warning[41,51]:unexpected-end-tag warning[51,51]:expected-closing-tag-but-got-eo
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><table><caption></caption></table>
+<!doctype html><table><caption></caption></table>
 ```
 
 ## prints {"mode":"minify"}: code

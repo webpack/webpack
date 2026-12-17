@@ -37,12 +37,10 @@ Program[0,174] sourceType="module"
 ```
 function a() {
   function b() {
-    queryThenMutateDOM(
-      () => {
-        title =
-          SomeThing.call(root, "someLongStringThatPushesThisTextReallyFar")[0];
-      }
-    );
+    queryThenMutateDOM(() => {
+      title =
+        SomeThing.call(root, "someLongStringThatPushesThisTextReallyFar")[0];
+    });
   }
 }
 ```

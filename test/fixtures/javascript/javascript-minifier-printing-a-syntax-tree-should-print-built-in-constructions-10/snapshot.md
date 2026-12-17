@@ -59,11 +59,11 @@ Program[0,118] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [new Object, Object(), new Object];
+x = [new Object(), Object(), new Object()];
 Object().a = 1;
-(new Object).b = 1;
+(new Object()).b = 1;
 f = () => Object();
-g = () => (new Object).c;
+g = () => (new Object()).c;
 h = a ? Object() : [];
 ```
 

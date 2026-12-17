@@ -237,18 +237,16 @@ var target = {};
 function typeOf(value) {
   if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") {
     target.helper =
-      typeOf =
-        function(value) {
-          return typeof value;
-        };
+      typeOf = function (value) {
+        return typeof value;
+      };
     target.helper.default = target.helper;
     target.helper.__esModule = true;
   } else {
     target.helper =
-      typeOf =
-        function(value) {
-          return value === null ? "null" : typeof value;
-        };
+      typeOf = function (value) {
+        return value === null ? "null" : typeof value;
+      };
     target.helper.default = target.helper;
     target.helper.__esModule = true;
   }

@@ -18,7 +18,7 @@ Program[0,28] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (async of => 1; ;) break;
+for (async (of) => 1; ;) break;
 ```
 
 ## prints {"mode":"minify"}: code

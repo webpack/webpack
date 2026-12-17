@@ -174,7 +174,7 @@ function chosen(node, other) {
 }
 function keptForClosure(node) {
   if (node.x) return node = make(1), node;
-  return function() {
+  return function () {
     return node;
   };
 }

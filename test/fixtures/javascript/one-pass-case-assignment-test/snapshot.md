@@ -204,7 +204,7 @@ function one(x) {
 one(1);
 one(2);
 (
-  function(b) {
+  function (b) {
     switch (1) {
       case b = 1:
       console.log(b);
@@ -215,12 +215,11 @@ one(2);
     }
   }
 )(1);
-var o =
-  {
-    set v(value) {
-      console.log("set", value);
-    }
-  };
+var o = {
+  set v(value) {
+    console.log("set", value);
+  },
+};
 function member(x) {
   switch (x) {
     case o.v = 2:

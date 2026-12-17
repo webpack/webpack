@@ -1,0 +1,4 @@
+[
+	{ "mode": "beautify", "printWidth": 30, "source": "input.js" },
+	{ "mode": "beautify", "format": { "comments": "all" } }
+]

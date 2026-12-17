@@ -26,11 +26,17 @@ warning[18,33]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<!--[if !IE]><!--><link href="x"><!--<![endif]-->
+<!--[if !IE]><!--><link href="x" /><!--<![endif]-->
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <!--[if !IE]><!--><link href=x><!--<![endif]-->
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--[if !IE]><!--><link href="x"><!--<![endif]-->
 ```

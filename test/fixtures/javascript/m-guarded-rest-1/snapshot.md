@@ -53,7 +53,7 @@ function a() {
 function b() {
   if (c) return;
   if (
-    void function() {
+    void function () {
       c;
     }()
   ) {

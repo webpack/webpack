@@ -76,9 +76,11 @@ Document[0,719]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html class="no-js" lang="en"><head>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
+<!doctype html>
+<html class="no-js" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
     <title>Title</title>
   </head>
   <body>
@@ -94,7 +96,9 @@ Document[0,719]
 
     <!-- prettier-ignore -->
     <ul
-      ><li> First  </li><li>Second<i>1</i><div><div>String</div></div></li></ul>
+      ><li> First  </li
+      ><li>Second<i>1</i><div><div>String</div></div></li
+    ></ul>
 
     <!-- prettier-ignore -->
     <div>
@@ -113,9 +117,9 @@ Document[0,719]
 
     <!-- prettier-ignore -->
     <br />
-  
+  </body>
+</html>
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

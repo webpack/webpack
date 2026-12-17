@@ -74,11 +74,9 @@ function f(g) {
   var y = g();
   for (;c();) if (b()) var q = y; else break;
 }
-f(
-  function() {
-    return 1;
-  }
-);
+f(function () {
+  return 1;
+});
 console.log(n);
 ```
 

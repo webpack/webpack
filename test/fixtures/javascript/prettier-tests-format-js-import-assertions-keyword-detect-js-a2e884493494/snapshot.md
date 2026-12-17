@@ -41,7 +41,9 @@ Program[0,321] sourceType="module"
 ```
 import "./test.json"assert{ type: "json" };
 import { default as b } from "./test.json"assert{ type: "json" };
+
 export { default as e } from "./test.json"assert{ type: "json" };
+
 export * from "./test.json"assert{
   type: "json"
 };

@@ -21,7 +21,8 @@ Program[0,51] sourceType="module"
 
 ```
 () => x;
-x => {};
+
+(x) => {};
 ```
 
 ## prints {"mode":"minify"}: code

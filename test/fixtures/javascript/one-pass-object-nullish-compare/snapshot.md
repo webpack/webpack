@@ -203,7 +203,7 @@ Program[0,904] sourceType="module"
 
 ```
 var log = [];
-log.push({} == null, [] === void 0, null != function() {}, /a/ !== undefined);
+log.push({} == null, [] === void 0, null != function () {}, /a/ !== undefined);
 const options = { value: 42 };
 log.push(options);
 log.push(options == null ? void 0 : options.value);

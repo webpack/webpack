@@ -55,20 +55,17 @@ Program[0,191] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-of("test").pipe(throwIfEmpty()).subscribe(
-  {
-    error(err) {
-      thrown = err;
-    }
-  }
-);
-of("test").pipe(throwIfEmpty()).subscribe(
-  {
-    get foo() {
-      bar();
-    }
-  }
-);
+of("test").pipe(throwIfEmpty()).subscribe({
+  error(err) {
+    thrown = err;
+  },
+});
+
+of("test").pipe(throwIfEmpty()).subscribe({
+  get foo() {
+    bar();
+  },
+});
 ```
 
 ## prints {"mode":"minify"}: code

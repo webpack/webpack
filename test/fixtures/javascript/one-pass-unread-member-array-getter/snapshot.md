@@ -60,7 +60,7 @@ Object.defineProperty(
     get() {
       console.log("array getter");
       return 1;
-    }
+    },
   }
 );
 function key() {

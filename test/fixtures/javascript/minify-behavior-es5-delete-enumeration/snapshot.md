@@ -191,7 +191,7 @@ console.log(keys.join("|"));
 Object.defineProperty(object, "fixed", { value: 6, configurable: false });
 console.log(delete object.fixed, object.fixed);
 (
-  function() {
+  function () {
     "use strict";
     try {
       delete object.fixed;

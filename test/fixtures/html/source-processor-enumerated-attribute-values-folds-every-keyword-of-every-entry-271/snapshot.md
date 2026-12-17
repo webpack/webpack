@@ -24,11 +24,17 @@ warning[0,30]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<link crossorigin="anonymous">
+<link crossorigin="anonymous" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <link crossorigin=anonymous>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<link crossorigin="anonymous">
 ```

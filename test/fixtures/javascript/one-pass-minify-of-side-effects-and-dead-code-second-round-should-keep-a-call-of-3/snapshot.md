@@ -39,10 +39,9 @@ Program[0,77] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-globalThis.String =
-  function(v) {
-    return "S" + v;
-  };
+globalThis.String = function (v) {
+  return "S" + v;
+};
 var x = 1;
 console.log(String("a" + x));
 ```

@@ -62,23 +62,30 @@ Program[0,478] sourceType="module"
 function function_declaration() {
   return 42;
 }
+
 (
   function named() {
     return 42;
   }
 )();
+
 (
-  function() {
+  function () {
     return 42;
   }
 )();
-export default function() {
+export default function () {
   return 42;
 }
-a = { foo() {}, bar: function() {} };
+
+a = {
+  foo() {},
+  bar: function () {},
+};
+
 class A {
   foo() {}
-  bar=function() {};
+  bar=function () {};
 }
 ```
 

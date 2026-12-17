@@ -40,7 +40,9 @@ Document[0,319]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html><body>
+<!doctype html>
+<html>
+  <body>
     <template id="card">
       <section class="card"><slot></slot></section>
     </template>
@@ -49,9 +51,9 @@ Document[0,319]
         <div xmlns="http://www.w3.org/1999/xhtml">xhtml text</div>
       </foreignObject>
     </svg>
-  
+  </body>
+</html>
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -69,23 +71,4 @@ Document[0,319]
   
 
 </body></html>
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<!doctype html>
-<html>
-  <body>
-    <template id="card">
-      <section class="card"><slot></slot></section>
-    </template>
-    <svg viewBox="0 0 10 10">
-      <foreignObject width="10" height="10">
-        <div xmlns="http://www.w3.org/1999/xhtml">xhtml text</div>
-      </foreignObject>
-    </svg>
-  </body>
-</html>
-
 ```

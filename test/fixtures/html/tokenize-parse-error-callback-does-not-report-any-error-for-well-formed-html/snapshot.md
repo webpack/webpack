@@ -18,11 +18,17 @@ Document[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><body>hi</body></html>
+<!doctype html><html><body>hi</body></html>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <!doctype html><body>hi</body></html>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><html><body>hi</body></html>
 ```

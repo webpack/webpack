@@ -482,6 +482,7 @@ function helloWorld() {
     ]
   );
 }
+
 function helloWorldWithReact() {
   React.useEffect(() => {}, [props.value]);
   React.useEffect(
@@ -501,6 +502,7 @@ function helloWorldWithReact() {
     ]
   );
 }
+
 function MyComponent(props) {
   useEffect(
     () => {
@@ -508,12 +510,15 @@ function MyComponent(props) {
     },
     []
   );
+
   return null;
 }
+
 function Comp1() {
   const { firstName, lastName } =
     useMemo(() => parseFullName(fullName), [fullName]);
 }
+
 function Comp2() {
   const { firstName, lastName } =
     useMemo(
@@ -533,6 +538,7 @@ function Comp2() {
       ]
     );
 }
+
 function Comp3() {
   const { firstName, lastName } =
     useMemo(
@@ -552,6 +558,7 @@ function Comp3() {
       [foo, bar, baz]
     );
 }
+
 function Comp4() {
   const { firstName, lastName } =
     useMemo(
@@ -562,9 +569,11 @@ function Comp4() {
       [foo, bar, baz]
     );
 }
+
 function Comp5() {
   const { firstName, lastName } = useMemo(() => func(), [foo]);
 }
+
 function Component1() {
   useImperativeHandle(ref, () => {}, []);
   useImperativeHandle(ref, () => {}, [props.value]);
@@ -586,6 +595,7 @@ function Component1() {
     ]
   );
 }
+
 function Component2() {
   React.useImperativeHandle(ref, () => {}, []);
   React.useImperativeHandle(ref, () => {}, [props.value]);
@@ -607,6 +617,7 @@ function Component2() {
     ]
   );
 }
+
 function Component3() {
   useImperativeHandle(ref, () => {}, []);
 }

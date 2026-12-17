@@ -31,10 +31,32 @@ warning[0,14]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-length 600020, sha256 6844de1625ca24f0
-<div id=outer><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>
+length 720023, sha256 61a4d97427499b0d
+<div id="outer"
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><
 …
-p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p></div>
+><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p
+  ><p><b>x</b></p></div
+>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -57,4 +79,13 @@ b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x</b><p><b>x
 ```
 enter 14
 exit 600020
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 600020, sha256 6844de1625ca24f0
+<div id=outer><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>
+…
+p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p></div>
 ```

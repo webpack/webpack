@@ -23,11 +23,17 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[0,6]:non-void-html-eleme
 ## prints {"mode":"beautify"}: code
 
 ```
-<div/></div>
+<div /></div>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <div></div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<div/></div>
 ```

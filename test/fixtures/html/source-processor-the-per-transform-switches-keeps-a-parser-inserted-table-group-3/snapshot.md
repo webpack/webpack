@@ -27,7 +27,7 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<table><colgroup><col></colgroup><colgroup><col></colgroup></table>
+<table><colgroup><col /></colgroup><colgroup><col /></colgroup></table>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -40,4 +40,10 @@ warning[0,7]:expected-doctype-but-got-start-tag
 
 ```
 <table><colgroup><col></colgroup><col></table>
+```
+
+## prints {"mode":"minify","transforms":{"removeOptionalTags":false}}: code
+
+```
+<table><colgroup><col></colgroup><colgroup><col></colgroup></table>
 ```

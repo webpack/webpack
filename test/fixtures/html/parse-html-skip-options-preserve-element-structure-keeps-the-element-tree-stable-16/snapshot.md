@@ -25,7 +25,7 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg>cdata text<rect/></svg>
+<svg>cdata text<rect /></svg>
 ```
 
 ## parses {"options":{"skip":{"text":true}}}: tree
@@ -76,4 +76,10 @@ Document[0,40]
 
 ```
 <svg><![CDATA[cdata text]]><rect/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg>cdata text<rect/></svg>
 ```

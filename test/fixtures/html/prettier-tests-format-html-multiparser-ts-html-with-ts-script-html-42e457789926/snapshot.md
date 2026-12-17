@@ -25,7 +25,9 @@ Document[0,264]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
     <script lang="ts">
     type X = { [
         K in keyof Y
@@ -40,10 +42,10 @@ Document[0,264]
     }
     </script>
 </head>
-<body>
+<body></body>
+</html>
 
 
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

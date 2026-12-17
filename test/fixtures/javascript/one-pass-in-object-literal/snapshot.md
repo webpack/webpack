@@ -162,6 +162,7 @@ let asked = { a: 1 };
 "x" in asked, 1 in asked;
 console.log("a" in asked);
 "x" in { a: 1 };
+
 "x" in { a: console.log("runs") };
 /x/  in { a: 1 };
 String(console.log("key")) in { a: 1 };

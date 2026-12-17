@@ -79,7 +79,9 @@ text
 >
 text
 </span>
-<span class="a">text</span><span class="a">text</span><span class="a">text</span><span class="a">text</span><span class="a">text</span>
+<span class="a">text</span><span class="a">text</span><span class="a"
+  >text</span
+><span class="a">text</span><span class="a">text</span>
 
 ```
 

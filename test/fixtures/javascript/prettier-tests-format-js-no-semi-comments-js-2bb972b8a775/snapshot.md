@@ -66,14 +66,18 @@ Program[0,257] sourceType="module"
 ```
 let error = new Error(response.statusText);
 [].response = response;
+
 x;
 [].response = response;
+
 x;
+
 [].response = response;
 {
   let foo;
   [foo] = [1];
 }
+
 {
   let foo = 42;
   [foo] = [1];

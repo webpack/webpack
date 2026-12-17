@@ -27,7 +27,7 @@ warning[0,7]:expected-doctype-but-got-start-tag
 
 ```
 <table><colgroup>
-	<col></colgroup></table>
+	<col /></colgroup></table>
 ```
 
 ## prints {"mode":"minify"}: code

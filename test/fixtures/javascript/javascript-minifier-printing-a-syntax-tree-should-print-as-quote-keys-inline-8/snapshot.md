@@ -35,7 +35,7 @@ Program[0,48] sourceType="module"
 
 ```
 var a = b, c = d.e;
-f(a, g, new h);
+f(a, g, new h());
 i`x`;
 ```
 

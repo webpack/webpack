@@ -25,7 +25,7 @@ warning[0,35]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img decoding="ZzCustomZz" alt="a">
+<img decoding="ZzCustomZz" alt="a" />
 ```
 
 ## prints {"mode":"minify"}: code
@@ -38,4 +38,10 @@ warning[0,35]:expected-doctype-but-got-start-tag
 
 ```
 <img decoding=ZzCustomZz alt=a>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<img decoding="ZzCustomZz" alt="a">
 ```

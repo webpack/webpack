@@ -180,7 +180,7 @@ function show(value) {
   return value.name;
 }
 function declared() {
-  var made = function() {};
+  var made = function () {};
   return show(made);
 }
 function classes() {
@@ -192,34 +192,31 @@ function arrows() {
   return [made][0].name;
 }
 function properties() {
-  var made = function() {};
+  var made = function () {};
   return { other: made }.other.name;
 }
 function called() {
-  var made =
-    function() {
-      return "called";
-    };
+  var made = function () {
+    return "called";
+  };
   return made();
 }
 function tagged() {
-  var made = parts => parts[0];
+  var made = (parts) => parts[0];
   return made`tagged`;
 }
 function callee() {
-  var made =
-    function() {
-      return arguments.callee.name;
-    };
+  var made = function () {
+    return arguments.callee.name;
+  };
   return made();
 }
 function staticName() {
-  var made =
-    class {
-      static {
-        console.log("static", this.name);
-      }
-    };
+  var made = class {
+    static {
+      console.log("static", this.name);
+    }
+  };
   try {
     made();
   } catch (error) {

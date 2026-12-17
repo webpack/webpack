@@ -22,8 +22,8 @@ Program[0,33] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new (() => {});
-new (x => {});
+new (() => {})();
+new ((x) => {})();
 ```
 
 ## prints {"mode":"minify"}: code

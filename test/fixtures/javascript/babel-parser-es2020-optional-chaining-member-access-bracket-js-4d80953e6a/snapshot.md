@@ -52,10 +52,15 @@ Program[0,97] sourceType="module"
 
 ```
 obj?.[expr];
+
 obj?.[expr]?.[other];
+
 obj?.[true];
+
 obj?.[true]?.[true];
+
 obj.a?.[expr];
+
 obj.a?.[true];
 ```
 

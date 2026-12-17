@@ -113,7 +113,7 @@ Program[0,580] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function f() {
       return x + 1;
     }
@@ -127,7 +127,7 @@ Program[0,580] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     function f() {
       return y + 1;
     }
@@ -141,7 +141,7 @@ Program[0,580] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     function f() {
       return z + 1;
     }

@@ -26,17 +26,11 @@ Program[0,51] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var a = function() {}, b = class {}, c = () => {};
+var a = function () {}, b = class {}, c = () => {};
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 var a=function(){},b=class{},c=()=>{};
-```
-
-## prints {"mode":"copy"}: code
-
-```
-var a = function () {}, b = class {}, c = () => {};
 ```

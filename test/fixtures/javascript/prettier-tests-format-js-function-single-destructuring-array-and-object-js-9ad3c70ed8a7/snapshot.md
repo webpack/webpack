@@ -107,9 +107,9 @@ function StatelessFunctionalComponent1(
     searchFilters = null,
     title = "",
     items = []
-  } =
-    {}
+  } = {}
 ) {}
+
 function StatelessFunctionalComponent3(
   [
     isActive = true,
@@ -120,8 +120,7 @@ function StatelessFunctionalComponent3(
     searchFilters = null,
     title = "",
     items = []
-  ] =
-    []
+  ] = []
 ) {}
 ```
 

@@ -24,7 +24,7 @@ warning[2,3]:invalid-first-character-of-processing-instruction-target warning[6,
 ## prints {"mode":"beautify"}: code
 
 ```
-<? y?><r/></r>
+<? y?><r /></r>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,7 +25,7 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg><rect style="fill : &quot;a&quot;"/></svg>
+<svg><rect style="fill : &quot;a&quot;" /></svg>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -38,4 +38,10 @@ warning[0,5]:expected-doctype-but-got-start-tag
 
 ```
 <svg><rect style='fill:"a"'/></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><rect style="fill : &quot;a&quot;"/></svg>
 ```

@@ -58,13 +58,13 @@ Program[0,193] sourceType="module"
 
 ```
 (
-  function(value) {
+  function (value) {
     console.log(eval("value"));
     return arguments.length;
   }
 )(1, 2);
 (
-  function(value) {
+  function (value) {
     console.log(String("value"));
     return arguments.length;
   }

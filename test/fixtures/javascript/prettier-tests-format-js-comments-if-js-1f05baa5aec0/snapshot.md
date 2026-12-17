@@ -90,22 +90,27 @@ Program[0,746] sourceType="module"
 if (1) {
   false;
 } else if (2) true; else if (3) true; else if (4) {} else {}
+
 if (5) true;
+
 if (6) {
   true;
 } else if (7) true; else {
   true;
 }
+
 if (8) {
   true;
 } else if (9) true; else {
   true;
 }
+
 if (10) {
   true;
 } else if (11) true; else if (12) true; else if (13) true; else {
   true;
 }
+
 if (14) {
   true;
 } else if (15) true;

@@ -18,11 +18,11 @@ Document[0,36]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><textarea></textarea>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html><textarea></textarea>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><textarea></textarea>
 ```

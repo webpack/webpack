@@ -34,6 +34,7 @@ gql`
     	bar: String
   }
 `;
+
 gql`
 type Project {
     "Pattern: \`\${project}\`"
@@ -51,6 +52,7 @@ type Project {
     pattern: String
 }
 `;
+
 gql`
   """
   - \`

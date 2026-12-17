@@ -110,19 +110,16 @@ function select(accept, source) {
 for (const accepted of [false, true]) {
   for (const enabled of [false, true]) {
     console.log(
-      select(
-        () => accepted,
-        {
-          get enabled() {
-            console.log("test");
-            return enabled;
-          },
-          read() {
-            console.log("read");
-            return 2;
-          }
-        }
-      )
+      select(() => accepted, {
+        get enabled() {
+          console.log("test");
+          return enabled;
+        },
+        read() {
+          console.log("read");
+          return 2;
+        },
+      })
     );
   }
 }

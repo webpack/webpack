@@ -27,8 +27,9 @@ Program[0,62] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new (factory());
-(new factory)();
+new (factory())();
+(new factory())();
+
 new (factory())(factory());
 ```
 

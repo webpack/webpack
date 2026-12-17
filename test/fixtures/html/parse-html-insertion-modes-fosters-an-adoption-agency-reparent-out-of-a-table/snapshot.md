@@ -37,7 +37,9 @@ warning[22,26]:unexpected-cell-in-table-body warning[33,36]:unexpected-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><table><td><i>a</i><div><i>b<b>c</b></i><b>d</b></div><table></table></td></table>
+<!doctype html><table
+  ><td><i>a</i><div><i>b<b>c</b></i><b>d</b></div><table></table></td></table
+>
 ```
 
 ## prints {"mode":"minify"}: code

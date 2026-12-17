@@ -127,7 +127,7 @@ var log = [];
 ({} = []);
 ({} = false);
 ({} = "");
-({} = function() {});
+({} = function () {});
 try {
   ({} = null);
   log.push("wrong: null");

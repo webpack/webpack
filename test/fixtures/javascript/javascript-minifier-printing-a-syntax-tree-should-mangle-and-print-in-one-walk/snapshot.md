@@ -77,7 +77,7 @@ class A {
   }
   static #hidden() {}
 }
-print((new A).read());
+print((new A()).read());
 ```
 
 ## prints {"mode":"minify"}: code

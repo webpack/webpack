@@ -50,10 +50,9 @@ Program[0,156] sourceType="module"
 
 ```
 var state = 0;
-RegExp.prototype.toString =
-  function() {
-    return String(state);
-  };
+RegExp.prototype.toString = function () {
+  return String(state);
+};
 function next() {
   state = 1;
   return 0;

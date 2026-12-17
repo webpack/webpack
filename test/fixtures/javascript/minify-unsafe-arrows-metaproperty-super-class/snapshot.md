@@ -84,25 +84,23 @@ Program[0,211] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var F =
-  function() {
-    return new.target;
-  };
-console.log(new F === F);
+var F = function () {
+  return new.target;
+};
+console.log(new F() === F);
 class C {
   constructor() {}
 }
-console.log(new C instanceof C);
-var o =
-  {
-    __proto__: { x: 9 },
-    f() {
-      return super.x;
-    },
-    g: function() {
-      return 1;
-    }
-  };
+console.log(new C() instanceof C);
+var o = {
+  __proto__: { x: 9 },
+  f() {
+    return super.x;
+  },
+  g: function () {
+    return 1;
+  },
+};
 console.log(o.f(), o.g());
 ```
 

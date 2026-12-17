@@ -124,7 +124,7 @@ function h() {
   return 0;
 }
 f(
-  function(v, w) {
+  function (v, w) {
     console.log(v, w);
   },
   1

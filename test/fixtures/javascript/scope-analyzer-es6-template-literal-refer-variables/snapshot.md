@@ -41,7 +41,7 @@ Program[0,152] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     let i, j, k;
     function testing() {}
     let template = testing`testing ${i} and ${j}`;

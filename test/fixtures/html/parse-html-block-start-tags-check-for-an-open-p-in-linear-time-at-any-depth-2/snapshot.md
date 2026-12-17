@@ -29,10 +29,32 @@ warning[533,533]:expected-closing-tag-but-got-eof
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1153, sha256 7ccd47d03eda4302
-<!doctype html><body><p><button><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><di
+length 4273, sha256 54a0c124c7440ae0
+<!doctype html><body
+  ><p
+    ><button
+      ><div
+        ><div
+          ><div
+            ><div
+              ><div
+                ><div
+                  ><div
+                    ><div
+        
 …
-</div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></button></p></body>
+          ></div
+                    ></div
+                  ></div
+                ></div
+              ></div
+            ></div
+          ></div
+        ></div
+      ></button
+    ></p
+  ></body
+>
 ```
 
 ## prints {"mode":"minify"}: code

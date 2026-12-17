@@ -95,13 +95,12 @@ Program[0,391] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var holder =
-  {
-    name: "holder",
-    read() {
-      return this === undefined ? "unbound" : this.name;
-    }
-  };
+var holder = {
+  name: "holder",
+  read() {
+    return this === undefined ? "unbound" : this.name;
+  },
+};
 var empty = {};
 function call(object) {
   let method;

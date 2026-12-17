@@ -41,7 +41,7 @@ Program[0,114] sourceType="module"
 
 ```
 {
-  const f = function() {};
+  const f = function () {};
   function G() {
     return f;
   }

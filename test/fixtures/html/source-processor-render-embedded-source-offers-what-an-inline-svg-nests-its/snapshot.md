@@ -30,11 +30,38 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg viewBox="0 0 2 2"><style>.s { fill : red }</style><rect style="fill : red"/><script>var b = 2</script></svg>
+<svg viewBox="0 0 2 2"
+  ><style>.s { fill : red }</style
+  ><rect style="fill : red" /><script>var b = 2</script></svg
+>
 ```
 
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 css/embedded-stylesheet:".s { fill : red }" css/block-contents:"fill : red" javascript/script:"var b = 2" svg/foreign-element:"<svg viewBox=\"0 0 2 2\"><style>.s { fill : red }</style><rect style=\"fill : red\"/><script>var b = 2</script></svg>"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg viewBox="0 0 2 2"><style>.s { fill : red }</style><rect style="fill : red"/><script>var b = 2</script></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<svg viewBox="0 0 2 2"><style>.s { fill : red }</style><rect style="fill : red"/><script>var b = 2</script></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<svg viewBox="0 0 2 2"><style>.s { fill : red }</style><rect style="fill : red"/><script>var b = 2</script></svg>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg viewBox="0 0 2 2"><style>.s { fill : red }</style><rect style="fill : red"/><script>var b = 2</script></svg>
 ```

@@ -26,7 +26,7 @@ Program[0,49] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var [a, b, ...rest] = array;
   }
 )();

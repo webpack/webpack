@@ -76,19 +76,19 @@ Program[0,251] sourceType="module"
 
 ```
 console.log(
-  function(list) {
+  function (list) {
     list.length;
     return 1;
   }([1, 2])
 );
 console.log(
-  function(object) {
+  function (object) {
     object.x;
     return 2;
   }({ x: 1 })
 );
 console.log(
-  function(list) {
+  function (list) {
     arguments[0] = [3];
     list.length;
     return list;

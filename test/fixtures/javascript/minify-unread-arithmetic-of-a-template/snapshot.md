@@ -120,18 +120,16 @@ Program[0,339] sourceType="module"
 ```
 var log = [];
 var a = {};
-a[Symbol.toPrimitive] =
-  function() {
-    log.push("a");
-    return "a";
-  };
-var o =
-  {
-    valueOf: function() {
-      log.push("valueOf");
-      return 1;
-    }
-  };
+a[Symbol.toPrimitive] = function () {
+  log.push("a");
+  return "a";
+};
+var o = {
+  valueOf: function () {
+    log.push("valueOf");
+    return 1;
+  },
+};
 function foo() {
   log.push("foo");
   return o;

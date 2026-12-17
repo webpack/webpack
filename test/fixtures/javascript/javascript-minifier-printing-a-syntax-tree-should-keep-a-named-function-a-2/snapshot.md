@@ -42,7 +42,7 @@ result =
         m() {
           return eval("typeof f");
         }
-      }
+      }()
     ).m();
   }();
 ```

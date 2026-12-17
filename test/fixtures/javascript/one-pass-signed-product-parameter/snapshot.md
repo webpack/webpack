@@ -265,20 +265,15 @@ Program[0,959] sourceType="module"
 
 ```
 var v = [0, -0, 1, -7, NaN, Infinity, null, undefined, true, "", "foo", /foo/];
-v.forEach(
-  function(x) {
-    v.forEach(
-      function(y) {
-        console.log(+(x * y), +(x / y), +(x % y), -(x * y), -(x / y), -(x % y));
-      }
-    );
-  }
-);
+v.forEach(function (x) {
+  v.forEach(function (y) {
+    console.log(+(x * y), +(x / y), +(x % y), -(x * y), -(x / y), -(x % y));
+  });
+});
 function written(x, y) {
-  var set =
-    function() {
-      y = 5;
-    };
+  var set = function () {
+    y = 5;
+  };
   x.set = set;
   console.log(-(x * y), -(x % y));
 }
@@ -287,7 +282,7 @@ written(
     valueOf() {
       this.set();
       return 3;
-    }
+    },
   },
   2
 );
@@ -299,27 +294,25 @@ function dead(x, a = -(x * y), y) {
   return a;
 }
 try {
-  dead(
-    {
-      valueOf() {
-        console.log("valueOf");
-        return 1;
-      }
-    }
-  );
+  dead({
+    valueOf() {
+      console.log("valueOf");
+      return 1;
+    },
+  });
 } catch (e) {
   console.log(e.name);
 }
 var outer = 3;
 console.log(
-  function(x, y) {
+  function (x, y) {
     return [-(x * y)];
   }(
     {
       valueOf() {
         outer = 7;
         return 1;
-      }
+      },
     },
     outer
   )

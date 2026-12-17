@@ -81,16 +81,19 @@ switch (node && node.type) {
   prop = node.property;
   break;
 }
+
 switch (foo) {
   case "bar":
   doThing();
 }
+
 switch (foo) {
   case "bar":
   doThing();
   case "baz":
   doOtherThing();
 }
+
 switch (foo) {
   case "bar":
   {

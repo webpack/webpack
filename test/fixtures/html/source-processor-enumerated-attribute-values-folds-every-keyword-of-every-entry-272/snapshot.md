@@ -24,11 +24,17 @@ warning[0,36]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<link crossorigin="USE-CREDENTIALS">
+<link crossorigin="USE-CREDENTIALS" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <link crossorigin=use-credentials>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<link crossorigin="USE-CREDENTIALS">
 ```

@@ -28,7 +28,7 @@ Program[0,39] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var x = /a/ ?? h();
     g();
   }

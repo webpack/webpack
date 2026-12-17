@@ -134,7 +134,7 @@ function spreadClosure() {
   let value = "kept";
   (
     {
-      ...function() {
+      ...function () {
         value = "lost";
       }
     }
@@ -146,9 +146,9 @@ function prototypeClosure() {
   (
     {
       ...{
-        __proto__: function() {
+        __proto__: function () {
           value = "lost";
-        }
+        },
       }
     }
   );
@@ -156,13 +156,12 @@ function prototypeClosure() {
 }
 function liveClosure(run) {
   let value = "before";
-  const change =
-    () => {
-      value = "after";
-    };
+  const change = () => {
+    value = "after";
+  };
   (
     {
-      ...function() {
+      ...function () {
         value = "lost";
       }
     }
@@ -184,7 +183,7 @@ function evaluatedClosure() {
   );
   return value;
 }
-console.saved = change => change();
+console.saved = (change) => change();
 console.log(
   spreadClosure(),
   prototypeClosure(),

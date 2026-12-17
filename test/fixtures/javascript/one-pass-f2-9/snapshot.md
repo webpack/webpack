@@ -46,7 +46,7 @@ Program[0,156] sourceType="module"
 
 ```
 out.t =
-  new function() {
+  new function () {
     eval("this.n = arguments.length");
   }(1, 2);
 out.c =

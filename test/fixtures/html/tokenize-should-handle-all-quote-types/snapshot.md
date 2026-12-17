@@ -26,7 +26,7 @@ warning[0,21]:expected-doctype-but-got-start-tag warning[21,21]:expected-closing
 ## prints {"mode":"beautify"}: code
 
 ```
-<div a="1" b='2' c=3></div>
+<div a="1" b="2" c="3"></div>
 ```
 
 ## prints {"mode":"minify"}: code

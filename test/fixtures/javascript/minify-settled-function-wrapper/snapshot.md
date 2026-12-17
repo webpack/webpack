@@ -125,29 +125,30 @@ Program[0,453] sourceType="module"
 
 ```
 var events = [];
-Function.prototype.toString =
-  function() {
-    events.push(typeof this);
-    return "function";
-  };
+Function.prototype.toString = function () {
+  events.push(typeof this);
+  return "function";
+};
 var a = 1;
 a++;
-(function() {} || a || 3).toString();
+(function () {} || a || 3).toString();
 console.log(a);
 var c = 0;
 c += 1;
 (
-    function() {
+    function () {
       c = 1 + c;
     } || 9
   ).toString();
 console.log(c, events.join("|"));
+
 function unknown(flag) {
-  (flag || function() {}).toString();
+  (flag || function () {}).toString();
 }
 unknown(0);
+
 a++;
-(function() {} || a).toString();
+(function () {} || a).toString();
 console.log(a);
 ```
 

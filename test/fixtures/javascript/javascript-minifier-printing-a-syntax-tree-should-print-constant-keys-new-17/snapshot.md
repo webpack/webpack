@@ -56,18 +56,18 @@ Program[0,106] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     for (var i; ;) g(i);
   }
 )();
 (
-  function() {
+  function () {
     for (var i; ;) g(i);
   }
 )(),
 h();
 h(),
-function() {
+function () {
   for (var i; ;) g(i);
 }();
 ```

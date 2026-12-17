@@ -40,7 +40,7 @@ Program[0,69] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     class A {
       m() {
         class B {
@@ -48,7 +48,7 @@ Program[0,69] sourceType="module"
             return A;
           }
         }
-        return new B;
+        return new B();
       }
     }
     g();

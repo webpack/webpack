@@ -206,16 +206,16 @@ Program[0,825] sourceType="module"
 
 ```
 function a() {
-  return function(v) {
-    return function() {
+  return function (v) {
+    return function () {
       return v;
     };
   }("x")();
 }
 function b() {
-  return function() {
-    return function() {
-      return function() {
+  return function () {
+    return function () {
+      return function () {
         return 1;
       };
     }();
@@ -233,7 +233,7 @@ function d() {
     function closure() {
       return v;
     }
-    return function() {
+    return function () {
       return closure();
     };
   }
@@ -262,23 +262,21 @@ function h() {
   const s = (() => (k(), a.b))();
   return s();
 }
-const i =
-  () => {
-    (
-      function() {
-        if (p) q();
-        r();
-      }
-    )();
-  };
-const j =
-  () => {
-    x();
-    return function() {
-      let v = p();
-      r(v);
-    }();
-  };
+const i = () => {
+  (
+    function () {
+      if (p) q();
+      r();
+    }
+  )();
+};
+const j = () => {
+  x();
+  return function () {
+    let v = p();
+    r(v);
+  }();
+};
 ```
 
 ## prints {"mode":"minify"}: code

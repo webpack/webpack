@@ -35,12 +35,11 @@ Program[0,41] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-v =
-  function(a, b) {
-    "a" + +b;
-    "a" + ++b;
-    b++ + "a";
-  };
+v = function (a, b) {
+  "a" + +b;
+  "a" + ++b;
+  b++ + "a";
+};
 ```
 
 ## prints {"mode":"minify"}: code

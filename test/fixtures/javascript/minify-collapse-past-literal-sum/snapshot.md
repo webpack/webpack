@@ -104,12 +104,11 @@ function keepsRegExpSum(names) {
   var sorted = sortNames(names);
   error(/a/ + "b", sorted);
 }
-module.exports =
-  {
-    warnUnsafe: warnUnsafe,
-    keepsBigIntSum: keepsBigIntSum,
-    keepsRegExpSum: keepsRegExpSum
-  };
+module.exports = {
+  warnUnsafe: warnUnsafe,
+  keepsBigIntSum: keepsBigIntSum,
+  keepsRegExpSum: keepsRegExpSum,
+};
 ```
 
 ## prints {"mode":"minify"}: code

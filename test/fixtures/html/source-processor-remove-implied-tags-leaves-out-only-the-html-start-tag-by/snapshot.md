@@ -22,7 +22,10 @@ Document[0,89]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html><head><title>t</title></head><body><ul><li>a</li></ul></body></html>
+<!doctype html><html
+  ><head><title>t</title></head
+  ><body><ul><li>a</li></ul></body></html
+>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -53,4 +56,10 @@ Document[0,89]
 
 ```
 <!doctype html><title>t</title><ul><li>a</ul>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><html><head><title>t</title></head><body><ul><li>a</li></ul></body></html>
 ```

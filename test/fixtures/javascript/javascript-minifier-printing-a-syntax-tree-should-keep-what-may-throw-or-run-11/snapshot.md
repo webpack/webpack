@@ -33,11 +33,9 @@ Program[0,68] sourceType="module"
 ```
 class C extends B {
   constructor() {
-    t(
-      () => {
-        this;
-      }
-    );
+    t(() => {
+      this;
+    });
     super();
   }
 }

@@ -56,8 +56,9 @@ Program[0,137] sourceType="module"
 
 ```
 var re = /[/]\//g, s = /x/dgimsuy, v = /[a]/v;
-t = `a${b}c` + `\${x}` + `A` + String.raw`\n${x}\t`;
-u = `line\nbreak`;
+t = `a${b}c` + `\${x}` + `\u{41}` + String.raw`\n${x}\t`;
+u = `line
+break`;
 tag`\unicode`;
 ```
 

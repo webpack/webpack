@@ -30,7 +30,8 @@ Program[0,74] sourceType="module"
 
 ```
 function f() {
-  const g = true ? foo => {} : null;
+  const g = true ? (foo) => {} : null;
+
   const foo = "foo";
 }
 ```

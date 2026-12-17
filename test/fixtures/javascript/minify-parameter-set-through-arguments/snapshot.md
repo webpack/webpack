@@ -342,7 +342,7 @@ function f8(a) {
 }
 function f9(a) {
   var v =
-    function() {
+    function () {
       arguments[0] = 1;
     }();
   return a + v;

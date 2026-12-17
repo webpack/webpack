@@ -24,11 +24,17 @@ warning[0,21]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img loading="EAGER">
+<img loading="EAGER" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <img loading=eager>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<img loading="EAGER">
 ```

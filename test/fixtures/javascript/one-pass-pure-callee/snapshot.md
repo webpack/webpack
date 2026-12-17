@@ -122,7 +122,7 @@ new (String || Array)(arg(3));
 (pick() || Array)(arg(4));
 function made() {
   console.log("made");
-  return function() {
+  return function () {
     console.log("called");
   };
 }

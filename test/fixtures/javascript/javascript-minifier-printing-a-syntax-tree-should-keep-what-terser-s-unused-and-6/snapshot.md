@@ -22,7 +22,7 @@ Program[0,27] sourceType="module"
 
 ```
 h(
-  function() {
+  function () {
     return 1;
   }()
 );

@@ -33,7 +33,7 @@ Program[0,51] sourceType="module"
 
 ```
 (
-  function(NaN) {
+  function (NaN) {
     eval("");
     console.log(1 * "a", NaN);
   }

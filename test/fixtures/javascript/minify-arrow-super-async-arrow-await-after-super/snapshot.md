@@ -167,10 +167,10 @@ Program[0,425] sourceType="module"
         events.push("constructor");
       }
     }
-    new Outer;
+    new Outer();
     pending.then(
       () => console.log(events.join(",")),
-      error => console.log(error.name, events.join(","))
+      (error) => console.log(error.name, events.join(","))
     );
   }
 )();

@@ -24,7 +24,7 @@ warning[0,15]:expected-doctype-but-got-start-tag warning[15,15]:expected-closing
 ## prints {"mode":"beautify"}: code
 
 ```
-<a foo = 'bar'></a>
+<a foo="bar"></a>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -59,10 +59,10 @@ var seen = [];
 var c = 0;
 function f() {
   var u =
-    function() {
+    function () {
       c = 1;
     }(
-      void void function() {
+      void void function () {
         seen.push(1);
       }()
     );

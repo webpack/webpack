@@ -24,12 +24,6 @@ warning[31,31]:eof-in-head-noscript
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><head><noscript></noscript></head>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html><head><noscript></noscript></head>
 ```
 

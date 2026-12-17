@@ -56,14 +56,16 @@ Program[0,389] sourceType="module"
 
 ```
 module.exports =
-  Relay.createContainer(
-    { fragments: { nodes: ({ solution_type, time_frame }) => Relay.QL`
+  Relay.createContainer({
+    fragments: {
+      nodes: ({ solution_type, time_frame }) => Relay.QL`
         fragment on RelatedNode @relay(plural: true) {
           __typename
           ${OptimalSolutionsSection.getFragment("node", { solution_type: solution_type, time_frame: time_frame })}
         }
-      ` } }
-  );
+      `,
+    },
+  });
 ```
 
 ## prints {"mode":"minify"}: code

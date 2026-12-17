@@ -26,11 +26,17 @@ warning[0,37]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input disabled required type="text">
+<input disabled required type="text" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input disabled required type=text>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input disabled required type="text">
 ```

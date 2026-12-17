@@ -120,15 +120,14 @@ Program[0,595] sourceType="module"
 
 ```
 var log = [];
-var sink =
-  {
-    get push() {
-      log.push("getter");
-      return function(value) {
-        log.push(value);
-      };
-    }
-  };
+var sink = {
+  get push() {
+    log.push("getter");
+    return function (value) {
+      log.push(value);
+    };
+  },
+};
 function caught(run) {
   var e;
   try {
@@ -138,11 +137,9 @@ function caught(run) {
     sink.push(e);
   }
 }
-caught(
-  function() {
-    throw "boom";
-  }
-);
+caught(function () {
+  throw "boom";
+});
 function closed(run) {
   var e;
   try {
@@ -151,16 +148,14 @@ function closed(run) {
     e = error;
     sink.push(e);
   }
-  return function() {
+  return function () {
     return e;
   };
 }
 console.log(
-  closed(
-    function() {
-      throw "late";
-    }
-  )(),
+  closed(function () {
+    throw "late";
+  })(),
   log.join()
 );
 ```

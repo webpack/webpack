@@ -40,9 +40,9 @@ Program[0,70] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(...a) {})();
+(function (...a) {})();
 ((...a) => {})();
-(function(b, ...a) {})(f(), ...c);
+(function (b, ...a) {})(f(), ...c);
 x = 1;
 ```
 

@@ -18,7 +18,7 @@ Program[0,37] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export default function() {}
+export default function () {}
 foo;
 ```
 

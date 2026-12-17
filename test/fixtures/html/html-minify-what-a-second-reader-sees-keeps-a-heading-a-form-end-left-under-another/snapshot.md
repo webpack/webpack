@@ -32,5 +32,18 @@ warning[45,52]:end-tag-too-early-ignored warning[52,56]:unexpected-start-tag war
 ## prints {"mode":"beautify"}: code
 
 ```
+<!doctype html><body
+  ><math><mi><h2><form><h2></form><h2></h2><mglyph><xmp>&lt;b data-x&gt;</xmp>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><body><math><mi><h2><form><h2></form><h2></h2><mglyph><xmp>&lt;b data-x&gt;</xmp>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <!doctype html><body><math><mi><h2><form><h2></form><h2></h2><mglyph><xmp>&lt;b data-x&gt;</xmp>
 ```

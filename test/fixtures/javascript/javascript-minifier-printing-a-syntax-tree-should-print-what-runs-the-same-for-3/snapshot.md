@@ -79,7 +79,7 @@ Program[0,175] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-!function() {
+!function () {
   function foo(x) {
     console.log("foo", x);
     if (x) bar(x - 1);

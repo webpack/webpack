@@ -34,7 +34,12 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<table><tr><td><ul><li>a</li><script></script></ul></td><td><ul><li>b</li></ul></td></tr></table>
+<table
+  ><tr
+    ><td><ul><li>a</li><script></script></ul></td
+    ><td><ul><li>b</li></ul></td></tr
+  ></table
+>
 ```
 
 ## prints {"mode":"minify"}: code

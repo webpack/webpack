@@ -158,23 +158,19 @@ function picked(obj) {
   return obj.bar();
 }
 console.log(
-  picked(
-    {
-      bar: function() {
-        return 2;
-      }
-    }
-  )
+  picked({
+    bar: function () {
+      return 2;
+    },
+  })
 );
 function called(fn) {
   return fn();
 }
 console.log(
-  called(
-    function() {
-      return 42;
-    }
-  )
+  called(function () {
+    return 42;
+  })
 );
 var x = "outer";
 function hidden(fn) {
@@ -182,11 +178,9 @@ function hidden(fn) {
   return fn();
 }
 console.log(
-  hidden(
-    function() {
-      return x;
-    }
-  )
+  hidden(function () {
+    return x;
+  })
 );
 var n = 0;
 function after(a, b) {

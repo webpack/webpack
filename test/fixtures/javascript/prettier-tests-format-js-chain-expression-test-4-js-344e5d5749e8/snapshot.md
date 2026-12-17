@@ -114,29 +114,27 @@ Program[0,893] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export default params => (
+export default (params) => (
   {
     updateMany: (resource, params) => {
-      updateLocalStorage(
-        () => {
-          params.ids.forEach(
-            id => {
-              const index =
-                data.data.data.data.data[resource]?.findIndex(
-                  record => record.id == id
-                );
-              const index2 =
-                data.data.data.data.data[resource].findIndex(
-                  record => record.id == id
-                );
-              data[resource][index] =
-                { ...data[resource][index], ...params.data };
-            }
-          );
-        }
-      );
+      updateLocalStorage(() => {
+        params.ids.forEach((id) => {
+          const index =
+            data.data.data.data.data[resource]?.findIndex(
+              (record) => record.id == id
+            );
+          const index2 =
+            data.data.data.data.data[resource].findIndex(
+              (record) => record.id == id
+            );
+          data[resource][index] = {
+            ...data[resource][index],
+            ...params.data,
+          };
+        });
+      });
       return baseDataProvider.updateMany(resource, params);
-    }
+    },
   }
 );
 ```

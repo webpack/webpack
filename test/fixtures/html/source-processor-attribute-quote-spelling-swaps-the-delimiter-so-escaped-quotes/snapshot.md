@@ -24,11 +24,17 @@ warning[0,50]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img alt="say &quot;hi&quot; to &quot;them&quot;">
+<img alt='say "hi" to "them"' />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <img alt='say "hi" to "them"'>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<img alt="say &quot;hi&quot; to &quot;them&quot;">
 ```

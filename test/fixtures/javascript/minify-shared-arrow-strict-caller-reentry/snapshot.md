@@ -44,12 +44,11 @@ Program[0,92] sourceType="module"
 ```
 "use strict";
 (
-  function() {
-    const f =
-      x => {
-        g();
-        return x;
-      };
+  function () {
+    const f = (x) => {
+      g();
+      return x;
+    };
     console.log(f(2), f(2), reentryValue);
   }
 )();

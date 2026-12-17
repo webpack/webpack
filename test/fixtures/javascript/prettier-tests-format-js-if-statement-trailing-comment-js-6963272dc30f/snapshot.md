@@ -40,8 +40,10 @@ Program[0,166] sourceType="module"
 ```
 if (code === 92) {}
 if (code === 92) {}
+
 if (code === 92) {}
 if (code === 92) {}
+
 if (1) {
   a;
 }

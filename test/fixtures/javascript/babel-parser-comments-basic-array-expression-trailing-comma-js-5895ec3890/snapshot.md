@@ -31,7 +31,9 @@ Program[0,230] sourceType="module"
 
 ```
 const nonTrailing = ["One", "Two"];
+
 const trailingAfterComma = ["One", "Two"];
+
 const trailingAfterArray = ["One"];
 ```
 

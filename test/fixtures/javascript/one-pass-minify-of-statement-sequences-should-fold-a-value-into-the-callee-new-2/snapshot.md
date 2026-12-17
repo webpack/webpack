@@ -26,7 +26,7 @@ Program[0,40] sourceType="module"
 ```
 function m() {
   var t = class {};
-  return new t;
+  return new t();
 }
 ```
 

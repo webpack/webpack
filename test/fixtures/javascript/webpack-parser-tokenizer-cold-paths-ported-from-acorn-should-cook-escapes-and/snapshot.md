@@ -16,11 +16,11 @@ Program[0,15] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-`aABb`;
-```
-
-## prints {"mode":"copy"}: code
-
-```
 `a\x41\u{42}b`;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+`aABb`;
 ```

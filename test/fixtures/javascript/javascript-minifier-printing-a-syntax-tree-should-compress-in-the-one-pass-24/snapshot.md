@@ -87,7 +87,7 @@ Program[0,217] sourceType="module"
 ```
 function f() {
   var a = g(), b = 1, c = h(), d = k();
-  var e = function() {}.call(), o = { x: 1 }.x, q = m();
+  var e = function () {}.call(), o = { x: 1 }.x, q = m();
   return b + d;
 }
 function u() {

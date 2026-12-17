@@ -466,14 +466,14 @@ function halved(value) {
   return value.size / 2;
 }
 (
-  function() {
+  function () {
     if (counted()) return;
     log.push("counted");
     for (;log.length < 3;) log.push("loop");
   }
 )();
 (
-  function() {
+  function () {
     var value = make();
     if (halved(value)) return;
     log.push("halved");
@@ -481,9 +481,9 @@ function halved(value) {
   }
 )();
 (
-  function() {
+  function () {
     if (
-      function(value) {
+      function (value) {
         return value.size / 2;
       }(make())
     ) return;
@@ -492,42 +492,41 @@ function halved(value) {
   }
 )();
 (
-  function() {
+  function () {
     if (/a,b/.test("c")) return;
     log.push("regexp");
     for (;log.length < 9;) log.push("loop");
   }
 )();
-var holder =
-  {
-    test: function(pattern) {
-      return pattern.test("b");
-    },
-    check: function(text) {
-      return text === "b";
-    },
-    Box: function(pattern) {
-      this.ok = pattern.test("c");
-    }
-  };
+var holder = {
+  test: function (pattern) {
+    return pattern.test("b");
+  },
+  check: function (text) {
+    return text === "b";
+  },
+  Box: function (pattern) {
+    this.ok = pattern.test("c");
+  },
+};
 (
-  function() {
+  function () {
     if ((0, holder.test)(/a/)) return;
     log.push("head");
     for (;log.length < 11;) log.push("loop");
   }
 )();
 (
-  function() {
+  function () {
     if (holder.check(new holder.Box(/c/).ok ? "b" : "d")) return;
     log.push("string");
     for (;log.length < 13;) log.push("loop");
   }
 )();
 (
-  function() {
+  function () {
     if (
-      function() {
+      function () {
         return /{/.test("a");
       }()
     ) return;
@@ -536,16 +535,16 @@ var holder =
   }
 )();
 (
-  function() {
+  function () {
     if (["a", "b"].includes(log[0])) return;
     log.push("array");
     for (;log.length < 17;) log.push("loop");
   }
 )();
 (
-  function() {
+  function () {
     if (
-      function() {
+      function () {
         for (var i = 0; i < 2; i++) log.push("scan");
         return /{/.test("a");
       }()

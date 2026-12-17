@@ -25,7 +25,9 @@ warning[0,77]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p style="margin-top:1px;margin-right:1px;margin-bottom:1px;margin-left:1px">x</p>
+<p style="margin-top:1px;margin-right:1px;margin-bottom:1px;margin-left:1px"
+  >x</p
+>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -38,4 +40,10 @@ warning[0,77]:expected-doctype-but-got-start-tag
 
 ```
 <p style=margin:1px>x
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p style="margin-top:1px;margin-right:1px;margin-bottom:1px;margin-left:1px">x</p>
 ```

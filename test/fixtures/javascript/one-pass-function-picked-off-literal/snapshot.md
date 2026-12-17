@@ -187,16 +187,16 @@ function later(run) {
 later({ done: () => console.log("arrow") }.done);
 later(
   {
-    done: function() {
+    done: function () {
       console.log(typeof this);
-    }
+    },
   }.done
 );
 later(
   {
     done: function named() {
       console.log("named");
-    }
+    },
   }.done
 );
 console.log({ read: () => 1 }.read.name);
@@ -212,19 +212,19 @@ console.log(
     method() {
       return this.value;
     },
-    value: 5
+    value: 5,
   }.method()
 );
 new {
-  make: function() {
+  make: function () {
     console.log("made");
-  }
-}.make;
+  },
+}.make();
 var opened =
   {
-    read: function() {
+    read: function () {
       return 6;
-    }
+    },
   }.read;
 console.log(opened());
 ```

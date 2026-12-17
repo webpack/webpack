@@ -122,32 +122,38 @@ class Base {
   constructor() {}
 }
 class Derived extends Base {}
-const make = value => () => value;
-make(new Derived);
+const make = (value) => () => value;
+make(new Derived());
+
 class Implicit {}
 class Empty extends Implicit {}
-new Empty;
+new Empty();
+
 class Effect {
   constructor() {
     console.log("constructed");
   }
 }
 class WithEffect extends Effect {}
-new WithEffect;
+new WithEffect();
+
 class Changed extends Base {}
 Object.setPrototypeOf(Changed, Effect);
-new Changed;
+new Changed();
+
 try {
   class Invalid extends(() => {}){}
-  new Invalid;
+  new Invalid();
 } catch (error) {
   console.log(error.name);
 }
+
 class Commented {}
-new Commented;
+new Commented();
+
 class Middle extends Base {}
 class Leaf extends Middle {}
-new Leaf;
+new Leaf();
 ```
 
 ## prints {"mode":"minify"}: code

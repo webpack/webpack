@@ -142,23 +142,23 @@ Program[0,455] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new (a?.b);
-new (a.b?.c);
-new (a?.b.c);
-new a[b?.c];
-new (a?.b).c;
-new (a[b?.()]);
-new (a?.b).c;
-new ((a?.()).b);
-new (a?.());
-new (a.b.c?.());
-new (a.b?.c());
-new (a?.b.c());
-new (a(b?.c));
-new ((a?.b)());
-new ((a?.())());
+new (a?.b)();
+new (a.b?.c)();
+new (a?.b.c)();
+new a[b?.c]();
+new (a?.b).c();
+new (a[b?.()])();
+new (a?.b).c();
+new ((a?.()).b)();
+new (a?.())();
+new (a.b.c?.())();
+new (a.b?.c())();
+new (a?.b.c())();
+new (a(b?.c))();
+new ((a?.b)())();
+new ((a?.())())();
 new Foo(a?.b);
-new ((a?.b)?.c);
+new ((a?.b)?.c)();
 ```
 
 ## prints {"mode":"minify"}: code

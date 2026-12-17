@@ -30,11 +30,19 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<template><table><tbody><tr><td>x</td></tr></tbody><tfoot></tfoot></table></template>
+<template
+  ><table><tbody><tr><td>x</td></tr></tbody><tfoot></tfoot></table></template
+>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <template><table><tr><td>x<tfoot></table></template>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<template><table><tbody><tr><td>x</td></tr></tbody><tfoot></tfoot></table></template>
 ```

@@ -28,7 +28,7 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[16,20]:unexpected-cell-i
 ## prints {"mode":"beautify"}: code
 
 ```
-<table> 	<td>a</td></table>
+<table>&#32;&#9;<td>a</td></table>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -87,10 +87,4 @@ Document[0,34]
         childNodes: Element[16,26] name="tbody" name[17,19] content[20,26]
           childNodes: Element[16,26] name="tr" name[17,19] content[20,26]
             childNodes: Element[16,26] name="td" name[17,19] content[20,21] startTag[16,20] endTag[21,26]
-```
-
-## prints {"mode":"copy"}: code
-
-```
-<table>&#32;&#9;<td>a</td></table>
 ```

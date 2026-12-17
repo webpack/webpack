@@ -19,11 +19,11 @@ Document[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><div>hi</div>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html><div>hi</div>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><div>hi</div>
 ```

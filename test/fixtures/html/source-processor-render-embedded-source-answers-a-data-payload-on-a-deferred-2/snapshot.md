@@ -28,11 +28,38 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg><image href='data:application/json,{ }'/></svg><a href='data:application/json,{ }'>x</a>
+<svg><image href="data:application/json,{ }" /></svg><a
+  href="data:application/json,{ }"
+  >x</a
+>
 ```
 
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
 svg/foreign-element:"<svg><image href='data:application/json,{ }'/></svg>" json:"{ }"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg><image href='data:application/json,{ }'/></svg><a href='data:application/json,{ }'>x</a>
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"decline","async":true}}: code
+
+```
+<svg><image href='data:application/json,{ }'/></svg><a href='data:application/json,{ }'>x</a>
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<svg><image href='data:application/json,{ }'/></svg><a href='data:application/json,{ }'>x</a>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><image href='data:application/json,{ }'/></svg><a href='data:application/json,{ }'>x</a>
 ```

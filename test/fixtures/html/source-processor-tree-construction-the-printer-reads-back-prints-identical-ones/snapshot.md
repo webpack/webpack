@@ -31,7 +31,7 @@ warning[0,12]:expected-doctype-but-got-start-tag warning[49,49]:expected-closing
 ## prints {"mode":"beautify"}: code
 
 ```
-<b id=&amp;><b id=&amp;><b id=&amp;><b id=&amp;>c</b></b></b></b>
+<b id="&amp;"><b id="&amp;"><b id="&amp;"><b id="&amp;">c</b></b></b></b>
 ```
 
 ## prints {"mode":"minify"}: code

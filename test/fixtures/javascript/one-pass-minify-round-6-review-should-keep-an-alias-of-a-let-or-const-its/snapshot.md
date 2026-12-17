@@ -70,10 +70,9 @@ Program[0,160] sourceType="module"
 ```
 function a() {
   var x = y;
-  var g =
-    function() {
-      return x;
-    };
+  var g = function () {
+    return x;
+  };
   const y = 1;
   return g;
 }

@@ -19,8 +19,7 @@ error[44,44]:eof-in-qualified-rule
 ## prints {"mode":"beautify","as":"block-contents","source":"input.css"}: code
 
 ```
-content: "hello";
-font-family: "Open Sans";
+content: "hello"; font-family: "Open Sans"
 ```
 
 ## prints {"mode":"minify","as":"block-contents","source":"input.css"}: code

@@ -601,7 +601,7 @@ Program[0,2749] sourceType="module"
 function inTry(item) {
   try {
     (
-      function() {
+      function () {
         let parent = item.value;
         item.value = 2;
         console.log(parent, item.value);
@@ -618,7 +618,7 @@ function inFinally(item) {
     console.log("body");
   } finally {
     (
-      function() {
+      function () {
         let kept = item.value;
         console.log(kept, kept);
       }
@@ -630,7 +630,7 @@ inFinally({ value: 3 });
 function inIfElse(flag) {
   if (flag) {
     (
-      function() {
+      function () {
         console.log("first");
         for (var i = 0; i < flag; i++) console.log(i);
       }
@@ -644,7 +644,7 @@ inIfElse(0);
 function inIf(flag) {
   if (flag) {
     (
-      function() {
+      function () {
         console.log("first");
         for (var i = 0; i < flag; i++) console.log(i);
       }
@@ -657,7 +657,7 @@ inIf(0);
 function inLoop(count) {
   while (count--) {
     (
-      function() {
+      function () {
         console.log("one");
         console.log("two");
       }
@@ -671,25 +671,23 @@ function capturedInLoop(values) {
   for (var i = 0; i < values.length; i++) {
     var source = values[i];
     (
-      function() {
+      function () {
         var copy = source;
-        readers.push(
-          function() {
-            return copy;
-          }
-        );
+        readers.push(function () {
+          return copy;
+        });
       }
     )();
   }
   return readers;
 }
-console.log(capturedInLoop([4, 5]).map(read => read()));
-console.log(capturedInLoop([4, 5]).map(read => read()));
+console.log(capturedInLoop([4, 5]).map((read) => read()));
+console.log(capturedInLoop([4, 5]).map((read) => read()));
 function unsetInLoop(flags) {
   for (var i = 0; i < flags.length; i++) {
     if (flags[i] !== null) {
       (
-        function() {
+        function () {
           var value;
           if (flags[i]) value = i;
           console.log(value);
@@ -703,7 +701,7 @@ unsetInLoop([true, false]);
 function labeled(flag) {
   block: {
     (
-      function() {
+      function () {
         console.log("labeled");
         if (flag) console.log("flag");
       }
@@ -715,7 +713,7 @@ function labeled(flag) {
 labeled(true);
 labeled(false);
 (
-  function() {
+  function () {
     function moved() {
       let made = make(() => made);
       console.log(typeof made);

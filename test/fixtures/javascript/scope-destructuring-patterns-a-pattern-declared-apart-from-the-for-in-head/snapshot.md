@@ -34,7 +34,7 @@ Program[0,63] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var a, b, c;
     for ([a, b, c = d] in array) ;
   }

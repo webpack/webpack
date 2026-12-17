@@ -24,10 +24,26 @@ Document[0,840041]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 840041, sha256 4704a6c346dd52e5
-<!DOCTYPE html><html><body><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form
+length 1040048, sha256 15e28f2b375af153
+<!doctype html><html
+  ><body
+    ><form><p>x</p></form
+    ><form><p>x</p></form
+    ><form><p>x</p></form
+    ><form><p>x</p></form
+    ><form><p>x</p></form
+    ><form><p>x</p></form
+    ><form><p>
 …
-rm><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form></body></html>
+    ><form><p>x</p></form
+    ><form><p>x</p></form
+    ><form><p>x</p></form
+    ><form><p>x</p></form
+    ><form><p>x</p></form
+    ><form><p>x</p></form
+    ><form><p>x</p></form></body
+  ></html
+>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -245,4 +261,13 @@ length 720035, sha256 dfc9f196799cd797
 -form
 -body
 -html
+```
+
+## prints {"mode":"copy"}: code
+
+```
+length 840041, sha256 4704a6c346dd52e5
+<!DOCTYPE html><html><body><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form
+…
+rm><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form><form><p>x</p></form></body></html>
 ```

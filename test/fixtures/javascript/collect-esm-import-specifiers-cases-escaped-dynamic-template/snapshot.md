@@ -17,11 +17,11 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import(`./aAB\n`);
-```
-
-## prints {"mode":"copy"}: code
-
-```
 import(`./a\x41\u{42}\n`);
+```
+
+## prints {"mode":"minify"}: code
+
+```
+import(`./aAB\n`);
 ```

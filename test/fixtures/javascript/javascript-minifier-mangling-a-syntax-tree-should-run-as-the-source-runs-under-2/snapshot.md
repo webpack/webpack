@@ -55,7 +55,7 @@ Program[0,147] sourceType="module"
 
 ```
 result =
-  function() {
+  function () {
     var n = 4;
     function h() {
       var a = 1, b = 2;

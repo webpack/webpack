@@ -23,7 +23,8 @@ Program[0,96] sourceType="module"
 
 ```
 let data;
-const c = data => {};
+
+const c = (data) => {};
 ```
 
 ## prints {"mode":"minify"}: code

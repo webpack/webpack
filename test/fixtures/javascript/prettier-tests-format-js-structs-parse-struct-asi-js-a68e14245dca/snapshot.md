@@ -26,6 +26,7 @@ Program[0,50] sourceType="module"
 struct;
 NotStructId;
 {}
+
 export default struct;
 {}
 ```

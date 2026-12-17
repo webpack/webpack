@@ -35,6 +35,7 @@ Program[0,403] sourceType="module"
 
 ```
 const { graphql } = require("react-relay");
+
 graphql`
  mutation     MarkReadNotificationMutation(
     $input
@@ -42,6 +43,7 @@ graphql`
   )
 { markReadNotification(data: $input ) { notification {seenState} } }
 `;
+
 graphql.experimental`
  mutation     MarkReadNotificationMutation(
     $input

@@ -54,14 +54,19 @@ Program[0,272] sourceType="module"
 
 ```
 for (x in y) ;
+
 for (x in y) ;
 for (x in y) ;
 for (x in y) ;
+
 for (x in y) ;
+
+for (x of y) ;
+
 for (x of y) ;
 for (x of y) ;
 for (x of y) ;
-for (x of y) ;
+
 for (x of y) ;
 ```
 

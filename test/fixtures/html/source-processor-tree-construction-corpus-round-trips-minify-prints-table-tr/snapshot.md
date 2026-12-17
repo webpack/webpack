@@ -27,7 +27,7 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[11,20]:unexpected-end-ta
 ## prints {"mode":"beautify"}: code
 
 ```
-<br><table><tr></tr></table><p></p></html>
+<br /><table><tr></tr></table><p></p></html>
 ```
 
 ## prints {"mode":"minify"}: code

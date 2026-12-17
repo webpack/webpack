@@ -33,7 +33,7 @@ Program[0,63] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     console.log(1);
   }
 ).call(this);

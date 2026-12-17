@@ -193,7 +193,7 @@ Program[0,1054] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     "use strict";
     if (Math) {
       function log() {
@@ -253,7 +253,7 @@ Program[0,1054] sourceType="module"
   }
 )();
 (
-  function() {
+  function () {
     {
       function annex() {
         console.log("annex");

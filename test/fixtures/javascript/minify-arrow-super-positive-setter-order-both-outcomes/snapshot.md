@@ -144,16 +144,14 @@ Program[0,347] sourceType="module"
     }
     class Outer extends Base {
       constructor() {
-        use(
-          () => {
-            super();
-            test() ? this.k = 1 : this.k = 2;
-          }
-        );
+        use(() => {
+          super();
+          test() ? this.k = 1 : this.k = 2;
+        });
       }
     }
-    new Outer;
-    new Outer;
+    new Outer();
+    new Outer();
     console.log(events.join(","));
   }
 )();

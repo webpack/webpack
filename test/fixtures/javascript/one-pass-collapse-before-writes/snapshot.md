@@ -221,7 +221,7 @@ log(readAgain());
 function closure() {
   var value = next();
   log(value);
-  return function() {
+  return function () {
     value = 7;
   };
 }

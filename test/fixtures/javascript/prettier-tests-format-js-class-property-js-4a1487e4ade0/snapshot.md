@@ -59,10 +59,11 @@ Program[0,332] sourceType="module"
 class A {
   foobar=1 + 2;
 }
+
 class B {
   someInstanceProperty=this.props.foofoofoofoofoofoo && this.props.barbarbarbar;
   someInstanceProperty2={
-    foo: this.props.foofoofoofoofoofoo && this.props.barbarbarbar
+    foo: this.props.foofoofoofoofoofoo && this.props.barbarbarbar,
   };
   someInstanceProperty3="foo";
 }

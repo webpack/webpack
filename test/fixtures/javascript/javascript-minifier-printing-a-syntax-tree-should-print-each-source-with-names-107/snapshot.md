@@ -37,7 +37,8 @@ Program[0,104] sourceType="module"
 
 ```
 "use asm";
-x = 1.50 + 0x10 + `a\nb`;
+x = 1.50 + 0x10 + `a
+b`;
 function f() {
   "use asm";
   return 1.50;

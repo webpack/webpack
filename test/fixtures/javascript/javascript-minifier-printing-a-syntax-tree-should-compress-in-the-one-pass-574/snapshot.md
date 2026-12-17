@@ -130,7 +130,7 @@ function h() {
   if (x) return void g(); else k();
 }
 function i() {
-  return void function() {
+  return void function () {
     g();
   }();
 }
@@ -145,11 +145,10 @@ function l() {
   return g(), void 0;
 }
 f = () => void g();
-f =
-  () => {
-    h();
-    return void g();
-  };
+f = () => {
+  h();
+  return void g();
+};
 class C {
   m() {
     return void g();

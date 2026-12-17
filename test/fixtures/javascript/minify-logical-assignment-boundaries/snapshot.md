@@ -186,13 +186,12 @@ function scoped(flag) {
 }
 function assigned(flag) {
   const target = {};
-  const key =
-    {
-      toString() {
-        console.log("key");
-        return "value";
-      }
-    };
+  const key = {
+    toString() {
+      console.log("key");
+      return "value";
+    },
+  };
   if (flag) target[key] = (console.log("right"), 3);
   console.log(target.value);
 }

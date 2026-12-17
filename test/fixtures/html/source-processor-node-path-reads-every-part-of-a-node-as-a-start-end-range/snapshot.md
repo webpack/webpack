@@ -30,7 +30,7 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div id=a>x</div><p>y<br></p><p>z</p>
+<div id="a">x</div><p>y<br /></p><p>z</p>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,11 +24,17 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[12,12]:expected-closing-
 ## prints {"mode":"beautify"}: code
 
 ```
-<select><hr></select>
+<select><hr /></select>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 <select><hr>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<select><hr></select>
 ```

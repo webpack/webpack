@@ -46,7 +46,7 @@ console.log(
   [1][0].toString(),
   [this][0] === this,
   [
-    function() {
+    function () {
       return 2;
     }()
   ][0]

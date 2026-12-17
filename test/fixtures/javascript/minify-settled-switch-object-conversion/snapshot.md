@@ -67,13 +67,12 @@ Program[0,175] sourceType="module"
 
 ```
 let events = [];
-let i =
-  {
-    valueOf() {
-      events.push("valueOf");
-      return 1;
-    }
-  };
+let i = {
+  valueOf() {
+    events.push("valueOf");
+    return 1;
+  },
+};
 switch (true) {
   case i == 3:
   events.push("bad");

@@ -132,7 +132,7 @@ do {
 } while (0);
 do {
   (
-    function() {
+    function () {
       for (k in o) break;
     }
   )();

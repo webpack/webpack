@@ -105,7 +105,8 @@ Program[0,318] sourceType="module"
 
 ```
 const foo = "string";
-console.log(new Array);
+
+console.log(new Array());
 console.log(new Array(0));
 console.log(new Array(1));
 console.log(new Array(11));

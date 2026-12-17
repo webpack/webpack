@@ -26,11 +26,17 @@ warning[0,18]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p alt='x' hidden>y</p>
+<p alt="x" hidden>y</p>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <p alt=x hidden>y
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p alt='x' hidden>y</p>
 ```

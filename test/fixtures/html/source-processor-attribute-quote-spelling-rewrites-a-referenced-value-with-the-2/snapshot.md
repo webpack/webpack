@@ -24,7 +24,7 @@ warning[0,39]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type="&#x54;&#x45;&#x58;&#x54;">
+<input type="&#x54;&#x45;&#x58;&#x54;" />
 ```
 
 ## prints {"mode":"minify"}: code
@@ -37,4 +37,10 @@ warning[0,39]:expected-doctype-but-got-start-tag
 
 ```
 <input type="text">
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="&#x54;&#x45;&#x58;&#x54;">
 ```

@@ -116,10 +116,12 @@ if (OFF) {
   function hoisted() {}
 }
 console.log(typeof kept, typeof hoisted);
+
 if (1) console.log("taken"); else {
   function other() {}
 }
 console.log(typeof other);
+
 function inner() {
   if (0) {
     function local() {}
@@ -127,6 +129,7 @@ function inner() {
   return typeof local;
 }
 console.log(inner());
+
 if (0) {
   let blocked;
   {
@@ -134,6 +137,7 @@ if (0) {
   }
 }
 console.log(typeof blocked);
+
 if (0) {
   async function later() {}
 }

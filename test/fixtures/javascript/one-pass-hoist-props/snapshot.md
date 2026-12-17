@@ -495,38 +495,37 @@ Program[0,2403] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-!function() {
+!function () {
   var options = { key: "some string" };
-  var read =
-    function() {
-      return options.key;
-    };
+  var read = function () {
+    return options.key;
+  };
   console.log(read(), read());
 }();
-!function() {
+!function () {
   var flags = { a: 1 };
   console.log(
-    function() {
+    function () {
       if (flags.a) return "PASS";
     }()
   );
 }();
-!function() {
+!function () {
   var table = [4, [{ a: -1, b: 5 }]];
   var other = [4, [{ a: -10, b: 5 }]];
   var unused = { first: table, second: other };
   console.log(table[1][0].a, other[1][0].a);
 }();
-!function() {
+!function () {
   var settings = { size: { width: 2, height: 3 } };
   console.log(settings.size.width * settings.size.height);
 }();
-!function() {
+!function () {
   var constants = { first: 1, second: 2 };
   constants.second;
   console.log(constants.first);
 }();
-!function() {
+!function () {
   function early() {
     return box.value;
   }
@@ -539,38 +538,38 @@ Program[0,2403] sourceType="module"
   var box = { value: "late" };
   console.log(early());
 }();
-!function() {
+!function () {
   var shared = { inner: { value: 1 } };
   var escaped = [shared.inner];
   escaped[0].value = 2;
   console.log(shared.inner.value);
 }();
-!function() {
+!function () {
   var written = { inner: { value: 1 } };
   written.inner.value++;
   console.log(written.inner.value);
 }();
-!function() {
+!function () {
   var removed = { inner: { value: 1 } };
   delete removed.inner.value;
   console.log(removed.inner.value);
 }();
-!function() {
+!function () {
   var plain = { a: { b: 1 } };
   Object.prototype.c = "from prototype";
   console.log(plain.a.c, plain.a.b);
   delete Object.prototype.c;
 }();
-!function() {
+!function () {
   var signs = [-1, 2];
   var x = 3;
   console.log(x - signs[0], signs[0] ** 2 === 1 ? "PASS" : "FAIL", signs[1]);
 }();
-!function() {
+!function () {
   var negatives = [-1, -2];
   console.log(negatives[0], [negatives[1]]);
 }();
-!function() {
+!function () {
   var tested = [1, 2];
   var gone = { list: tested };
   if (tested[0]) console.log("PASS");

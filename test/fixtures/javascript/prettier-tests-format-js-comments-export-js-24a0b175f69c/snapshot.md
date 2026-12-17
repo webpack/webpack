@@ -78,17 +78,23 @@ Program[0,408] sourceType="module"
 
 ```
 export {};
+
 export {};
+
 const foo = "";
 export { foo };
+
 const bar = "";
 export { bar };
+
 const fooo = "";
 const barr = "";
 export { fooo, barr };
+
 const foooo = "";
 const barrr = "";
 export { foooo, barrr as baz } from "foo";
+
 const fooooo = "";
 const barrrr = "";
 export { fooooo, barrrr as bazz };

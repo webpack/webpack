@@ -62,13 +62,12 @@ Program[0,159] sourceType="module"
 
 ```
 var steps = [],
-x =
-  {
-    valueOf() {
-      steps.push("convert");
-      return 2;
-    }
-  };
+x = {
+  valueOf() {
+    steps.push("convert");
+    return 2;
+  },
+};
 function side() {
   steps.push("side");
   return 3;

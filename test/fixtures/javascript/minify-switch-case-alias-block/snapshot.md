@@ -125,7 +125,7 @@ function nameOf(type) {
   return type.name || null;
 }
 console.log(
-  nameOf({ kind: 2, payload: { name: "inner" }, init: value => value })
+  nameOf({ kind: 2, payload: { name: "inner" }, init: (value) => value })
 );
 console.log(nameOf({ kind: 1, inner: { name: "wrapped" } }));
 ```

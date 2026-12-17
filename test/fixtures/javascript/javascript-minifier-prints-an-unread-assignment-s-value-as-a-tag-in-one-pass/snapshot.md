@@ -197,23 +197,19 @@ function k(o) {
   var t;
   return (t = o.f)`x`;
 }
-[a, b, c, d, e, h].forEach(
-  function(f) {
-    try {
-      f();
-    } catch (err) {
-      console.log(f.name, err.constructor.name);
-    }
+[a, b, c, d, e, h].forEach(function (f) {
+  try {
+    f();
+  } catch (err) {
+    console.log(f.name, err.constructor.name);
   }
-);
+});
 console.log(
-  k(
-    {
-      f: function() {
-        return this === undefined || this === globalThis;
-      }
-    }
-  )
+  k({
+    f: function () {
+      return this === undefined || this === globalThis;
+    },
+  })
 );
 ```
 

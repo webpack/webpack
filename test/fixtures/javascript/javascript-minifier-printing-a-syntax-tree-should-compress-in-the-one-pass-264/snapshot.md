@@ -72,7 +72,7 @@ function f(x) {
   if (x) {
     a();
     (
-      function() {
+      function () {
         if (x) b();
         c();
       }

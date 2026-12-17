@@ -442,10 +442,11 @@ warning[32,37]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<!-- unknown tag with colon --><div>
+<!-- unknown tag with colon -->
+<div>
 <foo:bar>
 <div> looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooog block </div>
-<div> block </div><DIV> BLOCK </DIV> <div> block </div><div> block </div><div> block </div>
+<div> block </div><div> BLOCK </div> <div> block </div><div> block </div><div> block </div>
 <pre> pre pr
 e</pre>
 <textarea> pre-wrap pr
@@ -466,7 +467,7 @@ e-wrap </html:textarea>
 <div>
 <foo:div>
 <div> looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooog block </div>
-<div> block </div><DIV> BLOCK </DIV> <div> block </div><div> block </div><div> block </div>
+<div> block </div><div> BLOCK </div> <div> block </div><div> block </div><div> block </div>
 <pre> pre pr
 e</pre>
 <textarea> pre-wrap pr
@@ -487,7 +488,7 @@ e-wrap </html:textarea>
 <div>
 <foo:span>
 <div> looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooog block </div>
-<div> block </div><DIV> BLOCK </DIV> <div> block </div><div> block </div><div> block </div>
+<div> block </div><div> BLOCK </div> <div> block </div><div> block </div><div> block </div>
 <pre> pre pr
 e</pre>
 <textarea> pre-wrap pr
@@ -508,7 +509,7 @@ e-wrap </html:textarea>
 <div>
 <foo-bar>
 <div> looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooog block </div>
-<div> block </div><DIV> BLOCK </DIV> <div> block </div><div> block </div><div> block </div>
+<div> block </div><div> BLOCK </div> <div> block </div><div> block </div><div> block </div>
 <pre> pre pr
 e</pre>
 <textarea> pre-wrap pr
@@ -529,7 +530,7 @@ e-wrap </html:textarea>
 <div>
 <div>
 <div> looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooog block </div>
-<div> block </div><DIV> BLOCK </DIV> <div> block </div><div> block </div><div> block </div>
+<div> block </div><div> BLOCK </div> <div> block </div><div> block </div><div> block </div>
 <pre> pre pr
 e</pre>
 <textarea> pre-wrap pr
@@ -548,7 +549,9 @@ e-wrap </html:textarea>
 
 <!-- #7236 -->
 <with:colon>
-  <div><h1> text  text  text  text  text  text  text  text  text  text  text  text  text  text </h1></div>
+  <div
+    ><h1> text  text  text  text  text  text  text  text  text  text  text  text  text  text </h1></div
+  >
   <script>
   const func = function() { console.log('Hello, there');}
   </script>
@@ -557,16 +560,20 @@ e-wrap </html:textarea>
 <!-- script like -->
 <with:colon>
 <style>.a{color:#f00}</style>
-  <SCRIPT>
+  <script>
   const func = function() { console.log('Hello, there');}
-  </SCRIPT>
-<STYLE>.A{COLOR:#F00}</STYLE>
-<html:script>const func = function() { console.log('Hello, there');}</html:script>
+  </script>
+<style>.A{COLOR:#F00}</style>
+<html:script
+    >const func = function() { console.log('Hello, there');}</html:script
+  >
 <html:style>.a{color:#f00}</html:style>
 <svg><style>.a{color:#f00}</style></svg>
 <svg><style>.a{color:#f00}</style></svg>
 </with:colon>
-<html:script>const func = function() { console.log('Hello, there');}</html:script>
+<html:script
+  >const func = function() { console.log('Hello, there');}</html:script
+>
 <html:style>.a{color:#f00}</html:style>
 
 ```

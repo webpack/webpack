@@ -28,11 +28,17 @@ warning[33,42]:cdata-in-html-content
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><!-- c --><a>x</a><![CDATA[ y ]]>z
+<!doctype html><!-- c --><a>x</a><![CDATA[ y ]]>z
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <!doctype html><a>x</a>z
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><!-- c --><a>x</a><![CDATA[ y ]]>z
 ```

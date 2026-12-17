@@ -126,7 +126,7 @@ var hits = 0;
       get x() {
         hits++;
         return 1;
-      }
+      },
     }
   }
 )?.x;
@@ -136,7 +136,7 @@ var hits = 0;
       get y() {
         hits++;
         return 1;
-      }
+      },
     }
   }
 ).y;
@@ -146,7 +146,7 @@ var hits = 0;
       get z() {
         hits++;
         return 1;
-      }
+      },
     }
   }
 ).z;
@@ -158,7 +158,7 @@ try {
       __proto__: {
         get t() {
           throw new Error("thrown");
-        }
+        },
       }
     }
   )?.t;

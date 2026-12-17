@@ -115,11 +115,10 @@ function j() {
 function k() {
   if (a) throw b; else throw b;
 }
-f =
-  () => {
-    if (a) throw b;
-    throw c;
-  };
+f = () => {
+  if (a) throw b;
+  throw c;
+};
 ```
 
 ## prints {"mode":"minify"}: code

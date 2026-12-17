@@ -23,12 +23,6 @@ warning[15,24]:unexpected-start-tag-ignored warning[24,29]:unexpected-start-tag-
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html>
 ```
 

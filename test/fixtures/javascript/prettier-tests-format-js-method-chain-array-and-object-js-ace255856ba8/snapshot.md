@@ -46,6 +46,7 @@ Program[0,45] sourceType="module"
 
 ```
 foo.a().b().c([n, o]);
+
 foo.a().b().c({ n: n, o: o });
 ```
 

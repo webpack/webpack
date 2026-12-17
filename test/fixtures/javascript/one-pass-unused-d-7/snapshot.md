@@ -131,11 +131,11 @@ function k(x) {
   return x;
 }
 function m(x) {
-  if (x) return function() {}();
+  if (x) return function () {}();
   return x;
 }
 function n(x) {
-  if (x) return function() {
+  if (x) return function () {
     g();
   }();
   return x;

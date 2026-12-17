@@ -16,7 +16,9 @@ Program[0,9] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-`a\nb\nc`;
+`a
+b
+c`;
 ```
 
 ## prints {"mode":"copy"}: code
@@ -24,4 +26,10 @@ Program[0,9] sourceType="module"
 ```
 `a\r
 b\rc`;
+```
+
+## prints {"mode":"minify"}: code
+
+```
+`a\nb\nc`;
 ```

@@ -16,7 +16,7 @@ Program[0,32] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export default (function() {});
+export default (function () {});
 ```
 
 ## prints {"mode":"minify"}: code
@@ -61,10 +61,4 @@ export default(function(){});
 
 ```
 export default(function(){});
-```
-
-## prints {"mode":"copy"}: code
-
-```
-export default (function () {});
 ```

@@ -23,11 +23,11 @@ error[13,13]:eof-in-doctype warning[0,13]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE a \r
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype a \r
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE a \r
 ```

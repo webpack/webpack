@@ -184,14 +184,12 @@ console.log(
   moo,
   f(),
   g(),
-  h(
-    {
-      get x() {
-        console.log("read");
-        return 1;
-      }
-    }
-  ),
+  h({
+    get x() {
+      console.log("read");
+      return 1;
+    },
+  }),
   k(1)
 );
 ```

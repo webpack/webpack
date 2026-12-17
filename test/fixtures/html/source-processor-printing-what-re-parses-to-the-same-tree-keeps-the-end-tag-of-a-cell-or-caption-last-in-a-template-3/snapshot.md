@@ -21,11 +21,17 @@ Document[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><template><li>a</li></template>
+<!doctype html><template><li>a</li></template>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <!doctype html><template><li>a</template>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><template><li>a</li></template>
 ```

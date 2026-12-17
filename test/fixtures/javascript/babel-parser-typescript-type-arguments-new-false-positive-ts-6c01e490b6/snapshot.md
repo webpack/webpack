@@ -18,7 +18,7 @@ Program[0,11] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new A < T;
+new A() < T;
 ```
 
 ## prints {"mode":"minify"}: code

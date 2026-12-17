@@ -154,13 +154,14 @@ function f3(b, c) {
 f1(1, 2);
 f2(3, 4);
 f3(5, 6);
+
 f1(0, 2);
 f1(
   {
     valueOf() {
       console.log("convert");
       return 2;
-    }
+    },
   },
   2
 );

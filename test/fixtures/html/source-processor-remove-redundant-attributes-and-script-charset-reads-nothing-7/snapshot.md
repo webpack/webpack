@@ -26,11 +26,17 @@ warning[4,5]:abrupt-closing-of-empty-comment warning[5,6]:expected-doctype-but-g
 ## prints {"mode":"beautify"}: code
 
 ```
-<!-->x<meta charset="utf-8">
+<!-->x<meta charset="utf-8" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x<meta charset=utf-8>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-->x<meta charset="utf-8">
 ```

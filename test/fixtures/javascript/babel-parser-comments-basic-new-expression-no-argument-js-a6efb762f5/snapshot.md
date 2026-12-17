@@ -16,7 +16,7 @@ Program[0,24] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new C;
+new C();
 ```
 
 ## prints {"mode":"copy"}: code
@@ -24,4 +24,10 @@ new C;
 ```
 new C /* 1 */ (/* 2 */)
 
+```
+
+## prints {"mode":"minify"}: code
+
+```
+new C;
 ```

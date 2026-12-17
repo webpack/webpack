@@ -77,17 +77,16 @@ Program[0,175] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let o =
-  {
-    get ref() {
-      console.log("get", this === o);
-      return {
-        run() {
-          console.log("run", this === o);
-        }
-      };
-    }
-  };
+let o = {
+  get ref() {
+    console.log("get", this === o);
+    return {
+      run() {
+        console.log("run", this === o);
+      },
+    };
+  },
+};
 function test(o) {
   let t;
   0 || (t = o.ref) != null && t.run() || console.log("fallback");

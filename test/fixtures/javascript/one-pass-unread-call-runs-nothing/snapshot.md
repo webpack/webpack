@@ -155,7 +155,7 @@ Program[0,647] sourceType="module"
 ```
 var A = 1;
 (
-  function() {
+  function () {
     var b = typeof C !== "undefined";
     var c = 4;
     if (b) {
@@ -165,27 +165,26 @@ var A = 1;
     }
   }
 )();
-var held =
-  {
-    get x() {
-      console.log("get");
-      return 1;
-    }
-  };
+var held = {
+  get x() {
+    console.log("get");
+    return 1;
+  },
+};
 (
-  function() {
+  function () {
     var b = held.x;
     if (b) return 2;
   }
 )();
 (
-  function() {
+  function () {
     if (held.x) return 2;
   }
 )();
 try {
   (
-    function() {
+    function () {
       var b = missing;
       return 1;
     }
@@ -195,7 +194,7 @@ try {
 }
 try {
   (
-    function() {
+    function () {
       var { a } = null;
       return a;
     }
@@ -205,7 +204,7 @@ try {
 }
 var n = 0;
 (
-  function() {
+  function () {
     var b = n++;
     return b;
   }

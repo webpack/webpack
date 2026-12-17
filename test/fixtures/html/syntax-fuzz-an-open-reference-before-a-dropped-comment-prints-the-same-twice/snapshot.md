@@ -67,7 +67,21 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[6,7]:absence-of-digits-i
 
 ```
 <p>&amp;#X<!>&lt;</p><p>&amp;<!>
-</p><p>a&amp;am<!>&lt;</p><p>a&amp;#<!>#</p><p>&amp;#X;<!>&lt;</p><p>&amp;<!>#</p><p>&amp;<!>zz</p><p>&amp;#<!>x</p><p>&amp;<!>Counter<!>ClockwiseContourIntegralx</p><p>&amp;<!>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<!>a</p>
+</p><p
+  >a&amp;am<!>&lt;</p
+><p
+  >a&amp;#<!>#</p
+><p
+  >&amp;#X;<!>&lt;</p
+><p
+  >&amp;<!>#</p
+><p
+  >&amp;<!>zz</p
+><p
+  >&amp;#<!>x</p
+><p
+  >&amp;<!>Counter<!>ClockwiseContourIntegralx</p
+><p>&amp;<!>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<!>a</p>
 ```
 
 ## prints {"mode":"minify"}: code

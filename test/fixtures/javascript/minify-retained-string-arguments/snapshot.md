@@ -68,16 +68,14 @@ function extract(obj) {
   ({ a, b } = obj);
   console.log(b);
 }
-extract(
-  {
-    get a() {
-      var s = "side effect";
-      console.log(s);
-      return s;
-    },
-    b: 4
-  }
-);
+extract({
+  get a() {
+    var s = "side effect";
+    console.log(s);
+    return s;
+  },
+  b: 4,
+});
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,7 +26,9 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<pre>keep</pre><textarea>x</textarea>
+<pre>
+keep</pre><textarea>
+x</textarea>
 ```
 
 ## parses {"options":{"skip":{"text":true}}}: tree
@@ -73,10 +75,8 @@ Document[0,39]
       childNodes[1]: Element[16,39] name="textarea" name[17,25] content[26,28] startTag[16,26] endTag[28,39]
 ```
 
-## prints {"mode":"copy"}: code
+## prints {"mode":"minify"}: code
 
 ```
-<pre>
-keep</pre><textarea>
-x</textarea>
+<pre>keep</pre><textarea>x</textarea>
 ```

@@ -85,33 +85,39 @@ Program[0,791] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const nestedFun =
-  `${outerExpr(
-    1
-  )}\n  <script>\n    const tpl = html\`<div>\${innerExpr(1)} ${outerExpr(
-    2
-  )}</div>\`;\n  <\/script>`;
-const nestedFun2 =
-  `${outerExpr(
-    1
-  )}\n  <script>\n    const tpl = html\`\\n<div>\${innerExpr(1)} ${outerExpr(
-    2
-  )}</div>\\n\`;\n  <\/script>`;
+const nestedFun = `${outerExpr(1)}
+  <script>
+    const tpl = html\`<div>\${innerExpr(1)} ${outerExpr(2)}</div>\`;
+  <\/script>`;
+
+const nestedFun2 = `${outerExpr(1)}
+  <script>
+    const tpl = html\`\\n<div>\${innerExpr(1)} ${outerExpr(2)}</div>\\n\`;
+  <\/script>`;
+
 setFoo(html`<div>one</div>
     <div>two</div>
     <div>three</div>`, secondArgument);
+
 setFoo(html`<div>
       <div>nested</div>
     </div>
     <div>two</div>
     <div>three</div>`, secondArgument);
+
 setFoo(html`<div>
     <div>nested</div>
   </div>`, secondArgument);
-a =
-  `<div\n    double-quoted="${foo}"\nsingle-quoted='${foo}'\n        unquoted=${foo}>   </div>\n`;
-a =
-  `<div\n    style="${foo}"\nstyle='${foo}'\n        style=${foo}>   </div>\n`;
+a = `<div
+    double-quoted="${foo}"
+single-quoted='${foo}'
+        unquoted=${foo}>   </div>
+`;
+a = `<div
+    style="${foo}"
+style='${foo}'
+        style=${foo}>   </div>
+`;
 ```
 
 ## prints {"mode":"minify"}: code

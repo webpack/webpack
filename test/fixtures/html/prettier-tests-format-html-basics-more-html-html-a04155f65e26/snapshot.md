@@ -33,13 +33,14 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<html><head></head>
+<html>
+<head></head>
 <body>
     <a href="#">Anchor</a>
-    <div hidden class="foo" id=bar></div>
+    <div hidden class="foo" id="bar"></div>
+</body>
+</html>
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

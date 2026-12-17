@@ -41,12 +41,11 @@ Program[0,79] sourceType="module"
 
 ```
 (
-  function() {
-    const f =
-      x => {
-        g();
-        return x;
-      };
+  function () {
+    const f = (x) => {
+      g();
+      return x;
+    };
     console.log(f(2), f(2), reentryValue);
   }
 )();

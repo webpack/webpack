@@ -26,7 +26,7 @@ Program[0,35] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a ? b ? async(x, x) : c => {} : e;
+a ? b ? async(x, x) : (c) => {} : e;
 ```
 
 ## prints {"mode":"minify"}: code

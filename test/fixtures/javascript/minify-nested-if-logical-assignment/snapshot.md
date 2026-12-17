@@ -119,6 +119,7 @@ function run() {
 }
 run();
 console.log(value);
+
 function caught(input) {
   try {
     throw input;
@@ -132,6 +133,7 @@ function caught(input) {
 }
 caught(1);
 caught(0);
+
 function assigned(input) {
   if (!input) input = 3;
   return input;

@@ -389,13 +389,13 @@ void { a: g() }.b;
 delete { a: g() }.b.c();
 if ({ m() {} }?.m()) a(); else b();
 !!(
-    function() {
+    function () {
       g();
     }() == x
   );
 x =
   !!(
-      function() {
+      function () {
         g();
       }() == x
     );
@@ -406,15 +406,14 @@ function k(i) {
   return x ** 2;
 }
 function n() {
-  var t =
-    function() {
-      return 1;
-    };
+  var t = function () {
+    return 1;
+  };
   return t().a;
 }
-x = new (Array(1, 2));
+x = new (Array(1, 2))();
 x =
-  new function(z) {
+  new function (z) {
     this.b = 1;
   }(1);
 k(1), n();

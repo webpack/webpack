@@ -25,5 +25,17 @@ warning[0,11]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<i class="y">2</i>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<i class=y>2</i>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <i class=y>2</i>
 ```

@@ -160,14 +160,14 @@ function effect(label) {
   console.log(label);
   return label;
 }
-new function(a) {}(1, ...items("function"));
+new function (a) {}(1, ...items("function"));
 new class {}(effect("class"));
 try {
   new class {}(...null);
 } catch (error) {
   console.log(error.name);
 }
-new function(a = effect("default")) {}(undefined);
+new function (a = effect("default")) {}(undefined);
 new class {
   constructor() {
     effect("constructor");
@@ -179,11 +179,11 @@ try {
   console.log(error.name);
 }
 try {
-  new function*() {}(effect("generator"));
+  new function* () {}(effect("generator"));
 } catch (error) {
   console.log(error.name);
 }
-console.log(new function() {}(effect("read")) instanceof Object);
+console.log(new function () {}(effect("read")) instanceof Object);
 ```
 
 ## prints {"mode":"minify"}: code

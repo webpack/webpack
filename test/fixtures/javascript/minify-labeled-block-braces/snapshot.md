@@ -190,6 +190,7 @@ function leaked() {
     return error.name;
   }
 }
+
 var t = 5;
 function shadowed() {
   if (t-- <= 0) return "early";
@@ -201,6 +202,7 @@ function shadowed() {
   }
   return t;
 }
+
 function g() {
   console.log("g");
   return 1;
@@ -223,6 +225,7 @@ function thenTemplate() {
   }
   `${g()}`;
 }
+
 console.log(leaked());
 try {
   console.log(shadowed());

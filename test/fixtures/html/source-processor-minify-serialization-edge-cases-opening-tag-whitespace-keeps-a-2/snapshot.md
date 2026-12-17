@@ -25,11 +25,17 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg><circle r=1 /></svg>
+<svg><circle r="1" /></svg>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 <svg><circle   r=1   /></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg><circle r=1 /></svg>
 ```

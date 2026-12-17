@@ -36,21 +36,29 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce cursus massa vel augue 
+<p
+  >Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce cursus massa vel augue 
 vestibulum facilisis in porta turpis. Ut faucibus lectus sit amet urna consectetur dignissim.
 Sam vitae neque quis ex dapibus faucibus at sed ligula. Nulla sit amet aliquet nibh.
 Vestibulum at congue mi. Suspendisse vitae odio vitae massa hendrerit mattis sed eget dui.
-Sed eu scelerisque neque. Donec <b>maximus</b> rhoncus pellentesque. Aenean purus turpis, vehicula 
+Sed eu scelerisque neque. Donec <b
+    >maximus</b
+  > rhoncus pellentesque. Aenean purus turpis, vehicula 
 euismod ante vel, ultricies eleifend dui. Class aptent taciti sociosqu ad litora torquent per 
-conubia nostra, per inceptos himenaeos. Donec in ornare velit.</p>
+conubia nostra, per inceptos himenaeos. Donec in ornare velit.</p
+>
 
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce cursus massa vel augue 
+<p
+  >Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce cursus massa vel augue 
 vestibulum facilisis in porta turpis. Ut faucibus lectus sit amet urna consectetur dignissim.
 Sam vitae neque quis ex dapibus faucibus at sed ligula. Nulla sit amet aliquet nibh.
 Vestibulum at congue mi. Suspendisse vitae odio vitae massa hendrerit mattis sed eget dui.
-Sed eu scelerisque neque. Donec <a href="#"><b>maximus</b></a> rhoncus pellentesque. Aenean purus turpis, vehicula 
+Sed eu scelerisque neque. Donec <a href="#"
+    ><b>maximus</b></a
+  > rhoncus pellentesque. Aenean purus turpis, vehicula 
 euismod ante vel, ultricies eleifend dui. Class aptent taciti sociosqu ad litora torquent per 
-conubia nostra, per inceptos himenaeos. Donec in ornare velit.</p>
+conubia nostra, per inceptos himenaeos. Donec in ornare velit.</p
+>
 
 ```
 
@@ -70,6 +78,27 @@ vestibulum facilisis in porta turpis. Ut faucibus lectus sit amet urna consectet
 Sam vitae neque quis ex dapibus faucibus at sed ligula. Nulla sit amet aliquet nibh.
 Vestibulum at congue mi. Suspendisse vitae odio vitae massa hendrerit mattis sed eget dui.
 Sed eu scelerisque neque. Donec <a href=#><b>maximus</b></a> rhoncus pellentesque. Aenean purus turpis, vehicula 
+euismod ante vel, ultricies eleifend dui. Class aptent taciti sociosqu ad litora torquent per 
+conubia nostra, per inceptos himenaeos. Donec in ornare velit.</p>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce cursus massa vel augue 
+vestibulum facilisis in porta turpis. Ut faucibus lectus sit amet urna consectetur dignissim.
+Sam vitae neque quis ex dapibus faucibus at sed ligula. Nulla sit amet aliquet nibh.
+Vestibulum at congue mi. Suspendisse vitae odio vitae massa hendrerit mattis sed eget dui.
+Sed eu scelerisque neque. Donec <b>maximus</b> rhoncus pellentesque. Aenean purus turpis, vehicula 
+euismod ante vel, ultricies eleifend dui. Class aptent taciti sociosqu ad litora torquent per 
+conubia nostra, per inceptos himenaeos. Donec in ornare velit.</p>
+
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce cursus massa vel augue 
+vestibulum facilisis in porta turpis. Ut faucibus lectus sit amet urna consectetur dignissim.
+Sam vitae neque quis ex dapibus faucibus at sed ligula. Nulla sit amet aliquet nibh.
+Vestibulum at congue mi. Suspendisse vitae odio vitae massa hendrerit mattis sed eget dui.
+Sed eu scelerisque neque. Donec <a href="#"><b>maximus</b></a> rhoncus pellentesque. Aenean purus turpis, vehicula 
 euismod ante vel, ultricies eleifend dui. Class aptent taciti sociosqu ad litora torquent per 
 conubia nostra, per inceptos himenaeos. Donec in ornare velit.</p>
 

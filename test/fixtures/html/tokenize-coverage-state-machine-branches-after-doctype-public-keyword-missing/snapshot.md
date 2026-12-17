@@ -23,11 +23,11 @@ warning[21,22]:missing-whitespace-after-doctype-public-keyword warning[0,27]:unk
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html PUBLIC"abc">
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html PUBLIC"abc">
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html PUBLIC"abc">
 ```

@@ -24,5 +24,17 @@ warning[0,30]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<img srcset="a.png, b.png 2x" />
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<img srcset='a.png, b.png 2x'>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <img srcset='a.png, b.png 2x'>
 ```

@@ -39,7 +39,7 @@ Program[0,135] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     const text = "{globalThis.flag=1}";
     console.log("%s", `${globalThis.name} has $${text} left`, globalThis.flag);
   }

@@ -18,7 +18,10 @@ Program[0,12] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = `\n\n\n\u2028\u2029`;
+x = `
+
+
+  `;
 ```
 
 ## prints {"mode":"minify"}: code

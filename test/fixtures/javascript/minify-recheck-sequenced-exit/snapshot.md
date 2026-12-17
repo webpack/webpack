@@ -172,7 +172,7 @@ Program[0,822] sourceType="module"
 ```
 var log = [];
 (
-  function() {
+  function () {
     var seen = {};
     function allowed(rules, name) {
       if (rules.fallback !== undefined) return rules.fallback;

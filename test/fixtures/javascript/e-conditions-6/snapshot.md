@@ -125,7 +125,7 @@ x = (a(), b) ? c : d;
 (a(), b = g()) ? c() : d();
 (a(), b ? e : f) ? c() : d();
 (
-  function() {
+  function () {
     g();
   }(),
   b

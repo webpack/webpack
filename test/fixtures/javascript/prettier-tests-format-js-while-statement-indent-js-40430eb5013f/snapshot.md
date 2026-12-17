@@ -84,6 +84,7 @@ do {} while (
   someVeryLongStringA && someVeryLongStringB && someVeryLongStringC &&
     someVeryLongStringD
 );
+
 if (
   someVeryLongFunc(
     someVeryLongArgA,
@@ -108,7 +109,9 @@ do {} while (
     someVeryLongArgD
   )
 );
+
 while (0) 1;
+
 do {
   1;
 } while (0);

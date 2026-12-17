@@ -47,12 +47,11 @@ Program[0,255] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const randomFuncion =
-  value => {
-    if (value.a) {
-      funcA("", funcB(dayjs(value.a?.toString()).add(1, "day").toISOString()));
-    }
-  };
+const randomFuncion = (value) => {
+  if (value.a) {
+    funcA("", funcB(dayjs(value.a?.toString()).add(1, "day").toISOString()));
+  }
+};
 ```
 
 ## prints {"mode":"minify"}: code

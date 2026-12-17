@@ -61,17 +61,27 @@ Program[0,338] sourceType="module"
 
 ```
 while (true) {}
+
+while (true) {}
+
+while (true) {}
+
 while (true) {}
 while (true) {}
-while (true) {}
-while (true) {}
+
 while (true && true) {}
+
 while (true) {}
 while (true) ++x;
+
 while (1) foo();
+
 while (0) {}
+
 while (0) {}
+
 while (0) {}
+
 while (0, 0) {}
 ```
 

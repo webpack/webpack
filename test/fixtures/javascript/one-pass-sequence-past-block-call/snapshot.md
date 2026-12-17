@@ -231,7 +231,7 @@ Program[0,779] sourceType="module"
 ```
 function ends(n) {
   (
-    function(m) {
+    function (m) {
       var v = m + 1;
       console.log("ends", v);
     }
@@ -241,7 +241,7 @@ function ends(n) {
 function opens(n) {
   console.log("before");
   (
-    function(m) {
+    function (m) {
       console.log("opens", m);
       var v = m + 1;
       console.log(v);
@@ -251,7 +251,7 @@ function opens(n) {
 function both(n) {
   console.log("before");
   (
-    function(m) {
+    function (m) {
       console.log("first", m);
       var v = m * 2;
       console.log("last", v);
@@ -261,7 +261,7 @@ function both(n) {
 }
 function guarded(n) {
   (
-    function(m) {
+    function (m) {
       var v = m + 1;
       if (v > 2) return;
       console.log("small", v);

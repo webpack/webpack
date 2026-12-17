@@ -210,6 +210,7 @@ function update() {
 function body() {
   trace.push("BODY");
 }
+
 var observedError;
 try {
   for (var se = header(); test(), false; update()) {

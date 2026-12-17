@@ -24,11 +24,17 @@ warning[0,23]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type="PASSWORD">
+<input type="PASSWORD" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input type=password>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="PASSWORD">
 ```

@@ -31,7 +31,7 @@ Program[0,81] sourceType="module"
 
 ```
 console.log(
-  delete function() {
+  delete function () {
     console.log("side effect");
     return 7;
   }()

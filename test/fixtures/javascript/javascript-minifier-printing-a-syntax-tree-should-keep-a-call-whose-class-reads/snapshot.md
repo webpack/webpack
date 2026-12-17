@@ -33,17 +33,15 @@ Program[0,80] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-it(
-  function() {
-    g(
-      function() {
-        return class {
-          [new.target]() {}
-        };
-      }()
-    );
-  }
-);
+it(function () {
+  g(
+    function () {
+      return class {
+        [new.target]() {}
+      };
+    }()
+  );
+});
 ```
 
 ## prints {"mode":"minify"}: code

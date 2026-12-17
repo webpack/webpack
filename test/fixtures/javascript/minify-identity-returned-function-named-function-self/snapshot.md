@@ -40,13 +40,11 @@ Program[0,78] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = x => x;
+const id = (x) => x;
 console.log(
-  id(
-    function named(x) {
-      return named.name + ":" + x;
-    }
-  )(1)
+  id(function named(x) {
+    return named.name + ":" + x;
+  })(1)
 );
 ```
 

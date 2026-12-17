@@ -28,7 +28,7 @@ Program[0,52] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-switch (function() {}.x) {
+switch (function () {}.x) {
   case 1:
   f();
   break;

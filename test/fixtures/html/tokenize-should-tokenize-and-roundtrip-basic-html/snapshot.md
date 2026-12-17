@@ -59,23 +59,25 @@ Document[0,419]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html lang="en"><head>
-	<meta charset="UTF-8">
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
 	<title>Basic Test</title>
-	<link rel="stylesheet" href="./style.css">
+	<link rel="stylesheet" href="./style.css" />
 </head>
 <body>
 	<h1>Hello World</h1>
 	<p class="intro">Welcome to webpack</p>
-	<img src="./logo.png" alt="Logo">
+	<img src="./logo.png" alt="Logo" />
 	<a href="/about">About</a>
-	<br/>
-	<input type="text" value="test" disabled>
+	<br />
+	<input type="text" value="test" disabled />
 	<!-- This is a comment -->
-	<div id="app" data-value='single-quoted'></div>
+	<div id="app" data-value="single-quoted"></div>
+</body>
+</html>
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

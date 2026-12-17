@@ -19,7 +19,7 @@ Document[0,49]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><body><p>a</p></body></html>
+<!doctype html><html><body><p>a</p></body></html>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -33,4 +33,10 @@ Document[0,49]
 ```
 +doc
 -doc
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><html><body><p>a</p></body></html>
 ```

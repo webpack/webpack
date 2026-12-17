@@ -75,12 +75,9 @@ Program[0,236] sourceType="module"
 
 ```
 var proto = {}.constructor.prototype;
-proto.__defineSetter__(
-  "x",
-  function(v) {
-    console.log("setter", v);
-  }
-);
+proto.__defineSetter__("x", function (v) {
+  console.log("setter", v);
+});
 function make() {
   const o = {};
   o.x = 1;

@@ -23,11 +23,17 @@ warning[0,30]:unknown-doctype
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html PUBLIC   "abc">
+<!DOCTYPE html PUBLIC "abc">
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <!doctype html PUBLIC   "abc">
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html PUBLIC   "abc">
 ```

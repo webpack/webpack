@@ -216,7 +216,7 @@ class Value extends(heritage()){
 }
 console.log(events.join("|"));
 events.length = 0;
-const value = new Value;
+const value = new Value();
 console.log(value.read(), Value.staticField, events.join("|"));
 ```
 

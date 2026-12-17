@@ -34,6 +34,7 @@ Program[0,87] sourceType="module"
 
 ```
 const x = () => [].includes(true) || "ontouchend" in document;
+
 const y = () => [] in x;
 ```
 

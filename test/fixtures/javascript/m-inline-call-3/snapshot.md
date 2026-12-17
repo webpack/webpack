@@ -89,44 +89,42 @@ Program[0,332] sourceType="module"
 ```
 function a() {
   (
-    function() {
+    function () {
       x();
     }
-  )(function() {});
+  )(function () {});
 }
 function b() {
   (
-    function() {
+    function () {
       x();
     }
   )(1, "s", () => {});
 }
 function c() {
-  return function() {
+  return function () {
     return x;
   }(2);
 }
 function d() {
   (
-    function() {
+    function () {
       x();
     }
   )(y);
 }
 function e() {
   (
-    function() {
+    function () {
       x();
     }
-  )(
-    function() {
-      y();
-    }
-  );
+  )(function () {
+    y();
+  });
 }
 function f() {
   (
-    function() {
+    function () {
       x(arguments);
     }
   )(1);

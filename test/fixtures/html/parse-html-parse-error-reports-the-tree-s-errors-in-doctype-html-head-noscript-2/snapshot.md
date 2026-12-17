@@ -25,12 +25,6 @@ warning[31,36]:unexpected-inhead-noscript-tag warning[31,36]:unexpected-end-tag-
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><head><noscript></br></noscript></head>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html><head><noscript></br></noscript></head>
 ```
 

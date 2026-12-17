@@ -86,12 +86,11 @@ Program[0,261] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var f =
-  function(v) {
-    console.log("f", v);
-  };
+var f = function (v) {
+  console.log("f", v);
+};
 (
-  function(a) {
+  function (a) {
     var F = false;
     if (!a) return;
     if (!F) return;
@@ -99,7 +98,7 @@ var f =
   }
 )(Math.random() < 2);
 (
-  function(a, b) {
+  function (a, b) {
     if (!a) return;
     if (!(b && false)) return;
     f(8);

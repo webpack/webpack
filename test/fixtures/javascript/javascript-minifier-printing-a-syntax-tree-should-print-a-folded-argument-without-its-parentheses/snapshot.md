@@ -35,7 +35,7 @@ Program[0,98] sourceType="module"
 
 ```
 export const value =
-  function(r) {
+  function (r) {
     return r === URL;
   }(true ? URL : await Promise.resolve(0));
 ```

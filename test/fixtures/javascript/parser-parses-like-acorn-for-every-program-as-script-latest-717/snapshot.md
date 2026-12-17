@@ -21,17 +21,11 @@ Program[0,27] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = a ? function() {} : b;
+x = a ? function () {} : b;
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 x=a?function(){}:b;
-```
-
-## prints {"mode":"copy"}: code
-
-```
-x = a ? function () {} : b;
 ```

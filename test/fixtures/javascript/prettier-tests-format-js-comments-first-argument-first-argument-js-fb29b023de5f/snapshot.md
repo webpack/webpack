@@ -108,6 +108,7 @@ a?.(b, c);
 a(b, c);
 new A(b, c);
 new A(b, c);
+
 a(b, c);
 a?.(b, c);
 a(b, c);
@@ -117,6 +118,7 @@ new A(b, c);
 new A(b, c);
 new A(b, c);
 new A(b, c);
+
 import(b);
 import(b);
 import(b);

@@ -74,7 +74,7 @@ function f(o) {
   g(T && o.f, T || o, N ?? o, T ?? o);
   delete (T && o.x);
   (T && o.f)();
-  T && function() {}();
+  T && function () {}();
   g(T || h(2));
 }
 ```

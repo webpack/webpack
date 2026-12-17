@@ -56,14 +56,15 @@ Program[0,210] sourceType="module"
 
 ```
 (
-  function(value) {
+  function (value) {
     "use strict";
     var value;
     console.log(value = "updated", arguments[0]);
   }
 )("original");
+
 (
-  function(value) {
+  function (value) {
     var value;
     console.log(value = "updated", arguments[0]);
   }

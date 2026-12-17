@@ -30,7 +30,7 @@ warning[35,39]:unexpected-cell-in-table-body warning[42,47]:unexpected-cell-end-
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><table><tr><td></td></tr><td><b></b></td></table>
+<!doctype html><table><tr><td></td></tr><td><b></b></td></table>
 ```
 
 ## prints {"mode":"minify"}: code

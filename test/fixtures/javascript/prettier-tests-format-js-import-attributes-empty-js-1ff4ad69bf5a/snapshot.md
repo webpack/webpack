@@ -37,6 +37,7 @@ Program[0,257] sourceType="module"
 export * as foo from "foo.json";
 export * as bar from "bar.json";
 export * as baz from "baz.json";
+
 import * as foo from "foo.json";
 import * as bar from "bar.json";
 import * as baz from "baz.json";

@@ -45,7 +45,7 @@ Program[0,78] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     class C {
       m() {
         return A;
@@ -53,7 +53,7 @@ Program[0,78] sourceType="module"
     }
     init(C);
     var A = 4;
-    console.log((new C).m());
+    console.log((new C()).m());
   }
 )();
 ```

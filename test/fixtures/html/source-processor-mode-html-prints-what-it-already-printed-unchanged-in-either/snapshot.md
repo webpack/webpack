@@ -29,6 +29,24 @@ warning[0,13]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<div class="a">
+  <p>x</p>
+</div>
+
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<div class=a>
+  <p>x</p>
+</div>
+
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <div class=a>
   <p>x</p>
 </div>

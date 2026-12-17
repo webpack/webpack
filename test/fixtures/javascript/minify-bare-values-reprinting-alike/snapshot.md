@@ -164,7 +164,7 @@ Program[0,806] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     function plugins(options) {
       var ignored = options.ignore,
       ignore = ignored === void 0 ? false : ignored,
@@ -174,13 +174,13 @@ Program[0,806] sourceType="module"
     }
     function pick(target, fallback) {
       var picked =
-        function() {
+        function () {
           if (target.key) return target.value;
           return fallback;
         }();
       var doubled;
       doubled =
-        function() {
+        function () {
           if (target.key) return target.value;
           return fallback;
         }();
@@ -188,7 +188,7 @@ Program[0,806] sourceType="module"
       return picked + 1;
     }
     function either(target, fallback) {
-      return function() {
+      return function () {
         if (target.key) return target.value;
         return fallback;
       }();

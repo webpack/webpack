@@ -70,11 +70,9 @@ function y(f) {
 function g() {
   var p = seen.push.bind(seen);
   if (
-    y(
-      function() {
-        p(a++);
-      }
-    )
+    y(function () {
+      p(a++);
+    })
   ) return;
   var a;
 }

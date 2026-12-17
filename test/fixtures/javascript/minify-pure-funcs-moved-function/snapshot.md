@@ -55,7 +55,7 @@ function debug(message) {
   log.push(message);
 }
 debug(
-  function() {
+  function () {
     log.push("argument ran");
     return "dropped";
   }()

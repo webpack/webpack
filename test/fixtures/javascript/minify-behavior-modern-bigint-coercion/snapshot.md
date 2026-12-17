@@ -146,13 +146,12 @@ Program[0,467] sourceType="module"
 
 ```
 const events = [];
-const value =
-  {
-    [Symbol.toPrimitive](hint) {
-      events.push(hint);
-      return 2n;
-    }
-  };
+const value = {
+  [Symbol.toPrimitive](hint) {
+    events.push(hint);
+    return 2n;
+  },
+};
 console.log(value + 3n, value < 3, value == 2, 1000n / 3n, -(2n ** 3n), ~0n);
 try {
   console.log(value + 3);

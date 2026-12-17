@@ -24,11 +24,17 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type="month">
+<input type="month" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input type=month>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="month">
 ```

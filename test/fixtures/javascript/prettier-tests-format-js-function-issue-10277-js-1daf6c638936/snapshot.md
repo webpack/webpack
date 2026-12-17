@@ -34,8 +34,8 @@ Program[0,88] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(fold => fold)(
-  fmap => algebra => function doFold(v) {
+((fold) => fold)(
+  (fmap) => (algebra) => function doFold(v) {
     return algebra(fmap(doFold)(v));
   }
 );

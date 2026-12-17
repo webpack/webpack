@@ -27,7 +27,8 @@ warning[25,28]:expected-doctype-but-got-start-tag warning[50,50]:expected-closin
 ## prints {"mode":"beautify"}: code
 
 ```
-<!-- prettier-ignore --><p>
+<!-- prettier-ignore -->
+<p>
 # Hello world!
 </p><div>
 </div>

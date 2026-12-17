@@ -32,6 +32,7 @@ Program[0,114] sourceType="module"
 ```
 "use strict";
 [].forEach();
+
 function foo() {
   "use strict";
   [].forEach();

@@ -76,8 +76,10 @@ export class Handler {
 }
 function alias() {}
 export { alias as renamed };
+
 function commented() {}
 export { commented };
+
 function second() {}
 export { second };
 ```

@@ -44,11 +44,12 @@ warning[129,133]:unexpected-html-element-in-foreign-content warning[129,133]:une
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><body>
+<!doctype html>
+<html><body>
 	<svg>a]b</svg>
 	<svg>c]</svg>
 	<svg>d]]e</svg>
-	<svg><circle/></svg><p></p>after-p
+	<svg><circle /></svg><p></p>after-p
 	<div><svg><g>after-end-tag</g></svg></div>
 	<svg>unterminated
 </svg></body></html>

@@ -41,7 +41,7 @@ function f(y) {
   var x;
   switch (y) {
     case 1:
-    x = function() {};
+    x = function () {};
     break;
     default:
     x = 2;

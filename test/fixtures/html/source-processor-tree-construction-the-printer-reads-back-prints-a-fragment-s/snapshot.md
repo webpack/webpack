@@ -33,7 +33,9 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><input disabled=disabled><input type=text>
+<style>a{color:red}</style><style>b{color:red}</style><style type="text/css"
+  >c{color:red}</style
+><input disabled="disabled" /><input type="text" />
 ```
 
 ## prints {"mode":"minify"}: code
@@ -64,4 +66,10 @@ Document[0,137]
       attributes: Attribute[102,119] name="disabled" value="disabled" name[102,110] value[111,119]
     childNodes[4]: Element[120,137] name="input" selfClosing name[121,126] content[137,137] startTag[120,137]
       attributes: Attribute[127,136] name="type" value="text" name[127,131] value[132,136]
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<style>a{color:red}</style><style>b{color:red}</style><style type=text/css>c{color:red}</style><input disabled=disabled><input type=text>
 ```

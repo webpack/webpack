@@ -52,13 +52,12 @@ Program[0,168] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-globalThis.key =
-  {
-    toString() {
-      console.log("key conversion");
-      return "field";
-    }
-  };
+globalThis.key = {
+  toString() {
+    console.log("key conversion");
+    return "field";
+  },
+};
 [][globalThis.key];
 (
   class {

@@ -26,7 +26,7 @@ warning[0,34]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p style="color:  #ff0000 ;" id=q>x</p>
+<p style="color:  #ff0000 ;" id="q">x</p>
 ```
 
 ## prints {"mode":"minify"}: code
@@ -51,4 +51,10 @@ warning[0,34]:expected-doctype-but-got-start-tag
 
 ```
 css/block-contents:"color:  #ff0000 ;"
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<p style="color:  #ff0000 ;" id=q>x</p>
 ```

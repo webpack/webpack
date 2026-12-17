@@ -34,14 +34,16 @@ Document[0,172]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><body>
+<!doctype html>
+<html>
+<body>
 	<b><p>paragraph</p></b>tail
 	<em><li>item</li></em>rest
 	<div><p>kept anyway</p></div>
 	<b><span>not special</span></b>after
+</body>
+</html>
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

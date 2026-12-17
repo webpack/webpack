@@ -40,11 +40,9 @@ Program[0,121] sourceType="module"
 ```
 async function f() {
   await Promise.all(
-    (await readdir("src")).map(
-      async path => {
-        import(`./${path}`);
-      }
-    )
+    (await readdir("src")).map(async (path) => {
+      import(`./${path}`);
+    })
   );
 }
 ```

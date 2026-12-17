@@ -86,7 +86,7 @@ Program[0,288] sourceType="module"
 
 ```
 console.log(
-  typeof function() {}.valueOf(),
+  typeof function () {}.valueOf(),
   typeof [].valueOf(),
   typeof {}.valueOf(),
   typeof (() => 1).valueOf()
@@ -97,7 +97,7 @@ console.log(
   typeof [].valueOf(f()),
   typeof "a".valueOf()
 );
-console.log(typeof [].toString(), typeof function() {}.toString());
+console.log(typeof [].toString(), typeof function () {}.toString());
 ```
 
 ## prints {"mode":"minify"}: code

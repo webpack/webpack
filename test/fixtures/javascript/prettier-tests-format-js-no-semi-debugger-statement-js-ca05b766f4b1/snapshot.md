@@ -25,10 +25,12 @@ Program[0,102] sourceType="module"
 ```
 debugger;
 [];
+
 debugger;
 foo;
 debugger;
 [];
+
 debugger;
 ```
 

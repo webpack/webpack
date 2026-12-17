@@ -45,7 +45,7 @@ Program[0,227] sourceType="module"
 
 ```
 (
-  function(abc, cde, fgh) {
+  function (abc, cde, fgh) {
     abc("test");
     cde.abc("test");
     cde.ddd.abc("test");

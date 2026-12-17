@@ -25,5 +25,17 @@ warning[0,22]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<img src="a.png" alt="hi" />
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<img src=a.png alt=hi>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <img src=a.png alt=hi>
 ```

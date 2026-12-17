@@ -24,11 +24,17 @@ warning[0,31]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input formmethod="ZzCustomZz">
+<input formmethod="ZzCustomZz" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input formmethod=ZzCustomZz>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input formmethod="ZzCustomZz">
 ```

@@ -93,7 +93,7 @@ Program[0,202] sourceType="module"
 function f(x, a) {
   console.log(+Number(x), a + Number(x), Number(x) ** 2, Number(x).toString());
   try {
-    new (Number(x));
+    new (Number(x))();
   } catch (e) {
     console.log(e.name);
   }

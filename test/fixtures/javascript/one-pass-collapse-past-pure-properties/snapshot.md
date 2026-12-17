@@ -116,7 +116,7 @@ function timing(base, startDts, startPts, endDts) {
   return {
     start: { dts: base, pts: base + ptsOffset },
     end: { dts: base + decodeDuration },
-    base: base
+    base: base,
   };
 }
 var count = 0;

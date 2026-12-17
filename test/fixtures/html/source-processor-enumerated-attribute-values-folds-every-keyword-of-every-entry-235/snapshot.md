@@ -24,11 +24,17 @@ warning[0,20]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type="EMAIL">
+<input type="EMAIL" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <input type=email>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<input type="EMAIL">
 ```

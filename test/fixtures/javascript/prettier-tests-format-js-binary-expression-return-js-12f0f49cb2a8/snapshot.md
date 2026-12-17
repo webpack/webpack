@@ -310,6 +310,7 @@ async function* foo() {
   await this.hasPlugin("dynamicImports") &&
     this.lookahead().type === tt.parenLeft.right;
 }
+
 async function* foo2() {
   return this.hasPlugin("dynamicImports") &&
     this.lookahead().type === tt.parenLeft.right ? true : false;
@@ -320,6 +321,7 @@ async function* foo2() {
   await this.hasPlugin("dynamicImports") &&
     this.lookahead().type === tt.parenLeft.right ? true : false;
 }
+
 async function* foo3() {
   return this.calculate().compute().first.numberOfThings >
     this.calculate().compute().last.numberOfThings ? true : false;

@@ -305,7 +305,7 @@ l5: {
 }
 log.push(t5 + typeof tf5);
 var t6 =
-  function() {
+  function () {
     return typeof tf6;
   }();
 {

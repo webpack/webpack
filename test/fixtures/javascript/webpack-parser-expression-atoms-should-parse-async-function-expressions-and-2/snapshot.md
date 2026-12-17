@@ -25,8 +25,8 @@ Program[0,41] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const g = async x => x;
-const h = x => x;
+const g = async (x) => x;
+const h = (x) => x;
 ```
 
 ## prints {"mode":"minify"}: code

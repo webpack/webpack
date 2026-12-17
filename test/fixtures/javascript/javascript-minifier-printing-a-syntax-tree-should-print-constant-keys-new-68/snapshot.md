@@ -81,20 +81,20 @@ Program[0,165] sourceType="module"
 ```
 export function u(y, t) {
   t(5),
-  function(e) {
+  function (e) {
     if (e) return e;
     t(e);
   }(y);
-  void function(e) {
+  void function (e) {
     if (e) return t;
     t(6);
   }(y);
-  !function(e) {
+  !function (e) {
     if (e) return;
     t(7);
   }(y);
   x =
-    void function(e) {
+    void function (e) {
       t(e);
     }(y);
 }

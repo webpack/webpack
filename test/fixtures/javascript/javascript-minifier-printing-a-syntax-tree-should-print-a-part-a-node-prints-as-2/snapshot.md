@@ -28,7 +28,7 @@ Program[0,26] sourceType="module"
 ```
 1,
 !!(
-    function() {
+    function () {
       g();
     }() == x
   );

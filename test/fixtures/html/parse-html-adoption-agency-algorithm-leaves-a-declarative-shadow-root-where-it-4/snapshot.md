@@ -33,7 +33,10 @@ warning[0,11]:expected-doctype-but-got-start-tag warning[98,102]:adoption-agency
 ## prints {"mode":"beautify"}: code
 
 ```
-<a href=#x></a><div><template shadowrootmode=open></template><a href="#x"><template shadowrootmode=open></template></a></div>
+<a href="#x"></a><div
+  ><template shadowrootmode="open"></template
+  ><a href="#x"><template shadowrootmode="open"></template></a></div
+>
 ```
 
 ## prints {"mode":"minify"}: code

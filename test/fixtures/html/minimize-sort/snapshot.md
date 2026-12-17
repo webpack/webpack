@@ -53,19 +53,21 @@ Document[0,422]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><html><head>
+<!doctype html>
+<html>
+<head>
 <title>Sort</title>
 </head>
 <body>
 <div zz="1" aa="2" mm="3" class="zz aa mm">attributes and class both sort</div>
 <div class="b a b">duplicates go, whichever order</div>
 <a href="/x" ping="/z /a">ping keeps its request order</a>
-<svg><rect zz="1" aa="2"/></svg>
+<svg><rect zz="1" aa="2" /></svg>
 <div data-only="1">one attribute needs no order</div>
 <script src="/a.js" type="text/javascript" async></script>
+</body>
+</html>
 
-
-</body></html>
 ```
 
 ## prints {"mode":"minify"}: code

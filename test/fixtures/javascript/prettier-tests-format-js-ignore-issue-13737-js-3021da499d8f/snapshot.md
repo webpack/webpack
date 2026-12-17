@@ -26,6 +26,7 @@ Program[0,78] sourceType="module"
 
 ```
 oneArgument((0, 1));
+
 a = (0, 1);
 ```
 

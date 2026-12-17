@@ -144,7 +144,7 @@ class Holder {
     return Holder[key];
   }
 }
-console.log((new Holder).read());
+console.log((new Holder()).read());
 function late() {
   return object[later];
 }

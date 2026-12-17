@@ -93,11 +93,10 @@ function b() {
   z();
 }
 function c() {
-  var h =
-    function f() {
-      if (p) x();
-      y();
-    };
+  var h = function f() {
+    if (p) x();
+    y();
+  };
   h();
   z();
 }

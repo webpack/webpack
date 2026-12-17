@@ -28,11 +28,20 @@ warning[42,51]:unexpected-end-tag warning[42,51]:unexpected-end-tag warning[67,7
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><body><unit-é><svg><unit-É></unit-É></svg></unit-é><title>x</title></body>
+<!doctype html><body
+  ><unit-é><svg><unit-É></unit-É></svg></unit-é
+  ><title>x</title></body
+>
 ```
 
 ## prints {"mode":"copy"}: code
 
 ```
 <!doctype html><body><unit-é><svg><unit-É></unit-é><title>x</title></svg></unit-é>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><body><unit-é><svg><unit-É></unit-É></svg></unit-é><title>x</title></body>
 ```

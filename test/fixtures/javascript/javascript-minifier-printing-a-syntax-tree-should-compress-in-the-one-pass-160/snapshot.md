@@ -31,13 +31,11 @@ Program[0,51] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-g(
-  x => {
-    var u = 1;
-    if ({}.a) return 1;
-    return 2;
-  }
-);
+g((x) => {
+  var u = 1;
+  if ({}.a) return 1;
+  return 2;
+});
 ```
 
 ## prints {"mode":"minify"}: code

@@ -71,6 +71,7 @@ function a() {
   do {} while (0);
   do {} while (0);
 }
+
 function a11() {
   "use strict";
 }
@@ -79,6 +80,7 @@ function a12() {
 }
 import "foo";
 import "foo";
+
 let foo1, foo2;
 export { foo1 };
 export { foo2 };

@@ -68,17 +68,17 @@ Program[0,245] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {}).length;
-typeof function() {};
-export default (function() {}());
-(function() {})()``;
-(function() {})``;
-new function() {};
-(function() {});
+(function () {}).length;
+typeof function () {};
+export default (function () {}());
+(function () {})()``;
+(function () {})``;
+new function () {}();
+(function () {});
 a = function f() {} || b;
-(function() {}) && a;
-a + function() {};
-new function() {};
+(function () {}) && a;
+a + function () {};
+new function () {}();
 ```
 
 ## prints {"mode":"minify"}: code

@@ -121,31 +121,27 @@ Program[0,567] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-globalThis.runPureCalls =
-  function(values) {
-    const api = { method() {} };
-    var first = api.method(...values);
-    var second = api.method(...values);
+globalThis.runPureCalls = function (values) {
+  const api = { method() {} };
+  var first = api.method(...values);
+  var second = api.method(...values);
+};
+globalThis.runRealCall = function (values) {
+  const api = {
+    method(iterator) {
+      return iterator;
+    },
   };
-globalThis.runRealCall =
-  function(values) {
-    const api =
-      {
-        method(iterator) {
-          return iterator;
-        }
-      };
-    var unused = api.method(...values);
-    var read = api.method(...values);
-    return read;
-  };
-const values =
-  {
-    * [Symbol.iterator]() {
-      console.log("spread");
-      yield 7;
-    }
-  };
+  var unused = api.method(...values);
+  var read = api.method(...values);
+  return read;
+};
+const values = {
+  * [Symbol.iterator]() {
+    console.log("spread");
+    yield 7;
+  },
+};
 globalThis.runPureCalls(values);
 console.log(globalThis.runRealCall(values));
 ```

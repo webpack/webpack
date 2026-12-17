@@ -26,6 +26,7 @@ Program[0,59] sourceType="module"
 class A {
   [constructor];
 }
+
 class B {
   ["constructor"];
 }

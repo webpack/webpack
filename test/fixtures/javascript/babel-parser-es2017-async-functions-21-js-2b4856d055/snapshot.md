@@ -24,7 +24,7 @@ Program[0,38] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     var async;
     async = 10;
   }

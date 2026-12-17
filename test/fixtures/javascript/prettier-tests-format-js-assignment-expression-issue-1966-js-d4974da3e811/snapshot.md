@@ -55,8 +55,10 @@ Program[0,323] sourceType="module"
 ```
 const aVeryLongNameThatGoesOnAndOn =
   this.someOtherObject.someOtherNestedObject.someLongFunctionName();
+
 this.someObject.someOtherNestedObject =
   this.someOtherObject.whyNotNestAnotherOne.someLongFunctionName();
+
 this.isaverylongmethodexpression.withmultiplelevels =
   this.isanotherverylongexpression.thatisalsoassigned = 0;
 ```

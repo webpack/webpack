@@ -21,7 +21,7 @@ Program[0,107] sourceType="module"
 
 ```
 async () => x;
-async x => {};
+async (x) => {};
 ```
 
 ## prints {"mode":"minify"}: code

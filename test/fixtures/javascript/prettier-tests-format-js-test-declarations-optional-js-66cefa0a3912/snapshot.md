@@ -23,7 +23,7 @@ Program[0,124] sourceType="module"
 ```
 describe?.(
   "some string some string some string some string some string some string some string some string",
-  done => {}
+  (done) => {}
 );
 ```
 

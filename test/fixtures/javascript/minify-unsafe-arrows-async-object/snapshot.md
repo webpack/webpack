@@ -39,15 +39,14 @@ Program[0,195] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var obj =
-  {
-    async a() {
-      return await foo(1 + 0);
-    },
-    anon: async function() {
-      return await foo(2 + 0);
-    }
-  };
+var obj = {
+  async a() {
+    return await foo(1 + 0);
+  },
+  anon: async function () {
+    return await foo(2 + 0);
+  },
+};
 ```
 
 ## prints {"mode":"minify"}: code

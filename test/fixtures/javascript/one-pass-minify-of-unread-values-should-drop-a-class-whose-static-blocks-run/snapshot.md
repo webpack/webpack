@@ -51,7 +51,7 @@ Program[0,89] sourceType="module"
       const y = 1;
       var z;
       function f() {}
-      (function() {});
+      (function () {});
       () => {};
       class D {}
     }

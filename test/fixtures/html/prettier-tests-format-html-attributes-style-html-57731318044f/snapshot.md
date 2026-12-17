@@ -61,17 +61,20 @@ warning[0,29]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div style="
+<div
+  style="
 
 color:
 #fFf
 
-"></div>
+"
+></div>
 
 <div style=" "></div>
 <div style></div>
 
-<div style="
+<div
+  style="
 
 all: initial;display: block;
 contain: content;text-align: center;
@@ -83,33 +86,50 @@ background: linear-gradient(to left, hsla(240, 100%, 50%, .05), red);
 max-width: 500px;margin: 0 auto;
 border-radius: 8px;transition: transform .2s ease-out;
 
-"></div>
+"
+></div>
 
 
 
-<div style="
+<div
+  style="
 background: linear-gradient(to left, hotpink, hsla(240, 100%, 50%, .05), transparent);
-"></div>
+"
+></div>
 
-<div style="   color : red;
-            display    :inline ">
+<div
+  style="   color : red;
+            display    :inline "
+>
   </div>
 
 
-<div style="  
+<div
+  style="  
 
 color: green;
 
 display: inline 
 
-">
+"
+>
   </div>
 
 <div
-  attribute-1 attribute-2 attribute-3 attribute-4 attribute-5 attribute-6
+  attribute-1
+  attribute-2
+  attribute-3
+  attribute-4
+  attribute-5
+  attribute-6
   attribute-7
   style="css-prop-1: css-value;css-prop-2: css-value;css-prop-3: css-value;css-prop-4: css-value;"
-  attribute-1 attribute-2 attribute-3 attribute-4 attribute-5 attribute-6
+  attribute-1
+  attribute-2
+  attribute-3
+  attribute-4
+  attribute-5
+  attribute-6
   attribute-7
 >
   </div>

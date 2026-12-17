@@ -41,7 +41,17 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[33,42]:end-tag-too-early
 ## prints {"mode":"beautify"}: code
 
 ```
-<select><button><selectedcontent></selectedcontent></button><option><template><select><button><selectedcontent></selectedcontent></button><option>n</option></select></template></option></select>
+<select
+  ><button><selectedcontent></selectedcontent></button
+  ><option
+    ><template
+      ><select
+        ><button><selectedcontent></selectedcontent></button
+        ><option>n</option></select
+      ></template
+    ></option
+  ></select
+>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -249,23 +249,22 @@ function two(a, b) {
   return "k";
 }
 console.log(two(f(), f()));
-var o =
-  {
-    get x() {
-      console.log("get");
-      return 1;
-    }
-  };
+var o = {
+  get x() {
+    console.log("get");
+    return 1;
+  },
+};
 function read(a) {
   var a = 2;
   return 5;
 }
 console.log(read(o.x));
 console.log(
-  function(a) {
+  function (a) {
     return 1;
   }(f()),
-  (a => 2)(f()),
+  ((a) => 2)(f()),
   ((a, b) => 3)(f(), f())
 );
 function spread(a) {
@@ -275,43 +274,35 @@ function spread(a) {
 console.log(spread(...[1, 2]));
 var a = 42;
 (
-  function(a) {
+  function (a) {
     console.log(a());
   }
-)(
-  function() {
-    return a;
-  }
-);
+)(function () {
+  return a;
+});
 (
-  function(b) {
+  function (b) {
     console.log(b(console.log("argument")));
   }
-)(
-  function(x) {
-    return 7;
-  }
-);
+)(function (x) {
+  return 7;
+});
 (
-  function(b) {
+  function (b) {
     console.log(b.call(null));
   }
-)(
-  function() {
-    return 9;
-  }
-);
+)(function () {
+  return 9;
+});
 (
-  function(b) {
+  function (b) {
     var r = b();
     b = null;
     console.log(r);
   }
-)(
-  function() {
-    return 5;
-  }
-);
+)(function () {
+  return 5;
+});
 ```
 
 ## prints {"mode":"minify"}: code

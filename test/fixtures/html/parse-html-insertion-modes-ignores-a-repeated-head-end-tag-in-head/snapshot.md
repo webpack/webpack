@@ -24,7 +24,7 @@ warning[27,33]:two-heads-are-not-better-than-one
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><HTML><META></head></HTML>
+<!doctype html><html><meta /></head></html>
 ```
 
 ## prints {"mode":"minify"}: code

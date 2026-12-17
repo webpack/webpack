@@ -76,20 +76,28 @@ Program[0,436] sourceType="module"
 
 ```
 let vgChannel =
-  pointPositionDefaultRef(
-    { model: model, defaultPos: defaultPos, channel: channel }
-  )();
+  pointPositionDefaultRef({
+    model: model,
+    defaultPos: defaultPos,
+    channel: channel,
+  })();
+
 let vgChannel2 =
-  pointPositionDefaultRef(
-    { model: model, defaultPos: defaultPos, channel: channel }
-  )();
+  pointPositionDefaultRef({
+    model: model,
+    defaultPos: defaultPos,
+    channel: channel,
+  })();
+
 const bifornCringerMoshedPerplexSawderGlyphsHa =
   someBigFunctionName("foo")("bar");
+
 if (true) {
   node.id = this.flowParseTypeAnnotatableIdentifier(true);
 }
-const bifornCringerMoshedPerplexSawderGlyphsHb =
-  someBigFunctionName(`foo\n`)("bar");
+
+const bifornCringerMoshedPerplexSawderGlyphsHb = someBigFunctionName(`foo
+`)("bar");
 ```
 
 ## prints {"mode":"minify"}: code

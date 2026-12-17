@@ -51,7 +51,7 @@ Program[0,231] sourceType="module"
 ```
 function shadowed() {
   eval("var undefined = 'shadowed'");
-  return function() {
+  return function () {
     return undefined;
   };
 }

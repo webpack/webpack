@@ -22,6 +22,7 @@ Program[0,33] sourceType="module"
 
 ```
 const foo = "";
+
 export { foo };
 ```
 

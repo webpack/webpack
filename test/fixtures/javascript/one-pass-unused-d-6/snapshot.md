@@ -53,10 +53,10 @@ Program[0,124] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var u = (() => {})(a), v = function() {}(b(), 1);
+var u = (() => {})(a), v = function () {}(b(), 1);
 f((() => {})(c));
 w = (() => {})(...d);
-x = function(a = {}) {}(e);
+x = function (a = {}) {}(e);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -111,7 +111,7 @@ if (a) while (x()) break; else y();
 for (var i = 0; x;) break;
 l: while (x()) break;
 for ((a in b); c;) break;
-for (;function() {}();) break;
+for (;function () {}();) break;
 ```
 
 ## prints {"mode":"minify"}: code

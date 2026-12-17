@@ -153,14 +153,12 @@ function g(d) {
   e += d;
   console.log("e");
 }
-g(
-  {
-    valueOf: function() {
-      console.log("valueOf");
-      return 1;
-    }
-  }
-);
+g({
+  valueOf: function () {
+    console.log("valueOf");
+    return 1;
+  },
+});
 function h() {
   var s = "s";
   s += 1;

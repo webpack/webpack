@@ -29,5 +29,17 @@ warning[0,50]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<b title="x" class="z y" id="q" lang="de" style="a : b">n</b>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<b title=x class="z y" id=q lang=de style="a : b">n</b>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <b title=x class="z y" id=q lang=de style="a : b">n</b>
 ```

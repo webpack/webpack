@@ -41,7 +41,7 @@ Program[0,71] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-~function() {}();
+~function () {}();
 y = ~void 0;
 z = ~(() => {})();
 w = ~void f();

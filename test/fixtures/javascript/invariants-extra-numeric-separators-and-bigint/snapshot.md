@@ -53,8 +53,10 @@ Program[0,188] sourceType="module"
 const dec = 1234567;
 const hex = 65535;
 const big = 9223372036854775807n;
+
 const summary = `${dec}:${hex}:${big}`;
 const bits = 2579;
+
 export { big, bits, summary };
 ```
 

@@ -24,5 +24,17 @@ warning[0,18]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<img srcset=" , " />
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<img srcset=' , '>
+```
+
+## prints {"mode":"copy"}: code
+
+```
 <img srcset=' , '>
 ```

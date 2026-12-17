@@ -23,11 +23,11 @@ warning[25,26]:missing-whitespace-between-doctype-public-and-system-identifiers 
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html PUBLIC "p""s">
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <!doctype html PUBLIC "p""s">
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html PUBLIC "p""s">
 ```

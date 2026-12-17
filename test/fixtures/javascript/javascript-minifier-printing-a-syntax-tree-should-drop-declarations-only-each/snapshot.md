@@ -41,15 +41,15 @@ Program[0,73] sourceType="module"
 
 ```
 (
-  function() {
+  function () {
     class A {
       m() {
-        return new B;
+        return new B();
       }
     }
     class B {
       m() {
-        return new A;
+        return new A();
       }
     }
     g();

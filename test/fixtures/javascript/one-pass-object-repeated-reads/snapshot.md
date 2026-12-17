@@ -90,7 +90,7 @@ function sink(value) {
   return typeof value;
 }
 function read(key) {
-  var object = { x: 1, fn: function() {} };
+  var object = { x: 1, fn: function () {} };
   return [
     object.x,
     sink(object.fn),

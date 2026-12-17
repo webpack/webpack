@@ -70,48 +70,57 @@ switch (true) {
   case true:
   case false:
 }
+
 switch (true) {
   case true:
   case false:
 }
+
 switch (x) {
   case x:
   {}
   case y:
   {}
 }
+
 switch (x) {
   default:
   break;
 }
+
 switch (x) {
   default:
   {
     break;
   }
 }
+
 switch (x) {
   default:
   {
     break;
   }
 }
+
 switch (x) {
   default:
   break;
 }
+
 switch (x) {
   default:
   {
     break;
   }
 }
+
 switch (x) {
   default:
   {
     break;
   }
 }
+
 switch (x) {
   default:
   {

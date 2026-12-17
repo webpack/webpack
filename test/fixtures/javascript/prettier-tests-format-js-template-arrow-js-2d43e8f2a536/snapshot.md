@@ -26,7 +26,10 @@ Program[0,30] sourceType="module"
 () => a`
 	a
 `;
-() => `\n\ta\n`;
+
+() => `
+	a
+`;
 ```
 
 ## prints {"mode":"minify"}: code

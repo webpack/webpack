@@ -26,8 +26,9 @@ warning[0,96]:expected-doctype-but-got-start-tag
 
 ```
 <p
-  class='ab axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb abcb axxb abcb'
->t</p>
+  class="ab axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb abcb axxb abcb"
+  >t</p
+>
 ```
 
 ## prints {"mode":"minify"}: code

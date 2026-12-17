@@ -28,10 +28,9 @@ Program[0,41] sourceType="module"
 
 ```
 (
-  a =
-    function(a) {
-      [a] = [0];
-    }
+  a = function (a) {
+    [a] = [0];
+  }
 ) => {};
 ```
 

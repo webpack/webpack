@@ -25,11 +25,17 @@ warning[2,3]:invalid-first-character-of-tag-name warning[5,27]:expected-doctype-
 ## prints {"mode":"beautify"}: code
 
 ```
-</ x><meta charset="utf-8">
+</ x><meta charset="utf-8" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <meta charset=utf-8>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+</ x><meta charset="utf-8">
 ```

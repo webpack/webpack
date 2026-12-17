@@ -40,6 +40,7 @@ Program[0,28] sourceType="module"
 
 ```
 a?.b.c.d.e?.f;
+
 a.b.c?.d.e.f;
 ```
 

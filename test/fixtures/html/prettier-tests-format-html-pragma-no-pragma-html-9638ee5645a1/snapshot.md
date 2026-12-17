@@ -19,7 +19,9 @@ Document[0,68]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!-- @not-a-pragma --><!doctype html><html><body>
+<!-- @not-a-pragma -->
+<!doctype html>
+<html><body>
 </body></html>
 ```
 

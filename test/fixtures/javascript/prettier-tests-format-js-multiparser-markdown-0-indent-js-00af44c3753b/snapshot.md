@@ -29,6 +29,7 @@ Program[0,156] sourceType="module"
 md`
 This line shouldn't be indented at all in the resulting output.
 `;
+
 if (true) {
   md`
 text1

@@ -25,11 +25,17 @@ warning[0,35]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<link rel="preload preload" href=x>
+<link rel="preload preload" href="x" />
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <link rel=preload href=x>
+```
+
+## prints {"mode":"copy"}: code
+
+```
+<link rel="preload preload" href=x>
 ```

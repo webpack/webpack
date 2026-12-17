@@ -121,16 +121,17 @@ class a3 extends(b + c){}
 class a4 extends(b()){}
 class a5 extends class {} {}
 class a6 extends(b ? c : d){}
-class a7 extends function() {} {}
+class a7 extends function () {} {}
 class a8 extends(b || c){}
 class a9 extends b.c {}
-class a10 extends(new B){}
+class a10 extends(new B()){}
 class a11 extends({}){}
 class a12 extends(b, c){}
 class a13 extends(``){}
 class a14 extends(void b){}
 class a15 extends(++b){}
 function* f2() {}
+
 x = class extends(++b){};
 ```
 

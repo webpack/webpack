@@ -57,18 +57,18 @@ Program[0,202] sourceType="module"
 
 ```
 console.log(
-  function(a) {
+  function (a) {
     return a = 5;
   }(),
-  function() {
+  function () {
     var b;
     return b = "set";
   }(),
-  function(c) {
+  function (c) {
     c = 7;
     return c;
   }(),
-  function(d) {
+  function (d) {
     return d = d + 1;
   }()
 );

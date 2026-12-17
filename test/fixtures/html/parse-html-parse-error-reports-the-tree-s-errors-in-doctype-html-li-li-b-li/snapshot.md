@@ -25,7 +25,7 @@ warning[15,20]:unexpected-end-tag-before-html warning[27,32]:end-tag-too-early
 ## prints {"mode":"beautify"}: code
 
 ```
-<!DOCTYPE html><li><b></b></li>
+<!doctype html><li><b></b></li>
 ```
 
 ## prints {"mode":"minify"}: code

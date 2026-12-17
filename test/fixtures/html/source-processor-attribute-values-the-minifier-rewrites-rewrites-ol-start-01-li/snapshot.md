@@ -27,7 +27,7 @@ warning[0,16]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<ol start='-01'><li value=' 3'>a</li></ol>
+<ol start="-01"><li value=" 3">a</li></ol>
 ```
 
 ## prints {"mode":"minify"}: code
