@@ -13,6 +13,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { withoutOwnership } = require("./markers");
 
 /**
  * @typedef {object} Property
@@ -71,7 +72,20 @@ const tagType = (text, tag) => {
 	const match = new RegExp(`@${tag}\\s*(?=\\{)`).exec(text);
 	if (match === null) return null;
 	const found = braced(text, match.index + match[0].length);
-	return found && found[0];
+	// `Borrowed<T>` is `T` whose owner lends it: the marker it stands for is read apart.
+	return found && withoutOwnership(found[0]);
+};
+
+/**
+ * @param {string} text a JSDoc comment's text
+ * @param {string} tag the tag, such as `param`
+ * @returns {number} the offset past the braces of the first such tag, `-1` for none
+ */
+const tagEnd = (text, tag) => {
+	const match = new RegExp(`@${tag}\\s*(?=\\{)`).exec(text);
+	if (match === null) return -1;
+	const found = braced(text, match.index + match[0].length);
+	return found === null ? -1 : found[1];
 };
 
 /**
@@ -546,6 +560,7 @@ module.exports = {
 	numberType,
 	propertyType,
 	recordType,
+	tagEnd,
 	tagType,
 	templateNames,
 	templatesOf,

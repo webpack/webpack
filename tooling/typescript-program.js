@@ -35,9 +35,10 @@ const printDiagnostic = (diagnostic) => {
 /**
  * Builds the program one `tsconfig.json` of the repository describes.
  * @param {string} configName the config's filename, relative to the root
+ * @param {((text: string, fileName: string) => string)=} rewrite what each source's text reads as, when the program should see it otherwise
  * @returns {ts.Program} the program over every file that config includes
  */
-const createTypeScriptProgram = (configName) => {
+const createTypeScriptProgram = (configName, rewrite) => {
 	const configPath = path.resolve(root, configName);
 	const configContent = ts.sys.readFile(configPath);
 	if (!configContent) {
@@ -56,7 +57,14 @@ const createTypeScriptProgram = (configName) => {
 		}
 		throw new Error(`Unable to read ${configPath}`);
 	}
-	return ts.createProgram(fileNames, options);
+	if (rewrite === undefined) return ts.createProgram(fileNames, options);
+	const host = ts.createCompilerHost(options);
+	const readFile = host.readFile;
+	host.readFile = (fileName) => {
+		const text = readFile.call(host, fileName);
+		return text === undefined ? undefined : rewrite(text, fileName);
+	};
+	return ts.createProgram(fileNames, options, host);
 };
 
 /** @type {Map<string, ts.Program>} */

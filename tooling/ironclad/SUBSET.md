@@ -636,6 +636,16 @@ graph, with rustc's codes:
 | `/** @bm */ const x = a.field`    | `&mut`      | the field is lent writable while `x` is used   |
 | `const b = a`, `f(a)`, `return a` | a move      | `a` cannot be used after, on any path          |
 
+Each marker on a parameter or a typed binding may be its type instead, as
+Rust writes `&T`: `@param {Borrowed<T>} x` is `@borrow x`,
+`{MutablyBorrowed<T>}` is `@borrowMut`, `{Mutable<T>}` is `@mut` and
+`{Owned<T>}` is `@move`; `/** @type {Mutable<T[]>} */ const x` is `let mut x`.
+`declarations.d.ts` declares them for TypeScript, `Borrowed<T>` as
+`Readonly<T>` (`ReadonlyMap` and `ReadonlySet` for a map or set), so `tsc`
+refuses a write through a borrow too, but to a field typed
+`InteriorMutable<T>`, which `@cell` marks for ironclad; the type generator
+leaves them out of `types.d.ts`. `@mut this` stays a tag.
+
 | Code  | Found when                                                                                                        |
 | ----- | ----------------------------------------------------------------------------------------------------------------- |
 | E0382 | a value is used, or moved again, after it moved on some path, loops included                                      |
