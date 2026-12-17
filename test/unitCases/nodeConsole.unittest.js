@@ -122,15 +122,16 @@ describe("nodeConsole", () => {
 		);
 		// Size of each set before the console first added to it. Counting entries
 		// instead of measuring the heap keeps the check exact on every runtime.
-		/** @type {Map<Set<EXPECTED_ANY>, number>} */
+		/** @type {Map<{ size: number }, number>} */
 		const sizeBefore = new Map();
 		const { add } = Set.prototype;
 		const addSpy = jest.spyOn(Set.prototype, "add").mockImplementation(
 			/**
 			 * Records the set's size before its first addition, then adds.
-			 * @this {Set<EXPECTED_ANY>}
-			 * @param {EXPECTED_ANY} value any value, as a set holds any value
-			 * @returns {Set<EXPECTED_ANY>} the set
+			 * @template T
+			 * @this {Set<T>}
+			 * @param {T} value value to add
+			 * @returns {Set<T>} the set
 			 */
 			function recordSizeAndAdd(value) {
 				if (!sizeBefore.has(this)) sizeBefore.set(this, this.size);
