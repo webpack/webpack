@@ -1,0 +1,9 @@
+.ignored {
+	background: /* webpackIgnore: true */ url(../ignored.png);
+}
+.ignored-quoted {
+	background: /* webpackIgnore: true */ url("../ignored-quoted.png");
+}
+.resolved {
+	background: url(./img.png);
+}

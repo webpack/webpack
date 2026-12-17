@@ -42,6 +42,27 @@ const config = (name, inline) => ({
 	plugins: [copyTest]
 });
 
+/** @type {(name: string, entry: string) => Configuration} */
+const keptUrls = (name, entry) => ({
+	name,
+	mode: "development",
+	target: "web",
+	entry: { [name]: entry },
+	output: {
+		filename: "[name].[contenthash].js",
+		cssFilename: "styles/[name].[contenthash].css",
+		assetModuleFilename: "assets/[hash][ext]",
+		htmlFilename: `${name}.html`,
+		publicPath: "/pub/",
+		html: { inline: true }
+	},
+	module: {
+		rules: [{ test: /kept-values/, parser: { url: false } }]
+	},
+	experiments: { html: true, css: true },
+	plugins: [copyTest]
+});
+
 /** @type {Configuration[]} */
 module.exports = [
 	// inline: true — all chunks inlined, no <script src> or <link href>
@@ -259,6 +280,25 @@ module.exports = [
 		},
 		experiments: { html: true, css: true },
 		plugins: [copyTest]
+	},
+	// webpack writes absolute urls here, so only the urls it leaves as written
+	// make the page rebase the inlined CSS: ones its parser skipped ...
+	keptUrls("css-kept-urls", "./src/main-kept-url.js"),
+	// ... and another chunk's `@value` copied in as written
+	{
+		...keptUrls("css-kept-value", "./src/main-kept-value.js"),
+		optimization: {
+			splitChunks: {
+				cacheGroups: {
+					values: {
+						test: /kept-values/,
+						name: "kept-values",
+						chunks: "all",
+						enforce: true
+					}
+				}
+			}
+		}
 	},
 	// inline a named split chunk — its now-unreferenced standalone file is deleted
 	{

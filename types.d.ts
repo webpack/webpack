@@ -41815,6 +41815,11 @@ declare namespace exports {
 		cssPublicPathPlaceholders: boolean;
 
 		/**
+		 * whether a CSS module's generated CSS holds a url webpack wrote that resolves against the CSS file, so a page inlining it rebases the text only then
+		 */
+		cssRelativeUrls: boolean;
+
+		/**
 		 * the sentinel kinds an HTML module's generated code holds, as `HtmlGenerator.SENTINELS` bits, so passes that resolve one kind read the text only then
 		 */
 		htmlSentinels: number;
@@ -42113,6 +42118,11 @@ declare namespace exports {
 		 * every top-level rule is a `@layer` statement (or `@charset`) and nothing wraps them, so they may go ahead of an `@import`
 		 */
 		layerStatementsOnly?: true;
+
+		/**
+		 * a url the source leaves as written resolves against the CSS file, so a page inlining it rebases the text only then
+		 */
+		cssRelativeUrls?: boolean;
 	}
 
 	/**
