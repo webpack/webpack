@@ -5,6 +5,7 @@
 			"browsers": [
 				"ie 10"
 			]
-		}
+		},
+		"behavior": true
 	}
 ]

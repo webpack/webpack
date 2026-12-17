@@ -8,6 +8,7 @@
 				"convertApproximateColors": true,
 				"rewriteCustomProperties": true
 			}
-		}
+		},
+		"behavior": true
 	}
 ]

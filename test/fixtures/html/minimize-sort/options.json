@@ -3,6 +3,7 @@
 		"mode": "minify",
 		"removeRedundantAttributes": true,
 		"sortAttributes": true,
-		"sortTokenLists": true
+		"sortTokenLists": true,
+		"behavior": true
 	}
 ]

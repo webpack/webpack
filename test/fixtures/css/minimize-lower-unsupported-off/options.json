@@ -8,6 +8,7 @@
 		},
 		"transforms": {
 			"lowerUnsupported": false
-		}
+		},
+		"behavior": true
 	}
 ]

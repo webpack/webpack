@@ -1,6 +1,7 @@
 [
 	{
 		"mode": "minify",
-		"mergeStyles": true
+		"mergeStyles": true,
+		"behavior": true
 	}
 ]

@@ -4,6 +4,7 @@
 		"transforms": {
 			"normalizeListAttributes": false
 		},
-		"sortTokenLists": true
+		"sortTokenLists": true,
+		"behavior": true
 	}
 ]

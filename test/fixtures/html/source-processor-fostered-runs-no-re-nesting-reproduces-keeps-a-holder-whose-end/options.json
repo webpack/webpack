@@ -9,6 +9,7 @@
 		"mode": "minify",
 		"transforms": {
 			"collapseBooleanAttributes": false
-		}
+		},
+		"behavior": true
 	}
 ]

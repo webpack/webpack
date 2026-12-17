@@ -3,6 +3,7 @@
 		"mode": "minify",
 		"transforms": {
 			"collapseBooleanAttributes": "all"
-		}
+		},
+		"behavior": true
 	}
 ]

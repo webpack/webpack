@@ -5,6 +5,7 @@
 			"browsers": [
 				"chrome 41"
 			]
-		}
+		},
+		"behavior": true
 	}
 ]

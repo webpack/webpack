@@ -3,6 +3,7 @@
 		"mode": "minify",
 		"transforms": {
 			"normalizeAttributeQuotes": false
-		}
+		},
+		"behavior": true
 	}
 ]

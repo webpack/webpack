@@ -5,6 +5,7 @@
 			"browsers": [
 				"safari 12"
 			]
-		}
+		},
+		"behavior": true
 	}
 ]

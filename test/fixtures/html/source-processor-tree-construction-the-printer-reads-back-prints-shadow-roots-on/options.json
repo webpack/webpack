@@ -1,6 +1,7 @@
 [
 	{
-		"mode": "minify"
+		"mode": "minify",
+		"behavior": true
 	},
 	{
 		"mode": "beautify"

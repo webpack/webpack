@@ -4,6 +4,7 @@
 		"declareCharset": true,
 		"transforms": {
 			"comments": false
-		}
+		},
+		"behavior": true
 	}
 ]

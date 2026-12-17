@@ -5,6 +5,7 @@
 			"browsers": [
 				"safari 15"
 			]
-		}
+		},
+		"behavior": true
 	}
 ]

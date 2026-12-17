@@ -10,5 +10,5 @@
 		"printWidth": 120,
 		"check": { "fixture": "preservesDom" }
 	},
-	{ "mode": "minify", "printWidth": 10, "tabWidth": 8 }
+	{ "mode": "minify", "printWidth": 10, "tabWidth": 8, "behavior": true }
 ]

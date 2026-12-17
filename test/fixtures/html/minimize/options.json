@@ -1,6 +1,7 @@
 [
 	{
 		"mode": "minify",
-		"renderEmbeddedSource": "builtin"
+		"renderEmbeddedSource": "builtin",
+		"behavior": true
 	}
 ]
