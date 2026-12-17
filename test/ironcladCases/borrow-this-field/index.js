@@ -21,7 +21,7 @@ class ChunkGroup {
 	 * @returns {number} how many chunks it held
 	 */
 	clear() {
-		/** @b */
+		/** @type {Borrowed<{ id: number; }[]>} */
 		const chunks = this.chunks;
 		this.removeChunk(0);
 		this.size = 0;

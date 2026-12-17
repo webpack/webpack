@@ -21,8 +21,8 @@ function unknowable(value, other) {
 }
 
 /**
- * @typedef {{ size: i32, inner: { label: string } }} Holder
- * @cell inner an owned field, which `@cell` leaves as it is
+ * @typedef {{ size: i32, inner: InteriorMutable<{ label: string }> }} Holder
+ * `inner` is an owned field, which `InteriorMutable` leaves as it is
  */
 
 /**

@@ -10,7 +10,7 @@
 const first = (items) => items.list[0];
 
 module.exports.run = () => {
-	/** @mut */
+	/** @type {Mutable<{ list: { id: number; }[]; }>} */
 	const items = { list: [{ id: 1 }] };
 	const item = first(items);
 	items.list.push({ id: 2 });

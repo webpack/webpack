@@ -6,7 +6,7 @@ const timers = [];
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		/** @mut */
+		/** @type {Mutable<{ i: number; }>} */
 		const state = { i };
 		timers.push(
 			setInterval(() => {

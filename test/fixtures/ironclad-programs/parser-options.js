@@ -2,7 +2,7 @@
 
 // How the JavaScript parser fills in its options: two named forms of one
 // record family, each field typed as it writes it, a loop copying the
-// fields a caller gave, `@ironclad undefined`, a callback a constructor
+// fields a caller gave, `CompiledAs<void, undefined>`, a callback a constructor
 // keeps, and `super` calls.
 
 /** @import { i32 } from "../../../tooling/ironclad/numbers" */
@@ -23,8 +23,7 @@ const DEFAULTS = { edition: null, strict: false, name: null };
 
 /**
  * Warns that no edition was given; compiled code has no console.
- * @returns {void}
- * @ironclad undefined
+ * @returns {CompiledAs<void, undefined>}
  */
 const warn = () => {
 	if (typeof console === "object") {
@@ -38,7 +37,7 @@ const warn = () => {
  * @returns {Settled} every option, filled in
  */
 const settle = (given) => {
-	/** @mut */
+	/** @type {Mutable<Draft>} */
 	const options = /** @type {Draft} */ ({ ...DEFAULTS });
 	if (given) {
 		for (const key of Object.keys(DEFAULTS)) {

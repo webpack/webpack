@@ -17,7 +17,7 @@ const namedReader = (item) => /** @move */ () => item.id;
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		/** @mut */
+		/** @type {Mutable<{ id: number; }>} */
 		const item = { id: i };
 		reader(item)();
 		namedReader(item)();

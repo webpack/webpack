@@ -1,7 +1,7 @@
 "use strict";
 
 // The owner forgets what was moved into it when it is disposed.
-/** @cell */
+/** @type {InteriorMutable<{ children: { id: number; }[]; closed: boolean; }>} */
 const owner = {
 	children: /** @type {{ id: number }[]} */ ([]),
 	closed: false

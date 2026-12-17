@@ -3,7 +3,7 @@
 // What the JavaScript parser's constructor does: a closure kept in a field
 // past its function, as Rust's `move` closure; a field pointing at the
 // caller's array, `@unsafe`; a fast path compiled code never takes, behind
-// an `@ironclad null` function; `f || null`; and a callback taking a base
+// a function whose `@returns` is `CompiledAs<T, null>`; `f || null`; and a callback taking a base
 // class where its subclass is passed.
 
 /** @import { i32 } from "../../../tooling/ironclad/numbers" */
@@ -37,8 +37,7 @@ class WordReader extends Reader {
 
 /**
  * @param {Borrowed<Partial<Settings>>} options what the caller gave
- * @returns {i32[] | null} a cache only Node.js keeps
- * @ironclad null
+ * @returns {CompiledAs<i32[] | null, null>} a cache only Node.js keeps
  */
 const cached = (options) => (options.found === undefined ? null : []);
 

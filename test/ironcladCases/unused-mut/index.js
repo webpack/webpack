@@ -10,10 +10,10 @@ module.exports.run = () => {
 	/** @mut */
 	const filled = [];
 	filled.push(1);
-	/** @mut */
+	/** @type {Mutable<number>} */
 	let count = 0;
 	count += 1;
-	/** @mut */
+	/** @type {Mutable<number[]>} */
 	const read = [1];
 	void read.indexOf(1);
 	void kept.length;

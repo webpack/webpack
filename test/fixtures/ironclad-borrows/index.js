@@ -335,7 +335,7 @@ class Bundle {
  * @returns {void} rejected: E0502, the loop lends the array
  */
 function pushWhileIterating() {
-	/** @mut */
+	/** @type {Mutable<number[]>} */
 	const list = [1];
 	for (const item of list) list.push(item);
 }
@@ -344,7 +344,7 @@ function pushWhileIterating() {
  * @returns {void} rejected: E0502, an item write borrows the whole array
  */
 function writeWhileIterating() {
-	/** @mut */
+	/** @type {Mutable<number[]>} */
 	const list = [1];
 	for (const item of list) list[0] = item;
 }

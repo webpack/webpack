@@ -12,8 +12,8 @@ const END = 3;
 /** @typedef {{ start: number, count: number }} Span */
 /** @typedef {{ type: typeof WORD, text: string, span: Span }} WordToken */
 /**
- * @typedef {{ type: typeof MARK, text: string, closing?: boolean }} MarkToken
- * @cell closing marked through the token a reader is lent, as Rust's `Cell`
+ * @typedef {{ type: typeof MARK, text: string, closing?: InteriorMutable<boolean> }} MarkToken
+ * `closing` is marked through the token a reader is lent, as Rust's `Cell`
  */
 /** @typedef {{ type: i32 }} EndToken */
 /** @typedef {WordToken | MarkToken | EndToken} Token */
@@ -274,10 +274,10 @@ const BUFFER = new Buffer();
  */
 function buffered(a, b) {
 	BUFFER.pending = { list: [a, b], total: a + b };
-	/** @bm */
+	/** @type {MutablyBorrowed<Pending>} */
 	const pending = /** @type {Pending} */ (BUFFER.pending);
 	pending.list.push(a * b);
-	/** @mut */
+	/** @type {Mutable<Pending>} */
 	const taken = /** @type {Pending} */ (BUFFER.pending);
 	BUFFER.pending = null;
 	taken.list.push(0);

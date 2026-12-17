@@ -47,11 +47,11 @@ const KEPT = { found: undefined };
  */
 const collect = (text, options = {}) => {
 	KEPT.found = options.found;
-	/** @borrowMut */
+	/** @type {MutablyBorrowed<string[] | undefined>} */
 	const words = options.words;
-	/** @borrowMut */
+	/** @type {MutablyBorrowed<Mark[] | undefined>} */
 	const marks = options.marks;
-	/** @borrowMut */
+	/** @bm */
 	const found = KEPT.found;
 	if (found === undefined) return -1;
 	const before = found.length;

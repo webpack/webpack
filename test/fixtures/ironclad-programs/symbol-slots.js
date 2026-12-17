@@ -1,15 +1,15 @@
 "use strict";
 
 // Slots keyed by a module's symbols, set on first read as the JavaScript
-// parser's `LazyComment` sets its text, and a typedef tagged `@ironclad`
+// parser's `LazyComment` sets its text, and a `CompiledAs` typedef
 // read as the class its values are.
 
 /** @import { i32 } from "../../../tooling/ironclad/numbers" */
 
 const kSource = Symbol("source");
-/** @ironclad string | undefined */
+/** @satisfies {CompiledAs<symbol, string | undefined>} */
 const kText = Symbol("text");
-/** @ironclad i32 | undefined */
+/** @satisfies {CompiledAs<symbol, i32 | undefined>} */
 const kLength = Symbol("length");
 
 class Note {
@@ -45,8 +45,7 @@ class Note {
 }
 
 /**
- * @typedef {{ start: number, end: number, text: string }} NoteLike
- * @ironclad Note
+ * @typedef {CompiledAs<{ start: number, end: number, text: string }, Note>} NoteLike
  */
 
 /**

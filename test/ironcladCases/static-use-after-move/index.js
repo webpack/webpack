@@ -63,7 +63,7 @@ const early = (result, failed) => {
 const renewed = (failed) => {
 	/** @type {Mutable<Log>} */
 	const log = { last: null };
-	/** @mut */
+	/** @type {Mutable<{ code: number; }>} */
 	let result = { code: 1 };
 	if (failed) {
 		log.last = result;
@@ -80,7 +80,7 @@ const looped = (count) => {
 	/** @type {Mutable<Log>} */
 	const log = { last: null };
 	const result = { code: 1 };
-	/** @mut */
+	/** @type {Mutable<number>} */
 	let total = 0;
 	for (let turn = 0; turn < count; turn++) {
 		total += result.code;

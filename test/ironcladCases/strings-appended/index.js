@@ -2,7 +2,7 @@
 
 // A string grown with `+=` on a module-level object is held as much as one
 // stored with `=`.
-/** @cell */
+/** @type {InteriorMutable<{ log: string; }>} */
 const state = { log: "" };
 
 module.exports.run = () => {

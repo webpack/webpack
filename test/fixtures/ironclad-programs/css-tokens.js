@@ -16,7 +16,7 @@ const {
  * @returns {string} each token: its type, start and end
  */
 function tokens(input) {
-	/** @mut */
+	/** @type {Mutable<import("../../../lib/css/syntax-tokenizer").MutableToken>} */
 	const token = createToken();
 	let out = "";
 	let pos = 0;

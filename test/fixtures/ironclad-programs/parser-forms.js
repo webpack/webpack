@@ -130,8 +130,7 @@ const lengthOf = (word) => {
  */
 
 /**
- * @typedef {{ start: number, count?: number, label?: string }} Marked a mark as JavaScript reads it
- * @ironclad Mark & ExtraFields
+ * @typedef {CompiledAs<{ start: number, count?: number, label?: string }, Mark & ExtraFields>} Marked a mark as JavaScript reads it
  */
 
 class Mark {
@@ -145,8 +144,7 @@ class Mark {
 }
 
 /**
- * @typedef {Set<string> | false | null} Seen where names are tracked, or nowhere
- * @ironclad Set<string> | null
+ * @typedef {CompiledAs<Set<string> | false | null, Set<string> | null>} Seen where names are tracked, or nowhere
  */
 
 /**

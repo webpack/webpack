@@ -3,7 +3,7 @@
 // Changes collected during the loop and applied after it, a copy iterated
 // instead, and a loop left early change nothing the loop still reads.
 module.exports.run = () => {
-	/** @mut */
+	/** @type {Mutable<number[]>} */
 	const chunks = [1, 2, 3, 4];
 	/** @mut */
 	const removed = [];

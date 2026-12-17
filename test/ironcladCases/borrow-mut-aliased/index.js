@@ -12,7 +12,7 @@ const merge = (target, source) => {
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		/** @mut */
+		/** @type {Mutable<{ depth: number; }>} */
 		const options = { depth: i };
 		merge(options, options);
 	}

@@ -21,7 +21,7 @@ class Parser {
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		/** @mut */
+		/** @type {Mutable<{ list: number[]; }>} */
 		const hooks = { list: [i] };
 		const parser = new Parser(hooks);
 		hooks.list.push(i);

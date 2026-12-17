@@ -48,7 +48,7 @@ class Reader {
 	 */
 	keep(value) {
 		this.value = 1;
-		/** @bm */
+		/** @type {MutablyBorrowed<Carried[]>} */
 		const kept = this.kept;
 		kept[kept.length] = value;
 		return `${String(value)}`;

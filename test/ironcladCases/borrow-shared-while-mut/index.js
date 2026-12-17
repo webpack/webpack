@@ -21,7 +21,7 @@ const update = (state, report) => {
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		/** @mut */
+		/** @type {Mutable<{ count: number; }>} */
 		const state = { count: 0 };
 		update(state, () => describe(state));
 	}
