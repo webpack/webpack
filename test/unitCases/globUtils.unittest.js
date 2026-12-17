@@ -881,7 +881,10 @@ describe("globUtils", () => {
 				["/a/{b,c}}", "/a/b}", true],
 				["/a/{a}b,c}{x}", "/a/a}b{x}", true],
 				["/a/[{]b,c}", "/a/{b,c}", true],
-				["/a/[{]b,c}", "/a/b", false]
+				["/a/[{]b,c}", "/a/b", false],
+				["/a/{b,\nc}", "/a/\nc", true],
+				["/a/{b\nc,d}", "/a/b\nc", true],
+				["/a/{b\nc}", "/a/{b\nc}", true]
 			];
 			for (const [pattern, file, expected] of cases) {
 				expect(createMatcher(pattern)(file)).toBe(expected);
