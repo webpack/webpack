@@ -446,7 +446,11 @@ const describeCases = (config) => {
 												{ fail: done.fail }
 											);
 
+											try {
 											test(annotatedDone);
+										} catch (error) {
+											throw annotate(error);
+										}
 										},
 										timeout
 									);

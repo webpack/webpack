@@ -16,7 +16,8 @@ const path = require("path");
  * @property {number} startedAfter milliseconds from writing the step to the build's start
  * @property {string[]} modified files the watcher reported changed
  * @property {string[]} removed files the watcher reported removed
- * @property {[string, string][] | undefined} read each rebuilt module's resource and a hash of the source it read, once the build finished
+ * @property {[string, string][]} read each rebuilt module's resource and a hash of the source it read
+ * @property {boolean} finished whether the build reached `done`
  */
 
 /**
@@ -63,26 +64,30 @@ const recordWatchBuilds = (compilers) => {
 				startedAfter: Date.now() - stepWrittenAt,
 				modified: [...(compiler.modifiedFiles || [])],
 				removed: [...(compiler.removedFiles || [])],
-				read: undefined
+				read: [],
+				finished: false
 			};
 			builds.push(build);
 			running.set(compiler, build);
 		});
-		compiler.hooks.done.tap("RecordWatchBuilds", ({ compilation }) => {
+		// Read as each module builds: concatenation later replaces a root with a
+		// module that has no source of its own.
+		compiler.hooks.thisCompilation.tap("RecordWatchBuilds", (compilation) => {
 			const build = running.get(compiler);
 			if (build === undefined) return;
-			running.delete(compiler);
-			/** @type {[string, string][]} */
-			const read = [];
-			for (const module of compilation.modules) {
-				if (!compilation.builtModules.has(module)) continue;
+			compilation.hooks.succeedModule.tap("RecordWatchBuilds", (module) => {
 				const resource = module.nameForCondition();
 				const source = module.originalSource();
 				if (resource && source) {
-					read.push([resource, shortHash(source.buffer())]);
+					build.read.push([resource, shortHash(source.buffer())]);
 				}
-			}
-			build.read = read;
+			});
+		});
+		compiler.hooks.done.tap("RecordWatchBuilds", () => {
+			const build = running.get(compiler);
+			if (build === undefined) return;
+			running.delete(compiler);
+			build.finished = true;
 		});
 	};
 	for (const [compilerIndex, compiler] of compilers.entries()) {
@@ -111,10 +116,6 @@ const recordWatchBuilds = (compilers) => {
 				lines.push(
 					`  compiler ${build.compilerIndex}, started ${build.startedAfter} ms after the write: modified ${JSON.stringify(build.modified.map(relative))}, removed ${JSON.stringify(build.removed.map(relative))}`
 				);
-				if (build.read === undefined) {
-					lines.push("    did not finish");
-					continue;
-				}
 				for (const [resource, hash] of build.read) {
 					const disk = hashOnDisk(resource);
 					lines.push(
@@ -123,6 +124,7 @@ const recordWatchBuilds = (compilers) => {
 							: `    read ${relative(resource)} ${hash}, disk now has ${disk}`
 					);
 				}
+				if (!build.finished) lines.push("    did not finish");
 			}
 			return lines.join("\n");
 		},
