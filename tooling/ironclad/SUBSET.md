@@ -662,9 +662,11 @@ A method takes `this` as `&mut self` when it writes a field short of a
 `@cell`, `@unsafe` or `@shared` one, calls a built-in mutator on one
 (`push`, `set`), lends one where `&mut` is wanted, or calls such a method,
 inherited or reached through a field; a setter always does, and a getter's
-own writes fill caches. `mutability.js` infers it from the file and what it
-requires at its top level. `@mut this` remains for what that cannot see: a
-base method only an override elsewhere writes through, a trait's method.
+own writes fill caches. An override and the method it overrides take `this`
+alike, as each implementation of a trait matches its signature. `mutability.js` infers it from
+each file and what it requires at its top level, and the compiler again over
+the whole program, so a base method only an override in another file writes
+through is `&mut self` too; `@mut this` still says so where written.
 
 A write through a holder is one to its root, `b.inner.size = 1` as `b`'s,
 as Rust's `&` is deep: a field reached through a `@cell`, `@unsafe` or

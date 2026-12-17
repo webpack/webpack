@@ -19,6 +19,7 @@ const LocConverter = require("../../lib/util/LocConverter");
 const { HEAP_START } = require("./heap");
 const { BITS, LOW, STRING, VALUE } = require("./maps");
 const { MAXIMUM_PAGES } = require("./memory");
+const { mutatingMethods } = require("./mutability");
 const { foldConstants, regexpProgram } = require("./regexp-program");
 const { CHARACTERS, LITERAL, TO_END } = require("./strings");
 const {
@@ -1433,6 +1434,9 @@ const compile = async (
 		let usesErrors = false;
 		// Whether any file of the program throws: else no function unwinds.
 		let programThrows = false;
+		// The methods that take `&mut self`, inferred over every program file.
+		/** @type {Set<string>} */
+		let programMutating = new Set();
 		/**
 		 * @param {string} name a function of the module
 		 * @returns {number} its index in the table
@@ -1939,6 +1943,12 @@ const compile = async (
 					});
 				}
 				layouts.set(form, { size: base.size, fields: placed });
+			}
+			// A trait's method takes `&mut self` when an impl does: inferred over
+			// every file, an override elsewhere makes the method it overrides
+			// `&mut self`, and each method calling that one.
+			for (const [name, signature] of programMethods) {
+				if (programMutating.has(name)) signature.mutatesThis = true;
 			}
 			for (const [name, signature] of programMethods) {
 				const dot = name.indexOf(".");
@@ -17510,6 +17520,9 @@ const compile = async (
 
 		const files = programFiles(code, filename);
 		programThrows = files.some((file) => /\bthrow\b/.test(file.code));
+		programMutating = mutatingMethods(
+			files.map((file) => ({ code: file.code }))
+		);
 		for (const program of files) {
 			const name =
 				program.filename === filename
