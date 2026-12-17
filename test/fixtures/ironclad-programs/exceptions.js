@@ -111,7 +111,7 @@ function rethrown(value) {
  * @returns {i32} what `checked` gives, its error passed on
  */
 function passed(value) {
-	/** @mut */
+	/** @type {Mutable<Int32Array>} */
 	const kept = new Int32Array(4);
 	kept[0] = checked(value);
 	return kept[0] + kept.length;

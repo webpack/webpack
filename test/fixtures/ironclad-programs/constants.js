@@ -111,9 +111,9 @@ function mode(mode) {
  * @returns {i32} it wrapped to 8 and 16 bits, signed, as typed arrays keep it
  */
 function narrow(value) {
-	/** @mut */
+	/** @type {Mutable<Int8Array>} */
 	const bytes = new Int8Array(1);
-	/** @mut */
+	/** @type {Mutable<Int16Array>} */
 	const shorts = new Int16Array(1);
 	bytes[0] = value;
 	shorts[0] = value;

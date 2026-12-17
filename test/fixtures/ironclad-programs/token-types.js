@@ -68,7 +68,6 @@ const kinds = {
  * @this {Reader}
  * @param {Borrowed<Kind>} previous the kind before
  * @returns {void}
- * @mut this
  */
 function opened(previous) {
 	this.depth++;
@@ -78,7 +77,6 @@ function opened(previous) {
 /**
  * @this {Reader}
  * @returns {void}
- * @mut this
  */
 function closed() {
 	this.depth--;
@@ -92,7 +90,7 @@ kinds.braceR.update = closed;
  * @returns {string} what each kind says, and where the reader ends
  */
 function read(text) {
-	/** @mut */
+	/** @type {Mutable<Reader>} */
 	const reader = new Reader();
 	let previous = kinds._if;
 	let out = "";

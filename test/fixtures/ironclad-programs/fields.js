@@ -15,7 +15,6 @@ class Reader {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @returns {void}
 	 */
@@ -26,7 +25,6 @@ class Reader {
 	}
 
 	/**
-	 * @mut this
 	 * @param {i32} start where a name starts
 	 * @param {i32} end where it ends
 	 * @returns {i32} how often a name of that length and first unit was read before
@@ -64,7 +62,6 @@ class Holder {
 	}
 
 	/**
-	 * @mut this
 	 * @returns {i32} which fields are set, as bits, after setting some and clearing one
 	 */
 	fill() {
@@ -86,7 +83,7 @@ class Holder {
  * @returns {i32} the fields a holder sets, released with it
  */
 function holder() {
-	/** @mut */
+	/** @type {Mutable<Holder>} */
 	const holder = new Holder();
 	return holder.fill();
 }
@@ -96,7 +93,7 @@ function holder() {
  * @returns {i32} what reading each word gives, and what the reader keeps
  */
 function readWords(input) {
-	/** @mut */
+	/** @type {Mutable<Reader>} */
 	const reader = new Reader();
 	let total = reader.last();
 	reader.reset(input);
@@ -115,7 +112,7 @@ function readWords(input) {
  * @returns {i32} what an unread reader gives after a reset, then a read
  */
 function resetTwice(input) {
-	/** @mut */
+	/** @type {Mutable<Reader>} */
 	const reader = new Reader();
 	reader.reset(input);
 	const first = input.length > 0 ? reader.read(0, 1) : 0;

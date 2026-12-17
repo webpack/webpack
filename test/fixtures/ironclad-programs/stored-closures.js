@@ -66,7 +66,7 @@ class Words {
 	 * @mut this
 	 */
 	read(text) {
-		/** @mut */
+		/** @type {Mutable<WordReader>} */
 		const reader = new WordReader();
 		let count = 0;
 		let start = 0;
@@ -96,7 +96,7 @@ class Words {
 const readWords = (text, options = {}) => {
 	/** @type {Partial<Settings>} */
 	const settings = { found: options.found, onRead: options.onRead };
-	/** @mut */
+	/** @type {Mutable<Words>} */
 	const words = new Words(settings, 10);
 	return words.read(text);
 };

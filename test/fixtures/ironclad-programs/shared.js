@@ -22,7 +22,6 @@ class Lines {
 	/**
 	 * @param {i32} offset where in the text
 	 * @returns {i32} the line it is on, from 1
-	 * @mut this
 	 */
 	lineOf(offset) {
 		this.reads++;
@@ -50,7 +49,7 @@ class Keeper {
 	}
 }
 
-/** @mut */
+/** @type {Mutable<Keeper>} */
 const KEPT = new Keeper();
 
 /**
@@ -60,13 +59,13 @@ const KEPT = new Keeper();
  */
 function lines(text, offset) {
 	const shared = new Lines(text);
-	/** @mut */
+	/** @type {Mutable<Reader>} */
 	const first = new Reader(shared);
-	/** @mut */
+	/** @type {Mutable<Reader>} */
 	const second = new Reader(shared);
 	KEPT.lines = first.lines;
 	const line = first.lines.lineOf(offset) + second.lines.lineOf(offset);
-	/** @mut */
+	/** @type {Mutable<Reader>} */
 	const third = new Reader(second.lines);
 	return `${line},${third.lines.lineOf(offset)},${shared.reads}`;
 }

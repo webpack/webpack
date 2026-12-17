@@ -70,7 +70,7 @@ function aliased(box) {
  * @returns {i32} the two
  */
 function both() {
-	/** @mut */
+	/** @type {Mutable<Box>} */
 	const box = new Box();
 	/** @type {Named} */
 	const named = { kind: "a" };
@@ -173,7 +173,7 @@ class Spots {
 	}
 }
 
-/** @mut */
+/** @type {Mutable<Spots>} */
 const SPOTS = new Spots();
 
 /**

@@ -198,7 +198,6 @@ class Tally {
 	}
 
 	/**
-	 * @mut this
 	 * @param {i32} times how often to bump
 	 * @returns {i32} the count, which a closure bumps through `this`
 	 */
@@ -219,7 +218,7 @@ class Tally {
  * @returns {i32} what a method's closure counted
  */
 function tallied(times) {
-	/** @mut */
+	/** @type {Mutable<Tally>} */
 	const tally = new Tally();
 	return tally.run(times);
 }

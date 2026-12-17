@@ -33,7 +33,7 @@ function half(value) {
  * @returns {i32} their sum, past the limit, in the green
  */
 function sum(rounds) {
-	/** @mut */
+	/** @type {Mutable<Counter>} */
 	const counter = new Counter();
 	for (let i = 0; i < rounds; i++) counter.bump(SQUARES[i % 8]);
 	return counter.count + LIMIT + Color.Green + CUBES[3];
@@ -45,7 +45,7 @@ function sum(rounds) {
  */
 function late(value) {
 	const { Counter, add: plus } = require("./linked-parts");
-	/** @mut */
+	/** @type {Mutable<Counter>} */
 	const counter = new Counter();
 	counter.bump(plus(value, twice(value)));
 	return counter.count;

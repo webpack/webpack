@@ -22,7 +22,6 @@ class Chunk {
 	}
 
 	/**
-	 * @mut this
 	 * @param {Module} module a module, taken by move
 	 * @returns {void}
 	 */
@@ -85,7 +84,7 @@ function names(count) {
  * @returns {i32} what a chunk holding them adds up to
  */
 function chunk(count) {
-	/** @mut */
+	/** @type {Mutable<Chunk>} */
 	const current = new Chunk();
 	for (let i = 0; i < count; i++) current.add(new Module(i, i * 3));
 	current.names.push("main");

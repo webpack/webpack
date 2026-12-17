@@ -184,7 +184,7 @@ class Tree {
 }
 
 // One place every insertion reuses, as the HTML parser's `S._sharedPlace`.
-/** @mut */
+/** @type {Mutable<Tree>} */
 const TREE = new Tree();
 
 /**
@@ -264,7 +264,7 @@ class Buffer {
 }
 
 // What is buffered between tokens, as the HTML parser's `S._pendingTableChars`.
-/** @mut */
+/** @type {Mutable<Buffer>} */
 const BUFFER = new Buffer();
 
 /**

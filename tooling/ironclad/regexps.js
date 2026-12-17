@@ -158,10 +158,9 @@ function canonical(program, table, unit) {
 
 /**
  * How a backreference matches: the text its group captured, again.
- * @borrow slots
  * @param {i32} program the program
  * @param {string} text the text
- * @param {Int32Array} slots the capture slots
+ * @param {Borrowed<Int32Array>} slots the capture slots
  * @param {i32} group the group
  * @param {i32} position where the copy starts, or ends when reading leftward
  * @param {boolean} backward whether it reads leftward
@@ -206,8 +205,7 @@ function isWordAt(text, pos) {
 }
 
 /**
- * @borrowMut stack
- * @param {i32[]} stack the backtrack stack
+ * @param {MutablyBorrowed<i32[]>} stack the backtrack stack
  * @param {i32} kind the entry's kind
  * @param {i32} first its first operand
  * @param {i32} second its second
@@ -222,16 +220,13 @@ function pushEntry(stack, kind, first, second) {
 /**
  * Runs the program from `pc` at `pos`, backtracking no further than the
  * stack's length on entry.
- * @borrowMut slots
- * @borrowMut registers
- * @borrowMut stack
  * @param {i32} program the program
  * @param {string} text the text
  * @param {i32} pc where to start in the code
  * @param {i32} pos where to start in the text
- * @param {Int32Array} slots the capture slots
- * @param {Int32Array} registers each loop's start position
- * @param {i32[]} stack the backtrack stack
+ * @param {MutablyBorrowed<Int32Array>} slots the capture slots
+ * @param {MutablyBorrowed<Int32Array>} registers each loop's start position
+ * @param {MutablyBorrowed<i32[]>} stack the backtrack stack
  * @returns {i32} where the match ends, `-1` when there is none
  */
 function run(program, text, pc, pos, slots, registers, stack) {
@@ -466,8 +461,7 @@ function run(program, text, pc, pos, slots, registers, stack) {
 
 /**
  * After a lookahead matched: drops its choices, keeping what restores a capture.
- * @borrowMut stack
- * @param {i32[]} stack the backtrack stack
+ * @param {MutablyBorrowed<i32[]>} stack the backtrack stack
  * @param {i32} mark its length before the lookahead
  * @returns {void}
  */
@@ -486,13 +480,10 @@ function keepRestores(stack, mark) {
 
 /**
  * Undoes every entry above `mark`: what a lookahead wrote, as if it never ran.
- * @borrowMut slots
- * @borrowMut registers
- * @borrowMut stack
- * @param {i32[]} stack the backtrack stack
+ * @param {MutablyBorrowed<i32[]>} stack the backtrack stack
  * @param {i32} mark its length before the lookahead
- * @param {Int32Array} slots the capture slots
- * @param {Int32Array} registers each loop's start position
+ * @param {MutablyBorrowed<Int32Array>} slots the capture slots
+ * @param {MutablyBorrowed<Int32Array>} registers each loop's start position
  * @returns {void}
  */
 function undoTo(stack, mark, slots, registers) {
@@ -533,11 +524,11 @@ function isUnicode(program) {
  * @returns {Int32Array} each capture's start and end, `-1` for one that did not take part; the first pair `-1` when nothing matched
  */
 function regexpMatch(program, text, start, sticky) {
-	/** @mut */
+	/** @type {Mutable<Int32Array>} */
 	const slots = new Int32Array(word(program, SLOT_COUNT));
-	/** @mut */
+	/** @type {Mutable<Int32Array>} */
 	const registers = new Int32Array(word(program, REGISTER_COUNT));
-	/** @mut @type {i32[]} */
+	/** @type {Mutable<i32[]>} */
 	const stack = [];
 	// An anchored pattern matches at the start or nowhere.
 	const last =
@@ -588,10 +579,9 @@ function isDigit(unit) {
 /**
  * The text a `replace` puts for one match: `$$`, `$&`, `` $` ``, `$'` and
  * `$n` or `$nn` read as `String.prototype.replace` reads them.
- * @borrow slots
  * @param {string} replacement what replaces the match
  * @param {string} text the text matched
- * @param {Int32Array} slots the match's captures
+ * @param {Borrowed<Int32Array>} slots the match's captures
  * @returns {string} the replacement with each pattern put in
  */
 function expand(replacement, text, slots) {
@@ -712,7 +702,7 @@ function regexpReplaceWith(program, text, replace, global, sticky) {
  * @returns {string[]} every match's text, none when nothing matched
  */
 function regexpAll(program, text, sticky) {
-	/** @mut @type {string[]} */
+	/** @type {Mutable<string[]>} */
 	const found = [];
 	let at = 0;
 	while (at <= text.length) {
@@ -737,7 +727,7 @@ function regexpAll(program, text, sticky) {
  * @returns {string[]} the pieces
  */
 function regexpSplit(program, text, limit) {
-	/** @mut @type {string[]} */
+	/** @type {Mutable<string[]>} */
 	const pieces = [];
 	if (limit === 0) return pieces;
 	if (text.length === 0) {

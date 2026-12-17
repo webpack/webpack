@@ -10,7 +10,6 @@ class ChunkGroup {
 	}
 
 	/**
-	 * @mut this
 	 * @param {number} id the chunk to remove
 	 */
 	removeChunk(id) {
@@ -19,7 +18,6 @@ class ChunkGroup {
 	}
 
 	/**
-	 * @mut this
 	 * @returns {number} how many chunks it held
 	 */
 	clear() {
@@ -33,7 +31,7 @@ class ChunkGroup {
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		/** @mut */
+		/** @type {Mutable<ChunkGroup>} */
 		const group = new ChunkGroup();
 		group.clear();
 	}
