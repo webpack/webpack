@@ -9,7 +9,10 @@ const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const {
+	CELL_FIELD_REGEXP,
 	MARKER_REGEXP,
+	RAW_FIELD_REGEXP,
+	SHARED_CLASS_REGEXP,
 	marker,
 	namedMarkers,
 	typeMarker
@@ -157,8 +160,10 @@ const mutatingMethods = (sources) => {
 		}
 		for (const comment of comments) {
 			const text = code.slice(comment.start, comment.end);
-			for (const cell of text.matchAll(/@cell[ \t]+([A-Za-z_$][\w$]*)/g)) {
-				interiorFields.add(cell[1]);
+			for (const cell of text.matchAll(
+				/@cell[ \t]+([A-Za-z_$][\w$]*)|([A-Za-z_$][\w$]*)\??\s*:\s*InteriorMutable\s*</g
+			)) {
+				interiorFields.add(cell[1] || cell[2]);
 			}
 		}
 		/**
@@ -210,9 +215,7 @@ const mutatingMethods = (sources) => {
 						? site.name(superClass)
 						: null
 				);
-				if (
-					/(?:^|[\s*])@shared\b/.test(docBefore(code, comments, site.start()))
-				) {
+				if (SHARED_CLASS_REGEXP.test(docBefore(code, comments, site.start()))) {
 					sharedClasses.add(className);
 				}
 				const body = site.field(0, Field.body, site.node);
@@ -297,10 +300,10 @@ const mutatingMethods = (sources) => {
 				}
 				const field = site.name(site.field(0, Field.property, left));
 				const doc = docBefore(code, comments, site.start());
-				if (/(?:^|[\s*])@(?:unsafe|cell)\b/.test(doc)) {
+				if (RAW_FIELD_REGEXP.test(doc) || CELL_FIELD_REGEXP.test(doc)) {
 					interiorFields.add(field);
 				}
-				if (/(?:^|[\s*])@unsafe\b/.test(doc)) rawFields.add(field);
+				if (RAW_FIELD_REGEXP.test(doc)) rawFields.add(field);
 				const type = /@type\s*\{\s*([A-Za-z_$][\w$]*)/.exec(doc);
 				if (type !== null) typedFields.push({ field, type: type[1] });
 			}

@@ -82,7 +82,9 @@ const OWNERSHIP_TYPES = new Map([
 	["Owned", "move"],
 	["ReferenceCounted", "shared"],
 	["WeakReference", null],
-	["InteriorMutable", "cell"]
+	["InteriorMutable", "cell"],
+	["RawPointer", "unsafe"],
+	["Once", "once"]
 ]);
 
 const OWNERSHIP_TYPE_REGEXP = new RegExp(
@@ -91,22 +93,53 @@ const OWNERSHIP_TYPE_REGEXP = new RegExp(
 
 /**
  * @param {string} type a JSDoc type
- * @returns {{ kind: string | null, inner: string } | null} the marker an ownership wrapper around the whole type stands for, and the type it wraps, `T=` kept optional
+ * @returns {{ kind: string | null, inner: string, lifetime: string | null } | null} the marker an ownership wrapper around the whole type stands for, the type it wraps, `T=` kept optional, and the lifetime its second argument names, `Borrowed<T, "a">` as `'a`
  */
 const ownershipOf = (type) => {
 	const found = OWNERSHIP_TYPE_REGEXP.exec(type);
 	if (found === null) return null;
 	// `Borrowed<A> | Borrowed<B>` is no one wrapper: its `<` and `>` pair up early.
 	let depth = 0;
-	for (const char of found[2]) {
-		if (char === "<") depth++;
-		else if (char === ">" && --depth < 0) return null;
+	let comma = -1;
+	for (let index = 0; index < found[2].length; index++) {
+		const char = found[2][index];
+		if (char === "<" || char === "(" || char === "{" || char === "[") {
+			depth++;
+		} else if (
+			// An arrow's `=>` closes no type argument.
+			(char === ">" && found[2][index - 1] !== "=") ||
+			char === ")" ||
+			char === "}" ||
+			char === "]"
+		) {
+			if (--depth < 0) return null;
+		} else if (char === "," && depth === 0) {
+			comma = index;
+		}
 	}
+	const named =
+		comma === -1
+			? null
+			: /^\s*["']([A-Za-z_$][\w$]*)["']\s*$/.exec(found[2].slice(comma + 1));
 	return {
 		kind: /** @type {string | null} */ (OWNERSHIP_TYPES.get(found[1])),
-		inner: `${found[2].trim()}${found[3]}`
+		inner: `${(named === null ? found[2] : found[2].slice(0, comma)).trim()}${found[3]}`,
+		lifetime: named === null ? null : `'${named[1]}`
 	};
 };
+
+// A class that is Rust's `Rc`: `@shared`, or `@implements {Shared}` as
+// TypeScript reads it.
+const SHARED_CLASS_REGEXP =
+	/(?:^|[\s*])(?:@shared\b|@implements\s*\{\s*Shared\s*\})/;
+
+// A field that is a raw pointer, Rust's `*mut T`: `@unsafe`, or typed `RawPointer<T>`.
+const RAW_FIELD_REGEXP = /(?:^|[\s*])(?:@unsafe\b|@type\s*\{\s*RawPointer\s*<)/;
+
+// A field written through a shared borrow, Rust's `Cell`: `@cell`, or typed
+// `InteriorMutable<T>`.
+const CELL_FIELD_REGEXP =
+	/(?:^|[\s*])(?:@cell\b|@type\s*\{\s*InteriorMutable\s*<)/;
 
 // `Int32Array<ArrayBuffer>`: TypeScript's buffer argument, which wasm's one
 // memory has no use for.
@@ -166,10 +199,19 @@ const namedMarkers = (doc) => {
 		const owned = ownershipOf(doc.slice(open + 1, end - 1));
 		const name = /^\s*\[?([A-Za-z_$][\w$]*)/.exec(doc.slice(end));
 		if (owned !== null && owned.kind !== null && name !== null) {
-			found.push({ kind: owned.kind, name: name[1], lifetime: null });
+			found.push({ kind: owned.kind, name: name[1], lifetime: owned.lifetime });
 		}
 	}
 	return found;
+};
+
+/**
+ * @param {string} type a JSDoc type
+ * @returns {string | null} the lifetime its ownership wrapper names, `Borrowed<T, "a">` as `'a`
+ */
+const lifetimeOf = (type) => {
+	const owned = ownershipOf(type);
+	return owned === null ? null : owned.lifetime;
 };
 
 /**
@@ -187,6 +229,7 @@ const typeMarker = (text) => {
 };
 
 module.exports = {
+	CELL_FIELD_REGEXP,
 	COMPILER_TAGS,
 	LIFETIME_REGEXP,
 	MARKER_ALIASES,
@@ -194,7 +237,10 @@ module.exports = {
 	MARKER_REGEXP,
 	NAMED_MARKER_REGEXP,
 	OBJECT_SITE_TYPES,
+	RAW_FIELD_REGEXP,
+	SHARED_CLASS_REGEXP,
 	STATIC_LIFETIME,
+	lifetimeOf,
 	marker,
 	namedMarkers,
 	typeMarker,
