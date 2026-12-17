@@ -25,9 +25,7 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: pass-1/joda/2/input.js",
 			"terser compress: collapse_vars/collapse_vars_lvalues_drop_assign",
 			"terser compress: functions/issue_2657",
-			"terser compress: issue-t292/no_flatten_with_arg_colliding_with_arg_value_inner_scope",
-			"terser compress: reduce_vars/defun_var_3",
-			"terser compress: reduce_vars/issue_2757_2"
+			"terser compress: issue-t292/no_flatten_with_arg_colliding_with_arg_value_inner_scope"
 		]
 	],
 	[
