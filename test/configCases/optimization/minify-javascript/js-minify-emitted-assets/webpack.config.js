@@ -54,6 +54,21 @@ module.exports = {
 					{ format: { comments: /first|last/ } },
 					{ condition: /@license/ }
 				),
+				// A global or sticky pattern still matches every comment.
+				asset(
+					"comments-global.js",
+					"comments.js",
+					true,
+					{ format: { comments: /first|last/g } },
+					{ condition: /@license/g }
+				),
+				asset(
+					"comments-sticky.js",
+					"comments.js",
+					true,
+					{ format: { comments: /.*(?:first|last)/y } },
+					{ condition: /.*@license/y }
+				),
 				// A line comment and a block comment written twice are extracted once each.
 				asset("lines.js", "lines.js", false, {}, true),
 				asset("lines-mapped.js", "lines.js", true, {}, true),

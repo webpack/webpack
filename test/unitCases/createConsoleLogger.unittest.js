@@ -106,6 +106,24 @@ describe("createConsoleLogger", () => {
 		expect(calls).toEqual([["debug", ["[MyPlugin] shown"]]]);
 	});
 
+	it.each(["g", "y"])(
+		"logs every match of a debug filter with the %s flag",
+		(flags) => {
+			const { console, calls } = recordingConsole();
+			const logger = createConsoleLogger({
+				level: "none",
+				debug: [new RegExp(".*Plugin", flags)],
+				console
+			});
+			logger("MyPlugin", LogType.debug, ["first"]);
+			logger("MyPlugin", LogType.debug, ["second"]);
+			expect(calls).toEqual([
+				["debug", ["[MyPlugin] first"]],
+				["debug", ["[MyPlugin] second"]]
+			]);
+		}
+	);
+
 	it("writes a time as milliseconds", () => {
 		const { console, calls } = recordingConsole();
 		const logger = createConsoleLogger({ level: "log", debug: false, console });

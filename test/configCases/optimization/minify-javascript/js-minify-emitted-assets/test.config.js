@@ -47,5 +47,16 @@ module.exports = {
 			};
 		}
 		expect(emitted).toMatchSnapshot("js-minify-emitted-assets");
+		// A global or sticky pattern keeps and extracts what the plain one does.
+		for (const name of ["comments-global.js", "comments-sticky.js"]) {
+			const code = /** @type {string} */ (read(name));
+			expect([
+				code.replace(name, "comments-regexp.js"),
+				read(`${name}.LICENSE.txt`)
+			]).toEqual([
+				read("comments-regexp.js"),
+				read("comments-regexp.js.LICENSE.txt")
+			]);
+		}
 	}
 };

@@ -745,6 +745,149 @@ ${details(snapshot)}`)
 		});
 	});
 
+	describe("global and sticky path regexps", () => {
+		const noopLogger = /** @type {Logger} */ (
+			/** @type {Pick<Logger, "error" | LogMethod>} */ ({
+				error: () => {},
+				warn: () => {},
+				info: () => {},
+				log: () => {},
+				debug: () => {}
+			})
+		);
+
+		it("should classify a path with a frozen managed regexp", (done) => {
+			const fs = createFs();
+			const fsInfo = /** @type {TestFsInfo} */ (
+				new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+					logger: noopLogger,
+					managedPaths: [Object.freeze(/^(\/path\/node_modules\/)/)],
+					hashFunction: "sha256"
+				})
+			);
+			const path = "/path/node_modules/package/file.txt";
+			fsInfo.createSnapshot(
+				Date.now() + 10000,
+				[path],
+				[],
+				[],
+				{ timestamp: true },
+				(err) => {
+					if (err) return done(err);
+					expect(fsInfo._pathClassificationCache.get(path)).toBe(
+						"/path/node_modules/package"
+					);
+					done();
+				}
+			);
+		});
+
+		/** @type {[string, { managedPaths?: (string | RegExp)[], immutablePaths?: (string | RegExp)[] }][]} */
+		const trustedPathOptions = [
+			["managed regexp", { managedPaths: [/^(\/path\/node_modules\/)/] }],
+			[
+				"managed global regexp",
+				{ managedPaths: [/^(\/path\/node_modules\/)/g] }
+			],
+			["managed string", { managedPaths: ["/path/node_modules"] }],
+			["immutable regexp", { immutablePaths: [/^\/path\/node_modules\//] }],
+			["immutable string", { immutablePaths: ["/path/node_modules"] }]
+		];
+		for (const [kind, trustedOptions] of trustedPathOptions) {
+			for (const context of [
+				"/path/node_modules/package/sub/dir",
+				"/path/node_modules/package/sub",
+				"/path/node_modules/package"
+			]) {
+				it(`should read an unmanaged directory in ${context} under a ${kind} path by its files`, (done) => {
+					const fs = createFs();
+					fs.mkdirSync("/path/node_modules/package/sub/dir", {
+						recursive: true
+					});
+					fs.writeFileSync("/path/node_modules/package/sub/dir/a.js", "a");
+					fs.writeFileSync("/path/node_modules/package/sub/dir/b.js", "b");
+					const createInfo = () =>
+						/** @type {TestFsInfo} */ (
+							new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+								logger: noopLogger,
+								unmanagedPaths: ["/path/node_modules/package/sub"],
+								...trustedOptions,
+								hashFunction: "sha256"
+							})
+						);
+					createInfo().createSnapshot(
+						Date.now() + 10000,
+						[],
+						[context],
+						[],
+						{ hash: true },
+						(err, snapshot) => {
+							if (err) return done(err);
+							// the package's name and version stay the same
+							fs.writeFileSync(
+								"/path/node_modules/package/sub/dir/b.js",
+								"changed"
+							);
+							createInfo().checkSnapshotValid(
+								/** @type {InstanceType<Snapshot>} */ (snapshot),
+								(err, valid) => {
+									if (err) return done(err);
+									expect(valid).toBe(false);
+									done();
+								}
+							);
+						}
+					);
+				});
+			}
+		}
+
+		for (const flags of ["g", "y"]) {
+			it(`should classify every path a regexp with the ${flags} flag matches`, (done) => {
+				const fs = createFs();
+				const fsInfo = /** @type {TestFsInfo} */ (
+					new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+						logger: noopLogger,
+						unmanagedPaths: [new RegExp("^/path/node_modules/@foo/", flags)],
+						managedPaths: [new RegExp("^(/path/node_modules/)", flags)],
+						immutablePaths: [new RegExp("^/path/cache/", flags)],
+						hashFunction: "sha256"
+					})
+				);
+				const paths = [
+					"/path/node_modules/@foo/package1/index.js",
+					"/path/node_modules/@foo/package2/index.js",
+					"/path/cache/package-1234/file.txt",
+					"/path/cache/package-1234/ignored.txt",
+					"/path/node_modules/package/file.txt",
+					"/path/node_modules/package/ignored.txt"
+				];
+				fsInfo.createSnapshot(
+					Date.now() + 10000,
+					paths,
+					[],
+					[],
+					{ timestamp: true },
+					(err) => {
+						if (err) return done(err);
+						const cache = /** @type {Map<string, 0 | 1 | string>} */ (
+							fsInfo._pathClassificationCache
+						);
+						expect(paths.map((path) => cache.get(path))).toEqual([
+							0,
+							0,
+							1,
+							1,
+							"/path/node_modules/package",
+							"/path/node_modules/package"
+						]);
+						done();
+					}
+				);
+			});
+		}
+	});
+
 	describe("per-path cache reuse", () => {
 		for (const [name, options] of /** @type {[string, SnapshotOptions][]} */ ([
 			["timestamp", { timestamp: true }],

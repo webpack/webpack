@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Reset global and sticky regexps before matching filenames, warnings, and stats.
+Reset global and sticky regexps in every regexp option and honor nested unmanaged paths.
