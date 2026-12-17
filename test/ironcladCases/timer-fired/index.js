@@ -9,7 +9,7 @@ module.exports.run = () =>
 			/** @type {Mutable<{ i: number; }>} */
 			const state = { i };
 			setTimeout(
-				/** @type {MoveClosure<() => void>} */ (
+				/** @type {Move<() => void>} */ (
 					() => {
 						state.i++;
 						if (--pending === 0) resolve();

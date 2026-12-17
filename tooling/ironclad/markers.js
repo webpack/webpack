@@ -85,7 +85,7 @@ const OWNERSHIP_TYPES = new Map([
 	["InteriorMutable", "cell"],
 	["RawPointer", "unsafe"],
 	["Once", "once"],
-	["MoveClosure", "move"]
+	["Move", "move"]
 ]);
 
 const OWNERSHIP_TYPE_REGEXP = new RegExp(
