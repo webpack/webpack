@@ -112,7 +112,6 @@ describe("nodeConsole", () => {
 	});
 
 	it("keeps nothing per compiler once its status is cleared", () => {
-		const gc = /** @type {() => void} */ (globalThis.gc);
 		const stream = Object.assign(
 			new Writable({
 				write(_chunk, _encoding, callback) {
@@ -121,18 +120,25 @@ describe("nodeConsole", () => {
 			}),
 			{ columns: 80 }
 		);
-		/**
-		 * @returns {number} heap bytes used after a collection
-		 */
-		const heapUsed = () => {
-			gc();
-			return process.memoryUsage().heapUsed;
-		};
-		/**
-		 * Sets and clears a status on 100,000 consoles, each for its own compiler.
-		 */
-		const useConsoles = () => {
-			for (let i = 0; i < 100000; i++) {
+		// Size of each set before the console first added to it. Counting entries
+		// instead of measuring the heap keeps the check exact on every runtime.
+		/** @type {Map<Set<EXPECTED_ANY>, number>} */
+		const sizeBefore = new Map();
+		const { add } = Set.prototype;
+		const addSpy = jest.spyOn(Set.prototype, "add").mockImplementation(
+			/**
+			 * Records the set's size before its first addition, then adds.
+			 * @this {Set<EXPECTED_ANY>}
+			 * @param {EXPECTED_ANY} value any value, as a set holds any value
+			 * @returns {Set<EXPECTED_ANY>} the set
+			 */
+			function recordSizeAndAdd(value) {
+				if (!sizeBefore.has(this)) sizeBefore.set(this, this.size);
+				return add.call(this, value);
+			}
+		);
+		try {
+			for (let i = 0; i < 3; i++) {
 				const status = /** @type {NonNullable<LoggerConsole["status"]>} */ (
 					nodeConsole({
 						colors: false,
@@ -147,14 +153,13 @@ describe("nodeConsole", () => {
 				status("[MyPlugin] working");
 				status();
 			}
-		};
-		// Warm-up settles what the runtime keeps once; Bun's still grows by megabytes
-		// in its second batch, so measure from the third. A leak grows with each.
-		useConsoles();
-		useConsoles();
-		const before = heapUsed();
-		useConsoles();
-		expect(heapUsed() - before).toBeLessThan(3 * 1024 * 1024);
+		} finally {
+			addSpy.mockRestore();
+		}
+		expect(sizeBefore.size).toBeGreaterThan(0);
+		for (const [collection, size] of sizeBefore) {
+			expect(collection.size).toBe(size);
+		}
 	});
 
 	it("appends a status as a marked line when append-only", () => {
