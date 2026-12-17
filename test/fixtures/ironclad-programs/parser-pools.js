@@ -71,7 +71,6 @@ class Slot {
 
 	/**
 	 * @param {i32} start where it starts
-	 * @mut this
 	 */
 	reset(start) {
 		this.start = start;

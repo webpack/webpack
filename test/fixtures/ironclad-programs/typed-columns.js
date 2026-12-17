@@ -38,9 +38,9 @@ const grow = (array, capacity) => {
  * @returns {string} the columns' lengths and a few entries
  */
 const columns = (count) => {
-	/** @mut */
+	/** @type {Mutable<Uint8Array>} */
 	let small = new Uint8Array(2);
-	/** @mut */
+	/** @type {Mutable<Int32Array>} */
 	let wide = new Int32Array(1);
 	for (let i = 0; i < count; i++) {
 		if (i >= small.length) small = grow(small, i + 1);
@@ -57,7 +57,7 @@ const columns = (count) => {
  * @returns {i32} what a column filled with -1 holds there
  */
 const filled = (length, at) => {
-	/** @mut */
+	/** @type {Mutable<Int8Array>} */
 	const column = new Int8Array(length).fill(-1);
 	column[0] = 5;
 	return column[at];

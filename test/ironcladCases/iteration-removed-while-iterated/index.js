@@ -8,7 +8,6 @@ class ChunkGroup {
 	}
 
 	/**
-	 * @mut this
 	 * @param {number} id the chunk to remove
 	 */
 	removeChunk(id) {
@@ -18,7 +17,7 @@ class ChunkGroup {
 }
 
 module.exports.run = () => {
-	/** @mut */
+	/** @type {Mutable<ChunkGroup>} */
 	const group = new ChunkGroup();
 	/** @b */
 	const chunks = group.chunks;

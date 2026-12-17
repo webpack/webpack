@@ -17,7 +17,6 @@ class ChunkGroup {
 	}
 
 	/**
-	 * @mut this
 	 * @param {Chunk} chunk the chunk to add, taken by move and released here
 	 * @returns {void}
 	 */
@@ -47,7 +46,7 @@ function passThrough(column) {
  * @returns {i32} what the moves add up to; each chunk is released once, wherever it moved
  */
 function movesHonoured(size) {
-	/** @mut */
+	/** @type {Mutable<ChunkGroup>} */
 	const group = new ChunkGroup();
 	const first = new Chunk(size);
 	const second = first;

@@ -8,7 +8,6 @@ class ChunkGroup {
 	}
 
 	/**
-	 * @mut this
 	 * @param {{ name: string }} chunk the chunk to add
 	 */
 	pushChunk(chunk) {
@@ -17,7 +16,7 @@ class ChunkGroup {
 }
 
 module.exports.run = () => {
-	/** @mut */
+	/** @type {Mutable<ChunkGroup>} */
 	const group = new ChunkGroup();
 	const chunk = { name: "main" };
 	group.pushChunk(chunk);

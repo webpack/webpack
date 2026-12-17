@@ -12,7 +12,6 @@ class Reader {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @param {i32} pos where to start
 	 * @returns {i32} where it ended
@@ -27,7 +26,6 @@ class Reader {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @param {i32} pos where to start
 	 * @returns {i32} where it ended
@@ -50,7 +48,7 @@ class Reader {
  * @returns {i32} what a run returns, and what its `finally` left
  */
 function run(input) {
-	/** @mut */
+	/** @type {Mutable<Reader>} */
 	const reader = new Reader();
 	const end = reader.run(input, 1);
 	return end * 100 + reader.kept() * 10 + reader.runs;

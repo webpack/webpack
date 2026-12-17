@@ -95,7 +95,6 @@ class Counter {
 	/**
 	 * @param {Borrowed<Step>} step the step taken
 	 * @returns {void}
-	 * @mut this
 	 */
 	take(step) {
 		this.count += step.name.length;
@@ -107,7 +106,6 @@ class DoubleCounter extends Counter {
 	/**
 	 * @param {Borrowed<Step>} step the step taken
 	 * @returns {void}
-	 * @mut this
 	 */
 	take(step) {
 		super.take(step);
@@ -127,7 +125,7 @@ const STEPS = {
  * @returns {i32} the count after them
  */
 const counted = (times) => {
-	/** @mut */
+	/** @type {Mutable<DoubleCounter>} */
 	const counter = new DoubleCounter();
 	for (let i = 0; i < times; i++) {
 		if (i % 2 === 0) counter.take(STEPS.plain);

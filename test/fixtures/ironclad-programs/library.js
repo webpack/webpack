@@ -102,15 +102,15 @@ function grow(length) {
  * @returns {string} what fill and set give
  */
 function filled(n) {
-	/** @mut */
+	/** @type {Mutable<Int32Array>} */
 	const a = new Int32Array(n + 2);
-	/** @mut */
+	/** @type {Mutable<Int32Array>} */
 	const b = new Int32Array(2);
 	b[0] = 7;
 	b[1] = 8;
 	a.set(b);
 	a.set(b, n);
-	/** @mut */
+	/** @type {Mutable<Uint8Array>} */
 	const c = new Uint8Array(5);
 	c.fill(200, 1, -1);
 	/** @type {Mutable<string[]>} */

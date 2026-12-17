@@ -20,7 +20,6 @@ class ChunkGroup {
 	}
 
 	/**
-	 * @mut this
 	 * @param {Chunk} chunk the chunk to add, taken by move
 	 * @returns {void}
 	 */
@@ -122,7 +121,7 @@ function moveBindingUsedAfter() {
  * @returns {i32} rejected: E0382
  */
 function moveCallUsedAfter() {
-	/** @mut */
+	/** @type {Mutable<ChunkGroup>} */
 	const group = new ChunkGroup();
 	const chunk = new Chunk(2);
 	group.pushChunk(chunk);
@@ -161,7 +160,7 @@ function borrowMutated() {
  * @returns {void} rejected: E0502
  */
 function borrowMutAliased() {
-	/** @mut */
+	/** @type {Mutable<Int32Array>} */
 	const options = new Int32Array(1);
 	merge(options, options);
 }
@@ -170,7 +169,7 @@ function borrowMutAliased() {
  * @returns {void} rejected: E0499
  */
 function borrowMutTwice() {
-	/** @mut */
+	/** @type {Mutable<Int32Array>} */
 	const pair = new Int32Array(1);
 	swap(pair, pair);
 }
@@ -207,7 +206,7 @@ function mutThroughShared() {
  * @returns {i32} accepted: each chunk moves once, on every path
  */
 function movesHonoured(size) {
-	/** @mut */
+	/** @type {Mutable<ChunkGroup>} */
 	const group = new ChunkGroup();
 	const first = new Chunk(size);
 	const second = first;
@@ -324,7 +323,6 @@ class Bundle {
 	}
 
 	/**
-	 * @mut this
 	 * @param {i32} module a module
 	 * @returns {void}
 	 */
@@ -355,7 +353,7 @@ function writeWhileIterating() {
  * @returns {i32} accepted: the loop lends `modules`, not `size`
  */
 function fieldWhileIterating() {
-	/** @mut */
+	/** @type {Mutable<Bundle>} */
 	const bundle = new Bundle();
 	for (const module of bundle.modules) bundle.size += module;
 	return bundle.size;
@@ -365,7 +363,7 @@ function fieldWhileIterating() {
  * @returns {void} rejected: E0502, a `@mut this` method borrows all of `bundle`
  */
 function methodWhileIterating() {
-	/** @mut */
+	/** @type {Mutable<Bundle>} */
 	const bundle = new Bundle();
 	for (const module of bundle.modules) bundle.add(module);
 }
@@ -374,7 +372,7 @@ function methodWhileIterating() {
  * @returns {void} rejected: E0506, the field the loop lends is replaced
  */
 function assignWhileIterating() {
-	/** @mut */
+	/** @type {Mutable<Bundle>} */
 	const bundle = new Bundle();
 	for (const module of bundle.modules) bundle.modules = [module];
 }

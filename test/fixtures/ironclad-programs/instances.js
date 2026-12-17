@@ -82,7 +82,7 @@ function held() {
 	const first = new Holder();
 	const count = first.tally.count + first.extra;
 	{
-		/** @mut */
+		/** @type {Mutable<Holder>} */
 		const second = new Holder();
 		second.tally = FIXED;
 	}
@@ -105,9 +105,9 @@ function lentField(value) {
 }
 
 const FIXED = new Tally(7);
-/** @mut */
+/** @type {Mutable<Tally>} */
 const LEFT = new Tally(0);
-/** @mut */
+/** @type {Mutable<Tally>} */
 const RIGHT = new Tally(1);
 
 module.exports = { add, held, lentField, named, spare };

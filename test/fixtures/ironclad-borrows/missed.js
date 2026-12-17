@@ -22,7 +22,7 @@ class Watcher {
  * @returns {void} rejected: never closed
  */
 function dropMissed() {
-	/** @mut */
+	/** @type {Mutable<Watcher>} */
 	const watcher = new Watcher(1);
 	watcher.path = 2;
 }

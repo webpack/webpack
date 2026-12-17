@@ -18,7 +18,6 @@ class Cursor {
 	/**
 	 * @param {i32} pos a position
 	 * @returns {Cursor} itself, moved there
-	 * @mut this
 	 */
 	moveTo(pos) {
 		if (pos < 0) return this;
@@ -30,7 +29,6 @@ class Cursor {
 	/**
 	 * @param {i32} mark a mark
 	 * @returns {void}
-	 * @mut this
 	 */
 	add(mark) {
 		this.marks.push(mark);
@@ -52,7 +50,7 @@ class Cursor {
  * @returns {i32} its line, column and marks, read through lent bindings
  */
 function located(pos) {
-	/** @mut */
+	/** @type {Mutable<Cursor>} */
 	const cursor = new Cursor();
 	const at = cursor.moveTo(pos);
 	const line = at.line;

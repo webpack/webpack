@@ -2236,8 +2236,8 @@ describe("ironclad/compiled programs", () => {
 			compile(fs.readFileSync(filename, "utf8"), "refused-lending.js", filename)
 		).rejects.toThrow(
 			[
-				"refused-lending.js:26:3: error[E0502]: cannot borrow `this.items` as mutable because it is also borrowed as immutable",
-				"refused-lending.js:38:2: error[E0502]: cannot borrow `marks` as mutable because it is also borrowed as immutable"
+				"refused-lending.js:25:3: error[E0502]: cannot borrow `this.items` as mutable because it is also borrowed as immutable",
+				"refused-lending.js:37:2: error[E0502]: cannot borrow `marks` as mutable because it is also borrowed as immutable"
 			].join("\n")
 		);
 	});
@@ -5366,35 +5366,35 @@ describe("ironclad/borrow check", () => {
 			compile(fs.readFileSync(file, "utf8"), "index.js", file)
 		).rejects.toThrow(
 			[
-				"index.js:71:2: error[E0594]: cannot assign to `input.size`, which is behind a `&` reference",
-				"index.js:109:9: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
-				"index.js:118:27: error[E0382]: use of moved value: `options`",
-				"index.js:129:9: error[E0382]: use of moved value: `chunk`",
-				"index.js:138:47: error[E0382]: use of moved value: `chunk`",
-				"index.js:149:9: error[E0382]: use of moved value: `chunk`",
-				"index.js:166:17: error[E0502]: cannot borrow `options` as immutable because it is also borrowed as mutable",
-				"index.js:175:13: error[E0499]: cannot borrow `pair` as mutable more than once at a time",
-				"index.js:183:2: error[E0596]: cannot borrow `pair` as mutable, as it is not declared as mutable",
-				"index.js:184:14: error[E0502]: cannot borrow `pair` as immutable because it is also borrowed as mutable",
-				"index.js:192:29: error[E0505]: cannot move out of `chunk` because it is borrowed",
-				"index.js:200:2: error[E0596]: cannot borrow `group` as mutable, as it is not declared as mutable",
-				"index.js:231:17: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
-				"index.js:240:8: error[E0596]: cannot borrow `column` as mutable, as it is behind a `&` reference",
-				"index.js:248:2: error[E0594]: cannot assign to `chunk.size`, as `chunk` is not declared as mutable",
-				"index.js:257:2: error[E0382]: use of moved value: `watcher`",
-				"index.js:266:9: error[E0382]: use of moved value: `watcher`",
-				"index.js:274:2: error[E0596]: cannot borrow `list` as mutable, as it is not declared as mutable",
-				"index.js:283:24: error[E0382]: use of moved value: `list`",
-				"index.js:292:2: error[E0596]: cannot borrow `counts` as mutable, as it is not declared as mutable",
-				"index.js:301:2: error[E0596]: cannot borrow immutable static item `LIMITS` as mutable",
-				"index.js:316:21: error[E0507]: cannot move out of static item `LIMITS`",
-				"index.js:342:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
-				"index.js:351:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
-				"index.js:370:39: error[E0502]: cannot borrow `bundle` as mutable because it is also borrowed as immutable",
-				"index.js:379:39: error[E0506]: cannot assign to `bundle.modules` because it is borrowed",
-				"index.js:389:9: error[E0381]: used binding `sign` is possibly-uninitialized",
-				"index.js:405:9: error[E0381]: used binding `kind` is possibly-uninitialized",
-				"index.js:415:9: error[E0381]: used binding `last` is possibly-uninitialized"
+				"index.js:70:2: error[E0594]: cannot assign to `input.size`, which is behind a `&` reference",
+				"index.js:108:9: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
+				"index.js:117:27: error[E0382]: use of moved value: `options`",
+				"index.js:128:9: error[E0382]: use of moved value: `chunk`",
+				"index.js:137:47: error[E0382]: use of moved value: `chunk`",
+				"index.js:148:9: error[E0382]: use of moved value: `chunk`",
+				"index.js:165:17: error[E0502]: cannot borrow `options` as immutable because it is also borrowed as mutable",
+				"index.js:174:13: error[E0499]: cannot borrow `pair` as mutable more than once at a time",
+				"index.js:182:2: error[E0596]: cannot borrow `pair` as mutable, as it is not declared as mutable",
+				"index.js:183:14: error[E0502]: cannot borrow `pair` as immutable because it is also borrowed as mutable",
+				"index.js:191:29: error[E0505]: cannot move out of `chunk` because it is borrowed",
+				"index.js:199:2: error[E0596]: cannot borrow `group` as mutable, as it is not declared as mutable",
+				"index.js:230:17: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
+				"index.js:239:8: error[E0596]: cannot borrow `column` as mutable, as it is behind a `&` reference",
+				"index.js:247:2: error[E0594]: cannot assign to `chunk.size`, as `chunk` is not declared as mutable",
+				"index.js:256:2: error[E0382]: use of moved value: `watcher`",
+				"index.js:265:9: error[E0382]: use of moved value: `watcher`",
+				"index.js:273:2: error[E0596]: cannot borrow `list` as mutable, as it is not declared as mutable",
+				"index.js:282:24: error[E0382]: use of moved value: `list`",
+				"index.js:291:2: error[E0596]: cannot borrow `counts` as mutable, as it is not declared as mutable",
+				"index.js:300:2: error[E0596]: cannot borrow immutable static item `LIMITS` as mutable",
+				"index.js:315:21: error[E0507]: cannot move out of static item `LIMITS`",
+				"index.js:340:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
+				"index.js:349:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
+				"index.js:368:39: error[E0502]: cannot borrow `bundle` as mutable because it is also borrowed as immutable",
+				"index.js:377:39: error[E0506]: cannot assign to `bundle.modules` because it is borrowed",
+				"index.js:387:9: error[E0381]: used binding `sign` is possibly-uninitialized",
+				"index.js:403:9: error[E0381]: used binding `kind` is possibly-uninitialized",
+				"index.js:413:9: error[E0381]: used binding `last` is possibly-uninitialized"
 			].join("\n")
 		);
 	});
@@ -5481,13 +5481,13 @@ describe("ironclad/nested borrows", () => {
 			compile(fs.readFileSync(file, "utf8"), "nested.js", file)
 		).rejects.toThrow(
 			[
-				"nested.js:44:2: error[E0594]: cannot assign to `b.inner.size`, which is behind a `&` reference",
-				"nested.js:52:2: error[E0596]: cannot borrow `b.list` as mutable, as it is behind a `&` reference",
-				"nested.js:60:2: error[E0596]: cannot borrow `b.inner` as mutable, as it is behind a `&` reference",
-				"nested.js:68:7: error[E0596]: cannot borrow `b.inner` as mutable, as it is behind a `&` reference",
-				"nested.js:76:2: error[E0594]: cannot assign to `o.inner.size`, as `o` is not declared as mutable",
-				"nested.js:84:2: error[E0596]: cannot borrow `o.list` as mutable, as `o` is not declared as mutable",
-				"nested.js:92:7: error[E0596]: cannot borrow `o.inner` as mutable, as `o` is not declared as mutable"
+				"nested.js:43:2: error[E0594]: cannot assign to `b.inner.size`, which is behind a `&` reference",
+				"nested.js:51:2: error[E0596]: cannot borrow `b.list` as mutable, as it is behind a `&` reference",
+				"nested.js:59:2: error[E0596]: cannot borrow `b.inner` as mutable, as it is behind a `&` reference",
+				"nested.js:67:7: error[E0596]: cannot borrow `b.inner` as mutable, as it is behind a `&` reference",
+				"nested.js:75:2: error[E0594]: cannot assign to `o.inner.size`, as `o` is not declared as mutable",
+				"nested.js:83:2: error[E0596]: cannot borrow `o.list` as mutable, as `o` is not declared as mutable",
+				"nested.js:91:7: error[E0596]: cannot borrow `o.inner` as mutable, as `o` is not declared as mutable"
 			].join("\n")
 		);
 	});

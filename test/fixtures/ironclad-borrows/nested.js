@@ -13,7 +13,6 @@ class Inner {
 
 	/**
 	 * @returns {void}
-	 * @mut this
 	 */
 	bump() {
 		this.size += 1;

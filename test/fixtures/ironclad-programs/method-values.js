@@ -22,7 +22,6 @@ class Scanner {
 	 * Runs a reader, putting the position back after it.
 	 * @param {(this: Scanner, from: i32) => i32} read the reader
 	 * @returns {i32} where it stopped, -1 where it read nothing
-	 * @mut this
 	 */
 	scan(read) {
 		const pos = this.pos;
@@ -35,7 +34,6 @@ class Scanner {
 	/**
 	 * @param {i32} from where to start
 	 * @returns {i32} the end of the word there, -1 where there is none
-	 * @mut this
 	 */
 	readWord(from) {
 		while (this.pos < this.text.length && this.text.charCodeAt(this.pos) !== 32) {
@@ -47,7 +45,6 @@ class Scanner {
 	/**
 	 * @param {i32} from where to start
 	 * @returns {i32} the end of the spaces there, -1 where there are none
-	 * @mut this
 	 */
 	readSpaces(from) {
 		while (this.pos < this.text.length && this.text.charCodeAt(this.pos) === 32) {
@@ -58,7 +55,6 @@ class Scanner {
 
 	/**
 	 * @returns {string} each piece's kind, then how many scans ran
-	 * @mut this
 	 */
 	split() {
 		let out = "";
@@ -81,7 +77,7 @@ class Scanner {
  * @returns {string} each piece's kind, then how many scans ran
  */
 const pieces = (text) => {
-	/** @mut */
+	/** @type {Mutable<Scanner>} */
 	const scanner = new Scanner(text);
 	return scanner.split();
 };

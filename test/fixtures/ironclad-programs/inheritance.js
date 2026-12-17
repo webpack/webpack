@@ -16,7 +16,6 @@ class Scanner {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @param {i32} start where the text starts
 	 * @param {i32} end where it ends
@@ -25,7 +24,6 @@ class Scanner {
 	onText(input, start, end) {}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @param {i32} start where the tag starts
 	 * @param {i32} end where it ends
@@ -43,7 +41,6 @@ class Scanner {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @returns {i32} how many tokens it handed on
 	 */
@@ -80,7 +77,6 @@ class Counter extends Scanner {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @param {i32} start where the text starts
 	 * @param {i32} end where it ends
@@ -175,7 +171,7 @@ function tags(scanner) {
  * @returns {i32} what a subclass's tags give through its base
  */
 function tagged() {
-	/** @mut */
+	/** @type {Mutable<Counter>} */
 	const counter = new Counter();
 	return tags(counter) * 10 + counter.tags;
 }
@@ -194,7 +190,7 @@ function run(scanner, input) {
  * @returns {i32} what a subclass counts
  */
 function counted(input) {
-	/** @mut */
+	/** @type {Mutable<Counter>} */
 	const counter = new Counter();
 	counter.scan(input);
 	return (
@@ -210,7 +206,7 @@ function counted(input) {
  * @returns {i32} what the base class alone scans
  */
 function plain(input) {
-	/** @mut */
+	/** @type {Mutable<Scanner>} */
 	const scanner = new Scanner();
 	return scanner.scan(input) + scanner.describe();
 }
@@ -220,7 +216,7 @@ function plain(input) {
  * @returns {i32} what a second-level subclass counts, built by its parent's constructor
  */
 function upper(input) {
-	/** @mut */
+	/** @type {Mutable<Upper>} */
 	const upper = new Upper();
 	upper.scan(input);
 	return upper.texts + upper.tags * 7 + upper.lengths.length;
@@ -231,7 +227,7 @@ function upper(input) {
  * @returns {i32} what a subclass gives through a base-typed parameter
  */
 function viaBase(input) {
-	/** @mut */
+	/** @type {Mutable<Counter>} */
 	const counter = new Counter();
 	return run(counter, input) + counter.texts;
 }
