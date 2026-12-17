@@ -13,5 +13,6 @@ it("should exclude what a negated pattern matches", function () {
 });
 
 it("should match a leading dot written as a character class", function () {
-	expect(require("./files/.env")).toBe("KEY=value\n");
+	// trimmed, since a Windows checkout ends the line with CRLF
+	expect(require("./files/.env").trim()).toBe("KEY=value");
 });
