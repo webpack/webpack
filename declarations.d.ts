@@ -36,7 +36,8 @@ type InteriorMutableKeys<T> = {
 // Deep, as Rust's `&` is: nothing reached through a borrow is written but a
 // cell. A primitive, branded `number & { … }` too, a function, typed array
 // or `RegExp` is kept: none has a read-only form, nor tells what writes.
-type Borrowed<T> = T extends
+// `Lifetime` names Rust's `'a`, `Borrowed<T, "a">` as `&'a T`, for ironclad alone.
+type Borrowed<T, _Lifetime extends string = never> = T extends
 	| string
 	| number
 	| bigint
@@ -64,11 +65,17 @@ type Borrowed<T> = T extends
 								]: Borrowed<T[K]>;
 							} & Pick<T, InteriorMutableKeys<T>>
 					: T;
-type MutablyBorrowed<T> = T;
+type MutablyBorrowed<T, _Lifetime extends string = never> = T;
 type Mutable<T> = T;
-type Owned<T> = T;
+type Owned<T, _Lifetime extends string = never> = T;
 type ReferenceCounted<T> = T;
 type WeakReference<T> = T;
+// Rust's `*mut T`: what another owns, never freed or checked through it.
+type RawPointer<T> = T;
+// Rust's `FnOnce`: a callback called at most once.
+type Once<F> = F;
+// Rust's `Rc`: a class every holder shares, `@implements {Shared}`.
+interface Shared {}
 
 /**
  * What a loader keeps between its pitch and normal phase, by key. webpack keeps

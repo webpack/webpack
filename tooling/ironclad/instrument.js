@@ -27,6 +27,7 @@ const {
 	MARKER_REGEXP,
 	OBJECT_SITE_TYPES,
 	STATIC_LIFETIME,
+	lifetimeOf,
 	marker,
 	namedMarkers,
 	typeMarker,
@@ -2866,6 +2867,10 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 		const declared = new Map();
 		if (doc) {
 			for (const returns of allMatches(RETURNS_REGEXP, doc.value)) {
+				// `@returns {Borrowed<T, "a">}`: the lifetime its type names.
+				const typed = /^\s*\{(.*)\}/.exec(returns[1]);
+				const named = typed === null ? null : lifetimeOf(typed[1]);
+				if (named !== null) returnLifetimes.add(named);
 				const text = returns[1].replace(/\{[^}]*\}/g, "");
 				for (const lifetime of allMatches(RETURN_LIFETIME_REGEXP, text)) {
 					returnLifetimes.add(lifetime[0]);

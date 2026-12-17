@@ -17,6 +17,8 @@ const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
 const {
 	MARKER_REGEXP,
+	RAW_FIELD_REGEXP,
+	SHARED_CLASS_REGEXP,
 	marker,
 	namedMarkers,
 	typeMarker,
@@ -1850,7 +1852,7 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				if (
 					facts &&
-					/(?:^|[\s*])@shared\b/.test(
+					SHARED_CLASS_REGEXP.test(
 						docBefore(code, comments, site.start(site.node))
 					)
 				) {
@@ -3283,7 +3285,7 @@ const checkNumbers = (code, filename, facts) => {
 			if (fields.has(field)) continue;
 			const fieldDoc = docBefore(code, comments, site.start(statement));
 			// `@unsafe`: a raw pointer to what another owns, never freed by this one.
-			if (facts && /(?:^|[\s*])@unsafe\b/.test(fieldDoc)) {
+			if (facts && RAW_FIELD_REGEXP.test(fieldDoc)) {
 				facts.rawFields.add(`${className}.${field}`);
 			}
 			let type = typeIn(types.tagType(fieldDoc, "type"));

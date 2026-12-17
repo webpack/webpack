@@ -5184,6 +5184,58 @@ describe("ironclad/heap", () => {
 	});
 });
 
+describe("ironclad/ownership types", () => {
+	const markers = require("../../../tooling/ironclad/markers");
+	const types = require("../../../tooling/ironclad/types");
+	const path = require("path");
+
+	it("reads a lifetime and a callback called once from a parameter's type", () => {
+		expect(
+			markers.namedMarkers(
+				[
+					"/**",
+					' * @param {Borrowed<Node, "a">} node lent for `\'a`',
+					" * @param {Once<() => void>} done called once",
+					" * @param {Borrowed<A> | Borrowed<B>} either no one wrapper",
+					" */"
+				].join("\n")
+			)
+		).toEqual([
+			{ kind: "borrow", name: "node", lifetime: "'a" },
+			{ kind: "once", name: "done", lifetime: null }
+		]);
+		expect(markers.lifetimeOf('Borrowed<Child, "a">')).toBe("'a");
+		expect(markers.lifetimeOf("Borrowed<Map<string, number>>")).toBeNull();
+		expect(markers.withoutOwnership('Borrowed<Map<string, number>, "a">')).toBe(
+			"Map<string, number>"
+		);
+	});
+
+	it("reads a raw pointer, a shared class and a cell field from their types", () => {
+		expect(markers.typeMarker("/** @type {RawPointer<Tokenizer>} */")).toBe(
+			"unsafe"
+		);
+		expect(
+			markers.withoutOwnership("RawPointer<Int32Array<ArrayBuffer>>")
+		).toBe("Int32Array");
+		expect(
+			markers.RAW_FIELD_REGEXP.test("/** @type {RawPointer<Tokenizer>} */")
+		).toBe(true);
+		expect(
+			markers.SHARED_CLASS_REGEXP.test("/**\n * @implements {Shared}\n */")
+		).toBe(true);
+		expect(
+			markers.CELL_FIELD_REGEXP.test("/** @type {InteriorMutable<number>} */")
+		).toBe(true);
+		expect(
+			types.cellFields(
+				"StartTagToken",
+				path.join(__dirname, "../../../lib/html/syntax-parser.js")
+			)
+		).toEqual(new Set(["swallowNewline"]));
+	});
+});
+
 describe("ironclad/mutability", () => {
 	const fs = require("fs");
 	const path = require("path");
