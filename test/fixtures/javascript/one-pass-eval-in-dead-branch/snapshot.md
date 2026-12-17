@@ -120,7 +120,7 @@ function outer(){return"outer"}function looped(value){return value*2}function li
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function outer(){return"outer"}function looped(value){return value*2}function live(flag){var kept="kept";return flag?eval("kept"):kept}console.log(outer(),looped(2),live(!0),live(!1));
+function outer(){return"outer"}function looped(e){return e*2}function live(flag){var kept="kept";return flag?eval("kept"):kept}console.log(outer(),looped(2),live(!0),live(!1));
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code

@@ -39585,13 +39585,14 @@ declare interface TreeNames {
 	deadFunctionReads: null | number[];
 
 	/**
-	 * for the one pass, names the definitions but those it finds no name of prints, once it found what prints and how many reads of each go
+	 * for the one pass, names the definitions but those it finds no name of prints, once it found what prints, how many reads of each go and which script globals keep their names
 	 */
 	nameDefinitions:
 		| null
 		| ((
 				unprinted: null | Set<MinifierVariable>,
-				readsGone: null | Map<TreeDefinition, number>
+				readsGone: null | Map<TreeDefinition, number>,
+				keptGlobals: null | Set<string>
 		  ) => void);
 
 	/**

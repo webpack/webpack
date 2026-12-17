@@ -209,7 +209,7 @@ function Value(first,second){this.total=first+second}Value.prototype.kind="value
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-function e(e,n){this.total=e+n}e.prototype.kind="value";var n={total:100},t=e.bind(n,2),o=new t(3);console.log(o.total,o.kind,o instanceof e,o instanceof t,n.total);var u=function(value){this.value=1;return{value:value}}.bind(n,6),i=function(value){return this.value=value,1}.bind(n,7);console.log((new u).value,(new i).value,n.total),console.log((new(t.bind(null,4))).total);
+function e(e,n){this.total=e+n}e.prototype.kind="value";var n={total:100},t=e.bind(n,2),o=new t(3);console.log(o.total,o.kind,o instanceof e,o instanceof t,n.total);var u=function(e){this.value=1;return{value:e}}.bind(n,6),i=function(e){return this.value=e,1}.bind(n,7);console.log((new u).value,(new i).value,n.total),console.log((new(t.bind(null,4))).total);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
@@ -224,8 +224,8 @@ function Value(first,second){this.total=first+second}Value.prototype.kind="value
 function Value(e,n){this.total=e+n}Value.prototype.kind="value"
 var ignored={total:100},Bound=Value.bind(ignored,2),result=new Bound(3)
 console.log(result.total,result.kind,result instanceof Value,result instanceof Bound,ignored.total)
-function ReturnObject(value){this.value=1
-return{value}}function ReturnPrimitive(value){this.value=value
+function ReturnObject(e){this.value=1
+return{value:e}}function ReturnPrimitive(e){this.value=e
 return 1}var ObjectBound=ReturnObject.bind(ignored,6),PrimitiveBound=ReturnPrimitive.bind(ignored,7)
 console.log((new ObjectBound).value,(new PrimitiveBound).value,ignored.total)
 var Twice=Bound.bind(null,4)

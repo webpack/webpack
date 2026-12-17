@@ -230,7 +230,7 @@ console.log(callbacks.map((read) => read()).join("|"));
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-!function(value=1,a=()=>value){var value;value++,console.log("separate",a(),value)}(),function({value=3}={},a=()=>value){var value=5;console.log("pattern",a(),value)}();try{!function(a=e,e=2){console.log(a,e)}()}catch(a){console.log("later",a.name)}!function(value=eval("2"),read=()=>value){var value;eval("value = 4"),console.log("eval",read(),value)}();let callbacks=[];for(let value of[1,2,3])callbacks.push(()=>value);console.log(callbacks.map(a=>a()).join("|"));
+!function(a=1,e=()=>a){var a;a++,console.log("separate",e(),a)}(),function({value:a=3}={},e=()=>a){var a=5;console.log("pattern",e(),a)}();try{!function(a=e,e=2){console.log(a,e)}()}catch(a){console.log("later",a.name)}!function(value=eval("2"),read=()=>value){var value;eval("value = 4"),console.log("eval",read(),value)}();let callbacks=[];for(let a of[1,2,3])callbacks.push(()=>a);console.log(callbacks.map(a=>a()).join("|"));
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
@@ -242,16 +242,16 @@ console.log(callbacks.map((read) => read()).join("|"));
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"sequences":false},"mangle":true,"ecma":2020,"format":{"semicolons":false},"module":false}: code
 
 ```
-!function(value=1,l=()=>value){var value
-value++
-console.log("separate",l(),value)}()
-!function({value=3}={},l=()=>value){var value=5
-console.log("pattern",l(),value)}()
+!function(l=1,a=()=>l){var l
+l++
+console.log("separate",a(),l)}()
+!function({value:l=3}={},a=()=>l){var l=5
+console.log("pattern",a(),l)}()
 try{!function(l=a,a=2){console.log(l,a)}()}catch(l){console.log("later",l.name)}!function(value=eval("2"),read=()=>value){var value
 eval("value = 4")
 console.log("eval",read(),value)}()
 let callbacks=[]
-for(let value of[1,2,3])callbacks.push(()=>value)
+for(let l of[1,2,3])callbacks.push(()=>l)
 console.log(callbacks.map(l=>l()).join("|"))
 
 ```

@@ -185,7 +185,7 @@ var leaked=1;function read(object){return object.leaked}function glob(){return t
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"passes":2},"mangle":true,"toplevel":true,"module":false}: code
 
 ```
-var leaked=1;function read(object){return object.leaked}function glob(){return this}function box(){return{g:this}}function outer(){return function(){return this}}var list=[this],other=list,object={read:function(e){return e.leaked}};console.log(read(this),glob().leaked,box().g.leaked,other[0].leaked),console.log(read.bind(null,this)(),read.apply(null,[this]),object.read(this)),console.log(outer()().leaked,this.leaked,(this||{}).leaked),console.log(JSON.stringify(read(this)===1&&this).indexOf("leaked")!==-1);for(var key in this);
+var leaked=1;function read(e){return e.leaked}function glob(){return this}function box(){return{g:this}}function outer(){return function(){return this}}var list=[this],other=list,object={read:function(e){return e.leaked}};console.log(read(this),glob().leaked,box().g.leaked,other[0].leaked),console.log(read.bind(null,this)(),read.apply(null,[this]),object.read(this)),console.log(outer()().leaked,this.leaked,(this||{}).leaked),console.log(JSON.stringify(read(this)===1&&this).indexOf("leaked")!==-1);for(var key in this);
 ```
 
 ## prints {"mode":"minify","compress":{"pure_getters":false,"pure_conversions":false,"side_effects":false,"directives":false},"mangle":false,"module":false}: code
@@ -198,7 +198,7 @@ var leaked=1;function read(object){return object.leaked}function glob(){return t
 
 ```
 var leaked=1
-function read(object){return object.leaked}function glob(){return this}function box(){return{g:this}}function outer(){return function(){return this}}var list=[this],other=list,object={read:function(e){return e.leaked}}
+function read(e){return e.leaked}function glob(){return this}function box(){return{g:this}}function outer(){return function(){return this}}var list=[this],other=list,object={read:function(e){return e.leaked}}
 console.log(read(this),glob().leaked,box().g.leaked,other[0].leaked)
 console.log(read.bind(null,this)(),read.apply(null,[this]),object.read(this))
 console.log(outer()().leaked,this.leaked,(this||{}).leaked)
