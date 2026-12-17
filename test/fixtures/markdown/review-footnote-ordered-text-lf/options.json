@@ -1,4 +1,6 @@
 [
   { "mode": "beautify", "dialect": "gfm" },
-  { "mode": "minify", "dialect": "gfm" }
+  { "mode": "minify", "dialect": "gfm" },
+  { "mode": "beautify", "behavior": true },
+  { "mode": "minify", "behavior": true }
 ]

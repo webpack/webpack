@@ -9,7 +9,8 @@ enter:paragraph[0,17] enter:chunk-text[0,16] enter:data[0,16] exit:data[0,16] ex
 ```
 Root[0,26]
   children[0]: Definition[0,8] name="^a" value="^a" url[6,7]
-  children[1]: Code[8,17] value="2. b\n" indented
+  children[1]: Paragraph[8,17]
+    children: Text[12,16] value="2. b"
   children[2]: Paragraph[18,26]
     children[0]: Text[18,22] value="ref "
     children[1]: LinkReference[22,26] name="^a" value="^a"
@@ -21,7 +22,7 @@ Root[0,26]
 ```
 [^a]: a
 
-    2. b
+2\. b
 
 ref [^a]
 ```

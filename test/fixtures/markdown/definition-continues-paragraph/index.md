@@ -1,0 +1,34 @@
+[a]: /a
+    indented text
+
+[b]: /b
+2. not a list
+
+[c]: /c
+-
+
+[d]: /d
+*
+
+[e]: /e
+<x-y>
+
+[f]: /f
+    [g]: /g
+
+[h]: /h
+setext
+===
+
+[i]: /i
+1. a list
+
+[j]: /j
+*
+soft break
+
+[k]: /k
+*  
+hard break
+
+[a] [b] [c] [d] [e] [f] [g] [h] [i] [j] [k]
