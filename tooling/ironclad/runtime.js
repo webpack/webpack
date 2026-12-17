@@ -4168,7 +4168,9 @@ const describeViolation = ({
 			"time"
 		)} after \`${closure.owner}\` returned, but it borrows ${closure.captures
 			.map((name) => `\`${name}\``)
-			.join(", ")} from it; mark it \`/** @move */\` to own ${
+			.join(
+				", "
+			)} from it; cast it \`/** @type {MoveClosure<F>} */ (…)\` to own ${
 			closure.captures.length === 1 ? "it" : "them"
 		}, as Rust's \`move ||\``;
 	}
