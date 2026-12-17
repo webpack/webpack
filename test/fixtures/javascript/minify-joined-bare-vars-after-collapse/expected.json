@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "Collapsing the aliases changes character frequencies; another mangling pass chooses different local names without changing other tokens."
+	},
+	{
+		"relation": "second pass",
+		"contains": "!!",
+		"presets": ["default"],
+		"why": "The logical initializer moves into a condition after its double negation was printed in a value context; a second pass sees the boolean context."
+	}
+]

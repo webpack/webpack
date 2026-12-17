@@ -1,0 +1,27 @@
+[
+	{
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"mode": "minify",
+		"behavior": true
+	},
+	{
+		"compress": { "pristineGlobals": false },
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"mode": "minify",
+		"behavior": true
+	},
+	{
+		"compress": {},
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"mode": "minify",
+		"format": { "comments": "all" },
+		"behavior": true
+	}
+]

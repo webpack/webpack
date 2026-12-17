@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": ["default"],
+		"why": "Compression changes character frequencies; another mangling pass changes the shared constructor's name without changing the other tokens."
+	},
+	{
+		"relation": "second pass",
+		"contains": "prototype:{}}",
+		"presets": ["default"],
+		"why": "The constructor reassignment and its object alias are simplified in separate stages; a second pass collapses the remaining prototype wrapper."
+	}
+]
