@@ -158,7 +158,7 @@ const keptByCustomMap = (offset) => {
 	};
 	const outer = () => {
 		const captured = offset + 1;
-		custom.map(/** @type {MoveClosure<() => number>} */ (() => captured));
+		custom.map(/** @type {Move<() => number>} */ (() => captured));
 	};
 	outer();
 	return kept[0]();
@@ -177,7 +177,7 @@ class Settings {
  */
 const capture = (value) => {
 	const own = value + 1;
-	return /** @type {MoveClosure<() => number>} */ (() => own);
+	return /** @type {Move<() => number>} */ (() => own);
 };
 
 /**

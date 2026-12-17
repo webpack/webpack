@@ -10,7 +10,7 @@
 const keep = (n) => {
 	const list = [n];
 	const count = n;
-	const read = /** @type {MoveClosure<() => number>} */ (
+	const read = /** @type {Move<() => number>} */ (
 		() => list.length + count
 	);
 	read();

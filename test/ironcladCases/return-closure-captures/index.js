@@ -8,14 +8,14 @@
  * @returns {() => number} reads its id
  */
 const reader = (item) =>
-	/** @type {MoveClosure<() => number>} */ (() => item.id);
+	/** @type {Move<() => number>} */ (() => item.id);
 
 /**
  * @param {Borrowed<{ id: number }, "a">} item an item
  * @returns {() => number} 'a reads its id
  */
 const namedReader = (item) =>
-	/** @type {MoveClosure<() => number>} */ (() => item.id);
+	/** @type {Move<() => number>} */ (() => item.id);
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
