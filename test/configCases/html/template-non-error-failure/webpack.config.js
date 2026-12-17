@@ -28,5 +28,16 @@ module.exports = [
 			}
 		},
 		experiments: { html: true }
+	},
+	{
+		target: "web",
+		module: {
+			parser: {
+				html: {
+					template: () => Promise.reject(Symbol("reason"))
+				}
+			}
+		},
+		experiments: { html: true }
 	}
 ];

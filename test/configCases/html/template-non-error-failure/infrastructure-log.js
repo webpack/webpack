@@ -6,6 +6,7 @@ module.exports = (options) => {
 	if (first.cache && first.cache.type === "filesystem") {
 		return [
 			/Pack got invalid because of write to/,
+			/Pack got invalid because of write to/,
 			/Pack got invalid because of write to/
 		];
 	}
