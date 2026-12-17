@@ -216,6 +216,19 @@ it("inline: true leaves absolute publicPath CSS urls unrebased", () => {
 	expect(style).not.toMatch(/url\(\.\.?\//);
 });
 
+it("inline: true rebases the CSS urls webpack leaves as written", () => {
+	const style = inlineStyles(readHtml("css-kept-urls.html"))[0] || "";
+	// The .css lived in styles/; inlined into the root page, `../` goes.
+	expect(style).toContain("url(ignored.png)");
+	// webpack's own url is absolute and stays so.
+	expect(style).toMatch(/url\(\/pub\/assets\/[0-9a-f]+\.png\)/);
+});
+
+it("inline: true rebases a url another module's `@value` brings in", () => {
+	const styles = inlineStyles(readHtml("css-kept-value.html")).join("\n");
+	expect(styles).toContain("url(value.png)");
+});
+
 it("inline: a chunk inlined into one page survives when another page links it", () => {
 	const a = readHtml("page-a.html");
 	// page-a inlines everything via the magic comment — no external scripts
