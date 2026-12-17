@@ -155,22 +155,11 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc turns guarded assignments into short-circuit expressions; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
-		[
-			"swc minifier: fixture/issues/10807/input.js",
-			"swc minifier: fixture/projects/jquery/12/input.js"
-		]
+		["swc minifier: fixture/projects/jquery/12/input.js"]
 	],
 	[
 		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new` even where no `eval` can bind `Error`",
 		["swc minifier: fixture/issues/12187/input.js"]
-	],
-	[
-		"a second pass combines the branches in the properties loop once its else block prints as a sequence of generator calls",
-		["swc minifier: fixture/reduced/2/input.js"]
-	],
-	[
-		"a second pass removes the wrapper after the unbraced conditional function declaration no longer blocks it",
-		["terser compress: issue-1052/not_hoisted_when_already_nested"]
 	]
 ];
 

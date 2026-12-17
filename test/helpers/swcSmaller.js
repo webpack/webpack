@@ -177,7 +177,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/jquery/2/input.js",
 			"swc minifier: fixture/projects/mootools/6/input.js",
 			"swc minifier: fixture/projects/yui/9/input.js",
-			"swc minifier: fixture/projects/next/extra/if_return/.3/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js",
 			"swc minifier: fixture/issues/8643/input.js",
 			"swc minifier: fixture/projects/backbone/19/input.js",
@@ -194,43 +193,16 @@ const SWC_SMALLER_BY_REASON = [
 		["swc minifier: fixture/issues/firebase-core/1/input.js"]
 	],
 	[
-		"a second pass combines the remaining if/else into a conditional once both branches print as single calls",
-		[
-			"swc minifier: fixture/issues/react-instancesearch/002/input.js",
-			"swc minifier: fixture/issues/react-instancesearch/003/input.js"
-		]
-	],
-	[
 		"a second pass moves the single-use helper call into the object spread after the surrounding module function has been simplified",
 		["swc minifier: fixture/next/outstatic/1/input.js"]
-	],
-	[
-		"when an object shorthand moves a function declaration into a literal, a second pass can pick that function off the literal at its call",
-		["swc minifier: fixture/issues/11083/input.js"]
-	],
-	[
-		"a second pass sees the closure returned by the first call and drops the remaining unset binding after its reads fold",
-		["swc minifier: fixture/issues/12643/runtime/input.js"]
 	],
 	[
 		"a second pass substitutes the constant key into the accessor after the inlined object is written, through the size decision that keeps the first-pass form",
 		["swc minifier: fixture/issues/object-accessor-function-boundary/input.js"]
 	],
 	[
-		"a second pass unwraps the immediate call in the unread object and moves the local function it declares",
-		[
-			"swc minifier: full/size/39ee86af2a2157bccd42915ff69b6d3abff2b725/input.js"
-		]
-	],
-	[
 		"a second pass collapses declarations into arithmetic after earlier dead stores and unused values go",
 		["terser compress: collapse_vars/collapse_vars_lvalues_drop_assign"]
-	],
-	[
-		"a second pass recounts calls after an unused caller is removed and moves the remaining helper into its index read",
-		[
-			"terser compress: issue-t292/no_flatten_with_arg_colliding_with_arg_value_inner_scope"
-		]
 	],
 	[
 		"a second pass sees the reduced switch cases after the immediate-call placement decision, and still keeps more than swc",
