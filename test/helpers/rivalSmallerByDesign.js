@@ -10,6 +10,16 @@
 /** @type {["OXC_SMALLER" | "SWC_SMALLER", string, string[]][]} */
 const BY_DESIGN = [
 	[
+		"OXC_SMALLER",
+		'A direct eval can assign a global: eval("Error=…") in any sloppy function replaces Error. Where the program holds one, new Error keeps its new, as the minifier does not read what an eval string runs.',
+		["swc minifier: fixture/issues/12187/input.js"]
+	],
+	[
+		"SWC_SMALLER",
+		'A direct eval can assign a global: eval("Error=…") in any sloppy function replaces Error. Where the program holds one, new Error keeps its new, as the minifier does not read what an eval string runs. arguments.length!==2 stays strict, as reading an unwritten arguments.length as a number measured 2 bytes bigger gzipped on the 21 bundles.',
+		["swc minifier: fixture/issues/12187/input.js"]
+	],
+	[
 		"SWC_SMALLER",
 		"An unused derived class still checks that its heritage is a constructor or null. A bare call to sideEffectWith accepts a number and can run a second call the source never reaches.",
 		[
@@ -156,6 +166,7 @@ const BY_DESIGN = [
 		"deflate's header: the program is no longer raw, yet gzips 1 to 3 bytes bigger, as the Huffman codes deflate writes for a small program cost more or less with which characters it holds (an operand's side, `let` or `const`, `NaN` or `0/0`, a backtick or a quote); measured corpus-wide, no fixed spelling rule wins, each one making about as many programs bigger as smaller",
 		[
 			"terser compress: numbers/unary_binary_parenthesis",
+			"swc minifier: fixture/issues/framer-motion/1/input.js",
 			"swc minifier: fixture/issues/12298/input.js",
 			"terser compress: issue-597/beautify_off_1",
 			"terser compress: issue-597/beautify_on_1",

@@ -28,15 +28,14 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc drops more unused expressions, as oxc's `peephole/remove_unused_expression.rs` tests show",
 		[]
 	],
+	["oxc goes further than webpack on what swc's `exec.rs` tests cover", []],
 	[
-		"oxc goes further than webpack on what swc's `exec.rs` tests cover",
+		"real-world code under the default minimizer's options: oxc's `&&` and `?:` for guarded `if`s, which webpack's measured `if` rule keeps, `for(;…;)` for `while` and swapped conditional branches; under the test's own `toplevel` options webpack gzips 1577 B to oxc's 1621",
 		["swc exec: emotion_react_1"]
 	],
 	[
 		"oxc joins an expression and conditional calls in a loop whose branches all continue",
-		[
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839"
-		]
+		[]
 	],
 	[
 		"oxc joins a var hoisted out of an unreachable labeled tail with the assignment that follows",
@@ -77,7 +76,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc goes further than webpack on what terser's `conditionals` tests cover",
-		["terser compress: conditionals/ifs_5"]
+		[]
 	],
 	[
 		"oxc goes further than webpack on what terser's `if_return` tests cover",
@@ -112,7 +111,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
-		["swc minifier: fixture/issues/framer-motion/1/input.js"]
+		[]
 	],
 	[
 		"oxc's output is wrong: it drops a write in a `for…of` or `for…in` right side to the loop's own `let`, which throws a ReferenceError there, as its own test keeps it",
@@ -120,8 +119,12 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	["a shorter operator oxc writes: `**` for `Math.pow` of numbers", []],
 	[
-		"oxc short-circuits a guarded property read after a strict undefined test",
-		["terser compress: issue-1006/issue_1006"]
+		"oxc writes an `if` without `else` as `t&&e` or `t||e`, `foo||(bar(),baz())` or `a()||b()&&c()`; webpack keeps the `if`, as `t&&e` for an `if` without `else` measured larger once gzipped",
+		[
+			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839",
+			"terser compress: conditionals/ifs_5",
+			"terser compress: issue-1006/issue_1006"
+		]
 	],
 	[
 		"oxc goes further than webpack on what terser's `issue-368` tests cover",
@@ -135,7 +138,7 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc shares a switch case return with the return that follows the switch, keeping the default call conditional",
+		"oxc shares a switch case return with the return that follows the switch, keeping the default call conditional; webpack's `switch` prints as an `if` only after the `if…return` fold is decided, so a second pass of its own output closes it",
 		[
 			"oxc minifier: peephole/minimize_conditions.rs:test_substitute_return:a8ef0b7a"
 		]
@@ -153,8 +156,8 @@ const OXC_SMALLER_BY_REASON = [
 		["swc minifier: fixture/projects/jquery/12/input.js"]
 	],
 	[
-		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new` even where no `eval` can bind `Error`",
-		["swc minifier: fixture/issues/12187/input.js"]
+		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new`",
+		[]
 	]
 ];
 

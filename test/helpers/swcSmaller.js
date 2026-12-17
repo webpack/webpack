@@ -82,10 +82,11 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc writes a variable's value at its one read and drops the variable, an alias of another binding or an assignment folded into its next read included",
-		[
-			"swc minifier: fixture/pr/11446/input.js",
-			"terser compress: functions/duplicate_argnames"
-		]
+		["swc minifier: fixture/pr/11446/input.js"]
+	],
+	[
+		"swc reads the last of a sloppy function's repeated parameters as the call's missing third argument, `undefined`, and drops the write it guards; webpack leaves a function with repeated parameters as written",
+		["terser compress: functions/duplicate_argnames"]
 	],
 	[
 		"swc goes further than webpack on what terser's `collapse_vars` tests cover",
@@ -93,6 +94,10 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what swc's `fixture/next` tests cover",
+		[]
+	],
+	[
+		"real-world code where most of the gap is swc's `t&&(…)` for `if(t)…` and `,` for `;`; webpack keeps the `if`, as `t&&e` for an `if` without `else` measured larger once gzipped, and prints this chunk 731 B gzip smaller than oxc",
 		[
 			"swc minifier: fixture/next/33265/static/chunks/d6e1aeb5-38a8d7ae57119c23/input.js"
 		]
@@ -186,7 +191,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new` even where no `eval` can bind `Error`; `arguments.length!==2` stays strict, as reading an unwritten `arguments.length` as a number measured +2 B gzip on the 21 bundles",
-		["swc minifier: fixture/issues/12187/input.js"]
+		[]
 	],
 	[
 		"a second pass drops more unused helpers and combines branches in the Firebase bundle",
