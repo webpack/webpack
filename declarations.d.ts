@@ -33,18 +33,36 @@ type InteriorMutableKeys<T> = {
 		? K
 		: never;
 }[keyof T];
-type Borrowed<T> =
-	T extends Map<infer K, infer V>
-		? ReadonlyMap<K, V>
+// Deep, as Rust's `&` is: nothing reached through a borrow is written but a
+// cell. A primitive, branded `number & { … }` too, a function, typed array
+// or `RegExp` is kept: none has a read-only form, nor tells what writes.
+type Borrowed<T> = T extends
+	| string
+	| number
+	| bigint
+	| boolean
+	| symbol
+	| null
+	| undefined
+	| ((...args: EXPECTED_ANY[]) => EXPECTED_ANY)
+	| ArrayBufferView
+	| ArrayBuffer
+	| RegExp
+	? T
+	: T extends Map<infer K, infer V>
+		? ReadonlyMap<K, Borrowed<V>>
 		: T extends Set<infer E>
-			? ReadonlySet<E>
-			: T extends readonly unknown[] | Function
-				? Readonly<T>
+			? ReadonlySet<Borrowed<E>>
+			: T extends readonly (infer E)[]
+				? ReadonlyArray<Borrowed<E>>
 				: T extends object
 					? [InteriorMutableKeys<T>] extends [never]
-						? Readonly<T>
-						: Readonly<Omit<T, InteriorMutableKeys<T>>> &
-								Pick<T, InteriorMutableKeys<T>>
+						? { readonly [K in keyof T]: Borrowed<T[K]> }
+						: {
+								readonly [
+									K in keyof T as K extends InteriorMutableKeys<T> ? never : K
+								]: Borrowed<T[K]>;
+							} & Pick<T, InteriorMutableKeys<T>>
 					: T;
 type MutablyBorrowed<T> = T;
 type Mutable<T> = T;

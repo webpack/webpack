@@ -640,21 +640,27 @@ Each marker on a parameter or a typed binding may be its type instead, as
 Rust writes `&T`: `@param {Borrowed<T>} x` is `@borrow x`,
 `{MutablyBorrowed<T>}` is `@borrowMut`, `{Mutable<T>}` is `@mut` and
 `{Owned<T>}` is `@move`; `/** @type {Mutable<T[]>} */ const x` is `let mut x`.
-`declarations.d.ts` declares them for TypeScript, `Borrowed<T>` as
-`Readonly<T>` (`ReadonlyMap` and `ReadonlySet` for a map or set), so `tsc`
-refuses a write through a borrow too, but to a field typed
-`InteriorMutable<T>`, which `@cell` marks for ironclad; the type generator
-leaves them out of `types.d.ts`. `@mut this` stays a tag.
+`declarations.d.ts` declares them for TypeScript, `Borrowed<T>` read-only
+all the way down, as Rust's `&` is (`ReadonlyArray`, `ReadonlyMap` and
+`ReadonlySet` inside), so `tsc` refuses a write through a borrow too, nested
+or not, but to a field typed `InteriorMutable<T>`, which `@cell` marks for
+ironclad; a primitive, function, typed array or `RegExp` stays as it is, and
+`tsc` cannot tell a method that writes. The type generator leaves them out of
+`types.d.ts`. `@mut this` stays a tag.
 
-| Code  | Found when                                                                                                        |
-| ----- | ----------------------------------------------------------------------------------------------------------------- |
-| E0382 | a value is used, or moved again, after it moved on some path, loops included                                      |
-| E0505 | a call moves a value it also borrows, after the borrow                                                            |
-| E0499 | a call borrows a value mutably twice                                                                              |
-| E0502 | a call borrows a value mutably and shared                                                                         |
-| E0596 | a mutable borrow, or an element write, of an owner not `@mut`, or of a `@borrow`                                  |
-| E0594 | a write through a `@borrow`, through `this` in a method without `@mut this`, or to a field of an owner not `@mut` |
-| E0507 | moving out of a borrow                                                                                            |
+A write through a holder is one to its root, `b.inner.size = 1` as `b`'s,
+as Rust's `&` is deep: a field reached through a `@cell`, `@unsafe` or
+`@shared` one is the exception. `nested.js` beside `nested.rs` holds the cases.
+
+| Code  | Found when                                                                                                                      |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------- |
+| E0382 | a value is used, or moved again, after it moved on some path, loops included                                                    |
+| E0505 | a call moves a value it also borrows, after the borrow                                                                          |
+| E0499 | a call borrows a value mutably twice                                                                                            |
+| E0502 | a call borrows a value mutably and shared                                                                                       |
+| E0596 | a mutable borrow, or an element write, of an owner not `@mut`, or of a `@borrow`, or of a field of either                       |
+| E0594 | a write through a `@borrow`, through `this` in a method without `@mut this`, or to a field of an owner not `@mut`, at any depth |
+| E0507 | moving out of a borrow                                                                                                          |
 
 A value moved on one path only is released at its scope's end by a drop flag,
 as Rust does: the moved-from local is set to `0`. A marker may sit in its own comment beside
