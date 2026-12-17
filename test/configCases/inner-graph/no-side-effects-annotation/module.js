@@ -1,4 +1,4 @@
-import { a, b, c, d, effect_e, effect_f, effect_g, effect_h, i } from "./inner";
+import { a, b, c, d, effect_e, effect_f, effect_g, effect_h, i, j } from "./inner";
 
 /*#__NO_SIDE_EFFECTS__*/
 function fnA(args) {
@@ -49,6 +49,11 @@ export default function fnI(args) {
 	return args;
 }
 
+// @__NO_SIDE_EFFECTS__
+function fnJ(args) {
+	return args;
+}
+
 const fnAll = () => {
 	return a + b + c + d;
 };
@@ -64,5 +69,6 @@ export const callG = fnG(effect_g);
 export const callH = fnH(effect_h);
 
 export const callI = fnI(i);
+export const callJ = fnJ(j);
 
 export const callAll = /*#__PURE__*/ fnAll();

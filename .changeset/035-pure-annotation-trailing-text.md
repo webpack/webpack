@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Accept `/* #__PURE__ -- @preserve */` and other text after a pure annotation.
+Accept text after a pure annotation and `// @__NO_SIDE_EFFECTS__` line comments.
