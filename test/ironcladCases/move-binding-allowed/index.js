@@ -15,7 +15,7 @@ const forward = (input) => {
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		/** @mut */
+		/** @type {Mutable<{ id: number; }>} */
 		let current = { id: i };
 		const previous = current;
 		current = { id: previous.id + 1 };

@@ -5,7 +5,7 @@
 // behind a `Mutex`, changed safely. Building it while the module loads is
 // its initializer.
 
-/** @mut */
+/** @type {Mutable<number[]>} */
 const counts = [0];
 counts.push(0);
 

@@ -5,7 +5,7 @@
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
 		const a = { count: 0 };
-		/** @mut */
+		/** @type {Mutable<{ count: number; }>} */
 		const b = a;
 		b.count++;
 		const c = b;

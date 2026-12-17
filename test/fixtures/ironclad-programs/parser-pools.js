@@ -99,7 +99,7 @@ const SLOTS = { records: [], depth: 0 };
  */
 const acquire = (start) => {
 	const depth = SLOTS.depth++;
-	/** @bm */
+	/** @type {MutablyBorrowed<Slot>} */
 	const record = SLOTS.records[depth];
 	if (record === undefined) {
 		SLOTS.records.push(new Slot(start));
@@ -142,7 +142,7 @@ const pooled = (count) => {
 	return out;
 };
 
-/** @ironclad [i32, i32] | undefined */
+/** @satisfies {CompiledAs<symbol, [i32, i32] | undefined>} */
 const kSpan = Symbol("span");
 
 class Mark {

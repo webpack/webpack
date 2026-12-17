@@ -7,7 +7,7 @@
  * @returns {number} the sum of their ids
  */
 const sum = (items) => {
-	/** @mut */
+	/** @type {Mutable<number>} */
 	let total = 0;
 	items.forEach(/** @b item */ (item) => {
 		total += item.id;

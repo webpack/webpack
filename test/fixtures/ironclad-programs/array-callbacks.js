@@ -57,7 +57,7 @@ function bounds(n, limit) {
 function words(text) {
 	const parts = text.split(/ /);
 	const kept = parts.filter((word) => word.length >= 3);
-	/** @mut */
+	/** @type {Mutable<string[]>} */
 	const loud = kept.map((word) => word + "!");
 	loud.sort((a, b) => b.length - a.length);
 	let joined = "";

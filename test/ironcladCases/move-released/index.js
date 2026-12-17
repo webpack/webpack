@@ -1,7 +1,7 @@
 "use strict";
 
 // Ownership moves into `owner`, which lets go when it is disposed.
-/** @cell */
+/** @type {InteriorMutable<{ children: { id: number; }[]; }>} */
 const owner = { children: /** @type {{ id: number }[]} */ ([]) };
 
 module.exports.run = () => {

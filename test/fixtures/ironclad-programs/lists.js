@@ -67,7 +67,7 @@ function sorted(count, seed) {
  * @returns {i32} what joining and popping them gives
  */
 function names(count) {
-	/** @mut */
+	/** @type {Mutable<string[]>} */
 	const list = ["a", "b"];
 	for (let i = 0; i < count; i++) list.push(list[i] + list[i + 1]);
 	list[0] = "zero";

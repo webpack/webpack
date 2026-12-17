@@ -2,7 +2,7 @@
 
 // The caller keeps what it moved away, which Rust would reject as a use after
 // move: the owner lets go, yet the value lives on.
-/** @cell */
+/** @type {InteriorMutable<{ children: { id: number; }[]; }>} */
 const owner = { children: /** @type {{ id: number }[]} */ ([]) };
 /** @cell */
 const stillMine = [];

@@ -5,7 +5,7 @@
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
 		const config = { mode: "development", entries: ["a", "b"] };
-		/** @mut */
+		/** @type {Mutable<{ entries: string[]; mode: string; }>} */
 		const copy = { ...config, entries: [...config.entries] };
 		copy.mode = "production";
 		copy.entries.push("c");

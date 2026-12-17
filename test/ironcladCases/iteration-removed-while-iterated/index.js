@@ -19,7 +19,7 @@ class ChunkGroup {
 module.exports.run = () => {
 	/** @type {Mutable<ChunkGroup>} */
 	const group = new ChunkGroup();
-	/** @b */
+	/** @type {Borrowed<{ id: number; }[]>} */
 	const chunks = group.chunks;
 	for (const chunk of chunks) {
 		group.removeChunk(chunk.id);

@@ -12,7 +12,7 @@ const grow = (options) => {
 };
 
 module.exports.run = () => {
-	/** @mut */
+	/** @type {Mutable<{ size: number; }>} */
 	let options = { size: 1 };
 	options = grow(options);
 	void options.size;

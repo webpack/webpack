@@ -69,7 +69,7 @@ class DestructuringErrors {
  */
 function moved(line, column, by) {
 	const position = new ParserPosition(line, column);
-	/** @mut */
+	/** @type {Mutable<ParserPosition>} */
 	const next = position.offset(by);
 	const after = next.offset(by);
 	next.column += 0.5;

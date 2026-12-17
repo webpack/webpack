@@ -306,7 +306,7 @@ function paged(ids) {
 		const page = id >> 2;
 		while (book.pages.length <= page) book.pages.push(undefined);
 		// Rust's `pages[page].get_or_insert_with(|| vec![None; 4])`.
-		/** @bm */
+		/** @type {MutablyBorrowed<(string | undefined)[] | undefined>} */
 		let values = book.pages[page];
 		if (values === undefined) {
 			// eslint-disable-next-line unicorn/no-new-array

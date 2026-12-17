@@ -16,8 +16,7 @@
 
 /**
  * A word matcher, which compiled code holds as a `WordList`.
- * @typedef {RegExp} Words
- * @ironclad WordList
+ * @typedef {CompiledAs<RegExp, WordList>} Words
  */
 
 /**
@@ -66,8 +65,7 @@ const matchers = Object.create(null);
 
 /**
  * @param {string} words a space-separated word list
- * @returns {Words} its matcher, one per list
- * @ironclad wordList(words)
+ * @returns {CompiledAs<Words, typeof wordList>} its matcher, one per list
  */
 const wordsMatcher = (words) => {
 	const cached = matchers[words];

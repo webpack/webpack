@@ -15,7 +15,7 @@ const order = [];
  * @returns {number} how many ways it was recognized
  */
 const recognize = (module, connection) => {
-	/** @mut */
+	/** @type {Mutable<number>} */
 	let found = 0;
 	if (connection.module === module) found++;
 	if (!(connection.module !== module)) found++;

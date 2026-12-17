@@ -9,7 +9,7 @@
  * @returns {number} what every scope added up
  */
 const scopes = (first, { second }) => {
-	/** @mut */
+	/** @type {Mutable<number>} */
 	var total = first + second;
 	{
 		let inner = total;
@@ -87,7 +87,7 @@ const double = (value) => value * 2;
  * @returns {number} how many items it holds
  */
 const countItems = (holder) => {
-	/** @b */
+	/** @type {Borrowed<number[]>} */
 	const items = holder.items;
 	const count = items.length;
 	holder.items = [];
@@ -186,7 +186,7 @@ const capture = (value) => {
  * yet lives across its iterations, as `ExportInfo._getTarget`'s does
  */
 const visit = (seen) => {
-	/** @mut */
+	/** @type {Mutable<boolean>} */
 	let owned = false;
 	for (let step = 0; ; step++) {
 		if (seen.has(step)) return seen.size;

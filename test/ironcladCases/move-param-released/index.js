@@ -2,7 +2,7 @@
 
 // Rust's `fn adopt(child: T)`: the owner takes the child and lets go of it when
 // it is disposed.
-/** @cell */
+/** @type {InteriorMutable<{ children: { id: number; }[]; }>} */
 const owner = { children: /** @type {{ id: number }[]} */ ([]) };
 
 /**

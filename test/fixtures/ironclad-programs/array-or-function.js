@@ -36,7 +36,7 @@ const read = (text, options = {}) => {
 			if (i > start) {
 				count++;
 				const word = text.slice(start, i);
-				/** @borrowMut */
+				/** @type {MutablyBorrowed<((word: string) => void) | string[] | undefined>} */
 				const sink = SINKS.onWord;
 				if (Array.isArray(sink)) sink.push(word);
 				else if (sink !== undefined) sink(word);

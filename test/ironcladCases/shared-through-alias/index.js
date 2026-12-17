@@ -22,10 +22,10 @@ const rename = (node) => {
 };
 
 module.exports.run = () => {
-	/** @shared */
+	/** @type {ReferenceCounted<Node>} */
 	const node = new Node();
 	rename(node);
-	/** @mut */
+	/** @type {Mutable<Node>} */
 	const alias = node;
 	alias.children.push(1);
 	node.seen.push(1);
