@@ -20,6 +20,38 @@ type usize = number;
 type f32 = number;
 type f64 = number;
 
+// Ironclad's ownership, Rust's references and smart pointers, in types: what
+// TypeScript checks of each, and what the compiler reads it as.
+// A field Ironclad's `@cell` marks, Rust's `RefCell`: written through a borrow,
+// which `Borrowed<T>` leaves writable.
+declare const interiorMutableBrand: unique symbol;
+type InteriorMutable<T> = T & { readonly [interiorMutableBrand]?: true };
+type InteriorMutableKeys<T> = {
+	[K in keyof T]-?: NonNullable<T[K]> extends {
+		readonly [interiorMutableBrand]?: true;
+	}
+		? K
+		: never;
+}[keyof T];
+type Borrowed<T> =
+	T extends Map<infer K, infer V>
+		? ReadonlyMap<K, V>
+		: T extends Set<infer E>
+			? ReadonlySet<E>
+			: T extends readonly unknown[] | Function
+				? Readonly<T>
+				: T extends object
+					? [InteriorMutableKeys<T>] extends [never]
+						? Readonly<T>
+						: Readonly<Omit<T, InteriorMutableKeys<T>>> &
+								Pick<T, InteriorMutableKeys<T>>
+					: T;
+type MutablyBorrowed<T> = T;
+type Mutable<T> = T;
+type Owned<T> = T;
+type ReferenceCounted<T> = T;
+type WeakReference<T> = T;
+
 /**
  * What a loader keeps between its pitch and normal phase, by key. webpack keeps
  * none of its own, so it starts empty, which only an interface can be.

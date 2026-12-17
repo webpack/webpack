@@ -73,6 +73,114 @@ const OBJECT_SITE_TYPES = new Set([
  */
 const marker = (alias) => /** @type {string} */ (MARKER_ALIASES.get(alias));
 
+// Ownership written as a type, `@param {Borrowed<T>} p`, as Rust writes `&T`:
+// each wrapper `declarations.d.ts` declares, and the marker it stands for.
+const OWNERSHIP_TYPES = new Map([
+	["Borrowed", "borrow"],
+	["MutablyBorrowed", "borrowMut"],
+	["Mutable", "mut"],
+	["Owned", "move"],
+	["ReferenceCounted", "shared"],
+	["WeakReference", null],
+	["InteriorMutable", "cell"]
+]);
+
+const OWNERSHIP_TYPE_REGEXP = new RegExp(
+	`^\\s*(${[...OWNERSHIP_TYPES.keys()].join("|")})<([^]*)>\\s*(=?)\\s*$`
+);
+
+/**
+ * @param {string} type a JSDoc type
+ * @returns {{ kind: string | null, inner: string } | null} the marker an ownership wrapper around the whole type stands for, and the type it wraps, `T=` kept optional
+ */
+const ownershipOf = (type) => {
+	const found = OWNERSHIP_TYPE_REGEXP.exec(type);
+	if (found === null) return null;
+	// `Borrowed<A> | Borrowed<B>` is no one wrapper: its `<` and `>` pair up early.
+	let depth = 0;
+	for (const char of found[2]) {
+		if (char === "<") depth++;
+		else if (char === ">" && --depth < 0) return null;
+	}
+	return {
+		kind: /** @type {string | null} */ (OWNERSHIP_TYPES.get(found[1])),
+		inner: `${found[2].trim()}${found[3]}`
+	};
+};
+
+/**
+ * @param {string} type a JSDoc type
+ * @returns {string} it without the ownership wrappers around it: `Borrowed<Node>` is `Node`
+ */
+const withoutOwnership = (type) => {
+	let inner = type;
+	for (
+		let found = ownershipOf(inner);
+		found !== null;
+		found = ownershipOf(inner)
+	) {
+		inner = found.inner;
+	}
+	return inner;
+};
+
+/**
+ * @param {string} text a JSDoc comment's text
+ * @param {number} start where a `{` is
+ * @returns {number} the offset past its `}`, `-1` when it never closes
+ */
+const braceEnd = (text, start) => {
+	let depth = 0;
+	for (let index = start; index < text.length; index++) {
+		if (text[index] === "{") depth++;
+		else if (text[index] === "}" && --depth === 0) return index + 1;
+	}
+	return -1;
+};
+
+/**
+ * Each marker a function's JSDoc names a parameter by: a tag, `@borrow p`, or
+ * the wrapper of its `@param` type, `@param {Borrowed<T>} p`.
+ * @param {string} doc a function's JSDoc
+ * @returns {{ kind: string, name: string, lifetime: string | null }[]} each marker, as the tools spell it, the parameter or `this` it names and its lifetime
+ */
+const namedMarkers = (doc) => {
+	/** @type {{ kind: string, name: string, lifetime: string | null }[]} */
+	const found = Array.from(
+		doc.matchAll(new RegExp(NAMED_MARKER_REGEXP.source, "g")),
+		(match) => ({
+			kind: marker(match[1]),
+			name: match[2],
+			lifetime: match[3] || null
+		})
+	);
+	for (const match of doc.matchAll(/@param\s*(?=\{)/g)) {
+		const open = match.index + match[0].length;
+		const end = braceEnd(doc, open);
+		if (end === -1) continue;
+		const owned = ownershipOf(doc.slice(open + 1, end - 1));
+		const name = /^\s*\[?([A-Za-z_$][\w$]*)/.exec(doc.slice(end));
+		if (owned !== null && owned.kind !== null && name !== null) {
+			found.push({ kind: owned.kind, name: name[1], lifetime: null });
+		}
+	}
+	return found;
+};
+
+/**
+ * @param {string} text a binding's JSDoc
+ * @returns {string | null} the marker the wrapper of its `@type` stands for, `@type {Mutable<T>}` the one of `@mut`
+ */
+const typeMarker = (text) => {
+	const match = /@type\s*(?=\{)/.exec(text);
+	if (match === null) return null;
+	const open = match.index + match[0].length;
+	const end = braceEnd(text, open);
+	if (end === -1) return null;
+	const owned = ownershipOf(text.slice(open + 1, end - 1));
+	return owned === null ? null : owned.kind;
+};
+
 module.exports = {
 	COMPILER_TAGS,
 	LIFETIME_REGEXP,
@@ -82,5 +190,8 @@ module.exports = {
 	NAMED_MARKER_REGEXP,
 	OBJECT_SITE_TYPES,
 	STATIC_LIFETIME,
-	marker
+	marker,
+	namedMarkers,
+	typeMarker,
+	withoutOwnership
 };
