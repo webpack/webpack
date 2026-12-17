@@ -5293,6 +5293,33 @@ describe("ironclad/ownership types", () => {
 	});
 });
 
+describe("ironclad/nested borrows", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const { compile } = require("../../../tooling/ironclad/compile");
+
+	it("gives rustc's codes for writes into nested fields, as Rust's `&` is deep", async () => {
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-borrows/nested.js"
+		);
+		// The same 7 errors `rustc nested.rs` gives, beside it, in the same order.
+		await expect(
+			compile(fs.readFileSync(file, "utf8"), "nested.js", file)
+		).rejects.toThrow(
+			[
+				"nested.js:44:2: error[E0594]: cannot assign to `b.inner.size`, which is behind a `&` reference",
+				"nested.js:52:2: error[E0596]: cannot borrow `b.list` as mutable, as it is behind a `&` reference",
+				"nested.js:60:2: error[E0596]: cannot borrow `b.inner` as mutable, as it is behind a `&` reference",
+				"nested.js:68:7: error[E0596]: cannot borrow `b.inner` as mutable, as it is behind a `&` reference",
+				"nested.js:76:2: error[E0594]: cannot assign to `o.inner.size`, as `o` is not declared as mutable",
+				"nested.js:84:2: error[E0596]: cannot borrow `o.list` as mutable, as `o` is not declared as mutable",
+				"nested.js:92:7: error[E0596]: cannot borrow `o.inner` as mutable, as `o` is not declared as mutable"
+			].join("\n")
+		);
+	});
+});
+
 describe("ironclad/drops", () => {
 	const fs = require("fs");
 	const path = require("path");
