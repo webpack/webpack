@@ -2,7 +2,7 @@
 "webpack": patch
 ---
 
-Improve one-pass JavaScript minification of branches, calls, declarations, and reads.
+Reduce one-pass JavaScript output for branches, calls, declarations, reads, and private prototype stores.
 
 <!-- cspell:ignore rohitbhoj -->
 

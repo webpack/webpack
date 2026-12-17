@@ -12,9 +12,7 @@ const SWC_SMALLER_BY_REASON = [
 		"a second pass of webpack's own output closes it, which the one pass is still to do: `JS_PASSES=2` measures it",
 		[
 			"swc minifier: fixture/issues/11083/input.js",
-			"swc minifier: fixture/issues/11977/input.js",
 			"swc minifier: fixture/issues/12643/runtime/input.js",
-			"swc minifier: fixture/issues/2558/1/input.js",
 			"swc minifier: fixture/issues/8718/3/input.js",
 			"swc minifier: fixture/issues/firebase-core/1/input.js",
 			"swc minifier: fixture/issues/object-accessor-function-boundary/input.js",

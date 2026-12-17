@@ -118,14 +118,6 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc writes `if` statements shorter, as oxc's `peephole/minimize_if_statement.rs` tests show",
-		[
-			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:a0349765",
-			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:fdd168a6",
-			"oxc minifier: peephole/minimize_if_statement.rs:test_minimize_if:b08316f7"
-		]
-	],
-	[
 		"oxc goes further than webpack on what terser's `if_return` tests cover",
 		[]
 	],
@@ -198,7 +190,6 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc turns guarded assignments into short-circuit expressions; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
 		[
 			"swc minifier: fixture/issues/10807/input.js",
-			"terser compress: collapse_vars/issue_2908",
 			"swc minifier: fixture/projects/jquery/12/input.js"
 		]
 	]

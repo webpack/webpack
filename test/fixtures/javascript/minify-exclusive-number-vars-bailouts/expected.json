@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "}function keepAssignments()",
+		"presets": ["default"],
+		"why": "Removing the unused third declaration leaves an exclusive numeric sum for a later pass to recognize."
+	}
+]

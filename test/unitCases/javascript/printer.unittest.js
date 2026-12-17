@@ -8476,6 +8476,96 @@ describe("unread comparisons after nullish effects", () => {
 });
 
 describe("local compound guards", () => {
+	it("should preserve argument cells, other leaves and class-key conversions", () => {
+		const source = fixture(
+			"javascript",
+			"minify-exclusive-number-vars-bailouts"
+		);
+		const options = { compress: {}, mangle: false, module: false };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it.each([
+		{ reduce_vars: false },
+		{
+			defaults: false,
+			conditionals: true,
+			dead_code: true,
+			evaluate: true,
+			unused: true
+		},
+		{
+			defaults: false,
+			conditionals: true,
+			dead_code: true,
+			reduce_vars: true,
+			unused: true
+		},
+		{
+			defaults: false,
+			conditionals: true,
+			dead_code: true,
+			reduce_vars: true,
+			evaluate: true
+		}
+	])(
+		"should honor disabled numeric-local reduction controls %j",
+		(compress) => {
+			const source = fixture("javascript", "minify-exclusive-number-vars");
+			const { code } = minifyOnePass(source, {
+				compress,
+				mangle: false,
+				module: false
+			});
+			const narrow = code.slice(
+				code.indexOf("function narrow("),
+				code.indexOf("function chained(")
+			);
+			expect(narrow).toContain("return left+right");
+		}
+	);
+
+	it("should fold a sum with an unset numeric local on every branch", () => {
+		const source = fixture("javascript", "minify-exclusive-number-vars");
+		const options = { compress: {}, mangle: false, module: false };
+		const { code } = minifyOnePass(source, options);
+		const narrow = code.slice(
+			code.indexOf("function narrow("),
+			code.indexOf("function chained(")
+		);
+		expect(narrow).toMatch(/return.*(?:0\/0|NaN)/);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should join an update followed by a guarded copy", () => {
+		const source = fixture("javascript", "minify-updated-local-guarded-copy");
+		const options = {
+			compress: {
+				defaults: false,
+				conditionals: true,
+				if_return: true,
+				sequences: true
+			},
+			mangle: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("count++,value==2&&(result=count)");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
 	it("should join a guarded local update with the final expression", () => {
 		const { SourceProcessor } = require("../../../lib/javascript/syntax");
 		const source = fixture("javascript", "minify-guarded-local-compound");
@@ -8889,6 +8979,143 @@ describe("package size after the minifier rebase", () => {
 			"?aliases[units]||aliases[units.toLowerCase()]:void 0"
 		);
 		expect(code).not.toContain("if(desc)return");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("call sequence gzip regressions", () => {
+	it.each([
+		["minify-call-sequence-local-arguments", 97],
+		["minify-call-sequence-property-annotation", 116],
+		["minify-call-sequence-nested-members", 122],
+		["minify-call-sequence-updates", 236]
+	])("should retain the compact call sequence in %s", (name, maximum) => {
+		const source = fixture("javascript", name);
+		const options = {
+			compress: { passes: 2, ecma: 2020 },
+			mangle: true,
+			ecma: 2020
+		};
+		const { code } = minifyOnePass(source, options);
+		const normalized = minifyOnePass(code, {
+			compress: false,
+			mangle: false,
+			module: false,
+			format: { comments: false, shorthand: true }
+		}).code;
+		expect(
+			require("zlib").gzipSync(normalized, { level: 9 }).length
+		).toBeLessThanOrEqual(maximum);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		expect(runProgram(code)).toBe(runProgram(source));
+	});
+});
+
+describe("bare declarations after collapsed initializers", () => {
+	it("should honor disabled variable joining after aliases collapse", () => {
+		const source = fixture(
+			"javascript",
+			"minify-joined-bare-vars-after-collapse"
+		);
+		const options = {
+			compress: { defaults: true, toplevel: true, join_vars: false },
+			mangle: false,
+			module: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("console.log(kept);var ");
+		expect(runProgram(code)).toBe(runProgram(source));
+	});
+
+	it("should join the remaining bare variable after other declarators collapse", () => {
+		const source = fixture(
+			"javascript",
+			"minify-joined-bare-vars-after-collapse"
+		);
+		const options = {
+			compress: { defaults: true, toplevel: true },
+			mangle: false,
+			module: false
+		};
+		const { code } = minifyOnePass(source, options);
+		expect(code).not.toContain("var result;");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
+describe("private function prototype writes", () => {
+	it("should retain a qualified global prototype setter beside eval", () => {
+		const source = fixture(
+			"javascript",
+			"minify-private-function-prototype-qualified-setter"
+		);
+		const options = { compress: {}, mangle: false, module: false };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should retain aliased, replaced, pinned and observable prototype writes", () => {
+		const source = fixture(
+			"javascript",
+			"minify-private-function-prototype-guards"
+		);
+		for (const mangle of [false, true]) {
+			const options = { compress: {}, mangle, module: false };
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+
+	it("should retain prototype writes with uncertain globals or kept comments", () => {
+		const source = fixture(
+			"javascript",
+			"minify-private-function-prototype-store"
+		);
+		for (const options of [
+			{ compress: { pristineGlobals: false }, mangle: false, module: false },
+			{
+				compress: {},
+				mangle: false,
+				module: false,
+				format: { comments: "all" }
+			}
+		]) {
+			const { code } = minifyOnePass(source, options);
+			expect(code).toContain(".prototype.disposable");
+			expect(runProgram(code)).toBe(runProgram(source));
+		}
+	});
+
+	it("should drop the sole store on a private ordinary declaration's prototype", () => {
+		const source = fixture(
+			"javascript",
+			"minify-private-function-prototype-store"
+		);
+		const options = { compress: {}, mangle: false, module: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).not.toContain(".prototype.disposable");
 		expect(runProgram(code)).toBe(runProgram(source));
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })

@@ -1,0 +1,18 @@
+[
+	{
+		"compress": { "defaults": true, "toplevel": true },
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"mode": "minify",
+		"behavior": true
+	},
+	{
+		"compress": { "defaults": true, "toplevel": true, "join_vars": false },
+		"mangle": false,
+		"module": false,
+		"sourceType": "script",
+		"mode": "minify",
+		"behavior": true
+	}
+]
