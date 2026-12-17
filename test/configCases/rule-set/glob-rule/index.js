@@ -11,3 +11,7 @@ it("should combine the rule-level glob with test, include and exclude", function
 it("should exclude what a negated pattern matches", function () {
 	expect(require("./files/vendor/skip")).toEqual(["skip"]);
 });
+
+it("should match a leading dot written as a character class", function () {
+	expect(require("./files/.env")).toBe("KEY=value\n");
+});
