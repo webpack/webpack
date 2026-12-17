@@ -3294,7 +3294,6 @@ const compile = async (
 				if (runs.every((name) => name === own)) return methodName(own);
 				const name = `${classPrefix(className)}ironclad.dispatch.${className}.${method}`;
 				if (dispatchers.has(name)) return name;
-				dispatchers.add(name);
 				const signature = /** @type {Signature} */ (programMethods.get(own));
 				if (signature.parameters.includes(null) || signature.returns === null) {
 					throw new Refusal(
@@ -3316,6 +3315,8 @@ const compile = async (
 						);
 					}
 				}
+				// Named once it is sure to be added: a refused one leaves no call to nothing.
+				dispatchers.add(name);
 				const parameters = [
 					binaryen.i32,
 					...signature.parameters.map((type) =>

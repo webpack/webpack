@@ -1223,10 +1223,11 @@ describe("ironclad/compiled programs", () => {
 				"refused-arrays.js:81:2: only constructors and methods are supported in a class yet",
 				"refused-arrays.js:114:1: the field `closer` holds a value with `@drop`, which only its holder's `@drop` could run: not supported yet",
 				"refused-arrays.js:149:9: `Square.area` overrides `Shape.area` with another signature: an override takes and returns what it overrides, and borrows `this` alike",
-				"refused-arrays.js:157:9: CallExpression is not supported yet",
-				"refused-arrays.js:162:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
-				"refused-arrays.js:163:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
-				"refused-arrays.js:164:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet"
+				"refused-arrays.js:157:9: `Square.area` overrides `Shape.area` with another signature: an override takes and returns what it overrides, and borrows `this` alike",
+				"refused-arrays.js:165:9: CallExpression is not supported yet",
+				"refused-arrays.js:170:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
+				"refused-arrays.js:171:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
+				"refused-arrays.js:172:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet"
 			].join("\n")
 		);
 	});
@@ -5183,6 +5184,61 @@ describe("ironclad/heap", () => {
 	});
 });
 
+describe("ironclad/mutability", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const {
+		mutatingMethods,
+		mutatingMethodsOf
+	} = require("../../../tooling/ironclad/mutability");
+
+	/**
+	 * @param {string} name a file of the fixture
+	 * @returns {string[]} the methods inferred `&mut self` from it, sorted
+	 */
+	const inferred = (name) => {
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-mutability",
+			name
+		);
+		return [...mutatingMethodsOf(fs.readFileSync(file, "utf8"), file)].sort();
+	};
+
+	it("infers `&mut self` from writes, mutators, lends and calls, past interior-mutable fields", () => {
+		expect(inferred("index.js")).toEqual([
+			"Base.bump",
+			"Base.hook",
+			// Overridden by a writing `Child.quiet` it can see: a trait's `&mut self` method.
+			"Base.quiet",
+			"Child.bindsMutably",
+			"Child.callsInherited",
+			"Child.fillsRaw",
+			"Child.get:bumped",
+			"Child.growsShared",
+			"Child.inArrow",
+			"Child.lends",
+			"Child.pushes",
+			"Child.quiet",
+			"Child.readsBumped",
+			"Child.set:kept",
+			"Words.grow"
+		]);
+	});
+
+	it("keeps a base method `&self` where no override it requires writes, unless it says `@mut this`", () => {
+		expect(inferred("base.js")).toEqual(["Base.bump", "Base.hook"]);
+	});
+
+	it("reads nothing from a source that does not parse", () => {
+		const code = "class A { m() { this.x = 1; } }";
+		expect([...mutatingMethods([{ code }])]).toEqual(["A.m"]);
+		expect([...mutatingMethods([{ code: `${code} let let = 1;` }])]).toEqual(
+			[]
+		);
+	});
+});
+
 describe("ironclad/borrow check", () => {
 	const fs = require("fs");
 	const path = require("path");
@@ -5198,7 +5254,6 @@ describe("ironclad/borrow check", () => {
 			compile(fs.readFileSync(file, "utf8"), "index.js", file)
 		).rejects.toThrow(
 			[
-				"index.js:35:3: error[E0594]: cannot assign to `this.total`, which is behind a `&` reference",
 				"index.js:72:2: error[E0594]: cannot assign to `input.size`, which is behind a `&` reference",
 				"index.js:116:9: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
 				"index.js:125:27: error[E0382]: use of moved value: `options`",
@@ -5210,23 +5265,24 @@ describe("ironclad/borrow check", () => {
 				"index.js:190:2: error[E0596]: cannot borrow `pair` as mutable, as it is not declared as mutable",
 				"index.js:191:14: error[E0502]: cannot borrow `pair` as immutable because it is also borrowed as mutable",
 				"index.js:199:29: error[E0505]: cannot move out of `chunk` because it is borrowed",
-				"index.js:240:17: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
-				"index.js:250:8: error[E0596]: cannot borrow `column` as mutable, as it is behind a `&` reference",
-				"index.js:258:2: error[E0594]: cannot assign to `chunk.size`, as `chunk` is not declared as mutable",
-				"index.js:267:2: error[E0382]: use of moved value: `watcher`",
-				"index.js:276:9: error[E0382]: use of moved value: `watcher`",
-				"index.js:284:2: error[E0596]: cannot borrow `list` as mutable, as it is not declared as mutable",
-				"index.js:293:24: error[E0382]: use of moved value: `list`",
-				"index.js:302:2: error[E0596]: cannot borrow `counts` as mutable, as it is not declared as mutable",
-				"index.js:311:2: error[E0596]: cannot borrow immutable static item `LIMITS` as mutable",
-				"index.js:326:21: error[E0507]: cannot move out of static item `LIMITS`",
-				"index.js:352:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
-				"index.js:361:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
-				"index.js:380:39: error[E0502]: cannot borrow `bundle` as mutable because it is also borrowed as immutable",
-				"index.js:389:39: error[E0506]: cannot assign to `bundle.modules` because it is borrowed",
-				"index.js:399:9: error[E0381]: used binding `sign` is possibly-uninitialized",
-				"index.js:415:9: error[E0381]: used binding `kind` is possibly-uninitialized",
-				"index.js:425:9: error[E0381]: used binding `last` is possibly-uninitialized"
+				"index.js:207:2: error[E0596]: cannot borrow `group` as mutable, as it is not declared as mutable",
+				"index.js:239:17: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
+				"index.js:249:8: error[E0596]: cannot borrow `column` as mutable, as it is behind a `&` reference",
+				"index.js:257:2: error[E0594]: cannot assign to `chunk.size`, as `chunk` is not declared as mutable",
+				"index.js:266:2: error[E0382]: use of moved value: `watcher`",
+				"index.js:275:9: error[E0382]: use of moved value: `watcher`",
+				"index.js:283:2: error[E0596]: cannot borrow `list` as mutable, as it is not declared as mutable",
+				"index.js:292:24: error[E0382]: use of moved value: `list`",
+				"index.js:301:2: error[E0596]: cannot borrow `counts` as mutable, as it is not declared as mutable",
+				"index.js:310:2: error[E0596]: cannot borrow immutable static item `LIMITS` as mutable",
+				"index.js:325:21: error[E0507]: cannot move out of static item `LIMITS`",
+				"index.js:351:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
+				"index.js:360:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
+				"index.js:379:39: error[E0502]: cannot borrow `bundle` as mutable because it is also borrowed as immutable",
+				"index.js:388:39: error[E0506]: cannot assign to `bundle.modules` because it is borrowed",
+				"index.js:398:9: error[E0381]: used binding `sign` is possibly-uninitialized",
+				"index.js:414:9: error[E0381]: used binding `kind` is possibly-uninitialized",
+				"index.js:424:9: error[E0381]: used binding `last` is possibly-uninitialized"
 			].join("\n")
 		);
 	});

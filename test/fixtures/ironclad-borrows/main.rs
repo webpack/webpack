@@ -16,7 +16,7 @@ impl ChunkGroup {
         self.total += chunk.size;
     }
 
-    fn reset(&self) {
+    fn reset(&mut self) {
         self.total = 0;
     }
 }
@@ -119,7 +119,7 @@ fn moved_while_borrowed() -> i32 {
 }
 
 fn mut_through_shared() {
-    let mut group = ChunkGroup { total: 0 };
+    let group = ChunkGroup { total: 0 };
     group.reset();
     let chunk = Chunk { size: 1 };
     group.push_chunk(chunk);

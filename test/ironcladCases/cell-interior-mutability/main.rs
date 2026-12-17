@@ -1,4 +1,4 @@
-// A `RefCell` field may be written through `&self`; a plain one may not.
+// A `RefCell` field may be written through `&self`; a plain one needs `&mut self`.
 use std::cell::RefCell;
 use std::collections::HashMap;
 
@@ -8,7 +8,7 @@ struct Resolver {
 }
 
 impl Resolver {
-    fn resolve(&self, key: &str) -> String {
+    fn resolve(&mut self, key: &str) -> String {
         if let Some(cached) = self.cache.borrow().get(key) {
             return cached.clone();
         }
