@@ -215,7 +215,8 @@ const annotationAt = (code, comments, position, field) => {
  * @param {string} text a JSDoc comment's text
  * @returns {boolean} whether it says `@move` of the function itself, Rust's `move ||`
  */
-const hasMoveMarker = (text) => hasMarker(text, "move");
+const hasMoveMarker = (text) =>
+	hasMarker(text, "move") || typeMarker(text) === "move";
 
 /**
  * @param {string} text a JSDoc comment's text
