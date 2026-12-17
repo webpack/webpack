@@ -83,8 +83,7 @@ const double = (value) => value * 2;
 
 /**
  * The borrow of `holder.items` ends at its last use, so `holder` may then change.
- * @mut holder
- * @param {{ items: number[] }} holder what to count
+ * @param {Mutable<{ items: number[] }>} holder what to count
  * @returns {number} how many items it holds
  */
 const countItems = (holder) => {
@@ -145,8 +144,7 @@ const shifted = (list, offset) => {
  */
 const keptByCustomMap = (offset) => {
 	/**
-	 * @mut
-	 * @type {(() => number)[]}
+	 * @type {Mutable<(() => number)[]>}
 	 */
 	const kept = [];
 	const custom = {
@@ -183,8 +181,7 @@ const capture = (value) => {
 };
 
 /**
- * @param {Set<number>} seen what was visited, copied before it first grows
- * @mut seen
+ * @param {Mutable<Set<number>>} seen what was visited, copied before it first grows
  * @returns {number} how many were visited: `seen` is set again inside the loop,
  * yet lives across its iterations, as `ExportInfo._getTarget`'s does
  */

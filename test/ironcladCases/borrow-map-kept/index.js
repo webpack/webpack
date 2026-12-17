@@ -5,8 +5,7 @@
 const kept = [];
 
 /**
- * @borrow lookup
- * @param {Map<string, number>} lookup lent for the call
+ * @param {Borrowed<Map<string, number>>} lookup lent for the call
  */
 const remember = (lookup) => {
 	kept.push(lookup);

@@ -106,8 +106,7 @@ function scaled(scale) {
  */
 function measured(word, times) {
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const counts = new Int32Array(1);
 	/**

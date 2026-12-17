@@ -4,8 +4,7 @@
 // `items` is Rust's E0502 and assigning its field E0506.
 
 /**
- * @borrow items
- * @param {{ list: { id: number }[] }} items the items
+ * @param {Borrowed<{ list: { id: number }[] }>} items the items
  * @returns {{ id: number }} the first one
  */
 const first = (items) => items.list[0];

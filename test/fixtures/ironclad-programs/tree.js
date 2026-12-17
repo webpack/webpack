@@ -126,8 +126,7 @@ function split(input) {
 }
 
 /**
- * @borrow tree
- * @param {WordTree} tree a tree
+ * @param {Borrowed<WordTree>} tree a tree
  * @returns {i32} how many numbers it holds
  */
 function numbers(tree) {
@@ -147,8 +146,7 @@ function spanFrom(start) {
 }
 
 /**
- * @borrow span
- * @param {Span | undefined} span a span, if any
+ * @param {Borrowed<Span | undefined>} span a span, if any
  * @returns {i32} its length, `-1` without one
  */
 function spanLength(span) {
@@ -157,8 +155,7 @@ function spanLength(span) {
 }
 
 /**
- * @borrowMut tree
- * @param {WordTree} tree a tree
+ * @param {MutablyBorrowed<WordTree>} tree a tree
  * @param {string} word a word to add at its end
  * @returns {i32} how many nodes it has then
  */

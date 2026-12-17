@@ -5,8 +5,7 @@
 const plugins = [];
 
 /**
- * @move plugin 'static
- * @param {{ name: string }} plugin owned by the program from now on
+ * @param {Owned<{ name: string }, "static">} plugin owned by the program from now on
  */
 const install = (plugin) => {
 	plugins.push(plugin);

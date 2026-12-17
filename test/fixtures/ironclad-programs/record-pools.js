@@ -62,34 +62,31 @@ class B extends Base {
  * @property {i32} depth how many are in use
  */
 
-/** @mut @type {Pool<A>} */
+/** @type {Mutable<Pool<A>>} */
 const AS = { records: [], depth: 0 };
-/** @mut @type {Pool<B>} */
+/** @type {Mutable<Pool<B>>} */
 const BS = { records: [], depth: 0 };
 
 /**
  * @overload
- * @param {Pool<A>} pool the pool
+ * @param {MutablyBorrowed<Pool<A>>} pool the pool
  * @param {typeof A} Record what a new record is
  * @param {i32} start where
  * @returns {A} the record
- * @borrowMut pool
  */
 /**
  * @overload
- * @param {Pool<B>} pool the pool
+ * @param {MutablyBorrowed<Pool<B>>} pool the pool
  * @param {typeof B} Record what a new record is
  * @param {i32} start where
  * @returns {B} the record
- * @borrowMut pool
  */
 /**
  * @template {{ reset: (start: i32) => void }} R
- * @param {Pool<R>} pool the pool
+ * @param {MutablyBorrowed<Pool<R>>} pool the pool
  * @param {new (start: i32) => R} Record what a new record is
  * @param {i32} start where
  * @returns {R} the record
- * @borrowMut pool
  */
 const acquire = (pool, Record, start) => {
 	const depth = pool.depth++;

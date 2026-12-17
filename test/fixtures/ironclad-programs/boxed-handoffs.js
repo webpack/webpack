@@ -10,7 +10,7 @@
 
 /**
  * A line.
- * @shared
+ * @implements {Shared}
  */
 class Spot {
 	/**

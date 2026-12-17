@@ -49,8 +49,7 @@ function listed(count) {
 	/** @type {number[]} */
 	const values = [count, 1, count * 2];
 	/**
-	 * @type {Map<string, number[]>}
-	 * @mut
+	 * @type {Mutable<Map<string, number[]>>}
 	 */
 	const held = new Map();
 	held.set("a", [count, count + 1]);

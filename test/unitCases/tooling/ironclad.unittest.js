@@ -1744,16 +1744,16 @@ describe("ironclad/compiled programs", () => {
 			)
 		).rejects.toThrow(
 			[
-				"refused-array-callbacks.js:26:16: `filter` over arrays or instances would own each kept one twice",
-				"refused-array-callbacks.js:37:27: a parameter needs a name and a number type",
-				"refused-array-callbacks.js:49:8: a variable needs a number type and an initial value",
-				"refused-array-callbacks.js:60:17: a pattern takes apart a record, a tuple or an array",
-				"refused-array-callbacks.js:103:14: `threeParameters` takes 2 arguments at most here (mismatched-types)",
-				"refused-array-callbacks.js:104:16: `takesEntry` is given items lent: it needs `@borrow` on its parameter (mismatched-types)",
-				"refused-array-callbacks.js:105:15: expected `bool`, found `i32` (mismatched-types)",
-				"refused-array-callbacks.js:114:16: CallExpression is not supported yet",
-				"refused-array-callbacks.js:123:29: an expression needs a number type",
-				"refused-array-callbacks.js:131:8: a variable needs a number type and an initial value"
+				"refused-array-callbacks.js:25:16: `filter` over arrays or instances would own each kept one twice",
+				"refused-array-callbacks.js:36:27: a parameter needs a name and a number type",
+				"refused-array-callbacks.js:48:8: a variable needs a number type and an initial value",
+				"refused-array-callbacks.js:59:17: a pattern takes apart a record, a tuple or an array",
+				"refused-array-callbacks.js:102:14: `threeParameters` takes 2 arguments at most here (mismatched-types)",
+				"refused-array-callbacks.js:103:16: `takesEntry` is given items lent: it needs `@borrow` on its parameter (mismatched-types)",
+				"refused-array-callbacks.js:104:15: expected `bool`, found `i32` (mismatched-types)",
+				"refused-array-callbacks.js:113:16: CallExpression is not supported yet",
+				"refused-array-callbacks.js:122:29: an expression needs a number type",
+				"refused-array-callbacks.js:130:8: a variable needs a number type and an initial value"
 			].join("\n")
 		);
 	});
@@ -2155,11 +2155,11 @@ describe("ironclad/compiled programs", () => {
 			)
 		).rejects.toThrow(
 			[
-				"refused-optionals.js:26:2: `find` over arrays or instances would lend one past the call: not supported yet",
-				"refused-optionals.js:44:8: a variable needs a number type and an initial value",
-				"refused-optionals.js:53:8: a variable needs a number type and an initial value",
-				"refused-optionals.js:72:8: a variable needs a number type and an initial value",
-				"refused-optionals.js:76:63: an exported function takes and returns no number or boolean that may be `undefined` yet"
+				"refused-optionals.js:25:2: `find` over arrays or instances would lend one past the call: not supported yet",
+				"refused-optionals.js:43:8: a variable needs a number type and an initial value",
+				"refused-optionals.js:52:8: a variable needs a number type and an initial value",
+				"refused-optionals.js:71:8: a variable needs a number type and an initial value",
+				"refused-optionals.js:75:63: an exported function takes and returns no number or boolean that may be `undefined` yet"
 			].join("\n")
 		);
 	});
@@ -3607,10 +3607,10 @@ describe("ironclad/compiled programs", () => {
 			)
 		).rejects.toThrow(
 			[
-				"refused-overloads.js:26:9: no `@overload` of `sized` takes these arguments (mismatched-types)",
-				"refused-overloads.js:33:9: no `@overload` of `sized` takes these arguments (mismatched-types)",
-				"refused-overloads.js:44:3: error[E0506]: cannot assign to `items` because it is borrowed",
-				"refused-overloads.js:67:9: no `@overload` of `strictly` takes these arguments (mismatched-types)"
+				"refused-overloads.js:25:9: no `@overload` of `sized` takes these arguments (mismatched-types)",
+				"refused-overloads.js:32:9: no `@overload` of `sized` takes these arguments (mismatched-types)",
+				"refused-overloads.js:43:3: error[E0506]: cannot assign to `items` because it is borrowed",
+				"refused-overloads.js:65:9: no `@overload` of `strictly` takes these arguments (mismatched-types)"
 			].join("\n")
 		);
 	});
@@ -3766,23 +3766,23 @@ describe("ironclad/compiled programs", () => {
 			compile(fs.readFileSync(filename, "utf8"), "refused-layouts.js", filename)
 		).rejects.toThrow(
 			[
-				"refused-layouts.js:34:2: error[E0594]: cannot assign to `holder.inner`, which is behind a `&` reference",
-				"refused-layouts.js:69:2: error[E0506]: cannot assign to `box.value` because it is borrowed",
-				"refused-layouts.js:81:9: `kindOf` is left out: it needs a type for each parameter and for what it returns",
-				"refused-layouts.js:90:9: `pendingOf` is left out: it needs a type for each parameter and for what it returns",
-				"refused-layouts.js:107:9: `unknowable` is left out: it needs a type for each parameter and for what it returns",
-				"refused-layouts.js:119:20: a spread copies numbers, strings and records: its field of `Array<i32>` would need a clone",
-				"refused-layouts.js:129:34: `{ kind: string }` has no field `extra` (mismatched-types)",
-				"refused-layouts.js:137:21: a pattern takes apart a record, a tuple or an array",
-				"refused-layouts.js:147:10: Property is not supported yet",
-				"refused-layouts.js:157:9: ArrayPattern is not supported yet",
-				"refused-layouts.js:167:10: a variable needs a number type and an initial value",
-				"refused-layouts.js:194:9: error[E0507]: cannot move out of a static's field, which its function lends back",
-				"refused-layouts.js:203:10: RestElement is not supported yet",
-				"refused-layouts.js:211:18: a pattern takes apart a record, a tuple or an array",
-				"refused-layouts.js:224:27: error[E0502]: cannot borrow `holder.inner` as mutable because it is also borrowed as immutable",
-				"refused-layouts.js:235:2: AssignmentExpression is not supported yet",
-				"refused-layouts.js:250:9: `unknownCallback` is left out: it needs a type for each parameter and for what it returns"
+				"refused-layouts.js:33:2: error[E0594]: cannot assign to `holder.inner`, which is behind a `&` reference",
+				"refused-layouts.js:65:2: error[E0506]: cannot assign to `box.value` because it is borrowed",
+				"refused-layouts.js:77:9: `kindOf` is left out: it needs a type for each parameter and for what it returns",
+				"refused-layouts.js:86:9: `pendingOf` is left out: it needs a type for each parameter and for what it returns",
+				"refused-layouts.js:103:9: `unknowable` is left out: it needs a type for each parameter and for what it returns",
+				"refused-layouts.js:115:20: a spread copies numbers, strings and records: its field of `Array<i32>` would need a clone",
+				"refused-layouts.js:125:34: `{ kind: string }` has no field `extra` (mismatched-types)",
+				"refused-layouts.js:133:21: a pattern takes apart a record, a tuple or an array",
+				"refused-layouts.js:143:10: Property is not supported yet",
+				"refused-layouts.js:153:9: ArrayPattern is not supported yet",
+				"refused-layouts.js:163:10: a variable needs a number type and an initial value",
+				"refused-layouts.js:190:9: error[E0507]: cannot move out of a static's field, which its function lends back",
+				"refused-layouts.js:199:10: RestElement is not supported yet",
+				"refused-layouts.js:207:18: a pattern takes apart a record, a tuple or an array",
+				"refused-layouts.js:219:27: error[E0502]: cannot borrow `holder.inner` as mutable because it is also borrowed as immutable",
+				"refused-layouts.js:229:2: AssignmentExpression is not supported yet",
+				"refused-layouts.js:244:9: `unknownCallback` is left out: it needs a type for each parameter and for what it returns"
 			].join("\n")
 		);
 	});
@@ -3851,16 +3851,16 @@ describe("ironclad/compiled programs", () => {
 			compile(fs.readFileSync(filename, "utf8"), "refused-state.js", filename)
 		).rejects.toThrow(
 			[
-				"refused-state.js:85:20: an expression needs a number type",
-				"refused-state.js:94:20: `NONE`: an expression needs a number type",
-				"refused-state.js:103:20: an expression needs a number type",
-				"refused-state.js:112:2: `mem::swap` of fields needs two instances of one class, the module's one `@mut`",
-				"refused-state.js:121:2: `mem::swap` of fields needs two instances of one class, the module's one `@mut`",
-				"refused-state.js:130:20: an expression needs a number type",
-				"refused-state.js:143:33: an owning binding needs a `new` value, a call that returns one, or a binding to move",
-				"refused-state.js:154:27: an owning binding needs a `new` value, a call that returns one, or a binding to move",
-				"refused-state.js:163:24: a `T | null | undefined` holds `null` and `undefined` alike: test it as a condition instead (mismatched-types)",
-				"refused-state.js:169:20: a parameter needs a name and a number type"
+				"refused-state.js:81:20: an expression needs a number type",
+				"refused-state.js:89:20: `NONE`: an expression needs a number type",
+				"refused-state.js:97:20: an expression needs a number type",
+				"refused-state.js:105:2: `mem::swap` of fields needs two instances of one class, the module's one `@mut`",
+				"refused-state.js:113:2: `mem::swap` of fields needs two instances of one class, the module's one `@mut`",
+				"refused-state.js:121:20: an expression needs a number type",
+				"refused-state.js:134:33: an owning binding needs a `new` value, a call that returns one, or a binding to move",
+				"refused-state.js:145:27: an owning binding needs a `new` value, a call that returns one, or a binding to move",
+				"refused-state.js:153:24: a `T | null | undefined` holds `null` and `undefined` alike: test it as a condition instead (mismatched-types)",
+				"refused-state.js:159:20: a parameter needs a name and a number type"
 			].join("\n")
 		);
 	});
@@ -5366,35 +5366,35 @@ describe("ironclad/borrow check", () => {
 			compile(fs.readFileSync(file, "utf8"), "index.js", file)
 		).rejects.toThrow(
 			[
-				"index.js:72:2: error[E0594]: cannot assign to `input.size`, which is behind a `&` reference",
-				"index.js:116:9: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
-				"index.js:125:27: error[E0382]: use of moved value: `options`",
-				"index.js:136:9: error[E0382]: use of moved value: `chunk`",
-				"index.js:145:47: error[E0382]: use of moved value: `chunk`",
-				"index.js:156:9: error[E0382]: use of moved value: `chunk`",
-				"index.js:173:17: error[E0502]: cannot borrow `options` as immutable because it is also borrowed as mutable",
-				"index.js:182:13: error[E0499]: cannot borrow `pair` as mutable more than once at a time",
-				"index.js:190:2: error[E0596]: cannot borrow `pair` as mutable, as it is not declared as mutable",
-				"index.js:191:14: error[E0502]: cannot borrow `pair` as immutable because it is also borrowed as mutable",
-				"index.js:199:29: error[E0505]: cannot move out of `chunk` because it is borrowed",
-				"index.js:207:2: error[E0596]: cannot borrow `group` as mutable, as it is not declared as mutable",
-				"index.js:239:17: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
-				"index.js:249:8: error[E0596]: cannot borrow `column` as mutable, as it is behind a `&` reference",
-				"index.js:257:2: error[E0594]: cannot assign to `chunk.size`, as `chunk` is not declared as mutable",
-				"index.js:266:2: error[E0382]: use of moved value: `watcher`",
-				"index.js:275:9: error[E0382]: use of moved value: `watcher`",
-				"index.js:283:2: error[E0596]: cannot borrow `list` as mutable, as it is not declared as mutable",
-				"index.js:292:24: error[E0382]: use of moved value: `list`",
-				"index.js:301:2: error[E0596]: cannot borrow `counts` as mutable, as it is not declared as mutable",
-				"index.js:310:2: error[E0596]: cannot borrow immutable static item `LIMITS` as mutable",
-				"index.js:325:21: error[E0507]: cannot move out of static item `LIMITS`",
+				"index.js:71:2: error[E0594]: cannot assign to `input.size`, which is behind a `&` reference",
+				"index.js:109:9: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
+				"index.js:118:27: error[E0382]: use of moved value: `options`",
+				"index.js:129:9: error[E0382]: use of moved value: `chunk`",
+				"index.js:138:47: error[E0382]: use of moved value: `chunk`",
+				"index.js:149:9: error[E0382]: use of moved value: `chunk`",
+				"index.js:166:17: error[E0502]: cannot borrow `options` as immutable because it is also borrowed as mutable",
+				"index.js:175:13: error[E0499]: cannot borrow `pair` as mutable more than once at a time",
+				"index.js:183:2: error[E0596]: cannot borrow `pair` as mutable, as it is not declared as mutable",
+				"index.js:184:14: error[E0502]: cannot borrow `pair` as immutable because it is also borrowed as mutable",
+				"index.js:192:29: error[E0505]: cannot move out of `chunk` because it is borrowed",
+				"index.js:200:2: error[E0596]: cannot borrow `group` as mutable, as it is not declared as mutable",
+				"index.js:231:17: error[E0507]: cannot move out of `chunk`, which is behind a shared reference",
+				"index.js:240:8: error[E0596]: cannot borrow `column` as mutable, as it is behind a `&` reference",
+				"index.js:248:2: error[E0594]: cannot assign to `chunk.size`, as `chunk` is not declared as mutable",
+				"index.js:257:2: error[E0382]: use of moved value: `watcher`",
+				"index.js:266:9: error[E0382]: use of moved value: `watcher`",
+				"index.js:274:2: error[E0596]: cannot borrow `list` as mutable, as it is not declared as mutable",
+				"index.js:283:24: error[E0382]: use of moved value: `list`",
+				"index.js:292:2: error[E0596]: cannot borrow `counts` as mutable, as it is not declared as mutable",
+				"index.js:301:2: error[E0596]: cannot borrow immutable static item `LIMITS` as mutable",
+				"index.js:316:21: error[E0507]: cannot move out of static item `LIMITS`",
+				"index.js:342:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
 				"index.js:351:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
-				"index.js:360:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
-				"index.js:379:39: error[E0502]: cannot borrow `bundle` as mutable because it is also borrowed as immutable",
-				"index.js:388:39: error[E0506]: cannot assign to `bundle.modules` because it is borrowed",
-				"index.js:398:9: error[E0381]: used binding `sign` is possibly-uninitialized",
-				"index.js:414:9: error[E0381]: used binding `kind` is possibly-uninitialized",
-				"index.js:424:9: error[E0381]: used binding `last` is possibly-uninitialized"
+				"index.js:370:39: error[E0502]: cannot borrow `bundle` as mutable because it is also borrowed as immutable",
+				"index.js:379:39: error[E0506]: cannot assign to `bundle.modules` because it is borrowed",
+				"index.js:389:9: error[E0381]: used binding `sign` is possibly-uninitialized",
+				"index.js:405:9: error[E0381]: used binding `kind` is possibly-uninitialized",
+				"index.js:415:9: error[E0381]: used binding `last` is possibly-uninitialized"
 			].join("\n")
 		);
 	});

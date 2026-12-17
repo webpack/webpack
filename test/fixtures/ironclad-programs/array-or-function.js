@@ -16,7 +16,7 @@
  * @property {(((word: string) => void) | string[])=} onWord where each word goes, its callback taking one
  */
 
-/** @mut @type {Partial<Sinks>} where words go while a text is read */
+/** @type {Mutable<Partial<Sinks>>} where words go while a text is read */
 const SINKS = { onWord: undefined };
 
 /**

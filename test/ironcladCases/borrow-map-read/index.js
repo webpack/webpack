@@ -3,8 +3,7 @@
 // Reading a borrowed `Map` every way there is writes nothing.
 
 /**
- * @borrow lookup
- * @param {Map<string, { size: number }>} lookup lent for the call
+ * @param {Borrowed<Map<string, { size: number }>>} lookup lent for the call
  * @returns {number} the total size
  */
 const total = (lookup) => {

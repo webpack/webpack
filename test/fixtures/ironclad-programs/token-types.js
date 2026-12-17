@@ -10,7 +10,7 @@
 
 /**
  * A token's kind, kept by `kinds` and `keywords` alike.
- * @shared
+ * @implements {Shared}
  */
 class Kind {
 	/**
@@ -37,7 +37,7 @@ class Reader {
 	}
 }
 
-/** @mut @type {Record<string, Kind>} */
+/** @type {Mutable<Record<string, Kind>>} */
 const keywords = {};
 
 /** @type {KindOptions} */
@@ -66,10 +66,9 @@ const kinds = {
 
 /**
  * @this {Reader}
- * @param {Kind} previous the kind before
+ * @param {Borrowed<Kind>} previous the kind before
  * @returns {void}
  * @mut this
- * @borrow previous
  */
 function opened(previous) {
 	this.depth++;

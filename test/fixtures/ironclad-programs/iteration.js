@@ -86,7 +86,7 @@ function firstWord(text) {
  * @returns {i32} what iterating a map, its keys and values, and a set give, in order
  */
 function tables(count) {
-	/** @mut @type {Map<string, i32>} */
+	/** @type {Mutable<Map<string, i32>>} */
 	const sizes = new Map();
 	/** @type {string[]} */
 	const names = ["a", "bb", "ccc", "dddd"];
@@ -97,7 +97,7 @@ function tables(count) {
 	for (const name of sizes.keys()) total = total * 3 + name.length;
 	for (const size of sizes.values()) total += size;
 	for (const [name, size] of sizes.entries()) total -= name.length + size;
-	/** @mut @type {Set<i32>} */
+	/** @type {Mutable<Set<i32>>} */
 	const seen = new Set([5, 1, 4]);
 	seen.delete(1);
 	seen.add(9);
@@ -138,10 +138,10 @@ function chunk(count) {
  * @returns {i32} a sum over nested arrays
  */
 function nested(count) {
-	/** @mut @type {i32[][]} */
+	/** @type {Mutable<i32[][]>} */
 	const rows = [];
 	for (let i = 0; i < count; i++) {
-		/** @mut @type {i32[]} */
+		/** @type {Mutable<i32[]>} */
 		const row = [];
 		for (let j = 0; j <= i; j++) row.push(j);
 		rows.push(row);
@@ -156,7 +156,7 @@ function nested(count) {
  * @returns {i32} a sum over a map's values, read whole and through `get`
  */
 function lists(count) {
-	/** @mut @type {Map<i32, i32[]>} */
+	/** @type {Mutable<Map<i32, i32[]>>} */
 	const lists = new Map();
 	for (let i = 0; i < count; i++) lists.set(i, [i, i * 2]);
 	let total = 0;

@@ -4,16 +4,14 @@
 const key = {};
 
 /**
- * @borrow cache
- * @param {WeakMap<object, number>} cache lent for the call
+ * @param {Borrowed<WeakMap<object, number>>} cache lent for the call
  */
 const fillCache = (cache) => {
 	cache.set(key, 1);
 };
 
 /**
- * @borrow seen
- * @param {WeakSet<object>} seen lent for the call
+ * @param {Borrowed<WeakSet<object>>} seen lent for the call
  */
 const markSeen = (seen) => {
 	seen.add(key);

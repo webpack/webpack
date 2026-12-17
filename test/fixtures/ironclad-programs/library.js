@@ -24,9 +24,8 @@ function descending(first, second) {
 }
 
 /**
- * @param {Entry} entry an entry
+ * @param {Borrowed<Entry>} entry an entry
  * @returns {boolean} whether it is empty
- * @borrow entry
  */
 function isEmpty(entry) {
 	return entry.size === 0;
@@ -38,8 +37,7 @@ function isEmpty(entry) {
  * @returns {string} what the array methods give
  */
 function arrays(count, sought) {
-	/** @mut */
-	/** @type {i32[]} */
+	/** @type {Mutable<i32[]>} */
 	const items = [];
 	for (let i = 0; i < count; i++) items.push(i * 3, i * 3 + 1);
 	const found = `${items.includes(sought)}/${items.indexOf(sought)}`;
@@ -50,12 +48,10 @@ function arrays(count, sought) {
 	items.splice(-1, 5);
 	items.splice(100, 1);
 	const spliced = items.length;
-	/** @mut */
-	/** @type {string[]} */
+	/** @type {Mutable<string[]>} */
 	const words = ["a", "b", "c", "d"];
 	words.length = count < 4 ? count : 4;
-	/** @mut */
-	/** @type {Entry[]} */
+	/** @type {Mutable<Entry[]>} */
 	const entries = [
 		{ name: "x", size: 0 },
 		{ name: "y", size: 2 }
@@ -95,8 +91,7 @@ function strings(text, at) {
  * @returns {i32} what is left after a length past the end
  */
 function grow(length) {
-	/** @mut */
-	/** @type {i32[]} */
+	/** @type {Mutable<i32[]>} */
 	const items = [1];
 	items.length = length;
 	return items.length;
@@ -118,13 +113,11 @@ function filled(n) {
 	/** @mut */
 	const c = new Uint8Array(5);
 	c.fill(200, 1, -1);
-	/** @mut */
-	/** @type {string[]} */
+	/** @type {Mutable<string[]>} */
 	const s = ["a", "b", "c", "d"];
 	s.fill(`x${n}`, 1, 3);
 	s.fill("z", -1);
-	/** @mut */
-	/** @type {boolean[]} */
+	/** @type {Mutable<boolean[]>} */
 	const flags = [false, false];
 	flags.fill(true);
 	let out = "";
@@ -139,14 +132,12 @@ function filled(n) {
  * @returns {string} what `splice` gives when it also adds items
  */
 function inserted(n) {
-	/** @mut */
-	/** @type {i32[]} */
+	/** @type {Mutable<i32[]>} */
 	const items = [1, 2, 3];
 	items.splice(1, 0, n);
 	items.splice(-1, 1, items[0], n * 2, 9);
 	items.splice(0, 2, 5);
-	/** @mut */
-	/** @type {f64[]} */
+	/** @type {Mutable<f64[]>} */
 	const doubles = [0.5];
 	doubles.splice(n, 0, 1.5, 2.5);
 	let out = "";
@@ -172,9 +163,8 @@ function chosen(n) {
 /** @typedef {{ text: string }} Labeled */
 
 /**
- * @param {Labeled | null | undefined} labeled a record, if any
+ * @param {Borrowed<Labeled | null | undefined>} labeled a record, if any
  * @returns {string} its text, or a dash
- * @borrow labeled
  */
 const orDash = (labeled) => (labeled ? labeled.text : "-");
 

@@ -21,15 +21,13 @@ class Counter {
 }
 
 /**
- * @borrow counter
- * @param {Counter} counter lent for the call
+ * @param {Borrowed<Counter>} counter lent for the call
  * @returns {number} what it read
  */
 const read = (counter) => counter.count + (counter.used() ? 1 : 0);
 
 /**
- * @borrowMut counter
- * @param {Counter} counter lent mutably for the call
+ * @param {MutablyBorrowed<Counter>} counter lent mutably for the call
  */
 const bump = (counter) => {
 	counter.increment();

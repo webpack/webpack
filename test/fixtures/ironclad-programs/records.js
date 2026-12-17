@@ -34,8 +34,7 @@ function labelled(n) {
 }
 
 /**
- * @borrow item
- * @param {Labelled} item a record, lent
+ * @param {Borrowed<Labelled>} item a record, lent
  * @returns {i32} what it holds, added
  */
 function weigh(item) {

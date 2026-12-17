@@ -4,16 +4,14 @@
 // passes what it was lent to a function that borrows it mutably.
 
 /**
- * @borrowMut list
- * @param {number[]} list written
+ * @param {MutablyBorrowed<number[]>} list written
  */
 const sortInPlace = (list) => {
 	list.sort();
 };
 
 /**
- * @borrow list
- * @param {number[]} list lent shared
+ * @param {Borrowed<number[]>} list lent shared
  * @returns {number} the smallest
  */
 const smallest = (list) => {

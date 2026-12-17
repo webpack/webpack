@@ -67,8 +67,7 @@ class Point {
 }
 
 /**
- * @borrow sizes
- * @param {Int32Array} sizes lent
+ * @param {Borrowed<Int32Array>} sizes lent
  * @returns {i32} how many there are
  */
 function count(sizes) {

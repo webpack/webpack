@@ -4,15 +4,13 @@
 // other than the one written — and writes after the last use are all fine.
 
 /**
- * @borrow items
- * @param {{ id: number }[]} items the items
+ * @param {Borrowed<{ id: number }[]>} items the items
  * @returns {{ id: number }} a copy of the first one
  */
 const copyFirst = (items) => ({ id: items[0].id });
 
 /**
- * @borrow items
- * @param {{ id: number }[]} items the items
+ * @param {Borrowed<{ id: number }[]>} items the items
  * @returns {{ id: number }} the first one
  */
 const first = (items) => items[0];

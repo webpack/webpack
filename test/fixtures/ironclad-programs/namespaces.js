@@ -41,8 +41,7 @@ steps.next = (value) => steps.double(value) + 1;
  */
 function run(n) {
 	/**
-	 * @type {Map<string, { text: string, cost: i32 }>}
-	 * @mut
+	 * @type {Mutable<Map<string, { text: string, cost: i32 }>>}
 	 */
 	const memo = new Map();
 	memo.set("a", { text: "x", cost: n });

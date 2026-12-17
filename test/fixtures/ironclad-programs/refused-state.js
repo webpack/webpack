@@ -41,10 +41,9 @@ const OTHERS = /** @type {(keyof State)[]} */ (Object.keys(OTHER));
 const NESTED = /** @type {(keyof State)[]} */ (Object.keys(CURRENT.run));
 
 /**
- * @param {State} other another state
+ * @param {MutablyBorrowed<State>} other another state
  * @param {keyof State} key a field
  * @returns {void}
- * @borrowMut other
  */
 const swapField = (other, key) => {
 	const value = CURRENT[key];
@@ -53,10 +52,9 @@ const swapField = (other, key) => {
 };
 
 /**
- * @param {State} other another state
+ * @param {MutablyBorrowed<State>} other another state
  * @param {keyof State} key a field
  * @returns {void}
- * @borrowMut other
  */
 const swapFixed = (other, key) => {
 	const value = FIXED[key];
@@ -65,10 +63,9 @@ const swapFixed = (other, key) => {
 };
 
 /**
- * @param {State} other another state
+ * @param {MutablyBorrowed<State>} other another state
  * @param {keyof State} key a field
  * @returns {void}
- * @borrowMut other
  */
 const copyField = (other, key) => {
 	const value = CURRENT[key];
@@ -77,54 +74,48 @@ const copyField = (other, key) => {
 };
 
 /**
- * @param {State} other another state
+ * @param {MutablyBorrowed<State>} other another state
  * @returns {void} rejected: a filter it cannot read
- * @borrowMut other
  */
 const swapLong = (other) => {
 	for (const key of LONG) swapField(other, key);
 };
 
 /**
- * @param {State} other another state
+ * @param {MutablyBorrowed<State>} other another state
  * @returns {void} rejected: a list of no instance's fields
- * @borrowMut other
  */
 const swapNone = (other) => {
 	for (const key of NONE) swapField(other, key);
 };
 
 /**
- * @param {State} other another state
+ * @param {MutablyBorrowed<State>} other another state
  * @returns {void} rejected: a body that is no swap
- * @borrowMut other
  */
 const copyAll = (other) => {
 	for (const key of ALL) copyField(other, key);
 };
 
 /**
- * @param {State} other another state
+ * @param {MutablyBorrowed<State>} other another state
  * @returns {void} rejected: the module's instance is not `@mut`
- * @borrowMut other
  */
 const swapIntoFixed = (other) => {
 	for (const key of ALL_FIXED) swapFixed(other, key);
 };
 
 /**
- * @param {State} other another state
+ * @param {MutablyBorrowed<State>} other another state
  * @returns {void} rejected: a list of another class's fields
- * @borrowMut other
  */
 const swapOther = (other) => {
 	for (const key of OTHERS) swapField(other, key);
 };
 
 /**
- * @param {State} other another state
+ * @param {MutablyBorrowed<State>} other another state
  * @returns {void} rejected: a list of a field's fields
- * @borrowMut other
  */
 const swapNested = (other) => {
 	for (const key of NESTED) swapField(other, key);
@@ -156,9 +147,8 @@ function chosenOwned(flag) {
 }
 
 /**
- * @param {Run | null | undefined} run a run, or one of two kinds of nothing
+ * @param {Borrowed<Run | null | undefined>} run a run, or one of two kinds of nothing
  * @returns {i32} rejected: telling `null` from `undefined`
- * @borrow run
  */
 const told = (run) => (run === null ? 0 : 1);
 

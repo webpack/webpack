@@ -64,8 +64,7 @@ function consume(chunk) {
 }
 
 /**
- * @borrow input
- * @param {Chunk} input a chunk, lent read-only
+ * @param {Borrowed<Chunk>} input a chunk, lent read-only
  * @returns {i32} its size, grown
  */
 function grow(input) {
@@ -74,10 +73,8 @@ function grow(input) {
 }
 
 /**
- * @borrowMut target
- * @borrow source
- * @param {Int32Array} target where to add
- * @param {Int32Array} source what to add
+ * @param {MutablyBorrowed<Int32Array>} target where to add
+ * @param {Borrowed<Int32Array>} source what to add
  * @returns {void}
  */
 function merge(target, source) {
@@ -85,10 +82,8 @@ function merge(target, source) {
 }
 
 /**
- * @borrowMut first
- * @borrowMut second
- * @param {Int32Array} first one array
- * @param {Int32Array} second another
+ * @param {MutablyBorrowed<Int32Array>} first one array
+ * @param {MutablyBorrowed<Int32Array>} second another
  * @returns {void}
  */
 function swap(first, second) {
@@ -98,8 +93,7 @@ function swap(first, second) {
 }
 
 /**
- * @borrow view
- * @param {Chunk} view a chunk, lent
+ * @param {Borrowed<Chunk>} view a chunk, lent
  * @param {Chunk} owner a chunk, taken by move
  * @returns {i32} both sizes
  */
@@ -108,8 +102,7 @@ function viewThenTake(view, owner) {
 }
 
 /**
- * @borrow chunk
- * @param {Chunk} chunk a chunk, lent
+ * @param {Borrowed<Chunk>} chunk a chunk, lent
  * @returns {Chunk} it, which is not this function's to give
  */
 function giveBack(chunk) {
@@ -231,8 +224,7 @@ function movesHonoured(size) {
 }
 
 /**
- * @borrow chunk
- * @param {Chunk} chunk a chunk, lent
+ * @param {Borrowed<Chunk>} chunk a chunk, lent
  * @returns {i32} rejected: E0507, a borrow moved into `consume`
  */
 function passOnBorrowed(chunk) {
@@ -240,8 +232,7 @@ function passOnBorrowed(chunk) {
 }
 
 /**
- * @borrow column
- * @param {Int32Array} column a column, lent read-only
+ * @param {Borrowed<Int32Array>} column a column, lent read-only
  * @returns {void} rejected: E0596, lent on mutably
  */
 function lendBorrowedMutably(column) {

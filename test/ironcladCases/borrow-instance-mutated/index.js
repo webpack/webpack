@@ -12,8 +12,7 @@ class Counter {
 }
 
 /**
- * @borrow counter
- * @param {Counter} counter lent for the call
+ * @param {Borrowed<Counter>} counter lent for the call
  */
 const bump = (counter) => {
 	counter.increment();

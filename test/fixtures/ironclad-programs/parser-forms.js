@@ -29,8 +29,7 @@ const LOOP_LABEL = { kind: "loop" };
  */
 const labels = (loops, name) => {
 	/**
-	 * @type {Label[]}
-	 * @mut
+	 * @type {Mutable<Label[]>}
 	 */
 	const stack = [];
 	for (let i = 0; i < loops; i++) stack.push(LOOP_LABEL);
@@ -51,8 +50,7 @@ const COLOR_COUNT = Object.keys(Color).length + 1;
  */
 const colors = () => {
 	/**
-	 * @type {string[]}
-	 * @mut
+	 * @type {Mutable<string[]>}
 	 */
 	const names = [""];
 	for (const name of /** @type {string[]} */ (Object.keys(Color))) {
@@ -108,8 +106,7 @@ let lengths;
 const getLengths = () => {
 	if (lengths !== undefined) return lengths;
 	/**
-	 * @type {Map<string, i32>}
-	 * @mut
+	 * @type {Mutable<Map<string, i32>>}
 	 */
 	const made = new Map();
 	for (const word of ["a", "bb", "ccc"]) made.set(word, word.length);
@@ -154,9 +151,8 @@ class Mark {
 
 /**
  * @param {string} name a name
- * @param {Seen=} seen where names are tracked
+ * @param {MutablyBorrowed<Seen>=} seen where names are tracked
  * @returns {boolean} whether it was seen before
- * @borrowMut seen
  */
 const seenBefore = (name, seen) => {
 	if (!seen) return false;
@@ -204,8 +200,7 @@ const callShort = (report) => report(4);
  */
 const marks = (words, start) => {
 	/**
-	 * @type {Set<string>}
-	 * @mut
+	 * @type {Mutable<Set<string>>}
 	 */
 	const seen = new Set();
 	let out = "";
@@ -213,8 +208,7 @@ const marks = (words, start) => {
 		out += `${seenBefore(word, seen) ? 1 : 0}${seenBefore(word, null) ? 1 : 0}`;
 	}
 	/**
-	 * @type {Marked}
-	 * @mut
+	 * @type {Mutable<Marked>}
 	 */
 	const mark = new Mark(start);
 	mark.count = 3;
