@@ -102,6 +102,10 @@ const PATTERNS = [
 	"+([.])env",
 	"*([.])env",
 	"*(?)",
+	// empty alternatives count only where more of the segment follows
+	"+(|[!a])",
+	"*(|[!a])",
+	"+(|?)x",
 	"?(.)*env",
 	"**/*.*",
 	"a?c",
