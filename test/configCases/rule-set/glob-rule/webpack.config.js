@@ -21,6 +21,10 @@ module.exports = {
 				include: { glob: "**/files/vendor/**" },
 				glob: "!**/skip.js",
 				use: "./loader?vendor"
+			},
+			{
+				glob: "**/files/[.]env",
+				use: "./loader?dot"
 			}
 		]
 	}

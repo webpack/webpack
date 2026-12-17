@@ -82,6 +82,9 @@ const PATTERNS = [
 	"*",
 	"**/.*",
 	".*",
+	"[.]env",
+	"[.]*",
+	"**/[.]env",
 	"**/*.*",
 	"a?c",
 	"[a-c]*.js",
@@ -190,6 +193,8 @@ const PATHS = [
 	"a/node_modules/x.js",
 	"node_modules/x/y.js",
 	".hidden",
+	".env",
+	"a/.env",
 	".hidden/a.js",
 	".cache/a.js",
 	"src/",
@@ -581,6 +586,25 @@ describe("globUtils", () => {
 				)
 			).toBe(false);
 		});
+
+		it("treats a character class dot as an explicit dot", () => {
+			expect(
+				globMatchWithExplicitDot(
+					"./fixtures/[.]env",
+					"./fixtures/.env",
+					"./fixtures/",
+					defaultOptions
+				)
+			).toBe(true);
+			expect(
+				globMatchWithExplicitDot(
+					"./fixtures/**/[.]env",
+					"./fixtures/a/.env",
+					"./fixtures/",
+					defaultOptions
+				)
+			).toBe(true);
+		});
 	});
 
 	describe("resolveContextModuleGlobPattern", () => {
@@ -834,6 +858,15 @@ describe("globUtils", () => {
 			// a path of nothing but `.` segments is the context directory
 			expect(createMatcher(".")("./")).toBe(true);
 			expect(createMatcher(".")("./.")).toBe(true);
+		});
+
+		it("matches a leading dot written as a character class", () => {
+			expect(createMatcher("[.]env")(".env")).toBe(true);
+			expect(createMatcher("**/[.]env")(".env")).toBe(true);
+			expect(createMatcher("**/[.]env")("a/.env")).toBe(true);
+			// only a class whose only member is the dot spells an explicit dot
+			expect(createMatcher("[.a]env")(".env")).toBe(false);
+			expect(createMatcher("[a.]env")(".env")).toBe(false);
 		});
 
 		it("resolves a `..` segment as path.matchesGlob does", () => {
