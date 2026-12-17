@@ -756,6 +756,32 @@ ${details(snapshot)}`)
 			})
 		);
 
+		it("should classify a path with a frozen managed regexp", (done) => {
+			const fs = createFs();
+			const fsInfo = /** @type {TestFsInfo} */ (
+				new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+					logger: noopLogger,
+					managedPaths: [Object.freeze(/^(\/path\/node_modules\/)/)],
+					hashFunction: "sha256"
+				})
+			);
+			const path = "/path/node_modules/package/file.txt";
+			fsInfo.createSnapshot(
+				Date.now() + 10000,
+				[path],
+				[],
+				[],
+				{ timestamp: true },
+				(err) => {
+					if (err) return done(err);
+					expect(fsInfo._pathClassificationCache.get(path)).toBe(
+						"/path/node_modules/package"
+					);
+					done();
+				}
+			);
+		});
+
 		for (const flags of ["g", "y"]) {
 			it(`should classify every path a regexp with the ${flags} flag matches`, (done) => {
 				const fs = createFs();
