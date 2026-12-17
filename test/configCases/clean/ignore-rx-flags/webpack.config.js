@@ -19,8 +19,12 @@ module.exports = ["g", "y"].map((flags, index) => ({
 	},
 	plugins: [
 		(compiler) => {
+			// A rebuild cleans only earlier assets, so the files are written once.
+			let once = true;
 			compiler.hooks.thisCompilation.tap("Test", (compilation) => {
 				compilation.hooks.processAssets.tap("Test", () => {
+					if (!once) return;
+					once = false;
 					const outputPath = compilation.getPath(
 						compilation.options.output.path,
 						{}
