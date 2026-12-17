@@ -161,8 +161,27 @@ function either(text, count, ratio) {
 	return `${capacity},${widened},${word},${fresh},${size},${share},${flags},${doubled}`;
 }
 
+/**
+ * @param {i32} start a start
+ * @returns {i32 | null} the start above one, else none
+ */
+function above(start) {
+	return start > 1 ? start * 2 : null;
+}
+
+/**
+ * @param {i32} start a start
+ * @returns {i32} the first of `above(start)` and `above(start + 1)` found
+ */
+function eitherAbove(start) {
+	// `||` stays absent where its right side may be.
+	const found = above(start) || above(start + 1);
+	return found === null ? -1 : found;
+}
+
 module.exports = {
 	either,
+	eitherAbove,
 	chosen,
 	described,
 	entries,
