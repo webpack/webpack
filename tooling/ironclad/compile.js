@@ -7348,6 +7348,10 @@ const compile = async (
 						leftOutField(item) !== null &&
 						costsNothing(right)
 					) {
+						// Dropped, but still a write: a borrow it goes through is checked.
+						if (site.type(left) === NodeType.MemberExpression) {
+							checkWritable(left);
+						}
 						return { expression: module.nop(), type: "void" };
 					}
 					// `table[key] = value` sets a dictionary's entry.
@@ -10819,11 +10823,14 @@ const compile = async (
 							site.start(node)
 						);
 					}
+					// A field lent, `grow(b.inner)`, is named whole, as rustc names it.
+					const lentPlace =
+						root === node ? binding.name : placeName(node) || binding.name;
 					if (kind === "borrowMut" && binding.mode === "borrow") {
 						borrowError(
 							"E0596",
 							binding.global === null
-								? `cannot borrow \`${binding.name}\` as mutable, as it is behind a \`&\` reference`
+								? `cannot borrow \`${lentPlace}\` as mutable, as it is behind a \`&\` reference`
 								: `cannot borrow immutable static item \`${binding.name}\` as mutable`,
 							node
 						);
@@ -10832,7 +10839,15 @@ const compile = async (
 						binding.mode === "own" &&
 						!binding.mutable
 					) {
-						notDeclaredMutable(binding, node);
+						if (root === node) {
+							notDeclaredMutable(binding, node);
+						} else {
+							borrowError(
+								"E0596",
+								`cannot borrow \`${lentPlace}\` as mutable, as \`${binding.name}\` is not declared as mutable`,
+								node
+							);
+						}
 					}
 					// A raw pointer's borrows go unchecked, as in `unsafe`.
 					if (binding.raw === true) return valueAs(node, type);
@@ -11112,20 +11127,67 @@ const compile = async (
 							target
 						);
 					}
-					const binding = bindingOf(object);
+					// `b.inner.size = 1` writes through every holder to the binding at
+					// its root, as Rust's `&` is deep; a field reached through a `@cell`,
+					// `@unsafe` or `@shared` one is interior mutable, and stops it.
+					let root = object;
+					while (site.type(root) === NodeType.MemberExpression) {
+						const holder = site.field(0, Field.object, root);
+						const held = facts.types.get(rangeKey(site, holder));
+						const heldClass =
+							held === undefined || held === null ? null : unwrapped(held);
+						if (
+							!site.flag(Flag.computed, root) &&
+							heldClass !== null &&
+							(CELL_FIELDS.has(
+								`${heldClass}.${site.name(site.field(0, Field.property, root))}`
+							) ||
+								facts.rawFields.has(
+									`${heldClass}.${site.name(site.field(0, Field.property, root))}`
+								))
+						) {
+							return;
+						}
+						const reached = facts.types.get(rangeKey(site, root));
+						if (
+							reached !== undefined &&
+							reached !== null &&
+							isShared(/** @type {string} */ (unwrapped(reached)))
+						) {
+							return;
+						}
+						root = holder;
+					}
+					const binding = bindingOf(root);
 					if (binding === null) return;
-					const place = `${binding.name}${
+					const holderPlace =
+						root === object ? binding.name : placeName(object) || binding.name;
+					const place = `${holderPlace}${
 						site.flag(Flag.computed, target)
 							? "[_]"
 							: `.${site.name(site.field(0, Field.property, target))}`
 					}`;
+					// An item of a nested array borrows that array mutably, as `IndexMut`
+					// does: rustc names the array, `b.list`, rather than the item.
+					const nestedItem =
+						site.flag(Flag.computed, target) && root !== object;
 					if (binding.mode === "borrow") {
 						borrowError(
-							"E0594",
-							`cannot assign to \`${place}\`, which is behind a \`&\` reference`,
+							nestedItem ? "E0596" : "E0594",
+							nestedItem
+								? `cannot borrow \`${holderPlace}\` as mutable, as it is behind a \`&\` reference`
+								: `cannot assign to \`${place}\`, which is behind a \`&\` reference`,
 							target
 						);
 					} else if (binding.mode === "own" && !binding.mutable) {
+						if (nestedItem) {
+							borrowError(
+								"E0596",
+								`cannot borrow \`${holderPlace}\` as mutable, as \`${binding.name}\` is not declared as mutable`,
+								target
+							);
+							return;
+						}
 						// Writing an element borrows the whole array mutably, as `IndexMut` does.
 						if (site.flag(Flag.computed, target)) {
 							notDeclaredMutable(binding, target);
