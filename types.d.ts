@@ -13689,9 +13689,13 @@ declare interface GuardFrame {
 }
 
 /**
- * Defines the hmr javascript parser hooks type used by this module.
+ * The hooks the HMR plugin adds to a JavaScript parser.
  */
-declare interface HMRJavascriptParserHooks {
+declare abstract class HMRJavascriptParserHooks {
+	/**
+	 * Called with a `module.hot.accept` callback's ESTree object and the requests.
+	 * @deprecated use `hotAcceptCallbackByPath`, which gets the callback's id
+	 */
 	hotAcceptCallback: SyncBailHook<
 		[
 			(
@@ -13728,10 +13732,15 @@ declare interface HMRJavascriptParserHooks {
 		],
 		void
 	>;
+
+	/**
+	 * Called with a callback-less `module.hot.accept` call's ESTree object and the requests.
+	 * @deprecated use `hotAcceptWithoutCallbackByPath`, which gets the call's id
+	 */
 	hotAcceptWithoutCallback: SyncBailHook<[CallExpression, string[]], void>;
 
 	/**
-	 * `hotAcceptCallback` for a tap reading the callback by id
+	 * Called with the path, a `module.hot.accept` callback's id, the requests and their attributes.
 	 */
 	hotAcceptCallbackByPath: SyncBailHook<
 		[JavascriptNodeReader, number, string[], undefined | ImportAttributes],
@@ -13739,7 +13748,7 @@ declare interface HMRJavascriptParserHooks {
 	>;
 
 	/**
-	 * `hotAcceptWithoutCallback` for a tap reading the call by id
+	 * Called with the path, a callback-less `module.hot.accept` call's id, the requests and their attributes.
 	 */
 	hotAcceptWithoutCallbackByPath: SyncBailHook<
 		[JavascriptNodeReader, number, string[], undefined | ImportAttributes],
