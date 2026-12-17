@@ -42,7 +42,7 @@ const OXC_SMALLER_BY_REASON = [
 		[]
 	],
 	[
-		"`,` vs `;` statements: the same statements joined into one sequence where the rival writes them apart, or a sequence's expressions lifted out or kept in another order",
+		"oxc moves the script setup into an else after the first callback, removes the unused formal and uses a different sequence and mangled names",
 		["swc minifier: fixture/projects/next/extra/if_return/.4/input.js"]
 	],
 	[
@@ -90,14 +90,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: issue-1105/check_drop_unused_in_peer_function",
 			"terser compress: issue-1105/with_using_existing_variable_outside_scope"
 		]
-	],
-	[
-		"boolean and conditional forms: `!a&&b` vs `a?!1:b`, `!!a` vs `a&&!0`, `x||void 0` vs `if(x)`, an `if` with or without braces, a test's branches swapped",
-		["terser compress: collapse_vars/issue_2878"]
-	],
-	[
-		"oxc writes `const` as `let` and joins neighboring declarations",
-		["terser compress: arguments/modified"]
 	],
 	[
 		"oxc's mangler picks shorter or better-compressing names",

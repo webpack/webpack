@@ -9,7 +9,7 @@
 /** @type {[string, string[]][]} */
 const SWC_SMALLER_BY_REASON = [
 	[
-		"swc prints a conditional effect before a script global assignment instead of putting that effect in the assignment value",
+		"swc prints two conditional effects before the script global assignments and separates the writes with semicolons; moving the effects into the same sequences saves 4 raw bytes but costs 3 gzip bytes",
 		["terser compress: conditionals/cond_7"]
 	],
 	[
@@ -128,7 +128,7 @@ const SWC_SMALLER_BY_REASON = [
 		[]
 	],
 	[
-		"swc hoists an immediate call's parameter and initializes it from a script global before updating the namespace",
+		"swc moves the first immediate call into the namespace property write using a module binding; that change alone saves 11 raw bytes and leaves gzip at 139 bytes",
 		["swc minifier: fixture/reduced/1/input.js"]
 	],
 	[
@@ -140,36 +140,16 @@ const SWC_SMALLER_BY_REASON = [
 		["swc minifier: fixture/object-factory-inline-cost/single-use/input.js"]
 	],
 	[
-		"`if…return` chain vs `?:…void 0`: webpack folds the returns into one `return a?b:c?d:void 0` where the rival keeps `if(a)return b;if(c)return d`",
+		"swc writes the first early exit as a return of void, moves declarations into the loop header and sequences the script setup; webpack keeps the measured guarded if form",
 		["swc minifier: fixture/projects/next/extra/if_return/.4/input.js"]
 	],
 	[
-		"webpack, as terser, collapses a variable into its one read in a first pass only: from a second pass on, which swc's `passes: 0` asks for, the variable stays",
-		["swc minifier: fixture/issues/5910/1/input.js"]
-	],
-	[
-		"swc moves a function reading caller.arguments into its one call; changes to the call chain need a caller-observation check",
+		"both outputs already remove the caller that supplies three arguments, so reading caller.arguments throws; swc also moves the named callee into its call and gzips one byte smaller",
 		["terser compress: issue-2719/warn"]
 	],
 	[
 		"swc extracts an unused class's instance computed keys without converting them to property keys; webpack keeps the class where those keys are not known primitives",
 		[]
-	],
-	[
-		"swc takes a relation of unknown operands, and a class's static computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
-		["swc minifier: fixture/pr/11814_class_effect_order/input.js"]
-	],
-	[
-		"webpack keeps loop tests whose operands it has not proven primitive",
-		["terser compress: loops/issue_2740_4"]
-	],
-	[
-		"swc extracts an unused class's unknown heritage as a bare read; webpack keeps constructor validation and possible prototype access",
-		["swc minifier: fixture/issues/11730_class_expr/input.js"]
-	],
-	[
-		"webpack rewrites the singleton object method as a property arrow; swc keeps method syntax",
-		["swc minifier: fixture/issues/12213/shadowed-object/input.js"]
 	],
 	[
 		"swc inlines a single-use parameterized predicate into a for-of guard; webpack keeps the helper to avoid gzip regressions from moving predicates into loops",

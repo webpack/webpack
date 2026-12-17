@@ -737,7 +737,7 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"An invalid superclass throws before computed keys run. A sequence of calls also skips key coercion.",
+		"Invalid heritage can throw before static initializers run. Replacing the class with calls also skips computed key coercion.",
 		["swc minifier: fixture/pr/11814_class_effect_order/input.js"]
 	],
 	[
@@ -984,10 +984,7 @@ const BY_DESIGN = [
 	[
 		"OXC_SMALLER",
 		"Using parentheses around the call and different local names costs 1 raw byte but saves 2 gzip bytes.",
-		[
-			"swc exec: terser_arguments_modified",
-			"terser compress: arguments/modified"
-		]
+		["swc exec: terser_arguments_modified"]
 	],
 	[
 		"OXC_SMALLER",
@@ -1064,7 +1061,7 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Replacing methods with arrows saves 5 raw bytes but costs 2 gzip bytes here.",
+		"Keeping the method saves 2 gzip bytes here. Keeping array-returning methods delays inlining in the singleton method fixture and leaves the 21-bundle gzip total unchanged.",
 		["swc minifier: fixture/issues/12213/shadowed-object/input.js"]
 	],
 	[
@@ -1180,7 +1177,7 @@ const BY_DESIGN = [
 	],
 	[
 		"SWC_SMALLER",
-		"Replacing methods with arrows saves 5 raw bytes but costs 2 gzip bytes here.",
+		"Keeping the method saves 2 gzip bytes here. Keeping array-returning methods delays inlining in the singleton method fixture and leaves the 21-bundle gzip total unchanged.",
 		["swc minifier: fixture/issues/12213/shadowed-object/input.js"]
 	],
 	[
@@ -1527,6 +1524,21 @@ const BY_DESIGN = [
 		[
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:b7551dcf"
 		]
+	],
+	[
+		"OXC_SMALLER",
+		"The rival uses other mangled names and a parenthesized immediate call. Substituting only its names reduces webpack from 119 to 117 gzip bytes.",
+		["terser compress: arguments/modified"]
+	],
+	[
+		"OXC_SMALLER",
+		"The rival uses other mangled names and a parenthesized immediate call. Neither change alone saves gzip bytes here, but together they save 1.",
+		["terser compress: collapse_vars/issue_2878"]
+	],
+	[
+		"SWC_SMALLER",
+		"A getter for console.log can reenter the returned function. The rival reads console.log before incrementing walkingIndex, so reentry observes a different index.",
+		["swc minifier: fixture/issues/5910/1/input.js"]
 	]
 ];
 
