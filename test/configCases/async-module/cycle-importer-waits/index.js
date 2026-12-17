@@ -46,3 +46,10 @@ it("should order a cycle reached through its importer first", async () => {
 	expect(fromC).toBe("at");
 	expect(log).toEqual(["a", "b", "c"]);
 });
+
+it("should not make a cycle member wait on its own cycle through a self-import", async () => {
+	const { log, fromSelf, fromB } = await import("./static/self-import/entry.js");
+	expect(fromSelf).toBe("at");
+	expect(fromB).toBe("at");
+	expect(log).toEqual(["b", "a"]);
+});
