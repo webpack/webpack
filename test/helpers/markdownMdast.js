@@ -33,9 +33,9 @@ const {
  * type: string,
  * value?: string,
  * depth?: number,
- * ordered?: boolean,
+ * ordered?: boolean | null,
  * start?: number | null,
- * spread?: boolean,
+ * spread?: boolean | null,
  * checked?: boolean | null,
  * lang?: string | null,
  * meta?: string | null,
@@ -45,7 +45,7 @@ const {
  * identifier?: string,
  * label?: string | null,
  * referenceType?: string,
- * align?: (string | null)[],
+ * align?: (string | null)[] | null,
  * children?: MdastNode[],
  * }} MdastNode
  */
@@ -425,7 +425,8 @@ const normalizeMdast = (node) => {
 	if (
 		out.type === "table" &&
 		out.children !== undefined &&
-		out.align !== undefined
+		out.align !== undefined &&
+		out.align !== null
 	) {
 		for (let i = 1; i < out.children.length; i++) {
 			const cells = out.children[i].children;

@@ -1,6 +1,4 @@
 - changed
-<span>
-</span>
   ```
   code
      ```

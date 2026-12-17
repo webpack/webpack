@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Fix CSS tree replay and CSS, HTML, XML, JavaScript and Markdown syntax bugs.
+Fix CSS tree replay and syntax bugs, including Markdown inline and HTML parsing.

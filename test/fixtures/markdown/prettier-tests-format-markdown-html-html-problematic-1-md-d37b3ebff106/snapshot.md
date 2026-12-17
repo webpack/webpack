@@ -18,9 +18,10 @@ Root[0,957]
         children: Text[633,680] value="ToolName - [Reason why it couldn't be verified]"
       children[1]: List[683,737]
         children: ListItem[683,737]
-          children[0]: Paragraph[685,726]
-            children: Text[685,725] value="[Manual verification instructions steps]"
-          children[1]: Html[726,737] value="</example>\n"
+          children: Paragraph[685,737]
+            children[0]: Text[685,725] value="[Manual verification instructions steps]"
+            children[1]: Text[725,726] value="\n"
+            children[2]: Html[726,736] value="</example>"
   children[4]: ThematicBreak[738,742]
   children[5]: Html[743,791] value="<!--\nAdded a blank line before `</example>`\n-->\n"
   children[6]: Html[792,826] value="<example>\n## Installation Summary\n"

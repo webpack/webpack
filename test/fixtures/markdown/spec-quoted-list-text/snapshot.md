@@ -1,7 +1,7 @@
 ## tokenizes: tokens
 
 ```
-enter:block-quote[0,6] enter:block-quote-prefix[0,2] exit:block-quote-prefix[0,2] enter:chunk-text[2,5] enter:data[2,5] exit:data[2,5] exit:chunk-text[2,5] exit:block-quote[0,6] enter:code-indented[6,16] exit:code-indented[6,16] end=16
+enter:block-quote[0,16] enter:block-quote-prefix[0,2] exit:block-quote-prefix[0,2] enter:chunk-text[2,5] enter:data[2,5] exit:data[2,5] exit:chunk-text[2,5] enter:chunk-text[6,15] enter:data[6,15] exit:data[6,15] exit:chunk-text[6,15] exit:block-quote[0,16] end=16
 ```
 
 ## parses: tree

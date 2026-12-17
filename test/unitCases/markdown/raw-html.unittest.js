@@ -3,6 +3,11 @@
 const { markdown } = require("webpack");
 const { fixture } = require("../../helpers/fixture");
 const { toMdast, mdastFirstDiff } = require("../../helpers/markdownMdast");
+const {
+	semanticTree,
+	parseCommonmark,
+	renderCommonmark
+} = require("../../helpers/markdownCommonmark");
 
 const testReference =
 	Number(process.versions.node.split(".")[0]) >= 22 &&
@@ -163,33 +168,8 @@ testReference("Markdown raw HTML printing", () => {
 });
 
 testReference("Markdown lazy generic HTML in lists", () => {
-	/** @type {typeof import("micromark").micromark} */
-	let renderRaw = () => {
-		throw new Error("Raw Markdown reference was not loaded");
-	};
-	/** @type {typeof import("mdast-util-from-markdown").fromMarkdown} */
-	let parseRaw = () => {
-		throw new Error("Raw Markdown reference was not loaded");
-	};
-	beforeAll(async () => {
-		const [renderer, tree] = await Promise.all([
-			import("micromark"),
-			import("mdast-util-from-markdown")
-		]);
-		renderRaw = renderer.micromark;
-		parseRaw = tree.fromMarkdown;
-	});
-
-	/**
-	 * @param {string} source Markdown
-	 * @returns {string} the exact reference HTML
-	 */
-	const html = (source) =>
-		renderRaw(source, {
-			allowDangerousHtml: true,
-			allowDangerousProtocol: true,
-			defaultLineEnding: "\n"
-		});
+	const html = renderCommonmark;
+	const parseRaw = parseCommonmark;
 
 	const cases = [
 		"review-quote-list-html-lazy-fence",
@@ -199,12 +179,14 @@ testReference("Markdown lazy generic HTML in lists", () => {
 		"review-list-html-lazy-nested",
 		"review-list-html-proper-partial-tab"
 	];
-	it.each(cases)("matches the raw reference blocks in %s", (name) => {
+	it.each(cases)("matches independent CommonMark blocks in %s", (name) => {
 		const source = fixture("markdown", name);
-		expect(mdastFirstDiff(toMdast(source), parseRaw(source))).toBeNull();
+		expect(
+			mdastFirstDiff(semanticTree(toMdast(source)), parseRaw(source))
+		).toBeNull();
 	});
 	for (const mode of /** @type {const} */ (["beautify", "minify", "copy"])) {
-		it.each(cases)(`preserves exact raw HTML in %s, ${mode}`, (name) => {
+		it.each(cases)(`preserves independent HTML in %s, ${mode}`, (name) => {
 			const source = fixture("markdown", name);
 			const processor = new markdown.syntax.SourceProcessor();
 			const { code } =

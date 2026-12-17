@@ -12,9 +12,10 @@ Root[0,34]
     children: ListItem[0,34] spread
       children[0]: Paragraph[3,7]
         children: Text[3,6] value="foo"
-      children[1]: Paragraph[11,15]
-        children: Text[11,14] value="bar"
-      children[2]: Html[15,34] value="<a href=\"/bar\\/)\">\n"
+      children[1]: Paragraph[11,34]
+        children[0]: Text[11,14] value="bar"
+        children[1]: Text[14,15] value="\n"
+        children[2]: Html[15,33] value="<a href=\"/bar\\/)\">"
 ```
 
 ## prints {"mode":"beautify"}: code
