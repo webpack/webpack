@@ -3460,7 +3460,7 @@ type CodeGenerationResultData = Omit<
 		| { carriesFullHash: boolean; names: string[] }
 		| Map<string, string>
 	>,
-	"get" | "set" | "has" | "delete"
+	"set" | "get" | "has" | "delete"
 > &
 	CodeGenMapOverloads;
 
@@ -4842,8 +4842,8 @@ type ComplexSerializableType =
 	| number
 	| bigint
 	| boolean
-	| object
 	| Buffer
+	| SerializedObject
 	| (() => ComplexSerializableType[] | Promise<ComplexSerializableType[]>);
 
 /**
@@ -5700,7 +5700,7 @@ declare class ConstDependencyTemplate extends NullDependencyTemplate {
 /**
  * A class a serializer can be registered for; it finds one by an object's.
  */
-type Constructor = abstract new (...params: never[]) => object;
+type Constructor = abstract new (...params: never[]) => SerializedObject;
 declare class ConsumeSharedPlugin {
 	/**
 	 * Creates an instance of ConsumeSharedPlugin.
@@ -28160,7 +28160,7 @@ declare interface ObjectEncodingOptionsResolver {
  * Defines the object serializer type used by this module.
  * Methods, so a serializer may narrow `value` to the class it is registered for.
  */
-declare interface ObjectSerializer<T extends object = object> {
+declare interface ObjectSerializer<T extends object = SerializedObject> {
 	serialize(
 		value: T,
 		context: ObjectSerializerContextObjectMiddlewareObject_2<
@@ -33090,7 +33090,7 @@ declare class Reference {
 	from: Scope;
 	resolved?: Variable;
 }
-type ReferenceableItem = string | object;
+type ReferenceableItem = string | SerializedObject;
 declare interface ReferencedCall {
 	/**
 	 * member path of the called method
@@ -36371,6 +36371,49 @@ type SerializableClassConstructor<T extends SerializingInstance> =
 				context: ObjectDeserializerContextObjectMiddlewareObject_1
 			): T;
 	  };
+
+/**
+ * An array the serializer writes, by index: a type extending `Array` would print invalid in `types.d.ts`.
+ */
+declare interface SerializedArray {
+	[index: number]: ComplexSerializableType;
+	readonly length: number;
+}
+
+/**
+ * A map the serializer writes.
+ */
+declare interface SerializedMap extends Map<
+	ComplexSerializableType,
+	ComplexSerializableType
+> {
+	/**
+	 * Returns an iterable of entries in the map.
+	 */
+	[Symbol.iterator](): MapIterator<
+		[ComplexSerializableType, ComplexSerializableType]
+	>;
+}
+type SerializedObject =
+	| object
+	| exports.KnownSerializedObjectTypes[keyof exports.KnownSerializedObjectTypes];
+
+/**
+ * A plain object the serializer writes, by key.
+ */
+declare interface SerializedRecord {
+	[index: string]: ComplexSerializableType;
+}
+
+/**
+ * A set the serializer writes.
+ */
+declare interface SerializedSet extends Set<ComplexSerializableType> {
+	/**
+	 * Iterates over values in the set.
+	 */
+	[Symbol.iterator](): SetIterator<ComplexSerializableType>;
+}
 
 /**
  * Represents Serializer.
@@ -42680,6 +42723,63 @@ declare namespace exports {
 		chunkSiblingIds?: ChunkSiblingIds;
 		chunkInjectedModuleIds?: ChunkInjectedModuleIds;
 		chunkRetainedDependencyIds?: ChunkRetainedDependencyIds;
+	}
+
+	/**
+	 * The objects webpack's own serializers write, one property per kind of object.
+	 * Their containers are named interfaces: a recursive type can only be deferred through one.
+	 * A plugin types the classes it registers by declaration merging: `declare module "webpack" { interface KnownSerializedObjectTypes { myClass: MyClass } }`.
+	 */
+	export interface KnownSerializedObjectTypes {
+		/**
+		 * a plain object, with or without a prototype
+		 */
+		object: SerializedRecord;
+
+		/**
+		 * an array
+		 */
+		array: SerializedArray;
+
+		/**
+		 * a map
+		 */
+		map: SerializedMap;
+
+		/**
+		 * a set
+		 */
+		set: SerializedSet;
+
+		/**
+		 * a date
+		 */
+		date: Date;
+
+		/**
+		 * a regular expression
+		 */
+		regExp: RegExp;
+
+		/**
+		 * an error, of any built-in error class
+		 */
+		error: Error;
+
+		/**
+		 * a source of `webpack-sources`
+		 */
+		source: Source;
+
+		/**
+		 * a position of the JavaScript parser
+		 */
+		parserPosition: ParserPosition;
+
+		/**
+		 * an instance of a class passed to `makeSerializable`
+		 */
+		serializable: SerializingInstance;
 	}
 
 	/**
