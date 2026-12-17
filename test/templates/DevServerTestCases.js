@@ -461,7 +461,7 @@ const describeCases = () => {
 
 		afterAll(async () => {
 			if (browser) await browser.close();
-		});
+		}, 120000);
 
 		const getBrowser = () => browser;
 
