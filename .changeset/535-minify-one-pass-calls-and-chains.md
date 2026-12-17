@@ -2,7 +2,7 @@
 "webpack": patch
 ---
 
-Fold more calls, dead-code vars and else-if chains in one minifier pass.
+Fold more calls, dead-code vars, else-if chains and guarded returns in one pass.
 
 <!-- cspell:ignore aryanraj -->
 
