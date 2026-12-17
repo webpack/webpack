@@ -187,8 +187,9 @@ constant is written in its type instead, `@returns {CompiledAs<boolean,
 false>}`: `CompiledAs<T, U>` is `T` to TypeScript and `U` to ironclad, so
 `@typedef {CompiledAs<RegExp, WordList>} WordsRegExp` says what
 `@ironclad WordList` on the typedef does, and `@satisfies {CompiledAs<symbol,
-T>}` what `@ironclad T` on a slot's `Symbol` does. Only an expression,
-`@ironclad wordList(words)`, stays a tag. A
+T>}` what `@ironclad T` on a slot's `Symbol` does. `CompiledAs<T, typeof f>`
+calls `f` with the function's own arguments, as `wordsRegexp` gives
+`wordList(words)`; `@ironclad <expression>` says any other expression. A
 module `let` of an object may start as a constant `null`, `NO_CACHE`, and is
 allocated on first use.
 

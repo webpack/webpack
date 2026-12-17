@@ -171,8 +171,8 @@ const compiledAsOf = (type) => {
 };
 
 /**
- * Each JSDoc block whose `@returns {CompiledAs<T, V>}` names a constant `V`:
- * the function compiles as returning it, as `@ironclad V` says.
+ * Each JSDoc block whose `@returns {CompiledAs<T, V>}` names a constant `V`,
+ * or `typeof f`: compiled, the function returns it, or `f` of its own arguments.
  * @param {string} code a source
  * @returns {{ value: string, end: number }[]} each constant, and where its block ends
  */
@@ -189,7 +189,7 @@ const compiledValues = (code) => {
 		const compiledAs = compiledAsOf(block[0].slice(open + 1, end - 1));
 		if (
 			compiledAs !== null &&
-			/^(?:null|undefined|true|false|-?\d+(?:\.\d+)?)$/.test(
+			/^(?:null|undefined|true|false|-?\d+(?:\.\d+)?|typeof\s+[A-Za-z_$][\w$]*)$/.test(
 				compiledAs.compiled
 			)
 		) {

@@ -5259,11 +5259,16 @@ describe("ironclad/ownership types", () => {
 			"/** @returns {CompiledAs<boolean, false>} whether */",
 			"const fast = () => true;",
 			"/** @returns {CompiledAs<string, WordList>} not a constant */",
+			'const other = () => "";',
+			"/** @returns {CompiledAs<RegExp, typeof wordList>} a call */",
 			'const other = () => "";'
 		].join("\n");
 		expect(
 			markers.compiledValues(code).map(({ value, end }) => [value, end])
-		).toEqual([["false", code.indexOf("*/") + 2]]);
+		).toEqual([
+			["false", code.indexOf("*/") + 2],
+			["typeof wordList", code.lastIndexOf("*/") + 2]
+		]);
 	});
 
 	it("reads a raw pointer, a shared class and a cell field from their types", () => {
