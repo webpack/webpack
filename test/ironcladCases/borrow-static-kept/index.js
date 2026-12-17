@@ -1,7 +1,7 @@
 "use strict";
 
 // A `'static` borrow of a `'static` value may outlive the call.
-/** @cell 'static */
+/** @type {InteriorMutable<{ name: string }[], "static">} */
 const registry = [];
 
 /**

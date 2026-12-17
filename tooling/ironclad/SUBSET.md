@@ -648,7 +648,8 @@ Rust writes `&T`: `@param {Borrowed<T>} x` is `@borrow x`,
 `{MutablyBorrowed<T>}` is `@borrowMut`, `{Mutable<T>}` is `@mut` and
 `{Owned<T>}` is `@move`; `/** @type {Mutable<T[]>} */ const x` is `let mut x`.
 A second argument names a lifetime, `Borrowed<T, "a">` as `&'a T`, on a
-parameter or what `@returns` gives; `Once<F>` is `@once`, Rust's `FnOnce`. A
+parameter, what `@returns` gives or a binding, `InteriorMutable<T, "static">`
+as Rust's `static`; `Once<F>` is `@once`, Rust's `FnOnce`. A
 field typed `RawPointer<T>` is `@unsafe`, `*mut T`, and one typed
 `InteriorMutable<T>`, in a class or a `@typedef`, is `@cell`; a class with
 `@implements {Shared}` is `@shared`, Rust's `Rc`. A pattern's own type marks each

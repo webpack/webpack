@@ -287,6 +287,18 @@ const typeMarker = (text) => {
 };
 
 /**
+ * @param {string} text a binding's JSDoc
+ * @returns {string | null} the lifetime the wrapper of its `@type` names, `Mutable<T, "static">` as `'static`
+ */
+const typeLifetime = (text) => {
+	const match = /@type\s*(?=\{)/.exec(text);
+	if (match === null) return null;
+	const open = match.index + match[0].length;
+	const end = braceEnd(text, open);
+	return end === -1 ? null : lifetimeOf(text.slice(open + 1, end - 1));
+};
+
+/**
  * A destructured name's own marker: the wrapper of its field's type, as the
  * type `{ taken: Piece, span: Mutable<Span> }` on `const { taken, span }` writes
  * Rust's `let Rule { taken, mut span }`.
@@ -344,6 +356,7 @@ module.exports = {
 	lifetimeOf,
 	marker,
 	namedMarkers,
+	typeLifetime,
 	typeMarker,
 	withoutOwnership
 };
