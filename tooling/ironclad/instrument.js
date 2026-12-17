@@ -31,6 +31,7 @@ const {
 	lifetimeOf,
 	marker,
 	namedMarkers,
+	typeLifetime,
 	typeMarker,
 	withoutOwnership
 } = require("./markers");
@@ -200,10 +201,12 @@ const annotationAt = (code, comments, position, field) => {
 	const typed = typeMarker(text);
 	if (typed !== null) markers.push(typed);
 	const lifetime = LIFETIME_REGEXP.exec(text);
-	if (markers.length === 0 && !lifetime) return null;
+	// `/** @type {InteriorMutable<T, "static">} */`: the lifetime its type names.
+	const typedLifetime = lifetime ? lifetime[1] : typeLifetime(text);
+	if (markers.length === 0 && typedLifetime === null) return null;
 	return {
 		declared: markers.find((name) => name !== "mut") || null,
-		lifetime: lifetime ? lifetime[1] : null,
+		lifetime: typedLifetime,
 		mutable: markers.includes("mut")
 	};
 };

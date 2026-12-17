@@ -5220,6 +5220,10 @@ describe("ironclad/ownership types", () => {
 			{ kind: "once", name: "done", lifetime: null }
 		]);
 		expect(markers.lifetimeOf('Borrowed<Child, "a">')).toBe("'a");
+		expect(
+			markers.typeLifetime('/** @type {InteriorMutable<number[], "static">} */')
+		).toBe("'static");
+		expect(markers.typeLifetime("/** @type {Mutable<number[]>} */")).toBeNull();
 		expect(markers.lifetimeOf("Borrowed<Map<string, number>>")).toBeNull();
 		expect(markers.withoutOwnership('Borrowed<Map<string, number>, "a">')).toBe(
 			"Map<string, number>"

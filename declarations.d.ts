@@ -25,7 +25,9 @@ type f64 = number;
 // A field Ironclad's `@cell` marks, Rust's `RefCell`: written through a borrow,
 // which `Borrowed<T>` leaves writable.
 declare const interiorMutableBrand: unique symbol;
-type InteriorMutable<T> = T & { readonly [interiorMutableBrand]?: true };
+type InteriorMutable<T, _Lifetime extends string = never> = T & {
+	readonly [interiorMutableBrand]?: true;
+};
 type InteriorMutableKeys<T> = {
 	[K in keyof T]-?: NonNullable<T[K]> extends {
 		readonly [interiorMutableBrand]?: true;
@@ -66,7 +68,7 @@ type Borrowed<T, _Lifetime extends string = never> = T extends
 							} & Pick<T, InteriorMutableKeys<T>>
 					: T;
 type MutablyBorrowed<T, _Lifetime extends string = never> = T;
-type Mutable<T> = T;
+type Mutable<T, _Lifetime extends string = never> = T;
 type Owned<T, _Lifetime extends string = never> = T;
 type ReferenceCounted<T> = T;
 type WeakReference<T> = T;

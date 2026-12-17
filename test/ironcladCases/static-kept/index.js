@@ -1,7 +1,7 @@
 "use strict";
 
 // Declared `'static`, and kept for the life of the program: no leak.
-/** @cell 'static */
+/** @type {InteriorMutable<{ id: number }[], "static">} */
 const registry = [];
 
 module.exports.run = () => {
