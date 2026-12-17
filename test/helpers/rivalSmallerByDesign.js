@@ -85,6 +85,7 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/12298/input.js",
 			"terser compress: issue-597/beautify_off_1",
 			"terser compress: issue-597/beautify_on_1",
+			"terser compress: harmony/array_literal_with_spread_3b",
 			"oxc minifier: peephole/replace_known_methods.rs:string_concat_chains_preserve_call_boundaries:328a30bb",
 			"terser compress: collapse_vars/collapse_vars_if",
 			"terser compress: functions/hoist_funs",
@@ -183,7 +184,12 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"webpack joins expression statements into one comma sequence, as long or shorter. These sources gzip one or two bytes smaller with the statements apart.",
-		["swc minifier: fixture/issues/5588/input.js"]
+		[
+			"swc minifier: fixture/issues/5588/input.js",
+			"swc minifier: fixture/terser/issue-2535-2/2-1/input.js",
+			"swc minifier: fixture/issues/6957/2/input.js",
+			"swc minifier: fixture/terser/issue-2535-2/1/input.js"
+		]
 	],
 	[
 		"SWC_SMALLER",
@@ -849,6 +855,7 @@ const BY_DESIGN = [
 		"Only the short names differ. At equal raw size, the rival saves 2 gzip bytes.",
 		[
 			"swc exec: issue_10095",
+			"swc minifier: fixture/issues/2044/full/input.js",
 			"swc minifier: fixture/issues/object-accessor-function-boundary/input.js",
 			"swc minifier: fixture/projects/underscore/7/input.js",
 			"terser compress: class-properties/private_properties_can_be_mangled",
@@ -998,7 +1005,11 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Separating statements saves 1 gzip byte at equal raw size.",
-		["swc minifier: fixture/issues/11084/input.js"]
+		[
+			"swc minifier: fixture/issues/11084/input.js",
+			"swc minifier: fixture/terser/issue-2535-2/2/input.js",
+			"swc minifier: fixture/terser/issue-2535-2/4/input.js"
+		]
 	],
 	[
 		"SWC_SMALLER",

@@ -73,6 +73,7 @@ const OXC_SMALLER_BY_REASON = [
 		"mangled-name choice: discounting renamed source identifiers changes webpack's frequency ranking, and the chosen short names gzip worse here",
 		[
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:619c6113",
+			"swc exec: issue_11517_class_method",
 			"swc exec: issue_8864_1",
 			"swc minifier: benches-full/d3.js",
 			"swc minifier: fixture/issues/12188/input.js",
