@@ -14427,7 +14427,10 @@ declare interface HtmlParseOptions {
 }
 declare abstract class HtmlParser extends Parser<HtmlNormalModule> {
 	magicCommentContext: ContextImport;
-	template?: (source: string, context: HtmlTemplateContext) => string;
+	template?: (
+		source: string,
+		context: HtmlTemplateContext
+	) => string | Promise<string>;
 	fragmentContext?: string;
 	sourcesByTag: SourceTable;
 
@@ -14441,7 +14444,7 @@ declare abstract class HtmlParser extends Parser<HtmlNormalModule> {
 	applyTemplate(
 		source: string | Buffer,
 		module: HtmlNormalModule
-	): string | Buffer;
+	): string | Buffer | Promise<string>;
 }
 
 /**
@@ -14525,9 +14528,12 @@ declare interface HtmlParserOptions {
 		  )[];
 
 	/**
-	 * Transform the raw source before the html parser extracts dependencies. Receives the source string and a context (`{ module, resource }`) and must return the html string to parse. Useful for compiling a templating language (Handlebars, EJS, Eta, …) to html so that URLs the template emits are still picked up as webpack dependencies. Runs synchronously.
+	 * Transform the raw source before the html parser extracts dependencies. Receives the source string and a context (`{ module, resource }`) and must return the html string to parse, or a promise of it. Useful for compiling a templating language (Handlebars, EJS, Eta, …) to html so that URLs the template emits are still picked up as webpack dependencies.
 	 */
-	template?: (source: string, context: HtmlTemplateContext) => string;
+	template?: (
+		source: string,
+		context: HtmlTemplateContext
+	) => string | Promise<string>;
 
 	/**
 	 * URL-referenced-asset default hint rules for this parser (JavaScript `new URL(...)`, CSS `url(...)`, HTML `<img src>` / `<link href>` / `<script src>`).
