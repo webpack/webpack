@@ -246,7 +246,7 @@ function grouped(text) {
 	for (const word of text.split(" ")) {
 		const key = word.slice(0, 1);
 		// Rust's `groups.entry(key).or_insert_with(Map::new)`.
-		/** @bm */
+		/** @type {MutablyBorrowed<Map<string, i32> | undefined>} */
 		let group = groups.get(key);
 		if (group === undefined) {
 			group = new Map();
@@ -276,7 +276,7 @@ function groupedInField(text) {
 	let seen = 0;
 	for (const word of text.split(" ")) {
 		const key = word.slice(0, 1);
-		/** @bm */
+		/** @type {MutablyBorrowed<Map<string, i32> | undefined>} */
 		let group = groups.byKey.get(key);
 		if (group === undefined) {
 			group = new Map();

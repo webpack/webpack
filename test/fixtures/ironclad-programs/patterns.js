@@ -21,9 +21,9 @@ const pairOf = (a, b) => [a + b, a - b];
  */
 const clear = (table) => {
 	// Another field lent beside the pattern's: Rust splits the borrow by field.
-	/** @bm */
+	/** @type {MutablyBorrowed<i32[]>} */
 	const pending = table.pending;
-	/** @bm */
+	/** @type {{ memo: MutablyBorrowed<string[]>, noted: MutablyBorrowed<Int32Array> }} */
 	const { memo, noted } = table;
 	memo.fill("");
 	noted.fill(0);

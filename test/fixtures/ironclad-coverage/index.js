@@ -5,7 +5,7 @@
  * @returns {number[]} what it collected
  */
 const collect = (flag) => {
-	/** @mut */
+	/** @type {Mutable<number[]>} */
 	const list = [];
 	if (flag) {
 		list.push(1);

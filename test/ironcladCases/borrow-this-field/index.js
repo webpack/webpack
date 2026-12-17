@@ -13,7 +13,7 @@ class ChunkGroup {
 	 * @param {number} id the chunk to remove
 	 */
 	removeChunk(id) {
-		const index = this.chunks.findIndex(/** @b chunk */ (chunk) => chunk.id === id);
+		const index = this.chunks.findIndex(/** @param {Borrowed<{ id: number }>} chunk */ (chunk) => chunk.id === id);
 		if (index >= 0) this.chunks.splice(index, 1);
 	}
 

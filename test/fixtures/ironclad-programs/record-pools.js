@@ -88,7 +88,7 @@ const BS = { records: [], depth: 0 };
  */
 const acquire = (pool, Record, start) => {
 	const depth = pool.depth++;
-	/** @bm */
+	/** @type {MutablyBorrowed<R>} */
 	const record = pool.records[depth];
 	if (record === undefined) return (pool.records[depth] = new Record(start));
 	record.reset(start);

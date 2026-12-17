@@ -2,7 +2,7 @@
 
 // A WeakMap value lives exactly as long as its key — even when it points back
 // at the key, which a strong Map would turn into a leak.
-/** @cell */
+/** @type {InteriorMutable<WeakMap<{ id: number }, { owner: { id: number } }>>} */
 const metadata = new WeakMap();
 
 module.exports.run = () => {

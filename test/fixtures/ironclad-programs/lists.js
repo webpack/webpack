@@ -52,7 +52,7 @@ function insertionSort(items) {
  * @returns {i32} a checksum of them sorted, then popped
  */
 function sorted(count, seed) {
-	/** @mut */
+	/** @type {Mutable<i32[]>} */
 	const items = [seed % 7, 3, -2];
 	for (let i = 0; i < count; i++) items.push((seed * 31 + i * 17) % 101);
 	insertionSort(items);
@@ -100,7 +100,7 @@ function chunk(count) {
  * @returns {i32} the sum of a triangle of nested arrays
  */
 function triangle(rows) {
-	/** @mut */
+	/** @type {Mutable<i32[][]>} */
 	const grid = [[1]];
 	for (let row = 1; row < rows; row++) {
 		/**
@@ -124,7 +124,7 @@ function triangle(rows) {
  * @returns {number} the mean of a list of floats
  */
 function mean(count) {
-	/** @mut */
+	/** @type {Mutable<number[]>} */
 	const values = [0.5];
 	for (let i = 0; i < count; i++) values.push(i / 3);
 	let sum = 0.0;

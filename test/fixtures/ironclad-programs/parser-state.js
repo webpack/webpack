@@ -100,7 +100,7 @@ function states(n) {
 	const other = new State();
 	other.label = "other";
 	other.id = 9;
-	/** @mut */
+	/** @type {Mutable<Set<i32>>} */
 	const seen = new Set([n, n + 1]);
 	other.seen = seen;
 	swapStates(other);

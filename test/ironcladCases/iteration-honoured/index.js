@@ -5,7 +5,7 @@
 module.exports.run = () => {
 	/** @type {Mutable<number[]>} */
 	const chunks = [1, 2, 3, 4];
-	/** @mut */
+	/** @type {Mutable<number[]>} */
 	const removed = [];
 	for (const chunk of chunks) {
 		if (chunk % 2 === 0) removed.push(chunk);

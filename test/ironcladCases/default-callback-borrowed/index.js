@@ -9,7 +9,7 @@
 const sum = (items) => {
 	/** @type {Mutable<number>} */
 	let total = 0;
-	items.forEach(/** @b item */ (item) => {
+	items.forEach(/** @param {Borrowed<{ id: number }>} item */ (item) => {
 		total += item.id;
 	});
 	return total;

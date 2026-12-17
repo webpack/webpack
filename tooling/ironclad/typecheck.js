@@ -7001,7 +7001,15 @@ const checkNumbers = (code, filename, facts) => {
 							continue;
 						}
 						if (site.type(id) === NodeType.Identifier) {
-							const type = declared === null ? value.type : declared;
+							// `let x = map.get(k)` written `T | undefined`: the value's own `T`,
+							// its absence tracked apart, as an entry's is.
+							const type =
+								declared === null ||
+								(value.type !== null &&
+									unionLiteralOf(declared) === null &&
+									optionalBase(declared) === value.type)
+									? value.type
+									: declared;
 							scopes[scopes.length - 1].set(site.name(id), type);
 							// A `const` a copy decides, as `set` of `typeof t === "string" ? null : t`.
 							const truth =

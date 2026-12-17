@@ -10,7 +10,7 @@
 const first = (items) => items[0];
 
 module.exports.run = () => {
-	/** @mut */
+	/** @type {Mutable<{ id: number }>} */
 	let item;
 	{
 		const inner = [{ id: 3 }];

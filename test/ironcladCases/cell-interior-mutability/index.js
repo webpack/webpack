@@ -5,7 +5,7 @@
 // method `&mut self`, which an immutable binding cannot call.
 class Resolver {
 	constructor() {
-		/** @cell */
+		/** @type {InteriorMutable<Map<string, string>>} */
 		this.cache = new Map();
 		this.hits = 0;
 	}

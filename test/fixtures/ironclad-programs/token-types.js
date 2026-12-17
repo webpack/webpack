@@ -55,7 +55,7 @@ const keyword = (name, options) => {
 	return kind;
 };
 
-/** @mut */
+/** @satisfies {Mutable<Record<string, Kind>>} */
 const kinds = {
 	braceL: new Kind("{", beforeExpr),
 	braceR: new Kind("}"),

@@ -4,7 +4,7 @@
 // move: the owner lets go, yet the value lives on.
 /** @type {InteriorMutable<{ children: { id: number; }[]; }>} */
 const owner = { children: /** @type {{ id: number }[]} */ ([]) };
-/** @cell */
+/** @type {InteriorMutable<{ id: number }[]>} */
 const stillMine = [];
 
 /**

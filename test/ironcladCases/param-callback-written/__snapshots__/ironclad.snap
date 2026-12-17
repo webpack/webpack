@@ -11,7 +11,7 @@ mutated immutable [E0594]: 6 objects at 1 binding
 
 function                      parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
 9:18 items.forEach callback   item       move (default)  6      6       0          -        0          0                -                    released
-12:34 items.forEach callback  item       @borrowMut      6      6       0          -        0          0                -                    ended
+12:74 items.forEach callback  item       @borrowMut      6      6       0          -        0          0                -                    ended
 
 binding    kind       writes  reassigned  verdict
 9:18 item  parameter  6       0           mutated immutable
@@ -21,5 +21,5 @@ site   kind                     marker  allocated  alive after run  alive after 
 8:18   ObjectExpression         -       3          0                -                    freed
 8:35   ObjectExpression         -       3          0                -                    freed
 9:17   ArrowFunctionExpression  -       3          0                -                    freed
-12:33  ArrowFunctionExpression  -       3          0                -                    freed"
+12:73  ArrowFunctionExpression  -       3          0                -                    freed"
 `;

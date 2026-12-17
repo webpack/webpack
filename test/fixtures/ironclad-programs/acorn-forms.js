@@ -12,9 +12,9 @@
  * @returns {never} nothing: it throws
  */
 const raise = (at) => {
-	/** @mut */
+	
 	const err =
-		/** @type {SyntaxError & { pos: number, raisedAt: number }} */ (
+		/** @type {Mutable<SyntaxError & { pos: number, raisedAt: number }>} */ (
 			new SyntaxError("bad")
 		);
 	err.pos = at;

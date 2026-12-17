@@ -5,7 +5,7 @@ module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
 		var settings = { level: "info" };
 		settings.level = "debug";
-		/** @mut */
+		/** @type {Mutable<string[]>} */
 		var buffer = [];
 		buffer.push(settings.level);
 	}

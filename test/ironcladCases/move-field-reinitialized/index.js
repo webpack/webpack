@@ -2,7 +2,7 @@
 
 // Assigning a moved path gives it a value again, as in Rust.
 module.exports.run = () => {
-	/** @mut */
+	/** @type {Mutable<{ resolve: { alias: Record<string, string> } }>} */
 	const options = { resolve: { alias: {} } };
 	const resolve = options.resolve;
 	void resolve.alias;

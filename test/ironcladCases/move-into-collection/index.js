@@ -8,7 +8,7 @@
  * @returns {{ parent: number | null }[]} a block pushed, then written: E0382
  */
 const pushed = () => {
-	/** @mut */
+	/** @type {Mutable<{ parent: number | null }[]>} */
 	const blocks = [];
 	/** @type {Mutable<{ parent: number | null }>} */
 	const block = { parent: null };
@@ -21,7 +21,7 @@ const pushed = () => {
  * @returns {number} a value stored in a map, then read: E0382
  */
 const mapped = () => {
-	/** @mut */
+	/** @type {Mutable<Map<string, { size: number }>>} */
 	const byName = new Map();
 	const entry = { size: 1 };
 	byName.set("a", entry);
@@ -32,7 +32,7 @@ const mapped = () => {
  * @returns {boolean} a value added to a set, then looked up by: E0382
  */
 const added = () => {
-	/** @mut */
+	/** @type {Mutable<Set<{ size: number }>>} */
 	const seen = new Set();
 	const item = { size: 1 };
 	seen.add(item);
@@ -43,7 +43,7 @@ const added = () => {
  * @returns {number} an object used as a key stays its caller's
  */
 const keyed = () => {
-	/** @mut */
+	/** @type {Mutable<Map<{ size: number }, number>>} */
 	const sizes = new Map();
 	const key = { size: 1 };
 	sizes.set(key, 1);

@@ -42,7 +42,7 @@ class Chunk {
  * @returns {i32} a sum over an array, skipping and stopping early
  */
 function sum(count) {
-	/** @mut */
+	/** @type {Mutable<i32[]>} */
 	const numbers = [0];
 	for (let i = 1; i < count; i++) numbers.push(i);
 	let total = 0;
