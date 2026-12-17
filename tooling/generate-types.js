@@ -140,7 +140,7 @@ const typeNodes = new Map();
 // Ironclad's ownership aliases of `declarations.d.ts`, `Borrowed<T>`: what a
 // value's owner does with it, never part of the type webpack's users see.
 const OWNERSHIP_TYPE_REGEXP =
-	/\b(?:Borrowed|MutablyBorrowed|Mutable|Owned|ReferenceCounted|WeakReference|InteriorMutable|RawPointer|Once|CompiledAs)</g;
+	/\b(?:Borrowed|MutablyBorrowed|Mutable|Owned|ReferenceCounted|WeakReference|InteriorMutable|RawPointer|Once|MoveClosure|CompiledAs)</g;
 
 // `@implements {Shared}`: Ironclad's `Rc`, no interface webpack's users see.
 const SHARED_IMPLEMENTS_REGEXP = /@implements\s*\{\s*Shared\s*\}/g;

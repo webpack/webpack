@@ -18,7 +18,7 @@ const make = (n) => {
  */
 const makeMoved = (n) => {
 	const y = n + 1;
-	return /** @move */ () => y;
+	return /** @type {MoveClosure<() => number>} */ (() => y);
 };
 
 /**

@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "closure-outlives-borrowed/index.js
-  12:9  error[E0373]  a closure made here was called 3 times after \`make\` returned, but it borrows \`x\` from it; mark it \`/** @move */\` to own it, as Rust's \`move ||\`  closure-outlives-borrowed
+  12:9  error[E0373]  a closure made here was called 3 times after \`make\` returned, but it borrows \`x\` from it; cast it \`/** @type {MoveClosure<F>} */ (…)\` to own it, as Rust's \`move ||\`  closure-outlives-borrowed
 
 ✖ 1 problem (1 error, 0 warnings)
 
@@ -18,7 +18,7 @@ function                 parameter  kind            calls  passed  unchecked  mu
 
 site   kind                     marker  allocated  alive after run  alive after dispose  verdict
 12:9   ArrowFunctionExpression  -       3          0                -                    freed
-21:22  ArrowFunctionExpression  -       3          0                -                    freed
+21:51  ArrowFunctionExpression  -       3          0                -                    freed
 29:42  ArrowFunctionExpression  -       3          0                -                    freed
 35:9   ArrayExpression          -       3          0                -                    freed"
 `;

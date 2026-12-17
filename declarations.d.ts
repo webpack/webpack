@@ -76,6 +76,8 @@ type WeakReference<T> = T;
 type RawPointer<T> = T;
 // Rust's `FnOnce`: a callback called at most once.
 type Once<F> = F;
+// Rust's `move ||`: a closure that owns what it captures, written on its cast.
+type MoveClosure<F> = F;
 // Rust's `Rc`: a class every holder shares, `@implements {Shared}`.
 interface Shared {}
 // What Ironclad compiles a type as, `T` to TypeScript: a tree node is its id,
