@@ -48,6 +48,10 @@ it("should scope fragment links with leading or trailing ASCII whitespace", () =
 	expect(about).toContain('<a href="&#160;#hero">nbsp</a>');
 	expect(about).toContain('<a href=" # ">empty</a>');
 	expect(about).toContain('<a href="about.html# ">self-empty</a>');
+	expect(about).toContain('<a href="about.html/#hero ">trailing-slash</a>');
+	expect(about).toContain(
+		'<a href="&#32;about.html/#hero ">entity-trailing-slash</a>'
+	);
 });
 
 it("should not duplicate edits on index.html when whitespace precedes a fragment", () => {
@@ -57,6 +61,9 @@ it("should not duplicate edits on index.html when whitespace precedes a fragment
 	expect(index).toContain('<a href="index.html#scoped-hero ">index-self</a>');
 	expect(index).toContain('<a href="./#scoped-hero ">index-dot</a>');
 	expect(index).toContain('<a href="&#32;./#scoped-hero ">index-entity-dot</a>');
+	expect(index).toContain(
+		'<a href="index.html/#hero ">index-trailing-slash</a>'
+	);
 	expect(index).toContain('<a href=" # ">index-empty</a>');
 });
 
