@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "return-borrow-unnamed-parameter/index.js
-  11:16  error[E0621]  \`larger\` handed back a borrowed parameter its \`@returns\` lifetime does not cover, 2 times; give \`second\` the lifetime \`'a\`: \`@borrow second 'a\`  returned-borrow-without-lifetime
+  11:16  error[E0621]  \`larger\` handed back a borrowed parameter its \`@returns\` lifetime does not cover, 2 times; give \`second\` the lifetime \`'a\`: \`@param {Borrowed<T, \\"a\\">} second\`  returned-borrow-without-lifetime
 
 ✖ 1 problem (1 error, 0 warnings)
 

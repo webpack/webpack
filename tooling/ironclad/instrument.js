@@ -3068,9 +3068,11 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 								code: "E0621",
 								hint: `give ${others
 									.map((parameter) => `\`${parameter.name}\``)
-									.join(", ")} the lifetime \`${named}\`: \`@borrow ${
-									others[0] ? others[0].name : "p"
-								} ${named}\``
+									.join(
+										", "
+									)} the lifetime \`${named}\`: \`@param {Borrowed<T, "${named.slice(
+									1
+								)}">} ${others[0] ? others[0].name : "p"}\``
 							}
 						: {
 								code: null,
@@ -3078,9 +3080,9 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 									.map((parameter) => `\`${parameter.lifetime}\``)
 									.join(
 										", "
-									)} may not live as long as \`${named}\`; say it does, \`Borrowed<T, "${(others[0]
-									? others[0].lifetime
-									: "'a"
+									)} may not live as long as \`${named}\`; say it does, \`Borrowed<T, "${(
+									(others[0] && others[0].lifetime) ||
+									"'a"
 								).slice(1)}: ${named.slice(1)}">\`, or give both one lifetime`
 							};
 			returnsOf.set(site.start(), {
