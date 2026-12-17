@@ -184,11 +184,22 @@ const fileTypes = (filename) => {
 		const name = /^\s*([A-Za-z_$][\w$]*)/.exec(comment.slice(found[1]));
 		if (name === null) continue;
 		types.aliases.set(name[1], found[0]);
-		// `@cell field`: Rust's `Cell`, a field written through a shared borrow.
-		const cells = [...comment.matchAll(/@cell\s+([A-Za-z_$][\w$]*)/g)];
-		if (cells.length > 0) {
-			types.cells.set(name[1], new Set(cells.map((cell) => cell[1])));
-		}
+		// `@cell field`, or a field typed `InteriorMutable<T>`: Rust's `Cell`, a
+		// field written through a shared borrow.
+		const cells = [
+			...[...comment.matchAll(/@cell\s+([A-Za-z_$][\w$]*)/g)].map(
+				(cell) => cell[1]
+			),
+			...[
+				...found[0].matchAll(/([A-Za-z_$][\w$]*)\??\s*:\s*InteriorMutable\s*</g)
+			].map((cell) => cell[1]),
+			...[
+				...comment.matchAll(
+					/@property\s*\{\s*InteriorMutable\s*<[^\n]*\}=?\s*\[?([A-Za-z_$][\w$]*)/g
+				)
+			].map((cell) => cell[1])
+		];
+		if (cells.length > 0) types.cells.set(name[1], new Set(cells));
 		// `@ironclad T`, or a union of them on the rest of its line, `Set<string> | null`.
 		const retyped =
 			/@ironclad\s+([A-Za-z_$][^\n]*?)\s*(?:\*\/)?\s*(?:\n|$)/.exec(comment);

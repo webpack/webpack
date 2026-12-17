@@ -23,13 +23,32 @@ const createTypeScriptProgram = require("./typescript-program");
 // Ironclad's ownership aliases of `declarations.d.ts`, `Borrowed<T>`: what a
 // value's owner does with it, never part of the type webpack's users see.
 const OWNERSHIP_TYPE_REGEXP =
-	/\b(?:Borrowed|MutablyBorrowed|Mutable|Owned|ReferenceCounted|WeakReference|InteriorMutable)</g;
+	/\b(?:Borrowed|MutablyBorrowed|Mutable|Owned|ReferenceCounted|WeakReference|InteriorMutable|RawPointer|Once)</g;
+
+// `@implements {Shared}`: Ironclad's `Rc`, no interface webpack's users see.
+const SHARED_IMPLEMENTS_REGEXP = /@implements\s*\{\s*Shared\s*\}/g;
+
+/**
+ * @param {string} inner an ownership alias's type arguments
+ * @returns {string} the type it wraps, without a lifetime `Borrowed<T, "a">` names
+ */
+const withoutLifetime = (inner) => {
+	let depth = 0;
+	for (let index = 0; index < inner.length; index++) {
+		const char = inner[index];
+		if ("<({[".includes(char)) depth++;
+		else if (">)}]".includes(char) && inner[index - 1] !== "=") depth--;
+		else if (char === "," && depth === 0) return inner.slice(0, index);
+	}
+	return inner;
+};
 
 /**
  * @param {string} text a source file's text
  * @returns {string} it with each ownership alias replaced by the type it wraps
  */
 const withoutOwnershipTypes = (text) => {
+	text = text.replace(SHARED_IMPLEMENTS_REGEXP, "");
 	if (!OWNERSHIP_TYPE_REGEXP.test(text)) return text;
 	OWNERSHIP_TYPE_REGEXP.lastIndex = 0;
 	let out = "";
@@ -48,7 +67,7 @@ const withoutOwnershipTypes = (text) => {
 			}
 		}
 		out += `${text.slice(kept, start)}${withoutOwnershipTypes(
-			text.slice(start + match[0].length, end)
+			withoutLifetime(text.slice(start + match[0].length, end))
 		)}`;
 		kept = end + 1;
 	}
