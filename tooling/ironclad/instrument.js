@@ -27,6 +27,7 @@ const {
 	MARKER_REGEXP,
 	OBJECT_SITE_TYPES,
 	STATIC_LIFETIME,
+	fieldMarker,
 	lifetimeOf,
 	marker,
 	namedMarkers,
@@ -163,9 +164,10 @@ const jsdocType = (text, tag, name) => {
  * @param {string} code source
  * @param {Comment[]} comments its comments, in source order
  * @param {number} position offset the site starts at
+ * @param {string=} field a destructured name's field: only the wrapper of its type in the declaration's
  * @returns {Annotation | null} marker and lifetime written immediately before it
  */
-const annotationAt = (code, comments, position) => {
+const annotationAt = (code, comments, position, field) => {
 	// Every comment run up against the site counts: `/** 'static */ /** @mut */`.
 	let text = "";
 	let edge = position;
@@ -176,6 +178,16 @@ const annotationAt = (code, comments, position) => {
 		if (!/^[\s(]*$/.test(code.slice(comment.end, edge))) break;
 		text = `${comment.value} ${text}`;
 		edge = comment.start;
+	}
+	if (field !== undefined) {
+		const own = fieldMarker(text, field);
+		return own === null
+			? null
+			: {
+					declared: own === "mut" ? null : own,
+					lifetime: null,
+					mutable: own === "mut"
+				};
 	}
 	const markers = allMatches(ALL_MARKERS_REGEXP, text)
 		// `@once done` names a parameter of the function the comment documents.
@@ -364,6 +376,43 @@ const docOf = (code, comments, site) => {
 		}
 	}
 	return null;
+};
+
+/**
+ * The marker a value's cast gives its binding: only the wrapper of its type,
+ * as a bare marker on a value is misplaced.
+ * @param {string} code source
+ * @param {Comment[]} comments its comments, in source order
+ * @param {number} position where the value starts
+ * @returns {Annotation | null} the marker, or null for none
+ */
+const castAnnotation = (code, comments, position) => {
+	for (let index = comments.length - 1; index >= 0; index--) {
+		const comment = comments[index];
+		if (comment.end > position) continue;
+		if (!/^[\s(]*$/.test(code.slice(comment.end, position))) return null;
+		const typed = typeMarker(comment.value);
+		if (typed === null) return null;
+		return {
+			declared: typed === "mut" ? null : typed,
+			lifetime: null,
+			mutable: typed === "mut"
+		};
+	}
+	return null;
+};
+
+/**
+ * @param {string} code source
+ * @param {number} start where a destructured name starts
+ * @param {string} name the name
+ * @returns {string} the field it takes: `b` of `{ a: b }` is `a`'s, a shorthand its own
+ */
+const destructuredKey = (code, start, name) => {
+	const renamed = /([A-Za-z_$][\w$]*)\s*:\s*$/.exec(
+		code.slice(Math.max(0, start - 80), start)
+	);
+	return renamed === null ? name : renamed[1];
 };
 
 /**
@@ -1051,9 +1100,20 @@ const resolveBindings = (
 			// `@mut` on the declaration covers every name in it; one in front of a
 			// destructured name covers that name, as `let (a, mut b)` does. Rust
 			// puts `mut` on the binding, never on the value.
-			const annotation = annotationAt(code, comments, declaration.declaration);
+			// `const err = /** @type {Mutable<T>} */ (…)`: the cast's wrapper marks the binding.
+			const annotation =
+				annotationAt(code, comments, declaration.declaration) ||
+				(declaration.init === null
+					? null
+					: castAnnotation(code, comments, declaration.init));
 			const own = declaration.destructured
-				? annotationAt(code, comments, name.start)
+				? annotationAt(code, comments, name.start) ||
+					annotationAt(
+						code,
+						comments,
+						declaration.declaration,
+						destructuredKey(code, name.start, variable.name)
+					)
 				: null;
 			// `@shared` is Rust's `Rc`: no binding may write its data, `mut` only
 			// lets the binding itself be given another value.
@@ -1069,13 +1129,13 @@ const resolveBindings = (
 				(annotation && annotation.mutable) || (own && own.mutable)
 			);
 			const staticMut = moduleLevel && mutable && !shared;
+			const lentMutably = Boolean(
+				(annotation && annotation.declared === "borrowMut") ||
+				(own && own.declared === "borrowMut")
+			);
 			// `@bm` holds `&mut`: written through without `let mut`, as Rust's `let b = &mut x`.
-			if (
-				!shared &&
-				!staticMut &&
-				(mutable || (annotation && annotation.declared === "borrowMut"))
-			) {
-				if (mutable && !(annotation && annotation.declared === "borrowMut")) {
+			if (!shared && !staticMut && (mutable || lentMutably)) {
+				if (mutable && !lentMutably) {
 					defineMutable(name, variable.name, references);
 				}
 				continue;
@@ -2325,11 +2385,9 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 						facts.unassigned.add(site.start(id));
 					}
 					if (destructured || init === 0) return;
-					const annotation = annotationAt(
-						code,
-						comments,
-						site.start(declaration)
-					);
+					const annotation =
+						annotationAt(code, comments, site.start(declaration)) ||
+						castAnnotation(code, comments, site.start(init));
 					if (
 						annotation &&
 						(annotation.declared === "borrow" ||

@@ -216,16 +216,56 @@ const lifetimeOf = (type) => {
 
 /**
  * @param {string} text a binding's JSDoc
- * @returns {string | null} the marker the wrapper of its `@type` stands for, `@type {Mutable<T>}` the one of `@mut`
+ * @returns {string | null} the marker the wrapper of its `@type` stands for, `@type {Mutable<T>}` the one of `@mut`; or of its `@satisfies`, which keeps a literal's own type
  */
 const typeMarker = (text) => {
-	const match = /@type\s*(?=\{)/.exec(text);
+	const match = /@(?:type|satisfies)\s*(?=\{)/.exec(text);
 	if (match === null) return null;
 	const open = match.index + match[0].length;
 	const end = braceEnd(text, open);
 	if (end === -1) return null;
 	const owned = ownershipOf(text.slice(open + 1, end - 1));
 	return owned === null ? null : owned.kind;
+};
+
+/**
+ * A destructured name's own marker: the wrapper of its field's type, as the
+ * type `{ taken: Piece, span: Mutable<Span> }` on `const { taken, span }` writes
+ * Rust's `let Rule { taken, mut span }`.
+ * @param {string} text a binding's JSDoc
+ * @param {string} key the field the name takes
+ * @returns {string | null} the marker the wrapper of that field's type stands for
+ */
+const fieldMarker = (text, key) => {
+	const match = /@type\s*(?=\{)/.exec(text);
+	if (match === null) return null;
+	const open = match.index + match[0].length;
+	const end = braceEnd(text, open);
+	if (end === -1) return null;
+	const type = text.slice(open + 1, end - 1).trim();
+	if (!type.startsWith("{") || braceEnd(type, 0) !== type.length) return null;
+	let depth = 0;
+	let start = 1;
+	for (let index = 1; index < type.length; index++) {
+		const char = type[index];
+		if ("<({[".includes(char)) {
+			depth++;
+		} else if (">)}]".includes(char) && type[index - 1] !== "=") {
+			depth--;
+		}
+		// A field ends at a top-level `,` or `;`, the last one at the closing brace.
+		if (depth === -1 || (depth === 0 && (char === "," || char === ";"))) {
+			const field = /^\s*([A-Za-z_$][\w$]*)\??\s*:([^]*)$/.exec(
+				type.slice(start, index)
+			);
+			if (field !== null && field[1] === key) {
+				const owned = ownershipOf(field[2]);
+				return owned === null ? null : owned.kind;
+			}
+			start = index + 1;
+		}
+	}
+	return null;
 };
 
 module.exports = {
@@ -240,6 +280,7 @@ module.exports = {
 	RAW_FIELD_REGEXP,
 	SHARED_CLASS_REGEXP,
 	STATIC_LIFETIME,
+	fieldMarker,
 	lifetimeOf,
 	marker,
 	namedMarkers,

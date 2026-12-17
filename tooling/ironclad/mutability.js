@@ -60,13 +60,18 @@ const MUTATORS = new Set([
  * @param {string} code source
  * @param {Comment[]} comments its comments, in source order
  * @param {number} position where a declaration starts
+ * @param {boolean=} cast whether a cast's `(` may sit between, as before a value
  * @returns {string} the text of the block comment right before it, past line comments, or `""`
  */
-const docBefore = (code, comments, position) => {
+const docBefore = (code, comments, position, cast = false) => {
 	for (let index = comments.length - 1; index >= 0; index--) {
 		const comment = comments[index];
 		if (comment.end > position) continue;
-		if (!/^\s*$/.test(code.slice(comment.end, position))) return "";
+		if (
+			!(cast ? /^[\s(]*$/ : /^\s*$/).test(code.slice(comment.end, position))
+		) {
+			return "";
+		}
 		if (comment.type === "Block") return code.slice(comment.start, comment.end);
 		position = comment.start;
 	}
@@ -198,7 +203,7 @@ const mutatingMethods = (sources) => {
 			};
 			if (pass.walking) {
 				visitBody(facts, site, site.field(0, Field.body, fn), (position) =>
-					docBefore(code, comments, position)
+					docBefore(code, comments, position, true)
 				);
 			}
 			methods.set(name, facts);
@@ -376,20 +381,23 @@ const mutatingMethods = (sources) => {
 			if (type === NodeType.VariableDeclaration) {
 				const doc = docAt(site.start(node));
 				const said = MARKER_REGEXP.exec(doc);
-				if (
+				const declared =
 					(said !== null && marker(said[1]) === "borrowMut") ||
-					typeMarker(doc) === "borrowMut"
-				) {
-					for (let i = 0; i < site.fieldCount(Field.declarations, node); i++) {
-						const init = site.field(
-							0,
-							Field.init,
-							site.field(i, Field.declarations, node)
-						);
-						if (init !== 0 && underThis(site, init, false)) {
-							facts.mutable = true;
-							return;
-						}
+					typeMarker(doc) === "borrowMut";
+				for (let i = 0; i < site.fieldCount(Field.declarations, node); i++) {
+					const init = site.field(
+						0,
+						Field.init,
+						site.field(i, Field.declarations, node)
+					);
+					// `const list = /** @type {MutablyBorrowed<T>} */ (this.list)` lends it too.
+					if (
+						init !== 0 &&
+						(declared || typeMarker(docAt(site.start(init))) === "borrowMut") &&
+						underThis(site, init, false)
+					) {
+						facts.mutable = true;
+						return;
 					}
 				}
 			} else if (type === NodeType.AssignmentExpression) {

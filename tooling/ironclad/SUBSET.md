@@ -644,7 +644,12 @@ A second argument names a lifetime, `Borrowed<T, "a">` as `&'a T`, on a
 parameter or what `@returns` gives; `Once<F>` is `@once`, Rust's `FnOnce`. A
 field typed `RawPointer<T>` is `@unsafe`, `*mut T`, and one typed
 `InteriorMutable<T>`, in a class or a `@typedef`, is `@cell`; a class with
-`@implements {Shared}` is `@shared`, Rust's `Rc`.
+`@implements {Shared}` is `@shared`, Rust's `Rc`. A pattern's own type marks each
+name by its field, `/** @type {{ taken: Piece, span: Mutable<Span> }} */ const
+{ taken, span }` as Rust's `let Rule { taken, mut span }`, its value keeping
+the type its initializer gives; a cast's wrapper marks the binding it
+initializes, `const err = /** @type {Mutable<E>} */ (new SyntaxError(m))`,
+and `@satisfies {Mutable<T>}` one whose literal keeps its own type.
 `declarations.d.ts` declares them for TypeScript, `Borrowed<T>` read-only
 all the way down, as Rust's `&` is (`ReadonlyArray`, `ReadonlyMap` and
 `ReadonlySet` inside), so `tsc` refuses a write through a borrow too, nested
