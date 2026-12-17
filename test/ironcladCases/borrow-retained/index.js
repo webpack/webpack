@@ -1,7 +1,7 @@
 "use strict";
 
 // The borrower keeps what it was only lent.
-/** @cell */
+/** @type {InteriorMutable<{ size: number }[]>} */
 const remembered = [];
 
 /**

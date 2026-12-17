@@ -8,7 +8,7 @@
  */
 const measure = (input) => input.size;
 
-/** @cell */
+/** @type {InteriorMutable<{ size: number }[]>} */
 const owned = [];
 
 module.exports.run = () => {

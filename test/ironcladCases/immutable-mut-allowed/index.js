@@ -3,7 +3,7 @@
 // `@mut` is Rust's `let mut`: the value may be written to.
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		/** @mut */
+		/** @type {Mutable<(number | string)[]>} */
 		let list = [];
 		list.push(i);
 		/** @type {Mutable<{ mode: string; }>} */

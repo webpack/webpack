@@ -2,7 +2,7 @@
 
 // V8 gives every closure of a scope one shared context: `payload` is only read
 // by `describe`, which is dropped, yet the kept `size` holds it alive.
-/** @cell */
+/** @type {InteriorMutable<(() => number)[]>} */
 const retained = [];
 
 module.exports.run = () => {

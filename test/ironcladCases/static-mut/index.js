@@ -9,7 +9,7 @@
 const counts = [0];
 counts.push(0);
 
-/** @cell */
+/** @type {InteriorMutable<number[]>} */
 const cache = [];
 
 module.exports.run = () => {

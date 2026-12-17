@@ -3,7 +3,7 @@
 // Module-level values, made once when this module loads: the module cache's.
 const EMPTY_ARRAY = [];
 const mergeCache = new WeakMap();
-/** @cell */
+/** @type {InteriorMutable<Set<{ compiler: string }>>} */
 const states = new Set();
 
 /**

@@ -4,7 +4,7 @@
 // outside. `@unsafe` on a function is `fn f() { unsafe { … } }`: safe to call,
 // its body unchecked for what Rust lifts there, and listed as having run.
 
-/** @mut */
+/** @type {Mutable<number[]>} */
 const counts = [];
 
 /**

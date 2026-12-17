@@ -9,7 +9,7 @@ module.exports.run = () => {
 		items.forEach((item) => {
 			item.seen = true;
 		});
-		items.forEach(/** @bm item */ (item) => {
+		items.forEach(/** @param {MutablyBorrowed<{ seen: boolean }>} item */ (item) => {
 			item.seen = false;
 		});
 	}

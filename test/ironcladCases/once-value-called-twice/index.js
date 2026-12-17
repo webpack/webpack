@@ -9,7 +9,7 @@
  * @param {(error: Error | null) => void} callback the caller's callback
  */
 const run = (failed, callback) => {
-	/** @once */
+	/** @type {Once<(error: Error | null) => void>} */
 	const finalCallback = (/** @type {Error | null} */ error) =>
 		callback(error);
 	if (failed) finalCallback(new Error("compile failed"));

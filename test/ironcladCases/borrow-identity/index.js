@@ -2,11 +2,11 @@
 
 // From lib/graph/ModuleGraph.js: a borrowed `module` is still the same object,
 // as `&T` is, to every comparison and lookup.
-/** @cell */
+/** @type {InteriorMutable<Set<{ id: number }>>} */
 const seen = new Set();
-/** @cell */
+/** @type {InteriorMutable<Map<{ id: number }, number>>} */
 const byModule = new Map();
-/** @cell */
+/** @type {InteriorMutable<{ id: number }[]>} */
 const order = [];
 
 /**

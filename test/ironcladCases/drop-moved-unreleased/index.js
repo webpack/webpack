@@ -21,7 +21,7 @@ class Watcher {
 	}
 }
 
-/** @cell */
+/** @type {InteriorMutable<Set<Watcher>>} */
 const registry = new Set();
 
 /**

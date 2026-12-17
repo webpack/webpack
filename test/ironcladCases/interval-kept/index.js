@@ -1,7 +1,7 @@
 "use strict";
 
 // An interval holds its callback, and everything it closes over, until cleared.
-/** @cell */
+/** @type {InteriorMutable<ReturnType<typeof setInterval>[]>} */
 const timers = [];
 
 module.exports.run = () => {

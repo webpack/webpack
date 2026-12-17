@@ -7,9 +7,9 @@ exports[`ironclad 1`] = `
 no violations
 
 function    parameter  kind        calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-27:15 read  counter    @borrow     3      3       0          0        0          0                -                    ended
-32:15 bump  counter    @borrowMut  3      3       0          -        0          0                -                    ended
+26:15 read  counter    @borrow     3      3       0          0        0          0                -                    ended
+31:15 bump  counter    @borrowMut  3      3       0          -        0          0                -                    ended
 
 site   kind           marker  allocated  alive after run  alive after dispose  verdict
-39:19  NewExpression  -       3          0                -                    freed"
+38:19  NewExpression  -       3          0                -                    freed"
 `;

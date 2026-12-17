@@ -8,7 +8,7 @@ class Compilation {
 	}
 
 	seal() {
-		/** @b */
+		/** @type {Borrowed<{ modules: number[] }>} */
 		const graph = this.graph;
 		return graph.modules.length + this.graph.modules.length;
 	}
@@ -17,7 +17,7 @@ class Compilation {
 module.exports.run = () => {
 	new Compilation().seal();
 	const options = { resolve: { alias: {} } };
-	/** @b */
+	/** @type {Borrowed<{ alias: Record<string, string> }>} */
 	const resolve = options.resolve;
 	void resolve.alias;
 	void options.resolve.alias;
