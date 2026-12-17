@@ -54,7 +54,8 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/next/archive-2/pages/.development-logs-2ac9e724502f3ba1f1de/input.js",
 			"swc minifier: fixture/projects/next/archive-2/pages/.dynamic-098d0d54bd014f190920/input.js",
 			"swc minifier: fixture/projects/next/.archive-4/pages/development-logs/link-with-no-prefetch-53313deb99cf94686856/input.js",
-			"swc minifier: fixture/projects/next/.archive-4/pages/development-logs/link-with-prefetch-false-13db3186d6589f014e19/input.js"
+			"swc minifier: fixture/projects/next/.archive-4/pages/development-logs/link-with-prefetch-false-13db3186d6589f014e19/input.js",
+			"swc minifier: fixture/issues/moment/1/input.js"
 		]
 	],
 	[
@@ -104,7 +105,8 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/next/46887/input.js",
 			"swc minifier: fixture/projects/next/archive-2/pages/._app-b4bcb0e52cac90b0d2d8/input.js",
 			"swc minifier: fixture/projects/wmr/archive-1/chunks/prerender.93c6f601/input.js",
-			"swc minifier: fixture/issues/7568/1/input.js"
+			"swc minifier: fixture/issues/7568/1/input.js",
+			"swc minifier: fixture/issues/10041/input.js"
 		]
 	],
 	[
@@ -155,11 +157,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"mangled-name choice: the same program with other mangled names, or one name given to other bindings",
-		[
-			"swc minifier: fixture/issues/10041/input.js",
-			"swc minifier: fixture/issues/moment/1/input.js",
-			"swc minifier: fixture/issues/vercel/006/input.js"
-		]
+		[]
 	],
 	[
 		"swc goes further than webpack on what terser's `block-scope` tests cover",
@@ -220,7 +218,8 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/jquery/12/input.js",
 			"swc minifier: fixture/issues/8643/input.js",
 			"swc minifier: fixture/projects/backbone/19/input.js",
-			"swc minifier: fixture/issues/firebase/dist/1/input.js"
+			"swc minifier: fixture/issues/firebase/dist/1/input.js",
+			"swc minifier: fixture/issues/vercel/006/input.js"
 		]
 	]
 ];

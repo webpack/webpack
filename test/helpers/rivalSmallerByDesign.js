@@ -153,7 +153,19 @@ const BY_DESIGN = [
 			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:0ddaacbd",
 			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:1e4702f5",
 			"swc minifier: fixture/issues/string-from-char-code-uint16/input.js",
-			"terser compress: issue-368/collapse"
+			"terser compress: issue-368/collapse",
+			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:619c6113",
+			"swc exec: issue_11517_class_method",
+			"swc exec: issue_8864_1",
+			"swc minifier: fixture/issues/12188/input.js",
+			"swc minifier: fixture/issues/6636/input.js",
+			"swc minifier: fixture/issues/7412/input.js",
+			"swc minifier: fixture/projects/backbone/7/input.js",
+			"terser compress: async/for_await_of",
+			"terser compress: async/for_await_of_2",
+			"terser compress: collapse_vars/collapse_vars_side_effects_2",
+			"terser compress: reduce_vars/issue_3140_1",
+			"terser compress: collapse_vars/collapse_vars_switch"
 		]
 	],
 	[

@@ -64,33 +64,18 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"`,` vs `;` statements: the same statements joined into one sequence where the rival writes them apart, or a sequence's expressions lifted out or kept in another order",
-		[
-			"swc minifier: fixture/projects/next/extra/if_return/.4/input.js",
-			"terser compress: collapse_vars/collapse_vars_switch"
-		]
+		["swc minifier: fixture/projects/next/extra/if_return/.4/input.js"]
 	],
 	[
 		"mangled-name choice: discounting renamed source identifiers changes webpack's frequency ranking, and the chosen short names gzip worse here",
 		[
-			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:619c6113",
-			"swc exec: issue_11517_class_method",
-			"swc exec: issue_8864_1",
 			"swc minifier: benches-full/d3.js",
-			"swc minifier: fixture/issues/12188/input.js",
-			"swc minifier: fixture/issues/6636/input.js",
-			"swc minifier: fixture/issues/7412/input.js",
-			"swc minifier: fixture/next/36127/2/3/input.js",
-			"swc minifier: fixture/projects/backbone/7/input.js",
-			"terser compress: collapse_vars/collapse_vars_side_effects_2",
-			"terser compress: reduce_vars/issue_3140_1"
+			"swc minifier: fixture/next/36127/2/3/input.js"
 		]
 	],
 	[
 		"mangled-name choice: the same program with other mangled names, or one name given to other bindings",
-		[
-			"terser compress: async/for_await_of",
-			"terser compress: async/for_await_of_2"
-		]
+		[]
 	],
 	[
 		"oxc goes further than webpack on what terser's `drop-unused` tests cover",
