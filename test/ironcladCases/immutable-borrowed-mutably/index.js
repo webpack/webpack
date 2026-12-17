@@ -3,8 +3,7 @@
 // Rust's "cannot borrow `stats` as mutable, as it is not declared as mutable".
 
 /**
- * @borrowMut stats
- * @param {{ built: number }} stats written
+ * @param {MutablyBorrowed<{ built: number }>} stats written
  */
 const bump = (stats) => {
 	stats.built++;

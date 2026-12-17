@@ -70,7 +70,7 @@ function canonical(node) {
 	const type = A.type(node);
 	let out = "";
 	if (type === NodeType.Element) {
-		/** @mut @type {CanonicalAttribute[]} */
+		/** @type {Mutable<CanonicalAttribute[]>} */
 		const attributes = [];
 		const count = A.fieldCount(Field.attributes, node);
 		for (let i = 0; i < count; i++) {

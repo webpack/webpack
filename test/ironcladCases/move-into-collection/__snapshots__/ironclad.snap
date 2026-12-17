@@ -2,9 +2,9 @@
 
 exports[`ironclad 1`] = `
 "move-into-collection/index.js
-  15:8  error[E0382]  \`block\` was used 1 time after its value moved into \`push\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving  use-after-move
-  27:8  error[E0382]  \`entry\` was used 1 time after its value moved into \`set\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving   use-after-move
-  38:8  error[E0382]  \`item\` was used 1 time after its value moved into \`add\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving    use-after-move
+  14:8  error[E0382]  \`block\` was used 1 time after its value moved into \`push\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving  use-after-move
+  26:8  error[E0382]  \`entry\` was used 1 time after its value moved into \`set\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving   use-after-move
+  37:8  error[E0382]  \`item\` was used 1 time after its value moved into \`add\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving    use-after-move
 
 ✖ 3 problems (3 errors, 0 warnings)
 
@@ -12,18 +12,18 @@ exports[`ironclad 1`] = `
 use after move [E0382]: 3 objects at 3 bindings
 
 function  parameter  kind     calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-65:6 add  item       @borrow  1      1       0          0        0          0                -                    ended
+63:6 add  item       @borrow  1      1       0          0        0          0                -                    ended
 
 site   kind              marker  allocated  alive after run  alive after dispose  verdict
 12:17  ArrayExpression   -       1          0                -                    freed
-15:16  ObjectExpression  -       1          0                -                    freed
-26:17  NewExpression     -       1          0                -                    freed
-27:16  ObjectExpression  -       1          0                -                    freed
-37:15  NewExpression     -       1          0                -                    freed
-38:15  ObjectExpression  -       1          0                -                    freed
-48:16  NewExpression     -       1          0                -                    freed
-49:14  ObjectExpression  -       1          0                -                    freed
-57:16  ArrayExpression   -       1          0                -                    freed
-75:14  NewExpression     -       1          0                -                    freed
-76:15  ObjectExpression  -       1          0                -                    freed"
+14:16  ObjectExpression  -       1          0                -                    freed
+25:17  NewExpression     -       1          0                -                    freed
+26:16  ObjectExpression  -       1          0                -                    freed
+36:15  NewExpression     -       1          0                -                    freed
+37:15  ObjectExpression  -       1          0                -                    freed
+47:16  NewExpression     -       1          0                -                    freed
+48:14  ObjectExpression  -       1          0                -                    freed
+56:16  ArrayExpression   -       1          0                -                    freed
+73:14  NewExpression     -       1          0                -                    freed
+74:15  ObjectExpression  -       1          0                -                    freed"
 `;

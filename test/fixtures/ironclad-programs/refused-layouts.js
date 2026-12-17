@@ -26,9 +26,8 @@ function unknowable(value, other) {
  */
 
 /**
- * @param {Holder} holder a holder
+ * @param {Borrowed<Holder>} holder a holder
  * @returns {void} rejected: E0594, only a number or boolean is a `Cell`
- * @borrow holder
  */
 function replaceInner(holder) {
 	holder.inner = { label: "b" };
@@ -42,27 +41,24 @@ class Box {
 }
 
 /**
- * @param {Either} value a value
+ * @param {Borrowed<Either>} value a value
  * @returns {i32} rejected: its members disagree on what `kind` is
- * @borrow value
  */
 function kindOf(value) {
 	return value === undefined ? 0 : 1;
 }
 
 /**
- * @param {Pending} value a value
+ * @param {Borrowed<Pending>} value a value
  * @returns {i32} rejected: a member's field has no type the compiler has
- * @borrow value
  */
 function pendingOf(value) {
 	return value === undefined ? 0 : 1;
 }
 
 /**
- * @param {Box} box a box
+ * @param {MutablyBorrowed<Box>} box a box
  * @returns {i32} rejected: E0506, a write while a copy of the borrow is used
- * @borrowMut box
  */
 function aliased(box) {
 	const alias = box;
@@ -213,9 +209,8 @@ function untyped() {
 }
 
 /**
- * @param {Holder} holder a holder
+ * @param {MutablyBorrowed<Holder>} holder a holder
  * @returns {void}
- * @borrowMut holder
  */
 const relabeled = (holder) => {
 	/** @bm */
@@ -227,9 +222,8 @@ const relabeled = (holder) => {
 };
 
 /**
- * @param {Holder} holder a holder
+ * @param {MutablyBorrowed<Holder>} holder a holder
  * @returns {void}
- * @borrowMut holder
  */
 const doubled = (holder) => {
 	holder.inner.label ||= "b";

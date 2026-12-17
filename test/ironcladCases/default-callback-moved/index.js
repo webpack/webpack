@@ -5,8 +5,7 @@
 // moved. Rust rejects `|item: T|` over `iter()` the same way.
 
 /**
- * @borrow items
- * @param {{ id: number }[]} items lent for the call
+ * @param {Borrowed<{ id: number }[]>} items lent for the call
  * @returns {number} the sum of their ids
  */
 const sum = (items) => {

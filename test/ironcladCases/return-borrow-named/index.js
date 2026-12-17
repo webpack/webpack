@@ -3,10 +3,8 @@
 // Naming the lifetime says which input the output borrows from.
 
 /**
- * @borrow left 'a
- * @borrow right
- * @param {{ id: number }} left one item
- * @param {{ id: number }} right another
+ * @param {Borrowed<{ id: number }, "a">} left one item
+ * @param {Borrowed<{ id: number }>} right another
  * @returns {{ id: number }} 'a `left`, when `right` agrees
  */
 const checked = (left, right) => {

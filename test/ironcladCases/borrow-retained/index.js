@@ -5,8 +5,7 @@
 const remembered = [];
 
 /**
- * @borrow input
- * @param {{ size: number }} input lent for the call
+ * @param {Borrowed<{ size: number }>} input lent for the call
  * @returns {number} its size
  */
 function measure(input) {

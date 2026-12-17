@@ -4,10 +4,8 @@
 // `first` has, yet `second` is handed back too: Rust's E0621.
 
 /**
- * @borrow first 'a
- * @borrow second
- * @param {{ id: number }} first one value
- * @param {{ id: number }} second another
+ * @param {Borrowed<{ id: number }, "a">} first one value
+ * @param {Borrowed<{ id: number }>} second another
  * @returns {{ id: number }} 'a whichever has the larger id
  */
 const larger = (first, second) => (first.id > second.id ? first : second);

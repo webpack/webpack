@@ -4,23 +4,20 @@
 // borrow on — a reborrow — are both what Rust allows.
 
 /**
- * @borrow state
- * @param {{ count: number }} state read
+ * @param {Borrowed<{ count: number }>} state read
  * @returns {number} the count
  */
 const read = (state) => state.count;
 
 /**
- * @borrowMut state
- * @param {{ count: number }} state written
+ * @param {MutablyBorrowed<{ count: number }>} state written
  */
 const bump = (state) => {
 	state.count++;
 };
 
 /**
- * @borrowMut state
- * @param {{ count: number }} state lent mutably, then reborrowed
+ * @param {MutablyBorrowed<{ count: number }>} state lent mutably, then reborrowed
  * @returns {number} the new count
  */
 const bumpTwice = (state) => {

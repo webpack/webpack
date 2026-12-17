@@ -5,8 +5,7 @@
 const buffers = [];
 
 /**
- * @borrowMut output
- * @param {number[]} output lent mutably for the call
+ * @param {MutablyBorrowed<number[]>} output lent mutably for the call
  */
 const fill = (output) => {
 	output.push(1);

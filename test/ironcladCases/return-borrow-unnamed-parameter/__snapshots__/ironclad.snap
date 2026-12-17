@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "return-borrow-unnamed-parameter/index.js
-  13:16  error[E0621]  \`larger\` handed back a borrowed parameter its \`@returns\` lifetime does not cover, 2 times; give \`second\` the lifetime \`'a\`: \`@borrow second 'a\`  returned-borrow-without-lifetime
+  11:16  error[E0621]  \`larger\` handed back a borrowed parameter its \`@returns\` lifetime does not cover, 2 times; give \`second\` the lifetime \`'a\`: \`@borrow second 'a\`  returned-borrow-without-lifetime
 
 ✖ 1 problem (1 error, 0 warnings)
 
@@ -10,10 +10,10 @@ exports[`ironclad 1`] = `
 returned borrow without lifetime [E0621]: 2 objects at 1 function
 
 function      parameter  kind        calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-13:17 larger  first      @borrow 'a  3      3       0          0        0          0                -                    handed back
-13:24 larger  second     @borrow     3      3       0          0        0          0                -                    handed back
+11:17 larger  first      @borrow 'a  3      3       0          0        0          0                -                    handed back
+11:24 larger  second     @borrow     3      3       0          0        0          0                -                    handed back
 
 site   kind              marker  allocated  alive after run  alive after dispose  verdict
-17:15  ObjectExpression  -       3          0                -                    freed
-17:26  ObjectExpression  -       3          0                -                    freed"
+15:15  ObjectExpression  -       3          0                -                    freed
+15:26  ObjectExpression  -       3          0                -                    freed"
 `;

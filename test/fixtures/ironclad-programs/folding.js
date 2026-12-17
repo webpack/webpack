@@ -32,11 +32,10 @@
  * @returns {string} what it is
  */
 /**
- * @param {string | number | boolean | Box} value a text, a number, a flag or a box
+ * @param {Borrowed<string | number | boolean | Box>} value a text, a number, a flag or a box
  * @param {boolean=} strict whether to be strict
  * @param {i32=} limit how far to read
  * @returns {string} what it is
- * @borrow value
  */
 const describe = (value, strict, limit) => {
 	const text = typeof value === "string" ? value : undefined;

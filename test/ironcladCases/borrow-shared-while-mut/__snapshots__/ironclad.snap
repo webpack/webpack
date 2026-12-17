@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "borrow-shared-while-mut/index.js
-  11:19  error[E0502]  \`describe\` borrowed \`state\` 3 times while a conflicting borrow was live; \`@borrowMut\` must be the only borrow  conflicting-borrow
+  10:19  error[E0502]  \`describe\` borrowed \`state\` 3 times while a conflicting borrow was live; \`@borrowMut\` must be the only borrow  conflicting-borrow
 
 ✖ 1 problem (1 error, 0 warnings)
 
@@ -10,11 +10,11 @@ exports[`ironclad 1`] = `
 conflicting borrow [E0502]: 3 objects in 1 parameter
 
 function        parameter  kind            calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-11:19 describe  state      @borrow         3      3       0          0        3          0                -                    conflicting borrow
-19:17 update    state      @borrowMut      3      3       0          -        0          0                -                    ended
-19:24 update    report     move (default)  3      3       0          -        0          0                -                    released
+10:19 describe  state      @borrow         3      3       0          0        3          0                -                    conflicting borrow
+17:17 update    state      @borrowMut      3      3       0          -        0          0                -                    ended
+17:24 update    report     move (default)  3      3       0          -        0          0                -                    released
 
 site   kind                     marker  allocated  alive after run  alive after dispose  verdict
-27:17  ObjectExpression         -       3          0                -                    freed
-28:17  ArrowFunctionExpression  -       3          0                -                    freed"
+25:17  ObjectExpression         -       3          0                -                    freed
+26:17  ArrowFunctionExpression  -       3          0                -                    freed"
 `;

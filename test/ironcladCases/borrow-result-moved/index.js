@@ -3,8 +3,7 @@
 // Moving what a live result borrows from is Rust's E0505.
 
 /**
- * @borrow items
- * @param {{ id: number }[]} items the items
+ * @param {Borrowed<{ id: number }[]>} items the items
  * @returns {{ id: number }} the first one
  */
 const first = (items) => items[0];

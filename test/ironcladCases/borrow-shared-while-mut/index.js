@@ -4,15 +4,13 @@
 // its original name and borrows it again.
 
 /**
- * @borrow state
- * @param {{ count: number }} state read
+ * @param {Borrowed<{ count: number }>} state read
  * @returns {string} a description
  */
 const describe = (state) => `count ${state.count}`;
 
 /**
- * @borrowMut state
- * @param {{ count: number }} state lent mutably for the call
+ * @param {MutablyBorrowed<{ count: number }>} state lent mutably for the call
  * @param {() => string} report called mid-update
  * @returns {string} the report
  */

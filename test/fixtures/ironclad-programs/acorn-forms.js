@@ -74,15 +74,14 @@ const makeWith = (Made, start) => {
 /** @typedef {Omit<Shape, "report"> & { depth?: i32 }} Box */
 
 /**
- * @param {Partial<Box>} box a box, perhaps partly given
+ * @param {Borrowed<Partial<Box>>} box a box, perhaps partly given
  * @returns {i32} its width and depth
- * @borrow box
  */
 const sizeOf = (box) =>
 	(box.width === undefined ? 0 : box.width) * 100 +
 	(box.depth === undefined ? 0 : box.depth);
 
-/** @mut @type {Box} */
+/** @type {Mutable<Box>} */
 const BOX = { width: 2, name: undefined, depth: undefined };
 
 let lenient = false;

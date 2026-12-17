@@ -17,7 +17,7 @@
  * @returns {number} its code, read after the move on the failing path: E0382
  */
 const report = (result, failed) => {
-	/** @mut @type {Log} */
+	/** @type {Mutable<Log>} */
 	const log = { last: null };
 	if (failed) {
 		log.last = result;
@@ -31,7 +31,7 @@ const report = (result, failed) => {
  * @returns {number} moved on one side, read on the other
  */
 const either = (result, failed) => {
-	/** @mut @type {Log} */
+	/** @type {Mutable<Log>} */
 	const log = { last: null };
 	if (failed) {
 		log.last = result;
@@ -47,7 +47,7 @@ const either = (result, failed) => {
  * @returns {number} the path that moves it returns first
  */
 const early = (result, failed) => {
-	/** @mut @type {Log} */
+	/** @type {Mutable<Log>} */
 	const log = { last: null };
 	if (failed) {
 		log.last = result;
@@ -61,7 +61,7 @@ const early = (result, failed) => {
  * @returns {number} given a new value before it is read
  */
 const renewed = (failed) => {
-	/** @mut @type {Log} */
+	/** @type {Mutable<Log>} */
 	const log = { last: null };
 	/** @mut */
 	let result = { code: 1 };
@@ -77,7 +77,7 @@ const renewed = (failed) => {
  * @returns {number} moved on one turn, read on the next: E0382
  */
 const looped = (count) => {
-	/** @mut @type {Log} */
+	/** @type {Mutable<Log>} */
 	const log = { last: null };
 	const result = { code: 1 };
 	/** @mut */
@@ -94,7 +94,7 @@ const looped = (count) => {
  * @returns {number} a number is copied, never moved
  */
 const counted = (failed) => {
-	/** @mut @type {{ last: number }} */
+	/** @type {Mutable<{ last: number }>} */
 	const log = { last: 0 };
 	const code = 1;
 	if (failed) log.last = code;
@@ -108,7 +108,7 @@ const counted = (failed) => {
  * @returns {T} a `@template` type is not known to move
  */
 const generic = (value, failed) => {
-	/** @mut @type {{ last: T | null }} */
+	/** @type {Mutable<{ last: T | null }>} */
 	const log = { last: null };
 	if (failed) log.last = value;
 	return value;

@@ -50,7 +50,7 @@ function notPair() {
  * @returns {i32} a value a map lends, read after the map changed
  */
 function changedWhileLent(key) {
-	/** @mut @type {Map<i32, i32[]>} */
+	/** @type {Mutable<Map<i32, i32[]>>} */
 	const lists = new Map();
 	const list = lists.get(key);
 	lists.set(key, [1]);
@@ -62,7 +62,7 @@ function changedWhileLent(key) {
  * @returns {i32} a value a map lends, read again after a loop changes the map
  */
 function changedInLoop(key) {
-	/** @mut @type {Map<i32, i32[]>} */
+	/** @type {Mutable<Map<i32, i32[]>>} */
 	const lists = new Map();
 	const list = lists.get(key);
 	let total = 0;

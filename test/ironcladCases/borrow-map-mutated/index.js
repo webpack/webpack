@@ -3,8 +3,7 @@
 // `set` writes to a shared borrow's internal slots.
 
 /**
- * @borrow lookup
- * @param {Map<string, number>} lookup lent for the call
+ * @param {Borrowed<Map<string, number>>} lookup lent for the call
  */
 const remember = (lookup) => {
 	lookup.set("seen", 1);

@@ -11,8 +11,7 @@ class Source {
 	}
 
 	/**
-	 * @borrow options
-	 * @param {{ minify: boolean }} options how to print it
+	 * @param {Borrowed<{ minify: boolean }>} options how to print it
 	 * @returns {string} what it prints
 	 */
 	print(options) {

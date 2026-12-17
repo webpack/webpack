@@ -3,8 +3,7 @@
 /** @import { i32, u8, u32 } from "../../../tooling/ironclad/numbers" */
 
 /**
- * @borrow column
- * @param {Int32Array} column numbers to add, borrowed
+ * @param {Borrowed<Int32Array>} column numbers to add, borrowed
  * @returns {i32} their sum
  */
 function sum(column) {

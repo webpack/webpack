@@ -36,25 +36,23 @@ class WordReader extends Reader {
  */
 
 /**
- * @param {Partial<Settings>} options what the caller gave
+ * @param {Borrowed<Partial<Settings>>} options what the caller gave
  * @returns {i32[] | null} a cache only Node.js keeps
  * @ironclad null
- * @borrow options
  */
 const cached = (options) => (options.found === undefined ? null : []);
 
 class Words {
 	/**
-	 * @param {Partial<Settings>} options what the caller gave, read as the parser reads its own
+	 * @param {Borrowed<Partial<Settings>>} options what the caller gave, read as the parser reads its own
 	 * @param {i32} step how far apart the starts are counted
-	 * @borrow options
 	 */
 	constructor(options, step) {
 		const fast = cached(options);
 		if (fast !== null) {
 			fast.push(step);
 		}
-		/** @unsafe @type {i32[] | undefined} */
+		/** @type {RawPointer<i32[] | undefined>} */
 		this._found = options.found;
 		/** @type {((reader: WordReader) => void) | null} */
 		this._onRead = options.onRead || null;

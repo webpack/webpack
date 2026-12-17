@@ -98,8 +98,7 @@ function kinds(which) {
  */
 function firstSquare(limit) {
 	/**
-	 * @type {f64[]}
-	 * @mut
+	 * @type {Mutable<f64[]>}
 	 */
 	const squares = [];
 	for (let i = 0; i < 10; i++) squares.push(i * i);

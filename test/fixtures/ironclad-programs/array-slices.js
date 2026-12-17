@@ -11,7 +11,7 @@
  * @returns {string} the copy's items, written out
  */
 const sliced = (count, start, end) => {
-	/** @mut @type {(number | null)[]} */
+	/** @type {Mutable<(number | null)[]>} */
 	const scratch = [null];
 	for (let i = 0; i < count; i++) scratch[i] = i * 1.5;
 	const copy = scratch.slice(start, end);
@@ -66,7 +66,7 @@ const unexpected = (at) => {
  * @returns {number} the last item, as `c ? x : this.unexpected()` reads one
  */
 const last = (count) => {
-	/** @mut @type {number[]} */
+	/** @type {Mutable<number[]>} */
 	const items = [];
 	for (let i = 0; i < count; i++) items.push(i * 3);
 	return items.length > 0 ? items[items.length - 1] : unexpected(count);

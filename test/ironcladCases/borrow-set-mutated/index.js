@@ -3,8 +3,7 @@
 // `add` writes to a shared borrow.
 
 /**
- * @borrow names
- * @param {Set<string>} names lent for the call
+ * @param {Borrowed<Set<string>>} names lent for the call
  * @returns {boolean} whether `main` was there
  */
 const ensureMain = (names) => {

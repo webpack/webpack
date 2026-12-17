@@ -3,8 +3,7 @@
 // The fix: the callback says it only borrows what it is handed.
 
 /**
- * @borrow items
- * @param {{ id: number }[]} items lent for the call
+ * @param {Borrowed<{ id: number }[]>} items lent for the call
  * @returns {number} the sum of their ids
  */
 const sum = (items) => {

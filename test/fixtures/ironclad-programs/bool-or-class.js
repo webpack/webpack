@@ -8,7 +8,7 @@
 
 /**
  * What a run saw, kept by the caller, the module and a tree alike.
- * @shared
+ * @implements {Shared}
  */
 class Log {
 	constructor() {

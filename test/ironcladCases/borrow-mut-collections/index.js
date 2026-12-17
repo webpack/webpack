@@ -3,12 +3,9 @@
 // A mutable borrow may write to every kind of collection.
 
 /**
- * @borrowMut lookup
- * @borrowMut names
- * @borrowMut date
- * @param {Map<string, number>} lookup lent mutably
- * @param {Set<string>} names lent mutably
- * @param {Date} date lent mutably
+ * @param {MutablyBorrowed<Map<string, number>>} lookup lent mutably
+ * @param {MutablyBorrowed<Set<string>>} names lent mutably
+ * @param {MutablyBorrowed<Date>} date lent mutably
  */
 const update = (lookup, names, date) => {
 	lookup.set("a", 1);

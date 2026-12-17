@@ -4,21 +4,17 @@
 // `'a` is known to outlive `'b`; without the bound it may not live long enough.
 
 /**
- * @borrow config 'a
- * @borrow options 'b
- * @param {{ v: number }} config one value
- * @param {{ v: number }} options another
+ * @param {Borrowed<{ v: number }, "a">} config one value
+ * @param {Borrowed<{ v: number }, "b">} options another
  * @returns {{ v: number }} 'b the larger
  */
 const unbounded = (config, options) =>
 	config.v > options.v ? config : options;
 
 /**
- * @borrow config 'a
- * @borrow options 'b
  * @outlives 'a 'b
- * @param {{ v: number }} config one value, living at least as long
- * @param {{ v: number }} options another
+ * @param {Borrowed<{ v: number }, "a">} config one value, living at least as long
+ * @param {Borrowed<{ v: number }, "b">} options another
  * @returns {{ v: number }} 'b the larger
  */
 const bounded = (config, options) => (config.v > options.v ? config : options);

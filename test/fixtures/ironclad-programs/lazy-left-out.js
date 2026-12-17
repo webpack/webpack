@@ -18,7 +18,7 @@ function unreached() {
  * @returns {string} its entry, made where it is missing: a string the map copies rather than lends
  */
 function entry(key) {
-	/** @mut @type {Map<string, string>} */
+	/** @type {Mutable<Map<string, string>>} */
 	const names = new Map();
 	for (let i = 0; i < 3; i++) {
 		let name = names.get(key);

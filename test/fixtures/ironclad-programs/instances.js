@@ -20,11 +20,9 @@ class Tally {
 }
 
 /**
- * @param {Tally} into what gains
- * @param {Tally} from what it gains
+ * @param {MutablyBorrowed<Tally>} into what gains
+ * @param {MutablyBorrowed<Tally>} from what it gains
  * @returns {void}
- * @borrowMut into
- * @borrowMut from
  */
 const move = (into, from) => {
 	into.count += from.count;
@@ -100,8 +98,7 @@ function lentField(value) {
 	/** @bm */
 	const items = LEFT.items;
 	items[1] = value;
-	/** @mut */
-	/** @type {i32[]} */
+	/** @type {Mutable<i32[]>} */
 	const list = [];
 	list.push(value);
 	return LEFT.items[1] + list.length;

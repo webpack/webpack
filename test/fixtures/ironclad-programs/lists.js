@@ -32,8 +32,7 @@ class Chunk {
 }
 
 /**
- * @borrowMut items
- * @param {i32[]} items numbers to sort in place
+ * @param {MutablyBorrowed<i32[]>} items numbers to sort in place
  * @returns {void}
  */
 function insertionSort(items) {
@@ -106,8 +105,7 @@ function triangle(rows) {
 	const grid = [[1]];
 	for (let row = 1; row < rows; row++) {
 		/**
-		 * @mut
-		 * @type {i32[]}
+		 * @type {Mutable<i32[]>}
 		 */
 		const line = [];
 		for (let column = 0; column <= row; column++) line.push(row + column);

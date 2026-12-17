@@ -10,8 +10,7 @@
  */
 const adjusted = (names) => {
 	/**
-	 * @type {Record<string, string>}
-	 * @mut
+	 * @type {Mutable<Record<string, string>>}
 	 */
 	const table = Object.create(null);
 	for (const name of names) table[name.toLowerCase()] = name;

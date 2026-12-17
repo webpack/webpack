@@ -7,24 +7,21 @@
 
 /**
  * @overload
- * @param {Uint8Array} array the column
+ * @param {Borrowed<Uint8Array>} array the column
  * @param {number} capacity the length it needs at least
  * @returns {Uint8Array} a longer copy
- * @borrow array
  */
 /**
  * @overload
- * @param {Int32Array} array the column
+ * @param {Borrowed<Int32Array>} array the column
  * @param {number} capacity the length it needs at least
  * @returns {Int32Array} a longer copy
- * @borrow array
  */
 /**
  * @template {Int32Array | Uint8Array} T
- * @param {T} array the column
+ * @param {Borrowed<T>} array the column
  * @param {number} capacity the length it needs at least
  * @returns {T} a longer copy
- * @borrow array
  */
 const grow = (array, capacity) => {
 	/** @mut */

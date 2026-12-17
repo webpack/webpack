@@ -20,23 +20,20 @@ const END = 3;
 /** @typedef {{ type: number, text: string, span: Span, closing: boolean}} MutableToken */
 
 /**
- * @param {WordToken | MarkToken} token a word or a mark: one of the layout's members
+ * @param {Borrowed<WordToken | MarkToken>} token a word or a mark: one of the layout's members
  * @returns {string} its text
- * @borrow token
  */
 const textOf = (token) => token.text;
 
 /**
- * @param {Token} token a token
+ * @param {Borrowed<Token>} token a token
  * @returns {token is MarkToken} whether it is a mark
- * @borrow token
  */
 const isMark = (token) => token.type === MARK;
 
 /**
- * @param {Token} token a token
+ * @param {Borrowed<Token>} token a token
  * @returns {void}
- * @borrow token
  */
 const markClosing = (token) => {
 	const mark = /** @type {MarkToken} */ (token);
@@ -52,9 +49,8 @@ const refuse = (part) => {
 };
 
 /**
- * @param {Token} token a token
+ * @param {Borrowed<Token>} token a token
  * @returns {string} what it reads as
- * @borrow token
  */
 function describe(token) {
 	if (token.type === WORD) {
@@ -74,8 +70,7 @@ function describe(token) {
  * @returns {string} each part read back through one reused token, and a copy of the first
  */
 function tokens(text, spaced) {
-	/** @mut */
-	/** @type {MutableToken} */
+	/** @type {Mutable<MutableToken>} */
 	const reused = {
 		type: END,
 		text: "",
@@ -83,8 +78,7 @@ function tokens(text, spaced) {
 		closing: false
 	};
 	let out = "";
-	/** @mut */
-	/** @type {string[]} */
+	/** @type {Mutable<string[]>} */
 	const kept = [];
 	for (const part of text.split(" ")) {
 		if (part === "") continue;
@@ -111,9 +105,8 @@ function tokens(text, spaced) {
 }
 
 /**
- * @param {MarkToken} mark a mark
+ * @param {Borrowed<MarkToken>} mark a mark
  * @returns {MarkToken | null} the mark without its leading `/`, `null` when nothing is left
- * @borrow mark
  */
 const unslashed = (mark) => {
 	if (mark.text === "/") return null;
@@ -121,9 +114,8 @@ const unslashed = (mark) => {
 };
 
 /**
- * @param {MarkToken} mark a mark, given a new one in its place as the HTML parser's modes do
+ * @param {Borrowed<MarkToken>} mark a mark, given a new one in its place as the HTML parser's modes do
  * @returns {string} what it reads as
- * @borrow mark
  */
 const shown = (mark) => {
 	if (mark.text.startsWith("/")) {
@@ -156,16 +148,14 @@ function marks(text) {
 const freshPlace = (parent) => ({ parent, before: 0 });
 
 /**
- * @param {Place | null | undefined} place a place, absent for none
+ * @param {Borrowed<Place | null | undefined>} place a place, absent for none
  * @returns {i32} its parent, `-1` for none
- * @borrow place
  */
 const parentOf = (place) => (place ? place.parent : -1);
 
 /**
- * @param {Place | null} place a place, `null` for none
+ * @param {Borrowed<Place | null>} place a place, `null` for none
  * @returns {i32} its parent, read where `undefined` is taken too
- * @borrow place
  */
 const passed = (place) => parentOf(place);
 
@@ -223,9 +213,8 @@ const sharedIf = (parent) => {
 };
 
 /**
- * @param {Place=} place a place, the shared one when left out
+ * @param {Borrowed<Place>=} place a place, the shared one when left out
  * @returns {i32} its parent
- * @borrow place
  */
 const placedAt = (place) => {
 	const chosen = place || chosenAt(9);

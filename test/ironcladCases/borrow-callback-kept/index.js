@@ -6,8 +6,7 @@ const { EventEmitter } = require("events");
 const bus = new EventEmitter();
 
 /**
- * @borrow listener
- * @param {() => void} listener lent for the call
+ * @param {Borrowed<() => void>} listener lent for the call
  */
 const notifyOnce = (listener) => {
 	bus.on("tick", listener);

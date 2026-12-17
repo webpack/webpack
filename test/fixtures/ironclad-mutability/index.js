@@ -2,7 +2,7 @@
 
 const { Base, fill } = require("./base");
 
-/** @shared */
+/** @implements {Shared} */
 class Words {
 	constructor() {
 		this.size = 0;
@@ -23,9 +23,9 @@ class Child extends Parent {
 		super();
 		/** @type {number[]} */
 		this.list = [];
-		/** @cell @type {number[]} */
+		/** @type {InteriorMutable<number[]>} */
 		this.cache = [];
-		/** @unsafe @type {number[]} */
+		/** @type {RawPointer<number[]>} */
 		this.raw = [];
 		/** @type {Words} */
 		this.words = new Words();

@@ -44,7 +44,7 @@ const lines = (text) => {
  * @returns {i32[]} that many zeros
  */
 const zeros = (size) => {
-	/** @mut @type {i32[]} */
+	/** @type {Mutable<i32[]>} */
 	const items = [];
 	for (let i = 0; i < size; i++) items.push(0);
 	return items;
@@ -56,7 +56,7 @@ const zeros = (size) => {
  * @returns {string} which context was found where, then the stack's tokens
  */
 const contexts = (tokens, popped) => {
-	/** @mut @type {Context[]} */
+	/** @type {Mutable<Context[]>} */
 	const stack = [];
 	for (let i = 0; i < tokens.length; i++) {
 		stack.push(new Context(tokens.charAt(i)));

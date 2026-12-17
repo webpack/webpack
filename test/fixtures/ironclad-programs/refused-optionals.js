@@ -18,8 +18,7 @@ class Point {
  */
 function found() {
 	/**
-	 * @type {Point[]}
-	 * @mut
+	 * @type {Mutable<Point[]>}
 	 */
 	const points = [];
 	points.push(new Point(1));

@@ -4,16 +4,14 @@
 // `/** @mut */` before a name marks just that one.
 
 /**
- * @mut entry
- * @param {{ state: string }} entry what to reset
+ * @param {Mutable<{ state: string }>} entry what to reset
  */
 const reset = (entry) => {
 	entry.state = "idle";
 };
 
 /**
- * @bm list
- * @param {number[]} list grown
+ * @param {MutablyBorrowed<number[]>} list grown
  */
 const grow = (list) => {
 	list.push(1);

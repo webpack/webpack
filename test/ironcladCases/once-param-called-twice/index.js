@@ -4,9 +4,8 @@
 // is what `FnOnce` forbids.
 
 /**
- * @once done
  * @param {boolean} failed whether the work failed
- * @param {(error: Error | null) => void} done called when the work ends
+ * @param {Once<(error: Error | null) => void>} done called when the work ends
  */
 const work = (failed, done) => {
 	if (failed) done(new Error("failed"));

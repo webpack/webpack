@@ -2,19 +2,19 @@
 
 exports[`ironclad 1`] = `
 "borrow-weak-collections-mutated/index.js
-  10:20  error[E0596]  \`fillCache\` wrote through \`cache\` in 3 calls, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing  mutated-borrow
-  18:19  error[E0596]  \`markSeen\` wrote through \`seen\` in 3 calls, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing    mutated-borrow
+  9:20   error[E0596]  \`fillCache\` wrote through \`cache\` in 3 calls, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing  mutated-borrow
+  16:19  error[E0596]  \`markSeen\` wrote through \`seen\` in 3 calls, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing    mutated-borrow
 
 ✖ 2 problems (2 errors, 0 warnings)
 
 --details
 mutated borrow [E0596]: 6 objects in 2 parameters
 
-function         parameter  kind     calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-10:20 fillCache  cache      @borrow  3      3       0          3        0          0                -                    mutated borrow
-18:19 markSeen   seen       @borrow  3      3       0          3        0          0                -                    mutated borrow
+function        parameter  kind     calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
+9:20 fillCache  cache      @borrow  3      3       0          3        0          0                -                    mutated borrow
+16:19 markSeen  seen       @borrow  3      3       0          3        0          0                -                    mutated borrow
 
 site   kind           marker  allocated  alive after run  alive after dispose  verdict
-24:13  NewExpression  -       3          0                -                    freed
-25:12  NewExpression  -       3          0                -                    freed"
+22:13  NewExpression  -       3          0                -                    freed
+23:12  NewExpression  -       3          0                -                    freed"
 `;

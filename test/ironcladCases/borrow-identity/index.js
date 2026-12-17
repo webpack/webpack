@@ -10,10 +10,8 @@ const byModule = new Map();
 const order = [];
 
 /**
- * @borrow module
- * @borrow connection
- * @param {{ id: number }} module the module
- * @param {{ module: { id: number } }} connection a connection to it
+ * @param {Borrowed<{ id: number }>} module the module
+ * @param {Borrowed<{ module: { id: number } }>} connection a connection to it
  * @returns {number} how many ways it was recognized
  */
 const recognize = (module, connection) => {

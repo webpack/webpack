@@ -25,8 +25,7 @@ class Store {
 }
 
 /**
- * @borrow store
- * @param {Store} store reached from its own module, which Rust allows
+ * @param {Borrowed<Store>} store reached from its own module, which Rust allows
  * @returns {number} how many it keeps
  */
 const size = (store) => store._items.length;

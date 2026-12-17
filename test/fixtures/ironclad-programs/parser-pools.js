@@ -23,9 +23,8 @@ const KEYWORDS = {
 
 class Scanner {
 	/**
-	 * @param {Partial<Settings>} given what a caller gave
+	 * @param {Borrowed<Partial<Settings>>} given what a caller gave
 	 * @param {boolean} module whether the source is a module
-	 * @borrow given
 	 */
 	constructor(given, module) {
 		const edition = editionOf(given);
@@ -50,7 +49,7 @@ class Scanner {
  * @returns {string} each word, `!` after a keyword, then `*` when reserved words are allowed
  */
 const scan = (text, edition, module, reserved) => {
-	/** @mut @type {Partial<Settings>} */
+	/** @type {Mutable<Partial<Settings>>} */
 	const given = { edition: edition === 3 ? 3 : 5, reserved };
 	if (edition === 0) given.edition = "latest";
 	const scanner = new Scanner(given, module);
@@ -86,7 +85,7 @@ class Slot {
  * @property {number} depth how many are in use
  */
 
-/** @mut @type {Pool<Slot>} */
+/** @type {Mutable<Pool<Slot>>} */
 const SLOTS = { records: [], depth: 0 };
 
 /**

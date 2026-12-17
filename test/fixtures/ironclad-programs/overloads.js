@@ -13,10 +13,9 @@ const NAMES = ["a", "b", "c"];
 const GROUP = new Set(["b", "c"]);
 
 /**
- * @param {number[] | undefined} map the marks so far, none at first
+ * @param {Mutable<number[] | undefined>} map the marks so far, none at first
  * @param {i32} at where a mark is
  * @returns {number[]} the marks, with it
- * @mut map
  */
 const marked = (map, at) => {
 	if (map === undefined) map = [];
@@ -66,9 +65,8 @@ const loud = shout;
  * @returns {boolean} whether one of them is a name
  */
 /**
- * @param {string | Set<string>} target a name, or names
+ * @param {Borrowed<string | Set<string>>} target a name, or names
  * @returns {boolean} whether it, or one of them, is a name
- * @borrow target
  */
 const among = (target) => {
 	const set = typeof target === "string" ? null : target;
@@ -89,9 +87,8 @@ const among = (target) => {
  * @returns {string} whether one of them is a name, said
  */
 /**
- * @param {string | Set<string>} target a name, or names
+ * @param {Borrowed<string | Set<string>>} target a name, or names
  * @returns {string} whether it, or one of them, is a name, said: each copy calls its own copy of `among`
- * @borrow target
  */
 const said = (target) => (among(target) ? "yes" : "no");
 
@@ -120,10 +117,9 @@ const weighed = (text, weigh) => (weigh === undefined ? text.length : -1);
  * @returns {number} how many
  */
 /**
- * @param {string | Set<string>} target a text, or texts
+ * @param {Borrowed<string | Set<string>>} target a text, or texts
  * @param {Hooks=} hooks what weighs a text
  * @returns {number} its weight, or how many
- * @borrow target
  */
 const weight = (target, hooks = {}) =>
 	typeof target === "string" ? weighed(target, hooks.measure) : target.size;

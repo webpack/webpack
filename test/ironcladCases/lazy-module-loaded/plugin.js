@@ -7,8 +7,7 @@ const mergeCache = new WeakMap();
 const states = new Set();
 
 /**
- * @bm compiler
- * @param {{ name: string }} compiler the compiler applying the plugin
+ * @param {MutablyBorrowed<{ name: string }>} compiler the compiler applying the plugin
  * @returns {unknown[]} its cached options, if any
  */
 module.exports = (compiler) => {

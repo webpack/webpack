@@ -65,7 +65,7 @@ const settle = (given) => {
  * @returns {string} the options filled in
  */
 const settled = (edition, strict, name) => {
-	/** @mut @type {Partial<Draft>} */
+	/** @type {Mutable<Partial<Draft>>} */
 	const given = { strict };
 	if (edition === 1) given.edition = "latest";
 	else if (edition > 1) given.edition = edition;
@@ -93,10 +93,9 @@ class Counter {
 	}
 
 	/**
-	 * @param {Step} step the step taken
+	 * @param {Borrowed<Step>} step the step taken
 	 * @returns {void}
 	 * @mut this
-	 * @borrow step
 	 */
 	take(step) {
 		this.count += step.name.length;
@@ -106,10 +105,9 @@ class Counter {
 
 class DoubleCounter extends Counter {
 	/**
-	 * @param {Step} step the step taken
+	 * @param {Borrowed<Step>} step the step taken
 	 * @returns {void}
 	 * @mut this
-	 * @borrow step
 	 */
 	take(step) {
 		super.take(step);

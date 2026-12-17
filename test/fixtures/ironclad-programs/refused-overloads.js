@@ -10,9 +10,8 @@
  * @returns {i32} its length
  */
 /**
- * @param {string | i32[]} value a text, or numbers
+ * @param {Borrowed<string | i32[]>} value a text, or numbers
  * @returns {i32} how many it holds
- * @borrow value
  */
 const sized = (value) => {
 	if (typeof value === "string") return value.length;
@@ -53,10 +52,9 @@ function replaced() {
  * @returns {i32} its length
  */
 /**
- * @param {string} value a text
+ * @param {Borrowed<string>} value a text
  * @param {boolean} strict whether to be strict
  * @returns {i32} its length when strict
- * @borrow value
  */
 const strictly = (value, strict) => (strict ? value.length : 0);
 
