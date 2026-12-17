@@ -67,6 +67,10 @@ testReference("Markdown reference fidelity", () => {
 	let renderReference = () => {
 		throw new Error("Reference renderer was not loaded");
 	};
+	/** @type {(source: string, options: MarkdownParseOptions) => string} */
+	let renderProfile = () => {
+		throw new Error("Profile renderer was not loaded");
+	};
 	/** @type {(testCase: MarkdownCorpusCase) => string} */
 	let renderPublished = () => {
 		throw new Error("Published renderer was not loaded");
@@ -82,9 +86,27 @@ testReference("Markdown reference fidelity", () => {
 		parserDifference = reference.parserDifference;
 		compareReference = reference.compare;
 		renderReference = reference.render;
+		renderProfile = reference.renderProfile;
 		renderPublished = reference.renderPublished;
 		canonicalHtml = reference.canonicalHtml;
 	});
+	it.each([
+		"review-rule-three-consumed-run",
+		"review-definition-title-parentheses",
+		"review-list-html-lazy-fence"
+	])(
+		"rejects micromark's incorrect tree for the independent %s profile",
+		(name) => {
+			const source = fixture("markdown", name);
+			const raw = parseReference(source, {});
+			expect(parserDifference(source, raw, {})).not.toBeNull();
+			expect(parserDifference(source, toMdast(source), {})).toBeNull();
+			expect(renderProfile(source, {})).toBe(
+				compareReference(source, toMdast(source), {}).html
+			);
+			expect(renderProfile(source, {})).not.toBe(renderReference(source, {}));
+		}
+	);
 
 	it("keeps code whitespace significant in the published HTML comparison", () => {
 		const html = loadMarkdownCorpus().cases[0].html;
@@ -93,10 +115,12 @@ testReference("Markdown reference fidelity", () => {
 		);
 	});
 	it("keeps URLs significant in the published HTML comparison", () => {
-		const html = renderReference(
-			fixture("markdown", "reference-entity-escaped-ampersand-url"),
-			{}
+		const source = fixture(
+			"markdown",
+			"reference-entity-escaped-ampersand-url"
 		);
+		expect(renderProfile(source, {})).toBe(renderReference(source, {}));
+		const html = renderReference(source, {});
 		expect(canonicalHtml(html)).not.toBe(
 			canonicalHtml(html.replace('href="', 'href="changed'))
 		);

@@ -1,12 +1,38 @@
 "use strict";
 
-const { mdastFirstDiff } = require("./markdownMdast");
+const fs = require("fs");
+const path = require("path");
 
 /** @import { MarkdownParseOptions } from "../../lib/markdown/syntax-parser.js" */
 /** @import { DefaultTreeAdapterTypes } from "parse5" */
 /** @import { MarkdownCorpusCase } from "./markdownCorpus.js" */
 /** @import { MdastNode } from "./markdownMdast.js" */
-/** @typedef {{ tree: import("mdast").Root, html: string, difference: string | null }} MarkdownComparison */
+/** @typedef {{ tree: MdastNode, html: string, difference: string | null }} MarkdownComparison */
+
+/** @type {{ cases: { issue: number, name: string, fixture?: string, verifiedPrints?: string[] }[] }} */
+const issueAudit = require("../fixtures/markdown/_shared/micromark-issues.json");
+const {
+	parseCommonmark,
+	renderCommonmark,
+	semanticTree
+} = require("./markdownCommonmark");
+const { mdastFirstDiff } = require("./markdownMdast");
+
+/** @type {Set<string>} */
+const independentInputs = new Set();
+for (const entry of issueAudit.cases) {
+	if (![162, 241, 245].includes(entry.issue)) continue;
+	const file = path.join(
+		__dirname,
+		"../fixtures/markdown",
+		entry.fixture || `_shared/micromark-issues/${entry.name}`,
+		"index.md"
+	);
+	independentInputs.add(fs.readFileSync(file, "utf8"));
+	for (const printed of entry.verifiedPrints || []) {
+		independentInputs.add(printed);
+	}
+}
 
 /**
  * @param {import("mdast").Nodes} node a reference node
@@ -46,7 +72,7 @@ const normalizeHtml = (html) => {
 
 /**
  * Load the ESM reference packages once for a Markdown suite.
- * @returns {Promise<{ parse: (source: string, options: MarkdownParseOptions) => import("mdast").Root, parserDifference: (source: string, actual: MdastNode, options: MarkdownParseOptions) => string | null, compare: (source: string, actual: MdastNode, options: MarkdownParseOptions) => MarkdownComparison, render: (source: string, options: MarkdownParseOptions) => string, renderPublished: (testCase: MarkdownCorpusCase) => string, canonicalHtml: (source: string) => string }>} the reference parsers and renderer
+ * @returns {Promise<{ parse: (source: string, options: MarkdownParseOptions) => import("mdast").Root, parserDifference: (source: string, actual: MdastNode, options: MarkdownParseOptions) => string | null, compare: (source: string, actual: MdastNode, options: MarkdownParseOptions) => MarkdownComparison, render: (source: string, options: MarkdownParseOptions) => string, renderProfile: (source: string, options: MarkdownParseOptions) => string, renderPublished: (testCase: MarkdownCorpusCase) => string, canonicalHtml: (source: string) => string }>} the reference parsers and renderer
  */
 const loadMarkdownReference = async () => {
 	const [
@@ -138,6 +164,16 @@ const loadMarkdownReference = async () => {
 		);
 	};
 	/**
+	 * Use the same exact regression profiles for tree and browser comparisons.
+	 * @param {string} source Markdown
+	 * @param {MarkdownParseOptions} options fixture options
+	 * @returns {string} independently rendered HTML for registered regressions
+	 */
+	const renderProfile = (source, options) =>
+		independentInputs.has(source)
+			? normalizeHtml(renderCommonmark(source))
+			: render(source, options);
+	/**
 	 * WORKAROUND(micromark): old interruption state crosses new containers after
 	 * paragraphs and indented code. This test-only profile proves full trees and
 	 * exact HTML with independent prefix and suffix references.
@@ -152,6 +188,15 @@ const loadMarkdownReference = async () => {
 	 * @returns {MarkdownComparison} one exact tree and HTML profile
 	 */
 	const compare = (source, actual, options) => {
+		// Exact regression inputs use an independent oracle for known micromark defects.
+		if (independentInputs.has(source)) {
+			const tree = parseCommonmark(source);
+			return {
+				tree,
+				html: renderProfile(source, options),
+				difference: mdastFirstDiff(semanticTree(actual), tree)
+			};
+		}
 		const expected = parse(source, options);
 		const difference = mdastFirstDiff(actual, expected);
 		const raw = { tree: expected, html: render(source, options), difference };
@@ -249,6 +294,7 @@ const loadMarkdownReference = async () => {
 		parse,
 		compare,
 		render,
+		renderProfile,
 		/**
 		 * @param {string} source Markdown
 		 * @param {MdastNode} actual native semantic tree

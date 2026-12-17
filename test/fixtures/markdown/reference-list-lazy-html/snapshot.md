@@ -14,9 +14,10 @@ Root[0,56]
         children: Text[2,3] value="a"
       children[1]: List[6,15]
         children: ListItem[6,15]
-          children[0]: Paragraph[8,10]
-            children: Text[8,9] value="b"
-          children[1]: Html[10,15] value="</x>\n"
+          children: Paragraph[8,15]
+            children[0]: Text[8,9] value="b"
+            children[1]: Text[9,10] value="\n"
+            children[2]: Html[10,14] value="</x>"
     children[1]: ListItem[16,34]
       children[0]: Paragraph[18,20]
         children: Text[18,19] value="a"

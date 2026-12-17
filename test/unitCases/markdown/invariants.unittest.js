@@ -166,12 +166,12 @@ describe("Markdown syntax — invariants", () => {
 					)
 				).toEqual([]);
 			});
-			// Markdown runs as the HTML it renders to: micromark renders the source
+			// Markdown runs as the HTML it renders to: the reference renders the source
 			// and each print, and only HTML that differs is laid out in a browser, so
 			// whitespace HTML collapses passes and a changed structure or text fails.
 			if (rendersReference && behavior.length > 0) {
 				it("renders as its source when printed", async () => {
-					const { render, canonicalHtml } = reference;
+					const { renderProfile, canonicalHtml } = reference;
 					/** @type {{ preset: string, report: Report }[]} */
 					const findings = [];
 					for (const one of behavior) {
@@ -185,8 +185,8 @@ describe("Markdown syntax — invariants", () => {
 								dialect: given.dialect,
 								frontmatter: given.frontmatter
 							});
-						const before = render(source, read);
-						const after = render(code, read);
+						const before = renderProfile(source, read);
+						const after = renderProfile(code, read);
 						if (canonicalHtml(after) === canonicalHtml(before)) continue;
 						const reports = await renders.difference(before, after);
 						// A marked source past the budget would hold nothing.

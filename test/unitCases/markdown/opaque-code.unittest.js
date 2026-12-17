@@ -79,14 +79,15 @@ describe("Markdown literal code in containers", () => {
 	});
 });
 
-/** @type {string[]} */
+/** @type {[string, boolean][]} */
 const htmlFlowCases = [
-	"review-quote-list-html-lazy-fence",
-	"review-list-html-lazy-fence",
-	"review-list-html-lazy-leading-indent",
-	"review-list-html-lazy-partial-indent",
-	"review-list-html-lazy-nested",
-	"review-list-html-proper-partial-tab"
+	["review-quote-list-html-lazy-fence", false],
+	["review-list-html-lazy-fence", false],
+	["review-list-html-lazy-leading-indent", false],
+	["review-list-html-lazy-partial-indent", false],
+	["review-list-html-lazy-nested", false],
+	["micromark-lazy-setext-html", true],
+	["review-list-html-proper-partial-tab", true]
 ];
 
 /** @type {Set<number>} */
@@ -97,40 +98,56 @@ const htmlFlowParents = new Set([
 ]);
 
 describe("Markdown literal HTML flow in lists", () => {
-	it.each(htmlFlowCases)("keeps HTML flow opaque in %s", (name) => {
-		const source = fixture("markdown", name);
-		const document = parser.parseMarkdown(source);
-		/** @type {[number, number][]} */
-		const flow = [];
-		/** @type {{ node: Node, parent: number }[]} */
-		const pending = [{ node: document, parent: NodeType.Root }];
-		while (pending.length > 0) {
-			const current = pending.pop();
-			if (current === undefined) break;
-			const type = A.type(current.node);
-			if (type === NodeType.Html && htmlFlowParents.has(current.parent)) {
-				flow.push(A.range(current.node));
-			}
-			for (const node of A.children(current.node)) {
-				pending.push({ node, parent: type });
-			}
-		}
-		expect(flow.length).toBeGreaterThan(0);
-		/** @type {[string, number, number][]} */
-		const insideFlow = [];
-		const end = parser.tokenize(source, 0, {
-			enter: (_input, type, start, end) => {
-				if (
-					inlineKinds.has(type) &&
-					flow.some(([from, to]) => start < to && end > from)
-				) {
-					insideFlow.push([parser.TOKEN_NAME.get(type) || "", start, end]);
+	it.each(htmlFlowCases)(
+		"classifies inline and flow HTML in %s",
+		(name, expectFlow) => {
+			const source = fixture("markdown", name);
+			const document = parser.parseMarkdown(source);
+			/** @type {[number, number][]} */
+			const flow = [];
+			/** @type {[number, number][]} */
+			const inline = [];
+			/** @type {{ node: Node, parent: number }[]} */
+			const pending = [{ node: document, parent: NodeType.Root }];
+			while (pending.length > 0) {
+				const current = pending.pop();
+				if (current === undefined) break;
+				const type = A.type(current.node);
+				if (type === NodeType.Html && htmlFlowParents.has(current.parent)) {
+					flow.push(A.range(current.node));
+				}
+				if (type === NodeType.Html && current.parent === NodeType.Paragraph) {
+					inline.push(A.range(current.node));
+				}
+				for (const node of A.children(current.node)) {
+					pending.push({ node, parent: type });
 				}
 			}
-		});
-		expect(end).toBe(source.length);
-		expect(insideFlow).toEqual([]);
-	});
+			if (expectFlow) expect(flow.length).toBeGreaterThan(0);
+			else {
+				expect(flow).toEqual([]);
+				expect(inline.length).toBeGreaterThan(0);
+			}
+			/** @type {[string, number, number][]} */
+			const insideFlow = [];
+			/** @type {[number, number][]} */
+			const inlineTokens = [];
+			const end = parser.tokenize(source, 0, {
+				enter: (_input, type, start, end) => {
+					if (type === TokenType.htmlText) inlineTokens.push([start, end]);
+					if (
+						inlineKinds.has(type) &&
+						flow.some(([from, to]) => start < to && end > from)
+					) {
+						insideFlow.push([parser.TOKEN_NAME.get(type) || "", start, end]);
+					}
+				}
+			});
+			expect(end).toBe(source.length);
+			expect(insideFlow).toEqual([]);
+			for (const range of inline) expect(inlineTokens).toContainEqual(range);
+		}
+	);
 });
 
 /** @type {{ name: string, code: [number, number][], emphasis: [number, number][], data: [number, number][], lists?: [number, number][] }[]} */

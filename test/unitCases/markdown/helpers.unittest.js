@@ -93,6 +93,7 @@ const controlledReference = (parserMismatch) => {
 		parse: unusedReference,
 		parserDifference: unusedReference,
 		render: unusedReference,
+		renderProfile: unusedReference,
 		renderPublished: unusedReference,
 		canonicalHtml: unusedReference,
 		compare: (source) => ({

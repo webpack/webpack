@@ -12,10 +12,12 @@ Root[0,74]
   children[1]: Paragraph[38,42]
     children: LinkReference[38,41] name="a" value="a"
       children: Text[39,40] value="a"
-  children[2]: Definition[43,69] name="b" value="b" url[48,52] title[54,67]
+  children[2]: Paragraph[43,69]
+    children[0]: Text[43,59] value="[b]: /url (first"
+    children[1]: Text[59,60] value="\n"
+    children[2]: Text[60,68] value="(second)"
   children[3]: Paragraph[70,74]
-    children: LinkReference[70,73] name="b" value="b"
-      children: Text[71,72] value="b"
+    children: Text[70,73] value="[b]"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -25,7 +27,8 @@ Root[0,74]
 
 [a]
 
-[b]: /url "first&#10;(second"
+[b]: /url (first
+(second)
 
 [b]
 ```
