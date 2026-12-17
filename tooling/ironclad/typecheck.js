@@ -19,6 +19,7 @@ const {
 	MARKER_REGEXP,
 	RAW_FIELD_REGEXP,
 	SHARED_CLASS_REGEXP,
+	fieldMarker,
 	marker,
 	namedMarkers,
 	typeMarker,
@@ -87,10 +88,25 @@ const overloadsBefore = (code, comments, position) => {
  * @param {string} code the source
  * @param {{ type: string, start: number, end: number }[]} comments its comments, in order
  * @param {number} position where the declaration starts
- * @param {string=} wanted the marker, `mut` (Rust's `mut`) or `borrowMut` (`&mut`)
+ * @param {string} wanted the marker, `mut` (Rust's `mut`) or `borrowMut` (`&mut`)
+ * @param {number=} init where its value starts: the wrapper of a cast there marks it too
  * @returns {boolean} whether one of them marks it so
  */
-const markedMut = (code, comments, position, wanted = "mut") => {
+const markedMut = (code, comments, position, wanted, init) => {
+	// `const err = /** @type {Mutable<T>} *\/ (new SyntaxError(text))`.
+	if (init !== undefined) {
+		for (let index = comments.length - 1; index >= 0; index--) {
+			const comment = comments[index];
+			if (comment.end > init) continue;
+			if (
+				/^[\s(]*$/.test(code.slice(comment.end, init)) &&
+				typeMarker(code.slice(comment.start, comment.end)) === wanted
+			) {
+				return true;
+			}
+			break;
+		}
+	}
 	const markers = new RegExp(MARKER_REGEXP.source, "g");
 	for (let index = comments.length - 1; index >= 0; index--) {
 		const comment = comments[index];
@@ -3909,7 +3925,15 @@ const checkNumbers = (code, filename, facts) => {
 						if (facts) {
 							facts.types.set(rangeKey(site, id), type);
 							// `@mut` on a module's own binding is Rust's `static mut`.
-							if (markedMut(code, comments, site.start(statement))) {
+							if (
+								markedMut(
+									code,
+									comments,
+									site.start(statement),
+									"mut",
+									site.start(init)
+								)
+							) {
 								facts.mutable.add(rangeKey(site, id));
 							}
 						}
@@ -6828,15 +6852,23 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				case NodeType.VariableDeclaration: {
 					const count = site.fieldCount(Field.declarations, node);
-					const declared =
+					const written =
 						count === 1
-							? typeIn(
-									types.tagType(
-										docBefore(code, comments, site.start(node)),
-										"type"
-									)
+							? types.tagType(
+									docBefore(code, comments, site.start(node)),
+									"type"
 								)
 							: null;
+					// `{ taken: Piece, span: Mutable<Span> }` on a pattern marks each name: its
+					// value keeps the type its initializer gives.
+					const declared =
+						written === null ||
+						(site.type(
+							site.field(0, Field.id, site.field(0, Field.declarations, node))
+						) === NodeType.ObjectPattern &&
+							written.trimStart().startsWith("{"))
+							? null
+							: typeIn(written);
 					for (let i = 0; i < count; i++) {
 						const declarator = site.field(i, Field.declarations, node);
 						const id = site.field(0, Field.id, declarator);
@@ -6885,12 +6917,44 @@ const checkNumbers = (code, filename, facts) => {
 							site.type(id) === NodeType.ObjectPattern ||
 							site.type(id) === NodeType.ArrayPattern
 						) {
+							const at = init === 0 ? undefined : site.start(init);
 							const lentMutably = markedMut(
 								code,
 								comments,
 								site.start(node),
-								"borrowMut"
+								"borrowMut",
+								at
 							);
+							const mutable = markedMut(
+								code,
+								comments,
+								site.start(node),
+								"mut",
+								at
+							);
+							// `{ taken: Piece, span: Mutable<Span> }`: each field's wrapper marks its name.
+							const doc = docBefore(code, comments, site.start(node));
+							/** @type {Map<number, string>} */
+							const keys = new Map();
+							if (site.type(id) === NodeType.ObjectPattern) {
+								for (
+									let i = 0;
+									i < site.fieldCount(Field.properties, id);
+									i++
+								) {
+									const property = site.field(i, Field.properties, id);
+									const key = site.field(0, Field.key, property);
+									if (
+										site.type(property) === NodeType.Property &&
+										site.type(key) === NodeType.Identifier
+									) {
+										keys.set(
+											site.start(site.field(0, Field.value, property)),
+											site.name(key)
+										);
+									}
+								}
+							}
 							for (const [name, type] of patternTypes(
 								id,
 								declared === null ? value.type : declared
@@ -6898,7 +6962,14 @@ const checkNumbers = (code, filename, facts) => {
 								scopes[scopes.length - 1].set(site.name(name), type);
 								if (facts) {
 									facts.types.set(rangeKey(site, name), type);
-									if (lentMutably) facts.lentMutably.add(rangeKey(site, name));
+									const key = keys.get(site.start(name));
+									const own = key === undefined ? null : fieldMarker(doc, key);
+									if (lentMutably || own === "borrowMut") {
+										facts.lentMutably.add(rangeKey(site, name));
+									}
+									if (mutable || own === "mut") {
+										facts.mutable.add(rangeKey(site, name));
+									}
 								}
 							}
 							continue;
@@ -6948,10 +7019,13 @@ const checkNumbers = (code, filename, facts) => {
 							}
 							if (facts) {
 								facts.types.set(rangeKey(site, id), type);
-								if (markedMut(code, comments, site.start(node))) {
+								const at = init === 0 ? undefined : site.start(init);
+								if (markedMut(code, comments, site.start(node), "mut", at)) {
 									facts.mutable.add(rangeKey(site, id));
 								}
-								if (markedMut(code, comments, site.start(node), "borrowMut")) {
+								if (
+									markedMut(code, comments, site.start(node), "borrowMut", at)
+								) {
 									facts.lentMutably.add(rangeKey(site, id));
 								}
 							}
