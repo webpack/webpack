@@ -650,7 +650,7 @@ Rust writes `&T`: `@param {Borrowed<T>} x` is `@borrow x`,
 A second argument names a lifetime, `Borrowed<T, "a">` as `&'a T`, on a
 parameter, what `@returns` gives or a binding, `InteriorMutable<T, "static">`
 as Rust's `static`; `Once<F>` is `@once`, Rust's `FnOnce`, and a closure
-cast `/** @type {MoveClosure<F>} */ (() => …)` is `/** @move */`, Rust's
+cast `/** @type {Move<F>} */ (() => …)` is `/** @move */`, Rust's
 `move ||`. A
 field typed `RawPointer<T>` is `@unsafe`, `*mut T`, and one typed
 `InteriorMutable<T>`, in a class or a `@typedef`, is `@cell`; a class with
