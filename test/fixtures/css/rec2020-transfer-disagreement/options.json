@@ -1,0 +1,16 @@
+[
+	{
+		"mode": "minify",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"convertApproximateColors": true,
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"environment": { "browsers": ["chrome 90"] },
+		"behavior": true
+	}
+]
