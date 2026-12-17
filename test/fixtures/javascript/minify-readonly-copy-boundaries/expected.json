@@ -5,7 +5,7 @@
 		"presets": [
 			"default"
 		],
-		"why": "known gap: removing primitive copies changes the source characters ranked for mangling on another pass"
+		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
 	},
 	{
 		"relation": "second pass",
