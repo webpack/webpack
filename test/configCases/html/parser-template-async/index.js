@@ -1,4 +1,5 @@
-import pageSource from "./page.html";
+// The sync case's page, so the html sweeps see one copy of it.
+import pageSource from "../parser-template/page.html";
 import quoteAttributes from "../_helpers/quoteAttributes.mjs";
 const page = quoteAttributes(pageSource);
 
