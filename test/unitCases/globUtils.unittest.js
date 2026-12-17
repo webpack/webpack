@@ -1,22 +1,21 @@
 "use strict";
 
 // WHY: where this matcher stands when the glob tools disagree, and why:
-//   `..`     matched literally — resolving it names another file through a
-//            symlink, where `dir/link/../b` is the `b` beside the link's target
-//   `.` `//` collapsed with a trailing `/`, since all three name the same file
+//   `.` `//` `..` collapsed as `path.matchesGlob` does, though through a
+//            symlink `dir/link/../b` is the `b` beside the link's target
 //   `[!a]`   a negated class, as POSIX reads it — picomatch takes `!` for a
 //            member unless asked for `{ posix: true }`, which fast-glob does
 //   `!(a)`   "not exactly a", so `ab` matches — picomatch and tiny-glob test a
 //            prefix instead and reject it
 //   `!(@(a))` still a negation — minimatch, and so `path.matchesGlob`, matches
 //            every name once a group nests inside the alternatives
-//   `{a,[b,c]}` two alternatives, since a `,` in a class is a member — as
-//            `braces` and picomatch read it, where bash and minimatch split it
+//   `{a,b}`  expanded as `path.matchesGlob` does, so `{a,[b,c]}` is `a`, `[b`
+//            and `c]` — except `[{]`, a literal `{`, since Node.js has no escape
 //   `*`      never an empty segment, and `a/**` is not `a` itself
 //   case     always sensitive — `path.matchesGlob` reads it off the host, so it
 //            ignores case on macOS and Windows
 //
-// The corpus below therefore stays lowercase and skips `..`, so that comparing
+// The corpus below therefore stays lowercase, so that comparing
 // it against `path.matchesGlob` answers the same on every host.
 
 const path = require("path");
@@ -57,8 +56,6 @@ const effectivePattern = (pattern) => {
 	}
 	return effective;
 };
-
-const PARENT_SEGMENT_REGEXP = /(?:^|\/)\.\.(?:\/|$)/;
 
 const PATTERNS = [
 	"**/*.css",
@@ -790,13 +787,6 @@ describe("globUtils", () => {
 				for (const pattern of PATTERNS) {
 					const match = createMatcher(pattern);
 					for (const testedPath of PATHS) {
-						// `..` is the one construct we read differently, above
-						if (
-							PARENT_SEGMENT_REGEXP.test(pattern) ||
-							PARENT_SEGMENT_REGEXP.test(testedPath)
-						) {
-							continue;
-						}
 						// `\` is a separator here, which is how `path.win32` reads it
 						const platform = testedPath.includes("\\")
 							? path.win32
@@ -845,15 +835,144 @@ describe("globUtils", () => {
 			expect(createMatcher(".")("./.")).toBe(true);
 		});
 
-		it("matches a `..` segment literally, where path.matchesGlob resolves it", () => {
-			// `dir/link/../b.js` is `b.js` beside the symlink's target, not
-			// `dir/b.js`, so resolving `..` in a matcher answers about a file the
-			// caller did not name
-			expect(createMatcher("/a/b.js")("/a/../a/b.js")).toBe(false);
-			expect(createMatcher("**/a/../b.js")("/b.js")).toBe(false);
-			// what the pattern says is still what it matches
+		it("resolves a `..` segment as path.matchesGlob does", () => {
+			expect(createMatcher("/a/b.js")("/a/../a/b.js")).toBe(true);
+			expect(createMatcher("/a/x/../b.js")("/a/b.js")).toBe(true);
+			expect(createMatcher("/a/*/../b.js")("/a/b.js")).toBe(true);
 			expect(createMatcher("/a/../a/b.js")("/a/../a/b.js")).toBe(true);
+			// each `**/../<a>/<b>` doubles the globs, so too many is un-compilable
+			expect(createPathGlobMatcher(`/a${"/**/../b/c".repeat(11)}`)).toBeNull();
+			// a `..` after `**`, `..` or a drive stays
+			expect(createMatcher("/a/**/../b.js")("/a/b.js")).toBe(false);
+			expect(createMatcher("/../b.js")("/../b.js")).toBe(true);
+			expect(createMatcher("C:/../b.js")("C:/../b.js")).toBe(true);
+			// `**/../<a>/<b>` is either `../<a>/<b>` or `**/<a>/<b>`
+			expect(createMatcher("/a/b/**/../c/d.js")("/a/c/d.js")).toBe(true);
+			expect(createMatcher("/a/b/**/../c/d.js")("/a/b/x/c/d.js")).toBe(true);
+			expect(createMatcher("/a/b/**/../c/d.js")("/a/x/c/d.js")).toBe(false);
 		});
+
+		it("expands braces as path.matchesGlob does", () => {
+			/** @type {[string, string, boolean][]} */
+			const cases = [
+				["/a/{1..3}.js", "/a/2.js", true],
+				["/a/{01..10..3}.js", "/a/04.js", true],
+				["/a/{3..1}.js", "/a/2.js", true],
+				["/a/{a..e..2}.js", "/a/c.js", true],
+				["/a/{a..e..2}.js", "/a/b.js", false],
+				["/a/{-1..1}.js", "/a/-1.js", true],
+				["/a/{b}.js", "/a/{b}.js", true],
+				["/a/{b}.js", "/a/b.js", false],
+				["/a/{}.js", "/a/{}.js", true],
+				["/a/${b,c}.js", "/a/${b,c}.js", true],
+				["/a/{b}c,d}.js", "/a/d.js", true],
+				["/a/{,b}.js", "/a/.js", true],
+				["/{,}", "/", true],
+				["/", "/", true],
+				["/a/{b,{c,d}}.js", "/a/d.js", true],
+				["/a/{x,[y,z]}", "/a/z]", true],
+				["/a/{-05..5..5}", "/a/-05", true],
+				["/a/{-05..5..5}", "/a/00", false],
+				["/a/{Z..a}", "/a/_", true],
+				["/a/{Z..a}", "/a/", true],
+				["/{}a", "/{}a", true],
+				["/a/{{b,c}", "/a/{b", true],
+				["/a/{b,{c}", "/a/{c", false],
+				["/a/{b,c}}", "/a/b}", true],
+				["/a/{a}b,c}{x}", "/a/a}b{x}", true],
+				["/a/[{]b,c}", "/a/{b,c}", true],
+				["/a/[{]b,c}", "/a/b", false]
+			];
+			for (const [pattern, file, expected] of cases) {
+				expect(createMatcher(pattern)(file)).toBe(expected);
+			}
+		});
+
+		itAlignsWithNode(
+			"resolves `..` and expands braces the way path.matchesGlob does",
+			() => {
+				const patterns = [
+					"/a/*/../b",
+					"/a/**/../b",
+					"/a/b/**/../c/d",
+					"/a/{1..3}",
+					"/a/{-05..5..5}",
+					"/a/{Z..a}",
+					"/a/{b}",
+					"/a/{}",
+					"/{}{a,b}",
+					"/a/${b,c}",
+					"/a/{b}c,d}",
+					"/a/{b,c}d}e",
+					"/a/{,b}",
+					"/a/{b,}",
+					"/{,}",
+					"/a/{{b}}",
+					"/a/{{b,c}}",
+					"/a/x{,b}{c,}",
+					"/a/{b}{c,d}",
+					"/a/{{b}c,d}",
+					"/a/{b{c,d}}",
+					"/a/{{b,c}",
+					"/a/{b,{c}",
+					"/a/}{b,c}",
+					"/a/{b,c}{",
+					"/a/{b,[c,d]}",
+					"/a/{${b,c}}",
+					"/a/{${b,c}}d"
+				];
+				const paths = [
+					"/",
+					"/a",
+					"/a/",
+					"/a/b",
+					"/a/c",
+					"/a/d",
+					"/a/1",
+					"/a/-05",
+					"/a/_",
+					"/a/{b}",
+					"/a/{}",
+					"/{}a",
+					"/a/${b,c}",
+					"/a/b}c",
+					"/a/d}",
+					"/a/bd}e",
+					"/a/{b,c}",
+					"/a/x",
+					"/a/xbc",
+					"/a/{{b}}",
+					"/a/{b}c",
+					"/a/bc",
+					"/a/{b",
+					"/a/{c",
+					"/a/}b",
+					"/a/b{",
+					"/a/[c",
+					"/a/d]",
+					"/a/../b",
+					"/a/x/../b",
+					"/b",
+					"/a/b/x/c/d",
+					"/a/c/d",
+					"a/..",
+					"/a/{${b,c}}",
+					"/a/{${b,c}}d"
+				];
+				/** @type {string[]} */
+				const mismatches = [];
+				for (const pattern of patterns) {
+					const match = createMatcher(pattern);
+					for (const file of paths) {
+						const expected = path.posix.matchesGlob(file, pattern);
+						if (match(file) !== expected) {
+							mismatches.push(`${pattern} vs ${file}: expected ${expected}`);
+						}
+					}
+				}
+				expect(mismatches).toEqual([]);
+			}
+		);
 
 		it("supports extended globs", () => {
 			expect(createMatcher("**/+(a|b).js")("x/ab.js")).toBe(true);
@@ -898,8 +1017,10 @@ describe("globUtils", () => {
 			expect(createMatcher("**/@([]|]|c).js")("x/|.js")).toBe(true);
 			expect(createMatcher("**/@([]|]|c).js")("x/c.js")).toBe(true);
 			expect(createMatcher("**/{a,[],]b}.js")("x/]b.js")).toBe(true);
-			expect(createMatcher("**/{a,[],]b}.js")("x/,b.js")).toBe(true);
-			expect(createMatcher("**/{a,[b,c]}.js")("x/,.js")).toBe(true);
+			// a brace list splits at every `,`, as `path.matchesGlob` reads it
+			expect(createMatcher("**/{a,[],]b}.js")("x/,b.js")).toBe(false);
+			expect(createMatcher("**/{a,[b,c]}.js")("x/,.js")).toBe(false);
+			expect(createMatcher("**/{a,[b,c]}.js")("x/[b.js")).toBe(true);
 			// `?` is one character, never a separator
 			expect(createMatcher("**/a?c/x.js")("a/c/x.js")).toBe(false);
 			// `!(a)` is "not exactly a", so it matches `ab`
@@ -959,6 +1080,13 @@ describe("globUtils", () => {
 
 		it("returns null for an un-compilable pattern", () => {
 			expect(createPathGlobMatcher("**/[z-a].js")).toBeNull();
+		});
+
+		it("keeps a leading `{}` literal in a `./` prefix pattern", () => {
+			const regexp = createPathGlobPrefixRegExp("./{}{a,b}", "/p");
+			expect(regexp.test("/p/{}a/x")).toBe(true);
+			expect(regexp.test("/p/{}b/")).toBe(true);
+			expect(regexp.test("/p/a/")).toBe(false);
 		});
 
 		it("treats a pattern whose braces expand to too many globs as un-compilable", () => {
