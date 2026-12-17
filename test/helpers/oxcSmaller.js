@@ -40,9 +40,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc joins a var hoisted out of an unreachable labeled tail with the assignment that follows",
-		[
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_no_op_labelled_statement:0b6582b2"
-		]
+		[]
 	],
 	[
 		"`,` vs `;` statements: the same statements joined into one sequence where the rival writes them apart, or a sequence's expressions lifted out or kept in another order",
