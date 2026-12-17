@@ -77,10 +77,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc goes further than webpack on what terser's `conditionals` tests cover",
-		[
-			"terser compress: conditionals/ifs_5",
-			"terser compress: conditionals/ifs_same_consequent"
-		]
+		["terser compress: conditionals/ifs_5"]
 	],
 	[
 		"oxc goes further than webpack on what terser's `if_return` tests cover",
