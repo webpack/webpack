@@ -10,6 +10,7 @@
 			"normalizeUrlAttributes": false,
 			"removeOptionalTags": false
 		},
-		"renderEmbeddedSource": "builtin"
+		"renderEmbeddedSource": "builtin",
+		"behavior": true
 	}
 ]

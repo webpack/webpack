@@ -1,6 +1,7 @@
 [
 	{
 		"mode": "minify",
-		"removeRedundantAttributes": "all"
+		"removeRedundantAttributes": "all",
+		"behavior": true
 	}
 ]

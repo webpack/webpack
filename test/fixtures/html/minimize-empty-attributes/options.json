@@ -1,6 +1,7 @@
 [
 	{
 		"mode": "minify",
-		"removeEmptyAttributes": true
+		"removeEmptyAttributes": true,
+		"behavior": true
 	}
 ]

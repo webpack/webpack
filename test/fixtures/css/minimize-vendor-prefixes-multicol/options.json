@@ -5,6 +5,7 @@
 			"browsers": [
 				"firefox 51"
 			]
-		}
+		},
+		"behavior": true
 	}
 ]

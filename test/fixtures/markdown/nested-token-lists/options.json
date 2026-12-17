@@ -1,0 +1,10 @@
+[
+	{
+		"mode": "beautify",
+		"behavior": true
+	},
+	{
+		"mode": "minify",
+		"behavior": true
+	}
+]

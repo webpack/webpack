@@ -1,6 +1,7 @@
 [
 	{
 		"mode": "minify",
-		"charset": false
+		"charset": false,
+		"behavior": true
 	}
 ]

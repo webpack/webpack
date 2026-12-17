@@ -5,6 +5,7 @@
 			"browsers": [
 				"chrome 120"
 			]
-		}
+		},
+		"behavior": true
 	}
 ]

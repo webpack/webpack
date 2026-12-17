@@ -2,6 +2,7 @@
 	{
 		"mode": "minify",
 		"removeEmptyAttributes": true,
-		"renderEmbeddedSource": "builtin"
+		"renderEmbeddedSource": "builtin",
+		"behavior": true
 	}
 ]

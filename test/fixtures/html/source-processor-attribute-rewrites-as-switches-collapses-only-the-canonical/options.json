@@ -1,5 +1,6 @@
 [
 	{
-		"mode": "minify"
+		"mode": "minify",
+		"behavior": true
 	}
 ]

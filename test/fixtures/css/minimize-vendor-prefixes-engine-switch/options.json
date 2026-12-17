@@ -5,6 +5,7 @@
 			"browsers": [
 				"opera 15"
 			]
-		}
+		},
+		"behavior": true
 	}
 ]

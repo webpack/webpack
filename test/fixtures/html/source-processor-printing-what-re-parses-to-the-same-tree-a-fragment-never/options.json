@@ -5,7 +5,8 @@
 	},
 	{
 		"mode": "minify",
-		"fragmentContext": "div"
+		"fragmentContext": "div",
+		"behavior": true
 	},
 	{
 		"mode": "minify",

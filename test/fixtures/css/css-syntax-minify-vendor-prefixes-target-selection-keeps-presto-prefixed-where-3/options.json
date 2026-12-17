@@ -5,7 +5,8 @@
 			"browsers": [
 				"op_mob 12.1"
 			]
-		}
+		},
+		"behavior": true
 	},
 	{
 		"mode": "minify",

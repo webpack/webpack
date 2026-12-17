@@ -5,6 +5,7 @@
 			"comments": {
 				"regexp": "keep:"
 			}
-		}
+		},
+		"behavior": true
 	}
 ]

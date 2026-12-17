@@ -15,6 +15,7 @@
 			"shortenNumbers": false,
 			"shortenSelectors": false,
 			"shortenValues": false
-		}
+		},
+		"behavior": true
 	}
 ]

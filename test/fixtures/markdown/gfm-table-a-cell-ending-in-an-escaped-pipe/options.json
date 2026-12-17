@@ -1,1 +1,7 @@
-[{ "mode": "minify", "dialect": "gfm" }]
+[
+	{
+		"mode": "minify",
+		"dialect": "gfm",
+		"behavior": true
+	}
+]
