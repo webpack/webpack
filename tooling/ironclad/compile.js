@@ -1235,8 +1235,19 @@ const withCompiledBodies = (written) => {
 	 * @param {number} fn the function
 	 */
 	const take = (site, owner, fn) => {
-		const value = tagged.get(owner);
-		if (value === undefined) return;
+		const tag = tagged.get(owner);
+		if (tag === undefined) return;
+		// `CompiledAs<T, typeof f>`: `f` called with the function's own arguments.
+		const called = /^typeof\s+([A-Za-z_$][\w$]*)$/.exec(tag);
+		/** @type {string[]} */
+		const names = [];
+		for (let i = 0; i < site.fieldCount(Field.params, fn); i++) {
+			const param = site.field(i, Field.params, fn);
+			if (site.type(param) === NodeType.Identifier) {
+				names.push(site.name(param));
+			}
+		}
+		const value = called === null ? tag : `${called[1]}(${names.join(",")})`;
 		const body = site.field(0, Field.body, fn);
 		bodies.push([
 			site.start(body),
