@@ -1,7 +1,7 @@
 "use strict";
 
 module.exports = {
-	findBundle() {
-		return ["./first.js", "./second.js"];
+	findBundle(index, options) {
+		return [`./${options.name}/first.js`, `./${options.name}/second.js`];
 	}
 };

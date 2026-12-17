@@ -9,8 +9,5 @@ module.exports = {
 	target: "node",
 	cache: {
 		type: "memory"
-	},
-	experiments: {
-		topLevelAwait: true
 	}
 };
