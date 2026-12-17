@@ -148,9 +148,67 @@ const TYPED_ARRAY_BUFFER_REGEXP =
 
 /**
  * @param {string} type a JSDoc type
- * @returns {string} it without the ownership wrappers around it, `Borrowed<Node>` as `Node`, and a typed array without its buffer argument
+ * @returns {{ typescript: string, compiled: string } | null} what `CompiledAs<T, U>` around the whole type says: `T` to TypeScript, `U` to ironclad
+ */
+const compiledAsOf = (type) => {
+	const found = /^\s*CompiledAs\s*<([^]*)>\s*$/.exec(type);
+	if (found === null) return null;
+	let depth = 0;
+	for (let index = 0; index < found[1].length; index++) {
+		const char = found[1][index];
+		if ("<({[".includes(char)) {
+			depth++;
+		} else if (">)}]".includes(char) && found[1][index - 1] !== "=") {
+			if (--depth < 0) return null;
+		} else if (char === "," && depth === 0) {
+			return {
+				typescript: found[1].slice(0, index).trim(),
+				compiled: found[1].slice(index + 1).trim()
+			};
+		}
+	}
+	return null;
+};
+
+/**
+ * Each JSDoc block whose `@returns {CompiledAs<T, V>}` names a constant `V`:
+ * the function compiles as returning it, as `@ironclad V` says.
+ * @param {string} code a source
+ * @returns {{ value: string, end: number }[]} each constant, and where its block ends
+ */
+const compiledValues = (code) => {
+	/** @type {{ value: string, end: number }[]} */
+	const found = [];
+	if (!code.includes("CompiledAs")) return found;
+	for (const block of code.matchAll(/\/\*\*(?:[^*]|\*(?!\/))*\*\//g)) {
+		const returns = /@returns?\s*(?=\{)/.exec(block[0]);
+		if (returns === null) continue;
+		const open = returns.index + returns[0].length;
+		const end = braceEnd(block[0], open);
+		if (end === -1) continue;
+		const compiledAs = compiledAsOf(block[0].slice(open + 1, end - 1));
+		if (
+			compiledAs !== null &&
+			/^(?:null|undefined|true|false|-?\d+(?:\.\d+)?)$/.test(
+				compiledAs.compiled
+			)
+		) {
+			found.push({
+				value: compiledAs.compiled,
+				end: block.index + block[0].length
+			});
+		}
+	}
+	return found;
+};
+
+/**
+ * @param {string} type a JSDoc type
+ * @returns {string} it without the ownership wrappers around it, `Borrowed<Node>` as `Node`, `CompiledAs<T, U>` as `T`, and a typed array without its buffer argument
  */
 const withoutOwnership = (type) => {
+	const compiledAs = compiledAsOf(type);
+	if (compiledAs !== null) return withoutOwnership(compiledAs.typescript);
 	let inner = type;
 	for (
 		let found = ownershipOf(inner);
@@ -280,6 +338,8 @@ module.exports = {
 	RAW_FIELD_REGEXP,
 	SHARED_CLASS_REGEXP,
 	STATIC_LIFETIME,
+	compiledAsOf,
+	compiledValues,
 	fieldMarker,
 	lifetimeOf,
 	marker,

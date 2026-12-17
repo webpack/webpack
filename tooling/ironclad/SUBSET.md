@@ -183,6 +183,12 @@ lets go of the old, a borrowing one borrows it.
 A function tagged `@ironclad <value>` compiles as returning that value, as
 Rust's `#[cfg]` picks code per target: Node.js runs its body, a fast path
 WebAssembly has no way to write, and compiled code takes the fallback. A
+constant is written in its type instead, `@returns {CompiledAs<boolean,
+false>}`: `CompiledAs<T, U>` is `T` to TypeScript and `U` to ironclad, so
+`@typedef {CompiledAs<RegExp, WordList>} WordsRegExp` says what
+`@ironclad WordList` on the typedef does, and `@satisfies {CompiledAs<symbol,
+T>}` what `@ironclad T` on a slot's `Symbol` does. Only an expression,
+`@ironclad wordList(words)`, stays a tag. A
 module `let` of an object may start as a constant `null`, `NO_CACHE`, and is
 allocated on first use.
 
