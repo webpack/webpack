@@ -5244,6 +5244,28 @@ describe("ironclad/ownership types", () => {
 		).toBe("mut");
 	});
 
+	it("reads what a type compiles as, and a function's constant result, from `CompiledAs<T, U>`", () => {
+		expect(
+			markers.compiledAsOf("CompiledAs<Map<string, () => void>, number>")
+		).toEqual({
+			typescript: "Map<string, () => void>",
+			compiled: "number"
+		});
+		expect(markers.compiledAsOf("Borrowed<Node>")).toBeNull();
+		expect(markers.withoutOwnership("CompiledAs<RegExp | null, null>")).toBe(
+			"RegExp | null"
+		);
+		const code = [
+			"/** @returns {CompiledAs<boolean, false>} whether */",
+			"const fast = () => true;",
+			"/** @returns {CompiledAs<string, WordList>} not a constant */",
+			'const other = () => "";'
+		].join("\n");
+		expect(
+			markers.compiledValues(code).map(({ value, end }) => [value, end])
+		).toEqual([["false", code.indexOf("*/") + 2]]);
+	});
+
 	it("reads a raw pointer, a shared class and a cell field from their types", () => {
 		expect(markers.typeMarker("/** @type {RawPointer<Tokenizer>} */")).toBe(
 			"unsafe"

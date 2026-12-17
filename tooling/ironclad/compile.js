@@ -18,6 +18,7 @@ const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
 const { HEAP_START } = require("./heap");
 const { BITS, LOW, STRING, VALUE } = require("./maps");
+const { compiledValues } = require("./markers");
 const { MAXIMUM_PAGES } = require("./memory");
 const { mutatingMethods } = require("./mutability");
 const { foldConstants, regexpProgram } = require("./regexp-program");
@@ -1192,7 +1193,9 @@ const requiredFiles = (source, at) => {
  * @returns {string} it with those bodies replaced
  */
 const withCompiledBodies = (written) => {
-	if (!written.includes("@ironclad ")) return written;
+	if (!written.includes("@ironclad ") && !written.includes("CompiledAs<")) {
+		return written;
+	}
 	let source = written;
 	// `obj[kText]` of a module's `const kText = Symbol("text")` reads the field
 	// `$kText`: one character for another, so offsets and lines stay.
@@ -1216,6 +1219,13 @@ const withCompiledBodies = (written) => {
 		after.lastIndex = doc.lastIndex;
 		const next = after.exec(source);
 		if (next !== null) tagged.set(next.index, found[1]);
+	}
+	// `@returns {CompiledAs<boolean, false>}` says the same as `@ironclad false`.
+	for (const { value, end } of compiledValues(source)) {
+		const after = /\S/g;
+		after.lastIndex = end;
+		const next = after.exec(source);
+		if (next !== null) tagged.set(next.index, value);
 	}
 	/** @type {[number, number, string, boolean][]} */
 	const bodies = [];

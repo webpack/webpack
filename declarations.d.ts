@@ -76,6 +76,9 @@ type RawPointer<T> = T;
 type Once<F> = F;
 // Rust's `Rc`: a class every holder shares, `@implements {Shared}`.
 interface Shared {}
+// What Ironclad compiles a type as, `T` to TypeScript: a tree node is its id,
+// `CompiledAs<Node, number>`, and a function's result a constant, `CompiledAs<boolean, false>`.
+type CompiledAs<T, _Compiled> = T;
 
 /**
  * What a loader keeps between its pitch and normal phase, by key. webpack keeps

@@ -13,7 +13,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { withoutOwnership } = require("./markers");
+const { compiledAsOf, withoutOwnership } = require("./markers");
 
 /**
  * @typedef {object} Property
@@ -183,7 +183,13 @@ const fileTypes = (filename) => {
 		if (found === null) continue;
 		const name = /^\s*([A-Za-z_$][\w$]*)/.exec(comment.slice(found[1]));
 		if (name === null) continue;
-		types.aliases.set(name[1], found[0]);
+		// `CompiledAs<T, U>`: TypeScript's `T`, compiled as `U`, as `@ironclad U` says.
+		const compiledAs = compiledAsOf(found[0]);
+		types.aliases.set(
+			name[1],
+			compiledAs === null ? found[0] : compiledAs.typescript
+		);
+		if (compiledAs !== null) types.compiled.set(name[1], compiledAs.compiled);
 		// `@cell field`, or a field typed `InteriorMutable<T>`: Rust's `Cell`, a
 		// field written through a shared borrow.
 		const cells = [
