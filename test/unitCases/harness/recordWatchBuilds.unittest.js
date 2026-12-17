@@ -34,11 +34,20 @@ describe("recordWatchBuilds", () => {
 
 	beforeEach(() => {
 		directory = fs.mkdtempSync(path.join(os.tmpdir(), "record-watch-builds-"));
-		fs.writeFileSync(path.join(directory, "entry.js"), "export default 1;\n");
+		fs.writeFileSync(
+			path.join(directory, "entry.js"),
+			'import { value } from "./value.js";\nexport default value();\n'
+		);
+		fs.writeFileSync(
+			path.join(directory, "value.js"),
+			"export function value() {\n\treturn Math.random();\n}\n"
+		);
 		compiler = webpack({
 			context: directory,
 			entry: "./entry.js",
-			mode: "development",
+			// Concatenation replaces the entry with a module that has no source.
+			mode: "production",
+			optimization: { minimize: false },
 			devtool: false,
 			output: { path: path.join(directory, "dist") }
 		});
@@ -60,14 +69,15 @@ describe("recordWatchBuilds", () => {
 		await compiler.hooks.watchRun.promise(compiler);
 		await run(compiler);
 		expect(builds.describe()).toMatch(
-			/^Builds since the step was written \(a loader's output never matches disk\):\n {2}compiler 0, started \d+ ms after the write: modified \["entry\.js"\], removed \["gone\.js"\]\n {4}read entry\.js [\da-f]{8}$/
+			/^Builds since the step was written \(a loader's output never matches disk\):\n {2}compiler 0, started \d+ ms after the write: modified \["entry\.js"\], removed \["gone\.js"\]\n {4}read entry\.js [\da-f]{8}\n {4}read value\.js [\da-f]{8}$/
 		);
 
-		fs.writeFileSync(entry, "export default 2;\n");
+		const value = path.join(directory, "value.js");
+		fs.writeFileSync(value, "export function value() {}\n");
 		expect(builds.describe()).toMatch(
-			/\n {4}read entry\.js ([\da-f]{8}), disk now has (?!\1)[\da-f]{8}$/
+			/\n {4}read value\.js ([\da-f]{8}), disk now has (?!\1)[\da-f]{8}$/
 		);
-		fs.unlinkSync(entry);
+		fs.unlinkSync(value);
 		expect(builds.describe()).toMatch(/, disk now has deleted$/);
 
 		builds.reset();
