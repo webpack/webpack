@@ -2,7 +2,7 @@
 
 exports[`errors 1`] = `
 Array [
-  "Module build failed (from processResult hook):
+  "Module build failed (from html template):
 Error: The \`template\` html parser option must return a string.",
 ]
 `;

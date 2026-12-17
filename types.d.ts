@@ -14427,21 +14427,22 @@ declare interface HtmlParseOptions {
 }
 declare abstract class HtmlParser extends Parser<HtmlNormalModule> {
 	magicCommentContext: ContextImport;
-	template?: (source: string, context: HtmlTemplateContext) => string;
+	template?: (
+		source: string,
+		context: HtmlTemplateContext
+	) => string | Promise<string>;
 	fragmentContext?: string;
 	sourcesByTag: SourceTable;
 
 	/**
 	 * Runs the `template` option over the source and returns the transformed
-	 * html. Called from HtmlModulesPlugin's `processResult`, where the return
-	 * value becomes the module's stored source so the parser (which records
-	 * dependency offsets against it) and the generator (which renders from
-	 * `module.originalSource()`) stay in agreement.
+	 * html. Called from `parse`, which stores the result as the module's source
+	 * so the dependency offsets and the generator's render base agree.
 	 */
 	applyTemplate(
 		source: string | Buffer,
 		module: HtmlNormalModule
-	): string | Buffer;
+	): string | Buffer | Promise<string>;
 }
 
 /**
@@ -14525,9 +14526,12 @@ declare interface HtmlParserOptions {
 		  )[];
 
 	/**
-	 * Transform the raw source before the html parser extracts dependencies. Receives the source string and a context (`{ module, resource }`) and must return the html string to parse. Useful for compiling a templating language (Handlebars, EJS, Eta, …) to html so that URLs the template emits are still picked up as webpack dependencies. Runs synchronously.
+	 * Transform the raw source before the html parser extracts dependencies. Receives the source string and a context (`{ module, resource }`) and must return the html string to parse, or a promise of it. Useful for compiling a templating language (Handlebars, EJS, Eta, …) to html so that URLs the template emits are still picked up as webpack dependencies.
 	 */
-	template?: (source: string, context: HtmlTemplateContext) => string;
+	template?: (
+		source: string,
+		context: HtmlTemplateContext
+	) => string | Promise<string>;
 
 	/**
 	 * URL-referenced-asset default hint rules for this parser (JavaScript `new URL(...)`, CSS `url(...)`, HTML `<img src>` / `<link href>` / `<script src>`).
@@ -27447,6 +27451,15 @@ declare class NormalModule<
 			| ((content: string) => boolean),
 		request: string
 	): boolean;
+
+	/**
+	 * Replaces the original source with content a parser transformed before parsing
+	 * it, so the generator renders what the dependency ranges index.
+	 */
+	replaceOriginalSource(
+		content: string | Buffer,
+		compilation: Compilation
+	): void;
 	static getCompilationHooks(compilation: Compilation): {
 		/**
 		 * Use the `readResource` hook instead.
