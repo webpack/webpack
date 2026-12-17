@@ -5227,6 +5227,72 @@ describe("ironclad/borrow check", () => {
 	});
 });
 
+describe("ironclad/ownership types", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const { compile } = require("../../../tooling/ironclad/compile");
+	const {
+		namedMarkers,
+		typeMarker,
+		withoutOwnership
+	} = require("../../../tooling/ironclad/markers");
+
+	it("reads `Borrowed<T>`, `MutablyBorrowed<T>` and `Mutable<T>` as the markers they stand for", () => {
+		expect(
+			namedMarkers(
+				[
+					"* @param {Borrowed<Map<string, Node>>} node a node",
+					"* @param {MutablyBorrowed<{ a: number }>=} [options] its options",
+					"* @param {Mutable<number[]>} list a list",
+					"* @param {WeakReference<Node>} parent no marker",
+					"* @borrow other 'a",
+					"* @mut this"
+				].join("\n")
+			)
+		).toEqual([
+			{ kind: "borrow", name: "other", lifetime: "'a" },
+			{ kind: "mut", name: "this", lifetime: null },
+			{ kind: "borrow", name: "node", lifetime: null },
+			{ kind: "borrowMut", name: "options", lifetime: null },
+			{ kind: "mut", name: "list", lifetime: null }
+		]);
+		expect([
+			typeMarker("@type {Mutable<number[]>}"),
+			typeMarker("@type {Owned<Node>}"),
+			typeMarker("@type {number}"),
+			typeMarker("@type {Borrowed<number"),
+			typeMarker("no type")
+		]).toEqual(["mut", "move", null, null, null]);
+		expect([
+			withoutOwnership("Borrowed<Map<string, Node>>"),
+			withoutOwnership("MutablyBorrowed<Owned<T>>="),
+			withoutOwnership("InteriorMutable<boolean>"),
+			// Two wrappers in a union are no one wrapper around it.
+			withoutOwnership("Borrowed<A> | Borrowed<B>")
+		]).toEqual([
+			"Map<string, Node>",
+			"T=",
+			"boolean",
+			"Borrowed<A> | Borrowed<B>"
+		]);
+	});
+
+	it("gives rustc's codes for a write through `Borrowed<T>` and a binding without `Mutable<T>`", async () => {
+		const file = path.join(
+			__dirname,
+			"../../fixtures/ironclad-borrows/ownership-types.js"
+		);
+		await expect(
+			compile(fs.readFileSync(file, "utf8"), "ownership-types.js", file)
+		).rejects.toThrow(
+			[
+				"ownership-types.js:18:2: error[E0594]: cannot assign to `box.size`, which is behind a `&` reference",
+				"ownership-types.js:38:2: error[E0596]: cannot borrow `fixed` as mutable, as it is not declared as mutable"
+			].join("\n")
+		);
+	});
+});
+
 describe("ironclad/drops", () => {
 	const fs = require("fs");
 	const path = require("path");

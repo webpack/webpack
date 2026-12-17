@@ -25,10 +25,12 @@ const coverage = require("./coverage");
 const {
 	LIFETIME_REGEXP,
 	MARKER_REGEXP,
-	NAMED_MARKER_REGEXP,
 	OBJECT_SITE_TYPES,
 	STATIC_LIFETIME,
-	marker
+	marker,
+	namedMarkers,
+	typeMarker,
+	withoutOwnership
 } = require("./markers");
 const runtime = require("./runtime");
 const types = require("./types");
@@ -152,7 +154,7 @@ const jsdocType = (text, tag, name) => {
 			? /@type\s+\{([^{}]*)\}/
 			: new RegExp(`@param\\s+\\{([^{}]*)\\}\\s+\\[?${name}\\b`);
 	const match = regexp.exec(text);
-	return match ? match[1].trim() : null;
+	return match ? withoutOwnership(match[1].trim()) : null;
 };
 
 /**
@@ -180,6 +182,9 @@ const annotationAt = (code, comments, position) => {
 				!/^[ \t]+[A-Za-z_$]/.test(text.slice(match.index + match[0].length))
 		)
 		.map((match) => marker(match[1]));
+	// `/** @type {Mutable<T>} */`: the marker its type's wrapper stands for.
+	const typed = typeMarker(text);
+	if (typed !== null) markers.push(typed);
 	const lifetime = LIFETIME_REGEXP.exec(text);
 	if (markers.length === 0 && !lifetime) return null;
 	return {
@@ -1852,16 +1857,15 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			mutableSelf: false
 		};
 		if (doc) {
-			for (const match of allMatches(NAMED_MARKER_REGEXP, doc.value)) {
-				const kind = marker(match[1]);
+			for (const { kind, name } of namedMarkers(doc.value)) {
 				// `@mut this` is Rust's `&mut self`.
-				if ((kind === "mut" || kind === "borrowMut") && match[2] === "this") {
+				if ((kind === "mut" || kind === "borrowMut") && name === "this") {
 					contract.mutableSelf = true;
 				} else if (kind === "mut" || kind === "borrowMut") {
-					contract.mutable.add(match[2]);
-					if (kind === "borrowMut") contract.borrowedMut.add(match[2]);
+					contract.mutable.add(name);
+					if (kind === "borrowMut") contract.borrowedMut.add(name);
 				} else if (kind === "borrow") {
-					contract.borrowed.add(match[2]);
+					contract.borrowed.add(name);
 				}
 			}
 		}
@@ -2839,15 +2843,14 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			for (const bound of allMatches(OUTLIVES_REGEXP, doc.value)) {
 				bounds.push([bound[1], bound[2]]);
 			}
-			for (const match of allMatches(NAMED_MARKER_REGEXP, doc.value)) {
-				const kind = marker(match[1]);
+			for (const { kind, name, lifetime } of namedMarkers(doc.value)) {
 				if (
 					kind === "borrow" ||
 					kind === "borrowMut" ||
 					kind === "move" ||
 					kind === "once"
 				) {
-					declared.set(match[2], { kind, lifetime: match[3] || null });
+					declared.set(name, { kind, lifetime });
 				}
 			}
 		}

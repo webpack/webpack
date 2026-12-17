@@ -15,7 +15,13 @@ const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
-const { MARKER_REGEXP, NAMED_MARKER_REGEXP, marker } = require("./markers");
+const {
+	MARKER_REGEXP,
+	marker,
+	namedMarkers,
+	typeMarker,
+	withoutOwnership
+} = require("./markers");
 const types = require("./types");
 
 const { Field, Flag, NodeType, Part, parseProgram } = syntax.parser;
@@ -87,11 +93,11 @@ const markedMut = (code, comments, position, wanted = "mut") => {
 		const comment = comments[index];
 		if (comment.end > position) continue;
 		if (!/^\s*$/.test(code.slice(comment.end, position))) return false;
-		for (const found of code
-			.slice(comment.start, comment.end)
-			.matchAll(markers)) {
+		const text = code.slice(comment.start, comment.end);
+		for (const found of text.matchAll(markers)) {
 			if (marker(found[1]) === wanted) return true;
 		}
+		if (typeMarker(text) === wanted) return true;
 		position = comment.start;
 	}
 	return false;
@@ -135,7 +141,8 @@ const writtenParameterType = (doc, name) => {
 	for (let match = regexp.exec(doc); match !== null; match = regexp.exec(doc)) {
 		const type = types.tagType(doc.slice(match.index), "param");
 		if (type === null) continue;
-		const after = doc.slice(match.index + match[0].length + type.length + 2);
+		const end = types.tagEnd(doc.slice(match.index), "param");
+		const after = doc.slice(match.index + end);
 		const written = /^\s*\[?([A-Za-z_$][\w$]*)/.exec(after);
 		if (written !== null && written[1] === name) return type;
 	}
@@ -2145,6 +2152,9 @@ const checkNumbers = (code, filename, facts) => {
 			);
 		}
 		if (trimmed.startsWith("readonly ")) return typeIn(trimmed.slice(9));
+		// `Borrowed<T>` and `InteriorMutable<T>` are `T`: their markers are read apart.
+		const unwrappedOwnership = withoutOwnership(trimmed);
+		if (unwrappedOwnership !== trimmed) return typeIn(unwrappedOwnership);
 		const ownCompiled = compiledTypedefs.get(trimmed);
 		if (ownCompiled !== undefined) return typeIn(ownCompiled);
 		const compiledAs =
@@ -2986,10 +2996,7 @@ const checkNumbers = (code, filename, facts) => {
 		);
 		/** @type {Map<string, string>} */
 		const marked = new Map();
-		const named = new RegExp(NAMED_MARKER_REGEXP.source, "g");
-		for (let match = named.exec(doc); match !== null; match = named.exec(doc)) {
-			marked.set(match[2], marker(match[1]));
-		}
+		for (const { kind, name } of namedMarkers(doc)) marked.set(name, kind);
 		/** @type {ParameterMode[]} */
 		const modes = names.map((name) => {
 			const mode = marked.get(name);

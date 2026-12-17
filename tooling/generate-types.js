@@ -137,6 +137,41 @@ const getIntrinsicName = (type) =>
 /** @type {Map<sync.Type, ts.TypeNode>} */
 const typeNodes = new Map();
 
+// Ironclad's ownership aliases of `declarations.d.ts`, `Borrowed<T>`: what a
+// value's owner does with it, never part of the type webpack's users see.
+const OWNERSHIP_TYPE_REGEXP =
+	/\b(?:Borrowed|MutablyBorrowed|Mutable|Owned|ReferenceCounted|WeakReference|InteriorMutable)</g;
+
+/**
+ * @param {string} text a source file's text
+ * @returns {string} it with each ownership alias replaced by the type it wraps
+ */
+const withoutOwnershipTypes = (text) => {
+	if (!OWNERSHIP_TYPE_REGEXP.test(text)) return text;
+	OWNERSHIP_TYPE_REGEXP.lastIndex = 0;
+	let out = "";
+	let kept = 0;
+	for (const match of text.matchAll(OWNERSHIP_TYPE_REGEXP)) {
+		const start = /** @type {number} */ (match.index);
+		if (start < kept) continue;
+		let depth = 0;
+		let end = start + match[0].length - 1;
+		for (; end < text.length; end++) {
+			// An arrow's `=>` closes no type argument.
+			if (text[end] === "<") {
+				depth++;
+			} else if (text[end] === ">" && text[end - 1] !== "=" && --depth === 0) {
+				break;
+			}
+		}
+		out += `${text.slice(kept, start)}${withoutOwnershipTypes(
+			text.slice(start + match[0].length, end)
+		)}`;
+		kept = end + 1;
+	}
+	return out + text.slice(kept);
+};
+
 /** @type {Set<string> | undefined} */
 let wellKnownSymbols;
 
