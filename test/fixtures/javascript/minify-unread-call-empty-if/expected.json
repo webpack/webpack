@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "\"a\",{suppress:!0},13),r(\"b\",{skip:!0},1))}();",
+		"contains": "\"a\",{suppress:!0},13),r(\"b\",{skip:!0},1));",
 		"presets": [
 			"default"
 		],

@@ -61,7 +61,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/11512-exhaustive/iife-default-side-effect/input.js",
 			"swc minifier: fixture/issues/11871/input.js",
 			"swc minifier: fixture/issues/12128/input.js",
-			"swc minifier: fixture/issues/12226/input.js",
 			"swc minifier: fixture/issues/6751/1/input.js",
 			"swc minifier: fixture/issues/8271/input.js",
 			"swc minifier: fixture/issues/9148/input.js",
@@ -179,7 +178,6 @@ const SWC_SMALLER_BY_REASON = [
 		"mangled-name choice: the same program with other mangled names, or one name given to other bindings",
 		[
 			"swc minifier: fixture/issues/10041/input.js",
-			"swc minifier: fixture/issues/4386/2/input.js",
 			"swc minifier: fixture/issues/moment/1/input.js",
 			"swc minifier: fixture/issues/vercel/006/input.js"
 		]
@@ -213,10 +211,6 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/12669/class-methods/input.js",
 			"swc minifier: fixture/issues/12669/constructor-default/input.js",
-			"swc minifier: fixture/issues/12669/destructured-array/input.js",
-			"swc minifier: fixture/issues/12669/destructured-object/input.js",
-			"swc minifier: fixture/issues/12669/object-method/input.js",
-			"swc minifier: fixture/issues/12669/parameter-scope/input.js",
 			"swc minifier: fixture/issues/12669/setter-default/input.js"
 		]
 	],

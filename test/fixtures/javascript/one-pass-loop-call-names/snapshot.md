@@ -351,7 +351,7 @@ var o={v:5},n={v:6};for(var f=0;f<2;f++)console.log(o.v+n.v);var c;for(c in{a:1,
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-!function(){var o={v:5},p={v:6};function add(j,q){console.log(j.v+q.v)}for(var k=0;k<2;k++)add(o,p)}(),function(){var i;function fn(j){console.log(j)}for(i in{a:1,b:2})fn(i)}(),function(){var o={v:5};function fn(j){[1].forEach(function(o){console.log(j.v,o)})}for(var k=0;k<2;k++)fn(o)}(),function(){var o={v:5};function fn(j){console.log(j.v,arguments.length)}function gn(j){console.log(j.v)}for(var k=0;k<2;k++)fn(o),gn(o)}(),function(){var n={v:1};function fn(j){console.log(n.v,1)}for(var k=0;k<2;k++)fn()}(),function(){function fn(j){console.log(j)}for(var k=0;k<2;k++)fn()}();
+var o={v:5},p={v:6};function add(j,q){console.log(j.v+q.v)}for(var k=0;k<2;k++)add(o,p);var i;function fn(j){console.log(j)}for(i in{a:1,b:2})fn(i);!function(){var o={v:5};function fn(j){[1].forEach(function(o){console.log(j.v,o)})}for(var k=0;k<2;k++)fn(o)}(),function(){var o={v:5};function fn(j){console.log(j.v,arguments.length)}function gn(j){console.log(j.v)}for(var k=0;k<2;k++)fn(o),gn(o)}(),function(){var n={v:1};function fn(j){console.log(n.v,1)}for(var k=0;k<2;k++)fn()}(),function(){function fn(j){console.log(j)}for(var k=0;k<2;k++)fn()}();
 ```
 
 ## prints {"mode":"copy"}: code

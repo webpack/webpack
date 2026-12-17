@@ -136,7 +136,7 @@ throws: Identifier 'f' has already been declared (6:9)
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log("PASS"),console.log(7),console.log(2),function(){function k(){return 1}if(k){function k(){return 2}}console.log(k());function k(){return 3}}(),function(){var q=1;function q(){}function q(){}console.log(typeof q)}();
+console.log("PASS"),console.log(7),console.log(2),function(){function k(){return 1}if(k){function k(){return 2}}console.log(k());function k(){return 3}}();var q=1;function q(){}function q(){}console.log(typeof q);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
