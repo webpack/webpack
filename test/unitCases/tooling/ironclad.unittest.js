@@ -2105,6 +2105,12 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("matches Node.js on a base method only an override in another file writes through", async () => {
+		expect(
+			await differences("trait-impl", callsOf("ticks", [[0], [3]]))
+		).toEqual([]);
+	});
+
 	it("matches Node.js on a pattern whose fields' types mark each name, and a cast whose type marks its binding", async () => {
 		expect(
 			await differences("ownership-forms", [

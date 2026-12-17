@@ -527,16 +527,18 @@ const mutatingMethods = (sources) => {
 			}
 			if (facts.mutable) changed = true;
 		}
-		// What an override does, the method it overrides must allow: a trait's
-		// `&mut self` method, which an impl may not narrow.
+		// An override and the method it overrides take `this` alike, as a trait's
+		// implementations match it: one `&mut self` makes the other so too.
 		for (const facts of methods.values()) {
-			if (!facts.mutable || facts.owner === null) continue;
+			if (facts.owner === null) continue;
 			const bare = facts.name.slice(facts.name.lastIndexOf(".") + 1);
 			const overridden = resolve(parentOf(facts.owner), bare);
-			if (overridden !== undefined && !overridden.mutable) {
-				overridden.mutable = true;
-				changed = true;
+			if (overridden === undefined || overridden.mutable === facts.mutable) {
+				continue;
 			}
+			overridden.mutable = true;
+			facts.mutable = true;
+			changed = true;
 		}
 	}
 	/** @type {Set<string>} */

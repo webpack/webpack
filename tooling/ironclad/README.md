@@ -234,7 +234,7 @@ Ownership is judged per value, so a function called again starts afresh. Each na
 needs `@mut p` (or `@borrowMut p`) in the function's JSDoc, or `/** @mut */`
 before its name; a `@borrow` one is left to its proxy. And a method's `this` is
 Rust's `&self`, or `&mut self` where it writes `this`, which `mutability.js`
-infers (`@mut this` in the JSDoc says so for a base method only its overrides write);
+infers, over the whole program for a base method only an override elsewhere writes;
 a constructor or field initializer builds the value and may, and an arrow
 function shares its method's `this`. Calling a `&mut self` method is a write too —
 through an immutable binding, or from a method that only has `&self`.
