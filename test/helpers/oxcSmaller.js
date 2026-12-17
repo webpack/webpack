@@ -62,9 +62,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc joins a hoisted var and the assignment to its catch binding before a call",
-		[
-			"oxc minifier: peephole/remove_unused_declaration.rs:regenerated_var_preserves_surviving_catch_binding:ab4d900a"
-		]
+		[]
 	],
 	[
 		"oxc inlines more constants and functions, as oxc's `peephole/inline.rs` tests show",
@@ -139,9 +137,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc shares a switch case return with the return that follows the switch, keeping the default call conditional; webpack's `switch` prints as an `if` only after the `if…return` fold is decided, so a second pass of its own output closes it",
-		[
-			"oxc minifier: peephole/minimize_conditions.rs:test_substitute_return:a8ef0b7a"
-		]
+		[]
 	],
 	[
 		"webpack puts string constants before typeof comparisons; oxc's typeof-first spelling compresses better",

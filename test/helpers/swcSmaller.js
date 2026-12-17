@@ -82,10 +82,10 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc writes a variable's value at its one read and drops the variable, an alias of another binding or an assignment folded into its next read included",
-		["swc minifier: fixture/pr/11446/input.js"]
+		[]
 	],
 	[
-		"swc reads the last of a sloppy function's repeated parameters as the call's missing third argument, `undefined`, and drops the write it guards; webpack leaves a function with repeated parameters as written",
+		"webpack drops the repeated-parameter call and its guarded write, but keeps the script variable declaration and read under the case's options",
 		["terser compress: functions/duplicate_argnames"]
 	],
 	[
@@ -120,7 +120,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc unwraps an immediate call with two guarded returns as a nested conditional",
-		["terser compress: issue-281/safe_undefined"]
+		[]
 	],
 	["swc goes further than webpack on what terser's `arrow` tests cover", []],
 	[

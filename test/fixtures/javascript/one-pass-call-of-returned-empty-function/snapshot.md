@@ -138,7 +138,7 @@ console.log(void 0),console.log(void 0,(async()=>{})()instanceof Promise);var la
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a,c,later;console.log(function(){if(a)return b;if(c)return d}()),console.log(void 0,(async()=>{})()instanceof Promise),console.log((later=function(){})(),typeof later);function keep(){var f;return[(f=function(){})(),typeof f]}console.log(keep());
+var a,c,later;console.log(a?b:c?d:void 0),console.log(void 0,(async()=>{})()instanceof Promise),console.log((later=function(){})(),typeof later);function keep(){var f;return[(f=function(){})(),typeof f]}console.log(keep());
 ```
 
 ## prints {"mode":"copy"}: code
