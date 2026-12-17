@@ -32,9 +32,12 @@ const SWC_SMALLER_BY_REASON = [
 		"a second pass makes additional reductions but still leaves a gap: `JS_PASSES=2` measures the remaining difference",
 		[
 			"swc minifier: fixture/issues/8813/input.js",
-			"swc minifier: fixture/issues/pure-callee-call/input.js",
-			"terser compress: conditionals/cond_7"
+			"swc minifier: fixture/issues/pure-callee-call/input.js"
 		]
+	],
+	[
+		"swc prints a conditional effect before a script global assignment instead of putting that effect in the assignment value",
+		["terser compress: conditionals/cond_7"]
 	],
 	[
 		"real-world code, where no one transform above accounts for half the gap: several cut opposite ways, or the rival restructures the program too far for a token diff to attribute",

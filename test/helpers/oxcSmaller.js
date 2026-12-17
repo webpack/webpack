@@ -15,7 +15,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: ecmascript/is_literal_value.rs:test_object_expression:d354a195",
 			"swc minifier: fixture/issues/11082/input.js",
 			"swc minifier: fixture/reduced/2/input.js",
-			"terser compress: drop-unused/issue_1715_3",
 			"terser compress: issue-1052/not_hoisted_when_already_nested"
 		]
 	],

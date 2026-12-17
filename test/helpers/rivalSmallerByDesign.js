@@ -10,6 +10,11 @@
 /** @type {["OXC_SMALLER" | "SWC_SMALLER", string, string[]][]} */
 const BY_DESIGN = [
 	[
+		"OXC_SMALLER",
+		"A getter for console can throw and enter the catch block, where x() runs and its result converts. Dropping the read and the initializer skips both.",
+		["terser compress: drop-unused/issue_1715_3"]
+	],
+	[
 		"SWC_SMALLER",
 		"swc writes a function at its call by binding each argument to a `var` first, `var option;…(option={…})`, which measured bigger once gzipped across the bundles and closed no case; webpack keeps the call",
 		[
