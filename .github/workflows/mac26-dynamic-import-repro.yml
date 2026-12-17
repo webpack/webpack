@@ -9,8 +9,14 @@ permissions:
 
 jobs:
   named-case:
+    name: Concurrent context (workers ${{ matrix.workers }})
+    strategy:
+      fail-fast: false
+      matrix:
+        workers: [3, 2]
     runs-on: macos-latest
-    timeout-minutes: 15
+    # Match the original integration job's budget for the four-file workload.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,19 +42,19 @@ jobs:
           const start = source.indexOf('it(`${testName} should compile`, (done) => {');
           if (start < 0) throw new Error("Compile test not found");
           let body = source.slice(start);
-          const namedCase = 'category.name === "side-effects" && testName === "dynamic-import-then"';
+          const namedCase = 'config.name === "ConfigTestCases" && category.name === "side-effects" && testName === "dynamic-import-then"';
           body = body.replace('rimraf.sync(outputDirectory);', `
             let diagnosticPhase = "start";
             let diagnosticTimer;
             if (${namedCase}) {
               diagnosticTimer = setTimeout(() => {
-                fs.writeSync(2, "MAC26-STALL " + JSON.stringify({ phase: diagnosticPhase, memory: process.memoryUsage(), resources: process.getActiveResourcesInfo() }) + "\\n");
+                fs.writeSync(2, "MAC26-STALL " + JSON.stringify({ phase: diagnosticPhase, memory: process.memoryUsage(), cpu: process.cpuUsage(), freeMemory: require("os").freemem(), resources: process.getActiveResourcesInfo() }) + "\\n");
               }, 25000);
               diagnosticTimer.unref();
             }
             rimraf.sync(outputDirectory);
           `);
-          const trace = (stage) => `if (${namedCase}) { diagnosticPhase = "${stage}"; fs.writeSync(2, "MAC26-PHASE " + Date.now() + " ${stage} " + process.memoryUsage().heapUsed + "\\n"); }\n`;
+          const trace = (stage) => `if (${namedCase}) { diagnosticPhase = "${stage}"; fs.writeSync(2, "MAC26-PHASE " + Date.now() + " ${stage} " + JSON.stringify({ memory: process.memoryUsage(), cpu: process.cpuUsage(), freeMemory: require("os").freemem(), resources: process.getActiveResourcesInfo() }) + "\\n"); }\n`;
           const markers = [
             ['rimraf.sync(outputDirectory);', "test-start"],
             ['const deprecations = deprecationTracker();', "compiler-callback"],
@@ -72,18 +78,26 @@ jobs:
             configuration.plugins = [(compiler) => {
               for (const name of ["beforeRun", "compile", "finishMake", "afterCompile", "emit", "done", "afterDone", "shutdown"]) {
                 compiler.hooks[name].tap("Mac26Trace", () => {
-                  require("fs").writeSync(2, "MAC26-COMPILER " + index + " " + Date.now() + " " + name + "\\n");
+                  if (compiler.outputPath.includes("/ConfigTestCases/")) {
+                    require("fs").writeSync(2, "MAC26-COMPILER " + index + " " + Date.now() + " " + name + "\\n");
+                  }
                 });
               }
             }];
           });
           `);
+          fs.writeFileSync("mac26-sequencer.cjs", `
+          const Sequencer = require("@jest/test-sequencer").default;
+          const path = require("path");
+          const order = ["ConfigCacheTestCases.basictest.js", "ConfigTestCases.basictest.js", "WatchCacheUnaffectedTestCases.longtest.js", "WatchTestCases.longtest.js"];
+          module.exports = class extends Sequencer {
+            sort(tests) {
+              return tests.sort((left, right) => order.indexOf(path.basename(left.path)) - order.indexOf(path.basename(right.path)));
+            }
+          };
+          `);
           NODE
       - name: Compile only the named case
-        run: yarn test:base --testPathPatterns='(^|/)ConfigTestCases\.basictest\.js$' --testNamePattern='^ConfigTestCases side-effects dynamic-import-then dynamic-import-then should compile$' --maxWorkers=100% --ci
-        env:
-          DEBUG_INFO: "1"
-      - name: Run the case in its test file context
-        run: yarn test:base --testPathPatterns='(^|/)ConfigTestCases\.basictest\.js$' --maxWorkers=100% --ci
-        env:
-          DEBUG_INFO: "1"
+        run: yarn test:base --testPathPatterns='(^|/)ConfigTestCases\.basictest\.js$' --testNamePattern='^ConfigTestCases side-effects dynamic-import-then dynamic-import-then should compile$' --maxWorkers=${{ matrix.workers }} --ci --cacheDirectory .jest-cache --reporters=default --verbose=false
+      - name: Reproduce the original concurrent file workload
+        run: yarn test:base --testPathPatterns='(^|/)(ConfigTestCases\.basictest|ConfigCacheTestCases\.basictest|WatchCacheUnaffectedTestCases\.longtest|WatchTestCases\.longtest)\.js$' --testSequencer="$PWD/mac26-sequencer.cjs" --maxWorkers=${{ matrix.workers }} --ci --cacheDirectory .jest-cache --reporters=default --verbose=false
