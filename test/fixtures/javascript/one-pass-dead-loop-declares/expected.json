@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "var r;e(),console.log(r,o.join())",
+		"contains": "console.log(void 0);var r;",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "A later pass joins declarations exposed by dead-loop removal and folds reads of their undefined values."
 	}
 ]
