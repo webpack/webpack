@@ -95,7 +95,7 @@ function held() {
  * @returns {i32} the item written through a binding that lends the field mutably
  */
 function lentField(value) {
-	/** @bm */
+	/** @type {MutablyBorrowed<Int32Array>} */
 	const items = LEFT.items;
 	items[1] = value;
 	/** @type {Mutable<i32[]>} */

@@ -12,7 +12,7 @@ const adopt = (node) => node.id;
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		/** @shared */
+		/** @type {ReferenceCounted<{ id: number; }>} */
 		const node = { id: i };
 		adopt(node);
 		const other = node;

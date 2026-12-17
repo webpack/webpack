@@ -49,7 +49,7 @@ function weigh(item) {
  */
 function records(n) {
 	const first = counted(n);
-	/** @mut */
+	/** @type {Mutable<Labelled>} */
 	const item = labelled(n);
 	item.at.x = item.at.x + 1;
 	item.label = "changed";

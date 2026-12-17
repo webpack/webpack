@@ -7,7 +7,7 @@
 const { Store, size } = require("./store");
 
 module.exports.run = () => {
-	/** @mut */
+	/** @type {Mutable<Store>} */
 	const store = Store._create();
 	store._add(1);
 	size(store);
