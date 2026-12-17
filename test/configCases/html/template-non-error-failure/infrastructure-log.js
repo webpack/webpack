@@ -7,6 +7,7 @@ module.exports = (options) => {
 		return [
 			/Pack got invalid because of write to/,
 			/Pack got invalid because of write to/,
+			/Pack got invalid because of write to/,
 			/Pack got invalid because of write to/
 		];
 	}
