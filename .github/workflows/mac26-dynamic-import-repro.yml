@@ -9,11 +9,7 @@ permissions:
 
 jobs:
   named-case:
-    name: Concurrent context (workers ${{ matrix.workers }})
-    strategy:
-      fail-fast: false
-      matrix:
-        workers: [3, 2]
+    name: Context without warmup (workers 3)
     runs-on: macos-latest
     # Match the original integration job's budget for the four-file workload.
     timeout-minutes: 60
@@ -97,7 +93,5 @@ jobs:
           };
           `);
           NODE
-      - name: Compile only the named case
-        run: yarn test:base --testPathPatterns='(^|/)ConfigTestCases\.basictest\.js$' --testNamePattern='^ConfigTestCases side-effects dynamic-import-then dynamic-import-then should compile$' --maxWorkers=${{ matrix.workers }} --ci --cacheDirectory .jest-cache --reporters=default --verbose=false
       - name: Reproduce the original concurrent file workload
-        run: yarn test:base --testPathPatterns='(^|/)(ConfigTestCases\.basictest|ConfigCacheTestCases\.basictest|WatchCacheUnaffectedTestCases\.longtest|WatchTestCases\.longtest)\.js$' --testSequencer="$PWD/mac26-sequencer.cjs" --maxWorkers=${{ matrix.workers }} --ci --cacheDirectory .jest-cache --reporters=default --verbose=false
+        run: yarn test:base --testPathPatterns='(^|/)(ConfigTestCases\.basictest|ConfigCacheTestCases\.basictest|WatchCacheUnaffectedTestCases\.longtest|WatchTestCases\.longtest)\.js$' --testSequencer="$PWD/mac26-sequencer.cjs" --maxWorkers=3 --ci --cacheDirectory .jest-cache --reporters=default --verbose=false
