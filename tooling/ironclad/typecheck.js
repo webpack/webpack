@@ -19,6 +19,8 @@ const {
 	MARKER_REGEXP,
 	RAW_FIELD_REGEXP,
 	SHARED_CLASS_REGEXP,
+	compiledAsOf,
+	compiledValues,
 	fieldMarker,
 	marker,
 	namedMarkers,
@@ -1719,6 +1721,23 @@ const checkNumbers = (code, filename, facts) => {
 				text
 			);
 		if (retyped !== null) compiledTypedefs.set(retyped[1], retyped[2]);
+		// `@typedef {CompiledAs<T, U>} Name`, the same as a type.
+		const typedef = /@typedef\s*\{/.exec(text);
+		if (typedef !== null) {
+			let depth = 1;
+			let end = typedef.index + typedef[0].length;
+			for (; end < text.length && depth > 0; end++) {
+				if (text[end] === "{") depth++;
+				else if (text[end] === "}") depth--;
+			}
+			const compiledAs = compiledAsOf(
+				text.slice(typedef.index + typedef[0].length, end - 1)
+			);
+			const typedefName = /^\s*([A-Za-z_$][\w$]*)/.exec(text.slice(end));
+			if (compiledAs !== null && typedefName !== null) {
+				compiledTypedefs.set(typedefName[1], compiledAs.compiled);
+			}
+		}
 		const named = /@typedef\s*\{object\}\s*([A-Za-z_$][\w$]*)/.exec(text);
 		if (named === null) continue;
 		/** @type {Map<string, string>} */
@@ -1751,6 +1770,12 @@ const checkNumbers = (code, filename, facts) => {
 		/@ironclad\s+null\b[^]*?\*\/\s*(?:const\s+|function\s+)([A-Za-z_$][\w$]*)/g
 	)) {
 		cfgNullFunctions.add(name);
+	}
+	for (const { value, end } of compiledValues(code)) {
+		const name = /^\s*(?:const\s+|function\s+)([A-Za-z_$][\w$]*)/.exec(
+			code.slice(end)
+		);
+		if (value === "null" && name !== null) cfgNullFunctions.add(name[1]);
 	}
 	// Each `@typedef {object}` another type is derived from, `Omit<T, "k">`, `Partial<T>`
 	// or `T & { … }`: one record family, every form of it laid out as one record.
@@ -3346,9 +3371,10 @@ const checkNumbers = (code, filename, facts) => {
 	/** @type {Map<string, string>} */
 	const slotTypes = new Map();
 	for (const slot of code.matchAll(
-		/\/\*\*\s*@ironclad\s+([^*]+?)\s*\*\/\s*const\s+([A-Za-z_$][\w$]*)\s*=\s*Symbol\(/g
+		/\/\*\*\s*(?:@ironclad\s+([^*]+?)|@satisfies\s*\{\s*CompiledAs<\s*symbol\s*,\s*([^*]+?)>\s*\})\s*\*\/\s*const\s+([A-Za-z_$][\w$]*)\s*=\s*Symbol\(/g
 	)) {
-		slotTypes.set(`$${slot[2]}`, slot[1]);
+		// `@satisfies {CompiledAs<symbol, T>}`: a slot TypeScript keeps a unique symbol.
+		slotTypes.set(`$${slot[3]}`, slot[1] || slot[2]);
 	}
 
 	// A method that writes `this` takes it as `&mut self`, with no `@mut this` written.
