@@ -24,7 +24,7 @@ const {
 	fieldMarker,
 	marker,
 	namedMarkers,
-	typeMarker,
+	typeMarkers,
 	withoutOwnership
 } = require("./markers");
 const { mutatingMethodsOf } = require("./mutability");
@@ -102,7 +102,7 @@ const markedMut = (code, comments, position, wanted, init) => {
 			if (comment.end > init) continue;
 			if (
 				/^[\s(]*$/.test(code.slice(comment.end, init)) &&
-				typeMarker(code.slice(comment.start, comment.end)) === wanted
+				typeMarkers(code.slice(comment.start, comment.end)).includes(wanted)
 			) {
 				return true;
 			}
@@ -118,7 +118,7 @@ const markedMut = (code, comments, position, wanted, init) => {
 		for (const found of text.matchAll(markers)) {
 			if (marker(found[1]) === wanted) return true;
 		}
-		if (typeMarker(text) === wanted) return true;
+		if (typeMarkers(text).includes(wanted)) return true;
 		position = comment.start;
 	}
 	return false;

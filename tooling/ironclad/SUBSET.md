@@ -647,11 +647,12 @@ Each marker on a parameter or a typed binding may be its type instead, as
 Rust writes `&T`: `@param {Borrowed<T>} x` is `@borrow x`,
 `{MutablyBorrowed<T>}` is `@borrowMut`, `{Mutable<T>}` is `@mut` and
 `{Owned<T>}` is `@move`; `/** @type {Mutable<T[]>} */ const x` is `let mut x`.
-A second argument names a lifetime, `Borrowed<T, "a">` as `&'a T`, on a
-parameter, what `@returns` gives or a binding, `InteriorMutable<T, "static">`
+A second argument names a lifetime, `Borrowed<T, "a">` as `&'a T`, and a
+bound, `Borrowed<T, "a: b">` as Rust's `<'a: 'b>`, on a parameter, what `@returns` gives or a binding, `InteriorMutable<T, "static">`
 as Rust's `static`; `Once<F>` is `@once`, Rust's `FnOnce`, and a closure
 cast `/** @type {Move<F>} */ (() => …)` is `/** @move */`, Rust's
-`move ||`. A
+`move ||`. Wrappers nest, `Mutable<ReferenceCounted<T>>` as Rust's
+`let mut x: Rc<T>`, each one a marker. A
 field typed `RawPointer<T>` is `@unsafe`, `*mut T`, and one typed
 `InteriorMutable<T>`, in a class or a `@typedef`, is `@cell`; a class with
 `@implements {Shared}` is `@shared`, Rust's `Rc`. A pattern's own type marks each

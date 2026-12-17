@@ -18,7 +18,7 @@ module.exports.run = () => {
 		const other = node;
 		void (node.id + other.id);
 		node.id = 5;
-		/** @mut @shared */
+		/** @type {Mutable<ReferenceCounted<{ id: number }>>} */
 		let current = { id: i };
 		current = { id: i + 1 };
 		void current.id;
