@@ -1,0 +1,66 @@
+name: macOS Node 26 dynamic import diagnosis
+
+on:
+  push:
+    branches: [fix/dynamic-import-then-timeout]
+
+permissions:
+  contents: read
+
+jobs:
+  named-case:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "26.15.0"
+          cache: yarn
+      - run: node tooling/retry.js yarn --frozen-lockfile
+      - run: yarn link --frozen-lockfile || true
+      - run: yarn link webpack --frozen-lockfile
+      - name: Trace compilation and bundle execution
+        run: |
+          node <<'NODE'
+          const fs = require("fs");
+          const file = "test/templates/ConfigTestCases.js";
+          const source = fs.readFileSync(file, "utf8");
+          const start = source.indexOf('it(`${testName} should compile`, (done) => {');
+          if (start < 0) throw new Error("Compile test not found");
+          let body = source.slice(start);
+          const trace = (stage) => `fs.writeSync(2, "MAC26-PHASE " + Date.now() + " ${stage}\\n");\n`;
+          const markers = [
+            ['rimraf.sync(outputDirectory);', "test-start"],
+            ['const deprecations = deprecationTracker();', "compiler-callback"],
+            ['const jsonStats = stats.toJson(', "stats-start"],
+            ['const outranEnvironment = reportEcmaConformance(', "ecma-start"],
+            ['const analyzableReport = reportAnalyzableConformance(', "analyzable-start"],
+            ['const { filesCount, results } = TestRunner.runBundles({', "bundles-start"],
+            ['const executed = Promise.all(results);', "bundles-returned"],
+            ['.then(() => {', "bundles-settled"]
+          ];
+          for (const [needle, stage] of markers) {
+            if (!body.includes(needle)) throw new Error(`Missing marker: ${stage}`);
+            body = needle === '.then(() => {'
+              ? body.replace(needle, needle + trace(stage))
+              : body.replace(needle, trace(stage) + needle);
+          }
+          fs.writeFileSync(file, source.slice(0, start) + body);
+          const config = "test/configCases/side-effects/dynamic-import-then/webpack.config.js";
+          fs.appendFileSync(config, `
+          module.exports.forEach((configuration, index) => {
+            configuration.plugins = [(compiler) => {
+              for (const name of ["beforeRun", "compile", "finishMake", "afterCompile", "emit", "done", "afterDone", "shutdown"]) {
+                compiler.hooks[name].tap("Mac26Trace", () => {
+                  require("fs").writeSync(2, "MAC26-COMPILER " + index + " " + Date.now() + " " + name + "\\n");
+                });
+              }
+            }];
+          });
+          `);
+          NODE
+      - name: Compile only the named case
+        run: yarn test:base --testPathPatterns='(^|/)ConfigTestCases\.basictest\.js$' --testNamePattern='^ConfigTestCases side-effects dynamic-import-then dynamic-import-then should compile$' --maxWorkers=100% --ci
+        env:
+          DEBUG_INFO: "1"
