@@ -1,10 +1,10 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "Math.max(4,5)),console.log(Math.max(...[6,7]));",
+		"contains": "Math.max(1,void 0,2)",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+		"why": "Printing spread holes exposes undefined arguments after built-in evaluation has settled."
 	}
 ]

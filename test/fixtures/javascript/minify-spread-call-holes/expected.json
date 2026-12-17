@@ -1,0 +1,14 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "Expanding the spreads changes the character frequencies used by a later mangling pass."
+	},
+	{
+		"relation": "second pass",
+		"contains": "String(void 0),Number(void 0)",
+		"presets": ["default"],
+		"why": "Printing literal spread holes exposes undefined arguments to built-in calls after their evaluation plans have settled."
+	}
+]

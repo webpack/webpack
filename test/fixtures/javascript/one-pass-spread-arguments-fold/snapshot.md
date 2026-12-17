@@ -174,13 +174,13 @@ console.log(1.23.toExponential(...[]));console.log(1.23.toExponential(...[undefi
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-console.log("1.23e+0"),console.log("1.23e+0"),console.log("1.23"),console.log("ff"),console.log("1.5","1.5"),console.log(2),console.log(3),console.log(Math.max(...[1,,2]));var list=[4,5];console.log(Math.max(...list)),console.log(Math.max(...[6,7]));
+console.log("1.23e+0"),console.log("1.23e+0"),console.log("1.23"),console.log("ff"),console.log("1.5","1.5"),console.log(2),console.log(3),console.log(Math.max(1,void 0,2));var list=[4,5];console.log(Math.max(...list)),console.log(Math.max(...[6,7]));
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-console.log("1.23e+0"),console.log("1.23e+0"),console.log("1.23"),console.log("ff"),console.log("1.5","1.5"),console.log(2),console.log(3),console.log(Math.max(...[1,,2])),console.log(Math.max(4,5)),console.log(Math.max(...[6,7]));
+console.log("1.23e+0"),console.log("1.23e+0"),console.log("1.23"),console.log("ff"),console.log("1.5","1.5"),console.log(2),console.log(3),console.log(Math.max(1,void 0,2)),console.log(Math.max(4,5)),console.log(Math.max(...[6,7]));
 ```
 
 ## prints {"mode":"copy"}: code

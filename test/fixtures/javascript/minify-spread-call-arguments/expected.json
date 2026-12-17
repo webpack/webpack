@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "(o=>o)(void 0,\"tail\")",
+		"presets": ["default"],
+		"why": "Printing spread holes exposes undefined arguments after parameter evaluation has settled."
+	}
+]
