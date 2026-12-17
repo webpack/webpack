@@ -16742,8 +16742,11 @@ type JavascriptModuleBuildMeta = exports.KnownBuildMeta &
 	Record<string, any> &
 	exports.KnownJavascriptModuleBuildMeta;
 declare class JavascriptModulesPlugin {
-	constructor(options?: object);
-	options: object;
+	/**
+	 * Creates the plugin, which takes no options.
+	 */
+	constructor(options?: Record<string, never>);
+	options: Record<string, never>;
 
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
@@ -24605,6 +24608,7 @@ type MergedDefinitionNode =
 	  >[]
 	| Map<string, MergedDefinitionNode>;
 type Meta = exports.KnownMeta & Record<symbol, string[]> & Record<string, any>;
+type MetaKey = Module | Dependency;
 declare class MinChunkSizePlugin {
 	/**
 	 * Creates an instance of MinChunkSizePlugin.
@@ -26004,12 +26008,12 @@ declare class ModuleGraph {
 	/**
 	 * Returns metadata.
 	 */
-	getMeta(thing: object): Meta;
+	getMeta(thing: MetaKey): Meta;
 
 	/**
 	 * Gets meta if existing.
 	 */
-	getMetaIfExisting(thing: object): undefined | Meta;
+	getMetaIfExisting(thing: MetaKey): undefined | Meta;
 
 	/**
 	 * Processes the provided cache stage.
