@@ -745,6 +745,63 @@ ${details(snapshot)}`)
 		});
 	});
 
+	describe("global and sticky path regexps", () => {
+		const noopLogger = /** @type {Logger} */ (
+			/** @type {Pick<Logger, "error" | LogMethod>} */ ({
+				error: () => {},
+				warn: () => {},
+				info: () => {},
+				log: () => {},
+				debug: () => {}
+			})
+		);
+
+		for (const flags of ["g", "y"]) {
+			it(`should classify every path a regexp with the ${flags} flag matches`, (done) => {
+				const fs = createFs();
+				const fsInfo = /** @type {TestFsInfo} */ (
+					new FileSystemInfo(/** @type {InputFileSystem & IFs} */ (fs), {
+						logger: noopLogger,
+						unmanagedPaths: [new RegExp("^/path/node_modules/@foo/", flags)],
+						managedPaths: [new RegExp("^(/path/node_modules/)", flags)],
+						immutablePaths: [new RegExp("^/path/cache/", flags)],
+						hashFunction: "sha256"
+					})
+				);
+				const paths = [
+					"/path/node_modules/@foo/package1/index.js",
+					"/path/node_modules/@foo/package2/index.js",
+					"/path/cache/package-1234/file.txt",
+					"/path/cache/package-1234/ignored.txt",
+					"/path/node_modules/package/file.txt",
+					"/path/node_modules/package/ignored.txt"
+				];
+				fsInfo.createSnapshot(
+					Date.now() + 10000,
+					paths,
+					[],
+					[],
+					{ timestamp: true },
+					(err) => {
+						if (err) return done(err);
+						const cache = /** @type {Map<string, 0 | 1 | string>} */ (
+							fsInfo._pathClassificationCache
+						);
+						expect(paths.map((path) => cache.get(path))).toEqual([
+							0,
+							0,
+							1,
+							1,
+							"/path/node_modules/package",
+							"/path/node_modules/package"
+						]);
+						done();
+					}
+				);
+			});
+		}
+	});
+
 	describe("per-path cache reuse", () => {
 		for (const [name, options] of /** @type {[string, SnapshotOptions][]} */ ([
 			["timestamp", { timestamp: true }],

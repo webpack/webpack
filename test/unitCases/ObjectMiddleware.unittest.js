@@ -418,6 +418,36 @@ describe("ObjectMiddleware restoring a request that is not registered", () => {
 		expect(restored.value).toBe(1);
 	});
 
+	it("asks a global and sticky loader about every request it matches", async () => {
+		const requests = ["/virtual/flagged-a.js", "/virtual/flagged-b.js"];
+		/** @type {string[]} */
+		const asked = [];
+		ObjectMiddleware.registerLoader(/.*[\\/]flagged-[ab]\.js$/gy, (request) => {
+			asked.push(request);
+			class Flagged {}
+			ObjectMiddleware.register(Flagged, request, null, {
+				serialize() {},
+				deserialize({ read }) {
+					read();
+					return new Flagged();
+				}
+			});
+			return true;
+		});
+		for (const request of requests) {
+			// a request no loader claims falls back to `require` and rejects
+			await Promise.resolve()
+				.then(() =>
+					middleware.deserialize(
+						naming(request).map((token) => (token === "Moved" ? null : token)),
+						context
+					)
+				)
+				.catch(() => {});
+		}
+		expect(asked).toEqual(requests);
+	});
+
 	it("waits for a loader that returns a promise", async () => {
 		const lateAsyncClass = path.join(fixtures, "late-async-class.js");
 		ObjectMiddleware.registerLoader(/[\\/]late-async-class\.js$/, (request) =>
