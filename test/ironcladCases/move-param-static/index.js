@@ -1,7 +1,7 @@
 "use strict";
 
 // Moved into a store that lives as long as the program does.
-/** @cell 'static */
+/** @type {InteriorMutable<{ name: string }[], "static">} */
 const plugins = [];
 
 /**
