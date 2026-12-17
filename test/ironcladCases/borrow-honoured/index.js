@@ -13,7 +13,7 @@ const owned = [];
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		/** 'static */
+		/** @type {Owned<{ size: number }, "static">} */
 		const value = { size: i };
 		owned.push(value);
 		measure(value);
