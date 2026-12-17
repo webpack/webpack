@@ -108,9 +108,14 @@ const ownershipOf = (type) => {
 	};
 };
 
+// `Int32Array<ArrayBuffer>`: TypeScript's buffer argument, which wasm's one
+// memory has no use for.
+const TYPED_ARRAY_BUFFER_REGEXP =
+	/\b((?:Int8|Uint8|Uint8Clamped|Int16|Uint16|Int32|Uint32|Float32|Float64|BigInt64|BigUint64)Array)<\s*(?:ArrayBuffer|ArrayBufferLike|SharedArrayBuffer)\s*>/g;
+
 /**
  * @param {string} type a JSDoc type
- * @returns {string} it without the ownership wrappers around it: `Borrowed<Node>` is `Node`
+ * @returns {string} it without the ownership wrappers around it, `Borrowed<Node>` as `Node`, and a typed array without its buffer argument
  */
 const withoutOwnership = (type) => {
 	let inner = type;
@@ -121,7 +126,7 @@ const withoutOwnership = (type) => {
 	) {
 		inner = found.inner;
 	}
-	return inner;
+	return inner.replace(TYPED_ARRAY_BUFFER_REGEXP, "$1");
 };
 
 /**
