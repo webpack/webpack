@@ -68,9 +68,11 @@ const requestAfterSeal = (compiler) => {
 			lateTrees.get(compilation)
 		);
 		await lateDone;
-		await new Promise((resolve) => {
-			setImmediate(resolve);
-		});
+		await /** @type {Promise<void>} */ (
+			new Promise((resolve) => {
+				setImmediate(resolve);
+			})
+		);
 		// the refused re-export fails the late tree, once
 		expect(results).toHaveLength(1);
 		expect(results[0] && results[0].message).toBe("Queue was stopped");
