@@ -1,5 +1,5 @@
 // A different call, an `else` after the chain or an assignment printing
-// in parentheses keeps the chain as it prints; a braced `else` still joins.
+// in parentheses keeps the chain; a braced `else` or a sequence test joins.
 var log = [];
 function x(value) {
 	log.push("x" + value);
@@ -26,6 +26,9 @@ function run(i) {
 		if (t(i & 2)) x(10);
 	}
 	log.push("block");
+	if (t(i & 1)) x(11);
+	else if ((t(i & 8), t(i & 2))) x(11);
+	log.push("sequence");
 }
 for (var i = 0; i < 4; i++) run(i);
 console.log(log.join());

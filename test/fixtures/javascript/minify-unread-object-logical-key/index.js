@@ -8,4 +8,4 @@ var b = "b";
 ({ [a || log.push(3)]: 4 });
 ({ [b]: 5, [a || b]: 6 });
 var held = { [a || "kept"]: 7 };
-console.log(log, held);
+console.log(log, JSON.stringify(held));
