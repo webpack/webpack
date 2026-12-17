@@ -48,3 +48,15 @@ heading
 ===
 
 [l] [m] [n] [o]
+
+- [p]: /p
+  <x-y>
+
+  loose item [p]
+
+- [q]: /q
+  <x-y>
+  heading
+  ===
+
+  loose item [q]
