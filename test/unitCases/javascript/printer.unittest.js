@@ -6840,8 +6840,12 @@ describe("one-pass minify of joined templates", () => {
 });
 
 describe("one-pass minify of a deleted template", () => {
-	it("should drop unread template text on the first pass and keep conversions", () => {
-		const source = fixture("javascript", "one-pass-delete-template-unread");
+	it.each([
+		"one-pass-delete-template-unread",
+		"fuzz-logical-unread-template",
+		"fuzz-and-unread-template"
+	])("should drop unread template text and keep conversions (%s)", (name) => {
+		const source = fixture("javascript", name);
 		const { code } = minifyOnePass(source, { compress: {}, mangle: true });
 		const again = minifyOnePass(code, { compress: {}, mangle: true }).code;
 
