@@ -12464,7 +12464,8 @@ declare class ExternalsPlugin {
 			| "css-import"
 			| "css-url"
 			| ((dependency: Dependency) => ExternalsType),
-		externals: Externals
+		externals: Externals,
+		issuerSensitive?: boolean
 	);
 	type:
 		| "import"
@@ -12496,6 +12497,7 @@ declare class ExternalsPlugin {
 		| "css-url"
 		| ((dependency: Dependency) => ExternalsType);
 	externals: Externals;
+	issuerSensitive: boolean;
 
 	/**
 	 * Applies the plugin by registering its hooks on the compiler.
@@ -27637,6 +27639,16 @@ declare abstract class NormalModuleFactory extends ModuleFactory {
 	fs: InputFileSystem;
 	parserCache: Map<string, WeakMap<RuleSetParserOptions, Parser>>;
 	generatorCache: Map<string, WeakMap<RuleSetGeneratorOptions, Generator>>;
+
+	/**
+	 * Turns off factorization reuse, for a plugin whose result may depend on the issuer.
+	 */
+	disableCreateResultCache(): void;
+
+	/**
+	 * Drops factorization results retained for the current make phase.
+	 */
+	clearCreateResultCache(): void;
 	cleanupForCache(): void;
 
 	/**
