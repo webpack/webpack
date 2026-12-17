@@ -18607,6 +18607,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 */
 	walkStatement(
 		statement:
+			| number
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
@@ -19262,6 +19263,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	inScope(
 		params: (
 			| string
+			| number
 			| Property
 			| Identifier
 			| MemberExpression
@@ -19285,6 +19287,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 		hasThis: boolean,
 		params: (
 			| string
+			| number
 			| Identifier
 			| MemberExpression
 			| ObjectPattern
@@ -19377,6 +19380,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	enterPatterns(
 		patterns: (
 			| string
+			| number
 			| Property
 			| Identifier
 			| MemberExpression
@@ -19998,6 +20002,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 */
 	getMemberExpressionInfo(
 		expression:
+			| number
 			| ImportExpressionImport
 			| UnaryExpression
 			| ClassExpression
@@ -20033,7 +20038,35 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 * Gets name for expression.
 	 */
 	getNameForExpression(
-		expression: Expression
+		expression:
+			| number
+			| ImportExpressionImport
+			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
+			| ArrayExpression
+			| ArrowFunctionExpression
+			| AssignmentExpression
+			| AwaitExpression
+			| BinaryExpression
+			| SimpleCallExpression
+			| NewExpression
+			| ChainExpression
+			| ConditionalExpression
+			| FunctionExpression
+			| LogicalExpression
+			| MemberExpression
+			| MetaProperty
+			| ObjectExpression
+			| SequenceExpression
+			| TaggedTemplateExpression
+			| TemplateLiteral
+			| ThisExpression
+			| UpdateExpression
+			| YieldExpression
 	):
 		| undefined
 		| {
