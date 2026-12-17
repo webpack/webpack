@@ -22,7 +22,7 @@ class Other {
 	}
 }
 
-/** @mut */
+/** @type {Mutable<State>} */
 const CURRENT = new State();
 // Not `@mut`: no swap may write it.
 const FIXED = new State();
@@ -35,7 +35,7 @@ const LONG = /** @type {(keyof State)[]} */ (Object.keys(CURRENT)).filter(
 const NONE = /** @type {string[]} */ (Object.keys(COUNT));
 const ALL = /** @type {(keyof State)[]} */ (Object.keys(CURRENT));
 const ALL_FIXED = /** @type {(keyof State)[]} */ (Object.keys(FIXED));
-/** @mut */
+/** @type {Mutable<Other>} */
 const OTHER = new Other();
 const OTHERS = /** @type {(keyof State)[]} */ (Object.keys(OTHER));
 const NESTED = /** @type {(keyof State)[]} */ (Object.keys(CURRENT.run));

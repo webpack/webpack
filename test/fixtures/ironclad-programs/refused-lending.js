@@ -19,7 +19,6 @@ class Marks {
 
 	/**
 	 * @returns {i32} a field lent to a binding, pushed to while it is used
-	 * @mut this
 	 */
 	grow() {
 		const items = this.items;
@@ -32,7 +31,7 @@ class Marks {
  * @returns {i32} a lent receiver, changed while it is used
  */
 function changed() {
-	/** @mut */
+	/** @type {Mutable<Marks>} */
 	const marks = new Marks();
 	const same = marks.self();
 	marks.grow();

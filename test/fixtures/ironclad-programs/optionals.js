@@ -44,7 +44,7 @@ function described(text) {
  * @returns {string} what an entry's optional fields hold, before and after
  */
 function entries(text, value) {
-	/** @mut */
+	/** @type {Mutable<Entry>} */
 	const entry = new Entry(text);
 	let out = entry.value === undefined ? "none" : "some";
 	entry.value = value;

@@ -22,7 +22,7 @@ class Gauge {
  * @returns {i32} a setter with no getter written by `+=`
  */
 function added() {
-	/** @mut */
+	/** @type {Mutable<Gauge>} */
 	const gauge = new Gauge();
 	gauge.level += 2;
 	return gauge.stored;

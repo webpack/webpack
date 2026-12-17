@@ -19,7 +19,6 @@ class Log {
 	/**
 	 * @param {string} line what to keep
 	 * @returns {void}
-	 * @mut this
 	 */
 	add(line) {
 		this.lines.push(line);
@@ -27,7 +26,6 @@ class Log {
 
 	/**
 	 * @returns {void}
-	 * @mut this
 	 */
 	reset() {
 		this.lines.length = 0;
@@ -63,7 +61,7 @@ const run = (text, options = {}) => {
 	} else {
 		current = log === true ? new Log() : null;
 	}
-	/** @mut */
+	/** @type {Mutable<Tree>} */
 	const tree = new Tree();
 	tree._log = current;
 	let start = 0;

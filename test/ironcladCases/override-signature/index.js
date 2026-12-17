@@ -16,7 +16,6 @@ class RawSource extends Source {
 	}
 
 	/**
-	 * @mut this
 	 * @returns {string} its text
 	 */
 	text() {
@@ -34,7 +33,7 @@ class RawSource extends Source {
 }
 
 module.exports.run = () => {
-	/** @mut */
+	/** @type {Mutable<RawSource>} */
 	const source = new RawSource("a");
 	source.text();
 	source.print({ minify: true });

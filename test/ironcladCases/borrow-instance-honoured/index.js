@@ -35,7 +35,7 @@ const bump = (counter) => {
 
 module.exports.run = () => {
 	for (let i = 0; i < 3; i++) {
-		/** @mut */
+		/** @type {Mutable<Counter>} */
 		const counter = new Counter();
 		bump(counter);
 		if (read(counter) !== 2) throw new Error("the borrow read the wrong state");

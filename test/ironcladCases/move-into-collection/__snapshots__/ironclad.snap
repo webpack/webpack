@@ -12,7 +12,7 @@ exports[`ironclad 1`] = `
 use after move [E0382]: 3 objects at 3 bindings
 
 function  parameter  kind     calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
-63:6 add  item       @borrow  1      1       0          0        0          0                -                    ended
+62:6 add  item       @borrow  1      1       0          0        0          0                -                    ended
 
 site   kind              marker  allocated  alive after run  alive after dispose  verdict
 12:17  ArrayExpression   -       1          0                -                    freed
@@ -24,6 +24,6 @@ site   kind              marker  allocated  alive after run  alive after dispose
 47:16  NewExpression     -       1          0                -                    freed
 48:14  ObjectExpression  -       1          0                -                    freed
 56:16  ArrayExpression   -       1          0                -                    freed
-73:14  NewExpression     -       1          0                -                    freed
-74:15  ObjectExpression  -       1          0                -                    freed"
+72:14  NewExpression     -       1          0                -                    freed
+73:15  ObjectExpression  -       1          0                -                    freed"
 `;

@@ -45,7 +45,6 @@ class Reader {
 	/**
 	 * @param {string | number} value what the token carried
 	 * @returns {string} it, read after the next token replaced it
-	 * @mut this
 	 */
 	keep(value) {
 		this.value = 1;
@@ -58,7 +57,6 @@ class Reader {
 	/**
 	 * @param {string} raw a chunk's text
 	 * @returns {void}
-	 * @mut this
 	 */
 	chunk(raw) {
 		/** @type {Chunk} */
@@ -69,7 +67,6 @@ class Reader {
 	/**
 	 * @param {Carried} value a value
 	 * @returns {void}
-	 * @mut this
 	 */
 	add(value) {
 		this.kept.push(value);
@@ -81,7 +78,7 @@ class Reader {
  * @returns {string} what was read, kept and written out
  */
 const read = (n) => {
-	/** @mut */
+	/** @type {Mutable<Reader>} */
 	const reader = new Reader(n > 1);
 	let out = reader.endLoc === undefined ? "-" : `${reader.endLoc.line}`;
 	for (let i = 0; i < n; i++) {

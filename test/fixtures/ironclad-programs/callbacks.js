@@ -72,7 +72,6 @@ class Scanner {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input the input
 	 * @param {i32} pos where to start
 	 * @param {string=} context what the input sits in
@@ -249,7 +248,7 @@ class Keeper {
  * @returns {i32} how many marks were handed to a kept host callback
  */
 const kept = (input, callbacks) => {
-	/** @mut */
+	/** @type {Mutable<Keeper>} */
 	const keeper = new Keeper(callbacks);
 	keeper._text = callbacks.text;
 	let count = 0;

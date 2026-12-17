@@ -40,7 +40,6 @@ class Chunk {
 	}
 
 	/**
-	 * @mut this
 	 * @param {Module} module a module, kept by its identifier
 	 * @returns {void}
 	 */
@@ -138,7 +137,7 @@ function wide(count) {
  * @returns {i32} the total size of the modules a chunk keeps, replacing and deleting some
  */
 function chunk(count) {
-	/** @mut */
+	/** @type {Mutable<Chunk>} */
 	const chunk = new Chunk();
 	for (let i = 0; i < count; i++) {
 		const module = new Module(i % 7, i);
@@ -271,7 +270,7 @@ class Groups {
  * @returns {i32} how many words each group held when one came, the map a field that starts `null`
  */
 function groupedInField(text) {
-	/** @mut */
+	/** @type {Mutable<Groups>} */
 	const groups = new Groups();
 	groups.byKey = new Map();
 	let seen = 0;
@@ -301,7 +300,7 @@ class Book {
  * @returns {string} what four ids read back, as the HTML parser pages its XML attribute values
  */
 function paged(ids) {
-	/** @mut */
+	/** @type {Mutable<Book>} */
 	const book = new Book();
 	for (const id of ids) {
 		const page = id >> 2;

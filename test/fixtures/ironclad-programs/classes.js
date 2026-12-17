@@ -82,7 +82,7 @@ function moved(line, column, by) {
  * @returns {i32} a summary of what was recorded
  */
 function recorded(comma, shorthand) {
-	/** @mut */
+	/** @type {Mutable<DestructuringErrors>} */
 	const errors = new DestructuringErrors();
 	if (comma >= 0) errors.trailingComma = comma;
 	if (shorthand >= 0) errors.shorthandAssign = shorthand;

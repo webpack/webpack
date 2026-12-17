@@ -54,7 +54,7 @@ class Doubled extends Range {
  * @returns {i32} what its accessors read and wrote
  */
 function measured(start, end) {
-	/** @mut */
+	/** @type {Mutable<Range>} */
 	const range = new Range(start, end);
 	const before = range.length;
 	range.length = 10;
@@ -94,7 +94,6 @@ function shift(by) {
 
 /**
  * @this {Range}
- * @mut this
  * @param {i32} by how far to move
  * @returns {void}
  */
@@ -112,7 +111,7 @@ function move(by) {
  * @returns {i32} functions given `this` by `call`, one writing it
  */
 function called(start) {
-	/** @mut */
+	/** @type {Mutable<Range>} */
 	const range = new Range(start, start + 4);
 	move.call(range, 2);
 	return shift.call(range, 3) * 100 + range.end;

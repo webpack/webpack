@@ -15,7 +15,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {i32} value what to mix in
 	 * @returns {void}
 	 */
@@ -24,7 +23,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input input string
 	 * @param {i32} start offset of the `<`
 	 * @param {i32} end offset past the tag
@@ -43,7 +41,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input input string
 	 * @param {i32} start offset of the `<`
 	 * @param {i32} end offset past the tag
@@ -59,7 +56,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input input string
 	 * @param {i32} start offset of the text
 	 * @param {i32} end offset past the text
@@ -72,7 +68,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input input string
 	 * @param {i32} nameStart offset of the attribute name
 	 * @param {i32} nameEnd offset past the attribute name
@@ -92,7 +87,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input input string
 	 * @param {i32} start offset of the `<`
 	 * @param {i32} end offset past the comment
@@ -108,7 +102,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input input string
 	 * @param {i32} start offset of the `<`
 	 * @param {i32} end offset past the DOCTYPE
@@ -142,7 +135,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input input string
 	 * @param {string} code WHATWG parse-error code (kebab-case)
 	 * @param {i32} start string offset where the error starts
@@ -159,7 +151,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input input string
 	 * @param {i32} start offset of the `<`
 	 * @param {i32} end offset past the tag
@@ -176,7 +167,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input input string
 	 * @param {i32} start offset of the `<`
 	 * @param {i32} end offset past the tag
@@ -190,7 +180,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input input string
 	 * @param {i32} start offset of the text
 	 * @param {i32} end offset past the text
@@ -202,7 +191,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input input string
 	 * @param {i32} nameStart offset of the attribute name
 	 * @param {i32} nameEnd offset past the attribute name
@@ -219,7 +207,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input input string
 	 * @param {i32} start offset of the `<`
 	 * @param {i32} end offset past the comment
@@ -233,7 +220,6 @@ class ChecksumTokenizer extends Tokenizer {
 	}
 
 	/**
-	 * @mut this
 	 * @param {string} input input string
 	 * @param {i32} start offset of the `<`
 	 * @param {i32} end offset past the DOCTYPE
@@ -273,7 +259,7 @@ class ChecksumTokenizer extends Tokenizer {
  * @returns {i32} the checksum of its tokens
  */
 const checksum = (input) => {
-	/** @mut */
+	/** @type {Mutable<ChecksumTokenizer>} */
 	const tokenizer = new ChecksumTokenizer();
 	tokenizer.tokenize(input, 0);
 	return tokenizer.sum;
@@ -284,7 +270,7 @@ const checksum = (input) => {
  * @returns {i32} the checksum of its tokens
  */
 const checksumXml = (input) => {
-	/** @mut */
+	/** @type {Mutable<ChecksumTokenizer>} */
 	const tokenizer = new ChecksumTokenizer();
 	tokenizer.tokenizeXml(input, 0);
 	return tokenizer.sum;

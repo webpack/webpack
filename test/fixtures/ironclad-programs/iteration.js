@@ -21,7 +21,6 @@ class Chunk {
 	}
 
 	/**
-	 * @mut this
 	 * @param {Module} module a module
 	 * @returns {void}
 	 */
@@ -30,7 +29,6 @@ class Chunk {
 	}
 
 	/**
-	 * @mut this
 	 * @returns {i32} the sum of its modules' sizes, kept in `total`
 	 */
 	sum() {
@@ -124,7 +122,7 @@ function keywordsBefore(word) {
  * @returns {i32} the sum a method takes over a field
  */
 function chunk(count) {
-	/** @mut */
+	/** @type {Mutable<Chunk>} */
 	const chunk = new Chunk();
 	for (let i = 0; i < count; i++) {
 		const module = new Module(i);

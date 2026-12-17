@@ -21,7 +21,6 @@ class Reader {
 	/**
 	 * @param {Carried=} value what the token carries
 	 * @returns {void}
-	 * @mut this
 	 */
 	finish(value) {
 		this.value = value;
@@ -48,7 +47,7 @@ class Reader {
  * @returns {string} what each word carries, then how many were read
  */
 const carried = (text) => {
-	/** @mut */
+	/** @type {Mutable<Reader>} */
 	const reader = new Reader();
 	let out = reader.describe();
 	for (const word of text.split(" ")) {
@@ -75,7 +74,7 @@ const carried = (text) => {
  * @returns {boolean} whether the value kept is still that word
  */
 const kept = (word, times) => {
-	/** @mut */
+	/** @type {Mutable<Reader>} */
 	const reader = new Reader();
 	for (let i = 0; i < times; i++) reader.finish(`${word}${i}`);
 	reader.finish(word);
@@ -87,7 +86,7 @@ const kept = (word, times) => {
  * @returns {string} for each word, whether it is true, and whether it is `true`
  */
 const truths = (text) => {
-	/** @mut */
+	/** @type {Mutable<Reader>} */
 	const reader = new Reader();
 	let out = "";
 	for (const word of text.split(" ")) {

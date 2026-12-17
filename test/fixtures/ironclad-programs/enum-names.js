@@ -10,7 +10,7 @@ const Kind = { Alpha: 1, Beta: 2, Gamma: 3 };
 
 const NAMES = new Set(["Beta", "Gamma"]);
 
-/** @mut */
+/** @type {Mutable<Uint8Array>} */
 const TABLE = new Uint8Array(8);
 for (const name of NAMES) {
 	const kind = Kind[/** @type {keyof typeof Kind} */ (name)];
@@ -27,7 +27,6 @@ class Base {
 
 	/**
 	 * @returns {i32} how many it counted
-	 * @mut this
 	 */
 	bump() {
 		return ++this.count;
@@ -39,7 +38,6 @@ const Aliased = Base;
 class Derived extends Aliased {
 	/**
 	 * @returns {i32} how many it counted, twice over
-	 * @mut this
 	 */
 	bump() {
 		this.count += 2;
@@ -55,7 +53,7 @@ function kindOf(name) {
 	const kind = Kind[/** @type {keyof typeof Kind} */ (name)];
 	const before = lastName === undefined ? "-" : lastName;
 	lastName = name;
-	/** @mut */
+	/** @type {Mutable<Derived>} */
 	const counter = new Derived();
 	counter.bump();
 	return `${kind === undefined ? -1 : kind}:${kind === undefined ? 0 : TABLE[kind]}:${before}:${counter.bump()}`;

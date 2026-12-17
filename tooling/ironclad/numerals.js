@@ -85,8 +85,7 @@ function digitOf(code) {
  * @param {i32} at where its digits start, past leading zeros
  * @param {i32} end where the text ends
  * @param {i32} shift how many bits a digit holds
- * @param {Int32Array} read where the digits end, set
- * @borrowMut read
+ * @param {MutablyBorrowed<Int32Array>} read where the digits end, set
  * @returns {f64} the integer
  */
 function powerOfTwoInteger(text, at, end, shift, read) {
@@ -190,8 +189,7 @@ function parseInteger(text, radix) {
 	const shift = bitsOf(base);
 	if (shift !== 0) {
 		/**
-		 * @type {Int32Array}
-		 * @mut
+		 * @type {Mutable<Int32Array>}
 		 */
 		const read = new Int32Array(4);
 		return sign * powerOfTwoInteger(text, at, length, shift, read);
@@ -199,8 +197,7 @@ function parseInteger(text, radix) {
 	if (base === 10) {
 		// Decimal digits are read exactly, as V8 reads them with `strtod`.
 		/**
-		 * @type {Int32Array}
-		 * @mut
+		 * @type {Mutable<Int32Array>}
 		 */
 		const significant = new Int32Array(MOST_PARSED_DIGITS);
 		let count = 0;
@@ -256,10 +253,9 @@ const LIMBS = 84;
 const MOST_DIGITS = 128;
 
 /**
- * @param {Int32Array} big a big integer
+ * @param {MutablyBorrowed<Int32Array>} big a big integer
  * @param {i32} value what it becomes, below 2^30
  * @returns {void}
- * @borrowMut big
  */
 function bigSet(big, value) {
 	for (let i = 0; i < big.length; i++) big[i] = 0;
@@ -268,10 +264,9 @@ function bigSet(big, value) {
 }
 
 /**
- * @param {Int32Array} big a big integer
+ * @param {MutablyBorrowed<Int32Array>} big a big integer
  * @param {i64} value what it becomes, below 2^60
  * @returns {void}
- * @borrowMut big
  */
 function bigSetWide(big, value) {
 	for (let i = 0; i < big.length; i++) big[i] = 0;
@@ -283,10 +278,9 @@ function bigSetWide(big, value) {
 }
 
 /**
- * @param {Int32Array} big a big integer
+ * @param {MutablyBorrowed<Int32Array>} big a big integer
  * @param {i32} factor what to multiply it by, at most 32767
  * @returns {void}
- * @borrowMut big
  */
 function bigMultiply(big, factor) {
 	let carry = 0;
@@ -298,9 +292,8 @@ function bigMultiply(big, factor) {
 }
 
 /**
- * @param {Int32Array} big a big integer
+ * @param {MutablyBorrowed<Int32Array>} big a big integer
  * @param {i32} value what to add, below 2^15
- * @borrowMut big
  * @returns {void}
  */
 function bigAdd(big, value) {
@@ -313,10 +306,9 @@ function bigAdd(big, value) {
 }
 
 /**
- * @param {Int32Array} big a big integer
+ * @param {MutablyBorrowed<Int32Array>} big a big integer
  * @param {i32} power what power of ten to multiply it by
  * @returns {void}
- * @borrowMut big
  */
 function bigMultiplyPow10(big, power) {
 	let left = power;
@@ -331,10 +323,9 @@ function bigMultiplyPow10(big, power) {
 }
 
 /**
- * @param {Int32Array} big a big integer
+ * @param {MutablyBorrowed<Int32Array>} big a big integer
  * @param {i32} bits how far to shift it left
  * @returns {void}
- * @borrowMut big
  */
 function bigShift(big, bits) {
 	const limbs = (bits / LIMB_BITS) | 0;
@@ -348,11 +339,9 @@ function bigShift(big, bits) {
 }
 
 /**
- * @param {Int32Array} first a big integer
- * @param {Int32Array} second another
+ * @param {Borrowed<Int32Array>} first a big integer
+ * @param {Borrowed<Int32Array>} second another
  * @returns {i32} `-1`, `0` or `1` as the first is less, equal or greater
- * @borrow first
- * @borrow second
  */
 function bigCompare(first, second) {
 	for (let i = first.length - 1; i >= 0; i--) {
@@ -362,13 +351,10 @@ function bigCompare(first, second) {
 }
 
 /**
- * @param {Int32Array} first a big integer
- * @param {Int32Array} second another
- * @param {Int32Array} third a third
+ * @param {Borrowed<Int32Array>} first a big integer
+ * @param {Borrowed<Int32Array>} second another
+ * @param {Borrowed<Int32Array>} third a third
  * @returns {i32} `-1`, `0` or `1` as the first two's sum is less, equal or greater than the third
- * @borrow first
- * @borrow second
- * @borrow third
  */
 function bigPlusCompare(first, second, third) {
 	// Limb by limb from the top, carrying what the limbs below may add.
@@ -384,11 +370,9 @@ function bigPlusCompare(first, second, third) {
 
 /**
  * Divides a big integer below ten times another by it, keeping the remainder.
- * @param {Int32Array} numerator the dividend, then the remainder
- * @param {Int32Array} denominator the divisor
+ * @param {MutablyBorrowed<Int32Array>} numerator the dividend, then the remainder
+ * @param {Borrowed<Int32Array>} denominator the divisor
  * @returns {i32} the quotient, a digit
- * @borrowMut numerator
- * @borrow denominator
  */
 function bigDigit(numerator, denominator) {
 	let digit = 0;
@@ -415,17 +399,12 @@ const EVEN = 1;
  * it and its neighbors, as double-conversion's bignum dtoa starts.
  * @param {f64} value a finite number above zero
  * @param {boolean} shortest whether the shortest digits follow, which need the neighbors' distances
- * @param {Int32Array} numerator the scaled value's numerator, set
- * @param {Int32Array} denominator its denominator, set
- * @param {Int32Array} minus the distance down to the lower halfway point, set
- * @param {Int32Array} plus the distance up to the upper halfway point, set
- * @param {Int32Array} state the point's place and whether the significand is even, set
+ * @param {MutablyBorrowed<Int32Array>} numerator the scaled value's numerator, set
+ * @param {MutablyBorrowed<Int32Array>} denominator its denominator, set
+ * @param {MutablyBorrowed<Int32Array>} minus the distance down to the lower halfway point, set
+ * @param {MutablyBorrowed<Int32Array>} plus the distance up to the upper halfway point, set
+ * @param {MutablyBorrowed<Int32Array>} state the point's place and whether the significand is even, set
  * @returns {void}
- * @borrowMut numerator
- * @borrowMut denominator
- * @borrowMut minus
- * @borrowMut plus
- * @borrowMut state
  */
 function scale(value, shortest, numerator, denominator, minus, plus, state) {
 	const bits = f64Bits(value);
@@ -483,19 +462,13 @@ function scale(value, shortest, numerator, denominator, minus, plus, state) {
 /**
  * The fewest digits that read back as the scaled double, the closest of
  * them, a halfway last digit made even.
- * @param {Int32Array} digits where to write them
- * @param {Int32Array} numerator the scaled value's numerator
- * @param {Int32Array} denominator its denominator
- * @param {Int32Array} minus the distance down to the lower halfway point
- * @param {Int32Array} plus the distance up to the upper halfway point
- * @param {Int32Array} state what `scale` set
+ * @param {MutablyBorrowed<Int32Array>} digits where to write them
+ * @param {MutablyBorrowed<Int32Array>} numerator the scaled value's numerator
+ * @param {Borrowed<Int32Array>} denominator its denominator
+ * @param {MutablyBorrowed<Int32Array>} minus the distance down to the lower halfway point
+ * @param {MutablyBorrowed<Int32Array>} plus the distance up to the upper halfway point
+ * @param {MutablyBorrowed<Int32Array>} state what `scale` set
  * @returns {i32} how many
- * @borrowMut digits
- * @borrowMut numerator
- * @borrow denominator
- * @borrowMut minus
- * @borrowMut plus
- * @borrowMut state
  */
 function shortestDigits(digits, numerator, denominator, minus, plus, state) {
 	const even = state[EVEN] === 1;
@@ -528,16 +501,12 @@ function shortestDigits(digits, numerator, denominator, minus, plus, state) {
 /**
  * Exactly `count` digits of the scaled double, the last rounded half up, a
  * carry past the first moving the point.
- * @param {Int32Array} digits where to write them
+ * @param {MutablyBorrowed<Int32Array>} digits where to write them
  * @param {i32} count how many
- * @param {Int32Array} numerator the scaled value's numerator
- * @param {Int32Array} denominator its denominator
- * @param {Int32Array} state what `scale` set, its point moved by a carry
+ * @param {MutablyBorrowed<Int32Array>} numerator the scaled value's numerator
+ * @param {Borrowed<Int32Array>} denominator its denominator
+ * @param {MutablyBorrowed<Int32Array>} state what `scale` set, its point moved by a carry
  * @returns {void}
- * @borrowMut digits
- * @borrowMut numerator
- * @borrow denominator
- * @borrowMut state
  */
 function countedDigits(digits, count, numerator, denominator, state) {
 	for (let i = 0; i < count - 1; i++) {
@@ -559,10 +528,9 @@ function countedDigits(digits, count, numerator, denominator, state) {
 }
 
 /**
- * @param {Int32Array} units code units
+ * @param {Borrowed<Int32Array>} units code units
  * @param {i32} count how many
  * @returns {i32} a new string of them
- * @borrow units
  */
 function stringOfUnits(units, count) {
 	const text = stringNew(count, 1);
@@ -578,8 +546,7 @@ function special(value) {
 	if (Number.isNaN(value)) return stringOfWord(78, 97, 78, 0);
 	if (!Number.isFinite(value)) {
 		/**
-		 * @type {Int32Array}
-		 * @mut
+		 * @type {Mutable<Int32Array>}
 		 */
 		const units = new Int32Array(9);
 		let at = 0;
@@ -608,8 +575,7 @@ function special(value) {
  */
 function stringOfWord(first, second, third, fourth) {
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const units = new Int32Array(4);
 	units[0] = first;
@@ -622,11 +588,10 @@ function stringOfWord(first, second, third, fourth) {
 }
 
 /**
- * @param {Int32Array} units where to write
+ * @param {MutablyBorrowed<Int32Array>} units where to write
  * @param {i32} at from where
  * @param {i32} exponent a decimal exponent
  * @returns {i32} where the written `e±n` ends
- * @borrowMut units
  */
 function writeExponent(units, at, exponent) {
 	let next = at;
@@ -649,33 +614,27 @@ function stringFromNumber(value) {
 	const word = special(value);
 	if (word !== 0) return word;
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const digits = new Int32Array(MOST_DIGITS);
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const numerator = new Int32Array(LIMBS);
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const denominator = new Int32Array(LIMBS);
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const minus = new Int32Array(LIMBS);
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const plus = new Int32Array(LIMBS);
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const state = new Int32Array(2);
 	scale(
@@ -697,8 +656,7 @@ function stringFromNumber(value) {
 	);
 	const point = state[POINT];
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const units = new Int32Array(MOST_DIGITS);
 	let at = 0;
@@ -737,36 +695,30 @@ function stringFixed(value, fraction) {
 	const magnitude = value < 0 ? -value : value;
 	if (Number.isNaN(value) || magnitude >= 1e21) return stringFromNumber(value);
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const digits = new Int32Array(MOST_DIGITS);
 	let count = 0;
 	let point = 0;
 	if (magnitude !== 0) {
 		/**
-		 * @type {Int32Array}
-		 * @mut
+		 * @type {Mutable<Int32Array>}
 		 */
 		const numerator = new Int32Array(LIMBS);
 		/**
-		 * @type {Int32Array}
-		 * @mut
+		 * @type {Mutable<Int32Array>}
 		 */
 		const denominator = new Int32Array(LIMBS);
 		/**
-		 * @type {Int32Array}
-		 * @mut
+		 * @type {Mutable<Int32Array>}
 		 */
 		const minus = new Int32Array(LIMBS);
 		/**
-		 * @type {Int32Array}
-		 * @mut
+		 * @type {Mutable<Int32Array>}
 		 */
 		const plus = new Int32Array(LIMBS);
 		/**
-		 * @type {Int32Array}
-		 * @mut
+		 * @type {Mutable<Int32Array>}
 		 */
 		const state = new Int32Array(2);
 		scale(magnitude, false, numerator, denominator, minus, plus, state);
@@ -791,8 +743,7 @@ function stringFixed(value, fraction) {
 	const integral = point <= 0 ? 1 : point;
 	const total = integral + fraction;
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const units = new Int32Array(MOST_DIGITS + 4);
 	let at = 0;
@@ -818,35 +769,29 @@ function stringPrecision(value, precision) {
 		return stringFromNumber(value);
 	}
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const digits = new Int32Array(MOST_DIGITS);
 	let exponent = 0;
 	if (magnitude !== 0) {
 		/**
-		 * @type {Int32Array}
-		 * @mut
+		 * @type {Mutable<Int32Array>}
 		 */
 		const numerator = new Int32Array(LIMBS);
 		/**
-		 * @type {Int32Array}
-		 * @mut
+		 * @type {Mutable<Int32Array>}
 		 */
 		const denominator = new Int32Array(LIMBS);
 		/**
-		 * @type {Int32Array}
-		 * @mut
+		 * @type {Mutable<Int32Array>}
 		 */
 		const minus = new Int32Array(LIMBS);
 		/**
-		 * @type {Int32Array}
-		 * @mut
+		 * @type {Mutable<Int32Array>}
 		 */
 		const plus = new Int32Array(LIMBS);
 		/**
-		 * @type {Int32Array}
-		 * @mut
+		 * @type {Mutable<Int32Array>}
 		 */
 		const state = new Int32Array(2);
 		scale(magnitude, false, numerator, denominator, minus, plus, state);
@@ -854,8 +799,7 @@ function stringPrecision(value, precision) {
 		exponent = state[POINT] - 1;
 	}
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const units = new Int32Array(MOST_DIGITS + 12);
 	let at = 0;
@@ -894,10 +838,8 @@ const END = 3;
  * leading or trailing zero, and the power of ten of the last one.
  * @param {i32} text a string
  * @param {i32} at where the number starts
- * @param {Int32Array} digits where the significant digits go
- * @param {Int32Array} read the count, the exponent, whether a digit was seen, and where the number ends
- * @borrowMut digits
- * @borrowMut read
+ * @param {MutablyBorrowed<Int32Array>} digits where the significant digits go
+ * @param {MutablyBorrowed<Int32Array>} read the count, the exponent, whether a digit was seen, and where the number ends
  * @returns {void}
  */
 function readDecimal(text, at, digits, read) {
@@ -975,12 +917,11 @@ function exactPow10(power) {
 
 /**
  * Compares `digits × 10^exponent` with a point halfway beside a double.
- * @param {Int32Array} digits significant digits
+ * @param {Borrowed<Int32Array>} digits significant digits
  * @param {i32} count how many
  * @param {i32} exponent the power of ten of the last one
  * @param {f64} guess a double above zero
  * @param {boolean} upper whether the halfway point is above it, else below
- * @borrow digits
  * @returns {i32} `-1`, `0` or `1` as the decimal is below, at or above the point
  */
 function compareHalfway(digits, count, exponent, guess, upper) {
@@ -997,13 +938,11 @@ function compareHalfway(digits, count, exponent, guess, upper) {
 			? significand * BigInt(4) - BigInt(1)
 			: significand * BigInt(4) - BigInt(2);
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const left = new Int32Array(PARSE_LIMBS);
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const right = new Int32Array(PARSE_LIMBS);
 	for (let i = 0; i < count; i++) {
@@ -1027,10 +966,9 @@ function compareHalfway(digits, count, exponent, guess, upper) {
 /**
  * The double closest to `digits × 10^exponent`, a tie going to the even one:
  * exact in doubles when both fit, else a guess moved a place at a time.
- * @param {Int32Array} digits significant digits, no leading or trailing zero
+ * @param {Borrowed<Int32Array>} digits significant digits, no leading or trailing zero
  * @param {i32} count how many
  * @param {i32} exponent the power of ten of the last one
- * @borrow digits
  * @returns {f64} the number, not negative
  */
 function strtod(digits, count, exponent) {
@@ -1115,13 +1053,11 @@ function parseDecimal(text) {
 	}
 	if (isInfinityAt(text, at)) return sign * Infinity;
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const digits = new Int32Array(MOST_PARSED_DIGITS);
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const read = new Int32Array(4);
 	readDecimal(text, at, digits, read);
@@ -1149,8 +1085,7 @@ function stringToNumber(text) {
 			let at = start + 2;
 			while (at < end && stringCharCodeAt(text, at) === 48) at++;
 			/**
-			 * @type {Int32Array}
-			 * @mut
+			 * @type {Mutable<Int32Array>}
 			 */
 			const read = new Int32Array(4);
 			read[END] = at;
@@ -1169,13 +1104,11 @@ function stringToNumber(text) {
 	}
 	if (isInfinityAt(text, at) && at + 8 === end) return sign * Infinity;
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const digits = new Int32Array(MOST_PARSED_DIGITS);
 	/**
-	 * @type {Int32Array}
-	 * @mut
+	 * @type {Mutable<Int32Array>}
 	 */
 	const read = new Int32Array(4);
 	readDecimal(text, at, digits, read);

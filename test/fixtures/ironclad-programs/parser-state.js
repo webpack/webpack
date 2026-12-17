@@ -32,7 +32,7 @@ class State {
 	}
 }
 
-/** @mut */
+/** @type {Mutable<State>} */
 const CURRENT = new State();
 
 /** @type {State | null} a spare state, made once and kept for the program's life */
@@ -96,7 +96,7 @@ function states(n) {
 	CURRENT.label = `current${n}`;
 	CURRENT.items.push(n);
 	CURRENT.id = 7;
-	/** @mut */
+	/** @type {Mutable<State>} */
 	const other = new State();
 	other.label = "other";
 	other.id = 9;

@@ -20,7 +20,6 @@ class Watcher {
 	}
 
 	/**
-	 * @mut this
 	 * @param {i32} event what happened
 	 * @returns {void}
 	 */
@@ -44,7 +43,6 @@ class Compilation {
 	}
 
 	/**
-	 * @mut this
 	 * @param {i32} size a module size
 	 * @returns {void}
 	 */
@@ -91,7 +89,7 @@ function finish(watcher) {
 function watch(rounds) {
 	let total = 0;
 	for (let i = 0; i < rounds; i++) {
-		/** @mut */
+		/** @type {Mutable<Watcher>} */
 		const watcher = new Watcher(i);
 		watcher.record(i);
 		if (i % 2 === 0) {
@@ -109,7 +107,7 @@ function watch(rounds) {
  * @returns {i32} what a compilation held, after its fields were replaced
  */
 function compilation(modules) {
-	/** @mut */
+	/** @type {Mutable<Compilation>} */
 	const current = new Compilation(modules);
 	current.resize(modules + 2);
 	return count(current.sizes) + current.origin.x;

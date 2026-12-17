@@ -58,7 +58,6 @@ class Bag {
 
 	/**
 	 * @param {Borrowed<unknown>} item what to look at, borrowed
-	 * @mut this
 	 */
 	add(item) {
 		this.items.push(String(item));
@@ -69,7 +68,7 @@ class Bag {
  * @returns {number} a class's own `add` borrows what its JSDoc borrows
  */
 const bagged = () => {
-	/** @mut */
+	/** @type {Mutable<Bag>} */
 	const bag = new Bag();
 	const item = { size: 1 };
 	bag.add(item);

@@ -36,7 +36,7 @@ module.exports.run = () => {
 		const group = new ChunkGroup();
 		group.pushChunk({ id: i });
 		group.count();
-		/** @mut */
+		/** @type {Mutable<ChunkGroup>} */
 		const owned = new ChunkGroup();
 		owned.pushChunk({ id: i });
 		owned.countAfterPadding();

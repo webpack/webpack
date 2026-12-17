@@ -60,7 +60,6 @@ class WordTree {
 	}
 
 	/**
-	 * @mut this
 	 * @param {i32} type the node's type
 	 * @param {i32} start where it starts
 	 * @param {i32} end where it ends
@@ -70,11 +69,11 @@ class WordTree {
 	add(type, start, end, text) {
 		if (this._count === this._starts.length) {
 			const capacity = this._count * 2;
-			/** @mut */
+			/** @type {Mutable<Uint8Array>} */
 			const types = new Uint8Array(capacity);
-			/** @mut */
+			/** @type {Mutable<Int32Array>} */
 			const starts = new Int32Array(capacity);
-			/** @mut */
+			/** @type {Mutable<Int32Array>} */
 			const ends = new Int32Array(capacity);
 			for (let i = 0; i < this._count; i++) {
 				types[i] = this._types[i];
@@ -107,7 +106,7 @@ function isDigit(code) {
  * @returns {WordTree} one node per word or number
  */
 function split(input) {
-	/** @mut */
+	/** @type {Mutable<WordTree>} */
 	const tree = new WordTree();
 	let pos = 0;
 	while (pos < input.length) {

@@ -9,7 +9,6 @@ class Store {
 	}
 
 	/**
-	 * @mut this
 	 * @param {number} value what to keep
 	 */
 	_add(value) {

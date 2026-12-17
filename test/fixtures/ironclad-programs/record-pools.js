@@ -28,7 +28,6 @@ class A extends Base {
 	/**
 	 * @param {i32} start where
 	 * @returns {void}
-	 * @mut this
 	 */
 	reset(start) {
 		this.start = start;
@@ -48,7 +47,6 @@ class B extends Base {
 	/**
 	 * @param {i32} start where
 	 * @returns {void}
-	 * @mut this
 	 */
 	reset(start) {
 		this.start = start;

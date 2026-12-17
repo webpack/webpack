@@ -27,7 +27,6 @@ class Counter {
 	}
 
 	/**
-	 * @mut this
 	 * @param {i32} by how much to add
 	 * @returns {i32} the count after it
 	 */
