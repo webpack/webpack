@@ -33,6 +33,7 @@ const {
 	namedMarkers,
 	typeLifetime,
 	typeMarker,
+	typeMarkers,
 	withoutOwnership
 } = require("./markers");
 const { mutatingMethodsOf } = require("./mutability");
@@ -198,8 +199,7 @@ const annotationAt = (code, comments, position, field) => {
 		)
 		.map((match) => marker(match[1]));
 	// `/** @type {Mutable<T>} */`: the marker its type's wrapper stands for.
-	const typed = typeMarker(text);
-	if (typed !== null) markers.push(typed);
+	markers.push(...typeMarkers(text));
 	const lifetime = LIFETIME_REGEXP.exec(text);
 	// `/** @type {InteriorMutable<T, "static">} */`: the lifetime its type names.
 	const typedLifetime = lifetime ? lifetime[1] : typeLifetime(text);
@@ -2941,6 +2941,12 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 			for (const bound of allMatches(OUTLIVES_REGEXP, doc.value)) {
 				bounds.push([bound[1], bound[2]]);
 			}
+			// `@param {Borrowed<T, "a: b">} p`: Rust's `<'a: 'b>`, the bound where `'a` is.
+			for (const { lifetime, outlives } of namedMarkers(doc.value)) {
+				if (lifetime !== null && outlives !== null) {
+					bounds.push([lifetime, outlives]);
+				}
+			}
 			for (const { kind, name, lifetime } of namedMarkers(doc.value)) {
 				if (
 					kind === "borrow" ||
@@ -3072,9 +3078,10 @@ const instrument = (code, file, filename = path.resolve(file)) => {
 									.map((parameter) => `\`${parameter.lifetime}\``)
 									.join(
 										", "
-									)} may not live as long as \`${named}\`; say it does, \`@outlives ${
-									others[0] ? others[0].lifetime : "'a"
-								} ${named}\`, or give both one lifetime`
+									)} may not live as long as \`${named}\`; say it does, \`Borrowed<T, "${(others[0]
+									? others[0].lifetime
+									: "'a"
+								).slice(1)}: ${named.slice(1)}">\`, or give both one lifetime`
 							};
 			returnsOf.set(site.start(), {
 				id: runtime.defineReturn({

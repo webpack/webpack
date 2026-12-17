@@ -6,16 +6,15 @@
 /**
  * @param {Borrowed<{ v: number }, "a">} config one value
  * @param {Borrowed<{ v: number }, "b">} options another
- * @returns {{ v: number }} 'b the larger
+ * @returns {Borrowed<{ v: number }, "b">} the larger
  */
 const unbounded = (config, options) =>
 	config.v > options.v ? config : options;
 
 /**
- * @outlives 'a 'b
- * @param {Borrowed<{ v: number }, "a">} config one value, living at least as long
+ * @param {Borrowed<{ v: number }, "a: b">} config one value, living at least as long
  * @param {Borrowed<{ v: number }, "b">} options another
- * @returns {{ v: number }} 'b the larger
+ * @returns {Borrowed<{ v: number }, "b">} the larger
  */
 const bounded = (config, options) => (config.v > options.v ? config : options);
 

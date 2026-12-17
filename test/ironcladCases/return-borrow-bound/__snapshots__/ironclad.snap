@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "return-borrow-bound/index.js
-  11:19  error  \`unbounded\` handed back a borrowed parameter its \`@returns\` lifetime does not cover, 2 times; \`'a\` may not live as long as \`'b\`; say it does, \`@outlives 'a 'b\`, or give both one lifetime  returned-borrow-without-lifetime
+  11:19  error  \`unbounded\` handed back a borrowed parameter its \`@returns\` lifetime does not cover, 2 times; \`'a\` may not live as long as \`'b\`; say it does, \`Borrowed<T, \\"a: b\\">\`, or give both one lifetime  returned-borrow-without-lifetime
 
 ✖ 1 problem (1 error, 0 warnings)
 
@@ -12,12 +12,12 @@ returned borrow without lifetime: 2 objects at 1 function
 function         parameter  kind        calls  passed  unchecked  mutated  conflicts  alive after run  alive after dispose  verdict
 11:20 unbounded  config     @borrow 'a  3      3       0          0        0          0                -                    handed back
 11:28 unbounded  options    @borrow 'b  3      3       0          0        0          0                -                    handed back
-20:18 bounded    config     @borrow 'a  3      3       0          0        0          0                -                    handed back
-20:26 bounded    options    @borrow 'b  3      3       0          0        0          0                -                    handed back
+19:18 bounded    config     @borrow 'a  3      3       0          0        0          0                -                    handed back
+19:26 bounded    options    @borrow 'b  3      3       0          0        0          0                -                    handed back
 
 site   kind              marker  allocated  alive after run  alive after dispose  verdict
-24:18  ObjectExpression  -       3          0                -                    freed
-24:28  ObjectExpression  -       3          0                -                    freed
-25:16  ObjectExpression  -       3          0                -                    freed
-25:26  ObjectExpression  -       3          0                -                    freed"
+23:18  ObjectExpression  -       3          0                -                    freed
+23:28  ObjectExpression  -       3          0                -                    freed
+24:16  ObjectExpression  -       3          0                -                    freed
+24:26  ObjectExpression  -       3          0                -                    freed"
 `;
