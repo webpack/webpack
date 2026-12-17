@@ -1,4 +1,4 @@
-// A `&mut self` method called through an immutable binding, or from a `&self` one.
+// A `&mut self` method called through an immutable binding.
 struct Chunk {
     id: i32,
 }
@@ -20,7 +20,7 @@ impl ChunkGroup {
         self.chunks.len()
     }
 
-    fn count_after_padding(&self) -> usize {
+    fn count_after_padding(&mut self) -> usize {
         self.push_chunk(Chunk { id: -1 });
         self.count()
     }

@@ -1,14 +1,13 @@
 "use strict";
 
 // Rust's "cannot borrow `group` as mutable": `push_chunk(&mut self)` called
-// through an immutable binding, or from a method that only has `&self`.
+// through an immutable binding; a method calling it is `&mut self` too.
 class ChunkGroup {
 	constructor() {
 		this.chunks = [];
 	}
 
 	/**
-	 * @mut this
 	 * @param {{ id: number }} chunk the chunk to add
 	 */
 	pushChunk(chunk) {
@@ -23,7 +22,7 @@ class ChunkGroup {
 	}
 
 	/**
-	 * Only `&self`, yet it adds a chunk.
+	 * Adds a chunk, so `&mut self`.
 	 * @returns {number} how many chunks there are
 	 */
 	countAfterPadding() {
