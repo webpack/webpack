@@ -42,6 +42,7 @@ const loadWatchConfig = require("../helpers/loadWatchConfig");
 const minimizeInline = require("../helpers/minimizeInline");
 const minimizesCase = require("../helpers/minimizesCase");
 const prepareOptions = require("../helpers/prepareOptions");
+const recordWatchBuilds = require("../helpers/recordWatchBuilds");
 const { remove } = require("../helpers/remove");
 
 /** @typedef {ReturnType<typeof createLazyTestEnv>} LazyTestEnv */
@@ -152,6 +153,8 @@ const describeCases = (config) => {
 						const testDirectory = path.join(casesPath, category.name, testName);
 						/** @type {Compiler | MultiCompiler | undefined} */
 						let watchedCompiler;
+						/** @type {ReturnType<typeof recordWatchBuilds> | undefined} */
+						let watchBuilds;
 						/** @type {Promise<Error | null | undefined> | undefined} */
 						let closing;
 						/** @type {ReturnType<typeof setTimeout> | undefined} */
@@ -406,12 +409,60 @@ const describeCases = (config) => {
 							const fail = async (error) => {
 								if (failed) return;
 								failed = true;
+								if (watchBuilds) watchBuilds.annotate(error);
 								pendingError = error;
 								await closeCompiler();
 								if (compilationFinished) {
 									pendingError = undefined;
 									finish(error);
 								}
+							};
+							/**
+							 * Makes a failing test of the step also print the step's builds.
+							 * @param {LazyTestEnv["it"]} it the step's `it`
+							 * @returns {LazyTestEnv["it"]} the same `it`, whose failures name the builds
+							 */
+							const withStepBuilds = (it) => (name, fn, timeout) => {
+								if (!fn) return it(name, fn, timeout);
+								/**
+								 * @param {ThrownValue} error a failure of the test
+								 * @returns {ThrownValue} the failure, now naming the step's builds
+								 */
+								const annotate = (error) => {
+									if (watchBuilds) watchBuilds.annotate(error);
+									return error;
+								};
+								if (fn.length >= 1) {
+									const test = /** @type {(done: jest.DoneCallback) => void} */ (
+										fn
+									);
+									return it(
+										name,
+										(done) => {
+											/** @type {jest.DoneCallback} */
+											const annotatedDone = Object.assign(
+												(/** @type {ThrownValue} */ error) =>
+													error ? done(annotate(error)) : done(),
+												{ fail: done.fail }
+											);
+
+											test(annotatedDone);
+										},
+										timeout
+									);
+								}
+								const test = /** @type {() => void | Promise<void>} */ (fn);
+								return it(
+									name,
+									async () => {
+										try {
+											await test();
+										} catch (error) {
+											throw annotate(error);
+										}
+									},
+									timeout
+								);
 							};
 							/** @type {{ step: string | undefined }} */ (
 								currentWatchStepModule
@@ -636,6 +687,7 @@ const describeCases = (config) => {
 										compiler instanceof webpack.MultiCompiler
 											? compiler.compilers
 											: [compiler];
+									watchBuilds = recordWatchBuilds(compilers);
 									/** @type {Map<Compiler, Stats>} */
 									const latestStats = new Map();
 									for (const child of compilers) {
@@ -939,7 +991,9 @@ const describeCases = (config) => {
 													testName,
 													setupRunner: ({ runner, index }) => {
 														runner.mergeModuleScope({
-															it: run.it,
+															it: withStepBuilds(
+																/** @type {LazyTestEnv["it"]} */ (run.it)
+															),
 															beforeEach: _beforeEach,
 															afterEach: _afterEach,
 															STATS_JSON: jsonStats,
@@ -1023,6 +1077,7 @@ const describeCases = (config) => {
 																	).step = run.name;
 																	/** @type {Set<string>} */
 																	const changed = new Set();
+																	if (watchBuilds) watchBuilds.reset();
 																	copyDiff(
 																		path.join(testDirectory, run.name),
 																		tempDirectory,
