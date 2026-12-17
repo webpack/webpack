@@ -111,6 +111,12 @@ const PRINTERS = {
 	asset: "index.md"
 };
 
+// The reference renderer is ESM and needs a modern Node VM module loader.
+const rendersReference =
+	Number(process.versions.node.split(".")[0]) >= 22 &&
+	process.versions.bun === undefined &&
+	process.versions.deno === undefined;
+
 describe("Markdown syntax — invariants", () => {
 	afterAll(saveFixtureSnapshots);
 	const all = fixtures("markdown").map((entry) => {
@@ -127,7 +133,7 @@ describe("Markdown syntax — invariants", () => {
 	let reference;
 
 	beforeAll(async () => {
-		if (all.some((entry) => entry.behavior.length > 0)) {
+		if (rendersReference && all.some((entry) => entry.behavior.length > 0)) {
 			reference = await loadMarkdownReference();
 		}
 	});
@@ -163,7 +169,7 @@ describe("Markdown syntax — invariants", () => {
 			// Markdown runs as the HTML it renders to: micromark renders the source
 			// and each print, and only HTML that differs is laid out in a browser, so
 			// whitespace HTML collapses passes and a changed structure or text fails.
-			if (behavior.length > 0) {
+			if (rendersReference && behavior.length > 0) {
 				it("renders as its source when printed", async () => {
 					const { render, canonicalHtml } = reference;
 					/** @type {{ preset: string, report: Report }[]} */
