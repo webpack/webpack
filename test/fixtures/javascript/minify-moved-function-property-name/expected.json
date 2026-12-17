@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "!function(r,e){o.exports=e()}(0,function(){return\"global\"})}(e),consol",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

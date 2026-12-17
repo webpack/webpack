@@ -168,13 +168,13 @@ function before(){var named;function named(){return"before"}return named()}funct
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function before(){function named(){return"before"}return named()}function after(){function named(){return"after"}return named()+1}function blocked(){{function named(){}}return typeof named}function strict(){"use strict";return"undefined"}function valued(){var named=1;function named(){}return named}function looped(){var named;function named(){}return typeof named}console.log(before(),after(),blocked(),strict(),valued(),looped());
+function before(){function named(){return"before"}return named()}function after(){function named(){return"after"}return named()+1}function blocked(){{function named(){}}return typeof named}function strict(){"use strict";return"undefined"}function valued(){var named=1;function named(){}return named}function looped(){var named;return"function"}console.log(before(),after(),blocked(),strict(),valued(),looped());
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-console.log(function(){function n(){return"before"}return n()}(),function(){function n(){return"after"}return n()+1}(),function(){{function n(){}}return typeof n}(),function(){"use strict";return"undefined"}(),function(){var n=1;function n(){}return n}(),function(){var n;function n(){}return typeof n}());
+console.log(function(){function n(){return"before"}return n()}(),function(){function n(){return"after"}return n()+1}(),function(){{function n(){}}return typeof n}(),function(){"use strict";return"undefined"}(),function(){var n=1;function n(){}return n}(),function(){var n;return"function"}());
 ```
 
 ## prints {"mode":"copy"}: code

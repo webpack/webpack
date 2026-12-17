@@ -9,25 +9,7 @@
 /** @type {[string, string[]][]} */
 const OXC_SMALLER_BY_REASON = [
 	["oxc removes the else after a returning branch inside a nested if", []],
-	[
-		"a second pass of webpack's own output closes it, which the one pass is still to do: `JS_PASSES=2` measures it",
-		[
-			"oxc minifier: ecmascript/is_literal_value.rs:test_object_expression:d354a195",
-			"swc minifier: fixture/issues/11082/input.js",
-			"swc minifier: fixture/reduced/2/input.js",
-			"terser compress: drop-unused/issue_1715_3",
-			"terser compress: issue-1052/not_hoisted_when_already_nested"
-		]
-	],
-	[
-		"a second pass makes additional reductions but still leaves a gap: `JS_PASSES=2` measures the remaining difference",
-		["swc exec: issue_11517_continue"]
-	],
 	["oxc evaluates built-in calls and reads on literals at build time", []],
-	[
-		"oxc applies esbuild's shortenings, as oxc's `peephole/esbuild.rs` tests show",
-		["oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1"]
-	],
 	[
 		"oxc knows more expressions have no side effects and drops them when their value is unused, as oxc's `ecmascript/may_have_side_effects.rs` tests show",
 		[]
@@ -46,61 +28,41 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc drops more unused expressions, as oxc's `peephole/remove_unused_expression.rs` tests show",
 		[]
 	],
+	["oxc goes further than webpack on what swc's `exec.rs` tests cover", []],
 	[
-		"oxc goes further than webpack on what swc's `exec.rs` tests cover",
+		"real-world code under the default minimizer's options: oxc's `&&` and `?:` for guarded `if`s, which webpack's measured `if` rule keeps, `for(;…;)` for `while` and swapped conditional branches; under the test's own `toplevel` options webpack gzips 1577 B to oxc's 1621",
 		["swc exec: emotion_react_1"]
 	],
 	[
-		"oxc drops a redundant last `return`, `break` or `continue`, as oxc's `peephole/minimize_exit_points.rs` tests show",
-		[
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839"
-		]
+		"oxc joins an expression and conditional calls in a loop whose branches all continue",
+		[]
 	],
 	[
-		"oxc drops more unreachable code, as oxc's `peephole/remove_dead_code.rs` tests show",
-		[
-			"oxc minifier: peephole/remove_dead_code.rs:test_remove_no_op_labelled_statement:0b6582b2"
-		]
+		"oxc joins a var hoisted out of an unreachable labeled tail with the assignment that follows",
+		[]
 	],
 	[
-		"`,` vs `;` statements: the same statements joined into one sequence where the rival writes them apart, or a sequence's expressions lifted out or kept in another order",
-		[
-			"swc minifier: fixture/projects/next/extra/if_return/.4/input.js",
-			"terser compress: collapse_vars/collapse_vars_switch"
-		]
+		"oxc moves the script setup into an else after the first callback, removes the unused formal and uses a different sequence and mangled names",
+		["swc minifier: fixture/projects/next/extra/if_return/.4/input.js"]
 	],
 	[
 		"mangled-name choice: discounting renamed source identifiers changes webpack's frequency ranking, and the chosen short names gzip worse here",
 		[
-			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_read_before_await_tdz:619c6113",
-			"swc exec: issue_11517_class_method",
-			"swc exec: issue_8864_1",
 			"swc minifier: benches-full/d3.js",
-			"swc minifier: fixture/issues/12188/input.js",
-			"swc minifier: fixture/issues/6636/input.js",
-			"swc minifier: fixture/issues/7412/input.js",
-			"swc minifier: fixture/next/36127/2/3/input.js",
-			"swc minifier: fixture/projects/backbone/7/input.js",
-			"terser compress: collapse_vars/collapse_vars_side_effects_2",
-			"terser compress: reduce_vars/issue_3140_1"
+			"swc minifier: fixture/next/36127/2/3/input.js"
 		]
 	],
 	[
 		"mangled-name choice: the same program with other mangled names, or one name given to other bindings",
-		[
-			"terser compress: async/for_await_of",
-			"terser compress: async/for_await_of_2"
-		]
+		[]
 	],
 	[
 		"oxc goes further than webpack on what terser's `drop-unused` tests cover",
 		[]
 	],
 	[
-		"oxc drops more unused declarations, as oxc's `peephole/remove_unused_declaration.rs` tests show",
-		[
-			"oxc minifier: peephole/remove_unused_declaration.rs:regenerated_var_preserves_surviving_catch_binding:ab4d900a"
-		]
+		"oxc joins a hoisted var and the assignment to its catch binding before a call",
+		[]
 	],
 	[
 		"oxc inlines more constants and functions, as oxc's `peephole/inline.rs` tests show",
@@ -112,17 +74,14 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc goes further than webpack on what terser's `conditionals` tests cover",
-		[
-			"terser compress: conditionals/ifs_5",
-			"terser compress: conditionals/ifs_same_consequent"
-		]
+		[]
 	],
 	[
 		"oxc goes further than webpack on what terser's `if_return` tests cover",
 		[]
 	],
 	[
-		"inlining: a function, a call in place or a single-use value written where it is used by one side and kept apart by the other",
+		"mangled-name choice: oxc reuses the same parameter names across three functions",
 		["terser compress: collapse_vars/collapse_vars_array"]
 	],
 	[
@@ -131,14 +90,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: issue-1105/check_drop_unused_in_peer_function",
 			"terser compress: issue-1105/with_using_existing_variable_outside_scope"
 		]
-	],
-	[
-		"boolean and conditional forms: `!a&&b` vs `a?!1:b`, `!!a` vs `a&&!0`, `x||void 0` vs `if(x)`, an `if` with or without braces, a test's branches swapped",
-		["terser compress: collapse_vars/issue_2878"]
-	],
-	[
-		"oxc writes `const` as `let` and joins neighboring declarations",
-		["terser compress: arguments/modified"]
 	],
 	[
 		"oxc's mangler picks shorter or better-compressing names",
@@ -150,7 +101,7 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc restructures conditionals: an `if` as `&&` or `?:`, a shared tail factored out, a redundant branch or jump dropped",
-		["swc minifier: fixture/issues/framer-motion/1/input.js"]
+		[]
 	],
 	[
 		"oxc's output is wrong: it drops a write in a `for…of` or `for…in` right side to the loop's own `let`, which throws a ReferenceError there, as its own test keeps it",
@@ -158,8 +109,12 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	["a shorter operator oxc writes: `**` for `Math.pow` of numbers", []],
 	[
-		"oxc goes further than webpack on what terser's `issue-1006` tests cover",
-		["terser compress: issue-1006/issue_1006"]
+		"oxc writes an `if` without `else` as `t&&e` or `t||e`, `foo||(bar(),baz())` or `a()||b()&&c()`; webpack keeps the `if`, as `t&&e` for an `if` without `else` measured larger once gzipped",
+		[
+			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839",
+			"terser compress: conditionals/ifs_5",
+			"terser compress: issue-1006/issue_1006"
+		]
 	],
 	[
 		"oxc goes further than webpack on what terser's `issue-368` tests cover",
@@ -173,10 +128,8 @@ const OXC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"oxc turns switches and their shared return or throw into expressions",
-		[
-			"oxc minifier: peephole/minimize_conditions.rs:test_substitute_return:a8ef0b7a"
-		]
+		"oxc shares a switch case return with the return that follows the switch, keeping the default call conditional; webpack's `switch` prints as an `if` only after the `if…return` fold is decided, so a second pass of its own output closes it",
+		[]
 	],
 	[
 		"webpack puts string constants before typeof comparisons; oxc's typeof-first spelling compresses better",
@@ -188,10 +141,11 @@ const OXC_SMALLER_BY_REASON = [
 	],
 	[
 		"oxc turns guarded assignments into short-circuit expressions; webpack keeps their if statements to avoid emitted-bundle gzip regressions from that rewrite",
-		[
-			"swc minifier: fixture/issues/10807/input.js",
-			"swc minifier: fixture/projects/jquery/12/input.js"
-		]
+		["swc minifier: fixture/projects/jquery/12/input.js"]
+	],
+	[
+		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new`",
+		[]
 	]
 ];
 

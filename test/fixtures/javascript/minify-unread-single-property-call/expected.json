@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "o){o(function(){console.log(\"local\")})}(o=>o()),console.log(\"key\"),con",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]

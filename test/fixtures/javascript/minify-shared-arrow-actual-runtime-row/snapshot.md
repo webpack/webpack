@@ -448,7 +448,7 @@ let transform;const process=value=>transform?transform(value)+":UNREACHABLE_FEAT
 ## prints {"compress":{"defaults":true,"toplevel":true,"reduce_vars":true,"unused":true,"passes":10},"mangle":false,"mode":"minify","module":false,"ecma":2020}: code
 
 ```
-console.log(1);let installed,run=value=>installed?installed(value):value;console.log(run(2)),installed=value=>value*10,console.log(run(2)),console.log(void 0),console.log(function(){return()=>3}()());for(let i=0;i<2;i++)console.log("undefined","undefined");let counter;console.log(counter++,counter);let hook;console.log("no hook"),console.log(4),console.log(!0,!1),console.log(4,4,hook),console.log(void 0),console.log(!1,!0);let receiver={method(){"use strict";return this===void 0}};console.log((0,receiver.method)()),console.log((0,receiver?.method)()),console.log((0,receiver?.method)()),console.log(JSON.stringify(globalThis.result,(key,value)=>"number"==typeof value?Object.is(value,-0)?"-0":String(value):value));
+console.log(1);let installed,run=value=>installed?installed(value):value;console.log(run(2)),installed=value=>value*10,console.log(run(2)),console.log(void 0),console.log(3);for(let i=0;i<2;i++)console.log("undefined","undefined");let counter;console.log(counter++,counter);let hook;console.log("no hook"),console.log(4),console.log(!0,!1),console.log(4,4,hook),console.log(void 0),console.log(!1,!0);let receiver={method(){"use strict";return this===void 0}};console.log((0,receiver.method)()),console.log((0,receiver?.method)()),console.log((0,receiver?.method)()),console.log(JSON.stringify(globalThis.result,(key,value)=>"number"==typeof value?Object.is(value,-0)?"-0":String(value):value));
 ```
 
 ## prints {"mode":"copy"}: code

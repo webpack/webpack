@@ -42,7 +42,7 @@ a:{break a;var x=1}x=2;
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var x;x=2;
+var x=2;
 ```
 
 ## prints {"mode":"copy"}: code

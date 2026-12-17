@@ -71,7 +71,7 @@ Program[0,117] sourceType="module"
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-!function(){function b(){same_name()}console.log(void 0),b()}();
+function b(){same_name()}console.log(void 0),b();
 ```
 
 ## prints {"mode":"copy"}: code

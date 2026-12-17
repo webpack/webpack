@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "function(){return()=>3}()(),5,\"undefined5\");",
+		"contains": ";({readReceiver:function(){console.log(this.value)},value:2}).readRece",
 		"presets": [
 			"default"
 		],
