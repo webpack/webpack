@@ -4,8 +4,7 @@
 // the first one has settled, the data race Rust's aliasing rule forbids.
 
 /**
- * @borrowMut state
- * @param {{ count: number }} state lent mutably until the call settles
+ * @param {MutablyBorrowed<{ count: number }>} state lent mutably until the call settles
  * @returns {Promise<void>} settles once the update is written
  */
 const update = async (state) => {

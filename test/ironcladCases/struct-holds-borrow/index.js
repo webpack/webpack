@@ -5,8 +5,7 @@
 // value is then borrowed until the instance's last use (E0502 meanwhile).
 class Parser {
 	/**
-	 * @borrow hooks 'a
-	 * @param {{ list: number[] }} hooks kept for as long as the parser is used
+	 * @param {Borrowed<{ list: number[] }, "a">} hooks kept for as long as the parser is used
 	 */
 	constructor(hooks) {
 		this.hooks = hooks;

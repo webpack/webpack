@@ -8,8 +8,7 @@ class Chooser {
 	}
 
 	/**
-	 * @borrow item
-	 * @param {{ id: number }} item an item
+	 * @param {Borrowed<{ id: number }>} item an item
 	 * @returns {{ id: number }} the same item
 	 */
 	choose(item) {

@@ -4,10 +4,8 @@
 // unless `@returns` names one.
 
 /**
- * @borrow left
- * @borrow right
- * @param {{ id: number }} left one item
- * @param {{ id: number }} right another
+ * @param {Borrowed<{ id: number }>} left one item
+ * @param {Borrowed<{ id: number }>} right another
  * @returns {{ id: number }} the one with the larger id
  */
 const larger = (left, right) => (left.id > right.id ? left : right);

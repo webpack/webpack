@@ -3,8 +3,7 @@
 // Rust's lifetime elision: with one borrowed input, the output borrows from it.
 
 /**
- * @borrow items
- * @param {{ id: number }[]} items the items
+ * @param {Borrowed<{ id: number }[]>} items the items
  * @returns {{ id: number }} the first one
  */
 const first = (items) => items[0];

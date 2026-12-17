@@ -3,8 +3,7 @@
 // Giving a moved binding a value again makes it usable, as in Rust.
 
 /**
- * @mut options
- * @param {{ size: number }} options taken by value
+ * @param {Mutable<{ size: number }>} options taken by value
  * @returns {{ size: number }} the same options, handed back
  */
 const grow = (options) => {

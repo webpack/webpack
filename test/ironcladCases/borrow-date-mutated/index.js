@@ -3,8 +3,7 @@
 // Every `Date` setter writes; the getters do not.
 
 /**
- * @borrow date
- * @param {Date} date lent for the call
+ * @param {Borrowed<Date>} date lent for the call
  * @returns {number} next year
  */
 const nextYear = (date) => {

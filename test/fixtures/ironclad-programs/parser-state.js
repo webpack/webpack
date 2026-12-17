@@ -47,10 +47,9 @@ const SWAPPED = /** @type {(keyof State)[]} */ (Object.keys(CURRENT)).filter(
 );
 
 /**
- * @param {State} other the state to exchange with
+ * @param {MutablyBorrowed<State>} other the state to exchange with
  * @param {keyof State} key one field
  * @returns {void}
- * @borrowMut other
  */
 const swapField = (other, key) => {
 	const value = CURRENT[key];
@@ -59,18 +58,16 @@ const swapField = (other, key) => {
 };
 
 /**
- * @param {State} other the state to exchange with
+ * @param {MutablyBorrowed<State>} other the state to exchange with
  * @returns {void}
- * @borrowMut other
  */
 const swapStates = (other) => {
 	for (const key of SWAPPED) swapField(other, key);
 };
 
 /**
- * @param {Run | null | undefined} run a run, or one of two kinds of nothing
+ * @param {Borrowed<Run | null | undefined>} run a run, or one of two kinds of nothing
  * @returns {i32} its count, `-1` for none
- * @borrow run
  */
 const countOf = (run) => (run ? run.count : -1);
 
@@ -83,9 +80,8 @@ const placed = (name, context) =>
 	context === undefined ? name : `${context}/${name}`;
 
 /**
- * @param {State} state a state lent
+ * @param {Borrowed<State>} state a state lent
  * @returns {void}
- * @borrow state
  */
 const remember = (state) => {
 	// A borrow kept in module state: only its pointer, as `unsafe` code may.

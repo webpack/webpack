@@ -5,8 +5,7 @@
 const registry = [];
 
 /**
- * @borrow plugin 'static
- * @param {{ name: string }} plugin lent for the life of the program
+ * @param {Borrowed<{ name: string }, "static">} plugin lent for the life of the program
  */
 const register = (plugin) => {
 	registry.push(plugin);

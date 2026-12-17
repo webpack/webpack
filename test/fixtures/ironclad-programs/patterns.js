@@ -16,9 +16,8 @@
 const pairOf = (a, b) => [a + b, a - b];
 
 /**
- * @param {Table} table a table whose columns are cleared
+ * @param {MutablyBorrowed<Table>} table a table whose columns are cleared
  * @returns {void}
- * @borrowMut table
  */
 const clear = (table) => {
 	// Another field lent beside the pattern's: Rust splits the borrow by field.
@@ -32,9 +31,8 @@ const clear = (table) => {
 };
 
 /**
- * @param {Table} table a table whose columns are cleared, once or, when it has a size, through a `return`
+ * @param {MutablyBorrowed<Table>} table a table whose columns are cleared, once or, when it has a size, through a `return`
  * @returns {void}
- * @borrowMut table
  */
 const clearedOnce = (table) => {
 	if (table.size > 0) return clear(table);
@@ -42,9 +40,8 @@ const clearedOnce = (table) => {
 };
 
 /**
- * @param {Table} table a table
+ * @param {Borrowed<Table>} table a table
  * @returns {string} its name, size and first entry
- * @borrow table
  */
 const describe = (table) => {
 	const { name: label, size, memo } = table;
@@ -52,9 +49,8 @@ const describe = (table) => {
 };
 
 /**
- * @param {number[]} matrix a 2×2 matrix, row by row
+ * @param {Borrowed<number[]>} matrix a 2×2 matrix, row by row
  * @returns {number} its determinant
- * @borrow matrix
  */
 const determinant = (matrix) => {
 	const [a, b, c, d] = matrix;
@@ -109,8 +105,7 @@ const deepen = (n, depth = 0, odd = false) =>
  * @returns {string} what each pattern took apart
  */
 function patterns(a, b) {
-	/** @mut */
-	/** @type {Table} */
+	/** @type {Mutable<Table>} */
 	const table = {
 		memo: ["x", "y"],
 		noted: new Int32Array(2),

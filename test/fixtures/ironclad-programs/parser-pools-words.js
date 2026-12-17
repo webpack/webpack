@@ -22,7 +22,7 @@
 
 /**
  * The words of a matcher as a set, its `source` the same text.
- * @shared
+ * @implements {Shared}
  */
 class WordList {
 	/**
@@ -45,7 +45,7 @@ class WordList {
 	}
 }
 
-/** @mut @type {Map<string, WordList>} */
+/** @type {Mutable<Map<string, WordList>>} */
 const wordLists = new Map();
 
 /**
@@ -78,9 +78,8 @@ const wordsMatcher = (words) => {
 };
 
 /**
- * @param {GivenSettings} given what a caller gave
+ * @param {Borrowed<GivenSettings>} given what a caller gave
  * @returns {number} the edition as a number, `latest` as the newest
- * @borrow given
  */
 const editionOf = (given) =>
 	given.edition === undefined || given.edition === "latest"

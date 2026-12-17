@@ -130,8 +130,7 @@ function scaledDigits(factor, text) {
  */
 function fromItems(n) {
 	/**
-	 * @type {i32[]}
-	 * @mut
+	 * @type {Mutable<i32[]>}
 	 */
 	const items = [];
 	for (let i = 0; i < n; i++) items.push(i);

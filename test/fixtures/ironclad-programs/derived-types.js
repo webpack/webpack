@@ -39,9 +39,8 @@ function described(text) {
 }
 
 /**
- * @param {Shape} shape a shape, of any form derived from it: one record family
+ * @param {Borrowed<Shape>} shape a shape, of any form derived from it: one record family
  * @returns {i32} how wide it is
- * @borrow shape
  */
 const widthOf = (shape) => shape.width;
 

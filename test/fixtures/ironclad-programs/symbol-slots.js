@@ -50,9 +50,8 @@ class Note {
  */
 
 /**
- * @param {NoteLike} note a note, lent
+ * @param {Borrowed<NoteLike>} note a note, lent
  * @returns {string} its text and where it ends
- * @borrow note
  */
 const describe = (note) => `${note.text}@${note.end}`;
 

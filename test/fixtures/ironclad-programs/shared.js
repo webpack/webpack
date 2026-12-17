@@ -7,7 +7,7 @@
 
 /**
  * A text's lines, counted on each read.
- * @shared
+ * @implements {Shared}
  */
 class Lines {
 	/**

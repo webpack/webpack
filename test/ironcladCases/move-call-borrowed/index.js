@@ -3,8 +3,7 @@
 // A callee that borrows leaves the caller its value, as `fn f(x: &T)` does.
 
 /**
- * @borrow chunk
- * @param {{ name: string }} chunk the chunk to read
+ * @param {Borrowed<{ name: string }>} chunk the chunk to read
  * @returns {string} its name
  */
 const nameOf = (chunk) => chunk.name;

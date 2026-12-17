@@ -54,7 +54,7 @@ class Chunk {
  * @returns {i32} how many distinct words, after counting each
  */
 function distinct(text) {
-	/** @mut @type {Map<string, i32>} */
+	/** @type {Mutable<Map<string, i32>>} */
 	const counts = new Map();
 	let from = 0;
 	for (let i = 0; i <= text.length; i++) {
@@ -72,7 +72,7 @@ function distinct(text) {
  * @returns {i32} what stays after adding and deleting
  */
 function churn(count) {
-	/** @mut @type {Set<i32>} */
+	/** @type {Mutable<Set<i32>>} */
 	const seen = new Set([1, 2, 3, 2, 1]);
 	for (let i = 0; i < count; i++) seen.add(i * 3);
 	for (let i = 0; i < count; i += 2) seen.delete(i * 3);
@@ -86,7 +86,7 @@ function churn(count) {
  * @returns {boolean} whether `-0`, `0` and `NaN` are found as `Set` finds them
  */
 function zeros(value) {
-	/** @mut @type {Set<number>} */
+	/** @type {Mutable<Set<number>>} */
 	const values = new Set([0, 0 / 0]);
 	values.add(value);
 	return values.has(-0) && values.has(0 / 0) && values.size === 3;
@@ -97,7 +97,7 @@ function zeros(value) {
  * @returns {i32} how many distinct values, `-0` and `0` as one
  */
 function narrow(value) {
-	/** @mut @type {Set<f32>} */
+	/** @type {Mutable<Set<f32>>} */
 	const values = new Set([Math.fround(0), Math.fround(-0)]);
 	values.add(value);
 	return values.size;
@@ -108,7 +108,7 @@ function narrow(value) {
  * @returns {i32} the entries left after clearing a map of strings and adding one back
  */
 function cleared(text) {
-	/** @mut @type {Map<string, string>} */
+	/** @type {Mutable<Map<string, string>>} */
 	const names = new Map([["a", text]]);
 	names.set(text, "b");
 	names.clear();
@@ -121,7 +121,7 @@ function cleared(text) {
  * @returns {i64} the sum of the values of the kept ones
  */
 function wide(count) {
-	/** @mut @type {Map<i64, i64>} */
+	/** @type {Mutable<Map<i64, i64>>} */
 	const squares = new Map();
 	let total = 0n;
 	for (let i = 0; i < count; i++) {
@@ -174,7 +174,7 @@ function kind(word) {
  * @returns {i32} the total length of the lists a map keeps
  */
 function nested(count) {
-	/** @mut @type {Map<i32, string[]>} */
+	/** @type {Mutable<Map<i32, string[]>>} */
 	const lists = new Map();
 	/** @type {string[]} */
 	const words = ["one", "two", "three"];
@@ -204,7 +204,7 @@ function modifierCount() {
  * @returns {i32} what values a map lends give, added to where missing
  */
 function lent(count, probe) {
-	/** @mut @type {Map<i32, i32[]>} */
+	/** @type {Mutable<Map<i32, i32[]>>} */
 	const lists = new Map();
 	for (let i = 0; i < count; i++) {
 		const list = lists.get(i % 2);
@@ -241,8 +241,7 @@ function temporary() {
  * @returns {i32} how many groups by first letter, and how many words each held when one came
  */
 function grouped(text) {
-	/** @mut */
-	/** @type {Map<string, Map<string, i32>>} */
+	/** @type {Mutable<Map<string, Map<string, i32>>>} */
 	const groups = new Map();
 	let seen = 0;
 	for (const word of text.split(" ")) {
@@ -331,8 +330,7 @@ function paged(ids) {
  * @returns {string} what `paged` reads back for them
  */
 function pagedIds(text) {
-	/** @mut */
-	/** @type {i32[]} */
+	/** @type {Mutable<i32[]>} */
 	const ids = [];
 	for (const word of text.split(" ")) {
 		if (word !== "") ids.push(Number(word));

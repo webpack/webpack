@@ -34,9 +34,8 @@ const build = (count) => {
 /** @typedef {ReturnType<typeof build>} Table */
 
 /**
- * @param {Table} table a table
+ * @param {Borrowed<Table>} table a table
  * @returns {string} what it holds
- * @borrow table
  */
 const shown = (table) => {
 	let text = `${table.mask}:`;

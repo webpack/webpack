@@ -9,8 +9,7 @@ class Point {
 	#x = 1;
 
 	/**
-	 * @borrow other
-	 * @param {Point} other compared with
+	 * @param {Borrowed<Point>} other compared with
 	 * @returns {boolean} whether both are at the same place
 	 */
 	same(other) {
@@ -18,8 +17,7 @@ class Point {
 	}
 
 	/**
-	 * @borrow other
-	 * @param {Point} other moved onto this one, read-only
+	 * @param {Borrowed<Point>} other moved onto this one, read-only
 	 */
 	move(other) {
 		other.#x = this.#x;

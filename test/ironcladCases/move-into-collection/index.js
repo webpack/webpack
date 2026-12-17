@@ -10,8 +10,7 @@
 const pushed = () => {
 	/** @mut */
 	const blocks = [];
-	/** @mut */
-	/** @type {{ parent: number | null }} */
+	/** @type {Mutable<{ parent: number | null }>} */
 	const block = { parent: null };
 	blocks.push(block);
 	block.parent = blocks.length;
@@ -58,8 +57,7 @@ class Bag {
 	}
 
 	/**
-	 * @param {unknown} item what to look at, borrowed
-	 * @borrow item
+	 * @param {Borrowed<unknown>} item what to look at, borrowed
 	 * @mut this
 	 */
 	add(item) {

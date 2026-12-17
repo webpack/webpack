@@ -164,8 +164,7 @@ function built(size) {
 }
 
 /**
- * @borrowMut scanner
- * @param {Scanner} scanner any scanner
+ * @param {MutablyBorrowed<Scanner>} scanner any scanner
  * @returns {i32} where two tags end, each call through the same dispatch
  */
 function tags(scanner) {
@@ -182,8 +181,7 @@ function tagged() {
 }
 
 /**
- * @borrowMut scanner
- * @param {Scanner} scanner any scanner
+ * @param {MutablyBorrowed<Scanner>} scanner any scanner
  * @param {string} input the input
  * @returns {i32} what it scans
  */
@@ -243,7 +241,7 @@ function viaBase(input) {
  * @returns {i32} what a base-typed binding gives, owning a subclass with fields of its own
  */
 function ownedAsBase(input) {
-	/** @mut @type {Scanner} */
+	/** @type {Mutable<Scanner>} */
 	const scanner = new Counter();
 	return scanner.scan(input);
 }

@@ -37,7 +37,7 @@ class Mark {
  * @property {i32[] | undefined} found what the last call collects into
  */
 
-/** @mut @type {Kept} */
+/** @type {Mutable<Kept>} */
 const KEPT = { found: undefined };
 
 /**

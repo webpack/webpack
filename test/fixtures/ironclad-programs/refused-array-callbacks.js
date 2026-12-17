@@ -18,8 +18,7 @@ class Chunk {
  */
 function largeChunks() {
 	/**
-	 * @type {Chunk[]}
-	 * @mut
+	 * @type {Mutable<Chunk[]>}
 	 */
 	const chunks = [];
 	chunks.push(new Chunk(20));
