@@ -13,13 +13,8 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/11083/input.js",
 			"swc minifier: fixture/issues/12643/runtime/input.js",
-			"swc minifier: fixture/issues/8718/3/input.js",
-			"swc minifier: fixture/issues/firebase-core/1/input.js",
 			"swc minifier: fixture/issues/object-accessor-function-boundary/input.js",
-			"swc minifier: fixture/issues/react-instancesearch/002/input.js",
-			"swc minifier: fixture/issues/react-instancesearch/003/input.js",
 			"swc minifier: fixture/next/joda/input.js",
-			"swc minifier: fixture/next/outstatic/1/input.js",
 			"swc minifier: full/size/39ee86af2a2157bccd42915ff69b6d3abff2b725/input.js",
 			"swc minifier: pass-1/joda/2/input.js",
 			"terser compress: collapse_vars/collapse_vars_lvalues_drop_assign",
@@ -210,6 +205,25 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/firebase/dist/1/input.js",
 			"swc minifier: fixture/issues/vercel/006/input.js"
 		]
+	],
+	[
+		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new` even where no `eval` can bind `Error`; `arguments.length!==2` stays strict, as reading an unwritten `arguments.length` as a number measured +2 B gzip on the 21 bundles",
+		["swc minifier: fixture/issues/12187/input.js"]
+	],
+	[
+		"A second pass drops more unused helpers and combines branches in the Firebase bundle; several rewrites contribute to the gzip gap.",
+		["swc minifier: fixture/issues/firebase-core/1/input.js"]
+	],
+	[
+		"A second pass combines the remaining if/else into a conditional once both branches print as single calls.",
+		[
+			"swc minifier: fixture/issues/react-instancesearch/002/input.js",
+			"swc minifier: fixture/issues/react-instancesearch/003/input.js"
+		]
+	],
+	[
+		"A second pass moves the single-use helper call into the object spread after the surrounding module function has been simplified.",
+		["swc minifier: fixture/next/outstatic/1/input.js"]
 	]
 ];
 

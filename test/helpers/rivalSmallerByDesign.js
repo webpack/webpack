@@ -28,11 +28,6 @@ const BY_DESIGN = [
 		["terser compress: block-scope/issue_334"]
 	],
 	[
-		"SWC_SMALLER",
-		"The global Error can have different call and construct behavior. Replacing new Error with a call changes which trap a proxy runs.",
-		["swc minifier: fixture/issues/12187/input.js"]
-	],
-	[
 		"OXC_SMALLER",
 		"Combining the additions reads b and converts its value before converting a. The source converts a before reading b.",
 		["oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1"]
@@ -549,11 +544,6 @@ const BY_DESIGN = [
 		"OXC_SMALLER",
 		"A regular expression is not a constructor. The class declaration throws even when the class is unused.",
 		["terser compress: harmony/class_extends_regex"]
-	],
-	[
-		"OXC_SMALLER",
-		"A script can replace Error with a class. Calling that class without new throws a TypeError instead of constructing the requested error.",
-		["swc minifier: fixture/issues/12187/input.js"]
 	],
 	[
 		"OXC_SMALLER",

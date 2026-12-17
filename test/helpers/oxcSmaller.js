@@ -11,16 +11,7 @@ const OXC_SMALLER_BY_REASON = [
 	["oxc removes the else after a returning branch inside a nested if", []],
 	[
 		"a second pass of webpack's own output closes it, which the one pass is still to do: `JS_PASSES=2` measures it",
-		[
-			"oxc minifier: ecmascript/is_literal_value.rs:test_object_expression:d354a195",
-			"swc minifier: fixture/issues/11082/input.js",
-			"swc minifier: fixture/reduced/2/input.js",
-			"terser compress: issue-1052/not_hoisted_when_already_nested"
-		]
-	],
-	[
-		"a second pass makes additional reductions but still leaves a gap: `JS_PASSES=2` measures the remaining difference",
-		["swc exec: issue_11517_continue"]
+		["terser compress: issue-1052/not_hoisted_when_already_nested"]
 	],
 	["oxc evaluates built-in calls and reads on literals at build time", []],
 	[
@@ -172,6 +163,22 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/10807/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js"
 		]
+	],
+	[
+		"a direct `eval` anywhere marks the global scope as reached by `eval`, so `new Error` keeps its `new` even where no `eval` can bind `Error`",
+		["swc minifier: fixture/issues/12187/input.js"]
+	],
+	[
+		"A second pass unwraps the default parameter’s immediate call after its local temporary becomes an optional chain.",
+		["swc minifier: fixture/issues/11082/input.js"]
+	],
+	[
+		"A second pass combines the branches in the properties loop once its else block prints as a sequence of generator calls.",
+		["swc minifier: fixture/reduced/2/input.js"]
+	],
+	[
+		"A second pass combines the final two loop actions but leaves the first continue; oxc can represent all three actions as one conditional.",
+		["swc exec: issue_11517_continue"]
 	]
 ];
 

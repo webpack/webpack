@@ -1,0 +1,11 @@
+var log = [];
+var a = 0;
+var b = "b";
+({ [a || "bar"]: 1 });
+({ [b && "key"]: 2 });
+({ [a ? "yes" : "no"]: 3 });
+({ [console.log("key") || "x"]: 2 });
+({ [a || log.push(3)]: 4 });
+({ [b]: 5, [a || b]: 6 });
+var held = { [a || "kept"]: 7 };
+console.log(log, held);
