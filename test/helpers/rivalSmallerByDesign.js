@@ -643,7 +643,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"An invalid superclass throws before computed keys run. A sequence of calls also skips key coercion.",
-		["swc minifier: fixture/pr/11814_class_effect_order/input.js"]
+		["swc minifier: fixture/pr/11814/class_effect_order/input.js"]
 	],
 	[
 		"SWC_SMALLER",
@@ -755,7 +755,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"The private brand check throws when getObject() returns a primitive. Keeping just the call loses that error.",
-		["swc minifier: fixture/pr/11814_class_effect_guards/input.js"]
+		["swc minifier: fixture/pr/11814/class_effect_guards/input.js"]
 	],
 	[
 		"SWC_SMALLER",
@@ -771,11 +771,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"The rival folds conversions to other bases outside the safe integer range, where engines can round differently.",
 		["swc minifier: fixture/issues/6957/number-tostring/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"The router call or its property getters can change the live useProject import. Nesting the calls reads that import first.",
-		["swc minifier: fixture/issues/react/hooks/1/input.js"]
 	],
 	[
 		"SWC_SMALLER",
@@ -818,11 +813,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"Removing the braces requires Annex B support for a function declaration directly after if. Keeping the block avoids that syntax extension.",
 		["swc minifier: fixture/issues/12565/if_plain_cons/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"With compression defaults disabled, the printer preserves both instanceof statements even after a throwing in expression.",
-		["terser compress: comparing/dont_change_in_or_instanceof_expressions"]
 	],
 	[
 		"OXC_SMALLER",
@@ -1230,11 +1220,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"The last addition can invoke valueOf or throw if foo returns a Symbol. Calling foo alone skips that conversion.",
 		["terser compress: typeof/typeof_in_boolean_context"]
-	],
-	[
-		"SWC_SMALLER",
-		"The wrapper captures the imported functions and supplies their receiver. Calling the imports directly changes this and reads the current bindings.",
-		["swc minifier: fixture/next/66378/input.js"]
 	],
 	[
 		"SWC_SMALLER",

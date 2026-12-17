@@ -234,10 +234,6 @@ const SWC_SMALLER_BY_REASON = [
 		[]
 	],
 	[
-		"swc takes a relation of unknown operands, and a class's static computed key, as converting nothing; webpack keeps the coercion they may run unless `unsafe`",
-		["swc minifier: fixture/pr/11814/class_effect_order/input.js"]
-	],
-	[
 		"webpack keeps loop tests whose operands it has not proven primitive",
 		["terser compress: loops/issue_2740_4"]
 	],
@@ -272,10 +268,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/noop-sequence-calls/empty/input.js",
 			"swc minifier: fixture/pr/12816/pure/input.js"
 		]
-	],
-	[
-		"swc's output is wrong: it keeps only `getObject()` of `#value in getObject()`, losing the TypeError a non-object throws",
-		["swc minifier: fixture/pr/11814/class_effect_guards/input.js"]
 	],
 	[
 		"swc's output is wrong: dropping unused classes loses the TypeError of extending a non-constructor and the order of key effects",
