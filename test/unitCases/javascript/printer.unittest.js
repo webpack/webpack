@@ -8350,9 +8350,10 @@ describe("gzip output choices", () => {
 		const source = fixture("javascript", "minify-repeated-finally-else");
 		const options = { compress: {}, mangle: true, module: false, ecma: 2020 };
 		const { code } = minifyOnePass(source, options);
-		expect(
-			require("zlib").gzipSync(code, { level: 9 }).length
-		).toBeLessThanOrEqual(79);
+		// Deno's zlib packs this 1 byte larger than Node's, so pin the output.
+		expect(code).toBe(
+			"function f(){if(a)try{return g()}catch{d}finally{d}else throw i()}"
+		);
 		expect(
 			minifyOnePass(source, { ...options, source: "input.js", content: source })
 				.code
