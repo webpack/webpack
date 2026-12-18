@@ -76,7 +76,6 @@ class CopiedComment {
  */
 const compileJsParser = () =>
 	compile(fs.readFileSync(ENTRY, "utf8"), "js-parser-entry.js", ENTRY, {
-		optimize: true,
 		stubs: STUBS
 	});
 

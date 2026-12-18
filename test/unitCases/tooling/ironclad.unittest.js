@@ -2748,9 +2748,7 @@ describe("ironclad/compiled programs", () => {
 			),
 			{
 				compile: async (code, file) => {
-					// Optimized: Binaryen's passes stop on a node the module holds twice.
 					const compiled = await compile(code, file, filename, {
-						optimize: true,
 						stubs: ["Tokenizer.collectComment", "reportParseError"]
 					});
 					trapped.push(...compiled.trapped);
@@ -6721,14 +6719,10 @@ describe("ironclad/runtime linking", () => {
 
 	it("links only the runtime functions a program reaches", async () => {
 		const { functions } = await compile(FIRST_CODE, "first-code.js", FILE);
+		// `unitAt` and `stringCharCodeAt` are reached too, then inlined by Binaryen.
 		expect(
 			functions.filter((name) => name.startsWith("ironclad.strings."))
-		).toEqual([
-			"ironclad.strings.stringNew",
-			"ironclad.strings.stringRelease",
-			"ironclad.strings.unitAt",
-			"ironclad.strings.stringCharCodeAt"
-		]);
+		).toEqual(["ironclad.strings.stringNew", "ironclad.strings.stringRelease"]);
 		expect(functions.some((name) => name.startsWith("ironclad.maps."))).toBe(
 			false
 		);
@@ -6862,30 +6856,27 @@ describe("ironclad/HTML tokenizer", () => {
 		// The consumer requires the tokenizer: both files link into one module.
 		const source = fs.readFileSync(consumer, "utf8");
 		const javascript = require(consumer);
-		// Binaryen's optimizer must keep every answer, as the plain module gives it.
-		for (const optimize of [false, true]) {
-			const wasm = instantiate(
-				await compile(source, "html-checksum.js", consumer, { optimize })
-			);
-			const live = wasm["ironclad.liveBlocks"]();
-			/** @type {string[]} */
-			const differing = [];
-			for (const [lang, run] of /** @type {const} */ ([
-				["html", "checksum"],
-				["xml", "checksumXml"]
-			])) {
-				const root = path.join(__dirname, "../../fixtures", lang);
-				for (const name of fs.readdirSync(root)) {
-					if (!fs.existsSync(path.join(root, name, `index.${lang}`))) continue;
-					const source = fixture(lang, name);
-					if (wasm[run](source) !== javascript[run](source)) {
-						differing.push(`${lang}/${name}`);
-					}
+		const wasm = instantiate(
+			await compile(source, "html-checksum.js", consumer)
+		);
+		const live = wasm["ironclad.liveBlocks"]();
+		/** @type {string[]} */
+		const differing = [];
+		for (const [lang, run] of /** @type {const} */ ([
+			["html", "checksum"],
+			["xml", "checksumXml"]
+		])) {
+			const root = path.join(__dirname, "../../fixtures", lang);
+			for (const name of fs.readdirSync(root)) {
+				if (!fs.existsSync(path.join(root, name, `index.${lang}`))) continue;
+				const source = fixture(lang, name);
+				if (wasm[run](source) !== javascript[run](source)) {
+					differing.push(`${lang}/${name}`);
 				}
 			}
-			expect(differing).toEqual([]);
-			expect(wasm["ironclad.liveBlocks"]()).toBe(live);
 		}
+		expect(differing).toEqual([]);
+		expect(wasm["ironclad.liveBlocks"]()).toBe(live);
 	}, 60000);
 
 	it("refuses to hand on a module Binaryen finds invalid", async () => {

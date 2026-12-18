@@ -7,7 +7,7 @@
 
 /**
  * Times the HTML tokenizer on Node.js against the same code compiled to
- * WebAssembly, plain and optimized, on the HTML and XML benchmarks' documents:
+ * WebAssembly, on the HTML and XML benchmarks' documents:
  * `node tooling/ironclad/measure-html.js [runs]`. Each side runs the checksum
  * consumer of `test/fixtures/ironclad-programs/html-checksum.js`, so both do
  * the same work with no call out per token; the copy of the input into linear
@@ -99,50 +99,32 @@ const main = async (runs) => {
 
 	const javascript = require(CONSUMER);
 
-	/** @type {[string, Record<string, (...args: unknown[]) => unknown>, number][]} */
-	const builds = [];
-	for (const optimize of [false, true]) {
-		const start = process.hrtime.bigint();
-		const compiled = await compile(source, "html-checksum.js", CONSUMER, {
-			optimize
-		});
-		const seconds = Number(process.hrtime.bigint() - start) / 1e9;
-		builds.push([
-			optimize ? "optimized" : "plain",
-			instantiate(compiled),
-			compiled.binary.length
-		]);
-		console.log(
-			`${optimize ? "optimized" : "plain"}: ${compiled.binary.length} bytes, ${
-				zlib.gzipSync(compiled.binary).length
-			} gzipped, compiled in ${seconds.toFixed(1)} s`
-		);
-	}
+	const start = process.hrtime.bigint();
+	const compiled = await compile(source, "html-checksum.js", CONSUMER);
+	const seconds = Number(process.hrtime.bigint() - start) / 1e9;
+	const wasm = instantiate(compiled);
+	console.log(
+		`${compiled.binary.length} bytes, ${
+			zlib.gzipSync(compiled.binary).length
+		} gzipped, compiled in ${seconds.toFixed(1)} s`
+	);
 	console.log("");
-	console.log("| Document | Node.js | Wasm | Wasm, optimized | Copy in |");
-	console.log("| --- | --- | --- | --- | --- |");
+	console.log("| Document | Node.js | Wasm | Copy in |");
+	console.log("| --- | --- | --- | --- |");
 	for (const [name, document, run] of /** @type {const} */ ([
 		["HTML, 7000 sections", makeHtml(7000), "checksum"],
 		["SVG, 4000 groups", makeSvg(4000), "checksumXml"]
 	])) {
-		const expected = javascript[run](document);
-		for (const [build, wasm] of builds) {
-			if (wasm[run](document) !== expected) {
-				throw new Error(`${build} ${run} differs from Node.js on ${name}`);
-			}
+		if (wasm[run](document) !== javascript[run](document)) {
+			throw new Error(`${run} differs from Node.js on ${name}`);
 		}
-		const [plain, optimized] = builds.map(([, wasm]) => wasm);
 		console.log(
 			`| ${name}, ${(document.length / 1e6).toFixed(2)} M units | ${median(
 				() => javascript[run](document),
 				runs
-			).toFixed(1)} ms | ${median(() => plain[run](document), runs).toFixed(
+			).toFixed(1)} ms | ${median(() => wasm[run](document), runs).toFixed(
 				1
-			)} ms | ${median(() => optimized[run](document), runs).toFixed(
-				1
-			)} ms | ${median(() => optimized.inputLength(document), runs).toFixed(
-				2
-			)} ms |`
+			)} ms | ${median(() => wasm.inputLength(document), runs).toFixed(2)} ms |`
 		);
 	}
 };
