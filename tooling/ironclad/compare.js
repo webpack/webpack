@@ -75,11 +75,10 @@ const formatMismatch = ({ call: [name, args], javascript, compiled }) =>
  * Loads a program as Node.js does, but with a module cache of its own, so the
  * state of its modules (a heap, a counter) starts fresh for each comparison.
  * @param {string} file a program's absolute path
+ * @param {Map<string, { exports: Record<string, unknown> }>=} cache the cache, given to read the program's other modules from
  * @returns {Record<string, unknown>} its exports
  */
-const loadFresh = (file) => {
-	/** @type {Map<string, { exports: Record<string, unknown> }>} */
-	const cache = new Map();
+const loadFresh = (file, cache = new Map()) => {
 	/**
 	 * @param {string} filename a module's absolute path
 	 * @returns {Record<string, unknown>} its exports

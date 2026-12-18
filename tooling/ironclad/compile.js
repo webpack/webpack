@@ -17,6 +17,7 @@ const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
 const { HEAP_START } = require("./heap");
+const { implementedClass, withImplBlocks } = require("./impls");
 const { BITS, LOW, STRING, VALUE } = require("./maps");
 const { compiledValues } = require("./markers");
 const { MAXIMUM_PAGES } = require("./memory");
@@ -1356,7 +1357,9 @@ const programFiles = (code, filename) => {
 			if (!lazy) edges.push(required);
 			if (seen.has(required)) continue;
 			seen.add(required);
-			const text = withCompiledBodies(fs.readFileSync(required, "utf8"));
+			const text = withCompiledBodies(
+				withImplBlocks(fs.readFileSync(required, "utf8"))
+			);
 			visit(text, required);
 			files.push({
 				code: text,
@@ -1367,7 +1370,7 @@ const programFiles = (code, filename) => {
 			});
 		}
 	};
-	const entry = withCompiledBodies(code);
+	const entry = withCompiledBodies(withImplBlocks(code));
 	visit(entry, filename);
 	const queue = [filename];
 	while (queue.length > 0) {
@@ -1833,7 +1836,7 @@ const compile = async (
 				if (
 					dot !== -1 &&
 					facts.classes.has(className) &&
-					!facts.origins.has(className)
+					(!facts.origins.has(className) || facts.implemented.has(className))
 				) {
 					programMethods.set(name, signature);
 				}
@@ -3631,7 +3634,9 @@ const compile = async (
 			 * @param {Map<string, string>} thisTypes where each method's class goes
 			 */
 			const addClass = (site, node, functions, thisTypes) => {
-				const className = site.name(site.field(0, Field.id, node));
+				const written = site.name(site.field(0, Field.id, node));
+				const implemented = implementedClass(written);
+				const className = implemented || written;
 				const parent = programParents.get(className);
 				if (
 					site.field(0, Field.superClass, node) !== 0 &&
@@ -3642,21 +3647,24 @@ const compile = async (
 						site.start(node)
 					);
 				}
-				const layout =
-					/** @type {{ fields: Map<string, { offset: number, type: string | null }> }} */ (
-						layouts.get(className)
-					);
-				for (const [field, { type }] of layout.fields) {
-					// A field of no type the compiler has is left out: code using it refuses.
-					if (type === null) continue;
-					if (dropMethods.has(type)) {
-						throw new Refusal(
-							`the field \`${field}\` holds a value with \`@drop\`, which only its holder's \`@drop\` could run: not supported yet`,
-							site.start(node)
+				// An impl block's methods use the layout and glue its class's file made.
+				if (implemented === null) {
+					const layout =
+						/** @type {{ fields: Map<string, { offset: number, type: string | null }> }} */ (
+							layouts.get(className)
 						);
+					for (const [field, { type }] of layout.fields) {
+						// A field of no type the compiler has is left out: code using it refuses.
+						if (type === null) continue;
+						if (dropMethods.has(type)) {
+							throw new Refusal(
+								`the field \`${field}\` holds a value with \`@drop\`, which only its holder's \`@drop\` could run: not supported yet`,
+								site.start(node)
+							);
+						}
 					}
+					addDropGlue(className, layout.fields);
 				}
-				addDropGlue(className, layout.fields);
 				const body = site.field(0, Field.body, node);
 				const count = site.fieldCount(Field.body, body);
 				for (let i = 0; i < count; i++) {
@@ -3966,6 +3974,18 @@ const compile = async (
 				}
 				return found;
 			};
+
+			/**
+			 * @param {string} name a function this file declares, a method as `Class.method`
+			 * @param {string | null} thisType the class its `this` is
+			 * @returns {string} its compiled name: an impl block's method takes its class's file's prefix
+			 */
+			const ownName = (name, thisType) =>
+				thisType !== null &&
+				facts.implemented.has(thisType) &&
+				name.startsWith(`${thisType}.`)
+					? methodName(name)
+					: prefix + name;
 
 			/**
 			 * @param {JavascriptPath} site the path
@@ -17280,7 +17300,7 @@ const compile = async (
 					);
 				}
 				const added = module.addFunction(
-					prefix + name,
+					ownName(name, thisType),
 					binaryen.createType(parameterTypes),
 					wasmType(returns, binaryen),
 					localTypes,
@@ -17600,7 +17620,7 @@ const compile = async (
 								try {
 									lowerFunction(site, fn, name, functions, thisType);
 									if (refused.length === before) continue;
-									module.removeFunction(prefix + name);
+									module.removeFunction(ownName(name, thisType));
 								} catch (err) {
 									if (!(err instanceof Refusal)) throw err;
 									stopped.push(err);
@@ -17627,7 +17647,7 @@ const compile = async (
 								continue;
 							}
 							module.addFunction(
-								prefix + name,
+								ownName(name, thisType),
 								binaryen.createType([
 									...(thisType === null ? [] : [binaryen.i32]),
 									...types.map((type) =>
@@ -17643,7 +17663,11 @@ const compile = async (
 								[],
 								module.unreachable()
 							);
-							stubs.set(prefix + name, { file, name, found: stubbed });
+							stubs.set(ownName(name, thisType), {
+								file,
+								name,
+								found: stubbed
+							});
 							stubbed.push(...found);
 						}
 						// A runtime file's exports are reached through its prefixed names.

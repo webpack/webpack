@@ -2112,6 +2112,15 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on an impl block in another file that overrides a base method", async () => {
+		expect(
+			await differences("impl-block", [
+				...callsOf("doubled", [[0], [4]]),
+				...callsOf("plain", [[4]])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on a pattern whose fields' types mark each name, and a cast whose type marks its binding", async () => {
 		expect(
 			await differences("ownership-forms", [

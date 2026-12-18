@@ -2946,6 +2946,65 @@ const UNICODE_SCRIPT_VALUES = ${JSON.stringify(properties.script, null, 1)};
 };
 
 /**
+ * The parse error table, one `[template, code]` pair a row, and `matchesAt`,
+ * which tests a row's source condition with a regular expression literal.
+ * @param {ParseErrorCode[]} codes the templates and their codes, in match order
+ * @returns {string} the module's body
+ */
+const renderParseErrorTables = (codes) => {
+	const cases = codes
+		.map((entry, index) =>
+			entry.length === 2
+				? ""
+				: `
+		case ${index}: {
+			if (input === undefined || pos === undefined${
+				entry.length === 4 ? " || strict === false" : ""
+			}) {
+				return false;
+			}
+			AT_${index}.lastIndex = pos;
+			return AT_${index}.test(input);
+		}`
+		)
+		.join("");
+	const patterns = codes
+		.map((entry, index) =>
+			entry.length === 2 ? "" : `const AT_${index} = /${entry[2]}/y;\n`
+		)
+		.join("");
+	return `// Each parse error message, \`*\` for its variable parts, with its code: Babel's
+// \`reasonCode\` for the same error kebab-cased, where Babel has one.
+/** @type {[string, string][]} */
+const PARSE_ERROR_CODES = ${JSON.stringify(
+		codes.map((entry) => [entry[0], entry[1]]),
+		null,
+		1
+	)};
+
+// What the source matches at an error, for a row whose message names two.
+${patterns}
+/**
+ * Whether the error raised at \`pos\` in \`input\` is row \`index\`'s, where its
+ * message names two errors, which only the source there tells apart.
+ * @param {number} index the row whose template matched the message
+ * @param {string=} input the source the error was raised in
+ * @param {number=} pos where it was raised in \`input\`
+ * @param {boolean=} strict whether the code it was raised in is strict
+ * @returns {boolean} whether the row names this error
+ */
+const matchesAt = (index, input, pos, strict) => {
+	switch (index) {${cases}
+		default:
+			return true;
+	}
+};
+
+module.exports = { PARSE_ERROR_CODES, matchesAt };
+`;
+};
+
+/**
  * Build the module only a parse reporting an error reads, so one reporting
  * none never loads its table.
  * @returns {string} its source
@@ -2957,14 +3016,7 @@ const renderParseErrorCodes = () => `${renderHeader(
 		).version
 	}`
 )}
-// Each parse error message, \`*\` for its variable parts, with its code: Babel's
-// \`reasonCode\` for the same error kebab-cased, where Babel has one, and
-// where one message names two errors, what the source matches at the error.
-/** @type {([string, string] | [string, string, string] | [string, string, string, true])[]} */
-const PARSE_ERROR_CODES = ${JSON.stringify(collectParseErrorCodes(), null, 1)};
-
-module.exports = PARSE_ERROR_CODES;
-`;
+${renderParseErrorTables(collectParseErrorCodes())}`;
 
 /**
  * Build the module only an edit reads, so a parse whose visitors edit nothing
