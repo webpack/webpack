@@ -350,17 +350,20 @@ function stringStartsWith(text, search, position) {
 }
 
 /**
- * Lowercases ASCII letters; a unit past ASCII stops the program, where
- * `String.prototype.toLowerCase` would map it by Unicode's tables.
+ * Lowercases ASCII letters; a unit past ASCII gives `0`, for the host to map
+ * by Unicode's tables as `String.prototype.toLowerCase` does.
  * @param {i32} text a string
- * @returns {i32} a new string, ASCII lowercased
+ * @returns {i32} a new string, ASCII lowercased, or `0` past ASCII
  */
 function stringToLowerCase(text) {
 	const length = load32(text + LENGTH);
 	const lowered = stringNew(length, 1);
 	for (let i = 0; i < length; i++) {
 		const unit = unitAt(text, i);
-		if (unit > 127) trap();
+		if (unit > 127) {
+			release(lowered);
+			return 0;
+		}
 		store8(
 			lowered + CHARACTERS + i,
 			unit >= 0x41 && unit <= 0x5a ? unit + 0x20 : unit
@@ -408,17 +411,20 @@ function stringCodePointAt(text, index) {
 }
 
 /**
- * Uppercases ASCII letters; a unit past ASCII stops the program, where
- * `String.prototype.toUpperCase` would map it by Unicode's tables.
+ * Uppercases ASCII letters; a unit past ASCII gives `0`, for the host to map
+ * by Unicode's tables as `String.prototype.toUpperCase` does.
  * @param {i32} text a string
- * @returns {i32} a new string, ASCII uppercased
+ * @returns {i32} a new string, ASCII uppercased, or `0` past ASCII
  */
 function stringToUpperCase(text) {
 	const length = load32(text + LENGTH);
 	const raised = stringNew(length, 1);
 	for (let i = 0; i < length; i++) {
 		const unit = unitAt(text, i);
-		if (unit > 127) trap();
+		if (unit > 127) {
+			release(raised);
+			return 0;
+		}
 		store8(
 			raised + CHARACTERS + i,
 			unit >= 0x61 && unit <= 0x7a ? unit - 0x20 : unit

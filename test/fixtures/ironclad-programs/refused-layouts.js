@@ -103,14 +103,14 @@ function unknown() {
 	return unknowable(1, 2);
 }
 
-/** @typedef {{ size: i32, items: i32[] }} Listed */
+/** @typedef {{ size: i32, items: string[] }} Listed */
 
 /**
  * @returns {i32} a record copied by a spread, its array needing a clone
  */
 function copied() {
 	/** @type {Listed} */
-	const listed = { size: 1, items: [1] };
+	const listed = { size: 1, items: ["1"] };
 	/** @type {Listed} */
 	const copy = { ...listed, size: 2 };
 	return copy.size;

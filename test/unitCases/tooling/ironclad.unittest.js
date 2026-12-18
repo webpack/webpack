@@ -2938,11 +2938,16 @@ describe("ironclad/compiled programs", () => {
 		}
 		// A trap ends that instance, and the next parse gets a fresh one.
 		const source = fixture("html", "minimize-collapse-whitespace");
-		expect(() =>
-			facade.parseHtml(source, 0, { fragmentContext: "t\u00e9" })
-		).toThrow(WebAssembly.RuntimeError);
+		expect(() => facade.parseHtml(source, -1)).toThrow(
+			WebAssembly.RuntimeError
+		);
 		expect(read(facade, facade.parseHtml(source))).toEqual(
 			read(real, real.parseHtml(source))
+		);
+		// A context past ASCII is lowercased by the host's Unicode tables.
+		const context = { fragmentContext: "t\u00e9" };
+		expect(read(facade, facade.parseHtml(source, 0, context))).toEqual(
+			read(real, real.parseHtml(source, 0, context))
 		);
 		/**
 		 * @param {string[]} log where each token is written
@@ -3029,6 +3034,160 @@ describe("ironclad/compiled programs", () => {
 		// A token stream is the JavaScript parser's own object, which WebAssembly cannot read.
 		const stream = new real.Tokenizer(fixture("css", names[0]));
 		expect(() => facade.parseAStylesheet(stream)).toThrow(TypeError);
+	}, 240000);
+
+	it("matches Node.js on items written and read past the end, a stack popped empty, an array of numbers spread, a borrow a `break` ends, case mapping past ASCII and another file's record names", async () => {
+		expect(
+			await differences("sparse-items", [
+				...callsOf("holes", [[0], [3]]),
+				...callsOf("drained", [[0], [3]]),
+				...callsOf("walked", [[0], [3]]),
+				...callsOf("spreadOffsets", [[5]]),
+				...callsOf("cut", [[0], [2], [9]]),
+				...callsOf("folded", [
+					["Abc"],
+					["\u0131"],
+					["\u00df"],
+					["\u1e9e"],
+					["\u03a3\u0391"]
+				]),
+				...callsOf("kinds", [[0], [3]])
+			])
+		).toEqual([]);
+	}, 240000);
+
+	it("matches Node.js on the Markdown parser compiled whole", async () => {
+		const documents = [
+			"",
+			"# a *b* **c**",
+			"> q\n> - r\n>   s",
+			"1. a\n2. b\n\n- [x] c",
+			"```js\nx\n```\n\n    code",
+			'[a](<b c> "t") ![i](j)\n\n[r]: /u\n\n[r] [\u0131]',
+			"<div>\nx\n</div>\n\na <? x ?> *y*",
+			"| a | b |\n|---|:-:|\n| 1 | 2 |",
+			"a  \nb\\\nc ~~d~~ <http://e.f>"
+		];
+		const {
+			compile,
+			instantiate
+		} = require("../../../tooling/ironclad/compile");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/markdown-parse.js"
+		);
+		/** @type {Awaited<ReturnType<typeof compile>> | undefined} */
+		let built;
+		const mismatches = await compare(
+			filename,
+			documents.map((input) => ["parsed", [input]]),
+			{
+				compile: async (code, file) => {
+					built = await compile(code, file, filename);
+					return built;
+				}
+			}
+		);
+		// The parser keeps its last tree in module state, as on Node.js.
+		expect(
+			mismatches
+				.filter(({ call }) => call[0] !== "ironclad.liveBlocks")
+				.map(formatMismatch)
+		).toEqual([]);
+		const parser = instantiate(
+			/** @type {Awaited<ReturnType<typeof compile>>} */ (built)
+		);
+		for (const input of documents) parser.parsed(input);
+		const live = parser["ironclad.liveBlocks"]();
+		for (const input of documents) parser.parsed(input);
+		expect(parser["ironclad.liveBlocks"]()).toBe(live);
+	}, 240000);
+
+	it("parses Markdown through a facade of the parser's own API, its path reading WebAssembly's memory", async () => {
+		const {
+			loadMarkdownParser
+		} = require("../../../tooling/ironclad/markdown-parser");
+		const real = require("../../../lib/markdown/syntax-parser");
+		const { fixtures } = require("../../helpers/fixture");
+		const facade = await loadMarkdownParser();
+		/**
+		 * @param {() => unknown} read a read of the tree
+		 * @returns {string} what it gave, or what it threw
+		 */
+		const attempt = (read) => {
+			try {
+				return JSON.stringify(read());
+			} catch (error) {
+				return `! ${/** @type {Error} */ (error).message}`;
+			}
+		};
+		/**
+		 * @param {typeof real} parser the parser whose path reads the tree
+		 * @param {number} node a node
+		 * @returns {string[]} it and each node under it: its type, place, name, value, flags and parts
+		 */
+		const read = (parser, node) => {
+			const { A, Flag, Part } = parser;
+			const lines = [
+				[
+					A.type(node),
+					attempt(() => A.range(node)),
+					attempt(() => A.loc(node)),
+					attempt(() => A.name(node)),
+					attempt(() => A.value(node)),
+					Object.values(Flag)
+						.map((flag) => (A.flag(flag, node) ? 1 : 0))
+						.join(""),
+					...Object.values(Part).map((part) =>
+						attempt(() => A.textOf(part, node))
+					)
+				].join(" ")
+			];
+			for (let i = 0; i < A.childCount(node); i++) {
+				lines.push(...read(parser, A.child(i, node)));
+			}
+			return lines;
+		};
+		/** @type {string[]} */
+		const different = [];
+		let same = 0;
+		for (const { name, source, options, parses } of fixtures("markdown")) {
+			// Each dialect and frontmatter the fixture parses with, and the defaults.
+			/** @type {Map<string, import("../../../lib/markdown/syntax-parser").MarkdownParseOptions>} */
+			const sets = new Map([["{}", {}]]);
+			for (const written of [
+				...options,
+				...parses.map((run) => run.options || {})
+			]) {
+				const set =
+					/** @type {import("../../../lib/markdown/syntax-parser").MarkdownParseOptions} */ (
+						written
+					);
+				/** @type {import("../../../lib/markdown/syntax-parser").MarkdownParseOptions} */
+				const one = {};
+				if (set.dialect !== undefined) one.dialect = set.dialect;
+				if (set.frontmatter !== undefined) one.frontmatter = set.frontmatter;
+				sets.set(JSON.stringify(one), one);
+			}
+			for (const [key, parseOptions] of sets) {
+				const compiled = read(
+					facade,
+					facade.parseMarkdown(source, 0, parseOptions)
+				);
+				const expected = read(
+					real,
+					real.parseMarkdown(source, 0, parseOptions)
+				);
+				if (compiled.join("\n") === expected.join("\n")) same++;
+				else different.push(`${name} ${key}`);
+			}
+		}
+		expect(different).toEqual([]);
+		expect(same).toBeGreaterThan(1000);
+		// A token stream is no source string, which WebAssembly reads.
+		expect(() =>
+			facade.parseMarkdown(/** @type {string} */ (/** @type {unknown} */ (0)))
+		).toThrow(TypeError);
 	}, 240000);
 
 	it("parses JavaScript through a facade of the parser's own API, its path reading WebAssembly's memory", async () => {
@@ -3945,7 +4104,7 @@ describe("ironclad/compiled programs", () => {
 				"refused-layouts.js:77:9: `kindOf` is left out: it needs a type for each parameter and for what it returns",
 				"refused-layouts.js:86:9: `pendingOf` is left out: it needs a type for each parameter and for what it returns",
 				"refused-layouts.js:103:9: `unknowable` is left out: it needs a type for each parameter and for what it returns",
-				"refused-layouts.js:115:20: a spread copies numbers, strings and records: its field of `Array<i32>` would need a clone",
+				"refused-layouts.js:115:20: a spread copies numbers, strings, records and arrays of numbers: its field of `Array<string>` would need a clone",
 				"refused-layouts.js:125:34: `{ kind: string }` has no field `extra` (mismatched-types)",
 				"refused-layouts.js:133:21: a pattern takes apart a record, a tuple or an array",
 				"refused-layouts.js:143:10: Property is not supported yet",
@@ -4497,7 +4656,7 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
-	it("matches Node.js on `try`/`finally`, `includes` and `toLowerCase`, and traps where `toLowerCase` would map past ASCII", async () => {
+	it("matches Node.js on `try`/`finally`, `includes` and `toLowerCase`, past ASCII by the host's Unicode tables", async () => {
 		expect(
 			await differences("finally", [
 				...callsOf("run", [[""], ["input"]]),
@@ -4512,10 +4671,11 @@ describe("ironclad/compiled programs", () => {
 			])
 		).toEqual([]);
 		expect(
-			await differences("finally", [["lowered", ["\u00c9", "a"]]])
-		).toEqual([
-			"lowered('\u00c9', 'a'): JavaScript 1, compiled threw 'unreachable'"
-		]);
+			await differences("finally", [
+				["lowered", ["\u00c9", "\u00e9"]],
+				["lowered", ["\u0130", "i"]]
+			])
+		).toEqual([]);
 	});
 
 	it("matches Node.js on callbacks a host passes in: present, missing, fewer arguments, defaults and kept in a field", async () => {
@@ -5812,16 +5972,17 @@ describe("ironclad/strings", () => {
 		expect(heap.liveBlocks()).toBe(live);
 	});
 
-	it("runs on Node.js: lowercases ASCII, and stops where Unicode's tables would be needed", () => {
+	it("runs on Node.js: lowercases ASCII, and gives `0` where Unicode's tables are needed", () => {
 		const live = heap.liveBlocks();
 		const mixed = make("MiXeD-09");
 		const lowered = strings.stringToLowerCase(mixed);
 		expect(read(lowered)).toBe("mixed-09");
 		const wide = make("\u2192");
-		expect(() => strings.stringToLowerCase(wide)).toThrow("unreachable");
+		expect(strings.stringToLowerCase(wide)).toBe(0);
+		expect(strings.stringToUpperCase(wide)).toBe(0);
 		for (const text of [mixed, lowered, wide]) strings.stringRelease(text);
-		// The trap left the new string it was writing.
-		expect(heap.liveBlocks()).toBe(live + 1);
+		// The string each was writing is let go.
+		expect(heap.liveBlocks()).toBe(live);
 	});
 
 	it("runs on Node.js: charAt, endsWith, lastIndexOf, repeat, trim and toUpperCase as String.prototype's", () => {
@@ -5872,12 +6033,10 @@ describe("ironclad/strings", () => {
 		const ascii = kept("Hello, world 42");
 		expect(taken(strings.stringToUpperCase(ascii))).toBe("HELLO, WORLD 42");
 		expect(() => strings.stringRepeat(ascii, -1)).toThrow("unreachable");
-		expect(() => strings.stringToUpperCase(kept("\u2192"))).toThrow(
-			"unreachable"
-		);
+		expect(strings.stringToUpperCase(kept("\u2192"))).toBe(0);
 		for (const text of made) strings.stringRelease(text);
-		// The upper-casing trap left the new string it was writing.
-		expect(heap.liveBlocks()).toBe(live + 1);
+		// Past ASCII, upper-casing lets go of the string it was writing.
+		expect(heap.liveBlocks()).toBe(live);
 	});
 
 	it("runs on Node.js: fromCharCode, fromCodePoint and codePointAt as String's", () => {
