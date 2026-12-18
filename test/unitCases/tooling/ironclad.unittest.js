@@ -3085,9 +3085,18 @@ describe("ironclad/compiled programs", () => {
 				parses(real, source, options)
 			);
 		}
+		// Values are read out when asked for; one asked for after the next parse throws.
+		const lazy = fixture("javascript", "minify-string-shift-folds");
+		facade.parseProgram(lazy, 0, { sourceType: "script" });
+		real.parseProgram(lazy, 0, { sourceType: "script" });
+		const values = facade.A._tree._values;
+		expect(values.slice(0, 2)).toEqual(real.A._tree._values.slice(0, 2));
 		const invalid = fixture("javascript", "reg-exp-validator-pattern-12");
 		expect(() => facade.parseProgram(invalid)).toThrow(
 			"numbers out of order in {} quantifier (1:1)"
+		);
+		expect(() => values[values.length - 1]).toThrow(
+			"a tree's values are gone once the next parse starts"
 		);
 		// Comments pushed onto an `onComment` array trap, and the next parse gets a fresh instance.
 		const commented = fixture("javascript", "minify-string-shift-folds");

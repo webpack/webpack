@@ -101,65 +101,109 @@ const loadJsParser = async (compiled) => {
 			throw error;
 		}
 	};
+	const javascript = /** @type {JavascriptParserExports} */ (
+		/** @type {unknown} */ (loadFresh(PARSER))
+	);
+	// Counts the parses, so a tree's values are read from its own parse only.
+	let parses = 0;
 	/**
 	 * The values are one union, read a part at a time: a number, a string, a
 	 * boolean or a template element's texts.
-	 * @param {number} count how many the tree holds
-	 * @returns {TreeValue[]} them, as the parse on Node.js keeps them
+	 * @param {number} index which value
+	 * @returns {TreeValue} it, as the parse on Node.js keeps it
 	 */
-	const valuesOf = (count) => {
-		/** @type {TreeValue[]} */
-		const values = [];
-		for (let i = 0; i < count; i++) {
-			switch (wasm.valueKind(i)) {
-				case 1:
-					values.push(/** @type {number} */ (wasm.valueNumber(i)));
-					break;
-				case 2:
-					values.push(/** @type {string} */ (wasm.valueText(i)));
-					break;
-				case 3:
-					values.push(false);
-					break;
-				case 4:
-					values.push(true);
-					break;
-				case 5:
-					values.push({
-						raw: /** @type {string} */ (wasm.valueText(i)),
-						cooked: /** @type {string | null} */ (wasm.cooked(i))
-					});
-					break;
-				default:
-					values.push(null);
-			}
+	const valueAt = (index) => {
+		switch (wasm.valueKind(index)) {
+			case 1:
+				return /** @type {number} */ (wasm.valueNumber(index));
+			case 2:
+				return /** @type {string} */ (wasm.valueText(index));
+			case 3:
+				return false;
+			case 4:
+				return true;
+			case 5:
+				return {
+					raw: /** @type {string} */ (wasm.valueText(index)),
+					cooked: /** @type {string | null} */ (wasm.cooked(index))
+				};
+			default:
+				return null;
 		}
-		return values;
+	};
+	/**
+	 * Each value is read out of WebAssembly when first asked for: copying them
+	 * all cost more than the parse. Node.js clears a tree's values when the
+	 * next tree is read, so one read after the next parse throws.
+	 * @param {number} count how many the tree holds
+	 * @returns {TreeValue[]} them, read on demand
+	 */
+	const lazyValues = (count) => {
+		const parse = parses;
+		/** @type {TreeValue[]} */
+		const values = Array.from({ length: count });
+		const read = new Uint8Array(count);
+		/**
+		 * @param {string | symbol} key a property
+		 * @returns {number} the value it indexes, else -1
+		 */
+		const indexOf = (key) => {
+			if (typeof key !== "string") return -1;
+			const index = Number(key);
+			return Number.isInteger(index) && index >= 0 && index < count
+				? index
+				: -1;
+		};
+		return new Proxy(values, {
+			get(target, key) {
+				const index = indexOf(key);
+				if (index !== -1 && read[index] === 0) {
+					if (parse !== parses) {
+						throw new Error(
+							"javascript syntax: a tree's values are gone once the next parse starts"
+						);
+					}
+					target[index] = valueAt(index);
+					read[index] = 1;
+				}
+				return Reflect.get(target, key);
+			},
+			set(target, key, value) {
+				const index = indexOf(key);
+				if (index !== -1) read[index] = 1;
+				return Reflect.set(target, key, value);
+			},
+			has(target, key) {
+				return indexOf(key) !== -1 || Reflect.has(target, key);
+			}
+		});
 	};
 	/**
 	 * Compiled code builds no `RegExp` or `bigint`: such a literal's value is
 	 * `null` or its digits there, so it is built here, as on Node.js.
-	 * @param {SyntaxTree} tree the tree, its values read
+	 * @param {SyntaxTree} tree the tree, its values read on demand
 	 * @param {string} input the source parsed
 	 */
 	const builtLiterals = (tree, input) => {
+		const literal = javascript.NodeType.Literal;
+		const slot = tree._valueSlots[literal];
 		for (let node = 0; node < tree._nodeCount; node++) {
-			const slot = tree._valueSlots[tree._types[node]];
-			if (slot === -1) continue;
+			if (tree._types[node] !== literal) continue;
 			const value = tree._slots[tree._bases[node] + slot];
 			if (value === 0) continue;
-			const held = tree._values[value - 1];
 			const start = tree._starts[node];
 			const end = tree._ends[node];
 			const first = input.charCodeAt(start);
 			// A BigInt literal holds its digits there, a `bigint` on Node.js.
-			if (typeof held === "string") {
-				if (first >= 48 && first <= 57 && input.charCodeAt(end - 1) === 110) {
-					tree._values[value - 1] = BigInt(held);
+			if (first >= 48 && first <= 57) {
+				if (input.charCodeAt(end - 1) === 110) {
+					tree._values[value - 1] = BigInt(
+						/** @type {string} */ (tree._values[value - 1])
+					);
 				}
 				continue;
 			}
-			if (held !== null || first !== 47) continue;
+			if (first !== 47 || tree._values[value - 1] !== null) continue;
 			const text = input.slice(start, end);
 			const close = text.lastIndexOf("/");
 			try {
@@ -172,9 +216,6 @@ const loadJsParser = async (compiled) => {
 			}
 		}
 	};
-	const javascript = /** @type {JavascriptParserExports} */ (
-		/** @type {unknown} */ (loadFresh(PARSER))
-	);
 	return {
 		...javascript,
 		/**
@@ -187,6 +228,7 @@ const loadJsParser = async (compiled) => {
 			const collected = options.comments;
 			/** @type {{ type: "Block" | "Line", start: number, end: number, value: string }[]} */
 			const lentComments = [];
+			parses++;
 			const program = guarded(
 				() =>
 					/** @type {number} */ (
@@ -228,7 +270,7 @@ const loadJsParser = async (compiled) => {
 					name
 				] = lent[name];
 			}
-			tree._values = valuesOf(tree._valueCount);
+			tree._values = lazyValues(tree._valueCount);
 			builtLiterals(tree, input);
 			if (wasm.hasLegacyAsserts()) {
 				/** @type {Set<number>} */
