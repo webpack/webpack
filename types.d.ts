@@ -6311,7 +6311,7 @@ declare interface CreateReadStreamFSImplementation {
 		path: PathLikeFs,
 		flags: undefined | string | number,
 		mode: undefined | null | string | number,
-		callback: (err: null | NodeJS.ErrnoException, fd: number) => void
+		callback: (err: null | NodeJS.ErrnoException, fd?: number) => void
 	) => void;
 	close?: (
 		fd: number,
@@ -6322,7 +6322,7 @@ declare interface CreateReadStreamFSImplementation {
 		buffer: Buffer,
 		offset: number,
 		length: number,
-		position: null | number | bigint,
+		position: null | number,
 		callback: (
 			err: null | NodeJS.ErrnoException,
 			bytesRead?: number,
@@ -6341,7 +6341,7 @@ declare interface CreateWriteStreamFSImplementation {
 		path: PathLikeFs,
 		flags: undefined | string | number,
 		mode: undefined | null | string | number,
-		callback: (err: null | NodeJS.ErrnoException, fd: number) => void
+		callback: (err: null | NodeJS.ErrnoException, fd?: number) => void
 	) => void;
 	close?: (
 		fd: number,
