@@ -26,13 +26,13 @@ A {
 ## prints {"mode":"minify"}: code
 
 ```
-A{top:A}
+A{top:a}
 ```
 
 ## prints {"environment":{"browsers":["ie 9"]},"mode":"minify"}: code
 
 ```
-A{top:A}
+A{top:a}
 ```
 
 ## prints {"mode":"copy"}: code

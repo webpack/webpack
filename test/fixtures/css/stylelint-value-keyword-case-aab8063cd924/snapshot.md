@@ -43,7 +43,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{background-image:linear-gradient(90deg,#fff calc(100% - 50em),Silver)}
+a{background-image:linear-gradient(90deg,#fff calc(100% - 50em),silver)}
 ```
 
 ## prints {"mode":"copy"}: code

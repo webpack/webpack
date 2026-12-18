@@ -27,7 +27,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{flex-line-count:calc(NaN)}
+a{flex-line-count:calc(nan)}
 ```
 
 ## prints {"mode":"copy"}: code

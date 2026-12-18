@@ -29,7 +29,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{grid-area:SPAN SOMEGRIDAREA}
+a{grid-area:span SOMEGRIDAREA}
 ```
 
 ## prints {"mode":"copy"}: code

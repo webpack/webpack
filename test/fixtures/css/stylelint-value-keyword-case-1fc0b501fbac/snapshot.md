@@ -29,7 +29,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{transition:-Webkit-transform 2s}
+a{transition:-webkit-transform 2s}
 ```
 
 ## prints {"mode":"copy"}: code

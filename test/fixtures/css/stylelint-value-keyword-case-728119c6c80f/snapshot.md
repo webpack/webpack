@@ -27,7 +27,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{animation:INHERIT}
+a{animation:inherit}
 ```
 
 ## prints {"mode":"copy"}: code

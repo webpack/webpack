@@ -30,7 +30,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{x:steps(calc(1),JUMP-NONE)}
+a{x:steps(calc(1),jump-none)}
 ```
 
 ## prints {"mode":"copy"}: code

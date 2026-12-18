@@ -961,7 +961,7 @@ Array [
   "/*! width: calc(infinity * 1px) — lightningcss: 3.40282e38px — no finite number is the value calc() clamps an infinity or NaN to */.k117{width:calc(infinity*1px)}",
   "/*! width: calc(-infinity * 1px) — lightningcss: -3.40282e38px — no finite number is the value calc() clamps an infinity or NaN to */.k118{width:calc(-infinity*1px)}",
   "/*! width: calc(1px / 0) — lightningcss: calc(1px / 0) — ours is shorter */.k119{width:calc(1px/0)}",
-  "/*! width: calc(NaN * 1px) — lightningcss: 5.10424e38px — no finite number is the value calc() clamps an infinity or NaN to */.k120{width:calc(NaN*1px)}",
+  "/*! width: calc(NaN * 1px) — lightningcss: 5.10424e38px — no finite number is the value calc() clamps an infinity or NaN to */.k120{width:calc(nan*1px)}",
   "/*! opacity: calc(pi / 4) — lightningcss: .785398 — ours keeps the digits that land on the same 1/64px step */.k121{opacity:.78539817}",
   "/*! width: calc(var(--a) + 1px) — same as lightningcss: calc(var(--a) + 1px) */.k122{width:calc(var(--a) + 1px)}",
   "/*! width: calc(var(--a) * 2 + 1px + 1px) — lightningcss: calc(var(--a) * 2 + 1px + 1px) — ours is shorter */.k123{width:calc(var(--a)*2 + 1px + 1px)}",
@@ -1412,7 +1412,7 @@ Array [
   "/*! a color function is also a stop */.function{background-image:conic-gradient(red at center center,blue);background-image:conic-gradient(color(display-p3 1 0 0) at center center,blue)}",
   "/*! a context-dependent color can carry a position */.current{background-image:repeating-conic-gradient(currentColor 10deg at 50% 50%,blue 20deg)}",
   "/*! a conic stop can put its angle before its color */.angle-first{background-image:conic-gradient(10deg red at center,blue)}",
-  "/*! system colors are stops too */.system{background-image:radial-gradient(Canvas at center,blue)}",
+  "/*! system colors are stops too */.system{background-image:radial-gradient(canvas at center,blue)}",
   "/*! valid preludes still lose their default positions */.shape{background-image:radial-gradient(circle,red,blue)}.position-only{background-image:radial-gradient(red,blue)}.size{background-image:repeating-radial-gradient(10px 20px,red,blue 5px)}.rotation{background-image:conic-gradient(from 90deg,red,blue)}.repeating{background-image:repeating-conic-gradient(red,blue 20deg)}",
 ]
 `;

@@ -27,7 +27,7 @@ a {
 ## prints {"mode":"minify"}: code
 
 ```
-a{counter-increment:INHERIT}
+a{counter-increment:inherit}
 ```
 
 ## prints {"mode":"copy"}: code
