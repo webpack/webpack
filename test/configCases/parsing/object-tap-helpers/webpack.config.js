@@ -33,6 +33,10 @@ const tapParser = (parser) => {
 	parser.hooks.typeof
 		.for("HELPER_FLAG")
 		.tap(PLUGIN_NAME, toConstantDependency(parser, JSON.stringify("string")));
+	// RushStack's hashed-folder-copy-plugin uses a plain evaluateTypeof tap.
+	parser.hooks.evaluateTypeof
+		.for("HELPER_LEGACY_FLAG")
+		.tap(PLUGIN_NAME, evaluateToString("function"));
 	parser.hooks.evaluateIdentifier
 		.for("HELPER_ON")
 		.tap(PATH_TAP, evaluateToBoolean(true));
