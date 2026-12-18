@@ -303,4 +303,30 @@ describe("StackedMap", () => {
 			expect(child.asArray().sort()).toEqual(["k", "r", "r2"]);
 		});
 	});
+	it("should not grow a parent-less layer on misses", () => {
+		/** @type {TestMap} */
+		const root = new StackedMap();
+		root.set("a", 1);
+		expect(root.get("missing")).toBeUndefined();
+		expect(root.has("missing")).toBe(false);
+		expect(/** @type {NonNullable<TestMap["map"]>} */ (root.map).size).toBe(1);
+		const child = root.createChild();
+		expect(child.get("missing")).toBeUndefined();
+		expect(child.has("other")).toBe(false);
+		expect(/** @type {NonNullable<TestMap["map"]>} */ (root.map).size).toBe(1);
+		expect(child.asArray()).toEqual(["a"]);
+	});
+
+	it("should iterate the visible keys without copying", () => {
+		/** @type {TestMap} */
+		const root = new StackedMap();
+		root.set("a", 1);
+		root.set("b", 2);
+		const child = root.createChild();
+		child.set("c", 3);
+		child.delete("a");
+		expect(child.get("x")).toBeUndefined();
+		expect([...child.keys()].sort()).toEqual(["b", "c"]);
+		expect([...root.keys()].sort()).toEqual(["a", "b"]);
+	});
 });
