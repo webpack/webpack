@@ -7018,7 +7018,8 @@ describe("one-pass mapped folds", () => {
 		"minify-identity-returned-function",
 		"minify-folded-call-receiver",
 		"minify-typeof-relational-equality",
-		"minify-mapped-typeof-negation"
+		"minify-mapped-typeof-negation",
+		"minify-alias-of-constant-parameter"
 	])("should print %s the same with a source map", (name) => {
 		const source = fixture("javascript", name);
 		const options = {
