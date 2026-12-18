@@ -1,0 +1,12 @@
+export const namedObj = { a: 1 };
+export const assignObj = { a: 1 };
+export const prim = 1;
+export const nullVal = null;
+export const memberObj = { nested: { x: 1 } };
+export const nestedObj = { a: { b: 1 } };
+export const deepObj = { a: { b: { c: 1 } } };
+export const arrObj = { arr: [1, 2] };
+export const holeArrObj = { arr: [1, 2] };
+export const unused = "unused";
+export const unusedUsed = __webpack_exports_info__.unused.used;
+export default { d: 1 };
