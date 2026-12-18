@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only: o -> e",
+		"presets": ["default"],
+		"why": "Folding both computed keys changes the character frequencies. The second pass renames the setter parameter."
+	}
+]

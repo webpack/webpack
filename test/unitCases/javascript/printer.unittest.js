@@ -1064,6 +1064,19 @@ describe("syntax-printer", () => {
 		).toBe(code);
 	});
 
+	it("should count computed accessor keys before seeing the argument", () => {
+		const source = fixture("javascript", "minify-accessor-parameter-key");
+		const options = { compress: { toplevel: true }, mangle: false };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("get value()");
+		expect(code).toContain("set value(");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
 	if (supportsOptionalChaining()) {
 		it("should collapse a strict null pair into its optional chain base", () => {
 			const source = fixture(
