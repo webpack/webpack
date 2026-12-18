@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "param-destructured/index.js
-  9:19  error[E0596]  \`list\` was used to call \`push\`, which takes \`&mut self\`, 3 times, but a parameter is immutable unless it says \`@mut\`; add \`@mut list\` to the JSDoc of \`update\`  mutable-call-on-immutable
+  9:19  error[E0596]  \`list\` was used to call \`push\`, which takes \`&mut self\`, 3 times, but a parameter is immutable unless its type is \`Mutable<T>\`; type it \`@param {Mutable<T>} list\` in the JSDoc of \`update\`  mutable-call-on-immutable
 
 ✖ 1 problem (1 error, 0 warnings)
 

@@ -339,10 +339,24 @@ const fieldMarker = (text, key) => {
 	const open = match.index + match[0].length;
 	const end = braceEnd(text, open);
 	if (end === -1) return null;
-	const type = text.slice(open + 1, end - 1).trim();
-	if (!type.startsWith("{") || braceEnd(type, 0) !== type.length) return null;
+	return typeFieldMarker(text.slice(open + 1, end - 1), key);
+};
+
+/**
+ * @param {string} written an object type, `{ list: T, cache: Mutable<U> }`, or a
+ * tuple, `[T, Mutable<U>]`
+ * @param {string} key a field's name, or an element's index
+ * @returns {string | null} the marker the wrapper of that field's or element's type stands for
+ */
+const typeFieldMarker = (written, key) => {
+	const type = written.trim();
+	const tuple = type.startsWith("[");
+	if (!tuple && (!type.startsWith("{") || braceEnd(type, 0) !== type.length)) {
+		return null;
+	}
 	let depth = 0;
 	let start = 1;
+	let element = 0;
 	for (let index = 1; index < type.length; index++) {
 		const char = type[index];
 		if ("<({[".includes(char)) {
@@ -350,16 +364,19 @@ const fieldMarker = (text, key) => {
 		} else if (">)}]".includes(char) && type[index - 1] !== "=") {
 			depth--;
 		}
-		// A field ends at a top-level `,` or `;`, the last one at the closing brace.
+		// A field ends at a top-level `,` or `;`, the last one at the closing bracket.
 		if (depth === -1 || (depth === 0 && (char === "," || char === ";"))) {
-			const field = /^\s*([A-Za-z_$][\w$]*)\??\s*:([^]*)$/.exec(
-				type.slice(start, index)
-			);
+			const part = type.slice(start, index);
+			const field = tuple
+				? [part, String(element), part]
+				: /^\s*([A-Za-z_$][\w$]*)\??\s*:([^]*)$/.exec(part);
 			if (field !== null && field[1] === key) {
 				const owned = ownershipOf(field[2]);
 				return owned === null ? null : owned.kind;
 			}
+			element++;
 			start = index + 1;
+			if (depth === -1) break;
 		}
 	}
 	return null;
@@ -383,6 +400,7 @@ module.exports = {
 	lifetimeOf,
 	marker,
 	namedMarkers,
+	typeFieldMarker,
 	typeLifetime,
 	typeMarker,
 	typeMarkers,

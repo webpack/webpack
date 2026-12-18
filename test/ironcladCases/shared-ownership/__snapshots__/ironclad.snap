@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "shared-ownership/index.js
-  16:9  error[E0594]  \`node\` was written through 3 times, but it holds a \`@shared\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in a \`@cell\` field                   mutated-immutable
+  16:9  error[E0594]  \`node\` was written through 3 times, but it holds a \`@shared\` value, Rust's \`Rc\`, whose data no owner may change; put what changes in an \`InteriorMutable<T>\` field     mutated-immutable
   25:9  error[E0382]  \`plain\` was used 3 times after its value moved into \`adopt\` as \`node\`; a moved value cannot be used — use its new owner, or borrow with \`/** @b */\` instead of moving  use-after-move
 
 ✖ 2 problems (2 errors, 0 warnings)

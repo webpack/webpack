@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "param-written/index.js
-  8:16   error[E0594]  \`entry\` was written through 6 times, but a parameter is immutable unless it says \`@mut\`; add \`@mut entry\` to the JSDoc of \`reset\`  mutated-immutable
-  17:16  error[E0384]  \`retries\` was reassigned 3 times, but a parameter is immutable unless it says \`@mut\`; add \`@mut retries\` to the JSDoc of \`retry\`   reassigned-immutable
+  8:16   error[E0594]  \`entry\` was written through 6 times, but a parameter is immutable unless its type is \`Mutable<T>\`; type it \`@param {Mutable<T>} entry\` in the JSDoc of \`reset\`  mutated-immutable
+  17:16  error[E0384]  \`retries\` was reassigned 3 times, but a parameter is immutable unless its type is \`Mutable<T>\`; type it \`@param {Mutable<T>} retries\` in the JSDoc of \`retry\`   reassigned-immutable
 
 ✖ 2 problems (2 errors, 0 warnings)
 

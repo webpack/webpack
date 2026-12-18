@@ -2,10 +2,10 @@
 
 exports[`ironclad 1`] = `
 "immutable-destructured/index.js
-  7:11   error[E0596]  \`list\` was used to call \`push\`, which takes \`&mut self\`, 3 times, but a binding is immutable unless it says \`@mut\`; mark it \`/** @mut */ list\` in its pattern    mutable-call-on-immutable
-  10:8   error[E0596]  \`first\` was used to call \`push\`, which takes \`&mut self\`, 3 times, but a binding is immutable unless it says \`@mut\`; mark it \`/** @mut */ first\` in its pattern  mutable-call-on-immutable
-  10:8   error[E0384]  \`first\` was reassigned 3 times, but a binding is immutable unless it says \`@mut\`; mark it \`/** @mut */ first\` in its pattern                                     reassigned-immutable
-  14:16  error[E0596]  \`items\` was used to call \`push\`, which takes \`&mut self\`, 3 times, but a binding is immutable unless it says \`@mut\`; mark it \`/** @mut */ items\` in its pattern  mutable-call-on-immutable
+  8:11   error[E0596]  \`list\` was used to call \`push\`, which takes \`&mut self\`, 3 times, but a binding is immutable unless its type is \`Mutable<T>\`; wrap the type of \`list\` in \`Mutable<T>\` in the pattern's \`@type\`    mutable-call-on-immutable
+  12:8   error[E0596]  \`first\` was used to call \`push\`, which takes \`&mut self\`, 3 times, but a binding is immutable unless its type is \`Mutable<T>\`; wrap the type of \`first\` in \`Mutable<T>\` in the pattern's \`@type\`  mutable-call-on-immutable
+  12:8   error[E0384]  \`first\` was reassigned 3 times, but a binding is immutable unless its type is \`Mutable<T>\`; wrap the type of \`first\` in \`Mutable<T>\` in the pattern's \`@type\`                                     reassigned-immutable
+  16:16  error[E0596]  \`items\` was used to call \`push\`, which takes \`&mut self\`, 3 times, but a binding is immutable unless its type is \`Mutable<T>\`; wrap the type of \`items\` in \`Mutable<T>\` in the pattern's \`@type\`  mutable-call-on-immutable
 
 ✖ 4 problems (4 errors, 0 warnings)
 
@@ -14,22 +14,22 @@ mutable call on immutable [E0596]: 9 objects at 3 bindings
 reassigned immutable [E0384]: 3 objects at 1 binding
 
 binding      kind   writes  reassigned  verdict
-7:11 list    const  0       0           mutable call on immutable
-10:8 first   let    0       3           mutable call on immutable, reassigned immutable
-14:16 items  const  0       0           mutable call on immutable
+8:11 list    const  0       0           mutable call on immutable
+12:8 first   let    0       3           mutable call on immutable, reassigned immutable
+16:16 items  const  0       0           mutable call on immutable
 
 site   kind              marker  allocated  alive after run  alive after dispose  verdict
-7:39   ObjectExpression  -       3          0                -                    freed
-7:47   ArrayExpression   -       3          0                -                    freed
-7:58   NewExpression     -       3          0                -                    freed
-10:37  ArrayExpression   -       3          0                -                    freed
-10:38  ArrayExpression   -       3          0                -                    freed
-10:42  ArrayExpression   -       3          0                -                    freed
-13:11  ArrayExpression   -       3          0                -                    freed
-14:27  ArrayExpression   -       3          0                -                    freed
-14:28  ObjectExpression  -       3          0                -                    freed
-14:37  ArrayExpression   -       3          0                -                    freed
-16:25  ArrayExpression   -       3          0                -                    freed
-16:26  ArrayExpression   -       3          0                -                    freed
-16:30  ArrayExpression   -       3          0                -                    freed"
+8:27   ObjectExpression  -       3          0                -                    freed
+8:35   ArrayExpression   -       3          0                -                    freed
+8:46   NewExpression     -       3          0                -                    freed
+12:25  ArrayExpression   -       3          0                -                    freed
+12:26  ArrayExpression   -       3          0                -                    freed
+12:30  ArrayExpression   -       3          0                -                    freed
+15:11  ArrayExpression   -       3          0                -                    freed
+16:27  ArrayExpression   -       3          0                -                    freed
+16:28  ObjectExpression  -       3          0                -                    freed
+16:37  ArrayExpression   -       3          0                -                    freed
+18:25  ArrayExpression   -       3          0                -                    freed
+18:26  ArrayExpression   -       3          0                -                    freed
+18:30  ArrayExpression   -       3          0                -                    freed"
 `;
