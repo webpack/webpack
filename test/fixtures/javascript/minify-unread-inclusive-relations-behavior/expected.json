@@ -1,0 +1,18 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Relation and surrounding statement folds change the source character frequencies used for name ranking; remangling changes seven local names without changing structure."
+	},
+	{
+		"relation": "second pass",
+		"contains": "[!0,!0,!1,!1].join(\",\")",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass reduces used(2,2) to a boolean array; another pass sees that literal array and folds its join call to the equivalent string."
+	}
+]

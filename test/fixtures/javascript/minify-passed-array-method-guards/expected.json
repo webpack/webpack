@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "[\"direct\"].join(\",\")",
+		"presets": [
+			"default"
+		],
+		"why": "Inlining the directly called, unpassed array-returning method exposes the literal array after the native join-folding decision. The first output retains that literal array's join; a second pass sees it directly and folds it to the string direct. The effectful passed method and receiver-sensitive method stay intact."
+	}
+]

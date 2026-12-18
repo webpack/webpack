@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "second pass",
+		"contains": "keys(){return[\"custom\"]}",
+		"presets": [
+			"default"
+		],
+		"why": "The original array-returning method is kept because its object is passed as an argument. Argument substitution then prints the object as a directly called method. In that new source shape on the next pass, passedObjects no longer applies and calledObjects allows the method-to-arrow cleanup. This is a real structural second-pass change, not a rename."
+	}
+]

@@ -105,10 +105,7 @@ const SWC_SMALLER_BY_REASON = [
 	["swc goes further than webpack on what terser's `evaluate` tests cover", []],
 	[
 		"swc goes further than webpack on what terser's `functions` tests cover",
-		[
-			"terser compress: functions/issue_2630_1",
-			"terser compress: functions/recursive_inline_2"
-		]
+		["terser compress: functions/issue_2630_1"]
 	],
 	[
 		"swc replaces calls to the export helper with direct property assignments",

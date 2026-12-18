@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only:",
+		"presets": [
+			"default"
+		],
+		"why": "Bootstrap alias and declaration folds change the source character frequencies used for name ranking; remangling changes four local names without changing structure."
+	}
+]

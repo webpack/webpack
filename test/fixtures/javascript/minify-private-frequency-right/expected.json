@@ -1,0 +1,10 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": [
+			"default"
+		],
+		"why": "The first pass inlines the class and removes its temporary value binding. The second pass computes frequencies from that reduced class form and only changes the private field spelling consistently (z to e in both declaration and access here), preserving its private identity and value."
+	}
+]

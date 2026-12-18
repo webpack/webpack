@@ -1,0 +1,11 @@
+[
+	{
+		"mode": "minify",
+		"compress": {
+			"toplevel": true,
+			"keep_fargs": false
+		},
+		"mangle": false,
+		"behavior": true
+	}
+]
