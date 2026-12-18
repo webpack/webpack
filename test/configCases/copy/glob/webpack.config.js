@@ -21,6 +21,8 @@ module.exports = {
 				to: "dots"
 			},
 			{ from: path.resolve(__dirname, "assets/sub"), to: "absolute-dir" },
+			// `**` may match no directory, so `..` climbs above `assets/sub`
+			{ from: "assets/sub/**/../.hidden/*.txt", to: "parent" },
 			{
 				// a `\` in an absolute pattern separates, as `path.join` writes it
 				from: [path.resolve(__dirname, "assets"), "*.txt"].join("\\"),

@@ -29,6 +29,11 @@ it("should copy an absolute 'from' which walks back up a directory", () => {
 	expect(read("dots/keep.txt")).toBe("keep");
 });
 
+it("should copy what a '..' after a glob climbs to", () => {
+	expect(read("parent/.hidden/inside.txt")).toBe("inside");
+	expect(exists("parent/.hidden/deeper/ignored.txt")).toBe(false);
+});
+
 it("should copy an absolute directory 'from'", () => {
 	expect(read("absolute-dir/deep.txt")).toBe("deep");
 });
