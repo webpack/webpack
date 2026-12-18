@@ -8,6 +8,7 @@
 const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
+const { implementedClass, withImplBlocks } = require("./impls");
 const {
 	CELL_FIELD_REGEXP,
 	MARKER_REGEXP,
@@ -212,14 +213,18 @@ const mutatingMethods = (sources) => {
 			[NodeType.ClassDeclaration]: (site) => {
 				const id = site.field(0, Field.id, site.node);
 				if (id === 0) return;
-				const className = site.name(id);
+				const implemented = implementedClass(site.name(id));
+				const className = implemented || site.name(id);
 				const superClass = site.field(0, Field.superClass, site.node);
-				parents.set(
-					className,
-					superClass !== 0 && site.type(superClass) === NodeType.Identifier
-						? site.name(superClass)
-						: null
-				);
+				// An impl block leaves its class's parent to the class's declaration.
+				if (implemented === null) {
+					parents.set(
+						className,
+						superClass !== 0 && site.type(superClass) === NodeType.Identifier
+							? site.name(superClass)
+							: null
+					);
+				}
 				if (SHARED_CLASS_REGEXP.test(docBefore(code, comments, site.start()))) {
 					sharedClasses.add(className);
 				}
@@ -586,7 +591,10 @@ const mutatingMethodsOf = (code, filename) => {
 			if (seen.has(required)) continue;
 			seen.add(required);
 			try {
-				queue.push([required, fs.readFileSync(required, "utf8")]);
+				queue.push([
+					required,
+					withImplBlocks(fs.readFileSync(required, "utf8"))
+				]);
 			} catch (_err) {
 				// One that cannot be read declares nothing here.
 			}

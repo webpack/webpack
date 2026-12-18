@@ -15,6 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const syntax = require("../../lib/javascript/syntax");
 const LocConverter = require("../../lib/util/LocConverter");
+const { implementedClass, withImplBlocks } = require("./impls");
 const {
 	MARKER_REGEXP,
 	RAW_FIELD_REGEXP,
@@ -1274,7 +1275,8 @@ const emptyFacts = () => ({
 	cfgNull: new Set(),
 	rawFields: new Set(),
 	rawCasts: new Set(),
-	diverging: new Set()
+	diverging: new Set(),
+	implemented: new Set()
 });
 
 /**
@@ -1301,7 +1303,7 @@ const moduleFactsOf = (filename) => {
 	/** @type {string} */
 	let code;
 	try {
-		code = fs.readFileSync(filename, "utf8");
+		code = withImplBlocks(fs.readFileSync(filename, "utf8"));
 	} catch (_err) {
 		return null;
 	}
@@ -1350,6 +1352,7 @@ const moduleFactsOf = (filename) => {
  * @property {Map<string, Map<string, string | null>>} widened each class another file declares, with the fields an intersection `C & { … }` here adds to it
  * @property {Map<string, string>} families each named form of a record family, `record#DraftOptions`, with the family's record it is laid out as
  * @property {Set<string>} diverging each `return f()` of a call that never returns, by the call's `start:end` range
+ * @property {Set<string>} implemented each class another file declares that an impl block here, `class C$impl`, adds methods to
  * @property {Set<string>} rawCasts each cast of a number that may be absent to a number, by its `start:end` range: its double read as it is
  * @property {Map<string, boolean>} cfgFolded each condition a `@ironclad null` function decides, `x !== null` of its result, by its `start:end` range
  * @property {Set<string>} rawFields each field tagged `@unsafe`, `Class.field`: a raw pointer to what another owns, Rust's `*mut T`
@@ -1898,6 +1901,12 @@ const checkNumbers = (code, filename, facts) => {
 			[NodeType.ClassDeclaration]: (site) => {
 				// A class declaration always has a name in a script.
 				const id = site.field(0, Field.id, site.node);
+				// An impl block declares no class: it adds methods to one.
+				const implemented = implementedClass(site.name(id));
+				if (implemented !== null) {
+					if (facts) facts.implemented.add(implemented);
+					return;
+				}
 				classes.set(site.name(id), new Map());
 				const parent = site.field(0, Field.superClass, site.node);
 				if (parent !== 0 && site.type(parent) === NodeType.Identifier) {
@@ -3132,7 +3141,7 @@ const checkNumbers = (code, filename, facts) => {
 				[NodeType.ClassDeclaration]: (site) => {
 					const id = site.field(0, Field.id, site.node);
 					if (id === 0) return;
-					const className = site.name(id);
+					const className = implementedClass(site.name(id)) || site.name(id);
 					const body = site.field(0, Field.body, site.node);
 					const count = site.fieldCount(Field.body, body);
 					for (let i = 0; i < count; i++) {
@@ -6934,6 +6943,13 @@ const checkNumbers = (code, filename, facts) => {
 						const declarator = site.field(i, Field.declarations, node);
 						const id = site.field(0, Field.id, declarator);
 						const init = site.field(0, Field.init, declarator);
+						// `{ a, b } = require("./file")` in a function names what the file gives.
+						if (
+							site.type(id) === NodeType.ObjectPattern &&
+							importOf(site, declarator, filename) !== null
+						) {
+							continue;
+						}
 						// `const x = f()` of an `f` that compiles as `null`: never built, `x` known `null`.
 						if (
 							site.type(id) === NodeType.Identifier &&

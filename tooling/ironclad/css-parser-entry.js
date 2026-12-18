@@ -14,8 +14,8 @@
 /** @import { CssParseOptions, Parser as SyntaxParser } from "../../lib/css/syntax-parser.js" */
 /** @typedef {SyntaxParser["_tree"]} SyntaxTree */
 
+const { S } = require("../../lib/css/syntax-core");
 const {
-	_S,
 	parseABlocksContents,
 	parseAComponentValue,
 	parseADeclaration,
@@ -103,14 +103,14 @@ function blocksContents(input, pos, options) {
  * @returns {SyntaxTree} the tree the last parse built, lent
  */
 function tree() {
-	return _S._tree;
+	return S._tree;
 }
 
 /**
  * @returns {SyntaxParser} the parser's state after the last parse, lent
  */
 function state() {
-	return _S;
+	return S;
 }
 
 module.exports = {
