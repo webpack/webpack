@@ -4,6 +4,13 @@
 
 const PLUGIN_NAME = "ErrorCodePlugin";
 
+// Made outside any build: until its `stack` is read, an error keeps the frames
+// it was made in, which would hold the build that made it past a rebuild
+const cause = /** @type {Error & { code?: string }} */ (
+	new Error("file is missing")
+);
+cause.code = "ENOENT";
+
 /** @type {Configuration} */
 module.exports = {
 	mode: "development",
@@ -24,10 +31,6 @@ module.exports = {
 								"a warning with a plugin's code"
 							);
 							warning.code = "MY_PLUGIN_CODE";
-							const cause =
-								/** @type {Error & { code?: string }} */
-								(new Error("file is missing"));
-							cause.code = "ENOENT";
 							// Node.js 10 has no `cause` option
 							warning.cause = cause;
 							parser.state.module.addWarning(warning);
