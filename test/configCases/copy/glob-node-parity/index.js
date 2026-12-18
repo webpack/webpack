@@ -8,9 +8,10 @@ const copiedBy = (index) =>
 		.map((asset) => asset.info.sourceFilename.split("\\").join("/"))
 		.sort();
 
-const itWithNode = NODE_GLOB ? it : it.skip;
-
-itWithNode("should copy what fs.globSync matches for a '..'", () => {
+it("should copy what fs.globSync matches for a '..'", () => {
+	// WHY: the lazy test env's `it` has no `skip`, and Bun or Node < 22
+	// lack `fs.globSync`, so the comparison is skipped inside the test.
+	if (!NODE_GLOB) return;
 	const mismatches = [];
 	PATTERNS.forEach((pattern, index) => {
 		if (DIVERGENCES[pattern]) return;
