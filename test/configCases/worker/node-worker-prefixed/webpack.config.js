@@ -5,6 +5,9 @@ module.exports = ["cjs", "mjs"].map((extension) => ({
 	output: {
 		filename: `bundle.${extension}`,
 		chunkFilename: `[id].${extension}`,
-		module: extension === "mjs"
+		module: extension === "mjs",
+		environment: {
+			nodePrefixForCoreModules: false
+		}
 	}
 }));
