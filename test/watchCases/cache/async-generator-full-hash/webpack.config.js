@@ -19,10 +19,13 @@ class AsyncGeneratorPlugin {
 					.for(type)
 					.tap(PLUGIN_NAME, (/** @type {Generator} */ generator) => {
 						const generate = generator.generate.bind(generator);
-						generator.generate = (module, context) =>
-							new Promise((resolve) => {
+						generator.generate = (module, context) => {
+							/** @type {Promise<void>} */
+							const delay = new Promise((resolve) => {
 								setTimeout(resolve, 10);
-							}).then(() => generate(module, context));
+							});
+							return delay.then(() => generate(module, context));
+						};
 					});
 			}
 		});
