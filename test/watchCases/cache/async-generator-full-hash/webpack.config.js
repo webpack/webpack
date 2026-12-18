@@ -13,6 +13,7 @@ class AsyncGeneratorPlugin {
 	 * @param {Compiler} compiler the compiler
 	 */
 	apply(compiler) {
+		const { RawSource } = compiler.webpack.sources;
 		compiler.hooks.normalModuleFactory.tap(PLUGIN_NAME, (factory) => {
 			for (const type of ["javascript/auto", "asset/resource"]) {
 				factory.hooks.generator
@@ -24,7 +25,14 @@ class AsyncGeneratorPlugin {
 							const delay = new Promise((resolve) => {
 								setTimeout(resolve, 10);
 							});
-							return delay.then(() => generate(module, context));
+							return delay
+								.then(() => generate(module, context))
+								.then((source) =>
+									// `deep` answers with bytes, as a generator of binary code may.
+									source && /deep\.js$/.test(module.nameForCondition() || "")
+										? new RawSource(Buffer.from(source.source()))
+										: source
+								);
 						};
 					});
 			}
