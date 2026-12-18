@@ -75,7 +75,8 @@ describe("webpack.util.glob", () => {
 			["a/../*.js", "", "*.js"],
 			["C:/a/../*.js", "C:/", "*.js"],
 			["//server/share/a/../*.js", "//server/share", "*.js"],
-			["/a/b/{Z..a}/../c/d.js", "/a", "b/{Z..a}/../c/d.js"]
+			["/a/b/{Z..a}/../c/d.js", "/a", "b/{Z..a}/../c/d.js"],
+			["/a/b/**/{.,x}./c/d.js", "/a", "b/**/{.,x}./c/d.js"]
 		])("splits %j", (pattern, base, rest) => {
 			expect(glob.scan(pattern)).toEqual({ base, glob: rest });
 		});
