@@ -18,11 +18,75 @@ const {
 
 /** @import { MdastNode } from "../../helpers/markdownMdast.js" */
 /** @import { Node as CommonmarkNode } from "commonmark" */
+/** @import { DefaultTreeAdapterTypes } from "parse5" */
 /** @typedef {{ issue: number, name: string, fixture?: string, verifiedPrints?: string[], commonmarkTree: MdastNode, commonmarkHtml: string, difference?: string, webpackTree?: MdastNode, markdownItHtml?: string, additionalHtml: Record<string, string>, textlintTree: MdastNode }} IssueCase */
 
 /** @type {{ references: Record<string, string>, cases: IssueCase[] }} */
 const audit = require("../../fixtures/markdown/_shared/micromark-issues.json");
 const PREFIX = "_shared/micromark-issues/";
+
+/**
+ * @param {MdastNode} node an independent semantic tree
+ * @returns {string[]} inline code values in source order
+ */
+const inlineCodeValues = (node) =>
+	node.type === "inlineCode"
+		? [node.value || ""]
+		: (node.children || []).flatMap(inlineCodeValues);
+
+/**
+ * Read code text exactly, excluding fenced and indented code blocks.
+ * @param {string} html one renderer's output
+ * @returns {string[]} inline code values without changing whitespace
+ */
+const htmlCodeValues = (html) => {
+	/** @type {string[]} */
+	const values = [];
+	/**
+	 * @param {DefaultTreeAdapterTypes.Node} node an HTML node
+	 * @returns {string} its text content
+	 */
+	const text = (node) =>
+		"value" in node
+			? node.value
+			: "childNodes" in node
+				? node.childNodes.map(text).join("")
+				: "";
+	/**
+	 * @param {DefaultTreeAdapterTypes.Node} node an HTML node
+	 * @param {string} parentTag its parent's tag name
+	 * @returns {void}
+	 */
+	const visit = (node, parentTag) => {
+		const tag = "tagName" in node ? node.tagName : "";
+		if (tag === "code" && parentTag !== "pre") {
+			values.push(text(node));
+			return;
+		}
+		if ("childNodes" in node) {
+			for (const child of node.childNodes) visit(child, tag);
+		}
+	};
+	visit(require("parse5").parseFragment(html), "");
+	return values;
+};
+
+/**
+ * Other engines can misread the original multiline span. Its formatted forms
+ * must carry the independently established value even through those engines.
+ * @param {string} source a regression input
+ * @param {MdastNode} expected its independent semantic tree
+ * @param {(source: string) => string} render one independent HTML renderer
+ * @returns {void}
+ */
+const verifyCodePrints = (source, expected, render) => {
+	for (const mode of /** @type {const} */ (["beautify", "minify"])) {
+		const code = new markdown.syntax.SourceProcessor().process(source, {
+			mode
+		}).code;
+		expect(htmlCodeValues(render(code))).toEqual(inlineCodeValues(expected));
+	}
+};
 
 describe("micromark open issue audit", () => {
 	it.each(
@@ -67,10 +131,8 @@ describe("micromark open issue audit", () => {
 				);
 				const actual = semanticTree(toMdast(source, { dialect }));
 				expect(actual).toEqual(entry.webpackTree || entry.commonmarkTree);
-				if ([162, 241, 245].includes(entry.issue))
+				if ([162, 241, 245, 266].includes(entry.issue))
 					expect(actual).toEqual(parseCommonmark(source));
-				if (entry.issue === 266 && entry.difference)
-					expect(actual).not.toEqual(parseCommonmark(source));
 			});
 
 			it.each(audit.cases)(
@@ -94,7 +156,7 @@ describe("micromark open issue audit", () => {
 						expect(semanticTree(toMdast(code, { dialect }))).toEqual(
 							entry.webpackTree || entry.commonmarkTree
 						);
-						if ([162, 241, 245].includes(entry.issue))
+						if ([162, 241, 245, 266].includes(entry.issue))
 							expect(parseCommonmark(code)).toEqual(entry.commonmarkTree);
 					}
 				}
@@ -178,6 +240,14 @@ if (process.env.WEBPACK_MARKDOWN_ISSUES_LIVE === "1") {
 				expect(other.render(source)).toBe(
 					entry.markdownItHtml || entry.commonmarkHtml
 				);
+				if (entry.issue === 266) {
+					verifyCodePrints(source, entry.commonmarkTree, (code) =>
+						renderer.render(parser.parse(code))
+					);
+					verifyCodePrints(source, entry.commonmarkTree, (code) =>
+						other.render(code)
+					);
+				}
 			}
 		);
 	});
@@ -266,6 +336,8 @@ if (process.env.WEBPACK_MARKDOWN_ISSUES_LIVE === "1") {
 						entry.fixture || PREFIX + entry.name
 					);
 					expect(renderers[name](source)).toBe(entry.additionalHtml[name]);
+					if (entry.issue === 266)
+						verifyCodePrints(source, entry.commonmarkTree, renderers[name]);
 					if (
 						entry.fixture === undefined &&
 						[162, 241, 245].includes(entry.issue) &&
@@ -350,6 +422,15 @@ if (process.env.WEBPACK_MARKDOWN_ISSUES_EXTERNAL === "1") {
 							timeout: 10000
 						})
 					).toBe(entry.additionalHtml[name]);
+					if (entry.issue === 266) {
+						verifyCodePrints(source, entry.commonmarkTree, (code) =>
+							execFileSync(executable, options[name], {
+								input: code,
+								encoding: "utf8",
+								timeout: 10000
+							})
+						);
+					}
 					if (
 						entry.fixture === undefined &&
 						[162, 241, 245].includes(entry.issue)

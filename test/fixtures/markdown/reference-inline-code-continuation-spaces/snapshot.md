@@ -9,13 +9,13 @@ enter:paragraph[0,8] enter:chunk-text[0,7] enter:code-text[0,7] enter:code-text-
 ```
 Root[0,8]
   children: Paragraph[0,8]
-    children: InlineCode[0,7] value="a   b"
+    children: InlineCode[0,7] value="a b"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-`a   b`
+`a b`
 ```
 
 ## prints {"mode":"copy"}: code

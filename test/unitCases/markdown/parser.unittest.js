@@ -93,7 +93,8 @@ testReference("Markdown reference fidelity", () => {
 	it.each([
 		"review-rule-three-consumed-run",
 		"review-definition-title-parentheses",
-		"review-list-html-lazy-fence"
+		"review-list-html-lazy-fence",
+		"reference-inline-code-continuation-spaces"
 	])(
 		"rejects micromark's incorrect tree for the independent %s profile",
 		(name) => {

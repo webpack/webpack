@@ -21,7 +21,7 @@ const { mdastFirstDiff } = require("./markdownMdast");
 /** @type {Set<string>} */
 const independentInputs = new Set();
 for (const entry of issueAudit.cases) {
-	if (![162, 241, 245].includes(entry.issue)) continue;
+	if (![162, 241, 245, 266].includes(entry.issue)) continue;
 	const file = path.join(
 		__dirname,
 		"../fixtures/markdown",
