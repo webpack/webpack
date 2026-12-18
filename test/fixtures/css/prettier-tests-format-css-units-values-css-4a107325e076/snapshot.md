@@ -111,7 +111,7 @@ Stylesheet[0,516]
 @value 4XLarge 28/36px;
 
 .postCssLowerCasingValueName {
-  font: 4xlarge Helvetica;
+  font: 4XLarge Helvetica;
 }
 
 .cssUnits {
@@ -161,7 +161,7 @@ Stylesheet[0,516]
 ## prints {"mode":"minify"}: code
 
 ```
-@value 4XLarge 28/36px;.postCssLowerCasingValueName{font:4xlarge Helvetica}.cssUnits{a:5em;a:5rem;a:5ex;a:5rex;a:5cap;a:5rcap;a:5ch;a:5rch;a:5ic;a:5ric;a:5lh;a:5rlh;a:5vh;a:5vw;a:5vi;a:5vb;a:5vmin;a:5vmax;a:5cm;a:5mm;a:5Q;a:5in;a:5pt;a:5pc;a:5px;a:5deg;a:5grad;a:5rad;a:5s;a:5ms;a:5Hz;a:5kHz;a:5dpi;a:5dpcm;a:5dppx;a:5x;a:5prototype;a:5constructor}
+@value 4XLarge 28/36px;.postCssLowerCasingValueName{font:4XLarge Helvetica}.cssUnits{a:5em;a:5rem;a:5ex;a:5rex;a:5cap;a:5rcap;a:5ch;a:5rch;a:5ic;a:5ric;a:5lh;a:5rlh;a:5vh;a:5vw;a:5vi;a:5vb;a:5vmin;a:5vmax;a:5cm;a:5mm;a:5Q;a:5in;a:5pt;a:5pc;a:5px;a:5deg;a:5grad;a:5rad;a:5s;a:5ms;a:5Hz;a:5kHz;a:5dpi;a:5dpcm;a:5dppx;a:5x;a:5prototype;a:5constructor}
 ```
 
 ## prints {"mode":"copy"}: code
