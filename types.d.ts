@@ -91,6 +91,13 @@ import {
 	WithStatement,
 	YieldExpression
 } from "estree";
+import {
+	close as fsClose,
+	open as fsOpen,
+	read as fsRead,
+	write as fsWrite,
+	writev as fsWritev
+} from "fs";
 import { FileHandle } from "fs/promises";
 import {
 	Server as ServerImportHttp,
@@ -6307,9 +6314,9 @@ declare interface CreateParserHookMap {
  * Defines the create read stream fs implementation type used by this module.
  */
 declare interface CreateReadStreamFSImplementation {
-	open?: (...args: any[]) => any;
-	close?: (...args: any[]) => any;
-	read: (...args: any[]) => any;
+	open?: typeof fsOpen;
+	close?: typeof fsClose;
+	read: typeof fsRead;
 }
 type CreateStatsOptionsContext = exports.KnownCreateStatsOptionsContext &
 	Record<string, any>;
@@ -6318,10 +6325,10 @@ type CreateStatsOptionsContext = exports.KnownCreateStatsOptionsContext &
  * Defines the create write stream fs implementation type used by this module.
  */
 declare interface CreateWriteStreamFSImplementation {
-	open?: (...args: any[]) => any;
-	close?: (...args: any[]) => any;
-	write: (...args: any[]) => any;
-	writev?: (...args: any[]) => any;
+	open?: typeof fsOpen;
+	close?: typeof fsClose;
+	write: typeof fsWrite;
+	writev?: typeof fsWritev;
 }
 type CreatedObject<T, F> = T extends ChunkGroupInfoWithName[]
 	? Record<string, StatsChunkGroup>
