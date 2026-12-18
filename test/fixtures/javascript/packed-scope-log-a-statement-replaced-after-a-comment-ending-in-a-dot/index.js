@@ -1,2 +1,0 @@
-// it runs.
-exports.e = [];
