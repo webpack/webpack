@@ -74,3 +74,11 @@ it("should climb a '..' out of a symlinked directory without looping", () => {
 
 	expect(copied).toEqual(["parent-link/symlink-source/real/a.txt"]);
 });
+
+it("should climb a '..' out of each link to one directory", () => {
+	const copied = __STATS__.assets
+		.map((asset) => asset.name)
+		.filter((name) => name.startsWith("alias-parent/"));
+
+	expect(copied.sort()).toEqual(["alias-parent/a/x.txt", "alias-parent/b/y.txt"]);
+});

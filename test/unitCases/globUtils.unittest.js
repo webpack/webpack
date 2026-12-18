@@ -35,7 +35,6 @@ const {
 	normalizePathSeparatorsForPath,
 	patternHasExplicitDotFor,
 	resolveContextModuleGlobPattern,
-	resolveGlobParents,
 	unescapeGlobPath
 } = require("../../lib/util/globUtils");
 const {
@@ -351,33 +350,6 @@ const PATHS = [
 ];
 
 describe("globUtils", () => {
-	describe("resolveGlobParents", () => {
-		it("resolves `..` as a file system walk does", () => {
-			expect(resolveGlobParents("/t/sub/**/../.hidden/*.txt")).toEqual([
-				"/t/.hidden/*.txt",
-				"/t/sub/**/.hidden/*.txt"
-			]);
-			expect(resolveGlobParents("a/{b,c}/*/../d.js")).toEqual([
-				"a/b/d.js",
-				"a/c/d.js"
-			]);
-			expect(resolveGlobParents("a/sub/**/../*.txt")).toEqual([
-				"a/*.txt",
-				"a/sub/**/*.txt"
-			]);
-			expect(resolveGlobParents("a/b/**/../../c.js")).toEqual([
-				"c.js",
-				"a/c.js",
-				"a/b/**/c.js"
-			]);
-		});
-
-		it("returns null for too many globs", () => {
-			const names = Array.from({ length: 1100 }, (_, i) => `x${i}`);
-			expect(resolveGlobParents(`{${names.join(",")}}/a`)).toBeNull();
-		});
-	});
-
 	describe("extractGlobBaseDir", () => {
 		it("skips escaped metacharacters", () => {
 			expect(extractGlobBaseDir("./fixtures/a\\[b\\]/file")).toBe(
