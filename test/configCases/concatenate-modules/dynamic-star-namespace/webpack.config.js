@@ -1,9 +1,10 @@
 "use strict";
 
-module.exports = {
+module.exports = [true, false].map((usedExports) => ({
 	mode: "production",
 	optimization: {
 		concatenateModules: true,
-		minimize: false
+		minimize: false,
+		usedExports
 	}
-};
+}));

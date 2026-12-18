@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep names re-exported from CommonJS in the namespace object of a concatenated module.
+Keep runtime CommonJS re-exports in concatenated namespace objects.
