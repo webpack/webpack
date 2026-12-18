@@ -102,8 +102,10 @@ const loadMarkdownParser = async (compiled) => {
 	const core = /** @type {{ exports: Record<string, EXPECTED_ANY> }} */ (
 		modules.get(CORE)
 	).exports;
-	const state = /** @type {Record<string, unknown>} */ (core.S);
-	const tree = /** @type {Record<string, unknown>} */ (core.T);
+	/** @type {Record<string, unknown>} */
+	const state = core.S;
+	/** @type {Record<string, unknown>} */
+	const tree = core.T;
 	/**
 	 * @param {string} name a column of the tree
 	 * @returns {unknown} it, where the compiled parse wrote it
