@@ -244,7 +244,6 @@ const BY_DESIGN = [
 			"swc minifier: fixture/issues/12669/constructor-default/input.js",
 			"terser compress: async/async_function_declaration",
 			"terser compress: drop-unused/issue_3192",
-			"terser compress: collapse_vars/collapse_vars_eval_and_with",
 			"terser compress: numbers/unary_binary_parenthesis",
 			"terser compress: evaluate/issue_2207_3",
 			"terser compress: sequences/lift_sequences_4",

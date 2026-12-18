@@ -102,7 +102,7 @@ function f(){var x=a||b;if(x)if(c)d()}function g(){if(c)if((()=>a||b)())d()}func
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(){if(a||b)if(c)d()}function g(){if(c)if(a||b)d()}function h(){if(!y&&(a||b))d()}function k(){for(;(a||b)&&!x;)g()}
+function f(){if(a||b)if(c)d()}function g(){if(c)if(a||b)d()}function h(){y||(a||b)&&d()}function k(){for(;(a||b)&&!x;)g()}
 ```
 
 ## prints {"mode":"copy"}: code

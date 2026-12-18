@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";if(!i(n)&&!i(r))a(2),a(3)}function u(n,i){if(!(n<i||i>1))a(4),a",
+		"contains": ";a(n+r())}(),console.log(n.join());",
 		"presets": [
 			"default"
 		],

@@ -174,10 +174,6 @@ const SWC_SMALLER_BY_REASON = [
 		[]
 	],
 	[
-		"a second pass drops more unused helpers and combines branches in the Firebase bundle",
-		["swc minifier: fixture/issues/firebase-core/1/input.js"]
-	],
-	[
 		"a second pass moves the single-use helper call into the object spread after the surrounding module function has been simplified",
 		["swc minifier: fixture/next/outstatic/1/input.js"]
 	],

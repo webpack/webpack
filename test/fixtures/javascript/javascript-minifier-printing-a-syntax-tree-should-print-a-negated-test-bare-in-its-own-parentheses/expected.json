@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "if(!({value:n,done:i}=it.next())&&i)g(n)}();",
+		"contains": "function(){({value:n,done:i}=it.next())||i&&g(n)}();",
 		"presets": [
 			"default"
 		],

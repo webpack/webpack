@@ -19,7 +19,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: benches-full/three.js",
 			"swc minifier: fixture/next/feedback-3/579-dcac359116b2707c/input.js",
-			"swc minifier: fixture/projects/next/.archive-4/polyfills-6437a4964f697e5b0b3e/input.js",
 			"swc minifier: fixture/projects/underscore/18/input.js",
 			"terser compress: transform/if_return"
 		]
@@ -85,13 +84,6 @@ const OXC_SMALLER_BY_REASON = [
 		["terser compress: collapse_vars/collapse_vars_array"]
 	],
 	[
-		"oxc drops a `var` written in a `with` body, where the write may set a property of the `with` object instead",
-		[
-			"terser compress: issue-1105/check_drop_unused_in_peer_function",
-			"terser compress: issue-1105/with_using_existing_variable_outside_scope"
-		]
-	],
-	[
 		"oxc's mangler picks shorter or better-compressing names",
 		["swc minifier: fixture/projects/mootools/8/input.js"]
 	],
@@ -110,11 +102,7 @@ const OXC_SMALLER_BY_REASON = [
 	["a shorter operator oxc writes: `**` for `Math.pow` of numbers", []],
 	[
 		"oxc writes an `if` without `else` as `t&&e` or `t||e`, `foo||(bar(),baz())` or `a()||b()&&c()`; webpack keeps the `if`, as `t&&e` for an `if` without `else` measured larger once gzipped",
-		[
-			"oxc minifier: peephole/minimize_exit_points.rs:test_while_continue_optimization:16326839",
-			"terser compress: conditionals/ifs_5",
-			"terser compress: issue-1006/issue_1006"
-		]
+		[]
 	],
 	[
 		"oxc goes further than webpack on what terser's `issue-368` tests cover",

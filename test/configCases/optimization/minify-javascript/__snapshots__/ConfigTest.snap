@@ -24,7 +24,7 @@ exports[`ConfigTestCases optimization minify-javascript exported tests minify-tr
 
 exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve copies when a generator resumes inside a loop 2`] = `"function*e(e){for(var t of e)yield(e=>()=>e.value+e.value)(t)}"`;
 
-exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve getters and shadowed parameters during assignment folding 1`] = `"function read(object,other){return object.value+function(object){var value=object.value+object.value;return object.value=7,value+object.value}(other)+object.value}"`;
+exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve getters and shadowed parameters during assignment folding 1`] = `"function read(object,other){return object.value+(value=other.value+other.value,other.value=7,value+other.value)+object.value;var value}"`;
 
 exports[`ConfigTestCases optimization minify-javascript exported tests minify-traversal-work: minify-traversal-work: should preserve getters and shadowed parameters during assignment folding 2`] = `"function e(e,t){return e.value+function(e){var t=e.value+e.value;return e.value=7,t+e.value}(t)+e.value}"`;
 

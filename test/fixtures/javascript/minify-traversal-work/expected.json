@@ -6,5 +6,13 @@
 			"default"
 		],
 		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the code compressing rewrites or drops still counts: its output ranks them otherwise and a second pass renames"
+	},
+	{
+		"relation": "second pass",
+		"contains": "function(e){var t=e.value+e.value;return e.value=7,t+e.value}(t)+e.val",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a reduced call's `var` moves to the function around it only where names print as written; mangling chooses names after the one pass decides, so the mangled pass keeps the call, which the second pass, compressing without mangling, reduces"
 	}
 ]
