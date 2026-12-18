@@ -5596,34 +5596,110 @@ const compile = async (
 								site.textOf(Part.operator, node) === "||" &&
 								typeAt(node) !== "bool"
 							) {
-								// `a || b`: `a` when it is true, else `b`.
-								const type = typeAt(node);
-								const first = site.field(0, Field.left, node);
-								const firstType = typeAt(first);
-								const local = addLocal(wasmType(firstType, binaryen));
-								return {
-									expression: module.block(
+								// `a || b || c`: the first true one, else the last.
+								/** @type {number[]} */
+								const operands = [site.field(0, Field.right, node)];
+								let head = site.field(0, Field.left, node);
+								while (
+									site.type(head) === NodeType.LogicalExpression &&
+									site.textOf(Part.operator, head) === "||" &&
+									typeAt(head) !== "bool"
+								) {
+									operands.unshift(site.field(0, Field.right, head));
+									head = site.field(0, Field.left, head);
+								}
+								operands.unshift(head);
+								/**
+								 * @param {number} operand `match[i]`
+								 * @param {[number, string, number]} group its match, the match's type and the index
+								 * @returns {ExpressionRef} the group, a new string released when the statement ends, or `0` where it took no part
+								 */
+								const groupOrAbsent = (operand, group) => {
+									const local = addLocal(binaryen.i32);
+									pendingTemps.push(local);
+									unwound(local, "string");
+									const read = lowerMatchRead(
+										operand,
+										group[0],
+										group[1],
+										(match) => {
+											const held = addLocal(binaryen.i32);
+											const get = () => module.local.get(held, binaryen.i32);
+											return {
+												expression: module.block(
+													null,
+													[
+														module.local.set(held, match),
+														module.if(
+															module.call(
+																`${MATCHES_PREFIX}matchHas`,
+																[get(), valueAs(group[2], "i32")],
+																binaryen.i32
+															),
+															module.call(
+																`${MATCHES_PREFIX}matchGroup`,
+																[get(), valueAs(group[2], "i32")],
+																binaryen.i32
+															),
+															module.i32.const(0)
+														)
+													],
+													binaryen.i32
+												),
+												type: "string | undefined"
+											};
+										}
+									);
+									return module.local.tee(local, read.expression, binaryen.i32);
+								};
+								const last = /** @type {number} */ (operands.pop());
+								// A group last, which took no part, is what the whole gives: `undefined`.
+								const type = endsInGroup(node)
+									? "string | undefined"
+									: typeAt(node);
+								let chosen =
+									type === "string | undefined" && endsInGroup(node)
+										? groupOrAbsent(
+												last,
+												/** @type {[number, string, number]} */ (
+													matchGroupOf(last)
+												)
+											)
+										: valueAs(last, type);
+								for (let i = operands.length - 1; i >= 0; i--) {
+									const operand = operands[i];
+									// A group that took no part is `undefined`: false as `""` is.
+									const group = matchGroupOf(operand);
+									const operandType =
+										group === null ? typeAt(operand) : "string | undefined";
+									const local = addLocal(wasmType(operandType, binaryen));
+									chosen = module.block(
 										null,
 										[
-											module.local.set(local, valueAs(first, firstType)),
+											module.local.set(
+												local,
+												group === null
+													? valueAs(operand, operandType)
+													: groupOrAbsent(operand, group)
+											),
 											module.if(
-												truthOfLocal(local, firstType),
+												truthOfLocal(local, operandType),
 												convert(
 													module.local.get(
 														local,
-														wasmType(firstType, binaryen)
+														wasmType(operandType, binaryen)
 													),
-													firstType,
+													group === null ? operandType : "string",
 													type,
-													first
+													operand
 												),
-												valueAs(site.field(0, Field.right, node), type)
+												chosen
 											)
 										],
 										wasmType(type, binaryen)
-									),
-									type
-								};
+									);
+								}
+								return { expression: chosen, type };
 							}
 							const left = truthOf(site.field(0, Field.left, node));
 							const right = truthOf(site.field(0, Field.right, node));
@@ -6026,10 +6102,24 @@ const compile = async (
 
 				/**
 				 * @param {number} node an expression
+				 * @returns {boolean} whether it is `a || match[i]`, a string `undefined` where the group took no part
+				 */
+				const endsInGroup = (node) =>
+					site.type(node) === NodeType.LogicalExpression &&
+					site.textOf(Part.operator, node) === "||" &&
+					typeAt(node) === "string" &&
+					matchGroupOf(site.field(0, Field.right, node)) !== null;
+
+				/**
+				 * @param {number} node an expression
 				 * @returns {Operand} it, as an operand
 				 */
 				const operandOf = (node) => ({
-					type: isLiteral(node) ? "" : typeAt(node),
+					type: isLiteral(node)
+						? ""
+						: endsInGroup(node)
+							? "string | undefined"
+							: typeAt(node),
 					literal: isLiteral(node),
 					value: isLiteral(node) ? literalValue(node) : undefined,
 					emit: (as) => valueAs(node, as)
@@ -6183,7 +6273,40 @@ const compile = async (
 								fresh: true
 							};
 						}
-						const equal = stringCall("stringEquals", [a, b]);
+						let equal = stringCall("stringEquals", [a, b]);
+						// A string that may be `undefined` equals another only both absent or both alike.
+						if (
+							(operator === "===" || operator === "!==") &&
+							(optionalBase(given.type) === "string" ||
+								optionalBase(other.type) === "string")
+						) {
+							const first = addLocal(binaryen.i32);
+							const second = addLocal(binaryen.i32);
+							const read = (/** @type {number} */ local) =>
+								module.local.get(local, binaryen.i32);
+							equal = module.block(
+								null,
+								[
+									module.local.set(
+										first,
+										left.emit(given.literal ? type : given.type)
+									),
+									module.local.set(
+										second,
+										right.emit(other.literal ? type : other.type)
+									),
+									module.if(
+										module.i32.or(
+											module.i32.eqz(read(first)),
+											module.i32.eqz(read(second))
+										),
+										module.i32.eq(read(first), read(second)),
+										stringCall("stringEquals", [read(first), read(second)])
+									)
+								],
+								binaryen.i32
+							);
+						}
 						if (operator === "===") return { expression: equal, type: "bool" };
 						if (operator === "!==") {
 							return { expression: module.i32.eqz(equal), type: "bool" };
