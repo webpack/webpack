@@ -12,8 +12,15 @@ Program[0,29] sourceType="module"
     expression: Literal[0,27] raw="/x{2147483647,2147483648}x/"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /x{2147483647,2147483648}x/;
+```
+
+## prints {"mode":"copy"}: code
+
+```
+/x{2147483647,2147483648}x/;
+
 ```
