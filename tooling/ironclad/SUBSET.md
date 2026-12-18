@@ -179,6 +179,11 @@ error is thrown again and again and caught as that constant. A shared class
 extends no class that is not shared, and has no `@drop` method. A binding
 holding one may be given another: an owning one takes a holder on the new and
 lets go of the old, a borrowing one borrows it.
+A shared class the module's loading alone makes, as the JavaScript tokenizer's
+`TokenType` and `TokContext` are, counts no holder: each `new` of it sits
+outside every function, or in a top-level function only called outside every
+function. Its instances live as long as the program, as Rust's `&'static`
+values do, so copies and drops of them compile to nothing (`statics.js`).
 
 A function tagged `@ironclad <value>` compiles as returning that value, as
 Rust's `#[cfg]` picks code per target: Node.js runs its body, a fast path

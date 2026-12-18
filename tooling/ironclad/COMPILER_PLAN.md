@@ -433,15 +433,15 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
 
 | Input                       | Size         | Node.js  | Wasm     | Node.js peak | Wasm peak |
 | --------------------------- | ------------ | -------- | -------- | ------------ | --------- |
-| HTML, 7000 sections         | 2.45 M units | 33.5 ms  | 58.5 ms  | 32 MB        | 43 MB     |
-| HTML fragment, `tr` context | 0.26 M units | 4.7 ms   | 8.7 ms   | 11 MB        | 33 MB     |
-| SVG, 4000 groups            | 1.38 M units | 8.4 ms   | 12.6 ms  | 14 MB        | 23 MB     |
-| tailwind.min.css            | 1.97 M units | 15.1 ms  | 29.5 ms  | 38 MB        | 36 MB     |
-| typescript.js               | 9.14 M units | 127.3 ms | 214.3 ms | 81 MB        | 100 MB    |
-| three.module.js             | 0.66 M units | 7.4 ms   | 13.9 ms  | 9 MB         | 29 MB     |
-| react-dom.development.js    | 0.02 M units | 0.6 ms   | 0.6 ms   | 1 MB         | 6 MB      |
-| lodash.js                   | 0.55 M units | 3.7 ms   | 7.3 ms   | 8 MB         | 25 MB     |
-| lodash-es/lodash.js         | 0.02 M units | 0.3 ms   | 0.5 ms   | 1 MB         | 8 MB      |
+| HTML, 7000 sections         | 2.45 M units | 34.3 ms  | 58.0 ms  | 27 MB        | 44 MB     |
+| HTML fragment, `tr` context | 0.26 M units | 4.6 ms   | 8.7 ms   | 11 MB        | 36 MB     |
+| SVG, 4000 groups            | 1.38 M units | 8.2 ms   | 12.1 ms  | 14 MB        | 23 MB     |
+| tailwind.min.css            | 1.97 M units | 15.1 ms  | 29.3 ms  | 38 MB        | 36 MB     |
+| typescript.js               | 9.14 M units | 122.0 ms | 192.2 ms | 81 MB        | 98 MB     |
+| three.module.js             | 0.66 M units | 7.4 ms   | 12.9 ms  | 10 MB        | 27 MB     |
+| react-dom.development.js    | 0.02 M units | 0.8 ms   | 0.5 ms   | 1 MB         | 5 MB      |
+| lodash.js                   | 0.55 M units | 3.9 ms   | 6.6 ms   | 7 MB         | 22 MB     |
+| lodash-es/lodash.js         | 0.02 M units | 0.4 ms   | 0.5 ms   | 0 MB         | 8 MB      |
 
 - **Time:** on inputs over 0.1 M units the compiled parse is 1.5 to 2.0 times
   slower than Node.js.
@@ -453,8 +453,14 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
   of `typescript.js` after the parse took 305 ms, more than the parse's 196 ms;
   before, the facade took 454.0 ms and 161 MB there. A walk reading every
   value still pays that cost.
+- **Static classes:** a profile of the JavaScript parse on `typescript.js` put
+  12% in counting holders of `TokenType` and `TokContext`, which only the
+  module's loading makes. They count none now: 214.3 ms before, 192.2 ms after.
+- **Left in that profile,** compiled without inlining to name each part:
+  strings' counts and the drop of each token's boxed `value`, about 10%;
+  bounds-checked reads of arrays and strings, about 14%.
 - **Memory:** the compiled parse grows the resident set more on every input
-  but the CSS one, up to 3.2 times on `three.module.js`. Not profiled yet.
+  but the CSS one, up to 3.3 times on the HTML fragment. Not profiled yet.
 - **Size:** HTML 988,666 bytes, compiled in 76 s; CSS 374,894 bytes, 11.3 s;
   JavaScript 761,129 bytes, 15.3 s.
 
