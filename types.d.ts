@@ -19572,16 +19572,6 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	): boolean;
 
 	/**
-	 * The node an id a `{ path: true }` tap got stands for, as the parser's
-	 * methods take it: every parse walks a tree, so it is the id itself.
-	 * @experimental the `{ path: true }` tap option; unstable API
-	 */
-	nodeOfPath<T extends NodeEstreeIndex = Expression>(
-		path: JavascriptNodeReader,
-		node: number
-	): T;
-
-	/**
 	 * Returns the location of a node or comment, computed from its offsets so
 	 * ASTs from parsers without location support work too. Falls back to the
 	 * node's own `loc` only when no source text is available (preparsed ASTs).
