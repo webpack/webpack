@@ -19,6 +19,11 @@ module.exports = {
 			{ name: "tty", alias: path.resolve(__dirname, "tty-bare.js") },
 			{ name: "node:tty", alias: path.resolve(__dirname, "tty-prefixed.js") },
 			{ name: "node:events", alias: false },
+			{ name: "node:util", alias: "util" },
+			{
+				name: "node:util/types",
+				alias: path.resolve(__dirname, "util-types.js")
+			},
 			{ name: "node:not-a-built-in", alias: false }
 		]
 	}
