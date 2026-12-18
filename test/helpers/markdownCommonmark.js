@@ -35,7 +35,9 @@ const semanticTree = (root) => {
 	 * @returns {void}
 	 */
 	const collect = (node) => {
-		if (node.type === "definition") definitions.set(node.identifier, node);
+		if (node.type === "definition" && !definitions.has(node.identifier)) {
+			definitions.set(node.identifier, node);
+		}
 		if (node.children) {
 			for (const child of node.children) collect(child);
 		}
@@ -72,6 +74,21 @@ const semanticTree = (root) => {
 };
 
 /**
+ * Read image alternative text with mdast's soft- and hard-break semantics.
+ * @param {CommonmarkNode} node image content
+ * @returns {string} the alternative text
+ */
+const imageAlt = (node) => {
+	if (node.type === "softbreak") return "\n";
+	if (node.literal !== null) return node.literal;
+	let text = "";
+	for (let child = node.firstChild; child !== null; child = child.next) {
+		text += imageAlt(child);
+	}
+	return text;
+};
+
+/**
  * Project an independent CommonMark tree without positions or formatting metadata.
  * @param {CommonmarkNode} node an independent node
  * @returns {MdastNode} its shared semantic fields
@@ -91,9 +108,10 @@ const independentTree = (node) => {
 	} else if (node.type === "list") {
 		result.ordered = node.listType === "ordered";
 		result.start = result.ordered ? node.listStart : null;
-	} else if (node.type === "link") {
+	} else if (node.type === "link" || node.type === "image") {
 		result.url = node.destination || "";
 		result.title = node.title || null;
+		if (node.type === "image") result.alt = imageAlt(node);
 	}
 	if (
 		[

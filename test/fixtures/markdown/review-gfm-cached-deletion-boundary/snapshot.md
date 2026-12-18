@@ -33,7 +33,9 @@ Root[0,11]
 ```
 Root[0,11]
   children: Paragraph[0,11]
-    children[0]: Text[0,4] value="~x *"
-    children[1]: Delete[4,10]
-      children: Text[5,9] value="a* b"
+    children: Delete[0,10]
+      children[0]: Text[1,3] value="x "
+      children[1]: Emphasis[3,7]
+        children: Text[4,6] value="~a"
+      children[2]: Text[7,9] value=" b"
 ```

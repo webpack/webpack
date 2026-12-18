@@ -28,3 +28,16 @@ Root[0,16]
 *z* ~~a *b~~ c*
 
 ```
+
+## parses {"entry":"parseMarkdown","options":{"dialect":"gfm"}}: tree
+
+```
+Root[0,16]
+  children: Paragraph[0,16]
+    children[0]: Emphasis[0,3]
+      children: Text[1,2] value="z"
+    children[1]: Text[3,4] value=" "
+    children[2]: Delete[4,12]
+      children: Text[6,10] value="a *b"
+    children[3]: Text[12,15] value=" c*"
+```
