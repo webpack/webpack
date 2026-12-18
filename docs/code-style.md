@@ -14,7 +14,7 @@ Spell names out in full (functions, variables, parameters, properties): `insertH
 
 ## Error codes
 
-Every error and warning class in `lib/errors/` sets one `code` in its constructor, right after its `name`, as Node.js does (`ERR_INVALID_ARG_TYPE`):
+Every error and warning class in `lib/errors/` but the `WebpackError` base sets one `code` in its constructor, right after its `name`, as Node.js does (`ERR_INVALID_ARG_TYPE`):
 
 ```js
 this.name = "ModuleNotFoundError";
@@ -25,7 +25,7 @@ this.code = "ERR_WEBPACK_MODULE_NOT_FOUND";
 - **A code is public API**: users search for it and match `error.code`, so never rename or reuse one; a new condition gets a new class and a new code.
 - **Write it as a literal**: searching for the code finds the class that sets it. Stats prints it beside the label (`ERROR[ERR_WEBPACK_MODULE_NOT_FOUND] in ./a.js`) and puts it in the JSON as `code`.
 - **The kind stays with the class**: `performance.hints: "error"` moves a warning into the errors, and it keeps its `WARN_` code.
-- `test/unitCases/WebpackError.unittest.js` holds each class to one unique code of its kind.
+- `test/unitCases/WebpackError.unittest.js` holds each class to the one code its name gives, unique across classes.
 
 ## Path regexps and helpers live in one file
 

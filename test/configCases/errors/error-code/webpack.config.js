@@ -24,6 +24,12 @@ module.exports = {
 								"a warning with a plugin's code"
 							);
 							warning.code = "MY_PLUGIN_CODE";
+							const cause =
+								/** @type {Error & { code?: string }} */
+								(new Error("file is missing"));
+							cause.code = "ENOENT";
+							// Node.js 10 has no `cause` option
+							warning.cause = cause;
 							parser.state.module.addWarning(warning);
 						});
 					});

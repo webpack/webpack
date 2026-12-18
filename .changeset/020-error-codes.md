@@ -2,4 +2,4 @@
 "webpack": minor
 ---
 
-Add a `code` to webpack's errors and warnings, and print it in stats output.
+Add a `code` to the error and warning classes, and print it in stats output.

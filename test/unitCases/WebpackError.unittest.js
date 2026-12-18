@@ -43,11 +43,14 @@ describe("error codes", () => {
 		expect(classes.length).toBeGreaterThan(90);
 	});
 
-	it.each(classes)("%s should set one code of its kind", (name, code) => {
+	it.each(classes)("%s should set the code its name gives", (name, code) => {
 		const kind = name.endsWith("Warning") ? "WARN" : "ERR";
-		expect(code).toMatch(
-			new RegExp(`^${kind}_WEBPACK_[A-Z0-9]+(?:_[A-Z0-9]+)*$`)
-		);
+		const words = name
+			.replace(/(?:Error|Warning)$/, "")
+			.replace(/([A-Z]+)([A-Z][a-z])/g, "$1_$2")
+			.replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+			.toUpperCase();
+		expect(code).toBe(`${kind}_WEBPACK_${words}`);
 	});
 
 	it("should give each class its own code", () => {
