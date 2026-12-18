@@ -41341,7 +41341,7 @@ declare class WebpackParser extends JavascriptSyntaxParser {
 	 */
 	parsePrivateIdent(): any;
 	parseImportSpecifiers(): any[];
-	parseDynamicImport(node?: any): any;
+	parseDynamicImport(start: number, phase?: "defer" | "source"): any;
 	parseExprImport(forNew?: boolean): any;
 	parseImportMeta(start: number, meta: number): any;
 	[Symbol.iterator](): Iterator<Token, Token>;
