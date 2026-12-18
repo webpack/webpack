@@ -23746,6 +23746,10 @@ declare interface ManifestPluginOptions {
 	 */
 	serialize?: (manifest: ManifestObject) => string;
 }
+declare interface MapIterator<T> extends IteratorObject<T, undefined> {
+	[Symbol.iterator](): MapIterator<T>;
+	[Symbol.dispose](): void;
+}
 declare interface MapOptions {
 	/**
 	 * need columns?
@@ -36399,9 +36403,6 @@ declare interface SerializedMap extends Map<
 	ComplexSerializableType,
 	ComplexSerializableType
 > {
-	/**
-	 * Returns an iterable of entries in the map.
-	 */
 	[Symbol.iterator](): MapIterator<
 		[ComplexSerializableType, ComplexSerializableType]
 	>;

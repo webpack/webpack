@@ -57,7 +57,11 @@ interface SerializedArray {
 }
 
 /** A map the serializer writes. */
-interface SerializedMap extends Map<SerializedValue, SerializedValue> {}
+interface SerializedMap extends Map<SerializedValue, SerializedValue> {
+	[Symbol.iterator](): import("typescript-iterable").MapIterator<
+		[SerializedValue, SerializedValue]
+	>;
+}
 
 /** A set the serializer writes. */
 interface SerializedSet extends Set<SerializedValue> {}
@@ -121,6 +125,14 @@ declare module "typescript-iterable" {
 		unknown
 	> {
 		[Symbol.iterator](): SetIterator<T>;
+	}
+
+	export interface MapIterator<T> extends IteratorObject<
+		T,
+		BuiltinIteratorReturn,
+		unknown
+	> {
+		[Symbol.iterator](): MapIterator<T>;
 	}
 }
 
