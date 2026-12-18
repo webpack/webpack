@@ -72,7 +72,11 @@ tree through views over the module's memory; `html-parser-entry.js` is what it
 compiles. A trap ends that instance, and the next call gets a fresh one.
 `css-parser.js` does the same for `lib/css/syntax-parser.js`: `loadCssParser()`
 gives its exports with the `parseA*` entry points running in WebAssembly on a
-source string, from `css-parser-entry.js`.
+source string, from `css-parser-entry.js`. `js-parser.js` does the same for
+`lib/javascript/syntax-parser.js`: `loadJsParser()` gives its exports with
+`parseProgram` running in WebAssembly, from `js-parser-entry.js`; the tree's
+values are copied once a parse, and the regular expressions and BigInt literals compiled
+code builds none of are built there, as on Node.js.
 
 ```sh
 node tooling/ironclad/compile.js <file> -o <module.wasm>
