@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "borrow-mut-concurrent/index.js
-  10:23  error[E0499]  \`update\` borrowed \`state\` 3 times while a conflicting borrow was live; \`@borrowMut\` must be the only borrow  conflicting-borrow
+  10:23  error[E0499]  \`update\` borrowed \`state\` 3 times while a conflicting borrow was live; \`MutablyBorrowed<T>\` must be the only borrow  conflicting-borrow
 
 ✖ 1 problem (1 error, 0 warnings)
 

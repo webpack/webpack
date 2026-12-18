@@ -4,9 +4,9 @@ exports[`ironclad 1`] = `
 "read-before-assigned/index.js
   26:6  error[E0381]  \`value\` was read 1 time before anything was assigned to it, but Rust reads a \`let\` only once every path has assigned it; assign it first, or declare \`let value = undefined\` when it may stay unset, Rust's \`Option\`  read-before-assigned
   35:6  error[E0381]  \`total\` was read 1 time before anything was assigned to it, but Rust reads a \`let\` only once every path has assigned it; assign it first, or declare \`let total = undefined\` when it may stay unset, Rust's \`Option\`  read-before-assigned
-  44:6  error[E0384]  \`result\` was reassigned 1 time, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ let result\`                                                                                                    reassigned-immutable
-  56:6  error[E0384]  \`cached\` was reassigned 1 time, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ let cached\`                                                                                                    reassigned-immutable
-  73:6  error[E0384]  \`trace\` was reassigned 1 time, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ let trace\`                                                                                                      reassigned-immutable
+  44:6  error[E0384]  \`result\` was reassigned 1 time, but a binding is immutable unless its type is \`Mutable<T>\`; declare \`/** @type {Mutable<T>} */ let result\`                                                                            reassigned-immutable
+  56:6  error[E0384]  \`cached\` was reassigned 1 time, but a binding is immutable unless its type is \`Mutable<T>\`; declare \`/** @type {Mutable<T>} */ let cached\`                                                                            reassigned-immutable
+  73:6  error[E0384]  \`trace\` was reassigned 1 time, but a binding is immutable unless its type is \`Mutable<T>\`; declare \`/** @type {Mutable<T>} */ let trace\`                                                                              reassigned-immutable
 
 ✖ 5 problems (5 errors, 0 warnings)
 

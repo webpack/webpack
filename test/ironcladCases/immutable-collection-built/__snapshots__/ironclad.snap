@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "immutable-collection-built/index.js
-  12:9   error[E0596]  \`map\` was used to call \`set\`, which takes \`&mut self\`, 6 times, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ const map\`     mutable-call-on-immutable
-  14:10  error[E0596]  \`list\` was used to call \`push\`, which takes \`&mut self\`, 3 times, but a binding is immutable unless it says \`@mut\`; declare \`/** @mut */ const list\`  mutable-call-on-immutable
+  12:9   error[E0596]  \`map\` was used to call \`set\`, which takes \`&mut self\`, 6 times, but a binding is immutable unless its type is \`Mutable<T>\`; declare \`/** @type {Mutable<T>} */ const map\`     mutable-call-on-immutable
+  14:10  error[E0596]  \`list\` was used to call \`push\`, which takes \`&mut self\`, 3 times, but a binding is immutable unless its type is \`Mutable<T>\`; declare \`/** @type {Mutable<T>} */ const list\`  mutable-call-on-immutable
 
 ✖ 2 problems (2 errors, 0 warnings)
 

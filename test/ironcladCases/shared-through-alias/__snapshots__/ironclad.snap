@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "shared-through-alias/index.js
-  26:15  error[E0594][E0596]  the \`@shared\` value made here, Rust's \`Rc\`, was changed 2 times through another of its owners — an alias, a parameter or something reached through it — but no owner may change an \`Rc\`'s data; put what changes in a \`@cell\` field  mutated-shared
+  26:15  error[E0594][E0596]  the \`ReferenceCounted<T>\` value made here, Rust's \`Rc\`, was changed 2 times through another of its owners — an alias, a parameter or something reached through it — but no owner may change an \`Rc\`'s data; put what changes in an \`InteriorMutable<T>\` field  mutated-shared
 
 ✖ 1 problem (1 error, 0 warnings)
 

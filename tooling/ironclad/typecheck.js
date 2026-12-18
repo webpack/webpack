@@ -6892,7 +6892,11 @@ const checkNumbers = (code, filename, facts) => {
 						(site.type(
 							site.field(0, Field.id, site.field(0, Field.declarations, node))
 						) === NodeType.ObjectPattern &&
-							written.trimStart().startsWith("{"))
+							written.trimStart().startsWith("{")) ||
+						(site.type(
+							site.field(0, Field.id, site.field(0, Field.declarations, node))
+						) === NodeType.ArrayPattern &&
+							written.trimStart().startsWith("["))
 							? null
 							: typeIn(written);
 					for (let i = 0; i < count; i++) {
@@ -6962,6 +6966,12 @@ const checkNumbers = (code, filename, facts) => {
 							const doc = docBefore(code, comments, site.start(node));
 							/** @type {Map<number, string>} */
 							const keys = new Map();
+							if (site.type(id) === NodeType.ArrayPattern) {
+								for (let i = 0; i < site.fieldCount(Field.elements, id); i++) {
+									const element = site.field(i, Field.elements, id);
+									if (element !== 0) keys.set(site.start(element), String(i));
+								}
+							}
 							if (site.type(id) === NodeType.ObjectPattern) {
 								for (
 									let i = 0;

@@ -2,8 +2,8 @@
 
 exports[`ironclad 1`] = `
 "borrow-weak-collections-mutated/index.js
-  9:20   error[E0596]  \`fillCache\` wrote through \`cache\` in 3 calls, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing  mutated-borrow
-  16:19  error[E0596]  \`markSeen\` wrote through \`seen\` in 3 calls, but \`@borrow\` is read-only; declare it \`@borrowMut\` or stop writing    mutated-borrow
+  9:20   error[E0596]  \`fillCache\` wrote through \`cache\` in 3 calls, but \`Borrowed<T>\` is read-only; type it \`MutablyBorrowed<T>\` or stop writing  mutated-borrow
+  16:19  error[E0596]  \`markSeen\` wrote through \`seen\` in 3 calls, but \`Borrowed<T>\` is read-only; type it \`MutablyBorrowed<T>\` or stop writing    mutated-borrow
 
 ✖ 2 problems (2 errors, 0 warnings)
 

@@ -8,5 +8,5 @@ no violations
 
 site  kind             marker  allocated  alive after run  alive after dispose  verdict
 7:18  ArrayExpression  -       3          0                -                    freed
-19:3  NewExpression    -       3          0                -                    freed"
+18:3  NewExpression    -       3          0                -                    freed"
 `;

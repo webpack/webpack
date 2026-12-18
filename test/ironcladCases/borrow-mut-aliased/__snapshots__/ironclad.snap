@@ -2,7 +2,7 @@
 
 exports[`ironclad 1`] = `
 "borrow-mut-aliased/index.js
-  9:24  error[E0502]  \`merge\` borrowed \`source\` 3 times while a conflicting borrow was live; \`@borrowMut\` must be the only borrow  conflicting-borrow
+  9:24  error[E0502]  \`merge\` borrowed \`source\` 3 times while a conflicting borrow was live; \`MutablyBorrowed<T>\` must be the only borrow  conflicting-borrow
 
 ✖ 1 problem (1 error, 0 warnings)
 

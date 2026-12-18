@@ -1,7 +1,7 @@
 "use strict";
 
-// A fast path only Node.js takes: its functions tagged `@ironclad <value>`
-// compile as returning that value, so compiled code takes the fallback.
+// A fast path only Node.js takes: its functions' `@returns {CompiledAs<T, V>}`
+// compile them as returning `V`, so compiled code takes the fallback.
 
 /** @import { i32 } from "../../../tooling/ironclad/numbers" */
 
@@ -9,8 +9,7 @@ const memo = new Function("return Object.create(null)")();
 
 /**
  * @param {i32} n a number
- * @returns {i32 | undefined} its square, when remembered
- * @ironclad undefined
+ * @returns {CompiledAs<i32 | undefined, undefined>} its square, when remembered
  */
 function remembered(n) {
 	const hit = memo[n];
@@ -20,8 +19,7 @@ function remembered(n) {
 /**
  * @param {i32} n a number
  * @param {i32} value its square
- * @returns {boolean} whether it was kept
- * @ironclad false
+ * @returns {CompiledAs<boolean, false>} whether it was kept
  */
 const remember = (n, value) => {
 	memo[n] = value;
