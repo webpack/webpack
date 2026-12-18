@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Keep a function the minifier leaves in place when a dead alias reads it.
+Keep a function a dead alias reads, and the space after `else`, when minifying.
