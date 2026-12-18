@@ -30,7 +30,8 @@ const output = {
 		// `**` matches no directory only inside one that exists
 		{ from: "tree/assets/absent/**/../*.txt", to: "missing" },
 		{
-			// `sub` holds no directory, so the ignore names only `assets/*.txt`
+			// as `fs.globSync` resolves `exclude`, `**/..` folds as text, so the
+			// ignore names `assets/sub/*.txt`
 			from: "tree/assets/**/*.txt",
 			globOptions: { ignore: ["tree/assets/sub/**/../*.txt"] },
 			to: "ignore-walk"

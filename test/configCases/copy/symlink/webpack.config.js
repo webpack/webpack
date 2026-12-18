@@ -114,6 +114,12 @@ module.exports = (env, { testPath }) => {
 				{ from: `${source}/**/../real/*.txt`, to: "parent-link" },
 				// two links to one directory are two branches, not a cycle
 				{ from: `${aliasSource}/*/**/../*.txt`, to: "alias-parent" },
+				// as `fs.globSync`, each path to a file is a match of its own
+				{ from: aliasSource, to: "alias-all" },
+				// the walk from `aliasSource` covers `a` and `b`, both links included
+				{ from: `${aliasSource}/*/**/../**/*.md`, to: "alias-overlap" },
+				// `**` does not enter `loop`, but `..` still leaves it
+				{ from: `${source}/real/**/../*.txt`, to: "loop-parent" },
 				{
 					// `ignore` is resolved from the context, which the tree is outside of
 					context: source,

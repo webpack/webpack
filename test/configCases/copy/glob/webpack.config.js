@@ -23,7 +23,8 @@ module.exports = {
 			{ from: path.resolve(__dirname, "assets/sub"), to: "absolute-dir" },
 			// `**` may match no directory, so `..` climbs above `assets/sub`
 			{ from: "assets/sub/**/../.hidden/*.txt", to: "parent" },
-			// a `..` right before the file name climbs from `**` as well
+			// as `fs.globSync`, `**` before a last `..` climbs only out of a
+			// directory it can enter, which `sub` does not hold
 			{ from: "assets/sub/**/../*.txt", to: "parent-file" },
 			// `**/..` reaches only a directory holding one, as a walk of the disk does
 			{ from: "assets/**/../*.txt", to: "parent-walk" },
@@ -39,7 +40,7 @@ module.exports = {
 				to: "parent-ignore"
 			},
 			// the `..` alternative names a directory, which copies nothing
-			{ from: "assets/sub/{**/../*.txt,..}", to: "parent-brace" },
+			{ from: "assets/{**/../*.txt,..}", to: "parent-brace" },
 			// 2,048 alternatives are more than are expanded, so nothing is copied
 			{
 				from: `assets/sub/**/../${"{a,b}".repeat(11)}.txt`,

@@ -44,9 +44,9 @@ it("should not climb out of a directory that does not exist", () => {
 	expect(copied("missing")).toEqual([]);
 });
 
-it("should resolve a '**/..' in 'ignore' against the disk", () => {
-	expect(read("ignore-walk/sub/deep.txt")).toBe("deep");
-	expect(exists("ignore-walk/keep.txt")).toBe(false);
+it("should fold a '**/..' in 'ignore' as text", () => {
+	expect(read("ignore-walk/keep.txt")).toBe("keep");
+	expect(exists("ignore-walk/sub/deep.txt")).toBe(false);
 });
 
 it("should keep what climbs above an explicit context inside the output", () => {
@@ -85,7 +85,8 @@ it("should not read below the depth 'deep' allows", () => {
 		"deep-bound/keep.txt",
 		"deep-bound/top.txt"
 	]);
-	expect(JSON.parse(read("reads.json")).wide).toBeUndefined();
+	// `wide` itself is listed to see whether `**` enters a directory there
+	expect(JSON.parse(read("reads.json")).wide).toBe(1);
 });
 
 it("should stop an 'ignore' climbing past the root at the root", () => {

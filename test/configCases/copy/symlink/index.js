@@ -82,3 +82,40 @@ it("should climb a '..' out of each link to one directory", () => {
 
 	expect(copied.sort()).toEqual(["alias-parent/a/x.txt", "alias-parent/b/y.txt"]);
 });
+
+it("should keep each link a walk covering another one reaches", () => {
+	const copied = __STATS__.assets
+		.map((asset) => asset.name)
+		.filter((name) => name.startsWith("alias-overlap/"));
+
+	expect(copied.sort()).toEqual([
+		"alias-overlap/a/link/s.md",
+		"alias-overlap/b/link/s.md",
+		"alias-overlap/shared/s.md"
+	]);
+});
+
+it("should climb a '..' out of a link leading back", () => {
+	const copied = __STATS__.assets
+		.map((asset) => asset.name)
+		.filter((name) => name.startsWith("loop-parent/"));
+
+	expect(copied.sort()).toEqual([
+		"loop-parent/real/a.txt",
+		"loop-parent/relative.txt"
+	]);
+});
+
+it("should copy a directory through each link to it", () => {
+	const copied = __STATS__.assets
+		.map((asset) => asset.name)
+		.filter((name) => name.startsWith("alias-all/"));
+
+	expect(copied.sort()).toEqual([
+		"alias-all/a/link/s.md",
+		"alias-all/a/x.txt",
+		"alias-all/b/link/s.md",
+		"alias-all/b/y.txt",
+		"alias-all/shared/s.md"
+	]);
+});
