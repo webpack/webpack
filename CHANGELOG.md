@@ -1,5 +1,41 @@
 # webpack
 
+## 5.114.1
+
+### Patch Changes
+
+- Keep exports referenced by empty and nested empty destructuring patterns. (by [@rf-liu](https://github.com/rf-liu) in [#24192](https://github.com/webpack/webpack/pull/24192))
+
+- Keep a function the minifier leaves in place when a dead alias reads it. (by [@alexander-akait](https://github.com/alexander-akait) in [#24196](https://github.com/webpack/webpack/pull/24196))
+
+- Keep `else` separate from inlined JavaScript statements. (by [@aryanraj45](https://github.com/aryanraj45) in [#24210](https://github.com/webpack/webpack/pull/24210))
+
+- Rename chunks that bake a changed compilation hash. (by [@alexander-akait](https://github.com/alexander-akait) in [#24203](https://github.com/webpack/webpack/pull/24203))
+
+- Keep JSON arrays iterable when destructured with an array pattern. (by [@alexander-akait](https://github.com/alexander-akait) in [#24199](https://github.com/webpack/webpack/pull/24199))
+
+- Reduce JavaScript minifier gzip gaps without changing runtime behavior. (by [@alexander-akait](https://github.com/alexander-akait) in [#24206](https://github.com/webpack/webpack/pull/24206))
+
+- Apply `resolve.alias` and `resolve.fallback` to `node:` built-in module requests. (by [@alexander-akait](https://github.com/alexander-akait) in [#24204](https://github.com/webpack/webpack/pull/24204))
+
+- Create an absent tuple as an array when CLI arguments set its items. (by [@alexander-akait](https://github.com/alexander-akait) in [#24202](https://github.com/webpack/webpack/pull/24202))
+
+- Shrink minified JavaScript where swc and oxc printed smaller output. (by [@alexander-akait](https://github.com/alexander-akait) in [#24208](https://github.com/webpack/webpack/pull/24208))
+
+- Fix continuation indentation in Markdown inline code. (by [@alexander-akait](https://github.com/alexander-akait) in [#24197](https://github.com/webpack/webpack/pull/24197))
+
+- Fix Markdown strikethrough precedence. (by [@alexander-akait](https://github.com/alexander-akait) in [#24205](https://github.com/webpack/webpack/pull/24205))
+
+- Count only errors with hidden details in `stats.errorsSpace` summaries. (by [@alexander-akait](https://github.com/alexander-akait) in [#24215](https://github.com/webpack/webpack/pull/24215))
+
+- Speed up the JavaScript minifier on functions with many aliases. (by [@bjohansebas](https://github.com/bjohansebas) in [#24193](https://github.com/webpack/webpack/pull/24193))
+
+- Type the remaining any, unknown and object values by what they hold. (by [@alexander-akait](https://github.com/alexander-akait) in [#24189](https://github.com/webpack/webpack/pull/24189))
+
+- Deprecate ESTree nodes in favor of node ids in parser plugin APIs and results. (by [@alexander-akait](https://github.com/alexander-akait) in [#24190](https://github.com/webpack/webpack/pull/24190))
+
+- Reduce JavaScript parser allocations. (by [@alexander-akait](https://github.com/alexander-akait) in [#24201](https://github.com/webpack/webpack/pull/24201))
+
 ## 5.114.0
 
 ### Minor Changes
