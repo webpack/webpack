@@ -154,6 +154,12 @@ The fixture `test/fixtures/ironclad-arithmetic/` breaks each rule, with a
 compiled, as Rust's release builds do. Comparison tests keep away from it; a
 checked mode that traps, as Rust's debug builds do, can follow.
 
+**Running out of stack differs:** Node.js throws a `RangeError` the program can
+catch, as the JavaScript parser does to report `Not enough stack space to parse
+input`; compiled code cannot catch it, as a Rust program aborts on stack
+overflow, so the error leaves the call, or the instance traps. Two generated
+parser fixtures nest that deep.
+
 ## Module-level constants
 
 A top-level `const` holding a number or boolean literal, or an operator over
