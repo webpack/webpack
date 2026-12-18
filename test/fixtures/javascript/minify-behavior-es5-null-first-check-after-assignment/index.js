@@ -26,6 +26,21 @@ function readCall(value) {
 	var html = value.html;
 	return (function () {})() !== html && null !== html;
 }
+function readVoidName(value, other) {
+	var html = value.html;
+	return void other !== html && null !== html;
+}
+function readVoidOne(value) {
+	var html = value.html;
+	return void 1 !== html && null !== html;
+}
+var reads = 0;
+var counted = {
+	get html() {
+		reads++;
+		return "x";
+	}
+};
 var target = [];
 push(target, { html: "{\"data\":123}" });
 push(target, { html: null });
@@ -36,3 +51,5 @@ console.log(isPresent({ html: "x" }), isPresent({}), isPresent({ html: null }));
 console.log(read({ html: "x" }), read({}), read({ html: null }));
 console.log(readConditional({ html: "x" }, true), readConditional({}, false));
 console.log(readCall({ html: "x" }), readCall({ html: null }));
+console.log(readVoidName(counted, 1), readVoidOne(counted), reads);
+console.log(readVoidName({}, 1), readVoidOne({ html: null }));
