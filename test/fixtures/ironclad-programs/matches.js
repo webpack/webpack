@@ -8,6 +8,7 @@ const NUMERIC = /^(-?\d+(?:\.\d+)?)([a-z%]*)$/i;
 const PAIR = /(\w+)=(\w*)(;)?/g;
 const COMMA = /\s*,\s*/;
 const RUN = /\d/gy;
+const QUOTED = /'([^']*)'|"([^"]*)"/;
 
 /**
  * @param {string} value a CSS-like number
@@ -161,8 +162,19 @@ function firstMissing(text) {
 	return parts[0] === undefined;
 }
 
+/**
+ * @param {string} text a text
+ * @returns {string} what its first quoted string holds: a group that took no part is `undefined`, so `||` reads the other
+ */
+function quoted(text) {
+	const found = QUOTED.exec(text);
+	if (found === null) return "none";
+	return found[1] || found[2] || "empty";
+}
+
 module.exports = {
 	atName,
+	quoted,
 	firstMissing,
 	leading,
 	names,

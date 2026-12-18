@@ -178,7 +178,29 @@ function eitherAbove(start) {
 	return found === null ? -1 : found;
 }
 
+/**
+ * @param {i32} code a character code
+ * @param {boolean=} wide whether a code above 255 counts; left out, it does
+ * @returns {boolean} whether it counts
+ */
+function counts(code, wide) {
+	if (code < 256) return true;
+	return wide !== false;
+}
+
+/**
+ * @param {i32} code a character code
+ * @returns {string} what `counts` says with its flag left out, `true` and `false`
+ */
+function countsEach(code) {
+	const left = counts(code) ? "1" : "0";
+	const given = counts(code, true) ? "1" : "0";
+	const off = counts(code, false) ? "1" : "0";
+	return left + given + off;
+}
+
 module.exports = {
+	countsEach,
 	either,
 	eitherAbove,
 	chosen,

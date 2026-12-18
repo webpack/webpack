@@ -2954,6 +2954,20 @@ const checkNumbers = (code, filename, facts) => {
 	};
 
 	/**
+	 * A boolean left out is `undefined`, told from `false` only by `===` or `!==`.
+	 * @param {JavascriptPath} site the path
+	 * @param {number} fn a function node
+	 * @param {string} name a parameter's name
+	 * @returns {boolean} whether its body compares the parameter with `false` or `undefined`
+	 */
+	const seesAbsence = (site, fn, name) => {
+		const escaped = name.replace(/\$/g, "\\$");
+		return new RegExp(
+			`(?<![\\w$.])${escaped}\\s*[!=]==\\s*(?:false|undefined)\\b|\\b(?:false|undefined)\\s*[!=]==\\s*${escaped}(?![\\w$])`
+		).test(code.slice(site.start(fn), site.end(fn)));
+	};
+
+	/**
 	 * @param {JavascriptPath} site the path
 	 * @param {number} fn a function node
 	 * @param {string} written its JSDoc
@@ -3022,7 +3036,8 @@ const checkNumbers = (code, filename, facts) => {
 								functionType(declared.slice(0, -1)) !== null ||
 								functionType(typeIn(declared.slice(0, -1)) || "") !== null ||
 								String(typeIn(declared.slice(0, -1))).startsWith("record#") ||
-								classes.has(String(typeIn(declared.slice(0, -1)))))
+								classes.has(String(typeIn(declared.slice(0, -1)))) ||
+								(declared === "boolean=" && seesAbsence(site, fn, name)))
 						? `(${declared.slice(0, -1)}) | undefined`
 						: declared.replace(/[=]$/, "");
 			parameters.push(

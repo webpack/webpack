@@ -1642,7 +1642,8 @@ describe("ironclad/compiled programs", () => {
 					["banana", "o"],
 					["", "o"]
 				]),
-				...callsOf("firstMissing", [["a,b"], [""]])
+				...callsOf("firstMissing", [["a,b"], [""]]),
+				...callsOf("quoted", [["x 'a' y"], ['x "b" y'], ["''"], ['""'], ["x"]])
 			])
 		).toEqual([]);
 	});
@@ -2130,6 +2131,7 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("firstLong", [["a bbb"], ["a b"]]),
 				...callsOf("longOrNull", [[undefined], ["x yyyy"], ["x y"]]),
 				...callsOf("eitherAbove", [[0], [1], [2]]),
+				...callsOf("countsEach", [[65], [300]]),
 				...callsOf("chosen", [
 					["AbC", 0],
 					["AbC", 1],
@@ -2699,7 +2701,13 @@ describe("ironclad/compiled programs", () => {
 			"0x1fn; 0b11n; 1.5e3; .5; 1_000; 0o7; 1e-7; 123456789012345678901234567890n; 1e21; 2166136261; 0xffffffff",
 			"x = \"a\\nb\" + 'q' + `t${1}`;",
 			// A regular expression literal, which a `/` after an operand never starts.
-			"x = /a[/]b/gimsu; y = a / b / c; f(/(?<n>\\p{L})\\k<n>/v, /x/dy)"
+			"x = /a[/]b/gimsu; y = a / b / c; f(/(?<n>\\p{L})\\k<n>/v, /x/dy)",
+			// A directive read past a `''`, whose other quote's group took no part.
+			"function f(a = 1) { ''; }",
+			// Code points past the BMP in identifiers, which a left-out `astral` allows.
+			"let \u{1d422}\u{1d427} = 1; { using \u{20bb7} = x; }",
+			// Quantifier bounds past 2^31, read as doubles.
+			"/x{2147483647,2147483648}x/"
 		];
 		// Each error as Node.js reports it: the message, its line and column.
 		const invalid = [
@@ -2725,6 +2733,9 @@ describe("ironclad/compiled programs", () => {
 			"/(?<a>x)(?<a>y)/",
 			"/\\p{Nope}/u",
 			"/\\k<a>(?<b>x)/",
+			'function f(a = 1) { "use strict"; }',
+			"try {} catch (foo) { let foo; }",
+			"async function\u{1d42c} f() {}",
 			// valid: names apart in a disjunction, a property, a class set
 			"/(?<a>x)|(?<a>y)/",
 			"/\\p{Script=Greek}\\P{L}/u",
