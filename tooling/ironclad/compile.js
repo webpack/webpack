@@ -76,6 +76,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {{ name: string, reason: string }[]} unexported each export left out of the module, a table, an enum or a class, and why
  * @property {Record<string, SharedClass>} classes each class an export takes or returns, or a field of one reaches, by name
  * @property {string[]} trapped each function `CompileOptions.stubs` let stay refused that the program reaches, a trap when called
+ * @property {string=} sourceMap with `CompileOptions.sourceMap`, the source map from the module's offsets to the lines of its files
  */
 
 /**
@@ -95,6 +96,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
 /**
  * @typedef {object} CompileOptions
  * @property {string[]=} stubs functions, `name` or `Class.method`, that may stay refused although reached: each traps when called
+ * @property {boolean=} sourceMap whether to map the module's code back to each statement's line, for a profiler
  */
 
 /**
@@ -1751,6 +1753,9 @@ const compile = async (
 			return STACK_TRACE_LIMIT;
 		};
 
+		// Each file's index among the source map's sources.
+		/** @type {Map<string, number>} */
+		const debugFiles = new Map();
 		// Every class of the program, whichever file declares it: a family spans files.
 		/** @type {Map<string, Map<string, string | null>>} */
 		const programClasses = new Map();
@@ -16141,7 +16146,28 @@ const compile = async (
 				/**
 				 * @param {number} node a statement
 				 */
+				// Each statement's code by where it starts, mapped for a profiler.
+				/** @type {Map<ExpressionRef, number>} */
+				const located = new Map();
+				/**
+				 * @param {number} node a statement
+				 */
 				const lowerStatement = (node) => {
+					const block = current;
+					const before = block.code.length;
+					lowerStatementCode(node);
+					if (!options.sourceMap) return;
+					// A nested statement's own position wins: it was mapped first.
+					for (let i = before; i < block.code.length; i++) {
+						if (!located.has(block.code[i])) {
+							located.set(block.code[i], site.start(node));
+						}
+					}
+				};
+				/**
+				 * @param {number} node a statement
+				 */
+				const lowerStatementCode = (node) => {
 					switch (site.type(node)) {
 						case NodeType.BlockStatement:
 							scopes.push(new Map());
@@ -17145,7 +17171,7 @@ const compile = async (
 						])
 					);
 				}
-				module.addFunction(
+				const added = module.addFunction(
 					prefix + name,
 					binaryen.createType(parameterTypes),
 					wasmType(returns, binaryen),
@@ -17154,6 +17180,17 @@ const compile = async (
 						? rendered
 						: module.block(null, [rendered, module.unreachable()])
 				);
+				if (options.sourceMap) {
+					let fileIndex = debugFiles.get(filename);
+					if (fileIndex === undefined) {
+						fileIndex = module.addDebugInfoFileName(filename);
+						debugFiles.set(filename, fileIndex);
+					}
+					for (const [expression, start] of located) {
+						const { line, column } = locations.get(start);
+						module.setDebugLocation(added, expression, fileIndex, line, column);
+					}
+				}
 			};
 
 			/**
@@ -17937,9 +17974,13 @@ const compile = async (
 		// Small string helpers inlined: measured on the HTML tokenizer, larger limits gain nothing.
 		binaryen.setAlwaysInlineMaxSize(10);
 		binaryen.setFlexibleInlineMaxSize(40);
+		// Binaryen keeps debug locations through its passes only while asked to.
+		const debugInfo = binaryen.getDebugInfo();
+		if (options.sourceMap) binaryen.setDebugInfo(true);
 		try {
 			module.optimize();
 		} finally {
+			binaryen.setDebugInfo(debugInfo);
 			binaryen.setOptimizeLevel(optimizeLevel);
 			binaryen.setShrinkLevel(shrinkLevel);
 			binaryen.setAlwaysInlineMaxSize(alwaysInline);
@@ -17953,8 +17994,22 @@ const compile = async (
 			);
 		}
 		// Binaryen copies the binary out of its own memory into a fresh buffer.
-		const binary = /** @type {Uint8Array<ArrayBuffer>} */ (module.emitBinary());
+		/** @type {{ binary: Uint8Array, sourceMap: string | null }} */
+		let emitted;
+		if (options.sourceMap) {
+			// Function names too, so a profile names what has no position.
+			binaryen.setDebugInfo(true);
+			try {
+				emitted = module.emitBinary("ironclad.wasm.map");
+			} finally {
+				binaryen.setDebugInfo(debugInfo);
+			}
+		} else {
+			emitted = { binary: module.emitBinary(), sourceMap: null };
+		}
+		const binary = /** @type {Uint8Array<ArrayBuffer>} */ (emitted.binary);
 		return {
+			...(emitted.sourceMap !== null && { sourceMap: emitted.sourceMap }),
 			binary,
 			exports,
 			functions,

@@ -6742,6 +6742,18 @@ describe("ironclad/runtime linking", () => {
 		jest.restoreAllMocks();
 	});
 
+	it("maps a module's code back to the lines of its statements, for a profiler", async () => {
+		const { sourceMap } = await compile(FIRST_CODE, "first-code.js", FILE, {
+			sourceMap: true
+		});
+		const map = JSON.parse(/** @type {string} */ (sourceMap));
+		expect(map.sources).toContain(FILE);
+		expect(map.mappings.length).toBeGreaterThan(0);
+		expect(
+			(await compile(FIRST_CODE, "first-code.js", FILE)).sourceMap
+		).toBeUndefined();
+	});
+
 	it("links only the runtime functions a program reaches", async () => {
 		const { functions } = await compile(FIRST_CODE, "first-code.js", FILE);
 		// `unitAt` and `stringCharCodeAt` are reached too, then inlined by Binaryen.

@@ -64,7 +64,9 @@ called on some path is `drop-missed`. `compare` reports any block a compiled
 program leaves live. `instantiate` returns the exports as
 JavaScript sees them: a `boolean` as `true` or `false`, a `u32` unsigned. Every module is validated;
 `compile` also runs Binaryen's optimizer
-at `-O3` on every module. `measure-html.js` times the compiled HTML tokenizer against Node.js;
+at `-O3` on every module. `compile(…, { sourceMap: true })` also returns a source map
+from the module's offsets to each statement's line, for mapping a profiler's
+samples back to the source. `measure-html.js` times the compiled HTML tokenizer against Node.js;
 `measure-parsers.js` measures each compiled parser's time and peak memory.
 `html-parser.js` is the HTML parser compiled behind the API of
 `lib/html/syntax-parser.js`: `loadHtmlParser()` gives its exports with
