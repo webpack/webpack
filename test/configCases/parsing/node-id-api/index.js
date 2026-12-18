@@ -22,6 +22,7 @@ it("should hand a path tap every parser API by node id", () => {
 			":true:false",
 			":true:false"
 		],
-		estreeObjects: 0
+		estreeObjects: 0,
+		statementPathLive: true
 	});
 });

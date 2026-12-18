@@ -126,8 +126,17 @@ const tapParser = (parser, webpack) => {
 				walkedMembers,
 				estreeObjects
 			};
+			// the deprecated getter hands the live walk stack, as before ids
+			const legacyPath = parser.statementPath;
+			const statementPathLive =
+				legacyPath !== undefined &&
+				legacyPath === parser.statementPath &&
+				typeof legacyPath[0] === "object" &&
+				parser.statementPathNodes !== undefined &&
+				typeNames[path.type(parser.statementPathNodes[0])] ===
+					legacyPath[0].type;
 			const dep = new webpack.dependencies.ConstDependency(
-				JSON.stringify(result),
+				JSON.stringify({ ...result, statementPathLive }),
 				path.range(node)
 			);
 			dep.loc = parser.getLocation(node);
