@@ -986,6 +986,11 @@ declare abstract class BasicEvaluatedExpression {
 	prefix?: null | BasicEvaluatedExpression;
 	postfix?: null | BasicEvaluatedExpression;
 	wrappedInnerExpressions?: BasicEvaluatedExpression[];
+
+	/**
+	 * use `expressionNode` and `setNode` instead
+	 * @deprecated
+	 */
 	expression?:
 		| ImportDeclaration
 		| ExportNamedDeclaration
@@ -1243,6 +1248,7 @@ declare abstract class BasicEvaluatedExpression {
 
 	/**
 	 * Set the expression node for the expression.
+	 * @deprecated use `setNode` instead
 	 */
 	setExpression(
 		expression?:
@@ -1329,7 +1335,7 @@ declare abstract class BasicEvaluatedExpression {
 
 	/**
 	 * Set's the expression to a node of a syntax tree, its object made only
-	 * when `expression` is first read.
+	 * when `expression` is first read; node `0` clears it.
 	 */
 	setNode(tree: JavascriptSyntaxTree, node: number): BasicEvaluatedExpression;
 }
