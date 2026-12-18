@@ -1,4 +1,4 @@
-it("should evaluate with the object-form helpers", () => {
+it("should evaluate with the helpers", () => {
 	expect(typeof HELPER_FLAG).toBe("string");
 	expect(HELPER_ON).toBe(true);
 	expect(HELPER_COUNT).toBe(3);

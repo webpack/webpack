@@ -986,6 +986,11 @@ declare abstract class BasicEvaluatedExpression {
 	prefix?: null | BasicEvaluatedExpression;
 	postfix?: null | BasicEvaluatedExpression;
 	wrappedInnerExpressions?: BasicEvaluatedExpression[];
+
+	/**
+	 * use `expressionNode` and `setNode` instead
+	 * @deprecated
+	 */
 	expression?:
 		| ImportDeclaration
 		| ExportNamedDeclaration
@@ -1243,6 +1248,7 @@ declare abstract class BasicEvaluatedExpression {
 
 	/**
 	 * Set the expression node for the expression.
+	 * @deprecated use `setNode` instead
 	 */
 	setExpression(
 		expression?:
@@ -1329,7 +1335,7 @@ declare abstract class BasicEvaluatedExpression {
 
 	/**
 	 * Set's the expression to a node of a syntax tree, its object made only
-	 * when `expression` is first read.
+	 * when `expression` is first read; node `0` clears it.
 	 */
 	setNode(tree: JavascriptSyntaxTree, node: number): BasicEvaluatedExpression;
 }
@@ -9565,6 +9571,24 @@ declare class DynamicEntryPlugin {
 }
 
 /**
+ * The tag data of a binding a dynamic `import()` resolves to.
+ */
+declare abstract class DynamicImportSettings {
+	references: (string[] | ReferencedCall)[];
+
+	/**
+	 * The `import()` expression's id in the parse.
+	 */
+	node: number;
+
+	/**
+	 * use `node`, the expression's id
+	 * @deprecated
+	 */
+	get expression(): ImportExpressionJavascriptParser;
+}
+
+/**
  * Dependency for static evaluating import specifier. e.g.
  */
 declare abstract class ESMEvaluatedImportSpecifierDependency extends ESMImportSpecifierDependency {
@@ -13689,9 +13713,13 @@ declare interface GuardFrame {
 }
 
 /**
- * Defines the hmr javascript parser hooks type used by this module.
+ * The hooks the HMR plugin adds to a JavaScript parser.
  */
-declare interface HMRJavascriptParserHooks {
+declare abstract class HMRJavascriptParserHooks {
+	/**
+	 * Called with a `module.hot.accept` callback's ESTree object and the requests.
+	 * @deprecated use `hotAcceptCallbackByPath`, which gets the callback's id
+	 */
 	hotAcceptCallback: SyncBailHook<
 		[
 			(
@@ -13728,10 +13756,15 @@ declare interface HMRJavascriptParserHooks {
 		],
 		void
 	>;
+
+	/**
+	 * Called with a callback-less `module.hot.accept` call's ESTree object and the requests.
+	 * @deprecated use `hotAcceptWithoutCallbackByPath`, which gets the call's id
+	 */
 	hotAcceptWithoutCallback: SyncBailHook<[CallExpression, string[]], void>;
 
 	/**
-	 * `hotAcceptCallback` for a tap reading the callback by id
+	 * Called with the path, a `module.hot.accept` callback's id, the requests and their attributes.
 	 */
 	hotAcceptCallbackByPath: SyncBailHook<
 		[JavascriptNodeReader, number, string[], undefined | ImportAttributes],
@@ -13739,7 +13772,7 @@ declare interface HMRJavascriptParserHooks {
 	>;
 
 	/**
-	 * `hotAcceptWithoutCallback` for a tap reading the call by id
+	 * Called with the path, a callback-less `module.hot.accept` call's id, the requests and their attributes.
 	 */
 	hotAcceptWithoutCallbackByPath: SyncBailHook<
 		[JavascriptNodeReader, number, string[], undefined | ImportAttributes],
@@ -16330,10 +16363,6 @@ declare interface ImportModuleOptions {
 	baseUri?: string;
 }
 type ImportPhaseType = 0 | 1 | 2;
-declare interface ImportSettings {
-	references: (string[] | ReferencedCall)[];
-	expression: ImportExpressionJavascriptParser;
-}
 type ImportSource =
 	undefined | null | string | SimpleLiteral | RegExpLiteral | BigIntLiteral;
 type Imported = true | [string, string][];
@@ -18607,6 +18636,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 */
 	walkStatement(
 		statement:
+			| number
 			| ImportDeclaration
 			| ExportNamedDeclaration
 			| ExportAllDeclaration
@@ -19262,6 +19292,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	inScope(
 		params: (
 			| string
+			| number
 			| Property
 			| Identifier
 			| MemberExpression
@@ -19285,6 +19316,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 		hasThis: boolean,
 		params: (
 			| string
+			| number
 			| Identifier
 			| MemberExpression
 			| ObjectPattern
@@ -19377,6 +19409,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	enterPatterns(
 		patterns: (
 			| string
+			| number
 			| Property
 			| Identifier
 			| MemberExpression
@@ -19551,16 +19584,6 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 			| VariableDeclaration,
 		commentsStartPos: number
 	): boolean;
-
-	/**
-	 * The node an id a `{ path: true }` tap got stands for, as the parser's
-	 * methods take it: every parse walks a tree, so it is the id itself.
-	 * @experimental the `{ path: true }` tap option; unstable API
-	 */
-	nodeOfPath<T extends NodeEstreeIndex = Expression>(
-		path: JavascriptNodeReader,
-		node: number
-	): T;
 
 	/**
 	 * Returns the location of a node or comment, computed from its offsets so
@@ -19998,6 +20021,7 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 */
 	getMemberExpressionInfo(
 		expression:
+			| number
 			| ImportExpressionImport
 			| UnaryExpression
 			| ClassExpression
@@ -20033,7 +20057,35 @@ declare class JavascriptParser extends Parser<JavascriptNormalModule> {
 	 * Gets name for expression.
 	 */
 	getNameForExpression(
-		expression: Expression
+		expression:
+			| number
+			| ImportExpressionImport
+			| UnaryExpression
+			| ClassExpression
+			| Identifier
+			| SimpleLiteral
+			| RegExpLiteral
+			| BigIntLiteral
+			| ArrayExpression
+			| ArrowFunctionExpression
+			| AssignmentExpression
+			| AwaitExpression
+			| BinaryExpression
+			| SimpleCallExpression
+			| NewExpression
+			| ChainExpression
+			| ConditionalExpression
+			| FunctionExpression
+			| LogicalExpression
+			| MemberExpression
+			| MetaProperty
+			| ObjectExpression
+			| SequenceExpression
+			| TaggedTemplateExpression
+			| TemplateLiteral
+			| ThisExpression
+			| UpdateExpression
+			| YieldExpression
 	):
 		| undefined
 		| {
@@ -20770,6 +20822,21 @@ declare class JavascriptSyntaxTree {
 	 * the lazy objects already made reading the columns the write may grow.
 	 */
 	appendEstree(object: EstreeInput, input: string): number;
+
+	/**
+	 * Writes a node from its record, as `addNode` does, while this tree is
+	 * read, keeping the lazy objects already made reading the grown columns.
+	 */
+	appendNode(
+		type: number,
+		start: number,
+		end: number,
+		flags: number,
+		slot0?: null | number,
+		slot1?: null | number,
+		slot2?: null | number,
+		slot3?: null | number
+	): number;
 
 	/**
 	 * Grows the columns once to hold this many more nodes, slots, lists and
@@ -42920,7 +42987,7 @@ declare namespace exports {
 		/**
 		 * settings of a binding of a dynamic `import()`
 		 */
-		import: ImportSettings;
+		import: DynamicImportSettings;
 
 		/**
 		 * settings of a CommonJS `require` binding
