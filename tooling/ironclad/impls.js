@@ -15,7 +15,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
 // What names a class declaration as an impl block: `class C$impl` adds to `C`.
 const IMPL_SUFFIX = "$impl";
 
-// A prefilter: the header of an installer, `const install = () => {` then
+// A quick check first: the header of an installer, `const install = () => {` then
 // `const proto = C.prototype;`, so files without one skip the parse.
 const INSTALLER_REGEXP =
 	/^const\s+[A-Za-z_$][\w$]*\s*=\s*\(\)\s*=>\s*\{\s*const\s+[A-Za-z_$][\w$]*\s*=\s*[A-Za-z_$][\w$]*\.prototype;/m;

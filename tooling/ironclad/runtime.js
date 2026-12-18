@@ -285,7 +285,8 @@ const takenByCallee = new WeakSet();
  * @returns {T} the borrowed object, through any reborrow, else `value`
  */
 const unwrap = (value) => {
-	let current = /** @type {unknown} */ (value);
+	/** @type {unknown} */
+	let current = value;
 	while (
 		current !== null &&
 		(typeof current === "object" || typeof current === "function")
@@ -1017,7 +1018,8 @@ const createRecordingHandler = (recordWrite, adoptChild, callMethod) => {
 					typeof value === "function" &&
 					!Object.prototype.hasOwnProperty.call(target, key)
 				) {
-					const method = /** @type {(...args: unknown[]) => unknown} */ (value);
+					/** @type {(...args: unknown[]) => unknown} */
+					const method = value;
 					return (/** @type {unknown[]} */ ...args) =>
 						callMethod(target, () => method.apply(target, args));
 				}

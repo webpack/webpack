@@ -171,7 +171,8 @@ const withoutOwnershipTypes = (text) => {
 	let out = "";
 	let kept = 0;
 	for (const match of text.matchAll(OWNERSHIP_TYPE_REGEXP)) {
-		const start = /** @type {number} */ (match.index);
+		/** @type {number} */
+		const start = match.index;
 		if (start < kept) continue;
 		let depth = 0;
 		let end = start + match[0].length - 1;

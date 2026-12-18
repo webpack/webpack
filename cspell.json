@@ -707,7 +707,8 @@
     "xywh",
     "Yann",
     "zizmor",
-    "zstd"
+    "zstd",
+    "impls"
   ],
   "ignoreRegExpList": [
     "/Author.+/",
