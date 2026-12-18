@@ -93,7 +93,6 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
 
 /**
  * @typedef {object} CompileOptions
- * @property {boolean=} optimize whether to run Binaryen's optimizer at its third level, for speed over size
  * @property {string[]=} stubs functions, `name` or `Class.method`, that may stay refused although reached: each traps when called
  */
 
@@ -17912,25 +17911,24 @@ const compile = async (
 		if (!module.validate()) {
 			throw new Error(`${file}: ironclad built an invalid module`);
 		}
-		if (options.optimize === true) {
-			// Binaryen's settings are global: set for this module, then put back.
-			const optimizeLevel = binaryen.getOptimizeLevel();
-			const shrinkLevel = binaryen.getShrinkLevel();
-			const alwaysInline = binaryen.getAlwaysInlineMaxSize();
-			const flexibleInline = binaryen.getFlexibleInlineMaxSize();
-			binaryen.setOptimizeLevel(3);
-			binaryen.setShrinkLevel(0);
-			// Small string helpers inlined: measured on the HTML tokenizer, larger limits gain nothing.
-			binaryen.setAlwaysInlineMaxSize(10);
-			binaryen.setFlexibleInlineMaxSize(40);
-			try {
-				module.optimize();
-			} finally {
-				binaryen.setOptimizeLevel(optimizeLevel);
-				binaryen.setShrinkLevel(shrinkLevel);
-				binaryen.setAlwaysInlineMaxSize(alwaysInline);
-				binaryen.setFlexibleInlineMaxSize(flexibleInline);
-			}
+		// Every module runs Binaryen's optimizer at -O3; its settings are global: set
+		// for this module, then put back.
+		const optimizeLevel = binaryen.getOptimizeLevel();
+		const shrinkLevel = binaryen.getShrinkLevel();
+		const alwaysInline = binaryen.getAlwaysInlineMaxSize();
+		const flexibleInline = binaryen.getFlexibleInlineMaxSize();
+		binaryen.setOptimizeLevel(3);
+		binaryen.setShrinkLevel(0);
+		// Small string helpers inlined: measured on the HTML tokenizer, larger limits gain nothing.
+		binaryen.setAlwaysInlineMaxSize(10);
+		binaryen.setFlexibleInlineMaxSize(40);
+		try {
+			module.optimize();
+		} finally {
+			binaryen.setOptimizeLevel(optimizeLevel);
+			binaryen.setShrinkLevel(shrinkLevel);
+			binaryen.setAlwaysInlineMaxSize(alwaysInline);
+			binaryen.setFlexibleInlineMaxSize(flexibleInline);
 		}
 		/** @type {string[]} */
 		const functions = [];
