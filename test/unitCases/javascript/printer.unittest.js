@@ -8248,6 +8248,178 @@ describe("late returned constants", () => {
 	});
 });
 
+describe("gzip output choices", () => {
+	it("should retain const when its keyword repeats exported constants", () => {
+		const source = fixture(
+			"javascript",
+			"minify-const-export-keyword-repetition"
+		);
+		const options = { compress: {}, mangle: true, module: true, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(
+			require("zlib").gzipSync(code, { level: 9 }).length
+		).toBeLessThanOrEqual(86);
+		expect(code.match(/\bconst /g)).toHaveLength(3);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+		const guards = fixture("javascript", "minify-const-export-keyword-guards");
+		minifyOnePass(guards, options);
+		expect(minifyOnePass(source, options).code).toBe(code);
+	});
+
+	it("should repeat boolean property keywords without changing their values", () => {
+		const source = fixture("javascript", "minify-boolean-property-keywords");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("true:true");
+		expect(code).toContain("false:false");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should retain computed property effects and property mangling", () => {
+		const source = fixture(
+			"javascript",
+			"minify-boolean-property-keyword-guards"
+		);
+		for (const mangle of [false, { properties: { regex: /^(true|false)$/ } }]) {
+			const options = { compress: {}, mangle, module: false, ecma: 2020 };
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+
+	it("should keep useful braces around nested do loops before else", () => {
+		const source = fixture("javascript", "minify-nested-do-else-braces");
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(
+			require("zlib").gzipSync(code, { level: 9 }).length
+		).toBeLessThanOrEqual(74);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should keep an else beside repeated catch and finally effects", () => {
+		const source = fixture("javascript", "minify-repeated-finally-else");
+		const options = { compress: {}, mangle: true, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		// Deno's zlib packs this 1 byte larger than Node's, so pin the output.
+		expect(code).toBe(
+			"function f(){if(a)try{return g()}catch{d}finally{d}else throw i()}"
+		);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should preserve loop exits, branch effects and thrown values", () => {
+		const source = fixture(
+			"javascript",
+			"minify-preserved-branch-shapes-behavior"
+		);
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should fold a string plus proven undefined while retaining catch bindings", () => {
+		const source = fixture("javascript", "minify-string-undefined-addition");
+		const options = { compress: {}, mangle: true, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(code).toContain("undefined is undefined");
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should retain shadowing and effects in undefined additions", () => {
+		const source = fixture(
+			"javascript",
+			"minify-string-undefined-addition-guards"
+		);
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(runProgram(code)).toBe(runProgram(source));
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should retain separators between repeated string calls", () => {
+		const source = fixture(
+			"javascript",
+			"minify-repeated-string-call-separators"
+		);
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(
+			require("zlib").gzipSync(code, { level: 9 }).length
+		).toBeLessThanOrEqual(71);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+
+	it("should retain call evaluation order and folded argument boundaries", () => {
+		const source = fixture(
+			"javascript",
+			"minify-repeated-call-separator-behavior"
+		);
+		for (const compress of [{}, { defaults: false, sequences: true }]) {
+			const options = { compress, mangle: false, module: false, ecma: 2020 };
+			const { code } = minifyOnePass(source, options);
+			expect(runProgram(code)).toBe(runProgram(source));
+			expect(
+				minifyOnePass(source, {
+					...options,
+					source: "input.js",
+					content: source
+				}).code
+			).toBe(code);
+		}
+	});
+
+	it("should retain separators between repeated logical calls", () => {
+		const source = fixture(
+			"javascript",
+			"minify-repeated-logical-call-separators"
+		);
+		const options = { compress: {}, mangle: false, module: false, ecma: 2020 };
+		const { code } = minifyOnePass(source, options);
+		expect(
+			require("zlib").gzipSync(code, { level: 9 }).length
+		).toBeLessThanOrEqual(54);
+		expect(
+			minifyOnePass(source, { ...options, source: "input.js", content: source })
+				.code
+		).toBe(code);
+	});
+});
+
 describe("spread call arguments", () => {
 	it("should print safe holes as explicit call and constructor arguments", () => {
 		const source = fixture("javascript", "minify-spread-call-holes");

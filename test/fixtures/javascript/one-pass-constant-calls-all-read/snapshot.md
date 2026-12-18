@@ -182,7 +182,7 @@ console.log(!0),console.log(void 0),console.log("foo"),console.log(!1),console.l
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function x(){}function y(){return"foo"}console.log(x()||!0),console.log((y(),x())),console.log((x(),y())),console.log(!!x()&&y()),console.log(x(),typeof x(),[y()],y().length);function held(){return"held"}var h=held;console.log(held(),held(),h());function written(){return"w"}console.log(written(),written()),written=1;function long(){return"a long string"}console.log(long(),long(),long(),long());
+function x(){}function y(){return"foo"}console.log(x()||!0);console.log((y(),x()));console.log((x(),y()));console.log(!!x()&&y());console.log(x(),typeof x(),[y()],y().length);function held(){return"held"}var h=held;console.log(held(),held(),h());function written(){return"w"}console.log(written(),written()),written=1;function long(){return"a long string"}console.log(long(),long(),long(),long());
 ```
 
 ## prints {"mode":"copy"}: code

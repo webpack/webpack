@@ -185,8 +185,6 @@ const BY_DESIGN = [
 			"swc minifier: pass-1/seq/1/input.js",
 			"swc exec: terser_reduce_vars_shorthand_proto_null",
 			"swc exec: terser_harmony_issue_t80",
-			"oxc minifier: peephole/dead_code_elimination.rs:does_not_duplicate_large_tracked_strings_when_folding_addition:edc599d8",
-			"oxc minifier: peephole/fold_constants.rs:test_does_not_duplicate_large_tracked_strings_when_folding_addition:edc599d8",
 			"oxc minifier: peephole/minimize_conditions.rs:test_combine_ifs2:a65c42db",
 			"oxc minifier: peephole/obscure_edge_cases.rs:test_esm_minification_edge_cases:f254c905",
 			"oxc minifier: peephole/obscure_edge_cases.rs:test_advanced_esm_patterns:0ddaacbd",
@@ -284,12 +282,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"webpack joins expression statements into one comma sequence, as long or shorter. These sources gzip one or two bytes smaller with the statements apart.",
-		[
-			"swc minifier: fixture/issues/5588/input.js",
-			"swc minifier: fixture/terser/issue-2535-2/2-1/input.js",
-			"swc minifier: fixture/issues/6957/2/input.js",
-			"swc minifier: fixture/terser/issue-2535-2/1/input.js"
-		]
+		["swc minifier: fixture/issues/5588/input.js"]
 	],
 	[
 		"SWC_SMALLER",
@@ -962,24 +955,8 @@ const BY_DESIGN = [
 	],
 	[
 		"OXC_SMALLER",
-		"Folding the string and void 0 into one literal costs two raw bytes and saves one gzip byte.",
-		[
-			"terser compress: ie8/do_screw_try_catch_undefined",
-			"terser compress: ie8/dont_screw_try_catch_undefined"
-		]
-	],
-	[
-		"OXC_SMALLER",
 		"Inlining the two functions into the returned object saves six raw bytes but costs one gzip byte.",
 		["swc exec: issue_6899_1", "swc exec: issue_6899_2"]
-	],
-	[
-		"OXC_SMALLER",
-		"Keeping const to match the exports costs 2 raw bytes but saves 1 gzip byte.",
-		[
-			"oxc minifier: peephole/dead_code_elimination.rs:does_not_duplicate_large_tracked_strings_when_folding_addition:f66fbcb4",
-			"oxc minifier: peephole/fold_constants.rs:test_does_not_duplicate_large_tracked_strings_when_folding_addition:f66fbcb4"
-		]
 	],
 	[
 		"OXC_SMALLER",
@@ -1025,13 +1002,6 @@ const BY_DESIGN = [
 		"Keeping braces around the inner if and changing local names costs 2 raw bytes but saves 2 gzip bytes.",
 		[
 			"oxc minifier: peephole/minimize_exit_points.rs:test_function_return_optimization:0fdbf8eb"
-		]
-	],
-	[
-		"OXC_SMALLER",
-		"Keeping else after the try statement costs 3 raw bytes but saves 1 gzip byte.",
-		[
-			"oxc minifier: peephole/minimize_exit_points.rs:test_try_catch_termination:ed5edc58"
 		]
 	],
 	[
@@ -1089,19 +1059,7 @@ const BY_DESIGN = [
 	[
 		"SWC_SMALLER",
 		"Separating statements saves 1 gzip byte at equal raw size.",
-		[
-			"swc minifier: fixture/issues/11084/input.js",
-			"swc minifier: fixture/terser/issue-2535-2/2/input.js",
-			"swc minifier: fixture/terser/issue-2535-2/4/input.js"
-		]
-	],
-	[
-		"SWC_SMALLER",
-		"Keeping braces around the outer loop costs 1 raw byte but saves 1 gzip byte.",
-		[
-			"terser compress: loops/issue_186_beautify_braces",
-			"terser compress: loops/issue_186_braces"
-		]
+		["swc minifier: fixture/issues/11084/input.js"]
 	],
 	[
 		"SWC_SMALLER",
@@ -1189,11 +1147,6 @@ const BY_DESIGN = [
 		"SWC_SMALLER",
 		"Separating statements saves 3 gzip bytes at equal raw size.",
 		["swc minifier: fixture/terser/issue-2435-1/2/input.js"]
-	],
-	[
-		"SWC_SMALLER",
-		"Spelling out true and false to match the property keys costs 5 raw bytes but saves 1 gzip byte.",
-		["terser compress: harmony/shorthand_keywords"]
 	],
 	[
 		"SWC_SMALLER",
