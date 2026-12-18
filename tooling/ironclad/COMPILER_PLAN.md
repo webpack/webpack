@@ -473,16 +473,6 @@ A.4's results, `node tooling/ironclad/measure-parsers.js 11` (Node.js 22, 4 core
 - **Size:** HTML 988,666 bytes, compiled in 76 s; CSS 374,894 bytes, 11.3 s;
   JavaScript 761,129 bytes, 15.3 s.
 
-### Phase 5 and Milestone B: the printers compiled
-
-| #   | Size | Step                                                                                         | Done when                                                             |
-| --- | ---- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
-| B.1 | S    | HTML: `html/syntax-printer.js`, with the nested CSS and JavaScript minifiers it calls        | every HTML and XML printer and minifier fixture prints the same bytes |
-| B.2 | M    | CSS: `css/syntax-printer.js`                                                                 | every CSS printer and minifier fixture prints the same bytes          |
-| B.3 | M    | JavaScript: `javascript/syntax-printer.js` in parts, with `ScopeAnalyzer.js` and `regexp.js` | every JavaScript printer and minifier fixture prints the same bytes   |
-| B.4 | S    | The minify corpora against the compiled printers                                             | the same output as on Node.js, file for file                          |
-| B.5 | S    | Benchmark the parse and print round trip per language                                        | time and peak memory measured against Node.js                         |
-
 ### Phase 6: the rest of webpack
 
 | #   | Size | Step                                                                                                                       | Done when                                                         |
@@ -537,6 +527,18 @@ full coverage is dynamic mode's, and strict code never pays for it.
 | --- | ---- | ------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
 | D.6 | M    | Popular packages compiled unchanged in dynamic mode, with their own tests                  | their test suites pass compiled                                  |
 | D.7 | S    | The migration path measured: how much of each package's code the report can move to strict | the report's suggestions, applied, compile strict and still pass |
+
+### Phase 5 and Milestone B: the printers compiled, last
+
+Postponed to the end: every parser step comes first.
+
+| #   | Size | Step                                                                                         | Done when                                                             |
+| --- | ---- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| B.1 | S    | HTML: `html/syntax-printer.js`, with the nested CSS and JavaScript minifiers it calls        | every HTML and XML printer and minifier fixture prints the same bytes |
+| B.2 | M    | CSS: `css/syntax-printer.js`                                                                 | every CSS printer and minifier fixture prints the same bytes          |
+| B.3 | M    | JavaScript: `javascript/syntax-printer.js` in parts, with `ScopeAnalyzer.js` and `regexp.js` | every JavaScript printer and minifier fixture prints the same bytes   |
+| B.4 | S    | The minify corpora against the compiled printers                                             | the same output as on Node.js, file for file                          |
+| B.5 | S    | Benchmark the parse and print round trip per language                                        | time and peak memory measured against Node.js                         |
 
 ## Testing
 
