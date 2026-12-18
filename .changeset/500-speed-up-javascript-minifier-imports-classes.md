@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Speed up the JavaScript minifier on functions with many imports, classes or chained calls.
+Speed up the JavaScript minifier on many imports, classes or chained calls.
