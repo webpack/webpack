@@ -174,6 +174,34 @@ describe("Cli", () => {
 			});
 		};
 
+		it("sets tuple items into an array", () => {
+			/** @type {Partial<Schema>} */
+			const schema = {
+				type: "object",
+				properties: {
+					pair: {
+						type: "array",
+						items: [
+							{ type: "string", description: "a" },
+							{ type: "number", description: "b" }
+						]
+					}
+				}
+			};
+			const args = getArguments(/** @type {Schema} */ (schema));
+			/** @type {ArgumentValues} */
+			const values = { "pair-0": "a", "pair-1": 2 };
+			/** @type {(Configuration & { pair?: Value[] })[]} */
+			const configs = [{}, { pair: [] }];
+
+			for (const config of configs) {
+				expect(
+					processArguments(args, config, /** @type {Values} */ (values))
+				).toBeNull();
+				expect(config).toEqual({ pair: ["a", 2] });
+			}
+		});
+
 		test("none", {}, {}, (e) => e.toMatchInlineSnapshot("Object {}"));
 
 		test("root boolean", { bail: true }, {}, (e) =>
