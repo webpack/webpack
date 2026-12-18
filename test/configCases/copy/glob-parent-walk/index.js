@@ -29,6 +29,13 @@ it("should not fold a brace alternative offering '**' before a '..'", () => {
 	expect(copied("brace-fold")).toEqual(["brace-fold/.hidden/h.txt"]);
 });
 
+it("should climb a '..' a brace expands to", () => {
+	expect(copied("brace-parent")).toEqual([
+		"brace-parent/keep.txt",
+		"brace-parent/private/nested/secret.txt"
+	]);
+});
+
 it("should glob a '**/..' even when the path it folds to exists", () => {
 	expect(copied("both")).toEqual(["both/assets/keep.txt", "both/keep.txt"]);
 });

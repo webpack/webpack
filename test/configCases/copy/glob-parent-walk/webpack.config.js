@@ -23,6 +23,8 @@ const output = {
 		{ from: "tree/assets/*/../sub/*.txt", to: "fold" },
 		// the `**` alternative climbs out of `sub`, which the `x` one cannot
 		{ from: "tree/assets/sub/{**,x}/../.hidden/*.txt", to: "brace-fold" },
+		// `{.,x}.` expands to `..`, which climbs as a written one does
+		{ from: "tree/assets/private/**/{.,x}./*.txt", to: "brace-parent" },
 		// the path `**/..` folds to exists, but the glob reaches one more file
 		{ from: "tree/assets/**/../keep.txt", to: "both" },
 		// `**` matches no directory only inside one that exists
